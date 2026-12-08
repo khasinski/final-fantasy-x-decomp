@@ -614,4 +614,25 @@
                      ".word 0x4A1F03BD\n\tvwaitq\n\tvaddq.x $vf31, $vf0, Q\n\tsqc2 $vf31, 0(%0)" \
                      : : "r"(len) : "memory")
 
+/* --- yirender (func_00176778) --- */
+/* lqc2 without the "memory" clobber: a load writes no memory, and the clobber would make reload-CSE forget
+ * which register still holds a reloaded stack slot (the original re-uses the pointer register after the loads) */
+#define VU0_LQC2_NC(vf, off, p) __asm__ volatile("lqc2 $vf" #vf ", " #off "(%0)" : : "r"(p))
+/* Tier 1.5: cull transform of one node.  $vf5 = |M * pos| (M in $vf1..$vf4, abs on x/y only) -> c,
+ * $vf6 = rad * scale.x -> r */
+#define YIR_CULL_XFORM(pos, rad, scale, c, r) \
+    __asm__ volatile("lqc2 $vf5, 0(%0)\n\tlqc2 $vf6, 0(%1)\n\tlqc2 $vf7, 0(%2)\n" \
+                     "\tvmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n" \
+                     "\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\tvmaddw.xyzw $vf5, $vf4, $vf5w\n" \
+                     "\tvmulx.xyzw $vf6, $vf6, $vf7x\n\tvabs.xy $vf5, $vf5\n" \
+                     "\tsqc2 $vf5, 0(%3)\n\tsqc2 $vf6, 0(%4)" \
+                     : : "r"(pos), "r"(rad), "r"(scale), "r"(c), "r"(r) : "memory")
+/* Tier 1.5: out.x = length of $vf5.xyz (.word = vsqrt Q, $vf5x).
+ * DEBT(FAKE): no "memory" clobber although the block stores to out: with the clobber GCSE drops the c[2] value the
+ * original keeps in a register across the block.  out is only read after the block, never cached before it. */
+#define YIR_VF5_LENGTH(out) \
+    __asm__ volatile("vmul.xyz $vf5, $vf5, $vf5\n\tvaddz.y $vf5, $vf5, $vf5z\n\tvaddy.x $vf5, $vf5, $vf5y\n" \
+                     "\t.word 0x4A0503BD\n\tvwaitq\n\tvaddq.x $vf5, $vf0, Q\n\tsqc2 $vf5, 0(%0)" \
+                     : : "r"(out))
+
 #endif /* VU0_H */
