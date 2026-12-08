@@ -102,6 +102,8 @@ jtbl jtbl_0056C160 game/menu/to/to_1691C8 0x56c160
 piece piece_0056C178 0x56c178
 jtbl jtbl_0056C1E0 game/yi/yi_171EF0 0x56c1e0
 piece piece_0056C238 0x56c238
+piece piece_0056C320 0x56c320
+piece piece_0056C338 0x56c338
 jtbl jtbl_0056C420 game/yi/yi_17A9C0 0x56c420
 piece piece_0056C448 0x56c448
 jtbl jtbl_0056C470 game/yi/yi_17A9C0 0x56c470

@@ -92,7 +92,6 @@ func_00171568 convention handwritten (uses $at as live var)
 func_001715C0 convention handwritten (4 leading nops + tail jump)
 func_001715D8 convention handwritten 64-bit unpack loop (t5/t7 without t6, ld/dsrl32 in t-regs)
 func_00175270 mmi
-func_00176778 cop2
 func_0017BE90 mmi
 func_0017C1C8 mmi
 func_00181B48 cop2

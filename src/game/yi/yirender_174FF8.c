@@ -7,6 +7,7 @@
 #include "ffx/v2.h"
 #include "ffx/r2.h"
 #include "ffx/s2.h"
+#include "vu0.h"
 
 int func_00174FF8(float *out, int i)
 {
@@ -104,7 +105,8 @@ typedef struct YiRenderBCB {
     u32 wBCB40;
 } YiRenderBCB;
 
-void func_00175270(YiRenderBCB *s)
+/* declared int (no value is returned): func_00176778 allocates as after an int call, see there */
+int func_00175270(YiRenderBCB *s)
 {
     u_long128 *src;
     u_long128 *dst;
@@ -839,7 +841,497 @@ void func_001766D0(Sys597F00 *s) {
     func_001764A0(s, pkt, 3);
 }
 
-INCLUDE_ASM("build/ee_asm/game/yi/yirender_174FF8", func_00176778);
+extern u16 _r778_D_0030E930[] __asm__("D_0030E930");
+extern u16 _r778_D_0030E950[] __asm__("D_0030E950");
+extern u16 _r778_D_0030E970[] __asm__("D_0030E970");
+extern float _r778_D_0030E9D0[] __asm__("D_0030E9D0");
+extern u16 _r778_D_00579B00[] __asm__("D_00579B00");
+struct R778Node;
+extern struct R778Node *_r778_D_0065AD30[0x200] __asm__("D_0065AD30");
+extern float _r778_D_0065B530 __asm__("D_0065B530");
+extern float _r778_D_0065B534 __asm__("D_0065B534");
+extern float _r778_D_0065B540 __asm__("D_0065B540");
+extern float _r778_D_0065B544 __asm__("D_0065B544");
+void _r778_func_00175C08(void *) __asm__("func_00175C08");
+void _r778_func_00176138(float, float) __asm__("func_00176138");
+/* seen as returning int here, like func_00175270: after a call whose int result is unused the allocator
+ * starts the next temporaries in $v1, as the original does */
+int _r778_func_0018B680(void *) __asm__("func_0018B680");
+void _r778_func_00178608(void *, void *) __asm__("func_00178608");
+void _r778_func_001766D0(void *) __asm__("func_001766D0");
+void _r778_func_00176368(void *, u32, void *, u32) __asm__("func_00176368");
+void _r778_setupGS(void *) __asm__("yiRender_setupparamGS");
+void _r778_setupVU1(void *) __asm__("yiRender_setupparamVU1");
+
+typedef struct R778Node R778Node;
+struct R778Node {
+    float pos[4];
+    float v10[4];
+    float rad[4];
+    u16 h30;
+    u16 h32;
+    u16 h34;
+    u16 h36;
+    u32 w38;
+    float z;
+    u32 w40;
+    u32 addr;
+    u32 qwc;
+    R778Node *next;
+    u32 w50;
+    R778Node *link;
+    R778Node *prev;
+};
+typedef struct R778Cmd {
+    u32 w0;
+    u32 w4;
+    u32 addr;
+    u32 qwc;
+    u8 pad[0xC];
+} R778Cmd;
+typedef struct R778Blk {
+    u32 flags;
+    u32 idx;
+    u8 pad[0x18];
+    R778Cmd cmd[64];
+} R778Blk;
+typedef struct R778Ent {
+    u64 d00;
+    u8 pad08[8];
+    float m10[16];
+    u8 pad50[0x30];
+    u16 h80;
+    u16 h82;
+    u16 h84;
+    u8 pad86[0x12];
+    u32 w98;
+    u32 w9C;
+    u8 bA0[4];
+    u8 bA4[4];
+    R778Node *head;
+    u8 padAC[0x14];
+} R778Ent;
+typedef struct R778Sys {
+    u8 pad_00000[0x13B10];
+    u32 w13B10;
+    u8 pad_13B14[0xC];
+    u8 pkt13B20[0x13B10];
+    u8 pkt27630[0x40090];
+    YiQw pkt676C0[16];
+    YiQw pkt677C0[4][16];
+    u8 pkt67BC0[0x60];
+    u8 pkt67C20[0x60];
+    u8 pkt67C80[0x60];
+    u8 pkt67CE0[0x60];
+    u8 pad_67D40[0x60];
+    u8 hdr67DA0[0x10];
+    float m67DB0[16];
+    u8 pad_67DF0[0x10];
+    u8 pkt67E00[0x60];
+    u8 pkt67E60[0x60];
+    u8 pkt67EC0[0x60];
+    u32 w67F20;
+    s32 w67F24;
+    u32 w67F28;
+    u32 w67F2C;
+    u32 w67F30;
+    u8 pad_67F34[0x14];
+    u32 w67F48;
+    u32 w67F4C;
+    float m67F50[16];
+    float m67F90[16];
+    u8 pad_67FD0[0x240];
+    float f68210[4];
+    u8 pad_68220[0x170];
+    float f68390;
+    u8 pad_68394[0xC];
+    float f683A0;
+    u8 pad_683A4[0x414];
+    u32 w687B8;
+    u32 pad_687BC;
+    R778Ent ent[1100];
+    u8 pad_9C0C0[0x4048];
+    u32 wA0108;
+    R778Blk blk[64];
+    u8 pad_BC90C[0x224];
+    u_long128 *pBCB30;
+    u_long128 *pBCB34;
+    u_long128 *pBCB38;
+    u32 wBCB3C;
+    u32 wBCB40;
+    u8 pad_BCB44[0x42D4];
+    u32 wC0E18;
+} R778Sys;
+/* append one DMA ref tag (qwc quadwords at addr) to the chain */
+static inline void r778_ref(R778Sys *s, void *addr, u32 qwc)
+{
+    YiQw *tag;
+
+    if (s->wBCB3C >= s->wBCB40) {
+        BREAK();
+    }
+    tag = (YiQw *)s->pBCB34;
+    tag->w[0] = (qwc & 0xFFFF) | 0x30000000;
+    tag->w[1] = (u32)addr;
+    tag->w[2] = 0;
+    tag->w[3] = 0;
+    s->pBCB34 = (u_long128 *)(tag + 1);
+    s->wBCB3C++;
+}
+/* append a prebuilt packet: the low 16 bits of its first word are the quadword count, the data follows the first
+ * quadword (the count is read as part of the u32 word, like the tag words that are written) */
+static inline void r778_pkt(R778Sys *s, void *pk)
+{
+    YiQw *tag;
+
+    if (s->wBCB3C >= s->wBCB40) {
+        BREAK();
+    }
+    tag = (YiQw *)s->pBCB34;
+    tag->w[0] = (*(u32 *)pk & 0xFFFF) | 0x30000000;
+    tag->w[1] = (u32)((YiQw *)pk + 1);
+    tag->w[2] = 0;
+    tag->w[3] = 0;
+    s->pBCB34 = (u_long128 *)(tag + 1);
+    s->wBCB3C++;
+}
+
+typedef float R778Vec[4] __attribute__((aligned(16)));
+typedef float R778Mat[16] __attribute__((aligned(16)));
+
+/* frustum test of one node; returns the distance, or -1 when it is outside */
+static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float *r, float *rad)
+{
+    YIR_CULL_XFORM(pos, rad, sc, c, r);
+    if (c[2] + r[3] < 0.0f) {
+        return -1.0f;
+    }
+    {
+        register float nx __asm__("$f1") = -c[0]; /* DEBT(REG) */
+
+        if (r[3] < _r778_D_0065B540 * (_r778_D_0065B530 * c[2] + nx)) {
+            return -1.0f;
+        }
+    }
+    {
+        register float ny __asm__("$f1") = -c[1]; /* DEBT(REG) */
+
+        if (r[3] < _r778_D_0065B544 * (_r778_D_0065B534 * c[2] + ny)) {
+            return -1.0f;
+        }
+    }
+    YIR_VF5_LENGTH(dv);
+    return dv[0];
+}
+
+/* DEBT(FAKE): ent[idx].w9C / .w98 read through plain pointer arithmetic; the member access adds the
+ * constant in two parts ((s + idx * 0xC0 + 0x68000) + 0x85C), the target adds 0x6885C as one constant.
+ * The reads are volatile so that the two loads keep their order in the scheduler (the fields are plain u32). */
+#define R778_W9C(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x6885C))
+#define R778_W98(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x68858))
+
+void func_00176778(void *p, int v)
+{
+    u32 prm[4];
+    R778Vec fv;
+    R778Vec sc = { 1.0f, 1.0f, 1.0f, 1.0f };
+    R778Vec r;
+    R778Vec c;
+    R778Mat m50;
+    R778Mat m90;
+    R778Mat mD0; /* DEBT(FAKE): mD0 and v150 are never used; they only reserve the frame slots the original has */
+    R778Mat m110;
+    R778Vec v150;
+    R778Vec dv;
+    R778Sys *s = (R778Sys *)p;
+    R778Node *head;
+    R778Node *node;
+    R778Node *tail;
+    R778Node *spec;
+    int i;
+    int last;
+    float zmin;
+    float zmax;
+    float d;
+    float range;
+
+    if (s->w687B8 == 0) {
+        return;
+    }
+    if (!(s->w67F20 & 1)) {
+        return;
+    }
+    s->wBCB3C = 0;
+    s->pBCB34 = s->pBCB30;
+    if (v == 0) {
+        _r778_func_00175C08(s);
+        _r778_setupGS(s);
+        _r778_setupVU1(s);
+        if (s->w67F48 == s->w67F4C) {
+            for (i = 0; i < s->wA0108; i++) {
+                if (s->blk[i].flags & 1) {
+                    r778_ref(s, (void *)s->blk[i].cmd[s->blk[i].idx].addr, s->blk[i].cmd[s->blk[i].idx].qwc);
+                    s->blk[i].flags ^= 1;
+                    _r778_func_00178608(s, &s->blk[i].cmd[s->blk[i].idx]);
+                }
+            }
+        }
+    }
+    r778_pkt(s, _r778_D_0030E950);
+    s->wC0E18 = 0x400;
+    r778_ref(s, s->pkt27630, 0x4008);
+    if (s->w67F20 & 0x100) {
+        _r778_func_0018B680(s);
+        r778_ref(s, s->pkt13B20, s->w13B10);
+    } else {
+        r778_ref(s, s, s->w13B10);
+    }
+    func_00175270((YiRenderBCB *)s);
+    s->wBCB3C = 0;
+    s->pBCB34 = s->pBCB30;
+    func_002DCE38(m50, s->m67F50, s->m67F90);
+    _r778_func_00176138(s->f68390, s->f683A0);
+    func_002DD128(m90);
+    m90[0] = s->f68210[0];
+    m90[5] = s->f68210[1];
+    m90[10] = s->f68210[2];
+    func_002DCE38(m90, s->m67F90, m90);
+    VU0_LQC2_NC(1, 0x0, m90);
+    VU0_LQC2_NC(2, 0x10, m90);
+    VU0_LQC2_NC(3, 0x20, m90);
+    VU0_LQC2_NC(4, 0x30, m90);
+    func_002DD128(m90);
+    m90[0] = s->f68210[0];
+    m90[5] = s->f68210[1];
+    m90[10] = s->f68210[2];
+    func_002DCE38(m110, s->m67F90, m90);
+    r778_pkt(s, _r778_D_0030E950);
+    r778_pkt(s, _r778_D_00579B00);
+    r778_pkt(s, s->pkt677C0[v]);
+    r778_pkt(s, s->pkt676C0);
+    r778_ref(s, s->pkt67BC0, 5);
+    r778_ref(s, s->hdr67DA0, 5);
+    r778_ref(s, s->pkt67E00, 5);
+    r778_ref(s, s->pkt67E60, 5);
+    r778_ref(s, s->pkt67EC0, 5);
+    r778_pkt(s, _r778_D_0030E930);
+    prm[0] = 0xFFFF;
+    if (s->w67F20 & 4) {
+        prm[1] = 1;
+    } else {
+        prm[1] = 0;
+    }
+    prm[2] = 0;
+    prm[3] = 0;
+    _r778_func_00176368(s, 5, prm, 1);
+    last = -1;
+    _r778_func_00176368(s, 0x2C, _r778_D_0030E9D0, 1);
+    if (s->w67F20 & 0x10) {
+        for (i = 0; i < s->w687B8; i++) {
+            if (s->ent[i].h82 != 1) {
+                continue;
+            }
+            if (!((s->w67F24 >> s->ent[i].h84) & 1)) {
+                continue;
+            }
+            node = s->ent[i].head;
+            while (node != 0) {
+                if (node->h36 != v) {
+                    node = node->next;
+                    continue;
+                }
+                if (last != node->h34) {
+                    if (s->ent[i].h80 & 0x40) {
+                        r778_ref(s, s->pkt67CE0, 5);
+                    } else if (s->ent[i].h80 & 0x80) {
+                        r778_ref(s, s->pkt67C20, 5);
+                    } else {
+                        r778_ref(s, s->pkt67C80, 5);
+                    }
+                    prm[2] = R778_W9C(s, node->h34);
+                    prm[3] = R778_W98(s, node->h34);
+                    _r778_func_00176368(s, 5, prm, 1);
+                    last = node->h34;
+                    r778_ref(s, &s->ent[last], 5);
+                    if (s->w67F20 & 0x40000) {
+                        fv[0] = (float)s->ent[last].bA0[0] - 128.0f;
+                        fv[1] = (float)s->ent[last].bA0[1] - 128.0f;
+                        fv[2] = (float)s->ent[last].bA0[2] - 128.0f;
+                        fv[3] = (float)s->ent[last].bA0[3] - 128.0f;
+                        _r778_func_00176368(s, 7, fv, 1);
+                        fv[0] = (float)s->ent[last].bA4[0] * 0.0078125f;
+                        fv[1] = (float)s->ent[last].bA4[1] * 0.0078125f;
+                        fv[2] = (float)s->ent[last].bA4[2] * 0.0078125f;
+                        fv[3] = (float)s->ent[last].bA4[3] * 0.0078125f;
+                        _r778_func_00176368(s, 6, fv, 1);
+                    }
+                }
+                r778_ref(s, (void *)node->addr, node->qwc);
+                s->w67F2C += node->w40;
+                node = node->next;
+                s->w67F30++;
+            }
+        }
+    }
+    r778_ref(s, s->pkt67C20, 5);
+    tail = 0;
+    head = 0;
+    zmin = 3.402823466e+38f;
+    zmax = -3.402823466e+38f;
+    for (i = 0; i < 4; i++) {
+        sc[i] = s->f68210[0];
+    }
+    for (i = 0; i < s->w687B8; i++) {
+        if (s->ent[i].h82 == 1) {
+            continue;
+        }
+        if (!((s->w67F24 >> s->ent[i].h84) & 1)) {
+            continue;
+        }
+        func_002DCE38(m90, s->ent[i].m10, s->m67DB0);
+        func_002DCE38(m90, s->m67F90, m90);
+        VU0_LQC2_NC(1, 0x0, m90);
+        VU0_LQC2_NC(2, 0x10, m90);
+        VU0_LQC2_NC(3, 0x20, m90);
+        VU0_LQC2_NC(4, 0x30, m90);
+        node = s->ent[i].head;
+        while (node != 0) {
+            if (node->qwc > 0xFFFF) {
+                BREAK();
+            }
+            if (node->h36 != v) {
+                node = node->next;
+                continue;
+            }
+            d = r778_cull(node->pos, dv, sc, c, r, node->rad);
+            if (d < 0.0f) {
+                node = node->next;
+                continue;
+            }
+            node->z = c[2];
+            if (c[2] < zmin) {
+                zmin = c[2];
+            }
+            if (zmax < c[2]) {
+                zmax = c[2];
+            }
+            node->h30 &= 0xFF;
+            if (d - 128.0f - s->f683A0 < r[3]) {
+                node->h30 |= 0x100;
+            }
+            if (tail == 0) {
+                head = node;
+            } else {
+                tail->link = node;
+            }
+            tail = node;
+            node->link = 0;
+            node = node->next;
+        }
+    }
+    node = head;
+    range = zmax - zmin;
+    for (i = 0x1FF; i >= 0; i--) {
+        _r778_D_0065AD30[i] = 0;
+    }
+    spec = 0;
+    while (node != 0) {
+        if (node->h30 & 0x10) {
+            if (spec != 0) {
+                spec->link = node;
+                node->prev = spec;
+                spec = node;
+            } else {
+                spec = node;
+                node->prev = 0;
+            }
+        } else {
+            int k = (int)((node->z - zmin) / range * 512.0f);
+            R778Node **slot;
+            R778Node *b;
+
+            if (k >= 0x200) {
+                k = 0x1FF;
+            }
+            if (k < 0) {
+                k = 0;
+            }
+            slot = &_r778_D_0065AD30[k];
+            b = *slot;
+            if (b != 0) {
+                b->link = node;
+                node->prev = b;
+                *slot = node;
+            } else {
+                *slot = node;
+                node->prev = 0;
+            }
+        }
+        tail = node;
+        node = node->link;
+        tail->link = 0;
+    }
+    last = -1;
+    for (i = 0x1FF; i >= 0; i--) {
+        if (_r778_D_0065AD30[i] == 0) {
+            continue;
+        }
+        for (node = _r778_D_0065AD30[i]; node != 0; node = node->prev) {
+            if ((*(u64 *)&node->h30 & 0x108) == 0x108) {
+                prm[0] = 0xFFFF;
+            } else {
+                prm[0] = 0;
+            }
+            prm[2] = R778_W9C(s, node->h34);
+            prm[3] = R778_W98(s, node->h34);
+            _r778_func_00176368(s, 5, prm, 1);
+            if (last != node->h34) {
+                last = node->h34;
+                r778_ref(s, &s->ent[last], 5);
+                if (s->w67F20 & 0x40000) {
+                    fv[0] = (float)s->ent[last].bA0[0] - 128.0f;
+                    fv[1] = (float)s->ent[last].bA0[1] - 128.0f;
+                    fv[2] = (float)s->ent[last].bA0[2] - 128.0f;
+                    fv[3] = (float)s->ent[last].bA0[3] - 128.0f;
+                    _r778_func_00176368(s, 7, fv, 1);
+                    fv[0] = (float)s->ent[last].bA4[0] * 0.0078125f;
+                    fv[1] = (float)s->ent[last].bA4[1] * 0.0078125f;
+                    fv[2] = (float)s->ent[last].bA4[2] * 0.0078125f;
+                    fv[3] = (float)s->ent[last].bA4[3] * 0.0078125f;
+                    _r778_func_00176368(s, 6, fv, 1);
+                }
+            }
+            r778_ref(s, (void *)node->addr, node->qwc);
+            s->w67F2C += node->w40;
+            s->w67F30++;
+        }
+    }
+    last = -1;
+    if (!(s->w67F20 & 0x400)) {
+        if (spec != 0) {
+        node = spec;
+        do {
+            if ((*(u64 *)&node->h30 & 0x108) == 0x108) {
+                prm[0] = 0xFFFF;
+            } else {
+                prm[0] = 0;
+            }
+            prm[3] = R778_W98(s, node->h34);
+            _r778_func_00176368(s, 5, prm, 1);
+            if (last != node->h34) {
+                last = node->h34;
+                r778_ref(s, &s->ent[last], 5);
+            }
+            r778_ref(s, (void *)node->addr, node->qwc);
+            s->w67F2C += node->w40;
+            s->w67F30++;
+        } while ((node = node->prev) != 0);
+        }
+    }
+    _r778_func_001766D0(s);
+    r778_pkt(s, _r778_D_0030E970);
+    func_00175270((YiRenderBCB *)s);
+}
 
 typedef struct YiSysVU1 {
     u8 pad_00000[0x676C0];
