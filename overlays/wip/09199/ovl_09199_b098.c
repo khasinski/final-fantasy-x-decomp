@@ -68,19 +68,8 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-} Obj7330;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-} Obj7420;
+    float coord[4];
+} SceneEffectNode;
 
 typedef struct {
     u8 pad00[0x20];
@@ -94,6 +83,18 @@ typedef struct {
     u8 pad00[0x14C];
     u8 b14C;
 } Obj80E0;
+
+typedef struct {
+    SceneEffectNode scale;
+    u8 pad30[0xC0];
+    SceneEffectNode position;
+} SceneEffectNodes;
+
+typedef struct {
+    float matrix[4][4];
+    u8 pad40[0x70];
+    Obj80E0 object;
+} SceneTransform;
 
 extern s32 D_01B00904;
 extern u8 D_01B00A20[];
@@ -109,11 +110,10 @@ extern u8 D_01B06DF0[];
 extern Obj6EB0 D_01B06EB0;
 extern u8 D_01B07090[];
 extern Obj71D0 D_01B071D0;
-extern Obj7330 D_01B07330;
-extern Obj7420 D_01B07420;
+extern SceneEffectNodes D_01B07330;
 extern Obj7750Elem D_01B07750[2];
 extern u8 D_01B07F90[];
-extern Obj80E0 D_01B080E0;
+extern SceneTransform D_01B08030;
 extern u8 D_01B09BC8[];
 extern u8 D_01B09DC0[];
 extern float D_01B1C128;
@@ -149,7 +149,6 @@ extern void func_01B0FD50(void *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
 extern void func_01B10410(void *);
-extern void func_01B116C0(void *);
 typedef struct {
     void *object;
     float *position;
@@ -173,22 +172,18 @@ typedef struct {
 extern void func_01B16D98(EffectLinkMessage *);
 extern void func_01B1ADC8(void *);
 
+typedef struct {
+    void *p0;
+    s32 w4;
+} EffectWordMessage;
+
+extern void func_01B116C0(EffectWordMessage *);
+
 typedef union {
-    EffectLinkMessage link;
     EffectScalarMessage scalar;
     CharacterPositionMessage characterPosition;
-    struct {
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        void *p10;
-        void *p14;
-    } p;
-    struct {
-        void *p0;
-        s32 w4;
-    } w1;
+    EffectLinkMessage p;
+    EffectWordMessage w1;
     struct {
         void *p0;
         void *p4;
@@ -240,9 +235,8 @@ void func_01B0B098(ArgB098 *s0)
     /* DEBT(FAKE): This WIP uses fixed registers, empty assembly barriers and
      * volatile accesses to reproduce the retail instruction schedule. */
     Obj71D0 *p71d0 = &D_01B071D0;
-    Obj7420 *p7420 = &D_01B07420;
+    SceneEffectNode *p7420 = &D_01B07330.position;
     Obj5440 *p5440 = &D_01B05440;
-    Obj7420 *p7420b = p7420 + 1;
     u8 *p7f90 = D_01B07F90;
     Obj7750Elem *p7750 = &D_01B07750[0];
     u8 *p7090 = D_01B07090;
@@ -251,10 +245,10 @@ void func_01B0B098(ArgB098 *s0)
     register ObjB098 *s1 __asm__("$17") = s0->obj;
     Obj6EB0 *p6eb0 = &D_01B06EB0;
     u8 *p6df0 = D_01B06DF0;
-    Obj7220 *p7220 = &p71d0->sub50;
-    Obj7330 *p7330 = &D_01B07330;
-    Obj80E0 *p80e0 = &D_01B080E0;
     Obj52C0 *p52c0 = &D_01B052C0;
+    Obj7220 *p7220 = &p71d0->sub50;
+    SceneEffectNode *p7330 = &D_01B07330.scale;
+    Obj80E0 *p80e0 = &D_01B08030.object;
     Obj7750Elem *p7780 = p7750 + 1;
 
     switch (s1->state) {
@@ -274,16 +268,14 @@ void func_01B0B098(ArgB098 *s0)
         m70.c1.p0 = p7090;
         m70.c1.bC = 0;
         func_01B11B20(m);
-        /* DEBT(FAKE): Keep the one-past 0x7420 object live during character setup solely to shape register allocation. */
-        __asm__("" : : "g"(p7420b));
         func_01B0A898(D_01B09DC0, p7090);
         m->p.p4 = d10;
         m70.p.p0 = p7330;
         func_01B15578(m);
         m70.characterPosition.object = p7090;
-        m70.characterPosition.position = (float *)((u8 *)p7420 - 0xD0);
+        m70.characterPosition.position = p7330->coord;
         func_01B11998(&m->characterPosition);
-        p7330->f2C = 1.0f;
+        p7330->coord[3] = 1.0f;
         m->p.p4 = d10;
         m70.p.p0 = p7750;
         func_01B160E0(m);
@@ -300,20 +292,17 @@ void func_01B0B098(ArgB098 *s0)
             link->p14 = D_01B00A50;
             func_01B16D98(link);
         }
-        m70.w1.p0 = p7090;
-        m70.w1.w4 = 0xB8;
-        func_01B116C0(m);
         {
-            /* DEBT(REG): Use a1 for the 0x5440 object pointer written to the E198 setup message. */
-            register void *p54 __asm__("$5") = p5440;
-            s32 v904 = D_01B00904;
-            void *cf0 = D_01B00CF0;
-            /* DEBT(ORDER): Materialize the 0x5440 object pointer before filling the E198 message. */
-            __asm__("" : "+r"(p54));
-
-            m70.c2.p0 = p54;
-            m->c2.p4 = cf0;
-            m70.c2.w8 = v904;
+            EffectWordMessage *message = &m70.w1;
+            message->p0 = p7090;
+            message->w4 = 0xB8;
+            func_01B116C0(message);
+        }
+        {
+            s32 character = D_01B00904;
+            m70.c2.p0 = p5440;
+            m->c2.p4 = D_01B00CF0;
+            m70.c2.w8 = character;
             m70.c2.wC = 0;
             m70.c2.b10 = 0;
             func_01B0E198(m);
@@ -353,10 +342,10 @@ next_chr:
         m->p.p4 = d10;
         func_01B15578(m);
         m->p.p4 = d10;
-        p7420->f20 = -10.0f;
-        p7420->f24 = -18.0f;
-        p7420->f28 = D_01B1C128;
-        p7420->f2C = 1.0f;
+        p7420->coord[0] = -10.0f;
+        p7420->coord[1] = -18.0f;
+        p7420->coord[2] = D_01B1C128;
+        p7420->coord[3] = 1.0f;
         m70.p.p0 = p7780;
         func_01B160E0(m);
         {
@@ -383,16 +372,16 @@ next_chr:
             p7780->w20 = 0;
             p7780->w28 = 0;
             m70.p.p0 = p80;
-            func_01B16D98(&m->link);
+            func_01B16D98(&m->p);
         }
         m->p.p4 = d10;
         m70.p.p8 = p7f90;
         m70.p.p0 = p7220;
         func_01B15A48(m);
         {
-            float x = p7420->f20;
-            float y = p7420->f24;
-            float z = p7420->f28;
+            float x = p7420->coord[0];
+            float y = p7420->coord[1];
+            float z = p7420->coord[2];
             m->p.p4 = d10;
             p7220->f30[0] = x;
             p7220->f30[1] = y;
@@ -412,22 +401,12 @@ next_chr:
             m70.f1.p0 = p53;
             func_01B0EEF8(m);
         }
-        {
-            void *p53 = p5300;
-
-            m70.p.p4 = 0;
-            m70.p.p0 = p53;
-            func_01B0EAC8(m);
-        }
-        {
-            /* DEBT(REG): Use v1 to supply the 0x5300 object for the EA28 callback. */
-            register void *p53 __asm__("$3") = p5300;
-            /* DEBT(ORDER): Materialize the EA28 object before writing the 0x7220 link. */
-            __asm__("" : "+r"(p53));
-            m70.p.p4 = p7220;
-            m70.p.p0 = p53;
-            func_01B0EA28(m);
-        }
+        m70.p.p0 = p5300;
+        m70.p.p4 = 0;
+        func_01B0EAC8(m);
+        m70.p.p0 = p5300;
+        m70.p.p4 = p7220;
+        func_01B0EA28(m);
         {
             /* DEBT(REG): Use a0 for the 0x5300 temporary before reusing a0 as the EA48 call argument. */
             register void *p53 __asm__("$4") = p5300;
@@ -510,16 +489,16 @@ next_chr:
                 float *vp;
                 /* DEBT(REG): Use a0 for the ED18 message address while initializing the vectors. */
                 register Msg70 *a0b __asm__("$4");
-                *(float volatile *)&p7420->f20 = 0.0f;
+                *(float volatile *)&p7420->coord[0] = 0.0f;
                 k1000 = -0x1000;
                 /* DEBT(ORDER): Order the -0x1000 rotation constant after clearing the 0x7420 x coordinate. */
-                __asm__("" : "+r"(k1000) : "m"(p7420->f20));
+                __asm__("" : "+r"(k1000) : "m"(p7420->coord[0]));
                 fm10 = -10.0f;
 
                 p53 = (void *)0x01B00000;
                 /* DEBT(ORDER): Keep the upper object address separate from its low offset until -10.0 is ready. */
                 __asm__ volatile("" : "+r"(p53) : "f"(fm10));
-                z = *(float volatile *)&p7420->f20;
+                z = *(float volatile *)&p7420->coord[0];
                 p53 = (u8 *)p53 + 0x5300;
 
                 fm1 = -1.0f;
@@ -533,8 +512,8 @@ next_chr:
                 __asm__ volatile("" : "+r"(a0b));
                 *(float volatile *)&p7220->f30[1] = fm1;
                 *(float volatile *)&p7220->f30[2] = fm10;
-                *(float volatile *)&p7420->f24 = fm1;
-                *(float volatile *)&p7420->f28 = fm10;
+                *(float volatile *)&p7420->coord[1] = fm1;
+                *(float volatile *)&p7420->coord[2] = fm10;
                 *(float volatile *)&p7220->f30[0] = z;
                 f60 = 60.0f;
                 /* DEBT(ORDER): Keep 60.0 live between the vector initialization and controller stores. */
@@ -631,9 +610,9 @@ next_chr:
         fm20 = -20.0f;
         f15 = 15.0f;
         p7220->f30[2] = 0.0f;
-        p7420->f20 = f15;
-        p7420->f24 = -1.0f;
-        p7420->f28 = 0.0f;
+        p7420->coord[0] = f15;
+        p7420->coord[1] = -1.0f;
+        p7420->coord[2] = 0.0f;
         p71d0->f38 = -50.0f;
         p7220->f30[0] = 0.0f;
         p7220->f30[1] = fm20;
@@ -669,7 +648,7 @@ next_chr:
             void *p53;
 
             p7780->w20 = w20 - 0x14;
-            *(s32 volatile *)&p7780->w24 = w24 + 0x80;
+            p7780->w24 = w24 + 0x80;
             p53 = p5300;
 
             f03 = 0.3f;
@@ -677,7 +656,7 @@ next_chr:
             f38 = f38 - f03;
             *(void *volatile *)&m70.w1.p0 = p53;
             s1->w3C -= 0x10;
-            *(float volatile *)&p71d0->f38 = f38;
+            p71d0->f38 = f38;
             m70.w1.w4 = s1->w3C;
             func_01B0EC88(&m70);
         }
@@ -689,10 +668,10 @@ next_chr:
             *(float volatile *)&vec40[0] = 0.0f;
             *(void *volatile *)&m->p.p4 = vec40;
 
-            v24 = *(float volatile *)&s1->f24;
+            v24 = s1->f24;
             a0 = m;
 
-            *(void *volatile *)&m70.p.p0 = p53;
+            m70.p.p0 = p53;
             *(float volatile *)&vec40[1] = v24;
             vec40[2] = 0.0f;
             func_01B0ED18(a0);
@@ -712,15 +691,15 @@ next_chr:
     case 200: {
         Msg70 *m;
         *(float volatile *)&p7220->f30[2] = 0.0f;
-        *(float volatile *)&p7420->f24 = -2.0f;
-        *(float volatile *)&p7420->f28 = 0.0f;
+        *(float volatile *)&p7420->coord[1] = -2.0f;
+        *(float volatile *)&p7420->coord[2] = 0.0f;
         *(float volatile *)&p7220->f30[0] = 0.0f;
         *(float volatile *)&p7220->f30[1] = 0.0f;
         *(s32 volatile *)&p7780->w20 = 0x800;
         *(s32 volatile *)&p7780->w28 = 0;
         *(s32 volatile *)&p7780->w24 = 0;
 
-        p7420->f20 = 0.0f;
+        p7420->coord[0] = 0.0f;
         switch (func_001AF358()) {
         case 0x016B0000:
         case 0x016B0001:
@@ -887,10 +866,10 @@ next_chr:
             *(void *volatile *)&m->p.p4 = vp;
             k1000 = 0x1000;
 
-            *(float volatile *)&p7420->f24 = fm14;
+            *(float volatile *)&p7420->coord[1] = fm14;
             p53 = D_01B05300;
-            *(float volatile *)&p7420->f28 = 0.0f;
-            *(float volatile *)&p7420->f20 = 0.0f;
+            *(float volatile *)&p7420->coord[2] = 0.0f;
+            *(float volatile *)&p7420->coord[0] = 0.0f;
             a0 = m;
 
             *(s32 volatile *)&p7780->w20 = k3000;
@@ -955,10 +934,10 @@ next_chr:
             *(void *volatile *)&m->p.p4 = vp;
             k1000 = 0x1000;
 
-            *(float volatile *)&p7420->f24 = fm14;
+            *(float volatile *)&p7420->coord[1] = fm14;
             p53 = D_01B05300;
-            *(float volatile *)&p7420->f28 = 0.0f;
-            *(float volatile *)&p7420->f20 = 0.0f;
+            *(float volatile *)&p7420->coord[2] = 0.0f;
+            *(float volatile *)&p7420->coord[0] = 0.0f;
             a0 = m;
 
             *(s32 volatile *)&p7780->w20 = k3000;
@@ -1029,8 +1008,8 @@ next_chr:
         }
         /* func_01B11998 replaces the character position y with Ch_GetJimen. */
         p7220->f30[1] = vec40[1] - 20.0f;
-        func_002DCF48(mat00, (u8 *)p80e0 - 0xB0);
-        func_002DCE08(&p7420->f20, mat00, f80);
+        func_002DCF48(mat00, D_01B08030.matrix);
+        func_002DCE08(p7420->coord, mat00, f80);
         p7780->w20 = 0x2000;
         p7780->w24 = -0x1000;
         p7780->w28 = 0;
