@@ -1,36 +1,8 @@
 /* Draw a trail along four recorded positions, interpolating sprites at decreasing intervals. */
 #include "vu0.h"
+#include "../../position_trail.h"
 
 typedef float Vector[4];
-typedef struct TrailSource TrailSource;
-typedef struct {
-    TrailSource *source;
-    u8 flags, mark;
-} Visit;
-typedef struct {
-    void *slots[7];
-    void (*visit)(Visit *);
-} Methods;
-struct TrailSource {
-    Methods *methods;
-    u8 pad04[0xcc];
-    Vector position;
-};
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;
-    int pad1c, frame;
-    u8 *animation;
-    TrailSource *source;
-    u8 pad2c[4];
-    Vector history[4];
-    u8 first[0x30], second[0x30], rotation[0x30], emitter[0x238];
-    int flags;
-} Trail;
-typedef struct {
-    void *handle;
-    Trail *trail;
-} Task;
 typedef struct {
     u16 pad00, intensity;
     u8 color[4];
@@ -45,7 +17,7 @@ typedef struct {
 extern u8 D_01B00B04;
 extern Vector D_01B00980[4], D_01B00A30[4], D_01B00A70[4];
 extern void *D_01B00048;
-extern void func_002DD0B0(void *, void *), func_002DD0C0(void *, void *);
+extern void func_002DD0C0(void *, void *);
 extern void func_002DD038(void *, void *, void *), func_002DCFB8(void *, void *, float);
 extern void func_002DD128(void *);
 extern float KeVu0VecLen(void *);
@@ -54,26 +26,25 @@ extern void func_01B26338(void *), func_01B26240(void *), func_01B27968(void *),
     func_01B278C0(void *), func_01B28DB8(void *), func_01B28D10(void *),
     func_01B2CCF0(void *), func_01B2CCC8(void *);
 
-void func_01B1B290(Task *task)
+void func_01B1B290(PositionTrailTask *task)
 {
     struct {
         u8 pad00[0x80];
         Vector basis[4], matrix[4], current, previous, difference, next, color, colorStep;
         Draw draw;
-        Visit visit;
-        u8 pad198[8];
+        P6Iter visit;
         void *release[10];
     } work;
-    Trail *trail = task->trail;
+    PositionTrail *trail = task->trail;
     Vector *history;
     u8 *shape;
     int index, stop, copies;
     int first;
     float scale, spacing, remaining, distance, length;
 
-    work.visit.source = trail->source;
+    work.visit.cur = &trail->source->node;
     work.visit.mark = D_01B00B04;
-    work.visit.source->methods->visit(&work.visit);
+    work.visit.cur->vt->fn[7](&work.visit);
     switch (trail->state) {
     case 0:
         trail->state++;
@@ -82,7 +53,7 @@ void func_01B1B290(Task *task)
         index = trail->frame % 4;
         index = 3 - index;
         first = index;
-        func_002DD0B0(trail->history[index], trail->source->position);
+        func_002DD0B0(trail->history[index], &trail->source->mA0[3]);
         if (++trail->frame < 2)
             return;
         {
@@ -171,21 +142,21 @@ void func_01B1B290(Task *task)
         }
     case 0x1000:
         if (trail->flags & 4) {
-            work.release[0] = trail->first;
+            work.release[0] = &trail->position;
             func_01B26338(&work.release[0]);
-            work.release[1] = trail->first;
+            work.release[1] = &trail->position;
             func_01B26240(&work.release[1]);
-            work.release[2] = trail->second;
+            work.release[2] = &trail->scale;
             func_01B26338(&work.release[2]);
-            work.release[3] = trail->second;
+            work.release[3] = &trail->scale;
             func_01B26240(&work.release[3]);
-            work.release[4] = trail->rotation;
+            work.release[4] = &trail->rotation;
             func_01B27968(&work.release[4]);
-            work.release[5] = trail->rotation;
+            work.release[5] = &trail->rotation;
             func_01B278C0(&work.release[5]);
-            work.release[6] = trail->emitter;
+            work.release[6] = &trail->transform;
             func_01B28DB8(&work.release[6]);
-            work.release[7] = trail->emitter;
+            work.release[7] = &trail->transform;
             func_01B28D10(&work.release[7]);
             work.release[8] = task->handle;
             func_01B2CCF0(&work.release[8]);
