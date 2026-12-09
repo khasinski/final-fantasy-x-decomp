@@ -42,9 +42,9 @@ void func_01B04FD0(Mesh *mesh, struct P3Req *ctx, Vec *matrix, void *unused, Q *
     secondary = args->fields.depthMatrix;
     if (!secondary) {
         args->fields.depthMatrix = primary;
-        VU0_LQC2(28, 0, positions);
         for (k = 0; k < n; k++, output++, positions++) {
             int status;
+            VU0_LQC2(28, 0, positions);
             VU0_OP("vmove.w $vf28,$vf0");
             MESH_TRANSFORM_POINT(24, 25, 26, 27, 31);
             VU0_OP("vnop");
@@ -59,18 +59,15 @@ void func_01B04FD0(Mesh *mesh, struct P3Req *ctx, Vec *matrix, void *unused, Q *
                 VU0_OP("vmulq.w $vf29,$vf0,Q");
                 VU0_SQC2(29, 0, output);
             }
-            if (k + 1 < n) {
-                VU0_LQC2(28, 16, positions);
-            }
         }
     } else {
         VU0_LQC2(20, 0, secondary);
         VU0_LQC2(21, 16, secondary);
         VU0_LQC2(22, 32, secondary);
         VU0_LQC2(23, 48, secondary);
-        VU0_LQC2(28, 0, positions);
         for (k = 0; k < n; k++, output++, positions++) {
             int status;
+            VU0_LQC2(28, 0, positions);
             VU0_OP("vmove.w $vf28,$vf0");
             MESH_TRANSFORM_POINT(24, 25, 26, 27, 31);
             VU0_OP("vnop");
@@ -91,9 +88,6 @@ void func_01B04FD0(Mesh *mesh, struct P3Req *ctx, Vec *matrix, void *unused, Q *
                 VU0_OP("vwaitq");
                 VU0_OP("vmulq.z $vf29,$vf30,Q");
                 VU0_SQC2(29, 0, output);
-            }
-            if (k + 1 < n) {
-                VU0_LQC2(28, 16, positions);
             }
         }
     }

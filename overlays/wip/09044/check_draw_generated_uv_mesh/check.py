@@ -111,6 +111,14 @@ def gif_channels(code):
         assert qwc[0]>=join
 
 
+def projection_transfers(code):
+    """Check matrix, input and output vector accesses up to the UV generator call."""
+    uv_generator_call = (3 << 26) | (0x2D1AB8 >> 2)
+    end = code.index(uv_generator_call)
+    start = next(i for i, w in enumerate(code[:end]) if w >> 26 == 54 and (w >> 16 & 31) == 24)
+    return [(w >> 26, w >> 16 & 31, w & 0xffff) for w in code[start:end] if w >> 26 in (54, 62)]
+
+
 def check_family(source, offset, size, calls, vu_count, lit):
     def check(code):
         packet(code, calls)
@@ -141,6 +149,8 @@ def check_family(source, offset, size, calls, vu_count, lit):
             retail=words(retail_path.read_bytes()[off:off+size])
             check(retail)
             assert len(vu(retail))==vu_count and vu(retail)==vu(linked[addr])
+            if not lit:
+                assert projection_transfers(retail) == projection_transfers(linked[addr])
     print(f'{len(family)} placements, {len(linked)} link addresses, {vu_count} VU operations, nine packet stores and both GIF launches verified')
 
 
