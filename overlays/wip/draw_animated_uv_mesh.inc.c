@@ -100,17 +100,18 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     packet->d[0] = 0x1000000000008002ULL;
     packet->d[1] = 14;
     packet++;
-    packet->d[0] = 0x0000008000000042ULL;
+    packet->d[0] = MATERIAL_BLEND;
     packet->d[1] = 0x42;
     packet++;
     packet->d[0] = tex0;
     packet->d[1] = 6;
     func_002DBA28(channel, (void *)((u32)bank_address(0) | 0x80000000));
     func_002DA610(0, 0);
-    color.w[0] = 0;
-    color.w[1] = color.w[2] = 128;
+    color.w[0] = MATERIAL_RED;
+    color.w[1] = MATERIAL_GREEN;
+    color.w[2] = 128;
     {
-        int divisor = color.w[1];
+        int divisor = color.w[2];
         color.w[3] = (int)((u32)alpha << 7) / divisor;
     }
     for (i = 0; i < 2; i++) {
@@ -136,7 +137,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     GET_PROJECTION_MATRICES(screen, camera);
     bias[0] = bias[1] = bias[2] = 1.0f;
     bias[3] = 0.0f;
-    scale[0] = scale[1] = 1.5f;
+    scale[0] = scale[1] = MATERIAL_UV_SCALE;
     scale[2] = scale[3] = 0.0f;
     {
         u32 unit = 0x437F0000;

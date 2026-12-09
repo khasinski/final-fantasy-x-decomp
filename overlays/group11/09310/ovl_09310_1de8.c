@@ -3,7 +3,7 @@
 extern int D_01B07168;
 extern int D_01B0716C;
 extern float D_01B07158;
-extern int D_01B07154;
+extern u8 *D_01B07154;
 extern u8 D_01B0CBD0[];
 
 extern void func_002DD128(float *);
@@ -13,7 +13,7 @@ extern void func_01B03C28(float *);
 extern int func_01B021C0(int);
 extern void func_01B00920(void);
 extern unsigned long *func_002B49A0(void *, int, int);
-extern void func_01B00AF0(int, int, float *, float *, unsigned long, int, float, float);
+extern void func_01B00AF0(int, void *, float *, float *, unsigned long, float, int, float);
 extern void func_01B00A00(void);
 
 void func_01B01DE8(void)
@@ -33,6 +33,7 @@ void func_01B01DE8(void)
             D_01B0716C--;
             alpha = ((n - D_01B0716C) * 128) / n;
             if (D_01B0716C == 0) {
+                /* DEBT(FAKE): Clobber $16 so the timer reload uses the retail register allocation. */
                 __asm__("" : : : "$16");
                 D_01B0716C = n;
                 D_01B07168++;
@@ -74,6 +75,6 @@ void func_01B01DE8(void)
     }
 
     p = func_002B49A0(D_01B0CBD0, 2, 3);
-    func_01B00AF0(tmp, D_01B07154, m0, m3, *p, alpha, 0.0f, D_01B07158);
+    func_01B00AF0(tmp, D_01B07154, m0, m3, *p, 0.0f, alpha, D_01B07158);
     func_01B00A00();
 }
