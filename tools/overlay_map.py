@@ -132,7 +132,16 @@ def trace(w, end, seeds):
                     dest = ((x & 0x3FFFFFF) << 2) - BASE
                     if inside(dest):
                         todo.append(dest)
-                        calls.add(dest)
+                        # A jump over a single conditional branch can rejoin the
+                        # same basic block as that branch's fallthrough (9194:AC80).
+                        # Trace the join, but only independent calls seed an entry.
+                        join = False
+                        if op == 2 and dest == p + 16:
+                            branch = w[(p + 8) // 4]
+                            if branch >> 26 in (4, 5) and (branch >> 21 & 31) != (branch >> 16 & 31):
+                                join = branch_dest(branch, p + 8) > dest
+                        if not join:
+                            calls.add(dest)
                     if op == 2:
                         break
                 elif jr:
@@ -409,7 +418,11 @@ def classify_policy_asm(words):
             cats.add("cop0")
         elif op == 18 or op == 54 or (op == 62 and rt != 0):
             cats.add("cop2")
-        elif op == 28 and fn not in (0x00, 0x01, 0x18, 0x19, 0x20, 0x21):
+        # ee-gcc clears a TI-mode register with por rd,zero,zero before an sq.
+        elif x & 0xFFFF07FF == 0x700004A9:
+            continue
+        # ee-gcc also uses the secondary LO register for signed division.
+        elif op == 28 and fn not in (0x00, 0x01, 0x12, 0x18, 0x19, 0x1A, 0x20, 0x21):
             cats.add("mmi")
         elif op == 31 and rt == 0:
             cats.add("sq-zero")

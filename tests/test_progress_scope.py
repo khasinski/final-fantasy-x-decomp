@@ -42,6 +42,16 @@ class ProgressScopeTests(unittest.TestCase):
             self.assertIsNone(r['other_scopes']['IOP']['coverage_percent'])
             self.assertFalse(r['rom_verified'])
 
+    def test_nested_function_has_its_own_catalogue_entry(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.fixture(root)
+            (root/'src/sample.c').write_text(
+                'void func_00101000(void) {\n'
+                '    void func_00102000(void) { }\n'
+                '    func_00102000();\n}\n')
+            self.assertEqual(self.run_status(root)['resident_elf']['c_functions'], 2)
+
     def test_missing_overlay_inventory_is_unknown(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);self.fixture(root, overlays=False)
@@ -56,6 +66,31 @@ class ProgressScopeTests(unittest.TestCase):
             r=self.run_status(root, '--debt', '--write-report', str(destination))
             self.assertEqual(r['known_ee_estimate']['coverage_percent'], 22)
             self.assertEqual(json.loads(destination.read_text()), r)
+
+
+class OverlayClassificationTests(unittest.TestCase):
+    def test_jump_to_conditional_fallthrough(self):
+        spec = importlib.util.spec_from_file_location('overlay_map', REPO/'tools/overlay_map.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        target = (module.BASE + 0x50) >> 2
+        words = [0] * 16 + [0x08000000 | target, 0, 0x14400003, 0,
+                            0x24020001, 0, 0x03e00008, 0]
+        seen, calls = module.trace(words, len(words) * 4, [0x40, 0x48])
+        self.assertIn(0x50, seen)
+        self.assertNotIn(0x50, calls)
+        words[16] = 0x0c000000 | target
+        self.assertIn(0x50, module.trace(words, len(words) * 4, [0x40])[1])
+
+    def test_compiler_emitted_mmi(self):
+        spec = importlib.util.spec_from_file_location('overlay_map', REPO/'tools/overlay_map.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # por t6,zero,zero followed by a quadword store.
+        self.assertEqual(module.classify_policy_asm([0x700074A9, 0x7C4E0000]), [])
+        # mult1, div1 and mflo1 in the matching C body at 09397:01B02C30.
+        self.assertEqual(module.classify_policy_asm([0x72028018, 0x7203001A, 0x70008012]), [])
+        self.assertEqual(module.classify_policy_asm([0x710974A9]), ['mmi'])
 
 
 class DecoderTests(unittest.TestCase):

@@ -29,6 +29,10 @@ for p in src_files:
     # a trailing comment between `)` and `{` (e.g. `void f(int a) /* DEBT(TYPE): ... */`) is allowed
     text = open(p).read()
     names = set(re.findall(r"^[A-Za-z_][\w \*]*?\b([A-Za-z_]\w*)\s*\([^;{]*\)(?:\s*/\*(?:[^*]|\*(?!/))*\*/)*(?:[^;{}()]*;)*\s*\{", text, re.M))
+    # GNU nested functions can have their own entries in the resident symbol map.
+    names.update(re.findall(
+        r"^[ \t]+(?:void|int|unsigned|signed|float|double|long|short|char|[us](?:8|16|32|64))[ \t*]+"
+        r"([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", text, re.M))
     # functions returning a function pointer: `void (*name(args))(void) {`
     names.update(re.findall(r"^[A-Za-z_][\w \*]*?\(\s*\*\s*([A-Za-z_]\w*)\s*\((?:[^()]|\([^()]*\))*\)\s*\)\s*\([^;{]*\)\s*\{", text, re.M))
     # a body defined under a C alias of the symbol: `T name_(...) __asm__("func_XXXXXXXX");`
@@ -131,9 +135,17 @@ if iop_vu_path.exists():
     iop_code_bytes = iop_prog["code_bytes"] if iop_prog else isum["standalone_game_text_bytes"]
     iop_game_pct = round(100.0 * iop_matched_bytes / max(isum["standalone_game_text_bytes"], 1), 2)
     iop_decomp_pct = round(100.0 * iop_matched_bytes / max(iop_code_bytes, 1), 2)
+    iop_rebuilt_bytes = iop_prog.get("rebuilt_text_bytes") if iop_prog else None
+    if iop_rebuilt_bytes == isum["standalone_game_text_bytes"]:
+        iop_status = "game module .text verified byte-for-byte (iop/verify_iopsound.py)"
+    elif iop_prog:
+        iop_status = "in progress (iop/verify_iopsound.py)"
+    else:
+        iop_status = "inventoried (tools/inventory_iop_vu.py)"
     report["other_scopes"] = {
         "IOP": {
-            "status": "in progress (iop/verify_iopsound.py)" if iop_prog else "inventoried (tools/inventory_iop_vu.py)",
+            "status": iop_status,
+            "rebuilt_text_bytes": iop_rebuilt_bytes,
             "coverage_percent": iop_game_pct,
             "decompilable_game_coverage_percent": iop_decomp_pct,
             "matched_bytes": iop_matched_bytes,
