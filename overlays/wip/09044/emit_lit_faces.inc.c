@@ -21,8 +21,13 @@
             out = base->vertices;
             do {
                 int clip;
+#ifdef MESH_COMPACT_PROJECTION
+                Vec *a = &projected[face->vertex[0]], *b = &projected[face->vertex[1]],
+                    *c = &projected[face->vertex[2]];
+#else
                 Projected *a = &projected[face->vertex[0]], *b = &projected[face->vertex[1]],
                           *c = &projected[face->vertex[2]];
+#endif
                 VU0_LQC2(15, 0, a);
                 VU0_LQC2(16, 0, b);
                 VU0_LQC2(17, 0, c);
@@ -72,9 +77,18 @@
                 VU0_LQC2(22, 0, lighting[face->normal[0]]);
                 VU0_LQC2(23, 0, lighting[face->normal[1]]);
                 VU0_LQC2(24, 0, lighting[face->normal[2]]);
+#ifdef MESH_COMPACT_PROJECTION
+                VU0_QMTC2(1, rgba(0x80808080));
+                VU0_QMTC2(2, rgba(0x80808080));
+                VU0_QMTC2(3, rgba(0x80808080));
+                VU0_OP("vitof0.xyzw $vf1,$vf1");
+                VU0_OP("vitof0.xyzw $vf2,$vf2");
+                VU0_OP("vitof0.xyzw $vf3,$vf3");
+#else
                 VU0_LQC2(1, 0x2e0, work);
                 VU0_LQC2(2, 0x2e0, work);
                 VU0_LQC2(3, 0x2e0, work);
+#endif
                 VU0_LQC2(9, 0x370, work);
                 VU0_LQC2(10, 0x350, work);
                 VU0_OP("vmul.xyz $vf1,$vf1,$vf22");
@@ -113,6 +127,26 @@
                 VU0_SQC2(4, 0, out);
                 VU0_SQC2(5, 48, out);
                 VU0_SQC2(6, 96, out);
+#ifdef MESH_COMPACT_PROJECTION
+                VU0_OP("vftoi4.xyz $vf15,$vf15");
+                VU0_OP("vftoi4.xyz $vf16,$vf16");
+                VU0_OP("vftoi4.xyz $vf17,$vf17");
+                {
+                    Q x, y, z;
+                    u_long128 xyzMask;
+                    U64 keepXY = ~0UL, keepZ = 0xffffffffUL;
+                    MMI_OP3("pcpyld", xyzMask, keepZ, keepXY);
+                    VU0_QMFC2(x.q, 15);
+                    VU0_QMFC2(y.q, 16);
+                    VU0_QMFC2(z.q, 17);
+                    MMI_OP3("pand", x.q, x.q, xyzMask);
+                    MMI_OP3("pand", y.q, y.q, xyzMask);
+                    MMI_OP3("pand", z.q, z.q, xyzMask);
+                    out[0].xyzf.q = x.q;
+                    out[1].xyzf.q = y.q;
+                    out[2].xyzf.q = z.q;
+                }
+#else
                 VU0_OP("vftoi4.xyzw $vf15,$vf15");
                 VU0_OP("vftoi4.xyzw $vf16,$vf16");
                 VU0_OP("vftoi4.xyzw $vf17,$vf17");
@@ -122,6 +156,7 @@
                 out[0].xyzf.w[3] = a->fog;
                 out[1].xyzf.w[3] = b->fog;
                 out[2].xyzf.w[3] = c->fog;
+#endif
                 out += 3;
                 accepted++;
             next:
