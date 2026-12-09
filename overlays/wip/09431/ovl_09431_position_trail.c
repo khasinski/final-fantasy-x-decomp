@@ -35,11 +35,11 @@ void func_01B1B290(PositionTrailTask *task)
         Draw draw;
         P6Iter visit;
         void *release[10];
+        u8 *image;
         int firstSample;
     } work;
     PositionTrail *trail = task->trail;
     Vector *history;
-    u8 *shape;
     int index, stop, copies;
     float scale, spacing, remaining, distance, length;
 
@@ -54,8 +54,12 @@ void func_01B1B290(PositionTrailTask *task)
         index = trail->frame % 4;
         index = 3 - index;
         work.firstSample = index;
-        func_002DD0B0(trail->history[index], &trail->source->mA0[3]);
-        if (++trail->frame < 2)
+        /* A negative frame can select slots 4..6 in the adjacent position node
+         * before the signed frame check. The copy still lies within the trail. */
+        func_002DD0B0((u8 *)trail + offsetof(PositionTrail, history) + index * sizeof(Vector),
+                      &trail->source->mA0[3]);
+        trail->frame = (s32)((u32)trail->frame + 1u);
+        if (trail->frame < 2)
             return;
         {
             float *color = work.color;
@@ -74,16 +78,15 @@ void func_01B1B290(PositionTrailTask *task)
             __asm__("" : "+r"(copies));
             func_002DD038(work.previous, color, work.current);
             history = trail->history;
-
             func_002DCFB8(work.colorStep, work.previous, 15);
-            spacing = scale = 1;
+            scale = remaining = spacing = 1;
             work.draw.field18 = 0;
             work.draw.drawFlags = 0x80;
             work.draw.matrix = work.matrix;
             work.draw.textureOffset = 0;
             work.draw.orderIndex = work.draw.field0e = 0;
             work.draw.secondMatrix = 0;
-            shape = trail->animation + *(s16 *)(trail->animation + 0x10);
+            work.image = trail->animation + *(s16 *)(trail->animation + 0x10);
             func_002DD0C0(work.basis, D_01B00980);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
@@ -92,15 +95,13 @@ void func_01B1B290(PositionTrailTask *task)
             stop = trail->frame < 5 ? 0 : work.firstSample;
 
             func_002DD0B0(work.current, history[index]);
-            index++;
             func_002DD0B0(work.previous, work.current);
-            if (work.firstSample == 3)
-                index = 0;
+            index = (work.firstSample + 1) & 3;
             func_002DD0B0(work.next, history[index]);
             func_002DD038(work.difference, work.next, work.previous);
             distance = KeVu0VecLen(work.difference);
             length = distance;
-            remaining = spacing;
+
             for (;;) {
 
                 VU0_KE_FTOI0_SB4(work.draw.color, work.color);
@@ -110,7 +111,7 @@ void func_01B1B290(PositionTrailTask *task)
                 VU0_MUL_MATRIX(work.matrix, D_01B00A70, work.matrix);
                 /* The sprite builder returns the next write cursor for this packet. */
                 work.draw.packet = D_01B00048;
-                D_01B00048 = func_002CD590(shape, &work.draw);
+                D_01B00048 = func_002CD590(work.image, &work.draw);
                 if (--copies == 0)
                     return;
                 VU0_KE_SUB_XYZW(color, color, work.colorStep);
