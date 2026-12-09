@@ -523,15 +523,18 @@ void ovl_09114_b778(ArgB778 *update)
             message->mode = 0;
             func_01B10DB8(message);
         }
-        vec50[0] = 0.98f;
-        position.components[0] = 160.0f;
-        work.withVector.command.linearAxes.object = p43b0;
-        work.withVector.command.linearAxes.values = position.components;
-        work.withVector.command.linearAxes.rates = vec50;
-        position.components[1] = 0.0f;
-        vec50[1] = 0.0f;
-        work.withVector.command.linearAxes.mode = 0;
-        func_01B10FB8(&work.withVector.command.linearAxes);
+        {
+            CameraLinearAxes *message = &work.withVector.command.linearAxes;
+            position.components[0] = 160.0f;
+            position.components[1] = 0.0f;
+            vec50[0] = 0.98f;
+            vec50[1] = 0.0f;
+            work.withVector.command.linearAxes.object = p43b0;
+            message->values = position.components;
+            message->rates = vec50;
+            work.withVector.command.linearAxes.mode = 0;
+            func_01B10FB8(message);
+        }
         controller->f1C = 3.0f;
         controller->state++;
         break;
