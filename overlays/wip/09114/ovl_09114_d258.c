@@ -1,4 +1,4 @@
-#include "../../color_and_scalar_fade.h"
+#include "../../blur_node.h"
 #include "../../model_light_fade.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
@@ -25,10 +25,6 @@ typedef struct {
     ObjD258 *obj;
 } ArgD258;
 
-typedef struct {
-    u8 pad00[0x20];
-    float vector[4];
-} ObjVec20;
 
 typedef struct {
     u8 pad00[0x20];
@@ -97,6 +93,7 @@ typedef union {
     LightFadeWithAlpha lightAlpha;
     LightFadeSetup light;
     ColorAndScalarFade colorFade;
+    BlurNodeInit blur;
     struct {
         void *p0;
         u8 b4;
@@ -143,12 +140,12 @@ extern u8 D_01B00CA0[];
 extern u8 D_01B00CC0[];
 extern u8 D_01B00CD0[];
 extern u8 D_01B00D00[];
-extern u8 D_01B00D30[];
+extern ComponentTransformNode D_01B00D30;
 extern P6Node D_01B00F70;
 extern u8 D_01B00FB0[];
-extern ObjVec20 D_01B00FF0;
+extern P6Node30 D_01B00FF0;
 extern u8 D_01B011D0[];
-extern ColorAndScalarTarget D_01B042B0;
+extern BlurNode D_01B042B0;
 extern u8 D_01B044F0[];
 extern u8 D_01B04510[];
 typedef struct {
@@ -178,7 +175,7 @@ extern P5Chr D_01B04B90;
 extern SceneTranslation D_01B04C30;
 extern SceneTranslation D_01B04C80;
 extern SceneTranslation D_01B04CD0;
-extern ObjVec20 D_01B04DC0[18];
+extern P6Node30 D_01B04DC0[18];
 extern ObjRot20 D_01B05120;
 extern ObjRot20 D_01B05150;
 extern ObjRot20 D_01B05180;
@@ -216,7 +213,7 @@ extern void func_01B11C78(void *);
 extern void func_01B11CE0(void *);
 extern void func_01B11F30(void *);
 extern void func_01B121B0(void *);
-extern void func_01B121D0(void *);
+extern void func_01B121D0(BlurNodeInit *);
 extern void func_01B12258(void *);
 extern void func_01B12828(void *);
 extern void func_01B12890(ColorAndScalarFade *);
@@ -290,12 +287,12 @@ void ovl_09114_d258(ArgD258 *update)
     void *mEC;
     void *mF0;
     /* DEBT(REG): Keep p4f70 in $16 for the assignment from &D_01B04DC0[9]. */
-    register ObjVec20 *p4f70 __asm__("$16");
-    ObjVec20 *p5090;
+    register P6Node30 *p4f70 __asm__("$16");
+    P6Node30 *p5090;
     /* DEBT(REG): Keep p50c0 in $18 for the assignment from p4f70 + 7. */
-    register ObjVec20 *p50c0 __asm__("$18");
+    register P6Node30 *p50c0 __asm__("$18");
     /* DEBT(REG): Keep p50f0 in $19 for the assignment from p4f70 + 8. */
-    register ObjVec20 *p50f0 __asm__("$19");
+    register P6Node30 *p50f0 __asm__("$19");
     ColorTransition *p4a30;
     AnimationNode *p62d0;
     ComponentTransformNode *p5f30;
@@ -352,7 +349,7 @@ retry:
         D_01B04C80.translation[2] = 70.0f;
         D_01B04C80.translation[1] = -50.0f;
         m60.resource70.message.parent = &D_01B00F70;
-        m60.resource70.message.source = D_01B00D30;
+        m60.resource70.message.source = &D_01B00D30;
         m60.resource70.message.target = D_01B00CA0;
         m60.resource70.message.resource = D_01B00960;
         D_01B04C80.translation[0] = 0.0f;
@@ -392,17 +389,17 @@ retry:
     case 12:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
             AnimationNode *particle = &D_01B061D0[0];
-            ObjVec20 *t23 = &D_01B04DC0[10];
-            ObjVec20 *t20 = p4f70 - 9;
-            ObjVec20 *t17 = p4f70 - 8;
+            P6Node30 *t23 = &D_01B04DC0[10];
+            P6Node30 *t20 = p4f70 - 9;
+            P6Node30 *t17 = p4f70 - 8;
             func_001CE050(D_01B00B90, 0xD9);
             m60.m70.p0 = p4f70;
             m60.m70.p4 = &D_01B00F70;
             func_01B17A08(&m60.m70.p0);
-            p4f70->vector[3] = 1.0f;
-            p4f70->vector[0] = D_01B04C80.translation[0];
-            p4f70->vector[1] = p4c80->translation[1] + 5.0f;
-            p4f70->vector[2] = D_01B04C80.translation[2] + 45.0f;
+            p4f70->v.w = 1.0f;
+            p4f70->v.x = D_01B04C80.translation[0];
+            p4f70->v.y = p4c80->translation[1] + 5.0f;
+            p4f70->v.z = D_01B04C80.translation[2] + 45.0f;
             m60.m70.p0 = p51b0;
             m60.m70.p4 = &D_01B00F70;
             func_01B18B00(&m60.m70.p0);
@@ -437,18 +434,18 @@ retry:
             m60.m70w1.w4 = 0xB0;
             func_01B13B50(&m60.m70.p0);
             m60.m70.p0 = p4b90;
-            m60.m70.p4 = p4f70[1].vector;
+            m60.m70.p4 = &p4f70[1].v;
             func_01B136B8(&m60.m70.p0);
             m60.p.p0 = t20;
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = t20->vector;
+            m60.p.p4 = &t20->v;
             m60.p.p0 = p4af0;
             func_01B13CA0(&m60);
-            t20->vector[3] = 1.0f;
+            t20->v.w = 1.0f;
             vec40[0] = -0.5f;
             vec40[1] = 0.0f;
-            t20->vector[1] -= 5.0f;
+            t20->v.y -= 5.0f;
             vec40[2] = 0.0f;
             vec40[3] = 1.0f;
             func_002DD0C0(mat00, p5600->matrix);
@@ -456,19 +453,19 @@ retry:
             func_002DCE08(vec40, mat00, vec40);
             m60.p.p0 = t17;
             m60.p.p4 = &D_01B00F70;
-            t20->vector[0] += vec40[0];
-            t20->vector[2] += vec40[2];
+            t20->v.x += vec40[0];
+            t20->v.z += vec40[2];
             func_01B17A08(&m60);
             m60.component.object = p5210;
-            t17->vector[2] = 1.0f;
-            t17->vector[3] = 0.175f;
+            t17->v.z = 1.0f;
+            t17->v.w = 0.175f;
             m60.component.parent = &D_01B00F70;
-            m60.component.componentData = D_01B00D30;
+            m60.component.componentData = &D_01B00D30;
             m60.component.position = t20;
             m60.component.rotation = p5120;
             m60.component.scale = t17;
-            t17->vector[0] = 1.0f;
-            t17->vector[1] = 1.0f;
+            t17->v.x = 1.0f;
+            t17->v.y = 1.0f;
             func_01B197B8(&m60.component);
             m60.particle.object = particle;
             p5210->state = 1;
@@ -486,28 +483,28 @@ retry:
     case 30:
         if (s8->stateFrames >= 80) {
             ResourceNode *effect = &D_01B0AB50[1];
-            ObjVec20 *t18 = &D_01B04DC0[3];
+            P6Node30 *t18 = &D_01B04DC0[3];
             m60.p.p0 = &D_01B04DC0[2];
             D_01B0ACC0 = 160;
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = D_01B04DC0[2].vector;
+            m60.p.p4 = &D_01B04DC0[2].v;
             m60.p.p0 = p4af0;
             func_01B13BF8(&m60);
-            p4f70[-7].vector[3] = 1.0f;
+            p4f70[-7].v.w = 1.0f;
             m60.p.p0 = t18;
             m60.p.p4 = &D_01B00F70;
-            D_01B04DC0[2].vector[1] -= 3.0f;
+            D_01B04DC0[2].v.y -= 3.0f;
             func_01B17A08(&m60);
             m60.component.object = p5360;
-            t18->vector[0] = 1.0f;
-            t18->vector[3] = 0.35f;
-            m60.component.componentData = D_01B00D30;
+            t18->v.x = 1.0f;
+            t18->v.w = 0.35f;
+            m60.component.componentData = &D_01B00D30;
             m60.component.position = &D_01B04DC0[2];
             m60.component.rotation = p5120;
             m60.component.scale = t18;
-            t18->vector[2] = 1.0f;
-            t18->vector[1] = 1.0f;
+            t18->v.z = 1.0f;
+            t18->v.y = 1.0f;
             m60.component.parent = &D_01B00F70;
             func_01B197B8(&m60.component);
             m60.particle.object = p62d0;
@@ -543,23 +540,23 @@ retry:
     case 32:
         if (s8->stateFrames >= 90) {
             Msg60 *command = &m60;
-            command->p.p8 = D_01B04DC0;
-            command->p.p4 = D_01B00FB0;
-            command->p.pC = D_01B00D30;
-            command->p.p0 = &D_01B042B0;
-            func_01B121D0(command);
-            D_01B042B0.channels.targetColor[0] = 128.0f;
-            D_01B042B0.channels.targetColor[3] = 64.0f;
-            D_01B042B0.channels.currentScalar = 1.0f;
-            D_01B042B0.channels.targetScalar = 0.9f;
+            command->blur.position = D_01B04DC0;
+            command->blur.parent = D_01B00FB0;
+            command->blur.transform = &D_01B00D30;
+            command->blur.object = &D_01B042B0;
+            func_01B121D0(&command->blur);
+            D_01B042B0.fade.targetColor[0] = 128.0f;
+            D_01B042B0.fade.targetColor[3] = 64.0f;
+            D_01B042B0.fade.currentScalar = 1.0f;
+            D_01B042B0.fade.targetScalar = 0.9f;
             command->colorFade.object = &D_01B042B0;
             command->colorFade.scalarRate = 0.05f;
-            D_01B042B0.channels.currentColor[2] = 64.0f;
-            D_01B042B0.channels.currentColor[1] = 64.0f;
-            D_01B042B0.channels.currentColor[0] = 64.0f;
-            D_01B042B0.channels.currentColor[3] = 0.0f;
-            D_01B042B0.channels.targetColor[2] = 128.0f;
-            D_01B042B0.channels.targetColor[1] = 128.0f;
+            D_01B042B0.fade.currentColor[2] = 64.0f;
+            D_01B042B0.fade.currentColor[1] = 64.0f;
+            D_01B042B0.fade.currentColor[0] = 64.0f;
+            D_01B042B0.fade.currentColor[3] = 0.0f;
+            D_01B042B0.fade.targetColor[2] = 128.0f;
+            D_01B042B0.fade.targetColor[1] = 128.0f;
             command->colorFade.mode = 0;
             command->colorFade.colorRate = 0.05f;
             func_01B12890(&command->colorFade);
@@ -616,21 +613,21 @@ retry:
             command->p.p0 = p50c0;
             command->p.p4 = &D_01B00F70;
             func_01B17A08(command);
-            p50c0->vector[1] = 0.0f;
-            p50c0->vector[2] = -5.0f;
-            p50c0->vector[0] = 0.0f;
-            p50c0->vector[3] = 1.0f;
+            p50c0->v.y = 0.0f;
+            p50c0->v.z = -5.0f;
+            p50c0->v.x = 0.0f;
+            p50c0->v.w = 1.0f;
             command->p.p0 = p50f0;
             command->p.p4 = &D_01B00F70;
             func_01B17A08(command);
-            p50f0->vector[2] = 1.0f;
-            p50f0->vector[3] = 0.05f;
+            p50f0->v.z = 1.0f;
+            p50f0->v.w = 0.05f;
             command->component.position = p50c0;
             command->component.componentData = p5600;
             command->component.rotation = D_01B00D00;
             command->component.scale = p50f0;
-            p50f0->vector[0] = 1.0f;
-            p50f0->vector[1] = 1.0f;
+            p50f0->v.x = 1.0f;
+            p50f0->v.y = 1.0f;
             command->component.object = &D_01B05210[11];
             command->component.parent = &D_01B00F70;
             func_01B197B8(&command->component);
@@ -652,7 +649,7 @@ retry:
             m98 = &D_01B061D0[0];
             func_01B1C7E0(&m98);
             p5210->position = D_01B04610;
-            D_01B04DC0[1].vector[3] = 0.025f;
+            D_01B04DC0[1].v.w = 0.025f;
             command->particle.object = &D_01B061D0[0];
             command->particle.parent = D_01B00FB0;
             command->particle.transform = p5210;
@@ -685,18 +682,18 @@ retry:
         if (s8->stateFrames >= 33) {
             AnimationNode *particle = &D_01B061D0[2];
             ComponentTransformNode *transform = &D_01B05210[5];
-            ObjVec20 *position = &D_01B04DC0[6];
-            ObjVec20 *t19 = &p4f70[-5];
-            ObjVec20 *t23 = &D_01B04DC0[11];
+            P6Node30 *position = &D_01B04DC0[6];
+            P6Node30 *t19 = &p4f70[-5];
+            P6Node30 *t23 = &D_01B04DC0[11];
             AnimationNode *trailParticle = &D_01B061D0[3];
-            func_002DD0B0(D_01B04DC0[0].vector, D_01B04630);
+            func_002DD0B0(&D_01B04DC0[0].v, D_01B04630);
             m60.p.p0 = t19;
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
-            t19->vector[0] = 1.0f;
-            t19->vector[1] = 1.0f;
-            t19->vector[2] = 1.0f;
-            t19->vector[3] = 0.06f;
+            t19->v.x = 1.0f;
+            t19->v.y = 1.0f;
+            t19->v.z = 1.0f;
+            t19->v.w = 0.06f;
             m60.p.p0 = &D_01B05180;
             m60.p.p4 = &D_01B00F70;
             func_01B18B00(&m60);
@@ -705,7 +702,7 @@ retry:
             D_01B05180.w24 = p5120->w24 + 0x8000;
             D_01B05180.w28 = p5120->w28;
             m60.component.scale = t19;
-            m60.component.componentData = D_01B00D30;
+            m60.component.componentData = &D_01B00D30;
             m60.component.parent = &D_01B00F70;
             m60.component.position = D_01B04DC0;
             m60.component.rotation = &D_01B05180;
@@ -722,12 +719,12 @@ retry:
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.component.object = &D_01B05210[6];
-            t23->vector[3] = 0.06f;
-            m60.component.componentData = D_01B00D30;
+            t23->v.w = 0.06f;
+            m60.component.componentData = &D_01B00D30;
             m60.component.scale = t23;
-            t23->vector[0] = 1.0f;
-            t23->vector[1] = 1.0f;
-            t23->vector[2] = 1.0f;
+            t23->v.x = 1.0f;
+            t23->v.y = 1.0f;
+            t23->v.z = 1.0f;
             m60.component.parent = &D_01B00F70;
             m60.component.position = D_01B04610;
             m60.component.rotation = D_01B00D00;
@@ -754,10 +751,10 @@ retry:
             m60.p.p0 = position;
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
-            position->vector[0] = 0.0f;
-            position->vector[2] = 5.0f;
-            position->vector[1] = 0.0f;
-            position->vector[3] = 1.0f;
+            position->v.x = 0.0f;
+            position->v.z = 5.0f;
+            position->v.y = 0.0f;
+            position->v.w = 1.0f;
             m60.p.p0 = &D_01B05150;
             m60.p.p4 = &D_01B00F70;
             func_01B18B00(&m60);
@@ -768,13 +765,13 @@ retry:
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.component.componentData = p5360;
-            D_01B04DC0[7].vector[3] = 1.08f;
+            D_01B04DC0[7].v.w = 1.08f;
             m60.component.position = position;
             m60.component.rotation = &D_01B05150;
             m60.component.scale = &D_01B04DC0[7];
-            D_01B04DC0[7].vector[0] = 1.0f;
-            D_01B04DC0[7].vector[1] = 1.0f;
-            D_01B04DC0[7].vector[2] = 1.0f;
+            D_01B04DC0[7].v.x = 1.0f;
+            D_01B04DC0[7].v.y = 1.0f;
+            D_01B04DC0[7].v.z = 1.0f;
             m60.component.object = transform;
             m60.component.parent = &D_01B00F70;
             func_01B197B8(&m60.component);
@@ -860,7 +857,7 @@ retry:
             t19->values[0] = 120.0f;
             t19->values[1] = 0.5f;
             t19->values[2] = 60.0f;
-            ((ObjVec20 *)p5360->scale)->vector[3] = 0.126f;
+            ((P6Node30 *)p5360->scale)->v.w = 0.126f;
             *(void **)(D_01B04510 + 0x4C) = t19;
             p5360->position = p4c80;
             p5360->rotation = p5120;
@@ -899,7 +896,7 @@ retry:
             {
                 ResourceNodeInit *message = &m60.resource;
                 message->parent = &D_01B00F70;
-                message->source = D_01B00D30;
+                message->source = &D_01B00D30;
                 message->target = &D_01B04C80;
                 message->resource = D_01B00960;
                 message->index = 2;
@@ -925,14 +922,14 @@ retry:
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.component.parent = &D_01B00F70;
-            p5090->vector[3] = 0.060000002f;
-            m60.component.componentData = D_01B00D30;
+            p5090->v.w = 0.060000002f;
+            m60.component.componentData = &D_01B00D30;
             m60.component.position = p4cd0;
             m60.component.rotation = p5120;
             m60.component.scale = p5090;
-            p5090->vector[0] = 1.0f;
-            p5090->vector[1] = 1.0f;
-            p5090->vector[2] = 1.0f;
+            p5090->v.x = 1.0f;
+            p5090->v.y = 1.0f;
+            p5090->v.z = 1.0f;
             m60.component.object = p5f30;
             func_01B197B8(&m60.component);
             p5f30->state = 1;
@@ -958,7 +955,7 @@ retry:
         }
     case 73:
         s8->zStep *= 0.95f;
-        p4f70->vector[2] -= s8->zStep;
+        p4f70->v.z -= s8->zStep;
         if (s8->stateFrames >= 116) {
             s8->stateFrames = 0;
             s8->state = 20;
@@ -1000,9 +997,9 @@ retry:
 
     case 101:
         if (s8->stateFrames > 0) {
-            D_01B00FF0.vector[2] = -50.0f;
-            D_01B00FF0.vector[0] = 0.0f;
-            D_01B00FF0.vector[1] = -50.0f;
+            D_01B00FF0.v.z = -50.0f;
+            D_01B00FF0.v.x = 0.0f;
+            D_01B00FF0.v.y = -50.0f;
             func_001CE050(D_01B00B90, 0xDF);
             m60.w.p0 = p62d0;
             m60.w.w4 = 1;
@@ -1042,7 +1039,7 @@ retry:
             {
                 ResourceNodeInit *message = &m60.resource;
                 message->parent = &D_01B00F70;
-                message->source = D_01B00D30;
+                message->source = &D_01B00D30;
                 message->target = &D_01B04C80;
                 message->resource = D_01B00960;
                 message->index = 3;
@@ -1066,8 +1063,8 @@ retry:
         break;
 
     case 104:
-        p4f70->vector[1] += s8->yStep;
-        p4f70->vector[2] -= s8->zStep;
+        p4f70->v.y += s8->yStep;
+        p4f70->v.z -= s8->zStep;
         if (s8->stateFrames >= 30) {
             s8->state = 90;
             goto retry;
@@ -1075,19 +1072,19 @@ retry:
         break;
 
     case 80:
-        m60.p.p4 = p4f70->vector;
+        m60.p.p4 = &p4f70->v;
         m60.p.p0 = p4af0;
         func_01B13E28(&m60);
         D_01B0ACC0 = 800;
         p51b0->w20 = 0;
         s8->stateFrames = 0;
-        p4f70->vector[1] -= 60.0f;
-        p4f70->vector[2] += 160.0f;
+        p4f70->v.y -= 60.0f;
+        p4f70->v.z += 160.0f;
         s8->state++;
         break;
 
     case 81:
-        p4f70->vector[2] -= 6.0f;
+        p4f70->v.z -= 6.0f;
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
             s8->state = 90;
         }
@@ -1116,18 +1113,18 @@ retry:
         func_01B11C78(&mBC);
         mC0 = D_01B04510;
         func_01B11A98(&mC0);
-        D_01B00FF0.vector[2] = 30.0f;
-        D_01B00FF0.vector[0] = 0.0f;
-        D_01B00FF0.vector[1] = 0.0f;
+        D_01B00FF0.v.z = 30.0f;
+        D_01B00FF0.v.x = 0.0f;
+        D_01B00FF0.v.y = 0.0f;
         func_001CE050(D_01B00B90, 0xDF);
         Ch_MotionSetHokan(p4af0->chr, 0);
         mC4 = p4af0;
         func_01B13648(&mC4);
-        p4f70->vector[3] = 1.0f;
-        p4f70->vector[0] = -10.0f;
-        p4f70->vector[2] = -60.0f;
+        p4f70->v.w = 1.0f;
+        p4f70->v.x = -10.0f;
+        p4f70->v.z = -60.0f;
         p51b0->w20 = 0;
-        p4f70->vector[1] = 0.0f;
+        p4f70->v.y = 0.0f;
         func_001CE050(D_01B00B84, 0xB3);
         Ch_MotionSetHokan(p4b90->chr, 0);
         s8->stateFrames = 0;
@@ -1140,28 +1137,28 @@ retry:
             s32 *b78 = D_01B00B78;
             AnimationNode *particleCursor = &D_01B061D0[5];
             ComponentTransformNode *p5c90 = &D_01B05210[8];
-            ObjVec20 *p4f40 = &D_01B04DC0[8];
-            ObjVec20 *position = &p4f70[3];
+            P6Node30 *p4f40 = &D_01B04DC0[8];
+            P6Node30 *position = &p4f70[3];
             m60.p.p0 = p4f40;
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
-            p4f40->vector[2] = 1.0f;
-            p4f40->vector[3] = 0.05f;
-            p4f40->vector[1] = 1.0f;
-            p4f40->vector[0] = 1.0f;
+            p4f40->v.z = 1.0f;
+            p4f40->v.w = 0.05f;
+            p4f40->v.y = 1.0f;
+            p4f40->v.x = 1.0f;
             for (i = 0; i < 2; i++, b78++, position++, particleCursor++, p5c90++) {
                 m60.p.p0 = position;
                 m60.p.p4 = &D_01B00F70;
                 func_01B17A08(&m60);
-                m60.wp.p8 = position->vector;
+                m60.wp.p8 = &position->v;
                 m60.wp.w4 = *b78;
                 m60.wp.p0 = p4b90;
                 func_01B13AA8(&m60);
-                position->vector[3] = 1.0f;
+                position->v.w = 1.0f;
                 m60.component.object = p5c90;
                 m60.component.position = position;
                 m60.component.parent = &D_01B00F70;
-                m60.component.componentData = D_01B00D30;
+                m60.component.componentData = &D_01B00D30;
                 m60.component.rotation = D_01B00D00;
                 m60.component.scale = p4f40;
                 func_01B197B8(&m60.component);
@@ -1204,16 +1201,16 @@ retry:
             ResourceNode *effect = &D_01B0AB50[4];
             AnimationNodeInit *message = &m60.particle;
             D_01B04CD0.translation[1] = 2.5f;
-            D_01B04DC0[1].vector[3] = 0.122499995f;
-            D_01B04DC0[1].vector[2] = 1.0f;
+            D_01B04DC0[1].v.w = 0.122499995f;
+            D_01B04DC0[1].v.z = 1.0f;
             message->object = &D_01B061D0[0];
             message->parent = D_01B00FB0;
             message->resource = D_01B1EB7C;
             message->data = D_01B1EB50;
             message->index = 8;
             p5210->position = p4cd0;
-            D_01B04DC0[1].vector[0] = 1.0f;
-            D_01B04DC0[1].vector[1] = 1.0f;
+            D_01B04DC0[1].v.x = 1.0f;
+            D_01B04DC0[1].v.y = 1.0f;
             message->transform = p5210;
             func_01B1C790(message);
             {
