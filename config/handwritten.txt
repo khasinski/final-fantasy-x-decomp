@@ -96,7 +96,6 @@ func_0017BE90 mmi
 func_0017C1C8 mmi
 func_00181B48 cop2
 func_00181BC8 cop2
-func_00181C28 cop2,mmi
 func_001836E0 mmi
 func_00188F48 mmi
 func_0018C468 cop2,mmi

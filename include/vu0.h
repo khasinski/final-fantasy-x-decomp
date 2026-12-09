@@ -196,6 +196,10 @@
 /* or d, d, v kept in front of the branch that follows it (the same reason as VU0_OP_NR) */
 #define MIPS_ASM_OR_NR(d, v) __asm__ volatile(".set noreorder\n\tor %0, %0, %1\n\t.set reorder" : "+r"(d) : "r"(v))
 
+/* tier 1.5: load the four rows of a 4x4 matrix into vf1..vf4 (set-up for a run of vector transforms) */
+#define VU0_LOAD_MATRIX_ROWS(m) \
+    __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m) : "memory")
+
 /* Tier 1.5 (docs/ASM_POLICY.md): dst = a * b, 4x4 matrix product (the sceVu0MulMatrix body as one inline block).
  * Straight-line; the three pointers are compiler-chosen registers. */
 #define VU0_MUL_MATRIX(dst, a, b) \

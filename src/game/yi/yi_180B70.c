@@ -678,7 +678,493 @@ void func_00181BC8(float *m, float *v, int cnt)
     } while (n != 0);
 }
 
-INCLUDE_ASM("build/ee_asm/game/yi/yi_180B70", func_00181C28);
+extern YiVifCtx yiSplit_ctx __asm__("D_0030EE10");
+/* DEBT(FAKE): the original translation unit defined this object itself, so the assembler knew it was not small
+ * data when func_00181C28 was assembled.  Here it is an undefined external, and for those the assembler emits `la`
+ * as a relaxable frag; a backward branch to a label right in front of such a frag is then mistaken for an R5900
+ * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
+ * the file) before the function avoids that; it emits no code or data. */
+__asm__(".extern D_0030EE10, 0x4090");
+extern u32 yiSplit_pkt __asm__("D_0030EE00");
+void *yiSplit_alloc(int) __asm__("func_0017DC30");
+void yiSplit_free(void *) __asm__("func_0017DC70");
+void yiSplit_func_002DCE08(void *, void *, void *) __asm__("func_002DCE08");
+
+static inline int yiSplit_in_tri(float *a, float *b, float *c, float *p)
+{
+    float bx = b[0] - a[0];
+    float cz = c[2] - a[2];
+    float bz = b[2] - a[2];
+    float cx = c[0] - a[0];
+    float det = bx * cz - bz * cx;
+    float px = p[0] - a[0];
+    float pz = p[2] - a[2];
+    float u = cz * px - cx * pz;
+    float v = -bz * px + bx * pz;
+
+    if (u > 0.0f && v > 0.0f && u + v < det) {
+        return 1;
+    }
+    if (u < 0.0f && v < 0.0f && det < u + v) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline void yiSplit_rect(float (*r)[4], float *min, float *max)
+{
+    r[0][0] = min[0]; r[0][2] = min[2];
+    r[1][0] = max[0]; r[1][2] = min[2];
+    r[2][0] = max[0]; r[2][2] = max[2];
+    r[3][0] = min[0]; r[3][2] = max[2];
+    r[4][0] = min[0]; r[4][2] = min[2];
+}
+
+typedef struct { float x, y, z, w; } YiSplitVec;
+
+static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *mtx, YiVuQ *v, int colour)
+{
+    int i;
+    YiSplitVec *tri = (YiSplitVec *)&pts[5];
+
+    yiSplit_rect(pts, min, max);
+    if (mtx != 0) {
+        for (i = 0; i < 3; i++) {
+            v[i].w[3] = 0x3F800000;
+            yiSplit_func_002DCE08(&tri[i], mtx, &v[i]);
+        }
+    } else {
+        YiSplitVec *d = tri;
+
+        if (colour) {
+            /* DEBT(FAKE): in the untextured path the original keeps a block-local copy of the destination pointer
+             * (lw v0; move a0,v0) that copy propagation removes here; the empty asm keeps the copy alive. */
+            __asm__("" : "=r"(d) : "0"(tri));
+        }
+        for (i = 0; i < 3; i++) {
+            d[i].x = v[i].w[0];
+            d[i].y = v[i].w[1];
+            d[i].z = v[i].w[2];
+            d[i].w = v[i].w[3];
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (yiSplit_in_tri(pts[0], pts[1], pts[2], pts[5 + i])) {
+            return 1;
+        }
+        if (yiSplit_in_tri(pts[2], pts[3], pts[4], pts[5 + i])) {
+            return 1;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (yiSplit_in_tri(pts[5], pts[6], pts[7], pts[i])) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1, u32 *size2, float *mtx, float *min, float *max, int flag)
+{
+    YiOmdHdr hdr;
+    YiOmdSub2 sub;
+    YiOmdColTri ct;
+    YiOmdTexTri tt;
+    u8 pad80[0x20]; /* unused 0x20 bytes of the original frame */
+    float pts[8][4];
+    YiOmdSub2 *subp2;
+    YiOmdSub2 *subp1;
+    u8 *vbase2;
+    u8 *vout2;
+    u8 *p2;
+    int started2;
+    u8 *vbase1;
+    u8 *vout1;
+    u8 *p1;
+    int started1;
+    u32 *vptr;
+    int rem;
+    u32 col_idx;
+    u32 uv_idx;
+    int has_tex;
+    YiVuQ *vu;
+    u32 pos_idx;
+    u32 k;
+    u32 i;
+    int j;
+    int n;
+    int total;
+    u32 t;
+    u8 *q;
+    YiVifCtx *ctx;
+
+    if (mtx != 0) {
+        VU0_LOAD_MATRIX_ROWS(mtx);
+    }
+    p1 = (u8 *)dst1;
+    p2 = (u8 *)dst2;
+    total = 0;
+    for (t = (u32)node; t != 0; t = *(u32 *)(t + 0x54)) {
+        total += *(u32 *)(t + 0x48);
+    }
+    vbase2 = yiSplit_alloc(total << 4);
+    vout2 = vbase2;
+    if (vbase2 == 0) {
+        hdr.w00 = 0x400;
+        hdr.w0C = 0;
+        hdr.w08 = 0;
+        hdr.w04 = 0;
+        hdr.h14 = 0;
+        hdr.h12 = 0;
+        hdr.h10 = 0;
+        hdr.w1C = 0;
+        if (*size1 < 0x20) {
+            BREAK();
+        }
+        memcpy(p1, &hdr, 0x20);
+        if (*size2 < 0x20) {
+            BREAK();
+        }
+        memcpy(p2, &hdr, 0x20);
+        return 0;
+    }
+    vbase1 = yiSplit_alloc(total << 4);
+    vout1 = vbase1;
+    if (vbase1 == 0) {
+        hdr.w00 = 0x400;
+        hdr.w0C = 0;
+        hdr.w08 = 0;
+        hdr.w04 = 0;
+        hdr.h14 = 0;
+        hdr.h12 = 0;
+        hdr.h10 = 0;
+        hdr.w1C = 0;
+        if (*size1 < 0x20) {
+            BREAK();
+        }
+        memcpy(p1, &hdr, 0x20);
+        if (*size2 < 0x20) {
+            BREAK();
+        }
+        memcpy(p2, &hdr, 0x20);
+        return 0;
+    }
+    func_00180B70((R2Big4000 *)&yiSplit_ctx);
+    ctx = &yiSplit_ctx;
+    hdr.w00 = 0x400;
+    hdr.w04 = 0x20;
+    hdr.w0C = 0;
+    hdr.w08 = 0;
+    hdr.h14 = 0;
+    hdr.h12 = 0;
+    hdr.h10 = 0;
+    hdr.w1C = 0;
+    if (*size1 < 0x20) {
+        BREAK();
+    }
+    memcpy(dst1, &hdr, 0x20);
+    p1 = (u8 *)dst1 + 0x20;
+    if (*size2 < 0x20) {
+        BREAK();
+    }
+    memcpy(dst2, &hdr, 0x20);
+    p2 = (u8 *)dst2 + 0x20;
+    if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
+        BREAK();
+    }
+    if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
+        BREAK();
+    }
+    for (; node != 0; node = *(u8 **)(node + 0x54)) {
+        vptr = *(u32 **)(node + 0x44);
+        rem = *(u32 *)(node + 0x48) * 4;
+        n = yiExecVIFpacket(ctx, &yiSplit_pkt, 4);
+        subp1 = (YiOmdSub2 *)p1;
+        rem -= n;
+        vptr += n;
+        sub.b01 = 0x20;
+        sub.b00 = 0;
+        sub.h02 = 0;
+        sub.w08 = 0;
+        sub.w0C = 0;
+        sub.w10 = 0;
+        sub.w14 = 0;
+        if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+            BREAK();
+        }
+        dst1->h10++;
+        memcpy(p1, &sub, 0x20);
+        p1 += 0x20;
+        subp2 = (YiOmdSub2 *)p2;
+        if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+            BREAK();
+        }
+        dst2->h10++;
+        memcpy(p2, &sub, 0x20);
+        p2 += 0x20;
+        if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
+            BREAK();
+        }
+        if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
+            BREAK();
+        }
+        started1 = 0;
+        started2 = 0;
+        has_tex = 0;
+        while (rem > 0) {
+            if (flag == 0) {
+                t = (u32)(((p1 - (u8 *)dst1) >> 2) * 4 + (s16)dst1->h12 * 16 + 0x6B0) >> 2;
+                if (*size1 <= t) {
+                    break;
+                }
+                t = (u32)(((p2 - (u8 *)dst2) >> 2) * 4 + (s16)dst2->h12 * 16 + 0x6B0) >> 2;
+                if (*size2 <= t) {
+                    break;
+                }
+            }
+            n = yiExecVIFpacket(ctx, vptr, rem);
+            rem -= n;
+            vptr += n;
+            vu = &ctx->vu[ctx->top];
+            if (vu[2].w[0] != 0) {
+                sub.b01 = 0x22;
+                sub.b00 = 0;
+                sub.h02 = 0;
+                sub.w08 = vu[3].w[0];
+                sub.w0C = vu[3].w[1];
+                if (vu[4].w[2] == 0) {
+                    sub.w10 = vu[3].w[0];
+                    sub.w14 = vu[3].w[1];
+                } else {
+                    sub.w10 = vu[4].w[0];
+                    sub.w14 = vu[4].w[1];
+                }
+                has_tex = 1;
+                started1 = 0;
+                started2 = 0;
+                sub.q18 = vu[5].w[0] | ((u64)vu[5].w[1] << 32);
+            }
+            col_idx = 0xA;
+            uv_idx = vu[0].w[0] * 3 + 0xA;
+            pos_idx = vu[0].w[0] * 6 + 0xA;
+            if (vu[0].w[0] >= 0x16 || vu[0].w[0] == 0) {
+                BREAK();
+            }
+            if (has_tex != 0) {
+                for (i = 0; i < vu[0].w[0]; i++) {
+                    YiVuQ *pc;
+                    YiVuQ *pv;
+
+                    tt.pad12 = 0;
+                    for (k = col_idx; k < col_idx + 3; k++) {
+                        vu[k].w[3] = 0x7F;
+                    }
+                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    tt.rgba[0][0] = pc[0].w[0]; tt.rgba[0][1] = pc[0].w[1]; tt.rgba[0][2] = pc[0].w[2]; tt.rgba[0][3] = pc[0].w[3];
+                    tt.rgba[1][0] = pc[1].w[0]; tt.rgba[1][1] = pc[1].w[1]; tt.rgba[1][2] = pc[1].w[2]; tt.rgba[1][3] = pc[1].w[3];
+                    tt.rgba[2][0] = pc[2].w[0]; tt.rgba[2][1] = pc[2].w[1]; tt.rgba[2][2] = pc[2].w[2]; tt.rgba[2][3] = pc[2].w[3];
+                    col_idx += 3;
+                    tt.uv[0][0] = vu[uv_idx].w[0]; tt.uv[0][1] = vu[uv_idx].w[1];
+                    tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
+                    tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
+                    uv_idx += 3;
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    if (yiSplit_clip(pts, min, max, mtx, pv, 0)) {
+                        tt.idx[0] = dst1->h12++;
+                        tt.idx[1] = dst1->h12++;
+                        tt.idx[2] = dst1->h12++;
+                        for (j = 0; j < 3; j++) {
+                            ((u32 *)vout1)[0] = vu[pos_idx].w[0];
+                            ((u32 *)vout1)[1] = vu[pos_idx].w[1];
+                            ((u32 *)vout1)[2] = vu[pos_idx].w[2];
+                            pos_idx++;
+                            vout1 += 0x10;
+                        }
+                        if (started1 == 0) {
+                            subp1 = (YiOmdSub2 *)p1;
+                            if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+                                BREAK();
+                            }
+                            started1 = 1;
+                            dst1->h10++;
+                            memcpy(p1, &sub, 0x20);
+                            p1 += 0x20;
+                        }
+                        if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+                            BREAK();
+                        }
+                        dst1->h10++;
+                        subp1->h02++;
+                        memcpy(p1, &tt, 0x20);
+                        p1 += 0x20;
+                        if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
+                            BREAK();
+                        }
+                    } else {
+                        /* DEBT(ORDER): the pointer behind the next record is kept in its own variable so that it is
+                         * advanced right after p2 (addiu before the p2 - dst2 subtraction); plain `p2 += 0x20`
+                         * twice gives the same values with the two instructions swapped. */
+                        u8 *e2 = p2 + 0x20;
+
+                        tt.idx[0] = dst2->h12++;
+                        tt.idx[1] = dst2->h12++;
+                        tt.idx[2] = dst2->h12++;
+                        for (j = 0; j < 3; j++) {
+                            ((u32 *)vout2)[0] = vu[pos_idx].w[0];
+                            ((u32 *)vout2)[1] = vu[pos_idx].w[1];
+                            ((u32 *)vout2)[2] = vu[pos_idx].w[2];
+                            pos_idx++;
+                            vout2 += 0x10;
+                        }
+                        if (started2 == 0) {
+                            subp2 = (YiOmdSub2 *)p2;
+                            if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+                                BREAK();
+                            }
+                            started2 = 1;
+                            dst2->h10++;
+                            memcpy(p2, &sub, 0x20);
+                            p2 = e2;
+                            e2 += 0x20;
+                        }
+                        if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+                            BREAK();
+                        }
+                        dst2->h10++;
+                        subp2->h02++;
+                        memcpy(p2, &tt, 0x20);
+                        p2 = e2;
+                        if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
+                            BREAK();
+                        }
+                    }
+                }
+            } else {
+                for (i = 0; i < vu[0].w[0]; i++) {
+                    YiVuQ *pc;
+                    YiVuQ *pv;
+
+                    ct.pad12 = 0;
+                    for (k = col_idx; k < col_idx + 3; k++) {
+                        vu[k].w[3] = 0x80;
+                    }
+                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    ct.rgba[0][0] = pc[0].w[0]; ct.rgba[0][1] = pc[0].w[1]; ct.rgba[0][2] = pc[0].w[2]; ct.rgba[0][3] = pc[0].w[3];
+                    ct.rgba[1][0] = pc[1].w[0]; ct.rgba[1][1] = pc[1].w[1]; ct.rgba[1][2] = pc[1].w[2]; ct.rgba[1][3] = pc[1].w[3];
+                    ct.rgba[2][0] = pc[2].w[0]; ct.rgba[2][1] = pc[2].w[1]; ct.rgba[2][2] = pc[2].w[2]; ct.rgba[2][3] = pc[2].w[3];
+                    col_idx += 3;
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    if (yiSplit_clip(pts, min, max, mtx, pv, 1)) {
+                        ct.idx[0] = dst1->h12++;
+                        ct.idx[1] = dst1->h12++;
+                        ct.idx[2] = dst1->h12++;
+                        for (j = 0; j < 3; j++) {
+                            ((u32 *)vout1)[0] = vu[pos_idx].w[0];
+                            ((u32 *)vout1)[1] = vu[pos_idx].w[1];
+                            ((u32 *)vout1)[2] = vu[pos_idx].w[2];
+                            pos_idx++;
+                            vout1 += 0x10;
+                        }
+                        if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x14)) {
+                            BREAK();
+                        }
+                        dst1->h10++;
+                        subp1->h02++;
+                        memcpy(p1, &ct, 0x14);
+                        p1 += 0x14;
+                        if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
+                            BREAK();
+                        }
+                    } else {
+                        ct.idx[0] = dst2->h12++;
+                        ct.idx[1] = dst2->h12++;
+                        ct.idx[2] = dst2->h12++;
+                        for (j = 0; j < 3; j++) {
+                            ((u32 *)vout2)[0] = vu[pos_idx].w[0];
+                            ((u32 *)vout2)[1] = vu[pos_idx].w[1];
+                            ((u32 *)vout2)[2] = vu[pos_idx].w[2];
+                            pos_idx++;
+                            vout2 += 0x10;
+                        }
+                        if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x14)) {
+                            BREAK();
+                        }
+                        dst2->h10++;
+                        subp2->h02++;
+                        memcpy(p2, &ct, 0x14);
+                        p2 += 0x14;
+                        if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
+                            BREAK();
+                        }
+                    }
+                }
+            }
+        }
+    }
+    sub.b01 = -1;
+    sub.h02 = 0;
+    sub.w08 = 0;
+    sub.w0C = 0;
+    sub.w10 = 0;
+    sub.w14 = 0;
+    if (*size1 < (u32)((p1 - (u8 *)dst1) + 0x20)) {
+        BREAK();
+    }
+    dst1->h10++;
+    memcpy(p1, &sub, 0x20);
+    p1 += 0x20;
+    if (*size2 < (u32)((p2 - (u8 *)dst2) + 0x20)) {
+        BREAK();
+    }
+    dst2->h10++;
+    memcpy(p2, &sub, 0x20);
+    p2 += 0x20;
+    if (*size1 < (u32)((u32 *)p1 - (u32 *)dst1)) {
+        BREAK();
+    }
+    if (*size1 < (u32)((u32 *)p2 - (u32 *)dst2)) {
+        BREAK();
+    }
+    if (*size1 < (u32)(((u32 *)p1 - (u32 *)dst1) + (s16)dst1->h12 * 4)) {
+        BREAK();
+    }
+    dst1->w08 = ((u32 *)p1 - (u32 *)dst1) << 2;
+    q = p1;
+    vout1 = vbase1;
+    for (i = 0; (int)i < (s16)dst1->h12; i++) {
+        ((u32 *)q)[0] = ((u32 *)vout1)[0];
+        ((u32 *)q)[1] = ((u32 *)vout1)[1];
+        ((u32 *)q)[2] = ((u32 *)vout1)[2];
+        ((u32 *)q)[3] = 0x3F800000;
+        if (mtx != 0) {
+            yiSplit_func_002DCE08(q, mtx, q);
+        }
+        vout1 += 0x10;
+        q += 0x10;
+    }
+    *size1 = ((u32 *)p1 - (u32 *)dst1) + (s16)dst1->h12 * 4;
+    if (*size2 < (u32)(((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4)) {
+        BREAK();
+    }
+    dst2->w08 = ((u32 *)p2 - (u32 *)dst2) << 2;
+    q = p2;
+    vout2 = vbase2;
+    for (i = 0; (int)i < (s16)dst2->h12; i++) {
+        ((u32 *)q)[0] = ((u32 *)vout2)[0];
+        ((u32 *)q)[1] = ((u32 *)vout2)[1];
+        ((u32 *)q)[2] = ((u32 *)vout2)[2];
+        ((u32 *)q)[3] = 0x3F800000;
+        if (mtx != 0) {
+            yiSplit_func_002DCE08(q, mtx, q);
+        }
+        vout2 += 0x10;
+        q += 0x10;
+    }
+    *size2 = ((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4;
+    yiSplit_free(vbase2);
+    yiSplit_free(vbase1);
+    return 0;
+}
 
 INCLUDE_ASM("build/ee_asm/game/yi/yi_180B70", func_001836E0);
 
@@ -697,7 +1183,6 @@ typedef struct {
 
 void func_002DD068(float *dst, float *src, float s);
 void func_001836E0(void *, void *, void *, u32 *, void *, float *, float *, int);
-void func_00181C28(void *, void *, void *, void *, u32 *, u32 *, void *, float *, float *, int);
 
 int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *t1, float *t2, float *t3, int sp140) {
     float min[4];
@@ -803,7 +1288,7 @@ int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *
     } else {
         sz1 = a2 >> 2;
         sz2 = t0 >> 2;
-        func_00181C28(a0, head, a1, a3, &sz1, &sz2, t1, min, max, sp140);
+        func_00181C28(a0, head, (YiOmdHdr *)a1, (YiOmdHdr *)a3, &sz1, &sz2, t1, min, max, sp140);
     }
     return cnt;
 }
