@@ -307,7 +307,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
                 depth = shard_depth(out, xyz_mask, s);
 
                 /* Append this DMA packet to the bucket and link to the next bucket. */
-                head = s->buckets + depth;
+                /* DEBT(FAKE): The handwritten packet loop traps on signed bucket-address overflow. */
+                __asm__ volatile("add %0, %1, %2" : "=r"(head) : "r"(s->buckets), "r"(depth * sizeof(*head)));
                 prev = head->last;
                 head->last = &out->header.dma.chain;
                 prev->next = out;
