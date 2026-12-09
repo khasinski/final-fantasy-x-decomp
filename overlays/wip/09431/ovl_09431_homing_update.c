@@ -17,12 +17,13 @@ typedef struct {
     u8 trackingComponent[0x150];
     float blend;
     u8 pad414[0xC];
-    u8 impactDrawable[0xE8];
-    u32 impactFlags;
-    u8 pad50C[0x14];
+    P6PartObj impactDrawable;
     u8 drawableComponent[0x30];
     PositionTrail trail;
 } Effect;
+
+typedef char CheckImpactOffset[(offsetof(Effect, impactDrawable) == 0x420) ? 1 : -1];
+typedef char CheckTrailOffset[(offsetof(Effect, trail) == 0x550) ? 1 : -1];
 
 typedef struct {
     void *node;
@@ -40,11 +41,15 @@ typedef struct {
 } ImpactRangeUpdate;
 
 typedef union {
+    struct {
+        void *prefix[4];
+        P6PartArg part;
+    } create;
     ImpactRangeUpdate impact;
     void *p[12];
 } Message;
 
-extern void *D_01B2E0D4;
+extern P6PartRes *D_01B2E0D4;
 extern u8 D_01B00B28[], D_01B2E0A8[];
 extern float func_001ACED8(void);
 extern void func_002DCE08(void *, void *, void *);
@@ -61,7 +66,7 @@ extern void func_01B26DB8(void *);
 extern void func_01B26CC0(void *);
 extern void func_01B27F20(void *);
 extern void func_01B27E78(void *);
-extern void func_01B2BC98(void *);
+extern void func_01B2BC98(P6PartArg *);
 extern void func_01B1EC60(ImpactRangeUpdate *);
 extern void func_01B28DB8(void *);
 extern void func_01B28D10(void *);
@@ -186,34 +191,33 @@ again:
         parts[5] = &obj->angularVelocity;
         func_01B27E78(&parts[5]);
         {
-            void **create;
-            /* DEBT(REG): Keep impact in $3 for the assignment from &msg. */
-            register ImpactRangeUpdate *impact __asm__("$3");
+            P6PartArg *create;
+            ImpactRangeUpdate *impact;
             float factor = ((func_001ACED8() - 0.99f) * 0.8f + 0.4f) * 1000.0f;
             /* DEBT(REG): Keep resource in $9 for the assignment from D_01B2E0D4. */
-            register void *resource __asm__("$9");
+            register P6PartRes *resource __asm__("$9");
             float newScale = obj->scale.v.w * factor;
             void *type;
             /* DEBT(REG): Keep part in $7 for the assignment from &obj->transform. */
             register void *part __asm__("$7");
             /* DEBT(REG): Keep descriptor in $6 for the assignment from D_01B2E0A8. */
             register void *descriptor __asm__("$6");
-            /* DEBT(REG): Keep count in $8 for the assignment from 5. */
-            register int count __asm__("$8");
+            /* DEBT(REG): Keep the particle index in $8 through initialization. */
+            register int particleIndex __asm__("$8");
             resource = D_01B2E0D4;
             /* DEBT(ORDER): Keep resource live across this point. */
             __asm__("" : "+r"(resource));
-            msg.p[7] = resource;
-            create = &msg.p[4];
-            count = 5;
+            msg.create.part.res = resource;
+            create = &msg.create.part;
+            particleIndex = 5;
             part = &obj->transform;
             /* DEBT(ORDER): Keep part live across this point. */
             __asm__("" : "+r"(part));
             {
-                void *node = obj->impactDrawable;
+                P6PartObj *node = &obj->impactDrawable;
                 /* DEBT(ORDER): Keep node live across this point. */
                 __asm__("" : "+r"(node));
-                msg.p[4] = node;
+                msg.create.part.obj = node;
             }
             /* DEBT(ORDER): Keep create live across this point. */
             __asm__("" : "+r"(create));
@@ -223,10 +227,10 @@ again:
             descriptor = D_01B2E0A8;
             /* DEBT(ORDER): Require descriptor at this point to constrain instruction scheduling. */
             __asm__("" : : "r"(descriptor));
-            msg.p[6] = part;
-            create[1] = type;
-            create[4] = descriptor;
-            ((int *)create)[5] = count;
+            msg.create.part.w08 = (int)part;
+            create->val = (int)type;
+            create->w10 = (int)descriptor;
+            create->idx = particleIndex;
             obj->scale.v.w = newScale;
             func_01B2BC98(create);
             distance = obj->scale.v.w;
@@ -251,7 +255,7 @@ again:
         }
         break;
     case 0x1000:
-        if ((obj->impactFlags & 4) && (obj->trail.state & 0x2000)) {
+        if ((obj->impactDrawable.flags & 4) && (obj->trail.state & 0x2000)) {
             parts[6] = &obj->transform;
             func_01B28DB8(&parts[6]);
             parts[7] = &obj->transform;
