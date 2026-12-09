@@ -36,7 +36,8 @@ extern void SET_TIMER(int, int), BEGIN_SHARDS(void), END_SHARDS(void);
 extern void *func_002B49A0(void *, int, int);
 extern void func_002DD128(Matrix), func_002DD1C8(Matrix, Matrix, float), func_002DD270(Matrix, Matrix, float),
     func_002DD318(Matrix, Matrix, float);
-extern void DRAW_SHARD(void *, void *, Matrix, Matrix, u64, u64, int, int, int, int, float, float);
+struct OmdH;
+extern void DRAW_SHARD(struct OmdH *, struct OmdH *, Matrix, Matrix, u64, u64, int, int, int, int, float, float);
 extern int func_002EFD78(void);
 extern float func_002B3DB0(float), func_002B3DF8(float);
 extern ShardParticle *ALLOC_PARTICLE(void);
@@ -128,7 +129,7 @@ void UPDATE_SHARDS(void)
         Shard *s = &w->shards[i];
         int alpha = 128, c1 = s->color1, c2 = s->color2;
         float k = 1.f;
-        void *mesh, *pass;
+        struct OmdH *mesh, *pass;
         if (s->delay > 0)
             --s->delay;
         else {
