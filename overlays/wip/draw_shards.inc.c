@@ -224,16 +224,17 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
         s->tag[3].d[1] = blend;
         s->tag[5].q = env;
     }
+    /* GS CLAMP_1 repeats both texture axes when bit 2 is set. */
     if (set->w00 & 4)
         s->tag[6].d[0] = 0;
     else {
-        int test = 5;
-        s->tag[6].d[0] = test;
+        int clampBothAxes = 5;
+        s->tag[6].d[0] = clampBothAxes;
     }
     s->buckets = D_006F3B20;
-    s->tag[6].d[1] = 8;
     first = set->shard;
     count = set->count;
+    s->tag[6].d[1] = 8;
     for (index = 0; index < count; ++index) {
         p = first + index;
         if (!thread->freeze) {
