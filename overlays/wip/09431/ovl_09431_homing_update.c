@@ -29,9 +29,18 @@ typedef struct {
     Effect *effect;
 } Update;
 
+/* 1EC60 stores the first value and the end-minus-start delta of each
+ * range on the owner, then uses the final word to enable flag bit 1. */
+typedef struct {
+    void *owner;
+    float firstStart, firstEnd;
+    float secondStart, secondEnd;
+    float duration;
+    int enableSecondFlag;
+} ImpactRangeUpdate;
+
 typedef union {
-    int i[12];
-    float f[12];
+    ImpactRangeUpdate impact;
     void *p[12];
 } Message;
 
@@ -53,7 +62,7 @@ extern void func_01B26CC0(void *);
 extern void func_01B27F20(void *);
 extern void func_01B27E78(void *);
 extern void func_01B2BC98(void *);
-extern void func_01B1EC60(void *);
+extern void func_01B1EC60(ImpactRangeUpdate *);
 extern void func_01B28DB8(void *);
 extern void func_01B28D10(void *);
 extern void func_01B27968(void *);
@@ -179,7 +188,7 @@ again:
         {
             void **create;
             /* DEBT(REG): Keep impact in $3 for the assignment from &msg. */
-            register Message *impact __asm__("$3");
+            register ImpactRangeUpdate *impact __asm__("$3");
             float factor = ((func_001ACED8() - 0.99f) * 0.8f + 0.4f) * 1000.0f;
             /* DEBT(REG): Keep resource in $9 for the assignment from D_01B2E0D4. */
             register void *resource __asm__("$9");
@@ -221,14 +230,14 @@ again:
             obj->scale.v.w = newScale;
             func_01B2BC98(create);
             distance = obj->scale.v.w;
-            impact = &msg;
-            msg.f[2] = distance * 3.0f;
-            msg.f[3] = distance * 3.0f;
-            msg.f[4] = distance * 7.0f;
-            msg.f[1] = distance;
-            msg.p[0] = obj->owner;
-            impact->f[5] = 20.0f;
-            msg.i[6] = 0;
+            impact = &msg.impact;
+            msg.impact.firstEnd = distance * 3.0f;
+            msg.impact.secondStart = distance * 3.0f;
+            msg.impact.secondEnd = distance * 7.0f;
+            msg.impact.firstStart = distance;
+            msg.impact.owner = obj->owner;
+            impact->duration = 20.0f;
+            msg.impact.enableSecondFlag = 0;
             func_01B1EC60(impact);
         }
         obj->timer = 20;
