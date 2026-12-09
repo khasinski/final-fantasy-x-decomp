@@ -6,6 +6,13 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
+typedef struct OpChain10 {
+    u32 tag;
+    void *next;
+    struct OpChain10 *last;
+    u32 padC;
+} OpChain10;
+
 /* DEBT(NAME): object with an operation table at +0x350 (opu_part_kill) */
 typedef struct V6Ops {
     u8 pad[0x54];

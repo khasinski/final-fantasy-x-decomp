@@ -2,16 +2,8 @@
 #include "ffx/v6.h"
 #include "vu0.h"
 
-/* The ordering-table sentinel and packet tags share the resident OpChain10 layout. */
-typedef struct DrawBucket {
-    u32 tag;
-    void *next;
-    struct DrawBucket *last;
-    u32 reserved;
-} DrawBucket;
-
 typedef union {
-    DrawBucket chain;
+    OpChain10 chain;
     u_long128 q;
     u_long64 d[2];
     u32 w[4];
@@ -33,7 +25,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[16];
-    DrawBucket *buckets;
+    OpChain10 *buckets;
     u8 pad14[12];
     ShardPacket *packet;
     int count, drawn;
@@ -48,7 +40,7 @@ typedef struct {
         Word clamp;
     } setup;
 } Scratch;
-extern DrawBucket D_006F3B20[];
+extern OpChain10 D_006F3B20[];
 extern u32 D_006F2E60[];
 extern float D_004F4610[];
 extern void func_002B5348(void *, void *, void *, void *);
@@ -307,7 +299,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
             if (life > 0) {
                 int depth;
 
-                DrawBucket *head, *prev;
+                OpChain10 *head, *prev;
                 shard_vertices(p, life);
                 shard_material(p, out, uv_mask, one);
                 depth = shard_depth(out, xyz_mask, s);

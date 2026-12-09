@@ -627,140 +627,80 @@ void func_002B29D8(void) {
     _m2c_func_002B29D8_D_00703C50 = 0x70000000;
 }
 
-typedef struct OpChain10 {
-    u32 tag;
-    void *next;
-    struct OpChain10 *last;
-    u32 padC;
-} OpChain10;
-
 extern OpChain10 _chain_D_006F3A20[] __asm__("D_006F3A20");
 extern OpChain10 _chain_D_00703B60[] __asm__("D_00703B60");
 extern OpChain10 _chain_D_006F3B20[] __asm__("D_006F3B20");
 extern OpChain10 _chain_D_006F3960[] __asm__("D_006F3960");
 
-void func_002B2A28(OpChain10 *pkt, int qwc, int prio)
+static inline int init_ordered_packet(OpChain10 *pkt, int qwc, int prio)
 {
+    /* DEBT(REG): Keep the working priority and its scaled offset in v1. */
     register int p __asm__("$3") = prio;
+    /* DEBT(REG): The lower clamp updates the incoming priority in a2. */
     register int r_prio __asm__("$6") = prio;
-    register OpChain10 *head __asm__("$2");
-    register OpChain10 *last __asm__("$5");
-
+    /* DEBT(FAKE): Keep both priority copies live while setting the packet tag. */
     __asm__("" : "+r"(p), "+r"(r_prio));
     MMI_SQ_ZERO(0x0, pkt);
     pkt->tag = (qwc - 1) | 0x20000000;
+    /* DEBT(ORDER): Store the tag before clamping the bucket index. */
     __asm__ volatile("" : : : "memory");
     if (p <= 0) {
         r_prio = 0;
     }
     p = r_prio;
+    /* DEBT(FAKE): Preserve the separate lower and upper clamps. */
     __asm__("" : "+r"(p));
-    head = _chain_D_006F3A20;
-    if (p >= 0x10) {
-        p = 0xF;
+    return p;
+}
+
+static inline void link_ordered_packet(OpChain10 *pkt, int priority, OpChain10 *table, int limit)
+{
+    /* DEBT(REG): Scale the bucket index in v1. */
+    register int p __asm__("$3") = priority;
+    /* DEBT(REG): Form the bucket address in v0. */
+    register OpChain10 *head __asm__("$2");
+    /* DEBT(REG): Reuse a1 for the tail once the packet length is stored. */
+    register OpChain10 *last __asm__("$5");
+
+    head = table;
+    if (p >= limit) {
+        p = limit - 1;
     }
     p <<= 4;
     head = (OpChain10 *)(p + (int)head);
-    __asm__("" : : "r"(p));
+
     last = head->last;
     last->next = pkt;
+    /* DEBT(ORDER): Link the previous tail before setting the new packet link. */
     __asm__ volatile("" : : : "memory");
     pkt->next = head + 1;
+    /* DEBT(ORDER): Set the successor before publishing the new tail. */
     __asm__ volatile("" : : : "memory");
     head->last = pkt;
+}
+
+void func_002B2A28(OpChain10 *pkt, int qwc, int prio)
+{
+    int priority = init_ordered_packet(pkt, qwc, prio);
+    link_ordered_packet(pkt, priority, _chain_D_006F3A20, 0x10);
 }
 
 void func_002B2A80(OpChain10 *pkt, int qwc, int prio)
 {
-    register int p __asm__("$3") = prio;
-    register int r_prio __asm__("$6") = prio;
-    register OpChain10 *head __asm__("$2");
-    register OpChain10 *last __asm__("$5");
-
-    __asm__("" : "+r"(p), "+r"(r_prio));
-    MMI_SQ_ZERO(0x0, pkt);
-    pkt->tag = (qwc - 1) | 0x20000000;
-    __asm__ volatile("" : : : "memory");
-    if (p <= 0) {
-        r_prio = 0;
-    }
-    p = r_prio;
-    __asm__("" : "+r"(p));
-    head = _chain_D_00703B60;
-    if (p >= 0xF) {
-        p = 0xE;
-    }
-    p <<= 4;
-    head = (OpChain10 *)(p + (int)head);
-    __asm__("" : : "r"(p));
-    last = head->last;
-    last->next = pkt;
-    __asm__ volatile("" : : : "memory");
-    pkt->next = head + 1;
-    __asm__ volatile("" : : : "memory");
-    head->last = pkt;
+    int priority = init_ordered_packet(pkt, qwc, prio);
+    link_ordered_packet(pkt, priority, _chain_D_00703B60, 0xF);
 }
 
 void func_002B2AD8(OpChain10 *pkt, int qwc, int prio)
 {
-    register int p __asm__("$3") = prio;
-    register int r_prio __asm__("$6") = prio;
-    register OpChain10 *head __asm__("$2");
-    register OpChain10 *last __asm__("$5");
-
-    __asm__("" : "+r"(p), "+r"(r_prio));
-    MMI_SQ_ZERO(0x0, pkt);
-    pkt->tag = (qwc - 1) | 0x20000000;
-    __asm__ volatile("" : : : "memory");
-    if (p <= 0) {
-        r_prio = 0;
-    }
-    p = r_prio;
-    __asm__("" : "+r"(p));
-    head = _chain_D_006F3B20;
-    if (p >= 0x1000) {
-        p = 0xFFF;
-    }
-    p <<= 4;
-    head = (OpChain10 *)(p + (int)head);
-    __asm__("" : : "r"(p));
-    last = head->last;
-    last->next = pkt;
-    __asm__ volatile("" : : : "memory");
-    pkt->next = head + 1;
-    __asm__ volatile("" : : : "memory");
-    head->last = pkt;
+    int priority = init_ordered_packet(pkt, qwc, prio);
+    link_ordered_packet(pkt, priority, _chain_D_006F3B20, 0x1000);
 }
 
 void func_002B2B30(OpChain10 *pkt, int qwc, int prio)
 {
-    register int p __asm__("$3") = prio;
-    register int r_prio __asm__("$6") = prio;
-    register OpChain10 *head __asm__("$2");
-    register OpChain10 *last __asm__("$5");
-
-    __asm__("" : "+r"(p), "+r"(r_prio));
-    MMI_SQ_ZERO(0x0, pkt);
-    pkt->tag = (qwc - 1) | 0x20000000;
-    __asm__ volatile("" : : : "memory");
-    if (p <= 0) {
-        r_prio = 0;
-    }
-    p = r_prio;
-    __asm__("" : "+r"(p));
-    head = _chain_D_006F3960;
-    if (p >= 0x103C) {
-        p = 0x103B;
-    }
-    p <<= 4;
-    head = (OpChain10 *)(p + (int)head);
-    __asm__("" : : "r"(p));
-    last = head->last;
-    last->next = pkt;
-    __asm__ volatile("" : : : "memory");
-    pkt->next = head + 1;
-    __asm__ volatile("" : : : "memory");
-    head->last = pkt;
+    int priority = init_ordered_packet(pkt, qwc, prio);
+    link_ordered_packet(pkt, priority, _chain_D_006F3960, 0x103C);
 }
 
 extern char D_00575B00[];
