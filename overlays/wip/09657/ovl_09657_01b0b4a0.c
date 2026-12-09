@@ -830,8 +830,8 @@ retry:
             break;
         case 10000: {
             D_01B09BE8.state = 10000;
-            D_01B09C68.state = 10000;
             D_01B09C38 = 10000;
+            D_01B09C68.state = 10000;
             mD8 = p7010;
             func_01B10F98(&mD8);
             mDC = p7010;
