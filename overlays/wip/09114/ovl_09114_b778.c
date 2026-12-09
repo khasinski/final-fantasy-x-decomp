@@ -240,11 +240,14 @@ void ovl_09114_b778(ArgB778 *update)
         RotationNode *rotationNode = p51e0 - 4;
         u8 *list;
         s32 i;
-        work.first.characterInit.parent = D_01B00F90;
-        work.first.characterInit.characterId = D_01B00B90;
-        work.first.characterInit.object = p4af0;
-        work.first.characterInit.flags = 0;
-        func_01B13FB0(&work.first.characterInit);
+        {
+            CharacterNodeInit *message = &work.first.characterInit;
+            message->parent = D_01B00F90;
+            message->characterId = D_01B00B90;
+            message->object = p4af0;
+            message->flags = 0;
+            func_01B13FB0(message);
+        }
         func_001AF2E8(&position.quad);
         switch (func_001AF358()) {
         case 0x02350000:
@@ -336,13 +339,19 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = &D_01B04C80[2];
         func_01B18468(&work.withVector.command);
         D_01B04C80[2].position[1] = -14.0f;
-        work.withVector.command.cameraInit.parent = D_01B00F90;
-        work.withVector.command.cameraInit.distance = 700.0f;
-        work.withVector.command.cameraInit.object = &D_01B043B0;
-        func_01B11168(&work.withVector.command.cameraInit);
-        work.withVector.command.cameraValue.object = &D_01B043B0;
-        work.withVector.command.cameraValue.value = 0.0f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        {
+            CameraInit *message = &work.withVector.command.cameraInit;
+            message->parent = D_01B00F90;
+            message->distance = 700.0f;
+            message->object = &D_01B043B0;
+            func_01B11168(message);
+        }
+        {
+            CameraValue *message = &work.withVector.command.cameraValue;
+            message->object = &D_01B043B0;
+            message->value = 0.0f;
+            func_01B10DA0(message);
+        }
         work.withVector.command.p.p4 = &D_01B04C80[2];
         work.withVector.command.p.p0 = &D_01B043B0;
         func_01B10CE8(&work.withVector.command);
@@ -354,12 +363,15 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = work.withVector.vector;
         work.withVector.command.p.p0 = &D_01B043B0;
         func_01B10D28(&work.withVector.command);
-        work.withVector.command.cameraPosition.position = work.withVector.vector;
-        work.withVector.vector[0] = 10.0f;
-        work.withVector.command.cameraPosition.object = &D_01B043B0;
-        work.withVector.vector[1] = 0.0f;
-        work.withVector.vector[2] = 0.0f;
-        func_01B10F88(&work.withVector.command.cameraPosition);
+        {
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            message->position = work.withVector.vector;
+            work.withVector.vector[0] = 10.0f;
+            message->object = &D_01B043B0;
+            work.withVector.vector[1] = 0.0f;
+            work.withVector.vector[2] = 0.0f;
+            func_01B10F88(message);
+        }
         if (func_001AF358() != 0x02370000) {
             list = MsGetBattleList(0x10, &cntA4);
             for (i = 0; i < cntA4; i++, list++) {
@@ -380,9 +392,12 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = position.components;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D48(&work.withVector.command);
-        work.withVector.command.cameraValue.object = p43b0;
-        work.withVector.command.cameraValue.value = 0.985f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        {
+            CameraValue *message = &work.withVector.command.cameraValue;
+            message->object = p43b0;
+            message->value = 0.985f;
+            func_01B10DA0(message);
+        }
         work.withVector.command.p.p0 = p4280;
         work.withVector.command.p.p4 = D_01B00FB0;
         func_01B10838(&work.withVector.command);
@@ -419,16 +434,19 @@ void ovl_09114_b778(ArgB778 *update)
             func_01B12918(&work.withVector.command);
             p4a90->target.r = 255.0f;
             p4a90->current.a = 128.0f;
-            work.withVector.command.color.transition = p4a90;
-            work.withVector.command.color.step = 1.0f / 30.0f;
-            p4a90->current.b = 255.0f;
-            p4a90->current.g = 255.0f;
-            p4a90->current.r = 255.0f;
-            p4a90->target.b = 255.0f;
-            p4a90->target.g = 255.0f;
-            p4a90->target.a = 0.0f;
-            work.withVector.command.color.repetitions = 1;
-            func_01B12B70(&work.withVector.command.color);
+            {
+                ColorTransitionMessage *message = &work.withVector.command.color;
+                message->transition = p4a90;
+                message->step = 1.0f / 30.0f;
+                p4a90->current.b = 255.0f;
+                p4a90->current.g = 255.0f;
+                p4a90->current.r = 255.0f;
+                p4a90->target.b = 255.0f;
+                p4a90->target.g = 255.0f;
+                p4a90->target.a = 0.0f;
+                message->repetitions = 1;
+                func_01B12B70(message);
+            }
             position.components[0] = -45.0f;
             position.components[1] = -30.0f;
             position.components[2] = -43.0f;
@@ -483,17 +501,20 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->position[0] = 0.0f;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.angularAxes.angles = vec60;
-        vec60[2] = 0xE000;
-        vec60[0] = 0;
-        position.components[0] = 0.0f;
-        vec60[1] = 0;
-        position.components[1] = 0.0f;
-        position.components[2] = 0.98f;
-        work.withVector.command.angularAxes.object = p43b0;
-        work.withVector.command.angularAxes.rates = position.components;
-        work.withVector.command.angularAxes.mode = 0;
-        func_01B10DB8(&work.withVector.command.angularAxes);
+        {
+            CameraAngularAxes *message = &work.withVector.command.angularAxes;
+            message->angles = vec60;
+            vec60[2] = 0xE000;
+            vec60[0] = 0;
+            position.components[0] = 0.0f;
+            vec60[1] = 0;
+            position.components[1] = 0.0f;
+            position.components[2] = 0.98f;
+            message->object = p43b0;
+            message->rates = position.components;
+            message->mode = 0;
+            func_01B10DB8(message);
+        }
         vec50[0] = 0.98f;
         position.components[0] = 160.0f;
         work.withVector.command.linearAxes.object = p43b0;
@@ -534,19 +555,22 @@ void ovl_09114_b778(ArgB778 *update)
         func_01B121D0(&work.withVector.command);
         p4330->f30 = 128.0f;
         p4330->f3C = 90.0f;
-        work.withVector.command.fade.object = p4330;
-        work.withVector.command.fade.colorRate = 0.1f;
-        work.withVector.command.fade.scalarRate = 1.0f;
-        p4330->f28 = 128.0f;
-        p4330->f24 = 128.0f;
-        p4330->f20 = 128.0f;
-        p4330->f2C = 0.0f;
-        p4330->f38 = 128.0f;
-        p4330->f34 = 128.0f;
-        p4330->f60 = 1.0f;
-        p4330->f64 = 1.0f;
-        work.withVector.command.fade.mode = 0;
-        func_01B12890(&work.withVector.command.fade);
+        {
+            ColorAndScalarFade *message = &work.withVector.command.fade;
+            message->object = p4330;
+            message->colorRate = 0.1f;
+            message->scalarRate = 1.0f;
+            p4330->f28 = 128.0f;
+            p4330->f24 = 128.0f;
+            p4330->f20 = 128.0f;
+            p4330->f2C = 0.0f;
+            p4330->f38 = 128.0f;
+            p4330->f34 = 128.0f;
+            p4330->f60 = 1.0f;
+            p4330->f64 = 1.0f;
+            message->mode = 0;
+            func_01B12890(message);
+        }
         controller->stateFrames = 0;
         controller->state++;
         break;
@@ -564,15 +588,18 @@ void ovl_09114_b778(ArgB778 *update)
             func_01B10FB8(&work.withVector.command.linearAxes);
             vec60[2] = 0x2000;
             position.components[2] = 0.025f;
-            work.withVector.command.angularAxes.angles = vec60;
-            work.withVector.command.angularAxes.rates = position.components;
-            work.withVector.command.angularAxes.mode = 1;
-            vec60[0] = 0;
-            position.components[0] = 0.0f;
-            vec60[1] = 0;
-            position.components[1] = 0.0f;
-            work.withVector.command.angularAxes.object = p43b0;
-            func_01B10DB8(&work.withVector.command.angularAxes);
+            {
+                CameraAngularAxes *message = &work.withVector.command.angularAxes;
+                message->angles = vec60;
+                message->rates = position.components;
+                message->mode = 1;
+                vec60[0] = 0;
+                position.components[0] = 0.0f;
+                vec60[1] = 0;
+                position.components[1] = 0.0f;
+                message->object = p43b0;
+                func_01B10DB8(message);
+            }
             work.withVector.command.cameraValue.value = 0.0f;
             work.withVector.command.cameraValue.object = p43b0;
             func_01B10DA0(&work.withVector.command.cameraValue);
@@ -600,12 +627,15 @@ void ovl_09114_b778(ArgB778 *update)
         controller->stateFrames = 0;
     case 401:
         if (controller->stateFrames >= 4) {
-            work.withVector.command.fade.object = p4330;
-            work.withVector.command.fade.colorRate = 0.05f;
-            work.withVector.command.fade.scalarRate = 1.0f;
-            p4330->f3C = 0.0f;
-            work.withVector.command.fade.mode = 0;
-            func_01B12890(&work.withVector.command.fade);
+            {
+                ColorAndScalarFade *message = &work.withVector.command.fade;
+                message->object = p4330;
+                message->colorRate = 0.05f;
+                message->scalarRate = 1.0f;
+                p4330->f3C = 0.0f;
+                message->mode = 0;
+                func_01B12890(message);
+            }
             controller->state++;
         }
     case 402:
@@ -625,15 +655,21 @@ void ovl_09114_b778(ArgB778 *update)
     case 700: {
         float (*mat56a0)[4] = p5600->matrix;
         D_01B04280.f20 = 1.0f;
-        work.withVector.command.flag.shift = 0;
-        D_01B04280.b1C = 0;
-        work.withVector.command.flag.object = p43b0;
-        work.withVector.command.flag.set = 1;
-        func_01B11120(&work.withVector.command.flag);
-        work.withVector.command.flag.shift = 1;
-        work.withVector.command.flag.object = p43b0;
-        work.withVector.command.flag.set = 0;
-        func_01B11120(&work.withVector.command.flag);
+        {
+            CameraFlag *message = &work.withVector.command.flag;
+            message->shift = 0;
+            D_01B04280.b1C = 0;
+            message->object = p43b0;
+            message->set = 1;
+            func_01B11120(message);
+        }
+        {
+            CameraFlag *message = &work.withVector.command.flag;
+            message->shift = 1;
+            message->object = p43b0;
+            message->set = 0;
+            func_01B11120(message);
+        }
         p43b0->w130 &= ~8;
         position.components[0] = 30.0f;
         position.components[1] = -9.0f;
@@ -644,9 +680,12 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = position.components;
         func_01B10D48(&work.withVector.command);
-        work.withVector.command.cameraValue.value = 0.0f;
-        work.withVector.command.cameraValue.object = p43b0;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        {
+            CameraValue *message = &work.withVector.command.cameraValue;
+            message->value = 0.0f;
+            message->object = p43b0;
+            func_01B10DA0(message);
+        }
         work.withVector.command.p.p4 = 0;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
@@ -664,10 +703,13 @@ void ovl_09114_b778(ArgB778 *update)
         func_01B10D68(&work.withVector.command);
         position.components[0] = 60.0f;
         position.components[1] = -10.0f;
-        work.withVector.command.cameraPosition.object = p43b0;
-        work.withVector.command.cameraPosition.position = position.components;
-        position.components[2] = 0.0f;
-        func_01B10F88(&work.withVector.command.cameraPosition);
+        {
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            message->object = p43b0;
+            message->position = position.components;
+            position.components[2] = 0.0f;
+            func_01B10F88(message);
+        }
         controller->state++;
         break;
     }
@@ -685,14 +727,20 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = position.components;
         func_01B10D48(&work.withVector.command);
-        work.withVector.command.cameraValue.object = p43b0;
-        work.withVector.command.cameraValue.value = 0.95f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
-        work.withVector.command.range.object = p43b0;
-        work.withVector.command.range.distance = 400.0f;
-        work.withVector.command.range.rate = 0.95f;
-        work.withVector.command.range.mode = 0;
-        func_01B110D8(&work.withVector.command.range);
+        {
+            CameraValue *message = &work.withVector.command.cameraValue;
+            message->object = p43b0;
+            message->value = 0.95f;
+            func_01B10DA0(message);
+        }
+        {
+            CameraRange *message = &work.withVector.command.range;
+            message->object = p43b0;
+            message->distance = 400.0f;
+            message->rate = 0.95f;
+            message->mode = 0;
+            func_01B110D8(message);
+        }
         controller->state++;
         break;
 
@@ -712,10 +760,13 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[2] = 0.0f;
         position.components[3] = 1.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
-        work.withVector.command.blend.vector = position.components;
-        work.withVector.command.blend.rate = 0.01f;
-        work.withVector.command.blend.object = p43b0;
-        func_01B11078(&work.withVector.command.blend);
+        {
+            CameraVectorBlend *message = &work.withVector.command.blend;
+            message->vector = position.components;
+            message->rate = 0.01f;
+            message->object = p43b0;
+            func_01B11078(message);
+        }
         p5b40->state = 3;
         p5060->vector[1] = -14.0f;
         p5060->vector[2] = 0.0f;
@@ -733,24 +784,30 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.cameraPosition.position = position.components;
-        position.components[0] = -2000.0f;
-        position.components[1] = 0.0f;
-        position.components[2] = 0.0f;
-        work.withVector.command.cameraPosition.object = p43b0;
-        func_01B10F88(&work.withVector.command.cameraPosition);
+        {
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            message->position = position.components;
+            position.components[0] = -2000.0f;
+            position.components[1] = 0.0f;
+            position.components[2] = 0.0f;
+            message->object = p43b0;
+            func_01B10F88(message);
+        }
         controller->f1C = -100.0f;
         controller->state++;
     case 171:
         controller->state++;
     case 172:
-        work.withVector.command.cameraPosition.position = position.components;
-        p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + 0x60U);
-        position.components[0] = controller->f1C;
-        work.withVector.command.cameraPosition.object = p43b0;
-        position.components[1] = 0.0f;
-        position.components[2] = 0.0f;
-        func_01B10F88(&work.withVector.command.cameraPosition);
+        {
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            message->position = position.components;
+            p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + 0x60U);
+            position.components[0] = controller->f1C;
+            message->object = p43b0;
+            position.components[1] = 0.0f;
+            position.components[2] = 0.0f;
+            func_01B10F88(message);
+        }
         controller->f1C = (controller->f1C + 3.0f) - 1.0f;
         p4d70->position[2] -= 0.45f;
         break;
@@ -761,10 +818,13 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.flag.object = p43b0;
         work.withVector.command.flag.set = 1;
         func_01B11120(&work.withVector.command.flag);
-        work.withVector.command.flag.shift = 1;
-        work.withVector.command.flag.object = p43b0;
-        work.withVector.command.flag.set = 0;
-        func_01B11120(&work.withVector.command.flag);
+        {
+            CameraFlag *message = &work.withVector.command.flag;
+            message->shift = 1;
+            message->object = p43b0;
+            message->set = 0;
+            func_01B11120(message);
+        }
         p43b0->w130 &= ~8;
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = 0;
@@ -784,18 +844,24 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->position[3] = 1.0f;
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
-        work.withVector.command.cameraValue.object = p43b0;
-        work.withVector.command.cameraValue.value = 0.0f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        {
+            CameraValue *message = &work.withVector.command.cameraValue;
+            message->object = p43b0;
+            message->value = 0.0f;
+            func_01B10DA0(message);
+        }
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.cameraPosition.object = p43b0;
-        position.components[0] = 160.0f;
-        work.withVector.command.cameraPosition.position = position.components;
-        position.components[1] = 0.0f;
-        position.components[2] = 0.0f;
-        func_01B10F88(&work.withVector.command.cameraPosition);
+        {
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            message->object = p43b0;
+            position.components[0] = 160.0f;
+            message->position = position.components;
+            position.components[1] = 0.0f;
+            position.components[2] = 0.0f;
+            func_01B10F88(message);
+        }
         controller->f1C = 0.05f;
         controller->stateFrames = 0;
         controller->state++;
@@ -808,11 +874,14 @@ void ovl_09114_b778(ArgB778 *update)
         if (controller->stateFrames >= 10) {
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
-            work.withVector.command.fade.object = p4330;
-            work.withVector.command.fade.colorRate = 0.05f;
-            work.withVector.command.fade.scalarRate = 1.0f;
-            work.withVector.command.fade.mode = 0;
-            func_01B12890(&work.withVector.command.fade);
+            {
+                ColorAndScalarFade *message = &work.withVector.command.fade;
+                message->object = p4330;
+                message->colorRate = 0.05f;
+                message->scalarRate = 1.0f;
+                message->mode = 0;
+                func_01B12890(message);
+            }
             controller->state++;
         }
     case 1003:
@@ -841,21 +910,27 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 900:
-        work.withVector.command.fade.object = p4330;
-        p4330->f3C = 0.0f;
-        work.withVector.command.fade.mode = 0;
-        work.withVector.command.fade.colorRate = 1.0f;
-        work.withVector.command.fade.scalarRate = 1.0f;
-        func_01B12890(&work.withVector.command.fade);
+        {
+            ColorAndScalarFade *message = &work.withVector.command.fade;
+            message->object = p4330;
+            p4330->f3C = 0.0f;
+            message->mode = 0;
+            message->colorRate = 1.0f;
+            message->scalarRate = 1.0f;
+            func_01B12890(message);
+        }
         position.components[0] = -2.0f;
         position.components[1] = -20.0f;
         position.components[2] = -70.0f;
         position.components[3] = 1.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
-        work.withVector.command.blend.object = p43b0;
-        work.withVector.command.blend.rate = 0.01f;
-        work.withVector.command.blend.vector = position.components;
-        func_01B11078(&work.withVector.command.blend);
+        {
+            CameraVectorBlend *message = &work.withVector.command.blend;
+            message->object = p43b0;
+            message->rate = 0.01f;
+            message->vector = position.components;
+            func_01B11078(message);
+        }
         p5060->vector[2] = -70.0f;
         p5060->vector[0] = -7.0f;
         p5060->vector[1] = -10.0f;
@@ -872,20 +947,26 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.linearAxes.values = position.components;
-        work.withVector.command.linearAxes.rates = vec50;
-        position.components[0] = 0.0f;
-        position.components[1] = 0.0f;
-        vec50[0] = 0.0f;
-        vec50[1] = 0.0f;
-        work.withVector.command.linearAxes.object = p43b0;
-        work.withVector.command.linearAxes.mode = 0;
-        func_01B10FB8(&work.withVector.command.linearAxes);
-        work.withVector.command.range.object = p43b0;
-        work.withVector.command.range.distance = 400.0f;
-        work.withVector.command.range.rate = 0.0f;
-        work.withVector.command.range.mode = 0;
-        func_01B110D8(&work.withVector.command.range);
+        {
+            CameraLinearAxes *message = &work.withVector.command.linearAxes;
+            message->values = position.components;
+            message->rates = vec50;
+            position.components[0] = 0.0f;
+            position.components[1] = 0.0f;
+            vec50[0] = 0.0f;
+            vec50[1] = 0.0f;
+            message->object = p43b0;
+            message->mode = 0;
+            func_01B10FB8(message);
+        }
+        {
+            CameraRange *message = &work.withVector.command.range;
+            message->object = p43b0;
+            message->distance = 400.0f;
+            message->rate = 0.0f;
+            message->mode = 0;
+            func_01B110D8(message);
+        }
         controller->stateFrames = 0;
         controller->state++;
         break;
@@ -898,38 +979,50 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[2] = -70.0f;
             position.components[3] = 1.0f;
             func_002DCE08(position.components, p5600->matrix, position.components);
-            work.withVector.command.blend.vector = position.components;
-            work.withVector.command.blend.rate = 0.01f;
-            work.withVector.command.blend.object = p43b0;
-            func_01B11078(&work.withVector.command.blend);
-            work.withVector.command.range.distance = 800.0f;
-            p5060->vector[2] = -70.0f;
-            p5060->vector[1] = -5.0f;
-            p51e0->angles[1] = 0x4400;
-            p4d70->position[2] = 35.0f;
-            p4d70->position[3] = 1.0f;
-            p5060->vector[0] = 0.0f;
-            p51e0->angles[2] = 0;
-            p51e0->angles[0] = 0;
-            p4d70->position[0] = 0.0f;
-            p4d70->position[1] = 0.0f;
-            work.withVector.command.range.object = p43b0;
-            work.withVector.command.range.rate = 0.0f;
-            work.withVector.command.range.mode = 0;
-            func_01B110D8(&work.withVector.command.range);
-            work.withVector.command.cameraAngle.object = p43b0;
-            work.withVector.command.cameraAngle.angle = -0x800;
-            func_01B10F48(&work.withVector.command.cameraAngle);
+            {
+                CameraVectorBlend *message = &work.withVector.command.blend;
+                message->vector = position.components;
+                message->rate = 0.01f;
+                message->object = p43b0;
+                func_01B11078(message);
+            }
+            {
+                CameraRange *message = &work.withVector.command.range;
+                message->distance = 800.0f;
+                p5060->vector[2] = -70.0f;
+                p5060->vector[1] = -5.0f;
+                p51e0->angles[1] = 0x4400;
+                p4d70->position[2] = 35.0f;
+                p4d70->position[3] = 1.0f;
+                p5060->vector[0] = 0.0f;
+                p51e0->angles[2] = 0;
+                p51e0->angles[0] = 0;
+                p4d70->position[0] = 0.0f;
+                p4d70->position[1] = 0.0f;
+                message->object = p43b0;
+                message->rate = 0.0f;
+                message->mode = 0;
+                func_01B110D8(message);
+            }
+            {
+                CameraAngle *message = &work.withVector.command.cameraAngle;
+                message->object = p43b0;
+                message->angle = -0x800;
+                func_01B10F48(message);
+            }
             p4330->f3C = 80.0f;
             p4330->f64 = 0.95f;
             p4330->p70 = baseNode;
-            work.withVector.command.fade.object = p4330;
-            work.withVector.command.fade.colorRate = 1.0f / 45.0f;
-            work.withVector.command.fade.scalarRate = 1.0f;
-            p4330->f2C = 0.0f;
-            p4330->f60 = 1.0f;
-            work.withVector.command.fade.mode = 0;
-            func_01B12890(&work.withVector.command.fade);
+            {
+                ColorAndScalarFade *message = &work.withVector.command.fade;
+                message->object = p4330;
+                message->colorRate = 1.0f / 45.0f;
+                message->scalarRate = 1.0f;
+                p4330->f2C = 0.0f;
+                p4330->f60 = 1.0f;
+                message->mode = 0;
+                func_01B12890(message);
+            }
             controller->f1C = 0.0f;
             controller->stateFrames = 0;
             controller->state++;
@@ -945,10 +1038,13 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[2] = -70.0f;
             position.components[3] = 1.0f;
             func_002DCE08(position.components, p5600->matrix, position.components);
-            work.withVector.command.blend.object = p43b0;
-            work.withVector.command.blend.vector = position.components;
-            work.withVector.command.blend.rate = 1.0f;
-            func_01B11078(&work.withVector.command.blend);
+            {
+                CameraVectorBlend *message = &work.withVector.command.blend;
+                message->object = p43b0;
+                message->vector = position.components;
+                message->rate = 1.0f;
+                func_01B11078(message);
+            }
             controller->state++;
         }
         break;
@@ -960,16 +1056,22 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[2] = -70.0f;
             position.components[3] = 1.0f;
             func_002DCE08(position.components, p5600->matrix, position.components);
-            work.withVector.command.blend.object = p43b0;
-            work.withVector.command.blend.vector = position.components;
-            work.withVector.command.blend.rate = 0.4f;
-            func_01B11078(&work.withVector.command.blend);
-            work.withVector.command.fade.object = p4330;
-            work.withVector.command.fade.colorRate = 0.05f;
-            work.withVector.command.fade.scalarRate = 1.0f;
-            p4330->f3C = 0.0f;
-            work.withVector.command.fade.mode = 0;
-            func_01B12890(&work.withVector.command.fade);
+            {
+                CameraVectorBlend *message = &work.withVector.command.blend;
+                message->object = p43b0;
+                message->vector = position.components;
+                message->rate = 0.4f;
+                func_01B11078(message);
+            }
+            {
+                ColorAndScalarFade *message = &work.withVector.command.fade;
+                message->object = p4330;
+                message->colorRate = 0.05f;
+                message->scalarRate = 1.0f;
+                p4330->f3C = 0.0f;
+                message->mode = 0;
+                func_01B12890(message);
+            }
             controller->state++;
         }
         break;
