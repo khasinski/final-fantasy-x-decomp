@@ -56,12 +56,15 @@ def face(code, variant, index, slot, alpha, flags, cross, clip1, clip2):
 
     def vr(name):
         return int(re.search('vf(\\d+)', name)[1])
+    compact = variant in ("compact retail", "compact C")
+    stride = 16 if compact else 32
     for i, iv in enumerate((5, 1, 6)):
         put(face_ + i * 2, 2, iv)
         put(face_ + 20 + i * 2, 2, 7 - i)
         put(face_ + 8 + i * 4, 4, pack([-31 + i, 0x1234 - i], 16))
-        put(proj + iv * 32, 16, vf(1.0 + i, -2.0 - i, i * 37.0, 0.125 * (i + 1)))
-        put(proj + iv * 32 + 28, 4, 0xfa00 + iv)
+        put(proj + iv * stride, 16, vf(1.0 + i, -2.0 - i, i * 37.0, 0.125 * (i + 1)))
+        if not compact:
+            put(proj + iv * stride + 28, 4, 0xfa00 + iv)
         put(light + 16 * (7 - i), 16, vf(0.125 * (i + 1), 0.5 * (i + 1), 2 - i, -5))
     put(work + 0x420, 4, map_)
     put(work + 0x424, 4, index)
@@ -76,13 +79,25 @@ def face(code, variant, index, slot, alpha, flags, cross, clip1, clip2):
     V[19] = vf(0, 0, 0, 1)
     V[20] = vf(255, 255, 255, 255)
     regs.update(sp=sp, s4=work)
-    if variant == 2:
+    xyz_mask = (1 << 96) - 1
+    if variant == "compact C":
+        regs.update(s1=face_, t4=proj, t3=light, t7=flags, a1=out, a2=out+128, t2=0, t5=1,
+                    t1=0x1000, t6=0x28514a, a3=xyz_mask, s3=0xffffffff)
+    elif variant in ("09044 C", "09065 C"):
         regs.update(s1=face_, t5=proj, t4=light, t8=flags, a1=out, t3=0, t6=1, a3=0x1000, t7=0x28514a)
     else:
         regs.update(t8=face_, s1=proj, s6=light, s2=flags, t7=out, t6=0, s3=1, t2=0xffffffff, t4=0x1000)
+    if variant == "compact retail":
+        regs["t3"] = xyz_mask
     # Start at the map lookup and stop after the final face of the batch.
-    pc = [0x1b07910, 0x1b07d30, 0x1b07ccc][variant]
-    stops = [(0x1b07ba8,), (0x1b07fc8,), (0x1b0812c,)][variant]
+    pc, stop, count_reg = {
+        "09044 retail": (0x1b07910, 0x1b07ba8, "t6"),
+        "09065 retail": (0x1b07d30, 0x1b07fc8, "t6"),
+        "09044 C": (0x1b078ac, 0x1b07d0c, "t3"),
+        "09065 C": (0x1b07ccc, 0x1b0812c, "t3"),
+        "compact retail": (0x1b077a0, 0x1b07a14, "t6"),
+        "compact C": (0x1b07754, 0x1b07bb4, "t2"),
+    }[variant]
 
     def step(pc):
         op, A = code[pc]
@@ -138,7 +153,7 @@ def face(code, variant, index, slot, alpha, flags, cross, clip1, clip2):
             regs[d] = regs[b] * regs[c] & 0xffffffff
         elif op in ('sll', 'dsll'):
             regs[d] = regs[b] << c
-        elif op in ('and', 'andi'):
+        elif op in ('and', 'andi', 'pand'):
             regs[d] = regs[b] & (regs[c] if isinstance(c, str) else c)
         elif op == 'pexth' or op == 'pextlh':
             regs[d] = pack(unpack(regs[c], 16)[:4])
@@ -185,12 +200,12 @@ def face(code, variant, index, slot, alpha, flags, cross, clip1, clip2):
             raise ValueError(hex(pc), op, A)
         return pc + 4
     for i in range(500):
-        if pc in stops:
+        if pc == stop:
             break
         pc = step(pc)
     else:
         raise AssertionError('budget')
-    return (get(work + 0x424, 4), get(work + 0x434, 4), regs['t3' if variant == 2 else 't6'], bytes((get(out + i, 1) for i in range(144))), trace)
+    return (get(work + 0x424, 4), get(work + 0x434, 4), regs[count_reg], bytes((get(out + i, 1) for i in range(144))), trace)
 
 
 def verify_paths(programs):
@@ -200,13 +215,27 @@ def verify_paths(programs):
     )
     for i, args in enumerate(cases):
         index, slot, alpha, flags, cross, (clip1, clip2) = args
-        out = [face(p, v, index, slot, alpha, flags, cross, clip1, clip2) for v, p in enumerate(programs)]
-        assert out[0] == out[1] == out[2], (args, [(o[:3], o[3][16:32].hex()) for o in out])
-        counter, current, accepted, pkt, trace = out[0]
+        results = {
+            variant: face(code, variant, index, slot, alpha, flags, cross, clip1, clip2)
+            for variant, code in programs
+        }
+        for cid in ("09044", "09065", "compact"):
+            assert results[cid + " retail"] == results[cid + " C"], (cid, args)
+        assert results["09044 retail"] == results["09065 retail"], args
+        counter, current, accepted, pkt, trace = results["09065 retail"]
+        compact = results["compact retail"]
+        assert compact[:3] == (counter, current, accepted)
+        if accepted:
+            expected = bytearray(pkt)
+            for offset in (44, 92, 140):
+                expected[offset:offset+4] = bytes(4)
+            assert compact[3] == expected, args
+        else:
+            assert compact[3] == pkt, args
         assert counter == ((index & ~0xffff) | ((index + 1) & 0xffff))
         assert current == (0x120000 + 96 * slot if slot >= 0 else 0xa5a5a5a5)
         assert accepted == (slot != -2 and (not (slot < 0 and flags and (cross <= 0))) and (not clip1) and (not clip2))
         if accepted:
             k = min(255, max(1, int(120 * (alpha / 4096.0 if slot >= 0 else 0.5) + 1)))
             assert all((int.from_bytes(pkt[n:n + 4], 'little') == k for n in (28, 76, 124)))
-    print(i + 1, 'three-way face paths agree on 144 packet bytes, accepted count, fade-record address, 32-bit cursor including halfword wrap')
+    print(i + 1, 'cases agree across fog and compact packet paths, including XYZ, fog, slot alpha and cursor wrap')

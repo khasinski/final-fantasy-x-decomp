@@ -64,10 +64,9 @@ def main():
             retail.write_bytes(packed[offset:offset+size])
             linked = link_renderer(cid, offset, tmp)
             print(f"{cid:05d} linked instruction LEV {distance(words(retail.read_bytes()), words(linked.read_bytes()))}")
-            if cid in (9044, 9065):
-                programs.append(prog(disassemble(retail, BASE + offset)))
-            if cid == 9065:
-                programs.append(prog(disassemble(linked, BASE + offset)))
+            layout = "compact" if cid == 9335 else f"{cid:05d}"
+            programs.append((layout + " retail", prog(disassemble(retail, BASE + offset))))
+            programs.append((layout + " C", prog(disassemble(linked, BASE + offset))))
         verify_paths(programs)
 
 
