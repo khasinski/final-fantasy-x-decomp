@@ -59,23 +59,7 @@ extern void func_002DA610(int, int);
 extern void func_01B05078(Matrix, Matrix);
 extern void func_01B00CA8(Vec *, Vec *, int);
 
-/* Multiply a column by the four matrix vectors already loaded in vf28..vf31. */
-#define TRANSFORM_COLUMN(offset) \
-    "lqc2 $vf27, " #offset "(%2)\n\t" \
-    "vmulax.xyzw ACC, $vf31, $vf27x\n\t" \
-    "vmadday.xyzw ACC, $vf30, $vf27y\n\t" \
-    "vmaddaz.xyzw ACC, $vf29, $vf27z\n\t" \
-    "vmaddw.xyzw $vf26, $vf28, $vf27w\n\t" \
-    "sqc2 $vf26, " #offset "(%0)\n\t"
-
-static inline void multiply_matrix(Matrix out, Matrix left, Matrix right)
-{
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 16(%1)\n\t"
-                     "lqc2 $vf29, 32(%1)\n\tlqc2 $vf28, 48(%1)\n\t"
-                     TRANSFORM_COLUMN(0) TRANSFORM_COLUMN(16)
-                     TRANSFORM_COLUMN(32) TRANSFORM_COLUMN(48)
-                     : : "r"(out), "r"(left), "r"(right) : "memory");
-}
+#include "../textured_mesh_matrix.h"
 
 /* Check the projected triangle against the screen limits in vf20 and vf21. */
 static inline int clip_status(void)
