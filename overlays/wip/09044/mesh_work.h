@@ -1,0 +1,127 @@
+#ifndef FFX_WIP_MESH_WORK_H
+#define FFX_WIP_MESH_WORK_H
+
+#include "common.h"
+#include "vu0.h"
+typedef unsigned long U64;
+typedef float Vec[4] __attribute__((aligned(16)));
+typedef union {
+    u_long128 q;
+    U64 d[2];
+    u32 w[4];
+    int i[4];
+    u16 h[8];
+    u8 b[16];
+    float f[4];
+} Q;
+typedef struct {
+    u32 flags, groups, vertices, normals;
+    s16 faces, nvertices, nnormals;
+    u8 blend0, blend1;
+} Mesh;
+typedef struct {
+    u8 flags;
+    s8 type;
+    s16 count;
+    u32 color, tex0lo, tex0hi;
+    u8 pad[16];
+} Group;
+typedef struct {
+    u16 vertex[3], spare;
+    struct {
+        s16 s, t;
+    } uv[3];
+    u16 normal[3], unused;
+} Face;
+typedef struct {
+    Vec xyz;
+    u32 extras[3], fog;
+} Projected;
+typedef struct {
+    Q st, color, xyzf;
+} PacketVertex;
+typedef struct {
+    Q dma, giftag;
+    PacketVertex vertices[8 * 3];
+    u8 unused[0x800 - 2 * sizeof(Q) - 24 * sizeof(PacketVertex)];
+} FaceBank;
+typedef union {
+    u8 bytes[0x1800];
+    struct {
+        u8 beforeMaterial[0x100];
+        Q material[6];
+        u8 beforeFaceTags[0x80];
+        union { Q untexturedTag; u32 acceptedFaces; } batchState;
+        Q faceTag;
+        u8 beforeBatch[0xc0];
+        u16 batchBytes, batchQwords;
+        u8 beforeColor[0x1c];
+        Vec groupColor;
+        u8 beforeContext[0x10];
+        Q context[5];
+        Vec colorScale;
+        Q textureOffset;
+        Vec tint;
+        u8 beforeTransformed[0x10];
+        Vec *lighting;
+        Projected *projected;
+        u8 beforeWeights[0x68];
+        union { Vec *weights; Vec *generatedUV; } attributes;
+        u8 beforeRange[0xc];
+        union {
+            struct { float lowerY, centerY, upperY, unused41C, lowerRadius, unused424, upperRadius; } fade;
+            struct { float unused410, limitY, limitZ, unused41c, unused420, rateY, rateZ; } selection;
+        } range;
+        u32 unused42c;
+        u16 selectedVertex;
+        u8 beforeBanks[0x800 - 0x432];
+        FaceBank banks[2];
+    } layout;
+} Scratch;
+typedef char AssertBanks[(offsetof(Scratch, layout.banks) == 0x800) ? 1 : -1];
+typedef char AssertScratch[(sizeof(Scratch) == 0x1800) ? 1 : -1];
+extern Q D_004F43A0[];
+extern int D_006F2E60[];
+extern Scratch *func_002B3888(int);
+extern void func_002B39C0(int);
+extern u32 func_002B7320(void);
+static inline u_long128 rgba(u32 x) {
+    u_long128 a;
+    MMI_OP2Z("pextlb", a, x);
+    MMI_OP2Z("pextlh", a, a);
+    return a;
+}
+
+static inline void wait_gif(void)
+{
+    volatile u32 *channel = (volatile u32 *)0x1000a000;
+    while (channel[0] & 0x100) {
+    }
+}
+
+static inline void start_gif(Q *packet)
+{
+    volatile u32 *channel = (volatile u32 *)0x1000a000;
+    if (channel[12] != 0xffffffff)
+        channel[12] = (u32)packet | 0x80000000;
+    channel[8] = 0;
+    channel[0] = 0x105;
+}
+
+static inline u_long128 mesh_signed_st(s16 s, s16 t, Q *offset) {
+    Q q;
+    q.i[0] = s;
+    q.i[1] = t;
+    q.i[2] = 4096;
+    q.i[3] = 0;
+    MMI_OP3("paddw", q.q, q.q, offset->q);
+    return q.q;
+}
+
+#define MESH_TRANSFORM_POINT(a, b, c, d, result) \
+    VU0_OP("vmulax.xyzw ACC,$vf" #a ",$vf28x"); \
+    VU0_OP("vmadday.xyzw ACC,$vf" #b ",$vf28y"); \
+    VU0_OP("vmaddaz.xyzw ACC,$vf" #c ",$vf28z"); \
+    VU0_OP("vmaddw.xyzw $vf" #result ",$vf" #d ",$vf28w")
+
+#endif
