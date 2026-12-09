@@ -358,7 +358,7 @@ retry:
             p7290->v.x = 1.0f;
             p7290->v.y = 1.0f;
             p7290->v.z = 1.0f;
-            p7290->v.w = 0.08000000566244125f;
+            p7290->v.w = 0.080000006f;
             m->transform.position = p7150;
             m->transform.rotation = p7770;
             m->transform.scale = p7290;
@@ -595,7 +595,7 @@ retry:
                 p73e0->v.x = 1.0f;
                 p73e0->v.y = 1.0f;
                 p73e0->v.z = 1.0f;
-                p73e0->v.w = 0.044999998062849045f;
+                p73e0->v.w = 0.044999998f;
                 p7d10->position = p5290;
                 m70 = p90d0;
                 func_01B19090(&m70);
