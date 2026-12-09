@@ -4,7 +4,7 @@
  * The TU's third function (func_01B0AE50) uses VU0 macro instructions (lqc2/vitof0/vdiv/
  * vmulq/vftoi12/sqc2, inline asm in the original) and is not part of this unit. */
 
-extern int D_006A3924;
+extern struct HeapMgr *D_006A3924;
 
 void _pppStartPart(void *part, int a, int res, int b);
 void _pppAllFreePObject(void *part);
@@ -19,7 +19,7 @@ void func_01B0ACD8(register P6PartArg *a)
     func_01B0B258(a);
     func_01B0B230(a->w08);
     obj->w50 = a->w08;
-    obj->heap = a->w10;
+    obj->heap = a->heap;
     obj->flags = 0;
     obj->wait = 0;
     D_006A3924 = obj->heap;

@@ -2,7 +2,7 @@
 
 /* F2 TU rank 136: P6PartObj destructor. Compiled with -O0. */
 
-extern int D_006A3924;
+extern struct HeapMgr *D_006A3924;
 
 void _pppAllFreePObject(void *part);
 void func_01B0AAB8(P6PartArg *a);

@@ -119,13 +119,15 @@ typedef struct P6PartRes {
     P6Vec pos[1];           /* 0x20 */
 } P6PartRes;
 
+struct HeapMgr;
+
 typedef struct P6PartObj {
     u8 pad00[0x20];
     P6Vec pos;              /* 0x20 */
     float col[4];           /* 0x30 colour scale */
     P6Vec v40;              /* 0x40 */
     int w50;                /* 0x50 */
-    int heap;               /* 0x54 */
+    struct HeapMgr *heap;   /* 0x54 */
     u8 pad58[0x08];
     u8 part[0x70];          /* 0x60 ppp part object */
     u16 col12[4];           /* 0xD0 colour scale, 4.12 fixed point */
@@ -144,7 +146,7 @@ typedef struct P6PartArg {
     int val;                /* 0x04 */
     int w08;
     P6PartRes *res;
-    int w10;
+    struct HeapMgr *heap;   /* 0x10 */
     int idx;
 } P6PartArg;
 

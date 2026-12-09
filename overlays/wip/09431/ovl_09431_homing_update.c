@@ -50,7 +50,8 @@ typedef union {
 } Message;
 
 extern P6PartRes *D_01B2E0D4;
-extern u8 D_01B00B28[], D_01B2E0A8[];
+extern u8 D_01B00B28[];
+extern struct HeapMgr D_01B2E0A8;
 extern float func_001ACED8(void);
 extern void func_002DCE08(void *, void *, void *);
 extern void func_002DD038(void *, void *, void *);
@@ -200,8 +201,8 @@ again:
             void *type;
             /* DEBT(REG): Keep part in $7 for the assignment from &obj->transform. */
             register void *part __asm__("$7");
-            /* DEBT(REG): Keep descriptor in $6 for the assignment from D_01B2E0A8. */
-            register void *descriptor __asm__("$6");
+            /* DEBT(REG): Keep the particle heap in $6 for the assignment from D_01B2E0A8. */
+            register struct HeapMgr *heap __asm__("$6");
             /* DEBT(REG): Keep the particle index in $8 through initialization. */
             register int particleIndex __asm__("$8");
             resource = D_01B2E0D4;
@@ -224,13 +225,13 @@ again:
             type = D_01B00B28;
             /* DEBT(ORDER): Keep type live across this point. */
             __asm__("" : "+r"(type));
-            descriptor = D_01B2E0A8;
-            /* DEBT(ORDER): Require descriptor at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(descriptor));
-            msg.create.part.w08 = (int)part;
-            create->val = (int)type;
-            create->w10 = (int)descriptor;
+            heap = &D_01B2E0A8;
+            /* DEBT(ORDER): Require the heap pointer at this point to constrain instruction scheduling. */
+            __asm__("" : : "r"(heap));
+            create->w08 = (int)part;
+            create->heap = heap;
             create->idx = particleIndex;
+            create->val = (int)type;
             obj->scale.v.w = newScale;
             func_01B2BC98(create);
             distance = obj->scale.v.w;
