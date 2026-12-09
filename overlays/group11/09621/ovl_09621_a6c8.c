@@ -27,7 +27,9 @@ void func_01B0A6C8(ArgA6C8 *arg)
         VU0_SQC2(31, 0x0, p40);
         d = *(float *)(a2 + 0x64) - *(float *)(a2 + 0x60);
         {
+            /* DEBT(REG): Both fade accumulators are cleared from $f2. */
             register float z __asm__("$f2") = 0.0f;
+            /* DEBT(ORDER): Keep the floating zero live through both accumulator stores. */
             __asm__("" : "+f"(z));
             *(float *)(a2 + 0x5C) = z;
             *(float *)(a2 + 0x54) = z;
