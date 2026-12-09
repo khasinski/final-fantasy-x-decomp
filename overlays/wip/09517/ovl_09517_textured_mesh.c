@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "../../dual_texture_mesh.h"
 
 typedef unsigned long u64;
 typedef float Vec[4];
@@ -51,12 +52,12 @@ typedef struct {
     u8 pad[8];
 } Entry;
 
-typedef struct {
+struct DualTextureMesh {
     u32 unused;
     u16 count;
     u8 pad[10];
     Entry entries[0];
-} Mesh;
+};
 
 extern void *func_001038F8(void);
 extern void *func_002DB6D8(int);
@@ -116,8 +117,8 @@ static inline Qword *bank_address(int n)
     return (Qword *)(n ? 0x70002000 : 0x70000000);
 }
 
-void func_01B00D40(void *unused, Mesh *mesh, Matrix model, Matrix texture, Matrix texture2,
-                     u64 tex0, u64 tex1, Qword *color0, Qword *color1,
+void func_01B00D40(void *unused, DualTextureMesh *mesh, Matrix model, Matrix texture, Matrix texture2,
+                     u64 tex0, u64 tex1, const MeshColor *color0, const MeshColor *color1,
                      float u0, float v0, float u1, float v1)
 {
     Matrix screen, camera, transform;
@@ -145,16 +146,16 @@ void func_01B00D40(void *unused, Mesh *mesh, Matrix model, Matrix texture, Matri
             triangle->passes[0].alpha.d[1] = 0x42;
             triangle->passes[0].tex0.d[0] = tex0;
             triangle->passes[0].tex0.d[1] = 6;
-            triangle->passes[0].vertices[0].rgbaq.q = color0->q;
-            triangle->passes[0].vertices[1].rgbaq.q = color0->q;
-            triangle->passes[0].vertices[2].rgbaq.q = color0->q;
+            triangle->passes[0].vertices[0].rgbaq.q = color0->quad;
+            triangle->passes[0].vertices[1].rgbaq.q = color0->quad;
+            triangle->passes[0].vertices[2].rgbaq.q = color0->quad;
             triangle->passes[1].alpha.d[0] = 0x8000000048ULL;
             triangle->passes[1].alpha.d[1] = 0x42;
             triangle->passes[1].tex0.d[0] = tex1;
             triangle->passes[1].tex0.d[1] = 6;
-            triangle->passes[1].vertices[0].rgbaq.q = color1->q;
-            triangle->passes[1].vertices[1].rgbaq.q = color1->q;
-            triangle->passes[1].vertices[2].rgbaq.q = color1->q;
+            triangle->passes[1].vertices[0].rgbaq.q = color1->quad;
+            triangle->passes[1].vertices[1].rgbaq.q = color1->quad;
+            triangle->passes[1].vertices[2].rgbaq.q = color1->quad;
         }
     }
 

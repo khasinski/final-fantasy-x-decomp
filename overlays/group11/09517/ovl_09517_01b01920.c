@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../dual_texture_mesh.h"
 
 typedef float Vec4[4] __attribute__((aligned(16)));
 typedef Vec4 Mat4[4] __attribute__((aligned(16)));
@@ -28,7 +28,7 @@ typedef struct {
 } Ovl09517Work;
 
 extern Ovl09517Work *D_01B087B0;
-extern void *D_01B087B4;
+extern DualTextureMesh *D_01B087B4;
 extern u8 D_01B0DF20[];
 
 void func_01B04A30(void);
@@ -40,15 +40,14 @@ void func_002DD128(Mat4);
 void func_002DD1C8(Mat4, Mat4, float);
 void func_002DD318(Mat4, Mat4, float);
 void func_01B00B78(void);
-void func_01B00D40(void *, void *, Mat4, Mat4, Mat4, unsigned long, unsigned long, s32 *, s32 *, float, float, float, float);
 void func_01B00C48(void);
 
 void ovl_09517_01b01920(void) {
     Mat4 m10;
     Mat4 m50;
     Mat4 m90;
-    s32 col1[4];
-    s32 col2[4];
+    MeshColor col1;
+    MeshColor col2;
     Ovl09517Work *work = D_01B087B0;
     Ovl09517Col *c;
     s32 dt, r, g, b, a;
@@ -109,10 +108,10 @@ void ovl_09517_01b01920(void) {
         if (b > c->w20) {
             b = c->w20 - (b - c->w20);
         }
-        col1[0] = r + 32;
-        col1[1] = g + 32;
-        col1[2] = b + 32;
-        col1[3] = a;
+        col1.rgba[0] = r + 32;
+        col1.rgba[1] = g + 32;
+        col1.rgba[2] = b + 32;
+        col1.rgba[3] = a;
     }
 
     c = &work->c628;
@@ -150,10 +149,10 @@ void ovl_09517_01b01920(void) {
     if (b > c->w20) {
         b = c->w20 - (b - c->w20);
     }
-    col2[0] = r + 80;
-    col2[1] = g + 80;
-    col2[2] = b + 128;
-    col2[3] = a;
+    col2.rgba[0] = r + 80;
+    col2.rgba[1] = g + 80;
+    col2.rgba[2] = b + 128;
+    col2.rgba[3] = a;
 
     t1 = *op_oef2_a_get(D_01B0DF20, 2, 2);
     t2 = *op_oef2_a_get(D_01B0DF20, 2, 10);
@@ -165,6 +164,6 @@ void ovl_09517_01b01920(void) {
     func_002DD128(m90);
     func_002DD318(m90, m90, -1.57079637f);
     func_01B00B78();
-    func_01B00D40(s3, D_01B087B4, m10, m50, m90, t1, t2, col1, col2, work->f650, 0.0f, work->f654, 0.0f);
+    func_01B00D40(s3, D_01B087B4, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
     func_01B00C48();
 }
