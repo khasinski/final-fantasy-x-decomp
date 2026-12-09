@@ -97,7 +97,7 @@ void func_01B00F30(void *task)
     scale[0][0] = scale[1][1] = scale[2][2] = 0.05f;
 
     if (beam->timer) {
-        u32 cursor;
+        BeamSegment *cursor;
         float step = 0.15707964f;
 
         float *rotation_base = rotation[0];
@@ -106,9 +106,9 @@ void func_01B00F30(void *task)
         i = 3;
         /* DEBT(ORDER): Form the temporary position and Z-axis addresses before using the angular increment in the loop. */
         __asm__("" : "+f"(step) : "r"(position), "r"(z_axis));
-        cursor = (u32)seg->position;
-        for (; i >= 0; cursor += sizeof(BeamSegment), i--, seg++) {
-            BeamSegment *active = (BeamSegment *)(cursor - offsetof(BeamSegment, position));
+        cursor = seg;
+        for (; i >= 0; seg++, i--, cursor++) {
+            BeamSegment *active = cursor;
             BeamFrame *frame;
             /* DEBT(REG): Keep the segment position in $20 across the transform and trail callbacks. */
             register float *point __asm__("$20");
@@ -140,22 +140,22 @@ void func_01B00F30(void *task)
             func_002DCE08(object[3], projection, active->position);
             func_002DCE38(object, view, object);
 
-            frame = &active->animation->frames[active->frame];
-            if (active->playing && (active->remaining -= 512) <= 0) {
-                if (++active->frame >= active->animation->count) {
+            frame = &seg->animation->frames[seg->frame];
+            if (seg->playing && (seg->remaining -= 512) <= 0) {
+                if (++seg->frame >= seg->animation->count) {
                     if (frame->flags & 0x80)
-                        active->frame = 0;
+                        seg->frame = 0;
                     else {
-                        active->frame--;
-                        active->playing = 0;
+                        seg->frame--;
+                        seg->playing = 0;
                         goto draw;
                     }
                 }
-                frame = &active->animation->frames[active->frame];
-                active->remaining = frame->duration;
+                frame = &seg->animation->frames[seg->frame];
+                seg->remaining = frame->duration;
             }
 draw:
-            D_01B007A0.packet = func_002CD590((u8 *)active->animation + frame->offset, &D_01B007A0);
+            D_01B007A0.packet = func_002CD590((u8 *)seg->animation + frame->offset, &D_01B007A0);
             func_01B05730(seg->trail, scale, point);
         }
         func_01B03A88(D_01B05B60, position);
