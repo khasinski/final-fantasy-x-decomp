@@ -172,32 +172,20 @@ loop:
         break;
     case 20:
         if (w->frame >= 298) {
-            /* DEBT(FAKE): This stack binding reproduces the original sp-relative
-             * addressing of the three target vectors. */
-            /* DEBT(REG): Hold the frame base in sp for the position query. */
-            register u8 *base __asm__("$29") = (u8 *)&frame;
             float r;
             /* DEBT(REG): Keep the target position in s2 across the query and VU operations. */
-            register float *pos __asm__("$18") = (float *)(base + 16);
+            register float *pos __asm__("$18") = frame.args.targets.targetPosition;
             /* DEBT(REG): Keep the accumulated offset in s1 across target queries. */
             register float *sum __asm__("$17");
             float *destination = frame.center;
             int cur = 0;
             /* DEBT(REG): Keep accepted in $22 for the assignment to r. */
             register int accepted __asm__("$22") = 0;
-            float one;
-            /* DEBT(ORDER): Keep pos live across this point. */
-            __asm__("" : "+r"(pos));
             func_002DD0B0(frame.args.targets.origin, D_01B00870);
-            /* DEBT(ORDER): Keep base live across this point. */
-            __asm__("" : "+r"(base));
-            one = 1.0f;
-            frame.args.targets.offsetSum[0] = 0;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile float *)frame.args.targets.offsetSum)[1]. */
-            ((volatile float *)frame.args.targets.offsetSum)[1] = 0;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile float *)frame.args.targets.offsetSum)[2]. */
-            ((volatile float *)frame.args.targets.offsetSum)[2] = 0;
-            ((TargetParameters *)pos)->offsetSum[3] = one;
+            frame.args.targets.offsetSum[3] = 1.0f;
+            frame.args.targets.offsetSum[2] = 0.0f;
+            frame.args.targets.offsetSum[1] = 0.0f;
+            frame.args.targets.offsetSum[0] = 0.0f;
             if (cur < D_01B00734) {
                 sum = frame.args.targets.offsetSum;
                 for (;;) {
@@ -207,9 +195,9 @@ loop:
                     int limit;
                     actor = actors + cur;
                     if (MsEffectGetTargetFlag(*actor)) {
-                        MsGetChrBtlPos(*actor, (float *)(base + 16));
+                        MsGetChrBtlPos(*actor, frame.args.targets.targetPosition);
                         {
-                            float *right = (float *)(base + 48);
+                            float *right = frame.args.targets.origin;
                             OVL_VEC3_OP("vsub", pos, pos, right);
                         }
                         OVL_VEC3_OP("vadd", sum, sum, pos);
@@ -233,9 +221,7 @@ loop:
             {
                 /* DEBT(REG): Keep out in $2 for the OVL_VEC3_OP operands. */
                 register float *out __asm__("$2") = destination;
-                /* DEBT(ORDER): Keep base live across this point. */
-                __asm__("" : "+r"(base));
-                OVL_VEC3_OP("vadd", out, (float *)(base + 48), pos);
+                OVL_VEC3_OP("vadd", out, frame.args.targets.origin, pos);
                 out[3] = 1;
             }
             func_01B1DC80(w->targetEffect, D_01B00C10, frame.center, w->motion, w->actor);
