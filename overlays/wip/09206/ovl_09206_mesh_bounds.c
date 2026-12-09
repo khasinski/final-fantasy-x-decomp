@@ -13,15 +13,21 @@ extern void func_002DCFD8(float *, float *, float);
 
 typedef struct {
     u8 pad0[4];
-    s32 prim, vert;
+    s32 packet_offset, vertex_offset;
     u8 padC[4];
-    s16 count;
+    s16 face_count;
 } Mesh;
 typedef struct {
     u8 pad;
     s8 type;
-    u16 n;
+    s16 face_count;
+    u8 reserved[12];
 } Batch;
+typedef struct {
+    u8 reserved00[12];
+    u16 vertex_index[3];
+    u8 reserved12[22];
+} TriangleRecord;
 typedef struct {
     s16 x, y, z;
 } Vertex;
@@ -63,11 +69,7 @@ static inline void load_first_vertex(float *v, Vertex *verts, unsigned index, fl
     float min_x;
     min_x = min[0];
     x = index;
-    /* DEBT(ORDER): Keep x live across this point. */
-    __asm__("" : "+r"(x));
     vertex_stride = sizeof(Vertex);
-    /* DEBT(ORDER): Require min_x at this point to constrain instruction scheduling. */
-    __asm__("" : : "f"(min_x));
     y = x;
     /* DEBT(ORDER): Keep y live across this point. */
     __asm__("" : "+r"(y));
@@ -95,12 +97,12 @@ static inline int load_next_vertex(float *v, Vertex *verts, unsigned index, int 
 {
     int x, y;
     /* DEBT(REG): Keep z in $4 for the assignment from y. */
+    register int z __asm__("$4");
     /* DEBT(REG): Keep vertex_stride in $7 for the assignment from stride. */
-    register int z __asm__("$4"), vertex_stride __asm__("$7");
+    register int vertex_stride __asm__("$7");
     /* DEBT(REG): Keep px in $5 for the assignment from (Vertex *)((u8 *)verts + x * vertex_stride). */
     register Vertex *px __asm__("$5");
-    /* DEBT(REG): Keep py in $3 for the assignment from (Vertex *)((u8 *)verts + y * vertex_stride). */
-    register Vertex *py __asm__("$3");
+    Vertex *py;
     Vertex *pz;
     float vertex_y;
     int vertex_x_raw;
@@ -164,25 +166,22 @@ void func_01B01550(Mesh *mesh, float *min, float *max, float *center, float *unu
     center[0] = 0.0f;
     center[1] = 0.0f;
     center[2] = 0.0f;
-    batch = (Batch *)((u8 *)mesh + mesh->prim);
-    verts = (Vertex *)((u8 *)mesh + mesh->vert);
+    batch = (Batch *)((u8 *)mesh + mesh->packet_offset);
+    verts = (Vertex *)((u8 *)mesh + mesh->vertex_offset);
     normal[0] = 0.0f;
     normal[1] = 0.0f;
     normal[2] = 0.0f;
     normal[3] = 0.0f;
-    count = mesh->count;
+    count = mesh->face_count;
     while (count > 0) {
-        /* DEBT(REG): Keep p in $19 for the test (i = 0; i < (s16)batch->n; i++, p += 40). */
-        register u8 *p __asm__("$19") = (u8 *)batch + 16;
+        /* DEBT(REG): Keep the triangle cursor in $19 for the test (i = 0; i < batch->face_count; i++, triangle++). */
+        register TriangleRecord *triangle __asm__("$19") = (TriangleRecord *)(batch + 1);
         if (batch->type == 3) {
-            /* DEBT(ORDER): Keep the batch-count reload after the cursor setup. */
-            /* DEBT(ORDER): Prevent memory operations from moving across this point. */
-            __asm__ volatile("" : : : "memory");
-            for (i = 0; i < (s16)batch->n; i++, p += 40) {
+            for (i = 0; i < batch->face_count; i++, triangle++) {
                 int stride;
-                load_first_vertex(a, verts, *(u16 *)(p + 12), min, max);
-                stride = load_next_vertex(b, verts, *(u16 *)(p + 14), sizeof(Vertex), a, min, max, center);
-                load_next_vertex(c, verts, *(u16 *)(p + 16), stride, b, min, max, center);
+                load_first_vertex(a, verts, triangle->vertex_index[0], min, max);
+                stride = load_next_vertex(b, verts, triangle->vertex_index[1], sizeof(Vertex), a, min, max, center);
+                load_next_vertex(c, verts, triangle->vertex_index[2], stride, b, min, max, center);
                 center[0] += c[0];
                 center[1] += c[1];
                 center[2] += c[2];
@@ -193,9 +192,9 @@ void func_01B01550(Mesh *mesh, float *min, float *max, float *center, float *unu
                 VU0_SQC2(1, 0, normal);
             }
         }
-        count -= (s16)batch->n;
-        batch = (Batch *)p;
+        count -= batch->face_count;
+        batch = (Batch *)triangle;
     }
-    func_002DCFD8(center, center, mesh->count * 3.0f);
+    func_002DCFD8(center, center, mesh->face_count * 3.0f);
     func_002DCEC8(normal, normal);
 }
