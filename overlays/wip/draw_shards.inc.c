@@ -153,10 +153,10 @@ static inline int shard_depth(Word *output, u_long128 m, Scratch *s)
     return depth;
 }
 
-void SHARD_DRAW(u8 *thread, u8 *list)
+void SHARD_DRAW(P4Thread *thread, P4List *list)
 {
-    u8 *prm = *(u8 **)(thread + 0x220);
-    void *local = thread + 0x80;
+    P4Prm *prm = thread->prm;
+    void *local = thread->local;
     Scratch *s;
     P4Shards *set;
     P4Shard *p, *first;
@@ -167,14 +167,14 @@ void SHARD_DRAW(u8 *thread, u8 *list)
     u_long128 xyz_mask;
 
     u_long64 uv_mask, wide_mask;
-    func_002B57D0(local, *(float *)(prm + 0x3c) * (1.0f / 2097152));
+    func_002B57D0(local, prm->scale * (1.0f / 2097152));
     {
-        void *pos = prm + 0x90;
-        func_002B5348(local, local, prm + 0x30, pos);
+        void *pos = prm->position;
+        func_002B5348(local, local, prm->rotation, pos);
     }
     {
         void *world = func_002A48D8(thread, prm);
-        func_002B56D8(thread + 0xc0, thread + 0x2c0, world);
+        func_002B56D8(thread->world, thread->parent, world);
     }
     s = func_002B3888(512);
     {
@@ -185,7 +185,7 @@ void SHARD_DRAW(u8 *thread, u8 *list)
 
         u_long64 tex = 6, blend = 66;
         int second;
-        set = *(P4Shards **)(prm + 0xbc);
+        set = prm->shards;
         s->tag[1].d[0] = flags;
         s->tag[0].d[0] = chain;
         s->tag[1].d[1] = registers;
@@ -211,7 +211,7 @@ void SHARD_DRAW(u8 *thread, u8 *list)
     p = set->shard;
     first = p;
     for (iterations = set->count; iterations > 0; iterations--, p++) {
-        if (!*(s16 *)(thread + 0x212)) {
+        if (!thread->freeze) {
             p->vel[0] += p->acc[0];
             p->vel[1] += p->acc[1];
             p->vel[2] += p->acc[2];
@@ -250,7 +250,7 @@ void SHARD_DRAW(u8 *thread, u8 *list)
         }
     }
     p = first;
-    s->packet = *(Word **)(list + 0x54);
+    s->packet = list->packet;
     count = set->count;
     s->drawn = 0;
     s->count = count;
@@ -299,11 +299,11 @@ void SHARD_DRAW(u8 *thread, u8 *list)
         stats[1] += count;
         stats[4] += s->drawn;
     }
-    *(Word **)(list + 0x54) = s->packet;
+    list->packet = s->packet;
     if (!s->drawn) {
-        *(u16 *)(prm + 0xb0) |= *(u16 *)(*(u8 **)(prm + 0xa8) + 2);
-        func_00296070(list, *(s16 *)(thread + 0x214));
-        (*(s16 *)(thread + 0x218))--;
+        prm->flags |= prm->param->h02;
+        func_00296070(list, thread->draw_id);
+        thread->drawCount--;
     }
     func_002B39C0(512);
 }

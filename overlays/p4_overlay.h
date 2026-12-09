@@ -26,7 +26,7 @@ typedef struct P4SrcModel {
     u16 h16;           /* 0x16 */
     u8 pad18[0x10];
     unsigned long long d28; /* 0x28 */
-    P4SrcTri tri[1];   /* 0x30 */
+    P4SrcTri tri[0];   /* 0x30 */
 } P4SrcModel;
 
 /* One live shard (256 bytes). */
@@ -56,7 +56,7 @@ typedef struct P4Shards {
     u16 h10;           /* 0x10 */
     u16 mode;          /* 0x12 */
     u8 pad14[0x0C];
-    P4Shard shard[1];  /* 0x20 */
+    P4Shard shard[0];  /* 0x20 */
 } P4Shards;
 
 /* Spawn parameters (s16 words). */
@@ -92,11 +92,17 @@ typedef struct P4Sprite {
 typedef struct P4Prm {
     u8 pad00[0x1E];
     u8 res_idx;        /* 0x1E */
-    u8 pad1F[0x21];
+    u8 pad1F[0x11];
+    float rotation[3];    /* 0x30 */
+    float scale;          /* 0x3C */
     float f40;         /* 0x40 */
-    u8 pad44[0x64];
+    u8 pad44[0x4C];
+    float position[4];    /* 0x90 */
+    u8 padA0[8];
     struct P4Param *param; /* 0xA8 */
-    u8 padAC[0x0F];
+    u8 padAC[4];
+    u16 flags;            /* 0xB0 */
+    u8 padB2[9];
     u8 state;          /* 0xBB */
     struct P4Shards *shards; /* 0xBC */
 } P4Prm;
@@ -105,7 +111,8 @@ typedef struct P4Prm {
 typedef struct P4List {
     u8 pad00[0x50];
     struct P4ListVt *vt; /* 0x50 */
-    u8 pad54[0x0C];
+    void *packet;         /* 0x54: next DMA packet */
+    u8 pad58[8];
 } P4List;
 
 typedef struct P4ListVt {
@@ -118,13 +125,18 @@ typedef struct P4Thread {
     float pos[4];      /* 0x000 */
     u8 pad010[0x30];
     float mtx[4][4];   /* 0x040 */
-    u8 pad080[0x194];
+    float local[4][4]; /* 0x080 */
+    float world[4][4]; /* 0x0C0 */
+    u8 pad100[0x112];
+    s16 freeze;         /* 0x212 */
     s16 draw_id;       /* 0x214 */
-    u8 pad216[4];
+    u8 pad216[2];
+    s16 drawCount;      /* 0x218 */
     s16 h21A;          /* 0x21A command flags */
     u8 pad21C[4];
     P4Prm *prm;        /* 0x220 */
-    u8 pad224[0xDC];
+    u8 pad224[0x9C];
+    float parent[4][4]; /* 0x2C0 */
     P4List draw_list;  /* 0x300 */
     void *res[0x12];   /* 0x360 */
     void *heap;        /* 0x3A8 */
