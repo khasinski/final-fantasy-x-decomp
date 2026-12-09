@@ -189,9 +189,9 @@ void func_01B06D28(Ring *ring, float matrix[4][4])
             /* DEBT(REG): Keep active in $3 for the assignment from frame < 32. */
             register int active __asm__("$3");
 
-            /* The EE also reads the frame in the exit branch delay slot. */
-            frame = particle->velocity.frame;
+            /* An exhausted ring has no frame to read, including after a full bank. */
             if (remaining <= 0) goto partial;
+            frame = particle->velocity.frame;
             active = frame < 32;
             if (active) {
                 short fade = frame;
