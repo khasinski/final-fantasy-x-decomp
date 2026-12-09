@@ -1,95 +1,13 @@
 #include "common.h"
 #include "vu0.h"
 
-typedef struct Node Node;
-struct Node {
-    void (**vtable)(void *);
-    u8 pad04[0x04];
-    Node *next;
-    u8 pad0C[0x04];
-    Node *child;
-    u8 pad14[0x06];
-    u8 flag1A;
-    u8 pad1B[0x05];
-    float pos20[4];
-    u8 pad30[0x70];
-    float matA0[12];
-    float posD0[4];
-};
+#include "../../group11/09115/sprite_emitter.h"
 
 typedef struct {
-    Node *node;
-    u8 flag4;
-    u8 flag5;
-    u8 pad06[0x0A];
+    SpriteTreeNode *node;
+    u8 flag4, flag5;
+    u8 pad06[10];
 } UpdateArg;
-
-typedef struct {
-    u16 frame;
-    u16 timer;
-} AnimSt;
-
-typedef struct {
-    s16 off;
-    s16 dur;
-    s8 flags;
-    u8 pad05[3];
-} AnimFrame;
-
-typedef struct {
-    u8 pad00[0x06];
-    s16 count;
-    u8 pad08[0x08];
-    AnimFrame frames[0];
-} Anim;
-
-typedef struct {
-    float pos[4];
-    AnimSt anim;
-    float vx;
-    float vy;
-    float vz;
-    float baseScale;
-    u32 animationIndex;
-    union {
-        u32 color;
-        struct {
-            u8 r;
-            u8 g;
-            u8 b;
-            u8 a;
-        } rgba;
-    } c;
-    float growth;
-    u32 rot;
-    u8 active;
-    u8 pad35[11];
-} Particle;
-
-typedef struct {
-    u8 node[0x1C];
-    u16 capacity, stride;
-    Particle *storage;
-    Particle *p[2];
-    u16 n[2];
-    u16 writeIndex, usedCount, readIndex;
-    u8 pad36[0x0A];
-    float v40[4];
-    Anim *anims[2];
-    float age;
-    s32 live;
-    u32 cooldown;
-    u8 pad64[0x0C];
-    Particle particles[128];
-} State;
-
-typedef struct {
-    State *obj;
-    u16 n;
-    u16 out_n[2];
-    u16 pad0A;
-    Particle *out_p[2];
-} SpawnBatch;
 
 typedef struct {
     u16 h00;
@@ -111,17 +29,17 @@ extern float eff_sin_t[4096];
 
 extern int func_001ACEA0(void);
 extern float func_001ACED8(void);
-extern void func_01B07118(SpawnBatch *arg);
-extern void func_01B07948(State **arg);
+extern void func_01B07118(SpriteSpawnBatch *arg);
+extern void func_01B07948(SpriteEmitter **arg);
 extern void func_002DCE08(void *dst, void *m, void *v);
 extern void func_002DCE38(void *dst, void *a, void *b);
 extern void func_002DD0B0(void *dst, void *src);
 extern u32 func_002CD590(void *data, Spr *spr);
 
-static inline int anim_step(AnimSt *st, Anim *anim, Spr *spr)
+static inline int anim_step(SpriteFrameCursor *st, SpriteAnimation *anim, Spr *spr)
 {
     u16 frame = st->frame;
-    AnimFrame *f;
+    SpriteKey *f;
     if ((s32)frame >= anim->count) {
         return 0;
     }
@@ -139,30 +57,30 @@ void func_01B072D0(UpdateArg *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    SpawnBatch spawn;
+    SpriteSpawnBatch spawn;
     Spr spr;
     float sc[4];
     u8 padE0[32];
-    State *kill_arg;
-    Node *node;
-    State *st;
+    SpriteEmitter *kill_arg;
+    SpriteTreeNode *node;
+    SpriteEmitter *st;
     s32 k;
     s32 i;
 
     node = arg->node;
-    if (node->flag1A == arg->flag5) {
+    if (node->mark == arg->flag5) {
         arg->flag4 = 0;
     } else {
-        Node *cur = node->child;
+        SpriteTreeNode *cur = node->last;
         if (cur != node) {
             do {
                 arg->node = cur;
-                cur = cur->next;
+                cur = cur->prev;
                 ((void (*)(void *))arg->node->vtable[7])(arg);
             } while (cur != node);
         }
         arg->node = node;
-        node->flag1A = arg->flag5;
+        node->mark = arg->flag5;
         arg->flag4 = 1;
     }
 
@@ -170,7 +88,7 @@ void func_01B072D0(UpdateArg *arg)
         return;
     }
 
-    st = (State *)arg->node;
+    st = (SpriteEmitter *)arg->node;
     if (st->age < 0.15f) {
         float center;
         /* DEBT(REG): Keep scale in $f26 for the assignment from 0.1f. */
@@ -186,7 +104,7 @@ void func_01B072D0(UpdateArg *arg)
         __asm__("" : "+r"(random));
         spawn.n = ((random >> 2) & 31) + 16;
         st->cooldown = (random & 3) + 1;
-        spawn.obj = st;
+        spawn.ring = &st->ring;
         func_01B07118(&spawn);
 
         scale = 0.1f;
@@ -198,7 +116,7 @@ void func_01B072D0(UpdateArg *arg)
         /* DEBT(ORDER): Keep center, scale live across this point with amplitude available. */
         __asm__("" : "+f"(center), "+f"(scale) : "f"(amplitude));
         for (k = 0; k < 2; k++) {
-            Particle *p = spawn.out_p[k];
+            SpriteParticle *p = spawn.out_p[k];
             for (i = 0; i < (s32)spawn.out_n[k]; i++, p++) {
                 float r, size;
                 /* DEBT(REG): Keep rnd in $3 for the assignment from func_001ACEA0(). */
@@ -270,8 +188,8 @@ draw:
     }
 
     for (k = 0; k < 2; k++) {
-        Particle *p = st->p[k];
-        for (i = 0; i < (s32)st->n[k]; i++, p++) {
+        SpriteParticle *p = st->ring.p[k];
+        for (i = 0; i < (s32)st->ring.n[k]; i++, p++) {
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
