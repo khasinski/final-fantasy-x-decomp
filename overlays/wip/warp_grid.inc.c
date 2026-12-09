@@ -18,8 +18,8 @@ extern void UPDATE_WARP_UV(float *, float);
     (cursor)->f[1] = (coords)[1]; \
     (cursor)->f[2] = 1.0f; \
     (cursor) += 2; \
-    (cursor)->w[0] = (xpos); \
     (cursor)->w[1] = (ypos); \
+    (cursor)->w[0] = (xpos); \
     (cursor)->w[2] = 0; \
     (cursor)->w[3] = 0; \
     (cursor)++; \
@@ -183,14 +183,10 @@ void DRAW_WARP_GRID(float phase, int intensity)
             WarpUV *row, *next_row, *corner;
 
             p = (WarpQword *)((y & 1) == 0 ? 0x70000000 : 0x70002000);
-            /* DEBT(ORDER): Keep y live across this point. */
-            __asm__("" : "+r"(y));
             packet = p;
             row_offset = y * stride;
             y++;
             next_row_offset = row_offset + stride;
-            /* DEBT(ORDER): Keep row_offset, next_row_offset live across this point. */
-            __asm__("" : "+r"(row_offset), "+r"(next_row_offset));
             row = (WarpUV *)((u8 *)uv + row_offset);
             next_row = (WarpUV *)((u8 *)uv + next_row_offset);
             p += 2;
