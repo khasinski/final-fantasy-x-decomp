@@ -229,5 +229,18 @@
       "D_01B046C8": "0x01B046C8",
       "func_01B02000": "0x01B02000"
     }
+  },
+  {
+    "containers": [
+      9525
+    ],
+    "discovered_code_bytes": 532,
+    "functions": 1,
+    "src": "ovl_09525_emit_particles.c",
+    "syms": {
+      "func_01B02D80": "0x01B02D80"
+    },
+    "text_end": "0x01B02FCC",
+    "text_start": "0x01B02DB8"
   }
 ]

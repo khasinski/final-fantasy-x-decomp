@@ -276,5 +276,23 @@
       "func_01B0C0A0": "0x01B0C0A0",
       "func_01B0D0F8": "0x01B0D0F8"
     }
+  },
+  {
+    "src": "ovl_09629_joint_trail.c",
+    "containers": [
+      9629
+    ],
+    "text_start": "0x01B02A78",
+    "text_end": "0x01B03020",
+    "functions": 1,
+    "discovered_code_bytes": 1448,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B00960": "0x01B00960",
+      "D_01B009A0": "0x01B009A0",
+      "func_01B05E20": "0x01B05E20",
+      "func_01B0D0D0": "0x01B0D0D0",
+      "func_01B0D0F8": "0x01B0D0F8"
+    }
   }
 ]

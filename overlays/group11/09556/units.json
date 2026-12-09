@@ -286,5 +286,16 @@
       "func_01B108C0": "0x01B108C0",
       "func_01B10CC8": "0x01B10CC8"
     }
+  },
+  {
+    "containers": [
+      9556
+    ],
+    "discovered_code_bytes": 668,
+    "functions": 1,
+    "src": "ovl_09556_update_basis.c",
+    "syms": {},
+    "text_end": "0x01B06704",
+    "text_start": "0x01B06468"
   }
 ]

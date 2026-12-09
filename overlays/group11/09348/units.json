@@ -291,5 +291,37 @@
     "cflags": [
       "-O2"
     ]
+  },
+  {
+    "src": "ovl_09348_motion_step.c",
+    "containers": [
+      9348,
+      9612
+    ],
+    "text_start": "0x01B02848",
+    "text_end": "0x01B02A5C",
+    "functions": 1,
+    "discovered_code_bytes": 532,
+    "syms": {
+      "func_01B06FE0": "0x01B06FE0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9348,
+        "text_start": "0x01B02848",
+        "text_end": "0x01B02A5C",
+        "syms": {
+          "func_01B06FE0": "0x01B06FE0"
+        }
+      },
+      {
+        "cid": 9612,
+        "text_start": "0x01B023B8",
+        "text_end": "0x01B025CC",
+        "syms": {
+          "func_01B06FE0": "0x01B069E0"
+        }
+      }
+    ]
   }
 ]

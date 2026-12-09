@@ -147,5 +147,36 @@
     "cflags": [
       "-O2"
     ]
+  },
+  {
+    "src": "ovl_09096_project_depth.c",
+    "containers": [
+      9096,
+      9108
+    ],
+    "text_start": "0x01B004E8",
+    "text_end": "0x01B00584",
+    "functions": 1,
+    "discovered_code_bytes": 156,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/",
+      "-malign-loops=2"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9096,
+        "text_start": "0x01B004E8",
+        "text_end": "0x01B00584",
+        "syms": {}
+      },
+      {
+        "cid": 9108,
+        "text_start": "0x01B004D0",
+        "text_end": "0x01B0056C",
+        "syms": {}
+      }
+    ]
   }
 ]

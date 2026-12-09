@@ -3018,5 +3018,20 @@
       "func_01B04BA8": "0x01B04BA8",
       "func_01B059E0": "0x01B059E0"
     }
+  },
+  {
+    "src": "ovl_09116_attachment_point.c",
+    "functions": 1,
+    "discovered_code_bytes": 260,
+    "container_layouts": [
+      {
+        "cid": 9116,
+        "text_start": "0x01B01830",
+        "text_end": "0x01B01934",
+        "syms": {
+          "func_01B022B8": "0x01B022B8"
+        }
+      }
+    ]
   }
 ]

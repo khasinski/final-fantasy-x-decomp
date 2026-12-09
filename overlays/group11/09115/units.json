@@ -225,5 +225,18 @@
       "func_01B11798": "0x01B11798",
       "func_01B127F0": "0x01B127F0"
     }
+  },
+  {
+    "src": "ovl_09115_orbit.c",
+    "containers": [
+      9115
+    ],
+    "text_start": "0x01B07CE0",
+    "text_end": "0x01B07E74",
+    "functions": 2,
+    "discovered_code_bytes": 404,
+    "syms": {
+      "D_01B04FE8": "0x01B04FE8"
+    }
   }
 ]

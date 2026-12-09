@@ -3292,5 +3292,263 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09559_render_pool.c",
+    "containers": [
+      9559,
+      9655,
+      9711,
+      9712
+    ],
+    "text_start": "0x01B06038",
+    "text_end": "0x01B06278",
+    "discovered_code_bytes": 576,
+    "functions": 1,
+    "syms": {
+      "D_01B18BA0": "0x01B18BA0",
+      "func_01B049B8": "0x01B049B8"
+    },
+    "container_layouts": [
+      {
+        "cid": 9559,
+        "text_start": "0x01B06038",
+        "text_end": "0x01B06278",
+        "syms": {
+          "D_01B18BA0": "0x01B18BA0",
+          "func_01B049B8": "0x01B049B8"
+        }
+      },
+      {
+        "cid": 9655,
+        "text_start": "0x01B06038",
+        "text_end": "0x01B06278",
+        "syms": {
+          "D_01B18BA0": "0x01B18A80",
+          "func_01B049B8": "0x01B049B8"
+        }
+      },
+      {
+        "cid": 9711,
+        "text_start": "0x01B05C70",
+        "text_end": "0x01B05EB0",
+        "syms": {
+          "D_01B18BA0": "0x01B184A0",
+          "func_01B049B8": "0x01B04760"
+        }
+      },
+      {
+        "cid": 9712,
+        "text_start": "0x01B05C70",
+        "text_end": "0x01B05EB0",
+        "syms": {
+          "D_01B18BA0": "0x01B18370",
+          "func_01B049B8": "0x01B04760"
+        }
+      }
+    ]
+  },
+  {
+    "src": "ovl_09559_draw_trails.c",
+    "containers": [
+      9559,
+      9655,
+      9711,
+      9712
+    ],
+    "text_start": "0x01B05C68",
+    "text_end": "0x01B05F14",
+    "discovered_code_bytes": 684,
+    "functions": 1,
+    "syms": {
+      "D_01B10B90": "0x01B10B90"
+    },
+    "container_layouts": [
+      {
+        "cid": 9559,
+        "text_start": "0x01B05C68",
+        "text_end": "0x01B05F14",
+        "syms": {
+          "D_01B10B90": "0x01B10B90"
+        }
+      },
+      {
+        "cid": 9655,
+        "text_start": "0x01B05C68",
+        "text_end": "0x01B05F14",
+        "syms": {
+          "D_01B10B90": "0x01B10A70"
+        }
+      },
+      {
+        "cid": 9711,
+        "text_start": "0x01B058A0",
+        "text_end": "0x01B05B4C",
+        "syms": {
+          "D_01B10B90": "0x01B10490"
+        }
+      },
+      {
+        "cid": 9712,
+        "text_start": "0x01B058A0",
+        "text_end": "0x01B05B4C",
+        "syms": {
+          "D_01B10B90": "0x01B10360"
+        }
+      }
+    ]
+  },
+  {
+    "src": "ovl_09559_draw_triangle.c",
+    "containers": [
+      9559,
+      9563,
+      9655,
+      9711,
+      9712
+    ],
+    "text_start": "0x01B03800",
+    "text_end": "0x01B03AA4",
+    "discovered_code_bytes": 676,
+    "functions": 1,
+    "syms": {
+      "D_01B000E0": "0x01B000E0",
+      "D_01B000F0": "0x01B000F0",
+      "D_01B00120": "0x01B00120",
+      "func_01B02450": "0x01B02450",
+      "func_01B02810": "0x01B02810"
+    },
+    "container_layouts": [
+      {
+        "cid": 9559,
+        "text_start": "0x01B03800",
+        "text_end": "0x01B03AA4",
+        "syms": {
+          "D_01B000E0": "0x01B000E0",
+          "D_01B000F0": "0x01B000F0",
+          "D_01B00120": "0x01B00120",
+          "func_01B02450": "0x01B02450",
+          "func_01B02810": "0x01B02810"
+        }
+      },
+      {
+        "cid": 9563,
+        "text_start": "0x01B02D90",
+        "text_end": "0x01B03034",
+        "syms": {
+          "D_01B000E0": "0x01B00960",
+          "D_01B000F0": "0x01B00970",
+          "D_01B00120": "0x01B009A0",
+          "func_01B02450": "0x01B019E0",
+          "func_01B02810": "0x01B01DA0"
+        }
+      },
+      {
+        "cid": 9655,
+        "text_start": "0x01B03800",
+        "text_end": "0x01B03AA4",
+        "syms": {
+          "D_01B000E0": "0x01B000E0",
+          "D_01B000F0": "0x01B000F0",
+          "D_01B00120": "0x01B00120",
+          "func_01B02450": "0x01B02450",
+          "func_01B02810": "0x01B02810"
+        }
+      },
+      {
+        "cid": 9711,
+        "text_start": "0x01B035A8",
+        "text_end": "0x01B0384C",
+        "syms": {
+          "D_01B000E0": "0x01B000E0",
+          "D_01B000F0": "0x01B000F0",
+          "D_01B00120": "0x01B00120",
+          "func_01B02450": "0x01B021F8",
+          "func_01B02810": "0x01B025B8"
+        }
+      },
+      {
+        "cid": 9712,
+        "text_start": "0x01B035A8",
+        "text_end": "0x01B0384C",
+        "syms": {
+          "D_01B000E0": "0x01B000E0",
+          "D_01B000F0": "0x01B000F0",
+          "D_01B00120": "0x01B00120",
+          "func_01B02450": "0x01B021F8",
+          "func_01B02810": "0x01B025B8"
+        }
+      }
+    ]
+  },
+  {
+    "src": "ovl_09559_draw_curve.c",
+    "containers": [
+      9559,
+      9655,
+      9711,
+      9712
+    ],
+    "text_start": "0x01B05780",
+    "text_end": "0x01B05BB8",
+    "discovered_code_bytes": 1076,
+    "functions": 1,
+    "syms": {
+      "D_01B0F590": "0x01B0F590",
+      "D_006A3970": "0x006A3970",
+      "D_006A3A70": "0x006A3A70",
+      "fptodp": "0x002ED038"
+    },
+    "container_layouts": [
+      {
+        "cid": 9559,
+        "text_start": "0x01B05780",
+        "text_end": "0x01B05BB8",
+        "syms": {
+          "D_01B0F590": "0x01B0F590",
+          "D_006A3970": "0x006A3970",
+          "D_006A3A70": "0x006A3A70",
+          "fptodp": "0x002ED038"
+        },
+        "rodata_start": "0x01B0B740"
+      },
+      {
+        "cid": 9655,
+        "text_start": "0x01B05780",
+        "text_end": "0x01B05BB8",
+        "syms": {
+          "D_01B0F590": "0x01B0F470",
+          "D_006A3970": "0x006A3970",
+          "D_006A3A70": "0x006A3A70",
+          "fptodp": "0x002ED038"
+        },
+        "rodata_start": "0x01B0B620"
+      },
+      {
+        "cid": 9711,
+        "text_start": "0x01B053B8",
+        "text_end": "0x01B057F0",
+        "syms": {
+          "D_01B0F590": "0x01B0EE90",
+          "D_006A3970": "0x006A3970",
+          "D_006A3A70": "0x006A3A70",
+          "fptodp": "0x002ED038"
+        },
+        "rodata_start": "0x01B0B068"
+      },
+      {
+        "cid": 9712,
+        "text_start": "0x01B053B8",
+        "text_end": "0x01B057F0",
+        "syms": {
+          "D_01B0F590": "0x01B0ED60",
+          "D_006A3970": "0x006A3970",
+          "D_006A3A70": "0x006A3A70",
+          "fptodp": "0x002ED038"
+        },
+        "rodata_start": "0x01B0AF38"
+      }
+    ],
+    "rodata_start": "0x01B0B740"
   }
 ]

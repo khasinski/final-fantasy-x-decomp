@@ -401,5 +401,48 @@
     "discovered_code_bytes": 316,
     "functions": 1,
     "syms": {}
+  },
+  {
+    "src": "ovl_09222_vector_subtract.c",
+    "containers": [
+      9222,
+      9223,
+      9464,
+      9557
+    ],
+    "text_start": "0x01B08A60",
+    "text_end": "0x01B08AA0",
+    "functions": 1,
+    "discovered_code_bytes": 64,
+    "syms": {},
+    "cflags": [
+      "-O0"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9222,
+        "text_start": "0x01B08A60",
+        "text_end": "0x01B08AA0",
+        "syms": {}
+      },
+      {
+        "cid": 9223,
+        "text_start": "0x01B073C0",
+        "text_end": "0x01B07400",
+        "syms": {}
+      },
+      {
+        "cid": 9464,
+        "text_start": "0x01B08AF0",
+        "text_end": "0x01B08B30",
+        "syms": {}
+      },
+      {
+        "cid": 9557,
+        "text_start": "0x01B0AC00",
+        "text_end": "0x01B0AC40",
+        "syms": {}
+      }
+    ]
   }
 ]

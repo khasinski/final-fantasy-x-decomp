@@ -522,5 +522,51 @@
       "func_01B05888": "0x01B05888",
       "func_01B05B38": "0x01B05B38"
     }
+  },
+  {
+    "src": "ovl_09649_particle_motion.c",
+    "containers": [
+      9649
+    ],
+    "text_start": "0x01B03160",
+    "text_end": "0x01B03284",
+    "discovered_code_bytes": 292,
+    "functions": 1,
+    "syms": {
+      "D_01B0B1F8": "0x01B0B1F8"
+    },
+    "cflags": [
+      "-O2",
+      "-malign-loops=2"
+    ]
+  },
+  {
+    "src": "ovl_09649_emit_particles.c",
+    "containers": [
+      9649
+    ],
+    "text_start": "0x01B02DB8",
+    "text_end": "0x01B03160",
+    "functions": 1,
+    "discovered_code_bytes": 936,
+    "syms": {
+      "D_01B008F0": "0x01B008F0",
+      "D_01B0B130": "0x01B0B130",
+      "D_01B0B1F8": "0x01B0B1F8",
+      "func_002B3DB0": "0x002B3DB0",
+      "func_002DCE08": "0x002DCE08",
+      "func_002DCE38": "0x002DCE38",
+      "func_002DD128": "0x002DD128",
+      "func_002DD270": "0x002DD270",
+      "func_002DD998": "0x002DD998",
+      "func_01B02D70": "0x01B02D70",
+      "func_01B05428": "0x01B05428",
+      "func_01B069B8": "0x01B069B8",
+      "func_01B0A068": "0x01B0A068",
+      "func_01B0AC88": "0x01B0AC88"
+    },
+    "cflags": [
+      "-O2"
+    ]
   }
 ]

@@ -1888,7 +1888,8 @@
       9621,
       9641,
       9653,
-      9657
+      9657,
+      9230
     ],
     "text_start": "0x01B118E0",
     "text_end": "0x01B1198C",
@@ -1960,6 +1961,12 @@
         "cid": 9657,
         "text_start": "0x01B0E940",
         "text_end": "0x01B0E9EC",
+        "syms": {}
+      },
+      {
+        "cid": 9230,
+        "text_start": "0x01B046F0",
+        "text_end": "0x01B0479C",
         "syms": {}
       }
     ]
@@ -3423,7 +3430,13 @@
     "containers": [
       9114,
       9614,
-      9622
+      9622,
+      9115,
+      9150,
+      9247,
+      9341,
+      9432,
+      9689
     ],
     "text_start": "0x01B12998",
     "text_end": "0x01B12B1C",
@@ -3468,6 +3481,72 @@
           "g_fn_12be0": "0x01B0CE28",
           "g_pkt_0048": "0x01B00048"
         }
+      },
+      {
+        "cid": 9115,
+        "text_start": "0x01B07A30",
+        "text_end": "0x01B07BB4",
+        "syms": {
+          "func_002B2F30": "0x002B2F30",
+          "func_002DD038": "0x002DD038",
+          "g_fn_12be0": "0x01B07C78",
+          "g_pkt_0048": "0x01B00048"
+        }
+      },
+      {
+        "cid": 9150,
+        "text_start": "0x01B02BC0",
+        "text_end": "0x01B02D44",
+        "syms": {
+          "func_002B2F30": "0x002B2F30",
+          "func_002DD038": "0x002DD038",
+          "g_fn_12be0": "0x01B02E08",
+          "g_pkt_0048": "0x01B00048"
+        }
+      },
+      {
+        "cid": 9247,
+        "text_start": "0x01B04700",
+        "text_end": "0x01B04884",
+        "syms": {
+          "func_002B2F30": "0x002B2F30",
+          "func_002DD038": "0x002DD038",
+          "g_fn_12be0": "0x01B04948",
+          "g_pkt_0048": "0x01B00048"
+        }
+      },
+      {
+        "cid": 9341,
+        "text_start": "0x01B03A08",
+        "text_end": "0x01B03B8C",
+        "syms": {
+          "func_002B2F30": "0x002B2F30",
+          "func_002DD038": "0x002DD038",
+          "g_fn_12be0": "0x01B03C50",
+          "g_pkt_0048": "0x01B00048"
+        }
+      },
+      {
+        "cid": 9432,
+        "text_start": "0x01B05980",
+        "text_end": "0x01B05B04",
+        "syms": {
+          "func_002B2F30": "0x002B2F30",
+          "func_002DD038": "0x002DD038",
+          "g_fn_12be0": "0x01B05BC8",
+          "g_pkt_0048": "0x01B00048"
+        }
+      },
+      {
+        "cid": 9689,
+        "text_start": "0x01B092B0",
+        "text_end": "0x01B09434",
+        "syms": {
+          "func_002B2F30": "0x002B2F30",
+          "func_002DD038": "0x002DD038",
+          "g_fn_12be0": "0x01B094F8",
+          "g_pkt_0048": "0x01B00048"
+        }
       }
     ]
   },
@@ -3487,5 +3566,191 @@
       "g_sym_0048": "0x01B00048",
       "g_sym_0f00": "0x01B00F00"
     }
+  },
+  {
+    "src": "ovl_09114_vector_commands.c",
+    "containers": [
+      9114,
+      9199,
+      9208,
+      9614,
+      9621,
+      9641,
+      9653,
+      9657
+    ],
+    "text_start": "0x01B10D28",
+    "text_end": "0x01B10D88",
+    "functions": 3,
+    "discovered_code_bytes": 92,
+    "syms": {},
+    "cflags": [
+      "-O2",
+      "-Wa,-g"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9114,
+        "text_start": "0x01B10D28",
+        "text_end": "0x01B10D88",
+        "syms": {}
+      },
+      {
+        "cid": 9199,
+        "text_start": "0x01B0EA68",
+        "text_end": "0x01B0EAC8",
+        "syms": {}
+      },
+      {
+        "cid": 9208,
+        "text_start": "0x01B10C80",
+        "text_end": "0x01B10CE0",
+        "syms": {}
+      },
+      {
+        "cid": 9614,
+        "text_start": "0x01B10550",
+        "text_end": "0x01B105B0",
+        "syms": {}
+      },
+      {
+        "cid": 9621,
+        "text_start": "0x01B0BDC0",
+        "text_end": "0x01B0BE20",
+        "syms": {}
+      },
+      {
+        "cid": 9641,
+        "text_start": "0x01B0D2F8",
+        "text_end": "0x01B0D358",
+        "syms": {}
+      },
+      {
+        "cid": 9653,
+        "text_start": "0x01B0E030",
+        "text_end": "0x01B0E090",
+        "syms": {}
+      },
+      {
+        "cid": 9657,
+        "text_start": "0x01B0DD38",
+        "text_end": "0x01B0DD98",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "ovl_09114_random_particle_update.c",
+    "containers": [
+      9114
+    ],
+    "text_start": "0x01B0B538",
+    "text_end": "0x01B0B778",
+    "functions": 1,
+    "discovered_code_bytes": 576,
+    "cflags": [
+      "-O2",
+      "-Wa,-g"
+    ],
+    "syms": {
+      "D_01B1EB80": "0x01B1EB80",
+      "D_01B0ACA0": "0x01B0ACA0",
+      "D_01B1FBD4": "0x01B1FBD4"
+    }
+  },
+  {
+    "src": "ovl_09114_blur_children.c",
+    "containers": [
+      9114,
+      9199,
+      9208,
+      9614,
+      9621,
+      9641,
+      9653,
+      9657
+    ],
+    "text_start": "0x01B12260",
+    "text_end": "0x01B127EC",
+    "discovered_code_bytes": 1420,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B00F00": "0x01B00F00"
+    },
+    "container_layouts": [
+      {
+        "cid": 9114,
+        "text_start": "0x01B12260",
+        "text_end": "0x01B127EC",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00F00"
+        }
+      },
+      {
+        "cid": 9199,
+        "text_start": "0x01B0FDE0",
+        "text_end": "0x01B1036C",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00C80"
+        }
+      },
+      {
+        "cid": 9208,
+        "text_start": "0x01B11FF8",
+        "text_end": "0x01B12584",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00C80"
+        }
+      },
+      {
+        "cid": 9614,
+        "text_start": "0x01B11268",
+        "text_end": "0x01B117F4",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00F00"
+        }
+      },
+      {
+        "cid": 9621,
+        "text_start": "0x01B0A098",
+        "text_end": "0x01B0A624",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00B40"
+        }
+      },
+      {
+        "cid": 9641,
+        "text_start": "0x01B0E010",
+        "text_end": "0x01B0E59C",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00F00"
+        }
+      },
+      {
+        "cid": 9653,
+        "text_start": "0x01B0F3A8",
+        "text_end": "0x01B0F934",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00C90"
+        }
+      },
+      {
+        "cid": 9657,
+        "text_start": "0x01B0F0B0",
+        "text_end": "0x01B0F63C",
+        "syms": {
+          "D_01B00048": "0x01B00048",
+          "D_01B00F00": "0x01B00C90"
+        }
+      }
+    ]
   }
 ]

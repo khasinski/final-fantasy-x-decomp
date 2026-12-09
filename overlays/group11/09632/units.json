@@ -237,5 +237,21 @@
       "func_01B08ED8": "0x01B08ED8",
       "func_01B09470": "0x01B09470"
     }
+  },
+  {
+    "src": "ovl_09632_emitter_init.c",
+    "containers": [
+      9632
+    ],
+    "text_start": "0x01B02510",
+    "text_end": "0x01B0264C",
+    "functions": 1,
+    "discovered_code_bytes": 316,
+    "syms": {
+      "D_01B096A0": "0x01B096A0",
+      "func_01B06168": "0x01B06168",
+      "func_01B089E0": "0x01B089E0",
+      "func_01B08B50": "0x01B08B50"
+    }
   }
 ]

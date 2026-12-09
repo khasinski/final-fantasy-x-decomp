@@ -195,7 +195,8 @@
     "src": "ovl_09306_2e20.c",
     "containers": [
       9306,
-      9307
+      9307,
+      9114
     ],
     "text_start": "0x01B02E20",
     "text_end": "0x01B02F6C",
@@ -213,6 +214,12 @@
         "cid": 9307,
         "text_start": "0x01B03CF0",
         "text_end": "0x01B03E3C",
+        "syms": {}
+      },
+      {
+        "cid": 9114,
+        "text_start": "0x01B11FC0",
+        "text_end": "0x01B1210C",
         "syms": {}
       }
     ]

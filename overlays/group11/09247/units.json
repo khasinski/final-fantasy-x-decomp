@@ -220,5 +220,19 @@
       "func_01B0E360": "0x01B0E360",
       "func_01B0E768": "0x01B0E768"
     }
+  },
+  {
+    "containers": [
+      9247
+    ],
+    "discovered_code_bytes": 864,
+    "functions": 1,
+    "src": "ovl_09247_particle_update.c",
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "func_01B04618": "0x01B04618"
+    },
+    "text_end": "0x01B045E0",
+    "text_start": "0x01B04280"
   }
 ]

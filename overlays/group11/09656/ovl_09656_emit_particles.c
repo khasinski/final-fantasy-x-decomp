@@ -1,0 +1,20 @@
+#define MODEL_OFFSET 0x980
+#define ORIGIN_OFFSET 0x2b40
+#define EMITTER_OFFSET 0x2ec0
+#define COLORS_OFFSET 0x3670
+#define BURST_OFFSET 0x3a40
+#define MODEL_ID 8
+#define ROTATION -0.08726647f
+#define HORIZONTAL_SPEED 0.12f
+#define VERTICAL_SPEED -6.0f
+#define VERTICAL_JITTER 1.0f
+#define EMIT_PARTICLES func_01B02758
+#define EFFECT D_01B0A988
+#define RESOURCES D_01B0A860
+#define OBJECTS D_01B00B50
+#define INIT_MODEL func_01B060E8
+#define MODEL_UPDATE func_01B02710
+#define INIT_COLOR func_01B09798
+#define SET_OBJECT func_01B04B58
+#define INIT_BURST func_01B0A3B8
+#include "../../emit_model_particles.inc.c"

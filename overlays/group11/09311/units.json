@@ -117,5 +117,28 @@
     "discovered_code_bytes": 164,
     "functions": 1,
     "syms": {}
+  },
+  {
+    "src": "ovl_09311_project_secondary.c",
+    "containers": [
+      9311
+    ],
+    "text_start": "0x01B00BE0",
+    "text_end": "0x01B00C48",
+    "functions": 1,
+    "discovered_code_bytes": 104,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9311,
+        "text_start": "0x01B00BE0",
+        "text_end": "0x01B00C48",
+        "syms": {}
+      }
+    ]
   }
 ]

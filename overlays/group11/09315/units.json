@@ -300,5 +300,19 @@
       "func_01B05360": "0x01B05360",
       "func_01B060B0": "0x01B060B0"
     }
+  },
+  {
+    "src": "ovl_09315_trail_haze.c",
+    "containers": [
+      9315
+    ],
+    "text_start": "0x01B01318",
+    "text_end": "0x01B0194C",
+    "discovered_code_bytes": 1588,
+    "functions": 1,
+    "syms": {
+      "D_01B00730": "0x01B00730",
+      "func_01B033E0": "0x01B033E0"
+    }
   }
 ]

@@ -62,5 +62,24 @@
     "syms": {
       "D_01B0ADC0": "0x01B0ADC0"
     }
+  },
+  {
+    "src": "ovl_09614_random_particle_update.c",
+    "containers": [
+      9614
+    ],
+    "text_start": "0x01B0B4B8",
+    "text_end": "0x01B0B6F8",
+    "functions": 1,
+    "discovered_code_bytes": 576,
+    "cflags": [
+      "-O2",
+      "-Wa,-g"
+    ],
+    "syms": {
+      "D_01B1D5F0": "0x01B1D5F0",
+      "D_01B0ACA0": "0x01B0ACA0",
+      "D_01B1E644": "0x01B1E644"
+    }
   }
 ]

@@ -157,5 +157,62 @@
       "func_01B07128": "0x01B07128",
       "func_01B07360": "0x01B07360"
     }
+  },
+  {
+    "src": "ovl_09293_fade_points.c",
+    "functions": 1,
+    "discovered_code_bytes": 256,
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B00B58",
+        "text_end": "0x01B00C58",
+        "syms": {}
+      },
+      {
+        "cid": 9606,
+        "text_start": "0x01B00B60",
+        "text_end": "0x01B00C60",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "ovl_09293_project_depth.c",
+    "containers": [
+      9293,
+      9397,
+      9606
+    ],
+    "text_start": "0x01B00C58",
+    "text_end": "0x01B00CF4",
+    "functions": 1,
+    "discovered_code_bytes": 156,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/",
+      "-malign-loops=2"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B00C58",
+        "text_end": "0x01B00CF4",
+        "syms": {}
+      },
+      {
+        "cid": 9397,
+        "text_start": "0x01B017A8",
+        "text_end": "0x01B01844",
+        "syms": {}
+      },
+      {
+        "cid": 9606,
+        "text_start": "0x01B00C60",
+        "text_end": "0x01B00CFC",
+        "syms": {}
+      }
+    ]
   }
 ]

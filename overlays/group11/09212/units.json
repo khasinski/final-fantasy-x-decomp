@@ -555,5 +555,30 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09212_start_trails.c",
+    "containers": [
+      9212
+    ],
+    "text_start": "0x01B02510",
+    "text_end": "0x01B028B0",
+    "functions": 1,
+    "discovered_code_bytes": 928,
+    "syms": {
+      "D_01B0A7A0": "0x01B0A7A0",
+      "D_01B0A8E8": "0x01B0A8E8",
+      "func_01B01DC8": "0x01B01DC8",
+      "func_01B02438": "0x01B02438",
+      "func_01B04D18": "0x01B04D18",
+      "func_01B05388": "0x01B05388",
+      "func_01B06158": "0x01B06158",
+      "func_01B06320": "0x01B06320",
+      "func_01B064B8": "0x01B064B8",
+      "func_01B06A48": "0x01B06A48"
+    },
+    "cflags": [
+      "-O2"
+    ]
   }
 ]

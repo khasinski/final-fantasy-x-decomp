@@ -382,5 +382,34 @@
       "func_01B09908": "0x01B09908",
       "func_01B0A3B8": "0x01B0A3B8"
     }
+  },
+  {
+    "src": "ovl_09656_emit_particles.c",
+    "containers": [
+      9656
+    ],
+    "text_start": "0x01B02758",
+    "text_end": "0x01B02B00",
+    "functions": 1,
+    "discovered_code_bytes": 936,
+    "syms": {
+      "D_01B00B50": "0x01B00B50",
+      "D_01B0A860": "0x01B0A860",
+      "D_01B0A988": "0x01B0A988",
+      "func_002B3DB0": "0x002B3DB0",
+      "func_002DCE08": "0x002DCE08",
+      "func_002DCE38": "0x002DCE38",
+      "func_002DD128": "0x002DD128",
+      "func_002DD270": "0x002DD270",
+      "func_002DD998": "0x002DD998",
+      "func_01B02710": "0x01B02710",
+      "func_01B04B58": "0x01B04B58",
+      "func_01B060E8": "0x01B060E8",
+      "func_01B09798": "0x01B09798",
+      "func_01B0A3B8": "0x01B0A3B8"
+    },
+    "cflags": [
+      "-O2"
+    ]
   }
 ]

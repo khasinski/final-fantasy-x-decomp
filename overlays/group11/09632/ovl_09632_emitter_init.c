@@ -1,0 +1,9 @@
+#define BASIS_OFFSET 0xB10
+#define POSITION_OFFSET 0xBE0
+#define DESTINATION_OFFSET 0xC00
+#define EFFECT_STATE D_01B096A0
+#define APPLY_OFFSET func_01B06168
+#define SET_EMITTER func_01B089E0
+#define SET_TIMER func_01B08B50
+#define INIT_EMITTER func_01B02510
+#include "emitter_init.inc.c"

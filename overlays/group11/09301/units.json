@@ -44,5 +44,38 @@
     "cflags": [
       "-O2"
     ]
+  },
+  {
+    "src": "ovl_09301_target_center.c",
+    "containers": [
+      9301,
+      9307,
+      9387
+    ],
+    "text_start": "0x01B02590",
+    "text_end": "0x01B026C0",
+    "functions": 1,
+    "discovered_code_bytes": 304,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9301,
+        "text_start": "0x01B02590",
+        "text_end": "0x01B026C0",
+        "syms": {}
+      },
+      {
+        "cid": 9307,
+        "text_start": "0x01B03EE0",
+        "text_end": "0x01B04010",
+        "syms": {}
+      },
+      {
+        "cid": 9387,
+        "text_start": "0x01B02BD8",
+        "text_end": "0x01B02D08",
+        "syms": {}
+      }
+    ]
   }
 ]

@@ -533,5 +533,35 @@
       "D_01B0BD58": "0x01B0BD58",
       "func_01B0B788": "0x01B0B788"
     }
+  },
+  {
+    "src": "ovl_09209_project_packed.c",
+    "containers": [
+      9209,
+      9650
+    ],
+    "text_start": "0x01B01548",
+    "text_end": "0x01B015AC",
+    "functions": 1,
+    "discovered_code_bytes": 100,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9209,
+        "text_start": "0x01B01548",
+        "text_end": "0x01B015AC",
+        "syms": {}
+      },
+      {
+        "cid": 9650,
+        "text_start": "0x01B01058",
+        "text_end": "0x01B010BC",
+        "syms": {}
+      }
+    ]
   }
 ]

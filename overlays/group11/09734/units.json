@@ -225,19 +225,72 @@
   },
   {
     "src": "ovl_09734_3048.c",
-    "containers": [
-      9734
-    ],
-    "text_start": "0x01B03048",
-    "text_end": "0x01B0325C",
-    "discovered_code_bytes": 532,
-    "functions": 2,
-    "syms": {
-      "D_006F2CE0": "0x006F2CE0",
-      "D_01B00BE8": "0x01B00BE8",
-      "D_01B04A00": "0x01B04A00",
-      "func_01B02F88": "0x01B02F88"
-    }
+    "functions": 1,
+    "discovered_code_bytes": 268,
+    "container_layouts": [
+      {
+        "cid": 9734,
+        "text_start": "0x01B03048",
+        "text_end": "0x01B03154",
+        "syms": {
+          "D_006F2CE0": "0x006F2CE0",
+          "D_01B00BE8": "0x01B00BE8",
+          "D_01B04A00": "0x01B04A00",
+          "func_01B02F88": "0x01B02F88"
+        }
+      },
+      {
+        "cid": 9713,
+        "text_start": "0x01B03490",
+        "text_end": "0x01B0359C",
+        "syms": {
+          "D_006F2CE0": "0x006F2CE0",
+          "D_01B00BE8": "0x01B00DDC",
+          "D_01B04A00": "0x01B04DC0",
+          "func_01B02F88": "0x01B03430"
+        }
+      }
+    ]
+  },
+  {
+    "src": "ovl_09734_3158.c",
+    "functions": 1,
+    "discovered_code_bytes": 260,
+    "container_layouts": [
+      {
+        "cid": 9734,
+        "text_start": "0x01B03158",
+        "text_end": "0x01B0325C",
+        "syms": {
+          "D_006F2CE0": "0x006F2CE0",
+          "D_01B00BE8": "0x01B00BE8",
+          "D_01B04A00": "0x01B04A00",
+          "func_01B02F88": "0x01B02F88"
+        }
+      },
+      {
+        "cid": 9418,
+        "text_start": "0x01B034E0",
+        "text_end": "0x01B035E4",
+        "syms": {
+          "D_006F2CE0": "0x006F2CE0",
+          "D_01B00BE8": "0x01B00058",
+          "D_01B04A00": "0x01B0F4B0",
+          "func_01B02F88": "0x01B03420"
+        }
+      },
+      {
+        "cid": 9525,
+        "text_start": "0x01B025D0",
+        "text_end": "0x01B026D4",
+        "syms": {
+          "D_006F2CE0": "0x006F2CE0",
+          "D_01B00BE8": "0x01B00570",
+          "D_01B04A00": "0x01B06330",
+          "func_01B02F88": "0x01B02510"
+        }
+      }
+    ]
   },
   {
     "src": "ovl_09734_2bc8.c",

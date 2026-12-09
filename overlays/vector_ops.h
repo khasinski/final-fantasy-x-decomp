@@ -1,0 +1,16 @@
+#ifndef OVL_VECTOR_OPS_H
+#define OVL_VECTOR_OPS_H
+
+#include "vu0.h"
+
+/* Apply a component-wise binary operation to xyz, preserving destination w. */
+#define OVL_VEC3_OP(op, dst, left, right) \
+    __asm__ volatile( \
+        "lqc2 $vf1, 0(%1)\n\t" \
+        "lqc2 $vf2, 0(%2)\n\t" \
+        "lqc2 $vf3, 0(%0)\n\t" \
+        op ".xyz $vf3, $vf1, $vf2\n\t" \
+        "sqc2 $vf3, 0(%0)" \
+        : : "r"(dst), "r"(left), "r"(right) : "memory")
+
+#endif

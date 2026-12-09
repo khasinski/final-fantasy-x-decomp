@@ -69,5 +69,16 @@
     "syms": {
       "func_01B05170": "0x01B05170"
     }
+  },
+  {
+    "containers": [
+      9392
+    ],
+    "discovered_code_bytes": 868,
+    "functions": 1,
+    "src": "ovl_09392_triangle_particles.c",
+    "syms": {},
+    "text_end": "0x01B01904",
+    "text_start": "0x01B015A0"
   }
 ]

@@ -1,7 +1,9 @@
 [
   {
     "src": "ovl_09335_0988.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B00988",
     "text_end": "0x01B00A34",
     "discovered_code_bytes": 172,
@@ -12,7 +14,9 @@
   },
   {
     "src": "ovl_09335_0b40.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B00B40",
     "text_end": "0x01B00DD8",
     "discovered_code_bytes": 664,
@@ -26,7 +30,9 @@
   },
   {
     "src": "ovl_09335_0e58.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B00E58",
     "text_end": "0x01B00F90",
     "discovered_code_bytes": 312,
@@ -40,7 +46,9 @@
   },
   {
     "src": "ovl_09335_1038.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B01038",
     "text_end": "0x01B011B8",
     "discovered_code_bytes": 384,
@@ -52,7 +60,9 @@
   },
   {
     "src": "ovl_09335_1240.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B01240",
     "text_end": "0x01B01398",
     "discovered_code_bytes": 344,
@@ -69,7 +79,9 @@
   },
   {
     "src": "ovl_09335_1e40.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B01E40",
     "text_end": "0x01B02340",
     "discovered_code_bytes": 1280,
@@ -78,7 +90,9 @@
   },
   {
     "src": "ovl_09335_38b0.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B038B0",
     "text_end": "0x01B03A04",
     "discovered_code_bytes": 340,
@@ -89,7 +103,9 @@
   },
   {
     "src": "ovl_09335_7d70.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B07D70",
     "text_end": "0x01B07EDC",
     "discovered_code_bytes": 364,
@@ -101,7 +117,9 @@
   },
   {
     "src": "ovl_09335_5b40.c",
-    "containers": [9335],
+    "containers": [
+      9335
+    ],
     "text_start": "0x01B05B40",
     "text_end": "0x01B05E50",
     "discovered_code_bytes": 784,
@@ -109,5 +127,16 @@
     "syms": {
       "func_01B05E50": "0x01B05E50"
     }
+  },
+  {
+    "src": "ovl_09335_draw_arcs.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B07FE0",
+    "text_end": "0x01B08580",
+    "discovered_code_bytes": 1440,
+    "functions": 1,
+    "syms": {}
   }
 ]

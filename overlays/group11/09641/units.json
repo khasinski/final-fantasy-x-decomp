@@ -314,5 +314,24 @@
       "func_01B17DD8": "0x01B17DD8",
       "func_01B18CD8": "0x01B18CD8"
     }
+  },
+  {
+    "src": "ovl_09641_random_particle_update.c",
+    "containers": [
+      9641
+    ],
+    "text_start": "0x01B0B5E8",
+    "text_end": "0x01B0B828",
+    "functions": 1,
+    "discovered_code_bytes": 576,
+    "cflags": [
+      "-O2",
+      "-Wa,-g"
+    ],
+    "syms": {
+      "D_01B1A070": "0x01B1A070",
+      "D_01B0ACA0": "0x01B0ACA0",
+      "D_01B1B0C4": "0x01B1B0C4"
+    }
   }
 ]

@@ -735,5 +735,98 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09478_3a60.c",
+    "functions": 1,
+    "discovered_code_bytes": 144,
+    "container_layouts": [
+      {
+        "cid": 9478,
+        "text_start": "0x01B03A60",
+        "text_end": "0x01B03AF0",
+        "syms": {}
+      },
+      {
+        "cid": 9654,
+        "text_start": "0x01B03620",
+        "text_end": "0x01B036B0",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "ovl_09478_depth.c",
+    "containers": [
+      9478,
+      9654
+    ],
+    "text_start": "0x01B08448",
+    "text_end": "0x01B08638",
+    "discovered_code_bytes": 496,
+    "functions": 1,
+    "syms": {
+      "D_01B102F0": "0x01B102F0",
+      "D_01B00EE8": "0x01B00EE8",
+      "func_01B08D70": "0x01B08D70",
+      "func_01B090E0": "0x01B090E0",
+      "func_01B0C4C8": "0x01B0C4C8"
+    },
+    "container_layouts": [
+      {
+        "cid": 9478,
+        "text_start": "0x01B08448",
+        "text_end": "0x01B08638",
+        "syms": {
+          "D_01B102F0": "0x01B102F0",
+          "D_01B00EE8": "0x01B00EE8",
+          "func_01B08D70": "0x01B08D70",
+          "func_01B090E0": "0x01B090E0",
+          "func_01B0C4C8": "0x01B0C4C8"
+        }
+      },
+      {
+        "cid": 9654,
+        "text_start": "0x01B05C78",
+        "text_end": "0x01B05E68",
+        "syms": {
+          "D_01B102F0": "0x01B0DB20",
+          "D_01B00EE8": "0x01B00AA8",
+          "func_01B08D70": "0x01B065A0",
+          "func_01B090E0": "0x01B06910",
+          "func_01B0C4C8": "0x01B09CF8"
+        }
+      }
+    ]
+  },
+  {
+    "src": "ovl_09478_transform_points.c",
+    "containers": [
+      9478,
+      9654
+    ],
+    "text_start": "0x01B03930",
+    "text_end": "0x01B0396C",
+    "functions": 1,
+    "discovered_code_bytes": 60,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9478,
+        "text_start": "0x01B03930",
+        "text_end": "0x01B0396C",
+        "syms": {}
+      },
+      {
+        "cid": 9654,
+        "text_start": "0x01B034F0",
+        "text_end": "0x01B0352C",
+        "syms": {}
+      }
+    ]
   }
 ]

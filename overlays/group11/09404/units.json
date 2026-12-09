@@ -19,6 +19,23 @@
     ]
   },
   {
+    "src": "ovl_09404_0d68.c",
+    "containers": [
+      9404
+    ],
+    "text_start": "0x01B00D68",
+    "text_end": "0x01B01044",
+    "functions": 1,
+    "discovered_code_bytes": 732,
+    "syms": {
+      "func_01B00BE8": "0x01B00BE8",
+      "func_01B01048": "0x01B01048"
+    },
+    "cflags": [
+      "-O2"
+    ]
+  },
+  {
     "src": "ovl_09404_1048.c",
     "containers": [
       9404

@@ -368,5 +368,60 @@
       "func_01B05228": "0x01B05228",
       "func_01B05258": "0x01B05258"
     }
+  },
+  {
+    "src": "ovl_09475_3110.c",
+    "containers": [
+      9475
+    ],
+    "text_start": "0x01B03110",
+    "text_end": "0x01B03200",
+    "discovered_code_bytes": 240,
+    "functions": 1,
+    "syms": {
+      "D_01B0A068": "0x01B0A068",
+      "D_01B0FCB0": "0x01B0FCB0",
+      "func_01B03EF8": "0x01B03EF8",
+      "func_01B05C58": "0x01B05C58"
+    }
+  },
+  {
+    "src": "ovl_09475_project_points.c",
+    "containers": [
+      9475
+    ],
+    "text_start": "0x01B019C0",
+    "text_end": "0x01B01A0C",
+    "functions": 1,
+    "discovered_code_bytes": 76,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/"
+    ],
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9475,
+        "text_start": "0x01B019C0",
+        "text_end": "0x01B01A0C",
+        "syms": {}
+      }
+    ]
+  },
+  {
+    "src": "ovl_09475_select_triangles.c",
+    "containers": [
+      9475
+    ],
+    "text_start": "0x01B01D80",
+    "text_end": "0x01B02134",
+    "functions": 1,
+    "discovered_code_bytes": 948,
+    "syms": {
+      "D_01B0A070": "0x01B0A070",
+      "func_01B01938": "0x01B01938",
+      "func_01B06FF8": "0x01B06FF8",
+      "func_01B071A0": "0x01B071A0"
+    }
   }
 ]

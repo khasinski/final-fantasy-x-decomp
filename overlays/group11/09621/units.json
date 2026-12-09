@@ -254,43 +254,53 @@
         "text_start": "0x01B09080",
         "text_end": "0x01B09108",
         "syms": {}
-      }
-    ]
-  },
-  {
-    "src": "ovl_09621_bdc0.c",
-    "functions": 1,
-    "discovered_code_bytes": 32,
-    "container_layouts": [
+      },
       {
-        "cid": 9621,
-        "text_start": "0x01B0BDC0",
-        "text_end": "0x01B0BDE0",
+        "cid": 9114,
+        "text_start": "0x01B12890",
+        "text_end": "0x01B12918",
         "syms": {}
       },
       {
-        "cid": 9641,
-        "text_start": "0x01B0D2F8",
-        "text_end": "0x01B0D318",
-        "syms": {}
-      }
-    ]
-  },
-  {
-    "src": "ovl_09621_be00.c",
-    "functions": 1,
-    "discovered_code_bytes": 32,
-    "container_layouts": [
-      {
-        "cid": 9621,
-        "text_start": "0x01B0BE00",
-        "text_end": "0x01B0BE20",
+        "cid": 9196,
+        "text_start": "0x01B0AD38",
+        "text_end": "0x01B0ADC0",
         "syms": {}
       },
       {
-        "cid": 9641,
-        "text_start": "0x01B0D338",
-        "text_end": "0x01B0D358",
+        "cid": 9199,
+        "text_start": "0x01B10410",
+        "text_end": "0x01B10498",
+        "syms": {}
+      },
+      {
+        "cid": 9208,
+        "text_start": "0x01B12628",
+        "text_end": "0x01B126B0",
+        "syms": {}
+      },
+      {
+        "cid": 9614,
+        "text_start": "0x01B11898",
+        "text_end": "0x01B11920",
+        "syms": {}
+      },
+      {
+        "cid": 9645,
+        "text_start": "0x01B08CE8",
+        "text_end": "0x01B08D70",
+        "syms": {}
+      },
+      {
+        "cid": 9653,
+        "text_start": "0x01B0F9D8",
+        "text_end": "0x01B0FA60",
+        "syms": {}
+      },
+      {
+        "cid": 9657,
+        "text_start": "0x01B0F6E0",
+        "text_end": "0x01B0F768",
         "syms": {}
       }
     ]
@@ -640,5 +650,33 @@
     "syms": {
       "func_01B0ACB0": "0x01B0ACB0"
     }
+  },
+  {
+    "src": "ovl_09621_b1a0.c",
+    "containers": [
+      9621
+    ],
+    "text_start": "0x01B0B1A0",
+    "text_end": "0x01B0B21C",
+    "functions": 1,
+    "discovered_code_bytes": 124,
+    "syms": {}
+  },
+  {
+    "src": "ovl_09621_aba0.c",
+    "containers": [
+      9621
+    ],
+    "text_start": "0x01B0ABA0",
+    "text_end": "0x01B0ACAC",
+    "discovered_code_bytes": 268,
+    "functions": 1,
+    "syms": {
+      "D_01B050F0": "0x01B050F0"
+    },
+    "cflags": [
+      "-O2",
+      "-Wa,-g2"
+    ]
   }
 ]
