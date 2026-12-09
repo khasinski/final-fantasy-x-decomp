@@ -319,8 +319,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     VU0_LQC2(27, 176, thread);
     one = 4096;
     uv_mask = 0xffffffffUL;
-    wide_mask = ~0UL;
-    MMI_OP3("pcpyld", xyz_mask, uv_mask, wide_mask);
+    wide_mask = (uv_mask << 32) | uv_mask;
+    /* DEBT(ORDER): Pack the XYZ lane mask before entering the draw loop, as in the original. */
+    MMI_OP3V("pcpyld", xyz_mask, uv_mask, wide_mask);
     n = 0;
     i = s->count;
     out = s->packet;
