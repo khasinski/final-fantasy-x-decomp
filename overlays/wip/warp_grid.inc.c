@@ -9,15 +9,13 @@ typedef union {
 
 extern u64 D_006F2CE0[];
 
-typedef struct {
-    float s, t;
-} WarpUV;
+typedef float WarpUV[2];
 
-extern void UPDATE_WARP_UV(WarpUV *, float);
+extern void UPDATE_WARP_UV(float *, float);
 
 #define EMIT_VERTEX(cursor, coords, xpos, ypos) do { \
-    (cursor)->f[0] = (coords).s; \
-    (cursor)->f[1] = (coords).t; \
+    (cursor)->f[0] = (coords)[0]; \
+    (cursor)->f[1] = (coords)[1]; \
     (cursor)->f[2] = 1.0f; \
     (cursor) += 2; \
     (cursor)->w[0] = (xpos); \
@@ -39,8 +37,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     /* DEBT(REG): Carry the vertical warp-grid index in $16 across rows. */
     register int y __asm__("$16");
     int left, top, right, bottom;
-    /* DEBT(REG): Keep next_x in $17 for the test (x = 0; x < 2; x = next_x). */
-    register int next_x __asm__("$17");
+    int next_x;
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
@@ -134,7 +131,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     func_002DA610(0, 0);
 
     uv = (WarpUV *)Sg_PacketGetPtr();
-    UPDATE_WARP_UV(uv, phase);
+    UPDATE_WARP_UV(uv[0], phase);
     for (x = 0; x < 2; x = next_x) {
         next_x = x + 1;
         p = (WarpQword *)((x & 1) == 0 ? 0x70000000 : 0x70002000);
@@ -167,8 +164,6 @@ void DRAW_WARP_GRID(float phase, int intensity)
         WarpUV *column;
 
         next_x = x + 1;
-        /* DEBT(ORDER): Keep next_x live across this point. */
-        __asm__("" : "+r"(next_x));
         right = left + 16;
         left_x = (left << 4) - 8;
         right_x = (right << 4) - 8;
@@ -204,8 +199,6 @@ void DRAW_WARP_GRID(float phase, int intensity)
             EMIT_VERTEX(p, *(WarpUV *)((u8 *)column + next_row_offset), left_x, bottom);
             EMIT_VERTEX(p, *(WarpUV *)((u8 *)next_row + next_col_offset), right_x, bottom);
             func_002DA610(0, 0);
-            /* DEBT(ORDER): Keep packet live across this point. */
-            __asm__("" : "+r"(packet));
             func_002DBA28(ch, (u32)packet | 0x80000000);
         }
         left = right;

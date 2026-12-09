@@ -26,9 +26,9 @@ u32 *hook_func_002DB6D8(int id) {
 }
 void *hook_Sg_GetDBuffDC(int *field) { *field = fixture & 1; return AREA; }
 s32 hook_Sg_PacketGetPtr(void) { return (s32)UV; }
-void hook_UPDATE_WARP_UV(void *uv, float phase) {
+void hook_UPDATE_WARP_UV(float *uv, float phase) {
     unsigned i;
-    if (uv != UV || phase != (float)fixture) errors++;
+    if (uv != UV[0] || phase != (float)fixture) errors++;
     for (i = 0; i < 33 * 33; i++) {
         UV[i][0] = phase + 0.25f * i;
         UV[i][1] = -phase - 0.5f * i;
