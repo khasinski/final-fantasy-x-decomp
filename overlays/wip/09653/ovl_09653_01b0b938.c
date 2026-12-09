@@ -1,4 +1,5 @@
 #include "../../scene_translation.h"
+#include "../../scene_controller_state.h"
 #include "../../effect_character.h"
 #include "../../particle_tracker.h"
 #include "../../blur_node.h"
@@ -24,11 +25,6 @@ typedef struct {
 
 typedef BlurPositionNode Node30;
 
-
-typedef struct {
-    u8 pad00[0x18];
-    u32 state;
-} ObjState;
 
 extern struct Oef2Hdr *D_01B00848;
 extern s32 D_01B00850[2];
@@ -63,10 +59,10 @@ extern u8 D_01B07760[];
 extern ComponentTransformNode D_01B077C0[6];
 extern AnimationNode D_01B08CC0[6];
 extern ResourceNode D_01B09B30[3];
-extern ObjState D_01B09BD8; /* Updated by func_01B0A900. */
-extern ObjState D_01B09DD0; /* Updated by func_01B0A638. */
-extern ObjState D_01B09E08; /* Updated by func_01B0AD20. */
-extern ObjState D_01B09E50; /* Updated by func_01B0B008. */
+extern SceneControllerState D_01B09BD8; /* Updated by func_01B0A900. */
+extern SceneControllerState D_01B09DD0; /* Updated by func_01B0A638. */
+extern SceneControllerState D_01B09E08; /* Updated by func_01B0AD20. */
+extern SceneControllerState D_01B09E50; /* Updated by func_01B0B008. */
 extern u8 D_01B1B6F0[];
 extern void *D_01B1B71C;
 

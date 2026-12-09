@@ -7,6 +7,7 @@
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 #include "../../scene_translation.h"
+#include "../../scene_controller_state.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -64,10 +65,10 @@ extern u8 D_01B07770[];
 extern ComponentTransformNode D_01B077D0[6];
 extern AnimationNode D_01B08CD0[6];
 extern ResourceNode D_01B09B40[3];
-extern s32 D_01B09C00;
+extern SceneControllerState D_01B09BE8; /* Updated by func_01B0A478. */
 extern u8 D_01B09C20[];
-extern s32 D_01B09C38;
-extern s32 D_01B09C80;
+extern s32 D_01B09C38; /* State at D_01B09C20 + 0x18. */
+extern SceneControllerState D_01B09C68; /* Updated by func_01B0AA28. */
 extern u8 D_01B1B400[];
 extern AnimationPrograms *D_01B1B42C;
 
@@ -539,7 +540,7 @@ retry:
                 message->index = 3;
                 func_01B19040(message);
             }
-            D_01B09C00 = 50;
+            D_01B09BE8.state = 50;
             /* DEBT(ORDER): Keep the scene phase store ahead of resetting this controller's frame counter. */
             __asm__("" : : : "memory");
             s4->stateFrames = 0;
@@ -597,14 +598,14 @@ retry:
                 p7320->v.w -= 0.001f;
             }
             if (s4->stateFrames >= 67) {
-                D_01B09C00 = 60;
+                D_01B09BE8.state = 60;
                 D_01B09C38 = 30;
                 p73e0->v.x = 1.0f;
                 p73e0->v.y = 1.0f;
                 p73e0->v.z = 1.0f;
                 p73e0->v.w = 0.044999998062849045f;
                 p7d10->position = p5290;
-                D_01B09C80 = 400;
+                D_01B09C68.state = 400;
                 m70 = p90d0;
                 func_01B19090(&m70);
                 {
@@ -743,7 +744,7 @@ retry:
             break;
         case 70:
             MsEffectEndMotion(p70b0->id, 0);
-            D_01B09C80 = 700;
+            D_01B09C68.state = 700;
             /* DEBT(ORDER): Publish phase 700 before advancing the local controller state and counter. */
             __asm__("" : : : "memory");
             s4->stateFrames = 0;
@@ -828,8 +829,8 @@ retry:
             }
             break;
         case 10000: {
-            D_01B09C00 = 10000;
-            D_01B09C80 = 10000;
+            D_01B09BE8.state = 10000;
+            D_01B09C68.state = 10000;
             D_01B09C38 = 10000;
             mD8 = p7010;
             func_01B10F98(&mD8);

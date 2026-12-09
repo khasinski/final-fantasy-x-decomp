@@ -7,6 +7,7 @@
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 #include "../../scene_translation.h"
+#include "../../scene_controller_state.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -66,11 +67,10 @@ extern u8 D_01B07750[];
 extern ComponentTransformNode D_01B077B0[6];
 extern AnimationNode D_01B08CB0[6];
 extern ResourceNode D_01B09AB0[5];
-extern s32 D_01B09BE0;
-extern s32 D_01B09DD8;
-extern u8 D_01B09DF8[];
-extern s32 D_01B09E10;
-extern s32 D_01B09E58;
+extern SceneControllerState D_01B09BC8; /* Updated by func_01B0A908. */
+extern SceneControllerState D_01B09DC0; /* Updated by func_01B0A628. */
+extern SceneControllerState D_01B09DF8; /* Updated by func_01B0AE08. */
+extern SceneControllerState D_01B09E40; /* Updated by func_01B0B098. */
 extern u8 D_01B1C130[];
 extern void *D_01B1C15C;
 
@@ -327,7 +327,7 @@ retry:
         m50.tracker.node = p52c0;
         m50.tracker.particle = p5120;
         func_01B0DC20(&m->tracker);
-        func_01B0AFE8(D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
+        func_01B0AFE8(&D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
         m50.resource.object = &D_01B09AB0[0];
         m50.resource.parent = &D_01B00CF0;
         m50.resource.source = D_01B00AB0;
@@ -338,7 +338,7 @@ retry:
         m50.countdown.object = &D_01B09AB0[0];
         m50.countdown.frames = 0;
         func_01B194C8(&m->countdown);
-        D_01B09DD8 = 10;
+        D_01B09DC0.state = 10;
         s7->state = 10;
         s7->w2C = 0;
         goto retry;
@@ -446,7 +446,7 @@ retry:
         /* fallthrough */
     case 21:
         if (s7->w2C >= 15) {
-            D_01B09E58 = 150;
+            D_01B09E40.state = 150;
             s7->state++;
         }
         break;
@@ -495,7 +495,7 @@ retry:
         /* fallthrough */
     case 31:
         if (s7->w2C >= 5) {
-            D_01B09DD8 = 30;
+            D_01B09DC0.state = 30;
             s7->w2C = 0;
             s7->state++;
         }
@@ -563,7 +563,7 @@ retry:
             m->countdown.object = &D_01B09AB0[1];
             m->countdown.frames = 0;
             func_01B194C8(&m->countdown);
-            D_01B09E10 = 10;
+            D_01B09DF8.state = 10;
             s7->w2C = 0;
             s7->state++;
         }
@@ -597,27 +597,27 @@ retry:
         m->animation.data = D_01B1C130;
         m->animation.index = 3;
         func_01B19D70(&m->animation);
-        D_01B09BE0 = 30;
+        D_01B09BC8.state = 30;
         s7->w2C = 0;
         s7->state++;
         break;
     }
     case 41:
         if (s7->w2C >= 30) {
-            D_01B09E58 = 200;
-            D_01B09BE0 = 10;
+            D_01B09E40.state = 200;
+            D_01B09BC8.state = 10;
             s7->state++;
         }
         break;
     case 42:
         if (s7->w2C >= 50) {
-            D_01B09DD8 = 50;
+            D_01B09DC0.state = 50;
             s7->state++;
         }
         break;
     case 43:
         if (s7->w2C >= 70) {
-            D_01B09E58 = 180;
+            D_01B09E40.state = 180;
             s7->w2C = 0;
             s7->state++;
         }
@@ -634,7 +634,7 @@ retry:
     case 51: {
         Msg50 *m = &m50;
         func_0014D3F0(7, 1, func_002B49A0(D_01B00848, 5, 0));
-        D_01B09E58 = 410;
+        D_01B09E40.state = 410;
         p7270->vec20[0] = 1.0f;
         p7270->vec20[1] = 1.0f;
         p7270->vec20[2] = 1.0f;
@@ -668,9 +668,9 @@ retry:
         }
         if (s7->w2C >= 67) {
             Msg50 *m = &m50;
-            D_01B09E10 = 30;
-            D_01B09E58 = 400;
-            D_01B09DD8 = 60;
+            D_01B09DF8.state = 30;
+            D_01B09E40.state = 400;
+            D_01B09DC0.state = 60;
             p73c0->vec20[0] = 1.0f;
             p73c0->vec20[1] = 1.0f;
             p73c0->vec20[2] = 1.0f;
@@ -794,8 +794,8 @@ retry:
         }
         break;
     case 70:
-        D_01B09BE0 = 20;
-        D_01B09E58 = 700;
+        D_01B09BC8.state = 20;
+        D_01B09E40.state = 700;
         s7->w2C = 0;
         s7->state++;
         break;
@@ -862,10 +862,10 @@ retry:
         break;
     case 10000: {
         Msg50 *m = &m50;
-        D_01B09E58 = 10000;
-        D_01B09DD8 = 10000;
-        D_01B09BE0 = 10000;
-        D_01B09E10 = 10000;
+        D_01B09E40.state = 10000;
+        D_01B09DC0.state = 10000;
+        D_01B09BC8.state = 10000;
+        D_01B09DF8.state = 10000;
         p6d30->factors[3] = 1.0f;
         p6d30->factors[2] = 1.0f;
         p6d30->factors[1] = 1.0f;
