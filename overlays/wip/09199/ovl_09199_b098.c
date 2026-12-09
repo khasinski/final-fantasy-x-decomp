@@ -159,7 +159,6 @@ extern void func_01B11AB0(void *);
 extern void func_01B11B20(void *);
 extern void func_01B15578(void *);
 extern void func_01B15A48(void *);
-extern void func_01B160E0(void *);
 typedef struct {
     void *p0;
     void *p4;
@@ -179,7 +178,15 @@ typedef struct {
 
 extern void func_01B116C0(EffectWordMessage *);
 
+typedef struct {
+    Obj7750Elem *object;
+    void *parent;
+} EffectInitMessage;
+
+extern void func_01B160E0(EffectInitMessage *);
+
 typedef union {
+    EffectInitMessage init;
     EffectScalarMessage scalar;
     CharacterPositionMessage characterPosition;
     EffectLinkMessage p;
@@ -275,10 +282,13 @@ void func_01B0B098(ArgB098 *s0)
         m70.characterPosition.object = p7090;
         m70.characterPosition.position = p7330->coord;
         func_01B11998(&m->characterPosition);
-        p7330->coord[3] = 1.0f;
-        m->p.p4 = d10;
-        m70.p.p0 = p7750;
-        func_01B160E0(m);
+        {
+            EffectInitMessage *init = &m70.init;
+            init->parent = d10;
+            p7330->coord[3] = 1.0f;
+            init->object = p7750;
+            func_01B160E0(init);
+        }
         m70.p.p0 = p7090;
         m70.p.p4 = &p7750->w20;
         func_01B11AB0(m);
@@ -341,13 +351,13 @@ next_chr:
         m70.p.p0 = p7420;
         m->p.p4 = d10;
         func_01B15578(m);
-        m->p.p4 = d10;
+        m->init.parent = d10;
         p7420->coord[0] = -10.0f;
         p7420->coord[1] = -18.0f;
         p7420->coord[2] = D_01B1C128;
         p7420->coord[3] = 1.0f;
-        m70.p.p0 = p7780;
-        func_01B160E0(m);
+        m70.init.object = p7780;
+        func_01B160E0(&m->init);
         {
             void *a50 = D_01B00A50;
             s32 k2000 = -0x2000;
