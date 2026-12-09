@@ -14,7 +14,9 @@ typedef struct {
 } TransformNodeInit;
 
 typedef struct {
-    u8 pad00[0x12C];
+    u8 pad00[0xA0];
+    float matrix[4][4];
+    u8 padE0[0x4C];
     void *componentData;
     u8 pad130[0x10];
     void *position;

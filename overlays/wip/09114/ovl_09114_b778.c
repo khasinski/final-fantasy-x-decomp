@@ -1,4 +1,5 @@
 #include "../../camera_commands.h"
+#include "../../transform_node_init.h"
 #include "../../color_and_scalar_fade.h"
 
 typedef struct {
@@ -81,14 +82,6 @@ typedef struct {
     u8 pad2C[4];
 } RotationNode;
 
-typedef struct {
-    u8 pad00[0xA0];
-    float matrix[4][4];
-    u8 padE0[0x6C];
-    s8 b14C;
-    u8 pad14D[3];
-} SceneTransform;
-
 typedef union {
     CameraFlag flag;
     CameraValue cameraValue;
@@ -166,7 +159,7 @@ extern Obj4AF0 D_01B04AF0;
 extern PositionNode D_01B04C80[4];
 extern VectorNode D_01B04EB0[10];
 extern RotationNode D_01B05120[5];
-extern SceneTransform D_01B05600[5];
+extern ComponentTransformNode D_01B05600[5];
 
 extern void Ch_MotionSetHokan(struct Chr *, int);
 extern void func_001AF2E8(u_long128 *);
@@ -246,13 +239,13 @@ void ovl_09114_b778(ArgB778 *update)
     RotationNode *p51e0 = &D_01B05120[4];
     Obj4AF0 *p4af0 = &D_01B04AF0;
     Obj4A90 *p4a90 = &D_01B04A90;
-    SceneTransform *p5b40 = &D_01B05600[4];
+    ComponentTransformNode *p5b40 = &D_01B05600[4];
     Obj43B0 *p43b0 = &D_01B043B0;
     Obj4280 *p4280 = &D_01B04280;
     PositionNode *p4d70 = &D_01B04C80[3];
     VectorNode *p5060 = &D_01B04EB0[9];
     PositionNode *baseNode = p4d70 - 2;
-    SceneTransform *p5600 = &D_01B05600[0];
+    ComponentTransformNode *p5600 = &D_01B05600[0];
     Obj4330 *p4330 = &D_01B04330;
     /* DEBT(REG): Keep controller state in $22 across the effect callbacks. */
     register ObjB778 *controller __asm__("$22") = update->obj;
@@ -498,7 +491,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = D_01B00F90;
         func_01B197B8(&work.withVector.command);
         work.withVector.command.p.p4 = D_01B00F90;
-        p5b40->b14C = 2;
+        p5b40->state = 2;
         work.withVector.command.p.p8 = p5b40;
         work.withVector.command.p.p0 = p4d70;
         func_01B18468(&work.withVector.command);
@@ -742,7 +735,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.blend.rate = 0.01f;
         work.withVector.command.blend.object = p43b0;
         func_01B11078(&work.withVector.command.blend);
-        p5b40->b14C = 3;
+        p5b40->state = 3;
         p5060->vector[1] = -14.0f;
         p5060->vector[2] = 0.0f;
         p4d70->position[2] = 50.0f;

@@ -1,4 +1,5 @@
 #include "../../camera_commands.h"
+#include "../../transform_node_init.h"
 /* Group 11 effect 09614. State controller at 0x01B0B6F8. */
 #include "../../color_and_scalar_fade.h"
 
@@ -89,13 +90,6 @@ typedef struct {
     u8 pad2C[0x04];
 } Rot30;
 
-typedef struct {
-    u8 pad00[0xA0];
-    u8 mA0[0xAC];
-    s8 b14C;
-    u8 pad14D[3];
-} Obj150;
-
 extern void func_001AF2E8(void *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
@@ -165,8 +159,8 @@ extern Obj4C80 D_01B04D20;
 extern Obj4C80 D_01B04D70;
 extern Node30 D_01B04EB0[10];
 extern Rot30 D_01B05120[5];
-extern Obj150 D_01B05600;
-extern Obj150 D_01B05B40;
+extern ComponentTransformNode D_01B05600;
+extern ComponentTransformNode D_01B05B40;
 
 typedef union {
     CameraValue cameraValue;
@@ -240,16 +234,16 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     u8 *p4af0 = D_01B04AF0;
     Obj4A90 *p4a90 = &D_01B04A90;
     Obj4280 *p4280 = &D_01B04280;
-    Obj150 *p5b40 = &D_01B05B40;
+    ComponentTransformNode *p5b40 = &D_01B05B40;
     Obj4C80 *p4cd0 = p4d70 - 2;
     /* DEBT(REG): Carry the state controller in $23 across scene callbacks. */
     register ObjB6F8 *s __asm__("$23") = arg->obj;
     Obj43B0 *p43b0 = &D_01B043B0;
     Obj4330 *p4330 = &D_01B04330;
-    Obj150 *p5600 = &D_01B05600;
+    ComponentTransformNode *p5600 = &D_01B05600;
 
     /* DEBT(REG): Hold the matrix pointer in $19 during the transform. */
-    register u8 *matrix __asm__("$19");
+    register float (*matrix)[4] __asm__("$19");
 
     switch (s->state) {
     case 0:
@@ -357,7 +351,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.vector[1] = -16.0f;
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
-        func_002DCE08(work.withVector.vector, (p5b40 - 4)->mA0, work.withVector.vector);
+        func_002DCE08(work.withVector.vector, (p5b40 - 4)->matrix, work.withVector.vector);
         m8->p.p4 = work.withVector.vector;
         work.withVector.command.p.p0 = p43b0;
         func_01B10550(m8);
@@ -370,7 +364,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         list = MsGetBattleList(0x10, &cntA4);
         if (cntBC < cntA4) {
             do {
-                matrix = (p5b40 - 4)->mA0;
+                matrix = (p5b40 - 4)->matrix;
                 if (*list != D_01B00B90 && *list != D_01B00B84 && *list != 0xFF) {
                     MsSetChrVisible(*list, 0);
                 }
@@ -378,14 +372,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 list++;
             } while (cntBC < cntA4);
         } else {
-            matrix = p5600->mA0;
+            matrix = p5600->matrix;
         }
         s->w38 = 0;
         s->state++;
         goto transform_state_151;
     }
     case 151:
-        matrix = p5600->mA0;
+        matrix = p5600->matrix;
 transform_state_151:
         vec40[0] = 0.0f;
         vec40[1] = -1.0f;
@@ -453,7 +447,7 @@ transform_state_151:
             vec40[1] = -30.0f;
             vec40[2] = -43.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
             work.withVector.command.p.p0 = p43b0;
             work.withVector.command.p.p4 = vec40;
             func_01B10570(&work.withVector.command);
@@ -489,7 +483,7 @@ transform_state_151:
         m->p.p8 = p5600;
         work.withVector.command.p.pC = p5060;
         func_01B18230(m);
-        p5b40->b14C = 2;
+        p5b40->state = 2;
         m->p.p4 = D_01B00F90;
         work.withVector.command.p.p0 = p4d70;
         work.withVector.command.p.p8 = p5b40;
@@ -696,7 +690,7 @@ transform_state_151:
         vec40[1] = -9.0f;
         vec40[2] = -25.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
         func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
         {
             void **msg = work.withVector.command.args;
@@ -717,8 +711,8 @@ transform_state_151:
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
-        func_002DD020(vec40, (u8 *)p4d70 - 0x80, vec40);
+        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+        func_002DD020(vec40, p4cd0->f20, vec40);
         {
             void **msg = work.withVector.command.args;
             work.withVector.command.p.p0 = p43b0;
@@ -742,7 +736,7 @@ transform_state_151:
         vec40[1] = 0.0f;
         vec40[2] = -70.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
         func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
         {
             void **msg = work.withVector.command.args;
@@ -782,7 +776,7 @@ transform_state_151:
         vec40[1] = -14.0f;
         vec40[2] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             message->vector = vec40;
@@ -790,7 +784,7 @@ transform_state_151:
             message->rate = 0.01f;
             func_01B108A0(message);
         }
-        p5b40->b14C = 3;
+        p5b40->state = 3;
         p5060->f20 = 0.0f;
         p5060->f24 = -14.0f;
         p5060->f28 = 0.0f;
@@ -854,7 +848,7 @@ transform_state_151:
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = NULL;
         func_01B10510(&work.withVector.command);
-        func_002DCE08(vec40, (p5b40 - 4)->mA0, (u8 *)p4d70 - 0xC0);
+        func_002DCE08(vec40, (p5b40 - 4)->matrix, (u8 *)p4d70 - 0xC0);
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = NULL;
         func_01B105B0(&work.withVector.command);
@@ -921,7 +915,7 @@ transform_state_151:
         func_002DD0B0(vec40, &p4c80->f30);
         vec40[2] += 2.0f;
         vec40[1] -= s->f1C;
-        func_002DCE08(vec40, p5600->mA0, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
         {
             void **command = work.withVector.command.args;
             command[1] = vec40;
@@ -968,7 +962,7 @@ transform_state_151:
         vec40[1] = -20.0f;
         vec40[2] = -70.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             work.withVector.command.blend.object = p43b0;
@@ -1020,7 +1014,7 @@ transform_state_151:
             vec40[1] = -25.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->object = p43b0;
@@ -1079,7 +1073,7 @@ transform_state_151:
             vec40[1] = -40.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 work.withVector.command.blend.vector = vec40;
@@ -1097,7 +1091,7 @@ transform_state_151:
             vec40[1] = -20.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
+            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 work.withVector.command.blend.object = p43b0;
