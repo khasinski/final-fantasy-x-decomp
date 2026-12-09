@@ -88,7 +88,6 @@ static __inline__ void submit(PacketWord *buffer, int count)
 
 void func_01B06D28(Ring *ring, float *matrix)
 {
-    int syncMode, syncArg;
     /* DEBT(REG): Keep batch in $14 for the assignment from 0. */
     register int batch __asm__("$14");
     /* DEBT(REG): Keep remaining in $10 for the MIPS_ASM_LWU operands. */
@@ -125,14 +124,12 @@ void func_01B06D28(Ring *ring, float *matrix)
     /* DEBT(ORDER): Keep setupGifTag live across this point. */
     __asm__("" : "+r"(setupGifTag));
     setup->d[1] = 0;
-    syncMode = 0;
     setup[2].w[1] = 0;
-    syncArg = 0;
     setup[1].d[0] = setupGifTag;
     setup[1].d[1] = setupRegisterList;
     setup[2].w[0] = alphaValue;
     setup[2].d[1] = alphaRegister;
-    func_002DA610(syncMode, syncArg);
+    func_002DA610(0, 0);
     {
         u32 segment = 0x80000000;
         /* DEBT(REG): Keep slot in $3 for the MIPS_LUI_HI operands. */
@@ -200,29 +197,9 @@ void func_01B06D28(Ring *ring, float *matrix)
             if (remaining <= 0) goto partial;
             active = frame < 32;
             if (active) {
-                /* DEBT(REG): Keep alpha in $2 for the assignment from frame * factor. */
-                register int alpha __asm__("$2");
+                int alpha = (frame < 16 ? frame : 32 - frame) * 8;
                 u_long128 color;
-                /* DEBT(REG): Keep factor in $4 for the assignment from frame < 16. */
-                register int factor __asm__("$4");
-                factor = frame < 16;
-                if (factor) {
-                    factor = 8;
-                    /* DEBT(ORDER): Keep factor live across this point. */
-                    __asm__("" : "+r"(factor));
-                    alpha = frame * factor;
-                } else {
-                    /* DEBT(REG): Keep distance in $3 for the assignment to alpha. */
-                    register int distance __asm__("$3");
-                    /* DEBT(FAKE): Handwritten template uses addi to control the emitted instructions. */
-                    __asm__("addi %0,%1,-32" : "=r"(distance) : "r"(frame));
-                    /* DEBT(FAKE): Handwritten template uses neg to control the emitted instructions. */
-                    __asm__ volatile("neg %0,%0" : "+r"(distance));
-                    factor = 8;
-                    /* DEBT(ORDER): Keep factor live across this point. */
-                    __asm__("" : "+r"(factor));
-                    alpha = distance * factor;
-                }
+
                 particle->velocity.frame = frame + 1;
                 VU0_LQC2(24, 0, particle);
                 VU0_LQC2(31, 16, particle);
@@ -240,7 +217,7 @@ void func_01B06D28(Ring *ring, float *matrix)
                 VU0_SQC2(31, 16, out);
                 out[1].w[3] = 0;
                 MMI_OP2Z("pextlb", color, particle->position.color);
-                __asm__("pextlh %0, $0, %0" : "+r"(color));
+                MMI_OP2Z("pextlh", color, color);
                 out->q = color;
                 out->b[12] = alpha;
                 out += 2;
