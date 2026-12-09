@@ -1,5 +1,6 @@
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
+#include "../../effect_character.h"
 #include "../../camera_commands.h"
 #include "../../transform_node_init.h"
 #include "../../color_and_scalar_fade.h"
@@ -48,11 +49,6 @@ typedef struct {
     u8 pad00[0x130];
     s32 w130;       /* 0x130 */
 } Obj43B0;
-
-typedef struct {
-    u8 pad00[0x58];
-    struct Chr *character;
-} Obj4AF0;
 
 typedef struct {
     u8 pad00[0x20];
@@ -140,7 +136,7 @@ extern Obj4280 D_01B04280;
 extern Obj4330 D_01B04330;
 extern Obj43B0 D_01B043B0;
 extern ColorTransition D_01B04A90;
-extern Obj4AF0 D_01B04AF0;
+extern P5Chr D_01B04AF0;
 extern PositionNode D_01B04C80[4];
 extern VectorNode D_01B04EB0[10];
 extern RotationNode D_01B05120[5];
@@ -219,7 +215,7 @@ void ovl_09114_b778(ArgB778 *update)
     void *objectMessage;
     s32 cntA4;
     RotationNode *p51e0 = &D_01B05120[4];
-    Obj4AF0 *p4af0 = &D_01B04AF0;
+    P5Chr *p4af0 = &D_01B04AF0;
     ColorTransition *p4a90 = &D_01B04A90;
     ComponentTransformNode *p5b40 = &D_01B05600[4];
     Obj43B0 *p43b0 = &D_01B043B0;
@@ -334,7 +330,7 @@ void ovl_09114_b778(ArgB778 *update)
         mA0 = p4af0;
         func_01B13648(&mA0);
         func_001CE050(D_01B00B90, 0xD8);
-        Ch_MotionSetHokan(p4af0->character, 0);
+        Ch_MotionSetHokan(p4af0->chr, 0);
         work.withVector.command.p.p4 = D_01B00F90;
         work.withVector.command.p.p8 = p5600;
         work.withVector.command.p.p0 = &D_01B04C80[2];

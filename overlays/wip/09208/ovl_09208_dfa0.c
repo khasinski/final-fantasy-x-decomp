@@ -6,6 +6,7 @@
 #include "../../p6_overlay.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
+#include "../../effect_character.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../transform_node_init.h"
 
@@ -30,12 +31,6 @@ typedef struct {
 
 struct Oef2Hdr;
 struct Chr;
-
-typedef struct {
-    u8 pad00[0x54];
-    int characterId;
-    struct Chr *character;
-} SceneCharacter;
 
 /* 01B0CD88 installs the five supplied scene links at 0x1C through 0x2C. */
 typedef struct {
@@ -81,8 +76,10 @@ extern void func_01B12628(ColorAndScalarFade *);
 extern void func_01B126B0(void *);
 extern void func_01B128A8(ColorTransitionMessage *);
 extern void func_01B128F8(ColorTransitionMessage *);
+/* 13830 forwards to 15B00, which passes character->chr and the bone
+ * to func_00107428 with a null input and the supplied output vector. */
 typedef struct {
-    SceneCharacter *character;
+    P5Chr *character;
     int bone;
     P6Vec *out;
 } SceneBonePosition;
@@ -149,7 +146,7 @@ extern ModelLight D_01B08B40;
 extern ColorTransition D_01B08D40;
 extern int D_01B00904;
 extern P6Node D_01B00CF0;
-extern SceneCharacter D_01B08E00;
+extern P5Chr D_01B08E00;
 extern P6Node D_01B00D30;
 typedef struct {
     u8 pad00[0x16B0];
@@ -170,7 +167,7 @@ typedef struct {
 extern SceneCharacterTransform D_01B089E0;
 extern P6RotNode30 D_01B09560;
 
-extern SceneCharacter D_01B08EA0;
+extern P5Chr D_01B08EA0;
 typedef struct {
     P6Node30 node;
     float translation[3];
@@ -202,7 +199,7 @@ extern SceneResourceEffect D_01B0B8C0[5];
 typedef struct {
     u8 pad00[0x18];
     int state;
-    SceneCharacter *character;
+    P5Chr *character;
 } CharacterController;
 extern CharacterController D_01B0B9D8;
 extern P6Obj150 D_01B095C0[6];
@@ -267,7 +264,7 @@ void ovl_09208_dfa0(EffectUpdate *update)
     SceneVectorNode *particleScale = &D_01B09140[3];
     ModelLight *lighting = &D_01B08B40;
     ColorTransition *color = &D_01B08D40;
-    SceneCharacter *sceneCharacter = &D_01B08E00;
+    P5Chr *sceneCharacter = &D_01B08E00;
     object = update->object;
 dispatch:
     state = object->state;
@@ -336,7 +333,7 @@ dispatch:
             func_01B1A868(&message->transform);
         }
         message->slots[1].pointer = &D_01B00CF0;
-        D_01B089E0.character = D_01B08EA0.character;
+        D_01B089E0.character = D_01B08EA0.chr;
         D_01B089E0.joint = 0x72;
         message->slots[2].pointer = &D_01B089E0;
         message->slots[0].pointer = &D_01B08F40[0];
@@ -866,7 +863,7 @@ dispatch:
         }
         break;
     case 0x46:
-        func_001CE2F0(D_01B08EA0.characterId, 0);
+        func_001CE2F0(D_01B08EA0.id, 0);
         D_01B0BA28 = 0x14;
         D_01B0BC50.state = 0x2BC;
         frame = 0;
