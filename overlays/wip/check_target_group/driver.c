@@ -20,6 +20,7 @@ void hook_func_01B11B20(void **p) {
     u8 *target = p[0]; int id = ((int *)p)[2];
     record(2); address(target); address(p[1]); record(id); record(((u8 *)p)[12]);
     *(int *)(target + 0x54) = id; *(void **)(target + 0x58) = IDS + id;
+    *(u16 *)(target + 0x94) = ((u8 *)p)[12];
 }
 int hook_func_001B4E18(int id) { record(3); record(id); return (fixture & 16) && id == (fixture >> 1) % 8 ? 0x1084 : 0; }
 static void position(void **p, int tag) {
@@ -34,7 +35,13 @@ void hook_func_01B11998(void **p) {
 }
 void hook_func_01B11810(void **p) { position(p, 4); }
 void hook_func_01B11768(void **p) { position(p, 5); }
-void hook_func_01B11AB0(void **p) { position(p, 6); }
+void hook_func_01B11AB0(void **p) {
+    P6IVec *rotation = p[1];
+    record(6); address(p[0]); address(rotation);
+    rotation->x = 0;
+    rotation->y = *(int *)((u8 *)p[0] + 0x54);
+    rotation->z = 0;
+}
 void hook_func_002DD0B0(float *to, float *from) {
     int i;
     record(7); address(to); address(from);
@@ -43,7 +50,12 @@ void hook_func_002DD0B0(float *to, float *from) {
 static void pair(void **p, int tag) { record(tag); address(p[0]); address(p[1]); }
 void hook_func_01B15578(void **p) { pair(p,8); }
 void hook_func_01B160E0(void **p) { pair(p,9); }
-void hook_func_01B11420(void **p) { pair(p,10); }
+void hook_func_01B11420(void **p) {
+    u8 *target = p[0];
+    pair(p,10);
+    *(void **)(target + 0x50) = p[1];
+    *(u16 *)(target + 0x94) |= 0x10;
+}
 void hook_func_01B16D98(void **p) {
     int i;
     record(11);
@@ -82,6 +94,16 @@ static void init(unsigned k) {
     PARENT->last = k & 2 ? PARENT : (P6Node *)(AREA + 0x1870);
     for (i = 0; i < 8; i++) IDS[i] = i;
 }
+static int valid_drawables(unsigned count, unsigned first) {
+    unsigned i;
+    for (i = 0; i < count; i++) {
+        const u8 *target = AREA + first + i * 0x290;
+        if (*(void *const *)(target + 0x50) != target + 0xa0
+            || !(*(const u16 *)(target + 0x94) & 0x10))
+            return 0;
+    }
+    return 1;
+}
 static int valid(void) {
     unsigned count = fixture % 9;
 #ifdef TARGET_GROUP_SPECIAL_CENTER
@@ -89,13 +111,13 @@ static int valid(void) {
     unsigned found = (fixture & 16) && special < count;
     float *center = (float *)(AREA + 0x16b0);
     float *saved = (float *)(AREA + 0xb0);
-    return eventCount && *(int *)(AREA + 0x1720) == count
+    return valid_drawables(count, 0xc0) && eventCount && *(int *)(AREA + 0x1720) == count
         && ((AREA[0x1734] >> 3) & 1) == found && center[3] == 1.0f
         && (!found || (saved[0] == 1.5f * special && saved[3] == 1.0f));
 #else
     unsigned i;
     float *center = (float *)(AREA + 0x16a0);
-    if (!eventCount || *(int *)(AREA + 0x1710) != count || center[3] != 1.0f)
+    if (!valid_drawables(count, 0xb0) || !eventCount || *(int *)(AREA + 0x1710) != count || center[3] != 1.0f)
         return 0;
     for (i = 0; i < count; i++) {
         const u8 *target = AREA + 0xb0 + i * 0x290;
