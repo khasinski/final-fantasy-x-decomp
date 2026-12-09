@@ -1883,44 +1883,202 @@ float func_00282758(float x, float y) {
     return v.f[0];
 }
 
-void func_00282780(Vec4 *dst, const Vec4 *src);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282780);
+/* lui d, imm as an instruction of its own: the first step of the 0x4580_0000_4580_0000 pair built below */
+/* The leaves below keep the original's `sqc2; jr $ra; nop` ending.  The original source wrote each body as a single
+ * multi-instruction asm block, which gcc never moves into a delay slot; with one statement per instruction gcc would
+ * fill the jr delay slot with the last store, so every leaf ends in an explicit MIPS_NOP() that takes the slot. */
+#define KE_ASM_LUI(d, imm) __asm__ volatile("lui %0, " #imm : "=r"(d))
 
-void func_00282798(void *dst, void *src);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282798);
+void func_00282780(Vec4 *dst, const Vec4 *src)
+{
+    VU0_LQC2(1, 0, dst);
+    VU0_LQC2(2, 0, src);
+    VU0_OP("vmove.xy $vf1, $vf2");
+    /* the original stores $vf31, not the merged $vf1 */
+    VU0_SQC2(31, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
-void func_002827B0(Vec4 *dst, const Vec4 *src, float scale);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002827B0);
+void func_00282798(void *dst, void *src)
+{
+    VU0_LQC2(1, 0, dst);
+    VU0_LQC2(4, 0, src);
+    VU0_OP("vmove.xyz $vf1, $vf4");
+    VU0_SQC2(1, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
-void func_002827D0(Vec4 *dst, const Vec4 *src, float scale);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002827D0);
+void func_002827B0(Vec4 *dst, const Vec4 *src, float scale)
+{
+    MIPS_ASM_SWC1(scale, 0, dst);
+    VU0_LQC2(1, 0, dst);
+    VU0_LQC2(2, 0, src);
+    VU0_OP("vmulx.xyz $vf2, $vf2, $vf1x");
+    VU0_SQC2(2, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
-void func_002827F0(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002827F0);
+void func_002827D0(Vec4 *dst, const Vec4 *src, float scale)
+{
+    MIPS_ASM_SWC1(scale, 0, dst);
+    VU0_LQC2(1, 0, dst);
+    VU0_LQC2(2, 0, src);
+    VU0_OP("vmulx.xy $vf2, $vf2, $vf1x");
+    VU0_SQC2(2, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
-void func_00282810(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282810);
+#define KE_VEC_OP3(op) do { \
+    VU0_LQC2(1, 0, lhs); \
+    VU0_LQC2(2, 0, rhs); \
+    VU0_LQC2(3, 0, dst); \
+    VU0_OP(op " $vf3, $vf1, $vf2"); \
+    VU0_SQC2(3, 0, dst); \
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */ \
+} while (0)
 
-void func_00282830(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282830);
+void func_002827F0(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+{
+    KE_VEC_OP3("vadd.xy");
+}
 
-void func_00282850(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282850);
+void func_00282810(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+{
+    KE_VEC_OP3("vsub.xyz");
+}
 
-void func_00282870(void *dst, const void *pos, const void *offset);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282870);
+void func_00282830(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+{
+    KE_VEC_OP3("vadd.xyz");
+}
 
-void func_002828E0(void *dst, const void *pos);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002828E0);
+void func_00282850(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+{
+    KE_VEC_OP3("vsub.xy");
+}
 
-void func_00282948(Vec4 *dst, const Vec4 *src);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282948);
+/* Clip test of $vf<in> against [0, 4096) in x/y (0x4580_0000 = 4096.0f in both words of $vf29): when it falls outside,
+ * the GS ADC bit (0x8000) goes into w of the packed screen vertex $vf<out>. */
+/* a plain statement list (no do/while: its loop notes would align the label after the if below) */
+#define KE_CLIP_XY(in, out, flag) \
+    KE_ASM_LUI(flag, 0x4580); \
+    MIPS_ASM_DSLL(flag, 16); \
+    MIPS_ASM_ORI(flag, 0x4580); \
+    MIPS_ASM_DSLL(flag, 16); \
+    VU0_QMTC2_NI(29, flag); \
+    VU0_CTC2_NI_ZERO(16); \
+    VU0_OP("vsub.xyw $vf0, $vf" #in ", $vf0"); \
+    VU0_OP("vsub.xy $vf0, $vf29, $vf" #in); \
+    VU0_OP("vnop"); \
+    VU0_OP("vnop"); \
+    VU0_OP("vnop"); \
+    VU0_OP("vnop"); \
+    VU0_CFC2_NI(flag, 16); \
+    MIPS_ASM_ANDI(flag, 0xC0)
 
-int func_00282978(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282978);
+void func_00282870(void *dst, const void *pos, const void *offset)
+{
+    u64 flag;
 
-void func_002829F8(Vec4 *dst, const Vec4 *src);
-INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002829F8);
+    VU0_LQC2(1, 0, pos);
+    VU0_LQC2(2, 0, offset);
+    VU0_OP("vadd.xy $vf1, $vf1, $vf2");
+    VU0_OP("vftoi4.xy $vf31, $vf1");
+    VU0_OP("vftoi0.zw $vf31, $vf1");
+    KE_CLIP_XY(1, 31, flag);
+    if (flag != 0) {
+        MIPS_ADDIU0(flag, 0x0);
+        MIPS_ORI0(flag, 0x8000);
+        VU0_CTC2_NI(1, flag);
+        VU0_OP("vmfir.w $vf31, $vi1");
+    }
+    VU0_SQC2(31, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
+
+void func_002828E0(void *dst, const void *pos)
+{
+    u64 flag;
+
+    VU0_LQC2(1, 0, pos);
+    VU0_OP("vftoi4.xy $vf2, $vf1");
+    VU0_OP("vftoi0.zw $vf2, $vf1");
+    KE_CLIP_XY(1, 2, flag);
+    if (flag != 0) {
+        MIPS_ADDIU0(flag, 0x0);
+        MIPS_ORI0(flag, 0x8000);
+        VU0_CTC2_NI(1, flag);
+        VU0_OP("vmfir.w $vf2, $vi1");
+    }
+    VU0_SQC2(2, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
+
+void func_00282948(Vec4 *dst, const Vec4 *src)
+{
+    VU0_LQC2(1, 0, src);
+    VU0_OP("vmul.xy $vf31, $vf1, $vf1");
+    VU0_OP("vaddy.x $vf31, $vf31, $vf31y");
+    VU0_OP(".word 0x4A1F03BD"); /* vsqrt Q, $vf31x */
+    VU0_OP("vwaitq");
+    VU0_OP("vaddq.x $vf31, $vf0, Q");
+    VU0_OP("vdiv Q, $vf0w, $vf31x");
+    VU0_OP("vwaitq");
+    VU0_OP("vmulq.xy $vf31, $vf1, Q");
+    VU0_SQC2(31, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
+
+int func_00282978(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
+{
+    int flag;
+
+    VU0_LQC2(1, 0x0, matrix);
+    VU0_LQC2(2, 0x10, matrix);
+    VU0_LQC2(3, 0x20, matrix);
+    VU0_LQC2(4, 0x30, matrix);
+    VU0_LQC2(5, 0x0, src);
+    VU0_OP("vmulax.xyzw ACC, $vf1, $vf5x");
+    VU0_OP("vmadday.xyzw ACC, $vf2, $vf5y");
+    VU0_OP("vmaddaz.xyzw ACC, $vf3, $vf5z");
+    VU0_OP("vmaddw.xyzw $vf5, $vf4, $vf5w");
+    VU0_OP("vdiv Q, $vf0w, $vf5w");
+    KE_ASM_LUI(flag, 0x4580);
+    MIPS_ASM_DSLL(flag, 16);
+    MIPS_ASM_ORI(flag, 0x4580);
+    MIPS_ASM_DSLL(flag, 16);
+    VU0_QMTC2_NI(29, flag);
+    VU0_OP("vwaitq");
+    VU0_OP("vmulq.xyz $vf5, $vf5, Q");
+    VU0_OP("vnop");
+    VU0_OP("vnop");
+    VU0_OP("vnop");
+    VU0_CTC2_NI_ZERO(16);
+    VU0_OP("vsub.xyw $vf0, $vf5, $vf0");
+    VU0_OP("vsub.xy $vf0, $vf29, $vf5");
+    VU0_OP("vnop");
+    VU0_OP("vnop");
+    VU0_OP("vnop");
+    VU0_OP("vnop");
+    VU0_CFC2_NI(flag, 16);
+    MIPS_ASM_ANDI(flag, 0xC0);
+    VU0_SQC2(5, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+    return flag;
+}
+
+void func_002829F8(Vec4 *dst, const Vec4 *src)
+{
+    VU0_LQC2(10, 0, src);
+    VU0_OP("vdiv Q, $vf0w, $vf10w");
+    VU0_OP("vwaitq");
+    VU0_OP("vmulq.xyz $vf9, $vf10, Q");
+    VU0_OP("vftoi4.xy $vf9, $vf9");
+    VU0_OP("vftoi0.z $vf9, $vf9");
+    VU0_OP("vftoi0.w $vf9, $vf10");
+    VU0_SQC2(9, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
 float func_00282A20(int n, float x)
 {
