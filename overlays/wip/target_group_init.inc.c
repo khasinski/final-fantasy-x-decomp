@@ -115,7 +115,6 @@ void func_01B0E198(InitArgs *args)
     P6Node *parent = args->parent;
     int i;
 
-
     node->vt = &D_01B09EF0;
     node->mark = 0xff;
     node->last = node;
@@ -185,15 +184,18 @@ void func_01B0E198(InitArgs *args)
             group->flags |= 8;
             goto center_ready;
         }
-        work.cmd.p[0] = element;
+        work.cmd.position.target = element;
+        work.cmd.position.out = &position;
 #else
     sum.z = 0.0f;
     sum.y = 0.0f;
     sum.x = 0.0f;
     for (i = 0; i < group->count; i++) {
-        work.cmd.p[0] = &group->targets[i];
+        TargetPositionCommand *query = &work.cmd.position;
+        u8 *record = (u8 *)group + i * sizeof(Target);
+        query->out = &position;
+        query->target = (Target *)(record + offsetof(TargetGroup, targets));
 #endif
-        work.cmd.p[1] = &position;
         func_01B11810(&work.cmd);
         OVL_VEC3_OP("vadd", &sum, &sum, &position);
     }
