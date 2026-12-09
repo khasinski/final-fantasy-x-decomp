@@ -61,10 +61,19 @@ void DRAW_FAN(P6Iter *it)
     p.dimensions[0] = 512.0f;
     p.dimensions[1] = 256.0f;
     p.view = p.projection = D_01B00A80;
+    local[0][1] = 0.0f;
+    local[0][2] = 0.0f;
+    local[0][3] = 0.0f;
+    local[1][0] = 0.0f;
+    local[1][2] = 0.0f;
+    local[1][3] = 0.0f;
+    local[2][0] = 0.0f;
+    local[2][1] = 0.0f;
+    local[2][3] = 0.0f;
+    env = Sg_GetDBuffDC(&db);
     p.offset.x = 0;
     p.offset.y = FAN_OFFSET_Y;
     p.offset.z = 0;
-    env = Sg_GetDBuffDC(&db);
     frame = *(unsigned long *)(env + ((db + 1) & 1) * 368 + 96);
     p.texture = 0x224000000UL | ((frame & 511) << 5) |
         (((frame >> 16) & 63) << 14) | (((frame >> 24) & 63) << 20);
@@ -73,12 +82,7 @@ void DRAW_FAN(P6Iter *it)
         for (i = 0; i < node->lists->count[group]; i++, point++) {
             u8 *base, *fan;
             int flags, depth[4] __attribute__((aligned(16)));
-            int r, c;
-            for (r = 0; r < 3; r++) {
-                for (c = 0; c < 4; c++) {
-                    local[r][c] = r == c ? 1.0f : 0.0f;
-                }
-            }
+            local[0][0] = local[1][1] = local[2][2] = 1.0f;
             func_002DCE08(local[3], D_01B00A40, point);
             func_002DD0B0(&p.position, local[3]);
             func_002DCE38(projection, D_01B00A80, local);
