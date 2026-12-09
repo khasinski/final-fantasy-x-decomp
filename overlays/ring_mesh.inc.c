@@ -291,8 +291,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
                 pr->uv[0][0] = ring_texcoord(u0, horizontalExtent, ox, sc);
                 pr->uv[0][1] = ring_texcoord(v0, ky, oy, sc);
                 pr->uv[2][0] = ring_texcoord(u2, horizontalExtent, ox, sc);
-                pr->uv[2][1] = ring_texcoord(v2, ky, oy, sc);
                 pr->uv[1][0] = ring_texcoord(u1, horizontalExtent, ox, sc);
+                pr->uv[2][1] = ring_texcoord(v2, ky, oy, sc);
                 pr->uv[1][1] = ring_texcoord(v1, ky, oy, sc);
                 pr->uv[3][0] = ring_texcoord(u3, horizontalExtent, ox, sc);
                 pr->uv[3][1] = ring_texcoord(v3, ky, oy, sc);
