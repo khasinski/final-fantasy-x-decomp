@@ -600,12 +600,12 @@ retry:
             if (s4->stateFrames >= 67) {
                 D_01B09BE8.state = 60;
                 D_01B09C38 = 30;
+                D_01B09C68.state = 400;
                 p73e0->v.x = 1.0f;
                 p73e0->v.y = 1.0f;
                 p73e0->v.z = 1.0f;
                 p73e0->v.w = 0.044999998062849045f;
                 p7d10->position = p5290;
-                D_01B09C68.state = 400;
                 m70 = p90d0;
                 func_01B19090(&m70);
                 {
