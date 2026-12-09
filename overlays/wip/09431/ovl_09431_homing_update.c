@@ -193,7 +193,7 @@ again:
         func_01B27E78(&parts[5]);
         {
             P6PartArg *create;
-            ImpactRangeUpdate *impact;
+            void *owner;
             float factor = ((func_001ACED8() - 0.99f) * 0.8f + 0.4f) * 1000.0f;
             /* DEBT(REG): Keep resource in $9 for the assignment from D_01B2E0D4. */
             register P6PartRes *resource __asm__("$9");
@@ -234,16 +234,16 @@ again:
             create->val = (int)type;
             obj->scale.v.w = newScale;
             func_01B2BC98(create);
+            owner = obj->owner;
             distance = obj->scale.v.w;
-            impact = &msg.impact;
             msg.impact.firstEnd = distance * 3.0f;
             msg.impact.secondStart = distance * 3.0f;
             msg.impact.secondEnd = distance * 7.0f;
             msg.impact.firstStart = distance;
-            msg.impact.owner = obj->owner;
-            impact->duration = 20.0f;
+            msg.impact.duration = 20.0f;
+            msg.impact.owner = owner;
             msg.impact.enableSecondFlag = 0;
-            func_01B1EC60(impact);
+            func_01B1EC60(&msg.impact);
         }
         obj->timer = 20;
         obj->phase++;
