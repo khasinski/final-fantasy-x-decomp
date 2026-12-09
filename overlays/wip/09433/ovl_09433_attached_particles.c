@@ -1,7 +1,7 @@
 /* Attached particle update at 0x01B04380. Emission samples joint 50, rotates a
  * ten-unit offset, and draws particles until both animation batches finish.
- * Unmatched. The two rotation matrices and their scratch pointers account
- * for most remaining register allocation and scheduling differences.
+ * Unmatched. The linked code still differs in temporary stack addresses,
+ * register allocation, and instruction scheduling.
  */
 #include "sprite_ring.h"
 #include "effect_character.h"
@@ -55,8 +55,7 @@ void func_01B04380(P6Iter *arg)
         float sc[4];
     } work;
     float matrices[2][4][4];
-    /* DEBT(REG): The retail rotation code retains the matrix pair in s1. */
-    register float (*initial)[4][4] __asm__("$17");
+    float (*initial)[4][4];
     P6Node *kill_arg;
 
     P6Node *node;
@@ -89,7 +88,6 @@ void func_01B04380(P6Iter *arg)
 
     st = (State *)arg->cur;
 
-
     {
         P5Chr *attached;
         attached = st->attached;
@@ -109,33 +107,26 @@ void func_01B04380(P6Iter *arg)
         if (--st->cooldown != (u32)-1)
             goto draw;
         random = func_001ACEA0();
-        /* DEBT(ORDER): Keep random live across this point. */
-        __asm__("" : "+r"(random));
+
         spawn.n = ((random >> 2) & 3) + 2;
         st->cooldown = (random & 3) + 1;
         spawn.ring = &st->ring;
         func_01B041C8(&spawn);
 
+        amplitude = 0.05f;
         center = 0.99f;
         /* DEBT(ORDER): Keep center live across this point. */
         __asm__("" : "+f"(center));
         {
-
-            /* DEBT(REG): Keep query in $2 for the assignment from st->attached. */
-            register JointPosition *query __asm__("$2") = &work.query;
-            /* DEBT(ORDER): Keep query live across this point. */
-            __asm__("" : "+r"(query));
-            query->character = st->attached;
-            query->joint = 50;
-            query->out = &vectors.origin;
-            amplitude = 0.05f;
+            work.query.character = st->attached;
+            work.query.joint = 50;
+            work.query.out = &vectors.origin;
             /* DEBT(ORDER): Keep amplitude live across this point. */
             __asm__("" : "+f"(amplitude));
-            func_01B05AB8(query);
+            func_01B05AB8(&work.query);
         }
         sizeFactor = 0.6f;
-        /* DEBT(ORDER): Keep sizeFactor live across this point. */
-        __asm__("" : "+f"(sizeFactor));
+
         func_002DD128(mat);
         vectors.offset[2] = 0;
         vectors.offset[1] = 0;
@@ -145,7 +136,6 @@ void func_01B04380(P6Iter *arg)
             SpriteParticle *p = spawn.out_p[k];
             initial = matrices;
 
-
             for (i = 0; i < (s32)spawn.out_n[k]; i++, p++) {
                 float r, size;
                 /* DEBT(REG): Keep rnd in $3 for the assignment from func_001ACEA0(). */
@@ -154,13 +144,11 @@ void func_01B04380(P6Iter *arg)
                 p->anim.timer = 0;
                 r = func_001ACED8() - center;
                 rnd = func_001ACEA0();
-                /* DEBT(ORDER): Keep rnd live across this point. */
-                __asm__("" : "+r"(rnd));
+
                 p->anim.timer = rnd;
                 p->animationIndex = ((rnd & 3) == 0);
                 if (p->animationIndex) {
-                    /* DEBT(REG): Keep term in $f0 for the assignment to size. */
-                    register float term __asm__("$f0") = r * 0.1f;
+                    float term = r * 0.1f;
                     size = term + amplitude;
                     p->c.color = 0x80808080;
                     p->rot = 0;
@@ -262,8 +250,7 @@ draw:
         /* DEBT(REG): Keep the draw counts in s8 after emission completes. */
         /* DEBT(REG): Keep base in $30 for the assignment to counts. */
         register u16 *base __asm__("$30") = counts;
-        /* DEBT(ORDER): Keep base live across this point. */
-        __asm__("" : "+r"(base));
+
         counts = base;
     }
     spr.p10 = mtx;
