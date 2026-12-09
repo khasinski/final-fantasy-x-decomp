@@ -48,8 +48,14 @@ typedef struct {
 #endif
 } InitArgs;
 
+typedef struct {
+    Target *target;
+    P6Vec *out;
+} TargetPositionCommand;
+
 typedef union {
     void *p[6];
+    TargetPositionCommand position;
     struct { void *node, *parent; int id; u8 flags; } attach;
     struct { void *node; u8 pad; u8 enabled; } enable;
 } Command;
@@ -57,8 +63,8 @@ typedef union {
 extern P6NodeVt D_01B09EF0;
 extern u8 D_01B00AB0[];
 extern void func_01B11B20(void *);
-extern void func_01B11768(void *);
-extern void func_01B11998(void *);
+extern void func_01B11768(TargetPositionCommand *);
+extern void func_01B11998(TargetPositionCommand *);
 extern void func_01B11810(void *);
 extern void func_01B15578(void *);
 extern void func_01B160E0(void *);
@@ -139,12 +145,12 @@ void func_01B0E198(InitArgs *args)
 #ifdef TARGET_GROUP_SPECIAL_CENTER
         target->age = 0;
 #else
-        work.cmd.p[0] = target;
-        msg->p[1] = &position;
-        func_01B11768(msg);
-        work.cmd.p[0] = target;
-        msg->p[1] = &sum;
-        func_01B11998(msg);
+        msg->position.out = &position;
+        work.cmd.position.target = target;
+        func_01B11768(&msg->position);
+        work.cmd.position.target = target;
+        msg->position.out = &sum;
+        func_01B11998(&msg->position);
         target->age = 0;
         target->height = position.y - sum.y;
 #endif
@@ -166,7 +172,9 @@ void func_01B0E198(InitArgs *args)
         }
         work.cmd.p[0] = target;
 #else
-    sum.x = sum.y = sum.z = 0.0f;
+    sum.z = 0.0f;
+    sum.y = 0.0f;
+    sum.x = 0.0f;
     for (i = 0; i < group->count; i++) {
         work.cmd.p[0] = &group->targets[i];
 #endif
@@ -193,11 +201,16 @@ center_ready:
     work.cmd.p[0] = &group->scale;
     work.cmd.p[1] = args->parent;
     func_01B15578(&work.cmd);
-    group->scale.v.x = group->scale.v.y = group->scale.v.z = group->scale.v.w = 1.0f;
+    group->scale.v.x = 1.0f;
+    group->scale.v.y = 1.0f;
+    group->scale.v.z = 1.0f;
+    group->scale.v.w = 1.0f;
     work.cmd.p[0] = &group->rotation;
     work.cmd.p[1] = args->parent;
     func_01B160E0(&work.cmd);
-    group->rotation.v.x = group->rotation.v.y = group->rotation.v.z = 0;
+    group->rotation.v.x = 0;
+    group->rotation.v.y = 0;
+    group->rotation.v.z = 0;
     work.layer.draw.p[0] = group->drawable;
     work.layer.draw.p[1] = args->parent;
     work.layer.draw.p[2] = D_01B00AB0;
@@ -220,9 +233,9 @@ center_ready:
         work.cmd.p[0] = &target->position;
         work.cmd.p[1] = args->parent;
         func_01B15578(&work.cmd);
-        work.cmd.p[0] = target;
-        work.cmd.p[1] = &target->position.v;
-        func_01B11768(&work.cmd);
+        work.cmd.position.target = target;
+        work.cmd.position.out = &target->position.v;
+        func_01B11768(&work.cmd.position);
         target->position.v.w = 1.0f;
         func_002DCE08(&group->positions[i], matrix, &target->position.v);
         work.cmd.p[0] = &target->scale;
