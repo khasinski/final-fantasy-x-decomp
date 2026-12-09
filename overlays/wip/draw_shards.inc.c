@@ -183,16 +183,19 @@ static inline int shard_depth(ShardPacket *out, u_long128 mask, Scratch *scratch
     return depth;
 }
 
-void SHARD_DRAW(P4Thread *thread, P4List *list)
+void SHARD_DRAW(P4Thread *thread, P4List *argument)
 {
-    P4Prm *prm = thread->prm;
+    /* DEBT(REG): Keep the draw list in s7 across both passes for the packet update and draw-off call. */
+    register P4List *list __asm__("$23") = argument;
+    /* DEBT(REG): Keep the effect parameters in s5 from matrix setup through completion. */
+    register P4Prm *prm __asm__("$21") = thread->prm;
     void *local = thread->local;
     Scratch *s;
     P4Shards *set;
     P4Shard *p, *first;
     ShardPacket *out;
 
-    int index, count, n, i;
+    int remaining, count, n, i;
     int one;
     u_long128 xyz_mask;
 
@@ -241,11 +244,11 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     }
     s->buckets = D_006F3B20;
     first = set->shard;
-    count = set->count;
+    remaining = set->count;
     s->setup.clamp.d[1] = 8;
-    for (index = 0; index < count; ++index) {
+    p = first;
+    while (remaining > 0) {
         float (*matrix)[4];
-        p = first + index;
         matrix = p->mtx;
         if (!thread->freeze) {
             p->vel[0] += p->acc[0];
@@ -276,6 +279,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
             p->mtx[3][0] = D_004F4610[phase] * p->pos[0];
         }
         }
+        ++p;
+        --remaining;
     }
     p = first;
     s->packet = list->packet;
