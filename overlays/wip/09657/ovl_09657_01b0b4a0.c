@@ -98,10 +98,6 @@ extern void func_01B0F020(BlurNodeInit *);
 extern void func_01B0F0A8(BlurNode **);
 extern void func_01B0F678(BlurNode **);
 extern void func_01B0F6E0(ColorAndScalarFade *);
-typedef struct {
-    ColorTransition *transition;
-    P6Node *parent;
-} ColorTransitionInit;
 
 extern void func_01B0F768(ColorTransitionInit *);
 extern void func_01B0F9B0(ColorTransitionMessage *);

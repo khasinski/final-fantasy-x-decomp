@@ -22,6 +22,11 @@ typedef struct {
 
 typedef struct {
     ColorTransition *transition;
+    struct P6Node *parent;
+} ColorTransitionInit;
+
+typedef struct {
+    ColorTransition *transition;
     float step;
     s32 repetitions;
 } ColorTransitionMessage;

@@ -10,7 +10,7 @@
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
 #include "../../effect_character.h"
-#include "../../color_and_scalar_fade.h"
+#include "../../blur_node.h"
 #include "../../transform_node_init.h"
 
 typedef struct {
@@ -73,11 +73,11 @@ extern void func_01B11CB8(void *);
 extern void func_01B11D20(LinkedEffectInit *);
 extern void func_01B11D90(void *);
 extern void func_01B11EE0(void *);
-extern void func_01B11F68(void *);
+extern void func_01B11F68(BlurNodeInit *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
 extern void func_01B12628(ColorAndScalarFade *);
-extern void func_01B126B0(void *);
+extern void func_01B126B0(ColorTransitionInit *);
 extern void func_01B128A8(ColorTransitionMessage *);
 extern void func_01B128F8(ColorTransitionMessage *);
 /* 13830 forwards to 15B00, which passes character->chr and the bone
@@ -185,7 +185,7 @@ extern CompanionController D_01B0BC50;
 
 extern int D_01B0BA28;
 
-extern ColorAndScalarTarget D_01B08C40;
+extern BlurNode D_01B08C40;
 
 static inline void prepareSceneParticle(P6PartArg *particle, P6PartObj *object,
                                         P6Obj150 *transform, int index)
@@ -207,6 +207,8 @@ typedef union {
     ParticleNodeInit pathParticle;
     LinkedEffectInit linked;
     ColorAndScalarFade colorAndScalar;
+    BlurNodeInit blurInit;
+    ColorTransitionInit colorInit;
     ColorTransitionMessage color;
     LightFadeSetup light;
     ModelLightInit lightInit;
@@ -545,9 +547,9 @@ dispatch:
     case 0x20:
         frame = object->stateFrames;
         if (frame >= 9) {
-            command.slots[0].pointer = color;
-            command.slots[1].pointer = &D_01B00D30;
-            func_01B126B0(&command);
+            command.colorInit.transition = color;
+            command.colorInit.parent = &D_01B00D30;
+            func_01B126B0(&command.colorInit);
             color->target.r = 255.0f;
             color->current.a = 128.0f;
             command.color.transition = color;
@@ -792,23 +794,23 @@ dispatch:
     case 0x3E:
         frame = object->stateFrames;
         if (frame >= 8) {
-            command.slots[2].pointer = vectorNode1;
-            command.slots[1].pointer = &D_01B00D30;
-            command.slots[3].pointer = &D_01B00AB0;
-            command.slots[0].pointer = &D_01B08C40;
-            func_01B11F68(&command);
-            D_01B08C40.channels.targetColor[0] = 128.0f;
-            D_01B08C40.channels.targetColor[3] = 64.0f;
-            D_01B08C40.channels.currentScalar = 1.0f;
-            D_01B08C40.channels.targetScalar = 0.9f;
+            command.blurInit.position = (BlurPositionNode *)vectorNode1;
+            command.blurInit.parent = &D_01B00D30;
+            command.blurInit.transform = (ComponentTransformNode *)&D_01B00AB0;
+            command.blurInit.object = &D_01B08C40;
+            func_01B11F68(&command.blurInit);
+            D_01B08C40.fade.targetColor[0] = 128.0f;
+            D_01B08C40.fade.targetColor[3] = 64.0f;
+            D_01B08C40.fade.currentScalar = 1.0f;
+            D_01B08C40.fade.targetScalar = 0.9f;
             command.colorAndScalar.object = &D_01B08C40;
             command.colorAndScalar.scalarRate = 1.0f / 29.0f;
-            D_01B08C40.channels.currentColor[2] = 64.0f;
-            D_01B08C40.channels.currentColor[1] = 64.0f;
-            D_01B08C40.channels.currentColor[0] = 64.0f;
-            D_01B08C40.channels.currentColor[3] = 0.0f;
-            D_01B08C40.channels.targetColor[2] = 128.0f;
-            D_01B08C40.channels.targetColor[1] = 128.0f;
+            D_01B08C40.fade.currentColor[2] = 64.0f;
+            D_01B08C40.fade.currentColor[1] = 64.0f;
+            D_01B08C40.fade.currentColor[0] = 64.0f;
+            D_01B08C40.fade.currentColor[3] = 0.0f;
+            D_01B08C40.fade.targetColor[2] = 128.0f;
+            D_01B08C40.fade.targetColor[1] = 128.0f;
             command.colorAndScalar.mode = 0;
             command.colorAndScalar.colorRate = 1.0f / 29.0f;
             func_01B12628(&command.colorAndScalar);

@@ -39,6 +39,11 @@ U32 = 0xffffffff
 ARG, OBJ, SP = (0x850000, 0x851000, 0x860000)
 SIGNALS = (0xb9f0, 0xba28, 0xbc20, 0xbc68)
 WIDTH = {0x13d38: 4, 0x16ad8: 2, 0x16c08: 3, 0xfed8: 3, 0x1a868: 5, 0x17c60: 3, 0x11d20: 4, 0x11a10: 7, 0xfcc8: 3, 0x1b718: 6, 0x1b6e0: 2, 0x17790: 2, 0x13830: 3, 0x18fb0: 6, 0x1bf88: 6, 0x13ee0: 1, 0x13dd8: 1, 0x1cfe0: 1}
+# Setup messages are recorded as words. Teardown callbacks take one object pointer.
+WIDTH.update({0x126b0: 2, 0x11f68: 4, 0x128a8: 3, 0x128f8: 3, 0x12628: 4, 0x16ce8: 4})
+WIDTH.update(dict.fromkeys((0x125c0, 0x11ff0, 0x1c0e0, 0x1bfd8, 0xfe70, 0xfd48,
+                            0x11cb8, 0x11ad0, 0x11ee0, 0x11d90), 1))
+
 
 
 def bits(f):
@@ -50,13 +55,14 @@ def fl(v):
 
 
 def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
-          signals=SIGNALS, widths=WIDTH, total=U32):
+          signals=SIGNALS, widths=WIDTH, total=U32, observed_words=()):
     mem = {}
     r = [0] * 32
     f = [0] * 32
     r[4] = ARG
     r[29] = SP
     events = []
+    fp_condition = False
 
     def store(addr, n, x):
         for i in range(n):
@@ -89,6 +95,8 @@ def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
             events.append((fn, payload))
         elif rel == 0xcd88:
             events.append((fn, args))
+        elif fn == 0x1ce2f0:
+            events.append((fn, (a, b)))
         elif fn == 0x1ce940:
             events.append((fn, (a,)))
             result = summon
@@ -117,6 +125,7 @@ def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
         return (x ^ 0x80000000) - 0x80000000
 
     def step(p):
+        nonlocal fp_condition
         assert entry <= p < entry + size, hex(p)
         w = load(p, 4)
         op = w >> 26
@@ -170,6 +179,15 @@ def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
             f[rt] = load(address, 4)
         elif op == 57:
             store(address, 4, f[rt])
+        elif op == 17 and rs == 8 and rt in (0, 1, 2, 3):
+            take = fp_condition == bool(rt & 1)
+            if take or not (rt & 2):
+                step(p + 4)
+            return p + 4 + 4 * im if take else p + 8
+        elif op == 17 and rs == 16 and (w & 63) == 52:
+            fp_condition = fl(f[rd]) < fl(f[rt])
+        elif op == 17 and rs == 16 and (w & 63) == 1:
+            f[w >> 6 & 31] = bits(fl(f[rd]) - fl(f[rt]))
         elif op == 17 and rs == 4:
             f[rd] = b
         elif op == 17 and rs == 16 and (w & 63 == 0):
@@ -185,7 +203,7 @@ def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
         pc = step(pc)
     else:
         raise ValueError('instruction budget')
-    return (events, tuple((load(OBJ + n, 4) for n in (24, 40, 44))), tuple((load(BASE + n, 4) for n in signals)), vec(OBJ + 48), vec(OBJ + 64), vec(BASE + 0x88f0))
+    return (events, tuple((load(OBJ + n, 4) for n in (24, 40, 44))), tuple((load(BASE + n, 4) for n in signals)), vec(OBJ + 48), vec(OBJ + 64), vec(BASE + 0x88f0)) + tuple(load(address, 4) for address in observed_words)
 
 
 def verify_owners(raw):
@@ -245,7 +263,27 @@ def main():
             compare(state, timer)
     assert compare(10000, 0)[2] == (10000,)*4
     assert compare(555, -1)[1] == (555, 0, 0)
-    print("30 cases matched retail dispatch, companion states, call arguments and scene vectors")
+    # Exercise every explicit switch case, including the late fade and teardown calls.
+    states = (0, 10, 11, 12, 13, 20, 21, 22, 23, 24, 30, 31, 32, 33,
+              40, 41, 42, 43, 44, 50, 51, 52, 53, 60, 61, 62, 63, 64,
+              70, 71, 72, 73, 10000)
+    for state in states:
+        for timer in (0, 1, 7, 30, 53, 54, 60, 90, 120, 255, 10000):
+            compare(state, timer)
+
+    # State 52 subtracts one step only when the particle scale exceeds 0.03f.
+    address = BASE + 0x913c
+    for initial in (bits(0.03) - 1, bits(0.03), bits(0.03) + 1):
+        outcomes = []
+        for blob, length in ((raw, 6328), (compiled, size)):
+            data = bytearray(blob)
+            struct.pack_into('<I', data, address - BASE, initial)
+            outcomes.append(trace(data, length, 52, 0, observed_words=(address,)))
+        assert outcomes[0] == outcomes[1]
+        expected = bits(fl(initial) - fl(bits(0.001))) if initial > bits(0.03) else initial
+        assert outcomes[0][-1] == expected
+    print("Retail dispatch, callback arguments, scene vectors and the scale threshold matched")
+
 
 
 if __name__ == '__main__':
