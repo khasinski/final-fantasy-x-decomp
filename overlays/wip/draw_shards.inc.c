@@ -200,6 +200,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
 
     int remaining, count, n, i;
     int one;
+    unsigned int flagsForClamp;
     u_long128 xyz_mask;
 
     u_long64 uv_mask, wide_mask;
@@ -236,10 +237,11 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
         s->setup.alpha.w[1] = fixedAlpha;
         defaultZbuf = D_006F2CE0[3];
         s->setup.alpha.d[1] = blend;
+        flagsForClamp = set->flags;
         s->setup.zbuf.q = defaultZbuf;
     }
     /* GS CLAMP_1 repeats both texture axes when bit 2 is set. */
-    if (set->flags & 4)
+    if (flagsForClamp & 4)
         s->setup.clamp.d[0] = 0;
     else {
         int clampBothAxes = 5;
