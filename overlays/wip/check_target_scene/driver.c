@@ -85,7 +85,7 @@ static void init(unsigned k) {
     for (i = 0; i < AREA_SIZE; i++)
         AREA[i] = 0;
     ARG->task = AREA + 0x40;
-    ARG->work = WORK;
+    ARG->work = (SceneController *)WORK;
     WORD(WORK, 0x18) = state;
     WORD(WORK, 0x1c) = state == 20 && (k >> 3) > 4 ? 298 : frame;
     WORD(WORK, 0x20) = (int)((k >> 3) % 3) - 1;
