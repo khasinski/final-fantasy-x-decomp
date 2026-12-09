@@ -170,39 +170,50 @@ typedef struct { void *p0; void *p4; s32 w8; s32 wC; u8 b10; u8 pad[3]; float f1
 
 static inline void call_110e8(void *p0, void *p4, u8 *base90c, u8 bC) {
     MsgC1 m; MsgC1 *mp = &m;
+    /* DEBT(REG): Keep the character-message address in a0 before filling its ID and flag. */
     register void *ra0 __asm__("$4");
     s32 w8;
+    /* DEBT(ORDER): Make the resource pointer and message address available before loading the character ID. */
     __asm__ volatile("" : : "r"(p4), "r"(mp));
     w8 = *(s32 *)(base90c + 0x90C);
+    /* DEBT(ORDER): Keep the resource-field store ahead of the call-argument move. */
     mp->p4 = p4; __asm__ volatile("");
-    ra0 = mp; __asm__("" : "+r"(ra0)); __asm__ volatile("");
+    /* DEBT(ORDER): Materialize the argument address before storing the character owner. */
+    ra0 = mp; __asm__("" : "+r"(ra0));
+    /* DEBT(ORDER): Scheduling fence. Materialize the argument address before storing the character owner. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the owner store before the ID and flag for 110E8. */
     m.p0 = p0; __asm__ volatile("");
     m.w8 = w8;
     m.bC = bC;
     func_01B110E8(ra0);
 }
 static inline void call_14b40(void *p0, void *p4) {
-    Msg2 m; Msg2 *mp = &m;
-    register s32 b2 __asm__("$2");
-    register s32 b3 __asm__("$3");
-    register void *ra0 __asm__("$4");
-    __asm__ volatile("" : "=r"(b2), "=r"(b3));
-    ra0 = mp; __asm__("" : "+r"(ra0));
+    Msg2 m;
     m.p.p0 = p0;
-    __asm__("" : : "r"(b2), "r"(b3));
-    mp->p.p4 = p4;
-    func_01B14B40(ra0);
+    m.p.p4 = p4;
+    func_01B14B40(&m);
 }
 static inline void call_14b40_v(void *p0, void *p4) {
+    /* DEBT(ORDER): Schedule the owner store before the resource field for this 14B40 call. */
     Msg2 m; Msg2 *mp = &m; *(void *volatile *)&m.p.p0 = p0; mp->p.p4 = p4; func_01B14B40(mp);
 }
 static inline void call_10f60(void *p0, void *p4) {
     Msg2 m; Msg2 *mp = &m;
+    /* DEBT(REG): Carry the output-vector pointer in v0 until it is stored in message field 4. */
     register void *rv0 __asm__("$2") = p4;
+    /* DEBT(REG): Place the two-field message address in a0 as the owner is stored. */
     register void *ra0 __asm__("$4");
-    __asm__("" : "+r"(rv0)); __asm__ volatile("");
+    /* DEBT(ORDER): Materialize the output-vector pointer before the owner store. */
+    __asm__("" : "+r"(rv0));
+    /* DEBT(ORDER): Scheduling fence. Materialize the output-vector pointer before the owner store. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the owner store before setting up the argument pointer. */
     m.p.p0 = p0; __asm__ volatile("");
-    ra0 = mp; __asm__("" : "+r"(ra0)); __asm__ volatile("");
+    /* DEBT(ORDER): Set up the argument address before storing the output-vector pointer. */
+    ra0 = mp; __asm__("" : "+r"(ra0));
+    /* DEBT(ORDER): Scheduling fence. Set up the argument address before storing the output-vector pointer. */
+    __asm__ volatile("");
     m.p.p4 = rv0;
     func_01B10F60(ra0);
 }
@@ -210,10 +221,18 @@ static inline void call_10f60_p(void *p0, void *p4) {
     Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; func_01B10F60(mp);
 }
 static inline void call_156a8_v(void *p0, void *p4) {
+    /* DEBT(ORDER): Constrain the owner store ahead of the resource field for 156A8. */
     Msg2 m; Msg2 *mp = &m; *(void *volatile *)&m.p.p0 = p0; mp->p.p4 = p4; func_01B156A8(mp);
 }
 static inline void call_15010_v(void *p0, void *p4, void *p8) {
-    Msg3 m; Msg3 *mp = &m; *(void *volatile *)&m.p.p0 = p0; *(void *volatile *)&mp->p.p4 = p4; m.p.p8 = p8; func_01B15010(mp);
+    Msg3 m;
+    Msg3 *mp = &m;
+    /* DEBT(ORDER): Store the owner before the resource in this 15010 message. */
+    *(void *volatile *)&m.p.p0 = p0;
+    /* DEBT(ORDER): Store the resource before filling the attachment field. */
+    *(void *volatile *)&mp->p.p4 = p4;
+    m.p.p8 = p8;
+    func_01B15010(mp);
 }
 static inline void call_11078(void *p0, void *p4) {
     Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; m.p.p4 = p4; func_01B11078(mp);
@@ -230,22 +249,50 @@ static inline void call_16360_80(void *p4, void *p10) {
 }
 static inline void call_16360_7790(Obj7760Elem *p7790, void *p4, void *pC, void *p10, void *p14) {
     Msg6 m; Msg6 *mp = &m;
+    /* DEBT(REG): Hold the second rotation component (-0x2000) in v0 while constructing the six-field message. */
     register s32 rv0 __asm__("$2");
+    /* DEBT(REG): Build the scene object at 01B080F0 in v1 for the first message field. */
     register u8 *rv1 __asm__("$3");
+    /* DEBT(REG): Build the attachment at 01B07FA0 in a1 for the third message field. */
     register u8 *ra1 __asm__("$5");
+    /* DEBT(REG): Keep the six-field message address in a0 before filling the three final arguments. */
     register void *ra0 __asm__("$4");
+    /* DEBT(ORDER): Schedule the fourth pointer store ahead of loading the rotation constant. */
     m.p.pC = pC; __asm__ volatile("");
-    rv0 = -0x2000; __asm__("" : "+r"(rv0)); __asm__ volatile("");
-    rv1 = (u8 *)0x01B10000; __asm__("" : "+r"(rv1)); __asm__ volatile("");
+    /* DEBT(ORDER): Keep the rotation constant live before forming the scene-object address. */
+    rv0 = -0x2000; __asm__("" : "+r"(rv0));
+    /* DEBT(ORDER): Scheduling fence. Keep the rotation constant live before forming the scene-object address. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Emit the high half of the 01B080F0 address before storing the sixth pointer. */
+    rv1 = (u8 *)0x01B10000; __asm__("" : "+r"(rv1));
+    /* DEBT(ORDER): Scheduling fence. Emit the high half of the 01B080F0 address before storing the sixth pointer. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the sixth pointer store ahead of setting the rotation. */
     mp->p.p14 = p14; __asm__ volatile("");
+    /* DEBT(ORDER): Schedule the negative rotation store before finishing the scene-object address. */
     p7790->w24 = rv0; __asm__ volatile("");
-    rv1 -= 0x7F10; __asm__("" : "+r"(rv1)); __asm__ volatile("");
+    /* DEBT(ORDER): Finish the scene-object address before clearing the first rotation component. */
+    rv1 -= 0x7F10; __asm__("" : "+r"(rv1));
+    /* DEBT(ORDER): Scheduling fence. Finish the scene-object address before clearing the first rotation component. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the first rotation clear before loading the attachment-address high half. */
     p7790->w20 = 0; __asm__ volatile("");
-    ra1 = (u8 *)0x01B00000; __asm__("" : "+r"(ra1)); __asm__ volatile("");
+    /* DEBT(ORDER): Start forming the attachment address before clearing the third rotation component. */
+    ra1 = (u8 *)0x01B00000; __asm__("" : "+r"(ra1));
+    /* DEBT(ORDER): Scheduling fence. Start forming the attachment address before clearing the third rotation component. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the third rotation clear before completing the attachment address. */
     p7790->w28 = 0; __asm__ volatile("");
-    ra1 += 0x7FA0; __asm__("" : "+r"(ra1)); __asm__ volatile("");
+    /* DEBT(ORDER): Complete the attachment address before storing the scene-object pointer. */
+    ra1 += 0x7FA0; __asm__("" : "+r"(ra1));
+    /* DEBT(ORDER): Scheduling fence. Complete the attachment address before storing the scene-object pointer. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Store the scene-object pointer before materializing the message argument. */
     m.p.p0 = rv1; __asm__ volatile("");
-    ra0 = mp; __asm__("" : "+r"(ra0)); __asm__ volatile("");
+    /* DEBT(ORDER): Keep the message argument available before the remaining pointer stores. */
+    ra0 = mp; __asm__("" : "+r"(ra0));
+    /* DEBT(ORDER): Scheduling fence. Keep the message argument available before the remaining pointer stores. */
+    __asm__ volatile("");
     mp->p.p4 = p4;
     m.p.p8 = ra1;
     m.p.p10 = p10;
@@ -263,15 +310,27 @@ static inline void call_13fb8(void *p0, void *p4, float f8) {
 }
 static inline void call_0d728(void *p0, void *p4, s32 w8, s32 wC, u8 b10, float f14) {
     MsgD728 m; MsgD728 *mp = &m;
+    /* DEBT(REG): Keep the scalar at offset 0x14 in f0 while preparing the D728 arguments. */
     register float ff __asm__("$f0") = f14;
+    /* DEBT(REG): Carry the character ID in v0 until it is written to offset 8. */
     register s32 rv0 __asm__("$2") = w8;
+    /* DEBT(REG): Materialize the D728 message address in a0 before filling its fields. */
     register void *ra0 __asm__("$4");
-    __asm__("" : "+f"(ff), "+r"(rv0)); __asm__ volatile("");
-    ra0 = mp; __asm__("" : "+r"(ra0)); __asm__ volatile("");
+    /* DEBT(ORDER): Make the scalar and character ID available before the D728 argument-pointer move. */
+    __asm__("" : "+f"(ff), "+r"(rv0));
+    /* DEBT(ORDER): Scheduling fence. Make the scalar and character ID available before the D728 argument-pointer move. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Set up a0 before the resource and ID stores. */
+    ra0 = mp; __asm__("" : "+r"(ra0));
+    /* DEBT(ORDER): Scheduling fence. Set up a0 before the resource and ID stores. */
+    __asm__ volatile("");
     mp->p4 = p4;
     m.w8 = rv0;
+    /* DEBT(ORDER): Schedule the byte flag before the scalar store at offset 0x14. */
     m.b10 = b10; __asm__ volatile("");
+    /* DEBT(ORDER): Preserve the scalar store before setting the message owner. */
     *(float volatile *)&mp->f14 = ff;
+    /* DEBT(ORDER): Schedule the owner store before writing the last integer argument. */
     m.p0 = p0; __asm__ volatile("");
     m.wC = wC;
     func_01B0D728(ra0);
@@ -281,17 +340,42 @@ static inline void call_0d3c0(void *p0, void *p4, void *p8) {
 }
 static inline void call_15010_a(void) {
     Msg3 m; Msg3 *mp = &m;
+    /* DEBT(REG): Build the attachment address 01B06BE0 in a2 for message offset 8. */
     register u8 *ra2 __asm__("$6");
+    /* DEBT(REG): Build the owner address 01B07190 in a3 for the first message field. */
     register u8 *ra3 __asm__("$7");
+    /* DEBT(REG): Build the resource address 01B00D00 in v0 for message offset 4. */
     register u8 *rv0 __asm__("$2");
-    ra2 = (u8 *)0x01B00000; __asm__("" : "+r"(ra2)); __asm__ volatile("");
-    ra3 = (u8 *)0x01B00000; __asm__("" : "+r"(ra3)); __asm__ volatile("");
-    ra2 += 0x6BE0; __asm__("" : "+r"(ra2)); __asm__ volatile("");
-    ra3 += 0x7190; __asm__("" : "+r"(ra3)); __asm__ volatile("");
-    rv0 = (u8 *)0x01B00000; __asm__("" : "+r"(rv0)); __asm__ volatile("");
+    /* DEBT(ORDER): Start the attachment address before materializing the owner-address high half. */
+    ra2 = (u8 *)0x01B00000; __asm__("" : "+r"(ra2));
+    /* DEBT(ORDER): Scheduling fence. Start the attachment address before materializing the owner-address high half. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Start the owner address before completing the attachment pointer. */
+    ra3 = (u8 *)0x01B00000; __asm__("" : "+r"(ra3));
+    /* DEBT(ORDER): Scheduling fence. Start the owner address before completing the attachment pointer. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Complete the attachment pointer before completing the owner pointer. */
+    ra2 += 0x6BE0; __asm__("" : "+r"(ra2));
+    /* DEBT(ORDER): Scheduling fence. Complete the attachment pointer before completing the owner pointer. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Complete the owner pointer before starting the resource address. */
+    ra3 += 0x7190; __asm__("" : "+r"(ra3));
+    /* DEBT(ORDER): Scheduling fence. Complete the owner pointer before starting the resource address. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Start the resource address before storing the attachment pointer. */
+    rv0 = (u8 *)0x01B00000; __asm__("" : "+r"(rv0));
+    /* DEBT(ORDER): Scheduling fence. Start the resource address before storing the attachment pointer. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the attachment store before completing the resource pointer. */
     m.p.p8 = ra2; __asm__ volatile("");
-    rv0 += 0x0D00; __asm__("" : "+r"(rv0)); __asm__ volatile("");
+    /* DEBT(ORDER): Finish the resource pointer before storing the owner. */
+    rv0 += 0x0D00; __asm__("" : "+r"(rv0));
+    /* DEBT(ORDER): Scheduling fence. Finish the resource pointer before storing the owner. */
+    __asm__ volatile("");
+    /* DEBT(ORDER): Keep the owner store before publishing the resource pointer to 15010. */
     m.p.p0 = ra3; __asm__ volatile("");
+    /* DEBT(ORDER): Constrain the resource-field store immediately before the 15010 call. */
+    /* DEBT(ORDER): The trailing empty statement keeps the resource store ahead of dispatch. */
     *(void *volatile *)&mp->p.p4 = rv0; __asm__ volatile("");
     func_01B15010(mp);
 }
@@ -389,9 +473,11 @@ void func_01B0B008(ArgB008 *s0)
     p70a0 = D_01B070A0;
     p70a0_b = p70a0 + 1;
     p7760 = &D_01B07760[0];
+    /* DEBT(FAKE): This output has no program value. Its sole consumer constrains allocation of the fog pointer. */
     __asm__("" : "=r"(clob));
     p7790 = p7760 + 1;
     p6d40 = &D_01B06D40;
+    /* DEBT(FAKE): Tie the fog pointer to the dummy output to reproduce its live range at state dispatch. */
     __asm__("" : "+r"(p6d40) : "r"(clob));
     p52d0 = &D_01B052D0;
     p5310 = D_01B05310;
@@ -414,23 +500,31 @@ void func_01B0B008(ArgB008 *s0)
     case 410: {
         u8 *list;
         s32 i;
-        register float f1_0 __asm__("$f20");
-        register float m40 __asm__("$f21");
+        float f1_0;
+        float m40;
         {
+            /* DEBT(FAKE): Reserve v0 as a dummy output to reproduce register pressure before loading the character ID. */
+            /* DEBT(REG): Reserve v0 as a dummy output to reproduce register pressure before loading the character ID. */
             register s32 dv0 __asm__("$2");
+            /* DEBT(FAKE): Reserve v1 as a second dummy output before loading the character ID. */
+            /* DEBT(REG): Reserve v1 as a second dummy output before loading the character ID. */
             register s32 dv1 __asm__("$3");
             u8 *base90c;
+            /* DEBT(FAKE): These empty outputs manufacture the v0/v1 dependencies for the ID-base expression. */
             __asm__ volatile("" : "=r"(dv0), "=r"(dv1));
             base90c = (u8 *)0x01B00000;
+            /* DEBT(FAKE): Consume the dummy outputs while forming the base used to load D_01B0090C. */
             __asm__ volatile("" : "+r"(base90c) : "r"(dv0), "r"(dv1));
             call_110e8(p70a0, D_01B00D20, base90c, 0);
         }
         f1_0 = 1.0f;
+        /* DEBT(FAKE): Keep three otherwise unused one-past pointers live across character setup to reproduce allocation. */
         __asm__("" : : "g"(p71e0_b), "g"(p7430_b), "g"(p70a0_b));
         m40 = -40.0f;
         func_01B0A880(D_01B09DD0, p70a0);
         call_14b40(p7340, D_01B00D20);
         call_10f60(p70a0, p7430 - 0xD0);
+        /* DEBT(ORDER): Constrain the scale store to occur between the output-vector and attachment calls. */
         *(float volatile *)&p7340->f2C = f1_0;
         call_156a8_v(p7760, D_01B00D20);
         call_11078(p70a0, &p7760->w20);
@@ -449,39 +543,75 @@ void func_01B0B008(ArgB008 *s0)
         call_0d3c0(p6e00, D_01B00D20, p5450);
         call_15010_a();
         {
+            /* DEBT(REG): Hold the first position component (-0.55) in f1 for the object at 01B07190. */
             register float f1 __asm__("$f1") = -0.55f;
+            /* DEBT(REG): Build the position destination 01B07190 in v0 while loading its three components. */
             register u8 *q7190 __asm__("$2");
+            /* DEBT(REG): Hold the second position component (15.0) in f2. */
             register float f2 __asm__("$f2");
+            /* DEBT(REG): Hold the third position component (-0.1) in f0. */
             register float f0 __asm__("$f0");
-            __asm__("" : "+f"(f1)); __asm__ volatile("");
-            q7190 = (u8 *)0x01B00000; __asm__("" : "+r"(q7190)); __asm__ volatile("");
-            f2 = 15.0f; __asm__("" : "+f"(f2)); __asm__ volatile("");
-            q7190 += 0x7190; __asm__("" : "+r"(q7190)); __asm__ volatile("");
+            /* DEBT(ORDER): Load the first position component before starting the destination address. */
+            __asm__("" : "+f"(f1));
+            /* DEBT(ORDER): Scheduling fence. Load the first position component before starting the destination address. */
+            __asm__ volatile("");
+            /* DEBT(ORDER): Keep the destination-address high half before loading the second component. */
+            q7190 = (u8 *)0x01B00000; __asm__("" : "+r"(q7190));
+            /* DEBT(ORDER): Scheduling fence. Keep the destination-address high half before loading the second component. */
+            __asm__ volatile("");
+            /* DEBT(ORDER): Load the second component before completing the destination address. */
+            f2 = 15.0f; __asm__("" : "+f"(f2));
+            /* DEBT(ORDER): Scheduling fence. Load the second component before completing the destination address. */
+            __asm__ volatile("");
+            /* DEBT(ORDER): Complete the destination address before loading the third component. */
+            q7190 += 0x7190; __asm__("" : "+r"(q7190));
+            /* DEBT(ORDER): Scheduling fence. Complete the destination address before loading the third component. */
+            __asm__ volatile("");
+            /* DEBT(ORDER): Make the third component available before the three position stores. */
             f0 = -0.1f; __asm__("" : "+f"(f0));
+            /* DEBT(ORDER): Store the first position component before the third. */
             *(float volatile *)&((Obj7230 *)q7190)->f30[0] = f1;
+            /* DEBT(ORDER): Store the third position component before the second. */
             *(float volatile *)&((Obj7230 *)q7190)->f30[2] = f0;
+            /* DEBT(ORDER): Keep the second position component last before the next scene call. */
             *(float volatile *)&((Obj7230 *)q7190)->f30[1] = f2;
         }
         call_14b40_v(p7430, D_01B00D20);
         {
             float f28 = D_01B1B6E8;
+            /* DEBT(REG): Hold the first object-space coordinate (-10) in f1 for the 7430 vector. */
             register float f1 __asm__("$f1") = -10.0f;
+            /* DEBT(REG): Hold the second object-space coordinate (-18) in f0 for the 7430 vector. */
             register float f0 __asm__("$f0") = -18.0f;
+            /* DEBT(ORDER): Prepare all three spatial components before writing the four-component vector. */
             __asm__("" : "+f"(f1), "+f"(f0), "+f"(f28));
+            /* DEBT(ORDER): Write the 7430 vector starting with the first spatial component. */
             *(float volatile *)(p7430 + 0x20) = f1;
+            /* DEBT(ORDER): Write the second component between the first and third. */
             *(float volatile *)(p7430 + 0x24) = f0;
+            /* DEBT(ORDER): Write the ROM-sourced third component before the homogeneous coordinate. */
             *(float volatile *)(p7430 + 0x28) = f28;
+            /* DEBT(ORDER): Finish the vector with its homogeneous coordinate before the attachment call. */
             *(float volatile *)(p7430 + 0x2C) = f1_0;
         }
         call_156a8_v(p7790, D_01B00D20);
         call_16360_7790(p7790, D_01B00D20, p7430, p7790, D_01B00A60);
         call_15010(p7230, D_01B00D20, p7fa0);
         {
+            /* DEBT(REG): Hold the first source component in f2 across the other two vector loads. */
+            /* DEBT(ORDER): Preserve the source-vector load order before the destination is updated. */
             register float f2 __asm__("$f2") = *(float volatile *)(p7430 + 0x20);
+            /* DEBT(REG): Hold the second source component in f0 across the third vector load. */
+            /* DEBT(ORDER): Preserve the source-vector load order before the destination is updated. */
             register float f0 __asm__("$f0") = *(float volatile *)(p7430 + 0x24);
+            /* DEBT(REG): Hold the third source component in f1 while writing the destination vector. */
+            /* DEBT(ORDER): Preserve the source-vector load order before the destination is updated. */
             register float f1 __asm__("$f1") = *(float volatile *)(p7430 + 0x28);
+            /* DEBT(ORDER): Write the copied first coordinate before the other two. */
             *(float volatile *)&p7230->f30[0] = f2;
+            /* DEBT(ORDER): Keep the copied second coordinate between the first and third stores. */
             *(float volatile *)&p7230->f30[1] = f0;
+            /* DEBT(ORDER): Complete the copied vector before calling 15010. */
             *(float volatile *)&p7230->f30[2] = f1;
         }
         call_15010_v(p71e0, D_01B00D20, p80f0);
@@ -493,13 +623,19 @@ void func_01B0B008(ArgB008 *s0)
         call_0dff0(p5310, p7230);
         call_0e010(p5310, p71e0);
         {
+            /* DEBT(REG): Stage the final camera position Z value in f0 before loading X and Y. */
             register float f0 __asm__("$f0") = 11.155029296875f;
+            /* DEBT(REG): Carry the final camera position X value in f3 until the vector store. */
             register float f3 __asm__("$f3");
+            /* DEBT(REG): Carry the final camera position Y value in f1 until the vector store. */
             register float f1 __asm__("$f1");
+            /* DEBT(REG): Hold the vertical offset (-14) in f2 across the camera position writes. */
             register float f2 __asm__("$f2");
+            /* DEBT(ORDER): Write the final Z coordinate before preparing X and Y. */
             *(float volatile *)&p7230->f30[2] = f0;
             f3 = -2.04531002044677734375f;
             f1 = -35.2983856201171875f;
+            /* DEBT(ORDER): Clear the 80F0 object flag between the position constants and the vector stores. */
             *(u8 volatile *)&p80f0->b14C = 0;
             f2 = -14.0f;
             p7230->f30[0] = f3;
@@ -508,6 +644,7 @@ void func_01B0B008(ArgB008 *s0)
             *(float *)(p7430 + 0x24) = f2;
             *(float *)(p7430 + 0x28) = 0.0f;
             p71e0->f38 = m40;
+            /* DEBT(ORDER): Publish the attachment after writing the camera position and vertical offset. */
             *(void *volatile *)&p7230->p40 = p7fa0;
         }
         p7790->w20 = -0x3000;
@@ -581,7 +718,7 @@ next_chr:
         break;
 
     case 700: {
-        register float *f80 __asm__("$16");
+        float *f80;
         call_0e0a8(p5310, 0);
         f80 = p71e0->f80;
         func_002DD0B0(f80, p6e00 + 0x20);
