@@ -333,6 +333,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
         stats[1] += count;
         stats[4] += s->drawn;
     }
+    /* DEBT(ORDER): Finish updating draw statistics before reloading the packet cursor for the caller. */
+    __asm__ volatile("" : : : "memory");
     list->packet = s->packet;
     if (!s->drawn) {
         prm->flags |= prm->param->completionFlags;
