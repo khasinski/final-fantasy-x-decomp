@@ -27,7 +27,7 @@ static void event(unsigned v) {
     else
         errors++;
 }
-u32 hook_func_001ACEA0(void) {
+int hook_func_001ACEA0(void) {
     rng = rng * 1664525 + 1013904223;
     return rng >> 16;
 }
@@ -132,13 +132,13 @@ static void init(unsigned k) {
         for (n = 0; n < STATE->n[g]; n++) {
             Particle *p = &GROUP(g)[n];
             p->active = (k + n) & 1;
-            p->f24 = n & 1;
+            p->animationIndex = n & 1;
             p->c.color = (k & 8) ? 0x00808080 : 0x80808080;
             p->anim.frame = (k + n) % 3;
             p->anim.timer = k * 3;
             p->rot = k * 431;
-            p->f20 = 0.25f;
-            p->f2C = (k & 4) ? 3.9f : 0.5f;
+            p->baseScale = 0.25f;
+            p->growth = (k & 4) ? 3.9f : 0.5f;
             p->vx = 1.0f;
             p->vy = -1.0f;
             p->vz = 0.5f;

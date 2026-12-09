@@ -32,15 +32,15 @@ typedef struct {
 typedef struct {
     s16 off;
     s16 dur;
-    u16 pad04;
-    u16 pad06;
+    s8 flags;
+    u8 pad05[3];
 } AnimFrame;
 
 typedef struct {
     u8 pad00[0x06];
     s16 count;
     u8 pad08[0x08];
-    AnimFrame frames[1];
+    AnimFrame frames[0];
 } Anim;
 
 typedef struct {
@@ -49,8 +49,8 @@ typedef struct {
     float vx;
     float vy;
     float vz;
-    float f20;
-    u32 f24;
+    float baseScale;
+    u32 animationIndex;
     union {
         u32 color;
         struct {
@@ -60,7 +60,7 @@ typedef struct {
             u8 a;
         } rgba;
     } c;
-    float f2C;
+    float growth;
     u32 rot;
     u8 active;
     u8 pad35[11];
@@ -104,7 +104,7 @@ extern float D_01B00E80[16];
 extern float D_01B00EC0[16];
 extern float eff_sin_t[4096];
 
-extern u32 func_001ACEA0(void);
+extern int func_001ACEA0(void);
 extern float func_001ACED8(void);
 extern void SPAWN_BATCH(SpawnBatch *arg);
 extern void RELEASE_PARTICLES(State **arg);
@@ -186,17 +186,17 @@ void UPDATE_PARTICLES(UpdateArg *arg)
                 r = func_001ACED8() - 0.99f;
                 rnd = func_001ACEA0();
                 p->anim.timer = rnd;
-                p->f24 = ((rnd & 3) == 0);
+                p->animationIndex = ((rnd & 3) == 0);
                 p->rot = p->anim.timer;
-                if (p->f24) {
-                    p->f20 = 0.05f;
+                if (p->animationIndex) {
+                    p->baseScale = 0.05f;
                     p->c.color = 0x80808080;
                 } else {
-                    p->f20 = 0.05f;
+                    p->baseScale = 0.05f;
                     p->c.color = 0x40808080;
                 }
-                p->f20 = p->f20 * r + 0.005f;
-                p->f2C = 0.0f;
+                p->baseScale = p->baseScale * r + 0.005f;
+                p->growth = 0.0f;
                 p->active = 1;
                 func_002DD0B0(p->pos, st->v40);
                 p->pos[0] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
@@ -244,7 +244,7 @@ void UPDATE_PARTICLES(UpdateArg *arg)
                 u32 rot;
                 func_002DCE08(mat[3], D_01B00E80, p->pos);
                 rot = p->rot;
-                scale = p->f20 * p->f2C;
+                scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
                 mat[1][1] = scale;
                 mat[0][0] = scale;
@@ -261,14 +261,14 @@ void UPDATE_PARTICLES(UpdateArg *arg)
                 VU0_OP("vmsubx.xyzw $vf29, $vf28, $vf31x");
                 VU0_SQC2(29, 0x10, mat);
                 func_002DCE38(mtx, D_01B00EC0, mat);
-                if (p->f2C < 4.0f) {
-                    p->f2C += 0.2f;
-                    if (p->f2C > 4.0f) {
-                        p->f2C = 4.0f;
+                if (p->growth < 4.0f) {
+                    p->growth += 0.2f;
+                    if (p->growth > 4.0f) {
+                        p->growth = 4.0f;
                     }
                 }
                 spr.color = p->c.color;
-                p->active = anim_step(&p->anim, st->anims[p->f24], &spr);
+                p->active = anim_step(&p->anim, st->anims[p->animationIndex], &spr);
                 p->c.rgba.a -= 4;
                 p->pos[0] += p->vx;
                 p->pos[1] += p->vy;

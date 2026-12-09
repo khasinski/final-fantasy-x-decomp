@@ -32,15 +32,15 @@ typedef struct {
 typedef struct {
     s16 off;
     s16 dur;
-    u16 pad04;
-    u16 pad06;
+    s8 flags;
+    u8 pad05[3];
 } AnimFrame;
 
 typedef struct {
     u8 pad00[0x06];
     s16 count;
     u8 pad08[0x08];
-    AnimFrame frames[1];
+    AnimFrame frames[0];
 } Anim;
 
 typedef struct {
@@ -49,8 +49,8 @@ typedef struct {
     float vx;
     float vy;
     float vz;
-    float f20;
-    u32 f24;
+    float baseScale;
+    u32 animationIndex;
     union {
         u32 color;
         struct {
@@ -60,22 +60,27 @@ typedef struct {
             u8 a;
         } rgba;
     } c;
-    float f2C;
+    float growth;
     u32 rot;
     u8 active;
     u8 pad35[11];
 } Particle;
 
 typedef struct {
-    u8 pad00[0x24];
+    u8 node[0x1C];
+    u16 capacity, stride;
+    Particle *storage;
     Particle *p[2];
     u16 n[2];
-    u8 pad30[0x10];
+    u16 writeIndex, usedCount, readIndex;
+    u8 pad36[0x0A];
     float v40[4];
     Anim *anims[2];
     float age;
     s32 live;
     u32 cooldown;
+    u8 pad64[0x0C];
+    Particle particles[128];
 } State;
 
 typedef struct {
@@ -104,7 +109,7 @@ extern float D_01B009B0[16];
 extern float D_01B009F0[16];
 extern float eff_sin_t[4096];
 
-extern u32 func_001ACEA0(void);
+extern int func_001ACEA0(void);
 extern float func_001ACED8(void);
 extern void func_01B07118(SpawnBatch *arg);
 extern void func_01B07948(State **arg);
@@ -175,7 +180,7 @@ void func_01B072D0(UpdateArg *arg)
         /* DEBT(REG): Keep amplitude in $f21 for the assignment from 0.2f. */
         register float amplitude __asm__("$f21");
         float sizeFactor;
-        if (--st->cooldown != (u32)-1) goto draw;
+        if (st->cooldown-- != 0) goto draw;
         random = func_001ACEA0();
         /* DEBT(ORDER): Keep random live across this point. */
         __asm__("" : "+r"(random));
@@ -205,15 +210,15 @@ void func_01B072D0(UpdateArg *arg)
                 /* DEBT(ORDER): Keep rnd live across this point. */
                 __asm__("" : "+r"(rnd));
                 p->anim.timer = rnd;
-                p->f24 = ((rnd & 3) == 0);
-                if (p->f24) {
+                p->animationIndex = ((rnd & 3) == 0);
+                if (p->animationIndex) {
                     /* DEBT(REG): Keep bias in $f1 for the assignment to size. */
                     register float bias __asm__("$f1") = 0.05f;
                     float term = r * scale;
                     size = term + bias;
                     p->c.color = 0x80808080;
                     p->rot = 0;
-                    p->f20 = (size * amplitude + amplitude) * sizeFactor;
+                    p->baseScale = (size * amplitude + amplitude) * sizeFactor;
                 } else {
                     /* DEBT(REG): Keep product in $f0 for the assignment from r * 0.75f. */
                     register float product __asm__("$f0");
@@ -224,9 +229,9 @@ void func_01B072D0(UpdateArg *arg)
                     bias = 0.15f;
                     size = product + bias;
                     p->rot = p->anim.timer;
-                    p->f20 = (size * amplitude + amplitude) * sizeFactor;
+                    p->baseScale = (size * amplitude + amplitude) * sizeFactor;
                 }
-                p->f2C = 0.0f;
+                p->growth = 0.0f;
                 p->active = 1;
                 p->vx = 2.0f - (func_001ACED8() - center) * 4.0f;
                 p->vy = -(func_001ACED8() - center) * scale;
@@ -272,7 +277,7 @@ draw:
                 u32 rot;
                 func_002DCE08(mat[3], D_01B009B0, p->pos);
                 rot = p->rot;
-                scale = p->f20 * p->f2C;
+                scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
                 mat[1][1] = scale;
                 mat[0][0] = scale;
@@ -289,14 +294,14 @@ draw:
                 VU0_OP("vmsubx.xyzw $vf29, $vf28, $vf31x");
                 VU0_SQC2(29, 0x10, mat);
                 func_002DCE38(mtx, D_01B009F0, mat);
-                if (p->f2C < 4.0f) {
-                    p->f2C += 0.2f;
-                    if (p->f2C > 4.0f) {
-                        p->f2C = 4.0f;
+                if (p->growth < 4.0f) {
+                    p->growth += 0.2f;
+                    if (p->growth > 4.0f) {
+                        p->growth = 4.0f;
                     }
                 }
                 spr.color = p->c.color;
-                p->active = anim_step(&p->anim, st->anims[p->f24], &spr);
+                p->active = anim_step(&p->anim, st->anims[p->animationIndex], &spr);
                 p->c.rgba.a -= 4;
                 p->pos[0] += p->vx;
                 p->pos[1] += p->vy;
