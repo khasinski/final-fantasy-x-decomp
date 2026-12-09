@@ -83,6 +83,8 @@ static __inline__ void submit(PacketWord *buffer, int count)
     }
 }
 
+/* DEBT(FAKE): This mixed C/EE reconstruction explicitly reproduces the DMA
+ * launch, packet-bank addressing and the original frame and alpha delay slots. */
 void func_01B06D28(Ring *ring, float matrix[4][4])
 {
     /* DEBT(REG): Keep batch in $14 for the assignment from 0. */
@@ -189,17 +191,45 @@ void func_01B06D28(Ring *ring, float matrix[4][4])
             /* DEBT(REG): Keep active in $3 for the assignment from frame < 32. */
             register int active __asm__("$3");
 
-            /* An exhausted ring has no frame to read, including after a full bank. */
+            /* DEBT(FAKE): Retail reads the next frame in the BLEZ delay slot,
+             * even on exhaustion. The register value is discarded on exit. */
+            __asm__ volatile(".set noreorder");
             if (remaining <= 0) goto partial;
-            frame = particle->velocity.frame;
+            __asm__ volatile("lh %0,28(%1)\n.set reorder" : "=r"(frame) : "r"(particle) : "memory");
             active = frame < 32;
             if (active) {
-                unsigned char alpha;
+                /* DEBT(REG): Keep alpha in $2 for the assignment from frame * factor. */
+                register int alpha __asm__("$2");
                 u_long128 color;
-
-                alpha = frame * 8;
-                if (frame >= 16)
-                    alpha = -alpha;
+                /* DEBT(REG): Keep factor in $4 for the assignment from frame < 16. */
+                register int factor __asm__("$4");
+                factor = frame < 16;
+                if (factor) {
+                    factor = 8;
+                    /* DEBT(ORDER): Keep factor live across this point. */
+                    __asm__("" : "+r"(factor));
+                    alpha = frame * factor;
+                    /* DEBT(FAKE): The following branch executes the first
+                     * falling-ramp subtraction in its delay slot. */
+                    __asm__ volatile(".set noreorder");
+                    goto alpha_ready;
+                } else {
+                    /* DEBT(REG): Keep distance in $3 for the assignment to alpha. */
+                    register int distance __asm__("$3");
+                    /* DEBT(FAKE): Handwritten template uses addi to control the emitted instructions. */
+                    __asm__("addi %0,%1,-32" : "=r"(distance) : "r"(frame));
+                    __asm__ volatile(".set reorder");
+                    /* DEBT(FAKE): Handwritten template uses neg to control the emitted instructions. */
+                    __asm__ volatile("neg %0,%0" : "+r"(distance));
+                    factor = 8;
+                    /* DEBT(ORDER): Keep factor live across this point. */
+                    __asm__("" : "+r"(factor));
+                    alpha = distance * factor;
+                }
+            alpha_ready:
+                /* DEBT(ORDER): Keep the age increment at the join so GCC
+                 * does not duplicate it in the rising-ramp branch slot. */
+                __asm__ volatile("" : "+r"(frame));
                 particle->velocity.frame = frame + 1;
                 VU0_LQC2(24, 0, particle);
                 VU0_LQC2(31, 16, particle);
