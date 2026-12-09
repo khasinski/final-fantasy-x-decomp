@@ -516,8 +516,31 @@ int op_deg_in_check(float v, float lo, float hi) {
     return var_2;
 }
 
-float op_length_get(const Vec4 *a, const Vec4 *b);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", op_length_get);
+/* distance between the xyz of two points */
+float op_length_get(const Vec4 *a, const Vec4 *b)
+{
+    u_long128 p;
+    u_long128 q;
+    u32 bits;
+    float r;
+
+    p = *(volatile const u_long128 *)a; /* DEBT(ORDER): volatile keeps the two loads in source order */
+    q = *(volatile const u_long128 *)b;
+
+    VU0_QMTC2_NI(30, p);
+    VU0_QMTC2_NI(31, q);
+    VU0_OP("vsub.xyz $vf31, $vf31, $vf30");
+    VU0_OP("vmul.xyz $vf31, $vf31, $vf31");
+    VU0_OP("vaddy.x $vf31, $vf31, $vf31y");
+    VU0_OP("vaddz.x $vf31, $vf31, $vf31z");
+    VU0_OP(".word 0x4A1F03BD"); /* vsqrt Q, $vf31x */
+    VU0_OP("vwaitq");
+    VU0_OP("vaddq.x $vf31, $vf0, Q");
+    VU0_QMFC2_NI(bits, 31);
+    MIPS_ASM_MTC1(r, bits);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+    return r;
+}
 
 void func_002B50E0(void *dst, void *src, float angle);
 

@@ -39,8 +39,22 @@ void func_002DCE80(void *dst, const void *lhs, const void *rhs)
     VU0_SQC2(6, 0, dst);
 }
 
-float func_002DCEA0(const void *lhs, const void *rhs);
-INCLUDE_ASM("build/ee_asm/game/platform/ffx_2DCE38", func_002DCEA0);
+/* dot product of the xyz of two vectors */
+float func_002DCEA0(const void *lhs, const void *rhs)
+{
+    u32 bits;
+    float r;
+
+    VU0_LQC2(4, 0, lhs);
+    VU0_LQC2(5, 0, rhs);
+    VU0_OP("vmul.xyz $vf5, $vf4, $vf5");
+    VU0_OP("vaddy.x $vf5, $vf5, $vf5y");
+    VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
+    VU0_QMFC2_NI(bits, 5);
+    MIPS_ASM_MTC1(r, bits);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+    return r;
+}
 
 void func_002DCEC8(void *dst, void *src)
 {

@@ -827,8 +827,22 @@ void func_001925D8(void *a, void *b) {
     func_002DCE38(a, D_00314260, a);
 }
 
-void func_00192618(float *matrix);
-INCLUDE_ASM("build/ee_asm/game/rc/bg/rcbgDebug", func_00192618);
+/* scale the xyz of one 16-byte matrix row by the x of $vf30 */
+#define RCBG_SCALE_ROW(row, s) \
+    VU0_LQC2(31, 0, row); \
+    VU0_QMTC2_NI(30, s); \
+    VU0_OP("vmulx.xyz $vf31, $vf31, $vf30x"); \
+    VU0_SQC2(31, 0, row)
+
+void func_00192618(float *matrix)
+{
+    u32 scale = 0x42C80000; /* 100.0f */
+
+    RCBG_SCALE_ROW(matrix, scale);
+    RCBG_SCALE_ROW(matrix + 4, scale);
+    RCBG_SCALE_ROW(matrix + 8, scale);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw) {
     if (tw != 0) {

@@ -367,8 +367,12 @@ float func_001A2A58(s32 arg0) {
     return base[arg0].f10;
 }
 
-void func_001A2A78(float *dst);
-INCLUDE_ASM("build/ee_asm/game/rc/rcef_1A21E0", func_001A2A78);
+void func_001A2A78(float *dst)
+{
+    VU0_LQC2(31, 0, D_00314240);
+    VU0_SQC2(31, 0, dst);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
 int rcefIsBattle(void)
 {
@@ -482,11 +486,32 @@ void func_001A2CC0(Chr *arg0) {
     func_002994D8(arg0);
 }
 
-void func_001A2CC8(float *matrix);
-INCLUDE_ASM("build/ee_asm/game/rc/rcef_1A21E0", func_001A2CC8);
+/* scale the xyz of one 16-byte matrix row by the x of $vf30 */
+#define RCEF_SCALE_ROW(row, s) \
+    VU0_LQC2(31, 0, row); \
+    VU0_QMTC2_NI(30, s); \
+    VU0_OP("vmulx.xyz $vf31, $vf31, $vf30x"); \
+    VU0_SQC2(31, 0, row)
 
-void func_001A2D10(float *matrix);
-INCLUDE_ASM("build/ee_asm/game/rc/rcef_1A21E0", func_001A2D10);
+void func_001A2CC8(float *matrix)
+{
+    u32 scale = 0x42C80000; /* 100.0f */
+
+    RCEF_SCALE_ROW(matrix, scale);
+    RCEF_SCALE_ROW(matrix + 4, scale);
+    RCEF_SCALE_ROW(matrix + 8, scale);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
+
+void func_001A2D10(float *matrix)
+{
+    register u32 scale __asm__("$3") = 0x3C23D70A; /* 0.01f; DEBT(REG): the original keeps the two-instruction constant in v1 */
+
+    RCEF_SCALE_ROW(matrix, scale);
+    RCEF_SCALE_ROW(matrix + 4, scale);
+    RCEF_SCALE_ROW(matrix + 8, scale);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
+}
 
 void func_001A2D58(float *p) {
     func_002DD128(p);
