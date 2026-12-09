@@ -172,18 +172,21 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
 
         deg = op_deg_get(0, p[0].x, p[0].z, p[1].x, p[1].z);
     }
-    prev = ((int)deg - 0x400) & 0xFFF;
+    prev = (int)deg;
+    prev = ((u32)prev - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
         Vec4 *p;
 
         if (i == 0) {
             cur = prev;
         } else if (i == 32) {
-            cur = ((int)deg - 0x400) & 0xFFF;
+            cur = (int)deg;
+            cur = ((u32)cur - 0x400U) & 0xFFFU;
         } else {
             p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
             deg = op_deg_get(0, p[1].x, p[1].z, p[0].x, p[0].z);
-            cur = ((int)deg - 0x400) & 0xFFF;
+            cur = (int)deg;
+            cur = ((u32)cur - 0x400U) & 0xFFFU;
         }
         if (cur >= 0x800) {
             cur -= 0x1000;
