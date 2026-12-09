@@ -84,7 +84,7 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
         remaining = group->count;
         face = (Face *)(group + 1);
         D_006F2E60[1] += remaining;
-        flags = work->layout.context[0].w[0];
+        flags = work->layout.request.fields.flags;
         work->layout.batchQwords = (work->layout.faceTag.b[7] >> 4) + 2;
         work->layout.batchBytes = work->layout.batchQwords << 4;
         VU0_QMTC2(19, rgba(0x01000000));
@@ -191,9 +191,9 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
                 VU0_SQC2(1, 16, out);
                 VU0_SQC2(2, 64, out);
                 VU0_SQC2(3, 112, out);
-                VU0_QMTC2(1, mesh_signed_st(face->uv[0].s, face->uv[0].t, &work->layout.textureOffset));
-                VU0_QMTC2(2, mesh_signed_st(face->uv[1].s, face->uv[1].t, &work->layout.textureOffset));
-                VU0_QMTC2(3, mesh_signed_st(face->uv[2].s, face->uv[2].t, &work->layout.textureOffset));
+                VU0_QMTC2(1, mesh_signed_st(face->uv[0].halves.s, face->uv[0].halves.t, &work->layout.textureOffset));
+                VU0_QMTC2(2, mesh_signed_st(face->uv[1].halves.s, face->uv[1].halves.t, &work->layout.textureOffset));
+                VU0_QMTC2(3, mesh_signed_st(face->uv[2].halves.s, face->uv[2].halves.t, &work->layout.textureOffset));
                 VU0_OP("vitof12.xyz $vf1,$vf1");
                 VU0_OP("vitof12.xyz $vf2,$vf2");
                 VU0_OP("vitof12.xyz $vf3,$vf3");

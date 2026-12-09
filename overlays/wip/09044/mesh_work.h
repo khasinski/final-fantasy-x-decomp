@@ -28,15 +28,32 @@ typedef struct {
 } Group;
 typedef struct {
     u16 vertex[3], spare;
-    struct {
-        s16 s, t;
-    } uv[3];
+    union { u32 packed; struct { s16 s, t; } halves; } uv[3];
     u16 normal[3], unused;
 } Face;
 typedef struct {
     Vec xyz;
     u32 extras[3], fog;
 } Projected;
+typedef union {
+    Q block[5];
+    struct {
+        u32 flags;
+        Projected *projected;
+        union { u16 combined; u8 bytes[2]; } blend;
+        u16 reserved0A, textureBase, textureBufferWidth;
+        s32 textureOffset[2];
+        u32 colorScale, tint;
+        Vec *projection, *normalMatrix, *lightMatrix, *worldMatrix;
+        u32 reserved30[2];
+        Vec *positions, *normals;
+        u32 reserved40;
+        Vec *depthMatrix;
+        u32 reserved48;
+        u8 ambientMix, reserved4D[3];
+    } fields;
+} MeshDrawRequest;
+typedef char AssertMeshRequest[sizeof(MeshDrawRequest) == 0x50 ? 1 : -1];
 typedef struct {
     Q st, color, xyzf;
 } PacketVertex;
@@ -65,7 +82,7 @@ typedef union {
         u8 beforeColor[0x1c];
         Vec groupColor;
         u8 beforeContext[0x10];
-        Q context[5];
+        MeshDrawRequest request;
         Vec colorScale;
         Q textureOffset;
         Vec tint;
@@ -136,6 +153,18 @@ static inline u_long128 mesh_signed_st(s16 s, s16 t, Q *offset) {
     q.i[3] = 0;
     MMI_OP3("paddw", q.q, q.q, offset->q);
     return q.q;
+}
+
+/* Each face stores S in the low half and T in the high half. */
+static inline u_long128 mesh_packed_signed_st(u32 st, Q *offset) {
+    u_long128 expanded;
+    u_long128 unitQ = 4096;
+    MMI_OP2Z("pextlh", expanded, st);
+    MMI_OPI("psllw", expanded, expanded, 16);
+    MMI_OPI("psraw", expanded, expanded, 16);
+    MMI_OP3("pcpyld", expanded, unitQ, expanded);
+    MMI_OP3("paddw", expanded, expanded, offset->q);
+    return expanded;
 }
 
 #define MESH_TRANSFORM_POINT(a, b, c, d, result) \

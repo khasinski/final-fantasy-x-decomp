@@ -26,7 +26,7 @@
         remaining = group->count;
         face = (Face *)(group + 1);
         D_006F2E60[1] += remaining;
-        flags = work->layout.context[0].w[0];
+        flags = work->layout.request.fields.flags;
         work->layout.batchQwords = (work->layout.faceTag.b[7] >> 4) + 2;
         work->layout.batchBytes = work->layout.batchQwords << 4;
         VU0_QMTC2(19, rgba(0x01000000));
