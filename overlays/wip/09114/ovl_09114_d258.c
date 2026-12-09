@@ -194,11 +194,25 @@ extern u8 D_01B011D0[];
 extern ObjColor D_01B042B0;
 extern u8 D_01B044F0[];
 extern u8 D_01B04510[];
-extern u8 D_01B04570[];
+typedef struct {
+    u8 pad00[0x30];
+    float values[4];
+    ObjPos30 *source;
+    u8 pad44[0x0C];
+} PositionLink;
+
+extern PositionLink D_01B04570[2];
 extern u8 D_01B04610[];
 extern u8 D_01B04630[];
-extern u8 D_01B04650[];
-extern float D_01B04694;
+typedef struct {
+    u8 pad00[0x30];
+    float position[4];
+    u8 pad40[4];
+    float progress;
+    float step;
+} PositionTransition;
+
+extern PositionTransition D_01B04650;
 extern Obj4810 D_01B046B0[2];
 extern ObjColor D_01B04970;
 extern ColorTransition D_01B04A30;
@@ -218,7 +232,10 @@ extern u8 D_01B062D0[];
 extern u8 D_01B063D0[];
 extern u8 D_01B064D0[];
 extern u8 D_01B065D0[];
-extern u8 D_01B066D0[];
+typedef struct {
+    u8 storage[0x100];
+} ParticleInstance;
+extern ParticleInstance D_01B066D0[2];
 extern u8 D_01B068D0[];
 extern u8 D_01B069D0[];
 extern u8 D_01B06AD0[];
@@ -478,7 +495,7 @@ retry:
             m60.p.p0 = t20;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = p4f70[-9].vector;
+            m60.p.p4 = t20->vector;
             m60.p.p0 = p4af0;
             func_01B13CA0(&m60);
             t20->vector[3] = 1.0f;
@@ -684,7 +701,7 @@ retry:
             m98 = D_01B061D0;
             func_01B1C7E0(&m98);
             p5210->p140 = D_01B04610;
-            p4f70[-8].vector[3] = 0.025f;
+            D_01B04DC0[1].vector[3] = 0.025f;
             m60.pwp.p0 = D_01B061D0;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.p8 = p5210;
@@ -719,7 +736,7 @@ retry:
             ObjVec20 *position = &D_01B04DC0[6];
             ObjVec20 *t19 = &p4f70[-5];
             ObjVec20 *t23 = &D_01B04DC0[11];
-            u8 *t19_4 = D_01B063D0 + 0x100;
+            u8 *t19_4 = D_01B064D0;
             func_002DD0B0(D_01B04DC0[0].vector, D_01B04630);
             m60.p.p0 = t19;
             m60.p.p4 = D_01B00F70;
@@ -772,12 +789,12 @@ retry:
             m60.pwp.p4 = D_01B00FB0;
             func_01B1C790(&m60);
             m60.p.p8 = &D_01B04C80;
-            m60.p.p0 = D_01B04650;
+            m60.p.p0 = &D_01B04650;
             m60.p.p4 = D_01B00F70;
             func_01B11F30(&m60);
-            func_002DD0B0(D_01B04650 + 0x30, p5210->matrix[3]);
-            p5210->p140 = D_01B04650;
-            *(float *)(D_01B04650 + 0x48) = 0.35f;
+            func_002DD0B0(D_01B04650.position, p5210->matrix[3]);
+            p5210->p140 = &D_01B04650;
+            D_01B04650.step = 0.35f;
             m60.w.p0 = p44f0;
             m60.w.w8 = 0xFF;
             m60.p.p4 = D_01B00FB0;
@@ -829,14 +846,14 @@ retry:
             func_01B1B070(&m60);
             D_01B046B0[0].chr = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
             m60.p.p4 = D_01B00F70;
-            m60.p.p8 = D_01B04650;
+            m60.p.p8 = &D_01B04650;
             D_01B046B0[0].w154 = 0;
             m60.p.p0 = D_01B04570;
             m60.p.pC = 0;
             func_01B11CE0(&m60);
-            ((ObjPos30 *)D_01B04570)->f30 = 30.0f;
-            ((ObjPos30 *)D_01B04570)->f34 = 1.0f;
-            ((ObjPos30 *)D_01B04570)->f38 = 2.0f;
+            D_01B04570[0].values[0] = 30.0f;
+            D_01B04570[0].values[1] = 1.0f;
+            D_01B04570[0].values[2] = 2.0f;
             func_00282060(D_01B011D0, 2, 0x80);
             m60.p.p4 = D_01B00FB0;
             m60.p.p8 = D_01B04570;
@@ -854,9 +871,9 @@ retry:
         break;
 
     case 40:
-        if (func_002D0570(2) == 0 && D_01B04694 >= 1.0f) {
+        if (func_002D0570(2) == 0 && D_01B04650.progress >= 1.0f) {
             Obj4810 *attachment = &D_01B046B0[1];
-            ObjPos30 *t19 = (ObjPos30 *)(D_01B04570 + 0x50);
+            PositionLink *t19 = &D_01B04570[1];
             m9C = D_01B061D0;
             func_01B1C8E8(&m9C);
             mA0 = D_01B061D0;
@@ -888,18 +905,18 @@ retry:
             m60.p.p0 = t19;
             m60.p.pC = D_01B04570;
             func_01B11CE0(&m60);
-            t19->f30 = 120.0f;
-            t19->f34 = 0.5f;
-            t19->f38 = 60.0f;
+            t19->values[0] = 120.0f;
+            t19->values[1] = 0.5f;
+            t19->values[2] = 60.0f;
             p5360->p144->vector[3] = 0.126f;
             *(void **)(D_01B04510 + 0x4C) = t19;
             p5360->p140 = p4c80;
             p5360->p148 = p5120;
-            *(void **)(D_01B04570 + 0x40) = p4cd0;
+            D_01B04570[0].source = p4cd0;
             m60.b.b5 = D_01B00964;
             m60.b.p0 = p5360;
             func_01B19840(&m60);
-            m60.pwp.p0 = D_01B061D0 + 0x100;
+            m60.pwp.p0 = D_01B062D0;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.p8 = p5360;
             m60.pwp.wC = D_01B1EB7C;
@@ -1156,7 +1173,7 @@ retry:
         if (s8->stateFrames >= 32) {
             s32 i;
             s32 *b78 = D_01B00B78;
-            u8 *p66d0 = D_01B066D0;
+            ParticleInstance *p66d0 = D_01B066D0;
             ObjNode *p5c90 = &D_01B05210[8];
             ObjVec20 *p4f40 = &D_01B04DC0[8];
             ObjVec20 *position = &p4f70[3];
@@ -1167,7 +1184,7 @@ retry:
             p4f40->vector[3] = 0.05f;
             p4f40->vector[1] = 1.0f;
             p4f40->vector[0] = 1.0f;
-            for (i = 0; i < 2; i++, b78++, position++, p66d0 += 0x100, p5c90++) {
+            for (i = 0; i < 2; i++, b78++, position++, p66d0++, p5c90++) {
                 m60.p.p0 = position;
                 m60.p.p4 = D_01B00F70;
                 func_01B17A08(&m60);
