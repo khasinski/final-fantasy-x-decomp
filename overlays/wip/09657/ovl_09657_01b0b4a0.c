@@ -1,3 +1,4 @@
+#include "../../particle_tracker.h"
 #include "../../model_light_fade.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../color_transition.h"
@@ -65,14 +66,6 @@ typedef struct {
     struct Chr *chr;
 } Obj70B0;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];
-    ParticleNode *particle;
-    u8 pad34[4];
-    s32 w38;
-    u8 pad3C[4];
-} ParticleTracker;
 
 extern struct Oef2Hdr *D_01B00848;
 extern s32 D_01B00850[2];
@@ -128,11 +121,6 @@ extern void func_002DD020(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
 
 extern void func_01B0A910(void *, void *, void *, void *, void *, void *);
-typedef struct {
-    ParticleTracker *node;
-    void *parent;
-    ParticleNode *particle;
-} ParticleTrackerInit;
 
 extern void func_01B0CD80(ParticleTrackerInit *);
 extern void func_01B0CE00(void *);
@@ -685,7 +673,7 @@ retry:
             break;
         }
         case 53:
-            if (p5290->w38 & 1) {
+            if (p5290->flags & 1) {
                 m74 = p90d0;
                 func_01B19198(&m74);
                 m78 = p90d0;
@@ -706,7 +694,7 @@ retry:
             p73e0->vec20[1] = 1.0f;
             p73e0->vec20[2] = 1.0f;
             p73e0->vec20[3] = 0.28f;
-            func_002DD0B0(p7380->vec20, p5290->f20);
+            func_002DD0B0(p7380->vec20, p5290->position);
             p7bc0->position = p7380;
             m84 = p8fd0;
             func_01B19090(&m84);

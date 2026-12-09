@@ -1,3 +1,4 @@
+#include "../../particle_tracker.h"
 #include "../../camera_commands.h"
 #include "../../target_group.h"
 
@@ -18,13 +19,6 @@ typedef struct {
     ObjB098 *obj;
 } ArgB098;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];   /* 0x20 */
-    float f30;      /* 0x30 */
-    float f34;      /* 0x34 */
-    s32 w38;        /* 0x38 */
-} Obj52C0;
 
 typedef struct {
     u8 pad00[0x20];
@@ -97,7 +91,7 @@ extern u8 D_01B00AB0[];
 extern P6Node D_01B00CF0;
 extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
-extern Obj52C0 D_01B052C0;
+extern ParticleTracker D_01B052C0;
 extern EffectController D_01B05300;
 extern TargetGroup D_01B05440;
 extern u8 D_01B06DF0[];
@@ -239,7 +233,7 @@ void func_01B0B098(ArgB098 *s0)
     register ObjB098 *s1 __asm__("$17") = s0->obj;
     Obj6EB0 *p6eb0 = &D_01B06EB0;
     u8 *p6df0 = D_01B06DF0;
-    Obj52C0 *p52c0 = &D_01B052C0;
+    ParticleTracker *p52c0 = &D_01B052C0;
     Obj7220 *p7220 = &p71d0->sub50;
     SceneEffectNode *p7330 = &D_01B07330.scale;
     Obj80E0 *p80e0 = &D_01B08030.object;
@@ -801,7 +795,7 @@ next_chr:
         Msg70 *m;
         p80e0->b14C = 0;
         p7220->p40 = D_01B00AB0;
-        func_002DD0B0(p71d0->sub50.f30, p52c0->f20);
+        func_002DD0B0(p71d0->sub50.f30, p52c0->position);
         {
             float fm40 = -40.0f;
             /* DEBT(REG): Use a1 for the vector address stored in the state 410 ED18 message. */
@@ -934,10 +928,10 @@ next_chr:
         /* fallthrough */
     }
     case 402:
-        p52c0->f34 += 7.0f;
-        if (p52c0->w38 & 1) {
+        p52c0->sampleTime += 7.0f;
+        if (p52c0->flags & 1) {
             p7220->p40 = D_01B00AB0;
-            func_002DD0B0(p7220->f30, p52c0->f20);
+            func_002DD0B0(p7220->f30, p52c0->position);
             m70.setTarget.object = p5300;
             m70.setTarget.target = p7220;
             func_01B0EA28(&m70.setTarget);

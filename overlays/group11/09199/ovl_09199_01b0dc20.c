@@ -1,21 +1,6 @@
-#include "p6_overlay.h"
+#include "particle_tracker.h"
 
 extern P6NodeVt g_vt_dc20;
-
-typedef struct {
-    P6Node node;
-    u8 pad1C[0x10];
-    float f2C;
-    void *p30;
-    u32 w34;
-    u32 w38;
-} ObjDC20;
-
-typedef struct {
-    ObjDC20 *obj;
-    P6Node *parent;
-    void *p08;
-} ArgDC20;
 
 static inline void attach_node(P6Node *n, P6Node *p)
 {
@@ -37,11 +22,11 @@ static inline void attach_node(P6Node *n, P6Node *p)
     }
 }
 
-void func_01B0DC20(ArgDC20 *a)
+void func_01B0DC20(ParticleTrackerInit *a)
 {
-    attach_node(&a->obj->node, a->parent);
-    a->obj->node.vt = &g_vt_dc20;
-    a->obj->p30 = a->p08;
-    a->obj->f2C = 1.0f;
-    a->obj->w38 = 0;
+    attach_node(&a->node->node, (P6Node *)a->parent);
+    a->node->node.vt = &g_vt_dc20;
+    a->node->particle = a->particle;
+    a->node->position[3] = 1.0f;
+    a->node->flags = 0;
 }

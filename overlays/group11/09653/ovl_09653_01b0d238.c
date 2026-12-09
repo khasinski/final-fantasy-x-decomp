@@ -1,4 +1,4 @@
-#include "common.h"
+#include "particle_tracker.h"
 
 struct CtxD238;
 
@@ -36,45 +36,39 @@ typedef struct {
     void *f08;
 } ArgD238;
 
-typedef struct {
-    void *f00;
-    void *f04;
-    float f08;
-    s32 f0C;
-} MsgD238;
-
 extern VtblD238 g_vtbl_d238;
-extern void fn_01b0ed30(MsgD238 *);
+extern void fn_01b0ed30(ParticlePositionQuery *);
 
-void ovl_09653_01b0d238(CtxD238 *a0) {
-    MsgD238 msg;
-    NodeD238 *s2 = a0->node;
+void ovl_09653_01b0d238(P6Iter *a0)
+{
+    P6Node *node = a0->cur;
 
-    if (s2->flag_1a == a0->tick) {
-        a0->dirty = 0;
+    if (node->mark == a0->mark) {
+        a0->done = 0;
     } else {
-        NodeD238 *s0 = s2->head;
-        while (s0 != s2) {
-            a0->node = s0;
-            s0 = s0->next;
-            a0->node->vtbl->update(a0);
+        P6Node *c = node->last;
+        while (c != node) {
+            a0->cur = c;
+            c = c->prev;
+            a0->cur->vt->fn[7](a0);
         }
-        a0->node = s2;
-        s2->flag_1a = a0->tick;
-        a0->dirty = 1;
+        a0->cur = node;
+        node->mark = a0->mark;
+        a0->done = 1;
     }
 
-    if (a0->dirty & 1) {
-        NodeD238 *s0 = a0->node;
-        if (s0->f30 != 0) {
-            msg.f00 = s0->f30;
-            msg.f04 = s0->f20;
-            msg.f08 = s0->f34;
-            fn_01b0ed30(&msg);
-            if (msg.f0C != 0) {
-                s0->f38 |= 1;
+    if (a0->done & 1) {
+        ParticleTracker *s0 = (ParticleTracker *)a0->cur;
+        if (s0->particle != 0) {
+            ParticlePositionQuery m;
+            m.particle = s0->particle;
+            m.position = s0->position;
+            m.sampleTime = s0->sampleTime;
+            fn_01b0ed30(&m);
+            if (m.atEnd != 0) {
+                s0->flags |= 1;
             } else {
-                s0->f38 &= -2;
+                s0->flags &= ~1;
             }
         }
     }

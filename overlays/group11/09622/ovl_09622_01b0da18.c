@@ -1,4 +1,4 @@
-#include "common.h"
+#include "particle_tracker.h"
 
 typedef struct OvlNodeDA18 OvlNodeDA18;
 
@@ -12,17 +12,12 @@ struct OvlNodeDA18 {
     u16 child_count;
     u8 flag1A;
     u8 flag1B;
-    u8 pad1C[0x10];
-    float f2C;
-    void *p30;
-    u32 pad34;
-    int w38;
 };
 
 typedef struct {
     OvlNodeDA18 *node;
     OvlNodeDA18 *parent;
-    void *p30;
+    ParticleNode *particle;
 } InitArgsDA18;
 
 extern u8 g_vtable_da18[];
@@ -32,7 +27,7 @@ void ovl_09622_da18(InitArgsDA18 *args)
     register InitArgsDA18 *a __asm__("$3") = args;
     register OvlNodeDA18 *node __asm__("$4");
     OvlNodeDA18 *parent;
-    void *p30;
+    ParticleNode *particle;
 
     __asm__("" : "+r"(a));
     node = a->node;
@@ -58,12 +53,12 @@ void ovl_09622_da18(InitArgsDA18 *args)
     }
 
     {
-        register void *p30r __asm__("$4") = a->p30;
-        register OvlNodeDA18 *n2 __asm__("$3") = a->node;
-        __asm__("" : "+r"(p30r), "+r"(n2));
-        n2->vtable = g_vtable_da18;
-        n2->p30 = p30r;
-        n2->f2C = 1.0f;
-        n2->w38 = 0;
+        register ParticleNode *particle __asm__("$4") = a->particle;
+        register ParticleTracker *n2 __asm__("$3") = (ParticleTracker *)a->node;
+        __asm__("" : "+r"(particle), "+r"(n2));
+        n2->node.vt = (P6NodeVt *)g_vtable_da18;
+        n2->particle = particle;
+        n2->position[3] = 1.0f;
+        n2->flags = 0;
     }
 }

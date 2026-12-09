@@ -1,3 +1,4 @@
+#include "../../particle_tracker.h"
 #include "../../model_light_fade.h"
 #include "../../color_transition.h"
 #include "../../color_and_scalar_fade.h"
@@ -56,12 +57,6 @@ typedef struct {
     struct Chr *chr;
 } Obj7090;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];
-    u8 pad30[0x08];
-    s32 w38;
-} Obj5280;
 
 
 extern struct Oef2Hdr *D_01B00848;
@@ -81,8 +76,8 @@ extern ParticleNode D_01B05120;
 extern ParticleNode D_01B05180;
 extern u8 D_01B051E0[];
 extern u8 D_01B05230[];
-extern Obj5280 D_01B05280;
-extern u8 D_01B052C0[];
+extern ParticleTracker D_01B05280;
+extern ParticleTracker D_01B052C0;
 extern u8 D_01B05440[];
 extern Obj6BD0 D_01B06BD0;
 extern ModelLight D_01B06D30;
@@ -113,7 +108,7 @@ extern s32 func_002B49A0(void *, s32, s32);
 extern void func_002DD0B0(void *, void *);
 
 extern void func_01B0AFE8(void *, void *, void *, void *, void *, void *);
-extern void func_01B0DC20(void *);
+extern void func_01B0DC20(ParticleTrackerInit *);
 extern void func_01B0DCA0(void *);
 extern void func_01B0DDC8(void *);
 extern void func_01B0DE30(void *);
@@ -160,6 +155,7 @@ extern void func_01B1ADC8(void *);
 
 typedef union {
     ParticleNodeInit particle;
+    ParticleTrackerInit tracker;
     ComponentTransformInit transform;
     struct {
         void *p0;
@@ -233,7 +229,7 @@ void func_01B0C000(ArgC000 *arg)
     Obj7090 *p7090 = &D_01B07090;
     Obj7130 *p7130 = &D_01B07130;
     Obj7130 *p7180 = &D_01B07180;
-    Obj5280 *p5280 = &D_01B05280;
+    ParticleTracker *p5280 = &D_01B05280;
     Node30 *p72a0 = center - 3;
     Node30 *p72d0 = center - 2;
     Node30 *p7300 = center - 1;
@@ -246,7 +242,7 @@ void func_01B0C000(ArgC000 *arg)
     ParticleNode *p5180 = &D_01B05180;
     u8 *p51e0 = D_01B051E0;
     u8 *p5230 = D_01B05230;
-    u8 *p52c0 = D_01B052C0;
+    ParticleTracker *p52c0 = &D_01B052C0;
     u8 *p6ff0 = D_01B06FF0;
     ComponentTransformNode *p7a50 = &D_01B077B0[2];
     ComponentTransformNode *p7e40 = &D_01B077B0[5];
@@ -346,14 +342,14 @@ retry:
         m50.particle.p40 = D_01B008B0;
         m50.particle.p48 = p6bd0;
         func_01B0F7F8(&m->particle);
-        m50.p.p0 = p5280;
-        m50.p.p4 = &D_01B00D30;
-        m50.p.p8 = p5120;
-        func_01B0DC20(m);
-        m50.p.p0 = p52c0;
-        m50.p.p4 = &D_01B00D30;
-        m50.p.p8 = p5120;
-        func_01B0DC20(m);
+        m50.tracker.node = p5280;
+        m50.tracker.parent = &D_01B00D30;
+        m50.tracker.particle = p5120;
+        func_01B0DC20(&m->tracker);
+        m50.tracker.node = p52c0;
+        m50.tracker.parent = &D_01B00D30;
+        m50.tracker.particle = p5120;
+        func_01B0DC20(&m->tracker);
         func_01B0AFE8(D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
         m50.resource.object = &D_01B09AB0[0];
         m50.resource.parent = D_01B00CF0;
@@ -730,7 +726,7 @@ retry:
         }
         break;
     case 53:
-        if (p5280->w38 & 1) {
+        if (p5280->flags & 1) {
             m8C = p90b0;
             func_01B19EC8(&m8C);
             m90 = p90b0;
@@ -752,7 +748,7 @@ retry:
         p73c0->vec20[1] = 1.0f;
         p73c0->vec20[2] = 1.0f;
         p73c0->vec20[3] = 0.28f;
-        func_002DD0B0(p7360->vec20, p5280->f20);
+        func_002DD0B0(p7360->vec20, p5280->position);
         p7ba0->position = p7360;
         m9C = p8fb0;
         func_01B19DC0(&m9C);

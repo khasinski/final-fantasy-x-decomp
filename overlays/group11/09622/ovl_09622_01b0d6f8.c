@@ -35,7 +35,7 @@ void ovl_09622_d6f8(ParticleNodeInit *args)
         /* DEBT(REG): Carry the configuration pointer in a3 until the store at offset 0x40. */
         register void *p40r __asm__("$7") = ap->p40;
         /* DEBT(REG): Pass the embedded particle state in a0 to its initializer. */
-        register void *d30 __asm__("$4") = node->data30;
+        register void *d30 __asm__("$4") = &node->pathState;
         /* DEBT(ORDER): Materialize the configuration and initializer argument before loading the remaining fields. */
         __asm__("" : "+r"(p40r), "+r"(d30));
         {

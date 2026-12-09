@@ -20,8 +20,12 @@ struct ParticleNode {
     float f24;
     float f28;
     float f2C;
-    u8 data30[0x10];
-    void *p40;
+    struct {
+        struct ParticlePath *path;
+        u8 flag;
+        u8 pad05[0x0B];
+    } pathState;
+    struct ParticlePathTiming *p40;
     void *p44;
     void *p48;
     void *p4C;
