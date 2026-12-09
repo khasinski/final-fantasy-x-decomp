@@ -14,7 +14,7 @@ s16 *func_01B01358(P4Thread *th, s16 *pc)
         param = (P4Param *)((u8 *)pc + pc[2]);
         model = op_oef2_a_get(th->res[prm->res_idx], 4, pc[1]);
         pc += 3;
-        dst = op_malloc(th->heap, (model->count << 8) | 0x20);
+        dst = op_malloc(th->heap, sizeof(P4Shards) + model->count * sizeof(P4Shard));
         prm->param = param;
         dst->mode = param->positionMode;
         prm->shards = dst;
