@@ -11,16 +11,16 @@ typedef struct {
 } SceneCharacterTransform;
 
 typedef struct {
-    P6Node30 node;
-    float translation[4];
-    SceneCharacterTransform *source;
+    P6Node30 node;  /* node.v is the output world position at +0x20. */
+    float translation[4];  /* Local offset transformed by source->matrix. */
+    ComponentTransformNode *source;
     u8 pad44[0x0C];
 } SceneTranslation;
 
 typedef struct {
     SceneTranslation *object;
     P6Node *parent;
-    SceneCharacterTransform *source;
+    ComponentTransformNode *source;
 } SceneTranslationInit;
 
 #endif

@@ -342,7 +342,7 @@ dispatch:
         message->translation.parent = &D_01B00CF0;
         D_01B089E0.character = D_01B08EA0.chr;
         D_01B089E0.joint = 0x72;
-        command.translation.source = &D_01B089E0;
+        command.translation.source = &D_01B089E0.node;
         command.translation.object = translation0;
         func_01B17C60(&message->translation);
         message->translation.parent = &D_01B00CF0;
@@ -350,7 +350,7 @@ dispatch:
         translation0->translation[1] = 3.8f;
         translation0->translation[2] = -0.1f;
         command.translation.object = &D_01B08F40[1];
-        command.translation.source = &D_01B089E0;
+        command.translation.source = &D_01B089E0.node;
         func_01B17C60(&message->translation);
         message->linked.parent = &D_01B00CF0;
         D_01B08F40[1].translation[0] = -0.55f;

@@ -256,7 +256,7 @@ retry:
                 p6be0->joint = 114;
             }
             m50.translation.object = p7140;
-            m50.translation.source = p6be0;
+            m50.translation.source = &p6be0->node;
             func_01B15010(&m->translation);
             p7140->translation[0] = -0.25f;
             p7140->translation[1] = 4.0f;
