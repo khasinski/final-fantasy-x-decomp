@@ -214,6 +214,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
         u_long128 defaultTest, defaultZbuf;
 
         u_long64 tex = 6, blend = 66;
+        const u8 *alphaBytes;
         int fixedAlpha;
         defaultTest = D_006F2CE0[6];
         s->setup.gif.d[0] = flags;
@@ -222,8 +223,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
         set = prm->shards;
         s->setup.tex0.d[0] = set->tex0;
         s->setup.tex0.d[1] = tex;
-        s->setup.alpha.w[0] = (u8)set->alpha;
-        fixedAlpha = set->alpha >> 8;
+        alphaBytes = (const u8 *)&set->alpha;
+        s->setup.alpha.w[0] = alphaBytes[0];
+        fixedAlpha = alphaBytes[1];
         s->setup.test.q = defaultTest;
         s->setup.alpha.w[1] = fixedAlpha;
         defaultZbuf = D_006F2CE0[3];
