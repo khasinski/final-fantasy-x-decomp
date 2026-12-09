@@ -59,18 +59,12 @@ typedef struct {
     P6Vec *out;
 } TargetPositionCommand;
 
-typedef struct {
-    TargetDrawable *node;
-    u8 pad;
-    u8 enabled;
-} EnableCommand;
-
 typedef union {
     void *p[6];
     ComponentTransformInit link;
     TargetPositionCommand position;
     struct { void *node, *parent; int id; u8 flags; } attach;
-    EnableCommand enable;
+    P6Iter visit;
 } Command;
 
 extern P6NodeVt D_01B09EF0;
@@ -82,7 +76,7 @@ extern void func_01B11810(void *);
 extern void func_01B15578(void *);
 extern void func_01B160E0(void *);
 extern void func_01B16D98(ComponentTransformInit *);
-extern void func_01B16E20(void *);
+extern void func_01B16E20(P6Iter *);
 extern void func_01B11AB0(void *);
 extern void func_01B11420(void *);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
@@ -231,15 +225,15 @@ center_ready:
     work.layer.draw.link.rotation = &group->rotation;
     work.layer.draw.link.scale = &group->scale;
     func_01B16D98(&work.layer.draw.link);
-    work.cmd.enable.node = &group->drawable;
-    work.cmd.enable.enabled = 0;
-    func_01B16E20(&work.cmd);
+    work.cmd.visit.cur = &group->drawable.transform.node;
+    work.cmd.visit.mark = 0;
+    func_01B16E20(&work.cmd.visit);
     func_002DCF48(matrix, group->drawable.transform.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
-    work.layer.draw.enable.node = &group->drawable;
-    work.layer.draw.enable.enabled = 1;
-    func_01B16E20(&work.layer.draw.enable);
+    work.layer.draw.visit.cur = &group->drawable.transform.node;
+    work.layer.draw.visit.mark = 1;
+    func_01B16E20(&work.layer.draw.visit);
 #endif
 
     i = 0;
@@ -276,9 +270,9 @@ center_ready:
             work.cmd.link.scale = &target->scale;
             func_01B16D98(&work.cmd.link);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
-            work.layer.draw.enable.node = &target->drawable;
-            work.layer.draw.enable.enabled = 0;
-            func_01B16E20(&work.layer.draw.enable);
+            work.layer.draw.visit.cur = &target->drawable.transform.node;
+            work.layer.draw.visit.mark = 0;
+            func_01B16E20(&work.layer.draw.visit);
 #endif
             work.cmd.p[0] = target;
             work.cmd.p[1] = &target->drawable;

@@ -28,6 +28,10 @@ static void position(void **p, int tag) {
     record(tag); address(p[0]);
     for (i = 0; i < 4; i++) out[i] = id * 1.5f + i;
 }
+void hook_func_01B11998(void **p) {
+    position(p, 17);
+    ((float *)p[1])[1] += 4.0f;
+}
 void hook_func_01B11810(void **p) { position(p, 4); }
 void hook_func_01B11768(void **p) { position(p, 5); }
 void hook_func_01B11AB0(void **p) { position(p, 6); }
@@ -41,9 +45,19 @@ void hook_func_01B15578(void **p) { pair(p,8); }
 void hook_func_01B160E0(void **p) { pair(p,9); }
 void hook_func_01B11420(void **p) { pair(p,10); }
 void hook_func_01B16D98(void **p) {
-    int i; record(11); for (i = 0; i < 6; i++) address(p[i]);
+    int i;
+    record(11);
+    for (i = 0; i < 6; i++) address(p[i]);
+    ((P6Node *)p[0])->mark = 0xff;
 }
-void hook_func_01B16E20(void **p) { record(12); address(p[0]); record(((u8 *)p)[5]); }
+void hook_func_01B16E20(P6Iter *visit) {
+    record(12);
+    address(visit->cur);
+    record(visit->mark);
+    visit->done = visit->cur->mark != visit->mark;
+    visit->cur->mark = visit->mark;
+    record(visit->done);
+}
 void hook_func_002DCF48(float *to, float *from) {
     int i; record(13); address(from);
     for (i = 0; i < 16; i++) to[i] = i % 5 == 0 ? 1.0f : 0.0f;
@@ -62,11 +76,15 @@ static void init(unsigned k) {
     ((void **)ARGS)[1] = k & 1 ? PARENT : 0;
     ((int *)ARGS)[2] = 74 + k; ((int *)ARGS)[3] = 18;
     ARGS[16] = k & 0x51;
+#ifdef TARGET_GROUP_HEIGHT_OFFSET
+    *(float *)(ARGS + 20) = (int)(k % 11) - 5.0f;
+#endif
     PARENT->last = k & 2 ? PARENT : (P6Node *)(AREA + 0x1870);
     for (i = 0; i < 8; i++) IDS[i] = i;
 }
 static int valid(void) {
     unsigned count = fixture % 9;
+#ifdef TARGET_GROUP_SPECIAL_CENTER
     unsigned special = (fixture >> 1) % 8;
     unsigned found = (fixture & 16) && special < count;
     float *center = (float *)(AREA + 0x16b0);
@@ -74,6 +92,30 @@ static int valid(void) {
     return eventCount && *(int *)(AREA + 0x1720) == count
         && ((AREA[0x1734] >> 3) & 1) == found && center[3] == 1.0f
         && (!found || (saved[0] == 1.5f * special && saved[3] == 1.0f));
+#else
+    unsigned i;
+    float *center = (float *)(AREA + 0x16a0);
+    if (!eventCount || *(int *)(AREA + 0x1710) != count || center[3] != 1.0f)
+        return 0;
+    for (i = 0; i < count; i++) {
+        const u8 *target = AREA + 0xb0 + i * 0x290;
+        if (*(const float *)(target + 0x28c) != -4.0f)
+            return 0;
+#ifdef TARGET_GROUP_HEIGHT_OFFSET
+        if (((const P6Node *)(target + 0xa0))->mark != 0)
+            return 0;
+#endif
+    }
+    if (count) {
+        float expectedY = 1.0f + 0.75f * (count - 1);
+#ifdef TARGET_GROUP_HEIGHT_OFFSET
+        expectedY += *(float *)(ARGS + 20);
+#endif
+        if (!(center[1] >= expectedY - 0.0001f && center[1] <= expectedY + 0.0001f))
+            return 0;
+    }
+    return 1;
+#endif
 }
 static void call_original(void) { original(ARGS); }
 static void call_trial(void) { trial(ARGS); }
