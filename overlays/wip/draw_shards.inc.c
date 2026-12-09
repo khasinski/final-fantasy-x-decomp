@@ -209,15 +209,15 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
 
         u_long64 tex = 6, blend = 66;
         int second;
-        set = prm->shards;
+        env = D_006F2CE0[6];
         s->tag[1].d[0] = flags;
         s->tag[0].d[0] = chain;
         s->tag[1].d[1] = registers;
-        env = D_006F2CE0[6];
+        set = prm->shards;
         s->tag[2].d[0] = set->d08;
         s->tag[2].d[1] = tex;
-        s->tag[3].w[0] = ((u8 *)set)[16];
-        second = ((u8 *)set)[17];
+        s->tag[3].w[0] = ((u8 *)&set->h10)[0];
+        second = ((u8 *)&set->h10)[1];
         s->tag[4].q = env;
         s->tag[3].w[1] = second;
         env = D_006F2CE0[3];
