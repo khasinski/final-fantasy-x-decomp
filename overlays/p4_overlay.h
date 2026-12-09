@@ -5,6 +5,7 @@
  * (TU families F6, F10, F12 in docs/overlay-families.tsv). */
 
 #include "common.h"
+#include "ffx/types.h"
 
 /* One source triangle of a shard model (32 bytes). */
 typedef struct P4SrcTri {
@@ -109,7 +110,8 @@ typedef struct P4Prm {
 
 /* opus id list with a method table at 0x50. */
 typedef struct P4List {
-    u8 pad00[0x50];
+    IdList ids;
+    u8 pad38[0x18];
     struct P4ListVt *vt; /* 0x50 */
     void *packet;         /* 0x54: next DMA packet */
     u8 pad58[8];
@@ -176,7 +178,6 @@ void func_002F8660(int a);
 int func_002DA610(int a, int b);
 void func_002DBA28(void *chan, int addr);
 void *op_malloc(void *heap, int size);
-void opus_draw_on(void *list, s16 id);
 P4Prm *opus_no_get(void *list, P4Prm *prm, s16 id);
 void op_unit_m(void *m);
 void op_unit_m_scale2(void *m, float *scale);

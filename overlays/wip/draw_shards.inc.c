@@ -1,4 +1,5 @@
 #include "p4_overlay.h"
+#include "ffx/v6.h"
 #include "vu0.h"
 
 /* The ordering-table sentinel and packet tags share the resident OpChain10 layout. */
@@ -36,12 +37,9 @@ typedef struct {
 extern DrawBucket D_006F3B20[];
 extern u32 D_006F2E60[];
 extern float D_004F4610[];
-extern void op_unit_m_scale(void *, float);
 extern void func_002B5348(void *, void *, void *, void *);
-extern void *opus_local_get(P4Thread *, P4Prm *);
 extern void func_002B56D8(void *, void *, void *);
 extern void func_002B52C0(void *, void *, void *);
-extern void opus_draw_off(P4List *, s16);
 
 #define APPLY(dst, src, a, b, c, d, w)                                                                       \
     VU0_OP("vmulax.xyzw ACC, $vf" #a ", $vf" #src "x");                                                      \
@@ -199,7 +197,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
         func_002B5348(local, local, prm->rotation, pos);
     }
     {
-        void *world = opus_local_get(thread, prm);
+        void *world = opus_local_get((ScriptThread *)thread, (ScriptSub *)prm);
         func_002B56D8(thread->world, thread->parent, world);
     }
     s = func_002B3888(512);
@@ -329,7 +327,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     list->packet = s->packet;
     if (!s->drawn) {
         prm->flags |= prm->param->h02;
-        opus_draw_off(list, thread->draw_id);
+        opus_draw_off(&list->ids, thread->draw_id);
         thread->drawCount--;
     }
     func_002B39C0(512);
