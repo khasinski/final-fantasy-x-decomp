@@ -1,3 +1,5 @@
+#include "../../scene_translation.h"
+#include "../../effect_character.h"
 #include "../../particle_tracker.h"
 #include "../../blur_node.h"
 #include "../../model_light_fade.h"
@@ -22,22 +24,6 @@ typedef struct {
 
 typedef BlurPositionNode Node30;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];
-    float f30[3];
-} Obj7140;
-
-typedef struct {
-    u8 pad00[0x150];
-    struct Chr *chr;
-    s32 w154;
-} Obj6BE0;
-
-typedef struct {
-    u8 pad00[0x58];
-    struct Chr *chr;
-} Obj70A0;
 
 typedef struct {
     u8 pad00[0x18];
@@ -63,14 +49,14 @@ extern ParticleNode D_01B05190;
 extern LinkedEffectNode D_01B051F0[2];
 extern ParticleTracker D_01B05290;
 extern ParticleTracker D_01B052D0;
-extern Obj6BE0 D_01B06BE0;
+extern SceneCharacterTransform D_01B06BE0;
 extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
 extern BlurNode D_01B06E40;
 extern ColorTransition D_01B06F40;
 extern u8 D_01B07000[];
-extern Obj70A0 D_01B070A0;
-extern Obj7140 D_01B07140;
+extern P5Chr D_01B070A0;
+extern SceneTranslation D_01B07140;
 extern u8 D_01B07190[];
 extern Node30 D_01B07280[9];
 extern u8 D_01B07760[];
@@ -109,7 +95,7 @@ extern void func_01B0F9D8(ColorAndScalarFade *);
 extern void func_01B0FA60(void *);
 extern void func_01B0FCA8(ColorTransitionMessage *);
 typedef struct {
-    Obj70A0 *object;
+    P5Chr *object;
     s32 bone;
     float *position;
 } BonePositionMessage;
@@ -120,7 +106,7 @@ extern void func_01B11188(void *);
 extern void func_01B11290(void *);
 extern void func_01B14098(LightFadeWithAlpha *);
 extern void func_01B14B40(void *);
-extern void func_01B15010(void *);
+extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
 extern void func_01B163B0(void *);
 extern void func_01B163E8(void *);
@@ -146,6 +132,7 @@ typedef union {
     CharacterNodeInit character;
     ParticleTrackerInit tracker;
     BlurNodeInit blur;
+    SceneTranslationInit translation;
     BonePositionMessage bonePosition;
     struct {
         void *p0;
@@ -203,10 +190,10 @@ void func_01B0B938(ArgB938 *arg)
     Node30 *p73d0 = &D_01B07280[7];
     ColorTransition *p6f40 = &D_01B06F40;
     BlurNode *p6e40 = &D_01B06E40;
-    Obj6BE0 *p6be0 = &D_01B06BE0;
+    SceneCharacterTransform *p6be0 = &D_01B06BE0;
     ModelLight *p6d40 = &D_01B06D40;
-    Obj70A0 *p70a0 = &D_01B070A0;
-    Obj7140 *p7140 = &D_01B07140;
+    P5Chr *p70a0 = &D_01B070A0;
+    SceneTranslation *p7140 = &D_01B07140;
     ParticleTracker *p5290 = &D_01B05290;
     Node30 *p72b0 = &D_01B07280[1];
     Node30 *p72e0 = &D_01B07280[2];
@@ -264,16 +251,16 @@ retry:
             }
             {
                 struct Chr *chr = p70a0->chr;
-                m50.p.p4 = D_01B00D20;
-                p6be0->chr = chr;
-                p6be0->w154 = 114;
+                m50.translation.parent = (P6Node *)D_01B00D20;
+                p6be0->character = chr;
+                p6be0->joint = 114;
             }
-            m50.p.p0 = p7140;
-            m50.p.p8 = p6be0;
-            func_01B15010(m);
-            p7140->f30[0] = -0.25f;
-            p7140->f30[1] = 4.0f;
-            p7140->f30[2] = -0.1f;
+            m50.translation.object = p7140;
+            m50.translation.source = p6be0;
+            func_01B15010(&m->translation);
+            p7140->translation[0] = -0.25f;
+            p7140->translation[1] = 4.0f;
+            p7140->translation[2] = -0.1f;
             m50.linkedInit.node = p51f0;
             m50.linkedInit.parent = D_01B00D00;
             m->linkedInit.source = D_01B06E00;
@@ -445,7 +432,7 @@ retry:
             m->p.p0 = p72e0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            func_002DD0B0(p72e0->vec20, &p7140->f20);
+            func_002DD0B0(p72e0->vec20, &p7140->node.v);
             m->p.p0 = p7310;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);

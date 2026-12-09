@@ -1,3 +1,4 @@
+#include "../../scene_translation.h"
 #include "../../model_light_fade.h"
 /* Group 11 effect 09208. State controller at 0x01B0DFA0.
  * The outer dispatch has 33 explicit state values. The controller signals three
@@ -161,28 +162,11 @@ extern unsigned char D_01B00910;
 extern P6Node30 D_01B08C00;
 extern unsigned char D_01B00A50[];
 extern unsigned char D_01B00A20[];
-typedef struct {
-    ComponentTransformNode node;
-    struct Chr *character;
-    int joint;
-} SceneCharacterTransform;
 
 extern SceneCharacterTransform D_01B089E0;
 extern P6RotNode30 D_01B09560;
 
 extern P5Chr D_01B08EA0;
-typedef struct {
-    P6Node30 node;
-    float translation[4];
-    SceneCharacterTransform *source;
-    u8 pad44[0x0C];
-} SceneTranslation;
-
-typedef struct {
-    SceneTranslation *object;
-    P6Node *parent;
-    SceneCharacterTransform *source;
-} SceneTranslationInit;
 extern void func_01B17C60(SceneTranslationInit *);
 extern SceneTranslation D_01B08F40[2];
 extern LinkedEffectNode D_01B06FE0;
