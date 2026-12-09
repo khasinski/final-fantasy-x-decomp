@@ -20,37 +20,7 @@ typedef struct {
     PackedVertex vertices[3];
 } TrianglePacket;
 
-typedef struct {
-    u16 vertex[3];
-    u8 pad06[14];
-    u16 normal[3];
-    u8 pad1A[2];
-} Triangle;
-
-typedef struct {
-    u8 flag;
-    s8 kind;
-    s16 count;
-    u8 pad04[28];
-} Group;
-
-typedef struct {
-    u32 unused, group_offset, vertex_offset, normal_offset;
-    s16 faces, points;
-} Submesh;
-
-typedef struct {
-    Submesh *submesh;
-    Matrix *matrix;
-    u8 pad[8];
-} Entry;
-
-typedef struct {
-    u32 unused;
-    u16 count;
-    u8 pad[10];
-    Entry entries[0];
-} Mesh;
+#include "../textured_mesh_geometry.h"
 
 extern void *func_001038F8(void);
 extern void *func_002DB6D8(int);
