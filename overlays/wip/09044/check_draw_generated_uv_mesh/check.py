@@ -191,3 +191,5 @@ if __name__ == '__main__':
                  [0x2B3888, 0x2B73D8, 0x2B7320, 0x2D10D8, 0x2D1AB8, 0x2B39C0], 91, True)
     check_family(SOURCE.parents[1] / "09335/ovl_09335_draw_lit_generated_uv_mesh.c", 0x4750, 1932,
                  [0x2B3888, 0x2B73D8, 0x2B7320, 0x2D10D8, 0x2D1AB8, 0x2B39C0], 89, True, cid=9335, compact=True)
+    check_family(SOURCE.parents[1] / "09335/ovl_09335_draw_generated_uv_mesh.c", 0x4ee0, 2088,
+                 CALLS, 110, False, cid=9335, compact=True)
