@@ -17,7 +17,8 @@ def run(cid, args):
     header = (folder / f"ovl_{cid:05}_trace_model.c").read_text().split('#include "../trace_model.inc.c"')[0]
     source = (ROOT / "overlays/wip/trace_model.inc.c").read_text()
     EE.compare(cid, args, *LAYOUTS[cid], header, source, "TRACE_MODEL", set(),
-               HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11)
+               HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11,
+               includes=(HERE.parent / "textured_mesh_geometry.h",))
 
 
 if __name__ == "__main__":

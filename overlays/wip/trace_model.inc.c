@@ -6,30 +6,17 @@
 typedef float Vector[4] __attribute__((aligned(16)));
 typedef Vector Matrix[4];
 
-typedef struct {
-    int reserved, packet_offset, vertex_offset;
-} Mesh;
+#include "textured_mesh_geometry.h"
 
 enum { TRIANGLE_PACKET = 16, END_PACKET = -1 };
-
-typedef struct {
-    s8 reserved, type;
-    s16 triangles;
-    u8 pad04[28];
-} Packet;
-
-typedef struct {
-    u16 vertices[3];
-    u8 other[22];
-} Triangle;
 
 typedef struct {
     Matrix world_to_mesh, mesh_to_world;
     Vector direction, origin, local_direction, local_origin;
     int padC0;
     MdcModelEntry *instance;
-    Packet *packet;
-    Mesh *mesh;
+    Group *packet;
+    Submesh *mesh;
     float selected_parameter;
     int hit;
     s16 triangles;
@@ -93,9 +80,9 @@ int TRACE_MODEL(MdcHdr *model, Vector direction, Vector origin, Vector result, i
     trace->origin[3] = 1.0f;
 
     while (trace->remaining) {
-        Mesh *mesh = (Mesh *)trace->instance->pkt;
+        Submesh *mesh = (Submesh *)trace->instance->pkt;
         trace->mesh = mesh;
-        trace->packet = (Packet *)((u8 *)mesh + mesh->packet_offset);
+        trace->packet = (Group *)((u8 *)mesh + mesh->group_offset);
         vertices = (Vector *)((u8 *)mesh + mesh->vertex_offset);
         func_002DD0C0(trace->mesh_to_world, trace->instance->mat);
         func_002DCF48(trace->world_to_mesh, trace->mesh_to_world);
@@ -114,18 +101,18 @@ int TRACE_MODEL(MdcHdr *model, Vector direction, Vector origin, Vector result, i
             do {
                 /* DEBT(REG): Keep left in $4 for the assignment from trace->triangles. */
                 register s16 left __asm__("$4");
-                Packet *packet = trace->packet;
+                Group *packet = trace->packet;
                 Triangle *triangle = (Triangle *)(packet + 1);
-                if (packet->type != packet_type)
+                if (packet->kind != packet_type)
                     goto done;
-                trace->triangles = packet->triangles;
+                trace->triangles = packet->count;
                 while (trace->triangles > 0) {
                     /* DEBT(REG): Keep a in $7 for the VU0_LQC2 operands. */
-                    register Vector *a __asm__("$7") = vertices + triangle->vertices[0];
+                    register Vector *a __asm__("$7") = vertices + triangle->vertex[0];
                     /* DEBT(REG): Keep b in $6 for the VU0_LQC2 operands. */
-                    register Vector *b __asm__("$6") = vertices + triangle->vertices[1];
+                    register Vector *b __asm__("$6") = vertices + triangle->vertex[1];
                     /* DEBT(REG): Keep c in $5 for the VU0_LQC2 operands. */
-                    register Vector *c __asm__("$5") = vertices + triangle->vertices[2];
+                    register Vector *c __asm__("$5") = vertices + triangle->vertex[2];
                     int sign, mode;
                     VU0_LQC2(3, 0, a);
                     VU0_LQC2(4, 0, b);
@@ -196,8 +183,8 @@ next:
                     left = trace->triangles;
                     trace->triangles = --left;
                 }
-                trace->packet = (Packet *)triangle;
-            } while (trace->packet->type != terminator);
+                trace->packet = (Group *)triangle;
+            } while (trace->packet->kind != terminator);
         }
         trace->remaining--;
         trace->instance++;
