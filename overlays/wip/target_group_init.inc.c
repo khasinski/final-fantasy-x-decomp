@@ -129,10 +129,9 @@ void func_01B0E198(TargetGroupInit *args)
     func_01B15578(&work.cmd.node);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
     sumStorage.component[2] = sumStorage.component[1] = sumStorage.component[0] = 0;
-    for (target = group->targets, i = 0; i < group->count; i++) {
-        Target *element = target++;
-        if (func_001B4E18(element->characterId) == 0x1084) {
-            work.cmd.position.target = element;
+    for (i = 0, target = group->targets; i < group->count; i++, target++) {
+        if (func_001B4E18(group->targets[i].characterId) == 0x1084) {
+            work.cmd.position.target = target;
             work.cmd.position.out = &group->center.v;
             func_01B11810(&work.cmd.position);
             group->center.v.w = 1.0f;
@@ -140,7 +139,7 @@ void func_01B0E198(TargetGroupInit *args)
             group->flags |= 8;
             goto center_ready;
         }
-        work.cmd.position.target = element;
+        work.cmd.position.target = target;
         work.cmd.position.out = &position;
 #else
     sum.z = 0.0f;
