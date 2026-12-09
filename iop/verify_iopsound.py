@@ -669,10 +669,21 @@ def _print_side_by_side_diff(
     print(f"\nTotal mismatched words: {mismatches} (expected {len(expected)} B, actual {len(actual)} B)")
 
 
+def _assemble_imports(out_dir: Path) -> bytes:
+    asm_s = out_dir / "imports.s"
+    obj = out_dir / "imports.o"
+    raw = out_dir / "imports.bin"
+    subprocess.run(["cpp", "-P", IOP_DIR / "imports.S", "-o", asm_s], check=True)
+    subprocess.run([IOP_AS, "-EL", "-mcpu=r3000", "-G0", asm_s, "-o", obj], check=True)
+    subprocess.run(["mipsel-linux-gnu-objcopy", "-j", ".text", "-O", "binary", obj, raw], check=True)
+    return raw.read_bytes()
+
+
 def _write_progress(
     irx: IrxImage,
     funcs: list[dict],
     matched_units: list[dict],
+    rebuilt_text_bytes: int | None,
 ) -> None:
     code_funcs = [f for f in funcs if f["kind"] == "code"]
     stub_funcs = [f for f in funcs if f["kind"] == "import_stub"]
@@ -720,6 +731,8 @@ def _write_progress(
             for u in matched_units
         ],
     }
+    if rebuilt_text_bytes is not None:
+        payload["rebuilt_text_bytes"] = rebuilt_text_bytes
     PROGRESS_JSON.parent.mkdir(parents=True, exist_ok=True)
     PROGRESS_JSON.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"Wrote {PROGRESS_JSON.relative_to(ROOT)} ({matched_bytes}/{code_bytes} B = {decomp_pct:.2f}% decompilable)")
@@ -802,7 +815,9 @@ def main(argv: list[str] | None = None) -> int:
     failed = False
     matched_units = []
     total_bytes = 0
-    for unit in selected:
+    full_build = not args.unit and not args.units_file
+    rebuilt_code = bytearray() if full_build else None
+    for unit in sorted(selected, key=lambda u: u["text_start"]):
         name = unit.get("name", Path(unit["src"]).stem)
         ts, te = unit["text_start"], unit["text_end"]
         rs = unit.get("rodata_start")
@@ -829,6 +844,15 @@ def main(argv: list[str] | None = None) -> int:
 
         sha = hashlib.sha256(built_text).hexdigest()[:12]
         print(f"MATCH {name} ({unit['src']}): .text 0x{ts:06x}..0x{te:06x} ({len(built_text)} B) sha256={sha}...")
+        if rebuilt_code is not None:
+            if ts != len(rebuilt_code):
+                # The period linker aligns some input objects to 16 bytes.
+                aligned = (len(rebuilt_code) + 15) & ~15
+                if ts != aligned:
+                    print(f"FAIL: unexpected gap or overlap before {name} at 0x{ts:06x}")
+                    return 1
+                rebuilt_code.extend(bytes(aligned - len(rebuilt_code)))
+            rebuilt_code.extend(built_text)
         matched_units.append(unit)
         total_bytes += len(built_text)
 
@@ -836,8 +860,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print(f"\nOK: {len(matched_units)}/{len(selected)} IOPSOUND.IRX unit(s) matched ({total_bytes:,} B .text byte-identical).")
-    if (not args.unit and not args.units_file) or args.write_progress:
-        _write_progress(irx, funcs, matched_units)
+    rebuilt_text_bytes = None
+    if rebuilt_code is not None:
+        imports = _assemble_imports(out_dir)
+        rebuilt_text = rebuilt_code + imports
+        if rebuilt_text != irx.text:
+            print("FAIL: complete IOPSOUND.IRX .text mismatch (unit layout, padding or SDK imports)")
+            return 1
+        rebuilt_text_bytes = len(rebuilt_text)
+        print(f"MATCH: complete IOPSOUND.IRX .text ({rebuilt_text_bytes:,} B, including {len(imports)} B SDK import tables).")
+    if full_build or args.write_progress:
+        _write_progress(irx, funcs, matched_units, rebuilt_text_bytes)
     return 0
 
 
