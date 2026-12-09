@@ -340,9 +340,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     s->packet = out;
     s->drawn = n;
     {
-        u32 *stats = D_006F2E60;
-        stats[1] += count;
-        stats[4] += s->drawn;
+        u32 *shardStats = &D_006F2E60[1];
+        shardStats[0] += count;
+        shardStats[3] += s->drawn;
     }
     /* DEBT(ORDER): Finish updating draw statistics before reloading the packet cursor for the caller. */
     __asm__ volatile("" : : : "memory");
