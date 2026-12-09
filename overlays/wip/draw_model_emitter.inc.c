@@ -103,7 +103,9 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         P6Iter visit;
         u32 angles[4];
     } scratch;
-    Matrix effect, local, projected;
+    struct {
+        Matrix effect, local, projected;
+    } matrices;
     SpriteDraw spriteDraw;
     TrailAttachment *trail;
     Animation *animation;
@@ -149,13 +151,13 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
          * and writes only the first two angles, leaving the third word as-is. */
         scratch.angles[0] = func_001ACEA0();
         scratch.angles[1] = func_001ACEA0();
-        ROTATIONS[0](effect, scratch.angles);
-        func_002DCE38(effect, effect, e->root->transform);
-        func_002DD068(effect[0], effect[0], 0.0004f);
-        func_002DD068(effect[1], effect[1], 0.0004f);
-        func_002DD068(effect[2], effect[2], 0.0004f);
-        func_002DD0B0(effect[3], &position);
-        func_002DCE38(effect, D_01B00A00, effect);
+        ROTATIONS[0](matrices.effect, scratch.angles);
+        func_002DCE38(matrices.effect, matrices.effect, e->root->transform);
+        func_002DD068(matrices.effect[0], matrices.effect[0], 0.0004f);
+        func_002DD068(matrices.effect[1], matrices.effect[1], 0.0004f);
+        func_002DD068(matrices.effect[2], matrices.effect[2], 0.0004f);
+        func_002DD0B0(matrices.effect[3], &position);
+        func_002DCE38(matrices.effect, D_01B00A00, matrices.effect);
         m = e->model;
         modelDraw.flags = (m->flags & 1) ? 128 : 0;
         if (!(m->flags & 2))
@@ -171,8 +173,8 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         modelDraw.data08 = (u8 *)m + m->offset08;
         modelDraw.data0C = (u8 *)m + m->offset0C;
         modelDraw.matrix[0] = modelDraw.matrix[1] = modelDraw.matrix[2] = modelDraw.matrix[3] =
-            effect;
-        modelDraw.matrix44 = effect;
+            matrices.effect;
+        modelDraw.matrix44 = matrices.effect;
         modelDraw.packet = D_01B00048;
         D_01B00048 = op1_md_draw(m, &modelDraw);
     }
@@ -205,13 +207,13 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         }
     }
     func_002DCE38(world, D_01B00980, e->root->transform);
-    local[0][1] = local[0][2] = local[0][3] = 0;
-    local[1][0] = local[1][2] = local[1][3] = 0;
-    local[2][0] = local[2][1] = local[2][3] = 0;
+    matrices.local[0][1] = matrices.local[0][2] = matrices.local[0][3] = 0;
+    matrices.local[1][0] = matrices.local[1][2] = matrices.local[1][3] = 0;
+    matrices.local[2][0] = matrices.local[2][1] = matrices.local[2][3] = 0;
     spriteDraw.drawFlags = 128;
     spriteDraw.color.rgba = 0x80808080;
     spriteDraw.offset = 0;
-    spriteDraw.matrix = spriteDraw.secondMatrix = projected;
+    spriteDraw.matrix = spriteDraw.secondMatrix = matrices.projected;
     spriteDraw.field18 = 0;
     spriteDraw.packet = D_01B00048;
     count = e->cursor;
@@ -223,9 +225,9 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         spriteDraw.color.channel[3] = (int)(v->w * 255.0f);
         if (!spriteDraw.color.channel[3])
             continue;
-        local[0][0] = local[1][1] = local[2][2] = (1.0f - v->w) * 0.04f + 0.015f;
-        func_002DCE08(local[3], world, p);
-        func_002DCE38(projected, D_01B009C0, local);
+        matrices.local[0][0] = matrices.local[1][1] = matrices.local[2][2] = (1.0f - v->w) * 0.04f + 0.015f;
+        func_002DCE08(matrices.local[3], world, p);
+        func_002DCE38(matrices.projected, D_01B009C0, matrices.local);
         if ((int)state->frame < animation->count) {
             Frame *f = &animation->frames[state->frame];
             spriteDraw.packet = func_002CD590((u8 *)animation + f->offset, &spriteDraw);
