@@ -25,17 +25,6 @@ typedef struct {
     ObjD258 *obj;
 } ArgD258;
 
-
-typedef struct {
-    u8 pad00[0x20];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-} ObjRot20;
-
-
-
-
 typedef struct {
     SceneCharacterTransform transform;
     u8 pad158[8];
@@ -176,10 +165,10 @@ extern SceneTranslation D_01B04C30;
 extern SceneTranslation D_01B04C80;
 extern SceneTranslation D_01B04CD0;
 extern P6Node30 D_01B04DC0[18];
-extern ObjRot20 D_01B05120;
-extern ObjRot20 D_01B05150;
-extern ObjRot20 D_01B05180;
-extern ObjRot20 D_01B051B0;
+extern P6RotNode30 D_01B05120;
+extern P6RotNode30 D_01B05150;
+extern P6RotNode30 D_01B05180;
+extern P6RotNode30 D_01B051B0;
 extern ComponentTransformNode D_01B05210[12];
 extern AnimationNode D_01B061D0[9];
 extern u8 D_01B06AD0[];
@@ -303,8 +292,8 @@ void ovl_09114_d258(ArgD258 *update)
     P5Chr *p4b90;
     SceneTranslation *p4c80;
     SceneTranslation *p4cd0;
-    ObjRot20 *p5120;
-    ObjRot20 *p51b0;
+    P6RotNode30 *p5120;
+    P6RotNode30 *p51b0;
     ComponentTransformNode *p5210;
     ComponentTransformNode *p5360;
 
@@ -403,9 +392,9 @@ retry:
             m60.m70.p0 = p51b0;
             m60.m70.p4 = &D_01B00F70;
             func_01B18B00(&m60.m70.p0);
-            p51b0->w24 = 0;
-            p51b0->w20 = -0x1800;
-            p51b0->w28 = 0;
+            p51b0->v.y = 0;
+            p51b0->v.x = -0x1800;
+            p51b0->v.z = 0;
             m60.m70.p0 = t23;
             m60.m70.p4 = &D_01B00F70;
             func_01B17A08(&m60.m70.p0);
@@ -698,9 +687,9 @@ retry:
             m60.p.p4 = &D_01B00F70;
             func_01B18B00(&m60);
             m60.component.object = &D_01B05210[2];
-            D_01B05180.w20 = p5120->w20;
-            D_01B05180.w24 = p5120->w24 + 0x8000;
-            D_01B05180.w28 = p5120->w28;
+            D_01B05180.v.x = p5120->v.x;
+            D_01B05180.v.y = (s32)((u32)p5120->v.y + 0x8000u);
+            D_01B05180.v.z = p5120->v.z;
             m60.component.scale = t19;
             m60.component.componentData = &D_01B00D30;
             m60.component.parent = &D_01B00F70;
@@ -758,9 +747,9 @@ retry:
             m60.p.p0 = &D_01B05150;
             m60.p.p4 = &D_01B00F70;
             func_01B18B00(&m60);
-            D_01B05150.w20 = 0x4000;
-            D_01B05150.w24 = 0;
-            D_01B05150.w28 = 0;
+            D_01B05150.v.x = 0x4000;
+            D_01B05150.v.y = 0;
+            D_01B05150.v.z = 0;
             m60.p.p0 = &D_01B04DC0[7];
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
@@ -1076,7 +1065,7 @@ retry:
         m60.p.p0 = p4af0;
         func_01B13E28(&m60);
         D_01B0ACC0 = 800;
-        p51b0->w20 = 0;
+        p51b0->v.x = 0;
         s8->stateFrames = 0;
         p4f70->v.y -= 60.0f;
         p4f70->v.z += 160.0f;
@@ -1123,7 +1112,7 @@ retry:
         p4f70->v.w = 1.0f;
         p4f70->v.x = -10.0f;
         p4f70->v.z = -60.0f;
-        p51b0->w20 = 0;
+        p51b0->v.x = 0;
         p4f70->v.y = 0.0f;
         func_001CE050(D_01B00B84, 0xB3);
         Ch_MotionSetHokan(p4b90->chr, 0);
