@@ -1,6 +1,7 @@
 /* tu_307 0x2856f0-0x288570: low; ~ppp (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
 #include "common.h"
+#include "vu0.h"
 #include "ffx/w9.h"
 #include "ffx/q6.h"
 #include "ffx/t6.h"
@@ -553,7 +554,247 @@ void func_00286920(char *base, ScriptCtx *ctx) {
 
 INCLUDE_ASM("build/ee_asm/game/particle/eiProg/ppp_2856F0", func_00286940);
 
-INCLUDE_ASM("build/ee_asm/game/particle/eiProg/ppp_2856F0", func_00287058);
+/* Tier 1.5 (docs/ASM_POLICY.md): VU0 blocks of func_00287058 (face normal from a triangle's texture gradients), one
+ * straight-line block per step; buf is a compiler-chosen register.
+ *   VU0_PPP287_GRADIENT(buf)   vf22 = p1 + (p2 - p1) * dot(u0/|u0|, u1/|u1|) * (|u1|/|u0|) - p0 from the two 2D edges
+ *                              buf[0], buf[1] and the three integer points buf[2..4]; ends with the compare
+ *                              (vsubz.y of the saved edge) whose sign flag the caller reads from $vi17
+ *   VU0_PPP287_FLIP()          vf22.xyz = -vf22.xyz
+ *   VU0_PPP287_NORMALIZE(buf)  buf[2] = vf22.xyz / |vf22.xyz|
+ * DEBT(FAKE): as in the original blocks there is no "memory" clobber (with it the compiler reloads arg->dbg after the
+ * blocks).  The C code only writes buf before VU0_PPP287_GRADIENT and reads the result (as floats, which it has not
+ * read before) after VU0_PPP287_NORMALIZE, and volatile asm statements keep their place among the stores. */
+#define VU0_PPP287_GRADIENT(buf) \
+    __asm__ volatile( \
+        "lqc2 $vf30, 0x0(%0)\n\tvmul.xy $vf28, $vf30, $vf30\n\tvaddy.x $vf28, $vf28, $vf28y\n\t.word 0x4A1C03BD\n\t" \
+        "lqc2 $vf31, 0x10(%0)\n\tvmul.xy $vf27, $vf31, $vf31\n\tvaddy.x $vf27, $vf27, $vf27y\n\t" \
+        "vmove.xyzw $vf11, $vf31\n\tvwaitq\n\tvaddq.x $vf29, $vf0, Q\n\t.word 0x4A1B03BD\n\t" \
+        "lqc2 $vf20, 0x20(%0)\n\tlqc2 $vf21, 0x30(%0)\n\tlqc2 $vf22, 0x40(%0)\n\t" \
+        "vitof0.xyzw $vf20, $vf20\n\tvitof0.xyzw $vf21, $vf21\n\tvitof0.xyzw $vf22, $vf22\n\t" \
+        "vwaitq\n\tvaddq.y $vf29, $vf0, Q\n\tvdiv Q, $vf29y, $vf29x\n\tvwaitq\n\tvaddq.z $vf29, $vf0, Q\n\t" \
+        "vdiv Q, $vf0w, $vf29x\n\tvsub.xyz $vf21, $vf21, $vf22\n\tvmulz.xyz $vf21, $vf21, $vf29z\n\tvwaitq\n\t" \
+        "vmulq.xy $vf30, $vf30, Q\n\tvdiv Q, $vf0w, $vf29y\n\tvwaitq\n\tvmulq.xy $vf31, $vf31, Q\n\t" \
+        "vmul.xy $vf30, $vf30, $vf31\n\tvaddy.x $vf30, $vf30, $vf30y\n\tvmulx.xyz $vf21, $vf21, $vf30x\n\t" \
+        "vadd.xyz $vf21, $vf22, $vf21\n\tvsub.xyz $vf22, $vf21, $vf20\n\tvsubz.y $vf0, $vf11, $vf11z\n\t" \
+        "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop" \
+        : : "r"(buf))
+#define VU0_PPP287_FLIP() \
+    __asm__ volatile("vnop\n\tvsubw.x $vf31, $vf0, $vf0w\n\tvmulx.xyz $vf22, $vf22, $vf31x")
+#define VU0_PPP287_NORMALIZE(buf) \
+    __asm__ volatile( \
+        "vmul.xyz $vf21, $vf22, $vf22\n\tvaddy.x $vf21, $vf21, $vf21y\n\tvaddz.x $vf21, $vf21, $vf21z\n\t" \
+        ".word 0x4A1503BD\n\tvwaitq\n\tvaddq.x $vf21, $vf0, Q\n\tvdiv Q, $vf0w, $vf21x\n\tvwaitq\n\t" \
+        "vmulq.xyz $vf22, $vf22, Q\n\tsqc2 $vf22, 0x20(%0)" \
+        : : "r"(buf))
+
+typedef struct Ev287058 {
+    int id;
+    u8 pad4[0x20];
+    int shape;      /* 0x24 */
+    int tri;        /* 0x28 */
+    int idx;        /* 0x2C */
+    int ofs;        /* 0x30 */
+    u8 pad34[8];
+    int dbg;        /* 0x3C */
+} Ev287058;
+
+typedef struct Tri287058 {
+    float n[3];
+    u16 v[3];       /* 0x0C */
+    u16 pad12;
+    u16 st[3][2];   /* 0x14 */
+} Tri287058;
+
+typedef struct TriHead287058 {
+    u8 b0;
+    u8 type;
+    s16 n;
+    u8 pad4[0xC];
+} TriHead287058;
+
+typedef struct Buf287058 {
+    float f[8];
+    int i[12];
+} Buf287058;
+
+typedef struct Req287058 {
+    float (*x00)[4];
+    float (*x04)[4];
+    u8 *x08;
+    T6_LtShape *x0C;
+    T6_LtShape *x10;
+    int pad14;
+    float *x18;
+    float *x1C;
+    float *x20;
+    int x24;
+} Req287058;
+
+extern char D_00574450[], D_00574460[], D_00574470[], D_00574480[], D_00574488[], D_00574490[], D_00574498[];
+void func_002DCF48(void *, void *);
+void pppKeMdlBmpDraw(void *);
+
+#define FABS287(x) ({ double _d = (x); if (func_002EC198(_d, 0.0) < 0) _d = func_002EBC08(0.0, _d); _d; })
+#define VTX287(o, k) { _v = (s16 *)((char *)vtx + k * 6); buf->i[o] = _v[0]; buf->i[o + 1] = _v[1]; buf->i[o + 2] = _v[2]; }
+
+void func_00287058(ScriptWork *base, Ev287058 *arg, ScriptCtx *ctx)
+{
+    Req287058 req;
+    float m[4][4];
+    float col[4];
+    float v[4];
+    float m2[4][4];
+    TriHead287058 *p;
+    Buf287058 *buf;
+    Tri287058 *ent;
+    char *vtx;
+    char *dst;
+    char *q;
+    int i;
+    int a, b, c;
+    int iz;
+    u8 type;
+    s16 *_v;
+    int i0, i1, i2;
+    int flag;
+
+    if (D_006A3BC4 == 0 && base->owner == arg->id && base->owner == 0) {
+        if (arg->shape == 0xFFFF) {
+            return;
+        }
+        if (arg->tri == 0xFFFF) {
+            return;
+        }
+        buf = func_002B3888(0x50);
+        q = (char *)D_006A3924->res[arg->shape].shape;
+        vtx = q + *(int *)(q + 8);
+        q = (char *)D_006A3924->res[arg->tri].shape;
+        p = (TriHead287058 *)(q + *(int *)(q + 4));
+        do {
+            ent = (Tri287058 *)(p + 1);
+            i = p->n;
+            if ((s8)p->type != 2) {
+                func_002B39C0(0x50);
+                return;
+            }
+            p = (TriHead287058 *)(ent + i);
+            for (; i > 0; i--, ent++) {
+                /* DEBT(ORDER): the three u coordinates are read again into a, b, c after their first use (the
+                 * original has the raw loads plus register copies) */
+                buf->f[0] = ent->st[2][0] - ent->st[1][0];
+                buf->f[4] = ent->st[0][0] - (a = ent->st[2][0]);
+                b = ent->st[1][0];
+                c = ent->st[0][0];
+                buf->i[0] = (float)(b - c);
+                buf->f[1] = func_002EC440(FABS287(func_002ED038(buf->f[0])));
+                buf->f[5] = func_002EC440(FABS287(func_002ED038(buf->f[4])));
+                iz = buf->i[0];
+                buf->i[1] = func_002EC2A0(FABS287(func_002EC1E8(iz)));
+                if (buf->f[5] > buf->f[1]) {
+                    if (buf->f[5] < buf->i[1]) {
+                        goto caseb;
+                    }
+                    buf->f[0] = buf->f[4];
+                    buf->f[1] = ent->st[0][1] - ent->st[2][1];
+                    buf->f[4] = b - a;
+                    buf->f[6] = ent->st[1][1] - ent->st[2][1];
+                    buf->f[5] = buf->f[4] * buf->f[1] / buf->f[0];
+                    VTX287(0, ent->v[1]);
+                    VTX287(4, ent->v[0]);
+                    VTX287(8, ent->v[2]);
+                    if (i == arg->dbg) {
+                        func_002EF240(D_00574480);
+                    }
+                } else if (buf->f[1] < buf->i[1]) {
+                caseb:
+                    buf->f[0] = iz;
+                    buf->f[1] = ent->st[1][1] - ent->st[0][1];
+                    buf->f[4] = a - c;
+                    buf->f[6] = ent->st[2][1] - ent->st[0][1];
+                    buf->f[5] = buf->f[4] * buf->f[1] / buf->f[0];
+                    VTX287(0, ent->v[2]);
+                    VTX287(4, ent->v[1]);
+                    VTX287(8, ent->v[0]);
+                    if (i == arg->dbg) {
+                        func_002EF240(D_00574488);
+                    }
+                } else {
+                    buf->f[4] = c - b;
+                    buf->f[1] = ent->st[2][1] - ent->st[1][1];
+                    buf->f[6] = ent->st[0][1] - ent->st[1][1];
+                    buf->f[5] = buf->f[4] * buf->f[1] / buf->f[0];
+                    VTX287(0, ent->v[0]);
+                    VTX287(4, ent->v[2]);
+                    VTX287(8, ent->v[1]);
+                    if (i == arg->dbg) {
+                        func_002EF240(D_00574490);
+                    }
+                }
+                if (i == arg->dbg) {
+                    /* DEBT(FAKE): empty asm statement, emits nothing.  The original leaves the delay slot of the
+                     * branch above empty (nop); without a barrier here the compiler moves the first instruction of
+                     * the call below into it.  No C construct tried (loops, labels, flags, inline test) kept the nop. */
+                    __asm__ volatile("");
+                    func_002EF240(D_00574450, ent->st[0][0], ent->st[0][1]);
+                    func_002EF240(D_00574460, ent->st[1][0], ent->st[1][1]);
+                    func_002EF240(D_00574470, ent->st[2][0], ent->st[2][1]);
+                }
+                VU0_PPP287_GRADIENT(buf);
+                VU0_CFC2_NI(flag, 17);
+                if (flag & 0x40) {
+                    VU0_PPP287_FLIP();
+                }
+                VU0_PPP287_NORMALIZE(buf);
+                ent->n[0] = ((float *)buf->i)[0];
+                ent->n[1] = ((float *)buf->i)[1];
+                ent->n[2] = ((float *)buf->i)[2];
+                if (i == arg->dbg) {
+                    func_002EF240(D_00574498, func_002ED038(ent->n[0]), func_002ED038(ent->n[1]), func_002ED038(ent->n[2]));
+                }
+            }
+        } while ((s8)p->type != -1);
+        func_002B39C0(0x50);
+    }
+    if (arg->shape == 0xFFFF) {
+        return;
+    }
+    if (arg->tri == 0xFFFF) {
+        return;
+    }
+    if (arg->idx != 0xFFFFFFFF) {
+        dst = ppvMng->p3C[arg->idx].base + (arg->ofs + 0xA0);
+    } else {
+        dst = (char *)D_006EA450;
+    }
+    if (dst == (char *)D_006EA450) {
+        return;
+    }
+    {
+        u16 *w = SLOT_WORK(u16, base, ctx, 1);
+        col[0] = (s16)w[0] >> 7;
+        col[1] = (s16)w[1] >> 7;
+        col[2] = (s16)w[2] >> 7;
+        col[3] = (s16)w[3] >> 7;
+    }
+    func_002DD068(col, col, 1.0f / 128.0f);
+    func_002DCE38(m, D_006A3930, base->m10);
+    func_002DD038((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
+    func_002DCEC8(v, v);
+    req.x04 = base->m50;
+    req.x0C = D_006A3924->res[arg->shape].shape;
+    req.x10 = D_006A3924->res[arg->tri].shape;
+    req.x00 = m;
+    req.x18 = col;
+    req.x1C = col;
+    req.x08 = D_006A3BCC;
+    func_002DCF48(m2, m);
+    func_002DCE08(v, m2, v);
+    func_002DCEC8(v, v);
+    req.x24 = arg->dbg;
+    req.x20 = v;
+    pppKeMdlBmpDraw(&req);
+    D_006A3BCC = req.x08;
+}
 
 void func_00287948(void) {
 }
