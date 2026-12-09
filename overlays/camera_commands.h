@@ -5,6 +5,11 @@
 
 typedef struct {
     void *object;
+    const float *position;
+} CameraPosition;
+
+typedef struct {
+    void *object;
     float value;
 } CameraValue;
 

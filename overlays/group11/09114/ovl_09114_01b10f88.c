@@ -18,11 +18,6 @@ typedef struct S10F88Obj {
     u8 b13B;
 } S10F88Obj;
 
-typedef struct S10F88Arg {
-    S10F88Obj *p00;
-    float *p04;
-} S10F88Arg;
-
 typedef struct S10FB8Arg {
     S10F88Obj *p00;
     float *p04;
@@ -33,10 +28,10 @@ typedef struct S10FB8Arg {
 extern void func_002DD0B0(float *dst, float *src);
 extern void func_002DD038(float *dst, float *a1, float *a2);
 
-void func_01B10F88(S10F88Arg *a0)
+void func_01B10F88(CameraPosition *a0)
 {
-    S10F88Obj *obj = a0->p00;
-    float *src = a0->p04;
+    S10F88Obj *obj = a0->object;
+    const float *src = a0->position;
     obj->vB0[0] = obj->vC0[0] = src[0];
     obj->vB0[1] = obj->vC0[1] = src[1];
     obj->vB0[2] = obj->vC0[2] = src[2];

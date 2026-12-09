@@ -93,6 +93,7 @@ typedef union {
     CameraFlag flag;
     CameraValue cameraValue;
     CameraVectorBlend blend;
+    CameraPosition cameraPosition;
     CameraRange range;
     ColorAndScalarFade fade;
     struct {
@@ -188,7 +189,7 @@ extern void func_01B10D88(void *);
 extern void func_01B10DA0(CameraValue *);
 extern void func_01B10DB8(void *);
 extern void func_01B10F48(void *);
-extern void func_01B10F88(void *);
+extern void func_01B10F88(CameraPosition *);
 extern void func_01B10FB8(void *);
 extern void func_01B11078(CameraVectorBlend *);
 extern void func_01B110D8(CameraRange *);
@@ -382,12 +383,12 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = work.withVector.vector;
         work.withVector.command.p.p0 = &D_01B043B0;
         func_01B10D28(&work.withVector.command);
-        work.withVector.command.p.p4 = work.withVector.vector;
+        work.withVector.command.cameraPosition.position = work.withVector.vector;
         work.withVector.vector[0] = 10.0f;
-        work.withVector.command.p.p0 = &D_01B043B0;
+        work.withVector.command.cameraPosition.object = &D_01B043B0;
         work.withVector.vector[1] = 0.0f;
         work.withVector.vector[2] = 0.0f;
-        func_01B10F88(&work.withVector.command);
+        func_01B10F88(&work.withVector.command.cameraPosition);
         if (func_001AF358() != 0x02370000) {
             list = MsGetBattleList(0x10, &cntA4);
             for (i = 0; i < cntA4; i++, list++) {
@@ -689,10 +690,10 @@ void ovl_09114_b778(ArgB778 *update)
         func_01B10D68(&work.withVector.command);
         position.components[0] = 60.0f;
         position.components[1] = -10.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = position.components;
+        work.withVector.command.cameraPosition.object = p43b0;
+        work.withVector.command.cameraPosition.position = position.components;
         position.components[2] = 0.0f;
-        func_01B10F88(&work.withVector.command);
+        func_01B10F88(&work.withVector.command.cameraPosition);
         controller->state++;
         break;
     }
@@ -758,24 +759,24 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.p.p4 = position.components;
+        work.withVector.command.cameraPosition.position = position.components;
         position.components[0] = -2000.0f;
         position.components[1] = 0.0f;
         position.components[2] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10F88(&work.withVector.command);
+        work.withVector.command.cameraPosition.object = p43b0;
+        func_01B10F88(&work.withVector.command.cameraPosition);
         controller->f1C = -100.0f;
         controller->state++;
     case 171:
         controller->state++;
     case 172:
-        work.withVector.command.p.p4 = position.components;
+        work.withVector.command.cameraPosition.position = position.components;
         p51e0->angles[1] += 0x60;
         position.components[0] = controller->f1C;
-        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.cameraPosition.object = p43b0;
         position.components[1] = 0.0f;
         position.components[2] = 0.0f;
-        func_01B10F88(&work.withVector.command);
+        func_01B10F88(&work.withVector.command.cameraPosition);
         controller->f1C = (controller->f1C + 3.0f) - 1.0f;
         p4d70->position[2] -= 0.45f;
         break;
@@ -815,12 +816,12 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.cameraPosition.object = p43b0;
         position.components[0] = 160.0f;
-        work.withVector.command.p.p4 = position.components;
+        work.withVector.command.cameraPosition.position = position.components;
         position.components[1] = 0.0f;
         position.components[2] = 0.0f;
-        func_01B10F88(&work.withVector.command);
+        func_01B10F88(&work.withVector.command.cameraPosition);
         controller->f1C = 0.05f;
         controller->w38 = 0;
         controller->state++;

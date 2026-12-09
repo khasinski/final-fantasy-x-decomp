@@ -114,7 +114,7 @@ extern void func_01B105B0(void *);
 extern void func_01B105C8(CameraValue *);
 extern void func_01B105E0(void *);
 extern void func_01B10770(void *);
-extern void func_01B107B0(void *);
+extern void func_01B107B0(CameraPosition *);
 extern void func_01B107E0(void *);
 extern void func_01B108A0(CameraVectorBlend *);
 extern void func_01B10900(CameraRange *);
@@ -171,6 +171,7 @@ extern Obj150 D_01B05B40;
 typedef union {
     CameraValue cameraValue;
     CameraVectorBlend blend;
+    CameraPosition cameraPosition;
     CameraRange range;
     CameraFlag flag;
     ColorAndScalarFade fade;
@@ -363,9 +364,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.vector[0] = 10.0f;
         work.withVector.vector[1] = 0.0f;
         work.withVector.vector[2] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = work.withVector.vector;
-        func_01B107B0(m8);
+        work.withVector.command.cameraPosition.object = p43b0;
+        work.withVector.command.cameraPosition.position = work.withVector.vector;
+        func_01B107B0(&m8->cameraPosition);
         list = MsGetBattleList(0x10, &cntA4);
         if (cntBC < cntA4) {
             do {
@@ -727,9 +728,9 @@ transform_state_151:
         vec40[0] = 60.0f;
         vec40[1] = -10.0f;
         vec40[2] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = vec40;
-        func_01B107B0(&work.withVector.command);
+        work.withVector.command.cameraPosition.object = p43b0;
+        work.withVector.command.cameraPosition.position = vec40;
+        func_01B107B0(&work.withVector.command.cameraPosition);
         s->state++;
         break;
 
@@ -807,27 +808,27 @@ transform_state_151:
         work.withVector.command.p.p4 = p4d70;
         func_01B10530(&work.withVector.command);
         {
-            void **packet = work.withVector.command.args;
+            CameraPosition *message = &work.withVector.command.cameraPosition;
             vec40[0] = -2000.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
-            packet[1] = vec40;
-            work.withVector.command.p.p0 = p43b0;
-            func_01B107B0(packet);
+            message->position = vec40;
+            work.withVector.command.cameraPosition.object = p43b0;
+            func_01B107B0(message);
         }
         s->f1C = -100.0f;
         s->state++;
     case 171:
         s->state++;
     case 172: {
-        void **m = work.withVector.command.args;
-        m[1] = vec40;
+        CameraPosition *message = &work.withVector.command.cameraPosition;
+        message->position = vec40;
         p51e0->w24 += 0x60;
         vec40[0] = s->f1C;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B107B0(m);
+        work.withVector.command.cameraPosition.object = p43b0;
+        func_01B107B0(message);
         s->f1C += 3.0f;
         s->f1C -= 1.0f;
         p4d70->f38 -= 0.45f;
@@ -881,10 +882,10 @@ transform_state_151:
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.p.p0 = p43b0;
-            msg[1] = vec40;
-            func_01B107B0(msg);
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            work.withVector.command.cameraPosition.object = p43b0;
+            message->position = vec40;
+            func_01B107B0(message);
         }
         s->w38 = 0;
         s->f1C = 0.05f;

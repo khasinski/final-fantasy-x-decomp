@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../camera_commands.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -143,7 +143,7 @@ typedef struct {
 
 extern void func_01B0EA28(EffectTargetMessage *);
 extern void func_01B0EA48(EffectTargetMessage *);
-extern void func_01B0EAC8(void *);
+extern void func_01B0EAC8(CameraValue *);
 typedef struct {
     void *object;
     float value;
@@ -151,7 +151,7 @@ typedef struct {
 
 extern void func_01B0EAE0(EffectScalarMessage *);
 extern void func_01B0EC88(void *);
-extern void func_01B0ED18(void *);
+extern void func_01B0ED18(CameraPosition *);
 extern void func_01B0EE68(void *);
 extern void func_01B0EEF8(void *);
 extern void func_01B0F008(void *);
@@ -197,6 +197,8 @@ typedef struct {
 extern void func_01B160E0(EffectInitMessage *);
 
 typedef union {
+    CameraValue cameraValue;
+    CameraPosition cameraPosition;
     EffectTargetMessage setTarget;
     EffectInitMessage init;
     EffectScalarMessage scalar;
@@ -416,9 +418,9 @@ next_chr:
             m70.f1.p0 = p53;
             func_01B0EEF8(m);
         }
-        m70.p.p0 = p5300;
-        m70.p.p4 = 0;
-        func_01B0EAC8(m);
+        m70.cameraValue.object = p5300;
+        m70.cameraValue.value = 0.0f;
+        func_01B0EAC8(&m->cameraValue);
         m70.setTarget.object = p5300;
         m70.setTarget.target = p7220;
         func_01B0EA28(&m->setTarget);
@@ -497,8 +499,7 @@ next_chr:
                 float fm10;
                 /* DEBT(REG): Use a1 to form the 0x5300 object address for ED18. */
                 register void *p53 __asm__("$5");
-                /* DEBT(REG): Keep -1.0 in f2 for the two y-coordinate stores. */
-                register float fm1 __asm__("$f2");
+                float fm1;
                 /* DEBT(REG): Keep the initial controller height 60.0 in f3 through the stores. */
                 register float f60 __asm__("$f3");
                 float *vp;
@@ -510,11 +511,8 @@ next_chr:
                 __asm__("" : "+r"(k1000) : "m"(p7420->coord[0]));
                 fm10 = -10.0f;
 
-                p53 = (void *)0x01B00000;
-                /* DEBT(ORDER): Keep the upper object address separate from its low offset until -10.0 is ready. */
-                __asm__ volatile("" : "+r"(p53) : "f"(fm10));
+                p53 = p5300;
                 z = p7420->coord[0];
-                p53 = (u8 *)p53 + 0x5300;
 
                 fm1 = -1.0f;
                 vp = vec40;
@@ -529,8 +527,6 @@ next_chr:
                 *(float volatile *)&p7420->coord[2] = fm10;
                 p7220->f30[0] = z;
                 f60 = 60.0f;
-                /* DEBT(ORDER): Keep 60.0 live between the vector initialization and controller stores. */
-                __asm__ volatile("" : "+f"(f60));
                 *(float volatile *)&p71d0->f30 = z;
                 p71d0->f34 = z;
                 *(float volatile *)&s1->f1C = f60;
@@ -543,12 +539,10 @@ next_chr:
                     *(float volatile *)&vec40[1] = v;
                 }
                 vec40[2] = z;
-                m70.p.p0 = p53;
-                m->p.p4 = vp;
-                /* DEBT(ORDER): Make the vector-pointer store precede clearing the x rotation. */
-                __asm__ volatile("" : : "m"(m->p.p4));
+                m70.cameraPosition.object = p53;
+                m->cameraPosition.position = vp;
                 p7780->w20 = 0;
-                func_01B0ED18(a0b);
+                func_01B0ED18(&a0b->cameraPosition);
             }
         }
         s1->state++;
@@ -563,8 +557,7 @@ next_chr:
             /* DEBT(REG): Use a1 for the 0x5300 object pointer while preparing the random displacement. */
             register void *p53 __asm__("$5");
             float f10;
-            /* DEBT(REG): Use f3 for the controller scale in the displacement product. */
-            register float f20 __asm__("$f3");
+            float f20;
             float f1c;
             /* DEBT(REG): Use v0 as the message base before copying its address to the argument register. */
             register Msg70 *m __asm__("$2");
@@ -572,14 +565,8 @@ next_chr:
             /* DEBT(REG): Use a0 for the ED18 message while writing the displacement vector. */
             register Msg70 *a0 __asm__("$4");
 
-            p53 = (void *)0x01B00000;
-            /* DEBT(ORDER): Keep the upper 0x01B0 address live separately before adding 0x5300. */
-            __asm__ volatile("" : "+r"(p53));
+            p53 = p5300;
             f10 = 10.0f;
-
-            p53 = (u8 *)p53 + 0x5300;
-            /* DEBT(ORDER): Keep the completed object pointer live before subtracting 0.99 from the sample. */
-            __asm__ volatile("" : "+r"(p53));
             t = t - f99;
 
             f20 = s1->f20;
@@ -591,11 +578,11 @@ next_chr:
             vp = vec40;
             /* DEBT(ORDER): Tie the vector address to the prepared message base before storing both pointers. */
             __asm__ volatile("" : "+r"(vp) : "r"(m));
-            m70.p.p0 = p53;
+            m70.cameraPosition.object = p53;
 
             t = t * f10;
 
-            m->p.p4 = vp;
+            m->cameraPosition.position = vp;
             a0 = m;
 
             vec40[2] = 0.0f;
@@ -606,7 +593,7 @@ next_chr:
             __asm__ volatile("" : "+f"(t));
             f1c = f1c + t;
             vec40[1] = f1c;
-            func_01B0ED18(a0);
+            func_01B0ED18(&a0->cameraPosition);
         }
         s1->f20 *= 0.98f;
         break;
@@ -633,7 +620,7 @@ next_chr:
         p71d0->f34 = 0.0f;
         s1->f24 = 0.0f;
         vec40[0] = 0.0f;
-        m->p.p4 = vec40;
+        m->cameraPosition.position = vec40;
         {
             /* DEBT(REG): Use v1 for the -0x800 y rotation stored during state 151 setup. */
             register s32 k800 __asm__("$3") = -0x800;
@@ -646,8 +633,8 @@ next_chr:
             *(s32 volatile *)&p7780->w28 = 0;
             vec40[2] = 0.0f;
         }
-        m70.p.p0 = p5300;
-        func_01B0ED18(m);
+        m70.cameraPosition.object = p5300;
+        func_01B0ED18(&m->cameraPosition);
         s1->w3C = 0;
         s1->state++;
         /* fallthrough */
@@ -679,15 +666,15 @@ next_chr:
             Msg70 *a0;
             float v24;
             vec40[0] = 0.0f;
-            *(void *volatile *)&m->p.p4 = vec40;
+            *(const float *volatile *)&m->cameraPosition.position = vec40;
 
             v24 = s1->f24;
             a0 = m;
 
-            m70.p.p0 = p53;
+            m70.cameraPosition.object = p53;
             vec40[1] = v24;
             vec40[2] = 0.0f;
-            func_01B0ED18(a0);
+            func_01B0ED18(&a0->cameraPosition);
         }
         break;
     }
@@ -738,15 +725,12 @@ next_chr:
             float f100;
             float *vp;
             Msg70 *a0;
-            void *p53;
 
             /* DEBT(ORDER): Make the integer 1000 depend on the materialized 200.0 height. */
             __asm__("" : "+r"(k1000) : "f"(f200));
             /* DEBT(ORDER): Order the 40.0 scale after the integer 1000. */
             __asm__("" : "+f"(f40) : "r"(k1000));
             m = &m70;
-            /* DEBT(ORDER): Keep the 40.0 scale live while forming the callback message address. */
-            __asm__("" : "+r"(m) : "f"(f40));
             f100 = 100.0f;
 
             vp = vec40;
@@ -757,20 +741,13 @@ next_chr:
             __asm__ volatile("" : "+r"(a0));
             s1->f1C = f200;
 
-            p53 = (void *)0x01B00000;
-            /* DEBT(ORDER): Keep the upper object address separate across the scale store. */
-            __asm__ volatile("" : "+r"(p53));
             s1->f20 = f40;
-
-            p53 = (u8 *)p53 + 0x5300;
             *(float volatile *)&vec40[1] = f100;
-            m->p.p4 = vp;
+            m->cameraPosition.position = vp;
             vec40[0] = 0.0f;
             vec40[2] = 0.0f;
-            /* DEBT(ORDER): Keep the vector z clear before writing the ED18 object pointer. */
-            __asm__ volatile("" : : "m"(vec40[2]));
-            m70.p.p0 = p53;
-            func_01B0ED18(a0);
+            m70.cameraPosition.object = p5300;
+            func_01B0ED18(&a0->cameraPosition);
         }
         m70.w1.w4 = s1->w3C;
         m70.w1.p0 = p5300;
@@ -872,7 +849,7 @@ next_chr:
             *(float volatile *)&p71d0->f38 = fm40;
             k3000 = -0x3000;
 
-            *(void *volatile *)&m->p.p4 = vp;
+            *(const float *volatile *)&m->cameraPosition.position = vp;
             k1000 = 0x1000;
 
             *(float volatile *)&p7420->coord[1] = fm14;
@@ -890,8 +867,8 @@ next_chr:
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
 
-            m70.p.p0 = p53;
-            func_01B0ED18(a0);
+            m70.cameraPosition.object = p53;
+            func_01B0ED18(&a0->cameraPosition);
         }
         m70.f2.p0 = p5300;
         m->f2.f4 = 786.0f;
@@ -940,7 +917,7 @@ next_chr:
             *(float volatile *)&p71d0->f38 = fm80;
             k3000 = -0x3000;
 
-            m->p.p4 = vp;
+            m->cameraPosition.position = vp;
             k1000 = 0x1000;
 
             *(float volatile *)&p7420->coord[1] = fm14;
@@ -958,8 +935,8 @@ next_chr:
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
 
-            m70.p.p0 = p53;
-            func_01B0ED18(a0);
+            m70.cameraPosition.object = p53;
+            func_01B0ED18(&a0->cameraPosition);
         }
         m70.f2.p0 = p5300;
         m->f2.f4 = 786.0f;
