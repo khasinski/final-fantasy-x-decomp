@@ -1,12 +1,18 @@
 #include "p6_overlay.h"
+#include "transform_node_init.h"
 #include "vector_ops.h"
+
+typedef union {
+    P6Obj150 transform;
+    ComponentTransformNode components;
+} TargetDrawable;
 
 typedef struct {
     u8 pad00[0x54];
     int characterId;
     void *character;
     u8 pad5C[0x44];
-    P6Obj150 drawable;
+    TargetDrawable drawable;
     P6RotNode30 rotation;
     P6Node30 position;
     P6Node30 scale;
@@ -25,7 +31,7 @@ typedef struct {
     P6Vec special_position;
 #endif
     Target targets[8];
-    P6Obj150 drawable;
+    TargetDrawable drawable;
     P6Node30 center;
     P6Node30 scale;
     P6RotNode30 rotation;
@@ -54,13 +60,14 @@ typedef struct {
 } TargetPositionCommand;
 
 typedef struct {
-    P6Obj150 *node;
+    TargetDrawable *node;
     u8 pad;
     u8 enabled;
 } EnableCommand;
 
 typedef union {
     void *p[6];
+    ComponentTransformInit link;
     TargetPositionCommand position;
     struct { void *node, *parent; int id; u8 flags; } attach;
     EnableCommand enable;
@@ -74,7 +81,7 @@ extern void func_01B11998(TargetPositionCommand *);
 extern void func_01B11810(void *);
 extern void func_01B15578(void *);
 extern void func_01B160E0(void *);
-extern void func_01B16D98(void *);
+extern void func_01B16D98(ComponentTransformInit *);
 extern void func_01B16E20(void *);
 extern void func_01B11AB0(void *);
 extern void func_01B11420(void *);
@@ -107,6 +114,7 @@ void func_01B0E198(InitArgs *args)
     P6Node *node = &args->group->node;
     P6Node *parent = args->parent;
     int i;
+
 
     node->vt = &D_01B09EF0;
     node->mark = 0xff;
@@ -214,17 +222,17 @@ center_ready:
     group->rotation.v.x = 0;
     group->rotation.v.y = 0;
     group->rotation.v.z = 0;
-    work.layer.draw.p[0] = &group->drawable;
-    work.layer.draw.p[1] = args->parent;
-    work.layer.draw.p[2] = D_01B00AB0;
-    work.layer.draw.p[3] = &group->center;
-    work.layer.draw.p[4] = &group->rotation;
-    work.layer.draw.p[5] = &group->scale;
-    func_01B16D98(&work.layer.draw);
+    work.layer.draw.link.object = &group->drawable.components;
+    work.layer.draw.link.parent = args->parent;
+    work.layer.draw.link.componentData = D_01B00AB0;
+    work.layer.draw.link.position = &group->center;
+    work.layer.draw.link.rotation = &group->rotation;
+    work.layer.draw.link.scale = &group->scale;
+    func_01B16D98(&work.layer.draw.link);
     work.cmd.enable.node = &group->drawable;
     work.cmd.enable.enabled = 0;
     func_01B16E20(&work.cmd);
-    func_002DCF48(matrix, group->drawable.mA0);
+    func_002DCF48(matrix, group->drawable.transform.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
     work.layer.draw.enable.node = &group->drawable;
@@ -232,44 +240,50 @@ center_ready:
     func_01B16E20(&work.layer.draw.enable);
 #endif
 
-    for (i = 0, target = group->targets; i < group->count; i++, target++) {
-        work.cmd.p[0] = &target->position;
-        work.cmd.p[1] = args->parent;
-        func_01B15578(&work.cmd);
-        work.cmd.position.target = target;
-        work.cmd.position.out = &target->position.v;
-        func_01B11768(&work.cmd.position);
-        target->position.v.w = 1.0f;
-        func_002DCE08(&group->positions[i], matrix, &target->position.v);
-        work.cmd.p[0] = &target->scale;
-        work.cmd.p[1] = args->parent;
-        func_01B15578(&work.cmd);
-        MsGetChrScale(target->characterId, &target->scale.v.x);
-        {
-            float characterScale = func_00110AF0(target->character);
-            work.cmd.p[0] = &target->rotation;
+    i = 0;
+    target = group->targets;
+    if (group->count > 0) {
+        do {
+            work.cmd.p[0] = &target->position;
             work.cmd.p[1] = args->parent;
-            target->scale.v.w = characterScale * 0.001f;
-        }
-        func_01B160E0(&work.cmd);
-        work.cmd.p[0] = target;
-        work.cmd.p[1] = &target->rotation.v;
-        func_01B11AB0(&work.cmd);
-        work.cmd.p[0] = &target->drawable;
-        work.cmd.p[1] = args->parent;
-        work.cmd.p[2] = &group->drawable;
-        work.cmd.p[3] = &target->position;
-        work.cmd.p[4] = &target->rotation;
-        work.cmd.p[5] = &target->scale;
-        func_01B16D98(&work.cmd);
+            func_01B15578(&work.cmd);
+            work.cmd.position.target = target;
+            work.cmd.position.out = &target->position.v;
+            func_01B11768(&work.cmd.position);
+            target->position.v.w = 1.0f;
+            func_002DCE08(&group->positions[i], matrix, &target->position.v);
+            work.cmd.p[0] = &target->scale;
+            work.cmd.p[1] = args->parent;
+            func_01B15578(&work.cmd);
+            MsGetChrScale(target->characterId, &target->scale.v.x);
+            {
+                float characterScale = func_00110AF0(target->character);
+                work.cmd.p[0] = &target->rotation;
+                work.cmd.p[1] = args->parent;
+                target->scale.v.w = characterScale * 0.001f;
+            }
+            func_01B160E0(&work.cmd);
+            work.cmd.p[0] = target;
+            work.cmd.p[1] = &target->rotation.v;
+            func_01B11AB0(&work.cmd);
+            work.cmd.link.object = &target->drawable.components;
+            work.cmd.link.parent = args->parent;
+            work.cmd.link.componentData = &group->drawable;
+            work.cmd.link.position = &target->position;
+            work.cmd.link.rotation = &target->rotation;
+            work.cmd.link.scale = &target->scale;
+            func_01B16D98(&work.cmd.link);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
-        work.layer.draw.enable.node = &target->drawable;
-        work.layer.draw.enable.enabled = 0;
-        func_01B16E20(&work.layer.draw.enable);
+            work.layer.draw.enable.node = &target->drawable;
+            work.layer.draw.enable.enabled = 0;
+            func_01B16E20(&work.layer.draw.enable);
 #endif
-        work.cmd.p[0] = target;
-        work.cmd.p[1] = &target->drawable;
-        func_01B11420(&work.cmd);
+            work.cmd.p[0] = target;
+            work.cmd.p[1] = &target->drawable;
+            func_01B11420(&work.cmd);
+            i++;
+            target++;
+        } while (i < group->count);
     }
 }
 #ifdef TARGET_GROUP_SPECIAL_CENTER
