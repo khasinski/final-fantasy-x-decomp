@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../camera_commands.h"
 
 typedef struct S10DB8Obj {
     u8 pad00[0x20];
@@ -25,11 +25,6 @@ typedef struct S10DB8Arg {
     float *p08;
     s32 s0C;
 } S10DB8Arg;
-
-typedef struct S10F48Arg {
-    S10DB8Obj *p00;
-    s32 s04;
-} S10F48Arg;
 
 extern void func_002DD038(float *dst, float *a1, float *a2);
 
@@ -79,12 +74,12 @@ void func_01B10DB8(S10DB8Arg *a0)
     obj->vA0[2] = tmp[2];
 }
 
-void func_01B10F48(S10F48Arg *a0)
+void func_01B10F48(CameraAngle *a0)
 {
-    S10DB8Obj *obj = a0->p00;
-    float ang = (float)a0->s04 * 3.1415927f * (1.0f / 32768.0f);
+    S10DB8Obj *obj = a0->object;
+    float ang = (float)a0->angle * 3.1415927f * (1.0f / 32768.0f);
     obj->f8C = ang;
     obj->f7C = ang;
-    obj->h90[2] = a0->s04;
+    obj->h90[2] = a0->angle;
     obj->v70[2] = 0.0f;
 }

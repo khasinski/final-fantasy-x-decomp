@@ -107,7 +107,7 @@ extern void func_01B10590(void *);
 extern void func_01B105B0(void *);
 extern void func_01B105C8(CameraValue *);
 extern void func_01B105E0(void *);
-extern void func_01B10770(void *);
+extern void func_01B10770(CameraAngle *);
 extern void func_01B107B0(CameraPosition *);
 extern void func_01B107E0(void *);
 extern void func_01B108A0(CameraVectorBlend *);
@@ -165,6 +165,7 @@ extern ComponentTransformNode D_01B05B40;
 typedef union {
     CameraValue cameraValue;
     CameraVectorBlend blend;
+    CameraAngle cameraAngle;
     CameraPosition cameraPosition;
     CameraRange range;
     CameraFlag flag;
@@ -1041,9 +1042,9 @@ transform_state_151:
                 func_01B10900(range);
             }
             {
-                void **msg = work.withVector.command.args;
-                work.withVector.command.integers.p0 = p43b0;
-                ((s32 *)msg)[1] = -0x800;
+                CameraAngle *msg = &work.withVector.command.cameraAngle;
+                msg->object = p43b0;
+                msg->angle = -0x800;
                 func_01B10770(msg);
             }
             p4330->f2C = 0.0f;

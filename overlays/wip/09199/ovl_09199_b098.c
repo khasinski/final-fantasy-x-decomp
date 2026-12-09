@@ -150,7 +150,7 @@ typedef struct {
 } EffectScalarMessage;
 
 extern void func_01B0EAE0(EffectScalarMessage *);
-extern void func_01B0EC88(void *);
+extern void func_01B0EC88(CameraAngle *);
 extern void func_01B0ED18(CameraPosition *);
 extern void func_01B0EE68(void *);
 extern void func_01B0EEF8(void *);
@@ -198,6 +198,7 @@ extern void func_01B160E0(EffectInitMessage *);
 
 typedef union {
     CameraValue cameraValue;
+    CameraAngle cameraAngle;
     CameraPosition cameraPosition;
     EffectTargetMessage setTarget;
     EffectInitMessage init;
@@ -654,11 +655,11 @@ next_chr:
             f03 = 0.3f;
 
             f38 = f38 - f03;
-            *(void *volatile *)&m70.w1.p0 = p53;
+            *(void *volatile *)&m70.cameraAngle.object = p53;
             s1->w3C -= 0x10;
             p71d0->f38 = f38;
-            m70.w1.w4 = s1->w3C;
-            func_01B0EC88(&m70);
+            m70.cameraAngle.angle = s1->w3C;
+            func_01B0EC88(&m70.cameraAngle);
         }
         {
             Msg70 *m = &m70;
@@ -749,9 +750,9 @@ next_chr:
             m70.cameraPosition.object = p5300;
             func_01B0ED18(&a0->cameraPosition);
         }
-        m70.w1.w4 = s1->w3C;
-        m70.w1.p0 = p5300;
-        func_01B0EC88(m);
+        m70.cameraAngle.angle = s1->w3C;
+        m70.cameraAngle.object = p5300;
+        func_01B0EC88(&m->cameraAngle);
         m70.f2.p0 = p5300;
         m->f2.f4 = 786.0f;
         m70.f2.w8 = 0;
@@ -875,9 +876,9 @@ next_chr:
         m70.f2.w8 = 0;
         m70.f2.wC = 0;
         func_01B0EE68(m);
-        m70.p.p4 = 0;
-        m70.p.p0 = p5300;
-        func_01B0EC88(m);
+        m70.cameraAngle.angle = 0;
+        m70.cameraAngle.object = p5300;
+        func_01B0EC88(&m->cameraAngle);
         s1->state++;
         break;
     }
@@ -943,9 +944,9 @@ next_chr:
         m70.f2.w8 = 0;
         m70.f2.wC = 0;
         func_01B0EE68(m);
-        m70.p.p0 = p5300;
-        m70.p.p4 = 0;
-        func_01B0EC88(m);
+        m70.cameraAngle.object = p5300;
+        m70.cameraAngle.angle = 0;
+        func_01B0EC88(&m->cameraAngle);
         m70.setTarget.object = p5300;
         m70.setTarget.target = p52c0;
         func_01B0EA28(&m->setTarget);
