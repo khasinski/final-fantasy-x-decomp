@@ -10,6 +10,17 @@ typedef union {
 } Qword;
 
 typedef struct {
+    Qword stq;
+    Qword rgbaq;
+    Qword xyz2;
+} PackedVertex;
+
+typedef struct {
+    Qword gif_tag;
+    PackedVertex vertices[3];
+} TrianglePacket;
+
+typedef struct {
     u16 vertex[3];
     u8 pad06[14];
     u16 normal[3];
@@ -24,7 +35,7 @@ typedef struct {
 } Group;
 
 typedef struct {
-    u32 unused, groups, vertices, normals;
+    u32 unused, group_offset, vertex_offset, normal_offset;
     s16 faces, points;
 } Submesh;
 
@@ -38,7 +49,7 @@ typedef struct {
     u32 unused;
     u16 count;
     u8 pad[10];
-    Entry entries[1];
+    Entry entries[0];
 } Mesh;
 
 extern void *func_001038F8(void);
@@ -143,9 +154,7 @@ void ovl_09475_textured_mesh(void *unused, Mesh *mesh, Matrix model, Matrix text
     func_002DA610(0, 0);
     color.w[0] = color.w[1] = color.w[2] = 128;
     {
-        int divisor = 128;
-        /* DEBT(ORDER): Keep divisor live across this point. */
-        __asm__("" : "+r"(divisor));
+        int divisor = color.w[0];
         color.w[3] = (int)((u32)alpha << 7) / divisor;
     }
     for (i = 0; i < 2; i++) {
@@ -153,18 +162,20 @@ void ovl_09475_textured_mesh(void *unused, Mesh *mesh, Matrix model, Matrix text
         packet->q = 0;
         packet->w[0] = 0x700000C8;
         packet++;
-        for (j = 0; j < 20; j++, packet += 10) {
+        for (j = 19; j >= 0; j--, packet += sizeof(TrianglePacket) / sizeof(Qword)) {
+            TrianglePacket *triangle;
             /* DEBT(ORDER): Keep packet live across this point. */
             __asm__("" : "+r"(packet));
-            packet->q = 0;
-            packet->d[0] = 0x302DC00000008003ULL;
-            packet->d[1] = 0x512;
-            MMI_COPY_LQ_A3(packet + 2, &color);
-            MMI_COPY_SQ_A3(packet + 2);
-            MMI_COPY_LQ_A3(packet + 5, &color);
-            MMI_COPY_SQ_A3(packet + 5);
-            MMI_COPY_LQ_A3(packet + 8, &color);
-            MMI_COPY_SQ_A3(packet + 8);
+            triangle = (TrianglePacket *)packet;
+            triangle->gif_tag.q = 0;
+            triangle->gif_tag.d[0] = 0x302DC00000008003ULL;
+            triangle->gif_tag.d[1] = 0x512;
+            MMI_COPY_LQ_A3(&triangle->vertices[0].rgbaq, &color);
+            MMI_COPY_SQ_A3(&triangle->vertices[0].rgbaq);
+            MMI_COPY_LQ_A3(&triangle->vertices[1].rgbaq, &color);
+            MMI_COPY_SQ_A3(&triangle->vertices[1].rgbaq);
+            MMI_COPY_LQ_A3(&triangle->vertices[2].rgbaq, &color);
+            MMI_COPY_SQ_A3(&triangle->vertices[2].rgbaq);
         }
     }
 
@@ -196,14 +207,15 @@ void ovl_09475_textured_mesh(void *unused, Mesh *mesh, Matrix model, Matrix text
     VU0_LQC2(6, 16, texture);
     VU0_LQC2(7, 32, texture);
     VU0_LQC2(8, 48, texture);
-    bankIndex = used = 0;
+    used = 0;
+    bankIndex = 0;
     bank = bank_address(0);
     packet = bank + 1;
     for (i = 0; i < mesh->count; i++, entry++) {
         Submesh *sub = entry->submesh;
-        Group *group = (Group *)((u8 *)sub + sub->groups);
-        Vec *vertices = (Vec *)((u8 *)sub + sub->vertices);
-        Vec *normals = (Vec *)((u8 *)sub + sub->normals);
+        Group *group = (Group *)((u8 *)sub + sub->group_offset);
+        Vec *vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
+        Vec *normals = (Vec *)((u8 *)sub + sub->normal_offset);
         Vec *projected;
         /* DEBT(REG): Keep combined in $5 for the multiply_matrix operands. */
         register Vec *combined __asm__("$5") = transform;
@@ -222,9 +234,10 @@ void ovl_09475_textured_mesh(void *unused, Mesh *mesh, Matrix model, Matrix text
                         register float *a __asm__("$4") = projected[tri->vertex[0]];
                         /* DEBT(REG): Keep b in $3 for the value projected[tri->vertex[1]]. */
                         register float *b __asm__("$3") = projected[tri->vertex[1]];
-                        /* DEBT(REG): Keep c in $2 for the value projected[tri->vertex[2]]. */
-                        register float *c __asm__("$2") = projected[tri->vertex[2]];
-                        __asm__ volatile("lqc2 $vf22,0(%0)\n\tlqc2 $vf23,0(%1)\n\tlqc2 $vf24,0(%2)" : : "r"(a), "r"(b), "r"(c) : "memory");
+                        float *c = projected[tri->vertex[2]];
+                        VU0_LQC2(22, 0, a);
+                        VU0_LQC2(23, 0, b);
+                        VU0_LQC2(24, 0, c);
                     }
                     VU0_OP("vsub.xyz $vf31, $vf23, $vf22");
                     VU0_OP("vsub.xyz $vf30, $vf24, $vf22");
