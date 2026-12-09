@@ -86,8 +86,8 @@ void func_01B00E20(int unused, Mesh *mesh, Matrix model, Matrix texture, u64 tex
 
     Entry *entry = mesh->entries;
     void *channel;
-    Qword *bank = bank_address(0);
-    Qword *packet = bank;
+    Qword *packet = bank_address(0);
+    Qword *bank;
     int i, j, bankIndex, used, left;
 
     func_002DA610(0, 0);
@@ -105,7 +105,7 @@ void func_01B00E20(int unused, Mesh *mesh, Matrix model, Matrix texture, u64 tex
     packet++;
     packet->d[0] = tex0;
     packet->d[1] = 6;
-    func_002DBA28(channel, (void *)((u32)bank | 0x80000000));
+    func_002DBA28(channel, (void *)((u32)bank_address(0) | 0x80000000));
     func_002DA610(0, 0);
     color.w[0] = 0;
     color.w[1] = color.w[2] = 128;
@@ -114,13 +114,13 @@ void func_01B00E20(int unused, Mesh *mesh, Matrix model, Matrix texture, u64 tex
         color.w[3] = (int)((u32)alpha << 7) / divisor;
     }
     for (i = 0; i < 2; i++) {
+        TrianglePacket *triangle;
         packet = bank_address(i);
         packet->q = 0;
         packet->w[0] = 0x700000C8;
         packet++;
-        for (j = 19; j >= 0; j--, packet += sizeof(TrianglePacket) / sizeof(Qword)) {
-            TrianglePacket *triangle;
-            triangle = (TrianglePacket *)packet;
+        triangle = (TrianglePacket *)packet;
+        for (j = 19; j >= 0; j--, triangle++) {
             triangle->gif_tag.q = 0;
             triangle->gif_tag.d[0] = 0x302DC00000008003ULL;
             triangle->gif_tag.d[1] = 0x412;
@@ -217,7 +217,7 @@ void func_01B00E20(int unused, Mesh *mesh, Matrix model, Matrix texture, u64 tex
             }
             if (used) {
                 bank->q = 0;
-                bank->w[0] = 0x70000000 | used * 10;
+                bank->w[0] = 0x70000000 | used * (sizeof(TrianglePacket) / sizeof(Qword));
                 func_002DA610(0, 0);
                 func_002DBA28(channel, (void *)((u32)bank | 0x80000000));
                 bankIndex ^= 1;
