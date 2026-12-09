@@ -49,13 +49,7 @@ extern float func_00110AF0(struct Chr *);
 
 void func_01B0E198(TargetGroupInit *args)
 {
-#ifdef TARGET_GROUP_SPECIAL_CENTER
-    P6Vec matrix[4], position;
-    union { P6Vec vector; u32 component[4]; } sumStorage;
-#define sum sumStorage.vector
-#else
     P6Vec matrix[4], position, sum;
-#endif
     union {
         Command cmd;
         struct {
@@ -126,8 +120,11 @@ void func_01B0E198(TargetGroupInit *args)
     work.cmd.node.node = &group->center.node;
     work.cmd.node.parent = args->parent;
     func_01B15578(&work.cmd.node);
+    sum.z = 0.0f;
+    sum.y = 0.0f;
+    sum.x = 0.0f;
 #ifdef TARGET_GROUP_SPECIAL_CENTER
-    sumStorage.component[2] = sumStorage.component[1] = sumStorage.component[0] = 0;
+    /* These scenes take the center from attachment point 17. */
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
         if (func_001B4E18(group->targets[i].character.id) == 0x1084) {
             work.cmd.position.character = &target->character;
@@ -141,9 +138,7 @@ void func_01B0E198(TargetGroupInit *args)
         work.cmd.position.character = &target->character;
         work.cmd.position.out = &position;
 #else
-    sum.z = 0.0f;
-    sum.y = 0.0f;
-    sum.x = 0.0f;
+    /* Other scenes query the center with MsGetChrCenterPos. */
     for (i = 0; i < group->count; i++) {
         TargetPositionCommand *query = &work.cmd.position;
         u8 *record = (u8 *)group + i * sizeof(Target);
@@ -246,6 +241,3 @@ center_ready:
         } while (i < group->count);
     }
 }
-#ifdef TARGET_GROUP_SPECIAL_CENTER
-#undef sum
-#endif
