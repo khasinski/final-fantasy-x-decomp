@@ -1027,7 +1027,301 @@ void func_002734D8(char *base, ScriptCtx *ctx)
     D_00372FF4 = 0;
 }
 
-INCLUDE_ASM("build/ee_asm/game/particle/eiProg/pppYanagi", func_002735F8);
+/* Tier 1.5: tmp->x = length of src.xyz (one straight-line VU0 block; .word = vsqrt Q, $vf9z).
+ * DEBT(REG): the block names $2 as clobbered scratch (the original inline helper evidently did); without it the
+ * surrounding integer allocation differs. */
+#define YANAGI_VEC_LENGTH(tmp, src) \
+    __asm__ volatile( \
+        "lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\t" \
+        "vaddx.y $vf9, $vf9, $vf9x\n\tvaddy.z $vf9, $vf9, $vf9y\n\t.word 0x4B0903BD\n\tvwaitq\n\t" \
+        "vaddq.x $vf10, $vf0, Q\n\tsqc2 $vf10, 0(%0)" \
+        : : "r"(tmp), "r"(src) : "$2", "memory")
+
+extern void func_002DCF48(void *, void *);
+extern void op_rt_m_yxz(void *, void *, void *, void *);
+extern u8 D_006A3970[];
+extern u8 D_006A3A70[];
+extern void func_002DD0C0(void *, void *);
+
+void func_002735F8(void *base_, void *k_, void *ctx_)
+{
+    Draw272A28 draw;
+    float pos[4] __attribute__((aligned(16)));
+    float box[4][4] __attribute__((aligned(16)));
+    float rot[4] __attribute__((aligned(16)));
+    float trans[4] __attribute__((aligned(16)));
+    float scale[4] __attribute__((aligned(16)));
+    float ofs[4] __attribute__((aligned(16)));
+    float matA[16] __attribute__((aligned(16)));
+    float matB[16] __attribute__((aligned(16)));
+    float matC[16] __attribute__((aligned(16)));
+    float matD[16] __attribute__((aligned(16)));
+    float tmp[4] __attribute__((aligned(16)));
+    float matE[16] __attribute__((aligned(16)));
+    float matF[16] __attribute__((aligned(16)));
+    float matG[16] __attribute__((aligned(16)));
+    char *base = base_;
+    u8 *k = k_;
+    ScriptCtx *ctx = ctx_;
+    u8 *w;
+    u8 *mdl;
+    u8 *mdl2;
+    float len, stepx, stepz;
+    int nz, nx, ix;
+    int i;
+    int t;
+    u32 jx;
+    u32 jy, jz;
+    u16 *dst, *src, *d4, *d8;
+    float px, py, pz;
+    int ax, ay, az, mx, my, mz;
+
+    w = (u8 *)(base + (ctx->info->slot[2] + 0xA0));
+    if (*(u32 *)(k + 4) == 0xFFFF) {
+        return;
+    }
+    mdl = ((u8 ***)((u8 *)D_006A3924 + 0x20))[0][(*(u32 *)(k + 4) << 3) + 7];
+    if (mdl == 0) {
+        return;
+    }
+    if (*(u32 *)(w + 0xDC) == 0) {
+        if (func_00272F80(k, w) == 0) {
+            return;
+        }
+    }
+    /* DEBT(REG): second copy of the model pointer for the draw call at the bottom; with a single variable the
+     * pointer is allocated differently (LEV 50). */
+    mdl2 = mdl;
+    if (D_006A3BC4 == 0) {
+        if (w[0xE4] == 0) {
+            if (*(u32 *)k == *(u32 *)(base + 0xC)) {
+                *(float *)(w + 0xB8) += *(float *)(k + 0x08);
+                *(float *)(w + 0xBC) += *(float *)(k + 0x0C);
+                *(float *)(w + 0xC0) += *(float *)(k + 0x10);
+                *(float *)(w + 0xC4) += *(float *)(k + 0x14);
+                *(float *)(w + 0xC8) += *(float *)(k + 0x18);
+                *(float *)(w + 0xCC) += *(float *)(k + 0x1C);
+            }
+            *(float *)(w + 0xBC) += *(float *)(w + 0xC0);
+            *(float *)(w + 0xB8) += *(float *)(w + 0xBC);
+            *(float *)(w + 0xC8) += *(float *)(w + 0xCC);
+            *(float *)(w + 0xC4) += *(float *)(w + 0xC8);
+        } else {
+            *(float *)(w + 0xB8) += *(float *)(w + 0x60);
+            *(float *)(w + 0xC4) += *(float *)(w + 0x64);
+        }
+        *(float *)(w + 0xB8) = (float)func_002E8D40((double)*(float *)(w + 0xB8), 32768.0);
+        *(float *)(w + 0xC4) = (float)func_002E8D40((double)*(float *)(w + 0xC4), 32768.0);
+        if (w[0xE3] & 4) {
+            dst = (u16 *)(mdl + *(u32 *)(mdl + 8));
+            src = *(u16 **)(w + 0xD0);
+            for (i = 0; i < *(s16 *)(mdl + 0x12); i++) {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+                src += 3;
+                dst += 3;
+            }
+        } else {
+            if (w[0xE3] & 1) {
+                dst = (u16 *)(mdl + *(u32 *)(mdl + 8));
+                px = *(float *)(w + 0x70);
+                py = *(float *)(w + 0x74);
+                pz = *(float *)(w + 0x78);
+                ax = (int)px;
+                ay = (int)py;
+                az = (int)pz;
+                mx = (int)*(float *)(k + 0x40);
+                my = (int)*(float *)(k + 0x44);
+                mz = (int)*(float *)(k + 0x48);
+                src = *(u16 **)(w + 0xD0);
+                d4 = *(u16 **)(w + 0xD4);
+                d8 = *(u16 **)(w + 0xD8);
+                for (i = 0; i < *(s16 *)(mdl + 0x12); i++) {
+                    t = d4[i] + d8[i];
+                    jx = (t + ax) * mx;
+                    jy = (t + ay) * my;
+                    jz = (t + az) * mz;
+                    dst[0] = src[0] + (s32)(eff_sin_t[(jx >> 4) & 0xFFF] * *(float *)(k + 0x20));
+                    dst[1] = src[1] + (s32)(eff_sin_t[(jy >> 4) & 0xFFF] * *(float *)(k + 0x24));
+                    dst[2] = src[2] + (s32)(eff_sin_t[(jz >> 4) & 0xFFF] * *(float *)(k + 0x28));
+                    src += 3;
+                    dst += 3;
+                }
+                *(float *)(w + 0x70) = px + *(float *)(k + 0x30) * 256.0f;
+                *(float *)(w + 0x74) = py + *(float *)(k + 0x34) * 256.0f;
+                *(float *)(w + 0x78) = pz + *(float *)(k + 0x38) * 256.0f;
+            }
+            if (w[0xE3] & 2) {
+                dst = (u16 *)(mdl + *(u32 *)(mdl + 8));
+                px = *(float *)(w + 0x80);
+                py = *(float *)(w + 0x84);
+                pz = *(float *)(w + 0x88);
+                ax = (int)px;
+                ay = (int)py;
+                az = (int)pz;
+                mx = (int)*(float *)(k + 0x70);
+                my = (int)*(float *)(k + 0x74);
+                mz = (int)*(float *)(k + 0x78);
+                src = *(u16 **)(w + 0xD0);
+                d4 = *(u16 **)(w + 0xD4);
+                for (i = 0; i < *(s16 *)(mdl + 0x12); i++) {
+                    t = d4[i];
+                    jx = (t + ax) * mx;
+                    jy = (t + ay) * my;
+                    jz = (t + az) * mz;
+                    dst[0] = src[0] + (s32)(eff_sin_t[(jx >> 4) & 0xFFF] * *(float *)(k + 0x50));
+                    dst[1] = src[1] + (s32)(eff_sin_t[(jy >> 4) & 0xFFF] * *(float *)(k + 0x54));
+                    dst[2] = src[2] + (s32)(eff_sin_t[(jz >> 4) & 0xFFF] * *(float *)(k + 0x58));
+                    src += 3;
+                    dst += 3;
+                }
+                *(float *)(w + 0x80) = px + *(float *)(k + 0x60) * 256.0f;
+                *(float *)(w + 0x84) = py + *(float *)(k + 0x64) * 256.0f;
+                *(float *)(w + 0x88) = pz + *(float *)(k + 0x68) * 256.0f;
+            }
+        }
+        if (k[0x81] != 0) {
+            w[0xE0]++;
+            if (w[0xE0] >= k[0x81]) {
+                int anim = func_0019CFE0(k[0x80]);
+                if (anim != 0) {
+                    w[0xE0] = 0;
+                    w[0xE1]++;
+                    if (w[0xE1] >= w[0xE2]) {
+                        w[0xE1] = 0;
+                    }
+                    func_0019D008(anim, w[0xE1]);
+                }
+            }
+        }
+    }
+    func_00270CD8((void *)matA);
+    box[0][0] = *(float *)(w + 0x90);
+    box[0][1] = *(float *)(w + 0x94);
+    box[0][2] = *(float *)(w + 0x98);
+    box[0][3] = 1.0f;
+    box[1][0] = *(float *)(w + 0xA0);
+    box[1][1] = *(float *)(w + 0xA4);
+    box[1][2] = *(float *)(w + 0xA8);
+    box[1][3] = 1.0f;
+    box[2][0] = *(float *)(w + 0x90);
+    box[2][1] = *(float *)(w + 0x94);
+    box[2][2] = *(float *)(w + 0xA8);
+    box[2][3] = 1.0f;
+    box[3][0] = *(float *)(w + 0xA0);
+    box[3][1] = *(float *)(w + 0xA4);
+    box[3][2] = *(float *)(w + 0x98);
+    box[3][3] = 1.0f;
+    rot[0] = *(float *)(w + 0x50) * 651.89862060546875f;
+    rot[1] = *(float *)(w + 0x54) * 651.89862060546875f;
+    rot[2] = *(float *)(w + 0x58) * 651.89862060546875f;
+    rot[3] = 0.0f;
+    VU0_SQC2(0, 0, trans);
+    YANAGI_VEC_LENGTH(tmp, base + 0x10);
+    len = tmp[0];
+    scale[0] = len;
+    YANAGI_VEC_LENGTH(tmp, base + 0x20);
+    scale[1] = len;
+    YANAGI_VEC_LENGTH(tmp, base + 0x30);
+    scale[2] = len;
+    scale[3] = 1.0f;
+    stepx = *(float *)(w + 0xB0) * len;
+    stepz = *(float *)(w + 0xB4) * len;
+    if (k[0x90] == 0) {
+        VU0_SQC2(0, 0, ofs);
+    } else {
+        func_002DCF48(matD, D_006A3970);
+        VU0_KE_COPY_XYZW(ofs, &matD[12]);
+        ofs[0] = (float)((double)ofs[0] - func_002E8D40((double)ofs[0], (double)stepx));
+        ofs[2] = (float)((double)ofs[2] - func_002E8D40((double)ofs[2], (double)stepz));
+    }
+    MMI_MUL_COLOR(draw.col, base + (ctx->info->slot[0] + 0xA0), (u8 *)ppvMng + 0x70);
+    if (draw.col[3] == 0) {
+        return;
+    }
+    draw.flags = 4;
+    if (k[0x84] != 0) {
+        draw.flags |= 0x10;
+    }
+    if (k[0x85] != 0) {
+        draw.flags &= ~0x10;
+    }
+    if (k[0x86] != 0) {
+        draw.flags |= 0x200;
+    }
+    if (k[0x87] != 0) {
+        draw.flags |= 0x8;
+    }
+    if (k[0x88] == 0) {
+        draw.flags |= 0x20;
+    }
+    draw.x04 = D_00303550;
+    if (k[0x82] == 0xFF) {
+        draw.x08 = *(u16 *)(mdl + 0x16);
+    } else {
+        draw.x08 = *(u16 *)(k + 0x82);
+    }
+    draw.x24 = D_006A3B70;
+    draw.x38 = *(u32 *)(base + 0x90);
+    draw.x28 = D_006A3B30;
+    draw.x10 = (s32)(*(float *)(w + 0xB8) * 65536.0f);
+    nz = (s32)(*(float *)(k + 0x8C) / stepz + 1.0f);
+    nx = (s32)(*(float *)(k + 0x8C) / stepx + 1.0f);
+    draw.x14 = (s32)(*(float *)(w + 0xC4) * 65536.0f);
+    draw.x3C = *(u32 *)(base + 0x94);
+    draw.x0A = 0;
+    draw.x0C = 0;
+    draw.x1C = 0;
+    draw.x20 = matE;
+    draw.x44 = 0;
+    draw.x2C = base + 0x10;
+    draw.x30 = matF;
+    draw.x40 = 0;
+    pos[1] = pos[3] = 0.0f;
+    for (i = -nz; i <= nz; i++) {
+        for (ix = -nx; ix <= nx; ix++) {
+            pos[2] = (float)i * stepz;
+            pos[0] = (float)ix * stepx;
+            YANAGI_VEC_LENGTH(tmp, pos);
+            if (tmp[0] <= *(float *)(k + 0x8C)) {
+                if (i == 0 && ix == 0 && k[0x89] == 0) {
+                    continue;
+                }
+                if (k[0x85] != 0) {
+                    if (ix < -1 || ix > 1 || i < -1 || i > 1) {
+                        draw.flags &= ~0x2000;
+                    } else {
+                        draw.flags |= 0x2000;
+                    }
+                }
+                if (w[0xE5] == 0) {
+                    func_002DD128(matC);
+                    matC[12] = *(float *)(w + 0x40) + ofs[0] + pos[0];
+                    matC[13] = *(float *)(w + 0x44);
+                    matC[14] = *(float *)(w + 0x48) + ofs[2] + pos[2];
+                    op_rt_m_yxz(w, matC, rot, trans);
+                    func_002DCE38(matF, w, base + 0x10);
+                } else {
+                    func_002DD128(matC);
+                    matC[12] = ofs[0] + pos[0];
+                    matC[14] = ofs[2] + pos[2];
+                    func_002DD0C0(matG, w);
+                    func_002DCE38(matG, matG, matC);
+                    func_002DCE38(matF, matG, base + 0x10);
+                }
+                func_002DCE38(matF, D_006A3970, matF);
+                func_002DCE38(matE, D_006A3A70, matF);
+                func_002DCE38(matB, matA, matF);
+                if (func_00270DD8((char *)matB, (char *)box, 4) == 0) {
+                    draw.x34 = D_006A3BCC;
+                    D_006A3BCC = op1_md_draw(mdl2, &draw);
+                }
+            }
+        }
+    }
+}
+
 
 int func_00274340(void)
 {
