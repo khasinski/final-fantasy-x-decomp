@@ -23,12 +23,17 @@ typedef struct {
     u8 pad00[0x1C];
     void *source;
     void *target;
-    void *entry;
-    s32 value28;        /* Initialized to 256 by the bank-6 constructor. */
+    struct PtrHolder8 *soundEntry; /* Bank-6 entry passed to op_oef2_se_on or op_oef2_se_3d_on. */
+    s32 value28;        /* Pan for direct playback; passed to op_3d_vol_pan_get for positioned playback. */
     u32 flags;
-    u8 pad30[4];
-    s32 value34;        /* Initialized to 64 by the same constructor. */
+    s32 remainingFrames; /* Bit 0 in flags enables the countdown. */
+    s32 volume;         /* Direct playback volume, initially 64. */
 } ResourceNode;
+
+typedef struct {
+    ResourceNode *object;
+    s32 frames;
+} ResourceCountdown;
 
 typedef struct {
     u8 pad00[0x50];

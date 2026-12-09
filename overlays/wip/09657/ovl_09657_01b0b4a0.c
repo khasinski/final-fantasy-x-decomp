@@ -98,7 +98,12 @@ extern void func_01B0F020(BlurNodeInit *);
 extern void func_01B0F0A8(BlurNode **);
 extern void func_01B0F678(BlurNode **);
 extern void func_01B0F6E0(ColorAndScalarFade *);
-extern void func_01B0F768(void *);
+typedef struct {
+    ColorTransition *transition;
+    P6Node *parent;
+} ColorTransitionInit;
+
+extern void func_01B0F768(ColorTransitionInit *);
 extern void func_01B0F9B0(ColorTransitionMessage *);
 typedef struct {
     P5Chr *object;
@@ -121,7 +126,7 @@ extern void func_01B14848(ScaleNodeInit *);
 extern void func_01B14D18(SceneTranslationInit *);
 
 extern void func_01B16068(ComponentTransformInit *);
-extern void func_01B160B8(void *);
+extern void func_01B160B8(ComponentTransformNode **);
 typedef struct {
     ComponentTransformNode *node;
     u8 changed; /* Written by the callback before it visits the transform components. */
@@ -129,9 +134,10 @@ typedef struct {
 } NodeValueMessage;
 
 extern void func_01B160F0(NodeValueMessage *);
-extern void func_01B16160(void *);
+extern void func_01B16160(ComponentTransformNode **);
 extern void func_01B17920(TransformNodeInit *);
-extern void func_01B18798(void *);
+
+extern void func_01B18798(ResourceCountdown *);
 extern void func_01B187D0(ResourceNodeInit *);
 extern void func_01B19040(AnimationNodeInit *);
 extern void func_01B19090(AnimationNode **);
@@ -158,9 +164,11 @@ typedef union {
     CharacterNodeInit character;
     BonePositionMessage bonePosition;
     NodeValueMessage nodeValue;
+    ColorTransitionInit colorInit;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
     LightFadeWithAlpha lightFade;
+    ResourceCountdown countdown;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
     TransformNodeInit nodeInit;
@@ -453,9 +461,9 @@ retry:
             /* fallthrough */
         case 32: {
             Msg50 *m = &m50;
-            m50.p.p0 = p6f50;
-            m->p.p4 = &D_01B00D40;
-            func_01B0F768(m);
+            m50.colorInit.transition = p6f50;
+            m->colorInit.parent = (P6Node *)&D_01B00D40;
+            func_01B0F768(&m->colorInit);
             p6f50->current.r = 255.0f;
             p6f50->current.g = 255.0f;
             p6f50->current.b = 255.0f;
@@ -575,14 +583,14 @@ retry:
             func_01B19040(&m50.animation);
             m50.resource.object = &D_01B09B40[0];
             m50.resource.parent = D_01B00D00;
-            m50.resource.source = &D_01B00AC0;
             m50.resource.target = p7150;
+            m50.resource.source = &D_01B00AC0;
             m50.resource.resource = D_01B00848;
             m50.resource.index = 2;
             func_01B187D0(&m50.resource);
-            m50.p.p0 = &D_01B09B40[0];
-            m50.p.p4 = 0;
-            func_01B18798(m);
+            m50.countdown.object = &D_01B09B40[0];
+            m50.countdown.frames = 0;
+            func_01B18798(&m50.countdown);
             s4->stateFrames = 0;
             s4->state++;
             }
@@ -620,9 +628,9 @@ retry:
                 m50.resource.resource = D_01B00848;
                 m50.resource.index = 5;
                 func_01B187D0(&m50.resource);
-                m50.p.p0 = &D_01B09B40[2];
-                m50.p.p4 = 0;
-                func_01B18798(&m50);
+                m50.countdown.object = &D_01B09B40[2];
+                m50.countdown.frames = 0;
+                func_01B18798(&m50.countdown);
                 s4->state++;
             }
             break;
@@ -665,16 +673,16 @@ retry:
                 message->index = 0;
                 func_01B19040(message);
             }
+            m->resource.resource = D_01B00848;
             m50.resource.parent = D_01B00D00;
             m->resource.source = p7bc0;
             m->resource.target = D_01B00A30;
-            m->resource.resource = D_01B00848;
             m->resource.index = 3;
             m->resource.object = &D_01B09B40[1];
             func_01B187D0(&m->resource);
-            m->p.p0 = &D_01B09B40[1];
-            m50.p.p4 = 0;
-            func_01B18798(m);
+            m->countdown.object = &D_01B09B40[1];
+            m50.countdown.frames = 0;
+            func_01B18798(&m->countdown);
             }
             s4->stateFrames = 0;
             s4->state++;

@@ -16,8 +16,15 @@ typedef struct {
     s32 w2C;        /* 0x2C */
 } ObjC000;
 
+/* The task unlink callback splices these two links and resets both to self. */
+typedef struct SceneTaskLink {
+    u32 field00;
+    struct SceneTaskLink *next;
+    struct SceneTaskLink *prev;
+} SceneTaskLink;
+
 typedef struct {
-    void *p0;
+    SceneTaskLink *task;
     ObjC000 *obj;
 } ArgC000;
 
@@ -112,12 +119,12 @@ extern void func_01B16D98(ComponentTransformInit *);
 extern void func_01B16DE8(void *);
 extern void func_01B16E90(void *);
 extern void func_01B18650(TransformNodeInit *);
-extern void func_01B194C8(void *);
+extern void func_01B194C8(ResourceCountdown *);
 extern void func_01B19500(ResourceNodeInit *);
 extern void func_01B19D70(AnimationNodeInit *);
 extern void func_01B19DC0(void *);
 extern void func_01B19EC8(void *);
-extern void func_01B1ADC8(void *);
+extern void func_01B1ADC8(SceneTaskLink **);
 
 typedef union {
     ParticleNodeInit particle;
@@ -145,6 +152,7 @@ typedef union {
     } d8;
     SceneTranslationInit translation;
     LinkedEffectInit linked;
+    ResourceCountdown countdown;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
     struct {
@@ -185,7 +193,7 @@ void func_01B0C000(ArgC000 *arg)
     LinkedEffectNode *mE4;
     P5Chr *mE8;
     P5Chr *mEC;
-    void *mF0;
+    SceneTaskLink *taskToUnlink;
     Node30 *center = &D_01B07270[4];
     Node30 *p73c0 = center + 3;
     Node30 *p7270 = center - 4;
@@ -326,9 +334,9 @@ retry:
         m50.resource.resource = D_01B00848;
         m50.resource.index = 0;
         func_01B19500(&m->resource);
-        m50.p.p0 = &D_01B09AB0[0];
-        m50.p.p4 = 0;
-        func_01B194C8(m);
+        m50.countdown.object = &D_01B09AB0[0];
+        m50.countdown.frames = 0;
+        func_01B194C8(&m->countdown);
         D_01B09DD8 = 10;
         s7->state = 10;
         s7->w2C = 0;
@@ -551,9 +559,9 @@ retry:
             m->resource.resource = D_01B00848;
             m->resource.index = 1;
             func_01B19500(&m->resource);
-            m->p.p0 = &D_01B09AB0[1];
-            m->p.p4 = 0;
-            func_01B194C8(m);
+            m->countdown.object = &D_01B09AB0[1];
+            m->countdown.frames = 0;
+            func_01B194C8(&m->countdown);
             D_01B09E10 = 10;
             s7->w2C = 0;
             s7->state++;
@@ -646,9 +654,9 @@ retry:
         m50.resource.resource = D_01B00848;
         m50.resource.index = 2;
         func_01B19500(&m->resource);
-        m50.p.p0 = &D_01B09AB0[2];
-        m50.p.p4 = 0;
-        func_01B194C8(m);
+        m50.countdown.object = &D_01B09AB0[2];
+        m50.countdown.frames = 0;
+        func_01B194C8(&m->countdown);
         s7->w2C = 0;
         s7->state++;
         break;
@@ -683,9 +691,9 @@ retry:
             m->resource.resource = D_01B00848;
             m->resource.index = 5;
             func_01B19500(&m->resource);
-            m->p.p0 = &D_01B09AB0[4];
-            m->p.p4 = 0;
-            func_01B194C8(m);
+            m->countdown.object = &D_01B09AB0[4];
+            m->countdown.frames = 0;
+            func_01B194C8(&m->countdown);
             s7->state++;
         }
         break;
@@ -730,9 +738,9 @@ retry:
         m50.resource.resource = D_01B00848;
         m->resource.index = 3;
         func_01B19500(&m->resource);
-        m50.p.p0 = &D_01B09AB0[3];
-        m50.p.p4 = 0;
-        func_01B194C8(m);
+        m50.countdown.object = &D_01B09AB0[3];
+        m50.countdown.frames = 0;
+        func_01B194C8(&m->countdown);
         s7->w2C = 0;
         s7->state++;
         break;
@@ -873,8 +881,8 @@ retry:
         func_01B11CC8(&mE8);
         mEC = p6ff0;
         func_01B11BC0(&mEC);
-        mF0 = arg->p0;
-        func_01B1ADC8(&mF0);
+        taskToUnlink = arg->task;
+        func_01B1ADC8(&taskToUnlink);
         break;
     }
     }

@@ -112,7 +112,8 @@ extern void func_01B163B0(void *);
 extern void func_01B163E8(void *);
 extern void func_01B16458(void *);
 extern void func_01B17C18(TransformNodeInit *);
-extern void func_01B18A90(void *);
+
+extern void func_01B18A90(ResourceCountdown *);
 extern void func_01B18AC8(ResourceNodeInit *);
 extern void func_01B19338(AnimationNodeInit *);
 extern void func_01B19388(void *);
@@ -142,6 +143,7 @@ typedef union {
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
     LightFadeWithAlpha lightFade;
+    ResourceCountdown countdown;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
     ParticleNodeInit particle;
@@ -452,8 +454,8 @@ retry:
                 message->object = p8ec0;
                 message->parent = &D_01B00D40;
                 message->transform = p7a60;
-                message->resource = D_01B1B71C;
                 message->data = D_01B1B6F0;
+                message->resource = D_01B1B71C;
                 message->index = 10;
                 func_01B19338(message);
             }
@@ -491,9 +493,9 @@ retry:
             func_01B163E8(m);
             {
                 AnimationNodeInit *message = &m50.animation;
-                message->object = p91c0;
                 message->parent = &D_01B00D40;
                 message->transform = p7e50;
+                message->object = p91c0;
                 message->resource = D_01B1B71C;
                 message->data = D_01B1B6F0;
                 message->index = 3;
@@ -543,9 +545,9 @@ retry:
             m50.resource.resource = D_01B00848;
             m50.resource.index = 2;
             func_01B18AC8(&m50.resource);
-            m50.p.p0 = &D_01B09B30[0];
-            m50.p.p4 = 0;
-            func_01B18A90(&m50);
+            m50.countdown.object = &D_01B09B30[0];
+            m50.countdown.frames = 0;
+            func_01B18A90(&m50.countdown);
             s4->w2C = 0;
             s4->state++;
             break;
@@ -579,15 +581,15 @@ retry:
                     ResourceNodeInit *message = &m50.resource;
                     message->object = &D_01B09B30[2];
                     message->parent = D_01B00D00;
-                    message->source = &D_01B00AC0;
                     message->target = p5290;
                     message->resource = D_01B00848;
                     message->index = 5;
+                    message->source = &D_01B00AC0;
                     func_01B18AC8(message);
                 }
-                m50.p.p0 = &D_01B09B30[2];
-                m50.p.p4 = 0;
-                func_01B18A90(&m50);
+                m50.countdown.object = &D_01B09B30[2];
+                m50.countdown.frames = 0;
+                func_01B18A90(&m50.countdown);
                 s4->state++;
             }
             break;
@@ -632,14 +634,14 @@ retry:
                 message->object = &D_01B09B30[1];
                 message->parent = D_01B00D00;
                 message->source = p7bb0;
-                message->target = D_01B00A30;
                 message->resource = D_01B00848;
                 message->index = 3;
+                message->target = D_01B00A30;
                 func_01B18AC8(message);
             }
-            m50.p.p0 = &D_01B09B30[1];
-            m50.p.p4 = 0;
-            func_01B18A90(&m50);
+            m50.countdown.object = &D_01B09B30[1];
+            m50.countdown.frames = 0;
+            func_01B18A90(&m50.countdown);
             s4->w2C = 0;
             s4->state++;
             break;
