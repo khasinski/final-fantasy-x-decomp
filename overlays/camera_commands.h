@@ -43,4 +43,19 @@ typedef struct {
     u32 set;
 } CameraFlag;
 
+/* Mode selects the camera's interpolation behavior. Both callbacks traverse all three axes. */
+typedef struct {
+    void *object;
+    const s32 *angles;
+    const float *rates;
+    s32 mode;
+} CameraAngularAxes;
+
+typedef struct {
+    void *object;
+    const float *values;
+    const float *rates;
+    s32 mode;
+} CameraLinearAxes;
+
 #endif

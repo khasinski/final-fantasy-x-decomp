@@ -10,7 +10,7 @@ typedef struct {
     u8 pad20[0x14];
     s32 totalFrames;        /* 0x34 */
     s32 stateFrames;        /* 0x38 */
-    s32 w3C;        /* 0x3C */
+    u32 angularStep;        /* 0x3C */
 } ObjB778;
 
 typedef struct {
@@ -72,6 +72,8 @@ typedef struct {
 } RotationNode;
 
 typedef union {
+    CameraAngularAxes angularAxes;
+    CameraLinearAxes linearAxes;
     CameraFlag flag;
     CameraInit cameraInit;
     CameraValue cameraValue;
@@ -167,10 +169,10 @@ extern void func_01B10D48(void *);
 extern void func_01B10D68(void *);
 extern void func_01B10D88(void *);
 extern void func_01B10DA0(CameraValue *);
-extern void func_01B10DB8(void *);
+extern void func_01B10DB8(CameraAngularAxes *);
 extern void func_01B10F48(CameraAngle *);
 extern void func_01B10F88(CameraPosition *);
-extern void func_01B10FB8(void *);
+extern void func_01B10FB8(CameraLinearAxes *);
 extern void func_01B11078(CameraVectorBlend *);
 extern void func_01B110D8(CameraRange *);
 extern void func_01B11120(CameraFlag *);
@@ -217,12 +219,9 @@ void ovl_09114_b778(ArgB778 *update)
         } withVector;
     } work __attribute__((aligned(16)));
     void *mA0;
+    /* The cleanup callbacks consume one object pointer synchronously. */
+    void *objectMessage;
     s32 cntA4;
-    void *mA8;
-    void *mAC;
-    void *mB0;
-    void *mB4;
-    void *mB8;
     RotationNode *p51e0 = &D_01B05120[4];
     Obj4AF0 *p4af0 = &D_01B04AF0;
     ColorTransition *p4a90 = &D_01B04A90;
@@ -292,7 +291,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.p.p0 = p4af0;
         func_01B13F40(&work.first);
         if (func_001AF358() == 0x02370000) {
-            rotationNode->angles[1] -= 0x4000;
+            rotationNode->angles[1] = (s32)((u32)rotationNode->angles[1] - 0x4000U);
         }
         work.withVector.command.p.pC = translation;
         work.withVector.command.p.p0 = p5600;
@@ -406,7 +405,7 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 152: {
-        s32 v = (s32)(((float)(70 - controller->stateFrames) / 70.0f) * 110.0f);
+        s32 v = (s32)(((float)((s32)(70U - (u32)controller->stateFrames)) / 70.0f) * 110.0f);
         D_01B04280.b1C = (s8)v;
         if ((u8)v == 0) {
             controller->state++;
@@ -456,6 +455,9 @@ void ovl_09114_b778(ArgB778 *update)
     case 162:
         break;
 
+    /* The retail linear command consumes three floats per input. In states
+     * 200, 411 and 900 the caller replaces only X/Y of some inputs. The Z
+     * lane is retained from earlier writes or from the incoming stack. */
     case 200:
         work.withVector.command.p.p0 = p51e0;
         work.withVector.command.p.p4 = D_01B00F90;
@@ -489,26 +491,26 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->position[0] = 0.0f;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.p.p4 = vec60;
+        work.withVector.command.angularAxes.angles = vec60;
         vec60[2] = 0xE000;
         vec60[0] = 0;
         position.components[0] = 0.0f;
         vec60[1] = 0;
         position.components[1] = 0.0f;
         position.components[2] = 0.98f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p8 = position.components;
-        work.withVector.command.p.pC = 0;
-        func_01B10DB8(&work.withVector.command);
+        work.withVector.command.angularAxes.object = p43b0;
+        work.withVector.command.angularAxes.rates = position.components;
+        work.withVector.command.angularAxes.mode = 0;
+        func_01B10DB8(&work.withVector.command.angularAxes);
         vec50[0] = 0.98f;
         position.components[0] = 160.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = position.components;
-        work.withVector.command.p.p8 = vec50;
+        work.withVector.command.linearAxes.object = p43b0;
+        work.withVector.command.linearAxes.values = position.components;
+        work.withVector.command.linearAxes.rates = vec50;
         position.components[1] = 0.0f;
         vec50[1] = 0.0f;
-        work.withVector.command.p.pC = 0;
-        func_01B10FB8(&work.withVector.command);
+        work.withVector.command.linearAxes.mode = 0;
+        func_01B10FB8(&work.withVector.command.linearAxes);
         controller->f1C = 3.0f;
         controller->state++;
         break;
@@ -562,23 +564,23 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[0] = -200.0f;
             position.components[1] = -20.0f;
             vec50[1] = 0.98f;
-            work.withVector.command.p.p8 = vec50;
+            work.withVector.command.linearAxes.rates = vec50;
             vec50[0] = 0.98f;
-            work.withVector.command.p.p0 = p43b0;
-            work.withVector.command.p.p4 = position.components;
-            work.withVector.command.p.pC = 0;
-            func_01B10FB8(&work.withVector.command);
+            work.withVector.command.linearAxes.object = p43b0;
+            work.withVector.command.linearAxes.values = position.components;
+            work.withVector.command.linearAxes.mode = 0;
+            func_01B10FB8(&work.withVector.command.linearAxes);
             vec60[2] = 0x2000;
             position.components[2] = 0.025f;
-            work.withVector.command.p.p4 = vec60;
-            work.withVector.command.p.p8 = position.components;
-            work.withVector.command.integers.wC = 1;
+            work.withVector.command.angularAxes.angles = vec60;
+            work.withVector.command.angularAxes.rates = position.components;
+            work.withVector.command.angularAxes.mode = 1;
             vec60[0] = 0;
             position.components[0] = 0.0f;
             vec60[1] = 0;
             position.components[1] = 0.0f;
-            work.withVector.command.p.p0 = p43b0;
-            func_01B10DB8(&work.withVector.command);
+            work.withVector.command.angularAxes.object = p43b0;
+            func_01B10DB8(&work.withVector.command.angularAxes);
             work.withVector.command.cameraValue.value = 0.0f;
             work.withVector.command.cameraValue.object = p43b0;
             func_01B10DA0(&work.withVector.command.cameraValue);
@@ -588,7 +590,7 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 412:
         if (controller->stateFrames >= 25) {
-            controller->w3C = 0x10;
+            controller->angularStep = 0x10;
             controller->state++;
             controller->f1C = 0.0f;
         }
@@ -597,8 +599,8 @@ void ovl_09114_b778(ArgB778 *update)
         if (p4d70->position[2] < 30.0f) {
             p4d70->position[2] += controller->f1C;
         }
-        controller->w3C += 8;
-        p51e0->angles[1] += controller->w3C;
+        controller->angularStep += 8;
+        p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + controller->angularStep);
         break;
 
     case 400:
@@ -619,12 +621,12 @@ void ovl_09114_b778(ArgB778 *update)
         if (p4d70->position[2] < 30.0f) {
             p4d70->position[2] += controller->f1C;
         }
-        controller->w3C += 8;
+        controller->angularStep += 8;
         if (p51e0->angles[0] >= -0x7FF) {
-            p51e0->angles[0] -= controller->w3C;
+            p51e0->angles[0] = (s32)((u32)p51e0->angles[0] - controller->angularStep);
         }
         if (p51e0->angles[1] < 0x5800) {
-            p51e0->angles[1] += controller->w3C;
+            p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + controller->angularStep);
         }
         break;
 
@@ -751,7 +753,7 @@ void ovl_09114_b778(ArgB778 *update)
         controller->state++;
     case 172:
         work.withVector.command.cameraPosition.position = position.components;
-        p51e0->angles[1] += 0x60;
+        p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + 0x60U);
         position.components[0] = controller->f1C;
         work.withVector.command.cameraPosition.object = p43b0;
         position.components[1] = 0.0f;
@@ -878,15 +880,15 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
-        work.withVector.command.p.p4 = position.components;
-        work.withVector.command.p.p8 = vec50;
+        work.withVector.command.linearAxes.values = position.components;
+        work.withVector.command.linearAxes.rates = vec50;
         position.components[0] = 0.0f;
         position.components[1] = 0.0f;
         vec50[0] = 0.0f;
         vec50[1] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.pC = 0;
-        func_01B10FB8(&work.withVector.command);
+        work.withVector.command.linearAxes.object = p43b0;
+        work.withVector.command.linearAxes.mode = 0;
+        func_01B10FB8(&work.withVector.command.linearAxes);
         work.withVector.command.range.object = p43b0;
         work.withVector.command.range.distance = 400.0f;
         work.withVector.command.range.rate = 0.0f;
@@ -984,16 +986,16 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 10000:
-        mA8 = p4330;
-        func_01B12828(&mA8);
-        mAC = &D_01B04280;
-        func_01B10C80(&mAC);
-        mB0 = p43b0;
-        func_01B11878(&mB0);
-        mB4 = p43b0;
-        func_01B11278(&mB4);
-        mB8 = update->node;
-        func_01B1D7E8(&mB8);
+        objectMessage = p4330;
+        func_01B12828(&objectMessage);
+        objectMessage = &D_01B04280;
+        func_01B10C80(&objectMessage);
+        objectMessage = p43b0;
+        func_01B11878(&objectMessage);
+        objectMessage = p43b0;
+        func_01B11278(&objectMessage);
+        objectMessage = update->node;
+        func_01B1D7E8(&objectMessage);
         break;
     }
 

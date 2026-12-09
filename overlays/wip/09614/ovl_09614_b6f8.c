@@ -15,7 +15,7 @@ typedef struct {
     u8 pad20[0x14];
     s32 totalFrames; /* 0x34 */
     s32 stateFrames; /* 0x38 */
-    s32 w3C;        /* 0x3C */
+    u32 angularStep;        /* 0x3C */
 } ObjB6F8;
 
 typedef struct {
@@ -92,10 +92,10 @@ extern void func_01B10570(void *);
 extern void func_01B10590(void *);
 extern void func_01B105B0(void *);
 extern void func_01B105C8(CameraValue *);
-extern void func_01B105E0(void *);
+extern void func_01B105E0(CameraAngularAxes *);
 extern void func_01B10770(CameraAngle *);
 extern void func_01B107B0(CameraPosition *);
-extern void func_01B107E0(void *);
+extern void func_01B107E0(CameraLinearAxes *);
 extern void func_01B108A0(CameraVectorBlend *);
 extern void func_01B10900(CameraRange *);
 extern void func_01B10948(CameraFlag *);
@@ -156,6 +156,8 @@ typedef union {
     CameraAngle cameraAngle;
     CameraPosition cameraPosition;
     CameraRange range;
+    CameraAngularAxes angularAxes;
+    CameraLinearAxes linearAxes;
     CameraFlag flag;
     ColorAndScalarFade fade;
     void *args[6];
@@ -388,7 +390,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         break;
 
     case 152:
-        p4280->b1C = (u8)(s32)(((float)(70 - s->stateFrames) / 70.0f) * 110.0f);
+        p4280->b1C = (u8)(s32)(((float)((s32)(70U - (u32)s->stateFrames)) / 70.0f) * 110.0f);
         if (p4280->b1C == 0) {
             s->state++;
         }
@@ -443,6 +445,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     case 162:
         break;
 
+    /* The retail linear command consumes three floats per input. In states
+     * 200, 411, 700 and 900 the caller replaces only X/Y of some inputs. The Z
+     * lane is retained from earlier writes or from the incoming stack. */
     case 200: {
         CameraMessage *m = &work.withVector.command;
         work.withVector.command.p.p0 = p51e0;
@@ -477,26 +482,26 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = p4d70;
         func_01B10530(m);
-        m->p.p8 = vec40;
+        m->angularAxes.rates = vec40;
         vec40[0] = 0.0f;
-        work.withVector.command.p.p4 = vec60;
+        m->angularAxes.angles = vec60;
         vec60[1] = 0;
         vec40[1] = 0.0f;
         vec40[2] = 0.98f;
-        work.withVector.command.p.p0 = p43b0;
+        m->angularAxes.object = p43b0;
         vec60[2] = 0xE000;
         vec60[0] = 0;
-        work.withVector.command.p.pC = NULL;
-        func_01B105E0(m);
+        m->angularAxes.mode = 0;
+        func_01B105E0(&m->angularAxes);
         vec40[0] = 160.0f;
         vec40[1] = 0.0f;
         vec50[0] = 0.98f;
         vec50[1] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        m->p.p4 = vec40;
-        m->p.p8 = vec50;
-        work.withVector.command.p.pC = NULL;
-        func_01B107E0(m);
+        m->linearAxes.object = p43b0;
+        m->linearAxes.values = vec40;
+        m->linearAxes.rates = vec50;
+        m->linearAxes.mode = 0;
+        func_01B107E0(&m->linearAxes);
         s->f1C = 3.0f;
         s->state++;
         break;
@@ -554,27 +559,32 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
 
     case 411:
         if (s->stateFrames >= 10) {
-            void **packet = work.withVector.command.args;
             vec40[0] = -200.0f;
             vec50[1] = 0.98f;
             vec50[0] = 0.98f;
-            work.withVector.command.p.pC = NULL;
-            work.withVector.command.p.p0 = p43b0;
-            vec40[1] = -20.0f;
-            packet[2] = vec50;
-            packet[1] = vec40;
-            func_01B107E0(packet);
+            {
+                CameraLinearAxes *axes = &work.withVector.command.linearAxes;
+                axes->mode = 0;
+                axes->object = p43b0;
+                vec40[1] = -20.0f;
+                axes->rates = vec50;
+                axes->values = vec40;
+                func_01B107E0(axes);
+            }
             vec40[0] = 0.0f;
             vec60[1] = 0;
             vec40[1] = 0.0f;
             vec60[0] = 0;
             vec60[2] = 0x2000;
             vec40[2] = 0.025f;
-            work.withVector.command.p.p0 = p43b0;
-            packet[1] = vec60;
-            packet[2] = vec40;
-            packet[3] = (void *)1;
-            func_01B105E0(packet);
+            {
+                CameraAngularAxes *axes = &work.withVector.command.angularAxes;
+                axes->object = p43b0;
+                axes->angles = vec60;
+                axes->rates = vec40;
+                axes->mode = 1;
+                func_01B105E0(axes);
+            }
             work.withVector.command.cameraValue.object = p43b0;
             work.withVector.command.cameraValue.value = 0.0f;
             func_01B105C8(&work.withVector.command.cameraValue);
@@ -584,7 +594,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
 
     case 412:
         if (s->stateFrames >= 25) {
-            s->w3C = 0x10;
+            s->angularStep = 0x10;
             s->f1C = 0.0f;
             s->state++;
         }
@@ -593,8 +603,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         if (p4d70->offset[2] < 30.0f) {
             p4d70->offset[2] += s->f1C;
         }
-        s->w3C += 8;
-        p51e0->w24 += s->w3C;
+        s->angularStep += 8;
+        p51e0->w24 = (s32)((u32)p51e0->w24 + s->angularStep);
         break;
 
     case 400:
@@ -618,12 +628,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         if (p4d70->offset[2] < 30.0f) {
             p4d70->offset[2] += s->f1C;
         }
-        s->w3C += 8;
+        s->angularStep += 8;
         if (p51e0->w20 >= -0x7FF) {
-            p51e0->w20 -= s->w3C;
+            p51e0->w20 = (s32)((u32)p51e0->w20 - s->angularStep);
         }
         if (p51e0->w24 < 0x5800) {
-            p51e0->w24 += s->w3C;
+            p51e0->w24 = (s32)((u32)p51e0->w24 + s->angularStep);
         }
         break;
 
@@ -633,12 +643,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec50[0] = 0.0f;
         vec50[1] = 0.0f;
         {
-            void **msg = work.withVector.command.args;
-            msg[3] = NULL;
-            work.withVector.command.p.p0 = p43b0;
-            msg[2] = vec50;
-            msg[1] = vec40;
-            func_01B107E0(msg);
+            CameraLinearAxes *axes = &work.withVector.command.linearAxes;
+            axes->mode = 0;
+            axes->object = p43b0;
+            axes->rates = vec50;
+            axes->values = vec40;
+            func_01B107E0(axes);
         }
         vec60[0] = 0;
         vec40[0] = 0.0f;
@@ -646,11 +656,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec60[1] = 0;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = vec60;
-        work.withVector.command.p.p8 = vec40;
-        work.withVector.command.p.pC = (void *)1;
-        func_01B105E0(&work.withVector.command);
+        {
+            CameraAngularAxes *axes = &work.withVector.command.angularAxes;
+            axes->object = p43b0;
+            axes->angles = vec60;
+            axes->rates = vec40;
+            axes->mode = 1;
+            func_01B105E0(axes);
+        }
         p4280->b1C = 0;
         p4280->f20 = 1.0f;
         {
@@ -799,7 +812,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     case 172: {
         CameraPosition *message = &work.withVector.command.cameraPosition;
         message->position = vec40;
-        p51e0->w24 += 0x60;
+        p51e0->w24 = (s32)((u32)p51e0->w24 + 0x60U);
         vec40[0] = s->f1C;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
@@ -972,11 +985,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = 0.0f;
         vec50[0] = 0.0f;
         vec50[1] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = vec40;
-        work.withVector.command.p.p8 = vec50;
-        work.withVector.command.p.pC = NULL;
-        func_01B107E0(&work.withVector.command);
+        {
+            CameraLinearAxes *axes = &work.withVector.command.linearAxes;
+            axes->object = p43b0;
+            axes->values = vec40;
+            axes->rates = vec50;
+            axes->mode = 0;
+            func_01B107E0(axes);
+        }
         {
             CameraRange *range = &work.withVector.command.range;
             work.withVector.command.range.object = p43b0;
