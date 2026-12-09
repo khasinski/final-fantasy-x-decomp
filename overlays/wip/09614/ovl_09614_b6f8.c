@@ -92,7 +92,7 @@ extern void func_01B13090(void *);
 extern void func_01B16A10(void *);
 extern void func_01B16EE0(SceneTranslationInit *);
 extern void func_01B17578(void *);
-extern void func_01B18230(void *);
+extern void func_01B18230(ComponentTransformInit *);
 extern void func_01B182B8(void *);
 extern void func_01B1C260(void *);
 
@@ -246,13 +246,13 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.head.p.p4 = &p5120->w20;
         func_01B12F48(m);
         m8 = &work.withVector.command;
-        work.withVector.command.p.p0 = p5600;
-        work.withVector.command.p.pC = p4eb0;
-        m8->p.p8 = &D_01B00D30;
-        m8->p.p14 = D_01B00CD0;
-        work.withVector.command.p.p10 = p5120;
-        m8->p.p4 = &D_01B00F90;
-        func_01B18230(m8);
+        work.withVector.command.component.object = p5600;
+        work.withVector.command.component.position = p4eb0;
+        m8->component.componentData = &D_01B00D30;
+        m8->component.scale = D_01B00CD0;
+        work.withVector.command.component.rotation = p5120;
+        m8->component.parent = &D_01B00F90;
+        func_01B18230(&m8->component);
         work.head.b1.p0 = p5600;
         work.head.b1.b5 = D_01B00F6C;
         func_01B182B8(m);
@@ -437,17 +437,17 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.p.p0 = p5060;
         work.withVector.command.p.p4 = &D_01B00F90;
         func_01B16A10(m);
-        p5060->f28 = 0.0f;
-        p5060->f2C = 1.0f;
         p5060->f20 = 0.0f;
         p5060->f24 = 0.0f;
-        work.withVector.command.p.p0 = p5b40;
-        m->p.p4 = &D_01B00F90;
-        work.withVector.command.p.p10 = p51e0;
-        m->p.p14 = D_01B00CD0;
-        m->p.p8 = p5600;
-        work.withVector.command.p.pC = p5060;
-        func_01B18230(m);
+        p5060->f28 = 0.0f;
+        p5060->f2C = 1.0f;
+        work.withVector.command.component.componentData = p5600;
+        work.withVector.command.component.position = p5060;
+        work.withVector.command.component.rotation = p51e0;
+        m->component.scale = D_01B00CD0;
+        work.withVector.command.component.object = p5b40;
+        m->component.parent = &D_01B00F90;
+        func_01B18230(&m->component);
         p5b40->state = 2;
         m->translation.parent = &D_01B00F90;
         work.withVector.command.translation.object = p4d70;
@@ -643,9 +643,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         {
             CameraAngularAxes *axes = &work.withVector.command.angularAxes;
             axes->object = p43b0;
-            axes->angles = vec60;
-            axes->rates = vec40;
-            axes->mode = 1;
+            work.withVector.command.angularAxes.angles = vec60;
+            work.withVector.command.angularAxes.rates = vec40;
+            work.withVector.command.angularAxes.mode = 1;
             func_01B105E0(axes);
         }
         p4280->b1C = 0;
@@ -977,7 +977,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             axes->object = p43b0;
             axes->values = vec40;
             axes->rates = vec50;
-            axes->mode = 0;
+            work.withVector.command.linearAxes.mode = 0;
             func_01B107E0(axes);
         }
         {
