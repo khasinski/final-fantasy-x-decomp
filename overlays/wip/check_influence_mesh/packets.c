@@ -31,7 +31,33 @@ static void capture(int vf, void *dst);
 #define VU0_SQC2(vf, off, p) capture(vf, (char *)(p) + off)
 #define multiply_matrix(a, b, c) ((void)0)
 
+#ifdef TEST_PACKED_UV
+static u_long128 captured;
+static u_long128 interleave(u_long128 a, u_long128 b) {
+    return (u32)b | ((u_long128)(u32)a << 32) | ((u_long128)(u32)(b >> 32) << 64)
+         | ((u_long128)(u32)(a >> 32) << 96);
+}
+#define MMI_OP3(op,d,a,b) ((d) = interleave(a,b))
+#define MMI_OP3Z(op,d,b) ((d) = interleave(0,b))
+#undef VU0_QMTC2
+#define VU0_QMTC2(vf,v) ((void)(captured = (v)))
+#include "../09397/ovl_09397_draw_influence_mesh.c"
+static void check_signed_uv(void) {
+    const u16 edges[] = {0, 1, 4096, 32767, 32768, 65535};
+    for (unsigned i = 0; i < 6; i++)
+        for (unsigned j = 0; j < 6; j++) {
+            u16 uv[] = {edges[i], edges[j]};
+            load_uv(uv);
+            assert((u32)captured == (u32)(s16)uv[0]);
+            assert((u32)(captured >> 32) == (u32)(s16)uv[1]);
+            assert((captured >> 64) == 4096);
+        }
+}
+#define EXPECTED_CAPACITY 20
+#else
 #include "../09293/ovl_09293_draw_influence_mesh.c"
+#define EXPECTED_CAPACITY 40
+#endif
 
 static unsigned submitted[128];
 static unsigned packets, materials, idx, expected, slots[256];
@@ -90,7 +116,7 @@ void func_002DBA28(void *ch, int bus) {
     } else {
         assert(p == (packets % 2 ? 0x70002100 : 0x70000100));
         int n = (b->w[0] & 65535) / 10;
-        assert(b->w[0] == (0x70000000 | n * 10) && n > 0 && n <= 40);
+        assert(b->w[0] == (0x70000000 | n * 10) && n > 0 && n <= EXPECTED_CAPACITY);
         for (int f = 0; f < n; f++) {
             Word *tag = b + 1 + 10 * f;
             assert(tag->d[0] == 0x303dc00000008003UL && tag->d[1] == 0x412);
@@ -102,6 +128,9 @@ void func_002DBA28(void *ch, int bus) {
     }
 }
 int main(void) {
+#ifdef TEST_PACKED_UV
+    check_signed_uv();
+#endif
     assert(mmap((void *)0x70000000, 65536, 3, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == (void *)0x70000000);
     assert(mmap((void *)0x30000000, 2 << 20, 3, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == (void *)0x30000000);
     unsigned cases = 0;
@@ -135,7 +164,7 @@ int main(void) {
             if (i % 7 != 2 && (i + 1) % 5 != 1)
                 slots[expected++] = i + 1;
         DRAW_INFLUENCE_MESH(0, &mesh.header, m, m, m, &inf, 1);
-        assert(idx == expected && materials == (n ? 2 : 1) && packets == (expected + 39) / 40);
+        assert(idx == expected && materials == (n ? 2 : 1) && packets == (expected + EXPECTED_CAPACITY - 1) / EXPECTED_CAPACITY);
         cases++;
         if (n <= 100) {
             unsigned first, next;
@@ -149,9 +178,9 @@ int main(void) {
             next = expected - first;
             DRAW_INFLUENCE_MESH(0, &mesh.header, m, m, m, &inf, 1);
             assert(idx == expected && materials == (n ? 3 : 1));
-            assert(packets == (first + 39) / 40 + (next + 39) / 40);
+            assert(packets == (first + EXPECTED_CAPACITY - 1) / EXPECTED_CAPACITY + (next + EXPECTED_CAPACITY - 1) / EXPECTED_CAPACITY);
             for (unsigned i = 0, left = first; left; i++) {
-                unsigned size = left < 40 ? left : 40;
+                unsigned size = left < EXPECTED_CAPACITY ? left : EXPECTED_CAPACITY;
                 assert(submitted[i] == size);
                 left -= size;
             }

@@ -1,4 +1,4 @@
-"""Rebuild both influence mesh placements and run the native packet fixture inside ffx-decomp."""
+"""Rebuild three influence mesh placements and run the native packet fixture inside ffx-decomp."""
 from pathlib import Path
 import struct
 import subprocess
@@ -45,17 +45,18 @@ def verify(cid, offset, tmp):
     run("mipsel-linux-gnu-ld", "-EL", "-T", ld, fixed, "-o", elf)
     run("mipsel-linux-gnu-objcopy", "-O", "binary", "-j", ".text", elf, blob)
     raw = (ROOT / f"build/overlay-audit/overlay-group11-file{cid:05d}.bin").read_bytes()
-    target = signatures(words(raw[offset:offset+2976]))
-    assert tuple(map(len,target)) == (23,153,100)
+    target = signatures(words(raw[offset:offset+(2944 if cid == 9397 else 2976)]))
+    assert tuple(map(len,target)) == ((24,159,97) if cid == 9397 else (23,153,100))
     assert signatures(words(blob.read_bytes())) == target
-    print(f"{cid:05d} matched all 23 call targets, 153 ordered VU operations and 100 vector memory operation/register pairs")
+    print(f"{cid:05d} matched call, COP2 and vector memory streams {tuple(map(len,target))}")
 
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as name:
         tmp = Path(name)
-        for cid,offset in ((9293,0xcf8),(9606,0xd00)):
+        for cid,offset in ((9293,0xcf8),(9606,0xd00),(9397,0x1848)):
             verify(cid,offset,tmp)
-        run("cc", "-O2", "-Iinclude", "-Wno-int-to-pointer-cast", "-Wno-pointer-to-int-cast",
-            HERE / "packets.c", "-o", tmp / "packets")
-        print(run(tmp / "packets"), end="")
+        for flags in ([], ["-DTEST_PACKED_UV"]):
+            run("cc", *flags, "-O2", "-Iinclude", "-Wno-int-to-pointer-cast", "-Wno-pointer-to-int-cast",
+                HERE / "packets.c", "-o", tmp / "packets")
+            print(run(tmp / "packets"), end="")

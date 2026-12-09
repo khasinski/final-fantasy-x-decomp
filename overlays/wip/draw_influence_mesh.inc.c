@@ -39,11 +39,30 @@ static inline void ad(Word *w, unsigned long val, unsigned long reg) {
 #define CLIP(f)                                                                                                        \
     VU0_OP("vsub.xyw $vf30,$vf" #f ",$vf21");                                                                          \
     VU0_OP("vsub.xy $vf30,$vf20,$vf" #f)
-#define WRITE_VERTEX(f, k)                                                                                                    \
-    do {                                                                                                               \
+#ifdef PACKED_SIGNED_UV
+#define TRIANGLES_PER_BANK 20
+/* Build signed 12-bit fixed-point STQ and a zero fourth lane. */
+static inline void load_uv(const u16 uv[2])
+{
+    int s = (s16)uv[0], t = (s16)uv[1];
+    u_long128 sq, tq, packed;
+    MMI_OP3("pextlw", sq, 4096, s);
+    MMI_OP3Z("pextlw", tq, t);
+    MMI_OP3("pextlw", packed, tq, sq);
+    VU0_QMTC2(31, packed);
+    VU0_OP("vitof12.xyzw $vf31,$vf31");
+}
+#define LOAD_FACE_UV(k) load_uv(face->uv[k])
+#else
+#define TRIANGLES_PER_BANK 40
+#define LOAD_FACE_UV(k) \
         st[0] = face->uv[k][0] * (1.0f / 4096.0f);                                                                     \
         st[1] = face->uv[k][1] * (1.0f / 4096.0f);                                                                     \
-        VU0_LQC2(31, 0, st);                                                                                           \
+        VU0_LQC2(31, 0, st);
+#endif
+#define WRITE_VERTEX(f, k)                                                                                                    \
+    do {                                                                                                               \
+        LOAD_FACE_UV(k); \
         VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #f "w");                                                                    \
         VU0_SQC2(31, 0, out);                                                                                          \
         out++;                                                                                                         \
@@ -92,6 +111,9 @@ void DRAW_INFLUENCE_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix norm
     func_0010D4D8(character, -1);
     func_002DA610(0, 0);
     DEPTH_PARAMS(depth, fogColor);
+#ifdef PACKED_SIGNED_UV
+    func_002DA610(0, 0);
+#endif
     ch = func_002DB6D8(2);
     BASE[0].q = 0;
     BASE[0].w[0] = 0x70000006;
@@ -109,9 +131,9 @@ void DRAW_INFLUENCE_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix norm
     BASE[0].w[0] = 0x70000003;
     BASE[1].q = 0;
     ad(BASE + 1, 0x1000000000008002UL, 14);
-    /* Each bank holds 40 GIFtags with room for three ST/RGBAQ/XYZF vertices after each tag. */
+    /* Each bank holds GIFtags with room for three ST/RGBAQ/XYZF vertices after each tag. */
     for (i = 0; i < 2; i++)
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < TRIANGLES_PER_BANK; j++) {
             Word *tag = bank(i) + 1 + 10 * j;
             tag->q = 0;
             ad(tag, 0x303dc00000008003UL, 0x412);
@@ -131,7 +153,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix norm
     VU0_LQC2(16, 48, light);
     base = bank(0);
     base->q = 0;
-    base->w[0] = 0x70000190;
+    base->w[0] = (0x70000000 | TRIANGLES_PER_BANK * 10);
     out = base + 1;
     /* The projection and influence helpers share these four regions of the packet arena. */
     projected = (Vec *)Sg_PacketGetPtr();
@@ -205,12 +227,12 @@ void DRAW_INFLUENCE_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix norm
                     WRITE_VERTEX(22, 0);
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
-                    if (++num == 40) {
+                    if (++num == TRIANGLES_PER_BANK) {
                         kick(ch, base);
                         which ^= 1;
                         base = bank(which);
                         base->q = 0;
-                        base->w[0] = 0x70000190;
+                        base->w[0] = (0x70000000 | TRIANGLES_PER_BANK * 10);
                         out = base + 1;
                         num = 0;
                     }
@@ -222,7 +244,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix norm
                 kick(ch, base);
                 base = bank(which);
                 base->q = 0;
-                base->w[0] = 0x70000190;
+                base->w[0] = (0x70000000 | TRIANGLES_PER_BANK * 10);
                 out = base + 1;
                 num = 0;
             }
