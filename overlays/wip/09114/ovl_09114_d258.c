@@ -79,6 +79,7 @@ typedef union {
     } p;
     AnimationNodeInit particle;
     ResourceNodeInit resource;
+    ResourceCountdown countdown;
     struct {
         void *p0;
         void *p4;
@@ -265,7 +266,7 @@ extern void func_01B18B00(void *);
 extern void func_01B197B8(ComponentTransformInit *);
 extern void func_01B19840(void *);
 extern void func_01B1B070(TransformNodeInit *);
-extern void func_01B1BEE8(void *);
+extern void func_01B1BEE8(ResourceCountdown *);
 extern void func_01B1BF20(ResourceNodeInit *);
 extern void func_01B1C6B0(void *);
 extern void func_01B1C6E8(void *);
@@ -375,10 +376,10 @@ retry:
         m60.resource70.message.object = effect;
         m60.resource70.message.index = 0;
         func_01B1BF20(&m60.resource70.message);
-        m60.p.p0 = effect;
-        m60.p.p4 = 0;
+        m60.countdown.object = effect;
+        m60.countdown.frames = 0;
         effect->flags |= 6;
-        func_01B1BEE8(&m60);
+        func_01B1BEE8(&m60.countdown);
         m60.p.p0 = &D_01B04970;
         m60.p.p4 = D_01B00FB0;
         func_01B16D50(&m60);
@@ -539,9 +540,9 @@ retry:
             m60.resource.index = 1;
             m60.resource.object = effect;
             func_01B1BF20(&m60.resource);
-            m60.p.p0 = effect;
-            m60.p.p4 = 0;
-            func_01B1BEE8(&m60);
+            m60.countdown.object = effect;
+            m60.countdown.frames = 0;
+            func_01B1BEE8(&m60.countdown);
             s8->stateFrames = 0;
             s8->state++;
         }
@@ -920,9 +921,9 @@ retry:
                 message->object = effect;
                 func_01B1BF20(message);
             }
-            m60.p.p0 = effect;
-            m60.p.p4 = 0;
-            func_01B1BEE8(&m60);
+            m60.countdown.object = effect;
+            m60.countdown.frames = 0;
+            func_01B1BEE8(&m60.countdown);
             s8->state++;
         }
         break;
@@ -1063,9 +1064,9 @@ retry:
                 message->object = &D_01B0AB50[3];
                 func_01B1BF20(message);
             }
-            m60.p.p0 = &D_01B0AB50[3];
-            m60.p.p4 = 0;
-            func_01B1BEE8(&m60);
+            m60.countdown.object = &D_01B0AB50[3];
+            m60.countdown.frames = 0;
+            func_01B1BEE8(&m60.countdown);
             s8->state++;
         }
         break;
@@ -1206,9 +1207,9 @@ retry:
                 message->object = &D_01B0AB50[5];
                 func_01B1BF20(message);
             }
-            command->p.p0 = &D_01B0AB50[5];
-            command->p.p4 = 0;
-            func_01B1BEE8(command);
+            command->countdown.object = &D_01B0AB50[5];
+            command->countdown.frames = 0;
+            func_01B1BEE8(&command->countdown);
             s8->state++;
         }
         break;
@@ -1239,9 +1240,9 @@ retry:
                 message->object = effect;
                 func_01B1BF20(message);
             }
-            m60.p.p0 = effect;
-            m60.p.p4 = 0;
-            func_01B1BEE8(&m60);
+            m60.countdown.object = effect;
+            m60.countdown.frames = 0;
+            func_01B1BEE8(&m60.countdown);
             s8->state++;
         }
         break;

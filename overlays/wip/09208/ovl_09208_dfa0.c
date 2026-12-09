@@ -105,33 +105,8 @@ extern void func_01B19000(void *);
 extern void func_01B190A8(void *);
 extern void func_01B1A868(TransformNodeInit *);
 
-typedef struct {
-    u8 pad00[0x1C];
-    void *source;
-    void *position;
-    void *bank6Entry;
-    int w28;
-    u32 flags;
-    int activationValue;
-    int w34;
-} SceneResourceEffect;
-
-typedef struct {
-    SceneResourceEffect *object;
-    void *parent;
-    void *source;
-    void *position;
-    struct Oef2Hdr *resource;
-    int index;
-} SceneResourceInit;
-
-typedef struct {
-    SceneResourceEffect *object;
-    int value;
-} SceneResourceActivation;
-
-extern void func_01B1B6E0(SceneResourceActivation *);
-extern void func_01B1B718(SceneResourceInit *);
+extern void func_01B1B6E0(ResourceCountdown *);
+extern void func_01B1B718(ResourceNodeInit *);
 extern void func_01B1BF88(P6PartArg *);
 extern void func_01B1BFD8(void *);
 extern void func_01B1C0E0(void *);
@@ -186,7 +161,7 @@ extern ScenePositionEffect D_01B07080[2];
 extern SceneEffectGroup D_01B0BC08;
 extern struct Oef2Hdr *D_01B00848;
 extern P6Obj150 D_01B00AB0;
-extern SceneResourceEffect D_01B0B8C0[5];
+extern ResourceNode D_01B0B8C0[5];
 /* Registered by 01B0C710. Its callback dispatches on the state at +0x18. */
 typedef struct {
     u8 pad00[0x18];
@@ -244,8 +219,8 @@ typedef union {
         float offset[4];
     } position;
     P6PartArg particle;
-    SceneResourceActivation activation;
-    SceneResourceInit resource;
+    ResourceCountdown countdown;
+    ResourceNodeInit resource;
     CharacterNodeInit character;
     SceneBonePosition bone;
 } SceneCommand;
@@ -393,16 +368,16 @@ dispatch:
         func_01B0FCC8(&message->tracker);
         func_01B0CD88(&D_01B0BC08, &D_01B06F20, &D_01B06F80,
                       &D_01B06FE0, &D_01B07030, &D_01B07080[0]);
+        message->resource.object = &D_01B0B8C0[0];
         message->resource.parent = &D_01B00CF0;
         message->resource.source = &D_01B00AB0;
+        message->resource.target = &D_01B09140[0];
         message->resource.resource = D_01B00848;
-        message->resource.object = &D_01B0B8C0[0];
-        message->resource.position = &D_01B09140[0];
         message->resource.index = 0;
         func_01B1B718(&message->resource);
-        message->activation.object = &D_01B0B8C0[0];
-        message->activation.value = 0;
-        func_01B1B6E0(&message->activation);
+        message->countdown.object = &D_01B0B8C0[0];
+        message->countdown.frames = 0;
+        func_01B1B6E0(&message->countdown);
         D_01B0B9D8.state = 0xA;
         object->state = 0xAU;
         object->stateFrames = 0;
@@ -625,14 +600,14 @@ dispatch:
             func_01B1BF88(&command.particle);
             command.resource.parent = &D_01B00CF0;
             command.resource.source = &D_01B00AB0;
-            command.resource.position = translation0;
+            command.resource.target = translation0;
             command.resource.resource = D_01B00848;
             command.resource.index = 1;
             command.resource.object = &D_01B0B8C0[1];
             func_01B1B718(&command.resource);
-            command.activation.object = &D_01B0B8C0[1];
-            command.activation.value = 0;
-            func_01B1B6E0(&command.activation);
+            command.countdown.object = &D_01B0B8C0[1];
+            command.countdown.frames = 0;
+            func_01B1B6E0(&command.countdown);
             D_01B0BC08.state = 0xA;
             frame = 0;
             object->stateFrames = 0;
@@ -719,14 +694,14 @@ dispatch:
         func_01B1BF88(&command.particle);
         command.resource.parent = &D_01B00CF0;
         command.resource.source = &D_01B00AB0;
-        command.resource.position = translation0;
+        command.resource.target = translation0;
         command.resource.resource = D_01B00848;
         command.resource.index = 2;
         command.resource.object = &D_01B0B8C0[2];
         func_01B1B718(&command.resource);
-        command.activation.object = &D_01B0B8C0[2];
-        command.activation.value = 0;
-        func_01B1B6E0(&command.activation);
+        command.countdown.object = &D_01B0B8C0[2];
+        command.countdown.frames = 0;
+        func_01B1B6E0(&command.countdown);
         frame = 0;
         object->stateFrames = 0;
         goto incrementState;
@@ -753,16 +728,16 @@ dispatch:
             command.particle.heap = &D_01B1E340;
             command.particle.idx = 6;
             func_01B1BF88(&command.particle);
+            command.resource.object = &D_01B0B8C0[4];
             command.resource.parent = &D_01B00CF0;
             command.resource.source = &D_01B00AB0;
-            command.resource.position = &D_01B07080[0];
+            command.resource.target = &D_01B07080[0];
             command.resource.resource = D_01B00848;
             command.resource.index = 5;
-            command.resource.object = &D_01B0B8C0[4];
             func_01B1B718(&command.resource);
-            command.activation.object = &D_01B0B8C0[4];
-            command.activation.value = 0;
-            func_01B1B6E0(&command.activation);
+            command.countdown.object = &D_01B0B8C0[4];
+            command.countdown.frames = 0;
+            func_01B1B6E0(&command.countdown);
             goto advanceState;
         }
         break;
@@ -800,16 +775,16 @@ dispatch:
         command.particle.idx = 0;
         command.particle.transform = particleTransform3;
         func_01B1BF88(&command.particle);
+        command.resource.object = &D_01B0B8C0[3];
         command.resource.parent = &D_01B00CF0;
         command.resource.source = particleTransform3;
-        command.resource.position = D_01B00A20;
+        command.resource.target = D_01B00A20;
         command.resource.resource = D_01B00848;
         command.resource.index = 3;
-        command.resource.object = &D_01B0B8C0[3];
         func_01B1B718(&command.resource);
-        command.activation.object = &D_01B0B8C0[3];
-        command.activation.value = 0;
-        func_01B1B6E0(&command.activation);
+        command.countdown.object = &D_01B0B8C0[3];
+        command.countdown.frames = 0;
+        func_01B1B6E0(&command.countdown);
         frame = 0;
         object->stateFrames = 0;
         goto incrementState;

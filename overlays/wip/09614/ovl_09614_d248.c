@@ -1,5 +1,6 @@
 #include "../../model_light_fade.h"
 #include "../../scene_translation.h"
+#include "../../effect_resource_nodes.h"
 /* Group 11 effect 09614. State controller at 0x01B0D248. */
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
@@ -80,16 +81,6 @@ typedef struct {
     void *p64;
 } Obj6AD0;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void *source;
-    void *position;
-    void *bank6Entry;
-    s32 w28;
-    u32 flags;
-    u8 pad30[4];
-    s32 w34;
-} ResourceEffect; /* 0x38 */
 
 typedef struct {
     ComponentTransformNode *object;
@@ -99,15 +90,6 @@ typedef struct {
     Rot30 *rotation;
     Node30 *scale;
 } TransformLinkMessage;
-
-typedef struct {
-    ResourceEffect *object;
-    void *parent;
-    void *source;
-    void *position;
-    struct Oef2Hdr *resource;
-    s32 resourceIndex;
-} EffectResourceMessage;
 
 /* 01B1B5E8 indexes both tables with the same particle program number. */
 typedef struct {
@@ -137,6 +119,7 @@ typedef struct {
     s32 flag;
 } EffectFlagMessage;
 
+extern ResourceNode D_01B0AB50[6];
 extern void Ch_MotionSetHokan(struct Chr *, s32);
 extern void func_0014D3F0(s32, s32, s32);
 extern s32 func_001CE050(s32, s32);
@@ -186,8 +169,8 @@ extern void func_01B17578(void *);
 extern void func_01B18230(TransformLinkMessage *);
 extern void func_01B182B8(void *);
 extern void func_01B19AE8(void *);
-extern void func_01B1A960(void *);
-extern void func_01B1A998(EffectResourceMessage *);
+extern void func_01B1A960(ResourceCountdown *);
+extern void func_01B1A998(ResourceNodeInit *);
 extern void func_01B1B128(void *);
 extern void func_01B1B160(void *);
 extern void func_01B1B208(ParticleStartMessage *);
@@ -233,12 +216,6 @@ extern ParticleInstance D_01B066D0[];
 extern ParticleInstance D_01B068D0;
 extern ParticleInstance D_01B069D0;
 extern Obj6AD0 D_01B06AD0;
-extern ResourceEffect D_01B0AB50;
-extern ResourceEffect D_01B0AB88;
-extern ResourceEffect D_01B0ABC0;
-extern ResourceEffect D_01B0ABF8;
-extern ResourceEffect D_01B0AC30;
-extern ResourceEffect D_01B0AC68;
 extern s32 D_01B0ACC0;
 extern u8 D_01B1D5C0[];
 extern ParticleDefinitionTable *D_01B1D5EC;
@@ -286,7 +263,8 @@ typedef union {
         TransformLinkMessage link;
     } m70link;
     ParticleStartMessage particle;
-    EffectResourceMessage a9;
+    ResourceCountdown countdown;
+    ResourceNodeInit a9;
     EffectFlagMessage flagMessage;
     struct {
         u8 pad00[0x10];
@@ -329,7 +307,7 @@ typedef union {
     } m70;
     struct {
         u8 pad00[0x10];
-        EffectResourceMessage message;
+        ResourceNodeInit message;
     } m70a;
     struct {
         u8 pad00[0x10];
@@ -359,16 +337,16 @@ static inline void setTransformLink(TransformLinkMessage *link, ComponentTransfo
     link->scale = scale;
 }
 
-static inline void setEffectResource(EffectResourceMessage *message, ResourceEffect *object,
+static inline void setEffectResource(ResourceNodeInit *message, ResourceNode *object,
                                      void *parent, void *source, void *position,
                                      struct Oef2Hdr *resource, s32 index)
 {
     message->object = object;
     message->parent = parent;
     message->source = source;
-    message->position = position;
+    message->target = position;
     message->resource = resource;
-    message->resourceIndex = index;
+    message->index = index;
 }
 
 static inline void setParticleStart(ParticleStartMessage *message, ParticleInstance *object,
@@ -446,13 +424,13 @@ retry:
         D_01B04C80.translation[0] = 0.0f;
         D_01B04C80.translation[1] = -50.0f;
         D_01B04C80.translation[2] = 70.0f;
-        setEffectResource(&m60.m70a.message, &D_01B0AB50, &D_01B00F70, D_01B00D30, D_01B00CA0,
+        setEffectResource(&m60.m70a.message, &D_01B0AB50[0], &D_01B00F70, D_01B00D30, D_01B00CA0,
                           D_01B00960, 0);
         func_01B1A998(&m60.m70a.message);
-        D_01B0AB50.flags |= 6;
-        m60.p.p0 = &D_01B0AB50;
-        m60.p.p4 = NULL;
-        func_01B1A960(&m60);
+        D_01B0AB50[0].flags |= 6;
+        m60.countdown.object = &D_01B0AB50[0];
+        m60.countdown.frames = 0;
+        func_01B1A960(&m60.countdown);
         m60.p.p0 = &D_01B04970;
         m60.p.p4 = D_01B00FB0;
         func_01B15D58(&m60);
@@ -607,12 +585,12 @@ retry:
             m60.particle.particleData = D_01B1D5C0;
             m60.particle.index = 1;
             func_01B1B208(&command->particle);
-            setEffectResource(&command->a9, &D_01B0AB88, &D_01B00F70, &D_01B05210[1], D_01B00CA0,
+            setEffectResource(&command->a9, &D_01B0AB50[1], &D_01B00F70, &D_01B05210[1], D_01B00CA0,
                               D_01B00960, 1);
             func_01B1A998(&command->a9);
-            command->p.p0 = &D_01B0AB88;
-            m60.p.p4 = NULL;
-            func_01B1A960(command);
+            command->countdown.object = &D_01B0AB50[1];
+            m60.countdown.frames = 0;
+            func_01B1A960(&command->countdown);
             s->timer = 0;
             s->state++;
         }
@@ -753,15 +731,15 @@ retry:
             m90 = &D_01B042B0;
             func_01B111B8(&m90);
             m60.a9.parent = &D_01B00F70;
-            m60.a9.object = &D_01B0ABC0;
-            m60.a9.position = &D_01B04C80;
+            m60.a9.object = &D_01B0AB50[2];
+            m60.a9.target = &D_01B04C80;
             m60.a9.source = D_01B00D30;
             m60.a9.resource = D_01B00960;
-            m60.a9.resourceIndex = 2;
+            m60.a9.index = 2;
             func_01B1A998(&m60.a9);
-            m60.p.p0 = &D_01B0ABC0;
-            m60.p.p4 = NULL;
-            func_01B1A960(&m60);
+            m60.countdown.object = &D_01B0AB50[2];
+            m60.countdown.frames = 0;
+            func_01B1A960(&m60.countdown);
             m94 = &D_01B061D0;
             func_01B1B360(&m94);
             s->timer = 0;
@@ -901,16 +879,16 @@ retry:
             m60.color.step = 1.0f / 30.0f;
             m60.color.repetitions = 1;
             func_01B11B78(&m60.color);
-            m60.a9.object = &D_01B0ABF8;
+            m60.a9.object = &D_01B0AB50[3];
             m60.a9.parent = &D_01B00F70;
             m60.a9.source = D_01B00D30;
             m60.a9.resource = D_01B00960;
-            m60.a9.position = &D_01B04C80;
-            m60.a9.resourceIndex = 3;
+            m60.a9.target = &D_01B04C80;
+            m60.a9.index = 3;
             func_01B1A998(&m60.a9);
-            m60.p.p0 = &D_01B0ABF8;
-            m60.p.p4 = NULL;
-            func_01B1A960(&m60);
+            m60.countdown.object = &D_01B0AB50[3];
+            m60.countdown.frames = 0;
+            func_01B1A960(&m60.countdown);
             s->state++;
         }
         break;
@@ -1042,16 +1020,16 @@ retry:
     case 93:
         if (s->timer >= 53) {
             register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
-            command->a9.object = &D_01B0AC68;
             m60.a9.parent = &D_01B00F70;
             m60.a9.source = &D_01B05210[0];
-            m60.a9.position = D_01B00CA0;
+            m60.a9.target = D_01B00CA0;
+            command->a9.object = &D_01B0AB50[5];
             m60.a9.resource = D_01B00960;
-            m60.a9.resourceIndex = 5;
+            m60.a9.index = 5;
             func_01B1A998(&command->a9);
-            command->p.p0 = &D_01B0AC68;
-            m60.p.p4 = NULL;
-            func_01B1A960(command);
+            command->countdown.object = &D_01B0AB50[5];
+            m60.countdown.frames = 0;
+            func_01B1A960(&command->countdown);
             s->state++;
         }
         break;
@@ -1072,16 +1050,16 @@ retry:
             m60.particle.particleData = D_01B1D5C0;
             m60.particle.index = 8;
             func_01B1B208(&command->particle);
-            command->a9.object = &D_01B0AC30;
+            command->a9.object = &D_01B0AB50[4];
             m60.a9.parent = &D_01B00F70;
             m60.a9.source = &D_01B05210[0];
-            m60.a9.position = D_01B00CA0;
+            m60.a9.target = D_01B00CA0;
             m60.a9.resource = D_01B00960;
-            m60.a9.resourceIndex = 4;
+            m60.a9.index = 4;
             func_01B1A998(&command->a9);
-            command->p.p0 = &D_01B0AC30;
-            m60.p.p4 = NULL;
-            func_01B1A960(command);
+            command->countdown.object = &D_01B0AB50[4];
+            m60.countdown.frames = 0;
+            func_01B1A960(&command->countdown);
             s->state++;
         }
         break;
