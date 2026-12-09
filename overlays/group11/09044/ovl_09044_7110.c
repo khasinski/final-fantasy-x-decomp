@@ -1,4 +1,5 @@
 #include "p3_overlay.h"
+#include "p3_mesh_geometry.h"
 #include "vu0.h"
 
 typedef unsigned long u_long64;
@@ -23,12 +24,6 @@ typedef struct S7110A0 {
     S7110Sub sub;
 } S7110A0;
 
-typedef struct S7110Tri {
-    u16 i0;
-    u16 i1;
-    u16 i2;
-    u8 pad06[22];
-} S7110Tri; /* size 28 */
 
 void func_002B56D8(void *mat, void *a1, void *a2);
 float func_002B3DB0(float f);
@@ -48,7 +43,7 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
         do {
         S7110Mesh *mesh = sub->mesh;
         u8 *vsrc = (u8 *)mesh + mesh->u08;
-        u8 *sec;
+        P3MeshGroup *group;
 
         func_002B56D8(mat, a3, sub->p04);
         {
@@ -96,23 +91,23 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
             register u32 off4 __asm__("$6") = mesh->u04;
             /* DEBT(REG): The first packet type is compared with the literal 16 in t0. */
             register s32 c16 __asm__("$8") = 16;
-            sec = (u8 *)mesh + off4;
+            group = (P3MeshGroup *)((u8 *)mesh + off4);
             /* DEBT(ORDER): Keep the outer index live before testing the first packet type. */
             __asm__ volatile("" : "+r"(i));
-            if (*(s8 *)(sec + 1) != c16) {
+            if (group->type != c16) {
                 goto next_i;
             }
         }
         do {
-            S7110Tri *tri = (S7110Tri *)(sec + 32);
+            P3MeshFace *tri = (P3MeshFace *)(group + 1);
             s32 j;
 
-            for (j = 0; j < *(s16 *)(sec + 2); tri++, tri_idx++, j++) {
+            for (j = 0; j < group->count; tri++, tri_idx++, j++) {
                 /* DEBT(REG): The face lookup and eviction paths share the map pointer in t2. */
                 register s16 *tbl __asm__("$10") = a1->map;
                 if (tbl[tri_idx] == -1) {
-                    u32 i0 = tri->i0;
-                    u32 i1 = tri->i1;
+                    u32 i0 = tri->vertex[0];
+                    u32 i1 = tri->vertex[1];
                     /* DEBT(REG): The indexed vertex loads form their addresses from the transformed buffer in t0. */
                     register float (*vb)[4] __asm__("$8");
                     /* DEBT(REG): The third vertex index is scaled in a0 while loading the first two heights. */
@@ -133,7 +128,7 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
                     vb = vbuf;
                     i0 <<= 4;
                     i1 <<= 4;
-                    i2 = tri->i2;
+                    i2 = tri->vertex[2];
                     v0 = (float *)((u8 *)vb + i0);
                     v1 = (float *)((u8 *)vb + i1);
                     y0 = v0[1];
@@ -222,9 +217,9 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
                     }
                 }
             }
-            sec = (u8 *)tri;
+            group = (P3MeshGroup *)tri;
             {
-                s32 b1 = *(s8 *)(sec + 1);
+                s32 b1 = group->type;
                 /* DEBT(REG): The next packet header is compared with 16 in a2. */
                 register s32 c16_end __asm__("$6");
                 c16_end = 16;

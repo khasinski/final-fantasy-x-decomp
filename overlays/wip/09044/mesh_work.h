@@ -2,6 +2,7 @@
 #define FFX_WIP_MESH_WORK_H
 
 #include "common.h"
+#include "../../p3_mesh_geometry.h"
 #include "vu0.h"
 typedef unsigned long U64;
 typedef float Vec[4] __attribute__((aligned(16)));
@@ -19,18 +20,8 @@ typedef struct {
     s16 faces, nvertices, nnormals;
     u8 blend0, blend1;
 } Mesh;
-typedef struct {
-    u8 flags;
-    s8 type;
-    s16 count;
-    u32 color, tex0lo, tex0hi;
-    u8 pad[16];
-} Group;
-typedef struct {
-    u16 vertex[3], spare;
-    u32 uv[3];
-    u16 normal[3], unused;
-} Face;
+typedef P3MeshGroup Group;
+typedef P3MeshFace Face;
 typedef struct {
     Vec xyz;
     u32 extras[3], fog;
