@@ -6,7 +6,7 @@ typedef float Vector[4];
 typedef Vector Matrix[4];
 
 typedef struct {
-    int reserved, packets, vertices;
+    int reserved, packet_offset, vertex_offset;
 } Mesh;
 
 typedef struct {
@@ -17,8 +17,10 @@ typedef struct {
 
 typedef struct {
     u8 pad00[4], count, pad05[11];
-    MeshInstance instances[1];
+    MeshInstance instances[0];
 } Model;
+
+enum { TRIANGLE_PACKET = 16, END_PACKET = -1 };
 
 typedef struct {
     s8 reserved, type;
@@ -32,17 +34,17 @@ typedef struct {
 } Triangle;
 
 typedef struct {
-    Matrix inverse, matrix;
+    Matrix world_to_mesh, mesh_to_world;
     Vector direction, origin, local_direction, local_origin;
     int padC0;
     MeshInstance *instance;
     Packet *packet;
     Mesh *mesh;
-    float distance;
+    float selected_parameter;
     int hit;
     s16 triangles;
     u8 remaining;
-    s8 nearest;
+    s8 select_minimum;
     int padDC;
 } Trace;
 
@@ -80,7 +82,7 @@ static __inline__ int negative_x(void)
     DOT_NORMAL("vf28", "vf28", "vf28"); \
 } while (0)
 
-int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, int nearest)
+int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, int select_minimum)
 {
     Trace *trace = func_002B3888(sizeof(Trace));
     /* DEBT(REG): Keep out in $22 for the value result. */
@@ -89,11 +91,11 @@ int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, in
     trace->instance = model->instances;
     trace->remaining = model->count;
     trace->hit = 0;
-    trace->nearest = nearest;
-    if (nearest)
-        trace->distance = 1.0f;
+    trace->select_minimum = select_minimum;
+    if (select_minimum)
+        trace->selected_parameter = 1.0f;
     else
-        trace->distance = -1.0f;
+        trace->selected_parameter = -1.0f;
     func_002DD0B0(trace->direction, direction);
     trace->direction[3] = 0.0f;
     func_002DD0B0(trace->origin, origin);
@@ -102,32 +104,27 @@ int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, in
     while (trace->remaining) {
         Mesh *mesh = trace->instance->mesh;
         trace->mesh = mesh;
-        trace->packet = (Packet *)((u8 *)mesh + mesh->packets);
-        vertices = (Vector *)((u8 *)mesh + mesh->vertices);
-        func_002DD0C0(trace->matrix, *trace->instance->matrix);
-        func_002DCF48(trace->inverse, trace->matrix);
-        func_002DCE08(trace->local_direction, trace->inverse, trace->direction);
-        func_002DCE08(trace->local_origin, trace->inverse, trace->origin);
+        trace->packet = (Packet *)((u8 *)mesh + mesh->packet_offset);
+        vertices = (Vector *)((u8 *)mesh + mesh->vertex_offset);
+        func_002DD0C0(trace->mesh_to_world, *trace->instance->matrix);
+        func_002DCF48(trace->world_to_mesh, trace->mesh_to_world);
+        func_002DCE08(trace->local_direction, trace->world_to_mesh, trace->direction);
+        func_002DCE08(trace->local_origin, trace->world_to_mesh, trace->origin);
         VU0_LQC2(1, 0, trace->local_direction);
         VU0_LQC2(2, 0, trace->local_origin);
-        VU0_LQC2(9, 0, trace->matrix);
-        VU0_LQC2(10, 16, trace->matrix);
-        VU0_LQC2(11, 32, trace->matrix);
-        VU0_LQC2(12, 48, trace->matrix);
+        VU0_LQC2(9, 0, trace->mesh_to_world);
+        VU0_LQC2(10, 16, trace->mesh_to_world);
+        VU0_LQC2(11, 32, trace->mesh_to_world);
+        VU0_LQC2(12, 48, trace->mesh_to_world);
 
         {
-            /* DEBT(REG): Keep packet_type in $10 for the test (packet->type != packet_type). */
-            register int packet_type __asm__("$10") = 16;
-            /* DEBT(REG): Keep terminator in $9 for the value -1. */
-            register int terminator __asm__("$9") = -1;
-            /* DEBT(ORDER): Keep packet_type, terminator live across this point. */
-            __asm__("" : "+r"(packet_type), "+r"(terminator));
+            int packet_type = TRIANGLE_PACKET;
+            int terminator = END_PACKET;
             do {
                 /* DEBT(REG): Keep left in $4 for the assignment from trace->triangles. */
                 register s16 left __asm__("$4");
                 Packet *packet = trace->packet;
-                /* DEBT(REG): Keep triangle in $8 for the assignment to trace->packet. */
-                register Triangle *triangle __asm__("$8") = (Triangle *)(packet + 1);
+                Triangle *triangle = (Triangle *)(packet + 1);
                 if (packet->type != packet_type)
                     goto done;
                 trace->triangles = packet->triangles;
@@ -150,6 +147,7 @@ int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, in
                     DOT_NORMAL("vf28", "vf3", "vf7");
                     DOT_NORMAL("vf28", "vf2", "vf28");
                     VU0_OP("vsub.x $vf28, $vf28, $vf7");
+                    /* The hit is local_origin minus Q times local_direction. */
                     VU0_OP("vdiv Q, $vf28x, $vf29x");
                     VU0_OP("vsub.xyz $vf29, $vf3, $vf5");
                     VU0_OP("vnop");
@@ -174,9 +172,11 @@ int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, in
                         goto next;
                     EDGE_TEST("vf29");
                     sign = negative_x();
-                    mode = trace->nearest;
+                    mode = trace->select_minimum;
                     if (sign)
                         goto next;
+                    /* VU writes only x. Reloading and storing this quadword preserves
+                       the hit flag and traversal counters in its upper lanes. */
                     VU0_LQC2(31, 208, trace);
                     VU0_OP("vsubq.x $vf30, $vf31, Q");
                     sign = negative_x();
@@ -203,8 +203,6 @@ next:
                     __asm__ volatile("" ::: "memory");
                     triangle++;
                     left = trace->triangles;
-                    /* DEBT(ORDER): Keep left live across this point. */
-                    __asm__("" : "+r"(left));
                     trace->triangles = --left;
                 }
                 trace->packet = (Packet *)triangle;
