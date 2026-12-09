@@ -1199,12 +1199,12 @@ retry:
             Msg60 *command = &m60;
             {
                 ResourceNodeInit *message = &command->resource;
+                message->object = &D_01B0AB50[5];
                 message->parent = &D_01B00F70;
                 message->source = p5210;
                 message->target = D_01B00CA0;
                 message->resource = D_01B00960;
                 message->index = 5;
-                message->object = &D_01B0AB50[5];
                 func_01B1BF20(message);
             }
             command->countdown.object = &D_01B0AB50[5];
@@ -1217,19 +1217,20 @@ retry:
     case 94:
         if (s8->stateFrames >= 60) {
             ResourceNode *effect = &D_01B0AB50[4];
+            AnimationNodeInit *message = &m60.particle;
             D_01B04CD0.translation[1] = 2.5f;
             D_01B04DC0[1].vector[3] = 0.122499995f;
             D_01B04DC0[1].vector[2] = 1.0f;
-            m60.particle.object = &D_01B061D0[0];
-            m60.particle.parent = D_01B00FB0;
-            m60.particle.resource = D_01B1EB7C;
-            m60.particle.data = D_01B1EB50;
-            m60.particle.index = 8;
+            message->object = &D_01B061D0[0];
+            message->parent = D_01B00FB0;
+            message->resource = D_01B1EB7C;
+            message->data = D_01B1EB50;
+            message->index = 8;
             p5210->position = p4cd0;
             D_01B04DC0[1].vector[0] = 1.0f;
             D_01B04DC0[1].vector[1] = 1.0f;
-            m60.particle.transform = p5210;
-            func_01B1C790(&m60.particle);
+            message->transform = p5210;
+            func_01B1C790(message);
             {
                 ResourceNodeInit *message = &m60.resource;
                 message->parent = &D_01B00F70;
