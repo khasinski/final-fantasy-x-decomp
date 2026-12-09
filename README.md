@@ -15,12 +15,12 @@ in the denominator until individually verified.
 |---|---:|---:|---:|---|
 | Main ELF | 1 | 100.00% | 11,399 / 11,399 | 213 functions, 112 KB (`INCLUDE_HASM`) |
 | Completed overlays | 405 | 100% | 405 / 584 fully matched | none |
-| Partially decompiled overlays | 179 | 85.86% | 173 of them have only VU0/MMI code left (proven handwritten parts excluded); 83.05% of distinct decompilable overlay bytes are C | 1.49 MB proven handwritten (131 copies of a resident handwritten function + VU0/MMI functions with repeated trapping arithmetic) |
+| Partially decompiled overlays | 179 | 87.14% | 173 of them have only VU0/MMI code left (proven handwritten parts excluded); 83.09% of distinct decompilable overlay bytes are C | 1.58 MB proven handwritten: copies of resident handwritten functions, plus functions whose own instructions prove asm (see `docs/ASM_POLICY.md`) |
 | IOP (`IOPSOUND.IRX`) | 1 (+24 SDK) | 100% | 422 / 422 functions in C. The full 90,240-byte `.text` matches, including 67 SDK import stubs. | 24 Sony SDK modules |
 | VU1 (`.vutext`) | 2 | 100% | 1,788 / 1,788 insns (14.0 KB microcode, built from `vu/*.vsm`) | none |
 
-**About 87.98% of known EE code** is C by code size across Main ELF + 584 battle-effect overlays (proven handwritten assembly left out).
-Across all 584 overlays, C matches **86.62%** after excluding the proven assembly (86.44% of all overlay code). Another 2,259,040 bytes flagged by the VU0/MMI heuristic remain open (235,412 distinct bytes).
+**About 95.65% of known EE code** is C by code size across Main ELF + 584 battle-effect overlays (proven handwritten assembly left out).
+Across all 584 overlays, C matches **95.11%** after excluding the proven assembly (86.44% of all overlay code). Another 713,336 bytes flagged by the VU0/MMI heuristic remain open (204,344 distinct bytes).
 Overlay sizes and function counts are estimates; shared code counts in each overlay. See the [IOP & VU1 inventory](docs/IOP_VU_INVENTORY.md) and visual [code map](docs/codemap.svg).
 
 Resident C-body coverage includes routines with handwritten sequences explicitly marked `DEBT(FAKE)` in source.

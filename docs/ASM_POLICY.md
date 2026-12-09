@@ -64,7 +64,9 @@ In the battle-effect overlays `tools/overlay_map.py` marks an OPEN function as p
 (`HANDWRITTEN`, outside every denominator) in two cases: it is a byte-identical placement of a resident function from
 `config/handwritten.txt` (`overlays/handwritten_aliases.json`), or its own bytes show it is assembly as a whole, i.e.
 at least 3 trapping `add`/`addi`/`sub` instructions (which `ee-gcc` never emits; one alone may be a line of inline asm)
-and at least 25% VU0/MMI/trapping instructions. Everything else flagged by instruction class stays in the denominator.
+and at least 25% VU0/MMI/trapping instructions, or a branch jumps into the delay slot of another branch (gcc puts
+every label in front of a whole branch/delay pair; no C-matched overlay function and no resident C function does
+this). Everything else flagged by instruction class stays in the denominator.
 
 Evidence that a function is handwritten, beyond the instruction classes above: instructions `ee-gcc` never emits
 (`add`/`addi`/`sub` with overflow traps, which spimdisasm marks as `handwritten instruction`), the kernel registers
