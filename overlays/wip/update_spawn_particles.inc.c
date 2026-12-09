@@ -1,28 +1,5 @@
-#include "common.h"
+#include "p6_overlay.h"
 #include "vu0.h"
-
-typedef struct Node Node;
-struct Node {
-    void (**vtable)(void *);
-    u8 pad04[0x04];
-    Node *next;
-    u8 pad0C[0x04];
-    Node *child;
-    u8 pad14[0x06];
-    u8 flag1A;
-    u8 pad1B[0x05];
-    float pos20[4];
-    u8 pad30[0x70];
-    float matA0[12];
-    float posD0[4];
-};
-
-typedef struct {
-    Node *node;
-    u8 flag4;
-    u8 flag5;
-    u8 pad06[0x0A];
-} UpdateArg;
 
 typedef struct {
     u16 frame;
@@ -67,10 +44,13 @@ typedef struct {
 } Particle;
 
 typedef struct {
-    u8 pad00[0x24];
+    P6Node node;
+    u16 capacity, stride;
+    Particle *storage;
     Particle *p[2];
     u16 n[2];
-    u8 pad30[0x10];
+    u16 writeIndex, used, readIndex;
+    u8 pad36[0x0A];
     float v40[4];
     float velocity[4];
     Anim *anims[2];
@@ -130,7 +110,7 @@ static inline int anim_step(AnimSt *st, Anim *anim, Spr *spr)
     return 1;
 }
 
-void UPDATE_PARTICLES(UpdateArg *arg)
+void UPDATE_PARTICLES(P6Iter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
@@ -141,33 +121,33 @@ void UPDATE_PARTICLES(UpdateArg *arg)
     float sc[4];
     u8 padE0[32];
     State *kill_arg;
-    Node *node;
+    P6Node *node;
     State *st;
     s32 k;
     s32 i;
 
-    node = arg->node;
-    if (node->flag1A == arg->flag5) {
-        arg->flag4 = 0;
+    node = arg->cur;
+    if (node->mark == arg->mark) {
+        arg->done = 0;
     } else {
-        Node *cur = node->child;
+        P6Node *cur = node->last;
         if (cur != node) {
             do {
-                arg->node = cur;
-                cur = cur->next;
-                ((void (*)(void *))arg->node->vtable[7])(arg);
+                arg->cur = cur;
+                cur = cur->prev;
+                arg->cur->vt->fn[7](arg);
             } while (cur != node);
         }
-        arg->node = node;
-        node->flag1A = arg->flag5;
-        arg->flag4 = 1;
+        arg->cur = node;
+        node->mark = arg->mark;
+        arg->done = 1;
     }
 
-    if (!(arg->flag4 & 1)) {
+    if (!(arg->done & 1)) {
         return;
     }
 
-    st = (State *)arg->node;
+    st = (State *)arg->cur;
     if (st->age < 0.5f) {
         spawn.n = (func_001ACEA0() & 31) + 16;
         spawn.obj = st;
