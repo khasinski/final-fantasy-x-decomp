@@ -684,15 +684,12 @@ retry:
                 m->blur.transform = &D_01B00AC0;
                 m50.blur.object = p6e50;
                 func_01B0F020(&m->blur);
-                p6e50->fade.currentColor[0] = 64.0f;
-                p6e50->fade.currentColor[1] = 64.0f;
+                p6e50->fade.targetColor[3] = p6e50->fade.currentColor[0] =
+                    p6e50->fade.currentColor[1] = p6e50->fade.currentColor[2] = 64.0f;
                 p6e50->fade.currentColor[3] = 0.0f;
-                p6e50->fade.targetColor[0] = 128.0f;
-                p6e50->fade.targetColor[1] = 128.0f;
-                p6e50->fade.targetColor[2] = 128.0f;
-                p6e50->fade.targetColor[3] = 64.0f;
                 p6e50->fade.currentScalar = 1.0f;
-                p6e50->fade.currentColor[2] = 64.0f;
+                p6e50->fade.targetColor[0] = p6e50->fade.targetColor[1] =
+                    p6e50->fade.targetColor[2] = 128.0f;
                 p6e50->fade.targetScalar = 0.9f;
                 m50.colorFade.object = p6e50;
                 m50.colorFade.mode = 0;
