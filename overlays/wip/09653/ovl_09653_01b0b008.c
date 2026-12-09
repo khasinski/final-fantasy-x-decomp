@@ -8,8 +8,8 @@ typedef struct {
     u8 pad00[0x18];
     u32 state;      /* 0x18 */
     u8 pad1C[0x18];
-    s32 w34;        /* 0x34 */
-    s32 w38;        /* 0x38 */
+    s32 totalFrames;        /* 0x34 */
+    s32 stateFrames;        /* 0x38 */
 } ObjB008;
 
 typedef struct {
@@ -523,12 +523,12 @@ next_chr:
         /* fallthrough */
     }
     case 411:
-        s3->w38 = 0;
+        s3->stateFrames = 0;
         s3->state++;
         /* fallthrough */
     case 412:
         p71e0->f38 -= 1.0f;
-        if (s3->w38 >= 40) {
+        if (s3->stateFrames >= 40) {
             s3->state++;
         }
         break;
@@ -592,6 +592,6 @@ next_chr:
     }
     }
 
-    s3->w38++;
-    s3->w34++;
+    s3->stateFrames = (s32)((u32)s3->stateFrames + 1U);
+    s3->totalFrames = (s32)((u32)s3->totalFrames + 1U);
 }
