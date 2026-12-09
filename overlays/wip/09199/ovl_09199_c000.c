@@ -1,4 +1,5 @@
 #include "../../color_transition.h"
+#include "../../color_and_scalar_fade.h"
 #include "../../character_node_init.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
@@ -135,7 +136,7 @@ extern void func_01B0FCC8(void *);
 extern void func_01B0FD50(void *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
-extern void func_01B10410(void *);
+extern void func_01B10410(ColorAndScalarFade *);
 extern void func_01B10498(void *);
 extern void func_01B10690(ColorTransitionMessage *);
 extern void func_01B106E0(ColorTransitionMessage *);
@@ -151,7 +152,14 @@ extern void func_01B11BC0(void *);
 extern void func_01B11CC8(void *);
 extern void func_01B148C0(void *);
 extern void func_01B149F0(void *);
-extern void func_01B14AD0(void *);
+typedef struct {
+    Fog6D30 *object;
+    s32 mode;
+    float rate;
+    float alpha;
+} LightFadeWithAlpha;
+
+extern void func_01B14AD0(LightFadeWithAlpha *);
 extern void func_01B15578(void *);
 extern void func_01B15A48(void *);
 
@@ -181,6 +189,8 @@ typedef union {
     CharacterNodeInit character;
     BonePositionMessage bonePosition;
     ColorTransitionMessage color;
+    ColorAndScalarFade colorFade;
+    LightFadeWithAlpha lightFade;
     struct {
         void *p0;
         s32 w4;
@@ -801,11 +811,11 @@ retry:
             p6e30->f3C = 64.0f;
             p6e30->f60 = 1.0f;
             p6e30->f64 = 0.9f;
-            m->d8.p0 = p6e30;
-            m->d8.w4 = 0;
-            m->d8.f8 = 1.0f / 29.0f;
-            m->d8.fC = 1.0f / 29.0f;
-            func_01B10410(m);
+            m->colorFade.object = p6e30;
+            m->colorFade.mode = 0;
+            m->colorFade.colorRate = 1.0f / 29.0f;
+            m->colorFade.scalarRate = 1.0f / 29.0f;
+            func_01B10410(&m->colorFade);
             s7->w2C = 0;
             s7->state++;
         }
@@ -918,11 +928,11 @@ retry:
         p6d30->f38 = 1.0f;
         p6d30->f34 = 1.0f;
         p6d30->f30 = 1.0f;
-        m50.d8.p0 = p6d30;
-        m50.d8.w4 = 0;
-        m50.d8.f8 = 0.1f;
-        m50.d8.fC = 1.0f;
-        func_01B14AD0(m);
+        m50.lightFade.object = p6d30;
+        m50.lightFade.mode = 0;
+        m50.lightFade.rate = 0.1f;
+        m50.lightFade.alpha = 1.0f;
+        func_01B14AD0(&m->lightFade);
         mE8 = p6ff0;
         func_01B11CC8(&mE8);
         mEC = p6ff0;
@@ -933,6 +943,6 @@ retry:
     }
     }
 
-    s7->w2C++;
-    s7->w28++;
+    s7->w2C = (s32)((u32)s7->w2C + 1U);
+    s7->w28 = (s32)((u32)s7->w28 + 1U);
 }

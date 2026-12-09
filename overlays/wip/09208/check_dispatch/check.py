@@ -14,8 +14,7 @@ def run(*args):
     return subprocess.check_output(args, cwd=ROOT, text=True)
 
 
-def rebuild(tmp):
-    source = ROOT / "overlays/wip/09208/ovl_09208_dfa0.c"
+def rebuild(tmp, source=ROOT / "overlays/wip/09208/ovl_09208_dfa0.c", entry=ENTRY):
     unit, fixed, ld, elf, blob = [tmp / n for n in ("unit.o", "fixed.o", "unit.ld", "unit.elf", "text.bin")]
     run("tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc", "-O2", "-G0", "-g0",
         "-Iinclude", "-Ioverlays", "-c", source, "-o", unit)
@@ -26,7 +25,7 @@ def rebuild(tmp):
         name = line.split()[-1]
         address = "0x" + name.split("_")[1] if re.fullmatch(r"(D|func)_[0-9A-F]{8}", name) else symbols[name]
         resolvers.append(f"{name} = {address};")
-    ld.write_text(f"SECTIONS {{ . = {ENTRY:#x}; .text : {{ *(.text) }} .rodata : {{ *(.rodata*) }} /DISCARD/ : {{ *(*) }} }}\n"
+    ld.write_text(f"SECTIONS {{ . = {entry:#x}; .text : {{ *(.text) }} .rodata : {{ *(.rodata*) }} /DISCARD/ : {{ *(*) }} }}\n"
                   + "\n".join(resolvers))
     run("mipsel-linux-gnu-ld", "-EL", "-T", ld, fixed, "-o", elf)
     run("mipsel-linux-gnu-objcopy", "-O", "binary", "-j", ".text", elf, blob)
@@ -50,7 +49,8 @@ def fl(v):
     return struct.unpack('<f', v.to_bytes(4, 'little'))[0]
 
 
-def trace(data, size, state, timer, summon=255, scene=0):
+def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
+          signals=SIGNALS, widths=WIDTH, total=U32):
     mem = {}
     r = [0] * 32
     f = [0] * 32
@@ -71,9 +71,9 @@ def trace(data, size, state, timer, summon=255, scene=0):
     def setvec(addr, vals):
         for i, v in enumerate(vals):
             store(addr + 4 * i, 4, v)
-    for addr, val in [(ARG, 0x852000), (ARG + 4, OBJ), (OBJ + 24, state), (OBJ + 40, U32), (OBJ + 44, timer), (BASE + 0x904, 261), (BASE + 0x910, 7), (BASE + 0x848, 0x880000), (BASE + 0x1e36c, 0x880800), (BASE + 0x854, 17), (BASE + 0x850, 23)]:
+    for addr, val in [(ARG, 0x852000), (ARG + 4, OBJ), (OBJ + 24, state), (OBJ + 40, total), (OBJ + 44, timer), (BASE + 0x904, 261), (BASE + 0x910, 7), (BASE + 0x848, 0x880000), (BASE + 0x1e36c, 0x880800), (BASE + 0x854, 17), (BASE + 0x850, 23)]:
         store(addr, 4, val)
-    for i, offset in enumerate(SIGNALS):
+    for i, offset in enumerate(signals):
         store(BASE + offset, 4, i + 400)
     setvec(BASE + 0x88f0, map(bits, (4, 8, 12, 16)))
 
@@ -82,8 +82,8 @@ def trace(data, size, state, timer, summon=255, scene=0):
         args = tuple(r[4:10])
         a, b, c = args[:3]
         result = 0x900000
-        if rel in WIDTH:
-            payload = tuple((load(a + i * 4, 4) for i in range(WIDTH[rel])))
+        if rel in widths:
+            payload = tuple((load(a + i * 4, 4) for i in range(widths[rel])))
             if rel == 0x13d38:
                 payload = (*payload[:3], load(a + 12, 1))
             events.append((fn, payload))
@@ -117,7 +117,7 @@ def trace(data, size, state, timer, summon=255, scene=0):
         return (x ^ 0x80000000) - 0x80000000
 
     def step(p):
-        assert ENTRY <= p < ENTRY + size, hex(p)
+        assert entry <= p < entry + size, hex(p)
         w = load(p, 4)
         op = w >> 26
         rs = w >> 21 & 31
@@ -178,14 +178,14 @@ def trace(data, size, state, timer, summon=255, scene=0):
             raise ValueError(hex(p), hex(w))
         r[0] = 0
         return p + 4
-    pc = ENTRY
+    pc = entry
     for i in range(1200):
         if not pc:
             break
         pc = step(pc)
     else:
         raise ValueError('instruction budget')
-    return (events, tuple((load(OBJ + n, 4) for n in (24, 40, 44))), tuple((load(BASE + n, 4) for n in SIGNALS)), vec(OBJ + 48), vec(OBJ + 64), vec(BASE + 0x88f0))
+    return (events, tuple((load(OBJ + n, 4) for n in (24, 40, 44))), tuple((load(BASE + n, 4) for n in signals)), vec(OBJ + 48), vec(OBJ + 64), vec(BASE + 0x88f0))
 
 
 def verify_owners(raw):
