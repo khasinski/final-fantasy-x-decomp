@@ -1,12 +1,12 @@
 #include "p6_overlay.h"
-#include "vu0.h"
+#include "vector_ops.h"
 
 typedef struct {
     u8 pad00[0x54];
     int characterId;
     void *character;
     u8 pad5C[0x44];
-    u8 drawable[0x150];
+    P6Obj150 drawable;
     P6RotNode30 rotation;
     P6Node30 position;
     P6Node30 scale;
@@ -25,7 +25,7 @@ typedef struct {
     P6Vec special_position;
 #endif
     Target targets[8];
-    u8 drawable[0x150];
+    P6Obj150 drawable;
     P6Node30 center;
     P6Node30 scale;
     P6RotNode30 rotation;
@@ -125,15 +125,15 @@ void func_01B0E198(InitArgs *args)
     {
         /* DEBT(REG): Keep flag in $3 for the value group->flags & 1. */
         register int flag __asm__("$3") = group->flags & 1;
-        /* DEBT(ORDER): Require flag at this point to constrain instruction scheduling. */
-        __asm__("" : : "r"(flag));
+        /* DEBT(ORDER): Keep the target-list flag and incoming arguments live through node attachment. */
+        __asm__("" : : "r"(flag), "r"(args));
     }
     group->ids = MsGetTargetList(group->sourceId, &group->count);
     /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
     __asm__("" : : "m"(group->ids));
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
 #ifndef TARGET_GROUP_SPECIAL_CENTER
-        Command *msg = &work.cmd;
+        TargetPositionCommand *msg = &work.cmd.position;
 #endif
         int id = group->ids[i];
         P6Node *parent = args->parent;
@@ -145,12 +145,12 @@ void func_01B0E198(InitArgs *args)
 #ifdef TARGET_GROUP_SPECIAL_CENTER
         target->age = 0;
 #else
-        msg->position.out = &position;
+        msg->out = &position;
         work.cmd.position.target = target;
-        func_01B11768(&msg->position);
+        func_01B11768(msg);
+        msg->out = &sum;
         work.cmd.position.target = target;
-        msg->position.out = &sum;
-        func_01B11998(&msg->position);
+        func_01B11998(msg);
         target->age = 0;
         target->height = position.y - sum.y;
 #endif
@@ -160,9 +160,10 @@ void func_01B0E198(InitArgs *args)
     func_01B15578(&work.cmd);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
     sumStorage.component[2] = sumStorage.component[1] = sumStorage.component[0] = 0;
-    for (target = group->targets, i = 0; i < group->count; i++, target++) {
-        if (func_001B4E18(target->characterId) == 0x1084) {
-            work.cmd.p[0] = target;
+    for (target = group->targets, i = 0; i < group->count; i++) {
+        Target *element = target++;
+        if (func_001B4E18(element->characterId) == 0x1084) {
+            work.cmd.p[0] = element;
             work.cmd.p[1] = &group->center.v;
             func_01B11810(&work.cmd);
             group->center.v.w = 1.0f;
@@ -170,7 +171,7 @@ void func_01B0E198(InitArgs *args)
             group->flags |= 8;
             goto center_ready;
         }
-        work.cmd.p[0] = target;
+        work.cmd.p[0] = element;
 #else
     sum.z = 0.0f;
     sum.y = 0.0f;
@@ -180,17 +181,13 @@ void func_01B0E198(InitArgs *args)
 #endif
         work.cmd.p[1] = &position;
         func_01B11810(&work.cmd);
-        VU0_LQC2(1, 0, &sum);
-        VU0_LQC2(2, 0, &position);
-        VU0_LQC2(3, 0, &sum);
-        VU0_OP("vadd.xyz $vf3,$vf1,$vf2");
-        VU0_SQC2(3, 0, &sum);
+        OVL_VEC3_OP("vadd", &sum, &sum, &position);
     }
     {
         float invCount = 1.0f / group->count;
         VU0_LQC2(31, 0, &sum);
         VU0_LQC2(29, 0, &group->center.v);
-        __asm__ volatile ("qmtc2.ni %0,$vf30" : : "r"(invCount));
+        VU0_QMTC2_NI(30, invCount);
         VU0_OP("vmulx.xyz $vf29,$vf31,$vf30x");
         VU0_SQC2(29, 0, &group->center.v);
     }
@@ -211,20 +208,20 @@ center_ready:
     group->rotation.v.x = 0;
     group->rotation.v.y = 0;
     group->rotation.v.z = 0;
-    work.layer.draw.p[0] = group->drawable;
+    work.layer.draw.p[0] = &group->drawable;
     work.layer.draw.p[1] = args->parent;
     work.layer.draw.p[2] = D_01B00AB0;
     work.layer.draw.p[3] = &group->center;
     work.layer.draw.p[4] = &group->rotation;
     work.layer.draw.p[5] = &group->scale;
     func_01B16D98(&work.layer.draw);
-    work.cmd.enable.node = group->drawable;
+    work.cmd.enable.node = &group->drawable;
     work.cmd.enable.enabled = 0;
     func_01B16E20(&work.cmd);
-    func_002DCF48(matrix, group->drawable + 0xa0);
+    func_002DCF48(matrix, group->drawable.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
-    work.cmd.enable.node = group->drawable;
+    work.cmd.enable.node = &group->drawable;
     work.cmd.enable.enabled = 1;
     func_01B16E20(&work.cmd);
 #endif
@@ -249,20 +246,20 @@ center_ready:
         work.cmd.p[0] = target;
         work.cmd.p[1] = &target->rotation.v;
         func_01B11AB0(&work.cmd);
-        work.cmd.p[0] = target->drawable;
+        work.cmd.p[0] = &target->drawable;
         work.cmd.p[1] = args->parent;
-        work.cmd.p[2] = group->drawable;
+        work.cmd.p[2] = &group->drawable;
         work.cmd.p[3] = &target->position;
         work.cmd.p[4] = &target->rotation;
         work.cmd.p[5] = &target->scale;
         func_01B16D98(&work.cmd);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
-        work.cmd.enable.node = target->drawable;
+        work.cmd.enable.node = &target->drawable;
         work.cmd.enable.enabled = 0;
         func_01B16E20(&work.cmd);
 #endif
         work.cmd.p[0] = target;
-        work.cmd.p[1] = target->drawable;
+        work.cmd.p[1] = &target->drawable;
         func_01B11420(&work.cmd);
     }
 }
