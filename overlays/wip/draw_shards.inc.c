@@ -260,17 +260,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
             break;
         case 1: {
             int phase = (int)p->pos[2];
-            float radius = p->pos[0];
-            float *table = D_004F4610;
-            float height = p->pos[1];
-            phase &= 0xfff;
-            {
-                float y = height;
-                float sn = table[phase];
-                p->wpos[0] = sn * radius;
-                p->wpos[1] = y;
-                p->wpos[2] = table[(phase + 1024) & 0xfff] * radius;
-            }
+            p->wpos[0] = D_004F4610[phase & 4095] * p->pos[0];
+            p->wpos[2] = D_004F4610[((u32)phase + 1024u) & 4095u] * p->pos[0];
+            p->wpos[1] = p->pos[1];
         }
         }
     }
