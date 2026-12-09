@@ -28,7 +28,7 @@ typedef struct {
 } Group;
 typedef struct {
     u16 vertex[3], spare;
-    union { u32 packed; struct { s16 s, t; } halves; } uv[3];
+    u32 uv[3];
     u16 normal[3], unused;
 } Face;
 typedef struct {
@@ -148,16 +148,6 @@ static inline u_long128 mesh_packed_position(u_long128 value, u_long128 xyzMask,
     MMI_OP3("pand", value, value, xyzMask);
     MMI_OP3("paddw", value, value, zBias);
     return value;
-}
-
-static inline u_long128 mesh_signed_st(s16 s, s16 t, Q *offset) {
-    Q q;
-    q.i[0] = s;
-    q.i[1] = t;
-    q.i[2] = 4096;
-    q.i[3] = 0;
-    MMI_OP3("paddw", q.q, q.q, offset->q);
-    return q.q;
 }
 
 /* Each face stores S in the low half and T in the high half. */

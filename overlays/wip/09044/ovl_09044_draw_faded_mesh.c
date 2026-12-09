@@ -113,9 +113,7 @@ void func_01B03078(Mesh *mesh, MeshDrawRequest *ctx, void *unused, FadeControl *
             work->layout.textureOffset.i[0] = ((x % (s32)((u32)width << 16)) >> 4) / width;
             work->layout.textureOffset.i[1] = ((y % (s32)((u32)height << 16)) >> 4) / height;
         }
-#define MESH_FACE_ST(uv, offset) mesh_packed_signed_st((uv).packed, offset)
 #include "emit_lit_faces.inc.c"
-#undef MESH_FACE_ST
     }
     wait_gif();
     func_002B39C0(0x1800);

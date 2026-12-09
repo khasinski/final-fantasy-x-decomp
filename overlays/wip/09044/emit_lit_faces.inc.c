@@ -101,9 +101,9 @@
                 VU0_SQC2(1, 16, out);
                 VU0_SQC2(2, 64, out);
                 VU0_SQC2(3, 112, out);
-                VU0_QMTC2(1, MESH_FACE_ST(face->uv[0], &work->layout.textureOffset));
-                VU0_QMTC2(2, MESH_FACE_ST(face->uv[1], &work->layout.textureOffset));
-                VU0_QMTC2(3, MESH_FACE_ST(face->uv[2], &work->layout.textureOffset));
+                VU0_QMTC2(1, mesh_packed_signed_st(face->uv[0], &work->layout.textureOffset));
+                VU0_QMTC2(2, mesh_packed_signed_st(face->uv[1], &work->layout.textureOffset));
+                VU0_QMTC2(3, mesh_packed_signed_st(face->uv[2], &work->layout.textureOffset));
                 VU0_OP("vitof12.xyz $vf1,$vf1");
                 VU0_OP("vitof12.xyz $vf2,$vf2");
                 VU0_OP("vitof12.xyz $vf3,$vf3");

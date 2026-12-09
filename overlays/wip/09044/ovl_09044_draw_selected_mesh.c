@@ -148,9 +148,7 @@ int func_01B05F98(Mesh *mesh, struct P3Req *context, ScriptSub *sub,
         work->layout.material[2].w[0] = group->tex0lo;
         work->layout.material[2].w[1] = group->tex0hi;
         work->layout.textureOffset.q = 0;
-#define MESH_FACE_ST(uv, offset) mesh_signed_st((uv).halves.s, (uv).halves.t, offset)
 #include "emit_lit_faces.inc.c"
-#undef MESH_FACE_ST
     }
     wait_gif();
     func_002B39C0(0x1800);
