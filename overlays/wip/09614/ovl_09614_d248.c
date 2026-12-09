@@ -507,11 +507,14 @@ retry:
             setTransformLink(&m60.m70link.link, &D_01B05210[4], D_01B00F70, &D_01B05210[3],
                              &D_01B04DC0[9], &D_01B051B0, p4fa0);
             func_01B18230(&m60.m70link.link);
-            m60.m70c.characterInit.parent = D_01B00F70;
-            m60.m70c.characterInit.object = p4b90;
-            m60.m70c.characterInit.characterId = D_01B00B84;
-            m60.m70c.characterInit.flags = 0;
-            func_01B12FB8(&m60.m70c.characterInit);
+            {
+                CharacterNodeInit *character = &m60.m70c.characterInit;
+                character->parent = D_01B00F70;
+                character->object = p4b90;
+                character->characterId = D_01B00B84;
+                character->flags = 0;
+                func_01B12FB8(character);
+            }
             m60.m70.p0 = p4b90;
             m60.m70.p4 = &D_01B05210[4];
             func_01B128B8(&m60.m70.p0);
@@ -1000,13 +1003,16 @@ retry:
                 m60.w1.p8 = pn->vector;
                 func_01B12AB0(&m60);
                 pn->vector[3] = 1.0f;
-                m60.link.object = &D_01B05210[8 + i];
-                m60.link.parent = D_01B00F70;
-                m60.link.source = D_01B00D30;
-                m60.link.position = pn;
-                m60.link.rotation = D_01B00D00;
-                m60.link.scale = p4f40;
-                func_01B18230(&m60.link);
+                {
+                    TransformLinkMessage *link = &m60.link;
+                    link->object = &D_01B05210[8 + i];
+                    link->parent = D_01B00F70;
+                    link->source = D_01B00D30;
+                    link->position = pn;
+                    link->rotation = D_01B00D00;
+                    link->scale = p4f40;
+                    func_01B18230(link);
+                }
                 D_01B05210[8 + i].b14C = 1;
                 m60.particle.object = &D_01B066D0[i];
                 m60.particle.parent = D_01B00FB0;
