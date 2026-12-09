@@ -4,5 +4,5 @@
 #define LIGHT_MATRIX func_01B03518
 #define PROJECT_POINTS func_01B004D0
 #define CHARACTER_POSITION func_01B01C98
-#define CHARACTER_RADIUS func_01B01FC0
+#define CHARACTER_HEIGHT func_01B01FC0
 #include "../draw_height_band_mesh.inc.c"

@@ -20,7 +20,7 @@ extern void PROJECT_MATRICES(Matrix, Matrix);
 extern void LIGHT_MATRIX(Matrix);
 extern void PROJECT_POINTS(Matrix, Vec *, Vec *, int, Vec *, Matrix, float *);
 extern void CHARACTER_POSITION(int, Vec, int);
-extern float CHARACTER_RADIUS(int);
+extern float CHARACTER_HEIGHT(int);
 #define BASE ((Word *)0x70000000)
 static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); }
 static inline void ad(Word *w, unsigned long val, unsigned long reg) {
@@ -100,7 +100,8 @@ static inline void blend_vertex_color(Vec output, float weight)
 void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix normal, Matrix light, Vec targetColor, float progress, float fade) {
     Matrix projection, view, transform, object, lighting;
     Vec st, color, neutral, characterPosition, depth, cross;
-    float radius, limit, band, rate;
+    /* The height query returns Ch_GetFixHeight(character) * Ch_GetScaleY(character). */
+    float height, limit, band, rate;
     int fogColor[4];
     int i, j, num = 0, which = 0;
     void *ch;
@@ -138,9 +139,9 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
         }
     PROJECT_MATRICES(projection, view);
     CHARACTER_POSITION(0, characterPosition, 2);
-    radius = CHARACTER_RADIUS(0);
-    band = radius * 0.1f;
-    limit = characterPosition[1] + ((1.0f - progress) * -4.0f + (radius + 4.0f) * progress);
+    height = CHARACTER_HEIGHT(0);
+    band = height * 0.1f;
+    limit = characterPosition[1] + ((1.0f - progress) * -4.0f + (height + 4.0f) * progress);
     rate = (1.f - fade) * 0.0f + (1.0f / band) * fade;
     LIGHT_MATRIX(lighting);
     st[2] = 1.0f;
@@ -168,8 +169,8 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
         Vec *positions = (Vec *)((u8 *)sub + sub->vertex_offset), *normals = (Vec *)((u8 *)sub + sub->normal_offset);
         int remaining;
         projected = (Vec *)Sg_PacketGetPtr();
-        worldPoints = (Vec *)(Sg_PacketGetPtr() + 0x60000);
-        fog = (float *)(Sg_PacketGetPtr() + 0xc0000);
+        worldPoints = (Vec *)((u32)Sg_PacketGetPtr() + 0x60000U);
+        fog = (float *)((u32)Sg_PacketGetPtr() + 0xc0000U);
         multiply_matrix(object, world, *e->matrix);
         multiply_matrix(transform, view, object);
         multiply_matrix(transform, projection, transform);

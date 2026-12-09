@@ -31,6 +31,26 @@ def signatures(code):
     return calls, vu, loads_stores
 
 
+def verify_helpers(raw, projection, height):
+    project = words(raw[projection:projection + 0x9c])
+    # a3 is the point count. The three outputs use t2 for fog, t0 for
+    # world coordinates and a2 for projected coordinates including 1/w.
+    for index, word in {
+        0x00: 0x00e0102d, 0x54: 0xad470000, 0x68: 0xf91d0000,
+        0x78: 0xf8de0000, 0x80: 0x20a50010, 0x84: 0x20c60010,
+        0x88: 0x21080010, 0x90: 0x214a0004,
+    }.items():
+        assert project[index // 4] == word
+    getter = words(raw[height:height + 0x48])
+    calls = signatures(getter)[0]
+    assert calls[1:] == [0x1109b0, 0x1107c8]  # Ch_GetFixHeight and Ch_GetScaleY
+    # Both receive the same character. The return is their float product.
+    assert getter[0x1c // 4:0x34 // 4] == [
+        0x0c04426c, 0x0200202d, 0x46000506,
+        0x0c0441f2, 0x0200202d, 0x4600a002,
+    ]
+
+
 def verify(cid, offset, tmp):
     unit, fixed, ld, elf, blob = [tmp / name for name in ("unit.o", "fixed.o", "unit.ld", "unit.elf", "unit.bin")]
     source = HERE.parent / f"{cid:05d}/ovl_{cid:05d}_draw_height_band_mesh.c"
@@ -45,6 +65,8 @@ def verify(cid, offset, tmp):
     run("mipsel-linux-gnu-ld", "-EL", "-T", ld, fixed, "-o", elf)
     run("mipsel-linux-gnu-objcopy", "-O", "binary", "-j", ".text", elf, blob)
     raw = (ROOT / f"build/overlay-audit/overlay-group11-file{cid:05d}.bin").read_bytes()
+    projection, height = (0x4e8, 0x2080) if cid == 9096 else (0x4d0, 0x1fc0)
+    verify_helpers(raw, projection, height)
     target = signatures(words(raw[offset:offset+3512]))
     ours = signatures(words(blob.read_bytes()))
     assert len(target[0]) == 23 and len(target[1]) == 194

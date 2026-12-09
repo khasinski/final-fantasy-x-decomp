@@ -36,8 +36,8 @@ static unsigned weight_bits;
 
 static unsigned submitted[128];
 static unsigned packets, materials, idx, expected, slots[256];
-static unsigned band_case, weight_checks;
-/* Radius 20 and progress 0.5 give limit 10 and band 2. At fade 0.5 the ramp slope is 1/8. */
+static unsigned band_case, weight_checks, scratch_query;
+/* Height 20 and progress 0.5 give limit 10 and band 2. At fade 0.5 the ramp slope is 1/8. */
 static const float heights[] = {11, 10, 9.5f, 9, 8.5f, 8, 7};
 static const float weights[] = {0, 0, 0.0625f, 0.125f, 0.1875f, 0.5f, 0.5f};
 static void capture(int vf, void *dst) {
@@ -67,7 +67,7 @@ int Ch_TextureLoadImage(P1Chr *p, int n) {
     return 0;
 }
 void func_0010D4D8(P1Chr *p, int n) { assert(n == -1); }
-int Sg_PacketGetPtr(void) { return 0x30000000; }
+int Sg_PacketGetPtr(void) { return 0x30000000 + (scratch_query++ % 3) * 0x1000; }
 u32 *func_002DB6D8(int n) {
     assert(n == 2);
     return (void *)11;
@@ -79,9 +79,11 @@ void DEPTH_PARAMS(Vec v, int *c) {
 }
 void PROJECT_MATRICES(Matrix a, Matrix b) {}
 void LIGHT_MATRIX(Matrix a) {}
-void PROJECT_POINTS(Matrix a, Vec *v, Vec *p, int n, Vec *world, Matrix b, float *z) { world[0][1] = heights[band_case]; }
+void PROJECT_POINTS(Matrix a, Vec *v, Vec *p, int n, Vec *world, Matrix b, float *z) { assert((uintptr_t)p == 0x30000000 && (uintptr_t)world == 0x30061000);
+    assert((uintptr_t)z == 0x300c2000 && n == 3);
+    world[0][1] = heights[band_case]; }
 void CHARACTER_POSITION(int a, Vec v, int b) { assert(a==0 && b==2); v[1]=0; }
-float CHARACTER_RADIUS(int a) { assert(!a); return 20; }
+float CHARACTER_HEIGHT(int a) { assert(!a); return 20; }
 void func_002DBA28(void *ch, int bus) {
     assert(ch == (void *)11);
     uintptr_t p = (u32)bus & 0x7fffffff;
@@ -132,6 +134,7 @@ int main(void) {
         memset(&sub, 0, sizeof(sub));
         Matrix m = {0};
         Vec color = {80,80,220,128};
+        sub.s.points = 3;
         sub.s.faces = n;
         sub.s.group_offset = (char *)&sub.g - (char *)&sub.s;
         sub.g.kind = 16;
