@@ -5,6 +5,7 @@
 #include "vu0.h"
 #include "ffx/q7.h"
 #include "ffx/w10.h"
+#include "ffx/mdc_model.h"
 #include "ffx/t6.h"
 #include "ffx/v6.h"
 #include "ffx/r6.h"
@@ -56,22 +57,6 @@ int func_002A7120(int a, int b, int c)
 {
     return op_mdc_size_get_main(a, b, c, 1);
 }
-
-typedef struct MdcModelEntry {
-    u8 *pkt;
-    void *mat;
-    u16 flags;
-    u16 model_idx;
-    u32 padC;
-} MdcModelEntry;
-
-typedef struct MdcHdr {
-    Chr *chr;
-    u16 count;
-    u8 mode;
-    u8 pad7[9];
-    MdcModelEntry entries[1];
-} MdcHdr;
 
 void *Ch_ModelGetBaseMatrix(Chr *chr, int i, int j);
 void func_002A7420(int id, int val);

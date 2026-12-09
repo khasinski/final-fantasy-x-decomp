@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ffx/mdc_model.h"
 
 #define AREA ((u8 *)0xa00000)
 #define SNAP ((u8 *)0xc00000)
@@ -49,15 +49,15 @@ void hook_func_002DCE08(float *to, float *mat, float *from) {
 }
 
 static void mesh(unsigned n, unsigned k) {
-    u8 *record = AREA + 0x10 + 16 * n;
+    MdcModelEntry *record = &((MdcHdr *)AREA)->entries[n];
     u8 *block = AREA + 0x100 + 0x380 * n;
     u8 *packet = block + 0x20;
     float (*v)[4] = (float (*)[4])(block + 0x160);
     float *matrix = (float *)(block + 0x240);
     int i, j;
     int count = k % 16 == 2 ? 0 : (k % 16 == 3 ? -1 : 2);
-    *(void **)record = block;
-    *(float **)(record + 4) = matrix;
+    record->pkt = block;
+    record->mat = matrix;
     ((int *)block)[1] = 0x20;
     ((int *)block)[2] = 0x160;
     packet[1] = k % 16 == 1 ? 12 : 16;
@@ -94,7 +94,7 @@ static void init(unsigned k) {
     fixture = k;
     eventCount = allocs = releases = 0;
     for (i = 0; i < AREA_SIZE; i++) AREA[i] = 0;
-    AREA[4] = k % 16 == 0 ? 0 : 1 + ((k >> 5) & 1);
+    ((MdcHdr *)AREA)->count = (k % 16 == 0 ? 0 : 1 + ((k >> 5) & 1)) + ((k & 16) ? 256 : 0);
     mesh(0, k);
     mesh(1, k);
     MODE = (k >> 4) & 1;

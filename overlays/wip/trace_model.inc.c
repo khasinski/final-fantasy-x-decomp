@@ -1,24 +1,14 @@
 /* Intersect a directed line with the triangles of a transformed model.
  * One local jump compiles as a PC-relative branch to the same instruction. */
 #include "vu0.h"
+#include "ffx/mdc_model.h"
 
-typedef float Vector[4];
+typedef float Vector[4] __attribute__((aligned(16)));
 typedef Vector Matrix[4];
 
 typedef struct {
     int reserved, packet_offset, vertex_offset;
 } Mesh;
-
-typedef struct {
-    Mesh *mesh;
-    Matrix *matrix;
-    u8 reserved[8];
-} MeshInstance;
-
-typedef struct {
-    u8 pad00[4], count, pad05[11];
-    MeshInstance instances[0];
-} Model;
 
 enum { TRIANGLE_PACKET = 16, END_PACKET = -1 };
 
@@ -37,7 +27,7 @@ typedef struct {
     Matrix world_to_mesh, mesh_to_world;
     Vector direction, origin, local_direction, local_origin;
     int padC0;
-    MeshInstance *instance;
+    MdcModelEntry *instance;
     Packet *packet;
     Mesh *mesh;
     float selected_parameter;
@@ -82,14 +72,15 @@ static __inline__ int negative_x(void)
     DOT_NORMAL("vf28", "vf28", "vf28"); \
 } while (0)
 
-int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, int select_minimum)
+int TRACE_MODEL(MdcHdr *model, Vector direction, Vector origin, Vector result, int select_minimum)
 {
     Trace *trace = func_002B3888(sizeof(Trace));
     /* DEBT(REG): Keep out in $22 for the value result. */
     register float *out __asm__("$22") = result;
     Vector *vertices;
-    trace->instance = model->instances;
-    trace->remaining = model->count;
+    trace->instance = model->entries;
+    /* The MDC builder writes a halfword; this routine traverses its low byte. */
+    trace->remaining = (u8)model->count;
     trace->hit = 0;
     trace->select_minimum = select_minimum;
     if (select_minimum)
@@ -102,11 +93,11 @@ int TRACE_MODEL(Model *model, Vector direction, Vector origin, Vector result, in
     trace->origin[3] = 1.0f;
 
     while (trace->remaining) {
-        Mesh *mesh = trace->instance->mesh;
+        Mesh *mesh = (Mesh *)trace->instance->pkt;
         trace->mesh = mesh;
         trace->packet = (Packet *)((u8 *)mesh + mesh->packet_offset);
         vertices = (Vector *)((u8 *)mesh + mesh->vertex_offset);
-        func_002DD0C0(trace->mesh_to_world, *trace->instance->matrix);
+        func_002DD0C0(trace->mesh_to_world, trace->instance->mat);
         func_002DCF48(trace->world_to_mesh, trace->mesh_to_world);
         func_002DCE08(trace->local_direction, trace->world_to_mesh, trace->direction);
         func_002DCE08(trace->local_origin, trace->world_to_mesh, trace->origin);
