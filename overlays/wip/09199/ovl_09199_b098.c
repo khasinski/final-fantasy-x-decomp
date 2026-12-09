@@ -349,12 +349,8 @@ next_chr:
         m70.p.p0 = p7780;
         func_01B160E0(m);
         {
-            /* DEBT(REG): Use v1 for the 0x0A50 pointer stored in the final link-message field. */
-            register void *a50 __asm__("$3") = D_01B00A50;
+            void *a50 = D_01B00A50;
             s32 k2000 = -0x2000;
-            void *p7f = p7f90;
-            /* DEBT(REG): Reuse v1 for the 0x80E0 object after storing the 0x0A50 pointer. */
-            register void *p80 __asm__("$3");
             m70.p.pC = p7420;
             /* DEBT(ORDER): Keep the 0x0A50 pointer live through the message's +4 store. */
             __asm__("" : "+r"(a50));
@@ -362,16 +358,13 @@ next_chr:
             /* DEBT(ORDER): Order the -0x2000 rotation constant after materializing the 0x0A50 pointer. */
             __asm__("" : "+r"(k2000) : "r"(a50));
             p7780->w24 = k2000;
-            m70.p.p8 = p7f;
 
+            m70.p.p10 = p7780;
             m->p.p14 = a50;
-            m->p.p10 = p7780;
-            p80 = p80e0;
-            /* DEBT(ORDER): Tie the new 0x80E0 pointer to the preceding message+0x14 store. */
-            __asm__("" : "+r"(p80) : "m"(m->p.p14));
-            p7780->w20 = 0;
             p7780->w28 = 0;
-            m70.p.p0 = p80;
+            p7780->w20 = 0;
+            m70.p.p0 = p80e0;
+            m70.p.p8 = p7f90;
             func_01B16D98(&m->p);
         }
         m->p.p4 = d10;
