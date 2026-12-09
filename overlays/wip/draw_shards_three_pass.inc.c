@@ -87,6 +87,15 @@ static inline void load_normal(const s16 v[3])
         VU0_SQC2(31, 32, second);                                                                            \
         VU0_SQC2(31, 32, third);                                                                             \
     } while (0)
+
+static inline void set_colors(ShardQword *first, const ShardQword *color)
+{
+    int k;
+    for (k = 0; k < 3; k++, first += 3) {
+        first->q = color->q;
+    }
+}
+
 void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix normalMatrix, u64 secondTexture,
                 u64 thirdTexture, int firstAlpha, int secondAlpha, int thirdAlpha, int tint, float u, float v)
 {
@@ -112,22 +121,25 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     colors[2].w[3] = (s32)((u32)thirdAlpha << 7) / 128;
     /* Each bank holds ten triangles. One GIFtag repeats the eleven-register format for all three passes. */
     for (i = 0; i < 2; i++) {
-        bank = bank_address(i);
+        bank = bank_address(i & 1);
         bank->q = 0;
         bank->w[0] = 0x70000000 | QWORDS_PER_FACE * FACES_PER_BANK;
-        for (j = 0; j < FACES_PER_BANK; j++) {
-            packet = bank + 1 + j * QWORDS_PER_FACE;
+        packet = bank + 1;
+        for (j = 0; j < FACES_PER_BANK; j++, packet += QWORDS_PER_FACE) {
+            ShardQword *second = packet + 12, *third = packet + 23;
             packet[0].d.lo = 0xb02dc00000008003UL;
             packet[0].d.hi = 0x04124124126eUL;
             packet[1].d.lo = 0x8000000044UL;
             packet[1].d.hi = 66;
-            packet[12].d.lo = packet[23].d.lo = 0x8000000048UL;
-            packet[12].d.hi = packet[23].d.hi = 66;
-            packet[13].d.lo = secondTexture;
-            packet[24].d.lo = thirdTexture;
-            packet[4].q = packet[7].q = packet[10].q = colors[0].q;
-            packet[15].q = packet[18].q = packet[21].q = colors[1].q;
-            packet[26].q = packet[29].q = packet[32].q = colors[2].q;
+            set_colors(packet + 4, &colors[0]);
+            second[0].d.lo = 0x8000000048UL;
+            second[0].d.hi = 66;
+            second[1].d.lo = secondTexture;
+            set_colors(second + 3, &colors[1]);
+            third[0].d.lo = 0x8000000048UL;
+            third[0].d.hi = 66;
+            third[1].d.lo = thirdTexture;
+            set_colors(third + 3, &colors[2]);
         }
     }
     channel = func_002DB6D8(2);
@@ -184,7 +196,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                 EMIT(23, 1);
                 EMIT(24, 2);
                 packet += QWORDS_PER_FACE;
-                if (++used == FACES_PER_BANK) {
+                if (++used >= FACES_PER_BANK) {
                     func_002DA610(0, 0);
                     func_002DBA28(channel, (s32)((u32)bank | 0x80000000));
                     bankIndex ^= 1;
