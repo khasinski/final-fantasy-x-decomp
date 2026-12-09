@@ -99,12 +99,13 @@ void func_01B1F7D8(TrailEffect *e, int unused)
     OmdPrimH *group;
     Quad *faces;
     Draw draw;
-    int span, left, k;
+    int span, left, vertexIndex;
     u32 edgeColor;
-    Vec *cursor;
-    if (e->source->count < 2)
+    Vec *cursor, *output;
+    TrailRing *source = e->source;
+    if (source->count < 2)
         return;
-    query.ring = e->source;
+    query.ring = source;
     func_01B1F758(&query);
     func_002DCE38(projection, D_01B00AB0, D_01B00980);
     func_002DCE38(light, D_01B00A30, D_01B00980);
@@ -112,7 +113,7 @@ void func_01B1F7D8(TrailEffect *e, int unused)
     h->flag = 0;
     h->va = (u32)verts - (u32)h;
     h->pc = 1;
-    h->vc = e->source->count * 3;
+    h->vc = source->count * 3;
     h->nc = 0;
     h->alpha = 0x44;
     h->alphafix = 0;
@@ -137,16 +138,17 @@ void func_01B1F7D8(TrailEffect *e, int unused)
     func_002DD0B0(&next, cursor++);
     section(verts, &prev, &next);
     func_002DD0B0(&prev, &next);
-    k = 1;
+    output = verts + 3;
+    vertexIndex = 3;
     for (span = 0; span < 2; span++) {
         if (span == 1)
             cursor = (Vec *)query.points[1];
-        for (left = query.count[span] - (span == 0 ? 2 : 0); left > 0; left--, cursor++, k++) {
+        for (left = query.count[span] - (span == 0 ? 2 : 0); left > 0; left--, cursor++, vertexIndex += 3, output += 3) {
             u32 color;
             func_002DD0B0(&next, cursor);
-            section(verts + 3 * k, &prev, &next);
+            section(output, &prev, &next);
             color = e->center | ((u32)(s32)((e->opacity * 100.f) * prev.w) << 24);
-            segment(faces, 3 * k - 3, color, edgeColor);
+            segment(faces, vertexIndex - 3, color, edgeColor);
             faces += 2;
             group->pc += 2;
             func_002DD0B0(&prev, &next);
@@ -157,8 +159,8 @@ void func_01B1F7D8(TrailEffect *e, int unused)
      * quadword of the scale node immediately following the ring. Use the
      * returned storage address: wrapping to the first point changes the edge. */
     func_002DD0B0(&next, cursor);
-    section(verts + 3 * k, &prev, &next);
-    segment(faces, 3 * k - 3, e->center | ((u32)(s32)((e->opacity * 100.f) * prev.w) << 24), edgeColor);
+    section(output, &prev, &next);
+    segment(faces, vertexIndex - 3, e->center | ((u32)(s32)((e->opacity * 100.f) * prev.w) << 24), edgeColor);
     group->pc += 2;
     ((OmdPrimH *)(faces + 2))->ptype = -1;
     draw.flags = 0x404;
