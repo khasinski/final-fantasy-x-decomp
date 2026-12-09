@@ -8,7 +8,7 @@ typedef struct {
     u32 phase;
     int timer, index;
     float speed, weight;
-    void *source, *target;
+    void *target, *owner;
     u8 pad34[0xC];
     P6Vec targetPosition;
     P6Node30 position, scale, motion, acceleration;
@@ -115,7 +115,7 @@ again:
         obj->phase = 0x20;
         goto again;
     case 0x20:
-        msg.p[0] = obj->source;
+        msg.p[0] = obj->target;
         msg.p[1] = &obj->targetPosition;
         func_01B224C0(&msg);
         point[0] = 0.0f;
@@ -226,7 +226,7 @@ again:
             msg.f[3] = distance * 3.0f;
             msg.f[4] = distance * 7.0f;
             msg.f[1] = distance;
-            msg.p[0] = obj->target;
+            msg.p[0] = obj->owner;
             impact->f[5] = 20.0f;
             msg.i[6] = 0;
             func_01B1EC60(impact);
@@ -271,5 +271,5 @@ again:
         }
         break;
     }
-    obj->timer--;
+    obj->timer = (s32)((u32)obj->timer - 1u);
 }
