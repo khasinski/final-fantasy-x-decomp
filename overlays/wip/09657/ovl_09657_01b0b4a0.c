@@ -662,19 +662,19 @@ retry:
             Msg50 *m = &m50;
             {
                 AnimationNodeInit *message = &m50.animation;
-                message->object = p8fd0;
                 m50.animation.parent = &D_01B00D40;
                 message->transform = p7bc0;
                 message->resource = D_01B1B42C;
                 message->data = D_01B1B400;
                 message->index = 0;
+                message->object = p8fd0;
                 func_01B19040(message);
             }
             m->resource.resource = D_01B00848;
             m50.resource.parent = D_01B00D00;
+            m->resource.index = 3;
             m->resource.source = p7bc0;
             m->resource.target = D_01B00A30;
-            m->resource.index = 3;
             m->resource.object = &D_01B09B40[1];
             func_01B187D0(&m->resource);
             m->countdown.object = &D_01B09B40[1];
