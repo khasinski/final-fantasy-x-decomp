@@ -128,7 +128,7 @@ static inline void shard_material(P4Shard *p, Word *out, u_long64 mask, int one)
 static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
 {
     u_long128 a, b, c;
-    int depth;
+    int depth, quotient;
     VU0_OP("vftoi4.xyz $vf15, $vf15");
     VU0_OP("vftoi4.xyz $vf16, $vf16");
     VU0_OP("vftoi4.xyz $vf17, $vf17");
@@ -146,7 +146,8 @@ static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
     MMI_OP3("paddw", a, a, b);
     MMI_OP3("paddw", a, a, c);
     MMI_OP2("pexew", a, a);
-    MMI_PDIVW_LOW(depth, a, 0x9000);
+    /* PDIVW writes both LO lanes. Track its low quotient across the header copy. */
+    __asm__ volatile("pdivw %1, %2" : "=l"(quotient) : "r"(a), "r"(0x9000) : "hi", "hi1", "lo1");
     {
         u_long128 chain = scratch->tag[0].q;
         u_long128 gif = scratch->tag[1].q;
@@ -159,6 +160,7 @@ static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
         out[3].q = blend;
         out[4].q = clamp;
     }
+    __asm__ volatile("pmflo %0" : "=r"(depth) : "l"(quotient));
     if (depth < 0)
         return 0;
     if (depth > 4095)
