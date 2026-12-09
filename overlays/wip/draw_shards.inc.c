@@ -1,14 +1,20 @@
 #include "p4_overlay.h"
 #include "vu0.h"
 
+/* The ordering-table sentinel and packet tags share the resident OpChain10 layout. */
+typedef struct DrawBucket {
+    u32 tag;
+    void *next;
+    struct DrawBucket *last;
+    u32 reserved;
+} DrawBucket;
+
 typedef union {
+    DrawBucket chain;
     u_long128 q;
     u_long64 d[2];
     u32 w[4];
 } Word;
-typedef struct {
-    u8 *pad, *next, *tail, *reserved;
-} DrawBucket;
 typedef struct {
     u8 pad0[16];
     DrawBucket *buckets;
@@ -21,12 +27,12 @@ typedef struct {
 extern DrawBucket D_006F3B20[];
 extern u32 D_006F2E60[];
 extern float D_004F4610[];
-extern void func_002B57D0(void *, float);
+extern void op_unit_m_scale(void *, float);
 extern void func_002B5348(void *, void *, void *, void *);
-extern void *func_002A48D8(void *, void *);
+extern void *opus_local_get(P4Thread *, P4Prm *);
 extern void func_002B56D8(void *, void *, void *);
 extern void func_002B52C0(void *, void *, void *);
-extern void func_00296070(void *, int);
+extern void opus_draw_off(P4List *, s16);
 
 #define APPLY(dst, src, a, b, c, d, w)                                                                       \
     VU0_OP("vmulax.xyzw ACC, $vf" #a ", $vf" #src "x");                                                      \
@@ -169,18 +175,18 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     P4Shard *p, *first;
     Word *out;
 
-    int iterations, count, n, i;
+    int index, count, n, i;
     int one;
     u_long128 xyz_mask;
 
     u_long64 uv_mask, wide_mask;
-    func_002B57D0(local, prm->scale * (1.0f / 2097152));
+    op_unit_m_scale(local, prm->scale * (1.0f / 2097152));
     {
         void *pos = prm->position;
         func_002B5348(local, local, prm->rotation, pos);
     }
     {
-        void *world = func_002A48D8(thread, prm);
+        void *world = opus_local_get(thread, prm);
         func_002B56D8(thread->world, thread->parent, world);
     }
     s = func_002B3888(512);
@@ -215,9 +221,10 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     }
     s->buckets = D_006F3B20;
     s->tag[6].d[1] = 8;
-    p = set->shard;
-    first = p;
-    for (iterations = set->count; iterations > 0; iterations--, p++) {
+    first = set->shard;
+    count = set->count;
+    for (index = 0; index < count; ++index) {
+        p = first + index;
         if (!thread->freeze) {
             p->vel[0] += p->acc[0];
             p->vel[1] += p->acc[1];
@@ -289,10 +296,10 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
 
                 /* Append this DMA packet to the bucket and link to the next bucket. */
                 head = s->buckets + depth;
-                prev = (DrawBucket *)head->tail;
-                head->tail = (u8 *)out;
-                prev->next = (u8 *)out;
-                out[0].w[1] = (u32)(head + 1);
+                prev = head->last;
+                head->last = &out->chain;
+                prev->next = out;
+                out->chain.next = head + 1;
                 n++;
                 out += 14;
             }
@@ -309,7 +316,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     list->packet = s->packet;
     if (!s->drawn) {
         prm->flags |= prm->param->h02;
-        func_00296070(list, thread->draw_id);
+        opus_draw_off(list, thread->draw_id);
         thread->drawCount--;
     }
     func_002B39C0(512);
