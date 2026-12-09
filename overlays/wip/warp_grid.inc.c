@@ -1,26 +1,18 @@
-#include "common.h"
-
-typedef unsigned long u64;
+#include "ffx/funcs.h"
 
 typedef union {
     u_long128 q;
     u64 d[2];
     u32 w[4];
     float f[4];
-} Qword;
+} WarpQword;
 
 extern u64 D_006F2CE0[];
-
-extern void func_0011A538(s32 *);
-extern void func_002DA610(s32, s32);
-extern void *func_002DB6D8(s32);
-extern void func_002DBA28(void *, void *);
 
 typedef struct {
     float s, t;
 } WarpUV;
 
-extern WarpUV *func_001038F8(void);
 extern void UPDATE_WARP_UV(WarpUV *, float);
 
 #define EMIT_VERTEX(cursor, coords, xpos, ypos) do { \
@@ -39,8 +31,8 @@ void DRAW_WARP_GRID(float phase, int intensity)
 {
     s32 info;
     void *ch;
-    Qword *p;
-    Qword *packet;
+    WarpQword *p;
+    WarpQword *packet;
     WarpUV *uv;
     /* DEBT(REG): Keep x in $5 for the test (x = 0; x < 2; x = next_x). */
     register int x __asm__("$5");
@@ -53,12 +45,12 @@ void DRAW_WARP_GRID(float phase, int intensity)
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
 
-    p = (Qword *)0x70000000;
+    p = (WarpQword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000011;
     p++;
 
-    func_0011A538(&info);
+    Sg_GetDBuffDC(&info);
     {
         s32 field = info;
         s32 tbp;
@@ -138,14 +130,14 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p++;
     p->d[0] = 0x8000008080ULL;
     p->d[1] = 0x3B;
-    func_002DBA28(ch, (void *)0xF0000000);
+    func_002DBA28(ch, 0xF0000000);
     func_002DA610(0, 0);
 
-    uv = func_001038F8();
+    uv = (WarpUV *)Sg_PacketGetPtr();
     UPDATE_WARP_UV(uv, phase);
     for (x = 0; x < 2; x = next_x) {
         next_x = x + 1;
-        p = (Qword *)((x & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (WarpQword *)((x & 1) == 0 ? 0x70000000 : 0x70002000);
         p->q = 0;
         p->w[0] = 0x7000000D;
         p++;
@@ -153,7 +145,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
         p->d[0] = 0x300E400000008004ULL;
         p->d[1] = 0x512;
         {
-            Qword *colors = p + 2;
+            WarpQword *colors = p + 2;
             /* DEBT(REG): Keep count in $16 for the test (count = 3; count >= 0; count--). */
             register int count __asm__("$16");
             for (count = 3; count >= 0; count--) {
@@ -195,7 +187,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
             int stride = 33 * sizeof(WarpUV);
             WarpUV *row, *next_row;
 
-            p = (Qword *)((y & 1) == 0 ? 0x70000000 : 0x70002000);
+            p = (WarpQword *)((y & 1) == 0 ? 0x70000000 : 0x70002000);
             /* DEBT(ORDER): Keep y live across this point. */
             __asm__("" : "+r"(y));
             packet = p;
@@ -214,12 +206,12 @@ void DRAW_WARP_GRID(float phase, int intensity)
             func_002DA610(0, 0);
             /* DEBT(ORDER): Keep packet live across this point. */
             __asm__("" : "+r"(packet));
-            func_002DBA28(ch, (void *)((u32)packet | 0x80000000));
+            func_002DBA28(ch, (u32)packet | 0x80000000);
         }
         left = right;
     }
     func_002DA610(0, 0);
-    p = (Qword *)0x70000000;
+    p = (WarpQword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000002;
     p++;
@@ -229,6 +221,6 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p++;
     p->d[0] = D_006F2CE0[12];
     p->d[1] = 0x47;
-    func_002DBA28(ch, (void *)0xF0000000);
+    func_002DBA28(ch, 0xF0000000);
     func_002DA610(0, 0);
 }

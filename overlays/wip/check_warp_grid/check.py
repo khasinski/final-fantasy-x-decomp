@@ -16,6 +16,7 @@ def run(cid, args):
     folder = ROOT / f"overlays/wip/{cid:05}"
     header = (folder / f"ovl_{cid:05}_warp_grid.c").read_text().split('#include "../warp_grid.inc.c"')[0]
     header += "#define GS_STATE D_006F2CE0\n"
+    header += "#define Sg_GetDBuffDC func_0011A538\n#define Sg_PacketGetPtr func_001038F8\n"
     source = (ROOT / "overlays/wip/warp_grid.inc.c").read_text()
     EE.compare(cid, args, *LAYOUTS[cid], header, source, "DRAW_WARP_GRID", set(),
                HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11)

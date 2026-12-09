@@ -1434,7 +1434,7 @@ typedef struct {
 } MovWork2;
 
 extern MovWork2 *_mov_D_0030DDF4 __asm__("D_0030DDF4");
-void func_00170D4C(void *p);
+void func_00170D4C(void *p, int offset);
 void func_00170E14(void *p);
 void func_00170BC4(void *p);
 void func_0015F2C8(int a, int b, int c);
@@ -1442,7 +1442,7 @@ void func_0015F2C8(int a, int b, int c);
 void func_0015F028(int a, int b, int c, int d)
 {
     if (d == 2) {
-        func_00170D4C(_mov_D_0030DDF4);
+        func_00170D4C(_mov_D_0030DDF4, b);
     }
     if (d == 3) {
         func_00170E14(_mov_D_0030DDF4->buf70);

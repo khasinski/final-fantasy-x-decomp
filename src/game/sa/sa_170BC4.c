@@ -6,7 +6,9 @@
 
 INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170BC4);
 
-void func_00170D4C(void *context);
+/* The movie dispatcher passes its second argument in a1. The routine widens
+ * that signed offset and adds 24 to obtain the number of pixel groups. */
+void func_00170D4C(void *context, int offset);
 INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170D4C);
 
 void func_00170DC4(void *buffer);

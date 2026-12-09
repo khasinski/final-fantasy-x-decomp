@@ -15,16 +15,17 @@ static unsigned bits(float value) {
     result.f = value;
     return result.u;
 }
-void hook_func_002DA610(int a, int b) {
+int hook_func_002DA610(int a, int b) {
     waits++;
     if (a || b) errors++;
+    return 0;
 }
-void *hook_func_002DB6D8(int id) {
+u32 *hook_func_002DB6D8(int id) {
     if (id != 2) errors++;
-    return CHANNEL;
+    return (u32 *)CHANNEL;
 }
-void hook_func_0011A538(int *field) { *field = fixture & 1; }
-void *hook_func_001038F8(void) { return UV; }
+void *hook_Sg_GetDBuffDC(int *field) { *field = fixture & 1; return AREA; }
+s32 hook_Sg_PacketGetPtr(void) { return (s32)UV; }
 void hook_UPDATE_WARP_UV(void *uv, float phase) {
     unsigned i;
     if (uv != UV || phase != (float)fixture) errors++;
@@ -33,7 +34,7 @@ void hook_UPDATE_WARP_UV(void *uv, float phase) {
         UV[i][1] = -phase - 0.5f * i;
     }
 }
-void hook_func_002DBA28(void *channel, void *address) {
+void hook_func_002DBA28(void *channel, int address) {
     unsigned i, words, hash = 0;
     u32 *packet = (u32 *)((u32)address & 0x7fffffff);
     unsigned tag = packet[0] & 0xffff;
