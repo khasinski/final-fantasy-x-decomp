@@ -91,6 +91,8 @@ typedef struct {
 
 typedef union {
     CameraFlag flag;
+    CameraValue cameraValue;
+    CameraVectorBlend blend;
     CameraRange range;
     ColorAndScalarFade fade;
     struct {
@@ -183,12 +185,12 @@ extern void func_01B10D28(void *);
 extern void func_01B10D48(void *);
 extern void func_01B10D68(void *);
 extern void func_01B10D88(void *);
-extern void func_01B10DA0(void *);
+extern void func_01B10DA0(CameraValue *);
 extern void func_01B10DB8(void *);
 extern void func_01B10F48(void *);
 extern void func_01B10F88(void *);
 extern void func_01B10FB8(void *);
-extern void func_01B11078(void *);
+extern void func_01B11078(CameraVectorBlend *);
 extern void func_01B110D8(CameraRange *);
 extern void func_01B11120(CameraFlag *);
 extern void func_01B11168(void *);
@@ -366,9 +368,9 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.pointerFloats.f8 = 700.0f;
         work.withVector.command.pointerFloats.p0 = &D_01B043B0;
         func_01B11168(&work.withVector.command);
-        work.withVector.command.p.p0 = &D_01B043B0;
-        work.withVector.command.p.p4 = 0;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = &D_01B043B0;
+        work.withVector.command.cameraValue.value = 0.0f;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.p.p4 = &D_01B04C80[2];
         work.withVector.command.p.p0 = &D_01B043B0;
         func_01B10CE8(&work.withVector.command);
@@ -406,9 +408,9 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p4 = position.components;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D48(&work.withVector.command);
-        work.withVector.command.floats.p0 = p43b0;
-        work.withVector.command.floats.f4 = 0.985f;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.985f;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.p.p0 = p4280;
         work.withVector.command.p.p4 = D_01B00FB0;
         func_01B10838(&work.withVector.command);
@@ -463,9 +465,9 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.command.p.p4 = position.components;
             work.withVector.command.p.p0 = p43b0;
             func_01B10D48(&work.withVector.command);
-            work.withVector.command.p.p4 = 0;
-            work.withVector.command.p.p0 = p43b0;
-            func_01B10DA0(&work.withVector.command);
+            work.withVector.command.cameraValue.value = 0.0f;
+            work.withVector.command.cameraValue.object = p43b0;
+            func_01B10DA0(&work.withVector.command.cameraValue);
             controller->state = 200;
         }
         break;
@@ -596,9 +598,9 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[1] = 0.0f;
             work.withVector.command.p.p0 = p43b0;
             func_01B10DB8(&work.withVector.command);
-            work.withVector.command.p.p4 = 0;
-            work.withVector.command.p.p0 = p43b0;
-            func_01B10DA0(&work.withVector.command);
+            work.withVector.command.cameraValue.value = 0.0f;
+            work.withVector.command.cameraValue.object = p43b0;
+            func_01B10DA0(&work.withVector.command.cameraValue);
             controller->state++;
         }
         break;
@@ -667,9 +669,9 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = position.components;
         func_01B10D48(&work.withVector.command);
-        work.withVector.command.p.p4 = 0;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.value = 0.0f;
+        work.withVector.command.cameraValue.object = p43b0;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.p.p4 = 0;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
@@ -708,9 +710,9 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = position.components;
         func_01B10D48(&work.withVector.command);
-        work.withVector.command.floats.p0 = p43b0;
-        work.withVector.command.floats.f4 = 0.95f;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.95f;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.range.object = p43b0;
         work.withVector.command.range.distance = 400.0f;
         work.withVector.command.range.rate = 0.95f;
@@ -735,10 +737,10 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[2] = 0.0f;
         position.components[3] = 1.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
-        work.withVector.command.pointerFloats.p4 = position.components;
-        work.withVector.command.pointerFloats.f8 = 0.01f;
-        work.withVector.command.pointerFloats.p0 = p43b0;
-        func_01B11078(&work.withVector.command);
+        work.withVector.command.blend.vector = position.components;
+        work.withVector.command.blend.rate = 0.01f;
+        work.withVector.command.blend.object = p43b0;
+        func_01B11078(&work.withVector.command.blend);
         p5b40->b14C = 3;
         p5060->vector[1] = -14.0f;
         p5060->vector[2] = 0.0f;
@@ -750,9 +752,9 @@ void ovl_09114_b778(ArgB778 *update)
         p51e0->angles[2] = 0;
         p4d70->position[0] = 0.0f;
         p4d70->position[1] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = 0;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.0f;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
@@ -807,9 +809,9 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->position[3] = 1.0f;
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = 0;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.0f;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
@@ -875,10 +877,10 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[2] = -70.0f;
         position.components[3] = 1.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
-        work.withVector.command.pointerFloats.p0 = p43b0;
-        work.withVector.command.pointerFloats.f8 = 0.01f;
-        work.withVector.command.pointerFloats.p4 = position.components;
-        func_01B11078(&work.withVector.command);
+        work.withVector.command.blend.object = p43b0;
+        work.withVector.command.blend.rate = 0.01f;
+        work.withVector.command.blend.vector = position.components;
+        func_01B11078(&work.withVector.command.blend);
         p5060->vector[2] = -70.0f;
         p5060->vector[0] = -7.0f;
         p5060->vector[1] = -10.0f;
@@ -889,9 +891,9 @@ void ovl_09114_b778(ArgB778 *update)
         p51e0->angles[1] = 0;
         p4d70->position[0] = 0.0f;
         p4d70->position[1] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = 0;
-        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.0f;
+        func_01B10DA0(&work.withVector.command.cameraValue);
         work.withVector.command.p.p4 = p4d70;
         work.withVector.command.p.p0 = p43b0;
         func_01B10D08(&work.withVector.command);
@@ -921,10 +923,10 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[2] = -70.0f;
             position.components[3] = 1.0f;
             func_002DCE08(position.components, p5600->matrix, position.components);
-            work.withVector.command.pointerFloats.p4 = position.components;
-            work.withVector.command.pointerFloats.f8 = 0.01f;
-            work.withVector.command.pointerFloats.p0 = p43b0;
-            func_01B11078(&work.withVector.command);
+            work.withVector.command.blend.vector = position.components;
+            work.withVector.command.blend.rate = 0.01f;
+            work.withVector.command.blend.object = p43b0;
+            func_01B11078(&work.withVector.command.blend);
             work.withVector.command.range.distance = 800.0f;
             p5060->vector[2] = -70.0f;
             p5060->vector[1] = -5.0f;
@@ -968,10 +970,10 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[2] = -70.0f;
             position.components[3] = 1.0f;
             func_002DCE08(position.components, p5600->matrix, position.components);
-            work.withVector.command.pointerFloats.p0 = p43b0;
-            work.withVector.command.pointerFloats.p4 = position.components;
-            work.withVector.command.pointerFloats.f8 = 1.0f;
-            func_01B11078(&work.withVector.command);
+            work.withVector.command.blend.object = p43b0;
+            work.withVector.command.blend.vector = position.components;
+            work.withVector.command.blend.rate = 1.0f;
+            func_01B11078(&work.withVector.command.blend);
             controller->state++;
         }
         break;
@@ -983,10 +985,10 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[2] = -70.0f;
             position.components[3] = 1.0f;
             func_002DCE08(position.components, p5600->matrix, position.components);
-            work.withVector.command.pointerFloats.p0 = p43b0;
-            work.withVector.command.pointerFloats.p4 = position.components;
-            work.withVector.command.pointerFloats.f8 = 0.4f;
-            func_01B11078(&work.withVector.command);
+            work.withVector.command.blend.object = p43b0;
+            work.withVector.command.blend.vector = position.components;
+            work.withVector.command.blend.rate = 0.4f;
+            func_01B11078(&work.withVector.command.blend);
             work.withVector.command.fade.object = p4330;
             work.withVector.command.fade.colorRate = 0.05f;
             work.withVector.command.fade.scalarRate = 1.0f;

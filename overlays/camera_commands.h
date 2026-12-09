@@ -5,6 +5,17 @@
 
 typedef struct {
     void *object;
+    float value;
+} CameraValue;
+
+typedef struct {
+    void *object;
+    float *vector;
+    float rate;
+} CameraVectorBlend;
+
+typedef struct {
+    void *object;
     float distance;
     float rate;
     u32 mode;

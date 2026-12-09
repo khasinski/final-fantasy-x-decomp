@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../camera_commands.h"
 
 typedef struct S10F88Obj {
     u8 pad00[0x20];
@@ -29,12 +29,6 @@ typedef struct S10FB8Arg {
     float *p08;
     s32 s0C;
 } S10FB8Arg;
-
-typedef struct S11078Arg {
-    S10F88Obj *p00;
-    float *p04;
-    float f08;
-} S11078Arg;
 
 extern void func_002DD0B0(float *dst, float *src);
 extern void func_002DD038(float *dst, float *a1, float *a2);
@@ -73,15 +67,16 @@ void func_01B10FB8(S10FB8Arg *a0)
     obj->b13B = a0->s0C;
 }
 
-void func_01B11078(S11078Arg *a0)
+void func_01B11078(CameraVectorBlend *a0)
 {
-    S10F88Obj *obj = a0->p00;
-    float f = a0->f08;
+    S10F88Obj *obj = a0->object;
+    float f = a0->rate;
 
     obj->b13A = 1;
     obj->f124 = f;
     obj->f120 = f;
-    func_002DD0B0(obj->v100, a0->p04);
+    func_002DD0B0(obj->v100, a0->vector);
     func_002DD038(obj->v110, obj->v100, obj->v20);
+    /* DEBT(ORDER): Keep the vector subtraction as a call with a separate return. */
     __asm__("");
 }

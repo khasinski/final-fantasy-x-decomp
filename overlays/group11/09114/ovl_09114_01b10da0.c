@@ -1,13 +1,8 @@
-#include "common.h"
+#include "../../camera_commands.h"
 
-typedef struct {
-    u8 *obj;
-    float val;
-} Arg0DA0;
-
-void func_01B10DA0(Arg0DA0 *a)
+void func_01B10DA0(CameraValue *a)
 {
-    u8 *p = a->obj;
+    u8 *p = a->object;
     p[0x139] = 0;
-    *(float *)(p + 0x64) = a->val;
+    *(float *)(p + 0x64) = a->value;
 }
