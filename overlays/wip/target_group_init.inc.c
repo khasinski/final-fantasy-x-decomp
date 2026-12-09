@@ -193,9 +193,12 @@ center_ready:
     func_002DCF48(matrix, group->drawable.transform.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
-    work.layer.draw.visit.cur = &group->drawable.transform.node;
-    work.layer.draw.visit.mark = 1;
-    func_01B16E20(&work.layer.draw.visit);
+    {
+        P6Iter *visit = &work.cmd.visit;
+        visit->cur = &group->drawable.transform.node;
+        work.cmd.visit.mark = 1;
+        func_01B16E20(visit);
+    }
 #endif
 
     i = 0;
