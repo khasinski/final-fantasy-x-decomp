@@ -1,5 +1,5 @@
 #include "../../color_transition.h"
-#include "common.h"
+#include "../../effect_character.h"
 
 struct Chr;
 struct Oef2Hdr;
@@ -57,13 +57,6 @@ typedef struct {
 } ObjColor;
 
 typedef struct {
-    u8 pad00[0x58];
-    struct Chr *chr;
-    u8 pad5C[0x10];
-    s32 w6C;
-} ObjChr;
-
-typedef struct {
     u8 pad00[0xA0];
     float matrix[4][4];
     u8 padE0[0x60];
@@ -81,6 +74,7 @@ typedef struct {
 } Obj4810;
 
 typedef union {
+    P5Args character;
     struct {
         void *p0;
         void *p4;
@@ -216,8 +210,8 @@ extern PositionTransition D_01B04650;
 extern Obj4810 D_01B046B0[2];
 extern ObjColor D_01B04970;
 extern ColorTransition D_01B04A30;
-extern ObjChr D_01B04AF0;
-extern ObjChr D_01B04B90;
+extern P5Chr D_01B04AF0;
+extern P5Chr D_01B04B90;
 extern ObjPos30 D_01B04C30;
 extern ObjPos30 D_01B04C80;
 extern ObjPos30 D_01B04CD0;
@@ -287,11 +281,11 @@ extern void func_01B137D0(void *);
 extern void func_01B13808(void *);
 extern void func_01B138B0(void *);
 extern void func_01B13AA8(void *);
-extern void func_01B13AE0(void *);
+extern void func_01B13AE0(P5Args *);
 extern void func_01B13B50(void *);
 extern void func_01B13BF8(void *);
 extern void func_01B13CA0(void *);
-extern void func_01B13D80(void *);
+extern void func_01B13D80(P5Args *);
 extern void func_01B13E28(void *);
 extern void func_01B13FB0(void *);
 extern void func_01B14050(void *);
@@ -360,8 +354,8 @@ void ovl_09114_d258(ArgD258 *update)
     ObjD258 *s8;
     ObjNode *p5600;
     u8 *p44f0;
-    ObjChr *p4af0;
-    ObjChr *p4b90;
+    P5Chr *p4af0;
+    P5Chr *p4b90;
     ObjPos30 *p4c80;
     ObjPos30 *p4cd0;
     ObjRot20 *p5120;
@@ -1292,7 +1286,9 @@ retry:
         s8->state++;
         break;
 
-    case 10002:
+    case 10002: {
+        /* The two character commands read the battle position and then restore it. */
+        float *position = vec40;
         mC8 = D_01B061D0;
         func_01B1C8E8(&mC8);
         mCC = D_01B061D0;
@@ -1305,23 +1301,23 @@ retry:
         func_01B12828(&mD8);
         mDC = &D_01B042B0;
         func_01B12258(&mDC);
-        m60.p.p0 = p4af0;
-        m60.p.p4 = vec40;
-        func_01B13D80(&m60);
-        m60.p.p0 = p4af0;
-        m60.p.p4 = vec40;
-        func_01B13AE0(&m60);
+        m60.character.c = p4af0;
+        m60.character.a[0].fp = position;
+        func_01B13D80(&m60.character);
+        m60.character.c = p4af0;
+        m60.character.a[0].fp = position;
+        func_01B13AE0(&m60.character);
         mE0 = p4af0;
         func_01B14158(&mE0);
         mE4 = p4af0;
         func_01B14050(&mE4);
-        m60.p.p0 = p4b90;
-        m60.p.p4 = vec40;
-        func_01B13D80(&m60);
-        m60.p.p4 = vec40;
-        m60.p.p0 = p4b90;
-        func_01B13AE0(&m60);
-        p4b90->w6C = 0;
+        m60.character.c = p4b90;
+        m60.character.a[0].fp = position;
+        func_01B13D80(&m60.character);
+        m60.character.a[0].fp = position;
+        m60.character.c = p4b90;
+        func_01B13AE0(&m60.character);
+        p4b90->i6C = 0;
         mE8 = p4b90;
         func_01B14158(&mE8);
         mEC = p4b90;
@@ -1330,6 +1326,7 @@ retry:
         func_01B1D7E8(&mF0);
         s8->state = 20000;
         break;
+    }
     }
 
     s8->stateFrames = (s32)((u32)s8->stateFrames + 1U);
