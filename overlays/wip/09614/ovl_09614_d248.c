@@ -148,7 +148,12 @@ extern void func_01B11920(void *);
 extern void func_01B11B28(void *);
 extern void func_01B11B78(void *);
 extern void func_01B126C0(void *);
-extern void func_01B12730(void *);
+typedef struct {
+    Obj4B90 *object;
+    s32 flag;
+} EffectFlagMessage;
+
+extern void func_01B12730(EffectFlagMessage *);
 extern void func_01B12768(void *);
 extern void func_01B127D8(void *);
 extern void func_01B12810(void *);
@@ -173,7 +178,16 @@ extern void func_01B18230(void *);
 extern void func_01B182B8(void *);
 extern void func_01B19AE8(void *);
 extern void func_01B1A960(void *);
-extern void func_01B1A998(void *);
+typedef struct {
+    void *p0;
+    void *p4;
+    void *p8;
+    void *pC;
+    s32 w10;
+    s32 resourceIndex;
+} EffectResourceMessage;
+
+extern void func_01B1A998(EffectResourceMessage *);
 extern void func_01B1B128(void *);
 extern void func_01B1B160(void *);
 extern void func_01B1B208(void *);
@@ -246,14 +260,12 @@ typedef union {
         void *p10;
         s32 w14;
     } b2;
+    EffectResourceMessage a9;
+    EffectFlagMessage flagMessage;
     struct {
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        s32 w10;
-        s32 w14;
-    } a9;
+        u8 pad00[0x10];
+        EffectFlagMessage message;
+    } m70flag;
     struct {
         void *p0;
         s32 w4;
@@ -295,12 +307,7 @@ typedef union {
     } m70;
     struct {
         u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        s32 w10;
-        void *p14;
+        EffectResourceMessage message;
     } m70a;
     struct {
         u8 pad00[0x10];
@@ -368,13 +375,13 @@ retry:
         D_01B04C80.f30 = 0.0f;
         D_01B04C80.f34 = -50.0f;
         D_01B04C80.f38 = 70.0f;
-        m60.m70a.p0 = &D_01B0AB50;
-        m60.m70a.p8 = D_01B00D30;
-        m60.m70a.p4 = D_01B00F70;
-        m60.m70a.w10 = D_01B00960;
-        m60.m70a.pC = D_01B00CA0;
-        m60.m70a.p14 = NULL;
-        func_01B1A998(&m60.m70a.p0);
+        m60.m70a.message.p0 = &D_01B0AB50;
+        m60.m70a.message.p8 = D_01B00D30;
+        m60.m70a.message.p4 = D_01B00F70;
+        m60.m70a.message.w10 = D_01B00960;
+        m60.m70a.message.pC = D_01B00CA0;
+        m60.m70a.message.resourceIndex = 0;
+        func_01B1A998(&m60.m70a.message);
         D_01B0AB50.w2C |= 6;
         m60.p.p0 = &D_01B0AB50;
         m60.p.p4 = NULL;
@@ -445,9 +452,9 @@ retry:
             m60.m70.p0 = p4b90;
             m60.m70byte.value = 0xFF;
             func_01B127D8(&m60.m70.p0);
-            m60.m70.p0 = p4b90;
-            m60.m70.p4 = NULL;
-            func_01B12730(&m60.m70.p0);
+            m60.m70flag.message.object = p4b90;
+            m60.m70flag.message.flag = 0;
+            func_01B12730(&m60.m70flag.message);
             m60.m70.p0 = p4b90;
             m60.m70.p4 = p4fa0->vector;
             func_01B126C0(&m60.m70.p0);
@@ -535,8 +542,8 @@ retry:
             m60.a9.p8 = &D_01B05210[1];
             m60.a9.pC = D_01B00CA0;
             m60.a9.w10 = D_01B00960;
-            m60.a9.w14 = 1;
-            func_01B1A998(command);
+            m60.a9.resourceIndex = 1;
+            func_01B1A998(&command->a9);
             command->p.p0 = D_01B0AB88;
             m60.p.p4 = NULL;
             func_01B1A960(command);
@@ -703,8 +710,8 @@ retry:
             m60.a9.pC = &D_01B04C80;
             m60.a9.p8 = D_01B00D30;
             m60.a9.w10 = D_01B00960;
-            m60.a9.w14 = 2;
-            func_01B1A998(&m60);
+            m60.a9.resourceIndex = 2;
+            func_01B1A998(&m60.a9);
             m60.p.p0 = D_01B0ABC0;
             m60.p.p4 = NULL;
             func_01B1A960(&m60);
@@ -748,9 +755,9 @@ retry:
         m60.p.p0 = p4b90;
         m60.p.p4 = NULL;
         func_01B12810(&m60);
-        m60.w1.p0 = p4b90;
-        m60.w1.w4 = 1;
-        func_01B12730(&m60);
+        m60.flagMessage.object = p4b90;
+        m60.flagMessage.flag = 1;
+        func_01B12730(&m60.flagMessage);
         s->zStep = 1.0f;
         s->yStep = 0.01f;
         s->state++;
@@ -807,6 +814,8 @@ retry:
         if (s->timer >= 1) {
             Msg60 *command = &m60;
             vec40[0] = 0.0f;
+            /* Retail 0x01B0E198..0x01B0E1B4 writes x, z and w only.
+             * State 101 enters directly from dispatch with no write to y. */
             vec40[2] = -50.0f;
             vec40[3] = 1.0f;
             func_002DCE08(vec40, D_01B05210[3].matrix, vec40);
@@ -857,8 +866,8 @@ retry:
             m60.a9.p8 = D_01B00D30;
             m60.a9.w10 = D_01B00960;
             m60.a9.pC = &D_01B04C80;
-            m60.a9.w14 = 3;
-            func_01B1A998(&m60);
+            m60.a9.resourceIndex = 3;
+            func_01B1A998(&m60.a9);
             m60.p.p0 = D_01B0ABF8;
             m60.p.p4 = NULL;
             func_01B1A960(&m60);
@@ -992,8 +1001,8 @@ retry:
             m60.a9.p8 = &D_01B05210[0];
             m60.a9.pC = D_01B00CA0;
             m60.a9.w10 = D_01B00960;
-            m60.a9.w14 = 5;
-            func_01B1A998(command);
+            m60.a9.resourceIndex = 5;
+            func_01B1A998(&command->a9);
             command->p.p0 = D_01B0AC68;
             m60.p.p4 = NULL;
             func_01B1A960(command);
@@ -1022,8 +1031,8 @@ retry:
             m60.a9.p8 = &D_01B05210[0];
             m60.a9.pC = D_01B00CA0;
             m60.a9.w10 = D_01B00960;
-            m60.a9.w14 = 4;
-            func_01B1A998(command);
+            m60.a9.resourceIndex = 4;
+            func_01B1A998(&command->a9);
             command->p.p0 = D_01B0AC30;
             m60.p.p4 = NULL;
             func_01B1A960(command);
@@ -1065,7 +1074,8 @@ retry:
         s->state++;
         break;
 
-    case 10002:
+    case 10002: {
+        float *position = vec40;
         mB0 = D_01B061D0;
         func_01B1B360(&mB0);
         mB4 = D_01B061D0;
@@ -1079,20 +1089,20 @@ retry:
         mC4 = &D_01B042B0;
         func_01B11260(&mC4);
         m60.p.p0 = p4af0;
-        m60.p.p4 = vec40;
+        m60.p.p4 = position;
         func_01B12D88(&m60);
         m60.p.p0 = p4af0;
-        m60.p.p4 = vec40;
+        m60.p.p4 = position;
         func_01B12AE8(&m60);
         mC8 = p4af0;
         func_01B13160(&mC8);
         mCC = p4af0;
         func_01B13058(&mCC);
         m60.p.p0 = p4b90;
-        m60.p.p4 = vec40;
+        m60.p.p4 = position;
         func_01B12D88(&m60);
         m60.p.p0 = p4b90;
-        m60.p.p4 = vec40;
+        m60.p.p4 = position;
         func_01B12AE8(&m60);
         p4b90->w6C = 0;
         mD0 = p4b90;
@@ -1102,6 +1112,7 @@ retry:
         mD8 = arg->p0;
         func_01B1C260(&mD8);
         break;
+    }
     }
 
     s->timer++;
