@@ -51,9 +51,9 @@ static inline void blend_vertex_color(Vec output, float weight)
     do {                                                                                                               \
         float y = worldPoints[face->vertex[k]][1];                                    \
         if (y < limit) {                                                               \
-            float delta = limit - y;                                                   \
-            if (delta < band) {                                                        \
-                float fraction = delta * rate;                                         \
+            vertical.values.heightOrDelta = limit - y;                                                   \
+            if (vertical.values.heightOrDelta < vertical.values.band) {                                                        \
+                float fraction = vertical.values.heightOrDelta * rate;                                         \
                 blend_vertex_color(color, (1.0f - fraction) * 0.0f + fade * fraction);  \
             } else {                                                                   \
                 blend_vertex_color(color, fade);                                       \
@@ -99,11 +99,17 @@ static inline void blend_vertex_color(Vec output, float weight)
 
 void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix normal, Matrix light, Vec targetColor, float progress, float fade) {
     Matrix projection, view, transform, object, lighting;
-    Vec st, color, neutral, characterPosition, depth, cross;
+    Vec st, color, neutral;
+    union {
+        Vec position;
+        struct { float heightOrDelta, originY, band; } values;
+    } vertical;
+    Vec depth;
     /* The height query returns Ch_GetFixHeight(character) * Ch_GetScaleY(character). */
-    float height, limit, band, rate;
+    float limit, rate;
     int fogColor[4];
-    int i, j, num = 0, which = 0;
+    Vec cross;
+    int i, j, num, which;
     void *ch;
     Vec *projected, *worldPoints;
     float *fog;
@@ -138,11 +144,11 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
             ad(tag, 0x303dc00000008003UL, 0x412);
         }
     PROJECT_MATRICES(projection, view);
-    CHARACTER_POSITION(0, characterPosition, 2);
-    height = CHARACTER_HEIGHT(0);
-    band = height * 0.1f;
-    limit = characterPosition[1] + ((1.0f - progress) * -4.0f + (height + 4.0f) * progress);
-    rate = (1.f - fade) * 0.0f + (1.0f / band) * fade;
+    CHARACTER_POSITION(0, vertical.position, 2);
+    vertical.values.heightOrDelta = CHARACTER_HEIGHT(0);
+    vertical.values.band = vertical.values.heightOrDelta * 0.1f;
+    limit = vertical.values.originY + ((1.0f - progress) * -4.0f + (vertical.values.heightOrDelta + 4.0f) * progress);
+    rate = (1.f - fade) * 0.0f + (1.0f / vertical.values.band) * fade;
     LIGHT_MATRIX(lighting);
     st[2] = 1.0f;
     st[3] = 0;
@@ -157,6 +163,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     VU0_LQC2(16, 48, light);
     VU0_LQC2(5, 0, neutral);
     VU0_LQC2(6, 0, targetColor);
+    num = which = 0;
     base = bank(0);
     base->q = 0;
     base->w[0] = 0x70000190;
