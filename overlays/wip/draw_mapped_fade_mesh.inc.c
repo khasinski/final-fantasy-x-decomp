@@ -1,15 +1,25 @@
-/* One shared renderer for 09044:7518 and 09065:7938. */
+/* 09044:7518 and 09065:7938 use fogged vertices. 09335:73A8 uses XYZ/W only. */
 #include "09044/mesh_work.h"
 #include "../p3_overlay.h"
+
+#ifdef MAPPED_COMPACT_XYZ
+typedef Vec MappedProjected;
+#define MAPPED_TEXTURED_TAG 0x902dc00000008001UL
+#define MAPPED_UNTEXTURED_TAG 0x9025c00000008001UL
+#else
+typedef Projected MappedProjected;
+#define MAPPED_TEXTURED_TAG 0x903dc00000008001UL
+#define MAPPED_UNTEXTURED_TAG 0x9035c00000008001UL
+#endif
 
 extern int D_003F3900[];
 extern void func_002D10D8(Mesh *, MeshDrawRequest *, Scratch *);
 
-static inline int emit_mapped_triangle(Scratch *work, Face *face, Projected *projected, Vec *lighting,
+static inline int emit_mapped_triangle(Scratch *work, Face *face, MappedProjected *projected, Vec *lighting,
                             PacketVertex *out, u32 flags, int useSlotAlpha)
 {
     int clip;
-    Projected *a, *b, *c;
+    MappedProjected *a, *b, *c;
     a = projected + face->vertex[0];
     b = projected + face->vertex[1];
     c = projected + face->vertex[2];
@@ -106,6 +116,21 @@ static inline int emit_mapped_triangle(Scratch *work, Face *face, Projected *pro
     VU0_SQC2(4, 0, out);
     VU0_SQC2(5, 48, out);
     VU0_SQC2(6, 96, out);
+#ifdef MAPPED_COMPACT_XYZ
+    {
+        u_long128 x, y, z, mask;
+        MMI_OP3("pcpyld", mask, 0xffffffffUL, ~0UL);
+        VU0_OP("vftoi4.xyz $vf15,$vf15");
+        VU0_OP("vftoi4.xyz $vf16,$vf16");
+        VU0_OP("vftoi4.xyz $vf17,$vf17");
+        VU0_QMFC2(x, 15);
+        VU0_QMFC2(y, 16);
+        VU0_QMFC2(z, 17);
+        MMI_OP3("pand", out[0].xyzf.q, x, mask);
+        MMI_OP3("pand", out[1].xyzf.q, y, mask);
+        MMI_OP3("pand", out[2].xyzf.q, z, mask);
+    }
+#else
     VU0_OP("vftoi4.xyzw $vf15,$vf15");
     VU0_OP("vftoi4.xyzw $vf16,$vf16");
     VU0_OP("vftoi4.xyzw $vf17,$vf17");
@@ -115,6 +140,7 @@ static inline int emit_mapped_triangle(Scratch *work, Face *face, Projected *pro
     out[0].xyzf.w[3] = a->fog;
     out[1].xyzf.w[3] = b->fog;
     out[2].xyzf.w[3] = c->fog;
+#endif
     return 1;
 }
 
@@ -125,7 +151,7 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
     MeshDrawRequest *args = func_002B73D8(mesh, context, work);
     u32 env, flags;
     u_long128 packed;
-    Projected *projected;
+    MappedProjected *projected;
     Vec *lighting, *weights;
     Group *group;
     int k;
@@ -155,10 +181,10 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
     VU0_OP("vmulx.xyzw $vf30,$vf30,$vf29x");
     VU0_OP("vadd.xyzw $vf31,$vf31,$vf30");
     VU0_SQC2(31, 0x370, work);
-    projected = args->fields.projected;
+    projected = (MappedProjected *)args->fields.projected;
     lighting = (Vec *)(projected + mesh->nvertices);
     weights = lighting + mesh->nnormals;
-    work->layout.projected = projected;
+    work->layout.projected = (Projected *)projected;
     work->layout.lighting = lighting;
     work->layout.attributes.weights = weights;
     func_002D10D8(mesh, args, work);
@@ -166,7 +192,7 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
     work->mapped.faceMap = pool->map;
     work->mapped.cursor.index = cursor;
     work->mapped.entries = (P3FadeEnt *)((u8 *)pool + offsetof(P3FadePool, ent));
-    projected = work->layout.projected;
+    projected = (MappedProjected *)work->layout.projected;
     lighting = work->layout.lighting;
     group = (Group *)((u8 *)mesh + mesh->groups);
     VU0_LQC2(27, 0x30, D_004F43A0);
@@ -176,8 +202,8 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
         int bank = 0, remaining;
         Face *face;
         U64 tex;
-        work->layout.faceTag.d[0] = 0x903dc00000008001UL;
-        work->layout.batchState.untexturedTag.d[0] = 0x9035c00000008001UL;
+        work->layout.faceTag.d[0] = MAPPED_TEXTURED_TAG;
+        work->layout.batchState.untexturedTag.d[0] = MAPPED_UNTEXTURED_TAG;
         work->layout.faceTag.d[1] = work->layout.batchState.untexturedTag.d[1] = 0x412412412UL;
         VU0_QMTC2(31, rgba(group->color));
         VU0_OP("vitof0.xyzw $vf31,$vf31");
