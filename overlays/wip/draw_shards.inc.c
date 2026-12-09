@@ -42,7 +42,7 @@ typedef struct {
     } setup;
 } Scratch;
 extern OpChain10 D_006F3B20[];
-extern u32 D_006F2E60[];
+extern s32 D_006F2E60[6];
 extern float D_004F4610[];
 extern void func_002B5348(void *, void *, void *, void *);
 extern void func_002B56D8(void *, void *, void *);
@@ -351,9 +351,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     s->packet = out;
     s->drawn = n;
     {
-        u32 *shardStats = &D_006F2E60[1];
-        shardStats[0] += count;
-        shardStats[3] += s->drawn;
+        s32 *shardStats = &D_006F2E60[1];
+        shardStats[0] += (u32)count;
+        shardStats[3] += (u32)s->drawn;
     }
     /* DEBT(ORDER): Finish updating draw statistics before reloading the packet cursor for the caller. */
     __asm__ volatile("" : "+m"(s->packet) : "m"(D_006F2E60[1]), "m"(D_006F2E60[4]));
