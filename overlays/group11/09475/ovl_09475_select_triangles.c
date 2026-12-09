@@ -1,12 +1,7 @@
 /* Select nearby triangles from a model's transformed vertex buffer. */
 #include "vu0.h"
 
-typedef float Vec[4];
-
-typedef struct {
-    u16 vertices[3];
-    u8 pad06[0x16];
-} Triangle;
+#include "triangle_selection.h"
 
 typedef struct {
     u8 flags;
@@ -32,11 +27,6 @@ typedef struct {
     u8 pad06[10];
     MeshEntry entries[1];
 } Mesh;
-
-typedef struct {
-    void *matrix, *vertices;
-    Triangle *triangle;
-} Hit;
 
 extern Mesh *D_01B0A070;
 extern float func_01B071A0(float *, float *);
@@ -146,7 +136,7 @@ s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *proj
                             if (center[1] <= height) {
                                 total++;
                                 out->matrix = entry->matrix;
-                                out->vertices = vertices;
+                                out->vertices = (Vec *)vertices;
                                 out->triangle = tri;
                                 out++;
                             }

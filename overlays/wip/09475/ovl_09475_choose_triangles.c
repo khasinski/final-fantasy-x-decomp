@@ -1,19 +1,6 @@
 #include "vu0.h"
 
-typedef float Vec[4];
-typedef float Matrix[4][4];
-
-typedef struct {
-    Matrix *matrix;
-    Vec *vertices;
-    u16 *indices;
-} Hit;
-
-typedef struct {
-    Vec rotation, direction;
-    Matrix *matrix;
-    Vec *a, *b, *c;
-} Selected;
+#include "triangle_selection.h"
 
 typedef struct {
     u8 pad000[0x760];
@@ -124,9 +111,9 @@ void ovl_09475_choose_triangles(void)
             item->direction[2] = 0.0f;
             item->direction[3] = 0.0f;
             item->matrix = &work->matrices[i];
-            item->a = &work->a[i];
-            item->b = &work->b[i];
-            item->c = &work->c[i];
+            item->points[0] = &work->a[i];
+            item->points[1] = &work->b[i];
+            item->points[2] = &work->c[i];
             func_01B046E0(part, 1);
         }
         return;
@@ -166,14 +153,14 @@ void ovl_09475_choose_triangles(void)
         item->rotation[0] += func_002B3DB0(0.09424778f);
         item->rotation[1] += func_002B3DB0(0.09424778f);
         item->rotation[2] = func_002B3DB0(3.1415927f);
-        item->a = &hit->vertices[hit->indices[0]];
-        item->b = &hit->vertices[hit->indices[1]];
-        item->c = &hit->vertices[hit->indices[2]];
+        item->points[0] = &hit->vertices[hit->triangle->vertices[0]];
+        item->points[1] = &hit->vertices[hit->triangle->vertices[1]];
+        item->points[2] = &hit->vertices[hit->triangle->vertices[2]];
         item->matrix = hit->matrix;
         func_002DCE38(matrix, world, item->matrix);
-        func_002DCE08(a, matrix, item->a);
-        func_002DCE08(b, matrix, item->b);
-        func_002DCE08(c, matrix, item->c);
+        func_002DCE08(a, matrix, item->points[0]);
+        func_002DCE08(b, matrix, item->points[1]);
+        func_002DCE08(c, matrix, item->points[2]);
         func_01B01938(position, a, b, c);
         scale_direction(position);
         func_01B06FF8(item->direction, origin, position);

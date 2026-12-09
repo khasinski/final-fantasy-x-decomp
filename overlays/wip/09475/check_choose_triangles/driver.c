@@ -1,18 +1,11 @@
-#include "common.h"
+#include "triangle_selection.h"
 
-typedef float Vec[4];
-typedef float Matrix[4][4];
-typedef struct {
-  Matrix *matrix;
-  Vec *vertices;
-  u16 *indices;
-} Hit;
 extern void original(void), ovl_09475_choose_triangles(void);
 #define WORK ((u8 *)0xa00000)
 #define HITS ((Hit *)0xa20000)
 #define MATRICES ((Matrix *)0xa22000)
 #define VERTICES ((Vec *)0xa26000)
-#define INDICES ((u16 *)0xa28000)
+#define TRIANGLES ((Triangle *)0xa28000)
 #define REPORT ((volatile u32 *)0xb00000)
 #define SNAP ((u8 *)0xc00000)
 static unsigned trace[2400], events, fixture, rngCount, floatCount;
@@ -161,9 +154,9 @@ static void init(unsigned k) {
       live = (i % 2 == 0) || i < 3;
     h->matrix = &MATRICES[i];
     h->vertices = live ? VERTICES + i * 4 : 0;
-    h->indices = INDICES + i * 3;
+    h->triangle = &TRIANGLES[i];
     for (j = 0; j < 3; j++)
-      h->indices[j] = (j + i) % 4;
+      TRIANGLES[i].vertices[j] = (j + i) % 4;
     for (j = 0; j < 16; j++)
       ((float *)(VERTICES + i * 4))[j] = i * 3 + j * 0.25f;
   }
@@ -195,7 +188,7 @@ static int valid_selection(unsigned k) {
       if (index < 0 || index >= hitCount || HITS[index].vertices)
         return 0;
       for (j = 0; j < 3; j++)
-        if (references[1 + j] != VERTICES + index * 4 + INDICES[index * 3 + j])
+        if (references[1 + j] != VERTICES + index * 4 + TRIANGLES[index].vertices[j])
           return 0;
     }
   }
