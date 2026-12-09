@@ -253,8 +253,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
         c0 = eff_sin_t[c];
-        s0 = eff_sin_t[a];
         c1 = eff_sin_t[(c + 0x80) & 0xFFF];
+        s0 = eff_sin_t[a];
         s1 = eff_sin_t[(a + 0x80) & 0xFFF];
         t = 0.0f;
         r = wv->r;
