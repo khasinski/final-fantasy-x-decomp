@@ -1,6 +1,7 @@
 /* EE GCC 2.9, -O2 -malign-loops=2 (four-byte loop alignment). */
 #include "common.h"
 #include "vu0.h"
+#include "ffx/funcs.h"
 
 typedef union {
     u_long128 q;
@@ -13,18 +14,14 @@ typedef union {
 typedef struct {
     struct { float xyz[3]; u32 color; } position;
     struct { float xyz[3]; s16 frame; s16 pad0E; } velocity;
-} Particle;
+} RingParticle;
 
 typedef struct {
-    int count;
-    u8 pad04[12];
-    Particle particles[0];
+    u32 count, head;
+    u8 pad08[8];
+    RingParticle particles[0];
 } Ring;
 
-extern PacketWord *func_002B3888(int size);
-extern void func_002B39C0(int size);
-extern void func_002DA610(int, int);
-extern void func_002DBA28(void *, void *);
 extern void *D_003F395C;
 
 static __inline__ void submit(PacketWord *buffer, int count)
@@ -86,7 +83,7 @@ static __inline__ void submit(PacketWord *buffer, int count)
     }
 }
 
-void func_01B06D28(Ring *ring, float *matrix)
+void func_01B06D28(Ring *ring, float matrix[4][4])
 {
     /* DEBT(REG): Keep batch in $14 for the assignment from 0. */
     register int batch __asm__("$14");
@@ -99,10 +96,10 @@ void func_01B06D28(Ring *ring, float *matrix)
     unsigned long alphaValue;
     unsigned long setupDmaTag;
     /* DEBT(REG): Keep transform in $19 for the assignment from matrix. */
-    register float *transform __asm__("$19");
+    register float (*transform)[4] __asm__("$19");
     /* DEBT(REG): Keep work in $17 for the assignment from func_002B3888(0x1100). */
     register PacketWord *work __asm__("$17");
-    Particle *particle;
+    RingParticle *particle;
     /* DEBT(REG): Keep alphaRegister in $6 for the assignment from 0x42. */
     register unsigned long alphaRegister __asm__("$6");
 
@@ -139,7 +136,7 @@ void func_01B06D28(Ring *ring, float *matrix)
         MIPS_LUI_HI(slot, D_003F395C);
         /* DEBT(FAKE): Handwritten template uses lw to control the emitted instructions. */
         __asm__("lw %0,%%lo(D_003F395C)(%1)" : "=r"(context) : "r"(slot) : "memory");
-        func_002DBA28(context, (void *)((u32)setup | segment));
+        func_002DBA28(context, (u32)setup | segment);
     }
     {
         unsigned long dmaTag = 0x70000000;
