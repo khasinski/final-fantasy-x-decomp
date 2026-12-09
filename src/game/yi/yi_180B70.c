@@ -1166,7 +1166,306 @@ int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1
     return 0;
 }
 
-INCLUDE_ASM("build/ee_asm/game/yi/yi_180B70", func_001836E0);
+void *yiSplit_getptr(void) __asm__("Sg_PacketGetPtr");
+
+int func_001836E0(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, float *min, float *max, int flag)
+{
+    YiOmdHdr hdr;
+    YiOmdSub2 sub;
+    YiOmdColTri ct;
+    YiOmdTexTri tt;
+    float pts[8][4];
+    u8 *p;
+    YiOmdSub2 *subp;
+    u8 *vbase;
+    int started;
+    u32 *vptr;
+    int rem;
+    u32 uv_idx;
+    int has_tex;
+    int cnt;
+    u8 *first;
+    u8 *q;
+    u8 *vout;
+    YiVuQ *vu;
+    u32 col_idx;
+    u32 pos_idx;
+    u32 k;
+    int i;
+    int j;
+    int n;
+    int est;
+    u8 *t;
+    YiVifCtx *ctx;
+
+    p = (u8 *)dst;
+    for (t = node; t != 0; t = *(u8 **)(t + 0x54)) {
+    }
+    first = p + 0x20;
+    func_00180B70((R2Big4000 *)&yiSplit_ctx);
+    ctx = &yiSplit_ctx;
+    vout = yiSplit_getptr();
+    vbase = vout;
+    hdr.w00 = 0x400;
+    hdr.w04 = 0x20;
+    hdr.w0C = 0;
+    hdr.w08 = 0;
+    hdr.h14 = 0;
+    hdr.h12 = 0;
+    hdr.h10 = 0;
+    hdr.w1C = 0;
+    if (*size < 0x20) {
+        BREAK();
+    }
+    memcpy(dst, &hdr, 0x20);
+    p = first;
+    if (*size < (u32)((u32 *)p - (u32 *)dst)) {
+        BREAK();
+    }
+    /* DEBT(FAKE): dead initialisation.  With two assignments the compiler does not know which object `vu` points
+     * into until this one has been removed as dead, so the early passes re-read vu[3] after the stores to `sub`
+     * (as the original does) instead of reusing the values. */
+    vu = 0;
+    for (; node != 0; node = *(u8 **)(node + 0x54)) {
+        vptr = *(u32 **)(node + 0x44);
+        rem = *(u32 *)(node + 0x48) * 4;
+        n = yiExecVIFpacket(ctx, &yiSplit_pkt, 4);
+        subp = (YiOmdSub2 *)p;
+        rem -= n;
+        vptr += n;
+        sub.b01 = 0x20;
+        sub.b00 = 0;
+        sub.h02 = 0;
+        sub.w08 = 0;
+        sub.w0C = 0;
+        sub.w10 = 0;
+        sub.w14 = 0;
+        if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+            BREAK();
+        }
+        dst->h10++;
+        memcpy(p, &sub, 0x20);
+        p += 0x20;
+        if (*size < (u32)((u32 *)p - (u32 *)dst)) {
+            BREAK();
+        }
+        started = 0;
+        has_tex = 0;
+        while (rem > 0) {
+            if (flag == 0) {
+                /* Worst case for one more packet: a sub-header, 0x15 triangle records and their 3 * 0x15 vertices.
+                 * DEBT(FAKE): the constants are added one by one (they fold back into single additions).  Written
+                 * as one expression the second test is close enough to the loop top to be moved to the loop end
+                 * together with the first one; the original keeps it at the top. */
+                est = (p - (u8 *)dst) >> 2;
+                est *= 4;
+                est += (s16)dst->h12 * 16;
+                est += 0x20;
+                est += 0x15 * 0x20;
+                est += 0x15 * 0x10;
+                est += 0x15 * 0x10;
+                est += 0x15 * 0x10;
+                est = (u32)est >> 2;
+                if (*size <= (u32)est) {
+                    break;
+                }
+                est = (vout - vbase) >> 4;
+                est += 0x15 * 0x10;
+                est += 0x15 * 0x10;
+                est += 0x15 * 0x10;
+                if (est > 0xFFFF) {
+                    break;
+                }
+            }
+            n = yiExecVIFpacket(ctx, vptr, rem);
+            rem -= n;
+            vptr += n;
+            vu = &ctx->vu[ctx->top];
+            cnt = vu[0].w[0];
+            if (vu[2].w[0] != 0) {
+                /* DEBT(FAKE): empty asm statements in this block only stop delay-slot filling from taking the
+                 * instruction next to them (the original fills these two slots from the branch targets). */
+                __asm__("");
+                sub.b01 = 0x22;
+                sub.w08 = vu[3].w[0];
+                sub.w0C = vu[3].w[1];
+                sub.b00 = 0;
+                sub.h02 = 0;
+                if (vu[4].w[2] == 0) {
+                    u32 x = vu[3].w[0];
+                    u32 y = vu[3].w[1];
+
+                    __asm__("");
+                    sub.w10 = x;
+                    sub.w14 = y;
+                } else {
+                    sub.w10 = vu[4].w[0];
+                    sub.w14 = vu[4].w[1];
+                }
+                has_tex = 1;
+                started = 0;
+                /* DEBT(FAKE): volatile reads keep the loads apart from the 64-bit extension (lw + dsll32/dsrl32 as
+                 * in the original; a plain read is folded into lwu). */
+                sub.q18 = *(volatile u32 *)&vu[5].w[0] | ((u64)*(volatile u32 *)&vu[5].w[1] << 32);
+            }
+            col_idx = vu[0].w[1];
+            uv_idx = col_idx + cnt * 3;
+            pos_idx = uv_idx + cnt * 3;
+            if (cnt >= 0x16 || cnt == 0) {
+                BREAK();
+            }
+            if (has_tex != 0) {
+                for (i = 0; i < cnt; i++) {
+                    YiVuQ *pc;
+                    YiVuQ *pv;
+
+                    tt.pad12 = 0;
+                    for (k = col_idx; k < col_idx + 3; k++) {
+                        vu[k].w[3] = 0x7F;
+                    }
+                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    tt.rgba[0][0] = pc[0].w[0]; tt.rgba[0][1] = pc[0].w[1]; tt.rgba[0][2] = pc[0].w[2]; tt.rgba[0][3] = pc[0].w[3];
+                    tt.rgba[1][0] = pc[1].w[0]; tt.rgba[1][1] = pc[1].w[1]; tt.rgba[1][2] = pc[1].w[2]; tt.rgba[1][3] = pc[1].w[3];
+                    tt.rgba[2][0] = pc[2].w[0]; tt.rgba[2][1] = pc[2].w[1]; tt.rgba[2][2] = pc[2].w[2]; tt.rgba[2][3] = pc[2].w[3];
+                    col_idx += 3;
+                    tt.uv[0][0] = vu[uv_idx + 0].w[0]; tt.uv[0][1] = vu[uv_idx + 0].w[1];
+                    tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
+                    tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
+                    uv_idx += 3;
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    if (yiSplit_clip(pts, min, max, mtx, pv, 0)) {
+                        u8 *e;
+
+                        tt.idx[0] = dst->h12++;
+                        tt.idx[1] = dst->h12++;
+                        tt.idx[2] = dst->h12++;
+                        for (j = 0, e = p + 0x20; j < 3; j++) {
+                            if (((vout - vbase) >> 4) > 0xFFFF) {
+                                BREAK();
+                            }
+                            ((u32 *)vout)[0] = vu[pos_idx].w[0];
+                            ((u32 *)vout)[1] = vu[pos_idx].w[1];
+                            ((u32 *)vout)[2] = vu[pos_idx].w[2];
+                            ((u32 *)vout)[3] = vu[pos_idx].w[3];
+                            pos_idx++;
+                            vout += 0x10;
+                        }
+                        /* DEBT(REG): emits nothing; marking t0-t7 as clobbered here makes the allocator keep `e` in
+                         * s0 as the original does (it would otherwise pick t0). */
+                        __asm__("" : : : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15");
+                        if (started == 0) {
+                            subp = (YiOmdSub2 *)p;
+                            if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+                                BREAK();
+                            }
+                            dst->h10++;
+                            memcpy(p, &sub, 0x20);
+                            p = e;
+                            if (*size < (u32)((u32 *)p - (u32 *)dst)) {
+                                BREAK();
+                            }
+                            started = 1;
+                            e = p + 0x20;
+                        }
+                        if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+                            BREAK();
+                        }
+                        dst->h10++;
+                        subp->h02++;
+                        memcpy(p, &tt, 0x20);
+                        p = e;
+                        if (*size < (u32)((u32 *)p - (u32 *)dst)) {
+                            BREAK();
+                        }
+                    } else {
+                        pos_idx += 3;
+                    }
+                }
+            } else {
+                for (i = 0; i < cnt; i++) {
+                    YiVuQ *pc;
+                    YiVuQ *pv;
+
+                    ct.pad12 = 0;
+                    for (k = col_idx; k < col_idx + 3; k++) {
+                        vu[k].w[3] = 0x80;
+                    }
+                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    ct.rgba[0][0] = pc[0].w[0]; ct.rgba[0][1] = pc[0].w[1]; ct.rgba[0][2] = pc[0].w[2]; ct.rgba[0][3] = pc[0].w[3];
+                    ct.rgba[1][0] = pc[1].w[0]; ct.rgba[1][1] = pc[1].w[1]; ct.rgba[1][2] = pc[1].w[2]; ct.rgba[1][3] = pc[1].w[3];
+                    ct.rgba[2][0] = pc[2].w[0]; ct.rgba[2][1] = pc[2].w[1]; ct.rgba[2][2] = pc[2].w[2]; ct.rgba[2][3] = pc[2].w[3];
+                    col_idx += 3;
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    if (yiSplit_clip(pts, min, max, mtx, pv, 1)) {
+                        u8 *e;
+
+                        ct.idx[0] = dst->h12++;
+                        ct.idx[1] = dst->h12++;
+                        ct.idx[2] = dst->h12++;
+                        for (j = 0, e = p + 0x14; j < 3; j++) {
+                            if (((vout - vbase) >> 4) > 0xFFFF) {
+                                BREAK();
+                            }
+                            ((u32 *)vout)[0] = vu[pos_idx].w[0];
+                            ((u32 *)vout)[1] = vu[pos_idx].w[1];
+                            ((u32 *)vout)[2] = vu[pos_idx].w[2];
+                            ((u32 *)vout)[3] = vu[pos_idx].w[3];
+                            pos_idx++;
+                            vout += 0x10;
+                        }
+                        if (*size < (u32)((p - (u8 *)dst) + 0x14)) {
+                            BREAK();
+                        }
+                        dst->h10++;
+                        subp->h02++;
+                        memcpy(p, &ct, 0x14);
+                        p = e;
+                        if (*size < (u32)((u32 *)p - (u32 *)dst)) {
+                            BREAK();
+                        }
+                    } else {
+                        pos_idx += 3;
+                    }
+                }
+            }
+        }
+    }
+    sub.b01 = -1;
+    sub.h02 = 0;
+    sub.w08 = 0;
+    sub.w0C = 0;
+    sub.w10 = 0;
+    sub.w14 = 0;
+    if (*size < (u32)((p - (u8 *)dst) + 0x20)) {
+        BREAK();
+    }
+    dst->h10++;
+    memcpy(p, &sub, 0x20);
+    p += 0x20;
+    if (*size < (u32)((u32 *)p - (u32 *)dst)) {
+        BREAK();
+    }
+    if (*size < (u32)(((u32 *)p - (u32 *)dst) + (s16)dst->h12 * 4)) {
+        BREAK();
+    }
+    dst->w08 = ((u32 *)p - (u32 *)dst) << 2;
+    q = p;
+    vout = vbase;
+    for (i = 0; i < (s16)dst->h12; i++) {
+        ((u32 *)q)[0] = ((u32 *)vout)[0];
+        ((u32 *)q)[1] = ((u32 *)vout)[1];
+        ((u32 *)q)[2] = ((u32 *)vout)[2];
+        __asm__(""); /* DEBT(ORDER): keeps the constant store behind the three copies */
+        ((u32 *)q)[3] = 0x3F800000;
+        if (mtx != 0) {
+            yiSplit_func_002DCE08(q, mtx, q);
+        }
+        vout += 0x10;
+        q += 0x10;
+    }
+    *size = ((u32 *)p - (u32 *)dst) + (s16)dst->h12 * 4;
+    return 0;
+}
 
 typedef struct {
     u32 w00;
@@ -1182,7 +1481,6 @@ typedef struct {
 } YiEmptyOmd;
 
 void func_002DD068(float *dst, float *src, float s);
-void func_001836E0(void *, void *, void *, u32 *, void *, float *, float *, int);
 
 int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *t1, float *t2, float *t3, int sp140) {
     float min[4];
@@ -1284,7 +1582,7 @@ int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *
 
     if (a3 == 0) {
         sz1 = a2 >> 2;
-        func_001836E0(a0, head, a1, &sz1, t1, min, max, sp140);
+        func_001836E0(a0, head, (YiOmdHdr *)a1, &sz1, t1, min, max, sp140);
     } else {
         sz1 = a2 >> 2;
         sz2 = t0 >> 2;
