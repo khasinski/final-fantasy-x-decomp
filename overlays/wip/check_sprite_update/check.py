@@ -1,4 +1,4 @@
-"""Compare the two sprite updates against their retail EE implementations."""
+"""Compare the sprite updates against their retail EE implementations."""
 import argparse
 import importlib.util
 from pathlib import Path
@@ -11,6 +11,7 @@ EE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(EE)
 LAYOUTS = {
     9114: (0x10198, 1532, 0xFFE0, 0x107D0, 0xE80, 0xEC0),
+    9614: (0xF9C0, 1532, 0xF808, 0xFFF8, 0xE80, 0xEC0),
     9115: (0x72D0, 1600, 0x7118, 0x7948, 0x9B0, 0x9F0),
 }
 
@@ -18,6 +19,13 @@ def run(cid, args):
     start, size, spawn, release, projection, world = LAYOUTS[cid]
     unit = f"ovl_{cid:05}_{start:x}.c"
     source = (ROOT / f"overlays/wip/{cid:05}" / unit).read_text()
+    if '#include "../update_spawn_particles.inc.c"' in source:
+        shared = (HERE.parent / "update_spawn_particles.inc.c").read_text()
+        for line in source.splitlines():
+            if line.startswith("#define "):
+                _, macro, symbol = line.split()
+                shared = shared.replace(macro, symbol)
+        source = shared
     declarations, implementation = source.split("extern u32 D_01B00048;", 1)
     aliases = {"UPDATE": ("func", start), "SPAWN": ("func", spawn),
                "RELEASE": ("func", release), "PACKET": ("D", 0x48),
