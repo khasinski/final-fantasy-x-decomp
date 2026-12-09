@@ -1,122 +1,35 @@
-#include "p6_overlay.h"
+#include "sprite_ring.h"
 #include "vu0.h"
 
 typedef struct {
-    u16 frame;
-    u16 timer;
-} AnimSt;
-
-typedef struct {
-    s16 off;
-    s16 dur;
-    s8 flags;
-    u8 pad05[3];
-} AnimFrame;
-
-typedef struct {
-    u8 pad00[0x06];
-    s16 count;
-    u8 pad08[0x08];
-    AnimFrame frames[0];
-} Anim;
-
-typedef struct {
-    float pos[4];
-    AnimSt anim;
-    float vx;
-    float vy;
-    float vz;
-    float baseScale;
-    u32 animationIndex;
-    union {
-        u32 color;
-        struct {
-            u8 r;
-            u8 g;
-            u8 b;
-            u8 a;
-        } rgba;
-    } c;
-    float growth;
-    u32 rot;
-    u8 active;
-    u8 pad35[11];
-} Particle;
-
-typedef struct {
-    P6Node node;
-    u16 capacity, stride;
-    Particle *storage;
-    Particle *p[2];
-    u16 n[2];
-    u16 writeIndex, used, readIndex;
-    u8 pad36[0x0A];
-    float v40[4];
-    float velocity[4];
-    Anim *anims[2];
+    SpriteRing ring;
+    u8 pad38[8];
+    float v40[4], velocity[4];
+    SpriteAnimation *anims[2];
     float age;
     s32 live;
 } State;
 
-typedef struct {
-    State *obj;
-    u16 n;
-    u16 out_n[2];
-    u16 pad0A;
-    Particle *out_p[2];
-} SpawnBatch;
-
-typedef struct {
-    u16 h00;
-    u16 h02;
-    u32 color;
-    unsigned long u08;
-    void *p10;
-    u32 u14;
-    u8 b18;
-    u8 pad19[0x03];
-    void *p1C;
-    u8 pad20[0x10];
-} Spr;
-
-extern u32 D_01B00048;
+extern void *D_01B00048;
 extern float D_01B00E80[16];
 extern float D_01B00EC0[16];
 extern float eff_sin_t[4096];
 
 extern int func_001ACEA0(void);
 extern float func_001ACED8(void);
-extern void SPAWN_BATCH(SpawnBatch *arg);
+extern void SPAWN_BATCH(SpriteSpawnBatch *arg);
 extern void RELEASE_PARTICLES(State **arg);
 extern void func_002DCE08(void *dst, void *m, void *v);
 extern void func_002DCE38(void *dst, void *a, void *b);
 extern void func_002DD0B0(void *dst, void *src);
-extern u32 func_002CD590(void *data, Spr *spr);
-
-static inline int anim_step(AnimSt *st, Anim *anim, Spr *spr)
-{
-    u16 frame = st->frame;
-    AnimFrame *f;
-    if ((s32)frame >= anim->count) {
-        return 0;
-    }
-    f = &anim->frames[frame];
-    spr->u14 = func_002CD590((u8 *)anim + f->off, spr);
-    st->timer += 0x100;
-    if ((s32)st->timer >= f->dur) {
-        st->timer -= f->dur;
-        st->frame++;
-    }
-    return 1;
-}
 
 void UPDATE_PARTICLES(P6Iter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    SpawnBatch spawn;
-    Spr spr;
-    Particle **spawned;
+    SpriteSpawnBatch spawn;
+    SpriteDraw spr;
+    SpriteParticle **spawned;
     u16 *counts;
     float sc[4];
     u8 padE0[32];
@@ -150,14 +63,14 @@ void UPDATE_PARTICLES(P6Iter *arg)
     st = (State *)arg->cur;
     if (st->age < 0.5f) {
         spawn.n = (func_001ACEA0() & 31) + 16;
-        spawn.obj = st;
+        spawn.ring = &st->ring;
         SPAWN_BATCH(&spawn);
 
         spawned = spawn.out_p;
         for (k = 0; k < 2; k++) {
             u32 offset = k * sizeof(*spawned);
-            Particle **base = spawned;
-            Particle *p = *(Particle **)((u32)base + offset);
+            SpriteParticle **base = spawned;
+            SpriteParticle *p = *(SpriteParticle **)((u32)base + offset);
             for (i = 0; i < (s32)spawn.out_n[k]; i++, p++) {
                 float r;
                 u32 rnd;
@@ -193,10 +106,10 @@ void UPDATE_PARTICLES(P6Iter *arg)
         return;
     }
 
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile Spr *)&spr)->h02. */
-    ((volatile Spr *)&spr)->h02 = 0x80;
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile Spr *)&spr)->b18. */
-    ((volatile Spr *)&spr)->b18 = 0;
+    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile SpriteDraw *)&spr)->h02. */
+    ((volatile SpriteDraw *)&spr)->h02 = 0x80;
+    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile SpriteDraw *)&spr)->b18. */
+    ((volatile SpriteDraw *)&spr)->b18 = 0;
     spr.p10 = mtx;
     mat[0][1] = 0.0f;
     mat[0][2] = 0.0f;
@@ -207,17 +120,17 @@ void UPDATE_PARTICLES(P6Iter *arg)
     mat[2][0] = 0.0f;
     mat[2][1] = 0.0f;
     mat[2][3] = 0.0f;
-    counts = st->n;
+    counts = st->ring.n;
     spr.p1C = mtx;
     spr.u08 = 0;
     {
-        u32 tmp = D_01B00048;
+        void *tmp = D_01B00048;
         st->live = 0;
-        spr.u14 = tmp;
+        spr.packet = tmp;
     }
 
     for (k = 0; k < 2; k++) {
-        Particle *p = st->p[k];
+        SpriteParticle *p = st->ring.p[k];
         for (i = 0; i < (s32)*(u16 *)((u32)counts + (k << 1)); i++, p++) {
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
@@ -248,7 +161,7 @@ void UPDATE_PARTICLES(P6Iter *arg)
                     }
                 }
                 spr.color = p->c.color;
-                p->active = anim_step(&p->anim, st->anims[p->animationIndex], &spr);
+                p->active = step_sprite_animation(&p->anim, st->anims[p->animationIndex], &spr);
                 p->c.rgba.a -= 4;
                 p->pos[0] += p->vx;
                 p->pos[1] += p->vy;
@@ -261,6 +174,6 @@ void UPDATE_PARTICLES(P6Iter *arg)
         }
     }
 
-    D_01B00048 = spr.u14;
+    D_01B00048 = spr.packet;
     st->age += (1.0f / 30.0f);
 }

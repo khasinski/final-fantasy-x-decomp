@@ -2,7 +2,7 @@
 
 typedef struct Arg7048 {
     SpriteEmitter *node;
-    SpriteTreeNode *parent;
+    P6Node *parent;
     void *f8;
     u16 fC;
     u16 fE;
@@ -17,18 +17,18 @@ void func_01B07048(Arg7048 *a0)
     /* DEBT(REG): Retain the vtable address in v1 across the ring setup. */
     register void *vt __asm__("$3") = D_01B04FA8;
     SpriteEmitter *n = a0->node;
-    SpriteTreeNode *p = a0->parent;
+    P6Node *p = a0->parent;
 
     a0->fC = 0x80;
     a0->f8 = n->particles;
     a0->fE = 0x40;
 
-    n->ring.node.vtable = vt;
+    n->ring.node.vt = vt;
     n->ring.node.mark = 0xFF;
     n->ring.node.last = &n->ring.node;
     n->ring.node.first = &n->ring.node;
     n->ring.node.parent = p;
-    n->ring.node.flags = 0;
+    n->ring.node.b1B = 0;
     if (p != 0) {
         n->ring.node.next = p;
         n->ring.node.prev = p->last;
@@ -38,7 +38,7 @@ void func_01B07048(Arg7048 *a0)
             p->last->next = &n->ring.node;
         }
         p->last = &n->ring.node;
-        p->childCount += 1;
+        p->count += 1;
     }
 
     {

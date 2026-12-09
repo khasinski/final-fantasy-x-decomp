@@ -1,28 +1,7 @@
-#include "common.h"
+#include "../../group11/09115/sprite_emitter.h"
 #include "vu0.h"
 
-#include "../../group11/09115/sprite_emitter.h"
-
-typedef struct {
-    SpriteTreeNode *node;
-    u8 flag4, flag5;
-    u8 pad06[10];
-} UpdateArg;
-
-typedef struct {
-    u16 h00;
-    u16 h02;
-    u32 color;
-    unsigned long u08;
-    void *p10;
-    u32 u14;
-    u8 b18;
-    u8 pad19[0x03];
-    void *p1C;
-    u8 pad20[0x10];
-} Spr;
-
-extern u32 D_01B00048;
+extern void *D_01B00048;
 extern float D_01B009B0[16];
 extern float D_01B009F0[16];
 extern float eff_sin_t[4096];
@@ -34,61 +13,43 @@ extern void func_01B07948(SpriteEmitter **arg);
 extern void func_002DCE08(void *dst, void *m, void *v);
 extern void func_002DCE38(void *dst, void *a, void *b);
 extern void func_002DD0B0(void *dst, void *src);
-extern u32 func_002CD590(void *data, Spr *spr);
 
-static inline int anim_step(SpriteFrameCursor *st, SpriteAnimation *anim, Spr *spr)
-{
-    u16 frame = st->frame;
-    SpriteKey *f;
-    if ((s32)frame >= anim->count) {
-        return 0;
-    }
-    f = &anim->frames[frame];
-    spr->u14 = func_002CD590((u8 *)anim + f->off, spr);
-    st->timer += 0x100;
-    if ((s32)st->timer >= f->dur) {
-        st->timer -= f->dur;
-        st->frame++;
-    }
-    return 1;
-}
-
-void func_01B072D0(UpdateArg *arg)
+void func_01B072D0(P6Iter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
     SpriteSpawnBatch spawn;
-    Spr spr;
+    SpriteDraw spr;
     float sc[4];
     u8 padE0[32];
     SpriteEmitter *kill_arg;
-    SpriteTreeNode *node;
+    P6Node *node;
     SpriteEmitter *st;
     s32 k;
     s32 i;
 
-    node = arg->node;
-    if (node->mark == arg->flag5) {
-        arg->flag4 = 0;
+    node = arg->cur;
+    if (node->mark == arg->mark) {
+        arg->done = 0;
     } else {
-        SpriteTreeNode *cur = node->last;
+        P6Node *cur = node->last;
         if (cur != node) {
             do {
-                arg->node = cur;
+                arg->cur = cur;
                 cur = cur->prev;
-                ((void (*)(void *))arg->node->vtable[7])(arg);
+                arg->cur->vt->fn[7](arg);
             } while (cur != node);
         }
-        arg->node = node;
-        node->mark = arg->flag5;
-        arg->flag4 = 1;
+        arg->cur = node;
+        node->mark = arg->mark;
+        arg->done = 1;
     }
 
-    if (!(arg->flag4 & 1)) {
+    if (!(arg->done & 1)) {
         return;
     }
 
-    st = (SpriteEmitter *)arg->node;
+    st = (SpriteEmitter *)arg->cur;
     if (st->age < 0.15f) {
         float center;
         /* DEBT(REG): Keep scale in $f26 for the assignment from 0.1f. */
@@ -165,10 +126,10 @@ void func_01B072D0(UpdateArg *arg)
     }
 
 draw:
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile Spr *)&spr)->h02. */
-    ((volatile Spr *)&spr)->h02 = 0x80;
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile Spr *)&spr)->b18. */
-    ((volatile Spr *)&spr)->b18 = 0;
+    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile SpriteDraw *)&spr)->h02. */
+    ((volatile SpriteDraw *)&spr)->h02 = 0x80;
+    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to ((volatile SpriteDraw *)&spr)->b18. */
+    ((volatile SpriteDraw *)&spr)->b18 = 0;
     spr.p10 = mtx;
     mat[0][1] = 0.0f;
     mat[0][2] = 0.0f;
@@ -182,9 +143,9 @@ draw:
     spr.p1C = mtx;
     spr.u08 = 0;
     {
-        u32 tmp = D_01B00048;
+        void *tmp = D_01B00048;
         st->live = 0;
-        spr.u14 = tmp;
+        spr.packet = tmp;
     }
 
     for (k = 0; k < 2; k++) {
@@ -219,7 +180,7 @@ draw:
                     }
                 }
                 spr.color = p->c.color;
-                p->active = anim_step(&p->anim, st->anims[p->animationIndex], &spr);
+                p->active = step_sprite_animation(&p->anim, st->anims[p->animationIndex], &spr);
                 p->c.rgba.a -= 4;
                 p->pos[0] += p->vx;
                 p->pos[1] += p->vy;
@@ -232,6 +193,6 @@ draw:
         }
     }
 
-    D_01B00048 = spr.u14;
+    D_01B00048 = spr.packet;
     st->age += (1.0f / 30.0f);
 }
