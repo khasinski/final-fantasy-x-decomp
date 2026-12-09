@@ -1,4 +1,4 @@
-#include "common.h"
+#include "p3_overlay.h"
 #include "vu0.h"
 
 typedef unsigned long u_long64;
@@ -23,27 +23,6 @@ typedef struct S7110A0 {
     S7110Sub sub;
 } S7110A0;
 
-typedef struct S7110Ent {
-    float f00;
-    float f04;
-    float f08;
-    s16 h0C;
-    s8 b0E;
-    u8 pad0F[0x0D];
-    s16 h1C;
-    u8 pad1E[0x40];
-    s16 h5E;
-} S7110Ent; /* size 0x60 */
-
-typedef struct S7110A1 {
-    u16 max_cnt;
-    u16 cur_idx;
-    u8 pad04[8];
-    s16 *tbl;
-    u8 pad10[0x20];
-    S7110Ent ents[1];
-} S7110A1;
-
 typedef struct S7110Tri {
     u16 i0;
     u16 i1;
@@ -55,7 +34,7 @@ void func_002B56D8(void *mat, void *a1, void *a2);
 float func_002B3DB0(float f);
 void func_01B06CA8(void *a0, float *a1, float *a2);
 
-void func_01B07110(S7110A0 *a0, S7110A1 *a1, void *a2, void *a3, float (*vbuf)[4], float f12)
+void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf)[4], float f12)
 {
     u_long128 mat[4];
     float vec1[4];
@@ -121,7 +100,7 @@ void func_01B07110(S7110A0 *a0, S7110A1 *a1, void *a2, void *a3, float (*vbuf)[4
             s32 j;
 
             for (j = 0; j < *(s16 *)(sec + 2); tri++, tri_idx++, j++) {
-                register s16 *tbl __asm__("$10") = a1->tbl;
+                register s16 *tbl __asm__("$10") = a1->map;
                 if (tbl[tri_idx] == -1) {
                     register u32 i0 __asm__("$2") = tri->i0;
                     register u32 i1 __asm__("$3") = tri->i1;
@@ -160,14 +139,14 @@ void func_01B07110(S7110A0 *a0, S7110A1 *a1, void *a2, void *a3, float (*vbuf)[4
                     y0 += y2;
                     y0 = y0 / c3;
                     if (y0 <= f12) {
-                        S7110Ent *ent;
+                        P3FadeEnt *ent;
                         register u32 third __asm__("$2");
                         register void *a2_chk __asm__("$3");
 
-                        tbl[tri_idx] = a1->cur_idx;
-                        ent = &a1->ents[a1->cur_idx];
-                        if (ent->h0C >= 0) {
-                            register s32 off __asm__("$2") = ent->h0C << 1;
+                        tbl[tri_idx] = a1->nextSlot;
+                        ent = &a1->ent[a1->nextSlot];
+                        if (ent->faceIndex >= 0) {
+                            register s32 off __asm__("$2") = ent->faceIndex << 1;
                             register s16 *ep __asm__("$4");
                             register s32 ev __asm__("$3");
                             MMI_OP3("addu", ep, tbl, off);
@@ -177,7 +156,7 @@ void func_01B07110(S7110A0 *a0, S7110A1 *a1, void *a2, void *a3, float (*vbuf)[4
                                 *ep = -2;
                             }
                         }
-                        a1->cur_idx = (a1->cur_idx + 1) % a1->max_cnt;
+                        a1->nextSlot = (a1->nextSlot + 1) % a1->n;
                         __asm__ volatile("" : : : "memory");
 
                         third = 0x3EAAAAAB;
@@ -201,10 +180,10 @@ void func_01B07110(S7110A0 *a0, S7110A1 *a1, void *a2, void *a3, float (*vbuf)[4
                             register s32 c4096 __asm__("$2") = 4096;
                             __asm__ volatile("" : "+r"(c4096));
                             ent->h1C = 0;
-                            ent->h0C = tri_idx;
-                            ent->b0E = 0;
+                            ent->faceIndex = tri_idx;
+                            ent->age = 0;
                             __asm__ volatile("" : : : "memory");
-                            ent->h5E = c4096;
+                            ent->alpha = c4096;
                         }
                         __asm__ volatile("" : : : "memory");
 
@@ -216,9 +195,9 @@ void func_01B07110(S7110A0 *a0, S7110A1 *a1, void *a2, void *a3, float (*vbuf)[4
                                 register float r __asm__("$f3") = func_002B3DB0(4.0f);
                                 float r2;
                                 __asm__ volatile("" : "+f"(r));
-                                vec1[0] = ent->f00 + r;
-                                vec1[1] = ent->f04 + r;
-                                vec1[2] = ent->f08 + r;
+                                vec1[0] = ent->center[0] + r;
+                                vec1[1] = ent->center[1] + r;
+                                vec1[2] = ent->center[2] + r;
                                 r2 = func_002B3DB0(16.0f) + -20.0f;
                                 vec2[0] = 0.0f;
                                 vec2[2] = 0.0f;

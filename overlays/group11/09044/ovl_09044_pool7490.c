@@ -6,13 +6,13 @@ void func_01B07490(P3FadePool *pool)
     int i;
 
     for (i = 0; i < pool->n; i++, e++) {
-        if (e->slot >= 0) {
+        if (e->faceIndex >= 0) {
             e->age++;
             if (e->age < 0x20) {
                 e->alpha = (0x20 - e->age) << 7;
             } else {
-                pool->map[e->slot] = -2;
-                e->slot = -1;
+                pool->map[e->faceIndex] = -2;
+                e->faceIndex = -1;
             }
         }
     }

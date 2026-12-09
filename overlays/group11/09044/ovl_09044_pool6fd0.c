@@ -14,11 +14,11 @@ void func_01B07018(P3FadePool *pool, void *res, void *a2, int n)
     int cnt;
 
     pool->n = n;
-    pool->h02 = 0;
+    pool->nextSlot = 0;
     pool->nmap = func_002B7E18(res);
     e = pool->ent;
     for (i = 0; i < n; i++) {
-        e->slot = -1;
+        e->faceIndex = -1;
         e++;
     }
     map = (s16 *)e;

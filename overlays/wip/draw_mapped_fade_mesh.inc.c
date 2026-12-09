@@ -234,18 +234,19 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
                 int mapIndex = work->mapped.cursor.index;
                 int slot = work->mapped.faceMap[mapIndex];
                 /* Retail advances only the low halfword, including for culled faces. */
-                work->mapped.cursor.half[0] = (u16)((u32)mapIndex + 1);
+                work->mapped.cursor.half[0]++;
                 if (slot < 0) {
-                    if (slot == -2 || !emit_mapped_triangle(work, face, projected, lighting, out, flags, 0))
-                        goto next;
+                    if (slot != -2 && emit_mapped_triangle(work, face, projected, lighting, out, flags, 0)) {
+                        out += 3;
+                        accepted++;
+                    }
                 } else {
                     work->mapped.current = work->mapped.entries + slot;
-                    if (!emit_mapped_triangle(work, face, projected, lighting, out, flags, 1))
-                        goto next;
+                    if (emit_mapped_triangle(work, face, projected, lighting, out, flags, 1)) {
+                        out += 3;
+                        accepted++;
+                    }
                 }
-                out += 3;
-                accepted++;
-            next:
                 remaining--;
                 face++;
             } while (remaining > 0 && accepted < 8);

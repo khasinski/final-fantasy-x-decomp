@@ -120,16 +120,20 @@ typedef struct P3PartList {
 
 /* Fade-out slot pool (func_01B06FD0 size, func_01B07018 init, func_01B07490 tick). */
 typedef struct P3FadeEnt {
-    u8 pad00[0xC];
-    s16 slot;           /* 0x0C: index into P3FadePool.map, < 0 = free */
-    u8 age;             /* 0x0E */
-    u8 pad0F[0x4F];
-    s16 alpha;          /* 0x5E */
+    float center[3];    /* 0x00: mean of the three transformed triangle positions */
+    s16 faceIndex;      /* 0x0C: index in the face map, -1 when the slot is free */
+    u8 age;
+    u8 pad0F[0x0D];
+    s16 h1C;
+    u8 pad1E[2];
+    float relativeVertices[3][4]; /* 0x20: each vertex relative to the triangle center */
+    u8 pad50[14];
+    u16 alpha;          /* 0x5E: 12 fractional bits, starts at 4096 */
 } P3FadeEnt;
 
 typedef struct P3FadePool {
     u16 n;              /* 0x00 */
-    s16 h02;            /* 0x02 */
+    u16 nextSlot;       /* 0x02: ring index used by the producer */
     s16 nmap;           /* 0x04 */
     u8 pad06[6];
     s16 *map;           /* 0x0C */
