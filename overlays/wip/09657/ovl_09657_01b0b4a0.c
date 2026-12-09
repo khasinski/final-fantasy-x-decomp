@@ -431,10 +431,8 @@ retry:
             m50.transform.object = &D_01B077D0[1];
             m50.transform.scale = p72c0;
             m->transform.componentData = &D_01B00AC0;
-            p72c0->v.x = 1.0f;
-            p72c0->v.y = 1.0f;
-            p72c0->v.z = 1.0f;
             p72c0->v.w = 0.03f;
+            p72c0->v.x = p72c0->v.y = p72c0->v.z = 1.0f;
             m50.transform.position = p7150;
             m50.transform.rotation = p7770;
             func_01B16068(&m->transform);
@@ -496,10 +494,8 @@ retry:
                 func_01B19040(message);
             }
             D_01B09C38 = 10;
-            p73e0->v.x = 1.0f;
-            p73e0->v.y = 1.0f;
-            p73e0->v.z = 1.0f;
             p73e0->v.w = 0.4f;
+            p73e0->v.x = p73e0->v.y = p73e0->v.z = 1.0f;
             p7bc0->position = &D_01B07150;
             s4->state++;
             s4->stateFrames = 0;
@@ -515,10 +511,8 @@ retry:
             func_01B14848(&m->scaleInit);
             m->transform.object = p7e60;
             m->transform.componentData = &D_01B00AC0;
-            p7410->v.x = 1.0f;
-            p7410->v.y = 1.0f;
-            p7410->v.z = 1.0f;
             p7410->v.w = 0.12f;
+            p7410->v.z = p7410->v.y = p7410->v.x = 1.0f;
             m50.transform.parent = D_01B00D00;
             m->transform.position = p6e10;
             m->transform.rotation = p7770;
