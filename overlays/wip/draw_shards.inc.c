@@ -141,7 +141,9 @@ static inline void shard_material(P4Shard *p, ShardPacket *out, u_long64 mask, i
 static inline OpChain10 *shard_bucket(ShardPacket *out, u_long128 mask, Scratch *scratch)
 {
     u_long128 a, b, c;
-    int depth, quotient;
+    int quotient;
+    /* DEBT(REG): PMFLO writes the low depth quotient to v0 before the bucket range check. */
+    register int depth __asm__("$2");
     OpChain10 *head;
     VU0_OP("vftoi4.xyz $vf15, $vf15");
     VU0_OP("vftoi4.xyz $vf16, $vf16");
@@ -182,7 +184,7 @@ static inline OpChain10 *shard_bucket(ShardPacket *out, u_long128 mask, Scratch 
     else if (depth > 4095)
         depth = 4095;
     /* DEBT(FAKE): The handwritten packet loop traps on signed bucket-address overflow. */
-    __asm__ volatile("add %0, %1, %2" : "=r"(head) : "r"(scratch->buckets), "r"(depth * sizeof(*head)));
+    __asm__ volatile("add %0, %1, %2" : "=r"(head) : "r"(scratch->buckets), "0"(depth * sizeof(*head)));
     return head;
 }
 
@@ -328,6 +330,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
                 /* Append this DMA packet to the bucket and link to the next bucket. */
                 prev = head->last;
                 head->last = &out->header.dma.chain;
+                /* DEBT(ORDER): Update the bucket tail before advancing head to the next bucket. */
+                __asm__ volatile("" : "+r"(head) : "m"(head->last));
                 prev->next = out;
                 out->header.dma.chain.next = head + 1;
                 n++;
