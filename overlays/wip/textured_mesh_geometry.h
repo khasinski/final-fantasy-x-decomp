@@ -5,7 +5,7 @@
 
 typedef struct {
     u16 vertex[3];
-    u8 pad06[14];
+    u16 unused06, uv[3][2];
     u16 normal[3];
     u8 pad1A[2];
 } Triangle;
@@ -14,7 +14,8 @@ typedef struct {
     u8 flag;
     s8 kind;
     s16 count;
-    u8 pad04[28];
+    u32 color, tex0[2];
+    u8 alpha[2], pad12[14];
 } Group;
 
 typedef struct {
