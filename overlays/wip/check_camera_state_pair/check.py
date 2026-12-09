@@ -107,6 +107,27 @@ def check(d, cid, off):
                 )
         except Exception as e:
             failures[state] = str(e)[:180]
+    if cid == 9114:
+        # State 150 reads back the character position, angles and scale after
+        # supplying the initial position and a zero floating-point argument.
+        arguments = {
+            0x13AE0: "stack",
+            0x13F08: 0,
+            0x13E28: B + 0x4ED0,
+            0x13F40: B + 0x5140,
+            0x136B8: B + 0x1040,
+        }
+        expected = [(labels[B + fn], [B + 0x4AF0, value]) for fn, value in arguments.items()]
+        callbacks = {name for name, _ in expected}
+        character_fields = dict(fields)
+        character_fields.update({B + fn: [(0, 4), (4, 4)] for fn in arguments})
+        initial = {addr: 0x502400, addr + 4: w, w + 0x18: 150}
+        for event in (0x02350000, 0x02360000, 0x02370000, 0x02380000, 0x018B0046, 0):
+            cfg = dict(ret=0, arg=addr, event=event, fields=character_fields, vectorMessages=set())
+            for code, entry, table in ((rom, B + off, rom), (ours, 0x100000, tab)):
+                calls = execute(code, entry, labels, cfg, initial, table)[1]
+                assert [call for call in calls if call[0] in callbacks] == expected, (cid, event)
+        print(cid, "five character command payloads matched across six scenes")
     linear = B + (0x10FB8 if cid == 9114 else 0x107E0)
     directLabels = dict(labels)
     del directLabels[linear]

@@ -70,7 +70,31 @@ typedef struct {
 
 
 
+typedef struct {
+    P5Chr *character;
+    const float *position;
+} CharacterPositionInput;
+
+typedef struct {
+    P5Chr *character;
+    float *vector;
+} CharacterVectorOutput;
+
+typedef struct {
+    P5Chr *character;
+    s32 *angles;
+} CharacterAnglesOutput;
+
+typedef struct {
+    P5Chr *character;
+    float value;
+} CharacterScalar;
+
 typedef union {
+    CharacterPositionInput positionInput;
+    CharacterVectorOutput vectorOutput;
+    CharacterAnglesOutput anglesOutput;
+    CharacterScalar scalar;
     CameraTarget target;
     ComponentTransformInit transform;
     CameraVectorCommand vectorCommand;
@@ -134,7 +158,7 @@ extern u8 D_01B00D30[];
 extern u8 D_01B00F90[];
 extern u8 D_01B00FB0[];
 extern VectorNode D_01B00FF0;
-extern u8 D_01B01020[];
+extern VectorNode D_01B01020;
 extern RotationNode D_01B01050;
 extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
@@ -183,12 +207,12 @@ extern void func_01B12890(ColorAndScalarFade *);
 extern void func_01B12918(void *);
 extern void func_01B12B70(ColorTransitionMessage *);
 extern void func_01B13648(void *);
-extern void func_01B136B8(void *);
+extern void func_01B136B8(CharacterVectorOutput *);
 extern void func_01B138B0(void *);
-extern void func_01B13AE0(void *);
-extern void func_01B13E28(void *);
-extern void func_01B13F08(void *);
-extern void func_01B13F40(void *);
+extern void func_01B13AE0(CharacterPositionInput *);
+extern void func_01B13E28(CharacterVectorOutput *);
+extern void func_01B13F08(CharacterScalar *);
+extern void func_01B13F40(CharacterAnglesOutput *);
 extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14088(void *);
 extern void func_01B17A08(void *);
@@ -268,28 +292,28 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[0] -= 40.0f;
             break;
         }
-        work.first.p.p4 = position.components;
-        work.first.p.p0 = p4af0;
-        func_01B13AE0(&work.first);
-        work.first.p.p4 = 0;
-        work.first.p.p0 = p4af0;
-        func_01B13F08(&work.first);
+        work.first.positionInput.position = position.components;
+        work.first.positionInput.character = p4af0;
+        func_01B13AE0(&work.first.positionInput);
+        work.first.scalar.character = p4af0;
+        work.first.scalar.value = 0.0f;
+        func_01B13F08(&work.first.scalar);
         work.first.b.p0 = p4af0;
         work.first.b.b5 = D_01B00964;
         func_01B14088(&work.first);
         work.first.p.p0 = translation;
         work.first.p.p4 = D_01B00F90;
         func_01B17A08(&work.first);
-        work.first.p.p4 = translation->vector;
-        work.first.p.p0 = p4af0;
-        func_01B13E28(&work.first);
+        work.first.vectorOutput.vector = translation->vector;
+        work.first.vectorOutput.character = p4af0;
+        func_01B13E28(&work.first.vectorOutput);
         translation->vector[3] = 1.0f;
         work.first.p.p0 = rotationNode;
         work.first.p.p4 = D_01B00F90;
         func_01B18B00(&work.first);
-        work.first.p.p4 = rotationNode->angles;
-        work.first.p.p0 = p4af0;
-        func_01B13F40(&work.first);
+        work.first.anglesOutput.angles = rotationNode->angles;
+        work.first.anglesOutput.character = p4af0;
+        func_01B13F40(&work.first.anglesOutput);
         if (func_001AF358() == 0x02370000) {
             rotationNode->angles[1] = (s32)((u32)rotationNode->angles[1] - 0x4000U);
         }
@@ -313,12 +337,15 @@ void ovl_09114_b778(ArgB778 *update)
         D_01B00FF0.vector[1] = 0.0f;
         D_01B00FF0.vector[2] = 0.0f;
         D_01B00FF0.vector[3] = 1.0f;
-        work.first.p.p0 = D_01B01020;
+        work.first.p.p0 = &D_01B01020;
         work.first.p.p4 = D_01B00F90;
         func_01B17A08(&work.first);
-        work.first.p.p0 = p4af0;
-        work.first.p.p4 = D_01B01020 + 0x20;
-        func_01B136B8(&work.first);
+        {
+            CharacterVectorOutput *message = &work.first.vectorOutput;
+            message->character = p4af0;
+            message->vector = D_01B01020.vector;
+            func_01B136B8(message);
+        }
         work.first.p.p4 = D_01B00F90;
         work.first.p.p0 = &D_01B01050;
         func_01B18B00(&work.first);
@@ -329,7 +356,7 @@ void ovl_09114_b778(ArgB778 *update)
             D_01B01050.angles[0] = 0;
             D_01B01050.angles[1] = 0;
             D_01B01050.angles[2] = 0;
-            command->scale = D_01B01020;
+            command->scale = &D_01B01020;
             command->object = &D_01B01080;
             command->parent = D_01B00F90;
             command->componentData = p5600;
