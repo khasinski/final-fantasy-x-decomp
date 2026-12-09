@@ -1,26 +1,6 @@
 /* Shared P6 -O0 helper: light fade init (hash dbac5b, 312B). */
 #include "p6_overlay.h"
-
-typedef struct {
-    u8 pad00[0x20];
-    float cur_col[4];       /* 0x20 */
-    float dst_col[4];       /* 0x30 */
-    float step_col[4];      /* 0x40 */
-    float cur_amb[4];       /* 0x50 */
-    float dst_amb[4];       /* 0x60 */
-    float step_amb[4];      /* 0x70 */
-    float orig_amb[4];      /* 0x80 */
-    int orig_col[4];        /* 0x90 */
-    float rate;             /* 0xA0 */
-    float progress;         /* 0xA4 */
-    float end_thresh;       /* 0xA8 */
-    float dark_thresh;      /* 0xAC */
-    u32 flags;              /* 0xB0 */
-} P6FadeNode;
-
-typedef struct {
-    P6FadeNode *obj;
-} P6FadeArg;
+#include "model_light_fade.h"
 
 extern void func_01B082A8(void *);
 extern void func_00173520(int *);
@@ -28,13 +8,13 @@ extern void func_00173720(float *);
 extern void func_00173888(int *);
 extern void func_00173A70(int);
 
-void func_01B07C08(register P6FadeArg *arg)
+void func_01B07C08(register ModelLightInit *arg)
 {
-    P6FadeNode *obj = arg->obj;
+    ModelLight *obj = arg->object;
     int amb[4] __attribute__((aligned(16)));
 
     func_01B082A8(arg);
-    func_00173520(obj->orig_col);
+    func_00173520(obj->originalColor);
     func_00173888(amb);
     __asm__ volatile (
         "lqc2 $vf31, 0x0(%1)\n\t"
@@ -50,15 +30,15 @@ void func_01B07C08(register P6FadeArg *arg)
         "sqc2 $vf31, 0x0(%5)\n\t"
         "sqc2 $vf31, 0x0(%6)\n\t"
         :
-        : "r"(obj->cur_amb), "r"(amb), "r"(obj->orig_amb),
-          "r"(obj->dst_amb), "r"(obj->step_amb),
-          "r"(obj->cur_col), "r"(obj->dst_col), "r"(obj->step_col)
+        : "r"(obj->currentAmbient), "r"(amb), "r"(obj->originalAmbient),
+          "r"(obj->factors), "r"(obj->ambientDelta),
+          "r"(obj->currentColor), "r"(obj->color), "r"(obj->colorDelta)
         : "memory"
     );
-    func_00173720(obj->cur_col);
+    func_00173720(obj->currentColor);
     func_00173A70(4);
     obj->flags = 1;
-    obj->end_thresh = 1.0f;
-    obj->dark_thresh = 0.005f;
+    obj->endThreshold = 1.0f;
+    obj->darkThreshold = 0.005f;
     obj->progress = 1.0f;
 }

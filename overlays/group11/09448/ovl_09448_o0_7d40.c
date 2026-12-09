@@ -1,20 +1,9 @@
 /* Shared P6 -O0 helper: light fade cleanup (hash 56790d, 172B). */
 #include "p6_overlay.h"
+#include "model_light_fade.h"
 
 typedef struct {
-    u8 pad00[0x20];
-    float cur_col[4];       /* 0x20 */
-    float dst_col[4];       /* 0x30 */
-    float step_col[4];      /* 0x40 */
-    float cur_amb[4];       /* 0x50 */
-    float dst_amb[4];       /* 0x60 */
-    float step_amb[4];      /* 0x70 */
-    float orig_amb[4];      /* 0x80 */
-    int orig_col[4];        /* 0x90 */
-} P6FadeNode;
-
-typedef struct {
-    P6FadeNode *obj;
+    ModelLight *obj;
 } P6FadeArg;
 
 extern void func_01B08500(void *);
@@ -38,10 +27,10 @@ void func_01B07D40(register P6FadeArg *arg)
         "vftoi0.xyzw $vf31, $vf31\n\t"
         "sqc2 $vf31, 0x0(%1)\n\t"
         :
-        : "r"(one), "r"(amb), "r"(arg->obj->orig_amb)
+        : "r"(one), "r"(amb), "r"(arg->obj->originalAmbient)
         : "memory"
     );
-    func_00173650(arg->obj->orig_col);
+    func_00173650(arg->obj->originalColor);
     func_00173720(one);
     func_00173A90(4);
     func_00173A70(1);

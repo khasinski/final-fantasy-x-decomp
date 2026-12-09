@@ -116,7 +116,7 @@ extern void func_01B108E8(BonePositionMessage *);
 extern void func_01B10DF0(CharacterNodeInit *);
 extern void func_01B10E90(P5Chr **);
 extern void func_01B10F98(P5Chr **);
-extern void func_01B13DA0(LightFadeWithAlpha *);
+extern void func_01B13DA0(LightFadeWithThreshold *);
 typedef struct {
     Node30 *node;
     void *parent;
@@ -167,7 +167,7 @@ typedef union {
     ColorTransitionInit colorInit;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
-    LightFadeWithAlpha lightFade;
+    LightFadeWithThreshold lightFade;
     ResourceCountdown countdown;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
@@ -819,7 +819,7 @@ retry:
                 p6d50->color[0] = 1.0f;
                 m50.lightFade.fade.object = p6d50;
                 m->lightFade.fade.rate = 0.02f;
-                m->lightFade.alpha = 1.0f;
+                m->lightFade.endThreshold = 1.0f;
                 m50.lightFade.fade.mode = 0;
                 func_01B13DA0(&m->lightFade);
                 s4->state++;

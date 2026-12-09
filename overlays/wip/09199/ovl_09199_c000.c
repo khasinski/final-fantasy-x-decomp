@@ -111,7 +111,7 @@ extern void func_01B11CC8(P5Chr **);
 extern void func_01B148C0(void *);
 extern void func_01B149F0(void *);
 
-extern void func_01B14AD0(LightFadeWithAlpha *);
+extern void func_01B14AD0(LightFadeWithThreshold *);
 extern void func_01B15578(void *);
 extern void func_01B15A48(SceneTranslationInit *);
 
@@ -143,7 +143,7 @@ typedef union {
     BonePositionMessage bonePosition;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
-    LightFadeWithAlpha lightFade;
+    LightFadeWithThreshold lightFade;
     struct {
         void *p0;
         s32 w4;
@@ -875,7 +875,7 @@ retry:
         m50.lightFade.fade.object = p6d30;
         m50.lightFade.fade.mode = 0;
         m50.lightFade.fade.rate = 0.1f;
-        m50.lightFade.alpha = 1.0f;
+        m50.lightFade.endThreshold = 1.0f;
         func_01B14AD0(&m->lightFade);
         mE8 = p6ff0;
         func_01B11CC8(&mE8);

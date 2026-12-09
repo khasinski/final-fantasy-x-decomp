@@ -4,9 +4,9 @@
 
 void func_01B0EA18(LightFadeSetup *ref);
 
-void func_01B0EAF8(LightFadeWithAlpha *ref)
+void func_01B0EAF8(LightFadeWithThreshold *ref)
 {
     func_01B0EA18(&ref->fade);
     ref->fade.object->flags = ref->fade.object->flags | 4;
-    ref->fade.object->alpha = ref->alpha;
+    ref->fade.object->endThreshold = ref->endThreshold;
 }

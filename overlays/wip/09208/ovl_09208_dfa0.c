@@ -97,7 +97,7 @@ extern void func_01B16AD8(void *);
 
 extern void func_01B16C08(LightFadeSetup *);
 
-extern void func_01B16CE8(LightFadeWithAlpha *);
+extern void func_01B16CE8(LightFadeWithThreshold *);
 extern int func_01B17790(void *);
 
 extern void func_01B18FB0(P6LinkArg *);
@@ -209,7 +209,7 @@ typedef union {
     ColorAndScalarFade colorAndScalar;
     ColorTransitionMessage color;
     LightFadeSetup light;
-    LightFadeWithAlpha lightAlpha;
+    LightFadeWithThreshold lightThreshold;
     SceneTranslationInit translation;
     TransformNodeInit transform;
     P6LinkArg component;
@@ -909,9 +909,9 @@ dispatch:
             color->target.a = 0.0f;
             func_01B128F8(&command.color);
             func_001C5E90(D_01B00904, -5, 0);
-            command.lightAlpha.fade.object = lighting;
-            command.lightAlpha.fade.rate = 0.02f;
-            command.lightAlpha.alpha = 1.0f;
+            command.lightThreshold.fade.object = lighting;
+            command.lightThreshold.fade.rate = 0.02f;
+            command.lightThreshold.endThreshold = 1.0f;
             lighting->factors[3] = 1.0f;
             lighting->factors[2] = 1.0f;
             lighting->factors[1] = 1.0f;
@@ -919,8 +919,8 @@ dispatch:
             lighting->color[2] = 1.0f;
             lighting->color[1] = 1.0f;
             lighting->color[0] = 1.0f;
-            command.lightAlpha.fade.mode = 0;
-            func_01B16CE8(&command.lightAlpha);
+            command.lightThreshold.fade.mode = 0;
+            func_01B16CE8(&command.lightThreshold);
             goto advanceState;
         }
         break;

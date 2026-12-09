@@ -161,7 +161,7 @@ extern void func_01B13058(void *);
 extern void func_01B13160(void *);
 extern void func_01B15D58(void *);
 extern void func_01B15E88(LightFadeSetup *);
-extern void func_01B15F68(LightFadeWithAlpha *);
+extern void func_01B15F68(LightFadeWithThreshold *);
 extern void func_01B16A10(void *);
 
 extern void func_01B16EE0(SceneTranslationInit *);
@@ -237,7 +237,7 @@ typedef struct {
 
 typedef union {
     LightFadeSetup light;
-    LightFadeWithAlpha lightAlpha;
+    LightFadeWithThreshold lightThreshold;
     SceneTranslationInit translation;
     VectorNodeInit vectorNode;
     struct {
@@ -1075,11 +1075,11 @@ retry:
             D_01B04970.factors[2] = 1.0f;
             D_01B04970.factors[3] = 1.0f;
             {
-                LightFadeWithAlpha *fade = &m60.lightAlpha;
+                LightFadeWithThreshold *fade = &m60.lightThreshold;
                 fade->fade.object = &D_01B04970;
                 fade->fade.mode = 0;
                 fade->fade.rate = 0.05f;
-                fade->alpha = 1.0f;
+                fade->endThreshold = 1.0f;
                 func_01B15F68(fade);
             }
             s->state++;

@@ -104,7 +104,7 @@ extern void func_01B10BE0(BonePositionMessage *);
 extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B11188(void *);
 extern void func_01B11290(void *);
-extern void func_01B14098(LightFadeWithAlpha *);
+extern void func_01B14098(LightFadeWithThreshold *);
 extern void func_01B14B40(void *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
@@ -142,7 +142,7 @@ typedef union {
     } e8;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
-    LightFadeWithAlpha lightFade;
+    LightFadeWithThreshold lightFade;
     ResourceCountdown countdown;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
@@ -779,7 +779,7 @@ retry:
                 m->lightFade.fade.object = p6d40;
                 m->lightFade.fade.mode = 0;
                 m->lightFade.fade.rate = 0.1f;
-                m->lightFade.alpha = 1.0f;
+                m->lightFade.endThreshold = 1.0f;
                 func_01B14098(&m->lightFade);
                 s4->state++;
             }

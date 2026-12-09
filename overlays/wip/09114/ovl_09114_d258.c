@@ -79,8 +79,9 @@ typedef union {
         void *p8;
     } wp;
     ColorTransitionMessage color;
-    LightFadeWithAlpha lightAlpha;
+    LightFadeWithThreshold lightThreshold;
     LightFadeSetup light;
+    ModelLightInit lightInit;
     ColorAndScalarFade colorFade;
     BlurNodeInit blur;
     struct {
@@ -131,7 +132,7 @@ extern u8 D_01B00CD0[];
 extern u8 D_01B00D00[];
 extern ComponentTransformNode D_01B00D30;
 extern P6Node D_01B00F70;
-extern u8 D_01B00FB0[];
+extern P6Node D_01B00FB0;
 extern P6Node30 D_01B00FF0;
 extern u8 D_01B011D0[];
 extern BlurNode D_01B042B0;
@@ -225,9 +226,9 @@ extern void func_01B13E28(void *);
 extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14050(void *);
 extern void func_01B14158(void *);
-extern void func_01B16D50(void *);
+extern void func_01B16D50(ModelLightInit *);
 extern void func_01B16E80(LightFadeSetup *);
-extern void func_01B16F60(LightFadeWithAlpha *);
+extern void func_01B16F60(LightFadeWithThreshold *);
 extern void func_01B17A08(void *);
 extern void func_01B17ED8(void *);
 extern void func_01B18468(SceneTranslationInit *);
@@ -347,9 +348,9 @@ retry:
         m60.countdown.frames = 0;
         effect->flags |= 6;
         func_01B1BEE8(&m60.countdown);
-        m60.p.p0 = &D_01B04970;
-        m60.p.p4 = D_01B00FB0;
-        func_01B16D50(&m60);
+        m60.lightInit.object = &D_01B04970;
+        m60.lightInit.parent = &D_01B00FB0;
+        func_01B16D50(&m60.lightInit);
         s8->state = 10;
     }
     case 10: {
@@ -456,7 +457,7 @@ retry:
             func_01B197B8(&m60.component);
             m60.particle.object = particle;
             p5210->state = 1;
-            m60.particle.parent = D_01B00FB0;
+            m60.particle.parent = &D_01B00FB0;
             m60.particle.transform = p5210;
             m60.particle.resource = D_01B1EB7C;
             m60.particle.data = D_01B1EB50;
@@ -496,7 +497,7 @@ retry:
             func_01B197B8(&m60.component);
             m60.particle.object = p62d0;
             p5360->state = 1;
-            m60.particle.parent = D_01B00FB0;
+            m60.particle.parent = &D_01B00FB0;
             m60.particle.resource = D_01B1EB7C;
             m60.particle.data = D_01B1EB50;
             m60.particle.transform = p5360;
@@ -528,7 +529,7 @@ retry:
         if (s8->stateFrames >= 90) {
             Msg60 *command = &m60;
             command->blur.position = D_01B04DC0;
-            command->blur.parent = D_01B00FB0;
+            command->blur.parent = &D_01B00FB0;
             command->blur.transform = &D_01B00D30;
             command->blur.object = &D_01B042B0;
             func_01B121D0(&command->blur);
@@ -555,7 +556,7 @@ retry:
         if (s8->stateFrames >= 117) {
             Msg60 *command = &m60;
             command->p.p0 = p4a30;
-            command->p.p4 = D_01B00FB0;
+            command->p.p4 = &D_01B00FB0;
             func_01B12918(command);
             p4a30->current.r = 0.0f;
             p4a30->target.r = 255.0f;
@@ -623,7 +624,7 @@ retry:
             command->particle.transform = &D_01B05210[11];
             command->particle.resource = D_01B1EB7C;
             command->particle.index = 10;
-            command->particle.parent = D_01B00FB0;
+            command->particle.parent = &D_01B00FB0;
             command->particle.data = D_01B1EB50;
             func_01B1C790(&command->particle);
             command->pwp.p8 = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
@@ -638,7 +639,7 @@ retry:
             p5210->position = D_01B04610;
             D_01B04DC0[1].v.w = 0.025f;
             command->particle.object = &D_01B061D0[0];
-            command->particle.parent = D_01B00FB0;
+            command->particle.parent = &D_01B00FB0;
             command->particle.transform = p5210;
             command->particle.resource = D_01B1EB7C;
             command->particle.data = D_01B1EB50;
@@ -698,7 +699,7 @@ retry:
             m60.particle.index = 6;
             D_01B05210[2].state = 1;
             m60.particle.object = particle;
-            m60.particle.parent = D_01B00FB0;
+            m60.particle.parent = &D_01B00FB0;
             m60.particle.transform = &D_01B05210[2];
             m60.particle.data = D_01B1EB50;
             func_01B1C790(&m60.particle);
@@ -722,7 +723,7 @@ retry:
             m60.particle.index = 3;
             D_01B05210[6].state = 1;
             m60.particle.data = D_01B1EB50;
-            m60.particle.parent = D_01B00FB0;
+            m60.particle.parent = &D_01B00FB0;
             func_01B1C790(&m60.particle);
             m60.p.p8 = &D_01B04C80;
             m60.p.p0 = &D_01B04650;
@@ -733,7 +734,7 @@ retry:
             D_01B04650.step = 0.35f;
             m60.w.p0 = p44f0;
             m60.w.w8 = 0xFF;
-            m60.p.p4 = D_01B00FB0;
+            m60.p.p4 = &D_01B00FB0;
             func_01B0F810(&m60);
             m60.p.p0 = position;
             m60.p.p4 = &D_01B00F70;
@@ -768,7 +769,7 @@ retry:
             m60.particle.data = D_01B1EB50;
             m60.particle.index = 7;
             m60.particle.object = trailParticle;
-            m60.particle.parent = D_01B00FB0;
+            m60.particle.parent = &D_01B00FB0;
             func_01B1C790(&m60.particle);
             m60.w.p0 = trailParticle;
             trailParticle->pE0 = D_01B009C0;
@@ -791,7 +792,7 @@ retry:
             D_01B04570[0].values[1] = 1.0f;
             D_01B04570[0].values[2] = 2.0f;
             func_00282060(D_01B011D0, 2, 0x80);
-            m60.p.p4 = D_01B00FB0;
+            m60.p.p4 = &D_01B00FB0;
             m60.p.p8 = D_01B04570;
             m60.p.pC = D_01B04610;
             m60.p.p10 = D_01B011D0;
@@ -855,7 +856,7 @@ retry:
             {
                 AnimationNodeInit *message = &m60.particle;
                 message->object = &D_01B061D0[1];
-                message->parent = D_01B00FB0;
+                message->parent = &D_01B00FB0;
                 message->transform = p5360;
                 message->resource = D_01B1EB7C;
                 message->data = D_01B1EB50;
@@ -923,7 +924,7 @@ retry:
             {
                 AnimationNodeInit *message = &m60.particle;
                 message->object = &D_01B061D0[7];
-                message->parent = D_01B00FB0;
+                message->parent = &D_01B00FB0;
                 message->transform = p5f30;
                 message->resource = D_01B1EB7C;
                 message->data = D_01B1EB50;
@@ -1001,7 +1002,7 @@ retry:
 
     case 102:
         if (s8->stateFrames >= 12) {
-            m60.h.p4 = D_01B00FB0;
+            m60.h.p4 = &D_01B00FB0;
             m60.h.p0 = D_01B06AD0;
             m60.h.p10 = (u8 *)&D_01B04C80 + 0x20;
             m60.h.p14 = p5600->matrix[2];
@@ -1153,7 +1154,7 @@ retry:
                 m60.particle.object = particleCursor;
                 m60.particle.transform = p5c90;
                 m60.particle.resource = D_01B1EB7C;
-                m60.particle.parent = D_01B00FB0;
+                m60.particle.parent = &D_01B00FB0;
                 m60.particle.data = D_01B1EB50;
                 m60.particle.index = 5;
                 func_01B1C790(&m60.particle);
@@ -1191,7 +1192,7 @@ retry:
             D_01B04DC0[1].v.w = 0.122499995f;
             D_01B04DC0[1].v.z = 1.0f;
             message->object = &D_01B061D0[0];
-            message->parent = D_01B00FB0;
+            message->parent = &D_01B00FB0;
             message->resource = D_01B1EB7C;
             message->data = D_01B1EB50;
             message->index = 8;
@@ -1219,9 +1220,9 @@ retry:
 
     case 95:
         if (s8->stateFrames >= 100) {
-            m60.lightAlpha.fade.object = &D_01B04970;
-            m60.lightAlpha.fade.rate = 0.05f;
-            m60.lightAlpha.alpha = 1.0f;
+            m60.lightThreshold.fade.object = &D_01B04970;
+            m60.lightThreshold.fade.rate = 0.05f;
+            m60.lightThreshold.endThreshold = 1.0f;
             D_01B04970.factors[3] = 1.0f;
             D_01B04970.factors[2] = 1.0f;
             D_01B04970.factors[1] = 1.0f;
@@ -1229,8 +1230,8 @@ retry:
             D_01B04970.color[2] = 1.0f;
             D_01B04970.color[1] = 1.0f;
             D_01B04970.color[0] = 1.0f;
-            m60.lightAlpha.fade.mode = 0;
-            func_01B16F60(&m60.lightAlpha);
+            m60.lightThreshold.fade.mode = 0;
+            func_01B16F60(&m60.lightThreshold);
             s8->state++;
         }
         break;
