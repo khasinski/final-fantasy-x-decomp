@@ -4,6 +4,8 @@
  * companion callbacks through their state fields and also writes D_01B0BA28.
  */
 #include "../../p6_overlay.h"
+#include "../../particle_tracker.h"
+#include "../../effect_resource_nodes.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
 #include "../../effect_character.h"
@@ -53,20 +55,21 @@ extern int func_001C5E90(int, int, int);
 extern void func_001CE2F0(int, int);
 /* Both calls pass the full script word in a0 and consume the returned v0. */
 extern int MsGetSummonerNum(int);
-extern void func_00282060(void *, int, int);
+struct Pool;
+extern void func_00282060(struct Pool *, u8, u8);
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void func_002DD020(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
 extern void func_01B0CD88(SceneEffectGroup *object, void *firstEffect, void *secondEffect,
                           void *firstNode, void *secondNode, void *controller);
-extern void func_01B0FCC8(void *);
+extern void func_01B0FCC8(ParticleTrackerInit *);
 extern void func_01B0FD48(void *);
 extern void func_01B0FE70(void *);
 extern void func_01B0FED8(void *);
-extern void func_01B11A10(void *);
+extern void func_01B11A10(ParticleNodeInit *);
 extern void func_01B11AD0(void *);
 extern void func_01B11CB8(void *);
-extern void func_01B11D20(void *);
+extern void func_01B11D20(LinkedEffectInit *);
 extern void func_01B11D90(void *);
 extern void func_01B11EE0(void *);
 extern void func_01B11F68(void *);
@@ -175,19 +178,17 @@ typedef struct {
 } SceneTranslation;
 
 extern SceneTranslation D_01B08F40[2];
-extern unsigned char D_01B06FE0[];
-extern unsigned char D_01B07030[];
-extern unsigned char D_01B00D70[];
-extern unsigned char D_01B025D0[];
-extern unsigned char D_01B06F20[];
+extern LinkedEffectNode D_01B06FE0;
+extern LinkedEffectNode D_01B07030;
+extern struct Pool D_01B00D70;
+extern struct Pool D_01B025D0;
+extern ParticleNode D_01B06F20;
 extern unsigned char D_01B00860[];
-extern unsigned char D_01B06F80[];
+extern ParticleNode D_01B06F80;
 extern unsigned char D_01B008B0[];
-typedef struct {
-    P6Node30 node;
-    u8 pad30[8];
-    u32 flags;
-    u8 pad3C[4];
+typedef union {
+    P6Node30 position;
+    ParticleTracker tracker;
 } ScenePositionEffect;
 
 extern ScenePositionEffect D_01B07080[2];
@@ -236,6 +237,9 @@ typedef union {
         void *pointer;
         u32 word;
     } slots[8];
+    ParticleTrackerInit tracker;
+    ParticleNodeInit pathParticle;
+    LinkedEffectInit linked;
     ColorAndScalarFade colorAndScalar;
     ColorTransitionMessage color;
     LightFadeSetup light;
@@ -356,47 +360,47 @@ dispatch:
         message->slots[0].pointer = &D_01B08F40[1];
         message->slots[2].pointer = &D_01B089E0;
         func_01B17C60(message);
-        message->slots[1].pointer = &D_01B00CF0;
+        message->linked.parent = &D_01B00CF0;
         D_01B08F40[1].translation[0] = -0.55f;
         D_01B08F40[1].translation[1] = 15.0f;
         D_01B08F40[1].translation[2] = -0.1f;
-        message->slots[0].pointer = D_01B06FE0;
-        message->slots[2].pointer = &D_01B08C00;
-        message->slots[3].word = 0;
-        func_01B11D20(message);
-        message->slots[1].pointer = &D_01B00CF0;
-        message->slots[0].pointer = D_01B07030;
-        message->slots[2].pointer = &D_01B08F40[1];
-        message->slots[3].pointer = D_01B06FE0;
-        func_01B11D20(message);
-        func_00282060(D_01B00D70, 1, 0x80);
-        func_00282060(D_01B025D0, 4, 0x60);
-        message->slots[1].pointer = &D_01B00D30;
-        message->slots[0].pointer = D_01B06F20;
-        message->slots[2].pointer = D_01B07030;
-        message->slots[3].pointer = translation0;
-        message->slots[4].pointer = D_01B00D70;
-        message->slots[5].pointer = D_01B00860;
-        message->slots[6].pointer = &D_01B089E0;
-        func_01B11A10(message);
-        message->slots[1].pointer = &D_01B00D30;
-        message->slots[0].pointer = D_01B06F80;
-        message->slots[2].pointer = D_01B07030;
-        message->slots[3].pointer = translation0;
-        message->slots[4].pointer = D_01B025D0;
-        message->slots[5].pointer = D_01B008B0;
-        message->slots[6].pointer = &D_01B089E0;
-        func_01B11A10(message);
-        message->slots[1].pointer = &D_01B00D30;
-        message->slots[0].pointer = &D_01B07080[0];
-        message->slots[2].pointer = D_01B06F20;
-        func_01B0FCC8(message);
-        message->slots[1].pointer = &D_01B00D30;
-        message->slots[0].pointer = positionEffect1;
-        message->slots[2].pointer = D_01B06F20;
-        func_01B0FCC8(message);
-        func_01B0CD88(&D_01B0BC08, D_01B06F20, D_01B06F80,
-                      D_01B06FE0, D_01B07030, &D_01B07080[0]);
+        message->linked.node = &D_01B06FE0;
+        message->linked.source = &D_01B08C00;
+        message->linked.link = 0;
+        func_01B11D20(&message->linked);
+        message->linked.parent = &D_01B00CF0;
+        message->linked.node = &D_01B07030;
+        message->linked.source = &D_01B08F40[1];
+        message->linked.link = &D_01B06FE0;
+        func_01B11D20(&message->linked);
+        func_00282060(&D_01B00D70, 1, 0x80);
+        func_00282060(&D_01B025D0, 4, 0x60);
+        message->pathParticle.node = &D_01B06F20;
+        command.pathParticle.parent = (ParticleNode *)&D_01B00D30;
+        command.pathParticle.p4C = &D_01B07030;
+        command.pathParticle.p44 = translation0;
+        command.pathParticle.pool = &D_01B00D70;
+        command.pathParticle.p40 = D_01B00860;
+        command.pathParticle.p48 = &D_01B089E0;
+        func_01B11A10(&message->pathParticle);
+        message->pathParticle.parent = (ParticleNode *)&D_01B00D30;
+        message->pathParticle.node = &D_01B06F80;
+        message->pathParticle.p4C = &D_01B07030;
+        message->pathParticle.p44 = translation0;
+        message->pathParticle.pool = &D_01B025D0;
+        message->pathParticle.p40 = D_01B008B0;
+        message->pathParticle.p48 = &D_01B089E0;
+        func_01B11A10(&message->pathParticle);
+        message->tracker.parent = (ParticleNode *)&D_01B00D30;
+        message->tracker.node = &D_01B07080[0].tracker;
+        message->tracker.particle = &D_01B06F20;
+        func_01B0FCC8(&message->tracker);
+        message->tracker.parent = (ParticleNode *)&D_01B00D30;
+        message->tracker.node = &positionEffect1->tracker;
+        message->tracker.particle = &D_01B06F20;
+        func_01B0FCC8(&message->tracker);
+        func_01B0CD88(&D_01B0BC08, &D_01B06F20, &D_01B06F80,
+                      &D_01B06FE0, &D_01B07030, &D_01B07080[0]);
         message->resource.parent = &D_01B00CF0;
         message->resource.source = &D_01B00AB0;
         message->resource.resource = D_01B00848;
@@ -747,7 +751,7 @@ dispatch:
             particleScale->v.w = 0.044999998f;
             particleScale->v.x = 1.0f;
             particleScale->v.y = 1.0f;
-            particleTransform4->n0 = &D_01B07080[0].node;
+            particleTransform4->n0 = &D_01B07080[0].position;
             nodeArgs[2] = particleObject4;
             func_01B1BFD8(&nodeArgs[2]);
             command.particle.obj = particleObject4;
@@ -771,7 +775,7 @@ dispatch:
         }
         break;
     case 0x35:
-        if (D_01B07080[0].flags & 1) {
+        if (D_01B07080[0].tracker.flags & 1) {
             nodeArgs[3] = particleObject4;
             func_01B1C0E0(&nodeArgs[3]);
             nodeArgs[4] = particleObject4;
@@ -793,7 +797,7 @@ dispatch:
         particleScale->v.w = 0.28f;
         particleScale->v.x = 1.0f;
         particleScale->v.y = 1.0f;
-        func_002DD0B0(&vectorNode1->v, &D_01B07080[0].node.v);
+        func_002DD0B0(&vectorNode1->v, &D_01B07080[0].position.v);
         particleTransform3->n0 = vectorNode1;
         nodeArgs[7] = &D_01B0AAC0[3];
         func_01B1BFD8(&nodeArgs[7]);
@@ -903,21 +907,21 @@ dispatch:
             func_01B0FE70(&nodeArgs[16]);
             nodeArgs[17] = positionEffect1;
             func_01B0FD48(&nodeArgs[17]);
-            nodeArgs[18] = D_01B06F20;
+            nodeArgs[18] = &D_01B06F20;
             func_01B11CB8(&nodeArgs[18]);
-            nodeArgs[19] = D_01B06F20;
+            nodeArgs[19] = &D_01B06F20;
             func_01B11AD0(&nodeArgs[19]);
-            nodeArgs[20] = D_01B06F80;
+            nodeArgs[20] = &D_01B06F80;
             func_01B11CB8(&nodeArgs[20]);
-            nodeArgs[21] = D_01B06F80;
+            nodeArgs[21] = &D_01B06F80;
             func_01B11AD0(&nodeArgs[21]);
-            nodeArgs[22] = D_01B06FE0;
+            nodeArgs[22] = &D_01B06FE0;
             func_01B11EE0(&nodeArgs[22]);
-            nodeArgs[23] = D_01B06FE0;
+            nodeArgs[23] = &D_01B06FE0;
             func_01B11D90(&nodeArgs[23]);
-            nodeArgs[24] = D_01B07030;
+            nodeArgs[24] = &D_01B07030;
             func_01B11EE0(&nodeArgs[24]);
-            nodeArgs[25] = D_01B07030;
+            nodeArgs[25] = &D_01B07030;
             func_01B11D90(&nodeArgs[25]);
             goto advanceState;
         }
