@@ -1,3 +1,4 @@
+#include "../../effect_character.h"
 #include "../../particle_tracker.h"
 #include "../../model_light_fade.h"
 #include "../../blur_node.h"
@@ -41,13 +42,6 @@ typedef struct {
     s32 w154;
 } Obj6BF0;
 
-typedef struct {
-    u8 pad00[0x54];
-    s32 w54;
-    struct Chr *chr;
-} Obj70B0;
-
-
 extern struct Oef2Hdr *D_01B00848;
 extern s32 D_01B00850[2];
 extern u8 D_01B00860[];
@@ -73,8 +67,8 @@ extern ModelLight D_01B06D50;
 extern u8 D_01B06E10[];
 extern BlurNode D_01B06E50;
 extern ColorTransition D_01B06F50;
-extern u8 D_01B07010[];
-extern Obj70B0 D_01B070B0;
+extern P5Chr D_01B07010;
+extern P5Chr D_01B070B0;
 extern Obj7150 D_01B07150;
 extern u8 D_01B071A0[];
 extern Node30 D_01B07290[9];
@@ -119,7 +113,7 @@ extern void func_01B0F6E0(ColorAndScalarFade *);
 extern void func_01B0F768(void *);
 extern void func_01B0F9B0(ColorTransitionMessage *);
 typedef struct {
-    Obj70B0 *object;
+    P5Chr *object;
     s32 bone;
     float *position;
 } BonePositionMessage;
@@ -235,7 +229,7 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Obj6BF0 *p6bf0 = &D_01B06BF0;
     ModelLight *p6d50 = &D_01B06D50;
     BlurNode *p6e50 = &D_01B06E50;
-    Obj70B0 *p70b0 = &D_01B070B0;
+    P5Chr *p70b0 = &D_01B070B0;
     Obj7150 *p7150 = &D_01B07150;
     ParticleTracker *p5290 = &D_01B05290[0];
     Node30 *p72c0 = p7290 + 1;
@@ -254,7 +248,7 @@ void func_01B0B4A0(ArgB4A0 *arg)
     LinkedEffectNode *p5240 = &D_01B051F0[1];
     ParticleTracker *p52d0 = &D_01B05290[1];
     u8 *p6e10 = D_01B06E10;
-    u8 *p7010 = D_01B07010;
+    P5Chr *p7010 = &D_01B07010;
     u8 *p71a0 = D_01B071A0;
     u8 *p7770 = D_01B07770;
     ComponentTransformNode *p77d0 = &D_01B077D0[0];
@@ -400,11 +394,8 @@ retry:
             transform->object = p7d10;
             transform->parent = D_01B00D00;
             transform->componentData = &D_01B00AC0;
-            {
-                Node30 *t = &D_01B07290[6];
-                t->vec20[3] = 1.0f;
-                transform->position = t;
-            }
+            p73b0->vec20[3] = 1.0f;
+            transform->position = p73b0;
             transform->rotation = p7770;
             transform->scale = p73e0;
             func_01B16068(transform);
@@ -424,11 +415,8 @@ retry:
             transform->object = p7bc0;
             transform->parent = D_01B00D00;
             transform->componentData = &D_01B00AC0;
-            {
-                Node30 *t = &D_01B07290[5];
-                t->vec20[3] = 1.0f;
-                transform->position = t;
-            }
+            p7380->vec20[3] = 1.0f;
+            transform->position = p7380;
             transform->rotation = p7770;
             transform->scale = p73e0;
             func_01B16068(transform);
@@ -762,7 +750,7 @@ retry:
             }
             break;
         case 70:
-            MsEffectEndMotion(p70b0->w54, 0);
+            MsEffectEndMotion(p70b0->id, 0);
             D_01B09C80 = 700;
             /* DEBT(ORDER): Publish phase 700 before advancing the local controller state and counter. */
             __asm__("" : : : "memory");
