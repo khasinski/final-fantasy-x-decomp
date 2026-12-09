@@ -3,51 +3,49 @@
 extern P6NodeVt g_vt_fef8;
 extern void func_002DD0B0(void *, void *);
 
-void func_01B0FEF8(DirectionalSpriteEmitterInit *a)
+void func_01B0FEF8(DirectionalSpriteEmitterInit *init)
 {
-    /* DEBT(REG): Keep the vtable address in v1 during the node attachment. */
-    register P6NodeVt *vt __asm__("$3") = &g_vt_fef8;
-    DirectionalSpriteEmitter *o = a->object;
-    P6Node *p = a->parent;
+    P6NodeVt *vt = &g_vt_fef8;
+    DirectionalSpriteEmitter *emitter = init->object;
+    P6Node *parent = init->parent;
 
-    a->capacity = 0x100;
-    a->storage = o->particles;
-    a->stride = 0x40;
-    o->ring.node.vt = vt;
-    o->ring.node.mark = 0xFF;
-    o->ring.node.last = &o->ring.node;
-    o->ring.node.first = &o->ring.node;
-    o->ring.node.parent = p;
-    o->ring.node.b1B = 0;
-    if (p != 0) {
-        o->ring.node.next = p;
-        o->ring.node.prev = p->last;
-        if (p->last == p) {
-            p->first = &o->ring.node;
+    init->capacity = sizeof(emitter->particles) / sizeof(emitter->particles[0]);
+    init->storage = emitter->particles;
+    init->stride = sizeof(emitter->particles[0]);
+    emitter->ring.node.vt = vt;
+    emitter->ring.node.mark = 0xFF;
+    emitter->ring.node.last = &emitter->ring.node;
+    emitter->ring.node.first = &emitter->ring.node;
+    emitter->ring.node.parent = parent;
+    emitter->ring.node.b1B = 0;
+    if (parent != 0) {
+        emitter->ring.node.next = parent;
+        emitter->ring.node.prev = parent->last;
+        if (parent->last == parent) {
+            parent->first = &emitter->ring.node;
         } else {
-            p->last->next = &o->ring.node;
+            parent->last->next = &emitter->ring.node;
         }
-        p->last = &o->ring.node;
-        p->count++;
+        parent->last = &emitter->ring.node;
+        parent->count++;
     }
     {
-        DirectionalSpriteEmitter *o2 = a->object;
-        u16 h0C = a->capacity;
-        /* DEBT(REG): Keep the particle storage pointer in a2 across the ring field stores. */
-        register void *p08 __asm__("$6") = a->storage;
-        void *p14;
-        u16 h0E;
-        o2->ring.capacity = h0C;
-        p14 = a->velocity;
-        h0E = a->stride;
-        o2->ring.storage = p08;
-        o2->ring.stride = h0E;
-        o2->ring.readIndex = 0;
-        o2->ring.usedCount = 0;
-        o2->ring.writeIndex = 0;
-        func_002DD0B0(o->velocity, p14);
+        DirectionalSpriteEmitter *ringOwner = init->object;
+        u16 capacity = init->capacity;
+        SpriteParticle *storage = init->storage;
+        void *velocity;
+        u16 stride;
+        ringOwner->ring.capacity = capacity;
+        velocity = init->velocity;
+        stride = init->stride;
+        ringOwner->ring.storage = storage;
+        ringOwner->ring.stride = stride;
+        ringOwner->ring.readIndex = 0;
+        ringOwner->ring.usedCount = 0;
+        ringOwner->ring.writeIndex = 0;
+        func_002DD0B0(emitter->velocity, velocity);
     }
-    func_002DD0B0(o->origin, a->origin);
-    o->age = 0;
-    o->field70 = 0;
+    func_002DD0B0(emitter->origin, init->origin);
+    emitter->age = 0.0f;
+    emitter->field70 = 0;
 }
