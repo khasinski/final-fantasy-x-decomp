@@ -539,19 +539,19 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 axes->mode = 0;
                 func_01B107E0(axes);
             }
-            vec40[0] = 0.0f;
-            vec60[1] = 0;
-            vec40[1] = 0.0f;
-            vec60[0] = 0;
             vec60[2] = 0x2000;
             vec40[2] = 0.025f;
             {
-                CameraAngularAxes *axes = &work.withVector.command.angularAxes;
-                axes->object = p43b0;
-                axes->angles = vec60;
-                axes->rates = vec40;
-                axes->mode = 1;
-                func_01B105E0(axes);
+                CameraAngularAxes *message = &work.withVector.command.angularAxes;
+                message->angles = vec60;
+                message->rates = vec40;
+                message->mode = 1;
+                vec60[0] = 0;
+                vec40[0] = 0.0f;
+                vec60[1] = 0;
+                vec40[1] = 0.0f;
+                message->object = p43b0;
+                func_01B105E0(message);
             }
             work.withVector.command.cameraValue.object = p43b0;
             work.withVector.command.cameraValue.value = 0.0f;

@@ -586,14 +586,17 @@ void ovl_09114_b778(ArgB778 *update)
     case 411:
         if (controller->stateFrames >= 10) {
             position.components[0] = -200.0f;
-            position.components[1] = -20.0f;
             vec50[1] = 0.98f;
-            work.withVector.command.linearAxes.rates = vec50;
             vec50[0] = 0.98f;
-            work.withVector.command.linearAxes.object = p43b0;
-            work.withVector.command.linearAxes.values = position.components;
-            work.withVector.command.linearAxes.mode = 0;
-            func_01B10FB8(&work.withVector.command.linearAxes);
+            {
+                CameraLinearAxes *axes = &work.withVector.command.linearAxes;
+                axes->object = p43b0;
+                position.components[1] = -20.0f;
+                axes->rates = vec50;
+                axes->values = position.components;
+                axes->mode = 0;
+                func_01B10FB8(axes);
+            }
             vec60[2] = 0x2000;
             position.components[2] = 0.025f;
             {
