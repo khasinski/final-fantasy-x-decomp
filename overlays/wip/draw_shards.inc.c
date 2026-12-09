@@ -113,8 +113,11 @@ static inline void shard_material(P4Shard *p, ShardPacket *out, u_long64 mask, i
     VU0_SQC2(5, 128, out);
     VU0_SQC2(6, 176, out);
     {
-
-        u32 c0 = p->col[0], c1 = p->col[1], c2 = p->col[2];
+        /* DEBT(ORDER): Load the three packed RGBA words in vertex order before expanding their channels. */
+        const volatile u32 *colors = p->col;
+        u32 c0 = colors[0];
+        u32 c1 = colors[1];
+        u32 c2 = colors[2];
         MMI_OP2Z("pextlb", a, c0);
         MMI_OP2Z("pextlb", b, c1);
         MMI_OP2Z("pextlb", c, c2);
