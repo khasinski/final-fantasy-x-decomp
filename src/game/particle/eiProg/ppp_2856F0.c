@@ -633,7 +633,8 @@ typedef struct Req287058 {
 
 extern char D_00574450[], D_00574460[], D_00574470[], D_00574480[], D_00574488[], D_00574490[], D_00574498[];
 void func_002DCF48(void *, void *);
-void pppKeMdlBmpDraw(void *);
+struct KeBmpReq_s;
+void pppKeMdlBmpDraw(struct KeBmpReq_s *);
 
 #define FABS287(x) ({ double _d = (x); if (func_002EC198(_d, 0.0) < 0) _d = func_002EBC08(0.0, _d); _d; })
 #define VTX287(o, k) { _v = (s16 *)((char *)vtx + k * 6); buf->i[o] = _v[0]; buf->i[o + 1] = _v[1]; buf->i[o + 2] = _v[2]; }
@@ -793,7 +794,7 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, ScriptCtx *ctx)
     func_002DCEC8(v, v);
     req.x24 = arg->dbg;
     req.x20 = v;
-    pppKeMdlBmpDraw(&req);
+    pppKeMdlBmpDraw((struct KeBmpReq_s *)&req);
     D_006A3BCC = req.x08;
 }
 
@@ -848,7 +849,7 @@ typedef struct {
     u32 faceOfs;
 } KeBmpMdl2;
 
-typedef struct {
+typedef struct KeBmpReq_s {
     void *mtx;
     void *proj;
     u8 *out;
