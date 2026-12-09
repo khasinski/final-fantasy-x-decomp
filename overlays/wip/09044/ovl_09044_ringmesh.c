@@ -1,55 +1,6 @@
 /* Construct a disc-shaped OMD model with 32 angular sectors and 32 radial bands. */
 #include "vu0.h"
-#include "ffx/types.h"
-
-typedef struct P2Prim {
-    u32 rgba[4];       /* 0x00 */
-    s16 vertex[4];        /* 0x10 */
-    s16 uv[4][2];      /* 0x18 */
-    s16 normal[4];       /* 0x28 */
-} P2Prim;
-
-typedef struct P2PrimHdr {
-    u8 flags;
-    s8 type;           /* 0x1 */
-    u16 count;         /* 0x2 */
-    u8 pad4[4];
-    u64 tex;           /* 0x8 */
-} P2PrimHdr;
-
-typedef struct P2Mesh {
-    int flags;         /* 0x00 */
-    int primitiveOffset; /* 0x04 */
-    int vertexOffset;       /* 0x08 */
-    int normalOffset;       /* 0x0C */
-    u16 primitiveCount; /* 0x10 */
-    s16 vertexCount;    /* 0x12 */
-    s16 normalCount;    /* 0x14 */
-    u8 pad16[0xA];
-    P2PrimHdr hdr;     /* 0x20 */
-    P2Prim prim[32 * 32];
-    P2PrimHdr end;
-    Vec4 vertices[33 * 33];
-    Vec4 normals[33 * 33];
-} P2Mesh;
-
-typedef struct P2Wave {
-    u8 pad00[0x30];
-    float r;           /* 0x30 */
-    float dr;          /* 0x34 */
-} P2Wave;
-
-typedef struct P2Ring {
-    u8 pad00[0x30];
-    float a;           /* 0x30 */
-    float da;          /* 0x34 */
-    float dda;         /* 0x38 */
-    float scale;       /* 0x3C */
-    float r;           /* 0x40 */
-    float dr;          /* 0x44 */
-    float ddr;         /* 0x48 */
-    float step;        /* 0x4C */
-} P2Ring;
+#include "../../ring_mesh.h"
 
 extern float eff_sin_t[];
 
@@ -57,7 +8,7 @@ void func_002B56D8(Vec4 *dst, const Vec4 *a, const Vec4 *b);
 void func_002B58B0(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
-void *func_01B03C28(const P2Wave *wv, const P2Ring *rg, const u64 *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
+void *func_01B03C28(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
 {
     Vec4 m[4] __attribute__((aligned(16)));
@@ -117,7 +68,7 @@ void *func_01B03C28(const P2Wave *wv, const P2Ring *rg, const u64 *tex, P2Mesh *
     out->flags = 0x10;
     out->primitiveOffset = 0x20;
     hdr->type = 7;
-    hdr->tex = *tex;
+    hdr->tex = tex->tex0;
     hdr->count = out->primitiveCount;
     np = (Vec4 *)((u8 *)out + out->normalOffset);
     positions = (Vec4 *)((u8 *)out + out->vertexOffset);
