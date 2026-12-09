@@ -82,10 +82,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float ox;
     float oy;
     float x0;
-    float x1;
+    float horizontalExtent;
     float y0;
     float y1;
-    float kx;
     float ky;
     float sc;
     float s0;
@@ -217,7 +216,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     x0 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     point.x = -R;
     func_002B58B0(&projected.packed, m, &point);
-    x1 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
+    horizontalExtent = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     MMI_SQ_ZERO(0, &point);
     point.y = R;
     func_002B58B0(&projected.packed, m, &point);
@@ -229,9 +228,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (x0 < 0.0f) {
         x0 = 0.0f - x0;
     }
-    x1 = x1 - ox;
-    if (x1 < 0.0f) {
-        x1 = 0.0f - x1;
+    horizontalExtent = horizontalExtent - ox;
+    if (horizontalExtent < 0.0f) {
+        horizontalExtent = 0.0f - horizontalExtent;
     }
     y0 = y0 - oy;
     if (y0 < 0.0f) {
@@ -242,7 +241,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         y1 = 0.0f - y1;
     }
     ky = (y0 + y1) / (R + R);
-    kx = (x0 + x1) / (R + R);
+    horizontalExtent = (x0 + horizontalExtent) / (R + R);
 #ifdef RING_MESH_TWIST
     sc = rg->scale * (1.0f / 256.0f);
 #else
@@ -287,13 +286,13 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
                 v1 = s0 * t;
                 u3 = c1 * t;
                 v3 = s1 * t;
-                pr->uv[0][0] = ring_texcoord(u0, kx, ox, sc);
+                pr->uv[0][0] = ring_texcoord(u0, horizontalExtent, ox, sc);
                 pr->uv[0][1] = ring_texcoord(v0, ky, oy, sc);
-                pr->uv[2][0] = ring_texcoord(u2, kx, ox, sc);
+                pr->uv[2][0] = ring_texcoord(u2, horizontalExtent, ox, sc);
                 pr->uv[2][1] = ring_texcoord(v2, ky, oy, sc);
-                pr->uv[1][0] = ring_texcoord(u1, kx, ox, sc);
+                pr->uv[1][0] = ring_texcoord(u1, horizontalExtent, ox, sc);
                 pr->uv[1][1] = ring_texcoord(v1, ky, oy, sc);
-                pr->uv[3][0] = ring_texcoord(u3, kx, ox, sc);
+                pr->uv[3][0] = ring_texcoord(u3, horizontalExtent, ox, sc);
                 pr->uv[3][1] = ring_texcoord(v3, ky, oy, sc);
             }
         }
