@@ -235,16 +235,7 @@ extern CompanionController D_01B0BC50;
 
 extern int D_01B0BA28;
 
-typedef struct {
-    u8 pad00[0x20];
-    float currentColor[4];
-    float targetColor[4];
-    u8 pad40[0x20];
-    float currentScalar;
-    float targetScalar;
-} SceneColorAndScalar;
-
-extern SceneColorAndScalar D_01B08C40;
+extern ColorAndScalarTarget D_01B08C40;
 
 static inline void prepareSceneParticle(SceneParticleInit *particle, P6PartObj *object,
                                         ComponentTransformNode *transform, int index)
@@ -840,18 +831,18 @@ dispatch:
             command.slots[3].pointer = D_01B00AB0;
             command.slots[0].pointer = &D_01B08C40;
             func_01B11F68(&command);
-            D_01B08C40.targetColor[0] = 128.0f;
-            D_01B08C40.targetColor[3] = 64.0f;
-            D_01B08C40.currentScalar = 1.0f;
-            D_01B08C40.targetScalar = 0.9f;
+            D_01B08C40.channels.targetColor[0] = 128.0f;
+            D_01B08C40.channels.targetColor[3] = 64.0f;
+            D_01B08C40.channels.currentScalar = 1.0f;
+            D_01B08C40.channels.targetScalar = 0.9f;
             command.colorAndScalar.object = &D_01B08C40;
             command.colorAndScalar.scalarRate = 1.0f / 29.0f;
-            D_01B08C40.currentColor[2] = 64.0f;
-            D_01B08C40.currentColor[1] = 64.0f;
-            D_01B08C40.currentColor[0] = 64.0f;
-            D_01B08C40.currentColor[3] = 0.0f;
-            D_01B08C40.targetColor[2] = 128.0f;
-            D_01B08C40.targetColor[1] = 128.0f;
+            D_01B08C40.channels.currentColor[2] = 64.0f;
+            D_01B08C40.channels.currentColor[1] = 64.0f;
+            D_01B08C40.channels.currentColor[0] = 64.0f;
+            D_01B08C40.channels.currentColor[3] = 0.0f;
+            D_01B08C40.channels.targetColor[2] = 128.0f;
+            D_01B08C40.channels.targetColor[1] = 128.0f;
             command.colorAndScalar.mode = 0;
             command.colorAndScalar.colorRate = 1.0f / 29.0f;
             func_01B12628(&command.colorAndScalar);

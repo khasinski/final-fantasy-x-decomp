@@ -3,32 +3,31 @@
 
 void func_01B0A6C8(ColorAndScalarFade *arg)
 {
-    u8 *a2 = arg->object;
-    *(float *)(a2 + 0x50) = arg->colorRate;
-    *(float *)(a2 + 0x58) = arg->scalarRate;
+    ColorAndScalarTarget *target = arg->object;
+    target->channels.colorRate = arg->colorRate;
+    target->channels.scalarRate = arg->scalarRate;
     if (arg->mode != 0) {
-        *(u32 *)(a2 + 0x6C) |= 2;
+        target->channels.flags |= 2;
     } else {
-        float *p40 = (float *)(a2 + 0x40);
-        float *p30 = (float *)(a2 + 0x30);
-        float *p20 = (float *)(a2 + 0x20);
+        float *p40 = target->channels.colorDelta;
+        float *p30 = target->channels.targetColor;
+        float *p20 = target->channels.currentColor;
         float d;
-        float z;
-        *(u32 *)(a2 + 0x6C) &= ~2U;
+        target->channels.flags &= ~2U;
         VU0_LQC2_INPUTS(31, p30, p20, p40);
         VU0_LQC2(30, 0x0, p20);
         VU0_OP("vsub.xyzw $vf31, $vf31, $vf30");
         VU0_SQC2(31, 0x0, p40);
-        d = *(float *)(a2 + 0x64) - *(float *)(a2 + 0x60);
+        d = target->channels.targetScalar - target->channels.currentScalar;
         {
             /* DEBT(REG): Both fade accumulators are cleared from $f2. */
             register float z __asm__("$f2") = 0.0f;
             /* DEBT(ORDER): Keep the floating zero live through both accumulator stores. */
             __asm__("" : "+f"(z));
-            *(float *)(a2 + 0x5C) = z;
-            *(float *)(a2 + 0x54) = z;
+            target->channels.scalarPhase = z;
+            target->channels.colorPhase = z;
         }
-        *(float *)(a2 + 0x68) = d;
+        target->channels.scalarDelta = d;
     }
-    *(u32 *)(a2 + 0x6C) |= 1;
+    target->channels.flags |= 1;
 }

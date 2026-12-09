@@ -20,22 +20,6 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    u8 pad40[0x20];
-    float f60;
-    float f64;
-} Obj6E40;
-
-
-typedef struct {
-    u8 pad00[0x20];
     float vec20[4];
 } Node30;
 
@@ -90,7 +74,7 @@ extern u8 D_01B052D0[];
 extern Obj6BE0 D_01B06BE0;
 extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
-extern Obj6E40 D_01B06E40;
+extern ColorAndScalarTarget D_01B06E40;
 extern ColorTransition D_01B06F40;
 extern u8 D_01B07000[];
 extern Obj70A0 D_01B070A0;
@@ -224,7 +208,7 @@ void func_01B0B938(ArgB938 *arg)
     Node30 *p7280 = &D_01B07280[0];
     Node30 *p73d0 = &D_01B07280[7];
     ColorTransition *p6f40 = &D_01B06F40;
-    Obj6E40 *p6e40 = &D_01B06E40;
+    ColorAndScalarTarget *p6e40 = &D_01B06E40;
     Obj6BE0 *p6be0 = &D_01B06BE0;
     ModelLight *p6d40 = &D_01B06D40;
     Obj70A0 *p70a0 = &D_01B070A0;
@@ -690,16 +674,16 @@ retry:
                 m->p.p8 = p7370;
                 m->p.pC = D_01B00AC0;
                 func_01B0F318(m);
-                p6e40->f20 = 64.0f;
-                p6e40->f24 = 64.0f;
-                p6e40->f28 = 64.0f;
-                p6e40->f2C = 0.0f;
-                p6e40->f30 = 128.0f;
-                p6e40->f34 = 128.0f;
-                p6e40->f38 = 128.0f;
-                p6e40->f3C = 64.0f;
-                p6e40->f60 = 1.0f;
-                p6e40->f64 = 0.9f;
+                p6e40->channels.currentColor[0] = 64.0f;
+                p6e40->channels.currentColor[1] = 64.0f;
+                p6e40->channels.currentColor[2] = 64.0f;
+                p6e40->channels.currentColor[3] = 0.0f;
+                p6e40->channels.targetColor[0] = 128.0f;
+                p6e40->channels.targetColor[1] = 128.0f;
+                p6e40->channels.targetColor[2] = 128.0f;
+                p6e40->channels.targetColor[3] = 64.0f;
+                p6e40->channels.currentScalar = 1.0f;
+                p6e40->channels.targetScalar = 0.9f;
                 m->colorFade.object = p6e40;
                 m->colorFade.mode = 0;
                 m->colorFade.colorRate = 1.0f / 29.0f;

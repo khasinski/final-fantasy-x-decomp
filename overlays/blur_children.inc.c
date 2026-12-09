@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "color_and_scalar_fade.h"
 
 typedef struct BlurNode {
     void **vtable;              /* 0x00 */
@@ -11,16 +12,7 @@ typedef struct BlurNode {
     u16 unk18;                  /* 0x18 */
     u8 b1A;                     /* 0x1A */
     u8 pad1B[5];
-    float v20[4];               /* 0x20 */
-    float v30[4];               /* 0x30 */
-    float v40[4];               /* 0x40 */
-    float v50[2];               /* 0x50..0x57 */
-    float f58;                  /* 0x58 */
-    float f5C;                  /* 0x5C */
-    float f60;                  /* 0x60 */
-    float f64;                  /* 0x64 */
-    float f68;                  /* 0x68 */
-    u32 flags;                  /* 0x6C */
+    ColorAndScalarChannels fade; /* 0x20 */
     u8 *p70;                    /* 0x70 */
     u8 *p74;                    /* 0x74 */
     u8 b78;                     /* 0x78 */
@@ -128,7 +120,7 @@ void BLUR_DRAW(BlurCtx *arg0) {
             __asm__("" : "+r"(local));
             func_002DCE38(transform, camera, local);
         }
-        v20 = s2->v20;
+        v20 = s2->fade.currentColor;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
         inv1024 = 1.0f / 1024.0f;
@@ -149,7 +141,7 @@ void BLUR_DRAW(BlurCtx *arg0) {
         oy = (s32)(((xyoff >> 32) & 0xFFFF) - 8);
         p.alpha = 0x44;
         p.mat = mat;
-        p.zoom = s2->f60;
+        p.zoom = s2->fade.currentScalar;
         p.b41 = 1;
         xyoff_i[0] = ox;
         xyoff_i[1] = oy;
@@ -177,7 +169,7 @@ void BLUR_DRAW(BlurCtx *arg0) {
         VU0_OP("vsub.xy $vf29, $vf31, $vf6");
         VU0_SQC2(29, 0x0, pproj);
 
-        col[0] = (s32)s2->v20[0];
+        col[0] = (s32)s2->fade.currentColor[0];
         col[1] = (s32)v20[1];
         col[2] = (s32)v20[2];
         col[3] = (s32)v20[3];
@@ -250,56 +242,56 @@ void BLUR_DRAW(BlurCtx *arg0) {
 
     if (BLUR_INTERPOLATE(s2)) {
         /* DEBT(REG): Keep v30 in $3 for the VU0_LQC2 operands. */
-        register float *v30 __asm__("$3") = s2->v30;
+        register float *v30 __asm__("$3") = s2->fade.targetColor;
         /* DEBT(REG): Keep v50 in $2 for the VU0_LQC2 operands. */
-        register float *v50 __asm__("$2") = s2->v50;
-        /* DEBT(REG): Keep f60 in $f1 for the update f60 = s2->f60. */
+        register float *v50 __asm__("$2") = &s2->fade.colorRate;
+        /* DEBT(REG): Keep f60 in $f1 for the update f60 = s2->fade.currentScalar. */
         register float f60 __asm__("$f1");
         float f64;
         /* DEBT(ORDER): Keep v30, v50 live across this point. */
         __asm__ volatile("" : "+r"(v30), "+r"(v50));
-        VU0_LQC2(31, 0x0, s2->v20);
+        VU0_LQC2(31, 0x0, s2->fade.currentColor);
         VU0_LQC2(30, 0x0, v30);
         VU0_LQC2(29, 0x0, v50);
         VU0_OP("vsub.xyzw $vf30, $vf30, $vf31");
         VU0_OP("vmulx.xyzw $vf30, $vf30, $vf29x");
         VU0_OP("vadd.xyzw $vf31, $vf31, $vf30");
-        VU0_SQC2(31, 0x0, s2->v20);
-        f60 = s2->f60;
-        f64 = s2->f64;
-        s2->f60 = f60 + (f64 - f60) * s2->f58;
+        VU0_SQC2(31, 0x0, s2->fade.currentColor);
+        f60 = s2->fade.currentScalar;
+        f64 = s2->fade.targetScalar;
+        s2->fade.currentScalar = f60 + (f64 - f60) * s2->fade.scalarRate;
     } else {
         /* DEBT(REG): Keep t in $f0 for the test (t >= 1.0f). */
-        register float t __asm__("$f0") = s2->v50[1];
+        register float t __asm__("$f0") = s2->fade.colorPhase;
         if (t >= 1.0f) {
         set_v30:
-            VU0_LQC2(31, 0x0, s2->v30);
-            VU0_SQC2(31, 0x0, s2->v20);
+            VU0_LQC2(31, 0x0, s2->fade.targetColor);
+            VU0_SQC2(31, 0x0, s2->fade.currentColor);
         } else {
             /* DEBT(REG): Keep v40 in $3 for the VU0_LQC2 operands. */
-            register float *v40 __asm__("$3") = s2->v40;
+            register float *v40 __asm__("$3") = s2->fade.colorDelta;
             /* DEBT(REG): Keep v50 in $2 for the VU0_LQC2 operands. */
-            register float *v50 __asm__("$2") = s2->v50;
+            register float *v50 __asm__("$2") = &s2->fade.colorRate;
             /* DEBT(ORDER): Keep v40, v50 live across this point. */
             __asm__ volatile("" : "+r"(v40), "+r"(v50));
-            VU0_LQC2(31, 0x0, s2->v20);
+            VU0_LQC2(31, 0x0, s2->fade.currentColor);
             VU0_LQC2(30, 0x0, v40);
             VU0_LQC2(29, 0x0, v50);
             VU0_OP("vmulx.xyzw $vf30, $vf30, $vf29x");
             VU0_OP("vadd.xyzw $vf31, $vf31, $vf30");
             VU0_OP("vaddx.y $vf29, $vf29, $vf29x");
-            VU0_SQC2(31, 0x0, s2->v20);
+            VU0_SQC2(31, 0x0, s2->fade.currentColor);
             VU0_SQC2(29, 0x0, v50);
             if (t >= 1.0f) {
                 goto set_v30;
             }
         }
-        if (s2->f5C >= 1.0f) {
+        if (s2->fade.scalarPhase >= 1.0f) {
         set_f64:
-            s2->f60 = s2->f64;
+            s2->fade.currentScalar = s2->fade.targetScalar;
         } else {
-            s2->f5C += s2->f58;
-            s2->f60 += s2->f68 * s2->f58;
+            s2->fade.scalarPhase += s2->fade.scalarRate;
+            s2->fade.currentScalar += s2->fade.scalarDelta * s2->fade.scalarRate;
             if (t >= 1.0f) {
                 goto set_f64;
             }
