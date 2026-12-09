@@ -21,10 +21,10 @@ void ovl_09476_14f8(void *a0)
     func_01B02370(-1, 0xC, &right);
     func_01B02370(-1, 0xB, &left);
     ribbon = &w->ribbon;
-    if (ribbon->colors[1][3] < 2) {
+    if (ribbon->colors[1].channel[3] < 2) {
         func_01B044B0(a0);
     } else {
-        ribbon->colors[1][3] -= 2;
+        ribbon->colors[1].channel[3] -= 2;
         func_01B00DF0(ribbon, &left, &right);
     }
 }

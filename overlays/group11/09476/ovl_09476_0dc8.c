@@ -1,17 +1,9 @@
-#include "common.h"
+#include "../../ribbon.h"
 
-typedef struct {
-    u8 pad00[0x120];
-    u32 w120;
-    u32 w124;
-    u32 w128;
-    u32 w12C;
-} OvlObj;
-
-void ovl_09476_0dc8(OvlObj *obj)
+void ovl_09476_0dc8(Ribbon *obj)
 {
-    obj->w120 = 0x00808000;
-    obj->w124 = 0x80808060;
-    obj->w128 = 0;
-    obj->w12C = 0;
+    obj->colors[0].packed = 0x00808000;
+    obj->colors[1].packed = 0x80808060;
+    obj->next = 0;
+    obj->count = 0;
 }

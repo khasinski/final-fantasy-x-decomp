@@ -1,19 +1,26 @@
-#include "common.h"
+#include "../../ribbon.h"
 
-void func_01B06150(u8 *a0)
+void func_01B06150(DelayedRibbon *trail)
 {
+    /* DEBT(REG): Preserve the register carrying this initializer into the ribbon stores. */
     register u32 v0 __asm__("$2") = 0x80800040;
+    /* DEBT(REG): Preserve the register carrying this initializer into the ribbon stores. */
     register int a1 __asm__("$5") = 0x80;
+    /* DEBT(ORDER): Keep the packed initializer values live before their stores. */
     __asm__("" : "+r"(v0), "+r"(a1));
     {
+        /* DEBT(REG): Preserve the register carrying this initializer into the ribbon stores. */
         register int v1 __asm__("$3") = 0x96;
+        /* DEBT(ORDER): Keep the packed initializer values live before their stores. */
         __asm__("" : "+r"(v1));
-        *(int *)(a0 + 0x120) = a1;
+        trail->ribbon.colors[0].packed = a1;
+        /* DEBT(ORDER): Preserve the order of the adjacent initialization stores. */
         __asm__ volatile("");
-        *(int *)(a0 + 0x130) = v1;
-        *(u32 *)(a0 + 0x124) = v0;
-        *(int *)(a0 + 0x128) = 0;
+        trail->fadeDelay = v1;
+        trail->ribbon.colors[1].packed = v0;
+        trail->ribbon.next = 0;
+        /* DEBT(ORDER): Preserve the order of the adjacent initialization stores. */
         __asm__ volatile("");
-        *(int *)(a0 + 0x12C) = 0;
+        trail->ribbon.count = 0;
     }
 }

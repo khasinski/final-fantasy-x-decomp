@@ -73,13 +73,13 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     func_002DD128(matrix);
     func_002DCE38(matrix, m2, matrix);
     func_002DCE38(matrix, m1, matrix);
-    color[0].i[0] = r->colors[0][0];
-    color[0].i[1] = r->colors[0][1];
-    color[0].i[2] = r->colors[0][2];
-    color[0].i[3] = r->colors[0][3];
-    color[1].i[0] = r->colors[1][0];
-    color[1].i[1] = r->colors[1][1];
-    color[1].i[2] = r->colors[1][2];
+    color[0].i[0] = r->colors[0].channel[0];
+    color[0].i[1] = r->colors[0].channel[1];
+    color[0].i[2] = r->colors[0].channel[2];
+    color[0].i[3] = r->colors[0].channel[3];
+    color[1].i[0] = r->colors[1].channel[0];
+    color[1].i[1] = r->colors[1].channel[1];
+    color[1].i[2] = r->colors[1].channel[2];
     for (i = 0; i < r->count; ++i) {
         a[i].quad = r->left[newest].quad;
         b[i].quad = r->right[newest].quad;
@@ -93,7 +93,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     RIBBON_SAMPLE_SPLINE(&prev[1], b, knotsB, cb.x, cb.y, cb.z, r->count, 0);
     for (step = 0; step < steps - 16; ++step) {
         float t = (float)(step + 1) / steps;
-        color[1].i[3] = r->colors[1][3] * (steps - 16 - step) / (steps - 16);
+        color[1].i[3] = r->colors[1].channel[3] * (steps - 16 - step) / (steps - 16);
         RIBBON_SAMPLE_SPLINE(&next[0], a, knotsA, ca.x, ca.y, ca.z, r->count, t);
         RIBBON_SAMPLE_SPLINE(&next[1], b, knotsB, cb.x, cb.y, cb.z, r->count, t);
         packet = (RibbonVector *)(0x70000000 + (submitted & 1) * 0x2000);

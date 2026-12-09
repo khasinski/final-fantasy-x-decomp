@@ -1,13 +1,16 @@
-#include "common.h"
+#include "../../ribbon.h"
 
-void func_01B04398(u8 *a0)
+void func_01B04398(DelayedRibbon *trail)
 {
+    /* DEBT(REG): Preserve the register carrying this initializer into the ribbon stores. */
     register u32 c0 __asm__("$2") = 0x80800040;
+    /* DEBT(REG): Preserve the register carrying this initializer into the ribbon stores. */
     register u32 c80 __asm__("$5") = 0x80;
+    /* DEBT(REG): Preserve the register carrying this initializer into the ribbon stores. */
     register u32 c1e __asm__("$3") = 0x1E;
-    *(u32 *)(a0 + 0x120) = c80;
-    *(u32 *)(a0 + 0x130) = c1e;
-    *(u32 *)(a0 + 0x124) = c0;
-    *(u32 *)(a0 + 0x12C) = 0;
-    *(u32 *)(a0 + 0x128) = 0;
+    trail->ribbon.colors[0].packed = c80;
+    trail->fadeDelay = c1e;
+    trail->ribbon.colors[1].packed = c0;
+    trail->ribbon.count = 0;
+    trail->ribbon.next = 0;
 }
