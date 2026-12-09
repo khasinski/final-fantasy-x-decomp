@@ -1,5 +1,6 @@
 #include "vu0.h"
 #include "position_trail.h"
+#include "effect_character.h"
 
 /* Constructor 1BFD0 initializes the motion, rotation and transform nodes.
  * 1B880 constructs the trailing effect in-place at offset 0x550. */
@@ -8,9 +9,10 @@ typedef struct {
     u32 phase;
     int timer, index;
     float speed, weight;
-    void *target, *owner;
+    P5Chr *target;
+    void *owner;
     u8 pad34[0xC];
-    P6Vec targetPosition;
+    float targetPosition[4];
     P6Node30 position, scale, motion, acceleration;
     P6RotNode30 rotation, angularVelocity;
     P6Obj150 transform;
@@ -46,7 +48,7 @@ typedef union {
         P6PartArg part;
     } create;
     ImpactRangeUpdate impact;
-    void *p[12];
+    P5Args characterPosition;
 } Message;
 
 extern P6PartRes *D_01B2E0D4;
@@ -59,7 +61,7 @@ extern void func_002DCEC8(void *, void *);
 extern float func_002DCEA0(void *, void *);
 extern void func_002DCFF8(void *, void *, void *, float);
 extern void func_002DD068(void *, void *, float);
-extern void func_01B224C0(void *);
+extern void func_01B224C0(P5Args *);
 extern void func_01B1B880(PositionTrail *, P6Obj150 *);
 extern void func_01B20B60(void *);
 extern void func_01B209E8(void *);
@@ -130,9 +132,9 @@ again:
         obj->phase = 0x20;
         goto again;
     case 0x20:
-        msg.p[0] = obj->target;
-        msg.p[1] = &obj->targetPosition;
-        func_01B224C0(&msg);
+        msg.characterPosition.c = obj->target;
+        msg.characterPosition.a[0].fp = obj->targetPosition;
+        func_01B224C0(&msg.characterPosition);
         point[0] = 0.0f;
         point[1] = -12.0f / obj->transform.n2->v.w;
         point[2] = 0.0f;
@@ -153,7 +155,7 @@ again:
         break;
     case 0x21:
         obj->speed += 0.7f;
-        func_002DD038(point, &obj->targetPosition, &obj->position.v);
+        func_002DD038(point, obj->targetPosition, &obj->position.v);
         distance = length_xyz(point);
         func_002DCEC8(point, point);
         func_002DCEC8(direction, &obj->motion.v);
