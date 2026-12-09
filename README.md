@@ -15,7 +15,7 @@ in the denominator until individually verified.
 |---|---:|---:|---:|---|
 | Main ELF | 1 | 100.00% | 11,399 / 11,399 | 213 functions, 112 KB (`INCLUDE_HASM`) |
 | Completed overlays | 405 | 100% | 405 / 584 fully matched | none |
-| Partially decompiled overlays | 179 | 69.26% | 173 of them have only unverified VU0/MMI code left; 81.45% of distinct decompilable overlay bytes are C | 131 copies of one 272-byte function (35,632 bytes) |
+| Partially decompiled overlays | 179 | 85.86% | 173 of them have only VU0/MMI code left (proven handwritten parts excluded); 83.05% of distinct decompilable overlay bytes are C | 1.49 MB proven handwritten (131 copies of a resident handwritten function + VU0/MMI functions with repeated trapping arithmetic) |
 | IOP (`IOPSOUND.IRX`) | 1 (+24 SDK) | 100% | 422 / 422 functions in C. The full 90,240-byte `.text` matches, including 67 SDK import stubs. | 24 Sony SDK modules |
 | VU1 (`.vutext`) | 2 | 100% | 1,788 / 1,788 insns (14.0 KB microcode, built from `vu/*.vsm`) | none |
 

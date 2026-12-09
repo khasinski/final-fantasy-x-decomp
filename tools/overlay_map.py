@@ -494,6 +494,29 @@ def classify_policy_asm(words):
     return sorted(cats)
 
 
+TRAP_ARITH_MIN = 3        # trapping add/addi/sub/dadd/daddi/dsub instructions
+DENSE_MACRO_MIN = 0.25    # share of VU0/MMI/trapping instructions
+
+
+def handwritten_evidence(words):
+    """Evidence that an OPEN function is handwritten assembly as a whole (docs/ASM_POLICY.md section 3).
+
+    ee-gcc never emits the trapping integer instructions (add, addi, sub, dadd, daddi, dsub); a single one can be a
+    line of inline asm in a C body, so a function only counts as proven handwritten when it uses them repeatedly
+    (>= TRAP_ARITH_MIN) for ordinary pointer and counter arithmetic AND at least DENSE_MACRO_MIN of its instructions are
+    VU0/MMI/trapping ones, i.e. a C version would be little more than one asm macro per instruction.
+    Returns a short reason string or None."""
+    trap = macro = 0
+    for x in words:
+        op, fn = x >> 26, x & 63
+        is_trap = op in (8, 24) or (op == 0 and fn in (0x20, 0x22, 0x2C, 0x2E))
+        trap += is_trap
+        macro += is_trap or op in (18, 28, 54, 62)
+    if trap >= TRAP_ARITH_MIN and macro >= DENSE_MACRO_MIN * len(words):
+        return f"{trap} trapping add/addi/sub, {100 * macro // len(words)}% VU0/MMI/trapping instructions"
+    return None
+
+
 def analyze(arg):
     cid, end, ranges = arg
     b = (AUDIT / f"overlay-group11-file{cid:05d}.bin").read_bytes()
@@ -524,8 +547,10 @@ def analyze(arg):
         reached = sum(1 for p in range(start, stop, 4) if p in seen)
         words_slice = w[start // 4:stop // 4]
         policy = classify_policy_asm(words_slice) if cov == "OPEN" else []
+        evidence = handwritten_evidence(words_slice) if cov == "OPEN" else None
         out.append(dict(off=start, size=stop - start, hash=sha(loose), hash_res=sha(strict),
                         raw=sha(list(words_slice)), covered=cov, unit=unit, policy_asm=policy,
+                        **({"handwritten_evidence": evidence} if evidence else {}),
                         callees=callees, internal_refs=internal, entry=start in entries,
                         reached=reached * 4))
     return cid, out
@@ -592,13 +617,17 @@ def main():
             f["resident_alias"] = alias[0]
     if aliases:
         raise ValueError(f"unmapped handwritten placements: {list(aliases)}")
+    for cid in cids:
+        for f in results[cid]:
+            if f["covered"] == "OPEN" and f.get("handwritten_evidence"):
+                f["covered"] = "HANDWRITTEN"
     OUT.mkdir(parents=True, exist_ok=True)
     flat = []
     for cid in cids:
         for f in results[cid]:
             flat.append(dict(container=cid, offset=f["off"], addr=f"0x{BASE + f['off']:08X}", size=f["size"],
                              hash=f["hash"], hash_res=f["hash_res"], raw=f["raw"], covered=f["covered"], unit=f["unit"],
-                             policy_asm=f["policy_asm"], **({"resident_alias": f["resident_alias"]} if "resident_alias" in f else {}), entry=f["entry"], reached_bytes=f["reached"],
+                             policy_asm=f["policy_asm"], **({"resident_alias": f["resident_alias"]} if "resident_alias" in f else {}), **({"handwritten_evidence": f["handwritten_evidence"]} if "handwritten_evidence" in f else {}), entry=f["entry"], reached_bytes=f["reached"],
                              internal_refs=f["internal_refs"], callees=sorted({f"{k}:{nm(a)}" for k, a in f["callees"]})))
     (OUT / "functions.json").write_text(json.dumps(dict(
         note="See tools/overlay_map.py docstring for method and limits. offset is container-relative; "

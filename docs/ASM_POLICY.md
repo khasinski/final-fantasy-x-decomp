@@ -60,6 +60,12 @@ assembly is the final form of that function, not unfinished decompilation. `tool
 `INCLUDE_ASM` in `src/` therefore always means work that is still to be done, and `tools/status.py` reports both
 counts and warns when a function in `config/handwritten.txt` still uses `INCLUDE_ASM` (or the other way round).
 
+In the battle-effect overlays `tools/overlay_map.py` marks an OPEN function as proven handwritten
+(`HANDWRITTEN`, outside every denominator) in two cases: it is a byte-identical placement of a resident function from
+`config/handwritten.txt` (`overlays/handwritten_aliases.json`), or its own bytes show it is assembly as a whole, i.e.
+at least 3 trapping `add`/`addi`/`sub` instructions (which `ee-gcc` never emits; one alone may be a line of inline asm)
+and at least 25% VU0/MMI/trapping instructions. Everything else flagged by instruction class stays in the denominator.
+
 Evidence that a function is handwritten, beyond the instruction classes above: instructions `ee-gcc` never emits
 (`add`/`addi`/`sub` with overflow traps, which spimdisasm marks as `handwritten instruction`), the kernel registers
 `$k0`/`$k1`, `$ra` kept in a VU0 register or a GPR across a call, assembler macros expanded through `$at` in units that
