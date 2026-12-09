@@ -5,9 +5,10 @@ extern void func_00300280(void);
 extern void func_003002C8(void);
 
 void func_01B118E0(void *dst, void *m1, void *m2) {
-    register void *r_dst __asm__("$18") = dst;
+    void *r_dst = dst;
+    /* DEBT(REG): Keep the first matrix in s1 across the VU setup call. */
     register void *r_m1 __asm__("$17") = m1;
-    register void *r_m2 __asm__("$16") = m2;
+    void *r_m2 = m2;
 
     func_00300280();
     VU0_LQC2(31, 0, r_m2);

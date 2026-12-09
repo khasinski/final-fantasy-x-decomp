@@ -66,9 +66,9 @@ loop:
 
     func_002B37A0();
     {
-        register int v4c __asm__("$9") = g_sym_004c;
-        register int vfbd0 __asm__("$10") = g_sym_fbd0;
-        register u32 t __asm__("$6") = g_tick_0964;
+        int v4c = g_sym_004c;
+        int vfbd0 = g_sym_fbd0;
+        u32 t = g_tick_0964;
         D_006A3924 = g_sym_eb50;
         g_sym_0048 = v4c;
         g_tick_0964 = t + 1;

@@ -31,6 +31,7 @@ void func_01B0FC10(ArgFC10 *a)
     u16 widx;
     u16 end;
 
+    /* DEBT(ORDER): Finish loading the request count before the capacity check. */
     __asm__("" : "+r"(n));
     if (n > o->cap) {
         a->out_n1 = 0;
@@ -38,10 +39,12 @@ void func_01B0FC10(ArgFC10 *a)
     }
 
     widx = o->widx;
+    /* DEBT(ORDER): Load the write index before calculating the output pointer. */
     __asm__("" : "+r"(widx));
     {
+        /* DEBT(REG): Keep stride in v0 for the multiply that locates the first write slot. */
         register u32 st __asm__("$2") = o->stride;
-        register u32 bs __asm__("$3") = o->base;
+        u32 bs = o->base;
         a->out_p1 = bs + widx * st;
     }
     end = widx + n;
@@ -73,11 +76,14 @@ void func_01B0FC10(ArgFC10 *a)
     }
 
     {
-        register u32 r0 __asm__("$3") = o->ridx;
-        register u32 stride2 __asm__("$11") = o->stride;
-        register u32 base2 __asm__("$8") = o->base;
+        u32 r0 = o->ridx;
+        u32 stride2 = o->stride;
+        u32 base2 = o->base;
+        /* DEBT(REG): Keep the zero-extended end index in a3 across the wrap test. */
         register u32 sum16 __asm__("$7");
+        /* DEBT(REG): Use a0 for the comparison result feeding the wrap branch. */
         register int cmp __asm__("$4");
+        /* DEBT(REG): Use v0 for the narrowed sum before testing capacity. */
         register u16 tmp __asm__("$2");
         r0 = base2 + r0 * stride2;
         o->p24 = r0;

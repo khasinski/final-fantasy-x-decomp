@@ -113,8 +113,7 @@ void func_01B11168(CameraInit *a)
     n->p134 = func_001CEA70(1, 0, 7);
     n->f6C = func_001AA038();
     {
-        /* DEBT(REG): Keep controller index 1 in the first argument register during setup. */
-        register int arg1 __asm__("$4") = 1;
+        int arg1 = 1;
         int r;
         f = a->distance;
         /* DEBT(ORDER): Keep the index and distance ready before clearing the interpolation phase. */
