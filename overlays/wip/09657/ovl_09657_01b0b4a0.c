@@ -429,6 +429,7 @@ retry:
             func_01B14848(&m->scaleInit);
             m->transform.parent = D_01B00D00;
             m50.transform.object = &D_01B077D0[1];
+            m50.transform.scale = p72c0;
             m->transform.componentData = &D_01B00AC0;
             p72c0->v.x = 1.0f;
             p72c0->v.y = 1.0f;
@@ -436,7 +437,6 @@ retry:
             p72c0->v.w = 0.03f;
             m50.transform.position = p7150;
             m50.transform.rotation = p7770;
-            m50.transform.scale = p72c0;
             func_01B16068(&m->transform);
             s4->stateFrames = 0;
             s4->state++;
@@ -476,9 +476,9 @@ retry:
             m50.scaleInit.node = p7320;
             m->scaleInit.parent = D_01B00D00;
             func_01B14848(&m->scaleInit);
+            m->transform.componentData = &D_01B00AC0;
             m50.transform.object = p7a70;
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = &D_01B00AC0;
             p7320->v.x = 1.0f;
             p7320->v.y = 1.0f;
             p7320->v.z = 1.0f;
@@ -493,9 +493,9 @@ retry:
                 m50.animation.object = p8ed0;
                 message->index = 10;
                 message->parent = &D_01B00D40;
+                message->data = D_01B1B400;
                 m50.animation.transform = p7a70;
                 m50.animation.resource = D_01B1B42C;
-                message->data = D_01B1B400;
                 func_01B19040(message);
             }
             D_01B09C38 = 10;
