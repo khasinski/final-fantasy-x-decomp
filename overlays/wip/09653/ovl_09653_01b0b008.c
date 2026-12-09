@@ -335,20 +335,19 @@ static inline void do_400_init(Obj71E0 *p71e0, u8 *p7430, Obj7760Elem *p7790, u8
         MsgF2 motion;
     } message;
     message.pair.p.p4 = vec40;
+    message.pair.p.p0 = p5310;
     p71e0->f38 = -80.0f;
-    *(float *)(p7430 + 0x24) = -14.0f;
-    *(float *)(p7430 + 0x28) = 0.0f;
-    *(float *)(p7430 + 0x20) = 0.0f;
+    p71e0->f30 = 0.0f;
+    p71e0->f34 = 0.0f;
     p7790->w20 = -0x3000;
     p7790->w24 = 0x1000;
     p7790->w28 = 0;
-    p71e0->f30 = 0.0f;
-    p71e0->f34 = 0.0f;
     vec40[0] = 0.0f;
     vec40[1] = 0.0f;
     vec40[2] = 0.0f;
-
-    message.pair.p.p0 = p5310;
+    *(float *)(p7430 + 0x24) = -14.0f;
+    *(float *)(p7430 + 0x28) = 0.0f;
+    *(float *)(p7430 + 0x20) = 0.0f;
     func_01B0E2E0(&message.pair);
 
     message.motion.p0 = p5310;
@@ -476,8 +475,8 @@ void func_01B0B008(ArgB008 *s0)
         call_0d3c0(p6e00, D_01B00D20, p5450);
         call_15010_a();
         p7190->f30[0] = -0.55f;
-        p7190->f30[2] = -0.1f;
         p7190->f30[1] = 15.0f;
+        p7190->f30[2] = -0.1f;
         call_14b40_v(p7430, D_01B00D20);
         {
             float f28 = D_01B1B6E8;
