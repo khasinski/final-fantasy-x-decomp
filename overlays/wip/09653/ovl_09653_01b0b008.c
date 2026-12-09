@@ -489,7 +489,7 @@ void func_01B0B008(ArgB008 *s0)
                     s32 j;
                     for (j = 0; j < n; j++) {
                         Target *target = &p5450->targets[j];
-                        if (id == target->characterId) {
+                        if (id == target->character.id) {
                             goto next_chr;
                         }
                     }

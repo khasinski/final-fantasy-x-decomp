@@ -36,7 +36,7 @@ def run(cid, args):
         header += "#define DRAW_TABLE D_01B00AB0\n"
     EE.compare(cid, args, *LAYOUTS[cid], header, source, "TARGET_GROUP_INIT", set(),
                HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11,
-               includes=(ROOT / "overlays/target_group.h", ROOT / "overlays/p6_overlay.h", ROOT / "overlays/vector_ops.h",
+               includes=(ROOT / "overlays/effect_character.h", ROOT / "overlays/target_group.h", ROOT / "overlays/p6_overlay.h", ROOT / "overlays/vector_ops.h",
                          ROOT / "overlays/transform_node_init.h", ROOT / "overlays/character_node_init.h"))
 
 

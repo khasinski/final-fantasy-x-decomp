@@ -3,17 +3,17 @@
 #include "vector_ops.h"
 
 typedef struct {
-    Target *target;
+    P5Chr *character;
     P6Vec *out;
 } TargetPositionCommand;
 
 typedef struct {
-    Target *target;
+    P5Chr *character;
     P6IVec *out;
 } TargetRotationCommand;
 
 typedef struct {
-    Target *target;
+    P5Chr *character;
     TargetDrawable *drawable;
 } TargetDrawableCommand;
 
@@ -106,7 +106,7 @@ void func_01B0E198(TargetGroupInit *args)
         int id = group->ids[i];
         P6Node *parent = args->parent;
         work.cmd.attach.characterId = id;
-        work.cmd.attach.object = target;
+        work.cmd.attach.object = &target->character;
         work.cmd.attach.parent = parent;
         work.cmd.attach.flags = 0;
         func_01B11B20(&work.cmd.attach);
@@ -114,13 +114,13 @@ void func_01B0E198(TargetGroupInit *args)
         target->age = 0;
 #else
         msg->out = &position;
-        work.cmd.position.target = target;
+        work.cmd.position.character = &target->character;
         func_01B11768(msg);
         msg->out = &sum;
-        work.cmd.position.target = target;
+        work.cmd.position.character = &target->character;
         func_01B11998(msg);
         target->age = 0;
-        target->height = position.y - sum.y;
+        target->heightAboveGround = position.y - sum.y;
 #endif
     }
     work.cmd.node.node = &group->center.node;
@@ -129,8 +129,8 @@ void func_01B0E198(TargetGroupInit *args)
 #ifdef TARGET_GROUP_SPECIAL_CENTER
     sumStorage.component[2] = sumStorage.component[1] = sumStorage.component[0] = 0;
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
-        if (func_001B4E18(group->targets[i].characterId) == 0x1084) {
-            work.cmd.position.target = target;
+        if (func_001B4E18(group->targets[i].character.id) == 0x1084) {
+            work.cmd.position.character = &target->character;
             work.cmd.position.out = &group->center.v;
             func_01B11810(&work.cmd.position);
             group->center.v.w = 1.0f;
@@ -138,7 +138,7 @@ void func_01B0E198(TargetGroupInit *args)
             group->flags |= 8;
             goto center_ready;
         }
-        work.cmd.position.target = target;
+        work.cmd.position.character = &target->character;
         work.cmd.position.out = &position;
 #else
     sum.z = 0.0f;
@@ -147,8 +147,9 @@ void func_01B0E198(TargetGroupInit *args)
     for (i = 0; i < group->count; i++) {
         TargetPositionCommand *query = &work.cmd.position;
         u8 *record = (u8 *)group + i * sizeof(Target);
+        Target *entry = (Target *)(record + offsetof(TargetGroup, targets));
         query->out = &position;
-        query->target = (Target *)(record + offsetof(TargetGroup, targets));
+        query->character = &entry->character;
 #endif
         func_01B11810(&work.cmd.position);
         OVL_VEC3_OP("vadd", &sum, &sum, &position);
@@ -206,7 +207,7 @@ center_ready:
             work.cmd.node.node = &target->position.node;
             work.cmd.node.parent = args->parent;
             func_01B15578(&work.cmd.node);
-            work.cmd.position.target = target;
+            work.cmd.position.character = &target->character;
             work.cmd.position.out = &target->position.v;
             func_01B11768(&work.cmd.position);
             target->position.v.w = 1.0f;
@@ -214,15 +215,15 @@ center_ready:
             work.cmd.node.node = &target->scale.node;
             work.cmd.node.parent = args->parent;
             func_01B15578(&work.cmd.node);
-            MsGetChrScale(target->characterId, &target->scale.v.x);
+            MsGetChrScale(target->character.id, &target->scale.v.x);
             {
-                float characterScale = func_00110AF0(target->character);
+                float characterScale = func_00110AF0(target->character.chr);
                 work.cmd.node.node = &target->rotation.node;
                 work.cmd.node.parent = args->parent;
                 target->scale.v.w = characterScale * 0.001f;
             }
             func_01B160E0(&work.cmd.node);
-            work.cmd.rotation.target = target;
+            work.cmd.rotation.character = &target->character;
             work.cmd.rotation.out = &target->rotation.v;
             func_01B11AB0(&work.cmd.rotation);
             work.cmd.link.object = &target->drawable.components;
@@ -237,7 +238,7 @@ center_ready:
             work.layer.draw.visit.mark = 0;
             func_01B16E20(&work.layer.draw.visit);
 #endif
-            work.cmd.drawable.target = target;
+            work.cmd.drawable.character = &target->character;
             work.cmd.drawable.drawable = &target->drawable;
             func_01B11420(&work.cmd.drawable);
             i++;

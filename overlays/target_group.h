@@ -2,6 +2,7 @@
 #define FFX_TARGET_GROUP_H
 
 #include "p6_overlay.h"
+#include "effect_character.h"
 #include "transform_node_init.h"
 
 typedef union {
@@ -10,14 +11,8 @@ typedef union {
 } TargetDrawable;
 
 typedef struct {
-    P6Node node;
-    u8 pad1C[0x34];
-    TargetDrawable *boundDrawable;
-    int characterId;
-    struct Chr *character;
-    u8 pad5C[0x38];
-    u16 flags;
-    u8 pad96[0x0a];
+    P5Chr character;
+    u8 pad9C[4];
     TargetDrawable drawable;
     P6RotNode30 rotation;
     P6Node30 position;
@@ -26,7 +21,7 @@ typedef struct {
     s16 h284;
     u16 age;
     int w288;
-    float height;
+    float heightAboveGround;
 } Target;
 
 typedef struct {

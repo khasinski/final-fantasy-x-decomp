@@ -261,7 +261,7 @@ void func_01B0B098(ArgB098 *s0)
                 s32 n = p5440->count;
                 s32 j;
                 for (j = 0; j < n; j++) {
-                    if (id == p5440->targets[j].characterId) {
+                    if (id == p5440->targets[j].character.id) {
                         goto next_chr;
                     }
                 }
