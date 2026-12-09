@@ -4,13 +4,14 @@
 
 typedef float Vector[4];
 typedef struct {
-    u16 pad00, intensity;
+    u16 pad00, drawFlags;
     u8 color[4];
-    u32 field08;
-    u16 field0c, field0e;
+    u32 textureOffset;
+    s16 orderIndex;
+    u16 field0e;
     void *matrix, *packet;
     u8 field18, pad19[3];
-    u32 field1c;
+    void *secondMatrix;
     u8 pad20[16];
 } Draw;
 
@@ -21,7 +22,7 @@ extern void func_002DD0C0(void *, void *);
 extern void func_002DD038(void *, void *, void *), func_002DCFB8(void *, void *, float);
 extern void func_002DD128(void *);
 extern float KeVu0VecLen(void *);
-extern void *func_002CD590(void *, void *);
+extern void *func_002CD590(void *, Draw *);
 extern void func_01B26338(void *), func_01B26240(void *), func_01B27968(void *),
     func_01B278C0(void *), func_01B28DB8(void *), func_01B28D10(void *),
     func_01B2CCF0(void *), func_01B2CCC8(void *);
@@ -34,12 +35,12 @@ void func_01B1B290(PositionTrailTask *task)
         Draw draw;
         P6Iter visit;
         void *release[10];
+        int firstSample;
     } work;
     PositionTrail *trail = task->trail;
     Vector *history;
     u8 *shape;
     int index, stop, copies;
-    int first;
     float scale, spacing, remaining, distance, length;
 
     work.visit.cur = &trail->source->node;
@@ -52,7 +53,7 @@ void func_01B1B290(PositionTrailTask *task)
     case 1:
         index = trail->frame % 4;
         index = 3 - index;
-        first = index;
+        work.firstSample = index;
         func_002DD0B0(trail->history[index], &trail->source->mA0[3]);
         if (++trail->frame < 2)
             return;
@@ -73,29 +74,27 @@ void func_01B1B290(PositionTrailTask *task)
             __asm__("" : "+r"(copies));
             func_002DD038(work.previous, color, work.current);
             history = trail->history;
-            /* DEBT(ORDER): Require history at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(history));
+
             func_002DCFB8(work.colorStep, work.previous, 15);
             spacing = scale = 1;
             work.draw.field18 = 0;
-            work.draw.intensity = 128;
+            work.draw.drawFlags = 0x80;
             work.draw.matrix = work.matrix;
-            work.draw.field08 = 0;
-            work.draw.field0c = work.draw.field0e = 0;
-            work.draw.field1c = 0;
+            work.draw.textureOffset = 0;
+            work.draw.orderIndex = work.draw.field0e = 0;
+            work.draw.secondMatrix = 0;
             shape = trail->animation + *(s16 *)(trail->animation + 0x10);
             func_002DD0C0(work.basis, D_01B00980);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
             func_002DD128(work.matrix);
-            stop = trail->frame < 5 ? 0 : first;
-            /* DEBT(ORDER): Require copies at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(copies));
+            stop = trail->frame < 5 ? 0 : work.firstSample;
+
             func_002DD0B0(work.current, history[index]);
             index++;
             func_002DD0B0(work.previous, work.current);
-            if (first == 3)
+            if (work.firstSample == 3)
                 index = 0;
             func_002DD0B0(work.next, history[index]);
             func_002DD038(work.difference, work.next, work.previous);
@@ -103,13 +102,13 @@ void func_01B1B290(PositionTrailTask *task)
             length = distance;
             remaining = spacing;
             for (;;) {
-                /* DEBT(ORDER): Require work.color, work.draw.color at this point to constrain instruction scheduling. */
-                __asm__("" : : "r"(work.color), "r"(work.draw.color));
+
                 VU0_KE_FTOI0_SB4(work.draw.color, work.color);
                 VU0_KE_SCALE_XYZ(work.matrix[0], work.basis[0], scale);
                 VU0_KE_SCALE_XYZ(work.matrix[1], work.basis[1], scale);
                 VU0_KE_APPLY_MATRIX(work.matrix[3], D_01B00A30, work.current);
                 VU0_MUL_MATRIX(work.matrix, D_01B00A70, work.matrix);
+                /* The sprite builder returns the next write cursor for this packet. */
                 work.draw.packet = D_01B00048;
                 D_01B00048 = func_002CD590(shape, &work.draw);
                 if (--copies == 0)
