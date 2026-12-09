@@ -3,7 +3,6 @@
 # the note column is kept.  These stay INCLUDE_ASM and are reported separately by status.py.
 AtelGetBasicWork mmi
 AtelInitCalcSound cop2
-Ch_CreateVu1Packet mmi
 KeLnsLp_Update cop2
 KeVu0VecLen cop2
 KeVu0VecLenXY cop2
