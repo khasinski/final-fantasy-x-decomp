@@ -137,6 +137,24 @@ static inline void start_gif(Q *packet)
     channel[0] = 0x105;
 }
 
+static inline int mesh_texture_offset(int offset, int dimension)
+{
+    int period = (s32)((u32)dimension << 16);
+    return ((offset % period) >> 4) / dimension;
+}
+
+extern int D_003F3900[];
+
+static inline void mesh_set_texture_offset(Scratch *work, MeshDrawRequest *args, U64 tex)
+{
+    int width = D_003F3900[(tex >> 26) & 15];
+    int height = D_003F3900[(tex >> 30) & 15];
+
+    work->layout.textureOffset.q = 0;
+    work->layout.textureOffset.i[0] = mesh_texture_offset(args->fields.textureOffset[0], width);
+    work->layout.textureOffset.i[1] = mesh_texture_offset(args->fields.textureOffset[1], height);
+}
+
 static inline u_long128 mesh_generated_st(Q *uv, Q *offset) {
     u_long128 q, high = 4096;
     MMI_OP3("pcpyld", q, high, uv->q);

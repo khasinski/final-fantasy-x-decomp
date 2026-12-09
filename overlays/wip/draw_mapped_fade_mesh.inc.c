@@ -12,7 +12,6 @@ typedef Projected MappedProjected;
 #define MAPPED_UNTEXTURED_TAG 0x9035c00000008001UL
 #endif
 
-extern int D_003F3900[];
 extern void func_002D10D8(Mesh *, MeshDrawRequest *, Scratch *);
 
 static inline int emit_mapped_triangle(Scratch *work, Face *face, MappedProjected *projected, Vec *lighting,
@@ -154,7 +153,6 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
     MappedProjected *projected;
     Vec *lighting, *weights;
     Group *group;
-    int k;
     work->layout.batchState.untexturedTag.q = 0;
     VU0_QMTC2(31, rgba(args->fields.colorScale));
     packed = 0x3c000000;
@@ -211,12 +209,7 @@ int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, Scri
         work->layout.material[2].w[0] = group->tex0lo + args->fields.textureBase;
         work->layout.material[2].w[1] = group->tex0hi + ((u32)args->fields.textureBufferWidth << 5);
         tex = work->layout.material[2].d[0];
-        work->layout.textureOffset.q = 0;
-        for (k = 0; k < 2; k++) {
-            int dimension = D_003F3900[(tex >> (26 + 4 * k)) & 15];
-            int off = args->fields.textureOffset[k];
-            work->layout.textureOffset.i[k] = ((off % (s32)((u32)dimension << 16)) >> 4) / dimension;
-        }
+        mesh_set_texture_offset(work, args, tex);
         wait_gif();
         start_gif(&work->layout.material[0]);
         remaining = group->count;

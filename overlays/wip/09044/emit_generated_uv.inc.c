@@ -17,12 +17,7 @@
         VU0_SQC2(31, 0x2e0, work);
 #endif
         tex = work->layout.material[2].d[0];
-        work->layout.textureOffset.q = 0;
-        for (k = 0; k < 2; k++) {
-            int dimension = D_003F3900[(tex >> (26 + 4 * k)) & 15];
-            int off = args->fields.textureOffset[k];
-            work->layout.textureOffset.i[k] = ((off % (s32)((u32)dimension << 16)) >> 4) / dimension;
-        }
+        mesh_set_texture_offset(work, args, tex);
         wait_gif();
         start_gif(&work->layout.material[0]);
         remaining = group->count;

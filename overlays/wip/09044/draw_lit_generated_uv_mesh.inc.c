@@ -1,7 +1,6 @@
 #include "mesh_work.h"
 #include "ffx/types.h"
 
-extern int D_003F3900[];
 extern void func_002D10D8(Mesh *, MeshDrawRequest *, Scratch *);
 extern void func_002D1AB8(u8 *, u8 *, u8 *, u8 *, int, u32, u32);
 
@@ -18,7 +17,6 @@ void DRAW_LIT_GENERATED_UV(Mesh *mesh, struct P3Req *ctx, ScriptSub *sub, Script
     Group *group;
     Vec *lighting;
     u32 env;
-    unsigned k;
     mesh->flags |= 4;
     args = func_002B73D8(mesh, ctx, work);
     VU0_QMTC2(31, rgba(args->fields.colorScale));

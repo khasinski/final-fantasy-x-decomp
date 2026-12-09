@@ -9,7 +9,6 @@ typedef struct {
 } Bounds;
 
 extern Q D_006F2D90[];
-extern int D_003F3900[];
 extern void func_002D10D8(Mesh *, MeshDrawRequest *, Scratch *), SET_VERTEX_FADE(Mesh *, MeshDrawRequest *, Scratch *);
 void DRAW_FADED_MESH(Mesh *mesh, MeshDrawRequest *ctx, void *unused, FadeControl *fade, Bounds *bounds) {
     Scratch *work = func_002B3888(0x1800);
@@ -115,15 +114,7 @@ void DRAW_FADED_MESH(Mesh *mesh, MeshDrawRequest *ctx, void *unused, FadeControl
         work->layout.material[2].w[0] = group->tex0lo + args->fields.textureBase;
         work->layout.material[2].w[1] = group->tex0hi + ((u32)args->fields.textureBufferWidth << 5);
         tex = work->layout.material[2].d[0];
-        work->layout.textureOffset.q = 0;
-        {
-            int width = D_003F3900[(tex >> 26) & 15];
-            int height = D_003F3900[(tex >> 30) & 15];
-            int x = args->fields.textureOffset[0];
-            int y = args->fields.textureOffset[1];
-            work->layout.textureOffset.i[0] = ((x % (s32)((u32)width << 16)) >> 4) / width;
-            work->layout.textureOffset.i[1] = ((y % (s32)((u32)height << 16)) >> 4) / height;
-        }
+        mesh_set_texture_offset(work, args, tex);
 #include "emit_lit_faces.inc.c"
     }
     wait_gif();
