@@ -1,5 +1,6 @@
 #include "../../color_transition.h"
 #include "../../effect_character.h"
+#include "../../effect_resource_nodes.h"
 
 struct Chr;
 struct Oef2Hdr;
@@ -84,14 +85,7 @@ typedef union {
         void *p14;
         void *p18;
     } p;
-    struct {
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        struct Oef2Hdr *resource;
-        s32 w14;
-    } pw;
+    ResourceNodeInit resource;
     struct {
         void *p0;
         void *p4;
@@ -142,13 +136,8 @@ typedef union {
     } m70;
     struct {
         u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        struct Oef2Hdr *resource;
-        void *p14;
-    } m70w;
+        ResourceNodeInit message;
+    } resource70;
     struct {
         u8 pad00[0x10];
         void *p0;
@@ -233,12 +222,8 @@ extern ParticleInstance D_01B066D0[2];
 extern u8 D_01B068D0[];
 extern u8 D_01B069D0[];
 extern u8 D_01B06AD0[];
-extern u8 D_01B0AB50[];
-extern u8 D_01B0AB88[];
-extern u8 D_01B0ABC0[];
-extern u8 D_01B0ABF8[];
-extern u8 D_01B0AC30[];
-extern u8 D_01B0AC68[];
+extern ResourceNode D_01B0AB50[6];
+
 extern s32 D_01B0ACC0;
 extern u8 D_01B1EB50[];
 extern s32 D_01B1EB7C;
@@ -301,7 +286,7 @@ extern void func_01B197B8(void *);
 extern void func_01B19840(void *);
 extern void func_01B1B070(void *);
 extern void func_01B1BEE8(void *);
-extern void func_01B1BF20(void *);
+extern void func_01B1BF20(ResourceNodeInit *);
 extern void func_01B1C6B0(void *);
 extern void func_01B1C6E8(void *);
 extern void func_01B1C790(void *);
@@ -394,7 +379,8 @@ void ovl_09114_d258(ArgD258 *update)
 
 retry:
     switch (s8->state) {
-    case 0:
+    case 0: {
+        ResourceNode *effect = &D_01B0AB50[0];
         func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00960, 5, 0));
         m60.p.p4 = D_01B00F70;
         m60.p.p8 = p5600;
@@ -402,22 +388,23 @@ retry:
         func_01B18468(&m60);
         D_01B04C80.f38 = 70.0f;
         D_01B04C80.f34 = -50.0f;
-        m60.m70w.p4 = D_01B00F70;
-        m60.m70w.p8 = D_01B00D30;
-        m60.m70w.pC = D_01B00CA0;
-        m60.m70w.resource = D_01B00960;
+        m60.resource70.message.parent = D_01B00F70;
+        m60.resource70.message.source = D_01B00D30;
+        m60.resource70.message.target = D_01B00CA0;
+        m60.resource70.message.resource = D_01B00960;
         D_01B04C80.f30 = 0.0f;
-        m60.m70w.p0 = D_01B0AB50;
-        m60.m70w.p14 = 0;
-        func_01B1BF20(&m60.m70.p0);
-        m60.p.p0 = D_01B0AB50;
+        m60.resource70.message.object = effect;
+        m60.resource70.message.index = 0;
+        func_01B1BF20(&m60.resource70.message);
+        m60.p.p0 = effect;
         m60.p.p4 = 0;
-        *(s32 *)(D_01B0AB50 + 0x2C) |= 6;
+        effect->flags |= 6;
         func_01B1BEE8(&m60);
         m60.p.p0 = &D_01B04970;
         m60.p.p4 = D_01B00FB0;
         func_01B16D50(&m60);
         s8->state = 10;
+    }
     case 10:
         D_01B04970.f30 = 0.5f;
         D_01B04970.f6C = 0.5f;
@@ -532,6 +519,7 @@ retry:
 
     case 30:
         if (s8->stateFrames >= 80) {
+            ResourceNode *effect = &D_01B0AB50[1];
             ObjVec20 *t18 = &D_01B04DC0[3];
             m60.p.p0 = &D_01B04DC0[2];
             D_01B0ACC0 = 160;
@@ -564,14 +552,14 @@ retry:
             m60.pwp.p8 = p5360;
             m60.pwp.w14 = 1;
             func_01B1C790(&m60);
-            m60.pw.p4 = D_01B00F70;
-            m60.pw.p8 = p5360;
-            m60.pw.pC = D_01B00CA0;
-            m60.pw.resource = D_01B00960;
-            m60.pw.w14 = 1;
-            m60.pw.p0 = D_01B0AB88;
-            func_01B1BF20(&m60);
-            m60.p.p0 = D_01B0AB88;
+            m60.resource.parent = D_01B00F70;
+            m60.resource.source = p5360;
+            m60.resource.target = D_01B00CA0;
+            m60.resource.resource = D_01B00960;
+            m60.resource.index = 1;
+            m60.resource.object = effect;
+            func_01B1BF20(&m60.resource);
+            m60.p.p0 = effect;
             m60.p.p4 = 0;
             func_01B1BEE8(&m60);
             s8->stateFrames = 0;
@@ -931,17 +919,18 @@ retry:
 
     case 70:
         if (s8->stateFrames >= 40) {
+            ResourceNode *effect = &D_01B0AB50[2];
             D_01B0ACC0 = 700;
             op_et_bindeff(p4b90->chr);
             func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
-            m60.pw.p4 = D_01B00F70;
-            m60.pw.p8 = D_01B00D30;
-            m60.pw.pC = &D_01B04C80;
-            m60.pw.resource = D_01B00960;
-            m60.pw.w14 = 2;
-            m60.pw.p0 = D_01B0ABC0;
-            func_01B1BF20(&m60);
-            m60.p.p0 = D_01B0ABC0;
+            m60.resource.parent = D_01B00F70;
+            m60.resource.source = D_01B00D30;
+            m60.resource.target = &D_01B04C80;
+            m60.resource.resource = D_01B00960;
+            m60.resource.index = 2;
+            m60.resource.object = effect;
+            func_01B1BF20(&m60.resource);
+            m60.p.p0 = effect;
             m60.p.p4 = 0;
             func_01B1BEE8(&m60);
             s8->state++;
@@ -1071,14 +1060,14 @@ retry:
             p4a30->target.b = 0.0f;
             p4a30->target.g = 0.0f;
             func_01B12B70(&m60.color);
-            m60.pw.p4 = D_01B00F70;
-            m60.pw.p8 = D_01B00D30;
-            m60.pw.pC = &D_01B04C80;
-            m60.pw.resource = D_01B00960;
-            m60.pw.w14 = 3;
-            m60.pw.p0 = D_01B0ABF8;
-            func_01B1BF20(&m60);
-            m60.p.p0 = D_01B0ABF8;
+            m60.resource.parent = D_01B00F70;
+            m60.resource.source = D_01B00D30;
+            m60.resource.target = &D_01B04C80;
+            m60.resource.resource = D_01B00960;
+            m60.resource.index = 3;
+            m60.resource.object = &D_01B0AB50[3];
+            func_01B1BF20(&m60.resource);
+            m60.p.p0 = &D_01B0AB50[3];
             m60.p.p4 = 0;
             func_01B1BEE8(&m60);
             s8->state++;
@@ -1210,14 +1199,14 @@ retry:
 
     case 93:
         if (s8->stateFrames >= 53) {
-            m60.pw.p4 = D_01B00F70;
-            m60.pw.p8 = p5210;
-            m60.pw.pC = D_01B00CA0;
-            m60.pw.resource = D_01B00960;
-            m60.pw.w14 = 5;
-            m60.pw.p0 = D_01B0AC68;
-            func_01B1BF20(&m60);
-            m60.p.p0 = D_01B0AC68;
+            m60.resource.parent = D_01B00F70;
+            m60.resource.source = p5210;
+            m60.resource.target = D_01B00CA0;
+            m60.resource.resource = D_01B00960;
+            m60.resource.index = 5;
+            m60.resource.object = &D_01B0AB50[5];
+            func_01B1BF20(&m60.resource);
+            m60.p.p0 = &D_01B0AB50[5];
             m60.p.p4 = 0;
             func_01B1BEE8(&m60);
             s8->state++;
@@ -1226,6 +1215,7 @@ retry:
 
     case 94:
         if (s8->stateFrames >= 60) {
+            ResourceNode *effect = &D_01B0AB50[4];
             D_01B04CD0.f34 = 2.5f;
             D_01B04DC0[1].vector[3] = 0.122499995f;
             D_01B04DC0[1].vector[2] = 1.0f;
@@ -1239,14 +1229,14 @@ retry:
             D_01B04DC0[1].vector[1] = 1.0f;
             m60.pwp.p8 = p5210;
             func_01B1C790(&m60);
-            m60.pw.p4 = D_01B00F70;
-            m60.pw.p8 = p5210;
-            m60.pw.pC = D_01B00CA0;
-            m60.pw.resource = D_01B00960;
-            m60.pw.w14 = 4;
-            m60.pw.p0 = D_01B0AC30;
-            func_01B1BF20(&m60);
-            m60.p.p0 = D_01B0AC30;
+            m60.resource.parent = D_01B00F70;
+            m60.resource.source = p5210;
+            m60.resource.target = D_01B00CA0;
+            m60.resource.resource = D_01B00960;
+            m60.resource.index = 4;
+            m60.resource.object = effect;
+            func_01B1BF20(&m60.resource);
+            m60.p.p0 = effect;
             m60.p.p4 = 0;
             func_01B1BEE8(&m60);
             s8->state++;

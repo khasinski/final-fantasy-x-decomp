@@ -24,7 +24,10 @@ typedef struct {
     void *source;
     void *target;
     void *entry;
-    u8 pad28[0x10];
+    s32 value28;        /* Initialized to 256 by the bank-6 constructor. */
+    u32 flags;
+    u8 pad30[4];
+    s32 value34;        /* Initialized to 64 by the same constructor. */
 } ResourceNode;
 
 typedef struct {
