@@ -122,13 +122,7 @@ extern u8 D_01B07000[];
 extern Obj70A0 D_01B070A0;
 extern Obj7140 D_01B07140;
 extern u8 D_01B07190[];
-extern Node30 D_01B07280;
-extern Node30 D_01B072B0;
-extern Node30 D_01B072E0;
-extern Node30 D_01B07310;
-extern Node30 D_01B07370;
-extern Node30 D_01B073A0;
-extern Node30 D_01B07400;
+extern Node30 D_01B07280[];
 extern u8 D_01B07760[];
 extern u8 D_01B077C0[];
 extern u8 D_01B07910[];
@@ -186,7 +180,15 @@ extern void func_01B16360(void *);
 extern void func_01B163B0(void *);
 extern void func_01B163E8(void *);
 extern void func_01B16458(void *);
-extern void func_01B17C18(void *);
+typedef struct {
+    Obj6BE0 *object;
+    void *p4;
+    void *p8;
+    void *pC;
+    void *p10;
+} EffectInitMessage;
+
+extern void func_01B17C18(EffectInitMessage *);
 extern void func_01B18A90(void *);
 extern void func_01B18AC8(void *);
 extern void func_01B19338(void *);
@@ -241,11 +243,7 @@ typedef union {
     } i6;
     struct {
         u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        void *p10;
+        EffectInitMessage message;
     } m60;
 } Msg50;
 
@@ -283,20 +281,20 @@ void func_01B0B938(ArgB938 *arg)
     void *mEC;
     void *mF0;
     Obj6E40 *p6e40 = &D_01B06E40;
-    Node30 *p7280 = &D_01B07280;
-    Node30 *p73d0 = (Node30 *)((u8 *)p7280 + 0x150);
+    Node30 *p7280 = &D_01B07280[0];
+    Node30 *p73d0 = &D_01B07280[7];
     Obj6F40 *p6f40 = &D_01B06F40;
     Obj6BE0 *p6be0 = &D_01B06BE0;
     Fog6D40 *p6d40 = &D_01B06D40;
     Obj70A0 *p70a0 = &D_01B070A0;
     Obj7140 *p7140 = &D_01B07140;
     Obj5290 *p5290 = &D_01B05290;
-    Node30 *p72b0 = &D_01B072B0;
-    Node30 *p72e0 = &D_01B072E0;
-    Node30 *p7310 = &D_01B07310;
-    Node30 *p7370 = &D_01B07370;
-    Node30 *p73a0 = &D_01B073A0;
-    Node30 *p7400 = &D_01B07400;
+    Node30 *p72b0 = &D_01B07280[1];
+    Node30 *p72e0 = &D_01B07280[2];
+    Node30 *p7310 = &D_01B07280[3];
+    Node30 *p7370 = &D_01B07280[5];
+    Node30 *p73a0 = &D_01B07280[6];
+    Node30 *p7400 = &D_01B07280[8];
     Obj150 *p7bb0 = &D_01B07BB0;
     Obj150 *p7d00 = &D_01B07D00;
     u8 *p5130 = D_01B05130;
@@ -337,13 +335,13 @@ retry:
         case 10: {
             Msg50 *m = &m50;
             {
-                void **m60 = &m50.m60.p0;
-                m50.m60.p0 = p6be0;
-                m60[1] = D_01B00D20;
-                m60[2] = D_01B00A30;
-                m50.m60.pC = D_01B07760;
-                m60[4] = D_01B00A60;
-                func_01B17C18(m60);
+                EffectInitMessage *message = &m50.m60.message;
+                message->object = p6be0;
+                message->p4 = D_01B00D20;
+                message->p8 = D_01B00A30;
+                message->pC = D_01B07760;
+                message->p10 = D_01B00A60;
+                func_01B17C18(message);
             }
             {
                 s32 w58 = p70a0->w58;
@@ -394,8 +392,6 @@ retry:
             m50.p.p8 = p5130;
             func_01B0D1B0(m);
             func_01B0AEF0(D_01B09E08, p5130, p5190, p51f0, p5240, p5290);
-            __asm__("" : : "r"(p73d0), "r"(p73d0), "r"(p73d0), "r"(p73d0), "r"(p73d0), "r"(p73d0), "r"(p7280), "r"(p7280), "r"(p7280), "r"(p7280));
-            __asm__("" : : "r"(p7280), "r"(p7280), "r"(p7280), "r"(p7280), "r"(p6e40));
             s4->w2C = 0;
             s4->state++;
             /* fallthrough */
