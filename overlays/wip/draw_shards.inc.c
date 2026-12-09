@@ -208,24 +208,24 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
         u_long128 env;
 
         u_long64 tex = 6, blend = 66;
-        int second;
+        int fixedAlpha;
         env = D_006F2CE0[6];
         s->tag[1].d[0] = flags;
         s->tag[0].d[0] = chain;
         s->tag[1].d[1] = registers;
         set = prm->shards;
-        s->tag[2].d[0] = set->d08;
+        s->tag[2].d[0] = set->tex0;
         s->tag[2].d[1] = tex;
-        s->tag[3].w[0] = ((u8 *)&set->h10)[0];
-        second = ((u8 *)&set->h10)[1];
+        s->tag[3].w[0] = (u8)set->alpha;
+        fixedAlpha = set->alpha >> 8;
         s->tag[4].q = env;
-        s->tag[3].w[1] = second;
+        s->tag[3].w[1] = fixedAlpha;
         env = D_006F2CE0[3];
         s->tag[3].d[1] = blend;
         s->tag[5].q = env;
     }
     /* GS CLAMP_1 repeats both texture axes when bit 2 is set. */
-    if (set->w00 & 4)
+    if (set->flags & 4)
         s->tag[6].d[0] = 0;
     else {
         int clampBothAxes = 5;

@@ -17,16 +17,16 @@ typedef struct P4SrcTri {
 
 /* Shard model header; vertex table at (u8 *)hdr + vtx_ofs. */
 typedef struct P4SrcModel {
-    u32 w00;           /* 0x00 */
+    u32 flags;         /* 0x00: bit 2 enables texture repeat on both axes */
     u32 w04;
     s32 vtx_ofs;       /* 0x08 */
     u32 w0C;
     s16 count;         /* 0x10 */
     s16 h12;
     s16 h14;
-    u16 h16;           /* 0x16 */
+    u16 alpha;         /* 0x16: ALPHA_1 selectors in the low byte, FIX in the high byte */
     u8 pad18[0x10];
-    unsigned long long d28; /* 0x28 */
+    unsigned long long tex0; /* 0x28 */
     P4SrcTri tri[0];   /* 0x30 */
 } P4SrcModel;
 
@@ -51,10 +51,10 @@ typedef struct P4Shard {
 } P4Shard;
 
 typedef struct P4Shards {
-    u32 w00;           /* 0x00 */
+    u32 flags;         /* 0x00: bit 2 enables texture repeat on both axes */
     s32 count;         /* 0x04 */
-    unsigned long long d08; /* 0x08 */
-    u16 h10;           /* 0x10 */
+    unsigned long long tex0; /* 0x08 */
+    u16 alpha;         /* 0x10: packed as in P4SrcModel */
     u16 mode;          /* 0x12 */
     u8 pad14[0x0C];
     P4Shard shard[0];  /* 0x20 */

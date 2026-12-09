@@ -17,9 +17,9 @@ void func_01B01EB8(P4SrcModel *src, P4Shards *dst, P4Param *prm)
 
     n = src->count;
     dst->count = n;
-    dst->d08 = src->d28;
-    dst->w00 = src->w00;
-    dst->h10 = src->h16;
+    dst->tex0 = src->tex0;
+    dst->flags = src->flags;
+    dst->alpha = src->alpha;
     vtx = (s16 *)(src->vtx_ofs + (int)src);
     for (; n > 0; n--) {
         e->uv[0] = t->uv[0];
