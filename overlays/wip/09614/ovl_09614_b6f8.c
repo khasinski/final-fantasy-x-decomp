@@ -1,3 +1,4 @@
+#include "../../camera_commands.h"
 /* Group 11 effect 09614. State controller at 0x01B0B6F8. */
 #include "../../color_and_scalar_fade.h"
 
@@ -116,8 +117,8 @@ extern void func_01B10770(void *);
 extern void func_01B107B0(void *);
 extern void func_01B107E0(void *);
 extern void func_01B108A0(void *);
-extern void func_01B10900(void *);
-extern void func_01B10948(void *);
+extern void func_01B10900(CameraRange *);
+extern void func_01B10948(CameraFlag *);
 extern void func_01B10990(void *);
 extern void func_01B10AA0(void *);
 extern void func_01B110A0(void *);
@@ -168,6 +169,8 @@ extern Obj150 D_01B05600;
 extern Obj150 D_01B05B40;
 
 typedef union {
+    CameraRange range;
+    CameraFlag flag;
     ColorAndScalarFade fade;
     void *args[6];
     struct {
@@ -201,12 +204,6 @@ typedef union {
         float f4;
         s32 w8;
     } rateAndMode;
-    struct {
-        void *p0;
-        float f4;
-        float f8;
-        void *pC;
-    } floatPair;
     struct {
         void *p0;
         s32 w4;
@@ -683,18 +680,18 @@ transform_state_151:
         p4280->b1C = 0;
         p4280->f20 = 1.0f;
         {
-            void **msg = work.withVector.command.args;
-            msg[0] = p43b0;
-            work.withVector.command.integers.w4 = 0;
-            ((s32 *)msg)[2] = 1;
-            func_01B10948(msg);
+            CameraFlag *flag = &work.withVector.command.flag;
+            flag->object = p43b0;
+            work.withVector.command.flag.shift = 0;
+            flag->set = 1;
+            func_01B10948(flag);
         }
         {
-            void **msg = work.withVector.command.args;
-            msg[0] = p43b0;
-            ((s32 *)msg)[1] = 1;
-            work.withVector.command.integers.w8 = 0;
-            func_01B10948(msg);
+            CameraFlag *flag = &work.withVector.command.flag;
+            flag->object = p43b0;
+            flag->shift = 1;
+            work.withVector.command.flag.set = 0;
+            func_01B10948(flag);
         }
         p43b0->w130 &= ~8;
         vec40[0] = 30.0f;
@@ -762,12 +759,12 @@ transform_state_151:
             func_01B105C8(msg);
         }
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.floatPair.p0 = p43b0;
-            ((float *)msg)[1] = 400.0f;
-            ((float *)msg)[2] = 0.95f;
-            work.withVector.command.floatPair.pC = NULL;
-            func_01B10900(msg);
+            CameraRange *range = &work.withVector.command.range;
+            work.withVector.command.range.object = p43b0;
+            range->distance = 400.0f;
+            range->rate = 0.95f;
+            work.withVector.command.range.mode = 0;
+            func_01B10900(range);
         }
         s->state++;
         break;
@@ -842,18 +839,18 @@ transform_state_151:
 
     case 1000:
         {
-            void **msg = work.withVector.command.args;
-            msg[0] = p43b0;
-            work.withVector.command.integers.w4 = 0;
-            ((s32 *)msg)[2] = 1;
-            func_01B10948(msg);
+            CameraFlag *flag = &work.withVector.command.flag;
+            flag->object = p43b0;
+            work.withVector.command.flag.shift = 0;
+            flag->set = 1;
+            func_01B10948(flag);
         }
         {
-            void **msg = work.withVector.command.args;
-            msg[0] = p43b0;
-            ((s32 *)msg)[1] = 1;
-            work.withVector.command.integers.w8 = 0;
-            func_01B10948(msg);
+            CameraFlag *flag = &work.withVector.command.flag;
+            flag->object = p43b0;
+            flag->shift = 1;
+            work.withVector.command.flag.set = 0;
+            func_01B10948(flag);
         }
         p43b0->w130 &= ~8;
         work.withVector.command.p.p0 = p43b0;
@@ -1007,12 +1004,12 @@ transform_state_151:
         work.withVector.command.p.pC = NULL;
         func_01B107E0(&work.withVector.command);
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.floatPair.p0 = p43b0;
-            ((float *)msg)[1] = 400.0f;
-            work.withVector.command.floatPair.f8 = 0.0f;
-            work.withVector.command.floatPair.pC = NULL;
-            func_01B10900(msg);
+            CameraRange *range = &work.withVector.command.range;
+            work.withVector.command.range.object = p43b0;
+            range->distance = 400.0f;
+            work.withVector.command.range.rate = 0.0f;
+            work.withVector.command.range.mode = 0;
+            func_01B10900(range);
         }
         s->w38 = 0;
         s->state++;
@@ -1044,12 +1041,12 @@ transform_state_151:
             p4d70->f38 = 35.0f;
             p4d70->f3C = 1.0f;
             {
-                void **msg = work.withVector.command.args;
-                msg[0] = p43b0;
-                ((float *)msg)[1] = 800.0f;
-                work.withVector.command.floatPair.f8 = 0.0f;
-                work.withVector.command.floatPair.pC = NULL;
-                func_01B10900(msg);
+                CameraRange *range = &work.withVector.command.range;
+                range->object = p43b0;
+                range->distance = 800.0f;
+                work.withVector.command.range.rate = 0.0f;
+                work.withVector.command.range.mode = 0;
+                func_01B10900(range);
             }
             {
                 void **msg = work.withVector.command.args;

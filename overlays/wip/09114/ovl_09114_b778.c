@@ -1,3 +1,4 @@
+#include "../../camera_commands.h"
 #include "../../color_and_scalar_fade.h"
 
 typedef struct {
@@ -89,6 +90,8 @@ typedef struct {
 } SceneTransform;
 
 typedef union {
+    CameraFlag flag;
+    CameraRange range;
     ColorAndScalarFade fade;
     struct {
         void *p0;
@@ -186,8 +189,8 @@ extern void func_01B10F48(void *);
 extern void func_01B10F88(void *);
 extern void func_01B10FB8(void *);
 extern void func_01B11078(void *);
-extern void func_01B110D8(void *);
-extern void func_01B11120(void *);
+extern void func_01B110D8(CameraRange *);
+extern void func_01B11120(CameraFlag *);
 extern void func_01B11168(void *);
 extern void func_01B11278(void *);
 extern void func_01B11280(void *);
@@ -645,15 +648,15 @@ void ovl_09114_b778(ArgB778 *update)
     case 700: {
         float (*mat56a0)[4] = p5600->matrix;
         D_01B04280.f20 = 1.0f;
-        work.withVector.command.integers.w4 = 0;
+        work.withVector.command.flag.shift = 0;
         D_01B04280.b1C = 0;
-        work.withVector.command.integers.p0 = p43b0;
-        work.withVector.command.integers.w8 = 1;
-        func_01B11120(&work.withVector.command);
-        work.withVector.command.integers.w4 = 1;
-        work.withVector.command.integers.p0 = p43b0;
-        work.withVector.command.integers.w8 = 0;
-        func_01B11120(&work.withVector.command);
+        work.withVector.command.flag.object = p43b0;
+        work.withVector.command.flag.set = 1;
+        func_01B11120(&work.withVector.command.flag);
+        work.withVector.command.flag.shift = 1;
+        work.withVector.command.flag.object = p43b0;
+        work.withVector.command.flag.set = 0;
+        func_01B11120(&work.withVector.command.flag);
         p43b0->w130 &= ~8;
         position.components[0] = 30.0f;
         position.components[1] = -9.0f;
@@ -708,11 +711,11 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.floats.p0 = p43b0;
         work.withVector.command.floats.f4 = 0.95f;
         func_01B10DA0(&work.withVector.command);
-        work.withVector.command.floats.p0 = p43b0;
-        work.withVector.command.floats.f4 = 400.0f;
-        work.withVector.command.floats.f8 = 0.95f;
-        work.withVector.command.p.pC = 0;
-        func_01B110D8(&work.withVector.command);
+        work.withVector.command.range.object = p43b0;
+        work.withVector.command.range.distance = 400.0f;
+        work.withVector.command.range.rate = 0.95f;
+        work.withVector.command.range.mode = 0;
+        func_01B110D8(&work.withVector.command.range);
         controller->state++;
         break;
 
@@ -777,14 +780,14 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 1000: {
         float *t18 = D_01B04C80[0].position;
-        work.withVector.command.integers.w4 = 0;
-        work.withVector.command.integers.p0 = p43b0;
-        work.withVector.command.integers.w8 = 1;
-        func_01B11120(&work.withVector.command);
-        work.withVector.command.integers.w4 = 1;
-        work.withVector.command.integers.p0 = p43b0;
-        work.withVector.command.integers.w8 = 0;
-        func_01B11120(&work.withVector.command);
+        work.withVector.command.flag.shift = 0;
+        work.withVector.command.flag.object = p43b0;
+        work.withVector.command.flag.set = 1;
+        func_01B11120(&work.withVector.command.flag);
+        work.withVector.command.flag.shift = 1;
+        work.withVector.command.flag.object = p43b0;
+        work.withVector.command.flag.set = 0;
+        func_01B11120(&work.withVector.command.flag);
         p43b0->w130 &= ~8;
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = 0;
@@ -901,11 +904,11 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.pC = 0;
         func_01B10FB8(&work.withVector.command);
-        work.withVector.command.floats.p0 = p43b0;
-        work.withVector.command.floats.f4 = 400.0f;
-        work.withVector.command.p.p8 = 0;
-        work.withVector.command.p.pC = 0;
-        func_01B110D8(&work.withVector.command);
+        work.withVector.command.range.object = p43b0;
+        work.withVector.command.range.distance = 400.0f;
+        work.withVector.command.range.rate = 0.0f;
+        work.withVector.command.range.mode = 0;
+        func_01B110D8(&work.withVector.command.range);
         controller->w38 = 0;
         controller->state++;
         break;
@@ -922,7 +925,7 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.command.pointerFloats.f8 = 0.01f;
             work.withVector.command.pointerFloats.p0 = p43b0;
             func_01B11078(&work.withVector.command);
-            work.withVector.command.floats.f4 = 800.0f;
+            work.withVector.command.range.distance = 800.0f;
             p5060->vector[2] = -70.0f;
             p5060->vector[1] = -5.0f;
             p51e0->angles[1] = 0x4400;
@@ -933,10 +936,10 @@ void ovl_09114_b778(ArgB778 *update)
             p51e0->angles[0] = 0;
             p4d70->position[0] = 0.0f;
             p4d70->position[1] = 0.0f;
-            work.withVector.command.p.p0 = p43b0;
-            work.withVector.command.p.p8 = 0;
-            work.withVector.command.p.pC = 0;
-            func_01B110D8(&work.withVector.command);
+            work.withVector.command.range.object = p43b0;
+            work.withVector.command.range.rate = 0.0f;
+            work.withVector.command.range.mode = 0;
+            func_01B110D8(&work.withVector.command.range);
             work.withVector.command.integers.p0 = p43b0;
             work.withVector.command.integers.w4 = -0x800;
             func_01B10F48(&work.withVector.command);

@@ -1,17 +1,5 @@
+#include "../../camera_commands.h"
 #include "vu0.h"
-
-typedef struct {
-    u8 *obj;
-    float f04;
-    float f08;
-    u32 u0C;
-} Arg10D8;
-
-typedef struct {
-    u8 *obj;
-    u32 shift;
-    u32 set;
-} Arg1120;
 
 typedef struct Node1168 Node1168;
 struct Node1168 {
@@ -61,24 +49,24 @@ extern float func_001AA038(void);
 extern void func_001D9F08(int);
 extern int func_001A9DB8(void *, int);
 
-void func_01B110D8(Arg10D8 *a)
+void func_01B110D8(CameraRange *a)
 {
-    u8 *obj = a->obj;
-    if (a->u0C < 2) {
+    u8 *obj = a->object;
+    if (a->mode < 2) {
         float cur = *(float *)(obj + 0x68);
         float f04;
         *(float *)(obj + 0xEC) = 1.0f;
-        *(float *)(obj + 0xFC) = a->f08;
-        f04 = a->f04;
+        *(float *)(obj + 0xFC) = a->rate;
+        f04 = a->distance;
         *(float *)(obj + 0xCC) = f04;
         *(float *)(obj + 0xDC) = cur - f04;
-        *(u16 *)(obj + 0x9C) = (u16)a->u0C;
+        *(u16 *)(obj + 0x9C) = (u16)a->mode;
     }
 }
 
-void func_01B11120(Arg1120 *a)
+void func_01B11120(CameraFlag *a)
 {
-    u8 *obj = a->obj;
+    u8 *obj = a->object;
     if (a->set != 0) {
         *(u32 *)(obj + 0x130) |= (1 << a->shift);
     } else {

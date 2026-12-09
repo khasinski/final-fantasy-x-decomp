@@ -1,0 +1,19 @@
+#ifndef FFX_CAMERA_COMMANDS_H
+#define FFX_CAMERA_COMMANDS_H
+
+#include "common.h"
+
+typedef struct {
+    void *object;
+    float distance;
+    float rate;
+    u32 mode;
+} CameraRange;
+
+typedef struct {
+    void *object;
+    u32 shift;
+    u32 set;
+} CameraFlag;
+
+#endif
