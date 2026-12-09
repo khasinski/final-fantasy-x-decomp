@@ -26,12 +26,14 @@ def run(cid, args):
                 _, macro, symbol = line.split()
                 shared = shared.replace(macro, symbol)
         source = shared
-    declarations, implementation = source.split("extern u32 D_01B00048;", 1)
+    emitter_header = ("group11/09115/sprite_emitter.h" if cid == 9115
+                      else "directional_sprite_emitter.h")
+    declarations = f'#include "../overlays/{emitter_header}"\n#include "vu0.h"\n'
+    implementation = source[source.index("extern void *D_01B00048;"):]
     aliases = {"UPDATE": ("func", start), "SPAWN": ("func", spawn),
                "RELEASE": ("func", release), "PACKET": ("D", 0x48),
                "PROJECTION": ("D", projection), "WORLD": ("D", world)}
     header = declarations + f"\n#define CONTAINER {cid}\n#define eff_sin_t D_004F4610\n"
-    implementation = "extern u32 D_01B00048;" + implementation
     for alias, (kind, offset) in aliases.items():
         name = f"{kind}_{0x1B00000 + offset:08X}"
         header += f"#define {alias} {name}\n"
