@@ -3,10 +3,9 @@
 #include "../p3_overlay.h"
 
 extern int D_003F3900[];
-extern MeshDrawRequest *func_002B73D8(Mesh *, MeshDrawRequest *, Scratch *);
 extern void func_002D10D8(Mesh *, MeshDrawRequest *, Scratch *);
 
-int DRAW_MAPPED_FACES(Mesh *mesh, MeshDrawRequest *context, ScriptSub *script, ScriptSub *otherScript,
+int DRAW_MAPPED_FACES(Mesh *mesh, struct P3Req *context, ScriptSub *script, ScriptSub *otherScript,
                       P3FadePool *pool, int cursor)
 {
     Scratch *work = func_002B3888(0x1800);

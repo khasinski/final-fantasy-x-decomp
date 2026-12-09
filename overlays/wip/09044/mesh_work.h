@@ -102,6 +102,11 @@ typedef union {
         FaceBank banks[2];
     } layout;
 } Scratch;
+
+/* The caller's P3Req also supplies the rectangle at 0x50..0x57.
+ * The resident helper copies the first five quadwords into scratch at 0x300. */
+struct P3Req;
+extern MeshDrawRequest *func_002B73D8(Mesh *, struct P3Req *, Scratch *);
 typedef char AssertBanks[(offsetof(Scratch, layout.banks) == 0x800) ? 1 : -1];
 typedef char AssertScratch[(sizeof(Scratch) == 0x1800) ? 1 : -1];
 extern Q D_004F43A0[];

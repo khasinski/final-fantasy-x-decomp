@@ -3,12 +3,11 @@
 #include "mesh_work.h"
 
 extern int D_003F3900[];
-extern Q *func_002B73D8(Mesh *, Q *, Scratch *);
 extern void func_002D1AB8(u8 *, u8 *, u8 *, u8 *, int, u32, u32);
 
-void func_01B04FD0(Mesh *mesh, Q *ctx, Vec *matrix, void *unused, Q *texture) {
+void func_01B04FD0(Mesh *mesh, struct P3Req *ctx, Vec *matrix, void *unused, Q *texture) {
     Scratch *work = func_002B3888(0x1800);
-    Q *args;
+    MeshDrawRequest *args;
     u32 flags;
     u_long128 packed;
     Projected *projected;
@@ -17,7 +16,7 @@ void func_01B04FD0(Mesh *mesh, Q *ctx, Vec *matrix, void *unused, Q *texture) {
     unsigned k, n;
     mesh->flags |= 4;
     args = func_002B73D8(mesh, ctx, work);
-    VU0_QMTC2(31, rgba(args[1].w[2]));
+    VU0_QMTC2(31, rgba(args->fields.colorScale));
     packed = 0x3c000000;
     MMI_OP3("pextlw", packed, packed, packed);
     MMI_OP3("pextlw", packed, packed, packed);
@@ -25,24 +24,24 @@ void func_01B04FD0(Mesh *mesh, Q *ctx, Vec *matrix, void *unused, Q *texture) {
     VU0_OP("vitof0.xyzw $vf31,$vf31");
     VU0_OP("vmul.xyzw $vf31,$vf31,$vf30");
     VU0_SQC2(31, 0x350, work);
-    VU0_QMTC2(31, rgba(args[1].w[3]));
+    VU0_QMTC2(31, rgba(args->fields.tint));
     VU0_OP("vitof0.xyzw $vf31,$vf31");
     VU0_SQC2(31, 0x370, work);
     /* This renderer uses the weight buffer for generated UV quadwords. */
     uv = work->layout.lighting + mesh->nnormals;
     work->layout.attributes.generatedUV = uv;
     VU0_OP("vmove.xyzw $vf28,$vf0");
-    primary = (Vec *)args[2].w[0];
+    primary = args->fields.projection;
     VU0_LQC2(24, 0, primary);
     VU0_LQC2(25, 16, primary);
     VU0_LQC2(26, 32, primary);
     VU0_LQC2(27, 48, primary);
     n = (u16)mesh->nvertices;
-    positions = (Vec *)args[3].w[2];
+    positions = args->fields.positions;
     output = (Vec *)work->layout.projected;
-    secondary = (Vec *)args[4].w[1];
+    secondary = args->fields.depthMatrix;
     if (!secondary) {
-        args[4].w[1] = (u32)primary;
+        args->fields.depthMatrix = primary;
         VU0_LQC2(28, 0, positions);
         for (k = 0; k < n; k++, output++, positions++) {
             int status;

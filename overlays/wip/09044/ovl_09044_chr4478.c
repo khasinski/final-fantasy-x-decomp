@@ -36,8 +36,8 @@ s16 *func_01B04478(P3Thread *th, s16 *pc)
         loc = opus_local_get(th, sub);
         func_002B56D8(ml, th->m2C0, loc);
         e = list->ent;
-        req->ofs.s.x = (int)o->f90 << 16;
-        req->ofs.s.y = (int)o->f94 << 16;
+        req->ofs.s.x = (s32)((u32)(s32)o->f90 << 16);
+        req->ofs.s.y = (s32)((u32)(s32)o->f94 << 16);
         i = o->f4C;
         if (i >= 0xFF) {
             i = 0xFF;
@@ -66,8 +66,8 @@ s16 *func_01B04478(P3Thread *th, s16 *pc)
         pos = &sub->f90;
         loc = opus_local_get(th, sub);
         func_002B56D8(ml, th->m2C0, loc);
-        req->ofs.s.x = (int)o->f90 << 16;
-        req->ofs.s.y = (int)o->f94 << 16;
+        req->ofs.s.x = (s32)((u32)(s32)o->f90 << 16);
+        req->ofs.s.y = (s32)((u32)(s32)o->f94 << 16);
         i = o->f4C;
         if (i >= 0xFF) {
             i = 0xFF;

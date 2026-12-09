@@ -1,29 +1,12 @@
 #include "mesh_work.h"
 
-
-
 typedef struct {
     u8 pad00[0x94];
     float limitY, limitZ;
 } SelectionObject;
 typedef struct ScriptSub ScriptSub;
-typedef struct {
-    u32 flags;
-    Projected *projected;
-    u8 pad08[0x10];
-    u32 colorScale, tint;
-    Vec *projection, *normalMatrix, *lightMatrix, *selectionMatrix;
-    u8 pad30[8];
-    Vec *positions, *normals;
-    u32 pad40;
-    Vec *depthMatrix;
-    u32 pad48;
-    u8 ambientMix;
-    u8 pad4d[3];
-} MeshRequest;
-extern MeshRequest *func_002B73D8(Mesh *, MeshRequest *, Scratch *);
 extern void func_002D0AF0(Vec *, Vec *, Vec *);
-extern void func_002D0F58(Mesh *, MeshRequest *, Scratch *);
+extern void func_002D0F58(Mesh *, MeshDrawRequest *, Scratch *);
 extern Q D_00703FA0[];
 
 /* One transformed coordinate contributes a linear fade beyond the threshold.
@@ -45,11 +28,11 @@ static inline float coordinate_weight(float coordinate, float limit, float rate,
  * 5C48 passes its script subobject as the third argument and its selection
  * matrix both as the fifth argument and through context+0x2C. The kernel
  * reads the matrix through the context. The caller treats index zero as empty. */
-int func_01B05F98(Mesh *mesh, MeshRequest *context, ScriptSub *sub,
+int func_01B05F98(Mesh *mesh, struct P3Req *context, ScriptSub *sub,
                    SelectionObject *object, Vec *selectionMatrix)
 {
     Scratch *work = func_002B3888(0x1800);
-    MeshRequest *args;
+    MeshDrawRequest *args;
     u32 env, flags;
     u_long128 packed;
     Projected *projected;
@@ -58,7 +41,7 @@ int func_01B05F98(Mesh *mesh, MeshRequest *context, ScriptSub *sub,
     unsigned k, n;
     mesh->flags |= 4;
     args = func_002B73D8(mesh, context, work);
-    VU0_QMTC2(31, rgba(args->colorScale));
+    VU0_QMTC2(31, rgba(args->fields.colorScale));
     packed = 0x3c000000;
     MMI_OP3("pextlw", packed, packed, packed);
     MMI_OP3("pextlw", packed, packed, packed);
@@ -67,11 +50,11 @@ int func_01B05F98(Mesh *mesh, MeshRequest *context, ScriptSub *sub,
     VU0_OP("vmul.xyzw $vf31,$vf31,$vf30");
     VU0_SQC2(31, 0x350, work);
     env = func_002B7320();
-    VU0_QMTC2(31, rgba(args->tint));
+    VU0_QMTC2(31, rgba(args->fields.tint));
     VU0_OP("vitof0.xyzw $vf31,$vf31");
     VU0_QMTC2(30, rgba(env));
     VU0_OP("vitof0.xyzw $vf30,$vf30");
-    flags = args->ambientMix;
+    flags = args->fields.ambientMix;
     MMI_OP3("pextlw", packed, flags, flags);
     MMI_OP3("pextlw", packed, packed, packed);
     VU0_QMTC2(29, packed);
@@ -87,17 +70,17 @@ int func_01B05F98(Mesh *mesh, MeshRequest *context, ScriptSub *sub,
     work->layout.range.selection.limitY = object->limitY;
     work->layout.range.selection.limitZ = object->limitZ;
     work->layout.range.selection.rateY = work->layout.range.selection.rateZ = 0.05f;
-    projected = args->projected;
+    projected = args->fields.projected;
     lighting = (Vec *)(projected + mesh->nvertices);
     weights = lighting + mesh->nnormals;
     work->layout.projected = projected;
     work->layout.lighting = lighting;
     work->layout.attributes.weights = weights;
-    func_002D0AF0((Vec *)(work->bytes + 0x2c0), args->lightMatrix, args->selectionMatrix);
+    func_002D0AF0((Vec *)(work->bytes + 0x2c0), args->fields.lightMatrix, args->fields.worldMatrix);
     weights = work->layout.attributes.weights;
     VU0_OP("vmove.xyzw $vf28,$vf0");
-    primary = args->projection;
-    secondary = args->selectionMatrix;
+    primary = args->fields.projection;
+    secondary = args->fields.worldMatrix;
     VU0_LQC2(24,0,primary);
     VU0_LQC2(25,16,primary);
     VU0_LQC2(26,32,primary);
@@ -108,11 +91,11 @@ int func_01B05F98(Mesh *mesh, MeshRequest *context, ScriptSub *sub,
     VU0_LQC2(23,48,secondary);
     /* Each vertex has a 32-byte projection and a separate 16-byte weight slot. */
     n = (u16)mesh->nvertices;
-    positions = args->positions;
+    positions = args->fields.positions;
     projected = work->layout.projected;
     VU0_LQC2(12,16,D_00703FA0);
     work->layout.selectedVertex = 0;
-    args->depthMatrix = args->projection;
+    args->fields.depthMatrix = args->fields.projection;
     for (k = 0; k < n; k++) {
         Q transformed;
         float zWeight, yWeight;
