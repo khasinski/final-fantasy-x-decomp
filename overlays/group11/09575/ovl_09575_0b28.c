@@ -3,6 +3,14 @@ extern int D_01B008B8;
 
 extern void func_00117F58(int, int, int, int);
 
+/* DEBT(TYPE): The ring dispatcher passes the entry argument to on_start
+ * and discards the result. The retail setter leaves v0 untouched. An int
+ * definition with no return reproduces its scratch-register allocation. */
+int func_01B00B18(int entry_arg)
+{
+    D_01B008B8 = 128;
+}
+
 int func_01B00B28(void)
 {
     int t;

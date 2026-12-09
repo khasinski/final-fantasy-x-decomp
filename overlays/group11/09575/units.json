@@ -367,19 +367,19 @@
       9575,
       9574
     ],
-    "discovered_code_bytes": 164,
-    "functions": 1,
+    "discovered_code_bytes": 180,
+    "functions": 2,
     "src": "ovl_09575_0b28.c",
     "syms": {
       "D_01B00738": "0x01B00738",
       "D_01B008B8": "0x01B008B8"
     },
-    "text_start": "0x01B00B28",
+    "text_start": "0x01B00B18",
     "text_end": "0x01B00BCC",
     "container_layouts": [
       {
         "cid": 9575,
-        "text_start": "0x01B00B28",
+        "text_start": "0x01B00B18",
         "text_end": "0x01B00BCC",
         "syms": {
           "D_01B00738": "0x01B00738",
@@ -388,7 +388,7 @@
       },
       {
         "cid": 9574,
-        "text_start": "0x01B00B88",
+        "text_start": "0x01B00B78",
         "text_end": "0x01B00C2C",
         "syms": {
           "D_01B00738": "0x01B007B0",
