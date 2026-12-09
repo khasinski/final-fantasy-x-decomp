@@ -1,29 +1,8 @@
 #include "common.h"
 #include "vu0.h"
 
-typedef struct {
-    float center[4], offset[4], angles[4], velocity[4], acceleration[4];
-    float spin[4], damping[4];
-    int pad70, lifetime, remaining, pad7C;
-} Particle;
-typedef struct {
-    int pad, groups, vertices, padC;
-    s16 count;
-} Mesh;
-typedef struct {
-    u8 pad;
-    s8 type;
-    s16 count;
-    u8 rest[12];
-} Group;
-typedef struct {
-    u8 pad[12];
-    u16 index[3];
-    u8 rest[14];
-} Triangle;
-typedef struct {
-    s16 x, y, z;
-} Vertex;
+#include "../../triangle_particle_mesh.h"
+
 extern float func_002B3DB0(float);
 extern float func_002B3DF8(float);
 extern int func_002EFD78(void);
