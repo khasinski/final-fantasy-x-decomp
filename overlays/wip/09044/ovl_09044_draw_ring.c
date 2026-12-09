@@ -194,13 +194,12 @@ void func_01B06D28(Ring *ring, float matrix[4][4])
             frame = particle->velocity.frame;
             active = frame < 32;
             if (active) {
-                short fade = frame;
                 unsigned char alpha;
                 u_long128 color;
 
-                if (fade >= 16)
-                    fade = 32 - fade;
-                alpha = fade * 8;
+                alpha = frame * 8;
+                if (frame >= 16)
+                    alpha = -alpha;
                 particle->velocity.frame = frame + 1;
                 VU0_LQC2(24, 0, particle);
                 VU0_LQC2(31, 16, particle);
