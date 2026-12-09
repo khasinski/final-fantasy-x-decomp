@@ -2,17 +2,6 @@
 #include "vector_ops.h"
 
 typedef struct {
-    TargetGroup *group;
-    P6Node *parent;
-    int sourceId;
-    int w0C;
-    u8 flags;
-#ifdef TARGET_GROUP_HEIGHT_OFFSET
-    float heightOffset;
-#endif
-} InitArgs;
-
-typedef struct {
     Target *target;
     P6Vec *out;
 } TargetPositionCommand;
@@ -64,7 +53,7 @@ extern void func_002DCF48(void *, void *);
 extern int MsGetChrScale(int, float *);
 extern float func_00110AF0(void *);
 
-void func_01B0E198(InitArgs *args)
+void func_01B0E198(TargetGroupInit *args)
 {
 #ifdef TARGET_GROUP_SPECIAL_CENTER
     P6Vec matrix[4], position;

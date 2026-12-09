@@ -49,4 +49,15 @@ typedef struct {
     u8 flags;
 } TargetGroup;
 
+typedef struct {
+    TargetGroup *group;
+    P6Node *parent;
+    int sourceId;
+    int w0C;
+    u8 flags;
+#ifdef TARGET_GROUP_HEIGHT_OFFSET
+    float heightOffset;
+#endif
+} TargetGroupInit;
+
 #endif

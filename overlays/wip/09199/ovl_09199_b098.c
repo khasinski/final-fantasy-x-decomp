@@ -94,7 +94,7 @@ extern s32 D_01B00904;
 extern u8 D_01B00A20[];
 extern u8 D_01B00A50[];
 extern u8 D_01B00AB0[];
-extern u8 D_01B00CF0[];
+extern P6Node D_01B00CF0;
 extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
 extern Obj52C0 D_01B052C0;
@@ -123,7 +123,7 @@ extern void func_002DD0B0(void *, void *);
 
 extern void func_01B0A898(void *, void *);
 extern void func_01B0AD98(void *, void *);
-extern void func_01B0E198(void *);
+extern void func_01B0E198(TargetGroupInit *);
 typedef struct {
     EffectController *object;
     void *target;
@@ -195,13 +195,7 @@ typedef union {
         s32 w8;
         u8 bC;
     } c1;
-    struct {
-        void *p0;
-        void *p4;
-        s32 w8;
-        s32 wC;
-        u8 b10;
-    } c2;
+    TargetGroupInit targetInit;
     struct {
         void *p0;
         void *p4;
@@ -303,12 +297,12 @@ void func_01B0B098(ArgB098 *s0)
         }
         {
             s32 character = D_01B00904;
-            m70.c2.p0 = p5440;
-            m->c2.p4 = D_01B00CF0;
-            m70.c2.w8 = character;
-            m70.c2.wC = 0;
-            m70.c2.b10 = 0;
-            func_01B0E198(m);
+            m70.targetInit.group = p5440;
+            m->targetInit.parent = &D_01B00CF0;
+            m70.targetInit.sourceId = character;
+            m70.targetInit.w0C = 0;
+            m70.targetInit.flags = 0;
+            func_01B0E198(&m->targetInit);
         }
         func_01B0AD98(D_01B09BC8, p5440);
         list = func_001E4F58(0x10, &cntA0);
