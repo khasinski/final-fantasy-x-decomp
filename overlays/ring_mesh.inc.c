@@ -163,6 +163,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         cs = eff_sin_t[h + 0x200];
         /* The retail routine computes this VU magnitude and discards the result. */
         VU0_SQRT(cs, cs * cs);
+        /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
+        __asm__ volatile("" : : "f"(cs));
         set_ring_depth(p, height);
         dr += rg->ddr;
         t += rg->dda;
