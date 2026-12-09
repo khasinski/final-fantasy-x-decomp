@@ -1,3 +1,5 @@
+#include "../../character_node_init.h"
+#include "../../effect_character.h"
 #include "../../model_light_fade.h"
 #include "../../camera_commands.h"
 #define TARGET_GROUP_HEIGHT_OFFSET
@@ -59,7 +61,7 @@ extern TargetGroup D_01B05450;
 extern u8 D_01B06BE0[];
 extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
-extern u8 D_01B070A0[];
+extern P5Chr D_01B070A0;
 extern Obj7230 D_01B07190;
 extern Obj71E0 D_01B071E0;
 extern SceneVectorNode D_01B07340[6];
@@ -92,7 +94,7 @@ extern void func_01B0E5D0(void *);
 extern void func_01B0EBD0(void *);
 extern void func_01B10F60(void *);
 extern void func_01B11078(void *);
-extern void func_01B110E8(void *);
+extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B13E88(void *);
 extern void func_01B13FB8(void *);
 extern void func_01B14B40(void *);
@@ -111,7 +113,6 @@ typedef union {
     float f[3];
 } AttachmentMessage;
 
-typedef struct { void *p0; void *p4; s32 w8; u8 bC; } MsgC1;
 typedef struct { void *p0; void *p4; float f8; } MsgF1;
 extern void func_01B0D728(TargetGroupInit *);
 
@@ -121,17 +122,19 @@ static inline void set_translation(Obj7230 *node, float x, float y, float z) {
     node->f30[0] = x;
 }
 
-static inline void call_110e8(void *p0, void *p4, u8 *base90c, u8 bC) {
-    MsgC1 m; MsgC1 *mp = &m;
+static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u8 flags) {
+    CharacterNodeInit m;
+    CharacterNodeInit *mp = &m;
     s32 w8;
 
     w8 = *(s32 *)(base90c + 0x90C);
     /* DEBT(ORDER): Keep the resource-field store ahead of the call-argument move. */
-    mp->p4 = p4; __asm__ volatile("");
+    mp->parent = parent;
+    __asm__ volatile("");
 
-    m.p0 = p0;
-    m.w8 = w8;
-    m.bC = bC;
+    m.object = object;
+    m.characterId = w8;
+    m.flags = flags;
     func_01B110E8(mp);
 }
 static inline void call_14b40(void *p0, void *p4) {
@@ -326,7 +329,7 @@ void func_01B0B008(ArgB008 *s0)
     Obj71E0 *p71e0_b;
     SceneVectorNode *p7430;
     u8 *p7430_b;
-    u8 *p70a0;
+    P5Chr *p70a0;
     u8 *p70a0_b;
     Obj7760Elem *p7760;
     Obj7760Elem *p7790;
@@ -346,8 +349,8 @@ void func_01B0B008(ArgB008 *s0)
     p71e0_b = p71e0 + 1;
     p7430 = &D_01B07340[5];
     p7430_b = (u8 *)p7430 + 1;
-    p70a0 = D_01B070A0;
-    p70a0_b = p70a0 + 1;
+    p70a0 = &D_01B070A0;
+    p70a0_b = (u8 *)p70a0 + 1;
     p7760 = &D_01B07760[0];
     /* DEBT(FAKE): This output has no program value. Its sole consumer constrains allocation of the fog pointer. */
     __asm__("" : "=r"(clob));
@@ -391,7 +394,7 @@ void func_01B0B008(ArgB008 *s0)
             base90c = (u8 *)0x01B00000;
             /* DEBT(FAKE): Consume the dummy outputs while forming the base used to load D_01B0090C. */
             __asm__ volatile("" : "+r"(base90c) : "r"(dv0), "r"(dv1));
-            call_110e8(p70a0, D_01B00D20, base90c, 0);
+            initCharacterNode(p70a0, D_01B00D20, base90c, 0);
         }
         f1_0 = 1.0f;
         /* DEBT(FAKE): Keep three otherwise unused one-past pointers live across character setup to reproduce allocation. */
