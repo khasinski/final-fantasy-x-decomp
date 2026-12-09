@@ -274,10 +274,10 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
             p->wpos[2] = p->pos[2];
             break;
         case 1: {
-            int phase = (int)p->pos[2];
-            p->wpos[0] = D_004F4610[phase & 4095] * p->pos[0];
-            p->wpos[2] = D_004F4610[((u32)phase + 1024u) & 4095u] * p->pos[0];
+            int phase = (int)p->pos[2] & 4095;
+            p->wpos[2] = D_004F4610[(phase + 1024) & 4095] * p->pos[0];
             p->wpos[1] = p->pos[1];
+            p->wpos[0] = D_004F4610[phase] * p->pos[0];
         }
         }
     }
