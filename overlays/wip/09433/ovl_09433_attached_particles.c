@@ -3,211 +3,107 @@
  * Unmatched. The two rotation matrices and their scratch pointers account
  * for most remaining register allocation and scheduling differences.
  */
-#include "common.h"
+#include "sprite_ring.h"
+#include "effect_character.h"
 #include "vu0.h"
 
-typedef struct Node Node;
-struct Node {
-    void (**vtable)(void *);
-    u8 pad04[0x04];
-    Node *next;
-    u8 pad0C[0x04];
-    Node *child;
-    u8 pad14[0x06];
-    u8 flag1A;
-    u8 pad1B[0x05];
-    float pos20[4];
-    u8 pad30[0x70];
-    float matA0[12];
-    float posD0[4];
-};
-
 typedef struct {
-    Node *node;
-    u8 flag4;
-    u8 flag5;
-    u8 pad06[0x0A];
-} UpdateArg;
-
-typedef struct {
-    u16 frame;
-    u16 timer;
-} AnimSt;
-
-typedef struct {
-    s16 off;
-    s16 dur;
-    u16 pad04;
-    u16 pad06;
-} AnimFrame;
-
-typedef struct {
-    u8 pad00[0x06];
-    s16 count;
-    u8 pad08[0x08];
-    AnimFrame frames[1];
-} Anim;
-
-typedef struct {
-    float pos[4];
-    AnimSt anim;
-    float vx;
-    float vy;
-    float vz;
-    float f20;
-    u32 f24;
-    union {
-        u32 color;
-        struct {
-            u8 r;
-            u8 g;
-            u8 b;
-            u8 a;
-        } rgba;
-    } c;
-    float f2C;
-    u32 rot;
-    u8 active;
-    u8 pad35[11];
-} Particle;
-
-typedef struct {
-    u8 pad00[0x24];
-    Particle *p[2];
-    u16 n[2];
-    u8 pad30[0x10];
+    SpriteRing ring;
+    u8 pad38[8];
     float v40[4];
-    Node *attached;
-    Anim *anims[2];
+    P5Chr *attached;
+    SpriteAnimation *anims[2];
     s32 live;
     u32 cooldown, finished;
 } State;
 
-typedef struct {
-    State *obj;
-    u16 n;
-    u16 out_n[2];
-    u16 pad0A;
-    Particle *out_p[2];
-} SpawnBatch;
-
-typedef struct {
-    u16 h00;
-    u16 h02;
-    u32 color;
-    unsigned long u08;
-    void *p10;
-    u32 u14;
-    u8 b18;
-    u8 pad19[0x03];
-    void *p1C;
-    u8 pad20[0x10];
-} Spr;
-
-extern u32 D_01B00048;
+extern void *D_01B00048;
 extern float D_01B00810[16];
 extern float D_01B00850[16];
 extern float eff_sin_t[4096];
 
 extern u32 func_001ACEA0(void);
 extern float func_001ACED8(void);
-extern void func_01B041C8(SpawnBatch *arg);
-extern void func_01B04B40(State **arg);
+extern void func_01B041C8(SpriteSpawnBatch *arg);
+extern void func_01B04B40(P6Node **arg);
 extern void func_002DCE08(void *dst, void *m, void *v);
-extern void func_002DCE38(void *dst, void *a, void *b);
+
+/* 05AB8 forwards this record to 07D88, which requests the joint origin from character->chr. */
 typedef struct {
-    Node *node;
+    P5Chr *character;
     int joint;
-    float *out;
-} Query;
-extern void func_002DD128(void *);
+    P5Vec *out;
+} JointPosition;
+extern void func_002DD128(float matrix[][4]);
 extern void func_002DD020(void *, void *, void *);
-extern void func_01B05AB8(Query *);
-extern void func_01B04BA8(void *, void *, void *);
-extern u32 func_002CD590(void *data, Spr *spr);
-
-static inline int anim_step(AnimSt *st, Anim *anim, Spr *spr)
-{
-    u16 frame = st->frame;
-    AnimFrame *f;
-    if ((s32)frame >= anim->count) {
-        return 0;
-    }
-    f = &anim->frames[frame];
-    spr->u14 = func_002CD590((u8 *)anim + f->off, spr);
-    st->timer += 0x100;
-    if ((s32)st->timer >= f->dur) {
-        st->timer -= f->dur;
-        st->frame++;
-    }
-    return 1;
-}
-
-void func_01B04380(UpdateArg *arg)
+extern void func_01B05AB8(JointPosition *);
+extern void func_01B04BA8(float dst[][4], float left[][4], float right[][4]);
+void func_01B04380(P6Iter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    SpawnBatch spawn;
-    Spr spr;
-    UpdateArg child;
+    SpriteSpawnBatch spawn;
+    SpriteDraw spr;
+    P6Iter child;
     struct {
-        float origin[4], offset[4];
+        P5Vec origin;
+        float offset[4];
         u32 angles[4];
     } vectors;
     union {
-        Query query;
+        JointPosition query;
         float sc[4];
     } work;
     float matrices[2][4][4];
     /* DEBT(REG): The retail rotation code retains the matrix pair in s1. */
     register float (*initial)[4][4] __asm__("$17");
-    State *kill_arg;
-    /* DEBT(REG): Keep node in $18 for the update node = arg->node. */
-    register Node *node __asm__("$18");
-    /* DEBT(REG): Keep st in $20 for the assignment from (State *)arg->node. */
+    P6Node *kill_arg;
+
+    P6Node *node;
+    /* DEBT(REG): Keep st in $20 for the assignment from (State *)arg->cur. */
     register State *st __asm__("$20");
     u16 *counts;
     s32 k;
     s32 i;
 
-    node = arg->node;
-    if (node->flag1A == arg->flag5) {
-        arg->flag4 = 0;
+    node = arg->cur;
+    if (node->mark == arg->mark) {
+        arg->done = 0;
     } else {
-        Node *cur = node->child;
+        P6Node *cur = node->last;
         if (cur != node) {
             do {
-                arg->node = cur;
-                cur = cur->next;
-                ((void (*)(void *))arg->node->vtable[7])(arg);
+                arg->cur = cur;
+                cur = cur->prev;
+                arg->cur->vt->fn[7](arg);
             } while (cur != node);
         }
-        arg->node = node;
-        node->flag1A = arg->flag5;
-        arg->flag4 = 1;
+        arg->cur = node;
+        node->mark = arg->mark;
+        arg->done = 1;
     }
 
-    if (!(arg->flag4 & 1)) {
+    if (!(arg->done & 1)) {
         return;
     }
 
-    st = (State *)arg->node;
-    /* DEBT(ORDER): Keep st live across this point. */
-    __asm__("" : "+r"(st));
+    st = (State *)arg->cur;
+
+
     {
-        Node *attached;
+        P5Chr *attached;
         attached = st->attached;
-        child.flag5 = arg->flag5;
-        child.node = attached;
-        attached->vtable[7](&child);
+        child.mark = arg->mark;
+        child.cur = (P6Node *)attached;
+        ((P6NodeVt *)attached->p00)->fn[7](&child);
     }
     if (!st->finished) {
-        /* DEBT(REG): Keep center in $f24 for the assignment from 0.99f. */
-        register float center __asm__("$f24");
+
+        float center;
         /* DEBT(REG): Keep random in $3 for the assignment from func_001ACEA0(). */
         register s32 random __asm__("$3");
-        /* DEBT(REG): Keep amplitude in $f22 for the assignment from 0.05f. */
-        register float amplitude __asm__("$f22");
+
+        float amplitude;
         /* DEBT(REG): Keep sizeFactor in $f23 for the assignment from 0.6f. */
         register float sizeFactor __asm__("$f23");
         if (--st->cooldown != (u32)-1)
@@ -217,21 +113,21 @@ void func_01B04380(UpdateArg *arg)
         __asm__("" : "+r"(random));
         spawn.n = ((random >> 2) & 3) + 2;
         st->cooldown = (random & 3) + 1;
-        spawn.obj = st;
+        spawn.ring = &st->ring;
         func_01B041C8(&spawn);
 
         center = 0.99f;
         /* DEBT(ORDER): Keep center live across this point. */
         __asm__("" : "+f"(center));
         {
-            /* DEBT(REG): The retail joint query uses v0 as its work pointer. */
+
             /* DEBT(REG): Keep query in $2 for the assignment from st->attached. */
-            register Query *query __asm__("$2") = &work.query;
+            register JointPosition *query __asm__("$2") = &work.query;
             /* DEBT(ORDER): Keep query live across this point. */
             __asm__("" : "+r"(query));
-            query->node = st->attached;
+            query->character = st->attached;
             query->joint = 50;
-            query->out = vectors.origin;
+            query->out = &vectors.origin;
             amplitude = 0.05f;
             /* DEBT(ORDER): Keep amplitude live across this point. */
             __asm__("" : "+f"(amplitude));
@@ -246,10 +142,10 @@ void func_01B04380(UpdateArg *arg)
         vectors.offset[3] = 1;
         vectors.angles[0] = 0;
         for (k = 0; k < 2; k++) {
-            Particle *p = spawn.out_p[k];
+            SpriteParticle *p = spawn.out_p[k];
             initial = matrices;
-            /* DEBT(ORDER): Keep initial live across this point. */
-            __asm__("" : "+r"(initial));
+
+
             for (i = 0; i < (s32)spawn.out_n[k]; i++, p++) {
                 float r, size;
                 /* DEBT(REG): Keep rnd in $3 for the assignment from func_001ACEA0(). */
@@ -261,8 +157,8 @@ void func_01B04380(UpdateArg *arg)
                 /* DEBT(ORDER): Keep rnd live across this point. */
                 __asm__("" : "+r"(rnd));
                 p->anim.timer = rnd;
-                p->f24 = ((rnd & 3) == 0);
-                if (p->f24) {
+                p->animationIndex = ((rnd & 3) == 0);
+                if (p->animationIndex) {
                     /* DEBT(REG): Keep term in $f0 for the assignment to size. */
                     register float term __asm__("$f0") = r * 0.1f;
                     size = term + amplitude;
@@ -271,18 +167,18 @@ void func_01B04380(UpdateArg *arg)
                 } else {
                     /* DEBT(REG): Keep product in $f0 for the assignment from r * 0.75f. */
                     register float product __asm__("$f0");
-                    /* DEBT(REG): Keep bias in $f1 for the assignment from 0.15f. */
-                    register float bias __asm__("$f1");
+
+                    float bias;
                     p->c.color = 0x80808080;
                     product = r * 0.75f;
                     bias = 0.15f;
                     size = product + bias;
                     p->rot = p->anim.timer;
                 }
-                p->f20 = (size * amplitude + amplitude) * sizeFactor;
-                /* DEBT(ORDER): Require p->f20 at this point to constrain instruction scheduling. The memory clobber also constrains loads and stores. */
-                __asm__("" : : "m"(p->f20) : "memory");
-                p->f2C = 0.0f;
+                p->baseScale = (size * amplitude + amplitude) * sizeFactor;
+                /* DEBT(ORDER): Require p->baseScale at this point to constrain instruction scheduling. The memory clobber also constrains loads and stores. */
+                __asm__("" : : "m"(p->baseScale) : "memory");
+                p->growth = 0.0f;
                 p->active = 1;
                 p->vy = (func_001ACED8() - center) * 0.5f;
                 vectors.angles[1] = func_001ACEA0();
@@ -327,10 +223,10 @@ void func_01B04380(UpdateArg *arg)
                     initial[1][3][3] = 1;
                     {
                         /* DEBT(REG): Keep second in $4 for the func_01B04BA8 operands. */
-                        register void *second __asm__("$4") = matrices[1];
+                        register float (*second)[4] __asm__("$4") = matrices[1];
                         /* DEBT(ORDER): Keep second live across this point. */
                         __asm__("" : "+r"(second));
-                        func_01B04BA8(second, second, initial);
+                        func_01B04BA8(second, second, initial[0]);
                     }
                     sn = eff_sin_t[(vectors.angles[0] >> 4) & 4095];
                     cs = eff_sin_t[((vectors.angles[0] + 16384) >> 4) & 4095];
@@ -346,22 +242,22 @@ void func_01B04380(UpdateArg *arg)
                     matrices[0][2][1] = -sn;
                     matrices[0][2][2] = cs;
                     matrices[0][2][3] = 0;
-                    func_01B04BA8(mat, initial, matrices[1]);
+                    func_01B04BA8(mat, initial[0], matrices[1]);
                 }
                 vectors.offset[0] = 10.0f;
                 func_002DCE08(p->pos, mat, vectors.offset);
-                func_002DD020(p->pos, vectors.origin, p->pos);
+                func_002DD020(p->pos, &vectors.origin, p->pos);
                 p->pos[3] = 1.0f;
             }
         }
     } else if (st->live == 0) {
-        kill_arg = st;
+        kill_arg = &st->ring.node;
         func_01B04B40(&kill_arg);
         return;
     }
 
 draw:
-    counts = st->n;
+    counts = st->ring.n;
     {
         /* DEBT(REG): Keep the draw counts in s8 after emission completes. */
         /* DEBT(REG): Keep base in $30 for the assignment to counts. */
@@ -385,20 +281,20 @@ draw:
     spr.p1C = mtx;
     spr.u08 = 0;
     {
-        u32 tmp = D_01B00048;
+        void *tmp = D_01B00048;
         st->live = 0;
-        spr.u14 = tmp;
+        spr.packet = tmp;
     }
 
     for (k = 0; k < 2; k++) {
-        Particle *p = st->p[k];
+        SpriteParticle *p = st->ring.p[k];
         for (i = 0; i < (s32)counts[k]; i++, p++) {
             if (p->active) {
                 float scale;
                 u32 rot;
                 func_002DCE08(mat[3], D_01B00810, p->pos);
                 rot = p->rot;
-                scale = p->f20 * p->f2C;
+                scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
                 mat[1][1] = scale;
                 mat[0][0] = scale;
@@ -415,14 +311,14 @@ draw:
                 VU0_OP("vmsubx.xyzw $vf29, $vf28, $vf31x");
                 VU0_SQC2(29, 0x10, mat);
                 func_002DCE38(mtx, D_01B00850, mat);
-                if (p->f2C < 0.7f) {
-                    p->f2C += 0.07f;
-                    if (p->f2C > 1.0f) {
-                        p->f2C = 0.7f;
+                if (p->growth < 0.7f) {
+                    p->growth += 0.07f;
+                    if (p->growth > 1.0f) {
+                        p->growth = 0.7f;
                     }
                 }
                 spr.color = p->c.color;
-                p->active = anim_step(&p->anim, st->anims[p->f24], &spr);
+                p->active = step_sprite_animation(&p->anim, st->anims[p->animationIndex], &spr);
                 p->pos[1] += p->vy;
                 p->vy += 0.03f;
                 st->live++;
@@ -430,5 +326,5 @@ draw:
         }
     }
 
-    D_01B00048 = spr.u14;
+    D_01B00048 = spr.packet;
 }

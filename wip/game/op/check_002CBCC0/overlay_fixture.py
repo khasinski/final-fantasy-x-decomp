@@ -16,6 +16,9 @@ def compare(cid, args, start, size, header, source, routine_name, callbacks, dri
     aliases = dict(re.findall(r"^#define (\w+) ((?:D|func)_[0-9A-F]{8})$", header, re.M))
     original = 0x1B00000 + start
     routines = {name: int(name.split("_")[1], 16) for name in set(re.findall(r"func_[0-9A-F]{8}", source))}
+    # Shared inline helpers can call routines absent from the controller source.
+    for name in re.findall(r"\bhook_(func_[0-9A-F]{8})\s*\(", driver.read_text()):
+        routines[name] = int(name.split("_")[1], 16)
     routines.update({key: int(sym.split("_")[1], 16) for key, sym in aliases.items()
                      if sym.startswith("func_") and key not in {routine_name, *callbacks}})
     with tempfile.TemporaryDirectory(prefix=f"ffx-fixture-{cid}-") as path:

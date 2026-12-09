@@ -20,9 +20,10 @@ def run(args):
         header += f"#define STORAGE_{address} D_{address}\n"
     with tempfile.TemporaryDirectory() as temp:
         types = Path(temp) / "attached_types.h"
-        types.write_text(source[:source.index("static inline int anim_step(")])
+        types.write_text(source[:source.index("void ATTACHED_UPDATE(")])
         EE.compare(9433, args, 0x4380, 1924, header, source, "ATTACHED_UPDATE", set(),
-                   HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11, includes=[types])
+                   HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11, includes=[types, *(ROOT / "overlays" / name for name in
+                       ("sprite_ring.h", "effect_character.h", "p6_overlay.h"))])
 
 
 if __name__ == "__main__":
