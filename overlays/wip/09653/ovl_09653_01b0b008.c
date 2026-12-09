@@ -1,6 +1,8 @@
 #include "../../model_light_fade.h"
 #include "../../camera_commands.h"
-#include "../../transform_node_init.h"
+#define TARGET_GROUP_HEIGHT_OFFSET
+#include "../../target_group.h"
+#include "../../particle_tracker.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -14,28 +16,6 @@ typedef struct {
     void *p0;
     ObjB008 *obj;
 } ArgB008;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];   /* 0x20 */
-    float f30;      /* 0x30 */
-    float f34;      /* 0x34 */
-    s32 w38;        /* 0x38 */
-} Obj52D0;
-
-typedef struct {
-    u8 pad00[0x54];
-    s32 characterId;
-    u8 pad58[0x238];
-} GroupTarget;
-
-typedef struct {
-    u8 pad00[0xB0];
-    GroupTarget targets[8];
-    u8 pad1530[0x1E0];
-    s32 count;
-} TargetGroup;
-
 
 typedef struct {
     u8 pad00[0x20];
@@ -73,7 +53,7 @@ extern u8 D_01B00AC0[];
 extern u8 D_01B00D00[];
 extern u8 D_01B00D20[];
 extern u8 D_01B00D60[];
-extern Obj52D0 D_01B052D0;
+extern ParticleTracker D_01B052D0;
 extern u8 D_01B05310[];
 extern TargetGroup D_01B05450;
 extern u8 D_01B06BE0[];
@@ -133,15 +113,6 @@ typedef union {
 
 typedef struct { void *p0; void *p4; s32 w8; u8 bC; } MsgC1;
 typedef struct { void *p0; void *p4; float f8; } MsgF1;
-typedef struct {
-    TargetGroup *group;
-    void *parent;
-    s32 sourceId;
-    s32 groupArg;
-    u8 flags;
-    float heightOffset;
-} TargetGroupInit;
-
 extern void func_01B0D728(TargetGroupInit *);
 
 static inline void set_translation(Obj7230 *node, float x, float y, float z) {
@@ -241,7 +212,7 @@ static inline void initialize_target_group(TargetGroup *group, void *parent, s32
     *(float volatile *)&message.heightOffset = heightOffset;
     /* DEBT(ORDER): Schedule the owner store before writing the last integer argument. */
     message.group = group; __asm__ volatile("");
-    message.groupArg = groupArg;
+    message.w0C = groupArg;
     func_01B0D728(command);
 }
 static inline void call_0d3c0(void *p0, void *p4, void *p8) {
@@ -301,7 +272,7 @@ static inline void call_0dff0(void *p0, void *p4) {
 static inline void call_0e010(void *p0, void *p4) {
     ObjectMessage m; m.args.object = p0; m.args.argument = p4; func_01B0E010(&m);
 }
-static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760Elem *p7790, u8 *p5310, Obj52D0 *p52d0, float *vec40) {
+static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760Elem *p7790, u8 *p5310, ParticleTracker *p52d0, float *vec40) {
     union {
         ObjectMessage pair;
         CameraPosition position;
@@ -361,7 +332,7 @@ void func_01B0B008(ArgB008 *s0)
     Obj7760Elem *p7790;
     ModelLight *p6d40;
     u8 *p5310;
-    Obj52D0 *p52d0;
+    ParticleTracker *p52d0;
     SceneVectorNode *p7340;
     Obj7230 *p7190;
     ComponentTransformNode *p80f0;
@@ -529,8 +500,7 @@ void func_01B0B008(ArgB008 *s0)
                     s32 n = p5450->count;
                     s32 j;
                     for (j = 0; j < n; j++) {
-                        u8 *record = (u8 *)p5450 + j * sizeof(GroupTarget);
-                        GroupTarget *target = (GroupTarget *)(record + offsetof(TargetGroup, targets));
+                        Target *target = &p5450->targets[j];
                         if (id == target->characterId) {
                             goto next_chr;
                         }
@@ -576,10 +546,10 @@ next_chr:
         s3->state++;
         /* fallthrough */
     case 402:
-        p52d0->f34 += 7.0f;
-        if (p52d0->w38 & 1) {
+        p52d0->sampleTime += 7.0f;
+        if (p52d0->flags & 1) {
             p7230->p40 = D_01B00AC0;
-            func_002DD0B0(p7230->f30, p52d0->f20);
+            func_002DD0B0(p7230->f30, p52d0->position);
             call_0dff0(p5310, p7230);
             s3->state++;
         }

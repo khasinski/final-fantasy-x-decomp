@@ -1,3 +1,5 @@
+#include "../../particle_tracker.h"
+#include "../../blur_node.h"
 #include "../../model_light_fade.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../color_transition.h"
@@ -18,10 +20,7 @@ typedef struct {
     ObjB938 *obj;
 } ArgB938;
 
-typedef struct {
-    u8 pad00[0x20];
-    float vec20[4];
-} Node30;
+typedef BlurPositionNode Node30;
 
 typedef struct {
     u8 pad00[0x20];
@@ -41,13 +40,6 @@ typedef struct {
 } Obj70A0;
 
 typedef struct {
-    u8 pad00[0x20];
-    float f20[4];
-    u8 pad30[0x08];
-    s32 w38;
-} Obj5290;
-
-typedef struct {
     u8 pad00[0x18];
     u32 state;
 } ObjState;
@@ -59,7 +51,7 @@ extern u8 D_01B008B0[];
 extern s32 D_01B0090C;
 extern u8 D_01B00A30[];
 extern u8 D_01B00A60[];
-extern u8 D_01B00AC0[];
+extern ComponentTransformNode D_01B00AC0;
 extern u8 D_01B00D00[];
 extern u8 D_01B00D20[];
 extern ParticleNode D_01B00D40;
@@ -69,12 +61,12 @@ extern struct Pool D_01B01FE0;
 extern ParticleNode D_01B05130;
 extern ParticleNode D_01B05190;
 extern LinkedEffectNode D_01B051F0[2];
-extern Obj5290 D_01B05290;
-extern u8 D_01B052D0[];
+extern ParticleTracker D_01B05290;
+extern ParticleTracker D_01B052D0;
 extern Obj6BE0 D_01B06BE0;
 extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
-extern ColorAndScalarTarget D_01B06E40;
+extern BlurNode D_01B06E40;
 extern ColorTransition D_01B06F40;
 extern u8 D_01B07000[];
 extern Obj70A0 D_01B070A0;
@@ -101,7 +93,7 @@ extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void func_002DD0B0(void *, void *);
 
 extern void func_01B0AEF0(void *, void *, void *, void *, void *, void *);
-extern void func_01B0D1B0(void *);
+extern void func_01B0D1B0(ParticleTrackerInit *);
 extern void func_01B0D230(void *);
 extern void func_01B0D358(void *);
 extern void func_01B0EDC0(ParticleNodeInit *);
@@ -110,7 +102,7 @@ extern void func_01B0F068(void *);
 extern void func_01B0F0D0(LinkedEffectInit *);
 extern void func_01B0F140(void *);
 extern void func_01B0F290(void *);
-extern void func_01B0F318(void *);
+extern void func_01B0F318(BlurNodeInit *);
 extern void func_01B0F3A0(void *);
 extern void func_01B0F970(void *);
 extern void func_01B0F9D8(ColorAndScalarFade *);
@@ -152,6 +144,8 @@ typedef union {
         void *p18;
     } p;
     CharacterNodeInit character;
+    ParticleTrackerInit tracker;
+    BlurNodeInit blur;
     BonePositionMessage bonePosition;
     struct {
         void *p0;
@@ -184,36 +178,36 @@ void func_01B0B938(ArgB938 *arg)
     void *m94;
     void *m98;
     void *m9C;
-    void *mA0;
-    void *mA4;
-    void *mA8;
-    void *mAC;
-    void *mB0;
-    void *mB4;
-    void *mB8;
-    void *mBC;
-    void *mC0;
-    void *mC4;
-    void *mC8;
-    void *mCC;
-    void *mD0;
-    void *mD4;
-    void *mD8;
-    void *mDC;
-    void *mE0;
-    void *mE4;
+    BlurNode *blurDetach;
+    BlurNode *blurAfterDetach;
+    AnimationNode *animationDetach;
+    AnimationNode *animationAfterDetach;
+    AnimationNode *previousAnimationDetach;
+    AnimationNode *previousAnimationAfterDetach;
+    ParticleTracker *trackerDetach;
+    ParticleTracker *trackerAfterDetach;
+    ParticleTracker *secondTrackerDetach;
+    ParticleTracker *secondTrackerAfterDetach;
+    ParticleNode *particleDetach;
+    ParticleNode *particleAfterDetach;
+    ParticleNode *secondParticleDetach;
+    ParticleNode *secondParticleAfterDetach;
+    LinkedEffectNode *linkedDetach;
+    LinkedEffectNode *linkedAfterDetach;
+    LinkedEffectNode *secondLinkedDetach;
+    LinkedEffectNode *secondLinkedAfterDetach;
     void *mE8;
     void *mEC;
     void *mF0;
     Node30 *p7280 = &D_01B07280[0];
     Node30 *p73d0 = &D_01B07280[7];
     ColorTransition *p6f40 = &D_01B06F40;
-    ColorAndScalarTarget *p6e40 = &D_01B06E40;
+    BlurNode *p6e40 = &D_01B06E40;
     Obj6BE0 *p6be0 = &D_01B06BE0;
     ModelLight *p6d40 = &D_01B06D40;
     Obj70A0 *p70a0 = &D_01B070A0;
     Obj7140 *p7140 = &D_01B07140;
-    Obj5290 *p5290 = &D_01B05290;
+    ParticleTracker *p5290 = &D_01B05290;
     Node30 *p72b0 = &D_01B07280[1];
     Node30 *p72e0 = &D_01B07280[2];
     Node30 *p7310 = &D_01B07280[3];
@@ -226,7 +220,7 @@ void func_01B0B938(ArgB938 *arg)
     ParticleNode *p5190 = &D_01B05190;
     LinkedEffectNode *p51f0 = &D_01B051F0[0];
     LinkedEffectNode *p5240 = &D_01B051F0[1];
-    u8 *p52d0 = D_01B052D0;
+    ParticleTracker *p52d0 = &D_01B052D0;
     u8 *p7000 = D_01B07000;
     ComponentTransformNode *p7a60 = &D_01B077C0[2];
     ComponentTransformNode *p7e50 = &D_01B077C0[5];
@@ -308,14 +302,14 @@ retry:
             m50.particle.p40 = D_01B008B0;
             m50.particle.p48 = p6be0;
             func_01B0EDC0(&m50.particle);
-            m50.p.p0 = p5290;
-            m50.p.p4 = &D_01B00D40;
-            m50.p.p8 = p5130;
-            func_01B0D1B0(m);
-            m50.p.p0 = p52d0;
-            m50.p.p4 = &D_01B00D40;
-            m50.p.p8 = p5130;
-            func_01B0D1B0(m);
+            m50.tracker.node = p5290;
+            m50.tracker.parent = &D_01B00D40;
+            m50.tracker.particle = p5130;
+            func_01B0D1B0(&m->tracker);
+            m50.tracker.node = p52d0;
+            m50.tracker.parent = &D_01B00D40;
+            m50.tracker.particle = p5130;
+            func_01B0D1B0(&m->tracker);
             func_01B0AEF0(D_01B09E08, p5130, p5190, p51f0, p5240, p5290);
             s4->w2C = 0;
             s4->state++;
@@ -333,7 +327,7 @@ retry:
             p7280->vec20[3] = 0.08000000566244125f;
             m50.transform.object = &D_01B077C0[0];
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = D_01B00AC0;
+            m->transform.componentData = &D_01B00AC0;
             m50.transform.position = p7140;
             m50.transform.rotation = rotation;
             m50.transform.scale = p7280;
@@ -362,7 +356,7 @@ retry:
             }
             m50.transform.object = p7d00;
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = D_01B00AC0;
+            m->transform.componentData = &D_01B00AC0;
             p73a0->vec20[3] = 1.0f;
             m50.transform.position = p73a0;
             m50.transform.rotation = D_01B07760;
@@ -385,7 +379,7 @@ retry:
             }
             m->transform.object = p7bb0;
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = D_01B00AC0;
+            m->transform.componentData = &D_01B00AC0;
             p7370->vec20[3] = 1.0f;
             m->transform.position = p7370;
             m->transform.rotation = D_01B07760;
@@ -408,7 +402,7 @@ retry:
             func_01B14B40(m);
             m->transform.object = &D_01B077C0[1];
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = D_01B00AC0;
+            m->transform.componentData = &D_01B00AC0;
             p72b0->vec20[3] = 0.03f;
             p72b0->vec20[0] = 1.0f;
             p72b0->vec20[1] = 1.0f;
@@ -457,7 +451,7 @@ retry:
             func_01B14B40(m);
             m->transform.object = p7a60;
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = D_01B00AC0;
+            m->transform.componentData = &D_01B00AC0;
             p7310->vec20[3] = 0.048f;
             p7310->vec20[0] = 1.0f;
             p7310->vec20[1] = 1.0f;
@@ -500,7 +494,7 @@ retry:
             p7400->vec20[3] = 0.12f;
             m->transform.object = p7e50;
             m->transform.parent = D_01B00D00;
-            m->transform.componentData = D_01B00AC0;
+            m->transform.componentData = &D_01B00AC0;
             m->transform.position = D_01B06E00;
             m->transform.rotation = D_01B07760;
             m->transform.scale = p7400;
@@ -543,7 +537,6 @@ retry:
             /* fallthrough */
         case 51: {
             u8 *parent = D_01B00D00;
-            Msg50 *m = &m50;
             func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
             p7280->vec20[0] = 1.0f;
             p7280->vec20[1] = 1.0f;
@@ -558,14 +551,14 @@ retry:
             func_01B19338(&m50.animation);
             m50.resource.object = &D_01B09B30[0];
             m50.resource.parent = parent;
-            m50.resource.source = D_01B00AC0;
+            m50.resource.source = &D_01B00AC0;
             m50.resource.target = p7140;
             m50.resource.resource = D_01B00848;
             m50.resource.index = 2;
             func_01B18AC8(&m50.resource);
             m50.p.p0 = &D_01B09B30[0];
             m50.p.p4 = 0;
-            func_01B18A90(m);
+            func_01B18A90(&m50);
             s4->w2C = 0;
             s4->state++;
             break;
@@ -575,7 +568,6 @@ retry:
                 p7310->vec20[3] -= 0.001f;
             }
             if (s4->w2C >= 67) {
-                Msg50 *m = &m50;
                 D_01B09DE8 = 60;
                 D_01B09E20 = 30;
                 p73d0->vec20[0] = 1.0f;
@@ -600,7 +592,7 @@ retry:
                     ResourceNodeInit *message = &m50.resource;
                     message->object = &D_01B09B30[2];
                     message->parent = D_01B00D00;
-                    message->source = D_01B00AC0;
+                    message->source = &D_01B00AC0;
                     message->target = p5290;
                     message->resource = D_01B00848;
                     message->index = 5;
@@ -608,12 +600,12 @@ retry:
                 }
                 m50.p.p0 = &D_01B09B30[2];
                 m50.p.p4 = 0;
-                func_01B18A90(m);
+                func_01B18A90(&m50);
                 s4->state++;
             }
             break;
         case 53:
-            if (p5290->w38 & 1) {
+            if (p5290->flags & 1) {
                 m84 = p90c0;
                 func_01B19490(&m84);
                 m88 = p90c0;
@@ -630,12 +622,11 @@ retry:
             s4->state = 61;
             /* fallthrough */
         case 61: {
-            Msg50 *m = &m50;
             p73d0->vec20[0] = 1.0f;
             p73d0->vec20[1] = 1.0f;
             p73d0->vec20[2] = 1.0f;
             p73d0->vec20[3] = 0.28f;
-            func_002DD0B0(p7370->vec20, p5290->f20);
+            func_002DD0B0(p7370->vec20, p5290->position);
             p7bb0->position = p7370;
             m94 = p8fc0;
             func_01B19388(&m94);
@@ -659,9 +650,9 @@ retry:
                 message->index = 3;
                 func_01B18AC8(message);
             }
-            m->p.p0 = &D_01B09B30[1];
-            m->p.p4 = 0;
-            func_01B18A90(m);
+            m50.p.p0 = &D_01B09B30[1];
+            m50.p.p4 = 0;
+            func_01B18A90(&m50);
             s4->w2C = 0;
             s4->state++;
             break;
@@ -669,21 +660,21 @@ retry:
         case 62:
             if (s4->w2C >= 8) {
                 Msg50 *m = &m50;
-                m->p.p0 = p6e40;
-                m->p.p4 = &D_01B00D40;
-                m->p.p8 = p7370;
-                m->p.pC = D_01B00AC0;
-                func_01B0F318(m);
-                p6e40->channels.currentColor[0] = 64.0f;
-                p6e40->channels.currentColor[1] = 64.0f;
-                p6e40->channels.currentColor[2] = 64.0f;
-                p6e40->channels.currentColor[3] = 0.0f;
-                p6e40->channels.targetColor[0] = 128.0f;
-                p6e40->channels.targetColor[1] = 128.0f;
-                p6e40->channels.targetColor[2] = 128.0f;
-                p6e40->channels.targetColor[3] = 64.0f;
-                p6e40->channels.currentScalar = 1.0f;
-                p6e40->channels.targetScalar = 0.9f;
+                m->blur.object = p6e40;
+                m->blur.parent = &D_01B00D40;
+                m->blur.position = p7370;
+                m->blur.transform = &D_01B00AC0;
+                func_01B0F318(&m->blur);
+                p6e40->fade.currentColor[0] = 64.0f;
+                p6e40->fade.currentColor[1] = 64.0f;
+                p6e40->fade.currentColor[2] = 64.0f;
+                p6e40->fade.currentColor[3] = 0.0f;
+                p6e40->fade.targetColor[0] = 128.0f;
+                p6e40->fade.targetColor[1] = 128.0f;
+                p6e40->fade.targetColor[2] = 128.0f;
+                p6e40->fade.targetColor[3] = 64.0f;
+                p6e40->fade.currentScalar = 1.0f;
+                p6e40->fade.targetScalar = 0.9f;
                 m->colorFade.object = p6e40;
                 m->colorFade.mode = 0;
                 m->colorFade.colorRate = 1.0f / 29.0f;
@@ -729,42 +720,42 @@ retry:
             break;
         case 71:
             if (s4->w2C > 0) {
-                mA0 = p6e40;
-                func_01B0F970(&mA0);
-                mA4 = p6e40;
-                func_01B0F3A0(&mA4);
-                mA8 = p91c0;
-                func_01B19490(&mA8);
-                mAC = p91c0;
-                func_01B19388(&mAC);
-                mB0 = p8fc0;
-                func_01B19490(&mB0);
-                mB4 = p8fc0;
-                func_01B19388(&mB4);
-                mB8 = p5290;
-                func_01B0D358(&mB8);
-                mBC = p5290;
-                func_01B0D230(&mBC);
-                mC0 = p52d0;
-                func_01B0D358(&mC0);
-                mC4 = p52d0;
-                func_01B0D230(&mC4);
-                mC8 = p5130;
-                func_01B0F068(&mC8);
-                mCC = p5130;
-                func_01B0EE80(&mCC);
-                mD0 = p5190;
-                func_01B0F068(&mD0);
-                mD4 = p5190;
-                func_01B0EE80(&mD4);
-                mD8 = p51f0;
-                func_01B0F290(&mD8);
-                mDC = p51f0;
-                func_01B0F140(&mDC);
-                mE0 = p5240;
-                func_01B0F290(&mE0);
-                mE4 = p5240;
-                func_01B0F140(&mE4);
+                blurDetach = p6e40;
+                func_01B0F970(&blurDetach);
+                blurAfterDetach = p6e40;
+                func_01B0F3A0(&blurAfterDetach);
+                animationDetach = p91c0;
+                func_01B19490(&animationDetach);
+                animationAfterDetach = p91c0;
+                func_01B19388(&animationAfterDetach);
+                previousAnimationDetach = p8fc0;
+                func_01B19490(&previousAnimationDetach);
+                previousAnimationAfterDetach = p8fc0;
+                func_01B19388(&previousAnimationAfterDetach);
+                trackerDetach = p5290;
+                func_01B0D358(&trackerDetach);
+                trackerAfterDetach = p5290;
+                func_01B0D230(&trackerAfterDetach);
+                secondTrackerDetach = p52d0;
+                func_01B0D358(&secondTrackerDetach);
+                secondTrackerAfterDetach = p52d0;
+                func_01B0D230(&secondTrackerAfterDetach);
+                particleDetach = p5130;
+                func_01B0F068(&particleDetach);
+                particleAfterDetach = p5130;
+                func_01B0EE80(&particleAfterDetach);
+                secondParticleDetach = p5190;
+                func_01B0F068(&secondParticleDetach);
+                secondParticleAfterDetach = p5190;
+                func_01B0EE80(&secondParticleAfterDetach);
+                linkedDetach = p51f0;
+                func_01B0F290(&linkedDetach);
+                linkedAfterDetach = p51f0;
+                func_01B0F140(&linkedAfterDetach);
+                secondLinkedDetach = p5240;
+                func_01B0F290(&secondLinkedDetach);
+                secondLinkedAfterDetach = p5240;
+                func_01B0F140(&secondLinkedAfterDetach);
                 s4->state++;
             }
             break;
