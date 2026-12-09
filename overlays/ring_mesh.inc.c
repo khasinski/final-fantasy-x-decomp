@@ -261,14 +261,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         for (j = 0; j < 32; j++, k++) {
             P2Prim *pr = &out->prim[i * 32 + j];
 
-            pr->normal[0] = k;
-            pr->vertex[0] = k;
-            pr->vertex[1] = k + 1;
-            pr->vertex[2] = k + 33;
-            pr->vertex[3] = k + 34;
-            pr->normal[1] = k + 1;
-            pr->normal[2] = k + 33;
-            pr->normal[3] = k + 34;
+            pr->vertex[0] = pr->normal[0] = k;
+            pr->vertex[1] = pr->normal[1] = k + 1;
+            pr->vertex[2] = pr->normal[2] = k + 33;
+            pr->vertex[3] = pr->normal[3] = k + 34;
             /* The retail loop discards its radial alpha before the four stores. */
             pr->rgba[0] = 0x80808080;
             pr->rgba[1] = 0x80808080;
@@ -276,16 +272,16 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             pr->rgba[3] = 0x80808080;
             {
                 float u0, v0, u1, v1, u2, v2, u3, v3;
-                u0 = c0 * t;
-                v0 = s0 * t;
                 u2 = c1 * t;
                 v2 = s1 * t;
+                u0 = c0 * t;
+                v0 = s0 * t;
                 r += wv->dr;
                 t += r;
-                u1 = c0 * t;
-                v1 = s0 * t;
                 u3 = c1 * t;
                 v3 = s1 * t;
+                u1 = c0 * t;
+                v1 = s0 * t;
                 pr->uv[0][0] = ring_texcoord(u0, horizontalExtent, ox, sc);
                 pr->uv[0][1] = ring_texcoord(v0, ky, oy, sc);
                 pr->uv[2][0] = ring_texcoord(u2, horizontalExtent, ox, sc);
