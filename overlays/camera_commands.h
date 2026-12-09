@@ -21,6 +21,11 @@ typedef struct {
 
 typedef struct {
     void *object;
+    void *target;
+} CameraTarget;
+
+typedef struct {
+    void *object;
     const float *vector;
 } CameraVectorCommand;
 

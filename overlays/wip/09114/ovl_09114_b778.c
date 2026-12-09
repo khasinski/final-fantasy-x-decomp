@@ -69,7 +69,9 @@ typedef struct {
 } RotationNode;
 
 
+
 typedef union {
+    CameraTarget target;
     CameraVectorCommand vectorCommand;
     CameraAngularAxes angularAxes;
     CameraLinearAxes linearAxes;
@@ -156,12 +158,12 @@ extern void func_002DD0B0(void *, void *);
 
 extern void func_01B10838(void *);
 extern void func_01B10C80(void *);
-extern void func_01B10CE8(void *);
-extern void func_01B10D08(void *);
+extern void func_01B10CE8(CameraTarget *);
+extern void func_01B10D08(CameraTarget *);
 extern void func_01B10D28(CameraVectorCommand *);
 extern void func_01B10D48(CameraVectorCommand *);
 extern void func_01B10D68(CameraVectorCommand *);
-extern void func_01B10D88(void *);
+extern void func_01B10D88(CameraValue *);
 extern void func_01B10DA0(CameraValue *);
 extern void func_01B10DB8(CameraAngularAxes *);
 extern void func_01B10F48(CameraAngle *);
@@ -354,9 +356,9 @@ void ovl_09114_b778(ArgB778 *update)
             message->value = 0.0f;
             func_01B10DA0(message);
         }
-        work.withVector.command.p.p4 = &D_01B04C80[2];
-        work.withVector.command.p.p0 = &D_01B043B0;
-        func_01B10CE8(&work.withVector.command);
+        work.withVector.command.target.target = &D_01B04C80[2];
+        work.withVector.command.target.object = &D_01B043B0;
+        func_01B10CE8(&work.withVector.command.target);
         work.withVector.vector[1] = -16.0f;
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
@@ -505,10 +507,10 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->position[1] = -10.0f;
         p4d70->position[2] = 120.0f;
         p4d70->position[3] = 1.0f;
-        work.withVector.command.p.p4 = p4d70;
+        work.withVector.command.target.target = p4d70;
         p4d70->position[0] = 0.0f;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10D08(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        func_01B10D08(&work.withVector.command.target);
         {
             CameraAngularAxes *message = &work.withVector.command.angularAxes;
             message->angles = vec60;
@@ -694,12 +696,12 @@ void ovl_09114_b778(ArgB778 *update)
             message->object = p43b0;
             func_01B10DA0(message);
         }
-        work.withVector.command.p.p4 = 0;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10D08(&work.withVector.command);
-        work.withVector.command.p.p4 = 0;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10CE8(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = 0;
+        func_01B10D08(&work.withVector.command.target);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = 0;
+        func_01B10CE8(&work.withVector.command.target);
         position.components[0] = 0.0f;
         position.components[1] = 2.5f;
         position.components[2] = 0.0f;
@@ -789,9 +791,9 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B10DA0(&work.withVector.command.cameraValue);
-        work.withVector.command.p.p4 = p4d70;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10D08(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = p4d70;
+        func_01B10D08(&work.withVector.command.target);
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->position = position.components;
@@ -834,13 +836,13 @@ void ovl_09114_b778(ArgB778 *update)
             func_01B11120(message);
         }
         p43b0->w130 &= ~8;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = 0;
-        func_01B10CE8(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = 0;
+        func_01B10CE8(&work.withVector.command.target);
         func_002DCE08(position.components, p5600->matrix, t18);
-        work.withVector.command.p.p4 = 0;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10D88(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.0f;
+        func_01B10D88(&work.withVector.command.cameraValue);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->object = p43b0;
@@ -861,9 +863,9 @@ void ovl_09114_b778(ArgB778 *update)
             message->value = 0.0f;
             func_01B10DA0(message);
         }
-        work.withVector.command.p.p4 = p4d70;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10D08(&work.withVector.command);
+        work.withVector.command.target.target = p4d70;
+        work.withVector.command.target.object = p43b0;
+        func_01B10D08(&work.withVector.command.target);
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->object = p43b0;
@@ -958,9 +960,9 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B10DA0(&work.withVector.command.cameraValue);
-        work.withVector.command.p.p4 = p4d70;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10D08(&work.withVector.command);
+        work.withVector.command.target.target = p4d70;
+        work.withVector.command.target.object = p43b0;
+        func_01B10D08(&work.withVector.command.target);
         {
             CameraLinearAxes *message = &work.withVector.command.linearAxes;
             message->values = position.components;

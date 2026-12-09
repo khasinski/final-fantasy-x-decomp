@@ -1,14 +1,9 @@
-#include "common.h"
+#include "../../camera_commands.h"
 
-typedef struct {
-    u8 *obj;
-    void *val;
-} Arg0CE8;
-
-void func_01B10CE8(Arg0CE8 *a)
+void func_01B10CE8(CameraTarget *a)
 {
-    u32 v = (u32)a->val;
-    a = (Arg0CE8 *)a->obj;
+    u32 v = (u32)a->target;
+    a = (CameraTarget *)a->object;
     if (v != 0) {
         *(u32 *)((u8 *)a + 0x128) = v;
     } else {
@@ -16,10 +11,10 @@ void func_01B10CE8(Arg0CE8 *a)
     }
 }
 
-void func_01B10D08(Arg0CE8 *a)
+void func_01B10D08(CameraTarget *a)
 {
-    u32 v = (u32)a->val;
-    a = (Arg0CE8 *)a->obj;
+    u32 v = (u32)a->target;
+    a = (CameraTarget *)a->object;
     if (v != 0) {
         *(u32 *)((u8 *)a + 0x12C) = v;
     } else {
