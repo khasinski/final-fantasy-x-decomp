@@ -24,33 +24,7 @@ float func_002E94A0(float y, float x);
 void *func_002EF0D0(void *dst, int c, int n);
 int func_002CD590(void *prim, void *ctx);
 
-typedef struct P9Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) P9Vec;
-
-/* Keyframe stream: header, then 8-byte entries from +0x10. */
-typedef struct P9MotKey {
-    s16 ofs;    /* primitive offset from the stream start */
-    s16 dur;    /* frame duration (x0x200 per tick) */
-    s8 flags;   /* 0x80: loop at the end */
-    u8 pad[3];
-} P9MotKey;
-
-typedef struct P9MotData {
-    u8 pad0[6];
-    s16 count;
-    u8 pad8[8];
-    P9MotKey key[1];
-} P9MotData;
-
-/* Animated primitive header (shared by both F11 object kinds). */
-typedef struct P9MotHead {
-    P9MotData *data;
-    int active;
-    s16 frame;
-    s16 timer;
-    u8 pad[4];
-} P9MotHead;
+#include "p9_motion_types.h"
 
 /* Global primitive context submitted to func_002CD590 (one per overlay, D_01B007A0 in file09053). */
 typedef struct P9MotCtx {

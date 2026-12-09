@@ -1,30 +1,15 @@
 /* Update four rotating beam segments along the moving centerline. */
 #include "vu0.h"
+#include "../../animated_trail.h"
 
 typedef float Matrix[4][4];
 typedef struct {
-    s16 offset, duration;
-    s8 flags;
-    u8 pad[3];
-} BeamFrame;
-typedef struct {
-    u8 pad00[6];
-    s16 count;
-    u8 pad08[8];
-    BeamFrame frames[1];
-} BeamAnimation;
-typedef struct {
-    BeamAnimation *animation;
-    int playing;
-    s16 frame, remaining;
-    u8 pad0c[4];
+    P9MotHead player;
     float position[4];
     u32 color;
     float scale;
     u8 pad28[8];
-    u8 trail[0x228];
-    int strength;
-    u8 pad25c[4];
+    AnimatedTrail trail;
     float angle;
     u8 pad264[12];
 } BeamSegment;
@@ -53,7 +38,8 @@ extern float func_01B04BF0(float, float, float, float);
 extern float func_01B04C80(float, float, float, float, float, float);
 extern void func_01B04E38(float out[3], float from[3], float to[3]);
 extern void func_01B05060(Matrix transform, float rotation[3]);
-extern void func_01B02EB8(void *, void *), func_01B05730(void *, void *, void *);
+extern void func_01B02EB8(void *, void *);
+extern void func_01B05730(AnimatedTrail *, P9Vec *, P9Vec *);
 extern void func_01B03A88(void *, void *), func_01B03E28(void *);
 extern int func_01B038E8(void *);
 
@@ -109,7 +95,7 @@ void func_01B00F30(void *task)
         cursor = seg;
         for (; i >= 0; seg++, i--, cursor++) {
             BeamSegment *active = cursor;
-            BeamFrame *frame;
+            P9MotKey *frame;
             /* DEBT(REG): Keep the segment position in $20 across the transform and trail callbacks. */
             register float *point __asm__("$20");
             float angle = active->angle + step;
@@ -140,32 +126,32 @@ void func_01B00F30(void *task)
             func_002DCE08(object[3], projection, active->position);
             func_002DCE38(object, view, object);
 
-            frame = &seg->animation->frames[seg->frame];
-            if (seg->playing && (seg->remaining -= 512) <= 0) {
-                if (++seg->frame >= seg->animation->count) {
+            frame = &seg->player.data->key[seg->player.frame];
+            if (seg->player.active && (seg->player.timer -= 512) <= 0) {
+                if (++seg->player.frame >= seg->player.data->count) {
                     if (frame->flags & 0x80)
-                        seg->frame = 0;
+                        seg->player.frame = 0;
                     else {
-                        seg->frame--;
-                        seg->playing = 0;
+                        seg->player.frame--;
+                        seg->player.active = 0;
                         goto draw;
                     }
                 }
-                frame = &seg->animation->frames[seg->frame];
-                seg->remaining = frame->duration;
+                frame = &seg->player.data->key[seg->player.frame];
+                seg->player.timer = frame->dur;
             }
 draw:
-            D_01B007A0.packet = func_002CD590((u8 *)seg->animation + frame->offset, &D_01B007A0);
-            func_01B05730(seg->trail, scale, point);
+            D_01B007A0.packet = func_002CD590((u8 *)seg->player.data + frame->ofs, &D_01B007A0);
+            func_01B05730(&seg->trail, (P9Vec *)scale, (P9Vec *)point);
         }
         func_01B03A88(D_01B05B60, position);
-        /* DEBT(ORDER): Preserve the packet-state dependency between the two draw calls. */
+        /* DEBT(ORDER): Keep the copied beam position in sequence state before the sound/event step. */
         __asm__ volatile("" : : "m"(D_01B05B60[0]));
         func_01B038E8(D_01B05B60);
-    } else if (seg->strength > 0) {
+    } else if (seg->trail.steps > 0) {
         for (i = 0; i < 4; i++, seg++) {
-            seg->strength /= 2;
-            func_01B05730(seg->trail, scale, seg->position);
+            seg->trail.steps /= 2;
+            func_01B05730(&seg->trail, (P9Vec *)scale, (P9Vec *)seg->position);
         }
     } else {
         func_01B03E28(task);

@@ -18,7 +18,8 @@ def run(args):
     for name in ("01B05B58", "01B007A0", "01B05B60"):
         header += f"#define STORAGE_{name} D_{name}\n"
     EE.compare(9053, args, 0xF30, 1268, header, source, "UPDATE_BEAM", set(),
-               HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11)
+               HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11,
+               cflags=("-Ioverlays/wip/09053",))
 
 
 if __name__ == "__main__":
