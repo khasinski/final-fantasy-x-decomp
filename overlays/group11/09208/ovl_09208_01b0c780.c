@@ -54,9 +54,9 @@ void func_01B0C780(MsgC780 *a0)
     void *m2[1];
     ObjC780 *s7 = a0->obj;
     u8 *base = s7->f1C;
-    register u32 state __asm__("$5") = s7->state;
+    u32 state = s7->state;
+    /* DEBT(REG): Retail compares the state with 20 held in v1. */
     register u32 k20 __asm__("$3") = 20;
-    __asm__("" : "+r"(k20));
 
     if (state == k20) {
         goto case_20;
@@ -131,6 +131,7 @@ case_21:
                 if (((s7->f34 >> i) & 1) && *(s16 *)(s6 + 0x284) != 0) {
                     u8 *s0 = D_01B09260 + i * 0x30;
                     u8 *s1 = D_01B09260 + 0x180 + i * 0x30;
+                    /* DEBT(REG): Retail scales the index by 0x150 in s2, then adds the D_01B0A040 base. */
                     register int off2 __asm__("$18") = i * 0x150;
                     u8 *s2 = off2 + D_01B0A040;
                     u8 *pB0C0 = D_01B0B0C0 + (i << 8);
@@ -144,7 +145,6 @@ case_21:
                     u.m0[1] = s0 + 0x20;
                     func_01B13BB0(u.m0);
                     stride = 0x38;
-                    __asm__("" : "+r"(stride));
 
                     *(float *)(s0 + 0x24) -= 1.0f;
                     *(float *)(s0 + 0x2C) = 1.0f;
@@ -157,28 +157,32 @@ case_21:
                     *(float *)(s1 + 0x24) = 1.0f;
                     *(float *)(s1 + 0x28) = 1.0f;
                     {
-                        register float w __asm__("$f0") = MsGetChrWidth(*(int *)(s6 + 0x54));
-                        register float inv60 __asm__("$f1") = (1.0f / 60.0f);
-                        register Msg6C780 *p __asm__("$3");
-                        register u8 *d560 __asm__("$6");
-                        register Msg6C780 *a0_p __asm__("$4");
+                        float w = MsGetChrWidth(*(int *)(s6 + 0x54));
+                        float inv60 = (1.0f / 60.0f);
+                        Msg6C780 *p;
+                        u8 *d560;
+                        Msg6C780 *a0_p;
+                        /* DEBT(ORDER): Keep the returned width and 1/60 in FPRs before writing the new message. */
                         __asm__("" : "+f"(w), "+f"(inv60) : : "memory");
                         p = &u.s.m1;
                         u.s.m1.w[0] = s2;
-                        __asm__("" : "+f"(inv60) : "m"(u.s.m1.w[0]) : "$6");
                         w = w * inv60;
                         {
-                            register u8 *ab0 __asm__("$2") = D_01B00AB0;
-                            __asm__("" : "+f"(w) : "r"(ab0) : "$6");
+                            u8 *ab0 = D_01B00AB0;
+                            /* DEBT(ORDER): Keep the scaled width live and reserve a2 for D_01B09560 after the word-2 store. */
+                            __asm__("" : "+f"(w) : : "$6");
                             p->w[2] = ab0;
                         }
-                        __asm__("" : "+f"(w) : "m"(p->w[2]) : "$2", "$4", "$5");
+                        /* DEBT(ORDER): Keep the width live past the word-2 store and exclude v0/a1 from the next address calculation. */
+                        __asm__("" : "+f"(w) : "m"(p->w[2]) : "$2", "$5");
                         u.s.m1.w[3] = s0;
                         d560 = D_01B09560;
-                        __asm__("" : "+r"(d560), "+r"(p), "+f"(w) : "m"(u.s.m1.w[3]), "r"(s0));
+                        /* DEBT(ORDER): Keep the message base live through the word-3 store before writing the scaled width. */
+                        __asm__("" : "+r"(p) : "m"(u.s.m1.w[3]));
                         *(float *)(s1 + 0x2C) = w;
                         a0_p = p;
-                        __asm__("" : "+r"(d560), "+r"(a0_p), "+r"(p) : "m"(*(float *)(s1 + 0x2C)), "r"(s0) : "memory");
+                        /* DEBT(ORDER): Keep the width store before the final link fields, with the message base live for word 1. */
+                        __asm__("" : "+r"(p) : : "memory");
                         u.s.m1.w[5] = s1;
                         p->w[1] = D_01B00CF0;
                         u.s.m1.w[4] = d560;
@@ -201,6 +205,7 @@ case_21:
                     u.m0[5] = (void *)4;
                     func_01B1B718(u.m0);
 
+                    /* DEBT(ORDER): Retail recomputes the 0x38-stride record address for the second callback. */
                     __asm__("" : "+r"(stride));
                     u.m0[0] = (u8 *)s7 + i * stride + 0x38;
                     u.m0[1] = 0;
