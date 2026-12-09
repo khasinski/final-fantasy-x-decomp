@@ -1,14 +1,15 @@
 #include "common.h"
+#include "../../three_pass_mesh_state.h"
 #include "vu0.h"
 
 extern u8 D_01B0BF48[];
-extern u8 *D_01B0C0B0;
+extern MeshEffect09630 *D_01B0C0B0;
 extern u8 D_01B11810[];
 
 extern void func_01B02538(void);
 extern void func_01B06478(void *, void *);
 extern void func_002DD128(void *);
-extern void func_002DD3C0(void *, void *, void *);
+extern void func_002DD3C0(void *, void *, float *);
 extern void func_002DCE38(void *, void *, void *);
 extern void *func_002B49A0(void *, s32, s32);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
@@ -24,8 +25,8 @@ void func_01B04200(void) {
     float m0[16];
     float m1[16];
     float m2[16];
-    u8 *s2 = D_01B0C0B0;
-    float *p = (float *)(s2 + 0x9B4);
+    MeshEffect09630 *s2 = D_01B0C0B0;
+    float *p = &s2->mesh.reflectionRotation[1];
     float ang;
     s32 i;
 
@@ -43,22 +44,22 @@ void func_01B04200(void) {
     m0[10] = 0.002f;
     m0[5] = 0.002f;
     m0[0] = 0.002f;
-    func_002DD3C0(m0, m0, s2 + 0x81D0);
-    MMI_COPY_LQ_A3(&m0[12], s2 + 0x81E0);
+    func_002DD3C0(m0, m0, s2->mesh.modelRotation);
+    MMI_COPY_LQ_A3(&m0[12], s2->mesh.modelPosition);
     MMI_COPY_SQ_A3(&m0[12]);
     func_002DCE38(m0, m2, m0);
     func_002DCE38(m0, m1, m0);
 
     for (i = 0; i < 20; i++) {
         void *q = func_002B49A0(D_01B11810, 4, i);
-        func_01B01840(q, m0, D_01B0C0B0 + 0x9D0 + i * 0x600, 0x50, 0x80, 0x20);
+        func_01B01840(q, m0, D_01B0C0B0->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }
 
 void func_01B04380(void) {
     float sp0[4];
     float sp10[4];
-    u8 *s1 = D_01B0C0B0;
+    u8 *s1 = (u8 *)D_01B0C0B0;
     void *s0;
 
     func_01B07B38(D_01B0BF48, s1 + 0x390);

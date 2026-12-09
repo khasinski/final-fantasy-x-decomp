@@ -52,6 +52,8 @@ if __name__ == "__main__":
         tmp = Path(name)
         for cid, offset in ((9206, 0x1a90), (9630, 0x1840)):
             verify(cid, offset, tmp)
-        run("cc", "-O2", "-Iinclude", "-Wno-int-to-pointer-cast", "-Wno-pointer-to-int-cast",
-            HERE / "packets.c", "-o", tmp / "packets")
-        print(run(tmp / "packets"), end="")
+        for cid in (9206, 9630):
+            flags = ["-DTEST_09630"] if cid == 9630 else []
+            run("cc", "-O2", "-Iinclude", "-Wno-int-to-pointer-cast", "-Wno-pointer-to-int-cast",
+                *flags, HERE / "packets.c", "-o", tmp / "packets")
+            print(f"{cid:05d}: {run(tmp / 'packets')}", end="")

@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "../three_pass_mesh_state.h"
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
 typedef union {
@@ -27,13 +28,13 @@ extern void func_002DA610(int, int);
 extern void *func_002DB6D8(int);
 extern void func_002DBA28(void *, int);
 extern void func_002DD128(Matrix);
-extern void func_002DD3C0(Matrix, Matrix, void *);
+extern void func_002DD3C0(Matrix, Matrix, float *);
 extern void *GET_VIEW(int);
 extern void func_002DD0C0(Matrix, void *);
 extern void func_002DCE38(Matrix, Matrix, Matrix);
 extern int func_002DD9F8(Vec, Vec, Vec);
 extern unsigned long *op_oef2_a_get(void *, int, int);
-extern u8 *EFFECT;
+extern MESH_EFFECT_TYPE *EFFECT;
 extern u8 TEXTURES[];
 extern unsigned long D_006F2CE0[];
 static inline void ad(Qword *q, unsigned long value, unsigned long reg) {
@@ -120,7 +121,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     Qword *setup = (Qword *)0x70000000, *base;
     Group *g;
     ShortVec *positions, *normals;
-    u8 *fx;
+    MESH_EFFECT_TYPE *fx;
     void *camera, *ch;
     int left, j;
     func_002DA610(0, 0);
@@ -144,10 +145,10 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     st[2] = 1;
     st[3] = 0;
     func_002DD128(axis);
-    func_002DD3C0(axis, axis, fx + ROTATION);
+    func_002DD3C0(axis, axis, fx->mesh.axisRotation);
     camera = GET_VIEW(0);
     func_002DD128(env);
-    func_002DD3C0(env, env, fx + ROTATION + 16);
+    func_002DD3C0(env, env, fx->mesh.reflectionRotation);
     func_002DD0C0(view, camera);
     view[3][0] = view[3][1] = view[3][2] = 0;
     func_002DCE38(env, env, view);

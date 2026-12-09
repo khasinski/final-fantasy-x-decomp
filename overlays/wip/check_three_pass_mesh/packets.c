@@ -18,9 +18,14 @@ static void vu_op(const char *op);
 #define VU0_LQC2(n, o, p) memcpy(vf[n], (char *)(p) + o, 16)
 #define VU0_SQC2(n, o, p) memcpy((char *)(p) + o, vf[n], 16)
 #define VU0_QMTC2(n, b) memcpy(&vf[n][0], &(b), 4)
+#ifdef TEST_09630
+#include "../09630/ovl_09630_draw_three_pass_mesh.c"
+#else
 #include "../09206/ovl_09206_draw_three_pass_mesh.c"
-static u8 fx[0x1000];
-u8 *EFFECT = fx;
+#endif
+static MESH_EFFECT_TYPE fx;
+MESH_EFFECT_TYPE *EFFECT = &fx;
+static int rotationCalls;
 u8 TEXTURES[1];
 unsigned long D_006F2CE0[16];
 static unsigned long reftex = 0x0fedcba987654321UL;
@@ -60,9 +65,15 @@ void func_002DD128(Matrix m) {
     for (int i = 0; i < 4; i++)
         m[i][i] = 1;
 }
-void func_002DD3C0(Matrix m, Matrix src, void *rot) {
+void func_002DD3C0(Matrix m, Matrix src, float *rot) {
     assert(m == src);
-    assert(rot == fx + ROTATION || rot == fx + ROTATION + 16);
+    unsigned offset = (u8 *)rot - (u8 *)&fx;
+#ifdef TEST_09630
+    assert(offset == (rotationCalls ? 0x9B0 : 0x9A0));
+#else
+    assert(offset == (rotationCalls ? 0xA10 : 0xA00));
+#endif
+    rotationCalls++;
 }
 void *GET_VIEW(int n) {
     assert(!n);
@@ -180,9 +191,9 @@ int main(void) {
                     }
                     g = (Group *)f;
                 }
-                faces = setup = submitted = texCalls = 0;
+                faces = setup = submitted = texCalls = rotationCalls = 0;
                 DRAW_THREE_PASS_MESH(&payload.m, m, uv, 80, 128, 32);
-                assert(faces == n * groups && setup == 2 && submitted == faces - (faces + 2) / 4 &&
+                assert(rotationCalls == 2 && faces == n * groups && setup == 2 && submitted == faces - (faces + 2) / 4 &&
                        texCalls == faces);
                 cases++;
             }
