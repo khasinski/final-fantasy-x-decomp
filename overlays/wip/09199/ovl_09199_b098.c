@@ -577,10 +577,10 @@ next_chr:
         fm20 = -20.0f;
         f15 = 15.0f;
         p7220->f30[1] = fm20;
-        p71d0->position[1] = 0.0f;
         p7420->coord[1] = -1.0f;
         p7220->f30[0] = 0.0f;
         p71d0->position[0] = 0.0f;
+        p71d0->position[1] = 0.0f;
         p7420->coord[0] = f15;
         p7220->f30[2] = 0.0f;
         p71d0->position[2] = -50.0f;
