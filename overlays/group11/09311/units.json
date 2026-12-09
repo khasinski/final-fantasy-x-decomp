@@ -140,5 +140,34 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09311_mesh_draw.c",
+    "containers": [
+      9311
+    ],
+    "text_start": "0x01B00C48",
+    "text_end": "0x01B01A44",
+    "functions": 1,
+    "discovered_code_bytes": 3580,
+    "syms": {
+      "func_01B00BE0": "0x01B00BE0",
+      "func_01B03E40": "0x01B03E40",
+      "func_01B05B78": "0x01B05B78",
+      "dpcmp": "0x002EC198"
+    },
+    "container_layouts": [
+      {
+        "cid": 9311,
+        "text_start": "0x01B00C48",
+        "text_end": "0x01B01A44",
+        "syms": {
+          "func_01B00BE0": "0x01B00BE0",
+          "func_01B03E40": "0x01B03E40",
+          "func_01B05B78": "0x01B05B78",
+          "dpcmp": "0x002EC198"
+        }
+      }
+    ]
   }
 ]
