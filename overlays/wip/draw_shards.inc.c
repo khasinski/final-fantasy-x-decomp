@@ -139,8 +139,8 @@ static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
      * to the low word for signed conversion to an ordering-table bucket. */
     MMI_OP3("paddw", a, a, b);
     MMI_OP3("paddw", a, a, c);
-    MMI_OP2("pexew", depth, a);
-    depth /= 0x9000;
+    MMI_OP2("pexew", a, a);
+    MMI_PDIVW_LOW(depth, a, 0x9000);
     {
         u_long128 chain = scratch->tag[0].q;
         u_long128 gif = scratch->tag[1].q;

@@ -138,6 +138,10 @@
 #define MMI_OP2V(name, d, a) __asm__ volatile("" name " %0, %1" : "=r"(d) : "r"(a))
 #define MMI_IN2V(name, a, b) __asm__ volatile("" name " %0, %1" : : "r"(a), "r"(b))
 #define MMI_OUT1V(name, d) __asm__ volatile("" name " %0" : "=r"(d))
+/* PDIVW divides the two even signed word lanes. Expose the low quotient and
+ * describe both remainders and the unused high-lane quotient to the compiler. */
+#define MMI_PDIVW_LOW(quotient, numerator, divisor) \
+    __asm__("pdivw %1, %2" : "=l"(quotient) : "r"(numerator), "r"(divisor) : "hi", "hi1", "lo1")
 /* `sq v, off(p)` of a 128-bit register value as a volatile statement (one instruction; stays in place between other
  * asm statements and out of branch delay slots) */
 #define MMI_SQV(v, off, p) __asm__ volatile("sq %0, " #off "(%1)" : : "r"(v), "r"(p) : "memory")
