@@ -296,6 +296,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     }
     p = first;
     s->packet = list->packet;
+    /* DEBT(ORDER): Store the packet cursor in scratch before loading the shard count. */
+    __asm__ volatile("" : : "m"(s->packet));
     count = set->count;
     s->drawn = 0;
     s->count = count;
