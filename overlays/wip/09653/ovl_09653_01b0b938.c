@@ -1,3 +1,5 @@
+#include "../../model_light_fade.h"
+#include "../../color_and_scalar_fade.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
 #include "../../particle_node_init.h"
@@ -31,17 +33,6 @@ typedef struct {
     float f64;
 } Obj6E40;
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} Fog6D40;
 
 typedef struct {
     u8 pad00[0x20];
@@ -97,7 +88,7 @@ extern LinkedEffectNode D_01B051F0[2];
 extern Obj5290 D_01B05290;
 extern u8 D_01B052D0[];
 extern Obj6BE0 D_01B06BE0;
-extern Fog6D40 D_01B06D40;
+extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
 extern Obj6E40 D_01B06E40;
 extern ColorTransition D_01B06F40;
@@ -138,7 +129,7 @@ extern void func_01B0F290(void *);
 extern void func_01B0F318(void *);
 extern void func_01B0F3A0(void *);
 extern void func_01B0F970(void *);
-extern void func_01B0F9D8(void *);
+extern void func_01B0F9D8(ColorAndScalarFade *);
 extern void func_01B0FA60(void *);
 extern void func_01B0FCA8(ColorTransitionMessage *);
 typedef struct {
@@ -151,7 +142,7 @@ extern void func_01B10BE0(BonePositionMessage *);
 extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B11188(void *);
 extern void func_01B11290(void *);
-extern void func_01B14098(void *);
+extern void func_01B14098(LightFadeWithAlpha *);
 extern void func_01B14B40(void *);
 extern void func_01B15010(void *);
 extern void func_01B16360(ComponentTransformInit *);
@@ -184,12 +175,8 @@ typedef union {
         u8 b5;
     } e8;
     ColorTransitionMessage color;
-    struct {
-        void *p0;
-        s32 w4;
-        float f8;
-        float fC;
-    } d8;
+    ColorAndScalarFade colorFade;
+    LightFadeWithAlpha lightFade;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
     ParticleNodeInit particle;
@@ -239,7 +226,7 @@ void func_01B0B938(ArgB938 *arg)
     ColorTransition *p6f40 = &D_01B06F40;
     Obj6E40 *p6e40 = &D_01B06E40;
     Obj6BE0 *p6be0 = &D_01B06BE0;
-    Fog6D40 *p6d40 = &D_01B06D40;
+    ModelLight *p6d40 = &D_01B06D40;
     Obj70A0 *p70a0 = &D_01B070A0;
     Obj7140 *p7140 = &D_01B07140;
     Obj5290 *p5290 = &D_01B05290;
@@ -713,11 +700,11 @@ retry:
                 p6e40->f3C = 64.0f;
                 p6e40->f60 = 1.0f;
                 p6e40->f64 = 0.9f;
-                m->d8.p0 = p6e40;
-                m->d8.w4 = 0;
-                m->d8.f8 = 1.0f / 29.0f;
-                m->d8.fC = 1.0f / 29.0f;
-                func_01B0F9D8(m);
+                m->colorFade.object = p6e40;
+                m->colorFade.mode = 0;
+                m->colorFade.colorRate = 1.0f / 29.0f;
+                m->colorFade.scalarRate = 1.0f / 29.0f;
+                func_01B0F9D8(&m->colorFade);
                 s4->w2C = 0;
                 s4->state++;
             }
@@ -818,18 +805,18 @@ retry:
         case 73:
             if (s4->w2C >= 75) {
                 Msg50 *m = &m50;
-                p6d40->f6C = 1.0f;
-                p6d40->f68 = 1.0f;
-                p6d40->f64 = 1.0f;
-                p6d40->f60 = 1.0f;
-                p6d40->f38 = 1.0f;
-                p6d40->f34 = 1.0f;
-                p6d40->f30 = 1.0f;
-                m->d8.p0 = p6d40;
-                m->d8.w4 = 0;
-                m->d8.f8 = 0.1f;
-                m->d8.fC = 1.0f;
-                func_01B14098(m);
+                p6d40->factors[3] = 1.0f;
+                p6d40->factors[2] = 1.0f;
+                p6d40->factors[1] = 1.0f;
+                p6d40->factors[0] = 1.0f;
+                p6d40->color[2] = 1.0f;
+                p6d40->color[1] = 1.0f;
+                p6d40->color[0] = 1.0f;
+                m->lightFade.fade.object = p6d40;
+                m->lightFade.fade.mode = 0;
+                m->lightFade.fade.rate = 0.1f;
+                m->lightFade.alpha = 1.0f;
+                func_01B14098(&m->lightFade);
                 s4->state++;
             }
             break;
@@ -853,6 +840,6 @@ retry:
             break;
     }
 
-    s4->w2C++;
-    s4->w28++;
+    s4->w2C = (s32)((u32)s4->w2C + 1U);
+    s4->w28 = (s32)((u32)s4->w28 + 1U);
 }

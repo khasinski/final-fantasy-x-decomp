@@ -1,3 +1,4 @@
+#include "../../model_light_fade.h"
 #include "../../color_transition.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../character_node_init.h"
@@ -32,17 +33,6 @@ typedef struct {
     float f64;
 } Obj6E30;
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} Fog6D30;
 
 typedef struct {
     u8 pad00[0x20];
@@ -95,7 +85,7 @@ extern Obj5280 D_01B05280;
 extern u8 D_01B052C0[];
 extern u8 D_01B05440[];
 extern Obj6BD0 D_01B06BD0;
-extern Fog6D30 D_01B06D30;
+extern ModelLight D_01B06D30;
 extern u8 D_01B06DF0[];
 extern Obj6E30 D_01B06E30;
 extern ColorTransition D_01B06F30;
@@ -152,12 +142,6 @@ extern void func_01B11BC0(void *);
 extern void func_01B11CC8(void *);
 extern void func_01B148C0(void *);
 extern void func_01B149F0(void *);
-typedef struct {
-    Fog6D30 *object;
-    s32 mode;
-    float rate;
-    float alpha;
-} LightFadeWithAlpha;
 
 extern void func_01B14AD0(LightFadeWithAlpha *);
 extern void func_01B15578(void *);
@@ -241,7 +225,7 @@ void func_01B0C000(ArgC000 *arg)
     Node30 *center = &D_01B07270[4];
     Node30 *p73c0 = center + 3;
     Node30 *p7270 = center - 4;
-    Fog6D30 *p6d30 = &D_01B06D30;
+    ModelLight *p6d30 = &D_01B06D30;
     Obj6E30 *p6e30 = &D_01B06E30;
     /* DEBT(REG): Keep the second effect record in $19 across state callbacks. */
     register ColorTransition *p6f30 __asm__("$19") = &D_01B06F30;
@@ -294,13 +278,13 @@ retry:
         m50.p.p0 = p6d30;
         m50.p.p4 = &D_01B00D30;
         func_01B148C0(m);
-        p6d30->f30 = 0.3f;
-        p6d30->f6C = 0.3f;
-        p6d30->f68 = 0.3f;
-        p6d30->f64 = 0.3f;
-        p6d30->f60 = 0.3f;
-        p6d30->f38 = 0.3f;
-        p6d30->f34 = 0.3f;
+        p6d30->color[0] = 0.3f;
+        p6d30->factors[3] = 0.3f;
+        p6d30->factors[2] = 0.3f;
+        p6d30->factors[1] = 0.3f;
+        p6d30->factors[0] = 0.3f;
+        p6d30->color[2] = 0.3f;
+        p6d30->color[1] = 0.3f;
         m50.d8.p0 = p6d30;
         m50.d8.w4 = 0;
         m50.d8.f8 = 0.02f;
@@ -921,16 +905,16 @@ retry:
         D_01B09DD8 = 10000;
         D_01B09BE0 = 10000;
         D_01B09E10 = 10000;
-        p6d30->f6C = 1.0f;
-        p6d30->f68 = 1.0f;
-        p6d30->f64 = 1.0f;
-        p6d30->f60 = 1.0f;
-        p6d30->f38 = 1.0f;
-        p6d30->f34 = 1.0f;
-        p6d30->f30 = 1.0f;
-        m50.lightFade.object = p6d30;
-        m50.lightFade.mode = 0;
-        m50.lightFade.rate = 0.1f;
+        p6d30->factors[3] = 1.0f;
+        p6d30->factors[2] = 1.0f;
+        p6d30->factors[1] = 1.0f;
+        p6d30->factors[0] = 1.0f;
+        p6d30->color[2] = 1.0f;
+        p6d30->color[1] = 1.0f;
+        p6d30->color[0] = 1.0f;
+        m50.lightFade.fade.object = p6d30;
+        m50.lightFade.fade.mode = 0;
+        m50.lightFade.fade.rate = 0.1f;
         m50.lightFade.alpha = 1.0f;
         func_01B14AD0(&m->lightFade);
         mE8 = p6ff0;

@@ -107,7 +107,7 @@ def trace(data, size, state, timer, summon=255, scene=0, *, entry=ENTRY,
             events.append((fn, (left, right, vec(a))))
         elif fn == 0x1b6bb0:
             events.append((fn, (a, vec(b))))
-        elif fn in (0x282060, 0x2b49a0, 0x14d3f0):
+        elif fn in (0x282060, 0x2b49a0, 0x14d3f0, 0x1c5e90):
             events.append((fn, args[:3]))
         else:
             raise ValueError('unmodelled callback', hex(fn))

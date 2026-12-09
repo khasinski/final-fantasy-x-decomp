@@ -1,3 +1,4 @@
+#include "../../model_light_fade.h"
 /* Group 11 effect 09208. State controller at 0x01B0DFA0.
  * The outer dispatch has 33 explicit state values. The controller signals three
  * companion callbacks through their state fields and also writes D_01B0BA28.
@@ -92,17 +93,8 @@ extern void func_01B13D38(CharacterNodeInit *);
 extern void func_01B13DD8(void *);
 extern int func_01B13EE0(void *);
 extern void func_01B16AD8(void *);
-typedef struct {
-    void *object;
-    int mode;
-    float rate;
-} LightFadeSetup;
 
 extern void func_01B16C08(LightFadeSetup *);
-typedef struct {
-    LightFadeSetup fade;
-    float alpha;
-} LightFadeWithAlpha;
 
 extern void func_01B16CE8(LightFadeWithAlpha *);
 extern int func_01B17790(void *);
@@ -158,14 +150,8 @@ typedef struct {
 } SceneVectorNode;
 
 extern SceneVectorNode D_01B09080[9];
-typedef struct {
-    u8 pad00[0x30];
-    float color[3];
-    u8 pad3C[0x24];
-    float factors[4];
-} SceneLight;
 
-extern SceneLight D_01B08B40;
+extern ModelLight D_01B08B40;
 
 extern ColorTransition D_01B08D40;
 extern int D_01B00904;

@@ -1,3 +1,4 @@
+#include "../../model_light_fade.h"
 #include "../../camera_commands.h"
 #include "../../transform_node_init.h"
 
@@ -35,17 +36,6 @@ typedef struct {
     s32 count;
 } TargetGroup;
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} Fog6D40;
 
 typedef struct {
     u8 pad00[0x20];
@@ -87,7 +77,7 @@ extern Obj52D0 D_01B052D0;
 extern u8 D_01B05310[];
 extern TargetGroup D_01B05450;
 extern u8 D_01B06BE0[];
-extern Fog6D40 D_01B06D40;
+extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
 extern u8 D_01B070A0[];
 extern Obj7230 D_01B07190;
@@ -369,7 +359,7 @@ void func_01B0B008(ArgB008 *s0)
     u8 *p70a0_b;
     Obj7760Elem *p7760;
     Obj7760Elem *p7790;
-    Fog6D40 *p6d40;
+    ModelLight *p6d40;
     u8 *p5310;
     Obj52D0 *p52d0;
     SceneVectorNode *p7340;
@@ -445,13 +435,13 @@ void func_01B0B008(ArgB008 *s0)
         call_11078(p70a0, &p7760->w20);
         initialize_transform(D_01B07FA0, D_01B00D20, D_01B00AC0, p7340, p7760, D_01B00A60);
         call_13e88(p6d40, D_01B00D60);
-        p6d40->f6C = 0.5f;
-        p6d40->f68 = 0.5f;
-        p6d40->f64 = 0.5f;
-        p6d40->f60 = 0.5f;
-        p6d40->f38 = 0.5f;
-        p6d40->f34 = 0.5f;
-        p6d40->f30 = 0.5f;
+        p6d40->factors[3] = 0.5f;
+        p6d40->factors[2] = 0.5f;
+        p6d40->factors[1] = 0.5f;
+        p6d40->factors[0] = 0.5f;
+        p6d40->color[2] = 0.5f;
+        p6d40->color[1] = 0.5f;
+        p6d40->color[0] = 0.5f;
         call_13fb8(p6d40, 0, f1_0);
         initialize_target_group(p5450, D_01B00D20, D_01B0090C, 0, 0, -112.0f);
         func_01B0ACA8(D_01B09BD8, p5450);

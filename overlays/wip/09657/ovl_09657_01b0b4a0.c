@@ -1,3 +1,5 @@
+#include "../../model_light_fade.h"
+#include "../../color_and_scalar_fade.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
 #include "../../particle_node_init.h"
@@ -38,17 +40,6 @@ typedef struct {
     float f64;
 } Obj6E50;
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x24];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} Fog6D50;
 
 typedef struct {
     u8 pad00[0x20];
@@ -104,7 +95,7 @@ extern LinkedEffectNode D_01B051F0[2];
 extern ParticleTracker D_01B05290[2];
 extern Table5450 D_01B05450;
 extern Obj6BF0 D_01B06BF0;
-extern Fog6D50 D_01B06D50;
+extern ModelLight D_01B06D50;
 extern u8 D_01B06E10[];
 extern Obj6E50 D_01B06E50;
 extern ColorTransition D_01B06F50;
@@ -155,7 +146,7 @@ extern void func_01B0EF98(void *);
 extern void func_01B0F020(void *);
 extern void func_01B0F0A8(void *);
 extern void func_01B0F678(void *);
-extern void func_01B0F6E0(void *);
+extern void func_01B0F6E0(ColorAndScalarFade *);
 extern void func_01B0F768(void *);
 extern void func_01B0F9B0(ColorTransitionMessage *);
 typedef struct {
@@ -169,7 +160,7 @@ extern void func_01B108E8(BonePositionMessage *);
 extern void func_01B10DF0(CharacterNodeInit *);
 extern void func_01B10E90(void *);
 extern void func_01B10F98(void *);
-extern void func_01B13DA0(void *);
+extern void func_01B13DA0(LightFadeWithAlpha *);
 typedef struct {
     Node30 *node;
     void *parent;
@@ -222,12 +213,8 @@ typedef union {
     BonePositionMessage bonePosition;
     NodeValueMessage nodeValue;
     ColorTransitionMessage color;
-    struct {
-        void *p0;
-        s32 w4;
-        float f8;
-        float fC;
-    } d8;
+    ColorAndScalarFade colorFade;
+    LightFadeWithAlpha lightFade;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
     TransformNodeInit nodeInit;
@@ -276,7 +263,7 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Table5450 *p5450 = &D_01B05450;
     ColorTransition *p6f50 = &D_01B06F50;
     Obj6BF0 *p6bf0 = &D_01B06BF0;
-    Fog6D50 *p6d50 = &D_01B06D50;
+    ModelLight *p6d50 = &D_01B06D50;
     Obj6E50 *p6e50 = &D_01B06E50;
     Obj70B0 *p70b0 = &D_01B070B0;
     Obj7150 *p7150 = &D_01B07150;
@@ -770,12 +757,12 @@ retry:
                 q->f3C = 64.0f;
                 q->f60 = 1.0f;
                 q->f64 = 0.9f;
-                m50.d8.p0 = q;
+                m50.colorFade.object = q;
                 }
-                m50.d8.w4 = 0;
-                m->d8.f8 = 1.0f / 29.0f;
-                m->d8.fC = 1.0f / 29.0f;
-                func_01B0F6E0(m);
+                m50.colorFade.mode = 0;
+                m->colorFade.colorRate = 1.0f / 29.0f;
+                m->colorFade.scalarRate = 1.0f / 29.0f;
+                func_01B0F6E0(&m->colorFade);
                 s4->stateFrames = 0;
                 s4->state++;
             }
@@ -875,18 +862,18 @@ retry:
                 m->color.repetitions = 1;
                 func_01B0F9B0(&m->color);
                 func_001C5E90(D_01B00908, -5, 0);
-                p6d50->f6C = 1.0f;
-                p6d50->f68 = 1.0f;
-                p6d50->f64 = 1.0f;
-                p6d50->f60 = 1.0f;
-                p6d50->f38 = 1.0f;
-                p6d50->f34 = 1.0f;
-                p6d50->f30 = 1.0f;
-                m50.d8.p0 = p6d50;
-                m->d8.f8 = 0.02f;
-                m->d8.fC = 1.0f;
-                m50.d8.w4 = 0;
-                func_01B13DA0(m);
+                p6d50->factors[3] = 1.0f;
+                p6d50->factors[2] = 1.0f;
+                p6d50->factors[1] = 1.0f;
+                p6d50->factors[0] = 1.0f;
+                p6d50->color[2] = 1.0f;
+                p6d50->color[1] = 1.0f;
+                p6d50->color[0] = 1.0f;
+                m50.lightFade.fade.object = p6d50;
+                m->lightFade.fade.rate = 0.02f;
+                m->lightFade.alpha = 1.0f;
+                m50.lightFade.fade.mode = 0;
+                func_01B13DA0(&m->lightFade);
                 s4->state++;
             }
             break;
