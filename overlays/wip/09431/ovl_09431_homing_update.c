@@ -1,15 +1,27 @@
 #include "vu0.h"
+#include "position_trail.h"
 
+/* Constructor 1BFD0 initializes the motion, rotation and transform nodes.
+ * 1B880 constructs the trailing effect in-place at offset 0x550. */
 typedef struct {
     u8 pad00[0x18];
     u32 phase;
     int timer, index;
     float speed, weight;
     void *source, *target;
-    u8 pad34[0x78];
-    float impactScale;
-    u8 padB0[0x20];
-    float velocity[4];
+    u8 pad34[0xC];
+    P6Vec targetPosition;
+    P6Node30 position, scale, motion, acceleration;
+    P6RotNode30 rotation, angularVelocity;
+    P6Obj150 transform;
+    u8 trackingComponent[0x150];
+    float blend;
+    u8 pad414[0xC];
+    u8 impactDrawable[0xE8];
+    u32 impactFlags;
+    u8 pad50C[0x14];
+    u8 drawableComponent[0x30];
+    PositionTrail trail;
 } Effect;
 
 typedef struct {
@@ -33,7 +45,7 @@ extern float func_002DCEA0(void *, void *);
 extern void func_002DCFF8(void *, void *, void *, float);
 extern void func_002DD068(void *, void *, float);
 extern void func_01B224C0(void *);
-extern void func_01B1B880(void *, void *);
+extern void func_01B1B880(PositionTrail *, P6Obj150 *);
 extern void func_01B20B60(void *);
 extern void func_01B209E8(void *);
 extern void func_01B26DB8(void *);
@@ -54,7 +66,7 @@ extern void func_01B2CCF0(void *);
 extern void func_01B2CCC8(void *);
 
 /* Return the length of the three spatial components. */
-static inline float length_xyz(float *point)
+static inline float length_xyz(void *point)
 {
     int bits;
     float result;
@@ -77,7 +89,6 @@ void ovl_09431_homing_update(Update *ctx)
     Message msg;
     void *parts[18];
     Effect *obj = ctx->effect;
-    u8 *effect = (u8 *)obj;
     float distance, scale;
 
 again:
@@ -86,84 +97,84 @@ again:
         obj->phase++;
         /* fall through */
     case 1:
-        if (*(int *)(effect + 0x130) <= 0x4000) {
+        if (obj->rotation.v.x <= 0x4000) {
             obj->phase = 0x10;
             goto again;
         }
         break;
     case 0x10:
-        *(int *)(effect + 0x160) = 0;
-        *(int *)(effect + 0x164) = (u32)obj->index << 13;
-        *(float *)(effect + 0x104) = -0.25f;
+        obj->angularVelocity.v.x = 0;
+        obj->angularVelocity.v.y = (u32)obj->index << 13;
+        obj->acceleration.v.y = -0.25f;
         obj->speed = func_001ACED8() - 0.5f;
         obj->phase++;
         /* fall through */
     case 0x11:
-        if (-obj->speed <= obj->velocity[1])
+        if (-obj->speed <= obj->motion.v.y)
             break;
         obj->phase = 0x20;
         goto again;
     case 0x20:
         msg.p[0] = obj->source;
-        msg.p[1] = effect + 0x40;
+        msg.p[1] = &obj->targetPosition;
         func_01B224C0(&msg);
         point[0] = 0.0f;
-        point[1] = -12.0f / *(float *)(*(u8 **)(effect + 0x2B4) + 0x2C);
+        point[1] = -12.0f / obj->transform.n2->v.w;
         point[2] = 0.0f;
         point[3] = 0.0f;
-        func_002DCE08(point, effect + 0x210, point);
-        obj->velocity[0] += point[0];
-        obj->velocity[2] += point[2];
+        func_002DCE08(point, obj->transform.mA0, point);
+        obj->motion.v.x += point[0];
+        obj->motion.v.z += point[2];
         {
             /* DEBT(REG): Keep vector in $3 for the length_xyz operands. */
-            register float *vector __asm__("$3") = obj->velocity;
+            register void *vector __asm__("$3") = &obj->motion.v;
             /* DEBT(ORDER): Keep vector live across this point. */
             __asm__("" : "+r"(vector));
             obj->speed = length_xyz(vector);
         }
         obj->weight = 1.0f;
-        func_01B1B880(effect + 0x550, effect + 0x170);
+        func_01B1B880(&obj->trail, &obj->transform);
         obj->phase++;
         break;
     case 0x21:
         obj->speed += 0.7f;
-        func_002DD038(point, effect + 0x40, effect + 0x70);
+        func_002DD038(point, &obj->targetPosition, &obj->position.v);
         distance = length_xyz(point);
         func_002DCEC8(point, point);
-        func_002DCEC8(direction, obj->velocity);
+        func_002DCEC8(direction, &obj->motion.v);
         if (func_002DCEA0(point, direction) < 0.0f || distance <= 15.0f) {
             obj->phase = 0x50;
             goto again;
         }
         scale = obj->weight;
         obj->weight = scale * 0.75f;
-        *(float *)(effect + 0x410) = 1.0f - scale;
+        obj->blend = 1.0f - scale;
         func_002DCFF8(point, direction, point, 0.75f);
         func_002DCEC8(point, point);
         func_002DD068(point, point, obj->speed);
-        obj->velocity[0] = point[0];
-        obj->velocity[1] = point[1];
-        obj->velocity[2] = point[2];
+        obj->motion.v.x = point[0];
+        obj->motion.v.y = point[1];
+        obj->motion.v.z = point[2];
         break;
     case 0x50:
-        parts[0] = effect + 0x520;
+        parts[0] = obj->drawableComponent;
         func_01B20B60(&parts[0]);
-        parts[1] = effect + 0x520;
+        parts[1] = obj->drawableComponent;
         func_01B209E8(&parts[1]);
-        parts[2] = effect + 0xE0;
+        parts[2] = &obj->acceleration;
         func_01B26DB8(&parts[2]);
-        parts[3] = effect + 0xE0;
+        parts[3] = &obj->acceleration;
         func_01B26CC0(&parts[3]);
         {
             float zero = 0.0f;
-            obj->velocity[2] = zero;
-            obj->velocity[1] = zero;
-            obj->velocity[0] = zero;
-            obj->velocity[3] = zero;
+            obj->motion.v.z = zero;
+            obj->motion.v.y = zero;
+            obj->motion.v.x = zero;
+            obj->motion.v.w = zero;
         }
-        parts[4] = effect + 0x140;
+        parts[4] = &obj->angularVelocity;
         func_01B27F20(&parts[4]);
-        parts[5] = effect + 0x140;
+        parts[5] = &obj->angularVelocity;
         func_01B27E78(&parts[5]);
         {
             void **create;
@@ -172,9 +183,9 @@ again:
             float factor = ((func_001ACED8() - 0.99f) * 0.8f + 0.4f) * 1000.0f;
             /* DEBT(REG): Keep resource in $9 for the assignment from D_01B2E0D4. */
             register void *resource __asm__("$9");
-            float newScale = obj->impactScale * factor;
+            float newScale = obj->scale.v.w * factor;
             void *type;
-            /* DEBT(REG): Keep part in $7 for the assignment from effect + 0x170. */
+            /* DEBT(REG): Keep part in $7 for the assignment from &obj->transform. */
             register void *part __asm__("$7");
             /* DEBT(REG): Keep descriptor in $6 for the assignment from D_01B2E0A8. */
             register void *descriptor __asm__("$6");
@@ -186,11 +197,11 @@ again:
             msg.p[7] = resource;
             create = &msg.p[4];
             count = 5;
-            part = effect + 0x170;
+            part = &obj->transform;
             /* DEBT(ORDER): Keep part live across this point. */
             __asm__("" : "+r"(part));
             {
-                void *node = effect + 0x420;
+                void *node = obj->impactDrawable;
                 /* DEBT(ORDER): Keep node live across this point. */
                 __asm__("" : "+r"(node));
                 msg.p[4] = node;
@@ -207,9 +218,9 @@ again:
             create[1] = type;
             create[4] = descriptor;
             ((int *)create)[5] = count;
-            obj->impactScale = newScale;
+            obj->scale.v.w = newScale;
             func_01B2BC98(create);
-            distance = obj->impactScale;
+            distance = obj->scale.v.w;
             impact = &msg;
             msg.f[2] = distance * 3.0f;
             msg.f[3] = distance * 3.0f;
@@ -225,32 +236,32 @@ again:
         break;
     case 0x51:
         if (obj->timer <= 0) {
-            *(int *)(effect + 0x568) = 0x1000;
+            obj->trail.state = 0x1000;
             obj->phase = 0x1000;
             goto again;
         }
         break;
     case 0x1000:
-        if ((*(u32 *)(effect + 0x508) & 4) && (*(u32 *)(effect + 0x568) & 0x2000)) {
-            parts[6] = effect + 0x170;
+        if ((obj->impactFlags & 4) && (obj->trail.state & 0x2000)) {
+            parts[6] = &obj->transform;
             func_01B28DB8(&parts[6]);
-            parts[7] = effect + 0x170;
+            parts[7] = &obj->transform;
             func_01B28D10(&parts[7]);
-            parts[8] = effect + 0x110;
+            parts[8] = &obj->rotation;
             func_01B27968(&parts[8]);
-            parts[9] = effect + 0x110;
+            parts[9] = &obj->rotation;
             func_01B278C0(&parts[9]);
-            parts[10] = effect + 0x80;
+            parts[10] = &obj->scale;
             func_01B26338(&parts[10]);
-            parts[11] = effect + 0x80;
+            parts[11] = &obj->scale;
             func_01B26240(&parts[11]);
-            parts[12] = effect + 0x2C0;
+            parts[12] = obj->trackingComponent;
             func_01B20900(&parts[12]);
-            parts[13] = effect + 0x2C0;
+            parts[13] = obj->trackingComponent;
             func_01B20738(&parts[13]);
-            parts[14] = effect + 0x50;
+            parts[14] = &obj->position;
             func_01B26338(&parts[14]);
-            parts[15] = effect + 0x50;
+            parts[15] = &obj->position;
             func_01B26240(&parts[15]);
             parts[16] = ctx->node;
             func_01B2CCF0(&parts[16]);
