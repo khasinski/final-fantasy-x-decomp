@@ -80,7 +80,7 @@ extern void func_01B0EBD0(void *);
 extern void func_01B10F60(void *);
 extern void func_01B11078(void *);
 extern void func_01B110E8(CharacterNodeInit *);
-extern void func_01B13E88(void *);
+extern void func_01B13E88(ModelLightInit *);
 extern void func_01B13FB8(void *);
 extern void func_01B14B40(void *);
 extern void func_01B15010(SceneTranslationInit *);
@@ -169,10 +169,10 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
     command.rotation = rotation;
     func_01B16360(&command);
 }
-static inline void call_13e88(void *p0, void *p4) {
-    ObjectMessage message;
-    message.args.object = p0;
-    message.args.argument = p4;
+static inline void initModelLight(ModelLight *object, struct P6Node *parent) {
+    ModelLightInit message;
+    message.object = object;
+    message.parent = parent;
     func_01B13E88(&message);
 }
 static inline void call_13fb8(void *p0, void *p4, float f8) {
@@ -393,7 +393,7 @@ void func_01B0B008(ArgB008 *s0)
         call_156a8_v(p7760, D_01B00D20);
         call_11078(p70a0, &p7760->w20);
         initialize_transform(D_01B07FA0, D_01B00D20, &D_01B00AC0, p7340, p7760, D_01B00A60);
-        call_13e88(p6d40, D_01B00D60);
+        initModelLight(p6d40, (struct P6Node *)D_01B00D60);
         p6d40->factors[3] = 0.5f;
         p6d40->factors[2] = 0.5f;
         p6d40->factors[1] = 0.5f;

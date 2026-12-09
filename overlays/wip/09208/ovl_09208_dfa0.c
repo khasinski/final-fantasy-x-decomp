@@ -93,7 +93,7 @@ extern void func_01B13830(SceneBonePosition *);
 extern void func_01B13D38(CharacterNodeInit *);
 extern void func_01B13DD8(void *);
 extern int func_01B13EE0(void *);
-extern void func_01B16AD8(void *);
+extern void func_01B16AD8(ModelLightInit *);
 
 extern void func_01B16C08(LightFadeSetup *);
 
@@ -209,6 +209,7 @@ typedef union {
     ColorAndScalarFade colorAndScalar;
     ColorTransitionMessage color;
     LightFadeSetup light;
+    ModelLightInit lightInit;
     LightFadeWithThreshold lightThreshold;
     SceneTranslationInit translation;
     TransformNodeInit transform;
@@ -270,9 +271,9 @@ dispatch:
             message->character.flags = 0;
             func_01B13D38(&message->character);
         }
-        message->slots[0].pointer = lighting;
-        message->slots[1].pointer = &D_01B00D30;
-        func_01B16AD8(message);
+        message->lightInit.object = lighting;
+        message->lightInit.parent = &D_01B00D30;
+        func_01B16AD8(&message->lightInit);
         lighting->color[0] = 0.3f;
         lighting->factors[3] = 0.3f;
         lighting->factors[2] = 0.3f;

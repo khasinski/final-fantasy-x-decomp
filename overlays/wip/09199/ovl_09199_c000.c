@@ -108,7 +108,7 @@ extern void func_01B11618(BonePositionMessage *);
 extern void func_01B11B20(CharacterNodeInit *);
 extern void func_01B11BC0(P5Chr **);
 extern void func_01B11CC8(P5Chr **);
-extern void func_01B148C0(void *);
+extern void func_01B148C0(ModelLightInit *);
 extern void func_01B149F0(void *);
 
 extern void func_01B14AD0(LightFadeWithThreshold *);
@@ -143,6 +143,7 @@ typedef union {
     BonePositionMessage bonePosition;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
+    ModelLightInit lightInit;
     LightFadeWithThreshold lightFade;
     struct {
         void *p0;
@@ -247,9 +248,9 @@ retry:
             m50.character.flags = 0;
             func_01B11B20(&m->character);
         }
-        m50.p.p0 = p6d30;
-        m50.p.p4 = &D_01B00D30;
-        func_01B148C0(m);
+        m50.lightInit.object = p6d30;
+        m50.lightInit.parent = (struct P6Node *)&D_01B00D30;
+        func_01B148C0(&m->lightInit);
         p6d30->color[0] = 0.3f;
         p6d30->factors[3] = 0.3f;
         p6d30->factors[2] = 0.3f;

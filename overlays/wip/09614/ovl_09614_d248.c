@@ -159,7 +159,7 @@ extern void func_01B12E30(void *);
 extern void func_01B12FB8(CharacterNodeInit *);
 extern void func_01B13058(void *);
 extern void func_01B13160(void *);
-extern void func_01B15D58(void *);
+extern void func_01B15D58(ModelLightInit *);
 extern void func_01B15E88(LightFadeSetup *);
 extern void func_01B15F68(LightFadeWithThreshold *);
 extern void func_01B16A10(void *);
@@ -237,6 +237,7 @@ typedef struct {
 
 typedef union {
     LightFadeSetup light;
+    ModelLightInit lightInit;
     LightFadeWithThreshold lightThreshold;
     SceneTranslationInit translation;
     VectorNodeInit vectorNode;
@@ -431,9 +432,9 @@ retry:
         m60.countdown.object = &D_01B0AB50[0];
         m60.countdown.frames = 0;
         func_01B1A960(&m60.countdown);
-        m60.p.p0 = &D_01B04970;
-        m60.p.p4 = D_01B00FB0;
-        func_01B15D58(&m60);
+        m60.lightInit.object = &D_01B04970;
+        m60.lightInit.parent = (struct P6Node *)D_01B00FB0;
+        func_01B15D58(&m60.lightInit);
         s->state = 10;
     case 10:
         D_01B04970.color[0] = 0.5f;
