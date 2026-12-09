@@ -387,8 +387,8 @@ retry:
             transform->parent = D_01B00D00;
             transform->componentData = &D_01B00AC0;
             p73b0->v.w = 1.0f;
-            transform->position = p73b0;
             transform->rotation = p7770;
+            transform->position = p73b0;
             transform->scale = p73e0;
             func_01B16068(transform);
             s4->state++;
@@ -408,8 +408,8 @@ retry:
             transform->parent = D_01B00D00;
             transform->componentData = &D_01B00AC0;
             p7380->v.w = 1.0f;
-            transform->position = p7380;
             transform->rotation = p7770;
+            transform->position = p7380;
             transform->scale = p73e0;
             func_01B16068(transform);
             s4->state = 20;
