@@ -72,6 +72,7 @@ typedef struct {
 
 typedef union {
     CameraTarget target;
+    ComponentTransformInit transform;
     CameraVectorCommand vectorCommand;
     CameraAngularAxes angularAxes;
     CameraLinearAxes linearAxes;
@@ -135,7 +136,7 @@ extern u8 D_01B00FB0[];
 extern VectorNode D_01B00FF0;
 extern u8 D_01B01020[];
 extern RotationNode D_01B01050;
-extern u8 D_01B01080[];
+extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
 extern Obj4330 D_01B04330;
 extern Obj43B0 D_01B043B0;
@@ -193,7 +194,7 @@ extern void func_01B14088(void *);
 extern void func_01B17A08(void *);
 extern void func_01B18468(void *);
 extern void func_01B18B00(void *);
-extern void func_01B197B8(void *);
+extern void func_01B197B8(ComponentTransformInit *);
 extern void func_01B19840(void *);
 extern void func_01B1D7E8(void *);
 
@@ -292,13 +293,16 @@ void ovl_09114_b778(ArgB778 *update)
         if (func_001AF358() == 0x02370000) {
             rotationNode->angles[1] = (s32)((u32)rotationNode->angles[1] - 0x4000U);
         }
-        work.withVector.command.p.pC = translation;
-        work.withVector.command.p.p0 = p5600;
-        work.withVector.command.p.p4 = D_01B00F90;
-        work.withVector.command.p.p8 = D_01B00D30;
-        work.withVector.command.p.p10 = rotationNode;
-        work.withVector.command.p.p14 = D_01B00CD0;
-        func_01B197B8(&work.withVector.command);
+        {
+            ComponentTransformInit *command = &work.withVector.command.transform;
+            work.withVector.command.transform.position = translation;
+            work.withVector.command.transform.object = p5600;
+            work.withVector.command.transform.parent = D_01B00F90;
+            command->componentData = D_01B00D30;
+            command->rotation = rotationNode;
+            command->scale = D_01B00CD0;
+            func_01B197B8(command);
+        }
         work.first.b.p0 = p5600;
         work.first.b.b5 = D_01B00964;
         func_01B19840(&work.first);
@@ -318,20 +322,23 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.p.p4 = D_01B00F90;
         work.first.p.p0 = &D_01B01050;
         func_01B18B00(&work.first);
-        work.first.p.pC = &D_01B00FF0;
-        work.first.p.p10 = &D_01B01050;
-        D_01B01050.angles[0] = 0;
-        D_01B01050.angles[1] = 0;
-        D_01B01050.angles[2] = 0;
-        work.first.p.p14 = D_01B01020;
-        work.first.p.p0 = D_01B01080;
-        work.first.p.p4 = D_01B00F90;
-        work.first.p.p8 = p5600;
-        func_01B197B8(&work.first);
-        work.first.b.p0 = D_01B01080;
+        {
+            ComponentTransformInit *command = &work.first.transform;
+            command->position = &D_01B00FF0;
+            command->rotation = &D_01B01050;
+            D_01B01050.angles[0] = 0;
+            D_01B01050.angles[1] = 0;
+            D_01B01050.angles[2] = 0;
+            command->scale = D_01B01020;
+            command->object = &D_01B01080;
+            command->parent = D_01B00F90;
+            command->componentData = p5600;
+            func_01B197B8(command);
+        }
+        work.first.b.p0 = &D_01B01080;
         work.first.b.b5 = D_01B00964;
         func_01B19840(&work.first);
-        work.first.p.p4 = D_01B01080;
+        work.first.p.p4 = &D_01B01080;
         work.first.p.p0 = p4af0;
         func_01B138B0(&work.first);
         mA0 = p4af0;
@@ -488,17 +495,20 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.p.p0 = p5060;
         work.withVector.command.p.p4 = D_01B00F90;
         func_01B17A08(&work.withVector.command);
-        work.withVector.command.p.pC = p5060;
-        work.withVector.command.p.p8 = p5600;
-        work.withVector.command.p.p10 = p51e0;
-        work.withVector.command.p.p14 = D_01B00CD0;
-        p5060->vector[0] = 0.0f;
-        p5060->vector[1] = 0.0f;
-        p5060->vector[2] = 0.0f;
-        p5060->vector[3] = 1.0f;
-        work.withVector.command.p.p0 = p5b40;
-        work.withVector.command.p.p4 = D_01B00F90;
-        func_01B197B8(&work.withVector.command);
+        {
+            ComponentTransformInit *command = &work.withVector.command.transform;
+            work.withVector.command.transform.position = p5060;
+            work.withVector.command.transform.componentData = p5600;
+            command->rotation = p51e0;
+            command->scale = D_01B00CD0;
+            p5060->vector[0] = 0.0f;
+            p5060->vector[1] = 0.0f;
+            p5060->vector[2] = 0.0f;
+            p5060->vector[3] = 1.0f;
+            command->object = p5b40;
+            command->parent = D_01B00F90;
+            func_01B197B8(command);
+        }
         work.withVector.command.p.p4 = D_01B00F90;
         p5b40->state = 2;
         work.withVector.command.p.p8 = p5b40;
