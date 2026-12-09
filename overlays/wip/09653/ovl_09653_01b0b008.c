@@ -1,3 +1,4 @@
+#include "../../scene_translation.h"
 #include "../../character_node_init.h"
 #include "../../effect_character.h"
 #include "../../model_light_fade.h"
@@ -19,12 +20,7 @@ typedef struct {
     ObjB008 *obj;
 } ArgB008;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];
-    float f30[4];
-    void *p40;
-} Obj7230;
+
 
 typedef struct {
     u8 pad00[0x20];
@@ -39,31 +35,20 @@ typedef struct {
     u8 pad2C[4];
 } Obj7760Elem; /* size 0x30 */
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-    u8 pad3C[0x14];
-    Obj7230 position; /* 0x50, including its four-float vector at 0x80 */
-} Obj71E0;
-
-
 extern s32 D_01B0090C;
 extern u8 D_01B00A60[];
-extern u8 D_01B00AC0[];
+extern ComponentTransformNode D_01B00AC0;
 extern u8 D_01B00D00[];
 extern u8 D_01B00D20[];
 extern u8 D_01B00D60[];
 extern ParticleTracker D_01B052D0;
 extern u8 D_01B05310[];
 extern TargetGroup D_01B05450;
-extern u8 D_01B06BE0[];
+extern SceneCharacterTransform D_01B06BE0;
 extern ModelLight D_01B06D40;
 extern u8 D_01B06E00[];
 extern P5Chr D_01B070A0;
-extern Obj7230 D_01B07190;
-extern Obj71E0 D_01B071E0;
+extern SceneTranslation D_01B07190[3];
 extern SceneVectorNode D_01B07340[6];
 extern Obj7760Elem D_01B07760[2];
 extern ComponentTransformNode D_01B07FA0[];
@@ -98,7 +83,7 @@ extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B13E88(void *);
 extern void func_01B13FB8(void *);
 extern void func_01B14B40(void *);
-extern void func_01B15010(void *);
+extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B156A8(void *);
 extern void func_01B16360(ComponentTransformInit *);
 extern void func_01B1A390(void *);
@@ -111,15 +96,16 @@ typedef union {
 typedef union {
     struct { void *object, *argument, *attachment; } args;
     float f[3];
+    SceneTranslationInit translation;
 } AttachmentMessage;
 
 typedef struct { void *p0; void *p4; float f8; } MsgF1;
 extern void func_01B0D728(TargetGroupInit *);
 
-static inline void set_translation(Obj7230 *node, float x, float y, float z) {
-    node->f30[2] = z;
-    node->f30[1] = y;
-    node->f30[0] = x;
+static inline void set_translation(SceneTranslation *node, float x, float y, float z) {
+    node->translation[2] = z;
+    node->translation[1] = y;
+    node->translation[0] = x;
 }
 
 static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u8 flags) {
@@ -157,14 +143,13 @@ static inline void call_156a8_v(void *p0, void *p4) {
     /* DEBT(ORDER): Constrain the owner store ahead of the resource field for 156A8. */
     ObjectMessage m; ObjectMessage *mp = &m; *(void *volatile *)&m.args.object = p0; mp->args.argument = p4; func_01B156A8(mp);
 }
-static inline void call_15010_v(void *p0, void *p4, void *p8) {
-    AttachmentMessage m;
-    AttachmentMessage *mp = &m;
-    *(void **)&m.args.object = p0;
-    /* DEBT(ORDER): Store the resource before filling the attachment field. */
-    *(void *volatile *)&mp->args.argument = p4;
-    m.args.attachment = p8;
-    func_01B15010(mp);
+static inline void call_15010_v(SceneTranslation *node, void *parent, ComponentTransformNode *source) {
+    SceneTranslationInit m;
+    m.object = node;
+    /* DEBT(ORDER): Store the parent before the source in this constructor call. */
+    *(P6Node *volatile *)&m.parent = parent;
+    m.source = source;
+    func_01B15010(&m);
 }
 static inline void call_11078(void *p0, void *p4) {
     ObjectMessage message;
@@ -225,6 +210,14 @@ static inline void call_0d3c0(void *p0, void *p4, void *p8) {
     message.args.attachment = p8;
     func_01B0D3C0(&message);
 }
+static inline void call_15010(SceneTranslation *node, void *parent, ComponentTransformNode *source) {
+    SceneTranslationInit m;
+    m.object = node;
+    m.parent = parent;
+    m.source = source;
+    func_01B15010(&m);
+}
+/* DEBT(FAKE): Split literal addresses reproduce the retail loads in this constructor call. */
 static inline void call_15010_a(void) {
     AttachmentMessage m;
     /* DEBT(REG): Build the attachment address 01B06BE0 in a2 for message offset 8. */
@@ -243,11 +236,9 @@ static inline void call_15010_a(void) {
     m.args.object = (void *)ownerAddress;
     /* DEBT(ORDER): Keep the volatile resource store ahead of dispatch. */
     *(void *volatile *)&m.args.argument = resource; __asm__ volatile("");
-    func_01B15010(&m);
+    func_01B15010(&m.translation);
 }
-static inline void call_15010(void *p0, void *p4, void *p8) {
-    AttachmentMessage m; AttachmentMessage *mp = &m; m.args.object = p0; mp->args.argument = p4; m.args.attachment = p8; func_01B15010(mp);
-}
+
 static inline void initialize_camera(void *object, void *parent, float distance)
 {
     CameraInit message;
@@ -271,7 +262,7 @@ static inline void call_0dff0(void *p0, void *p4) {
 static inline void call_0e010(void *p0, void *p4) {
     ObjectMessage m; m.args.object = p0; m.args.argument = p4; func_01B0E010(&m);
 }
-static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760Elem *p7790, u8 *p5310, ParticleTracker *p52d0, float *vec40) {
+static inline void do_400_init(SceneTranslation *p71e0, SceneVectorNode *p7430, Obj7760Elem *p7790, u8 *p5310, ParticleTracker *p52d0, float *vec40) {
     union {
         ObjectMessage pair;
         CameraPosition position;
@@ -281,9 +272,9 @@ static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760El
     message.position.position = vec40;
     p7430->vector[2] = 0.0f;
     p7790->w20 = -0x3000;
-    p71e0->f30 = 0.0f;
-    p71e0->f34 = 0.0f;
-    p71e0->f38 = -80.0f;
+    p71e0->translation[0] = 0.0f;
+    p71e0->translation[1] = 0.0f;
+    p71e0->translation[2] = -80.0f;
     p7790->w24 = 0x1000;
     p7790->w28 = 0;
     vec40[0] = 0.0f;
@@ -321,8 +312,7 @@ void func_01B0B008(ArgB008 *s0)
     float vec40[4];
     /* The camera matrix and vector occupy 0x00 through 0x4F. Commands start at 0x70. */
     u8 pad50[0x20];
-    Obj71E0 *p71e0;
-    Obj71E0 *p71e0_b;
+    SceneTranslation *p71e0;
     SceneVectorNode *p7430;
     u8 *p7430_b;
     P5Chr *p70a0;
@@ -333,16 +323,15 @@ void func_01B0B008(ArgB008 *s0)
     u8 *p5310;
     ParticleTracker *p52d0;
     SceneVectorNode *p7340;
-    Obj7230 *p7190;
+    SceneTranslation *p7190;
     ComponentTransformNode *p80f0;
     u8 *p6e00;
     TargetGroup *p5450;
     ComponentTransformNode *p7fa0;
-    Obj7230 *p7230;
+    SceneTranslation *p7230;
     ObjB008 *s3;
     s32 clob;
-    p71e0 = &D_01B071E0;
-    p71e0_b = p71e0 + 1;
+    p71e0 = &D_01B07190[1];
     p7430 = &D_01B07340[5];
     p7430_b = (u8 *)p7430 + 1;
     p70a0 = &D_01B070A0;
@@ -357,12 +346,12 @@ void func_01B0B008(ArgB008 *s0)
     p52d0 = &D_01B052D0;
     p5310 = D_01B05310;
     p7340 = &D_01B07340[0];
-    p7190 = &D_01B07190;
+    p7190 = &D_01B07190[0];
     p80f0 = &D_01B080F0;
     p6e00 = D_01B06E00;
     p5450 = &D_01B05450;
     p7fa0 = D_01B07FA0;
-    p7230 = &p71e0->position;
+    p7230 = (p71e0 + 1);
     s3 = s0->obj;
 
     switch (s3->state) {
@@ -393,8 +382,8 @@ void func_01B0B008(ArgB008 *s0)
             initCharacterNode(p70a0, D_01B00D20, base90c, 0);
         }
         f1_0 = 1.0f;
-        /* DEBT(FAKE): Keep three otherwise unused one-past pointers live across character setup to reproduce allocation. */
-        __asm__("" : : "g"(p71e0_b), "g"(p7430_b), "g"(p70a0_b));
+        /* DEBT(FAKE): The two unused pointers one byte into each object reproduce register allocation across character setup. */
+        __asm__("" : : "g"(p7430_b), "g"(p70a0_b));
         m40 = -40.0f;
         func_01B0A880(D_01B09DD0, p70a0);
         call_14b40(p7340, D_01B00D20);
@@ -403,7 +392,7 @@ void func_01B0B008(ArgB008 *s0)
         *(float volatile *)&p7340->vector[3] = f1_0;
         call_156a8_v(p7760, D_01B00D20);
         call_11078(p70a0, &p7760->w20);
-        initialize_transform(D_01B07FA0, D_01B00D20, D_01B00AC0, p7340, p7760, D_01B00A60);
+        initialize_transform(D_01B07FA0, D_01B00D20, &D_01B00AC0, p7340, p7760, D_01B00A60);
         call_13e88(p6d40, D_01B00D60);
         p6d40->factors[3] = 0.5f;
         p6d40->factors[2] = 0.5f;
@@ -448,16 +437,16 @@ void func_01B0B008(ArgB008 *s0)
             /* DEBT(ORDER): Finish the source loads before copying the three coordinates. */
             float f1 = *(volatile float *)&p7430->vector[2];
             /* DEBT(ORDER): Write the copied first coordinate before the other two. */
-            *(float volatile *)&p7230->f30[0] = f2;
+            *(float volatile *)&p7230->translation[0] = f2;
             /* DEBT(ORDER): Keep the copied second coordinate between the first and third stores. */
-            *(float volatile *)&p7230->f30[1] = f0;
+            *(float volatile *)&p7230->translation[1] = f0;
             /* DEBT(ORDER): Complete the copied vector before calling 15010. */
-            *(float volatile *)&p7230->f30[2] = f1;
+            *(float volatile *)&p7230->translation[2] = f1;
         }
         call_15010_v(p71e0, D_01B00D20, p80f0);
-        p71e0->f30 = 0.0f;
-        p71e0->f34 = 0.0f;
-        p71e0->f38 = m40;
+        p71e0->translation[0] = 0.0f;
+        p71e0->translation[1] = 0.0f;
+        p71e0->translation[2] = m40;
         initialize_camera(p5310, D_01B00D20, 786.0f);
         set_camera_value_64(p5310, 0.0f);
         call_0dff0(p5310, p7230);
@@ -470,26 +459,26 @@ void func_01B0B008(ArgB008 *s0)
             register float f1 __asm__("$f1");
             float f2;
             /* DEBT(ORDER): Write the final Z coordinate before preparing X and Y. */
-            *(float volatile *)&p7230->f30[2] = f0;
+            *(float volatile *)&p7230->translation[2] = f0;
             f3 = -2.04531002044677734375f;
             f1 = -35.2983856201171875f;
             /* DEBT(ORDER): Clear the 80F0 object flag between the position constants and the vector stores. */
             *(u8 volatile *)&p80f0->state = 0;
             f2 = -14.0f;
-            p7230->f30[0] = f3;
-            p7230->f30[1] = f1;
+            p7230->translation[0] = f3;
+            p7230->translation[1] = f1;
             p7430->vector[0] = 0.0f;
             p7430->vector[1] = f2;
             p7430->vector[2] = 0.0f;
-            p71e0->f38 = m40;
+            p71e0->translation[2] = m40;
             /* DEBT(ORDER): Publish the attachment after writing the camera position and vertical offset. */
-            *(void *volatile *)&p7230->p40 = p7fa0;
+            *(void *volatile *)&p7230->source = p7fa0;
         }
         p7790->w20 = -0x3000;
         p7790->w24 = 0x1000;
         p7790->w28 = 0;
-        p71e0->f30 = 0.0f;
-        p71e0->f34 = 0.0f;
+        p71e0->translation[0] = 0.0f;
+        p71e0->translation[1] = 0.0f;
         {
             s32 cntA0;
             list = func_001E4F58(0x10, &cntA0);
@@ -526,7 +515,7 @@ next_chr:
         s3->state++;
         /* fallthrough */
     case 412:
-        p71e0->f38 -= 1.0f;
+        p71e0->translation[2] -= 1.0f;
         if (s3->stateFrames >= 40) {
             s3->state++;
         }
@@ -547,8 +536,8 @@ next_chr:
     case 402:
         p52d0->sampleTime += 7.0f;
         if (p52d0->flags & 1) {
-            p7230->p40 = D_01B00AC0;
-            func_002DD0B0(p7230->f30, p52d0->position);
+            p7230->source = &D_01B00AC0;
+            func_002DD0B0(p7230->translation, p52d0->position);
             call_0dff0(p5310, p7230);
             s3->state++;
         }
@@ -559,18 +548,18 @@ next_chr:
     case 700: {
         float *f80;
         set_camera_value_60(p5310, 0.0f);
-        f80 = p71e0->position.f30;
+        f80 = (p71e0 + 1)->translation;
         func_002DD0B0(f80, p6e00 + 0x20);
         call_10f60_p(p70a0, vec40);
-        p7230->f30[1] = vec40[1] - 20.0f;
+        p7230->translation[1] = vec40[1] - 20.0f;
         func_002DCF48(mat00, p7fa0->matrix);
         func_002DCE08(p7430->vector, mat00, f80);
         p7790->w20 = 0x2000;
         p7790->w24 = -0x1000;
         p7790->w28 = 0;
-        p71e0->f38 = 150.0f;
-        p71e0->f34 = 0.0f;
-        p71e0->f30 = 0.0f;
+        p71e0->translation[2] = 150.0f;
+        p71e0->translation[1] = 0.0f;
+        p71e0->translation[0] = 0.0f;
         s3->state++;
         break;
     }

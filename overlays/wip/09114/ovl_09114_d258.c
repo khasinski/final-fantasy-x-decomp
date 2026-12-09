@@ -2,6 +2,7 @@
 #include "../../character_node_init.h"
 #include "../../effect_character.h"
 #include "../../effect_resource_nodes.h"
+#include "../../scene_translation.h"
 
 struct Chr;
 struct Oef2Hdr;
@@ -34,12 +35,7 @@ typedef struct {
     s32 w28;
 } ObjRot20;
 
-typedef struct {
-    u8 pad00[0x30];
-    float f30;
-    float f34;
-    float f38;
-} ObjPos30;
+
 
 typedef struct {
     u8 pad00[0x20];
@@ -59,13 +55,13 @@ typedef struct {
 } ObjColor;
 
 typedef struct {
-    u8 pad00[0x150];
-    struct Chr *chr;
-    s32 w154;
+    SceneCharacterTransform transform;
     u8 pad158[8];
-} Obj4810;
+} JointAttachment;
 
 typedef union {
+    TransformNodeInit joint;
+    SceneTranslationInit translation;
     ComponentTransformInit component;
     struct {
         u8 pad00[0x10];
@@ -164,7 +160,7 @@ extern u8 D_01B00CC0[];
 extern u8 D_01B00CD0[];
 extern u8 D_01B00D00[];
 extern u8 D_01B00D30[];
-extern u8 D_01B00F70[];
+extern P6Node D_01B00F70;
 extern u8 D_01B00FB0[];
 extern ObjVec20 D_01B00FF0;
 extern u8 D_01B011D0[];
@@ -174,7 +170,7 @@ extern u8 D_01B04510[];
 typedef struct {
     u8 pad00[0x30];
     float values[4];
-    ObjPos30 *source;
+    SceneTranslation *source;
     u8 pad44[0x0C];
 } PositionLink;
 
@@ -190,14 +186,14 @@ typedef struct {
 } PositionTransition;
 
 extern PositionTransition D_01B04650;
-extern Obj4810 D_01B046B0[2];
+extern JointAttachment D_01B046B0[2];
 extern ObjColor D_01B04970;
 extern ColorTransition D_01B04A30;
 extern P5Chr D_01B04AF0;
 extern P5Chr D_01B04B90;
-extern ObjPos30 D_01B04C30;
-extern ObjPos30 D_01B04C80;
-extern ObjPos30 D_01B04CD0;
+extern SceneTranslation D_01B04C30;
+extern SceneTranslation D_01B04C80;
+extern SceneTranslation D_01B04CD0;
 extern ObjVec20 D_01B04DC0[18];
 extern ObjRot20 D_01B05120;
 extern ObjRot20 D_01B05150;
@@ -264,11 +260,11 @@ extern void func_01B16E80(void *);
 extern void func_01B16F60(void *);
 extern void func_01B17A08(void *);
 extern void func_01B17ED8(void *);
-extern void func_01B18468(void *);
+extern void func_01B18468(SceneTranslationInit *);
 extern void func_01B18B00(void *);
 extern void func_01B197B8(ComponentTransformInit *);
 extern void func_01B19840(void *);
-extern void func_01B1B070(void *);
+extern void func_01B1B070(TransformNodeInit *);
 extern void func_01B1BEE8(void *);
 extern void func_01B1BF20(ResourceNodeInit *);
 extern void func_01B1C6B0(void *);
@@ -324,8 +320,8 @@ void ovl_09114_d258(ArgD258 *update)
     u8 *p44f0;
     P5Chr *p4af0;
     P5Chr *p4b90;
-    ObjPos30 *p4c80;
-    ObjPos30 *p4cd0;
+    SceneTranslation *p4c80;
+    SceneTranslation *p4cd0;
     ObjRot20 *p5120;
     ObjRot20 *p51b0;
     ComponentTransformNode *p5210;
@@ -365,17 +361,17 @@ retry:
     case 0: {
         ResourceNode *effect = &D_01B0AB50[0];
         func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00960, 5, 0));
-        m60.p.p4 = D_01B00F70;
-        m60.p.p8 = p5600;
-        m60.p.p0 = &D_01B04C80;
-        func_01B18468(&m60);
-        D_01B04C80.f38 = 70.0f;
-        D_01B04C80.f34 = -50.0f;
-        m60.resource70.message.parent = D_01B00F70;
+        m60.translation.parent = &D_01B00F70;
+        m60.translation.source = p5600;
+        m60.translation.object = &D_01B04C80;
+        func_01B18468(&m60.translation);
+        D_01B04C80.translation[2] = 70.0f;
+        D_01B04C80.translation[1] = -50.0f;
+        m60.resource70.message.parent = &D_01B00F70;
         m60.resource70.message.source = D_01B00D30;
         m60.resource70.message.target = D_01B00CA0;
         m60.resource70.message.resource = D_01B00960;
-        D_01B04C80.f30 = 0.0f;
+        D_01B04C80.translation[0] = 0.0f;
         m60.resource70.message.object = effect;
         m60.resource70.message.index = 0;
         func_01B1BF20(&m60.resource70.message);
@@ -415,29 +411,29 @@ retry:
             ObjVec20 *t17 = p4f70 - 8;
             func_001CE050(D_01B00B90, 0xD9);
             m60.m70.p0 = p4f70;
-            m60.m70.p4 = D_01B00F70;
+            m60.m70.p4 = &D_01B00F70;
             func_01B17A08(&m60.m70.p0);
             p4f70->vector[3] = 1.0f;
-            p4f70->vector[0] = D_01B04C80.f30;
-            p4f70->vector[1] = p4c80->f34 + 5.0f;
-            p4f70->vector[2] = D_01B04C80.f38 + 45.0f;
+            p4f70->vector[0] = D_01B04C80.translation[0];
+            p4f70->vector[1] = p4c80->translation[1] + 5.0f;
+            p4f70->vector[2] = D_01B04C80.translation[2] + 45.0f;
             m60.m70.p0 = p51b0;
-            m60.m70.p4 = D_01B00F70;
+            m60.m70.p4 = &D_01B00F70;
             func_01B18B00(&m60.m70.p0);
             p51b0->w24 = 0;
             p51b0->w20 = -0x1800;
             p51b0->w28 = 0;
             m60.m70.p0 = t23;
-            m60.m70.p4 = D_01B00F70;
+            m60.m70.p4 = &D_01B00F70;
             func_01B17A08(&m60.m70.p0);
             m60.component70.message.rotation = p51b0;
             m60.component70.message.scale = t23;
             m60.component70.message.object = &D_01B05210[4];
-            m60.component70.message.parent = D_01B00F70;
+            m60.component70.message.parent = &D_01B00F70;
             m60.component70.message.position = p4f70;
             m60.component70.message.componentData = p5600;
             func_01B197B8(&m60.component70.message);
-            m60.m70c.characterInit.parent = D_01B00F70;
+            m60.m70c.characterInit.parent = &D_01B00F70;
             m60.m70c.characterInit.object = p4b90;
             m60.m70c.characterInit.characterId = D_01B00B84;
             m60.m70c.characterInit.flags = 0;
@@ -458,7 +454,7 @@ retry:
             m60.m70.p4 = p4f70[1].vector;
             func_01B136B8(&m60.m70.p0);
             m60.p.p0 = t20;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p4 = t20->vector;
             m60.p.p0 = p4af0;
@@ -473,14 +469,14 @@ retry:
             func_002DD0B0(&mat00[12], D_01B00CC0);
             func_002DCE08(vec40, mat00, vec40);
             m60.p.p0 = t17;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             t20->vector[0] += vec40[0];
             t20->vector[2] += vec40[2];
             func_01B17A08(&m60);
             m60.component.object = p5210;
             t17->vector[2] = 1.0f;
             t17->vector[3] = 0.175f;
-            m60.component.parent = D_01B00F70;
+            m60.component.parent = &D_01B00F70;
             m60.component.componentData = D_01B00D30;
             m60.component.position = t20;
             m60.component.rotation = p5120;
@@ -507,14 +503,14 @@ retry:
             ObjVec20 *t18 = &D_01B04DC0[3];
             m60.p.p0 = &D_01B04DC0[2];
             D_01B0ACC0 = 160;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p4 = D_01B04DC0[2].vector;
             m60.p.p0 = p4af0;
             func_01B13BF8(&m60);
             p4f70[-7].vector[3] = 1.0f;
             m60.p.p0 = t18;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             D_01B04DC0[2].vector[1] -= 3.0f;
             func_01B17A08(&m60);
             m60.component.object = p5360;
@@ -526,7 +522,7 @@ retry:
             m60.component.scale = t18;
             t18->vector[2] = 1.0f;
             t18->vector[1] = 1.0f;
-            m60.component.parent = D_01B00F70;
+            m60.component.parent = &D_01B00F70;
             func_01B197B8(&m60.component);
             m60.particle.object = p62d0;
             p5360->state = 1;
@@ -536,7 +532,7 @@ retry:
             m60.particle.transform = p5360;
             m60.particle.index = 1;
             func_01B1C790(&m60.particle);
-            m60.resource.parent = D_01B00F70;
+            m60.resource.parent = &D_01B00F70;
             m60.resource.source = p5360;
             m60.resource.target = D_01B00CA0;
             m60.resource.resource = D_01B00960;
@@ -632,14 +628,14 @@ retry:
             m90 = &D_01B042B0;
             func_01B121B0(&m90);
             command->p.p0 = p50c0;
-            command->p.p4 = D_01B00F70;
+            command->p.p4 = &D_01B00F70;
             func_01B17A08(command);
             p50c0->vector[1] = 0.0f;
             p50c0->vector[2] = -5.0f;
             p50c0->vector[0] = 0.0f;
             p50c0->vector[3] = 1.0f;
             command->p.p0 = p50f0;
-            command->p.p4 = D_01B00F70;
+            command->p.p4 = &D_01B00F70;
             func_01B17A08(command);
             p50f0->vector[2] = 1.0f;
             p50f0->vector[3] = 0.05f;
@@ -650,7 +646,7 @@ retry:
             p50f0->vector[0] = 1.0f;
             p50f0->vector[1] = 1.0f;
             command->component.object = &D_01B05210[11];
-            command->component.parent = D_01B00F70;
+            command->component.parent = &D_01B00F70;
             func_01B197B8(&command->component);
             D_01B05210[11].state = 1;
             command->particle.object = &D_01B061D0[8];
@@ -661,7 +657,7 @@ retry:
             command->particle.data = D_01B1EB50;
             func_01B1C790(&command->particle);
             command->pwp.p8 = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
-            command->pwp.p4 = D_01B00F70;
+            command->pwp.p4 = &D_01B00F70;
             command->pwp.wC = 14;
             command->pwp.p0 = D_01B04610;
             func_01B17ED8(command);
@@ -709,14 +705,14 @@ retry:
             AnimationNode *trailParticle = &D_01B061D0[3];
             func_002DD0B0(D_01B04DC0[0].vector, D_01B04630);
             m60.p.p0 = t19;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             t19->vector[0] = 1.0f;
             t19->vector[1] = 1.0f;
             t19->vector[2] = 1.0f;
             t19->vector[3] = 0.06f;
             m60.p.p0 = &D_01B05180;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B18B00(&m60);
             m60.component.object = &D_01B05210[2];
             D_01B05180.w20 = p5120->w20;
@@ -724,7 +720,7 @@ retry:
             D_01B05180.w28 = p5120->w28;
             m60.component.scale = t19;
             m60.component.componentData = D_01B00D30;
-            m60.component.parent = D_01B00F70;
+            m60.component.parent = &D_01B00F70;
             m60.component.position = D_01B04DC0;
             m60.component.rotation = &D_01B05180;
             func_01B197B8(&m60.component);
@@ -737,7 +733,7 @@ retry:
             m60.particle.data = D_01B1EB50;
             func_01B1C790(&m60.particle);
             m60.p.p0 = t23;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.component.object = &D_01B05210[6];
             t23->vector[3] = 0.06f;
@@ -746,7 +742,7 @@ retry:
             t23->vector[0] = 1.0f;
             t23->vector[1] = 1.0f;
             t23->vector[2] = 1.0f;
-            m60.component.parent = D_01B00F70;
+            m60.component.parent = &D_01B00F70;
             m60.component.position = D_01B04610;
             m60.component.rotation = D_01B00D00;
             func_01B197B8(&m60.component);
@@ -760,7 +756,7 @@ retry:
             func_01B1C790(&m60.particle);
             m60.p.p8 = &D_01B04C80;
             m60.p.p0 = &D_01B04650;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B11F30(&m60);
             func_002DD0B0(D_01B04650.position, p5210->matrix[3]);
             p5210->position = &D_01B04650;
@@ -770,20 +766,20 @@ retry:
             m60.p.p4 = D_01B00FB0;
             func_01B0F810(&m60);
             m60.p.p0 = position;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             position->vector[0] = 0.0f;
             position->vector[2] = 5.0f;
             position->vector[1] = 0.0f;
             position->vector[3] = 1.0f;
             m60.p.p0 = &D_01B05150;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B18B00(&m60);
             D_01B05150.w20 = 0x4000;
             D_01B05150.w24 = 0;
             D_01B05150.w28 = 0;
             m60.p.p0 = &D_01B04DC0[7];
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.component.componentData = p5360;
             D_01B04DC0[7].vector[3] = 1.08f;
@@ -794,7 +790,7 @@ retry:
             D_01B04DC0[7].vector[1] = 1.0f;
             D_01B04DC0[7].vector[2] = 1.0f;
             m60.component.object = transform;
-            m60.component.parent = D_01B00F70;
+            m60.component.parent = &D_01B00F70;
             func_01B197B8(&m60.component);
             transform->state = 1;
             m60.particle.resource = D_01B1EB7C;
@@ -808,16 +804,16 @@ retry:
             trailParticle->pE0 = D_01B009C0;
             m60.w.w4 = 0x21;
             func_01B1C6B0(&m60);
-            m60.p.p8 = D_01B00CA0;
-            m60.p.pC = D_01B00D00;
-            m60.p.p10 = D_01B00CD0;
-            m60.p.p0 = &D_01B046B0[0];
-            m60.p.p4 = D_01B00F70;
-            func_01B1B070(&m60);
-            D_01B046B0[0].chr = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
-            m60.p.p4 = D_01B00F70;
+            m60.joint.position = D_01B00CA0;
+            m60.joint.rotation = D_01B00D00;
+            m60.joint.scale = D_01B00CD0;
+            m60.joint.object = &D_01B046B0[0].transform.node;
+            m60.joint.parent = &D_01B00F70;
+            func_01B1B070(&m60.joint);
+            D_01B046B0[0].transform.character = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
+            m60.p.p4 = &D_01B00F70;
             m60.p.p8 = &D_01B04650;
-            D_01B046B0[0].w154 = 0;
+            D_01B046B0[0].transform.joint = 0;
             m60.p.p0 = D_01B04570;
             m60.p.pC = 0;
             func_01B11CE0(&m60);
@@ -842,35 +838,35 @@ retry:
 
     case 40:
         if (func_002D0570(2) == 0 && D_01B04650.progress >= 1.0f) {
-            Obj4810 *attachment = &D_01B046B0[1];
+            JointAttachment *attachment = &D_01B046B0[1];
             PositionLink *t19 = &D_01B04570[1];
             m9C = &D_01B061D0[0];
             func_01B1C8E8(&m9C);
             mA0 = &D_01B061D0[0];
             func_01B1C7E0(&mA0);
-            m60.p.p0 = attachment;
-            m60.p.p8 = D_01B00CA0;
-            m60.p.pC = D_01B00D00;
-            m60.p.p10 = D_01B00CD0;
-            m60.p.p4 = D_01B00F70;
-            func_01B1B070(&m60);
-            attachment->w154 = 0x72;
-            attachment->chr = p4b90->chr;
-            m60.p.p0 = p4cd0;
-            m60.p.p4 = D_01B00F70;
-            m60.p.p8 = attachment;
-            func_01B18468(&m60);
-            p4cd0->f34 = 5.0f;
-            m60.p.p8 = &D_01B046B0[0];
-            p4cd0->f30 = 0.5f;
-            p4cd0->f38 = 0.0f;
-            m60.p.p0 = &D_01B04C30;
-            m60.p.p4 = D_01B00F70;
-            func_01B18468(&m60);
-            D_01B04C30.f34 = 0.0f;
-            D_01B04C30.f30 = 50.0f;
-            D_01B04C30.f38 = 0.0f;
-            m60.p.p4 = D_01B00F70;
+            m60.joint.object = &attachment->transform.node;
+            m60.joint.position = D_01B00CA0;
+            m60.joint.rotation = D_01B00D00;
+            m60.joint.scale = D_01B00CD0;
+            m60.joint.parent = &D_01B00F70;
+            func_01B1B070(&m60.joint);
+            attachment->transform.joint = 0x72;
+            attachment->transform.character = p4b90->chr;
+            m60.translation.object = p4cd0;
+            m60.translation.parent = &D_01B00F70;
+            m60.translation.source = &attachment->transform.node;
+            func_01B18468(&m60.translation);
+            p4cd0->translation[1] = 5.0f;
+            m60.translation.source = &D_01B046B0[0].transform.node;
+            p4cd0->translation[0] = 0.5f;
+            p4cd0->translation[2] = 0.0f;
+            m60.translation.object = &D_01B04C30;
+            m60.translation.parent = &D_01B00F70;
+            func_01B18468(&m60.translation);
+            D_01B04C30.translation[1] = 0.0f;
+            D_01B04C30.translation[0] = 50.0f;
+            D_01B04C30.translation[2] = 0.0f;
+            m60.p.p4 = &D_01B00F70;
             m60.p.p8 = &D_01B04C30;
             m60.p.p0 = t19;
             m60.p.pC = D_01B04570;
@@ -916,7 +912,7 @@ retry:
             func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
             {
                 ResourceNodeInit *message = &m60.resource;
-                message->parent = D_01B00F70;
+                message->parent = &D_01B00F70;
                 message->source = D_01B00D30;
                 message->target = &D_01B04C80;
                 message->resource = D_01B00960;
@@ -940,9 +936,9 @@ retry:
             m60.w.w4 = 1;
             func_01B13728(&m60);
             m60.p.p0 = p5090;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
-            m60.component.parent = D_01B00F70;
+            m60.component.parent = &D_01B00F70;
             p5090->vector[3] = 0.060000002f;
             m60.component.componentData = D_01B00D30;
             m60.component.position = p4cd0;
@@ -1059,7 +1055,7 @@ retry:
             func_01B12B70(&m60.color);
             {
                 ResourceNodeInit *message = &m60.resource;
-                message->parent = D_01B00F70;
+                message->parent = &D_01B00F70;
                 message->source = D_01B00D30;
                 message->target = &D_01B04C80;
                 message->resource = D_01B00960;
@@ -1161,7 +1157,7 @@ retry:
             ObjVec20 *p4f40 = &D_01B04DC0[8];
             ObjVec20 *position = &p4f70[3];
             m60.p.p0 = p4f40;
-            m60.p.p4 = D_01B00F70;
+            m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             p4f40->vector[2] = 1.0f;
             p4f40->vector[3] = 0.05f;
@@ -1169,7 +1165,7 @@ retry:
             p4f40->vector[0] = 1.0f;
             for (i = 0; i < 2; i++, b78++, position++, particleCursor++, p5c90++) {
                 m60.p.p0 = position;
-                m60.p.p4 = D_01B00F70;
+                m60.p.p4 = &D_01B00F70;
                 func_01B17A08(&m60);
                 m60.wp.p8 = position->vector;
                 m60.wp.w4 = *b78;
@@ -1178,7 +1174,7 @@ retry:
                 position->vector[3] = 1.0f;
                 m60.component.object = p5c90;
                 m60.component.position = position;
-                m60.component.parent = D_01B00F70;
+                m60.component.parent = &D_01B00F70;
                 m60.component.componentData = D_01B00D30;
                 m60.component.rotation = D_01B00D00;
                 m60.component.scale = p4f40;
@@ -1202,7 +1198,7 @@ retry:
             Msg60 *command = &m60;
             {
                 ResourceNodeInit *message = &command->resource;
-                message->parent = D_01B00F70;
+                message->parent = &D_01B00F70;
                 message->source = p5210;
                 message->target = D_01B00CA0;
                 message->resource = D_01B00960;
@@ -1220,7 +1216,7 @@ retry:
     case 94:
         if (s8->stateFrames >= 60) {
             ResourceNode *effect = &D_01B0AB50[4];
-            D_01B04CD0.f34 = 2.5f;
+            D_01B04CD0.translation[1] = 2.5f;
             D_01B04DC0[1].vector[3] = 0.122499995f;
             D_01B04DC0[1].vector[2] = 1.0f;
             m60.particle.object = &D_01B061D0[0];
@@ -1235,7 +1231,7 @@ retry:
             func_01B1C790(&m60.particle);
             {
                 ResourceNodeInit *message = &m60.resource;
-                message->parent = D_01B00F70;
+                message->parent = &D_01B00F70;
                 message->source = p5210;
                 message->target = D_01B00CA0;
                 message->resource = D_01B00960;
