@@ -279,9 +279,13 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
             break;
         case P4_SHARD_CYLINDRICAL: {
             int phase = (int)p->pos[2] & 4095;
-            p->mtx[3][2] = D_004F4610[(phase + 1024) & 4095] * p->pos[0];
-            p->mtx[3][1] = p->pos[1];
-            p->mtx[3][0] = D_004F4610[phase] * p->pos[0];
+            float radius = p->pos[0];
+            float height = p->pos[1];
+            float x = D_004F4610[phase] * radius;
+            phase = (phase + 1024) & 4095;
+            p->mtx[3][0] = x;
+            p->mtx[3][1] = height;
+            p->mtx[3][2] = D_004F4610[phase] * radius;
         }
         }
         ++p;
