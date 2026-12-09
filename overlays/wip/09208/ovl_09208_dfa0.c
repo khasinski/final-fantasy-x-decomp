@@ -306,7 +306,6 @@ void ovl_09208_dfa0(EffectUpdate *update)
         SceneBonePosition bone;
     } command __attribute__((aligned(16)));
     void *nodeArgs[29] __attribute__((aligned(16)));
-    s32 beforeFade;
     s32 frame;
     u32 state;
     SceneController *object;
@@ -852,7 +851,6 @@ dispatch:
         goto incrementState;
     case 0x3E:
         frame = object->stateFrames;
-        beforeFade = frame < 0x1E;
         if (frame >= 8) {
             command.slots[2].pointer = &D_01B09080[5];
             command.slots[1].pointer = D_01B00D30;
@@ -877,10 +875,12 @@ dispatch:
             frame = 0;
             object->stateFrames = 0;
             object->state = (u32)(object->state + 1);
-        checkFadeTime:
-            beforeFade = frame < 0x1E;
         }
-        if (beforeFade == 0) {
+        break;
+
+    case 0x3F:
+        frame = object->stateFrames;
+        if (frame >= 0x1E) {
             D_01B08D40.target[0] = 255.0f;
             D_01B08D40.target[3] = 128.0f;
             command.color.object = &D_01B08D40;
@@ -896,9 +896,6 @@ dispatch:
             goto advanceState;
         }
         break;
-    case 0x3F:
-        frame = object->stateFrames;
-        goto checkFadeTime;
     case 0x40:
         frame = object->stateFrames;
         if (frame >= 0x3A) {
@@ -1011,6 +1008,6 @@ dispatch:
         frame = object->stateFrames;
         break;
     }
-    object->stateFrames = (s32)(frame + 1);
-    object->totalFrames = (s32)(object->totalFrames + 1);
+    object->stateFrames = (s32)((u32)frame + 1U);
+    object->totalFrames = (s32)((u32)object->totalFrames + 1U);
 }
