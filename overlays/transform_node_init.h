@@ -3,6 +3,17 @@
 
 #include "common.h"
 
+typedef struct {
+    u8 pad00[0x20];
+    float vector[4];
+} SceneVectorNode;
+
+typedef struct {
+    u8 pad00[0x20];
+    s32 angles[3];
+    u8 pad2C[4];
+} SceneRotationNode;
+
 /* The constructor attaches the object to its parent, then installs its
  * position, rotation and scale components at offsets 0x140, 0x148 and 0x144. */
 typedef struct {

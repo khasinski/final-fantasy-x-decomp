@@ -31,17 +31,6 @@ typedef struct {
 } Obj4280;
 
 typedef struct {
-    u8 pad00[0x20];
-    float vector[4];
-} VectorNode;
-
-typedef struct {
-    u8 pad00[0x20];
-    s32 angles[3];
-    u8 pad2C[4];
-} RotationNode;
-
-typedef struct {
     P5Chr *character;
     const float *position;
 } CharacterPositionInput;
@@ -130,9 +119,9 @@ extern u8 D_01B00CD0[];
 extern ComponentTransformNode D_01B00D30;
 extern P6Node D_01B00F90;
 extern u8 D_01B00FB0[];
-extern VectorNode D_01B00FF0;
-extern VectorNode D_01B01020;
-extern RotationNode D_01B01050;
+extern SceneVectorNode D_01B00FF0;
+extern SceneVectorNode D_01B01020;
+extern SceneRotationNode D_01B01050;
 extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
 extern BlurNode D_01B04330;
@@ -140,9 +129,9 @@ extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
 extern P5Chr D_01B04AF0;
 extern SceneTranslation D_01B04C80[4];
-extern VectorNode D_01B04EB0[10];
-extern RotationNode D_01B05120[5];
-extern ComponentTransformNode D_01B05600[5];
+extern SceneVectorNode D_01B04EB0[10];
+extern SceneRotationNode D_01B05120[5];
+extern ComponentTransformNode D_01B05210[12];
 
 extern void Ch_MotionSetHokan(struct Chr *, int);
 extern void func_001AF2E8(u_long128 *);
@@ -216,16 +205,16 @@ void ovl_09114_b778(ArgB778 *update)
     /* The cleanup callbacks consume one object pointer synchronously. */
     void *objectMessage;
     s32 cntA4;
-    RotationNode *p51e0 = &D_01B05120[4];
+    SceneRotationNode *p51e0 = &D_01B05120[4];
     P5Chr *p4af0 = &D_01B04AF0;
     SceneTranslation *p4d70 = &D_01B04C80[3];
-    ComponentTransformNode *p5b40 = &D_01B05600[4];
+    ComponentTransformNode *p5b40 = &D_01B05210[7];
     CameraTargetState *p43b0 = &D_01B043B0;
     Obj4280 *p4280 = &D_01B04280;
     ColorTransition *p4a90 = &D_01B04A90;
-    VectorNode *p5060 = &D_01B04EB0[9];
+    SceneVectorNode *p5060 = &D_01B04EB0[9];
     SceneTranslation *baseNode = p4d70 - 2;
-    ComponentTransformNode *p5600 = &D_01B05600[0];
+    ComponentTransformNode *p5600 = &D_01B05210[3];
     BlurNode *p4330 = &D_01B04330;
     ObjB778 *controller = update->obj;
 
@@ -237,8 +226,8 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 150: {
-        VectorNode *translation = p5060 - 9;
-        RotationNode *rotationNode = p51e0 - 4;
+        SceneVectorNode *translation = p5060 - 9;
+        SceneRotationNode *rotationNode = p51e0 - 4;
         u8 *list;
         s32 i;
         {

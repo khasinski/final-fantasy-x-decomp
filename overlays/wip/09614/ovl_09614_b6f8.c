@@ -34,22 +34,6 @@ typedef struct {
     s32 w24;
 } Obj4280;
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-} Node30;
-
-typedef struct {
-    u8 pad00[0x20];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    u8 pad2C[0x04];
-} Rot30;
-
 extern void func_001AF2E8(void *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
@@ -104,9 +88,9 @@ extern ComponentTransformNode D_01B00D30;
 extern u8 D_01B00F6C;
 extern P6Node D_01B00F90;
 extern u8 D_01B00FB0[];
-extern Node30 D_01B00FF0;
-extern Node30 D_01B01020;
-extern Rot30 D_01B01050;
+extern SceneVectorNode D_01B00FF0;
+extern SceneVectorNode D_01B01020;
+extern SceneRotationNode D_01B01050;
 extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
 extern BlurNode D_01B04330;
@@ -114,8 +98,8 @@ extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
 extern u8 D_01B04AF0[];
 extern SceneTranslation D_01B04C80[4];
-extern Node30 D_01B04EB0[10];
-extern Rot30 D_01B05120[5];
+extern SceneVectorNode D_01B04EB0[10];
+extern SceneRotationNode D_01B05120[5];
 extern ComponentTransformNode D_01B05210[];
 
 typedef union {
@@ -189,9 +173,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     void *mB8;
     s32 cntBC;
     SceneTranslation *p4d70 = &D_01B04C80[3];
-    Rot30 *p51e0 = &D_01B05120[4];
+    SceneRotationNode *p51e0 = &D_01B05120[4];
     Obj4280 *p4280 = &D_01B04280;
-    Node30 *p5060 = &D_01B04EB0[9];
+    SceneVectorNode *p5060 = &D_01B04EB0[9];
     u8 *p4af0 = D_01B04AF0;
     ColorTransition *p4a90 = &D_01B04A90;
     SceneTranslation *p4d20 = &D_01B04C80[2];
@@ -213,8 +197,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     case 150: {
         CameraMessage *m = &work.head;
         CameraMessage *m8;
-        Node30 *p4eb0 = p5060 - 9;
-        Rot30 *p5120 = p51e0 - 4;
+        SceneVectorNode *p4eb0 = p5060 - 9;
+        SceneRotationNode *p5120 = p51e0 - 4;
         u8 *list;
         m->characterInit.parent = &D_01B00F90;
         work.head.characterInit.object = p4af0;
@@ -236,14 +220,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m->p.p4 = &D_01B00F90;
         func_01B16A10(m);
         work.head.p.p0 = p4af0;
-        work.head.p.p4 = &p4eb0->f20;
+        work.head.p.p4 = &p4eb0->vector[0];
         func_01B12E30(m);
-        p4eb0->f2C = 1.0f;
+        p4eb0->vector[3] = 1.0f;
         work.head.p.p0 = p5120;
         work.head.p.p4 = &D_01B00F90;
         func_01B17578(m);
         work.head.p.p0 = p4af0;
-        work.head.p.p4 = &p5120->w20;
+        work.head.p.p4 = &p5120->angles[0];
         func_01B12F48(m);
         m8 = &work.withVector.command;
         work.withVector.command.component.object = p5600;
@@ -259,22 +243,22 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.head.p.p0 = &D_01B00FF0;
         work.head.p.p4 = &D_01B00F90;
         func_01B16A10(m);
-        D_01B00FF0.f20 = 0.0f;
-        D_01B00FF0.f24 = 0.0f;
-        D_01B00FF0.f2C = 1.0f;
-        D_01B00FF0.f28 = 0.0f;
+        D_01B00FF0.vector[0] = 0.0f;
+        D_01B00FF0.vector[1] = 0.0f;
+        D_01B00FF0.vector[3] = 1.0f;
+        D_01B00FF0.vector[2] = 0.0f;
         work.head.p.p0 = &D_01B01020;
         m->p.p4 = &D_01B00F90;
         func_01B16A10(m);
         work.head.p.p0 = p4af0;
-        m->p.p4 = &D_01B01020.f20;
+        m->p.p4 = &D_01B01020.vector[0];
         func_01B126C0(m);
         m->p.p4 = &D_01B00F90;
         work.head.p.p0 = &D_01B01050;
         func_01B17578(m);
-        D_01B01050.w20 = 0;
-        D_01B01050.w24 = 0;
-        D_01B01050.w28 = 0;
+        D_01B01050.angles[0] = 0;
+        D_01B01050.angles[1] = 0;
+        D_01B01050.angles[2] = 0;
         {
             ComponentTransformInit *frame = &m->component;
             frame->object = &D_01B01080;
@@ -431,16 +415,16 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.p.p0 = p51e0;
         m->p.p4 = &D_01B00F90;
         func_01B17578(m);
-        p51e0->w20 = 0;
-        p51e0->w24 = 0x6000;
-        p51e0->w28 = 0;
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0x6000;
+        p51e0->angles[2] = 0;
         work.withVector.command.p.p0 = p5060;
         work.withVector.command.p.p4 = &D_01B00F90;
         func_01B16A10(m);
-        p5060->f20 = 0.0f;
-        p5060->f24 = 0.0f;
-        p5060->f28 = 0.0f;
-        p5060->f2C = 1.0f;
+        p5060->vector[0] = 0.0f;
+        p5060->vector[1] = 0.0f;
+        p5060->vector[2] = 0.0f;
+        p5060->vector[3] = 1.0f;
         work.withVector.command.component.componentData = p5600;
         work.withVector.command.component.position = p5060;
         work.withVector.command.component.rotation = p51e0;
@@ -588,7 +572,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             p4d70->translation[2] += s->f1C;
         }
         s->angularStep += 8;
-        p51e0->w24 = (s32)((u32)p51e0->w24 + s->angularStep);
+        p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + s->angularStep);
         break;
 
     case 400:
@@ -613,11 +597,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             p4d70->translation[2] += s->f1C;
         }
         s->angularStep += 8;
-        if (p51e0->w20 >= -0x7FF) {
-            p51e0->w20 = (s32)((u32)p51e0->w20 - s->angularStep);
+        if (p51e0->angles[0] >= -0x7FF) {
+            p51e0->angles[0] = (s32)((u32)p51e0->angles[0] - s->angularStep);
         }
-        if (p51e0->w24 < 0x5800) {
-            p51e0->w24 = (s32)((u32)p51e0->w24 + s->angularStep);
+        if (p51e0->angles[1] < 0x5800) {
+            p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + s->angularStep);
         }
         break;
 
@@ -767,12 +751,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             func_01B108A0(message);
         }
         p5b40->state = 3;
-        p5060->f20 = 0.0f;
-        p5060->f24 = -14.0f;
-        p5060->f28 = 0.0f;
-        p51e0->w20 = 0x1400;
-        p51e0->w24 = 0x1000;
-        p51e0->w28 = 0;
+        p5060->vector[0] = 0.0f;
+        p5060->vector[1] = -14.0f;
+        p5060->vector[2] = 0.0f;
+        p51e0->angles[0] = 0x1400;
+        p51e0->angles[1] = 0x1000;
+        p51e0->angles[2] = 0;
         p4d70->translation[0] = 0.0f;
         p4d70->translation[1] = 0.0f;
         p4d70->translation[2] = 50.0f;
@@ -799,7 +783,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     case 172: {
         CameraPosition *message = &work.withVector.command.cameraPosition;
         message->position = vec40;
-        p51e0->w24 = (s32)((u32)p51e0->w24 + 0x60U);
+        p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + 0x60U);
         vec40[0] = s->f1C;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
@@ -840,10 +824,10 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             msg->vector = vec40;
             func_01B10590(msg);
         }
-        func_002DD0B0(&p5060->f20, D_01B04C80[0].translation);
-        p51e0->w20 = 0;
-        p51e0->w24 = 0;
-        p51e0->w28 = 0;
+        func_002DD0B0(&p5060->vector[0], D_01B04C80[0].translation);
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0;
+        p51e0->angles[2] = 0;
         p4d70->translation[0] = 15.0f;
         p4d70->translation[1] = -7.5f;
         p4d70->translation[2] = -22.5f;
@@ -953,12 +937,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             message->rate = 0.01f;
             func_01B108A0(message);
         }
-        p5060->f20 = -7.0f;
-        p5060->f24 = -10.0f;
-        p5060->f28 = -70.0f;
-        p51e0->w20 = 0;
-        p51e0->w24 = 0;
-        p51e0->w28 = 0;
+        p5060->vector[0] = -7.0f;
+        p5060->vector[1] = -10.0f;
+        p5060->vector[2] = -70.0f;
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0;
+        p51e0->angles[2] = 0;
         p4d70->translation[0] = 0.0f;
         p4d70->translation[1] = 0.0f;
         p4d70->translation[2] = 130.0f;
@@ -1008,12 +992,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 message->rate = 0.01f;
                 func_01B108A0(message);
             }
-            p5060->f20 = 0.0f;
-            p5060->f24 = -5.0f;
-            p5060->f28 = -70.0f;
-            p51e0->w20 = 0;
-            p51e0->w24 = 0x4400;
-            p51e0->w28 = 0;
+            p5060->vector[0] = 0.0f;
+            p5060->vector[1] = -5.0f;
+            p5060->vector[2] = -70.0f;
+            p51e0->angles[0] = 0;
+            p51e0->angles[1] = 0x4400;
+            p51e0->angles[2] = 0;
             p4d70->translation[0] = 0.0f;
             p4d70->translation[1] = 0.0f;
             p4d70->translation[2] = 35.0f;
