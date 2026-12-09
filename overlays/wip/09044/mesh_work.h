@@ -108,6 +108,19 @@ static inline void start_gif(Q *packet)
     channel[0] = 0x105;
 }
 
+static inline u_long128 mesh_generated_st(Q *uv, Q *offset) {
+    u_long128 q, high = 4096;
+    MMI_OP3("pcpyld", q, high, uv->q);
+    MMI_OP3("paddw", q, q, offset->q);
+    return q;
+}
+
+static inline u_long128 mesh_packed_position(u_long128 value, u_long128 xyzMask, u_long128 zBias) {
+    MMI_OP3("pand", value, value, xyzMask);
+    MMI_OP3("paddw", value, value, zBias);
+    return value;
+}
+
 static inline u_long128 mesh_signed_st(s16 s, s16 t, Q *offset) {
     Q q;
     q.i[0] = s;

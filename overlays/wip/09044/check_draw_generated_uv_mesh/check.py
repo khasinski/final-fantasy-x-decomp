@@ -1,9 +1,10 @@
-"""Rebuild 4FD0 with EE GCC and verify the GIF channel protocol and VU packet operations at every placement."""
+"""Rebuild 4FD0 and 4818 with EE GCC and verify the GIF channel protocol and VU packet operations at every placement."""
 from pathlib import Path
 import json
 import struct
 import subprocess
 import tempfile
+from color import verify_colors
 
 ROOT = Path(__file__).resolve().parents[4]
 SOURCE = Path(__file__).resolve().parents[1] / "ovl_09044_draw_generated_uv_mesh.c"
@@ -24,14 +25,14 @@ def vu(code):
     return [w if (w >> 21 & 31) >= 16 else w & ~(31 << 16) for w in code if w >> 26 == 18]
 
 
-def packet(code):
+def packet(code, calls=CALLS):
     begin = next(i for i, w in enumerate(code) if w >> 26 == 54 and (w >> 16 & 31) == 15)
     body = code[begin:]
     assert [(w >> 16 & 31, w & 65535) for w in body if w >> 26 == 62] == STORES
     packet_reg = next(w >> 21 & 31 for w in body if w >> 26 == 62)
     assert [w & 65535 for w in body if w >> 26 == 31 and w >> 21 & 31 == packet_reg] == [32, 80, 128]
     assert all(any(w >> 26 == 37 and w & 65535 == off for w in code) for off in (0, 2, 4, 20, 22, 24))
-    assert [(w & 0x3ffffff)*4 for w in code if w >> 26 in (2, 3) and (w & 0x3ffffff)*4 < 0x1000000] == CALLS
+    assert [(w & 0x3ffffff)*4 for w in code if w >> 26 in (2, 3) and (w & 0x3ffffff)*4 < 0x1000000] == calls
 
 
 def gif_channels(code):
@@ -110,14 +111,19 @@ def gif_channels(code):
         assert qwc[0]>=join
 
 
-def main():
+def check_family(source, offset, size, calls, vu_count, lit):
+    def check(code):
+        packet(code, calls)
+        gif_channels(code)
+        verify_colors(code, lit)
+
     rows=json.loads((ROOT/'build/overlay-map/functions.json').read_text())['functions']
-    ref=next(x for x in rows if x['container']==9044 and x['offset']==0x4fd0)
+    ref=next(x for x in rows if x['container']==9044 and x['offset']==offset)
     family=[x for x in rows if x['hash_res']==ref['hash_res']]
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
         unit,fixed,script,elf,blob=[tmp/n for n in ('unit.o','fixed.o','unit.ld','unit.elf','unit.bin')]
-        run('tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc','-O2','-G0','-g0','-Iinclude','-c',SOURCE,'-o',unit)
+        run('tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc','-O2','-G0','-g0','-Iinclude','-c',source,'-o',unit)
         run('mipsel-linux-gnu-objcopy',unit,fixed)
         symbols=[s for s in run('mipsel-linux-gnu-nm','-u',fixed).split() if s!='U']
         linked={}
@@ -129,16 +135,16 @@ def main():
                 run('mipsel-linux-gnu-ld','-EL','-T',script,fixed,'-o',elf)
                 run('mipsel-linux-gnu-objcopy','-O','binary','-j','.text',elf,blob)
                 linked[addr]=words(blob.read_bytes())
-                packet(linked[addr])
-                gif_channels(linked[addr])
+                check(linked[addr])
             retail_path=ROOT / f"build/overlay-audit/overlay-group11-file{row['container']:05d}.bin"
             off=row['offset']
-            retail=words(retail_path.read_bytes()[off:off+2112])
-            packet(retail)
-            gif_channels(retail)
-            assert len(vu(retail))==112 and vu(retail)==vu(linked[addr])
-    print(f'{len(family)} placements, {len(linked)} link addresses, 112 VU operations, nine packet stores and both GIF launches verified')
+            retail=words(retail_path.read_bytes()[off:off+size])
+            check(retail)
+            assert len(vu(retail))==vu_count and vu(retail)==vu(linked[addr])
+    print(f'{len(family)} placements, {len(linked)} link addresses, {vu_count} VU operations, nine packet stores and both GIF launches verified')
 
 
 if __name__ == '__main__':
-    main()
+    check_family(SOURCE, 0x4fd0, 2112, CALLS, 112, False)
+    check_family(SOURCE.with_name("ovl_09044_draw_lit_generated_uv_mesh.c"), 0x4818, 1976,
+                 [0x2B3888, 0x2B73D8, 0x2B7320, 0x2D10D8, 0x2D1AB8, 0x2B39C0], 91, True)
