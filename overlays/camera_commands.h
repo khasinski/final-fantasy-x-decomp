@@ -19,6 +19,14 @@ typedef struct {
     const float *position;
 } CameraPosition;
 
+/* The update callback copies the attached nodes' vectors to offsets 0x30 and 0x50. */
+typedef struct {
+    u8 pad00[0x128];
+    void *vector30Source;
+    void *vector50Source;
+    u32 flags;
+} CameraTargetState;
+
 typedef struct {
     void *object;
     void *target;

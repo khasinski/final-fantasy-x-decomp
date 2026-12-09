@@ -64,12 +64,6 @@ typedef struct {
     Obj80E0 object;
 } SceneTransform;
 
-typedef struct {
-    u8 pad00[0x128];
-    void *target128; /* func_01B0EA28 */
-    void *target12C; /* func_01B0EA48 */
-} EffectController;
-
 extern s32 D_01B00904;
 extern BlurPositionNode D_01B00A20;
 extern u8 D_01B00A50[];
@@ -78,7 +72,7 @@ extern P6Node D_01B00CF0;
 extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
 extern ParticleTracker D_01B052C0;
-extern EffectController D_01B05300;
+extern CameraTargetState D_01B05300;
 extern TargetGroup D_01B05440;
 extern u8 D_01B06DF0[];
 extern BlurNode D_01B06EB0;
@@ -104,13 +98,8 @@ extern void func_002DD0B0(void *, void *);
 extern void func_01B0A898(void *, void *);
 extern void func_01B0AD98(void *, void *);
 extern void func_01B0E198(TargetGroupInit *);
-typedef struct {
-    EffectController *object;
-    void *target;
-} EffectTargetMessage;
-
-extern void func_01B0EA28(EffectTargetMessage *);
-extern void func_01B0EA48(EffectTargetMessage *);
+extern void func_01B0EA28(CameraTarget *);
+extern void func_01B0EA48(CameraTarget *);
 extern void func_01B0EAC8(CameraValue *);
 extern void func_01B0EAE0(CameraValue *);
 extern void func_01B0EC88(CameraAngle *);
@@ -164,7 +153,7 @@ typedef union {
     CameraValue cameraValue;
     CameraAngle cameraAngle;
     CameraPosition cameraPosition;
-    EffectTargetMessage setTarget;
+    CameraTarget setTarget;
     EffectInitMessage init;
     CharacterPositionMessage characterPosition;
     EffectLinkMessage p;
@@ -210,7 +199,7 @@ void func_01B0B098(ArgB098 *s0)
     u8 *p7f90 = D_01B07F90;
     Obj7750Elem *p7750 = &D_01B07750[0];
     u8 *p7090 = D_01B07090;
-    EffectController *p5300 = &D_01B05300;
+    CameraTargetState *p5300 = &D_01B05300;
     /* DEBT(REG): Keep the controller in s1 across callbacks and the common timer epilogue. */
     register ObjB098 *s1 __asm__("$17") = s0->obj;
     BlurNode *p6eb0 = &D_01B06EB0;
@@ -375,7 +364,7 @@ next_chr:
         func_01B0EA28(&m->setTarget);
         {
             /* DEBT(REG): Use a0 for the 0x5300 temporary before reusing a0 as the EA48 call argument. */
-            register EffectController *p53 __asm__("$4") = p5300;
+            register CameraTargetState *p53 __asm__("$4") = p5300;
             /* DEBT(ORDER): Materialize the EA48 object before writing the 0x71D0 link. */
             __asm__("" : "+r"(p53));
             m70.setTarget.target = p71d0;
