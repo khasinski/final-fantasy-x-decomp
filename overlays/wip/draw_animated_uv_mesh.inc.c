@@ -52,8 +52,38 @@ static inline int clip_status(void)
     return status;
 }
 
-/* Generate STQ from a transformed normal and pack the projected XYZ for one vertex. */
-#define WRITE_VERTEX(vf, normal) do { \
+#define WRITE_XYZF2(vf) \
+    packet += 2; \
+    VU0_OP("vadd.z $vf" #vf ", $vf" #vf ", $vf17z"); \
+    VU0_OP("vftoi4.xyzw $vf31, $vf" #vf); \
+    VU0_SQC2(31, 0, packet); \
+    packet++
+
+#ifdef MATERIAL_POSITION_SCALE
+/* Add the transformed object-space position to the normal-based reflection. */
+#define MUL_ROWS(out, a, b, c, d, src) do { \
+    VU0_OP("vmulax.xyzw ACC, $vf" #a ", $vf" #src "x"); \
+    VU0_OP("vmadday.xyzw ACC, $vf" #b ", $vf" #src "y"); \
+    VU0_OP("vmaddaz.xyzw ACC, $vf" #c ", $vf" #src "z"); \
+    VU0_OP("vmaddw.xyzw $vf" #out ", $vf" #d ", $vf" #src "w"); \
+} while (0)
+#define WRITE_VERTEX(vf, normal, position) do { \
+    VU0_LQC2(18, 0, normal); \
+    VU0_LQC2(30, 0, position); \
+    MUL_ROWS(31, 5, 6, 7, 8, 18); \
+    MUL_ROWS(29, 5, 6, 7, 8, 30); \
+    VU0_OP("vadd.xy $vf31,$vf31,$vf25"); \
+    VU0_OP("vmul.xyzw $vf31,$vf31,$vf19"); \
+    VU0_OP("vmul.xyzw $vf29,$vf29,$vf16"); \
+    VU0_OP("vadd.xy $vf28,$vf29,$vf17"); \
+    VU0_OP("vadd.xy $vf28,$vf28,$vf31"); \
+    VU0_OP("vadd.zw $vf28,$vf0,$vf25"); \
+    VU0_OP("vmulw.xyz $vf28,$vf28,$vf" #vf "w"); \
+    VU0_SQC2(28, 0, packet); \
+    WRITE_XYZF2(vf); \
+} while (0)
+#else
+#define WRITE_VERTEX(vf, normal, position) do { \
     VU0_LQC2(18, 0, normal); \
     VU0_OP("vmulax.xyzw ACC, $vf5, $vf18x"); \
     VU0_OP("vmadday.xyzw ACC, $vf6, $vf18y"); \
@@ -65,22 +95,25 @@ static inline int clip_status(void)
     VU0_OP("vadd.z $vf31, $vf0, $vf25"); \
     VU0_OP("vmulw.xyz $vf31, $vf31, $vf" #vf "w"); \
     VU0_SQC2(31, 0, packet); \
-    packet += 2; \
-    VU0_OP("vadd.z $vf" #vf ", $vf" #vf ", $vf17z"); \
-    VU0_OP("vftoi4.xyzw $vf31, $vf" #vf); \
-    VU0_SQC2(31, 0, packet); \
-    packet++; \
+    WRITE_XYZF2(vf); \
 } while (0)
+#endif
 
 static inline Qword *bank_address(int n)
 {
     return (Qword *)(n ? 0x70002000 : 0x70000000);
 }
 
-void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u64 tex0, float u, int alpha, float v)
+#ifndef MATERIAL_UV_ALPHA_ARGS
+#define MATERIAL_UV_ALPHA_ARGS float u, int alpha, float v
+#endif
+void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u64 tex0, MATERIAL_UV_ALPHA_ARGS)
 {
     Matrix screen, camera, transform;
     Vec bias, scale;
+#ifdef MATERIAL_POSITION_SCALE
+    Vec positionScale;
+#endif
     Qword color;
     Vec normal;
 
@@ -139,6 +172,10 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     bias[3] = 0.0f;
     scale[0] = scale[1] = MATERIAL_UV_SCALE;
     scale[2] = scale[3] = 0.0f;
+#ifdef MATERIAL_POSITION_SCALE
+    positionScale[0] = positionScale[1] = MATERIAL_POSITION_SCALE;
+    positionScale[2] = positionScale[3] = 0.0f;
+#endif
     {
         u32 unit = 0x437F0000;
         VU0_CTC2(21, unit);
@@ -149,6 +186,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
         float *uvScale = scale;
         VU0_LQC2(25, 0, one);
         VU0_LQC2(19, 0, uvScale);
+#ifdef MATERIAL_POSITION_SCALE
+        VU0_LQC2(16, 0, positionScale);
+#endif
     }
     {
         u64 limit = 0x4580000045800000ULL;
@@ -201,9 +241,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
                     if (normal[2] > 0.0f || (clip_status() & 0xC0))
                         continue;
                     packet++;
-                    WRITE_VERTEX(22, normals[tri->normal[0]]);
-                    WRITE_VERTEX(23, normals[tri->normal[1]]);
-                    WRITE_VERTEX(24, normals[tri->normal[2]]);
+                    WRITE_VERTEX(22, normals[tri->normal[0]], vertices[tri->vertex[0]]);
+                    WRITE_VERTEX(23, normals[tri->normal[1]], vertices[tri->vertex[1]]);
+                    WRITE_VERTEX(24, normals[tri->normal[2]], vertices[tri->vertex[2]]);
                     if (++used >= 20) {
                         func_002DA610(0, 0);
                         func_002DBA28(channel, (void *)((u32)bank | 0x80000000));

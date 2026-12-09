@@ -12,7 +12,7 @@ typedef struct {
 } Work2788;
 
 extern Work2788 *D_01B09E00;
-extern s32 D_01B09E04;
+extern u8 *D_01B09E04;
 extern u8 D_01B0F490[];
 extern void func_01B00CB0(void);
 extern s32 func_01B03518(s32);
@@ -20,7 +20,7 @@ extern u64 *op_oef2_a_get(void *, s32, s32);
 extern void func_002DD128(float *);
 extern void func_002DD318(float *, float *, float);
 extern void func_01B03C20(s32, float *);
-extern void func_01B00E90(s32, s32, float *, float *, u64, float, float, s32);
+extern void func_01B00E90(s32, void *, float *, float *, u64, float, float, s32);
 extern void func_01B00D90(void);
 extern void func_01B05D10(void *);
 

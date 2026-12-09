@@ -1,0 +1,10 @@
+#define DRAW_TEXTURED_MESH func_01B00E90
+#define GET_PROJECTION_MATRICES func_01B04DA0
+#define PROJECT_VERTICES func_01B00E40
+#define MATERIAL_BLEND 0x0000008000000042ULL
+#define MATERIAL_RED 0
+#define MATERIAL_GREEN 128
+#define MATERIAL_UV_SCALE 0.5f
+#define MATERIAL_POSITION_SCALE 0.00003f
+#define MATERIAL_UV_ALPHA_ARGS float u, float v, int alpha
+#include "../draw_animated_uv_mesh.inc.c"
