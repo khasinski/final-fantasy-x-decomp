@@ -95,12 +95,14 @@ void func_01B0E198(TargetGroupInit *args)
     group->w171C = args->w0C;
     group->sourceId = args->sourceId;
     group->flags = args->flags | 2;
+#ifndef TARGET_GROUP_HEIGHT_OFFSET
     {
         /* DEBT(REG): Keep flag in $3 for the value group->flags & 1. */
         register int flag __asm__("$3") = group->flags & 1;
         /* DEBT(ORDER): Require flag at this point to constrain instruction scheduling. */
         __asm__("" : : "r"(flag));
     }
+#endif
     group->ids = MsGetTargetList(group->sourceId, &group->count);
     /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
     __asm__("" : : "m"(group->ids));
