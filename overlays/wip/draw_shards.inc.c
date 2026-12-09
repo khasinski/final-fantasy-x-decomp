@@ -1,5 +1,6 @@
 #include "p4_overlay.h"
 #include "ffx/v6.h"
+#include "ffx/w6.h"
 #include "vu0.h"
 
 typedef union {
@@ -230,27 +231,27 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     s = func_002B3888(512);
     {
 
-        u_long64 flags = 0xc02dc00000008001UL, chain = 0x2000000d;
-        u_long64 registers = 0x412412412eeeUL;
+        u_long64 flags = SCE_GIF_SET_TAG(1, 1, 1, 0x5b, 0, 12);
+        u_long64 chain = 0x2000000d;
         u_long128 defaultTest, defaultZbuf;
 
-        u_long64 tex = 6, blend = 66;
         const u8 *alphaBytes;
         int fixedAlpha;
         defaultTest = D_006F2CE0[6];
         s->setup.gif.d[0] = flags;
         s->setup.dma.d[0] = chain;
-        s->setup.gif.d[1] = registers;
+        /* Three A+D writes, then ST, RGBAQ and XYZF2 for each triangle vertex. */
+        s->setup.gif.d[1] = 0x412412412eeeUL;
         set = prm->shards;
         s->setup.tex0.d[0] = set->tex0;
-        s->setup.tex0.d[1] = tex;
+        s->setup.tex0.d[1] = GS_REG_TEX0_1;
         alphaBytes = (const u8 *)&set->alpha;
         s->setup.alpha.w[0] = alphaBytes[0];
         fixedAlpha = alphaBytes[1];
         s->setup.test.q = defaultTest;
         s->setup.alpha.w[1] = fixedAlpha;
         defaultZbuf = D_006F2CE0[3];
-        s->setup.alpha.d[1] = blend;
+        s->setup.alpha.d[1] = GS_REG_ALPHA_1;
         flagsForClamp = set->flags;
         s->setup.zbuf.q = defaultZbuf;
     }
@@ -264,7 +265,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     s->buckets = D_006F3B20;
     first = set->shard;
     remaining = set->count;
-    s->setup.clamp.d[1] = 8;
+    s->setup.clamp.d[1] = GS_REG_CLAMP_1;
     p = first;
     while (remaining > 0) {
         float (*matrix)[4];
