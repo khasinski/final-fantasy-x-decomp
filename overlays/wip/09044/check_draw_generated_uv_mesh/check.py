@@ -1,0 +1,144 @@
+"""Rebuild 4FD0 with EE GCC and verify the GIF channel protocol and VU packet operations at every placement."""
+from pathlib import Path
+import json
+import struct
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[4]
+SOURCE = Path(__file__).resolve().parents[1] / "ovl_09044_draw_generated_uv_mesh.c"
+CALLS = [0x2B3888, 0x2B73D8, 0x2D1AB8, 0x2B39C0]
+STORES = [(1, 16), (2, 64), (3, 112), (4, 0), (5, 48), (6, 96)]
+
+
+def run(*args):
+    return subprocess.check_output(args, cwd=ROOT, text=True)
+
+
+def words(data):
+    return [word for word, in struct.iter_unpack("<I", data)]
+
+
+def vu(code):
+    # Register allocation may change the GPR on a COP2 transfer.
+    return [w if (w >> 21 & 31) >= 16 else w & ~(31 << 16) for w in code if w >> 26 == 18]
+
+
+def packet(code):
+    begin = next(i for i, w in enumerate(code) if w >> 26 == 54 and (w >> 16 & 31) == 15)
+    body = code[begin:]
+    assert [(w >> 16 & 31, w & 65535) for w in body if w >> 26 == 62] == STORES
+    packet_reg = next(w >> 21 & 31 for w in body if w >> 26 == 62)
+    assert [w & 65535 for w in body if w >> 26 == 31 and w >> 21 & 31 == packet_reg] == [32, 80, 128]
+    assert all(any(w >> 26 == 37 and w & 65535 == off for w in code) for off in (0, 2, 4, 20, 22, 24))
+    assert [(w & 0x3ffffff)*4 for w in code if w >> 26 in (2, 3) and (w & 0x3ffffff)*4 < 0x1000000] == CALLS
+
+
+def gif_channels(code):
+    """Trace statically known register values for the three CHCR polling regions.
+
+    On the fallthrough from a busy loop, the tested 0x100 bit is zero.
+    TADR is guarded by a sentinel comparison; QWC and CHCR must follow the join.
+    """
+    base = 0x1000a000
+    polls = [i for i,w in enumerate(code) if w >> 26 == 12 and w & 65535 == 0x100]
+    assert len(polls) == 3
+    for i, poll in enumerate(polls):
+        reg = code[poll] >> 16 & 31
+        j = next(j for j in range(poll+1,poll+9) if code[j] >> 26 == 5)
+        branch = code[j]
+        assert {branch >> 21 & 31, branch >> 16 & 31} == {0,reg}
+        assert (branch & 0xffff) >= 0x8000
+        if i == 2:
+            continue
+        known = {0:0, reg:0}
+        # Retail keeps the GIF address register from the preceding load.
+        load = next(code[k] for k in range(poll-1,poll-10,-1) if code[k] >> 26 == 35)
+        loadbase = load >> 21 & 31
+        if loadbase != reg:
+            known[loadbase] = (base - struct.unpack('<h', struct.pack('<H',load & 65535))[0]) & 0xffffffff
+        effects = []
+        guard = None
+        tagged = set()
+        for pc in range(j+1,min(j+100,len(code))):
+            w = code[pc]
+            op,rs,rt,rd = w>>26,w>>21&31,w>>16&31,w>>11&31
+            imm = w & 65535
+            signed = imm if imm < 0x8000 else imm-65536
+            src,tgt = known.get(rs),known.get(rt)
+            dest = None
+            value = None
+            bus_pointer = False
+            if op in (4,21) and {src,tgt} == {'TADR',0xffffffff}:
+                guard = (pc,pc+1+signed,op)
+            elif op == 35:
+                dest=rt
+                if isinstance(src,int) and (src+signed)&0xffffffff == base+48:
+                    value='TADR'
+            elif op == 43 and isinstance(src,int):
+                addr=(src+signed)&0xffffffff
+                if addr in (base,base+32,base+48):
+                    effects.append((pc,addr,tgt,rt in tagged))
+                    if addr == base:
+                        break
+            elif op == 15:
+                dest,value=rt,imm<<16
+            elif op in (8,9,13,12):
+                dest=rt
+                if isinstance(src,int):
+                    value=({8:src+signed,9:src+signed,13:src|imm,12:src&imm}[op])&0xffffffff
+            elif op == 0 and w and (w&63) in (36,37):
+                dest=rd
+                if isinstance(src,int) and isinstance(tgt,int):
+                    value=src&tgt if w&63==36 else src|tgt
+                if w&63==37 and 0x80000000 in (src,tgt):
+                    bus_pointer = True
+            elif op == 0 and w and (w&63) in (0,2,3,16,18,24,32,33,45):
+                dest=rd
+            if dest:
+                known[dest]=value
+                if bus_pointer:
+                    tagged.add(dest)
+                else:
+                    tagged.discard(dest)
+        assert [x[1] for x in effects] == [base+48,base+32,base]
+        tadr,qwc,chcr=effects
+        assert guard and tadr[3] and qwc[2]==0 and chcr[2]==0x105
+        pc,join,op=guard
+        # beq skips the write when TADR == -1; bnel writes only in its taken delay slot.
+        assert (pc < tadr[0] < join if op==4 else tadr[0]==pc+1)
+        assert qwc[0]>=join
+
+
+def main():
+    rows=json.loads((ROOT/'build/overlay-map/functions.json').read_text())['functions']
+    ref=next(x for x in rows if x['container']==9044 and x['offset']==0x4fd0)
+    family=[x for x in rows if x['hash_res']==ref['hash_res']]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp)
+        unit,fixed,script,elf,blob=[tmp/n for n in ('unit.o','fixed.o','unit.ld','unit.elf','unit.bin')]
+        run('tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc','-O2','-G0','-g0','-Iinclude','-c',SOURCE,'-o',unit)
+        run('mipsel-linux-gnu-objcopy',unit,fixed)
+        symbols=[s for s in run('mipsel-linux-gnu-nm','-u',fixed).split() if s!='U']
+        linked={}
+        for row in family:
+            addr=int(row['addr'],16)
+            if addr not in linked:
+                script.write_text(f'SECTIONS {{ . = {addr:#x}; .text : {{ *(.text) }} /DISCARD/ : {{ *(*) }} }}\n' +
+                                  '\n'.join(f'{s} = 0x{s.split("_")[1]};' for s in symbols))
+                run('mipsel-linux-gnu-ld','-EL','-T',script,fixed,'-o',elf)
+                run('mipsel-linux-gnu-objcopy','-O','binary','-j','.text',elf,blob)
+                linked[addr]=words(blob.read_bytes())
+                packet(linked[addr])
+                gif_channels(linked[addr])
+            retail_path=ROOT / f"build/overlay-audit/overlay-group11-file{row['container']:05d}.bin"
+            off=row['offset']
+            retail=words(retail_path.read_bytes()[off:off+2112])
+            packet(retail)
+            gif_channels(retail)
+            assert len(vu(retail))==112 and vu(retail)==vu(linked[addr])
+    print(f'{len(family)} placements, {len(linked)} link addresses, 112 VU operations, nine packet stores and both GIF launches verified')
+
+
+if __name__ == '__main__':
+    main()
