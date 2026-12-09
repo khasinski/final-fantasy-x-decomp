@@ -34,15 +34,6 @@ typedef struct {
     s32 w24;
 } Obj4280;
 
-
-
-typedef struct {
-    u8 pad00[0x130];
-    s32 w130;
-} Obj43B0;
-
-
-
 typedef struct {
     u8 pad00[0x20];
     float f20;
@@ -67,12 +58,12 @@ extern void func_002DD0B0(void *, void *);
 
 extern void func_01B10060(void *);
 extern void func_01B104A8(void *);
-extern void func_01B10510(void *);
-extern void func_01B10530(void *);
-extern void func_01B10550(void *);
-extern void func_01B10570(void *);
-extern void func_01B10590(void *);
-extern void func_01B105B0(void *);
+extern void func_01B10510(CameraTarget *);
+extern void func_01B10530(CameraTarget *);
+extern void func_01B10550(CameraVectorCommand *);
+extern void func_01B10570(CameraVectorCommand *);
+extern void func_01B10590(CameraVectorCommand *);
+extern void func_01B105B0(CameraValue *);
 extern void func_01B105C8(CameraValue *);
 extern void func_01B105E0(CameraAngularAxes *);
 extern void func_01B10770(CameraAngle *);
@@ -119,7 +110,7 @@ extern Rot30 D_01B01050;
 extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
 extern BlurNode D_01B04330;
-extern Obj43B0 D_01B043B0;
+extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
 extern u8 D_01B04AF0[];
 extern SceneTranslation D_01B04C80;
@@ -138,6 +129,8 @@ typedef union {
     CameraValue cameraValue;
     CameraVectorBlend blend;
     ColorTransitionMessage color;
+    CameraTarget target;
+    CameraVectorCommand vectorCommand;
     CameraAngle cameraAngle;
     CameraPosition cameraPosition;
     CameraRange range;
@@ -209,10 +202,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     SceneTranslation *p4cd0 = &D_01B04CD0;
     /* DEBT(REG): Carry the state controller in $23 across scene callbacks. */
     register ObjB6F8 *s __asm__("$23") = arg->obj;
-    Obj43B0 *p43b0 = &D_01B043B0;
+    CameraTargetState *p43b0 = &D_01B043B0;
     BlurNode *p4330 = &D_01B04330;
     ComponentTransformNode *p5600 = &D_01B05210[3];
-
 
     switch (s->state) {
     case 0:
@@ -316,17 +308,17 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&m8->cameraValue);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = p4d20;
-        func_01B10510(m8);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = p4d20;
+        func_01B10510(&m8->target);
         work.withVector.vector[0] = 0.0f;
         work.withVector.vector[1] = -16.0f;
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
         func_002DCE08(work.withVector.vector, p5600->matrix, work.withVector.vector);
-        m8->p.p4 = work.withVector.vector;
-        work.withVector.command.p.p0 = p43b0;
-        func_01B10550(m8);
+        m8->vectorCommand.vector = work.withVector.vector;
+        work.withVector.command.vectorCommand.object = p43b0;
+        func_01B10550(&m8->vectorCommand);
         work.withVector.vector[0] = 10.0f;
         work.withVector.vector[1] = 0.0f;
         work.withVector.vector[2] = 0.0f;
@@ -353,9 +345,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[2] = -50.0f;
         vec40[3] = 1.0f;
         func_002DCE08(vec40, p5600->matrix, vec40);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = vec40;
-        func_01B10570(&work.withVector.command);
+        {
+            CameraVectorCommand *message = &work.withVector.command.vectorCommand;
+            message->vector = vec40;
+            message->object = p43b0;
+            func_01B10570(message);
+        }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             work.withVector.command.cameraValue.object = p43b0;
@@ -415,9 +410,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[2] = -43.0f;
             vec40[3] = 1.0f;
             func_002DCE08(vec40, p5600->matrix, vec40);
-            work.withVector.command.p.p0 = p43b0;
-            work.withVector.command.p.p4 = vec40;
-            func_01B10570(&work.withVector.command);
+            {
+                CameraVectorCommand *message = &work.withVector.command.vectorCommand;
+                message->object = p43b0;
+                message->vector = vec40;
+                func_01B10570(message);
+            }
             work.withVector.command.cameraValue.object = p43b0;
             work.withVector.command.cameraValue.value = 0.0f;
             func_01B105C8(&work.withVector.command.cameraValue);
@@ -462,11 +460,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         p4d70->translation[1] = -10.0f;
         p4d70->translation[2] = 120.0f;
         p4d70->translation[3] = 1.0f;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = p4d70;
-        func_01B10530(m);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = p4d70;
+        func_01B10530(&m->target);
         {
             CameraAngularAxes *axes = &m->angularAxes;
+            vec60[0] = 0;
             vec40[0] = 0.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.98f;
@@ -474,7 +473,6 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             axes->angles = vec60;
             axes->rates = vec40;
             axes->mode = 0;
-            vec60[0] = 0;
             vec60[1] = 0;
             vec60[2] = 0xE000;
             func_01B105E0(axes);
@@ -553,11 +551,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec50[0] = 0.98f;
             {
                 CameraLinearAxes *axes = &work.withVector.command.linearAxes;
-                axes->mode = 0;
                 axes->object = p43b0;
                 vec40[1] = -20.0f;
                 axes->rates = vec50;
                 axes->values = vec40;
+                axes->mode = 0;
                 func_01B107E0(axes);
             }
             vec40[0] = 0.0f;
@@ -669,7 +667,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             work.withVector.command.flag.set = 0;
             func_01B10948(flag);
         }
-        p43b0->w130 &= ~8;
+        p43b0->flags = (s32)p43b0->flags & ~8;
         vec40[0] = 30.0f;
         vec40[1] = -9.0f;
         vec40[2] = -25.0f;
@@ -677,20 +675,20 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         func_002DCE08(vec40, p5600->matrix, vec40);
         func_002DD020(vec40, &D_01B04C80.node.v, vec40);
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.p.p0 = p43b0;
-            msg[1] = vec40;
+            CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
+            work.withVector.command.vectorCommand.object = p43b0;
+            msg->vector = vec40;
             func_01B10570(msg);
         }
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = NULL;
-        func_01B10530(&work.withVector.command);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = NULL;
-        func_01B10510(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = NULL;
+        func_01B10530(&work.withVector.command.target);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = NULL;
+        func_01B10510(&work.withVector.command.target);
         vec40[0] = 0.0f;
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
@@ -698,9 +696,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         func_002DCE08(vec40, p5600->matrix, vec40);
         func_002DD020(vec40, &p4cd0->node.v, vec40);
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.p.p0 = p43b0;
-            msg[1] = vec40;
+            CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
+            work.withVector.command.vectorCommand.object = p43b0;
+            msg->vector = vec40;
             func_01B10590(msg);
         }
         vec40[0] = 60.0f;
@@ -726,9 +724,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         func_002DCE08(vec40, p5600->matrix, vec40);
         func_002DD020(vec40, &D_01B04C80.node.v, vec40);
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.p.p0 = p43b0;
-            msg[1] = vec40;
+            CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
+            work.withVector.command.vectorCommand.object = p43b0;
+            msg->vector = vec40;
             func_01B10570(msg);
         }
         {
@@ -785,9 +783,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = p4d70;
-        func_01B10530(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = p4d70;
+        func_01B10530(&work.withVector.command.target);
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
             vec40[0] = -2000.0f;
@@ -831,18 +829,18 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             work.withVector.command.flag.set = 0;
             func_01B10948(flag);
         }
-        p43b0->w130 &= ~8;
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = NULL;
-        func_01B10510(&work.withVector.command);
+        p43b0->flags = (s32)p43b0->flags & ~8;
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = NULL;
+        func_01B10510(&work.withVector.command.target);
         func_002DCE08(vec40, p5600->matrix, D_01B04C80.translation);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = NULL;
-        func_01B105B0(&work.withVector.command);
+        work.withVector.command.cameraValue.object = p43b0;
+        work.withVector.command.cameraValue.value = 0.0f;
+        func_01B105B0(&work.withVector.command.cameraValue);
         {
-            void **msg = work.withVector.command.args;
-            work.withVector.command.p.p0 = p43b0;
-            msg[1] = vec40;
+            CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
+            work.withVector.command.vectorCommand.object = p43b0;
+            msg->vector = vec40;
             func_01B10590(msg);
         }
         func_002DD0B0(&p5060->f20, D_01B04C80.translation);
@@ -856,9 +854,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = p4d70;
-        func_01B10530(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = p4d70;
+        func_01B10530(&work.withVector.command.target);
         vec40[0] = 160.0f;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
@@ -904,9 +902,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] -= s->f1C;
         func_002DCE08(vec40, p5600->matrix, vec40);
         {
-            void **command = work.withVector.command.args;
-            command[1] = vec40;
-            work.withVector.command.p.p0 = p43b0;
+            CameraVectorCommand *command = &work.withVector.command.vectorCommand;
+            command->vector = vec40;
+            work.withVector.command.vectorCommand.object = p43b0;
             func_01B10590(command);
         }
         break;
@@ -970,9 +968,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
-        work.withVector.command.p.p0 = p43b0;
-        work.withVector.command.p.p4 = p4d70;
-        func_01B10530(&work.withVector.command);
+        work.withVector.command.target.object = p43b0;
+        work.withVector.command.target.target = p4d70;
+        func_01B10530(&work.withVector.command.target);
         vec40[0] = 0.0f;
         vec40[1] = 0.0f;
         vec50[0] = 0.0f;
