@@ -37,8 +37,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     WarpQword *p;
     WarpQword *packet;
     WarpUV *uv;
-    /* DEBT(REG): Keep x in $5 for the test (x = 0; x < 2; x = next_x). */
-    register int x __asm__("$5");
+    int x;
     /* DEBT(REG): Carry the vertical warp-grid index in $16 across rows. */
     register int y __asm__("$16");
     int bottom;
@@ -166,21 +165,27 @@ void DRAW_WARP_GRID(float phase, int intensity)
     left = 0x700;
     for (x = 0; x < 32; x = next_x) {
         int left_x;
-        /* DEBT(REG): Keep right_x in $19 for the assignment from (right << 4) - 8. */
-        register int right_x __asm__("$19");
+        int right_x;
         int next_col_offset;
-        /* DEBT(REG): Retain the current UV column in $18 across all 32 rows. */
-        register WarpUV *column __asm__("$18");
+        WarpUV *column;
 
+        /* DEBT(REG): Reuse $4 for the right edge before and after converting it to GS coordinates. */
+        register int right_pixel __asm__("$4");
+        /* DEBT(REG): Keep the previous column coordinate in $3 until both horizontal edges are computed. */
+        register int left_pixel __asm__("$3") = left;
+        int col_offset;
         y = 0;
         next_x = x + 1;
         bottom = 0x73c8;
-        right = left + 16;
-        next_col_offset = x * sizeof(WarpUV) + sizeof(WarpUV);
-        left_x = (left << 4) - 8;
+        right_pixel = left_pixel + 16;
+        right = right_pixel;
+        col_offset = x * sizeof(WarpUV);
+        left_x = (left_pixel << 4) - 8;
         top = 0x72f8;
-        column = uv + x;
-        right_x = (right << 4) - 8;
+        column = (WarpUV *)((u8 *)uv + col_offset);
+        right_pixel <<= 4;
+        right_x = right_pixel - 8;
+        next_col_offset = col_offset + sizeof(WarpUV);
         /* DEBT(ORDER): Keep the UV column and both screen coordinates live at row-loop entry. */
         __asm__("" : "+r"(column), "+r"(left_x), "+r"(right_x));
         /* DEBT(ORDER): Carry the next UV column offset into the row loop. */

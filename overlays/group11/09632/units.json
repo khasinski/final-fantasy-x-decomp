@@ -253,5 +253,18 @@
       "func_01B089E0": "0x01B089E0",
       "func_01B08B50": "0x01B08B50"
     }
+  },
+  {
+    "containers": [
+      9632
+    ],
+    "discovered_code_bytes": 1400,
+    "functions": 1,
+    "src": "ovl_09632_warp_grid.c",
+    "syms": {
+      "func_01B01080": "0x01B01080"
+    },
+    "text_end": "0x01B018D8",
+    "text_start": "0x01B01360"
   }
 ]

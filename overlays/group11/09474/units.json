@@ -477,5 +477,18 @@
         }
       }
     ]
+  },
+  {
+    "containers": [
+      9474
+    ],
+    "discovered_code_bytes": 1400,
+    "functions": 1,
+    "src": "ovl_09474_warp_grid.c",
+    "syms": {
+      "func_01B013D0": "0x01B013D0"
+    },
+    "text_end": "0x01B01C28",
+    "text_start": "0x01B016B0"
   }
 ]
