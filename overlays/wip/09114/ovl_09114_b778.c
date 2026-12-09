@@ -254,8 +254,7 @@ void ovl_09114_b778(ArgB778 *update)
     PositionNode *baseNode = p4d70 - 2;
     ComponentTransformNode *p5600 = &D_01B05600[0];
     Obj4330 *p4330 = &D_01B04330;
-    /* DEBT(REG): Keep controller state in $22 across the effect callbacks. */
-    register ObjB778 *controller __asm__("$22") = update->obj;
+    ObjB778 *controller = update->obj;
 
     switch (controller->state) {
     case 0:

@@ -238,12 +238,8 @@ static inline void call_15010_a(void) {
     ownerAddress = 0x01B00000u; __asm__("" : "+r"(ownerAddress));
     attachmentAddress += 0x6BE0;
     ownerAddress += 0x7190;
-    /* DEBT(ORDER): Scheduling fence. Complete the owner pointer before starting the resource address. */
-    __asm__ volatile("");
     m.args.attachment = (void *)attachmentAddress;
     resource = D_01B00D00;
-    /* DEBT(ORDER): Scheduling fence. Finish the resource pointer before storing the owner. */
-    __asm__ volatile("");
     m.args.object = (void *)ownerAddress;
     /* DEBT(ORDER): Keep the volatile resource store ahead of dispatch. */
     *(void *volatile *)&m.args.argument = resource; __asm__ volatile("");
