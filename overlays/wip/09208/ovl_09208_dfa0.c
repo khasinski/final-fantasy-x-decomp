@@ -98,7 +98,7 @@ extern void func_01B16C08(LightFadeSetup *);
 
 extern void func_01B16CE8(LightFadeWithAlpha *);
 extern int func_01B17790(void *);
-extern void func_01B17C60(void *);
+
 extern void func_01B18FB0(P6LinkArg *);
 extern void func_01B19000(void *);
 extern void func_01B190A8(void *);
@@ -173,10 +173,17 @@ extern P6RotNode30 D_01B09560;
 extern P5Chr D_01B08EA0;
 typedef struct {
     P6Node30 node;
-    float translation[3];
-    u8 pad3C[0x14];
+    float translation[4];
+    SceneCharacterTransform *source;
+    u8 pad44[0x0C];
 } SceneTranslation;
 
+typedef struct {
+    SceneTranslation *object;
+    P6Node *parent;
+    SceneCharacterTransform *source;
+} SceneTranslationInit;
+extern void func_01B17C60(SceneTranslationInit *);
 extern SceneTranslation D_01B08F40[2];
 extern LinkedEffectNode D_01B06FE0;
 extern LinkedEffectNode D_01B07030;
@@ -244,6 +251,7 @@ typedef union {
     ColorTransitionMessage color;
     LightFadeSetup light;
     LightFadeWithAlpha lightAlpha;
+    SceneTranslationInit translation;
     TransformNodeInit transform;
     P6LinkArg component;
     /* State 0 reuses the callback argument as two adjacent vectors. */
@@ -343,23 +351,23 @@ dispatch:
             message->transform.scale = D_01B00A50;
             message->transform.parent = &D_01B00CF0;
             message->transform.position = D_01B00A20;
-            message->transform.object = &D_01B089E0;
-            message->transform.rotation = &D_01B09560;
+            command.transform.object = &D_01B089E0;
+            command.transform.rotation = &D_01B09560;
             func_01B1A868(&message->transform);
         }
-        message->slots[1].pointer = &D_01B00CF0;
+        message->translation.parent = &D_01B00CF0;
         D_01B089E0.character = D_01B08EA0.chr;
         D_01B089E0.joint = 0x72;
-        message->slots[2].pointer = &D_01B089E0;
-        message->slots[0].pointer = translation0;
-        func_01B17C60(message);
-        message->slots[1].pointer = &D_01B00CF0;
+        command.translation.source = &D_01B089E0;
+        command.translation.object = translation0;
+        func_01B17C60(&message->translation);
+        message->translation.parent = &D_01B00CF0;
         translation0->translation[0] = -0.05f;
         translation0->translation[1] = 3.8f;
         translation0->translation[2] = -0.1f;
-        message->slots[0].pointer = &D_01B08F40[1];
-        message->slots[2].pointer = &D_01B089E0;
-        func_01B17C60(message);
+        command.translation.object = &D_01B08F40[1];
+        command.translation.source = &D_01B089E0;
+        func_01B17C60(&message->translation);
         message->linked.parent = &D_01B00CF0;
         D_01B08F40[1].translation[0] = -0.55f;
         D_01B08F40[1].translation[1] = 15.0f;
