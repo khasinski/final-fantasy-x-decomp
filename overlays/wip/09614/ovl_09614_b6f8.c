@@ -599,10 +599,10 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             p4330->fade.targetColor[3] = 0.0f;
             {
                 ColorAndScalarFade *fade = &work.withVector.command.fade;
-                fade->object = p4330;
+                work.withVector.command.fade.object = p4330;
                 fade->colorRate = 0.05f;
                 fade->scalarRate = 1.0f;
-                fade->mode = 0;
+                work.withVector.command.fade.mode = 0;
                 func_01B11898(fade);
             }
             s->state++;
@@ -929,9 +929,10 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         p4330->fade.currentColor[3] = 0.0f;
         p4330->fade.targetColor[2] = 128.0f;
         p4330->fade.targetColor[1] = 128.0f;
+        p4330->fade.currentScalar = 1.0f;
+        p4330->fade.targetScalar = 1.0f;
         p4330->fade.targetColor[0] = 128.0f;
         p4330->fade.targetColor[3] = 0.0f;
-        p4330->fade.currentScalar = p4330->fade.targetScalar = 1.0f;
         {
             ColorAndScalarFade *fade = &work.withVector.command.fade;
             fade->object = p4330;
