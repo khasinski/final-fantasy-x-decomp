@@ -244,7 +244,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     count = set->count;
     s->setup.clamp.d[1] = 8;
     for (index = 0; index < count; ++index) {
+        float (*matrix)[4];
         p = first + index;
+        matrix = p->mtx;
         if (!thread->freeze) {
             p->vel[0] += p->acc[0];
             p->vel[1] += p->acc[1];
@@ -260,18 +262,18 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
             p->rot[2] += p->rvel[2];
             p->life = (s32)((u32)p->life + p->wait);
         }
-        func_002B52C0(p->mtx, local, p->rot);
+        func_002B52C0(matrix, local, p->rot);
         switch (set->mode) {
         case 0:
-            p->wpos[0] = p->pos[0];
-            p->wpos[1] = p->pos[1];
-            p->wpos[2] = p->pos[2];
+            p->mtx[3][0] = p->pos[0];
+            p->mtx[3][1] = p->pos[1];
+            p->mtx[3][2] = p->pos[2];
             break;
         case 1: {
             int phase = (int)p->pos[2] & 4095;
-            p->wpos[2] = D_004F4610[(phase + 1024) & 4095] * p->pos[0];
-            p->wpos[1] = p->pos[1];
-            p->wpos[0] = D_004F4610[phase] * p->pos[0];
+            p->mtx[3][2] = D_004F4610[(phase + 1024) & 4095] * p->pos[0];
+            p->mtx[3][1] = p->pos[1];
+            p->mtx[3][0] = D_004F4610[phase] * p->pos[0];
         }
         }
     }

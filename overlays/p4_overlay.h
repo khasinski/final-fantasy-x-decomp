@@ -46,8 +46,7 @@ typedef struct P4Shard {
     s32 life;          /* 0xB0 */
     s32 wait;          /* 0xB4 */
     u8 padB8[8];
-    float mtx[3][4];   /* 0xC0 */
-    float wpos[4];     /* 0xF0 */
+    float mtx[4][4];   /* 0xC0: rotation basis followed by translation at 0xF0 */
 } P4Shard;
 
 typedef struct P4Shards {
