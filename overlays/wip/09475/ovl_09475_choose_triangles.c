@@ -63,14 +63,9 @@ void ovl_09475_choose_triangles(void)
     Selected *item;
     Hit *hit;
     float angle;
-    int count, tries;
-    int i;
-    /* DEBT(REG): Keep index in $19 for the assignment from 0. */
-    register int index __asm__("$19");
-    int stride;
-    /* DEBT(REG): Keep base in $20 for the assignment from 0. */
-    register int base __asm__("$20");
-    int part;
+    int index, tries;
+    int base, part;
+    int count, stride, i;
 
     func_01B03EF8(0, world);
     world[3][0] = world[3][1] = world[3][2] = 0.0f;
@@ -130,13 +125,8 @@ void ovl_09475_choose_triangles(void)
     index = 0;
     base = 0;
     for (part = 2, i = 0; i < 3; part++, i++, base += stride, item++) {
-        /* DEBT(ORDER): Require base at this point to constrain instruction scheduling. */
-        __asm__("" : : "r"(base));
         for (tries = 0; tries < 10; tries++) {
-            /* DEBT(REG): Keep choice in $3 for the assignment to index. */
-            register int choice __asm__("$3") = func_002EFD78() % stride;
-            /* DEBT(ORDER): Keep choice live across this point. */
-            __asm__("" : "+r"(choice));
+            int choice = func_002EFD78() % stride;
             index = choice + base;
             hit = &hits[index];
             if (hit->vertices)
@@ -145,8 +135,6 @@ void ovl_09475_choose_triangles(void)
         while (!hit->vertices) {
             if (++index > count - 1)
                 index = 0;
-            /* DEBT(ORDER): Require index at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(index));
             hit = &hits[index];
         }
         copy_vec(item->rotation, angles);
