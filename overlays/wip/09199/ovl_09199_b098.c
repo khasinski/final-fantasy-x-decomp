@@ -1,4 +1,5 @@
 #include "../../blur_node.h"
+#include "../../scene_translation.h"
 #include "../../particle_tracker.h"
 #include "../../camera_commands.h"
 #include "../../target_group.h"
@@ -22,19 +23,6 @@ typedef struct {
 
 
 typedef struct {
-    u8 pad00[0x30];
-    float f30[4];
-    void *p40;
-} Obj7220;
-
-typedef struct {
-    u8 pad00[0x30];
-    float position[3];
-    u8 pad3C[0x14];
-    Obj7220 sub50;  /* 0x50 = 0x7220 */
-} Obj71D0;
-
-typedef struct {
     u8 pad00[0x20];
     float coord[4];
 } SceneEffectNode;
@@ -48,21 +36,10 @@ typedef struct {
 } Obj7750Elem; /* size 0x30 */
 
 typedef struct {
-    u8 pad00[0x14C];
-    u8 b14C;
-} Obj80E0;
-
-typedef struct {
     SceneEffectNode scale;
     u8 pad30[0xC0];
     SceneEffectNode position;
 } SceneEffectNodes;
-
-typedef struct {
-    float matrix[4][4];
-    u8 pad40[0x70];
-    Obj80E0 object;
-} SceneTransform;
 
 extern s32 D_01B00904;
 extern BlurPositionNode D_01B00A20;
@@ -77,11 +54,17 @@ extern TargetGroup D_01B05440;
 extern u8 D_01B06DF0[];
 extern BlurNode D_01B06EB0;
 extern u8 D_01B07090[];
-extern Obj71D0 D_01B071D0;
+extern SceneTranslation D_01B071D0[2];
 extern SceneEffectNodes D_01B07330;
 extern Obj7750Elem D_01B07750[2];
-extern u8 D_01B07F90[];
-extern SceneTransform D_01B08030;
+/* The first transform's world matrix and the adjacent transform share this address range. */
+typedef struct {
+    float matrix[4][4];
+    u8 pad40[0x70];
+    ComponentTransformNode second;
+} SceneTransformSpan;
+extern SceneTransformSpan D_01B08030;
+extern ComponentTransformNode D_01B07F90[2];
 extern u8 D_01B09BC8[];
 extern u8 D_01B09DC0[];
 extern float D_01B1C128;
@@ -121,7 +104,7 @@ extern void func_01B11998(CharacterPositionMessage *);
 extern void func_01B11AB0(void *);
 extern void func_01B11B20(void *);
 extern void func_01B15578(void *);
-extern void func_01B15A48(void *);
+extern void func_01B15A48(SceneTranslationInit *);
 typedef struct {
     void *p0;
     void *p4;
@@ -149,6 +132,7 @@ typedef struct {
 extern void func_01B160E0(EffectInitMessage *);
 
 typedef union {
+    SceneTranslationInit translation;
     CameraInit cameraInit;
     CameraValue cameraValue;
     CameraAngle cameraAngle;
@@ -193,10 +177,10 @@ void func_01B0B098(ArgB098 *s0)
     void *mB4;
     /* DEBT(FAKE): This WIP uses fixed registers, empty assembly barriers and
      * volatile accesses to reproduce the retail instruction schedule. */
-    Obj71D0 *p71d0 = &D_01B071D0;
+    SceneTranslation *p71d0 = D_01B071D0;
     SceneEffectNode *p7420 = &D_01B07330.position;
     TargetGroup *p5440 = &D_01B05440;
-    u8 *p7f90 = D_01B07F90;
+    ComponentTransformNode *p7f90 = D_01B07F90;
     Obj7750Elem *p7750 = &D_01B07750[0];
     u8 *p7090 = D_01B07090;
     CameraTargetState *p5300 = &D_01B05300;
@@ -205,9 +189,9 @@ void func_01B0B098(ArgB098 *s0)
     BlurNode *p6eb0 = &D_01B06EB0;
     u8 *p6df0 = D_01B06DF0;
     ParticleTracker *p52c0 = &D_01B052C0;
-    Obj7220 *p7220 = &p71d0->sub50;
+    SceneTranslation *p7220 = p71d0 + 1;
     SceneEffectNode *p7330 = &D_01B07330.scale;
-    Obj80E0 *p80e0 = &D_01B08030.object;
+    ComponentTransformNode *p80e0 = &D_01B08030.second;
     Obj7750Elem *p7780 = p7750 + 1;
 
     switch (s1->state) {
@@ -329,28 +313,28 @@ next_chr:
             m70.p.p8 = p7f90;
             func_01B16D98(&m->p);
         }
-        m->p.p4 = d10;
-        m70.p.p8 = p7f90;
-        m70.p.p0 = p7220;
-        func_01B15A48(m);
+        m->translation.parent = (P6Node *)d10;
+        m70.translation.source = p7f90;
+        m70.translation.object = p7220;
+        func_01B15A48(&m->translation);
         {
             float x = p7420->coord[0];
             float y = p7420->coord[1];
             float z = p7420->coord[2];
-            m->p.p4 = d10;
-            p7220->f30[0] = x;
-            p7220->f30[1] = y;
-            p7220->f30[2] = z;
-            m70.p.p8 = p80e0;
-            m70.p.p0 = p71d0;
-            func_01B15A48(m);
+            m->translation.parent = (P6Node *)d10;
+            p7220->translation[0] = x;
+            p7220->translation[1] = y;
+            p7220->translation[2] = z;
+            m70.translation.source = p80e0;
+            m70.translation.object = p71d0;
+            func_01B15A48(&m->translation);
         }
         {
             void *p53 = p5300;
 
-            p71d0->position[2] = -40.0f;
-            p71d0->position[0] = 0.0f;
-            p71d0->position[1] = 0.0f;
+            p71d0->translation[2] = -40.0f;
+            p71d0->translation[0] = 0.0f;
+            p71d0->translation[1] = 0.0f;
             m->cameraInit.parent = d10;
             m->cameraInit.distance = 600.0f;
             m70.cameraInit.object = p53;
@@ -377,7 +361,7 @@ next_chr:
     }
     case 102:
         if (s1->timer >= 16) {
-            s1->f1C = p71d0->position[2];
+            s1->f1C = p71d0->translation[2];
             s1->f24 = 10.0f;
             s1->f20 = 10.0f;
             s1->state++;
@@ -385,8 +369,8 @@ next_chr:
         }
         break;
     case 103:
-        p7220->f30[1] -= 1.0f;
-        p71d0->position[2] = (s1->f1C - s1->f20) + s1->f24;
+        p7220->translation[1] -= 1.0f;
+        p71d0->translation[2] = (s1->f1C - s1->f20) + s1->f24;
         s1->f24 *= 0.9f;
         if (s1->timer >= 20) {
             s1->timer = 0;
@@ -459,18 +443,18 @@ next_chr:
                 fm1 = -1.0f;
                 vp = vec40;
 
-                p71d0->position[2] = fm10;
+                p71d0->translation[2] = fm10;
                 a0b = m;
                 /* DEBT(ORDER): Materialize the ED18 message address between the height and vector stores. */
                 __asm__ volatile("" : "+r"(a0b));
-                *(float volatile *)&p7220->f30[1] = fm1;
-                *(float volatile *)&p7220->f30[2] = fm10;
+                *(float volatile *)&p7220->translation[1] = fm1;
+                *(float volatile *)&p7220->translation[2] = fm10;
                 *(float volatile *)&p7420->coord[1] = fm1;
                 *(float volatile *)&p7420->coord[2] = fm10;
-                p7220->f30[0] = z;
+                p7220->translation[0] = z;
                 f60 = 60.0f;
-                *(float volatile *)p71d0->position = z;
-                p71d0->position[1] = z;
+                *(float volatile *)p71d0->translation = z;
+                p71d0->translation[1] = z;
                 *(float volatile *)&s1->f1C = f60;
                 s1->f20 = f1;
                 *(float volatile *)&vec40[0] = z;
@@ -548,17 +532,17 @@ next_chr:
         Msg70 *m = &m70;
         float fm20;
         float f15;
-        p80e0->b14C = 1;
+        p80e0->state = 1;
         fm20 = -20.0f;
         f15 = 15.0f;
-        p7220->f30[1] = fm20;
+        p7220->translation[1] = fm20;
         p7420->coord[1] = -1.0f;
-        p7220->f30[0] = 0.0f;
-        p71d0->position[0] = 0.0f;
-        p71d0->position[1] = 0.0f;
+        p7220->translation[0] = 0.0f;
+        p71d0->translation[0] = 0.0f;
+        p71d0->translation[1] = 0.0f;
         p7420->coord[0] = f15;
-        p7220->f30[2] = 0.0f;
-        p71d0->position[2] = -50.0f;
+        p7220->translation[2] = 0.0f;
+        p71d0->translation[2] = -50.0f;
         p7420->coord[2] = 0.0f;
         s1->f24 = 0.0f;
         vec40[0] = 0.0f;
@@ -585,7 +569,7 @@ next_chr:
         {
             s32 w20 = p7780->w20;
             s32 w24 = p7780->w24;
-            float f38 = p71d0->position[2];
+            float f38 = p71d0->translation[2];
             float f03;
             void *p53;
 
@@ -598,7 +582,7 @@ next_chr:
             f38 = f38 - f03;
             *(void *volatile *)&m70.cameraAngle.object = p53;
             s1->cameraAngle = (s32)((u32)s1->cameraAngle - 0x10U);
-            p71d0->position[2] = f38;
+            p71d0->translation[2] = f38;
             m70.cameraAngle.angle = s1->cameraAngle;
             func_01B0EC88(&m70.cameraAngle);
         }
@@ -632,11 +616,11 @@ next_chr:
 
     case 200: {
         Msg70 *m;
-        *(float volatile *)&p7220->f30[2] = 0.0f;
+        *(float volatile *)&p7220->translation[2] = 0.0f;
         *(float volatile *)&p7420->coord[1] = -2.0f;
         *(float volatile *)&p7420->coord[2] = 0.0f;
-        *(float volatile *)&p7220->f30[0] = 0.0f;
-        *(float volatile *)&p7220->f30[1] = 0.0f;
+        *(float volatile *)&p7220->translation[0] = 0.0f;
+        *(float volatile *)&p7220->translation[1] = 0.0f;
         *(s32 volatile *)&p7780->w20 = 0x800;
         *(s32 volatile *)&p7780->w28 = 0;
         *(s32 volatile *)&p7780->w24 = 0;
@@ -647,15 +631,15 @@ next_chr:
         case 0x016B0001:
         case 0x016B0002:
         case 0x016B0003:
-            p71d0->position[0] = 0.0f;
-            p71d0->position[2] = 65.0f;
+            p71d0->translation[0] = 0.0f;
+            p71d0->translation[2] = 65.0f;
             break;
         default:
-            p71d0->position[0] = 0.0f;
-            p71d0->position[2] = 80.0f;
+            p71d0->translation[0] = 0.0f;
+            p71d0->translation[2] = 80.0f;
             break;
         }
-        p71d0->position[1] = 0.0f;
+        p71d0->translation[1] = 0.0f;
         /* DEBT(ORDER): Separate the last position clear from loading the state 200 initialization constants. */
         __asm__ volatile("");
         {
@@ -743,9 +727,9 @@ next_chr:
         *(float volatile *)&s1->f1C = v1c;
         *(float volatile *)&s1->f20 = v20a;
         s1->cameraAngle = cameraAngle;
-        a2 = p7220->f30[2];
+        a2 = p7220->translation[2];
         w20 = *(s32 volatile *)&p7780->w20;
-        a1 = *(float volatile *)&p7220->f30[1];
+        a1 = *(float volatile *)&p7220->translation[1];
         a2 = a2 - c07;
         w24 = *(s32 volatile *)&p7780->w24;
         w20 = (s32)((u32)w20 - 1U);
@@ -759,18 +743,18 @@ next_chr:
         *(s32 volatile *)&p7780->w20 = w20;
         v20b = *(float volatile *)&s1->f20;
         *(s32 volatile *)&p7780->w24 = w24;
-        *(float volatile *)&p7220->f30[2] = a2;
+        *(float volatile *)&p7220->translation[2] = a2;
         *(float volatile *)&vec40[1] = v20b;
-        *(float volatile *)&p7220->f30[1] = a1;
+        *(float volatile *)&p7220->translation[1] = a1;
         vec40[2] = 0.0f;
         break;
     }
 
     case 410: {
         Msg70 *m;
-        p80e0->b14C = 0;
-        p7220->p40 = &D_01B00AB0;
-        func_002DD0B0(p71d0->sub50.f30, p52c0->position);
+        p80e0->state = 0;
+        p7220->source = &D_01B00AB0;
+        func_002DD0B0(p71d0[1].translation, p52c0->position);
         {
             float fm40 = -40.0f;
             /* DEBT(REG): Use a1 for the vector address stored in the state 410 ED18 message. */
@@ -788,7 +772,7 @@ next_chr:
 
             fm14 = -14.0f;
 
-            *(float volatile *)&p71d0->position[2] = fm40;
+            *(float volatile *)&p71d0->translation[2] = fm40;
             k3000 = -0x3000;
 
             *(const float *volatile *)&m->cameraPosition.position = vp;
@@ -803,8 +787,8 @@ next_chr:
             *(s32 volatile *)&p7780->w20 = k3000;
             *(s32 volatile *)&p7780->w24 = k1000;
             *(s32 volatile *)&p7780->w28 = 0;
-            *(float volatile *)p71d0->position = 0.0f;
-            *(float volatile *)&p71d0->position[1] = 0.0f;
+            *(float volatile *)p71d0->translation = 0.0f;
+            *(float volatile *)&p71d0->translation[1] = 0.0f;
             *(float volatile *)&vec40[0] = 0.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
@@ -828,7 +812,7 @@ next_chr:
         s1->state = 412;
         /* fallthrough */
     case 412:
-        p71d0->position[2] -= 1.0f;
+        p71d0->translation[2] -= 1.0f;
         if (s1->timer >= 40) {
             s1->state++;
         }
@@ -856,7 +840,7 @@ next_chr:
 
             fm14 = -14.0f;
 
-            *(float volatile *)&p71d0->position[2] = fm80;
+            *(float volatile *)&p71d0->translation[2] = fm80;
             k3000 = -0x3000;
 
             m->cameraPosition.position = vp;
@@ -871,8 +855,8 @@ next_chr:
             *(s32 volatile *)&p7780->w20 = k3000;
             *(s32 volatile *)&p7780->w24 = k1000;
             *(s32 volatile *)&p7780->w28 = 0;
-            *(float volatile *)p71d0->position = 0.0f;
-            *(float volatile *)&p71d0->position[1] = 0.0f;
+            *(float volatile *)p71d0->translation = 0.0f;
+            *(float volatile *)&p71d0->translation[1] = 0.0f;
             *(float volatile *)&vec40[0] = 0.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
@@ -905,8 +889,8 @@ next_chr:
     case 402:
         p52c0->sampleTime += 7.0f;
         if (p52c0->flags & 1) {
-            p7220->p40 = &D_01B00AB0;
-            func_002DD0B0(p7220->f30, p52c0->position);
+            p7220->source = &D_01B00AB0;
+            func_002DD0B0(p7220->translation, p52c0->position);
             m70.setTarget.object = p5300;
             m70.setTarget.target = p7220;
             func_01B0EA28(&m70.setTarget);
@@ -926,7 +910,7 @@ next_chr:
             __asm__("" : "+r"(a));
             func_01B0EAE0(&a->cameraValue);
         }
-        f80 = p71d0->sub50.f30;
+        f80 = p71d0[1].translation;
         func_002DD0B0(f80, p6df0 + 0x20);
         {
             Msg70 *m = &m70;
@@ -935,18 +919,18 @@ next_chr:
             func_01B11998(&m->characterPosition);
         }
         /* func_01B11998 replaces the character position y with Ch_GetJimen. */
-        p7220->f30[1] = vec40[1] - 20.0f;
+        p7220->translation[1] = vec40[1] - 20.0f;
         func_002DCF48(mat00, D_01B08030.matrix);
         func_002DCE08(p7420->coord, mat00, f80);
         p7780->w20 = 0x2000;
         p7780->w24 = -0x1000;
         p7780->w28 = 0;
-        p71d0->position[2] = 150.0f;
-        p71d0->position[0] = 0.0f;
+        p71d0->translation[2] = 150.0f;
+        p71d0->translation[0] = 0.0f;
         s1->state++;
         /* DEBT(ORDER): Separate the state increment from the final y-coordinate clear. */
         __asm__ volatile("");
-        p71d0->position[1] = 0.0f;
+        p71d0->translation[1] = 0.0f;
         break;
     }
     case 701:
