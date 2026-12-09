@@ -1,6 +1,6 @@
 #include "p8_overlay.h"
 
-/* F5 TU rank 23 after func_01B03E28 (parked, see ovl_09053_task.c). */
+/* F5 TU rank 23 after task free (0x01B03E28, registered as ovl_09076_3480.c). */
 
 extern P8Task *D_01B07B10; /* active list head */
 extern P8Task *D_01B07B14; /* active list tail */

@@ -1,11 +1,7 @@
 #include "p8_overlay.h"
 
-/* PARKED (P8): func_01B03E28 of F5 TU rank 23 (file09053 0x01B03E28..0x01B03F70).
- * Everything matches except global-alloc swapping s3/s4 for the %hi registers of
- * D_01B07B18 (free ring, s4 in the original) and D_01B07B20 (free count, s3): 9 words.
- * Tried: local copy of the ring pointer, count++/+=1/comma forms, statement orders of the
- * ring insert and count update, loop forms (while/for/do), a struct for the five globals
- * (gives one shared base register). */
+/* File 09053, 0x01B03E28..0x01B03F6C. The registered implementation for this
+ * placement and its siblings is group11/09076/ovl_09076_3480.c. */
 
 extern P8Task *D_01B07B10; /* active list head */
 extern P8Task *D_01B07B14; /* active list tail */

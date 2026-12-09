@@ -1,7 +1,7 @@
 #include "p8_overlay.h"
 
-/* F5 TU rank 23, first function. The second one (func_01B03E28, task free) is parked in
- * overlays/wip/ovl_09053_task_free.c; the rest of the TU is ovl_09053_task2.c. */
+/* F5 TU rank 23. The task-free function at 0x01B03E28 shares the registered
+ * 09076 implementation, ovl_09076_3480.c. The rest of the TU is in ovl_09053_task2.c. */
 
 extern P8Task *D_01B07B10; /* active list head */
 extern P8Task *D_01B07B14; /* active list tail */
