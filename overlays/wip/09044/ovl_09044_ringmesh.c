@@ -1,53 +1,36 @@
-/* TU rank 12 (docs/overlay-tus.tsv): func_01B03C28, 2124 B, byte-identical in 130 containers
- * (file09044..file09756). Builds a 33x33 ring/disc mesh (vertex + normal grids, 32x32 quads).
- * STATUS: NOT MATCHING (WIP draft, ~50 diff blocks; built .text 0x850 vs 0x84C).
- * Needs two non-policy asm intrinsics: VU0_SQRT (qmtc2/vsqrt/vwaitq/vaddq.x/qmfc2; result
- * dead but moved to $f12, so the output must be a float var that also lives in an FPR) and
- * SQ_ZERO (`sq $zero`), plus:
- *  - quad loop: the original keeps a dead computation
- *      ((0x80 - j*4) & 0xFF) << 24 | 0x808080   (dsll 24, 64-bit)
- *    right before storing the constant 0x80808080 to rgba[0..3]; every form tried (plain
- *    overwrite, (c & 0xFFFFFF) | 0x80000000, union partial write) is deleted by gcc. Find
- *    the construct that leaves it (probably something combine folds after flow).
- *  - quad loop scheduling: original does all idx/rgba stores first, then 8 uv values; uv for
- *    the outer radius use t after `r += dr; t += r;`; mine still differs there.
- *  - original keeps `pr` (out+0x30) spilled at sp+0x6C and the scr/vec pointers in fp/s6;
- *    callee-saved order: wv=s5, rg=s4, out=s3, tbl=s7.
- * Loops 1-4 are structurally right. */
-#include "p2_overlay.h"
-
-typedef unsigned long u_long64;
-
-typedef struct P2Vtx {
-    float x, y, z, w;
-} P2Vtx;
+/* Construct a disc-shaped OMD model with 32 angular sectors and 32 radial bands. */
+#include "vu0.h"
+#include "ffx/types.h"
 
 typedef struct P2Prim {
     u32 rgba[4];       /* 0x00 */
-    s16 idx[4];        /* 0x10 */
+    s16 vertex[4];        /* 0x10 */
     s16 uv[4][2];      /* 0x18 */
-    s16 idx2[4];       /* 0x28 */
+    s16 normal[4];       /* 0x28 */
 } P2Prim;
 
 typedef struct P2PrimHdr {
-    u8 b0;
-    u8 term;           /* 0x1 */
+    u8 flags;
+    s8 type;           /* 0x1 */
     u16 count;         /* 0x2 */
     u8 pad4[4];
-    u_long64 tex;      /* 0x8 */
+    u64 tex;           /* 0x8 */
 } P2PrimHdr;
 
 typedef struct P2Mesh {
-    int w0;            /* 0x00 */
-    int w4;            /* 0x04 */
-    int vtx_ofs;       /* 0x08 */
-    int nrm_ofs;       /* 0x0C */
-    u16 nvtx;          /* 0x10 */
-    s16 h12;           /* 0x12 */
-    s16 h14;           /* 0x14 */
+    int flags;         /* 0x00 */
+    int primitiveOffset; /* 0x04 */
+    int vertexOffset;       /* 0x08 */
+    int normalOffset;       /* 0x0C */
+    u16 primitiveCount; /* 0x10 */
+    s16 vertexCount;    /* 0x12 */
+    s16 normalCount;    /* 0x14 */
     u8 pad16[0xA];
     P2PrimHdr hdr;     /* 0x20 */
-    P2Prim prim[1];    /* 0x30 */
+    P2Prim prim[32 * 32];
+    P2PrimHdr end;
+    Vec4 vertices[33 * 33];
+    Vec4 normals[33 * 33];
 } P2Mesh;
 
 typedef struct P2Wave {
@@ -68,33 +51,33 @@ typedef struct P2Ring {
     float step;        /* 0x4C */
 } P2Ring;
 
-extern float D_004F4610[];
+extern float eff_sin_t[];
 
-void func_002B56D8(void *dst, void *a, void *b);
-void func_002B58B0(int *dst, void *m, float *v);
+void func_002B56D8(Vec4 *dst, const Vec4 *a, const Vec4 *b);
+void func_002B58B0(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
-#define SINI(i) D_004F4610[(i)]
-
-P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *m0, void *m1, void *m2)
+void *func_01B03C28(const P2Wave *wv, const P2Ring *rg, const u64 *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
+                     const Vec4 *m2)
 {
-    float m[4][4];
-    int scr[4];
-    float v[4];
-    P2Prim *pr;
+    Vec4 m[4] __attribute__((aligned(16)));
+    union {
+        u_long128 packed;
+        int xyzw[4];
+    } projected;
+    Vec4 point __attribute__((aligned(16)));
+    u8 *primitiveCursor;
     P2PrimHdr *hdr;
-    P2Vtx *vp;
-    P2Vtx *np;
+    Vec4 *positions;
+    Vec4 *vp;
+    Vec4 *np;
+    int k;
     int i;
     int j;
     int a;
     int c;
     int h;
     int prev;
-    union {
-        u_long64 l;
-        u32 w[2];
-    } col;
     int cur;
     float r;
     float dr;
@@ -124,20 +107,21 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
     float s1;
     float c1;
 
-    pr = out->prim;
+    primitiveCursor = (u8 *)out + 0x30;
     hdr = &out->hdr;
-    out->nvtx = 0x400;
-    out->vtx_ofs = 0xC040;
-    out->nrm_ofs = 0x10450;
-    out->h14 = 0x441;
-    out->h12 = 0x441;
-    out->w0 = 0x10;
-    out->w4 = 0x20;
-    hdr->term = 7;
+    out->primitiveCount = 0x400;
+    out->vertexOffset = 0xc040;
+    out->normalOffset = 0x10450;
+    out->normalCount = 0x441;
+    out->vertexCount = 0x441;
+    out->flags = 0x10;
+    out->primitiveOffset = 0x20;
+    hdr->type = 7;
     hdr->tex = *tex;
-    hdr->count = out->nvtx;
-    np = (P2Vtx *)((u8 *)out + out->nrm_ofs);
-    vp = (P2Vtx *)((u8 *)out + out->vtx_ofs);
+    hdr->count = out->primitiveCount;
+    np = (Vec4 *)((u8 *)out + out->normalOffset);
+    positions = (Vec4 *)((u8 *)out + out->vertexOffset);
+    vp = positions;
     for (i = 0; i < 33; i++) {
         r = wv->r;
         t = 0.0f;
@@ -145,11 +129,11 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
         for (j = 0; j < 33; j++) {
             a = (int)(i * 128.0f + ang) & 0xFFF;
             c = (a + 0x400) & 0xFFF;
-            np->x = SINI(c);
-            np->y = SINI(a);
+            np->x = eff_sin_t[c];
+            np->y = eff_sin_t[a];
             np++;
-            sn = SINI(a) * t;
-            cs = SINI(c) * t;
+            sn = eff_sin_t[a] * t;
+            cs = eff_sin_t[c] * t;
             vp->y = sn;
             vp->x = cs;
             vp++;
@@ -159,6 +143,7 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
         }
     }
 
+    /* Integrate the radial profile, then write each band across all sectors. */
     r = rg->r;
     dr = rg->dr;
     ang = rg->a;
@@ -180,21 +165,21 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
     ang = a0;
     t = da0;
     for (i = 0; i < 33; i++) {
-        P2Vtx *p = (P2Vtx *)((u8 *)out + out->vtx_ofs) + i;
+        Vec4 *p = positions + i;
 
         a = (int)(aEnd - ang) & 0xFFF;
-        sn = SINI(a) * (rEnd - r);
+        sn = eff_sin_t[a] * (rEnd - r);
         if (a < 0x800) {
             h = a / 2;
         } else {
             h = (a - 0x800) / 2;
         }
-        cs = SINI(h + 0x200);
+        cs = eff_sin_t[h + 0x200];
+        /* The retail routine computes this VU magnitude and discards the result. */
         VU0_SQRT(cs, cs * cs);
-        for (j = 0; j < 33; j++) {
-            p->z = sn;
-            p->w = 1.0f;
-            p += 33;
+        for (j = 0; j < 33 * 33; j += 33) {
+            p[j].z = sn;
+            p[j].w = 1.0f;
         }
         dr += rg->ddr;
         t += rg->dda;
@@ -203,20 +188,20 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
     }
 
     {
-        P2Vtx *p = (P2Vtx *)((u8 *)out + out->vtx_ofs);
+        Vec4 *p = positions;
 
         deg = op_deg_get(0, p[0].x, p[0].z, p[1].x, p[1].z);
     }
     prev = ((int)deg - 0x400) & 0xFFF;
     for (i = 0; i < 33; i++) {
-        P2Vtx *p;
+        Vec4 *p;
 
         if (i == 0) {
             cur = prev;
         } else if (i == 32) {
             cur = ((int)deg - 0x400) & 0xFFF;
         } else {
-            p = (P2Vtx *)((u8 *)out + out->vtx_ofs) + i;
+            p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
             deg = op_deg_get(0, p[1].x, p[1].z, p[0].x, p[0].z);
             cur = ((int)deg - 0x400) & 0xFFF;
         }
@@ -227,17 +212,17 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
             cur -= 0x1000;
         }
         prev = ((cur + prev) / 2) & 0xFFF;
-        p = (P2Vtx *)((u8 *)out + out->nrm_ofs) + i;
-        sn = SINI(prev);
-        cs = SINI((prev + 0x400) & 0xFFF);
-        for (j = 0; j < 33; j++) {
-            p->z = cs;
-            p->x = p->x * sn;
-            p->y = p->y * sn;
-            p += 33;
+        p = (Vec4 *)((u8 *)out + out->normalOffset) + i;
+        sn = eff_sin_t[prev];
+        cs = eff_sin_t[(prev + 0x400) & 0xFFF];
+        for (j = 0; j < 33 * 33; j += 33) {
+            p[j].z = cs;
+            p[j].x *= sn;
+            p[j].y *= sn;
         }
     }
 
+    /* Project the center and the four extrema to scale the screen-space UVs. */
     R = 0.0f;
     r = wv->r;
     for (j = 0; j < 33; j++) {
@@ -246,23 +231,23 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
     }
     func_002B56D8(m, m1, m0);
     func_002B56D8(m, m2, m);
-    SQ_ZERO(v);
-    func_002B58B0(scr, m, v);
-    v[0] = R;
-    ox = (scr[0] - 0x7000) * (1.0f / 8192.0f);
-    oy = (scr[1] - 0x7300) * (1.0f / 8192.0f);
-    func_002B58B0(scr, m, v);
-    x0 = (scr[0] - 0x7000) * (1.0f / 8192.0f);
-    v[0] = -R;
-    func_002B58B0(scr, m, v);
-    x1 = (scr[0] - 0x7000) * (1.0f / 8192.0f);
-    SQ_ZERO(v);
-    v[1] = R;
-    func_002B58B0(scr, m, v);
-    y0 = (scr[1] - 0x7300) * (1.0f / 8192.0f);
-    v[1] = -R;
-    func_002B58B0(scr, m, v);
-    y1 = (scr[1] - 0x7300) * (1.0f / 8192.0f);
+    MMI_SQ_ZERO(0, &point);
+    func_002B58B0(&projected.packed, m, &point);
+    point.x = R;
+    ox = (projected.xyzw[0] - 0x7000) * (1.0f / 8192.0f);
+    oy = (projected.xyzw[1] - 0x7300) * (1.0f / 8192.0f);
+    func_002B58B0(&projected.packed, m, &point);
+    x0 = (projected.xyzw[0] - 0x7000) * (1.0f / 8192.0f);
+    point.x = -R;
+    func_002B58B0(&projected.packed, m, &point);
+    x1 = (projected.xyzw[0] - 0x7000) * (1.0f / 8192.0f);
+    MMI_SQ_ZERO(0, &point);
+    point.y = R;
+    func_002B58B0(&projected.packed, m, &point);
+    y0 = (projected.xyzw[1] - 0x7300) * (1.0f / 8192.0f);
+    point.y = -R;
+    func_002B58B0(&projected.packed, m, &point);
+    y1 = (projected.xyzw[1] - 0x7300) * (1.0f / 8192.0f);
     x0 = x0 - ox;
     if (x0 < 0.0f) {
         x0 = 0.0f - x0;
@@ -286,29 +271,29 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
     for (i = 0; i < 32; i++) {
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
-        s0 = SINI(a);
-        c0 = SINI(c);
-        s1 = SINI((a + 0x80) & 0xFFF);
-        c1 = SINI((c + 0x80) & 0xFFF);
+        s0 = eff_sin_t[a];
+        c0 = eff_sin_t[c];
+        s1 = eff_sin_t[(a + 0x80) & 0xFFF];
+        c1 = eff_sin_t[(c + 0x80) & 0xFFF];
         t = 0.0f;
         r = wv->r;
-        for (j = 0; j < 32; j++) {
-            int k = i * 33 + j;
+        k = i * 33;
+        for (j = 0; j < 32; j++, k++) {
+            P2Prim *pr = (P2Prim *)primitiveCursor;
 
-            pr->idx2[0] = k;
-            pr->idx[0] = k;
-            pr->idx[1] = k + 1;
-            pr->idx[2] = k + 33;
-            pr->idx[3] = k + 34;
-            pr->idx2[1] = k + 1;
-            pr->idx2[2] = k + 33;
-            pr->idx2[3] = k + 34;
-            col.l = ((u_long64)((0x80 - j * 4) & 0xFF) << 24) | 0x808080;
-            col.w[0] = 0x80808080;
-            pr->rgba[0] = col.w[0];
-            pr->rgba[1] = col.w[0];
-            pr->rgba[2] = col.w[0];
-            pr->rgba[3] = col.w[0];
+            pr->normal[0] = k;
+            pr->vertex[0] = k;
+            pr->vertex[1] = k + 1;
+            pr->vertex[2] = k + 33;
+            pr->vertex[3] = k + 34;
+            pr->normal[1] = k + 1;
+            pr->normal[2] = k + 33;
+            pr->normal[3] = k + 34;
+            /* The retail loop discards its radial alpha before the four stores. */
+            pr->rgba[0] = 0x80808080;
+            pr->rgba[1] = 0x80808080;
+            pr->rgba[2] = 0x80808080;
+            pr->rgba[3] = 0x80808080;
             pr->uv[0][0] = (int)((c0 * t * kx * sc + ox) * 4096.0f);
             pr->uv[0][1] = (int)((s0 * t * ky * sc + oy) * 4096.0f);
             pr->uv[2][0] = (int)((c1 * t * kx * sc + ox) * 4096.0f);
@@ -319,9 +304,9 @@ P2Prim *func_01B03C28(P2Wave *wv, P2Ring *rg, u_long64 *tex, P2Mesh *out, void *
             pr->uv[1][1] = (int)((s0 * t * ky * sc + oy) * 4096.0f);
             pr->uv[3][0] = (int)((c1 * t * kx * sc + ox) * 4096.0f);
             pr->uv[3][1] = (int)((s1 * t * ky * sc + oy) * 4096.0f);
-            pr++;
+            primitiveCursor += sizeof(P2Prim);
         }
     }
-    ((P2PrimHdr *)pr)->term = -1;
-    return (P2Prim *)((u8 *)out + out->nrm_ofs + out->h14 * 16);
+    ((P2PrimHdr *)primitiveCursor)->type = -1;
+    return (u8 *)out + out->normalOffset + out->normalCount * 16;
 }
