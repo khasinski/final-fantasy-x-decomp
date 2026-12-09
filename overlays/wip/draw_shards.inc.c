@@ -235,7 +235,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     {
 
         u_long64 flags = SCE_GIF_SET_TAG(1, 1, 1, 0x5b, 0, 12);
-        u_long64 chain = 0x2000000d;
+        /* DMA NEXT transfers the quadwords following its own tag. */
+        u_long64 chain = (2u << 28) | (sizeof(ShardPacket) / sizeof(Word) - 1);
         u_long128 defaultTest, defaultZbuf;
 
         const u8 *alphaBytes;
@@ -260,9 +261,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     }
     /* GS CLAMP_1 repeats both texture axes when bit 2 is set. */
     if (flagsForClamp & 4)
-        s->setup.clamp.d[0] = 0;
+        s->setup.clamp.d[0] = SCE_GS_SET_CLAMP(0, 0, 0, 0, 0, 0);
     else {
-        int clampBothAxes = 5;
+        int clampBothAxes = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
         s->setup.clamp.d[0] = clampBothAxes;
     }
     s->buckets = D_006F3B20;
