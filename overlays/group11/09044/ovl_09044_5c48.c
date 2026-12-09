@@ -27,8 +27,8 @@ typedef struct F3aSub {
     u8 pad1F[0x11];
     u8 m30[0x60];
     u8 m90[0x18];
-    u16 hA8;
-    u16 hAA;
+    u16 selectedVertex;
+    u16 selectedEntry;
 } F3aSub;
 
 typedef struct F3aCtx {
@@ -71,7 +71,7 @@ void func_002B0DC8(void *a0, void *a1, void *a2, void *a3, void *a4);
 void *func_002A48D8(void *a0, void *a1);
 void func_002B56D8(void *dst, void *a, void *b);
 void func_002A6EB8(void *dst, u32 a1, float f0, void *a2, void *a3, s32 a4);
-s32 func_01B05F98(void *a0, void *a1, void *a2, void *a3, void *a4);
+s32 func_01B05F98(void *mesh, F3aWork *work, F3aSub *sub, void *object, F3aMat *matrix);
 u8 *func_002A0820(void *a0, void *a1, void *a2, s32 a3);
 F3aList *func_002B49A0(void *a0, s32 a1, s32 a2);
 u8 *func_002A7318(void *a0, u32 a1);
@@ -112,8 +112,8 @@ u8 *func_01B05C48(F3aCtx *ctx, u8 *cmd)
         *(volatile u_long64 *)&work->u10 = 0;
         work->u18 = *(volatile u32 *)(obj + 0xC8);
         *(volatile u32 *)&work->u1C = 0;
-        *(volatile u16 *)&sub->hA8 = 0;
-        *(volatile u16 *)&sub->hAA = 0;
+        *(volatile u16 *)&sub->selectedVertex = 0;
+        *(volatile u16 *)&sub->selectedEntry = 0;
         tmp = func_002A48D8(ctx, sub);
         func_002B56D8(&m1, &ctx->m2C0, tmp);
         func_002A6EB8(&m2, sub->b18, 256.0f, sub->m30, sub90, ctx->b21E);
@@ -123,15 +123,15 @@ u8 *func_01B05C48(F3aCtx *ctx, u8 *cmd)
         work->p2C = &m4;
         ent = list->ents;
         for (i = 0; i < list->count; i++, ent++) {
-            u16 ret;
+            u16 vertexIndex;
             func_002B56D8(&m0, &m2, ent->p04);
             func_002B56D8(pC0, &m1, &m0);
             func_002B56D8(&m0, p80, ent->p04);
             func_002B56D8(&m4, &m3, ent->p04);
-            ret = (u16)func_01B05F98(ent->p00, work, sub, obj, &m4);
-            if (ret != 0) {
-                sub->hA8 = ret;
-                sub->hAA = i;
+            vertexIndex = (u16)func_01B05F98(ent->p00, work, sub, obj, &m4);
+            if (vertexIndex != 0) {
+                sub->selectedVertex = vertexIndex;
+                sub->selectedEntry = i;
             }
         }
         cmd += 14;
@@ -141,7 +141,7 @@ u8 *func_01B05C48(F3aCtx *ctx, u8 *cmd)
         if (ctx->h212 != 0) {
             return cmd + 6;
         }
-        if (sub->hA8 != 0) {
+        if (sub->selectedVertex != 0) {
             obj = func_002A0820(p300, sub, cmd + *(s16 *)(cmd + 2), 1);
             if (obj != 0) {
                 u32 idx;
@@ -149,11 +149,11 @@ u8 *func_01B05C48(F3aCtx *ctx, u8 *cmd)
                 u8 *vert;
 
                 list = func_002B49A0(p0, 4, *(s16 *)(cmd + 4));
-                idx = sub->hAA;
+                idx = sub->selectedEntry;
                 ent = list->ents;
                 ent += idx;
                 data = func_002A7318(list, idx);
-                vert = data + *(u32 *)(data + 8) + (sub->hA8 << 4);
+                vert = data + *(u32 *)(data + 8) + (sub->selectedVertex << 4);
 
                 func_002A6EB8(ctx, sub->b18, 256.0f, sub->m30, sub->m90, ctx->b21E);
                 func_002B56D8(ctx, ctx, ent->p04);
