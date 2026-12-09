@@ -1,22 +1,6 @@
-#include "p6_overlay.h"
+#include "blur_node.h"
 
 extern P6NodeVt g_vt_a6c0;
-
-typedef struct {
-    P6Node node;
-    u8 pad1C[0x50];
-    int w6C;
-    void *p70;
-    void *p74;
-    u8 b78;
-} ObjA6C0;
-
-typedef struct {
-    ObjA6C0 *obj;
-    P6Node *parent;
-    void *p08;
-    void *p0C;
-} ArgA6C0;
 
 static inline void attach_node(P6Node *n, P6Node *p, P6NodeVt *vt)
 {
@@ -39,27 +23,36 @@ static inline void attach_node(P6Node *n, P6Node *p, P6NodeVt *vt)
     }
 }
 
-void func_01B0A6C0(ArgA6C0 *a)
+void func_01B0A6C0(BlurNodeInit *a)
 {
-    register ArgA6C0 *ap __asm__("$7") = a;
-    register ObjA6C0 *o __asm__("$2");
+    /* DEBT(REG): Keep the incoming create record in a3 across the list insertion. */
+    register BlurNodeInit *ap __asm__("$7") = a;
+    /* DEBT(REG): Keep the blur object in v0 until both child references are installed. */
+    register BlurNode *o __asm__("$2");
+    /* DEBT(REG): Hold the initial interpolation flag in a2 while loading child pointers. */
     register int two __asm__("$6");
-    register void *p0c __asm__("$4");
-    register void *p08 __asm__("$5");
+    /* DEBT(REG): Load the transform child in a0 before the position child. */
+    register ComponentTransformNode *transform __asm__("$4");
+    /* DEBT(REG): Keep the position child in a1 through the transform store. */
+    register BlurPositionNode *position __asm__("$5");
 
-    attach_node(&ap->obj->node, ap->parent, &g_vt_a6c0);
-    o = ap->obj;
+    attach_node(&ap->object->node, ap->parent, &g_vt_a6c0);
+    o = ap->object;
     two = 2;
-    p0c = ap->p0C;
-    p08 = ap->p08;
-    o->b78 = 0;
+    transform = ap->transform;
+    position = ap->position;
+    o->bufferOffset = 0;
+    /* DEBT(ORDER): Keep the buffer selector store before installing the transform child. */
     __asm__ volatile("");
-    o->p74 = p0c;
+    o->transform = transform;
+    /* DEBT(ORDER): Keep the transform store before the second object load. */
     __asm__ volatile("");
     {
-        register ObjA6C0 *o2 __asm__("$3") = ap->obj;
+        /* DEBT(REG): Reload the blur object in v1 for the final flags store. */
+        register BlurNode *o2 __asm__("$3") = ap->object;
+        /* DEBT(ORDER): Keep the second object pointer live through the position store. */
         __asm__ volatile("" : "+r"(o2));
-        o->p70 = p08;
-        o2->w6C = two;
+        o->position = position;
+        o2->fade.flags = two;
     }
 }

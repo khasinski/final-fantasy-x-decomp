@@ -1,29 +1,6 @@
 #include "common.h"
 #include "vu0.h"
-#include "color_and_scalar_fade.h"
-
-typedef struct BlurNode {
-    void **vtable;              /* 0x00 */
-    u32 unk04;                  /* 0x04 */
-    struct BlurNode *next; /* 0x08 */
-    u32 unk0C;                  /* 0x0C */
-    struct BlurNode *head; /* 0x10 */
-    u32 unk14;                  /* 0x14 */
-    u16 unk18;                  /* 0x18 */
-    u8 b1A;                     /* 0x1A */
-    u8 pad1B[5];
-    ColorAndScalarChannels fade; /* 0x20 */
-    u8 *p70;                    /* 0x70 */
-    u8 *p74;                    /* 0x74 */
-    u8 b78;                     /* 0x78 */
-} BlurNode;
-
-typedef struct BlurCtx {
-    BlurNode *cur;
-    u8 b04;
-    u8 b05;
-    u8 pad06[10];
-} BlurCtx;
+#include "blur_node.h"
 
 typedef union {
     unsigned long ul;
@@ -51,10 +28,9 @@ extern float BLUR_CAMERA[4][4];
 
 extern void *Sg_GetDBuffDC(s32 *p);
 extern void func_002B2A80(void *pkt, u32 qwc, s32 pri, s32 flag);
-extern void func_002DCE38(float (*dst)[4], float (*a)[4], float (*b)[4]);
 
-void BLUR_DRAW(BlurCtx *arg0) {
-    BlurCtx children[2];
+void BLUR_DRAW(P6Iter *arg0) {
+    P6Iter children[2];
     float mat[4][4];            /* 0x20 */
     BlurParams3D p;             /* 0x60 */
     float proj[4];              /* 0xB0 */
@@ -64,32 +40,32 @@ void BLUR_DRAW(BlurCtx *arg0) {
     /* DEBT(REG): Keep s2 in $17 for the assignment from arg0->cur. */
     register BlurNode *s2 __asm__("$17");
 
-    s2 = arg0->cur;
-    if (s2->b1A == arg0->b05) {
-        arg0->b04 = 0;
+    s2 = (BlurNode *)arg0->cur;
+    if (s2->node.mark == arg0->mark) {
+        arg0->done = 0;
     } else {
-        BlurNode *s0 = s2->head;
-        while (s0 != s2) {
+        P6Node *s0 = s2->node.last;
+        while (s0 != &s2->node) {
             arg0->cur = s0;
-            s0 = s0->next;
-            ((void (*)(BlurCtx *))arg0->cur->vtable[7])(arg0);
+            s0 = s0->prev;
+            ((void (*)(P6Iter *))arg0->cur->vt->fn[7])(arg0);
         }
-        arg0->cur = s2;
-        s2->b1A = arg0->b05;
-        arg0->b04 = 1;
+        arg0->cur = &s2->node;
+        s2->node.mark = arg0->mark;
+        arg0->done = 1;
     }
 
-    if (!(arg0->b04 & 1)) {
+    if (!(arg0->done & 1)) {
         return;
     }
 
-    s2 = arg0->cur;
-    children[0].cur = (BlurNode *)s2->p70;
-    children[0].b05 = arg0->b05;
-    ((void (*)(BlurCtx *))children[0].cur->vtable[7])(&children[0]);
-    children[1].cur = (BlurNode *)s2->p74;
-    children[1].b05 = arg0->b05;
-    ((void (*)(BlurCtx *))children[1].cur->vtable[7])(&children[1]);
+    s2 = (BlurNode *)arg0->cur;
+    children[0].cur = &s2->position->node;
+    children[0].mark = arg0->mark;
+    ((void (*)(P6Iter *))children[0].cur->vt->fn[7])(&children[0]);
+    children[1].cur = (P6Node *)s2->transform;
+    children[1].mark = arg0->mark;
+    ((void (*)(P6Iter *))children[1].cur->vt->fn[7])(&children[1]);
     if (BLUR_VISIBLE(s2)) {
         u8 *dbuf;
         u8 *base;
@@ -102,7 +78,7 @@ void BLUR_DRAW(BlurCtx *arg0) {
         /* DEBT(REG): Keep inv1024 in $f6 for the assignment from 1.0f / 1024.0f. */
         register float inv1024 __asm__("$f6");
         float s0_u, t0_v, s1_u, t1_v;
-        /* DEBT(REG): Keep pos3d in $6 for the assignment from (float *)(s2->p70 + 0x20). */
+        /* DEBT(REG): Keep pos3d in $6 for the assignment from s2->position->vec20. */
         register float *pos3d __asm__("$6");
         /* DEBT(REG): Keep pproj in $9 for the assignment from proj. */
         register float *pproj __asm__("$9");
@@ -115,7 +91,7 @@ void BLUR_DRAW(BlurCtx *arg0) {
         __asm__("" : "+r"(camera), "+r"(transform));
         {
             /* DEBT(REG): Pass the local transform in a2 as the right matrix of the camera product. */
-            register float (*local)[4] __asm__("$6") = (float (*)[4])(s2->p74 + 0xA0);
+            register float (*local)[4] __asm__("$6") = s2->transform->matrix;
             /* DEBT(ORDER): Keep local live across this point. */
             __asm__("" : "+r"(local));
             func_002DCE38(transform, camera, local);
@@ -127,9 +103,9 @@ void BLUR_DRAW(BlurCtx *arg0) {
         pproj = proj;
         /* DEBT(ORDER): Keep inv1024 live across this point. */
         __asm__("" : "+f"(inv1024));
-        p.frame = *(unsigned long *)(dbuf + ((dbIdx + arg0->cur->b78) & 1) * 40 + 16);
+        p.frame = *(unsigned long *)(dbuf + ((dbIdx + ((BlurNode *)arg0->cur)->bufferOffset) & 1) * 40 + 16);
         base = D_01B00048;
-        pos3d = (float *)(s2->p70 + 0x20);
+        pos3d = s2->position->vec20;
         p.pos3d = pos3d;
         /* DEBT(ORDER): Keep p.pos3d live across this point. */
         __asm__("" : "+m"(p.pos3d));
