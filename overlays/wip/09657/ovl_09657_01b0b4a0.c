@@ -1,4 +1,5 @@
 #include "../../particle_node_init.h"
+#include "../../transform_node_init.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -89,16 +90,6 @@ typedef struct {
     s32 w38;
 } Obj5290;
 
-typedef struct {
-    u8 pad00[0x12C];
-    void *componentData;
-    u8 pad130[0x10];
-    void *position;
-    void *scale;
-    void *rotation;
-    u8 state;
-    u8 pad14D[3];
-} Obj150;
 
 extern void *D_01B00848;
 extern s32 D_01B00850[2];
@@ -133,7 +124,7 @@ extern Obj7150 D_01B07150;
 extern u8 D_01B071A0[];
 extern Node30 D_01B07290[9];
 extern u8 D_01B07770[];
-extern Obj150 D_01B077D0[6];
+extern ComponentTransformNode D_01B077D0[6];
 extern u8 D_01B08CD0[];
 extern u8 D_01B08ED0[];
 extern u8 D_01B08FD0[];
@@ -184,16 +175,8 @@ extern void func_01B10F98(void *);
 extern void func_01B13DA0(void *);
 extern void func_01B14848(void *);
 extern void func_01B14D18(void *);
-typedef struct {
-    Obj150 *object;
-    void *parent;
-    void *componentData;
-    void *position;
-    void *rotation;
-    void *scale;
-} TransformInit;
 
-extern void func_01B16068(TransformInit *);
+extern void func_01B16068(ComponentTransformInit *);
 extern void func_01B160B8(void *);
 extern void func_01B160F0(void *);
 extern void func_01B16160(void *);
@@ -207,7 +190,7 @@ extern void func_01B1A098(void *);
 
 typedef union {
     ParticleNodeInit particle;
-    TransformInit transform;
+    ComponentTransformInit transform;
     struct {
         void *p0;
         void *p4;
@@ -308,8 +291,8 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Node30 *p7380 = &D_01B07290[5];
     Node30 *p73b0 = &D_01B07290[6];
     Node30 *p7410 = &D_01B07290[8];
-    Obj150 *p7bc0 = &D_01B077D0[3];
-    Obj150 *p7d10 = &D_01B077D0[4];
+    ComponentTransformNode *p7bc0 = &D_01B077D0[3];
+    ComponentTransformNode *p7d10 = &D_01B077D0[4];
     struct Pool *p0d80 = &D_01B00D80;
     struct Pool *p1fe0 = &D_01B01FE0;
     ParticleNode *p5130 = &D_01B05130;
@@ -321,9 +304,9 @@ void func_01B0B4A0(ArgB4A0 *arg)
     u8 *p7010 = D_01B07010;
     u8 *p71a0 = D_01B071A0;
     u8 *p7770 = D_01B07770;
-    Obj150 *p77d0 = &D_01B077D0[0];
-    Obj150 *p7a70 = &D_01B077D0[2];
-    Obj150 *p7e60 = &D_01B077D0[5];
+    ComponentTransformNode *p77d0 = &D_01B077D0[0];
+    ComponentTransformNode *p7a70 = &D_01B077D0[2];
+    ComponentTransformNode *p7e60 = &D_01B077D0[5];
     u8 *p8cd0 = D_01B08CD0;
     u8 *p8ed0 = D_01B08ED0;
     u8 *p8fd0 = D_01B08FD0;
@@ -446,7 +429,7 @@ retry:
         }
         case 12: {
             Msg50 *m = &m50;
-            TransformInit *transform = &m50.transform;
+            ComponentTransformInit *transform = &m50.transform;
             m50.p.p0 = p73e0;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
@@ -477,7 +460,7 @@ retry:
         }
         case 13: {
             Msg50 *m = &m50;
-            TransformInit *transform = &m50.transform;
+            ComponentTransformInit *transform = &m50.transform;
             m50.p.p0 = p7380;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
