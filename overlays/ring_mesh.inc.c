@@ -57,7 +57,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         int xyzw[4];
     } projected;
     Vec4 point __attribute__((aligned(16)));
-    u8 *primitiveCursor;
     P2PrimHdr *hdr;
     int vertexOffset;
     Vec4 *positions;
@@ -95,7 +94,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float s1;
     float c1;
 
-    primitiveCursor = (u8 *)out + 0x30;
     hdr = &out->hdr;
     out->primitiveCount = 0x400;
     out->vertexOffset = 0xc040;
@@ -152,7 +150,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     t = rg->da;
     for (i = 0; i < 33; i++) {
-        Vec4 *p = (Vec4 *)((u8 *)out + vertexOffset) + i;
+        Vec4 *p = &out->vertices[i];
 
         a = (int)(aEnd - ang) & 0xFFF;
         sn = eff_sin_t[a] * (rEnd - r);
@@ -263,7 +261,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         r = wv->r;
         k = i * 33;
         for (j = 0; j < 32; j++, k++) {
-            P2Prim *pr = (P2Prim *)primitiveCursor;
+            P2Prim *pr = &out->prim[i * 32 + j];
 
             pr->normal[0] = k;
             pr->vertex[0] = k;
@@ -288,9 +286,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             pr->uv[1][1] = ring_texcoord(s0, t, ky, oy, sc);
             pr->uv[3][0] = ring_texcoord(c1, t, kx, ox, sc);
             pr->uv[3][1] = ring_texcoord(s1, t, ky, oy, sc);
-            primitiveCursor += sizeof(P2Prim);
         }
     }
-    ((P2PrimHdr *)primitiveCursor)->type = -1;
+    out->end.type = -1;
     return (u8 *)out + out->normalOffset + out->normalCount * 16;
 }
