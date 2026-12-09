@@ -125,10 +125,7 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
-    {
-        register void *r_s1 __asm__("$17") = m0;
-        func_01B118E0(m1, m1, r_s1);
-    }
+    func_01B118E0(m1, m1, m0);
 
     s = D_004F4610[(s32)(rot[1] & 0xFFFF) >> 4];
     c = D_004F4610[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
@@ -147,6 +144,7 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     m0[2][3] = 0.0f;
 
     {
+        /* DEBT(REG): The second multiply passes the temporary matrix from s1. */
         register void *r_s1 __asm__("$17") = m0;
         func_01B118E0(dst, r_s1, m1);
     }
@@ -157,7 +155,7 @@ void func_01B11280(Ovl09114Ctx1280 *ctx) {
     s32 ang[4];
     Ovl09114Ctx1280 sub0;
     Ovl09114Ctx1280 sub1;
-    register Ovl09114CamNode1280 *node __asm__("$18") = (Ovl09114CamNode1280 *)ctx->node;
+    Ovl09114CamNode1280 *node = (Ovl09114CamNode1280 *)ctx->node;
 
     if (node->tick == ctx->tick) {
         ctx->dirty = 0;
@@ -175,6 +173,7 @@ void func_01B11280(Ovl09114Ctx1280 *ctx) {
     }
 
     if (ctx->dirty & 1) {
+        /* DEBT(REG): The vector base stays in s3 across the interpolation calls. */
         register float *base __asm__("$19");
         s32 i;
 
