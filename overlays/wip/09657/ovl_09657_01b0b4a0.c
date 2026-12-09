@@ -318,9 +318,9 @@ retry:
             func_00282060(p1fe0, 4, 64);
 
             m50.particle.node = p5130;
+            m50.particle.p4C = p5240;
             m->particle.parent = &D_01B00D40;
             m->particle.p40 = &D_01B00860;
-            m50.particle.p4C = p5240;
             m50.particle.p44 = p7150;
             m50.particle.pool = p0d80;
             m50.particle.p48 = p6bf0;
@@ -328,9 +328,9 @@ retry:
 
             m->particle.parent = &D_01B00D40;
             m50.particle.node = p5190;
-            m50.particle.p44 = p7150;
             m50.particle.pool = p1fe0;
             m50.particle.p40 = &D_01B008B0;
+            m50.particle.p44 = p7150;
             m50.particle.p48 = p6bf0;
             m50.particle.p4C = p5240;
             func_01B0EAC8(&m->particle);
