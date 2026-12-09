@@ -1,5 +1,5 @@
 /* Group 11 effect 09614. State controller at 0x01B0D248. */
-#include "common.h"
+#include "../../color_transition.h"
 
 #ifndef NULL
 #define NULL ((void *)0)
@@ -51,29 +51,6 @@ typedef struct {
     float f68;
     float f6C;
 } Obj4970;
-
-typedef struct {
-    float r, g, b, a;
-} EffectColor;
-
-/* 01B11B28 computes target - current. The updater adds delta * step to
- * current and packs the four channels into a single RGBA word. */
-typedef struct {
-    u8 pad00[0x20];
-    EffectColor current;
-    EffectColor target;
-    EffectColor delta;
-    float phase;
-    float step;
-    s32 remaining;
-    u16 flags;
-} ColorTransition;
-
-typedef struct {
-    ColorTransition *transition;
-    float step;
-    s32 repetitions;
-} ColorTransitionMessage;
 
 typedef struct {
     u8 pad00[0x58];
