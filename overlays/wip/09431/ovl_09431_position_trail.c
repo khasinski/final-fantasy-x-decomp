@@ -63,7 +63,7 @@ void func_01B1B290(PositionTrailTask *task)
             return;
         {
             float *color = work.color;
-            float fade = 0.046666667f;
+            float fade;
             work.color[0] = 128;
             work.color[1] = 110;
             work.color[2] = 60;
@@ -76,15 +76,18 @@ void func_01B1B290(PositionTrailTask *task)
             copies = 16;
             /* DEBT(ORDER): Keep copies live across this point. */
             __asm__("" : "+r"(copies));
+            scale = 1.0f;
+            fade = 0.046666667f;
             func_002DD038(work.previous, color, work.current);
             history = trail->history;
+            spacing = scale;
+            remaining = spacing;
             func_002DCFB8(work.colorStep, work.previous, 15);
-            scale = remaining = spacing = 1;
             work.draw.field18 = 0;
             work.draw.drawFlags = 0x80;
             work.draw.matrix = work.matrix;
             work.draw.textureOffset = 0;
-            work.draw.orderIndex = work.draw.field0e = 0;
+            work.draw.field0e = work.draw.orderIndex = 0;
             work.draw.secondMatrix = 0;
             work.image = trail->animation + *(s16 *)(trail->animation + 0x10);
             func_002DD0C0(work.basis, D_01B00980);
