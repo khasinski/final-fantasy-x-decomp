@@ -1142,7 +1142,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
         break;
     }
     case 6: {
-        int r = ((int (*)(u8))MsGetSummonerNum)(sub->b18);
+        int r = MsGetSummonerNum(sub->b18);
         sub->b18 = r;
         if ((u8)r < 0x20) {
             pc += 2;

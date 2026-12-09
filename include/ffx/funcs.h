@@ -1773,7 +1773,7 @@ s8 MsEventEffectGetStat(void);
 s32 func_001CE8E0(void);
 int MsEffectGetLastMagicNum2(PackedCmd cmd);
 s8 MsEffectGetTargetFlag(u8 id);
-u8 MsGetSummonerNum(u8 id);
+int MsGetSummonerNum(int id);
 s8 func_001CE960(void);
 void func_001CE970(void);
 void MsEffectSepClearAll(void);

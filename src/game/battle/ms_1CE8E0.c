@@ -27,8 +27,8 @@ s8 MsEffectGetTargetFlag(u8 id) {
     return MsGetChr(id)->fA9A;
 }
 
-u8 MsGetSummonerNum(u8 id) {
-    return MsGetChr(id)->f391;
+int MsGetSummonerNum(int id) {
+    return MsGetChr((u8)id)->f391;
 }
 
 s8 func_001CE960(void) {
