@@ -119,12 +119,8 @@ static inline void shard_material(P4Shard *p, Word *out, u_long64 mask, int one)
     VU0_SQC2(3, 192, out);
 }
 
-static inline int shard_depth(Word *output, u_long128 m, Scratch *s)
+static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
 {
-    Word *out = output;
-    u_long128 mask = m;
-    Scratch *scratch = s;
-
     u_long128 a, b, c;
     int depth;
     VU0_OP("vftoi4.xyz $vf15, $vf15");
@@ -139,13 +135,24 @@ static inline int shard_depth(Word *output, u_long128 m, Scratch *s)
     out[7].q = a;
     out[10].q = b;
     out[13].q = c;
-    /* PADDW wraps the three fixed-point Z values before signed division. */
-    depth = (s32)(out[7].w[2] + out[10].w[2] + out[13].w[2]) / 0x9000;
-    out[0] = scratch->tag[0];
-    out[1] = scratch->tag[1];
-    out[2] = scratch->tag[2];
-    out[3] = scratch->tag[3];
-    out[4] = scratch->tag[6];
+    /* Sum the three projected vectors lane-wise, then move the Z sum
+     * to the low word for signed conversion to an ordering-table bucket. */
+    MMI_OP3("paddw", a, a, b);
+    MMI_OP3("paddw", a, a, c);
+    MMI_OP2("pexew", depth, a);
+    depth /= 0x9000;
+    {
+        u_long128 chain = scratch->tag[0].q;
+        u_long128 gif = scratch->tag[1].q;
+        u_long128 tex = scratch->tag[2].q;
+        u_long128 blend = scratch->tag[3].q;
+        u_long128 clamp = scratch->tag[6].q;
+        out[0].q = chain;
+        out[1].q = gif;
+        out[2].q = tex;
+        out[3].q = blend;
+        out[4].q = clamp;
+    }
     if (depth < 0)
         return 0;
     if (depth > 4095)
