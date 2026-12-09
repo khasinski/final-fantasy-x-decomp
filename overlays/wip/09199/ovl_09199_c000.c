@@ -3,6 +3,7 @@
 #include "../../color_transition.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../character_node_init.h"
+#include "../../effect_character.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 
@@ -36,11 +37,6 @@ typedef struct {
     s32 w154;
 } Obj6BD0;
 
-typedef struct {
-    u8 pad00[0x58];
-    struct Chr *chr;
-} Obj7090;
-
 extern struct Oef2Hdr *D_01B00848;
 extern s32 D_01B00850;
 extern s32 D_01B00854;
@@ -52,12 +48,12 @@ extern u8 D_01B00A50[];
 extern u8 D_01B00AB0[];
 extern u8 D_01B00CF0[];
 extern ParticleNode D_01B00D30;
-extern u8 D_01B00D70[];
-extern u8 D_01B01FD0[];
+struct Pool;
+extern struct Pool D_01B00D70;
+extern struct Pool D_01B01FD0;
 extern ParticleNode D_01B05120;
 extern ParticleNode D_01B05180;
-extern u8 D_01B051E0[];
-extern u8 D_01B05230[];
+extern LinkedEffectNode D_01B051E0[2];
 extern ParticleTracker D_01B05280;
 extern ParticleTracker D_01B052C0;
 extern u8 D_01B05440[];
@@ -66,8 +62,8 @@ extern ModelLight D_01B06D30;
 extern u8 D_01B06DF0[];
 extern ColorAndScalarTarget D_01B06E30;
 extern ColorTransition D_01B06F30;
-extern u8 D_01B06FF0[];
-extern Obj7090 D_01B07090;
+extern P5Chr D_01B06FF0;
+extern P5Chr D_01B07090;
 extern Obj7130 D_01B07130;
 extern Obj7130 D_01B07180;
 extern Node30 D_01B07270[9];
@@ -85,7 +81,7 @@ extern void *D_01B1C15C;
 
 extern void func_0014D3F0(s32, s32, s32);
 extern s32 MsGetSummonerNum(s32);
-extern void func_00282060(void *, s32, s32);
+extern void func_00282060(struct Pool *, u8, u8);
 extern s32 func_002B49A0(void *, s32, s32);
 extern void func_002DD0B0(void *, void *);
 
@@ -97,9 +93,9 @@ extern void func_01B0DE30(void *);
 extern void func_01B0F7F8(ParticleNodeInit *);
 extern void func_01B0F8B8(void *);
 extern void func_01B0FAA0(void *);
-extern void func_01B0FB08(void *);
-extern void func_01B0FB78(void *);
-extern void func_01B0FCC8(void *);
+extern void func_01B0FB08(LinkedEffectInit *);
+extern void func_01B0FB78(LinkedEffectNode **);
+extern void func_01B0FCC8(LinkedEffectNode **);
 extern void func_01B0FD50(void *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
@@ -108,15 +104,15 @@ extern void func_01B10498(void *);
 extern void func_01B10690(ColorTransitionMessage *);
 extern void func_01B106E0(ColorTransitionMessage *);
 typedef struct {
-    Obj7090 *object;
+    P5Chr *object;
     s32 bone;
     float *position;
 } BonePositionMessage;
 
 extern void func_01B11618(BonePositionMessage *);
 extern void func_01B11B20(CharacterNodeInit *);
-extern void func_01B11BC0(void *);
-extern void func_01B11CC8(void *);
+extern void func_01B11BC0(P5Chr **);
+extern void func_01B11CC8(P5Chr **);
 extern void func_01B148C0(void *);
 extern void func_01B149F0(void *);
 
@@ -159,6 +155,7 @@ typedef union {
         float f8;
         float fC;
     } d8;
+    LinkedEffectInit linked;
     ResourceNodeInit resource;
     AnimationNodeInit animation;
     struct {
@@ -193,12 +190,12 @@ void func_01B0C000(ArgC000 *arg)
     void *mCC;
     void *mD0;
     void *mD4;
-    void *mD8;
-    void *mDC;
-    void *mE0;
-    void *mE4;
-    void *mE8;
-    void *mEC;
+    LinkedEffectNode *mD8;
+    LinkedEffectNode *mDC;
+    LinkedEffectNode *mE0;
+    LinkedEffectNode *mE4;
+    P5Chr *mE8;
+    P5Chr *mEC;
     void *mF0;
     Node30 *center = &D_01B07270[4];
     Node30 *p73c0 = center + 3;
@@ -208,7 +205,7 @@ void func_01B0C000(ArgC000 *arg)
     /* DEBT(REG): Keep the second effect record in $19 across state callbacks. */
     register ColorTransition *p6f30 __asm__("$19") = &D_01B06F30;
     Obj6BD0 *p6bd0 = &D_01B06BD0;
-    Obj7090 *p7090 = &D_01B07090;
+    P5Chr *p7090 = &D_01B07090;
     Obj7130 *p7130 = &D_01B07130;
     Obj7130 *p7180 = &D_01B07180;
     ParticleTracker *p5280 = &D_01B05280;
@@ -222,10 +219,10 @@ void func_01B0C000(ArgC000 *arg)
     ComponentTransformNode *p7cf0 = &D_01B077B0[4];
     ParticleNode *p5120 = &D_01B05120;
     ParticleNode *p5180 = &D_01B05180;
-    u8 *p51e0 = D_01B051E0;
-    u8 *p5230 = D_01B05230;
+    LinkedEffectNode *p51e0 = &D_01B051E0[0];
+    LinkedEffectNode *p5230 = &D_01B051E0[1];
     ParticleTracker *p52c0 = &D_01B052C0;
-    u8 *p6ff0 = D_01B06FF0;
+    P5Chr *p6ff0 = &D_01B06FF0;
     ComponentTransformNode *p7a50 = &D_01B077B0[2];
     ComponentTransformNode *p7e40 = &D_01B077B0[5];
     AnimationNode *p8eb0 = &D_01B08CB0[2];
@@ -296,40 +293,40 @@ retry:
         p7180->f30[0] = -0.55f;
         p7180->f30[1] = 15.0f;
         p7180->f30[2] = -0.1f;
-        m50.p.p0 = p51e0;
-        m50.p.p4 = D_01B00CF0;
-        m50.p.p8 = D_01B06DF0;
-        m50.p.pC = 0;
-        func_01B0FB08(m);
-        m50.p.p0 = p5230;
-        m50.p.p4 = D_01B00CF0;
-        m50.p.p8 = p7180;
-        m50.p.pC = p51e0;
-        func_01B0FB08(m);
-        func_00282060(D_01B00D70, 1, 96);
-        func_00282060(D_01B01FD0, 4, 64);
+        m50.linked.node = p51e0;
+        m50.linked.parent = D_01B00CF0;
+        m50.linked.source = D_01B06DF0;
+        m50.linked.link = 0;
+        func_01B0FB08(&m->linked);
+        m50.linked.node = p5230;
+        m50.linked.parent = D_01B00CF0;
+        m50.linked.source = p7180;
+        m50.linked.link = p51e0;
+        func_01B0FB08(&m->linked);
+        func_00282060(&D_01B00D70, 1, 96);
+        func_00282060(&D_01B01FD0, 4, 64);
         m50.particle.p4C = p5230;
         m50.particle.node = p5120;
         m->particle.parent = &D_01B00D30;
         m50.particle.p44 = p7130;
-        m50.particle.pool = D_01B00D70;
+        m50.particle.pool = &D_01B00D70;
         m50.particle.p40 = D_01B00860;
         m50.particle.p48 = p6bd0;
         func_01B0F7F8(&m->particle);
         m50.particle.p4C = p5230;
-        m50.particle.node = p5180;
-        m->particle.parent = &D_01B00D30;
+        m->particle.node = p5180;
+        m50.particle.parent = &D_01B00D30;
         m50.particle.p44 = p7130;
-        m50.particle.pool = D_01B01FD0;
+        m50.particle.pool = &D_01B01FD0;
         m50.particle.p40 = D_01B008B0;
         m50.particle.p48 = p6bd0;
         func_01B0F7F8(&m->particle);
+        m->tracker.parent = &D_01B00D30;
         m50.tracker.node = p5280;
-        m50.tracker.parent = &D_01B00D30;
         m50.tracker.particle = p5120;
         func_01B0DC20(&m->tracker);
+        m->tracker.parent = &D_01B00D30;
         m50.tracker.node = p52c0;
-        m50.tracker.parent = &D_01B00D30;
         m50.tracker.particle = p5120;
         func_01B0DC20(&m->tracker);
         func_01B0AFE8(D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
