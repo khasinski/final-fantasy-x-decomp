@@ -13,17 +13,22 @@ typedef float WarpUV[2];
 
 extern void UPDATE_WARP_UV(float *, float);
 
-#define EMIT_VERTEX(cursor, coords, xpos, ypos) do { \
-    (cursor)->f[0] = (coords)[0]; \
-    (cursor)->f[1] = (coords)[1]; \
-    (cursor)->f[2] = 1.0f; \
-    (cursor) += 2; \
-    (cursor)->w[1] = (ypos); \
-    (cursor)->w[0] = (xpos); \
-    (cursor)->w[2] = 0; \
-    (cursor)->w[3] = 0; \
-    (cursor)++; \
-} while (0)
+static inline void set_uv(WarpQword *p, const float uv[2])
+{
+    float v;
+    p->f[0] = uv[0];
+    v = uv[1];
+    p->f[2] = 1.0f;
+    p->f[1] = v;
+}
+
+static inline void set_xy(WarpQword *p, int x, int y)
+{
+    p->w[1] = y;
+    p->w[0] = x;
+    p->w[2] = 0;
+    p->w[3] = 0;
+}
 
 void DRAW_WARP_GRID(float phase, int intensity)
 {
@@ -36,7 +41,10 @@ void DRAW_WARP_GRID(float phase, int intensity)
     register int x __asm__("$5");
     /* DEBT(REG): Carry the vertical warp-grid index in $16 across rows. */
     register int y __asm__("$16");
-    int bottom, right, top, left;
+    int bottom;
+    int right;
+    int top;
+    int left;
     int next_x;
 
     func_002DA610(0, 0);
@@ -161,45 +169,76 @@ void DRAW_WARP_GRID(float phase, int intensity)
         /* DEBT(REG): Keep right_x in $19 for the assignment from (right << 4) - 8. */
         register int right_x __asm__("$19");
         int next_col_offset;
-        WarpUV *column;
+        /* DEBT(REG): Retain the current UV column in $18 across all 32 rows. */
+        register WarpUV *column __asm__("$18");
 
+        y = 0;
         next_x = x + 1;
+        bottom = 0x73c8;
         right = left + 16;
-        right_x = (right << 4) - 8;
-        column = uv + x;
         next_col_offset = x * sizeof(WarpUV) + sizeof(WarpUV);
         left_x = (left << 4) - 8;
-        /* DEBT(ORDER): Keep column, next_col_offset live across this point. */
-        __asm__("" : "+r"(column), "+r"(next_col_offset));
-        /* DEBT(ORDER): Keep left_x, right_x live across this point. */
-        __asm__("" : "+r"(left_x), "+r"(right_x));
-        bottom = 0x73c8;
         top = 0x72f8;
-        for (y = 0; y < 32;) {
-            /* DEBT(REG): Keep row_offset in $6 for the assignment from y * stride. */
-            /* DEBT(REG): Keep the next row byte offset in $7 while addressing the lower two corners. */
-            register int row_offset __asm__("$6"), next_row_offset __asm__("$7");
+        column = uv + x;
+        right_x = (right << 4) - 8;
+        /* DEBT(ORDER): Keep the UV column and both screen coordinates live at row-loop entry. */
+        __asm__("" : "+r"(column), "+r"(left_x), "+r"(right_x));
+        /* DEBT(ORDER): Carry the next UV column offset into the row loop. */
+        __asm__("" : "+r"(next_col_offset));
+        for (; y < 32;) {
+            int row_offset;
+            int next_row_offset;
             int stride = 33 * sizeof(WarpUV);
             WarpUV *row, *next_row, *corner;
-
+            float component;
+            float u;
+            float v;
             p = (WarpQword *)((y & 1) == 0 ? 0x70000000 : 0x70002000);
             packet = p;
             row_offset = y * stride;
             y++;
-            next_row_offset = row_offset + stride;
+            corner = (WarpUV *)((u8 *)column + row_offset);
+            p += 2;
+            u = (*corner)[0];
             row = (WarpUV *)((u8 *)uv + row_offset);
+            next_row_offset = y * stride;
+            p->f[0] = u;
+            v = (*corner)[1];
+            p->f[2] = 1.0f;
+            corner = (WarpUV *)((u8 *)row + next_col_offset);
+            p->f[1] = v;
             next_row = (WarpUV *)((u8 *)uv + next_row_offset);
             p += 2;
-            corner = (WarpUV *)((u8 *)column + row_offset);
-            EMIT_VERTEX(p, *corner, left_x, top);
-            corner = (WarpUV *)((u8 *)row + next_col_offset);
-            EMIT_VERTEX(p, *corner, right_x, top);
-            top += 0xd0;
+            set_xy(p, left_x, top);
+            p++;
+            set_uv(p, *corner);
             corner = (WarpUV *)((u8 *)column + next_row_offset);
-            EMIT_VERTEX(p, *corner, left_x, bottom);
+            p += 2;
+            p->w[1] = top;
+            p->w[0] = right_x;
+            top += 0xd0;
+            p->w[2] = 0;
+            p->w[3] = 0;
+            p++;
+            set_uv(p, *corner);
             corner = (WarpUV *)((u8 *)next_row + next_col_offset);
-            EMIT_VERTEX(p, *corner, right_x, bottom);
+            p += 2;
+            p->w[1] = bottom;
+            p->w[0] = left_x;
+            p->w[2] = 0;
+            p->w[3] = 0;
+            p++;
+            p->f[0] = (*corner)[0];
+            component = (*corner)[1];
+            p->f[2] = 1.0f;
+            p->f[1] = component;
+            p += 2;
+            p->w[0] = right_x;
+            p->w[1] = bottom;
             bottom += 0xd0;
+            p->w[2] = 0;
+            p->w[3] = 0;
+            p++;
             func_002DA610(0, 0);
             func_002DBA28(ch, (u32)packet | 0x80000000);
         }
