@@ -1432,7 +1432,253 @@ void func_0025D7C8(void) {
     func_002B39C0(0x1F0);
 }
 
-INCLUDE_ASM("build/ee_asm/game/abm/abm_25AEB0", func_0025D7E8);
+/* Same as func_0025DFD0 with five points per segment and vertex colours instead of texture coordinates.
+ * DEBT(NAME): work-area member names are guesses. */
+typedef struct { int x, y, z, w; } IVec25D7E8;
+typedef struct {
+    float v[3][4];
+    float o[3][4];
+    IVec25D7E8 a[5]; /* previous cross-section, 28.4 screen xy */
+    u8 padB0[0x20];
+    IVec25D7E8 b[5]; /* current cross-section */
+    u8 pad120[0x20];
+    int col[5];
+    u8 pad154[0x1E0 - 0x154];
+    int w1E0;
+    int w1E4;
+    int w1E8;
+} Work25D7E8;
+
+typedef struct { s64 col; s64 one; s64 xy; int z; int f; s64 xy2; int z2; int f2; } AbmStrip5Vtx;
+typedef struct { s64 tag[2]; AbmStrip5Vtx v[5]; } AbmStrip5Pkt;
+
+/* Tier 1.5 (docs/ASM_POLICY.md): the inline VU0 helpers of this function, one straight-line block per operation.
+ *   VU0_ABM_PERSP_DIV_TO(dst, src, w)  dst = (src.xyz / w, src.w), w a float
+ *   VU0_ABM_CLIP_XY(flag, p, lim)      VU0 status flags of p.xy against 0 ($vf4 must hold 0) and the limit pair lim
+ *   VU0_ABM_FTOI4_XY(dst, src)         dst.xy = 28.4 fixed point of src.xy */
+#define VU0_ABM_PERSP_DIV_TO(dst, src, w) \
+    __asm__ volatile( \
+        "lqc2 $vf4, 0x0(%1)\n" \
+        "qmtc2.ni %2, $vf5\n" \
+        "vdiv Q, $vf0w, $vf5x\n" \
+        "vwaitq\n" \
+        "vmulq.xyz $vf4, $vf4, Q\n" \
+        "sqc2 $vf4, 0x0(%0)" \
+        : : "r"(dst), "r"(src), "r"(w) : "memory")
+#define VU0_ABM_CLIP_XY(flag, p, lim) \
+    __asm__ volatile( \
+        "lqc2 $vf7, 0x0(%1)\n" \
+        "qmtc2.ni %2, $vf6\n" \
+        "ctc2.ni $0, $vi16\n" \
+        "vsub.xyw $vf5, $vf7, $vf4\n" \
+        "vsub.xy $vf5, $vf6, $vf7\n" \
+        "vnop\n" \
+        "vnop\n" \
+        "vnop\n" \
+        "vnop\n" \
+        "vnop\n" \
+        "cfc2.ni %0, $vi16" \
+        : "=r"(flag) : "r"(p), "r"(lim) : "memory")
+#define VU0_ABM_FTOI4_XY(dst, src) \
+    __asm__ volatile( \
+        "lqc2 $vf8, 0x0(%1)\n" \
+        "vftoi4.xy $vf7, $vf8\n" \
+        "sqc2 $vf7, 0x0(%0)" \
+        : : "r"(dst), "r"(src) : "memory")
+/* one doubling step along an edge: the edge vector is doubled, the point becomes an offset from point 0 */
+#define STEP_25D7E8(o, d, base) \
+    (o)[0] += (o)[0]; (d).x += (base).x; (d).y += (base).y; (o)[1] += (o)[1]
+
+void func_0025D7E8(Work25D7E8 *w, u64 *src, int n)
+{
+    float *o0 = w->o[0];
+    float *o0b = o0;
+    float *o1;
+    float *o2;
+    float *v1;
+    float *v2;
+    float z;
+    float qa, qb;
+    float one = 1.0f;
+    u32 flag;
+    u64 c;
+    AbmStrip5Pkt *p;
+    int k;
+    int i;
+    int cnt;
+    int x;
+    u_long128 t0, t1, t2, t3, t4;
+    u64 *s;
+
+    *(u64 *)w->v[0] = src[0];
+    w->v[0][2] = 0.0f;
+    w->v[0][3] = one;
+    {
+        u8 *mat = (u8 *)lpamng + 0x113D0;
+        VU0_ABM_APPLY_POINT(o0b, mat, w);
+    }
+    qa = w->o[0][3];
+    z = 0.0f;
+    if (qa <= z) {
+        return;
+    }
+    VU0_ABM_PERSP_DIV_TO(o0, o0, qa);
+    VU0_OP("vsub.xyzw $vf4, $vf0, $vf0");
+    c = 0x4580000045800000ULL;
+    VU0_ABM_CLIP_XY(flag, o0, c);
+    if (flag & 0xC0) {
+        return;
+    }
+    *(u64 *)w->v[1] = src[1];
+    w->v[1][2] = z;
+    w->v[1][3] = one;
+    o1 = w->o[1];
+    v1 = w->v[1];
+    {
+        u8 *mat = (u8 *)lpamng + 0x11490;
+        VU0_ABM_APPLY_POINT(o1, mat, v1);
+    }
+    VU0_ABM_PERSP_DIV_TO(o1, o1, w->o[0][3]);
+    *(u64 *)w->v[2] = src[2];
+    o2 = w->o[2];
+    v2 = w->v[2];
+    w->v[2][2] = z;
+    w->v[2][3] = one;
+    {
+        u8 *mat = (u8 *)lpamng + 0x11490;
+        VU0_ABM_APPLY_POINT(o2, mat, v2);
+    }
+    VU0_ABM_PERSP_DIV_TO(o2, o2, w->o[0][3]);
+    VU0_ABM_FTOI4_XY(&w->a[0], o0);
+    VU0_ABM_FTOI4_XY(&w->a[1], o1);
+    STEP_25D7E8(w->o[1], w->a[1], w->a[0]);
+    VU0_ABM_FTOI4_XY(&w->a[3], o1);
+    w->a[3].x += w->a[0].x;
+    w->a[3].y += w->a[0].y;
+    VU0_ABM_FTOI4_XY(&w->a[2], o2);
+    STEP_25D7E8(w->o[2], w->a[2], w->a[0]);
+    VU0_ABM_FTOI4_XY(&w->a[4], o2);
+    w->a[4].x += w->a[0].x;
+    w->a[4].y += w->a[0].y;
+    cnt = n - 1;
+    s = src + 3;
+    while (GIF_CHCR & 0x100) {
+    }
+    for (k = 2; k != 0; ) {
+        D_00327914 ^= 1;
+        p = (AbmStrip5Pkt *)D_006A3900[D_00327914];
+        k--;
+        p->tag[0] = ((s64)w->w1E0 << 47) | 0x3000400000008005;
+        p->tag[1] = 0x55E;
+        p->v[0].col = w->col[0];
+        p->v[1].col = w->col[1];
+        p->v[2].col = w->col[2];
+        p->v[3].col = w->col[3];
+        p->v[4].col = w->col[4];
+        p->v[0].one = 1;
+        p->v[1].one = 1;
+        p->v[2].one = 1;
+        p->v[3].one = 1;
+        p->v[4].one = 1;
+        p->v[0].z = w->w1E4;
+        p->v[0].f = 0x8000;
+        p->v[0].z2 = w->w1E4;
+        p->v[0].f2 = 0;
+        p->v[1].z = w->w1E4;
+        p->v[1].f = 0;
+        p->v[1].z2 = w->w1E4;
+        p->v[1].f2 = 0;
+        p->v[2].z = w->w1E8;
+        p->v[2].f = 0;
+        p->v[2].z2 = w->w1E8;
+        p->v[2].f2 = 0;
+        p->v[3].z = w->w1E8;
+        p->v[3].f = 0;
+        p->v[3].z2 = w->w1E8;
+        p->v[3].f2 = 0;
+        p->v[4].z = w->w1E4;
+        p->v[4].f = 0;
+        p->v[4].z2 = w->w1E4;
+        p->v[4].f2 = 0;
+    }
+    goto enter; /* DEBT(FAKE): loop entered past its increment, as in the original (the loop is not loop-optimised) */
+    do {
+        s += 3;
+    enter:
+        *(u64 *)w->v[0] = s[0];
+        {
+            u8 *mat = (u8 *)lpamng + 0x113D0;
+            VU0_ABM_APPLY_POINT(o0b, mat, w);
+        }
+        qb = w->o[0][3];
+        if (qb <= 0.0f) {
+            return;
+        }
+        VU0_ABM_PERSP_DIV_TO(o0, o0, qb);
+        VU0_OP("vsub.xyzw $vf4, $vf0, $vf0");
+    c = 0x4580000045800000ULL;
+    VU0_ABM_CLIP_XY(flag, o0b, c);
+        if (flag & 0xC0) {
+            return;
+        }
+        *(u64 *)w->v[1] = s[1];
+        {
+            u8 *mat = (u8 *)lpamng + 0x11490;
+            VU0_ABM_APPLY_POINT(o1, mat, v1);
+        }
+        VU0_ABM_PERSP_DIV_TO(o1, o1, w->o[0][3]);
+        *(u64 *)w->v[2] = s[2];
+        {
+            u8 *mat = (u8 *)lpamng + 0x11490;
+            VU0_ABM_APPLY_POINT(o2, mat, v2);
+        }
+        VU0_ABM_PERSP_DIV_TO(o2, o2, w->o[0][3]);
+        VU0_ABM_FTOI4_XY(&w->b[0], o0);
+        VU0_ABM_FTOI4_XY(&w->b[1], o1);
+        STEP_25D7E8(w->o[1], w->b[1], w->b[0]);
+        VU0_ABM_FTOI4_XY(&w->b[3], o1);
+        w->b[3].x += w->b[0].x;
+        w->b[3].y += w->b[0].y;
+        VU0_ABM_FTOI4_XY(&w->b[2], o2);
+        STEP_25D7E8(w->o[2], w->b[2], w->b[0]);
+        VU0_ABM_FTOI4_XY(&w->b[4], o2);
+        x = D_00327914 ^ 1;
+        p = (AbmStrip5Pkt *)D_006A3900[x];
+        i = 0x10;
+        w->b[4].x += w->b[0].x;
+        w->b[4].y += w->b[0].y;
+        p->v[0].xy = *(s64 *)&w->a[1];
+        p->v[0].xy2 = *(s64 *)&w->b[1];
+        p->v[1].xy = *(s64 *)&w->a[2];
+        p->v[1].xy2 = *(s64 *)&w->b[2];
+        p->v[2].xy = *(s64 *)&w->a[3];
+        p->v[2].xy2 = *(s64 *)&w->b[3];
+        p->v[3].xy = *(s64 *)&w->a[4];
+        p->v[3].xy2 = *(s64 *)&w->b[4];
+        p->v[4].xy = *(s64 *)&w->a[0];
+        p->v[4].xy2 = *(s64 *)&w->b[0];
+        D_00327914 = x;
+        cnt--;
+        t0 = *(u_long128 *)&w->b[0];
+        t1 = *(u_long128 *)&w->b[1];
+        t2 = *(u_long128 *)&w->b[2];
+        t3 = *(u_long128 *)&w->b[3];
+        t4 = *(u_long128 *)&w->b[4];
+        while (GIF_CHCR & 0x100) {
+        }
+        *(volatile u32 *)0x1000E010 = 4;
+        *(volatile u32 *)0x1000A010 = (u32)p | 0x80000000;
+        *(volatile u32 *)0x1000A020 = i;
+        GIF_CHCR = 0x100;
+        *(u_long128 *)&w->a[0] = t0;
+        *(u_long128 *)&w->a[1] = t1;
+        *(u_long128 *)&w->a[2] = t2;
+        *(u_long128 *)&w->a[3] = t3;
+        *(u_long128 *)&w->a[4] = t4;
+    } while (cnt != 0);
+}
+#undef STEP_25D7E8
+
 
 /* Draws a strip of textured quads between consecutive point triples (3 x u64 xy pairs each), one GIF packet per segment.
  * DEBT(NAME): work-area member names are guesses. */
@@ -1773,7 +2019,6 @@ typedef struct { u8 pad0[8]; u16 h8; u16 hA; u8 bC; u8 bD; u8 padE[2]; int w10; 
 typedef struct { u32 w0; u32 w4; u32 w8; u32 wC; u32 w10; } Abm950Tbl;
 extern Abm950Tbl _abm950_tbl[] __asm__("D_00327820");
 void func_00256650(s64 a, s64 b);
-void func_0025D7E8(void *w, int a, int b);
 
 
 /* x = x + (((y - x) * fac) >> 7) on each colour byte (fac = four copies of the 0..128 blend weight) */
@@ -1873,7 +2118,7 @@ void func_0025E950(void)
             } else {
                 w->out[0].q = w->cA[0].q;
                 w->out[1].q = w->cA[1].q;
-                func_0025D7E8(w, ent->w10, ent->bD);
+                func_0025D7E8((Work25D7E8 *)w, (void *)ent->w10, ent->bD);
             }
         }
     }
