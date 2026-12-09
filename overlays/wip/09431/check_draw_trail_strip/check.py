@@ -71,6 +71,8 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
                 put(address + i * 16 + 4 * lane, 4, bits(x))
     if adjacent_z is not None:
         put(0x900000 + 64 * 16 + 8, 4, bits(adjacent_z))
+    packet_cursor = 0x123000
+    put(0x1B00048, 4, packet_cursor)
     put(node + 992, 4, source)
     put(node + 1000, 4, bits(opacity))
     put(node + 1012, 4, 0x123456)
@@ -136,12 +138,16 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
                     put(a + 8, 4, p0)
                     put(a + 12, 4, p1)
             elif t == 0x2DCE38:
+                assert R["a1"] in (0x1B00AB0, 0x1B00A30) and R["a2"] == 0x1B00980
                 for k in range(64):
-                    put(R["a0"] + k, 1, k + 3)
+                    put(R["a0"] + k, 1, k + (3 if R["a1"] == 0x1B00AB0 else 71))
             elif t == 0x2DD0B0:
                 put(R["a0"], 16, get(R["a1"], 16))
             elif t == 0x2B7B20:
-                draws.append((R["a0"], R["a1"]))
+                request = R["a1"]
+                assert get(request + 52, 4) == packet_cursor
+                assert [get(get(request + off, 4), 1) for off in (32, 36, 40, 44, 48)] == [3, 3, 3, 3, 71]
+                draws.append((R["a0"], request))
                 R["v0"] = 0x123400
             else:
                 raise ValueError(hex(t))
@@ -277,6 +283,9 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
     assert len(draws) == 1
     assert get(0x1B00048, 4) == 0x123400
     end = get(root + 4, 4) + 16 + get(root + get(root + 4, 4) + 2, 2) * 24 + 2
+    # The terminator writes only ptype. Check every later byte stays untouched.
+    assert get(root + end - 2, 2) == 0xFF5A
+    assert not any(root + end <= address < root + 0x4000 for address in M)
     header, request = draws[0]
     assert header == root
     norm = []
@@ -296,7 +305,17 @@ def draw_case(a, b, n, m, *args, **kwargs):
         omd, draw = result
         assert isinstance(omd, bytes) and omd and draw
         group = int.from_bytes(omd[4:8], "little")
-        assert int.from_bytes(omd[group + 2:group + 4], "little") == 2 * (n + m - 1)
+        count = n + m
+        assert group == 32 + 3 * count * 16
+        assert struct.unpack_from("<hhhh", omd, 16) == (1, 3 * count, 0, 0x44)
+        assert struct.unpack_from("<bbh", omd, group) == (0, 4, 2 * (count - 1))
+        for i in range(count - 1):
+            for side in range(2):
+                at = group + 16 + (2 * i + side) * 24
+                first = 3 * i
+                assert struct.unpack_from("<4H", omd, at + 16) == (
+                    first, first + side + 1, first + 3, first + side + 4
+                )
     assert results[0] == results[1]
     return results[0]
 
