@@ -21,22 +21,6 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    u8 pad40[0x20];
-    float f60;
-    float f64;
-} Obj6E30;
-
-
-typedef struct {
-    u8 pad00[0x20];
     float vec20[4];
 } Node30;
 
@@ -56,8 +40,6 @@ typedef struct {
     u8 pad00[0x58];
     struct Chr *chr;
 } Obj7090;
-
-
 
 extern struct Oef2Hdr *D_01B00848;
 extern s32 D_01B00850;
@@ -82,7 +64,7 @@ extern u8 D_01B05440[];
 extern Obj6BD0 D_01B06BD0;
 extern ModelLight D_01B06D30;
 extern u8 D_01B06DF0[];
-extern Obj6E30 D_01B06E30;
+extern ColorAndScalarTarget D_01B06E30;
 extern ColorTransition D_01B06F30;
 extern u8 D_01B06FF0[];
 extern Obj7090 D_01B07090;
@@ -222,7 +204,7 @@ void func_01B0C000(ArgC000 *arg)
     Node30 *p73c0 = center + 3;
     Node30 *p7270 = center - 4;
     ModelLight *p6d30 = &D_01B06D30;
-    Obj6E30 *p6e30 = &D_01B06E30;
+    ColorAndScalarTarget *p6e30 = &D_01B06E30;
     /* DEBT(REG): Keep the second effect record in $19 across state callbacks. */
     register ColorTransition *p6f30 __asm__("$19") = &D_01B06F30;
     Obj6BD0 *p6bd0 = &D_01B06BD0;
@@ -529,13 +511,9 @@ retry:
             m->p.p0 = p6f30;
             m->p.p4 = &D_01B00D30;
             func_01B10498(m);
-            p6f30->current.r = 255.0f;
-            p6f30->current.g = 255.0f;
-            p6f30->current.b = 255.0f;
+            p6f30->current.r = p6f30->current.g = p6f30->current.b = 255.0f;
             p6f30->current.a = 128.0f;
-            p6f30->target.r = 255.0f;
-            p6f30->target.g = 255.0f;
-            p6f30->target.b = 255.0f;
+            p6f30->target.r = p6f30->target.g = p6f30->target.b = 255.0f;
             p6f30->target.a = 0.0f;
             m->color.transition = p6f30;
             m->color.step = 1.0f / 24.0f;
@@ -781,16 +759,16 @@ retry:
             m->p.p8 = p7360;
             m->p.pC = D_01B00AB0;
             func_01B0FD50(m);
-            p6e30->f20 = 64.0f;
-            p6e30->f24 = 64.0f;
-            p6e30->f28 = 64.0f;
-            p6e30->f2C = 0.0f;
-            p6e30->f30 = 128.0f;
-            p6e30->f34 = 128.0f;
-            p6e30->f38 = 128.0f;
-            p6e30->f3C = 64.0f;
-            p6e30->f60 = 1.0f;
-            p6e30->f64 = 0.9f;
+            p6e30->channels.currentColor[0] = 64.0f;
+            p6e30->channels.currentColor[1] = 64.0f;
+            p6e30->channels.currentColor[2] = 64.0f;
+            p6e30->channels.currentColor[3] = 0.0f;
+            p6e30->channels.targetColor[0] = 128.0f;
+            p6e30->channels.targetColor[1] = 128.0f;
+            p6e30->channels.targetColor[2] = 128.0f;
+            p6e30->channels.targetColor[3] = 64.0f;
+            p6e30->channels.currentScalar = 1.0f;
+            p6e30->channels.targetScalar = 0.9f;
             m->colorFade.object = p6e30;
             m->colorFade.mode = 0;
             m->colorFade.colorRate = 1.0f / 29.0f;
@@ -803,13 +781,9 @@ retry:
     case 63:
         if (s7->w2C >= 30) {
             Msg50 *m = &m50;
-            p6f30->current.r = 255.0f;
-            p6f30->current.g = 255.0f;
-            p6f30->current.b = 255.0f;
+            p6f30->current.r = p6f30->current.g = p6f30->current.b = 255.0f;
             p6f30->current.a = 0.0f;
-            p6f30->target.r = 255.0f;
-            p6f30->target.g = 255.0f;
-            p6f30->target.b = 255.0f;
+            p6f30->target.r = p6f30->target.g = p6f30->target.b = 255.0f;
             p6f30->target.a = 128.0f;
             m50.color.transition = p6f30;
             m->color.step = 1.0f / 30.0f;
@@ -874,13 +848,9 @@ retry:
     case 72:
         if (s7->w2C >= 2) {
             Msg50 *m = &m50;
-            p6f30->current.r = 255.0f;
-            p6f30->current.g = 255.0f;
-            p6f30->current.b = 255.0f;
+            p6f30->current.r = p6f30->current.g = p6f30->current.b = 255.0f;
             p6f30->current.a = 128.0f;
-            p6f30->target.r = 255.0f;
-            p6f30->target.g = 255.0f;
-            p6f30->target.b = 255.0f;
+            p6f30->target.r = p6f30->target.g = p6f30->target.b = 255.0f;
             p6f30->target.a = 0.0f;
             m50.color.transition = p6f30;
             m->color.step = 0.1f;

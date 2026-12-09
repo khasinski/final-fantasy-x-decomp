@@ -42,7 +42,28 @@ def main():
             assert [fn for fn, _ in calls[1:]] == [0x11cc8, 0x11bc0, 0x1adc8]
         else:
             assert next_state == state and calls == []
-    print(f"{len(cases)} retail/linked fade, termination and timer cases passed")
+    color_words = tuple(range(0x6f50, 0x6f70, 4))
+    for state, timer, alpha in ((63, 30, (0, 128)), (72, 2, (128, 0))):
+        for blob, length in ((raw, 6032), (linked, size)):
+            result = dispatch['trace'](blob, length, state, timer, entry=ENTRY,
+                                       signals=color_words, widths=widths)
+            assert result[2] == tuple(map(bits, (255, 255, 255, alpha[0],
+                                                 255, 255, 255, alpha[1])))
+    cleanup = ((0x6e30, 0x103a8, 0xfdd8), (0x91b0, 0x19ec8, 0x19dc0),
+               (0x8fb0, 0x19ec8, 0x19dc0), (0x5280, 0xddc8, 0xdca0),
+               (0x52c0, 0xddc8, 0xdca0), (0x5120, 0xfaa0, 0xf8b8),
+               (0x5180, 0xfaa0, 0xf8b8), (0x51e0, 0xfcc8, 0xfb78),
+               (0x5230, 0xfcc8, 0xfb78))
+    expected = [(BASE + fn, (BASE + obj,)) for obj, first, second in cleanup
+                for fn in (first, second)]
+    cleanup_widths = {fn - BASE: 1 for fn, _ in expected}
+    for timer in (0, 1, 2, 0xffffffff):
+        traces = [dispatch['trace'](blob, length, 71, timer, entry=ENTRY,
+                                    signals=signals, widths=cleanup_widths)
+                  for blob, length in ((raw, 6032), (linked, size))]
+        assert traces[0] == traces[1]
+        assert traces[0][0] == (expected if timer in (1, 2) else [])
+    print("Verified 16 retail/linked scene cases, both RGBA endpoints and all 18 cleanup calls")
 
 
 if __name__ == '__main__':
