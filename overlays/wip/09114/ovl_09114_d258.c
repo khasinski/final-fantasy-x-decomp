@@ -315,8 +315,7 @@ void ovl_09114_d258(ArgD258 *update)
     register ObjVec20 *p50f0 __asm__("$19");
     ColorTransition *p4a30;
     AnimationNode *p62d0;
-    /* DEBT(REG): Keep p5f30 in $22 for the assignment from p5600 + 7. */
-    register ComponentTransformNode *p5f30 __asm__("$22");
+    ComponentTransformNode *p5f30;
     ObjD258 *s8;
     ComponentTransformNode *p5600;
     u8 *p44f0;
@@ -558,47 +557,49 @@ retry:
 
     case 32:
         if (s8->stateFrames >= 90) {
-            m60.p.p8 = D_01B04DC0;
-            m60.p.p4 = D_01B00FB0;
-            m60.p.pC = D_01B00D30;
-            m60.p.p0 = &D_01B042B0;
-            func_01B121D0(&m60);
+            Msg60 *command = &m60;
+            command->p.p8 = D_01B04DC0;
+            command->p.p4 = D_01B00FB0;
+            command->p.pC = D_01B00D30;
+            command->p.p0 = &D_01B042B0;
+            func_01B121D0(command);
             D_01B042B0.f30 = 128.0f;
             D_01B042B0.f3C = 64.0f;
             D_01B042B0.f60 = 1.0f;
             D_01B042B0.f64 = 0.9f;
-            m60.pf.p0 = &D_01B042B0;
-            m60.pf.fC = 0.05f;
+            command->pf.p0 = &D_01B042B0;
+            command->pf.fC = 0.05f;
             D_01B042B0.f28 = 64.0f;
             D_01B042B0.f24 = 64.0f;
             D_01B042B0.f20 = 64.0f;
             D_01B042B0.f2C = 0.0f;
             D_01B042B0.f38 = 128.0f;
             D_01B042B0.f34 = 128.0f;
-            m60.pf.p4 = 0;
-            m60.pf.f8 = 0.05f;
-            func_01B12890(&m60);
+            command->pf.p4 = 0;
+            command->pf.f8 = 0.05f;
+            func_01B12890(command);
             s8->state = 60;
         }
         break;
 
     case 60:
         if (s8->stateFrames >= 117) {
-            m60.p.p0 = p4a30;
-            m60.p.p4 = D_01B00FB0;
-            func_01B12918(&m60);
+            Msg60 *command = &m60;
+            command->p.p0 = p4a30;
+            command->p.p4 = D_01B00FB0;
+            func_01B12918(command);
             p4a30->current.r = 0.0f;
             p4a30->target.r = 255.0f;
             p4a30->target.a = 128.0f;
-            m60.color.transition = p4a30;
-            m60.color.step = 0.125f;
-            m60.color.repetitions = 1;
+            command->color.transition = p4a30;
+            command->color.step = 0.125f;
+            command->color.repetitions = 1;
             p4a30->current.b = 0.0f;
             p4a30->current.g = 0.0f;
             p4a30->current.a = 128.0f;
             p4a30->target.b = 255.0f;
             p4a30->target.g = 255.0f;
-            func_01B12B20(&m60.color);
+            func_01B12B20(&command->color);
             s8->stateFrames = 0;
             s8->state++;
         }
@@ -1183,16 +1184,17 @@ retry:
 
     case 93:
         if (s8->stateFrames >= 53) {
-            m60.resource.parent = D_01B00F70;
-            m60.resource.source = p5210;
-            m60.resource.target = D_01B00CA0;
-            m60.resource.resource = D_01B00960;
-            m60.resource.index = 5;
-            m60.resource.object = &D_01B0AB50[5];
-            func_01B1BF20(&m60.resource);
-            m60.p.p0 = &D_01B0AB50[5];
-            m60.p.p4 = 0;
-            func_01B1BEE8(&m60);
+            Msg60 *command = &m60;
+            command->resource.parent = D_01B00F70;
+            command->resource.source = p5210;
+            command->resource.target = D_01B00CA0;
+            command->resource.resource = D_01B00960;
+            command->resource.index = 5;
+            command->resource.object = &D_01B0AB50[5];
+            func_01B1BF20(&command->resource);
+            command->p.p0 = &D_01B0AB50[5];
+            command->p.p4 = 0;
+            func_01B1BEE8(command);
             s8->state++;
         }
         break;

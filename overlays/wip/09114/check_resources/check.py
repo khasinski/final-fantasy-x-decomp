@@ -10,7 +10,8 @@ build = module_from_spec(spec)
 spec.loader.exec_module(build)
 BASE, ENTRY, ROOT, rebuild = build.BASE, build.ENTRY, build.ROOT, build.rebuild
 
-def trace_state(blob, state, timer, code_size, ready=True, message_sizes=None):
+def trace_state(blob, state, timer, code_size, ready=True, message_sizes=None,
+                initial_words=None, observed_words=()):
     sp = 0x800000
     obj = 0x810000
     arg = 0x820000
@@ -21,6 +22,8 @@ def trace_state(blob, state, timer, code_size, ready=True, message_sizes=None):
     mem = {BASE + 68: 4, arg + 4: obj, obj + 24: state, obj + 48: timer & 0xffffffff, obj + 44: 0xffffffff, BASE + 2400: 0x830000}
     mem.update({BASE + 0x1eb7c: 0x850000, BASE + 0x4694: 0x3f800000,
                 BASE + 0x5360 + 0x144: BASE + 0x4f40})
+    if initial_words is not None:
+        mem.update(initial_words)
     if message_sizes is None:
         message_sizes = {BASE + 0x1bf20: 6, BASE + 0x1bee8: 2}
     condition = False
@@ -111,11 +114,18 @@ def trace_state(blob, state, timer, code_size, ready=True, message_sizes=None):
                 condition=(left<right and bool(w&4)) or (left==right and bool(w&2))
             elif s == 4:
                 fp[rd] = b
-            elif s == 16 and w & 63 in (0, 1, 6):
+            elif s == 16 and w & 63 in (0, 1, 2, 6):
                 fl = lambda v: struct.unpack('<f', struct.pack('<I', v))[0]
                 v = fl(fp[rd])
                 u = fl(fp[t])
-                fp[w >> 6 & 31] = struct.unpack('<I', struct.pack('<f', v + u if w & 63 == 0 else v - u if w & 63 == 1 else v))[0]
+                operation = w & 63
+                if operation == 0:
+                    v += u
+                elif operation == 1:
+                    v -= u
+                elif operation == 2:
+                    v *= u
+                fp[w >> 6 & 31] = struct.unpack('<I', struct.pack('<f', v))[0]
             else:
                 raise ValueError(hex(p), hex(w))
         else:
@@ -128,7 +138,8 @@ def trace_state(blob, state, timer, code_size, ready=True, message_sizes=None):
         pc = step(pc)
     else:
         raise AssertionError('budget')
-    return (ev, calls, get(obj + 24), get(obj + 48), get(obj + 44), get(BASE + 0xab50 + 44))
+    return (ev, calls, get(obj + 24), get(obj + 48), get(obj + 44),
+            get(BASE + 0xab50 + 44), tuple(get(address) for address in observed_words))
 
 
 
