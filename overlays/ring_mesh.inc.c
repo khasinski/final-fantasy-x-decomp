@@ -38,10 +38,9 @@ static inline void set_ring_normals(Vec4 *p, float sn, float cs)
     }
 }
 
-static inline int ring_texcoord(float direction, float radius, float stretch, float origin, float scale)
+static inline int ring_texcoord(float component, float stretch, float origin, float scale)
 {
-    float coordinate = direction * radius;
-    coordinate *= stretch;
+    float coordinate = component * stretch;
 #ifdef RING_MESH_TWIST
     coordinate *= scale;
 #endif
@@ -276,16 +275,27 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             pr->rgba[1] = 0x80808080;
             pr->rgba[2] = 0x80808080;
             pr->rgba[3] = 0x80808080;
-            pr->uv[0][0] = ring_texcoord(c0, t, kx, ox, sc);
-            pr->uv[0][1] = ring_texcoord(s0, t, ky, oy, sc);
-            pr->uv[2][0] = ring_texcoord(c1, t, kx, ox, sc);
-            pr->uv[2][1] = ring_texcoord(s1, t, ky, oy, sc);
-            r += wv->dr;
-            t += r;
-            pr->uv[1][0] = ring_texcoord(c0, t, kx, ox, sc);
-            pr->uv[1][1] = ring_texcoord(s0, t, ky, oy, sc);
-            pr->uv[3][0] = ring_texcoord(c1, t, kx, ox, sc);
-            pr->uv[3][1] = ring_texcoord(s1, t, ky, oy, sc);
+            {
+                float u0, v0, u1, v1, u2, v2, u3, v3;
+                u0 = c0 * t;
+                v0 = s0 * t;
+                u2 = c1 * t;
+                v2 = s1 * t;
+                r += wv->dr;
+                t += r;
+                u1 = c0 * t;
+                v1 = s0 * t;
+                u3 = c1 * t;
+                v3 = s1 * t;
+                pr->uv[0][0] = ring_texcoord(u0, kx, ox, sc);
+                pr->uv[0][1] = ring_texcoord(v0, ky, oy, sc);
+                pr->uv[2][0] = ring_texcoord(u2, kx, ox, sc);
+                pr->uv[2][1] = ring_texcoord(v2, ky, oy, sc);
+                pr->uv[1][0] = ring_texcoord(u1, kx, ox, sc);
+                pr->uv[1][1] = ring_texcoord(v1, ky, oy, sc);
+                pr->uv[3][0] = ring_texcoord(u3, kx, ox, sc);
+                pr->uv[3][1] = ring_texcoord(v3, ky, oy, sc);
+            }
         }
     }
     out->end.type = -1;
