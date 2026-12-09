@@ -1,5 +1,8 @@
 #include "common.h"
 
+struct Chr;
+struct Oef2Hdr;
+
 typedef struct {
     u8 pad00[0x18];
     u32 state;      /* 0x18 */
@@ -57,13 +60,15 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x58];
-    s32 w58;
+    struct Chr *chr;
     u8 pad5C[0x10];
     s32 w6C;
 } ObjChr;
 
 typedef struct {
-    u8 pad00[0x140];
+    u8 pad00[0xA0];
+    float matrix[4][4];
+    u8 padE0[0x60];
     void *p140;
     ObjVec20 *p144;
     void *p148;
@@ -72,8 +77,9 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x150];
-    s32 w150;
+    struct Chr *chr;
     s32 w154;
+    u8 pad158[8];
 } Obj4810;
 
 typedef union {
@@ -91,7 +97,7 @@ typedef union {
         void *p4;
         void *p8;
         void *pC;
-        s32 w10;
+        struct Oef2Hdr *resource;
         s32 w14;
     } pw;
     struct {
@@ -152,7 +158,7 @@ typedef union {
         void *p4;
         void *p8;
         void *pC;
-        s32 w10;
+        struct Oef2Hdr *resource;
         void *p14;
     } m70w;
     struct {
@@ -175,7 +181,7 @@ typedef union {
 } Msg60;
 
 extern s32 D_01B00044;
-extern s32 D_01B00960;
+extern struct Oef2Hdr *D_01B00960;
 extern u8 D_01B00964;
 extern u8 D_01B00970[];
 extern u8 D_01B009C0[];
@@ -199,8 +205,7 @@ extern u8 D_01B04610[];
 extern u8 D_01B04630[];
 extern u8 D_01B04650[];
 extern float D_01B04694;
-extern Obj4810 D_01B046B0;
-extern Obj4810 D_01B04810;
+extern Obj4810 D_01B046B0[2];
 extern ObjColor D_01B04970;
 extern ObjColor D_01B04A30;
 extern ObjChr D_01B04AF0;
@@ -208,26 +213,12 @@ extern ObjChr D_01B04B90;
 extern ObjPos30 D_01B04C30;
 extern ObjPos30 D_01B04C80;
 extern ObjPos30 D_01B04CD0;
-extern u8 D_01B04DC0[];
-extern ObjVec20 D_01B04DF0;
-extern ObjVec20 D_01B04E20;
-extern ObjVec20 D_01B04EE0;
-extern ObjVec20 D_01B04F10;
-extern ObjVec20 D_01B04F40;
-extern ObjVec20 D_01B04F70;
+extern ObjVec20 D_01B04DC0[18];
 extern ObjRot20 D_01B05120;
 extern ObjRot20 D_01B05150;
 extern ObjRot20 D_01B05180;
 extern ObjRot20 D_01B051B0;
-extern ObjNode D_01B05210;
-extern ObjNode D_01B05360;
-extern ObjNode D_01B054B0;
-extern u8 D_01B05600[];
-extern u8 D_01B05750[];
-extern ObjNode D_01B058A0;
-extern ObjNode D_01B059F0;
-extern u8 D_01B05C90[];
-extern ObjNode D_01B06080;
+extern ObjNode D_01B05210[12];
 extern u8 D_01B061D0[];
 extern u8 D_01B062D0[];
 extern u8 D_01B063D0[];
@@ -247,15 +238,15 @@ extern s32 D_01B0ACC0;
 extern u8 D_01B1EB50[];
 extern s32 D_01B1EB7C;
 
-extern void func_00110A88(s32, s32);
-extern void func_0014D3F0(s32, s32, void *);
-extern void *func_001B4EA8(s32, s32);
+extern void Ch_MotionSetHokan(struct Chr *, int);
+extern void func_0014D3F0(int, int, int);
+extern int MsGetWeaponHandle(int, int);
 extern s32 func_001CE050(s32, s32);
-extern s32 func_001CE1A8(s32);
+extern s32 MsEffectCheckMotion(s32);
 extern void func_00282060(void *, s32, s32);
-extern void func_00298F38(s32);
-extern void *func_002B49A0(s32, s32, s32);
-extern void func_002D02E8(s32, s32, s32, s32);
+extern void op_et_bindeff(struct Chr *);
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
+extern int func_002D02E8(struct Oef2Hdr *, u16, u16, int);
 extern s32 func_002D0570(s32);
 extern void func_002DCE08(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
@@ -344,20 +335,19 @@ void ovl_09114_d258(ArgD258 *update)
     void *mE8;
     void *mEC;
     void *mF0;
-    /* DEBT(REG): Keep p4f70 in $16 for the assignment from &D_01B04F70. */
+    /* DEBT(REG): Keep p4f70 in $16 for the assignment from &D_01B04DC0[9]. */
     register ObjVec20 *p4f70 __asm__("$16");
     ObjVec20 *p5090;
-    /* DEBT(REG): Keep p50c0 in $18 for the assignment from (ObjVec20 *)((u8 *)p4f70 + 0x150). */
+    /* DEBT(REG): Keep p50c0 in $18 for the assignment from p4f70 + 7. */
     register ObjVec20 *p50c0 __asm__("$18");
-    /* DEBT(REG): Keep p50f0 in $19 for the assignment from (ObjVec20 *)((u8 *)p4f70 + 0x180). */
+    /* DEBT(REG): Keep p50f0 in $19 for the assignment from p4f70 + 8. */
     register ObjVec20 *p50f0 __asm__("$19");
-    /* DEBT(REG): Keep p4a30 in $20 for the assignment from &D_01B04A30. */
-    register ObjColor *p4a30 __asm__("$20");
+    ObjColor *p4a30;
     u8 *p62d0;
-    /* DEBT(REG): Keep p5f30 in $22 for the assignment from (ObjNode *)(p5600 + 0x930). */
+    /* DEBT(REG): Keep p5f30 in $22 for the assignment from p5600 + 7. */
     register ObjNode *p5f30 __asm__("$22");
     ObjD258 *s8;
-    u8 *p5600;
+    ObjNode *p5600;
     u8 *p44f0;
     ObjChr *p4af0;
     ObjChr *p4b90;
@@ -372,14 +362,14 @@ void ovl_09114_d258(ArgD258 *update)
         return;
     }
 
-    p4f70 = &D_01B04F70;
+    p4f70 = &D_01B04DC0[9];
     s8 = update->obj;
-    p5090 = (ObjVec20 *)((u8 *)p4f70 + 0x120);
+    p5090 = p4f70 + 6;
     p62d0 = D_01B062D0;
-    p50c0 = (ObjVec20 *)((u8 *)p4f70 + 0x150);
-    p50f0 = (ObjVec20 *)((u8 *)p4f70 + 0x180);
-    p5600 = D_01B05600;
-    p5f30 = (ObjNode *)(p5600 + 0x930);
+    p50c0 = p4f70 + 7;
+    p50f0 = p4f70 + 8;
+    p5600 = &D_01B05210[3];
+    p5f30 = p5600 + 7;
     p4a30 = &D_01B04A30;
     p44f0 = D_01B044F0;
     p4af0 = &D_01B04AF0;
@@ -388,22 +378,19 @@ void ovl_09114_d258(ArgD258 *update)
     p4cd0 = &D_01B04CD0;
     p5120 = &D_01B05120;
     p51b0 = &D_01B051B0;
-    p5210 = &D_01B05210;
-    p5360 = &D_01B05360;
+    p5210 = &D_01B05210[0];
+    p5360 = &D_01B05210[1];
+    /* DEBT(ORDER): Keep both effect and vector addresses live across the state dispatch. */
     __asm__("" : "+r"(p62d0), "+r"(p50f0));
     /* DEBT(ORDER): Keep p4a30 live across this point. */
     __asm__("" : "+r"(p4a30));
-    /* DEBT(ORDER): Require p50f0 at this point to constrain instruction scheduling. */
-    __asm__("" : : "r"(p50f0));
-    /* DEBT(ORDER): Require p50c0 at this point to constrain instruction scheduling. */
-    __asm__("" : : "r"(p50c0));
     /* DEBT(ORDER): Require p4f70, p5f30 at this point to constrain instruction scheduling. */
     __asm__("" : : "r"(p4f70), "r"(p5f30));
 
 retry:
     switch (s8->state) {
     case 0:
-        func_0014D3F0(7, 0, func_002B49A0(D_01B00960, 5, 0));
+        func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00960, 5, 0));
         m60.p.p4 = D_01B00F70;
         m60.p.p8 = p5600;
         m60.p.p0 = &D_01B04C80;
@@ -413,7 +400,7 @@ retry:
         m60.m70w.p4 = D_01B00F70;
         m60.m70w.p8 = D_01B00D30;
         m60.m70w.pC = D_01B00CA0;
-        m60.m70w.w10 = D_01B00960;
+        m60.m70w.resource = D_01B00960;
         D_01B04C80.f30 = 0.0f;
         m60.m70w.p0 = D_01B0AB50;
         m60.m70w.p14 = 0;
@@ -446,10 +433,10 @@ retry:
         break;
 
     case 12:
-        if (func_001CE1A8(D_01B00B90) != 0) {
-            u8 *t23 = (u8 *)p4f70 + 0x30;
-            ObjVec20 *t20 = (ObjVec20 *)((u8 *)p4f70 - 0x1B0);
-            ObjVec20 *t17 = (ObjVec20 *)((u8 *)p4f70 - 0x180);
+        if (MsEffectCheckMotion(D_01B00B90) != 0) {
+            ObjVec20 *t23 = &D_01B04DC0[10];
+            ObjVec20 *t20 = p4f70 - 9;
+            ObjVec20 *t17 = p4f70 - 8;
             func_001CE050(D_01B00B90, 0xD9);
             m60.m70.p0 = p4f70;
             m60.m70.p4 = D_01B00F70;
@@ -469,7 +456,7 @@ retry:
             func_01B17A08(&m60.m70.p0);
             m60.m70.p10 = p51b0;
             m60.m70.p14 = t23;
-            m60.m70.p0 = D_01B05750;
+            m60.m70.p0 = &D_01B05210[4];
             m60.m70.p4 = D_01B00F70;
             m60.m70.pC = p4f70;
             m60.m70.p8 = p5600;
@@ -479,7 +466,7 @@ retry:
             m60.m70c.w8 = D_01B00B84;
             m60.m70c.bC = 0;
             func_01B13FB0(&m60.m70.p0);
-            m60.m70.p4 = D_01B05750;
+            m60.m70.p4 = &D_01B05210[4];
             m60.m70.p0 = p4b90;
             func_01B138B0(&m60.m70.p0);
             m60.m70b.p0 = p4b90;
@@ -492,12 +479,12 @@ retry:
             m60.m70w1.w4 = 0xB0;
             func_01B13B50(&m60.m70.p0);
             m60.m70.p0 = p4b90;
-            m60.m70.p4 = (u8 *)p4f70 + 0x50;
+            m60.m70.p4 = &p4f70[1].f20;
             func_01B136B8(&m60.m70.p0);
             m60.p.p0 = t20;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = (u8 *)p4f70 - 0x190;
+            m60.p.p4 = &p4f70[-9].f20;
             m60.p.p0 = p4af0;
             func_01B13CA0(&m60);
             t20->f2C = 1.0f;
@@ -506,7 +493,7 @@ retry:
             t20->f24 -= 5.0f;
             vec40[2] = 0.0f;
             vec40[3] = 1.0f;
-            func_002DD0C0(mat00, p5600 + 0xA0);
+            func_002DD0C0(mat00, p5600->matrix);
             func_002DD0B0(&mat00[12], D_01B00CC0);
             func_002DCE08(vec40, mat00, vec40);
             m60.p.p0 = t17;
@@ -540,24 +527,24 @@ retry:
 
     case 30:
         if (s8->w30 >= 80) {
-            ObjVec20 *t18 = (ObjVec20 *)((u8 *)&D_01B04E20 + 0x30);
-            m60.p.p0 = &D_01B04E20;
+            ObjVec20 *t18 = &D_01B04DC0[3];
+            m60.p.p0 = &D_01B04DC0[2];
             D_01B0ACC0 = 160;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = &D_01B04E20.f20;
+            m60.p.p4 = &D_01B04DC0[2].f20;
             m60.p.p0 = p4af0;
             func_01B13BF8(&m60);
-            D_01B04E20.f2C = 1.0f;
+            p4f70[-7].f2C = 1.0f;
             m60.p.p0 = t18;
             m60.p.p4 = D_01B00F70;
-            D_01B04E20.f24 -= 3.0f;
+            D_01B04DC0[2].f24 -= 3.0f;
             func_01B17A08(&m60);
             m60.p.p0 = p5360;
             t18->f20 = 1.0f;
             t18->f2C = 0.35f;
             m60.p.p8 = D_01B00D30;
-            m60.p.pC = &D_01B04E20;
+            m60.p.pC = &D_01B04DC0[2];
             m60.p.p10 = p5120;
             m60.p.p14 = t18;
             t18->f28 = 1.0f;
@@ -575,7 +562,7 @@ retry:
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = p5360;
             m60.pw.pC = D_01B00CA0;
-            m60.pw.w10 = D_01B00960;
+            m60.pw.resource = D_01B00960;
             m60.pw.w14 = 1;
             m60.pw.p0 = D_01B0AB88;
             func_01B1BF20(&m60);
@@ -641,7 +628,7 @@ retry:
             s8->state++;
         }
     case 61:
-        if (func_001CE1A8(D_01B00B90) != 0) {
+        if (MsEffectCheckMotion(D_01B00B90) != 0) {
             func_001CE050(D_01B00B90, 0xDB);
             s8->state++;
         }
@@ -682,18 +669,18 @@ retry:
             m60.p.p14 = p50f0;
             p50f0->f20 = 1.0f;
             p50f0->f24 = 1.0f;
-            m60.p.p0 = &D_01B06080;
+            m60.p.p0 = &D_01B05210[11];
             m60.p.p4 = D_01B00F70;
             func_01B197B8(&m60);
-            D_01B06080.b14C = 1;
+            D_01B05210[11].b14C = 1;
             m60.pwp.p0 = D_01B069D0;
-            m60.pwp.p8 = &D_01B06080;
+            m60.pwp.p8 = &D_01B05210[11];
             m60.pwp.wC = D_01B1EB7C;
             m60.pwp.w14 = 10;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.p10 = D_01B1EB50;
             func_01B1C790(&m60);
-            m60.pwp.p8 = func_001B4EA8(D_01B00B90, 0);
+            m60.pwp.p8 = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
             m60.pwp.p4 = D_01B00F70;
             m60.pwp.wC = 14;
             m60.pwp.p0 = D_01B04610;
@@ -703,7 +690,7 @@ retry:
             m98 = D_01B061D0;
             func_01B1C7E0(&m98);
             p5210->p140 = D_01B04610;
-            D_01B04DF0.f2C = 0.025f;
+            p4f70[-8].f2C = 0.025f;
             m60.pwp.p0 = D_01B061D0;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.p8 = p5210;
@@ -734,10 +721,12 @@ retry:
 
     case 52:
         if (s8->w30 >= 33) {
-            ObjVec20 *t19 = (ObjVec20 *)(D_01B04DC0 + 0xC0);
-            ObjVec20 *t23 = (ObjVec20 *)(D_01B04DC0 + 0x210);
+            ObjNode *transform = &D_01B05210[5];
+            ObjVec20 *position = &D_01B04DC0[6];
+            ObjVec20 *t19 = &p4f70[-5];
+            ObjVec20 *t23 = &D_01B04DC0[11];
             u8 *t19_4 = D_01B063D0 + 0x100;
-            func_002DD0B0(D_01B04DC0 + 0x20, D_01B04630);
+            func_002DD0B0(&D_01B04DC0[0].f20, D_01B04630);
             m60.p.p0 = t19;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
@@ -748,7 +737,7 @@ retry:
             m60.p.p0 = &D_01B05180;
             m60.p.p4 = D_01B00F70;
             func_01B18B00(&m60);
-            m60.p.p0 = &D_01B054B0;
+            m60.p.p0 = &D_01B05210[2];
             D_01B05180.w20 = p5120->w20;
             D_01B05180.w24 = p5120->w24 + 0x8000;
             D_01B05180.w28 = p5120->w28;
@@ -760,16 +749,16 @@ retry:
             func_01B197B8(&m60);
             m60.pwp.wC = D_01B1EB7C;
             m60.pwp.w14 = 6;
-            D_01B054B0.b14C = 1;
+            D_01B05210[2].b14C = 1;
             m60.pwp.p0 = D_01B063D0;
             m60.pwp.p4 = D_01B00FB0;
-            m60.pwp.p8 = &D_01B054B0;
+            m60.pwp.p8 = &D_01B05210[2];
             m60.pwp.p10 = D_01B1EB50;
             func_01B1C790(&m60);
             m60.p.p0 = t23;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p0 = &D_01B059F0;
+            m60.p.p0 = &D_01B05210[6];
             t23->f2C = 0.06f;
             m60.p.p8 = D_01B00D30;
             m60.p.p14 = t23;
@@ -782,9 +771,9 @@ retry:
             func_01B197B8(&m60);
             m60.pwp.p0 = D_01B065D0;
             m60.pwp.wC = D_01B1EB7C;
-            m60.pwp.p8 = &D_01B059F0;
+            m60.pwp.p8 = &D_01B05210[6];
             m60.pwp.w14 = 3;
-            D_01B059F0.b14C = 1;
+            D_01B05210[6].b14C = 1;
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.p4 = D_01B00FB0;
             func_01B1C790(&m60);
@@ -792,43 +781,43 @@ retry:
             m60.p.p0 = D_01B04650;
             m60.p.p4 = D_01B00F70;
             func_01B11F30(&m60);
-            func_002DD0B0(D_01B04650 + 0x30, (u8 *)&D_01B054B0 - 0x1D0);
+            func_002DD0B0(D_01B04650 + 0x30, p5210->matrix[3]);
             p5210->p140 = D_01B04650;
             *(float *)(D_01B04650 + 0x48) = 0.35f;
             m60.w.p0 = p44f0;
             m60.w.w8 = 0xFF;
             m60.p.p4 = D_01B00FB0;
             func_01B0F810(&m60);
-            m60.p.p0 = &D_01B04EE0;
+            m60.p.p0 = position;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            D_01B04EE0.f20 = 0.0f;
-            D_01B04EE0.f28 = 5.0f;
-            D_01B04EE0.f24 = 0.0f;
-            D_01B04EE0.f2C = 1.0f;
+            position->f20 = 0.0f;
+            position->f28 = 5.0f;
+            position->f24 = 0.0f;
+            position->f2C = 1.0f;
             m60.p.p0 = &D_01B05150;
             m60.p.p4 = D_01B00F70;
             func_01B18B00(&m60);
             D_01B05150.w20 = 0x4000;
             D_01B05150.w24 = 0;
             D_01B05150.w28 = 0;
-            m60.p.p0 = &D_01B04F10;
+            m60.p.p0 = &D_01B04DC0[7];
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p8 = p5360;
-            D_01B04F10.f2C = 1.08f;
-            m60.p.pC = &D_01B04EE0;
+            D_01B04DC0[7].f2C = 1.08f;
+            m60.p.pC = position;
             m60.p.p10 = &D_01B05150;
-            m60.p.p14 = &D_01B04F10;
-            D_01B04F10.f20 = 1.0f;
-            D_01B04F10.f24 = 1.0f;
-            D_01B04F10.f28 = 1.0f;
-            m60.p.p0 = &D_01B058A0;
+            m60.p.p14 = &D_01B04DC0[7];
+            D_01B04DC0[7].f20 = 1.0f;
+            D_01B04DC0[7].f24 = 1.0f;
+            D_01B04DC0[7].f28 = 1.0f;
+            m60.p.p0 = transform;
             m60.p.p4 = D_01B00F70;
             func_01B197B8(&m60);
-            D_01B058A0.b14C = 1;
+            transform->b14C = 1;
             m60.pwp.wC = D_01B1EB7C;
-            m60.pwp.p8 = &D_01B058A0;
+            m60.pwp.p8 = transform;
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.w14 = 7;
             m60.pwp.p0 = t19_4;
@@ -841,13 +830,13 @@ retry:
             m60.p.p8 = D_01B00CA0;
             m60.p.pC = D_01B00D00;
             m60.p.p10 = D_01B00CD0;
-            m60.p.p0 = &D_01B046B0;
+            m60.p.p0 = &D_01B046B0[0];
             m60.p.p4 = D_01B00F70;
             func_01B1B070(&m60);
-            D_01B046B0.w150 = (s32)func_001B4EA8(D_01B00B90, 0);
+            D_01B046B0[0].chr = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
             m60.p.p4 = D_01B00F70;
             m60.p.p8 = D_01B04650;
-            D_01B046B0.w154 = 0;
+            D_01B046B0[0].w154 = 0;
             m60.p.p0 = D_01B04570;
             m60.p.pC = 0;
             func_01B11CE0(&m60);
@@ -860,7 +849,7 @@ retry:
             m60.p.pC = D_01B04610;
             m60.p.p10 = D_01B011D0;
             m60.p.p14 = D_01B00970;
-            m60.p.p18 = &D_01B046B0;
+            m60.p.p18 = &D_01B046B0[0];
             m60.p.p0 = D_01B04510;
             func_01B119D8(&m60);
             D_01B0ACC0 = 400;
@@ -872,25 +861,26 @@ retry:
 
     case 40:
         if (func_002D0570(2) == 0 && D_01B04694 >= 1.0f) {
+            Obj4810 *attachment = &D_01B046B0[1];
             ObjPos30 *t19 = (ObjPos30 *)(D_01B04570 + 0x50);
             m9C = D_01B061D0;
             func_01B1C8E8(&m9C);
             mA0 = D_01B061D0;
             func_01B1C7E0(&mA0);
-            m60.p.p0 = &D_01B04810;
+            m60.p.p0 = attachment;
             m60.p.p8 = D_01B00CA0;
             m60.p.pC = D_01B00D00;
             m60.p.p10 = D_01B00CD0;
             m60.p.p4 = D_01B00F70;
             func_01B1B070(&m60);
-            D_01B04810.w154 = 0x72;
-            D_01B04810.w150 = p4b90->w58;
+            attachment->w154 = 0x72;
+            attachment->chr = p4b90->chr;
             m60.p.p0 = p4cd0;
             m60.p.p4 = D_01B00F70;
-            m60.p.p8 = &D_01B04810;
+            m60.p.p8 = attachment;
             func_01B18468(&m60);
             p4cd0->f34 = 5.0f;
-            m60.p.p8 = (u8 *)&D_01B04810 - 0x160;
+            m60.p.p8 = &D_01B046B0[0];
             p4cd0->f30 = 0.5f;
             p4cd0->f38 = 0.0f;
             m60.p.p0 = &D_01B04C30;
@@ -909,7 +899,7 @@ retry:
             t19->f38 = 60.0f;
             p5360->p144->f2C = 0.126f;
             *(void **)(D_01B04510 + 0x4C) = t19;
-            p5360->p140 = (u8 *)&D_01B04C30 + 0x50;
+            p5360->p140 = p4c80;
             p5360->p148 = p5120;
             *(void **)(D_01B04570 + 0x40) = p4cd0;
             m60.b.b5 = D_01B00964;
@@ -927,7 +917,7 @@ retry:
         break;
 
     case 41:
-        if (func_001CE1A8(D_01B00B90) != 0) {
+        if (MsEffectCheckMotion(D_01B00B90) != 0) {
             func_001CE050(D_01B00B90, 0xDD);
             s8->w30 = 0;
             s8->state = 70;
@@ -937,12 +927,12 @@ retry:
     case 70:
         if (s8->w30 >= 40) {
             D_01B0ACC0 = 700;
-            func_00298F38(p4b90->w58);
-            func_0014D3F0(7, 1, func_002B49A0(D_01B00960, 5, 0));
+            op_et_bindeff(p4b90->chr);
+            func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = D_01B00D30;
             m60.pw.pC = &D_01B04C80;
-            m60.pw.w10 = D_01B00960;
+            m60.pw.resource = D_01B00960;
             m60.pw.w14 = 2;
             m60.pw.p0 = D_01B0ABC0;
             func_01B1BF20(&m60);
@@ -1057,13 +1047,13 @@ retry:
             m60.h.p4 = D_01B00FB0;
             m60.h.p0 = D_01B06AD0;
             m60.h.p10 = (u8 *)&D_01B04C80 + 0x20;
-            m60.h.p14 = p5600 + 0xC0;
+            m60.h.p14 = p5600->matrix[2];
             m60.h.p8 = 0;
             m60.h.hC = 0;
             m60.h.hE = 0;
             func_01B0FEF8(&m60);
-            *(void **)(D_01B06AD0 + 0x60) = func_002B49A0(D_01B00960, 9, 0);
-            *(void **)(D_01B06AD0 + 0x64) = func_002B49A0(D_01B00960, 9, 0);
+            *(void **)(D_01B06AD0 + 0x60) = op_oef2_a_get(D_01B00960, 9, 0);
+            *(void **)(D_01B06AD0 + 0x64) = op_oef2_a_get(D_01B00960, 9, 0);
             p4a30->f20 = 180.0f;
             p4a30->f30 = 0.0f;
             p4a30->f3C = 128.0f;
@@ -1079,7 +1069,7 @@ retry:
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = D_01B00D30;
             m60.pw.pC = &D_01B04C80;
-            m60.pw.w10 = D_01B00960;
+            m60.pw.resource = D_01B00960;
             m60.pw.w14 = 3;
             m60.pw.p0 = D_01B0ABF8;
             func_01B1BF20(&m60);
@@ -1122,14 +1112,14 @@ retry:
 
     case 81:
         p4f70->f28 -= 6.0f;
-        if (func_001CE1A8(D_01B00B90) != 0) {
+        if (MsEffectCheckMotion(D_01B00B90) != 0) {
             s8->state = 90;
         }
         break;
 
     case 90:
         D_01B0ACC0 = 900;
-        func_0014D3F0(7, 2, func_002B49A0(D_01B00960, 5, 0));
+        func_0014D3F0(7, 2, (int)op_oef2_a_get(D_01B00960, 5, 0));
         s8->state++;
         break;
 
@@ -1154,7 +1144,7 @@ retry:
         D_01B00FF0.f20 = 0.0f;
         D_01B00FF0.f24 = 0.0f;
         func_001CE050(D_01B00B90, 0xDF);
-        func_00110A88(p4af0->w58, 0);
+        Ch_MotionSetHokan(p4af0->chr, 0);
         mC4 = p4af0;
         func_01B13648(&mC4);
         p4f70->f2C = 1.0f;
@@ -1163,7 +1153,7 @@ retry:
         p51b0->w20 = 0;
         p4f70->f24 = 0.0f;
         func_001CE050(D_01B00B84, 0xB3);
-        func_00110A88(p4b90->w58, 0);
+        Ch_MotionSetHokan(p4b90->chr, 0);
         s8->w30 = 0;
         s8->state++;
         break;
@@ -1173,10 +1163,9 @@ retry:
             s32 i;
             s32 *b78 = D_01B00B78;
             u8 *p66d0 = D_01B066D0;
-            u8 *p5c90 = D_01B05C90;
-            ObjVec20 *p4f40 = &D_01B04F40;
-            u8 *v18 = (u8 *)p4f40 + 0xC0;
-            u8 *v19 = (u8 *)p4f40 + 0xE0;
+            ObjNode *p5c90 = &D_01B05210[8];
+            ObjVec20 *p4f40 = &D_01B04DC0[8];
+            ObjVec20 *position = &p4f70[3];
             m60.p.p0 = p4f40;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
@@ -1184,23 +1173,23 @@ retry:
             p4f40->f2C = 0.05f;
             p4f40->f24 = 1.0f;
             p4f40->f20 = 1.0f;
-            for (i = 0; i < 2; i++, b78++, v19 += 0x30, v18 += 0x30, p66d0 += 0x100, p5c90 += 0x150) {
-                m60.p.p0 = v18;
+            for (i = 0; i < 2; i++, b78++, position++, p66d0 += 0x100, p5c90++) {
+                m60.p.p0 = position;
                 m60.p.p4 = D_01B00F70;
                 func_01B17A08(&m60);
-                m60.wp.p8 = v19;
+                m60.wp.p8 = &position->f20;
                 m60.wp.w4 = *b78;
                 m60.wp.p0 = p4b90;
                 func_01B13AA8(&m60);
-                *(float *)(v19 + 0xC) = 1.0f;
+                position->f2C = 1.0f;
                 m60.p.p0 = p5c90;
-                m60.p.pC = v18;
+                m60.p.pC = position;
                 m60.p.p4 = D_01B00F70;
                 m60.p.p8 = D_01B00D30;
                 m60.p.p10 = D_01B00D00;
                 m60.p.p14 = p4f40;
                 func_01B197B8(&m60);
-                ((ObjNode *)p5c90)->b14C = 1;
+                p5c90->b14C = 1;
                 m60.pwp.p0 = p66d0;
                 m60.pwp.p8 = p5c90;
                 m60.pwp.wC = D_01B1EB7C;
@@ -1219,7 +1208,7 @@ retry:
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = p5210;
             m60.pw.pC = D_01B00CA0;
-            m60.pw.w10 = D_01B00960;
+            m60.pw.resource = D_01B00960;
             m60.pw.w14 = 5;
             m60.pw.p0 = D_01B0AC68;
             func_01B1BF20(&m60);
@@ -1233,22 +1222,22 @@ retry:
     case 94:
         if (s8->w30 >= 60) {
             D_01B04CD0.f34 = 2.5f;
-            D_01B04DF0.f2C = 0.122499995f;
-            D_01B04DF0.f28 = 1.0f;
+            D_01B04DC0[1].f2C = 0.122499995f;
+            D_01B04DC0[1].f28 = 1.0f;
             m60.pwp.p0 = D_01B061D0;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.wC = D_01B1EB7C;
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.w14 = 8;
             p5210->p140 = p4cd0;
-            D_01B04DF0.f20 = 1.0f;
-            D_01B04DF0.f24 = 1.0f;
+            D_01B04DC0[1].f20 = 1.0f;
+            D_01B04DC0[1].f24 = 1.0f;
             m60.pwp.p8 = p5210;
             func_01B1C790(&m60);
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = p5210;
             m60.pw.pC = D_01B00CA0;
-            m60.pw.w10 = D_01B00960;
+            m60.pw.resource = D_01B00960;
             m60.pw.w14 = 4;
             m60.pw.p0 = D_01B0AC30;
             func_01B1BF20(&m60);
