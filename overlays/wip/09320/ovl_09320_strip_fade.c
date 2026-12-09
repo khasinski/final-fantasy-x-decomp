@@ -277,7 +277,14 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     p++;
     right = 0x8FF8;
     bottomEdge = 0x8CF8;
-    setWords(p, right, bottomEdge, 0, 0);
+    {
+        /* DEBT(ORDER): Keep the lower-right X and Y stores ordered in the final blit packet. */
+        volatile StripQword *corner = p;
+        corner->w[0] = right;
+        corner->w[1] = bottomEdge;
+        p->w[2] = 0;
+        p->w[3] = 0;
+    }
     p++;
     p->d[0] = D_006F2CE0[12];
     p->d[1] = 0x47;
