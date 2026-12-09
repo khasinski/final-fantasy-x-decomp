@@ -5,6 +5,20 @@
 
 struct Oef2Hdr;
 
+typedef struct LinkedEffectNode {
+    u8 pad00[0x40];
+    void *source;
+    struct LinkedEffectNode *link;
+    u8 pad48[8];
+} LinkedEffectNode;
+
+typedef struct {
+    LinkedEffectNode *node;
+    void *parent;
+    void *source;
+    LinkedEffectNode *link;
+} LinkedEffectInit;
+
 typedef struct {
     u8 pad00[0x1C];
     void *source;

@@ -82,13 +82,6 @@ typedef struct {
     u8 pad3C[4];
 } ParticleTracker;
 
-typedef struct LinkedEffectNode {
-    u8 pad00[0x40];
-    void *source;
-    struct LinkedEffectNode *link;
-    u8 pad48[8];
-} LinkedEffectNode;
-
 extern struct Oef2Hdr *D_01B00848;
 extern s32 D_01B00850[2];
 extern u8 D_01B00860[];
@@ -155,13 +148,6 @@ extern void func_01B0CF28(void *);
 extern void func_01B0EAC8(ParticleNodeInit *);
 extern void func_01B0EB88(void *);
 extern void func_01B0ED70(void *);
-typedef struct {
-    LinkedEffectNode *node;
-    void *parent;
-    void *source;
-    LinkedEffectNode *link;
-} LinkedEffectInit;
-
 extern void func_01B0EDD8(LinkedEffectInit *);
 extern void func_01B0EE48(void *);
 extern void func_01B0EF98(void *);
