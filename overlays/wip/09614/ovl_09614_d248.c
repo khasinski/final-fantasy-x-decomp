@@ -279,7 +279,31 @@ extern s32 D_01B0ACC0;
 extern u8 D_01B1D5C0[];
 extern ParticleDefinitionTable *D_01B1D5EC;
 
+typedef struct {
+    Node30 *object;
+    void *parent;
+} VectorNodeInit;
+
+typedef struct {
+    Rot30 *object;
+    void *parent;
+} RotationNodeInit;
+
+typedef struct {
+    Obj4B90 *object;
+    float *output;
+} CharacterVectorQuery;
+
 typedef union {
+    VectorNodeInit vectorNode;
+    struct {
+        u8 pad00[0x10];
+        union {
+            VectorNodeInit vectorNode;
+            RotationNodeInit rotationNode;
+            CharacterVectorQuery characterVector;
+        } record;
+    } m70node;
     struct {
         void *p0;
         void *p4;
@@ -495,15 +519,21 @@ retry:
             D_01B04DC0[9].vector[2] = D_01B04C80.f38 + 45.0f;
             D_01B04DC0[9].vector[1] = D_01B04C80.f34 + 5.0f;
             D_01B04DC0[9].vector[3] = 1.0f;
-            m60.m70.p0 = &D_01B051B0;
-            m60.m70.p4 = D_01B00F70;
-            func_01B17578(&m60.m70.p0);
+            {
+                RotationNodeInit *message = &m60.m70node.record.rotationNode;
+                message->object = &D_01B051B0;
+                message->parent = D_01B00F70;
+                func_01B17578(message);
+            }
             D_01B051B0.w20 = -0x1800;
             D_01B051B0.w24 = 0;
             D_01B051B0.w28 = 0;
-            m60.m70.p0 = p4fa0;
-            m60.m70.p4 = D_01B00F70;
-            func_01B16A10(&m60.m70.p0);
+            {
+                VectorNodeInit *message = &m60.m70node.record.vectorNode;
+                message->object = p4fa0;
+                message->parent = D_01B00F70;
+                func_01B16A10(message);
+            }
             setTransformLink(&m60.m70link.link, &D_01B05210[4], D_01B00F70, &D_01B05210[3],
                              &D_01B04DC0[9], &D_01B051B0, p4fa0);
             func_01B18230(&m60.m70link.link);
@@ -527,9 +557,12 @@ retry:
             m60.m70flag.message.object = p4b90;
             m60.m70flag.message.flag = 0;
             func_01B12730(&m60.m70flag.message);
-            m60.m70.p0 = p4b90;
-            m60.m70.p4 = p4fa0->vector;
-            func_01B126C0(&m60.m70.p0);
+            {
+                CharacterVectorQuery *message = &m60.m70node.record.characterVector;
+                message->object = p4b90;
+                message->output = p4fa0->vector;
+                func_01B126C0(message);
+            }
             m60.p.p0 = p4dc0;
             m60.p.p4 = D_01B00F70;
             func_01B16A10(&m60);
@@ -547,9 +580,12 @@ retry:
             func_002DCE08(vec40, mat00, vec40);
             p4dc0->vector[0] += vec40[0];
             p4dc0->vector[2] += vec40[2];
-            m60.p.p0 = p4df0;
-            m60.p.p4 = D_01B00F70;
-            func_01B16A10(&m60);
+            {
+                VectorNodeInit *message = &m60.vectorNode;
+                message->object = p4df0;
+                message->parent = D_01B00F70;
+                func_01B16A10(message);
+            }
             p4df0->vector[0] = 1.0f;
             p4df0->vector[1] = 1.0f;
             p4df0->vector[2] = 1.0f;
@@ -697,9 +733,12 @@ retry:
                 D_01B05150.w20 = 0x4000;
                 D_01B05150.w24 = 0;
                 D_01B05150.w28 = 0;
-                command->p.p0 = p4f10;
-                command->p.p4 = D_01B00F70;
-                func_01B16A10(command);
+                {
+                    VectorNodeInit *message = &command->vectorNode;
+                    message->object = p4f10;
+                    message->parent = D_01B00F70;
+                    func_01B16A10(message);
+                }
                 p4f10->vector[0] = 1.0f;
                 p4f10->vector[1] = 1.0f;
                 p4f10->vector[2] = 1.0f;
@@ -986,9 +1025,12 @@ retry:
         if (s->timer >= 32) {
             s32 i;
             Node30 *p4f40 = &D_01B04DC0[8];
-            m60.p.p0 = p4f40;
-            m60.p.p4 = D_01B00F70;
-            func_01B16A10(&m60);
+            {
+                VectorNodeInit *message = &m60.vectorNode;
+                message->object = p4f40;
+                message->parent = D_01B00F70;
+                func_01B16A10(message);
+            }
             p4f40->vector[0] = 1.0f;
             p4f40->vector[1] = 1.0f;
             p4f40->vector[2] = 1.0f;
