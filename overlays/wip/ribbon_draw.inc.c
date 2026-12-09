@@ -1,17 +1,6 @@
 #include "vu0.h"
 
-typedef union {
-    u_long128 quad;
-    float f[4];
-    int i[4];
-    unsigned long long halves[2];
-} Vector;
-
-typedef struct {
-    Vector left[9], right[9];
-    u8 colors[2][4];
-    int next, count;
-} Ribbon;
+#include "../ribbon.h"
 
 typedef struct {
     float x[12], y[12], z[12];
@@ -19,14 +8,14 @@ typedef struct {
 
 extern void *func_002DB6D8(int);
 extern void func_002DBA28(void *, void *), func_002DA610(int, int);
-extern void RIBBON_MATRICES(Vector *, Vector *), func_002DD128(Vector *);
-extern void func_002DCE38(Vector *, Vector *, Vector *);
+extern void RIBBON_MATRICES(RibbonVector *, RibbonVector *), func_002DD128(RibbonVector *);
+extern void func_002DCE38(RibbonVector *, RibbonVector *, RibbonVector *);
 extern void *func_001038F8(void);
-extern void RIBBON_PREPARE_SPLINE(float *, Vector *, float *, float *, float *, float *, int);
-extern void RIBBON_SAMPLE_SPLINE(Vector *, Vector *, float *, float *, float *, float *, int, float);
-extern int func_002DD9F8(Vector *, Vector *, Vector *);
+extern void RIBBON_PREPARE_SPLINE(float *, RibbonVector *, float *, float *, float *, float *, int);
+extern void RIBBON_SAMPLE_SPLINE(RibbonVector *, RibbonVector *, float *, float *, float *, float *, int, float);
+extern int func_002DD9F8(RibbonVector *, RibbonVector *, RibbonVector *);
 
-static __inline__ void project(Vector *screen, Vector *xyz, Vector *src, Vector *matrix)
+static __inline__ void project(RibbonVector *screen, RibbonVector *xyz, RibbonVector *src, RibbonVector *matrix)
 {
     VU0_LQC2(5, 0, src);
     VU0_LQC2(1, 0, matrix);
@@ -47,15 +36,15 @@ static __inline__ void project(Vector *screen, Vector *xyz, Vector *src, Vector 
     VU0_SQC2(2, 0, xyz);
 }
 
-void RIBBON_DRAW(Ribbon *r, Vector *left, Vector *right)
+void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
 {
-    Vector matrix[4], m1[4], m2[4], prev[2], next[2], screen[4];
-    Vector a[9], b[9], color[2];
+    RibbonVector matrix[4], m1[4], m2[4], prev[2], next[2], screen[4];
+    RibbonVector a[9], b[9], color[2];
     float knotsA[12], knotsB[12];
     Coefficients ca, cb;
     void *dma = func_002DB6D8(2);
     float *work;
-    Vector *packet = (Vector *)0x70000000;
+    RibbonVector *packet = (RibbonVector *)0x70000000;
     int i, newest, step, steps, submitted = 0;
     packet[0].quad = 0;
     packet[0].i[0] = 0x70000002;
@@ -73,7 +62,7 @@ void RIBBON_DRAW(Ribbon *r, Vector *left, Vector *right)
     if (r->count < 9) ++r->count;
     if (r->count < 3) return;
     for (i = 0; i < 2; ++i) {
-        packet = (Vector *)(0x70000000 + (i & 1) * 0x2000);
+        packet = (RibbonVector *)(0x70000000 + (i & 1) * 0x2000);
         packet[0].quad = 0;
         packet[0].i[0] = 0x70000009;
         packet[1].quad = 0;
@@ -107,7 +96,7 @@ void RIBBON_DRAW(Ribbon *r, Vector *left, Vector *right)
         color[1].i[3] = r->colors[1][3] * (steps - 16 - step) / (steps - 16);
         RIBBON_SAMPLE_SPLINE(&next[0], a, knotsA, ca.x, ca.y, ca.z, r->count, t);
         RIBBON_SAMPLE_SPLINE(&next[1], b, knotsB, cb.x, cb.y, cb.z, r->count, t);
-        packet = (Vector *)(0x70000000 + (submitted & 1) * 0x2000);
+        packet = (RibbonVector *)(0x70000000 + (submitted & 1) * 0x2000);
         packet[2].quad = color[0].quad;
         project(&screen[0], &packet[3], &prev[0], matrix);
         packet[4].quad = color[1].quad;

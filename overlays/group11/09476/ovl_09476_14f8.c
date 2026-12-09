@@ -1,35 +1,30 @@
-#include "common.h"
-
-typedef struct {
-    u8 pad00[0x127];
-    u8 b127;
-} OvlF80;
+#include "../../ribbon.h"
 
 typedef struct {
     u8 pad00[0xF80];
-    OvlF80 f80;
+    Ribbon ribbon;
 } OvlWork;
 
 extern OvlWork *D_01B08868;
 
-extern void func_01B00DF0(void *, void *, void *);
+extern void func_01B00DF0(Ribbon *, RibbonVector *, RibbonVector *);
 extern void func_01B02370(int, int, void *);
 extern void func_01B044B0(void *);
 
 void ovl_09476_14f8(void *a0)
 {
-    float sp00[4];
-    float sp10[4];
+    RibbonVector right;
+    RibbonVector left;
     OvlWork *w = D_01B08868;
-    OvlF80 *s0;
+    Ribbon *ribbon;
 
-    func_01B02370(-1, 0xC, sp00);
-    func_01B02370(-1, 0xB, sp10);
-    s0 = &w->f80;
-    if (s0->b127 < 2) {
+    func_01B02370(-1, 0xC, &right);
+    func_01B02370(-1, 0xB, &left);
+    ribbon = &w->ribbon;
+    if (ribbon->colors[1][3] < 2) {
         func_01B044B0(a0);
     } else {
-        s0->b127 -= 2;
-        func_01B00DF0(s0, sp10, sp00);
+        ribbon->colors[1][3] -= 2;
+        func_01B00DF0(ribbon, &left, &right);
     }
 }
