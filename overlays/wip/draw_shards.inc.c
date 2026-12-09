@@ -149,15 +149,17 @@ static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
     /* PDIVW writes both LO lanes. Track its low quotient across the header copy. */
     __asm__ volatile("pdivw %1, %2" : "=l"(quotient) : "r"(a), "r"(0x9000) : "hi", "hi1", "lo1");
     {
-        u_long128 chain = scratch->tag[0].q;
-        u_long128 gif = scratch->tag[1].q;
-        u_long128 tex = scratch->tag[2].q;
-        u_long128 blend = scratch->tag[3].q;
-        u_long128 clamp = scratch->tag[6].q;
+        /* The projected XYZ values are dead. Reuse their three quadwords for GIF, TEX and blend. */
+        u_long128 chain, clamp;
+        chain = scratch->tag[0].q;
+        a = scratch->tag[1].q;
+        b = scratch->tag[2].q;
+        c = scratch->tag[3].q;
+        clamp = scratch->tag[6].q;
         out[0].q = chain;
-        out[1].q = gif;
-        out[2].q = tex;
-        out[3].q = blend;
+        out[1].q = a;
+        out[2].q = b;
+        out[3].q = c;
         out[4].q = clamp;
     }
     __asm__ volatile("pmflo %0" : "=r"(depth) : "l"(quotient));
