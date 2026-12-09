@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../color_and_scalar_fade.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -89,6 +89,7 @@ typedef struct {
 } SceneTransform;
 
 typedef union {
+    ColorAndScalarFade fade;
     struct {
         void *p0;
         void *p4;
@@ -193,7 +194,7 @@ extern void func_01B11280(void *);
 extern void func_01B11878(void *);
 extern void func_01B121D0(void *);
 extern void func_01B12828(void *);
-extern void func_01B12890(void *);
+extern void func_01B12890(ColorAndScalarFade *);
 extern void func_01B12918(void *);
 extern void func_01B12B70(void *);
 extern void func_01B13648(void *);
@@ -553,9 +554,9 @@ void ovl_09114_b778(ArgB778 *update)
         func_01B121D0(&work.withVector.command);
         p4330->f30 = 128.0f;
         p4330->f3C = 90.0f;
-        work.withVector.command.pointerFloats.p0 = p4330;
-        work.withVector.command.pointerFloats.f8 = 0.1f;
-        work.withVector.command.pointerFloats.fC = 1.0f;
+        work.withVector.command.fade.object = p4330;
+        work.withVector.command.fade.colorRate = 0.1f;
+        work.withVector.command.fade.scalarRate = 1.0f;
         p4330->f28 = 128.0f;
         p4330->f24 = 128.0f;
         p4330->f20 = 128.0f;
@@ -564,8 +565,8 @@ void ovl_09114_b778(ArgB778 *update)
         p4330->f34 = 128.0f;
         p4330->f60 = 1.0f;
         p4330->f64 = 1.0f;
-        work.withVector.command.pointerFloats.p4 = 0;
-        func_01B12890(&work.withVector.command);
+        work.withVector.command.fade.mode = 0;
+        func_01B12890(&work.withVector.command.fade);
         controller->w38 = 0;
         controller->state++;
         break;
@@ -619,12 +620,12 @@ void ovl_09114_b778(ArgB778 *update)
         controller->w38 = 0;
     case 401:
         if (controller->w38 >= 4) {
-            work.withVector.command.pointerFloats.p0 = p4330;
-            work.withVector.command.pointerFloats.f8 = 0.05f;
-            work.withVector.command.pointerFloats.fC = 1.0f;
+            work.withVector.command.fade.object = p4330;
+            work.withVector.command.fade.colorRate = 0.05f;
+            work.withVector.command.fade.scalarRate = 1.0f;
             p4330->f3C = 0.0f;
-            work.withVector.command.pointerFloats.p4 = 0;
-            func_01B12890(&work.withVector.command);
+            work.withVector.command.fade.mode = 0;
+            func_01B12890(&work.withVector.command.fade);
             controller->state++;
         }
     case 402:
@@ -827,11 +828,11 @@ void ovl_09114_b778(ArgB778 *update)
         if (controller->w38 >= 10) {
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
-            work.withVector.command.pointerFloats.p0 = p4330;
-            work.withVector.command.pointerFloats.f8 = 0.05f;
-            work.withVector.command.pointerFloats.fC = 1.0f;
-            work.withVector.command.pointerFloats.p4 = 0;
-            func_01B12890(&work.withVector.command);
+            work.withVector.command.fade.object = p4330;
+            work.withVector.command.fade.colorRate = 0.05f;
+            work.withVector.command.fade.scalarRate = 1.0f;
+            work.withVector.command.fade.mode = 0;
+            func_01B12890(&work.withVector.command.fade);
             controller->state++;
         }
     case 1003:
@@ -860,12 +861,12 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 900:
-        work.withVector.command.pointerFloats.p0 = p4330;
+        work.withVector.command.fade.object = p4330;
         p4330->f3C = 0.0f;
-        work.withVector.command.pointerFloats.p4 = 0;
-        work.withVector.command.pointerFloats.f8 = 1.0f;
-        work.withVector.command.pointerFloats.fC = 1.0f;
-        func_01B12890(&work.withVector.command);
+        work.withVector.command.fade.mode = 0;
+        work.withVector.command.fade.colorRate = 1.0f;
+        work.withVector.command.fade.scalarRate = 1.0f;
+        func_01B12890(&work.withVector.command.fade);
         position.components[0] = -2.0f;
         position.components[1] = -20.0f;
         position.components[2] = -70.0f;
@@ -942,13 +943,13 @@ void ovl_09114_b778(ArgB778 *update)
             p4330->f3C = 80.0f;
             p4330->f64 = 0.95f;
             p4330->p70 = baseNode;
-            work.withVector.command.pointerFloats.p0 = p4330;
-            work.withVector.command.pointerFloats.f8 = 1.0f / 45.0f;
-            work.withVector.command.pointerFloats.fC = 1.0f;
+            work.withVector.command.fade.object = p4330;
+            work.withVector.command.fade.colorRate = 1.0f / 45.0f;
+            work.withVector.command.fade.scalarRate = 1.0f;
             p4330->f2C = 0.0f;
             p4330->f60 = 1.0f;
-            work.withVector.command.pointerFloats.p4 = 0;
-            func_01B12890(&work.withVector.command);
+            work.withVector.command.fade.mode = 0;
+            func_01B12890(&work.withVector.command.fade);
             controller->f1C = 0.0f;
             controller->w38 = 0;
             controller->state++;
@@ -983,12 +984,12 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.command.pointerFloats.p4 = position.components;
             work.withVector.command.pointerFloats.f8 = 0.4f;
             func_01B11078(&work.withVector.command);
-            work.withVector.command.pointerFloats.p0 = p4330;
-            work.withVector.command.pointerFloats.f8 = 0.05f;
-            work.withVector.command.pointerFloats.fC = 1.0f;
+            work.withVector.command.fade.object = p4330;
+            work.withVector.command.fade.colorRate = 0.05f;
+            work.withVector.command.fade.scalarRate = 1.0f;
             p4330->f3C = 0.0f;
-            work.withVector.command.pointerFloats.p4 = 0;
-            func_01B12890(&work.withVector.command);
+            work.withVector.command.fade.mode = 0;
+            func_01B12890(&work.withVector.command.fade);
             controller->state++;
         }
         break;

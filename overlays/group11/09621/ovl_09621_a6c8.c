@@ -1,18 +1,12 @@
 #include "vu0.h"
+#include "../../color_and_scalar_fade.h"
 
-typedef struct {
-    u8 *obj;
-    s32 flag;
-    float f8;
-    float fC;
-} ArgA6C8;
-
-void func_01B0A6C8(ArgA6C8 *arg)
+void func_01B0A6C8(ColorAndScalarFade *arg)
 {
-    u8 *a2 = arg->obj;
-    *(float *)(a2 + 0x50) = arg->f8;
-    *(float *)(a2 + 0x58) = arg->fC;
-    if (arg->flag != 0) {
+    u8 *a2 = arg->object;
+    *(float *)(a2 + 0x50) = arg->colorRate;
+    *(float *)(a2 + 0x58) = arg->scalarRate;
+    if (arg->mode != 0) {
         *(u32 *)(a2 + 0x6C) |= 2;
     } else {
         float *p40 = (float *)(a2 + 0x40);

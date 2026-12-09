@@ -3,6 +3,7 @@
  * local variable lifetimes and compiler scheduling still need verification.
  */
 #include "../../p6_overlay.h"
+#include "../../color_and_scalar_fade.h"
 #include "../../transform_node_init.h"
 
 typedef float f32;
@@ -52,13 +53,6 @@ extern void func_01B11EE0(void *);
 extern void func_01B11F68(void *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
-typedef struct {
-    void *object;
-    s32 mode;
-    float colorRate;
-    float scalarRate;
-} ColorAndScalarFade;
-
 extern void func_01B12628(ColorAndScalarFade *);
 extern void func_01B126B0(void *);
 typedef struct {

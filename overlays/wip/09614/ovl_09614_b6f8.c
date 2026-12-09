@@ -1,5 +1,5 @@
 /* Group 11 effect 09614. State controller at 0x01B0B6F8. */
-#include "common.h"
+#include "../../color_and_scalar_fade.h"
 
 #ifndef NULL
 #define NULL ((void *)0)
@@ -123,7 +123,7 @@ extern void func_01B10AA0(void *);
 extern void func_01B110A0(void *);
 extern void func_01B111D8(void *);
 extern void func_01B11830(void *);
-extern void func_01B11898(void *);
+extern void func_01B11898(ColorAndScalarFade *);
 extern void func_01B11920(void *);
 extern void func_01B11B78(void *);
 extern void func_01B12650(void *);
@@ -168,6 +168,10 @@ extern Obj150 D_01B05600;
 extern Obj150 D_01B05B40;
 
 typedef union {
+    struct {
+        u8 pad00[0x10];
+        ColorAndScalarFade value;
+    } fade;
     struct {
         u8 pad00[0x10];
         void *args[6];
@@ -244,7 +248,6 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     void *mB4;
     void *mB8;
     s32 cntBC;
-/*PERM{*/
     Obj4C80 *p4d20 = &D_01B04D20;
     Rot30 *p51e0 = &D_01B051E0;
     Obj4C80 *p4d70 = &D_01B04D70;
@@ -254,11 +257,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     Obj4280 *p4280 = &D_01B04280;
     Obj150 *p5b40 = &D_01B05B40;
     Obj4C80 *p4cd0 = p4d70 - 2;
+    /* DEBT(REG): Carry the state controller in $23 across scene callbacks. */
     register ObjB6F8 *s __asm__("$23") = arg->obj;
     Obj43B0 *p43b0 = &D_01B043B0;
     Obj4330 *p4330 = &D_01B04330;
     Obj150 *p5600 = &D_01B05600;
-/*}PERM*/
 
     /* DEBT(REG): Hold the matrix pointer in $19 during the transform. */
     register u8 *matrix __asm__("$19");
@@ -576,11 +579,14 @@ transform_state_151:
         p4330->f3C = 90.0f;
         p4330->f60 = 1.0f;
         p4330->f64 = 1.0f;
-        m70.m80f1.p0 = p4330;
-        m70.m80f1.p4 = NULL;
-        m70.m80f1.f8 = 0.1f;
-        m70.m80f1.fC = 1.0f;
-        func_01B11898(&m70.m80.p0);
+        {
+            ColorAndScalarFade *fade = &m70.fade.value;
+            fade->object = p4330;
+            fade->mode = 0;
+            fade->colorRate = 0.1f;
+            fade->scalarRate = 1.0f;
+            func_01B11898(fade);
+        }
         s->w38 = 0;
         s->state++;
         break;
@@ -635,13 +641,15 @@ transform_state_151:
         s->w38 = 0;
     case 401:
         if (s->w38 >= 4) {
-            void **packet = m70.packet.args;
             p4330->f3C = 0.0f;
-            m70.m80f1.p0 = p4330;
-            ((float *)packet)[2] = 0.05f;
-            ((float *)packet)[3] = 1.0f;
-            m70.m80f1.p4 = NULL;
-            func_01B11898(packet);
+            {
+                ColorAndScalarFade *fade = &m70.fade.value;
+                fade->object = p4330;
+                fade->colorRate = 0.05f;
+                fade->scalarRate = 1.0f;
+                fade->mode = 0;
+                func_01B11898(fade);
+            }
             s->state++;
         }
     case 402:
@@ -906,12 +914,12 @@ transform_state_151:
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
             {
-                void **msg = m70.packet.args;
-                msg[0] = p4330;
-                m70.m80f1.p4 = NULL;
-                ((float *)msg)[2] = 0.05f;
-                ((float *)msg)[3] = 1.0f;
-                func_01B11898(msg);
+                ColorAndScalarFade *fade = &m70.fade.value;
+                fade->object = p4330;
+                fade->mode = 0;
+                fade->colorRate = 0.05f;
+                fade->scalarRate = 1.0f;
+                func_01B11898(fade);
             }
             s->state++;
         }
@@ -925,7 +933,6 @@ transform_state_151:
         }
     case 1004: {
         Obj4C80 *p4c80 = &D_01B04C80;
-        __asm__("" : "+r"(p4c80));
         func_002DD0B0(vec40, &p4c80->f30);
         vec40[2] += 2.0f;
         vec40[1] -= s->f1C;
@@ -965,12 +972,12 @@ transform_state_151:
         p4330->f3C = 0.0f;
         p4330->f60 = p4330->f64 = 1.0f;
         {
-            void **msg = m70.packet.args;
-            m70.m80f1.p0 = p4330;
-            msg[1] = NULL;
-            ((float *)msg)[2] = 1.0f;
-            ((float *)msg)[3] = 1.0f;
-            func_01B11898(msg);
+            ColorAndScalarFade *fade = &m70.fade.value;
+            fade->object = p4330;
+            fade->mode = 0;
+            fade->colorRate = 1.0f;
+            fade->scalarRate = 1.0f;
+            func_01B11898(fade);
         }
         vec40[0] = -2.0f;
         vec40[1] = -20.0f;
@@ -1066,12 +1073,12 @@ transform_state_151:
             p4330->f64 = 0.95f;
             p4330->p70 = p4cd0;
             {
-                void **msg = m70.packet.args;
-                msg[0] = p4330;
-                m70.m80f1.p4 = NULL;
-                ((float *)msg)[3] = 1.0f;
-                ((float *)msg)[2] = 1.0f / 45.0f;
-                func_01B11898(msg);
+                ColorAndScalarFade *fade = &m70.fade.value;
+                fade->object = p4330;
+                fade->mode = 0;
+                fade->scalarRate = 1.0f;
+                fade->colorRate = 1.0f / 45.0f;
+                func_01B11898(fade);
             }
             s->f1C = 0.0f;
             s->w38 = 0;
@@ -1115,12 +1122,12 @@ transform_state_151:
             }
             p4330->f3C = 0.0f;
             {
-                void **msg = m70.packet.args;
-                m70.m80f1.p0 = p4330;
-                msg[1] = NULL;
-                ((float *)msg)[2] = 0.05f;
-                ((float *)msg)[3] = 1.0f;
-                func_01B11898(msg);
+                ColorAndScalarFade *fade = &m70.fade.value;
+                fade->object = p4330;
+                fade->mode = 0;
+                fade->colorRate = 0.05f;
+                fade->scalarRate = 1.0f;
+                func_01B11898(fade);
             }
             s->state++;
         }
