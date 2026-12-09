@@ -1,4 +1,5 @@
 #include "../p6_overlay.h"
+#include "../trail_ring.h"
 #include "vu0.h"
 
 typedef float Matrix[4][4];
@@ -22,6 +23,13 @@ typedef struct {
     int enabled;
 } Attachment;
 typedef struct {
+    TrailRing ring;
+    u8 pad2C[0xA0 - 0x2C];
+    Matrix transform;
+    u8 padE0[0x1C];
+    int enabled;
+} TrailAttachment;
+typedef struct {
     u32 flags, unused04, offset08, offset0C;
     u8 pad10[6];
     u16 material;
@@ -31,7 +39,9 @@ typedef struct {
     u32 unused1C;
     P6Vec positions[64], velocities[64];
     FrameState animation[64];
-    Attachment *root, *trail, *tip;
+    Attachment *root;
+    TrailAttachment *trail;
+    Attachment *tip;
     Animation *sprite;
     Model *model;
     float opacity;
@@ -40,11 +50,6 @@ typedef struct {
     u8 cursor, pad93E[10];
     int directional;
 } Emitter;
-typedef struct {
-    Attachment *node;
-    u16 count[2];
-    P6Vec *points[2];
-} TrailQuery;
 typedef struct {
     u32 flags, drawContext;
     u16 material, pad0A;
@@ -100,7 +105,7 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     } scratch;
     Matrix effect, local, projected;
     SpriteDraw spriteDraw;
-    Attachment *trail;
+    TrailAttachment *trail;
     Animation *animation;
     float opacity;
     int i, count;
@@ -131,9 +136,10 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     scratch.visit.mark = it->mark;
     VISIT_ATTACHMENT(&scratch.visit);
     e = (Emitter *)it->cur;
-    query.node = trail = e->trail;
+    trail = e->trail;
+    query.ring = &trail->ring;
     QUERY_TRAIL(&query);
-    func_002DD0B0(&position, query.points[1] + query.count[1] - 1);
+    func_002DD0B0(&position, (P6Vec *)query.points[1] + query.count[1] - 1);
     position.w = 1.0f;
     func_002DD0B0(&tip, e->tip->transform[3]);
     func_002DCE38(world, D_01B00A00, e->root->transform);
