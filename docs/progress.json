@@ -2,11 +2,11 @@
   "metric": "C-body byte coverage; full-game completion is not yet measurable",
   "resident_elf": {
     "catalogued_functions": 11612,
-    "c_functions": 11380,
+    "c_functions": 11399,
     "catalogued_function_bytes": 2070928,
-    "c_function_bytes": 1957456,
-    "coverage_percent": 94.5207172823005,
-    "policy_assembly_bytes": 113472,
+    "c_function_bytes": 1958432,
+    "coverage_percent": 94.56784591255708,
+    "policy_assembly_bytes": 112496,
     "inline_asm_wrapper_functions": 0,
     "inline_asm_wrapper_bytes": 0,
     "decompilable_coverage_percent": 100.0
@@ -33,11 +33,11 @@
     "inventory_is_heuristic": true
   },
   "known_ee_estimate": {
-    "c_or_matched_bytes": 16948492,
+    "c_or_matched_bytes": 16949468,
     "estimated_total_bytes": 19413608,
-    "coverage_percent": 87.30212333534293,
-    "decompilable_coverage_percent": 99.66497826816133,
-    "span_scenario_percent": 86.48803062448792,
+    "coverage_percent": 87.30715073674095,
+    "decompilable_coverage_percent": 99.66499749506657,
+    "span_scenario_percent": 86.49301114534425,
     "span_scenario_is_confidence_interval": false,
     "basis": "Resident catalogued function bytes plus overlay function bytes, with repeated code counted in both scopes. Span scenario also counts gaps/data within identified code spans; neither is an exact whole-game percentage.",
     "excluded_scopes": [
@@ -85,10 +85,10 @@
     "FAKE": 342,
     "GOTO": 40,
     "NAME": 506,
-    "ORDER": 427,
+    "ORDER": 444,
     "PADDING": 44,
-    "REG": 625,
+    "REG": 626,
     "TYPE": 451
   },
-  "rom_verified": true
+  "rom_verified": false
 }
