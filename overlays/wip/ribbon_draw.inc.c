@@ -45,7 +45,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     void *dma = func_002DB6D8(2);
     float *work;
     RibbonVector *packet = (RibbonVector *)0x70000000;
-    int i, newest, step, steps, submitted = 0;
+    int i, newest, step, steps, segments, submitted;
     packet[0].quad = 0;
     packet[0].i[0] = 0x70000002;
     packet[1].quad = 0;
@@ -80,20 +80,25 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     color[1].i[0] = r->colors[1].channel[0];
     color[1].i[1] = r->colors[1].channel[1];
     color[1].i[2] = r->colors[1].channel[2];
-    for (i = 0; i < r->count; ++i) {
-        a[i].quad = r->left[newest].quad;
-        b[i].quad = r->right[newest].quad;
-        if (--newest < 0) newest = 8;
+    {
+        RibbonVector *outLeft = a, *outRight = b;
+        for (i = 0; i < r->count; ++i) {
+            (outLeft++)->quad = r->left[newest].quad;
+            (outRight++)->quad = r->right[newest].quad;
+            newest = newest > 0 ? newest - 1 : 8;
+        }
     }
     work = func_001038F8();
     RIBBON_PREPARE_SPLINE(work, a, knotsA, ca.x, ca.y, ca.z, r->count);
+    submitted = 0;
     RIBBON_PREPARE_SPLINE(work, b, knotsB, cb.x, cb.y, cb.z, r->count);
     steps = 16 * r->count;
+    segments = steps - 16;
     RIBBON_SAMPLE_SPLINE(&prev[0], a, knotsA, ca.x, ca.y, ca.z, r->count, 0);
     RIBBON_SAMPLE_SPLINE(&prev[1], b, knotsB, cb.x, cb.y, cb.z, r->count, 0);
-    for (step = 0; step < steps - 16; ++step) {
+    for (step = 0; step < segments; ++step) {
         float t = (float)(step + 1) / steps;
-        color[1].i[3] = r->colors[1].channel[3] * (steps - 16 - step) / (steps - 16);
+        color[1].i[3] = r->colors[1].channel[3] * (segments - step) / segments;
         RIBBON_SAMPLE_SPLINE(&next[0], a, knotsA, ca.x, ca.y, ca.z, r->count, t);
         RIBBON_SAMPLE_SPLINE(&next[1], b, knotsB, cb.x, cb.y, cb.z, r->count, t);
         packet = (RibbonVector *)(0x70000000 + (submitted & 1) * 0x2000);
