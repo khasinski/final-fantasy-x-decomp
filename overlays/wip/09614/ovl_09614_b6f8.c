@@ -96,8 +96,8 @@ typedef struct {
 } Obj150;
 
 extern void func_001AF2E8(void *);
-extern void func_001B5810(s32, s32);
-extern u8 *func_001E4F58(s32, s32 *);
+extern int MsSetChrVisible(s32, s32);
+extern u8 *MsGetBattleList(s32, s32 *);
 extern void func_002DCE08(void *, void *, void *);
 extern void func_002DD020(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
@@ -162,8 +162,8 @@ extern u8 D_01B04AF0[];
 extern Obj4C80 D_01B04C80;
 extern Obj4C80 D_01B04D20;
 extern Obj4C80 D_01B04D70;
-extern Node30 D_01B05060;
-extern Rot30 D_01B051E0;
+extern Node30 D_01B04EB0[10];
+extern Rot30 D_01B05120[5];
 extern Obj150 D_01B05600;
 extern Obj150 D_01B05B40;
 
@@ -235,8 +235,9 @@ typedef union {
 
 void ovl_09614_b6f8(ArgB6F8 *arg)
 {
-    u8 pad00[0x40];
-    float vec40[4];
+    /* DEBT(PADDING): The retail frame places its first working vector at sp + 0x40. */
+    u8 reserved00[0x40];
+    float vec40[4] __attribute__((aligned(16)));
     float vec50[4];
     s32 vec60[4];
     Msg70 m70;
@@ -249,9 +250,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     void *mB8;
     s32 cntBC;
     Obj4C80 *p4d20 = &D_01B04D20;
-    Rot30 *p51e0 = &D_01B051E0;
+    Rot30 *p51e0 = &D_01B05120[4];
     Obj4C80 *p4d70 = &D_01B04D70;
-    Node30 *p5060 = &D_01B05060;
+    Node30 *p5060 = &D_01B04EB0[9];
     u8 *p4af0 = D_01B04AF0;
     Obj4A90 *p4a90 = &D_01B04A90;
     Obj4280 *p4280 = &D_01B04280;
@@ -382,12 +383,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.m80.p0 = p43b0;
         m70.m80.p4 = m70.v;
         func_01B107B0(m8);
-        list = func_001E4F58(0x10, &cntA4);
+        list = MsGetBattleList(0x10, &cntA4);
         if (cntBC < cntA4) {
             do {
                 matrix = (p5b40 - 4)->mA0;
                 if (*list != D_01B00B90 && *list != D_01B00B84 && *list != 0xFF) {
-                    func_001B5810(*list, 0);
+                    MsSetChrVisible(*list, 0);
                 }
                 cntBC++;
                 list++;
