@@ -16,10 +16,19 @@ typedef union {
     u32 w[4];
 } Word;
 typedef struct {
+    Word stq, rgbaq, xyzf2;
+} PacketVertex;
+
+typedef struct {
+    Word header[5];
+    PacketVertex vertex[3];
+} ShardPacket;
+
+typedef struct {
     u8 pad0[16];
     DrawBucket *buckets;
     u8 pad14[12];
-    Word *packet;
+    ShardPacket *packet;
     int count, drawn;
     u8 pad2C[0xD4];
     Word tag[7];
@@ -68,7 +77,7 @@ static inline void shard_vertices(P4Shard *p, int life)
     PROJECT(16);
     PROJECT(17);
 }
-static inline void shard_material(P4Shard *p, Word *out, u_long64 mask, int one)
+static inline void shard_material(P4Shard *p, ShardPacket *out, u_long64 mask, int one)
 {
 
     u_long128 a, b, c;
@@ -125,7 +134,7 @@ static inline void shard_material(P4Shard *p, Word *out, u_long64 mask, int one)
     VU0_SQC2(3, 192, out);
 }
 
-static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
+static inline int shard_depth(ShardPacket *out, u_long128 mask, Scratch *scratch)
 {
     u_long128 a, b, c;
     int depth, quotient;
@@ -138,9 +147,9 @@ static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
     MMI_OP3("pand", a, a, mask);
     MMI_OP3("pand", b, b, mask);
     MMI_OP3("pand", c, c, mask);
-    out[7].q = a;
-    out[10].q = b;
-    out[13].q = c;
+    out->vertex[0].xyzf2.q = a;
+    out->vertex[1].xyzf2.q = b;
+    out->vertex[2].xyzf2.q = c;
     /* Sum the three projected vectors lane-wise, then move the Z sum
      * to the low word for signed conversion to an ordering-table bucket. */
     MMI_OP3("paddw", a, a, b);
@@ -156,11 +165,11 @@ static inline int shard_depth(Word *out, u_long128 mask, Scratch *scratch)
         b = scratch->tag[2].q;
         c = scratch->tag[3].q;
         clamp = scratch->tag[6].q;
-        out[0].q = chain;
-        out[1].q = a;
-        out[2].q = b;
-        out[3].q = c;
-        out[4].q = clamp;
+        out->header[0].q = chain;
+        out->header[1].q = a;
+        out->header[2].q = b;
+        out->header[3].q = c;
+        out->header[4].q = clamp;
     }
     __asm__ volatile("pmflo %0" : "=r"(depth) : "l"(quotient));
     if (depth < 0)
@@ -177,7 +186,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     Scratch *s;
     P4Shards *set;
     P4Shard *p, *first;
-    Word *out;
+    ShardPacket *out;
 
     int index, count, n, i;
     int one;
@@ -301,11 +310,11 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
                 /* Append this DMA packet to the bucket and link to the next bucket. */
                 head = s->buckets + depth;
                 prev = head->last;
-                head->last = &out->chain;
+                head->last = &out->header[0].chain;
                 prev->next = out;
-                out->chain.next = head + 1;
+                out->header[0].chain.next = head + 1;
                 n++;
-                out += 14;
+                ++out;
             }
             i--;
             p++;
