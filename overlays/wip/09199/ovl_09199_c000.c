@@ -1,4 +1,5 @@
 #include "common.h"
+#include "../../transform_node_init.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -118,13 +119,7 @@ extern u8 D_01B06FF0[];
 extern Obj7090 D_01B07090;
 extern Obj7130 D_01B07130;
 extern Obj7130 D_01B07180;
-extern Node30 D_01B072A0;
-extern Node30 D_01B072D0;
-extern Node30 D_01B07300;
-extern u8 D_01B07330[];
-extern Node30 D_01B07360;
-extern Node30 D_01B07390;
-extern Node30 D_01B073F0;
+extern Node30 D_01B07270[];
 extern u8 D_01B07750[];
 extern u8 D_01B077B0[];
 extern u8 D_01B07900[];
@@ -187,7 +182,7 @@ extern void func_01B15A48(void *);
 extern void func_01B16D98(void *);
 extern void func_01B16DE8(void *);
 extern void func_01B16E90(void *);
-extern void func_01B18650(void *);
+extern void func_01B18650(TransformNodeInit *);
 extern void func_01B194C8(void *);
 extern void func_01B19500(void *);
 extern void func_01B19D70(void *);
@@ -237,11 +232,7 @@ typedef union {
     } i6;
     struct {
         u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        void *p10;
+        TransformNodeInit message;
     } m60;
 } Msg50;
 
@@ -278,23 +269,23 @@ void func_01B0C000(ArgC000 *arg)
     void *mE8;
     void *mEC;
     void *mF0;
-    u8 *p7330 = D_01B07330;
-    register Node30 *p73c0 __asm__("$30") = (Node30 *)(p7330 + 0x90);
-    register Node30 *p7270 __asm__("$22") = (Node30 *)(p7330 - 0xC0);
-    register Fog6D30 *p6d30 __asm__("$20") = &D_01B06D30;
-    register Obj6E30 *p6e30 __asm__("$21") = &D_01B06E30;
+    Node30 *p73c0 = &D_01B07270[7];
+    Node30 *p7270 = &D_01B07270[0];
+    Fog6D30 *p6d30 = &D_01B06D30;
+    Obj6E30 *p6e30 = &D_01B06E30;
+    /* DEBT(REG): Keep the second effect record in $19 across state callbacks. */
     register Obj6F30 *p6f30 __asm__("$19") = &D_01B06F30;
     Obj6BD0 *p6bd0 = &D_01B06BD0;
     Obj7090 *p7090 = &D_01B07090;
     Obj7130 *p7130 = &D_01B07130;
     Obj7130 *p7180 = &D_01B07180;
     Obj5280 *p5280 = &D_01B05280;
-    Node30 *p72a0 = &D_01B072A0;
-    Node30 *p72d0 = &D_01B072D0;
-    Node30 *p7300 = &D_01B07300;
-    Node30 *p7360 = &D_01B07360;
-    Node30 *p7390 = &D_01B07390;
-    Node30 *p73f0 = &D_01B073F0;
+    Node30 *p72a0 = &D_01B07270[1];
+    Node30 *p72d0 = &D_01B07270[2];
+    Node30 *p7300 = &D_01B07270[3];
+    Node30 *p7360 = &D_01B07270[5];
+    Node30 *p7390 = &D_01B07270[6];
+    Node30 *p73f0 = &D_01B07270[8];
     Obj150 *p7ba0 = &D_01B07BA0;
     Obj150 *p7cf0 = &D_01B07CF0;
     u8 *p5120 = D_01B05120;
@@ -309,11 +300,12 @@ void func_01B0C000(ArgC000 *arg)
     u8 *p8fb0 = D_01B08FB0;
     u8 *p90b0 = D_01B090B0;
     u8 *p91b0 = D_01B091B0;
-    register ObjC000 *s7 __asm__("$23") = arg->obj;
+    ObjC000 *s7 = arg->obj;
 
 retry:
     switch (s7->state) {
     case 0: {
+        /* DEBT(REG): Preserve the shared command address in $18 across callback calls. */
         register Msg50 *m __asm__("$18") = &m50;
         if (func_001CE940(D_01B00904) == 0xFF) {
             m50.c1.p0 = p6ff0;
@@ -348,13 +340,13 @@ retry:
         m50.p.p8 = D_01B05440;
         func_01B0DE30(m);
         {
-            void **m60 = &m50.m60.p0;
-            m50.m60.p0 = p6bd0;
-            m60[1] = D_01B00CF0;
-            m60[2] = D_01B00A20;
-            m50.m60.pC = D_01B07750;
-            m60[4] = D_01B00A50;
-            func_01B18650(m60);
+            TransformNodeInit *message = &m50.m60.message;
+            message->object = p6bd0;
+            message->parent = D_01B00CF0;
+            message->position = D_01B00A20;
+            message->rotation = D_01B07750;
+            message->scale = D_01B00A50;
+            func_01B18650(message);
         }
         p6bd0->w150 = p7090->w58;
         p6bd0->w154 = 114;
@@ -412,7 +404,7 @@ retry:
         m50.i6.p0 = D_01B09AB0;
         m->i6.p4 = D_01B00CF0;
         m->i6.p8 = D_01B00AB0;
-        m50.i6.pC = D_01B07330;
+        m50.i6.pC = &D_01B07270[4];
         m50.i6.p10 = D_01B00848;
         m50.i6.w14 = 0;
         func_01B19500(m);

@@ -61,10 +61,7 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
+    float vec20[4];
 } Node30;
 
 typedef struct {
@@ -126,15 +123,8 @@ extern Obj6F50 D_01B06F50;
 extern u8 D_01B07010[];
 extern Obj70B0 D_01B070B0;
 extern Obj7150 D_01B07150;
-extern Obj7150 D_01B07150_b;
 extern u8 D_01B071A0[];
-extern Node30 D_01B07290;
-extern Node30 D_01B072C0;
-extern Node30 D_01B072F0;
-extern Node30 D_01B07320;
-extern Node30 D_01B07380;
-extern Node30 D_01B073B0;
-extern Node30 D_01B07410;
+extern Node30 D_01B07290[9];
 extern u8 D_01B07770[];
 extern u8 D_01B077D0[];
 extern u8 D_01B07920[];
@@ -257,6 +247,7 @@ typedef union {
 
 void func_01B0B4A0(ArgB4A0 *arg)
 {
+    /* DEBT(FAKE): Reserve the unused prefix before the shared message at retail sp+0x50. */
     u8 pad00[0x50];
     Msg50 m50;
     void *m70;
@@ -289,8 +280,8 @@ void func_01B0B4A0(ArgB4A0 *arg)
     void *mDC;
     void *mE0;
     Obj6F50 *p6f50 = &D_01B06F50;
-    Node30 *p7290 = &D_01B07290;
-    Node30 *p73e0 = (Node30 *)((u8 *)p7290 + 0x150);
+    Node30 *p7290 = &D_01B07290[0];
+    Node30 *p73e0 = &D_01B07290[7];
     Table5450 *p5450 = &D_01B05450;
     Obj6BF0 *p6bf0 = &D_01B06BF0;
     Fog6D50 *p6d50 = &D_01B06D50;
@@ -298,12 +289,12 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Obj70B0 *p70b0 = &D_01B070B0;
     Obj7150 *p7150 = &D_01B07150;
     Obj5290 *p5290 = &D_01B05290;
-    Node30 *p72c0 = &D_01B072C0;
-    Node30 *p72f0 = &D_01B072F0;
-    Node30 *p7320 = &D_01B07320;
-    Node30 *p7380 = &D_01B07380;
-    Node30 *p73b0 = &D_01B073B0;
-    Node30 *p7410 = &D_01B07410;
+    Node30 *p72c0 = &D_01B07290[1];
+    Node30 *p72f0 = &D_01B07290[2];
+    Node30 *p7320 = &D_01B07290[3];
+    Node30 *p7380 = &D_01B07290[5];
+    Node30 *p73b0 = &D_01B07290[6];
+    Node30 *p7410 = &D_01B07290[8];
     Obj150 *p7bc0 = &D_01B07BC0;
     Obj150 *p7d10 = &D_01B07D10;
     u8 *p0d80 = D_01B00D80;
@@ -356,8 +347,8 @@ retry:
                 func_002DD0B0(s4->vec40, p5450->vec16B0);
                 if (func_001AF358() == 0x01590000) {
                     m50.v.v10[2] += 80.0f;
-                    func_002DD020(m, s4->vec30, m50.v.v10);
-                    func_001B6BB0(D_01B00918, m);
+                    func_002DD020(m->v.v0, s4->vec30, m50.v.v10);
+                    func_001B6BB0(D_01B00918, m->v.v0);
                     func_002DD020(p5450->vec16B0, p5450->vec16B0, m50.v.v10);
                 }
             }
@@ -429,10 +420,10 @@ retry:
             m->p.p4 = D_01B00D00;
             m50.p.p0 = p77d0;
             m->p.p8 = D_01B00AC0;
-            p7290->f20 = 1.0f;
-            p7290->f24 = 1.0f;
-            p7290->f28 = 1.0f;
-            p7290->f2C = 0.08000000566244125f;
+            p7290->vec20[0] = 1.0f;
+            p7290->vec20[1] = 1.0f;
+            p7290->vec20[2] = 1.0f;
+            p7290->vec20[3] = 0.08000000566244125f;
             m50.p.pC = p7150;
             m50.p.p10 = p7770;
             m50.p.p14 = p7290;
@@ -446,22 +437,22 @@ retry:
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
             m->p.p4 = D_01B00D00;
-            p73e0->f20 = 1.0f;
-            p73e0->f24 = 1.0f;
-            p73e0->f28 = 1.0f;
-            p73e0->f2C = 0.05f;
+            p73e0->vec20[0] = 1.0f;
+            p73e0->vec20[1] = 1.0f;
+            p73e0->vec20[2] = 1.0f;
+            p73e0->vec20[3] = 0.05f;
             m50.p.p0 = p73b0;
             func_01B14848(m);
             m50.be0.p0 = p70b0;
             m50.be0.w4 = D_01B00850[1];
-            m50.be0.p8 = &p73b0->f20;
+            m50.be0.p8 = p73b0->vec20;
             func_01B108E8(m);
             m50.p.p0 = p7d10;
             m->p.p4 = D_01B00D00;
             m->p.p8 = D_01B00AC0;
             {
-                Node30 *t = &D_01B073B0;
-                t->f2C = 1.0f;
+                Node30 *t = &D_01B07290[6];
+                t->vec20[3] = 1.0f;
                 m50.p.pC = t;
             }
             m50.p.p10 = p7770;
@@ -476,15 +467,15 @@ retry:
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
             m50.be0.w4 = D_01B00850[0];
-            m50.be0.p8 = &p7380->f20;
+            m50.be0.p8 = p7380->vec20;
             m50.be0.p0 = p70b0;
             func_01B108E8(m);
             m50.p.p0 = p7bc0;
             m->p.p4 = D_01B00D00;
             m->p.p8 = D_01B00AC0;
             {
-                Node30 *t = &D_01B07380;
-                t->f2C = 1.0f;
+                Node30 *t = &D_01B07290[5];
+                t->vec20[3] = 1.0f;
                 m50.p.pC = t;
             }
             m50.p.p10 = p7770;
@@ -508,10 +499,10 @@ retry:
             m->p.p4 = D_01B00D00;
             m50.p.p0 = D_01B07920;
             m->p.p8 = D_01B00AC0;
-            p72c0->f20 = 1.0f;
-            p72c0->f24 = 1.0f;
-            p72c0->f28 = 1.0f;
-            p72c0->f2C = 0.03f;
+            p72c0->vec20[0] = 1.0f;
+            p72c0->vec20[1] = 1.0f;
+            p72c0->vec20[2] = 1.0f;
+            p72c0->vec20[3] = 0.03f;
             m50.p.pC = p7150;
             m50.p.p10 = p7770;
             m50.p.p14 = p72c0;
@@ -550,18 +541,18 @@ retry:
             m50.p.p0 = p72f0;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
-            func_002DD0B0(&p72f0->f20, p7150->f20);
+            func_002DD0B0(p72f0->vec20, p7150->f20);
             m50.p.p0 = p7320;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
             m50.p.p0 = p7a70;
             m->p.p4 = D_01B00D00;
             m->p.p8 = D_01B00AC0;
-            p7320->f20 = 1.0f;
-            p7320->f24 = 1.0f;
-            p7320->f28 = 1.0f;
-            p7320->f2C = 0.048f;
-            m50.p.pC = &D_01B07150_b;
+            p7320->vec20[0] = 1.0f;
+            p7320->vec20[1] = 1.0f;
+            p7320->vec20[2] = 1.0f;
+            p7320->vec20[3] = 0.048f;
+            m50.p.pC = p7150;
             m50.p.p10 = p7770;
             m50.p.p14 = p7320;
             func_01B16068(m);
@@ -573,10 +564,10 @@ retry:
             m->i6.w14 = 10;
             func_01B19040(m);
             D_01B09C38 = 10;
-            p73e0->f20 = 1.0f;
-            p73e0->f24 = 1.0f;
-            p73e0->f28 = 1.0f;
-            p73e0->f2C = 0.4f;
+            p73e0->vec20[0] = 1.0f;
+            p73e0->vec20[1] = 1.0f;
+            p73e0->vec20[2] = 1.0f;
+            p73e0->vec20[3] = 0.4f;
             p7bc0->p140 = &D_01B07150;
             s4->state++;
             s4->w2C = 0;
@@ -592,10 +583,10 @@ retry:
             func_01B14848(m);
             m50.p.p0 = p7e60;
             m->p.p8 = D_01B00AC0;
-            p7410->f20 = 1.0f;
-            p7410->f24 = 1.0f;
-            p7410->f28 = 1.0f;
-            p7410->f2C = 0.12f;
+            p7410->vec20[0] = 1.0f;
+            p7410->vec20[1] = 1.0f;
+            p7410->vec20[2] = 1.0f;
+            p7410->vec20[3] = 0.12f;
             m->p.p4 = D_01B00D00;
             m50.p.pC = p6e10;
             m50.p.p10 = p7770;
@@ -612,6 +603,7 @@ retry:
             m->i6.w14 = 3;
             func_01B19040(m);
             D_01B09C00 = 50;
+            /* DEBT(ORDER): Keep the scene phase store ahead of resetting this controller's frame counter. */
             __asm__("" : : : "memory");
             s4->w2C = 0;
             s4->state++;
@@ -637,10 +629,10 @@ retry:
             func_0014D3F0(7, 1, func_002B49A0(D_01B00848, 5, 0));
             {
             Msg50 *m = &m50;
-            p7290->f20 = 1.0f;
-            p7290->f24 = 1.0f;
-            p7290->f28 = 1.0f;
-            p7290->f2C = 0.0385f;
+            p7290->vec20[0] = 1.0f;
+            p7290->vec20[1] = 1.0f;
+            p7290->vec20[2] = 1.0f;
+            p7290->vec20[3] = 0.0385f;
             m50.i6.p0 = p8cd0;
             m->i6.p4 = D_01B00D40;
             m50.i6.p8 = p77d0;
@@ -664,20 +656,16 @@ retry:
             break;
         }
         case 52: {
-            register u8 *t7320 __asm__("$2") = (u8 *)0x01B00000;
-            __asm__("" : "+r"(t7320));
-            t7320 += 0x7320;
-            __asm__("" : "+r"(t7320));
-            if (((Node30 *)t7320)->f2C > 0.03f) {
-                ((Node30 *)t7320)->f2C -= 0.001f;
+            if (p7320->vec20[3] > 0.03f) {
+                p7320->vec20[3] -= 0.001f;
             }
             if (s4->w2C >= 67) {
                 D_01B09C00 = 60;
                 D_01B09C38 = 30;
-                p73e0->f20 = 1.0f;
-                p73e0->f24 = 1.0f;
-                p73e0->f28 = 1.0f;
-                p73e0->f2C = 0.044999998062849045f;
+                p73e0->vec20[0] = 1.0f;
+                p73e0->vec20[1] = 1.0f;
+                p73e0->vec20[2] = 1.0f;
+                p73e0->vec20[3] = 0.044999998062849045f;
                 p7d10->p140 = p5290;
                 D_01B09C80 = 400;
                 m70 = p90d0;
@@ -724,11 +712,11 @@ retry:
             s4->state = 61;
             /* fallthrough */
         case 61: {
-            p73e0->f20 = 1.0f;
-            p73e0->f24 = 1.0f;
-            p73e0->f28 = 1.0f;
-            p73e0->f2C = 0.28f;
-            func_002DD0B0(&p7380->f20, p5290->f20);
+            p73e0->vec20[0] = 1.0f;
+            p73e0->vec20[1] = 1.0f;
+            p73e0->vec20[2] = 1.0f;
+            p73e0->vec20[3] = 0.28f;
+            func_002DD0B0(p7380->vec20, p5290->f20);
             p7bc0->p140 = p7380;
             m84 = p8fd0;
             func_01B19090(&m84);
@@ -766,7 +754,6 @@ retry:
                 func_01B0F020(m);
                 {
                 Obj6E50 *q = p6e50;
-                __asm__("" : "+r"(q));
                 q->f20 = 64.0f;
                 q->f24 = 64.0f;
                 q->f28 = 64.0f;
@@ -820,6 +807,7 @@ retry:
         case 70:
             func_001CE2F0(p70b0->w54, 0);
             D_01B09C80 = 700;
+            /* DEBT(ORDER): Publish phase 700 before advancing the local controller state and counter. */
             __asm__("" : : : "memory");
             s4->w2C = 0;
             s4->state++;
@@ -903,17 +891,11 @@ retry:
             }
             break;
         case 10000: {
-            register u8 *h1 __asm__("$3") = (u8 *)0x01B10000;
-            register u8 *h2 __asm__("$5") = (u8 *)0x01B10000;
-            register u8 *h3 __asm__("$2") = (u8 *)0x01B10000;
-            register void **pa0 __asm__("$4") = &mD8;
-            __asm__ volatile("" : "+r"(h1), "+r"(h2), "+r"(h3), "+r"(pa0));
+            D_01B09C00 = 10000;
+            D_01B09C80 = 10000;
+            D_01B09C38 = 10000;
             mD8 = p7010;
-            __asm__ volatile("" : "+r"(h1), "+r"(h2), "+r"(h3), "+r"(pa0));
-            *(s32 *)(h1 - 0x6400) = 10000;
-            *(s32 *)(h3 - 0x6380) = 10000;
-            *(s32 *)(h2 - 0x63C8) = 10000;
-            func_01B10F98(pa0);
+            func_01B10F98(&mD8);
             mDC = p7010;
             func_01B10E90(&mDC);
             mE0 = arg->p0;

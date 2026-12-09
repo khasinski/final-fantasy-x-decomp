@@ -1,4 +1,5 @@
 #include "common.h"
+#include "../../transform_node_init.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -180,15 +181,7 @@ extern void func_01B16360(void *);
 extern void func_01B163B0(void *);
 extern void func_01B163E8(void *);
 extern void func_01B16458(void *);
-typedef struct {
-    Obj6BE0 *object;
-    void *p4;
-    void *p8;
-    void *pC;
-    void *p10;
-} EffectInitMessage;
-
-extern void func_01B17C18(EffectInitMessage *);
+extern void func_01B17C18(TransformNodeInit *);
 extern void func_01B18A90(void *);
 extern void func_01B18AC8(void *);
 extern void func_01B19338(void *);
@@ -243,7 +236,7 @@ typedef union {
     } i6;
     struct {
         u8 pad00[0x10];
-        EffectInitMessage message;
+        TransformNodeInit message;
     } m60;
 } Msg50;
 
@@ -335,12 +328,12 @@ retry:
         case 10: {
             Msg50 *m = &m50;
             {
-                EffectInitMessage *message = &m50.m60.message;
+                TransformNodeInit *message = &m50.m60.message;
                 message->object = p6be0;
-                message->p4 = D_01B00D20;
-                message->p8 = D_01B00A30;
-                message->pC = D_01B07760;
-                message->p10 = D_01B00A60;
+                message->parent = D_01B00D20;
+                message->position = D_01B00A30;
+                message->rotation = D_01B07760;
+                message->scale = D_01B00A60;
                 func_01B17C18(message);
             }
             {
