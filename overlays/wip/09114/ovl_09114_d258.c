@@ -1,3 +1,5 @@
+#include "../../color_and_scalar_fade.h"
+#include "../../model_light_fade.h"
 #include "../../color_transition.h"
 #include "../../character_node_init.h"
 #include "../../effect_character.h"
@@ -37,22 +39,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    u8 pad40[0x20];
-    float f60;
-    float f64;
-    float f68;
-    float f6C;
-} ObjColor;
 
 typedef struct {
     SceneCharacterTransform transform;
@@ -108,12 +94,9 @@ typedef union {
         void *p8;
     } wp;
     ColorTransitionMessage color;
-    struct {
-        void *p0;
-        void *p4;
-        float f8;
-        float fC;
-    } pf;
+    LightFadeWithAlpha lightAlpha;
+    LightFadeSetup light;
+    ColorAndScalarFade colorFade;
     struct {
         void *p0;
         u8 b4;
@@ -165,7 +148,7 @@ extern P6Node D_01B00F70;
 extern u8 D_01B00FB0[];
 extern ObjVec20 D_01B00FF0;
 extern u8 D_01B011D0[];
-extern ObjColor D_01B042B0;
+extern ColorAndScalarTarget D_01B042B0;
 extern u8 D_01B044F0[];
 extern u8 D_01B04510[];
 typedef struct {
@@ -188,7 +171,7 @@ typedef struct {
 
 extern PositionTransition D_01B04650;
 extern JointAttachment D_01B046B0[2];
-extern ObjColor D_01B04970;
+extern ModelLight D_01B04970;
 extern ColorTransition D_01B04A30;
 extern P5Chr D_01B04AF0;
 extern P5Chr D_01B04B90;
@@ -236,7 +219,7 @@ extern void func_01B121B0(void *);
 extern void func_01B121D0(void *);
 extern void func_01B12258(void *);
 extern void func_01B12828(void *);
-extern void func_01B12890(void *);
+extern void func_01B12890(ColorAndScalarFade *);
 extern void func_01B12918(void *);
 extern void func_01B12B20(ColorTransitionMessage *);
 extern void func_01B12B70(ColorTransitionMessage *);
@@ -257,8 +240,8 @@ extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14050(void *);
 extern void func_01B14158(void *);
 extern void func_01B16D50(void *);
-extern void func_01B16E80(void *);
-extern void func_01B16F60(void *);
+extern void func_01B16E80(LightFadeSetup *);
+extern void func_01B16F60(LightFadeWithAlpha *);
 extern void func_01B17A08(void *);
 extern void func_01B17ED8(void *);
 extern void func_01B18468(SceneTranslationInit *);
@@ -385,20 +368,22 @@ retry:
         func_01B16D50(&m60);
         s8->state = 10;
     }
-    case 10:
-        D_01B04970.f30 = 0.5f;
-        D_01B04970.f6C = 0.5f;
-        D_01B04970.f68 = 0.5f;
-        D_01B04970.f64 = 0.5f;
-        D_01B04970.f60 = 0.5f;
-        D_01B04970.f38 = 0.5f;
-        D_01B04970.f34 = 0.5f;
-        m60.pf.p0 = &D_01B04970;
-        m60.pf.f8 = 0.02f;
-        m60.pf.p4 = 0;
-        func_01B16E80(&m60);
+    case 10: {
+        LightFadeSetup *fade = &m60.light;
+        D_01B04970.color[0] = 0.5f;
+        D_01B04970.factors[3] = 0.5f;
+        D_01B04970.factors[2] = 0.5f;
+        D_01B04970.factors[1] = 0.5f;
+        D_01B04970.factors[0] = 0.5f;
+        D_01B04970.color[2] = 0.5f;
+        D_01B04970.color[1] = 0.5f;
+        fade->object = &D_01B04970;
+        fade->rate = 0.02f;
+        fade->mode = 0;
+        func_01B16E80(fade);
         s8->state++;
         break;
+    }
 
     case 11:
         s8->state = 12;
@@ -563,21 +548,21 @@ retry:
             command->p.pC = D_01B00D30;
             command->p.p0 = &D_01B042B0;
             func_01B121D0(command);
-            D_01B042B0.f30 = 128.0f;
-            D_01B042B0.f3C = 64.0f;
-            D_01B042B0.f60 = 1.0f;
-            D_01B042B0.f64 = 0.9f;
-            command->pf.p0 = &D_01B042B0;
-            command->pf.fC = 0.05f;
-            D_01B042B0.f28 = 64.0f;
-            D_01B042B0.f24 = 64.0f;
-            D_01B042B0.f20 = 64.0f;
-            D_01B042B0.f2C = 0.0f;
-            D_01B042B0.f38 = 128.0f;
-            D_01B042B0.f34 = 128.0f;
-            command->pf.p4 = 0;
-            command->pf.f8 = 0.05f;
-            func_01B12890(command);
+            D_01B042B0.channels.targetColor[0] = 128.0f;
+            D_01B042B0.channels.targetColor[3] = 64.0f;
+            D_01B042B0.channels.currentScalar = 1.0f;
+            D_01B042B0.channels.targetScalar = 0.9f;
+            command->colorFade.object = &D_01B042B0;
+            command->colorFade.scalarRate = 0.05f;
+            D_01B042B0.channels.currentColor[2] = 64.0f;
+            D_01B042B0.channels.currentColor[1] = 64.0f;
+            D_01B042B0.channels.currentColor[0] = 64.0f;
+            D_01B042B0.channels.currentColor[3] = 0.0f;
+            D_01B042B0.channels.targetColor[2] = 128.0f;
+            D_01B042B0.channels.targetColor[1] = 128.0f;
+            command->colorFade.mode = 0;
+            command->colorFade.colorRate = 0.05f;
+            func_01B12890(&command->colorFade);
             s8->state = 60;
         }
         break;
@@ -1250,18 +1235,18 @@ retry:
 
     case 95:
         if (s8->stateFrames >= 100) {
-            m60.pf.p0 = &D_01B04970;
-            m60.pf.f8 = 0.05f;
-            m60.pf.fC = 1.0f;
-            D_01B04970.f6C = 1.0f;
-            D_01B04970.f68 = 1.0f;
-            D_01B04970.f64 = 1.0f;
-            D_01B04970.f60 = 1.0f;
-            D_01B04970.f38 = 1.0f;
-            D_01B04970.f34 = 1.0f;
-            D_01B04970.f30 = 1.0f;
-            m60.pf.p4 = 0;
-            func_01B16F60(&m60);
+            m60.lightAlpha.fade.object = &D_01B04970;
+            m60.lightAlpha.fade.rate = 0.05f;
+            m60.lightAlpha.alpha = 1.0f;
+            D_01B04970.factors[3] = 1.0f;
+            D_01B04970.factors[2] = 1.0f;
+            D_01B04970.factors[1] = 1.0f;
+            D_01B04970.factors[0] = 1.0f;
+            D_01B04970.color[2] = 1.0f;
+            D_01B04970.color[1] = 1.0f;
+            D_01B04970.color[0] = 1.0f;
+            m60.lightAlpha.fade.mode = 0;
+            func_01B16F60(&m60.lightAlpha);
             s8->state++;
         }
         break;
