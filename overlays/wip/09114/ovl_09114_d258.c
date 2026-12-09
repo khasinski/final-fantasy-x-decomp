@@ -1,3 +1,4 @@
+#include "../../scene_controller_state.h"
 #include "../../blur_node.h"
 #include "../../model_light_fade.h"
 #include "../../color_transition.h"
@@ -175,7 +176,7 @@ extern AnimationNode D_01B061D0[9];
 extern u8 D_01B06AD0[];
 extern ResourceNode D_01B0AB50[6];
 
-extern s32 D_01B0ACC0;
+extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B778. */
 extern u8 D_01B1EB50[];
 extern AnimationPrograms *D_01B1EB7C;
 
@@ -473,7 +474,7 @@ retry:
             ResourceNode *effect = &D_01B0AB50[1];
             P6Node30 *t18 = &D_01B04DC0[3];
             m60.p.p0 = &D_01B04DC0[2];
-            D_01B0ACC0 = 160;
+            D_01B0ACA8.state = 160;
             m60.p.p4 = &D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p4 = &D_01B04DC0[2].v;
@@ -587,7 +588,7 @@ retry:
             p4a30->target.a = 128.0f;
             command->color.transition = p4a30;
             command->color.step = 1.0f / 18.0f;
-            D_01B0ACC0 = 180;
+            D_01B0ACA8.state = 180;
             p4a30->current.b = 255.0f;
             p4a30->current.g = 255.0f;
             p4a30->current.a = 128.0f;
@@ -652,7 +653,7 @@ retry:
 
     case 50:
         if (s8->stateFrames >= 20) {
-            D_01B0ACC0 = 410;
+            D_01B0ACA8.state = 410;
             s8->state++;
         }
         break;
@@ -800,7 +801,7 @@ retry:
             m60.p.p18 = &D_01B046B0[0];
             m60.p.p0 = D_01B04510;
             func_01B119D8(&m60);
-            D_01B0ACC0 = 400;
+            D_01B0ACA8.state = 400;
             D_01B04510[0x34] |= 0x18;
             D_01B04510[0x54] |= 1;
             s8->state = 40;
@@ -878,7 +879,7 @@ retry:
     case 70:
         if (s8->stateFrames >= 40) {
             ResourceNode *effect = &D_01B0AB50[2];
-            D_01B0ACC0 = 700;
+            D_01B0ACA8.state = 700;
             op_et_bindeff(p4b90->chr);
             func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
             {
@@ -954,7 +955,7 @@ retry:
         m60.w.p0 = p4af0;
         m60.w.w4 = 0xDE;
         func_01B13B50(&m60);
-        D_01B0ACC0 = 170;
+        D_01B0ACA8.state = 170;
         s8->stateFrames = 0;
         s8->state++;
         break;
@@ -973,7 +974,7 @@ retry:
 
     case 22:
         if (s8->stateFrames >= 89) {
-            D_01B0ACC0 = 1000;
+            D_01B0ACA8.state = 1000;
             s8->state = 100;
         }
         break;
@@ -1063,7 +1064,7 @@ retry:
         m60.p.p4 = &p4f70->v;
         m60.p.p0 = p4af0;
         func_01B13E28(&m60);
-        D_01B0ACC0 = 800;
+        D_01B0ACA8.state = 800;
         p51b0->v.x = 0;
         s8->stateFrames = 0;
         p4f70->v.y -= 60.0f;
@@ -1079,7 +1080,7 @@ retry:
         break;
 
     case 90:
-        D_01B0ACC0 = 900;
+        D_01B0ACA8.state = 900;
         func_0014D3F0(7, 2, (int)op_oef2_a_get(D_01B00960, 5, 0));
         s8->state++;
         break;
@@ -1247,7 +1248,7 @@ retry:
         s8->stateFrames = 0;
         s8->state = 10001;
     case 10001:
-        D_01B0ACC0 = 10000;
+        D_01B0ACA8.state = 10000;
         s8->state++;
         break;
 

@@ -1,3 +1,4 @@
+#include "../../scene_controller_state.h"
 #include "../../model_light_fade.h"
 #include "../../scene_translation.h"
 #include "../../effect_resource_nodes.h"
@@ -216,7 +217,7 @@ extern ParticleInstance D_01B066D0[];
 extern ParticleInstance D_01B068D0;
 extern ParticleInstance D_01B069D0;
 extern Obj6AD0 D_01B06AD0;
-extern s32 D_01B0ACC0;
+extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B6F8. */
 extern u8 D_01B1D5C0[];
 extern ParticleDefinitionTable *D_01B1D5EC;
 
@@ -559,7 +560,7 @@ retry:
         if (s->timer >= 80) {
             Node30 *p4e50 = &D_01B04DC0[3];
             register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
-            D_01B0ACC0 = 160;
+            D_01B0ACA8.state = 160;
             command->p.p0 = &D_01B04DC0[2];
             m60.p.p4 = &D_01B00F70;
             func_01B16A10(command);
@@ -717,7 +718,7 @@ retry:
                 command->particle.index = 4;
                 func_01B1B208(&command->particle);
             }
-            D_01B0ACC0 = 700;
+            D_01B0ACA8.state = 700;
             s->state++;
         }
         break;
@@ -805,7 +806,7 @@ retry:
         command->w1.p0 = p4af0;
         command->w1.w4 = 0xDE;
         func_01B12B58(command);
-        D_01B0ACC0 = 170;
+        D_01B0ACA8.state = 170;
         s->timer = 0;
         s->state++;
         break;
@@ -825,13 +826,13 @@ retry:
 
     case 22:
         if (s->timer >= 89) {
-            D_01B0ACC0 = 1000;
+            D_01B0ACA8.state = 1000;
             s->state = 100;
         }
         break;
 
     case 100:
-        D_01B0ACC0 = 1000;
+        D_01B0ACA8.state = 1000;
         s->timer = 0;
         s->state++;
         break;
@@ -919,7 +920,7 @@ retry:
         D_01B051B0.w20 = 0;
         p4f70->vector[1] -= 60.0f;
         p4f70->vector[2] += 160.0f;
-        D_01B0ACC0 = 800;
+        D_01B0ACA8.state = 800;
         s->timer = 0;
         s->state++;
         break;
@@ -933,7 +934,7 @@ retry:
 
     case 90:
         func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00960, 5, 0));
-        D_01B0ACC0 = 900;
+        D_01B0ACA8.state = 900;
         s->state++;
         break;
 
@@ -1098,7 +1099,7 @@ retry:
         s->timer = 0;
         s->state = 10001;
     case 10001:
-        D_01B0ACC0 = 10000;
+        D_01B0ACA8.state = 10000;
         s->state++;
         break;
 
