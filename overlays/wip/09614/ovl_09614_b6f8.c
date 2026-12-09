@@ -99,7 +99,7 @@ extern void func_01B107E0(void *);
 extern void func_01B108A0(CameraVectorBlend *);
 extern void func_01B10900(CameraRange *);
 extern void func_01B10948(CameraFlag *);
-extern void func_01B10990(void *);
+extern void func_01B10990(CameraInit *);
 extern void func_01B10AA0(void *);
 extern void func_01B110A0(void *);
 extern void func_01B111D8(void *);
@@ -149,6 +149,7 @@ extern Rot30 D_01B05120[5];
 extern ComponentTransformNode D_01B05210[];
 
 typedef union {
+    CameraInit cameraInit;
     CameraValue cameraValue;
     CameraVectorBlend blend;
     ColorTransitionMessage color;
@@ -323,10 +324,10 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.p.p0 = p4d20;
         func_01B16EE0(m8);
         p4d20->offset[1] = -14.0f;
-        m8->p.p4 = D_01B00F90;
-        m8->pointerFloats.f8 = 700.0f;
-        work.withVector.command.pointerFloats.p0 = p43b0;
-        func_01B10990(m8);
+        m8->cameraInit.parent = D_01B00F90;
+        m8->cameraInit.distance = 700.0f;
+        work.withVector.command.cameraInit.object = p43b0;
+        func_01B10990(&m8->cameraInit);
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&m8->cameraValue);

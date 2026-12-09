@@ -146,7 +146,7 @@ extern void func_01B0EAE0(CameraValue *);
 extern void func_01B0EC88(CameraAngle *);
 extern void func_01B0ED18(CameraPosition *);
 extern void func_01B0EE68(CameraRange *);
-extern void func_01B0EEF8(void *);
+extern void func_01B0EEF8(CameraInit *);
 extern void func_01B0F008(void *);
 extern void func_01B0F608(void *);
 extern void func_01B0FD50(void *);
@@ -190,6 +190,7 @@ typedef struct {
 extern void func_01B160E0(EffectInitMessage *);
 
 typedef union {
+    CameraInit cameraInit;
     CameraValue cameraValue;
     CameraAngle cameraAngle;
     CameraPosition cameraPosition;
@@ -401,10 +402,10 @@ next_chr:
             p71d0->position[2] = -40.0f;
             p71d0->position[0] = 0.0f;
             p71d0->position[1] = 0.0f;
-            m->f1.p4 = d10;
-            m->f1.f8 = 600.0f;
-            m70.f1.p0 = p53;
-            func_01B0EEF8(m);
+            m->cameraInit.parent = d10;
+            m->cameraInit.distance = 600.0f;
+            m70.cameraInit.object = p53;
+            func_01B0EEF8(&m->cameraInit);
         }
         m70.cameraValue.object = p5300;
         m70.cameraValue.value = 0.0f;
