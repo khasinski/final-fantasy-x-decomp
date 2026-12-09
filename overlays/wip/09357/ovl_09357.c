@@ -50,19 +50,18 @@ void func_01B00558(W3Task *t)
     float mx = 0.0f;
     float zero = mx;
     float twopi;
-    float rad;
     RcefMainCtx *c = &D_00313CB0;
     int *tg = c->targets;
     int n = c->target_count;
-    int i;
+    int i = 0;
     D_01B01108[2] = n - 1;
     D_01B01108[0] = n / 2;
     D_01B01108[1] = 0;
     func_001A2F00(c->caster, 12, p);
-    __asm__ volatile("" ::: "memory");
+    /* DEBT(ORDER): Keep the target counter live across the caster-position lookup. */
+    __asm__ volatile("" : : "r"(i));
     twopi = 6.2831855f;
-    rad = 57.29578f;
-    for (i = 0; i < 3; i++) {
+    for (; i < 3; i++) {
         int id = tg[D_01B01108[i]];
 
         ids[i] = id;
