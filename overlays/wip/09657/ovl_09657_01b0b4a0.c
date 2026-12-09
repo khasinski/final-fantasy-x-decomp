@@ -663,9 +663,9 @@ retry:
             {
                 AnimationNodeInit *message = &m50.animation;
                 m50.animation.parent = &D_01B00D40;
+                message->data = D_01B1B400;
                 message->transform = p7bc0;
                 message->resource = D_01B1B42C;
-                message->data = D_01B1B400;
                 message->index = 0;
                 message->object = p8fd0;
                 func_01B19040(message);
