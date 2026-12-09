@@ -8,17 +8,17 @@
 typedef struct {
     u8 pad00[0x18];
     u32 state;      /* 0x18 */
-    float f1C;      /* 0x1C */
-    float f20;      /* 0x20 */
+    float zStep;    /* 0x1C */
+    float yStep;    /* 0x20 */
     u8 pad24[0x04];
-    s32 w28;        /* 0x28 */
-    s32 w2C;        /* 0x2C */
-} ObjD248;
+    s32 updateCount; /* 0x28 */
+    s32 timer;       /* 0x2C */
+} EffectController;
 
 typedef struct {
     void *p0;
-    ObjD248 *obj;
-} ArgD248;
+    EffectController *obj;
+} EffectControllerArg;
 
 typedef struct {
     u8 pad00[0x20];
@@ -79,10 +79,7 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
+    float vector[4];
 } Node30;
 
 typedef struct {
@@ -94,8 +91,10 @@ typedef struct {
 } Rot30;
 
 typedef struct {
-    u8 pad00[0x140];
-    void *p140;
+    u8 pad00[0xA0];
+    float matrix[4][4]; /* 0xA0 */
+    u8 padE0[0x60];
+    Obj4C80 *p140;
     Node30 *p144;
     void *p148;
     s8 b14C;
@@ -204,21 +203,14 @@ extern Obj4B90 D_01B04AF0;
 extern Obj4B90 D_01B04B90;
 extern Obj4C80 D_01B04C80;
 extern Obj4C80 D_01B04CD0;
-extern Node30 D_01B04DC0;
-extern Node30 D_01B04DF0;
-extern Node30 D_01B04E20;
-extern Node30 D_01B04EE0;
-extern Node30 D_01B04F40;
-extern Node30 D_01B04F70;
+/* Node records are 0x30 bytes apart. State 12 takes its origin at element 9
+ * and accesses three neighbours at offsets -0x1B0, -0x180 and +0x30. */
+extern Node30 D_01B04DC0[];
 extern u8 D_01B05120[];
 extern Rot30 D_01B05150;
 extern Rot30 D_01B051B0;
-extern Obj150 D_01B05210;
-extern Obj150 D_01B05360;
-extern u8 D_01B05600[];
-extern u8 D_01B05750[];
-extern Obj150 D_01B058A0;
-extern Obj150 D_01B05C90[];
+/* Matrix-bearing effect records, indexed in 0x150-byte strides. */
+extern Obj150 D_01B05210[];
 extern u8 D_01B061D0[];
 extern u8 D_01B062D0[];
 extern Obj64D0 D_01B064D0;
@@ -319,12 +311,17 @@ typedef union {
     } m70c;
     struct {
         u8 pad00[0x10];
+        void *object;
+        u8 value;
+    } m70byte;
+    struct {
+        u8 pad00[0x10];
         void *p0;
         s32 w4;
     } m70w;
 } Msg60;
 
-void ovl_09614_d248(ArgD248 *arg)
+void ovl_09614_d248(EffectControllerArg *arg)
 {
     float mat00[4][4];
     float vec40[4];
@@ -349,34 +346,33 @@ void ovl_09614_d248(ArgD248 *arg)
     void *mD0;
     void *mD4;
     void *mD8;
-/*PERM{*/
-    ObjD248 *s = arg->obj;
+    EffectController *s = arg->obj;
     Obj4B90 *p4af0 = &D_01B04AF0;
     u8 *p44f0 = D_01B044F0;
     u8 *p62d0 = D_01B062D0;
     Obj4A30 *p4a30 = &D_01B04A30;
     Obj4C80 *p4cd0 = &D_01B04CD0;
-    Node30 *p4f70 = &D_01B04F70;
+    Node30 *p4f70 = &D_01B04DC0[9];
     Obj4B90 *p4b90 = &D_01B04B90;
     u8 *p68d0 = D_01B068D0;
-/*}PERM*/
 
+/* Immediate transitions dispatch again before either timer advances. */
 retry:
     switch (s->state) {
     case 0:
         func_0014D3F0(7, 0, func_002B49A0(D_01B00960, 5, 0));
-        m60.p.p0 = &D_01B04C80;
         m60.p.p4 = D_01B00F70;
-        m60.p.p8 = D_01B05600;
+        m60.p.p0 = &D_01B04C80;
+        m60.p.p8 = &D_01B05210[3];
         func_01B16EE0(&m60);
         D_01B04C80.f30 = 0.0f;
         D_01B04C80.f34 = -50.0f;
         D_01B04C80.f38 = 70.0f;
         m60.m70a.p0 = &D_01B0AB50;
-        m60.m70a.p4 = D_01B00F70;
         m60.m70a.p8 = D_01B00D30;
-        m60.m70a.pC = D_01B00CA0;
+        m60.m70a.p4 = D_01B00F70;
         m60.m70a.w10 = D_01B00960;
+        m60.m70a.pC = D_01B00CA0;
         m60.m70a.p14 = NULL;
         func_01B1A998(&m60.m70a.p0);
         D_01B0AB50.w2C |= 6;
@@ -389,8 +385,8 @@ retry:
         s->state = 10;
     case 10:
         D_01B04970.f30 = 0.5f;
-        D_01B04970.f34 = 0.5f;
         D_01B04970.f38 = 0.5f;
+        D_01B04970.f34 = 0.5f;
         D_01B04970.f60 = 0.5f;
         D_01B04970.f64 = 0.5f;
         D_01B04970.f68 = 0.5f;
@@ -403,22 +399,22 @@ retry:
         break;
 
     case 11:
-        s->w2C = 0;
+        s->timer = 0;
         s->state = 12;
         break;
 
     case 12:
-        if (s->w2C >= 10) {
-            Node30 *p4fa0 = (&D_01B04F70) + 1;
-            Node30 *p4dc0 = (&D_01B04F70) - 9;
-            Node30 *p4df0 = (&D_01B04F70) - 8;
-            m60.m70.p0 = (&D_01B04F70);
+        if (s->timer >= 10) {
+            Node30 *p4fa0 = &D_01B04DC0[10];
+            Node30 *p4dc0 = &D_01B04DC0[0];
+            Node30 *p4df0 = &D_01B04DC0[1];
+            m60.m70.p0 = &D_01B04DC0[9];
             m60.m70.p4 = D_01B00F70;
             func_01B16A10(&m60.m70.p0);
-            D_01B04F70.f20 = D_01B04C80.f30;
-            D_01B04F70.f24 = D_01B04C80.f34 + 5.0f;
-            D_01B04F70.f28 = D_01B04C80.f38 + 45.0f;
-            D_01B04F70.f2C = 1.0f;
+            D_01B04DC0[9].vector[0] = D_01B04C80.f30;
+            D_01B04DC0[9].vector[2] = D_01B04C80.f38 + 45.0f;
+            D_01B04DC0[9].vector[1] = D_01B04C80.f34 + 5.0f;
+            D_01B04DC0[9].vector[3] = 1.0f;
             m60.m70.p0 = &D_01B051B0;
             m60.m70.p4 = D_01B00F70;
             func_01B17578(&m60.m70.p0);
@@ -428,137 +424,138 @@ retry:
             m60.m70.p0 = p4fa0;
             m60.m70.p4 = D_01B00F70;
             func_01B16A10(&m60.m70.p0);
-            m60.m70.p0 = D_01B05750;
+            m60.m70.p0 = &D_01B05210[4];
             m60.m70.p4 = D_01B00F70;
-            m60.m70.p8 = D_01B05600;
-            m60.m70.pC = (&D_01B04F70);
+            m60.m70.p8 = &D_01B05210[3];
+            m60.m70.pC = &D_01B04DC0[9];
             m60.m70.p10 = &D_01B051B0;
             m60.m70.p14 = p4fa0;
             func_01B18230(&m60.m70.p0);
-            m60.m70c.p0 = p4b90;
             m60.m70c.p4 = D_01B00F70;
+            m60.m70c.p0 = p4b90;
             m60.m70c.w8 = D_01B00B84;
             m60.m70c.bC = 0;
             func_01B12FB8(&m60.m70c.p0);
             m60.m70.p0 = p4b90;
-            m60.m70.p4 = D_01B05750;
+            m60.m70.p4 = &D_01B05210[4];
             func_01B128B8(&m60.m70.p0);
             m60.m70w.p0 = p4b90;
             m60.m70w.w4 = 0xB0;
             func_01B12B58(&m60.m70w.p0);
             m60.m70.p0 = p4b90;
-            *(u8 *)&m60.m70.p4 = 0xFF;
+            m60.m70byte.value = 0xFF;
             func_01B127D8(&m60.m70.p0);
             m60.m70.p0 = p4b90;
             m60.m70.p4 = NULL;
             func_01B12730(&m60.m70.p0);
             m60.m70.p0 = p4b90;
-            m60.m70.p4 = &p4fa0->f20;
+            m60.m70.p4 = p4fa0->vector;
             func_01B126C0(&m60.m70.p0);
             m60.p.p0 = p4dc0;
             m60.p.p4 = D_01B00F70;
             func_01B16A10(&m60);
             m60.p.p0 = p4af0;
-            m60.p.p4 = &p4dc0->f20;
+            m60.p.p4 = p4dc0->vector;
             func_01B12CA8(&m60);
-            p4dc0->f24 -= 5.0f;
-            p4dc0->f2C = 1.0f;
+            p4dc0->vector[1] -= 5.0f;
+            p4dc0->vector[3] = 1.0f;
             vec40[0] = 0.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
             vec40[3] = 1.0f;
-            func_002DD0C0(mat00, D_01B05600 + 0xA0);
+            func_002DD0C0(mat00, D_01B05210[3].matrix);
             func_002DD0B0(mat00[3], D_01B00CC0);
             func_002DCE08(vec40, mat00, vec40);
-            p4dc0->f20 += vec40[0];
-            p4dc0->f28 += vec40[2];
+            p4dc0->vector[0] += vec40[0];
+            p4dc0->vector[2] += vec40[2];
             m60.p.p0 = p4df0;
             m60.p.p4 = D_01B00F70;
             func_01B16A10(&m60);
-            p4df0->f20 = 1.0f;
-            p4df0->f24 = 1.0f;
-            p4df0->f28 = 1.0f;
-            p4df0->f2C = 0.175f;
-            m60.p.p0 = &D_01B05210;
+            p4df0->vector[0] = 1.0f;
+            p4df0->vector[1] = 1.0f;
+            p4df0->vector[2] = 1.0f;
+            p4df0->vector[3] = 0.175f;
+            m60.p.p0 = &D_01B05210[0];
             m60.p.p4 = D_01B00F70;
             m60.p.p8 = D_01B00D30;
             m60.p.pC = p4dc0;
             m60.p.p10 = D_01B05120;
             m60.p.p14 = p4df0;
             func_01B18230(&m60);
-            D_01B05210.b14C = 1;
+            D_01B05210[0].b14C = 1;
             m60.b2.p0 = D_01B061D0;
             m60.b2.p4 = D_01B00FB0;
-            m60.b2.p8 = &D_01B05210;
+            m60.b2.p8 = &D_01B05210[0];
             m60.b2.wC = D_01B1D5EC;
             m60.b2.p10 = D_01B1D5C0;
             m60.b2.w14 = 0;
             func_01B1B208(&m60);
-            s->w2C = 0;
+            s->timer = 0;
             s->state = 30;
         }
         break;
 
     case 30:
-        if (s->w2C >= 80) {
-            Node30 *p4e50 = &D_01B04E20 + 1;
+        if (s->timer >= 80) {
+            Node30 *p4e50 = &D_01B04DC0[3];
+            register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
             D_01B0ACC0 = 160;
-            m60.p.p0 = &D_01B04E20;
+            command->p.p0 = &D_01B04DC0[2];
             m60.p.p4 = D_01B00F70;
-            func_01B16A10(&m60);
-            m60.p.p0 = p4af0;
-            m60.p.p4 = &D_01B04E20.f20;
-            func_01B12C00(&m60);
-            D_01B04E20.f24 -= 3.0f;
-            D_01B04E20.f2C = 1.0f;
-            m60.p.p0 = p4e50;
+            func_01B16A10(command);
+            command->p.p0 = p4af0;
+            m60.p.p4 = D_01B04DC0[2].vector;
+            func_01B12C00(command);
+            D_01B04DC0[2].vector[1] -= 3.0f;
+            D_01B04DC0[2].vector[3] = 1.0f;
+            command->p.p0 = p4e50;
             m60.p.p4 = D_01B00F70;
-            func_01B16A10(&m60);
-            p4e50->f20 = 1.0f;
-            p4e50->f24 = 1.0f;
-            p4e50->f28 = 1.0f;
-            p4e50->f2C = 0.35f;
-            m60.p.p0 = &D_01B05360;
+            func_01B16A10(command);
+            p4e50->vector[0] = 1.0f;
+            p4e50->vector[1] = 1.0f;
+            p4e50->vector[2] = 1.0f;
+            p4e50->vector[3] = 0.35f;
+            command->p.p0 = &D_01B05210[1];
             m60.p.p4 = D_01B00F70;
             m60.p.p8 = D_01B00D30;
-            m60.p.pC = &D_01B04E20;
             m60.p.p10 = D_01B05120;
+            m60.p.pC = &D_01B04DC0[2];
             m60.p.p14 = p4e50;
-            func_01B18230(&m60);
-            D_01B05360.b14C = 1;
-            m60.b2.p0 = p62d0;
+            func_01B18230(command);
+            D_01B05210[1].b14C = 1;
+            command->b2.p0 = p62d0;
             m60.b2.p4 = D_01B00FB0;
-            m60.b2.p8 = &D_01B05360;
+            m60.b2.p8 = &D_01B05210[1];
             m60.b2.wC = D_01B1D5EC;
             m60.b2.p10 = D_01B1D5C0;
             m60.b2.w14 = 1;
-            func_01B1B208(&m60);
-            m60.a9.p0 = D_01B0AB88;
+            func_01B1B208(command);
+            command->a9.p0 = D_01B0AB88;
             m60.a9.p4 = D_01B00F70;
-            m60.a9.p8 = &D_01B05360;
+            m60.a9.p8 = &D_01B05210[1];
             m60.a9.pC = D_01B00CA0;
             m60.a9.w10 = D_01B00960;
             m60.a9.w14 = 1;
-            func_01B1A998(&m60);
-            m60.p.p0 = D_01B0AB88;
+            func_01B1A998(command);
+            command->p.p0 = D_01B0AB88;
             m60.p.p4 = NULL;
-            func_01B1A960(&m60);
-            s->w2C = 0;
+            func_01B1A960(command);
+            s->timer = 0;
             s->state++;
         }
         break;
 
     case 31:
-        if (s->w2C >= 80) {
+        if (s->timer >= 80) {
             s->state = 32;
         }
         break;
 
     case 32:
-        if (s->w2C >= 90) {
-            m60.p.p0 = &D_01B042B0;
+        if (s->timer >= 90) {
             m60.p.p4 = D_01B00FB0;
-            m60.p.p8 = &D_01B04DC0;
+            m60.p.p0 = &D_01B042B0;
+            m60.p.p8 = &D_01B04DC0[0];
             m60.p.pC = D_01B00D30;
             func_01B111D8(&m60);
             D_01B042B0.f20 = 64.0f;
@@ -581,7 +578,7 @@ retry:
         break;
 
     case 60:
-        if (s->w2C >= 117) {
+        if (s->timer >= 117) {
             m60.p.p0 = p4a30;
             m60.p.p4 = D_01B00FB0;
             func_01B11920(&m60);
@@ -593,91 +590,92 @@ retry:
             p4a30->f34 = 255.0f;
             p4a30->f38 = 255.0f;
             p4a30->f3C = 128.0f;
-            m60.f2.p0 = p4a30;
             m60.f2.f4 = 0.125f;
+            m60.f2.p0 = p4a30;
             m60.f2.w8 = 1;
             func_01B11B28(&m60);
-            s->w2C = 0;
+            s->timer = 0;
             s->state++;
         }
         break;
 
     case 61:
-        if (s->w2C >= 7) {
-            m60.p.p0 = &D_01B04810;
-            m60.p.p4 = D_01B00F70;
-            m60.p.p8 = D_01B00CA0;
-            m60.p.pC = D_01B00D00;
-            m60.p.p10 = D_01B00CD0;
-            func_01B19AE8(&m60);
+        if (s->timer >= 7) {
+            Msg60 *command = &m60;
+            command->p.p0 = &D_01B04810;
+            command->p.p4 = D_01B00F70;
+            command->p.p8 = D_01B00CA0;
+            command->p.pC = D_01B00D00;
+            command->p.p10 = D_01B00CD0;
+            func_01B19AE8(command);
             D_01B04810.w150 = p4b90->w58;
             D_01B04810.w154 = 0x72;
-            m60.p.p0 = p4cd0;
-            m60.p.p4 = D_01B00F70;
-            m60.p.p8 = &D_01B04810;
-            func_01B16EE0(&m60);
+            command->p.p0 = p4cd0;
+            command->p.p4 = D_01B00F70;
+            command->p.p8 = &D_01B04810;
+            func_01B16EE0(command);
             p4cd0->f30 = 0.5f;
             p4cd0->f34 = 5.0f;
             p4cd0->f38 = 0.0f;
-            m60.b2.p0 = p44f0;
-            m60.b2.p4 = D_01B00FB0;
-            m60.b2.p8 = (void *)0xFF;
-            func_01B0F038(&m60);
+            command->b2.p0 = p44f0;
+            command->b2.p4 = D_01B00FB0;
+            command->b2.p8 = (void *)0xFF;
+            func_01B0F038(command);
             {
-                Node30 *p4f10 = &D_01B04EE0 + 1;
-                Obj150 *p5360 = &D_01B058A0 - 4;
-                m60.p.p0 = &D_01B04EE0;
-                m60.p.p4 = D_01B00F70;
-                func_01B16A10(&m60);
-                D_01B04EE0.f20 = 0.0f;
-                D_01B04EE0.f24 = 0.0f;
-                D_01B04EE0.f28 = 5.0f;
-                D_01B04EE0.f2C = 1.0f;
-                m60.p.p0 = &D_01B05150;
-                m60.p.p4 = D_01B00F70;
-                func_01B17578(&m60);
+                Node30 *p4f10 = &D_01B04DC0[7];
+                Obj150 *p5360 = &D_01B05210[1];
+                command->p.p0 = &D_01B04DC0[6];
+                command->p.p4 = D_01B00F70;
+                func_01B16A10(command);
+                D_01B04DC0[6].vector[0] = 0.0f;
+                D_01B04DC0[6].vector[1] = 0.0f;
+                D_01B04DC0[6].vector[2] = 5.0f;
+                D_01B04DC0[6].vector[3] = 1.0f;
+                command->p.p0 = &D_01B05150;
+                command->p.p4 = D_01B00F70;
+                func_01B17578(command);
                 D_01B05150.w20 = 0x4000;
                 D_01B05150.w24 = 0;
                 D_01B05150.w28 = 0;
-                m60.p.p0 = p4f10;
-                m60.p.p4 = D_01B00F70;
-                func_01B16A10(&m60);
-                p4f10->f20 = 1.0f;
-                p4f10->f24 = 1.0f;
-                p4f10->f28 = 1.0f;
-                p4f10->f2C = 1.08f;
-                m60.p.p0 = &D_01B058A0;
-                m60.p.p4 = D_01B00F70;
-                m60.p.p8 = p5360;
-                m60.p.pC = &D_01B04EE0;
-                m60.p.p10 = &D_01B05150;
-                m60.p.p14 = p4f10;
-                func_01B18230(&m60);
-                D_01B058A0.b14C = 1;
-                m60.b2.p0 = &D_01B064D0;
-                m60.b2.p4 = D_01B00FB0;
-                m60.b2.p8 = &D_01B058A0;
-                m60.b2.wC = D_01B1D5EC;
-                m60.b2.p10 = D_01B1D5C0;
-                m60.b2.w14 = 7;
-                func_01B1B208(&m60);
+                command->p.p0 = p4f10;
+                command->p.p4 = D_01B00F70;
+                func_01B16A10(command);
+                p4f10->vector[0] = 1.0f;
+                p4f10->vector[1] = 1.0f;
+                p4f10->vector[2] = 1.0f;
+                p4f10->vector[3] = 1.08f;
+                command->p.p0 = &D_01B05210[5];
+                command->p.p4 = D_01B00F70;
+                command->p.p8 = p5360;
+                command->p.pC = &D_01B04DC0[6];
+                command->p.p10 = &D_01B05150;
+                command->p.p14 = p4f10;
+                func_01B18230(command);
+                D_01B05210[5].b14C = 1;
+                command->b2.p0 = &D_01B064D0;
+                command->b2.p4 = D_01B00FB0;
+                command->b2.p8 = &D_01B05210[5];
+                command->b2.wC = D_01B1D5EC;
+                command->b2.p10 = D_01B1D5C0;
+                command->b2.w14 = 7;
+                func_01B1B208(command);
                 D_01B064D0.pE0 = D_01B009C0;
-                m60.w1.p0 = &D_01B064D0;
-                m60.w1.w4 = 0x21;
-                func_01B1B128(&m60);
+                command->w1.p0 = &D_01B064D0;
+                command->w1.w4 = 0x21;
+                func_01B1B128(command);
                 p5360->p140 = &D_01B04C80;
                 p5360->p148 = D_01B05120;
-                p5360->p144->f2C = 0.126f;
-                m60.b1.p0 = p5360;
-                m60.b1.b5 = D_01B00F6C;
-                func_01B182B8(&m60);
-                m60.b2.p0 = D_01B069D0;
-                m60.b2.p4 = D_01B00FB0;
-                m60.b2.p8 = p5360;
-                m60.b2.wC = D_01B1D5EC;
-                m60.b2.p10 = D_01B1D5C0;
-                m60.b2.w14 = 4;
-                func_01B1B208(&m60);
+                p5360->p144->vector[3] = 0.126f;
+                command->b1.p0 = p5360;
+                command->b1.b5 = D_01B00F6C;
+                func_01B182B8(command);
+                command->b2.p0 = D_01B069D0;
+                command->b2.p4 = D_01B00FB0;
+                command->b2.p8 = p5360;
+                command->b2.wC = D_01B1D5EC;
+                command->b2.p10 = D_01B1D5C0;
+                command->b2.w14 = 4;
+                func_01B1B208(command);
             }
             D_01B0ACC0 = 700;
             s->state++;
@@ -685,7 +683,7 @@ retry:
         break;
 
     case 62:
-        if (s->w2C >= 8) {
+        if (s->timer >= 8) {
             p4a30->f20 = 255.0f;
             p4a30->f24 = 255.0f;
             p4a30->f28 = 255.0f;
@@ -700,10 +698,10 @@ retry:
             func_01B11B28(&m60);
             m90 = &D_01B042B0;
             func_01B111B8(&m90);
-            m60.a9.p0 = D_01B0ABC0;
             m60.a9.p4 = D_01B00F70;
-            m60.a9.p8 = D_01B00D30;
+            m60.a9.p0 = D_01B0ABC0;
             m60.a9.pC = &D_01B04C80;
+            m60.a9.p8 = D_01B00D30;
             m60.a9.w10 = D_01B00960;
             m60.a9.w14 = 2;
             func_01B1A998(&m60);
@@ -712,7 +710,7 @@ retry:
             func_01B1A960(&m60);
             m94 = D_01B061D0;
             func_01B1B360(&m94);
-            s->w2C = 0;
+            s->timer = 0;
             s->state = 50;
             goto retry;
         }
@@ -721,7 +719,7 @@ retry:
     case 50:
         s->state++;
     case 51:
-        s->w2C = 0;
+        s->timer = 0;
         s->state++;
     case 52:
         s->state = 40;
@@ -735,12 +733,12 @@ retry:
         break;
 
     case 41:
-        s->w2C = 0;
+        s->timer = 0;
         s->state = 70;
         goto retry;
 
     case 70:
-        if (s->w2C >= 34) {
+        if (s->timer >= 34) {
             func_00298F38(p4b90->w58);
             s->state++;
         }
@@ -753,33 +751,35 @@ retry:
         m60.w1.p0 = p4b90;
         m60.w1.w4 = 1;
         func_01B12730(&m60);
-        s->f1C = 1.0f;
-        s->f20 = 0.01f;
+        s->zStep = 1.0f;
+        s->yStep = 0.01f;
         s->state++;
         break;
 
     case 72:
         s->state++;
     case 73:
-        s->f1C *= 0.95f;
-        p4f70->f28 -= s->f1C;
-        if (s->w2C >= 116) {
-            s->w2C = 0;
+        s->zStep *= 0.95f;
+        p4f70->vector[2] -= s->zStep;
+        if (s->timer >= 116) {
+            s->timer = 0;
             s->state = 100;
         }
         break;
 
-    case 20:
-        m60.w1.p0 = p4af0;
-        m60.w1.w4 = 0xDE;
-        func_01B12B58(&m60);
+    case 20: {
+        Msg60 *command = &m60;
+        command->w1.p0 = p4af0;
+        command->w1.w4 = 0xDE;
+        func_01B12B58(command);
         D_01B0ACC0 = 170;
-        s->w2C = 0;
+        s->timer = 0;
         s->state++;
         break;
+    }
 
     case 21:
-        if (s->w2C >= 2) {
+        if (s->timer >= 2) {
             m60.p.p0 = p62d0;
             m60.p.p4 = NULL;
             func_01B1B160(&m60);
@@ -791,7 +791,7 @@ retry:
         break;
 
     case 22:
-        if (s->w2C >= 89) {
+        if (s->timer >= 89) {
             D_01B0ACC0 = 1000;
             s->state = 100;
         }
@@ -799,43 +799,44 @@ retry:
 
     case 100:
         D_01B0ACC0 = 1000;
-        s->w2C = 0;
+        s->timer = 0;
         s->state++;
         break;
 
     case 101:
-        if (s->w2C >= 1) {
+        if (s->timer >= 1) {
+            Msg60 *command = &m60;
             vec40[0] = 0.0f;
             vec40[2] = -50.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, D_01B05600 + 0xA0, vec40);
+            func_002DCE08(vec40, D_01B05210[3].matrix, vec40);
             vec40[1] -= 50.0f;
-            m60.p.p0 = p4af0;
-            m60.p.p4 = NULL;
-            func_01B12768(&m60);
-            m60.p.p0 = p4af0;
-            m60.p.p4 = vec40;
-            func_01B12AE8(&m60);
-            m60.w1.p0 = p62d0;
-            m60.w1.w4 = 1;
-            func_01B1B160(&m60);
-            m60.w1.p0 = &D_01B064D0;
-            m60.w1.w4 = 1;
-            func_01B1B160(&m60);
+            command->p.p0 = p4af0;
+            command->p.p4 = NULL;
+            func_01B12768(command);
+            command->p.p4 = vec40;
+            command->p.p0 = p4af0;
+            func_01B12AE8(command);
+            command->w1.p0 = p62d0;
+            command->w1.w4 = 1;
+            func_01B1B160(command);
+            command->w1.p0 = &D_01B064D0;
+            command->w1.w4 = 1;
+            func_01B1B160(command);
             func_001CE050(D_01B00B84, 0xB1);
             s->state++;
         }
         break;
 
     case 102:
-        if (s->w2C >= 12) {
+        if (s->timer >= 12) {
             m60.f7.p0 = &D_01B06AD0;
             m60.f7.p4 = D_01B00FB0;
             m60.f7.p8 = NULL;
             m60.f7.hC = 0;
             m60.f7.hE = 0;
+            m60.f7.p14 = D_01B05210[3].matrix[2];
             m60.f7.p10 = D_01B04C80.f20;
-            m60.f7.p14 = D_01B05600 + 0xC0;
             func_01B0F720(&m60);
             D_01B06AD0.p60 = func_002B49A0(D_01B00960, 9, 0);
             D_01B06AD0.p64 = func_002B49A0(D_01B00960, 9, 0);
@@ -854,8 +855,8 @@ retry:
             m60.a9.p0 = D_01B0ABF8;
             m60.a9.p4 = D_01B00F70;
             m60.a9.p8 = D_01B00D30;
-            m60.a9.pC = &D_01B04C80;
             m60.a9.w10 = D_01B00960;
+            m60.a9.pC = &D_01B04C80;
             m60.a9.w14 = 3;
             func_01B1A998(&m60);
             m60.p.p0 = D_01B0ABF8;
@@ -866,18 +867,18 @@ retry:
         break;
 
     case 103:
-        if (s->w2C >= 12) {
-            s->f1C = 2.0f;
-            s->f20 = -0.5f;
-            s->w2C = 0;
+        if (s->timer >= 12) {
+            s->zStep = 2.0f;
+            s->yStep = -0.5f;
+            s->timer = 0;
             s->state = 104;
         }
         break;
 
     case 104:
-        D_01B04F70.f24 += s->f20;
-        D_01B04F70.f28 -= s->f1C;
-        if (s->w2C >= 30) {
+        D_01B04DC0[9].vector[1] += s->yStep;
+        D_01B04DC0[9].vector[2] -= s->zStep;
+        if (s->timer >= 30) {
             s->state = 90;
             goto retry;
         }
@@ -885,18 +886,18 @@ retry:
 
     case 80:
         m60.p.p0 = p4af0;
-        m60.p.p4 = &p4f70->f20;
+        m60.p.p4 = p4f70->vector;
         func_01B12E30(&m60);
         D_01B051B0.w20 = 0;
-        p4f70->f24 -= 60.0f;
-        p4f70->f28 += 160.0f;
+        p4f70->vector[1] -= 60.0f;
+        p4f70->vector[2] += 160.0f;
         D_01B0ACC0 = 800;
-        s->w2C = 0;
+        s->timer = 0;
         s->state++;
         break;
 
     case 81:
-        p4f70->f28 -= 6.0f;
+        p4f70->vector[2] -= 6.0f;
         if (func_001CE1A8(D_01B00B90) != 0) {
             s->state = 90;
         }
@@ -925,33 +926,33 @@ retry:
         vec40[1] = 0.0f;
         vec40[2] = 30.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, D_01B05600 + 0xA0, vec40);
+        func_002DCE08(vec40, D_01B05210[3].matrix, vec40);
         m60.p.p0 = p4af0;
         m60.p.p4 = vec40;
         func_01B12AE8(&m60);
         func_00110A88(p4af0->w58, 0);
-        p4f70->f20 = -10.0f;
-        p4f70->f24 = 0.0f;
-        p4f70->f28 = -60.0f;
-        p4f70->f2C = 1.0f;
+        p4f70->vector[0] = -10.0f;
+        p4f70->vector[1] = 0.0f;
+        p4f70->vector[2] = -60.0f;
+        p4f70->vector[3] = 1.0f;
         D_01B051B0.w20 = 0;
         func_001CE050(D_01B00B84, 0xB3);
         func_00110A88(p4b90->w58, 0);
-        s->w2C = 0;
+        s->timer = 0;
         s->state++;
         break;
 
     case 92:
-        if (s->w2C >= 32) {
+        if (s->timer >= 32) {
             s32 i;
-            Node30 *p4f40 = &D_01B04F40;
+            Node30 *p4f40 = &D_01B04DC0[8];
             m60.p.p0 = p4f40;
             m60.p.p4 = D_01B00F70;
             func_01B16A10(&m60);
-            p4f40->f20 = 1.0f;
-            p4f40->f24 = 1.0f;
-            p4f40->f28 = 1.0f;
-            p4f40->f2C = 0.05f;
+            p4f40->vector[0] = 1.0f;
+            p4f40->vector[1] = 1.0f;
+            p4f40->vector[2] = 1.0f;
+            p4f40->vector[3] = 0.05f;
             for (i = 0; i < 2; i++) {
                 Node30 *pn = p4f40 + 4 + i;
                 m60.p.p0 = pn;
@@ -959,102 +960,105 @@ retry:
                 func_01B16A10(&m60);
                 m60.w1.p0 = p4b90;
                 m60.w1.w4 = D_01B00B78[i];
-                m60.w1.p8 = &pn->f20;
+                m60.w1.p8 = pn->vector;
                 func_01B12AB0(&m60);
-                pn->f2C = 1.0f;
-                m60.p.p0 = &D_01B05C90[i];
+                pn->vector[3] = 1.0f;
+                m60.p.p0 = &D_01B05210[8 + i];
                 m60.p.p4 = D_01B00F70;
                 m60.p.p8 = D_01B00D30;
                 m60.p.pC = pn;
                 m60.p.p10 = D_01B00D00;
                 m60.p.p14 = p4f40;
                 func_01B18230(&m60);
-                D_01B05C90[i].b14C = 1;
+                D_01B05210[8 + i].b14C = 1;
                 m60.b2.p0 = &D_01B066D0[i];
                 m60.b2.p4 = D_01B00FB0;
-                m60.b2.p8 = &D_01B05C90[i];
+                m60.b2.p8 = &D_01B05210[8 + i];
                 m60.b2.wC = D_01B1D5EC;
                 m60.b2.p10 = D_01B1D5C0;
                 m60.b2.w14 = 5;
                 func_01B1B208(&m60);
             }
-            s->w2C = 0;
+            s->timer = 0;
             s->state++;
         }
         break;
 
     case 93:
-        if (s->w2C >= 53) {
-            m60.a9.p0 = D_01B0AC68;
+        if (s->timer >= 53) {
+            register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
+            command->a9.p0 = D_01B0AC68;
             m60.a9.p4 = D_01B00F70;
-            m60.a9.p8 = &D_01B05210;
+            m60.a9.p8 = &D_01B05210[0];
             m60.a9.pC = D_01B00CA0;
             m60.a9.w10 = D_01B00960;
             m60.a9.w14 = 5;
-            func_01B1A998(&m60);
-            m60.p.p0 = D_01B0AC68;
+            func_01B1A998(command);
+            command->p.p0 = D_01B0AC68;
             m60.p.p4 = NULL;
-            func_01B1A960(&m60);
+            func_01B1A960(command);
             s->state++;
         }
         break;
 
     case 94:
-        if (s->w2C >= 60) {
+        if (s->timer >= 60) {
+            register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
             p4cd0->f34 = 2.5f;
-            D_01B05210.p140 = p4cd0;
-            D_01B04DF0.f20 = 1.0f;
-            D_01B04DF0.f24 = 1.0f;
-            D_01B04DF0.f28 = 1.0f;
-            D_01B04DF0.f2C = 0.1225f;
-            m60.b2.p0 = D_01B061D0;
+            D_01B05210[0].p140 = p4cd0;
+            D_01B04DC0[1].vector[0] = 1.0f;
+            D_01B04DC0[1].vector[1] = 1.0f;
+            D_01B04DC0[1].vector[2] = 1.0f;
+            D_01B04DC0[1].vector[3] = 0.1225f;
+            command->b2.p0 = D_01B061D0;
             m60.b2.p4 = D_01B00FB0;
-            m60.b2.p8 = &D_01B05210;
+            m60.b2.p8 = &D_01B05210[0];
             m60.b2.wC = D_01B1D5EC;
             m60.b2.p10 = D_01B1D5C0;
             m60.b2.w14 = 8;
-            func_01B1B208(&m60);
-            m60.a9.p0 = D_01B0AC30;
+            func_01B1B208(command);
+            command->a9.p0 = D_01B0AC30;
             m60.a9.p4 = D_01B00F70;
-            m60.a9.p8 = &D_01B05210;
+            m60.a9.p8 = &D_01B05210[0];
             m60.a9.pC = D_01B00CA0;
             m60.a9.w10 = D_01B00960;
             m60.a9.w14 = 4;
-            func_01B1A998(&m60);
-            m60.p.p0 = D_01B0AC30;
+            func_01B1A998(command);
+            command->p.p0 = D_01B0AC30;
             m60.p.p4 = NULL;
-            func_01B1A960(&m60);
+            func_01B1A960(command);
             s->state++;
         }
         break;
 
     case 95:
-        if (s->w2C >= 100) {
+        if (s->timer >= 100) {
+            Msg60 *command = &m60;
             D_01B04970.f30 = 1.0f;
             D_01B04970.f34 = 1.0f;
             D_01B04970.f38 = 1.0f;
-            D_01B04970.f60 = 1.0f;
             D_01B04970.f64 = 1.0f;
+            D_01B04970.f60 = 1.0f;
             D_01B04970.f68 = 1.0f;
             D_01B04970.f6C = 1.0f;
-            m60.f1.p0 = &D_01B04970;
-            m60.f1.p4 = NULL;
-            m60.f1.f8 = 0.05f;
-            m60.f1.fC = 1.0f;
-            func_01B15F68(&m60);
+            command->f1.p0 = &D_01B04970;
+            command->f1.p4 = NULL;
+            command->f1.f8 = 0.05f;
+            command->f1.fC = 1.0f;
+            func_01B15F68(command);
             s->state++;
         }
         break;
 
     case 96:
-        if (s->w2C >= 125) {
+        if (s->timer >= 125) {
             s->state = 10000;
             goto retry;
         }
         break;
 
     case 10000:
-        s->w2C = 0;
+        s->timer = 0;
         s->state = 10001;
     case 10001:
         D_01B0ACC0 = 10000;
@@ -1100,6 +1104,6 @@ retry:
         break;
     }
 
-    s->w2C++;
-    s->w28++;
+    s->timer++;
+    s->updateCount++;
 }

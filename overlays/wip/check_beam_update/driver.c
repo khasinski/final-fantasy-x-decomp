@@ -92,10 +92,11 @@ void hook_func_01B03A88(void *p, float *v) {
         errors++;
     event(bits(v[0]));
 }
-void hook_func_01B038E8(void *p) {
+int hook_func_01B038E8(void *p) {
     if (p != STORAGE_01B05B60)
         errors++;
     finalized++;
+    return fixture & 1;
 }
 void hook_func_01B03E28(void *p) {
     if (p != AREA + 0xad0)

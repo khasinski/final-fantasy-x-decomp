@@ -66,6 +66,24 @@ extern void func_01B0B8F8(void *), func_01B0B800(void *), func_01B0BD78(void *),
     func_01B0BCD0(void *), func_01B0CA30(void *), func_01B0C988(void *),
     func_01B10968(void *), func_01B10940(void *);
 
+/* Rotate the first two matrix rows using the sine and cosine in rotation. */
+static inline void rotateTrailBasis(Vector *matrix, Vector rotation)
+{
+    /* DEBT(ORDER): Load the matrix rows and rotation vector together so both addresses are ready at entry. */
+    __asm__ volatile(
+        "lqc2 $vf30, 0(%0)\n\t"
+        "lqc2 $vf29, 16(%0)\n\t"
+        "lqc2 $vf31, 0(%1)\n\t"
+        : : "r"(matrix), "r"(rotation) : "memory");
+    VU0_OP("vmove.xyzw $vf28, $vf30");
+    VU0_OP("vmulay.xyzw ACC, $vf30, $vf31y");
+    VU0_OP("vmaddx.xyzw $vf30, $vf29, $vf31x");
+    VU0_OP("vmulay.xyzw ACC, $vf29, $vf31y");
+    VU0_OP("vmsubx.xyzw $vf29, $vf28, $vf31x");
+    VU0_SQC2(30, 0, matrix);
+    VU0_SQC2(29, 0x10, matrix);
+}
+
 void func_01B04470(Task *task)
 {
     struct {
@@ -109,7 +127,8 @@ retry:
         } else {
             opacity = 1.0f;
         }
-        index = 15 - trail->samples % 16;
+        index = trail->samples % 16;
+        index = 15 - index;
         first = index;
         func_002DD0B0(trail->history[index], trail->source->position);
         if (++trail->samples < 2)
@@ -131,20 +150,15 @@ retry:
 
             seed = 0;
             copies = 64;
-            /* DEBT(REG): The retail draw count remains live across the setup calls. */
-            /* DEBT(ORDER): Keep copies live across this point. */
-            __asm__("" : "+r"(copies));
             func_002DD038(work.previous, color, work.current);
             history = trail->history;
-            /* DEBT(ORDER): Require history at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(history));
             func_002DCFB8(work.colorStep, work.previous, 63);
             spacing = scale = 0.3f;
             work.draw.field18 = 0;
             work.draw.intensity = 128;
             work.draw.matrix = work.matrix;
             work.draw.field08 = 0;
-            work.draw.field0c = work.draw.field0e = 0;
+            work.draw.field0e = work.draw.field0c = 0;
             work.draw.field1c = 0;
             shape = trail->animation;
             func_002DD0C0(work.basis, D_01B00760);
@@ -153,8 +167,6 @@ retry:
             work.basis[2][2] *= 0.2f;
             func_002DD128(work.matrix);
             stop = trail->samples < 17 ? 0 : first;
-            /* DEBT(ORDER): Require copies at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(copies));
             func_002DD0B0(work.current, history[index]);
             index++;
             func_002DD0B0(work.previous, work.current);
@@ -164,8 +176,8 @@ retry:
             func_002DD038(work.difference, work.next, work.previous);
             distance = KeVu0VecLen(work.difference);
             clock = trail->ticks;
-            frameCount = shape->count;
             duration = shape->frames[0].duration;
+            frameCount = shape->count;
             entries = shape->frames;
             length = distance;
             remaining = spacing;
@@ -183,16 +195,7 @@ retry:
                 VU0_KE_APPLY_MATRIX(work.matrix[3], D_01B00810, work.current);
                 work.rotation[0] = eff_sin_t[seed >> 4];
                 work.rotation[1] = eff_sin_t[((seed + 0x4000) >> 4) & 0xfff];
-                VU0_LQC2(30, 0, work.matrix);
-                VU0_LQC2(29, 0x10, work.matrix);
-                VU0_LQC2(31, 0, work.rotation);
-                VU0_OP("vmove.xyzw $vf28, $vf30");
-                VU0_OP("vmulay.xyzw ACC, $vf30, $vf31y");
-                VU0_OP("vmaddx.xyzw $vf30, $vf29, $vf31x");
-                VU0_OP("vmulay.xyzw ACC, $vf29, $vf31y");
-                VU0_OP("vmsubx.xyzw $vf29, $vf28, $vf31x");
-                VU0_SQC2(30, 0, work.matrix);
-                VU0_SQC2(29, 0x10, work.matrix);
+                rotateTrailBasis(work.matrix, work.rotation);
                 VU0_MUL_MATRIX(work.matrix, D_01B00850, work.matrix);
                 work.draw.packet = D_01B00048;
                 D_01B00048 = func_002CD590(image, &work.draw);

@@ -167,16 +167,14 @@ void func_01B072D0(UpdateArg *arg)
 
     st = (State *)arg->node;
     if (st->age < 0.15f) {
-        /* DEBT(REG): Keep center in $f22 for the assignment from 0.99f. */
-        register float center __asm__("$f22");
+        float center;
         /* DEBT(REG): Keep scale in $f26 for the assignment from 0.1f. */
         register float scale __asm__("$f26");
         /* DEBT(REG): Keep random in $3 for the assignment from func_001ACEA0(). */
         register s32 random __asm__("$3");
         /* DEBT(REG): Keep amplitude in $f21 for the assignment from 0.2f. */
         register float amplitude __asm__("$f21");
-        /* DEBT(REG): Keep sizeFactor in $f25 for the assignment from 0.6f. */
-        register float sizeFactor __asm__("$f25");
+        float sizeFactor;
         if (--st->cooldown != (u32)-1) goto draw;
         random = func_001ACEA0();
         /* DEBT(ORDER): Keep random live across this point. */
@@ -211,8 +209,7 @@ void func_01B072D0(UpdateArg *arg)
                 if (p->f24) {
                     /* DEBT(REG): Keep bias in $f1 for the assignment to size. */
                     register float bias __asm__("$f1") = 0.05f;
-                    /* DEBT(REG): Keep term in $f0 for the assignment to size. */
-                    register float term __asm__("$f0") = r * scale;
+                    float term = r * scale;
                     size = term + bias;
                     p->c.color = 0x80808080;
                     p->rot = 0;

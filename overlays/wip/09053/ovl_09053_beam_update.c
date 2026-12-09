@@ -44,16 +44,18 @@ typedef struct {
 extern Beam *D_01B05B58;
 extern BeamDraw D_01B007A0;
 extern u8 D_01B05B60[];
-extern void func_002DD968(void *, void *, void *, float);
+extern void func_002DD968(void *, const void *, const void *, float);
 extern void func_002DD128(void *);
-extern void func_002DD1C8(void *, void *, float), func_002DD998(void *, void *, float);
-extern void func_002DCE08(void *, void *, void *), func_002DCE38(void *, void *, void *);
+extern void func_002DD1C8(void *, void *, float), func_002DD998(void *, const void *, float);
+extern void func_002DCE08(void *, const void *, const void *), func_002DCE38(void *, void *, void *);
 extern void *func_002CD590(void *, void *);
 extern float func_01B04BF0(float, float, float, float);
 extern float func_01B04C80(float, float, float, float, float, float);
-extern void func_01B04E38(void *, void *, void *), func_01B05060(void *, void *);
+extern void func_01B04E38(float out[3], float from[3], float to[3]);
+extern void func_01B05060(Matrix transform, float rotation[3]);
 extern void func_01B02EB8(void *, void *), func_01B05730(void *, void *, void *);
-extern void func_01B03A88(void *, void *), func_01B038E8(void *), func_01B03E28(void *);
+extern void func_01B03A88(void *, void *), func_01B03E28(void *);
+extern int func_01B038E8(void *);
 
 static __inline__ void addPosition(float *out, float *left, float *right)
 {
@@ -72,8 +74,7 @@ void func_01B00F30(void *task)
     Beam *beam = D_01B05B58;
     BeamSegment *seg;
     float t, next;
-    /* DEBT(REG): Keep i in $22 for the assignment from 3. */
-    register int i __asm__("$22");
+    int i;
 
     if (beam->timer > 0)
         beam->timer--;
@@ -97,20 +98,19 @@ void func_01B00F30(void *task)
 
     if (beam->timer) {
         u32 cursor;
-        /* DEBT(REG): Keep step in $f21 for the assignment to float angle. */
-        register float step __asm__("$f21") = 0.15707964f;
+        float step = 0.15707964f;
 
         float *rotation_base = rotation[0];
         float *z_axis = object[2];
 
         i = 3;
-        /* DEBT(ORDER): Keep step live across this point with position, z_axis available. */
+        /* DEBT(ORDER): Form the temporary position and Z-axis addresses before using the angular increment in the loop. */
         __asm__("" : "+f"(step) : "r"(position), "r"(z_axis));
         cursor = (u32)seg->position;
         for (; i >= 0; cursor += sizeof(BeamSegment), i--, seg++) {
-            BeamSegment *active = (BeamSegment *)(cursor - 0x10);
+            BeamSegment *active = (BeamSegment *)(cursor - offsetof(BeamSegment, position));
             BeamFrame *frame;
-            /* DEBT(REG): Keep point in $20 for the assignment from active->position. */
+            /* DEBT(REG): Keep the segment position in $20 across the transform and trail callbacks. */
             register float *point __asm__("$20");
             float angle = active->angle + step;
             D_01B007A0.matrix = object;
@@ -128,7 +128,7 @@ void func_01B00F30(void *task)
             func_002DCE08(position, beam, position);
             addPosition(position, beam->origin, position);
             point = active->position;
-            /* DEBT(ORDER): Keep point live across this point. */
+            /* DEBT(ORDER): Materialize the destination address before copying the transformed position. */
             __asm__("" : "+r"(point));
             MMI_COPY_LQ_A3(active->position, position);
             MMI_COPY_SQ_A3(point);
@@ -160,7 +160,6 @@ draw:
         }
         func_01B03A88(D_01B05B60, position);
         /* DEBT(ORDER): Preserve the packet-state dependency between the two draw calls. */
-        /* DEBT(ORDER): Require D_01B05B60[0] at this point to constrain instruction scheduling. */
         __asm__ volatile("" : : "m"(D_01B05B60[0]));
         func_01B038E8(D_01B05B60);
     } else if (seg->strength > 0) {
