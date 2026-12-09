@@ -48,6 +48,13 @@ typedef struct {
 typedef union {
     u8 bytes[0x1800];
     struct {
+        u8 beforeMap[0x420];
+        s16 *faceMap;
+        union { int index; u16 half[2]; } cursor;
+        u8 pad428[8];
+        struct P3FadeEnt *entries, *current;
+    } mapped;
+    struct {
         u8 beforeMaterial[0x100];
         Q material[6];
         u8 beforeFaceTags[0x80];
@@ -82,7 +89,7 @@ typedef char AssertBanks[(offsetof(Scratch, layout.banks) == 0x800) ? 1 : -1];
 typedef char AssertScratch[(sizeof(Scratch) == 0x1800) ? 1 : -1];
 extern Q D_004F43A0[];
 extern int D_006F2E60[];
-extern Scratch *func_002B3888(int);
+extern void *func_002B3888(int);
 extern void func_002B39C0(int);
 extern u32 func_002B7320(void);
 static inline u_long128 rgba(u32 x) {
