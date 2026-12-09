@@ -46,12 +46,12 @@ void func_002DBA28(void *a, void *pkt);
 
 void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
 {
-    register P3EdgePart *p __asm__("$6");
-    register P3EdgeQuad *q __asm__("$8");
-    register int c80 __asm__("$9");
-    register int zval __asm__("$10");
-    register int a0 __asm__("$11");
-    register int a1 __asm__("$14");
+    P3EdgePart *p;
+    P3EdgeQuad *q;
+    int c80;
+    int zval;
+    int a0;
+    int a1;
     float px;
     float py;
 
@@ -67,8 +67,9 @@ void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3Ed
     q = pkt->quad;
     zval = 0xFFFFFF;
     {
+        /* DEBT(REG): Convert the second vertex alpha from f0 before loading the first alpha. */
         register float f4c __asm__("$f0") = sub->f4C;
-        register float f48 __asm__("$f1");
+        float f48;
         a1 = (int)f4c;
         pkt->w60 = ((u8 *)sub)[0xC2];
         c80 = 0x80;
@@ -82,8 +83,9 @@ void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3Ed
     pkt->d50 = 0x264A21A00LL;
     pkt->d58 = 6;
     {
+        /* DEBT(REG): The descending particle count and final DMA tag share a1. */
         register int i __asm__("$5") = 0x73F;
-        register int paused __asm__("$4") = th->paused;
+        int paused = th->paused;
         do {
             if (paused == 0) {
                 p->t0 += p->dt0;
@@ -110,22 +112,22 @@ void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3Ed
             q->v[0].t = (p->v - p->dy) * p->t0 + p->dy;
             q->v[0].q = 1.0f;
             {
-                register int vx __asm__("$2");
-                register int vy __asm__("$3");
+                int vx;
+                int vy;
                 vx = (int)(p->x + px);
                 vy = (int)(p->y + py);
                 q->v[1].s = p->u;
                 q->v[1].t = p->v;
                 q->v[1].q = 1.0f;
-                vx <<= 4;
+                vx = (u32)vx << 4;
                 q->v[0].x = vx;
-                vy <<= 4;
+                vy = (u32)vy << 4;
                 q->v[0].y = vy;
                 vx = (int)p->x1;
                 vy = (int)p->y1;
-                vx <<= 4;
+                vx = (u32)vx << 4;
                 q->v[1].x = vx;
-                vy <<= 4;
+                vy = (u32)vy << 4;
                 q->v[1].y = vy;
             }
             q->v[1].a = a1;
@@ -136,8 +138,9 @@ void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3Ed
         i += 0x6FFFFFFF;
         pkt->tag = i;
         {
+            /* DEBT(REG): Keep the high GIF tag bits in a2 while deriving its loop count. */
             register u64 hi __asm__("$6") = 0x602CC00000000000LL;
-            register int qv __asm__("$3");
+            int qv;
             i &= 0xFFFF;
             i -= 7;
             qv = 6;
