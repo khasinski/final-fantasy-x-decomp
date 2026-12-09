@@ -8,6 +8,17 @@ void func_002B56D8(Vec4 *dst, const Vec4 *a, const Vec4 *b);
 void func_002B58B0(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
+static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineIndex, int cosineIndex, float radius)
+{
+    float x, y;
+    normal->x = eff_sin_t[cosineIndex];
+    normal->y = eff_sin_t[sineIndex];
+    x = eff_sin_t[cosineIndex] * radius;
+    y = eff_sin_t[sineIndex] * radius;
+    position->x = x;
+    position->y = y;
+}
+
 void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
 {
@@ -37,10 +48,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float t;
     float rEnd;
     float aEnd;
-    float r0;
-    float dr0;
-    float a0;
-    float da0;
     float sn;
     float cs;
     float deg;
@@ -89,13 +96,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             a = i * 128;
 #endif
             c = (a + 0x400) & 0xFFF;
-            np->x = eff_sin_t[c];
-            np->y = eff_sin_t[a];
+            set_ring_vertex_xy(vp, np, a, c, t);
             np++;
-            cs = eff_sin_t[c] * t;
-            sn = eff_sin_t[a] * t;
-            vp->x = cs;
-            vp->y = sn;
             vp++;
             r += wv->dr;
 #ifdef RING_MESH_TWIST
@@ -110,10 +112,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     dr = rg->dr;
     ang = rg->a;
     t = rg->da;
-    r0 = r;
-    dr0 = dr;
-    a0 = ang;
-    da0 = t;
     for (i = 32; i >= 0; i--) {
         dr += rg->ddr;
         t += rg->dda;
@@ -122,10 +120,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     }
     rEnd = r;
     aEnd = ang;
-    r = r0;
-    dr = dr0;
-    ang = a0;
-    t = da0;
+    r = rg->r;
+    dr = rg->dr;
+    ang = rg->a;
+    t = rg->da;
     for (i = 0; i < 33; i++) {
         Vec4 *p = (Vec4 *)((u8 *)out + vertexOffset) + i;
 
@@ -196,20 +194,20 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     MMI_SQ_ZERO(0, &point);
     func_002B58B0(&projected.packed, m, &point);
     point.x = R;
-    ox = (projected.xyzw[0] - 0x7000) * (1.0f / 8192.0f);
-    oy = (projected.xyzw[1] - 0x7300) * (1.0f / 8192.0f);
+    ox = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
+    oy = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     func_002B58B0(&projected.packed, m, &point);
-    x0 = (projected.xyzw[0] - 0x7000) * (1.0f / 8192.0f);
+    x0 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     point.x = -R;
     func_002B58B0(&projected.packed, m, &point);
-    x1 = (projected.xyzw[0] - 0x7000) * (1.0f / 8192.0f);
+    x1 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     MMI_SQ_ZERO(0, &point);
     point.y = R;
     func_002B58B0(&projected.packed, m, &point);
-    y0 = (projected.xyzw[1] - 0x7300) * (1.0f / 8192.0f);
+    y0 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     point.y = -R;
     func_002B58B0(&projected.packed, m, &point);
-    y1 = (projected.xyzw[1] - 0x7300) * (1.0f / 8192.0f);
+    y1 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     x0 = x0 - ox;
     if (x0 < 0.0f) {
         x0 = 0.0f - x0;
