@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../particle_node_init.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -111,11 +111,12 @@ extern u8 D_01B00A60[];
 extern u8 D_01B00AC0[];
 extern u8 D_01B00D00[];
 extern u8 D_01B00D20[];
-extern u8 D_01B00D40[];
-extern u8 D_01B00D80[];
-extern u8 D_01B01FE0[];
-extern u8 D_01B05130[];
-extern u8 D_01B05190[];
+extern ParticleNode D_01B00D40;
+struct Pool;
+extern struct Pool D_01B00D80;
+extern struct Pool D_01B01FE0;
+extern ParticleNode D_01B05130;
+extern ParticleNode D_01B05190;
 extern u8 D_01B051F0[];
 extern u8 D_01B05240[];
 extern Obj5290 D_01B05290;
@@ -155,7 +156,7 @@ extern int MsSetChrPos(u8, float *);
 extern int func_001C5E90(s32, s32, s32);
 extern void MsEffectEndMotion(s32, s32);
 extern u8 MsGetSummonerNum(u8);
-extern void func_00282060(void *, s32, s32);
+extern void func_00282060(struct Pool *, u8, u8);
 extern void *op_oef2_a_get(void *, int, int);
 extern void func_002DD020(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
@@ -164,7 +165,7 @@ extern void func_01B0A910(void *, void *, void *, void *, void *, void *);
 extern void func_01B0CD80(void *);
 extern void func_01B0CE00(void *);
 extern void func_01B0CF28(void *);
-extern void func_01B0EAC8(void *);
+extern void func_01B0EAC8(ParticleNodeInit *);
 extern void func_01B0EB88(void *);
 extern void func_01B0ED70(void *);
 extern void func_01B0EDD8(void *);
@@ -205,6 +206,7 @@ extern void func_01B19198(void *);
 extern void func_01B1A098(void *);
 
 typedef union {
+    ParticleNodeInit particle;
     TransformInit transform;
     struct {
         void *p0;
@@ -308,10 +310,10 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Node30 *p7410 = &D_01B07290[8];
     Obj150 *p7bc0 = &D_01B077D0[3];
     Obj150 *p7d10 = &D_01B077D0[4];
-    u8 *p0d80 = D_01B00D80;
-    u8 *p1fe0 = D_01B01FE0;
-    u8 *p5130 = D_01B05130;
-    u8 *p5190 = D_01B05190;
+    struct Pool *p0d80 = &D_01B00D80;
+    struct Pool *p1fe0 = &D_01B01FE0;
+    ParticleNode *p5130 = &D_01B05130;
+    ParticleNode *p5190 = &D_01B05190;
     u8 *p51f0 = D_01B051F0;
     u8 *p5240 = D_01B05240;
     u8 *p52d0 = D_01B052D0;
@@ -394,27 +396,27 @@ retry:
             func_01B0EDD8(m);
             func_00282060(p0d80, 1, 96);
             func_00282060(p1fe0, 4, 64);
-            m50.p.p8 = p5240;
-            m50.p.p0 = p5130;
-            m->p.p4 = D_01B00D40;
-            m50.p.pC = p7150;
-            m50.p.p10 = p0d80;
-            m50.p.p14 = D_01B00860;
-            m50.p.p18 = p6bf0;
-            func_01B0EAC8(m);
-            m->p.p4 = D_01B00D40;
-            m50.p.p0 = p5190;
-            m50.p.p8 = p5240;
-            m50.p.pC = p7150;
-            m50.p.p10 = p1fe0;
-            m50.p.p14 = D_01B008B0;
-            m50.p.p18 = p6bf0;
-            func_01B0EAC8(m);
-            m->p.p4 = D_01B00D40;
+            m50.particle.p4C = p5240;
+            m50.particle.node = p5130;
+            m->particle.parent = &D_01B00D40;
+            m50.particle.p44 = p7150;
+            m50.particle.pool = p0d80;
+            m50.particle.p40 = D_01B00860;
+            m50.particle.p48 = p6bf0;
+            func_01B0EAC8(&m->particle);
+            m->particle.parent = &D_01B00D40;
+            m50.particle.node = p5190;
+            m50.particle.p4C = p5240;
+            m50.particle.p44 = p7150;
+            m50.particle.pool = p1fe0;
+            m50.particle.p40 = D_01B008B0;
+            m50.particle.p48 = p6bf0;
+            func_01B0EAC8(&m->particle);
+            m->p.p4 = &D_01B00D40;
             m50.p.p0 = p5290;
             m50.p.p8 = p5130;
             func_01B0CD80(m);
-            m->p.p4 = D_01B00D40;
+            m->p.p4 = &D_01B00D40;
             m50.p.p0 = p52d0;
             m50.p.p8 = p5130;
             func_01B0CD80(m);
@@ -541,7 +543,7 @@ retry:
         case 32: {
             Msg50 *m = &m50;
             m50.p.p0 = p6f50;
-            m->p.p4 = D_01B00D40;
+            m->p.p4 = &D_01B00D40;
             func_01B0F768(m);
             p6f50->f20 = 255.0f;
             p6f50->f24 = 255.0f;
@@ -570,7 +572,7 @@ retry:
             m50.transform.scale = p7320;
             func_01B16068(&m->transform);
             m50.i6.p0 = p8ed0;
-            m->i6.p4 = D_01B00D40;
+            m->i6.p4 = &D_01B00D40;
             m50.i6.p8 = p7a70;
             m50.i6.pC = D_01B1B42C;
             m->i6.p10 = D_01B1B400;
@@ -609,7 +611,7 @@ retry:
             m50.e8.b5 = 0xFF;
             func_01B160F0(m);
             m50.i6.p0 = p91d0;
-            m->i6.p4 = D_01B00D40;
+            m->i6.p4 = &D_01B00D40;
             m50.i6.p8 = p7e60;
             m50.i6.pC = D_01B1B42C;
             m->i6.p10 = D_01B1B400;
@@ -647,7 +649,7 @@ retry:
             p7290->vec20[2] = 1.0f;
             p7290->vec20[3] = 0.0385f;
             m50.i6.p0 = p8cd0;
-            m->i6.p4 = D_01B00D40;
+            m->i6.p4 = &D_01B00D40;
             m50.i6.p8 = p77d0;
             m50.i6.pC = D_01B1B42C;
             m->i6.p10 = D_01B1B400;
@@ -686,7 +688,7 @@ retry:
                 {
                 Msg50 *m = &m50;
                 m50.i6.p0 = p90d0;
-                m->i6.p4 = D_01B00D40;
+                m->i6.p4 = &D_01B00D40;
                 m50.i6.p8 = p7d10;
                 m50.i6.pC = D_01B1B42C;
                 m->i6.p10 = D_01B1B400;
@@ -736,7 +738,7 @@ retry:
             {
             Msg50 *m = &m50;
             m50.i6.p0 = p8fd0;
-            m->i6.p4 = D_01B00D40;
+            m->i6.p4 = &D_01B00D40;
             m50.i6.p8 = p7bc0;
             m50.i6.pC = D_01B1B42C;
             m->i6.p10 = D_01B1B400;
@@ -761,7 +763,7 @@ retry:
             if (s4->w2C >= 8) {
                 Msg50 *m = &m50;
                 m50.p.p8 = p7380;
-                m->p.p4 = D_01B00D40;
+                m->p.p4 = &D_01B00D40;
                 m->p.pC = D_01B00AC0;
                 m50.p.p0 = p6e50;
                 func_01B0F020(m);
