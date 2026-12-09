@@ -7,6 +7,16 @@ extern void *Sg_GetDBuffDC(int *);
 extern void func_002B2AD8(void *, int, int, int);
 
 typedef struct {
+    unsigned long frame;
+    u8 pad08[0x170 - 8];
+} DrawEnvironment;
+
+typedef struct {
+    u8 pad00[0x60];
+    DrawEnvironment draw[2];
+} DoubleBuffer;
+
+typedef struct {
     u8 pad[36];
     P6Vec *points[2];
     u16 count[2];
@@ -36,7 +46,7 @@ void DRAW_FAN(P6Iter *it)
     P6Node *parent = it->cur, *child;
     FanNode *node;
     int group, i, db;
-    u8 *env;
+    DoubleBuffer *env;
     unsigned long frame;
     if (parent->mark == it->mark) {
         it->done = 0;
@@ -74,7 +84,7 @@ void DRAW_FAN(P6Iter *it)
     p.offset.x = 0;
     p.offset.y = FAN_OFFSET_Y;
     p.offset.z = 0;
-    frame = *(unsigned long *)(env + ((db + 1) & 1) * 368 + 96);
+    frame = (env->draw + (((u32)db + 1) & 1))->frame;
     p.texture = 0x224000000UL | ((frame & 511) << 5) |
         (((frame >> 16) & 63) << 14) | (((frame >> 24) & 63) << 20);
     for (group = 0; group < 2; group++) {
