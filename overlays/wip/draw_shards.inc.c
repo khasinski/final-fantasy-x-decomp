@@ -315,7 +315,8 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
                 n++;
                 ++out;
             }
-            i--;
+            /* DEBT(FAKE): The original packet loop uses a trapping signed decrement. */
+            __asm__ volatile("addi %0, %0, -1" : "+r"(i));
             p++;
         } while (i > 0);
     s->packet = out;
