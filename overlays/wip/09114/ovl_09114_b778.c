@@ -63,32 +63,30 @@ typedef struct {
 } Obj4AF0;
 
 typedef struct {
-    u8 pad00[0x30];
-    float f30;      /* 0x30 */
-    float f34;      /* 0x34 */
-    float f38;      /* 0x38 */
-    float f3C;      /* 0x3C */
-} Obj4D70;
+    u8 pad00[0x20];
+    float base[4];
+    float position[4];
+    u8 pad40[0x10];
+} PositionNode;
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;      /* 0x20 */
-    float f24;      /* 0x24 */
-    float f28;      /* 0x28 */
-    float f2C;      /* 0x2C */
-} Obj5060;
+    float vector[4];
+} VectorNode;
 
 typedef struct {
     u8 pad00[0x20];
-    s32 w20;        /* 0x20 */
-    s32 w24;        /* 0x24 */
-    s32 w28;        /* 0x28 */
-} Obj51E0;
+    s32 angles[3];
+    u8 pad2C[4];
+} RotationNode;
 
 typedef struct {
-    u8 pad00[0x14C];
-    s8 b14C;        /* 0x14C */
-} Obj5B40;
+    u8 pad00[0xA0];
+    float matrix[4][4];
+    u8 padE0[0x6C];
+    s8 b14C;
+    u8 pad14D[3];
+} SceneTransform;
 
 typedef union {
     struct {
@@ -111,49 +109,35 @@ typedef union {
         u8 b5;
     } b;
     struct {
-        u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        void *p10;
-        void *p14;
-    } m80;
-    struct {
-        u8 pad00[0x10];
         void *p0;
         u8 b4;
         u8 b5;
-    } m80b;
+    } flags;
     struct {
-        u8 pad00[0x10];
         void *p0;
         float f4;
         float f8;
         float fC;
-    } m80f;
+    } floats;
     struct {
-        u8 pad00[0x10];
         void *p0;
         void *p4;
         float f8;
         float fC;
-    } m80pf;
+    } pointerFloats;
     struct {
-        u8 pad00[0x10];
         void *p0;
         float f4;
         s32 w8;
-    } m80fw;
+    } floatMode;
     struct {
-        u8 pad00[0x10];
         void *p0;
         s32 w4;
         s32 w8;
         s32 wC;
-    } m80w;
+    } integers;
     float f[4];
-} Msg70;
+} SceneCommand;
 
 extern u8 D_01B00964;
 extern s32 D_01B00B84;
@@ -163,22 +147,19 @@ extern u8 D_01B00CD0[];
 extern u8 D_01B00D30[];
 extern u8 D_01B00F90[];
 extern u8 D_01B00FB0[];
-extern Obj5060 D_01B00FF0;
+extern VectorNode D_01B00FF0;
 extern u8 D_01B01020[];
-extern Obj51E0 D_01B01050;
+extern RotationNode D_01B01050;
 extern u8 D_01B01080[];
 extern Obj4280 D_01B04280;
 extern Obj4330 D_01B04330;
 extern Obj43B0 D_01B043B0;
 extern Obj4A90 D_01B04A90;
 extern Obj4AF0 D_01B04AF0;
-extern u8 D_01B04C80[];
-extern Obj4D70 D_01B04D20;
-extern Obj4D70 D_01B04D70;
-extern Obj5060 D_01B05060;
-extern Obj51E0 D_01B051E0;
-extern u8 D_01B05600[];
-extern Obj5B40 D_01B05B40;
+extern PositionNode D_01B04C80[4];
+extern VectorNode D_01B04EB0[10];
+extern RotationNode D_01B05120[5];
+extern SceneTransform D_01B05600[5];
 
 extern void func_00110A88(s32, s32);
 extern void func_001AF2E8(void *);
@@ -237,7 +218,13 @@ void ovl_09114_b778(ArgB778 *update)
     float vec40[4];
     float vec50[4];
     s32 vec60[4];
-    Msg70 m70;
+    union {
+        SceneCommand first;
+        struct {
+            float vector[4];
+            SceneCommand command;
+        } withVector;
+    } work;
     void *mA0;
     s32 cntA4;
     void *mA8;
@@ -245,45 +232,39 @@ void ovl_09114_b778(ArgB778 *update)
     void *mB0;
     void *mB4;
     void *mB8;
-/*PERM{*/
-    Obj4D70 *p4d70 = &D_01B04D70;
-    void *p4cd0 = (u8 *)p4d70 - 0xA0;
-    u8 *p5600 = D_01B05600;
-    /* DEBT(REG): Keep p4a90 in $16 for the value &D_01B04A90. */
-    register Obj4A90 *p4a90 __asm__("$16") = &D_01B04A90;
-    Obj5B40 *p5b40 = &D_01B05B40;
-    Obj51E0 *p51e0 = &D_01B051E0;
+    PositionNode *p4d70 = &D_01B04C80[3];
+    SceneTransform *p5600 = &D_01B05600[0];
+    Obj4A90 *p4a90 = &D_01B04A90;
+    SceneTransform *p5b40 = &D_01B05600[4];
+    RotationNode *p51e0 = &D_01B05120[4];
     Obj4280 *p4280 = &D_01B04280;
-    Obj5060 *p5060 = &D_01B05060;
+    VectorNode *p5060 = &D_01B04EB0[9];
     Obj4AF0 *p4af0 = &D_01B04AF0;
     Obj43B0 *p43b0 = &D_01B043B0;
     /* DEBT(REG): Keep p4330 in $18 for the value &D_01B04330. */
     register Obj4330 *p4330 __asm__("$18") = &D_01B04330;
-    u8 *p4c80 = D_01B04C80;
-    register ObjB778 *s6 __asm__("$22") = update->obj;
-/*}PERM*/
-    /* DEBT(ORDER): Keep p4a90 live across this point. */
-    __asm__("" : "+r"(p4a90));
+    /* DEBT(REG): Keep controller state in $22 across the effect callbacks. */
+    register ObjB778 *controller __asm__("$22") = update->obj;
     /* DEBT(ORDER): Keep p4330 live across this point. */
     __asm__("" : "+r"(p4330));
 
-    switch (s6->state) {
+    switch (controller->state) {
     case 0:
-        s6->state++;
+        controller->state++;
         break;
     case 1:
         break;
 
     case 150: {
-        u8 *t18 = (u8 *)p5060 - 0x1B0;
-        u8 *t17 = (u8 *)p51e0 - 0xC0;
+        VectorNode *translation = p5060 - 9;
+        RotationNode *rotationNode = p51e0 - 4;
         u8 *list;
         s32 i;
-        m70.c1.p4 = D_01B00F90;
-        m70.c1.w8 = D_01B00B90;
-        m70.c1.p0 = p4af0;
-        m70.c1.bC = 0;
-        func_01B13FB0(&m70);
+        work.first.c1.p4 = D_01B00F90;
+        work.first.c1.w8 = D_01B00B90;
+        work.first.c1.p0 = p4af0;
+        work.first.c1.bC = 0;
+        func_01B13FB0(&work.first);
         func_001AF2E8(vec40);
         switch (func_001AF358()) {
         case 0x02350000:
@@ -299,106 +280,106 @@ void ovl_09114_b778(ArgB778 *update)
             vec40[0] -= 40.0f;
             break;
         }
-        m70.p.p4 = vec40;
-        m70.p.p0 = p4af0;
-        func_01B13AE0(&m70);
-        m70.p.p4 = 0;
-        m70.p.p0 = p4af0;
-        func_01B13F08(&m70);
-        m70.b.p0 = p4af0;
-        m70.b.b5 = D_01B00964;
-        func_01B14088(&m70);
-        m70.p.p0 = t18;
-        m70.p.p4 = D_01B00F90;
-        func_01B17A08(&m70);
-        m70.p.p4 = t18 + 0x20;
-        m70.p.p0 = p4af0;
-        func_01B13E28(&m70);
-        ((Obj5060 *)t18)->f2C = 1.0f;
-        m70.p.p0 = t17;
-        m70.p.p4 = D_01B00F90;
-        func_01B18B00(&m70);
-        m70.p.p4 = t17 + 0x20;
-        m70.p.p0 = p4af0;
-        func_01B13F40(&m70);
+        work.first.p.p4 = vec40;
+        work.first.p.p0 = p4af0;
+        func_01B13AE0(&work.first);
+        work.first.p.p4 = 0;
+        work.first.p.p0 = p4af0;
+        func_01B13F08(&work.first);
+        work.first.b.p0 = p4af0;
+        work.first.b.b5 = D_01B00964;
+        func_01B14088(&work.first);
+        work.first.p.p0 = translation;
+        work.first.p.p4 = D_01B00F90;
+        func_01B17A08(&work.first);
+        work.first.p.p4 = translation->vector;
+        work.first.p.p0 = p4af0;
+        func_01B13E28(&work.first);
+        translation->vector[3] = 1.0f;
+        work.first.p.p0 = rotationNode;
+        work.first.p.p4 = D_01B00F90;
+        func_01B18B00(&work.first);
+        work.first.p.p4 = rotationNode->angles;
+        work.first.p.p0 = p4af0;
+        func_01B13F40(&work.first);
         if (func_001AF358() == 0x02370000) {
-            ((Obj51E0 *)t17)->w24 -= 0x4000;
+            rotationNode->angles[1] -= 0x4000;
         }
-        m70.m80.pC = t18;
-        m70.m80.p0 = p5600;
-        m70.m80.p4 = D_01B00F90;
-        m70.m80.p8 = D_01B00D30;
-        m70.m80.p10 = t17;
-        m70.m80.p14 = D_01B00CD0;
-        func_01B197B8(&m70.m80.p0);
-        m70.b.p0 = p5600;
-        m70.b.b5 = D_01B00964;
-        func_01B19840(&m70);
-        m70.p.p4 = D_01B00F90;
-        m70.p.p0 = &D_01B00FF0;
-        func_01B17A08(&m70);
-        D_01B00FF0.f20 = 0.0f;
-        D_01B00FF0.f24 = 0.0f;
-        D_01B00FF0.f28 = 0.0f;
-        D_01B00FF0.f2C = 1.0f;
-        m70.p.p0 = D_01B01020;
-        m70.p.p4 = D_01B00F90;
-        func_01B17A08(&m70);
-        m70.p.p0 = p4af0;
-        m70.p.p4 = D_01B01020 + 0x20;
-        func_01B136B8(&m70);
-        m70.p.p4 = D_01B00F90;
-        m70.p.p0 = &D_01B01050;
-        func_01B18B00(&m70);
-        m70.p.pC = &D_01B00FF0;
-        m70.p.p10 = &D_01B01050;
-        D_01B01050.w20 = 0;
-        D_01B01050.w24 = 0;
-        D_01B01050.w28 = 0;
-        m70.p.p14 = D_01B01020;
-        m70.p.p0 = D_01B01080;
-        m70.p.p4 = D_01B00F90;
-        m70.p.p8 = p5600;
-        func_01B197B8(&m70);
-        m70.b.p0 = D_01B01080;
-        m70.b.b5 = D_01B00964;
-        func_01B19840(&m70);
-        m70.p.p4 = D_01B01080;
-        m70.p.p0 = p4af0;
-        func_01B138B0(&m70);
+        work.withVector.command.p.pC = translation;
+        work.withVector.command.p.p0 = p5600;
+        work.withVector.command.p.p4 = D_01B00F90;
+        work.withVector.command.p.p8 = D_01B00D30;
+        work.withVector.command.p.p10 = rotationNode;
+        work.withVector.command.p.p14 = D_01B00CD0;
+        func_01B197B8(&work.withVector.command);
+        work.first.b.p0 = p5600;
+        work.first.b.b5 = D_01B00964;
+        func_01B19840(&work.first);
+        work.first.p.p4 = D_01B00F90;
+        work.first.p.p0 = &D_01B00FF0;
+        func_01B17A08(&work.first);
+        D_01B00FF0.vector[0] = 0.0f;
+        D_01B00FF0.vector[1] = 0.0f;
+        D_01B00FF0.vector[2] = 0.0f;
+        D_01B00FF0.vector[3] = 1.0f;
+        work.first.p.p0 = D_01B01020;
+        work.first.p.p4 = D_01B00F90;
+        func_01B17A08(&work.first);
+        work.first.p.p0 = p4af0;
+        work.first.p.p4 = D_01B01020 + 0x20;
+        func_01B136B8(&work.first);
+        work.first.p.p4 = D_01B00F90;
+        work.first.p.p0 = &D_01B01050;
+        func_01B18B00(&work.first);
+        work.first.p.pC = &D_01B00FF0;
+        work.first.p.p10 = &D_01B01050;
+        D_01B01050.angles[0] = 0;
+        D_01B01050.angles[1] = 0;
+        D_01B01050.angles[2] = 0;
+        work.first.p.p14 = D_01B01020;
+        work.first.p.p0 = D_01B01080;
+        work.first.p.p4 = D_01B00F90;
+        work.first.p.p8 = p5600;
+        func_01B197B8(&work.first);
+        work.first.b.p0 = D_01B01080;
+        work.first.b.b5 = D_01B00964;
+        func_01B19840(&work.first);
+        work.first.p.p4 = D_01B01080;
+        work.first.p.p0 = p4af0;
+        func_01B138B0(&work.first);
         mA0 = p4af0;
         func_01B13648(&mA0);
         func_001CE050(D_01B00B90, 0xD8);
         func_00110A88(p4af0->w58, 0);
-        m70.m80.p4 = D_01B00F90;
-        m70.m80.p8 = p5600;
-        m70.m80.p0 = &D_01B04D20;
-        func_01B18468(&m70.m80.p0);
-        D_01B04D20.f34 = -14.0f;
-        m70.m80pf.p4 = D_01B00F90;
-        m70.m80pf.f8 = 700.0f;
-        m70.m80pf.p0 = &D_01B043B0;
-        func_01B11168(&m70.m80.p0);
-        m70.m80.p0 = &D_01B043B0;
-        m70.m80.p4 = 0;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80.p4 = &D_01B04D20;
-        m70.m80.p0 = &D_01B043B0;
-        func_01B10CE8(&m70.m80.p0);
-        m70.f[1] = -16.0f;
-        m70.f[2] = -4.0f;
-        m70.f[3] = 1.0f;
-        m70.f[0] = 0.0f;
-        func_002DCE08(&m70, D_01B05600 + 0xA0, &m70);
-        m70.m80.p4 = &m70;
-        m70.m80.p0 = &D_01B043B0;
-        func_01B10D28(&m70.m80.p0);
-        m70.m80.p4 = &m70;
-        m70.f[0] = 10.0f;
-        m70.m80.p0 = &D_01B043B0;
-        m70.f[1] = 0.0f;
-        m70.f[2] = 0.0f;
-        func_01B10F88(&m70.m80.p0);
+        work.withVector.command.p.p4 = D_01B00F90;
+        work.withVector.command.p.p8 = p5600;
+        work.withVector.command.p.p0 = &D_01B04C80[2];
+        func_01B18468(&work.withVector.command);
+        D_01B04C80[2].position[1] = -14.0f;
+        work.withVector.command.pointerFloats.p4 = D_01B00F90;
+        work.withVector.command.pointerFloats.f8 = 700.0f;
+        work.withVector.command.pointerFloats.p0 = &D_01B043B0;
+        func_01B11168(&work.withVector.command);
+        work.withVector.command.p.p0 = &D_01B043B0;
+        work.withVector.command.p.p4 = 0;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.p.p4 = &D_01B04C80[2];
+        work.withVector.command.p.p0 = &D_01B043B0;
+        func_01B10CE8(&work.withVector.command);
+        work.withVector.vector[1] = -16.0f;
+        work.withVector.vector[2] = -4.0f;
+        work.withVector.vector[3] = 1.0f;
+        work.withVector.vector[0] = 0.0f;
+        func_002DCE08(work.withVector.vector, p5600->matrix, work.withVector.vector);
+        work.withVector.command.p.p4 = work.withVector.vector;
+        work.withVector.command.p.p0 = &D_01B043B0;
+        func_01B10D28(&work.withVector.command);
+        work.withVector.command.p.p4 = work.withVector.vector;
+        work.withVector.vector[0] = 10.0f;
+        work.withVector.command.p.p0 = &D_01B043B0;
+        work.withVector.vector[1] = 0.0f;
+        work.withVector.vector[2] = 0.0f;
+        func_01B10F88(&work.withVector.command);
         if (func_001AF358() != 0x02370000) {
             list = func_001E4F58(0x10, &cntA4);
             for (i = 0; i < cntA4; i++, list++) {
@@ -407,39 +388,39 @@ void ovl_09114_b778(ArgB778 *update)
                 }
             }
         }
-        s6->w38 = 0;
-        s6->state++;
+        controller->w38 = 0;
+        controller->state++;
     }
     case 151:
         vec40[1] = -1.0f;
         vec40[2] = -50.0f;
         vec40[0] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600 + 0xA0, vec40);
-        m70.m80.p4 = vec40;
-        m70.m80.p0 = p43b0;
-        func_01B10D48(&m70.m80.p0);
-        m70.m80f.p0 = p43b0;
-        m70.m80f.f4 = 0.985f;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80.p0 = p4280;
-        m70.m80.p4 = D_01B00FB0;
-        func_01B10838(&m70.m80.p0);
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        work.withVector.command.p.p4 = vec40;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D48(&work.withVector.command);
+        work.withVector.command.floats.p0 = p43b0;
+        work.withVector.command.floats.f4 = 0.985f;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.p.p0 = p4280;
+        work.withVector.command.p.p4 = D_01B00FB0;
+        func_01B10838(&work.withVector.command);
         D_01B04280.f20 = 1.0f;
         D_01B04280.b1C = 0;
         D_01B04280.w24 = 0;
-        m70.m80b.p0 = p43b0;
-        m70.m80b.b5 = D_01B00964;
-        func_01B11280(&m70.m80.p0);
-        s6->w38 = 0;
-        s6->state++;
+        work.withVector.command.flags.p0 = p43b0;
+        work.withVector.command.flags.b5 = D_01B00964;
+        func_01B11280(&work.withVector.command);
+        controller->w38 = 0;
+        controller->state++;
         break;
 
     case 152: {
-        s32 v = (s32)(((float)(70 - s6->w38) / 70.0f) * 110.0f);
+        s32 v = (s32)(((float)(70 - controller->w38) / 70.0f) * 110.0f);
         D_01B04280.b1C = (s8)v;
         if ((u8)v == 0) {
-            s6->state++;
+            controller->state++;
         }
         break;
     }
@@ -447,39 +428,39 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 160:
-        s6->state = 161;
-        s6->w38 = 0;
+        controller->state = 161;
+        controller->w38 = 0;
         break;
 
     case 161:
-        if (s6->w38 >= 25) {
-            m70.m80.p0 = p4a90;
-            m70.m80.p4 = D_01B00FB0;
-            func_01B12918(&m70.m80.p0);
+        if (controller->w38 >= 25) {
+            work.withVector.command.p.p0 = p4a90;
+            work.withVector.command.p.p4 = D_01B00FB0;
+            func_01B12918(&work.withVector.command);
             p4a90->f30 = 255.0f;
             p4a90->f2C = 128.0f;
-            m70.m80fw.p0 = p4a90;
-            m70.m80fw.f4 = 1.0f / 30.0f;
+            work.withVector.command.floatMode.p0 = p4a90;
+            work.withVector.command.floatMode.f4 = 1.0f / 30.0f;
             p4a90->f28 = 255.0f;
             p4a90->f24 = 255.0f;
             p4a90->f20 = 255.0f;
             p4a90->f38 = 255.0f;
             p4a90->f34 = 255.0f;
             p4a90->w3C = 0;
-            m70.m80fw.w8 = 1;
-            func_01B12B70(&m70.m80.p0);
+            work.withVector.command.floatMode.w8 = 1;
+            func_01B12B70(&work.withVector.command);
             vec40[0] = -45.0f;
             vec40[1] = -30.0f;
             vec40[2] = -43.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-            m70.m80.p4 = vec40;
-            m70.m80.p0 = p43b0;
-            func_01B10D48(&m70.m80.p0);
-            m70.m80.p4 = 0;
-            m70.m80.p0 = p43b0;
-            func_01B10DA0(&m70.m80.p0);
-            s6->state = 200;
+            func_002DCE08(vec40, p5600->matrix, vec40);
+            work.withVector.command.p.p4 = vec40;
+            work.withVector.command.p.p0 = p43b0;
+            func_01B10D48(&work.withVector.command);
+            work.withVector.command.p.p4 = 0;
+            work.withVector.command.p.p0 = p43b0;
+            func_01B10DA0(&work.withVector.command);
+            controller->state = 200;
         }
         break;
 
@@ -487,68 +468,68 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 200:
-        m70.m80.p0 = p51e0;
-        m70.m80.p4 = D_01B00F90;
-        func_01B18B00(&m70.m80.p0);
-        p51e0->w20 = 0;
-        p51e0->w24 = 0x6000;
-        p51e0->w28 = 0;
-        m70.m80.p0 = p5060;
-        m70.m80.p4 = D_01B00F90;
-        func_01B17A08(&m70.m80.p0);
-        m70.m80.pC = p5060;
-        m70.m80.p8 = p5600;
-        m70.m80.p10 = p51e0;
-        m70.m80.p14 = D_01B00CD0;
-        p5060->f20 = 0.0f;
-        p5060->f24 = 0.0f;
-        p5060->f28 = 0.0f;
-        p5060->f2C = 1.0f;
-        m70.m80.p0 = p5b40;
-        m70.m80.p4 = D_01B00F90;
-        func_01B197B8(&m70.m80.p0);
-        m70.m80.p4 = D_01B00F90;
+        work.withVector.command.p.p0 = p51e0;
+        work.withVector.command.p.p4 = D_01B00F90;
+        func_01B18B00(&work.withVector.command);
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0x6000;
+        p51e0->angles[2] = 0;
+        work.withVector.command.p.p0 = p5060;
+        work.withVector.command.p.p4 = D_01B00F90;
+        func_01B17A08(&work.withVector.command);
+        work.withVector.command.p.pC = p5060;
+        work.withVector.command.p.p8 = p5600;
+        work.withVector.command.p.p10 = p51e0;
+        work.withVector.command.p.p14 = D_01B00CD0;
+        p5060->vector[0] = 0.0f;
+        p5060->vector[1] = 0.0f;
+        p5060->vector[2] = 0.0f;
+        p5060->vector[3] = 1.0f;
+        work.withVector.command.p.p0 = p5b40;
+        work.withVector.command.p.p4 = D_01B00F90;
+        func_01B197B8(&work.withVector.command);
+        work.withVector.command.p.p4 = D_01B00F90;
         p5b40->b14C = 2;
-        m70.m80.p8 = p5b40;
-        m70.m80.p0 = p4d70;
-        func_01B18468(&m70.m80.p0);
-        p4d70->f34 = -10.0f;
-        p4d70->f38 = 120.0f;
-        p4d70->f3C = 1.0f;
-        m70.m80.p4 = p4d70;
-        p4d70->f30 = 0.0f;
-        m70.m80.p0 = p43b0;
-        func_01B10D08(&m70.m80.p0);
-        m70.m80.p4 = vec60;
+        work.withVector.command.p.p8 = p5b40;
+        work.withVector.command.p.p0 = p4d70;
+        func_01B18468(&work.withVector.command);
+        p4d70->position[1] = -10.0f;
+        p4d70->position[2] = 120.0f;
+        p4d70->position[3] = 1.0f;
+        work.withVector.command.p.p4 = p4d70;
+        p4d70->position[0] = 0.0f;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D08(&work.withVector.command);
+        work.withVector.command.p.p4 = vec60;
         vec60[2] = 0xE000;
         vec60[0] = 0;
         vec40[0] = 0.0f;
         vec60[1] = 0;
         vec40[1] = 0.0f;
         vec40[2] = 0.98f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p8 = vec40;
-        m70.m80.pC = 0;
-        func_01B10DB8(&m70.m80.p0);
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p8 = vec40;
+        work.withVector.command.p.pC = 0;
+        func_01B10DB8(&work.withVector.command);
         vec50[0] = 0.98f;
         vec40[0] = 160.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        m70.m80.p8 = vec50;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
+        work.withVector.command.p.p8 = vec50;
         vec40[1] = 0.0f;
         vec50[1] = 0.0f;
-        m70.m80.pC = 0;
-        func_01B10FB8(&m70.m80.p0);
-        s6->f1C = 3.0f;
-        s6->state++;
+        work.withVector.command.p.pC = 0;
+        func_01B10FB8(&work.withVector.command);
+        controller->f1C = 3.0f;
+        controller->state++;
         break;
 
     case 201:
-        p4d70->f38 -= s6->f1C;
-        s6->f1C *= 0.975f;
-        if (p4d70->f38 <= 23.0f) {
-            p4d70->f38 = 23.0f;
-            s6->state = 202;
+        p4d70->position[2] -= controller->f1C;
+        controller->f1C *= 0.975f;
+        if (p4d70->position[2] <= 23.0f) {
+            p4d70->position[2] = 23.0f;
+            controller->state = 202;
         }
         break;
 
@@ -556,23 +537,23 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 180:
-        s6->state = 181;
+        controller->state = 181;
         break;
 
     case 181:
         break;
 
     case 410:
-        m70.m80.p0 = p4330;
-        m70.m80.p4 = D_01B00FB0;
-        m70.m80.p8 = D_01B00CA0;
-        m70.m80.pC = D_01B00D30;
-        func_01B121D0(&m70.m80.p0);
+        work.withVector.command.p.p0 = p4330;
+        work.withVector.command.p.p4 = D_01B00FB0;
+        work.withVector.command.p.p8 = D_01B00CA0;
+        work.withVector.command.p.pC = D_01B00D30;
+        func_01B121D0(&work.withVector.command);
         p4330->f30 = 128.0f;
         p4330->f3C = 90.0f;
-        m70.m80pf.p0 = p4330;
-        m70.m80pf.f8 = 0.1f;
-        m70.m80pf.fC = 1.0f;
+        work.withVector.command.pointerFloats.p0 = p4330;
+        work.withVector.command.pointerFloats.f8 = 0.1f;
+        work.withVector.command.pointerFloats.fC = 1.0f;
         p4330->f28 = 128.0f;
         p4330->f24 = 128.0f;
         p4330->f20 = 128.0f;
@@ -581,131 +562,130 @@ void ovl_09114_b778(ArgB778 *update)
         p4330->f34 = 128.0f;
         p4330->f60 = 1.0f;
         p4330->f64 = 1.0f;
-        m70.m80pf.p4 = 0;
-        func_01B12890(&m70.m80.p0);
-        s6->w38 = 0;
-        s6->state++;
+        work.withVector.command.pointerFloats.p4 = 0;
+        func_01B12890(&work.withVector.command);
+        controller->w38 = 0;
+        controller->state++;
         break;
 
     case 411:
-        if (s6->w38 >= 10) {
+        if (controller->w38 >= 10) {
             vec40[0] = -200.0f;
             vec40[1] = -20.0f;
             vec50[1] = 0.98f;
-            m70.m80.p8 = vec50;
+            work.withVector.command.p.p8 = vec50;
             vec50[0] = 0.98f;
-            m70.m80.p0 = p43b0;
-            m70.m80.p4 = vec40;
-            m70.m80.pC = 0;
-            func_01B10FB8(&m70.m80.p0);
+            work.withVector.command.p.p0 = p43b0;
+            work.withVector.command.p.p4 = vec40;
+            work.withVector.command.p.pC = 0;
+            func_01B10FB8(&work.withVector.command);
             vec60[2] = 0x2000;
             vec40[2] = 0.025f;
-            m70.m80.p4 = vec60;
-            m70.m80.p8 = vec40;
-            m70.m80w.wC = 1;
+            work.withVector.command.p.p4 = vec60;
+            work.withVector.command.p.p8 = vec40;
+            work.withVector.command.integers.wC = 1;
             vec60[0] = 0;
             vec40[0] = 0.0f;
             vec60[1] = 0;
             vec40[1] = 0.0f;
-            m70.m80.p0 = p43b0;
-            func_01B10DB8(&m70.m80.p0);
-            m70.m80.p4 = 0;
-            m70.m80.p0 = p43b0;
-            func_01B10DA0(&m70.m80.p0);
-            s6->state++;
+            work.withVector.command.p.p0 = p43b0;
+            func_01B10DB8(&work.withVector.command);
+            work.withVector.command.p.p4 = 0;
+            work.withVector.command.p.p0 = p43b0;
+            func_01B10DA0(&work.withVector.command);
+            controller->state++;
         }
         break;
 
     case 412:
-        if (s6->w38 >= 25) {
-            s6->w3C = 0x10;
-            s6->state++;
-            s6->f1C = 0.0f;
+        if (controller->w38 >= 25) {
+            controller->w3C = 0x10;
+            controller->state++;
+            controller->f1C = 0.0f;
         }
     case 413:
-        s6->f1C += 0.05f;
-        if (p4d70->f38 < 30.0f) {
-            p4d70->f38 += s6->f1C;
+        controller->f1C += 0.05f;
+        if (p4d70->position[2] < 30.0f) {
+            p4d70->position[2] += controller->f1C;
         }
-        s6->w3C += 8;
-        p51e0->w24 += s6->w3C;
+        controller->w3C += 8;
+        p51e0->angles[1] += controller->w3C;
         break;
 
     case 400:
-        s6->state = 401;
-        s6->w38 = 0;
+        controller->state = 401;
+        controller->w38 = 0;
     case 401:
-        if (s6->w38 >= 4) {
-            Msg70 *m = &m70;
-            m70.m80pf.p0 = p4330;
-            m->m80pf.f8 = 0.05f;
-            m->m80pf.fC = 1.0f;
+        if (controller->w38 >= 4) {
+            work.withVector.command.pointerFloats.p0 = p4330;
+            work.withVector.command.pointerFloats.f8 = 0.05f;
+            work.withVector.command.pointerFloats.fC = 1.0f;
             p4330->f3C = 0.0f;
-            m70.m80pf.p4 = 0;
-            func_01B12890(&m->m80.p0);
-            s6->state++;
+            work.withVector.command.pointerFloats.p4 = 0;
+            func_01B12890(&work.withVector.command);
+            controller->state++;
         }
     case 402:
-        s6->f1C += 0.05f;
-        if (p4d70->f38 < 30.0f) {
-            p4d70->f38 += s6->f1C;
+        controller->f1C += 0.05f;
+        if (p4d70->position[2] < 30.0f) {
+            p4d70->position[2] += controller->f1C;
         }
-        s6->w3C += 8;
-        if (p51e0->w20 >= -0x7FF) {
-            p51e0->w20 -= s6->w3C;
+        controller->w3C += 8;
+        if (p51e0->angles[0] >= -0x7FF) {
+            p51e0->angles[0] -= controller->w3C;
         }
-        if (p51e0->w24 < 0x5800) {
-            p51e0->w24 += s6->w3C;
+        if (p51e0->angles[1] < 0x5800) {
+            p51e0->angles[1] += controller->w3C;
         }
         break;
 
     case 700: {
-        u8 *mat56a0 = (u8 *)p5b40 - 0x4A0;
+        float (*mat56a0)[4] = p5600->matrix;
         D_01B04280.f20 = 1.0f;
-        m70.m80w.w4 = 0;
+        work.withVector.command.integers.w4 = 0;
         D_01B04280.b1C = 0;
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w8 = 1;
-        func_01B11120(&m70.m80.p0);
-        m70.m80w.w4 = 1;
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w8 = 0;
-        func_01B11120(&m70.m80.p0);
+        work.withVector.command.integers.p0 = p43b0;
+        work.withVector.command.integers.w8 = 1;
+        func_01B11120(&work.withVector.command);
+        work.withVector.command.integers.w4 = 1;
+        work.withVector.command.integers.p0 = p43b0;
+        work.withVector.command.integers.w8 = 0;
+        func_01B11120(&work.withVector.command);
         p43b0->w130 &= ~8;
         vec40[0] = 30.0f;
         vec40[1] = -9.0f;
         vec40[2] = -25.0f;
         vec40[3] = 0.0f;
         func_002DCE08(vec40, mat56a0, vec40);
-        func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10D48(&m70.m80.p0);
-        m70.m80.p4 = 0;
-        m70.m80.p0 = p43b0;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80.p4 = 0;
-        m70.m80.p0 = p43b0;
-        func_01B10D08(&m70.m80.p0);
-        m70.m80.p4 = 0;
-        m70.m80.p0 = p43b0;
-        func_01B10CE8(&m70.m80.p0);
+        func_002DD020(vec40, D_01B04C80[0].base, vec40);
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
+        func_01B10D48(&work.withVector.command);
+        work.withVector.command.p.p4 = 0;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.p.p4 = 0;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D08(&work.withVector.command);
+        work.withVector.command.p.p4 = 0;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10CE8(&work.withVector.command);
         vec40[0] = 0.0f;
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
         vec40[3] = 0.0f;
         func_002DCE08(vec40, mat56a0, vec40);
-        func_002DD020(vec40, (u8 *)p4d70 - 0x80, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10D68(&m70.m80.p0);
+        func_002DD020(vec40, D_01B04C80[1].base, vec40);
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
+        func_01B10D68(&work.withVector.command);
         vec40[0] = 60.0f;
         vec40[1] = -10.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
         vec40[2] = 0.0f;
-        func_01B10F88(&m70.m80.p0);
-        s6->state++;
+        func_01B10F88(&work.withVector.command);
+        controller->state++;
         break;
     }
 
@@ -717,27 +697,27 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[2] = -70.0f;
         vec40[1] = 0.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-        func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10D48(&m70.m80.p0);
-        m70.m80f.p0 = p43b0;
-        m70.m80f.f4 = 0.95f;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80f.p0 = p43b0;
-        m70.m80f.f4 = 400.0f;
-        m70.m80f.f8 = 0.95f;
-        m70.m80.pC = 0;
-        func_01B110D8(&m70.m80.p0);
-        s6->state++;
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        func_002DD020(vec40, D_01B04C80[0].base, vec40);
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
+        func_01B10D48(&work.withVector.command);
+        work.withVector.command.floats.p0 = p43b0;
+        work.withVector.command.floats.f4 = 0.95f;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.floats.p0 = p43b0;
+        work.withVector.command.floats.f4 = 400.0f;
+        work.withVector.command.floats.f8 = 0.95f;
+        work.withVector.command.p.pC = 0;
+        func_01B110D8(&work.withVector.command);
+        controller->state++;
         break;
 
     case 703:
         break;
 
     case 704:
-        s6->state = 705;
+        controller->state = 705;
         break;
 
     case 705:
@@ -748,267 +728,266 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[1] = -14.0f;
         vec40[2] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-        m70.m80pf.p4 = vec40;
-        m70.m80pf.f8 = 0.01f;
-        m70.m80pf.p0 = p43b0;
-        func_01B11078(&m70.m80.p0);
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        work.withVector.command.pointerFloats.p4 = vec40;
+        work.withVector.command.pointerFloats.f8 = 0.01f;
+        work.withVector.command.pointerFloats.p0 = p43b0;
+        func_01B11078(&work.withVector.command);
         p5b40->b14C = 3;
-        p5060->f24 = -14.0f;
-        p5060->f28 = 0.0f;
-        p4d70->f38 = 50.0f;
-        p4d70->f3C = 1.0f;
-        p5060->f20 = 0.0f;
-        p51e0->w20 = 0x1400;
-        p51e0->w24 = 0x1000;
-        p51e0->w28 = 0;
-        p4d70->f30 = 0.0f;
-        p4d70->f34 = 0.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = 0;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80.p4 = p4d70;
-        m70.m80.p0 = p43b0;
-        func_01B10D08(&m70.m80.p0);
-        m70.m80.p4 = vec40;
+        p5060->vector[1] = -14.0f;
+        p5060->vector[2] = 0.0f;
+        p4d70->position[2] = 50.0f;
+        p4d70->position[3] = 1.0f;
+        p5060->vector[0] = 0.0f;
+        p51e0->angles[0] = 0x1400;
+        p51e0->angles[1] = 0x1000;
+        p51e0->angles[2] = 0;
+        p4d70->position[0] = 0.0f;
+        p4d70->position[1] = 0.0f;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = 0;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.p.p4 = p4d70;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D08(&work.withVector.command);
+        work.withVector.command.p.p4 = vec40;
         vec40[0] = -2000.0f;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
-        m70.m80.p0 = p43b0;
-        func_01B10F88(&m70.m80.p0);
-        s6->f1C = -100.0f;
-        s6->state++;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10F88(&work.withVector.command);
+        controller->f1C = -100.0f;
+        controller->state++;
     case 171:
-        s6->state++;
+        controller->state++;
     case 172:
-        m70.m80.p4 = vec40;
-        p51e0->w24 += 0x60;
-        vec40[0] = s6->f1C;
-        m70.m80.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
+        p51e0->angles[1] += 0x60;
+        vec40[0] = controller->f1C;
+        work.withVector.command.p.p0 = p43b0;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
-        func_01B10F88(&m70.m80.p0);
-        s6->f1C = (s6->f1C + 3.0f) - 1.0f;
-        p4d70->f38 -= 0.45f;
+        func_01B10F88(&work.withVector.command);
+        controller->f1C = (controller->f1C + 3.0f) - 1.0f;
+        p4d70->position[2] -= 0.45f;
         break;
 
     case 1000: {
-        u8 *t18 = (u8 *)p4d70 - 0xC0;
-        m70.m80w.w4 = 0;
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w8 = 1;
-        func_01B11120(&m70.m80.p0);
-        m70.m80w.w4 = 1;
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w8 = 0;
-        func_01B11120(&m70.m80.p0);
+        float *t18 = D_01B04C80[0].position;
+        work.withVector.command.integers.w4 = 0;
+        work.withVector.command.integers.p0 = p43b0;
+        work.withVector.command.integers.w8 = 1;
+        func_01B11120(&work.withVector.command);
+        work.withVector.command.integers.w4 = 1;
+        work.withVector.command.integers.p0 = p43b0;
+        work.withVector.command.integers.w8 = 0;
+        func_01B11120(&work.withVector.command);
         p43b0->w130 &= ~8;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = 0;
-        func_01B10CE8(&m70.m80.p0);
-        func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, t18);
-        m70.m80.p4 = 0;
-        m70.m80.p0 = p43b0;
-        func_01B10D88(&m70.m80.p0);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10D68(&m70.m80.p0);
-        func_002DD0B0(&p5060->f20, t18);
-        p51e0->w28 = 0;
-        p4d70->f30 = 15.0f;
-        p4d70->f34 = -7.5f;
-        p4d70->f38 = -22.5f;
-        p4d70->f3C = 1.0f;
-        p51e0->w20 = 0;
-        p51e0->w24 = 0;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = 0;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80.p4 = p4d70;
-        m70.m80.p0 = p43b0;
-        func_01B10D08(&m70.m80.p0);
-        m70.m80.p0 = p43b0;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = 0;
+        func_01B10CE8(&work.withVector.command);
+        func_002DCE08(vec40, p5600->matrix, t18);
+        work.withVector.command.p.p4 = 0;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D88(&work.withVector.command);
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = vec40;
+        func_01B10D68(&work.withVector.command);
+        func_002DD0B0(p5060->vector, t18);
+        p51e0->angles[2] = 0;
+        p4d70->position[0] = 15.0f;
+        p4d70->position[1] = -7.5f;
+        p4d70->position[2] = -22.5f;
+        p4d70->position[3] = 1.0f;
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = 0;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.p.p4 = p4d70;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D08(&work.withVector.command);
+        work.withVector.command.p.p0 = p43b0;
         vec40[0] = 160.0f;
-        m70.m80.p4 = vec40;
+        work.withVector.command.p.p4 = vec40;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
-        func_01B10F88(&m70.m80.p0);
-        s6->f1C = 0.05f;
-        s6->w38 = 0;
-        s6->state++;
+        func_01B10F88(&work.withVector.command);
+        controller->f1C = 0.05f;
+        controller->w38 = 0;
+        controller->state++;
         break;
     }
 
     case 1001:
-        s6->state = 1002;
+        controller->state = 1002;
     case 1002:
-        if (s6->w38 >= 10) {
+        if (controller->w38 >= 10) {
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
-            m70.m80pf.p0 = p4330;
-            m70.m80pf.f8 = 0.05f;
-            m70.m80pf.fC = 1.0f;
-            m70.m80pf.p4 = 0;
-            func_01B12890(&m70.m80.p0);
-            s6->state++;
+            work.withVector.command.pointerFloats.p0 = p4330;
+            work.withVector.command.pointerFloats.f8 = 0.05f;
+            work.withVector.command.pointerFloats.fC = 1.0f;
+            work.withVector.command.pointerFloats.p4 = 0;
+            func_01B12890(&work.withVector.command);
+            controller->state++;
         }
     case 1003:
-        s6->f1C += 1.0f;
-        p4d70->f30 += 2.0f;
-        p4d70->f34 += 1.5f;
-        p4d70->f38 -= 2.5f;
-        if (s6->w38 >= 30) {
-            s6->state++;
+        controller->f1C += 1.0f;
+        p4d70->position[0] += 2.0f;
+        p4d70->position[1] += 1.5f;
+        p4d70->position[2] -= 2.5f;
+        if (controller->w38 >= 30) {
+            controller->state++;
         }
     case 1004:
-        func_002DD0B0(vec40, p4c80 + 0x30);
+        func_002DD0B0(vec40, D_01B04C80[0].position);
         vec40[2] += 2.0f;
-        vec40[1] -= s6->f1C;
-        func_002DCE08(vec40, p5600 + 0xA0, vec40);
-        m70.m80.p4 = vec40;
-        m70.m80.p0 = p43b0;
-        func_01B10D68(&m70.m80.p0);
+        vec40[1] -= controller->f1C;
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        work.withVector.command.p.p4 = vec40;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D68(&work.withVector.command);
         break;
 
     case 800:
-        s6->state = 801;
+        controller->state = 801;
         break;
 
     case 801:
         break;
 
     case 900:
-        m70.m80pf.p0 = p4330;
+        work.withVector.command.pointerFloats.p0 = p4330;
         p4330->f3C = 0.0f;
-        m70.m80pf.p4 = 0;
-        m70.m80pf.f8 = 1.0f;
-        m70.m80pf.fC = 1.0f;
-        func_01B12890(&m70.m80.p0);
+        work.withVector.command.pointerFloats.p4 = 0;
+        work.withVector.command.pointerFloats.f8 = 1.0f;
+        work.withVector.command.pointerFloats.fC = 1.0f;
+        func_01B12890(&work.withVector.command);
         vec40[0] = -2.0f;
         vec40[1] = -20.0f;
         vec40[2] = -70.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-        m70.m80pf.p0 = p43b0;
-        m70.m80pf.f8 = 0.01f;
-        m70.m80pf.p4 = vec40;
-        func_01B11078(&m70.m80.p0);
-        p5060->f28 = -70.0f;
-        p5060->f20 = -7.0f;
-        p5060->f24 = -10.0f;
-        p51e0->w28 = 0;
-        p4d70->f38 = 130.0f;
-        p4d70->f3C = 1.0f;
-        p51e0->w20 = 0;
-        p51e0->w24 = 0;
-        p4d70->f30 = 0.0f;
-        p4d70->f34 = 0.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = 0;
-        func_01B10DA0(&m70.m80.p0);
-        m70.m80.p4 = p4d70;
-        m70.m80.p0 = p43b0;
-        func_01B10D08(&m70.m80.p0);
-        m70.m80.p4 = vec40;
-        m70.m80.p8 = vec50;
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        work.withVector.command.pointerFloats.p0 = p43b0;
+        work.withVector.command.pointerFloats.f8 = 0.01f;
+        work.withVector.command.pointerFloats.p4 = vec40;
+        func_01B11078(&work.withVector.command);
+        p5060->vector[2] = -70.0f;
+        p5060->vector[0] = -7.0f;
+        p5060->vector[1] = -10.0f;
+        p51e0->angles[2] = 0;
+        p4d70->position[2] = 130.0f;
+        p4d70->position[3] = 1.0f;
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0;
+        p4d70->position[0] = 0.0f;
+        p4d70->position[1] = 0.0f;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.p4 = 0;
+        func_01B10DA0(&work.withVector.command);
+        work.withVector.command.p.p4 = p4d70;
+        work.withVector.command.p.p0 = p43b0;
+        func_01B10D08(&work.withVector.command);
+        work.withVector.command.p.p4 = vec40;
+        work.withVector.command.p.p8 = vec50;
         vec40[0] = 0.0f;
         vec40[1] = 0.0f;
         vec50[0] = 0.0f;
         vec50[1] = 0.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.pC = 0;
-        func_01B10FB8(&m70.m80.p0);
-        m70.m80f.p0 = p43b0;
-        m70.m80f.f4 = 400.0f;
-        m70.m80.p8 = 0;
-        m70.m80.pC = 0;
-        func_01B110D8(&m70.m80.p0);
-        s6->w38 = 0;
-        s6->state++;
+        work.withVector.command.p.p0 = p43b0;
+        work.withVector.command.p.pC = 0;
+        func_01B10FB8(&work.withVector.command);
+        work.withVector.command.floats.p0 = p43b0;
+        work.withVector.command.floats.f4 = 400.0f;
+        work.withVector.command.p.p8 = 0;
+        work.withVector.command.p.pC = 0;
+        func_01B110D8(&work.withVector.command);
+        controller->w38 = 0;
+        controller->state++;
         break;
 
     case 901:
-        p4d70->f38 -= 1.2f;
-        if (s6->w38 >= 70) {
+        p4d70->position[2] -= 1.2f;
+        if (controller->w38 >= 70) {
             vec40[0] = -12.0f;
             vec40[1] = -25.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-            m70.m80pf.p4 = vec40;
-            m70.m80pf.f8 = 0.01f;
-            m70.m80pf.p0 = p43b0;
-            func_01B11078(&m70.m80.p0);
-            m70.m80f.f4 = 800.0f;
-            p5060->f28 = -70.0f;
-            p5060->f24 = -5.0f;
-            p51e0->w24 = 0x4400;
-            p4d70->f38 = 35.0f;
-            p4d70->f3C = 1.0f;
-            p5060->f20 = 0.0f;
-            p51e0->w28 = 0;
-            p51e0->w20 = 0;
-            p4d70->f30 = 0.0f;
-            p4d70->f34 = 0.0f;
-            m70.m80.p0 = p43b0;
-            m70.m80.p8 = 0;
-            m70.m80.pC = 0;
-            func_01B110D8(&m70.m80.p0);
-            m70.m80w.p0 = p43b0;
-            m70.m80w.w4 = -0x800;
-            func_01B10F48(&m70.m80.p0);
+            func_002DCE08(vec40, p5600->matrix, vec40);
+            work.withVector.command.pointerFloats.p4 = vec40;
+            work.withVector.command.pointerFloats.f8 = 0.01f;
+            work.withVector.command.pointerFloats.p0 = p43b0;
+            func_01B11078(&work.withVector.command);
+            work.withVector.command.floats.f4 = 800.0f;
+            p5060->vector[2] = -70.0f;
+            p5060->vector[1] = -5.0f;
+            p51e0->angles[1] = 0x4400;
+            p4d70->position[2] = 35.0f;
+            p4d70->position[3] = 1.0f;
+            p5060->vector[0] = 0.0f;
+            p51e0->angles[2] = 0;
+            p51e0->angles[0] = 0;
+            p4d70->position[0] = 0.0f;
+            p4d70->position[1] = 0.0f;
+            work.withVector.command.p.p0 = p43b0;
+            work.withVector.command.p.p8 = 0;
+            work.withVector.command.p.pC = 0;
+            func_01B110D8(&work.withVector.command);
+            work.withVector.command.integers.p0 = p43b0;
+            work.withVector.command.integers.w4 = -0x800;
+            func_01B10F48(&work.withVector.command);
             p4330->f3C = 80.0f;
             p4330->f64 = 0.95f;
-            p4330->p70 = p4cd0;
-            m70.m80pf.p0 = p4330;
-            m70.m80pf.f8 = 1.0f / 45.0f;
-            m70.m80pf.fC = 1.0f;
+            p4330->p70 = &D_01B04C80[1];
+            work.withVector.command.pointerFloats.p0 = p4330;
+            work.withVector.command.pointerFloats.f8 = 1.0f / 45.0f;
+            work.withVector.command.pointerFloats.fC = 1.0f;
             p4330->f2C = 0.0f;
             p4330->f60 = 1.0f;
-            m70.m80pf.p4 = 0;
-            func_01B12890(&m70.m80.p0);
-            s6->f1C = 0.0f;
-            s6->w38 = 0;
-            s6->state++;
+            work.withVector.command.pointerFloats.p4 = 0;
+            func_01B12890(&work.withVector.command);
+            controller->f1C = 0.0f;
+            controller->w38 = 0;
+            controller->state++;
         }
         break;
 
     case 902:
-        p4d70->f38 += s6->f1C;
-        s6->f1C += 0.1f;
-        if (s6->w38 >= 20) {
-            Msg70 *m = &m70;
+        p4d70->position[2] += controller->f1C;
+        controller->f1C += 0.1f;
+        if (controller->w38 >= 20) {
             vec40[0] = -7.0f;
             vec40[1] = -40.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-            m70.m80pf.p0 = p43b0;
-            m->m80pf.p4 = vec40;
-            m->m80pf.f8 = 1.0f;
-            func_01B11078(&m->m80.p0);
-            s6->state++;
+            func_002DCE08(vec40, p5600->matrix, vec40);
+            work.withVector.command.pointerFloats.p0 = p43b0;
+            work.withVector.command.pointerFloats.p4 = vec40;
+            work.withVector.command.pointerFloats.f8 = 1.0f;
+            func_01B11078(&work.withVector.command);
+            controller->state++;
         }
         break;
 
     case 903:
-        if (s6->w38 >= 65) {
+        if (controller->w38 >= 65) {
             vec40[0] = -7.0f;
             vec40[1] = -20.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (u8 *)p5b40 - 0x4A0, vec40);
-            m70.m80pf.p0 = p43b0;
-            m70.m80pf.p4 = vec40;
-            m70.m80pf.f8 = 0.4f;
-            func_01B11078(&m70.m80.p0);
-            m70.m80pf.p0 = p4330;
-            m70.m80pf.f8 = 0.05f;
-            m70.m80pf.fC = 1.0f;
+            func_002DCE08(vec40, p5600->matrix, vec40);
+            work.withVector.command.pointerFloats.p0 = p43b0;
+            work.withVector.command.pointerFloats.p4 = vec40;
+            work.withVector.command.pointerFloats.f8 = 0.4f;
+            func_01B11078(&work.withVector.command);
+            work.withVector.command.pointerFloats.p0 = p4330;
+            work.withVector.command.pointerFloats.f8 = 0.05f;
+            work.withVector.command.pointerFloats.fC = 1.0f;
             p4330->f3C = 0.0f;
-            m70.m80pf.p4 = 0;
-            func_01B12890(&m70.m80.p0);
-            s6->state++;
+            work.withVector.command.pointerFloats.p4 = 0;
+            func_01B12890(&work.withVector.command);
+            controller->state++;
         }
         break;
 
@@ -1029,6 +1008,6 @@ void ovl_09114_b778(ArgB778 *update)
         break;
     }
 
-    s6->w38++;
-    s6->w34++;
+    controller->w38++;
+    controller->w34++;
 }
