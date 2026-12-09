@@ -1,4 +1,5 @@
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../effect_character.h"
 #include "../../effect_resource_nodes.h"
 
@@ -131,10 +132,7 @@ typedef union {
     } resource70;
     struct {
         u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        s32 w8;
-        u8 bC;
+        CharacterNodeInit characterInit;
     } m70c;
     struct {
         u8 pad00[0x10];
@@ -253,7 +251,7 @@ extern void func_01B13BF8(void *);
 extern void func_01B13CA0(void *);
 extern void func_01B13D80(P5Args *);
 extern void func_01B13E28(void *);
-extern void func_01B13FB0(void *);
+extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14050(void *);
 extern void func_01B14158(void *);
 extern void func_01B16D50(void *);
@@ -434,11 +432,11 @@ retry:
             m60.m70.pC = p4f70;
             m60.m70.p8 = p5600;
             func_01B197B8(&m60.m70.p0);
-            m60.m70c.p4 = D_01B00F70;
-            m60.m70c.p0 = p4b90;
-            m60.m70c.w8 = D_01B00B84;
-            m60.m70c.bC = 0;
-            func_01B13FB0(&m60.m70.p0);
+            m60.m70c.characterInit.parent = D_01B00F70;
+            m60.m70c.characterInit.object = p4b90;
+            m60.m70c.characterInit.characterId = D_01B00B84;
+            m60.m70c.characterInit.flags = 0;
+            func_01B13FB0(&m60.m70c.characterInit);
             m60.m70.p4 = &D_01B05210[4];
             m60.m70.p0 = p4b90;
             func_01B138B0(&m60.m70.p0);

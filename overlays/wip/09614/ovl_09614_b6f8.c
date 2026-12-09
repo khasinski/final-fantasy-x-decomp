@@ -1,5 +1,6 @@
 #include "../../camera_commands.h"
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../transform_node_init.h"
 /* Group 11 effect 09614. State controller at 0x01B0B6F8. */
 #include "../../color_and_scalar_fade.h"
@@ -114,7 +115,7 @@ extern void func_01B12AE8(void *);
 extern void func_01B12E30(void *);
 extern void func_01B12F10(void *);
 extern void func_01B12F48(void *);
-extern void func_01B12FB8(void *);
+extern void func_01B12FB8(CharacterNodeInit *);
 extern void func_01B13090(void *);
 extern void func_01B16A10(void *);
 extern void func_01B16EE0(void *);
@@ -169,12 +170,7 @@ typedef union {
         void *p10;
         void *p14;
     } p;
-    struct {
-        void *p0;
-        void *p4;
-        s32 w8;
-        u8 bC;
-    } c1;
+    CharacterNodeInit characterInit;
     struct {
         void *p0;
         u8 b4;
@@ -247,11 +243,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         Node30 *p4eb0 = p5060 - 9;
         Rot30 *p5120 = p51e0 - 4;
         u8 *list;
-        m->c1.p4 = D_01B00F90;
-        work.head.c1.p0 = p4af0;
-        work.head.c1.w8 = D_01B00B90;
-        work.head.c1.bC = 0;
-        func_01B12FB8(m);
+        m->characterInit.parent = D_01B00F90;
+        work.head.characterInit.object = p4af0;
+        work.head.characterInit.characterId = D_01B00B90;
+        work.head.characterInit.flags = 0;
+        func_01B12FB8(&m->characterInit);
         cntBC = 0;
         func_001AF2E8(vec40);
         work.head.p.p0 = p4af0;

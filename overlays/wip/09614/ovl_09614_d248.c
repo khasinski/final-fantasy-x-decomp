@@ -1,5 +1,6 @@
 /* Group 11 effect 09614. State controller at 0x01B0D248. */
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 
 #ifndef NULL
 #define NULL ((void *)0)
@@ -209,7 +210,7 @@ extern void func_01B12C00(void *);
 extern void func_01B12CA8(void *);
 extern void func_01B12D88(void *);
 extern void func_01B12E30(void *);
-extern void func_01B12FB8(void *);
+extern void func_01B12FB8(CharacterNodeInit *);
 extern void func_01B13058(void *);
 extern void func_01B13160(void *);
 extern void func_01B15D58(void *);
@@ -341,10 +342,7 @@ typedef union {
     } m70a;
     struct {
         u8 pad00[0x10];
-        void *p0;
-        void *p4;
-        s32 w8;
-        u8 bC;
+        CharacterNodeInit characterInit;
     } m70c;
     struct {
         u8 pad00[0x10];
@@ -509,11 +507,11 @@ retry:
             setTransformLink(&m60.m70link.link, &D_01B05210[4], D_01B00F70, &D_01B05210[3],
                              &D_01B04DC0[9], &D_01B051B0, p4fa0);
             func_01B18230(&m60.m70link.link);
-            m60.m70c.p4 = D_01B00F70;
-            m60.m70c.p0 = p4b90;
-            m60.m70c.w8 = D_01B00B84;
-            m60.m70c.bC = 0;
-            func_01B12FB8(&m60.m70c.p0);
+            m60.m70c.characterInit.parent = D_01B00F70;
+            m60.m70c.characterInit.object = p4b90;
+            m60.m70c.characterInit.characterId = D_01B00B84;
+            m60.m70c.characterInit.flags = 0;
+            func_01B12FB8(&m60.m70c.characterInit);
             m60.m70.p0 = p4b90;
             m60.m70.p4 = &D_01B05210[4];
             func_01B128B8(&m60.m70.p0);

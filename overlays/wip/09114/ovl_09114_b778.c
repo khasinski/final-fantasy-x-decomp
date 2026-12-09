@@ -1,4 +1,5 @@
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../camera_commands.h"
 #include "../../transform_node_init.h"
 #include "../../color_and_scalar_fade.h"
@@ -90,12 +91,7 @@ typedef union {
         void *p10;
         void *p14;
     } p;
-    struct {
-        void *p0;
-        void *p4;
-        s32 w8;
-        u8 bC;
-    } c1;
+    CharacterNodeInit characterInit;
     struct {
         void *p0;
         u8 b4;
@@ -192,7 +188,7 @@ extern void func_01B13AE0(void *);
 extern void func_01B13E28(void *);
 extern void func_01B13F08(void *);
 extern void func_01B13F40(void *);
-extern void func_01B13FB0(void *);
+extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14088(void *);
 extern void func_01B17A08(void *);
 extern void func_01B18468(void *);
@@ -248,11 +244,11 @@ void ovl_09114_b778(ArgB778 *update)
         RotationNode *rotationNode = p51e0 - 4;
         u8 *list;
         s32 i;
-        work.first.c1.p4 = D_01B00F90;
-        work.first.c1.w8 = D_01B00B90;
-        work.first.c1.p0 = p4af0;
-        work.first.c1.bC = 0;
-        func_01B13FB0(&work.first);
+        work.first.characterInit.parent = D_01B00F90;
+        work.first.characterInit.characterId = D_01B00B90;
+        work.first.characterInit.object = p4af0;
+        work.first.characterInit.flags = 0;
+        func_01B13FB0(&work.first.characterInit);
         func_001AF2E8(&position.quad);
         switch (func_001AF358()) {
         case 0x02350000:

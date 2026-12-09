@@ -1,16 +1,14 @@
 /* Battle-effect character command library (TU rank 1, family F2), 113 containers.
- * Reference container file09047, .text 0x01B04A98..0x01B071D8 (relocated per container); the TU's
- * last function, func_01B071D8 (VU0 vector length: lqc2/vmul/vsqrt/qmfc2 inline asm), is not C.
- * Compiled with -O0 (see overlays/p5_overlay.h): byte-identical in all 113 containers with
- * `ee-gcc -c -O0 -G0 -g0`. Parked in overlays/wip/ because verify_overlays.py compiles with -O2;
- * registration ready in overlays/wip/p5.py.
+ * Compiled with -O0. In file09047 this unit spans 0x01B04A98..0x01B071D8;
+ * the vector-length helper at 0x01B071D8 is registered as ovl_09125_o0_5540.c.
  * Every command handler takes its argument block in s0 (`register`); the dead `r = 0;` stores
  * are in the original code (-O0 keeps them). */
 #include "p5_overlay.h"
+#include "character_node_init.h"
 
 float func_01B071D8(P5Vec *v);
 void func_01B03A40(P5Args *a);
-void func_01B07348(P5Args *a);
+void func_01B07348(CharacterNodeInit *a);
 void func_01B07438(P5Args *a);
 float func_01B0C0E8(P5Vec *v);
 float func_01B07238(float f);
@@ -629,22 +627,22 @@ void func_01B06780(register P5Args *a)
     r = 0;
 }
 
-void func_01B067D0(register P5Args *a)
+void func_01B067D0(register CharacterNodeInit *a)
 {
     P5Chr *c;
     int r;
 
-    c = a->c;
+    c = a->object;
     func_01B07348(a);
-    c->id = a->a[1].i;
-    c->flags = a->a[2].b;
+    c->id = a->characterId;
+    c->flags = a->flags;
     c->i6C = 0;
     c->i70 = 0;
     c->gravity = -1;
-    if (a->a[2].b & 1) {
-        c->chr = func_0013B0F8(a->a[1].i);
+    if (a->flags & 1) {
+        c->chr = func_0013B0F8(a->characterId);
     } else {
-        c->chr = MsGetChrHandle(a->a[1].i);
+        c->chr = MsGetChrHandle(a->characterId);
     }
     func_001107D8(c->chr, &c->scale[0], &c->scale[1], &c->scale[2]);
     c->f90 = func_00110288(c->chr);
