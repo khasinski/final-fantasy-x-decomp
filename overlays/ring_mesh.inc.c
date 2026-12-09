@@ -132,10 +132,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     }
 
     /* Integrate the radial profile, then write each band across all sectors. */
-    r = rg->r;
-    dr = rg->dr;
     ang = rg->a;
+    r = rg->r;
     t = rg->da;
+    dr = rg->dr;
     for (i = 32; i >= 0; i--) {
         dr += rg->ddr;
         t += rg->dda;
@@ -144,10 +144,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     }
     rEnd = r;
     aEnd = ang;
-    r = rg->r;
-    dr = rg->dr;
     ang = rg->a;
     t = rg->da;
+    r = rg->r;
+    dr = rg->dr;
     for (i = 0; i < 33; i++) {
         Vec4 *p = &out->vertices[i];
 
