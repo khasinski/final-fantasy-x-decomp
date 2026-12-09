@@ -112,12 +112,12 @@ extern void func_01B0ACA8(void *, void *);
 extern void func_01B0D3C0(void *);
 extern void func_01B0DFF0(void *);
 extern void func_01B0E010(void *);
-extern void func_01B0E090(void *);
-extern void func_01B0E0A8(void *);
-extern void func_01B0E250(void *);
+extern void func_01B0E090(CameraValue *);
+extern void func_01B0E0A8(CameraValue *);
+extern void func_01B0E250(CameraAngle *);
 extern void func_01B0E2E0(CameraPosition *);
 extern void func_01B0E430(CameraRange *);
-extern void func_01B0E4C0(void *);
+extern void func_01B0E4C0(CameraInit *);
 extern void func_01B0E5D0(void *);
 extern void func_01B0EBD0(void *);
 extern void func_01B10F60(void *);
@@ -142,7 +142,6 @@ typedef union {
 
 typedef struct { void *p0; void *p4; s32 w8; u8 bC; } MsgC1;
 typedef struct { void *p0; void *p4; float f8; } MsgF1;
-typedef struct { void *p0; float f4; s32 w8; s32 wC; } MsgF2;
 typedef struct {
     TargetGroup *group;
     void *parent;
@@ -308,12 +307,23 @@ static inline void call_15010_a(void) {
 static inline void call_15010(void *p0, void *p4, void *p8) {
     Msg3 m; Msg3 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; m.p.p8 = p8; func_01B15010(mp);
 }
-static inline void call_0e4c0(void *p0, void *p4, float f8) {
-    MsgF1 m; MsgF1 *mp = &m; mp->p4 = p4; mp->f8 = f8; m.p0 = p0; func_01B0E4C0(mp);
+static inline void initialize_camera(void *object, void *parent, float distance)
+{
+    CameraInit message;
+    message.parent = parent;
+    message.distance = distance;
+    message.object = object;
+    func_01B0E4C0(&message);
 }
-static inline void call_0e090(void *p0, void *p4) {
-    Msg2 m; m.p.p0 = p0; m.p.p4 = p4; func_01B0E090(&m);
+
+static inline void set_camera_value_64(void *object, float value)
+{
+    CameraValue message;
+    message.object = object;
+    message.value = value;
+    func_01B0E090(&message);
 }
+
 static inline void call_0dff0(void *p0, void *p4) {
     Msg2 m; m.p.p0 = p0; m.p.p4 = p4; func_01B0DFF0(&m);
 }
@@ -325,6 +335,7 @@ static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760El
         Msg2 pair;
         CameraPosition position;
         CameraRange range;
+        CameraAngle angle;
     } message;
     message.position.position = vec40;
     p7430->vector[2] = 0.0f;
@@ -348,15 +359,19 @@ static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760El
     message.range.mode = 0;
     func_01B0E430(&message.range);
 
-    message.pair.p.p0 = p5310;
-    message.pair.p.p4 = 0;
-    func_01B0E250(&message.pair);
+    message.angle.object = p5310;
+    message.angle.angle = 0;
+    func_01B0E250(&message.angle);
     message.pair.p.p0 = p5310;
     message.pair.p.p4 = p52d0;
     func_01B0DFF0(&message.pair);
 }
-static inline void call_0e0a8_f(void *p0, float f4) {
-    MsgF2 m; MsgF2 *mp = &m; m.p0 = p0; mp->f4 = f4; func_01B0E0A8(mp);
+static inline void set_camera_value_60(void *object, float value)
+{
+    CameraValue message;
+    message.object = object;
+    message.value = value;
+    func_01B0E0A8(&message);
 }
 
 void func_01B0B008(ArgB008 *s0)
@@ -502,8 +517,8 @@ void func_01B0B008(ArgB008 *s0)
         p71e0->f30 = 0.0f;
         p71e0->f34 = 0.0f;
         p71e0->f38 = m40;
-        call_0e4c0(p5310, D_01B00D20, 786.0f);
-        call_0e090(p5310, 0);
+        initialize_camera(p5310, D_01B00D20, 786.0f);
+        set_camera_value_64(p5310, 0.0f);
         call_0dff0(p5310, p7230);
         call_0e010(p5310, p71e0);
         {
@@ -586,7 +601,7 @@ next_chr:
         break;
 
     case 401:
-        call_0e0a8_f(p5310, 0.9f);
+        set_camera_value_60(p5310, 0.9f);
         s3->state++;
         /* fallthrough */
     case 402:
@@ -603,7 +618,7 @@ next_chr:
 
     case 700: {
         float *f80;
-        call_0e0a8_f(p5310, 0.0f);
+        set_camera_value_60(p5310, 0.0f);
         f80 = p71e0->position.f30;
         func_002DD0B0(f80, p6e00 + 0x20);
         call_10f60_p(p70a0, vec40);

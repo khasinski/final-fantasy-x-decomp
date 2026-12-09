@@ -37,12 +37,6 @@ struct Node1168 {
     u8 b13B;
 };
 
-typedef struct {
-    Node1168 *node;
-    Node1168 *parent;
-    float f08;
-} Arg1168;
-
 extern u8 g_vtable_1168[];
 extern void *func_001CEA70(int, int, int);
 extern float func_001AA038(void);
@@ -74,9 +68,9 @@ void func_01B11120(CameraFlag *a)
     }
 }
 
-void func_01B11168(Arg1168 *a)
+void func_01B11168(CameraInit *a)
 {
-    Node1168 *n = a->node;
+    Node1168 *n = a->object;
     Node1168 *p = a->parent;
     u8 *v;
     float f;
@@ -119,18 +113,23 @@ void func_01B11168(Arg1168 *a)
     n->p134 = func_001CEA70(1, 0, 7);
     n->f6C = func_001AA038();
     {
+        /* DEBT(REG): Keep controller index 1 in the first argument register during setup. */
         register int arg1 __asm__("$4") = 1;
         int r;
-        f = a->f08;
+        f = a->distance;
+        /* DEBT(ORDER): Keep the index and distance ready before clearing the interpolation phase. */
         __asm__("" : "+r"(arg1), "+f"(f) : : "memory");
         n->wEC = 0;
+        /* DEBT(ORDER): Clear the interpolation phase before storing its target. */
         __asm__("" : : "m"(n->wEC));
         n->fCC = f;
+        /* DEBT(ORDER): Store the target distance before initializing the current distance. */
         __asm__("" : : "m"(n->fCC));
         n->f68 = f;
         func_001D9F08(arg1);
         func_001A9DB8(n->p134, 0);
         r = func_001A9DB8(n->p134, 1);
+        /* DEBT(ORDER): Keep the second channel setup call before the function epilogue. */
         __asm__("" : : "r"(r));
     }
 }

@@ -5,6 +5,12 @@
 
 typedef struct {
     void *object;
+    void *parent;
+    float distance;
+} CameraInit;
+
+typedef struct {
+    void *object;
     s32 angle;
 } CameraAngle;
 
