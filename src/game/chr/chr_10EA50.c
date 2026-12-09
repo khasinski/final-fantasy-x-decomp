@@ -712,4 +712,214 @@ void func_0010F9E0(u8 v)
     D_0057EB74 = v;
 }
 
-INCLUDE_ASM("build/ee_asm/game/chr/chr_10EA50", Ch_CreateVu1Packet);
+typedef struct { u8 b0, b1, b2, b3; u16 h4; u16 h6; u8 *p8; } Vu1Part;
+typedef struct { u8 pad0[6]; u16 h6; u8 pad8[8]; Vu1Part *p10; } Vu1Hdr;
+typedef struct { Vu1Hdr *p0; s32 w4; s32 w8; } Vu1Arg;
+typedef struct { s8 a, b, c; } Vu1Mode;
+extern u_long128 cv_303720[4] __asm__("D_00303720");
+extern u_long128 cv_303820[4] __asm__("D_00303820");
+extern u_long128 cv_3037E0[4] __asm__("D_003037E0");
+extern u_long128 cv_3037A0[4] __asm__("D_003037A0");
+extern u_long128 cv_303650[4] __asm__("D_00303650");
+extern u_long128 cv_3036B0[4] __asm__("D_003036B0");
+typedef union { u64 d[2]; struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; u64 regs; } bf; } Vu1Tag;
+typedef struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; } Vu1Lo;
+extern Vu1Tag cv_57EB60 __asm__("D_0057EB60");
+extern const Vu1Mode cv_569640[] __asm__("D_00569640");
+QwPkt *cv_func_0010DF00(void) __asm__("func_0010DF00");
+QwPkt *cv_func_001238C8(QwPkt *, s32) __asm__("func_001238C8");
+QwPkt *cv_func_001239CC(QwPkt *, u8 *, s32) __asm__("func_001239CC");
+QwPkt *cv_func_0010E028(QwPkt *) __asm__("func_0010E028");
+
+/* Builds the VU1 draw packet for one model: VIF/GIF setup, then one giftag + vertex run per part.
+   The tag's low word is edited through a register copy (Vu1Lo) the way the original did;
+   D_00569640 has to be const so its reads do not order against the packet stores. */
+QwPkt *Ch_CreateVu1Packet(Vu1Arg *arg)
+{
+    u8 cur[3];
+    volatile s32 wait;
+    s32 next;
+    s32 last;
+    Vu1Hdr *hdr = arg->p0;
+    QwPkt *pkt;
+    QwPkt *head;
+    Vu1Part *part;
+    u8 *sub;
+    s32 mode;
+    s32 first;
+    s32 i;
+    s32 j;
+    s32 spad;
+    Vu1Tag *tag;
+    s32 m;
+
+    CALL_func_00123878_INT(arg->w8, arg->w4);
+    if (D_003036A8 == 0) {
+        D_0057EB44 = 0;
+        D_0057EB43 = 0;
+    }
+    if (D_0057EB45 != 0) {
+        D_0057EB42 = 1;
+    }
+    pkt = cv_func_0010DF00();
+    pkt->d[1] = 0;
+    pkt->d[0] = 0x10000025;
+    pkt++;
+    pkt->w[1] = 0x11000000;
+    pkt->w[2] = 0x01000404;
+    pkt->w[3] = 0x6C230000;
+    pkt->w[0] = 0;
+    pkt++;
+    pkt[0].q = cv_303720[0];
+    pkt[1].q = cv_303720[1];
+    pkt[2].q = cv_303720[2];
+    pkt[3].q = cv_303720[3];
+    pkt[4].q = cv_303820[0];
+    pkt[5].q = cv_303820[1];
+    pkt[6].q = cv_303820[2];
+    pkt[7].q = cv_303820[3];
+    pkt[8].q = cv_3037E0[0];
+    pkt[9].q = cv_3037E0[1];
+    pkt[10].q = cv_3037E0[2];
+    pkt[11].q = cv_3037E0[3];
+    pkt[12].q = cv_3037A0[0];
+    pkt[13].q = cv_3037A0[1];
+    pkt[14].q = cv_3037A0[2];
+    pkt[15].q = cv_3037A0[3];
+    pkt[16].q = cv_303650[0];
+    pkt[17].q = cv_303650[1];
+    pkt[18].q = cv_303650[2];
+    pkt[19].q = cv_303650[3];
+    pkt[20].q = cv_3036B0[0];
+    pkt[21].q = cv_3036B0[1];
+    pkt[22].q = cv_3036B0[2];
+    if (D_0057EB41 != 0) {
+        func_0010F468((u8 *)pkt);
+    }
+    if (D_0057EB42 != 0) {
+        func_0010F818((Dst10F818 *)pkt);
+    }
+    tag = &cv_57EB60;
+    pkt += 0x23;
+    pkt->w[1] = 0;
+    pkt->w[0] = 0x14000002;
+    pkt->w[2] = 0;
+    pkt->w[3] = 0;
+    last = -1;
+    pkt++;
+    mode = 0;
+    D_0057EB78 = 0;
+    first = 1;
+    part = hdr->p10;
+    cur[1] = 0xFF;
+    cur[2] = 0xFF;
+    cur[0] = 0xFF;
+    next = 0;
+    D_0057EB70 = -1;
+    wait = 0;
+    for (i = 0; i < hdr->h6; i++, part++) {
+        if (cur[1] != part->b1) {
+            cur[1] = part->b1;
+            last = -1;
+            pkt = func_0010F0D8(pkt, part->b1);
+        }
+        if (cur[2] != part->b2 && D_0057EB44 != 0) {
+            cur[2] = part->b2;
+            last = -1;
+            pkt = func_0010F1A0(pkt, part->b2);
+        }
+        if (cur[0] != part->b0) {
+            cur[0] = part->b0;
+            tag->d[0] = 0x3000400000008000UL;
+            {
+                Vu1Lo t;
+                Vu1Lo u;
+                s32 prim;
+                t = *(Vu1Lo *)tag;
+                t.PRIM = (part->b0 & 1) ? 0xC : 0xB;
+                *(Vu1Lo *)tag = t;
+                prim = t.PRIM;
+                if ((part->b0 & 2) && D_0057EB44 != 0) {
+                    prim |= 0x110;
+                }
+                u = t;
+                u.PRIM = prim;
+                u.PRIM |= 0x240;
+                *(Vu1Lo *)tag = u;
+            }
+            if (((yiGetRenderStatus() >> 3) ^ 1) & 1) {
+                tag->bf.PRIM |= 0x20;
+            }
+            tag->d[1] = 0x413;
+            mode = 0;
+            if ((part->b0 & 4) || D_0057EB40 == 0) {
+                mode = 1;
+            }
+            if ((part->b0 & 8) && D_0057EB42 != 0) {
+                mode |= 2;
+            }
+            if (D_0057EB41 != 0) {
+                mode |= 4;
+            }
+        }
+        if (last != mode) {
+            head = pkt;
+            pkt->d[0] = 0x10000001;
+            pkt->d[1] = 0;
+            pkt++;
+            last = mode;
+            next = cv_569640[mode].b;
+            j = cv_569640[mode].c;
+            if (j != D_0057EB70 || cur[2] == 0xFF) {
+                j = func_0010F308(pkt, j);
+                head->d[0] = (j + 1) | 0x10000000;
+                pkt += j;
+            }
+            pkt->w[1] = 0x03000027;
+            pkt->w[2] = 0x020001EC;
+            pkt->w[3] = cv_569640[mode].a | 0x14000000;
+            pkt->w[0] = 0x11000000;
+            pkt++;
+        }
+        if (part->b0 & 1) {
+            sub = part->p8;
+            for (j = 0; j < part->h4; j++) {
+                spad = Sg_GetSpadPtr() + 0x1C00;
+                *(volatile s32 *)0x1000D480 = spad & 0x3FF0;
+                *(volatile s32 *)0x1000D410 = (s32)sub;
+                *(volatile s32 *)0x1000D420 = sub[0];
+                *(volatile s32 *)0x1000D400 = 0x100;
+                m = sub[3] * 3;
+                pkt->w[2] = first ? 0x11000000 : 0;
+                pkt->d[0] = 0x10000000 | (m + 2);
+                pkt->w[3] = (((m + 1) & 0xFF) << 16) | 0x6C008002;
+                pkt++;
+                *(Vu1Tag *)pkt = cv_57EB60;
+                ((Vu1Tag *)pkt)->bf.NLOOP = sub[3];
+                pkt++;
+                sub += sub[0] << 4;
+                while (*(volatile s32 *)0x1000D400 & 0x100) {
+                    wait++;
+                }
+                first = next;
+                pkt = cv_func_0010E028(cv_func_001238C8(pkt, spad));
+            }
+        } else {
+            u8 *p = part->p8;
+            m = part->h4 * 3;
+            pkt->w[0] = (m + 2) | 0x10000000;
+            pkt->w[2] = first ? 0x11000000 : 0;
+            pkt->w[3] = (((m + 1) & 0xFF) << 16) | 0x6C008002;
+            pkt->w[1] = 0;
+            pkt++;
+            first = next;
+            *(Vu1Tag *)pkt = cv_57EB60;
+            ((Vu1Tag *)pkt)->bf.NLOOP = part->h4;
+            pkt = cv_func_001239CC(pkt + 1, p, part->h4);
+            pkt->d[1] = 0;
+            pkt->d[0] = 0x17000000;
+            pkt = cv_func_0010E028(pkt + 1);
+        }
+    }
+    return pkt;
+}
