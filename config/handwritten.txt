@@ -773,7 +773,6 @@ opus_mdc_break_make_VitaSafe cop2,mmi
 pppFpInfPrint cop2
 pppFpSetRotMatrix cop2
 pppGetRotMatrixXYZ cop2
-pppKeMdlBmpDraw cop2
 pppKeOfsMatXYZ cop2
 pppSetFpPdt mmi
 pppSetMatrix cop2
