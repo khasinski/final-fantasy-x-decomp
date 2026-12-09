@@ -21,7 +21,13 @@ typedef struct {
 } PacketVertex;
 
 typedef struct {
-    Word header[5];
+    struct {
+        Word dma;
+        Word gif;
+        Word tex0;
+        Word alpha;
+        Word clamp;
+    } header;
     PacketVertex vertex[3];
 } ShardPacket;
 
@@ -32,7 +38,15 @@ typedef struct {
     ShardPacket *packet;
     int count, drawn;
     u8 pad2C[0xD4];
-    Word tag[7];
+    struct {
+        Word dma;
+        Word gif;
+        Word tex0;
+        Word alpha;
+        Word test;
+        Word zbuf;
+        Word clamp;
+    } setup;
 } Scratch;
 extern DrawBucket D_006F3B20[];
 extern u32 D_006F2E60[];
@@ -158,16 +172,16 @@ static inline int shard_depth(ShardPacket *out, u_long128 mask, Scratch *scratch
     {
         /* The projected XYZ values are dead. Reuse their three quadwords for GIF, TEX and blend. */
         u_long128 chain, clamp;
-        chain = scratch->tag[0].q;
-        a = scratch->tag[1].q;
-        b = scratch->tag[2].q;
-        c = scratch->tag[3].q;
-        clamp = scratch->tag[6].q;
-        out->header[0].q = chain;
-        out->header[1].q = a;
-        out->header[2].q = b;
-        out->header[3].q = c;
-        out->header[4].q = clamp;
+        chain = scratch->setup.dma.q;
+        a = scratch->setup.gif.q;
+        b = scratch->setup.tex0.q;
+        c = scratch->setup.alpha.q;
+        clamp = scratch->setup.clamp.q;
+        out->header.dma.q = chain;
+        out->header.gif.q = a;
+        out->header.tex0.q = b;
+        out->header.alpha.q = c;
+        out->header.clamp.q = clamp;
     }
     __asm__ volatile("pmflo %0" : "=r"(depth) : "l"(quotient));
     if (depth < 0)
@@ -205,36 +219,36 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
 
         u_long64 flags = 0xc02dc00000008001UL, chain = 0x2000000d;
         u_long64 registers = 0x412412412eeeUL;
-        u_long128 env;
+        u_long128 defaultTest, defaultZbuf;
 
         u_long64 tex = 6, blend = 66;
         int fixedAlpha;
-        env = D_006F2CE0[6];
-        s->tag[1].d[0] = flags;
-        s->tag[0].d[0] = chain;
-        s->tag[1].d[1] = registers;
+        defaultTest = D_006F2CE0[6];
+        s->setup.gif.d[0] = flags;
+        s->setup.dma.d[0] = chain;
+        s->setup.gif.d[1] = registers;
         set = prm->shards;
-        s->tag[2].d[0] = set->tex0;
-        s->tag[2].d[1] = tex;
-        s->tag[3].w[0] = (u8)set->alpha;
+        s->setup.tex0.d[0] = set->tex0;
+        s->setup.tex0.d[1] = tex;
+        s->setup.alpha.w[0] = (u8)set->alpha;
         fixedAlpha = set->alpha >> 8;
-        s->tag[4].q = env;
-        s->tag[3].w[1] = fixedAlpha;
-        env = D_006F2CE0[3];
-        s->tag[3].d[1] = blend;
-        s->tag[5].q = env;
+        s->setup.test.q = defaultTest;
+        s->setup.alpha.w[1] = fixedAlpha;
+        defaultZbuf = D_006F2CE0[3];
+        s->setup.alpha.d[1] = blend;
+        s->setup.zbuf.q = defaultZbuf;
     }
     /* GS CLAMP_1 repeats both texture axes when bit 2 is set. */
     if (set->flags & 4)
-        s->tag[6].d[0] = 0;
+        s->setup.clamp.d[0] = 0;
     else {
         int clampBothAxes = 5;
-        s->tag[6].d[0] = clampBothAxes;
+        s->setup.clamp.d[0] = clampBothAxes;
     }
     s->buckets = D_006F3B20;
     first = set->shard;
     count = set->count;
-    s->tag[6].d[1] = 8;
+    s->setup.clamp.d[1] = 8;
     for (index = 0; index < count; ++index) {
         p = first + index;
         if (!thread->freeze) {
@@ -301,9 +315,9 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
                 /* Append this DMA packet to the bucket and link to the next bucket. */
                 head = s->buckets + depth;
                 prev = head->last;
-                head->last = &out->header[0].chain;
+                head->last = &out->header.dma.chain;
                 prev->next = out;
-                out->header[0].chain.next = head + 1;
+                out->header.dma.chain.next = head + 1;
                 n++;
                 ++out;
             }
