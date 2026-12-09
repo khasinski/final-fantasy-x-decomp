@@ -19,6 +19,35 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
     position->y = y;
 }
 
+static inline void set_ring_depth(Vec4 *p, float depth)
+{
+    int j;
+    for (j = 0; j < 33 * 33; j += 33) {
+        p[j].z = depth;
+        p[j].w = 1.0f;
+    }
+}
+
+static inline void set_ring_normals(Vec4 *p, float sn, float cs)
+{
+    int j;
+    for (j = 0; j < 33 * 33; j += 33) {
+        p[j].z = cs;
+        p[j].x *= sn;
+        p[j].y *= sn;
+    }
+}
+
+static inline int ring_texcoord(float direction, float radius, float stretch, float origin, float scale)
+{
+    float coordinate = direction * radius;
+    coordinate *= stretch;
+#ifdef RING_MESH_TWIST
+    coordinate *= scale;
+#endif
+    return (int)((coordinate + origin) * 4096.0f);
+}
+
 void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
 {
@@ -60,9 +89,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float y1;
     float kx;
     float ky;
-#ifdef RING_MESH_TWIST
     float sc;
-#endif
     float s0;
     float c0;
     float s1;
@@ -137,10 +164,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         cs = eff_sin_t[h + 0x200];
         /* The retail routine computes this VU magnitude and discards the result. */
         VU0_SQRT(cs, cs * cs);
-        for (j = 0; j < 33 * 33; j += 33) {
-            p[j].z = sn;
-            p[j].w = 1.0f;
-        }
+        set_ring_depth(p, sn);
         dr += rg->ddr;
         t += rg->dda;
         r += dr;
@@ -175,11 +199,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         p = (Vec4 *)((u8 *)out + out->normalOffset) + i;
         sn = eff_sin_t[prev];
         cs = eff_sin_t[(prev + 0x400) & 0xFFF];
-        for (j = 0; j < 33 * 33; j += 33) {
-            p[j].z = cs;
-            p[j].x *= sn;
-            p[j].y *= sn;
-        }
+        set_ring_normals(p, sn, cs);
     }
 
     /* Project the center and the four extrema to scale the screen-space UVs. */
@@ -228,9 +248,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     kx = (x0 + x1) / (R + R);
 #ifdef RING_MESH_TWIST
     sc = rg->scale * (1.0f / 256.0f);
-#define RING_UV(value) ((value) * sc)
 #else
-#define RING_UV(value) (value)
+    sc = 1.0f;
 #endif
 
     for (i = 0; i < 32; i++) {
@@ -259,21 +278,19 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             pr->rgba[1] = 0x80808080;
             pr->rgba[2] = 0x80808080;
             pr->rgba[3] = 0x80808080;
-            pr->uv[0][0] = (int)((RING_UV(c0 * t * kx) + ox) * 4096.0f);
-            pr->uv[0][1] = (int)((RING_UV(s0 * t * ky) + oy) * 4096.0f);
-            pr->uv[2][0] = (int)((RING_UV(c1 * t * kx) + ox) * 4096.0f);
-            pr->uv[2][1] = (int)((RING_UV(s1 * t * ky) + oy) * 4096.0f);
+            pr->uv[0][0] = ring_texcoord(c0, t, kx, ox, sc);
+            pr->uv[0][1] = ring_texcoord(s0, t, ky, oy, sc);
+            pr->uv[2][0] = ring_texcoord(c1, t, kx, ox, sc);
+            pr->uv[2][1] = ring_texcoord(s1, t, ky, oy, sc);
             r += wv->dr;
             t += r;
-            pr->uv[1][0] = (int)((RING_UV(c0 * t * kx) + ox) * 4096.0f);
-            pr->uv[1][1] = (int)((RING_UV(s0 * t * ky) + oy) * 4096.0f);
-            pr->uv[3][0] = (int)((RING_UV(c1 * t * kx) + ox) * 4096.0f);
-            pr->uv[3][1] = (int)((RING_UV(s1 * t * ky) + oy) * 4096.0f);
+            pr->uv[1][0] = ring_texcoord(c0, t, kx, ox, sc);
+            pr->uv[1][1] = ring_texcoord(s0, t, ky, oy, sc);
+            pr->uv[3][0] = ring_texcoord(c1, t, kx, ox, sc);
+            pr->uv[3][1] = ring_texcoord(s1, t, ky, oy, sc);
             primitiveCursor += sizeof(P2Prim);
         }
     }
     ((P2PrimHdr *)primitiveCursor)->type = -1;
     return (u8 *)out + out->normalOffset + out->normalCount * 16;
 }
-
-#undef RING_UV
