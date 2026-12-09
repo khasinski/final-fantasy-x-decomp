@@ -1,0 +1,16 @@
+callback='bindEffect motion blend poll initEffect modeEffect reset closeFirst closeSecond closeOwner sample battleMode waitMotion getResource setResource copyVec stopEmitter makeEmitter cue visible setMatrix dispose unlinkTransform setupTransform sound initNode initRotation randFloat randInt startChild loadActor actorOption actorOption2 actorOption3 spawnActor spinLink driftLink linkA linkB initRibbon initPass openDraw closeDraw closeNode closeA closeB closeRibbon closePass unlinkDrift unlinkSpin listCharacters'.split()
+arity=[1,3,2,1,1,1,1,1,1,1,2,0,1,3,3,2,1,1,3,2,2,1,1,1,4,1,1,0,0,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2]
+def signed(n,b=32):
+    n &= (1<<b)-1
+    return n-(1<<b) if n>>(b-1) else n
+
+BASE=0x1b00000
+
+def placement(cid):
+    base=BASE
+    first=cid==9196
+    f=[0x298f38,0x1051a0,0x110a88,0x294578,base+(0x16ae0 if first else 0x15d20),base+(0x16aa8 if first else 0x15ce8),0x110378,base+(0xd9c0 if first else 0xd298),base+(0xd8b8 if first else 0xd190),base+(0x183a8 if first else 0x175e8),0x1b72f0,0x1ce960,0x1127f0,0x2b49a0,0x14d3f0,0x2dd0b0,base+(0x174a8 if first else 0x166e8),base+(0x17350 if first else 0x16590),0x294468,0x1b5810,0x110830,0x103208,base+(0x14bc0 if first else 0x13e00),base+(0x14ac8 if first else 0x13d08),0x2d02e8,base+(0x11270 if first else 0x10b48),base+(0x13678 if first else 0x128b8),0x1aced8,0x1acea0,base+(0xd070 if first else 0xc948),0x105050,0x1108b8,0x110648,0x110718,0x102b98,base+(0x13c30 if first else 0x12e70),base+(0x11cf0 if first else 0x115c8),base+(0x12258 if first else 0x11b30),base+(0x12918 if first else 0x121f0),base+(0xb2f8 if first else 0xabc8),base+(0xb6d8 if first else 0xafa8),*[base+(a if first else b) for a,b in [(0x16380,0x155c0),(0x16478,0x156b8),(0x113b8,0x10c90),(0x12350,0x11c28),(0x12a10,0x122e8),(0xb670,0xaf40),(0xbdd0,0xb6a0),(0x11e38,0x11710),(0x13d28,0x12f68)]],0x1e4f58]
+    syms=dict(zip(callback,f))
+    syms.update({k:base+v for k,v in dict(otherCharacter=0x748,baseAngle=0x24a4,zeroVector=0x880,leadPosition=0x20f0,secondCamera=0xe40,pairBase=0xe10,scaleRoot=0x2420,effect3=0x2a90,actorMeshes=0x2170,pairMeshes=0xf90,leadMatrix=0x20c0,spinRoot=0x1ff0,offsetRoot=0x1f90,linkARoot=0x1f50,linkBRoot=0x2020,baseRotation=0x8c0,roots=0x1d00,linksA=0x1c50,linksB=0x1eb0,ribbons=0x1bd0,passes=0x1380,ribbonData=0x13d0,initialPosition=0xe00,openingOffset=0x26b0,effect6=0x2b70,burstModel=0x10e0,burstModelAlt=0xf90,unitScale=0x8b0,effect5=0x2ac8,effect8=0x2be0,leadActor=0xbac if first else 0xbb4,soundOwner=0x730,sourcePosition=0x2440,cameraOffset=0x1fb0,rotationY=0x2014,cameraLink=0x1f84,cameraTransform=0x214c,orgMatrix=0x24d0,camera=0x1230,cameraBase=0x2600,cameraRotation=0x2480,cameraScale=0x890,effect4=0x2b00,effect9=0x2c18,offsetY=0x1fb4,effect7=0x2ba8,effect2=0x2a58,emitterManager=0xb70 if first else 0xb78,emitterTable=0x196f0 if first else 0x18930,emitterResource=0x1971c if first else 0x1895c,opening=0x2a20,openingPosition=0x26f0,actors=0xbb0 if first else 0xbb8,phase=0xb2c if first else 0xb30,model=0x2410,indexValue=0x734,character=0x740 if first else 0x73c,resource=0xb30 if first else 0xb38,p8=0x8f0,pc=0x860,child=0x2840,effect=0x2b38,position=0xbc0).items()})
+    syms['angleTable']=0x4f4610
+    return syms
