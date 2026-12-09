@@ -14,7 +14,7 @@ typedef struct {
     u8 pad1C[0x34];
     TargetDrawable *boundDrawable;
     int characterId;
-    void *character;
+    struct Chr *character;
     u8 pad5C[0x38];
     u16 flags;
     u8 pad96[0x0a];

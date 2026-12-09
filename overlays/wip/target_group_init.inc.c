@@ -1,17 +1,11 @@
 #include "target_group.h"
+#include "character_node_init.h"
 #include "vector_ops.h"
 
 typedef struct {
     Target *target;
     P6Vec *out;
 } TargetPositionCommand;
-
-typedef struct {
-    Target *target;
-    P6Node *parent;
-    int characterId;
-    u8 flags;
-} TargetInitCommand;
 
 typedef struct {
     Target *target;
@@ -29,13 +23,13 @@ typedef union {
     TargetDrawableCommand drawable;
     ComponentTransformInit link;
     TargetPositionCommand position;
-    TargetInitCommand attach;
+    CharacterNodeInit attach;
     P6Iter visit;
 } Command;
 
 extern P6NodeVt D_01B09EF0;
 extern u8 D_01B00AB0[];
-extern void func_01B11B20(TargetInitCommand *);
+extern void func_01B11B20(CharacterNodeInit *);
 extern void func_01B11768(TargetPositionCommand *);
 extern void func_01B11998(TargetPositionCommand *);
 extern void func_01B11810(TargetPositionCommand *);
@@ -51,7 +45,7 @@ extern void func_002DD0B0(void *, void *);
 extern void func_002DCE08(void *, void *, void *);
 extern void func_002DCF48(void *, void *);
 extern int MsGetChrScale(int, float *);
-extern float func_00110AF0(void *);
+extern float func_00110AF0(struct Chr *);
 
 void func_01B0E198(TargetGroupInit *args)
 {
@@ -113,7 +107,7 @@ void func_01B0E198(TargetGroupInit *args)
         int id = group->ids[i];
         P6Node *parent = args->parent;
         work.cmd.attach.characterId = id;
-        work.cmd.attach.target = target;
+        work.cmd.attach.object = target;
         work.cmd.attach.parent = parent;
         work.cmd.attach.flags = 0;
         func_01B11B20(&work.cmd.attach);
