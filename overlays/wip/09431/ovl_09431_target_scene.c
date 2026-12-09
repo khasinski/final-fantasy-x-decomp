@@ -36,6 +36,19 @@ typedef struct {
 } TargetParameters;
 typedef union {
     void *p[12];
+    struct {
+        void *object;
+        void *parent;
+        int targetSelector;
+        u8 flags;
+    } sceneInit;
+    struct {
+        void *prefix[4];
+        void *object, *parent;
+        int targetSelector;
+        void *context;
+        u8 flags;
+    } groupInit;
     TargetParameters targets;
     struct {
         void *fade;
@@ -46,7 +59,8 @@ typedef union {
 } Parameters;
 extern u8 D_01B00B08[], D_01B00B28[], D_01B00B50[], D_01B00C10[], D_01B008E0[], D_01B00740[];
 extern float D_01B00870[4];
-extern void *D_01B00730, *D_01B00640;
+extern int D_01B00730;
+extern void *D_01B00640;
 extern int D_01B00734;
 extern int MsEffectGetTargetFlag(int);
 extern void MsGetChrBtlPos(int, float *);
@@ -75,7 +89,7 @@ loop:
         u8 *parent = D_01B00B08;
         u8 *sub;
         u8 *fade;
-        /* DEBT(REG): Keep object in $21 for the assignment to frame.args.p[4]. */
+        /* DEBT(REG): Keep object in $21 for the group initialization. */
         register u8 *object __asm__("$21") = w->actor;
         u8 *motion = w->motion;
         u8 *texture = w->texture;
@@ -87,18 +101,18 @@ loop:
         /* DEBT(ORDER): Keep p live across this point. */
         __asm__("" : "+r"(p));
         p[1] = parent;
-        frame.args.p[0] = a;
-        frame.args.p[2] = D_01B00730;
-        FIELD(u8, &frame.args, 12) = 0;
+        frame.args.sceneInit.object = a;
+        frame.args.sceneInit.targetSelector = D_01B00730;
+        frame.args.sceneInit.flags = 0;
         func_01B22798(p);
         p2 = frame.args.p + 4;
         /* DEBT(ORDER): Keep p2 live across this point with D_01B00730 available. */
         __asm__("" : "+r"(p2) : "r"(D_01B00730));
         p2[1] = parent;
-        frame.args.p[4] = object;
-        frame.args.p[6] = D_01B00730;
-        frame.args.p[7] = 0;
-        FIELD(u8, &frame.args, 32) = 0;
+        frame.args.groupInit.object = object;
+        frame.args.groupInit.targetSelector = D_01B00730;
+        frame.args.groupInit.context = 0;
+        frame.args.groupInit.flags = 0;
         func_01B211E8(p2);
         sub = D_01B00B28;
         frame.args.p[0] = motion;
@@ -106,10 +120,10 @@ loop:
         func_01B1ECC0(p);
         fade = D_01B00B50;
         p[1] = sub;
-        frame.args.p[0] = fade;
+        frame.args.fade.fade = fade;
         func_01B25538(p);
         FIELD(float, fade, 0x30) = 0.5f;
-        frame.args.p[0] = fade;
+        frame.args.fade.fade = fade;
         ((Parameters *)p)->fade.rate = 0.03f;
         /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x6c). */
         FIELD(volatile float, fade, 0x6c) = 0.5f;
@@ -123,7 +137,7 @@ loop:
         FIELD(volatile float, fade, 0x38) = 0.5f;
         /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x34). */
         FIELD(volatile float, fade, 0x34) = 0.5f;
-        frame.args.p[1] = 0;
+        frame.args.fade.parent = 0;
         func_01B25668(p);
         {
             void **arg = p;
@@ -181,21 +195,19 @@ loop:
             int cur = 0;
             /* DEBT(REG): Keep accepted in $22 for the assignment to r. */
             register int accepted __asm__("$22") = 0;
+            sum = frame.args.targets.offsetSum;
             func_002DD0B0(frame.args.targets.origin, D_01B00870);
             frame.args.targets.offsetSum[3] = 1.0f;
             frame.args.targets.offsetSum[2] = 0.0f;
             frame.args.targets.offsetSum[1] = 0.0f;
             frame.args.targets.offsetSum[0] = 0.0f;
             if (cur < D_01B00734) {
-                sum = frame.args.targets.offsetSum;
                 for (;;) {
-                    /* DEBT(REG): Keep actors in $2 for the assignment to actor. */
-                    register u8 *actors __asm__("$2") = D_01B00740;
                     u8 *actor;
                     int limit;
-                    actor = actors + cur;
+                    actor = D_01B00740 + cur;
                     if (MsEffectGetTargetFlag(*actor)) {
-                        MsGetChrBtlPos(*actor, frame.args.targets.targetPosition);
+                        MsGetChrBtlPos(*actor, pos);
                         {
                             float *right = frame.args.targets.origin;
                             OVL_VEC3_OP("vsub", pos, pos, right);
@@ -209,8 +221,6 @@ loop:
                     if (cur >= limit)
                         break;
                 }
-            } else {
-                sum = frame.args.targets.offsetSum;
             }
             r = 1.0f / accepted;
             VU0_LQC2(31, 0, sum);
@@ -240,7 +250,7 @@ loop:
             rate = 0.02f;
             p = frame.args.p;
             one = 1.0f;
-            frame.args.p[0] = fade;
+            frame.args.fade.fade = fade;
             /* DEBT(ORDER): Require rate at this point to constrain instruction scheduling. */
             __asm__("" : : "f"(rate));
             /* DEBT(ORDER): Keep fade, p live across this point. */
