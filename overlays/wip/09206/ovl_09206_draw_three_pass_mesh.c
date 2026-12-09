@@ -1,0 +1,6 @@
+#define DRAW_THREE_PASS_MESH func_01B01A90
+#define GET_VIEW func_01B09BE8
+#define EFFECT D_01B0C888
+#define TEXTURES D_01B11E30
+#define ROTATION 0xa00
+#include "../draw_three_pass_mesh.inc.c"
