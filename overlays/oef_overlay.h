@@ -74,7 +74,7 @@ void MsEffectTerminate(int eff_id);
 int MsGetEff2Chr(int eff_id);
 void func_001CE050(int chr_id, int motion_id);
 void MsEffectEndMotion(int chr_id, int a1);
-u8 *MsGetTargetList(int eff_id, void *out);
+u8 *MsGetTargetList(int eff_id, int *count);
 void func_00266F40(void);
 void *pppMemAlloc(OefHeapMgr *mgr, void *sub, int size);
 void pppSetMatrix(OefPartObj *o);

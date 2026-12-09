@@ -68,13 +68,13 @@ void func_01B00688(OefPartObj *o)
 
 int func_01B00720(int eff_id)
 {
-    u8 target_buf[16];
+    int targetCount;
     int size;
     void **p30 = &D_01D00C30;
 
     D_01B00B40 = eff_id;
     D_01D00C04 = MsGetEff2Chr(eff_id);
-    D_01D00C08 = *MsGetTargetList(D_01B00B40, target_buf);
+    D_01D00C08 = *MsGetTargetList(D_01B00B40, &targetCount);
     D_01D00C0C = MsGetChrHandle(D_01D00C04);
     D_01D00C10 = MsGetChrHandle(D_01D00C08);
     D_01D00C00 = -1;

@@ -189,7 +189,8 @@ u8 *MsGetBattleList(int mode, int *out) {
     return res;
 }
 
-u8 *MsGetTargetList(u8 id, int *out) {
+u8 *MsGetTargetList(int characterId, int *out) {
+    u8 id = (u8)characterId;
     u8 *res = 0;
     int total = 0;
 
@@ -294,7 +295,8 @@ u8 *MsGetTargetLinkList(u8 id, int *out) {
 int MsGetDamageInfo(int a, int b, int *x, int *y, int *z);
 extern char D_0056F9F0[];
 
-u8 *MsGetTargetRandomList(u8 id, int *out, int shuffle) {
+u8 *MsGetTargetRandomList(int characterId, int *out, int shuffle) {
+    u8 id = (u8)characterId;
     u8 *res = 0;
     int count = 0;
     int sp0;

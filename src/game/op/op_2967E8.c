@@ -25,8 +25,8 @@
 #undef op_et_weapon_afterimage
 
 int MsEffectGetLastMagicNum2(int id);
-u8 *MsGetTargetRandomList(int id, u8 *cnt, int mode);
-u8 *MsGetTargetList(int id, u8 *cnt);
+u8 *MsGetTargetRandomList(int id, int *cnt, int mode);
+u8 *MsGetTargetList(int id, int *cnt);
 u8 MsGetEff2Chr(int id);
 
 void func_00295EB8(void *o, int idx);
@@ -2107,7 +2107,7 @@ int opus_get_eff_status_index(Chr *key_arg, int b1c_arg, int add)
     u8 b1c = b1c_arg;
     int i;
     int j;
-    u8 cnt;
+    int cnt;
     u8 *list;
 
     for (i = 0; i < 0x200; i++) {

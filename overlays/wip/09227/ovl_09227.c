@@ -70,13 +70,13 @@ void func_01B00648(void *res)
 
 int func_01B006D8(int eff_id)
 {
-    u8 buf[16];
+    int targetCount;
 
     D_01B012C0 = eff_id;
     D_01D01408 = MsGetEff2Chr(eff_id);
-    D_01D01404 = *MsGetTargetList(D_01B012C0, buf);
+    D_01D01404 = *MsGetTargetList(D_01B012C0, &targetCount);
     D_01D01404 = MsGetEff2Chr(D_01B012C0);
-    D_01D01408 = *MsGetTargetList(D_01B012C0, buf);
+    D_01D01408 = *MsGetTargetList(D_01B012C0, &targetCount);
     D_01D0140C = MsGetChrHandle(D_01D01404);
     D_01D01410 = MsGetChrHandle(D_01D01408);
     D_01D01414 = func_001B4EA8(D_01D01408, 0);

@@ -43,12 +43,12 @@ int func_01B005F0(int eff_id)
 {
     float dir[4];
     float ofs[4];
-    u8 target_buf[16];
+    int targetCount;
     float width;
 
     D_01B00CC4 = eff_id;
     D_01D00D84 = MsGetEff2Chr(eff_id);
-    D_01D00D88 = *MsGetTargetList(D_01B00CC4, target_buf);
+    D_01D00D88 = *MsGetTargetList(D_01B00CC4, &targetCount);
     D_01D00D8C = MsGetChrHandle(D_01D00D84);
     D_01D00D90 = MsGetChrHandle(D_01D00D88);
     func_001B6790(D_01D00D88, D_01D00DB0);

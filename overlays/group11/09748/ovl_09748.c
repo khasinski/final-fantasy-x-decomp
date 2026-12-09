@@ -205,11 +205,11 @@ void func_01B00B28(P48Part *o)
 
 int func_01B00BC0(int eff_id)
 {
-    u8 target_buf[16];
+    int targetCount;
 
     D_01B01280 = eff_id;
     D_01D013C4 = MsGetEff2Chr(eff_id);
-    D_01D013C8 = *MsGetTargetList(D_01B01280, target_buf);
+    D_01D013C8 = *MsGetTargetList(D_01B01280, &targetCount);
     D_01D013CC = MsGetChrHandle(D_01D013C4);
     D_01D013D0 = MsGetChrHandle(D_01D013C8);
     func_01B00960(&D_01D013F0[0], D_01D013C4);

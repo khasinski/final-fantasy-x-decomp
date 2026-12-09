@@ -350,7 +350,7 @@ void func_01B00DD8(P49Part *o)
 
 int func_01B00E70(int eff_id)
 {
-    u8 target_buf[16];
+    int targetCount;
     u8 *list;
     int i;
     P49Ent *e;
@@ -358,7 +358,7 @@ int func_01B00E70(int eff_id)
 
     D_01B01BB0 = eff_id;
     D_01D02B04 = MsGetEff2Chr(eff_id);
-    D_01D02B08 = *MsGetTargetList(D_01B01BB0, target_buf);
+    D_01D02B08 = *MsGetTargetList(D_01B01BB0, &targetCount);
     D_01D02B0C = func_001B4E58(D_01D02B04);
     D_01D02B10 = func_001B4E58(D_01D02B08);
     func_01B00758(&D_01D02B30, D_01D02B04);
