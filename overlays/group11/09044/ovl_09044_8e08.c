@@ -103,15 +103,20 @@ wait:
 
 static inline void d2_kick(void *tag)
 {
-    register u32 tadr __asm__("$5") = (u8 *)tag - (u8 *)0x80000000;
+    /* DEBT(REG): Pass the DMA tag address to the channel store through a1. */
+    register u32 tadr __asm__("$5") = (u32)tag + 0x80000000UL;
+    /* DEBT(REG): Keep the channel base in v0 for the QWC, TADR and CHCR stores. */
     register volatile DmaChanRegs *dma __asm__("$2");
     u32 dummy;
     u32 chcr;
+    /* DEBT(ORDER): Form the DMA tag address before materializing the channel base. */
     __asm__ volatile("" : "+r"(tadr));
     dma = (volatile DmaChanRegs *)0x10008000;
+    /* DEBT(ORDER): Materialize the DMA channel base before the control word. */
     __asm__ volatile("" : "+r"(dma));
     dummy = 4;
     chcr = 0x105;
+    /* DEBT(FAKE): Retain the unused literal 4 emitted alongside the DMA control word. */
     __asm__ volatile("" : "+r"(dummy), "+r"(chcr));
     dma->qwc = 0;
     dma->tadr = tadr;
@@ -120,13 +125,15 @@ static inline void d2_kick(void *tag)
 
 void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
 {
-    register F4bSub *sub __asm__("$18") = sub_arg;
+    F4bSub *sub = sub_arg;
+    /* DEBT(REG): Keep the first transform across the initial GIF submission and matrix callbacks. */
     register void *mtx0 __asm__("$22") = mtx0_arg;
-    register void *mtx1 __asm__("$21") = mtx1_arg;
-    register void *mtx2 __asm__("$20") = mtx2_arg;
+    void *mtx1 = mtx1_arg;
+    void *mtx2 = mtx2_arg;
     F4bBuf *buf;
-    register u_long128 *t_ce0 __asm__("$16");
-    register u_long128 *t_d90 __asm__("$17");
+    u_long128 *t_ce0;
+    u_long128 *t_d90;
+    /* DEBT(REG): Keep the second scratch pointer across the matrix callback for the VU input loads. */
     register F4bBuf *buf2 __asm__("$19");
 
     buf = (F4bBuf *)func_002B3888(0x1300);
@@ -136,24 +143,27 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
     *(u_long64 *)((u8 *)buf + 0x18) = 0xEEEEEEEEULL;
     t_ce0 = D_006F2CE0;
     t_d90 = D_006F2D90;
+    /* DEBT(ORDER): Keep a separate scratch pointer live across the matrix call. */
     __asm__("" : "=r"(buf2) : "0"(buf));
     *(u32 *)((u8 *)buf + 0x20) = sub->bC2;
     *(u32 *)((u8 *)buf + 0x24) = sub->bC3;
     *(u_long64 *)((u8 *)buf + 0x28) = 0x42ULL;
     func_002DA610(0, 0);
     {
-        register u32 a1_hi __asm__("$5") = 0x80000000;
+        u32 a1_hi = 0x80000000;
         u32 a0_arg = D_003F395C;
-        __asm__ volatile("" : "+r"(a1_hi));
         func_002DBA28(a0_arg, (u32)buf | a1_hi);
     }
     func_002DA610(0, 0);
 
     {
         u_long128 q3 = t_ce0[3];
+        /* DEBT(REG): Build the GIF header relative to its scratch address in t0. */
         register u8 *p1100 __asm__("$8") = (u8 *)buf + 0x1100;
-        register u_long64 tag_lo __asm__("$2") = 0xB02DC00000000001ULL;
+        u_long64 tag_lo = 0xB02DC00000000001ULL;
+        /* DEBT(REG): Hold the DMA end tag bits apart from its quadword count. */
         register u_long64 tag_hi __asm__("$7") = 0x0412412412EEULL;
+        /* DEBT(ORDER): Materialize both halves of the GIF header and its address before copying the template. */
         __asm__ volatile("" : "+r"(p1100), "+r"(tag_lo), "+r"(tag_hi));
         *(u_long128 *)(p1100 + 0x10) = q3;
         *(u_long64 *)((u8 *)buf + 0x1100) = tag_lo;
@@ -161,10 +171,8 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         *(u_long128 *)(p1100 + 0x20) = t_d90[3];
     }
     func_002B56D8(buf, mtx2, mtx1);
-    __asm__ volatile("" : "+r"(buf2));
     {
         void *v90p = &node->v90;
-        __asm__ volatile("" : "+r"(v90p));
         VU0_LQC2(12, 0x00, mtx0);
         VU0_LQC2(13, 0x10, mtx0);
         VU0_LQC2(14, 0x20, mtx0);
@@ -196,9 +204,11 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
     MMI_SQ_ZERO(0x1030, buf);
 
     {
+        /* DEBT(REG): Keep the triangle index in t6 across bank submissions. */
         register u32 ir __asm__("$14") = 0;
+        /* DEBT(REG): The VU input loads use t4 as the current triangle address. */
         register F4bTri *tr __asm__("$12");
-        register u32 nvert_r __asm__("$13");
+        u32 nvert_r;
         F4bTris *tp = tris;
         u32 p10 = (u32)((u8 *)buf + 0x10);
         u32 cnt0;
@@ -210,7 +220,9 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         nvert_r = 0;
         if (cnt0 != 0) {
             do {
+                /* DEBT(REG): Retail clears a0 at triangle entry even though its value is unused. */
                 register u32 a0_z __asm__("$4") = 0;
+                /* DEBT(FAKE): Reproduce the unused zero assigned at each triangle entry. */
                 __asm__ volatile("" : "+r"(a0_z));
 
                 VU0_LQC2(24, 0x40, tr);
@@ -241,12 +253,12 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                 VU0_SQC2(26, 0x12A0, buf);
 
                 {
+                    /* DEBT(REG): The three distance comparisons read the outer radius from f0. */
                     register float r0 __asm__("$f0") = buf->f1200;
-                    register float r1 __asm__("$f2") = buf->f1204;
-                    register float sc __asm__("$f3") = buf->f1208;
-                    register float d __asm__("$f1");
+                    float r1 = buf->f1204;
+                    float sc = buf->f1208;
+                    float d;
 
-                    __asm__ volatile("" : "+f"(r0), "+f"(r1), "+f"(sc));
                     tr->b09 = 0;
 
                     d = buf->d0[0];
@@ -257,8 +269,7 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                     } else {
                         d = r0 - d;
                         {
-                            register u32 one __asm__("$2") = 1;
-                            __asm__ volatile("" : "+r"(one));
+                            u32 one = 1;
                             tr->b09 = one;
                         }
                         d *= sc;
@@ -273,8 +284,7 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                     } else {
                         d = r0 - d;
                         {
-                            register u32 one __asm__("$2") = 1;
-                            __asm__ volatile("" : "+r"(one));
+                            u32 one = 1;
                             tr->b09 = one;
                         }
                         d *= sc;
@@ -289,32 +299,39 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                     } else {
                         d = r0 - d;
                         {
-                            register u32 one __asm__("$2") = 1;
-                            __asm__ volatile("" : "+r"(one));
+                            u32 one = 1;
                             tr->b09 = one;
                         }
                         d *= sc;
                     }
                     {
+                        /* DEBT(REG): Convert the third vertex alpha in t3 before its byte store. */
                         register s32 a2v __asm__("$11") = (s32)d;
                         tr->a2 = (s8)a2v;
                     }
                 }
 
                 {
+                    /* DEBT(REG): The packet stores advance a single output cursor in t1. */
                     register u8 *t1 __asm__("$9") = (u8 *)buf->pkt_cur;
+                    /* DEBT(REG): Expand the packed constant color in v0 before the vertex stores. */
                     register u32 v0 __asm__("$2");
-                    register u_long128 qcol __asm__("$2");
-                    register s32 b0 __asm__("$2");
-                    register s32 b1 __asm__("$3");
-                    register s32 b2 __asm__("$4");
+                    u_long128 qcol;
+                    s32 b0;
+                    s32 b1;
+                    s32 b2;
+                    /* DEBT(REG): Keep the following triangle address in t2 across the bank switch. */
                     register F4bTri *next_tr __asm__("$10");
+                    /* DEBT(REG): Use t1 for the advanced triangle index at the loop join. */
                     register u32 next_ir __asm__("$9");
+                    /* DEBT(REG): Compare the next index against the triangle count in t3. */
                     register u32 tri_cnt __asm__("$11");
 
                     buf->last_giftag = (u32)t1;
+                    /* DEBT(ORDER): Publish the last GIF tag address before filling that tag. */
                     __asm__ volatile("" : : : "memory");
                     *(u_long128 *)t1 = buf->tag0;
+                    /* DEBT(ORDER): Write the tag template before advancing the output cursor. */
                     __asm__ volatile("" : "+r"(t1) : : "memory");
                     t1 += 0x10;
 
@@ -358,7 +375,6 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                     *(u32 *)(t1 + 0x4C) = 0;
                     *(u32 *)(t1 + 0x7C) = 0;
                     *(u32 *)(t1 + 0xAC) = 0;
-                    __asm__ volatile("" : : : "memory");
 
                     VU0_LQC2(28, 0x10, tr);
                     VU0_LQC2(29, 0x20, tr);
@@ -371,13 +387,17 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                     VU0_SQC2(30, 0x80, t1);
 
                     *(u_long64 *)(t1 + 0x00) = tr->tag00;
+                    /* DEBT(ORDER): Write the texture data before its register selector. */
                     __asm__ volatile("" : : : "memory");
                     *(u_long64 *)(t1 + 0x08) = 6;
+                    /* DEBT(ORDER): Write the register selector before the secondary tag. */
                     __asm__ volatile("" : : : "memory");
                     {
+                        /* DEBT(REG): Copy the secondary packet tag through v1. */
                         register u_long128 q2 __asm__("$3") = buf->tag2;
                         *(u_long128 *)(t1 + 0x10) = q2;
                     }
+                    /* DEBT(ORDER): Finish the secondary tag before the vertex color stores. */
                     __asm__ volatile("" : : : "memory");
 
                     v0 = 0x80808080;
@@ -385,48 +405,57 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                     MMI_OP2Z("pextlh", qcol, qcol);
                     *(u_long128 *)(t1 + 0x30) = qcol;
                     *(u_long128 *)(t1 + 0x60) = qcol;
+                    /* DEBT(ORDER): Write the first two vertex colors before the third. */
                     __asm__ volatile("" : : : "memory");
                     *(u_long128 *)(t1 + 0x90) = qcol;
 
                     b0 = tr->a0;
                     b1 = tr->a1;
                     b2 = tr->a2;
-                    __asm__ volatile("" : "+r"(b0), "+r"(b1), "+r"(b2));
                     t1[0x3C] = b0;
                     t1[0x6C] = b1;
                     t1[0x9C] = b2;
                     t1 += 0xB0;
+                    /* DEBT(ORDER): Compute the advanced packet cursor before storing it in scratch. */
                     __asm__ volatile("" : "+r"(t1));
                     nvert_r++;
                     buf->pkt_cur = (u32)t1;
+                    /* DEBT(ORDER): Publish the packet cursor before checking the batch limit. */
                     __asm__ volatile("" : : : "memory");
 
                     {
+                        /* DEBT(REG): Branch on the eight-triangle bank limit using t3. */
                         register s32 lt8 __asm__("$11") = ((s32)nvert_r < 8);
                         if (!lt8) {
+                            /* DEBT(REG): Form the DMA chain header address in t0. */
                             register u8 *start __asm__("$8");
+                            /* DEBT(REG): Load the packet end in v0 for the byte-count subtraction. */
                             register u8 *cur __asm__("$2");
+                            /* DEBT(REG): Compute the signed packet byte count in a2 before converting to quadwords. */
                             register s32 diff __asm__("$6");
+                            /* DEBT(REG): Assemble the full-bank quadword count in v1. */
                             register s32 qwc __asm__("$3");
+                            /* DEBT(REG): Toggle the packet bank index in a2 after the DMA kick. */
                             register u32 idx __asm__("$6");
-                            register u32 tot __asm__("$7");
+                            u32 tot;
 
                             start = (u8 *)buf->last_giftag;
                             *(u32 *)start |= 0x8000;
                             start = (u8 *)buf->pkt_start;
                             cur = (u8 *)buf->pkt_cur;
                             diff = cur - start;
+                            /* DEBT(ORDER): Compute the byte count before clearing the DMA header. */
                             __asm__ volatile("" : "+r"(diff));
                             start -= 0x10;
                             MMI_SQ_ZERO(0, start);
                             {
                                 s32 neg1 = -1;
+                                /* DEBT(REG): Hold the DMA end tag bits apart from its quadword count. */
                                 register u32 tag_hi __asm__("$4");
+                                /* DEBT(REG): Store the assembled DMA chain tag from a2. */
                                 register u32 tagw __asm__("$6");
-                                register F4bTris *tp2 __asm__("$2");
-                                __asm__ volatile("" : "+r"(neg1));
+                                F4bTris *tp2;
                                 qwc = diff + 15;
-                                __asm__ volatile("" : "+r"(qwc));
                                 tag_hi = 0x70000000;
                                 if (diff > neg1) {
                                     qwc = diff;
@@ -434,28 +463,32 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                                 next_tr = tr + 1;
                                 qwc >>= 4;
                                 tp2 = tris;
+                                /* DEBT(ORDER): Prepare the following triangle, quadword count and mesh pointer before submitting the tag. */
                                 __asm__ volatile("" : "+r"(next_tr), "+r"(qwc), "+r"(tp2));
                                 tagw = qwc + tag_hi;
                                 next_ir = ir + 1;
                                 *(volatile u32 *)start = tagw;
                                 tri_cnt = *(volatile u16 *)&tp2->count;
                             }
+                            /* DEBT(ORDER): Advance the triangle index and reload the count before polling DMA. */
                             __asm__ volatile("" : "+r"(next_ir), "+r"(tri_cnt));
                             idx = buf->buf_idx;
                             tot = buf->total_verts;
                             d2_wait();
                             d2_kick(start);
+                            /* DEBT(ORDER): Preserve the bank index and total across the DMA kick. */
                             __asm__ volatile("" : "+r"(idx), "+r"(tot));
                             idx = (idx + 1) & 1;
                             {
-                                register u32 new_tot __asm__("$3") = tot + nvert_r;
+                                u32 new_tot = tot + nvert_r;
                                 buf->total_verts = new_tot;
                             }
                             buf->buf_idx = idx;
                             {
-                                register u32 next __asm__("$2") = (u32)((u8 *)buf + (idx << 11));
+                                u32 next = (u32)((u8 *)buf + (idx << 11));
                                 nvert_r = 0;
                                 buf->pkt_start = next;
+                                /* DEBT(ORDER): Publish the new bank start before its current cursor. */
                                 __asm__ volatile("" : : : "memory");
                                 buf->pkt_cur = next;
                             }
@@ -463,17 +496,21 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                         }
                     }
                     {
+                        /* DEBT(REG): Reload the mesh count from v1 on the partial-bank path. */
                         register F4bTris *tp_else __asm__("$3") = tris;
+                        /* DEBT(ORDER): Reload the mesh pointer on the non-flushing path before advancing the triangle. */
                         __asm__ volatile("" : "+r"(tp_else));
                         next_tr = tr + 1;
                         next_ir = ir + 1;
                         tri_cnt = tp_else->count;
                     }
+                    /* DEBT(ORDER): Join both packet paths with the following triangle, index and count available. */
                     __asm__ volatile("" : "+r"(next_tr), "+r"(next_ir), "+r"(tri_cnt));
                 next_tri:
                     ir = next_ir;
                     tr = next_tr;
                     {
+                        /* DEBT(REG): Test the loop index against the reloaded count in v0. */
                         register s32 cmp __asm__("$2") = ((s32)ir < (s32)tri_cnt);
                         if (cmp) {
                             continue;
@@ -485,9 +522,12 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         }
 
         if (nvert_r != 0) {
-            register u8 *start __asm__("$8");
+            u8 *start;
+            /* DEBT(REG): Load the packet end in v0 for the byte-count subtraction. */
             register u8 *cur __asm__("$2");
+            /* DEBT(REG): Compute the signed packet byte count in a2 before converting to quadwords. */
             register s32 diff __asm__("$6");
+            /* DEBT(REG): Keep the running triangle total in a3 across the last DMA kick. */
             register u32 tot __asm__("$7");
 
             start = (u8 *)buf->last_giftag;
@@ -495,17 +535,15 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
             start = (u8 *)buf->pkt_start;
             cur = (u8 *)buf->pkt_cur;
             diff = cur - start;
-            __asm__ volatile("" : "+r"(diff));
             start -= 0x10;
             MMI_SQ_ZERO(0, start);
             {
                 s32 neg1_f = -1;
-                register s32 qwc __asm__("$2");
-                register u32 tag_hi_f __asm__("$4");
+                s32 qwc;
+                u32 tag_hi_f;
+                /* DEBT(REG): Store the assembled DMA chain tag from a2. */
                 register u32 tagw __asm__("$6");
-                __asm__ volatile("" : "+r"(neg1_f));
                 qwc = diff + 15;
-                __asm__ volatile("" : "+r"(qwc));
                 tag_hi_f = 0x70000000;
                 if (diff > neg1_f) {
                     qwc = diff;
@@ -516,8 +554,10 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
             tot = buf->total_verts;
             d2_wait();
             d2_kick(start);
+            /* DEBT(ORDER): Keep the previous triangle total live through the partial-bank submission. */
             __asm__ volatile("" : "+r"(tot));
             {
+                /* DEBT(REG): Write the final triangle total from a2. */
                 register u32 new_tot __asm__("$6") = tot + nvert_r;
                 buf->total_verts = new_tot;
             }
