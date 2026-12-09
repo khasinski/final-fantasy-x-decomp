@@ -11,14 +11,14 @@ typedef union {
 } PacketWord;
 
 typedef struct {
-    PacketWord position;
-    PacketWord velocity;
+    struct { float xyz[3]; u32 color; } position;
+    struct { float xyz[3]; s16 frame; s16 pad0E; } velocity;
 } Particle;
 
 typedef struct {
     int count;
     u8 pad04[12];
-    Particle particles[1];
+    Particle particles[0];
 } Ring;
 
 extern PacketWord *func_002B3888(int size);
@@ -61,20 +61,13 @@ static __inline__ void submit(PacketWord *buffer, int count)
         /* DEBT(FAKE): MIPS_ASM_DSLL_TO explicitly selects the instruction for words, count, 1. */
         MIPS_ASM_DSLL_TO(words, count, 1);
         words++;
-        /* DEBT(ORDER): Keep words live across this point. */
-        __asm__("" : "+r"(words));
         buffer->b[0] = words;
     }
     {
-        /* DEBT(REG): Keep end in $5 for the MIPS_ADDIU0 operands. */
-        register int end __asm__("$5");
+        int end;
         /* DEBT(REG): Keep address in $4 for the update address = (u32)buffer | address. */
         register u32 address __asm__("$4") = 0x80000000;
-        /* DEBT(ORDER): Keep address live across this point. */
-        __asm__("" : "+r"(address));
         address = (u32)buffer | address;
-        /* DEBT(ORDER): Keep address live across this point. */
-        __asm__("" : "+r"(address));
         /* DEBT(FAKE): MIPS_ADDIU0 explicitly selects the instruction for end, -1. */
         MIPS_ADDIU0(end, -1);
         channel[12] = address;
@@ -89,41 +82,31 @@ static __inline__ void submit(PacketWord *buffer, int count)
         /* DEBT(FAKE): Handwritten template uses sw to control the emitted instructions. */
         __asm__ volatile("sw $0,32(%0)" : : "r"(channel), "r"(clearMode) : "memory");
         clearMode &= busy;
-        /* DEBT(ORDER): Keep clearMode live across this point. */
-        __asm__("" : "+r"(clearMode));
         channel[0] = clearMode | 0x105;
     }
 }
 
 void func_01B06D28(Ring *ring, float *matrix)
 {
-    /* DEBT(REG): Keep syncMode in $4 for the assignment from 0. */
-    /* DEBT(REG): Keep syncArg in $5 for the assignment from 0. */
-    register int syncMode __asm__("$4"), syncArg __asm__("$5");
+    int syncMode, syncArg;
     /* DEBT(REG): Keep batch in $14 for the assignment from 0. */
     register int batch __asm__("$14");
     /* DEBT(REG): Keep remaining in $10 for the MIPS_ASM_LWU operands. */
     register int remaining __asm__("$10");
     /* DEBT(REG): Keep setupRegisterList in $3 for the assignment from 0xEEEEEEEEULL. */
     register unsigned long setupRegisterList __asm__("$3");
-    /* DEBT(REG): Keep setupGifTag in $2 for the assignment from 0x1000000000008001ULL. */
-    register unsigned long setupGifTag __asm__("$2");
+    unsigned long setupGifTag;
     PacketWord *setup;
-    /* DEBT(REG): Keep alphaValue in $7 for the assignment from 0x48. */
-    register unsigned long alphaValue __asm__("$7");
-    /* DEBT(REG): Keep setupDmaTag in $2 for the assignment from 0x70000002. */
-    register unsigned long setupDmaTag __asm__("$2");
+    unsigned long alphaValue;
+    unsigned long setupDmaTag;
     /* DEBT(REG): Keep transform in $19 for the assignment from matrix. */
     register float *transform __asm__("$19");
     /* DEBT(REG): Keep work in $17 for the assignment from func_002B3888(0x1100). */
     register PacketWord *work __asm__("$17");
-    /* DEBT(REG): Keep particle in $7 for the assignment from ring->particles. */
-    register Particle *particle __asm__("$7");
+    Particle *particle;
     /* DEBT(REG): Keep alphaRegister in $6 for the assignment from 0x42. */
     register unsigned long alphaRegister __asm__("$6");
 
-    /* DEBT(ORDER): Keep ring live across this point. */
-    __asm__("" : "+r"(ring));
     transform = matrix;
     work = func_002B3888(0x1100);
     /* DEBT(ORDER): Keep work live across this point with transform available. */
@@ -151,8 +134,7 @@ void func_01B06D28(Ring *ring, float *matrix)
     setup[2].d[1] = alphaRegister;
     func_002DA610(syncMode, syncArg);
     {
-        /* DEBT(REG): Keep segment in $5 for the func_002DBA28 operands. */
-        register u32 segment __asm__("$5") = 0x80000000;
+        u32 segment = 0x80000000;
         /* DEBT(REG): Keep slot in $3 for the MIPS_LUI_HI operands. */
         register void **slot __asm__("$3");
         void *context;
@@ -160,17 +142,12 @@ void func_01B06D28(Ring *ring, float *matrix)
         MIPS_LUI_HI(slot, D_003F395C);
         /* DEBT(FAKE): Handwritten template uses lw to control the emitted instructions. */
         __asm__("lw %0,%%lo(D_003F395C)(%1)" : "=r"(context) : "r"(slot) : "memory");
-        /* DEBT(ORDER): Keep segment live across this point. */
-        __asm__ volatile("" : "+r"(segment));
         func_002DBA28(context, (void *)((u32)setup | segment));
     }
     {
-        /* DEBT(REG): Keep dmaTag in $2 for the assignment to work[0].d[0]. */
-        register unsigned long dmaTag __asm__("$2") = 0x70000000;
-        /* DEBT(REG): Keep gifTag in $3 for the assignment to work[1].d[0]. */
-        register unsigned long gifTag __asm__("$3") = 0x2024400000008000ULL;
-        /* DEBT(REG): Keep gifReg in $4 for the assignment to work[1].d[1]. */
-        register unsigned long gifReg __asm__("$4") = 0x41;
+        unsigned long dmaTag = 0x70000000;
+        unsigned long gifTag = 0x2024400000008000ULL;
+        unsigned long gifReg = 0x41;
         work[0].d[0] = dmaTag;
         work[1].d[0] = gifTag;
         work[1].d[1] = gifReg;
@@ -194,8 +171,6 @@ void func_01B06D28(Ring *ring, float *matrix)
        decrements sign-extend it before the next iteration. */
     /* DEBT(FAKE): MIPS_ASM_LWU explicitly selects the instruction for remaining, 0, ring. */
     MIPS_ASM_LWU(remaining, 0, ring);
-    /* DEBT(ORDER): Keep particle, remaining live across this point. */
-    __asm__("" : "+r"(particle), "+r"(remaining));
     {
         /* DEBT(REG): Keep buffer in $12 for the MIPS_ADD operands. */
         register PacketWord *buffer __asm__("$12");
@@ -213,33 +188,24 @@ void func_01B06D28(Ring *ring, float *matrix)
         /* DEBT(FAKE): MIPS_ADD explicitly selects the instruction for buffer, offset, work. */
         MIPS_ADD(buffer, offset, work);
         out = buffer + 2;
-        /* DEBT(ORDER): Keep out live across this point. */
-        __asm__("" : "+r"(out));
         count = 0;
-        /* DEBT(ORDER): Keep count, out live across this point. */
-        __asm__("" : "+r"(count), "+r"(out));
         for (;;) {
-            /* DEBT(REG): Keep frame in $6 for the assignment from particle->velocity.h[6]. */
+            /* DEBT(REG): Keep frame in $6 for the assignment from particle->velocity.frame. */
             register int frame __asm__("$6");
             /* DEBT(REG): Keep active in $3 for the assignment from frame < 32. */
             register int active __asm__("$3");
 
             /* The EE also reads the frame in the exit branch delay slot. */
-            frame = particle->velocity.h[6];
+            frame = particle->velocity.frame;
             if (remaining <= 0) goto partial;
             active = frame < 32;
-            /* DEBT(ORDER): Keep active live across this point. */
-            __asm__("" : "+r"(active));
             if (active) {
                 /* DEBT(REG): Keep alpha in $2 for the assignment from frame * factor. */
                 register int alpha __asm__("$2");
-                /* DEBT(REG): Keep color in $3 for the MMI_OP2Z operands. */
-                register u_long128 color __asm__("$3");
+                u_long128 color;
                 /* DEBT(REG): Keep factor in $4 for the assignment from frame < 16. */
                 register int factor __asm__("$4");
                 factor = frame < 16;
-                /* DEBT(ORDER): Keep factor live across this point. */
-                __asm__("" : "+r"(factor));
                 if (factor) {
                     factor = 8;
                     /* DEBT(ORDER): Keep factor live across this point. */
@@ -257,7 +223,7 @@ void func_01B06D28(Ring *ring, float *matrix)
                     __asm__("" : "+r"(factor));
                     alpha = distance * factor;
                 }
-                particle->velocity.h[6] = frame + 1;
+                particle->velocity.frame = frame + 1;
                 VU0_LQC2(24, 0, particle);
                 VU0_LQC2(31, 16, particle);
                 VU0_OP("vadd.xyz $vf24, $vf24, $vf31");
@@ -273,7 +239,7 @@ void func_01B06D28(Ring *ring, float *matrix)
                 VU0_OP("vftoi4.xyz $vf31, $vf31");
                 VU0_SQC2(31, 16, out);
                 out[1].w[3] = 0;
-                MMI_OP2Z("pextlb", color, particle->position.w[3]);
+                MMI_OP2Z("pextlb", color, particle->position.color);
                 __asm__("pextlh %0, $0, %0" : "+r"(color));
                 out->q = color;
                 out->b[12] = alpha;

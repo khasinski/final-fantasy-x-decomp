@@ -38,11 +38,8 @@ void func_01B02F68(Model *model, void *world, float *minimum, float *maximum)
         register Mesh *mesh __asm__("$16") = part->mesh;
         /* DEBT(REG): Keep vertex in $17 for the VU0_LQC2 operands. */
         register u8 *vertex __asm__("$17") = (u8 *)(mesh->vertex_offset + (u32)mesh);
-        /* DEBT(REG): Keep n in $18 for the test (n <= 0) goto part_done;. */
-        register int n __asm__("$18") = mesh->vertex_count;
+        int n = mesh->vertex_count;
         func_002B56D8(transform, world, part->matrix);
-        /* DEBT(ORDER): Require mesh at this point to constrain instruction scheduling. */
-        __asm__ volatile("" : : "r"(mesh));
         VU0_LQC2(28, 0, transform);
         VU0_LQC2(29, 16, transform);
         VU0_LQC2(30, 32, transform);
