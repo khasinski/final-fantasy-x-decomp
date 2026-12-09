@@ -34,7 +34,9 @@ typedef struct {
     u8 pad00[0x50];
     ComponentTransformNode *transform;
     void *data;
-    u8 pad58[0xA8];
+    u8 pad58[0x88];
+    void *pE0;
+    u8 padE4[0x1C];
 } AnimationNode;
 
 typedef struct {
@@ -47,10 +49,17 @@ typedef struct {
 } ResourceNodeInit;
 
 typedef struct {
+    u8 pad00[0x10];
+    u32 **programs;
+    u8 pad14[0x0C];
+    float vectors[0][4]; /* Initial vector for each particle program. */
+} AnimationPrograms;
+
+typedef struct {
     AnimationNode *object;
     void *parent;
     ComponentTransformNode *transform;
-    void *resource;
+    AnimationPrograms *resource;
     void *data;
     s32 index;
 } AnimationNodeInit;
