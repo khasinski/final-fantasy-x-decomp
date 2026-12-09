@@ -1,3 +1,4 @@
+#include "../../directional_sprite_emitter.h"
 #include "../../scene_controller_state.h"
 #include "../../model_light_fade.h"
 #include "../../scene_translation.h"
@@ -65,12 +66,6 @@ typedef struct {
     u8 pad2C[0x04];
 } Rot30;
 
-typedef struct {
-    u8 pad00[0x60];
-    void *p60;
-    void *p64;
-} Obj6AD0;
-
 
 typedef struct {
     ComponentTransformNode *object;
@@ -107,7 +102,7 @@ extern void func_002DD0C0(void *, void *);
 extern void func_01B0F038(EffectInitMessage *);
 extern void func_01B0F0A0(void *);
 extern void func_01B0F188(void *);
-extern void func_01B0F720(void *);
+extern void func_01B0F720(DirectionalSpriteEmitterInit *);
 extern void func_01B111B8(void *);
 extern void func_01B111D8(void *);
 extern void func_01B11260(void *);
@@ -181,7 +176,7 @@ extern Rot30 D_01B051B0;
 /* Matrix-bearing effect records, indexed in 0x150-byte strides. */
 extern ComponentTransformNode D_01B05210[];
 extern AnimationNode D_01B061D0[9];
-extern Obj6AD0 D_01B06AD0;
+extern DirectionalSpriteEmitter D_01B06AD0;
 extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B6F8. */
 extern u8 D_01B1D5C0[];
 extern AnimationPrograms *D_01B1D5EC;
@@ -254,15 +249,7 @@ typedef union {
         float fC;
     } f1;
     ColorTransitionMessage color;
-    struct {
-        void *p0;
-        void *p4;
-        void *p8;
-        u16 hC;
-        u16 hE;
-        void *p10;
-        void *p14;
-    } f7;
+    DirectionalSpriteEmitterInit emitter;
     struct {
         u8 pad00[0x10];
         void *p0;
@@ -831,16 +818,16 @@ retry:
 
     case 102:
         if (s->timer >= 12) {
-            m60.f7.p0 = &D_01B06AD0;
-            m60.f7.p4 = D_01B00FB0;
-            m60.f7.p8 = NULL;
-            m60.f7.hC = 0;
-            m60.f7.hE = 0;
-            m60.f7.p14 = D_01B05210[3].matrix[2];
-            m60.f7.p10 = &D_01B04C80[0].node.v.x;
-            func_01B0F720(&m60);
-            D_01B06AD0.p60 = op_oef2_a_get(D_01B00960, 9, 0);
-            D_01B06AD0.p64 = op_oef2_a_get(D_01B00960, 9, 0);
+            m60.emitter.object = &D_01B06AD0;
+            m60.emitter.parent = (P6Node *)D_01B00FB0;
+            m60.emitter.storage = NULL;
+            m60.emitter.capacity = 0;
+            m60.emitter.stride = 0;
+            m60.emitter.velocity = D_01B05210[3].matrix[2];
+            m60.emitter.origin = &D_01B04C80[0].node.v.x;
+            func_01B0F720(&m60.emitter);
+            D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
+            D_01B06AD0.anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
             setGrayscaleTransition(p4a30, 180.0f, 0.0f, 128.0f);
             m60.color.transition = p4a30;
             m60.color.step = 1.0f / 30.0f;

@@ -1,3 +1,4 @@
+#include "../../directional_sprite_emitter.h"
 #include "../../scene_controller_state.h"
 #include "../../blur_node.h"
 #include "../../model_light_fade.h"
@@ -60,15 +61,7 @@ typedef union {
         void *p10;
         s32 w14;
     } pwp;
-    struct {
-        void *p0;
-        void *p4;
-        void *p8;
-        u16 hC;
-        u16 hE;
-        void *p10;
-        void *p14;
-    } h;
+    DirectionalSpriteEmitterInit emitter;
     struct {
         void *p0;
         s32 w4;
@@ -172,7 +165,7 @@ extern P6RotNode30 D_01B05180;
 extern P6RotNode30 D_01B051B0;
 extern ComponentTransformNode D_01B05210[12];
 extern AnimationNode D_01B061D0[9];
-extern u8 D_01B06AD0[];
+extern DirectionalSpriteEmitter D_01B06AD0;
 extern ResourceNode D_01B0AB50[6];
 
 extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B778. */
@@ -196,7 +189,7 @@ extern void func_002DD0C0(void *, void *);
 extern void func_01B0F810(void *);
 extern void func_01B0F878(void *);
 extern void func_01B0F960(void *);
-extern void func_01B0FEF8(void *);
+extern void func_01B0FEF8(DirectionalSpriteEmitterInit *);
 extern void func_01B119D8(void *);
 extern void func_01B11A98(void *);
 extern void func_01B11C78(void *);
@@ -1002,16 +995,16 @@ retry:
 
     case 102:
         if (s8->stateFrames >= 12) {
-            m60.h.p4 = &D_01B00FB0;
-            m60.h.p0 = D_01B06AD0;
-            m60.h.p10 = &D_01B04C80[0].node.v;
-            m60.h.p14 = p5600->matrix[2];
-            m60.h.p8 = 0;
-            m60.h.hC = 0;
-            m60.h.hE = 0;
-            func_01B0FEF8(&m60);
-            *(void **)(D_01B06AD0 + 0x60) = op_oef2_a_get(D_01B00960, 9, 0);
-            *(void **)(D_01B06AD0 + 0x64) = op_oef2_a_get(D_01B00960, 9, 0);
+            m60.emitter.parent = &D_01B00FB0;
+            m60.emitter.object = &D_01B06AD0;
+            m60.emitter.origin = &D_01B04C80[0].node.v;
+            m60.emitter.velocity = p5600->matrix[2];
+            m60.emitter.storage = 0;
+            m60.emitter.capacity = 0;
+            m60.emitter.stride = 0;
+            func_01B0FEF8(&m60.emitter);
+            D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
+            D_01B06AD0.anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
             p4a30->current.r = 180.0f;
             p4a30->target.r = 0.0f;
             p4a30->target.a = 128.0f;

@@ -1,14 +1,5 @@
-#include "sprite_ring.h"
+#include "directional_sprite_emitter.h"
 #include "vu0.h"
-
-typedef struct {
-    SpriteRing ring;
-    u8 pad38[8];
-    float v40[4], velocity[4];
-    SpriteAnimation *anims[2];
-    float age;
-    s32 live;
-} State;
 
 extern void *D_01B00048;
 extern float D_01B00E80[16];
@@ -18,7 +9,7 @@ extern float eff_sin_t[4096];
 extern int func_001ACEA0(void);
 extern float func_001ACED8(void);
 extern void SPAWN_BATCH(SpriteSpawnBatch *arg);
-extern void RELEASE_PARTICLES(State **arg);
+extern void RELEASE_PARTICLES(DirectionalSpriteEmitter **arg);
 extern void func_002DCE08(void *dst, void *m, void *v);
 extern void func_002DCE38(void *dst, void *a, void *b);
 extern void func_002DD0B0(void *dst, void *src);
@@ -33,9 +24,9 @@ void UPDATE_PARTICLES(P6Iter *arg)
     u16 *counts;
     float sc[4];
     u8 padE0[32];
-    State *kill_arg;
+    DirectionalSpriteEmitter *kill_arg;
     P6Node *node;
-    State *st;
+    DirectionalSpriteEmitter *st;
     s32 k;
     s32 i;
 
@@ -60,7 +51,7 @@ void UPDATE_PARTICLES(P6Iter *arg)
         return;
     }
 
-    st = (State *)arg->cur;
+    st = (DirectionalSpriteEmitter *)arg->cur;
     if (st->age < 0.5f) {
         spawn.n = (func_001ACEA0() & 31) + 16;
         spawn.ring = &st->ring;
@@ -91,7 +82,7 @@ void UPDATE_PARTICLES(P6Iter *arg)
                 p->baseScale = p->baseScale * r + 0.005f;
                 p->growth = 0.0f;
                 p->active = 1;
-                func_002DD0B0(p->pos, st->v40);
+                func_002DD0B0(p->pos, st->origin);
                 p->pos[0] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
                 p->pos[1] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
                 p->pos[2] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
