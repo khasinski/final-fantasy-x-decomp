@@ -3,14 +3,14 @@
 #include "../p3_overlay.h"
 
 extern int D_003F3900[];
-extern Q *func_002B73D8(Mesh *, Q *, Scratch *);
-extern void func_002D10D8(Mesh *, Q *, Scratch *);
+extern MeshDrawRequest *func_002B73D8(Mesh *, MeshDrawRequest *, Scratch *);
+extern void func_002D10D8(Mesh *, MeshDrawRequest *, Scratch *);
 
-int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *otherScript,
+int DRAW_MAPPED_FACES(Mesh *mesh, MeshDrawRequest *context, ScriptSub *script, ScriptSub *otherScript,
                       P3FadePool *pool, int cursor)
 {
     Scratch *work = func_002B3888(0x1800);
-    Q *args = func_002B73D8(mesh, context, work);
+    MeshDrawRequest *args = func_002B73D8(mesh, context, work);
     u32 env, flags;
     u_long128 packed;
     Projected *projected;
@@ -18,7 +18,7 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
     Group *group;
     int k;
     work->layout.batchState.untexturedTag.q = 0;
-    VU0_QMTC2(31, rgba(args[1].w[2]));
+    VU0_QMTC2(31, rgba(args->fields.colorScale));
     packed = 0x3c000000;
     MMI_OP3("pextlw", packed, packed, packed);
     MMI_OP3("pextlw", packed, packed, packed);
@@ -27,11 +27,11 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
     VU0_OP("vmul.xyzw $vf31,$vf31,$vf30");
     VU0_SQC2(31, 0x350, work);
     env = func_002B7320();
-    VU0_QMTC2(31, rgba(args[1].w[3]));
+    VU0_QMTC2(31, rgba(args->fields.tint));
     VU0_OP("vitof0.xyzw $vf31,$vf31");
     VU0_QMTC2(30, rgba(env));
     VU0_OP("vitof0.xyzw $vf30,$vf30");
-    flags = args[4].b[12];
+    flags = args->fields.ambientMix;
     MMI_OP3("pextlw", packed, flags, flags);
     MMI_OP3("pextlw", packed, packed, packed);
     VU0_QMTC2(29, packed);
@@ -43,7 +43,7 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
     VU0_OP("vmulx.xyzw $vf30,$vf30,$vf29x");
     VU0_OP("vadd.xyzw $vf31,$vf31,$vf30");
     VU0_SQC2(31, 0x370, work);
-    projected = (Projected *)args[0].w[1];
+    projected = args->fields.projected;
     lighting = (Vec *)(projected + mesh->nvertices);
     weights = lighting + mesh->nnormals;
     work->layout.projected = projected;
@@ -70,14 +70,14 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
         VU0_QMTC2(31, rgba(group->color));
         VU0_OP("vitof0.xyzw $vf31,$vf31");
         VU0_SQC2(31, 0x2e0, work);
-        work->layout.material[2].w[0] = group->tex0lo + args[0].h[6];
-        work->layout.material[2].w[1] = group->tex0hi + ((u32)args[0].h[7] << 5);
+        work->layout.material[2].w[0] = group->tex0lo + args->fields.textureBase;
+        work->layout.material[2].w[1] = group->tex0hi + ((u32)args->fields.textureBufferWidth << 5);
         tex = work->layout.material[2].d[0];
         work->layout.textureOffset.q = 0;
         for (k = 0; k < 2; k++) {
             int dimension = D_003F3900[(tex >> (26 + 4 * k)) & 15];
-            int off = args[1].i[k];
-            work->layout.textureOffset.i[k] = ((off % (dimension << 16)) >> 4) / dimension;
+            int off = args->fields.textureOffset[k];
+            work->layout.textureOffset.i[k] = ((off % (s32)((u32)dimension << 16)) >> 4) / dimension;
         }
         wait_gif();
         start_gif(&work->layout.material[0]);
@@ -191,9 +191,9 @@ int DRAW_MAPPED_FACES(Mesh *mesh, Q *context, ScriptSub *script, ScriptSub *othe
                 VU0_SQC2(1, 16, out);
                 VU0_SQC2(2, 64, out);
                 VU0_SQC2(3, 112, out);
-                VU0_QMTC2(1, mesh_signed_st(face->uv[0].halves.s, face->uv[0].halves.t, &work->layout.textureOffset));
-                VU0_QMTC2(2, mesh_signed_st(face->uv[1].halves.s, face->uv[1].halves.t, &work->layout.textureOffset));
-                VU0_QMTC2(3, mesh_signed_st(face->uv[2].halves.s, face->uv[2].halves.t, &work->layout.textureOffset));
+                VU0_QMTC2(1, mesh_packed_signed_st(face->uv[0].packed, &work->layout.textureOffset));
+                VU0_QMTC2(2, mesh_packed_signed_st(face->uv[1].packed, &work->layout.textureOffset));
+                VU0_QMTC2(3, mesh_packed_signed_st(face->uv[2].packed, &work->layout.textureOffset));
                 VU0_OP("vitof12.xyz $vf1,$vf1");
                 VU0_OP("vitof12.xyz $vf2,$vf2");
                 VU0_OP("vitof12.xyz $vf3,$vf3");
