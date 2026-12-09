@@ -308,10 +308,10 @@ retry:
             m50.p.p0 = p7280;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            p7280->vec20[0] = 1.0f;
-            p7280->vec20[1] = 1.0f;
-            p7280->vec20[2] = 1.0f;
-            p7280->vec20[3] = 0.08000000566244125f;
+            p7280->v.x = 1.0f;
+            p7280->v.y = 1.0f;
+            p7280->v.z = 1.0f;
+            p7280->v.w = 0.08000000566244125f;
             m50.transform.object = &D_01B077C0[0];
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
@@ -327,10 +327,10 @@ retry:
             m50.p.p0 = p73d0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            p73d0->vec20[0] = 1.0f;
-            p73d0->vec20[1] = 1.0f;
-            p73d0->vec20[2] = 1.0f;
-            p73d0->vec20[3] = 0.05f;
+            p73d0->v.x = 1.0f;
+            p73d0->v.y = 1.0f;
+            p73d0->v.z = 1.0f;
+            p73d0->v.w = 0.05f;
             m50.p.p0 = p73a0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
@@ -338,13 +338,13 @@ retry:
                 BonePositionMessage *message = &m50.bonePosition;
                 m50.bonePosition.object = p70a0;
                 m50.bonePosition.bone = D_01B00850[1];
-                m50.bonePosition.position = p73a0->vec20;
+                m50.bonePosition.position = &p73a0->v.x;
                 func_01B10BE0(message);
             }
             m50.transform.object = p7d00;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
-            p73a0->vec20[3] = 1.0f;
+            p73a0->v.w = 1.0f;
             m50.transform.position = p73a0;
             m50.transform.rotation = D_01B07760;
             m50.transform.scale = p73d0;
@@ -361,13 +361,13 @@ retry:
                 BonePositionMessage *message = &m50.bonePosition;
                 message->object = p70a0;
                 message->bone = D_01B00850[0];
-                message->position = p7370->vec20;
+                message->position = &p7370->v.x;
                 func_01B10BE0(message);
             }
             m->transform.object = p7bb0;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
-            p7370->vec20[3] = 1.0f;
+            p7370->v.w = 1.0f;
             m->transform.position = p7370;
             m->transform.rotation = D_01B07760;
             m->transform.scale = p73d0;
@@ -390,10 +390,10 @@ retry:
             m->transform.object = &D_01B077C0[1];
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
-            p72b0->vec20[3] = 0.03f;
-            p72b0->vec20[0] = 1.0f;
-            p72b0->vec20[1] = 1.0f;
-            p72b0->vec20[2] = 1.0f;
+            p72b0->v.w = 0.03f;
+            p72b0->v.x = 1.0f;
+            p72b0->v.y = 1.0f;
+            p72b0->v.z = 1.0f;
             m->transform.position = p7140;
             m->transform.rotation = D_01B07760;
             m->transform.scale = p72b0;
@@ -432,17 +432,17 @@ retry:
             m->p.p0 = p72e0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            func_002DD0B0(p72e0->vec20, &p7140->node.v);
+            func_002DD0B0(&p72e0->v.x, &p7140->node.v);
             m->p.p0 = p7310;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
             m->transform.object = p7a60;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
-            p7310->vec20[3] = 0.048f;
-            p7310->vec20[0] = 1.0f;
-            p7310->vec20[1] = 1.0f;
-            p7310->vec20[2] = 1.0f;
+            p7310->v.w = 0.048f;
+            p7310->v.x = 1.0f;
+            p7310->v.y = 1.0f;
+            p7310->v.z = 1.0f;
             m->transform.position = p7140;
             m->transform.rotation = D_01B07760;
             m->transform.scale = p7310;
@@ -458,10 +458,10 @@ retry:
                 func_01B19338(message);
             }
             D_01B09E20 = 10;
-            p73d0->vec20[0] = 1.0f;
-            p73d0->vec20[1] = 1.0f;
-            p73d0->vec20[2] = 1.0f;
-            p73d0->vec20[3] = 0.4f;
+            p73d0->v.x = 1.0f;
+            p73d0->v.y = 1.0f;
+            p73d0->v.z = 1.0f;
+            p73d0->v.w = 0.4f;
             p7bb0->position = p7140;
             s4->state++;
             s4->w2C = 0;
@@ -475,10 +475,10 @@ retry:
             m->p.p0 = p7400;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            p7400->vec20[0] = 1.0f;
-            p7400->vec20[1] = 1.0f;
-            p7400->vec20[2] = 1.0f;
-            p7400->vec20[3] = 0.12f;
+            p7400->v.x = 1.0f;
+            p7400->v.y = 1.0f;
+            p7400->v.z = 1.0f;
+            p7400->v.w = 0.12f;
             m->transform.object = p7e50;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
@@ -525,10 +525,10 @@ retry:
         case 51: {
             u8 *parent = D_01B00D00;
             func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
-            p7280->vec20[0] = 1.0f;
-            p7280->vec20[1] = 1.0f;
-            p7280->vec20[2] = 1.0f;
-            p7280->vec20[3] = 0.0385f;
+            p7280->v.x = 1.0f;
+            p7280->v.y = 1.0f;
+            p7280->v.z = 1.0f;
+            p7280->v.w = 0.0385f;
             m50.animation.object = &D_01B08CC0[0];
             m50.animation.parent = &D_01B00D40;
             m50.animation.transform = &D_01B077C0[0];
@@ -551,16 +551,16 @@ retry:
             break;
         }
         case 52:
-            if (p7310->vec20[3] > 0.03f) {
-                p7310->vec20[3] -= 0.001f;
+            if (p7310->v.w > 0.03f) {
+                p7310->v.w -= 0.001f;
             }
             if (s4->w2C >= 67) {
                 D_01B09DE8 = 60;
                 D_01B09E20 = 30;
-                p73d0->vec20[0] = 1.0f;
-                p73d0->vec20[1] = 1.0f;
-                p73d0->vec20[2] = 1.0f;
-                p73d0->vec20[3] = 0.044999998062849045f;
+                p73d0->v.x = 1.0f;
+                p73d0->v.y = 1.0f;
+                p73d0->v.z = 1.0f;
+                p73d0->v.w = 0.044999998062849045f;
                 p7d00->position = p5290;
                 D_01B09E68 = 400;
                 m80 = p90c0;
@@ -609,11 +609,11 @@ retry:
             s4->state = 61;
             /* fallthrough */
         case 61: {
-            p73d0->vec20[0] = 1.0f;
-            p73d0->vec20[1] = 1.0f;
-            p73d0->vec20[2] = 1.0f;
-            p73d0->vec20[3] = 0.28f;
-            func_002DD0B0(p7370->vec20, p5290->position);
+            p73d0->v.x = 1.0f;
+            p73d0->v.y = 1.0f;
+            p73d0->v.z = 1.0f;
+            p73d0->v.w = 0.28f;
+            func_002DD0B0(&p7370->v.x, p5290->position);
             p7bb0->position = p7370;
             m94 = p8fc0;
             func_01B19388(&m94);

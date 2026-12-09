@@ -5,11 +5,7 @@
 #include "color_and_scalar_fade.h"
 #include "transform_node_init.h"
 
-typedef struct {
-    P6Node node;
-    u8 pad1C[4];
-    float vec20[4];
-} BlurPositionNode;
+typedef P6Node30 BlurPositionNode;
 
 typedef struct {
     P6Node node;
