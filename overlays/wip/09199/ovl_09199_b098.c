@@ -1,4 +1,5 @@
 #include "../../camera_commands.h"
+#include "../../target_group.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -24,17 +25,6 @@ typedef struct {
     float f34;      /* 0x34 */
     s32 w38;        /* 0x38 */
 } Obj52C0;
-
-typedef struct {
-    u8 pad00[0x104];
-    s32 w104;
-    u8 pad108[0x188];
-} Elem5440; /* size 0x290 */
-
-typedef struct {
-    Elem5440 elem[9];
-    s32 count;      /* 0x1710 */
-} Obj5440;
 
 typedef struct {
     u8 pad00[0x20];
@@ -109,7 +99,7 @@ extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
 extern Obj52C0 D_01B052C0;
 extern EffectController D_01B05300;
-extern Obj5440 D_01B05440;
+extern TargetGroup D_01B05440;
 extern u8 D_01B06DF0[];
 extern Obj6EB0 D_01B06EB0;
 extern u8 D_01B07090[];
@@ -246,7 +236,7 @@ void func_01B0B098(ArgB098 *s0)
      * volatile accesses to reproduce the retail instruction schedule. */
     Obj71D0 *p71d0 = &D_01B071D0;
     SceneEffectNode *p7420 = &D_01B07330.position;
-    Obj5440 *p5440 = &D_01B05440;
+    TargetGroup *p5440 = &D_01B05440;
     u8 *p7f90 = D_01B07F90;
     Obj7750Elem *p7750 = &D_01B07750[0];
     u8 *p7090 = D_01B07090;
@@ -328,7 +318,7 @@ void func_01B0B098(ArgB098 *s0)
                 s32 n = p5440->count;
                 s32 j;
                 for (j = 0; j < n; j++) {
-                    if (id == ((Elem5440 *)((u8 *)p5440 + j * 0x290))->w104) {
+                    if (id == p5440->targets[j].characterId) {
                         goto next_chr;
                     }
                 }
