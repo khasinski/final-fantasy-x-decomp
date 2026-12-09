@@ -1,0 +1,247 @@
+#include "../p6_overlay.h"
+#include "vu0.h"
+
+typedef float Matrix[4][4];
+typedef struct {
+    u16 frame, timer;
+} FrameState;
+typedef struct {
+    s16 offset, duration;
+    u32 unused;
+} Frame;
+typedef struct {
+    u8 pad0[6];
+    s16 count;
+    u8 pad8[8];
+    Frame frames[0];
+} Animation;
+typedef struct {
+    u8 pad0[0xA0];
+    Matrix transform;
+    u8 padE0[0x1C];
+    int enabled;
+} Attachment;
+typedef struct {
+    u32 flags, unused04, offset08, offset0C;
+    u8 pad10[6];
+    u16 material;
+} Model;
+typedef struct {
+    P6Node node;
+    u32 unused1C;
+    P6Vec positions[64], velocities[64];
+    FrameState animation[64];
+    Attachment *root, *trail, *tip;
+    Animation *sprite;
+    Model *model;
+    float opacity;
+    u32 unused938;
+    s8 cooldown;
+    u8 cursor, pad93E[10];
+    int directional;
+} Emitter;
+typedef struct {
+    Attachment *node;
+    u16 count[2];
+    P6Vec *points[2];
+} TrailQuery;
+typedef struct {
+    u32 flags, light;
+    u16 material, pad0A;
+    u32 zero0C;
+    unsigned long offset;
+    union {
+        u32 rgba;
+        u8 channel[4];
+    } color;
+    u32 zero1C;
+    void *matrix[4], *unused30, *packet, *data08, *data0C;
+    u32 zero40;
+    void *matrix44;
+} ModelDraw;
+typedef struct {
+    u16 unused, alphaScale;
+    union {
+        u32 rgba;
+        u8 channel[4];
+    } color;
+    unsigned long offset;
+    void *matrix, *packet;
+    u8 flags, padding[3];
+    void *secondMatrix;
+} SpriteDraw;
+
+extern Matrix D_01B00980, D_01B009C0, D_01B00A00;
+extern int D_01B00040;
+extern void *D_01B00048;
+extern u32 D_00303550;
+extern void (*ROTATIONS[])(void *, u32 *);
+extern void VISIT_ATTACHMENT(P6Iter *), VISIT_TRAIL(P6Iter *);
+extern void QUERY_TRAIL(TrailQuery *), UPDATE_EMITTER(Emitter *, int);
+extern u32 func_001ACEA0(void);
+extern float func_001ACED8(void);
+extern void *op1_md_draw(Model *, ModelDraw *);
+extern void *func_002CD590(void *, SpriteDraw *);
+
+void MODEL_EMITTER_DRAW(P6Iter *it)
+{
+    Emitter *e;
+    P6Node *parent = it->cur, *child;
+    union {
+        P6Iter visit;
+        u32 angles[4];
+    } scratch;
+    TrailQuery query;
+    Attachment *trail;
+    Matrix world, effect, local, projected;
+    P6Vec position, tip;
+    Animation *animation;
+    ModelDraw modelDraw;
+    SpriteDraw spriteDraw;
+    float opacity;
+    int i, count;
+
+    if (parent->mark == it->mark)
+        it->done = 0;
+    else {
+        for (child = parent->last; child != parent;) {
+            it->cur = child;
+            child = child->prev;
+            it->cur->vt->fn[7](it);
+        }
+        it->cur = parent;
+        parent->mark = it->mark;
+        it->done = 1;
+    }
+    if (!(it->done & 1))
+        return;
+    e = (Emitter *)it->cur;
+    opacity = e->opacity;
+    scratch.visit.cur = (P6Node *)e->root;
+    scratch.visit.mark = it->mark;
+    VISIT_ATTACHMENT(&scratch.visit);
+    scratch.visit.cur = (P6Node *)e->trail;
+    scratch.visit.mark = it->mark;
+    VISIT_TRAIL(&scratch.visit);
+    scratch.visit.cur = (P6Node *)e->tip;
+    scratch.visit.mark = it->mark;
+    VISIT_ATTACHMENT(&scratch.visit);
+    e = (Emitter *)it->cur;
+    query.node = trail = e->trail;
+    QUERY_TRAIL(&query);
+    func_002DD0B0(&position, query.points[1] + query.count[1] - 1);
+    position.w = 1.0f;
+    func_002DD0B0(&tip, e->tip->transform[3]);
+    func_002DCE38(world, D_01B00A00, e->root->transform);
+    if (trail->enabled) {
+        Model *m;
+        /* Entry zero also reads angles[2]. Retail reuses the iterator storage
+         * and writes only the first two angles, leaving the third word as-is. */
+        scratch.angles[0] = func_001ACEA0();
+        scratch.angles[1] = func_001ACEA0();
+        ROTATIONS[0](effect, scratch.angles);
+        func_002DCE38(effect, effect, e->root->transform);
+        func_002DD068(effect[0], effect[0], 0.0004f);
+        func_002DD068(effect[1], effect[1], 0.0004f);
+        func_002DD068(effect[2], effect[2], 0.0004f);
+        func_002DD0B0(effect[3], &position);
+        func_002DCE38(effect, D_01B00A00, effect);
+        m = e->model;
+        modelDraw.flags = (m->flags & 1) ? 128 : 0;
+        if (!(m->flags & 2))
+            modelDraw.flags |= 16;
+        modelDraw.material = m->material;
+        modelDraw.light = D_00303550;
+        modelDraw.zero0C = 0;
+        modelDraw.offset = 0;
+        modelDraw.zero1C = 0;
+        modelDraw.zero40 = 0;
+        modelDraw.color.rgba = 0x80808080;
+        modelDraw.color.channel[3] = (int)(opacity * 128.0f);
+        modelDraw.data08 = (u8 *)m + m->offset08;
+        modelDraw.data0C = (u8 *)m + m->offset0C;
+        modelDraw.matrix[0] = modelDraw.matrix[1] = modelDraw.matrix[2] = modelDraw.matrix[3] =
+            effect;
+        modelDraw.matrix44 = effect;
+        modelDraw.packet = D_01B00048;
+        D_01B00048 = op1_md_draw(m, &modelDraw);
+    }
+    UPDATE_EMITTER(e, 0);
+    if (!trail->enabled)
+        return;
+    animation = e->sprite;
+    if (!D_01B00040)
+        e->cooldown--;
+    if (e->cooldown <= 0) {
+        count = (func_001ACEA0() & 3) + 1;
+        for (i = 0; i < count; i++) {
+            int index = e->cursor & 63;
+            P6Vec *v = &e->velocities[index];
+            e->animation[index].timer = e->animation[index].frame = 0;
+            func_002DD0B0(&e->positions[index], &position);
+            if (e->directional) {
+                func_002DD068(v, trail->transform[3], -((func_001ACED8() - 0.99f) * 5.0f + 3.0f));
+                v->x += (func_001ACED8() - 1.49f) * 3.0f;
+                v->y += (func_001ACED8() - 1.49f) * 3.0f;
+                v->z += (func_001ACED8() - 1.49f) * 3.0f;
+            } else {
+                v->x = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
+                v->z = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
+                v->y = -((func_001ACED8() - 0.99f) * 8.0f + 1.0f);
+            }
+            v->w = opacity;
+            e->cooldown = 1;
+            e->cursor++;
+        }
+    }
+    func_002DCE38(world, D_01B00980, e->root->transform);
+    local[0][1] = local[0][2] = local[0][3] = 0;
+    local[1][0] = local[1][2] = local[1][3] = 0;
+    local[2][0] = local[2][1] = local[2][3] = 0;
+    spriteDraw.alphaScale = 128;
+    spriteDraw.color.rgba = 0x80808080;
+    spriteDraw.offset = 0;
+    spriteDraw.matrix = spriteDraw.secondMatrix = projected;
+    spriteDraw.flags = 0;
+    spriteDraw.packet = D_01B00048;
+    count = e->cursor;
+    if (count > 64)
+        count = 64;
+    for (i = 0; i < count; i++) {
+        P6Vec *p = &e->positions[i], *v = &e->velocities[i];
+        FrameState *state = &e->animation[i];
+        spriteDraw.color.channel[3] = (int)(v->w * 255.0f);
+        if (!spriteDraw.color.channel[3])
+            continue;
+        local[0][0] = local[1][1] = local[2][2] = (1.0f - v->w) * 0.04f + 0.015f;
+        func_002DCE08(local[3], world, p);
+        func_002DCE38(projected, D_01B009C0, local);
+        if ((int)state->frame < animation->count) {
+            Frame *f = &animation->frames[state->frame];
+            spriteDraw.packet = func_002CD590((u8 *)animation + f->offset, &spriteDraw);
+            state->timer += 256;
+            if ((int)state->timer >= f->duration) {
+                state->timer -= f->duration;
+                if (++state->frame >= animation->count)
+                    state->frame = state->timer = 0;
+            }
+        }
+        if (!D_01B00040) {
+            VU0_LQC2(1, 0, p);
+            VU0_LQC2(2, 0, v);
+            VU0_LQC2(3, 0, p);
+            VU0_OP("vadd.xyz $vf3, $vf1, $vf2");
+            VU0_SQC2(3, 0, p);
+            if (e->directional) {
+                v->x = 0.85f;
+                VU0_LQC2(1, 0, v);
+                VU0_LQC2(2, 0, v);
+                VU0_OP("vmulx.xyz $vf2, $vf2, $vf1x");
+                VU0_SQC2(2, 0, v);
+            } else
+                v->y *= 0.85f;
+            v->w *= 0.75f;
+        }
+    }
+    D_01B00048 = spriteDraw.packet;
+}
