@@ -7,9 +7,9 @@ typedef struct {
     float f20;      /* 0x20 */
     float f24;      /* 0x24 */
     u8 pad28[0x0C];
-    s32 updateCount; /* 0x34 */
+    u32 updateCount; /* 0x34 */
     s32 timer;       /* 0x38 */
-    s32 w3C;        /* 0x3C */
+    s32 cameraAngle; /* 0x3C */
 } ObjB098;
 
 typedef struct {
@@ -624,7 +624,7 @@ next_chr:
         }
         m70.cameraPosition.object = p5300;
         func_01B0ED18(&m->cameraPosition);
-        s1->w3C = 0;
+        s1->cameraAngle = 0;
         s1->state++;
         /* fallthrough */
     }
@@ -644,9 +644,9 @@ next_chr:
 
             f38 = f38 - f03;
             *(void *volatile *)&m70.cameraAngle.object = p53;
-            s1->w3C -= 0x10;
+            s1->cameraAngle = (s32)((u32)s1->cameraAngle - 0x10U);
             p71d0->position[2] = f38;
-            m70.cameraAngle.angle = s1->w3C;
+            m70.cameraAngle.angle = s1->cameraAngle;
             func_01B0EC88(&m70.cameraAngle);
         }
         {
@@ -724,7 +724,7 @@ next_chr:
 
             vp = vec40;
 
-            s1->w3C = k1000;
+            s1->cameraAngle = k1000;
             a0 = m;
             /* DEBT(ORDER): Materialize the callback argument after storing the controller's integer value. */
             __asm__ volatile("" : "+r"(a0));
@@ -738,7 +738,7 @@ next_chr:
             m70.cameraPosition.object = p5300;
             func_01B0ED18(&a0->cameraPosition);
         }
-        m70.cameraAngle.angle = s1->w3C;
+        m70.cameraAngle.angle = s1->cameraAngle;
         m70.cameraAngle.object = p5300;
         func_01B0EC88(&m->cameraAngle);
         m70.range.object = p5300;
@@ -751,8 +751,8 @@ next_chr:
         break;
     }
     case 201:
-        p7780->w20 -= 1;
-        p7780->w24 += 0x48;
+        p7780->w20 = (s32)((u32)p7780->w20 - 1U);
+        p7780->w24 = (s32)((u32)p7780->w24 + 0x48U);
         break;
     case 202:
         break;
@@ -766,7 +766,7 @@ next_chr:
         float v20a = s1->f20;
         float c15 = 1.5f;
         float c10 = 1.0f;
-        s32 w3c;
+        s32 cameraAngle;
         /* DEBT(REG): Use f0 for the 0.7 decrement shared by the two coordinate updates. */
         register float c07 __asm__("$f0");
         float a2;
@@ -778,29 +778,29 @@ next_chr:
         __asm__("" : "+f"(v1c), "+f"(v20a));
 
         v1c = v1c + c15;
-        w3c = s1->w3C;
+        cameraAngle = s1->cameraAngle;
         /* DEBT(ORDER): Keep the loaded controller integer live before reducing the speed. */
-        __asm__ volatile("" : "+r"(w3c));
+        __asm__ volatile("" : "+r"(cameraAngle));
         v20a = v20a - c10;
         c07 = 0.7f;
 
-        w3c -= 0x10;
+        cameraAngle = (s32)((u32)cameraAngle - 0x10U);
         /* DEBT(ORDER): Materialize the decremented integer before writing updated controller fields. */
-        __asm__ volatile("" : "+r"(w3c));
+        __asm__ volatile("" : "+r"(cameraAngle));
         *(float volatile *)&s1->f1C = v1c;
         *(float volatile *)&s1->f20 = v20a;
-        s1->w3C = w3c;
+        s1->cameraAngle = cameraAngle;
         a2 = p7220->f30[2];
         w20 = *(s32 volatile *)&p7780->w20;
         a1 = *(float volatile *)&p7220->f30[1];
         a2 = a2 - c07;
         w24 = *(s32 volatile *)&p7780->w24;
-        w20 -= 1;
+        w20 = (s32)((u32)w20 - 1U);
         *(float volatile *)&vec40[0] = v1c;
         /* DEBT(ORDER): Separate the vector x store from the y-coordinate decrement. */
         __asm__ volatile("");
         a1 = a1 - c07;
-        w24 += 0x48;
+        w24 = (s32)((u32)w24 + 0x48U);
         /* DEBT(ORDER): Keep the advanced y rotation live before storing the x rotation. */
         __asm__ volatile("" : "+r"(w24));
         *(s32 volatile *)&p7780->w20 = w20;
@@ -1013,6 +1013,6 @@ next_chr:
         break;
     }
 
-    s1->timer++;
+    s1->timer = (s32)((u32)s1->timer + 1U);
     s1->updateCount++;
 }
