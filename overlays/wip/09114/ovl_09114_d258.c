@@ -302,6 +302,7 @@ void ovl_09114_d258(ArgD258 *update)
     }
 
     p4f70 = &D_01B04DC0[9];
+    p5210 = &D_01B05210[0];
     s8 = update->obj;
     p5090 = p4f70 + 6;
     p62d0 = &D_01B061D0[1];
@@ -317,14 +318,11 @@ void ovl_09114_d258(ArgD258 *update)
     p4cd0 = &D_01B04CD0;
     p5120 = &D_01B05120;
     p51b0 = &D_01B051B0;
-    p5210 = &D_01B05210[0];
     p5360 = &D_01B05210[1];
     /* DEBT(ORDER): Keep both effect and vector addresses live across the state dispatch. */
     __asm__("" : "+r"(p62d0), "+r"(p50f0));
     /* DEBT(ORDER): Keep p4a30 live across this point. */
     __asm__("" : "+r"(p4a30));
-    /* DEBT(ORDER): Require p4f70, p5f30 at this point to constrain instruction scheduling. */
-    __asm__("" : : "r"(p4f70), "r"(p5f30));
 
 retry:
     switch (s8->state) {
