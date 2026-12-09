@@ -163,7 +163,6 @@ typedef union {
     struct { void *p0; void *p4; void *p8; void *pC; void *p10; void *p14; } p;
     s32 w[6];
 } Msg6;
-typedef struct { void *p0; void *p4; void *p8; void *pC; void *p10; void *p14; } Msg6_80;
 typedef struct { void *p0; void *p4; s32 w8; u8 bC; } MsgC1;
 typedef struct { void *p0; void *p4; float f8; } MsgF1;
 typedef struct { void *p0; float f4; s32 w8; s32 wC; } MsgF2;
@@ -220,30 +219,14 @@ static inline void call_11078(void *p0, void *p4) {
     Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; m.p.p4 = p4; func_01B11078(mp);
 }
 static inline void call_16360_80(void *p4, void *p10) {
-    Msg6_80 m;
-    register void **m80 __asm__("$2");
-    register u8 *r3 __asm__("$3");
-    register u8 *ra0 __asm__("$4");
-    register u8 *ra1 __asm__("$5");
-    void *q14;
-    ra0 = (u8 *)0x01B00000; __asm__("" : "+r"(ra0));
-    ra1 = (u8 *)0x01B00000; __asm__("" : "+r"(ra1));
-    ra0 += 0x7340; __asm__("" : "+r"(ra0));
-    ra1 += 0x7FA0; __asm__("" : "+r"(ra1));
-    r3 = (u8 *)0x01B00000; __asm__("" : "+r"(r3)); __asm__ volatile("");
-    m.pC = ra0; __asm__ volatile("");
-    m80 = &m.p0; __asm__("" : "+r"(m80)); __asm__ volatile("");
-    m.p0 = ra1; __asm__ volatile("");
-    r3 += 0x0AC0; __asm__("" : "+r"(r3)); __asm__ volatile("");
-    m80[2] = r3;
-    __asm__ volatile("" : : "r"(p10), "r"(ra1));
-    m.p10 = p10;
-    q14 = D_01B00A60;
-    __asm__ volatile("" : : "r"(q14));
-    ra0 = (u8 *)m80; __asm__("" : "+r"(ra0)); __asm__ volatile("");
-    m80[1] = p4; __asm__ volatile("");
-    m80[5] = q14;
-    func_01B16360(ra0);
+    Msg6 m;
+    m.p.p0 = D_01B07FA0;
+    m.p.p4 = p4;
+    m.p.p8 = D_01B00AC0;
+    m.p.pC = &D_01B07340;
+    m.p.p10 = p10;
+    m.p.p14 = D_01B00A60;
+    func_01B16360(&m);
 }
 static inline void call_16360_7790(Obj7760Elem *p7790, void *p4, void *pC, void *p10, void *p14) {
     Msg6 m; Msg6 *mp = &m;
@@ -271,14 +254,12 @@ static inline void call_16360_7790(Obj7760Elem *p7790, void *p4, void *pC, void 
 static inline void call_13e88(void *p0, void *p4) {
     Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; func_01B13E88(mp);
 }
-static inline void call_13fb8(void *p0, void *p4, float f8, void *m70) {
-    MsgF1 m; MsgF1 *mp = (MsgF1 *)m70;
-    register void *ra0 __asm__("$4") = &m;
-    __asm__("" : "+r"(ra0));
-    m.p0 = p0;
-    m.p4 = p4; __asm__ volatile("");
-    mp->f8 = f8;
-    func_01B13FB8(ra0);
+static inline void call_13fb8(void *p0, void *p4, float f8) {
+    MsgF1 message;
+    message.p0 = p0;
+    message.p4 = p4;
+    message.f8 = f8;
+    func_01B13FB8(&message);
 }
 static inline void call_0d728(void *p0, void *p4, s32 w8, s32 wC, u8 b10, float f14) {
     MsgD728 m; MsgD728 *mp = &m;
@@ -330,52 +311,39 @@ static inline void call_0e010(void *p0, void *p4) {
     Msg2 m; m.p.p0 = p0; m.p.p4 = p4; func_01B0E010(&m);
 }
 static inline void do_400_init(Obj71E0 *p71e0, u8 *p7430, Obj7760Elem *p7790, u8 *p5310, Obj52D0 *p52d0, float *vec40) {
-    MsgF2 m;
-    register float f0 __asm__("$f0");
-    register void *ms0 __asm__("$16");
-    register float f1 __asm__("$f1");
-    register float *ra1 __asm__("$5");
-    register s32 rv0 __asm__("$2");
-    register s32 rv1 __asm__("$3");
-    register void *ra0 __asm__("$4");
-    f0 = -80.0f; __asm__("" : "+f"(f0)); __asm__ volatile("");
-    ms0 = &m; __asm__("" : "+r"(ms0)); __asm__ volatile("");
-    f1 = -14.0f; __asm__("" : "+f"(f1)); __asm__ volatile("");
-    ra1 = vec40; __asm__("" : "+r"(ra1)); __asm__ volatile("");
-    p71e0->f38 = f0; __asm__ volatile("");
-    rv0 = -0x3000; __asm__("" : "+r"(rv0)); __asm__ volatile("");
-    *(float *)(p7430 + 0x24) = f1; __asm__ volatile("");
-    rv1 = 0x1000; __asm__("" : "+r"(rv1)); __asm__ volatile("");
-    *(float *)(p7430 + 0x28) = 0.0f; __asm__ volatile("");
-    ra0 = ms0; __asm__("" : "+r"(ra0)); __asm__ volatile("");
-    *(float *)(p7430 + 0x20) = 0.0f; __asm__ volatile("");
-    p7790->w20 = rv0; __asm__ volatile("");
-    p7790->w24 = rv1; __asm__ volatile("");
-    p7790->w28 = 0; __asm__ volatile("");
-    ((Msg2 *)ms0)->p.p4 = ra1; __asm__ volatile("");
-    p71e0->f30 = 0.0f; __asm__ volatile("");
-    p71e0->f34 = 0.0f; __asm__ volatile("");
-    vec40[0] = 0.0f; __asm__ volatile("");
-    vec40[1] = 0.0f; __asm__ volatile("");
-    vec40[2] = 0.0f; __asm__ volatile("");
-    m.p0 = p5310;
-    func_01B0E2E0(ra0);
-    m.p0 = p5310;
-    ((MsgF2 *)ms0)->f4 = 786.0f;
-    m.w8 = 0;
-    m.wC = 0;
-    func_01B0E430(ms0);
-    m.p0 = p5310;
-    ((Msg2 *)&m)->p.p4 = 0;
-    func_01B0E250(ms0);
-    __asm__("" : : "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0), "r"(p71e0));
-    __asm__("" : : "r"(p71e0), "r"(p71e0));
-    __asm__("" : : "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430), "r"(p7430));
-    __asm__("" : : "r"(p7430), "r"(p7430), "r"(p5310), "r"(p5310));
-    __asm__("" : : "r"(p7790), "r"(p7790), "r"(p7790), "r"(p7790));
-    m.p0 = p5310;
-    ((Msg2 *)&m)->p.p4 = p52d0;
-    func_01B0DFF0(ms0);
+    union {
+        Msg2 pair;
+        MsgF2 motion;
+    } message;
+    p71e0->f38 = -80.0f;
+    *(float *)(p7430 + 0x24) = -14.0f;
+    *(float *)(p7430 + 0x28) = 0.0f;
+    *(float *)(p7430 + 0x20) = 0.0f;
+    p7790->w20 = -0x3000;
+    p7790->w24 = 0x1000;
+    p7790->w28 = 0;
+    p71e0->f30 = 0.0f;
+    p71e0->f34 = 0.0f;
+    vec40[0] = 0.0f;
+    vec40[1] = 0.0f;
+    vec40[2] = 0.0f;
+
+    message.pair.p.p0 = p5310;
+    message.pair.p.p4 = vec40;
+    func_01B0E2E0(&message.pair);
+
+    message.motion.p0 = p5310;
+    message.motion.f4 = 786.0f;
+    message.motion.w8 = 0;
+    message.motion.wC = 0;
+    func_01B0E430(&message.motion);
+
+    message.pair.p.p0 = p5310;
+    message.pair.p.p4 = 0;
+    func_01B0E250(&message.pair);
+    message.pair.p.p0 = p5310;
+    message.pair.p.p4 = p52d0;
+    func_01B0DFF0(&message.pair);
 }
 static inline void call_0e430(void *p0, float f4, s32 w8, s32 wC) {
     MsgF2 m; MsgF2 *mp = &m; m.p0 = p0; mp->f4 = f4; m.w8 = w8; m.wC = wC; func_01B0E430(mp);
@@ -394,7 +362,6 @@ void func_01B0B008(ArgB008 *s0)
 {
     float mat00[16];
     float vec40[4];
-    u8 pad50[0x20];
     Obj71E0 *p71e0;
     Obj71E0 *p71e0_b;
     u8 *p7430;
@@ -468,19 +435,15 @@ void func_01B0B008(ArgB008 *s0)
         call_156a8_v(p7760, D_01B00D20);
         call_11078(p70a0, &p7760->w20);
         call_16360_80(D_01B00D20, p7760);
-        {
-            u8 *m70 = pad50 + 0x20;
-            call_13e88(p6d40, D_01B00D60);
-            *(float volatile *)&p6d40->f30 = 0.5f;
-            *(float volatile *)&p6d40->f6C = 0.5f;
-            *(float volatile *)&p6d40->f68 = 0.5f;
-            *(float volatile *)&p6d40->f64 = 0.5f;
-            *(float volatile *)&p6d40->f60 = 0.5f;
-            *(float volatile *)&p6d40->f38 = 0.5f;
-            *(float volatile *)&p6d40->f34 = 0.5f;
-            call_13fb8(p6d40, 0, f1_0, m70);
-            __asm__("" : : "r"(p6d40), "r"(p6d40), "r"(p6d40), "r"(p6d40));
-        }
+        call_13e88(p6d40, D_01B00D60);
+        p6d40->f30 = 0.5f;
+        p6d40->f6C = 0.5f;
+        p6d40->f68 = 0.5f;
+        p6d40->f64 = 0.5f;
+        p6d40->f60 = 0.5f;
+        p6d40->f38 = 0.5f;
+        p6d40->f34 = 0.5f;
+        call_13fb8(p6d40, 0, f1_0);
         call_0d728(p5450, D_01B00D20, D_01B0090C, 0, 0, -112.0f);
         func_01B0ACA8(D_01B09BD8, p5450);
         call_0d3c0(p6e00, D_01B00D20, p5450);
