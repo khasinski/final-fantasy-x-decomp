@@ -498,16 +498,6 @@ TRAP_ARITH_MIN = 3        # trapping add/addi/sub/dadd/daddi/dsub instructions
 DENSE_MACRO_MIN = 0.25    # share of VU0/MMI/trapping instructions
 
 
-def branch_offset_target(x, i):
-    """Word index targeted by a PC-relative branch at word index i, or None (beq/bne/blez/bgtz(l), regimm, bc1/bc2)."""
-    op, rs, rt = x >> 26, (x >> 21) & 31, (x >> 16) & 31
-    if op in (4, 5, 6, 7, 20, 21, 22, 23) or (op == 1 and rt in (0, 1, 2, 3, 16, 17, 18, 19)) \
-            or (op in (17, 18) and rs == 8):
-        off = x & 0xFFFF
-        return i + 1 + (off - 0x10000 if off & 0x8000 else off)
-    return None
-
-
 def handwritten_evidence(words):
     """Evidence that an OPEN function is handwritten assembly as a whole (docs/ASM_POLICY.md section 3).
 
@@ -515,18 +505,9 @@ def handwritten_evidence(words):
     line of inline asm in a C body, so a function only counts as proven handwritten when it uses them repeatedly
     (>= TRAP_ARITH_MIN) for ordinary pointer and counter arithmetic AND at least DENSE_MACRO_MIN of its instructions are
     VU0/MMI/trapping ones, i.e. a C version would be little more than one asm macro per instruction.
-    Independently, a branch target that is the delay slot of another branch is proof on its own: gcc places every
-    label before a whole instruction pair, so it never jumps into a delay slot (no COVERED function does).
+    A branch into another branch's delay slot is NOT used: it proves a noreorder asm block, not a handwritten function
+    (resident func_002ACD20 has one and is C with DEBT(FAKE) directives, docs/ASM_POLICY.md).
     Returns a short reason string or None."""
-    targets = {}
-    for i, x in enumerate(words):
-        t = branch_offset_target(x, i)
-        if t is not None:
-            targets[t] = i
-    for i, x in enumerate(words[:-1]):
-        if (branch_offset_target(x, i) is not None or x >> 26 in (2, 3) or (x >> 26 == 0 and x & 63 in (8, 9))) \
-                and i + 1 in targets:
-            return f"branch at +{4 * targets[i + 1]:#x} jumps into the delay slot at +{4 * (i + 1):#x}"
     trap = macro = 0
     for x in words:
         op, fn = x >> 26, x & 63
