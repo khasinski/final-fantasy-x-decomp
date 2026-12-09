@@ -776,7 +776,6 @@ pppFpSetRotMatrix cop2
 pppGetRotMatrixXYZ cop2
 pppKeMdlBmpDraw cop2
 pppKeOfsMatXYZ cop2
-pppKeShpTailPhtDraw cop2,mmi
 pppSetFpPdt mmi
 pppSetMatrix cop2
 rcbgGuideUpdateWalk cop2
