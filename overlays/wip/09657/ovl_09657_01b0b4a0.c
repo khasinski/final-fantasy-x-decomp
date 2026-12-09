@@ -695,13 +695,13 @@ retry:
                 func_01B0F020(&m->blur);
                 p6e50->fade.currentColor[0] = 64.0f;
                 p6e50->fade.currentColor[1] = 64.0f;
-                p6e50->fade.currentColor[2] = 64.0f;
                 p6e50->fade.currentColor[3] = 0.0f;
                 p6e50->fade.targetColor[0] = 128.0f;
                 p6e50->fade.targetColor[1] = 128.0f;
                 p6e50->fade.targetColor[2] = 128.0f;
                 p6e50->fade.targetColor[3] = 64.0f;
                 p6e50->fade.currentScalar = 1.0f;
+                p6e50->fade.currentColor[2] = 64.0f;
                 p6e50->fade.targetScalar = 0.9f;
                 m50.colorFade.object = p6e50;
                 m50.colorFade.mode = 0;
@@ -715,7 +715,6 @@ retry:
         case 63:
             if (s4->stateFrames >= 30) {
                 Msg50 *m = &m50;
-                p6f50->target.r = 255.0f;
                 p6f50->target.a = 128.0f;
                 p6f50->current.b = 255.0f;
                 p6f50->current.g = 255.0f;
@@ -723,6 +722,7 @@ retry:
                 p6f50->current.a = 0.0f;
                 p6f50->target.b = 255.0f;
                 p6f50->target.g = 255.0f;
+                p6f50->target.r = 255.0f;
                 m50.color.transition = p6f50;
                 m->color.step = 1.0f / 30.0f;
                 m->color.repetitions = 1;
