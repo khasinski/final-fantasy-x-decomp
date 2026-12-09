@@ -1,0 +1,309 @@
+#include "p4_overlay.h"
+#include "vu0.h"
+
+typedef union {
+    u_long128 q;
+    u_long64 d[2];
+    u32 w[4];
+} Word;
+typedef struct {
+    u8 *pad, *next, *tail, *reserved;
+} DrawBucket;
+typedef struct {
+    u8 pad0[16];
+    DrawBucket *buckets;
+    u8 pad14[12];
+    Word *packet;
+    int count, drawn;
+    u8 pad2C[0xD4];
+    Word tag[7];
+} Scratch;
+extern DrawBucket D_006F3B20[];
+extern u32 D_006F2E60[];
+extern float D_004F4610[];
+extern void func_002B57D0(void *, float);
+extern void func_002B5348(void *, void *, void *, void *);
+extern void *func_002A48D8(void *, void *);
+extern void func_002B56D8(void *, void *, void *);
+extern void func_002B52C0(void *, void *, void *);
+extern void func_00296070(void *, int);
+
+#define APPLY(dst, src, a, b, c, d, w)                                                                       \
+    VU0_OP("vmulax.xyzw ACC, $vf" #a ", $vf" #src "x");                                                      \
+    VU0_OP("vmadday.xyzw ACC, $vf" #b ", $vf" #src "y");                                                     \
+    VU0_OP("vmaddaz.xyzw ACC, $vf" #c ", $vf" #src "z");                                                     \
+    VU0_OP("vmaddw.xyzw $vf" #dst ", $vf" #d ", $vf" #w "w")
+#define PROJECT(i)                                                                                           \
+    APPLY(i, i, 20, 21, 22, 23, 0);                                                                          \
+    VU0_OP("vdiv Q, $vf0w, $vf" #i "w");                                                                     \
+    VU0_OP("vwaitq");                                                                                        \
+    VU0_OP("vmulq.xyzw $vf" #i ", $vf" #i ", Q")
+
+static inline void shard_vertices(P4Shard *p, int life)
+{
+    VU0_QMTC2(10, life);
+    VU0_OP("vitof12.xyzw $vf10, $vf10");
+    VU0_LQC2(18, 240, p);
+    APPLY(23, 18, 24, 25, 26, 27, 0);
+    VU0_LQC2(20, 192, p);
+    VU0_LQC2(21, 208, p);
+    VU0_LQC2(22, 224, p);
+    APPLY(20, 20, 28, 29, 30, 31, 20);
+    APPLY(21, 21, 28, 29, 30, 31, 21);
+    APPLY(22, 22, 28, 29, 30, 31, 22);
+    APPLY(23, 23, 28, 29, 30, 31, 23);
+    VU0_LQC2(15, 16, p);
+    VU0_LQC2(16, 32, p);
+    VU0_LQC2(17, 48, p);
+    VU0_OP("vmove.w $vf15, $vf0");
+    VU0_OP("vmove.w $vf16, $vf0");
+    VU0_OP("vmove.w $vf17, $vf0");
+    PROJECT(15);
+    PROJECT(16);
+    PROJECT(17);
+}
+static inline void shard_material(P4Shard *p, Word *out, u_long64 mask, int one)
+{
+
+    u_long128 a, b, c;
+
+    u_long64 uv0, uv1, uv2;
+    uv0 = p->uv[0];
+    uv1 = p->uv[1];
+    uv2 = p->uv[2];
+    uv0 &= mask;
+    uv1 &= mask;
+    uv2 &= mask;
+    MMI_OP2Z("pextlh", a, uv0);
+    MMI_OP2Z("pextlh", b, uv1);
+    MMI_OP2Z("pextlh", c, uv2);
+    MMI_OP3("pcpyld", a, one, a);
+    MMI_OP3("pcpyld", b, one, b);
+    MMI_OP3("pcpyld", c, one, c);
+    VU0_QMTC2(1, a);
+    VU0_QMTC2(2, b);
+    VU0_QMTC2(3, c);
+    VU0_OP("vitof12.xyz $vf1, $vf1");
+    VU0_OP("vitof12.xyz $vf2, $vf2");
+    VU0_OP("vitof12.xyz $vf3, $vf3");
+    VU0_OP("vmulw.xyz $vf4, $vf1, $vf15w");
+    VU0_OP("vmulw.xyz $vf5, $vf2, $vf16w");
+    VU0_OP("vmulw.xyz $vf6, $vf3, $vf17w");
+    VU0_SQC2(4, 80, out);
+    VU0_SQC2(5, 128, out);
+    VU0_SQC2(6, 176, out);
+    {
+
+        u32 c0 = p->col[0], c1 = p->col[1], c2 = p->col[2];
+        MMI_OP2Z("pextlb", a, c0);
+        MMI_OP2Z("pextlb", b, c1);
+        MMI_OP2Z("pextlb", c, c2);
+    }
+    MMI_OP2Z("pextlh", a, a);
+    MMI_OP2Z("pextlh", b, b);
+    MMI_OP2Z("pextlh", c, c);
+    VU0_QMTC2(4, a);
+    VU0_QMTC2(5, b);
+    VU0_QMTC2(6, c);
+    VU0_OP("vitof0.xyzw $vf4, $vf4");
+    VU0_OP("vitof0.xyzw $vf5, $vf5");
+    VU0_OP("vitof0.xyzw $vf6, $vf6");
+    VU0_OP("vmulx.w $vf4, $vf4, $vf10x");
+    VU0_OP("vmulx.w $vf5, $vf5, $vf10x");
+    VU0_OP("vmulx.w $vf6, $vf6, $vf10x");
+    VU0_OP("vftoi0.xyzw $vf1, $vf4");
+    VU0_OP("vftoi0.xyzw $vf2, $vf5");
+    VU0_OP("vftoi0.xyzw $vf3, $vf6");
+    VU0_SQC2(1, 96, out);
+    VU0_SQC2(2, 144, out);
+    VU0_SQC2(3, 192, out);
+}
+
+static inline int shard_depth(Word *output, u_long128 m, Scratch *s)
+{
+    Word *out = output;
+    u_long128 mask = m;
+    Scratch *scratch = s;
+
+    u_long128 a, b, c;
+    int depth;
+    VU0_OP("vftoi4.xyz $vf15, $vf15");
+    VU0_OP("vftoi4.xyz $vf16, $vf16");
+    VU0_OP("vftoi4.xyz $vf17, $vf17");
+    VU0_QMFC2(a, 15);
+    VU0_QMFC2(b, 16);
+    VU0_QMFC2(c, 17);
+    MMI_OP3("pand", a, a, mask);
+    MMI_OP3("pand", b, b, mask);
+    MMI_OP3("pand", c, c, mask);
+    out[7].q = a;
+    out[10].q = b;
+    out[13].q = c;
+    /* PADDW wraps the three fixed-point Z values before signed division. */
+    depth = (s32)(out[7].w[2] + out[10].w[2] + out[13].w[2]) / 0x9000;
+    out[0] = scratch->tag[0];
+    out[1] = scratch->tag[1];
+    out[2] = scratch->tag[2];
+    out[3] = scratch->tag[3];
+    out[4] = scratch->tag[6];
+    if (depth < 0)
+        return 0;
+    if (depth > 4095)
+        return 4095;
+    return depth;
+}
+
+void SHARD_DRAW(u8 *thread, u8 *list)
+{
+    u8 *prm = *(u8 **)(thread + 0x220);
+    void *local = thread + 0x80;
+    Scratch *s;
+    P4Shards *set;
+    P4Shard *p, *first;
+    Word *out;
+
+    int iterations, count, n, i;
+    int one;
+    u_long128 xyz_mask;
+
+    u_long64 uv_mask, wide_mask;
+    func_002B57D0(local, *(float *)(prm + 0x3c) * (1.0f / 2097152));
+    {
+        void *pos = prm + 0x90;
+        func_002B5348(local, local, prm + 0x30, pos);
+    }
+    {
+        void *world = func_002A48D8(thread, prm);
+        func_002B56D8(thread + 0xc0, thread + 0x2c0, world);
+    }
+    s = func_002B3888(512);
+    {
+
+        u_long64 flags = 0xc02dc00000008001UL, chain = 0x2000000d;
+        u_long64 registers = 0x412412412eeeUL;
+        u_long128 env;
+
+        u_long64 tex = 6, blend = 66;
+        int second;
+        set = *(P4Shards **)(prm + 0xbc);
+        s->tag[1].d[0] = flags;
+        s->tag[0].d[0] = chain;
+        s->tag[1].d[1] = registers;
+        env = D_006F2CE0[6];
+        s->tag[2].d[0] = set->d08;
+        s->tag[2].d[1] = tex;
+        s->tag[3].w[0] = ((u8 *)set)[16];
+        second = ((u8 *)set)[17];
+        s->tag[4].q = env;
+        s->tag[3].w[1] = second;
+        env = D_006F2CE0[3];
+        s->tag[3].d[1] = blend;
+        s->tag[5].q = env;
+    }
+    if (set->w00 & 4)
+        s->tag[6].d[0] = 0;
+    else {
+        int test = 5;
+        s->tag[6].d[0] = test;
+    }
+    s->buckets = D_006F3B20;
+    s->tag[6].d[1] = 8;
+    p = set->shard;
+    first = p;
+    for (iterations = set->count; iterations > 0; iterations--, p++) {
+        if (!*(s16 *)(thread + 0x212)) {
+            p->vel[0] += p->acc[0];
+            p->vel[1] += p->acc[1];
+            p->vel[2] += p->acc[2];
+            p->rvel[0] += p->racc[0];
+            p->rvel[1] += p->racc[1];
+            p->rvel[2] += p->racc[2];
+            p->pos[0] += p->vel[0];
+            p->pos[1] += p->vel[1];
+            p->pos[2] += p->vel[2];
+            p->rot[0] += p->rvel[0];
+            p->rot[1] += p->rvel[1];
+            p->rot[2] += p->rvel[2];
+            p->life = (s32)((u32)p->life + p->wait);
+        }
+        func_002B52C0(p->mtx, local, p->rot);
+        switch (set->mode) {
+        case 0:
+            p->wpos[0] = p->pos[0];
+            p->wpos[1] = p->pos[1];
+            p->wpos[2] = p->pos[2];
+            break;
+        case 1: {
+            int phase = (int)p->pos[2];
+            float radius = p->pos[0];
+            float *table = D_004F4610;
+            float height = p->pos[1];
+            phase &= 0xfff;
+            {
+                float y = height;
+                float sn = table[phase];
+                p->wpos[0] = sn * radius;
+                p->wpos[1] = y;
+                p->wpos[2] = table[(phase + 1024) & 0xfff] * radius;
+            }
+        }
+        }
+    }
+    p = first;
+    s->packet = *(Word **)(list + 0x54);
+    count = set->count;
+    s->drawn = 0;
+    s->count = count;
+    VU0_LQC2(28, 192, thread);
+    VU0_LQC2(29, 208, thread);
+    VU0_LQC2(30, 224, thread);
+    VU0_LQC2(31, 240, thread);
+    VU0_LQC2(24, 128, thread);
+    VU0_LQC2(25, 144, thread);
+    VU0_LQC2(26, 160, thread);
+    VU0_LQC2(27, 176, thread);
+    one = 4096;
+    uv_mask = 0xffffffffUL;
+    wide_mask = ~0UL;
+    MMI_OP3("pcpyld", xyz_mask, uv_mask, wide_mask);
+    n = 0;
+    i = s->count;
+    out = s->packet;
+    if (i)
+        do {
+            int life = p->life;
+            if (life > 0) {
+                int depth;
+
+                DrawBucket *head, *prev;
+                shard_vertices(p, life);
+                shard_material(p, out, uv_mask, one);
+                depth = shard_depth(out, xyz_mask, s);
+
+                /* Append this DMA packet to the bucket and link to the next bucket. */
+                head = s->buckets + depth;
+                prev = (DrawBucket *)head->tail;
+                head->tail = (u8 *)out;
+                prev->next = (u8 *)out;
+                out[0].w[1] = (u32)(head + 1);
+                n++;
+                out += 14;
+            }
+            i--;
+            p++;
+        } while (i > 0);
+    s->packet = out;
+    s->drawn = n;
+    {
+        u32 *stats = D_006F2E60;
+        stats[1] += count;
+        stats[4] += s->drawn;
+    }
+    *(Word **)(list + 0x54) = s->packet;
+    if (!s->drawn) {
+        *(u16 *)(prm + 0xb0) |= *(u16 *)(*(u8 **)(prm + 0xa8) + 2);
+        func_00296070(list, *(s16 *)(thread + 0x214));
+        (*(s16 *)(thread + 0x218))--;
+    }
+    func_002B39C0(512);
+}
