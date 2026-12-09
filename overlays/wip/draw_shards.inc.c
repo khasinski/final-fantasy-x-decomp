@@ -186,6 +186,16 @@ static inline OpChain10 *shard_bucket(ShardPacket *out, u_long128 mask, Scratch 
     return head;
 }
 
+static inline void shard_cylindrical_translation(float *dst, float radius, float height, float angle)
+{
+    int phase = (int)angle & 4095;
+    float x = D_004F4610[phase] * radius;
+    phase = (phase + 1024) & 4095;
+    dst[0] = x;
+    dst[1] = height;
+    dst[2] = D_004F4610[phase] * radius;
+}
+
 void SHARD_DRAW(P4Thread *thread, P4List *argument)
 {
     /* DEBT(REG): Keep the draw list in s7 across both passes for the packet update and draw-off call. */
@@ -278,14 +288,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
             p->mtx[3][2] = p->pos[2];
             break;
         case P4_SHARD_CYLINDRICAL: {
-            int phase = (int)p->pos[2] & 4095;
-            float radius = p->pos[0];
-            float height = p->pos[1];
-            float x = D_004F4610[phase] * radius;
-            phase = (phase + 1024) & 4095;
-            p->mtx[3][0] = x;
-            p->mtx[3][1] = height;
-            p->mtx[3][2] = D_004F4610[phase] * radius;
+            shard_cylindrical_translation(p->mtx[3], p->pos[0], p->pos[1], p->pos[2]);
         }
         }
         ++p;
