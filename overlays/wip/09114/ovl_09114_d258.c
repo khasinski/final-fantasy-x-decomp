@@ -8,11 +8,11 @@ typedef struct {
     u8 pad00[0x18];
     u32 state;      /* 0x18 */
     u8 pad1C[4];
-    float f20;      /* 0x20 */
-    float f24;      /* 0x24 */
+    float zStep;      /* 0x20 */
+    float yStep;      /* 0x24 */
     u8 pad28[4];
-    s32 w2C;        /* 0x2C */
-    s32 w30;        /* 0x30 */
+    u32 totalFrames;        /* 0x2C */
+    s32 stateFrames;        /* 0x30 */
 } ObjD258;
 
 typedef struct {
@@ -22,10 +22,7 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
+    float vector[4];
 } ObjVec20;
 
 typedef struct {
@@ -438,10 +435,10 @@ retry:
             m60.m70.p0 = p4f70;
             m60.m70.p4 = D_01B00F70;
             func_01B17A08(&m60.m70.p0);
-            p4f70->f2C = 1.0f;
-            p4f70->f20 = D_01B04C80.f30;
-            p4f70->f24 = p4c80->f34 + 5.0f;
-            p4f70->f28 = D_01B04C80.f38 + 45.0f;
+            p4f70->vector[3] = 1.0f;
+            p4f70->vector[0] = D_01B04C80.f30;
+            p4f70->vector[1] = p4c80->f34 + 5.0f;
+            p4f70->vector[2] = D_01B04C80.f38 + 45.0f;
             m60.m70.p0 = p51b0;
             m60.m70.p4 = D_01B00F70;
             func_01B18B00(&m60.m70.p0);
@@ -476,18 +473,18 @@ retry:
             m60.m70w1.w4 = 0xB0;
             func_01B13B50(&m60.m70.p0);
             m60.m70.p0 = p4b90;
-            m60.m70.p4 = &p4f70[1].f20;
+            m60.m70.p4 = p4f70[1].vector;
             func_01B136B8(&m60.m70.p0);
             m60.p.p0 = t20;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = &p4f70[-9].f20;
+            m60.p.p4 = p4f70[-9].vector;
             m60.p.p0 = p4af0;
             func_01B13CA0(&m60);
-            t20->f2C = 1.0f;
+            t20->vector[3] = 1.0f;
             vec40[0] = -0.5f;
             vec40[1] = 0.0f;
-            t20->f24 -= 5.0f;
+            t20->vector[1] -= 5.0f;
             vec40[2] = 0.0f;
             vec40[3] = 1.0f;
             func_002DD0C0(mat00, p5600->matrix);
@@ -495,19 +492,19 @@ retry:
             func_002DCE08(vec40, mat00, vec40);
             m60.p.p0 = t17;
             m60.p.p4 = D_01B00F70;
-            t20->f20 += vec40[0];
-            t20->f28 += vec40[2];
+            t20->vector[0] += vec40[0];
+            t20->vector[2] += vec40[2];
             func_01B17A08(&m60);
             m60.p.p0 = p5210;
-            t17->f28 = 1.0f;
-            t17->f2C = 0.175f;
+            t17->vector[2] = 1.0f;
+            t17->vector[3] = 0.175f;
             m60.p.p4 = D_01B00F70;
             m60.p.p8 = D_01B00D30;
             m60.p.pC = t20;
             m60.p.p10 = p5120;
             m60.p.p14 = t17;
-            t17->f20 = 1.0f;
-            t17->f24 = 1.0f;
+            t17->vector[0] = 1.0f;
+            t17->vector[1] = 1.0f;
             func_01B197B8(&m60);
             m60.pwp.p0 = D_01B061D0;
             p5210->b14C = 1;
@@ -517,35 +514,35 @@ retry:
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.w14 = 0;
             func_01B1C790(&m60);
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state = 30;
         }
         break;
 
     case 30:
-        if (s8->w30 >= 80) {
+        if (s8->stateFrames >= 80) {
             ObjVec20 *t18 = &D_01B04DC0[3];
             m60.p.p0 = &D_01B04DC0[2];
             D_01B0ACC0 = 160;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            m60.p.p4 = &D_01B04DC0[2].f20;
+            m60.p.p4 = D_01B04DC0[2].vector;
             m60.p.p0 = p4af0;
             func_01B13BF8(&m60);
-            p4f70[-7].f2C = 1.0f;
+            p4f70[-7].vector[3] = 1.0f;
             m60.p.p0 = t18;
             m60.p.p4 = D_01B00F70;
-            D_01B04DC0[2].f24 -= 3.0f;
+            D_01B04DC0[2].vector[1] -= 3.0f;
             func_01B17A08(&m60);
             m60.p.p0 = p5360;
-            t18->f20 = 1.0f;
-            t18->f2C = 0.35f;
+            t18->vector[0] = 1.0f;
+            t18->vector[3] = 0.35f;
             m60.p.p8 = D_01B00D30;
             m60.p.pC = &D_01B04DC0[2];
             m60.p.p10 = p5120;
             m60.p.p14 = t18;
-            t18->f28 = 1.0f;
-            t18->f24 = 1.0f;
+            t18->vector[2] = 1.0f;
+            t18->vector[1] = 1.0f;
             m60.p.p4 = D_01B00F70;
             func_01B197B8(&m60);
             m60.pwp.p0 = p62d0;
@@ -566,20 +563,20 @@ retry:
             m60.p.p0 = D_01B0AB88;
             m60.p.p4 = 0;
             func_01B1BEE8(&m60);
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state++;
         }
         break;
 
     case 31:
-        if (s8->w30 >= 80) {
+        if (s8->stateFrames >= 80) {
             func_001CE050(D_01B00B90, 0xDA);
             s8->state++;
         }
         break;
 
     case 32:
-        if (s8->w30 >= 90) {
+        if (s8->stateFrames >= 90) {
             m60.p.p8 = D_01B04DC0;
             m60.p.p4 = D_01B00FB0;
             m60.p.pC = D_01B00D30;
@@ -605,7 +602,7 @@ retry:
         break;
 
     case 60:
-        if (s8->w30 >= 117) {
+        if (s8->stateFrames >= 117) {
             m60.p.p0 = p4a30;
             m60.p.p4 = D_01B00FB0;
             func_01B12918(&m60);
@@ -621,7 +618,7 @@ retry:
             p4a30->target.b = 255.0f;
             p4a30->target.g = 255.0f;
             func_01B12B20(&m60.color);
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state++;
         }
     case 61:
@@ -632,7 +629,7 @@ retry:
         break;
 
     case 62:
-        if (s8->w30 >= 8) {
+        if (s8->stateFrames >= 8) {
             p4a30->current.r = 255.0f;
             p4a30->target.a = 128.0f;
             m60.color.transition = p4a30;
@@ -651,21 +648,21 @@ retry:
             m60.p.p0 = p50c0;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            p50c0->f24 = 0.0f;
-            p50c0->f28 = -5.0f;
-            p50c0->f20 = 0.0f;
-            p50c0->f2C = 1.0f;
+            p50c0->vector[1] = 0.0f;
+            p50c0->vector[2] = -5.0f;
+            p50c0->vector[0] = 0.0f;
+            p50c0->vector[3] = 1.0f;
             m60.p.p0 = p50f0;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            p50f0->f28 = 1.0f;
-            p50f0->f2C = 0.05f;
+            p50f0->vector[2] = 1.0f;
+            p50f0->vector[3] = 0.05f;
             m60.p.pC = p50c0;
             m60.p.p8 = p5600;
             m60.p.p10 = D_01B00D00;
             m60.p.p14 = p50f0;
-            p50f0->f20 = 1.0f;
-            p50f0->f24 = 1.0f;
+            p50f0->vector[0] = 1.0f;
+            p50f0->vector[1] = 1.0f;
             m60.p.p0 = &D_01B05210[11];
             m60.p.p4 = D_01B00F70;
             func_01B197B8(&m60);
@@ -687,7 +684,7 @@ retry:
             m98 = D_01B061D0;
             func_01B1C7E0(&m98);
             p5210->p140 = D_01B04610;
-            p4f70[-8].f2C = 0.025f;
+            p4f70[-8].vector[3] = 0.025f;
             m60.pwp.p0 = D_01B061D0;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.p8 = p5210;
@@ -695,42 +692,42 @@ retry:
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.w14 = 2;
             func_01B1C790(&m60);
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state = 50;
         }
         break;
 
     case 50:
-        if (s8->w30 >= 20) {
+        if (s8->stateFrames >= 20) {
             D_01B0ACC0 = 410;
             s8->state++;
         }
         break;
 
     case 51:
-        if (s8->w30 >= 30) {
+        if (s8->stateFrames >= 30) {
             func_002D02E8(D_01B00960, 10, 11, 2);
             func_001CE050(D_01B00B90, 0xDC);
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state++;
         }
         break;
 
     case 52:
-        if (s8->w30 >= 33) {
+        if (s8->stateFrames >= 33) {
             ObjNode *transform = &D_01B05210[5];
             ObjVec20 *position = &D_01B04DC0[6];
             ObjVec20 *t19 = &p4f70[-5];
             ObjVec20 *t23 = &D_01B04DC0[11];
             u8 *t19_4 = D_01B063D0 + 0x100;
-            func_002DD0B0(&D_01B04DC0[0].f20, D_01B04630);
+            func_002DD0B0(D_01B04DC0[0].vector, D_01B04630);
             m60.p.p0 = t19;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            t19->f20 = 1.0f;
-            t19->f24 = 1.0f;
-            t19->f28 = 1.0f;
-            t19->f2C = 0.06f;
+            t19->vector[0] = 1.0f;
+            t19->vector[1] = 1.0f;
+            t19->vector[2] = 1.0f;
+            t19->vector[3] = 0.06f;
             m60.p.p0 = &D_01B05180;
             m60.p.p4 = D_01B00F70;
             func_01B18B00(&m60);
@@ -756,12 +753,12 @@ retry:
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p0 = &D_01B05210[6];
-            t23->f2C = 0.06f;
+            t23->vector[3] = 0.06f;
             m60.p.p8 = D_01B00D30;
             m60.p.p14 = t23;
-            t23->f20 = 1.0f;
-            t23->f24 = 1.0f;
-            t23->f28 = 1.0f;
+            t23->vector[0] = 1.0f;
+            t23->vector[1] = 1.0f;
+            t23->vector[2] = 1.0f;
             m60.p.p4 = D_01B00F70;
             m60.p.pC = D_01B04610;
             m60.p.p10 = D_01B00D00;
@@ -788,10 +785,10 @@ retry:
             m60.p.p0 = position;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            position->f20 = 0.0f;
-            position->f28 = 5.0f;
-            position->f24 = 0.0f;
-            position->f2C = 1.0f;
+            position->vector[0] = 0.0f;
+            position->vector[2] = 5.0f;
+            position->vector[1] = 0.0f;
+            position->vector[3] = 1.0f;
             m60.p.p0 = &D_01B05150;
             m60.p.p4 = D_01B00F70;
             func_01B18B00(&m60);
@@ -802,13 +799,13 @@ retry:
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p8 = p5360;
-            D_01B04DC0[7].f2C = 1.08f;
+            D_01B04DC0[7].vector[3] = 1.08f;
             m60.p.pC = position;
             m60.p.p10 = &D_01B05150;
             m60.p.p14 = &D_01B04DC0[7];
-            D_01B04DC0[7].f20 = 1.0f;
-            D_01B04DC0[7].f24 = 1.0f;
-            D_01B04DC0[7].f28 = 1.0f;
+            D_01B04DC0[7].vector[0] = 1.0f;
+            D_01B04DC0[7].vector[1] = 1.0f;
+            D_01B04DC0[7].vector[2] = 1.0f;
             m60.p.p0 = transform;
             m60.p.p4 = D_01B00F70;
             func_01B197B8(&m60);
@@ -894,7 +891,7 @@ retry:
             t19->f30 = 120.0f;
             t19->f34 = 0.5f;
             t19->f38 = 60.0f;
-            p5360->p144->f2C = 0.126f;
+            p5360->p144->vector[3] = 0.126f;
             *(void **)(D_01B04510 + 0x4C) = t19;
             p5360->p140 = p4c80;
             p5360->p148 = p5120;
@@ -916,13 +913,13 @@ retry:
     case 41:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
             func_001CE050(D_01B00B90, 0xDD);
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state = 70;
         }
         break;
 
     case 70:
-        if (s8->w30 >= 40) {
+        if (s8->stateFrames >= 40) {
             D_01B0ACC0 = 700;
             op_et_bindeff(p4b90->chr);
             func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
@@ -941,7 +938,7 @@ retry:
         break;
 
     case 71:
-        if (s8->w30 >= 54) {
+        if (s8->stateFrames >= 54) {
             m60.p.p4 = 0;
             m60.p.p0 = p4b90;
             func_01B13808(&m60);
@@ -952,14 +949,14 @@ retry:
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
             m60.p.p4 = D_01B00F70;
-            p5090->f2C = 0.060000002f;
+            p5090->vector[3] = 0.060000002f;
             m60.p.p8 = D_01B00D30;
             m60.p.pC = p4cd0;
             m60.p.p10 = p5120;
             m60.p.p14 = p5090;
-            p5090->f20 = 1.0f;
-            p5090->f24 = 1.0f;
-            p5090->f28 = 1.0f;
+            p5090->vector[0] = 1.0f;
+            p5090->vector[1] = 1.0f;
+            p5090->vector[2] = 1.0f;
             m60.p.p0 = p5f30;
             func_01B197B8(&m60);
             p5f30->b14C = 1;
@@ -970,21 +967,21 @@ retry:
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.w14 = 9;
             func_01B1C790(&m60);
-            s8->f20 = 1.0f;
-            s8->f24 = 0.01f;
+            s8->zStep = 1.0f;
+            s8->yStep = 0.01f;
             s8->state++;
         }
         break;
 
     case 72:
-        if (s8->w30 >= 112) {
+        if (s8->stateFrames >= 112) {
             s8->state++;
         }
     case 73:
-        s8->f20 *= 0.95f;
-        p4f70->f28 -= s8->f20;
-        if (s8->w30 >= 116) {
-            s8->w30 = 0;
+        s8->zStep *= 0.95f;
+        p4f70->vector[2] -= s8->zStep;
+        if (s8->stateFrames >= 116) {
+            s8->stateFrames = 0;
             s8->state = 20;
         }
         break;
@@ -994,12 +991,12 @@ retry:
         m60.w.w4 = 0xDE;
         func_01B13B50(&m60);
         D_01B0ACC0 = 170;
-        s8->w30 = 0;
+        s8->stateFrames = 0;
         s8->state++;
         break;
 
     case 21:
-        if (s8->w30 >= 2) {
+        if (s8->stateFrames >= 2) {
             m60.p.p0 = p62d0;
             m60.p.p4 = 0;
             func_01B1C6E8(&m60);
@@ -1011,22 +1008,22 @@ retry:
         break;
 
     case 22:
-        if (s8->w30 >= 89) {
+        if (s8->stateFrames >= 89) {
             D_01B0ACC0 = 1000;
             s8->state = 100;
         }
         break;
 
     case 100:
-        s8->w30 = 0;
+        s8->stateFrames = 0;
         s8->state = 101;
         break;
 
     case 101:
-        if (s8->w30 > 0) {
-            D_01B00FF0.f28 = -50.0f;
-            D_01B00FF0.f20 = 0.0f;
-            D_01B00FF0.f24 = -50.0f;
+        if (s8->stateFrames > 0) {
+            D_01B00FF0.vector[2] = -50.0f;
+            D_01B00FF0.vector[0] = 0.0f;
+            D_01B00FF0.vector[1] = -50.0f;
             func_001CE050(D_01B00B90, 0xDF);
             m60.w.p0 = p62d0;
             m60.w.w4 = 1;
@@ -1040,7 +1037,7 @@ retry:
         break;
 
     case 102:
-        if (s8->w30 >= 12) {
+        if (s8->stateFrames >= 12) {
             m60.h.p4 = D_01B00FB0;
             m60.h.p0 = D_01B06AD0;
             m60.h.p10 = (u8 *)&D_01B04C80 + 0x20;
@@ -1078,37 +1075,37 @@ retry:
         break;
 
     case 103:
-        if (s8->w30 >= 12) {
-            s8->f20 = 2.0f;
-            s8->f24 = -0.5f;
+        if (s8->stateFrames >= 12) {
+            s8->zStep = 2.0f;
+            s8->yStep = -0.5f;
             s8->state = 104;
-            s8->w30 = 0;
+            s8->stateFrames = 0;
         }
         break;
 
     case 104:
-        p4f70->f24 += s8->f24;
-        p4f70->f28 -= s8->f20;
-        if (s8->w30 >= 30) {
+        p4f70->vector[1] += s8->yStep;
+        p4f70->vector[2] -= s8->zStep;
+        if (s8->stateFrames >= 30) {
             s8->state = 90;
             goto retry;
         }
         break;
 
     case 80:
-        m60.p.p4 = &p4f70->f20;
+        m60.p.p4 = p4f70->vector;
         m60.p.p0 = p4af0;
         func_01B13E28(&m60);
         D_01B0ACC0 = 800;
         p51b0->w20 = 0;
-        s8->w30 = 0;
-        p4f70->f24 -= 60.0f;
-        p4f70->f28 += 160.0f;
+        s8->stateFrames = 0;
+        p4f70->vector[1] -= 60.0f;
+        p4f70->vector[2] += 160.0f;
         s8->state++;
         break;
 
     case 81:
-        p4f70->f28 -= 6.0f;
+        p4f70->vector[2] -= 6.0f;
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
             s8->state = 90;
         }
@@ -1137,26 +1134,26 @@ retry:
         func_01B11C78(&mBC);
         mC0 = D_01B04510;
         func_01B11A98(&mC0);
-        D_01B00FF0.f28 = 30.0f;
-        D_01B00FF0.f20 = 0.0f;
-        D_01B00FF0.f24 = 0.0f;
+        D_01B00FF0.vector[2] = 30.0f;
+        D_01B00FF0.vector[0] = 0.0f;
+        D_01B00FF0.vector[1] = 0.0f;
         func_001CE050(D_01B00B90, 0xDF);
         Ch_MotionSetHokan(p4af0->chr, 0);
         mC4 = p4af0;
         func_01B13648(&mC4);
-        p4f70->f2C = 1.0f;
-        p4f70->f20 = -10.0f;
-        p4f70->f28 = -60.0f;
+        p4f70->vector[3] = 1.0f;
+        p4f70->vector[0] = -10.0f;
+        p4f70->vector[2] = -60.0f;
         p51b0->w20 = 0;
-        p4f70->f24 = 0.0f;
+        p4f70->vector[1] = 0.0f;
         func_001CE050(D_01B00B84, 0xB3);
         Ch_MotionSetHokan(p4b90->chr, 0);
-        s8->w30 = 0;
+        s8->stateFrames = 0;
         s8->state++;
         break;
 
     case 92:
-        if (s8->w30 >= 32) {
+        if (s8->stateFrames >= 32) {
             s32 i;
             s32 *b78 = D_01B00B78;
             u8 *p66d0 = D_01B066D0;
@@ -1166,19 +1163,19 @@ retry:
             m60.p.p0 = p4f40;
             m60.p.p4 = D_01B00F70;
             func_01B17A08(&m60);
-            p4f40->f28 = 1.0f;
-            p4f40->f2C = 0.05f;
-            p4f40->f24 = 1.0f;
-            p4f40->f20 = 1.0f;
+            p4f40->vector[2] = 1.0f;
+            p4f40->vector[3] = 0.05f;
+            p4f40->vector[1] = 1.0f;
+            p4f40->vector[0] = 1.0f;
             for (i = 0; i < 2; i++, b78++, position++, p66d0 += 0x100, p5c90++) {
                 m60.p.p0 = position;
                 m60.p.p4 = D_01B00F70;
                 func_01B17A08(&m60);
-                m60.wp.p8 = &position->f20;
+                m60.wp.p8 = position->vector;
                 m60.wp.w4 = *b78;
                 m60.wp.p0 = p4b90;
                 func_01B13AA8(&m60);
-                position->f2C = 1.0f;
+                position->vector[3] = 1.0f;
                 m60.p.p0 = p5c90;
                 m60.p.pC = position;
                 m60.p.p4 = D_01B00F70;
@@ -1195,13 +1192,13 @@ retry:
                 m60.pwp.w14 = 5;
                 func_01B1C790(&m60);
             }
-            s8->w30 = 0;
+            s8->stateFrames = 0;
             s8->state++;
         }
         break;
 
     case 93:
-        if (s8->w30 >= 53) {
+        if (s8->stateFrames >= 53) {
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = p5210;
             m60.pw.pC = D_01B00CA0;
@@ -1217,18 +1214,18 @@ retry:
         break;
 
     case 94:
-        if (s8->w30 >= 60) {
+        if (s8->stateFrames >= 60) {
             D_01B04CD0.f34 = 2.5f;
-            D_01B04DC0[1].f2C = 0.122499995f;
-            D_01B04DC0[1].f28 = 1.0f;
+            D_01B04DC0[1].vector[3] = 0.122499995f;
+            D_01B04DC0[1].vector[2] = 1.0f;
             m60.pwp.p0 = D_01B061D0;
             m60.pwp.p4 = D_01B00FB0;
             m60.pwp.wC = D_01B1EB7C;
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.w14 = 8;
             p5210->p140 = p4cd0;
-            D_01B04DC0[1].f20 = 1.0f;
-            D_01B04DC0[1].f24 = 1.0f;
+            D_01B04DC0[1].vector[0] = 1.0f;
+            D_01B04DC0[1].vector[1] = 1.0f;
             m60.pwp.p8 = p5210;
             func_01B1C790(&m60);
             m60.pw.p4 = D_01B00F70;
@@ -1246,7 +1243,7 @@ retry:
         break;
 
     case 95:
-        if (s8->w30 >= 100) {
+        if (s8->stateFrames >= 100) {
             m60.pf.p0 = &D_01B04970;
             m60.pf.f8 = 0.05f;
             m60.pf.fC = 1.0f;
@@ -1264,14 +1261,14 @@ retry:
         break;
 
     case 96:
-        if (s8->w30 >= 125) {
+        if (s8->stateFrames >= 125) {
             s8->state = 10000;
             goto retry;
         }
         break;
 
     case 10000:
-        s8->w30 = 0;
+        s8->stateFrames = 0;
         s8->state = 10001;
     case 10001:
         D_01B0ACC0 = 10000;
@@ -1318,6 +1315,6 @@ retry:
         break;
     }
 
-    s8->w30++;
-    s8->w2C++;
+    s8->stateFrames = (s32)((u32)s8->stateFrames + 1U);
+    s8->totalFrames++;
 }
