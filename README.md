@@ -7,16 +7,20 @@ with compiled code that matches the original game.
 
 ## Progress
 
-| Part | Files | Code in C | Decompilable C | Functions in C |
+Only proven handwritten assembly (functions in `config/handwritten.txt`, included with `INCLUDE_HASM`) is left out of
+a denominator. VU0/MMI code in the overlays is only flagged by an instruction-class heuristic, so it still counts as
+work to do until each function is shown to be handwritten.
+
+| Part | Files | Code in C | C excl. proven handwritten asm | Functions in C |
 |---|---:|---:|---:|---:|
-| Main ELF | 1 | 94.52% | 100.00% | 11,380 / 11,612 (98.00%, 232 in assembly) |
-| Completed overlays | 405 | 100% | 100% | 405 / 584 full (+173 with only policy assembly remaining = 578 / 584) |
-| Partially decompiled overlays | 179 | 68.94% | 98.92% | 81.44% distinct bytes across all overlays (95.75% decompilable distinct) |
+| Main ELF | 1 | 94.57% | 100.00% | 11,399 / 11,612 (213 proven handwritten, `INCLUDE_HASM`) |
+| Completed overlays | 405 | 100% | 100% | 405 / 584 fully matched |
+| Partially decompiled overlays | 179 | 68.94% | 68.94% | 173 of them have only unverified VU0/MMI code left; 81.44% of distinct overlay bytes are C |
 | IOP (`IOPSOUND.IRX`) | 1 (+24 SDK) | 99.02% | 100% | 422 / 422 functions in C. The full 90,240-byte `.text` matches, including 67 SDK import stubs. |
 | VU1 (`.vutext`) | 2 | 100% | 100% | 1,788 / 1,788 insns (14.0 KB microcode, built from `vu/*.vsm`) |
 
-**About 87.30% of known EE code** (**99.66%** excluding handwritten policy assembly) by code size across Main ELF + 584 battle-effect overlays.
-All 584 overlays combined are **86.44%** matched in C (**99.62%** of decompilable overlay code, excluding 2.29 MB of handwritten VU0/MMI policy assembly). **578 / 584 = 99.0%** of containers have zero open C bytes.
+**About 87.31% of known EE code** (**87.82%** excluding proven handwritten assembly) by code size across Main ELF + 584 battle-effect overlays.
+All 584 overlays combined are **86.44%** matched in C; 2.29 MB of overlay VU0/MMI code (235 KB distinct) is a handwritten-asm candidate that has not been verified yet.
 Overlay sizes and function counts are estimates; shared code counts in each overlay. See the [IOP & VU1 inventory](docs/IOP_VU_INVENTORY.md) and visual [code map](docs/codemap.svg).
 
 Resident C-body coverage includes routines with handwritten sequences explicitly marked `DEBT(FAKE)` in source.
