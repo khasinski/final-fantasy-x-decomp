@@ -172,21 +172,24 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     verticalJitter++;
     maxHeight++;
     for (i = 0; i < stripCount; i++) {
-        /* DEBT(REG): Keep leftOffset in $4 for the assignment from func_002EFD78() % horizontalJitter. */
-        register int leftOffset __asm__("$4");
+        int leftOffset;
         /* DEBT(REG): Keep pixel in $3 for the assignment from 0x700 - leftOffset. */
         register int pixel __asm__("$3");
-        /* DEBT(REG): Keep v1 in $6 for the assignment from (row + height / 2) << 4. */
-        register int v1 __asm__("$6");
-        /* DEBT(REG): Keep bottom in $3 for the assignment from (((row + spread) + rawHeight) << 4) - 8. */
-        register int bottom __asm__("$3");
+
+        int v1;
+
+        int bottom;
         int rawHeight;
-        /* DEBT(REG): Keep spread in $3 for the assignment from func_002EFD78() % verticalJitter. */
-        register int spread __asm__("$3");
-        int row, height, top, mid;
-        /* DEBT(REG): Keep v0 in $7 for the assignment from row << 4. */
-        register int v0 __asm__("$7");
+        int spread;
+        int row, height, top;
+        /* DEBT(REG): Keep the middle screen Y in $9 until both center vertices are written. */
+        register int mid __asm__("$9");
+
+        int v0;
         int v2;
+        /* DEBT(REG): Keep halfHeight in $2 while computing the middle screen and texture coordinates. */
+        register int halfHeight __asm__("$2");
+        int upperDisplacement, lowerBase, middleBase;
 
         p = (Qword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
         packet = p;
@@ -200,14 +203,17 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
         pixel = func_002EFD78() % horizontalJitter;
         pixel = 0x900 + pixel;
         right = (pixel << 4) - 8;
-        rawHeight += 0x731;
         spread = func_002EFD78() % verticalJitter;
         v0 = row << 4;
-        v1 = (row + height / 2) << 4;
         v2 = (row + height) << 4;
-        top = ((row - (spread - 0x730)) << 4) - 8;
-        mid = ((row + (height / 2 + 0x730)) << 4) - 8;
-        bottom = (((row + spread) + rawHeight) << 4) - 8;
+        lowerBase = rawHeight + 0x731;
+        bottom = (((row + spread) + lowerBase) << 4) - 8;
+        upperDisplacement = spread - 0x730;
+        halfHeight = height / 2;
+        top = ((row - upperDisplacement) << 4) - 8;
+        middleBase = halfHeight + 0x730;
+        mid = ((row + middleBase) << 4) - 8;
+        v1 = (row + halfHeight) << 4;
         p->w[0] = 0;
         p->w[1] = v0;
         p += 2;
