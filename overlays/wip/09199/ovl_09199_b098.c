@@ -1,3 +1,4 @@
+#include "../../blur_node.h"
 #include "../../particle_tracker.h"
 #include "../../camera_commands.h"
 #include "../../target_group.h"
@@ -19,21 +20,6 @@ typedef struct {
     ObjB098 *obj;
 } ArgB098;
 
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    s32 w3C;
-    u8 pad40[0x20];
-    float f60;
-    float f64;
-} Obj6EB0;
 
 typedef struct {
     u8 pad00[0x30];
@@ -85,9 +71,9 @@ typedef struct {
 } EffectController;
 
 extern s32 D_01B00904;
-extern u8 D_01B00A20[];
+extern BlurPositionNode D_01B00A20;
 extern u8 D_01B00A50[];
-extern u8 D_01B00AB0[];
+extern ComponentTransformNode D_01B00AB0;
 extern P6Node D_01B00CF0;
 extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
@@ -95,7 +81,7 @@ extern ParticleTracker D_01B052C0;
 extern EffectController D_01B05300;
 extern TargetGroup D_01B05440;
 extern u8 D_01B06DF0[];
-extern Obj6EB0 D_01B06EB0;
+extern BlurNode D_01B06EB0;
 extern u8 D_01B07090[];
 extern Obj71D0 D_01B071D0;
 extern SceneEffectNodes D_01B07330;
@@ -133,10 +119,10 @@ extern void func_01B0EE68(CameraRange *);
 extern void func_01B0EEF8(CameraInit *);
 extern void func_01B0F008(void *);
 extern void func_01B0F608(void *);
-extern void func_01B0FD50(void *);
+extern void func_01B0FD50(BlurNodeInit *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
-extern void func_01B10410(void *);
+extern void func_01B10410(ColorAndScalarFade *);
 typedef struct {
     void *object;
     float *position;
@@ -196,12 +182,8 @@ typedef union {
         float f8;
     } f1;
     CameraRange range;
-    struct {
-        void *p0;
-        void *p4;
-        float f8;
-        float fC;
-    } f3;
+    BlurNodeInit blur;
+    ColorAndScalarFade fade;
     struct {
         u8 pad00[0x10];
         EffectLinkMessage link;
@@ -231,7 +213,7 @@ void func_01B0B098(ArgB098 *s0)
     EffectController *p5300 = &D_01B05300;
     /* DEBT(REG): Keep the controller in s1 across callbacks and the common timer epilogue. */
     register ObjB098 *s1 __asm__("$17") = s0->obj;
-    Obj6EB0 *p6eb0 = &D_01B06EB0;
+    BlurNode *p6eb0 = &D_01B06EB0;
     u8 *p6df0 = D_01B06DF0;
     ParticleTracker *p52c0 = &D_01B052C0;
     Obj7220 *p7220 = &p71d0->sub50;
@@ -278,7 +260,7 @@ void func_01B0B098(ArgB098 *s0)
             m70.m80.link.pC = p7330;
             m70.m80.link.p0 = p7f90;
             link->p4 = d10;
-            link->p8 = D_01B00AB0;
+            link->p8 = &D_01B00AB0;
             m70.m80.link.p10 = p7750;
             link->p14 = D_01B00A50;
             func_01B16D98(link);
@@ -430,12 +412,14 @@ next_chr:
         break;
     case 105: {
         Msg70 *m = &m70;
-        m70.p.p0 = p6eb0;
-        m->p.p4 = D_01B00D30;
-        m->p.p8 = D_01B00A20;
-        m->p.pC = D_01B00AB0;
-        func_01B0FD50(m);
+        m70.blur.object = p6eb0;
+        m->blur.parent = D_01B00D30;
+        m->blur.position = &D_01B00A20;
+        m->blur.transform = &D_01B00AB0;
+        func_01B0FD50(&m->blur);
         {
+            /* DEBT(ORDER): Keep the color and zoom stores interleaved with the fade message as in retail. */
+            volatile BlurNode *initial = p6eb0;
             float f1 = 1.0f;
             float f128 = 128.0f;
             Msg70 *a0;
@@ -444,22 +428,24 @@ next_chr:
 
             a0 = m;
 
-            *(float volatile *)&p6eb0->f30 = f128;
-            *(float volatile *)&p6eb0->f2C = f96;
+            initial->fade.targetColor[0] = f128;
+            initial->fade.currentColor[3] = f96;
 
-            m70.f3.p0 = p6eb0;
-            *(float volatile *)&m->f3.fC = f29;
-            *(float volatile *)&p6eb0->f28 = f128;
-            *(float volatile *)&p6eb0->f24 = f128;
-            *(float volatile *)&p6eb0->f20 = f128;
-            *(float volatile *)&p6eb0->f38 = f128;
-            *(float volatile *)&p6eb0->f34 = f128;
-            *(s32 volatile *)&p6eb0->w3C = 0;
-            *(float volatile *)&p6eb0->f60 = f1;
-            *(float volatile *)&p6eb0->f64 = f1;
-            *(void *volatile *)&m70.f3.p4 = 0;
-            m->f3.f8 = f29;
-            func_01B10410(a0);
+            m70.fade.object = p6eb0;
+            /* DEBT(ORDER): Store the scalar rate before the remaining channel values. */
+            *(float volatile *)&m->fade.scalarRate = f29;
+            initial->fade.currentColor[2] = f128;
+            initial->fade.currentColor[1] = f128;
+            initial->fade.currentColor[0] = f128;
+            initial->fade.targetColor[2] = f128;
+            initial->fade.targetColor[1] = f128;
+            initial->fade.targetColor[3] = 0.0f;
+            initial->fade.currentScalar = f1;
+            initial->fade.targetScalar = f1;
+            /* DEBT(ORDER): Write the mode after the target zoom and before the color rate. */
+            *(s32 volatile *)&m70.fade.mode = 0;
+            m->fade.colorRate = f29;
+            func_01B10410(&a0->fade);
             {
                 float z;
                 s32 k1000;
@@ -794,7 +780,7 @@ next_chr:
     case 410: {
         Msg70 *m;
         p80e0->b14C = 0;
-        p7220->p40 = D_01B00AB0;
+        p7220->p40 = &D_01B00AB0;
         func_002DD0B0(p71d0->sub50.f30, p52c0->position);
         {
             float fm40 = -40.0f;
@@ -930,7 +916,7 @@ next_chr:
     case 402:
         p52c0->sampleTime += 7.0f;
         if (p52c0->flags & 1) {
-            p7220->p40 = D_01B00AB0;
+            p7220->p40 = &D_01B00AB0;
             func_002DD0B0(p7220->f30, p52c0->position);
             m70.setTarget.object = p5300;
             m70.setTarget.target = p7220;
