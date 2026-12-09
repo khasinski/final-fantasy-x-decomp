@@ -63,12 +63,10 @@ extern u8 D_01B07760[];
 extern ComponentTransformNode D_01B077C0[6];
 extern AnimationNode D_01B08CC0[6];
 extern ResourceNode D_01B09B30[3];
-extern ObjState D_01B09BD8;
-extern s32 D_01B09BF0;
-extern s32 D_01B09DE8;
-extern u8 D_01B09E08[];
-extern s32 D_01B09E20;
-extern s32 D_01B09E68;
+extern ObjState D_01B09BD8; /* Updated by func_01B0A900. */
+extern ObjState D_01B09DD0; /* Updated by func_01B0A638. */
+extern ObjState D_01B09E08; /* Updated by func_01B0AD20. */
+extern ObjState D_01B09E50; /* Updated by func_01B0B008. */
 extern u8 D_01B1B6F0[];
 extern void *D_01B1B71C;
 
@@ -299,7 +297,7 @@ retry:
             m50.tracker.parent = &D_01B00D40;
             m50.tracker.particle = p5130;
             func_01B0D1B0(&m->tracker);
-            func_01B0AEF0(D_01B09E08, p5130, p5190, p51f0, p5240, p5290);
+            func_01B0AEF0(&D_01B09E08, p5130, p5190, p51f0, p5240, p5290);
             s4->w2C = 0;
             s4->state++;
             /* fallthrough */
@@ -459,7 +457,7 @@ retry:
                 message->index = 10;
                 func_01B19338(message);
             }
-            D_01B09E20 = 10;
+            D_01B09E08.state = 10;
             p73d0->v.x = 1.0f;
             p73d0->v.y = 1.0f;
             p73d0->v.z = 1.0f;
@@ -502,7 +500,7 @@ retry:
                 func_01B19338(message);
             }
             D_01B09BD8.state = 30;
-            D_01B09DE8 = 50;
+            D_01B09DD0.state = 50;
             s4->w2C = 0;
             s4->state++;
             /* fallthrough */
@@ -557,14 +555,14 @@ retry:
                 p7310->v.w -= 0.001f;
             }
             if (s4->w2C >= 67) {
-                D_01B09DE8 = 60;
-                D_01B09E20 = 30;
+                D_01B09DD0.state = 60;
+                D_01B09E08.state = 30;
                 p73d0->v.x = 1.0f;
                 p73d0->v.y = 1.0f;
                 p73d0->v.z = 1.0f;
                 p73d0->v.w = 0.044999998062849045f;
                 p7d00->position = p5290;
-                D_01B09E68 = 400;
+                D_01B09E50.state = 400;
                 m80 = p90c0;
                 func_01B19388(&m80);
                 {
@@ -702,8 +700,8 @@ retry:
             }
             break;
         case 70:
-            D_01B09BF0 = 20;
-            D_01B09E68 = 700;
+            D_01B09BD8.state = 20;
+            D_01B09E50.state = 700;
             s4->w2C = 0;
             s4->state++;
             break;
@@ -791,10 +789,10 @@ retry:
             }
             break;
         case 10000:
-            D_01B09E68 = 10000;
-            D_01B09DE8 = 10000;
-            D_01B09BF0 = 10000;
-            D_01B09E20 = 10000;
+            D_01B09E50.state = 10000;
+            D_01B09DD0.state = 10000;
+            D_01B09BD8.state = 10000;
+            D_01B09E08.state = 10000;
             mE8 = p7000;
             func_01B11290(&mE8);
             mEC = p7000;
