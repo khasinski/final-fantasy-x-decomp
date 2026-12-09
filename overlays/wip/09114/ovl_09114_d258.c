@@ -164,8 +164,7 @@ extern ColorTransition D_01B04A30;
 extern P5Chr D_01B04AF0;
 extern P5Chr D_01B04B90;
 extern SceneTranslation D_01B04C30;
-extern SceneTranslation D_01B04C80;
-extern SceneTranslation D_01B04CD0;
+extern SceneTranslation D_01B04C80[4];
 extern P6Node30 D_01B04DC0[18];
 extern P6RotNode30 D_01B05120;
 extern P6RotNode30 D_01B05150;
@@ -316,8 +315,8 @@ void ovl_09114_d258(ArgD258 *update)
     p44f0 = D_01B044F0;
     p4af0 = &D_01B04AF0;
     p4b90 = &D_01B04B90;
-    p4c80 = &D_01B04C80;
-    p4cd0 = &D_01B04CD0;
+    p4c80 = &D_01B04C80[0];
+    p4cd0 = &D_01B04C80[1];
     p5120 = &D_01B05120;
     p51b0 = &D_01B051B0;
     p5360 = &D_01B05210[1];
@@ -333,15 +332,15 @@ retry:
         func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00960, 5, 0));
         m60.translation.parent = &D_01B00F70;
         m60.translation.source = p5600;
-        m60.translation.object = &D_01B04C80;
+        m60.translation.object = &D_01B04C80[0];
         func_01B18468(&m60.translation);
-        D_01B04C80.translation[2] = 70.0f;
-        D_01B04C80.translation[1] = -50.0f;
+        D_01B04C80[0].translation[2] = 70.0f;
+        D_01B04C80[0].translation[1] = -50.0f;
         m60.resource70.message.parent = &D_01B00F70;
         m60.resource70.message.source = &D_01B00D30;
         m60.resource70.message.target = D_01B00CA0;
         m60.resource70.message.resource = D_01B00960;
-        D_01B04C80.translation[0] = 0.0f;
+        D_01B04C80[0].translation[0] = 0.0f;
         m60.resource70.message.object = effect;
         m60.resource70.message.index = 0;
         func_01B1BF20(&m60.resource70.message);
@@ -386,9 +385,9 @@ retry:
             m60.m70.p4 = &D_01B00F70;
             func_01B17A08(&m60.m70.p0);
             p4f70->v.w = 1.0f;
-            p4f70->v.x = D_01B04C80.translation[0];
+            p4f70->v.x = D_01B04C80[0].translation[0];
             p4f70->v.y = p4c80->translation[1] + 5.0f;
-            p4f70->v.z = D_01B04C80.translation[2] + 45.0f;
+            p4f70->v.z = D_01B04C80[0].translation[2] + 45.0f;
             m60.m70.p0 = p51b0;
             m60.m70.p4 = &D_01B00F70;
             func_01B18B00(&m60.m70.p0);
@@ -726,7 +725,7 @@ retry:
             m60.particle.data = D_01B1EB50;
             m60.particle.parent = &D_01B00FB0;
             func_01B1C790(&m60.particle);
-            m60.p.p8 = &D_01B04C80;
+            m60.p.p8 = &D_01B04C80[0];
             m60.p.p0 = &D_01B04650;
             m60.p.p4 = &D_01B00F70;
             func_01B11F30(&m60);
@@ -886,7 +885,7 @@ retry:
                 ResourceNodeInit *message = &m60.resource;
                 message->parent = &D_01B00F70;
                 message->source = &D_01B00D30;
-                message->target = &D_01B04C80;
+                message->target = &D_01B04C80[0];
                 message->resource = D_01B00960;
                 message->index = 2;
                 message->object = effect;
@@ -1005,7 +1004,7 @@ retry:
         if (s8->stateFrames >= 12) {
             m60.h.p4 = &D_01B00FB0;
             m60.h.p0 = D_01B06AD0;
-            m60.h.p10 = (u8 *)&D_01B04C80 + 0x20;
+            m60.h.p10 = (u8 *)&D_01B04C80[0] + 0x20;
             m60.h.p14 = p5600->matrix[2];
             m60.h.p8 = 0;
             m60.h.hC = 0;
@@ -1029,7 +1028,7 @@ retry:
                 ResourceNodeInit *message = &m60.resource;
                 message->parent = &D_01B00F70;
                 message->source = &D_01B00D30;
-                message->target = &D_01B04C80;
+                message->target = &D_01B04C80[0];
                 message->resource = D_01B00960;
                 message->index = 3;
                 message->object = &D_01B0AB50[3];
@@ -1189,7 +1188,7 @@ retry:
         if (s8->stateFrames >= 60) {
             ResourceNode *effect = &D_01B0AB50[4];
             AnimationNodeInit *message = &m60.particle;
-            D_01B04CD0.translation[1] = 2.5f;
+            D_01B04C80[1].translation[1] = 2.5f;
             D_01B04DC0[1].v.w = 0.122499995f;
             D_01B04DC0[1].v.z = 1.0f;
             message->object = &D_01B061D0[0];

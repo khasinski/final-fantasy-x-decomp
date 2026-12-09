@@ -171,8 +171,7 @@ extern ModelLight D_01B04970;
 extern ColorTransition D_01B04A30;
 extern Obj4B90 D_01B04AF0;
 extern Obj4B90 D_01B04B90;
-extern SceneTranslation D_01B04C80;
-extern SceneTranslation D_01B04CD0;
+extern SceneTranslation D_01B04C80[4];
 /* Node records are 0x30 bytes apart. State 12 takes its origin at element 9
  * and accesses three neighbours at offsets -0x1B0, -0x180 and +0x30. */
 extern Node30 D_01B04DC0[];
@@ -374,7 +373,7 @@ void ovl_09614_d248(EffectControllerArg *arg)
     Obj4B90 *p4af0 = &D_01B04AF0;
     Obj4B90 *p4b90 = &D_01B04B90;
     ColorTransition *p4a30 = &D_01B04A30;
-    SceneTranslation *p4cd0 = &D_01B04CD0;
+    SceneTranslation *p4cd0 = &D_01B04C80[1];
     Node30 *p4f70 = &D_01B04DC0[9];
 
 /* Immediate transitions dispatch again before either timer advances. */
@@ -385,13 +384,13 @@ retry:
         {
             SceneTranslationInit *message = &m60.translation;
             message->parent = &D_01B00F70;
-            message->object = &D_01B04C80;
+            message->object = &D_01B04C80[0];
             message->source = &D_01B05210[3];
             func_01B16EE0(&m60.translation);
         }
-        D_01B04C80.translation[0] = 0.0f;
-        D_01B04C80.translation[1] = -50.0f;
-        D_01B04C80.translation[2] = 70.0f;
+        D_01B04C80[0].translation[0] = 0.0f;
+        D_01B04C80[0].translation[1] = -50.0f;
+        D_01B04C80[0].translation[2] = 70.0f;
         setEffectResource(&m60.m70a.message, &D_01B0AB50[0], &D_01B00F70, D_01B00D30, D_01B00CA0,
                           D_01B00960, 0);
         func_01B1A998(&m60.m70a.message);
@@ -431,9 +430,9 @@ retry:
             m60.m70.p0 = &D_01B04DC0[9];
             m60.m70.p4 = &D_01B00F70;
             func_01B16A10(&m60.m70.p0);
-            D_01B04DC0[9].vector[0] = D_01B04C80.translation[0];
-            D_01B04DC0[9].vector[2] = D_01B04C80.translation[2] + 45.0f;
-            D_01B04DC0[9].vector[1] = D_01B04C80.translation[1] + 5.0f;
+            D_01B04DC0[9].vector[0] = D_01B04C80[0].translation[0];
+            D_01B04DC0[9].vector[2] = D_01B04C80[0].translation[2] + 45.0f;
+            D_01B04DC0[9].vector[1] = D_01B04C80[0].translation[1] + 5.0f;
             D_01B04DC0[9].vector[3] = 1.0f;
             {
                 RotationNodeInit *message = &m60.m70node.record.rotationNode;
@@ -670,7 +669,7 @@ retry:
                 command->w1.p0 = &D_01B061D0[3];
                 command->w1.w4 = 0x21;
                 func_01B1B128(command);
-                p5360->position = &D_01B04C80.node;
+                p5360->position = &D_01B04C80[0].node;
                 p5360->rotation = D_01B05120;
                 ((P6Node30 *)p5360->scale)->v.w = 0.126f;
                 command->b1.p0 = p5360;
@@ -700,7 +699,7 @@ retry:
             func_01B111B8(&m90);
             m60.a9.parent = &D_01B00F70;
             m60.a9.object = &D_01B0AB50[2];
-            m60.a9.target = &D_01B04C80;
+            m60.a9.target = &D_01B04C80[0];
             m60.a9.source = D_01B00D30;
             m60.a9.resource = D_01B00960;
             m60.a9.index = 2;
@@ -838,7 +837,7 @@ retry:
             m60.f7.hC = 0;
             m60.f7.hE = 0;
             m60.f7.p14 = D_01B05210[3].matrix[2];
-            m60.f7.p10 = &D_01B04C80.node.v.x;
+            m60.f7.p10 = &D_01B04C80[0].node.v.x;
             func_01B0F720(&m60);
             D_01B06AD0.p60 = op_oef2_a_get(D_01B00960, 9, 0);
             D_01B06AD0.p64 = op_oef2_a_get(D_01B00960, 9, 0);
@@ -851,7 +850,7 @@ retry:
             m60.a9.parent = &D_01B00F70;
             m60.a9.source = D_01B00D30;
             m60.a9.resource = D_01B00960;
-            m60.a9.target = &D_01B04C80;
+            m60.a9.target = &D_01B04C80[0];
             m60.a9.index = 3;
             func_01B1A998(&m60.a9);
             m60.countdown.object = &D_01B0AB50[3];

@@ -113,10 +113,7 @@ extern BlurNode D_01B04330;
 extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
 extern u8 D_01B04AF0[];
-extern SceneTranslation D_01B04C80;
-extern SceneTranslation D_01B04CD0;
-extern SceneTranslation D_01B04D20;
-extern SceneTranslation D_01B04D70;
+extern SceneTranslation D_01B04C80[4];
 extern Node30 D_01B04EB0[10];
 extern Rot30 D_01B05120[5];
 extern ComponentTransformNode D_01B05210[];
@@ -191,15 +188,15 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     void *mB4;
     void *mB8;
     s32 cntBC;
-    SceneTranslation *p4d20 = &D_01B04D20;
+    SceneTranslation *p4d70 = &D_01B04C80[3];
     Rot30 *p51e0 = &D_01B05120[4];
-    SceneTranslation *p4d70 = &D_01B04D70;
+    SceneTranslation *p4d20 = &D_01B04C80[2];
     Node30 *p5060 = &D_01B04EB0[9];
     u8 *p4af0 = D_01B04AF0;
     ColorTransition *p4a90 = &D_01B04A90;
     Obj4280 *p4280 = &D_01B04280;
     ComponentTransformNode *p5b40 = &D_01B05210[7];
-    SceneTranslation *p4cd0 = &D_01B04CD0;
+    SceneTranslation *p4cd0 = &D_01B04C80[1];
     /* DEBT(REG): Carry the state controller in $23 across scene callbacks. */
     register ObjB6F8 *s __asm__("$23") = arg->obj;
     CameraTargetState *p43b0 = &D_01B043B0;
@@ -673,7 +670,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[2] = -25.0f;
         vec40[3] = 0.0f;
         func_002DCE08(vec40, p5600->matrix, vec40);
-        func_002DD020(vec40, &D_01B04C80.node.v, vec40);
+        func_002DD020(vec40, &D_01B04C80[0].node.v, vec40);
         {
             CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
@@ -722,7 +719,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[2] = -70.0f;
         vec40[3] = 0.0f;
         func_002DCE08(vec40, p5600->matrix, vec40);
-        func_002DD020(vec40, &D_01B04C80.node.v, vec40);
+        func_002DD020(vec40, &D_01B04C80[0].node.v, vec40);
         {
             CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
@@ -833,7 +830,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = NULL;
         func_01B10510(&work.withVector.command.target);
-        func_002DCE08(vec40, p5600->matrix, D_01B04C80.translation);
+        func_002DCE08(vec40, p5600->matrix, D_01B04C80[0].translation);
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105B0(&work.withVector.command.cameraValue);
@@ -843,7 +840,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             msg->vector = vec40;
             func_01B10590(msg);
         }
-        func_002DD0B0(&p5060->f20, D_01B04C80.translation);
+        func_002DD0B0(&p5060->f20, D_01B04C80[0].translation);
         p51e0->w20 = 0;
         p51e0->w24 = 0;
         p51e0->w28 = 0;
@@ -896,7 +893,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             s->state++;
         }
     case 1004: {
-        SceneTranslation *p4c80 = &D_01B04C80;
+        SceneTranslation *p4c80 = &D_01B04C80[0];
         func_002DD0B0(vec40, p4c80->translation);
         vec40[2] += 2.0f;
         vec40[1] -= s->f1C;
