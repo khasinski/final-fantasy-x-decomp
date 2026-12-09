@@ -53,11 +53,17 @@ typedef struct {
     P6Vec *out;
 } TargetPositionCommand;
 
+typedef struct {
+    P6Obj150 *node;
+    u8 pad;
+    u8 enabled;
+} EnableCommand;
+
 typedef union {
     void *p[6];
     TargetPositionCommand position;
     struct { void *node, *parent; int id; u8 flags; } attach;
-    struct { void *node; u8 pad; u8 enabled; } enable;
+    EnableCommand enable;
 } Command;
 
 extern P6NodeVt D_01B09EF0;
@@ -125,8 +131,8 @@ void func_01B0E198(InitArgs *args)
     {
         /* DEBT(REG): Keep flag in $3 for the value group->flags & 1. */
         register int flag __asm__("$3") = group->flags & 1;
-        /* DEBT(ORDER): Keep the target-list flag and incoming arguments live through node attachment. */
-        __asm__("" : : "r"(flag), "r"(args));
+        /* DEBT(ORDER): Require flag at this point to constrain instruction scheduling. */
+        __asm__("" : : "r"(flag));
     }
     group->ids = MsGetTargetList(group->sourceId, &group->count);
     /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
@@ -221,9 +227,9 @@ center_ready:
     func_002DCF48(matrix, group->drawable.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
-    work.cmd.enable.node = &group->drawable;
-    work.cmd.enable.enabled = 1;
-    func_01B16E20(&work.cmd);
+    work.layer.draw.enable.node = &group->drawable;
+    work.layer.draw.enable.enabled = 1;
+    func_01B16E20(&work.layer.draw.enable);
 #endif
 
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
@@ -239,9 +245,12 @@ center_ready:
         work.cmd.p[1] = args->parent;
         func_01B15578(&work.cmd);
         MsGetChrScale(target->characterId, &target->scale.v.x);
-        target->scale.v.w = func_00110AF0(target->character) * 0.001f;
-        work.cmd.p[0] = &target->rotation;
-        work.cmd.p[1] = args->parent;
+        {
+            float characterScale = func_00110AF0(target->character);
+            work.cmd.p[0] = &target->rotation;
+            work.cmd.p[1] = args->parent;
+            target->scale.v.w = characterScale * 0.001f;
+        }
         func_01B160E0(&work.cmd);
         work.cmd.p[0] = target;
         work.cmd.p[1] = &target->rotation.v;
@@ -254,9 +263,9 @@ center_ready:
         work.cmd.p[5] = &target->scale;
         func_01B16D98(&work.cmd);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
-        work.cmd.enable.node = &target->drawable;
-        work.cmd.enable.enabled = 0;
-        func_01B16E20(&work.cmd);
+        work.layer.draw.enable.node = &target->drawable;
+        work.layer.draw.enable.enabled = 0;
+        func_01B16E20(&work.layer.draw.enable);
 #endif
         work.cmd.p[0] = target;
         work.cmd.p[1] = &target->drawable;
