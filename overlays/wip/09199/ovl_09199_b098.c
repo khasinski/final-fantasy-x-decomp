@@ -96,6 +96,12 @@ typedef struct {
     Obj80E0 object;
 } SceneTransform;
 
+typedef struct {
+    u8 pad00[0x128];
+    void *target128; /* func_01B0EA28 */
+    void *target12C; /* func_01B0EA48 */
+} EffectController;
+
 extern s32 D_01B00904;
 extern u8 D_01B00A20[];
 extern u8 D_01B00A50[];
@@ -104,7 +110,7 @@ extern u8 D_01B00CF0[];
 extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
 extern Obj52C0 D_01B052C0;
-extern u8 D_01B05300[];
+extern EffectController D_01B05300;
 extern Obj5440 D_01B05440;
 extern u8 D_01B06DF0[];
 extern Obj6EB0 D_01B06EB0;
@@ -130,8 +136,13 @@ extern void func_002DD0B0(void *, void *);
 extern void func_01B0A898(void *, void *);
 extern void func_01B0AD98(void *, void *);
 extern void func_01B0E198(void *);
-extern void func_01B0EA28(void *);
-extern void func_01B0EA48(void *);
+typedef struct {
+    EffectController *object;
+    void *target;
+} EffectTargetMessage;
+
+extern void func_01B0EA28(EffectTargetMessage *);
+extern void func_01B0EA48(EffectTargetMessage *);
 extern void func_01B0EAC8(void *);
 typedef struct {
     void *object;
@@ -186,6 +197,7 @@ typedef struct {
 extern void func_01B160E0(EffectInitMessage *);
 
 typedef union {
+    EffectTargetMessage setTarget;
     EffectInitMessage init;
     EffectScalarMessage scalar;
     CharacterPositionMessage characterPosition;
@@ -247,7 +259,7 @@ void func_01B0B098(ArgB098 *s0)
     u8 *p7f90 = D_01B07F90;
     Obj7750Elem *p7750 = &D_01B07750[0];
     u8 *p7090 = D_01B07090;
-    u8 *p5300 = D_01B05300;
+    EffectController *p5300 = &D_01B05300;
     /* DEBT(REG): Keep the controller in s1 across callbacks and the common timer epilogue. */
     register ObjB098 *s1 __asm__("$17") = s0->obj;
     Obj6EB0 *p6eb0 = &D_01B06EB0;
@@ -407,17 +419,17 @@ next_chr:
         m70.p.p0 = p5300;
         m70.p.p4 = 0;
         func_01B0EAC8(m);
-        m70.p.p0 = p5300;
-        m70.p.p4 = p7220;
-        func_01B0EA28(m);
+        m70.setTarget.object = p5300;
+        m70.setTarget.target = p7220;
+        func_01B0EA28(&m->setTarget);
         {
             /* DEBT(REG): Use a0 for the 0x5300 temporary before reusing a0 as the EA48 call argument. */
-            register void *p53 __asm__("$4") = p5300;
+            register EffectController *p53 __asm__("$4") = p5300;
             /* DEBT(ORDER): Materialize the EA48 object before writing the 0x71D0 link. */
             __asm__("" : "+r"(p53));
-            m70.p.p4 = p71d0;
-            m70.p.p0 = p53;
-            func_01B0EA48(m);
+            m70.setTarget.target = p71d0;
+            m70.setTarget.object = p53;
+            func_01B0EA48(&m->setTarget);
         }
         s1->timer = 0;
         s1->state++;
@@ -466,7 +478,7 @@ next_chr:
             *(float volatile *)&p6eb0->f30 = f128;
             *(float volatile *)&p6eb0->f2C = f96;
 
-            *(void *volatile *)&m70.f3.p0 = p6eb0;
+            m70.f3.p0 = p6eb0;
             *(float volatile *)&m->f3.fC = f29;
             *(float volatile *)&p6eb0->f28 = f128;
             *(float volatile *)&p6eb0->f24 = f128;
@@ -492,7 +504,7 @@ next_chr:
                 float *vp;
                 /* DEBT(REG): Use a0 for the ED18 message address while initializing the vectors. */
                 register Msg70 *a0b __asm__("$4");
-                *(float volatile *)&p7420->coord[0] = 0.0f;
+                p7420->coord[0] = 0.0f;
                 k1000 = -0x1000;
                 /* DEBT(ORDER): Order the -0x1000 rotation constant after clearing the 0x7420 x coordinate. */
                 __asm__("" : "+r"(k1000) : "m"(p7420->coord[0]));
@@ -501,15 +513,13 @@ next_chr:
                 p53 = (void *)0x01B00000;
                 /* DEBT(ORDER): Keep the upper object address separate from its low offset until -10.0 is ready. */
                 __asm__ volatile("" : "+r"(p53) : "f"(fm10));
-                z = *(float volatile *)&p7420->coord[0];
+                z = p7420->coord[0];
                 p53 = (u8 *)p53 + 0x5300;
 
                 fm1 = -1.0f;
-                /* DEBT(ORDER): Tie -1.0 to the completed object address and the reloaded x coordinate. */
-                __asm__("" : "+f"(fm1) : "r"(p53), "f"(z));
                 vp = vec40;
 
-                *(float volatile *)&p71d0->f38 = fm10;
+                p71d0->f38 = fm10;
                 a0b = m;
                 /* DEBT(ORDER): Materialize the ED18 message address between the height and vector stores. */
                 __asm__ volatile("" : "+r"(a0b));
@@ -517,24 +527,24 @@ next_chr:
                 *(float volatile *)&p7220->f30[2] = fm10;
                 *(float volatile *)&p7420->coord[1] = fm1;
                 *(float volatile *)&p7420->coord[2] = fm10;
-                *(float volatile *)&p7220->f30[0] = z;
+                p7220->f30[0] = z;
                 f60 = 60.0f;
                 /* DEBT(ORDER): Keep 60.0 live between the vector initialization and controller stores. */
                 __asm__ volatile("" : "+f"(f60));
                 *(float volatile *)&p71d0->f30 = z;
-                *(float volatile *)&p71d0->f34 = z;
+                p71d0->f34 = z;
                 *(float volatile *)&s1->f1C = f60;
-                *(float volatile *)&s1->f20 = f1;
+                s1->f20 = f1;
                 *(float volatile *)&vec40[0] = z;
-                *(s32 volatile *)&p7780->w24 = k1000;
+                p7780->w24 = k1000;
                 {
                     float v = *(float volatile *)&s1->f1C;
                     *(s32 volatile *)&p7780->w28 = 0;
                     *(float volatile *)&vec40[1] = v;
                 }
-                *(float volatile *)&vec40[2] = z;
-                *(void *volatile *)&m70.p.p0 = p53;
-                *(void *volatile *)&m->p.p4 = vp;
+                vec40[2] = z;
+                m70.p.p0 = p53;
+                m->p.p4 = vp;
                 /* DEBT(ORDER): Make the vector-pointer store precede clearing the x rotation. */
                 __asm__ volatile("" : : "m"(m->p.p4));
                 p7780->w20 = 0;
@@ -574,21 +584,21 @@ next_chr:
 
             f20 = s1->f20;
 
-            f1c = *(float volatile *)&s1->f1C;
+            f1c = s1->f1C;
 
             m = &m70;
 
             vp = vec40;
             /* DEBT(ORDER): Tie the vector address to the prepared message base before storing both pointers. */
             __asm__ volatile("" : "+r"(vp) : "r"(m));
-            *(void *volatile *)&m70.p.p0 = p53;
+            m70.p.p0 = p53;
 
             t = t * f10;
 
-            *(void *volatile *)&m->p.p4 = vp;
+            m->p.p4 = vp;
             a0 = m;
 
-            *(float volatile *)&vec40[2] = 0.0f;
+            vec40[2] = 0.0f;
             /* DEBT(ORDER): Separate the vector z clear from multiplication by the controller scale. */
             __asm__ volatile("");
             t = t * f20;
@@ -668,14 +678,14 @@ next_chr:
             void *p53 = p5300;
             Msg70 *a0;
             float v24;
-            *(float volatile *)&vec40[0] = 0.0f;
+            vec40[0] = 0.0f;
             *(void *volatile *)&m->p.p4 = vec40;
 
             v24 = s1->f24;
             a0 = m;
 
             m70.p.p0 = p53;
-            *(float volatile *)&vec40[1] = v24;
+            vec40[1] = v24;
             vec40[2] = 0.0f;
             func_01B0ED18(a0);
         }
@@ -741,24 +751,22 @@ next_chr:
 
             vp = vec40;
 
-            *(s32 volatile *)&s1->w3C = k1000;
+            s1->w3C = k1000;
             a0 = m;
             /* DEBT(ORDER): Materialize the callback argument after storing the controller's integer value. */
             __asm__ volatile("" : "+r"(a0));
-            *(float volatile *)&s1->f1C = f200;
+            s1->f1C = f200;
 
             p53 = (void *)0x01B00000;
             /* DEBT(ORDER): Keep the upper object address separate across the scale store. */
             __asm__ volatile("" : "+r"(p53));
-            *(float volatile *)&s1->f20 = f40;
+            s1->f20 = f40;
 
             p53 = (u8 *)p53 + 0x5300;
-            /* DEBT(ORDER): Materialize the completed 0x5300 address before the vector stores. */
-            __asm__ volatile("" : "+r"(p53));
             *(float volatile *)&vec40[1] = f100;
-            *(void *volatile *)&m->p.p4 = vp;
-            *(float volatile *)&vec40[0] = 0.0f;
-            *(float volatile *)&vec40[2] = 0.0f;
+            m->p.p4 = vp;
+            vec40[0] = 0.0f;
+            vec40[2] = 0.0f;
             /* DEBT(ORDER): Keep the vector z clear before writing the ED18 object pointer. */
             __asm__ volatile("" : : "m"(vec40[2]));
             m70.p.p0 = p53;
@@ -804,9 +812,7 @@ next_chr:
         __asm__("" : "+f"(v1c), "+f"(v20a));
 
         v1c = v1c + c15;
-        /* DEBT(ORDER): Keep the incremented height live before loading controller+0x3C. */
-        __asm__ volatile("" : "+f"(v1c));
-        w3c = *(s32 volatile *)&s1->w3C;
+        w3c = s1->w3C;
         /* DEBT(ORDER): Keep the loaded controller integer live before reducing the speed. */
         __asm__ volatile("" : "+r"(w3c));
         v20a = v20a - c10;
@@ -817,8 +823,8 @@ next_chr:
         __asm__ volatile("" : "+r"(w3c));
         *(float volatile *)&s1->f1C = v1c;
         *(float volatile *)&s1->f20 = v20a;
-        *(s32 volatile *)&s1->w3C = w3c;
-        a2 = *(float volatile *)&p7220->f30[2];
+        s1->w3C = w3c;
+        a2 = p7220->f30[2];
         w20 = *(s32 volatile *)&p7780->w20;
         a1 = *(float volatile *)&p7220->f30[1];
         a2 = a2 - c07;
@@ -870,7 +876,7 @@ next_chr:
             k1000 = 0x1000;
 
             *(float volatile *)&p7420->coord[1] = fm14;
-            p53 = D_01B05300;
+            p53 = &D_01B05300;
             *(float volatile *)&p7420->coord[2] = 0.0f;
             *(float volatile *)&p7420->coord[0] = 0.0f;
             a0 = m;
@@ -881,8 +887,8 @@ next_chr:
             *(float volatile *)&p71d0->f30 = 0.0f;
             *(float volatile *)&p71d0->f34 = 0.0f;
             *(float volatile *)&vec40[0] = 0.0f;
-            *(float volatile *)&vec40[1] = 0.0f;
-            *(float volatile *)&vec40[2] = 0.0f;
+            vec40[1] = 0.0f;
+            vec40[2] = 0.0f;
 
             m70.p.p0 = p53;
             func_01B0ED18(a0);
@@ -934,11 +940,11 @@ next_chr:
             *(float volatile *)&p71d0->f38 = fm80;
             k3000 = -0x3000;
 
-            *(void *volatile *)&m->p.p4 = vp;
+            m->p.p4 = vp;
             k1000 = 0x1000;
 
             *(float volatile *)&p7420->coord[1] = fm14;
-            p53 = D_01B05300;
+            p53 = &D_01B05300;
             *(float volatile *)&p7420->coord[2] = 0.0f;
             *(float volatile *)&p7420->coord[0] = 0.0f;
             a0 = m;
@@ -949,8 +955,8 @@ next_chr:
             *(float volatile *)&p71d0->f30 = 0.0f;
             *(float volatile *)&p71d0->f34 = 0.0f;
             *(float volatile *)&vec40[0] = 0.0f;
-            *(float volatile *)&vec40[1] = 0.0f;
-            *(float volatile *)&vec40[2] = 0.0f;
+            vec40[1] = 0.0f;
+            vec40[2] = 0.0f;
 
             m70.p.p0 = p53;
             func_01B0ED18(a0);
@@ -963,9 +969,9 @@ next_chr:
         m70.p.p0 = p5300;
         m70.p.p4 = 0;
         func_01B0EC88(m);
-        m70.p.p0 = p5300;
-        m70.p.p4 = p52c0;
-        func_01B0EA28(m);
+        m70.setTarget.object = p5300;
+        m70.setTarget.target = p52c0;
+        func_01B0EA28(&m->setTarget);
         s1->state++;
         break;
     }
@@ -982,9 +988,9 @@ next_chr:
         if (p52c0->w38 & 1) {
             p7220->p40 = D_01B00AB0;
             func_002DD0B0(p7220->f30, p52c0->f20);
-            m70.p.p0 = p5300;
-            m70.p.p4 = p7220;
-            func_01B0EA28(&m70);
+            m70.setTarget.object = p5300;
+            m70.setTarget.target = p7220;
+            func_01B0EA28(&m70.setTarget);
             s1->state++;
         }
         break;
