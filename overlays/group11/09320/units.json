@@ -127,5 +127,19 @@
     "cflags": [
       "-O2"
     ]
+  },
+  {
+    "src": "ovl_09320_strip_fade.c",
+    "containers": [
+      9320
+    ],
+    "text_start": "0x01B00E58",
+    "text_end": "0x01B01640",
+    "functions": 1,
+    "discovered_code_bytes": 2024,
+    "syms": {},
+    "cflags": [
+      "-O2"
+    ]
   }
 ]

@@ -28,15 +28,13 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     /* DEBT(REG): Keep the final blit’s lower Y in $9 when writing the bottom-right vertex. */
     register int bottomEdge __asm__("$9");
     int textureWidth;
-    /* DEBT(REG): Use $25 for the restored TEST_1 value as the frame selector leaves the register. */
-    register u64 restoredTest __asm__("$25");
+    u64 restoredTest;
     s32 info;
     s32 field;
     void *ch;
     StripQword *p;
     StripQword *packet;
-    /* DEBT(REG): Keep i in $22 for the test (i = 0; i < 2; i++). */
-    register int i __asm__("$22");
+    int i;
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
