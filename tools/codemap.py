@@ -42,7 +42,7 @@ def load_main_elf():
     src_files = sorted(glob.glob(str(ROOT / "src/**/*.c"), recursive=True))
     inc_asm = set()
     bodies = {}
-    inc_pat = re.compile(r'INCLUDE_ASM\("[^"]+",\s*([A-Za-z_]\w*)\)')
+    inc_pat = re.compile(r'INCLUDE_H?ASM\("[^"]+",\s*([A-Za-z_]\w*)\)')
     for p in src_files:
         t = Path(p).read_text()
         inc_asm.update(inc_pat.findall(t))
@@ -223,7 +223,7 @@ def build_svg():
     cards = [
         ("Main ELF (SCES_504.90)", f"{elf_decomp:.2f}%", f"decompilable C ({elf_raw:.2f}% raw)", f"{stats['c_funcs']:,} / {stats['total_funcs']:,} funcs  |  {stats['open_bytes']/1024:.1f} KB open", C_MATCH),
         ("584 EE Overlays", f"{ovl_decomp:.2f}%", f"decompilable C ({ovl_raw:.2f}% raw)", f"{ovl_full} / {ovl_tot} full containers ({100*ovl_full/ovl_tot:.1f}%)", C_CYAN),
-        ("Combined Known EE", f"~{comb_decomp:.2f}%", f"decompilable C (~{comb_raw:.2f}% raw)", f"15.59 MB matched / 19.41 MB total EE", "#38bdf8"),
+        ("Combined Known EE", f"~{comb_decomp:.2f}%", f"decompilable C (~{comb_raw:.2f}% raw)", f"{comb_num/1e6:.2f} / {comb_tot/1e6:.2f} MB  |  asm {(comb_tot-comb_decomp_tot)/1e6:.2f}  |  open {(comb_decomp_tot-comb_num)/1e6:.2f} MB", "#38bdf8"),
         ("IOP & VU1", f"VU1 {vu_pct:.0f}% · IOP {iop_decomp:.1f}%", f"VU1: {vu['total_instructions']:,} insns | IOP: {iop_mfuncs}/{iop_tfuncs} funcs", f"IOPSOUND {iop_mbytes/1024:.1f}/{iop_cbytes/1024:.1f} KB C89  |  + 24 SDK IRX", C_MATCH if vu_from_src else C_PURPLE),
     ]
     cw = 322
