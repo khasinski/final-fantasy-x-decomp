@@ -71,6 +71,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int cur;
     float r;
     float dr;
+    float initialRadiusStep;
     float ang;
     float t;
     float rEnd;
@@ -134,7 +135,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     r = rg->r;
     t = rg->da;
-    dr = rg->dr;
+    initialRadiusStep = rg->dr;
+    dr = initialRadiusStep;
     for (i = 32; i >= 0; i--) {
         dr += rg->ddr;
         t += rg->dda;
@@ -146,12 +148,13 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     t = rg->da;
     r = rg->r;
-    dr = rg->dr;
+    dr = initialRadiusStep;
     for (i = 0; i < 33; i++) {
+        float height;
         Vec4 *p = &out->vertices[i];
 
         a = (int)(aEnd - ang) & 0xFFF;
-        sn = eff_sin_t[a] * (rEnd - r);
+        height = eff_sin_t[a] * (rEnd - r);
         if (a < 0x800) {
             h = a / 2;
         } else {
@@ -160,7 +163,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         cs = eff_sin_t[h + 0x200];
         /* The retail routine computes this VU magnitude and discards the result. */
         VU0_SQRT(cs, cs * cs);
-        set_ring_depth(p, sn);
+        set_ring_depth(p, height);
         dr += rg->ddr;
         t += rg->dda;
         r += dr;
