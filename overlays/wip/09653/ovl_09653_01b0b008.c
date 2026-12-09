@@ -132,13 +132,14 @@ extern void func_01B16360(ComponentTransformInit *);
 extern void func_01B1A390(void *);
 
 typedef union {
-    struct { void *p0; void *p4; } p;
+    struct { void *object, *argument; } args;
     float f[2];
-} Msg2;
+} ObjectMessage;
+
 typedef union {
-    struct { void *p0; void *p4; void *p8; } p;
+    struct { void *object, *argument, *attachment; } args;
     float f[3];
-} Msg3;
+} AttachmentMessage;
 
 typedef struct { void *p0; void *p4; s32 w8; u8 bC; } MsgC1;
 typedef struct { void *p0; void *p4; float f8; } MsgF1;
@@ -173,45 +174,39 @@ static inline void call_110e8(void *p0, void *p4, u8 *base90c, u8 bC) {
     func_01B110E8(mp);
 }
 static inline void call_14b40(void *p0, void *p4) {
-    Msg2 m;
-    m.p.p0 = p0;
-    m.p.p4 = p4;
+    ObjectMessage m;
+    m.args.object = p0;
+    m.args.argument = p4;
     func_01B14B40(&m);
 }
-static inline void call_14b40_v(void *p0, void *p4) {
-    Msg2 m; Msg2 *mp = &m; *(void **)&m.p.p0 = p0; mp->p.p4 = p4; func_01B14B40(mp);
+static inline void call_10f60(void *object, void *position) {
+    ObjectMessage message = {{object, position}};
+    func_01B10F60(&message);
 }
-static inline void call_10f60(void *p0, void *p4) {
-    Msg2 m; Msg2 *mp = &m;
-    void *rv0 = p4;
-    void *ra0;
-
-    /* DEBT(ORDER): Keep the owner store before setting up the argument pointer. */
-    m.p.p0 = p0; __asm__ volatile("");
-    /* DEBT(ORDER): Set up the argument address before storing the output-vector pointer. */
-    ra0 = mp; __asm__("" : "+r"(ra0));
-
-    m.p.p4 = rv0;
-    func_01B10F60(ra0);
-}
-static inline void call_10f60_p(void *p0, void *p4) {
-    Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; func_01B10F60(mp);
+static inline void call_10f60_p(void *object, void *position) {
+    ObjectMessage message;
+    message.args.object = object;
+    message.args.argument = position;
+    func_01B10F60(&message);
 }
 static inline void call_156a8_v(void *p0, void *p4) {
     /* DEBT(ORDER): Constrain the owner store ahead of the resource field for 156A8. */
-    Msg2 m; Msg2 *mp = &m; *(void *volatile *)&m.p.p0 = p0; mp->p.p4 = p4; func_01B156A8(mp);
+    ObjectMessage m; ObjectMessage *mp = &m; *(void *volatile *)&m.args.object = p0; mp->args.argument = p4; func_01B156A8(mp);
 }
 static inline void call_15010_v(void *p0, void *p4, void *p8) {
-    Msg3 m;
-    Msg3 *mp = &m;
-    *(void **)&m.p.p0 = p0;
+    AttachmentMessage m;
+    AttachmentMessage *mp = &m;
+    *(void **)&m.args.object = p0;
     /* DEBT(ORDER): Store the resource before filling the attachment field. */
-    *(void *volatile *)&mp->p.p4 = p4;
-    m.p.p8 = p8;
+    *(void *volatile *)&mp->args.argument = p4;
+    m.args.attachment = p8;
     func_01B15010(mp);
 }
 static inline void call_11078(void *p0, void *p4) {
-    Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; m.p.p4 = p4; func_01B11078(mp);
+    ObjectMessage message;
+    message.args.object = p0;
+    message.args.argument = p4;
+    func_01B11078(&message);
 }
 static inline void initialize_transform(ComponentTransformNode *object, void *parent, void *componentData,
                                         SceneVectorNode *position, Obj7760Elem *rotation, void *scale)
@@ -226,7 +221,10 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
     func_01B16360(&command);
 }
 static inline void call_13e88(void *p0, void *p4) {
-    Msg2 m; Msg2 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; func_01B13E88(mp);
+    ObjectMessage message;
+    message.args.object = p0;
+    message.args.argument = p4;
+    func_01B13E88(&message);
 }
 static inline void call_13fb8(void *p0, void *p4, float f8) {
     MsgF1 message;
@@ -236,76 +234,59 @@ static inline void call_13fb8(void *p0, void *p4, float f8) {
     func_01B13FB8(&message);
 }
 static inline void initialize_target_group(TargetGroup *group, void *parent, s32 sourceId, s32 groupArg, u8 flags, float heightOffset) {
-    TargetGroupInit m; TargetGroupInit *mp = &m;
-    float height = heightOffset;
-    /* DEBT(REG): Carry the character ID in v0 until it is written to offset 8. */
-    register s32 rv0 __asm__("$2") = sourceId;
-    void *ra0;
-    /* DEBT(ORDER): Make the scalar and character ID available before the D728 argument-pointer move. */
-    __asm__("" : "+f"(height), "+r"(rv0));
-    /* DEBT(ORDER): Scheduling fence. Make the scalar and character ID available before the D728 argument-pointer move. */
+    TargetGroupInit message;
+    TargetGroupInit *command;
+
+    /* DEBT(ORDER): Keep the D728 scalar and character-ID setup before the command address. */
     __asm__ volatile("");
     /* DEBT(ORDER): Set up a0 before the resource and ID stores. */
-    ra0 = mp; __asm__("" : "+r"(ra0));
+    command = &message; __asm__("" : "+r"(command));
     /* DEBT(ORDER): Scheduling fence. Set up a0 before the resource and ID stores. */
     __asm__ volatile("");
-    mp->parent = parent;
-    m.sourceId = rv0;
+    message.parent = parent;
+    message.sourceId = sourceId;
     /* DEBT(ORDER): Schedule the byte flag before the scalar store at offset 0x14. */
-    m.flags = flags; __asm__ volatile("");
+    message.flags = flags; __asm__ volatile("");
     /* DEBT(ORDER): Preserve the scalar store before setting the message owner. */
-    *(float volatile *)&mp->heightOffset = height;
+    *(float volatile *)&message.heightOffset = heightOffset;
     /* DEBT(ORDER): Schedule the owner store before writing the last integer argument. */
-    m.group = group; __asm__ volatile("");
-    m.groupArg = groupArg;
-    func_01B0D728(ra0);
+    message.group = group; __asm__ volatile("");
+    message.groupArg = groupArg;
+    func_01B0D728(command);
 }
 static inline void call_0d3c0(void *p0, void *p4, void *p8) {
-    Msg3 m; Msg3 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; m.p.p8 = p8; func_01B0D3C0(mp);
+    AttachmentMessage message;
+    message.args.object = p0;
+    message.args.argument = p4;
+    message.args.attachment = p8;
+    func_01B0D3C0(&message);
 }
 static inline void call_15010_a(void) {
-    Msg3 m; Msg3 *mp = &m;
+    AttachmentMessage m;
     /* DEBT(REG): Build the attachment address 01B06BE0 in a2 for message offset 8. */
-    register u8 *ra2 __asm__("$6");
+    register u32 attachmentAddress __asm__("$6");
     /* DEBT(REG): Build the owner address 01B07190 in a3 for the first message field. */
-    register u8 *ra3 __asm__("$7");
-    /* DEBT(REG): Build the resource address 01B00D00 in v0 for message offset 4. */
-    register u8 *rv0 __asm__("$2");
+    register u32 ownerAddress __asm__("$7");
+    u8 *resource;
     /* DEBT(ORDER): Start the attachment address before materializing the owner-address high half. */
-    ra2 = (u8 *)0x01B00000; __asm__("" : "+r"(ra2));
-    /* DEBT(ORDER): Scheduling fence. Start the attachment address before materializing the owner-address high half. */
-    __asm__ volatile("");
+    attachmentAddress = 0x01B00000u; __asm__("" : "+r"(attachmentAddress));
     /* DEBT(ORDER): Start the owner address before completing the attachment pointer. */
-    ra3 = (u8 *)0x01B00000; __asm__("" : "+r"(ra3));
-    /* DEBT(ORDER): Scheduling fence. Start the owner address before completing the attachment pointer. */
-    __asm__ volatile("");
-    /* DEBT(ORDER): Complete the attachment pointer before completing the owner pointer. */
-    ra2 += 0x6BE0; __asm__("" : "+r"(ra2));
-    /* DEBT(ORDER): Scheduling fence. Complete the attachment pointer before completing the owner pointer. */
-    __asm__ volatile("");
-    /* DEBT(ORDER): Complete the owner pointer before starting the resource address. */
-    ra3 += 0x7190; __asm__("" : "+r"(ra3));
+    ownerAddress = 0x01B00000u; __asm__("" : "+r"(ownerAddress));
+    attachmentAddress += 0x6BE0;
+    ownerAddress += 0x7190;
     /* DEBT(ORDER): Scheduling fence. Complete the owner pointer before starting the resource address. */
     __asm__ volatile("");
-    /* DEBT(ORDER): Start the resource address before storing the attachment pointer. */
-    rv0 = (u8 *)0x01B00000; __asm__("" : "+r"(rv0));
-    /* DEBT(ORDER): Scheduling fence. Start the resource address before storing the attachment pointer. */
-    __asm__ volatile("");
-    /* DEBT(ORDER): Keep the attachment store before completing the resource pointer. */
-    m.p.p8 = ra2; __asm__ volatile("");
-    /* DEBT(ORDER): Finish the resource pointer before storing the owner. */
-    rv0 += 0x0D00; __asm__("" : "+r"(rv0));
+    m.args.attachment = (void *)attachmentAddress;
+    resource = D_01B00D00;
     /* DEBT(ORDER): Scheduling fence. Finish the resource pointer before storing the owner. */
     __asm__ volatile("");
-    /* DEBT(ORDER): Keep the owner store before publishing the resource pointer to 15010. */
-    m.p.p0 = ra3; __asm__ volatile("");
-    /* DEBT(ORDER): Constrain the resource-field store immediately before the 15010 call. */
-    /* DEBT(ORDER): The trailing empty statement keeps the resource store ahead of dispatch. */
-    *(void *volatile *)&mp->p.p4 = rv0; __asm__ volatile("");
-    func_01B15010(mp);
+    m.args.object = (void *)ownerAddress;
+    /* DEBT(ORDER): Keep the volatile resource store ahead of dispatch. */
+    *(void *volatile *)&m.args.argument = resource; __asm__ volatile("");
+    func_01B15010(&m);
 }
 static inline void call_15010(void *p0, void *p4, void *p8) {
-    Msg3 m; Msg3 *mp = &m; m.p.p0 = p0; mp->p.p4 = p4; m.p.p8 = p8; func_01B15010(mp);
+    AttachmentMessage m; AttachmentMessage *mp = &m; m.args.object = p0; mp->args.argument = p4; m.args.attachment = p8; func_01B15010(mp);
 }
 static inline void initialize_camera(void *object, void *parent, float distance)
 {
@@ -325,14 +306,14 @@ static inline void set_camera_value_64(void *object, float value)
 }
 
 static inline void call_0dff0(void *p0, void *p4) {
-    Msg2 m; m.p.p0 = p0; m.p.p4 = p4; func_01B0DFF0(&m);
+    ObjectMessage m; m.args.object = p0; m.args.argument = p4; func_01B0DFF0(&m);
 }
 static inline void call_0e010(void *p0, void *p4) {
-    Msg2 m; m.p.p0 = p0; m.p.p4 = p4; func_01B0E010(&m);
+    ObjectMessage m; m.args.object = p0; m.args.argument = p4; func_01B0E010(&m);
 }
 static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760Elem *p7790, u8 *p5310, Obj52D0 *p52d0, float *vec40) {
     union {
-        Msg2 pair;
+        ObjectMessage pair;
         CameraPosition position;
         CameraRange range;
         CameraAngle angle;
@@ -362,8 +343,8 @@ static inline void do_400_init(Obj71E0 *p71e0, SceneVectorNode *p7430, Obj7760El
     message.angle.object = p5310;
     message.angle.angle = 0;
     func_01B0E250(&message.angle);
-    message.pair.p.p0 = p5310;
-    message.pair.p.p4 = p52d0;
+    message.pair.args.object = p5310;
+    message.pair.args.argument = p52d0;
     func_01B0DFF0(&message.pair);
 }
 static inline void set_camera_value_60(void *object, float value)
@@ -477,7 +458,7 @@ void func_01B0B008(ArgB008 *s0)
         call_0d3c0(p6e00, D_01B00D20, p5450);
         call_15010_a();
         set_translation(p7190, -0.55f, 15.0f, -0.1f);
-        call_14b40_v(p7430, D_01B00D20);
+        call_14b40(p7430, D_01B00D20);
         {
             float f28 = D_01B1B6E8;
             float f1 = -10.0f;
