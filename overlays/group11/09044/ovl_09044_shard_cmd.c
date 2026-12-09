@@ -16,7 +16,7 @@ s16 *func_01B01358(P4Thread *th, s16 *pc)
         pc += 3;
         dst = op_malloc(th->heap, (model->count << 8) | 0x20);
         prm->param = param;
-        dst->mode = param->h00;
+        dst->mode = param->positionMode;
         prm->shards = dst;
         func_01B01A60(model, dst, param);
         prm->state = 0x82;

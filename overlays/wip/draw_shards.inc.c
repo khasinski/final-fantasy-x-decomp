@@ -264,12 +264,12 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
         }
         func_002B52C0(matrix, local, p->rot);
         switch (set->mode) {
-        case 0:
+        case P4_SHARD_CARTESIAN:
             p->mtx[3][0] = p->pos[0];
             p->mtx[3][1] = p->pos[1];
             p->mtx[3][2] = p->pos[2];
             break;
-        case 1: {
+        case P4_SHARD_CYLINDRICAL: {
             int phase = (int)p->pos[2] & 4095;
             p->mtx[3][2] = D_004F4610[(phase + 1024) & 4095] * p->pos[0];
             p->mtx[3][1] = p->pos[1];
@@ -331,7 +331,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *list)
     }
     list->packet = s->packet;
     if (!s->drawn) {
-        prm->flags |= prm->param->h02;
+        prm->flags |= prm->param->completionFlags;
         opus_draw_off(&list->ids, thread->draw_id);
         thread->drawCount--;
     }

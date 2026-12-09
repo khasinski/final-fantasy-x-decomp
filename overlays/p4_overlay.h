@@ -49,6 +49,11 @@ typedef struct P4Shard {
     float mtx[4][4];   /* 0xC0: rotation basis followed by translation at 0xF0 */
 } P4Shard;
 
+enum P4ShardPositionMode {
+    P4_SHARD_CARTESIAN = 0,
+    P4_SHARD_CYLINDRICAL = 1
+};
+
 typedef struct P4Shards {
     u32 flags;         /* 0x00: bit 2 enables texture repeat on both axes */
     s32 count;         /* 0x04 */
@@ -61,8 +66,8 @@ typedef struct P4Shards {
 
 /* Spawn parameters (s16 words). */
 typedef struct P4Param {
-    s16 h00;
-    s16 h02;
+    u16 positionMode;
+    u16 completionFlags;   /* ORed into the script flags when no shard emits a packet. */
     s16 scale;         /* 0x04, 1/4096 units */
     s16 vel[3];        /* 0x06 */
     s16 vel_rnd[3];    /* 0x0C */
