@@ -1,10 +1,8 @@
-#include "common.h"
+#include "ffx/mdc_model.h"
 
 typedef float Vec[4];
 typedef Vec Matrix[4];
-typedef struct { u32 unused; u16 count; u8 pad06[10]; } ModelHeader;
 typedef struct { u32 unused, packets, positions, normals; s16 triangles, vertices; } Mesh;
-typedef struct { Mesh *mesh; Matrix *matrix; u32 reserved[2]; } Part;
 typedef struct { u16 position[3]; u8 pad06[14]; u16 normal[3], pad1A; } Triangle;
 typedef struct { u8 unused; s8 type; s16 count; u8 pad04[28]; } Packet;
 typedef struct {
@@ -15,7 +13,7 @@ typedef struct {
     Triangle triangles[3];
     u8 tail[12];
 } FixtureMesh;
-typedef struct { ModelHeader header; Part parts[3]; } Model;
+typedef struct { MdcHdr header; MdcModelEntry parts[3]; } Model;
 typedef struct {
     u32 guard[4];
     Vec min, max, points[18];
@@ -23,8 +21,8 @@ typedef struct {
     u16 indices[3][3][3];
     s32 total, calls;
 } __attribute__((aligned(16))) Output;
-extern int trial(Model *, Matrix *, Vec *, float *, float *, Matrix *, u8 *);
-extern int original(Model *, Matrix *, Vec *, float *, float *, Matrix *, u8 *);
+extern int trial(MdcHdr *, Matrix *, Vec *, float *, float *, Matrix *, u8 *);
+extern int original(MdcHdr *, Matrix *, Vec *, float *, float *, Matrix *, u8 *);
 static Model model;
 static FixtureMesh meshes[3] __attribute__((aligned(16)));
 static Matrix world, parts[3], light_world, light, color __attribute__((aligned(16)));
@@ -74,8 +72,8 @@ static void prepare(int k, Output *output)
         identity(&parts[p]);
         parts[p][3][2] = p * 4;
         parts[p][0][2] = (p - 1) * 0.5f;
-        model.parts[p].mesh = &m->header;
-        model.parts[p].matrix = &parts[p];
+        model.parts[p].pkt = (u8 *)&m->header;
+        model.parts[p].mat = &parts[p];
         m->header.vertices = (k + p) % 7;
         if ((k + p) % 11 == 3) m->header.vertices = -1;
         m->skip.type = 7;
@@ -171,7 +169,7 @@ void runTests(void)
             REPORT[1] = k;
             REPORT[2] = pass;
             prepare(k, out);
-            out->total = (pass ? trial : original)(&model, &world, out->points, out->min,
+            out->total = (pass ? trial : original)(&model.header, &world, out->points, out->min,
                                                   out->max, &light_world, out->colors);
             out->calls = calls;
             valid &= verify(out, k);

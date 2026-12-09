@@ -1,16 +1,6 @@
 #include "vu0.h"
 
-typedef struct {
-    void *part;
-    u8 pad04[12];
-} PartEntry;
-
-typedef struct {
-    u8 pad00[4];
-    u16 count;
-    u8 pad06[10];
-    PartEntry parts[1];
-} ModelHdr;
+#include "ffx/mdc_model.h"
 
 typedef struct {
     u8 pad00[4];
@@ -41,11 +31,11 @@ typedef struct {
     u32 uv[3];
 } TriDst;
 
-extern ModelHdr *Sg_PacketGetPtr(void);
+extern MdcHdr *Sg_PacketGetPtr(void);
 extern void Ch_TextureSetImageBase(void *, s32, s32);
 extern void Ch_TextureSetClutBase(void *, s32, s32);
 extern void func_002A7308(void *, void *, s32, s32);
-extern s32 g_fn_2f90(void *, void *, void *, float *, float *, void *, void *);
+extern s32 g_fn_2f90(MdcHdr *, void *, void *, float *, float *, void *, void *);
 extern float func_002B3DF8(float);
 extern void func_002DCF48(void *, void *);
 extern void g_fn_34f0(void *, void *, s32);
@@ -195,8 +185,8 @@ void *ovl_09654_01b00fa8(
     float t1_val;
     float t2_val;
 
-    PartEntry *ent;
-    ModelHdr *pkt;
+    MdcModelEntry *ent;
+    MdcHdr *pkt;
     u8 *cur_in;
     u8 *up_hdr;
     u8 *lo_hdr;
@@ -252,9 +242,9 @@ void *ovl_09654_01b00fa8(
     triC[0] = minV[0];
     triC[1] = y_hi;
 
-    ent = (PartEntry *)((u8 *)pkt + 0x10);
+    ent = pkt->entries;
     for (i_mesh = 0; i_mesh < (s32)pkt->count; ent++, i_mesh++) {
-        PartHdr *part = (PartHdr *)ent->part;
+        PartHdr *part = (PartHdr *)ent->pkt;
         cur_in = (u8 *)part + part->offset;
         rem_tris = part->num_tris;
 

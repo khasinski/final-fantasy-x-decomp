@@ -1,13 +1,12 @@
 #include "vu0.h"
+#include "ffx/mdc_model.h"
 
-typedef float Vec[4];
+typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
 typedef struct {
     u32 unused, packet_offset, position_offset, normal_offset;
     s16 triangles, vertices;
 } Mesh;
-typedef struct { Mesh *mesh; Matrix *matrix; u32 reserved[2]; } Part;
-typedef struct { u32 unused; u16 count; u8 pad06[10]; Part parts[0]; } Model;
 typedef struct { u16 position[3]; u8 pad06[14]; u16 normal[3], pad1A; } Triangle;
 typedef struct { u8 unused; s8 type; s16 count; u8 pad04[28]; } Packet;
 typedef struct { u8 r, g, b, a; } Color;
@@ -71,7 +70,7 @@ static inline void shade(Color *dst, Vec *normal, VuChannel *rgba)
     pointer = value; \
 }
 
-int LIGHT_MODEL(Model *model, Matrix *world, Vec *out, float *minimum,
+int LIGHT_MODEL(MdcHdr *model, Matrix *world, Vec *out, float *minimum,
                   float *maximum, Matrix *light_world, Color *colors)
 {
     Matrix transform, color_matrix, light_matrix;
@@ -82,30 +81,18 @@ int LIGHT_MODEL(Model *model, Matrix *world, Vec *out, float *minimum,
     register int total __asm__("$14");
 
     int part_index;
-    /* DEBT(REG): Keep part in $11 for the assignment from model->parts. */
-    register Part *part __asm__("$11");
+    /* DEBT(REG): Keep part in $11 for the assignment from model->entries. */
+    register MdcModelEntry *part __asm__("$11");
 
-    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of Matrix *, world, 30. */
-    /* DEBT(REG): Keep world in $30 for its use after HOLD_POINTER. */
-    HOLD_POINTER(Matrix *, world, 30);
-    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of Model *, model, 21. */
+    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of MdcHdr *, model, 21. */
     /* DEBT(REG): Keep model in $21 for its use after HOLD_POINTER. */
-    HOLD_POINTER(Model *, model, 21);
+    HOLD_POINTER(MdcHdr *, model, 21);
     COLOR_MATRIX(&color_matrix);
     light_basis = &light_matrix;
     /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of Matrix *, light_basis, 22. */
     /* DEBT(REG): Keep light_basis in $22 for its use after HOLD_POINTER. */
     HOLD_POINTER(Matrix *, light_basis, 22);
     LIGHT_MATRIX(light_basis);
-    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of float *, minimum, 20. */
-    /* DEBT(REG): Keep minimum in $20 for its use after HOLD_POINTER. */
-    HOLD_POINTER(float *, minimum, 20);
-    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of float *, maximum, 19. */
-    /* DEBT(REG): Keep maximum in $19 for its use after HOLD_POINTER. */
-    HOLD_POINTER(float *, maximum, 19);
-    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of Vec *, out, 18. */
-    /* DEBT(REG): Keep out in $18 for its use after HOLD_POINTER. */
-    HOLD_POINTER(Vec *, out, 18);
     total = 0;
     minimum[0] = 20000.0f;
     minimum[1] = 20000.0f;
@@ -125,26 +112,22 @@ int LIGHT_MODEL(Model *model, Matrix *world, Vec *out, float *minimum,
     scale[3] = 128.0f;
     VU0_LQC2(19, 0, scale);
 
-    part = model->parts;
-    /* DEBT(ORDER): HOLD_POINTER constrains the lifetime of Model *, model, 21. */
-    /* DEBT(REG): Keep model in $21 for its use after HOLD_POINTER. */
-    HOLD_POINTER(Model *, model, 21);
+    part = model->entries;
     for (part_index = 0; part_index < model->count;) {
         /* DEBT(REG): Keep mesh in $10 for the assignment to Vec *normals. */
-        register Mesh *mesh __asm__("$10") = part->mesh;
+        register Mesh *mesh __asm__("$10") = (Mesh *)part->pkt;
         /* DEBT(REG): Keep packet in $9 for the test (packet->type == 16). */
         register Packet *packet __asm__("$9") = (Packet *)((u8 *)mesh + mesh->packet_offset);
 
         Vec *positions = (Vec *)((u8 *)mesh + mesh->position_offset);
         Vec *normals = (Vec *)((u8 *)mesh + mesh->normal_offset);
-        /* DEBT(REG): Keep next_part_index in $16 for the assignment from part_index + 1. */
-        register int next_part_index __asm__("$16");
+        int next_part_index;
         int remaining, i;
 
         next_part_index = part_index + 1;
         {
             /* DEBT(REG): Keep part_matrix in $5 for the multiply operands. */
-            register Matrix *part_matrix __asm__("$5") = part->matrix;
+            register Matrix *part_matrix __asm__("$5") = part->mat;
             /* DEBT(ORDER): Keep part_matrix live across this point. */
             __asm__("" : "+r"(part_matrix));
             multiply(&transform, world, part_matrix);
@@ -167,7 +150,7 @@ int LIGHT_MODEL(Model *model, Matrix *world, Vec *out, float *minimum,
             if (maximum[1] < (*out)[1]) maximum[1] = (*out)[1];
             if (maximum[2] < (*out)[2]) maximum[2] = (*out)[2];
         }
-        multiply(&transform, light_world, part->matrix);
+        multiply(&transform, light_world, part->mat);
         multiply(&transform, light_basis, &transform);
         VU0_LQC2(9, 0, &transform);
         VU0_LQC2(10, 16, &transform);
