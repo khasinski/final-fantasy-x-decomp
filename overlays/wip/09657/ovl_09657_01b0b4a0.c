@@ -90,8 +90,14 @@ typedef struct {
 } Obj5290;
 
 typedef struct {
-    u8 pad00[0x140];
-    void *p140;
+    u8 pad00[0x12C];
+    void *componentData;
+    u8 pad130[0x10];
+    void *position;
+    void *scale;
+    void *rotation;
+    u8 state;
+    u8 pad14D[3];
 } Obj150;
 
 extern void *D_01B00848;
@@ -126,12 +132,7 @@ extern Obj7150 D_01B07150;
 extern u8 D_01B071A0[];
 extern Node30 D_01B07290[9];
 extern u8 D_01B07770[];
-extern u8 D_01B077D0[];
-extern u8 D_01B07920[];
-extern u8 D_01B07A70[];
-extern Obj150 D_01B07BC0;
-extern Obj150 D_01B07D10;
-extern u8 D_01B07E60[];
+extern Obj150 D_01B077D0[6];
 extern u8 D_01B08CD0[];
 extern u8 D_01B08ED0[];
 extern u8 D_01B08FD0[];
@@ -149,13 +150,13 @@ extern void *D_01B1B42C;
 
 extern void func_0014D3F0(s32, s32, s32);
 extern s32 func_001AF358(void);
-extern void func_001B6790(u8, float *);
-extern void func_001B6BB0(u8, void *);
-extern void func_001C5E90(s32, s32, s32);
-extern void func_001CE2F0(s32, s32);
-extern s32 func_001CE940(s32);
+extern int func_001B6790(int, float *);
+extern int MsSetChrPos(u8, float *);
+extern int func_001C5E90(s32, s32, s32);
+extern void MsEffectEndMotion(s32, s32);
+extern u8 MsGetSummonerNum(u8);
 extern void func_00282060(void *, s32, s32);
-extern s32 func_002B49A0(void *, s32, s32);
+extern void *op_oef2_a_get(void *, int, int);
 extern void func_002DD020(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
 
@@ -182,7 +183,16 @@ extern void func_01B10F98(void *);
 extern void func_01B13DA0(void *);
 extern void func_01B14848(void *);
 extern void func_01B14D18(void *);
-extern void func_01B16068(void *);
+typedef struct {
+    Obj150 *object;
+    void *parent;
+    void *componentData;
+    void *position;
+    void *rotation;
+    void *scale;
+} TransformInit;
+
+extern void func_01B16068(TransformInit *);
 extern void func_01B160B8(void *);
 extern void func_01B160F0(void *);
 extern void func_01B16160(void *);
@@ -195,6 +205,7 @@ extern void func_01B19198(void *);
 extern void func_01B1A098(void *);
 
 typedef union {
+    TransformInit transform;
     struct {
         void *p0;
         void *p4;
@@ -295,8 +306,8 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Node30 *p7380 = &D_01B07290[5];
     Node30 *p73b0 = &D_01B07290[6];
     Node30 *p7410 = &D_01B07290[8];
-    Obj150 *p7bc0 = &D_01B07BC0;
-    Obj150 *p7d10 = &D_01B07D10;
+    Obj150 *p7bc0 = &D_01B077D0[3];
+    Obj150 *p7d10 = &D_01B077D0[4];
     u8 *p0d80 = D_01B00D80;
     u8 *p1fe0 = D_01B01FE0;
     u8 *p5130 = D_01B05130;
@@ -308,9 +319,9 @@ void func_01B0B4A0(ArgB4A0 *arg)
     u8 *p7010 = D_01B07010;
     u8 *p71a0 = D_01B071A0;
     u8 *p7770 = D_01B07770;
-    u8 *p77d0 = D_01B077D0;
-    u8 *p7a70 = D_01B07A70;
-    u8 *p7e60 = D_01B07E60;
+    Obj150 *p77d0 = &D_01B077D0[0];
+    Obj150 *p7a70 = &D_01B077D0[2];
+    Obj150 *p7e60 = &D_01B077D0[5];
     u8 *p8cd0 = D_01B08CD0;
     u8 *p8ed0 = D_01B08ED0;
     u8 *p8fd0 = D_01B08FD0;
@@ -321,7 +332,7 @@ void func_01B0B4A0(ArgB4A0 *arg)
 retry:
     switch (s4->state) {
         case 0:
-            if (func_001CE940(D_01B00908) == 0xFF) {
+            if (MsGetSummonerNum(D_01B00908) == 0xFF) {
                 Msg50 *m = &m50;
                 m->c1.p4 = D_01B00D00;
                 m->c1.w8 = 1;
@@ -329,7 +340,7 @@ retry:
                 m50.c1.bC = 0;
                 func_01B10DF0(m);
             } else {
-                s32 v = func_001CE940(D_01B00908);
+                s32 v = MsGetSummonerNum(D_01B00908);
                 Msg50 *m = &m50;
                 m->c1.p4 = D_01B00D00;
                 m50.c1.w8 = v;
@@ -348,7 +359,7 @@ retry:
                 if (func_001AF358() == 0x01590000) {
                     m50.v.v10[2] += 80.0f;
                     func_002DD020(m->v.v0, s4->vec30, m50.v.v10);
-                    func_001B6BB0(D_01B00918, m->v.v0);
+                    MsSetChrPos(D_01B00918, m->v.v0);
                     func_002DD020(p5450->vec16B0, p5450->vec16B0, m50.v.v10);
                 }
             }
@@ -417,22 +428,23 @@ retry:
             m50.p.p0 = p7290;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
-            m->p.p4 = D_01B00D00;
-            m50.p.p0 = p77d0;
-            m->p.p8 = D_01B00AC0;
+            m->transform.parent = D_01B00D00;
+            m->transform.object = p77d0;
+            m->transform.componentData = D_01B00AC0;
             p7290->vec20[0] = 1.0f;
             p7290->vec20[1] = 1.0f;
             p7290->vec20[2] = 1.0f;
             p7290->vec20[3] = 0.08000000566244125f;
-            m50.p.pC = p7150;
-            m50.p.p10 = p7770;
-            m50.p.p14 = p7290;
-            func_01B16068(m);
+            m->transform.position = p7150;
+            m->transform.rotation = p7770;
+            m->transform.scale = p7290;
+            func_01B16068(&m->transform);
             s4->state++;
             /* fallthrough */
         }
         case 12: {
             Msg50 *m = &m50;
+            TransformInit *transform = &m50.transform;
             m50.p.p0 = p73e0;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
@@ -447,22 +459,23 @@ retry:
             m50.be0.w4 = D_01B00850[1];
             m50.be0.p8 = p73b0->vec20;
             func_01B108E8(m);
-            m50.p.p0 = p7d10;
-            m->p.p4 = D_01B00D00;
-            m->p.p8 = D_01B00AC0;
+            transform->object = p7d10;
+            transform->parent = D_01B00D00;
+            transform->componentData = D_01B00AC0;
             {
                 Node30 *t = &D_01B07290[6];
                 t->vec20[3] = 1.0f;
-                m50.p.pC = t;
+                transform->position = t;
             }
-            m50.p.p10 = p7770;
-            m50.p.p14 = p73e0;
-            func_01B16068(m);
+            transform->rotation = p7770;
+            transform->scale = p73e0;
+            func_01B16068(transform);
             s4->state++;
             /* fallthrough */
         }
         case 13: {
             Msg50 *m = &m50;
+            TransformInit *transform = &m50.transform;
             m50.p.p0 = p7380;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
@@ -470,17 +483,17 @@ retry:
             m50.be0.p8 = p7380->vec20;
             m50.be0.p0 = p70b0;
             func_01B108E8(m);
-            m50.p.p0 = p7bc0;
-            m->p.p4 = D_01B00D00;
-            m->p.p8 = D_01B00AC0;
+            transform->object = p7bc0;
+            transform->parent = D_01B00D00;
+            transform->componentData = D_01B00AC0;
             {
                 Node30 *t = &D_01B07290[5];
                 t->vec20[3] = 1.0f;
-                m50.p.pC = t;
+                transform->position = t;
             }
-            m50.p.p10 = p7770;
-            m50.p.p14 = p73e0;
-            func_01B16068(m);
+            transform->rotation = p7770;
+            transform->scale = p73e0;
+            func_01B16068(transform);
             s4->state = 20;
             goto retry;
         }
@@ -496,17 +509,17 @@ retry:
             m50.p.p0 = p72c0;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
-            m->p.p4 = D_01B00D00;
-            m50.p.p0 = D_01B07920;
-            m->p.p8 = D_01B00AC0;
+            m->transform.parent = D_01B00D00;
+            m50.transform.object = &D_01B077D0[1];
+            m->transform.componentData = D_01B00AC0;
             p72c0->vec20[0] = 1.0f;
             p72c0->vec20[1] = 1.0f;
             p72c0->vec20[2] = 1.0f;
             p72c0->vec20[3] = 0.03f;
-            m50.p.pC = p7150;
-            m50.p.p10 = p7770;
-            m50.p.p14 = p72c0;
-            func_01B16068(m);
+            m50.transform.position = p7150;
+            m50.transform.rotation = p7770;
+            m50.transform.scale = p72c0;
+            func_01B16068(&m->transform);
             s4->w2C = 0;
             s4->state++;
             /* fallthrough */
@@ -545,17 +558,17 @@ retry:
             m50.p.p0 = p7320;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
-            m50.p.p0 = p7a70;
-            m->p.p4 = D_01B00D00;
-            m->p.p8 = D_01B00AC0;
+            m50.transform.object = p7a70;
+            m->transform.parent = D_01B00D00;
+            m->transform.componentData = D_01B00AC0;
             p7320->vec20[0] = 1.0f;
             p7320->vec20[1] = 1.0f;
             p7320->vec20[2] = 1.0f;
             p7320->vec20[3] = 0.048f;
-            m50.p.pC = p7150;
-            m50.p.p10 = p7770;
-            m50.p.p14 = p7320;
-            func_01B16068(m);
+            m50.transform.position = p7150;
+            m50.transform.rotation = p7770;
+            m50.transform.scale = p7320;
+            func_01B16068(&m->transform);
             m50.i6.p0 = p8ed0;
             m->i6.p4 = D_01B00D40;
             m50.i6.p8 = p7a70;
@@ -568,7 +581,7 @@ retry:
             p73e0->vec20[1] = 1.0f;
             p73e0->vec20[2] = 1.0f;
             p73e0->vec20[3] = 0.4f;
-            p7bc0->p140 = &D_01B07150;
+            p7bc0->position = &D_01B07150;
             s4->state++;
             s4->w2C = 0;
             /* fallthrough */
@@ -581,17 +594,17 @@ retry:
             m50.p.p0 = p7410;
             m->p.p4 = D_01B00D00;
             func_01B14848(m);
-            m50.p.p0 = p7e60;
-            m->p.p8 = D_01B00AC0;
+            m->transform.object = p7e60;
+            m->transform.componentData = D_01B00AC0;
             p7410->vec20[0] = 1.0f;
             p7410->vec20[1] = 1.0f;
             p7410->vec20[2] = 1.0f;
             p7410->vec20[3] = 0.12f;
-            m->p.p4 = D_01B00D00;
-            m50.p.pC = p6e10;
-            m50.p.p10 = p7770;
-            m50.p.p14 = p7410;
-            func_01B16068(m);
+            m->transform.parent = D_01B00D00;
+            m->transform.position = p6e10;
+            m->transform.rotation = p7770;
+            m->transform.scale = p7410;
+            func_01B16068(&m->transform);
             m50.e8.p0 = p7e60;
             m50.e8.b5 = 0xFF;
             func_01B160F0(m);
@@ -626,7 +639,7 @@ retry:
             s4->state = 51;
             /* fallthrough */
         case 51: {
-            func_0014D3F0(7, 1, func_002B49A0(D_01B00848, 5, 0));
+            func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
             {
             Msg50 *m = &m50;
             p7290->vec20[0] = 1.0f;
@@ -666,7 +679,7 @@ retry:
                 p73e0->vec20[1] = 1.0f;
                 p73e0->vec20[2] = 1.0f;
                 p73e0->vec20[3] = 0.044999998062849045f;
-                p7d10->p140 = p5290;
+                p7d10->position = p5290;
                 D_01B09C80 = 400;
                 m70 = p90d0;
                 func_01B19090(&m70);
@@ -717,7 +730,7 @@ retry:
             p73e0->vec20[2] = 1.0f;
             p73e0->vec20[3] = 0.28f;
             func_002DD0B0(p7380->vec20, p5290->f20);
-            p7bc0->p140 = p7380;
+            p7bc0->position = p7380;
             m84 = p8fd0;
             func_01B19090(&m84);
             {
@@ -794,7 +807,7 @@ retry:
             break;
         case 64:
             if (s4->w2C >= 58) {
-                func_001B6BB0(D_01B00918, s4->vec30);
+                MsSetChrPos(D_01B00918, s4->vec30);
                 func_002DD0B0(p5450->vec16B0, s4->vec40);
                 m88 = p8ed0;
                 func_01B19198(&m88);
@@ -805,7 +818,7 @@ retry:
             }
             break;
         case 70:
-            func_001CE2F0(p70b0->w54, 0);
+            MsEffectEndMotion(p70b0->w54, 0);
             D_01B09C80 = 700;
             /* DEBT(ORDER): Publish phase 700 before advancing the local controller state and counter. */
             __asm__("" : : : "memory");
