@@ -1,23 +1,14 @@
-#include "common.h"
-
-typedef unsigned long u64;
+#include "ffx/funcs.h"
 
 typedef union {
     u_long128 q;
     u64 d[2];
     u32 w[4];
-} Qword;
+} StripQword;
 
 extern u64 D_006F2CE0[];
 
-extern void func_0011A538(s32 *);
-extern void func_002DA610(s32, s32);
-extern void *func_002DB6D8(s32);
-extern void func_002DBA28(void *, void *);
-
-extern int func_002EFD78(void);
-
-static __inline__ void setWords(Qword *p, u32 x, u32 y, u32 z, u32 w)
+static __inline__ void setWords(StripQword *p, u32 x, u32 y, u32 z, u32 w)
 {
     p->w[0] = x;
     p->w[1] = y;
@@ -37,19 +28,21 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     /* DEBT(REG): Keep the final blit’s lower Y in $9 when writing the bottom-right vertex. */
     register int bottomEdge __asm__("$9");
     int textureWidth;
+    /* DEBT(REG): Use $25 for the restored TEST_1 value as the frame selector leaves the register. */
+    register u64 restoredTest __asm__("$25");
     s32 info;
     s32 field;
     void *ch;
-    Qword *p;
-    Qword *packet;
+    StripQword *p;
+    StripQword *packet;
     /* DEBT(REG): Keep i in $22 for the test (i = 0; i < 2; i++). */
     register int i __asm__("$22");
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
 
-    p = (Qword *)0x70000000;
-    func_0011A538(&info);
+    p = (StripQword *)0x70000000;
+    Sg_GetDBuffDC(&info);
     field = info;
     p->q = 0;
     p->w[0] = 0x70000013;
@@ -114,7 +107,8 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     p->d[1] = 0x4CULL;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    restoredTest = D_006F2CE0[12];
+    p->d[0] = restoredTest;
     p->d[1] = 0x47ULL;
 
     p++;
@@ -139,11 +133,11 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     p++;
     p->d[0] = 1;
     p->d[1] = 0x45;
-    func_002DBA28(ch, (void *)0xF0000000);
+    func_002DBA28(ch, 0xF0000000);
     func_002DA610(0, 0);
 
     for (i = 0; i < 2; i++) {
-        p = (Qword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (StripQword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
         p->q = 0;
         p->w[0] = 0x7000001A;
         p++;
@@ -193,7 +187,7 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
         register int halfHeight __asm__("$2");
         int upperDisplacement, lowerBase, middleBase;
 
-        p = (Qword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (StripQword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
         packet = p;
         p += 2;
         row = func_002EFD78() % 417;
@@ -257,11 +251,11 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
         p += 2;
         setWords(p, right, bottom, 0, 0);
         func_002DA610(0, 0);
-        func_002DBA28(ch, (void *)((u32)packet | 0x80000000));
+        func_002DBA28(ch, (u32)packet | 0x80000000);
     }
     func_002DA610(0, 0);
 
-    p = (Qword *)0x70000000;
+    p = (StripQword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x70000008;
     p++;
@@ -290,6 +284,6 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     p++;
     p->d[0] = 0;
     p->d[1] = 0x45;
-    func_002DBA28(ch, (void *)0xF0000000);
+    func_002DBA28(ch, 0xF0000000);
     func_002DA610(0, 0);
 }
