@@ -1,4 +1,5 @@
 #include "../../camera_commands.h"
+#include "../../color_transition.h"
 #include "../../transform_node_init.h"
 /* Group 11 effect 09614. State controller at 0x01B0B6F8. */
 #include "../../color_and_scalar_fade.h"
@@ -12,8 +13,8 @@ typedef struct {
     u32 state;      /* 0x18 */
     float f1C;      /* 0x1C */
     u8 pad20[0x14];
-    s32 w34;        /* 0x34 */
-    s32 w38;        /* 0x38 */
+    s32 totalFrames; /* 0x34 */
+    s32 stateFrames; /* 0x38 */
     s32 w3C;        /* 0x3C */
 } ObjB6F8;
 
@@ -54,25 +55,10 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-} Obj4A90;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20[4];
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
+    float position[4];
+    float offset[4];
     u8 pad40[0x10];
-} Obj4C80; /* size 0x50 */
+} ScenePositionNode; /* size 0x50 */
 
 typedef struct {
     u8 pad00[0x20];
@@ -93,7 +79,7 @@ typedef struct {
 extern void func_001AF2E8(void *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
-extern void func_002DCE08(void *, void *, void *);
+extern void func_002DCE08(void *, const void *, const void *);
 extern void func_002DD020(void *, void *, void *);
 extern void func_002DD0B0(void *, void *);
 
@@ -120,7 +106,7 @@ extern void func_01B111D8(void *);
 extern void func_01B11830(void *);
 extern void func_01B11898(ColorAndScalarFade *);
 extern void func_01B11920(void *);
-extern void func_01B11B78(void *);
+extern void func_01B11B78(ColorTransitionMessage *);
 extern void func_01B12650(void *);
 extern void func_01B126C0(void *);
 extern void func_01B128B8(void *);
@@ -152,19 +138,20 @@ extern u8 D_01B01080[];
 extern Obj4280 D_01B04280;
 extern Obj4330 D_01B04330;
 extern Obj43B0 D_01B043B0;
-extern Obj4A90 D_01B04A90;
+extern ColorTransition D_01B04A90;
 extern u8 D_01B04AF0[];
-extern Obj4C80 D_01B04C80;
-extern Obj4C80 D_01B04D20;
-extern Obj4C80 D_01B04D70;
+extern ScenePositionNode D_01B04C80;
+extern ScenePositionNode D_01B04CD0;
+extern ScenePositionNode D_01B04D20;
+extern ScenePositionNode D_01B04D70;
 extern Node30 D_01B04EB0[10];
 extern Rot30 D_01B05120[5];
-extern ComponentTransformNode D_01B05600;
-extern ComponentTransformNode D_01B05B40;
+extern ComponentTransformNode D_01B05210[];
 
 typedef union {
     CameraValue cameraValue;
     CameraVectorBlend blend;
+    ColorTransitionMessage color;
     CameraAngle cameraAngle;
     CameraPosition cameraPosition;
     CameraRange range;
@@ -228,23 +215,21 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     void *mB4;
     void *mB8;
     s32 cntBC;
-    Obj4C80 *p4d20 = &D_01B04D20;
+    ScenePositionNode *p4d20 = &D_01B04D20;
     Rot30 *p51e0 = &D_01B05120[4];
-    Obj4C80 *p4d70 = &D_01B04D70;
+    ScenePositionNode *p4d70 = &D_01B04D70;
     Node30 *p5060 = &D_01B04EB0[9];
     u8 *p4af0 = D_01B04AF0;
-    Obj4A90 *p4a90 = &D_01B04A90;
+    ColorTransition *p4a90 = &D_01B04A90;
     Obj4280 *p4280 = &D_01B04280;
-    ComponentTransformNode *p5b40 = &D_01B05B40;
-    Obj4C80 *p4cd0 = p4d70 - 2;
+    ComponentTransformNode *p5b40 = &D_01B05210[7];
+    ScenePositionNode *p4cd0 = &D_01B04CD0;
     /* DEBT(REG): Carry the state controller in $23 across scene callbacks. */
     register ObjB6F8 *s __asm__("$23") = arg->obj;
     Obj43B0 *p43b0 = &D_01B043B0;
     Obj4330 *p4330 = &D_01B04330;
-    ComponentTransformNode *p5600 = &D_01B05600;
+    ComponentTransformNode *p5600 = &D_01B05210[3];
 
-    /* DEBT(REG): Hold the matrix pointer in $19 during the transform. */
-    register float (*matrix)[4] __asm__("$19");
 
     switch (s->state) {
     case 0:
@@ -337,7 +322,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m8->p.p8 = p5600;
         work.withVector.command.p.p0 = p4d20;
         func_01B16EE0(m8);
-        p4d20->f34 = -14.0f;
+        p4d20->offset[1] = -14.0f;
         m8->p.p4 = D_01B00F90;
         m8->pointerFloats.f8 = 700.0f;
         work.withVector.command.pointerFloats.p0 = p43b0;
@@ -352,7 +337,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.vector[1] = -16.0f;
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
-        func_002DCE08(work.withVector.vector, (p5b40 - 4)->matrix, work.withVector.vector);
+        func_002DCE08(work.withVector.vector, p5600->matrix, work.withVector.vector);
         m8->p.p4 = work.withVector.vector;
         work.withVector.command.p.p0 = p43b0;
         func_01B10550(m8);
@@ -365,28 +350,23 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         list = MsGetBattleList(0x10, &cntA4);
         if (cntBC < cntA4) {
             do {
-                matrix = (p5b40 - 4)->matrix;
                 if (*list != D_01B00B90 && *list != D_01B00B84 && *list != 0xFF) {
                     MsSetChrVisible(*list, 0);
                 }
                 cntBC++;
                 list++;
             } while (cntBC < cntA4);
-        } else {
-            matrix = p5600->matrix;
         }
-        s->w38 = 0;
+        s->stateFrames = 0;
         s->state++;
-        goto transform_state_151;
+        /* fallthrough */
     }
     case 151:
-        matrix = p5600->matrix;
-transform_state_151:
         vec40[0] = 0.0f;
         vec40[1] = -1.0f;
         vec40[2] = -50.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, matrix, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = vec40;
         func_01B10570(&work.withVector.command);
@@ -402,12 +382,12 @@ transform_state_151:
         p4280->w24 = 0;
         p4280->f20 = 1.0f;
         p4280->b1C = 0;
-        s->w38 = 0;
+        s->stateFrames = 0;
         s->state++;
         break;
 
     case 152:
-        p4280->b1C = (u8)(s32)(((float)(70 - s->w38) / 70.0f) * 110.0f);
+        p4280->b1C = (u8)(s32)(((float)(70 - s->stateFrames) / 70.0f) * 110.0f);
         if (p4280->b1C == 0) {
             s->state++;
         }
@@ -418,37 +398,37 @@ transform_state_151:
 
     case 160:
         s->state++;
-        s->w38 = 0;
+        s->stateFrames = 0;
         break;
 
     case 161:
-        if (s->w38 >= 25) {
+        if (s->stateFrames >= 25) {
             {
                 void **msg = work.withVector.command.args;
                 work.withVector.command.p.p0 = p4a90;
                 msg[1] = D_01B00FB0;
                 func_01B11920(msg);
             }
-            p4a90->f28 = 255.0f;
-            p4a90->f24 = 255.0f;
-            p4a90->f20 = 255.0f;
-            p4a90->f2C = 128.0f;
-            p4a90->f38 = 255.0f;
-            p4a90->f34 = 255.0f;
-            p4a90->f30 = 255.0f;
-            p4a90->f3C = 0.0f;
+            p4a90->current.b = 255.0f;
+            p4a90->current.g = 255.0f;
+            p4a90->current.r = 255.0f;
+            p4a90->current.a = 128.0f;
+            p4a90->target.b = 255.0f;
+            p4a90->target.g = 255.0f;
+            p4a90->target.r = 255.0f;
+            p4a90->target.a = 0.0f;
             {
-                void **msg = work.withVector.command.args;
-                msg[0] = p4a90;
-                ((float *)msg)[1] = 1.0f / 30.0f;
-                ((s32 *)msg)[2] = 1;
+                ColorTransitionMessage *msg = &work.withVector.command.color;
+                msg->transition = p4a90;
+                msg->step = 1.0f / 30.0f;
+                msg->repetitions = 1;
                 func_01B11B78(msg);
             }
             vec40[0] = -45.0f;
             vec40[1] = -30.0f;
             vec40[2] = -43.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+            func_002DCE08(vec40, p5600->matrix, vec40);
             work.withVector.command.p.p0 = p43b0;
             work.withVector.command.p.p4 = vec40;
             func_01B10570(&work.withVector.command);
@@ -489,10 +469,10 @@ transform_state_151:
         work.withVector.command.p.p0 = p4d70;
         work.withVector.command.p.p8 = p5b40;
         func_01B16EE0(m);
-        p4d70->f30 = 0.0f;
-        p4d70->f34 = -10.0f;
-        p4d70->f38 = 120.0f;
-        p4d70->f3C = 1.0f;
+        p4d70->offset[0] = 0.0f;
+        p4d70->offset[1] = -10.0f;
+        p4d70->offset[2] = 120.0f;
+        p4d70->offset[3] = 1.0f;
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = p4d70;
         func_01B10530(m);
@@ -522,10 +502,10 @@ transform_state_151:
     }
 
     case 201:
-        p4d70->f38 -= s->f1C;
+        p4d70->offset[2] -= s->f1C;
         s->f1C *= 0.975f;
-        if (p4d70->f38 <= 23.0f) {
-            p4d70->f38 = 23.0f;
+        if (p4d70->offset[2] <= 23.0f) {
+            p4d70->offset[2] = 23.0f;
             s->state = 202;
         }
         break;
@@ -567,12 +547,12 @@ transform_state_151:
             fade->scalarRate = 1.0f;
             func_01B11898(fade);
         }
-        s->w38 = 0;
+        s->stateFrames = 0;
         s->state++;
         break;
 
     case 411:
-        if (s->w38 >= 10) {
+        if (s->stateFrames >= 10) {
             void **packet = work.withVector.command.args;
             vec40[0] = -200.0f;
             vec50[1] = 0.98f;
@@ -602,15 +582,15 @@ transform_state_151:
         break;
 
     case 412:
-        if (s->w38 >= 25) {
+        if (s->stateFrames >= 25) {
             s->w3C = 0x10;
             s->f1C = 0.0f;
             s->state++;
         }
     case 413:
         s->f1C += 0.05f;
-        if (p4d70->f38 < 30.0f) {
-            p4d70->f38 += s->f1C;
+        if (p4d70->offset[2] < 30.0f) {
+            p4d70->offset[2] += s->f1C;
         }
         s->w3C += 8;
         p51e0->w24 += s->w3C;
@@ -618,9 +598,9 @@ transform_state_151:
 
     case 400:
         s->state++;
-        s->w38 = 0;
+        s->stateFrames = 0;
     case 401:
-        if (s->w38 >= 4) {
+        if (s->stateFrames >= 4) {
             p4330->f3C = 0.0f;
             {
                 ColorAndScalarFade *fade = &work.withVector.command.fade;
@@ -634,8 +614,8 @@ transform_state_151:
         }
     case 402:
         s->f1C += 0.05f;
-        if (p4d70->f38 < 30.0f) {
-            p4d70->f38 += s->f1C;
+        if (p4d70->offset[2] < 30.0f) {
+            p4d70->offset[2] += s->f1C;
         }
         s->w3C += 8;
         if (p51e0->w20 >= -0x7FF) {
@@ -691,8 +671,8 @@ transform_state_151:
         vec40[1] = -9.0f;
         vec40[2] = -25.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
-        func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        func_002DD020(vec40, D_01B04C80.position, vec40);
         {
             void **msg = work.withVector.command.args;
             work.withVector.command.p.p0 = p43b0;
@@ -712,8 +692,8 @@ transform_state_151:
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
-        func_002DD020(vec40, p4cd0->f20, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        func_002DD020(vec40, p4cd0->position, vec40);
         {
             void **msg = work.withVector.command.args;
             work.withVector.command.p.p0 = p43b0;
@@ -737,8 +717,8 @@ transform_state_151:
         vec40[1] = 0.0f;
         vec40[2] = -70.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
-        func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
+        func_002DD020(vec40, D_01B04C80.position, vec40);
         {
             void **msg = work.withVector.command.args;
             work.withVector.command.p.p0 = p43b0;
@@ -777,7 +757,7 @@ transform_state_151:
         vec40[1] = -14.0f;
         vec40[2] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             message->vector = vec40;
@@ -792,10 +772,10 @@ transform_state_151:
         p51e0->w20 = 0x1400;
         p51e0->w24 = 0x1000;
         p51e0->w28 = 0;
-        p4d70->f30 = 0.0f;
-        p4d70->f34 = 0.0f;
-        p4d70->f38 = 50.0f;
-        p4d70->f3C = 1.0f;
+        p4d70->offset[0] = 0.0f;
+        p4d70->offset[1] = 0.0f;
+        p4d70->offset[2] = 50.0f;
+        p4d70->offset[3] = 1.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
@@ -826,7 +806,7 @@ transform_state_151:
         func_01B107B0(message);
         s->f1C += 3.0f;
         s->f1C -= 1.0f;
-        p4d70->f38 -= 0.45f;
+        p4d70->offset[2] -= 0.45f;
         break;
     }
 
@@ -849,7 +829,7 @@ transform_state_151:
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = NULL;
         func_01B10510(&work.withVector.command);
-        func_002DCE08(vec40, (p5b40 - 4)->matrix, (u8 *)p4d70 - 0xC0);
+        func_002DCE08(vec40, p5600->matrix, D_01B04C80.offset);
         work.withVector.command.p.p0 = p43b0;
         work.withVector.command.p.p4 = NULL;
         func_01B105B0(&work.withVector.command);
@@ -859,14 +839,14 @@ transform_state_151:
             msg[1] = vec40;
             func_01B10590(msg);
         }
-        func_002DD0B0(&p5060->f20, (u8 *)p4d70 - 0xC0);
+        func_002DD0B0(&p5060->f20, D_01B04C80.offset);
         p51e0->w20 = 0;
         p51e0->w24 = 0;
         p51e0->w28 = 0;
-        p4d70->f30 = 15.0f;
-        p4d70->f34 = -7.5f;
-        p4d70->f38 = -22.5f;
-        p4d70->f3C = 1.0f;
+        p4d70->offset[0] = 15.0f;
+        p4d70->offset[1] = -7.5f;
+        p4d70->offset[2] = -22.5f;
+        p4d70->offset[3] = 1.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
@@ -882,7 +862,7 @@ transform_state_151:
             message->position = vec40;
             func_01B107B0(message);
         }
-        s->w38 = 0;
+        s->stateFrames = 0;
         s->f1C = 0.05f;
         s->state++;
         break;
@@ -890,7 +870,7 @@ transform_state_151:
     case 1001:
         s->state++;
     case 1002:
-        if (s->w38 >= 10) {
+        if (s->stateFrames >= 10) {
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
             {
@@ -905,15 +885,15 @@ transform_state_151:
         }
     case 1003:
         s->f1C += 1.0f;
-        p4d70->f30 += 2.0f;
-        p4d70->f34 += 1.5f;
-        p4d70->f38 -= 2.5f;
-        if (s->w38 >= 30) {
+        p4d70->offset[0] += 2.0f;
+        p4d70->offset[1] += 1.5f;
+        p4d70->offset[2] -= 2.5f;
+        if (s->stateFrames >= 30) {
             s->state++;
         }
     case 1004: {
-        Obj4C80 *p4c80 = &D_01B04C80;
-        func_002DD0B0(vec40, &p4c80->f30);
+        ScenePositionNode *p4c80 = &D_01B04C80;
+        func_002DD0B0(vec40, p4c80->offset);
         vec40[2] += 2.0f;
         vec40[1] -= s->f1C;
         func_002DCE08(vec40, p5600->matrix, vec40);
@@ -963,7 +943,7 @@ transform_state_151:
         vec40[1] = -20.0f;
         vec40[2] = -70.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+        func_002DCE08(vec40, p5600->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             work.withVector.command.blend.object = p43b0;
@@ -977,10 +957,10 @@ transform_state_151:
         p51e0->w20 = 0;
         p51e0->w24 = 0;
         p51e0->w28 = 0;
-        p4d70->f30 = 0.0f;
-        p4d70->f34 = 0.0f;
-        p4d70->f38 = 130.0f;
-        p4d70->f3C = 1.0f;
+        p4d70->offset[0] = 0.0f;
+        p4d70->offset[1] = 0.0f;
+        p4d70->offset[2] = 130.0f;
+        p4d70->offset[3] = 1.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105C8(&work.withVector.command.cameraValue);
@@ -1004,18 +984,18 @@ transform_state_151:
             work.withVector.command.range.mode = 0;
             func_01B10900(range);
         }
-        s->w38 = 0;
+        s->stateFrames = 0;
         s->state++;
         break;
 
     case 901:
-        p4d70->f38 -= 1.2f;
-        if (s->w38 >= 70) {
+        p4d70->offset[2] -= 1.2f;
+        if (s->stateFrames >= 70) {
             vec40[0] = -12.0f;
             vec40[1] = -25.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+            func_002DCE08(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->object = p43b0;
@@ -1029,10 +1009,10 @@ transform_state_151:
             p51e0->w20 = 0;
             p51e0->w24 = 0x4400;
             p51e0->w28 = 0;
-            p4d70->f30 = 0.0f;
-            p4d70->f34 = 0.0f;
-            p4d70->f38 = 35.0f;
-            p4d70->f3C = 1.0f;
+            p4d70->offset[0] = 0.0f;
+            p4d70->offset[1] = 0.0f;
+            p4d70->offset[2] = 35.0f;
+            p4d70->offset[3] = 1.0f;
             {
                 CameraRange *range = &work.withVector.command.range;
                 range->object = p43b0;
@@ -1061,20 +1041,20 @@ transform_state_151:
                 func_01B11898(fade);
             }
             s->f1C = 0.0f;
-            s->w38 = 0;
+            s->stateFrames = 0;
             s->state++;
         }
         break;
 
     case 902:
-        p4d70->f38 += s->f1C;
+        p4d70->offset[2] += s->f1C;
         s->f1C += 0.1f;
-        if (s->w38 >= 20) {
+        if (s->stateFrames >= 20) {
             vec40[0] = -7.0f;
             vec40[1] = -40.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+            func_002DCE08(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 work.withVector.command.blend.vector = vec40;
@@ -1087,12 +1067,12 @@ transform_state_151:
         break;
 
     case 903:
-        if (s->w38 >= 65) {
+        if (s->stateFrames >= 65) {
             vec40[0] = -7.0f;
             vec40[1] = -20.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, (p5b40 - 4)->matrix, vec40);
+            func_002DCE08(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 work.withVector.command.blend.object = p43b0;
@@ -1130,6 +1110,6 @@ transform_state_151:
         break;
     }
 
-    s->w38++;
-    s->w34++;
+    s->stateFrames = (s32)((u32)s->stateFrames + 1U);
+    s->totalFrames = (s32)((u32)s->totalFrames + 1U);
 }
