@@ -76,7 +76,7 @@ void func_01B02980(void)
     lp->n0 = &D_01B00600;
     lp->n1 = &D_01B00660;
     lp->n2 = &D_01B00630;
-    link.a = 0;
+    link.ringParent = 0;
     link.parent = 0;
     func_01B08798(lp);
 }

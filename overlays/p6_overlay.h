@@ -104,7 +104,7 @@ typedef struct P6Obj150 {
 
 typedef struct P6LinkArg {
     P6Obj150 *obj;
-    int a;
+    P6Node *ringParent;
     struct P6Obj150 *parent;
     P6Node30 *n0;
     P6RotNode30 *n1;
@@ -126,7 +126,7 @@ typedef struct P6PartObj {
     P6Vec pos;              /* 0x20 */
     float col[4];           /* 0x30 colour scale */
     P6Vec v40;              /* 0x40 */
-    int w50;                /* 0x50 */
+    P6Obj150 *transform;    /* 0x50 */
     struct HeapMgr *heap;   /* 0x54 */
     u8 pad58[0x08];
     u8 part[0x70];          /* 0x60 ppp part object */
@@ -143,12 +143,17 @@ typedef struct P6PartObj {
 
 typedef struct P6PartArg {
     P6PartObj *obj;
-    int val;                /* 0x04 */
-    int w08;
+    P6Node *parent;         /* 0x04 */
+    P6Obj150 *transform;    /* 0x08 */
     P6PartRes *res;
     struct HeapMgr *heap;   /* 0x10 */
     int idx;
 } P6PartArg;
+
+typedef struct {
+    P6PartObj *obj;
+    int val;
+} P6PartControl;
 
 /* F2 task ring */
 typedef struct P6Link {

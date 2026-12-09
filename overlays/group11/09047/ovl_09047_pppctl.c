@@ -8,14 +8,14 @@ typedef struct P6PartColArg {
     u16 time;               /* 0x08 */
 } P6PartColArg;
 
-void func_01B0AB00(register P6PartArg *a)
+void func_01B0AB00(register P6PartControl *a)
 {
     P6PartObj *obj = a->obj;
 
     obj->wait = a->val;
 }
 
-void func_01B0AB38(register P6PartArg *a)
+void func_01B0AB38(register P6PartControl *a)
 {
     P6PartObj *obj = a->obj;
 

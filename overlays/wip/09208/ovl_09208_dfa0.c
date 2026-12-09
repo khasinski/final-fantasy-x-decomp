@@ -84,7 +84,7 @@ extern void func_01B128F8(ColorTransitionMessage *);
 typedef struct {
     SceneCharacter *character;
     int bone;
-    float *out;
+    P6Vec *out;
 } SceneBonePosition;
 
 extern void func_01B13830(SceneBonePosition *);
@@ -99,7 +99,7 @@ extern void func_01B16C08(LightFadeSetup *);
 extern void func_01B16CE8(LightFadeWithAlpha *);
 extern int func_01B17790(void *);
 extern void func_01B17C60(void *);
-extern void func_01B18FB0(ComponentTransformInit *);
+extern void func_01B18FB0(P6LinkArg *);
 extern void func_01B19000(void *);
 extern void func_01B190A8(void *);
 extern void func_01B1A868(TransformNodeInit *);
@@ -131,23 +131,11 @@ typedef struct {
 
 extern void func_01B1B6E0(SceneResourceActivation *);
 extern void func_01B1B718(SceneResourceInit *);
-typedef struct {
-    P6PartObj *object;
-    void *parent;
-    ComponentTransformNode *transform;
-    P6PartRes *resources;
-    void *heap;
-    int index;
-} SceneParticleInit;
-
-extern void func_01B1BF88(SceneParticleInit *);
+extern void func_01B1BF88(P6PartArg *);
 extern void func_01B1BFD8(void *);
 extern void func_01B1C0E0(void *);
 extern void func_01B1CFE0(void *);
-typedef struct {
-    u8 pad00[0x20];
-    float vector[4];
-} SceneVectorNode;
+typedef P6Node30 SceneVectorNode;
 
 /* CE38's three 09140 symbols resolve to the same address. DFA0 forms
  * 091D0 as 09140 + 0x90 and uses 09200 for another scale node. The
@@ -160,9 +148,9 @@ extern ModelLight D_01B08B40;
 
 extern ColorTransition D_01B08D40;
 extern int D_01B00904;
-extern unsigned char D_01B00CF0[];
+extern P6Node D_01B00CF0;
 extern SceneCharacter D_01B08E00;
-extern unsigned char D_01B00D30[];
+extern P6Node D_01B00D30;
 typedef struct {
     u8 pad00[0x16B0];
     float position[4];
@@ -170,7 +158,7 @@ typedef struct {
 
 extern ScenePositionSource D_01B07240;
 extern unsigned char D_01B00910;
-extern unsigned char D_01B08C00[];
+extern P6Node30 D_01B08C00;
 extern unsigned char D_01B00A50[];
 extern unsigned char D_01B00A20[];
 typedef struct {
@@ -180,12 +168,11 @@ typedef struct {
 } SceneCharacterTransform;
 
 extern SceneCharacterTransform D_01B089E0;
-extern unsigned char D_01B09560[];
+extern P6RotNode30 D_01B09560;
 
 extern SceneCharacter D_01B08EA0;
 typedef struct {
-    u8 pad00[0x20];
-    float vector[4];
+    P6Node30 node;
     float translation[3];
     u8 pad3C[0x14];
 } SceneTranslation;
@@ -200,8 +187,7 @@ extern unsigned char D_01B00860[];
 extern unsigned char D_01B06F80[];
 extern unsigned char D_01B008B0[];
 typedef struct {
-    u8 pad00[0x20];
-    float position[4];
+    P6Node30 node;
     u8 pad30[8];
     u32 flags;
     u8 pad3C[4];
@@ -210,7 +196,7 @@ typedef struct {
 extern ScenePositionEffect D_01B07080[2];
 extern SceneEffectGroup D_01B0BC08;
 extern struct Oef2Hdr *D_01B00848;
-extern unsigned char D_01B00AB0[];
+extern P6Obj150 D_01B00AB0;
 extern SceneResourceEffect D_01B0B8C0[5];
 /* Registered by 01B0C710. Its callback dispatches on the state at +0x18. */
 typedef struct {
@@ -219,10 +205,10 @@ typedef struct {
     SceneCharacter *character;
 } CharacterController;
 extern CharacterController D_01B0B9D8;
-extern ComponentTransformNode D_01B095C0[6];
+extern P6Obj150 D_01B095C0[6];
 extern P6PartObj D_01B0AAC0[6];
 extern P6PartRes *D_01B1E36C;
-extern unsigned char D_01B1E340[];
+extern struct HeapMgr D_01B1E340;
 extern int D_01B00854;
 extern int D_01B00850;
 
@@ -237,15 +223,15 @@ extern int D_01B0BA28;
 
 extern ColorAndScalarTarget D_01B08C40;
 
-static inline void prepareSceneParticle(SceneParticleInit *particle, P6PartObj *object,
-                                        ComponentTransformNode *transform, int index)
+static inline void prepareSceneParticle(P6PartArg *particle, P6PartObj *object,
+                                        P6Obj150 *transform, int index)
 {
-    particle->object = object;
-    particle->parent = D_01B00D30;
+    particle->obj = object;
+    particle->parent = &D_01B00D30;
     particle->transform = transform;
-    particle->resources = D_01B1E36C;
-    particle->heap = D_01B1E340;
-    particle->index = index;
+    particle->res = D_01B1E36C;
+    particle->heap = &D_01B1E340;
+    particle->idx = index;
 }
 
 typedef union {
@@ -258,13 +244,13 @@ typedef union {
     LightFadeSetup light;
     LightFadeWithAlpha lightAlpha;
     TransformNodeInit transform;
-    ComponentTransformInit component;
+    P6LinkArg component;
     /* State 0 reuses the callback argument as two adjacent vectors. */
     struct {
         float adjusted[4];
         float offset[4];
     } position;
-    SceneParticleInit particle;
+    P6PartArg particle;
     SceneResourceActivation activation;
     SceneResourceInit resource;
     CharacterNodeInit character;
@@ -294,19 +280,19 @@ dispatch:
         if (MsGetSummonerNum(D_01B00904) == 0xFF) {
             message->character.object = sceneCharacter;
             message->character.characterId = 1;
-            message->character.parent = D_01B00CF0;
+            message->character.parent = &D_01B00CF0;
             message->character.flags = 0;
             func_01B13D38(&message->character);
         } else {
             int summonerId = MsGetSummonerNum(D_01B00904);
-            message->character.parent = D_01B00CF0;
+            message->character.parent = &D_01B00CF0;
             message->character.characterId = summonerId;
             message->character.object = sceneCharacter;
             message->character.flags = 0;
             func_01B13D38(&message->character);
         }
         message->slots[0].pointer = lighting;
-        message->slots[1].pointer = D_01B00D30;
+        message->slots[1].pointer = &D_01B00D30;
         func_01B16AD8(message);
         lighting->color[0] = 0.3f;
         lighting->factors[3] = 0.3f;
@@ -337,47 +323,47 @@ dispatch:
                 func_002DD020(effectVector, effectVector, message->position.offset);
             }
         }
-        message->slots[0].pointer = D_01B08C00;
-        message->slots[1].pointer = D_01B00CF0;
+        message->slots[0].pointer = &D_01B08C00;
+        message->slots[1].pointer = &D_01B00CF0;
         message->slots[2].pointer = &D_01B07240;
         func_01B0FED8(message);
         {
             message->transform.scale = D_01B00A50;
-            message->transform.parent = D_01B00CF0;
+            message->transform.parent = &D_01B00CF0;
             message->transform.position = D_01B00A20;
             message->transform.object = &D_01B089E0;
-            message->transform.rotation = D_01B09560;
+            message->transform.rotation = &D_01B09560;
             func_01B1A868(&message->transform);
         }
-        message->slots[1].pointer = D_01B00CF0;
+        message->slots[1].pointer = &D_01B00CF0;
         D_01B089E0.character = D_01B08EA0.character;
         D_01B089E0.joint = 0x72;
         message->slots[2].pointer = &D_01B089E0;
         message->slots[0].pointer = &D_01B08F40[0];
         func_01B17C60(message);
-        message->slots[1].pointer = D_01B00CF0;
+        message->slots[1].pointer = &D_01B00CF0;
         D_01B08F40[0].translation[0] = -0.05f;
         D_01B08F40[0].translation[1] = 3.8f;
         D_01B08F40[0].translation[2] = -0.1f;
         message->slots[0].pointer = &D_01B08F40[1];
         message->slots[2].pointer = &D_01B089E0;
         func_01B17C60(message);
-        message->slots[1].pointer = D_01B00CF0;
+        message->slots[1].pointer = &D_01B00CF0;
         D_01B08F40[1].translation[0] = -0.55f;
         D_01B08F40[1].translation[1] = 15.0f;
         D_01B08F40[1].translation[2] = -0.1f;
         message->slots[0].pointer = D_01B06FE0;
-        message->slots[2].pointer = D_01B08C00;
+        message->slots[2].pointer = &D_01B08C00;
         message->slots[3].word = 0;
         func_01B11D20(message);
-        message->slots[1].pointer = D_01B00CF0;
+        message->slots[1].pointer = &D_01B00CF0;
         message->slots[0].pointer = D_01B07030;
         message->slots[2].pointer = &D_01B08F40[1];
         message->slots[3].pointer = D_01B06FE0;
         func_01B11D20(message);
         func_00282060(D_01B00D70, 1, 0x80);
         func_00282060(D_01B025D0, 4, 0x60);
-        message->slots[1].pointer = D_01B00D30;
+        message->slots[1].pointer = &D_01B00D30;
         message->slots[0].pointer = D_01B06F20;
         message->slots[2].pointer = D_01B07030;
         message->slots[3].pointer = &D_01B08F40[0];
@@ -385,7 +371,7 @@ dispatch:
         message->slots[5].pointer = D_01B00860;
         message->slots[6].pointer = &D_01B089E0;
         func_01B11A10(message);
-        message->slots[1].pointer = D_01B00D30;
+        message->slots[1].pointer = &D_01B00D30;
         message->slots[0].pointer = D_01B06F80;
         message->slots[2].pointer = D_01B07030;
         message->slots[3].pointer = &D_01B08F40[0];
@@ -393,18 +379,18 @@ dispatch:
         message->slots[5].pointer = D_01B008B0;
         message->slots[6].pointer = &D_01B089E0;
         func_01B11A10(message);
-        message->slots[1].pointer = D_01B00D30;
+        message->slots[1].pointer = &D_01B00D30;
         message->slots[0].pointer = &D_01B07080[0];
         message->slots[2].pointer = D_01B06F20;
         func_01B0FCC8(message);
-        message->slots[1].pointer = D_01B00D30;
+        message->slots[1].pointer = &D_01B00D30;
         message->slots[0].pointer = &D_01B07080[1];
         message->slots[2].pointer = D_01B06F20;
         func_01B0FCC8(message);
         func_01B0CD88(&D_01B0BC08, D_01B06F20, D_01B06F80,
                       D_01B06FE0, D_01B07030, &D_01B07080[0]);
-        message->resource.parent = D_01B00CF0;
-        message->resource.source = D_01B00AB0;
+        message->resource.parent = &D_01B00CF0;
+        message->resource.source = &D_01B00AB0;
         message->resource.resource = D_01B00848;
         message->resource.object = &D_01B0B8C0[0];
         message->resource.position = &D_01B09140[0];
@@ -432,18 +418,18 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x19) {
             command.slots[0].pointer = &D_01B09080[0];
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
-            command.component.object = &D_01B095C0[0];
-            command.component.componentData = D_01B00AB0;
-            D_01B09080[0].vector[2] = 1.0f;
-            D_01B09080[0].vector[3] = 0.080000006f;
-            command.component.parent = D_01B00CF0;
-            command.component.position = &D_01B08F40[0];
-            command.component.rotation = D_01B09560;
-            command.component.scale = &D_01B09080[0];
-            D_01B09080[0].vector[0] = 1.0f;
-            D_01B09080[0].vector[1] = 1.0f;
+            command.component.obj = &D_01B095C0[0];
+            command.component.parent = &D_01B00AB0;
+            D_01B09080[0].v.z = 1.0f;
+            D_01B09080[0].v.w = 0.080000006f;
+            command.component.ringParent = &D_01B00CF0;
+            command.component.n0 = &D_01B08F40[0].node;
+            command.component.n1 = &D_01B09560;
+            command.component.n2 = &D_01B09080[0];
+            D_01B09080[0].v.x = 1.0f;
+            D_01B09080[0].v.y = 1.0f;
             func_01B18FB0(&command.component);
             prepareSceneParticle(&command.particle, &D_01B0AAC0[0], &D_01B095C0[0], 5);
             func_01B1BF88(&command.particle);
@@ -455,33 +441,33 @@ dispatch:
         if (frame >= 0x35) {
             P6PartObj *particle = &D_01B0AAC0[4];
             command.slots[0].pointer = particleScale;
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
-            particleScale->vector[0] = 1.0f;
-            particleScale->vector[3] = 0.05f;
-            particleScale->vector[1] = 1.0f;
-            particleScale->vector[2] = 1.0f;
+            particleScale->v.x = 1.0f;
+            particleScale->v.w = 0.05f;
+            particleScale->v.y = 1.0f;
+            particleScale->v.z = 1.0f;
             command.slots[0].pointer = &D_01B09140[2];
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
             command.bone.character = &D_01B08EA0;
             command.bone.bone = D_01B00854;
-            command.bone.out = D_01B09140[2].vector;
+            command.bone.out = &D_01B09140[2].v;
             func_01B13830(&command.bone);
-            command.component.object = &D_01B095C0[4];
-            command.component.componentData = D_01B00AB0;
-            D_01B09140[2].vector[3] = 1.0f;
-            command.component.parent = D_01B00CF0;
-            command.component.position = &D_01B09140[2];
-            command.component.rotation = D_01B09560;
-            command.component.scale = particleScale;
+            command.component.obj = &D_01B095C0[4];
+            command.component.parent = &D_01B00AB0;
+            D_01B09140[2].v.w = 1.0f;
+            command.component.ringParent = &D_01B00CF0;
+            command.component.n0 = &D_01B09140[2];
+            command.component.n1 = &D_01B09560;
+            command.component.n2 = particleScale;
             func_01B18FB0(&command.component);
-            command.particle.object = particle;
+            command.particle.obj = particle;
             command.particle.transform = &D_01B095C0[4];
-            command.particle.parent = D_01B00D30;
-            command.particle.resources = D_01B1E36C;
-            command.particle.heap = D_01B1E340;
-            command.particle.index = 8;
+            command.particle.parent = &D_01B00D30;
+            command.particle.res = D_01B1E36C;
+            command.particle.heap = &D_01B1E340;
+            command.particle.idx = 8;
             func_01B1BF88(&command.particle);
             goto advanceState;
         }
@@ -490,19 +476,19 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x36) {
             command.slots[0].pointer = &D_01B09140[1];
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
             command.bone.bone = D_01B00850;
-            command.bone.out = D_01B09140[1].vector;
+            command.bone.out = &D_01B09140[1].v;
             command.bone.character = &D_01B08EA0;
             func_01B13830(&command.bone);
-            command.component.object = &D_01B095C0[3];
-            command.component.componentData = D_01B00AB0;
-            command.component.parent = D_01B00CF0;
-            D_01B09140[1].vector[3] = 1.0f;
-            command.component.position = &D_01B09140[1];
-            command.component.rotation = D_01B09560;
-            command.component.scale = particleScale;
+            command.component.obj = &D_01B095C0[3];
+            command.component.parent = &D_01B00AB0;
+            command.component.ringParent = &D_01B00CF0;
+            D_01B09140[1].v.w = 1.0f;
+            command.component.n0 = &D_01B09140[1];
+            command.component.n1 = &D_01B09560;
+            command.component.n2 = particleScale;
             func_01B18FB0(&command.component);
             prepareSceneParticle(&command.particle, &D_01B0AAC0[3], &D_01B095C0[3], 8);
             func_01B1BF88(&command.particle);
@@ -525,25 +511,25 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x14) {
             command.slots[0].pointer = &D_01B09080[1];
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
-            command.component.object = &D_01B095C0[1];
-            command.component.componentData = D_01B00AB0;
-            D_01B09080[1].vector[2] = 1.0f;
-            D_01B09080[1].vector[3] = 0.03f;
-            command.component.parent = D_01B00CF0;
-            command.component.position = &D_01B08F40[0];
-            command.component.rotation = D_01B09560;
-            command.component.scale = &D_01B09080[1];
-            D_01B09080[1].vector[0] = 1.0f;
-            D_01B09080[1].vector[1] = 1.0f;
+            command.component.obj = &D_01B095C0[1];
+            command.component.parent = &D_01B00AB0;
+            D_01B09080[1].v.z = 1.0f;
+            D_01B09080[1].v.w = 0.03f;
+            command.component.ringParent = &D_01B00CF0;
+            command.component.n0 = &D_01B08F40[0].node;
+            command.component.n1 = &D_01B09560;
+            command.component.n2 = &D_01B09080[1];
+            D_01B09080[1].v.x = 1.0f;
+            D_01B09080[1].v.y = 1.0f;
             func_01B18FB0(&command.component);
-            command.particle.object = &D_01B0AAC0[1];
-            command.particle.parent = D_01B00D30;
-            command.particle.resources = D_01B1E36C;
+            command.particle.obj = &D_01B0AAC0[1];
+            command.particle.parent = &D_01B00D30;
+            command.particle.res = D_01B1E36C;
             command.particle.transform = &D_01B095C0[1];
-            command.particle.heap = D_01B1E340;
-            command.particle.index = 7;
+            command.particle.heap = &D_01B1E340;
+            command.particle.idx = 7;
             func_01B1BF88(&command.particle);
             frame = 0;
             object->stateFrames = 0;
@@ -580,7 +566,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 9) {
             command.slots[0].pointer = color;
-            command.slots[1].pointer = D_01B00D30;
+            command.slots[1].pointer = &D_01B00D30;
             func_01B126B0(&command);
             color->target.r = 255.0f;
             color->current.a = 128.0f;
@@ -595,46 +581,46 @@ dispatch:
             command.color.repetitions = 1;
             func_01B128A8(&command.color);
             command.slots[0].pointer = &D_01B09080[2];
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
-            func_002DD0B0(D_01B09080[2].vector, D_01B08F40[0].vector);
+            func_002DD0B0(&D_01B09080[2].v, &D_01B08F40[0].node.v);
             command.slots[0].pointer = &D_01B09080[3];
-            command.slots[1].pointer = D_01B00CF0;
+            command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(&command);
-            command.component.object = &D_01B095C0[2];
-            D_01B09080[3].vector[3] = 0.048f;
-            command.component.rotation = D_01B09560;
-            command.component.scale = &D_01B09080[3];
-            D_01B09080[3].vector[0] = 1.0f;
-            D_01B09080[3].vector[1] = 1.0f;
-            D_01B09080[3].vector[2] = 1.0f;
-            command.component.parent = D_01B00CF0;
-            command.component.componentData = D_01B00AB0;
-            command.component.position = &D_01B08F40[0];
+            command.component.obj = &D_01B095C0[2];
+            D_01B09080[3].v.w = 0.048f;
+            command.component.n1 = &D_01B09560;
+            command.component.n2 = &D_01B09080[3];
+            D_01B09080[3].v.x = 1.0f;
+            D_01B09080[3].v.y = 1.0f;
+            D_01B09080[3].v.z = 1.0f;
+            command.component.ringParent = &D_01B00CF0;
+            command.component.parent = &D_01B00AB0;
+            command.component.n0 = &D_01B08F40[0].node;
             func_01B18FB0(&command.component);
-            command.particle.object = &D_01B0AAC0[2];
+            command.particle.obj = &D_01B0AAC0[2];
             command.particle.transform = &D_01B095C0[2];
-            command.particle.resources = D_01B1E36C;
-            command.particle.heap = D_01B1E340;
-            command.particle.index = 2;
-            command.particle.parent = D_01B00D30;
+            command.particle.res = D_01B1E36C;
+            command.particle.heap = &D_01B1E340;
+            command.particle.idx = 2;
+            command.particle.parent = &D_01B00D30;
             func_01B1BF88(&command.particle);
-            particleScale->vector[2] = 1.0f;
-            particleScale->vector[3] = 0.4f;
-            particleScale->vector[0] = 1.0f;
-            particleScale->vector[1] = 1.0f;
-            D_01B095C0[3].position = &D_01B08F40[0];
+            particleScale->v.z = 1.0f;
+            particleScale->v.w = 0.4f;
+            particleScale->v.x = 1.0f;
+            particleScale->v.y = 1.0f;
+            D_01B095C0[3].n0 = &D_01B08F40[0].node;
             nodeArgs[0] = &D_01B0AAC0[3];
             func_01B1BFD8(&nodeArgs[0]);
-            command.particle.object = &D_01B0AAC0[3];
-            command.particle.parent = D_01B00D30;
+            command.particle.obj = &D_01B0AAC0[3];
+            command.particle.parent = &D_01B00D30;
             command.particle.transform = &D_01B095C0[3];
-            command.particle.resources = D_01B1E36C;
-            command.particle.heap = D_01B1E340;
-            command.particle.index = 9;
+            command.particle.res = D_01B1E36C;
+            command.particle.heap = &D_01B1E340;
+            command.particle.idx = 9;
             func_01B1BF88(&command.particle);
-            command.resource.parent = D_01B00CF0;
-            command.resource.source = D_01B00AB0;
+            command.resource.parent = &D_01B00CF0;
+            command.resource.source = &D_01B00AB0;
             command.resource.position = &D_01B08F40[0];
             command.resource.resource = D_01B00848;
             command.resource.index = 1;
@@ -658,25 +644,25 @@ dispatch:
         break;
     case 0x28:
         command.slots[0].pointer = &D_01B09200;
-        command.slots[1].pointer = D_01B00CF0;
+        command.slots[1].pointer = &D_01B00CF0;
         func_01B17790(&command);
-        command.component.object = &D_01B095C0[5];
-        command.component.componentData = D_01B00AB0;
-        D_01B09200.vector[2] = 1.0f;
-        D_01B09200.vector[3] = 0.12f;
-        command.component.parent = D_01B00CF0;
-        command.component.position = D_01B08C00;
-        command.component.rotation = D_01B09560;
-        command.component.scale = &D_01B09200;
-        D_01B09200.vector[0] = 1.0f;
-        D_01B09200.vector[1] = 1.0f;
+        command.component.obj = &D_01B095C0[5];
+        command.component.parent = &D_01B00AB0;
+        D_01B09200.v.z = 1.0f;
+        D_01B09200.v.w = 0.12f;
+        command.component.ringParent = &D_01B00CF0;
+        command.component.n0 = &D_01B08C00;
+        command.component.n1 = &D_01B09560;
+        command.component.n2 = &D_01B09200;
+        D_01B09200.v.x = 1.0f;
+        D_01B09200.v.y = 1.0f;
         func_01B18FB0(&command.component);
-        command.particle.object = &D_01B0AAC0[5];
-        command.particle.parent = D_01B00D30;
-        command.particle.resources = D_01B1E36C;
+        command.particle.obj = &D_01B0AAC0[5];
+        command.particle.parent = &D_01B00D30;
+        command.particle.res = D_01B1E36C;
         command.particle.transform = &D_01B095C0[5];
-        command.particle.heap = D_01B1E340;
-        command.particle.index = 3;
+        command.particle.heap = &D_01B1E340;
+        command.particle.idx = 3;
         func_01B1BF88(&command.particle);
         D_01B0BA28 = 0x1E;
         frame = 0;
@@ -719,16 +705,16 @@ dispatch:
     case 0x33:
         func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00848, 5, 0));
         D_01B0BC50.state = 0x19A;
-        D_01B09080[0].vector[2] = 1.0f;
-        D_01B09080[0].vector[3] = 0.0385f;
-        D_01B09080[0].vector[0] = 1.0f;
-        D_01B09080[0].vector[1] = 1.0f;
+        D_01B09080[0].v.z = 1.0f;
+        D_01B09080[0].v.w = 0.0385f;
+        D_01B09080[0].v.x = 1.0f;
+        D_01B09080[0].v.y = 1.0f;
         nodeArgs[1] = &D_01B0AAC0[0];
         func_01B1BFD8(&nodeArgs[1]);
         prepareSceneParticle(&command.particle, &D_01B0AAC0[0], &D_01B095C0[0], 4);
         func_01B1BF88(&command.particle);
-        command.resource.parent = D_01B00CF0;
-        command.resource.source = D_01B00AB0;
+        command.resource.parent = &D_01B00CF0;
+        command.resource.source = &D_01B00AB0;
         command.resource.position = &D_01B08F40[0];
         command.resource.resource = D_01B00848;
         command.resource.index = 2;
@@ -741,30 +727,30 @@ dispatch:
         object->stateFrames = 0;
         goto incrementState;
     case 0x34:
-        if (D_01B09080[3].vector[3] > 0.03f) {
-            D_01B09080[3].vector[3] = (float)(D_01B09080[3].vector[3] - 0.001f);
+        if (D_01B09080[3].v.w > 0.03f) {
+            D_01B09080[3].v.w = (float)(D_01B09080[3].v.w - 0.001f);
         }
         frame = object->stateFrames;
         if (frame >= 0x43) {
             D_01B0BC08.state = 0x1E;
             D_01B0BC50.state = 0x190;
             D_01B0B9D8.state = 0x3C;
-            particleScale->vector[2] = 1.0f;
-            particleScale->vector[3] = 0.044999998f;
-            particleScale->vector[0] = 1.0f;
-            particleScale->vector[1] = 1.0f;
-            D_01B095C0[4].position = &D_01B07080[0];
+            particleScale->v.z = 1.0f;
+            particleScale->v.w = 0.044999998f;
+            particleScale->v.x = 1.0f;
+            particleScale->v.y = 1.0f;
+            D_01B095C0[4].n0 = &D_01B07080[0].node;
             nodeArgs[2] = &D_01B0AAC0[4];
             func_01B1BFD8(&nodeArgs[2]);
-            command.particle.object = &D_01B0AAC0[4];
-            command.particle.parent = D_01B00D30;
-            command.particle.resources = D_01B1E36C;
+            command.particle.obj = &D_01B0AAC0[4];
+            command.particle.parent = &D_01B00D30;
+            command.particle.res = D_01B1E36C;
             command.particle.transform = &D_01B095C0[4];
-            command.particle.heap = D_01B1E340;
-            command.particle.index = 6;
+            command.particle.heap = &D_01B1E340;
+            command.particle.idx = 6;
             func_01B1BF88(&command.particle);
-            command.resource.parent = D_01B00CF0;
-            command.resource.source = D_01B00AB0;
+            command.resource.parent = &D_01B00CF0;
+            command.resource.source = &D_01B00AB0;
             command.resource.position = &D_01B07080[0];
             command.resource.resource = D_01B00848;
             command.resource.index = 5;
@@ -795,22 +781,22 @@ dispatch:
         object->state = 0x3DU;
         /* fall through */
     case 0x3D:
-        particleScale->vector[2] = 1.0f;
-        particleScale->vector[3] = 0.28f;
-        particleScale->vector[0] = 1.0f;
-        particleScale->vector[1] = 1.0f;
-        func_002DD0B0(D_01B09140[1].vector, D_01B07080[0].position);
-        D_01B095C0[3].position = &D_01B09140[1];
+        particleScale->v.z = 1.0f;
+        particleScale->v.w = 0.28f;
+        particleScale->v.x = 1.0f;
+        particleScale->v.y = 1.0f;
+        func_002DD0B0(&D_01B09140[1].v, &D_01B07080[0].node.v);
+        D_01B095C0[3].n0 = &D_01B09140[1];
         nodeArgs[7] = &D_01B0AAC0[3];
         func_01B1BFD8(&nodeArgs[7]);
-        command.particle.object = &D_01B0AAC0[3];
-        command.particle.parent = D_01B00D30;
-        command.particle.resources = D_01B1E36C;
-        command.particle.heap = D_01B1E340;
-        command.particle.index = 0;
+        command.particle.obj = &D_01B0AAC0[3];
+        command.particle.parent = &D_01B00D30;
+        command.particle.res = D_01B1E36C;
+        command.particle.heap = &D_01B1E340;
+        command.particle.idx = 0;
         command.particle.transform = &D_01B095C0[3];
         func_01B1BF88(&command.particle);
-        command.resource.parent = D_01B00CF0;
+        command.resource.parent = &D_01B00CF0;
         command.resource.source = &D_01B095C0[3];
         command.resource.position = D_01B00A20;
         command.resource.resource = D_01B00848;
@@ -827,8 +813,8 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 8) {
             command.slots[2].pointer = &D_01B09140[1];
-            command.slots[1].pointer = D_01B00D30;
-            command.slots[3].pointer = D_01B00AB0;
+            command.slots[1].pointer = &D_01B00D30;
+            command.slots[3].pointer = &D_01B00AB0;
             command.slots[0].pointer = &D_01B08C40;
             func_01B11F68(&command);
             D_01B08C40.channels.targetColor[0] = 128.0f;
