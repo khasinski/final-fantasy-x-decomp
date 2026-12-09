@@ -14,7 +14,7 @@ typedef struct {
     float zStep;    /* 0x1C */
     float yStep;    /* 0x20 */
     u8 pad24[0x04];
-    s32 updateCount; /* 0x28 */
+    u32 updateCount; /* 0x28 */
     s32 timer;       /* 0x2C */
 } EffectController;
 
@@ -1145,6 +1145,7 @@ retry:
     }
     }
 
-    s->timer++;
+    /* Retail advances the signed frame timer with a wrapping word add. */
+    s->timer = (s32)((u32)s->timer + 1U);
     s->updateCount++;
 }
