@@ -311,14 +311,17 @@ retry:
             m50.positionInit.node = p7150;
             m50.positionInit.target = p6bf0;
             func_01B14D18(&m->positionInit);
-            m->linkedInit.parent = D_01B00D00;
-            p7150->f30[0] = -0.25f;
-            p7150->f30[1] = 4.0f;
-            p7150->f30[2] = -0.1f;
-            m50.linkedInit.node = p51f0;
-            m50.linkedInit.source = p6e10;
-            m50.linkedInit.link = 0;
-            func_01B0EDD8(&m->linkedInit);
+            {
+                LinkedEffectInit *message = &m50.linkedInit;
+                message->parent = D_01B00D00;
+                p7150->f30[0] = -0.25f;
+                p7150->f30[1] = 4.0f;
+                p7150->f30[2] = -0.1f;
+                m50.linkedInit.node = p51f0;
+                m50.linkedInit.source = p6e10;
+                m50.linkedInit.link = 0;
+                func_01B0EDD8(message);
+            }
             m->linkedInit.parent = D_01B00D00;
             m50.linkedInit.node = p5240;
             m50.linkedInit.source = p71a0;
@@ -326,9 +329,9 @@ retry:
             func_01B0EDD8(&m->linkedInit);
             func_00282060(p0d80, 1, 96);
             func_00282060(p1fe0, 4, 64);
-            m50.particle.p4C = p5240;
             m50.particle.node = p5130;
             m->particle.parent = &D_01B00D40;
+            m50.particle.p4C = p5240;
             m50.particle.p44 = p7150;
             m50.particle.pool = p0d80;
             m50.particle.p40 = D_01B00860;
