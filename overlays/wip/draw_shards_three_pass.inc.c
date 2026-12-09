@@ -165,6 +165,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     PROJECT_VERTICES((s16 *)vertices, (float *)projected, (s32)depth, mesh->vc);
     for (left = mesh->pc; left > 0;) {
         ShardTriangle *tri = (ShardTriangle *)(group + 1);
+        u64 groupTexture = group->tex0[0] | ((u64)group->tex0[1] << 32);
         overlay = (ShardTriangle *)(otherGroup + 1);
         if (group->ptype == 3)
             for (i = 0; i < group->pc; i++, tri++, overlay++) {
@@ -178,7 +179,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                 VU0_SQC2(30, 0, normal);
                 if (normal[2] < 0.f || (clip_status() & 0xc0))
                     continue;
-                packet[2].d.lo = group->tex0[0] | ((u64)group->tex0[1] << 32);
+                packet[2].d.lo = groupTexture;
                 EMIT(22, 0);
                 EMIT(23, 1);
                 EMIT(24, 2);

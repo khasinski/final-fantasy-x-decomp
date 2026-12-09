@@ -16,7 +16,7 @@ def sx(x, b):
     return ((x & ((1 << b) - 1)) ^ (1 << (b - 1))) - (1 << (b - 1))
 
 
-def execute(cid, code, groups):
+def execute(cid, code, groups, *, change_texture_on_dma=False):
     sp = 0x800000
     mesh = 0x180000
     other = 0x190000
@@ -121,6 +121,8 @@ def execute(cid, code, groups):
                 for j, x in enumerate(pt):
                     put(b + 16 * i + 4 * j, 4, bits(x))
         elif t == 0x2DBA28:
+            if change_texture_on_dma:
+                put(mesh + 0x108, 8, 0xDEADBEEFCAFEBABE)
             base = b & 0x7FFFFFFF
             length = get(base, 4) & 65535
             assert length and length <= 340
@@ -433,4 +435,11 @@ def exercise(cid, a, b):
                         z * 16,
                         int(recip * 16),
                     )
-    print(f"{cid}: {len(cases)} paired packet runs passed")
+    for code in (a, b):
+        trace = execute(cid, code, [(3, 11, "draw")], change_texture_on_dma=True)
+        textures = [
+            int.from_bytes(args[2][48:56], "little")
+            for target, args in trace if target == 0x2DBA28
+        ]
+        assert textures == [0x4546474812345678] * 2, (cid, textures)
+    print(f"{cid}: {len(cases)} paired packet runs and the DMA texture-change case passed")
