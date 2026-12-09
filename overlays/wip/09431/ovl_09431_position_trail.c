@@ -95,11 +95,11 @@ void func_01B1B290(PositionTrailTask *task)
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
             func_002DD128(work.matrix);
-            stop = trail->frame < 5 ? 0 : work.firstSample;
+            stop = trail->frame < 5 ? 0 : index;
 
             func_002DD0B0(work.current, history[index]);
             func_002DD0B0(work.previous, work.current);
-            index = (work.firstSample + 1) & 3;
+            index = work.firstSample == 3 ? 0 : index + 1;
             func_002DD0B0(work.next, history[index]);
             func_002DD038(work.difference, work.next, work.previous);
             distance = KeVu0VecLen(work.difference);
@@ -130,8 +130,12 @@ void func_01B1B290(PositionTrailTask *task)
                         distance -= spacing;
                         break;
                     }
-                    if (index++ == 3)
-                        index = 0;
+                    {
+                        int previousIndex = index;
+                        index = previousIndex + 1;
+                        if (previousIndex == 3)
+                            index = 0;
+                    }
                     if (index == stop)
                         return;
                     VU0_KE_COPY_XYZW(work.previous, work.next);
