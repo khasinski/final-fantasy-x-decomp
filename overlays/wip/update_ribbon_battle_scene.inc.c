@@ -55,7 +55,7 @@ typedef struct {
 } Effect;
 typedef struct {
     Effect *effect;
-    void *resource, *p8, *pc;
+    void *resource, *target, *orientation;
     int index, mode;
 } EffectInit;
 typedef struct {
@@ -140,8 +140,8 @@ static __inline__ void startEffect(Effect *target, void *position, int type) {
     EffectMode mode;
     msg.effect = target;
     msg.resource = &resource;
-    msg.p8 = position;
-    msg.pc = &pc;
+    msg.target = position;
+    msg.orientation = &pc;
     msg.index = indexValue;
     msg.mode = type;
     initEffect(&msg);
@@ -255,7 +255,7 @@ extern void unlinkDrift(void **) __asm__(SYM_unlinkDrift);
 extern void unlinkSpin(void **) __asm__(SYM_unlinkSpin);
 extern unsigned char *listCharacters(int, int *) __asm__("MsGetBattleList");
 extern unsigned char otherCharacter __asm__("D_01B00748");
-extern int baseAngle __asm__("D_01B024A4");
+extern unsigned int baseAngle __asm__("D_01B024A4");
 extern float zeroVector[4] __asm__("D_01B00880");
 extern float leadPosition[4] __asm__("D_01B020F0");
 extern char secondCamera __asm__("D_01B00E40");
@@ -359,27 +359,38 @@ void UPDATE_SCENE(Args *args) {
             initChild(driftLink, &w->controls[1], &w->controls[0]);
             setVector(w->controls[1].v.f, 0, 0.45000002f, 0, 0);
             for (i = 0; i < 2; ++i) {
-                void *rec[5];
+                union {
+                    void *nodes[4];
+                    struct {
+                        void *object, *parent, *buffer;
+                        unsigned short length, stride;
+                        void *link;
+                    } ribbon;
+                } message;
                 initChild(initNode, &roots[i], &resource);
                 roots[i].v.f[1] = 81250;
                 roots[i].v.f[3] = 1;
-                rec[0] = linksA[i];
-                rec[1] = &resource;
-                rec[2] = &roots[i];
-                rec[3] = &linkARoot;
-                linkA(rec);
-                rec[0] = linksB[i];
-                rec[3] = &linkBRoot;
-                linkB(rec);
-                rec[0] = ribbons[i];
-                rec[2] = ribbonData[i];
-                rec[3] = (void *)0x00100040;
-                rec[4] = linksB[i];
-                initRibbon(rec);
-                rec[0] = &passes[i];
-                rec[1] = &emitterManager;
-                rec[2] = ribbons[i];
-                initPass(rec);
+                message.nodes[0] = linksA[i];
+                message.nodes[1] = &resource;
+                message.nodes[2] = &roots[i];
+                message.nodes[3] = &linkARoot;
+                linkA(message.nodes);
+                message.nodes[0] = linksB[i];
+                message.nodes[1] = &resource;
+                message.nodes[2] = &roots[i];
+                message.nodes[3] = &linkBRoot;
+                linkB(message.nodes);
+                message.ribbon.object = ribbons[i];
+                message.ribbon.parent = &resource;
+                message.ribbon.buffer = ribbonData[i];
+                message.ribbon.length = 64;
+                message.ribbon.stride = 16;
+                message.ribbon.link = linksB[i];
+                initRibbon(&message.ribbon);
+                message.nodes[0] = &passes[i];
+                message.nodes[1] = &emitterManager;
+                message.nodes[2] = ribbons[i];
+                initPass(message.nodes);
                 passes[i].priority = 4 + 3 * i;
             }
             roots[0].v.f[0] = -6000;

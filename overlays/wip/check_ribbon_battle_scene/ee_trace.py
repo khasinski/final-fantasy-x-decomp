@@ -1,4 +1,4 @@
-"""Bounded EE execution for the instruction subset used by the four retail and compiled controllers."""
+"""Bounded EE execution for the instruction subset used by the retail and compiled ribbon battle controllers."""
 
 import struct
 from binding import signed, callback, arity
@@ -10,8 +10,6 @@ def stream(raw, base):
 
 def execute(code, entry, syms, cfg, initial, table):
     fcc = [False]
-    allocation = [0]
-    draw = [0]
     vu = [0] * 32
     hilo = [0, 0]
     hilo1 = [0, 0]
@@ -34,33 +32,80 @@ def execute(code, entry, syms, cfg, initial, table):
         a = r[s]
         b = r[t]
         dest = (a + imm) & 0xFFFFFFFF
-        if op in (3, 2) or (op==0 and (x&63)==9):
-            to = a if op==0 else (x & 0x3FFFFFF) * 4
-            if op==0: op=3
+        if op in (3, 2) or (op == 0 and (x & 63) == 9):
+            to = a if op == 0 else (x & 0x3FFFFFF) * 4
+            if op == 0:
+                op = 3
             step(p + 4)
             if to in fu:
                 name, n = fu[to]
                 args = r[4 : 4 + n]
-                words = {"openDraw":4,"closeDraw":1,"closeNode":1,"closeA":1,"closeB":1,"closeRibbon":1,"closePass":1,"unlinkDrift":1,"unlinkSpin":1,"startChild":2,"spinLink":2,"driftLink":2,"linkA":4,"linkB":4,"initRibbon":5,"initPass":3,"initNode":2,"initRotation":2,"unlinkTransform":1,"setupTransform":6,"stopEmitter":1,"makeEmitter":6,"initEffect":6,"modeEffect":2,"closeFirst":1,"closeSecond":1,"closeOwner":1}.get(name)
+                words = {
+                    "openDraw": 4,
+                    "closeDraw": 1,
+                    "closeNode": 1,
+                    "closeA": 1,
+                    "closeB": 1,
+                    "closeRibbon": 1,
+                    "closePass": 1,
+                    "unlinkDrift": 1,
+                    "unlinkSpin": 1,
+                    "startChild": 2,
+                    "spinLink": 2,
+                    "driftLink": 2,
+                    "linkA": 4,
+                    "linkB": 4,
+                    "initRibbon": 5,
+                    "initPass": 3,
+                    "initNode": 2,
+                    "initRotation": 2,
+                    "unlinkTransform": 1,
+                    "setupTransform": 6,
+                    "stopEmitter": 1,
+                    "makeEmitter": 6,
+                    "initEffect": 6,
+                    "modeEffect": 2,
+                    "closeFirst": 1,
+                    "closeSecond": 1,
+                    "closeOwner": 1,
+                }.get(name)
                 if words:
-                    args = [m.get(r[4]+4*i,0) for i in range(words)]
+                    args = [m.get(r[4] + 4 * i, 0) for i in range(words)]
                 if name == "initEffect":
-                    m[args[0]+0x2c] = 0x9180
+                    m[args[0] + 0x2C] = 0x9180
                 if name == "copyVec":
-                    for i in range(4): m[r[4]+4*i]=m.get(r[5]+4*i,0)
+                    for i in range(4):
+                        m[r[4] + 4 * i] = m.get(
+                            r[5] + 4 * i, table.get(r[5] + 4 * i, 0)
+                        )
                 if name == "sample":
                     for i in range(4):
-                        m[r[5]+4*i] = 0x41200000 + i
-                if name in ("waitMotion","battleMode","getResource"):
-                    r[2]=cfg[name]
-                if name=="spawnActor": r[2]=0x5501
-                if name=="randInt": r[2]=0x12345678
-                if name=="randFloat": fp[0]=0x3f350000
+                        m[r[5] + 4 * i] = 0x41200000 + i
+                if name in ("waitMotion", "battleMode", "getResource"):
+                    r[2] = cfg[name]
+                if name == "spawnActor":
+                    r[2] = 0x5501
+                if name == "randInt":
+                    r[2] = 0x12345678
+                if name == "randFloat":
+                    fp[0] = 0x3F350000
                 if name == "poll":
-                    r[2] = int(sum(k=="poll" for k,v in calls)<cfg["polls"])
-                if name=="listCharacters":
-                    m[r[5]]=4; r[2]=0x550000;args=[args[0],"count"]
-                calls.append((name, args))
+                    r[2] = int(sum(k == "poll" for k, v in calls) < cfg["polls"])
+                if name == "listCharacters":
+                    m[r[5]] = 4
+                    r[2] = 0x550000
+                    args = [args[0], "count"]
+                work = m[cfg["arg"] + 4]
+                observation = (
+                    m.get(syms["phase"], 0),
+                    m[work + 0x2A18],
+                    m[work + 0x2A28],
+                )
+                # Each of the two attachment calls receives a rebuilt stack message.
+                if name == "linkA":
+                    for i in range(4):
+                        m[r[4] + 4*i] = 0xD0000000 + i
+                calls.append((name, args + [observation]))
                 return p + 8 if op == 3 else r[31]
             if op == 3:
                 r[31] = p + 8
@@ -71,7 +116,7 @@ def execute(code, entry, syms, cfg, initial, table):
         if op in (1, 4, 5, 6, 7, 20, 21, 22, 23):
             take = (
                 {
-                    1: signed(a) >= 0 if t in (1,3) else signed(a) < 0,
+                    1: signed(a) >= 0 if t in (1, 3) else signed(a) < 0,
                     4: a == b,
                     5: a != b,
                     6: signed(a) <= 0,
@@ -82,7 +127,7 @@ def execute(code, entry, syms, cfg, initial, table):
                     23: signed(a) > 0,
                 }
             )[op]
-            if take or (op < 20 and not (op==1 and t in (2,3))):
+            if take or (op < 20 and not (op == 1 and t in (2, 3))):
                 step(p + 4)
             return p + 4 + 4 * imm if take else p + 8
         if op in (9, 25):
@@ -107,12 +152,13 @@ def execute(code, entry, syms, cfg, initial, table):
             v = ((hilo[0] << 32) | hilo[1]) + signed(a) * signed(b)
             hilo[:] = [(v >> 32) & 0xFFFFFFFF, v & 0xFFFFFFFF]
             r[rd] = hilo[1]
-        elif op==54:
-            vu[t]=[m.get(dest+4*i,table.get(dest+4*i,0)) for i in range(4)]
-        elif op==62:
-            for i,v in enumerate(vu[t]):m[dest+4*i]=v
-        elif x==0x4bc1133c:
-            vu[1][:3]=vu[2][:3]
+        elif op == 54:
+            vu[t] = [m.get(dest + 4 * i, table.get(dest + 4 * i, 0)) for i in range(4)]
+        elif op == 62:
+            for i, v in enumerate(vu[t]):
+                m[dest + 4 * i] = v
+        elif x == 0x4BC1133C:
+            vu[1][:3] = vu[2][:3]
         elif op == 18:
             if s == 5:
                 vu[rd] = b & 0xFFFFFFFF
@@ -172,13 +218,15 @@ def execute(code, entry, syms, cfg, initial, table):
                 fp[t] = 0x3E000000 + ((dest - syms["angleTable"]) * 97)
             else:
                 fp[t] = m.get(dest, table.get(dest, 0))
-        elif op==36:
-            r[t]=(m.get(dest&~3,table.get(dest&~3,0))>>(8*(dest&3)))&255
-        elif op in (40,41):
-            word=dest & ~3
-            shift=8*(dest&3)
-            mask=255 if op==40 else 65535
-            m[word]=(m.get(word,table.get(word,0)) & ~(mask<<shift))|((b&mask)<<shift)
+        elif op == 36:
+            r[t] = (m.get(dest & ~3, table.get(dest & ~3, 0)) >> (8 * (dest & 3))) & 255
+        elif op in (40, 41):
+            word = dest & ~3
+            shift = 8 * (dest & 3)
+            mask = 255 if op == 40 else 65535
+            m[word] = (m.get(word, table.get(word, 0)) & ~(mask << shift)) | (
+                (b & mask) << shift
+            )
         elif op == 57:
             m[dest] = fp[t]
         elif op == 55:
@@ -199,8 +247,8 @@ def execute(code, entry, syms, cfg, initial, table):
             r[t] = m.get(dest, table.get(dest, 0)) if op != 49 else r[t]
         elif op in (43, 41, 63, 31, 57):
             m[dest] = b & (65535 if op == 41 else 0xFFFFFFFF)
-        elif op==28 and x&63==24:
-            r[rd]=(a*b)&0xffffffff
+        elif op == 28 and x & 63 == 24:
+            r[rd] = (a * b) & 0xFFFFFFFF
         elif op == 0:
             f = x & 63
             if f == 0:
