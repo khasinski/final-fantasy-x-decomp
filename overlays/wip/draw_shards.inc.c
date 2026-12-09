@@ -138,10 +138,11 @@ static inline void shard_material(P4Shard *p, ShardPacket *out, u_long64 mask, i
     VU0_SQC2(3, 192, out);
 }
 
-static inline int shard_depth(ShardPacket *out, u_long128 mask, Scratch *scratch)
+static inline OpChain10 *shard_bucket(ShardPacket *out, u_long128 mask, Scratch *scratch)
 {
     u_long128 a, b, c;
     int depth, quotient;
+    OpChain10 *head;
     VU0_OP("vftoi4.xyz $vf15, $vf15");
     VU0_OP("vftoi4.xyz $vf16, $vf16");
     VU0_OP("vftoi4.xyz $vf17, $vf17");
@@ -177,10 +178,12 @@ static inline int shard_depth(ShardPacket *out, u_long128 mask, Scratch *scratch
     }
     __asm__ volatile("pmflo %0" : "=r"(depth) : "l"(quotient));
     if (depth < 0)
-        return 0;
-    if (depth > 4095)
-        return 4095;
-    return depth;
+        depth = 0;
+    else if (depth > 4095)
+        depth = 4095;
+    /* DEBT(FAKE): The handwritten packet loop traps on signed bucket-address overflow. */
+    __asm__ volatile("add %0, %1, %2" : "=r"(head) : "r"(scratch->buckets), "r"(depth * sizeof(*head)));
+    return head;
 }
 
 void SHARD_DRAW(P4Thread *thread, P4List *argument)
@@ -306,16 +309,12 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
         do {
             int life = p->life;
             if (life > 0) {
-                int depth;
-
                 OpChain10 *head, *prev;
                 shard_vertices(p, life);
                 shard_material(p, out, uv_mask, one);
-                depth = shard_depth(out, xyz_mask, s);
+                head = shard_bucket(out, xyz_mask, s);
 
                 /* Append this DMA packet to the bucket and link to the next bucket. */
-                /* DEBT(FAKE): The handwritten packet loop traps on signed bucket-address overflow. */
-                __asm__ volatile("add %0, %1, %2" : "=r"(head) : "r"(s->buckets), "r"(depth * sizeof(*head)));
                 prev = head->last;
                 head->last = &out->header.dma.chain;
                 prev->next = out;
