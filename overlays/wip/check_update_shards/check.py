@@ -204,12 +204,24 @@ def run(code, variant, cid):
                 R["v0"] = (
                     0 if variant == 2 and n_alloc % 2 else 0x350000 + 256 * n_alloc
                 )
+                if R["v0"]:
+                    slot = R["v0"]
+                    for off, value in ((0x40, bits(1.0)), (0x48, 0), (0x54, 0),
+                                       (0x58, 0), (0x60, 0), (0x64, 0x80808080),
+                                       (0x68, 0x80808080), (0x6C, 1)):
+                        put(slot + off, 4, value)
+                    put(slot + 0x70, 2, 0)
             elif t == 0x1B07BD8:
                 args = (a, R["a1"])
                 R["v0"] = 0x345000 + R["a1"] * 4
                 put(R["v0"], 4, R["v0"] * 2)
             elif t == 0x1B08A10:
                 args = (a, R["a1"])
+                assert a == 0x350000 + 256 * n_alloc + 0x30
+                put(a, 4, R["a1"])
+                put(a + 4, 4, 1)
+                put(a + 8, 2, -1)
+                put(a + 10, 2, 512)
             elif t in (0x2B3DB0, 0x2B3DF8):
                 args = (F["$f12"],)
                 F["$f0"] = bits(fl(F["$f12"]) * 0.15625)
@@ -332,6 +344,21 @@ def run(code, variant, cid):
         pc = step(pc)
     else:
         raise RuntimeError("step budget exhausted")
+    for target, args in trace:
+        if target != 0x1B08A10:
+            continue
+        animation, stream = args
+        slot = animation - 0x30
+        kind = (stream // 2 - 0x345000) // 4
+        assert kind in (0, 1)
+        assert get(animation, 4) == stream and get(animation + 4, 4) == 1
+        assert get(animation + 8, 4) == 0x0200ffff
+        assert 0.0 < fl(get(slot + 0x3c, 4)) < 1.0 and get(slot + 0x40, 4) == bits(1.0)
+        assert get(slot + 0x1c, 4) == bits(fl(bits(math.pi)) * 0.15625)
+        assert get(slot + 0x4c, 4) == (19 if kind else 32)
+        assert get(slot + 0x50, 4) == 0 and get(slot + 0x6c, 4) == 1
+        assert get(slot + 0x68, 4) == (0x80808080 if kind else 0x40808080)
+        assert get(slot + 0x70, 2) == (0 if kind else 1)
     out = tuple(
         (a, v) for a, v in sorted(M.items()) if a < sp - 10000 or a >= sp + 10000
     )
@@ -375,6 +402,13 @@ def main():
         data = (
             ROOT / ("build/overlay-audit/overlay-group11-file%05d.bin" % cid)
         ).read_bytes()
+        # Both registered constructors write the 12-byte player and stop at
+        # its timer. The next word at slot+0x3c belongs to the emitter.
+        ctor = 0x8a10 if cid == 9209 else 0x75c8
+        assert struct.unpack_from("<8I", data, ctor) == (
+            0x24030001, 0x2406ffff, 0x24020200, 0xac850000,
+            0xa482000a, 0xac830004, 0x03e00008, 0xa4860008,
+        )
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             command(

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../../animated_particle_slot.h"
 #include "vu0.h"
 
 typedef float Mtx44[4][4];
@@ -9,37 +9,6 @@ typedef struct AnimEntry {
     s8 flags;
     u8 pad[3];
 } AnimEntry;
-
-typedef struct AnimState {
-    u8 *data;
-    s32 playing;
-    s16 frame;
-    s16 timer;
-} AnimState;
-
-typedef struct Particle {
-    float pos[4];       /* 0x00 */
-    float vel[3];       /* 0x10 */
-    float rot;          /* 0x1C */
-    float acc[3];       /* 0x20 */
-    float accScale;     /* 0x2C */
-    AnimState anim;     /* 0x30 */
-    float scale0;       /* 0x3C */
-    float scale1;       /* 0x40 */
-    float zOffset;      /* 0x44 */
-    float rotSpeed;     /* 0x48 */
-    s32 life;           /* 0x4C */
-    s32 colorDur;       /* 0x50 */
-    s32 colorCur;       /* 0x54 */
-    s32 scaleDur;       /* 0x58 */
-    s32 scaleCur;       /* 0x5C */
-    s32 delay;          /* 0x60 */
-    u8 col0[4];         /* 0x64 */
-    u8 col1[4];         /* 0x68 */
-    s32 active;         /* 0x6C */
-    u16 flags;          /* 0x70 */
-    u8 pad72[0xE];
-} Particle; /* size 0x80 */
 
 typedef struct DrawCtx {
     u32 w00;
@@ -52,7 +21,7 @@ typedef struct DrawCtx {
     void *p1C;          /* 0x1C */
 } DrawCtx;
 
-extern Particle *D_01B0A190;
+extern AnimatedParticleSlot *D_01B0A190;
 extern s32 D_01B0A198;
 extern s32 D_01B0A19C;
 extern DrawCtx D_01B002F0;
@@ -85,7 +54,7 @@ void func_01B04D08(void)
     Mtx44 mtx2;
     Mtx44 mtx3;
     Mtx44 mtx4;
-    Particle *p;
+    AnimatedParticleSlot *p;
     DrawCtx *ctx;
     s32 i;
     s32 active;
@@ -104,7 +73,7 @@ void func_01B04D08(void)
     for (i = 0; i < D_01B0A198; i++, p++) {
         float sc;
         float rot;
-        AnimState *anim;
+        ParticleSlotAnimation *anim;
         u8 *data;
         AnimEntry *entry;
         s16 prevFrame;
@@ -119,38 +88,38 @@ void func_01B04D08(void)
         }
 
         if (p->flags & 2) {
-            func_002DD998(p->acc, p->acc, p->accScale);
+            func_002DD998(p->acceleration, p->acceleration, p->accelerationScale);
         }
 
-        VU0_LQC2(1, 0, p->vel);
-        VU0_LQC2(2, 0, p->acc);
+        VU0_LQC2(1, 0, p->velocity);
+        VU0_LQC2(2, 0, p->acceleration);
         VU0_OP("vadd.xyz $vf1, $vf1, $vf2");
-        VU0_SQC2(1, 0, p->vel);
+        VU0_SQC2(1, 0, p->velocity);
 
         VU0_LQC2(1, 0, p->pos);
-        VU0_LQC2(2, 0, p->vel);
+        VU0_LQC2(2, 0, p->velocity);
         VU0_OP("vadd.xyz $vf1, $vf1, $vf2");
         VU0_SQC2(1, 0, p->pos);
 
-        sc = p->scale0;
-        if (p->scaleDur > 0) {
-            float s1 = p->scale1;
-            float t = (float)p->scaleCur / (float)p->scaleDur;
-            p->scaleCur++;
+        sc = p->baseScale;
+        if (p->scaleDuration > 0) {
+            float s1 = p->scaleFactor;
+            float t = (float)p->scaleFrame / (float)p->scaleDuration;
+            p->scaleFrame++;
             sc *= (1.0f - t) + s1 * t;
-            if (p->scaleCur > p->scaleDur) {
-                p->scaleDur = 0;
+            if (p->scaleFrame > p->scaleDuration) {
+                p->scaleDuration = 0;
             }
         } else {
-            sc *= p->scale1;
+            sc *= p->scaleFactor;
         }
         mtx0[2][2] = sc;
         mtx0[1][1] = sc;
         mtx0[0][0] = sc;
 
-        add_rot(&p->rot, p->rotSpeed);
+        add_rot(&p->angle, p->angularVelocity);
 
-        func_002DD1C8(mtx3, mtx0, p->rot);
+        func_002DD1C8(mtx3, mtx0, p->angle);
         func_002DCE08(mtx3[3], mtx2, p->pos);
 
         ctx->p1C = 0;
@@ -162,23 +131,23 @@ void func_01B04D08(void)
         }
         func_002DCE38(mtx3, mtx1, mtx3);
 
-        if (p->colorDur > 0) {
-            s32 cur = p->colorCur;
+        if (p->colorDuration > 0) {
+            s32 cur = p->colorFrame;
             if (cur < 0) {
                 cur = -cur;
             }
-            ctx->col[0] = (p->col1[0] * cur + p->col0[0] * (p->colorDur - cur)) / p->colorDur;
-            ctx->col[1] = (p->col1[1] * cur + p->col0[1] * (p->colorDur - cur)) / p->colorDur;
-            ctx->col[2] = (p->col1[2] * cur + p->col0[2] * (p->colorDur - cur)) / p->colorDur;
-            ctx->col[3] = (p->col1[3] * cur + p->col0[3] * (p->colorDur - cur)) / p->colorDur;
-            if (++p->colorCur > p->colorDur) {
-                p->colorDur = 0;
+            ctx->col[0] = (p->endColor.rgba[0] * cur + p->startColor.rgba[0] * (p->colorDuration - cur)) / p->colorDuration;
+            ctx->col[1] = (p->endColor.rgba[1] * cur + p->startColor.rgba[1] * (p->colorDuration - cur)) / p->colorDuration;
+            ctx->col[2] = (p->endColor.rgba[2] * cur + p->startColor.rgba[2] * (p->colorDuration - cur)) / p->colorDuration;
+            ctx->col[3] = (p->endColor.rgba[3] * cur + p->startColor.rgba[3] * (p->colorDuration - cur)) / p->colorDuration;
+            if (++p->colorFrame > p->colorDuration) {
+                p->colorDuration = 0;
             }
         } else {
-            *(u32 *)ctx->col = *(u32 *)p->col1;
+            *(u32 *)ctx->col = p->endColor.packed;
         }
 
-        anim = &p->anim;
+        anim = &p->animation;
         data = anim->data;
         entry = (AnimEntry *)(data + ((anim->frame << 3) + 0x10));
         {
@@ -205,7 +174,7 @@ after_anim:
         {
             s32 draw = 1;
             if (p->life < 0) {
-                draw = p->anim.playing;
+                draw = p->animation.playing;
             }
             if (draw == 1) {
                 ctx->w14 = func_002CD590(data + entry->off, ctx);

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "../animated_particle_slot.h"
 #include "ffx/types.h"
 #include "vu0.h"
 /* Each record drives two transforms, a pair of mesh materials, and two independent UV phases. */
@@ -16,19 +16,6 @@ typedef struct {
     u8 rest[SHARD_COUNTDOWN_OFFSET - 0x5b40];
     int countdown;
 } Work;
-typedef struct {
-    float pos[4], velocity[4], accel[4];
-    u8 material[12];
-    float size;
-    u8 pad[4];
-    float zOffset;
-    u8 p48[4];
-    int duration, age;
-    u8 end[0x17];
-    u8 alpha;
-    u8 p6c[4];
-    u16 flags;
-} ShardParticle;
 typedef float Matrix[4][4];
 extern Work *SHARD_WORK;
 extern u8 SHARD_RESOURCES[], PARTICLE_MATERIALS[];
@@ -40,9 +27,9 @@ struct OmdH;
 extern void DRAW_SHARD(struct OmdH *, struct OmdH *, Matrix, Matrix, u64, u64, int, int, int, int, float, float);
 extern int func_002EFD78(void);
 extern float func_002B3DB0(float), func_002B3DF8(float);
-extern ShardParticle *ALLOC_PARTICLE(void);
+extern AnimatedParticleSlot *ALLOC_PARTICLE(void);
 extern void **GET_MATERIAL(void *, int);
-extern void INIT_MATERIAL(void *, void *);
+extern void INIT_MATERIAL(ParticleSlotAnimation *, void *);
 static inline void add(float *d, const float *a, const float *b)
 {
     VU0_LQC2(1, 0, a);
@@ -75,7 +62,7 @@ static inline void emit(Work *w, int kind)
 {
     int i;
     Shard *s = &w->shards[func_002EFD78() % 100];
-    ShardParticle *p;
+    AnimatedParticleSlot *p;
     float k;
     if (s->delay > 0 || s->scaleLeft < (kind ? 11 : 51))
         return;
@@ -84,7 +71,7 @@ static inline void emit(Work *w, int kind)
         return;
     if (kind)
         k = strength(s);
-    INIT_MATERIAL(p->material, *GET_MATERIAL(PARTICLE_MATERIALS, kind));
+    INIT_MATERIAL(&p->animation, *GET_MATERIAL(PARTICLE_MATERIALS, kind));
     add(p->pos, w->origin, s->pos);
     for (i = 0; i < 3; i++)
         p->pos[i] += func_002B3DB0(5.f);
@@ -92,26 +79,26 @@ static inline void emit(Work *w, int kind)
     if (kind) {
         for (i = 0; i < 3; i++)
             p->velocity[i] = func_002B3DB0(.5f);
-        p->velocity[3] = func_002B3DB0(3.1415927f);
+        p->angle = func_002B3DB0(3.1415927f);
         for (i = 0; i < 3; i++)
-            p->accel[i] = p->velocity[i] * -.01f;
-        p->accel[3] = 1.f;
-        p->size = (func_002B3DB0(.5f) + 1.f) * .05f * k;
-        p->duration = 19;
+            p->acceleration[i] = p->velocity[i] * -.01f;
+        p->accelerationScale = 1.f;
+        p->baseScale = (func_002B3DB0(.5f) + 1.f) * .05f * k;
+        p->life = 19;
     } else {
         p->velocity[0] = func_002B3DB0(.01f);
         p->velocity[1] = -func_002B3DF8(.01f);
         p->velocity[2] = func_002B3DB0(.01f);
-        p->velocity[3] = func_002B3DB0(3.1415927f);
-        p->accel[0] = p->accel[1] = p->accel[2] = 0.f;
-        p->accel[3] = 1.f;
-        p->size = (func_002B3DB0(.5f) + 1.f) * .6f;
+        p->angle = func_002B3DB0(3.1415927f);
+        p->acceleration[0] = p->acceleration[1] = p->acceleration[2] = 0.f;
+        p->accelerationScale = 1.f;
+        p->baseScale = (func_002B3DB0(.5f) + 1.f) * .6f;
         p->zOffset = -100.f;
-        p->duration = 32;
-        p->alpha = 64;
+        p->life = 32;
+        p->endColor.rgba[3] = 64;
         p->flags |= 1;
     }
-    p->age = 0;
+    p->colorDuration = 0;
 }
 void UPDATE_SHARDS(void)
 {
