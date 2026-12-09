@@ -46,7 +46,7 @@ typedef struct {
     P6Vec *points[2];
 } TrailQuery;
 typedef struct {
-    u32 flags, light;
+    u32 flags, drawContext;
     u16 material, pad0A;
     u32 zero0C;
     unsigned long offset;
@@ -58,17 +58,20 @@ typedef struct {
     void *matrix[4], *unused30, *packet, *data08, *data0C;
     u32 zero40;
     void *matrix44;
+    u32 field48;
+    u8 field4C, field4D, reserved4E[26];
 } ModelDraw;
 typedef struct {
-    u16 unused, alphaScale;
+    u16 unused, drawFlags;
     union {
         u32 rgba;
         u8 channel[4];
     } color;
     unsigned long offset;
     void *matrix, *packet;
-    u8 flags, padding[3];
+    u8 field18, padding[3];
     void *secondMatrix;
+    u8 reserved20[16];
 } SpriteDraw;
 
 extern Matrix D_01B00980, D_01B009C0, D_01B00A00;
@@ -87,17 +90,18 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
 {
     Emitter *e;
     P6Node *parent = it->cur, *child;
+    TrailQuery query;
+    Matrix world;
+    P6Vec position, tip;
+    ModelDraw modelDraw;
     union {
         P6Iter visit;
         u32 angles[4];
     } scratch;
-    TrailQuery query;
-    Attachment *trail;
-    Matrix world, effect, local, projected;
-    P6Vec position, tip;
-    Animation *animation;
-    ModelDraw modelDraw;
+    Matrix effect, local, projected;
     SpriteDraw spriteDraw;
+    Attachment *trail;
+    Animation *animation;
     float opacity;
     int i, count;
 
@@ -151,7 +155,7 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         if (!(m->flags & 2))
             modelDraw.flags |= 16;
         modelDraw.material = m->material;
-        modelDraw.light = D_00303550;
+        modelDraw.drawContext = D_00303550;
         modelDraw.zero0C = 0;
         modelDraw.offset = 0;
         modelDraw.zero1C = 0;
@@ -198,11 +202,11 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     local[0][1] = local[0][2] = local[0][3] = 0;
     local[1][0] = local[1][2] = local[1][3] = 0;
     local[2][0] = local[2][1] = local[2][3] = 0;
-    spriteDraw.alphaScale = 128;
+    spriteDraw.drawFlags = 128;
     spriteDraw.color.rgba = 0x80808080;
     spriteDraw.offset = 0;
     spriteDraw.matrix = spriteDraw.secondMatrix = projected;
-    spriteDraw.flags = 0;
+    spriteDraw.field18 = 0;
     spriteDraw.packet = D_01B00048;
     count = e->cursor;
     if (count > 64)
