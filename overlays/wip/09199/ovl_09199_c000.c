@@ -1,4 +1,5 @@
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 
@@ -115,7 +116,7 @@ extern u8 D_01B1C130[];
 extern void *D_01B1C15C;
 
 extern void func_0014D3F0(s32, s32, s32);
-extern s32 func_001CE940(s32);
+extern s32 MsGetSummonerNum(s32);
 extern void func_00282060(void *, s32, s32);
 extern s32 func_002B49A0(void *, s32, s32);
 extern void func_002DD0B0(void *, void *);
@@ -145,7 +146,7 @@ typedef struct {
 } BonePositionMessage;
 
 extern void func_01B11618(BonePositionMessage *);
-extern void func_01B11B20(void *);
+extern void func_01B11B20(CharacterNodeInit *);
 extern void func_01B11BC0(void *);
 extern void func_01B11CC8(void *);
 extern void func_01B148C0(void *);
@@ -177,12 +178,7 @@ typedef union {
         void *p14;
         void *p18;
     } p;
-    struct {
-        void *p0;
-        void *p4;
-        s32 w8;
-        u8 bC;
-    } c1;
+    CharacterNodeInit character;
     BonePositionMessage bonePosition;
     ColorTransitionMessage color;
     struct {
@@ -271,19 +267,19 @@ retry:
     case 0: {
         /* DEBT(REG): Preserve the shared command address in $18 across callback calls. */
         register Msg50 *m __asm__("$18") = &m50;
-        if (func_001CE940(D_01B00904) == 0xFF) {
-            m50.c1.p0 = p6ff0;
-            m50.c1.p4 = D_01B00CF0;
-            m50.c1.w8 = 1;
-            m50.c1.bC = 0;
-            func_01B11B20(m);
+        if (MsGetSummonerNum(D_01B00904) == 0xFF) {
+            m50.character.object = p6ff0;
+            m50.character.parent = D_01B00CF0;
+            m50.character.characterId = 1;
+            m50.character.flags = 0;
+            func_01B11B20(&m->character);
         } else {
-            s32 v = func_001CE940(D_01B00904);
-            m50.c1.p0 = p6ff0;
-            m50.c1.p4 = D_01B00CF0;
-            m50.c1.w8 = v;
-            m50.c1.bC = 0;
-            func_01B11B20(m);
+            s32 v = MsGetSummonerNum(D_01B00904);
+            m50.character.object = p6ff0;
+            m50.character.parent = D_01B00CF0;
+            m50.character.characterId = v;
+            m50.character.flags = 0;
+            func_01B11B20(&m->character);
         }
         m50.p.p0 = p6d30;
         m50.p.p4 = &D_01B00D30;

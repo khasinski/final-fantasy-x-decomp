@@ -1,4 +1,4 @@
-"""Check the first character message and both summoner lookup paths in 09653 and 09657."""
+"""Check the first character message and both summoner lookup paths across four related scene controllers."""
 from pathlib import Path
 import re
 import struct
@@ -17,7 +17,8 @@ def run(*args):
 
 def linked_image(tmp, cid, entry, retail):
     unit, fixed, ld, elf, blob = [tmp / n for n in ('unit.o', 'fixed.o', 'unit.ld', 'unit.elf', 'unit.bin')]
-    source = ROOT / f'overlays/wip/{cid:05d}/ovl_{cid:05d}_{BASE+entry:08x}.c'
+    suffix = f'{entry:04x}' if cid in (9199, 9208) else f'{BASE+entry:08x}'
+    source = ROOT / f'overlays/wip/{cid:05d}/ovl_{cid:05d}_{suffix}.c'
     run('tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc', '-O2', '-G0', '-g0', '-Iinclude', '-c', source, '-o', unit)
     run('mipsel-linux-gnu-objcopy', unit, fixed)
     symbols = dict(re.findall(r'^(\w+)\s*=\s*(0x[0-9a-fA-F]+);', (ROOT/'config/symbol_addrs.txt').read_text(), re.M))
@@ -121,8 +122,11 @@ def main():
         0x0C06D0A2, 0x308400FF, 0x90420391)
     count = 0
     with tempfile.TemporaryDirectory() as name:
-        for cid, entry, global_id, constructor, object_offset in (
-            (9653, 0xB938, 0x90C, 0x01B110E8, 0x7000), (9657, 0xB4A0, 0x908, 0x01B10DF0, 0x7010),
+        for cid, entry, global_id, constructor, object_offset, parent_offset in (
+            (9199, 0xC000, 0x904, 0x01B11B20, 0x6FF0, 0xCF0),
+            (9208, 0xDFA0, 0x904, 0x01B13D38, 0x8E00, 0xCF0),
+            (9653, 0xB938, 0x90C, 0x01B110E8, 0x7000, 0xD00),
+            (9657, 0xB4A0, 0x908, 0x01B10DF0, 0x7010, 0xD00),
         ):
             retail = (ROOT / f'build/overlay-audit/overlay-group11-file{cid:05d}.bin').read_bytes()
             linked = linked_image(Path(name), cid, entry, retail)
@@ -130,7 +134,7 @@ def main():
                 for summoners in ((255,), (0, 0), (8, 9), (0x80, 0xFE)):
                     args = entry, global_id, constructor, script_word, summoners
                     expected = ([script_word]*len(summoners),
-                                (BASE+object_offset, BASE+0xD00, 1 if len(summoners)==1 else summoners[1], 0))
+                                (BASE+object_offset, BASE+parent_offset, 1 if len(summoners)==1 else summoners[1], 0))
                     assert first_message(retail, *args) == expected
                     assert first_message(linked, *args) == expected
                     count += 1

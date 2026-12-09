@@ -4,6 +4,7 @@
  */
 #include "../../p6_overlay.h"
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../transform_node_init.h"
 
@@ -86,14 +87,8 @@ typedef struct {
 } SceneBonePosition;
 
 extern void func_01B13830(SceneBonePosition *);
-typedef struct {
-    SceneCharacter *object;
-    void *parent;
-    int characterId;
-    u8 flags;
-} SceneCharacterInit;
 
-extern void func_01B13D38(SceneCharacterInit *);
+extern void func_01B13D38(CharacterNodeInit *);
 extern void func_01B13DD8(void *);
 extern int func_01B13EE0(void *);
 extern void func_01B16AD8(void *);
@@ -290,7 +285,7 @@ typedef union {
     SceneParticleInit particle;
     SceneResourceActivation activation;
     SceneResourceInit resource;
-    SceneCharacterInit character;
+    CharacterNodeInit character;
     SceneBonePosition bone;
 } SceneCommand;
 

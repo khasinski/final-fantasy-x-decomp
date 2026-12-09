@@ -1,4 +1,5 @@
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 
@@ -164,14 +165,8 @@ typedef struct {
 } BonePositionMessage;
 
 extern void func_01B108E8(BonePositionMessage *);
-typedef struct {
-    void *object;
-    void *parent;
-    s32 character;
-    u8 flags;
-} CharacterInit;
 
-extern void func_01B10DF0(CharacterInit *);
+extern void func_01B10DF0(CharacterNodeInit *);
 extern void func_01B10E90(void *);
 extern void func_01B10F98(void *);
 extern void func_01B13DA0(void *);
@@ -223,7 +218,7 @@ typedef union {
         void *p14;
         void *p18;
     } p;
-    CharacterInit character;
+    CharacterNodeInit character;
     BonePositionMessage bonePosition;
     NodeValueMessage nodeValue;
     ColorTransitionMessage color;
@@ -321,7 +316,7 @@ retry:
             if (MsGetSummonerNum(D_01B00908) == 0xFF) {
                 Msg50 *m = &m50;
                 m->character.parent = D_01B00D00;
-                m->character.character = 1;
+                m->character.characterId = 1;
                 m50.character.object = p7010;
                 m50.character.flags = 0;
                 func_01B10DF0(&m->character);
@@ -329,7 +324,7 @@ retry:
                 s32 v = MsGetSummonerNum(D_01B00908);
                 Msg50 *m = &m50;
                 m->character.parent = D_01B00D00;
-                m50.character.character = v;
+                m50.character.characterId = v;
                 m50.character.flags = 0;
                 m50.character.object = p7010;
                 func_01B10DF0(&m->character);

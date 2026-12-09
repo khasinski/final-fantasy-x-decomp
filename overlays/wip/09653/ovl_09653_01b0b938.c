@@ -1,4 +1,5 @@
 #include "../../color_transition.h"
+#include "../../character_node_init.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 
@@ -147,7 +148,7 @@ typedef struct {
 } BonePositionMessage;
 
 extern void func_01B10BE0(BonePositionMessage *);
-extern void func_01B110E8(void *);
+extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B11188(void *);
 extern void func_01B11290(void *);
 extern void func_01B14098(void *);
@@ -175,12 +176,7 @@ typedef union {
         void *p14;
         void *p18;
     } p;
-    struct {
-        void *p0;
-        void *p4;
-        s32 w8;
-        u8 bC;
-    } c1;
+    CharacterNodeInit character;
     BonePositionMessage bonePosition;
     struct {
         void *p0;
@@ -274,19 +270,19 @@ retry:
         case 0:
             if (MsGetSummonerNum(D_01B0090C) == 0xFF) {
                 Msg50 *m = &m50;
-                m->c1.p0 = p7000;
-                m->c1.p4 = D_01B00D00;
-                m->c1.w8 = 1;
-                m->c1.bC = 0;
-                func_01B110E8(m);
+                m->character.object = p7000;
+                m->character.parent = D_01B00D00;
+                m->character.characterId = 1;
+                m->character.flags = 0;
+                func_01B110E8(&m->character);
             } else {
                 s32 v = MsGetSummonerNum(D_01B0090C);
                 Msg50 *m = &m50;
-                m->c1.p0 = p7000;
-                m->c1.p4 = D_01B00D00;
-                m->c1.w8 = v;
-                m->c1.bC = 0;
-                func_01B110E8(m);
+                m->character.object = p7000;
+                m->character.parent = D_01B00D00;
+                m->character.characterId = v;
+                m->character.flags = 0;
+                func_01B110E8(&m->character);
             }
             s4->state = 10;
             /* fallthrough */
