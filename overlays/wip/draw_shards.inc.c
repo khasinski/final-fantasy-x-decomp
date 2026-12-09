@@ -179,10 +179,12 @@ static inline OpChain10 *shard_bucket(ShardPacket *out, u_long128 mask, Scratch 
         out->header.clamp.q = clamp;
     }
     __asm__ volatile("pmflo %0" : "=r"(depth) : "l"(quotient));
-    if (depth < 0)
-        depth = 0;
-    else if (depth > 4095)
-        depth = 4095;
+    if ((unsigned)depth >= 4096) {
+        if (depth < 0)
+            depth = 0;
+        else
+            depth = 4095;
+    }
     /* DEBT(FAKE): The handwritten packet loop traps on signed bucket-address overflow. */
     __asm__ volatile("add %0, %1, %2" : "=r"(head) : "r"(scratch->buckets), "0"(depth * sizeof(*head)));
     return head;
