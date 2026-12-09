@@ -2,6 +2,8 @@
 #include "../../character_node_init.h"
 #include "../../effect_character.h"
 #include "../../camera_commands.h"
+#include "../../blur_node.h"
+#include "../../scene_translation.h"
 #include "../../transform_node_init.h"
 #include "../../color_and_scalar_fade.h"
 
@@ -30,35 +32,6 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
-    float f20;      /* 0x20 */
-    float f24;      /* 0x24 */
-    float f28;      /* 0x28 */
-    float f2C;      /* 0x2C */
-    float f30;      /* 0x30 */
-    float f34;      /* 0x34 */
-    float f38;      /* 0x38 */
-    float f3C;      /* 0x3C */
-    u8 pad40[0x20];
-    float f60;      /* 0x60 */
-    float f64;      /* 0x64 */
-    u8 pad68[0x08];
-    void *p70;      /* 0x70 */
-} Obj4330;
-
-typedef struct {
-    u8 pad00[0x130];
-    s32 w130;       /* 0x130 */
-} Obj43B0;
-
-typedef struct {
-    u8 pad00[0x20];
-    float base[4];
-    float position[4];
-    u8 pad40[0x10];
-} PositionNode;
-
-typedef struct {
-    u8 pad00[0x20];
     float vector[4];
 } VectorNode;
 
@@ -67,8 +40,6 @@ typedef struct {
     s32 angles[3];
     u8 pad2C[4];
 } RotationNode;
-
-
 
 typedef struct {
     P5Chr *character;
@@ -96,6 +67,8 @@ typedef union {
     CharacterAnglesOutput anglesOutput;
     CharacterScalar scalar;
     CameraTarget target;
+    BlurNodeInit blur;
+    SceneTranslationInit translation;
     ComponentTransformInit transform;
     CameraVectorCommand vectorCommand;
     CameraAngularAxes angularAxes;
@@ -152,21 +125,21 @@ typedef union {
 extern u8 D_01B00964;
 extern s32 D_01B00B84;
 extern u8 D_01B00B90;
-extern u8 D_01B00CA0[];
+extern P6Node30 D_01B00CA0;
 extern u8 D_01B00CD0[];
-extern u8 D_01B00D30[];
-extern u8 D_01B00F90[];
+extern ComponentTransformNode D_01B00D30;
+extern P6Node D_01B00F90;
 extern u8 D_01B00FB0[];
 extern VectorNode D_01B00FF0;
 extern VectorNode D_01B01020;
 extern RotationNode D_01B01050;
 extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
-extern Obj4330 D_01B04330;
-extern Obj43B0 D_01B043B0;
+extern BlurNode D_01B04330;
+extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
 extern P5Chr D_01B04AF0;
-extern PositionNode D_01B04C80[4];
+extern SceneTranslation D_01B04C80[4];
 extern VectorNode D_01B04EB0[10];
 extern RotationNode D_01B05120[5];
 extern ComponentTransformNode D_01B05600[5];
@@ -201,7 +174,7 @@ extern void func_01B11168(CameraInit *);
 extern void func_01B11278(void *);
 extern void func_01B11280(void *);
 extern void func_01B11878(void *);
-extern void func_01B121D0(void *);
+extern void func_01B121D0(BlurNodeInit *);
 extern void func_01B12828(void *);
 extern void func_01B12890(ColorAndScalarFade *);
 extern void func_01B12918(void *);
@@ -216,7 +189,7 @@ extern void func_01B13F40(CharacterAnglesOutput *);
 extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14088(void *);
 extern void func_01B17A08(void *);
-extern void func_01B18468(void *);
+extern void func_01B18468(SceneTranslationInit *);
 extern void func_01B18B00(void *);
 extern void func_01B197B8(ComponentTransformInit *);
 extern void func_01B19840(void *);
@@ -247,13 +220,13 @@ void ovl_09114_b778(ArgB778 *update)
     P5Chr *p4af0 = &D_01B04AF0;
     ColorTransition *p4a90 = &D_01B04A90;
     ComponentTransformNode *p5b40 = &D_01B05600[4];
-    Obj43B0 *p43b0 = &D_01B043B0;
+    CameraTargetState *p43b0 = &D_01B043B0;
     Obj4280 *p4280 = &D_01B04280;
-    PositionNode *p4d70 = &D_01B04C80[3];
+    SceneTranslation *p4d70 = &D_01B04C80[3];
     VectorNode *p5060 = &D_01B04EB0[9];
-    PositionNode *baseNode = p4d70 - 2;
+    SceneTranslation *baseNode = p4d70 - 2;
     ComponentTransformNode *p5600 = &D_01B05600[0];
-    Obj4330 *p4330 = &D_01B04330;
+    BlurNode *p4330 = &D_01B04330;
     ObjB778 *controller = update->obj;
 
     switch (controller->state) {
@@ -270,7 +243,7 @@ void ovl_09114_b778(ArgB778 *update)
         s32 i;
         {
             CharacterNodeInit *message = &work.first.characterInit;
-            message->parent = D_01B00F90;
+            message->parent = &D_01B00F90;
             message->characterId = D_01B00B90;
             message->object = p4af0;
             message->flags = 0;
@@ -301,14 +274,14 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.b.b5 = D_01B00964;
         func_01B14088(&work.first);
         work.first.p.p0 = translation;
-        work.first.p.p4 = D_01B00F90;
+        work.first.p.p4 = &D_01B00F90;
         func_01B17A08(&work.first);
         work.first.vectorOutput.vector = translation->vector;
         work.first.vectorOutput.character = p4af0;
         func_01B13E28(&work.first.vectorOutput);
         translation->vector[3] = 1.0f;
         work.first.p.p0 = rotationNode;
-        work.first.p.p4 = D_01B00F90;
+        work.first.p.p4 = &D_01B00F90;
         func_01B18B00(&work.first);
         work.first.anglesOutput.angles = rotationNode->angles;
         work.first.anglesOutput.character = p4af0;
@@ -320,8 +293,8 @@ void ovl_09114_b778(ArgB778 *update)
             ComponentTransformInit *command = &work.withVector.command.transform;
             work.withVector.command.transform.position = translation;
             work.withVector.command.transform.object = p5600;
-            work.withVector.command.transform.parent = D_01B00F90;
-            command->componentData = D_01B00D30;
+            work.withVector.command.transform.parent = &D_01B00F90;
+            command->componentData = &D_01B00D30;
             command->rotation = rotationNode;
             command->scale = D_01B00CD0;
             func_01B197B8(command);
@@ -329,7 +302,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.b.p0 = p5600;
         work.first.b.b5 = D_01B00964;
         func_01B19840(&work.first);
-        work.first.p.p4 = D_01B00F90;
+        work.first.p.p4 = &D_01B00F90;
         work.first.p.p0 = &D_01B00FF0;
         func_01B17A08(&work.first);
         D_01B00FF0.vector[0] = 0.0f;
@@ -337,7 +310,7 @@ void ovl_09114_b778(ArgB778 *update)
         D_01B00FF0.vector[2] = 0.0f;
         D_01B00FF0.vector[3] = 1.0f;
         work.first.p.p0 = &D_01B01020;
-        work.first.p.p4 = D_01B00F90;
+        work.first.p.p4 = &D_01B00F90;
         func_01B17A08(&work.first);
         {
             CharacterVectorOutput *message = &work.first.vectorOutput;
@@ -345,7 +318,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->vector = D_01B01020.vector;
             func_01B136B8(message);
         }
-        work.first.p.p4 = D_01B00F90;
+        work.first.p.p4 = &D_01B00F90;
         work.first.p.p0 = &D_01B01050;
         func_01B18B00(&work.first);
         {
@@ -357,7 +330,7 @@ void ovl_09114_b778(ArgB778 *update)
             D_01B01050.angles[2] = 0;
             command->scale = &D_01B01020;
             command->object = &D_01B01080;
-            command->parent = D_01B00F90;
+            command->parent = &D_01B00F90;
             command->componentData = p5600;
             func_01B197B8(command);
         }
@@ -371,14 +344,14 @@ void ovl_09114_b778(ArgB778 *update)
         func_01B13648(&mA0);
         func_001CE050(D_01B00B90, 0xD8);
         Ch_MotionSetHokan(p4af0->chr, 0);
-        work.withVector.command.p.p4 = D_01B00F90;
-        work.withVector.command.p.p8 = p5600;
-        work.withVector.command.p.p0 = &D_01B04C80[2];
-        func_01B18468(&work.withVector.command);
-        D_01B04C80[2].position[1] = -14.0f;
+        work.withVector.command.translation.parent = &D_01B00F90;
+        work.withVector.command.translation.source = p5600;
+        work.withVector.command.translation.object = &D_01B04C80[2];
+        func_01B18468(&work.withVector.command.translation);
+        D_01B04C80[2].translation[1] = -14.0f;
         {
             CameraInit *message = &work.withVector.command.cameraInit;
-            message->parent = D_01B00F90;
+            message->parent = &D_01B00F90;
             message->distance = 700.0f;
             message->object = &D_01B043B0;
             func_01B11168(message);
@@ -478,13 +451,13 @@ void ovl_09114_b778(ArgB778 *update)
                 ColorTransitionMessage *message = &work.withVector.command.color;
                 message->transition = p4a90;
                 message->step = 1.0f / 30.0f;
-                p4a90->current.b = 255.0f;
                 p4a90->current.g = 255.0f;
                 p4a90->current.r = 255.0f;
                 p4a90->target.b = 255.0f;
                 p4a90->target.g = 255.0f;
                 p4a90->target.a = 0.0f;
                 message->repetitions = 1;
+                p4a90->current.b = 255.0f;
                 func_01B12B70(message);
             }
             position.components[0] = -45.0f;
@@ -513,13 +486,13 @@ void ovl_09114_b778(ArgB778 *update)
      * lane is retained from earlier writes or from the incoming stack. */
     case 200:
         work.withVector.command.p.p0 = p51e0;
-        work.withVector.command.p.p4 = D_01B00F90;
+        work.withVector.command.p.p4 = &D_01B00F90;
         func_01B18B00(&work.withVector.command);
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0x6000;
         p51e0->angles[2] = 0;
         work.withVector.command.p.p0 = p5060;
-        work.withVector.command.p.p4 = D_01B00F90;
+        work.withVector.command.p.p4 = &D_01B00F90;
         func_01B17A08(&work.withVector.command);
         {
             ComponentTransformInit *command = &work.withVector.command.transform;
@@ -532,19 +505,19 @@ void ovl_09114_b778(ArgB778 *update)
             p5060->vector[2] = 0.0f;
             p5060->vector[3] = 1.0f;
             command->object = p5b40;
-            command->parent = D_01B00F90;
+            command->parent = &D_01B00F90;
             func_01B197B8(command);
         }
-        work.withVector.command.p.p4 = D_01B00F90;
+        work.withVector.command.translation.parent = &D_01B00F90;
         p5b40->state = 2;
-        work.withVector.command.p.p8 = p5b40;
-        work.withVector.command.p.p0 = p4d70;
-        func_01B18468(&work.withVector.command);
-        p4d70->position[1] = -10.0f;
-        p4d70->position[2] = 120.0f;
-        p4d70->position[3] = 1.0f;
+        work.withVector.command.translation.source = p5b40;
+        work.withVector.command.translation.object = p4d70;
+        func_01B18468(&work.withVector.command.translation);
+        p4d70->translation[1] = -10.0f;
+        p4d70->translation[2] = 120.0f;
+        p4d70->translation[3] = 1.0f;
         work.withVector.command.target.target = p4d70;
-        p4d70->position[0] = 0.0f;
+        p4d70->translation[0] = 0.0f;
         work.withVector.command.target.object = p43b0;
         func_01B10D08(&work.withVector.command.target);
         {
@@ -575,10 +548,10 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 201:
-        p4d70->position[2] -= controller->f1C;
+        p4d70->translation[2] -= controller->f1C;
         controller->f1C *= 0.975f;
-        if (p4d70->position[2] <= 23.0f) {
-            p4d70->position[2] = 23.0f;
+        if (p4d70->translation[2] <= 23.0f) {
+            p4d70->translation[2] = 23.0f;
             controller->state = 202;
         }
         break;
@@ -594,26 +567,26 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 410:
-        work.withVector.command.p.p0 = p4330;
-        work.withVector.command.p.p4 = D_01B00FB0;
-        work.withVector.command.p.p8 = D_01B00CA0;
-        work.withVector.command.p.pC = D_01B00D30;
-        func_01B121D0(&work.withVector.command);
-        p4330->f30 = 128.0f;
-        p4330->f3C = 90.0f;
+        work.withVector.command.blur.object = p4330;
+        work.withVector.command.blur.parent = D_01B00FB0;
+        work.withVector.command.blur.position = &D_01B00CA0;
+        work.withVector.command.blur.transform = &D_01B00D30;
+        func_01B121D0(&work.withVector.command.blur);
+        p4330->fade.targetColor[0] = 128.0f;
+        p4330->fade.targetColor[3] = 90.0f;
         {
             ColorAndScalarFade *message = &work.withVector.command.fade;
             message->object = p4330;
             message->colorRate = 0.1f;
             message->scalarRate = 1.0f;
-            p4330->f28 = 128.0f;
-            p4330->f24 = 128.0f;
-            p4330->f20 = 128.0f;
-            p4330->f2C = 0.0f;
-            p4330->f38 = 128.0f;
-            p4330->f34 = 128.0f;
-            p4330->f60 = 1.0f;
-            p4330->f64 = 1.0f;
+            p4330->fade.currentColor[2] = 128.0f;
+            p4330->fade.currentColor[1] = 128.0f;
+            p4330->fade.currentColor[0] = 128.0f;
+            p4330->fade.currentColor[3] = 0.0f;
+            p4330->fade.targetColor[2] = 128.0f;
+            p4330->fade.targetColor[1] = 128.0f;
+            p4330->fade.currentScalar = 1.0f;
+            p4330->fade.targetScalar = 1.0f;
             message->mode = 0;
             func_01B12890(message);
         }
@@ -661,8 +634,8 @@ void ovl_09114_b778(ArgB778 *update)
         }
     case 413:
         controller->f1C += 0.05f;
-        if (p4d70->position[2] < 30.0f) {
-            p4d70->position[2] += controller->f1C;
+        if (p4d70->translation[2] < 30.0f) {
+            p4d70->translation[2] += controller->f1C;
         }
         controller->angularStep += 8;
         p51e0->angles[1] = (s32)((u32)p51e0->angles[1] + controller->angularStep);
@@ -678,7 +651,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->object = p4330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
-                p4330->f3C = 0.0f;
+                p4330->fade.targetColor[3] = 0.0f;
                 message->mode = 0;
                 func_01B12890(message);
             }
@@ -686,8 +659,8 @@ void ovl_09114_b778(ArgB778 *update)
         }
     case 402:
         controller->f1C += 0.05f;
-        if (p4d70->position[2] < 30.0f) {
-            p4d70->position[2] += controller->f1C;
+        if (p4d70->translation[2] < 30.0f) {
+            p4d70->translation[2] += controller->f1C;
         }
         controller->angularStep += 8;
         if (p51e0->angles[0] >= -0x7FF) {
@@ -703,7 +676,7 @@ void ovl_09114_b778(ArgB778 *update)
         D_01B04280.f20 = 1.0f;
         {
             CameraFlag *message = &work.withVector.command.flag;
-            message->shift = 0;
+            work.withVector.command.flag.shift = 0;
             D_01B04280.b1C = 0;
             message->object = p43b0;
             message->set = 1;
@@ -713,16 +686,16 @@ void ovl_09114_b778(ArgB778 *update)
             CameraFlag *message = &work.withVector.command.flag;
             message->shift = 1;
             message->object = p43b0;
-            message->set = 0;
+            work.withVector.command.flag.set = 0;
             func_01B11120(message);
         }
-        p43b0->w130 &= ~8;
+        p43b0->flags = (s32)p43b0->flags & ~8;
         position.components[0] = 30.0f;
         position.components[1] = -9.0f;
         position.components[2] = -25.0f;
         position.components[3] = 0.0f;
         func_002DCE08(position.components, mat56a0, position.components);
-        func_002DD020(position.components, D_01B04C80[0].base, position.components);
+        func_002DD020(position.components, &D_01B04C80[0].node.v, position.components);
         work.withVector.command.vectorCommand.object = p43b0;
         work.withVector.command.vectorCommand.vector = position.components;
         func_01B10D48(&work.withVector.command.vectorCommand);
@@ -743,7 +716,7 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[2] = 0.0f;
         position.components[3] = 0.0f;
         func_002DCE08(position.components, mat56a0, position.components);
-        func_002DD020(position.components, baseNode->base, position.components);
+        func_002DD020(position.components, &baseNode->node.v, position.components);
         work.withVector.command.vectorCommand.object = p43b0;
         work.withVector.command.vectorCommand.vector = position.components;
         func_01B10D68(&work.withVector.command.vectorCommand);
@@ -769,7 +742,7 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[1] = 0.0f;
         position.components[3] = 0.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
-        func_002DD020(position.components, D_01B04C80[0].base, position.components);
+        func_002DD020(position.components, &D_01B04C80[0].node.v, position.components);
         work.withVector.command.vectorCommand.object = p43b0;
         work.withVector.command.vectorCommand.vector = position.components;
         func_01B10D48(&work.withVector.command.vectorCommand);
@@ -816,14 +789,14 @@ void ovl_09114_b778(ArgB778 *update)
         p5b40->state = 3;
         p5060->vector[1] = -14.0f;
         p5060->vector[2] = 0.0f;
-        p4d70->position[2] = 50.0f;
-        p4d70->position[3] = 1.0f;
+        p4d70->translation[2] = 50.0f;
+        p4d70->translation[3] = 1.0f;
         p5060->vector[0] = 0.0f;
         p51e0->angles[0] = 0x1400;
         p51e0->angles[1] = 0x1000;
         p51e0->angles[2] = 0;
-        p4d70->position[0] = 0.0f;
-        p4d70->position[1] = 0.0f;
+        p4d70->translation[0] = 0.0f;
+        p4d70->translation[1] = 0.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B10DA0(&work.withVector.command.cameraValue);
@@ -855,11 +828,11 @@ void ovl_09114_b778(ArgB778 *update)
             func_01B10F88(message);
         }
         controller->f1C = (controller->f1C + 3.0f) - 1.0f;
-        p4d70->position[2] -= 0.45f;
+        p4d70->translation[2] -= 0.45f;
         break;
 
     case 1000: {
-        float *t18 = D_01B04C80[0].position;
+        float *t18 = D_01B04C80[0].translation;
         work.withVector.command.flag.shift = 0;
         work.withVector.command.flag.object = p43b0;
         work.withVector.command.flag.set = 1;
@@ -868,10 +841,10 @@ void ovl_09114_b778(ArgB778 *update)
             CameraFlag *message = &work.withVector.command.flag;
             message->shift = 1;
             message->object = p43b0;
-            message->set = 0;
+            work.withVector.command.flag.set = 0;
             func_01B11120(message);
         }
-        p43b0->w130 &= ~8;
+        p43b0->flags = (s32)p43b0->flags & ~8;
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = 0;
         func_01B10CE8(&work.withVector.command.target);
@@ -887,10 +860,10 @@ void ovl_09114_b778(ArgB778 *update)
         }
         func_002DD0B0(p5060->vector, t18);
         p51e0->angles[2] = 0;
-        p4d70->position[0] = 15.0f;
-        p4d70->position[1] = -7.5f;
-        p4d70->position[2] = -22.5f;
-        p4d70->position[3] = 1.0f;
+        p4d70->translation[0] = 15.0f;
+        p4d70->translation[1] = -7.5f;
+        p4d70->translation[2] = -22.5f;
+        p4d70->translation[3] = 1.0f;
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
         {
@@ -921,8 +894,8 @@ void ovl_09114_b778(ArgB778 *update)
         controller->state = 1002;
     case 1002:
         if (controller->stateFrames >= 10) {
-            p4330->f2C = 0.0f;
-            p4330->f3C = 80.0f;
+            p4330->fade.currentColor[3] = 0.0f;
+            p4330->fade.targetColor[3] = 80.0f;
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
                 message->object = p4330;
@@ -935,14 +908,14 @@ void ovl_09114_b778(ArgB778 *update)
         }
     case 1003:
         controller->f1C += 1.0f;
-        p4d70->position[0] += 2.0f;
-        p4d70->position[1] += 1.5f;
-        p4d70->position[2] -= 2.5f;
+        p4d70->translation[0] += 2.0f;
+        p4d70->translation[1] += 1.5f;
+        p4d70->translation[2] -= 2.5f;
         if (controller->stateFrames >= 30) {
             controller->state++;
         }
     case 1004:
-        func_002DD0B0(position.components, D_01B04C80[0].position);
+        func_002DD0B0(position.components, D_01B04C80[0].translation);
         position.components[2] += 2.0f;
         position.components[1] -= controller->f1C;
         func_002DCE08(position.components, p5600->matrix, position.components);
@@ -965,7 +938,7 @@ void ovl_09114_b778(ArgB778 *update)
         {
             ColorAndScalarFade *message = &work.withVector.command.fade;
             message->object = p4330;
-            p4330->f3C = 0.0f;
+            p4330->fade.targetColor[3] = 0.0f;
             message->mode = 0;
             message->colorRate = 1.0f;
             message->scalarRate = 1.0f;
@@ -987,12 +960,12 @@ void ovl_09114_b778(ArgB778 *update)
         p5060->vector[0] = -7.0f;
         p5060->vector[1] = -10.0f;
         p51e0->angles[2] = 0;
-        p4d70->position[2] = 130.0f;
-        p4d70->position[3] = 1.0f;
+        p4d70->translation[2] = 130.0f;
+        p4d70->translation[3] = 1.0f;
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
-        p4d70->position[0] = 0.0f;
-        p4d70->position[1] = 0.0f;
+        p4d70->translation[0] = 0.0f;
+        p4d70->translation[1] = 0.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B10DA0(&work.withVector.command.cameraValue);
@@ -1024,7 +997,7 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 901:
-        p4d70->position[2] -= 1.2f;
+        p4d70->translation[2] -= 1.2f;
         if (controller->stateFrames >= 70) {
             position.components[0] = -12.0f;
             position.components[1] = -25.0f;
@@ -1044,13 +1017,13 @@ void ovl_09114_b778(ArgB778 *update)
                 p5060->vector[2] = -70.0f;
                 p5060->vector[1] = -5.0f;
                 p51e0->angles[1] = 0x4400;
-                p4d70->position[2] = 35.0f;
-                p4d70->position[3] = 1.0f;
+                p4d70->translation[2] = 35.0f;
+                p4d70->translation[3] = 1.0f;
                 p5060->vector[0] = 0.0f;
                 p51e0->angles[2] = 0;
                 p51e0->angles[0] = 0;
-                p4d70->position[0] = 0.0f;
-                p4d70->position[1] = 0.0f;
+                p4d70->translation[0] = 0.0f;
+                p4d70->translation[1] = 0.0f;
                 message->object = p43b0;
                 message->rate = 0.0f;
                 message->mode = 0;
@@ -1062,16 +1035,16 @@ void ovl_09114_b778(ArgB778 *update)
                 message->angle = -0x800;
                 func_01B10F48(message);
             }
-            p4330->f3C = 80.0f;
-            p4330->f64 = 0.95f;
-            p4330->p70 = baseNode;
+            p4330->fade.targetColor[3] = 80.0f;
+            p4330->fade.targetScalar = 0.95f;
+            p4330->position = &baseNode->node;
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
                 message->object = p4330;
                 message->colorRate = 1.0f / 45.0f;
                 message->scalarRate = 1.0f;
-                p4330->f2C = 0.0f;
-                p4330->f60 = 1.0f;
+                p4330->fade.currentColor[3] = 0.0f;
+                p4330->fade.currentScalar = 1.0f;
                 message->mode = 0;
                 func_01B12890(message);
             }
@@ -1082,7 +1055,7 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 902:
-        p4d70->position[2] += controller->f1C;
+        p4d70->translation[2] += controller->f1C;
         controller->f1C += 0.1f;
         if (controller->stateFrames >= 20) {
             position.components[0] = -7.0f;
@@ -1120,7 +1093,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->object = p4330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
-                p4330->f3C = 0.0f;
+                p4330->fade.targetColor[3] = 0.0f;
                 message->mode = 0;
                 func_01B12890(message);
             }
