@@ -207,7 +207,12 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     bankIndex = 0;
     bank = bank_address(0);
     packet = bank + 1;
+#ifdef DRAW_FIRST_ENTRY_ONLY
+    /* 09716 renders the first entry without reading the mesh count. */
+    for (i = 0; i < 1; i++, entry++) {
+#else
     for (i = 0; i < mesh->count; i++, entry++) {
+#endif
         Submesh *sub = entry->submesh;
         Group *group = (Group *)((u8 *)sub + sub->group_offset);
         Vec *vertices = (Vec *)((u8 *)sub + sub->vertex_offset);

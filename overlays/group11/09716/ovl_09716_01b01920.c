@@ -12,14 +12,14 @@ typedef struct {
 } Work1920;
 
 extern Work1920 *D_01B07ED0;
-extern s32 D_01B07ED4;
+extern u8 *D_01B07ED4;
 extern u8 D_01B0D630[];
 extern void func_01B00AD0(void);
 extern s32 func_01B020D8(s32);
 extern u64 *op_oef2_a_get(void *, s32, s32);
 extern void func_002DD128(float *);
 extern void func_01B027E0(s32, float *);
-extern void func_01B00CB0(s32, s32, float *, float *, u64, s32, float, float);
+extern void func_01B00CB0(s32, void *, float *, float *, u64, s32, float, float);
 extern void func_01B00BB0(void);
 extern void func_01B048D0(void *);
 
