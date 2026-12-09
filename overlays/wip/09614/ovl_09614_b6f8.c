@@ -135,7 +135,7 @@ extern u8 D_01B00FB0[];
 extern Node30 D_01B00FF0;
 extern Node30 D_01B01020;
 extern Rot30 D_01B01050;
-extern u8 D_01B01080[];
+extern ComponentTransformNode D_01B01080;
 extern Obj4280 D_01B04280;
 extern Obj4330 D_01B04330;
 extern Obj43B0 D_01B043B0;
@@ -150,6 +150,7 @@ extern Rot30 D_01B05120[5];
 extern ComponentTransformNode D_01B05210[];
 
 typedef union {
+    ComponentTransformInit component;
     CameraInit cameraInit;
     CameraValue cameraValue;
     CameraVectorBlend blend;
@@ -302,18 +303,21 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         D_01B01050.w20 = 0;
         D_01B01050.w24 = 0;
         D_01B01050.w28 = 0;
-        work.head.p.p0 = D_01B01080;
-        m->p.p4 = D_01B00F90;
-        m->p.p8 = p5600;
-        m->p.pC = &D_01B00FF0;
-        m->p.p10 = &D_01B01050;
-        m->p.p14 = &D_01B01020;
-        func_01B18230(m);
-        work.head.b1.p0 = D_01B01080;
+        {
+            ComponentTransformInit *frame = &m->component;
+            frame->object = &D_01B01080;
+            frame->parent = D_01B00F90;
+            frame->componentData = p5600;
+            frame->position = &D_01B00FF0;
+            frame->rotation = &D_01B01050;
+            frame->scale = &D_01B01020;
+            func_01B18230(frame);
+        }
+        work.head.b1.p0 = &D_01B01080;
         work.head.b1.b5 = D_01B00F6C;
         func_01B182B8(m);
         work.head.p.p0 = p4af0;
-        work.head.p.p4 = D_01B01080;
+        work.head.p.p4 = &D_01B01080;
         func_01B128B8(m);
         mA0 = p4af0;
         func_01B12650(&mA0);
@@ -493,11 +497,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = 0.0f;
         vec50[0] = 0.98f;
         vec50[1] = 0.0f;
-        m->linearAxes.object = p43b0;
-        m->linearAxes.values = vec40;
-        m->linearAxes.rates = vec50;
-        m->linearAxes.mode = 0;
-        func_01B107E0(&m->linearAxes);
+        {
+            CameraLinearAxes *message = &m->linearAxes;
+            message->object = p43b0;
+            message->values = vec40;
+            message->rates = vec50;
+            message->mode = 0;
+            func_01B107E0(message);
+        }
         s->f1C = 3.0f;
         s->state++;
         break;
@@ -713,9 +720,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[0] = 60.0f;
         vec40[1] = -10.0f;
         vec40[2] = 0.0f;
-        work.withVector.command.cameraPosition.object = p43b0;
-        work.withVector.command.cameraPosition.position = vec40;
-        func_01B107B0(&work.withVector.command.cameraPosition);
+        {
+            CameraPosition *message = &work.withVector.command.cameraPosition;
+            message->object = p43b0;
+            message->position = vec40;
+            func_01B107B0(message);
+        }
         s->state++;
         break;
 
@@ -1012,7 +1022,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->object = p43b0;
-                work.withVector.command.blend.vector = vec40;
+                message->vector = vec40;
                 message->rate = 0.01f;
                 func_01B108A0(message);
             }
@@ -1070,8 +1080,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             func_002DCE08(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
-                work.withVector.command.blend.vector = vec40;
-                work.withVector.command.blend.object = p43b0;
+                message->vector = vec40;
+                message->object = p43b0;
                 message->rate = 1.0f;
                 func_01B108A0(message);
             }
