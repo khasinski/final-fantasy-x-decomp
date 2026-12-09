@@ -1004,7 +1004,7 @@ retry:
         if (s8->stateFrames >= 12) {
             m60.h.p4 = &D_01B00FB0;
             m60.h.p0 = D_01B06AD0;
-            m60.h.p10 = (u8 *)&D_01B04C80[0] + 0x20;
+            m60.h.p10 = &D_01B04C80[0].node.v;
             m60.h.p14 = p5600->matrix[2];
             m60.h.p8 = 0;
             m60.h.hC = 0;

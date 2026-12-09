@@ -190,11 +190,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     s32 cntBC;
     SceneTranslation *p4d70 = &D_01B04C80[3];
     Rot30 *p51e0 = &D_01B05120[4];
-    SceneTranslation *p4d20 = &D_01B04C80[2];
+    Obj4280 *p4280 = &D_01B04280;
     Node30 *p5060 = &D_01B04EB0[9];
     u8 *p4af0 = D_01B04AF0;
     ColorTransition *p4a90 = &D_01B04A90;
-    Obj4280 *p4280 = &D_01B04280;
+    SceneTranslation *p4d20 = &D_01B04C80[2];
     ComponentTransformNode *p5b40 = &D_01B05210[7];
     SceneTranslation *p4cd0 = &D_01B04C80[1];
     /* DEBT(REG): Carry the state controller in $23 across scene callbacks. */
