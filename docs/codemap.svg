@@ -26,8 +26,8 @@
 <rect x="32" y="84" width="322" height="4" rx="2" fill="#22c55e"/>
 <text x="48" y="110" class="kpi-lbl">Main ELF (SCES_504.90)</text>
 <text x="48" y="142" class="kpi-val" style="fill:#22c55e">100.00%</text>
-<text x="48" y="162" class="kpi-sub">C without proven HASM (112 KB)</text>
-<text x="48" y="178" class="tiny muted">11,399 / 11,612 funcs  |  0.0 KB open</text>
+<text x="48" y="162" class="kpi-sub">C; 0.0 KB open</text>
+<text x="48" y="178" class="tiny muted">11,399 / 11,399 funcs  |  + 213 HASM outside</text>
 <rect x="370" y="84" width="322" height="104" rx="8" fill="#161b22" stroke="#30363d"/>
 <rect x="370" y="84" width="322" height="4" rx="2" fill="#06b6d4"/>
 <text x="386" y="110" class="kpi-lbl">584 EE Overlays</text>
@@ -38,7 +38,7 @@
 <rect x="708" y="84" width="322" height="4" rx="2" fill="#38bdf8"/>
 <text x="724" y="110" class="kpi-lbl">Combined Known EE</text>
 <text x="724" y="142" class="kpi-val" style="fill:#38bdf8">~87.82%</text>
-<text x="724" y="162" class="kpi-sub">C without proven HASM (0.11 MB)</text>
+<text x="724" y="162" class="kpi-sub">C; + 0.11 MB HASM outside</text>
 <text x="724" y="178" class="tiny muted">16.95 / 19.30 MB  |  open 2.35 MB</text>
 <rect x="1046" y="84" width="322" height="104" rx="8" fill="#161b22" stroke="#30363d"/>
 <rect x="1046" y="84" width="322" height="4" rx="2" fill="#22c55e"/>
@@ -5925,7 +5925,7 @@
 <rect x="178" y="899" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="899" width="206.13" height="15" fill="#22c55e"/>
 <rect x="384.13" y="899" width="133.87" height="15" fill="#475569"/>
-<text x="528" y="911" class="tiny mono muted">100.0%  ( 0.0 KB open / 249.6 KB)</text>
+<text x="528" y="911" class="tiny mono muted">100.0%  ( 0.0 KB open / 151.3 KB) + 98.3 KB HASM</text>
 <text x="168" y="938" text-anchor="end" class="small mono">menu/to</text>
 <rect x="178" y="926" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="926" width="340.00" height="15" fill="#22c55e"/>
@@ -5938,7 +5938,7 @@
 <rect x="178" y="980" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="980" width="336.58" height="15" fill="#22c55e"/>
 <rect x="514.58" y="980" width="3.42" height="15" fill="#475569"/>
-<text x="528" y="992" class="tiny mono muted">100.0%  ( 0.0 KB open / 176.3 KB)</text>
+<text x="528" y="992" class="tiny mono muted">100.0%  ( 0.0 KB open / 174.6 KB) + 1.8 KB HASM</text>
 <text x="168" y="1019" text-anchor="end" class="small mono">atel</text>
 <rect x="178" y="1007" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1007" width="340.00" height="15" fill="#22c55e"/>
@@ -5951,7 +5951,7 @@
 <rect x="178" y="1061" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1061" width="337.33" height="15" fill="#22c55e"/>
 <rect x="515.33" y="1061" width="2.67" height="15" fill="#475569"/>
-<text x="528" y="1073" class="tiny mono muted">100.0%  ( 0.0 KB open / 113.0 KB)</text>
+<text x="528" y="1073" class="tiny mono muted">100.0%  ( 0.0 KB open / 112.2 KB) + 0.9 KB HASM</text>
 <text x="168" y="1100" text-anchor="end" class="small mono">rc</text>
 <rect x="178" y="1088" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1088" width="340.00" height="15" fill="#22c55e"/>
@@ -5960,7 +5960,7 @@
 <rect x="178" y="1115" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1115" width="338.20" height="15" fill="#22c55e"/>
 <rect x="516.20" y="1115" width="1.80" height="15" fill="#475569"/>
-<text x="528" y="1127" class="tiny mono muted">100.0%  ( 0.0 KB open /  71.6 KB)</text>
+<text x="528" y="1127" class="tiny mono muted">100.0%  ( 0.0 KB open /  71.2 KB) + 0.4 KB HASM</text>
 <text x="168" y="1154" text-anchor="end" class="small mono">abm</text>
 <rect x="178" y="1142" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1142" width="340.00" height="15" fill="#22c55e"/>
@@ -5969,7 +5969,7 @@
 <rect x="178" y="1169" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1169" width="328.83" height="15" fill="#22c55e"/>
 <rect x="506.83" y="1169" width="11.17" height="15" fill="#475569"/>
-<text x="528" y="1181" class="tiny mono muted">100.0%  ( 0.0 KB open /  53.5 KB)</text>
+<text x="528" y="1181" class="tiny mono muted">100.0%  ( 0.0 KB open /  51.8 KB) + 1.8 KB HASM</text>
 <text x="168" y="1208" text-anchor="end" class="small mono">movie</text>
 <rect x="178" y="1196" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1196" width="340.00" height="15" fill="#22c55e"/>
@@ -5978,7 +5978,7 @@
 <rect x="178" y="1223" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1223" width="316.21" height="15" fill="#22c55e"/>
 <rect x="494.21" y="1223" width="23.79" height="15" fill="#475569"/>
-<text x="528" y="1235" class="tiny mono muted">100.0%  ( 0.0 KB open /  32.8 KB)</text>
+<text x="528" y="1235" class="tiny mono muted">100.0%  ( 0.0 KB open /  30.5 KB) + 2.3 KB HASM</text>
 <text x="168" y="1262" text-anchor="end" class="small mono">tk</text>
 <rect x="178" y="1250" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1250" width="340.00" height="15" fill="#22c55e"/>
@@ -5991,7 +5991,7 @@
 <rect x="178" y="1304" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1304" width="311.28" height="15" fill="#22c55e"/>
 <rect x="489.28" y="1304" width="28.72" height="15" fill="#475569"/>
-<text x="528" y="1316" class="tiny mono muted">100.0%  ( 0.0 KB open /  19.4 KB)</text>
+<text x="528" y="1316" class="tiny mono muted">100.0%  ( 0.0 KB open /  17.8 KB) + 1.6 KB HASM</text>
 <text x="168" y="1343" text-anchor="end" class="small mono">libmscd</text>
 <rect x="178" y="1331" width="340" height="15" rx="2" fill="#0b0f14"/>
 <rect x="178" y="1331" width="340.00" height="15" fill="#22c55e"/>

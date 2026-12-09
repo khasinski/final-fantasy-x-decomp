@@ -224,9 +224,9 @@ def build_svg():
 
     # KPI Cards
     cards = [
-        ("Main ELF (SCES_504.90)", f"{elf_decomp:.2f}%", f"C without proven HASM ({stats['policy_bytes']/1e3:.0f} KB)", f"{stats['c_funcs']:,} / {stats['total_funcs']:,} funcs  |  {stats['open_bytes']/1024:.1f} KB open", C_MATCH),
+        ("Main ELF (SCES_504.90)", f"{elf_decomp:.2f}%", f"C; {stats['open_bytes']/1024:.1f} KB open", f"{stats['c_funcs']:,} / {stats['total_funcs'] - stats['policy_funcs']:,} funcs  |  + {stats['policy_funcs']} HASM outside", C_MATCH),
         ("584 EE Overlays", f"{ovl_decomp:.2f}%", f"C; {ovl['policy_assembly_bytes']/1e6:.2f} MB VU0/MMI unverified", f"{ovl_full} / {ovl_tot} full containers ({100*ovl_full/ovl_tot:.1f}%)", C_CYAN),
-        ("Combined Known EE", f"~{comb_decomp:.2f}%", f"C without proven HASM ({(comb_tot-comb_decomp_tot)/1e6:.2f} MB)", f"{comb_num/1e6:.2f} / {comb_decomp_tot/1e6:.2f} MB  |  open {(comb_decomp_tot-comb_num)/1e6:.2f} MB", "#38bdf8"),
+        ("Combined Known EE", f"~{comb_decomp:.2f}%", f"C; + {(comb_tot-comb_decomp_tot)/1e6:.2f} MB HASM outside", f"{comb_num/1e6:.2f} / {comb_decomp_tot/1e6:.2f} MB  |  open {(comb_decomp_tot-comb_num)/1e6:.2f} MB", "#38bdf8"),
         ("IOP & VU1", f"VU1 {vu_pct:.0f}% · IOP {iop_decomp:.1f}%", f"VU1: {vu['total_instructions']:,} insns | IOP: {iop_mfuncs}/{iop_tfuncs} funcs", f"IOPSOUND {iop_mbytes/1024:.1f}/{iop_cbytes/1024:.1f} KB C89  |  + 24 SDK IRX", C_MATCH if vu_from_src else C_PURPLE),
     ]
     cw = 322
@@ -334,7 +334,7 @@ def build_svg():
             svg.append(f'<rect x="{bar_x+w_c:.2f}" y="{by}" width="{w_o:.2f}" height="15" fill="{C_OPEN}"/>')
         if w_p > 0:
             svg.append(f'<rect x="{bar_x+w_c+w_o:.2f}" y="{by}" width="{w_p:.2f}" height="15" fill="{C_POLICY}"/>')
-        info = f"{dec_pct:5.1f}%  ({ob/1024:4.1f} KB open / {tot/1024:5.1f} KB)"
+        info = f"{dec_pct:5.1f}%  ({ob/1024:4.1f} KB open / {dec_tot/1024:5.1f} KB)" + (f" + {pb/1024:.1f} KB HASM" if pb else "")
         svg.append(f'<text x="{bar_x + bar_w + 10}" y="{by + 12}" class="tiny mono muted">{html.escape(info)}</text>')
         by += 27
 

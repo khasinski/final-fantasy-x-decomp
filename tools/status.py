@@ -80,7 +80,9 @@ for n in tier1:
 done = {n: s for n, s in funcs.items() if n in defined and (n not in hand or n in tier1)}
 dbytes = sum(done.values())
 if not json_output:
-    print(f"resident ELF C coverage: {len(done)}/{len(funcs)} functions, {dbytes:#x}/{total:#x} bytes = {100*dbytes/total:.2f}% (main ELF only)")
+    _nh = sum(1 for n in hand if n in funcs and n not in tier1); _hb = sum(funcs[n] for n in hand if n in funcs and n not in tier1)
+    print(f"resident ELF C coverage: {len(done)}/{len(funcs) - _nh} functions, {dbytes:#x}/{total - _hb:#x} bytes = {100*dbytes/max(total - _hb, 1):.2f}% "
+          f"(main ELF; {_nh} proven handwritten functions, {_hb:#x} bytes, kept outside)")
 hbytes = sum(funcs[n] for n in hand)
 cats = collections.Counter()
 for n, c in hand.items():
