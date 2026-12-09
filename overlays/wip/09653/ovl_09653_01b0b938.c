@@ -119,7 +119,7 @@ extern u8 D_01B1B6F0[];
 extern void *D_01B1B71C;
 
 extern void func_0014D3F0(s32, s32, s32);
-extern u8 MsGetSummonerNum(u8);
+extern int MsGetSummonerNum(int);
 extern void func_00282060(struct Pool *, u8, u8);
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void func_002DD0B0(void *, void *);
