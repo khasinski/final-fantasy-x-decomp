@@ -11,9 +11,11 @@
         work->layout.faceTag.d[0] = 0x902dc00000008001UL;
         work->layout.faceTag.d[1] = 0x412412412UL;
         work->layout.material[2].d[0] = texture->d[0];
+#ifndef MESH_COMPACT_PROJECTION
         VU0_QMTC2(31, rgba(group->color));
         VU0_OP("vitof0.xyzw $vf31,$vf31");
         VU0_SQC2(31, 0x2e0, work);
+#endif
         tex = work->layout.material[2].d[0];
         work->layout.textureOffset.q = 0;
         for (k = 0; k < 2; k++) {
@@ -46,7 +48,7 @@
             out = base->vertices;
             do {
                 int clip;
-                Projected *a = &projected[face->vertex[0]], *b = &projected[face->vertex[1]],
+                const void *a = &projected[face->vertex[0]], *b = &projected[face->vertex[1]],
                           *c = &projected[face->vertex[2]];
                 VU0_LQC2(15, 0, a);
                 VU0_LQC2(16, 0, b);

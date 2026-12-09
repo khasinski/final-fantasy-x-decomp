@@ -1,4 +1,4 @@
-"""Rebuild 4FD0 and 4818 with EE GCC and verify the GIF channel protocol and VU packet operations at every placement."""
+"""Rebuild the generated-UV mesh renderers with EE GCC and verify the GIF channel protocol and VU packet operations at every placement."""
 from pathlib import Path
 import json
 import struct
@@ -119,14 +119,45 @@ def projection_transfers(code):
     return [(w >> 26, w >> 16 & 31, w & 0xffff) for w in code[start:end] if w >> 26 in (54, 62)]
 
 
-def check_family(source, offset, size, calls, vu_count, lit):
+def check_projection_layout(code, shift, has_group_color):
+    """Trace each vertex index to the address passed to its VU geometry load."""
+    load = next(i for i, word in enumerate(code) if word >> 26 == 54 and (word >> 16 & 31) == 15)
+    start = max(i for i in range(load) if code[i] >> 26 == 37 and code[i] & 65535 == 0)
+    indices = {}
+    seen = []
+    for word in code[start:load + 12]:
+        op, rs, rt, rd = word >> 26, word >> 21 & 31, word >> 16 & 31, word >> 11 & 31
+        if op == 37:
+            indices[rt] = (word & 65535, 0, None)
+        elif op == 0 and word & 63 in (0, 56) and rt in indices:
+            offset, _, base = indices[rt]
+            indices[rd] = (offset, word >> 6 & 31, base)
+        elif op == 0 and word & 63 in (32, 33):
+            index, base = (rs, rt) if rs in indices else (rt, rs)
+            if index in indices:
+                offset, scale, _ = indices[index]
+                indices[rd] = (offset, scale, base)
+        elif op == 54 and rt in (15, 16, 17):
+            assert word & 65535 == 0
+            seen.append((rt, *indices[rs]))
+            if rt == 17:
+                break
+    assert [(lane, offset, scale) for lane, offset, scale, _ in seen] == [
+        (15, 0, shift), (16, 2, shift), (17, 4, shift)]
+    assert len({base for _, _, _, base in seen}) == 1
+    group_color_stores = [word for word in code if word >> 26 == 62 and word & 65535 == 0x2e0]
+    assert len(group_color_stores) == int(has_group_color)
+
+
+def check_family(source, offset, size, calls, vu_count, lit, cid=9044, compact=False):
     def check(code):
         packet(code, calls)
         gif_channels(code)
         verify_colors(code, lit)
+        check_projection_layout(code, 4 if compact else 5, not compact)
 
     rows=json.loads((ROOT/'build/overlay-map/functions.json').read_text())['functions']
-    ref=next(x for x in rows if x['container']==9044 and x['offset']==offset)
+    ref=next(x for x in rows if x['container']==cid and x['offset']==offset)
     family=[x for x in rows if x['hash_res']==ref['hash_res']]
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
@@ -158,3 +189,5 @@ if __name__ == '__main__':
     check_family(SOURCE, 0x4fd0, 2112, CALLS, 112, False)
     check_family(SOURCE.with_name("ovl_09044_draw_lit_generated_uv_mesh.c"), 0x4818, 1976,
                  [0x2B3888, 0x2B73D8, 0x2B7320, 0x2D10D8, 0x2D1AB8, 0x2B39C0], 91, True)
+    check_family(SOURCE.parents[1] / "09335/ovl_09335_draw_lit_generated_uv_mesh.c", 0x4750, 1932,
+                 [0x2B3888, 0x2B73D8, 0x2B7320, 0x2D10D8, 0x2D1AB8, 0x2B39C0], 89, True, cid=9335, compact=True)
