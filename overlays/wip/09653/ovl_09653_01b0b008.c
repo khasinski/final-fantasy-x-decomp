@@ -53,16 +53,17 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x20];
+    float vector[4];
+} Position7430;
+
+typedef struct {
+    u8 pad00[0x20];
     float f20;
     float f24;
     float f28;
     float f2C;
     u8 pad30[0xC0];
-    u8 padF0[0x20];
-    float f110;
-    float f114;
-    float f118;
-    float f11C;
+    Position7430 position; /* 0xF0 */
 } Obj7340;
 
 typedef struct {
@@ -103,7 +104,6 @@ extern u8 D_01B070A0[];
 extern Obj7230 D_01B07190;
 extern Obj71E0 D_01B071E0;
 extern Obj7340 D_01B07340;
-extern u8 D_01B07430[];
 extern Obj7760Elem D_01B07760[2];
 extern u8 D_01B07FA0[];
 extern u8 D_01B08040[];
@@ -329,7 +329,7 @@ static inline void call_0dff0(void *p0, void *p4) {
 static inline void call_0e010(void *p0, void *p4) {
     Msg2 m; m.p.p0 = p0; m.p.p4 = p4; func_01B0E010(&m);
 }
-static inline void do_400_init(Obj71E0 *p71e0, u8 *p7430, Obj7760Elem *p7790, u8 *p5310, Obj52D0 *p52d0, float *vec40) {
+static inline void do_400_init(Obj71E0 *p71e0, Position7430 *p7430, Obj7760Elem *p7790, u8 *p5310, Obj52D0 *p52d0, float *vec40) {
     union {
         Msg2 pair;
         MsgF2 motion;
@@ -345,9 +345,9 @@ static inline void do_400_init(Obj71E0 *p71e0, u8 *p7430, Obj7760Elem *p7790, u8
     vec40[0] = 0.0f;
     vec40[1] = 0.0f;
     vec40[2] = 0.0f;
-    *(float *)(p7430 + 0x24) = -14.0f;
-    *(float *)(p7430 + 0x28) = 0.0f;
-    *(float *)(p7430 + 0x20) = 0.0f;
+    p7430->vector[1] = -14.0f;
+    p7430->vector[2] = 0.0f;
+    p7430->vector[0] = 0.0f;
     func_01B0E2E0(&message.pair);
 
     message.motion.p0 = p5310;
@@ -380,7 +380,7 @@ void func_01B0B008(ArgB008 *s0)
     TransformLinkMessage transform;
     Obj71E0 *p71e0;
     Obj71E0 *p71e0_b;
-    u8 *p7430;
+    Position7430 *p7430;
     u8 *p7430_b;
     u8 *p70a0;
     u8 *p70a0_b;
@@ -400,8 +400,8 @@ void func_01B0B008(ArgB008 *s0)
     s32 clob;
     p71e0 = &D_01B071E0;
     p71e0_b = p71e0 + 1;
-    p7430 = D_01B07430;
-    p7430_b = p7430 + 1;
+    p7430 = &D_01B07340.position;
+    p7430_b = (u8 *)p7430 + 1;
     p70a0 = D_01B070A0;
     p70a0_b = p70a0 + 1;
     p7760 = &D_01B07760[0];
@@ -455,7 +455,7 @@ void func_01B0B008(ArgB008 *s0)
         m40 = -40.0f;
         func_01B0A880(D_01B09DD0, p70a0);
         call_14b40(p7340, D_01B00D20);
-        call_10f60(p70a0, p7430 - 0xD0);
+        call_10f60(p70a0, &p7340->f20);
         /* DEBT(ORDER): Constrain the scale store to occur between the output-vector and attachment calls. */
         *(float volatile *)&p7340->f2C = f1_0;
         call_156a8_v(p7760, D_01B00D20);
@@ -485,13 +485,13 @@ void func_01B0B008(ArgB008 *s0)
             /* DEBT(ORDER): Prepare all three spatial components before writing the four-component vector. */
             __asm__("" : "+f"(f1), "+f"(f0), "+f"(f28));
             /* DEBT(ORDER): Write the 7430 vector starting with the first spatial component. */
-            *(float volatile *)(p7430 + 0x20) = f1;
+            *(volatile float *)&p7430->vector[0] = f1;
             /* DEBT(ORDER): Write the second component between the first and third. */
-            *(float volatile *)(p7430 + 0x24) = f0;
+            *(volatile float *)&p7430->vector[1] = f0;
             /* DEBT(ORDER): Write the ROM-sourced third component before the homogeneous coordinate. */
-            *(float volatile *)(p7430 + 0x28) = f28;
+            *(volatile float *)&p7430->vector[2] = f28;
             /* DEBT(ORDER): Finish the vector with its homogeneous coordinate before the attachment call. */
-            *(float volatile *)(p7430 + 0x2C) = f1_0;
+            *(volatile float *)&p7430->vector[3] = f1_0;
         }
         call_156a8_v(p7790, D_01B00D20);
         p7790->w24 = -0x2000;
@@ -507,11 +507,11 @@ void func_01B0B008(ArgB008 *s0)
         call_15010(p7230, D_01B00D20, p7fa0);
         {
             /* DEBT(ORDER): Load the source x coordinate before y and z. */
-            float f2 = *(float volatile *)(p7430 + 0x20);
+            float f2 = *(volatile float *)&p7430->vector[0];
             /* DEBT(ORDER): Load y before z and before storing the destination. */
-            float f0 = *(float volatile *)(p7430 + 0x24);
+            float f0 = *(volatile float *)&p7430->vector[1];
             /* DEBT(ORDER): Finish the source loads before copying the three coordinates. */
-            float f1 = *(float volatile *)(p7430 + 0x28);
+            float f1 = *(volatile float *)&p7430->vector[2];
             /* DEBT(ORDER): Write the copied first coordinate before the other two. */
             *(float volatile *)&p7230->f30[0] = f2;
             /* DEBT(ORDER): Keep the copied second coordinate between the first and third stores. */
@@ -543,9 +543,9 @@ void func_01B0B008(ArgB008 *s0)
             f2 = -14.0f;
             p7230->f30[0] = f3;
             p7230->f30[1] = f1;
-            *(float *)(p7430 + 0x20) = 0.0f;
-            *(float *)(p7430 + 0x24) = f2;
-            *(float *)(p7430 + 0x28) = 0.0f;
+            p7430->vector[0] = 0.0f;
+            p7430->vector[1] = f2;
+            p7430->vector[2] = 0.0f;
             p71e0->f38 = m40;
             /* DEBT(ORDER): Publish the attachment after writing the camera position and vertical offset. */
             *(void *volatile *)&p7230->p40 = p7fa0;
@@ -628,7 +628,7 @@ next_chr:
         call_10f60_p(p70a0, vec40);
         p7230->f30[1] = vec40[1] - 20.0f;
         func_002DCF48(mat00, (u8 *)p80f0 - 0xB0);
-        func_002DCE08(p7430 + 0x20, mat00, f80);
+        func_002DCE08(p7430->vector, mat00, f80);
         p7790->w20 = 0x2000;
         p7790->w24 = -0x1000;
         p7790->w28 = 0;
