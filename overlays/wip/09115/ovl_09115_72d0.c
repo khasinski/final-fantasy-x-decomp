@@ -61,8 +61,6 @@ void func_01B072D0(P6Iter *arg)
         float sizeFactor;
         if (st->cooldown-- != 0) goto draw;
         random = func_001ACEA0();
-        /* DEBT(ORDER): Keep random live across this point. */
-        __asm__("" : "+r"(random));
         spawn.n = ((random >> 2) & 31) + 16;
         st->cooldown = (random & 3) + 1;
         spawn.ring = &st->ring;
@@ -86,8 +84,6 @@ void func_01B072D0(P6Iter *arg)
                 p->anim.timer = 0;
                 r = func_001ACED8() - center;
                 rnd = func_001ACEA0();
-                /* DEBT(ORDER): Keep rnd live across this point. */
-                __asm__("" : "+r"(rnd));
                 p->anim.timer = rnd;
                 p->animationIndex = ((rnd & 3) == 0);
                 if (p->animationIndex) {
@@ -101,12 +97,9 @@ void func_01B072D0(P6Iter *arg)
                 } else {
                     /* DEBT(REG): Keep product in $f0 for the assignment from r * 0.75f. */
                     register float product __asm__("$f0");
-                    /* DEBT(REG): Keep bias in $f1 for the assignment from 0.15f. */
-                    register float bias __asm__("$f1");
                     p->c.color = 0x40808080;
                     product = r * 0.75f;
-                    bias = 0.15f;
-                    size = product + bias;
+                    size = product + 0.15f;
                     p->rot = p->anim.timer;
                     p->baseScale = (size * amplitude + amplitude) * sizeFactor;
                 }
