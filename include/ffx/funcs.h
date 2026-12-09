@@ -1543,7 +1543,7 @@ void func_002DD948(void *dst, float *src);
 void *func_002EEF1C(void *dst, const void *src, int n); /* DEBT(NAME): memcpy */
 void *func_002EF0D0(void *dst, int c, int n);
 int func_002F0978(const char *a, const char *b, u32 n); /* newlib strncasecmp (tolower compare) */
-void *func_002F0C10(void *dst, const void *src, int n); /* DEBT(NAME): strncpy */
+char *func_002F0C10(char *dst, const char *src, unsigned n); /* DEBT(NAME): strncpy */
 void func_2023C10(void);
 
 /* ---- functions of the w4 chunks, 0x1A9C50-0x1D1BF0 ---- */

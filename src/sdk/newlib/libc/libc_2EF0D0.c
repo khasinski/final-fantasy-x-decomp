@@ -7,8 +7,6 @@
 
 /* Module: newlib libc (reent, stdio, strtod/strtol, rand) */
 
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2EF0D0", func_002EF0D0);
-
 void func_002EF190(W11Reent *ptr) {
 }
 

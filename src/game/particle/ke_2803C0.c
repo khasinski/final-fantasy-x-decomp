@@ -1883,239 +1883,44 @@ float func_00282758(float x, float y) {
     return v.f[0];
 }
 
-void func_00282780(u32 a0, u32 a1)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($4)\n"
-        "lqc2       $vf2, 0x0($5)\n"
-        "vmove.xy   $vf1, $vf2\n"
-        "sqc2       $vf31, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1));
-}
+void func_00282780(Vec4 *dst, const Vec4 *src);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282780);
 
-void func_00282798(void * dst, void * src)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($4)\n"
-        "lqc2       $vf4, 0x0($5)\n"
-        "vmove.xyz  $vf1, $vf4\n"
-        "sqc2       $vf1, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(dst), "r"(src));
-}
+void func_00282798(void *dst, void *src);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282798);
 
-void func_002827B0(u32 a0, u32 a1, float f12)
-{
-    __asm__ volatile(
-        "swc1       $f12, 0x0($4)\n"
-        "lqc2       $vf1, 0x0($4)\n"
-        "lqc2       $vf2, 0x0($5)\n"
-        "vmulx.xyz  $vf2, $vf2, $vf1x\n"
-        "sqc2       $vf2, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1));
-}
+void func_002827B0(Vec4 *dst, const Vec4 *src, float scale);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002827B0);
 
-void func_002827D0(u32 a0, u32 a1, float f12)
-{
-    __asm__ volatile(
-        "swc1       $f12, 0x0($4)\n"
-        "lqc2       $vf1, 0x0($4)\n"
-        "lqc2       $vf2, 0x0($5)\n"
-        "vmulx.xy   $vf2, $vf2, $vf1x\n"
-        "sqc2       $vf2, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1));
-}
+void func_002827D0(Vec4 *dst, const Vec4 *src, float scale);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002827D0);
 
-void func_002827F0(u32 a0, u32 a1, u32 a2)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($5)\n"
-        "lqc2       $vf2, 0x0($6)\n"
-        "lqc2       $vf3, 0x0($4)\n"
-        "vadd.xy    $vf3, $vf1, $vf2\n"
-        "sqc2       $vf3, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
-}
+void func_002827F0(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002827F0);
 
-void func_00282810(u32 a0, u32 a1, u32 a2)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($5)\n"
-        "lqc2       $vf2, 0x0($6)\n"
-        "lqc2       $vf3, 0x0($4)\n"
-        "vsub.xyz   $vf3, $vf1, $vf2\n"
-        "sqc2       $vf3, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
-}
+void func_00282810(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282810);
 
-void func_00282830(u32 a0, u32 a1, u32 a2)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($5)\n"
-        "lqc2       $vf2, 0x0($6)\n"
-        "lqc2       $vf3, 0x0($4)\n"
-        "vadd.xyz   $vf3, $vf1, $vf2\n"
-        "sqc2       $vf3, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
-}
+void func_00282830(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282830);
 
-void func_00282850(u32 a0, u32 a1, u32 a2)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($5)\n"
-        "lqc2       $vf2, 0x0($6)\n"
-        "lqc2       $vf3, 0x0($4)\n"
-        "vsub.xy    $vf3, $vf1, $vf2\n"
-        "sqc2       $vf3, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
-}
+void func_00282850(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282850);
 
-void func_00282870(u32 a0, u32 a1, u32 a2)
-{
-    __asm__ volatile(
-        ".set noreorder\n"
-        "lqc2       $vf1, 0x0($5)\n"
-        "lqc2       $vf2, 0x0($6)\n"
-        "vadd.xy    $vf1, $vf1, $vf2\n"
-        "vftoi4.xy  $vf31, $vf1\n"
-        "vftoi0.zw  $vf31, $vf1\n"
-        "lui        $2, (0x45800000 >> 16)\n"
-        "dsll       $2, $2, 16\n"
-        "ori        $2, $2, 0x4580\n"
-        "dsll       $2, $2, 16\n"
-        "qmtc2.ni   $2, $vf29\n"
-        "ctc2.ni    $0, $vi16\n"
-        "vsub.xyw   $vf0, $vf1, $vf0\n"
-        "vsub.xy    $vf0, $vf29, $vf1\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "cfc2.ni    $2, $vi16\n"
-        "andi       $2, $2, 0xC0\n"
-        "beqz       $2, 1f\n"
-        " nop\n"
-        "addiu      $2, $0, 0x0\n"
-        "ori        $2, $0, 0x8000\n"
-        "ctc2.ni    $2, $vi1\n"
-        "vmfir.w    $vf31, $vi1\n"
-        "1:\n"
-        "sqc2       $vf31, 0x0($4)\n"
-        ".set reorder\n"
-        : : "r"(a0), "r"(a1), "r"(a2) : "$2");
-}
+void func_00282870(void *dst, const void *pos, const void *offset);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282870);
 
-void func_002828E0(u32 a0, u32 a1)
-{
-    __asm__ volatile(
-        ".set noreorder\n"
-        "lqc2       $vf1, 0x0($5)\n"
-        "vftoi4.xy  $vf2, $vf1\n"
-        "vftoi0.zw  $vf2, $vf1\n"
-        "lui        $2, (0x45800000 >> 16)\n"
-        "dsll       $2, $2, 16\n"
-        "ori        $2, $2, 0x4580\n"
-        "dsll       $2, $2, 16\n"
-        "qmtc2.ni   $2, $vf29\n"
-        "ctc2.ni    $0, $vi16\n"
-        "vsub.xyw   $vf0, $vf1, $vf0\n"
-        "vsub.xy    $vf0, $vf29, $vf1\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "cfc2.ni    $2, $vi16\n"
-        "andi       $2, $2, 0xC0\n"
-        "beqz       $2, 1f\n"
-        " nop\n"
-        "addiu      $2, $0, 0x0\n"
-        "ori        $2, $0, 0x8000\n"
-        "ctc2.ni    $2, $vi1\n"
-        "vmfir.w    $vf2, $vi1\n"
-        "1:\n"
-        "sqc2       $vf2, 0x0($4)\n"
-        ".set reorder\n"
-        : : "r"(a0), "r"(a1) : "$2");
-}
+void func_002828E0(void *dst, const void *pos);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002828E0);
 
-void func_00282948(u32 a0, u32 a1)
-{
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($5)\n"
-        "vmul.xy    $vf31, $vf1, $vf1\n"
-        "vaddy.x    $vf31, $vf31, $vf31y\n"
-        ".word      0x4A1F03BD                    # vsqrt      Q, $vf31x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf31, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf31x\n"
-        "vwaitq\n"
-        "vmulq.xy   $vf31, $vf1, Q\n"
-        "sqc2       $vf31, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1));
-}
+void func_00282948(Vec4 *dst, const Vec4 *src);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282948);
 
-int func_00282978(u32 a0, u32 a1, u32 a2)
-{
-    register int res __asm__("$2");
+int func_00282978(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_00282978);
 
-    __asm__ volatile(
-        "lqc2       $vf1, 0x0($5)\n"
-        "lqc2       $vf2, 0x10($5)\n"
-        "lqc2       $vf3, 0x20($5)\n"
-        "lqc2       $vf4, 0x30($5)\n"
-        "lqc2       $vf5, 0x0($6)\n"
-        "vmulax.xyzw ACC, $vf1, $vf5x\n"
-        "vmadday.xyzw ACC, $vf2, $vf5y\n"
-        "vmaddaz.xyzw ACC, $vf3, $vf5z\n"
-        "vmaddw.xyzw $vf5, $vf4, $vf5w\n"
-        "vdiv       Q, $vf0w, $vf5w\n"
-        "lui        $2, (0x45800000 >> 16)\n"
-        "dsll       $2, $2, 16\n"
-        "ori        $2, $2, 0x4580\n"
-        "dsll       $2, $2, 16\n"
-        "qmtc2.ni   $2, $vf29\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf5, $vf5, Q\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "ctc2.ni    $0, $vi16\n"
-        "vsub.xyw   $vf0, $vf5, $vf0\n"
-        "vsub.xy    $vf0, $vf29, $vf5\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "vnop\n"
-        "cfc2.ni    $2, $vi16\n"
-        "andi       $2, $2, 0xC0\n"
-        "sqc2       $vf5, 0x0($4)\n"
-        "nop\n"
-        : "=r"(res) : "r"(a0), "r"(a1), "r"(a2));
-    return res;
-}
-
-void func_002829F8(u32 a0, u32 a1)
-{
-    __asm__ volatile(
-        "lqc2       $vf10, 0x0($5)\n"
-        "vdiv       Q, $vf0w, $vf10w\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf9, $vf10, Q\n"
-        "vftoi4.xy  $vf9, $vf9\n"
-        "vftoi0.z   $vf9, $vf9\n"
-        "vftoi0.w   $vf9, $vf10\n"
-        "sqc2       $vf9, 0x0($4)\n"
-        "nop\n"
-        :  : "r"(a0), "r"(a1));
-}
+void func_002829F8(Vec4 *dst, const Vec4 *src);
+INCLUDE_ASM("build/ee_asm/game/particle/ke_2803C0", func_002829F8);
 
 float func_00282A20(int n, float x)
 {
@@ -2506,6 +2311,7 @@ typedef struct {
 } Ke2832F0Arg;
 
 /* Tier 1: the VU0 block is one macro per instruction with its branches written as C control flow. */
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for explicit nop padding. */
 int func_002832F0(void *arg)
 {
     s32 pos[4];
@@ -2718,6 +2524,7 @@ typedef struct KeThWork {
 extern double D_005743E8;
 extern double D_005743F0;
 
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void pppKeTh(u8 *base, KeThEv *ev, ScriptCtx *ctx)
 {
     u8 mat[0x40];
@@ -3757,6 +3564,7 @@ extern double D_00574400;
 double func_002EBF18(double a, double b);
 int func_002EC2A0(double a);
 
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void func_00285540(char *base, void *p, void *entry, int *out)
 {
     KeEvB *ev = p;

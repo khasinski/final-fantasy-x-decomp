@@ -488,7 +488,7 @@ float MsGetChrWidth(int id);
 
 /* ---- opu_mfifo ---- */
 typedef struct T6_Th300Subs { u8 pad00[0x20]; u8 *subs; } T6_Th300Subs; /* DEBT(NAME): obj300 + 0x20 = base of the 0x100-byte sub blocks */
-void op_mfifo_set(void *p, int q, int r, int s);
+void op_mfifo_set(void *storage, const u_long128 *point, int prepend, u16 parameter);
 
 /* ---- opu_damage ---- */
 extern char D_005754D8[];
@@ -579,6 +579,7 @@ void func_00255238(void);
 /* ---- func_00256708 ---- */
 #ifndef GIF_CHCR
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* GIF DMA channel control; bit 8 = STR (transfer running) */
+#endif
 
 /* ---- func_00257090 ---- */
 void func_00256970(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z);

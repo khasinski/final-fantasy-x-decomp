@@ -5,21 +5,22 @@
 #include "ffx/r6.h"
 #include "ffx/v6.h"
 
-void func_002B0FC0(u32 a0, u32 a1)
-{
-    __asm__ volatile(
-        "lw         $6, 0x220($4)\n"
-        "addiu      $6, $6, 0x30\n"
-        "lui        $3, (0x3D800000 >> 16)\n"
-        "qmtc2.ni   $3, $vf26\n"
-        "lqc2       $vf21, 0x10($6)\n"
-        "vmulx.xyzw $vf21, $vf21, $vf26x\n"
-        "sqc2       $vf21, 0x60($6)\n"
-        "daddu     $2, $5, $0\n"
-        :  : "r"(a0), "r"(a1) : "$2", "$3", "$6");
-}
-
 #include "vu0.h"
+
+int func_002B0FC0(ScriptThread *thread, int result)
+{
+    register u8 *base __asm__("$6") = (u8 *)thread->sub + 0x30; /* DEBT(REG): base in $6 holds the subrecord vector at offset 0x30. */
+    register u32 scaleBits __asm__("$3"); /* 1/16 */ /* DEBT(REG): scaleBits in $3 holds the 1/16 scalar transferred to the vector unit. */
+    register int ret __asm__("$2"); /* DEBT(REG): ret in $2 holds the command handler return value. */
+    __asm__ volatile("" : "+r"(base)); /* DEBT(ORDER): Keep base live here before VU0_QMTC2_NI. */
+    __asm__ volatile("lui %0, 0x3d80" : "=r"(scaleBits));
+    VU0_QMTC2_NI(26, scaleBits);
+    VU0_LQC2(21, 0x10, base);
+    VU0_OP("vmulx.xyzw $vf21, $vf21, $vf26x");
+    VU0_SQC2(21, 0x60, base);
+    MIPS_MOVE(ret, result);
+    return ret;
+}
 
 extern float eff_sin_t[];
 void op_unit_m(void *m);

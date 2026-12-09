@@ -41,107 +41,94 @@ int func_001AC128(u32 i) {
     return r;
 }
 
-void func_001AC188(u32 a0, u32 a1, u32 a2)
+static inline void msLoadBasis(const Vec4 *matrix)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x10($5)\n"
-        "lqc2       $vf6, 0x20($5)\n"
-        "lqc2       $vf7, 0x30($5)\n"
-        "lqc2       $vf8, 0x0($6)\n"
-        "lqc2       $vf9, 0x10($6)\n"
-        "vmulax.xyzw ACC, $vf4, $vf8x\n"
-        "vmadday.xyzw ACC, $vf5, $vf8y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-        "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
-        "lqc2       $vf10, 0x20($6)\n"
-        "vmulax.xyzw ACC, $vf4, $vf9x\n"
-        "vmadday.xyzw ACC, $vf5, $vf9y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
-        "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
-        "sqc2       $vf12, 0x0($4)\n"
-        "lqc2       $vf11, 0x30($6)\n"
-        "vmulax.xyzw ACC, $vf4, $vf10x\n"
-        "vmadday.xyzw ACC, $vf5, $vf10y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
-        "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
-        "sqc2       $vf13, 0x10($4)\n"
-        "vmulax.xyzw ACC, $vf4, $vf11x\n"
-        "vmadday.xyzw ACC, $vf5, $vf11y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
-        "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
-        "sqc2       $vf14, 0x20($4)\n"
-        "sqc2      $vf15, 0x30($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
+    VU0_LQC2(4, 0, matrix);
+    VU0_LQC2(5, 0x10, matrix);
+    VU0_LQC2(6, 0x20, matrix);
+    VU0_LQC2(7, 0x30, matrix);
 }
 
-void func_001AC200(u32 a0, u32 a1, u32 a2)
+#define MS_TRANSFORM_COLUMN(out, in) do { \
+    VU0_OP("vmulax.xyzw ACC, $vf4, $vf" #in "x"); \
+    VU0_OP("vmadday.xyzw ACC, $vf5, $vf" #in "y"); \
+    VU0_OP("vmaddaz.xyzw ACC, $vf6, $vf" #in "z"); \
+    VU0_OP("vmaddw.xyzw $vf" #out ", $vf7, $vf" #in "w"); \
+} while (0)
+
+static inline void msNormalizeVector(void)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x10($5)\n"
-        "lqc2       $vf6, 0x20($5)\n"
-        "lqc2       $vf7, 0x30($5)\n"
-        "lqc2       $vf8, 0x0($6)\n"
-        "vmulax.xyzw ACC, $vf4, $vf8x\n"
-        "vmadday.xyzw ACC, $vf5, $vf8y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-        "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
-        "sqc2      $vf12, 0x0($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
+    VU0_OP("vmul.xyz $vf5, $vf4, $vf4");
+    VU0_OP("vaddy.x $vf5, $vf5, $vf5y");
+    VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
+    VU0_OP("vrsqrt Q, $vf0w, $vf5x");
+    VU0_OP("vwaitq");
+    VU0_OP("vmulq.xyz $vf4, $vf4, Q");
 }
 
-void func_001AC230(u8 * a, u8 * b)
+void func_001AC188(Vec4 *dst, const Vec4 *matrix, const Vec4 *rhs)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "vmul.xyz   $vf5, $vf4, $vf4\n"
-        "vaddy.x    $vf5, $vf5, $vf5y\n"
-        "vaddz.x    $vf5, $vf5, $vf5z\n"
-        "vrsqrt     Q, $vf0w, $vf5x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf4, $vf4, Q\n"
-        "sqc2      $vf4, 0x0($4)\n"
-        :  : "r"(a), "r"(b));
+    msLoadBasis(matrix);
+    VU0_LQC2(8, 0, rhs);
+    VU0_LQC2(9, 0x10, rhs);
+    MS_TRANSFORM_COLUMN(12, 8);
+    VU0_LQC2(10, 0x20, rhs);
+    MS_TRANSFORM_COLUMN(13, 9);
+    VU0_SQC2(12, 0, dst);
+    VU0_LQC2(11, 0x30, rhs);
+    MS_TRANSFORM_COLUMN(14, 10);
+    VU0_SQC2(13, 0x10, dst);
+    MS_TRANSFORM_COLUMN(15, 11);
+    VU0_SQC2(14, 0x20, dst);
+    VU0_SQC2(15, 0x30, dst);
 }
 
-void func_001AC258(float t, float * dst, float * src, int n)
+void func_001AC200(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
-    __asm__ volatile(
-        "mfc1       $2, $f12\n"
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf6, 0x0($6)\n"
-        "vsub.xyz   $vf4, $vf4, $vf6\n"
-        "qmtc2.ni   $2, $vf6\n"
-        "vmul.xyz   $vf5, $vf4, $vf4\n"
-        "vaddy.x    $vf5, $vf5, $vf5y\n"
-        "vaddz.x    $vf5, $vf5, $vf5z\n"
-        "vrsqrt     Q, $vf0w, $vf5x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf4, $vf4, Q\n"
-        "vmulx.xyz  $vf4, $vf4, $vf6x\n"
-        "sqc2      $vf4, 0x0($4)\n"
-        :  : "r"(dst), "r"(src), "r"(n) : "$2");
+    msLoadBasis(matrix);
+    VU0_LQC2(8, 0, src);
+    MS_TRANSFORM_COLUMN(12, 8);
+    VU0_SQC2(12, 0, dst);
 }
 
-void func_001AC290(u32 a0, u32 a1, u32 a2, float f12, float f13)
+void func_001AC230(u8 *dst, u8 *src)
 {
-    __asm__ volatile(
-        "mfc1       $2, $f12\n"
-        "mfc1       $3, $f13\n"
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x0($6)\n"
-        "qmtc2.ni   $2, $vf6\n"
-        "qmtc2.ni   $3, $vf7\n"
-        "vaddx.x    $vf8, $vf6, $vf7x\n"
-        "vdiv       Q, $vf0w, $vf8x\n"
-        "vmulx.xyz  $vf4, $vf4, $vf7x\n"
-        "vmulx.xyz  $vf5, $vf5, $vf6x\n"
-        "vadd.xyz   $vf4, $vf4, $vf5\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf4, $vf4, Q\n"
-        "sqc2      $vf4, 0x0($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2) : "$2", "$3");
+    VU0_LQC2(4, 0, src);
+    msNormalizeVector();
+    VU0_SQC2(4, 0, dst);
+}
+
+void func_001AC258(float *dst, float *src, float *origin, float scale)
+{
+    register u32 scaleBits __asm__("$2"); /* DEBT(REG): scaleBits in $2 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
+    MIPS_MFC1(scaleBits, scale);
+    VU0_LQC2(4, 0, src);
+    VU0_LQC2(6, 0, origin);
+    VU0_OP("vsub.xyz $vf4, $vf4, $vf6");
+    VU0_QMTC2_NI(6, scaleBits);
+    msNormalizeVector();
+    VU0_OP("vmulx.xyz $vf4, $vf4, $vf6x");
+    VU0_SQC2(4, 0, dst);
+}
+
+void func_001AC290(float *dst, float *a, float *b, float weightA, float weightB)
+{
+    register u32 firstWeightBits __asm__("$2"); /* DEBT(REG): firstWeightBits in $2 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
+    register u32 secondWeightBits __asm__("$3"); /* DEBT(REG): secondWeightBits in $3 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
+    MIPS_MFC1(firstWeightBits, weightA);
+    MIPS_MFC1(secondWeightBits, weightB);
+    VU0_LQC2(4, 0, a);
+    VU0_LQC2(5, 0, b);
+    VU0_QMTC2_NI(6, firstWeightBits);
+    VU0_QMTC2_NI(7, secondWeightBits);
+    VU0_OP("vaddx.x $vf8, $vf6, $vf7x");
+    VU0_OP("vdiv Q, $vf0w, $vf8x");
+    VU0_OP("vmulx.xyz $vf4, $vf4, $vf7x");
+    VU0_OP("vmulx.xyz $vf5, $vf5, $vf6x");
+    VU0_OP("vadd.xyz $vf4, $vf4, $vf5");
+    VU0_OP("vwaitq");
+    VU0_OP("vmulq.xyz $vf4, $vf4, Q");
+    VU0_SQC2(4, 0, dst);
 }
 
 float func_001AC2D0(float *v)
@@ -153,7 +140,7 @@ float func_001AC2D0(float *v)
     VU0_OP("vmul.xyz $vf5, $vf4, $vf4");
     VU0_OP("vaddy.x $vf5, $vf5, $vf5y");
     VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
-    VU0_OP(".word 0x4A0503BD"); /* vsqrt Q, $vf5x */
+    VU0_OP("vsqrt Q, $vf5x");
     VU0_OP("vwaitq");
     VU0_OP("vaddq.xyzw $vf5, $vf0, Q");
     VU0_QMFC2_NI(r, 5);
@@ -170,7 +157,7 @@ float func_001AC310(float *v)
     VU0_LQC2(4, 0, v);
     VU0_OP("vmul.xz $vf5, $vf4, $vf4");
     VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
-    VU0_OP(".word 0x4A0503BD"); /* vsqrt Q, $vf5x */
+    VU0_OP("vsqrt Q, $vf5x");
     VU0_OP("vwaitq");
     VU0_OP("vaddq.xyzw $vf5, $vf0, Q");
     VU0_QMFC2_NI(r, 5);
@@ -189,7 +176,7 @@ float func_001AC348(float *a, float *b)
     VU0_OP("vsub.xz $vf4, $vf4, $vf6");
     VU0_OP("vmul.xz $vf5, $vf4, $vf4");
     VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
-    VU0_OP(".word 0x4A0503BD"); /* vsqrt Q, $vf5x */
+    VU0_OP("vsqrt Q, $vf5x");
     VU0_OP("vwaitq");
     VU0_OP("vaddq.xyzw $vf5, $vf0, Q");
     VU0_QMFC2_NI(r, 5);
@@ -209,7 +196,7 @@ float func_001AC388(float *a, float *b)
     VU0_OP("vmul.xyz $vf5, $vf4, $vf4");
     VU0_OP("vaddy.x $vf5, $vf5, $vf5y");
     VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
-    VU0_OP(".word 0x4A0503BD"); /* vsqrt Q, $vf5x */
+    VU0_OP("vsqrt Q, $vf5x");
     VU0_OP("vwaitq");
     VU0_OP("vaddq.xyzw $vf5, $vf0, Q");
     VU0_QMFC2_NI(r, 5);
@@ -218,50 +205,38 @@ float func_001AC388(float *a, float *b)
     return t;
 }
 
-void func_001AC3D0(float * dst, float * a, float * b)
+void func_001AC3D0(float *dst, float *a, float *b)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x0($6)\n"
-        "vadd.xyz   $vf6, $vf4, $vf5\n"
-        "sqc2      $vf6, 0x0($4)\n"
-        :  : "r"(dst), "r"(a), "r"(b));
+    VU0_LQC2(4, 0, a);
+    VU0_LQC2(5, 0, b);
+    VU0_OP("vadd.xyz $vf6, $vf4, $vf5");
+    VU0_SQC2(6, 0, dst);
 }
 
-void func_001AC3E8(float * dst, float * a, float * b)
+void func_001AC3E8(float *dst, float *a, float *b)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x0($6)\n"
-        "vsub.xyz   $vf6, $vf4, $vf5\n"
-        "sqc2      $vf6, 0x0($4)\n"
-        :  : "r"(dst), "r"(a), "r"(b));
+    VU0_LQC2(4, 0, a);
+    VU0_LQC2(5, 0, b);
+    VU0_OP("vsub.xyz $vf6, $vf4, $vf5");
+    VU0_SQC2(6, 0, dst);
 }
 
-void func_001AC400(u32 a0, u32 a1, u32 a2)
+void func_001AC400(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x10($5)\n"
-        "lqc2       $vf6, 0x20($5)\n"
-        "lqc2       $vf7, 0x30($5)\n"
-        "lqc2       $vf12, 0x0($6)\n"
-        "vsub.xyzw  $vf8, $vf8, $vf8\n"
-        "vaddw.x    $vf8, $vf0, $vf0w\n"
-        "vsub.xyzw  $vf9, $vf9, $vf9\n"
-        "vaddw.y    $vf9, $vf0, $vf0w\n"
-        "vsub.xyzw  $vf10, $vf10, $vf10\n"
-        "vaddw.z    $vf10, $vf0, $vf0w\n"
-        "vadd.xyzw  $vf11, $vf0, $vf12\n"
-        "vmulax.xyzw ACC, $vf4, $vf11x\n"
-        "vmadday.xyzw ACC, $vf5, $vf11y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
-        "vmaddw.xyzw $vf11, $vf7, $vf11w\n"
-        "sqc2       $vf8, 0x0($4)\n"
-        "sqc2       $vf9, 0x10($4)\n"
-        "sqc2       $vf10, 0x20($4)\n"
-        "sqc2      $vf11, 0x30($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
+    msLoadBasis(matrix);
+    VU0_LQC2(12, 0, translation);
+    VU0_OP("vsub.xyzw $vf8, $vf8, $vf8");
+    VU0_OP("vaddw.x $vf8, $vf0, $vf0w");
+    VU0_OP("vsub.xyzw $vf9, $vf9, $vf9");
+    VU0_OP("vaddw.y $vf9, $vf0, $vf0w");
+    VU0_OP("vsub.xyzw $vf10, $vf10, $vf10");
+    VU0_OP("vaddw.z $vf10, $vf0, $vf0w");
+    VU0_OP("vadd.xyzw $vf11, $vf0, $vf12");
+    MS_TRANSFORM_COLUMN(11, 11);
+    VU0_SQC2(8, 0, dst);
+    VU0_SQC2(9, 0x10, dst);
+    VU0_SQC2(10, 0x20, dst);
+    VU0_SQC2(11, 0x30, dst);
 }
 
 float func_002E8648(float);
@@ -560,28 +535,26 @@ void func_001ACAE8(float *a, float *b, float *c)
     VU0_SQC2(1, 0, a);
 }
 
-void func_001ACB10(float * v, float f)
+void func_001ACB10(float *v, float scale)
 {
-    __asm__ volatile(
-        "mfc1       $2, $f12\n"
-        "lqc2       $vf1, 0x0($4)\n"
-        "qmtc2.ni   $2, $vf2\n"
-        "vmulx.xyzw $vf1, $vf1, $vf2x\n"
-        "sqc2      $vf1, 0x0($4)\n"
-        :  : "r"(v) : "$2");
+    register u32 scaleBits __asm__("$2"); /* DEBT(REG): scaleBits in $2 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
+    MIPS_MFC1(scaleBits, scale);
+    VU0_LQC2(1, 0, v);
+    VU0_QMTC2_NI(2, scaleBits);
+    VU0_OP("vmulx.xyzw $vf1, $vf1, $vf2x");
+    VU0_SQC2(1, 0, v);
 }
 
-void func_001ACB28(u32 a0, float f12)
+void func_001ACB28(float *v, float scale)
 {
-    __asm__ volatile(
-        "mfc1       $2, $f12\n"
-        "lqc2       $vf1, 0x0($4)\n"
-        "qmtc2.ni   $2, $vf2\n"
-        "vdiv       Q, $vf0w, $vf2x\n"
-        "vwaitq\n"
-        "vmulq.xyzw $vf1, $vf1, Q\n"
-        "sqc2      $vf1, 0x0($4)\n"
-        :  : "r"(a0) : "$2");
+    register u32 scaleBits __asm__("$2"); /* DEBT(REG): scaleBits in $2 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
+    MIPS_MFC1(scaleBits, scale);
+    VU0_LQC2(1, 0, v);
+    VU0_QMTC2_NI(2, scaleBits);
+    VU0_OP("vdiv Q, $vf0w, $vf2x");
+    VU0_OP("vwaitq");
+    VU0_OP("vmulq.xyzw $vf1, $vf1, Q");
+    VU0_SQC2(1, 0, v);
 }
 
 void func_001ACB48(float *dst, float *eye, float *at, float *up, float roll)
@@ -666,46 +639,58 @@ void func_001ACB48(float *dst, float *eye, float *at, float *up, float roll)
     VU0_SQC2(11, 0x30, p_dst);
 }
 
-void func_001ACCB0(u32 a0, u32 a1)
+void func_001ACCB0(Vec4 *dst, const Vec4 *screen)
 {
-    __asm__ volatile(
-        "addiu      $8, $5, 0x70\n"
-        "addiu      $7, $5, 0x10\n"
-        "addiu      $6, $5, 0x20\n"
-        "addiu      $3, $5, 0x30\n"
-        "addiu      $2, $5, 0x50\n"
-        "addiu      $5, $5, 0x40\n"
-        "lqc2       $vf4, 0x0($7)\n"
-        "lqc2       $vf5, 0x0($6)\n"
-        "lqc2       $vf6, 0x0($3)\n"
-        "lqc2       $vf7, 0x0($2)\n"
-        "lqc2       $vf8, 0x0($5)\n"
-        "lqc2       $vf9, 0x0($8)\n"
-        "vadd.xy    $vf5, $vf5, $vf6\n"
-        "vadd.xy    $vf5, $vf5, $vf9\n"
-        "vsub.xy    $vf5, $vf5, $vf7\n"
-        "vmulw.xy   $vf4, $vf4, $vf4w\n"
-        "vmulz.x    $vf4, $vf4, $vf8z\n"
-        "vmulw.y    $vf4, $vf4, $vf8w\n"
-        "vdiv       Q, $vf4x, $vf7z\n"
-        "vwaitq\n"
-        "vaddq.x    $vf4, $vf0, Q\n"
-        "vdiv       Q, $vf4y, $vf7w\n"
-        "vwaitq\n"
-        "vaddq.y    $vf4, $vf0, Q\n"
-        "vmove.xyz  $vf1, $vf0\n"
-        "vsub.w     $vf1, $vf1, $vf1\n"
-        "vmove.yzw  $vf2, $vf1\n"
-        "vmove.x    $vf2, $vf4\n"
-        "sqc2       $vf2, 0x0($4)\n"
-        "vmove.xzw  $vf3, $vf1\n"
-        "vmove.y    $vf3, $vf4\n"
-        "sqc2       $vf3, 0x10($4)\n"
-        "vmove.w    $vf5, $vf0\n"
-        "sqc2       $vf5, 0x20($4)\n"
-        "vmove.xyw  $vf4, $vf1\n"
-        "sqc2      $vf4, 0x30($4)\n"
-        : "+r"(a1) : "r"(a0) : "$2", "$3", "$6", "$7", "$8");
+    register const Vec4 *base __asm__("$5") = screen; /* DEBT(REG): base in $5 holds the screen parameter block from which the vector addresses are derived. */
+    register const Vec4 *offset __asm__("$8"); /* DEBT(REG): offset in $8 holds the corresponding screen vector address for its VU load. */
+    register const Vec4 *scale __asm__("$7"); /* DEBT(REG): scale in $7 holds the corresponding screen vector address for its VU load. */
+    register const Vec4 *origin __asm__("$6"); /* DEBT(REG): origin in $6 holds the corresponding screen vector address for its VU load. */
+    register const Vec4 *center __asm__("$3"); /* DEBT(REG): center in $3 holds the corresponding screen vector address for its VU load. */
+    register const Vec4 *viewport __asm__("$2"); /* DEBT(REG): viewport in $2 holds the corresponding screen vector address for its VU load. */
+    register const Vec4 *aspect __asm__("$5"); /* DEBT(REG): aspect in $5 holds the corresponding screen vector address for its VU load. */
+
+    offset = base + 7;
+    __asm__ volatile("" : "+r"(offset), "+r"(base)); /* DEBT(ORDER): Keep offset, base live here before the update of scale. */
+    scale = base + 1;
+    __asm__ volatile("" : "+r"(scale), "+r"(base)); /* DEBT(ORDER): Keep scale, base live here before the update of origin. */
+    origin = base + 2;
+    __asm__ volatile("" : "+r"(origin), "+r"(base)); /* DEBT(ORDER): Keep origin, base live here before the update of center. */
+    center = base + 3;
+    __asm__ volatile("" : "+r"(center), "+r"(base)); /* DEBT(ORDER): Keep center, base live here before the update of viewport. */
+    viewport = base + 5;
+    __asm__ volatile("" : "+r"(viewport), "+r"(base)); /* DEBT(ORDER): Keep viewport, base live here before the update of aspect. */
+    aspect = base + 4;
+    __asm__ volatile("" : "+r"(aspect)); /* DEBT(ORDER): Keep aspect live here before VU0_LQC2. */
+    VU0_LQC2(4, 0, scale);
+    VU0_LQC2(5, 0, origin);
+    VU0_LQC2(6, 0, center);
+    VU0_LQC2(7, 0, viewport);
+    VU0_LQC2(8, 0, aspect);
+    VU0_LQC2(9, 0, offset);
+    VU0_OP("vadd.xy $vf5, $vf5, $vf6");
+    VU0_OP("vadd.xy $vf5, $vf5, $vf9");
+    VU0_OP("vsub.xy $vf5, $vf5, $vf7");
+    VU0_OP("vmulw.xy $vf4, $vf4, $vf4w");
+    VU0_OP("vmulz.x $vf4, $vf4, $vf8z");
+    VU0_OP("vmulw.y $vf4, $vf4, $vf8w");
+    VU0_OP("vdiv Q, $vf4x, $vf7z");
+    VU0_OP("vwaitq");
+    VU0_OP("vaddq.x $vf4, $vf0, Q");
+    VU0_OP("vdiv Q, $vf4y, $vf7w");
+    VU0_OP("vwaitq");
+    VU0_OP("vaddq.y $vf4, $vf0, Q");
+    VU0_OP("vmove.xyz $vf1, $vf0");
+    VU0_OP("vsub.w $vf1, $vf1, $vf1");
+    VU0_OP("vmove.yzw $vf2, $vf1");
+    VU0_OP("vmove.x $vf2, $vf4");
+    VU0_SQC2(2, 0, dst);
+    VU0_OP("vmove.xzw $vf3, $vf1");
+    VU0_OP("vmove.y $vf3, $vf4");
+    VU0_SQC2(3, 0x10, dst);
+    VU0_OP("vmove.w $vf5, $vf0");
+    VU0_SQC2(5, 0x20, dst);
+    VU0_OP("vmove.xyw $vf4, $vf1");
+    VU0_SQC2(4, 0x30, dst);
 }
 
 int func_001ACD48(float x, float z, float x2, float z2)

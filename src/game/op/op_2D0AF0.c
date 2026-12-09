@@ -1,268 +1,148 @@
 /* tu_334 0x2d0af0-0x2d1d68: low; unk_2D0AF0 (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: misc globals (see w10.h). */
 #include "common.h"
+#include "vu0.h"
 #include "ffx/r7.h"
 #include "ffx/q7.h"
 #include "ffx/w10.h"
 
-void func_002D0AF0(u32 a0, u32 a1, u32 a2)
+#define OP_VECTOR_RECIPROCAL_LENGTH(in, tmp) ({ \
+    VU0_OP("vmul.xyz $vf" #tmp ", $vf" #in ", $vf" #in); \
+    VU0_OP("vaddy.x $vf" #tmp ", $vf" #tmp ", $vf" #tmp "y"); \
+    VU0_OP("vaddz.x $vf" #tmp ", $vf" #tmp ", $vf" #tmp "z"); \
+    VU0_OP("vsqrt Q, $vf" #tmp "x"); \
+    VU0_OP("vwaitq"); \
+    VU0_OP("vaddq.x $vf" #tmp ", $vf0, Q"); \
+    VU0_OP("vdiv Q, $vf0w, $vf" #tmp "x"); \
+})
+
+#define OP_SCALE_DIRECTION(out, in) ({ \
+    VU0_OP("vwaitq"); \
+    VU0_OP("vmulq.xyz $vf" #out ", $vf" #in ", Q"); \
+})
+
+#define OP_NORMALIZE_DIRECTION(v) do { \
+    OP_VECTOR_RECIPROCAL_LENGTH(v, 18); \
+    OP_SCALE_DIRECTION(v, v); \
+} while (0)
+
+#define OP_TRANSFORM_DIRECTION(out, in) do { \
+    VU0_OP("vmulax.xyzw ACC, $vf28, $vf" #in "x"); \
+    VU0_OP("vmadday.xyzw ACC, $vf29, $vf" #in "y"); \
+    VU0_OP("vmaddz.xyzw $vf" #out ", $vf30, $vf" #in "z"); \
+} while (0)
+
+static inline void opTransposeDirections(void)
 {
-    __asm__ volatile(
-        "lui        $10, (0x70003F00 >> 16)\n"
-        "daddu      $13, $4, $0\n"
-        "daddu      $12, $5, $0\n"
-        "daddu      $11, $6, $0\n"
-        "ori        $10, $10, (0x70003F00 & 0xFFFF)\n"
-        "lui        $2, (0xBF800000 >> 16)\n"
-        "qmtc2.ni   $2, $vf19\n"
-        "lqc2       $vf28, 0x0($12)\n"
-        "lqc2       $vf29, 0x10($12)\n"
-        "lqc2       $vf30, 0x20($12)\n"
-        "lqc2       $vf31, 0x30($12)\n"
-        "vmulx.xyz  $vf28, $vf28, $vf19x\n"
-        "vmulx.xyz  $vf29, $vf29, $vf19x\n"
-        "vmulx.xyz  $vf30, $vf30, $vf19x\n"
-        "vmulx.xyz  $vf31, $vf31, $vf19x\n"
-        "vmul.xyz   $vf18, $vf28, $vf28\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf28, $vf28, Q\n"
-        "vmul.xyz   $vf18, $vf29, $vf29\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf29, $vf29, Q\n"
-        "vmul.xyz   $vf18, $vf30, $vf30\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf30, $vf30, Q\n"
-        "vmul.xyz   $vf18, $vf31, $vf31\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf31, $vf31, Q\n"
-        "qmtc2.ni   $0, $vf18\n"
-        "vmulw.xyz  $vf28, $vf28, $vf28w\n"
-        "vmulw.xyz  $vf29, $vf29, $vf29w\n"
-        "vmulw.xyz  $vf30, $vf30, $vf30w\n"
-        "vmulw.xyz  $vf31, $vf31, $vf31w\n"
-        "vmove.w    $vf28, $vf18\n"
-        "vmove.w    $vf29, $vf18\n"
-        "vmove.w    $vf30, $vf18\n"
-        "vmove.w    $vf31, $vf18\n"
-        "qmfc2.ni   $2, $vf28\n"
-        "qmfc2.ni   $3, $vf29\n"
-        "qmfc2.ni   $4, $vf30\n"
-        "qmfc2.ni   $5, $vf31\n"
-        "pextlw     $6, $3, $2\n"
-        "pextuw     $7, $3, $2\n"
-        "pextlw     $8, $5, $4\n"
-        "pextuw     $9, $5, $4\n"
-        "pcpyld     $2, $8, $6\n"
-        "pcpyud     $3, $6, $8\n"
-        "pcpyld     $4, $9, $7\n"
-        "pcpyud     $5, $7, $9\n"
-        "qmtc2.ni   $2, $vf28\n"
-        "qmtc2.ni   $3, $vf29\n"
-        "qmtc2.ni   $4, $vf30\n"
-        "qmtc2.ni   $5, $vf31\n"
-        "lqc2       $vf24, 0x0($11)\n"
-        "lqc2       $vf25, 0x10($11)\n"
-        "lqc2       $vf26, 0x20($11)\n"
-        "vmove.w    $vf24, $vf18\n"
-        "vmove.w    $vf25, $vf18\n"
-        "vmove.w    $vf26, $vf18\n"
-        "vmul.xyz   $vf18, $vf24, $vf24\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf24, $vf24, Q\n"
-        "vmul.xyz   $vf18, $vf25, $vf25\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf25, $vf25, Q\n"
-        "vmul.xyz   $vf18, $vf26, $vf26\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf26, $vf26, Q\n"
-        "vmulax.xyzw ACC, $vf28, $vf24x\n"
-        "vmadday.xyzw ACC, $vf29, $vf24y\n"
-        "vmaddz.xyzw $vf20, $vf30, $vf24z\n"
-        "vmulax.xyzw ACC, $vf28, $vf25x\n"
-        "vmadday.xyzw ACC, $vf29, $vf25y\n"
-        "vmaddz.xyzw $vf21, $vf30, $vf25z\n"
-        "vmulax.xyzw ACC, $vf28, $vf26x\n"
-        "vmadday.xyzw ACC, $vf29, $vf26y\n"
-        "vmaddz.xyzw $vf22, $vf30, $vf26z\n"
-        "sqc2       $vf20, 0x0($13)\n"
-        "sqc2       $vf21, 0x10($13)\n"
-        "sqc2       $vf22, 0x20($13)\n"
-        "sqc2      $vf31, 0x30($13)\n"
-        : "+r"(a0), "+r"(a1), "+r"(a2) :  : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13");
+    register u_long128 x __asm__("$2"); /* DEBT(REG): x in $2 holds an input quadword for the packed transpose. */
+    register u_long128 y __asm__("$3"); /* DEBT(REG): y in $3 holds an input quadword for the packed transpose. */
+    register u_long128 z __asm__("$4"); /* DEBT(REG): z in $4 holds an input quadword for the packed transpose. */
+    register u_long128 w __asm__("$5"); /* DEBT(REG): w in $5 holds an input quadword for the packed transpose. */
+    register u_long128 lowXY __asm__("$6"); /* DEBT(REG): lowXY in $6 holds the interleaved pair of input rows used to assemble the transposed columns. */
+    register u_long128 highXY __asm__("$7"); /* DEBT(REG): highXY in $7 holds the interleaved pair of input rows used to assemble the transposed columns. */
+    register u_long128 lowZW __asm__("$8"); /* DEBT(REG): lowZW in $8 holds the interleaved pair of input rows used to assemble the transposed columns. */
+    register u_long128 highZW __asm__("$9"); /* DEBT(REG): highZW in $9 holds the interleaved pair of input rows used to assemble the transposed columns. */
+
+    VU0_QMFC2_NI(x, 28);
+    VU0_QMFC2_NI(y, 29);
+    VU0_QMFC2_NI(z, 30);
+    VU0_QMFC2_NI(w, 31);
+    MMI_OP3V("pextlw", lowXY, y, x);
+    MMI_OP3V("pextuw", highXY, y, x);
+    MMI_OP3V("pextlw", lowZW, w, z);
+    MMI_OP3V("pextuw", highZW, w, z);
+    MMI_OP3V("pcpyld", x, lowZW, lowXY);
+    MMI_OP3V("pcpyud", y, lowXY, lowZW);
+    MMI_OP3V("pcpyld", z, highZW, highXY);
+    MMI_OP3V("pcpyud", w, highXY, highZW);
+    VU0_QMTC2_NI(28, x);
+    VU0_QMTC2_NI(29, y);
+    VU0_QMTC2_NI(30, z);
+    VU0_QMTC2_NI(31, w);
 }
 
-void func_002D0CE0(u32 a0, u32 a1, u32 a2)
+static inline void opComposeDirections(Vec4 *dst, const Vec4 *rows, const Vec4 *basis,
+                                       u32 signBits, int negate)
 {
-    __asm__ volatile(
-        "daddu      $12, $4, $0\n"
-        "daddu      $11, $5, $0\n"
-        "daddu      $10, $6, $0\n"
-        "lui        $2, (0x3F800000 >> 16)\n"
-        "qmtc2.ni   $2, $vf19\n"
-        "lqc2       $vf28, 0x0($11)\n"
-        "lqc2       $vf29, 0x10($11)\n"
-        "lqc2       $vf30, 0x20($11)\n"
-        "lqc2       $vf31, 0x30($11)\n"
-        "vmulx.xyz  $vf28, $vf28, $vf19x\n"
-        "vmulx.xyz  $vf29, $vf29, $vf19x\n"
-        "vmulx.xyz  $vf30, $vf30, $vf19x\n"
-        "vmulx.xyz  $vf31, $vf31, $vf19x\n"
-        "vmul.xyz   $vf18, $vf28, $vf28\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf28, $vf28, Q\n"
-        "vmul.xyz   $vf18, $vf29, $vf29\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf29, $vf29, Q\n"
-        "vmul.xyz   $vf18, $vf30, $vf30\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf30, $vf30, Q\n"
-        "vmul.xyz   $vf18, $vf31, $vf31\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf31, $vf31, Q\n"
-        "qmtc2.ni   $0, $vf18\n"
-        "vmulw.xyz  $vf28, $vf28, $vf28w\n"
-        "vmulw.xyz  $vf29, $vf29, $vf29w\n"
-        "vmulw.xyz  $vf30, $vf30, $vf30w\n"
-        "vmulw.xyz  $vf31, $vf31, $vf31w\n"
-        "vmove.w    $vf28, $vf18\n"
-        "vmove.w    $vf29, $vf18\n"
-        "vmove.w    $vf30, $vf18\n"
-        "vmove.w    $vf31, $vf18\n"
-        "qmfc2.ni   $2, $vf28\n"
-        "qmfc2.ni   $3, $vf29\n"
-        "qmfc2.ni   $4, $vf30\n"
-        "qmfc2.ni   $5, $vf31\n"
-        "pextlw     $6, $3, $2\n"
-        "pextuw     $7, $3, $2\n"
-        "pextlw     $8, $5, $4\n"
-        "pextuw     $9, $5, $4\n"
-        "pcpyld     $2, $8, $6\n"
-        "pcpyud     $3, $6, $8\n"
-        "pcpyld     $4, $9, $7\n"
-        "pcpyud     $5, $7, $9\n"
-        "qmtc2.ni   $2, $vf28\n"
-        "qmtc2.ni   $3, $vf29\n"
-        "qmtc2.ni   $4, $vf30\n"
-        "qmtc2.ni   $5, $vf31\n"
-        "lqc2       $vf24, 0x0($10)\n"
-        "lqc2       $vf25, 0x10($10)\n"
-        "lqc2       $vf26, 0x20($10)\n"
-        "vmul.xyz   $vf18, $vf24, $vf24\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf24, $vf24, Q\n"
-        "vmul.xyz   $vf18, $vf25, $vf25\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf25, $vf25, Q\n"
-        "vmul.xyz   $vf18, $vf26, $vf26\n"
-        "vaddy.x    $vf18, $vf18, $vf18y\n"
-        "vaddz.x    $vf18, $vf18, $vf18z\n"
-        ".word      0x4A1203BD                    # vsqrt      Q, $vf18x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2>\n"
-        "vwaitq\n"
-        "vaddq.x    $vf18, $vf0, Q\n"
-        "vdiv       Q, $vf0w, $vf18x\n"
-        "vwaitq\n"
-        "vmulq.xyz  $vf26, $vf26, Q\n"
-        "vmove.w    $vf24, $vf18\n"
-        "vmove.w    $vf25, $vf18\n"
-        "vmove.w    $vf26, $vf18\n"
-        "vmulax.xyzw ACC, $vf28, $vf24x\n"
-        "vmadday.xyzw ACC, $vf29, $vf24y\n"
-        "vmaddz.xyzw $vf20, $vf30, $vf24z\n"
-        "vmulax.xyzw ACC, $vf28, $vf25x\n"
-        "vmadday.xyzw ACC, $vf29, $vf25y\n"
-        "vmaddz.xyzw $vf21, $vf30, $vf25z\n"
-        "vmulax.xyzw ACC, $vf28, $vf26x\n"
-        "vmadday.xyzw ACC, $vf29, $vf26y\n"
-        "vmaddz.xyzw $vf22, $vf30, $vf26z\n"
-        "sqc2       $vf20, 0x0($12)\n"
-        "sqc2       $vf21, 0x10($12)\n"
-        "sqc2       $vf22, 0x20($12)\n"
-        "sqc2      $vf31, 0x30($12)\n"
-        : "+r"(a0), "+r"(a1), "+r"(a2) :  : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12");
+    register u32 sign __asm__("$2") = signBits; /* DEBT(REG): sign in $2 holds the sign mask transferred to the vector unit for direction composition. */
+    __asm__ volatile("" : "+r"(sign)); /* DEBT(ORDER): Keep sign live here before VU0_QMTC2_NI. */
+    VU0_QMTC2_NI(19, sign);
+    VU0_LQC2(28, 0x0, rows);
+    VU0_LQC2(29, 0x10, rows);
+    VU0_LQC2(30, 0x20, rows);
+    VU0_LQC2(31, 0x30, rows);
+    VU0_OP("vmulx.xyz $vf28, $vf28, $vf19x");
+    VU0_OP("vmulx.xyz $vf29, $vf29, $vf19x");
+    VU0_OP("vmulx.xyz $vf30, $vf30, $vf19x");
+    VU0_OP("vmulx.xyz $vf31, $vf31, $vf19x");
+    OP_NORMALIZE_DIRECTION(28);
+    OP_NORMALIZE_DIRECTION(29);
+    OP_NORMALIZE_DIRECTION(30);
+    OP_NORMALIZE_DIRECTION(31);
+    VU0_OP("qmtc2.ni $0, $vf18");
+    VU0_OP("vmulw.xyz $vf28, $vf28, $vf28w");
+    VU0_OP("vmulw.xyz $vf29, $vf29, $vf29w");
+    VU0_OP("vmulw.xyz $vf30, $vf30, $vf30w");
+    VU0_OP("vmulw.xyz $vf31, $vf31, $vf31w");
+    VU0_OP("vmove.w $vf28, $vf18");
+    VU0_OP("vmove.w $vf29, $vf18");
+    VU0_OP("vmove.w $vf30, $vf18");
+    VU0_OP("vmove.w $vf31, $vf18");
+    opTransposeDirections();
+    VU0_LQC2(24, 0x0, basis);
+    VU0_LQC2(25, 0x10, basis);
+    VU0_LQC2(26, 0x20, basis);
+    if (negate) {
+        VU0_OP("vmove.w $vf24, $vf18");
+        VU0_OP("vmove.w $vf25, $vf18");
+        VU0_OP("vmove.w $vf26, $vf18");
+    }
+    OP_NORMALIZE_DIRECTION(24);
+    OP_NORMALIZE_DIRECTION(25);
+    OP_NORMALIZE_DIRECTION(26);
+    if (!negate) {
+        VU0_OP("vmove.w $vf24, $vf18");
+        VU0_OP("vmove.w $vf25, $vf18");
+        VU0_OP("vmove.w $vf26, $vf18");
+    }
+    OP_TRANSFORM_DIRECTION(20, 24);
+    OP_TRANSFORM_DIRECTION(21, 25);
+    OP_TRANSFORM_DIRECTION(22, 26);
+    VU0_SQC2(20, 0x0, dst);
+    VU0_SQC2(21, 0x10, dst);
+    VU0_SQC2(22, 0x20, dst);
+    VU0_SQC2(31, 0x30, dst);
+}
+
+void func_002D0AF0(Vec4 *output, const Vec4 *input, const Vec4 *axes)
+{
+    register Vec4 *dst __asm__("$13"); /* DEBT(REG): dst in $13 holds the destination address held while composing direction vectors. */
+    register const Vec4 *rows __asm__("$12"); /* DEBT(REG): rows in $12 holds the source row addresses for direction composition. */
+    register const Vec4 *basis __asm__("$11"); /* DEBT(REG): basis in $11 holds the reference basis used to compose the output directions. */
+    register u32 scratch __asm__("$10"); /* DEBT(REG): scratch in $10 holds the scratchpad base used by the direction transform. */
+    __asm__ volatile("lui %0, 0x7000" : "=r"(scratch));
+    MIPS_MOVE(dst, output);
+    MIPS_MOVE(rows, input);
+    MIPS_MOVE(basis, axes);
+    __asm__ volatile("ori %0, %0, 0x3f00" : "+r"(scratch));
+    opComposeDirections(dst, rows, basis, 0xbf800000, 1);
+}
+
+void func_002D0CE0(Vec4 *output, const Vec4 *input, const Vec4 *axes)
+{
+    register Vec4 *dst __asm__("$12"); /* DEBT(REG): dst in $12 holds the destination address held while composing direction vectors. */
+    register const Vec4 *rows __asm__("$11"); /* DEBT(REG): rows in $11 holds the source row addresses for direction composition. */
+    register const Vec4 *basis __asm__("$10"); /* DEBT(REG): basis in $10 holds the reference basis used to compose the output directions. */
+    MIPS_MOVE(dst, output);
+    MIPS_MOVE(rows, input);
+    MIPS_MOVE(basis, axes);
+    opComposeDirections(dst, rows, basis, 0x3f800000, 0);
 }
 
 void func_002D0EC8(s32 arg0, s32 arg1, int unused2, s32 arg3)
 {
     func_002B7208(arg1, arg0);
-    func_002D0AF0(arg0, arg0, arg3);
+    func_002D0AF0((Vec4 *)arg0, (Vec4 *)arg0, (Vec4 *)arg3);
 }
 
 void func_002D0F10(W10MultiplierCount *info, int unused, W10MultiplierTable *table)
@@ -296,8 +176,8 @@ void func_002D0F58(u8 *a0, u8 *a1, u8 *a2)
     u8 *w_c0 = w + 0xC0;
 
     func_002B7208(w + 0x80, w_c0, w + 0x100);
-    func_002D0AF0((u32)(w + 0x40), *(u32 *)(a1 + 0x28), *(u32 *)(a1 + 0x2C));
-    func_002D0AF0((u32)w_c0, (u32)w_c0, *(u32 *)(a1 + 0x2C));
+    func_002D0AF0((Vec4 *)(w + 0x40), *(Vec4 **)(a1 + 0x28), *(Vec4 **)(a1 + 0x2C));
+    func_002D0AF0((Vec4 *)w_c0, (Vec4 *)w_c0, *(Vec4 **)(a1 + 0x2C));
     {
         /* DEBT(REG): the original is one asm block working in fixed scratch registers */
         register u32 scratch __asm__("$4");
@@ -423,7 +303,7 @@ void func_002D10D8(u8 *p0, u8 *p1, u8 *p2)
     s1 = *(u32 *)(q2 + 0x390);
     s0 = s1 + 0xC0;
     func_002B7208((u8 *)(s1 + 0x80), (u8 *)s0, (u32 *)(s1 + 0x100));
-    func_002D0AF0(s0, s0, *(u32 *)(q1 + 0x2C));
+    func_002D0AF0((Vec4 *)s0, (Vec4 *)s0, *(Vec4 **)(q1 + 0x2C));
     envp = (u32)_func_002D10D8_env; OPQ(envp);
     MMI_ASM_LQ(2, 0x10, envp);
     MMI_ASM_SQ(2, 0x280, q2);
@@ -476,33 +356,12 @@ void func_002D10D8(u8 *p0, u8 *p1, u8 *p2)
     VU0_LQC2(9, 0xD0, s1);
     VU0_LQC2(10, 0xE0, s1);
     VU0_LQC2(11, 0xF0, s1);
-    VU0_OP("vmul.xyz $vf1, $vf28, $vf28");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf12, $vf28, Q");
-    VU0_OP("vmul.xyz $vf1, $vf29, $vf29");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf13, $vf29, Q");
-    VU0_OP("vmul.xyz $vf1, $vf30, $vf30");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf14, $vf30, Q");
+    OP_VECTOR_RECIPROCAL_LENGTH(28, 1);
+    OP_SCALE_DIRECTION(12, 28);
+    OP_VECTOR_RECIPROCAL_LENGTH(29, 1);
+    OP_SCALE_DIRECTION(13, 29);
+    OP_VECTOR_RECIPROCAL_LENGTH(30, 1);
+    OP_SCALE_DIRECTION(14, 30);
     VU0_SQC2(12, 0x200, q2);
     VU0_SQC2(13, 0x210, q2);
     VU0_SQC2(14, 0x220, q2);
@@ -720,36 +579,15 @@ void func_002D14D8(u8 *p0, u8 *p1, u8 *p2)
     s0 = *(u32 *)((u8 *)t5 + 0x38); OPQ(s0);
     t7 = *(u32 *)((u8 *)t5 + 0x3C); OPQ(t7);
     t6 = *(u32 *)((u8 *)p2 + 0x394); OPQ(t6);
-    VU0_OP("vmul.xyz $vf1, $vf28, $vf28");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
+    OP_VECTOR_RECIPROCAL_LENGTH(28, 1);
     VU0_OP("vsub.xyzw $vf2, $vf0, $vf0");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf12, $vf28, Q");
-    VU0_OP("vmul.xyz $vf1, $vf29, $vf29");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
+    OP_SCALE_DIRECTION(12, 28);
+    OP_VECTOR_RECIPROCAL_LENGTH(29, 1);
     VU0_OP("vsub.xyzw $vf2, $vf0, $vf0");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf13, $vf29, Q");
-    VU0_OP("vmul.xyz $vf1, $vf30, $vf30");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
+    OP_SCALE_DIRECTION(13, 29);
+    OP_VECTOR_RECIPROCAL_LENGTH(30, 1);
     VU0_OP("vsub.xyzw $vf2, $vf0, $vf0");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf14, $vf30, Q");
+    OP_SCALE_DIRECTION(14, 30);
     v0 = *(u8 *)((u8 *)t5 + 0x4C); OPQ(v0);
     v1 = *(u8 *)((u8 *)t5 + 0x4D); OPQ(v1);
     MMI_OP3V("pextlw", v0, v1, v0);
@@ -946,36 +784,15 @@ void func_002D17F0(u8 *p0, u8 *p1, u8 *p2)
     s0 = *(u32 *)((u8 *)t5 + 0x38); OPQ(s0);
     t7 = *(u32 *)((u8 *)t5 + 0x3C); OPQ(t7);
     t6 = *(u32 *)((u8 *)p2 + 0x394); OPQ(t6);
-    VU0_OP("vmul.xyz $vf1, $vf28, $vf28");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
+    OP_VECTOR_RECIPROCAL_LENGTH(28, 1);
     VU0_OP("vsub.xyzw $vf2, $vf0, $vf0");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf12, $vf28, Q");
-    VU0_OP("vmul.xyz $vf1, $vf29, $vf29");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
+    OP_SCALE_DIRECTION(12, 28);
+    OP_VECTOR_RECIPROCAL_LENGTH(29, 1);
     VU0_OP("vsub.xyzw $vf2, $vf0, $vf0");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf13, $vf29, Q");
-    VU0_OP("vmul.xyz $vf1, $vf30, $vf30");
-    VU0_OP("vaddy.x $vf1, $vf1, $vf1y");
-    VU0_OP("vaddz.x $vf1, $vf1, $vf1z");
-    VU0_OP(".word 0x4A0103BD"); /* vsqrt      Q, $vf1x */
-    VU0_OP("vwaitq ");
-    VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_OP("vdiv Q, $vf0w, $vf1x");
+    OP_SCALE_DIRECTION(13, 29);
+    OP_VECTOR_RECIPROCAL_LENGTH(30, 1);
     VU0_OP("vsub.xyzw $vf2, $vf0, $vf0");
-    VU0_OP("vwaitq ");
-    VU0_OP("vmulq.xyz $vf14, $vf30, Q");
+    OP_SCALE_DIRECTION(14, 30);
     v0 = *(u8 *)((u8 *)t5 + 0x4C); OPQ(v0);
     v1 = *(u8 *)((u8 *)t5 + 0x4D); OPQ(v1);
     MMI_OP3V("pextlw", v0, v1, v0);
@@ -1109,6 +926,7 @@ void func_002B56D8(void *a, void *b, void *c);
 #define ORD(x) __asm__ volatile("" : : "r"(x))
 #define OPQ(x) __asm__ volatile("" : "+r"(x))
 
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for explicit nop padding. */
 void func_002D1AB8(u8 *p0, u8 *p1, u8 *p2, u8 *p3, int p4, u32 p5, u32 p6)
 {
     /* DEBT(REG): the second half is one asm block in the original, working in fixed registers; every register it

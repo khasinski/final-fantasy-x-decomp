@@ -2096,7 +2096,7 @@ void *_def_func_002A9F10(u8 *A, u8 *B, u64 *src, A9fHdr *out, u8 *th)
             c2 = c * c;
             MIPS_MFC1(bits, c2);
             VU0_QMTC2_NI(31, bits);
-            VU0_OP(".word 0x4A1F03BD"); /* vsqrt Q, $vf31x */
+            VU0_OP("vsqrt Q, $vf31x");
             VU0_OP("vwaitq");
             VU0_OP("vaddq.x $vf31, $vf0, Q");
             VU0_QMFC2_NI(bits, 31);

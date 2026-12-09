@@ -215,18 +215,18 @@ int func_002DCDA8(u_long128 *src, int n)
         i++;
     }
     return i;
-}void func_002DCE08(u32 a0, u32 a1, u32 a2)
+}
+
+void func_002DCE08(void *dst, const void *matrix, const void *src)
 {
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0($5)\n"
-        "lqc2       $vf5, 0x10($5)\n"
-        "lqc2       $vf6, 0x20($5)\n"
-        "lqc2       $vf7, 0x30($5)\n"
-        "lqc2       $vf8, 0x0($6)\n"
-        "vmulax.xyzw ACC, $vf4, $vf8x\n"
-        "vmadday.xyzw ACC, $vf5, $vf8y\n"
-        "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-        "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
-        "sqc2      $vf9, 0x0($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2));
+    VU0_LQC2(4, 0, matrix);
+    VU0_LQC2(5, 0x10, matrix);
+    VU0_LQC2(6, 0x20, matrix);
+    VU0_LQC2(7, 0x30, matrix);
+    VU0_LQC2(8, 0, src);
+    VU0_OP("vmulax.xyzw ACC, $vf4, $vf8x");
+    VU0_OP("vmadday.xyzw ACC, $vf5, $vf8y");
+    VU0_OP("vmaddaz.xyzw ACC, $vf6, $vf8z");
+    VU0_OP("vmaddw.xyzw $vf9, $vf7, $vf8w");
+    VU0_SQC2(9, 0, dst);
 }

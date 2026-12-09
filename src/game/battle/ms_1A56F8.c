@@ -1768,14 +1768,14 @@ void func_001A99D0(int id, int k, float a, float b, float c) {
         p->b3 = 1;
         p->f8 = b;
         p->fC = c;
-        func_001AC258(a, p->v40, p->v20, p->w8C);
+        func_001AC258(p->v40, p->v20, (float *)p->w8C, a);
     }
 }
 
 void func_001A9A90(Unk317120Rec *o) {
     float tmp[4];
 
-    func_001AC258(o->fC, tmp, o->v50, (int)o->v20); /* DEBT(CAST): third argument is a vector here, an int in func_001A99D0 */
+    func_001AC258(tmp, o->v50, o->v20, o->fC);
     func_001AC3D0(o->v40, o->v40, tmp);
     if (o->f8 < func_001AC2D0(o->v40)) {
         func_001AC230((u8 *)o->v40, (u8 *)o->v40); /* DEBT(CAST): prototype takes u8 * */

@@ -143,7 +143,22 @@ int func_00300170(const char *img)
     return func_002FFFD0(buf, 0);
 }
 
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/iopreset", func_00300280);
+int func_00300280(void)
+{
+    int initialStatus;
+    int status;
+
+    COP0_MFC0_STATUS(initialStatus);
+    initialStatus &= 0x10000;
+    if (initialStatus) {
+        do {
+            DI();
+            SYNC_P();
+            COP0_MFC0_STATUS(status);
+        } while (status & 0x10000);
+    }
+    return initialStatus != 0;
+}
 
 int func_003002C8_(void) __asm__("func_003002C8"); /* the header declares it void; callers that need the result cast */
 int func_003002C8_(void)

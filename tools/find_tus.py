@@ -249,10 +249,9 @@ class Evidence:
         for (i1, n1), (i2, n2) in zip(al, al[1:]):
             if n1 != n2 and i1 < i2:
                 self.seps.append((i1, i2, 'file %s|%s' % (n1, n2)))
-        # asm objects: gcc aligns every function to 8, so a 4-mod-8 start is a hand-written object
-        # Units that start at 4 mod 8 come from hand-written (.align 2) assembler objects. Odd units
-        # less than 0x400 bytes apart are taken as one object, extended over neighbours packed
-        # without padding; it is separated from the gcc code around it.
+        # Group four-byte-aligned starts as a boundary signal. Both assembly
+        # objects and C objects built with -falign-functions=4 can have these
+        # starts. Keep the asm-align tag used in the existing evidence map.
         self.odd_runs = []
         odd = [i for i in range(N) if m.addr[i] % 8]
         k = 0

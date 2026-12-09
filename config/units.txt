@@ -336,7 +336,9 @@ game/op/opu/opu_2A0820	0x2a0820	0x2a2220	tu	tu_319	medium; ~opu
 game/op/op_2A2220	0x2a2220	0x2a43d8	tu	tu_320	medium; ~opu_rgba_en
 game/op/opu/opu_2A43D8	0x2a43d8	0x2a6fe8	tu	tu_321	low; ~opu
 game/op/opu/opu_2A6FE8	0x2a6fe8	0x2ac750	tu	tu_322	low; ~op_mdc_size_get_main
-game/op/opp_2AC750	0x2ac750	0x2af1d0	tu	tu_323	low; ~opp
+game/op/opp_2AC750	0x2ac750	0x2ae320	tu	tu_323	low; ~opp
+game/op/opp_2AE320	0x2ae320	0x2ae5f0	tu	tu_323	low; ~opp
+game/op/opp_2AE5F0	0x2ae5f0	0x2af1d0	tu	tu_323	low; ~opp
 game/op/opp_2AF1D0	0x2af1d0	0x2b0fc0	tu	tu_324	low; ~opp
 game/op/opf_2B0FC0	0x2b0fc0	0x2b1720	tu	tu_325	medium; ~opf
 game/op/op_2B1720	0x2b1720	0x2b1e08	tu	tu_326	low; ~op
@@ -386,11 +388,19 @@ sdk/newlib/libm/libm_2E7E60	0x2e7e60	0x2e9828	tu	tu_358	low; libm/acos
 sdk/libgcc/libgcc_2E9828	0x2e9828	0x2eb7a0	tu	tu_359	low; unk_2E9828
 sdk/libgcc/fp_bit	0x2eb7a0	0x2ed078	tu	tu_360	low; libgcc/fp-bit(dp)
 sdk/newlib/libc/libc_2ED078	0x2ed078	0x2ed128	tu	tu_361	low; ~atoi
-sdk/newlib/libc/libc_2ED128	0x2ed128	0x2eef1c	tu	tu_362	low; ~set
+sdk/newlib/libc/libc_2ED128	0x2ed128	0x2eeda8	tu	tu_362	low; ~set; split at memchr for four-byte loop alignment
+sdk/newlib/libc/libc_2ED128_2EEDA8	0x2eeda8	0x2eef1c	tu	tu_362	newlib memchr/memcmp; four-byte loop alignment
 sdk/newlib/libc/libc_2EEF1C	0x2eef1c	0x2ef0d0	asm	tu_363	high; unk_2EEF1C
-sdk/newlib/libc/libc_2EF0D0	0x2ef0d0	0x2f032c	tu	tu_364	high; ~dbg
-sdk/newlib/libc/libc_2F032C	0x2f032c	0x2f0840	asm	tu_365	high; unk_2F032C
-sdk/newlib/libc/libc_2F0840	0x2f0840	0x2f2150	tu	tu_366	medium; unk_2F0840
+sdk/newlib/libc/memset	0x2ef0d0	0x2ef190	tu	tu_364	newlib memset
+sdk/newlib/libc/libc_2EF0D0	0x2ef190	0x2f032c	tu	tu_364	high; ~dbg
+sdk/newlib/libc/strcat	0x2f032c	0x2f0458	tu	tu_365	newlib strcat
+sdk/newlib/libc/libc_2F032C	0x2f0458	0x2f05e8	tu	tu_365	newlib strchr
+sdk/newlib/libc/libc_2F032C_2F05E8	0x2f05e8	0x2f0840	asm	tu_365	high; unk_2F032C
+sdk/newlib/libc/strlen	0x2f0840	0x2f0978	tu	tu_366	newlib strlen
+sdk/newlib/libc/strncasecmp	0x2f0978	0x2f0a58	tu	tu_366	newlib strncasecmp
+sdk/newlib/libc/strncmp	0x2f0a58	0x2f0c10	tu	tu_366	newlib strncmp
+sdk/newlib/libc/strncpy	0x2f0c10	0x2f0dd0	tu	tu_366	newlib strncpy
+sdk/newlib/libc/libc_2F0840	0x2f0dd0	0x2f2150	tu	tu_366	medium; unk_2F0840
 sdk/newlib/libc/vfprintf	0x2f2150	0x2f3a70	tu	tu_367	medium; newlib/vfprintf
 sdk/newlib/libc/libc_2F3A70	0x2f3a70	0x2f5cb8	tu	tu_368	low; newlib/strtod; split at 0x2f5cb8: flag split: 0x2F5CB8-0x2F6D58 (newlib Bigint helpers) needs -fno-strict-aliasing, func_002F3A70 and func_002F48D0 do not
 sdk/newlib/libc/libc_2F3A70_2F5CB8	0x2f5cb8	0x2f7a50	tu	tu_368	low; newlib/strtod; split at 0x2f5cb8: flag split: 0x2F5CB8-0x2F6D58 (newlib Bigint helpers) needs -fno-strict-aliasing, func_002F3A70 and func_002F48D0 do not

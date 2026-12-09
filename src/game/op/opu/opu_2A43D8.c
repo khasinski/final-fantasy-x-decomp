@@ -1,6 +1,7 @@
 /* tu_321 0x2a43d8-0x2a6fe8: low; ~opu (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: script/event flag helpers (see w10.h). */
 #include "common.h"
+#include "vu0.h"
 #include "ffx/q7.h"
 #include "ffx/w10.h"
 #include "ffx/t6.h"
@@ -65,29 +66,36 @@ u16 *func_002A4540(ScriptThread *s2, u16 *s4)
     register u8 *s0 __asm__("$16") = (u8 *)s2 + 0x300;
     ScriptSub *s3 = s2->sub;
     register ScriptSub *s1 __asm__("$17") = opus_no_get(s0, s3, (s16)s4[1]);
-    ScriptSub *a0 = opus_no_get(s0, s3, (s16)s4[2]);
+    register ScriptSub *a0 __asm__("$4") = opus_no_get(s0, s3, (s16)s4[2]); /* DEBT(REG): a0 in $4 holds the incoming vector address for the initial VU load. */
 
-    __asm__ volatile(
-        "lui $2, 0x3F80\n\t"
-        "lqc2 $vf31, 0x90(%0)\n\t"
-        "lqc2 $vf30, 0x90(%1)\n\t"
-        "vsub.xyzw $vf31, $vf30, $vf31\n\t"
-        "sqc2 $vf31, 0x0(%2)\n\t"
-        "sw $2, 0xC(%2)"
-        : : "r"(s1), "r"(a0), "r"(s2) : "$2", "memory");
-    if (s2->flags & 0x400) {
+    register u32 flag __asm__("$3"); /* DEBT(REG): flag in $3 holds the branch selector for choosing the vector initialization. */
+
+    {
+        register u32 one __asm__("$2"); /* DEBT(REG): one in $2 holds the 1.0f bit pattern for initializing the vector or matrix. */
+        __asm__ volatile("lui %0, 0x3f80" : "=r"(one) : "r"(s1), "r"(a0));
+        VU0_LQC2(31, 0x90, s1);
+        VU0_LQC2(30, 0x90, a0);
+        VU0_OP("vsub.xyzw $vf31, $vf30, $vf31");
+        VU0_SQC2(31, 0, s2);
+        *(u32 *)&s2->v00[3] = one;
+        __asm__ volatile("" : : : "memory"); /* DEBT(ORDER): Keep memory accesses on their original side of the update of flag. */
+    }
+    flag = s2->flags & 0x400;
+    __asm__ volatile("" : "+r"(flag)); /* DEBT(ORDER): Keep flag live here before the flag test. */
+    if (flag) {
         __asm__ volatile("sq $0, 0x10(%0)" : : "r"(s2) : "memory");
         s0 = (u8 *)s2 + 0x40;
         func_002B6278(s0, (u8 *)s2 + 0x10, s2);
     } else {
         s0 = (u8 *)s2 + 0x40;
         func_002B6278(s0, (u8 *)s3 + 0x90, s2);
-        __asm__ volatile(
-            "lui $2, 0x3F80\n\t"
-            "lqc2 $vf31, 0x90(%0)\n\t"
-            "sqc2 $vf31, 0x30(%1)\n\t"
-            "sw $2, 0x3C(%1)"
-            : : "r"(s3), "r"(s0) : "$2", "memory");
+        {
+            register u32 one __asm__("$2"); /* DEBT(REG): one in $2 holds the 1.0f bit pattern for initializing the vector or matrix. */
+            __asm__ volatile("lui %0, 0x3f80" : "=r"(one) : "r"(s3), "r"(s0));
+            VU0_LQC2(31, 0x90, s3);
+            VU0_SQC2(31, 0x30, s0);
+            __asm__ volatile("sw %0, 0x3c(%1)" : : "r"(one), "r"(s0) : "memory");
+        }
     }
     if ((s16)s2->flags & 0x8000) {
         func_002B56D8((u8 *)s3 + 0xC0, (u8 *)s2 + 0x280, s0);
@@ -256,6 +264,22 @@ extern int D_00373684;
 extern float D_004F4010[];
 extern float D_004F3FD0[];
 
+static inline u64 opuReadTex0(const s16 *words)
+{
+    register s32 lo __asm__("$2"); /* DEBT(REG): lo in $2 holds the halfwords assembled into the texture descriptor. */
+    register s32 hi __asm__("$3"); /* DEBT(REG): hi in $3 holds the halfwords assembled into the texture descriptor. */
+    register u64 value __asm__("$16"); /* DEBT(REG): value in $16 holds the packed texture descriptor reconstructed from its fields. */
+
+    MIPS_LH(lo, 0, words);
+    MIPS_LH(hi, 4, words);
+    MMI_OP3V("pextlh", value, hi, lo);
+    MIPS_LH(lo, 2, words);
+    MIPS_LH(hi, 6, words);
+    MMI_OP3V("pextlh", lo, hi, lo);
+    MMI_OP3V("pextlh", value, lo, value);
+    return value;
+}
+
 u16 *func_002A4B40(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
@@ -287,16 +311,7 @@ u16 *func_002A4B40(ScriptThread *th, u16 *pc)
         break;
     case 0x4000: {
         s16 *p = (s16 *)((u8 *)pc + (s16)pc[2]);
-        register u64 t __asm__("$16");
-        __asm__ volatile(
-            "lh $2, 0(%1)\n\t"
-            "lh $3, 4(%1)\n\t"
-            "pextlh %0, $3, $2\n\t"
-            "lh $2, 2(%1)\n\t"
-            "lh $3, 6(%1)\n\t"
-            "pextlh $2, $3, $2\n\t"
-            "pextlh %0, $2, %0"
-            : "=&r"(t) : "r"(p) : "$2", "$3");
+        u64 t = opuReadTex0(p);
         op_md_tex0_reset(md, t);
         pc += 3;
         break;
@@ -323,16 +338,7 @@ u16 *func_002A4B40(ScriptThread *th, u16 *pc)
     }
     case 0x6000: {
         s16 *p = (s16 *)((u8 *)pc + (s16)pc[3]);
-        register u64 t __asm__("$16");
-        __asm__ volatile(
-            "lh $2, 0(%1)\n\t"
-            "lh $3, 4(%1)\n\t"
-            "pextlh %0, $3, $2\n\t"
-            "lh $2, 2(%1)\n\t"
-            "lh $3, 6(%1)\n\t"
-            "pextlh $2, $3, $2\n\t"
-            "pextlh %0, $2, %0"
-            : "=&r"(t) : "r"(p) : "$2", "$3");
+        u64 t = opuReadTex0(p);
         opus_md_tex0_reset_multi(res, (s16)pc[1], (s16)pc[2], t);
         pc += 4;
         break;
@@ -873,19 +879,16 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         register u8 b __asm__("$3") = sub->bB2;
 
         ang = *(u32 *)((u8 *)sub + 0x48);
-        __asm__ volatile(
-            "qmtc2.ni %0, $vf31\n\t"
-            "vftoi0.xyzw $vf31, $vf31\n\t"
-            "qmfc2.ni %0, $vf31"
-            : "+r"(ang));
+        VU0_QMTC2_NI(31, ang);
+        VU0_OP("vftoi0.xyzw $vf31, $vf31");
+        VU0_QMFC2_NI(ang, 31);
         ang &= 0xFFF;
         {
             register float *sin_tbl __asm__("$4");
-            __asm__ volatile(
-                "lui %0, %%hi(eff_sin_t)\n\t"
-                "ori %1, %1, 4\n\t"
-                "addiu %0, %0, %%lo(eff_sin_t)"
-                : "=&r"(sin_tbl), "+r"(b));
+            __asm__ volatile("lui %0, %%hi(eff_sin_t)" : "=r"(sin_tbl) : "r"(b));
+            b |= 4;
+            __asm__ volatile("" : "+r"(b)); /* DEBT(ORDER): Keep b live here before the store to sub->bB2. */
+            __asm__ volatile("addiu %0, %0, %%lo(eff_sin_t)" : "+r"(sin_tbl), "+r"(b));
             sub->bB2 = b;
             f = sin_tbl[ang];
             *(float *)((u8 *)th + 0x0) = (f * *(float *)((u8 *)sub + 0x40) * 0.0625f) / 0.001f;
@@ -956,21 +959,21 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             opus_get_bone_matrix((u8 *)th + 0x80, chr, (s16)pc[3]);
             func_002B56D8((u8 *)th + 0xC0, th, (u8 *)th + 0x70);
             func_002B56D8((u8 *)th + 0xD0, th, (u8 *)th + 0xB0);
-            __asm__ volatile(
-                "lqc2 $vf24, 0xC0(%0)\n\t"
-                "lqc2 $vf25, 0xD0(%0)\n\t"
-                "mfc1 $2, %2\n\t"
-                "qmtc2.ni $2, $vf26\n\t"
-                "lui $3, 0x4180\n\t"
-                "qmtc2.ni $3, $vf27\n\t"
-                "vsub.xyz $vf31, $vf25, $vf24\n\t"
-                "vmulx.xyz $vf31, $vf31, $vf26x\n\t"
-                "vadd.xyz $vf31, $vf31, $vf24\n\t"
-                "vmulx.xyz $vf31, $vf31, $vf27x\n\t"
-                "sqc2 $vf31, 0x40(%1)"
-                :
-                : "r"(th), "r"(sub), "f"(f)
-                : "$2", "$3", "memory");
+            {
+                register u32 fraction __asm__("$2"); /* DEBT(REG): fraction in $2 holds the scale factor bits transferred into the VU bone calculation. */
+                register u32 scale __asm__("$3"); /* DEBT(REG): scale in $3 holds the scale factor bits transferred into the VU bone calculation. */
+                VU0_LQC2(24, 0xC0, th);
+                VU0_LQC2(25, 0xD0, th);
+                MIPS_MFC1(fraction, f);
+                VU0_QMTC2_NI(26, fraction);
+                __asm__ volatile("lui %0, 0x4180" : "=r"(scale));
+                VU0_QMTC2_NI(27, scale);
+                VU0_OP("vsub.xyz $vf31, $vf25, $vf24");
+                VU0_OP("vmulx.xyz $vf31, $vf31, $vf26x");
+                VU0_OP("vadd.xyz $vf31, $vf31, $vf24");
+                VU0_OP("vmulx.xyz $vf31, $vf31, $vf27x");
+                VU0_SQC2(31, 0x40, sub);
+            }
         }
         pc += 4;
         break;
@@ -1192,6 +1195,7 @@ u16 *func_002A6758(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, assembly control flow. */
 u16 *func_002A6878(ScriptThread *s2, u16 *s3)
 {
     ScriptSub *s4 = s2->sub;

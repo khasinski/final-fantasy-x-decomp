@@ -9,6 +9,15 @@ import glob, os, re, json
 import ninja_syntax
 
 CC = "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc"
+EE_GCC_296 = "tools/cc/ee-gcc2.96/bin/ee-gcc"
+UNIT_COMPILERS = {
+    "sdk/newlib/libc/libc_2EEF1C": EE_GCC_296,
+    "sdk/newlib/libc/memset": EE_GCC_296,
+    "sdk/newlib/libc/strlen": EE_GCC_296,
+    "sdk/newlib/libc/strcat": EE_GCC_296,
+    "sdk/newlib/libc/strncpy": EE_GCC_296,
+    "sdk/newlib/libc/strncmp": EE_GCC_296,
+}
 CROSS = "mipsel-linux-gnu-"
 CFLAGS = "-O2 -G0 -g0 -Iinclude -DINCLUDE_ASM_USE_MACRO_INC=0"
 ASFLAGS = "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -I include"
@@ -114,7 +123,7 @@ n = ninja_syntax.Writer(open("build.ninja", "w"))
 n.variable("ld_script", "config/SCES_504.90.link.ld")
 n.rule("as", command=f"{CROSS}as {ASFLAGS} $in -o $out", description="as $in")
 # the period as writes a symtab modern ld rejects; objcopy rewrites it
-n.rule("cc", command=f"python3 tools/ccwrap.py {CC} $in $out {CFLAGS} $extra && {CROSS}objcopy $out $out", description="cc $in")
+n.rule("cc", command=f"python3 tools/ccwrap.py $cc $in $out {CFLAGS} $extra && {CROSS}objcopy $out $out", description="cc $in")
 n.rule("ld", command=f"{CROSS}ld -EL -T $ld_script -Map $map --no-check-sections -o $out",
        description="ld $out")
 # gas rounds the last .data object up to 16 bytes (lit4 is 0x48c long), so cut the
@@ -149,7 +158,7 @@ for c in sorted(glob.glob("src/**/*.c", recursive=True)):
         deps.append("tools/cc/ee-as-delay/as")
     if "-Btools/cc/ee-as-delay-r5900/" in EXTRA.get(stem, ""):
         deps.append("tools/cc/ee-as-delay-r5900/as")
-    n.build(o, "cc", c, implicit=deps + ["config/cflags.txt", "tools/ccwrap.py"] + (["config/c_rodata.json"] if C_RODATA else []), variables={"extra": EXTRA.get(stem, "")}); objs.append(o)
+    n.build(o, "cc", c, implicit=deps + ["config/cflags.txt", "tools/ccwrap.py"] + (["config/c_rodata.json"] if C_RODATA else []), variables={"extra": EXTRA.get(stem, ""), "cc": UNIT_COMPILERS.get(stem, CC)}); objs.append(o)
 VU1_SRCS = ["vu/vu1_prog1.vsm", "vu/vu1_prog2.vsm"]
 HAS_VU1_SRC = all(os.path.exists(p) for p in VU1_SRCS)
 if HAS_VU1_SRC:

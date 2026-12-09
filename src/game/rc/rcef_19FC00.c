@@ -224,57 +224,76 @@ void func_001A0080(S2Obj1C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     }
 }
 
-void func_001A01B0(u32 a0, u32 a1, u32 a2)
+typedef struct RcefColorTransition {
+    u8 pad0[0x1C0];
+    s32 mode;
+    u8 pad1C4[12];
+    Vec4 start;
+    Vec4 end;
+    s32 duration;
+    s32 elapsed;
+    u8 drawArgs[2];
+    u8 pad1FA[2];
+    s32 active;
+    s32 field200;
+} RcefColorTransition;
+
+void func_001A01B0(RcefColorTransition *channel, const Vec4 *target, s32 duration)
 {
-    __asm__ volatile(
-        "addiu      $7, $0, 0x1\n"
-        "addiu      $2, $4, 0x1D0\n"
-        "sw         $7, 0x1C0($4)\n"
-        "sqc2       $vf0, 0x0($2)\n"
-        "addiu      $3, $4, 0x1E0\n"
-        "lqc2       $vf31, 0x0($5)\n"
-        "sqc2       $vf31, 0x0($3)\n"
-        "sw         $6, 0x1F0($4)\n"
-        "sw         $7, 0x1FC($4)\n"
-        "sw         $0, 0x200($4)\n"
-        "sw        $0, 0x1F4($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2) : "$2", "$3", "$7");
+    register s32 one __asm__("$7") = 1; /* DEBT(REG): one in $7 holds the active mode written to the transition channel. */
+    register Vec4 *start __asm__("$2") = &channel->start; /* DEBT(REG): start in $2 holds the starting vector of the transition. */
+    register Vec4 *end __asm__("$3"); /* DEBT(REG): end in $3 holds the ending vector of the transition. */
+
+    __asm__ volatile("" : "+r"(one), "+r"(start)); /* DEBT(ORDER): Keep one, start live here before the store to channel->mode. */
+    channel->mode = one;
+    VU0_SQC2(0, 0, start);
+    end = &channel->end;
+    __asm__ volatile("" : "+r"(end)); /* DEBT(ORDER): Keep end live here before VU0_LQC2. */
+    VU0_LQC2(31, 0, target);
+    VU0_SQC2(31, 0, end);
+    channel->duration = duration;
+    channel->active = one;
+    channel->field200 = 0;
+    __asm__ volatile("" : : : "memory"); /* DEBT(ORDER): Keep memory accesses on their original side of the store to channel->elapsed. */
+    channel->elapsed = 0;
 }
 
-void func_001A01E0(u32 a0, u32 a1, u32 a2, u32 a3)
+void func_001A01E0(RcefColorTransition *channel, const Vec4 *from, const Vec4 *to, s32 duration)
 {
-    __asm__ volatile(
-        "addiu      $8, $0, 0x1\n"
-        "addiu      $2, $4, 0x1D0\n"
-        "sw         $8, 0x1C0($4)\n"
-        "lqc2       $vf31, 0x0($5)\n"
-        "sqc2       $vf31, 0x0($2)\n"
-        "addiu      $3, $4, 0x1E0\n"
-        "lqc2       $vf31, 0x0($6)\n"
-        "sqc2       $vf31, 0x0($3)\n"
-        "sw         $8, 0x1FC($4)\n"
-        "sw         $7, 0x1F0($4)\n"
-        "sw        $0, 0x1F4($4)\n"
-        :  : "r"(a0), "r"(a1), "r"(a2), "r"(a3) : "$2", "$3", "$8");
+    register s32 one __asm__("$8") = 1; /* DEBT(REG): one in $8 holds the active mode written to the transition channel. */
+    register Vec4 *start __asm__("$2") = &channel->start; /* DEBT(REG): start in $2 holds the starting vector of the transition. */
+    register Vec4 *end __asm__("$3"); /* DEBT(REG): end in $3 holds the ending vector of the transition. */
+
+    __asm__ volatile("" : "+r"(one), "+r"(start)); /* DEBT(ORDER): Keep one, start live here before the store to channel->mode. */
+    channel->mode = one;
+    VU0_LQC2(31, 0, from);
+    VU0_SQC2(31, 0, start);
+    end = &channel->end;
+    __asm__ volatile("" : "+r"(end)); /* DEBT(ORDER): Keep end live here before VU0_LQC2. */
+    VU0_LQC2(31, 0, to);
+    VU0_SQC2(31, 0, end);
+    channel->active = one;
+    channel->duration = duration;
+    channel->elapsed = 0;
 }
 
-void func_001A0210(u8 *o)
+void func_001A0210(RcefColorTransition *channel)
 {
     u_long128 tmp;
-    register u8 *b __asm__("$3") = o + 0x1E0; /* DEBT(FAKE) */
-    register u8 *a __asm__("$2");
+    register Vec4 *b __asm__("$3") = &channel->end; /* DEBT(FAKE) */ /* DEBT(REG): b in $3 holds the ending vector of the transition. */
+    register Vec4 *a __asm__("$2"); /* DEBT(REG): a in $2 holds the starting vector of the transition. */
 
     VU0_LQC2(31, 0, b); /* DEBT(CAST) */
     VU0_SQC2(31, 0, &tmp);
-    a = o + 0x1D0;
+    a = &channel->start;
     VU0_LQC2(31, 0, a);
     VU0_SQC2(31, 0, b);
     VU0_LQC2(31, 0, &tmp);
     VU0_SQC2(31, 0, a);
-    *(s32 *)(o + 0x1F4) = 0;
+    channel->elapsed = 0;
     {
         register s32 one __asm__("$3") = 1; /* DEBT(FAKE) */
-        *(s32 *)(o + 0x1FC) = one;
+        channel->active = one;
     }
 }
 
@@ -306,20 +325,13 @@ void func_001A02D8(void) {
     _m2c_func_001A02D8_func_001A0308(&_m2c_func_001A02D8_D_00313CB0);
 }
 
-typedef struct RcefCtx200 {
-    u8 pad0[0x1C0];
-    s32 w1C0;
-    u8 pad1C4[0x3C];
-    s32 w200;
-} RcefCtx200;
-
-extern RcefCtx200 D_00313CB0;
+extern RcefColorTransition D_00313CB0;
 
 void func_001A02E8(int a)
 {
-    D_00313CB0.w200 = a;
+    D_00313CB0.field200 = a;
     if (a != 0) {
-        D_00313CB0.w1C0 = 3;
+        D_00313CB0.mode = 3;
     }
 }
 
@@ -329,24 +341,24 @@ void func_001A0700(int, u32, u8, u8);
 
 void func_001A0308(void *arg0)
 {
-    u8 *s1 = (u8 *)arg0;
+    RcefColorTransition *channel = arg0;
     float col[4];
-    s32 cur = *(s32 *)(s1 + 0x1F4);
+    s32 cur = channel->elapsed;
     u32 a;
 
     if (cur == 0) {
-        u8 *src = s1 + 0x1D0;
+        Vec4 *src = &channel->start;
         VU0_LQC2(31, 0, src);
         VU0_SQC2(31, 0, col);
-    } else if (cur == *(s32 *)(s1 + 0x1F0)) {
-        u8 *src = s1 + 0x1E0;
+    } else if (cur == channel->duration) {
+        Vec4 *src = &channel->end;
         VU0_LQC2(31, 0, src);
         VU0_SQC2(31, 0, col);
     } else {
-        register u8 *pE0 __asm__("$3") = s1 + 0x1E0;
-        register u8 *pD0 __asm__("$2") = s1 + 0x1D0;
+        register Vec4 *pE0 __asm__("$3") = &channel->end; /* DEBT(REG): pE0 in $3 holds the ending vector of the transition. */
+        register Vec4 *pD0 __asm__("$2") = &channel->start; /* DEBT(REG): pD0 in $2 holds the starting vector of the transition. */
         register float f0 __asm__("$f0") = (float)cur;
-        register float f1 __asm__("$f1") = (float)*(s32 *)(s1 + 0x1F0);
+        register float f1 __asm__("$f1") = (float)channel->duration; /* DEBT(REG): f1 in $f1 holds the converted duration used as the denominator of the interpolation fraction. */
         register float t __asm__("$f0") = f0 / f1;
         register u32 ti __asm__("$3");
 
@@ -373,25 +385,25 @@ void func_001A0308(void *arg0)
         u32 bg = (b << 16) | (g << 8);
         u32 rgba = ra | bg;
 
-        switch (*(s32 *)(s1 + 0x1C0)) {
+        switch (channel->mode) {
         case 1:
-            D_006A3BCC = func_001A04D8((int)s1, D_006A3BCC, rgba, s1[0x1F8], s1[0x1F9]);
+            D_006A3BCC = func_001A04D8((int)channel, D_006A3BCC, rgba, channel->drawArgs[0], channel->drawArgs[1]);
             break;
         case 2:
-            D_006A3BCC = func_002B2F30(D_006A3BCC, rgba, s1[0x1F8], s1[0x1F9]);
+            D_006A3BCC = func_002B2F30(D_006A3BCC, rgba, channel->drawArgs[0], channel->drawArgs[1]);
             break;
         case 3:
-            func_001A0700((int)s1, rgba, s1[0x1F8], s1[0x1F9]);
+            func_001A0700((int)channel, rgba, channel->drawArgs[0], channel->drawArgs[1]);
             break;
         }
     }
-    if (*(s32 *)(s1 + 0x1FC) != 0) {
-        s32 next = *(s32 *)(s1 + 0x1F4) + 1;
-        s32 max = *(s32 *)(s1 + 0x1F0);
-        *(s32 *)(s1 + 0x1F4) = next;
+    if (channel->active != 0) {
+        s32 next = channel->elapsed + 1;
+        s32 max = channel->duration;
+        channel->elapsed = next;
         if (next > max) {
-            *(s32 *)(s1 + 0x1F4) = max;
-            *(s32 *)(s1 + 0x1FC) = 0;
+            channel->elapsed = max;
+            channel->active = 0;
         }
     }
 }

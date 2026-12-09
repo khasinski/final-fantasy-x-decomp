@@ -342,10 +342,10 @@ void rcbgPSimAddGravity(R2Obj18 *o, float *g)
     rcfxParticleAddForce(o->f18, p);
 }
 
-void rcbgPSimAddWind(R2Obj18 *o, int a, int b, float f) {
+void rcbgPSimAddWind(R2Obj18 *o, const Vec4 *direction, const Vec4 *variation, float strength) {
     void *p = rcfxWindNew();
 
-    rcfxWindCalc(p, a, b, f);
+    rcfxWindCalc(p, direction, variation, strength);
     rcfxParticleAddForce(o->f18, p);
 }
 

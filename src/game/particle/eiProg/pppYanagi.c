@@ -1027,13 +1027,13 @@ void func_002734D8(char *base, ScriptCtx *ctx)
     D_00372FF4 = 0;
 }
 
-/* Tier 1.5: tmp->x = length of src.xyz (one straight-line VU0 block; .word = vsqrt Q, $vf9z).
+/* Tier 1.5: tmp->x = length of src.xyz.
  * DEBT(REG): the block names $2 as clobbered scratch (the original inline helper evidently did); without it the
  * surrounding integer allocation differs. */
 #define YANAGI_VEC_LENGTH(tmp, src) \
     __asm__ volatile( \
         "lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\t" \
-        "vaddx.y $vf9, $vf9, $vf9x\n\tvaddy.z $vf9, $vf9, $vf9y\n\t.word 0x4B0903BD\n\tvwaitq\n\t" \
+        "vaddx.y $vf9, $vf9, $vf9x\n\tvaddy.z $vf9, $vf9, $vf9y\n\tvsqrt Q, $vf9z\n\tvwaitq\n\t" \
         "vaddq.x $vf10, $vf0, Q\n\tsqc2 $vf10, 0(%0)" \
         : : "r"(tmp), "r"(src) : "$2", "memory")
 

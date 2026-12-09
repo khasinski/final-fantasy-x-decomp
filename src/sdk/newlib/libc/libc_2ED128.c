@@ -1,4 +1,4 @@
-/* tu_362 0x2ed128-0x2eef1c: low; ~set (config/tu_map.tsv) */
+/* tu_362 0x2ed128-0x2eeda8: low; ~set (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/r7.h"
 #include "ffx/q7.h"
@@ -868,7 +868,3 @@ void *func_002EE630(W11Reent *ptr, int bytes)
     func_002EF198(ptr);
     return (char *)victim + 8;
 }
-
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2ED128", func_002EEDA8);
-
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2ED128", func_002EEE88);

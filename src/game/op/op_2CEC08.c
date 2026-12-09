@@ -125,7 +125,54 @@ void func_002CEE60(s32 a, s32 b) {
     func_002CEDD8(a, b, 0, 0x4000);
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2CEC08", func_002CEE70);
+void func_002CEE70(s32 address, s32 x, s32 y, s32 first, s32 last)
+{
+    W10TextureTable *table = (W10TextureTable *)address;
+    register u32 start __asm__("$10") = (u16)first; /* DEBT(REG): start in $10 holds one end of the texture entry range. */
+    register int offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the texture-table entry's packet address. */
+    register u32 stop __asm__("$7"); /* DEBT(REG): stop in $7 holds one end of the texture entry range. */
+    register u32 v __asm__("$6"); /* DEBT(REG): v in $6 holds the incoming texture coordinate before masking to fourteen bits. */
+    register u32 u __asm__("$8"); /* DEBT(REG): u in $8 holds the incoming texture coordinate before masking to fourteen bits. */
+    register W10TexturePacket *packet __asm__("$9"); /* DEBT(REG): packet in $9 holds the texture-table entry's packet address. */
+    register u64 value __asm__("$5"); /* DEBT(REG): value in $5 holds the tag value held while the coordinate fields are replaced. */
+    register u64 all __asm__("$2"); /* DEBT(REG): all in $2 holds the mask preserving the existing tag fields while replacing coordinates. */
+    register u64 mask __asm__("$3"); /* DEBT(REG): mask in $3 holds the mask preserving the existing tag fields while replacing coordinates. */
+    register u32 lowBits __asm__("$2"); /* DEBT(REG): lowBits in $2 holds the coordinate field widened and positioned for the packet tag. */
+    register u32 highBits __asm__("$3"); /* DEBT(REG): highBits in $3 holds the coordinate field widened and positioned for the packet tag. */
+    register u64 low __asm__("$2"); /* DEBT(REG): low in $2 holds the coordinate field widened and positioned for the packet tag. */
+    register u64 high __asm__("$3"); /* DEBT(REG): high in $3 holds the coordinate field widened and positioned for the packet tag. */
+
+    __asm__ volatile("" : "+r"(start)); /* DEBT(ORDER): Keep start live here before the update of offset. */
+    offset = table->entries[0][0];
+    __asm__ volatile("" : "+r"(offset)); /* DEBT(ORDER): Keep offset live here before the update of stop. */
+    stop = (u16)last;
+    __asm__ volatile("" : "+r"(stop)); /* DEBT(ORDER): Keep stop live here before the update of v. */
+    v = (u16)y;
+    __asm__ volatile("" : "+r"(v)); /* DEBT(ORDER): Keep v live here before the update of u. */
+    u = (u16)x;
+    __asm__ volatile("" : "+r"(u)); /* DEBT(ORDER): Keep u live here before the update of packet. */
+    packet = (W10TexturePacket *)(address + offset);
+    value = packet->tag.value;
+    __asm__ volatile("" : "+r"(value)); /* DEBT(ORDER): Keep value live here before the update of mask. */
+    __asm__ volatile("addi %0, $0, -1" : "=r"(all));
+    mask = 0x3fff;
+    __asm__ volatile("" : "+r"(mask)); /* DEBT(ORDER): Keep mask live here before the update of mask. */
+    mask <<= 37;
+    __asm__ volatile("ori %0, %0, 0x3fff" : "+r"(mask));
+    mask ^= all;
+    value &= mask;
+    __asm__ volatile("" : "+r"(value)); /* DEBT(ORDER): Keep value live here before the update of lowBits. */
+    lowBits = u & 0x3fff;
+    __asm__ volatile("" : "+r"(lowBits)); /* DEBT(ORDER): Keep lowBits live here before the update of highBits. */
+    highBits = v & 0x3fff;
+    __asm__ volatile("" : "=r"(low) : "r"(lowBits)); /* DEBT(FAKE): Expose low from lowBits without emitting a move. */
+    __asm__ volatile("" : "=r"(high) : "r"(highBits)); /* DEBT(FAKE): Expose high from highBits without emitting a move. */
+    high <<= 37;
+    low |= high;
+    __asm__ volatile("" : "+r"(low)); /* DEBT(ORDER): Keep low live here before the update of value. */
+    value |= low;
+    func_002CEDD8(address, value, start, stop);
+}
 
 void func_002CEEC0(s32 a, u16 b, u16 c) {
     func_002CEE70(a, b, c, 0, 0x4000);

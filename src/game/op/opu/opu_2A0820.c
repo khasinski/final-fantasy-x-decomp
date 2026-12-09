@@ -604,6 +604,18 @@ u16 *func_002A1680(ScriptThread *th, u16 *pc) {
 void func_002B2E50(void *, void *, void *, s32);
 #include "vu0.h"
 
+#define OPU_PACK_COLOR(rgba, sub) do { \
+    VU0_LQC2(31, 0x40, sub); \
+    VU0_CTC2_NI(21, 0x437F0000); \
+    VU0_OP("vsub.xyzw $vf30, $vf0, $vf0"); \
+    VU0_OP("vminii.xyzw $vf31, $vf31, I"); \
+    VU0_OP("vmax.xyzw $vf31, $vf31, $vf30"); \
+    VU0_OP("vftoi0.xyzw $vf31, $vf31"); \
+    VU0_QMFC2_NI(rgba, 31); \
+    MMI_OP2Z("ppach", rgba, rgba); \
+    MMI_OP2Z("ppacb", rgba, rgba); \
+} while (0)
+
 void func_002A1778(u8 *a, u8 *b);
 
 u16 *func_002A1698(ScriptThread *th, u16 *pc)
@@ -618,16 +630,13 @@ u16 *func_002A1698(ScriptThread *th, u16 *pc)
         break;
     case 0x1000: {
         register u32 rgba __asm__("$7");
-        VU0_LQC2(31, 0x40, sub);
-        VU0_CTC2_NI(21, 0x437F0000);
-        VU0_OP("vsub.xyzw $vf30, $vf0, $vf0");
-        VU0_OP("vminii.xyzw $vf31, $vf31, I");
-        VU0_OP("vmax.xyzw $vf31, $vf31, $vf30");
-        VU0_OP("vftoi0.xyzw $vf31, $vf31");
-        VU0_QMFC2_NI(rgba, 31);
-        MMI_OP2Z("ppach", rgba, rgba);
-        MMI_OP2Z("ppacb", rgba, rgba);
-        func_002B2FF0(rgba, ((u8 *)pc)[2], ((u8 *)pc)[3]);
+        register u32 arg __asm__("$5"); /* DEBT(REG): arg in $5 holds the command argument passed to the color conversion. */
+        register u32 color __asm__("$4"); /* DEBT(REG): color in $4 holds the packed command color held until the conversion call. */
+        OPU_PACK_COLOR(rgba, sub);
+        arg = ((u8 *)pc)[2];
+        __asm__ volatile("" : "+r"(arg), "+r"(rgba)); /* DEBT(ORDER): Keep arg, rgba live here before MIPS_MOVE. */
+        MIPS_MOVE(color, rgba);
+        func_002B2FF0(color, arg, ((u8 *)pc)[3]);
         break;
     }
     case 0x2000:
@@ -637,23 +646,16 @@ u16 *func_002A1698(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
-void func_002A1778(u8 *a, u8 *b)
+void func_002A1778(u8 *sub, u8 *params)
 {
-    int rgba;
-
-    __asm__ volatile(
-        "lqc2        $vf31, 0x40(%1)\n"
-        "lui         $2, (0x437F0000 >> 16)\n"
-        "ctc2.ni     $2, $vi21\n"
-        "vsub.xyzw   $vf30, $vf0, $vf0\n"
-        "vminii.xyzw $vf31, $vf31, I\n"
-        "vmax.xyzw   $vf31, $vf31, $vf30\n"
-        "vftoi0.xyzw $vf31, $vf31\n"
-        "qmfc2.ni    %0, $vf31\n"
-        "ppach       %0, $0, %0\n"
-        "ppacb       %0, $0, %0\n"
-        : "=&r"(rgba) : "r"(a) : "$2", "memory");
-    func_002B2FF0(rgba, b[2], b[3]);
+    register u32 rgba __asm__("$3"); /* DEBT(REG): rgba in $3 holds the packed command color held until the conversion call. */
+    register u32 arg __asm__("$6"); /* DEBT(REG): arg in $6 holds the command argument passed to the color conversion. */
+    register u32 color __asm__("$4"); /* DEBT(REG): color in $4 holds the packed command color held until the conversion call. */
+    OPU_PACK_COLOR(rgba, sub);
+    arg = params[3];
+    __asm__ volatile("" : "+r"(arg), "+r"(rgba)); /* DEBT(ORDER): Keep arg, rgba live here before MIPS_MOVE. */
+    MIPS_MOVE(color, rgba);
+    func_002B2FF0(color, params[2], arg);
 }
 
 extern u8 owu_chr_drawoff_back[];

@@ -87,7 +87,7 @@ extern char *D_003136D8[]; /* NULL-terminated chunk tag table */
 extern char D_0056D840[]; /* "rcbgMain.c" */
 extern char D_0056D850[]; /* "Error in %s, line %d: " */
 extern char D_0056D868[]; /* "Bin Data: Header Error" */
-int func_002F0A58(const char *a, const char *b, int n); /* newlib strncmp (as called by _findenv_r) */
+int func_002F0A58(const char *a, const char *b, unsigned n); /* newlib strncmp (as called by _findenv_r) */
 int func_00194F08(char *tag);
 void rcdtParseInit(W3Reader *cs);
 void rcdtParseSet(W3Reader *cs, W3Pair *p);

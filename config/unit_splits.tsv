@@ -29,3 +29,11 @@
 0x1238b0	end of geometry table accessors
 0x161968	texture animation channel setters use the delay-slot assembler
 0x10a170	neck animation owns a separate run of small float literals
+0x2eeda8	flag split: newlib byte-search loops require four-byte alignment; earlier functions retain default alignment
+0x2f0978	flag split: newlib strncasecmp uses EE GCC 2.9
+0x2f0a58	flag split: newlib strncmp uses EE GCC 2.96 with eight-byte jump alignment
+0x2f0c10	flag split: newlib strncpy uses eight-byte loop alignment
+0x2f0dd0	flag split: the following libc routines use EE GCC 2.9
+0x2ef190	flag split: newlib memset matches EE GCC 2.96; the following libc routines use EE GCC 2.9
+0x2f0458	flag split: newlib strchr uses EE GCC 2.9
+0x2f05e8	flag split: newlib strchr requires the period delay-slot assembler and separate scheduling flags

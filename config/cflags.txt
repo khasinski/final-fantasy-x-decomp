@@ -7,7 +7,7 @@ game/op/opu/opu_2A43D8 -fno-strict-aliasing
 # Period assembler with corrected INSN_SYNC delay-slot scheduling test.
 game/menu/to/to_1F5060 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/platform/ffx_2DC580 -Btools/cc/ee-as-delay/ -Wa,-mips4
-game/platform/ffx_2DCE38 -Btools/cc/ee-as-delay/ -Wa,-mips4
+game/platform/ffx_2DCE38 -Btools/cc/ee-as-delay/ -Wa,-mips4 -malign-loops=2
 # Assemble compiler-emitted angle conversions without extra coprocessor move delays.
 game/op/opu/opu_29DC40_2A0618 -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Preserve the independent record and flag streams in the actor pool traversal.
@@ -36,9 +36,9 @@ game/chr/chr_10EA50 -Btools/cc/ee-as-delay/ -Wa,-mips4
 sdk/libcdvd/libcdvd -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # This assembly-origin unit uses 4-byte function alignment.
-game/main/sg_123844 -malign-functions=2
+game/main/sg_123844 -malign-functions=2 -Btools/cc/ee-as-delay/
 game/main/sg_123890 -malign-functions=4 -fno-schedule-insns2
-game/main/sg_1238B0 -malign-functions=2
+game/main/sg_1238B0 -malign-functions=2 -malign-loops=2 -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-19 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23
 
 # Preserve the existing assembler for surrounding VU/VIF functions.
 game/platform/ffx_2DC650 -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -50,7 +50,7 @@ game/platform/platform_2DC2B0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/battle/battle_1EED50 -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # Assembly task helpers start at an address aligned to four bytes.
-game/sa/sa_170BC4 -malign-functions=2
+game/sa/sa_170BC4 -malign-functions=2 -malign-loops=2
 
 game/chr/tex_anim -fno-strict-aliasing
 game/chr/tex_anim_161968 -fno-strict-aliasing -Btools/cc/ee-as-delay/ -Wa,-mips4
@@ -84,6 +84,7 @@ game/chr/ch_neck -Wa,-G4
 
 # Preserve delay-slot scheduling when signaling the background CD reader.
 game/sqs/read_debug -Btools/cc/ee-as-delay/
+game/sqs/sqs_255EA4 -malign-functions=2 -malign-loops=2
 # Period assembler fills the jr $ra delay slot after the double-to-int conversion.
 sdk/libkernl/tty_2F9318 -Btools/cc/ee-as-delay/
 # Period assembler: sceGsSyncPath (func_002DA610) has its register-dump loads in the printf delay slots.
@@ -99,3 +100,18 @@ game/op/opu/opu_2A6FE8 -Btools/cc/ee-as-delay-r5900/
 game/op/op_2CEFF0 -Btools/cc/ee-as-delay/
 # Period assembler: delay-slot fills of the asm-internal branches in opp_dbg_draw_line_circle.
 game/op/opp_2AF1D0 -Btools/cc/ee-as-delay-r5900/
+# The original assembler schedules the status return value in the jr delay slot.
+sdk/libkernl/iopreset -Btools/cc/ee-as-delay/
+# Packed normal runs align their inner loops to one instruction.
+game/chr/chr_124058 -malign-functions=2 -malign-loops=2
+game/op/opp_2AE320 -malign-loops=2
+# newlib memchr keeps its byte loop on a four-byte boundary.
+sdk/newlib/libc/libc_2ED128_2EEDA8 -malign-loops=2
+sdk/newlib/libc/strcat -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-schedule-insns
+sdk/newlib/libc/libc_2F032C -malign-functions=2 -malign-loops=2 -Btools/cc/ee-as-delay/ -fno-schedule-insns -fno-schedule-insns2 -fno-gcse -fno-cse-follow-jumps
+sdk/newlib/libc/libc_2F032C_2F05E8 -malign-functions=2 -malign-loops=2
+sdk/newlib/libc/strncpy -falign-functions=4 -falign-loops=8 -falign-jumps=4 -fno-schedule-insns -fno-schedule-insns2
+sdk/newlib/libc/strncmp -falign-functions=4 -falign-loops=4 -falign-jumps=8 -fno-schedule-insns -fno-gcse
+sdk/newlib/libc/strlen -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-schedule-insns
+sdk/newlib/libc/libc_2EEF1C -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-strength-reduce -fno-schedule-insns -fno-schedule-insns2
+sdk/newlib/libc/memset -falign-functions=4 -falign-loops=4 -falign-jumps=4 -fno-strength-reduce -fno-schedule-insns -fno-schedule-insns2

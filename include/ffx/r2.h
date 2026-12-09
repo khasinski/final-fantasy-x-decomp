@@ -112,7 +112,7 @@ float func_00110288(Chr *chr);
 void func_0019DE78(W3Reader *r, void *dst, int n);
 void func_0019A420(W3Img *o);
 void func_001A47F0(struct R2Obj1A44 *o);
-void rcfxWindCalc(void *p, int a, int b, float f); /* DEBT(TYPE): argument types guessed */
+void rcfxWindCalc(void *p, const Vec4 *direction, const Vec4 *variation, float strength);
 void func_001B6660(BtlChr *c, float *v);
 void func_001BF470(int i, int v);
 void func_001BF4C0(int i, int v);
@@ -133,7 +133,7 @@ void MsBattleSpecial(void);
 
 void MsLimitStatusProcess(int a, BtlChr *c, int b);
 
-void func_001AC258(float t, float *dst, float *src, int n); /* DEBT(TYPE): argument types guessed */
+void func_001AC258(float *dst, float *src, float *origin, float scale);
 
 void Ch_BindToElem(Chr *a, Chr *b, int c);
 int Ch_OptposGet(); /* DEBT(TYPE): q7.h declares (int, int, int); this caller passes (Chr *, int, float *) */

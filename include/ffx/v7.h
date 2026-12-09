@@ -135,7 +135,7 @@ void func_002ED6D8(W11Reent *ptr, void *p); /* _free_r */
 
 void func_002EE288(W11File *fp); /* __smakebuf */
 int func_002EFDC8(W11File *fp); /* __srefill */
-int func_002F0A58(const char *a, const char *b, int n); /* strncmp (also in t2.h) */
+int func_002F0A58(const char *a, const char *b, unsigned n); /* strncmp (also in t2.h) */
 extern char **D_00568604; /* environ */
 
 int func_002F8AE8(int fd); /* isatty */

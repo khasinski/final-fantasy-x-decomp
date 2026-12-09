@@ -2,6 +2,8 @@
    interleaves text/data/rodata/vutext/lit4 at fixed addresses. */
 INCLUDE config/undefined_syms_auto.txt
 INCLUDE config/undefined_funcs_auto.txt
+/* func_002EF0D0 is libc memset: gcc emits calls to it by name for mostly-zero aggregate initializers (yiAssert). */
+memset = 0x002EF0D0;
 /* DEBT(FAKE): alias names used by src/game/menu/tk/tk_242040.c to force per-access lui/addiu pairs */
 D_0069bbc0 = 0x0069BBC0;
 D_0069bba8 = 0x0069BBA8;
@@ -390,6 +392,8 @@ SECTIONS
         build/src/game/op/opu/opu_2A43D8.c.o(.text)
         build/src/game/op/opu/opu_2A6FE8.c.o(.text)
         build/src/game/op/opp_2AC750.c.o(.text)
+        build/src/game/op/opp_2AE320.c.o(.text)
+        build/src/game/op/opp_2AE5F0.c.o(.text)
         build/src/game/op/opp_2AF1D0.c.o(.text)
         build/src/game/op/opf_2B0FC0.c.o(.text)
         build/src/game/op/op_2B1720.c.o(.text)
@@ -441,9 +445,17 @@ SECTIONS
         build/src/sdk/libgcc/fp_bit.c.o(.text)
         build/src/sdk/newlib/libc/libc_2ED078.c.o(.text)
         build/src/sdk/newlib/libc/libc_2ED128.c.o(.text)
+        build/src/sdk/newlib/libc/libc_2ED128_2EEDA8.c.o(.text)
         build/src/sdk/newlib/libc/libc_2EEF1C.c.o(.text)
+        build/src/sdk/newlib/libc/memset.c.o(.text)
         build/src/sdk/newlib/libc/libc_2EF0D0.c.o(.text)
+        build/src/sdk/newlib/libc/strcat.c.o(.text)
         build/src/sdk/newlib/libc/libc_2F032C.c.o(.text)
+        build/src/sdk/newlib/libc/libc_2F032C_2F05E8.c.o(.text)
+        build/src/sdk/newlib/libc/strlen.c.o(.text)
+        build/src/sdk/newlib/libc/strncasecmp.c.o(.text)
+        build/src/sdk/newlib/libc/strncmp.c.o(.text)
+        build/src/sdk/newlib/libc/strncpy.c.o(.text)
         build/src/sdk/newlib/libc/libc_2F0840.c.o(.text)
         build/src/sdk/newlib/libc/vfprintf.c.o(.text)
         build/src/sdk/newlib/libc/libc_2F3A70.c.o(.text)
@@ -502,7 +514,7 @@ SECTIONS
         . = 0x5697e0 - 0x568f00;
         build/src/game/chr/ch_113FF8.c.o(.rodata.cjt0)
         . = 0x5699d0 - 0x568f00;
-        build/src/game/chr/ch_113FF8.c.o(.rodata.jtbl_005699D0)
+        build/src/game/chr/ch_113FF8.c.o(.rodata.cjt1)
         . = 0x5699e8 - 0x568f00;
         build/asm/data/rodata/piece_005699E8.s.o(.rodata)
         . = 0x569a00 - 0x568f00;
@@ -671,6 +683,10 @@ SECTIONS
         build/src/game/yi/yi_171EF0.c.o(.rodata.cjt0)
         . = 0x56c238 - 0x568f00;
         build/asm/data/rodata/piece_0056C238.s.o(.rodata)
+        . = 0x56c320 - 0x568f00;
+        build/src/game/yi/yirender_174FF8.c.o(.rodata)
+        . = 0x56c338 - 0x568f00;
+        build/asm/data/rodata/piece_0056C338.s.o(.rodata)
         . = 0x56c420 - 0x568f00;
         build/src/game/yi/yi_17A9C0.c.o(.rodata.cjt0)
         . = 0x56c448 - 0x568f00;
@@ -733,6 +749,10 @@ SECTIONS
         build/src/game/rc/bg/rcbgMain.c.o(.rodata.cjt0)
         . = 0x56d8d0 - 0x568f00;
         build/asm/data/rodata/piece_0056D8D0.s.o(.rodata)
+        . = 0x56d9e0 - 0x568f00;
+        build/src/game/rc/bg/rcbgGuide.c.o(.rodata)
+        . = 0x56da48 - 0x568f00;
+        build/asm/data/rodata/piece_0056DA48.s.o(.rodata)
         . = 0x56da70 - 0x568f00;
         build/src/game/rc/bg/rcbgGuide.c.o(.rodata.cjt0)
         . = 0x56da88 - 0x568f00;
@@ -754,15 +774,15 @@ SECTIONS
         . = 0x56de20 - 0x568f00;
         build/asm/data/rodata/piece_0056DE20.s.o(.rodata)
         . = 0x56de80 - 0x568f00;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata.jtbl_0056DE80)
-        . = 0x56ded0 - 0x568f00;
         build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt0)
+        . = 0x56ded0 - 0x568f00;
+        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt1)
         . = 0x56dee8 - 0x568f00;
         build/asm/data/rodata/piece_0056DEE8.s.o(.rodata)
         . = 0x56df10 - 0x568f00;
-        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt1)
-        . = 0x56df30 - 0x568f00;
         build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt2)
+        . = 0x56df30 - 0x568f00;
+        build/src/game/battle/ms_1A56F8.c.o(.rodata.cjt3)
         . = 0x56df58 - 0x568f00;
         build/src/game/battle/ms_1A56F8.c.o(.rodata)
         . = 0x56df80 - 0x568f00;
@@ -1260,7 +1280,7 @@ SECTIONS
         . = 0x575878 - 0x568f00;
         build/asm/data/rodata/piece_00575878.s.o(.rodata)
         . = 0x575a70 - 0x568f00;
-        build/src/game/op/opp_2AC750.c.o(.rodata.jtbl_00575A70)
+        build/src/game/op/opp_2AC750.c.o(.rodata.cjt0)
         . = 0x575a90 - 0x568f00;
         build/src/game/op/opp_2AF1D0.c.o(.rodata.cjt0)
         . = 0x575aa8 - 0x568f00;
@@ -1383,7 +1403,7 @@ SECTIONS
         . = 0x57c88c - 0x57c680;
         build/src/game/chr/ch_111B50.c.o(.lit4)
         . = 0x57c8ec - 0x57c680;
-        build/build/lit4_gap_57c8ec.s.o(.data)
+        build/src/game/chr/ch_113FF8.c.o(.lit4)
         . = 0x57c914 - 0x57c680;
         build/src/game/main/sg_115E70.c.o(.lit4)
         . = 0x57c93c - 0x57c680;
@@ -1502,3 +1522,9 @@ D_0056D170 = 0x56d170;
 D_0056D178 = 0x56d178;
 D_0056D180 = 0x56d180;
 D_0056D188 = 0x56d188;
+D_0056D9E0 = 0x56d9e0;
+D_0056DA20 = 0x56da20;
+D_0056DA40 = 0x56da40;
+D_0056C320 = 0x56c320;
+D_0056C330 = 0x56c330;
+D_0056C334 = 0x56c334;

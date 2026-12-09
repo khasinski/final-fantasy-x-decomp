@@ -167,15 +167,18 @@ void func_001A52B0(void *p) {
     o->f4C = o->f24;
 }
 
-void rcfxWindCalc(void * p, int a, int b, float f)
+void rcfxWindCalc(void *p, const Vec4 *direction, const Vec4 *variation, float strength)
 {
-    __asm__ volatile(
-        "addiu      $2, $4, 0x20\n"
-        "lqc2       $vf31, 0x0($5)\n"
-        "sqc2       $vf31, 0x0($2)\n"
-        "addiu      $3, $4, 0x30\n"
-        "lqc2       $vf31, 0x0($6)\n"
-        "sqc2       $vf31, 0x0($3)\n"
-        "swc1      $f12, 0x40($4)\n"
-        :  : "r"(p), "r"(a), "r"(b) : "$2", "$3");
+    R2Obj1A52 *wind = p;
+    register float *dst __asm__("$2") = &wind->f20; /* DEBT(REG): dst in $2 holds the target vector address held across the wind calculation. */
+    register u32 *spread __asm__("$3"); /* DEBT(REG): spread in $3 holds the target vector address held across the wind calculation. */
+
+    __asm__ volatile("" : "+r"(dst)); /* DEBT(ORDER): Keep dst live here before VU0_LQC2. */
+    VU0_LQC2(31, 0, direction);
+    VU0_SQC2(31, 0, dst);
+    spread = (u32 *)&wind->w30;
+    __asm__ volatile("" : "+r"(spread)); /* DEBT(ORDER): Keep spread live here before VU0_LQC2. */
+    VU0_LQC2(31, 0, variation);
+    VU0_SQC2(31, 0, spread);
+    wind->f40 = strength;
 }

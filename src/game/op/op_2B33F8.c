@@ -38,6 +38,7 @@ typedef struct SplVtx {
     SplQuad b;
 } SplVtx; /* DEBT(NAME) */
 
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
 void op_spline_draw_path3(u8 *spl, int a, int n, void *mtx, u8 *pkt)
 {
     float v[4];
@@ -288,7 +289,7 @@ extern s8 _m2c_func_002B3888_D_004F3F80 __asm__("D_004F3F80");
 extern s8 _m2c_func_002B3888_D_004F4110 __asm__("D_004F4110");
 extern s8 _m2c_func_002B3888_D_00575B50[] __asm__("D_00575B50");
 void _m2c_func_002B3888_func_00120108(void *) __asm__("func_00120108");
-/* DEBT(FAKE) */
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
 s32 func_002B3888(s32 a) {
     register s32 ra __asm__("$31");
     s32 idx = _m2c_func_002B3888_D_004F3F80;
@@ -337,7 +338,7 @@ extern s8 _m2c_func_002B39C0_D_004F3F80 __asm__("D_004F3F80");
 extern s8 _m2c_func_002B39C0_D_00575B88[] __asm__("D_00575B88");
 void _m2c_func_002B39C0_func_00120108(void *) __asm__("func_00120108");
 void func_002EA328(int) __attribute__((noreturn));
-/* DEBT(FAKE) */
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
 void func_002B39C0(s32 n) {
     register s32 ra __asm__("$31");
     s32 idx = _m2c_func_002B39C0_D_004F3F80;
@@ -360,6 +361,7 @@ void func_002B39C0(s32 n) {
 extern s8 _m2c_func_002B3A48_D_004F4110 __asm__("D_004F4110");
 extern s8 _m2c_func_002B3A48_D_00575BA0[] __asm__("D_00575BA0");
 void _m2c_func_002B3A48_func_00120108(void *) __asm__("func_00120108");
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
 void func_002B3A48(s32 n) {
     s32 idx = _m2c_func_002B3A48_D_004F4110;
     s32 prev;
@@ -447,99 +449,102 @@ int func_002B3C88(int a)
     return size;
 }
 
-void func_002B3D10(u32 a0)
+enum OpRandomScale { OP_RANDOM_UNIT, OP_RANDOM_FLOAT, OP_RANDOM_INT };
+
+static inline void advanceOpRandom(int signedRange, enum OpRandomScale scale, u32 scaleBits)
 {
-    __asm__ volatile(
-        "daddu      $6, $4, $0\n"
-        "qmtc2.ni   $6, $vf30\n"
-        "lui        $3, (0x40000000 >> 16)\n"
-        "lui        $4, (0x40400000 >> 16)\n"
-        "lui        $5, (0x3FF19120 >> 16)\n"
-        "ori        $5, $5, (0x3FF19120 & 0xFFFF)\n"
-        "vrnext.xyzw $vf31, R\n"
-        "vitof0.xyzw $vf30, $vf30\n"
-        "qmtc2.ni   $3, $vf29\n"
-        "qmtc2.ni   $4, $vf28\n"
-        "qmtc2.ni   $5, $vf27\n"
-        "vmul.x     $vf31, $vf31, $vf29\n"
-        "vsubx.w    $vf25, $vf31, $vf27x\n"
-        "vsub.x     $vf31, $vf31, $vf28\n"
-        "vmul.x     $vf30, $vf31, $vf30\n"
-        "vftoi0.x   $vf30, $vf30\n"
-        "qmfc2.ni   $7, $vf30\n"
-        "vrinit     R, $vf25w\n"
-        "dsll32     $7, $7, 0\n"
-        "dsra32     $7, $7, 0\n"
-        "daddu     $2, $7, $0\n"
-        : "+r"(a0) :  : "$2", "$3", "$5", "$6", "$7");
+    register u32 unit __asm__("$3") = signedRange ? 0x40000000 : 0x3f800000; /* DEBT(REG): unit in $3 holds the float bit pattern fed to the VU random-number conversion. */
+    register u32 bias __asm__("$4"); /* DEBT(REG): bias in $4 holds the float bit pattern fed to the VU random-number conversion. */
+    register u32 step __asm__("$5"); /* DEBT(REG): step in $5 holds the float bit pattern fed to the VU random-number conversion. */
+    __asm__ volatile("" : "+r"(unit)); /* DEBT(ORDER): Keep unit live here before the signedRange test. */
+    if (signedRange) {
+        bias = 0x40400000;
+        __asm__ volatile("" : "+r"(bias)); /* DEBT(ORDER): Keep bias live here before the update of step. */
+    }
+    step = 0x3ff19120;
+    __asm__ volatile("" : "+r"(step)); /* DEBT(ORDER): Keep step live here before VU0_OP. */
+    VU0_OP("vrnext.xyzw $vf31, R");
+    if (scale == OP_RANDOM_INT) {
+        if (signedRange) {
+            VU0_OP("vitof0.xyzw $vf30, $vf30");
+        } else {
+            VU0_OP("vitof0.x $vf30, $vf30");
+        }
+    } else if (scale == OP_RANDOM_FLOAT) {
+        VU0_QMTC2_NI(30, scaleBits);
+    }
+    VU0_QMTC2_NI(29, unit);
+    if (signedRange) {
+        VU0_QMTC2_NI(28, bias);
+    }
+    VU0_QMTC2_NI(27, step);
+    if (signedRange) {
+        VU0_OP("vmul.x $vf31, $vf31, $vf29");
+        VU0_OP("vsubx.w $vf25, $vf31, $vf27x");
+        VU0_OP("vsub.x $vf31, $vf31, $vf28");
+    } else {
+        VU0_OP("vsub.x $vf31, $vf31, $vf29");
+        VU0_OP("vsubx.w $vf25, $vf31, $vf27x");
+    }
 }
 
-void func_002B3D68(u32 a0)
+static inline int opRandomInteger(int range, int signedRange)
 {
-    __asm__ volatile(
-        "daddu      $6, $4, $0\n"
-        "qmtc2.ni   $6, $vf30\n"
-        "lui        $3, (0x3F800000 >> 16)\n"
-        "lui        $5, (0x3FF19120 >> 16)\n"
-        "ori        $5, $5, (0x3FF19120 & 0xFFFF)\n"
-        "vrnext.xyzw $vf31, R\n"
-        "vitof0.x   $vf30, $vf30\n"
-        "qmtc2.ni   $3, $vf29\n"
-        "qmtc2.ni   $5, $vf27\n"
-        "vsub.x     $vf31, $vf31, $vf29\n"
-        "vsubx.w    $vf25, $vf31, $vf27x\n"
-        "vmul.x     $vf30, $vf31, $vf30\n"
-        "vftoi0.x   $vf30, $vf30\n"
-        "qmfc2.ni   $7, $vf30\n"
-        "vrinit     R, $vf25w\n"
-        "daddu     $2, $7, $0\n"
-        :  : "r"(a0) : "$2", "$3", "$5", "$6", "$7");
+    register s32 input __asm__("$6") = range; /* DEBT(REG): input in $6 holds the integer range transferred to the VU before scaling. */
+    register s64 result __asm__("$7"); /* DEBT(REG): result in $7 holds the vector-unit result before narrowing it to a scalar integer. */
+    register s32 integer __asm__("$7"); /* DEBT(REG): integer in $7 holds the low word of the random result returned to the caller. */
+    __asm__ volatile("" : "+r"(input)); /* DEBT(ORDER): Keep input live here before VU0_QMTC2_NI. */
+    VU0_QMTC2_NI(30, input);
+    advanceOpRandom(signedRange, OP_RANDOM_INT, 0);
+    VU0_OP("vmul.x $vf30, $vf31, $vf30");
+    VU0_OP("vftoi0.x $vf30, $vf30");
+    VU0_QMFC2_NI(result, 30);
+    VU0_OP("vrinit R, $vf25w");
+    if (signedRange) {
+        result = (s32)result;
+        __asm__ volatile("" : "+r"(result)); /* DEBT(ORDER): Keep result live here before the return of integer. */
+    }
+    __asm__ volatile("" : "=r"(integer) : "r"(result)); /* DEBT(FAKE): Expose integer from result without emitting a move. */
+    return integer;
 }
 
-void func_002B3DB0(float f12, float f0)
+int func_002B3D10(int range)
 {
-    __asm__ volatile(
-        "mfc1       $2, $f12\n"
-        "lui        $3, (0x40000000 >> 16)\n"
-        "lui        $4, (0x40400000 >> 16)\n"
-        "lui        $5, (0x3FF19120 >> 16)\n"
-        "ori        $5, $5, (0x3FF19120 & 0xFFFF)\n"
-        "vrnext.xyzw $vf31, R\n"
-        "qmtc2.ni   $2, $vf30\n"
-        "qmtc2.ni   $3, $vf29\n"
-        "qmtc2.ni   $4, $vf28\n"
-        "qmtc2.ni   $5, $vf27\n"
-        "vmul.x     $vf31, $vf31, $vf29\n"
-        "vsubx.w    $vf25, $vf31, $vf27x\n"
-        "vsub.x     $vf31, $vf31, $vf28\n"
-        "vmul.x     $vf31, $vf31, $vf30\n"
-        "qmfc2.ni   $2, $vf31\n"
-        "mtc1       $2, $f0\n"
-        "vrinit    R, $vf25w\n"
-        :  :  : "$2", "$3", "$4", "$5");
+    return opRandomInteger(range, 1);
 }
 
-void func_002B3DF8(float f12, float f0)
+int func_002B3D68(int range)
 {
-    __asm__ volatile(
-        "mfc1       $2, $f12\n"
-        "lui        $3, (0x3F800000 >> 16)\n"
-        "lui        $5, (0x3FF19120 >> 16)\n"
-        "ori        $5, $5, (0x3FF19120 & 0xFFFF)\n"
-        "vrnext.xyzw $vf31, R\n"
-        "qmtc2.ni   $2, $vf30\n"
-        "qmtc2.ni   $3, $vf29\n"
-        "qmtc2.ni   $5, $vf27\n"
-        "vsub.x     $vf31, $vf31, $vf29\n"
-        "vsubx.w    $vf25, $vf31, $vf27x\n"
-        "vmul.x     $vf31, $vf31, $vf30\n"
-        "qmfc2.ni   $2, $vf31\n"
-        "mtc1       $2, $f0\n"
-        "vrinit    R, $vf25w\n"
-        :  :  : "$2", "$3", "$5");
+    return opRandomInteger(range, 0);
 }
 
+static inline float scaledOpRandom(float range, int signedRange)
+{
+    register u32 bits __asm__("$2"); /* DEBT(REG): bits in $2 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
+    float result;
+    MIPS_MFC1(bits, range);
+    advanceOpRandom(signedRange, OP_RANDOM_FLOAT, bits);
+    VU0_OP("vmul.x $vf31, $vf31, $vf30");
+    VU0_QMFC2_NI(bits, 31);
+    MIPS_MTC1(result, bits);
+    VU0_OP("vrinit R, $vf25w");
+    return result;
+}
+
+float func_002B3DB0(float range)
+{
+    return scaledOpRandom(range, 1);
+}
+
+float func_002B3DF8(float range)
+{
+    return scaledOpRandom(range, 0);
+}
+
+float func_002B3E38(float range, float minimum);
 INCLUDE_ASM("build/ee_asm/game/op/op_2B33F8", func_002B3E38);
+
+
 
 /* DEBT(CAST) */
 void func_002B3EA8(void *arg0, u16 arg1, u16 arg2, s32 arg3) {
@@ -557,11 +562,137 @@ void func_002B3ED0(ObjH4 *o, int q, u16 r)
     int i;
 
     for (i = 0; i < o->n; i++) {
-        op_mfifo_set(o, q, 0, r);
+        op_mfifo_set(o, (const u_long128 *)q, 0, r);
     }
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B33F8", op_mfifo_set);
+typedef struct {
+    u16 type, flags, capacity, head, count, parameter;
+    u32 reserved;
+    u_long128 points[0];
+} OpPointFifo;
+
+typedef struct {
+    float xyz[3];
+    u32 distance;
+} OpFifoPoint;
+
+void op_mfifo_set(void *storage, const u_long128 *point, int prepend, u16 parameter)
+{
+    OpPointFifo *fifo = storage;
+
+    u16 offset;
+    register u8 *points __asm__("$10") = (u8 *)fifo->points; /* DEBT(REG): points in $10 holds the base of the point ring. */
+
+    if (!prepend) {
+        register unsigned cap __asm__("$3") = ((volatile OpPointFifo *)fifo)->capacity; /* DEBT(REG): cap in $3 holds the ring capacity used to wrap the slot index. */
+        register unsigned head __asm__("$4") = ++fifo->head; /* DEBT(REG): head in $4 holds the slot index selecting a point in the circular buffer. */
+        u_long128 data;
+        u_long128 *output;
+        register unsigned newCount __asm__("$4"); /* DEBT(REG): newCount in $4 holds the count updated as a point enters the ring. */
+        register unsigned slot __asm__("$4"); /* DEBT(REG): slot in $4 holds the slot index selecting a point in the circular buffer. */
+        slot = head % cap;
+        data = *point;
+        slot *= 16;
+        offset = slot;
+        output = (u_long128 *)(points + offset);
+        newCount = (u16)(fifo->count + 1);
+        *output = data;
+        if (newCount <= cap)
+            fifo->count = newCount;
+        if (parameter)
+            fifo->parameter = parameter;
+    } else {
+        unsigned used = fifo->count;
+        register unsigned capLimit __asm__("$2") = fifo->capacity; /* DEBT(REG): capLimit in $2 holds the ring capacity used to wrap the slot index. */
+        unsigned shortUsed;
+        register unsigned head __asm__("$2"); /* DEBT(REG): head in $2 holds the slot index selecting a point in the circular buffer. */
+        register unsigned off __asm__("$4"); /* DEBT(REG): off in $4 holds the byte displacement of a point in the ring. */
+        u_long128 *output;
+        __asm__("" : "+r"(used)); /* DEBT(ORDER): Keep used live here before the update of shortUsed. */
+        shortUsed = (u16)used;
+        if (shortUsed < capLimit) {
+            head = fifo->head;
+            if (!shortUsed) { /* Read the architectural zero used for the first prepend. */
+                register u32 zero __asm__("$0"); /* DEBT(REG): Read architectural zero when resetting the point offset at the ring head. */
+                __asm__("" : "=r"(zero)); /* DEBT(FAKE): Model the implicit value of zero without emitting a definition. */
+                off = zero;
+                __asm__("" : "+r"(head), "+r"(off)); /* DEBT(ORDER): Keep head, off live here before the store to fifo->head. */
+                fifo->head = head + 1;
+            } else {
+                unsigned cap = ((volatile OpPointFifo *)fifo)->capacity;
+                register unsigned slot __asm__("$2"); /* DEBT(REG): slot in $2 holds the slot index selecting a point in the circular buffer. */
+                __asm__ volatile("" : "+r"(cap)); /* DEBT(ORDER): Keep cap live here before the update of off. */
+                off = (u16)(head - used);
+                __asm__("" : "+r"(cap) : "r"(off)); /* DEBT(ORDER): Keep cap, off live here before the update of slot. */
+                __asm__("" : "+r"(off)); /* DEBT(ORDER): Keep off live here before the update of slot. */
+                slot = off % cap;
+                slot *= 16;
+                __asm__("" : "+r"(slot)); /* DEBT(ORDER): Keep slot live here before the update of off. */
+                off = (u16)slot;
+            }
+            output = (u_long128 *)(points + off);
+            *output = *point;
+            {
+                register unsigned total __asm__("$4") = used + 1; /* DEBT(REG): total in $4 holds the count updated as a point enters the ring. */
+                fifo->count = total;
+            }
+        }
+    }
+    if (fifo->flags & 0x8000) {
+        u32 index;
+        u32 capacity;
+        int remaining;
+        VU0_OP("vmove.xyzw $vf28, $vf0");
+        capacity = fifo->capacity;
+        index = fifo->head;
+        {
+            register unsigned slot __asm__("$3") = index % capacity; /* DEBT(REG): slot in $3 holds the slot index selecting a point in the circular buffer. */
+            register unsigned offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the byte displacement of a point in the ring. */
+            register OpFifoPoint *latest __asm__("$2"); /* DEBT(REG): latest in $2 holds the point address used to advance or compare adjacent ring entries. */
+            int length = fifo->count;
+            int more;
+            remaining = 1;
+            more = remaining < length;
+            __asm__("" : "+r"(slot)); /* DEBT(ORDER): Keep slot live here before the update of offset. */
+            offset = slot * 16;
+            latest = (OpFifoPoint *)(points + offset);
+            __asm__("" : "+r"(latest)); /* DEBT(ORDER): Keep latest live here before the store to latest->distance. */
+            latest->distance = 0;
+            if (more) {
+                remaining = length - 1;
+                do {
+                    register u32 currentSlot __asm__("$2") = index % capacity; /* DEBT(REG): currentSlot in $2 holds the slot index selecting a point in the circular buffer. */
+                    register u32 currentOffset __asm__("$9"); /* DEBT(REG): currentOffset in $9 holds the byte displacement of a point in the ring. */
+                    u32 previousIndex = (u16)(index - 1);
+                    register u32 previousSlot __asm__("$5") = previousIndex % capacity; /* DEBT(REG): previousSlot in $5 holds the slot index selecting a point in the circular buffer. */
+                    register u32 previousOffset __asm__("$11"); /* DEBT(REG): previousOffset in $11 holds the byte displacement of a point in the ring. */
+                    register OpFifoPoint *current __asm__("$2"); /* DEBT(REG): current in $2 holds the point address used to advance or compare adjacent ring entries. */
+                    register OpFifoPoint *previous __asm__("$3"); /* DEBT(REG): previous in $3 holds the point address used to advance or compare adjacent ring entries. */
+                    u32 distance;
+                    __asm__("" : "+r"(currentSlot)); /* DEBT(ORDER): Keep currentSlot live here before the update of currentOffset. */
+                    currentOffset = currentSlot * 16;
+                    __asm__("" : "+r"(previousSlot)); /* DEBT(ORDER): Keep previousSlot live here before the update of previousOffset. */
+                    previousOffset = previousSlot * 16;
+                    MIPS_ADD(current, points, currentOffset);
+                    MIPS_ADD(previous, points, previousOffset);
+                    VU0_LQC2(31, 0, current);
+                    VU0_LQC2(30, 0, previous);
+                    VU0_OP("vsub.xyz $vf31, $vf31, $vf30");
+                    VU0_OP("vmul.xyz $vf31, $vf31, $vf31");
+                    VU0_OP("vaddy.x $vf31, $vf31, $vf31y");
+                    VU0_OP("vaddz.x $vf31, $vf31, $vf31z");
+                    VU0_OP("vsqrt Q, $vf31x");
+                    VU0_OP("vwaitq");
+                    VU0_OP("vaddq.x $vf28, $vf28, Q");
+                    VU0_QMFC2_NI(distance, 28);
+                    previous->distance = distance;
+                    index = previousIndex;
+                } while (--remaining);
+            }
+        }
+    }
+}
 
 extern char D_00575C00[];
 extern char D_00575C28[];
@@ -591,6 +722,7 @@ void func_002B41A8(s32 a, s32 b) {
     func_002B40E8(a, b, 0x20);
 }
 
+/* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, hand-managed return address, hand-managed stack pointer. */
 void func_002B41B0(const char *fmt, ...)
 {
     __asm__ volatile(

@@ -8,27 +8,6 @@
 #undef D_005789E0
 extern const double D_005789E0[];
 
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F0840", func_002F0840);
-
-int func_002F0978(const char *s1, const char *s2, u32 n)
-{
-    if (n == 0) {
-        return 0;
-    }
-    while (n-- != 0 && v7_tolower(*s1) == v7_tolower(*s2)) {
-        if (n == 0 || *s1 == '\0' || *s2 == '\0') {
-            break;
-        }
-        s1++;
-        s2++;
-    }
-    return v7_tolower(*(u8 *)s1) - v7_tolower(*(u8 *)s2);
-}
-
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F0840", func_002F0A58);
-
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F0840", func_002F0C10);
-
 char *func_002F0DD0(char *s, int i)
 {
     const char *last = 0;

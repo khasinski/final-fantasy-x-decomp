@@ -258,7 +258,7 @@ void func_00191388(void)
 }
 
 extern u8 D_003135C0[][0x10];
-void func_00192618(u32);
+void func_00192618(float *matrix);
 void func_001925D8(void *, void *);
 void func_002DCE08(void *, void *, void *);
 void func_002DCFD8(void *, void *, float);
@@ -290,7 +290,7 @@ void func_001914C0(R2Pkt *pkt, void *item)
     int col;
 
     Ch_GetRootGlobalMatrix(item, mtx);
-    func_00192618((u32)mtx);
+    func_00192618((float *)mtx);
     r = func_001109E0(item) * 10.0f;
     func_002EF0D0(verts, 0, sizeof(verts));
     {
@@ -345,7 +345,7 @@ void func_001916D0(R2Pkt *pkt, void *item)
     for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
         float *v;
         func_001072F8(item, i, sp40);
-        func_00192618((u32)sp40);
+        func_00192618((float *)sp40);
         func_001925D8(sp00, sp40);
         v = (float *)((u32)(i << 4) + (u32)s6);
         VU0_SQC2(0, 0, v);
@@ -373,7 +373,7 @@ void func_001916D0(R2Pkt *pkt, void *item)
     }
     if (*(s32 *)(s3 + 0x8C0) != 0) {
         func_001072F8(item, *(s32 *)(s3 + 0x8C8), sp40);
-        func_00192618((u32)sp40);
+        func_00192618((float *)sp40);
         func_00191A70((s32)pkt, (s32)sp40);
     }
 }
@@ -389,7 +389,7 @@ void func_00191920(R2Pkt *a0, void *a1)
     for (i = 0; i < *(s32 *)(s3 + 0x8D0); i++) {
         int col;
         func_001089E0(a1, i, 0, sp40);
-        func_00192618((u32)sp40);
+        func_00192618((float *)sp40);
         func_001925D8(sp00, sp40);
         VU0_SQC2(0, 0, sp80);
         func_002DCE08(sp80, sp00, sp80);
@@ -398,7 +398,7 @@ void func_00191920(R2Pkt *a0, void *a1)
         func_0018FE80(a0, D_003135C0[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
     }
     func_001089E0(a1, *(s32 *)(s3 + 0x8D4), 0, sp40);
-    func_00192618((u32)sp40);
+    func_00192618((float *)sp40);
     func_00191A70((s32)a0, (s32)sp40);
 }
 
@@ -827,27 +827,8 @@ void func_001925D8(void *a, void *b) {
     func_002DCE38(a, D_00314260, a);
 }
 
-void func_00192618(u32 a0)
-{
-    __asm__ volatile(
-        "lui        $3, (0x42C80000 >> 16)\n"
-        "lqc2       $vf31, 0x0($4)\n"
-        "qmtc2.ni   $3, $vf30\n"
-        "vmulx.xyz  $vf31, $vf31, $vf30x\n"
-        "sqc2       $vf31, 0x0($4)\n"
-        "addiu      $2, $4, 0x10\n"
-        "lqc2       $vf31, 0x0($2)\n"
-        "qmtc2.ni   $3, $vf30\n"
-        "vmulx.xyz  $vf31, $vf31, $vf30x\n"
-        "sqc2       $vf31, 0x0($2)\n"
-        "addiu      $4, $4, 0x20\n"
-        "lqc2       $vf31, 0x0($4)\n"
-        "qmtc2.ni   $3, $vf30\n"
-        "vmulx.xyz  $vf31, $vf31, $vf30x\n"
-        "sqc2       $vf31, 0x0($4)\n"
-        "nop\n"
-        : "+r"(a0) :  : "$2", "$3");
-}
+void func_00192618(float *matrix);
+INCLUDE_ASM("build/ee_asm/game/rc/bg/rcbgDebug", func_00192618);
 
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw) {
     if (tw != 0) {
