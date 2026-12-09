@@ -1,3 +1,4 @@
+#include "../../color_transition.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 
@@ -28,18 +29,6 @@ typedef struct {
     float f60;
     float f64;
 } Obj6E40;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-} Obj6F40;
 
 typedef struct {
     u8 pad00[0x30];
@@ -111,7 +100,7 @@ extern Obj6BE0 D_01B06BE0;
 extern Fog6D40 D_01B06D40;
 extern u8 D_01B06E00[];
 extern Obj6E40 D_01B06E40;
-extern Obj6F40 D_01B06F40;
+extern ColorTransition D_01B06F40;
 extern u8 D_01B07000[];
 extern Obj70A0 D_01B070A0;
 extern Obj7140 D_01B07140;
@@ -151,7 +140,7 @@ extern void func_01B0F3A0(void *);
 extern void func_01B0F970(void *);
 extern void func_01B0F9D8(void *);
 extern void func_01B0FA60(void *);
-extern void func_01B0FCA8(void *);
+extern void func_01B0FCA8(ColorTransitionMessage *);
 typedef struct {
     Obj70A0 *object;
     s32 bone;
@@ -199,11 +188,7 @@ typedef union {
         u8 pad4;
         u8 b5;
     } e8;
-    struct {
-        void *p0;
-        float f4;
-        s32 w8;
-    } ca8;
+    ColorTransitionMessage color;
     struct {
         void *p0;
         s32 w4;
@@ -255,7 +240,7 @@ void func_01B0B938(ArgB938 *arg)
     void *mF0;
     Node30 *p7280 = &D_01B07280[0];
     Node30 *p73d0 = &D_01B07280[7];
-    Obj6F40 *p6f40 = &D_01B06F40;
+    ColorTransition *p6f40 = &D_01B06F40;
     Obj6E40 *p6e40 = &D_01B06E40;
     Obj6BE0 *p6be0 = &D_01B06BE0;
     Fog6D40 *p6d40 = &D_01B06D40;
@@ -488,14 +473,14 @@ retry:
             m->p.p0 = p6f40;
             m->p.p4 = &D_01B00D40;
             func_01B0FA60(m);
-            p6f40->f20 = 255.0f;
-            p6f40->f24 = 255.0f;
-            p6f40->f28 = 255.0f;
-            p6f40->f2C = 128.0f;
-            p6f40->f30 = 255.0f;
-            p6f40->f34 = 255.0f;
-            p6f40->f38 = 255.0f;
-            p6f40->f3C = 0.0f;
+            p6f40->current.r = 255.0f;
+            p6f40->current.g = 255.0f;
+            p6f40->current.b = 255.0f;
+            p6f40->current.a = 128.0f;
+            p6f40->target.r = 255.0f;
+            p6f40->target.g = 255.0f;
+            p6f40->target.b = 255.0f;
+            p6f40->target.a = 0.0f;
             m->p.p0 = p72e0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
@@ -744,18 +729,18 @@ retry:
         case 63:
             if (s4->w2C >= 30) {
                 Msg50 *m = &m50;
-                p6f40->f20 = 255.0f;
-                p6f40->f24 = 255.0f;
-                p6f40->f28 = 255.0f;
-                p6f40->f2C = 0.0f;
-                p6f40->f30 = 255.0f;
-                p6f40->f34 = 255.0f;
-                p6f40->f38 = 255.0f;
-                p6f40->f3C = 128.0f;
-                m->ca8.p0 = p6f40;
-                m->ca8.f4 = 1.0f / 30.0f;
-                m->ca8.w8 = 1;
-                func_01B0FCA8(m);
+                p6f40->current.r = 255.0f;
+                p6f40->current.g = 255.0f;
+                p6f40->current.b = 255.0f;
+                p6f40->current.a = 0.0f;
+                p6f40->target.r = 255.0f;
+                p6f40->target.g = 255.0f;
+                p6f40->target.b = 255.0f;
+                p6f40->target.a = 128.0f;
+                m->color.transition = p6f40;
+                m->color.step = 1.0f / 30.0f;
+                m->color.repetitions = 1;
+                func_01B0FCA8(&m->color);
                 s4->state++;
             }
             break;
@@ -819,18 +804,18 @@ retry:
         case 72:
             if (s4->w2C >= 2) {
                 Msg50 *m = &m50;
-                p6f40->f20 = 255.0f;
-                p6f40->f24 = 255.0f;
-                p6f40->f28 = 255.0f;
-                p6f40->f2C = 128.0f;
-                p6f40->f30 = 255.0f;
-                p6f40->f34 = 255.0f;
-                p6f40->f38 = 255.0f;
-                p6f40->f3C = 0.0f;
-                m->ca8.p0 = p6f40;
-                m->ca8.f4 = 0.1f;
-                m->ca8.w8 = 1;
-                func_01B0FCA8(m);
+                p6f40->current.r = 255.0f;
+                p6f40->current.g = 255.0f;
+                p6f40->current.b = 255.0f;
+                p6f40->current.a = 128.0f;
+                p6f40->target.r = 255.0f;
+                p6f40->target.g = 255.0f;
+                p6f40->target.b = 255.0f;
+                p6f40->target.a = 0.0f;
+                m->color.transition = p6f40;
+                m->color.step = 0.1f;
+                m->color.repetitions = 1;
+                func_01B0FCA8(&m->color);
                 s4->state++;
             }
             break;

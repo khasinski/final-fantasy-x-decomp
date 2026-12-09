@@ -3,6 +3,7 @@
  * local variable lifetimes and compiler scheduling still need verification.
  */
 #include "../../p6_overlay.h"
+#include "../../color_transition.h"
 #include "../../color_and_scalar_fade.h"
 #include "../../transform_node_init.h"
 
@@ -75,24 +76,8 @@ extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
 extern void func_01B12628(ColorAndScalarFade *);
 extern void func_01B126B0(void *);
-typedef struct {
-    u8 pad00[0x20];
-    float current[4];
-    float target[4];
-    float delta[4];
-    float phase;
-    float rate;
-    int remaining;
-} SceneFadeColors;
-
-typedef struct {
-    SceneFadeColors *object;
-    float rate;
-    int repetitions;
-} ColorFadeSetup;
-
-extern void func_01B128A8(ColorFadeSetup *);
-extern void func_01B128F8(ColorFadeSetup *);
+extern void func_01B128A8(ColorTransitionMessage *);
+extern void func_01B128F8(ColorTransitionMessage *);
 typedef struct {
     SceneCharacter *character;
     int bone;
@@ -186,7 +171,7 @@ typedef struct {
 
 extern SceneLight D_01B08B40;
 
-extern SceneFadeColors D_01B08D40;
+extern ColorTransition D_01B08D40;
 extern int D_01B00904;
 extern unsigned char D_01B00CF0[];
 extern SceneCharacter D_01B08E00;
@@ -289,7 +274,7 @@ void ovl_09208_dfa0(EffectUpdate *update)
             u32 word;
         } slots[8];
         ColorAndScalarFade colorAndScalar;
-        ColorFadeSetup color;
+        ColorTransitionMessage color;
         LightFadeSetup light;
         LightFadeWithAlpha lightAlpha;
         TransformNodeInit transform;
@@ -608,16 +593,16 @@ dispatch:
             command.slots[0].pointer = &D_01B08D40;
             command.slots[1].pointer = D_01B00D30;
             func_01B126B0(&command);
-            D_01B08D40.target[0] = 255.0f;
-            D_01B08D40.current[3] = 128.0f;
-            command.color.object = &D_01B08D40;
-            command.color.rate = 1.0f / 24.0f;
-            D_01B08D40.current[2] = 255.0f;
-            D_01B08D40.current[1] = 255.0f;
-            D_01B08D40.current[0] = 255.0f;
-            D_01B08D40.target[2] = 255.0f;
-            D_01B08D40.target[1] = 255.0f;
-            D_01B08D40.target[3] = 0.0f;
+            D_01B08D40.target.r = 255.0f;
+            D_01B08D40.current.a = 128.0f;
+            command.color.transition = &D_01B08D40;
+            command.color.step = 1.0f / 24.0f;
+            D_01B08D40.current.b = 255.0f;
+            D_01B08D40.current.g = 255.0f;
+            D_01B08D40.current.r = 255.0f;
+            D_01B08D40.target.b = 255.0f;
+            D_01B08D40.target.g = 255.0f;
+            D_01B08D40.target.a = 0.0f;
             command.color.repetitions = 1;
             func_01B128A8(&command.color);
             command.slots[0].pointer = &D_01B09080[2];
@@ -881,17 +866,17 @@ dispatch:
     case 0x3F:
         frame = object->stateFrames;
         if (frame >= 0x1E) {
-            D_01B08D40.target[0] = 255.0f;
-            D_01B08D40.target[3] = 128.0f;
-            command.color.object = &D_01B08D40;
-            command.color.rate = 1.0f / 30.0f;
+            D_01B08D40.target.r = 255.0f;
+            D_01B08D40.target.a = 128.0f;
+            command.color.transition = &D_01B08D40;
+            command.color.step = 1.0f / 30.0f;
             command.color.repetitions = 1;
-            D_01B08D40.current[2] = 255.0f;
-            D_01B08D40.current[1] = 255.0f;
-            D_01B08D40.current[0] = 255.0f;
-            D_01B08D40.current[3] = 0.0f;
-            D_01B08D40.target[2] = 255.0f;
-            D_01B08D40.target[1] = 255.0f;
+            D_01B08D40.current.b = 255.0f;
+            D_01B08D40.current.g = 255.0f;
+            D_01B08D40.current.r = 255.0f;
+            D_01B08D40.current.a = 0.0f;
+            D_01B08D40.target.b = 255.0f;
+            D_01B08D40.target.g = 255.0f;
             func_01B128F8(&command.color);
             goto advanceState;
         }
@@ -957,17 +942,17 @@ dispatch:
     case 0x48:
         frame = object->stateFrames;
         if (frame >= 2) {
-            D_01B08D40.target[0] = 255.0f;
-            D_01B08D40.current[3] = 128.0f;
-            command.color.object = &D_01B08D40;
-            command.color.rate = 0.1f;
+            D_01B08D40.target.r = 255.0f;
+            D_01B08D40.current.a = 128.0f;
+            command.color.transition = &D_01B08D40;
+            command.color.step = 0.1f;
             command.color.repetitions = 1;
-            D_01B08D40.current[2] = 255.0f;
-            D_01B08D40.current[1] = 255.0f;
-            D_01B08D40.current[0] = 255.0f;
-            D_01B08D40.target[2] = 255.0f;
-            D_01B08D40.target[1] = 255.0f;
-            D_01B08D40.target[3] = 0.0f;
+            D_01B08D40.current.b = 255.0f;
+            D_01B08D40.current.g = 255.0f;
+            D_01B08D40.current.r = 255.0f;
+            D_01B08D40.target.b = 255.0f;
+            D_01B08D40.target.g = 255.0f;
+            D_01B08D40.target.a = 0.0f;
             func_01B128F8(&command.color);
             func_001C5E90(D_01B00904, -5, 0);
             command.lightAlpha.fade.object = &D_01B08B40;

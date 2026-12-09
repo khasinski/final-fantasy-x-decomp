@@ -1,3 +1,4 @@
+#include "../../color_transition.h"
 #include "../../camera_commands.h"
 #include "../../transform_node_init.h"
 #include "../../color_and_scalar_fade.h"
@@ -46,18 +47,6 @@ typedef struct {
     u8 pad00[0x130];
     s32 w130;       /* 0x130 */
 } Obj43B0;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;      /* 0x20 */
-    float f24;      /* 0x24 */
-    float f28;      /* 0x28 */
-    float f2C;      /* 0x2C */
-    float f30;      /* 0x30 */
-    float f34;      /* 0x34 */
-    float f38;      /* 0x38 */
-    s32 w3C;        /* 0x3C */
-} Obj4A90;
 
 typedef struct {
     u8 pad00[0x58];
@@ -126,11 +115,7 @@ typedef union {
         float f8;
         float fC;
     } pointerFloats;
-    struct {
-        void *p0;
-        float f4;
-        s32 w8;
-    } floatMode;
+    ColorTransitionMessage color;
     struct {
         void *p0;
         s32 w4;
@@ -155,7 +140,7 @@ extern u8 D_01B01080[];
 extern Obj4280 D_01B04280;
 extern Obj4330 D_01B04330;
 extern Obj43B0 D_01B043B0;
-extern Obj4A90 D_01B04A90;
+extern ColorTransition D_01B04A90;
 extern Obj4AF0 D_01B04AF0;
 extern PositionNode D_01B04C80[4];
 extern VectorNode D_01B04EB0[10];
@@ -196,7 +181,7 @@ extern void func_01B121D0(void *);
 extern void func_01B12828(void *);
 extern void func_01B12890(ColorAndScalarFade *);
 extern void func_01B12918(void *);
-extern void func_01B12B70(void *);
+extern void func_01B12B70(ColorTransitionMessage *);
 extern void func_01B13648(void *);
 extern void func_01B136B8(void *);
 extern void func_01B138B0(void *);
@@ -239,7 +224,7 @@ void ovl_09114_b778(ArgB778 *update)
     void *mB8;
     RotationNode *p51e0 = &D_01B05120[4];
     Obj4AF0 *p4af0 = &D_01B04AF0;
-    Obj4A90 *p4a90 = &D_01B04A90;
+    ColorTransition *p4a90 = &D_01B04A90;
     ComponentTransformNode *p5b40 = &D_01B05600[4];
     Obj43B0 *p43b0 = &D_01B043B0;
     Obj4280 *p4280 = &D_01B04280;
@@ -440,18 +425,18 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.command.p.p0 = p4a90;
             work.withVector.command.p.p4 = D_01B00FB0;
             func_01B12918(&work.withVector.command);
-            p4a90->f30 = 255.0f;
-            p4a90->f2C = 128.0f;
-            work.withVector.command.floatMode.p0 = p4a90;
-            work.withVector.command.floatMode.f4 = 1.0f / 30.0f;
-            p4a90->f28 = 255.0f;
-            p4a90->f24 = 255.0f;
-            p4a90->f20 = 255.0f;
-            p4a90->f38 = 255.0f;
-            p4a90->f34 = 255.0f;
-            p4a90->w3C = 0;
-            work.withVector.command.floatMode.w8 = 1;
-            func_01B12B70(&work.withVector.command);
+            p4a90->target.r = 255.0f;
+            p4a90->current.a = 128.0f;
+            work.withVector.command.color.transition = p4a90;
+            work.withVector.command.color.step = 1.0f / 30.0f;
+            p4a90->current.b = 255.0f;
+            p4a90->current.g = 255.0f;
+            p4a90->current.r = 255.0f;
+            p4a90->target.b = 255.0f;
+            p4a90->target.g = 255.0f;
+            p4a90->target.a = 0.0f;
+            work.withVector.command.color.repetitions = 1;
+            func_01B12B70(&work.withVector.command.color);
             position.components[0] = -45.0f;
             position.components[1] = -30.0f;
             position.components[2] = -43.0f;

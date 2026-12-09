@@ -1,3 +1,4 @@
+#include "../../color_transition.h"
 #include "../../particle_node_init.h"
 #include "../../effect_resource_nodes.h"
 
@@ -28,18 +29,6 @@ typedef struct {
     float f60;
     float f64;
 } Obj6E30;
-
-typedef struct {
-    u8 pad00[0x20];
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-} Obj6F30;
 
 typedef struct {
     u8 pad00[0x30];
@@ -107,7 +96,7 @@ extern Obj6BD0 D_01B06BD0;
 extern Fog6D30 D_01B06D30;
 extern u8 D_01B06DF0[];
 extern Obj6E30 D_01B06E30;
-extern Obj6F30 D_01B06F30;
+extern ColorTransition D_01B06F30;
 extern u8 D_01B06FF0[];
 extern Obj7090 D_01B07090;
 extern Obj7130 D_01B07130;
@@ -147,8 +136,8 @@ extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
 extern void func_01B10410(void *);
 extern void func_01B10498(void *);
-extern void func_01B10690(void *);
-extern void func_01B106E0(void *);
+extern void func_01B10690(ColorTransitionMessage *);
+extern void func_01B106E0(ColorTransitionMessage *);
 typedef struct {
     Obj7090 *object;
     s32 bone;
@@ -195,11 +184,7 @@ typedef union {
         u8 bC;
     } c1;
     BonePositionMessage bonePosition;
-    struct {
-        void *p0;
-        float f4;
-        s32 w8;
-    } ca8;
+    ColorTransitionMessage color;
     struct {
         void *p0;
         s32 w4;
@@ -253,7 +238,7 @@ void func_01B0C000(ArgC000 *arg)
     Fog6D30 *p6d30 = &D_01B06D30;
     Obj6E30 *p6e30 = &D_01B06E30;
     /* DEBT(REG): Keep the second effect record in $19 across state callbacks. */
-    register Obj6F30 *p6f30 __asm__("$19") = &D_01B06F30;
+    register ColorTransition *p6f30 __asm__("$19") = &D_01B06F30;
     Obj6BD0 *p6bd0 = &D_01B06BD0;
     Obj7090 *p7090 = &D_01B07090;
     Obj7130 *p7130 = &D_01B07130;
@@ -558,18 +543,18 @@ retry:
             m->p.p0 = p6f30;
             m->p.p4 = &D_01B00D30;
             func_01B10498(m);
-            p6f30->f20 = 255.0f;
-            p6f30->f24 = 255.0f;
-            p6f30->f28 = 255.0f;
-            p6f30->f2C = 128.0f;
-            p6f30->f30 = 255.0f;
-            p6f30->f34 = 255.0f;
-            p6f30->f38 = 255.0f;
-            p6f30->f3C = 0.0f;
-            m->ca8.p0 = p6f30;
-            m->ca8.f4 = 1.0f / 24.0f;
-            m->ca8.w8 = 1;
-            func_01B10690(m);
+            p6f30->current.r = 255.0f;
+            p6f30->current.g = 255.0f;
+            p6f30->current.b = 255.0f;
+            p6f30->current.a = 128.0f;
+            p6f30->target.r = 255.0f;
+            p6f30->target.g = 255.0f;
+            p6f30->target.b = 255.0f;
+            p6f30->target.a = 0.0f;
+            m->color.transition = p6f30;
+            m->color.step = 1.0f / 24.0f;
+            m->color.repetitions = 1;
+            func_01B10690(&m->color);
             m->p.p0 = p72d0;
             m->p.p4 = D_01B00CF0;
             func_01B15578(m);
@@ -832,18 +817,18 @@ retry:
     case 63:
         if (s7->w2C >= 30) {
             Msg50 *m = &m50;
-            p6f30->f20 = 255.0f;
-            p6f30->f24 = 255.0f;
-            p6f30->f28 = 255.0f;
-            p6f30->f2C = 0.0f;
-            p6f30->f30 = 255.0f;
-            p6f30->f34 = 255.0f;
-            p6f30->f38 = 255.0f;
-            p6f30->f3C = 128.0f;
-            m50.ca8.p0 = p6f30;
-            m->ca8.f4 = 1.0f / 30.0f;
-            m->ca8.w8 = 1;
-            func_01B106E0(m);
+            p6f30->current.r = 255.0f;
+            p6f30->current.g = 255.0f;
+            p6f30->current.b = 255.0f;
+            p6f30->current.a = 0.0f;
+            p6f30->target.r = 255.0f;
+            p6f30->target.g = 255.0f;
+            p6f30->target.b = 255.0f;
+            p6f30->target.a = 128.0f;
+            m50.color.transition = p6f30;
+            m->color.step = 1.0f / 30.0f;
+            m->color.repetitions = 1;
+            func_01B106E0(&m->color);
             s7->state++;
         }
         break;
@@ -903,18 +888,18 @@ retry:
     case 72:
         if (s7->w2C >= 2) {
             Msg50 *m = &m50;
-            p6f30->f20 = 255.0f;
-            p6f30->f24 = 255.0f;
-            p6f30->f28 = 255.0f;
-            p6f30->f2C = 128.0f;
-            p6f30->f30 = 255.0f;
-            p6f30->f34 = 255.0f;
-            p6f30->f38 = 255.0f;
-            p6f30->f3C = 0.0f;
-            m50.ca8.p0 = p6f30;
-            m->ca8.f4 = 0.1f;
-            m->ca8.w8 = 1;
-            func_01B106E0(m);
+            p6f30->current.r = 255.0f;
+            p6f30->current.g = 255.0f;
+            p6f30->current.b = 255.0f;
+            p6f30->current.a = 128.0f;
+            p6f30->target.r = 255.0f;
+            p6f30->target.g = 255.0f;
+            p6f30->target.b = 255.0f;
+            p6f30->target.a = 0.0f;
+            m50.color.transition = p6f30;
+            m->color.step = 0.1f;
+            m->color.repetitions = 1;
+            func_01B106E0(&m->color);
             s7->state++;
         }
         break;

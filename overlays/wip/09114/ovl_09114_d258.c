@@ -1,3 +1,4 @@
+#include "../../color_transition.h"
 #include "common.h"
 
 struct Chr;
@@ -127,11 +128,7 @@ typedef union {
         s32 w4;
         void *p8;
     } wp;
-    struct {
-        void *p0;
-        float f4;
-        s32 w8;
-    } fw;
+    ColorTransitionMessage color;
     struct {
         void *p0;
         void *p4;
@@ -207,7 +204,7 @@ extern u8 D_01B04650[];
 extern float D_01B04694;
 extern Obj4810 D_01B046B0[2];
 extern ObjColor D_01B04970;
-extern ObjColor D_01B04A30;
+extern ColorTransition D_01B04A30;
 extern ObjChr D_01B04AF0;
 extern ObjChr D_01B04B90;
 extern ObjPos30 D_01B04C30;
@@ -267,8 +264,8 @@ extern void func_01B12258(void *);
 extern void func_01B12828(void *);
 extern void func_01B12890(void *);
 extern void func_01B12918(void *);
-extern void func_01B12B20(void *);
-extern void func_01B12B70(void *);
+extern void func_01B12B20(ColorTransitionMessage *);
+extern void func_01B12B70(ColorTransitionMessage *);
 extern void func_01B13648(void *);
 extern void func_01B136B8(void *);
 extern void func_01B13728(void *);
@@ -342,7 +339,7 @@ void ovl_09114_d258(ArgD258 *update)
     register ObjVec20 *p50c0 __asm__("$18");
     /* DEBT(REG): Keep p50f0 in $19 for the assignment from p4f70 + 8. */
     register ObjVec20 *p50f0 __asm__("$19");
-    ObjColor *p4a30;
+    ColorTransition *p4a30;
     u8 *p62d0;
     /* DEBT(REG): Keep p5f30 in $22 for the assignment from p5600 + 7. */
     register ObjNode *p5f30 __asm__("$22");
@@ -612,18 +609,18 @@ retry:
             m60.p.p0 = p4a30;
             m60.p.p4 = D_01B00FB0;
             func_01B12918(&m60);
-            p4a30->f20 = 0.0f;
-            p4a30->f30 = 255.0f;
-            p4a30->f3C = 128.0f;
-            m60.fw.p0 = p4a30;
-            m60.fw.f4 = 0.125f;
-            m60.fw.w8 = 1;
-            p4a30->f28 = 0.0f;
-            p4a30->f24 = 0.0f;
-            p4a30->f2C = 128.0f;
-            p4a30->f38 = 255.0f;
-            p4a30->f34 = 255.0f;
-            func_01B12B20(&m60);
+            p4a30->current.r = 0.0f;
+            p4a30->target.r = 255.0f;
+            p4a30->target.a = 128.0f;
+            m60.color.transition = p4a30;
+            m60.color.step = 0.125f;
+            m60.color.repetitions = 1;
+            p4a30->current.b = 0.0f;
+            p4a30->current.g = 0.0f;
+            p4a30->current.a = 128.0f;
+            p4a30->target.b = 255.0f;
+            p4a30->target.g = 255.0f;
+            func_01B12B20(&m60.color);
             s8->w30 = 0;
             s8->state++;
         }
@@ -636,19 +633,19 @@ retry:
 
     case 62:
         if (s8->w30 >= 8) {
-            p4a30->f20 = 255.0f;
-            p4a30->f3C = 128.0f;
-            m60.fw.p0 = p4a30;
-            m60.fw.f4 = 1.0f / 18.0f;
+            p4a30->current.r = 255.0f;
+            p4a30->target.a = 128.0f;
+            m60.color.transition = p4a30;
+            m60.color.step = 1.0f / 18.0f;
             D_01B0ACC0 = 180;
-            p4a30->f28 = 255.0f;
-            p4a30->f24 = 255.0f;
-            p4a30->f2C = 128.0f;
-            p4a30->f38 = 0.0f;
-            p4a30->f34 = 0.0f;
-            p4a30->f30 = 0.0f;
-            m60.fw.w8 = 1;
-            func_01B12B20(&m60);
+            p4a30->current.b = 255.0f;
+            p4a30->current.g = 255.0f;
+            p4a30->current.a = 128.0f;
+            p4a30->target.b = 0.0f;
+            p4a30->target.g = 0.0f;
+            p4a30->target.r = 0.0f;
+            m60.color.repetitions = 1;
+            func_01B12B20(&m60.color);
             m90 = &D_01B042B0;
             func_01B121B0(&m90);
             m60.p.p0 = p50c0;
@@ -1054,18 +1051,18 @@ retry:
             func_01B0FEF8(&m60);
             *(void **)(D_01B06AD0 + 0x60) = op_oef2_a_get(D_01B00960, 9, 0);
             *(void **)(D_01B06AD0 + 0x64) = op_oef2_a_get(D_01B00960, 9, 0);
-            p4a30->f20 = 180.0f;
-            p4a30->f30 = 0.0f;
-            p4a30->f3C = 128.0f;
-            m60.fw.p0 = p4a30;
-            m60.fw.f4 = 1.0f / 30.0f;
-            m60.fw.w8 = 1;
-            p4a30->f28 = 180.0f;
-            p4a30->f24 = 180.0f;
-            p4a30->f2C = 128.0f;
-            p4a30->f38 = 0.0f;
-            p4a30->f34 = 0.0f;
-            func_01B12B70(&m60);
+            p4a30->current.r = 180.0f;
+            p4a30->target.r = 0.0f;
+            p4a30->target.a = 128.0f;
+            m60.color.transition = p4a30;
+            m60.color.step = 1.0f / 30.0f;
+            m60.color.repetitions = 1;
+            p4a30->current.b = 180.0f;
+            p4a30->current.g = 180.0f;
+            p4a30->current.a = 128.0f;
+            p4a30->target.b = 0.0f;
+            p4a30->target.g = 0.0f;
+            func_01B12B70(&m60.color);
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = D_01B00D30;
             m60.pw.pC = &D_01B04C80;
