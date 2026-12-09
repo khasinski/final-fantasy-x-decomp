@@ -207,9 +207,8 @@ if estimate_path.exists() and audit_path.exists():
     assert 0 <= overlay_done <= overlay_bytes
     numerator = dbytes + overlay_done
     overlay_policy = fmap.get("policy_assembly_bytes", 0) if fmap else 0
-    # Only proven handwritten asm (config/handwritten.txt, INCLUDE_HASM) leaves a denominator.  The overlay "policy
-    # asm" bytes come from an instruction-class heuristic and stay in the denominator until reviewed.
-    overlay_decomp_pct = 100*overlay_done/overlay_bytes
+    overlay_proven = fmap.get("proven_handwritten_bytes", 0) if fmap else 0
+    overlay_decomp_pct = 100*overlay_done/(overlay_bytes - overlay_proven)
     report["ee_overlays"] = {
         "containers": inventory["battle_containers"],
         "distinct_payloads": inventory["unique_battle_payload_sha256"],
@@ -221,12 +220,16 @@ if estimate_path.exists() and audit_path.exists():
         "code_bytes": overlay_bytes,
         "coverage_percent": 100*overlay_done/overlay_bytes,
         "policy_assembly_bytes": overlay_policy if fmap else None,
+        "proven_handwritten_bytes": overlay_proven if fmap else None,
+        "proven_handwritten_functions": fmap.get("proven_handwritten_functions", 0) if fmap else None,
         "decompilable_coverage_percent": overlay_decomp_pct,
         "distinct_function_bytes": fmap["distinct_function_bytes"] if fmap else None,
         "distinct_matched_bytes": fmap["distinct_matched_bytes"] if fmap else None,
         "distinct_coverage_percent": fmap["distinct_matched_percent"] if fmap else None,
         "distinct_policy_assembly_bytes": fmap.get("distinct_policy_assembly_bytes") if fmap else None,
-        "distinct_decompilable_coverage_percent": fmap["distinct_matched_percent"] if fmap else None,
+        "distinct_proven_handwritten_bytes": fmap.get("distinct_proven_handwritten_bytes", 0) if fmap else None,
+        "distinct_decompilable_coverage_percent": (100 * fmap["distinct_matched_bytes"] /
+            (fmap["distinct_function_bytes"] - fmap.get("distinct_proven_handwritten_bytes", 0))) if fmap else None,
         "policy_assembly_is_unverified_heuristic": True,
         "basis": ("function bytes from tools/overlay_map.py (linear sweep of each container's code hull; repeated code "
                   "counted once per container; distinct_* counts each relocation-normalized body once)") if fmap
@@ -234,7 +237,7 @@ if estimate_path.exists() and audit_path.exists():
         "heuristic_detected_instruction_bytes": estimate["detected_instruction_bytes"],
         "inventory_is_heuristic": True,
     }
-    known_decomp_total = max((total - hbytes) + overlay_bytes, 1)
+    known_decomp_total = max((total - hbytes) + overlay_bytes - overlay_proven, 1)
     report["known_ee_estimate"] = {
         "c_or_matched_bytes": numerator,
         "estimated_total_bytes": total+overlay_bytes,
@@ -266,6 +269,7 @@ else:
             print(f"    distinct bodies: {overlays['distinct_matched_bytes']}/{overlays['distinct_function_bytes']} bytes = "
                   f"{overlays['distinct_coverage_percent']:.2f}% (tools/overlay_map.py)")
             if overlays.get("decompilable_coverage_percent") is not None:
+                print(f"    proven handwritten overlay aliases: {overlay_proven} bytes; adjusted C coverage {overlay_decomp_pct:.2f}%")
                 print(f"    unverified VU0/MMI policy-asm candidates: {overlays['policy_assembly_bytes']} bytes "
                       f"(heuristic; still counted in the denominator until proven handwritten)")
         else:

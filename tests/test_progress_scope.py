@@ -69,6 +69,41 @@ class ProgressScopeTests(unittest.TestCase):
 
 
 class OverlayClassificationTests(unittest.TestCase):
+    def test_full_rebuilt_handwritten_alias(self):
+        spec = importlib.util.spec_from_file_location('overlay_map', REPO/'tools/overlay_map.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        name, address = 'sample_hasm', 0x101000
+        body = bytes(range(16))
+        # ELF32 section table followed by executable text, symbol names and one function symbol.
+        text_offset = 52 + 4 * 40
+        strings = b'\0' + name.encode() + b'\0'
+        names_offset = text_offset + len(body)
+        symbol_offset = names_offset + len(strings)
+        header = struct.pack('<16sHHIIIIIHHHHHH', b'\x7fELF\x01\x01\x01', 2, 8, 1, address,
+                             0, 52, 0, 52, 0, 0, 40, 4, 0)
+        sections = bytes(40) + struct.pack('<10I', 0, 1, 6, address, text_offset, len(body), 0, 0, 4, 0)
+        sections += struct.pack('<10I', 0, 3, 0, 0, names_offset, len(strings), 0, 0, 1, 0)
+        sections += struct.pack('<10I', 0, 2, 0, 0, symbol_offset, 32, 2, 1, 4, 16)
+        symbol = struct.pack('<IIIBBH', 1, address, len(body), 0x12, 0, 1)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for subdir in ('config', 'build', 'overlays'):
+                (root/subdir).mkdir()
+            (root/'build/SCES_504.90.elf').write_bytes(header + sections + body + strings + bytes(16) + symbol)
+            (root/'sample.c').write_text(f'INCLUDE_HASM("sample", {name});\n')
+            (root/'config/handwritten.txt').write_text(f'{name} cop2\n')
+            (root/'config/funcs.txt').write_text(f'{name} {address:#x} {len(body):#x}\n')
+            (root/'overlays/handwritten_aliases.json').write_text(json.dumps({
+                'resident_symbol': name, 'resident_source': 'sample.c', 'containers_by_offset': {'0x4': [1]}}))
+            overlay = root/'overlay-group11-file00001.bin'
+            overlay.write_bytes(b'head' + body + b'tail')
+            self.assertEqual(module.verify_placements(root, root), {(1, 4): (name, len(body))})
+            for changed in (body[:-1] + bytes([body[-1] ^ 1]), body[:-1]):
+                overlay.write_bytes(b'head' + changed)
+                with self.assertRaisesRegex(ValueError, 'complete bytes differ'):
+                    module.verify_placements(root, root)
+
     def test_jump_to_conditional_fallthrough(self):
         spec = importlib.util.spec_from_file_location('overlay_map', REPO/'tools/overlay_map.py')
         module = importlib.util.module_from_spec(spec)

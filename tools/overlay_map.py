@@ -2,6 +2,7 @@
 """Function map, shared-code ranking and progress for the group 0x11 effect overlays.
 
 usage: python3 -P tools/overlay_map.py [--jobs N] [--top N]
+       python3 -P tools/overlay_map.py --verify-handwritten
        python3 -P tools/overlay_map.py --layout RANK   # JSON unit skeleton for TU RANK
 
 Inputs (from tools/audit_overlays.py): build/overlay-audit/code-size.json and the
@@ -38,7 +39,8 @@ Method
                  only overlay-internal addresses are masked. Functions with equal hash_res
                  can be produced by one C body; groups/TUs below are keyed on hash_res.
   5. COVERED = function lies inside a .text range a verify_overlays.py unit matches for that
-     container; PARTIAL = overlaps one; OPEN otherwise.
+     container; PARTIAL = overlaps one; HANDWRITTEN = an allowlisted placement verified against
+     the complete symbol in build/SCES_504.90.elf; OPEN otherwise.
 
 Limits (heuristic, not a certified disassembly)
   - %hi/%lo pairing is linear within a function (register-tracked, reset on overwrite);
@@ -49,7 +51,7 @@ Limits (heuristic, not a certified disassembly)
     is read as a tail call (rare in gcc 2.9 output).
   - Integer constants 0x00100000..0x020FFFFF built with lui are masked as if addresses.
 """
-import argparse, bisect, collections, hashlib, importlib.util, json, os, struct, sys
+import argparse, bisect, collections, hashlib, importlib.util, json, os, re, struct, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -68,6 +70,67 @@ def load_verify():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def symbol_text(path, name):
+    """Read an ELF32 little-endian function symbol from its executable section."""
+    data = path.read_bytes()
+    if data[:6] != b"\x7fELF\x01\x01" or struct.unpack_from("<H", data, 18)[0] != 8:
+        raise ValueError(f"{path}: expected a little-endian MIPS ELF32 image")
+    offset, = struct.unpack_from("<I", data, 32)
+    stride, count = struct.unpack_from("<HH", data, 46)
+    sections = [struct.unpack_from("<10I", data, offset + i * stride) for i in range(count)]
+    symbol_name = name.encode() + b"\0"
+    for table in sections:
+        if table[1] != 2:  # SHT_SYMTAB
+            continue
+        strings = sections[table[6]]
+        for pos in range(table[4], table[4] + table[5], table[9]):
+            key, addr, size, info, _, index = struct.unpack_from("<IIIBBH", data, pos)
+            if info & 15 != 2 or not data.startswith(symbol_name, strings[4] + key, strings[4] + strings[5]):
+                continue
+            section = sections[index]
+            delta = addr - section[3]
+            if section[1] == 1 and section[2] & 4 and 0 <= delta and 0 < size <= section[5] - delta:
+                start = section[4] + delta
+                body = data[start:start + size]
+                if len(body) == size:
+                    return addr, body
+    raise ValueError(f"{path}: missing executable function {name}")
+
+
+def verify_placements(root, audit):
+    manifest = json.loads((root / "overlays/handwritten_aliases.json").read_text())
+    name = manifest["resident_symbol"]
+    policy = (root / "config/handwritten.txt").read_text().splitlines()
+    source = (root / manifest["resident_source"]).read_text()
+    source = re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.S)
+    if not any(line.split()[:1] == [name] for line in policy) or not re.search(
+            rf'^\s*INCLUDE_HASM\("\w[\w/]*",\s*{re.escape(name)}\);', source, re.M):
+        raise ValueError(f"{name}: expected an active resident INCLUDE_HASM policy entry")
+    elf = root / "build/SCES_504.90.elf"
+    if not elf.is_file():
+        raise SystemExit(f"Handwritten verification requires {elf}. Build the resident ELF first (docs/BUILD.md).")
+    addr, body = symbol_text(elf, name)
+    catalog = (root / "config/funcs.txt").read_text().splitlines()
+    if not any(n == name and int(a, 16) == addr and int(s, 16) == len(body)
+               for n, a, s in (line.split() for line in catalog)):
+        raise ValueError(f"{name}: rebuilt symbol address or size differs from config/funcs.txt")
+    placements = {}
+    for offset, containers in manifest["containers_by_offset"].items():
+        start = int(offset, 16)
+        for cid in containers:
+            key = cid, start
+            if key in placements:
+                raise ValueError(f"duplicate overlay placement {cid}:{offset}")
+            path = audit / f"overlay-group11-file{cid:05d}.bin"
+            with path.open("rb") as stream:
+                stream.seek(start)
+                actual = stream.read(len(body))
+            if actual != body:
+                raise ValueError(f"{cid}:{offset}: complete bytes differ from rebuilt {name}")
+            placements[key] = (name, len(body))
+    return placements
 
 
 def unit_ranges(vo):
@@ -491,14 +554,21 @@ def subsystem(names):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
+    ap.add_argument("--verify-handwritten", action="store_true",
+                    help="compare each allowlisted placement with the full rebuilt resident INCLUDE_HASM function")
     ap.add_argument("--top", type=int, default=40)
     ap.add_argument("--layout", type=int, metavar="RANK",
                     help="print a JSON unit skeleton (per-container text ranges and overlay-internal "
                          "symbols) for TU RANK of docs/overlay-tus.tsv, using the last map run, and exit")
     args = ap.parse_args()
+    if args.verify_handwritten:
+        placements = verify_placements(ROOT, AUDIT)
+        print(f"Verified {len(placements)} handwritten placements, {sum(size for _, size in placements.values())} bytes")
+        return 0
     if args.layout:
         sys.stdout.write(layout_snippet(args.layout))
         return 0
+    aliases = verify_placements(ROOT, AUDIT)
     size_json = json.loads((AUDIT / "code-size.json").read_text())
     vo = load_verify()
     cov = unit_ranges(vo)
@@ -511,13 +581,24 @@ def main():
     def nm(a):
         return names.get(a, f"D_{a:08X}")     # funcs.txt holds every resident function start
 
+    for cid in cids:
+        for f in results[cid]:
+            alias = aliases.pop((cid, f["off"]), None)
+            if alias is None:
+                continue
+            if f["covered"] != "OPEN" or f["size"] != alias[1]:
+                raise ValueError(f"{cid}:{f['off']:#x}: alias overlaps C or has different boundaries")
+            f["covered"] = "HANDWRITTEN"
+            f["resident_alias"] = alias[0]
+    if aliases:
+        raise ValueError(f"unmapped handwritten placements: {list(aliases)}")
     OUT.mkdir(parents=True, exist_ok=True)
     flat = []
     for cid in cids:
         for f in results[cid]:
             flat.append(dict(container=cid, offset=f["off"], addr=f"0x{BASE + f['off']:08X}", size=f["size"],
                              hash=f["hash"], hash_res=f["hash_res"], raw=f["raw"], covered=f["covered"], unit=f["unit"],
-                             policy_asm=f["policy_asm"], entry=f["entry"], reached_bytes=f["reached"],
+                             policy_asm=f["policy_asm"], **({"resident_alias": f["resident_alias"]} if "resident_alias" in f else {}), entry=f["entry"], reached_bytes=f["reached"],
                              internal_refs=f["internal_refs"], callees=sorted({f"{k}:{nm(a)}" for k, a in f["callees"]})))
     (OUT / "functions.json").write_text(json.dumps(dict(
         note="See tools/overlay_map.py docstring for method and limits. offset is container-relative; "
@@ -543,10 +624,11 @@ def main():
         total = sum(c.values())
         state = "full" if total and c["COVERED"] == total else ("partial" if c["COVERED"] or c["PARTIAL"] else "none")
         per.append(dict(container=cid, functions=len(fs), code_bytes=total, matched_bytes=c["COVERED"],
-                        partial_bytes=c["PARTIAL"], open_bytes=c["OPEN"], policy_asm_bytes=p_bytes, state=state))
+                        proven_handwritten_bytes=c["HANDWRITTEN"], partial_bytes=c["PARTIAL"], open_bytes=c["OPEN"], policy_asm_bytes=p_bytes, state=state))
         tot.update(c); tot[state] += 1
     code_total = sum(p["code_bytes"] for p in per)
-    decomp_total = max(code_total - policy_bytes_total, 1)
+    proven_bytes = tot["HANDWRITTEN"]
+    decomp_total = code_total - proven_bytes
     groups = collections.defaultdict(list)
     for cid in cids:
         for f in results[cid]:
@@ -555,13 +637,16 @@ def main():
     distinct_matched = sum(v[0][1]["size"] for v in groups.values() if any(f["covered"] == "COVERED" for _, f in v))
     distinct_policy = sum(
         v[0][1]["size"] for v in groups.values()
-        if not any(f["covered"] == "COVERED" for _, f in v) and any(f["policy_asm"] for _, f in v)
+        if not any(f["covered"] == "COVERED" for _, f in v) and any(f["covered"] == "OPEN" and f["policy_asm"] for _, f in v)
     )
-    distinct_decomp = max(distinct_bytes - distinct_policy, 1)
+    distinct_proven = sum(v[0][1]["size"] for v in groups.values()
+                          if all(f["covered"] == "HANDWRITTEN" for _, f in v))
+    distinct_decomp = distinct_bytes - distinct_proven
     progress = dict(
         metric="Function bytes from tools/overlay_map.py (heuristic split). matched = function inside a "
                "byte-identical verify_overlays.py unit range for that container. policy_asm = OPEN functions "
-               "containing R5900 instructions ee-gcc 2.9 cannot emit from C (docs/ASM_POLICY.md).",
+               "flagged by instruction class and retained in the denominator. Proven handwritten aliases "
+               "match the complete rebuilt resident INCLUDE_HASM function byte for byte.",
         containers=len(cids), functions=len(flat), code_bytes=code_total,
         matched_units=len({unit["src"] for unit in vo.OVERLAY_UNITS}),
         matched_bytes=tot["COVERED"], partial_bytes=tot["PARTIAL"], open_bytes=tot["OPEN"],
@@ -569,14 +654,15 @@ def main():
         policy_assembly_functions=policy_funcs_total,
         policy_assembly_bytes=policy_bytes_total,
         policy_assembly_percent=100 * policy_bytes_total / code_total,
-        decompilable_bytes=code_total - policy_bytes_total,
+        proven_handwritten_functions=sum(f["covered"] == "HANDWRITTEN" for f in flat),
+        proven_handwritten_bytes=proven_bytes, decompilable_bytes=decomp_total,
         decompilable_matched_percent=100 * tot["COVERED"] / decomp_total,
         policy_assembly_categories=dict(policy_cats.most_common()),
         containers_fully_matched=tot["full"], containers_partially_matched=tot["partial"],
         containers_unmatched=tot["none"],
         distinct_function_bodies=len(groups), distinct_function_bytes=distinct_bytes,
         distinct_matched_bytes=distinct_matched, distinct_matched_percent=100 * distinct_matched / distinct_bytes,
-        distinct_policy_assembly_bytes=distinct_policy,
+        distinct_policy_assembly_bytes=distinct_policy, distinct_proven_handwritten_bytes=distinct_proven,
         distinct_decompilable_matched_percent=100 * distinct_matched / distinct_decomp,
         per_container=per)
     head = json.dumps({k: v for k, v in progress.items() if k != "per_container"}, indent=1)[:-2]
@@ -749,8 +835,8 @@ def main():
           f"({len(groups)} distinct bodies, {distinct_bytes} distinct bytes)")
     print(f"matched {tot['COVERED']} B ({progress['matched_percent']:.2f}%), partial {tot['PARTIAL']} B, open {tot['OPEN']} B; "
           f"containers full {tot['full']} / partial {tot['partial']} / none {tot['none']}")
-    print(f"policy-asm {policy_bytes_total} B ({progress['policy_assembly_percent']:.2f}%, {policy_funcs_total} funcs) -> "
-          f"decompilable overlay coverage: {tot['COVERED']}/{code_total - policy_bytes_total} B ({progress['decompilable_matched_percent']:.2f}%)")
+    print(f"proven handwritten: {proven_bytes} B; unverified instruction-class candidates: {policy_bytes_total} B ({progress['policy_assembly_percent']:.2f}%, {policy_funcs_total} funcs) -> "
+          f"decompilable overlay coverage: {tot['COVERED']}/{decomp_total} B ({progress['decompilable_matched_percent']:.2f}%)")
     print(f"distinct-body coverage: {distinct_matched}/{distinct_bytes} B ({progress['distinct_matched_percent']:.2f}%)"
           f" | decompilable distinct: {progress['distinct_decompilable_matched_percent']:.2f}%")
     print(f"{len(rank)} OPEN groups, {len(tu_rows)} candidate TUs -> docs/overlay-ranking.tsv, docs/overlay-tus.tsv")

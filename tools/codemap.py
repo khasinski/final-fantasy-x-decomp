@@ -158,17 +158,14 @@ def build_svg():
     elf_decomp_tot = stats["total_bytes"] - stats["policy_bytes"]
     elf_decomp = 100.0 * stats["c_bytes"] / elf_decomp_tot
 
-    # Only proven handwritten assembly (config/handwritten.txt, INCLUDE_HASM) leaves the denominator.  The overlay
-    # "policy asm" bytes come from an instruction-class heuristic (any VU0/MMI instruction), which on the resident ELF
-    # also caught functions that turned out to be tier-1 C, so they stay in the denominator until reviewed.
-    ovl_raw = ovl["matched_percent"]
-    ovl_decomp = ovl_raw
+    ovl_decomp_bytes = ovl["code_bytes"] - ovl.get("proven_handwritten_bytes", 0)
+    ovl_decomp = 100.0 * ovl["matched_bytes"] / ovl_decomp_bytes
     ovl_full = ovl["containers_fully_matched"]
     ovl_tot = ovl["containers"]
 
     comb_num = stats["c_bytes"] + ovl["matched_bytes"]
     comb_tot = stats["total_bytes"] + ovl["code_bytes"]
-    comb_decomp_tot = elf_decomp_tot + ovl["code_bytes"]
+    comb_decomp_tot = elf_decomp_tot + ovl_decomp_bytes
     comb_raw = 100.0 * comb_num / comb_tot
     comb_decomp = 100.0 * comb_num / comb_decomp_tot
 
@@ -354,7 +351,8 @@ def build_svg():
 
     # Sort containers: full first, then 100% C, then by decompilable % descending
     def ovl_decomp_pct(c):
-        return 100.0 * c["matched_bytes"] / c["code_bytes"] if c["code_bytes"] > 0 else 100.0
+        size = c["code_bytes"] - c.get("proven_handwritten_bytes", 0)
+        return 100.0 * c["matched_bytes"] / size if size else 100.0
 
     per_c = sorted(ovl["per_container"], key=lambda c: (c["state"] == "full", c["open_bytes"] - c["policy_asm_bytes"] <= 0, ovl_decomp_pct(c), -c["open_bytes"]), reverse=True)
     cols = 25
@@ -377,7 +375,7 @@ def build_svg():
             fill = C_AMBER
         else:
             fill = C_OPEN
-        tip = f"file0{c['container']} | {c['state'].upper()} | {dp:.1f}% C | matched {c['matched_bytes']:,}B / open {c['open_bytes']:,}B (policy {c['policy_asm_bytes']:,}B)"
+        tip = f"file0{c['container']} | {c['state'].upper()} | {dp:.1f}% C | matched {c['matched_bytes']:,}B / open {c['open_bytes']:,}B (heuristic {c['policy_asm_bytes']:,}B) / proven asm {c.get('proven_handwritten_bytes', 0):,}B"
         svg.append(f'<rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="3" fill="{fill}" opacity="0.92"><title>{html.escape(tip)}</title></rect>')
 
     # SECTION 4: Whole-Game Scope Map (Unique Code Bytes across EE + Overlays + IOP + VU1)
@@ -389,7 +387,7 @@ def build_svg():
 
     scopes = [
         ("Main ELF (.text)", stats["c_bytes"], stats["open_bytes"], stats["policy_bytes"], "EE Resident Executable"),
-        ("EE Overlays (distinct)", ovl["distinct_matched_bytes"], ovl["distinct_function_bytes"] - ovl["distinct_matched_bytes"], 0, "4,220 unique functions across 584 containers"),
+        ("EE Overlays (distinct)", ovl["distinct_matched_bytes"], ovl["distinct_function_bytes"] - ovl["distinct_matched_bytes"] - ovl.get("distinct_proven_handwritten_bytes", 0), ovl.get("distinct_proven_handwritten_bytes", 0), f"{ovl['distinct_function_bodies']:,} distinct bodies across 584 containers"),
         ("IOP Game (IOPSOUND.IRX)", iop_mbytes, max(iop_cbytes - iop_mbytes, 0), iop_stub_bytes, f"IopSoundDriver v2.20 ({iop_decomp:.1f}% C89, {iop_mfuncs}/{iop_tfuncs} funcs)"),
         ("IOP Sony SDK (24 IRX)", 0, 0, isum["all_sdk_iop_text_bytes"], "9 standalone + 15 in IOPRP234.IMG (.text)"),
         ("VU1 Microcode (.vutext)", vu_done, vu["total_code_bytes"] - vu_done, 0, f"2 microprograms, 1,788 insns ({vu_pct:.0f}% built from .vsm)"),

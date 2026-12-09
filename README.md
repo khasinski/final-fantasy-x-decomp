@@ -7,20 +7,20 @@ with compiled code that matches the original game.
 
 ## Progress
 
-Only proven handwritten assembly (functions in `config/handwritten.txt`, included with `INCLUDE_HASM`) is left out of
-a denominator. VU0/MMI code in the overlays is only flagged by an instruction-class heuristic, so it still counts as
-work to do until each function is shown to be handwritten.
+C coverage excludes proven handwritten assembly from its denominator. For the overlays, each proven placement
+matches every byte of a complete rebuilt resident `INCLUDE_HASM` function. Other VU0/MMI candidates remain
+in the denominator until individually verified.
 
 | Part | Files | Code in C | Functions in C | Proven handwritten asm (outside the counts) |
 |---|---:|---:|---:|---|
 | Main ELF | 1 | 100.00% | 11,399 / 11,399 | 213 functions, 112 KB (`INCLUDE_HASM`) |
 | Completed overlays | 405 | 100% | 405 / 584 fully matched | none |
-| Partially decompiled overlays | 179 | 68.94% | 173 of them have only unverified VU0/MMI code left; 81.44% of distinct overlay bytes are C | none proven yet |
+| Partially decompiled overlays | 179 | 69.26% | 173 of them have only unverified VU0/MMI code left; 81.45% of distinct decompilable overlay bytes are C | 131 copies of one 272-byte function (35,632 bytes) |
 | IOP (`IOPSOUND.IRX`) | 1 (+24 SDK) | 100% | 422 / 422 functions in C. The full 90,240-byte `.text` matches, including 67 SDK import stubs. | 24 Sony SDK modules |
 | VU1 (`.vutext`) | 2 | 100% | 1,788 / 1,788 insns (14.0 KB microcode, built from `vu/*.vsm`) | none |
 
-**About 87.82% of known EE code** is C by code size across Main ELF + 584 battle-effect overlays (proven handwritten assembly left out).
-All 584 overlays combined are **86.44%** matched in C; 2.29 MB of overlay VU0/MMI code (235 KB distinct) is a handwritten-asm candidate that has not been verified yet.
+**About 87.98% of known EE code** is C by code size across Main ELF + 584 battle-effect overlays (proven handwritten assembly left out).
+Across all 584 overlays, C matches **86.62%** after excluding the proven assembly (86.44% of all overlay code). Another 2,259,040 bytes flagged by the VU0/MMI heuristic remain open (235,412 distinct bytes).
 Overlay sizes and function counts are estimates; shared code counts in each overlay. See the [IOP & VU1 inventory](docs/IOP_VU_INVENTORY.md) and visual [code map](docs/codemap.svg).
 
 Resident C-body coverage includes routines with handwritten sequences explicitly marked `DEBT(FAKE)` in source.

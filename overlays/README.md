@@ -55,9 +55,20 @@ After verification, refresh the reports:
 ```sh
 python3 -P tools/overlay_map.py
 python3 -P tools/status.py --write-report docs/progress.json
+python3 -P tools/codemap.py
 ```
 
 Coverage counts function bytes, with shared code counted in each container.
 Function boundaries are estimated. Full figures are in
 [overlay-progress.json](../docs/overlay-progress.json); the main [README](../README.md)
 combines overlays with the resident ELF.
+
+The map also verifies the handwritten model-bounds function shared by the resident executable and
+131 overlays. Build `build/SCES_504.90.elf` and extract the overlays before refreshing the map.
+To repeat just the byte comparisons, run `python3 -P tools/overlay_map.py --verify-handwritten`.
+The verifier reads the linked function symbol and its full extent from the rebuilt ELF, checks its
+resident policy entry and source, then compares all bytes at each placement in
+[handwritten_aliases.json](handwritten_aliases.json). The full map also checks each placement's
+discovered boundaries and excludes overlaps with registered C. Confirmed bytes appear under
+`proven_handwritten_bytes`. The open instruction-class candidates in `policy_assembly_bytes`
+remain in the C denominator.

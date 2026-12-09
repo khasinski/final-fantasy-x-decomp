@@ -21,13 +21,16 @@
     "matched_code_bytes": 14991036,
     "code_bytes": 17342680,
     "coverage_percent": 86.44013497337205,
-    "policy_assembly_bytes": 2294672,
-    "decompilable_coverage_percent": 86.44013497337205,
+    "policy_assembly_bytes": 2259040,
+    "proven_handwritten_bytes": 35632,
+    "proven_handwritten_functions": 131,
+    "decompilable_coverage_percent": 86.61809916977175,
     "distinct_function_bytes": 1576788,
     "distinct_matched_bytes": 1284132,
     "distinct_coverage_percent": 81.43973698429973,
-    "distinct_policy_assembly_bytes": 235684,
-    "distinct_decompilable_coverage_percent": 81.43973698429973,
+    "distinct_policy_assembly_bytes": 235412,
+    "distinct_proven_handwritten_bytes": 272,
+    "distinct_decompilable_coverage_percent": 81.45378797297332,
     "policy_assembly_is_unverified_heuristic": true,
     "basis": "function bytes from tools/overlay_map.py (linear sweep of each container's code hull; repeated code counted once per container; distinct_* counts each relocation-normalized body once)",
     "heuristic_detected_instruction_bytes": 15119236,
@@ -37,7 +40,7 @@
     "c_or_matched_bytes": 16949468,
     "estimated_total_bytes": 19413608,
     "coverage_percent": 87.30715073674095,
-    "decompilable_coverage_percent": 87.81601806155003,
+    "decompilable_coverage_percent": 87.97843604208148,
     "span_scenario_percent": 86.49301114534425,
     "span_scenario_is_confidence_interval": false,
     "basis": "Resident catalogued function bytes plus overlay function bytes, with repeated code counted in both scopes. Span scenario also counts gaps/data within identified code spans; neither is an exact whole-game percentage.",
@@ -91,5 +94,5 @@
     "REG": 626,
     "TYPE": 451
   },
-  "rom_verified": false
+  "rom_verified": true
 }
