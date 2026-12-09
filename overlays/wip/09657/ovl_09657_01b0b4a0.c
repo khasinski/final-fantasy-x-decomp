@@ -534,10 +534,10 @@ retry:
                 AnimationNodeInit *message = &m50.animation;
                 m50.animation.object = p91d0;
                 m50.animation.parent = &D_01B00D40;
-                m50.animation.transform = p7e60;
                 m50.animation.resource = D_01B1B42C;
                 message->data = D_01B1B400;
                 message->index = 3;
+                m50.animation.transform = p7e60;
                 func_01B19040(message);
             }
             D_01B09BE8.state = 50;
