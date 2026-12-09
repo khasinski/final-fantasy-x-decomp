@@ -1,0 +1,46 @@
+ENTRY(_start)
+SECTIONS {
+ . = 0x100000; .start : { /tmp/job/entry.o(.text) }
+ . = 0x2dd038; .stub002DD038 : { *(.stub002DD038) }
+ . = 0x800000; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) }
+ . = 0x1b00b58; .original : { *(.original) }
+ . = 0x1b013d8; .stub01B013D8 : { *(.stub01B013D8) }
+ . = 0x1b01500; .stub01B01500 : { *(.stub01B01500) }
+ . = 0x1b01628; .stub01B01628 : { *(.stub01B01628) }
+ . = 0x1b02938; .stub01B02938 : { *(.stub01B02938) }
+ . = 0x1b03010; .stub01B03010 : { *(.stub01B03010) }
+ . = 0x1b036d0; .stub01B036D0 : { *(.stub01B036D0) }
+ . = 0x1b03f48; .stub01B03F48 : { *(.stub01B03F48) }
+ . = 0x1b044d8; .stub01B044D8 : { *(.stub01B044D8) }
+ . = 0x1b04c78; .stub01B04C78 : { *(.stub01B04C78) }
+ . = 0x1b04d80; .stub01B04D80 : { *(.stub01B04D80) }
+ . = 0x1b054f0; .stub01B054F0 : { *(.stub01B054F0) }
+ . = 0x1b05980; .stub01B05980 : { *(.stub01B05980) }
+ D_01B00580 = 0x01B00580;
+ D_01B06AC0 = 0x01B06AC0;
+ D_01B06108 = 0x01B06108;
+ D_01B00588 = 0x01B00588;
+ D_01B09140 = 0x01B09140;
+ D_01B0EBC0 = 0x01B0EBC0;
+ D_01B005DC = 0x01B005DC;
+ D_01B00568 = 0x01B00568;
+ D_01B07440 = 0x01B07440;
+ D_01B09348 = 0x01B09348;
+ D_01B06140 = 0x01B06140;
+ func_01B036D0 = 0x01B036D0;
+ func_01B05980 = 0x01B05980;
+ func_01B01628 = 0x01B01628;
+ func_002DD038 = 0x002DD038;
+ func_01B01038 = 0x01B01038;
+ func_01B03F48 = 0x01B03F48;
+ func_01B01500 = 0x01B01500;
+ func_01B02938 = 0x01B02938;
+ func_01B04D80 = 0x01B04D80;
+ func_01B04508 = 0x01B04508;
+ func_01B044D8 = 0x01B044D8;
+ func_01B04C78 = 0x01B04C78;
+ func_01B054F0 = 0x01B054F0;
+ func_01B03010 = 0x01B03010;
+ func_01B013D8 = 0x01B013D8;
+ original = 0x1b00b58;
+}

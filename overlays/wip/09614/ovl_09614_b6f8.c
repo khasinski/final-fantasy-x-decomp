@@ -169,6 +169,10 @@ extern Obj150 D_01B05B40;
 
 typedef union {
     struct {
+        u8 pad00[0x10];
+        void *args[6];
+    } packet;
+    struct {
         void *p0;
         void *p4;
         void *p8;
@@ -256,6 +260,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     Obj150 *p5600 = &D_01B05600;
 /*}PERM*/
 
+    /* DEBT(REG): Hold the matrix pointer in $19 during the transform. */
+    register u8 *matrix __asm__("$19");
+
     switch (s->state) {
     case 0:
         s->state++;
@@ -265,12 +272,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
 
     case 150: {
         Msg70 *m = &m70;
-        Msg70 *m8 = (Msg70 *)&m70.m80.p0;
+        Msg70 *m8;
         Node30 *p4eb0 = p5060 - 9;
         Rot30 *p5120 = p51e0 - 4;
         u8 *list;
-        m70.c1.p0 = p4af0;
         m->c1.p4 = D_01B00F90;
+        m70.c1.p0 = p4af0;
         m70.c1.w8 = D_01B00B90;
         m70.c1.bC = 0;
         func_01B12FB8(m);
@@ -293,43 +300,44 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         func_01B12E30(m);
         p4eb0->f2C = 1.0f;
         m70.p.p0 = p5120;
-        m->p.p4 = D_01B00F90;
+        m70.p.p4 = D_01B00F90;
         func_01B17578(m);
         m70.p.p0 = p4af0;
         m70.p.p4 = &p5120->w20;
         func_01B12F48(m);
+        m8 = (Msg70 *)&m70.m80.p0;
         m70.m80.p0 = p5600;
-        m8->p.p4 = D_01B00F90;
-        m8->p.p8 = D_01B00D30;
         m70.m80.pC = p4eb0;
-        m70.m80.p10 = p5120;
+        m8->p.p8 = D_01B00D30;
         m8->p.p14 = D_01B00CD0;
+        m70.m80.p10 = p5120;
+        m8->p.p4 = D_01B00F90;
         func_01B18230(m8);
         m70.b1.p0 = p5600;
         m70.b1.b5 = D_01B00F6C;
         func_01B182B8(m);
         m70.p.p0 = &D_01B00FF0;
-        m->p.p4 = D_01B00F90;
+        m70.p.p4 = D_01B00F90;
         func_01B16A10(m);
         D_01B00FF0.f20 = 0.0f;
         D_01B00FF0.f24 = 0.0f;
-        D_01B00FF0.f28 = 0.0f;
         D_01B00FF0.f2C = 1.0f;
+        D_01B00FF0.f28 = 0.0f;
         m70.p.p0 = &D_01B01020;
         m->p.p4 = D_01B00F90;
         func_01B16A10(m);
         m70.p.p0 = p4af0;
         m->p.p4 = &D_01B01020.f20;
         func_01B126C0(m);
-        m70.p.p0 = &D_01B01050;
         m->p.p4 = D_01B00F90;
+        m70.p.p0 = &D_01B01050;
         func_01B17578(m);
         D_01B01050.w20 = 0;
         D_01B01050.w24 = 0;
         D_01B01050.w28 = 0;
         m70.p.p0 = D_01B01080;
         m->p.p4 = D_01B00F90;
-        m70.p.p8 = p5600;
+        m->p.p8 = p5600;
         m->p.pC = &D_01B00FF0;
         m->p.p10 = &D_01B01050;
         m->p.p14 = &D_01B01020;
@@ -338,18 +346,18 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.b1.b5 = D_01B00F6C;
         func_01B182B8(m);
         m70.p.p0 = p4af0;
-        m->p.p4 = D_01B01080;
+        m70.p.p4 = D_01B01080;
         func_01B128B8(m);
         mA0 = p4af0;
         func_01B12650(&mA0);
-        m70.m80.p0 = p4d20;
         m8->p.p4 = D_01B00F90;
         m8->p.p8 = p5600;
+        m70.m80.p0 = p4d20;
         func_01B16EE0(m8);
         p4d20->f34 = -14.0f;
-        m70.m80f1.p0 = p43b0;
         m8->p.p4 = D_01B00F90;
         ((float *)m8)[2] = 700.0f;
+        m70.m80f1.p0 = p43b0;
         func_01B10990(m8);
         m70.m80.p0 = p43b0;
         m70.m80.p4 = NULL;
@@ -362,42 +370,55 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.v[2] = -4.0f;
         m70.v[3] = 1.0f;
         func_002DCE08(m70.v, (p5b40 - 4)->mA0, m70.v);
-        m70.m80.p0 = p43b0;
         m8->p.p4 = m70.v;
+        m70.m80.p0 = p43b0;
         func_01B10550(m8);
         m70.v[0] = 10.0f;
         m70.v[1] = 0.0f;
         m70.v[2] = 0.0f;
         m70.m80.p0 = p43b0;
-        m8->p.p4 = m70.v;
+        m70.m80.p4 = m70.v;
         func_01B107B0(m8);
         list = func_001E4F58(0x10, &cntA4);
-        for (; cntBC < cntA4; cntBC++, list++) {
-            if (*list != D_01B00B90 && *list != D_01B00B84 && *list != 0xFF) {
-                func_001B5810(*list, 0);
-            }
+        if (cntBC < cntA4) {
+            do {
+                matrix = (p5b40 - 4)->mA0;
+                if (*list != D_01B00B90 && *list != D_01B00B84 && *list != 0xFF) {
+                    func_001B5810(*list, 0);
+                }
+                cntBC++;
+                list++;
+            } while (cntBC < cntA4);
+        } else {
+            matrix = p5600->mA0;
         }
         s->w38 = 0;
         s->state++;
+        goto transform_state_151;
     }
     case 151:
+        matrix = p5600->mA0;
+transform_state_151:
         vec40[0] = 0.0f;
         vec40[1] = -1.0f;
         vec40[2] = -50.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->mA0, vec40);
+        func_002DCE08(vec40, matrix, vec40);
         m70.m80.p0 = p43b0;
         m70.m80.p4 = vec40;
         func_01B10570(&m70.m80.p0);
-        m70.m80f2.p0 = p43b0;
-        m70.m80f2.f4 = 0.985f;
-        func_01B105C8(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80f2.p0 = p43b0;
+            ((float *)msg)[1] = 0.985f;
+            func_01B105C8(msg);
+        }
         m70.m80.p0 = p4280;
         m70.m80.p4 = D_01B00FB0;
         func_01B10060(&m70.m80.p0);
-        p4280->b1C = 0;
-        p4280->f20 = 1.0f;
         p4280->w24 = 0;
+        p4280->f20 = 1.0f;
+        p4280->b1C = 0;
         s->w38 = 0;
         s->state++;
         break;
@@ -419,21 +440,27 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
 
     case 161:
         if (s->w38 >= 25) {
-            m70.m80.p0 = p4a90;
-            m70.m80.p4 = D_01B00FB0;
-            func_01B11920(&m70.m80.p0);
-            p4a90->f20 = 255.0f;
-            p4a90->f24 = 255.0f;
+            {
+                void **msg = m70.packet.args;
+                m70.m80.p0 = p4a90;
+                msg[1] = D_01B00FB0;
+                func_01B11920(msg);
+            }
             p4a90->f28 = 255.0f;
+            p4a90->f24 = 255.0f;
+            p4a90->f20 = 255.0f;
             p4a90->f2C = 128.0f;
-            p4a90->f30 = 255.0f;
-            p4a90->f34 = 255.0f;
             p4a90->f38 = 255.0f;
+            p4a90->f34 = 255.0f;
+            p4a90->f30 = 255.0f;
             p4a90->f3C = 0.0f;
-            m70.m80f2.p0 = p4a90;
-            m70.m80f2.f4 = 1.0f / 30.0f;
-            m70.m80f2.w8 = 1;
-            func_01B11B78(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                msg[0] = p4a90;
+                ((float *)msg)[1] = 1.0f / 30.0f;
+                ((s32 *)msg)[2] = 1;
+                func_01B11B78(msg);
+            }
             vec40[0] = -45.0f;
             vec40[1] = -30.0f;
             vec40[2] = -43.0f;
@@ -461,22 +488,22 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         p51e0->w24 = 0x6000;
         p51e0->w28 = 0;
         m70.m80.p0 = p5060;
-        m->p.p4 = D_01B00F90;
+        m70.m80.p4 = D_01B00F90;
         func_01B16A10(m);
-        p5060->f20 = 0.0f;
-        p5060->f24 = 0.0f;
         p5060->f28 = 0.0f;
         p5060->f2C = 1.0f;
+        p5060->f20 = 0.0f;
+        p5060->f24 = 0.0f;
         m70.m80.p0 = p5b40;
         m->p.p4 = D_01B00F90;
-        m70.m80.p8 = p5600;
-        m70.m80.pC = p5060;
         m70.m80.p10 = p51e0;
         m->p.p14 = D_01B00CD0;
+        m->p.p8 = p5600;
+        m70.m80.pC = p5060;
         func_01B18230(m);
         p5b40->b14C = 2;
-        m70.m80.p0 = p4d70;
         m->p.p4 = D_01B00F90;
+        m70.m80.p0 = p4d70;
         m70.m80.p8 = p5b40;
         func_01B16EE0(m);
         p4d70->f30 = 0.0f;
@@ -486,15 +513,15 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.m80.p0 = p43b0;
         m70.m80.p4 = p4d70;
         func_01B10530(m);
-        vec60[0] = 0;
-        vec60[1] = 0;
-        vec60[2] = 0xE000;
+        m->p.p8 = vec40;
         vec40[0] = 0.0f;
+        m70.m80.p4 = vec60;
+        vec60[1] = 0;
         vec40[1] = 0.0f;
         vec40[2] = 0.98f;
         m70.m80.p0 = p43b0;
-        m->p.p4 = vec60;
-        m->p.p8 = vec40;
+        vec60[2] = 0xE000;
+        vec60[0] = 0;
         m70.m80.pC = NULL;
         func_01B105E0(m);
         vec40[0] = 160.0f;
@@ -531,18 +558,21 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         break;
 
     case 410:
-        m70.m80.p0 = p4330;
-        m70.m80.p4 = D_01B00FB0;
-        m70.m80.p8 = D_01B00CA0;
-        m70.m80.pC = D_01B00D30;
-        func_01B111D8(&m70.m80.p0);
-        p4330->f20 = 128.0f;
-        p4330->f24 = 128.0f;
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p4330;
+            msg[1] = D_01B00FB0;
+            msg[2] = D_01B00CA0;
+            msg[3] = D_01B00D30;
+            func_01B111D8(msg);
+        }
         p4330->f28 = 128.0f;
+        p4330->f24 = 128.0f;
+        p4330->f20 = 128.0f;
         p4330->f2C = 0.0f;
-        p4330->f30 = 128.0f;
-        p4330->f34 = 128.0f;
         p4330->f38 = 128.0f;
+        p4330->f34 = 128.0f;
+        p4330->f30 = 128.0f;
         p4330->f3C = 90.0f;
         p4330->f60 = 1.0f;
         p4330->f64 = 1.0f;
@@ -557,29 +587,30 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
 
     case 411:
         if (s->w38 >= 10) {
+            void **packet = m70.packet.args;
             vec40[0] = -200.0f;
-            vec40[1] = -20.0f;
-            vec50[0] = 0.98f;
             vec50[1] = 0.98f;
-            m70.m80.p0 = p43b0;
-            m70.m80.p4 = vec40;
-            m70.m80.p8 = vec50;
+            vec50[0] = 0.98f;
             m70.m80.pC = NULL;
-            func_01B107E0(&m70.m80.p0);
-            vec60[0] = 0;
-            vec60[1] = 0;
-            vec60[2] = 0x2000;
+            m70.m80.p0 = p43b0;
+            vec40[1] = -20.0f;
+            packet[2] = vec50;
+            packet[1] = vec40;
+            func_01B107E0(packet);
             vec40[0] = 0.0f;
+            vec60[1] = 0;
             vec40[1] = 0.0f;
+            vec60[0] = 0;
+            vec60[2] = 0x2000;
             vec40[2] = 0.025f;
             m70.m80.p0 = p43b0;
-            m70.m80.p4 = vec60;
-            m70.m80.p8 = vec40;
-            m70.m80.pC = (void *)1;
-            func_01B105E0(&m70.m80.p0);
+            packet[1] = vec60;
+            packet[2] = vec40;
+            packet[3] = (void *)1;
+            func_01B105E0(packet);
             m70.m80.p0 = p43b0;
             m70.m80.p4 = NULL;
-            func_01B105C8(&m70.m80.p0);
+            func_01B105C8(packet);
             s->state++;
         }
         break;
@@ -604,13 +635,13 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         s->w38 = 0;
     case 401:
         if (s->w38 >= 4) {
-            Msg70 *m = &m70;
+            void **packet = m70.packet.args;
             p4330->f3C = 0.0f;
             m70.m80f1.p0 = p4330;
+            ((float *)packet)[2] = 0.05f;
+            ((float *)packet)[3] = 1.0f;
             m70.m80f1.p4 = NULL;
-            m->m80f1.f8 = 0.05f;
-            m->m80f1.fC = 1.0f;
-            func_01B11898(&m->m80.p0);
+            func_01B11898(packet);
             s->state++;
         }
     case 402:
@@ -632,15 +663,18 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = -20.0f;
         vec50[0] = 0.0f;
         vec50[1] = 0.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        m70.m80.p8 = vec50;
-        m70.m80.pC = NULL;
-        func_01B107E0(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            msg[3] = NULL;
+            m70.m80.p0 = p43b0;
+            msg[2] = vec50;
+            msg[1] = vec40;
+            func_01B107E0(msg);
+        }
         vec60[0] = 0;
-        vec60[1] = 0;
-        vec60[2] = 0x2000;
         vec40[0] = 0.0f;
+        vec60[2] = 0x2000;
+        vec60[1] = 0;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
         m70.m80.p0 = p43b0;
@@ -650,14 +684,20 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         func_01B105E0(&m70.m80.p0);
         p4280->b1C = 0;
         p4280->f20 = 1.0f;
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w4 = 0;
-        m70.m80w.w8 = 1;
-        func_01B10948(&m70.m80.p0);
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w4 = 1;
-        m70.m80w.w8 = 0;
-        func_01B10948(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            msg[0] = p43b0;
+            m70.m80w.w4 = 0;
+            ((s32 *)msg)[2] = 1;
+            func_01B10948(msg);
+        }
+        {
+            void **msg = m70.packet.args;
+            msg[0] = p43b0;
+            ((s32 *)msg)[1] = 1;
+            m70.m80w.w8 = 0;
+            func_01B10948(msg);
+        }
         p43b0->w130 &= ~8;
         vec40[0] = 30.0f;
         vec40[1] = -9.0f;
@@ -665,9 +705,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[3] = 0.0f;
         func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
         func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10570(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p43b0;
+            msg[1] = vec40;
+            func_01B10570(msg);
+        }
         m70.m80.p0 = p43b0;
         m70.m80.p4 = NULL;
         func_01B105C8(&m70.m80.p0);
@@ -683,9 +726,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[3] = 0.0f;
         func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
         func_002DD020(vec40, (u8 *)p4d70 - 0x80, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10590(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p43b0;
+            msg[1] = vec40;
+            func_01B10590(msg);
+        }
         vec40[0] = 60.0f;
         vec40[1] = -10.0f;
         vec40[2] = 0.0f;
@@ -705,17 +751,26 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[3] = 0.0f;
         func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
         func_002DD020(vec40, (u8 *)p4d70 - 0xD0, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10570(&m70.m80.p0);
-        m70.m80f2.p0 = p43b0;
-        m70.m80f2.f4 = 0.95f;
-        func_01B105C8(&m70.m80.p0);
-        m70.m80f3.p0 = p43b0;
-        m70.m80f3.f4 = 400.0f;
-        m70.m80f3.f8 = 0.95f;
-        m70.m80f3.pC = NULL;
-        func_01B10900(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p43b0;
+            msg[1] = vec40;
+            func_01B10570(msg);
+        }
+        {
+            void **msg = m70.packet.args;
+            m70.m80f2.p0 = p43b0;
+            ((float *)msg)[1] = 0.95f;
+            func_01B105C8(msg);
+        }
+        {
+            void **msg = m70.packet.args;
+            m70.m80f3.p0 = p43b0;
+            ((float *)msg)[1] = 400.0f;
+            ((float *)msg)[2] = 0.95f;
+            m70.m80f3.pC = NULL;
+            func_01B10900(msg);
+        }
         s->state++;
         break;
 
@@ -735,10 +790,13 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[2] = 0.0f;
         vec40[3] = 1.0f;
         func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
-        m70.m80f1.p0 = p43b0;
-        m70.m80f1.p4 = vec40;
-        m70.m80f1.f8 = 0.01f;
-        func_01B108A0(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            msg[1] = vec40;
+            msg[0] = p43b0;
+            ((float *)msg)[2] = 0.01f;
+            func_01B108A0(msg);
+        }
         p5b40->b14C = 3;
         p5060->f20 = 0.0f;
         p5060->f24 = -14.0f;
@@ -756,18 +814,21 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.m80.p0 = p43b0;
         m70.m80.p4 = p4d70;
         func_01B10530(&m70.m80.p0);
-        vec40[0] = -2000.0f;
-        vec40[1] = 0.0f;
-        vec40[2] = 0.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B107B0(&m70.m80.p0);
+        {
+            void **packet = m70.packet.args;
+            vec40[0] = -2000.0f;
+            vec40[1] = 0.0f;
+            vec40[2] = 0.0f;
+            packet[1] = vec40;
+            m70.m80.p0 = p43b0;
+            func_01B107B0(packet);
+        }
         s->f1C = -100.0f;
         s->state++;
     case 171:
         s->state++;
     case 172: {
-        void **m = &m70.m80.p0;
+        void **m = m70.packet.args;
         m[1] = vec40;
         p51e0->w24 += 0x60;
         vec40[0] = s->f1C;
@@ -782,14 +843,20 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     }
 
     case 1000:
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w4 = 0;
-        m70.m80w.w8 = 1;
-        func_01B10948(&m70.m80.p0);
-        m70.m80w.p0 = p43b0;
-        m70.m80w.w4 = 1;
-        m70.m80w.w8 = 0;
-        func_01B10948(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            msg[0] = p43b0;
+            m70.m80w.w4 = 0;
+            ((s32 *)msg)[2] = 1;
+            func_01B10948(msg);
+        }
+        {
+            void **msg = m70.packet.args;
+            msg[0] = p43b0;
+            ((s32 *)msg)[1] = 1;
+            m70.m80w.w8 = 0;
+            func_01B10948(msg);
+        }
         p43b0->w130 &= ~8;
         m70.m80.p0 = p43b0;
         m70.m80.p4 = NULL;
@@ -798,9 +865,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.m80.p0 = p43b0;
         m70.m80.p4 = NULL;
         func_01B105B0(&m70.m80.p0);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10590(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p43b0;
+            msg[1] = vec40;
+            func_01B10590(msg);
+        }
         func_002DD0B0(&p5060->f20, (u8 *)p4d70 - 0xC0);
         p51e0->w20 = 0;
         p51e0->w24 = 0;
@@ -818,9 +888,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[0] = 160.0f;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B107B0(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p43b0;
+            msg[1] = vec40;
+            func_01B107B0(msg);
+        }
         s->w38 = 0;
         s->f1C = 0.05f;
         s->state++;
@@ -832,11 +905,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         if (s->w38 >= 10) {
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
-            m70.m80f1.p0 = p4330;
-            m70.m80f1.p4 = NULL;
-            m70.m80f1.f8 = 0.05f;
-            m70.m80f1.fC = 1.0f;
-            func_01B11898(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                msg[0] = p4330;
+                m70.m80f1.p4 = NULL;
+                ((float *)msg)[2] = 0.05f;
+                ((float *)msg)[3] = 1.0f;
+                func_01B11898(msg);
+            }
             s->state++;
         }
     case 1003:
@@ -854,9 +930,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[2] += 2.0f;
         vec40[1] -= s->f1C;
         func_002DCE08(vec40, p5600->mA0, vec40);
-        m70.m80.p0 = p43b0;
-        m70.m80.p4 = vec40;
-        func_01B10590(&m70.m80.p0);
+        {
+            void **command = m70.packet.args;
+            command[1] = vec40;
+            m70.m80.p0 = p43b0;
+            func_01B10590(command);
+        }
         break;
     }
 
@@ -868,35 +947,43 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         break;
 
     case 900:
-        m70.m80.p0 = p4330;
-        m70.m80.p4 = D_01B00FB0;
-        m70.m80.p8 = D_01B00CA0;
-        m70.m80.pC = D_01B00D30;
-        func_01B111D8(&m70.m80.p0);
-        p4330->f20 = 128.0f;
-        p4330->f24 = 128.0f;
+        {
+            void **msg = m70.packet.args;
+            m70.m80.p0 = p4330;
+            msg[1] = D_01B00FB0;
+            msg[2] = D_01B00CA0;
+            msg[3] = D_01B00D30;
+            func_01B111D8(msg);
+        }
         p4330->f28 = 128.0f;
+        p4330->f24 = 128.0f;
+        p4330->f20 = 128.0f;
         p4330->f2C = 0.0f;
-        p4330->f30 = 128.0f;
-        p4330->f34 = 128.0f;
         p4330->f38 = 128.0f;
+        p4330->f34 = 128.0f;
+        p4330->f30 = 128.0f;
         p4330->f3C = 0.0f;
-        p4330->f60 = 1.0f;
-        p4330->f64 = 1.0f;
-        m70.m80f1.p0 = p4330;
-        m70.m80f1.p4 = NULL;
-        m70.m80f1.f8 = 1.0f;
-        m70.m80f1.fC = 1.0f;
-        func_01B11898(&m70.m80.p0);
+        p4330->f60 = p4330->f64 = 1.0f;
+        {
+            void **msg = m70.packet.args;
+            m70.m80f1.p0 = p4330;
+            msg[1] = NULL;
+            ((float *)msg)[2] = 1.0f;
+            ((float *)msg)[3] = 1.0f;
+            func_01B11898(msg);
+        }
         vec40[0] = -2.0f;
         vec40[1] = -20.0f;
         vec40[2] = -70.0f;
         vec40[3] = 1.0f;
         func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
-        m70.m80f1.p0 = p43b0;
-        m70.m80f1.p4 = vec40;
-        m70.m80f1.f8 = 0.01f;
-        func_01B108A0(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80f1.p0 = p43b0;
+            msg[1] = vec40;
+            ((float *)msg)[2] = 0.01f;
+            func_01B108A0(msg);
+        }
         p5060->f20 = -7.0f;
         p5060->f24 = -10.0f;
         p5060->f28 = -70.0f;
@@ -922,11 +1009,14 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m70.m80.p8 = vec50;
         m70.m80.pC = NULL;
         func_01B107E0(&m70.m80.p0);
-        m70.m80f3.p0 = p43b0;
-        m70.m80f3.f4 = 400.0f;
-        m70.m80f3.f8 = 0.0f;
-        m70.m80f3.pC = NULL;
-        func_01B10900(&m70.m80.p0);
+        {
+            void **msg = m70.packet.args;
+            m70.m80f3.p0 = p43b0;
+            ((float *)msg)[1] = 400.0f;
+            m70.m80f3.f8 = 0.0f;
+            m70.m80f3.pC = NULL;
+            func_01B10900(msg);
+        }
         s->w38 = 0;
         s->state++;
         break;
@@ -939,10 +1029,13 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
             func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
-            m70.m80f1.p0 = p43b0;
-            m70.m80f1.p4 = vec40;
-            m70.m80f1.f8 = 0.01f;
-            func_01B108A0(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                msg[0] = p43b0;
+                m70.m80f1.p4 = vec40;
+                ((float *)msg)[2] = 0.01f;
+                func_01B108A0(msg);
+            }
             p5060->f20 = 0.0f;
             p5060->f24 = -5.0f;
             p5060->f28 = -70.0f;
@@ -953,24 +1046,33 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             p4d70->f34 = 0.0f;
             p4d70->f38 = 35.0f;
             p4d70->f3C = 1.0f;
-            m70.m80f3.p0 = p43b0;
-            m70.m80f3.f4 = 800.0f;
-            m70.m80f3.f8 = 0.0f;
-            m70.m80f3.pC = NULL;
-            func_01B10900(&m70.m80.p0);
-            m70.m80w.p0 = p43b0;
-            m70.m80w.w4 = -0x800;
-            func_01B10770(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                msg[0] = p43b0;
+                ((float *)msg)[1] = 800.0f;
+                m70.m80f3.f8 = 0.0f;
+                m70.m80f3.pC = NULL;
+                func_01B10900(msg);
+            }
+            {
+                void **msg = m70.packet.args;
+                m70.m80w.p0 = p43b0;
+                ((s32 *)msg)[1] = -0x800;
+                func_01B10770(msg);
+            }
             p4330->f2C = 0.0f;
             p4330->f3C = 80.0f;
             p4330->f60 = 1.0f;
             p4330->f64 = 0.95f;
             p4330->p70 = p4cd0;
-            m70.m80f1.p0 = p4330;
-            m70.m80f1.p4 = NULL;
-            m70.m80f1.f8 = 1.0f / 45.0f;
-            m70.m80f1.fC = 1.0f;
-            func_01B11898(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                msg[0] = p4330;
+                m70.m80f1.p4 = NULL;
+                ((float *)msg)[3] = 1.0f;
+                ((float *)msg)[2] = 1.0f / 45.0f;
+                func_01B11898(msg);
+            }
             s->f1C = 0.0f;
             s->w38 = 0;
             s->state++;
@@ -987,9 +1089,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[3] = 1.0f;
             func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
             {
-                void **m = &m70.m80.p0;
+                void **m = m70.packet.args;
+                m70.m80f1.p4 = vec40;
                 m70.m80f1.p0 = p43b0;
-                m[1] = vec40;
                 ((float *)m)[2] = 1.0f;
                 func_01B108A0(m);
             }
@@ -1004,16 +1106,22 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
             func_002DCE08(vec40, (p5b40 - 4)->mA0, vec40);
-            m70.m80f1.p0 = p43b0;
-            m70.m80f1.p4 = vec40;
-            m70.m80f1.f8 = 0.4f;
-            func_01B108A0(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                m70.m80f1.p0 = p43b0;
+                msg[1] = vec40;
+                ((float *)msg)[2] = 0.4f;
+                func_01B108A0(msg);
+            }
             p4330->f3C = 0.0f;
-            m70.m80f1.p0 = p4330;
-            m70.m80f1.p4 = NULL;
-            m70.m80f1.f8 = 0.05f;
-            m70.m80f1.fC = 1.0f;
-            func_01B11898(&m70.m80.p0);
+            {
+                void **msg = m70.packet.args;
+                m70.m80f1.p0 = p4330;
+                msg[1] = NULL;
+                ((float *)msg)[2] = 0.05f;
+                ((float *)msg)[3] = 1.0f;
+                func_01B11898(msg);
+            }
             s->state++;
         }
         break;

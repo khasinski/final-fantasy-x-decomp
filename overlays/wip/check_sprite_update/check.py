@@ -1,0 +1,43 @@
+"""Compare the two sprite updates against their retail EE implementations."""
+import argparse
+import importlib.util
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+SUPPORT = ROOT / "wip/game/op/check_002CBCC0"
+SPEC = importlib.util.spec_from_file_location("ee_fixtures", SUPPORT / "overlay_fixture.py")
+EE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(EE)
+LAYOUTS = {
+    9114: (0x10198, 1532, 0xFFE0, 0x107D0, 0xE80, 0xEC0),
+    9115: (0x72D0, 1600, 0x7118, 0x7948, 0x9B0, 0x9F0),
+}
+
+def run(cid, args):
+    start, size, spawn, release, projection, world = LAYOUTS[cid]
+    unit = f"ovl_{cid:05}_{start:x}.c"
+    source = (ROOT / f"overlays/wip/{cid:05}" / unit).read_text()
+    declarations, implementation = source.split("extern u32 D_01B00048;", 1)
+    aliases = {"UPDATE": ("func", start), "SPAWN": ("func", spawn),
+               "RELEASE": ("func", release), "PACKET": ("D", 0x48),
+               "PROJECTION": ("D", projection), "WORLD": ("D", world)}
+    header = declarations + f"\n#define CONTAINER {cid}\n#define eff_sin_t D_004F4610\n"
+    implementation = "extern u32 D_01B00048;" + implementation
+    for alias, (kind, offset) in aliases.items():
+        name = f"{kind}_{0x1B00000 + offset:08X}"
+        header += f"#define {alias} {name}\n"
+        implementation = implementation.replace(name, alias)
+    EE.compare(cid, args, start, size, header, implementation, "UPDATE", set(),
+               HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bios", type=Path)
+    parser.add_argument("--pcsx2", type=Path, default=Path("/Applications/PCSX2.app/Contents/MacOS/PCSX2"))
+    parser.add_argument("--control", action="store_true")
+    parser.add_argument("--container", choices=LAYOUTS, type=int)
+    args = parser.parse_args()
+    for cid in ([args.container] if args.container else LAYOUTS):
+        print(f"Overlay {cid}", flush=True)
+        run(cid, args)

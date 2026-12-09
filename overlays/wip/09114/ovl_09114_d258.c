@@ -344,13 +344,18 @@ void ovl_09114_d258(ArgD258 *update)
     void *mE8;
     void *mEC;
     void *mF0;
-    ObjVec20 *p4f70;
+    /* DEBT(REG): Keep p4f70 in $16 for the assignment from &D_01B04F70. */
+    register ObjVec20 *p4f70 __asm__("$16");
     ObjVec20 *p5090;
-    ObjVec20 *p50c0;
-    ObjVec20 *p50f0;
-    ObjColor *p4a30;
+    /* DEBT(REG): Keep p50c0 in $18 for the assignment from (ObjVec20 *)((u8 *)p4f70 + 0x150). */
+    register ObjVec20 *p50c0 __asm__("$18");
+    /* DEBT(REG): Keep p50f0 in $19 for the assignment from (ObjVec20 *)((u8 *)p4f70 + 0x180). */
+    register ObjVec20 *p50f0 __asm__("$19");
+    /* DEBT(REG): Keep p4a30 in $20 for the assignment from &D_01B04A30. */
+    register ObjColor *p4a30 __asm__("$20");
     u8 *p62d0;
-    ObjNode *p5f30;
+    /* DEBT(REG): Keep p5f30 in $22 for the assignment from (ObjNode *)(p5600 + 0x930). */
+    register ObjNode *p5f30 __asm__("$22");
     ObjD258 *s8;
     u8 *p5600;
     u8 *p44f0;
@@ -386,6 +391,14 @@ void ovl_09114_d258(ArgD258 *update)
     p5210 = &D_01B05210;
     p5360 = &D_01B05360;
     __asm__("" : "+r"(p62d0), "+r"(p50f0));
+    /* DEBT(ORDER): Keep p4a30 live across this point. */
+    __asm__("" : "+r"(p4a30));
+    /* DEBT(ORDER): Require p50f0 at this point to constrain instruction scheduling. */
+    __asm__("" : : "r"(p50f0));
+    /* DEBT(ORDER): Require p50c0 at this point to constrain instruction scheduling. */
+    __asm__("" : : "r"(p50c0));
+    /* DEBT(ORDER): Require p4f70, p5f30 at this point to constrain instruction scheduling. */
+    __asm__("" : : "r"(p4f70), "r"(p5f30));
 
 retry:
     switch (s8->state) {
@@ -393,15 +406,15 @@ retry:
         func_0014D3F0(7, 0, func_002B49A0(D_01B00960, 5, 0));
         m60.p.p4 = D_01B00F70;
         m60.p.p8 = p5600;
-        m60.p.p0 = p4c80;
+        m60.p.p0 = &D_01B04C80;
         func_01B18468(&m60);
-        p4c80->f38 = 70.0f;
-        p4c80->f34 = -50.0f;
+        D_01B04C80.f38 = 70.0f;
+        D_01B04C80.f34 = -50.0f;
         m60.m70w.p4 = D_01B00F70;
         m60.m70w.p8 = D_01B00D30;
         m60.m70w.pC = D_01B00CA0;
         m60.m70w.w10 = D_01B00960;
-        p4c80->f30 = 0.0f;
+        D_01B04C80.f30 = 0.0f;
         m60.m70w.p0 = D_01B0AB50;
         m60.m70w.p14 = 0;
         func_01B1BF20(&m60.m70.p0);
@@ -442,9 +455,9 @@ retry:
             m60.m70.p4 = D_01B00F70;
             func_01B17A08(&m60.m70.p0);
             p4f70->f2C = 1.0f;
-            p4f70->f20 = p4c80->f30;
+            p4f70->f20 = D_01B04C80.f30;
             p4f70->f24 = p4c80->f34 + 5.0f;
-            p4f70->f28 = p4c80->f38 + 45.0f;
+            p4f70->f28 = D_01B04C80.f38 + 45.0f;
             m60.m70.p0 = p51b0;
             m60.m70.p4 = D_01B00F70;
             func_01B18B00(&m60.m70.p0);
@@ -473,7 +486,7 @@ retry:
             m60.m70b.b4 = 0xFF;
             func_01B137D0(&m60.m70.p0);
             m60.m70.p4 = 0;
-            m60.m70.p0 = p4b90;
+            m60.m70.p0 = &D_01B04B90;
             func_01B13728(&m60.m70.p0);
             m60.m70w1.p0 = p4b90;
             m60.m70w1.w4 = 0xB0;
@@ -775,7 +788,7 @@ retry:
             m60.pwp.p10 = D_01B1EB50;
             m60.pwp.p4 = D_01B00FB0;
             func_01B1C790(&m60);
-            m60.p.p8 = p4c80;
+            m60.p.p8 = &D_01B04C80;
             m60.p.p0 = D_01B04650;
             m60.p.p4 = D_01B00F70;
             func_01B11F30(&m60);
@@ -928,7 +941,7 @@ retry:
             func_0014D3F0(7, 1, func_002B49A0(D_01B00960, 5, 0));
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = D_01B00D30;
-            m60.pw.pC = p4c80;
+            m60.pw.pC = &D_01B04C80;
             m60.pw.w10 = D_01B00960;
             m60.pw.w14 = 2;
             m60.pw.p0 = D_01B0ABC0;
@@ -1043,7 +1056,7 @@ retry:
         if (s8->w30 >= 12) {
             m60.h.p4 = D_01B00FB0;
             m60.h.p0 = D_01B06AD0;
-            m60.h.p10 = (u8 *)p4c80 + 0x20;
+            m60.h.p10 = (u8 *)&D_01B04C80 + 0x20;
             m60.h.p14 = p5600 + 0xC0;
             m60.h.p8 = 0;
             m60.h.hC = 0;
@@ -1065,7 +1078,7 @@ retry:
             func_01B12B70(&m60);
             m60.pw.p4 = D_01B00F70;
             m60.pw.p8 = D_01B00D30;
-            m60.pw.pC = p4c80;
+            m60.pw.pC = &D_01B04C80;
             m60.pw.w10 = D_01B00960;
             m60.pw.w14 = 3;
             m60.pw.p0 = D_01B0ABF8;
@@ -1219,7 +1232,7 @@ retry:
 
     case 94:
         if (s8->w30 >= 60) {
-            p4cd0->f34 = 2.5f;
+            D_01B04CD0.f34 = 2.5f;
             D_01B04DF0.f2C = 0.122499995f;
             D_01B04DF0.f28 = 1.0f;
             m60.pwp.p0 = D_01B061D0;

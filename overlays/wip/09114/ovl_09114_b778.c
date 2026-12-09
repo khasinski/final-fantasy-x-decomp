@@ -247,20 +247,25 @@ void ovl_09114_b778(ArgB778 *update)
     void *mB8;
 /*PERM{*/
     Obj4D70 *p4d70 = &D_01B04D70;
-    Obj5060 *p5060 = &D_01B05060;
+    void *p4cd0 = (u8 *)p4d70 - 0xA0;
     u8 *p5600 = D_01B05600;
-    Obj4A90 *p4a90 = &D_01B04A90;
+    /* DEBT(REG): Keep p4a90 in $16 for the value &D_01B04A90. */
+    register Obj4A90 *p4a90 __asm__("$16") = &D_01B04A90;
     Obj5B40 *p5b40 = &D_01B05B40;
     Obj51E0 *p51e0 = &D_01B051E0;
     Obj4280 *p4280 = &D_01B04280;
-    void *p4cd0 = (u8 *)p4d70 - 0xA0;
+    Obj5060 *p5060 = &D_01B05060;
     Obj4AF0 *p4af0 = &D_01B04AF0;
     Obj43B0 *p43b0 = &D_01B043B0;
-    Obj4330 *p4330 = &D_01B04330;
+    /* DEBT(REG): Keep p4330 in $18 for the value &D_01B04330. */
+    register Obj4330 *p4330 __asm__("$18") = &D_01B04330;
     u8 *p4c80 = D_01B04C80;
     register ObjB778 *s6 __asm__("$22") = update->obj;
 /*}PERM*/
-    __asm__("" : "+r"(p51e0));
+    /* DEBT(ORDER): Keep p4a90 live across this point. */
+    __asm__("" : "+r"(p4a90));
+    /* DEBT(ORDER): Keep p4330 live across this point. */
+    __asm__("" : "+r"(p4330));
 
     switch (s6->state) {
     case 0:
@@ -384,7 +389,7 @@ void ovl_09114_b778(ArgB778 *update)
         m70.f[2] = -4.0f;
         m70.f[3] = 1.0f;
         m70.f[0] = 0.0f;
-        func_002DCE08(&m70, p5600 + 0xA0, &m70);
+        func_002DCE08(&m70, D_01B05600 + 0xA0, &m70);
         m70.m80.p4 = &m70;
         m70.m80.p0 = &D_01B043B0;
         func_01B10D28(&m70.m80.p0);
@@ -420,9 +425,9 @@ void ovl_09114_b778(ArgB778 *update)
         m70.m80.p0 = p4280;
         m70.m80.p4 = D_01B00FB0;
         func_01B10838(&m70.m80.p0);
-        p4280->f20 = 1.0f;
-        p4280->b1C = 0;
-        p4280->w24 = 0;
+        D_01B04280.f20 = 1.0f;
+        D_01B04280.b1C = 0;
+        D_01B04280.w24 = 0;
         m70.m80b.p0 = p43b0;
         m70.m80b.b5 = D_01B00964;
         func_01B11280(&m70.m80.p0);
@@ -432,7 +437,7 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 152: {
         s32 v = (s32)(((float)(70 - s6->w38) / 70.0f) * 110.0f);
-        p4280->b1C = (s8)v;
+        D_01B04280.b1C = (s8)v;
         if ((u8)v == 0) {
             s6->state++;
         }
@@ -656,9 +661,9 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 700: {
         u8 *mat56a0 = (u8 *)p5b40 - 0x4A0;
-        p4280->f20 = 1.0f;
+        D_01B04280.f20 = 1.0f;
         m70.m80w.w4 = 0;
-        p4280->b1C = 0;
+        D_01B04280.b1C = 0;
         m70.m80w.p0 = p43b0;
         m70.m80w.w8 = 1;
         func_01B11120(&m70.m80.p0);
@@ -1013,7 +1018,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 10000:
         mA8 = p4330;
         func_01B12828(&mA8);
-        mAC = p4280;
+        mAC = &D_01B04280;
         func_01B10C80(&mAC);
         mB0 = p43b0;
         func_01B11878(&mB0);
