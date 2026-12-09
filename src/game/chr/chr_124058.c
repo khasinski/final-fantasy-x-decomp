@@ -6,10 +6,10 @@
 #include "ffx/u0.h"
 
 void func_00124058(const volatile u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_ASM("build/ee_asm/game/chr/chr_124058", func_00124058);
+INCLUDE_HASM("game/chr/chr_124058", func_00124058);
 
 void func_00124260(const volatile u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_ASM("build/ee_asm/game/chr/chr_124058", func_00124260);
+INCLUDE_HASM("game/chr/chr_124058", func_00124260);
 
 __asm__(".align 3");
 

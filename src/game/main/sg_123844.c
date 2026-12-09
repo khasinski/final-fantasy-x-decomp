@@ -5,6 +5,6 @@
 #include "ffx/r0.h"
 #include "ffx/u0.h"
 
-INCLUDE_ASM("build/ee_asm/game/main/sg_123844", func_00123844);
+INCLUDE_HASM("game/main/sg_123844", func_00123844);
 
-INCLUDE_ASM("build/ee_asm/game/main/sg_123844", func_00123878);
+INCLUDE_HASM("game/main/sg_123844", func_00123878);

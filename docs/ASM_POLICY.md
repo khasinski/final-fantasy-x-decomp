@@ -51,6 +51,22 @@ When compiling a C unit, `tools/ccwrap.py` renames the `k`-th compiler-emitted j
 
 Note that ordinary `lq`/`sq` instructions are **not** handwritten markers: `ee-gcc 2.9` emits them for 128-bit `u_long128` (`__attribute__((mode(TI)))`) copies and struct moves.
 
+### Including handwritten functions: `INCLUDE_HASM`
+
+A function that stays assembly by this policy is included with `INCLUDE_HASM("<unit>", name)`, not `INCLUDE_ASM`.
+This is the counterpart of a splat `hasm` segment (as used by e.g. Paper Mario and the Zelda decompilations): the
+assembly is the final form of that function, not unfinished decompilation. `tools/eeasm.py` writes these functions to
+`build/ee_hasm/<unit>/` at build time; like every other `.s` file derived from the ROM they are never committed.
+`INCLUDE_ASM` in `src/` therefore always means work that is still to be done, and `tools/status.py` reports both
+counts and warns when a function in `config/handwritten.txt` still uses `INCLUDE_ASM` (or the other way round).
+
+Evidence that a function is handwritten, beyond the instruction classes above: instructions `ee-gcc` never emits
+(`add`/`addi`/`sub` with overflow traps, which spimdisasm marks as `handwritten instruction`), the kernel registers
+`$k0`/`$k1`, `$ra` kept in a VU0 register or a GPR across a call, assembler macros expanded through `$at` in units that
+do not use the assembler `li.s` path (check this per unit: with `-Btools/cc/ee-as-delay/` gcc itself emits `li.s`, which
+expands through `$at`), VU0/MMI instructions in branch delay slots, and code that jumps into the middle of another
+function.
+
 ## 4. Hardware Intrinsics
 
 Single-instruction hardware primitives that appear inside ordinary C functions are provided as macros in `include/common.h`:

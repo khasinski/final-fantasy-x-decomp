@@ -5,4 +5,4 @@
 #include "ffx/w11.h"
 #include "ffx/v7.h"
 
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/libkernl_2FAC84", func_002FAC84);
+INCLUDE_HASM("sdk/libkernl/libkernl_2FAC84", func_002FAC84);

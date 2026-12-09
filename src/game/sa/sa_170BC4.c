@@ -4,18 +4,18 @@
 #include "ffx/r1.h"
 #include "ffx/g1.h"
 
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170BC4);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00170BC4);
 
 /* The movie dispatcher passes its second argument in a1. The routine widens
  * that signed offset and adds 24 to obtain the number of pixel groups. */
 void func_00170D4C(void *context, int offset);
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170D4C);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00170D4C);
 
 void func_00170DC4(void *buffer);
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170DC4);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00170DC4);
 
 void func_00170E14(void *buffer);
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170E14);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00170E14);
 
 /* Expand one row of four quadwords into two interlaced rows.  When the two
  * fields share a source, load each pair only once. */
@@ -96,17 +96,17 @@ void func_00170EE8(u64 dst, u64 first, u64 groups, u64 second)
 }
 
 void func_00170FBC(void);
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00170FBC);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00170FBC);
 
 void func_00170FF8(void *task)
 {
     MMI_SQ_ZERO(0xB0, task);
 }
 
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00171004);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00171004);
 
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_00171090);
+INCLUDE_HASM("game/sa/sa_170BC4", func_00171090);
 
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_001710D4);
+INCLUDE_HASM("game/sa/sa_170BC4", func_001710D4);
 
-INCLUDE_ASM("build/ee_asm/game/sa/sa_170BC4", func_0017135C);
+INCLUDE_HASM("game/sa/sa_170BC4", func_0017135C);

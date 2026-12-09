@@ -15,6 +15,10 @@
         "    .set at\n" \
     )
 
+/* Genuinely handwritten assembly (config/handwritten.txt), the counterpart of a splat `hasm` segment: final, not
+ * unfinished decompilation.  tools/eeasm.py writes these to build/ee_hasm/<unit>/ at build time (never committed). */
+#define INCLUDE_HASM(UNIT, NAME) INCLUDE_ASM("build/ee_hasm/" UNIT, NAME)
+
 /* Same for the jump table(s) of such a function. Each table gets its own input section
  * (.rodata.jtbl_XXXXXXXX) because configure.py places it at its original address in
  * .rodata (config/rodata_layout.txt). When the function becomes C, delete this line

@@ -89,6 +89,19 @@ if hand and not json_output:
     print(f"  handwritten (asm by policy): {len(hand)} functions, {hbytes:#x} bytes = {100*hbytes/total:.2f}% of all code")
     print(f"    of which as inline-asm wrappers (byte-exact, not counted as C): {len(wrapped)} functions, {sum(wrapped.values()):#x} bytes")
     print(f"  resident decompilable C coverage: {100*dbytes/max(total-hbytes,1):.2f}% of {total-hbytes:#x} bytes")
+# handwritten asm is included with INCLUDE_HASM (splat `hasm` style); any INCLUDE_ASM left in src/ is unfinished
+hasm_inc = set(); asm_inc = set()
+for p in src_files:
+    t = open(p).read()
+    hasm_inc.update(re.findall(r"INCLUDE_HASM\(\s*\"[^\"]*\"\s*,\s*(\w+)\s*\)", t))
+    asm_inc.update(n for n in re.findall(r"INCLUDE_ASM\(\s*\"build/ee_asm/[^\"]*\"\s*,\s*(\w+)\s*\)", t) if n in funcs)
+if not json_output:
+    print(f"  INCLUDE_HASM (handwritten, final): {len(hasm_inc & set(funcs))} functions; INCLUDE_ASM (unfinished): {len(asm_inc)} functions")
+    for n in sorted(hasm_inc - set(hand)):
+        if n in funcs and n not in tier1:
+            print(f"    warning: {n} uses INCLUDE_HASM but is not in config/handwritten.txt")
+    for n in sorted(asm_inc & set(hand)):
+        print(f"    warning: {n} is handwritten but still uses INCLUDE_ASM (use INCLUDE_HASM)")
 
 # switch functions: a jump table still owned by an INCLUDE_RODATA line means the function is asm
 jt_total = sum(1 for l in open(f"{root}/config/rodata_layout.txt") if l.startswith("jtbl")) if os.path.exists(f"{root}/config/rodata_layout.txt") else 0

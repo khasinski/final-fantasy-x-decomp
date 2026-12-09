@@ -18,10 +18,10 @@ void func_001238B0(const u_long128 *src)
 __asm__(".align 3");
 
 u8 *func_001238C8(u8 *output, const u8 *source);
-INCLUDE_ASM("build/ee_asm/game/main/sg_1238B0", func_001238C8);
+INCLUDE_HASM("game/main/sg_1238B0", func_001238C8);
 
 u8 *func_001239CC(u8 *output, const volatile u64 *descs, int count);
-INCLUDE_ASM("build/ee_asm/game/main/sg_1238B0", func_001239CC);
+INCLUDE_HASM("game/main/sg_1238B0", func_001239CC);
 
 
 typedef struct SgVertexPair {
@@ -62,10 +62,10 @@ void func_00123BAC(SgVertexPair *dst, const u16 *indices, int count)
 }
 
 void func_00123C00(u_long128 *out, const s32 *coords);
-INCLUDE_ASM("build/ee_asm/game/main/sg_1238B0", func_00123C00);
+INCLUDE_HASM("game/main/sg_1238B0", func_00123C00);
 
 void func_00123C40(int value);
-INCLUDE_ASM("build/ee_asm/game/main/sg_1238B0", func_00123C40);
+INCLUDE_HASM("game/main/sg_1238B0", func_00123C40);
 
 int func_00123C60(void)
 {
@@ -116,7 +116,7 @@ void func_00123CD0(void)
 }
 
 void func_00123CD8(const volatile u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_ASM("build/ee_asm/game/main/sg_1238B0", func_00123CD8);
+INCLUDE_HASM("game/main/sg_1238B0", func_00123CD8);
 
 void func_00123EC4(const volatile u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_ASM("build/ee_asm/game/main/sg_1238B0", func_00123EC4);
+INCLUDE_HASM("game/main/sg_1238B0", func_00123EC4);

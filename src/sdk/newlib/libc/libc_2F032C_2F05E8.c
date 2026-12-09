@@ -1,7 +1,7 @@
 #include "common.h"
 #include "vu0.h"
 
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F032C", func_002F05E8);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F032C", func_002F05E8);
 
 #define MMI_ZERO_BYTE_MASK(result, value, ones, highBits) do { \
     register u_long128 mask __asm__("$2"); /* DEBT(REG): mask in $2 holds the packed-byte subtraction and intersection yielding candidate NUL lanes. */ \

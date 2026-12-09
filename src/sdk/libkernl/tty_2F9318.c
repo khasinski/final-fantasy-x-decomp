@@ -1038,4 +1038,4 @@ int func_002FAAB0(void)
     return 0;
 }
 
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty_2F9318", func_002FABD8);
+INCLUDE_HASM("sdk/libkernl/tty_2F9318", func_002FABD8);

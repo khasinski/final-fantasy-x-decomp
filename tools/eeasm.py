@@ -16,6 +16,11 @@ if os.path.exists("config/units.txt"):
             f = l.rstrip("\n").split("\t")
             if len(f) > 3 and f[3] == "asm":
                 NO_ALIGN3_UNITS.add(f[0])
+HANDWRITTEN = set()
+if os.path.exists("config/handwritten.txt"):
+    for l in open("config/handwritten.txt"):
+        if l.strip() and not l.startswith("#"):
+            HANDWRITTEN.add(l.split()[0])
 rx = re.compile(r"\$(" + "|".join(R) + r")\b")
 src, dst = sys.argv[1:3]
 if "--prune" in sys.argv and os.path.isdir(dst):
@@ -42,3 +47,9 @@ for root, _, files in os.walk(src):
         text = re.sub(r"enddlabel (\w+)", lambda m: ("endlabel " if f"glabel {m[1]}" in text else "enddlabel ") + m[1], text)
         if not os.path.exists(o) or open(o).read() != text:
             open(o, "w").write(text)
+        # handwritten functions are also emitted to build/ee_hasm/<unit>/ for INCLUDE_HASM
+        if f[:-2] in HANDWRITTEN and os.path.basename(os.path.normpath(dst)) == "ee_asm":
+            h = os.path.join(os.path.dirname(os.path.normpath(dst)), "ee_hasm", rel)
+            os.makedirs(os.path.dirname(h), exist_ok=True)
+            if not os.path.exists(h) or open(h).read() != text:
+                open(h, "w").write(text)

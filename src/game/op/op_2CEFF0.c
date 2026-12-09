@@ -434,7 +434,7 @@ s32 func_002CF8D0(void *arg0, s32 arg1) {
     return _ret_v0;
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2CEFF0", func_002CF8F8);
+INCLUDE_HASM("game/op/op_2CEFF0", func_002CF8F8);
 
 /* DEBT(ORDER): empty asm statement that keeps a pinned register value where it is written (no code) */
 #define OPQ(x) __asm__ volatile("" : "+r"(x))

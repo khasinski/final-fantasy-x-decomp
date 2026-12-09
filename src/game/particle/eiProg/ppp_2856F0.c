@@ -554,7 +554,7 @@ void func_00286920(char *base, ScriptCtx *ctx) {
     w->w8 = 0;
 }
 
-INCLUDE_ASM("build/ee_asm/game/particle/eiProg/ppp_2856F0", func_00286940);
+INCLUDE_HASM("game/particle/eiProg/ppp_2856F0", func_00286940);
 
 /* Two texture-coordinate edges followed by three integer positions. */
 #define PPP_LOAD_GRADIENT_ROW(vf, row, buf) \

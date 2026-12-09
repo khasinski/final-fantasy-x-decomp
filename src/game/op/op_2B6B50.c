@@ -434,7 +434,7 @@ void *func_002B7388(W10PackedResource *resource, int index)
     return (void *)(value + (s32)resource);
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002B73D8);
+INCLUDE_HASM("game/op/op_2B6B50", func_002B73D8);
 
 typedef struct OpB7590Req {
     int w0;
@@ -770,32 +770,32 @@ int func_002B7E18(OpMdcHdr *mdc)
     return total;
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002B7EA0);
+INCLUDE_HASM("game/op/op_2B6B50", func_002B7EA0);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002B7FB0);
+INCLUDE_HASM("game/op/op_2B6B50", func_002B7FB0);
 INCLUDE_RODATA("build/ee_asm/game/op/op_2B6B50/rodata", jtbl_00575D30);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002BAF68);
+INCLUDE_HASM("game/op/op_2B6B50", func_002BAF68);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002BCB60);
+INCLUDE_HASM("game/op/op_2B6B50", func_002BCB60);
 INCLUDE_RODATA("build/ee_asm/game/op/op_2B6B50/rodata", jtbl_00575D50);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002C0068);
+INCLUDE_HASM("game/op/op_2B6B50", func_002C0068);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002C19A0);
+INCLUDE_HASM("game/op/op_2B6B50", func_002C19A0);
 INCLUDE_RODATA("build/ee_asm/game/op/op_2B6B50/rodata", jtbl_00575DE0);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", op_md_one8);
+INCLUDE_HASM("game/op/op_2B6B50", op_md_one8);
 INCLUDE_RODATA("build/ee_asm/game/op/op_2B6B50/rodata", jtbl_00575E50);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", op_md_one8_fog);
+INCLUDE_HASM("game/op/op_2B6B50", op_md_one8_fog);
 INCLUDE_RODATA("build/ee_asm/game/op/op_2B6B50/rodata", jtbl_00575EA0);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002C9B78);
+INCLUDE_HASM("game/op/op_2B6B50", func_002C9B78);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002CA930);
+INCLUDE_HASM("game/op/op_2B6B50", func_002CA930);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002CBCC0);
+INCLUDE_HASM("game/op/op_2B6B50", func_002CBCC0);
 INCLUDE_RODATA("build/ee_asm/game/op/op_2B6B50/rodata", jtbl_00575F20);
 
-INCLUDE_ASM("build/ee_asm/game/op/op_2B6B50", func_002CD590);
+INCLUDE_HASM("game/op/op_2B6B50", func_002CD590);

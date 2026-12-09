@@ -9,8 +9,8 @@
 #include "ffx/g4.h"
 
 s16 *opp_anmm_v(AnimCtx *ctx, int unused, s16 *input, u8 *dst);
-INCLUDE_ASM("build/ee_asm/game/op/opp_2AC750", opp_anmm_v);
+INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_v);
 s16 *func_002AE3E0(AnimCtx *ctx, int unused, s16 *input, u8 *output);
-INCLUDE_ASM("build/ee_asm/game/op/opp_2AC750", func_002AE3E0);
+INCLUDE_HASM("game/op/opp_2AC750", func_002AE3E0);
 s16 *opp_anmm_vr(AnimCtx *ctx, int unused, s16 *input, u8 *dst);
-INCLUDE_ASM("build/ee_asm/game/op/opp_2AC750", opp_anmm_vr);
+INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_vr);

@@ -8,8 +8,8 @@
 
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* GIF DMA channel control; bit 8 = STR (transfer running) */
 
-INCLUDE_ASM("build/ee_asm/game/sqs/sqs_255A08", func_00255A08);
+INCLUDE_HASM("game/sqs/sqs_255A08", func_00255A08);
 
-INCLUDE_ASM("build/ee_asm/game/sqs/sqs_255A08", func_00255B80);
+INCLUDE_HASM("game/sqs/sqs_255A08", func_00255B80);
 
-INCLUDE_ASM("build/ee_asm/game/sqs/sqs_255A08", func_00255CF8);
+INCLUDE_HASM("game/sqs/sqs_255A08", func_00255CF8);

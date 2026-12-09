@@ -7,16 +7,16 @@
 #include "ffx/w10.h"
 
 void func_002B4FF8(Vec4 *dst, const Vec4 *src, float angle);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B4FF8);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B4FF8);
 
 void func_002B50E0(void *dst, void *src, float angle);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B50E0);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B50E0);
 
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", op_rot_m_z);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_z);
 
 void func_002B52C0(void *a, void *b, void *c);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B52C0);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B52C0);
 
 void func_002B5318(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 {
@@ -36,22 +36,22 @@ void func_002B5318(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 }
 
 void func_002B5348(void *a, void *b, void *c, void *d);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B5348);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B5348);
 
 void func_002B53D0(void *a, void *b, void *c, void *d);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B53D0);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B53D0);
 
 void func_002B5458(void *a, void *b, void *c, void *d);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B5458);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B5458);
 
 void op_rt_m_yxz(void *a, void *b, void *c, void *d);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", op_rt_m_yxz);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yxz);
 
 void func_002B5568(void *a, void *b, void *c, void *d);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B5568);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B5568);
 
 void func_002B55F0(void *a, void *b, void *c, void *d);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B55F0);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B55F0);
 
 void op_rt_m_6(void *a, void *b, void *c, void *d, int sel)
 {
@@ -464,14 +464,14 @@ double func_002E9290(double);
 double func_002E8C28(double, double);
 
 float op_deg_get(float *dist, float x0, float y0, float x1, float y1);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", op_deg_get);
+INCLUDE_HASM("game/op/op_2B4FF8", op_deg_get);
 
 extern float D_004F4120[4];
 extern float D_004F4130[4];
 void func_002DCE80(void *a, void *b, void *c);
 
 int func_002B6278(float *a, void *b, float *c);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", func_002B6278);
+INCLUDE_HASM("game/op/op_2B4FF8", func_002B6278);
 
 int func_002B6358(float *a, void *b, void *c)
 {
@@ -593,7 +593,7 @@ int func_002B69A8(float *rx, float *ry, float cx, float cy, float r, float x0, f
 float _op_deg_get(float x0, float y0, float x1, float y1, float *dist) __asm__("op_deg_get");
 
 int op_point_get_line_circle(float *out0, float *out1, float cx, float cy, float r, float x0, float y0, float x1, float y1);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B4FF8", op_point_get_line_circle);
+INCLUDE_HASM("game/op/op_2B4FF8", op_point_get_line_circle);
 
 extern double D_00575CB8;
 extern double D_00575CC0;

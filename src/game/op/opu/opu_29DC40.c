@@ -318,16 +318,16 @@ u16 *opu_level(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/opu/opu_29DC40", func_0029E360);
+INCLUDE_HASM("game/op/opu/opu_29DC40", func_0029E360);
 
-INCLUDE_ASM("build/ee_asm/game/op/opu/opu_29DC40", opu_v_256);
+INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v_256);
 
-INCLUDE_ASM("build/ee_asm/game/op/opu/opu_29DC40", func_0029E598);
+INCLUDE_HASM("game/op/opu/opu_29DC40", func_0029E598);
 
 void opu_vran_256(void) {
 }
 
-INCLUDE_ASM("build/ee_asm/game/op/opu/opu_29DC40", func_0029E6F0);
+INCLUDE_HASM("game/op/opu/opu_29DC40", func_0029E6F0);
 
 typedef struct OpuSubClear {
     u8 pad00[0x30];

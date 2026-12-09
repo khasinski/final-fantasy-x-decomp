@@ -524,7 +524,7 @@ void opus_mdc_break_make_VitaSafe(u8 *mdc, u8 *out, s16 *prm, void *m, u_long128
 }
 
 
-INCLUDE_ASM("build/ee_asm/game/op/opu/opu_2A6FE8", func_002A7BA8);
+INCLUDE_HASM("game/op/opu/opu_2A6FE8", func_002A7BA8);
 
 void func_002A8460(EntList *l, int n, int c, int d);
 void op_2point_shadow(void *a0, void *a1, void *a2);

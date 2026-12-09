@@ -171,13 +171,13 @@ split: /* DEBT(GOTO): dlmalloc's own control flow */
 /* Module: EE kernel/syscall wrapper library, SIO, misc libc */
 
 void func_002F7FC0(void);
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FC0);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FC0);
 
 void func_002F7FD0(void);
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FD0);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FD0);
 
 void func_002F7FE0(void);
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FE0);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FE0);
 
 void func_002F7FF0(void);
-INCLUDE_ASM("build/ee_asm/sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FF0);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FF0);

@@ -542,7 +542,7 @@ float func_002B3DF8(float range)
 }
 
 float func_002B3E38(float range, float minimum);
-INCLUDE_ASM("build/ee_asm/game/op/op_2B33F8", func_002B3E38);
+INCLUDE_HASM("game/op/op_2B33F8", func_002B3E38);
 
 
 

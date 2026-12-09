@@ -11,403 +11,403 @@ void func_002F9C00(int c);
 #include "ffx/g4.h"
 
 void func_002F8000(int a);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8000);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8000);
 
 void func_002F8010(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8010);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8010);
 
 void func_002F8020(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8020);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8020);
 
 void func_002F8030(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8030);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8030);
 
 void func_002F8040(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8040);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8040);
 
 void func_002F8050(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8050);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8050);
 
 void func_002F8060(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8060);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8060);
 
 void func_002F8070(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8070);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8070);
 
 void func_002F8080(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8080);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8080);
 
 void func_002F8090(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8090);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8090);
 
 void func_002F80A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F80A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F80A0);
 
 void func_002F80B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F80B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F80B0);
 
 void func_002F80C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F80C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F80C0);
 
 void func_002F80D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F80D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F80D0);
 
 void func_002F80E0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F80E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F80E0);
 
 void func_002F80F0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F80F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F80F0);
 
 void func_002F8100(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8100);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8100);
 
 int func_002F8110(int irq, int id);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8110);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8110);
 
 void func_002F8120(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8120);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8120);
 
 void func_002F8130(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8130);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8130);
 
 void func_002F8140(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8140);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8140);
 
 void func_002F8150(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8150);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8150);
 
 void func_002F8160(int a, void (*fn)(void), int b);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8160);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8160);
 
 void func_002F8170(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8170);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8170);
 
 void func_002F8180(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8180);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8180);
 
 void func_002F8190(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8190);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8190);
 
 void func_002F81A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F81A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81A0);
 
 void func_002F81B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F81B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81B0);
 
 void func_002F81C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F81C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81C0);
 
 void func_002F81D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F81D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81D0);
 
 void func_002F81E0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F81E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81E0);
 
 void func_002F81F0(s32 tid);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F81F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81F0);
 
 void func_002F8200(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8200);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8200);
 
 void func_002F8210(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8210);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8210);
 
 void func_002F8220(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8220);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8220);
 
 void func_002F8230(s32 tid);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8230);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8230);
 
 void func_002F8240(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8240);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8240);
 
 void func_002F8250(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8250);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8250);
 
 void func_002F8260(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8260);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8260);
 
 void func_002F8270(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8270);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8270);
 
 void func_002F8280(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8280);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8280);
 
 void func_002F8290(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8290);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8290);
 
 void func_002F82A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F82A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82A0);
 
 void func_002F82B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F82B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82B0);
 
 void func_002F82C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F82C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82C0);
 
 s32 func_002F82D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F82D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82D0);
 
 s32 func_002F82E0(s32 tid, ThreadParam * p);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F82E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82E0);
 
 void func_002F82F0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F82F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82F0);
 
 void func_002F8300(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8300);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8300);
 
 void func_002F8310(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8310);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8310);
 
 void func_002F8320(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8320);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8320);
 
 void func_002F8330(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8330);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8330);
 
 void func_002F8340(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8340);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8340);
 
 void func_002F8350(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8350);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8350);
 
 void func_002F8360(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8360);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8360);
 
 void func_002F8370(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8370);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8370);
 
 void func_002F8380(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8380);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8380);
 
 void func_002F8390(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8390);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8390);
 
 void func_002F83A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F83A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83A0);
 
 void func_002F83B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F83B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83B0);
 
 void func_002F83C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F83C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83C0);
 
 void func_002F83D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F83D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83D0);
 
 s32 func_002F83E0(SemaParam * p);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F83E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83E0);
 
 void func_002F83F0(s32 sema);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F83F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83F0);
 
 void func_002F8400(s32 sema);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8400);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8400);
 
 void func_002F8410(s32 sema);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8410);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8410);
 
 s32 func_002F8420(s32 sema);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8420);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8420);
 
 void func_002F8430(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8430);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8430);
 
 void func_002F8440(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8440);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8440);
 
 s32 func_002F8450(s32 sema, SemaParam * p);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8450);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8450);
 
 void func_002F8460(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8460);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8460);
 
 void func_002F8470(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8470);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8470);
 
 void func_002F8480(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8480);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8480);
 
 void func_002F8490(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8490);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8490);
 
 void func_002F84A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F84A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F84A0);
 
 void func_002F84B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F84B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F84B0);
 
 void func_002F84C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F84C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F84C0);
 
 void func_002F84D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F84D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F84D0);
 
 void func_002F84E0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F84E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F84E0);
 
 void func_002F84F0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F84F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F84F0);
 
 void func_002F8500(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8500);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8500);
 
 void func_002F8510(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8510);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8510);
 
 void func_002F8520(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8520);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8520);
 
 void func_002F8530(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8530);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8530);
 
 void func_002F8540(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8540);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8540);
 
 void func_002F8550(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8550);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8550);
 
 void func_002F8560(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8560);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8560);
 
 void func_002F8570(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8570);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8570);
 
 void func_002F8580(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8580);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8580);
 
 void func_002F8590(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8590);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8590);
 
 void func_002F85A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F85A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F85A0);
 
 void func_002F85B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F85B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F85B0);
 
 void func_002F85C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F85C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F85C0);
 
 void func_002F85D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F85D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F85D0);
 
 void func_002F85E0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F85E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F85E0);
 
 void func_002F85F0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F85F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F85F0);
 
 void func_002F8600(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8600);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8600);
 
 void func_002F8610(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8610);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8610);
 
 void func_002F8620(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8620);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8620);
 
 void func_002F8630(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8630);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8630);
 
 void func_002F8640(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8640);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8640);
 
 void func_002F8650(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8650);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8650);
 
 void func_002F8660(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8660);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8660);
 
 void func_002F8670(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8670);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8670);
 
 void func_002F8680(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8680);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8680);
 
 void func_002F8690(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8690);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8690);
 
 void func_002F86A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F86A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F86A0);
 
 void func_002F86B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F86B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F86B0);
 
 void func_002F86C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F86C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F86C0);
 
 void func_002F86D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F86D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F86D0);
 
 void func_002F86E0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F86E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F86E0);
 
 void func_002F86F0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F86F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F86F0);
 
 void func_002F8700(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8700);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8700);
 
 void func_002F8710(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8710);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8710);
 
 void func_002F8720(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8720);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8720);
 
 void func_002F8730(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8730);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8730);
 
 void func_002F8740(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8740);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8740);
 
 void func_002F8750(volatile int *flag, volatile long *value);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8750);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8750);
 
 void func_002F8760(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8760);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8760);
 
 void func_002F8770(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8770);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8770);
 
 void func_002F8780(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8780);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8780);
 
 void func_002F8790(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8790);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8790);
 
 void func_002F87A0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F87A0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F87A0);
 
 void func_002F87B0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F87B0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F87B0);
 
 void func_002F87C0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F87C0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F87C0);
 
 void func_002F87D0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F87D0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F87D0);
 
 void func_002F87E0(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F87E0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F87E0);
 
 int func_002F87F0(int a);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F87F0);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F87F0);
 
 void func_002F8800(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8800);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8800);
 
 int func_002F8810(int num, void * args);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8810);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8810);
 
 void func_002F8820(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8820);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8820);
 
 void func_002F8830(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8830);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8830);
 
 void func_002F8840(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F8840);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8840);
 
 void func_002F8850(void)
 {
@@ -739,10 +739,10 @@ void func_002F9008(void)
 }
 
 void func_002F9028(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F9028);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F9028);
 
 void func_002F9038(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F9038);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F9038);
 
 int func_002F9048(u32 *dst, u32 *src, u32 n)
 {
@@ -756,4 +756,4 @@ int func_002F9048(u32 *dst, u32 *src, u32 n)
 }
 
 void func_002F9080(void);
-INCLUDE_ASM("build/ee_asm/sdk/libkernl/tty", func_002F9080);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F9080);
