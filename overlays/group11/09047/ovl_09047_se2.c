@@ -16,7 +16,7 @@ typedef struct P6SeInit {
     int idx;                /* 0x14 */
 } P6SeInit;
 
-int op_oef2_a_get(int res, int kind, int idx);
+void *op_oef2_a_get(int res, int kind, int idx);
 void func_01B0A550(P6SeInit *a);
 
 void func_01B0A260(register P6SeStart *a)

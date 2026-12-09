@@ -193,7 +193,7 @@ typedef struct P6SeObj {
     P6Node node;            /* 0x00 */
     P6Obj150 *frame;        /* 0x1C */
     P6Node30 *pos;          /* 0x20 */
-    int se;                 /* 0x24 */
+    struct PtrHolder8 *se;  /* 0x24 bank-six sound entry */
     int w28;                /* 0x28 */
     int flags;              /* 0x2C bit0: start pending, bit1: non-positional */
     int delay;              /* 0x30 */
