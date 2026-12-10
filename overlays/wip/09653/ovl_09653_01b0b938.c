@@ -206,9 +206,12 @@ void func_01B0B938(ArgB938 *arg)
     LinkedEffectNode *p51f0 = &D_01B051F0[0];
     LinkedEffectNode *p5240 = &D_01B051F0[1];
     ParticleTracker *p52d0 = &D_01B052D0;
+    u8 *firstLinkedSource = D_01B06E00;
     u8 *p7000 = D_01B07000;
+    ComponentTransformNode *firstComponent = &D_01B077C0[0];
     ComponentTransformNode *p7a60 = &D_01B077C0[2];
     ComponentTransformNode *p7e50 = &D_01B077C0[5];
+    AnimationNode *firstAnimation = &D_01B08CC0[0];
     AnimationNode *p8ec0 = &D_01B08CC0[2];
     AnimationNode *p8fc0 = &D_01B08CC0[3];
     AnimationNode *p90c0 = &D_01B08CC0[4];
@@ -256,7 +259,7 @@ retry:
             m50.translation.object = p7140;
             m50.translation.source = &p6be0->node;
             func_01B15010(&m->translation);
-            m->linkedInit.source = D_01B06E00;
+            m->linkedInit.source = firstLinkedSource;
             p7140->translation[0] = -0.25f;
             p7140->translation[1] = 4.0f;
             p7140->translation[2] = -0.1f;
@@ -310,7 +313,7 @@ retry:
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
             p7280->v.w = 0.08000000566244125f;
-            m50.transform.object = &D_01B077C0[0];
+            m50.transform.object = firstComponent;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
             m50.transform.position = p7140;
@@ -477,7 +480,7 @@ retry:
             m->transform.object = p7e50;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
-            m->transform.position = D_01B06E00;
+            m->transform.position = firstLinkedSource;
             m->transform.rotation = D_01B07760;
             func_01B16360(&m->transform);
             m->e8.p0 = p7e50;
@@ -523,9 +526,9 @@ retry:
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
             p7280->v.w = 0.0385f;
-            m50.animation.object = &D_01B08CC0[0];
+            m50.animation.object = firstAnimation;
             m50.animation.parent = &D_01B00D40;
-            m50.animation.transform = &D_01B077C0[0];
+            m50.animation.transform = firstComponent;
             m50.animation.resource = D_01B1B71C;
             m50.animation.data = D_01B1B6F0;
             m50.animation.index = 4;
