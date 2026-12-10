@@ -520,6 +520,7 @@ retry:
             s4->state = 51;
             /* fallthrough */
         case 51: {
+            Msg50 *m = &m50;
             u8 *parent = D_01B00D00;
             func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
             p7280->v.x = 1.0f;
@@ -536,8 +537,8 @@ retry:
             m50.resource.object = &D_01B09B30[0];
             m50.resource.parent = parent;
             m50.resource.source = &D_01B00AC0;
-            m50.resource.target = p7140;
-            m50.resource.resource = D_01B00848;
+            m->resource.target = p7140;
+            m->resource.resource = D_01B00848;
             m50.resource.index = 2;
             func_01B18AC8(&m50.resource);
             m50.countdown.object = &D_01B09B30[0];
