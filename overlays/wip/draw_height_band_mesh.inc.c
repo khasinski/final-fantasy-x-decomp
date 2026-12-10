@@ -120,29 +120,48 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     func_002DA610(0, 0);
     DEPTH_PARAMS(depth, fogColor);
     ch = func_002DB6D8(2);
-    BASE[0].q = 0;
-    BASE[0].w[0] = 0x70000006;
-    BASE[1].q = 0;
-    ad(BASE + 1, 0x1000000000008005UL, 14);
-    ad(BASE + 2, 0x7000d, 71);
-    ad(BASE + 3, 33, 20);
-    ad(BASE + 4, 0x31000108, 78);
-    ad(BASE + 5, 5, 8);
-    ad(BASE + 6, (long)fogColor[0] | ((unsigned long)(long)fogColor[1] << 8) | ((unsigned long)(long)fogColor[2] << 16),
-       61);
+    out = BASE;
+    out->q = 0;
+    out->w[0] = 0x70000006;
+    out++;
+    out->q = 0;
+    out->d[0] = 0x1000000000008005UL;
+    out->d[1] = 14;
+    out++;
+    out->d[0] = 0x7000d;
+    out->d[1] = 71;
+    out++;
+    out->d[0] = 33;
+    out->d[1] = 20;
+    out++;
+    out->d[0] = 0x31000108;
+    out->d[1] = 78;
+    out++;
+    out->d[0] = 5;
+    out->d[1] = 8;
+    out++;
+    out->d[0] = (long)fogColor[0] | ((unsigned long)(long)fogColor[1] << 8) | ((unsigned long)(long)fogColor[2] << 16);
+    out->d[1] = 61;
     func_002DBA28(ch, 0xf0000000);
     func_002DA610(0, 0);
-    BASE[0].q = 0;
-    BASE[0].w[0] = 0x70000003;
-    BASE[1].q = 0;
-    ad(BASE + 1, 0x1000000000008002UL, 14);
+    out = BASE;
+    out->q = 0;
+    out->w[0] = 0x70000003;
+    out++;
+    out->q = 0;
+    out->d[0] = 0x1000000000008002UL;
+    out->d[1] = 14;
     /* Each bank holds 40 GIFtags with room for three ST/RGBAQ/XYZF vertices after each tag. */
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 2; i++) {
+        out = (Word *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
+        out++;
         for (j = 0; j < 40; j++) {
-            Word *tag = bank(i) + 1 + 10 * j;
-            tag->q = 0;
-            ad(tag, 0x303dc00000008003UL, 0x412);
+            out->q = 0;
+            out->d[0] = 0x303dc00000008003UL;
+            out->d[1] = 0x412;
+            out += 10;
         }
+    }
     PROJECT_MATRICES(projection, view);
     CHARACTER_POSITION(0, vertical.position, 2);
     vertical.values.heightOrDelta = CHARACTER_HEIGHT(0);
