@@ -222,12 +222,12 @@ retry:
     switch (s4->state) {
         case 0:
             if (MsGetSummonerNum(D_01B0090C) == 0xFF) {
-                Msg50 *m = &m50;
-                m->character.object = p7000;
+                CharacterNodeInit *message = &m50.character;
+                message->object = p7000;
                 m50.character.parent = D_01B00D00;
-                m50.character.characterId = 1;
+                message->characterId = 1;
                 m50.character.flags = 0;
-                func_01B110E8(&m->character);
+                func_01B110E8(message);
             } else {
                 s32 v = MsGetSummonerNum(D_01B0090C);
                 Msg50 *m = &m50;
