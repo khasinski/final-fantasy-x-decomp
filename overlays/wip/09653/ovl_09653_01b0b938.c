@@ -99,7 +99,7 @@ extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B11188(void *);
 extern void func_01B11290(void *);
 extern void func_01B14098(LightFadeWithThreshold *);
-extern void func_01B14B40(void *);
+extern void func_01B14B40(P6AttachArg *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
 extern void func_01B163B0(void *);
@@ -124,6 +124,7 @@ typedef union {
         void *p14;
         void *p18;
     } p;
+    P6AttachArg scaleInit;
     CharacterNodeInit character;
     ParticleTrackerInit tracker;
     BlurNodeInit blur;
@@ -312,9 +313,9 @@ retry:
         case 11: {
             u8 *rotation = D_01B07760;
             Msg50 *m = &m50;
-            m50.p.p0 = p7280;
-            m->p.p4 = D_01B00D00;
-            func_01B14B40(m);
+            m50.scaleInit.node = &p7280->node;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            func_01B14B40(&m->scaleInit);
             p7280->v.w = 0.08000000566244125f;
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
@@ -334,14 +335,14 @@ retry:
         }
         case 12: {
             Msg50 *m = &m50;
-            m50.p.p0 = p73d0;
-            m->p.p4 = D_01B00D00;
-            func_01B14B40(m);
+            m50.scaleInit.node = &p73d0->node;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            func_01B14B40(&m->scaleInit);
             p73d0->v.w = 0.05f;
             p73d0->v.y = p73d0->v.x = p73d0->v.z = 1.0f;
-            m50.p.p0 = p73a0;
-            m->p.p4 = D_01B00D00;
-            func_01B14B40(m);
+            m50.scaleInit.node = &p73a0->node;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            func_01B14B40(&m->scaleInit);
             {
                 BonePositionMessage *message = &m50.bonePosition;
                 m50.bonePosition.object = p70a0;
@@ -362,9 +363,9 @@ retry:
         }
         case 13: {
             Msg50 *m = &m50;
-            m->p.p0 = p7370;
-            m->p.p4 = D_01B00D00;
-            func_01B14B40(m);
+            m->scaleInit.node = &p7370->node;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            func_01B14B40(&m->scaleInit);
             {
                 BonePositionMessage *message = &m50.bonePosition;
                 message->object = p70a0;
@@ -392,9 +393,9 @@ retry:
             /* fallthrough */
         case 22: {
             Msg50 *m = &m50;
-            m->p.p0 = p72b0;
-            m->p.p4 = D_01B00D00;
-            func_01B14B40(m);
+            m->scaleInit.node = &p72b0->node;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            func_01B14B40(&m->scaleInit);
             m->transform.parent = D_01B00D00;
             m->transform.object = &D_01B077C0[1];
             m->transform.componentData = &D_01B00AC0;
@@ -429,17 +430,17 @@ retry:
             m->p.p0 = p6f40;
             m->p.p4 = &D_01B00D40;
             func_01B0FA60(m);
-            m->p.p4 = D_01B00D00;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
             p6f40->current.r = p6f40->current.g = p6f40->current.b = 255.0f;
             p6f40->current.a = 128.0f;
             p6f40->target.r = p6f40->target.g = p6f40->target.b = 255.0f;
             p6f40->target.a = 0.0f;
-            m->p.p0 = p72e0;
-            func_01B14B40(m);
+            m->scaleInit.node = &p72e0->node;
+            func_01B14B40(&m->scaleInit);
             func_002DD0B0(&p72e0->v.x, &p7140->node.v);
-            m->p.p4 = D_01B00D00;
-            m->p.p0 = p7310;
-            func_01B14B40(m);
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.node = &p7310->node;
+            func_01B14B40(&m->scaleInit);
             m->transform.parent = D_01B00D00;
             m->transform.object = p7a60;
             m->transform.componentData = &D_01B00AC0;
@@ -474,9 +475,9 @@ retry:
             goto retry;
         case 40: {
             Msg50 *m = &m50;
-            m->p.p0 = p7400;
-            m->p.p4 = D_01B00D00;
-            func_01B14B40(m);
+            m->scaleInit.node = &p7400->node;
+            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            func_01B14B40(&m->scaleInit);
             {
                 ComponentTransformInit *message = &m50.transform;
                 m50.transform.scale = p7400;
