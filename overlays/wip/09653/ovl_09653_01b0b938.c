@@ -86,7 +86,7 @@ extern void func_01B0F318(BlurNodeInit *);
 extern void func_01B0F3A0(void *);
 extern void func_01B0F970(void *);
 extern void func_01B0F9D8(ColorAndScalarFade *);
-extern void func_01B0FA60(void *);
+extern void func_01B0FA60(ColorTransitionInit *);
 extern void func_01B0FCA8(ColorTransitionMessage *);
 typedef struct {
     P5Chr *object;
@@ -103,7 +103,7 @@ extern void func_01B14B40(P6AttachArg *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
 extern void func_01B163B0(void *);
-extern void func_01B163E8(void *);
+extern void func_01B163E8(P6Iter *);
 extern void func_01B16458(void *);
 extern void func_01B17C18(TransformNodeInit *);
 
@@ -115,26 +115,14 @@ extern void func_01B19490(void *);
 extern void func_01B1A390(void *);
 
 typedef union {
-    struct {
-        void *p0;
-        void *p4;
-        void *p8;
-        void *pC;
-        void *p10;
-        void *p14;
-        void *p18;
-    } p;
+    ColorTransitionInit colorInit;
     P6AttachArg scaleInit;
     CharacterNodeInit character;
     ParticleTrackerInit tracker;
     BlurNodeInit blur;
     SceneTranslationInit translation;
     BonePositionMessage bonePosition;
-    struct {
-        void *p0;
-        u8 pad4;
-        u8 b5;
-    } e8;
+    P6Iter visit;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
     LightFadeWithThreshold lightFade;
@@ -427,9 +415,9 @@ retry:
             /* fallthrough */
         case 32: {
             Msg50 *m = &m50;
-            m->p.p0 = p6f40;
-            m->p.p4 = &D_01B00D40;
-            func_01B0FA60(m);
+            m->colorInit.transition = p6f40;
+            m->colorInit.parent = (P6Node *)&D_01B00D40;
+            func_01B0FA60(&m->colorInit);
             m->scaleInit.parent = (P6Node *)D_01B00D00;
             p6f40->current.r = p6f40->current.g = p6f40->current.b = 255.0f;
             p6f40->current.a = 128.0f;
@@ -492,9 +480,9 @@ retry:
                 m50.transform.rotation = D_01B07760;
                 func_01B16360(message);
             }
-            m->e8.p0 = p7e50;
-            m->e8.b5 = 0xFF;
-            func_01B163E8(m);
+            m->visit.cur = (P6Node *)p7e50;
+            m50.visit.mark = 0xFF;
+            func_01B163E8(&m->visit);
             {
                 AnimationNodeInit *message = &m50.animation;
                 message->parent = &D_01B00D40;
