@@ -443,7 +443,7 @@ retry:
             p7310->v.y = 1.0f;
             p7310->v.z = 1.0f;
             m->transform.position = p7140;
-            m->transform.rotation = D_01B07760;
+            m50.transform.rotation = D_01B07760;
             m->transform.scale = p7310;
             func_01B16360(&m->transform);
             {
@@ -480,8 +480,8 @@ retry:
             m->transform.object = p7e50;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
-            m->transform.position = firstLinkedSource;
-            m->transform.rotation = D_01B07760;
+            m50.transform.position = firstLinkedSource;
+            m50.transform.rotation = D_01B07760;
             func_01B16360(&m->transform);
             m->e8.p0 = p7e50;
             m->e8.b5 = 0xFF;
