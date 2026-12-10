@@ -565,10 +565,10 @@ retry:
                 func_01B19388(&m80);
                 {
                     AnimationNodeInit *message = &m50.animation;
-                    m50.animation.object = p90c0;
+                    message->object = p90c0;
                     message->parent = &D_01B00D40;
-                    m50.animation.transform = p7d00;
-                    m50.animation.resource = D_01B1B71C;
+                    message->transform = p7d00;
+                    message->resource = D_01B1B71C;
                     message->data = D_01B1B6F0;
                     message->index = 6;
                     func_01B19338(message);
@@ -617,11 +617,11 @@ retry:
             func_01B19388(&m94);
             {
                 AnimationNodeInit *message = &m50.animation;
-                m50.animation.object = p8fc0;
+                message->object = p8fc0;
                 message->parent = &D_01B00D40;
                 message->transform = p7bb0;
                 message->resource = D_01B1B71C;
-                m50.animation.data = D_01B1B6F0;
+                message->data = D_01B1B6F0;
                 m50.animation.index = 0;
                 func_01B19338(message);
             }
