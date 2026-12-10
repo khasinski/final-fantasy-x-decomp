@@ -2,4 +2,4 @@
 #define RIBBON_MATRICES func_01B07C70
 #define RIBBON_PREPARE_SPLINE func_01B0A248
 #define RIBBON_SAMPLE_SPLINE func_01B0A420
-#include "../ribbon_draw.inc.c"
+#include "../../group11/09476/ovl_09476_ribbon_draw.c"
