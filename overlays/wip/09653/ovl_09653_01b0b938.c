@@ -74,17 +74,17 @@ extern void func_002DD0B0(void *, void *);
 
 extern void func_01B0AEF0(void *, void *, void *, void *, void *, void *);
 extern void func_01B0D1B0(ParticleTrackerInit *);
-extern void func_01B0D230(void *);
-extern void func_01B0D358(void *);
+extern void func_01B0D230(ParticleTracker **);
+extern void func_01B0D358(ParticleTracker **);
 extern void func_01B0EDC0(ParticleNodeInit *);
-extern void func_01B0EE80(void *);
-extern void func_01B0F068(void *);
+extern void func_01B0EE80(ParticleNode **);
+extern void func_01B0F068(ParticleNode **);
 extern void func_01B0F0D0(LinkedEffectInit *);
-extern void func_01B0F140(void *);
-extern void func_01B0F290(void *);
+extern void func_01B0F140(LinkedEffectNode **);
+extern void func_01B0F290(LinkedEffectNode **);
 extern void func_01B0F318(BlurNodeInit *);
-extern void func_01B0F3A0(void *);
-extern void func_01B0F970(void *);
+extern void func_01B0F3A0(BlurNode **);
+extern void func_01B0F970(BlurNode **);
 extern void func_01B0F9D8(ColorAndScalarFade *);
 extern void func_01B0FA60(ColorTransitionInit *);
 extern void func_01B0FCA8(ColorTransitionMessage *);
@@ -102,16 +102,16 @@ extern void func_01B14098(LightFadeWithThreshold *);
 extern void func_01B14B40(P6AttachArg *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
-extern void func_01B163B0(void *);
+extern void func_01B163B0(ComponentTransformNode **);
 extern void func_01B163E8(P6Iter *);
-extern void func_01B16458(void *);
+extern void func_01B16458(ComponentTransformNode **);
 extern void func_01B17C18(TransformNodeInit *);
 
 extern void func_01B18A90(ResourceCountdown *);
 extern void func_01B18AC8(ResourceNodeInit *);
 extern void func_01B19338(AnimationNodeInit *);
-extern void func_01B19388(void *);
-extern void func_01B19490(void *);
+extern void func_01B19388(AnimationNode **);
+extern void func_01B19490(AnimationNode **);
 extern void func_01B1A390(void *);
 
 typedef union {
@@ -140,16 +140,17 @@ typedef union {
 
 void func_01B0B938(ArgB938 *arg)
 {
+    /* DEBT(FAKE): Reserve the unused stack prefix before the message at sp+0x50. */
     u8 pad00[0x50];
     Msg50 m50;
-    void *m80;
-    void *m84;
-    void *m88;
-    void *m8C;
-    void *m90;
-    void *m94;
-    void *m98;
-    void *m9C;
+    AnimationNode *animationBeforeRestart;
+    AnimationNode *trackerAnimationDetach;
+    AnimationNode *trackerAnimationAfterDetach;
+    ComponentTransformNode *trackerTransformDetach;
+    ComponentTransformNode *trackerTransformAfterDetach;
+    AnimationNode *previousAnimationBeforeRestart;
+    AnimationNode *firstAnimationDetach;
+    AnimationNode *firstAnimationAfterDetach;
     BlurNode *blurDetach;
     BlurNode *blurAfterDetach;
     AnimationNode *animationDetach;
@@ -561,8 +562,8 @@ retry:
                 p73d0->v.w = 0.044999998062849045f;
                 p7d00->position = p5290;
                 D_01B09E50.state = 400;
-                m80 = p90c0;
-                func_01B19388(&m80);
+                animationBeforeRestart = p90c0;
+                func_01B19388(&animationBeforeRestart);
                 {
                     AnimationNodeInit *message = &m50.animation;
                     message->object = p90c0;
@@ -591,14 +592,14 @@ retry:
             break;
         case 53:
             if (p5290->flags & 1) {
-                m84 = p90c0;
-                func_01B19490(&m84);
-                m88 = p90c0;
-                func_01B19388(&m88);
-                m8C = p7d00;
-                func_01B16458(&m8C);
-                m90 = p7d00;
-                func_01B163B0(&m90);
+                trackerAnimationDetach = p90c0;
+                func_01B19490(&trackerAnimationDetach);
+                trackerAnimationAfterDetach = p90c0;
+                func_01B19388(&trackerAnimationAfterDetach);
+                trackerTransformDetach = p7d00;
+                func_01B16458(&trackerTransformDetach);
+                trackerTransformAfterDetach = p7d00;
+                func_01B163B0(&trackerTransformAfterDetach);
                 s4->state = 60;
                 goto retry;
             }
@@ -613,8 +614,8 @@ retry:
             p73d0->v.w = 0.28f;
             func_002DD0B0(&p7370->v.x, p5290->position);
             p7bb0->position = p7370;
-            m94 = p8fc0;
-            func_01B19388(&m94);
+            previousAnimationBeforeRestart = p8fc0;
+            func_01B19388(&previousAnimationBeforeRestart);
             {
                 AnimationNodeInit *message = &m50.animation;
                 message->object = p8fc0;
@@ -685,10 +686,10 @@ retry:
             break;
         case 64:
             if (s4->w2C >= 58) {
-                m98 = p8ec0;
-                func_01B19490(&m98);
-                m9C = p8ec0;
-                func_01B19388(&m9C);
+                firstAnimationDetach = p8ec0;
+                func_01B19490(&firstAnimationDetach);
+                firstAnimationAfterDetach = p8ec0;
+                func_01B19388(&firstAnimationAfterDetach);
                 s4->state = 70;
                 goto retry;
             }
