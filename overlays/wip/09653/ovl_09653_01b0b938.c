@@ -335,8 +335,8 @@ retry:
                 m50.bonePosition.position = &p73a0->v.x;
                 func_01B10BE0(message);
             }
-            m50.transform.object = p7d00;
             m->transform.parent = D_01B00D00;
+            m50.transform.object = p7d00;
             m->transform.componentData = &D_01B00AC0;
             p73a0->v.w = 1.0f;
             m50.transform.position = p73a0;
@@ -358,8 +358,8 @@ retry:
                 message->position = &p7370->v.x;
                 func_01B10BE0(message);
             }
-            m->transform.object = p7bb0;
             m->transform.parent = D_01B00D00;
+            m->transform.object = p7bb0;
             m->transform.componentData = &D_01B00AC0;
             p7370->v.w = 1.0f;
             m->transform.position = p7370;
