@@ -450,9 +450,9 @@ retry:
                 AnimationNodeInit *message = &m50.animation;
                 message->object = p8ec0;
                 message->parent = &D_01B00D40;
-                message->transform = p7a60;
-                message->data = D_01B1B6F0;
-                message->resource = D_01B1B71C;
+                m50.animation.transform = p7a60;
+                m50.animation.data = D_01B1B6F0;
+                m50.animation.resource = D_01B1B71C;
                 message->index = 10;
                 func_01B19338(message);
             }
