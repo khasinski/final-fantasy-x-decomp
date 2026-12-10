@@ -44,9 +44,10 @@ typedef struct {
 extern OpChain10 D_006F3B20[];
 extern s32 D_006F2E60[6];
 extern float D_004F4610[];
-extern void func_002B5348(void *, void *, void *, void *);
+/* Rotate about Z, Y and X in sequence, then add translation to the final row. */
+extern void func_002B5348(void *dst, void *src, void *rotation, void *translation);
 extern void func_002B56D8(void *, void *, void *);
-extern void func_002B52C0(void *, void *, void *);
+extern void func_002B52C0(void *dst, void *src, void *rotation);
 
 #define APPLY(dst, src, a, b, c, d, w)                                                                       \
     VU0_OP("vmulax.xyzw ACC, $vf" #a ", $vf" #src "x");                                                      \
@@ -223,10 +224,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
 
     u_long64 uv_mask, wide_mask;
     op_unit_m_scale(local, prm->scale * (1.0f / 2097152));
-    {
-        void *pos = prm->position;
-        func_002B5348(local, local, prm->rotation, pos);
-    }
+    func_002B5348(local, local, prm->rotation, prm->position);
     {
         void *world = opus_local_get((ScriptThread *)thread, (ScriptSub *)prm);
         func_002B56D8(thread->world, thread->parent, world);
@@ -272,8 +270,6 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
     s->setup.clamp.d[1] = GS_REG_CLAMP_1;
     p = first;
     while (remaining > 0) {
-        float (*matrix)[4];
-        matrix = p->mtx;
         if (!thread->freeze) {
             p->vel[0] += p->acc[0];
             p->vel[1] += p->acc[1];
@@ -289,7 +285,7 @@ void SHARD_DRAW(P4Thread *thread, P4List *argument)
             p->rot[2] += p->rvel[2];
             p->life = (s32)((u32)p->life + p->wait);
         }
-        func_002B52C0(matrix, local, p->rot);
+        func_002B52C0(p->mtx, local, p->rot);
         switch (set->mode) {
         case P4_SHARD_CARTESIAN:
             p->mtx[3][0] = p->pos[0];
