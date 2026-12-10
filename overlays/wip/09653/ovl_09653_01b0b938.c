@@ -313,11 +313,11 @@ retry:
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
             p7280->v.w = 0.08000000566244125f;
-            m50.transform.object = firstComponent;
+            m->transform.object = firstComponent;
             m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
             m50.transform.position = p7140;
-            m50.transform.rotation = rotation;
+            m->transform.rotation = rotation;
             m50.transform.scale = p7280;
             func_01B16360(&m->transform);
             s4->state++;
@@ -341,12 +341,12 @@ retry:
                 func_01B10BE0(message);
             }
             m->transform.parent = D_01B00D00;
-            m50.transform.object = p7d00;
-            m->transform.componentData = &D_01B00AC0;
+            m->transform.object = p7d00;
+            m50.transform.componentData = &D_01B00AC0;
             p73a0->v.w = 1.0f;
             m50.transform.position = p73a0;
             m50.transform.rotation = D_01B07760;
-            m50.transform.scale = p73d0;
+            m->transform.scale = p73d0;
             func_01B16360(&m->transform);
             s4->state++;
             /* fallthrough */
@@ -365,11 +365,11 @@ retry:
             }
             m->transform.parent = D_01B00D00;
             m->transform.object = p7bb0;
-            m->transform.componentData = &D_01B00AC0;
+            m50.transform.componentData = &D_01B00AC0;
             p7370->v.w = 1.0f;
-            m->transform.position = p7370;
+            m50.transform.position = p7370;
             m->transform.rotation = D_01B07760;
-            m->transform.scale = p73d0;
+            m50.transform.scale = p73d0;
             func_01B16360(&m->transform);
             s4->state = 20;
             goto retry;
@@ -395,7 +395,7 @@ retry:
             p72b0->v.z = 1.0f;
             m->transform.position = p7140;
             m->transform.rotation = D_01B07760;
-            m->transform.scale = p72b0;
+            m50.transform.scale = p72b0;
             func_01B16360(&m->transform);
             s4->w2C = 0;
             s4->state++;
