@@ -415,6 +415,7 @@ retry:
             m->p.p0 = p6f40;
             m->p.p4 = &D_01B00D40;
             func_01B0FA60(m);
+            m->p.p0 = p72e0;
             p6f40->current.r = 255.0f;
             p6f40->current.g = 255.0f;
             p6f40->current.b = 255.0f;
@@ -423,15 +424,14 @@ retry:
             p6f40->target.g = 255.0f;
             p6f40->target.b = 255.0f;
             p6f40->target.a = 0.0f;
-            m->p.p0 = p72e0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
             func_002DD0B0(&p72e0->v.x, &p7140->node.v);
-            m->p.p0 = p7310;
             m->p.p4 = D_01B00D00;
+            m->p.p0 = p7310;
             func_01B14B40(m);
-            m->transform.object = p7a60;
             m->transform.parent = D_01B00D00;
+            m->transform.object = p7a60;
             m->transform.componentData = &D_01B00AC0;
             p7310->v.w = 0.048f;
             p7310->v.x = 1.0f;
