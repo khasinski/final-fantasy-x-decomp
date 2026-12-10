@@ -241,8 +241,8 @@ retry:
                 message->object = p6be0;
                 message->parent = D_01B00D20;
                 message->position = D_01B00A30;
-                message->rotation = D_01B07760;
                 message->scale = D_01B00A60;
+                message->rotation = D_01B07760;
                 func_01B17C18(message);
             }
             {
@@ -254,18 +254,18 @@ retry:
             m50.translation.object = p7140;
             m50.translation.source = &p6be0->node;
             func_01B15010(&m->translation);
+            m->linkedInit.source = D_01B06E00;
             p7140->translation[0] = -0.25f;
             p7140->translation[1] = 4.0f;
             p7140->translation[2] = -0.1f;
             m50.linkedInit.node = p51f0;
             m50.linkedInit.parent = D_01B00D00;
-            m->linkedInit.source = D_01B06E00;
             m->linkedInit.link = 0;
             func_01B0F0D0(&m50.linkedInit);
             m50.linkedInit.node = p5240;
-            m50.linkedInit.parent = D_01B00D00;
             m->linkedInit.source = D_01B07190;
             m->linkedInit.link = p51f0;
+            m50.linkedInit.parent = D_01B00D00;
             func_01B0F0D0(&m50.linkedInit);
             func_00282060(&D_01B00D80, 1, 96);
             func_00282060(&D_01B01FE0, 4, 64);
