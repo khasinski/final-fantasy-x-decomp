@@ -184,10 +184,10 @@ void func_01B0B938(ArgB938 *arg)
     void *mF0;
     Node30 *p7280 = &D_01B07280[0];
     Node30 *p73d0 = &D_01B07280[7];
-    ColorTransition *p6f40 = &D_01B06F40;
-    BlurNode *p6e40 = &D_01B06E40;
     SceneCharacterTransform *p6be0 = &D_01B06BE0;
+    BlurNode *p6e40 = &D_01B06E40;
     ModelLight *p6d40 = &D_01B06D40;
+    ColorTransition *p6f40 = &D_01B06F40;
     P5Chr *p70a0 = &D_01B070A0;
     SceneTranslation *p7140 = &D_01B07140;
     ParticleTracker *p5290 = &D_01B05290;
