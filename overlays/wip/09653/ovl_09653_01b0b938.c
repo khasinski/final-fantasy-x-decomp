@@ -313,13 +313,16 @@ retry:
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
             p7280->v.w = 0.08000000566244125f;
-            m->transform.object = firstComponent;
-            m->transform.parent = D_01B00D00;
-            m->transform.componentData = &D_01B00AC0;
-            m50.transform.position = p7140;
-            m->transform.rotation = rotation;
-            m50.transform.scale = p7280;
-            func_01B16360(&m->transform);
+            {
+                ComponentTransformInit *message = &m50.transform;
+                m50.transform.object = firstComponent;
+                m50.transform.parent = D_01B00D00;
+                message->componentData = &D_01B00AC0;
+                m50.transform.position = p7140;
+                message->rotation = rotation;
+                m50.transform.scale = p7280;
+                func_01B16360(message);
+            }
             s4->state++;
             /* fallthrough */
         }
@@ -472,17 +475,20 @@ retry:
             m->p.p0 = p7400;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            m->transform.scale = p7400;
-            p7400->v.x = 1.0f;
-            p7400->v.y = 1.0f;
-            p7400->v.z = 1.0f;
-            p7400->v.w = 0.12f;
-            m->transform.object = p7e50;
-            m->transform.parent = D_01B00D00;
-            m->transform.componentData = &D_01B00AC0;
-            m50.transform.position = firstLinkedSource;
-            m50.transform.rotation = D_01B07760;
-            func_01B16360(&m->transform);
+            {
+                ComponentTransformInit *message = &m50.transform;
+                m50.transform.scale = p7400;
+                p7400->v.x = 1.0f;
+                p7400->v.y = 1.0f;
+                p7400->v.z = 1.0f;
+                p7400->v.w = 0.12f;
+                message->object = p7e50;
+                message->parent = D_01B00D00;
+                message->componentData = &D_01B00AC0;
+                message->position = firstLinkedSource;
+                m50.transform.rotation = D_01B07760;
+                func_01B16360(message);
+            }
             m->e8.p0 = p7e50;
             m->e8.b5 = 0xFF;
             func_01B163E8(m);
