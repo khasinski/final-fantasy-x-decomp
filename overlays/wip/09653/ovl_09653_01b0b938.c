@@ -315,10 +315,10 @@ retry:
             m50.p.p0 = p7280;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
+            p7280->v.w = 0.08000000566244125f;
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
-            p7280->v.w = 0.08000000566244125f;
             {
                 ComponentTransformInit *message = &m50.transform;
                 m50.transform.object = firstComponent;
@@ -484,10 +484,10 @@ retry:
             {
                 ComponentTransformInit *message = &m50.transform;
                 m50.transform.scale = p7400;
+                p7400->v.w = 0.12f;
                 p7400->v.x = 1.0f;
                 p7400->v.y = 1.0f;
                 p7400->v.z = 1.0f;
-                p7400->v.w = 0.12f;
                 message->object = p7e50;
                 message->parent = D_01B00D00;
                 message->componentData = &D_01B00AC0;
@@ -572,9 +572,7 @@ retry:
             if (s4->w2C >= 67) {
                 D_01B09DD0.state = 60;
                 D_01B09E08.state = 30;
-                p73d0->v.x = 1.0f;
-                p73d0->v.y = 1.0f;
-                p73d0->v.z = 1.0f;
+                p73d0->v.x = p73d0->v.y = p73d0->v.z = 1.0f;
                 p73d0->v.w = 0.044999998062849045f;
                 p7d00->position = p5290;
                 D_01B09E50.state = 400;
