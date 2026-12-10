@@ -270,15 +270,15 @@ retry:
             func_00282060(&D_01B00D80, 1, 96);
             func_00282060(&D_01B01FE0, 4, 64);
             m50.particle.node = p5130;
-            m50.particle.parent = &D_01B00D40;
-            m50.particle.p4C = p5240;
             m50.particle.p44 = p7140;
+            m->particle.parent = &D_01B00D40;
+            m50.particle.p4C = p5240;
             m50.particle.pool = &D_01B00D80;
             m50.particle.p40 = D_01B00860;
             m50.particle.p48 = p6be0;
             func_01B0EDC0(&m50.particle);
+            m->particle.parent = &D_01B00D40;
             m50.particle.node = p5190;
-            m50.particle.parent = &D_01B00D40;
             m50.particle.p4C = p5240;
             m50.particle.p44 = p7140;
             m50.particle.pool = &D_01B01FE0;
