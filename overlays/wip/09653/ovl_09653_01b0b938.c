@@ -645,10 +645,10 @@ retry:
         case 62:
             if (s4->w2C >= 8) {
                 Msg50 *m = &m50;
-                m->blur.object = p6e40;
-                m->blur.parent = &D_01B00D40;
-                m->blur.position = p7370;
+                m50.blur.parent = &D_01B00D40;
+                m50.blur.position = p7370;
                 m->blur.transform = &D_01B00AC0;
+                m->blur.object = p6e40;
                 func_01B0F318(&m->blur);
                 p6e40->fade.targetColor[3] = p6e40->fade.currentColor[0] =
                     p6e40->fade.currentColor[1] = p6e40->fade.currentColor[2] =
