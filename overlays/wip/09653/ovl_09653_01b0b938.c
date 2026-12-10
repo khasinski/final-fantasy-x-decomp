@@ -224,17 +224,17 @@ retry:
             if (MsGetSummonerNum(D_01B0090C) == 0xFF) {
                 Msg50 *m = &m50;
                 m->character.object = p7000;
-                m->character.parent = D_01B00D00;
-                m->character.characterId = 1;
-                m->character.flags = 0;
+                m50.character.parent = D_01B00D00;
+                m50.character.characterId = 1;
+                m50.character.flags = 0;
                 func_01B110E8(&m->character);
             } else {
                 s32 v = MsGetSummonerNum(D_01B0090C);
                 Msg50 *m = &m50;
                 m->character.object = p7000;
-                m->character.parent = D_01B00D00;
+                m50.character.parent = D_01B00D00;
                 m->character.characterId = v;
-                m->character.flags = 0;
+                m50.character.flags = 0;
                 func_01B110E8(&m->character);
             }
             s4->state = 10;
@@ -359,8 +359,8 @@ retry:
             {
                 BonePositionMessage *message = &m50.bonePosition;
                 message->object = p70a0;
-                message->bone = D_01B00850[0];
-                message->position = &p7370->v.x;
+                m50.bonePosition.bone = D_01B00850[0];
+                m50.bonePosition.position = &p7370->v.x;
                 func_01B10BE0(message);
             }
             m->transform.parent = D_01B00D00;
