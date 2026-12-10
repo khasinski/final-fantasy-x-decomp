@@ -323,10 +323,8 @@ retry:
             m50.p.p0 = p73d0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            p73d0->v.x = 1.0f;
-            p73d0->v.y = 1.0f;
-            p73d0->v.z = 1.0f;
             p73d0->v.w = 0.05f;
+            p73d0->v.y = p73d0->v.x = p73d0->v.z = 1.0f;
             m50.p.p0 = p73a0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
@@ -454,10 +452,8 @@ retry:
                 func_01B19338(message);
             }
             D_01B09E08.state = 10;
-            p73d0->v.x = 1.0f;
-            p73d0->v.y = 1.0f;
-            p73d0->v.z = 1.0f;
             p73d0->v.w = 0.4f;
+            p73d0->v.x = p73d0->v.y = p73d0->v.z = 1.0f;
             p7bb0->position = p7140;
             s4->state++;
             s4->w2C = 0;
