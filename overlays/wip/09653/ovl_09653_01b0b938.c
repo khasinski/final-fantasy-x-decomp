@@ -467,6 +467,7 @@ retry:
             m->p.p0 = p7400;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
+            m->transform.scale = p7400;
             p7400->v.x = 1.0f;
             p7400->v.y = 1.0f;
             p7400->v.z = 1.0f;
@@ -476,7 +477,6 @@ retry:
             m->transform.componentData = &D_01B00AC0;
             m->transform.position = D_01B06E00;
             m->transform.rotation = D_01B07760;
-            m->transform.scale = p7400;
             func_01B16360(&m->transform);
             m->e8.p0 = p7e50;
             m->e8.b5 = 0xFF;
