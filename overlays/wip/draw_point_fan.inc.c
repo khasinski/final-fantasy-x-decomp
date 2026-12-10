@@ -16,6 +16,12 @@ typedef struct {
     DrawEnvironment draw[2];
 } DoubleBuffer;
 
+typedef union {
+    u_long128 ul128;
+    unsigned long ul64[2];
+    unsigned int ui32[4];
+} FanQw;
+
 typedef struct {
     u8 pad[36];
     P6Vec *points[2];
@@ -36,13 +42,177 @@ typedef struct {
     float dimensions[2];
     float center[4];
     float (*view)[4];
+    u8 *packet;
+    u8 clipped;
 } FanParams;
+
+
+/* Load the view scale, the projection matrix and the fan parameters, then scale the axis and diagonal
+ * spokes of the fan and their texture steps.  $v0 is the scratch register for the two constants
+ * (DEBT(REG): named outright; as an operand it is not allocated to $v0). */
+#define FAN_SETUP(view, proj, p) \
+    __asm__ volatile( \
+        "lqc2 $vf2, 0(%1)\n\t" \
+        "lqc2 $vf31, 16(%1)\n\t" \
+        "vadd.y $vf2, $vf0, $vf31\n\t" \
+        "lqc2 $vf24, 64(%2)\n\t" \
+        "vdiv Q, $vf0w, $vf24z\n\t" \
+        "lqc2 $vf4, 0(%0)\n\t" \
+        "lqc2 $vf5, 16(%0)\n\t" \
+        "lqc2 $vf6, 32(%0)\n\t" \
+        "lqc2 $vf7, 48(%0)\n\t" \
+        "lqc2 $vf11, 80(%2)\n\t" \
+        "vwaitq\n\t" \
+        "vaddq.x $vf24, $vf0, Q\n\t" \
+        "vdiv Q, $vf0w, $vf24w\n\t" \
+        "vmove.x $vf15, $vf0\n\t" \
+        "vaddw.y $vf15, $vf0, $vf11w\n\t" \
+        "vaddz.x $vf17, $vf0, $vf11z\n\t" \
+        "vmove.y $vf17, $vf0\n\t" \
+        "li $2, 0x3f3504f33f3504f3\n\t" \
+        "qmtc2 $2, $vf16\n\t" \
+        "vaddq.y $vf24, $vf0, Q\n\t" \
+        "vmul.xy $vf16, $vf16, $vf2\n\t" \
+        "lqc2 $vf1, 48(%2)\n\t" \
+        "vmul.xy $vf1, $vf2, $vf1\n\t" \
+        "vmulz.xy $vf18, $vf2, $vf1z\n\t" \
+        "vmulz.xy $vf19, $vf16, $vf1z\n\t" \
+        "vmul.x $vf16, $vf16, $vf17\n\t" \
+        "vmul.y $vf16, $vf16, $vf15\n\t" \
+        "vmul.y $vf15, $vf15, $vf2\n\t" \
+        "vmul.x $vf17, $vf17, $vf2\n\t" \
+        "li $2, 0x45800000\n\t" \
+        "qmtc2 $2, $vf28\n\t" \
+        "vaddx.y $vf28, $vf0, $vf28x\n\t" \
+        "vaddw.z $vf26, $vf0, $vf0w\n\t" \
+        : : "r"(proj), "r"(view), "r"(p) : "$2", "memory")
+
+/* Project the centre, scale the spokes by 1/w and test the bounding box against the guard band. */
+#define FAN_PROJECT(p) \
+    __asm__ volatile( \
+        "lqc2 $vf8, 0(%0)\n\t" \
+        "vmulax.xyzw ACC, $vf4, $vf8x\n\t" \
+        "vmadday.xyzw ACC, $vf5, $vf8y\n\t" \
+        "vmaddaz.xyzw ACC, $vf6, $vf8z\n\t" \
+        "vmaddw.xyzw $vf12, $vf7, $vf8w\n\t" \
+        "vdiv Q, $vf0w, $vf12w\n\t" \
+        "vwaitq\n\t" \
+        "vmulq.xyz $vf12, $vf12, Q\n\t" \
+        "vmulq.y $vf15, $vf15, Q\n\t" \
+        "vmulq.xy $vf16, $vf16, Q\n\t" \
+        "vmulq.x $vf17, $vf17, Q\n\t" \
+        "vmove.zw $vf10, $vf12\n\t" \
+        "vsub.x $vf10, $vf12, $vf17\n\t" \
+        "vsub.y $vf10, $vf12, $vf15\n\t" \
+        "vadd.x $vf13, $vf17, $vf17\n\t" \
+        "vadd.y $vf13, $vf15, $vf15\n\t" \
+        "vsub.xy $vf13, $vf28, $vf13\n\t" \
+        "ctc2 $0, $vi16\n\t" \
+        "vsub.xyw $vf0, $vf10, $vf0\n\t" \
+        "vsub.xy $vf0, $vf13, $vf10\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        : : "r"(p) : "memory")
+
+/* Write colour, the centre and the eight rim vertices with their texture coordinates. */
+#define FAN_EMIT(p, fan, depth) \
+    __asm__ volatile( \
+        "vmulq.xy $vf22, $vf18, Q\n\t" \
+        "vmulq.xy $vf23, $vf19, Q\n\t" \
+        "vmulq.xy $vf31, $vf1, Q\n\t" \
+        "vadd.xy $vf11, $vf11, $vf31\n\t" \
+        "lqc2 $vf31, 16(%0)\n\t" \
+        "vftoi0.xyzw $vf31, $vf31\n\t" \
+        "sqc2 $vf31, 16(%1)\n\t" \
+        "vsub.w $vf31, $vf0, $vf0\n\t" \
+        "sqc2 $vf31, 64(%1)\n\t" \
+        "sqc2 $vf31, 112(%1)\n\t" \
+        "sqc2 $vf31, 160(%1)\n\t" \
+        "sqc2 $vf31, 208(%1)\n\t" \
+        "sqc2 $vf31, 256(%1)\n\t" \
+        "sqc2 $vf31, 304(%1)\n\t" \
+        "sqc2 $vf31, 352(%1)\n\t" \
+        "sqc2 $vf31, 400(%1)\n\t" \
+        "sqc2 $vf31, 448(%1)\n\t" \
+        "vftoi4.xyzw $vf30, $vf12\n\t" \
+        "sqc2 $vf30, 48(%1)\n\t" \
+        "vsub.xy $vf30, $vf12, $vf11\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 32(%1)\n\t" \
+        "vadd.xy $vf10, $vf12, $vf15\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 96(%1)\n\t" \
+        "sqc2 $vf30, 480(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.y $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 80(%1)\n\t" \
+        "sqc2 $vf26, 464(%1)\n\t" \
+        "vadd.xy $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 144(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.xy $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 128(%1)\n\t" \
+        "vadd.xy $vf10, $vf12, $vf17\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 192(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.x $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 176(%1)\n\t" \
+        "vadd.x $vf10, $vf12, $vf16\n\t" \
+        "vsub.y $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 240(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.x $vf30, $vf30, $vf23\n\t" \
+        "vsub.y $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 224(%1)\n\t" \
+        "vsub.xy $vf10, $vf12, $vf15\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 288(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.y $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 272(%1)\n\t" \
+        "vsub.xy $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 336(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.xy $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 320(%1)\n\t" \
+        "vsub.xy $vf10, $vf12, $vf17\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 384(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.x $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 368(%1)\n\t" \
+        "vsub.x $vf10, $vf12, $vf16\n\t" \
+        "vadd.y $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 432(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.x $vf30, $vf30, $vf23\n\t" \
+        "vadd.y $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 416(%1)\n\t" \
+        "sqc2 $vf12, 0(%2)\n\t" \
+        : : "r"(p), "r"(fan), "r"(depth) : "memory")
 
 void DRAW_FAN(P6Iter *it)
 {
     float local[4][4] __attribute__((aligned(16)));
     float projection[4][4] __attribute__((aligned(16)));
     FanParams p;
+    int depth[4] __attribute__((aligned(16)));
     P6Node *parent = it->cur, *child;
     FanNode *node;
     int group, i, db;
@@ -62,15 +232,6 @@ void DRAW_FAN(P6Iter *it)
     }
     if (!(it->done & 1)) return;
     node = (FanNode *)it->cur;
-    p.color.x = 160.0f;
-    p.color.y = p.color.z = 126.0f;
-    p.color.w = 128.0f;
-    p.center[0] = 1791.5f;
-    p.center[1] = 1839.5f;
-    p.center[2] = p.center[3] = (float)node->radius;
-    p.dimensions[0] = 512.0f;
-    p.dimensions[1] = 256.0f;
-    p.view = p.projection = D_01B00A80;
     local[0][1] = 0.0f;
     local[0][2] = 0.0f;
     local[0][3] = 0.0f;
@@ -80,173 +241,70 @@ void DRAW_FAN(P6Iter *it)
     local[2][0] = 0.0f;
     local[2][1] = 0.0f;
     local[2][3] = 0.0f;
+    p.color.x = 160.0f;
+    p.color.z = p.color.y = 126.0f;
+    p.color.w = 128.0f;
+    p.view = p.projection = D_01B00A80;
+    p.center[2] = p.center[3] = (float)node->radius;
+    p.center[0] = 1791.5f;
+    p.center[1] = 1839.5f;
+    p.dimensions[0] = 512.0f;
+    p.dimensions[1] = 256.0f;
     env = Sg_GetDBuffDC(&db);
     p.offset.x = 0;
     p.offset.y = FAN_OFFSET_Y;
     p.offset.z = 0;
     frame = (env->draw + (((u32)db + 1) & 1))->frame;
-    p.texture = 0x224000000UL | ((frame & 511) << 5) |
-        (((frame >> 16) & 63) << 14) | (((frame >> 24) & 63) << 20);
+    p.texture = ((frame & 511) << 5) | (((frame >> 16) & 63) << 14) | (((frame >> 24) & 63) << 20) |
+        (9UL << 26) | (8UL << 30);
+    p.clipped = 0;
     for (group = 0; group < 2; group++) {
         P6Vec *point = node->lists->points[group];
         for (i = 0; i < node->lists->count[group]; i++, point++) {
             u8 *base, *fan;
-            int flags, depth[4] __attribute__((aligned(16)));
-            local[0][0] = local[1][1] = local[2][2] = 1.0f;
+            int flags;
+            int z;
+            int *dp;
             func_002DCE08(local[3], D_01B00A40, point);
             func_002DD0B0(&p.position, local[3]);
+            local[0][0] = local[1][1] = local[2][2] = 1.0f;
             func_002DCE38(projection, D_01B00A80, local);
             base = D_01B00048;
+            FAN_SETUP(p.view, p.projection, &p);
             fan = base + 112;
-            VU0_LQC2(2, 0, p.view);
-            VU0_LQC2(31, 16, p.view);
-            VU0_OP("vadd.y $vf2, $vf0, $vf31");
-            VU0_LQC2(24, 64, &p);
-            VU0_OP("vdiv Q, $vf0w, $vf24z");
-            VU0_LQC2(4, 0, p.projection);
-            VU0_LQC2(5, 16, p.projection);
-            VU0_LQC2(6, 32, p.projection);
-            VU0_LQC2(7, 48, p.projection);
-            VU0_LQC2(11, 80, &p);
-            VU0_OP("vwaitq");
-            VU0_OP("vaddq.x $vf24, $vf0, Q");
-            VU0_OP("vdiv Q, $vf0w, $vf24w");
-            VU0_OP("vmove.x $vf15, $vf0");
-            VU0_OP("vaddw.y $vf15, $vf0, $vf11w");
-            VU0_OP("vaddz.x $vf17, $vf0, $vf11z");
-            VU0_OP("vmove.y $vf17, $vf0");
-            VU0_QMTC2(16, 0x3f3504f33f3504f3UL);
-            VU0_OP("vaddq.y $vf24, $vf0, Q");
-            VU0_OP("vmul.xy $vf16, $vf16, $vf2");
-            VU0_LQC2(1, 48, &p);
-            VU0_OP("vmul.xy $vf1, $vf2, $vf1");
-            VU0_OP("vmulz.xy $vf18, $vf2, $vf1z");
-            VU0_OP("vmulz.xy $vf19, $vf16, $vf1z");
-            VU0_OP("vmul.x $vf16, $vf16, $vf17");
-            VU0_OP("vmul.y $vf16, $vf16, $vf15");
-            VU0_OP("vmul.y $vf15, $vf15, $vf2");
-            VU0_OP("vmul.x $vf17, $vf17, $vf2");
-            VU0_QMTC2(28, 0x45800000);
-            VU0_OP("vaddx.y $vf28, $vf0, $vf28x");
-            VU0_OP("vaddw.z $vf26, $vf0, $vf0w");
-            VU0_LQC2(8, 0, &p);
-            VU0_OP("vmulax.xyzw ACC, $vf4, $vf8x");
-            VU0_OP("vmadday.xyzw ACC, $vf5, $vf8y");
-            VU0_OP("vmaddaz.xyzw ACC, $vf6, $vf8z");
-            VU0_OP("vmaddw.xyzw $vf12, $vf7, $vf8w");
-            VU0_OP("vdiv Q, $vf0w, $vf12w");
-            VU0_OP("vwaitq");
-            VU0_OP("vmulq.xyz $vf12, $vf12, Q");
-            VU0_OP("vmulq.y $vf15, $vf15, Q");
-            VU0_OP("vmulq.xy $vf16, $vf16, Q");
-            VU0_OP("vmulq.x $vf17, $vf17, Q");
-            VU0_OP("vmove.zw $vf10, $vf12");
-            VU0_OP("vsub.x $vf10, $vf12, $vf17");
-            VU0_OP("vsub.y $vf10, $vf12, $vf15");
-            VU0_OP("vadd.x $vf13, $vf17, $vf17");
-            VU0_OP("vadd.y $vf13, $vf15, $vf15");
-            VU0_OP("vsub.xy $vf13, $vf28, $vf13");
-            VU0_CTC2(16, 0);
-            VU0_OP("vsub.xyw $vf0, $vf10, $vf0");
-            VU0_OP("vsub.xy $vf0, $vf13, $vf10");
-            VU0_OP("vnop");
-            VU0_OP("vnop");
-            VU0_OP("vnop");
-            VU0_OP("vnop");
-            VU0_OP("vnop");
+            p.packet = fan;
+            FAN_PROJECT(&p);
             VU0_CFC2(flags, 16);
-            if (flags & 0x80) continue;
-            VU0_OP("vmulq.xy $vf22, $vf18, Q");
-            VU0_OP("vmulq.xy $vf23, $vf19, Q");
-            VU0_OP("vmulq.xy $vf31, $vf1, Q");
-            VU0_OP("vadd.xy $vf11, $vf11, $vf31");
-            VU0_LQC2(31, 16, &p);
-            VU0_OP("vftoi0.xyzw $vf31, $vf31");
-            VU0_SQC2(31, 16, fan);
-            VU0_OP("vsub.w $vf31, $vf0, $vf0");
-            VU0_SQC2(31, 64, fan);
-            VU0_SQC2(31, 112, fan);
-            VU0_SQC2(31, 160, fan);
-            VU0_SQC2(31, 208, fan);
-            VU0_SQC2(31, 256, fan);
-            VU0_SQC2(31, 304, fan);
-            VU0_SQC2(31, 352, fan);
-            VU0_SQC2(31, 400, fan);
-            VU0_SQC2(31, 448, fan);
-            VU0_OP("vftoi4.xyzw $vf30, $vf12");
-            VU0_SQC2(30, 48, fan);
-            VU0_OP("vsub.xy $vf30, $vf12, $vf11");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 32, fan);
-            VU0_OP("vadd.xy $vf10, $vf12, $vf15");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 96, fan);
-            VU0_SQC2(30, 480, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vadd.y $vf30, $vf30, $vf22");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 80, fan);
-            VU0_SQC2(26, 464, fan);
-            VU0_OP("vadd.xy $vf10, $vf12, $vf16");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 144, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vadd.xy $vf30, $vf30, $vf23");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 128, fan);
-            VU0_OP("vadd.xy $vf10, $vf12, $vf17");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 192, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vadd.x $vf30, $vf30, $vf22");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 176, fan);
-            VU0_OP("vadd.x $vf10, $vf12, $vf16");
-            VU0_OP("vsub.y $vf10, $vf12, $vf16");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 240, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vadd.x $vf30, $vf30, $vf23");
-            VU0_OP("vsub.y $vf30, $vf30, $vf23");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 224, fan);
-            VU0_OP("vsub.xy $vf10, $vf12, $vf15");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 288, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vsub.y $vf30, $vf30, $vf22");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 272, fan);
-            VU0_OP("vsub.xy $vf10, $vf12, $vf16");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 336, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vsub.xy $vf30, $vf30, $vf23");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 320, fan);
-            VU0_OP("vsub.xy $vf10, $vf12, $vf17");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 384, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vsub.x $vf30, $vf30, $vf22");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 368, fan);
-            VU0_OP("vsub.x $vf10, $vf12, $vf16");
-            VU0_OP("vadd.y $vf10, $vf12, $vf16");
-            VU0_OP("vftoi4.xyzw $vf30, $vf10");
-            VU0_SQC2(30, 432, fan);
-            VU0_OP("vsub.xy $vf30, $vf10, $vf11");
-            VU0_OP("vsub.x $vf30, $vf30, $vf23");
-            VU0_OP("vadd.y $vf30, $vf30, $vf23");
-            VU0_OP("vmul.xy $vf26, $vf30, $vf24");
-            VU0_SQC2(26, 416, fan);
-            VU0_SQC2(12, 0, depth);
-            *(unsigned long *)fan = 0x302ec0000000800aUL;
-            *(unsigned long *)(fan + 8) = 0x421;
-            {
-                unsigned long *tag = (unsigned long *)(D_01B00048 + 16);
-                u8 *end = base + 608;
-                tag[0] = 0x1000000000008005UL;
+            /* DEBT(FAKE): the address of depth is taken before the branch and copied inside it; the original
+             * block computed it unconditionally, which is what lets it be hoisted out of the loop. */
+            dp = depth;
+            flags &= 0x80;
+            if (flags == 0) {
+                int *dp2 = dp;
+                FAN_EMIT(&p, fan, dp2);
+                /* DEBT(FAKE): flags is also an input so that it stays live across the block; otherwise the
+                 * second mask below is copied into the delay slot of the branch around it. */
+                __asm__ volatile("add %0, $0, $0" : "=r"(flags) : "0"(flags));
+            }
+            MIPS_ASM_ANDI(flags, 0x80);
+            if (flags) {
+                flags = 0;
+            } else {
+                z = depth[2];
+                ((FanQw *)base)[7].ul64[0] = 0x302ec0000000800aUL;
+                p.packet = base + 608;
+                ((FanQw *)fan)->ul64[1] = 0x421;
+                p.depth = z;
+                flags = 1;
+            }
+            if (flags) {
+                unsigned long *start = (unsigned long *)D_01B00048;
+                unsigned long *tag;
+                u8 *end = p.packet;
+                start[2] = 0x1000000000008005UL;
+                tag = start + 2;
+                D_01B00048 = end;
+                p.packet = (u8 *)tag;
                 tag[1] = 14;
                 tag[2] = p.texture;
                 tag[3] = 6;
@@ -258,9 +316,7 @@ void DRAW_FAN(P6Iter *it)
                 tag[9] = 8;
                 tag[10] = 97;
                 tag[11] = 20;
-                base = D_01B00048;
-                D_01B00048 = end;
-                func_002B2AD8(base, (u32)(end - base) >> 4, depth[2] / 12288, 0);
+                func_002B2AD8(start, (u32)(end - (u8 *)start) >> 4, p.depth / 12288, 0);
             }
         }
     }
