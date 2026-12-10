@@ -199,6 +199,8 @@ void func_01B0B938(ArgB938 *arg)
     Node30 *p7400 = &D_01B07280[8];
     ComponentTransformNode *p7bb0 = &D_01B077C0[3];
     ComponentTransformNode *p7d00 = &D_01B077C0[4];
+    struct Pool *effectPool = &D_01B00D80;
+    struct Pool *secondaryPool = &D_01B01FE0;
     ParticleNode *p5130 = &D_01B05130;
     ParticleNode *p5190 = &D_01B05190;
     LinkedEffectNode *p51f0 = &D_01B051F0[0];
@@ -267,13 +269,13 @@ retry:
             m->linkedInit.link = p51f0;
             m50.linkedInit.parent = D_01B00D00;
             func_01B0F0D0(&m50.linkedInit);
-            func_00282060(&D_01B00D80, 1, 96);
-            func_00282060(&D_01B01FE0, 4, 64);
+            func_00282060(effectPool, 1, 96);
+            func_00282060(secondaryPool, 4, 64);
             m50.particle.node = p5130;
             m50.particle.p44 = p7140;
             m->particle.parent = &D_01B00D40;
             m50.particle.p4C = p5240;
-            m50.particle.pool = &D_01B00D80;
+            m50.particle.pool = effectPool;
             m50.particle.p40 = D_01B00860;
             m50.particle.p48 = p6be0;
             func_01B0EDC0(&m50.particle);
@@ -281,7 +283,7 @@ retry:
             m50.particle.node = p5190;
             m50.particle.p4C = p5240;
             m50.particle.p44 = p7140;
-            m50.particle.pool = &D_01B01FE0;
+            m50.particle.pool = secondaryPool;
             m50.particle.p40 = D_01B008B0;
             m50.particle.p48 = p6be0;
             func_01B0EDC0(&m50.particle);
