@@ -520,27 +520,32 @@ retry:
             s4->state = 51;
             /* fallthrough */
         case 51: {
-            Msg50 *m = &m50;
             u8 *parent = D_01B00D00;
             func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
             p7280->v.w = 0.0385f;
-            m50.animation.object = firstAnimation;
-            m50.animation.parent = &D_01B00D40;
-            m50.animation.transform = firstComponent;
-            m50.animation.resource = D_01B1B71C;
-            m50.animation.data = D_01B1B6F0;
-            m50.animation.index = 4;
-            func_01B19338(&m50.animation);
-            m50.resource.object = &D_01B09B30[0];
-            m50.resource.parent = parent;
-            m50.resource.source = &D_01B00AC0;
-            m->resource.target = p7140;
-            m->resource.resource = D_01B00848;
-            m50.resource.index = 2;
-            func_01B18AC8(&m50.resource);
+            {
+                AnimationNodeInit *message = &m50.animation;
+                message->object = firstAnimation;
+                message->parent = &D_01B00D40;
+                message->transform = firstComponent;
+                message->resource = D_01B1B71C;
+                message->data = D_01B1B6F0;
+                message->index = 4;
+                func_01B19338(message);
+            }
+            {
+                ResourceNodeInit *message = &m50.resource;
+                m50.resource.parent = parent;
+                m50.resource.source = &D_01B00AC0;
+                m50.resource.object = &D_01B09B30[0];
+                message->target = p7140;
+                message->resource = D_01B00848;
+                m50.resource.index = 2;
+                func_01B18AC8(message);
+            }
             m50.countdown.object = &D_01B09B30[0];
             m50.countdown.frames = 0;
             func_01B18A90(&m50.countdown);
