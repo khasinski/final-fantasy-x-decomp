@@ -611,21 +611,21 @@ retry:
             func_01B19388(&m94);
             {
                 AnimationNodeInit *message = &m50.animation;
-                message->object = p8fc0;
+                m50.animation.object = p8fc0;
                 message->parent = &D_01B00D40;
                 message->transform = p7bb0;
                 message->resource = D_01B1B71C;
-                message->data = D_01B1B6F0;
-                message->index = 0;
+                m50.animation.data = D_01B1B6F0;
+                m50.animation.index = 0;
                 func_01B19338(message);
             }
             {
                 ResourceNodeInit *message = &m50.resource;
                 message->object = &D_01B09B30[1];
-                message->parent = D_01B00D00;
-                message->source = p7bb0;
-                message->resource = D_01B00848;
-                message->index = 3;
+                m50.resource.parent = D_01B00D00;
+                m50.resource.source = p7bb0;
+                m50.resource.resource = D_01B00848;
+                m50.resource.index = 3;
                 message->target = D_01B00A30;
                 func_01B18AC8(message);
             }
