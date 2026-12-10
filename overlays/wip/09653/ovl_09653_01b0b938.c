@@ -644,15 +644,13 @@ retry:
                 m->blur.position = p7370;
                 m->blur.transform = &D_01B00AC0;
                 func_01B0F318(&m->blur);
-                p6e40->fade.currentColor[0] = 64.0f;
-                p6e40->fade.currentColor[1] = 64.0f;
-                p6e40->fade.currentColor[2] = 64.0f;
+                p6e40->fade.targetColor[3] = p6e40->fade.currentColor[0] =
+                    p6e40->fade.currentColor[1] = p6e40->fade.currentColor[2] =
+                    64.0f;
                 p6e40->fade.currentColor[3] = 0.0f;
-                p6e40->fade.targetColor[0] = 128.0f;
-                p6e40->fade.targetColor[1] = 128.0f;
-                p6e40->fade.targetColor[2] = 128.0f;
-                p6e40->fade.targetColor[3] = 64.0f;
                 p6e40->fade.currentScalar = 1.0f;
+                p6e40->fade.targetColor[0] = p6e40->fade.targetColor[1] =
+                    p6e40->fade.targetColor[2] = 128.0f;
                 p6e40->fade.targetScalar = 0.9f;
                 m->colorFade.object = p6e40;
                 m->colorFade.mode = 0;
@@ -666,14 +664,12 @@ retry:
         case 63:
             if (s4->w2C >= 30) {
                 Msg50 *m = &m50;
-                p6f40->current.r = 255.0f;
-                p6f40->current.g = 255.0f;
-                p6f40->current.b = 255.0f;
                 p6f40->current.a = 0.0f;
-                p6f40->target.r = 255.0f;
-                p6f40->target.g = 255.0f;
-                p6f40->target.b = 255.0f;
                 p6f40->target.a = 128.0f;
+                p6f40->target.r = p6f40->target.g =
+                    p6f40->target.b = p6f40->current.r =
+                    p6f40->current.g = p6f40->current.b =
+                    255.0f;
                 m->color.transition = p6f40;
                 m->color.step = 1.0f / 30.0f;
                 m->color.repetitions = 1;
