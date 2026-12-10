@@ -381,8 +381,8 @@ retry:
             m->p.p0 = p72b0;
             m->p.p4 = D_01B00D00;
             func_01B14B40(m);
-            m->transform.object = &D_01B077C0[1];
             m->transform.parent = D_01B00D00;
+            m->transform.object = &D_01B077C0[1];
             m->transform.componentData = &D_01B00AC0;
             p72b0->v.w = 0.03f;
             p72b0->v.x = 1.0f;
