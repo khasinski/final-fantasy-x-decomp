@@ -1,4 +1,5 @@
-/* Formation, staged effects and actor motion shared by overlays 09559, 09655, 09711 and 09712. */
+/* Formation, staged effects and actor motion shared by overlays 09559, 09655, 09711 and 09712.
+ * Build with -Btools/cc/ee-as-delay-r5900/: the stock assembler pads backward branches with nops. */
 #include "common.h"
 #include "vu0.h"
 #define SCENE_RESOURCE_READY D_01B00A1C
