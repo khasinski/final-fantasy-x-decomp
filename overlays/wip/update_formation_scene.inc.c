@@ -938,8 +938,9 @@ int UPDATE_FORMATION_SCENE(void)
                     Actor *a = SCENE_PARTY;
                     SCENE_CIRCLE_PARTY(a, 3, formationCenter, 0, 0x8000, sampleAngle(yaw) * 112.32000000000001);
                     for (i = 0; i < 3; i++, a++) {
-                        SCENE_TRAILS[i].position = SCENE_BEAMS[i].from = a->transform.position;
+                        SCENE_BEAMS[i].from = a->transform.position;
                         SCENE_BEAMS[i].to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.position;
+                        SCENE_TRAILS[i].position = a->transform.position;
                     }
                     if (t < 30) {
                         s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
