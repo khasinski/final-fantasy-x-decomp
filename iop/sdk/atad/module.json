@@ -1,0 +1,55 @@
+{
+  "module": "ATAD.IRX",
+  "units": [
+    {
+      "src": "psii.S"
+    },
+    {
+      "src": "atad.c"
+    },
+    {
+      "src": "exports.S"
+    },
+    {
+      "src": "dump.c"
+    },
+    {
+      "src": "xfer.c"
+    },
+    {
+      "src": "imports.S"
+    }
+  ],
+  "names": {
+    "atad_exp_0": "_start",
+    "atad_exp_2": "ata_shutdown",
+    "atad_exp_4": "ata_get_devinfo",
+    "atad_exp_5": "ata_reset_devices",
+    "atad_exp_6": "ata_io_start",
+    "atad_exp_7": "ata_io_finish",
+    "atad_exp_8": "ata_get_error",
+    "atad_exp_9": "ata_device_dma_transfer",
+    "atad_exp_10": "ata_device_sce_sec_set_password",
+    "atad_exp_11": "ata_device_sce_sec_unlock",
+    "atad_exp_12": "ata_device_sce_sec_erase",
+    "atad_exp_13": "ata_device_idle",
+    "atad_exp_14": "ata_device_sce_identify_drive",
+    "atad_exp_15": "ata_device_smart_get_status",
+    "stdio_4": "printf",
+    "stdio_6": "putchar",
+    "sysclib_14": "memset",
+    "loadcore_6": "RegisterLibraryEntries",
+    "thbase_33": "DelayThread",
+    "thbase_35": "SetAlarm",
+    "thbase_37": "CancelAlarm",
+    "thbase_39": "USec2SysClock",
+    "thevent_4": "CreateEventFlag",
+    "thevent_7": "iSetEventFlag",
+    "thevent_10": "WaitEventFlag",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr",
+    "dev9_4": "dev9RegisterIntrCb",
+    "dev9_5": "dev9DmaTransfer"
+  },
+  "align": 16
+}
