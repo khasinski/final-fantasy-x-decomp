@@ -232,7 +232,8 @@ static inline void call_15010_a(void *object, void *source) {
     SceneTranslationInit m;
     m.source = source;
     m.object = object;
-    m.parent = (P6Node *)D_01B00D00;
+    /* DEBT(ORDER): A volatile parent store keeps the argument move in the call delay slot. */
+    *(P6Node *volatile *)&m.parent = (P6Node *)D_01B00D00;
     func_01B15010(&m);
 }
 static inline void initialize_camera(void *object, void *parent, float distance)
