@@ -17,15 +17,6 @@ typedef struct {
     int count;
 } Group;
 typedef struct {
-    u8 hdr[0x20];
-    Actor actor;
-} Entry;
-typedef struct {
-    u8 pad[0x74];
-    int actor;
-    u8 rest[0x28];
-} Target;
-typedef struct {
     u8 node[0x20];
     float value[4];
 } VectorNode;
@@ -327,29 +318,25 @@ void func_01B02F90(Update *update)
     case 0: {
         Rotation *rotation;
         float *center;
-        Entry *entries = (Entry *)group;
-        Target *targets = (Target *)group;
-        int k;
         start_group(group, D_01B00C38, D_01B0085C, 16);
         start_actor(&D_01B01370, D_01B00C38, D_01B0085C, 0);
         func_01B02970(s->actorMotionTask, &D_01B01370);
         s->count = 0;
         for (i = 0; i < group->count; i++) {
-            if ((&group->actors[i])->actor == D_01B0085C)
+            if (group->actors[i].actor == D_01B0085C)
                 continue;
             for (j = 0; j < D_01B00860; j++)
                 if (group->actors[i].actor == D_01B00868[j])
                     goto found;
             continue;
         found:
-            k = s->count;
-            s->count = k + 1;
-            s->selected[k] = &group->actors[i];
+            s->selected[s->count] = &group->actors[i];
+            s->count++;
         }
         rotation = &s->rotation;
         angle = s->rotation.angle;
+        calc_center(s->center);
         center = s->center;
-        calc_center(center);
         s->center[3] = 1;
         s->center[1] = D_01B00864;
         call_func_01B0A0C8(&D_01B01410[1], D_01B00C38);
