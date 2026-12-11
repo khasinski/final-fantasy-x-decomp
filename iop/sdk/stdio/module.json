@@ -1,0 +1,32 @@
+{
+  "module": "STDIO",
+  "align": 16,
+  "units": [
+    {"src": "start.c"},
+    {"src": "exports.S"},
+    {"src": "printf.c"},
+    {"src": "fd.c"},
+    {"src": "imports.S"}
+  ],
+  "names": {
+    "stdio_exp_0": "_start",
+    "stdio_exp_1": "stdio_init",
+    "stdio_exp_4": "printf",
+    "stdio_exp_5": "getchar",
+    "stdio_exp_6": "putchar",
+    "stdio_exp_7": "puts",
+    "stdio_exp_8": "gets",
+    "stdio_exp_9": "fdprintf",
+    "stdio_exp_10": "fdgetc",
+    "stdio_exp_11": "fdputc",
+    "stdio_exp_12": "fdputs",
+    "stdio_exp_13": "fdgets",
+    "stdio_exp_14": "vfdprintf",
+    "loadcore_6": "RegisterLibraryEntries",
+    "sysclib_8": "look_ctype_table",
+    "sysclib_18": "prnt",
+    "ioman_6": "read",
+    "ioman_7": "write",
+    "ioman_22": "ioman_22"
+  }
+}

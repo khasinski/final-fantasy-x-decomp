@@ -1,0 +1,56 @@
+{
+  "module": "SIFMAN",
+  "align": 16,
+  "units": [
+    {
+      "src": "psii.S"
+    },
+    {
+      "src": "sifman.c"
+    },
+    {
+      "src": "tables.S"
+    }
+  ],
+  "names": {
+    "sifman_exp_0": "_start",
+    "sifman_exp_2": "sceSifDeinit",
+    "sifman_exp_4": "sceSifDma2Init",
+    "sifman_exp_5": "sceSifInit",
+    "sifman_exp_6": "sceSifSetDChain",
+    "sifman_exp_7": "sceSifSetDma",
+    "sifman_exp_8": "sceSifDmaStat",
+    "sifman_exp_9": "sceSifSetOneDma",
+    "sifman_exp_10": "sceSifSendSync",
+    "sifman_exp_11": "sceSifIsSending",
+    "sifman_exp_12": "sceSifDma0Transfer",
+    "sifman_exp_13": "sceSifDma0Sync",
+    "sifman_exp_14": "sceSifDma0Sending",
+    "sifman_exp_15": "sceSifDma1Transfer",
+    "sifman_exp_16": "sceSifDma1Sync",
+    "sifman_exp_17": "sceSifDma1Sending",
+    "sifman_exp_18": "sceSifDma2Transfer",
+    "sifman_exp_19": "sceSifDma2Sync",
+    "sifman_exp_20": "sceSifDma2Sending",
+    "sifman_exp_21": "sceSifGetMSFlag",
+    "sifman_exp_22": "sceSifSetMSFlag",
+    "sifman_exp_23": "sceSifGetSMFlag",
+    "sifman_exp_24": "sceSifSetSMFlag",
+    "sifman_exp_25": "sceSifGetMainAddr",
+    "sifman_exp_26": "sceSifGetSubAddr",
+    "sifman_exp_27": "sceSifSetSubAddr",
+    "sifman_exp_28": "sceSifIntrMain",
+    "sifman_exp_29": "sceSifCheckInit",
+    "sifman_exp_30": "sceSifSetDmaIntrHandler",
+    "sifman_exp_31": "sceSifResetDmaIntrHandler",
+    "sifman_exp_32": "sceSifSetDmaIntr",
+    "loadcore_6": "RegisterLibraryEntries",
+    "intrman_4": "RegisterIntrHandler",
+    "intrman_5": "ReleaseIntrHandler",
+    "intrman_6": "EnableIntr",
+    "intrman_7": "DisableIntr",
+    "intrman_9": "CpuEnableIntr",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "module": "TIMEMANI",
+  "align": 16,
+  "units": [
+    {"src": "psii.S"},
+    {"src": "timrman.c"},
+    {"src": "tables.S"}
+  ],
+  "names": {
+    "timrman_exp_0": "_start",
+    "timrman_exp_3": "GetTimersTable",
+    "timrman_exp_4": "AllocHardTimer",
+    "timrman_exp_5": "ReferHardTimer",
+    "timrman_exp_6": "FreeHardTimer",
+    "timrman_exp_7": "SetTimerMode",
+    "timrman_exp_8": "GetTimerStatus",
+    "timrman_exp_9": "SetTimerCounter",
+    "timrman_exp_10": "GetTimerCounter",
+    "timrman_exp_11": "SetTimerCompare",
+    "timrman_exp_12": "GetTimerCompare",
+    "timrman_exp_13": "SetHoldMode",
+    "timrman_exp_14": "GetHoldMode",
+    "timrman_exp_15": "GetHoldReg",
+    "timrman_exp_16": "GetHardTimerIntrCode",
+    "timrman_exp_17": "GetTimerMode",
+    "timrman_exp_20": "SetTimerHandler",
+    "timrman_exp_21": "SetOverflowHandler",
+    "timrman_exp_22": "SetupHardTimer",
+    "timrman_exp_23": "StartHardTimer",
+    "timrman_exp_24": "StopHardTimer",
+    "loadcore_6": "RegisterLibraryEntries",
+    "intrman_4": "RegisterIntrHandler",
+    "intrman_5": "ReleaseIntrHandler",
+    "intrman_6": "EnableIntr",
+    "intrman_7": "DisableIntr",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr",
+    "intrman_23": "QueryIntrContext"
+  }
+}
