@@ -83,15 +83,14 @@ static inline void load_vertex(Vertex *v) {
     do {                                                                                                     \
         load_uv(tri->uv[k]);                                                                                 \
         VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
-        VU0_SQC2(31, 0, out);                                                                                \
-        out++;                                                                                               \
-        out->q = color.q;                                                                                    \
-        out++;                                                                                               \
+        VU0_SQC2(31, 0, p);                                                                                \
+        p++;                                                                                               \
+        p->q = *(u_long128 *)color;                                                                                    \
+        p++;                                                                                               \
         VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
-        VU0_SQC2(31, 0, out);                                                                                \
-        out++;                                                                                               \
+        VU0_SQC2(31, 0, p);                                                                                \
+        p++;                                                                                               \
     } while (0)
-static inline Qword *bank(int n) { return (Qword *)(n ? 0x70002100 : 0x70000100); }
 #define LOAD_PROJECTION(m)                                                                                   \
     do {                                                                                                     \
         VU0_LQC2(10, 0, m);                                                                                  \
@@ -99,109 +98,143 @@ static inline Qword *bank(int n) { return (Qword *)(n ? 0x70002100 : 0x70000100)
         VU0_LQC2(12, 32, m);                                                                                 \
         VU0_LQC2(13, 48, m);                                                                                 \
     } while (0)
-int func_01B01AD0(Mesh *mesh, Particle *p, Matrix model, int alpha) {
+/* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
+ * projected and packed into the double-buffered scratchpad banks.  Returns the triangles drawn. */
+int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
+{
     Matrix screen, view, combined, identity, local;
-    Qword color, *setup = (Qword *)0x70000000, *base, *out;
-    int i, j, n = 0, which = 0, drawn = 0, left;
-    void *channel;
-    Group *group;
+    u32 color[4];
+    Group *grp;
+    Triangle *tri;
+    Qword *p;
+    Qword *pkt;
+    int i, j, k, next;
+    void *ch;
     Vertex *vertices;
+    int left, info, cnt, drawn;
+
     func_002DA610(0, 0);
-    setup[0].q = 0;
-    setup[0].w[0] = 0x70000002;
-    setup[1].q = 0;
-    setup[1].d[0] = 0x1000000000008001UL;
-    setup[1].d[1] = 14;
-    color.w[0] = color.w[1] = color.w[2] = 128;
-    color.w[3] = alpha;
-    for (i = 0; i < 2; i++) {
-        base = bank(i);
-        base->q = 0;
-        base->w[0] = 0x700000c8;
-        for (j = 0; j < 20; j++) {
-            out = base + 1 + 10 * j;
-            out->q = 0;
-            out->d[0] = 0x302dc00000008003UL;
-            out->d[1] = 0x412;
-            out[2].q = color.q;
-            out[5].q = color.q;
-            out[8].q = color.q;
+    p = (Qword *)0x70000000;
+    p->q = 0;
+    p->w[0] = 0x70000002;
+    p++;
+    p->q = 0;
+    p->d[0] = 0x1000000000008001ULL;
+    p->d[1] = 14;
+    color[0] = 128;
+    color[1] = 128;
+    color[2] = 128;
+    color[3] = alpha;
+
+    /* Prefill both scratchpad banks with the triangle GIF tags and the base color. */
+    for (i = 0; i < 2; i = next) {
+        next = i + 1;
+        p = (Qword *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
+        p->q = 0;
+        p->w[0] = 0x700000C8;
+        p++;
+        for (k = 19; k >= 0; k--) {
+            p->q = 0;
+            p->d[0] = 0x302DC00000008003ULL;
+            p->d[1] = 0x412;
+            p[2].q = *(u_long128 *)color;
+            p[5].q = *(u_long128 *)color;
+            p[8].q = *(u_long128 *)color;
+            p += 10;
         }
     }
-    channel = func_002DB6D8(2);
+
+    info = 0;
+    ch = func_002DB6D8(2);
+    cnt = 0;
     func_01B04988(screen, view);
     func_002DD128(identity);
-    VU0_CTC2(21, 0x437f0000);
-    VU0_OP("vsub.xyzw $vf21,$vf0,$vf0");
-    VU0_QMTC2(20, 0x4580000045800000UL);
-    group = (Group *)((u8 *)mesh + mesh->groups);
+    {
+        /* DEBT(REG): retail builds I = 255.0f in a3. */
+        register u32 unit __asm__("$7") = 0x437F0000;
+        VU0_CTC2(21, unit);
+    }
+    VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
+    {
+        /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
+        register unsigned long guard __asm__("$7") = 0x4580000045800000ULL;
+        VU0_QMTC2(20, guard);
+    }
+    grp = (Group *)((u8 *)mesh + mesh->groups);
     vertices = (Vertex *)((u8 *)mesh + mesh->vertices);
-    base = bank(0);
-    out = base + 1;
+    pkt = (Qword *)0x70000100;
+    p = (Qword *)0x70000110;
+    drawn = 0;
     multiply_matrix(combined, view, model);
     multiply_matrix(combined, screen, combined);
     LOAD_PROJECTION(combined);
-    for (left = mesh->count; left > 0;) {
-        Triangle *tri = (Triangle *)(group + 1);
-        setup[2].d[0] = group->tex0[0] | ((unsigned long)group->tex0[1] << 32);
-        setup[2].d[1] = 6;
+    for (left = mesh->count; left > 0; left -= grp->count, grp = (Group *)tri) {
+        {
+            Qword *q = (Qword *)0x70000020;
+            q->d[0] = ((unsigned long)grp->tex0[1] << 32) | grp->tex0[0];
+            q->d[1] = 6;
+        }
+        tri = (Triangle *)(grp + 1);
         func_002DA610(0, 0);
-        func_002DBA28(channel, 0xf0000000);
-        if (group->type == 2)
-            for (j = 0; j < group->count; j++, p++, tri++) {
-                if (p->remaining <= 0)
+        func_002DBA28(ch, 0xF0000000);
+        if (grp->type == 2) {
+            for (j = 0; j < grp->count; j++, part++, tri++) {
+                if (part->remaining <= 0) {
                     continue;
-                p->remaining--;
-                color.w[3] = (int)((unsigned)alpha * p->remaining) / p->lifetime;
-                add_xyz(p->velocity, p->velocity, p->acceleration);
-                add_xyz(p->offset, p->offset, p->velocity);
-                add_xyz(p->spin, p->spin, p->damping);
-                add_xyz(p->angles, p->angles, p->spin);
-                /* Retail applies spin a second time to X and Y, then wraps each angle once. */
-                p->angles[0] = wrap_angle(p->angles[0] + p->spin[0]);
-                p->angles[1] = wrap_angle(p->angles[1] + p->spin[1]);
-                func_002DD318(local, identity, p->angles[1]);
-                func_002DD270(local, local, p->angles[0]);
-                add_xyz(local[3], p->center, p->offset);
+                }
+                part->remaining--;
+                color[3] = alpha * part->remaining / part->lifetime;
+                add_xyz(part->velocity, part->velocity, part->acceleration);
+                add_xyz(part->offset, part->offset, part->velocity);
+                add_xyz(part->spin, part->spin, part->damping);
+                add_xyz(part->angles, part->angles, part->spin);
+                part->angles[0] = wrap_angle(part->angles[0] + part->spin[0]);
+                part->angles[1] = wrap_angle(part->angles[1] + part->spin[1]);
+                func_002DD318(local, identity, part->angles[1]);
+                func_002DD270(local, local, part->angles[0]);
+                add_xyz(local[3], part->center, part->offset);
                 multiply_matrix(local, combined, local);
                 LOAD_PROJECTION(local);
-                VU0_LQC2(19, 0, p->center);
+                VU0_LQC2(19, 0, part->center);
                 PROJECT(0, 22);
                 PROJECT(1, 23);
                 PROJECT(2, 24);
-                if (clip_status() & 192)
+                if (clip_status() & 0xC0) {
                     continue;
-                out++;
+                }
+                p++;
                 EMIT(0, 22);
                 EMIT(1, 23);
                 EMIT(2, 24);
-                if (++n == 20) {
-                    func_002DA610(0, 0);
-                    func_002DBA28(channel, (u32)base | 0x80000000);
-                    which ^= 1;
-                    base = bank(which);
-                    base->q = 0;
-                    base->w[0] = 0x700000c8;
-                    out = base + 1;
-                    n = 0;
-                    drawn += 20;
+                if (++cnt < 20) {
+                    continue;
                 }
+                func_002DA610(0, 0);
+                func_002DBA28(ch, (u32)pkt | 0x80000000);
+                info ^= 1;
+                p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                pkt = p;
+                p->q = 0;
+                p->w[0] = 0x700000C8;
+                cnt = 0;
+                p++;
+                drawn += 20;
             }
-        if (n) {
-            base->q = 0;
-            base->w[0] = 0x70000000 | n * 10;
-            drawn += n;
-            func_002DA610(0, 0);
-            func_002DBA28(channel, (u32)base | 0x80000000);
-            which ^= 1;
-            base = bank(which);
-            base->q = 0;
-            base->w[0] = 0x700000c8;
-            out = base + 1;
-            n = 0;
         }
-        left -= group->count;
-        group = (Group *)tri;
+        if (cnt != 0) {
+            pkt->q = 0;
+            pkt->w[0] = (cnt * 10) | 0x70000000;
+            info ^= 1;
+            drawn += cnt;
+            p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+            cnt = 0;
+            func_002DA610(0, 0);
+            func_002DBA28(ch, (u32)pkt | 0x80000000);
+            pkt = p;
+            p->q = 0;
+            p->w[0] = 0x700000C8;
+            p++;
+        }
     }
     func_002DA610(0, 0);
     return drawn;
