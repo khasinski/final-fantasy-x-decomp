@@ -769,10 +769,12 @@ retry:
             u8 *pos4610 = D_01B04610;
             P6Node30 *base = &D_01B04DC0[0];
             ComponentTransformNode *xf = &D_01B05210[2];
-            P6RotNode30 *rot = &D_01B05180;
+            /* DEBT(REG): The original gives the rotation s1 and the first scale s3; local
+             * allocation here ranks the short-lived scale above the rotation. */
+            register P6RotNode30 *rot __asm__("$17") = &D_01B05180;
             AnimationNode *particle = &D_01B061D0[2];
             P6Node *f70;
-            P6Node30 *scale;
+            register P6Node30 *scale __asm__("$19");
             P6Node30 *scale2;
             ComponentTransformNode *d30;
             AnimationNode *trail;
