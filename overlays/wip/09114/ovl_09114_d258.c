@@ -1257,42 +1257,43 @@ retry:
     case 92:
         if (s8->stateFrames >= 32) {
             s32 i;
-            s32 *b78 = D_01B00B78;
-            AnimationNode *particleCursor = &D_01B061D0[5];
-            ComponentTransformNode *p5c90 = &D_01B05210[8];
+            Msg60 *command;
+            ComponentTransformNode *p5c90;
             P6Node30 *p4f40 = &D_01B04DC0[8];
-            P6Node30 *position = &p4f70[3];
             ((Msg_p *)&m60)->p0 = p4f40;
-            ((Msg_p *)&m60)->p4 = &D_01B00F70;
-            func_01B17A08(&m60);
+            command = &m60;
+            ((Msg_p *)command)->p4 = &D_01B00F70;
+            func_01B17A08(command);
             p4f40->v.z = 1.0f;
             p4f40->v.w = 0.05f;
             p4f40->v.y = 1.0f;
             p4f40->v.x = 1.0f;
-            for (i = 0; i < 2; i++, b78++, position++, particleCursor++, p5c90++) {
-                ((Msg_p *)&m60)->p0 = position;
-                ((Msg_p *)&m60)->p4 = &D_01B00F70;
-                func_01B17A08(&m60);
-                ((Msg_wp *)&m60)->p8 = &position->v;
-                ((Msg_wp *)&m60)->w4 = *b78;
+            p5c90 = &D_01B05210[8];
+            for (i = 0; i < 2; i++) {
+                ((Msg_p *)&m60)->p0 = (&D_01B04DC0[12 + i]);
+                ((Msg_p *)command)->p4 = &D_01B00F70;
+                func_01B17A08(command);
+                ((Msg_wp *)&m60)->p8 = &(&D_01B04DC0[12 + i])->v;
+                ((Msg_wp *)&m60)->w4 = D_01B00B78[i];
                 ((Msg_wp *)&m60)->p0 = p4b90;
-                func_01B13AA8(&m60);
-                position->v.w = 1.0f;
+                func_01B13AA8(command);
+                (&D_01B04DC0[12 + i])->v.w = 1.0f;
                 ((ComponentTransformInit *)&m60)->object = p5c90;
-                ((ComponentTransformInit *)&m60)->position = position;
-                ((ComponentTransformInit *)&m60)->parent = &D_01B00F70;
-                ((ComponentTransformInit *)&m60)->componentData = &D_01B00D30;
-                ((ComponentTransformInit *)&m60)->rotation = D_01B00D00;
+                ((ComponentTransformInit *)&m60)->position = (&D_01B04DC0[12 + i]);
+                ((ComponentTransformInit *)command)->parent = &D_01B00F70;
+                ((ComponentTransformInit *)command)->componentData = &D_01B00D30;
+                ((ComponentTransformInit *)command)->rotation = D_01B00D00;
                 ((ComponentTransformInit *)&m60)->scale = p4f40;
-                func_01B197B8(&m60.component);
+                func_01B197B8(&command->component);
                 p5c90->state = 1;
                 ((AnimationNodeInit *)&m60)->transform = p5c90;
-                ((AnimationNodeInit *)&m60)->object = particleCursor;
+                ((AnimationNodeInit *)&m60)->object = &D_01B061D0[5 + i];
                 ((AnimationNodeInit *)&m60)->resource = D_01B1EB7C;
-                ((AnimationNodeInit *)&m60)->parent = &D_01B00FB0;
-                ((AnimationNodeInit *)&m60)->data = D_01B1EB50;
-                ((AnimationNodeInit *)&m60)->index = 5;
-                func_01B1C790(&m60.particle);
+                ((AnimationNodeInit *)command)->parent = &D_01B00FB0;
+                ((AnimationNodeInit *)command)->data = D_01B1EB50;
+                ((AnimationNodeInit *)command)->index = 5;
+                func_01B1C790(&command->particle);
+                p5c90++;
             }
             s8->stateFrames = 0;
             s8->state++;
