@@ -253,8 +253,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
         multiply_matrix(transform, lit, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
-            u64 groupTex = grp->tex0[0] | ((u64)grp->tex0[1] << 32);
-
+            tex = grp->tex0[0] | ((u64)grp->tex0[1] << 32);
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
@@ -271,7 +270,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
                         }
                     }
                     p += 2;
-                    p->d[0] = groupTex;
+                    p->d[0] = tex;
                     p++;
                     q = p + 11;
                     WRITE_VERTEX(22, 0);
