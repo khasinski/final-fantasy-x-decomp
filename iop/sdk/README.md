@@ -15,7 +15,12 @@ python3 iop/sdk/verify_sdk.py                  # all modules (inside the ffx-dec
 python3 iop/sdk/verify_sdk.py EESYNC --diff
 python3 iop/sdk/verify_sdk.py --extract        # build/iopsdk/<MODULE>.irx from the ISO (host)
 python3 iop/sdk/verify_sdk.py --gen-tables EESYNC 0x190 > iop/sdk/eesync/tables.S
+python3 iop/sdk/verify_sdk.py --gen-tables ATAD.IRX 0x1a30:0x1a90   # a table between two code units
 ```
+
+Sony's objects have `.text` aligned to 16 bytes, so every source unit starts on a 16-byte boundary (an `incbin`
+range continues where the previous unit ended; `"align"` in a unit overrides the default). `"cflags"` in a unit
+replaces the default `-O2 -G0`.
 
 The `.data` section starts with an SDK build tag such as `"PsIIeesync  2340"`. The `ModuleInfo` record that
 the IOP loader reads, `{name, version}`, is defined in C.
