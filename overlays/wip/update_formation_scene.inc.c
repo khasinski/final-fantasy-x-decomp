@@ -1195,12 +1195,13 @@ int UPDATE_FORMATION_SCENE(void)
         Actor *actor;
         if (!SCENE_FINALE_STARTED) {
             int i;
+            Actor *p;
             SCENE_FINALE_STARTED = 1;
             SCENE_SELECT_VIEW(0);
             func_002DD0B0(formationCenter, SCENE_ORIGINAL_CENTER);
-            for (i = 0; i < 3; i++) {
-                SCENE_PARTY[i].yaw = SCENE_PARTY[0].yaw;
-                SCENE_PARTY[i].transform.position = SCENE_FORMATION_ORIGIN.position;
+            for (i = 0, p = SCENE_PARTY; i < 3; i++, p++) {
+                p->yaw = SCENE_PARTY[0].yaw;
+                p->transform.position = SCENE_FORMATION_ORIGIN.position;
             }
             offset[0] = 9.5f;
             offset[1] = 0;
