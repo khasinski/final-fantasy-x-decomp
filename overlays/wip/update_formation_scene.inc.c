@@ -141,13 +141,15 @@ extern float func_001ACED8(void);
     graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 5, on); \
     graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 6, on); \
     graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 7, on)
-/* The storm's spent ascent objects are freed through a real (inlined) call; every other reset is expanded in place. */
-static inline void freeParticle(u8 *obj)
-{
-    D_006A3924 = SCENE_PARTICLE_ENV;
-    _pppAllFreePObject(obj);
-    *(u16 *)(obj + 0x1e) = 0;
-}
+/* Frees one of the storm's flight or ascent objects: the object address is taken after the environment store. */
+#define freeParticle(object) \
+    { \
+        u8 *obj; \
+        D_006A3924 = SCENE_PARTICLE_ENV; \
+        obj = (object); \
+        _pppAllFreePObject(obj); \
+        *(u16 *)(obj + 0x1e) = 0; \
+    }
 #define resetParticle(obj) \
     { \
         D_006A3924 = SCENE_PARTICLE_ENV; \
