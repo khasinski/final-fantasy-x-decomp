@@ -1330,8 +1330,8 @@ retry:
                 message->parent = &D_01B00F70;
                 message->source = p5210;
                 message->target = D_01B00CA0;
-                message->resource = D_01B00960;
                 message->index = 4;
+                message->resource = D_01B00960;
                 message->object = effect;
                 func_01B1BF20(message);
             }
