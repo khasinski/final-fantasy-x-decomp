@@ -527,7 +527,7 @@ dispatch:
             command.component.n1 = rotation;
             command.component.n2 = particleScale;
             func_01B18FB0(&message->component);
-            prepareSceneParticle(&message->particle, particleObject3, particleTransform3, 8);
+            prepareSceneParticle(&command.particle, particleObject3, particleTransform3, 8);
             func_01B1BF88(&message->particle);
             object->state = 0x14U;
             goto dispatch;
