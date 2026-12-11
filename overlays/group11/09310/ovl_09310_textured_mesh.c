@@ -5,4 +5,4 @@
 #define MATERIAL_RED 64
 #define MATERIAL_GREEN 64
 #define MATERIAL_UV_SCALE 0.5f
-#include "../draw_animated_uv_mesh.inc.c"
+#include "../../draw_animated_uv_mesh.inc.c"
