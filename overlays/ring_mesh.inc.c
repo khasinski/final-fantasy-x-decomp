@@ -54,7 +54,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int n;
     int q;
     int w;
-    register float r __asm__("$f8"); /* DEBT(REG): the shared radius accumulator lives in $f8 throughout */
+    float r;
     float dr;
     float ang;
     float t;
@@ -69,7 +69,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float horizontalExtent;
     float y0;
     float y1;
-    float sc;
+    register float sc __asm__("$f9"); /* DEBT(REG): the texture scale lives in $f9 */
     float s0;
     float c0;
     float s1;
@@ -144,8 +144,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         }
         k += 0x200;
         cs = eff_sin_t[k];
-        sc = cs * cs;
-        VU0_SQRT(cs, sc);
+        f = cs * cs;
+        VU0_SQRT(cs, f);
         /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
         __asm__ volatile("" : : "f"(cs));
         for (j = 32; j >= 0; j--) {
@@ -236,10 +236,16 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (y1 < 0.0f) {
         y1 = 0.0f - y1;
     }
-    x0 = (x0 + horizontalExtent) / (s1 + s1);
     y0 = (y0 + y1) / (s1 + s1);
+    x0 = (x0 + horizontalExtent) / (s1 + s1);
 #ifdef RING_MESH_TWIST
-    sc = rg->scale * (1.0f / 256.0f);
+    {
+        register float k __asm__("$f0"); /* DEBT(REG) */
+        register float l __asm__("$f1"); /* DEBT(REG) */
+        l = rg->scale;
+        k = 1.0f / 256.0f;
+        sc = l * k;
+    }
 #else
     sc = 1.0f;
 #endif
