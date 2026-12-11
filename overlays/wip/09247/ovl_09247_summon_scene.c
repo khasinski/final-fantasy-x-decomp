@@ -10,7 +10,7 @@ typedef struct {
     u8 rest[0x18];
     int motionMode;
     u8 tail[0x2c];
-} Actor;
+} __attribute__((aligned(16))) Actor;
 typedef struct {
     u8 node[0x20];
     Actor actors[8];
