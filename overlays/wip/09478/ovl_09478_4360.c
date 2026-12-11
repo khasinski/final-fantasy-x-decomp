@@ -250,7 +250,6 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     transform[3][2] = 0.0f;
     transform[3][3] = 1.0f;
     ORIGIN_POINT(transform, model[3]);
-    __asm__ volatile("" : : "r"(vertices));
     multiply_matrix(transform, transform, *entry->matrix);
     LOAD_ROWS(5, 6, 7, 8, transform);
     v[0] = 128.0f;
