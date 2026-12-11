@@ -1,11 +1,11 @@
-#include "../../scene_translation.h"
-#include "../../character_node_init.h"
-#include "../../effect_character.h"
-#include "../../model_light_fade.h"
-#include "../../camera_commands.h"
+#include "scene_translation.h"
+#include "character_node_init.h"
+#include "effect_character.h"
+#include "model_light_fade.h"
+#include "camera_commands.h"
 #define TARGET_GROUP_HEIGHT_OFFSET
-#include "../../target_group.h"
-#include "../../particle_tracker.h"
+#include "target_group.h"
+#include "particle_tracker.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -143,7 +143,7 @@ static inline void call_15010_v(SceneTranslation *node, void *parent, ComponentT
     SceneTranslationInit m;
     m.object = node;
     /* DEBT(ORDER): Store the parent before the source in this constructor call. */
-    *(P6Node *volatile *)&m.parent = parent;
+    m.parent = parent;
     m.source = source;
     func_01B15010(&m);
 }
@@ -157,8 +157,8 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
                                         SceneVectorNode *position, Obj7760Elem *rotation, void *scale)
 {
     ComponentTransformInit command;
-    command.parent = parent;
     command.position = position;
+    command.parent = parent;
     command.object = object;
     command.scale = scale;
     command.componentData = componentData;
@@ -173,10 +173,11 @@ static inline void initModelLight(ModelLight *object, struct P6Node *parent) {
 }
 static inline void call_13fb8(void *p0, void *p4, float f8) {
     MsgF1 message;
+    MsgF1 *mp = &message;
     message.p0 = p0;
     message.p4 = p4;
-    message.f8 = f8;
-    func_01B13FB8(&message);
+    mp->f8 = f8;
+    func_01B13FB8(mp);
 }
 static inline void initialize_target_group(TargetGroup *group, void *parent, s32 sourceId, s32 groupArg, u8 flags, float heightOffset) {
     TargetGroupInit message;
@@ -397,7 +398,7 @@ void func_01B0B008(ArgB008 *s0)
         p6d40->color[2] = 0.5f;
         p6d40->color[1] = 0.5f;
         p6d40->color[0] = 0.5f;
-        call_13fb8(p6d40, 0, f1_0);
+        call_13fb8(p6d40, 0, 1.0f);
         initialize_target_group(p5450, D_01B00D20, D_01B0090C, 0, 0, -112.0f);
         func_01B0ACA8(D_01B09BD8, p5450);
         call_0d3c0(p6e00, D_01B00D20, p5450);
@@ -427,17 +428,17 @@ void func_01B0B008(ArgB008 *s0)
         call_15010(p7230, D_01B00D20, p7fa0);
         {
             /* DEBT(ORDER): Load the source x coordinate before y and z. */
-            float f2 = *(volatile float *)&p7430->vector[0];
+            float f2 = p7430->vector[0];
             /* DEBT(ORDER): Load y before z and before storing the destination. */
-            float f0 = *(volatile float *)&p7430->vector[1];
+            float f0 = p7430->vector[1];
             /* DEBT(ORDER): Finish the source loads before copying the three coordinates. */
-            float f1 = *(volatile float *)&p7430->vector[2];
+            float f1 = p7430->vector[2];
             /* DEBT(ORDER): Write the copied first coordinate before the other two. */
-            *(float volatile *)&p7230->translation[0] = f2;
+            p7230->translation[0] = f2;
             /* DEBT(ORDER): Keep the copied second coordinate between the first and third stores. */
-            *(float volatile *)&p7230->translation[1] = f0;
+            p7230->translation[1] = f0;
             /* DEBT(ORDER): Complete the copied vector before calling 15010. */
-            *(float volatile *)&p7230->translation[2] = f1;
+            p7230->translation[2] = f1;
         }
         call_15010_v(p71e0, D_01B00D20, p80f0);
         p71e0->translation[0] = 0.0f;
@@ -548,7 +549,7 @@ next_chr:
         func_002DD0B0(f80, p6e00 + 0x20);
         call_10f60_p(p70a0, vec40);
         p7230->translation[1] = vec40[1] - 20.0f;
-        func_002DCF48(mat00, p7fa0->matrix);
+        func_002DCF48(mat00, (p80f0 - 1)->matrix);
         func_002DCE08(p7430->vector, mat00, f80);
         p7790->w20 = 0x2000;
         p7790->w24 = -0x1000;
