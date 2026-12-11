@@ -91,10 +91,32 @@ extern float func_001ACED8(void);
 extern void *op1_md_draw(Model *, ModelDraw *);
 extern void *func_002CD590(void *, SpriteDraw *);
 
-void MODEL_EMITTER_DRAW(P6Iter *it)
+static inline void visit_attachment(P6Node *node, u8 mark)
+{
+    P6Iter visit;
+    visit.cur = node;
+    visit.mark = mark;
+    VISIT_ATTACHMENT(&visit);
+}
+static inline void visit_trail(P6Node *node, u8 mark)
+{
+    P6Iter visit;
+    visit.cur = node;
+    visit.mark = mark;
+    VISIT_TRAIL(&visit);
+}
+
+static inline void random_rotation(Matrix m)
+{
+    u32 angles[4];
+    angles[0] = func_001ACEA0();
+    angles[1] = func_001ACEA0();
+    ROTATIONS[0](m, angles);
+}
+
+static inline void draw_emitter(P6Iter *it)
 {
     Emitter *e;
-    P6Node *parent = it->cur, *child;
     TrailQuery query;
     P6Vec unusedQ[3];
     Matrix world;
@@ -102,14 +124,6 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     P6Vec position, tip;
     P6Vec unusedT;
     ModelDraw modelDraw;
-    union {
-        P6Iter visit;
-        u32 angles[4];
-    } scratch;
-    struct {
-        Matrix effect, local, projected;
-    } matrices;
-    SpriteDraw spriteDraw;
     TrailAttachment *trail;
     Animation *animation;
     float opacity;
@@ -117,31 +131,11 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     P6Vec *p, *v;
     FrameState *state;
 
-    if (parent->mark == it->mark)
-        it->done = 0;
-    else {
-        for (child = parent->last; child != parent;) {
-            it->cur = child;
-            child = child->prev;
-            it->cur->vt->fn[7](it);
-        }
-        it->cur = parent;
-        parent->mark = it->mark;
-        it->done = 1;
-    }
-    if (!(it->done & 1))
-        return;
     e = (Emitter *)it->cur;
     opacity = e->opacity;
-    scratch.visit.cur = (P6Node *)e->root;
-    scratch.visit.mark = it->mark;
-    VISIT_ATTACHMENT(&scratch.visit);
-    scratch.visit.cur = (P6Node *)e->trail;
-    scratch.visit.mark = it->mark;
-    VISIT_TRAIL(&scratch.visit);
-    scratch.visit.cur = (P6Node *)e->tip;
-    scratch.visit.mark = it->mark;
-    VISIT_ATTACHMENT(&scratch.visit);
+    visit_attachment((P6Node *)e->root, it->mark);
+    visit_trail((P6Node *)e->trail, it->mark);
+    visit_attachment((P6Node *)e->tip, it->mark);
     e = (Emitter *)it->cur;
     trail = e->trail;
     query.ring = &trail->ring;
@@ -152,11 +146,8 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     func_002DCE38(world, D_01B00A00, e->root->transform);
     if (trail->enabled) {
         Model *m;
-        /* Entry zero also reads angles[2]. Retail reuses the iterator storage
-         * and writes only the first two angles, leaving the third word as-is. */
-        scratch.angles[0] = func_001ACEA0();
-        scratch.angles[1] = func_001ACEA0();
-        ROTATIONS[0](matrices.effect, scratch.angles);
+        struct { Matrix effect; } matrices;
+        random_rotation(matrices.effect);
         func_002DCE38(matrices.effect, matrices.effect, e->root->transform);
         func_002DD068(matrices.effect[0], matrices.effect[0], 0.0004f);
         func_002DD068(matrices.effect[1], matrices.effect[1], 0.0004f);
@@ -189,6 +180,9 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     UPDATE_EMITTER(e, 0);
     if (!trail->enabled)
         return;
+    {
+    struct { Matrix local, projected; } matrices;
+    SpriteDraw spriteDraw;
     animation = e->sprite;
     p = e->positions;
     v = e->velocities;
@@ -270,4 +264,25 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         }
     }
     D_01B00048 = spriteDraw.packet;
+}
+}
+
+void MODEL_EMITTER_DRAW(P6Iter *it)
+{
+    P6Node *parent = it->cur, *child;
+
+    if (parent->mark == it->mark)
+        it->done = 0;
+    else {
+        for (child = parent->last; child != parent;) {
+            it->cur = child;
+            child = child->prev;
+            it->cur->vt->fn[7](it);
+        }
+        it->cur = parent;
+        parent->mark = it->mark;
+        it->done = 1;
+    }
+    if (it->done & 1)
+        draw_emitter(it);
 }
