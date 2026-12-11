@@ -259,17 +259,17 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         j = 0;
     sector:
         q = k + j;
-        /* DEBT(ORDER): volatile keeps the retail index store order (normal 0, vertices, normals 1-3). */
-        ((volatile P2Prim *)pr)->normal[0] = q;
-        ((volatile P2Prim *)pr)->vertex[0] = q;
-        ((volatile P2Prim *)pr)->vertex[1] = q + 1;
-        ((volatile P2Prim *)pr)->vertex[2] = q + 33;
-        ((volatile P2Prim *)pr)->vertex[3] = q + 34;
-        ((volatile P2Prim *)pr)->normal[1] = q + 1;
-        ((volatile P2Prim *)pr)->normal[2] = q + 33;
-        ((volatile P2Prim *)pr)->normal[3] = q + 34;
-        col = 0x808080;
+        pr->vertex[0] = pr->normal[0] = q;
+        pr->vertex[1] = q + 1;
+        pr->vertex[2] = q + 33;
+        pr->vertex[3] = q + 34;
+        pr->normal[1] = q + 1;
+        pr->normal[2] = q + 33;
+        pr->normal[3] = q + 34;
         q = 128 - j * 4;
+        /* DEBT(ORDER): retail builds the discarded alpha color only after the index stores. */
+        __asm__ volatile("" ::: "memory");
+        col = 0x808080;
         col |= (u64)(u8)q << 24;
         /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
         __asm__ volatile("" : : "r"(col));
