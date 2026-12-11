@@ -369,8 +369,11 @@ void func_01B02F90(Update *update)
         }
         break;
     case 10:
-        for (i = 15; i >= 0; i--)
-            D_01B0F790[i].state = 20000;
+        {
+            int st = 20000;
+            for (i = 15; i >= 0; i--)
+                D_01B0F790[i].state = st;
+        }
         s->remaining = 12;
         s->delay = 0;
         s->state++;
