@@ -218,23 +218,13 @@ extern int SCENE_FLIGHT_ARMED, SCENE_FLIGHT_STEP, SCENE_FLIGHT_ELAPSED, SCENE_FL
 extern void op_spline_xyz_table(void *, void *, int), op_spline_xyz(void *, void *, void *, int, float);
 
 extern s16 SCENE_GATHER_FRAME;
-/* DEBT(TYPE): the VU0 square root takes and returns the raw float bits in a GPR. */
-typedef union {
-    float f;
-    int bits;
-} FloatBits;
-static inline float sqrtBits(float x)
-{
-    FloatBits v;
-    v.f = x;
-    /* DEBT(ORDER): VU0 square root as in VU0_ABM_SQRT, with a memory clobber so
-     * memory reads keep the retail order around the block. */
-    __asm__ volatile("qmtc2.ni %1, $vf2\n\t.word 0x4A0203BD\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2.ni %0, $vf2"
-                     : "=r"(v.bits)
-                     : "r"(v.bits)
-                     : "memory");
-    return v.f;
-}
+/* VU0 square root of a float, as in VU0_ABM_SQRT; the float goes through a GPR in both directions.
+ * DEBT(ORDER): memory clobber so memory reads keep the retail order around the block. */
+#define SQRT_FLOAT(r, x) \
+    __asm__ volatile("qmtc2.ni %1, $vf2\n\t.word 0x4A0203BD\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2.ni %0, $vf2" \
+                     : "=r"(r) \
+                     : "r"(x) \
+                     : "memory")
 extern s16 SCENE_GATHER_STARTED;
 extern int SCENE_GATHER_SOUND, SCENE_GATHER_EFFECTS[3];
 extern u8 SCENE_GATHER_SCRIPT[], SCENE_GATHER_SCALE_EFFECT[];
@@ -486,8 +476,10 @@ int UPDATE_FORMATION_SCENE(void)
             ratio = SCENE_FRAME_RATIO((s16)SCENE_GATHER_FRAME - 205, 60);
             if (!(s16)SCENE_GATHER_FRAME)
                 op_oef2_se_on(SCENE_GATHER_SOUND, 64, 256);
-            ratio = sqrtBits(ratio);
-            root = ratio;
+            SQRT_FLOAT(root, ratio);
+#ifndef SCENE_MODEL_PARTS
+            ratio = root;
+#endif
             frame = (s16)++SCENE_GATHER_FRAME;
             if (frame == 90) {
                 Actor *a = SCENE_PARTY;
