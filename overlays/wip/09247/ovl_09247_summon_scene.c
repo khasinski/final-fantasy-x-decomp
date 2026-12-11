@@ -17,6 +17,15 @@ typedef struct {
     int count;
 } Group;
 typedef struct {
+    u8 hdr[0x20];
+    Actor actor;
+} Entry;
+typedef struct {
+    u8 pad[0x74];
+    int actor;
+    u8 rest[0x28];
+} Target;
+typedef struct {
     u8 node[0x20];
     float value[4];
 } VectorNode;
@@ -39,7 +48,7 @@ typedef struct {
 typedef struct {
     u8 pad00[0xf8];
     u32 flags;
-    u8 pad[0x10];
+    u8 pad[0x14];
 } LitParticle;
 typedef struct {
     u8 pad00[0x18];
@@ -312,12 +321,15 @@ void func_01B02F90(Update *update)
     Group *group = &D_01B00DA0;
     ColorTransition *flash = &D_01B00C80;
     int i, j;
+    Rotation *rotation;
 
     switch (s->state) {
     case 0: {
-        Rotation *rotation;
         int *angle;
         float *center;
+        Entry *entries = (Entry *)group;
+        Target *targets = (Target *)group;
+        int k;
         start_group(group, D_01B00C38, D_01B0085C, 16);
         start_actor(&D_01B01370, D_01B00C38, D_01B0085C, 0);
         func_01B02970(s->actorMotionTask, &D_01B01370);
@@ -326,14 +338,16 @@ void func_01B02F90(Update *update)
         angle = s->rotation.angle;
         center = s->center;
         for (i = 0; i < group->count; i++) {
-            if (group->actors[i].actor != D_01B0085C) {
-                for (j = 0; j < D_01B00860; j++) {
-                    if (group->actors[i].actor == D_01B00868[j]) {
-                        s->selected[s->count++] = &group->actors[i];
-                        break;
-                    }
-                }
-            }
+            if ((&group->actors[i])->actor == D_01B0085C)
+                continue;
+            for (j = 0; j < D_01B00860; j++)
+                if (group->actors[i].actor == D_01B00868[j])
+                    goto found;
+            continue;
+        found:
+            k = s->count;
+            s->count = k + 1;
+            s->selected[k] = &group->actors[i];
         }
         calc_center(center);
         s->center[3] = 1;
@@ -398,7 +412,6 @@ void func_01B02F90(Update *update)
         s->state = 22;
         /* fall through */
     case 22: {
-        Rotation *rotation;
         LitParticle *particle;
         void *effect;
         ResourceNode *sound;
