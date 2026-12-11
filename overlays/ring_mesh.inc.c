@@ -30,12 +30,7 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
 #endif
 }
 
-/* Register pins: the twisted and the untwisted variant allocate some temporaries differently. */
-#ifdef RING_MESH_TWIST
-#define RING_PIN(twisted, untwisted) __asm__(twisted)
-#else
-#define RING_PIN(twisted, untwisted) __asm__(untwisted)
-#endif
+/* Register pin that only the untwisted variant's allocation needs. */
 #ifdef RING_MESH_TWIST
 #define RING_PIN_U(untwisted)
 #else
@@ -73,7 +68,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int q;
     float r;
     float dr;
-    register float te __asm__("$f11"); /* DEBT(REG): the outer radius of the band sweep lives in $f11 */
+    float te;
     float ang;
     float t;
     float rEnd;
@@ -90,7 +85,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float sc;
 #endif
     float s1;
-    register float height __asm__("$f3"); /* DEBT(REG): the twist offset lives in $f3 */
+    float height;
     float height2;
     float g;
 
@@ -155,7 +150,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        register int off __asm__("$2"); /* DEBT(REG): the column byte offset is formed in $2 */
+        int off;
         register int w __asm__("$6"); /* DEBT(REG): the wrapped twist angle lives in $6 */
         register float hz __asm__("$f1"); /* DEBT(REG): the band height lives in $f1 */
 
@@ -309,9 +304,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         k = i * 33;
         for (j = 0; j < 32; j++) {
             float x, y, ax, ay, bx, by, cx, cy, dx, dy;
-            register int n1 __asm__("$2"); /* DEBT(REG): the corner indices live in $2, $3 and $4 */
-            register int n33 __asm__("$3"); /* DEBT(REG): see n1 */
-            register int n34 __asm__("$4"); /* DEBT(REG): see n1 */
+            register int n1 __asm__("$2"); /* DEBT(REG): the second corner index lives in $2 */
+            int n33;
+            int n34;
             int a4;
             q = k + j;
             a4 = j * 4;
@@ -339,7 +334,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             __asm__ volatile("");
             {
                 register u64 al __asm__("$6"); /* DEBT(REG): the shifted alpha lives in $6 */
-                register u64 cc __asm__("$2"); /* DEBT(REG): the alpha color is built in $2 */
+                u64 cc;
                 al = (u8)q;
                 al <<= 24;
                 /* DEBT(ORDER): the alpha shift precedes the grey constant. */
