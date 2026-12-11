@@ -111,7 +111,10 @@ static __inline__ void start_camera(void *camera, void *parent, int kind, u8 fla
         int kind;
         u8 flags;
     } m;
-    m.camera = camera;
+    /* DEBT(REG): retail builds the camera address in v1; unpinned, local-alloc gives it v0 and the
+       reloaded parent upper half moves to v1. */
+    register void *c asm("$3") = camera;
+    m.camera = c;
     m.parent = parent;
     m.kind = kind;
     m.flags = flags;
