@@ -516,11 +516,11 @@ retry:
             ((TransformLinkMessage *)&m60.h)->scale = p4df0;
             func_01B18230(&d->link);
             D_01B05210[0].state = 1;
+            ((AnimationNodeInit *)&m60.h)->object = &D_01B061D0[0];
             ((AnimationNodeInit *)&m60.h)->transform = &D_01B05210[0];
             ((AnimationNodeInit *)&m60.h)->resource = D_01B1D5EC;
-            ((AnimationNodeInit *)d)->parent = D_01B00FB0;
-            ((AnimationNodeInit *)&m60.h)->object = &D_01B061D0[0];
             ((AnimationNodeInit *)d)->data = D_01B1D5C0;
+            ((AnimationNodeInit *)d)->parent = D_01B00FB0;
             ((AnimationNodeInit *)&m60.h)->index = 0;
             func_01B1B208(&d->particle);
             }
@@ -627,8 +627,8 @@ retry:
             ((Msg_p *)command)->pC = D_01B00D00;
             ((Msg_p *)command)->p10 = D_01B00CD0;
             func_01B19AE8(command);
-            D_01B04810.character = p4b90->chr;
             D_01B04810.joint = 0x72;
+            D_01B04810.character = p4b90->chr;
             command->translation.object = p4cd0;
             command->translation.parent = &D_01B00F70;
             command->translation.source = &D_01B04810.node;
@@ -654,8 +654,8 @@ retry:
                 pos->vector[1] = 0.0f;
                 pos->vector[2] = 5.0f;
                 pos->vector[3] = 1.0f;
-                ((Msg_p *)command)->p0 = rot;
                 ((Msg_p *)command)->p4 = &D_01B00F70;
+                ((Msg_p *)command)->p0 = rot;
                 func_01B17578(command);
                 rot->w20 = 0x4000;
                 rot->w24 = 0;
@@ -670,8 +670,8 @@ retry:
                 p4f10->vector[1] = 1.0f;
                 p4f10->vector[2] = 1.0f;
                 p4f10->vector[3] = 1.08f;
-                m60.h.link.object = xf;
                 command->link.parent = &D_01B00F70;
+                m60.h.link.object = xf;
                 m60.h.link.source = p5360;
                 m60.h.link.position = pos;
                 m60.h.link.rotation = rot;
@@ -695,10 +695,10 @@ retry:
                 ((Msg_b1 *)&m60.h)->p0 = p5360;
                 ((Msg_b1 *)&m60.h)->b5 = D_01B00F6C;
                 func_01B182B8(command);
+                m60.h.particle.resource = D_01B1D5EC;
                 m60.h.particle.object = &D_01B061D0[8];
                 command->particle.parent = D_01B00FB0;
                 m60.h.particle.transform = p5360;
-                m60.h.particle.resource = D_01B1D5EC;
                 command->particle.data = D_01B1D5C0;
                 command->particle.index = 4;
                 func_01B1B208(&command->particle);
