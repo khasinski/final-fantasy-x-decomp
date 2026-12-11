@@ -51,9 +51,7 @@ static inline void blend_vertex_color(Vec output, float weight)
 }
 static inline void set_fog(float value)
 {
-    union { float value; u32 bits; } fogword;
-    fogword.value = value;
-    VU0_QMTC2(31, fogword.bits);
+    __asm__ volatile("qmtc2 %0, $vf31" : : "r"(value));
 }
 /* A 28-byte triangle holds position indices at +0, UV pairs at +8, and normal indices at +0x14. */
 #define WRITE_VERTEX(f, k)                                                                                                    \
