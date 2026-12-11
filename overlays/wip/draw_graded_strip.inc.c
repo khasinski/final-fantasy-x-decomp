@@ -1,4 +1,4 @@
-/* WIP (LEV 83 at -O2 -G0 in 9194). The strip builder is an inline helper: its locals form a block of the
+/* WIP (LEV 45 at -O2 -G0 in 9194 and 9647). The strip builder is an inline helper: its locals form a block of the
  * frame addressed through one base register (retail s4), and its constant-address argument folds into
  * sp-relative loads except where noted. */
 #include "../p6_overlay.h"
@@ -128,11 +128,11 @@ static inline void build_strip(Strip *s) {
     t = inner.x;
     inner.x = inner.y * s->width;
     inner.y = s->width * -t;
-    outer.y = inner.y * (s->width * 5.0f);
     c0p = channels[0];
     c2p = channels[2];
     inner.z = inner.w = 0;
     outer.x = inner.x * (s->width * 5.0f);
+    outer.y = inner.y * (s->width * 5.0f);
     outer.z = outer.w = 0;
     c1p = channels[1];
     VU0_QMTC2(31, 0x437f0000);
@@ -275,22 +275,22 @@ void DRAW_GRADED_STRIP(Effect *e) {
     func_002DCE38(world, D_01B00A00, e->root + 0xA0);
     opacity = e->opacity;
     colors[1].w = opacity * 0.1875f;
-    strip.projection = &D_01B00980;
-    colors[0].x = 0.9375f;
+    strip.colors[0] = &colors[0];
     colors[1].x = 0.5f;
+    colors[0].x = 0.9375f;
     colors[1].y = 0.125f;
     colors[2].y = 0.125f;
     colors[1].z = 0;
     colors[0].y = 0.5f;
+    strip.projection = &D_01B00980;
     colors[0].z = 0.5f;
     colors[0].w = opacity;
     colors[2].z = 0.5f;
     colors[2].w = opacity * 0.0f;
     strip.backing = STRIP_HEADER;
-    colors[2].x = 0;
     strip.colors[1] = &colors[1];
+    colors[2].x = 0;
     strip.colors[2] = &colors[2];
-    strip.colors[0] = &colors[0];
     width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
     strip.width = width;
     strip.tip[0] = tip.x;
@@ -304,7 +304,7 @@ void DRAW_GRADED_STRIP(Effect *e) {
     header = (Header *)STRIP_HEADER;
     draw.flags = 0x2404;
     draw.material = header->blend.material;
-    draw.matrix[2] = D_01B009C0;
+    draw.zero1C = 0;
     draw.vertices = (u8 *)header + header->va;
     draw.zeroC = 0;
     draw.offset = 0;
@@ -314,10 +314,10 @@ void DRAW_GRADED_STRIP(Effect *e) {
     draw.context = D_00303550;
     draw.matrix44 = D_01B009C0;
     draw.matrix[1] = D_01B009C0;
-    draw.matrix[0] = D_01B009C0;
-    draw.light = D_01B008D0;
     draw.rgba = 0x80808080;
-    draw.zero1C = 0;
+    draw.light = D_01B008D0;
+    draw.matrix[0] = D_01B009C0;
+    draw.matrix[2] = D_01B009C0;
     draw.packet = D_01B00048;
     D_01B00048 = op1_md_draw(header, &draw);
 }
