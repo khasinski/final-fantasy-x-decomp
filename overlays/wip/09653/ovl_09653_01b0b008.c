@@ -1,11 +1,11 @@
-#include "scene_translation.h"
-#include "character_node_init.h"
-#include "effect_character.h"
-#include "model_light_fade.h"
-#include "camera_commands.h"
+#include "../../scene_translation.h"
+#include "../../character_node_init.h"
+#include "../../effect_character.h"
+#include "../../model_light_fade.h"
+#include "../../camera_commands.h"
 #define TARGET_GROUP_HEIGHT_OFFSET
-#include "target_group.h"
-#include "particle_tracker.h"
+#include "../../target_group.h"
+#include "../../particle_tracker.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -140,18 +140,11 @@ static inline void call_156a8_v(void *p0, void *p4) {
     /* DEBT(ORDER): Constrain the owner store ahead of the resource field for 156A8. */
     ObjectMessage m; ObjectMessage *mp = &m; *(void *volatile *)&m.args.object = p0; mp->args.argument = p4; func_01B156A8(mp);
 }
-static inline void call_15010_v(SceneTranslation *node, void *parent, ComponentTransformNode *source) {
-    SceneTranslationInit m;
-    m.object = node;
-    /* DEBT(ORDER): Store the parent before the source in this constructor call. */
-    m.parent = parent;
-    m.source = source;
-    func_01B15010(&m);
-}
-static inline void call_11078(void *p0, void *p4) {
-    ObjectMessage message;
-    message.args.object = p0;
-    message.args.argument = p4;
+typedef struct { P5Chr *character; s32 *angles; } CharacterRotation;
+static inline void call_11078(P5Chr *p0, s32 *p4) {
+    CharacterRotation message;
+    message.character = p0;
+    message.angles = p4;
     func_01B11078(&message);
 }
 static inline void initialize_transform(ComponentTransformNode *object, void *parent, void *componentData,
@@ -216,11 +209,12 @@ static inline void initialize_target_group(TargetGroup *group, void *parent, s32
     message.w0C = groupArg;
     func_01B0D728(command);
 }
-static inline void call_0d3c0(void *p0, void *p4, void *p8) {
-    AttachmentMessage message;
-    message.args.object = p0;
-    message.args.argument = p4;
-    message.args.attachment = p8;
+typedef struct { u8 *object; u8 *parent; TargetGroup *group; } EffectGroupInit;
+static inline void call_0d3c0(u8 *p0, u8 *p4, TargetGroup *p8) {
+    EffectGroupInit message;
+    message.object = p0;
+    message.parent = p4;
+    message.group = p8;
     func_01B0D3C0(&message);
 }
 static inline void call_15010(SceneTranslation *node, void *parent, ComponentTransformNode *source) {
@@ -423,21 +417,10 @@ void func_01B0B008(ArgB008 *s0)
         call_156a8_v(p7790, D_01B00D20);
         initialize_transform2(&D_01B080F0, D_01B00D20, p7fa0, p7430, p7790, D_01B00A60);
         call_15010(p7230, D_01B00D20, p7fa0);
-        {
-            /* DEBT(ORDER): Load the source x coordinate before y and z. */
-            float f2 = p7430->vector[0];
-            /* DEBT(ORDER): Load y before z and before storing the destination. */
-            float f0 = p7430->vector[1];
-            /* DEBT(ORDER): Finish the source loads before copying the three coordinates. */
-            float f1 = p7430->vector[2];
-            /* DEBT(ORDER): Write the copied first coordinate before the other two. */
-            p7230->translation[0] = f2;
-            /* DEBT(ORDER): Keep the copied second coordinate between the first and third stores. */
-            p7230->translation[1] = f0;
-            /* DEBT(ORDER): Complete the copied vector before calling 15010. */
-            p7230->translation[2] = f1;
-        }
-        call_15010_v(p71e0, D_01B00D20, p80f0);
+        p7230->translation[0] = p7430->vector[0];
+        p7230->translation[1] = p7430->vector[1];
+        p7230->translation[2] = p7430->vector[2];
+        call_15010(p71e0, D_01B00D20, p80f0);
         p71e0->translation[0] = 0.0f;
         p71e0->translation[1] = 0.0f;
         p71e0->translation[2] = m40;
