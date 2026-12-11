@@ -60,7 +60,7 @@ extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *),
    stack; the replies that are read back after the call are block locals of their case. */
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
-#define DEF_CALL2I(name) static __inline__ void call_##name(void *a, int b) { union { void *p; int i; } m[2]; m[0].p = a; m[1].i = b; name(m); }
+#define DEF_CALL2I(name) static __inline__ void call_##name(void *a, int b) { struct { void *a; int b; } m; m.a = a; m.b = b; name(&m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 DEF_CALL1(func_01B06BF0)
 DEF_CALL1(func_01B06AE8)
@@ -130,9 +130,14 @@ static __inline__ void start_group(void *group, void *parent, void *collection, 
 
 static __inline__ void aim_camera(void *camera, int motion, void *target, float speed)
 {
-    Word m[4];
-    m[1].i = motion; m[2].p = target; m[3].f = speed; m[0].p = camera;
-    func_01B068F8(m);
+    struct {
+        void *f0;
+        int f1;
+        void *f2;
+        float f3;
+    } m;
+    m.f1 = motion; m.f2 = target; m.f3 = speed; m.f0 = camera;
+    func_01B068F8(&m);
 }
 
 static __inline__ void move_camera(void *camera, int motion, void *target, float speed)
@@ -190,11 +195,15 @@ static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 hol
 
 static __inline__ void set_motion(void *actor, int first, int second)
 {
-    Word m[3];
-    m[1].i = first;
-    m[0].p = actor;
-    m[2].i = second;
-    func_01B06658(m);
+    struct {
+        void *f0;
+        int f1;
+        int f2;
+    } m;
+    m.f1 = first;
+    m.f0 = actor;
+    m.f2 = second;
+    func_01B06658(&m);
 }
 
 static __inline__ void shake(void *actor, float a, float b, float c, u8 mode, float d)
@@ -216,15 +225,23 @@ static __inline__ void shake(void *actor, float a, float b, float c, u8 mode, fl
 
 static __inline__ void quake(void *camera, int a, float b, float c, float d, float e, int f)
 {
-    Word m[7];
-    m[0].p = camera;
-    m[1].i = a;
-    m[3].f = c;
-    m[4].f = d;
-    m[5].f = e;
-    m[2].f = b;
-    m[6].i = f;
-    func_01B053D0(m);
+    struct {
+        void *f0;
+        int f1;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        int f6;
+    } m;
+    m.f0 = camera;
+    m.f1 = a;
+    m.f3 = c;
+    m.f4 = d;
+    m.f5 = e;
+    m.f2 = b;
+    m.f6 = f;
+    func_01B053D0(&m);
 }
 
 static __inline__ void calc_center(float *dst)
