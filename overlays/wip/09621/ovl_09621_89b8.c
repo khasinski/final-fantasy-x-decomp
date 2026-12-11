@@ -278,11 +278,11 @@ again:
         a.pair.object = w->actor;
         a.pair.value = bodyTransform;
         func_01B0D6B8(p);
-        target = D_01B008E0;
-        p->link.b = D_01B00940;
-        a.link.c = D_01B00910;
+        a.link.b = D_01B00940;
         a.link.object = &w->rightLink;
+        a.link.c = D_01B00910;
         p->link.parent = parent;
+        target = D_01B008E0;
         p->link.a = target;
         func_01B143C8(p);
         {
@@ -326,10 +326,10 @@ again:
         r[SLOT_RIGHT] = &w->right;
         a.link.object = link;
         p->link.parent = D_01B00BB0;
-        p->link.b = D_01B00940;
-        r[SLOT_LEFT_TRANSFORM] = &w->leftTransform;
-        left = &w->left;
         glowScale = &w->glowScale;
+        p->link.b = D_01B00940;
+        left = &w->left;
+        r[SLOT_LEFT_TRANSFORM] = &w->leftTransform;
         func_01B143C8(p);
         p->init.parent = D_01B00BB0;
         a.init.object = left;
@@ -356,8 +356,8 @@ again:
         w->glowScale.value[0] = 1.0f;
         w->glowScale.value[3] = 0.05f;
         a.transform.position = left;
-        w->glowScale.value[0] = 1.0f;
         w->glowScale.value[1] = 1.0f;
+        w->glowScale.value[0] = 1.0f;
         p->transform.parent = D_01B00BB0;
         p->transform.componentData = D_01B00970;
         p->transform.rotation = D_01B00940;
@@ -406,22 +406,22 @@ again:
             a.init.object = &w->scale;
             p->init.parent = D_01B00BB0;
             func_01B10B58(p);
-            w->scale.value[0] = 1.0f;
-            w->scale.value[2] = 1.0f;
             w->scale.value[3] = 6.0f;
-            a.transform.componentData = &w->bodyTransform;
+            w->scale.value[0] = 1.0f;
+            p->transform.componentData = &w->bodyTransform;
             w->scale.value[1] = 1.0f;
-            p->transform.parent = D_01B00BB0;
-            a.transform.rotation = D_01B00940;
+            w->scale.value[2] = 1.0f;
+            ((ComponentTransformInit *)&a)->parent = D_01B00BB0;
             a.transform.position = ACD_V(VectorNode *, r[SLOT_POSITION]);
-            a.transform.object = &w->effectTransform;
+            p->transform.rotation = D_01B00940;
+            p->transform.object = &w->effectTransform;
             a.transform.scale = &w->scale;
             func_01B12B10(p);
             p->effect.object = (AnimationNode *)&w->bodyEffect;
-            p->effect.transform = &w->effectTransform;
             a.effect.resource = D_01B17EB4;
+            ((AnimationNodeInit *)&a)->transform = &w->effectTransform;
+            ((AnimationNodeInit *)&a)->index = 7;
             p->effect.data = D_01B17E88;
-            p->effect.index = 7;
             p->effect.parent = D_01B00BF0;
             func_01B15AE8(p);
             a.init.object = ACD_V(Blur *, r[SLOT_BLUR]);
@@ -430,14 +430,14 @@ again:
             {
                 PulseArgs *q = &a.pulse.args;
 
-                q->finalY = 8.0f;
-                q->finalX = 2.0f;
                 q->initialGain = 1.0f;
-                p->pulse.args.initialY = 4.0f;
-                q->initialX = 1.0f;
-                a.pulse.args.finalGain = 0;
-                a.pulse.args.target = w->pulseTarget;
-                q->duration = 15.0f;
+                q->finalY = 8.0f;
+                a.pulse.args.initialX = 1.0f;
+                a.pulse.args.finalX = 2.0f;
+                a.pulse.args.initialY = 4.0f;
+                p->pulse.args.finalGain = 0;
+                q->target = w->pulseTarget;
+                p->pulse.args.duration = 15.0f;
                 a.pulse.args.flags = 0;
                 func_01B0B758(q);
             }
@@ -672,9 +672,9 @@ again:
                 p->tint.rate = 1.0f;
                 func_01B0AA80(p);
                 w->glowScale.value[2] = 1.0f;
-                w->glowScale.value[3] = 0.07f;
-                w->leftTransform.position = &w->position;
                 w->glowScale.value[1] = 1.0f;
+                w->leftTransform.position = &w->position;
+                w->glowScale.value[3] = 0.07f;
                 w->glowScale.value[0] = 1.0f;
                 ((VectorNode *)w->leftTransform.scale)->value[3] *= 0.9f * 0.8f;
                 if (!(w->leftEffect.flags & 4)) {
@@ -737,9 +737,9 @@ again:
             p->effect.object = (AnimationNode *)&w->leftEffect;
             a.effect.transform = &w->leftTransform;
             p->effect.parent = D_01B00BF0;
-            a.effect.index = 0;
+            ((AnimationNodeInit *)&a)->resource = D_01B17EB4;
             a.effect.data = D_01B17E88;
-            a.effect.resource = D_01B17EB4;
+            ((AnimationNodeInit *)&a)->index = 0;
             func_01B15AE8(p);
             for (i = 0; i < w->beamCount; i++)
                 w->sparks[i].delay = 10000;
