@@ -251,7 +251,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
         multiply_matrix(transform, lit, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
-            tex = grp->tex0[0] | ((u64)grp->tex0[1] << 32);
+            tex = ((u64)grp->tex0[1] << 32) | grp->tex0[0];
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
