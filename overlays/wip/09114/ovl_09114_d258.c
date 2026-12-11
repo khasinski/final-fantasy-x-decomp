@@ -238,6 +238,8 @@ extern void func_01B1C7E0(void *);
 extern void func_01B1C8E8(void *);
 extern void func_01B1D7E8(void *);
 
+#define p5210 (&D_01B05210[0])
+#define p4c80 (&D_01B04C80[0])
 void ovl_09114_d258(ArgD258 *update)
 {
     float mat00[16];
@@ -284,11 +286,9 @@ void ovl_09114_d258(ArgD258 *update)
     u8 *p44f0;
     P5Chr *p4af0;
     P5Chr *p4b90;
-    SceneTranslation *p4c80;
     SceneTranslation *p4cd0;
     P6RotNode30 *p5120;
     P6RotNode30 *p51b0;
-    ComponentTransformNode *p5210;
     ComponentTransformNode *p5360;
 
     if (D_01B00044 < 4) {
@@ -296,7 +296,6 @@ void ovl_09114_d258(ArgD258 *update)
     }
 
     p4f70 = &D_01B04DC0[9];
-    p5210 = &D_01B05210[0];
     s8 = update->obj;
     p5090 = p4f70 + 6;
     p62d0 = &D_01B061D0[1];
@@ -308,7 +307,6 @@ void ovl_09114_d258(ArgD258 *update)
     p44f0 = D_01B044F0;
     p4af0 = &D_01B04AF0;
     p4b90 = &D_01B04B90;
-    p4c80 = &D_01B04C80[0];
     p4cd0 = &D_01B04C80[1];
     p5120 = &D_01B05120;
     p51b0 = &D_01B051B0;
@@ -321,33 +319,39 @@ void ovl_09114_d258(ArgD258 *update)
 retry:
     switch (s8->state) {
     case 0: {
-        ResourceNode *effect = &D_01B0AB50[0];
+        Msg60 *m;
+        SceneTranslation *t;
+        ResourceNode *e;
         func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00960, 5, 0));
-        m60.translation.parent = &D_01B00F70;
+        m = &m60;
+        m->translation.parent = &D_01B00F70;
         m60.translation.source = p5600;
-        m60.translation.object = &D_01B04C80[0];
-        func_01B18468(&m60.translation);
-        D_01B04C80[0].translation[2] = 70.0f;
-        D_01B04C80[0].translation[1] = -50.0f;
-        m60.resource70.message.parent = &D_01B00F70;
-        m60.resource70.message.source = &D_01B00D30;
-        m60.resource70.message.target = D_01B00CA0;
-        m60.resource70.message.resource = D_01B00960;
-        D_01B04C80[0].translation[0] = 0.0f;
-        m60.resource70.message.object = effect;
-        m60.resource70.message.index = 0;
-        func_01B1BF20(&m60.resource70.message);
-        m60.countdown.object = effect;
+        m60.translation.object = t = &D_01B04C80[0];
+        func_01B18468(&m->translation);
+        t->translation[2] = 70.0f;
+        t->translation[1] = -50.0f;
+        {
+            ResourceNodeInit *r = &m60.resource70.message;
+            r->parent = &D_01B00F70;
+            r->source = &D_01B00D30;
+            r->target = D_01B00CA0;
+            m60.resource70.message.resource = D_01B00960;
+            t->translation[0] = 0.0f;
+            m60.resource70.message.object = e = &D_01B0AB50[0];
+            m60.resource70.message.index = 0;
+            func_01B1BF20(r);
+        }
+        m60.countdown.object = e;
         m60.countdown.frames = 0;
-        effect->flags |= 6;
-        func_01B1BEE8(&m60.countdown);
+        e->flags |= 6;
+        func_01B1BEE8(&m->countdown);
         m60.lightInit.object = &D_01B04970;
-        m60.lightInit.parent = &D_01B00FB0;
-        func_01B16D50(&m60.lightInit);
+        m->lightInit.parent = &D_01B00FB0;
+        func_01B16D50(&m->lightInit);
         s8->state = 10;
     }
     case 10: {
-        LightFadeSetup *fade = &m60.light;
+        Msg60 *m = &m60;
         D_01B04970.color[0] = 0.5f;
         D_01B04970.factors[3] = 0.5f;
         D_01B04970.factors[2] = 0.5f;
@@ -355,10 +359,10 @@ retry:
         D_01B04970.factors[0] = 0.5f;
         D_01B04970.color[2] = 0.5f;
         D_01B04970.color[1] = 0.5f;
-        fade->object = &D_01B04970;
-        fade->rate = 0.02f;
-        fade->mode = 0;
-        func_01B16E80(fade);
+        m60.light.object = &D_01B04970;
+        m->light.rate = 0.02f;
+        m60.light.mode = 0;
+        func_01B16E80(&m->light);
         s8->state++;
         break;
     }
