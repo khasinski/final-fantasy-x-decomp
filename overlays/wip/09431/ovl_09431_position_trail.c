@@ -117,7 +117,7 @@ void func_01B1B290(PositionTrailTask *task)
                 D_01B00048 = func_002CD590(work.image, &work.draw);
                 if (--copies == 0)
                     return;
-                VU0_KE_SUB_XYZW(color, color, work.colorStep);
+                VU0_KE_SUB_XYZW(color, work.color, work.colorStep);
                 spacing -= fade;
                 scale -= fade;
                 if (spacing <= 0)
