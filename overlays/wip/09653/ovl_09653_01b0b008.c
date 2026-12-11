@@ -184,9 +184,9 @@ static inline void initModelLight(ModelLight *object, struct P6Node *parent) {
 static inline void call_13fb8(void *p0, void *p4, float f8) {
     MsgF1 message;
     MsgF1 *mp = &message;
-    message.p0 = p0;
     message.p4 = p4;
     mp->f8 = f8;
+    message.p0 = p0;
     func_01B13FB8(mp);
 }
 static inline void initialize_target_group(TargetGroup *group, void *parent, s32 sourceId, s32 groupArg, u8 flags, float heightOffset) {
@@ -272,8 +272,8 @@ static inline void call_0e010(void *p0, void *p4) {
 }
 static inline void camera_position(void *object, float *position) {
     CameraPosition m;
-    m.object = object;
     m.position = position;
+    m.object = object;
     func_01B0E2E0(&m);
 }
 static inline void camera_range(void *object, float distance, float rate, u32 mode) {
@@ -503,7 +503,6 @@ next_chr:
         break;
 
     case 400:
-        p71e0->translation[2] = -80.0f;
         p7430->vector[1] = -14.0f;
         p7430->vector[0] = 0.0f;
         p7430->vector[2] = 0.0f;
@@ -515,6 +514,7 @@ next_chr:
         vec40[0] = 0.0f;
         vec40[1] = 0.0f;
         vec40[2] = 0.0f;
+        p71e0->translation[2] = -80.0f;
         camera_position(p5310, vec40);
         camera_range(p5310, 786.0f, 0.0f, 0);
         camera_angle(p5310, 0);
@@ -547,10 +547,10 @@ next_chr:
         p7230->translation[1] = vec40[1] - 20.0f;
         func_002DCF48(mat00, (p80f0 - 1)->matrix);
         func_002DCE08(p7430->vector, mat00, f80);
+        p71e0->translation[2] = 150.0f;
         p7790->w20 = 0x2000;
         p7790->w24 = -0x1000;
         p7790->w28 = 0;
-        p71e0->translation[2] = 150.0f;
         p71e0->translation[1] = 0.0f;
         p71e0->translation[0] = 0.0f;
         s3->state++;
