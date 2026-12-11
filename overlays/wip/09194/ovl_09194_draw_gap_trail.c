@@ -8,7 +8,7 @@
  * here do), yet the structured do/while loops are needed for loop-depth weighted register priorities.
  * Remaining: register allocation (retail: s0 faces, s1 vi, s2 cursor, s3 out0, s4 left, s5 &next,
  * s6/s7 colours, fp out1; verts, group, &prev spilled; a second verts copy in t1 for the first
- * sample) and scheduling. spare[2] pads the frame: retail spills start at 0x1D0. */
+ * sample) and scheduling. */
 #include "vu0.h"
 #include "ffx/t2.h"
 #include "../../trail_ring.h"
@@ -51,6 +51,7 @@ typedef struct {
     void *normals;
     u32 zero40;
     Matrix *override;
+    u8 reserved48[0x28]; /* the request block ends 0x70 bytes in: spills follow it at 0x1C0/0x1D0 */
 } Draw;
 extern u8 D_01B17B90[];
 extern void *D_01B00048;
@@ -90,7 +91,6 @@ void func_01B08A78(TrailEffect *e)
     Matrix world, view, override;
     int counts[2];
     Draw draw;
-    Vec spare[2];
     TrailRing *trail;
     OmdH *h;
     Vec *verts, *cursor, *out0, *out1, *out2;
