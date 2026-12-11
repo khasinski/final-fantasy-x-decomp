@@ -149,7 +149,6 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     Qword *pkt;
     u64 tex;
     int j, k, left, info, cnt, next;
-    float *row2 = model[2], *origin = model[3];
     int bank = 0;
     Submesh *sub;
     Group *grp;
@@ -245,12 +244,12 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     normals = (Vec *)((u8 *)sub + sub->normal_offset);
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[0]), "r"(model[0]) : "$7", "memory");
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[1]), "r"(model[1]) : "$7", "memory");
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[2]), "r"(row2) : "$7", "memory");
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[2]), "r"(model[2]) : "$7", "memory");
     transform[3][0] = 0.0f;
     transform[3][1] = 0.0f;
     transform[3][2] = 0.0f;
     transform[3][3] = 1.0f;
-    ORIGIN_POINT(transform, origin);
+    ORIGIN_POINT(transform, model[3]);
     __asm__ volatile("" : : "r"(vertices));
     multiply_matrix(transform, transform, *entry->matrix);
     LOAD_ROWS(5, 6, 7, 8, transform);
