@@ -209,6 +209,7 @@ void func_01B0B938(ArgB938 *arg)
     u8 *p7760 = D_01B07760;
     u8 *p7190 = D_01B07190;
     void *p08b0 = D_01B008B0;
+    void *p0860 = D_01B00860;
     ObjB938 *s4 = arg->obj;
 
 retry:
@@ -253,14 +254,17 @@ retry:
                 m50.translation.source = &p6be0->node;
                 func_01B15010(&m->translation);
             }
-            m->linkedInit.parent = D_01B00D00;
-            m50.linkedInit.node = p51f0;
-            p7140->translation[0] = -0.25f;
-            p7140->translation[1] = 4.0f;
-            m50.linkedInit.source = firstLinkedSource;
-            p7140->translation[2] = -0.1f;
-            m50.linkedInit.link = 0;
-            func_01B0F0D0(&m50.linkedInit);
+            {
+                LinkedEffectInit *li = &m50.linkedInit;
+                li->parent = D_01B00D00;
+                p7140->translation[0] = -0.25f;
+                p7140->translation[1] = 4.0f;
+                p7140->translation[2] = -0.1f;
+                m50.linkedInit.node = p51f0;
+                m50.linkedInit.source = firstLinkedSource;
+                m50.linkedInit.link = 0;
+                func_01B0F0D0(&m50.linkedInit);
+            }
             m->linkedInit.parent = D_01B00D00;
             m50.linkedInit.node = p5240;
             m50.linkedInit.source = p7190;
@@ -268,14 +272,17 @@ retry:
             func_01B0F0D0(&m50.linkedInit);
             func_00282060(effectPool, 1, 96);
             func_00282060(secondaryPool, 4, 64);
-            m50.particle.node = p5130;
-            m50.particle.p40 = D_01B00860;
-            m->particle.parent = &D_01B00D40;
-            m50.particle.p44 = p7140;
-            m50.particle.pool = effectPool;
-            m50.particle.p4C = p5240;
-            m50.particle.p48 = p6be0;
-            func_01B0EDC0(&m50.particle);
+            {
+                ParticleNodeInit *pn = &m50.particle;
+                m50.particle.node = p5130;
+                m50.particle.p4C = p5240;
+                m->particle.parent = &D_01B00D40;
+                m50.particle.p44 = p7140;
+                m50.particle.pool = effectPool;
+                m50.particle.p40 = p0860;
+                m50.particle.p48 = p6be0;
+                func_01B0EDC0(&m50.particle);
+            }
             m->particle.parent = &D_01B00D40;
             m->particle.node = p5190;
             m50.particle.p4C = p5240;
