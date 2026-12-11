@@ -901,14 +901,20 @@ int UPDATE_FORMATION_SCENE(void)
                             color = 96;
                         if (life < 4)
                             life = 4;
-                        for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++)
-                            if (beam->active) {
-                                beam->subdivisions = k;
-                                beam->lifetime = life;
-                                beam->color = GRAY(color);
-                                if (++beam->age >= life)
-                                    beam->age = 0;
-                            }
+                        {
+                            int n = 3;
+                            Beam *b = SCENE_BEAMS;
+                            do {
+                                if (b->active) {
+                                    b->subdivisions = k;
+                                    b->lifetime = life;
+                                    b->color = GRAY(color);
+                                    if (++b->age >= life)
+                                        b->age = 0;
+                                }
+                                b++;
+                            } while (--n);
+                        }
                     }
                 }
                 if (SCENE_STORM_FRAME == 150) {
