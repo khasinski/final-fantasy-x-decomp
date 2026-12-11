@@ -189,25 +189,25 @@ again:
 
         func_00293F10(0);
         p = &a;
-        a.attach.init.object = &w->glow;
-        p->attach.init.parent = D_01B00BD0;
+        p->attach.init.object = &w->glow;
+        a.attach.init.parent = D_01B00BD0;
         func_01B10B58(p);
+        p->pair.object = w->actor;
         a.pair.value = w->glow.value;
-        a.pair.object = w->actor;
         func_01B0DA00(p);
         w->glow.value[3] = 1.0f;
-        a.attach.init.object = &w->bodyRotation;
-        p->attach.init.parent = D_01B00BD0;
+        a.attach.init.parent = D_01B00BD0;
+        p->attach.init.object = &w->bodyRotation;
         func_01B116C0(p);
-        q = &a.attach.command;
         a.attach.command.position = &w->glow;
-        a.attach.command.object = &w->bodyTransform;
+        q = &a.attach.command;
+        q->object = &w->bodyTransform;
         w->bodyRotation.angles[0] = 0;
-        w->bodyRotation.angles[2] = 0;
-        q->parent = D_01B00BD0;
         q->scale = D_01B00910;
-        w->bodyRotation.angles[1] = 0x10000;
+        w->bodyRotation.angles[2] = 0;
+        p->attach.command.parent = D_01B00BD0;
         q->componentData = D_01B00970;
+        w->bodyRotation.angles[1] = 0x10000;
         a.attach.command.rotation = &w->bodyRotation;
         func_01B12B10(q);
         a.attach.init.object = &w->focus;
@@ -217,12 +217,12 @@ again:
         a.attach.init.object = &w->cameraRotation;
         p->attach.init.parent = D_01B00BD0;
         func_01B116C0(p);
+        ((ComponentTransformInit *)&a)->rotation = &w->cameraRotation;
+        a.transform.scale = D_01B00910;
+        ((ComponentTransformInit *)&a)->object = &w->cameraTransform;
         a.transform.position = &w->focus;
-        a.transform.rotation = &w->cameraRotation;
-        p->transform.scale = D_01B00910;
-        a.transform.object = &w->cameraTransform;
-        p->transform.parent = D_01B00BD0;
-        a.transform.componentData = &w->bodyTransform;
+        ((ComponentTransformInit *)&a)->parent = D_01B00BD0;
+        p->transform.componentData = &w->bodyTransform;
         func_01B12B10(p);
         w->cameraTransform.state = 4;
         a.attach.init.source = &w->bodyTransform;
@@ -268,16 +268,16 @@ again:
         w->target.offset[2] = -40.0f;
         w->target.offset[0] = 0.0f;
         w->target.offset[1] = 0.0f;
-        D_01B00C60.targetAlpha = 70.0f;
-        D_01B00C60.scalar = 0.8f;
-        D_01B00C60.targetScalar = 0.9f;
         w->cameraRotation.angles[0] = 0x3400;
-        w->cameraRotation.angles[1] = -0x1000;
+        D_01B00C60.targetAlpha = 70.0f;
         w->cameraRotation.angles[2] = 0;
-        D_01B00C60.source = &w->eye;
+        D_01B00C60.scalar = 0.8f;
+        w->cameraRotation.angles[1] = -0x1000;
+        D_01B00C60.targetScalar = 0.9f;
         p = &a;
-        a.fade.object = &D_01B00C60;
-        p->fade.colorRate = 0.1f;
+        D_01B00C60.source = &w->eye;
+        a.fade.colorRate = 0.1f;
+        p->fade.object = &D_01B00C60;
         p->fade.scalarRate = 1.0f;
         D_01B00C60.alpha = 0.0f;
         a.fade.mode = 0;
@@ -288,8 +288,8 @@ again:
     case 101:
         w->target.offset[2] = w->base + w->speed;
         w->cameraRotation.angles[1] = -(int)(4096.0f - (2048.0f - w->accel));
-        w->accel *= 0.9f;
         w->speed *= 0.9f;
+        w->accel *= 0.9f;
         if (w->delay <= 0) {
             w->stage = 150;
             goto again;
@@ -355,8 +355,8 @@ again:
         if (w->delay <= 0) {
             w->stage++;
             w->delay = 70;
-            w->base = w->target.offset[2];
             w->speed = 250.0f;
+            w->base = w->target.offset[2];
         }
         break;
     case 162:
@@ -403,18 +403,18 @@ again:
         INIT(&w->flareScale, func_01B10B58);
         w->flareScale.value[2] = 1.0f;
         w->flareScale.value[3] = 0.28f;
-        w->flareScale.value[0] = 1.0f;
-        w->flareScale.value[1] = 1.0f;
         a.transform.object = &w->flareTransform;
+        w->flareScale.value[1] = 1.0f;
+        w->flareScale.value[0] = 1.0f;
         p->transform.parent = D_01B00BD0;
         p->transform.componentData = D_01B00970;
-        a.transform.position = &w->flareOffset;
+        p->transform.position = &w->flareOffset;
         p->transform.rotation = D_01B00940;
         a.transform.scale = &w->flareScale;
         func_01B12B10(p);
-        a.effect.object = (AnimationNode *)&w->effect;
         p->effect.parent = D_01B00BF0;
-        a.effect.transform = &w->flareTransform;
+        ((AnimationNodeInit *)&a)->object = (AnimationNode *)&w->effect;
+        p->effect.transform = &w->flareTransform;
         a.effect.resource = D_01B17EB4;
         p->effect.data = D_01B17E88;
         p->effect.index = 3;
@@ -426,7 +426,7 @@ again:
         if (w->delay <= 0) {
             Args *p = &a;
             p->pulse.initialY = 4.0f;
-            p->pulse.finalY = 8.0f;
+            a.pulse.finalY = 8.0f;
             p->pulse.initialX = 4.0f;
             p->pulse.finalX = 8.0f;
             a.pulse.initialGain = 0.0f;
@@ -449,11 +449,11 @@ again:
         if (w->delay < 41) {
             Args *p = &a;
             p->pulse.initialGain = 1.0f;
-            a.pulse.target = w->pulseTarget;
-            p->pulse.initialY = 4.0f;
-            p->pulse.finalY = 8.0f;
-            p->pulse.initialX = 4.0f;
+            ((PulseArgs *)&a)->initialY = 4.0f;
+            p->pulse.target = w->pulseTarget;
+            ((PulseArgs *)&a)->initialX = 4.0f;
             p->pulse.finalX = 8.0f;
+            p->pulse.finalY = 8.0f;
             a.pulse.finalGain = 0.0f;
             p->pulse.duration = 30.0f;
             a.pulse.flags = 0;
@@ -486,20 +486,20 @@ again:
         w->delay = 40;
         w->stage++;
         w->cameraRotation.angles[1] = 0x1000;
-        w->cameraRotation.angles[0] = 0x1000;
         w->cameraRotation.angles[2] = 0;
         w->focus.value[2] = 0.0f;
+        w->cameraRotation.angles[0] = 0x1000;
+        w->focus.value[1] = -250.0f;
         w->target.offset[0] = w->eye.offset[2] = w->eye.offset[0] = w->target.offset[1] = w->focus.value[0] = 0.0f;
         w->eye.offset[1] = -250.0f;
-        w->focus.value[1] = -250.0f;
-        w->target.offset[2] = -50.0f;
         w->base = -50.0f;
+        w->target.offset[2] = -50.0f;
+        ((ResourceNodeInit *)&a)->parent = D_01B00BB0;
         w->speed = -3.0f;
-        p->resource.parent = D_01B00BB0;
-        p->resource.source = D_01B00970;
-        p->resource.target = D_01B008E0;
-        a.resource.resource = D_01B0070C;
-        p->resource.index = 2;
+        ((ResourceNodeInit *)&a)->source = D_01B00970;
+        p->resource.resource = D_01B0070C;
+        a.resource.target = D_01B008E0;
+        a.resource.index = 2;
         a.resource.object = &w->sound;
         func_01B15278(p);
         w->sound.flags |= 6;
@@ -521,10 +521,10 @@ again:
         w->speed *= 0.98f;
         if (w->delay <= 0) {
             Args *p = &a;
-            a.depth.object = &w->camera;
-            p->depth.depth = 600.0f;
-            p->depth.rate = 0.95f;
             a.depth.mode = 0;
+            a.depth.object = &w->camera;
+            a.depth.depth = 600.0f;
+            a.depth.rate = 0.95f;
             func_01B0C1C0(p);
             w->delay = 40;
             w->stage++;
@@ -578,9 +578,9 @@ again:
         func_002DD020(w->eye.offset, w->eye.offset, v);
         w->target.offset[2] -= depth;
         func_002DD0B0(a.v[2], D_01B00900);
-        a.v[1][0] = 0.0f;
         a.v[1][1] = 0.0f;
         a.v[1][2] = 0.0f;
+        a.v[1][0] = 0.0f;
         a.v[1][3] = 1.0f;
         for (i = 0; i < D_01B007C0; i++) {
             if (func_001CE920(D_01B007C8[i])) {
@@ -601,9 +601,9 @@ again:
         w->center[3] = 1.0f;
         func_002DD038(w->direction, w->focus.value, w->center);
         w->stage++;
-        w->delay = 290;
-        w->base = 1.0f;
         w->speedX = 0;
+        w->base = 1.0f;
+        w->delay = 290;
     case 501:
         w->base -= 0.005f;
         if (w->base <= 0.0f) {
@@ -630,15 +630,15 @@ again:
         D_01B00C60.alpha = 0.0f;
         D_01B00C60.targetAlpha = 0.0f;
         FADE(1.0f);
-        w->cameraRotation.angles[1] = 0x3600;
-        w->cameraRotation.angles[2] = -0x2400;
         w->cameraRotation.angles[0] = 0;
+        w->cameraRotation.angles[1] = 0x3600;
+        w->focus.value[1] = -80.0f;
+        w->cameraRotation.angles[2] = -0x2400;
         w->focus.value[2] = 0.0f;
         w->target.offset[0] = w->eye.offset[2] = w->eye.offset[0] = w->target.offset[1] = w->focus.value[0] = 0.0f;
-        w->eye.offset[1] = -80.0f;
-        w->focus.value[1] = -80.0f;
         w->target.offset[2] = -200.0f;
-        a.word.object = w->actor;
+        w->eye.offset[1] = -80.0f;
+        p->word.object = w->actor;
         a.word.value = 0;
         func_01B0D610(&a.word);
         w->delay = 90;
