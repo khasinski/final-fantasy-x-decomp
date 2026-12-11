@@ -903,12 +903,13 @@ int UPDATE_FORMATION_SCENE(void)
                             color = 96;
                         if (life < 4)
                             life = 4;
+                        color = GRAY(color);
                         b = SCENE_BEAMS;
                         do {
                             if (b->active) {
                                 b->subdivisions = k;
                                 b->lifetime = life;
-                                b->color = GRAY(color);
+                                b->color = color;
                                 if (++b->age >= life)
                                     b->age = 0;
                             }
