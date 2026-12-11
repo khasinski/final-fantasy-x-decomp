@@ -138,7 +138,7 @@ static inline void copy_qword(void *dst, void *src)
 void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatrix, Matrix light, Matrix texture,
                         int litAlpha, int secondAlpha, int winding)
 {
-    Matrix screen, camera, lighting, transform;
+    Matrix screen, camera, transform, lighting;
     Vec neutral, bias, scale;
     u32 color[4];
     Vec normal;
@@ -149,6 +149,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Qword *q;
     Qword *pkt;
     u64 tex;
+    u64 *texture0;
     int full;
     int bank = 0;
     int i, j, k, info, cnt, left, next;
@@ -156,17 +157,18 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Group *grp;
     Triangle *tri;
     Vec *vertices, *normals, *projected;
-    Vec *cam;
     Vec *lit;
+    Vec *cam;
 
     func_002DA610(0, 0);
     color[0] = 128;
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(secondAlpha << 7) / (int)color[2];
-    tex = *op_oef2_a_get(TEXTURE_TABLE, 2, 14);
-    cam = camera;
+    texture0 = op_oef2_a_get(TEXTURE_TABLE, 2, 14);
     lit = lighting;
+    cam = camera;
+    tex = *texture0;
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
     for (; bank < 2; bank = next) {
@@ -228,7 +230,10 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     }
     LOAD_ROWS(5, 6, 7, 8, texture);
     LOAD_ROWS(13, 14, 15, 16, light);
-    neutral[0] = neutral[1] = neutral[2] = neutral[3] = 128.0f;
+    neutral[0] = 128.0f;
+    neutral[1] = 128.0f;
+    neutral[2] = 128.0f;
+    neutral[3] = 128.0f;
     VU0_LQC2(19, 0, neutral);
 
     pkt = (Qword *)0x70000000;
