@@ -697,19 +697,27 @@ again:
 
             w->phaseTime = 0.0f;
             w->count = k;
-            w->burstPosition[k].v20.f[0] = 0.0f;
-            w->burstPosition[k].v20.f[1] = 0.0f;
-            w->burstPosition[k].v20.f[2] = k * 18.0f + 70.0f;
-            w->burstPosition[k].v20.f[3] = 1.0f;
-            copyVec(&w->burstScale[k].v20, unitScale);
-            w->burstScale[k].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
-            w->burstRotation[k].v20.w[0] = 0;
-            w->burstRotation[k].v20.w[1] = randInt() & 0xFFFF;
-            w->burstRotation[k].v20.w[2] = 0;
-            w->burstTransforms[k].source = burstModelAlt;
-            m80[0].p = w->burstEmitters[k];
-            stopEmitter(m80);
-            MAKE_EMITTER(w->burstEmitters[k], &w->burstTransforms[k], 0);
+            {
+                u8 *b = (u8 *)w + k * 48;
+
+                ((NodeF *)(b + 0x2580))->v20.f[0] = 0.0f;
+                ((NodeF *)(b + 0x2580))->v20.f[1] = 0.0f;
+                ((NodeF *)(b + 0x2580))->v20.f[2] = k * 18.0f + 70.0f;
+                ((NodeF *)(b + 0x2580))->v20.f[3] = 1.0f;
+                copyVec(&w->burstScale[k].v20, unitScale);
+                ((NodeF *)(b + 0x2700))->v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
+                ((NodeI *)(b + 0x2880))->v20.w[0] = 0;
+                ((NodeI *)(b + 0x2880))->v20.w[1] = randInt() & 0xFFFF;
+                ((NodeI *)(b + 0x2880))->v20.w[2] = 0;
+            }
+            {
+                u8 *t = (u8 *)w + k * 336;
+
+                ((Mesh *)(t + 0x1B00))->source = burstModelAlt;
+                m80[0].p = w->burstEmitters[k];
+                stopEmitter(m80);
+                MAKE_EMITTER(w->burstEmitters[k], (Mesh *)(t + 0x1B00), 0);
+            }
         }
         if (w->frame < 30) {
             break;
