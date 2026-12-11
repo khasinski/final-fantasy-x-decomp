@@ -15,13 +15,13 @@ typedef struct {
     Controller *controller;
 } Update;
 typedef struct {
-    u8 pad00[0x54];
+    u8 pad00[0x74];
     int actor;
-    u8 pad58[0x48];
+    u8 pad78[0x28];
 } Target;
 typedef struct {
-    u8 node[0x20];
-    Target entries[8];
+    Target targets[8];
+    u8 pad500[0x20];
     int count;
 } TargetGroup;
 typedef struct {
@@ -203,8 +203,7 @@ static __inline__ void calc_center(float *dst)
 void func_01B01E68(Update *u)
 {
     Controller *s = u->controller;
-    int i, j, n;
-    u8 *actors;
+    int i, j;
 again:
     switch (s->state) {
     case 0:
@@ -215,14 +214,9 @@ again:
         D_01B00B28[0].flags |= 6;
         play_sound(&D_01B00B28[0], 0);
         call_func_01B071C0(&D_01B011B0, D_01B00B08);
-        D_01B011B0.currentColor[0] = 1;
-        D_01B011B0.targetColor[3] = 1;
-        D_01B011B0.targetColor[2] = 1;
-        D_01B011B0.targetColor[1] = 1;
-        D_01B011B0.targetColor[0] = 1;
-        D_01B011B0.currentColor[3] = 1;
-        D_01B011B0.currentColor[2] = 1;
-        D_01B011B0.currentColor[1] = 1;
+        D_01B011B0.currentColor[1] = D_01B011B0.currentColor[2] = D_01B011B0.currentColor[3] =
+            D_01B011B0.targetColor[0] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] =
+                D_01B011B0.targetColor[3] = D_01B011B0.currentColor[0] = 1;
         call_func_01B02B40(&D_01B01150, D_01B00B08);
         s->state = 10;
         /* fall through */
@@ -237,20 +231,27 @@ again:
     case 41:
         if (s->frame < 10)
             break;
-        D_01B011B0.targetAmbient[3] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[1] =
-            D_01B011B0.targetAmbient[0] = 0;
-        D_01B011B0.targetColor[2] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[0] = 0;
+        D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] = D_01B011B0.targetAmbient[0] =
+            D_01B011B0.targetAmbient[1] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[3] =
+                D_01B011B0.targetColor[0] = 0;
         fade_light(&D_01B011B0, 0, 0.05f);
-        s->hiddenCount = 0;
-        actors = MsGetBattleList(16, &n);
-        for (i = 0; i < n; ++i) {
-            for (j = 0; j < D_01B00C10.count; ++j) {
-                if (D_01B00C10.entries[j].actor == actors[i])
-                    goto nextActor;
+        {
+            TargetGroup *group = &D_01B00C10;
+            int listCount;
+            u8 *list;
+            Target *targets;
+            s->hiddenCount = 0;
+            list = MsGetBattleList(16, &listCount);
+            targets = group->targets;
+            for (i = 0; i < listCount; i++, list++) {
+                for (j = 0; j < group->count; j++)
+                    if (targets[j].actor == *list)
+                        goto nextActor;
+                MsSetChrTransparent(*list, 15, 0);
+                s->hidden[s->hiddenCount] = *list;
+                s->hiddenCount++;
+            nextActor:;
             }
-            MsSetChrTransparent(actors[i], 15, 0);
-            s->hidden[s->hiddenCount++] = actors[i];
-        nextActor:;
         }
         s->frame = 0;
         s->state++;
@@ -321,9 +322,9 @@ again:
     case 52:
         if (s->frame < 15)
             break;
-        D_01B011B0.targetAmbient[3] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[1] =
-            D_01B011B0.targetAmbient[0] = 1;
-        D_01B011B0.targetColor[2] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[0] = 1;
+        D_01B011B0.targetColor[0] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] =
+            D_01B011B0.targetAmbient[0] = D_01B011B0.targetAmbient[1] = D_01B011B0.targetAmbient[2] =
+                D_01B011B0.targetAmbient[3] = 1;
         restore_light(&D_01B011B0, 0, 0.05f, 1);
         s->state = 10000;
         goto again;
