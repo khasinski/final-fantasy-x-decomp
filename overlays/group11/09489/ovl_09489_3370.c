@@ -1,7 +1,7 @@
 /* Spawn one child per damage hit at the target center, then restore the other battle actors. */
-#include "../../color_transition.h"
-#include "../../effect_resource_nodes.h"
-#include "../../vector_ops.h"
+#include "color_transition.h"
+#include "effect_resource_nodes.h"
+#include "vector_ops.h"
 
 typedef struct {
     u8 pad00[0x74];
@@ -63,8 +63,8 @@ extern ComponentTransformNode D_01B008D0, D_01B01270;
 extern AnimationNode D_01B013C0[2];
 extern void func_01B043D0(void *), func_01B093D8(void *), func_01B0BE50(void *), func_01B0BE18(void *),
     func_01B08720(void *), func_01B040A0(void *), func_01B0C6C0(void *), func_01B08850(void *),
-    func_01B08348(void *), func_01B0A560(void *), func_01B042A8(void *), func_01B08930(void *),
-    func_01B0D718(void *);
+    func_01B0A560(void *), func_01B042A8(void *), func_01B08930(void *),
+    func_01B0D718(void *), func_01B04368(void *), func_01B04118(void *);
 extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int id, float *v);
 extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b);
 extern int MsGetDamageInfo(int, int, int *, int *, int *), MsEffectCheckMotion(int v);
