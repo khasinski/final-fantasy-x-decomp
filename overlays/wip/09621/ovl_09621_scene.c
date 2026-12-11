@@ -406,9 +406,9 @@ again:
         if (w->delay < 11) {
             v[2] = 1.0f;
             a.tint.object = &w->effects[2];
-            a.tint.frames = 10;
             v[1] = 1.0f;
             v[0] = 1.0f;
+            a.tint.frames = 10;
             v[3] = 0.0f;
             a.tint.values = v;
             func_01B15A78(&a.tint);
