@@ -271,6 +271,7 @@ extern Sprite *SCENE_ALLOCATE_SPRITE(void);
 int UPDATE_FORMATION_SCENE(void)
 {
     int i;
+    int next;
     if (!SCENE_RESOURCE_READY) {
         if (func_0029B830(SCENE_CHARACTER))
             return 0;
@@ -563,8 +564,10 @@ int UPDATE_FORMATION_SCENE(void)
                     break;
                 }
             }
-            if (++SCENE_DESCENT_FRAME >= 105)
-                SCENE_STATE = 8;
+            if (++SCENE_DESCENT_FRAME >= 105) {
+                next = 8;
+                goto set_state;
+            }
         }
         break;
     }
@@ -693,8 +696,10 @@ int UPDATE_FORMATION_SCENE(void)
             }
             if (SCENE_FLIGHT_ELAPSED >= 0)
                 SCENE_FLIGHT_ELAPSED++;
-            if ((s16)++SCENE_FLIGHT_FRAME >= 190)
-                SCENE_STATE = 13;
+            if ((s16)++SCENE_FLIGHT_FRAME >= 190) {
+                next = 13;
+                goto set_state;
+            }
         }
         break;
     }
@@ -723,8 +728,11 @@ int UPDATE_FORMATION_SCENE(void)
             }
             SCENE_START_EFFECT(SCENE_FORMATION_EFFECT, 21, 0, 0, 0, 0, 0, 0, 0.5f, 0.5f, 0.5f);
         }
-        if (!D_006A3BC4 && (s16)++SCENE_FORMATION_FRAME >= 60)
-            SCENE_STATE = 16;
+        if (!D_006A3BC4 && (s16)++SCENE_FORMATION_FRAME >= 60) {
+            next = 16;
+        set_state:
+            SCENE_STATE = next;
+        }
         break;
     /* Charge the party with beams and sprites. */
     case 16: {
