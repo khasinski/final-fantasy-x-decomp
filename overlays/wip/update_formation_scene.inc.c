@@ -944,7 +944,8 @@ int UPDATE_FORMATION_SCENE(void)
                     if (t < 30) {
                         s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
                         u8 *o = SCENE_ASCENT_OBJECTS[0];
-                        for (i = 0; i < 3; i++, o += 0x80) {
+                        int n;
+                        for (n = 0; n < 3; n++, o += 0x80) {
                             *(s16 *)(o + 0x76) = fade;
                             *(s16 *)(o + 0x74) = fade;
                             *(s16 *)(o + 0x72) = fade;
