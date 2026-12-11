@@ -776,7 +776,7 @@ int UPDATE_FORMATION_SCENE(void)
                 Actor *a = SCENE_PARTY;
                 float *n = SCENE_STORM_DIRS[0];
                 int i;
-                for (i = 0; i < 3; i++, a++, n += 4) {
+                for (i = 0; i < 3; n += 4, i++, a++) {
                     Position pos, delta;
                     int angle;
                     pos[0] = a->transform.coordinates[0] + n[0] * 10;
