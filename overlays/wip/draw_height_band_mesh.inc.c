@@ -49,10 +49,6 @@ static inline void blend_vertex_color(Vec output, float weight)
                      : "r"(factor.bits), "r"(output)
                      : "memory");
 }
-static inline void set_fog(float value)
-{
-    __asm__ volatile("qmtc2 %0, $vf31" : : "r"(value));
-}
 /* A 28-byte triangle holds position indices at +0, UV pairs at +8, and normal indices at +0x14. */
 #define WRITE_VERTEX(f, k)                                                                                                    \
     {                                                                                                                  \
@@ -90,10 +86,12 @@ static inline void set_fog(float value)
         VU0_OP("vftoi0.xyzw $vf31,$vf31");                                                                             \
         VU0_SQC2(31, 0, out);                                                                                          \
         out++;                                                                                                         \
-        set_fog(fog[face->vertex[k]]);                                                                                 \
-        VU0_OP("vaddx.w $vf" #f ",$vf21,$vf31x");                                                                      \
-        VU0_OP("vftoi4.xyzw $vf31,$vf" #f);                                                                            \
-        VU0_SQC2(31, 0, out);                                                                                          \
+        /* Tier 1.5: XYZF2 with the vertex fog in w. */                                                               \
+        __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #f ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #f "\n\t"       \
+                         "sqc2 $vf31, 0(%1)"                                                                            \
+                         :                                                                                              \
+                         : "r"(fog[face->vertex[k]]), "r"(out)                                                          \
+                         : "memory");                                                                                   \
         out++;                                                                                                         \
     }
 
