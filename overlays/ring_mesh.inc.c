@@ -75,7 +75,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float c0;
     float s1;
     float c1;
-    float height;
+    register float height __asm__("$f3"); /* DEBT(REG): the twist offset lives in $f3 */
     float height2;
     float f;
     float g;
