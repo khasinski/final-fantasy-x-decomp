@@ -111,6 +111,10 @@ typedef struct {
     void *link;
 } LinkRoot;
 
+typedef union {
+    void *p;
+} Msg1;
+
 typedef struct {
     void *a;
     void *b;
@@ -481,7 +485,7 @@ again:
             break;
         }
         {
-            void *m56[1];
+            Msg1 m56[1];
 
             ((s32 *)offsetRoot.v20.f)[1] = 0;
             ((s32 *)w->n30.v20.f)[1] = 0;
@@ -489,7 +493,7 @@ again:
             copyVec(&w->translationNode.v20, position);
             w->translationNode.v20.f[1] -= 7.5f;
             w->scaleNode.v20.f[3] = 0.2f;
-            m56[0] = &w->emitter;
+            m56[0].p = &w->emitter;
             stopEmitter(m56);
             MAKE_EMITTER(&w->emitter, w->transform, 1);
             while (poll(2)) {
@@ -508,12 +512,12 @@ again:
             break;
         }
         if (w->frame == 119) {
-            void *m60[1];
+            Msg1 m60[1];
             s32 count;
             u8 *list;
 
             phase = 20;
-            m60[0] = &w->n60;
+            m60[0].p = &w->n60;
             unlinkSpin(m60);
             offsetRoot.v20.f[1] -= sourceNode.v20.f[1] * 150.0f;
             ((s32 *)w->n00.v20.f)[1] = 0;
@@ -540,10 +544,10 @@ again:
             break;
         }
         {
-            void *m68[1];
+            Msg1 m68[1];
 
             if (!(w->emitter.flags & 4)) {
-                m68[0] = &w->emitter;
+                m68[0].p = &w->emitter;
                 stopEmitter(m68);
             }
             START_EFFECT(effects[2], w->transform, 3);
@@ -556,9 +560,9 @@ again:
             break;
         }
         {
-            void *m72[1];
+            Msg1 m72[1];
 
-            m72[0] = &w->n30;
+            m72[0].p = &w->n30;
             unlinkDrift(m72);
             w->n00.v20.f[1] = -0.7f;
             copyVec(&w->scaleNode.v20, unitScale);
@@ -633,10 +637,10 @@ again:
             break;
         }
         {
-            void *m76[1];
+            Msg1 m76[1];
 
             offsetRoot.v20.f[1] = sourceNode.v20.f[1] * -150.0f;
-            m76[0] = &w->emitter;
+            m76[0].p = &w->emitter;
             stopEmitter(m76);
             MAKE_EMITTER(&w->emitter, w->transform, 3);
             w->count = 8;
@@ -689,7 +693,7 @@ again:
     case 53:
         k = w->count;
         if (k > 0 && w->phaseTime >= 0.1f) {
-            void *m80[1];
+            Msg1 m80[1];
 
             k--;
             w->phaseTime = 0.0f;
@@ -704,7 +708,7 @@ again:
             w->burstRotation[k].v20.w[1] = randInt() & 0xFFFF;
             w->burstRotation[k].v20.w[2] = 0;
             w->burstTransforms[k].source = burstModelAlt;
-            m80[0] = w->burstEmitters[k];
+            m80[0].p = w->burstEmitters[k];
             stopEmitter(m80);
             MAKE_EMITTER(w->burstEmitters[k], &w->burstTransforms[k], 0);
         }
@@ -729,29 +733,29 @@ again:
 
     case 55:
         {
-            void *m84[1];
-            void *m88[1];
-            void *m92[1];
-            void *m96[1];
-            void *m100[1];
+            Msg1 m84[1];
+            Msg1 m88[1];
+            Msg1 m92[1];
+            Msg1 m96[1];
+            Msg1 m100[1];
 
             for (i = 0; i < 2; i++) {
-                m84[0] = w->pairTransforms[i];
+                m84[0].p = w->pairTransforms[i];
                 unlinkTransform(m84);
-                m88[0] = w->pairEmitters[i];
+                m88[0].p = w->pairEmitters[i];
                 stopEmitter(m88);
             }
             if (!battleMode()) {
                 for (i = 0; i < 8; i++) {
-                    m92[0] = &w->burstTransforms[i];
+                    m92[0].p = &w->burstTransforms[i];
                     unlinkTransform(m92);
-                    m96[0] = w->burstEmitters[i];
+                    m96[0].p = w->burstEmitters[i];
                     stopEmitter(m96);
                 }
             }
             w->translationNode.v20.f[1] -= 2.0f;
             w->scaleNode.v20.f[3] = 0.35f;
-            m100[0] = &w->emitter;
+            m100[0].p = &w->emitter;
             stopEmitter(m100);
             MAKE_EMITTER(&w->emitter, w->transform, 2);
             w->state++;
