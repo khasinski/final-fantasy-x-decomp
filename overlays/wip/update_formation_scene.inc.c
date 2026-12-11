@@ -881,9 +881,9 @@ int UPDATE_FORMATION_SCENE(void)
                 int age = t;
                 float fraction = age / 100.f;
                 int count = (age >> 3) + 2;
-                int sequence = SCENE_STORM_FRAME;
                 float width = (fraction + 3.0f) * 0.025;
                 float life = (60.0f - fraction * 24.0f) * 0.25f;
+                int sequence = SCENE_STORM_FRAME;
                 int i, j;
                 if (age == 0)
                     count = 32;
