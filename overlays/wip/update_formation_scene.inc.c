@@ -738,12 +738,17 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(SCENE_IMPACT_SOUND, 64, 256);
                 SCENE_START_EFFECT(SCENE_BURST_A, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
             } else if (SCENE_FLIGHT_FRAME == 151) {
+                /* The style entry is read through a byte offset so its shift precedes the table address: the
+                 * address then stays in the loop on the first loop pass and keeps sharing the style table's high
+                 * half with cases 13 and 16 (retail t3). */
                 for (i = 0; i < 3; i++) {
+                    float zero = 0;
                     u8 *obj = SCENE_FLIGHT_OBJECTS[i];
                     float *p = SCENE_FLIGHT_PATHS[i][0];
-                    SCENE_START_EFFECT(obj, 3, p[0], p[1], p[2], 0, 0, 0, 1.2f, 1.2f, 1.2f);
+                    SCENE_START_EFFECT(obj, 3, p[0], p[1], p[2], zero, zero, zero, 1.2f, 1.2f, 1.2f);
                     SCENE_START_SPRITE(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE,
-                                       SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 4, 2, -0.2f, 0.04f);
+                                       *(int *)((u8 *)SCENE_SPRITE_STYLE + (i << 2)), SCENE_SPRITE_COLOR[i], 4, 2,
+                                       -0.2f, 0.04f);
                 }
             }
             if (SCENE_FLIGHT_ELAPSED >= 0)
