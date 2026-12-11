@@ -280,8 +280,8 @@ retry:
             m->m60.message.rotation = D_01B07750;
             m50.m60.message.position = D_01B00A20;
             message->scale = D_01B00A50;
-            m50.m60.message.object = &p6bd0->node;
             message->parent = &D_01B00CF0;
+            m50.m60.message.object = &p6bd0->node;
             func_01B18650(message);
         }
         p6bd0->character = p7090->chr;
