@@ -467,7 +467,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             message->object = p43b0;
             message->values = vec40;
             message->rates = vec50;
-            message->mode = 0;
+            ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
             func_01B107E0(message);
         }
         s->f1C = 3.0f;
@@ -516,7 +516,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         {
             ColorAndScalarFade *fade = &work.withVector.command.fade;
             fade->object = p4330;
-            fade->mode = 0;
+            ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
             fade->colorRate = 0.1f;
             fade->scalarRate = 1.0f;
             func_01B11898(fade);
@@ -536,7 +536,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 vec40[1] = -20.0f;
                 axes->rates = vec50;
                 axes->values = vec40;
-                axes->mode = 0;
+                ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
                 func_01B107E0(axes);
             }
             vec60[2] = 0x2000;
@@ -861,7 +861,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             {
                 ColorAndScalarFade *fade = &work.withVector.command.fade;
                 fade->object = p4330;
-                fade->mode = 0;
+                ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 fade->colorRate = 0.05f;
                 fade->scalarRate = 1.0f;
                 func_01B11898(fade);
@@ -1024,7 +1024,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             {
                 ColorAndScalarFade *fade = &work.withVector.command.fade;
                 fade->object = p4330;
-                fade->mode = 0;
+                ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 fade->colorRate = 1.0f / 45.0f;
                 fade->scalarRate = 1.0f;
                 func_01B11898(fade);
@@ -1073,7 +1073,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             {
                 ColorAndScalarFade *fade = &work.withVector.command.fade;
                 fade->object = p4330;
-                fade->mode = 0;
+                ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
                 fade->colorRate = 0.05f;
                 fade->scalarRate = 1.0f;
                 func_01B11898(fade);
