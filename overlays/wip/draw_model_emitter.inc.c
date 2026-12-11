@@ -163,10 +163,12 @@ static inline void draw_emitter(P6Iter *it)
             modelDraw.flags |= 16;
         modelDraw.data08 = (u8 *)m + m->offset08;
         modelDraw.matrix44 = matrices.effect;
-        modelDraw.matrix[0] = modelDraw.matrix[1] = modelDraw.matrix[2] = modelDraw.matrix[3] =
-            matrices.effect;
-        modelDraw.data0C = (u8 *)m + m->offset0C;
+        modelDraw.matrix[0] = matrices.effect;
+        modelDraw.matrix[1] = matrices.effect;
+        modelDraw.matrix[2] = matrices.effect;
+        modelDraw.matrix[3] = matrices.effect;
         modelDraw.material = m->material;
+        modelDraw.data0C = (u8 *)m + m->offset0C;
         modelDraw.color.rgba = 0x80808080;
         modelDraw.color.channel[3] = (int)(opacity * 128.0f);
         modelDraw.offset = 0;
