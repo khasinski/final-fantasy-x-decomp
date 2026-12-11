@@ -122,6 +122,7 @@ static inline void call_14b40(SceneVectorNode *p0, u8 *p4) {
     AttachArg m;
     /* DEBT(REG): The argument register is live before the message stores, so reload skips a0 for them. */
     register AttachArg *ap __asm__("$4") = &m;
+    /* DEBT(ORDER): Establish the command address before filling the attachment. */
     __asm__("" : "+r"(ap));
     m.object = p0;
     m.parent = p4;
@@ -162,6 +163,8 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
 {
     TransformAttachInit command;
     command.position = position;
+    /* DEBT(ORDER): Keep the position store ahead of the remaining transform fields. */
+    __asm__("" : "+m"(command.position));
     command.object = object;
     command.componentData = componentData;
     command.rotation = rotation;
@@ -343,6 +346,8 @@ void func_01B0B008(ArgB008 *s0)
     p7fa0 = D_01B07FA0;
     p7230 = (p71e0 + 1);
     s3 = s0->obj;
+    /* DEBT(FAKE): Clobber a0 to schedule the 410 constant before the state load. */
+    __asm__("" : "+r"(s3) : : "$4");
 
     switch (s3->state) {
     case 0:
