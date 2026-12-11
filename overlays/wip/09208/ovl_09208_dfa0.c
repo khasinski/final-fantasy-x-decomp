@@ -331,7 +331,7 @@ dispatch:
         command.lightInit.object = lighting;
         message->lightInit.parent = &D_01B00D30;
         effectVector = source7240->position;
-        func_01B16AD8(&message->lightInit);
+        func_01B16AD8(&command.lightInit);
         lighting->factors[3] = 0.3f;
         lighting->factors[2] = 0.3f;
         lighting->factors[1] = 0.3f;
@@ -854,12 +854,12 @@ dispatch:
         command.particle.idx = 0;
         command.particle.transform = particleTransform3;
         func_01B1BF88(&message->particle);
-        command.resource.resource = D_01B00848;
+        message->resource.resource = D_01B00848;
         message->resource.parent = &D_01B00CF0;
         command.resource.object = &D_01B0B8C0[3];
         command.resource.source = particleTransform3;
         command.resource.target = D_01B00A20;
-        command.resource.index = 3;
+        message->resource.index = 3;
         func_01B1B718(&message->resource);
         command.countdown.object = &D_01B0B8C0[3];
         command.countdown.frames = 0;
@@ -875,7 +875,7 @@ dispatch:
             SceneCommand *message = &command;
             command.blurInit.position = (BlurPositionNode *)vectorNode1;
             message->blurInit.parent = &D_01B00D30;
-            command.blurInit.transform = (ComponentTransformNode *)&D_01B00AB0;
+            message->blurInit.transform = (ComponentTransformNode *)&D_01B00AB0;
             command.blurInit.object = blur;
             func_01B11F68(&message->blurInit);
             D_01B08C40.fade.currentScalar = 1.0f;
