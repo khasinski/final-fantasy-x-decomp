@@ -1,4 +1,4 @@
-/* WIP (LEV 134 at -O2 -G0 in 9194). The strip builder is an inline helper: its locals form a block of the
+/* WIP (LEV 83 at -O2 -G0 in 9194). The strip builder is an inline helper: its locals form a block of the
  * frame addressed through one base register (retail s4), and its constant-address argument folds into
  * sp-relative loads except where noted. */
 #include "../p6_overlay.h"
@@ -88,7 +88,7 @@ static inline void build_strip(Strip *s) {
     Header *header;
     P6Vec *vertices;
     Prim *primitive;
-    Quad *quad;
+    register Quad *quad asm("$18"); /* DEBT(REG): retail allocates the walking packet pointer before the quad cursor */
     float t, step = 1.0f;
     int row, index;
     u32 c0, c1, c2;
@@ -102,15 +102,15 @@ static inline void build_strip(Strip *s) {
     p += 10 * sizeof(P6Vec);
     primitive = (Prim *)p;
     quad = (Quad *)(primitive + 1);
-    header->flag = 0;
-    header->pa = p - (u8 *)header;
-    header->va = (u8 *)vertices - (u8 *)header;
-    header->na = 0;
-    header->pc = 1;
-    header->vc = 10;
-    header->nc = 0;
     header->blend.b.alpha = 72;
     header->blend.b.alphafix = 0;
+    header->vc = 10;
+    header->pa = p - (u8 *)header;
+    header->va = (u8 *)vertices - (u8 *)header;
+    header->pc = 1;
+    header->flag = 0;
+    header->na = 0;
+    header->nc = 0;
     header->vna = 0;
     func_002DD0C0(view, s->projection);
     source.x = s->tip[0];
@@ -270,23 +270,23 @@ void DRAW_GRADED_STRIP(Effect *e) {
     func_002DD0B0(&tip, e->tip + 0xD0);
     func_002DCE38(world, D_01B00A00, e->root + 0xA0);
     opacity = e->opacity;
+    colors[1].w = opacity * 0.1875f;
+    strip.projection = &D_01B00980;
     colors[0].x = 0.9375f;
+    colors[1].x = 0.5f;
+    colors[1].y = 0.125f;
+    colors[2].y = 0.125f;
+    colors[1].z = 0;
     colors[0].y = 0.5f;
     colors[0].z = 0.5f;
     colors[0].w = opacity;
-    colors[1].x = 0.5f;
-    colors[1].y = 0.125f;
-    colors[1].z = 0;
-    colors[1].w = opacity * 0.1875f;
-    colors[2].x = 0;
-    colors[2].y = 0.125f;
     colors[2].z = 0.5f;
     colors[2].w = opacity * 0.0f;
     strip.backing = STRIP_HEADER;
-    strip.projection = &D_01B00980;
-    strip.colors[0] = &colors[0];
+    colors[2].x = 0;
     strip.colors[1] = &colors[1];
     strip.colors[2] = &colors[2];
+    strip.colors[0] = &colors[0];
     width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
     strip.width = width;
     strip.tip[0] = tip.x;
