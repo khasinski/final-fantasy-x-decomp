@@ -371,12 +371,12 @@ retry:
         {
             SceneTranslationInit *message = &m60.translation;
             message->parent = &D_01B00F70;
-            message->object = &D_01B04C80[0];
             message->source = &D_01B05210[3];
+            message->object = &D_01B04C80[0];
             func_01B16EE0(&m60.translation);
         }
-        D_01B04C80[0].translation[0] = 0.0f;
         D_01B04C80[0].translation[1] = -50.0f;
+        D_01B04C80[0].translation[0] = 0.0f;
         D_01B04C80[0].translation[2] = 70.0f;
         setEffectResource(&m60.m70a.message, &D_01B0AB50[0], &D_01B00F70, D_01B00D30, D_01B00CA0,
                           D_01B00960, 0);
@@ -390,10 +390,10 @@ retry:
         func_01B15D58(&m60.lightInit);
         s->state = 10;
     case 10:
+        D_01B04970.factors[0] = 0.5f;
         D_01B04970.color[0] = 0.5f;
         D_01B04970.color[2] = 0.5f;
         D_01B04970.color[1] = 0.5f;
-        D_01B04970.factors[0] = 0.5f;
         D_01B04970.factors[1] = 0.5f;
         D_01B04970.factors[2] = 0.5f;
         D_01B04970.factors[3] = 0.5f;
@@ -496,9 +496,9 @@ retry:
                              D_01B05120, p4df0);
             func_01B18230(&m60.link);
             D_01B05210[0].state = 1;
+            m60.particle.transform = &D_01B05210[0];
             m60.particle.object = &D_01B061D0[0];
             m60.particle.parent = D_01B00FB0;
-            m60.particle.transform = &D_01B05210[0];
             m60.particle.resource = D_01B1D5EC;
             m60.particle.data = D_01B1D5C0;
             m60.particle.index = 0;
@@ -612,9 +612,9 @@ retry:
             command->translation.parent = &D_01B00F70;
             command->translation.source = &D_01B04810.node;
             func_01B16EE0(&command->translation);
-            p4cd0->translation[0] = 0.5f;
             p4cd0->translation[1] = 5.0f;
             p4cd0->translation[2] = 0.0f;
+            p4cd0->translation[0] = 0.5f;
             command->init.object = p44f0;
             command->init.parent = D_01B00FB0;
             command->init.value = 0xFF;
@@ -656,14 +656,14 @@ retry:
                 command->w1.p0 = &D_01B061D0[3];
                 command->w1.w4 = 0x21;
                 func_01B1B128(command);
-                p5360->position = &D_01B04C80[0].node;
                 p5360->rotation = D_01B05120;
                 ((P6Node30 *)p5360->scale)->v.w = 0.126f;
                 command->b1.p0 = p5360;
                 command->b1.b5 = D_01B00F6C;
+                p5360->position = &D_01B04C80[0].node;
                 func_01B182B8(command);
-                command->particle.object = &D_01B061D0[8];
                 command->particle.parent = D_01B00FB0;
+                command->particle.object = &D_01B061D0[8];
                 command->particle.transform = p5360;
                 command->particle.resource = D_01B1D5EC;
                 command->particle.data = D_01B1D5C0;
@@ -818,13 +818,13 @@ retry:
 
     case 102:
         if (s->timer >= 12) {
-            m60.emitter.object = &D_01B06AD0;
             m60.emitter.parent = (P6Node *)D_01B00FB0;
             m60.emitter.storage = NULL;
             m60.emitter.capacity = 0;
             m60.emitter.stride = 0;
             m60.emitter.velocity = D_01B05210[3].matrix[2];
             m60.emitter.origin = &D_01B04C80[0].node.v.x;
+            m60.emitter.object = &D_01B06AD0;
             func_01B0F720(&m60.emitter);
             D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
             D_01B06AD0.anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
@@ -957,10 +957,10 @@ retry:
                     link->scale = p4f40;
                     func_01B18230(link);
                 }
+                m60.particle.transform = &D_01B05210[8 + i];
                 D_01B05210[8 + i].state = 1;
                 m60.particle.object = &D_01B061D0[5 + i];
                 m60.particle.parent = D_01B00FB0;
-                m60.particle.transform = &D_01B05210[8 + i];
                 m60.particle.resource = D_01B1D5EC;
                 m60.particle.data = D_01B1D5C0;
                 m60.particle.index = 5;
@@ -975,10 +975,10 @@ retry:
         if (s->timer >= 53) {
             register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
             m60.a9.parent = &D_01B00F70;
+            m60.a9.resource = D_01B00960;
             m60.a9.source = &D_01B05210[0];
             m60.a9.target = D_01B00CA0;
             command->a9.object = &D_01B0AB50[5];
-            m60.a9.resource = D_01B00960;
             m60.a9.index = 5;
             func_01B1A998(&command->a9);
             command->countdown.object = &D_01B0AB50[5];
@@ -991,16 +991,16 @@ retry:
     case 94:
         if (s->timer >= 60) {
             register Msg60 *command __asm__("$16") = &m60; /* DEBT(REG): The original holds the shared callback argument in s0 across calls. */
-            p4cd0->translation[1] = 2.5f;
             D_01B05210[0].position = &p4cd0->node;
             D_01B04DC0[1].vector[0] = 1.0f;
             D_01B04DC0[1].vector[1] = 1.0f;
             D_01B04DC0[1].vector[2] = 1.0f;
-            D_01B04DC0[1].vector[3] = 0.1225f;
+            m60.particle.resource = D_01B1D5EC;
             command->particle.object = &D_01B061D0[0];
+            p4cd0->translation[1] = 2.5f;
+            D_01B04DC0[1].vector[3] = 0.1225f;
             m60.particle.parent = D_01B00FB0;
             m60.particle.transform = &D_01B05210[0];
-            m60.particle.resource = D_01B1D5EC;
             m60.particle.data = D_01B1D5C0;
             m60.particle.index = 8;
             func_01B1B208(&command->particle);
@@ -1021,13 +1021,13 @@ retry:
     case 95:
         if (s->timer >= 100) {
             Msg60 *command = &m60;
-            D_01B04970.color[0] = 1.0f;
             D_01B04970.color[1] = 1.0f;
             D_01B04970.color[2] = 1.0f;
             D_01B04970.factors[1] = 1.0f;
             D_01B04970.factors[0] = 1.0f;
             D_01B04970.factors[2] = 1.0f;
             D_01B04970.factors[3] = 1.0f;
+            D_01B04970.color[0] = 1.0f;
             {
                 LightFadeWithThreshold *fade = &m60.lightThreshold;
                 fade->fade.object = &D_01B04970;
