@@ -111,14 +111,13 @@ extern void func_01B1BF88(P6PartArg *);
 extern void func_01B1BFD8(void *);
 extern void func_01B1C0E0(void *);
 extern void func_01B1CFE0(void *);
-typedef P6Node30 SceneVectorNode;
 
 /* CE38's three 09140 symbols resolve to the same address. DFA0 forms
  * 091D0 as 09140 + 0x90 and uses 09200 for another scale node. The
  * 0x30 stride is observable; the original array boundaries are inferred. */
-extern SceneVectorNode D_01B09080[4];
-extern SceneVectorNode D_01B09140[4];
-extern SceneVectorNode D_01B09200;
+extern P6Node30 D_01B09080[4];
+extern P6Node30 D_01B09140[4];
+extern P6Node30 D_01B09200;
 
 extern ModelLight D_01B08B40;
 
@@ -235,7 +234,7 @@ void ovl_09208_dfa0(EffectUpdate *update)
     s32 frame;
     u32 state;
     SceneController *object;
-    SceneVectorNode *particleScale = &D_01B09140[3];
+    P6Node30 *particleScale = &D_01B09140[3];
     ModelLight *lighting = &D_01B08B40;
     ColorTransition *color = &D_01B08D40;
     P5Chr *sceneCharacter = &D_01B08E00;
@@ -244,10 +243,10 @@ void ovl_09208_dfa0(EffectUpdate *update)
     P6Obj150 *particleTransform4 = &D_01B095C0[4];
     P6PartObj *particleObject0 = &D_01B0AAC0[0];
     P6PartObj *particleObject4 = &D_01B0AAC0[4];
-    SceneVectorNode *scaleNode0 = &D_01B09080[0];
-    SceneVectorNode *copiedPosition = &D_01B09080[2];
-    SceneVectorNode *scaleNode3 = &D_01B09080[3];
-    SceneVectorNode *vectorNode1 = &D_01B09140[1];
+    P6Node30 *scaleNode0 = &D_01B09080[0];
+    P6Node30 *copiedPosition = &D_01B09080[2];
+    P6Node30 *scaleNode3 = &D_01B09080[3];
+    P6Node30 *vectorNode1 = &D_01B09140[1];
     SceneTranslation *translation0 = &D_01B08F40[0];
     ScenePositionEffect *positionEffect1 = &D_01B07080[1];
     object = update->object;
