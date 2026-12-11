@@ -5,7 +5,7 @@ typedef struct {
     u8 bytes[0x54];
     s32 id;
     u8 rest[0x48];
-} Actor;
+} __attribute__((aligned(16))) Actor;
 typedef struct {
     u8 hdr[32];
     Actor actors[8];
@@ -255,13 +255,14 @@ void func_01B03A58(Task *task)
     Collection *c = &D_01B009F0;
     Scene *w = task->scene;
     int i;
-    float *center;
 again:
     switch (w->state) {
     case 0: {
         int count;
         int j;
         u8 *list;
+        Transform *pos;
+        pos = &D_01B011E0[3];
         start_collection(c, D_01B009A8, D_01B005D0, 16);
         list = MsGetTargetList(D_01B005D0, &count);
         w->count = 0;
@@ -280,23 +281,23 @@ again:
         call_func_01B05430(D_01B00F78, D_01B009A8);
         start_group(D_01B00F20, D_01B009C8, c, 255);
         call_func_01B04E48(D_01B00F48, D_01B009C8);
-        call_func_01B097E8(&D_01B011E0[3], D_01B009A8);
-        center = D_01B011E0[3].v;
-        calc_center(center);
-        D_01B011E0[3].v[1] = D_01B005D8;
+        call_func_01B097E8(pos, D_01B009A8);
+        calc_center(pos->v);
+        pos->v[1] = D_01B005D8;
         call_func_01B09CB8(D_01B00FB0, D_01B009A8);
         call_func_01B069D8(D_01B010A0, D_01B00FD0);
-        func_01B02F70(w->follow, &D_01B011E0[3], D_01B00FB0);
+        func_01B02F70(w->follow, pos, D_01B00FB0);
         w->state = 10;
         break;
     }
-    case 10:
+    case 10: {
+        Transform *pos = &D_01B011E0[3];
         call_func_01B065E8(D_01B010A0, 184);
-        center = D_01B011E0[3].v;
-        call_func_01B06968(D_01B010A0, center);
+        call_func_01B06968(D_01B010A0, pos->v);
         func_01B039E0(D_01B02238, w->selected, w->count);
         w->state++;
         break;
+    }
     case 11: {
         void *poll[2];
         Transform *pos, *color;
