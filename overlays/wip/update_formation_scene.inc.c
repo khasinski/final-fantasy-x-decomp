@@ -263,7 +263,7 @@ extern void SCENE_DIRECTION_MATRIX(float (*)[4], Position),
     SCENE_BEAM(Position, Position, int, void *, int, int, float), SCENE_CLEAR_BEAMS(void);
 extern Sprite *SCENE_ALLOCATE_SPRITE(void);
 
-#define GRAY(c) ((c) | (c) << 24 | ((c) << 16 | (c) << 8))
+#define GRAY(c) ((c) | (c) << 8 | (c) << 16 | (c) << 24)
 /* Each batch connects all three actor pairs in both directions. Selected emissions use a three-point sprite
  * path. */
 
