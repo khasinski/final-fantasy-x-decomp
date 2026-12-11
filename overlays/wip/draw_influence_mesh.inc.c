@@ -1,255 +1,335 @@
-#include "common.h"
-#include "textured_mesh_matrix.h"
+/* Lit, fogged textured mesh renderer whose vertex alpha follows a set of influence spheres: back-face and
+ * guard-band culls each triangle on VU0 and streams GIF packets from two alternating scratchpad banks.
+ * The including file defines DRAW_INFLUENCE_MESH, DEPTH_PARAMS, PROJECT_MATRICES, LIGHT_MATRIX, PROJECT_POINTS and
+ * COMPUTE_ALPHA, and PACKED_SIGNED_UV when the mesh UVs are signed 4.12 fixed point. */
 #include "vu0.h"
-typedef float Vec[4] __attribute__((aligned(16)));
+
+typedef unsigned long u64;
+typedef float Vec[4];
 typedef Vec Matrix[4];
 typedef union {
     u_long128 q;
-    unsigned long d[2];
+    u64 d[2];
     u32 w[4];
-} Word;
-#include "textured_mesh_geometry.h"
+} Qword;
+
 #include "../p1_overlay.h"
+#include "textured_mesh_geometry.h"
 
 typedef struct {
     Vec position, transformed;
     float radius;
     u8 extra[28];
 } Influence;
-extern int func_002DA610(int, int);
-extern int Sg_PacketGetPtr(void);
-extern u32 *func_002DB6D8(int);
-extern void func_002DBA28(void *, int);
+
+extern void *func_001038F8(void);
+extern void *func_002DB6D8(int);
+extern void func_002DBA28(void *, u32);
+extern void func_002DA610(int, int);
 extern void DEPTH_PARAMS(Vec, int *);
 extern void PROJECT_MATRICES(Matrix, Matrix);
 extern void LIGHT_MATRIX(Matrix);
 extern void PROJECT_POINTS(Matrix, Vec *, Vec *, int, Vec *, Matrix, float *);
 extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
-#define BASE ((Word *)0x70000000)
-static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); }
-static inline void ad(Word *w, unsigned long val, unsigned long reg) {
-    w->d[0] = val;
-    w->d[1] = reg;
-}
-#define kick(ch, w)                                                                                                    \
-    do {                                                                                                               \
-        func_002DA610(0, 0);                                                                                           \
-        func_002DBA28(ch, (u32)(w) | 0x80000000);                                                                      \
-    } while (0)
-#define CLIP(f)                                                                                                        \
-    VU0_OP("vsub.xyw $vf30,$vf" #f ",$vf21");                                                                          \
-    VU0_OP("vsub.xy $vf30,$vf20,$vf" #f)
+
+#include "textured_mesh_matrix.h"
+
 #ifdef PACKED_SIGNED_UV
 #define TRIANGLES_PER_BANK 20
-/* Build signed 12-bit fixed-point STQ and a zero fourth lane. */
-static inline void load_uv(const u16 uv[2])
-{
-    int s = (s16)uv[0], t = (s16)uv[1];
-    u_long128 sq, tq, packed;
-    MMI_OP3("pextlw", sq, 4096, s);
-    MMI_OP3Z("pextlw", tq, t);
-    MMI_OP3("pextlw", packed, tq, sq);
-    VU0_QMTC2(31, packed);
-    VU0_OP("vitof12.xyzw $vf31,$vf31");
-}
-#define LOAD_FACE_UV(k) load_uv(face->uv[k])
 #else
 #define TRIANGLES_PER_BANK 40
-#define LOAD_FACE_UV(k) \
-        st[0] = face->uv[k][0] * (1.0f / 4096.0f);                                                                     \
-        st[1] = face->uv[k][1] * (1.0f / 4096.0f);                                                                     \
-        VU0_LQC2(31, 0, st);
 #endif
-#define WRITE_VERTEX(f, k)                                                                                                    \
-    do {                                                                                                               \
-        LOAD_FACE_UV(k); \
-        VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #f "w");                                                                    \
-        VU0_SQC2(31, 0, out);                                                                                          \
-        out++;                                                                                                         \
-        color[3] = alpha[face->vertex[k]];                                                                             \
-        VU0_LQC2(18, 0, normals[face->normal[k]]);                                                                     \
-        VU0_LQC2(31, 0, color);                                                                                        \
-        VU0_OP("vmulax.xyzw ACC,$vf9,$vf18x");                                                                         \
-        VU0_OP("vmadday.xyzw ACC,$vf10,$vf18y");                                                                       \
-        VU0_OP("vmaddz.xyzw $vf30,$vf11,$vf18z");                                                                      \
-        VU0_OP("vmaxx.xyz $vf30,$vf30,$vf0x");                                                                         \
-        VU0_OP("vmulax.xyzw ACC,$vf13,$vf30x");                                                                        \
-        VU0_OP("vmadday.xyzw ACC,$vf14,$vf30y");                                                                       \
-        VU0_OP("vmaddaz.xyzw ACC,$vf15,$vf30z");                                                                       \
-        VU0_OP("vmaddw.xyzw $vf30,$vf16,$vf0w");                                                                       \
-        VU0_OP("vmul.xyz $vf31,$vf31,$vf30");                                                                          \
-        VU0_OP("vmaxx.xyz $vf31,$vf31,$vf0x");                                                                         \
-        VU0_OP("vminii.xyz $vf31,$vf31,I");                                                                            \
-        VU0_OP("vftoi0.xyzw $vf31,$vf31");                                                                             \
-        VU0_SQC2(31, 0, out);                                                                                          \
-        out++;                                                                                                         \
-        {                                                                                                              \
-            union {                                                                                                    \
-                float value;                                                                                           \
-                u32 i;                                                                                                 \
-            } fogword;                                                                                                 \
-            fogword.value = fog[face->vertex[k]];                                                                      \
-            VU0_QMTC2(31, fogword.i);                                                                                  \
-        }                                                                                                              \
-        VU0_OP("vaddx.w $vf" #f ",$vf21,$vf31x");                                                                      \
-        VU0_OP("vftoi4.xyzw $vf31,$vf" #f);                                                                            \
-        VU0_SQC2(31, 0, out);                                                                                          \
-        out++;                                                                                                         \
-    } while (0)
 
-void DRAW_INFLUENCE_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix normal, Matrix light, Influence *influences, int count) {
-    Matrix projection, view, transform, object, lighting;
-    Vec st, color, depth, cross;
+/* Tier 1.5: four matrix rows into consecutive VU0 registers. */
+#define LOAD_ROWS(a, b, c, d, m)                                                                   \
+    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\t"                         \
+                     "lqc2 $vf" #c ", 32(%0)\n\tlqc2 $vf" #d ", 48(%0)"                             \
+                     :                                                                             \
+                     : "r"(m)                                                                      \
+                     : "memory")
+
+/* Tier 1.5: three matrix rows into consecutive VU0 registers. */
+#define LOAD_ROWS3(a, b, c, m)                                                                     \
+    __asm__ volatile("lqc2 $vf" #a ", 0(%0)\n\tlqc2 $vf" #b ", 16(%0)\n\tlqc2 $vf" #c ", 32(%0)"   \
+                     :                                                                             \
+                     : "r"(m)                                                                      \
+                     : "memory")
+
+/* Tier 1.5: one influence centre into object space. */
+#define TRANSFORM_INFLUENCE(dst, src, m)                                                           \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tlqc2 $vf29, 16(%2)\n\t"            \
+                     "lqc2 $vf28, 32(%2)\n\tlqc2 $vf27, 48(%2)\n\t"                                 \
+                     "vmulax.xyzw ACC, $vf30, $vf31x\n\tvmadday.xyzw ACC, $vf29, $vf31y\n\t"       \
+                     "vmaddaz.xyzw ACC, $vf28, $vf31z\n\tvmaddw.xyzw $vf26, $vf27, $vf31w\n\t"     \
+                     "sqc2 $vf26, 0(%0)"                                                           \
+                     :                                                                             \
+                     : "r"(dst), "r"(src), "r"(m)                                                  \
+                     : "memory")
+
+/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
+#define FACE_NORMAL(dst, a, b, c)                                                                  \
+    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
+                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
+                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
+                     "sqc2 $vf30, 0(%0)"                                                           \
+                     :                                                                             \
+                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
+                     : "memory")
+
+/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
+/* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
+#define CLIP_FLAGS(flags)                                                                          \
+    VU0_OP("vnop");                                                                                \
+    VU0_OP("ctc2 $0, $vi16");                                                                      \
+    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
+                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
+                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
+                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
+                     : "=r"(flags)                                                                 \
+                     :                                                                             \
+                     : "$7")
+
+#ifdef PACKED_SIGNED_UV
+/* Tier 1.5: STQ of one corner from its signed 4.12 fixed-point mesh UV. */
+/* DEBT(REG): retail unpacks the UV through a3, t0 and t1. */
+#define CORNER_STQ(vf, k)                                                                          \
+    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\t"                             \
+                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t"             \
+                     "qmtc2 $7, $vf31\n\tvitof12.xyzw $vf31, $vf31\n\t"                            \
+                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)"                    \
+                     :                                                                             \
+                     : "r"(p), "r"(tri->uv[k])                                                     \
+                     : "$7", "$8", "$9", "memory")
+#else
+/* Tier 1.5: STQ of one corner, its texture coordinates divided by the clip w. */
+#define CORNER_STQ(vf, k)                                                                          \
+    st[0] = tri->uv[k][0] * scale;                                                                 \
+    st[1] = tri->uv[k][1] * scale;                                                                 \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" \
+                     :                                                                             \
+                     : "r"(p), "r"(st)                                                             \
+                     : "memory")
+#endif
+
+/* Tier 1.5: RGBA of one corner: the base color with its influence alpha, lit by its normal. */
+#define CORNER_LIGHT(normal)                                                                       \
+    __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                  \
+                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"        \
+                     "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"       \
+                     "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"       \
+                     "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"      \
+                     "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"           \
+                     "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)" \
+                     :                                                                             \
+                     : "r"(p), "r"(normal), "r"(color)                                             \
+                     : "memory")
+
+/* Tier 1.5: XYZF2 of one corner with its fog coefficient in w. */
+#define CORNER_XYZF(vf, f)                                                                         \
+    __asm__ volatile("qmtc2 %1, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x\n\t"                    \
+                     "vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)"                          \
+                     :                                                                             \
+                     : "r"(p), "r"(f)                                                              \
+                     : "memory")
+
+#define WRITE_VERTEX(vf, k)                                                                        \
+    CORNER_STQ(vf, k);                                                                             \
+    p++;                                                                                           \
+    color[3] = alpha[tri->vertex[k]];                                                              \
+    CORNER_LIGHT(normals[tri->normal[k]]);                                                         \
+    p++;                                                                                           \
+    CORNER_XYZF(vf, fog[tri->vertex[k]]);                                                          \
+    p++
+
+void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatrix, Matrix light,
+                         Influence *influences, int count)
+{
+    Matrix screen, camera, transform, object, lighting;
+    Vec st, color, depth;
     int fogColor[4];
-    int i, j, num = 0, which = 0;
+    Vec normal;
+    Entry *entry;
     void *ch;
-    Vec *projected, *worldPoints;
+    Qword *p;
+    Qword *pkt;
+    int bank = 0;
+    int i, j, k, left, info, cnt, next;
+#ifndef PACKED_SIGNED_UV
+    float scale;
+#endif
+    Submesh *sub;
+    Group *grp;
+    Triangle *tri;
+    Vec *vertices, *normals, *projected, *worldPoints;
     float *fog, *alpha;
-    Word *out, *base;
+
     func_002DA610(0, 0);
-    Ch_TextureLoadImage(character, -1);
-    func_0010D4D8(character, -1);
+    Ch_TextureLoadImage(chr, -1);
+    func_0010D4D8(chr, -1);
     func_002DA610(0, 0);
     DEPTH_PARAMS(depth, fogColor);
 #ifdef PACKED_SIGNED_UV
     func_002DA610(0, 0);
 #endif
     ch = func_002DB6D8(2);
-    BASE[0].q = 0;
-    BASE[0].w[0] = 0x70000006;
-    BASE[1].q = 0;
-    ad(BASE + 1, 0x1000000000008005UL, 14);
-    ad(BASE + 2, 0x7000d, 71);
-    ad(BASE + 3, 33, 20);
-    ad(BASE + 4, 0x31000108, 78);
-    ad(BASE + 5, 5, 8);
-    ad(BASE + 6, (long)fogColor[0] | ((unsigned long)(long)fogColor[1] << 8) | ((unsigned long)(long)fogColor[2] << 16),
-       61);
-    func_002DBA28(ch, 0xf0000000);
+
+    /* Fog and test registers. */
+    p = (Qword *)0x70000000;
+    p->q = 0;
+    p->w[0] = 0x70000006;
+    p++;
+    p->q = 0;
+    p->d[0] = 0x1000000000008005ULL;
+    p->d[1] = 14;
+    p++;
+    p->d[0] = 0x7000D;
+    p->d[1] = 71;
+    p++;
+    p->d[0] = 33;
+    p->d[1] = 20;
+    p++;
+    p->d[0] = 0x31000108;
+    p->d[1] = 78;
+    p++;
+    p->d[0] = 5;
+    p->d[1] = 8;
+    p++;
+    p->d[0] = (long)fogColor[0] | ((long)fogColor[1] << 8) | ((long)fogColor[2] << 16);
+    p->d[1] = 61;
+    func_002DBA28(ch, 0xF0000000);
     func_002DA610(0, 0);
-    BASE[0].q = 0;
-    BASE[0].w[0] = 0x70000003;
-    BASE[1].q = 0;
-    ad(BASE + 1, 0x1000000000008002UL, 14);
-    /* Each bank holds GIFtags with room for three ST/RGBAQ/XYZF vertices after each tag. */
-    for (i = 0; i < 2; i++)
-        for (j = 0; j < TRIANGLES_PER_BANK; j++) {
-            Word *tag = bank(i) + 1 + 10 * j;
-            tag->q = 0;
-            ad(tag, 0x303dc00000008003UL, 0x412);
+
+    /* Setup packet: the TEX0 and ALPHA registers follow per group. */
+    p = (Qword *)0x70000000;
+    p->q = 0;
+    p->w[0] = 0x70000003;
+    p++;
+    p->q = 0;
+    p->d[0] = 0x1000000000008002ULL;
+    p->d[1] = 14;
+
+    /* Prefill both scratchpad banks with the triangle GIF tags. */
+    for (; bank < 2; bank = next) {
+        next = bank + 1;
+        p = (Qword *)((bank & 1) == 0 ? 0x70000100 : 0x70002100);
+        p++;
+        for (k = TRIANGLES_PER_BANK - 1; k >= 0; k--) {
+            p->q = 0;
+            p->d[0] = 0x303DC00000008003ULL;
+            p->d[1] = 0x412;
+            p += 10;
         }
-    PROJECT_MATRICES(projection, view);
+    }
+
+    PROJECT_MATRICES(screen, camera);
     LIGHT_MATRIX(lighting);
     st[2] = 1.0f;
-    st[3] = 0;
-    color[0] = color[1] = color[2] = color[3] = 128.0f;
-    VU0_CTC2(21, 0x437f0000);
+    st[3] = 0.0f;
+    color[0] = 128.0f;
+    color[1] = 128.0f;
+    color[2] = 128.0f;
+    color[3] = 128.0f;
+    {
+        /* DEBT(REG): retail builds I = 255.0f in a3. */
+        register u32 unit __asm__("$7") = 0x437F0000;
+        VU0_CTC2(21, unit);
+    }
     VU0_LQC2(25, 0, depth);
-    VU0_QMTC2(20, 0x4580000045800000UL);
-    VU0_OP("vsub.xyzw $vf21,$vf0,$vf0");
-    VU0_LQC2(13, 0, light);
-    VU0_LQC2(14, 16, light);
-    VU0_LQC2(15, 32, light);
-    VU0_LQC2(16, 48, light);
-    base = bank(0);
-    base->q = 0;
-    base->w[0] = (0x70000000 | TRIANGLES_PER_BANK * 10);
-    out = base + 1;
-    /* The projection and influence helpers share these four regions of the packet arena. */
-    projected = (Vec *)Sg_PacketGetPtr();
-    worldPoints = (Vec *)(Sg_PacketGetPtr() + 0x60000);
-    fog = (float *)(Sg_PacketGetPtr() + 0xc0000);
-    alpha = (float *)(Sg_PacketGetPtr() + 0xf0000);
-    for (i = 0; i < mesh->count; i++) {
-        Entry *e = mesh->entries + i;
-        Submesh *sub = e->submesh;
-        Group *group = (Group *)((u8 *)sub + sub->group_offset);
-        Vec *positions = (Vec *)((u8 *)sub + sub->vertex_offset), *normals = (Vec *)((u8 *)sub + sub->normal_offset);
-        int remaining;
-        multiply_matrix(object, world, *e->matrix);
-        multiply_matrix(transform, view, object);
-        multiply_matrix(transform, projection, transform);
-        VU0_LQC2(1, 0, transform);
-        VU0_LQC2(2, 16, transform);
-        VU0_LQC2(3, 32, transform);
-        VU0_LQC2(4, 48, transform);
-        PROJECT_POINTS(transform, positions, projected, sub->points, worldPoints, object, fog);
-        multiply_matrix(transform, normal, *e->matrix);
+    {
+        /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
+        register u64 guard __asm__("$7") = 0x4580000045800000ULL;
+        VU0_QMTC2(20, guard);
+    }
+    VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
+    LOAD_ROWS(13, 14, 15, 16, light);
+
+    p = (Qword *)0x70000100;
+    p->q = 0;
+    p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
+    /* The projection and influence helpers share four regions of the packet arena. */
+    projected = func_001038F8();
+    worldPoints = (Vec *)((u8 *)func_001038F8() + 0x60000);
+    fog = (float *)((u8 *)func_001038F8() + 0xC0000);
+    alpha = (float *)((u8 *)func_001038F8() + 0xF0000);
+    info = 0;
+    cnt = 0;
+    pkt = (Qword *)0x70000100;
+    p = (Qword *)0x70000110;
+    for (i = 0, entry = mesh->entries; i < mesh->count; entry++, i++) {
+        sub = entry->submesh;
+        grp = (Group *)((u8 *)sub + sub->group_offset);
+        vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
+        normals = (Vec *)((u8 *)sub + sub->normal_offset);
+        multiply_matrix(object, model, *entry->matrix);
+        multiply_matrix(transform, camera, object);
+        multiply_matrix(transform, screen, transform);
+        VU0_LOAD_MATRIX_ROWS(transform);
+        PROJECT_POINTS(transform, vertices, projected, sub->points, worldPoints, object, fog);
+        multiply_matrix(transform, normalMatrix, *entry->matrix);
         multiply_matrix(transform, lighting, transform);
-        VU0_LQC2(9, 0, transform);
-        VU0_LQC2(10, 16, transform);
-        VU0_LQC2(11, 32, transform);
+        LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
-            VU0_LQC2(31, 0, influences[j].position);
-            VU0_LQC2(30, 0, object);
-            VU0_LQC2(29, 16, object);
-            VU0_LQC2(28, 32, object);
-            VU0_LQC2(27, 48, object);
-            VU0_OP("vmulax.xyzw ACC,$vf30,$vf31x");
-            VU0_OP("vmadday.xyzw ACC,$vf29,$vf31y");
-            VU0_OP("vmaddaz.xyzw ACC,$vf28,$vf31z");
-            VU0_OP("vmaddw.xyzw $vf26,$vf27,$vf31w");
-            VU0_SQC2(26, 0, influences[j].transformed);
+            TRANSFORM_INFLUENCE(influences[j].transformed, influences[j].position, object);
         }
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
-        for (remaining = sub->faces; remaining > 0;) {
-            Triangle *face = (Triangle *)(group + 1);
-            ad(BASE + 2, group->tex0[0] | ((unsigned long)group->tex0[1] << 32), 6);
-            ad(BASE + 3, group->alpha[0] | ((unsigned long)group->alpha[1] << 32), 66);
-            kick(ch, BASE);
-            if (group->kind == 16)
-                for (j = 0; j < group->count; j++, face++) {
-                    unsigned flags;
-                    VU0_LQC2(22, 0, projected[face->vertex[0]]);
-                    VU0_LQC2(23, 0, projected[face->vertex[1]]);
-                    VU0_LQC2(24, 0, projected[face->vertex[2]]);
-                    VU0_OP("vsub.xyz $vf31,$vf23,$vf22");
-                    VU0_OP("vsub.xyz $vf30,$vf24,$vf22");
-                    VU0_OP("vopmula.xyz ACC,$vf31,$vf30");
-                    VU0_OP("vopmsub.xyz $vf30,$vf30,$vf31");
-                    VU0_SQC2(30, 0, cross);
-                    if (cross[2] >= 0)
+        for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
+            {
+                Qword *q = (Qword *)0x70000020;
+                q->d[0] = ((u64)grp->tex0[1] << 32) | grp->tex0[0];
+                q->d[1] = 6;
+                q = (Qword *)0x70000030;
+                q->d[0] = ((u64)grp->alpha[1] << 32) | grp->alpha[0];
+                q->d[1] = 0x42;
+            }
+            tri = (Triangle *)(grp + 1);
+            func_002DA610(0, 0);
+            func_002DBA28(ch, 0xF0000000);
+            if (grp->kind == 16) {
+                for (j = 0; j < grp->count; j++, tri++) {
+                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
+                                tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
+                    if (normal[2] >= 0.0f) {
                         continue;
-                    VU0_OP("vnop");
-                    VU0_CTC2(16, 0);
-                    CLIP(22);
-                    CLIP(23);
-                    CLIP(24);
-                    VU0_OP("vnop");
-                    VU0_OP("vnop");
-                    VU0_OP("vnop");
-                    VU0_OP("vnop");
-                    VU0_OP("vnop");
-                    VU0_CFC2(flags, 16);
-                    if (flags & 0xc0)
-                        continue;
-                    out++;
+                    }
+                    {
+                        u32 clipped;
+
+                        CLIP_FLAGS(clipped);
+                        if (clipped != 0) {
+                            continue;
+                        }
+                    }
+                    p++;
                     WRITE_VERTEX(22, 0);
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
-                    if (++num == TRIANGLES_PER_BANK) {
-                        kick(ch, base);
-                        which ^= 1;
-                        base = bank(which);
-                        base->q = 0;
-                        base->w[0] = (0x70000000 | TRIANGLES_PER_BANK * 10);
-                        out = base + 1;
-                        num = 0;
+                    if (++cnt >= TRIANGLES_PER_BANK) {
+                        func_002DA610(0, 0);
+                        func_002DBA28(ch, (u32)pkt | 0x80000000);
+                        cnt = 0;
+                        info ^= 1;
+                        p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                        pkt = p;
+                        p->q = 0;
+                        p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
+                        p++;
                     }
                 }
-            if (num) {
-                base->q = 0;
-                base->w[0] = 0x70000000 | num * 10;
-                which ^= 1;
-                kick(ch, base);
-                base = bank(which);
-                base->q = 0;
-                base->w[0] = (0x70000000 | TRIANGLES_PER_BANK * 10);
-                out = base + 1;
-                num = 0;
             }
-            remaining -= group->count;
-            group = (Group *)face;
+            if (cnt != 0) {
+                pkt->q = 0;
+                pkt->w[0] = (cnt * 10) | 0x70000000;
+                cnt = 0;
+                func_002DA610(0, 0);
+                func_002DBA28(ch, (u32)pkt | 0x80000000);
+                info ^= 1;
+                p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                pkt = p;
+                p->q = 0;
+                p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
+                p++;
+            }
         }
     }
     func_002DA610(0, 0);
