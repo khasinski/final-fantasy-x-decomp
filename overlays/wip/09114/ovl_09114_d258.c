@@ -1137,41 +1137,43 @@ retry:
 
     case 102:
         if (s8->stateFrames >= 12) {
-            ((DirectionalSpriteEmitterInit *)&m60)->parent = &D_01B00FB0;
-            ((DirectionalSpriteEmitterInit *)&m60)->object = &D_01B06AD0;
-            ((DirectionalSpriteEmitterInit *)&m60)->origin = &D_01B04C80[0].node.v;
-            ((DirectionalSpriteEmitterInit *)&m60)->velocity = p5600->matrix[2];
-            ((DirectionalSpriteEmitterInit *)&m60)->storage = 0;
-            ((DirectionalSpriteEmitterInit *)&m60)->capacity = 0;
-            ((DirectionalSpriteEmitterInit *)&m60)->stride = 0;
-            func_01B0FEF8(&m60.emitter);
-            D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
-            D_01B06AD0.anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
+            SceneTranslation *c80 = &D_01B04C80[0];
+            Msg60 *command = &m60;
+            DirectionalSpriteEmitter *emitter = &D_01B06AD0;
+            ResourceNode *effect;
+            command->emitter.parent = &D_01B00FB0;
+            m60.emitter.object = emitter;
+            m60.emitter.origin = &c80->node.v;
+            m60.emitter.velocity = p5600->matrix[2];
+            m60.emitter.storage = 0;
+            m60.emitter.capacity = 0;
+            m60.emitter.stride = 0;
+            func_01B0FEF8(&command->emitter);
+            emitter->anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
+            emitter->anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
             p4a30->current.r = 180.0f;
             p4a30->target.r = 0.0f;
             p4a30->target.a = 128.0f;
-            ((ColorTransitionMessage *)&m60)->transition = p4a30;
-            ((ColorTransitionMessage *)&m60)->step = 1.0f / 30.0f;
-            ((ColorTransitionMessage *)&m60)->repetitions = 1;
+            m60.color.transition = p4a30;
+            command->color.step = 1.0f / 30.0f;
+            command->color.repetitions = 1;
             p4a30->current.b = 180.0f;
             p4a30->current.g = 180.0f;
             p4a30->current.a = 128.0f;
             p4a30->target.b = 0.0f;
             p4a30->target.g = 0.0f;
-            func_01B12B70(&m60.color);
-            {
-                ResourceNodeInit *message = &m60.resource;
-                message->parent = &D_01B00F70;
-                message->source = &D_01B00D30;
-                message->target = &D_01B04C80[0];
-                message->resource = D_01B00960;
-                message->index = 3;
-                message->object = &D_01B0AB50[3];
-                func_01B1BF20(message);
-            }
-            ((ResourceCountdown *)&m60)->object = &D_01B0AB50[3];
-            ((ResourceCountdown *)&m60)->frames = 0;
-            func_01B1BEE8(&m60.countdown);
+            func_01B12B70(&command->color);
+            command->resource.parent = &D_01B00F70;
+            command->resource.source = &D_01B00D30;
+            m60.resource.target = c80;
+            m60.resource.resource = D_01B00960;
+            command->resource.index = 3;
+            effect = &D_01B0AB50[3];
+            m60.resource.object = effect;
+            func_01B1BF20(&command->resource);
+            m60.countdown.object = effect;
+            m60.countdown.frames = 0;
+            func_01B1BEE8(&command->countdown);
             s8->state++;
         }
         break;
