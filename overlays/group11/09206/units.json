@@ -18968,5 +18968,34 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09206_draw_two_pass_mesh.c",
+    "containers": [
+      9206
+    ],
+    "text_start": "0x01B02B30",
+    "text_end": "0x01B0359C",
+    "functions": 1,
+    "discovered_code_bytes": 2668,
+    "syms": {
+      "D_01B11E30": "0x01B11E30",
+      "func_01B06C30": "0x01B06C30",
+      "func_01B06DE0": "0x01B06DE0",
+      "func_01B02AF0": "0x01B02AF0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9206,
+        "text_start": "0x01B02B30",
+        "text_end": "0x01B0359C",
+        "syms": {
+          "D_01B11E30": "0x01B11E30",
+          "func_01B06C30": "0x01B06C30",
+          "func_01B06DE0": "0x01B06DE0",
+          "func_01B02AF0": "0x01B02AF0"
+        }
+      }
+    ]
   }
 ]

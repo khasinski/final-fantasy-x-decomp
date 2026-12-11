@@ -383,5 +383,34 @@
       "func_01B08620": "0x01B08620",
       "func_01B09430": "0x01B09430"
     }
+  },
+  {
+    "src": "ovl_09630_draw_two_pass_mesh.c",
+    "containers": [
+      9630
+    ],
+    "text_start": "0x01B028E0",
+    "text_end": "0x01B0334C",
+    "functions": 1,
+    "discovered_code_bytes": 2668,
+    "syms": {
+      "D_01B11810": "0x01B11810",
+      "func_01B06478": "0x01B06478",
+      "func_01B06628": "0x01B06628",
+      "func_01B028A0": "0x01B028A0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9630,
+        "text_start": "0x01B028E0",
+        "text_end": "0x01B0334C",
+        "syms": {
+          "D_01B11810": "0x01B11810",
+          "func_01B06478": "0x01B06478",
+          "func_01B06628": "0x01B06628",
+          "func_01B028A0": "0x01B028A0"
+        }
+      }
+    ]
   }
 ]

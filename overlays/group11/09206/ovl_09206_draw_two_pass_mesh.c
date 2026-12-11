@@ -3,4 +3,4 @@
 #define GET_PROJECTION_MATRICES func_01B06C30
 #define LIGHT_MATRIX func_01B06DE0
 #define PROJECT_VERTICES func_01B02AF0
-#include "../draw_two_pass_mesh.inc.c"
+#include "../../draw_two_pass_mesh.inc.c"
