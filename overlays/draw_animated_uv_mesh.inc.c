@@ -121,15 +121,20 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     void *ch;
     Qword *p;
     Qword *pkt;
+#ifdef DRAW_FIRST_ENTRY_ONLY
+    /* The first-entry variant fills the banks with j, and declares the entry table and i late, which orders their
+     * spill slots as in retail. */
+    int j, k, info, cnt, left, next;
+    Entry *entries;
+    int i;
+#else
     int bank = 0;
     int i, j, k, info, cnt, left, next;
+#endif
     Submesh *sub;
     Group *grp;
     Triangle *tri;
     Vec *vertices, *normals, *projected;
-#ifdef DRAW_FIRST_ENTRY_ONLY
-    Entry *entries;
-#endif
 #ifdef MATERIAL_POSITION_SCALE
 #define CAMERA camera
 #else
@@ -138,9 +143,6 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
 #define CAMERA cam
 #endif
 
-#ifdef DRAW_FIRST_ENTRY_ONLY
-    entries = mesh->entries;
-#endif
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
 
@@ -169,9 +171,15 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     color[3] = (int)(alpha << 7) / (int)color[2];
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag and RGBAQ). */
+#ifdef DRAW_FIRST_ENTRY_ONLY
+    for (j = 0; j < 2; j = next) {
+        next = j + 1;
+        p = (Qword *)((j & 1) == 0 ? 0x70000000 : 0x70002000);
+#else
     for (; bank < 2; bank = next) {
         next = bank + 1;
         p = (Qword *)((bank & 1) == 0 ? 0x70000000 : 0x70002000);
+#endif
         p->q = 0;
         p->w[0] = 0x700000C8;
         p++;
@@ -214,12 +222,10 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
     VU0_LQC2(25, 0, bias);
     VU0_LQC2(19, 0, scale);
-#if defined(MATERIAL_POSITION_SCALE) && !defined(DRAW_FIRST_ENTRY_ONLY)
+#ifdef MATERIAL_POSITION_SCALE
     /* DEBT(REG): the repeated operand raises the pointer's allocation priority so the bias, position-scale and
-     * scale pointers land in s1, s4 and s5 as in retail. */
+     * scale pointers land in the callee-saved registers retail uses. */
     VU0_LQC2_WITH(16, positionScale, positionScale);
-#elif defined(MATERIAL_POSITION_SCALE)
-    VU0_LQC2(16, 0, positionScale);
 #endif
     {
         /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
@@ -231,7 +237,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     bias[1] = v;
     bias[2] = 100.0f;
     bias[3] = 0.0f;
-#if defined(MATERIAL_POSITION_SCALE) && !defined(DRAW_FIRST_ENTRY_ONLY)
+#ifdef MATERIAL_POSITION_SCALE
     /* DEBT(REG): see the position-scale load above. */
     VU0_LQC2_WITH(17, bias, bias);
 #else
@@ -241,6 +247,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     pkt = (Qword *)0x70000000;
     p = (Qword *)0x70000010;
 #ifdef DRAW_FIRST_ENTRY_ONLY
+    entries = mesh->entries;
     for (i = 0, entry = entries; i < 1; entry++, i++) {
 #else
     for (i = 0, entry = entries; i < mesh->count; entry++, i++) {
@@ -255,6 +262,10 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
         VU0_LOAD_MATRIX_ROWS(transform);
         projected = func_001038F8();
         PROJECT_VERTICES(vertices, projected, sub->points);
+#ifdef DRAW_FIRST_ENTRY_ONLY
+        /* DEBT(REG): an extra use ranks the projected vertices above the source vertices, as in retail. */
+        __asm__ volatile("" : : "r"(projected));
+#endif
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
@@ -274,8 +285,18 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
                     }
                     p++;
                     WRITE_VERTEX(22, 0);
+#ifdef DRAW_FIRST_ENTRY_ONLY
+                    /* DEBT(REG): the loop scope weights the last corners' pointer uses so j, the normals and
+                     * the vertices get retail's registers. */
+                    CORNER_STQ(23, normals[tri->normal[1]], vertices[tri->vertex[1]]);
+                    do {
+                        CORNER_XYZ(23);
+                        WRITE_VERTEX(24, 2);
+                    } while (0);
+#else
                     WRITE_VERTEX(23, 1);
                     WRITE_VERTEX(24, 2);
+#endif
                     if (++cnt >= 20) {
                         func_002DA610(0, 0);
                         func_002DBA28(ch, (u32)pkt | 0x80000000);
