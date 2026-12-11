@@ -25,16 +25,16 @@ extern float CHARACTER_HEIGHT(int);
 static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); }
 /* DEBT(REG): retail addresses the TEX0/ALPHA header quadwords through a3. */
 #define ad(w, val, reg)                                                                                            \
-    do {                                                                                                           \
+    {                                                                                                              \
         register Word *header __asm__("$7") = (w);                                                                 \
         header->d[0] = (val);                                                                                      \
         header->d[1] = (reg);                                                                                      \
-    } while (0)
+    }
 #define kick(ch, w)                                                                                                    \
-    do {                                                                                                               \
+    {                                                                                                                  \
         func_002DA610(0, 0);                                                                                           \
         func_002DBA28(ch, (u32)(w) | 0x80000000);                                                                      \
-    } while (0)
+    }
 #define CLIP(f)                                                                                                        \
     VU0_OP("vsub.xyw $vf30,$vf" #f ",$vf21");                                                                          \
     VU0_OP("vsub.xy $vf30,$vf20,$vf" #f)
