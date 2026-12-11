@@ -746,7 +746,6 @@ dispatch:
         object->state = 0x33U;
         /* fall through */
     case 0x33: {
-        SceneCommand *message = &command;
         func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00848, 5, 0));
         D_01B0BC50.state = 0x19A;
         scaleNode0->v.w = 0.0385f;
@@ -755,18 +754,26 @@ dispatch:
         scaleNode0->v.z = 1.0f;
         m74 = particleObject0;
         func_01B1BFD8(&m74);
-        prepareSceneParticle(&message->particle, particleObject0, particleTransform0, 4);
-        func_01B1BF88(&message->particle);
-        command.resource.object = &D_01B0B8C0[2];
-        command.resource.source = &D_01B00AB0;
-        command.resource.resource = D_01B00848;
-        command.resource.target = translation0;
-        command.resource.index = 2;
-        command.resource.parent = &D_01B00CF0;
-        func_01B1B718(&message->resource);
-        command.countdown.object = &D_01B0B8C0[2];
-        command.countdown.frames = 0;
-        func_01B1B6E0(&message->countdown);
+        {
+            SceneCommand *message = &command;
+            command.particle.obj = particleObject0;
+            message->particle.parent = &D_01B00D30;
+            command.particle.transform = particleTransform0;
+            command.particle.res = D_01B1E36C;
+            message->particle.heap = &D_01B1E340;
+            message->particle.idx = 4;
+            func_01B1BF88(&message->particle);
+            message->resource.parent = &D_01B00CF0;
+            message->resource.resource = D_01B00848;
+            message->resource.source = &D_01B00AB0;
+            message->resource.target = translation0;
+            message->resource.index = 2;
+            message->resource.object = &D_01B0B8C0[2];
+            func_01B1B718(&message->resource);
+            message->countdown.object = &D_01B0B8C0[2];
+            message->countdown.frames = 0;
+            func_01B1B6E0(&message->countdown);
+        }
         frame = 0;
         object->stateFrames = 0;
         goto incrementState;
