@@ -1,11 +1,6 @@
-/* WIP (LEV 324 at -O2 -G0 in 9194 and 9647). Locals are declared in retail's frame order: every
- * slot through 0x300 matches (frame 976 + spills). Retail details still missing:
- * - only &start lives in a saved register (s4); the other local addresses passed to the vector
- *   calls are rematerialised (addiu aN,sp,N) at each call, and the w = 1 stores are addressed off
- *   s4 (e.g. 236(s4) for previous[0].w). Here CSE keeps most addresses in saved registers and spills.
- * - the 32-byte slot at 0x130 and the 16-byte slot at 0x1B0 are unidentified (spare, spare2).
- * - helpers ending in a call cannot be inlined by this compiler ("sibling calls"), so retail's
- *   calls are not inside one-call wrappers. */
+/* WIP (LEV 134 at -O2 -G0 in 9194). The strip builder is an inline helper: its locals form a block of the
+ * frame addressed through one base register (retail s4), and its constant-address argument folds into
+ * sp-relative loads except where noted. */
 #include "../p6_overlay.h"
 #include "vu0.h"
 
@@ -81,71 +76,34 @@ extern void func_002DD020(void *, void *, void *), func_002DD038(void *, void *,
     func_002DCEC8(void *, void *);
 extern void *op1_md_draw(Header *, Draw *);
 
-void DRAW_GRADED_STRIP(Effect *e) {
-    P6Vec colors[3], last, tip;
-    Matrix world;
-    Strip strip;
-    Query q;
-    Draw draw;
-    u32 spare[5];
+static inline void build_strip(Strip *s) {
     P6Vec start, delta, inner, outer, center, source, spare2;
     Matrix view;
     u32 channels[3][4];
     P6Vec previous[5], next[5];
     u32 rowA[5], rowB[5];
-    Strip *s;
+    Strip *sv = s;
+    u8 *p;
+    u32 *c0p, *c1p, *c2p;
     Header *header;
     P6Vec *vertices;
     Prim *primitive;
     Quad *quad;
-    float t, opacity, width;
+    float t, step = 1.0f;
     int row, index;
     u32 c0, c1, c2;
 
-    if (e->opacity <= 0.0f) {
-        func_002B2F18(e->channel);
-        return;
-    }
-    q.node = e->trail;
-    QUERY_TRAIL(&q);
-    func_002DD0B0(&last, q.points[1] + q.count[1] - 1);
-    last.w = 1.0f;
-    func_002DD0B0(&tip, e->tip + 0xD0);
-    func_002DCE38(world, D_01B00A00, e->root + 0xA0);
-    opacity = e->opacity;
-    colors[0].x = 0.9375f;
-    colors[0].y = 0.5f;
-    colors[0].z = 0.5f;
-    colors[0].w = opacity;
-    colors[1].x = 0.5f;
-    colors[1].y = 0.125f;
-    colors[1].z = 0;
-    colors[1].w = opacity * 0.1875f;
-    colors[2].x = 0;
-    colors[2].y = 0.125f;
-    colors[2].z = 0.5f;
-    colors[2].w = opacity * 0.0f;
-    strip.backing = STRIP_HEADER;
-    strip.projection = &D_01B00980;
-    strip.colors[0] = &colors[0];
-    strip.colors[1] = &colors[1];
-    strip.colors[2] = &colors[2];
-    width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
-    strip.width = width;
-    strip.tip[0] = tip.x;
-    strip.tip[1] = tip.y;
-    strip.tip[2] = tip.z;
-    strip.last[0] = last.x;
-    strip.last[1] = last.y;
-    strip.last[2] = last.z;
-
-    s = &strip;
-    header = (Header *)s->backing;
-    vertices = (P6Vec *)(((u32)(header + 1) + 15) & ~15);
-    primitive = (Prim *)(vertices + 10);
+    /* DEBT(FAKE): keeps the colour reads off a separate copy of the strip pointer (retail s0) */
+    __asm__("" : "+r"(sv));
+    p = s->backing;
+    header = (Header *)p;
+    p = (u8 *)(((u32)p + sizeof(Header) + 15) & ~15);
+    vertices = (P6Vec *)p;
+    p += 10 * sizeof(P6Vec);
+    primitive = (Prim *)p;
     quad = (Quad *)(primitive + 1);
     header->flag = 0;
-    header->pa = (u8 *)primitive - (u8 *)header;
+    header->pa = p - (u8 *)header;
     header->va = (u8 *)vertices - (u8 *)header;
     header->na = 0;
     header->pc = 1;
@@ -167,28 +125,29 @@ void DRAW_GRADED_STRIP(Effect *e) {
     func_002DCE08(&delta, view, &source);
     func_002DD038(&delta, &delta, &start);
     func_002DCEC8(&inner, &delta);
-    {
-        float x = inner.x;
-        inner.x = inner.y * s->width;
-        inner.y = -x * s->width;
-    }
+    t = inner.x;
+    inner.x = inner.y * s->width;
+    inner.y = -t * s->width;
     inner.z = inner.w = 0;
     outer.x = inner.x * (s->width * 5.0f);
     outer.y = inner.y * (s->width * 5.0f);
     outer.z = outer.w = 0;
+    c0p = channels[0];
+    c1p = channels[1];
+    c2p = channels[2];
     VU0_QMTC2(31, 0x437f0000);
-    VU0_LQC2(30, 0, s->colors[2]);
+    VU0_LQC2(30, 0, sv->colors[2]);
     VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
     VU0_OP("vftoi0.xyzw $vf30, $vf30");
-    VU0_SQC2(30, 0, channels[0]);
-    VU0_LQC2(30, 0, s->colors[1]);
+    VU0_SQC2(30, 0, c0p);
+    VU0_LQC2(30, 0, sv->colors[1]);
     VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
     VU0_OP("vftoi0.xyzw $vf30, $vf30");
-    VU0_SQC2(30, 0, channels[1]);
-    VU0_LQC2(30, 0, s->colors[0]);
+    VU0_SQC2(30, 0, c1p);
+    VU0_LQC2(30, 0, sv->colors[0]);
     VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
     VU0_OP("vftoi0.xyzw $vf30, $vf30");
-    VU0_SQC2(30, 0, channels[2]);
+    VU0_SQC2(30, 0, c2p);
     t = 0.0f;
     func_002DD068(&center, &delta, t);
     func_002DD020(&center, &center, &start);
@@ -196,9 +155,9 @@ void DRAW_GRADED_STRIP(Effect *e) {
     primitive->ptype = 4;
     primitive->pc = 4;
     primitive->tex0 = 0;
-    c0 = (channels[0][0] & 255) | ((channels[0][1] & 255) << 8) | ((channels[0][2] & 255) << 16) | (channels[0][3] << 24);
-    c1 = (channels[1][0] & 255) | ((channels[1][1] & 255) << 8) | ((channels[1][2] & 255) << 16) | (channels[1][3] << 24);
-    c2 = (channels[2][0] & 255) | ((channels[2][1] & 255) << 8) | ((channels[2][2] & 255) << 16) | (channels[2][3] << 24);
+    c0 = (channels[0][0] & 255) | ((channels[0][1] & 255) << 8) | ((channels[0][2] & 255) << 16) | ((channels[0][3] & 255) << 24);
+    c1 = (channels[1][0] & 255) | ((channels[1][1] & 255) << 8) | ((channels[1][2] & 255) << 16) | ((channels[1][3] & 255) << 24);
+    c2 = (channels[2][0] & 255) | ((channels[2][1] & 255) << 8) | ((channels[2][2] & 255) << 16) | ((channels[2][3] & 255) << 24);
     rowA[0] = rowA[4] = c0;
     rowA[1] = rowA[3] = c1;
     rowA[2] = c2;
@@ -223,9 +182,8 @@ void DRAW_GRADED_STRIP(Effect *e) {
     vertices += 5;
     index = 5;
     row = 0;
-loop:
-    {
-        t += 1.0f;
+    while (1) {
+        t += step;
         func_002DD068(&center, &delta, t);
         func_002DD020(&center, &center, &start);
         func_002DD020(&next[0], &center, &outer);
@@ -277,20 +235,68 @@ loop:
         next[4].w = 1.0f;
         quad += 4;
         if (++row > 0)
-            goto done;
+            break;
         index += 5;
         vertices += 5;
-        previous[0] = next[0];
-        previous[1] = next[1];
-        previous[2] = next[2];
-        previous[3] = next[3];
-        previous[4] = next[4];
+        ((u_long128 *)previous)[0] = ((u_long128 *)next)[0];
+        ((u_long128 *)previous)[1] = ((u_long128 *)next)[1];
+        ((u_long128 *)previous)[2] = ((u_long128 *)next)[2];
+        ((u_long128 *)previous)[3] = ((u_long128 *)next)[3];
+        ((u_long128 *)previous)[4] = ((u_long128 *)next)[4];
     }
-    goto loop;
-done:
-    primitive = (Prim *)(((u32)quad + 3) & ~3);
-    primitive->ptype = -1;
-    s->backing = (u8 *)(((u32)(primitive + 1) + 15) & ~15);
+    p = (u8 *)(((u32)quad + 3) & ~3);
+    ((Prim *)p)->ptype = -1;
+    s->backing = (u8 *)(((u32)(p + sizeof(Prim)) + 15) & ~15);
+}
+
+void DRAW_GRADED_STRIP(Effect *e) {
+    P6Vec colors[3], last, tip;
+    Matrix world;
+    Strip strip;
+    Query q;
+    Draw draw;
+    u32 spare[8];
+    Header *header;
+    float opacity, width;
+
+    if (e->opacity <= 0.0f) {
+        func_002B2F18(e->channel);
+        return;
+    }
+    q.node = e->trail;
+    QUERY_TRAIL(&q);
+    func_002DD0B0(&last, q.points[1] + q.count[1] - 1);
+    last.w = 1.0f;
+    func_002DD0B0(&tip, e->tip + 0xD0);
+    func_002DCE38(world, D_01B00A00, e->root + 0xA0);
+    opacity = e->opacity;
+    colors[0].x = 0.9375f;
+    colors[0].y = 0.5f;
+    colors[0].z = 0.5f;
+    colors[0].w = opacity;
+    colors[1].x = 0.5f;
+    colors[1].y = 0.125f;
+    colors[1].z = 0;
+    colors[1].w = opacity * 0.1875f;
+    colors[2].x = 0;
+    colors[2].y = 0.125f;
+    colors[2].z = 0.5f;
+    colors[2].w = opacity * 0.0f;
+    strip.backing = STRIP_HEADER;
+    strip.projection = &D_01B00980;
+    strip.colors[0] = &colors[0];
+    strip.colors[1] = &colors[1];
+    strip.colors[2] = &colors[2];
+    width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
+    strip.width = width;
+    strip.tip[0] = tip.x;
+    strip.tip[1] = tip.y;
+    strip.tip[2] = tip.z;
+    strip.last[0] = last.x;
+    strip.last[1] = last.y;
+    strip.last[2] = last.z;
+
+    build_strip(&strip);
     header = (Header *)STRIP_HEADER;
     draw.flags = 0x2404;
     draw.context = D_00303550;
