@@ -379,7 +379,8 @@ dispatch:
         func_01B17C60(&message->translation);
         translation0->translation[0] = -0.05f;
         translation0->translation[1] = 3.8f;
-        message->translation.parent = &D_01B00CF0;
+        /* Typed store, outside the union alias set. */
+        ((SceneTranslationInit *)message)->parent = &D_01B00CF0;
         translation0->translation[2] = -0.1f;
         command.translation.object = translation1;
         command.translation.source = &characterTransform->node;
