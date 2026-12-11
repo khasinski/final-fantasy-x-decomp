@@ -130,8 +130,8 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     float *depth;
     void *vertices;
     u64 tex;
-    int i, k, left, next, used, info;
-    int j = 0;
+    int k, left, next, used, info;
+    int i = 0;
 
     func_002DA610(0, 0);
     colors[0].w[0] = 128;
@@ -148,9 +148,9 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     colors[2].w[3] = (int)(thirdAlpha << 7) / (int)colors[2].w[2];
 
     /* Prefill both scratchpad banks with ten triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ of all passes). */
-    for (; j < 2; j = next) {
-        next = j + 1;
-        p = (ShardQword *)((j & 1) == 0 ? 0x70000000 : 0x70002000);
+    for (; i < 2; i = next) {
+        next = i + 1;
+        p = (ShardQword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
         p->q = 0;
         p->w[0] = 0x70000154;
         p++;
