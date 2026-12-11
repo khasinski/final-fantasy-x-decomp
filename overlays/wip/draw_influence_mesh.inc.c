@@ -55,6 +55,15 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
                      : "r"(m)                                                                      \
                      : "memory")
 
+#ifdef PACKED_SIGNED_UV
+/* DEBT(REG): a repeated operand raises the face normal and color addresses to retail's s4/s3. */
+#define NORMAL_PIN(x) , "r"(x)
+#define COLOR_PIN(x) , "r"(x)
+#else
+#define NORMAL_PIN(x)
+#define COLOR_PIN(x)
+#endif
+
 /* Tier 1.5: one influence centre into object space. */
 #define TRANSFORM_INFLUENCE(dst, src, m)                                                           \
     __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tlqc2 $vf29, 16(%2)\n\t"            \
@@ -73,7 +82,7 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
                      "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
                      "sqc2 $vf30, 0(%0)"                                                           \
                      :                                                                             \
-                     : "r"(dst), "r"((a)), "r"((b)), "r"((c))                                          \
+                     : "r"(dst), "r"((a)), "r"((b)), "r"((c)) NORMAL_PIN(dst)                              \
                      : "memory")
 
 /* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
@@ -122,7 +131,7 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
                      "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"           \
                      "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)" \
                      :                                                                             \
-                     : "r"(p), "r"(normal), "r"(color)                                             \
+                     : "r"(p), "r"(normal), "r"(color) COLOR_PIN(color)                                \
                      : "memory")
 
 /* Tier 1.5: XYZF2 of one corner with its fog coefficient in w. */
@@ -162,15 +171,11 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     Triangle *tri;
     Vec *vertices, *normals, *projected, *worldPoints;
     float *alpha, *fog;
-#ifdef PACKED_SIGNED_UV
-    /* DEBT(REG): reaching the face normal through a pointer keeps it in a register, as in retail. */
-    float *z;
-#define FACE_Z z
-#else
-#define FACE_Z normal
-#endif
     int left, info;
     int n;
+#ifdef PACKED_SIGNED_UV
+    u8 *src, *dst;
+#endif
 
     func_002DA610(0, 0);
     Ch_TextureLoadImage(chr, -1);
@@ -284,9 +289,17 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
         multiply_matrix(transform, lighting, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
+#ifdef PACKED_SIGNED_UV
+            /* DEBT(REG): stepping one pointer to the transformed centre leaves the copy in v0, as in retail. */
+            dst = (u8 *)&influences[j];
+            src = dst;
+            dst += 16;
+            TRANSFORM_INFLUENCE(dst, src, object);
+#else
             Influence *inf = &influences[j];
 
             TRANSFORM_INFLUENCE(inf->transformed, inf->position, object);
+#endif
         }
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
@@ -303,12 +316,9 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
             func_002DBA28(ch, 0xF0000000);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-#ifdef PACKED_SIGNED_UV
-                    z = normal;
-#endif
-                    FACE_NORMAL(FACE_Z, tri->vertex[0] * 16 + (u32)projected,
+                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
                                 tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
-                    if (FACE_Z[2] >= 0.0f) {
+                    if (normal[2] >= 0.0f) {
                         continue;
                     }
                     {
