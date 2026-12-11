@@ -1200,7 +1200,7 @@ int UPDATE_FORMATION_SCENE(void)
                     if (!s)
                         break;
                     s->update = SCENE_TICK_SPARK;
-                    s->age = s->flags = 0;
+                    s->flags = s->age = 0;
                     s->texture = SCENE_SPARK_TEXTURE;
                     s->type = 1;
                     s->color = 0x20808080;
