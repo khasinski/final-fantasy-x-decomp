@@ -165,6 +165,21 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
     command.rotation = rotation;
     func_01B16360(&command);
 }
+static inline void initialize_transform2(ComponentTransformNode *object, void *parent, void *componentData,
+                                        SceneVectorNode *position, Obj7760Elem *rotation, void *scale)
+{
+    ComponentTransformInit command;
+    command.position = position;
+    command.scale = scale;
+    command.object = object;
+    rotation->w24 = -0x2000;
+    rotation->w20 = 0;
+    rotation->w28 = 0;
+    command.parent = parent;
+    command.componentData = componentData;
+    command.rotation = rotation;
+    func_01B16360(&command);
+}
 static inline void initModelLight(ModelLight *object, struct P6Node *parent) {
     ModelLightInit message;
     message.object = object;
@@ -371,9 +386,9 @@ void func_01B0B008(ArgB008 *s0)
         call_10f60(p70a0, &p7340->vector[0]);
         /* DEBT(ORDER): Constrain the scale store to occur between the output-vector and attachment calls. */
         *(float volatile *)&p7340->vector[3] = f1_0;
-        call_156a8_v(p7760, D_01B00D20);
+        call_156a8_v(&D_01B07760[0], D_01B00D20);
         call_11078(p70a0, &p7760->w20);
-        initialize_transform(D_01B07FA0, D_01B00D20, &D_01B00AC0, p7340, p7760, D_01B00A60);
+        initialize_transform(D_01B07FA0, D_01B00D20, &D_01B00AC0, p7340, &D_01B07760[0], D_01B00A60);
         initModelLight(p6d40, (struct P6Node *)D_01B00D60);
         p6d40->factors[3] = 0.5f;
         p6d40->factors[2] = 0.5f;
@@ -405,10 +420,7 @@ void func_01B0B008(ArgB008 *s0)
             *(volatile float *)&p7430->vector[3] = f1_0;
         }
         call_156a8_v(p7790, D_01B00D20);
-        p7790->w24 = -0x2000;
-        p7790->w20 = 0;
-        p7790->w28 = 0;
-        initialize_transform(&D_01B080F0, D_01B00D20, p7fa0, p7430, p7790, D_01B00A60);
+        initialize_transform2(&D_01B080F0, D_01B00D20, p7fa0, p7430, p7790, D_01B00A60);
         call_15010(p7230, D_01B00D20, p7fa0);
         {
             /* DEBT(ORDER): Load the source x coordinate before y and z. */
