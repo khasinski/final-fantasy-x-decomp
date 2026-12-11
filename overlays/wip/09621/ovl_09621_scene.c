@@ -188,9 +188,9 @@ again:
         a.attach.command.object = &w->transforms[0];
         p->attach.command.position = &w->positionNode;
         a.attach.command.rotation = &w->rotation;
-        q->scale = D_01B00910;
         q->parent = D_01B00BB0;
         q->componentData = D_01B00970;
+        q->scale = D_01B00910;
         func_01B12B10(q);
         w->transforms[0].state = w->tracking.base.state;
         a.attach.init.object = &w->initialScale;
@@ -304,9 +304,9 @@ again:
         if (w->position >= 1.0f) {
             v[2] = 1.0f;
             a.tint.object = &w->effects[0];
-            a.tint.frames = 10;
             v[1] = 1.0f;
             v[0] = 1.0f;
+            a.tint.frames = 10;
             v[3] = 0.0f;
             a.tint.values = v;
             func_01B15A78(&a.tint);
@@ -368,9 +368,9 @@ again:
             release1 = &w->effects[0];
             func_01B15B38(&release1);
             w->initialScale.value[2] = 1.0f;
-            w->initialScale.value[3] = 0.1f;
             w->initialScale.value[1] = 1.0f;
             w->initialScale.value[0] = 1.0f;
+            w->initialScale.value[3] = 0.1f;
             if (!(w->effects[2].flags & 4)) {
                 release2 = &w->effects[2];
                 func_01B15C40(&release2);
