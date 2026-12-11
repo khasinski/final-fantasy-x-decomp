@@ -55,7 +55,7 @@ static inline void set_fog(float value)
 }
 /* A 28-byte triangle holds position indices at +0, UV pairs at +8, and normal indices at +0x14. */
 #define WRITE_VERTEX(f, k)                                                                                                    \
-    do {                                                                                                               \
+    {                                                                                                                  \
         float y = worldPoints[face->vertex[k]][1];                                    \
         if (y < progress) {                                                               \
             vertical.values.heightOrDelta = progress - y;                                                   \
@@ -95,7 +95,7 @@ static inline void set_fog(float value)
         VU0_OP("vftoi4.xyzw $vf31,$vf" #f);                                                                            \
         VU0_SQC2(31, 0, out);                                                                                          \
         out++;                                                                                                         \
-    } while (0)
+    }
 
 void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix normal, Matrix light, Vec targetColor, float progress, float fade) {
     Matrix projection, view, transform, object, lighting;
