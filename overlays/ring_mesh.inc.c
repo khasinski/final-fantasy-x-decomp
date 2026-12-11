@@ -36,6 +36,11 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
 #else
 #define RING_PIN(twisted, untwisted) __asm__(untwisted)
 #endif
+#ifdef RING_MESH_TWIST
+#define RING_PIN_U(untwisted)
+#else
+#define RING_PIN_U(untwisted) __asm__(untwisted)
+#endif
 
 /* Only the twisted variant scales its texture coordinates by the ring's texture scale. */
 #ifdef RING_MESH_TWIST
@@ -60,7 +65,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     Vec4 *np;
     int k;
     int i;
-    int j;
+    register int j RING_PIN_U("$11"); /* DEBT(REG): the untwisted loops count in $11 */
     int a;
     int c;
     int cur;
