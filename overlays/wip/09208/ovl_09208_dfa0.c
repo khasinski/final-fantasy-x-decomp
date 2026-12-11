@@ -489,8 +489,8 @@ dispatch:
             command.bone.bone = D_01B00854;
             command.bone.out = &node9170->v;
             func_01B13830(&message->bone);
-            message->component.parent = &D_01B00AB0;
             command.component.obj = particleTransform4;
+            message->component.parent = &D_01B00AB0;
             node9170->v.w = 1.0f;
             message->component.ringParent = &D_01B00CF0;
             command.component.n0 = node9170;
