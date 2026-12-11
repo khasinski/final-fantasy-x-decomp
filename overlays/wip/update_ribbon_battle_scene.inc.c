@@ -594,7 +594,7 @@ again:
                 ((s32 *)&w->actorDrift[i])[10] = 0;
                 call_initRotation(&w->actorRot[i], resource);
                 ((s32 *)&w->actorRot[i])[8] = 0;
-                ((s32 *)&w->actorRot[i])[9] = cameraRotation.v20.w[1] - (i * 16384 - 40960);
+                ((s32 *)&w->actorRot[i])[9] = cameraRotation.v20.w[1] + 40960 - i * 16384;
                 ((s32 *)&w->actorRot[i])[10] = 0;
                 call_setupTransform(&actorMeshes[i], resource, p8, &w->actorPosition[i], &w->actorRot[i], &sourceNode);
                 actorMeshes[i].enabled = 1;
