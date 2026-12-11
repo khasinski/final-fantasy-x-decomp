@@ -878,10 +878,10 @@ int UPDATE_FORMATION_SCENE(void)
                         if (beam->active && ++beam->age >= beam->lifetime)
                             beam->active = 0;
                     if (t >= 15) {
-                        t -= 15;
-                        color = t * 96 / 85;
-                        life = 30 - t * 30 / 85;
-                        k = t >> 2;
+                        int fade = t - 15;
+                        color = fade * 96 / 85;
+                        life = 30 - fade * 30 / 85;
+                        k = fade >> 2;
                         if (k > 20)
                             k = 20;
                         if (color > 96)
