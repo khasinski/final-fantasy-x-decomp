@@ -255,6 +255,7 @@ void func_01B03A58(Task *task)
     Collection *c = &D_01B009F0;
     Scene *w = task->scene;
     int i;
+    float *center;
 again:
     switch (w->state) {
     case 0: {
@@ -280,7 +281,8 @@ again:
         start_group(D_01B00F20, D_01B009C8, c, 255);
         call_func_01B04E48(D_01B00F48, D_01B009C8);
         call_func_01B097E8(&D_01B011E0[3], D_01B009A8);
-        calc_center(D_01B011E0[3].v);
+        center = D_01B011E0[3].v;
+        calc_center(center);
         D_01B011E0[3].v[1] = D_01B005D8;
         call_func_01B09CB8(D_01B00FB0, D_01B009A8);
         call_func_01B069D8(D_01B010A0, D_01B00FD0);
@@ -290,7 +292,8 @@ again:
     }
     case 10:
         call_func_01B065E8(D_01B010A0, 184);
-        call_func_01B06968(D_01B010A0, D_01B011E0[3].v);
+        center = D_01B011E0[3].v;
+        call_func_01B06968(D_01B010A0, center);
         func_01B039E0(D_01B02238, w->selected, w->count);
         w->state++;
         break;
