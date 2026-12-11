@@ -270,7 +270,8 @@ again:
             /* The scan compares every slot against the cursor's byte, and the cursor moves once per actor. */
             for (j = 0; j < count; j++) {
                 if (c->actors[i].id == *list) {
-                    w->selected[w->count++] = &c->actors[i];
+                    w->selected[w->count] = &c->actors[i];
+                    w->count++;
                     break;
                 }
             }
