@@ -38,6 +38,11 @@ static inline void load_uv(const u16 uv[2]) {
     VU0_OP("vitof12.xyzw $vf31,$vf31");
 }
 
+/* DEBT(REG): retail copies the colour quadword through a3. */
+static inline void copy_qword(void *dst, void *src)
+{
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+}
 extern void func_002DA610(int, int);
 extern void *func_002DB6D8(int);
 extern void func_002DBA28(void *, int);
@@ -46,10 +51,8 @@ extern void func_002DD128(Matrix);
 extern void func_002DD318(Matrix, Matrix, float);
 extern void func_002DD270(Matrix, Matrix, float);
 static inline void add_xyz(float *d, float *a, float *b) {
-    VU0_LQC2(1, 0, a);
-    VU0_LQC2(2, 0, b);
-    VU0_OP("vadd.xyz $vf1,$vf1,$vf2");
-    VU0_SQC2(1, 0, d);
+    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1, 0(%0)"
+                     : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 static inline float wrap_angle(float angle) {
     if (angle > 3.1415927f)
@@ -139,9 +142,9 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
             p->q = 0;
             p->d[0] = 0x302DC00000008003ULL;
             p->d[1] = 0x412;
-            p[2].q = *(u_long128 *)color;
-            p[5].q = *(u_long128 *)color;
-            p[8].q = *(u_long128 *)color;
+            copy_qword(&p[2], color);
+            copy_qword(&p[5], color);
+            copy_qword(&p[8], color);
             p += 10;
         }
     }
