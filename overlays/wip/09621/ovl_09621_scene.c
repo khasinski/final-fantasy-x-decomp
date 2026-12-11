@@ -204,8 +204,8 @@ again:
         func_01B15AE8(&p->effect);
         a.resource.resource = D_01B0070C;
         p->resource.parent = D_01B00BB0;
-        p->resource.source = D_01B00970;
         a.resource.target = &w->positionNode;
+        p->resource.source = D_01B00970;
         p->resource.index = 1;
         a.resource.object = &w->sound;
         func_01B15278(&p->resource);
@@ -249,10 +249,10 @@ again:
         func_01B12B10(&p->transform);
         w->transforms[1].state = w->transforms[0].state;
         a.effect.object = &w->effects[0];
-        p->effect.parent = D_01B00BF0;
         a.effect.transform = &w->transforms[1];
-        a.effect.resource = D_01B17EB4;
+        p->effect.parent = D_01B00BF0;
         p->effect.data = D_01B17E88;
+        a.effect.resource = D_01B17EB4;
         p->effect.index = 1;
         func_01B15AE8(&p->effect);
         p->ramp.value = 1.0f;
