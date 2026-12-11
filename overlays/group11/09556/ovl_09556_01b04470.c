@@ -66,23 +66,24 @@ extern void func_01B0B8F8(void *), func_01B0B800(void *), func_01B0BD78(void *),
     func_01B0BCD0(void *), func_01B0CA30(void *), func_01B0C988(void *),
     func_01B10968(void *), func_01B10940(void *);
 
-/* Rotate the first two matrix rows using the sine and cosine in rotation. */
-static inline void rotateTrailBasis(Vector *matrix, Vector rotation)
-{
-    /* DEBT(ORDER): Load the matrix rows and rotation vector together so both addresses are ready at entry. */
-    __asm__ volatile(
-        "lqc2 $vf30, 0(%0)\n\t"
-        "lqc2 $vf29, 16(%0)\n\t"
-        "lqc2 $vf31, 0(%1)\n\t"
-        : : "r"(matrix), "r"(rotation) : "memory");
-    VU0_OP("vmove.xyzw $vf28, $vf30");
-    VU0_OP("vmulay.xyzw ACC, $vf30, $vf31y");
-    VU0_OP("vmaddx.xyzw $vf30, $vf29, $vf31x");
-    VU0_OP("vmulay.xyzw ACC, $vf29, $vf31y");
-    VU0_OP("vmsubx.xyzw $vf29, $vf28, $vf31x");
-    VU0_SQC2(30, 0, matrix);
-    VU0_SQC2(29, 0x10, matrix);
-}
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+DEF_CALL1(func_01B0B8F8)
+DEF_CALL1(func_01B0B800)
+DEF_CALL1(func_01B0BD78)
+DEF_CALL1(func_01B0BCD0)
+DEF_CALL1(func_01B0CA30)
+DEF_CALL1(func_01B0C988)
+DEF_CALL1(func_01B10968)
+DEF_CALL1(func_01B10940)
+
+/* Tier 1.5: rotate the first two matrix rows by the sine (x) and cosine (y) in rotation. */
+#define ROTATE_TRAIL_BASIS(matrix, rotation) \
+    __asm__ volatile( \
+        "lqc2 $vf30, 0(%0)\n\tlqc2 $vf29, 16(%0)\n\tlqc2 $vf31, 0(%1)\n\t" \
+        "vmove.xyzw $vf28, $vf30\n\tvmulay.xyzw ACC, $vf30, $vf31y\n\tvmaddx.xyzw $vf30, $vf29, $vf31x\n\t" \
+        "vmulay.xyzw ACC, $vf29, $vf31y\n\tvmsubx.xyzw $vf29, $vf28, $vf31x\n\t" \
+        "sqc2 $vf30, 0(%0)\n\tsqc2 $vf29, 16(%0)" \
+        : : "r"(matrix), "r"(rotation) : "memory")
 
 void func_01B04470(Task *task)
 {
@@ -91,15 +92,15 @@ void func_01B04470(Task *task)
         Vector basis[4], matrix[4], current, previous, difference, next, color, colorStep, rotation;
         Draw draw;
         Visit visit;
-        u8 pad1a8[8];
-        void *release[10];
     } work;
     Trail *trail = task->trail;
     Vector *history;
     Animation *shape;
-    int index, stop, copies;
-    int first;
+    int index;
+    int copies;
+    int stop;
     unsigned int seed;
+    int first;
     float opacity, scale, spacing, remaining, distance, length;
 
     work.visit.source = trail->source;
@@ -134,12 +135,12 @@ retry:
         if (++trail->samples < 2)
             break;
         {
-            float *color = work.color;
             int duration, frameCount;
             unsigned int clock;
-            AnimationFrame *entries;
             float fade = 0.003968254f;
+            copies = 64;
             work.color[0] = 128;
+            seed = 0;
             work.color[1] = 110;
             work.color[2] = 60;
             work.color[3] = opacity * 64.0f;
@@ -148,12 +149,10 @@ retry:
             work.current[2] = 0;
             work.current[3] = 0;
 
-            seed = 0;
-            copies = 64;
-            func_002DD038(work.previous, color, work.current);
+            func_002DD038(work.previous, work.color, work.current);
             history = trail->history;
             func_002DCFB8(work.colorStep, work.previous, 63);
-            spacing = scale = 0.3f;
+            scale = 0.3f;
             work.draw.field18 = 0;
             work.draw.intensity = 128;
             work.draw.matrix = work.matrix;
@@ -178,30 +177,27 @@ retry:
             clock = trail->ticks;
             duration = shape->frames[0].duration;
             frameCount = shape->count;
-            entries = shape->frames;
             length = distance;
-            remaining = spacing;
+            remaining = spacing = scale;
             for (;;) {
                 unsigned int frame;
                 u8 *image;
                 seed = (seed * 2061 + 7) & 0xffff;
                 frame = (clock + seed) / duration % frameCount;
-                image = (u8 *)shape + entries[frame].imageOffset;
-                /* DEBT(ORDER): Require work.color, work.draw.color at this point to constrain instruction scheduling. */
-                __asm__("" : : "r"(work.color), "r"(work.draw.color));
+                image = (u8 *)shape + shape->frames[frame].imageOffset;
                 VU0_KE_FTOI0_SB4(work.draw.color, work.color);
                 VU0_KE_SCALE_XYZ(work.matrix[0], work.basis[0], scale);
                 VU0_KE_SCALE_XYZ(work.matrix[1], work.basis[1], scale);
                 VU0_KE_APPLY_MATRIX(work.matrix[3], D_01B00810, work.current);
                 work.rotation[0] = eff_sin_t[seed >> 4];
                 work.rotation[1] = eff_sin_t[((seed + 0x4000) >> 4) & 0xfff];
-                rotateTrailBasis(work.matrix, work.rotation);
+                ROTATE_TRAIL_BASIS(work.matrix, work.rotation);
                 VU0_MUL_MATRIX(work.matrix, D_01B00850, work.matrix);
                 work.draw.packet = D_01B00048;
                 D_01B00048 = func_002CD590(image, &work.draw);
                 if (--copies == 0)
                     goto endTrail;
-                VU0_KE_SUB_XYZW(color, color, work.colorStep);
+                VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);
                 spacing -= fade;
                 scale -= fade;
                 if (spacing <= 0)
@@ -214,12 +210,16 @@ retry:
                         distance -= spacing;
                         break;
                     }
-                    if (index++ == 15)
-                        index = 0;
+                    {
+                        int previousIndex = index;
+                        index = previousIndex + 1;
+                        if (previousIndex == 15)
+                            index = 0;
+                    }
                     if (index == stop)
                         goto endTrail;
                     VU0_KE_COPY_XYZW(work.previous, work.next);
-                    VU0_KE_COPY_XYZW(work.next, history[index]);
+                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (u32)history));
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
                     remaining -= length;
                     length = VU0_KE_LENGTH_XYZ(work.difference);
@@ -231,26 +231,16 @@ retry:
         trail->ticks += 512;
         break;
     case 0x1000:
-        work.release[0] = trail->first;
-        func_01B0B8F8(&work.release[0]);
-        work.release[1] = trail->first;
-        func_01B0B800(&work.release[1]);
-        work.release[2] = trail->second;
-        func_01B0B8F8(&work.release[2]);
-        work.release[3] = trail->second;
-        func_01B0B800(&work.release[3]);
-        work.release[4] = trail->rotation;
-        func_01B0BD78(&work.release[4]);
-        work.release[5] = trail->rotation;
-        func_01B0BCD0(&work.release[5]);
-        work.release[6] = trail->emitter;
-        func_01B0CA30(&work.release[6]);
-        work.release[7] = trail->emitter;
-        func_01B0C988(&work.release[7]);
-        work.release[8] = task->handle;
-        func_01B10968(&work.release[8]);
-        work.release[9] = task->handle;
-        func_01B10940(&work.release[9]);
+        call_func_01B0B8F8(trail->first);
+        call_func_01B0B800(trail->first);
+        call_func_01B0B8F8(trail->second);
+        call_func_01B0B800(trail->second);
+        call_func_01B0BD78(trail->rotation);
+        call_func_01B0BCD0(trail->rotation);
+        call_func_01B0CA30(trail->emitter);
+        call_func_01B0C988(trail->emitter);
+        call_func_01B10968(task->handle);
+        call_func_01B10940(task->handle);
         trail->state = 0x2000;
         break;
     }

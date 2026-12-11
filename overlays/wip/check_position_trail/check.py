@@ -13,7 +13,7 @@ SPEC.loader.exec_module(EE)
 
 
 def run(args):
-    source = (ROOT / "overlays/wip/09556/ovl_09556_position_trail.c").read_text()
+    source = (ROOT / "overlays/group11/09556/ovl_09556_01b04470.c").read_text()
     source = source.replace("func_01B04470", "UPDATE_TRAIL").replace("KeVu0VecLen", "PATH_LENGTH")
     source = source.replace("eff_sin_t", "SIN_TABLE")
     header = "#define UPDATE_TRAIL func_01B04470\n#define PATH_LENGTH func_00282A80\n#define SIN_TABLE D_004F4610\n"
