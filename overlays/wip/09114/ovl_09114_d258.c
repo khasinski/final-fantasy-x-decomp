@@ -365,6 +365,7 @@ void ovl_09114_d258(ArgD258 *update)
         return;
     }
 
+    p4a30 = &D_01B04A30;
     p4f70 = &D_01B04DC0[9];
     s8 = update->obj;
     p5090 = p4f70 + 6;
@@ -373,7 +374,6 @@ void ovl_09114_d258(ArgD258 *update)
     p50f0 = p4f70 + 8;
     p5600 = &D_01B05210[3];
     p5f30 = p5600 + 7;
-    p4a30 = &D_01B04A30;
     p44f0 = D_01B044F0;
     p4af0 = &D_01B04AF0;
     p4b90 = &D_01B04B90;
