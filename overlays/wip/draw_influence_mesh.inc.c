@@ -259,13 +259,13 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
     /* The projection and influence helpers share four regions of the packet arena. */
     projected = func_001038F8();
-    worldPoints = (Vec *)((u8 *)func_001038F8() + 0x60000);
-    fog = (float *)((u8 *)func_001038F8() + 0xC0000);
-    alpha = (float *)((u8 *)func_001038F8() + 0xF0000);
-    info = 0;
-    cnt = 0;
     pkt = (Qword *)0x70000100;
     p = (Qword *)0x70000110;
+    worldPoints = (Vec *)((u8 *)func_001038F8() + 0x60000);
+    info = 0;
+    cnt = 0;
+    fog = (float *)((u8 *)func_001038F8() + 0xC0000);
+    alpha = (float *)((u8 *)func_001038F8() + 0xF0000);
     for (i = 0, entry = mesh->entries; i < mesh->count; entry++, i++) {
         sub = entry->submesh;
         grp = (Group *)((u8 *)sub + sub->group_offset);
