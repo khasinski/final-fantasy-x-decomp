@@ -236,10 +236,11 @@ again:
             int listCount;
             u8 *list;
             Target *targets;
+            int k;
             s->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
             targets = group->targets;
-            for (i = 0; i < listCount; i++, list++) {
+            for (k = 0; k < listCount; k++, list++) {
                 for (j = 0; j < group->count; j++)
                     if (targets[j].actor == *list)
                         goto nextActor;
