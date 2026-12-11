@@ -27,6 +27,20 @@ extern int func_01B02138(Hit *, void *, void *);
 extern void func_01B01938(void *, void *, void *, void *);
 extern void func_01B046E0(int, int);
 
+/* Tier 1.5: dst = a - b over xyzw. */
+#define VEC_SUB(dst, a, b)                                                                         \
+    __asm__ volatile("lqc2 $vf1,0(%1)\n\tlqc2 $vf2,0(%2)\n\tvsub.xyzw $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)" \
+                     :                                                                             \
+                     : "r"(dst), "r"(a), "r"(b)                                                    \
+                     : "memory")
+
+/* Tier 1.5: dst = src * s over xyzw, s passed as its IEEE bits in a GPR. */
+#define VEC_SCALE(dst, src, bits)                                                                  \
+    __asm__ volatile("lqc2 $vf1,0(%0)\n\tqmtc2 %2,$vf2\n\tvmulx.xyzw $vf1,$vf1,$vf2x\n\tsqc2 $vf1,0(%1)" \
+                     :                                                                             \
+                     : "r"(src), "r"(dst), "r"(bits)                                               \
+                     : "memory")
+
 static inline void copy_vec(void *dst, void *src)
 {
     /* DEBT(FAKE): Handwritten template uses lq to control the emitted instructions. */
@@ -81,7 +95,7 @@ void ovl_09475_choose_triangles(void)
     func_002DD318(matrix, matrix, angle);
     func_002DCE38(world, matrix, world);
     func_01B039A8(0, origin, 0);
-    subtract_origin(position, origin);
+    VEC_SUB(position, position, origin);
     func_002DCE08(position, matrix, position);
     count = func_01B02138(hits, world, position);
     if (count < 3) {
@@ -150,7 +164,7 @@ void ovl_09475_choose_triangles(void)
         func_002DCE08(b, matrix, item->points[1]);
         func_002DCE08(c, matrix, item->points[2]);
         func_01B01938(position, a, b, c);
-        scale_direction(position);
+        VEC_SCALE(position, position, 0x447A0000);
         func_01B06FF8(item->direction, origin, position);
         func_01B046E0(part, 1);
         hit->vertices = 0;
