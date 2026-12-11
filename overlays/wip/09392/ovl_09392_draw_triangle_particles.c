@@ -208,7 +208,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 }
                 part->remaining--;
                 color[3] = alpha * part->remaining / part->lifetime;
-                add_xyz(part->velocity, part->velocity, part->acceleration);
+                do { add_xyz(part->velocity, part->velocity, part->acceleration); } while (0);
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
                 add_xyz(part->angles, part->angles, part->spin);
