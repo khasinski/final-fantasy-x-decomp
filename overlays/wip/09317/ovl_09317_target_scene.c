@@ -227,26 +227,31 @@ static __inline__ void calc_center(float *dst)
     float origin[4];
     s32 i;
     s32 n;
+    /* DEBT(REG): retail keeps the hit position address in s4 for the whole scan; without the pin the
+       inlined array address and this pointer get separate registers joined by a copy. */
+    register float *p asm("$20");
 
-    n = 0;
+    /* i is mentioned first so that it is numbered, and allocated, ahead of n. */
+    n = i = 0;
     func_002DD0B0(origin, D_01B00710);
+    p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
     sum[3] = 1.0f;
-    for (i = 0; i < D_01B005D4; i++) {
+    for (; i < D_01B005D4; i++) {
         if (MsEffectGetTargetFlag(D_01B005E0[i])) {
             MsGetChrBtlPos(D_01B005E0[i], pos);
-            OVL_VEC3_OP("vsub", pos, pos, origin);
-            OVL_VEC3_OP("vadd", sum, sum, pos);
+            OVL_VEC3_OP("vsub", p, p, origin);
+            OVL_VEC3_OP("vadd", sum, sum, p);
             n++;
         }
     }
     {
         float inv = 1.0f / n;
-        VU0_KE_SCALE_XYZ(pos, sum, inv);
+        VU0_KE_SCALE_XYZ(p, sum, inv);
     }
-    OVL_VEC3_OP("vadd", dst, origin, pos);
+    OVL_VEC3_OP("vadd", dst, origin, p);
     dst[3] = 1.0f;
 }
 
