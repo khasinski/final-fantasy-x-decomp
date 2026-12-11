@@ -815,7 +815,7 @@ int UPDATE_FORMATION_SCENE(void)
                                    SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 8, 2, -0.2f, 0.04f);
             }
             for (i = 0; i < 3; i++)
-                resetParticle(SCENE_FLIGHT_OBJECTS[i]);
+                freeParticle(SCENE_FLIGHT_OBJECTS[i]);
         }
         if (!D_006A3BC4) {
             if (!SCENE_STORM_FRAME)
@@ -1056,7 +1056,7 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_BURST_STARTED = 1;
             func_002D02E8(SCENE_FORMATION_SOUND, 30, 32, 256);
             SCENE_RESET_SPRITES();
-            formationCenter[0] = formationCenter[1] = formationCenter[2] = 0;
+            formationCenter[1] = formationCenter[0] = formationCenter[2] = 0;
             formationCenter[3] = 1;
             SCENE_SET_CENTER(formationCenter, 0);
 #ifdef SCENE_SHORT_OPENING
@@ -1103,7 +1103,11 @@ int UPDATE_FORMATION_SCENE(void)
             frame = (s16)*(u16 *)&SCENE_BURST_FRAME;
             if (frame >= delay + 15 && frame < delay + 30) {
                 int layer;
-                scale = 1.0f - (u32)(frame - delay - 15) / 15.0f;
+                {
+                    float f = (u32)(frame - delay - 15);
+                    scale = 1.0f;
+                    scale -= f / 15.0f;
+                }
                 layer = SCENE_GET_LAYER(0);
                 scale *= 5.0f;
                 SCENE_SET_LAYER_SCALE(layer, 1, 1, scale, scale);
