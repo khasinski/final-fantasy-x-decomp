@@ -190,7 +190,6 @@ void func_01B05808(Task *task)
     void *release0, *release1, *release2, *release3, *release4;
     Work *w = task->work;
     int i, count;
-    float depth;
 
 again:
     switch (w->stage) {
@@ -379,10 +378,9 @@ again:
     case 170: {
         Args *p;
 
-        depth = 300.0f;
-        func_001A81E8(w->camera.camera, depth);
+        func_001A81E8(w->camera.camera, 300.0f);
         p = &a;
-        p->depth.depth = depth;
+        p->depth.depth = 300.0f;
         a.depth.object = &w->camera;
         a.depth.rate = 0.0f;
         a.depth.mode = 0;
@@ -483,10 +481,9 @@ again:
     case 410: {
         Args *p;
 
-        depth = 380.0f;
-        func_001A81E8(w->camera.camera, depth);
+        func_001A81E8(w->camera.camera, 380.0f);
         p = &a;
-        p->depth.depth = depth;
+        p->depth.depth = 380.0f;
         a.depth.object = &w->camera;
         a.depth.rate = 0.0f;
         a.depth.mode = 0;
@@ -576,16 +573,15 @@ again:
         }
         break;
     case 500:
-        depth = -280.0f;
         v[0] = 0.0f;
         v[1] = 0.0f;
-        v[2] = depth;
+        v[2] = -280.0f;
         v[3] = 0.0f;
         count = 0;
         func_002DCE08(v, w->cameraTransform.matrix, v);
         func_002DD020(w->focus.value, w->focus.value, v);
         func_002DD020(w->eye.offset, w->eye.offset, v);
-        w->target.offset[2] -= depth;
+        w->target.offset[2] -= -280.0f;
         {
             Args *p = &a;
             float *center;
