@@ -164,28 +164,32 @@ static inline void descendActor(Actor *a, void *path, float drop)
     a->transform.coordinates[1] -= drop;
 }
 static inline int scaleAngle(int value, int range, int total) { return value * range / total; }
-/* One actor of the ascent; expands inside a switch case, so break leaves the case. */
-#define ASCEND_ACTOR(a, MOTION, DELAY, PERIOD, path, EXTRA) \
+/* Rise along a descent path; the height combines the overall ascent with a bob of the given phase. */
+#define ASCEND_ALONG(a, path, TOTAL) \
+    SCENE_MOVE_ALONG_PATH(a, path, 4, 0.06f); \
+    (a)->transform.coordinates[1] = -550.0f - (1.0f - sampleAngle(scaleAngle((a)->age, 0x4000, TOTAL))) * -275.0f - \
+                                    (sampleAngle(phase + 0x4000) + 1.0f) * 20.0f
+/* One actor of the ascent; expands inside a switch case, so break leaves the case. The rising motion jumps back
+ * into the shared path step (RISE labels it). */
+#define ASCEND_ACTOR(a, MOTION, DELAY, PERIOD, path, RISE, EXTRA) \
     { \
         int phase; \
         if ((a)->motion == MOTION) { \
             if ((a)->age == DELAY) \
                 SCENE_SET_MOTION(a, MOTION + 1); \
             phase = 0; \
+        RISE: \
+            ASCEND_ALONG(a, path, DELAY + PERIOD); \
         } else if ((a)->motion == MOTION + 1) { \
-            if ((s32)(a)->frame >= (a)->endFrame) { \
+            if ((s32)(a)->frame >= (a)->endFrame) \
                 SCENE_SET_MOTION(a, MOTION + 2); \
-                break; \
+            else { \
+                phase = scaleAngle((a)->age - DELAY, 0x8000, PERIOD); \
+                goto RISE; \
             } \
-            phase = scaleAngle((a)->age - DELAY, 0x8000, PERIOD); \
         } else { \
             EXTRA \
-            break; \
         } \
-        SCENE_MOVE_ALONG_PATH(a, path, 4, 0.06f); \
-        (a)->transform.coordinates[1] = \
-            -550.0f - (1.0f - sampleAngle(scaleAngle((a)->age, 0x4000, DELAY + PERIOD))) * -275.0f - \
-            (sampleAngle(phase + 0x4000) + 1.0f) * 20.0f; \
     }
 
 extern s16 SCENE_FLIGHT_STARTED;
@@ -435,6 +439,7 @@ static inline void storm(void)
     int i, t, k, life, color;
     Beam *beam;
     if (!SCENE_STORM_STARTED) {
+        float zero = 0;
         SCENE_STORM_STARTED = 1;
         SCENE_RESET_SPRITES();
         formationCenter[1] = -1000;
@@ -448,8 +453,8 @@ static inline void storm(void)
             float *n = SCENE_STORM_DIRS[i];
             float x, y, z;
             Position *path;
-            n[3] = 0;
-            n[1] = 0;
+            n[3] = zero;
+            n[1] = zero;
             n[0] = a->transform.coordinates[0];
             n[2] = a->transform.coordinates[2];
             func_002DCEC8(n, n);
@@ -897,8 +902,8 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_ASCENT_STARTED = 1;
             SCENE_START_SCRIPT(SCENE_ASCENT_SCRIPT);
             SCENE_RESET_PATH();
-            for (i = 0; i < 3; i++)
-                SCENE_PARTY[i].phase = SCENE_PARTY[i].age = 0;
+            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++)
+                a->phase = a->age = 0;
             SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000, 72);
             SCENE_PARTY[0].transform.coordinates[1] = -275;
         }
@@ -909,13 +914,13 @@ int UPDATE_FORMATION_SCENE(void)
         for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
             switch (i) {
             case 0:
-                ASCEND_ACTOR(a, 196, 50, 44, SCENE_DESCENT_PATH0, ;);
+                ASCEND_ACTOR(a, 196, 50, 44, SCENE_DESCENT_PATH0, rise0, ;);
                 break;
             case 1:
-                ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH1, ;);
+                ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH1, rise1, ;);
                 break;
             case 2:
-                ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH2,
+                ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH2, rise2,
                              if (a->motion == 197 && (s32)a->frame >= a->endFrame) SCENE_SET_MOTION(a, 198););
                 break;
             }
@@ -1239,7 +1244,7 @@ int UPDATE_FORMATION_SCENE(void)
     if (!D_006A3BC4) {
         Actor *a;
         SCENE_UPDATE_SCENE();
-        for (i = 2, a = SCENE_PARTY; i >= 0; i--, a++)
+        for (i = 0, a = SCENE_PARTY; i < 3; i++, a++)
             a->frame++;
         for (i = 0, a = SCENE_TARGETS; i < SCENE_ACTOR_COUNT; i++, a++)
             a->frame++;
