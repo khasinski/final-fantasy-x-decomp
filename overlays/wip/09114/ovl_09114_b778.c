@@ -233,10 +233,10 @@ void ovl_09114_b778(ArgB778 *update)
         s32 i;
         {
             CharacterNodeInit *message = &work.first.characterInit;
+            work.first.characterInit.characterId = D_01B00B90;
             message->parent = &D_01B00F90;
-            message->characterId = D_01B00B90;
-            message->object = p4af0;
-            message->flags = 0;
+            work.first.characterInit.object = p4af0;
+            work.first.characterInit.flags = 0;
             func_01B13FB0(message);
         }
         func_001AF2E8(&position.quad);
