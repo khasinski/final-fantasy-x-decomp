@@ -207,7 +207,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     VU0_LQC2(25, 0, bias);
     VU0_LQC2(19, 0, scale);
 #ifdef MATERIAL_POSITION_SCALE
-    VU0_LQC2(16, 0, positionScale);
+    /* DEBT(REG): the repeated operand raises the pointer's allocation priority so the bias, position-scale and
+     * scale pointers land in s1, s4 and s5 as in retail. */
+    VU0_LQC2_WITH(16, positionScale, positionScale);
 #endif
     {
         /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
@@ -219,7 +221,12 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     bias[1] = v;
     bias[2] = 100.0f;
     bias[3] = 0.0f;
+#ifdef MATERIAL_POSITION_SCALE
+    /* DEBT(REG): see the position-scale load above. */
+    VU0_LQC2_WITH(17, bias, bias);
+#else
     VU0_LQC2(17, 0, bias);
+#endif
 
     pkt = (Qword *)0x70000000;
     p = (Qword *)0x70000010;

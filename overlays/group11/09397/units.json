@@ -205,5 +205,19 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09397_textured_mesh.c",
+    "containers": [
+      9397
+    ],
+    "text_start": "0x01B00E90",
+    "text_end": "0x01B016BC",
+    "functions": 1,
+    "discovered_code_bytes": 2092,
+    "syms": {
+      "func_01B00E40": "0x01B00E40",
+      "func_01B04DA0": "0x01B04DA0"
+    }
   }
 ]
