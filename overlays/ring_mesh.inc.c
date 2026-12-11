@@ -237,8 +237,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (y1 < 0.0f) {
         y1 = 0.0f - y1;
     }
-    y0 = (y0 + y1) / (s1 + s1);
     x0 = (x0 + horizontalExtent) / (s1 + s1);
+    y0 = (y0 + y1) / (s1 + s1);
 #ifdef RING_MESH_TWIST
     sc = rg->scale * (1.0f / 256.0f);
 #else
