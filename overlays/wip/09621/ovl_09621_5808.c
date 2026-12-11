@@ -108,6 +108,7 @@ typedef union {
     AnimationNodeInit effect;
     ResourceNodeInit resource;
     Vec v[3];
+    struct { Vec position; Vec sum; Vec origin; } center;
 } Args;
 
 extern u8 D_01B00BB0[], D_01B00BD0[], D_01B00BF0[], D_01B00970[], D_01B00910[], D_01B00940[], D_01B008E0[],
@@ -158,6 +159,9 @@ extern void func_01B15C40(void *);
 extern void func_01B16B40(void *);
 
 #define BARRIER() __asm__ volatile("")
+/* DEBT(ORDER): hides where the argument pointer points, so its stores stay ordered against the stores to D_01B00C60
+ * and the work block, as in the original */
+#define HIDE(x) __asm__("" : "+r"(x))
 #define INIT(objectPtr, fn) { \
     a.attach.init.object = objectPtr; \
     p->attach.init.parent = D_01B00BD0; \
@@ -189,15 +193,15 @@ again:
 
         func_00293F10(0);
         p = &a;
-        p->attach.init.object = &w->glow;
-        a.attach.init.parent = D_01B00BD0;
+        a.attach.init.object = &w->glow;
+        p->attach.init.parent = D_01B00BD0;
         func_01B10B58(p);
         p->pair.object = w->actor;
         a.pair.value = w->glow.value;
         func_01B0DA00(p);
         w->glow.value[3] = 1.0f;
-        a.attach.init.parent = D_01B00BD0;
-        p->attach.init.object = &w->bodyRotation;
+        a.attach.init.object = &w->bodyRotation;
+        p->attach.init.parent = D_01B00BD0;
         func_01B116C0(p);
         a.attach.command.position = &w->glow;
         q = &a.attach.command;
@@ -205,7 +209,7 @@ again:
         w->bodyRotation.angles[0] = 0;
         q->scale = D_01B00910;
         w->bodyRotation.angles[2] = 0;
-        p->attach.command.parent = D_01B00BD0;
+        q->parent = D_01B00BD0;
         q->componentData = D_01B00970;
         w->bodyRotation.angles[1] = 0x10000;
         a.attach.command.rotation = &w->bodyRotation;
@@ -217,12 +221,12 @@ again:
         a.attach.init.object = &w->cameraRotation;
         p->attach.init.parent = D_01B00BD0;
         func_01B116C0(p);
-        ((ComponentTransformInit *)&a)->rotation = &w->cameraRotation;
-        a.transform.scale = D_01B00910;
-        ((ComponentTransformInit *)&a)->object = &w->cameraTransform;
+        a.transform.rotation = &w->cameraRotation;
+        p->transform.scale = D_01B00910;
+        a.transform.object = &w->cameraTransform;
         a.transform.position = &w->focus;
-        ((ComponentTransformInit *)&a)->parent = D_01B00BD0;
-        p->transform.componentData = &w->bodyTransform;
+        p->transform.parent = D_01B00BD0;
+        a.transform.componentData = &w->bodyTransform;
         func_01B12B10(p);
         w->cameraTransform.state = 4;
         a.attach.init.source = &w->bodyTransform;
@@ -256,29 +260,26 @@ again:
     case 100: {
         Args *p;
 
-        w->focus.value[0] = D_01B17E80;
-        w->eye.offset[0] = w->focus.value[0];
-        w->focus.value[1] = -25.0f;
-        w->eye.offset[1] = -25.0f;
-        w->focus.value[2] = -12.0f;
-        w->eye.offset[2] = -12.0f;
+                w->eye.offset[0] = w->focus.value[0] = D_01B17E80;
+        w->eye.offset[1] = w->focus.value[1] = -25.0f;
+        w->eye.offset[2] = w->focus.value[2] = -12.0f;
         w->cameraRotation.angles[0] = 0x3400;
         w->speed = -30.0f;
-        w->base = -40.0f;
-        w->target.offset[0] = 0.0f;
         w->accel = 2048.0f;
-        w->cameraRotation.angles[2] = 0;
+        w->target.offset[2] = w->base = -40.0f;
         w->target.offset[1] = 0.0f;
-        w->cameraRotation.angles[1] = -0x1000;
-        w->target.offset[2] = -40.0f;
         D_01B00C60.targetAlpha = 70.0f;
-        a.fade.object = &D_01B00C60;
         D_01B00C60.scalar = 0.8f;
         D_01B00C60.targetScalar = 0.9f;
-        p = &a;
+        w->cameraRotation.angles[1] = -0x1000;
+        w->cameraRotation.angles[2] = 0;
         D_01B00C60.source = &w->eye;
+        p = &a;
+        HIDE(p);
+        a.fade.object = &D_01B00C60;
         p->fade.colorRate = 0.1f;
         p->fade.scalarRate = 1.0f;
+        w->target.offset[0] = 0.0f;
         D_01B00C60.alpha = 0.0f;
         a.fade.mode = 0;
         func_01B0A6C8(p);
@@ -521,10 +522,11 @@ again:
         w->speed *= 0.98f;
         if (w->delay <= 0) {
             Args *p = &a;
-            a.depth.mode = 0;
+            HIDE(p);
             a.depth.object = &w->camera;
-            a.depth.depth = 600.0f;
-            a.depth.rate = 0.95f;
+            p->depth.depth = 600.0f;
+            p->depth.rate = 0.95f;
+            a.depth.mode = 0;
             func_01B0C1C0(p);
             w->delay = 40;
             w->stage++;
@@ -577,29 +579,37 @@ again:
         func_002DD020(w->focus.value, w->focus.value, v);
         func_002DD020(w->eye.offset, w->eye.offset, v);
         w->target.offset[2] -= depth;
-        func_002DD0B0(a.v[2], D_01B00900);
-        a.v[1][1] = 0.0f;
-        a.v[1][2] = 0.0f;
-        a.v[1][0] = 0.0f;
-        a.v[1][3] = 1.0f;
-        for (i = 0; i < D_01B007C0; i++) {
-            if (func_001CE920(D_01B007C8[i])) {
-                func_001B72F0(D_01B007C8[i], a.v[0]);
-                OVL_VEC3_OP("vsub", a.v[0], a.v[0], a.v[2]);
-                OVL_VEC3_OP("vadd", a.v[1], a.v[1], a.v[0]);
-                count++;
+        {
+            Args *p = &a;
+            float *center;
+            float inverse;
+
+            func_002DD0B0(a.center.origin, D_01B00900);
+            a.center.sum[0] = 0.0f;
+            a.center.sum[1] = 0.0f;
+            a.center.sum[2] = 0.0f;
+            p->center.sum[3] = 1.0f;
+            for (i = 0; i < D_01B007C0; i++) {
+                if (func_001CE920(D_01B007C8[i])) {
+                    func_001B72F0(D_01B007C8[i], a.center.position);
+                    OVL_VEC3_OP("vsub", p->center.position, p->center.position, a.center.origin);
+                    OVL_VEC3_OP("vadd", a.center.sum, a.center.sum, p->center.position);
+                    count++;
+                }
             }
+            inverse = 1.0f / count;
+            VU0_LQC2(31, 0, a.center.sum);
+            VU0_LQC2(29, 0, p->center.position);
+            VU0_QMTC2(30, inverse);
+            VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
+            VU0_SQC2(29, 0, p->center.position);
+            center = w->center;
+            OVL_VEC3_OP("vadd", center, a.center.origin, p->center.position);
+            center[3] = 1.0f;
+            func_002DD038(center, center, w->bodyTransform.matrix[3]);
+            w->center[3] = 1.0f;
+            func_002DD038(w->direction, w->focus.value, center);
         }
-        VU0_LQC2(31, 0, a.v[1]);
-        VU0_LQC2(29, 0, a.v[0]);
-        VU0_QMTC2(30, 1.0f / count);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, a.v[0]);
-        OVL_VEC3_OP("vadd", w->center, a.v[2], a.v[0]);
-        w->center[3] = 1.0f;
-        func_002DD038(w->center, w->center, w->bodyTransform.matrix[3]);
-        w->center[3] = 1.0f;
-        func_002DD038(w->direction, w->focus.value, w->center);
         w->stage++;
         w->speedX = 0;
         w->base = 1.0f;
