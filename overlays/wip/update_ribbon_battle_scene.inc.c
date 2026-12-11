@@ -513,6 +513,7 @@ again:
         if (w->frame == 119) {
             Msg1 m60[1];
             s32 count;
+            s32 j;
             u8 *list;
 
             phase = 20;
@@ -525,13 +526,13 @@ again:
             blend(leadActor, 0);
 #ifdef SCENE_09196
             list = listCharacters(11, &count);
-            for (i = 0; i < count; i++) {
+            for (j = 0; j < count; j++) {
                 visible(*list, 0);
                 list++;
             }
 #else
             list = listCharacters(16, &count);
-            for (i = 0; i < count; i++) {
+            for (j = 0; j < count; j++) {
                 if (*list != character && *list != otherCharacter) {
                     visible(*list, 0);
                 }
