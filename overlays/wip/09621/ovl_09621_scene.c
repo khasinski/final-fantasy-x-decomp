@@ -430,7 +430,6 @@ again:
         float *start;
         float *center;
         float inverse;
-        float *sum, *origin;
 
         p = &a;
         p->reparent.parent = D_01B00970;
@@ -462,9 +461,7 @@ again:
 
         func_002DD0B0(start, w->tracking.position);
         center = v;
-        origin = a.v[2];
-        sum = a.v[1];
-        func_002DD0B0(origin, D_01B00900);
+        func_002DD0B0(p->v[2], D_01B00900);
         a.v[1][3] = 1.0f;
         a.v[1][0] = 0.0f;
         a.v[1][1] = 0.0f;
@@ -472,18 +469,18 @@ again:
         for (i = 0; i < D_01B007C0; i++) {
             if (func_001CE920(D_01B007C8[i])) {
                 func_001B72F0(D_01B007C8[i], a.v[0]);
-                OVL_VEC3_OP("vsub", p->v[0], p->v[0], origin);
-                OVL_VEC3_OP("vadd", sum, sum, p->v[0]);
+                OVL_VEC3_OP("vsub", p->v[0], p->v[0], p->v[2]);
+                OVL_VEC3_OP("vadd", p->v[1], p->v[1], p->v[0]);
                 count++;
             }
         }
         inverse = 1.0f / count;
-        VU0_LQC2(31, 0, sum);
+        VU0_LQC2(31, 0, p->v[1]);
         VU0_LQC2(29, 0, p->v[0]);
         VU0_QMTC2(30, inverse);
         VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
         VU0_SQC2(29, 0, p->v[0]);
-        OVL_VEC3_OP("vadd", center, origin, p->v[0]);
+        OVL_VEC3_OP("vadd", center, p->v[2], p->v[0]);
         center[3] = 1.0f;
         func_002DD038(w->target, v, start);
         w->position = 0.0f;
