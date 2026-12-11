@@ -88,7 +88,8 @@ extern s16 SCENE_DESCENT_FRAME;
 extern u8 SCENE_DESCENT_SCRIPT[], SCENE_DESCENT_PATH0[], SCENE_DESCENT_PATH1[], SCENE_DESCENT_PATH2[];
 extern int SCENE_DESCENT_SOUND;
 extern void SCENE_RESET_PATH(void), SCENE_SELECT_VIEW(int), SCENE_PLACE_ACTOR(Actor *, float, float, float);
-extern void SCENE_MOVE_ALONG_PATH(Actor *, void *, int, float), op_oef2_se_on(int, int, int);
+extern void SCENE_MOVE_ALONG_PATH(Actor *, void *, int, float);
+extern int op_oef2_se_on(int, int, int);
 
 extern s16 SCENE_OPENING_FRAME;
 extern s16 SCENE_OPENING_STARTED;
@@ -269,8 +270,8 @@ extern Beam SCENE_BEAMS[512];
 extern void func_002DCEC8(Position, Position), func_002DD068(Position, Position, float),
     func_002DD020(Position, Position, Position), func_002DD038(Position, Position, Position);
 extern int SCENE_DIRECTION_ANGLE(float, float);
-extern void SCENE_DIRECTION_MATRIX(float (*)[4], Position),
-    SCENE_BEAM(Position, Position, int, void *, int, int, float), SCENE_CLEAR_BEAMS(void);
+extern void SCENE_DIRECTION_MATRIX(float (*)[4], Position), SCENE_CLEAR_BEAMS(void);
+extern int SCENE_BEAM(Position, Position, int, void *, int, int, float);
 extern Sprite *SCENE_ALLOCATE_SPRITE(void);
 
 /* Retail shares some "store the next state" tails between cases; which case lands in which tail differs per
