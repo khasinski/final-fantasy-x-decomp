@@ -80,7 +80,8 @@ static inline void copy_qword(void *dst, void *src)
 /* One corner: STQ of each pass, the face color (pass 2) shared by the other two passes with their own alpha,
  * then the shared XYZF2. A plain block (not do/while) so CSE shares the reflection alpha across corners.
  * DEBT(TYPE): the narrowing casts give each divide-by-zero trap its own copy of 128, as in retail;
- * the first corner's colour divide shares the plain register like retail. */
+ * the first corner's colour divide shares the plain register. 128 is set after the STQ asm so it is
+ * loaded where retail loads it. */
 #define VERTEX(k)                                                                                  \
     {                                                                                              \
         position[0] = positions[face->pos[k]].x;                                                   \
@@ -107,6 +108,7 @@ static inline void copy_qword(void *dst, void *src)
         st[2] = 1;                                                                                 \
         stq(reflection, st, projected[k][3]);                                                      \
         reflection++;                                                                              \
+        if (k == 0) full = 128;                                                                    \
         p->w[0] = face->color[k][0];                                                               \
         p->w[1] = face->color[k][1];                                                               \
         p->w[2] = face->color[k][2];                                                               \
@@ -193,8 +195,8 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
         tex = ((unsigned long)g->tex0[1] << 32) | g->tex0[0];
         /* Bank parity restarts per group and counts culled triangles as well. */
         if (g->kind == 3) {
-            /* DEBT(ORDER): widening the blend factor once per group gives its pseudo the
-               low number retail's spill-slot order implies. */
+            /* DEBT(ORDER): widening the blend factor once per group keeps the 64-bit value in a
+               low-numbered pseudo, closer to retail's spill-slot order. */
             wide = blend;
             for (j = 0; j < g->count; j++, face++) {
                 base = (Qword *)(j & 1 ? 0x70002000 : 0x70000000);
@@ -232,7 +234,6 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 reflection++;
                 reflection->d[0] = *op_oef2_a_get(TEXTURES, 2, 14);
                 reflection++;
-                full = 128;
                 VERTEX(0)
                 VERTEX(1)
                 VERTEX(2)
