@@ -561,11 +561,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         if (s->stateFrames >= 10) {
             vec40[0] = -200.0f;
             vec50[0] = 0.98f;
+            vec40[1] = -20.0f;
             vec50[1] = 0.98f;
             {
                 CameraLinearAxes *axes = &work.withVector.command.linearAxes;
                 axes->object = p43b0;
-                vec40[1] = -20.0f;
                 axes->rates = vec50;
                 axes->values = vec40;
                 ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
