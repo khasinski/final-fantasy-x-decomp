@@ -140,18 +140,21 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     Matrix axis, env, view;
     Vec projected[3], spare, position, normal, st;
     Qword *p = (Qword *)0x70000000;
-    Qword *base, *map, *reflection;
+    Qword *map, *reflection;
+    void *camera, *ch;
     Group *g;
+    Qword *base;
     Face *face;
     ShortVec *positions, *normals;
     MESH_EFFECT_TYPE *fx;
-    void *camera, *ch;
     unsigned long tex;
     int full;
     int left, j;
+    u32 flags;
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
+    flags = mesh->flags;
     p->q = 0;
     p->w[0] = 0x70000005;
     p++;
@@ -165,7 +168,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     p->d[0] = 0x31000108;
     p->d[1] = 78;
     p++;
-    p->d[0] = mesh->flags & 4 ? 0 : 5;
+    p->d[0] = flags & 4 ? 0 : 5;
     p->d[1] = 8;
     p++;
     p->d[0] = 0x8000008080UL;
