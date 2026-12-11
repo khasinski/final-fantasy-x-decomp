@@ -106,17 +106,22 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     np = (Vec4 *)((u8 *)mesh + mesh->normalOffset);
     vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset);
     for (i = 0; i < 33; i++) {
+#ifdef RING_MESH_TWIST
         r = wv->r;
         t = 0.0f;
         height = t;
+#else
+        t = 0.0f;
+        r = wv->r;
+        /* Sector 32 reads the sine table at 4096 for the closing seam. */
+        a = i * 128;
+        c = (a + 0x400) & 0xFFF;
+#endif
         for (j = 32; j >= 0; j--) {
 #ifdef RING_MESH_TWIST
             a = (int)(i * 128.0f + height) & 0xFFF;
-#else
-            /* Sector 32 reads the sine table at 4096 for the closing seam. */
-            a = i * 128;
-#endif
             c = (a + 0x400) & 0xFFF;
+#endif
             set_ring_vertex_xy(vp, np, a, c, t);
             np++;
             vp++;
