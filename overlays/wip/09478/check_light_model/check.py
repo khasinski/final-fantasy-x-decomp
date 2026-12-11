@@ -14,10 +14,10 @@ LAYOUTS = {9478: 0x33D0, 9654: 0x2F90}
 
 def run(cid, args):
     start = LAYOUTS[cid]
-    folder = ROOT / "overlays/wip"
-    wrapper = folder / f"{cid:05}/ovl_{cid:05}_light_model.c"
-    header = wrapper.read_text().split('#include "../light_model.inc.c"')[0]
-    src = (folder / "light_model.inc.c").read_text()
+    folder = ROOT / f"overlays/group11/{cid:05}"
+    wrapper = folder / f"ovl_{cid:05}_light_model.c"
+    header = wrapper.read_text().split('#include "../../light_model.inc.c"')[0]
+    src = (ROOT / "overlays/light_model.inc.c").read_text()
     EE.compare(cid, args, start, 1376, header, src, "LIGHT_MODEL", set(), HERE / "driver.c",
                SUPPORT / "seeded_entry.s", 128, 16)
 
