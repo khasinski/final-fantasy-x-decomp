@@ -150,8 +150,8 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Qword *pkt;
     u64 tex;
     int full;
-    int bank = 0;
-    int i, j, k, info, cnt, left, next;
+    int i, k, info, cnt, left, next;
+    int j = 0;
     Submesh *sub;
     Group *grp;
     Triangle *tri;
@@ -165,9 +165,9 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     tex = *op_oef2_a_get(TEXTURE_TABLE, 2, 14);
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
-    for (; bank < 2; bank = next) {
-        next = bank + 1;
-        p = (Qword *)((bank & 1) == 0 ? 0x70000000 : 0x70002000);
+    for (; j < 2; j = next) {
+        next = j + 1;
+        p = (Qword *)((j & 1) == 0 ? 0x70000000 : 0x70002000);
         p->q = 0;
         p->w[0] = 0x700001CC;
         p++;
