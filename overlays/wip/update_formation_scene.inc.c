@@ -733,8 +733,9 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(SCENE_IMPACT_SOUND, 64, 256);
                 SCENE_START_EFFECT(SCENE_BURST_A, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
             } else if (SCENE_FLIGHT_FRAME == 151) {
+                float (*paths)[3][4] = SCENE_FLIGHT_PATHS;
                 for (i = 0; i < 3; i++) {
-                    float *p = SCENE_FLIGHT_PATHS[i][0];
+                    float *p = paths[i][0];
                     SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 3, p[0], p[1], p[2], 0, 0, 0, 1.2f, 1.2f, 1.2f);
                     SCENE_START_SPRITE(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE,
                                        SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 4, 2, -0.2f, 0.04f);
