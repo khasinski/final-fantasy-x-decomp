@@ -148,8 +148,15 @@ static inline void call_11078(P5Chr *p0, s32 *p4) {
     message.angles = p4;
     func_01B11078(&message);
 }
-/* 16360 message with every field a generic pointer: the object store keeps its place among the others. */
-typedef struct { void *object, *parent, *componentData, *position, *rotation, *scale; } TransformAttachInit;
+/* 16360 message as this caller fills it: the rotation element is typed, every other field is a generic pointer. */
+typedef struct {
+    void *object;
+    void *parent;
+    void *componentData;
+    void *position;
+    Obj7760Elem *rotation;
+    void *scale;
+} TransformAttachInit;
 static inline void initialize_transform(ComponentTransformNode *object, void *parent, void *componentData,
                                         SceneVectorNode *position, Obj7760Elem *rotation, void *scale)
 {
@@ -157,9 +164,9 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
     command.position = position;
     command.object = object;
     command.componentData = componentData;
-    command.scale = scale;
-    command.parent = parent;
     command.rotation = rotation;
+    command.parent = parent;
+    command.scale = scale;
     func_01B16360((ComponentTransformInit *)&command);
 }
 static inline void initialize_transform2(ComponentTransformNode *object, void *parent, void *componentData,
