@@ -276,6 +276,9 @@ again:
         Transform *pos;
         float *center;
         void *model = D_01B00FB0;
+        /* DEBT(TYPE): as a 64-bit local the camera kind is not propagated into the message by gcse; it is
+           rematerialized there after scheduling, which lets the center pointer be spilled before the call. */
+        long kind = 21;
         pos = &D_01B011E0[3];
         start_collection(c, D_01B009A8, D_01B005D0, 16);
         list = MsGetTargetList(D_01B005D0, &count);
@@ -292,7 +295,7 @@ again:
             }
         }
         center = pos->v;
-        start_camera(D_01B010A0, D_01B009A8, 21, 0);
+        start_camera(D_01B010A0, D_01B009A8, kind, 0);
         call_func_01B05430(D_01B00F78, D_01B009A8);
         start_group(D_01B00F20, D_01B009C8, c, 255);
         call_func_01B04E48(D_01B00F48, D_01B009C8);
