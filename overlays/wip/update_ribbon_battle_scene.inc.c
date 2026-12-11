@@ -113,6 +113,7 @@ typedef struct {
 
 typedef union {
     void *p;
+    s32 i;
 } Msg1;
 
 typedef struct {
@@ -250,7 +251,20 @@ DEF_CALL2(driftLink)
 DEF_CALL4(linkA)
 DEF_CALL4(linkB)
 DEF_CALL4(openDraw)
-DEF_CALL6(initEffect)
+
+static __inline__ void call_initEffect(void *a, void *b, void *c, void *d, void *e, s32 f)
+{
+    Msg1 m[6];
+
+    m[0].p = a;
+    m[1].p = b;
+    m[2].p = c;
+    m[3].p = d;
+    m[4].p = e;
+    m[5].i = f;
+    initEffect(m);
+}
+
 DEF_CALL6(setupTransform)
 DEF_CALL6(makeEmitter)
 
@@ -278,7 +292,7 @@ static __inline__ void call_initPass(void *a, void *b, void *c)
 /* Start effect E on TARGET, enable it and put it in mode 0. */
 static __inline__ void startEffect(Effect *e, void *target, s32 type)
 {
-    call_initEffect(e, resource, target, &pc, indexValue, (void *)type);
+    call_initEffect(e, resource, target, &pc, indexValue, type);
     e->flags |= 6;
     call_modeEffect(e, 0);
 }
@@ -331,7 +345,7 @@ again:
         {
             Effect *e = &effects[0];
 
-            call_initEffect(e, resource, openingPosition, &pc, indexValue, (void *)1);
+            call_initEffect(e, resource, openingPosition, &pc, indexValue, 1);
             e->flags |= 6;
             call_modeEffect(e, 0);
         }
@@ -367,7 +381,7 @@ again:
         {
             Effect *e = &effects[6];
 
-            call_initEffect(e, resource, p8, &pc, indexValue, (void *)6);
+            call_initEffect(e, resource, p8, &pc, indexValue, 6);
             e->flags |= 6;
             call_modeEffect(e, 0);
         }
@@ -835,7 +849,7 @@ again:
         {
             Effect *e = &effects[5];
 
-            call_initEffect(e, resource, p8, &pc, indexValue, (void *)0);
+            call_initEffect(e, resource, p8, &pc, indexValue, 0);
             e->flags |= 6;
             call_modeEffect(e, 0);
         }
