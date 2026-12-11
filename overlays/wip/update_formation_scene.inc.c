@@ -79,16 +79,11 @@ extern void SCENE_SET_CENTER(float *, int), func_002D02E8(int, int, int, int);
 extern int SCENE_SET_MOTION(Actor *, int);
 extern void SCENE_RESET_SPRITES(void), SCENE_CIRCLE_PARTY(Actor *, int, float *, u16, u16, float);
 extern void _pppAllFreePObject(void *), SCENE_START_SCRIPT(void *);
-extern void SCENE_START_SPRITE(Sprite *, void *, int, int, int, int, void *, int, int, int, float, float,
-                               float);
+/* The size, speed and acceleration come before the colour words: with the EABI's separate float and integer
+ * argument registers this is register-for-register the same call, and it evaluates the floats first. */
+extern void SCENE_START_SPRITE(Sprite *sprite, void *path, int points, int life, int a, int b, void *texture,
+                               float size, float speed, float accel, int color, int flags, int count);
 extern void SCENE_START_EFFECT(void *, int, float, float, float, float, float, float, float, float, float);
-/* Sprites are started through a helper that takes the three floats ahead of the colour: inlining copies its
- * parameters in this order, which puts the float loads ahead of the colour constant as in retail. */
-static inline void startSprite(Sprite *sprite, void *path, int points, int life, int a, int b, void *texture,
-                               float size, float speed, float accel, int color, int flags, int count)
-{
-    SCENE_START_SPRITE(sprite, path, points, life, a, b, texture, color, flags, count, size, speed, accel);
-}
 
 extern s16 SCENE_DESCENT_STARTED;
 extern s16 SCENE_DESCENT_FRAME;
@@ -722,7 +717,7 @@ int UPDATE_FORMATION_SCENE(void)
                     u8 *obj = SCENE_FLIGHT_OBJECTS[i];
                     float *p = SCENE_FLIGHT_PATHS[i][0];
                     SCENE_START_EFFECT(obj, 3, p[0], p[1], p[2], zero, zero, zero, 1.2f, 1.2f, 1.2f);
-                    startSprite(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE, 2, -0.2f, 0.04f,
+                    SCENE_START_SPRITE(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE, 2, -0.2f, 0.04f,
                                 *(int *)((u8 *)SCENE_SPRITE_STYLE + (i << shift)), SCENE_SPRITE_COLOR[i], 4);
                 }
             }
@@ -756,7 +751,7 @@ int UPDATE_FORMATION_SCENE(void)
                     u_long128 p = party[i].transform.position;
                     u_long128 *mp = &SCENE_MARKERS[i].position;
                     SCENE_TRAILS[i].position = *mp = p;
-                    startSprite(&SCENE_SPRITES[i], &SCENE_MARKERS[i], 4, 64, 0, 0, SCENE_FORMATION_TEXTURE, 2.0f,
+                    SCENE_START_SPRITE(&SCENE_SPRITES[i], &SCENE_MARKERS[i], 4, 64, 0, 0, SCENE_FORMATION_TEXTURE, 2.0f,
                                 -0.2f, 0.04f, SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 2);
                 }
             }
@@ -806,7 +801,7 @@ int UPDATE_FORMATION_SCENE(void)
                 path[2][0] = x + n[0] * 10;
                 path[2][1] = path[1][1] = path[0][1] = y;
                 path[2][2] = z + n[2] * 10;
-                startSprite(&SCENE_SPRITES[i], path, 3, 20, 0, 0, SCENE_FORMATION_TEXTURE, 2, -0.2f, 0.04f,
+                SCENE_START_SPRITE(&SCENE_SPRITES[i], path, 3, 20, 0, 0, SCENE_FORMATION_TEXTURE, 2, -0.2f, 0.04f,
                             SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 8);
             }
             for (i = 0; i < 3; i++)
@@ -912,7 +907,7 @@ int UPDATE_FORMATION_SCENE(void)
                                 path[1][3] = 1;
                                 sprite = SCENE_ALLOCATE_SPRITE();
                                 if (sprite)
-                                    startSprite(sprite, path, 3, (steps >> 2) + 5, 1, j & 1, SCENE_SPARK_TEXTURE, 0.05f,
+                                    SCENE_START_SPRITE(sprite, path, 3, (steps >> 2) + 5, 1, j & 1, SCENE_SPARK_TEXTURE, 0.05f,
                                                 0.0015625f, 0, 0x80808ca0, 0x04040404, 1);
                             } else if (j == 0)
                                 SCENE_BEAM(path[0], path[2], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
@@ -1036,7 +1031,7 @@ int UPDATE_FORMATION_SCENE(void)
                     func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
                     func_002DD0B0(SCENE_FINISH_PATH[1], formationCenter);
                     SCENE_FINISH_PATH[1][1] += 2000;
-                    startSprite(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 4, -0.4f, 0.08f,
+                    SCENE_START_SPRITE(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 4, -0.4f, 0.08f,
                                 0x10808ca0, 0, 8);
                     SCENE_START_EFFECT(SCENE_BURST_A, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
                 }
@@ -1105,7 +1100,7 @@ int UPDATE_FORMATION_SCENE(void)
                 func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
                 func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
                 SCENE_BURST_POSITIONS[0][1] -= 2000;
-                startSprite(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE, 5.6f, -0.4f, 0.08f,
+                SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE, 5.6f, -0.4f, 0.08f,
                             0x40808ca0, 0x02000000, 4);
             }
             frame = (s16)*(u16 *)&SCENE_BURST_FRAME;
