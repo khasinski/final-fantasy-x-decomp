@@ -530,11 +530,9 @@ again:
     }
     case 61: {
         int bits = 20000;
-        u32 *state = &w->children[0].state;
-
-        for (i = 19; i >= 0; i--) {
-            bits &= *state;
-            state += sizeof(Child) / 4;
+        for (i = 0; i < 20; i++) {
+            Child *c = &w->children[i];
+            bits &= c->state;
         }
         if (bits) {
             w->stage = 10000;
