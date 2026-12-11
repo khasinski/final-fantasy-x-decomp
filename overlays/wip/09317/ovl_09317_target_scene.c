@@ -367,10 +367,10 @@ again:
         pos->v[1] -= .1f;
         pos->v[3] = 1.f;
         call_func_01B097E8(color, parent);
-        color->v[0] = 1.f;
         color->v[1] = 1.f;
         color->v[2] = 1.f;
         color->v[3] = 1.f;
+        color->v[0] = 1.f;
         attach_emitter(e, D_01B009A8, D_01B00780, pos, model, color);
         e->active = 1;
         start_effect_at(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 0);
