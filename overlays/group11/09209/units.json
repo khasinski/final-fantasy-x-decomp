@@ -563,5 +563,32 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09209_draw_shards.c",
+    "containers": [
+      9209
+    ],
+    "text_start": "0x01B015B0",
+    "text_end": "0x01B01F50",
+    "functions": 1,
+    "discovered_code_bytes": 2464,
+    "syms": {
+      "func_01B01548": "0x01B01548",
+      "func_01B063F8": "0x01B063F8",
+      "func_01B06BE0": "0x01B06BE0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9209,
+        "text_start": "0x01B015B0",
+        "text_end": "0x01B01F50",
+        "syms": {
+          "func_01B01548": "0x01B01548",
+          "func_01B063F8": "0x01B063F8",
+          "func_01B06BE0": "0x01B06BE0"
+        }
+      }
+    ]
   }
 ]
