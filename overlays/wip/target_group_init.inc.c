@@ -147,9 +147,9 @@ static __inline__ void attach_drawable(P5Chr *character, TargetDrawable *drawabl
 void func_01B0E198(TargetGroupInit *args)
 {
     P6Vec matrix[4], position, sum;
+    P6Node *node = &args->group->node;
     TargetGroup *group;
     Target *target;
-    P6Node *node = &args->group->node;
     P6Node *parent = args->parent;
     int i;
 
@@ -174,12 +174,13 @@ void func_01B0E198(TargetGroupInit *args)
     group->sourceId = args->sourceId;
     {
         u8 flags = args->flags | 2;
-#ifndef TARGET_GROUP_HEIGHT_OFFSET
         /* DEBT(ORDER): Retail evaluates bit 0 before storing the flags and querying the target list. */
         __asm__("" : : "r"(flags & 1));
-#endif
         group->flags = flags;
     }
+    /* DEBT(FAKE): An empty instruction. Retail has one more insn at GCSE time, which sizes the expression hash
+       table so PRE numbers the hoisted group field addresses, and so their spill slots, in retail order. */
+    __asm__ volatile("");
     group->ids = MsGetTargetList(group->sourceId, &group->count);
     /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
     __asm__("" : : "m"(group->ids));
@@ -212,15 +213,15 @@ void func_01B0E198(TargetGroupInit *args)
     for (i = 0; i < group->count; i++) {
         get_center(&group->targets[i].character, &position);
 #endif
-        OVL_VEC3_OP("vadd", &sum, &sum, &position);
+        VU0_LQC2(1, 0, &sum);
+        VU0_LQC2(2, 0, &position);
+        VU0_LQC2(3, 0, &sum);
+        VU0_OP("vadd.xyz $vf3,$vf1,$vf2");
+        VU0_SQC2(3, 0, &sum);
     }
     {
         float invCount = 1.0f / group->count;
-        VU0_LQC2(31, 0, &sum);
-        VU0_LQC2(29, 0, &group->center.v);
-        VU0_QMTC2_NI(30, invCount);
-        VU0_OP("vmulx.xyz $vf29,$vf31,$vf30x");
-        VU0_SQC2(29, 0, &group->center.v);
+        VU0_KE_SCALE_XYZ(&group->center.v, &sum, invCount);
     }
     group->center.v.w = 1.0f;
 #ifdef TARGET_GROUP_SPECIAL_CENTER
