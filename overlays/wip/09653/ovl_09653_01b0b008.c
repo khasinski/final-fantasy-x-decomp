@@ -119,10 +119,11 @@ static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u
     m.flags = flags;
     func_01B110E8(mp);
 }
-static inline void call_14b40(void *p0, void *p4) {
-    ObjectMessage m;
-    m.args.object = p0;
-    m.args.argument = p4;
+typedef struct { SceneVectorNode *object; u8 *parent; } AttachArg;
+static inline void call_14b40(SceneVectorNode *p0, u8 *p4) {
+    AttachArg m;
+    m.object = p0;
+    m.parent = p4;
     func_01B14B40(&m);
 }
 static inline void call_10f60(void *object, void *position) {
