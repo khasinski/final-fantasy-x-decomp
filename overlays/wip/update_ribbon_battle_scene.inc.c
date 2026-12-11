@@ -657,21 +657,23 @@ again:
     case 52:
         if (w->count > 0 && w->phaseTime >= 0.1f) {
             s32 k = w->count - 1;
+            u8 *b;
 
             w->count = k;
             w->phaseTime = 0.0f;
             call_initNode(&w->burstPosition[k], resource);
-            ((s32 *)&w->burstPosition[k])[8] = 0;
-            ((s32 *)&w->burstPosition[k])[9] = 0;
-            ((float *)&w->burstPosition[k])[10] = k * 18.0f + 70.0f;
-            ((float *)&w->burstPosition[k])[11] = 1.0f;
+            b = (u8 *)w + k * 48;
+            ((NodeF *)(b + 0x2580))->v20.f[0] = 0.0f;
+            ((NodeF *)(b + 0x2580))->v20.f[1] = 0.0f;
+            ((NodeF *)(b + 0x2580))->v20.f[2] = k * 18.0f + 70.0f;
+            ((NodeF *)(b + 0x2580))->v20.f[3] = 1.0f;
             call_initNode(&w->burstScale[k], resource);
             copyVec(&w->burstScale[k].v20, unitScale);
-            ((float *)&w->burstScale[k])[11] = (randFloat() - 0.99f) * 0.05f + 0.05f;
+            ((NodeF *)(b + 0x2700))->v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
             call_initRotation(&w->burstRotation[k], resource);
-            ((s32 *)&w->burstRotation[k])[8] = 0;
-            ((s32 *)&w->burstRotation[k])[9] = randInt() & 0xFFFF;
-            ((s32 *)&w->burstRotation[k])[10] = 0;
+            ((NodeI *)(b + 0x2880))->v20.w[0] = 0;
+            ((NodeI *)(b + 0x2880))->v20.w[1] = randInt() & 0xFFFF;
+            ((NodeI *)(b + 0x2880))->v20.w[2] = 0;
             call_setupTransform(&w->burstTransforms[k], resource, burstModel, &w->burstPosition[k], &w->burstRotation[k], &w->burstScale[k]);
             w->burstTransforms[k].enabled = 1;
             MAKE_EMITTER(w->burstEmitters[k], &w->burstTransforms[k], 0);
