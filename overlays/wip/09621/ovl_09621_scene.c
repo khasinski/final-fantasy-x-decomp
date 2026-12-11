@@ -169,8 +169,8 @@ again:
         a.attach.init.object = &w->rotation;
         p->attach.init.parent = D_01B00BB0;
         func_01B116C0(p);
-        w->rotation.angles[0] = w->sourceRotation.angles[0];
         w->rotation.angles[1] = w->sourceRotation.angles[1] + 0x4000;
+        w->rotation.angles[0] = w->sourceRotation.angles[0];
         w->rotation.angles[2] = w->sourceRotation.angles[2];
         q = &a.attach.command;
         a.attach.command.object = &w->transforms[0];
@@ -237,8 +237,8 @@ again:
         p->attach.init.parent = D_01B00BB0;
         func_01B10B58(p);
         w->scale.value[0] = 1.0f;
-        w->scale.value[1] = 1.0f;
         w->scale.value[2] = 1.0f;
+        w->scale.value[1] = 1.0f;
         w->scale.value[3] = 0.5f;
         p->transform.parent = D_01B00BB0;
         a.transform.componentData = &w->transforms[0];
@@ -301,8 +301,8 @@ again:
             v[2] = 1.0f;
             a.tint.object = &w->effects[0];
             a.tint.frames = 10;
-            v[0] = 1.0f;
             v[1] = 1.0f;
+            v[0] = 1.0f;
             v[3] = 0.0f;
             a.tint.values = v;
             func_01B15A78(&a.tint);
@@ -332,9 +332,9 @@ again:
         p->attach.init.parent = D_01B00BB0;
         func_01B10B58(p);
         a.transform.object = &w->transforms[2];
-        w->endScale.value[0] = 1.0f;
         w->endScale.value[1] = 1.0f;
         w->endScale.value[2] = 1.0f;
+        w->endScale.value[0] = 1.0f;
         w->endScale.value[3] = 0.1f;
         p->transform.parent = D_01B00BB0;
         p->transform.componentData = D_01B00970;
@@ -371,8 +371,8 @@ again:
             func_01B15B38(&release1);
             w->initialScale.value[2] = 1.0f;
             w->initialScale.value[3] = 0.1f;
-            w->initialScale.value[0] = 1.0f;
             w->initialScale.value[1] = 1.0f;
+            w->initialScale.value[0] = 1.0f;
             if (!(w->effects[2].flags & 4)) {
                 release2 = &w->effects[2];
                 func_01B15C40(&release2);
@@ -384,9 +384,9 @@ again:
 
                 a.effect.object = &w->effects[2];
                 p->effect.parent = D_01B00BF0;
+                p->effect.data = D_01B17E88;
                 a.effect.transform = &w->transforms[3];
                 a.effect.resource = D_01B17EB4;
-                p->effect.data = D_01B17E88;
                 p->effect.index = 11;
                 func_01B15AE8(&p->effect);
             }
@@ -406,15 +406,15 @@ again:
         }
         break;
     case 30:
-        w->stage = 31;
         w->delay = 31;
+        w->stage = 31;
     case 31:
         if (w->delay < 11) {
             v[2] = 1.0f;
             a.tint.object = &w->effects[2];
             a.tint.frames = 10;
-            v[0] = 1.0f;
             v[1] = 1.0f;
+            v[0] = 1.0f;
             v[3] = 0.0f;
             a.tint.values = v;
             func_01B15A78(&a.tint);
@@ -529,8 +529,8 @@ again:
         p->pulse.finalX = 5.0f;
         a.pulse.target = w->pulseTarget;
         p->pulse.initialX = 2.0f;
-        p->pulse.initialY = 6.0f;
         p->pulse.finalY = 14.0f;
+        p->pulse.initialY = 6.0f;
         p->pulse.initialGain = 1.0f;
         a.pulse.finalGain = 0.0f;
         p->pulse.duration = 20.0f;
