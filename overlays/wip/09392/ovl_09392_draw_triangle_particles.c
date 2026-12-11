@@ -96,12 +96,12 @@ static inline void load_vertex(Vertex *v) {
         p++;                                                                                               \
     } while (0)
 #define LOAD_PROJECTION(m)                                                                                   \
-    do {                                                                                                     \
+    {                                                                                                        \
         VU0_LQC2(10, 0, m);                                                                                  \
         VU0_LQC2(11, 16, m);                                                                                 \
         VU0_LQC2(12, 32, m);                                                                                 \
         VU0_LQC2(13, 48, m);                                                                                 \
-    } while (0)
+    }
 /* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
  * projected and packed into the double-buffered scratchpad banks.  Returns the triangles drawn. */
 int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
