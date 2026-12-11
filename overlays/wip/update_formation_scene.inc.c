@@ -613,10 +613,11 @@ int UPDATE_FORMATION_SCENE(void)
                                    SCENE_PARTY[2].transform.coordinates[2], 0, 0, 0, 0.05f, 0.05f, 0.05f);
             } else if (frame == 165) {
                 int i;
-                for (i = 0; i < 3; i++)
-                    SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], 18, SCENE_PARTY[i].transform.coordinates[0],
-                                       SCENE_PARTY[i].transform.coordinates[1],
-                                       SCENE_PARTY[i].transform.coordinates[2], 0, 0, 0, 0.084f, 0.084f, 0.084f);
+                Actor *p = SCENE_PARTY;
+                for (i = 0; i < 3; i++, p++)
+                    SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], 18, p->transform.coordinates[0],
+                                       p->transform.coordinates[1], p->transform.coordinates[2], 0, 0, 0, 0.084f,
+                                       0.084f, 0.084f);
             } else if (frame == 225) {
                 func_002D02E8(SCENE_FORMATION_SOUND, 10, 14, 256);
             }
