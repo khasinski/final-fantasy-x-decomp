@@ -321,6 +321,7 @@ again:
         Transform *pos, *color, *target;
         Emitter *e;
         void *model, *effect;
+        u8 *parent;
         poll[0] = D_01B010A0;
         func_01B06508(poll);
         if (!poll[1])
@@ -333,10 +334,13 @@ again:
         model = D_01B00FB0;
         aim_camera(D_01B010A0, 185, pos[1].v, 20.f);
         call_func_01B097E8(pos, D_01B009A8);
+        /* DEBT(FAKE): the parent is read into a local before the camera call; it only changes where
+           the second D_01B009A8 load is scheduled. */
+        parent = D_01B009A8;
         call_func_01B068C0(D_01B010A0, pos->v);
         pos->v[1] -= .1f;
         pos->v[3] = 1.f;
-        call_func_01B097E8(color, D_01B009A8);
+        call_func_01B097E8(color, parent);
         color->v[0] = 1.f;
         color->v[1] = 1.f;
         color->v[2] = 1.f;
