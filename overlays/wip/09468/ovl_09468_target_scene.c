@@ -183,18 +183,23 @@ dispatch:
         call_func_01B0A7E8(scene->first, D_01B00B18, D_01B008F0, D_01B01160, D_01B00730, 0);
         call_func_01B0A7B0(scene->first, 0);
         scene->state = 70;
-    case 70:
+    case 70: {
+        /* The chain effect's address is taken before the trail setup, so it stays in a
+           saved register across func_01B08EF8. */
+        u8 *chain = D_01B01470;
+
         call_func_01B07D70(D_01B01160 + 12, D_01B00B18);
         (D_01B01160 + 12)[8] = 1;
         (D_01B01160 + 12)[9] = 1;
         (D_01B01160 + 12)[10] = 1;
         (D_01B01160 + 12)[11] = 0.56f;
         call_func_01B08EF8(D_01B01220, D_01B00B18, D_01B008F0, D_01B01160, D_01B008C0, D_01B01160 + 12);
-        call_func_01B02AC8(D_01B01470, D_01B00B38, D_01B01220, D_01B0C60C, D_01B0C5E0, 0);
+        call_func_01B02AC8(chain, D_01B00B38, D_01B01220, D_01B0C60C, D_01B0C5E0, 0);
         fade_in(&D_01B00B60, 0.0133333337f, 0);
         scene->state++;
         scene->frame = 0;
         break;
+    }
     case 71:
         if (scene->frame >= 50) {
             int listCount;
