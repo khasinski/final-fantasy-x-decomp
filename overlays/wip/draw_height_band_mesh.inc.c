@@ -216,16 +216,12 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
         multiply_matrix(object, world, *e->matrix);
         multiply_matrix(transform, view, object);
         multiply_matrix(transform, projection, transform);
-        VU0_LQC2(1, 0, transform);
-        VU0_LQC2(2, 16, transform);
-        VU0_LQC2(3, 32, transform);
-        VU0_LQC2(4, 48, transform);
+        VU0_LOAD_MATRIX_ROWS(transform);
         PROJECT_POINTS(transform, positions, projected, sub->points, worldPoints, object, fog);
         multiply_matrix(transform, normal, *e->matrix);
         multiply_matrix(transform, lighting, transform);
-        VU0_LQC2(9, 0, transform);
-        VU0_LQC2(10, 16, transform);
-        VU0_LQC2(11, 32, transform);
+        /* Tier 1.5: normal matrix rows into vf9..vf11. */
+        __asm__ volatile("lqc2 $vf9, 0(%0)\n\tlqc2 $vf10, 16(%0)\n\tlqc2 $vf11, 32(%0)" : : "r"(transform) : "memory");
         for (remaining = sub->faces; remaining > 0;) {
             Triangle *face;
             ad(BASE + 2, ((unsigned long)group->tex0[1] << 32) | group->tex0[0], 6);
