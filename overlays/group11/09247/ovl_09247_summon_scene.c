@@ -317,11 +317,16 @@ void func_01B02F90(Update *update)
     ColorTransition *flash = &D_01B00C80;
     int i, j;
     int *angle;
+    ComponentTransformNode *transform;
 
     switch (s->state) {
     case 0: {
         Rotation *rotation;
         float *center;
+        /* DEBT(FAKE): dead store, deleted by flow after gcse. Seen first, the impact transform's high part
+           is hoisted ahead of the others in case 22, so its copy lives longest and leaves the register
+           to the first impact sound node, as in retail. */
+        transform = &D_01B014A0[1];
         start_group(group, D_01B00C38, D_01B0085C, 16);
         start_actor(&D_01B01370, D_01B00C38, D_01B0085C, 0);
         func_01B02970(s->actorMotionTask, &D_01B01370);
@@ -444,12 +449,13 @@ void func_01B02F90(Update *update)
         D_01B01410[2].value[1] = 1;
         D_01B01410[2].value[2] = 1;
         D_01B01410[2].value[3] = 1;
-        start_transform(&D_01B014A0[1], D_01B00C38, D_01B00A10, &D_01B01410[1], rotation, &D_01B01410[2]);
-        start_lit_particles(particle, D_01B00C58, &D_01B014A0[1], D_01B0F77C, D_01B0F750, 1, &D_01B00CE0);
+        transform = &D_01B014A0[1];
+        start_transform(transform, D_01B00C38, D_01B00A10, &D_01B01410[1], rotation, &D_01B01410[2]);
+        start_lit_particles(particle, D_01B00C58, transform, D_01B0F77C, D_01B0F750, 1, &D_01B00CE0);
         func_01B02720(effect, &D_01B01410[1], rotation);
-        start_sound(v_, D_01B00C38, &D_01B014A0[1], D_01B00980, D_01B00848, 1);
+        start_sound(v_, D_01B00C38, transform, D_01B00980, D_01B00848, 1);
         play_sound(v_, 0);
-        start_sound(sound, D_01B00C38, &D_01B014A0[1], D_01B00980, D_01B00848, 3);
+        start_sound(sound, D_01B00C38, transform, D_01B00980, D_01B00848, 3);
         play_sound(sound, 0);
         func_002D02E8((int)D_01B00848, 17, 18, 2);
         call_func_01B04680(flash, D_01B00C58);
