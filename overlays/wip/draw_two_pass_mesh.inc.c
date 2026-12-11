@@ -142,7 +142,6 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Vec neutral, bias, scale;
     u32 color[4];
     Vec normal;
-    Entry *entries = mesh->entries;
     Entry *entry;
     void *ch;
     Qword *p;
@@ -156,8 +155,6 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Group *grp;
     Triangle *tri;
     Vec *vertices, *normals, *projected;
-    Vec *lit;
-    Vec *cam;
 
     func_002DA610(0, 0);
     color[0] = 128;
@@ -165,8 +162,6 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     color[2] = 128;
     color[3] = (int)(secondAlpha << 7) / (int)color[2];
     tex = *op_oef2_a_get(TEXTURE_TABLE, 2, 14);
-    cam = camera;
-    lit = lighting;
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
     for (; bank < 2; bank = next) {
@@ -198,8 +193,8 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     info = 0;
     ch = func_002DB6D8(2);
     cnt = 0;
-    GET_PROJECTION_MATRICES(screen, cam);
-    LIGHT_MATRIX(lit);
+    GET_PROJECTION_MATRICES(screen, camera);
+    LIGHT_MATRIX(lighting);
     full = 128;
     litAlpha = (int)(litAlpha << 7) / full;
     bias[0] = 1.0f;
@@ -236,19 +231,19 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
 
     pkt = (Qword *)0x70000000;
     p = (Qword *)0x70000010;
-    for (i = 0, entry = entries; i < mesh->count; entry++, i++) {
+    for (i = 0, entry = mesh->entries; i < mesh->count; entry++, i++) {
         sub = entry->submesh;
         grp = (Group *)((u8 *)sub + sub->group_offset);
         vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
         normals = (Vec *)((u8 *)sub + sub->normal_offset);
         multiply_matrix(transform, model, *entry->matrix);
-        multiply_matrix(transform, cam, transform);
+        multiply_matrix(transform, camera, transform);
         multiply_matrix(transform, screen, transform);
         VU0_LOAD_MATRIX_ROWS(transform);
         projected = func_001038F8();
         PROJECT_VERTICES(vertices, projected, sub->points);
         multiply_matrix(transform, normalMatrix, *entry->matrix);
-        multiply_matrix(transform, lit, transform);
+        multiply_matrix(transform, lighting, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
             tex = ((u64)grp->tex0[1] << 32) | grp->tex0[0];
