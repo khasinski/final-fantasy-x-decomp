@@ -359,7 +359,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
         work.withVector.vector[0] = 0.0f;
-        func_002DCE08(work.withVector.vector, p5600->matrix, work.withVector.vector);
+        func_002DCE08(work.withVector.vector, D_01B05210[3].matrix, work.withVector.vector);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = work.withVector.vector;
@@ -391,7 +391,7 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[2] = -50.0f;
         position.components[0] = 0.0f;
         position.components[3] = 1.0f;
-        func_002DCE08(position.components, D_01B05210[3].matrix, position.components);
+        func_002DCE08(position.components, p5600->matrix, position.components);
         work.withVector.command.vectorCommand.vector = position.components;
         work.withVector.command.vectorCommand.object = p43b0;
         func_01B10D48(&work.withVector.command.vectorCommand);
