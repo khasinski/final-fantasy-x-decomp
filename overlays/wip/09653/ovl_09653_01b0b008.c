@@ -165,11 +165,12 @@ static inline void initialize_transform2(ComponentTransformNode *object, void *p
     ComponentTransformInit command;
     command.position = position;
     command.scale = scale;
-    command.object = object;
     rotation->w24 = -0x2000;
     rotation->w20 = 0;
     rotation->w28 = 0;
-    command.parent = parent;
+    command.object = object;
+    /* DEBT(TYPE): An integer-typed parent store keeps it ordered after the integer rotation stores. */
+    *(s32 *)&command.parent = (s32)parent;
     command.componentData = componentData;
     command.rotation = rotation;
     func_01B16360(&command);
