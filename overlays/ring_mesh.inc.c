@@ -236,8 +236,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (y1 < 0.0f) {
         y1 = 0.0f - y1;
     }
-    y0 = (y0 + y1) / (s1 + s1);
-    x0 = (x0 + horizontalExtent) / (s1 + s1);
+    {
+        register float ys __asm__("$f3"); /* DEBT(REG): the vertical stretch sum lives in $f3 */
+        ys = y0 + y1;
+        y0 = ys / (s1 + s1);
+        x0 = (x0 + horizontalExtent) / (s1 + s1);
+    }
 #ifdef RING_MESH_TWIST
     {
         register float k __asm__("$f0"); /* DEBT(REG) */
