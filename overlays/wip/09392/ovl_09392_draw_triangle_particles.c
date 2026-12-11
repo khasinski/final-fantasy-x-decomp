@@ -54,7 +54,7 @@ static inline void add_angle(float *dst, float d) {
 }
 extern void func_002DA610(int, int);
 extern void *func_002DB6D8(int);
-extern void func_002DBA28(void *, int);
+extern void func_002DBA28(void *, u32);
 extern void func_01B04988(Matrix, Matrix);
 extern void func_002DD128(Matrix);
 extern void func_002DD318(Matrix, Matrix, float);
@@ -183,7 +183,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         ((Qword *)0x70000020)->d[0] = tex;
         tri = (Triangle *)(grp + 1);
         func_002DA610(0, 0);
-        func_002DBA28(ch, 0xF0000000);
+        func_002DBA28(ch, 0xF0000000U);
         if (grp->type == 2) {
             for (i = 0; i < grp->count; i++, tri++, part++) {
                 if (part->remaining <= 0) {
