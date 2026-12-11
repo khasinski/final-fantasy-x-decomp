@@ -453,9 +453,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec60[1] = 0;
             vec40[1] = 0.0f;
             vec40[2] = 0.98f;
-            axes->object = p43b0;
             work.withVector.command.angularAxes.mode = 0;
             axes->rates = vec40;
+            axes->object = p43b0;
             func_01B105E0(axes);
         }
         vec40[0] = 160.0f;
@@ -920,7 +920,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         {
             ColorAndScalarFade *fade = &work.withVector.command.fade;
             fade->object = p4330;
-            fade->mode = 0;
+            ((ColorAndScalarFade *)&work.withVector.command)->mode = 0;
             fade->colorRate = 1.0f;
             fade->scalarRate = 1.0f;
             func_01B11898(fade);
