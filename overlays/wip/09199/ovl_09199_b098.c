@@ -584,7 +584,13 @@ next_chr:
             s1->cameraAngle = (s32)((u32)s1->cameraAngle - 0x10U);
             p71d0->translation[2] = f38;
             m70.cameraAngle.angle = s1->cameraAngle;
-            func_01B0EC88(&m70.cameraAngle);
+            {
+                CameraAngle *angle;
+                /* DEBT(FAKE): Retail recomputes the message address from $sp here instead of reusing the
+                 * register that already holds it. */
+                __asm__("addiu %0, $sp, 112" : "=r"(angle));
+                func_01B0EC88(angle);
+            }
         }
         {
             Msg70 *m = &m70;
