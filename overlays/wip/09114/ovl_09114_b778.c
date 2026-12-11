@@ -348,8 +348,8 @@ void ovl_09114_b778(ArgB778 *update)
         }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
-            message->object = &D_01B043B0;
-            message->value = 0.0f;
+            work.withVector.command.cameraValue.object = &D_01B043B0;
+            work.withVector.command.cameraValue.value = 0.0f;
             func_01B10DA0(message);
         }
         work.withVector.command.target.target = &D_01B04C80[2];
@@ -651,10 +651,10 @@ void ovl_09114_b778(ArgB778 *update)
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
                 p4330->fade.targetColor[3] = 0.0f;
-                message->object = p4330;
+                work.withVector.command.fade.object = p4330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
-                message->mode = 0;
+                work.withVector.command.fade.mode = 0;
                 func_01B12890(message);
             }
             controller->state++;
@@ -728,7 +728,7 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[1] = -10.0f;
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
-            message->object = p43b0;
+            work.withVector.command.cameraPosition.object = p43b0;
             message->position = position.components;
             position.components[2] = 0.0f;
             func_01B10F88(message);
@@ -758,10 +758,10 @@ void ovl_09114_b778(ArgB778 *update)
         }
         {
             CameraRange *message = &work.withVector.command.range;
-            message->object = p43b0;
+            work.withVector.command.range.object = p43b0;
             message->distance = 400.0f;
             message->rate = 0.95f;
-            message->mode = 0;
+            work.withVector.command.range.mode = 0;
             func_01B110D8(message);
         }
         controller->state++;
@@ -877,7 +877,7 @@ void ovl_09114_b778(ArgB778 *update)
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
-            message->value = 0.0f;
+            work.withVector.command.cameraValue.value = 0.0f;
             func_01B10DA0(message);
         }
         work.withVector.command.target.target = p4d70;
@@ -991,15 +991,15 @@ void ovl_09114_b778(ArgB778 *update)
             vec50[0] = 0.0f;
             vec50[1] = 0.0f;
             message->object = p43b0;
-            message->mode = 0;
+            work.withVector.command.linearAxes.mode = 0;
             func_01B10FB8(message);
         }
         {
             CameraRange *message = &work.withVector.command.range;
             message->object = p43b0;
             message->distance = 400.0f;
-            message->rate = 0.0f;
-            message->mode = 0;
+            work.withVector.command.range.rate = 0.0f;
+            work.withVector.command.range.mode = 0;
             func_01B110D8(message);
         }
         controller->stateFrames = 0;
@@ -1036,8 +1036,8 @@ void ovl_09114_b778(ArgB778 *update)
                 p4d70->translation[3] = 1.0f;
                 p5060->vector[0] = 0.0f;
                 message->object = p43b0;
-                message->rate = 0.0f;
-                message->mode = 0;
+                work.withVector.command.range.rate = 0.0f;
+                work.withVector.command.range.mode = 0;
                 func_01B110D8(message);
             }
             {
@@ -1104,10 +1104,10 @@ void ovl_09114_b778(ArgB778 *update)
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
                 p4330->fade.targetColor[3] = 0.0f;
-                message->object = p4330;
+                work.withVector.command.fade.object = p4330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
-                message->mode = 0;
+                work.withVector.command.fade.mode = 0;
                 func_01B12890(message);
             }
             controller->state++;
