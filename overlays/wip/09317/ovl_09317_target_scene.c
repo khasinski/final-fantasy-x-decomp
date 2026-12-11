@@ -219,10 +219,10 @@ static __inline__ void quake(void *camera, int a, float b, float c, float d, flo
     Word m[7];
     m[0].p = camera;
     m[1].i = a;
-    m[2].f = b;
     m[3].f = c;
     m[4].f = d;
     m[5].f = e;
+    m[2].f = b;
     m[6].i = f;
     func_01B053D0(m);
 }
