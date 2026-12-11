@@ -770,11 +770,15 @@ int UPDATE_FORMATION_SCENE(void)
             _pppAllFreePObject(SCENE_FORMATION_PARTICLES);
             *(u16 *)(SCENE_FORMATION_PARTICLES + 0x1e) = 0;
             SCENE_START_SCRIPT(SCENE_FORMATION_SCRIPT);
-            for (i = 0; i < 3; i++) {
-                u_long128 p = SCENE_PARTY[i].transform.position;
-                SCENE_TRAILS[i].position = SCENE_MARKERS[i].position = p;
-                SCENE_START_SPRITE(&SCENE_SPRITES[i], &SCENE_MARKERS[i], 4, 64, 0, 0, SCENE_FORMATION_TEXTURE,
-                                   SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 2, 2.0f, -0.2f, 0.04f);
+            {
+                int *style = SCENE_SPRITE_STYLE;
+                for (i = 0; i < 3; i++) {
+                    u_long128 p = SCENE_PARTY[i].transform.position;
+                    u_long128 *mp = &SCENE_MARKERS[i].position;
+                    SCENE_TRAILS[i].position = *mp = p;
+                    SCENE_START_SPRITE(&SCENE_SPRITES[i], &SCENE_MARKERS[i], 4, 64, 0, 0, SCENE_FORMATION_TEXTURE,
+                                       style[i], SCENE_SPRITE_COLOR[i], 2, 2.0f, -0.2f, 0.04f);
+                }
             }
             SCENE_START_EFFECT(SCENE_FORMATION_EFFECT, 21, 0, 0, 0, 0, 0, 0, 0.5f, 0.5f, 0.5f);
         }
