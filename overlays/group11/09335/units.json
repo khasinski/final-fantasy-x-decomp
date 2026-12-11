@@ -138,5 +138,24 @@
     "discovered_code_bytes": 1440,
     "functions": 1,
     "syms": {}
+  },
+  {
+    "src": "ovl_09335_ringmesh.c",
+    "containers": [
+      9335
+    ],
+    "text_start": "0x01B03BC0",
+    "text_end": "0x01B043AC",
+    "functions": 1,
+    "discovered_code_bytes": 2028,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9335,
+        "text_start": "0x01B03BC0",
+        "text_end": "0x01B043AC",
+        "syms": {}
+      }
+    ]
   }
 ]
