@@ -11,6 +11,7 @@ Each module lives in iop/sdk/<module>/ with a module.json:
                                           # optional per unit: "cflags": [...], "align": N (.text, default 16)
         {"incbin": ["0x100", "0x180"]}    # not yet decompiled: original .text bytes
       ],
+      "symbols": {"helper": "0x120"},     # optional: names for code inside incbin ranges called from source units
       "names": {"ioman_4": "open"}        # import stub names for tables generated with --gen-tables
     }
 
@@ -184,6 +185,25 @@ def gen_tables(name: str, start: int, names: dict[str, str], end: int | None = N
     return "\n".join(lines) + "\n"
 
 
+def export_labels(elf: Elf, names: dict[str, str]) -> dict[int, list[str]]:
+    """.text offset -> names of the functions the export tables point at (for incbin units)."""
+    text = elf.bytes(".text")
+    rel = dict(elf.relocs(".text"))
+    out: dict[int, list[str]] = {}
+    for i in range(0, len(text) - 20, 4):
+        if struct.unpack_from("<I", text, i)[0] == 0x41C00000 and rel.get(i + 20) == 2:
+            lib = text[i + 12:i + 20].rstrip(b"\0").decode()
+            k, j = 0, i + 20
+            while j in rel or struct.unpack_from("<I", text, j)[0]:
+                nm = names.get(f"{lib}_exp_{k}")
+                if nm and j in rel:
+                    tgt = struct.unpack_from("<I", text, j)[0]
+                    if nm not in out.setdefault(tgt, []):
+                        out[tgt].append(nm)
+                k, j = k + 1, j + 4
+    return out
+
+
 # ---------------------------------------------------------------- build
 
 def assemble(src, obj):
@@ -208,13 +228,20 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     orig = Elf(module_bytes(name))
     otext = orig.bytes(".text")
     objs = []
+    labels = export_labels(orig, mod.get("names", {}))
+    for nm, addr in mod.get("symbols", {}).items():
+        labels.setdefault(int(addr, 0), []).append(nm)
     for k, u in enumerate(mod["units"]):
         if "incbin" in u:
             a, b = (int(x, 0) for x in u["incbin"])
-            raw = odir / f"inc{k}.bin"
-            raw.write_bytes(otext[a:b])
+            # gas 2.9.1 has no .incbin: emit the words, with labels for exported functions and "symbols"
+            lines = ["    .text"]
+            for off in range(a, b, 4):
+                for nm in labels.get(off, ()):
+                    lines += [f"    .globl {nm}", f"{nm}:"]
+                lines.append(f"    .word 0x{struct.unpack_from('<I', otext, off)[0]:08x}")
             s = odir / f"inc{k}.s"
-            s.write_text(f'    .text\n    .incbin "{raw}"\n')
+            s.write_text("\n".join(lines) + "\n")
             o = odir / f"inc{k}.o"
             assemble(s, o)
             objs.append((o, f"incbin {u['incbin'][0]}..{u['incbin'][1]}"))
@@ -244,7 +271,7 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     else:
         small = " *(.sbss) *(.scommon)"
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f". = ALIGN(16); {o}(.bss)" for o, _ in objs) + small + " *(COMMON) . = ALIGN(16); }")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f". = ALIGN(16); {o}(.bss)" for o, _ in objs) + small + " *(COMMON) }")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"

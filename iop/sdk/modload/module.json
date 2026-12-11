@@ -1,0 +1,96 @@
+{
+  "module": "MODLOAD",
+  "units": [
+    {
+      "src": "modload.c"
+    },
+    {
+      "src": "reboot.c"
+    },
+    {
+      "src": "exports.S"
+    },
+    {
+      "src": "romdir.c"
+    },
+    {
+      "src": "list.c"
+    },
+    {
+      "src": "imports.S"
+    }
+  ],
+  "names": {
+    "modload_exp_0": "_start",
+    "modload_exp_4": "ReBootStart",
+    "modload_exp_5": "LoadModuleAddress",
+    "modload_exp_6": "LoadModule",
+    "modload_exp_7": "LoadStartModule",
+    "modload_exp_8": "StartModule",
+    "modload_exp_9": "LoadModuleBufferAddress",
+    "modload_exp_10": "LoadModuleBuffer",
+    "modload_exp_11": "LoadStartKelfModule",
+    "modload_exp_12": "SetSecrmanCallbacks",
+    "modload_exp_13": "SetCheckKelfPathCallback",
+    "modload_exp_14": "GetCheckKelfPathCallback",
+    "modload_exp_15": "IsIllegalBootDevice",
+    "modload_exp_16": "GetModuleIdList",
+    "modload_exp_17": "ReferModuleStatus",
+    "modload_exp_18": "GetModuleIdListByName",
+    "modload_exp_19": "LoadModuleWithOption",
+    "modload_exp_20": "StopModule",
+    "modload_exp_21": "UnloadModule",
+    "modload_exp_22": "SearchModuleByName",
+    "modload_exp_23": "SearchModuleByAddress",
+    "modload_exp_26": "SelfStopModule",
+    "modload_exp_27": "SelfUnloadModule",
+    "modload_exp_28": "AllocLoadMemory",
+    "modload_exp_29": "FreeLoadMemory",
+    "sysmem_4": "AllocSysMemory",
+    "sysmem_5": "FreeSysMemory",
+    "sysmem_6": "QueryMemSize",
+    "sysmem_9": "QueryBlockTopAddress",
+    "sysmem_14": "Kprintf",
+    "loadcore_3": "GetLoadcoreInternalData",
+    "loadcore_4": "FlushIcache",
+    "loadcore_6": "RegisterLibraryEntries",
+    "loadcore_8": "LinkLibraryEntries",
+    "loadcore_9": "UnLinkLibraryEntries",
+    "loadcore_12": "QueryBootMode",
+    "loadcore_16": "LinkModule",
+    "loadcore_17": "UnLinkModule",
+    "loadcore_20": "RegisterPostBootCallback",
+    "loadcore_22": "ProbeExecutableObject",
+    "loadcore_23": "LoadExecutableObject",
+    "loadcore_24": "SearchModuleCBByAddr",
+    "sysclib_12": "memcpy",
+    "sysclib_14": "memset",
+    "sysclib_22": "strcmp",
+    "sysclib_23": "strcpy",
+    "sysclib_27": "strlen",
+    "sysclib_30": "strncpy",
+    "sysclib_41": "wmemset",
+    "stdio_4": "printf",
+    "ioman_4": "open",
+    "ioman_5": "close",
+    "ioman_6": "read",
+    "ioman_8": "lseek",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr",
+    "intrman_23": "QueryIntrContext",
+    "thbase_4": "CreateThread",
+    "thbase_5": "DeleteThread",
+    "thbase_6": "StartThread",
+    "thbase_10": "TerminateThread",
+    "thbase_14": "ChangeThreadPriority",
+    "thbase_20": "GetThreadId",
+    "thbase_21": "CheckThreadStack",
+    "thbase_24": "SleepThread",
+    "thevent_4": "CreateEventFlag",
+    "thevent_6": "SetEventFlag",
+    "thevent_10": "WaitEventFlag",
+    "thsemap_4": "CreateSema",
+    "thsemap_6": "SignalSema",
+    "thsemap_8": "WaitSema"
+  }
+}
