@@ -66,9 +66,11 @@ static inline void blend_vertex_color(Vec output, float weight)
         }                                                                              \
         st[0] = face->uv[k][0] * uvScale;                                                                        \
         st[1] = face->uv[k][1] * uvScale;                                                                        \
-        VU0_LQC2(31, 0, st);                                                                                           \
-        VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #f "w");                                                                    \
-        VU0_SQC2(31, 0, out);                                                                                          \
+        /* Tier 1.5: STQ = ST * Q of the projected corner. */                                                        \
+        __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #f "w\n\tsqc2 $vf31, 0(%0)"               \
+                         :                                                                                              \
+                         : "r"(out), "r"(st)                                                                            \
+                         : "memory");                                                                                   \
         out++;                                                                                                         \
         /* Tier 1.5: light the blended color with the vertex normal and store RGBAQ. */                             \
         __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                                 \
