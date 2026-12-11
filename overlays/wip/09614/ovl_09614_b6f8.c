@@ -430,7 +430,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.component.rotation = p51e0;
         m->component.scale = D_01B00CD0;
         work.withVector.command.component.object = p5b40;
-        m->component.parent = &D_01B00F90;
+        work.withVector.command.component.parent = &D_01B00F90;
         func_01B18230(&m->component);
         p5b40->state = 2;
         m->translation.parent = &D_01B00F90;
