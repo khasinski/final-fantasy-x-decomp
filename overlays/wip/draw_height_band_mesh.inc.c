@@ -108,7 +108,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     float rate, uvScale;
     int fogColor[4];
     Vec cross;
-    int i, j;
+    int i = 0, j, next;
     void *ch;
     Vec *normals, *projected, *worldPoints;
     float *fog;
@@ -153,10 +153,11 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     out->d[0] = 0x1000000000008002UL;
     out->d[1] = 14;
     /* Each bank holds 40 GIFtags with room for three ST/RGBAQ/XYZF vertices after each tag. */
-    for (i = 0; i < 2; i++) {
+    for (; i < 2; i = next) {
+        next = i + 1;
         out = (Word *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
         out++;
-        for (j = 0; j < 40; j++) {
+        for (j = 39; j >= 0; j--) {
             out->q = 0;
             out->d[0] = 0x303dc00000008003UL;
             out->d[1] = 0x412;
