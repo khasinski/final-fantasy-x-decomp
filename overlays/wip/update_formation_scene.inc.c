@@ -1157,8 +1157,8 @@ int UPDATE_FORMATION_SCENE(void)
                 scale *= 5.0f;
                 SCENE_SET_LAYER_SCALE(layer, 1, 1, scale, scale);
             } else if (frame >= delay + 55) {
-                scale = 1.0f - (frame / 150);
-                SCENE_SET_LAYER_SCALE(SCENE_GET_LAYER(0), 1, 1, scale, scale);
+                float fade = 1.0f - (frame / 150);
+                SCENE_SET_LAYER_SCALE(SCENE_GET_LAYER(0), 1, 1, fade, fade);
                 if (FFXGetLang() != 1) {
                     if (!SCENE_BURST_DELAY && (s16)SCENE_BURST_SHOTS > 0) {
                         SCENE_BURST_DELAY = (int)(((func_001ACED8() - 1.0f) * 10.0f + 20.0f) / SCENE_ACTOR_COUNT);
