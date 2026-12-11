@@ -185,7 +185,6 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         func_002DA610(0, 0);
         func_002DBA28(ch, 0xF0000000);
         if (grp->type == 2) {
-            pos = local[3];
             for (i = 0; i < grp->count; i++, tri++, part++) {
                 if (part->remaining <= 0) {
                     continue;
@@ -199,6 +198,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 add_xyz(part->angles, part->angles, part->spin);
                 add_angle(&part->angles[0], part->spin[0]);
                 add_angle(&part->angles[1], part->spin[1]);
+                pos = local[3];
                 func_002DD318(local, identity, part->angles[1]);
                 func_002DD270(local, local, part->angles[0]);
                 add_xyz(pos, part->center, part->offset);
