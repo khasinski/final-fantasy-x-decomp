@@ -118,6 +118,11 @@ typedef struct {
 } CharacterTransformBind;
 
 typedef struct {
+    Obj4280 *object;
+    u8 *parent;
+} GlowInit;
+
+typedef struct {
     ComponentTransformNode *object;
     P6Node *parent;
     ComponentTransformNode *componentData;
@@ -362,9 +367,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             message->value = 0.985f;
             func_01B105C8(message);
         }
-        work.withVector.command.p.p0 = p4280;
-        work.withVector.command.p.p4 = D_01B00FB0;
-        func_01B10060(&work.withVector.command);
+        {
+            GlowInit *glow = (GlowInit *)&work.withVector.command;
+            glow->object = p4280;
+            glow->parent = D_01B00FB0;
+            func_01B10060(glow);
+        }
         p4280->w24 = 0;
         p4280->f20 = 1.0f;
         p4280->b1C = 0;
