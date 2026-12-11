@@ -881,9 +881,15 @@ int UPDATE_FORMATION_SCENE(void)
                 }
                 if (SCENE_STORM_FRAME < 184) {
                     int i;
-                    for (i = 3, beam = &SCENE_BEAMS[3]; i < 512; i++, beam++)
-                        if (beam->active && ++beam->age >= beam->lifetime)
-                            beam->active = 0;
+                    {
+                        int n = 512 - 3;
+                        Beam *b = &SCENE_BEAMS[3];
+                        do {
+                            if (b->active && ++b->age >= b->lifetime)
+                                b->active = 0;
+                            b++;
+                        } while (--n);
+                    }
                     if (t >= 15) {
                         int fade = t - 15;
                         color = fade * 96 / 85;
