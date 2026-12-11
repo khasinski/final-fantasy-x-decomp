@@ -44,7 +44,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     Vec4 *np;
     int k;
     u64 col;
-    u64 grey;
     int i;
     int j;
     int a;
@@ -81,11 +80,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float g;
     float e;
 
-    grey = 0x808080;
     hdr = &out->hdr;
     out->flags = 0x10;
     out->primitiveCount = 0x400;
-    out->vertexCount = out->normalCount = 0x441;
+    out->normalCount = out->vertexCount = 0x441;
     out->primitiveOffset = 0x20;
     out->vertexOffset = 0xc040;
     out->normalOffset = 0x10450;
