@@ -657,9 +657,13 @@ next_chr:
             /* DEBT(ORDER): Order the 40.0 scale after the integer 1000. */
             __asm__("" : "+f"(f40) : "r"(k1000));
             m = &m70;
+            /* DEBT(ORDER): Form the message address after the 40.0 scale. */
+            __asm__("" : "+r"(m) : "f"(f40));
             f100 = 100.0f;
 
             vp = vec40;
+            /* DEBT(ORDER): Form the vector address after the 100.0 height. */
+            __asm__("" : "+r"(vp) : "f"(f100));
 
             s1->cameraAngle = k1000;
             a0 = m;
