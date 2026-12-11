@@ -247,6 +247,8 @@ void func_01B0B4A0(ArgB4A0 *arg)
     ColorTransition *p6f50 = &D_01B06F50;
     ParticleTracker *p52d0 = &D_01B05290[1];
     LinkedEffectNode *p51f0 = &D_01B051F0[0];
+    ParticlePathTiming *p0860 = &D_01B00860;
+    ParticlePathTiming *p08b0 = &D_01B008B0;
 
 retry:
     switch (s4->state) {
@@ -319,28 +321,30 @@ retry:
 
             m->particle.node = p5130;
             m50.particle.p4C = p5240;
-            m->particle.p40 = &D_01B00860;
             m->particle.parent = &D_01B00D40;
             m50.particle.p44 = p7150;
             m50.particle.pool = p0d80;
+            m50.particle.p40 = p0860;
             m50.particle.p48 = p6bf0;
             func_01B0EAC8(&m->particle);
 
             m->particle.parent = &D_01B00D40;
-            m50.particle.p4C = p5240;
             m50.particle.node = p5190;
+            m50.particle.p4C = p5240;
             m50.particle.p44 = p7150;
             m50.particle.pool = p1fe0;
+            m50.particle.p40 = p08b0;
             m50.particle.p48 = p6bf0;
-            m50.particle.p40 = &D_01B008B0;
+
             func_01B0EAC8(&m->particle);
             m->trackerInit.parent = &D_01B00D40;
-            m50.trackerInit.particle = p5130;
             m50.trackerInit.node = p5290;
+            m50.trackerInit.particle = p5130;
             func_01B0CD80(&m->trackerInit);
             m->trackerInit.parent = &D_01B00D40;
-            m50.trackerInit.particle = p5130;
             m->trackerInit.node = p52d0;
+            m50.trackerInit.particle = p5130;
+
             func_01B0CD80(&m->trackerInit);
             func_01B0A910(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
             s4->stateFrames = 0;
