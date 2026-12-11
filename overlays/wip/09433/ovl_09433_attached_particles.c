@@ -162,6 +162,8 @@ void func_01B04380(P6Iter *arg)
         float sc[4];
     } work;
     P6Node *kill_arg;
+    u16 *counts;
+    SpriteParticle **parts;
     P6Node *node;
     State *st;
     s32 k;
@@ -189,9 +191,12 @@ void func_01B04380(P6Iter *arg)
     }
 
     st = (State *)arg->cur;
-    child.mark = arg->mark;
-    child.cur = (P6Node *)st->attached;
-    ((P6NodeVt *)st->attached->p00)->fn[7](&child);
+    {
+        P5Chr *attached = st->attached;
+        child.mark = arg->mark;
+        child.cur = (P6Node *)attached;
+        ((P6NodeVt *)attached->p00)->fn[7](&child);
+    }
 
     if (!st->finished) {
         /* DEBT(REG): retail keeps the random word in v1 and shifts it into v0. */
@@ -218,14 +223,15 @@ void func_01B04380(P6Iter *arg)
         }
         sizeFactor = 0.6f;
         func_002DD128(mat);
-        offset[1] = 0;
         offset[2] = 0;
+        offset[1] = 0;
         offset[3] = 1;
         angles[0] = 0;
+        counts = spawn.out_n;
         for (k = 0; k < 2; k++) {
             SpriteParticle *p = spawn.out_p[k];
 
-            for (i = 0; i < (s32)spawn.out_n[k]; i++, p++) {
+            for (i = 0; i < (s32)counts[k]; i++, p++) {
                 float r, size;
                 /* DEBT(REG): retail keeps the random word in v1 and tests it from v0. */
                 register u32 rnd __asm__("$3");
@@ -267,7 +273,6 @@ void func_01B04380(P6Iter *arg)
 
 draw:
     spr.h02 = 0x80;
-    spr.p10 = mtx;
     spr.b18 = 0;
     mat[0][1] = 0.0f;
     mat[0][2] = 0.0f;
@@ -279,6 +284,7 @@ draw:
     mat[2][1] = 0.0f;
     mat[2][3] = 0.0f;
     spr.p1C = mtx;
+    spr.p10 = mtx;
     spr.u08 = 0;
     spr.packet = D_01B00048;
     st->live = 0;
