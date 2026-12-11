@@ -283,9 +283,9 @@ void ovl_09114_b778(ArgB778 *update)
             ComponentTransformInit *command = &work.withVector.command.transform;
             work.withVector.command.transform.position = translation;
             work.withVector.command.transform.object = p5600;
-            work.withVector.command.transform.parent = &D_01B00F90;
             command->componentData = &D_01B00D30;
             command->rotation = rotationNode;
+            work.withVector.command.transform.parent = &D_01B00F90;
             command->scale = D_01B00CD0;
             func_01B197B8(command);
         }
