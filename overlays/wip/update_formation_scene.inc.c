@@ -184,7 +184,7 @@ static inline int scaleAngle(int value, int range, int total) { return value * r
             if ((s32)(a)->frame >= (a)->endFrame) \
                 SCENE_SET_MOTION(a, MOTION + 2); \
             else { \
-                phase = scaleAngle((a)->age - DELAY, 0x8000, PERIOD); \
+                phase = ((a)->age - DELAY) * 0x8000 / (PERIOD); \
                 goto RISE; \
             } \
         } else { \
