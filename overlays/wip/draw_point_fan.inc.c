@@ -287,15 +287,15 @@ void DRAW_FAN(P6Iter *it)
                 __asm__ volatile("add %0, $0, $0" : "=r"(flags) : "0"(flags));
             }
             MIPS_ASM_ANDI(flags, 0x80);
-            if (flags) {
-                flags = 0;
-            } else {
+            if (!flags) {
                 z = depth[2];
                 ((FanQw *)base)[7].ul64[0] = 0x302ec0000000800aUL;
                 p.packet = base + 608;
                 ((FanQw *)fan)->ul64[1] = 0x421;
                 p.depth = z;
                 flags = 1;
+            } else {
+                flags = 0;
             }
             if (flags) {
                 unsigned long *start = (unsigned long *)D_01B00048;
