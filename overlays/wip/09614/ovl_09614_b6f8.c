@@ -107,6 +107,15 @@ typedef struct {
     P6Node *parent;
 } RotationNodeInit;
 
+typedef struct {
+    ComponentTransformNode *object;
+    P6Node *parent;
+    ComponentTransformNode *componentData;
+    SceneVectorNode *position;
+    SceneRotationNode *rotation;
+    u8 *scale;
+} TypedTransformInit;
+
 typedef union {
     ComponentTransformInit component;
     CameraInit cameraInit;
@@ -235,12 +244,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.head.p.p4 = &p5120->angles[0];
         func_01B12F48(m);
         m8 = &work.withVector.command;
-        work.withVector.command.component.object = p5600;
-        work.withVector.command.component.position = p4eb0;
-        m8->component.componentData = &D_01B00D30;
-        m8->component.scale = D_01B00CD0;
-        work.withVector.command.component.rotation = p5120;
-        m8->component.parent = &D_01B00F90;
+        ((TypedTransformInit *)&work.withVector.command)->object = p5600;
+        ((TypedTransformInit *)m8)->parent = &D_01B00F90;
+        ((TypedTransformInit *)m8)->componentData = &D_01B00D30;
+        ((TypedTransformInit *)&work.withVector.command)->position = p4eb0;
+        ((TypedTransformInit *)&work.withVector.command)->rotation = p5120;
+        ((TypedTransformInit *)m8)->scale = D_01B00CD0;
         func_01B18230(&m8->component);
         work.head.b1.p0 = p5600;
         work.head.b1.b5 = D_01B00F6C;
