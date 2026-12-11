@@ -157,10 +157,9 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
     command.position = position;
     command.object = object;
     command.componentData = componentData;
-    command.rotation = rotation;
-    command.parent = parent;
     command.scale = scale;
-
+    command.parent = parent;
+    command.rotation = rotation;
     func_01B16360((ComponentTransformInit *)&command);
 }
 static inline void initialize_transform2(ComponentTransformNode *object, void *parent, void *componentData,
