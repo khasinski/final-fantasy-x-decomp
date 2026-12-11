@@ -142,7 +142,7 @@ extern s32 leadActor __asm__(SYM_leadActor);
 extern s32 soundOwner __asm__("D_01B00730");
 extern Obj sourceNode __asm__("D_01B02420");
 extern Obj offsetRoot __asm__("D_01B01F90");
-extern Obj spinRoot __asm__("D_01B01FF0");
+extern NodeI spinRoot __asm__("D_01B01FF0");
 extern LinkRoot linkARoot __asm__("D_01B01F50");
 extern Mesh linkBRoot __asm__("D_01B02020");
 extern Obj cameraRotation __asm__("D_01B02480");
@@ -795,11 +795,11 @@ again:
         {
             float *d = (float *)&offsetRoot;
 
-            d[8] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
             linkARoot.link = &pc;
             linkBRoot.source = camera;
-            d[10] = sourceNode.v20.f[2] * 15.0f;
             spinRoot.v20.w[1] = 0;
+            d[8] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
+            d[10] = sourceNode.v20.f[2] * 15.0f;
             d[9] = sourceNode.v20.f[1] * -317.0f;
         }
         motion(leadActor, 1, 177);
