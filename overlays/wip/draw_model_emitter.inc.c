@@ -161,19 +161,19 @@ static inline void draw_emitter(P6Iter *it)
             modelDraw.flags = 0;
         if (!(m->flags & 2))
             modelDraw.flags |= 16;
-        modelDraw.material = m->material;
-        modelDraw.drawContext = D_00303550;
-        modelDraw.zero0C = 0;
-        modelDraw.offset = 0;
-        modelDraw.zero1C = 0;
-        modelDraw.zero40 = 0;
-        modelDraw.color.rgba = 0x80808080;
-        modelDraw.color.channel[3] = (int)(opacity * 128.0f);
         modelDraw.data08 = (u8 *)m + m->offset08;
-        modelDraw.data0C = (u8 *)m + m->offset0C;
+        modelDraw.matrix44 = matrices.effect;
         modelDraw.matrix[0] = modelDraw.matrix[1] = modelDraw.matrix[2] = modelDraw.matrix[3] =
             matrices.effect;
-        modelDraw.matrix44 = matrices.effect;
+        modelDraw.data0C = (u8 *)m + m->offset0C;
+        modelDraw.material = m->material;
+        modelDraw.color.rgba = 0x80808080;
+        modelDraw.color.channel[3] = (int)(opacity * 128.0f);
+        modelDraw.offset = 0;
+        modelDraw.drawContext = D_00303550;
+        modelDraw.zero40 = 0;
+        modelDraw.zero1C = 0;
+        modelDraw.zero0C = 0;
         modelDraw.packet = D_01B00048;
         D_01B00048 = op1_md_draw(m, &modelDraw);
     }
