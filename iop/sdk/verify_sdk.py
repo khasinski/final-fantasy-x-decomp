@@ -265,7 +265,7 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
         # Sony's link (default -G8) moved common symbols of up to 8 bytes to .sbss; modern ld does the same
         ld.append(f"  .sbss 0x{orig.sec['.sbss']['addr']:x} : {{ *(.sbss .scommon) }}")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + " }")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {al}}}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"
