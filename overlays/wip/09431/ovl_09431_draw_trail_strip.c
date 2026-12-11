@@ -1,4 +1,9 @@
-/* Build a shaded, three-vertex cross-section along each trail sample. */
+/* WIP: draw a trail as a three-vertex cross-section per sample (9431:0x01B1F7D8).
+ * Rewritten from the 9194/9647 gap-trail template (overlays/wip/09194/ovl_09194_draw_gap_trail.c), which
+ * shares this function's control flow: a duplicated first-sample body, a spin reloading points[1] while
+ * counts[0] <= 0, constants rematerialised per block, the span counter kept in a stack slot, and verts
+ * held in a caller-save register across calls. LEV 397 at -O2 -G0 (was 485). Retail frame is 704,
+ * ours is still smaller: retail keeps an extra 64-byte block at sp+256 and spills from sp+448. */
 #include "vu0.h"
 #include "ffx/t2.h"
 #include "../../trail_ring.h"
@@ -8,11 +13,11 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 typedef Vec Matrix[4];
 typedef struct {
-    u8 pad00[0x3e0];
-    TrailRing *source;
-    u32 pad3e4;
+    u8 pad00[0x3E0];
+    TrailRing *trail;
+    u32 pad3E4;
     float opacity;
-    u8 pad3ec[8];
+    u8 pad3EC[8];
     u32 center, edge;
 } TrailEffect;
 typedef struct {
@@ -39,13 +44,11 @@ extern Matrix D_01B00980, D_01B00AB0, D_01B00A30;
 extern void func_01B1F758(TrailQuery *);
 extern void *op1_md_draw(OmdH *, Draw *);
 
-/* Offset the centerline down by 0.2 and offset its two edges perpendicular
- * to the forward tangent in XZ, scaled by the sample's W component. */
-static inline void section(Vec *dst, const Vec *p, const Vec *next)
+/* Half-width direction perpendicular to the XZ tangent from prev to next. */
+static inline void section(Vec *delta, Vec *side, const Vec *next, const Vec *prev)
 {
-    Vec delta, side, center, edge;
     VU0_LQC2(31, 0, next);
-    VU0_LQC2(30, 0, p);
+    VU0_LQC2(30, 0, prev);
     VU0_OP("vsub.xyzw $vf29,$vf31,$vf30");
     VU0_OP("vmul.xz $vf31,$vf29,$vf29");
     VU0_OP("vaddz.x $vf30,$vf31,$vf31z");
@@ -57,112 +60,144 @@ static inline void section(Vec *dst, const Vec *p, const Vec *next)
     VU0_OP("vsubw.z $vf31,$vf0,$vf0w");
     VU0_OP("vwaitq");
     VU0_OP("vmulq.xz $vf30,$vf29,Q");
-    VU0_SQC2(30, 0, &delta);
-    VU0_LQC2(29, 0, &delta);
+    VU0_SQC2(30, 0, delta);
+    VU0_LQC2(29, 0, delta);
     VU0_OP("vadd.xz $vf30,$vf30,$vf29");
     VU0_OP("vmulx.xz $vf30,$vf29,$vf31x");
     VU0_OP("vaddz.x $vf31,$vf0,$vf30z");
     VU0_OP("vmulx.z $vf31,$vf31,$vf30x");
-    VU0_SQC2(31, 0, &side);
-    center.x = p->x;
-    center.y = p->y - 0.2f;
-    center.z = p->z;
-    center.w = p->w;
-    func_002DD0B0(dst, &center);
-    edge.y = center.y;
-    edge.w = 1.f;
-    edge.x = center.x + (side.x + side.x) * p->w;
-    edge.z = center.z + (side.z + side.z) * p->w;
-    func_002DD0B0(dst + 1, &edge);
-    edge.x = center.x - (side.x + side.x) * p->w;
-    edge.z = center.z - (side.z + side.z) * p->w;
-    func_002DD0B0(dst + 2, &edge);
+    VU0_SQC2(31, 0, side);
 }
-static inline void segment(Quad *q, int first, u32 center, u32 edge)
+
+void func_01B1F7D8(TrailEffect *e)
 {
-    int i;
-    for (i = 0; i < 2; i++) {
-        q[i].colors[0] = q[i].colors[2] = center;
-        q[i].colors[1] = q[i].colors[3] = edge;
-        q[i].index[0] = first;
-        q[i].index[1] = first + 1 + i;
-        q[i].index[2] = first + 3;
-        q[i].index[3] = first + 4 + i;
-    }
-}
-void func_01B1F7D8(TrailEffect *e, int unused)
-{
-    TrailQuery query;
-    Matrix projection, light;
-    OmdH *h = (OmdH *)D_01B2E100;
-    Vec *verts, prev, next;
+    Vec prev, next, delta, side, center, edge, older;
+    TrailQuery q;
+    Matrix world, view, spare;
+    int counts[2];
+    Draw draw;
+    TrailRing *trail;
+    OmdH *h;
+    Vec *verts, *cursor, *out0, *out1, *out2;
     OmdPrimH *group;
     Quad *faces;
-    Draw draw;
-    int span, left, vertexIndex;
-    u32 edgeColor;
-    Vec *cursor, *output;
-    TrailRing *source = e->source;
-    if (source->count < 2)
+    u32 centerColor, edgeColor;
+    int span, left, vi;
+
+    trail = e->trail;
+    if (trail->count < 2)
         return;
-    query.ring = source;
-    func_01B1F758(&query);
-    func_002DCE38(projection, D_01B00AB0, D_01B00980);
-    func_002DCE38(light, D_01B00A30, D_01B00980);
+    q.ring = trail;
+    func_01B1F758(&q);
+    func_002DCE38(world, D_01B00AB0, D_01B00980);
+    func_002DCE38(view, D_01B00A30, D_01B00980);
+    h = (OmdH *)D_01B2E100;
     verts = (Vec *)(((u32)h + offsetof(OmdH, prim) + 15) & ~15u);
+    h->vc = trail->count * 3;
+    group = (OmdPrimH *)(verts + h->vc);
     h->flag = 0;
+    h->pa = (u32)group - (u32)h;
     h->va = (u32)verts - (u32)h;
+    h->na = 0;
     h->pc = 1;
-    h->vc = source->count * 3;
     h->nc = 0;
     h->alpha = 0x44;
     h->alphafix = 0;
-    h->na = h->vna = 0;
-    group = (OmdPrimH *)(verts + h->vc);
-    h->pa = (u32)group - (u32)h;
+    h->vna = 0;
     group->flag = 0;
     group->ptype = 4;
     group->pc = 0;
     group->tex0[0] = group->tex0[1] = 0;
     faces = (Quad *)(group + 1);
     edgeColor = e->edge;
-    prev = *(Vec *)query.points[0];
-    /* 1F340 appends four samples to the 64-slot ring created by 1D528.
-     * Its nonempty first spans therefore have at least four samples. For
-     * other producers retail retries the same first-span count at 1B1FA00. */
-    if (query.count[0] <= 1)
-        for (;;) {
-            /* Retail never advances this span. */
-        }
-    cursor = (Vec *)query.points[0] + 1;
-    func_002DD0B0(&next, cursor++);
-    section(verts, &prev, &next);
-    func_002DD0B0(&prev, &next);
-    output = verts + 3;
-    vertexIndex = 3;
+    counts[0] = q.count[0] - 1;
+    counts[1] = q.count[1];
+    edge.w = 1.0f;
+    cursor = (Vec *)q.points[0];
+    VU0_LQC2(31, 0, cursor);
+    VU0_SQC2(31, 0, &prev);
+    *(u_long128 *)&delta = 0;
+    cursor++;
+    out0 = verts;
+    out1 = verts + 1;
+    out2 = verts + 2;
+    vi = 3;
     for (span = 0; span < 2; span++) {
-        if (span == 1)
-            cursor = (Vec *)query.points[1];
-        for (left = query.count[span] - (span == 0 ? 2 : 0); left > 0; left--, cursor++, vertexIndex += 3, output += 3) {
-            u32 color;
+        for (left = counts[span]; left > 0; left--) {
             func_002DD0B0(&next, cursor);
-            section(output, &prev, &next);
-            color = e->center | ((u32)(s32)((e->opacity * 100.f) * prev.w) << 24);
-            segment(faces, vertexIndex - 3, color, edgeColor);
-            faces += 2;
-            group->pc += 2;
+            section(&delta, &side, &next, &prev);
+            if (out0 != verts && 1) {
+                centerColor = e->center | ((u32)(s32)((e->opacity * 100.0f) * prev.w) << 24);
+                faces[0].colors[0] = faces[0].colors[2] = centerColor;
+                faces[0].colors[1] = faces[0].colors[3] = edgeColor;
+                faces[0].index[0] = vi - 3;
+                faces[0].index[1] = vi - 2;
+                faces[0].index[2] = vi;
+                faces[0].index[3] = vi + 1;
+                faces[1].colors[0] = faces[1].colors[2] = centerColor;
+                faces[1].colors[1] = faces[1].colors[3] = edgeColor;
+                faces[1].index[0] = vi - 3;
+                faces[1].index[1] = vi - 1;
+                faces[1].index[2] = vi;
+                faces[1].index[3] = vi + 2;
+                group->pc += 2;
+                faces += 2;
+            }
+            center.x = prev.x;
+            center.y = prev.y - 0.2f;
+            center.z = prev.z;
+            center.w = prev.w;
+            func_002DD0B0(out0, &center);
+            edge.y = center.y;
+            edge.x = center.x + (side.x + side.x) * prev.w;
+            edge.z = center.z + (side.z + side.z) * prev.w;
+            func_002DD0B0(out1, &edge);
+            edge.x = center.x - (side.x + side.x) * prev.w;
+            edge.z = center.z - (side.z + side.z) * prev.w;
+            func_002DD0B0(out2, &edge);
+            if (out0 != verts)
+                vi += 3;
+            out0 += 3;
+            out1 += 3;
+            out2 += 3;
+            func_002DD0B0(&older, &prev);
+            cursor++;
             func_002DD0B0(&prev, &next);
         }
+        cursor = (Vec *)q.points[1];
     }
-    /* 1F758 supplies a physical lookahead address even for an empty second
-     * span. At 64 samples with head zero this is owner+0x440, the first
-     * quadword of the scale node immediately following the ring. Use the
-     * returned storage address: wrapping to the first point changes the edge. */
     func_002DD0B0(&next, cursor);
-    section(output, &prev, &next);
-    segment(faces, vertexIndex - 3, e->center | ((u32)(s32)((e->opacity * 100.f) * prev.w) << 24), edgeColor);
-    group->pc += 2;
-    ((OmdPrimH *)(faces + 2))->ptype = -1;
+    section(&delta, &side, &next, &prev);
+    if (1) {
+        centerColor = e->center | ((u32)(s32)((e->opacity * 100.0f) * prev.w) << 24);
+                faces[0].colors[0] = faces[0].colors[2] = centerColor;
+        faces[0].colors[1] = faces[0].colors[3] = edgeColor;
+        faces[0].index[0] = vi - 3;
+        faces[0].index[1] = vi - 2;
+        faces[0].index[2] = vi;
+        faces[0].index[3] = vi + 1;
+        faces[1].colors[0] = faces[1].colors[2] = centerColor;
+        faces[1].colors[1] = faces[1].colors[3] = edgeColor;
+        faces[1].index[0] = vi - 3;
+        faces[1].index[1] = vi - 1;
+        faces[1].index[2] = vi;
+        faces[1].index[3] = vi + 2;
+        group->pc += 2;
+        faces += 2;
+    }
+    center.x = prev.x;
+    center.y = prev.y - 0.2f;
+    center.z = prev.z;
+    center.w = prev.w;
+    func_002DD0B0(out0, &center);
+    edge.y = center.y;
+    edge.x = center.x + (side.x + side.x) * prev.w;
+    edge.z = center.z + (side.z + side.z) * prev.w;
+    func_002DD0B0(out1, &edge);
+    edge.x = center.x - (side.x + side.x) * prev.w;
+    edge.z = center.z - (side.z + side.z) * prev.w;
+    func_002DD0B0(out2, &edge);
+    ((OmdPrimH *)faces)->ptype = -1;
     draw.flags = 0x404;
     draw.context = D_00303550;
     draw.material = 0x44;
@@ -170,8 +205,8 @@ void func_01B1F7D8(TrailEffect *e, int unused)
     draw.offset = 0;
     draw.color = 0x80808080;
     draw.zero1C = 0;
-    draw.projection[0] = draw.projection[1] = draw.projection[2] = draw.projection[3] = &projection;
-    draw.light = &light;
+    draw.projection[0] = draw.projection[1] = draw.projection[2] = draw.projection[3] = &world;
+    draw.light = &view;
     draw.packet = D_01B00048;
     draw.vertices = verts;
     draw.normals = 0;
