@@ -929,7 +929,7 @@ dispatch:
         }
         break;
     case 0x46:
-        func_001CE2F0(D_01B08EA0.id, 0);
+        func_001CE2F0(chr8ea0->id, 0);
         D_01B0BA10.state = 0x14;
         D_01B0BC50.state = 0x2BC;
         frame = 0;
