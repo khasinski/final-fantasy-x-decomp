@@ -15,12 +15,27 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
     register float s __asm__("$f1"); /* DEBT(REG): the reloaded sine lands in $f1 */
     normal->x = eff_sin_t[cosineIndex];
     normal->y = eff_sin_t[sineIndex];
+#ifdef RING_MESH_TWIST
     s = eff_sin_t[sineIndex];
     y = s * radius;
     x = eff_sin_t[cosineIndex] * radius;
     position->y = y;
     position->x = x;
+#else
+    x = eff_sin_t[cosineIndex] * radius;
+    s = eff_sin_t[sineIndex];
+    y = s * radius;
+    position->x = x;
+    position->y = y;
+#endif
 }
+
+/* Only the twisted variant scales its texture coordinates by the ring's texture scale. */
+#ifdef RING_MESH_TWIST
+#define RING_UV_SCALE(v) ((v) * sc)
+#else
+#define RING_UV_SCALE(v) (v)
+#endif
 
 void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
@@ -57,7 +72,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float horizontalExtent;
     float y0;
     float y1;
+#ifdef RING_MESH_TWIST
     register float sc __asm__("$f9"); /* DEBT(REG): the texture scale lives in $f9 */
+#else
+    float sc;
+#endif
     float s1;
     register float height __asm__("$f3"); /* DEBT(REG): the twist offset lives in $f3 */
     float height2;
@@ -339,14 +358,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             y = eff_sin_t[(a + 0x80) & 0xFFF] * t;
             dx = x * x0;
             dy = y * y0;
-            pr->uv[0][0] = (int)((ax * sc + height2) * 4096.0f);
-            pr->uv[0][1] = (int)((ay * sc + oy) * 4096.0f);
-            pr->uv[2][0] = (int)((bx * sc + height2) * 4096.0f);
-            pr->uv[2][1] = (int)((by * sc + oy) * 4096.0f);
-            pr->uv[1][0] = (int)((cx * sc + height2) * 4096.0f);
-            pr->uv[1][1] = (int)((cy * sc + oy) * 4096.0f);
-            pr->uv[3][0] = (int)((dx * sc + height2) * 4096.0f);
-            pr->uv[3][1] = (int)((dy * sc + oy) * 4096.0f);
+            pr->uv[0][0] = (int)((RING_UV_SCALE(ax) + height2) * 4096.0f);
+            pr->uv[0][1] = (int)((RING_UV_SCALE(ay) + oy) * 4096.0f);
+            pr->uv[2][0] = (int)((RING_UV_SCALE(bx) + height2) * 4096.0f);
+            pr->uv[2][1] = (int)((RING_UV_SCALE(by) + oy) * 4096.0f);
+            pr->uv[1][0] = (int)((RING_UV_SCALE(cx) + height2) * 4096.0f);
+            pr->uv[1][1] = (int)((RING_UV_SCALE(cy) + oy) * 4096.0f);
+            pr->uv[3][0] = (int)((RING_UV_SCALE(dx) + height2) * 4096.0f);
+            pr->uv[3][1] = (int)((RING_UV_SCALE(dy) + oy) * 4096.0f);
             pr++;
         }
     }
