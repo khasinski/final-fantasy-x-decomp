@@ -32,10 +32,10 @@ extern void **GET_MATERIAL(void *, int);
 extern void INIT_MATERIAL(ParticleSlotAnimation *, void *);
 static inline void add(float *d, const float *a, const float *b)
 {
-    VU0_LQC2(1, 0, a);
-    VU0_LQC2(2, 0, b);
-    VU0_OP("vadd.xyz $vf1, $vf1, $vf2");
-    VU0_SQC2(1, 0, d);
+    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
+                     :
+                     : "r"(d), "r"(a), "r"(b)
+                     : "memory");
 }
 static inline float wrap(float f)
 {
