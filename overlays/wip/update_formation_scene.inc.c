@@ -831,7 +831,10 @@ int UPDATE_FORMATION_SCENE(void)
                 x = a->transform.coordinates[0];
                 y = a->transform.coordinates[1];
                 z = a->transform.coordinates[2];
-                trail->position = a->transform.position;
+                {
+                    u_long128 *src = &a->transform.position;
+                    trail->position = *src;
+                }
                 path[0][0] = x * 8;
                 path[0][2] = z * 8;
                 path[1][0] = x * 4;
