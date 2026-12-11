@@ -17,16 +17,6 @@ typedef struct {
     TargetDrawable *drawable;
 } TargetDrawableCommand;
 
-typedef union {
-    P6AttachArg node;
-    TargetRotationCommand rotation;
-    TargetDrawableCommand drawable;
-    ComponentTransformInit link;
-    TargetPositionCommand position;
-    CharacterNodeInit attach;
-    P6Iter visit;
-} Command;
-
 extern P6NodeVt D_01B09EF0;
 extern u8 D_01B00AB0[];
 extern void func_01B11B20(CharacterNodeInit *);
@@ -47,16 +37,116 @@ extern void func_002DCF48(void *, void *);
 extern int MsGetChrScale(int, float *);
 extern float func_00110AF0(struct Chr *);
 
+
+static __inline__ void attach_character(void *object, void *parent, int id)
+{
+    CharacterNodeInit m;
+    m.object = object;
+    m.parent = parent;
+    m.characterId = id;
+    m.flags = 0;
+    func_01B11B20(&m);
+}
+
+static __inline__ void attach_vector(P6Node *node, P6Node *parent)
+{
+    P6AttachArg m;
+    m.node = node;
+    m.parent = parent;
+    func_01B15578(&m);
+}
+
+static __inline__ void attach_rotation(P6Node *node, P6Node *parent)
+{
+    P6AttachArg m;
+    m.node = node;
+    m.parent = parent;
+    func_01B160E0(&m);
+}
+
+static __inline__ void get_position(P5Chr *character, P6Vec *out)
+{
+    TargetPositionCommand m;
+    m.character = character;
+    m.out = out;
+    func_01B11768(&m);
+}
+
+static __inline__ void get_position_r(P5Chr *character, P6Vec *out)
+{
+    TargetPositionCommand m;
+    m.out = out;
+    m.character = character;
+    func_01B11768(&m);
+}
+
+static __inline__ void get_ground2(P5Chr *character, P6Vec *out)
+{
+    TargetPositionCommand m;
+    m.out = out;
+    m.character = character;
+    func_01B11998(&m);
+}
+
+static __inline__ void get_center(P5Chr *character, P6Vec *out)
+{
+    TargetPositionCommand m;
+    m.out = out;
+    m.character = character;
+    func_01B11810(&m);
+}
+
+static __inline__ void get_rotation(P5Chr *character, P6IVec *out)
+{
+    TargetRotationCommand m;
+    m.character = character;
+    m.out = out;
+    func_01B11AB0(&m);
+}
+
+static __inline__ void link_transform(void *object, P6Node *parent, void *data, void *position, void *rotation, void *scale)
+{
+    ComponentTransformInit m;
+    m.object = object;
+    m.parent = parent;
+    m.componentData = data;
+    m.position = position;
+    m.rotation = rotation;
+    m.scale = scale;
+    func_01B16D98(&m);
+}
+
+static __inline__ void link_group_transform(void *object, P6Node *parent, void *position, void *rotation, void *scale)
+{
+    ComponentTransformInit m;
+    m.object = object;
+    m.parent = parent;
+    m.componentData = D_01B00AB0;
+    m.position = position;
+    m.rotation = rotation;
+    m.scale = scale;
+    func_01B16D98(&m);
+}
+
+static __inline__ void visit_nodes(P6Node *node, int mark)
+{
+    P6Iter m;
+    m.cur = node;
+    m.mark = mark;
+    func_01B16E20(&m);
+}
+
+static __inline__ void attach_drawable(P5Chr *character, TargetDrawable *drawable)
+{
+    TargetDrawableCommand m;
+    m.character = character;
+    m.drawable = drawable;
+    func_01B11420(&m);
+}
+
 void func_01B0E198(TargetGroupInit *args)
 {
     P6Vec matrix[4], position, sum;
-    union {
-        Command cmd;
-        struct {
-            u8 pad[16];
-            Command draw;
-        } layer;
-    } work;
     TargetGroup *group;
     Target *target;
     P6Node *node = &args->group->node;
@@ -94,59 +184,34 @@ void func_01B0E198(TargetGroupInit *args)
     /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
     __asm__("" : : "m"(group->ids));
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
-#ifndef TARGET_GROUP_SPECIAL_CENTER
-        TargetPositionCommand *msg = &work.cmd.position;
-#endif
-        int id = group->ids[i];
-        P6Node *parent = args->parent;
-        work.cmd.attach.characterId = id;
-        work.cmd.attach.object = &target->character;
-        work.cmd.attach.parent = parent;
-        work.cmd.attach.flags = 0;
-        func_01B11B20(&work.cmd.attach);
+        attach_character(&target->character, args->parent, group->ids[i]);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
         target->age = 0;
 #else
-        msg->out = &position;
-        work.cmd.position.character = &target->character;
-        func_01B11768(msg);
-        msg->out = &sum;
-        work.cmd.position.character = &target->character;
-        func_01B11998(msg);
+        get_position_r(&target->character, &position);
+        get_ground2(&target->character, &sum);
         target->age = 0;
         target->heightAboveGround = position.y - sum.y;
 #endif
     }
-    work.cmd.node.node = &group->center.node;
-    work.cmd.node.parent = args->parent;
-    func_01B15578(&work.cmd.node);
+    attach_vector(&group->center.node, args->parent);
     sum.z = 0.0f;
     sum.y = 0.0f;
     sum.x = 0.0f;
 #ifdef TARGET_GROUP_SPECIAL_CENTER
-    /* These scenes take the center from attachment point 17. */
     for (i = 0, target = group->targets; i < group->count; i++, target++) {
         if (func_001B4E18(group->targets[i].character.id) == 0x1084) {
-            work.cmd.position.character = &target->character;
-            work.cmd.position.out = &group->center.v;
-            func_01B11810(&work.cmd.position);
+            get_center(&target->character, &group->center.v);
             group->center.v.w = 1.0f;
             func_002DD0B0(&group->special_position, &group->center.v);
             group->flags |= 8;
             goto center_ready;
         }
-        work.cmd.position.character = &target->character;
-        work.cmd.position.out = &position;
+        get_center(&target->character, &position);
 #else
-    /* Other scenes query the center with MsGetChrCenterPos. */
     for (i = 0; i < group->count; i++) {
-        TargetPositionCommand *query = &work.cmd.position;
-        u8 *record = (u8 *)group + i * sizeof(Target);
-        Target *entry = (Target *)(record + offsetof(TargetGroup, targets));
-        query->out = &position;
-        query->character = &entry->character;
+        get_center(&group->targets[i].character, &position);
 #endif
-        func_01B11810(&work.cmd.position);
         OVL_VEC3_OP("vadd", &sum, &sum, &position);
     }
     {
@@ -161,81 +226,41 @@ void func_01B0E198(TargetGroupInit *args)
 #ifdef TARGET_GROUP_SPECIAL_CENTER
 center_ready:
 #endif
-    work.cmd.node.node = &group->scale.node;
-    work.cmd.node.parent = args->parent;
-    func_01B15578(&work.cmd.node);
+    attach_vector(&group->scale.node, args->parent);
     group->scale.v.x = 1.0f;
     group->scale.v.y = 1.0f;
     group->scale.v.z = 1.0f;
     group->scale.v.w = 1.0f;
-    work.cmd.node.node = &group->rotation.node;
-    work.cmd.node.parent = args->parent;
-    func_01B160E0(&work.cmd.node);
+    attach_rotation(&group->rotation.node, args->parent);
     group->rotation.v.x = 0;
     group->rotation.v.y = 0;
     group->rotation.v.z = 0;
-    work.layer.draw.link.object = &group->drawable.components;
-    work.layer.draw.link.parent = args->parent;
-    work.layer.draw.link.componentData = D_01B00AB0;
-    work.layer.draw.link.position = &group->center;
-    work.layer.draw.link.rotation = &group->rotation;
-    work.layer.draw.link.scale = &group->scale;
-    func_01B16D98(&work.layer.draw.link);
-    work.cmd.visit.cur = &group->drawable.transform.node;
-    work.cmd.visit.mark = 0;
-    func_01B16E20(&work.cmd.visit);
+    link_group_transform(&group->drawable.components, args->parent, &group->center, &group->rotation, &group->scale);
+    visit_nodes(&group->drawable.transform.node, 0);
     func_002DCF48(matrix, group->drawable.transform.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
-    {
-        P6Iter *visit = &work.cmd.visit;
-        visit->cur = &group->drawable.transform.node;
-        work.cmd.visit.mark = 1;
-        func_01B16E20(visit);
-    }
+    visit_nodes(&group->drawable.transform.node, 1);
 #endif
 
     i = 0;
     target = group->targets;
     if (group->count > 0) {
         do {
-            work.cmd.node.node = &target->position.node;
-            work.cmd.node.parent = args->parent;
-            func_01B15578(&work.cmd.node);
-            work.cmd.position.character = &target->character;
-            work.cmd.position.out = &target->position.v;
-            func_01B11768(&work.cmd.position);
+            attach_vector(&target->position.node, args->parent);
+            get_position(&target->character, &target->position.v);
             target->position.v.w = 1.0f;
             func_002DCE08(&group->positions[i], matrix, &target->position.v);
-            work.cmd.node.node = &target->scale.node;
-            work.cmd.node.parent = args->parent;
-            func_01B15578(&work.cmd.node);
+            attach_vector(&target->scale.node, args->parent);
             MsGetChrScale(target->character.id, &target->scale.v.x);
-            {
-                float characterScale = func_00110AF0(target->character.chr);
-                work.cmd.node.node = &target->rotation.node;
-                work.cmd.node.parent = args->parent;
-                target->scale.v.w = characterScale * 0.001f;
-            }
-            func_01B160E0(&work.cmd.node);
-            work.cmd.rotation.character = &target->character;
-            work.cmd.rotation.out = &target->rotation.v;
-            func_01B11AB0(&work.cmd.rotation);
-            work.cmd.link.object = &target->drawable.components;
-            work.cmd.link.parent = args->parent;
-            work.cmd.link.componentData = &group->drawable;
-            work.cmd.link.position = &target->position;
-            work.cmd.link.rotation = &target->rotation;
-            work.cmd.link.scale = &target->scale;
-            func_01B16D98(&work.cmd.link);
+            target->scale.v.w = func_00110AF0(target->character.chr) * 0.001f;
+            attach_rotation(&target->rotation.node, args->parent);
+            get_rotation(&target->character, &target->rotation.v);
+            link_transform(&target->drawable.components, args->parent, &group->drawable, &target->position, &target->rotation, &target->scale);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
-            work.layer.draw.visit.cur = &target->drawable.transform.node;
-            work.layer.draw.visit.mark = 0;
-            func_01B16E20(&work.layer.draw.visit);
+            visit_nodes(&target->drawable.transform.node, 0);
 #endif
-            work.cmd.drawable.character = &target->character;
-            work.cmd.drawable.drawable = &target->drawable;
-            func_01B11420(&work.cmd.drawable);
+            attach_drawable(&target->character, &target->drawable);
             i++;
             target++;
         } while (i < group->count);
