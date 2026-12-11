@@ -22,10 +22,6 @@ typedef struct {
 
 
 
-typedef struct {
-    u8 pad00[0x20];
-    float vector[4];
-} SceneVectorNode;
 
 typedef struct {
     u8 pad00[0x20];
