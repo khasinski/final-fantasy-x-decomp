@@ -1,3 +1,10 @@
+/* Parked at LEV 261. Remaining gap: the original's spill slots start at sp+84 (task, &w->bodyTransform and
+ * &w->eye) and run to 116, while ours start at sp+96. In ee-gcc 991111, reload1.c gives a slot right after the
+ * locals only to pseudos without a register when reload starts (alter_reg at line 789). It then rounds the
+ * frame to 16 bytes at the top of each pass (line 871), and every later slot (line 929 and spills) comes after
+ * that. Here every spill lands after the rounding, even though the global dump leaves task without a register.
+ * Untested lead: the memory-equivalence path at lines 905-929. The original also spills one more pseudo, a
+ * single &w->center shared by states 500 and 501 (sp+112). Hoisting addresses to function scope does not help. */
 #include "common.h"
 #include "effect_resource_nodes.h"
 #include "vector_ops.h"
