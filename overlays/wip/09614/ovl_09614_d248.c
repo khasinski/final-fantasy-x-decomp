@@ -442,9 +442,9 @@ retry:
             m60.at10.r.vectorNode.object = base;
             c->vectorNode.parent = &D_01B00F70;
             func_01B16A10(c);
-            base->vector[0] = t0->translation[0];
             base->vector[2] = t0->translation[2] + 45.0f;
             base->vector[1] = t0->translation[1] + 5.0f;
+            base->vector[0] = t0->translation[0];
             base->vector[3] = 1.0f;
             ((RotationNodeInit *)&m60.at10.r)->object = rot;
             ((RotationNodeInit *)c)->parent = &D_01B00F70;
@@ -504,11 +504,11 @@ retry:
             ((VectorNodeInit *)&m60.h)->object = p4df0;
             ((VectorNodeInit *)d)->parent = &D_01B00F70;
             func_01B16A10(d);
+            ((TransformLinkMessage *)&m60.h)->object = &D_01B05210[0];
             p4df0->vector[0] = 1.0f;
             p4df0->vector[1] = 1.0f;
             p4df0->vector[2] = 1.0f;
             p4df0->vector[3] = 0.175f;
-            ((TransformLinkMessage *)&m60.h)->object = &D_01B05210[0];
             ((TransformLinkMessage *)d)->parent = &D_01B00F70;
             d->link.source = D_01B00D30;
             ((TransformLinkMessage *)&m60.h)->position = p4dc0;
@@ -516,9 +516,9 @@ retry:
             ((TransformLinkMessage *)&m60.h)->scale = p4df0;
             func_01B18230(&d->link);
             D_01B05210[0].state = 1;
+            ((AnimationNodeInit *)&m60.h)->transform = &D_01B05210[0];
             ((AnimationNodeInit *)&m60.h)->object = &D_01B061D0[0];
             ((AnimationNodeInit *)d)->parent = D_01B00FB0;
-            ((AnimationNodeInit *)&m60.h)->transform = &D_01B05210[0];
             ((AnimationNodeInit *)&m60.h)->resource = D_01B1D5EC;
             ((AnimationNodeInit *)d)->data = D_01B1D5C0;
             ((AnimationNodeInit *)&m60.h)->index = 0;
@@ -825,8 +825,8 @@ retry:
             ((Msg_p *)command)->p0 = p4af0;
             ((Msg_p *)command)->p4 = NULL;
             func_01B12768(command);
-            ((Msg_p *)command)->p4 = vec40;
             ((Msg_p *)command)->p0 = p4af0;
+            ((Msg_p *)command)->p4 = vec40;
             func_01B12AE8(command);
             ((Msg_w1 *)command)->p0 = p62d0;
             ((Msg_w1 *)command)->w4 = 1;
