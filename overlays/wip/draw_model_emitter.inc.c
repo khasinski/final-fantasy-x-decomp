@@ -114,6 +114,8 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     Animation *animation;
     float opacity;
     int i, count;
+    P6Vec *p, *v;
+    FrameState *state;
 
     if (parent->mark == it->mark)
         it->done = 0;
@@ -188,34 +190,42 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     if (!trail->enabled)
         return;
     animation = e->sprite;
+    p = e->positions;
+    v = e->velocities;
+    state = e->animation;
     if (!D_01B00040)
         e->cooldown--;
     if (e->cooldown <= 0) {
         count = (func_001ACEA0() & 3) + 1;
         for (i = 0; i < count; i++) {
             int index = e->cursor & 63;
-            P6Vec *v = &e->velocities[index];
-            e->animation[index].timer = e->animation[index].frame = 0;
-            func_002DD0B0(&e->positions[index], &position);
+            state[index].timer = state[index].frame = 0;
+            func_002DD0B0(&p[index], &position);
             if (e->directional) {
-                func_002DD068(v, trail->transform[3], -((func_001ACED8() - 0.99f) * 5.0f + 3.0f));
-                v->x += (func_001ACED8() - 1.49f) * 3.0f;
-                v->y += (func_001ACED8() - 1.49f) * 3.0f;
-                v->z += (func_001ACED8() - 1.49f) * 3.0f;
+                func_002DD068(&v[index], trail->transform[3], -((func_001ACED8() - 0.99f) * 5.0f + 3.0f));
+                v[index].x += (func_001ACED8() - 1.49f) * 3.0f;
+                v[index].y += (func_001ACED8() - 1.49f) * 3.0f;
+                v[index].z += (func_001ACED8() - 1.49f) * 3.0f;
             } else {
-                v->x = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
-                v->z = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
-                v->y = -((func_001ACED8() - 0.99f) * 8.0f + 1.0f);
+                v[index].x = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
+                v[index].z = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
+                v[index].y = -((func_001ACED8() - 0.99f) * 8.0f + 1.0f);
             }
-            v->w = opacity;
+            v[index].w = opacity;
             e->cooldown = 1;
             e->cursor++;
         }
     }
     func_002DCE38(world, D_01B00980, e->root->transform);
-    matrices.local[0][1] = matrices.local[0][2] = matrices.local[0][3] = 0;
-    matrices.local[1][0] = matrices.local[1][2] = matrices.local[1][3] = 0;
-    matrices.local[2][0] = matrices.local[2][1] = matrices.local[2][3] = 0;
+    matrices.local[0][1] = 0;
+    matrices.local[0][2] = 0;
+    matrices.local[0][3] = 0;
+    matrices.local[1][0] = 0;
+    matrices.local[1][2] = 0;
+    matrices.local[1][3] = 0;
+    matrices.local[2][0] = 0;
+    matrices.local[2][1] = 0;
+    matrices.local[2][3] = 0;
     spriteDraw.drawFlags = 128;
     spriteDraw.color.rgba = 0x80808080;
     spriteDraw.offset = 0;
@@ -225,9 +235,7 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     count = e->cursor;
     if (count > 64)
         count = 64;
-    for (i = 0; i < count; i++) {
-        P6Vec *p = &e->positions[i], *v = &e->velocities[i];
-        FrameState *state = &e->animation[i];
+    for (i = count; i > 0; i--, p++, v++, state++) {
         spriteDraw.color.channel[3] = (int)(v->w * 255.0f);
         if (!spriteDraw.color.channel[3])
             continue;
