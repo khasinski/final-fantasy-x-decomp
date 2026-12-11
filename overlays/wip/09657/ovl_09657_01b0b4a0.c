@@ -215,16 +215,16 @@ void func_01B0B4A0(ArgB4A0 *arg)
     ColorTransition *p6f50 = &D_01B06F50;
     SceneCharacterTransform *p6bf0 = &D_01B06BF0;
     ModelLight *p6d50 = &D_01B06D50;
-    BlurNode *p6e50 = &D_01B06E50;
     P5Chr *p70b0 = &D_01B070B0;
-    SceneTranslation *p7150 = &D_01B07150;
     ParticleTracker *p5290 = &D_01B05290[0];
     Node30 *p72c0 = p7290 + 1;
+    AnimationNode *p8cd0 = &D_01B08CD0[0];
     Node30 *p72f0 = p7290 + 2;
     Node30 *p7320 = p7290 + 3;
     Node30 *p7380 = p7290 + 5;
     Node30 *p73b0 = p7290 + 6;
     Node30 *p7410 = p7290 + 8;
+    P5Chr *p7010 = &D_01B07010;
     ComponentTransformNode *p7bc0 = &D_01B077D0[3];
     ComponentTransformNode *p7d10 = &D_01B077D0[4];
     struct Pool *p0d80 = &D_01B00D80;
@@ -235,18 +235,18 @@ void func_01B0B4A0(ArgB4A0 *arg)
     LinkedEffectNode *p5240 = &D_01B051F0[1];
     ParticleTracker *p52d0 = &D_01B05290[1];
     u8 *p6e10 = D_01B06E10;
-    P5Chr *p7010 = &D_01B07010;
     u8 *p71a0 = D_01B071A0;
     u8 *p7770 = D_01B07770;
     ComponentTransformNode *p77d0 = &D_01B077D0[0];
     ComponentTransformNode *p7a70 = &D_01B077D0[2];
     ComponentTransformNode *p7e60 = &D_01B077D0[5];
-    AnimationNode *p8cd0 = &D_01B08CD0[0];
     AnimationNode *p8ed0 = &D_01B08CD0[2];
     AnimationNode *p8fd0 = &D_01B08CD0[3];
     AnimationNode *p90d0 = &D_01B08CD0[4];
     AnimationNode *p91d0 = &D_01B08CD0[5];
     ObjB4A0 *s4 = arg->obj;
+    SceneTranslation *p7150 = &D_01B07150;
+    BlurNode *p6e50 = &D_01B06E50;
 
 retry:
     switch (s4->state) {
@@ -286,8 +286,8 @@ retry:
             /* fallthrough */
         case 10: {
             Msg50 *m = &m50;
-            m->nodeInit.parent = &D_01B00D20;
             m->nodeInit.position = D_01B00A30;
+            m->nodeInit.parent = &D_01B00D20;
             m->nodeInit.scale = D_01B00A60;
             m50.nodeInit.object = &p6bf0->node;
             m50.nodeInit.rotation = p7770;
@@ -303,9 +303,9 @@ retry:
                 message->parent = D_01B00D00;
                 p7150->translation[0] = -0.25f;
                 p7150->translation[1] = 4.0f;
-                p7150->translation[2] = -0.1f;
-                m->linkedInit.node = p51f0;
+                message->node = p51f0;
                 m50.linkedInit.source = p6e10;
+                p7150->translation[2] = -0.1f;
                 m50.linkedInit.link = 0;
                 func_01B0EDD8(message);
             }
@@ -329,9 +329,9 @@ retry:
             m->particle.parent = &D_01B00D40;
             m50.particle.pool = p1fe0;
             m50.particle.p40 = &D_01B008B0;
-            m50.particle.p44 = p7150;
             m50.particle.p48 = p6bf0;
             m50.particle.p4C = p5240;
+            m50.particle.p44 = p7150;
             m50.particle.node = p5190;
             func_01B0EAC8(&m->particle);
             m->trackerInit.parent = &D_01B00D40;
@@ -339,8 +339,8 @@ retry:
             m50.trackerInit.node = p5290;
             func_01B0CD80(&m->trackerInit);
             m->trackerInit.parent = &D_01B00D40;
-            m50.trackerInit.node = p52d0;
             m50.trackerInit.particle = p5130;
+            m->trackerInit.node = p52d0;
             func_01B0CD80(&m->trackerInit);
             func_01B0A910(D_01B09C20, p5130, p5190, p51f0, p5240, p5290);
             s4->stateFrames = 0;
@@ -384,12 +384,12 @@ retry:
             m50.bonePosition.position = &p73b0->v.x;
             func_01B108E8(&m->bonePosition);
             transform->object = p7d10;
-            transform->parent = D_01B00D00;
-            transform->componentData = &D_01B00AC0;
             p73b0->v.w = 1.0f;
-            transform->rotation = p7770;
+            transform->parent = D_01B00D00;
             transform->position = p73b0;
             transform->scale = p73e0;
+            transform->rotation = p7770;
+            transform->componentData = &D_01B00AC0;
             func_01B16068(transform);
             s4->state++;
             /* fallthrough */
@@ -525,8 +525,8 @@ retry:
                 AnimationNodeInit *message = &m50.animation;
                 m50.animation.parent = &D_01B00D40;
                 m->animation.resource = D_01B1B42C;
-                message->index = 3;
                 message->data = D_01B1B400;
+                message->index = 3;
                 m50.animation.object = p91d0;
                 m50.animation.transform = p7e60;
                 func_01B19040(message);
@@ -567,7 +567,7 @@ retry:
             m50.animation.index = 4;
             p7290->v.w = 0.0385f;
             func_01B19040(&m50.animation);
-            m->resource.object = &D_01B09B40[0];
+            m50.resource.object = &D_01B09B40[0];
             m50.resource.parent = D_01B00D00;
             m50.resource.target = p7150;
             m50.resource.source = &D_01B00AC0;
@@ -614,8 +614,8 @@ retry:
                 m50.resource.parent = D_01B00D00;
                 m50.resource.index = 5;
                 func_01B187D0(&m50.resource);
-                m50.countdown.object = &D_01B09B40[2];
                 m50.countdown.frames = 0;
+                m50.countdown.object = &D_01B09B40[2];
                 func_01B18798(&m50.countdown);
                 s4->state++;
             }
@@ -651,18 +651,18 @@ retry:
             Msg50 *m = &m50;
             {
                 AnimationNodeInit *message = &m50.animation;
-                m50.animation.parent = &D_01B00D40;
                 message->data = D_01B1B400;
                 message->resource = D_01B1B42C;
                 message->transform = p7bc0;
                 message->index = 0;
+                message->parent = &D_01B00D40;
                 message->object = p8fd0;
                 func_01B19040(message);
             }
             m->resource.parent = D_01B00D00;
             m50.resource.source = p7bc0;
-            m->resource.index = 3;
             m->resource.target = D_01B00A30;
+            m->resource.index = 3;
             m->resource.resource = D_01B00848;
             m->resource.object = &D_01B09B40[1];
             func_01B187D0(&m->resource);
@@ -702,9 +702,9 @@ retry:
             if (s4->stateFrames >= 30) {
                 Msg50 *m = &m50;
                 p6f50->current.b = 255.0f;
+                p6f50->target.a = 128.0f;
                 p6f50->current.g = 255.0f;
                 p6f50->current.r = 255.0f;
-                p6f50->target.a = 128.0f;
                 p6f50->current.a = 0.0f;
                 p6f50->target.b = 255.0f;
                 p6f50->target.g = 255.0f;
@@ -778,11 +778,11 @@ retry:
         case 72:
             if (s4->stateFrames >= 2) {
                 Msg50 *m = &m50;
-                p6f50->current.a = 128.0f;
                 p6f50->current.b = 255.0f;
                 p6f50->current.g = 255.0f;
                 p6f50->current.r = 255.0f;
                 p6f50->target.b = 255.0f;
+                p6f50->current.a = 128.0f;
                 p6f50->target.g = 255.0f;
                 p6f50->target.a = 0.0f;
                 p6f50->target.r = 255.0f;
