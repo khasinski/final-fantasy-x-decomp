@@ -19,25 +19,6 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
     position->y = y;
 }
 
-static inline void set_ring_depth(Vec4 *p, float depth)
-{
-    int j;
-    for (j = 0; j < 33 * 33; j += 33) {
-        p[j].z = depth;
-        p[j].w = 1.0f;
-    }
-}
-
-static inline void set_ring_normals(Vec4 *p, float sn, float cs)
-{
-    int j;
-    for (j = 0; j < 33 * 33; j += 33) {
-        p[j].z = cs;
-        p[j].x *= sn;
-        p[j].y *= sn;
-    }
-}
-
 static inline int ring_texcoord(float component, float stretch, float origin, float scale)
 {
     float coordinate = component * stretch;
@@ -57,11 +38,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     } projected;
     Vec4 point __attribute__((aligned(16)));
     P2PrimHdr *hdr;
-    int vertexOffset;
-    Vec4 *positions;
+    P2Prim *pr;
     Vec4 *vp;
     Vec4 *np;
     int k;
+    u64 col;
     int i;
     int j;
     int a;
@@ -74,6 +55,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float initialRadiusStep;
     float ang;
     float t;
+    float phase;
     float rEnd;
     float aEnd;
     float sn;
@@ -97,17 +79,15 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     out->primitiveCount = 0x400;
     out->vertexOffset = 0xc040;
     out->normalOffset = 0x10450;
-    out->normalCount = 0x441;
     out->vertexCount = 0x441;
+    out->normalCount = 0x441;
     out->flags = 0x10;
     out->primitiveOffset = 0x20;
     hdr->type = 7;
     hdr->tex = tex->tex0;
     hdr->count = out->primitiveCount;
     np = (Vec4 *)((u8 *)out + out->normalOffset);
-    vertexOffset = out->vertexOffset;
-    positions = (Vec4 *)((u8 *)out + vertexOffset);
-    vp = positions;
+    vp = (Vec4 *)((u8 *)out + out->vertexOffset);
     for (i = 0; i < 33; i++) {
         r = wv->r;
         t = 0.0f;
@@ -132,29 +112,28 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     }
 
     /* Integrate the radial profile, then write each band across all sectors. */
+    t = rg->r;
+    r = rg->dr;
     ang = rg->a;
-    r = rg->r;
-    t = rg->da;
-    initialRadiusStep = rg->dr;
-    dr = initialRadiusStep;
+    phase = rg->da;
     for (i = 32; i >= 0; i--) {
-        dr += rg->ddr;
-        t += rg->dda;
-        r += dr;
-        ang += t;
+        r += rg->ddr;
+        phase += rg->dda;
+        t += r;
+        ang += phase;
     }
-    rEnd = r;
+    rEnd = t;
     aEnd = ang;
+    t = rg->r;
+    r = rg->dr;
     ang = rg->a;
-    t = rg->da;
-    r = rg->r;
-    dr = initialRadiusStep;
+    phase = rg->da;
     for (i = 0; i < 33; i++) {
         float height;
-        Vec4 *p = &out->vertices[i];
+        Vec4 *p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
 
         a = (int)(aEnd - ang) & 0xFFF;
-        height = eff_sin_t[a] * (rEnd - r);
+        height = eff_sin_t[a] * (rEnd - t);
         if (a < 0x800) {
             h = a / 2;
         } else {
@@ -165,19 +144,20 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         VU0_SQRT(cs, cs * cs);
         /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
         __asm__ volatile("" : : "f"(cs));
-        set_ring_depth(p, height);
-        dr += rg->ddr;
-        t += rg->dda;
-        r += dr;
-        ang += t;
+        for (j = 32; j >= 0; j--) {
+            p->z = height;
+            p->w = 1.0f;
+            p += 33;
+        }
+        r += rg->ddr;
+        phase += rg->dda;
+        t += r;
+        ang += phase;
     }
 
-    {
-        Vec4 *p = positions;
-
-        deg = op_deg_get(0, p[0].x, p[0].z, p[1].x, p[1].z);
-    }
-    prev = (int)deg;
+    vp = (Vec4 *)((u8 *)out + out->vertexOffset);
+    ang = op_deg_get(0, vp[0].x, vp[0].z, vp[1].x, vp[1].z);
+    prev = (int)ang;
     prev = ((u32)prev - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
         Vec4 *p;
@@ -185,12 +165,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         if (i == 0) {
             cur = prev;
         } else if (i == 32) {
-            cur = (int)deg;
+            cur = (int)ang;
             cur = ((u32)cur - 0x400U) & 0xFFFU;
         } else {
-            p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
-            deg = op_deg_get(0, p[1].x, p[1].z, p[0].x, p[0].z);
-            cur = (int)deg;
+            vp = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
+            ang = op_deg_get(0, vp[1].x, vp[1].z, vp[0].x, vp[0].z);
+            cur = (int)ang;
             cur = ((u32)cur - 0x400U) & 0xFFFU;
         }
         if (cur >= 0x800) {
@@ -201,9 +181,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         }
         prev = ((cur + prev) / 2) & 0xFFF;
         p = (Vec4 *)((u8 *)out + out->normalOffset) + i;
-        sn = eff_sin_t[prev];
+        horizontalExtent = eff_sin_t[prev];
         cs = eff_sin_t[(prev + 0x400) & 0xFFF];
-        set_ring_normals(p, sn, cs);
+        for (j = 32; j >= 0; j--) {
+            p->z = cs;
+            p->x *= horizontalExtent;
+            p->y *= horizontalExtent;
+            p += 33;
+        }
     }
 
     /* Project the center and the four extrema to scale the screen-space UVs. */
@@ -256,6 +241,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     sc = 1.0f;
 #endif
 
+    pr = out->prim;
     for (i = 0; i < 32; i++) {
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
@@ -266,30 +252,31 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         t = 0.0f;
         r = wv->r;
         k = i * 33;
-        for (j = 0; j < 32; j++, k++) {
-            P2Prim *pr = &out->prim[i * 32 + j];
-
-            pr->vertex[0] = pr->normal[0] = k;
-            pr->vertex[1] = pr->normal[1] = k + 1;
-            pr->vertex[2] = pr->normal[2] = k + 33;
-            pr->vertex[3] = pr->normal[3] = k + 34;
-            /* The retail loop discards its radial alpha before the four stores. */
-            pr->rgba[0] = 0x80808080;
-            pr->rgba[1] = 0x80808080;
-            pr->rgba[2] = 0x80808080;
-            pr->rgba[3] = 0x80808080;
+        for (j = 0; j < 32; j++, pr++) {
+            pr->vertex[0] = pr->normal[0] = k + j;
+            pr->vertex[1] = pr->normal[1] = k + j + 1;
+            pr->vertex[2] = pr->normal[2] = k + j + 33;
+            pr->vertex[3] = pr->normal[3] = k + j + 34;
+            col = 0x808080;
+            col |= (u64)((128 - j * 4) & 0xFF) << 24;
+            __asm__ volatile("" : : "r"(col));
+            col = 0x80808080;
+            pr->rgba[0] = col;
+            pr->rgba[1] = col;
+            pr->rgba[2] = col;
+            pr->rgba[3] = col;
             {
-                float u0, v0, u1, v1, u2, v2, u3, v3;
-                u2 = c1 * t;
-                v2 = s1 * t;
+                float u0, v0, u1, v1, u2, v2, u3, v3, tn;
                 u0 = c0 * t;
                 v0 = s0 * t;
                 r += wv->dr;
-                t += r;
-                u3 = c1 * t;
-                v3 = s1 * t;
-                u1 = c0 * t;
-                v1 = s0 * t;
+                u2 = c1 * t;
+                v2 = s1 * t;
+                tn = t + r;
+                u1 = c0 * tn;
+                v1 = s0 * tn;
+                u3 = c1 * tn;
+                v3 = s1 * tn;
                 pr->uv[0][0] = ring_texcoord(u0, horizontalExtent, ox, sc);
                 pr->uv[0][1] = ring_texcoord(v0, ky, oy, sc);
                 pr->uv[2][0] = ring_texcoord(u2, horizontalExtent, ox, sc);
@@ -298,9 +285,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
                 pr->uv[1][1] = ring_texcoord(v1, ky, oy, sc);
                 pr->uv[3][0] = ring_texcoord(u3, horizontalExtent, ox, sc);
                 pr->uv[3][1] = ring_texcoord(v3, ky, oy, sc);
+                t = tn;
             }
         }
     }
-    out->end.type = -1;
+    ((P2PrimHdr *)pr)->type = -1;
     return (u8 *)out + out->normalOffset + out->normalCount * 16;
 }
