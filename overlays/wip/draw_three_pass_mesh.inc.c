@@ -180,8 +180,8 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     normals = (ShortVec *)((u8 *)mesh + mesh->normals);
     /* Retail assigns the normal XYZ lanes only. Its rotation matrices have zero translation. */
     fx = EFFECT;
-    position[3] = 1;
     st[2] = 1;
+    position[3] = 1;
     st[3] = 0;
     func_002DD128(axis);
     func_002DD3C0(axis, axis, fx->mesh.axisRotation);
@@ -189,7 +189,9 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     func_002DD128(env);
     func_002DD3C0(env, env, fx->mesh.reflectionRotation);
     func_002DD0C0(view, camera);
-    view[3][0] = view[3][1] = view[3][2] = 0;
+    view[3][0] = 0;
+    view[3][1] = 0;
+    view[3][2] = 0;
     func_002DCE38(env, env, view);
     for (left = mesh->faceCount; left > 0; left -= g->count, g = (Group *)face) {
         face = (Face *)(g + 1);
