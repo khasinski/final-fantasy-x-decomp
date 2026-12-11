@@ -161,11 +161,14 @@ void func_01B01CA8(Task *task)
     int i, j;
 dispatch:
     switch (scene->state) {
-    case 0:
+    case 0: {
+        float *camera;
+
         func_002B2C50(1);
         func_00118058(0);
+        camera = D_01B01160;
         start_group(group, D_01B00B18, D_01B00734);
-        call_func_01B07D70(D_01B01160, D_01B00B18);
+        call_func_01B07D70(camera, D_01B00B18);
         calc_center(D_01B01180);
         D_01B01160[9] -= 10;
         func_001E4C30(0, D_01B01160[8]);
@@ -183,6 +186,7 @@ dispatch:
         call_func_01B0A7E8(scene->first, D_01B00B18, D_01B008F0, D_01B01160, D_01B00730, 0);
         call_func_01B0A7B0(scene->first, 0);
         scene->state = 70;
+    }
     case 70: {
         /* The chain effect's address is taken before the trail setup, so it stays in a
            saved register across func_01B08EF8. */
