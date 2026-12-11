@@ -254,7 +254,7 @@ void ovl_09114_b778(ArgB778 *update)
             position.components[0] -= 40.0f;
             break;
         }
-        work.first.positionInput.position = position.components;
+        first->positionInput.position = position.components;
         work.first.positionInput.character = p4af0;
         func_01B13AE0(&work.first.positionInput);
         work.first.scalar.character = p4af0;
