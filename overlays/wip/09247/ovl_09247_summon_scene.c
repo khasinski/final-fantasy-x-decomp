@@ -412,6 +412,7 @@ void func_01B02F90(Update *update)
         s->state = 22;
         /* fall through */
     case 22: {
+        ResourceNode *v_;
         Rotation *rotation;
         LitParticle *particle;
         void *effect;
@@ -438,6 +439,7 @@ void func_01B02F90(Update *update)
         }
         shake(D_01B01300, 2, 10, 5, 20, 28, 1);
         call_func_01B0A0C8(&D_01B01410[2], D_01B00C38);
+        v_ = &D_01B01990[1];
         D_01B01410[2].value[0] = 1;
         D_01B01410[2].value[1] = 1;
         D_01B01410[2].value[2] = 1;
@@ -445,8 +447,8 @@ void func_01B02F90(Update *update)
         start_transform(&D_01B014A0[1], D_01B00C38, D_01B00A10, &D_01B01410[1], rotation, &D_01B01410[2]);
         start_lit_particles(particle, D_01B00C58, &D_01B014A0[1], D_01B0F77C, D_01B0F750, 1, &D_01B00CE0);
         func_01B02720(effect, &D_01B01410[1], rotation);
-        start_sound(&D_01B01990[1], D_01B00C38, &D_01B014A0[1], D_01B00980, D_01B00848, 1);
-        play_sound(&D_01B01990[1], 0);
+        start_sound(v_, D_01B00C38, &D_01B014A0[1], D_01B00980, D_01B00848, 1);
+        play_sound(v_, 0);
         start_sound(sound, D_01B00C38, &D_01B014A0[1], D_01B00980, D_01B00848, 3);
         play_sound(sound, 0);
         func_002D02E8((int)D_01B00848, 17, 18, 2);
