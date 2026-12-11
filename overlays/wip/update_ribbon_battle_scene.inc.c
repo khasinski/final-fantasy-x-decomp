@@ -528,9 +528,10 @@ again:
 #else
             list = listCharacters(16, &count);
             for (i = 0; i < count; i++) {
-                if (list[i] != character && list[i] != otherCharacter) {
-                    visible(list[i], 0);
+                if (*list != character && *list != otherCharacter) {
+                    visible(*list, 0);
                 }
+                list++;
             }
 #endif
         }
