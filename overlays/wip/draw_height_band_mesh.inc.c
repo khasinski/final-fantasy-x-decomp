@@ -194,12 +194,12 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     VU0_LQC2(16, 48, light);
     VU0_LQC2(5, 0, neutral);
     VU0_LQC2(6, 0, targetColor);
-    num = which = 0;
     out = bank(0);
     base = out;
     out->q = 0;
     out->w[0] = 0x70000190;
     out++;
+    num = which = 0;
     {
     Entry *e;
     int k;
