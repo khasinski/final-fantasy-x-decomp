@@ -242,8 +242,8 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
                     /* Tier 1: load the three projected corners into vf22..vf24. */
                     __asm__ volatile("lqc2 $vf22, 0(%0)\n\tlqc2 $vf23, 0(%1)\n\tlqc2 $vf24, 0(%2)"
                                      :
-                                     : "r"(projected[face->vertex[0]]), "r"(projected[face->vertex[1]]),
-                                       "r"(projected[face->vertex[2]])
+                                     : "r"(face->vertex[0] * 16 + (u32)projected), "r"(face->vertex[1] * 16 + (u32)projected),
+                                       "r"(face->vertex[2] * 16 + (u32)projected)
                                      : "memory");
                     VU0_OP("vsub.xyz $vf31,$vf23,$vf22");
                     VU0_OP("vsub.xyz $vf30,$vf24,$vf22");
@@ -253,7 +253,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
                     if (cross[2] >= 0)
                         continue;
                     VU0_OP("vnop");
-                    VU0_CTC2(16, 0);
+                    VU0_OP("ctc2 $0, $vi16");
                     CLIP(22);
                     CLIP(23);
                     CLIP(24);
@@ -262,8 +262,9 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
                     VU0_OP("vnop");
                     VU0_OP("vnop");
                     VU0_OP("vnop");
-                    VU0_CFC2(flags, 16);
-                    if (flags & 0xc0)
+                    /* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
+                    __asm__ volatile("cfc2 $7, $vi16\n\tandi %0, $7, 0xc0" : "=r"(flags) : : "$7");
+                    if (flags)
                         continue;
                     out++;
                     WRITE_VERTEX(22, 0);
