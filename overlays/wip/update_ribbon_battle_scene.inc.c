@@ -724,6 +724,9 @@ again:
         if (w->frame < 30) {
             break;
         }
+#ifdef SCENE_09196
+        phase = 60;
+#endif
         w->state++;
 
     case 54:
@@ -758,10 +761,8 @@ again:
             }
             if (!battleMode()) {
                 for (i = 0; i < 8; i++) {
-#ifndef SCENE_09196
                     /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
                     __asm__("" : : "r"(i));
-#endif
                     m92[0].p = &w->burstTransforms[i];
                     unlinkTransform(m92);
                     m96[0].p = w->burstEmitters[i];
