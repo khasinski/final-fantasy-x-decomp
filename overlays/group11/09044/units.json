@@ -26928,5 +26928,35 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09044_draw_shards.c",
+    "containers": [
+      9044,
+      9335
+    ],
+    "text_start": "0x01B01428",
+    "text_end": "0x01B01A5C",
+    "functions": 1,
+    "discovered_code_bytes": 1588,
+    "syms": {},
+    "cflags": [
+      "-O2",
+      "-malign-loops=2"
+    ],
+    "container_layouts": [
+      {
+        "cid": 9044,
+        "text_start": "0x01B01428",
+        "text_end": "0x01B01A5C",
+        "syms": {}
+      },
+      {
+        "cid": 9335,
+        "text_start": "0x01B01808",
+        "text_end": "0x01B01E3C",
+        "syms": {}
+      }
+    ]
   }
 ]
