@@ -270,6 +270,14 @@ static __inline__ void startEffect(Effect *e, void *target, s32 type)
 }
 
 #define START_EFFECT(e, target, type) startEffect(&(e), (target), (type))
+
+static __inline__ void call_stopEmitter(void *a)
+{
+    Msg1 m[1];
+
+    m[0].p = a;
+    stopEmitter(m);
+}
 #define MAKE_EMITTER(out, xform, n) \
     call_makeEmitter((out), emitterManager, (xform), emitterResource, emitterTable, (void *)(n))
 
@@ -694,7 +702,6 @@ again:
 
     case 53:
         if (w->count > 0 && w->phaseTime >= 0.1f) {
-            Msg1 m80[1];
             s32 k = w->count - 1;
 
             w->phaseTime = 0.0f;
@@ -716,8 +723,7 @@ again:
                 u8 *t = (u8 *)w + k * 336;
 
                 ((Mesh *)(t + 0x1B00))->source = burstModelAlt;
-                m80[0].p = w->burstEmitters[k];
-                stopEmitter(m80);
+                call_stopEmitter(w->burstEmitters[k]);
                 MAKE_EMITTER(w->burstEmitters[k], (Mesh *)(t + 0x1B00), 0);
             }
         }
