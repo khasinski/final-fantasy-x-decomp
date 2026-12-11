@@ -30,6 +30,13 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
 #endif
 }
 
+/* Register pins: the twisted and the untwisted variant allocate some temporaries differently. */
+#ifdef RING_MESH_TWIST
+#define RING_PIN(twisted, untwisted) __asm__(twisted)
+#else
+#define RING_PIN(twisted, untwisted) __asm__(untwisted)
+#endif
+
 /* Only the twisted variant scales its texture coordinates by the ring's texture scale. */
 #ifdef RING_MESH_TWIST
 #define RING_UV_SCALE(v) ((v) * sc)
@@ -138,7 +145,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        register Vec4 *p __asm__("$5"); /* DEBT(REG): the vertex column pointer lives in $5 */
+        register Vec4 *p RING_PIN("$5", "$7"); /* DEBT(REG): the vertex column pointer lives in $5 */
         register int off __asm__("$2"); /* DEBT(REG): the column byte offset is formed in $2 */
         register int w __asm__("$6"); /* DEBT(REG): the wrapped twist angle lives in $6 */
         register float hz __asm__("$f1"); /* DEBT(REG): the band height lives in $f1 */
@@ -259,12 +266,17 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (y1 < 0.0f) {
         y1 = 0.0f - y1;
     }
+#ifdef RING_MESH_TWIST
     {
         register float ys __asm__("$f3"); /* DEBT(REG): the vertical stretch sum lives in $f3 */
         ys = y0 + y1;
         y0 = ys / (s1 + s1);
         x0 = (x0 + horizontalExtent) / (s1 + s1);
     }
+#else
+    x0 = (x0 + horizontalExtent) / (s1 + s1);
+    y0 = (y0 + y1) / (s1 + s1);
+#endif
 #ifdef RING_MESH_TWIST
     {
         register float unit __asm__("$f0"); /* DEBT(REG): the 1/256 scale constant is loaded into $f0 */
