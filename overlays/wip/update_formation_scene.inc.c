@@ -959,10 +959,11 @@ int UPDATE_FORMATION_SCENE(void)
                     Beam *b;
                     k = rest / 3;
                     color = rest * 96 / 60;
+                    color = GRAY(color);
                     b = SCENE_BEAMS;
                     do {
                         if (b->active) {
-                            b->color = GRAY(color);
+                            b->color = color;
                             b->subdivisions = k;
                             b->width = width;
                         }
