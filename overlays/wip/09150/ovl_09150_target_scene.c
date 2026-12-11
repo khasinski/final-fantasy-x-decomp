@@ -41,44 +41,8 @@ typedef struct {
 typedef struct {
     u8 pad[0x2c];
     u32 flags;
+    u8 pad30[8];
 } Emitter;
-typedef struct {
-    void *object, *parent, *source;
-} NodeSetup;
-typedef struct {
-    Emitter *object;
-    void *parent;
-    ComponentTransformNode *frame;
-    void *position;
-    struct Oef2Hdr *resource;
-    int index;
-} SoundSetup;
-typedef struct {
-    Emitter *object;
-    int delay;
-} SoundStart;
-typedef struct {
-    TargetGroup *object;
-    void *parent;
-    int targetSelector;
-    void *context;
-    u8 flags;
-} TargetSetup;
-typedef struct {
-    Fade *object;
-    int mode;
-    float rate, threshold;
-} LightFadeMessage;
-typedef union {
-    NodeSetup node;
-    SoundSetup sound;
-    SoundStart start;
-    TargetSetup group;
-    LightFadeMessage fade;
-    ColorTransitionMessage color;
-    AnimationNodeInit particle;
-    ComponentTransformInit transform;
-} Message;
 
 extern struct Oef2Hdr *D_01B00708;
 extern int D_01B0070C;
@@ -86,82 +50,171 @@ extern int D_01B00710, D_01B00714;
 extern void *D_01B0DBFC;
 extern u8 D_01B00720[], D_01B00830[], D_01B00890[], D_01B00AE8[], D_01B00B08[], D_01B0DBD0[];
 extern float D_01B00850[4];
-extern Emitter D_01B00B28, D_01B00B60, D_01B00B98, D_01B00BD0;
+extern Emitter D_01B00B28[4];
 extern TargetGroup D_01B00C10;
 extern ColorTransition D_01B01150;
 extern Fade D_01B011B0;
 extern PositionNode D_01B01270;
-extern VectorNode D_01B012B0, D_01B012E0;
+extern VectorNode D_01B012B0[2];
 extern ComponentTransformNode D_01B008C0, D_01B01310;
-extern AnimationNode D_01B01460, D_01B01560, D_01B01660;
-extern void func_01B02E70(TargetSetup *), func_01B07E78(NodeSetup *), func_01B0AFC0(SoundSetup *),
-    func_01B0AF88(SoundStart *), func_01B071C0(NodeSetup *), func_01B02B40(NodeSetup *),
-    func_01B0B830(AnimationNodeInit *), func_01B072F0(LightFadeMessage *), func_01B08348(NodeSetup *),
-    func_01B096D0(ComponentTransformInit *), func_01B02D98(ColorTransitionMessage *),
-    func_01B073D0(LightFadeMessage *), func_01B0C888(void *);
+extern AnimationNode D_01B01460[3];
+extern void func_01B02E70(void *), func_01B07E78(void *), func_01B0AFC0(void *), func_01B0AF88(void *),
+    func_01B071C0(void *), func_01B02B40(void *), func_01B0B830(void *), func_01B072F0(void *),
+    func_01B08348(void *), func_01B096D0(void *), func_01B02D98(void *), func_01B073D0(void *),
+    func_01B0C888(void *);
 extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int, float *),
     MsSetChrTransparent(int, int, float), MsSetChrVisible(int, int), func_001C5E90(int, int, int);
 extern int MsEffectGetTargetFlag(int);
 extern u8 *MsGetBattleList(int, int *);
 
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+#define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
+DEF_CALL1(func_01B0C888)
+DEF_CALL2(func_01B07E78)
+DEF_CALL2(func_01B071C0)
+DEF_CALL2(func_01B02B40)
+DEF_CALL3(func_01B08348)
+
+typedef union {
+    void *p;
+    int i;
+    float f;
+} Word;
+
+static __inline__ void start_group(void *group, void *parent, int selector, void *context, u8 flags)
+{
+    struct {
+        void *group, *parent;
+        int selector;
+        void *context;
+        u8 flags;
+    } m;
+    m.group = group;
+    m.parent = parent;
+    m.selector = selector;
+    m.context = context;
+    m.flags = flags;
+    func_01B02E70(&m);
+}
+
+static __inline__ void start_sound(void *sound, void *parent, void *frame, void *position, void *resource, int index)
+{
+    Word m[6];
+    m[0].p = sound;
+    m[1].p = parent;
+    m[2].p = frame;
+    m[3].p = position;
+    m[4].p = resource;
+    m[5].i = index;
+    func_01B0AFC0(m);
+}
+
+static __inline__ void play_sound(void *sound, int delay)
+{
+    Word m[2];
+    m[0].p = sound;
+    m[1].i = delay;
+    func_01B0AF88(m);
+}
+
+static __inline__ void start_particles(void *node, void *parent, void *transform, void *resource, void *data, int index)
+{
+    Word m[6];
+    m[0].p = node;
+    m[1].p = parent;
+    m[2].p = transform;
+    m[3].p = resource;
+    m[4].p = data;
+    m[5].i = index;
+    func_01B0B830(m);
+}
+
+static __inline__ void start_transform(void *node, void *parent, void *data, void *position, void *rotation, void *scale)
+{
+    void *m[6];
+    m[0] = node;
+    m[1] = parent;
+    m[2] = data;
+    m[3] = position;
+    m[4] = rotation;
+    m[5] = scale;
+    func_01B096D0(m);
+}
+
+static __inline__ void fade_light(Fade *fade, int mode, float rate)
+{
+    Word m[4];
+    m[0].p = fade;
+    m[1].i = mode;
+    m[2].f = rate;
+    func_01B072F0(m);
+}
+
+static __inline__ void restore_light(Fade *fade, int mode, float rate, float threshold)
+{
+    Word m[4];
+    m[0].p = fade;
+    m[1].i = mode;
+    m[2].f = rate;
+    m[3].f = threshold;
+    func_01B073D0(m);
+}
+
+static __inline__ void start_color(ColorTransition *transition, float step, int repetitions)
+{
+    Word m[3];
+    m[0].p = transition;
+    m[1].f = step;
+    m[2].i = repetitions;
+    func_01B02D98(m);
+}
+
+static __inline__ void calc_center(float *dst)
+{
+    float pos[4];
+    float sum[4];
+    float origin[4];
+    s32 i;
+    s32 n;
+
+    n = 0;
+    func_002DD0B0(origin, D_01B00850);
+    sum[0] = 0.0f;
+    sum[1] = 0.0f;
+    sum[2] = 0.0f;
+    sum[3] = 1.0f;
+    for (i = 0; i < D_01B00714; i++) {
+        if (MsEffectGetTargetFlag(D_01B00720[i])) {
+            MsGetChrBtlPos(D_01B00720[i], pos);
+            OVL_VEC3_OP("vsub", pos, pos, origin);
+            OVL_VEC3_OP("vadd", sum, sum, pos);
+            n++;
+        }
+    }
+    {
+        float inv = 1.0f / n;
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
+    }
+    OVL_VEC3_OP("vadd", dst, origin, pos);
+    dst[3] = 1.0f;
+}
+
 void func_01B01E68(Update *u)
 {
     Controller *s = u->controller;
-    Message msg;
-    float pos[4] __attribute__((aligned(16))), sum[4] __attribute__((aligned(16))),
-        origin[4] __attribute__((aligned(16)));
-    int i, j, n, accepted;
-    float scale;
+    int i, j, n;
     u8 *actors;
-    void *release;
 again:
     switch (s->state) {
     case 0:
-        msg.group.object = &D_01B00C10;
-        msg.group.parent = D_01B00AE8;
-        msg.group.targetSelector = D_01B0070C;
-        msg.group.context = 0;
-        msg.group.flags = 1;
-        func_01B02E70(&msg.group);
-        msg.node.object = &D_01B012B0;
-        msg.node.parent = D_01B00AE8;
-        func_01B07E78(&msg.node);
-        func_002DD0B0(origin, D_01B00850);
-        sum[0] = 0;
-        sum[1] = 0;
-        sum[2] = 0;
-        sum[3] = 1;
-        accepted = 0;
-        for (i = 0; i < D_01B00714; ++i) {
-            if (MsEffectGetTargetFlag(D_01B00720[i])) {
-                MsGetChrBtlPos(D_01B00720[i], pos);
-                OVL_VEC3_OP("vsub", pos, pos, origin);
-                OVL_VEC3_OP("vadd", sum, sum, pos);
-                ++accepted;
-            }
-        }
-        scale = 1.0f / accepted;
-        VU0_LQC2(31, 0, sum);
-        VU0_LQC2(29, 0, pos);
-        VU0_QMTC2(30, scale);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, pos);
-        OVL_VEC3_OP("vadd", D_01B012B0.value, origin, pos);
-        D_01B012B0.value[3] = 1;
-        msg.sound.object = &D_01B00B28;
-        msg.sound.parent = D_01B00AE8;
-        msg.sound.frame = &D_01B008C0;
-        msg.sound.position = &D_01B012B0;
-        msg.sound.resource = D_01B00708;
-        msg.sound.index = 0;
-        func_01B0AFC0(&msg.sound);
-        D_01B00B28.flags |= 6;
-        msg.start.object = &D_01B00B28;
-        msg.start.delay = 0;
-        func_01B0AF88(&msg.start);
-        msg.node.object = &D_01B011B0;
-        msg.node.parent = D_01B00B08;
-        func_01B071C0(&msg.node);
+        start_group(&D_01B00C10, D_01B00AE8, D_01B0070C, 0, 1);
+        call_func_01B07E78(&D_01B012B0[0], D_01B00AE8);
+        calc_center(D_01B012B0[0].value);
+        start_sound(&D_01B00B28[0], D_01B00AE8, &D_01B008C0, &D_01B012B0[0], D_01B00708, 0);
+        D_01B00B28[0].flags |= 6;
+        play_sound(&D_01B00B28[0], 0);
+        call_func_01B071C0(&D_01B011B0, D_01B00B08);
         D_01B011B0.currentColor[0] = 1;
         D_01B011B0.targetColor[3] = 1;
         D_01B011B0.targetColor[2] = 1;
@@ -170,22 +223,14 @@ again:
         D_01B011B0.currentColor[3] = 1;
         D_01B011B0.currentColor[2] = 1;
         D_01B011B0.currentColor[1] = 1;
-        msg.node.object = &D_01B01150;
-        msg.node.parent = D_01B00B08;
-        func_01B02B40(&msg.node);
+        call_func_01B02B40(&D_01B01150, D_01B00B08);
         s->state = 10;
         /* fall through */
     case 10:
         s->state = 40;
         goto again;
     case 40:
-        msg.particle.object = &D_01B01460;
-        msg.particle.parent = D_01B00B08;
-        msg.particle.transform = &D_01B008C0;
-        msg.particle.resource = D_01B0DBFC;
-        msg.particle.data = D_01B0DBD0;
-        msg.particle.index = 2;
-        func_01B0B830(&msg.particle);
+        start_particles(&D_01B01460[0], D_01B00B08, &D_01B008C0, D_01B0DBFC, D_01B0DBD0, 2);
         s->frame = 0;
         s->state++;
         break;
@@ -195,10 +240,7 @@ again:
         D_01B011B0.targetAmbient[3] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[1] =
             D_01B011B0.targetAmbient[0] = 0;
         D_01B011B0.targetColor[2] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[0] = 0;
-        msg.fade.object = &D_01B011B0;
-        msg.fade.mode = 0;
-        msg.fade.rate = 0.05f;
-        func_01B072F0(&msg.fade);
+        fade_light(&D_01B011B0, 0, 0.05f);
         s->hiddenCount = 0;
         actors = MsGetBattleList(16, &n);
         for (i = 0; i < n; ++i) {
@@ -221,42 +263,17 @@ again:
         s->state = 20;
         goto again;
     case 20:
-        msg.node.object = &D_01B01270;
-        msg.node.parent = D_01B00AE8;
-        msg.node.source = &D_01B012B0;
-        func_01B08348(&msg.node);
+        call_func_01B08348(&D_01B01270, D_01B00AE8, &D_01B012B0[0]);
         D_01B01270.offset[0] = 0;
         D_01B01270.offset[1] = -10;
         D_01B01270.offset[2] = 0;
-        msg.node.object = &D_01B012E0;
-        msg.node.parent = D_01B00AE8;
-        func_01B07E78(&msg.node);
-        D_01B012E0.value[0] = D_01B012E0.value[1] = D_01B012E0.value[2] = 1;
-        D_01B012E0.value[3] = 0.56f;
-        msg.transform.object = &D_01B01310;
-        msg.transform.parent = D_01B00AE8;
-        msg.transform.componentData = &D_01B008C0;
-        msg.transform.position = &D_01B01270;
-        msg.transform.rotation = D_01B00890;
-        msg.transform.scale = &D_01B012E0;
-        func_01B096D0(&msg.transform);
-        msg.particle.object = &D_01B01560;
-        msg.particle.parent = D_01B00B08;
-        msg.particle.transform = &D_01B01310;
-        msg.particle.resource = D_01B0DBFC;
-        msg.particle.data = D_01B0DBD0;
-        msg.particle.index = 1;
-        func_01B0B830(&msg.particle);
-        msg.sound.object = &D_01B00B60;
-        msg.sound.parent = D_01B00AE8;
-        msg.sound.frame = &D_01B01310;
-        msg.sound.position = D_01B00830;
-        msg.sound.resource = D_01B00708;
-        msg.sound.index = 2;
-        func_01B0AFC0(&msg.sound);
-        msg.start.object = &D_01B00B60;
-        msg.start.delay = 0;
-        func_01B0AF88(&msg.start);
+        call_func_01B07E78(&D_01B012B0[1], D_01B00AE8);
+        D_01B012B0[1].value[0] = D_01B012B0[1].value[1] = D_01B012B0[1].value[2] = 1;
+        D_01B012B0[1].value[3] = 0.56f;
+        start_transform(&D_01B01310, D_01B00AE8, &D_01B008C0, &D_01B01270, D_01B00890, &D_01B012B0[1]);
+        start_particles(&D_01B01460[1], D_01B00B08, &D_01B01310, D_01B0DBFC, D_01B0DBD0, 1);
+        start_sound(&D_01B00B28[1], D_01B00AE8, &D_01B01310, D_01B00830, D_01B00708, 2);
+        play_sound(&D_01B00B28[1], 0);
         s->frame = 0;
         s->state++;
         break;
@@ -267,41 +284,16 @@ again:
         }
         break;
     case 30:
-        msg.sound.object = &D_01B00B98;
-        msg.sound.parent = D_01B00AE8;
-        msg.sound.frame = &D_01B01310;
-        msg.sound.position = D_01B00830;
-        msg.sound.resource = D_01B00708;
-        msg.sound.index = 1;
-        func_01B0AFC0(&msg.sound);
-        msg.start.object = &D_01B00B98;
-        msg.start.delay = 0;
-        func_01B0AF88(&msg.start);
-        msg.sound.object = &D_01B00BD0;
-        msg.sound.parent = D_01B00AE8;
-        msg.sound.frame = &D_01B01310;
-        msg.sound.position = D_01B00830;
-        msg.sound.resource = D_01B00708;
-        msg.sound.index = 3;
-        func_01B0AFC0(&msg.sound);
-        msg.start.object = &D_01B00BD0;
-        msg.start.delay = 0;
-        func_01B0AF88(&msg.start);
-        msg.particle.object = &D_01B01660;
-        msg.particle.parent = D_01B00B08;
-        msg.particle.transform = &D_01B01310;
-        msg.particle.resource = D_01B0DBFC;
-        msg.particle.data = D_01B0DBD0;
-        msg.particle.index = 0;
-        func_01B0B830(&msg.particle);
+        start_sound(&D_01B00B28[2], D_01B00AE8, &D_01B01310, D_01B00830, D_01B00708, 1);
+        play_sound(&D_01B00B28[2], 0);
+        start_sound(&D_01B00B28[3], D_01B00AE8, &D_01B01310, D_01B00830, D_01B00708, 3);
+        play_sound(&D_01B00B28[3], 0);
+        start_particles(&D_01B01460[2], D_01B00B08, &D_01B01310, D_01B0DBFC, D_01B0DBD0, 0);
         D_01B01150.current.r = D_01B01150.current.g = D_01B01150.current.b = 255;
         D_01B01150.current.a = 128;
         D_01B01150.target.r = D_01B01150.target.g = D_01B01150.target.b = 0;
         D_01B01150.target.a = 128;
-        msg.color.transition = &D_01B01150;
-        msg.color.step = 0.05f;
-        msg.color.repetitions = 1;
-        func_01B02D98(&msg.color);
+        start_color(&D_01B01150, 0.05f, 1);
         s->frame = 0;
         s->state++;
         break;
@@ -332,16 +324,11 @@ again:
         D_01B011B0.targetAmbient[3] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[1] =
             D_01B011B0.targetAmbient[0] = 1;
         D_01B011B0.targetColor[2] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[0] = 1;
-        msg.fade.object = &D_01B011B0;
-        msg.fade.mode = 0;
-        msg.fade.rate = 0.05f;
-        msg.fade.threshold = 1;
-        func_01B073D0(&msg.fade);
+        restore_light(&D_01B011B0, 0, 0.05f, 1);
         s->state = 10000;
         goto again;
     case 10000:
-        release = u->node;
-        func_01B0C888(&release);
+        call_func_01B0C888(u->node);
         break;
     }
     s->frame = (s32)((u32)s->frame + 1U);
