@@ -517,13 +517,13 @@ again:
         for (i = 0; i < 20; i++)
             func_01B07730(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
         p->pulse.finalX = 5.0f;
-        p->pulse.target = w->pulseTarget;
         p->pulse.initialX = 2.0f;
-        p->pulse.finalY = 14.0f;
         p->pulse.initialY = 6.0f;
+        p->pulse.finalY = 14.0f;
         p->pulse.initialGain = 1.0f;
-        a.pulse.finalGain = 0.0f;
+        a.pulse.target = w->pulseTarget;
         p->pulse.duration = 20.0f;
+        a.pulse.finalGain = 0.0f;
         a.pulse.flags = 0;
         func_01B0B758(&p->pulse);
         w->stage++;
