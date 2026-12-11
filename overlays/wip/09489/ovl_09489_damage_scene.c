@@ -238,16 +238,15 @@ again:
         D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetAmbient[0] = D_01B00B40.targetAmbient[1] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[3] = 0;
         fade_light(&D_01B00B40, 0, 0.05f);
         {
-            TargetGroup *group = &D_01B00C00;
             int listCount;
             u8 *list;
             Target *entries;
             int k;
             s->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
-            entries = group->targets;
+            entries = targets->targets;
             for (k = 0; k < listCount; k++, list++) {
-                for (j = 0; j < group->count; j++)
+                for (j = 0; j < targets->count; j++)
                     if (entries[j].actor == *list)
                         goto nextActor;
                 MsSetChrTransparent(*list, 0.0f, 15);
@@ -293,9 +292,10 @@ again:
     case 10: {
         /* MsGetDamageInfo writes all three summaries here; only its hit count is used. */
         int unused;
+        int k;
         s->remaining = MsGetDamageInfo(D_01B00724, targets->targets[0].actor, &unused, &unused, &unused);
-        for (i = 5; i >= 0; i--)
-            s->effects[i].state = 255;
+        for (k = 5; k >= 0; k--)
+            s->effects[k].state = 255;
         s->emitted = 0;
         s->delay = 0;
         s->state++;
@@ -313,8 +313,12 @@ again:
         D_01B01210.target.r = D_01B01210.target.g = D_01B01210.target.b = 0;
         D_01B01210.target.a = 128;
         start_color(&D_01B01210, 0.05f, 1);
-        func_01B030F0(&s->effects[j], targets, D_01B01140[0].value, s->emitted == 0,
-                      (func_001ACED8() - 0.99f) * 0.4f + 0.8f);
+        {
+            DamageEffect *effect = &s->effects[j];
+            float *center = D_01B01140[0].value;
+            float scale = (func_001ACED8() - 0.99f) * 0.4f + 0.8f;
+            func_01B030F0(effect, targets, center, s->emitted == 0, scale);
+        }
         s->remaining--;
         s->emitted++;
         if (s->remaining == 0) {
