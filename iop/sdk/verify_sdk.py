@@ -8,9 +8,11 @@ Each module lives in iop/sdk/<module>/ with a module.json:
       "units": [                          # link order of .text
         {"src": "eesync.c"},              # C, compiled with iop-gcc 2.8.1 -O2 -G0, assembled with gas 2.9.1 -g
         {"src": "tables.S"},              # assembly (export/import tables), run through cpp
-        {"incbin": ["0x100", "0x180"]}    # not yet decompiled: original .text bytes
+        {"incbin": ["0x100", "0x180"]},   # not yet decompiled: original .text bytes
+        {"src": "x.c", "cflags": ["-O2", "-G0", "-fexceptions"], "asflags": ["-G8"]}  # per unit compiler/assembler flags
       ],
       "align": 16,                        # optional: align .text/.rodata of every unit (most modules need it)
+      "align_data": 16,                   # optional: align .data/.bss of every unit as well
       "names": {"ioman_4": "open"}        # import stub names for tables generated with --gen-tables
     }
 
@@ -197,14 +199,14 @@ def hi16_ok(obj) -> bool:
     return True
 
 
-def assemble(src, obj):
+def assemble(src, obj, asflags=()):
     # Our gas 2.9.1 build with -g sometimes corrupts the lui of a relaxed `lw reg,sym(reg)` macro (the word gets
     # the opcode of the load). It depends on the heap layout, which the length of the output path changes.
     # Detect it and assemble again under a longer name.
     obj = Path(obj)
     for pad in range(16):
         tmp = obj.with_name(obj.stem + "_" * pad + ".o")
-        run([IOP_AS, *ASFLAGS, src, "-o", tmp])
+        run([IOP_AS, *ASFLAGS, *asflags, src, "-o", tmp])
         if hi16_ok(tmp):
             break
     else:
@@ -234,10 +236,10 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     for k, u in enumerate(mod["units"]):
         if "incbin" in u:
             a, b = (int(x, 0) for x in u["incbin"])
-            raw = odir / f"inc{k}.bin"
-            raw.write_bytes(otext[a:b])
             s = odir / f"inc{k}.s"
-            s.write_text(f'    .text\n    .incbin "{raw}"\n')
+            # gas 2.9.1 has no .incbin
+            words = struct.unpack_from(f"<{(b - a) // 4}I", otext, a)
+            s.write_text("    .text\n" + "".join(f"    .word 0x{w:08x}\n" for w in words))
             o = odir / f"inc{k}.o"
             assemble(s, o)
             objs.append((o, f"incbin {u['incbin'][0]}..{u['incbin'][1]}"))
@@ -250,22 +252,24 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
         else:
             s = odir / (src.stem + ".pp.s")
             run(["cpp", "-P", f"-I{mdir}", src, "-o", s])
-        assemble(s, o)
+        assemble(s, o, u.get("asflags", ()))
         objs.append((o, u["src"]))
 
     sec = {n: orig.sec[n]["addr"] for n in (".rodata", ".data", ".bss") if n in orig.sec}
     # "align": 16 in module.json: Sony's objects had 16-byte aligned .text and .rodata
     al = f". = ALIGN({mod['align']}); " if mod.get("align") else ""
+    # "align_data": 16: the same for .data and .bss (HDD.IRX)
+    ald = f". = ALIGN({mod['align_data']}); " if mod.get("align_data") else ""
     ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {al}{o}(.text)" for o, _ in objs] + [f"    {al}", "  }"]
     for n in (".rodata", ".data"):
         if n in sec:
-            a2 = al if n == ".rodata" else ""
+            a2 = al if n == ".rodata" else ald
             ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{a2}{o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
     if ".sbss" in orig.sec:
         # Sony's link (default -G8) moved common symbols of up to 8 bytes to .sbss; modern ld does the same
         ld.append(f"  .sbss 0x{orig.sec['.sbss']['addr']:x} : {{ *(.sbss .scommon) }}")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {al}}}")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{ald}{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {al}}}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"

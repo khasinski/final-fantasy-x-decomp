@@ -1,0 +1,89 @@
+{
+  "module": "HDD.IRX",
+  "align": 16,
+  "align_data": 16,
+  "units": [
+    {
+      "src": "psii.S"
+    },
+    {
+      "src": "hdd.c"
+    },
+    {
+      "src": "list.c"
+    },
+    {
+      "src": "cache.c"
+    },
+    {
+      "src": "password.c"
+    },
+    {
+      "src": "journal.c"
+    },
+    {
+      "src": "apa.c"
+    },
+    {
+      "src": "misc.c"
+    },
+    {
+      "src": "free.c"
+    },
+    {
+      "src": "tables.S"
+    },
+    {
+      "src": "../libgcc/_main.c",
+      "cflags": [
+        "-O2",
+        "-G0",
+        "-fexceptions"
+      ]
+    },
+    {
+      "src": "../libgcc/_ctors.c",
+      "cflags": [
+        "-O2",
+        "-G0",
+        "-fexceptions"
+      ],
+      "asflags": [
+        "-G8"
+      ]
+    }
+  ],
+  "names": {
+    "stdio_4": "printf",
+    "sysclib_11": "memcmp",
+    "sysclib_12": "memcpy",
+    "sysclib_14": "memset",
+    "sysclib_21": "strchr",
+    "sysclib_22": "strcmp",
+    "sysclib_23": "strcpy",
+    "sysclib_27": "strlen",
+    "sysclib_29": "strncmp",
+    "sysclib_30": "strncpy",
+    "sysclib_32": "strrchr",
+    "sysclib_36": "strtol",
+    "thsemap_4": "CreateSema",
+    "thsemap_5": "DeleteSema",
+    "thsemap_6": "SignalSema",
+    "thsemap_8": "WaitSema",
+    "intrman_8": "CpuDisableIntr",
+    "intrman_9": "CpuEnableIntr",
+    "sysmem_4": "AllocSysMemory",
+    "ioman_20": "AddDrv",
+    "ioman_21": "DelDrv",
+    "cdvdman_22": "sceCdRI",
+    "cdvdman_24": "sceCdReadClock",
+    "dev9_6": "dev9Shutdown",
+    "atad_4": "ata_get_devinfo",
+    "atad_6": "ata_io_start",
+    "atad_7": "ata_io_finish",
+    "atad_9": "ata_device_sector_io",
+    "atad_11": "ata_device_sce_sec_unlock",
+    "atad_13": "ata_device_idle",
+    "atad_15": "ata_device_smart_return_status"
+  }
+}
