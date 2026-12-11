@@ -61,7 +61,7 @@ extern void func_002DD0B0(void *, void *), func_001E4C30(int, float);
 extern int MsEffectGetTargetFlag(int);
 extern void MsGetChrBtlPos(int, float *);
 extern u8 *MsGetBattleList(int, int *);
-extern void MsSetChrTransparent(int, int, float);
+extern int MsSetChrTransparent(int id, float f, int b);
 extern int func_001C5E90(int, int, int);
 extern void func_01B02D68(void *), func_01B07D70(void *), func_01B070B8(void *),
     func_01B0A7E8(void *), func_01B0A7B0(void *), func_01B08EF8(void *),
@@ -213,7 +213,7 @@ dispatch:
                 for (j = 0; j < group->count; j++)
                     if (targets[j].actor == *list)
                         goto nextActor;
-                MsSetChrTransparent(*list, 25, 0.0f);
+                MsSetChrTransparent(*list, 0.0f, 25);
                 scene->hidden[scene->hiddenCount] = *list;
                 scene->hiddenCount++;
 nextActor:;
@@ -247,7 +247,7 @@ nextActor:;
     case 61:
         if (scene->frame >= 80) {
             for (i = 0; i < scene->hiddenCount; i++)
-                MsSetChrTransparent(scene->hidden[i], 15, 1.0f);
+                MsSetChrTransparent(scene->hidden[i], 1.0f, 15);
             func_001C5E90(D_01B00738, -5, 0);
             scene->state++;
             scene->frame = 0;
