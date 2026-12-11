@@ -12,7 +12,8 @@ Each module lives in iop/sdk/<module>/ with a module.json:
       ],
       "names": {"ioman_4": "open"},       # import stub names for tables generated with --gen-tables
       "align": 16                         # optional: pad every unit's sections to this boundary (Sony's objects
-    }                                     # have 16-byte aligned sections; ours are 4-byte aligned)
+    }                                     # have 16-byte aligned sections; ours are 4-byte aligned); a unit may
+                                          # override it with its own "align"
 
 The modules are relocatable ELFs linked at 0, so linking the units at the original
 section addresses reproduces the stored bytes (addends are kept in place). The
@@ -154,6 +155,8 @@ def gen_tables(name: str, start: int, names: dict[str, str]) -> str:
                     tgt = words[i]
                     if (i * 4) not in rel:
                         sym = f"0x{tgt:x}"
+                    elif f"{lib}_exp_{k}" in names:
+                        sym = names[f"{lib}_exp_{k}"]
                     elif tgt >= start:
                         sym = f"exp_{tgt:x}"
                     else:
@@ -232,27 +235,30 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     sec = {n: orig.sec[n]["addr"] for n in (".rodata", ".data", ".sbss", ".bss") if n in orig.sec}
     align = mod.get("align", 0)
     pad = f". = ALIGN({align}); " if align else ""
-    ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {pad}{o}(.text)" for o, _ in objs] + [f"  {pad}}}"]
+    pads = [f". = ALIGN({u.get('align', align)}); " if u.get("align", align) else "" for u in mod["units"]]
+    objp = list(zip(pads, (o for o, _ in objs)))
+    ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {p}{o}(.text)" for p, o in objp] + [f"  {pad}}}"]
     for n in (".rodata", ".data"):
         if n in sec:
-            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{pad}{o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
+            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{p}{o}({n})" for p, o in objp) + " . = ALIGN(16); }")
     if ".sbss" in sec:
         ld.append(f"  .sbss 0x{sec['.sbss']:x} : {{ " + " ".join(f"{o}(.sbss .scommon)" for o, _ in objs) + " }")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{pad}{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {pad}}}")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{p}{o}(.sbss .bss COMMON .scommon)" for p, o in objp) + f" {pad}}}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"
     ldp.write_text("\n".join(ld) + "\n")
     elf_path = odir / f"{name}.elf"
-    run(["mipsel-linux-gnu-ld", "-EL", "--emit-relocs", "-T", ldp, "-o", elf_path, *[o for o, _ in objs]])
+    run(["mipsel-linux-gnu-ld", "-EL", "--emit-relocs", "--no-check-sections", "-T", ldp, "-o", elf_path, *[o for o, _ in objs]])
     linked = Elf(elf_path.read_bytes())
     # unit ranges from the symbol-free layout: sizes of each object's .text, in order
     ranges, pos = [], 0
-    for o, label in objs:
+    for (o, label), u in zip(objs, mod["units"]):
         sz = Elf(Path(o).read_bytes()).sec.get(".text", {}).get("size", 0)
-        if align:
-            pos = (pos + align - 1) & -align
+        ua = u.get("align", align)
+        if ua:
+            pos = (pos + ua - 1) & -ua
         ranges.append((pos, pos + sz, label))
         pos += sz
     return linked, ranges
