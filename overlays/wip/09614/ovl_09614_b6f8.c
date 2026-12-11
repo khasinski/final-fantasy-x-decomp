@@ -324,11 +324,11 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         m8->vectorCommand.vector = work.withVector.vector;
         work.withVector.command.vectorCommand.object = p43b0;
         func_01B10550(&m8->vectorCommand);
+        ((CameraPosition *)m8)->position = work.withVector.vector;
         work.withVector.vector[0] = 10.0f;
         work.withVector.vector[1] = 0.0f;
         work.withVector.vector[2] = 0.0f;
         work.withVector.command.cameraPosition.object = p43b0;
-        work.withVector.command.cameraPosition.position = work.withVector.vector;
         func_01B107B0(&m8->cameraPosition);
         list = MsGetBattleList(0x10, &cntA4);
         if (cntBC < cntA4) {
