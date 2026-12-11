@@ -3,7 +3,7 @@
  * reflection from the rotated normals. All three share the projected XYZ.
  * The including file defines DRAW_THREE_PASS_MESH, GET_VIEW, EFFECT, TEXTURES and MESH_EFFECT_TYPE. */
 #include "vu0.h"
-#include "../three_pass_mesh_state.h"
+#include "three_pass_mesh_state.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
@@ -195,12 +195,14 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
         tex = ((unsigned long)g->tex0[1] << 32) | g->tex0[0];
         /* Bank parity restarts per group and counts culled triangles as well. */
         if (g->kind == 3) {
-            /* DEBT(ORDER): widening the blend factor once per group keeps the 64-bit value in a
-               low-numbered pseudo, closer to retail's spill-slot order. */
-            wide = blend;
             for (j = 0; j < g->count; j++, face++) {
-                base = (Qword *)(j & 1 ? 0x70002000 : 0x70000000);
-                p = base;
+                /* Widened per triangle: GCSE then keeps the 64-bit blend unshifted across the loop. */
+                wide = blend;
+                if ((j & 1) == 0)
+                    p = (Qword *)0x70000000;
+                else
+                    p = (Qword *)0x70002000;
+                base = p;
                 p->q = 0;
                 p->w[0] = 0x70000024;
                 p++;
@@ -237,6 +239,18 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 VERTEX(0)
                 VERTEX(1)
                 VERTEX(2)
+                {
+                    /* DEBT(FAKE): a dead cycle that flow deletes before register allocation. Its six
+                       insns grow GCSE's expression hash table to retail's size, which orders the PRE
+                       reaching registers (and so the spill slots) as retail does. */
+                    int d1, d2, d3, d4, d5, d6;
+                    d1 = d2 ^ j;
+                    d2 = d1 + left;
+                    d3 = d4 ^ j;
+                    d4 = d3 + left;
+                    d5 = d6 ^ j;
+                    d6 = d5 + left;
+                }
                 if (!func_002DD9F8(projected[0], projected[1], projected[2])) {
                     func_002DA610(0, 0);
                     func_002DBA28(ch, (u32)base | 0x80000000);

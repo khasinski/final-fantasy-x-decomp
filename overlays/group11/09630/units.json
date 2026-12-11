@@ -412,5 +412,32 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09630_draw_three_pass_mesh.c",
+    "containers": [
+      9630
+    ],
+    "text_start": "0x01B01840",
+    "text_end": "0x01B02538",
+    "functions": 1,
+    "discovered_code_bytes": 3320,
+    "syms": {
+      "func_01B09430": "0x01B09430",
+      "D_01B0C0B0": "0x01B0C0B0",
+      "D_01B11810": "0x01B11810"
+    },
+    "container_layouts": [
+      {
+        "cid": 9630,
+        "text_start": "0x01B01840",
+        "text_end": "0x01B02538",
+        "syms": {
+          "func_01B09430": "0x01B09430",
+          "D_01B0C0B0": "0x01B0C0B0",
+          "D_01B11810": "0x01B11810"
+        }
+      }
+    ]
   }
 ]

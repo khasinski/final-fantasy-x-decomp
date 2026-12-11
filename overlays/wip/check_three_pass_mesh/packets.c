@@ -19,9 +19,9 @@ static void vu_op(const char *op);
 #define VU0_SQC2(n, o, p) memcpy((char *)(p) + o, vf[n], 16)
 #define VU0_QMTC2(n, b) memcpy(&vf[n][0], &(b), 4)
 #ifdef TEST_09630
-#include "../09630/ovl_09630_draw_three_pass_mesh.c"
+#include "../../group11/09630/ovl_09630_draw_three_pass_mesh.c"
 #else
-#include "../09206/ovl_09206_draw_three_pass_mesh.c"
+#include "../../group11/09206/ovl_09206_draw_three_pass_mesh.c"
 #endif
 static MESH_EFFECT_TYPE fx;
 MESH_EFFECT_TYPE *EFFECT = &fx;
