@@ -77,7 +77,7 @@ extern void func_01B10F60(void *);
 extern void func_01B11078(void *);
 extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B13E88(ModelLightInit *);
-extern void func_01B13FB8(void *);
+extern void func_01B13FB8(LightFadeSetup *);
 extern void func_01B14B40(void *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B156A8(void *);
@@ -95,7 +95,6 @@ typedef union {
     SceneTranslationInit translation;
 } AttachmentMessage;
 
-typedef struct { void *p0; void *p4; float f8; } MsgF1;
 extern void func_01B0D728(TargetGroupInit *);
 
 static inline void set_translation(SceneTranslation *node, float x, float y, float z) {
@@ -181,13 +180,13 @@ static inline void initModelLight(ModelLight *object, struct P6Node *parent) {
     message.parent = parent;
     func_01B13E88(&message);
 }
-static inline void call_13fb8(void *p0, void *p4, float f8) {
-    MsgF1 message;
-    MsgF1 *mp = &message;
-    message.p4 = p4;
-    mp->f8 = f8;
-    message.p0 = p0;
-    func_01B13FB8(mp);
+static inline void start_light_fade(ModelLight *object, float rate) {
+    LightFadeSetup message;
+    message.object = object;
+    /* DEBT(TYPE): Clear the mode through a float view so the store stays ordered after the light color stores. */
+    *(float *)&message.mode = 0.0f;
+    message.rate = rate;
+    func_01B13FB8(&message);
 }
 static inline void initialize_target_group(TargetGroup *group, void *parent, s32 sourceId, s32 groupArg, u8 flags, float heightOffset) {
     TargetGroupInit message;
@@ -393,7 +392,7 @@ void func_01B0B008(ArgB008 *s0)
         p6d40->color[2] = 0.5f;
         p6d40->color[1] = 0.5f;
         p6d40->color[0] = 0.5f;
-        call_13fb8(p6d40, 0, 1.0f);
+        start_light_fade(p6d40, 1.0f);
         initialize_target_group(p5450, D_01B00D20, D_01B0090C, 0, 0, -112.0f);
         func_01B0ACA8(D_01B09BD8, p5450);
         call_0d3c0(p6e00, D_01B00D20, p5450);
