@@ -265,7 +265,7 @@ again:
         start_collection(c, D_01B009A8, D_01B005D0, 16);
         list = MsGetTargetList(D_01B005D0, &count);
         w->count = 0;
-        for (i = 0; i < c->count; i++) {
+        for (i = 0; i < c->count; i++, list++) {
             show_actor(&c->actors[i], 255);
             /* The scan compares every slot against the cursor's byte, and the cursor moves once per actor. */
             for (j = 0; j < count; j++) {
@@ -275,7 +275,6 @@ again:
                     break;
                 }
             }
-            list++;
         }
         start_camera(D_01B010A0, D_01B009A8, 21, 0);
         call_func_01B05430(D_01B00F78, D_01B009A8);
