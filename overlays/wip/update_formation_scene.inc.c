@@ -679,9 +679,8 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_START_EFFECT(SCENE_FORMATION_PARTICLES, 5, 0, ground, 0, 0, 0, 0, 0.195998f, 0.195998f,
                                0.195998f);
             SCENE_SET_MOTION(&SCENE_PARTY[1], 197);
-            SCENE_FLIGHT_STEP = 0;
+            SCENE_FLIGHT_ARMED = SCENE_FLIGHT_STEP = 0;
             SCENE_FLIGHT_ELAPSED = -1;
-            SCENE_FLIGHT_ARMED = 0;
         }
         if (!D_006A3BC4) {
             a = &SCENE_PARTY[1];
