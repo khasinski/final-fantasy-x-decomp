@@ -151,7 +151,7 @@ static inline void freeParticle(u8 *obj)
     { \
         D_006A3924 = SCENE_PARTICLE_ENV; \
         _pppAllFreePObject(obj); \
-        *(u16 *)((u8 *)(obj) + 0x1e) = 0; \
+        ((u16 *)(obj))[15] = 0; \
     }
 #define centerEffect(obj, effect, scale) \
     SCENE_START_EFFECT(obj, effect, 0, formationCenter[0], 0, 0, 0, 0, scale, scale, scale)
