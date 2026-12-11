@@ -96,8 +96,11 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
     Emitter *e;
     P6Node *parent = it->cur, *child;
     TrailQuery query;
+    P6Vec unusedQ[3];
     Matrix world;
+    P6Vec unusedW[6];
     P6Vec position, tip;
+    P6Vec unusedT;
     ModelDraw modelDraw;
     union {
         P6Iter visit;
@@ -159,7 +162,10 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         func_002DD0B0(matrices.effect[3], &position);
         func_002DCE38(matrices.effect, D_01B00A00, matrices.effect);
         m = e->model;
-        modelDraw.flags = (m->flags & 1) ? 128 : 0;
+        if (m->flags & 1)
+            modelDraw.flags = 128;
+        else
+            modelDraw.flags = 0;
         if (!(m->flags & 2))
             modelDraw.flags |= 16;
         modelDraw.material = m->material;
