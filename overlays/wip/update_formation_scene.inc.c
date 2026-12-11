@@ -517,8 +517,10 @@ int UPDATE_FORMATION_SCENE(void)
                 for (n = 0; n < SCENE_ACTOR_COUNT; n++, a++)
                     a->scaledRadius = a->radius * root;
             }
-            if ((s16)SCENE_GATHER_FRAME >= 320)
-                SCENE_STATE = 6;
+            if ((s16)SCENE_GATHER_FRAME >= 320) {
+                next = 6;
+                goto finish_state;
+            }
         }
         break;
     }
@@ -1278,8 +1280,11 @@ int UPDATE_FORMATION_SCENE(void)
                 SCENE_FADE_FRAME++;
             } else
                 SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
-            if ((s16)++SCENE_FINALE_FRAME >= 160)
-                SCENE_STATE = 100;
+            if ((s16)++SCENE_FINALE_FRAME >= 160) {
+                next = 100;
+            finish_state:
+                SCENE_STATE = next;
+            }
         }
         break;
     }
