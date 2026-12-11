@@ -187,7 +187,7 @@ void func_01B05808(Task *task)
 {
     Vec v;
     Args a;
-    void *release[5];
+    void *release0, *release1, *release2, *release3, *release4;
     Work *w = task->work;
     int i, count;
     float depth;
@@ -517,10 +517,10 @@ again:
     }
     case 411:
         if (w->delay < 40) {
-            release[0] = &w->effect;
-            func_01B15C40(&release[0]);
-            release[1] = &w->effect;
-            func_01B15B38(&release[1]);
+            release0 = &w->effect;
+            func_01B15C40(&release0);
+            release1 = &w->effect;
+            func_01B15B38(&release1);
             w->stage++;
         }
     case 412:
@@ -672,12 +672,12 @@ again:
         w->stage = 10001;
     case 10001:
         if (w->delay <= 0) {
-            release[2] = &w->camera;
-            func_01B0C938(&release[2]);
-            release[3] = &w->camera;
-            func_01B0C378(&release[3]);
-            release[4] = task->task;
-            func_01B16B40(&release[4]);
+            release2 = &w->camera;
+            func_01B0C938(&release2);
+            release3 = &w->camera;
+            func_01B0C378(&release3);
+            release4 = task->task;
+            func_01B16B40(&release4);
         }
         break;
     }
