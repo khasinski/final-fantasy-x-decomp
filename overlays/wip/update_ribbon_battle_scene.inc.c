@@ -1,769 +1,836 @@
-/* Scene update shared by overlays 09196 and 09577. Each update advances both clocks and the frame
- * once. */
-typedef unsigned int u32;
+/* Scene update shared by overlays 09196 and 09577: the ribbon battle scene state machine. Each update
+ * advances both clocks and the frame once. Sibling of overlays/group11/09086 func_01B06C38. */
+#include "common.h"
+
 typedef struct {
-    char header[0x20];
-    union {
-        float f[4];
-        int i[4];
-    } v;
-} Node;
+    float f[4];
+} VecF;
+
 typedef struct {
-    char header[0x12c];
-    void *source;
-    char rest[0x1c];
-    unsigned char enabled;
-    char pad14d[3];
-} Transform;
+    s32 w[4];
+} VecI;
+
+/* Scene node: an effect node whose float vector sits at 0x20. */
 typedef struct {
-    char pad[0xe8];
-    unsigned int flags;
-    char tail[0x14];
+    u8 pad00[0x20];
+    VecF v20;
+} NodeF;
+
+/* Rotation/spin node: the vector at 0x20 holds integer angles. */
+typedef struct {
+    u8 pad00[0x20];
+    VecI v20;
+} NodeI;
+
+typedef struct {
+    u8 pad00[0x20];
+    u8 matrix[0x12C - 0x20];
+    void *source; /* 0x12C */
+    u8 pad130[0x14C - 0x130];
+    u8 enabled; /* 0x14C */
+    u8 pad14D[3];
+} Mesh;
+
+typedef struct {
+    u8 pad00[0xE8];
+    u32 flags; /* 0xE8 */
+    u8 padEC[0x100 - 0xEC];
 } Emitter;
+
 typedef struct {
-    char pad[0x20];
-    short priority;
-    char tail[2];
+    u8 pad00[0x27];
+    u8 b27;
+} Draw;
+
+typedef struct {
+    u8 pad00[0x20];
+    s16 priority;
+    u8 pad22[2];
 } RibbonPass;
+
 typedef struct {
-    Node controls[3];
-    Node openingPos[4], openingScale[4], openingGrowth[4], openingRot[4], openingSpin[4];
-    Transform openingTransforms[4];
-    unsigned char openingDraws[4][0x28];
-    Node actorPosition[2], actorDrift[2], actorRot[2];
-    Emitter emitter;
-    char transform[0x150];
-    Node translationNode, scaleNode;
-    char pairEmitters[2][0x100], pairTransforms[2][0x150];
-    Node pairPosition, pairScale;
-    char burstEmitters[8][0x100];
-    Transform burstTransforms[8];
-    Node burstPosition[8], burstScale[8], burstRotation[8];
-    char pad2a00[0x18];
-    u32 state;
-    float elapsed, phaseTime;
-    int count;
-    u32 frame;
+    NodeF n00;                  /* 0x000 */
+    NodeF n30;                  /* 0x030 */
+    NodeI n60;                  /* 0x060 */
+    NodeF a090[4];              /* 0x090 opening position */
+    NodeF a150[4];              /* 0x150 opening scale */
+    NodeF a210[4];              /* 0x210 opening growth */
+    NodeI a2D0[4];              /* 0x2D0 opening rotation */
+    NodeI a390[4];              /* 0x390 opening spin */
+    u8 a450[4][0x150];          /* 0x450 */
+    Draw a990[4];               /* 0x990 */
+    NodeF actorPosition[2];     /* 0xA30 */
+    NodeF actorDrift[2];        /* 0xA90 */
+    NodeI actorRot[2];          /* 0xAF0 */
+    Emitter emitter;            /* 0xB50 */
+    u8 transform[0x150];        /* 0xC50 */
+    NodeF translationNode;      /* 0xDA0 */
+    NodeF scaleNode;            /* 0xDD0 */
+    u8 pairEmitters[2][0x100];  /* 0xE00 */
+    u8 pairTransforms[2][0x150]; /* 0x1000 */
+    NodeF pairPosition;         /* 0x12A0 */
+    NodeF pairScale;            /* 0x12D0 */
+    u8 burstEmitters[8][0x100]; /* 0x1300 */
+    Mesh burstTransforms[8];    /* 0x1B00 */
+    NodeF burstPosition[8];     /* 0x2580 */
+    NodeF burstScale[8];        /* 0x2700 */
+    NodeI burstRotation[8];     /* 0x2880 */
+    u8 pad2A00[0x2A18 - 0x2A00];
+    u32 state;                  /* 0x2A18 */
+    float elapsed;              /* 0x2A1C */
+    float phaseTime;            /* 0x2A20 */
+    s32 count;                  /* 0x2A24 */
+    s32 frame;                  /* 0x2A28 */
 } Scene;
+
 typedef struct {
     void *owner;
     Scene *work;
 } Args;
+
 typedef struct {
-    char pad[0x2c];
+    u8 pad00[0x2C];
     u32 flags;
 } Effect;
+
 typedef struct {
-    Effect *effect;
-    void *resource, *target, *orientation;
-    int index, mode;
-} EffectInit;
+    u8 pad00[0x34];
+    void *link;
+} LinkRoot;
+
 typedef struct {
-    Effect *effect;
-    int mode;
-} EffectMode;
-extern int phase __asm__(SYM_phase);
-extern int model __asm__("D_01B02410");
-extern int indexValue __asm__("D_01B00734");
-extern int character __asm__(SYM_character);
-extern char resource __asm__(SYM_resource);
-extern char p8 __asm__("D_01B008F0");
-extern char pc __asm__("D_01B00860");
-extern char child __asm__("D_01B02840");
+    void *a;
+    void *b;
+    void *c;
+    s16 d;
+    s16 e;
+    void *f;
+} RibbonMsg;
+
+extern s32 phase __asm__(SYM_phase);
+extern s32 model __asm__("D_01B02410");
+extern void *indexValue __asm__("D_01B00734");
+extern s32 character __asm__(SYM_character);
+extern u8 resource[] __asm__(SYM_resource);
+extern u8 p8[] __asm__("D_01B008F0");
+extern NodeF pc __asm__("D_01B00860");
+extern u8 child[] __asm__("D_01B02840");
 extern Effect effect __asm__("D_01B02B38");
 extern float position[4] __asm__("D_01B00BC0");
-extern void bindEffect(int) __asm__("op_et_bindeff");
-extern void motion(int, int, int) __asm__("Ch_SetSysMotion");
-extern void blend(int, int) __asm__("Ch_MotionSetHokan");
-extern void reset(int) __asm__("Ch_ResetMotion");
-extern int poll(int) __asm__("op_oef2_sound_cue_check");
-extern void initEffect(EffectInit *) __asm__(SYM_initEffect);
-extern void modeEffect(EffectMode *) __asm__(SYM_modeEffect);
-extern void closeFirst(void **) __asm__(SYM_closeFirst);
-extern void closeSecond(void **) __asm__(SYM_closeSecond);
-extern void closeOwner(void **) __asm__(SYM_closeOwner);
-extern void sample(int, float *) __asm__("MsGetChrBtlPos");
-
-extern int battleMode(void) __asm__("func_001CE960");
-extern int waitMotion(int) __asm__("Ch_GetWaitMotion");
-extern void *getResource(int, int, int) __asm__("op_oef2_a_get");
-extern void setResource(int, int, void *) __asm__("func_0014D3F0");
 extern Effect opening __asm__("D_01B02A20");
-extern char openingPosition __asm__("D_01B026F0");
-extern int actors[2] __asm__(SYM_actors);
-extern int leadActor __asm__(SYM_leadActor);
-extern int soundOwner __asm__("D_01B00730");
-extern float sourcePosition[4] __asm__("D_01B02440");
-extern float cameraOffset[4] __asm__("D_01B01FB0");
-extern float rotationY __asm__("D_01B02014");
-extern void *cameraLink __asm__("D_01B01F84");
-extern void *cameraTransform __asm__("D_01B0214C");
-extern char cameraRotation __asm__("D_01B02480");
-extern char orgMatrix __asm__("D_01B024D0");
-extern char camera __asm__("D_01B01230");
-extern char cameraBase __asm__("D_01B02600");
-extern char cameraScale __asm__("D_01B00890");
+extern u8 openingPosition[] __asm__("D_01B026F0");
+extern NodeF openingOffset __asm__("D_01B02690");
+extern s32 actors[2] __asm__(SYM_actors);
+extern s32 leadActor __asm__(SYM_leadActor);
+extern s32 soundOwner __asm__("D_01B00730");
+extern NodeF sourceNode __asm__("D_01B02420");
+extern NodeF offsetRoot __asm__("D_01B01F90");
+extern NodeI spinRoot __asm__("D_01B01FF0");
+extern LinkRoot linkARoot __asm__("D_01B01F50");
+extern Mesh linkBRoot __asm__("D_01B02020");
+extern NodeI cameraRotation __asm__("D_01B02480");
+extern u8 orgMatrix[] __asm__("D_01B024D0");
+extern u8 camera[] __asm__("D_01B01230");
+extern u8 cameraBase[] __asm__("D_01B02600");
+extern u8 cameraScale[] __asm__("D_01B00890");
+extern u8 secondCamera[] __asm__("D_01B00E40");
+extern u8 pairBase[] __asm__("D_01B00E10");
+extern u8 baseRotation[] __asm__("D_01B008C0");
+extern float unitScale[4] __asm__("D_01B008B0");
+extern float initialPosition[4] __asm__("D_01B00E00");
+extern float leadPosition[4] __asm__("D_01B020F0");
+extern u8 burstModel[] __asm__("D_01B010E0");
+extern u8 burstModelAlt[] __asm__("D_01B00F90");
+extern Effect effect2 __asm__("D_01B02A58");
+extern Effect effect3 __asm__("D_01B02A90");
 extern Effect effect4 __asm__("D_01B02B00");
 extern Effect effect5 __asm__("D_01B02AC8");
+extern Effect effect6 __asm__("D_01B02B70");
+extern Effect effect7 __asm__("D_01B02BA8");
 extern Effect effect8 __asm__("D_01B02BE0");
 extern Effect effect9 __asm__("D_01B02C18");
-extern char burstModel __asm__("D_01B010E0");
-extern char burstModelAlt __asm__("D_01B00F90");
-extern float unitScale[4] __asm__("D_01B008B0");
+extern u8 emitterManager[] __asm__(SYM_emitterManager);
+extern u8 emitterTable[] __asm__(SYM_emitterTable);
+extern void *emitterResource __asm__(SYM_emitterResource);
+extern NodeF roots[2] __asm__("D_01B01D00");
+extern u8 linksA[2][64] __asm__("D_01B01C50");
+extern u8 linksB[2][64] __asm__("D_01B01EB0");
+extern u8 ribbons[2][60] __asm__("D_01B01BD0");
+extern u8 ribbonData[2][1024] __asm__("D_01B013D0");
+extern RibbonPass passes[2] __asm__("D_01B01380");
+extern u8 otherCharacter __asm__("D_01B00748");
+extern Mesh actorMeshes[2] __asm__("D_01B02170");
+extern Mesh pairMeshes[2] __asm__("D_01B00F90");
+
+extern void bindEffect(s32) __asm__("op_et_bindeff");
+extern void motion(s32, s32, s32) __asm__("Ch_SetSysMotion");
+extern void blend(s32, s32) __asm__("Ch_MotionSetHokan");
+extern void reset(s32) __asm__("Ch_ResetMotion");
+extern s32 poll(s32) __asm__("op_oef2_sound_cue_check");
+extern void sample(s32, float *) __asm__("MsGetChrBtlPos");
+extern s32 battleMode(void) __asm__("func_001CE960");
+extern s32 waitMotion(s32) __asm__("Ch_GetWaitMotion");
+extern void *getResource(void *, s32, s32) __asm__("op_oef2_a_get");
+extern void setResource(s32, s32, void *) __asm__("func_0014D3F0");
 extern float randFloat(void) __asm__("func_001ACED8");
-extern int randInt(void) __asm__("func_001ACEA0");
+extern u32 randInt(void) __asm__("func_001ACEA0");
+extern void visible(s32, s32) __asm__("MsSetChrVisible");
+extern void setMatrix(s32, void *) __asm__("Ch_SetOrgMatrix");
+extern void dispose(s32) __asm__("Ch_Dispose");
+extern void sound(s32, s32, s32, s32) __asm__("func_002D02E8");
+extern void copyVec(void *, void *) __asm__("func_002DD0B0");
+extern void cue(void *, s32, s32) __asm__("op_oef2_stream_cue");
+extern void loadActor(s32, s32) __asm__("ChN_ReadSystemMGRP");
+extern void actorOption(s32, s32) __asm__("func_001108B8");
+extern void actorOption2(s32, s32) __asm__("Ch_EnClip");
+extern void actorOption3(s32, s32) __asm__("func_00110718");
+extern s32 spawnActor(s32) __asm__("func_00102B98");
+extern u8 *listCharacters(s32, s32 *) __asm__("MsGetBattleList");
+
+extern void initEffect(void *) __asm__(SYM_initEffect);
+extern void modeEffect(void *) __asm__(SYM_modeEffect);
+extern void closeFirst(void *) __asm__(SYM_closeFirst);
+extern void closeSecond(void *) __asm__(SYM_closeSecond);
+extern void closeOwner(void *) __asm__(SYM_closeOwner);
 extern void initNode(void *) __asm__(SYM_initNode);
 extern void initRotation(void *) __asm__(SYM_initRotation);
-extern void visible(int, int) __asm__("MsSetChrVisible");
-extern void setMatrix(int, void *) __asm__("Ch_SetOrgMatrix");
-extern void dispose(int) __asm__("Ch_Dispose");
-extern void unlinkTransform(void **) __asm__(SYM_unlinkTransform);
+extern void unlinkTransform(void *) __asm__(SYM_unlinkTransform);
 extern void setupTransform(void *) __asm__(SYM_setupTransform);
-extern void sound(int, int, int, int) __asm__("func_002D02E8");
-extern float offsetY __asm__("D_01B01FB4");
-extern Effect effect7 __asm__("D_01B02BA8");
-extern Effect effect2 __asm__("D_01B02A58");
-extern char emitterManager __asm__(SYM_emitterManager);
-extern char emitterTable __asm__(SYM_emitterTable);
-extern void *emitterResource __asm__(SYM_emitterResource);
-extern void copyVec(float *, float *) __asm__("func_002DD0B0");
-extern void stopEmitter(void **) __asm__(SYM_stopEmitter);
+extern void stopEmitter(void *) __asm__(SYM_stopEmitter);
 extern void makeEmitter(void *) __asm__(SYM_makeEmitter);
-extern void cue(void *, int, int) __asm__("op_oef2_stream_cue");
-typedef struct {
-    void *output, *manager, *transform, *resource, *table;
-    int count;
-} EmitterInit;
-
-static __inline__ void startEffect(Effect *target, void *position, int type) {
-    EffectInit msg;
-    EffectMode mode;
-    msg.effect = target;
-    msg.resource = &resource;
-    msg.target = position;
-    msg.orientation = &pc;
-    msg.index = indexValue;
-    msg.mode = type;
-    initEffect(&msg);
-    target->flags |= 6;
-    mode.effect = target;
-    mode.mode = 0;
-    modeEffect(&mode);
-}
-
-static __inline__ void createEmitter(void *out, void *transform, int mode) {
-    EmitterInit msg;
-    msg.output = out;
-    msg.manager = &emitterManager;
-    msg.transform = transform;
-    msg.resource = emitterResource;
-    msg.table = &emitterTable;
-    msg.count = mode;
-    makeEmitter(&msg);
-}
-
-static __inline__ void initChild(void (*init)(void *), void *child, void *parent) {
-    void *record[2] = {child, parent};
-    init(record);
-}
-
-static __inline__ void burst(Scene *w, int create) {
-    int i;
-    Node *pos, *scale, *rotation;
-    void *node;
-    void *record[6];
-    if (w->count <= 0 || !(w->phaseTime >= 0.1f))
-        return;
-    i = --w->count;
-    w->phaseTime = 0;
-    pos = &w->burstPosition[i];
-    scale = &w->burstScale[i];
-    rotation = &w->burstRotation[i];
-    if (create)
-        initChild(initNode, pos, &resource);
-    pos->v.f[0] = 0;
-    pos->v.f[1] = 0;
-    pos->v.f[2] = i * 18.0f + 70.0f;
-    pos->v.f[3] = 1;
-    if (create)
-        initChild(initNode, scale, &resource);
-    copyVec(scale->v.f, unitScale);
-    scale->v.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
-    if (create)
-        initChild(initRotation, rotation, &resource);
-    rotation->v.i[0] = 0;
-    rotation->v.i[1] = randInt() & 0xffff;
-    rotation->v.i[2] = 0;
-    if (create) {
-        record[0] = &w->burstTransforms[i];
-        record[1] = &resource;
-        record[2] = &burstModel;
-        record[3] = pos;
-        record[4] = rotation;
-        record[5] = scale;
-        setupTransform(record);
-        w->burstTransforms[i].enabled = 1;
-    } else {
-        w->burstTransforms[i].source = &burstModelAlt;
-        node = w->burstEmitters[i];
-        stopEmitter(&node);
-    }
-    createEmitter(w->burstEmitters[i], &w->burstTransforms[i], 0);
-}
-
 extern void startChild(void *) __asm__(SYM_startChild);
-extern void loadActor(int, int) __asm__("ChN_ReadSystemMGRP");
-extern void actorOption(int, int) __asm__("func_001108B8");
-extern void actorOption2(int, int) __asm__("Ch_EnClip");
-extern void actorOption3(int, int) __asm__("func_00110718");
-extern int spawnActor(int) __asm__("func_00102B98");
 extern void spinLink(void *) __asm__(SYM_spinLink);
 extern void driftLink(void *) __asm__(SYM_driftLink);
 extern void linkA(void *) __asm__(SYM_linkA);
 extern void linkB(void *) __asm__(SYM_linkB);
 extern void initRibbon(void *) __asm__(SYM_initRibbon);
 extern void initPass(void *) __asm__(SYM_initPass);
-extern char leadMatrix __asm__("D_01B020C0");
-extern char spinRoot __asm__("D_01B01FF0");
-extern char offsetRoot __asm__("D_01B01F90");
-extern char linkARoot __asm__("D_01B01F50");
-extern char linkBRoot __asm__("D_01B02020");
-extern char baseRotation __asm__("D_01B008C0");
-extern Node roots[2] __asm__("D_01B01D00");
-extern char linksA[2][64] __asm__("D_01B01C50");
-extern char linksB[2][64] __asm__("D_01B01EB0");
-extern char ribbons[2][60] __asm__("D_01B01BD0");
-extern char ribbonData[2][1024] __asm__("D_01B013D0");
-extern RibbonPass passes[2] __asm__("D_01B01380");
-extern float initialPosition[4] __asm__("D_01B00E00");
-extern float openingOffset[4] __asm__("D_01B026B0");
-extern Effect effect6 __asm__("D_01B02B70");
-static __inline__ void setVector(float *v, float x, float y, float z, float a) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = a;
-}
 extern void openDraw(void *) __asm__(SYM_openDraw);
-extern void closeDraw(void **) __asm__(SYM_closeDraw);
-extern void closeNode(void **) __asm__(SYM_closeNode);
-extern void closeA(void **) __asm__(SYM_closeA);
-extern void closeB(void **) __asm__(SYM_closeB);
-extern void closeRibbon(void **) __asm__(SYM_closeRibbon);
-extern void closePass(void **) __asm__(SYM_closePass);
-extern void unlinkDrift(void **) __asm__(SYM_unlinkDrift);
-extern void unlinkSpin(void **) __asm__(SYM_unlinkSpin);
-extern unsigned char *listCharacters(int, int *) __asm__("MsGetBattleList");
-extern unsigned char otherCharacter __asm__("D_01B00748");
-extern unsigned int baseAngle __asm__("D_01B024A4");
-extern float zeroVector[4] __asm__("D_01B00880");
-extern float leadPosition[4] __asm__("D_01B020F0");
-extern char secondCamera __asm__("D_01B00E40");
-extern char pairBase __asm__("D_01B00E10");
-extern char scaleRoot __asm__("D_01B02420");
-extern Effect effect3 __asm__("D_01B02A90");
-extern Transform actorMeshes[2] __asm__("D_01B02170");
-extern Transform pairMeshes[2] __asm__("D_01B00F90");
-static __inline__ void closeItem(void (*fn)(void **), void *item) { fn(&item); }
-static __inline__ void transform(void *out, void *mesh, void *pos, void *rot, void *scale) {
-    void *record[6];
-    record[0] = out;
-    record[1] = &resource;
-    record[2] = mesh;
-    record[3] = pos;
-    record[4] = rot;
-    record[5] = scale;
-    setupTransform(record);
+extern void closeDraw(void *) __asm__(SYM_closeDraw);
+extern void closeNode(void *) __asm__(SYM_closeNode);
+extern void closeA(void *) __asm__(SYM_closeA);
+extern void closeB(void *) __asm__(SYM_closeB);
+extern void closeRibbon(void *) __asm__(SYM_closeRibbon);
+extern void closePass(void *) __asm__(SYM_closePass);
+extern void unlinkDrift(void *) __asm__(SYM_unlinkDrift);
+extern void unlinkSpin(void *) __asm__(SYM_unlinkSpin);
+
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+#define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
+#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
+
+DEF_CALL2(modeEffect)
+DEF_CALL2(startChild)
+DEF_CALL2(initNode)
+DEF_CALL2(initRotation)
+DEF_CALL2(spinLink)
+DEF_CALL2(driftLink)
+DEF_CALL4(linkA)
+DEF_CALL4(linkB)
+DEF_CALL4(openDraw)
+DEF_CALL6(initEffect)
+DEF_CALL6(setupTransform)
+DEF_CALL6(makeEmitter)
+
+static __inline__ void call_initRibbon(void *a, void *b, void *c, s16 d, s16 e, void *f)
+{
+    RibbonMsg m;
+    m.a = a;
+    m.f = f;
+    m.c = c;
+    m.b = b;
+    m.d = d;
+    m.e = e;
+    initRibbon(&m);
 }
 
-void UPDATE_SCENE(Args *args) {
-    Scene *w = args->work;
-    w->elapsed += 1.0f / 30.0f;
-    w->phaseTime += 1.0f / 30.0f;
-    ++w->frame;
+static __inline__ void call_initPass(void *a, void *b, void *c)
+{
+    void *m[3];
+    m[0] = a;
+    m[2] = c;
+    m[1] = b;
+    initPass(m);
+}
+
+/* Start effect E on TARGET, enable it and put it in mode 0. */
+#define START_EFFECT(e, target, type) \
+    do { \
+        call_initEffect(&(e), resource, (target), &pc, indexValue, (void *)(type)); \
+        (e).flags |= 6; \
+        call_modeEffect(&(e), 0); \
+    } while (0)
+
+#define MAKE_EMITTER(out, xform, n) \
+    call_makeEmitter((out), emitterManager, (xform), emitterResource, emitterTable, (void *)(n))
+
+/* Tier 1.5: dst.xyz = src.xyz through vf1/vf2, dst.w kept. */
+#define VU0_RIBBON_COPY_XYZ(dst, src) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvmove.xyz $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
+        : : "r"(dst), "r"(src) : "memory")
+
+void UPDATE_SCENE(Args *arg)
+{
+    Scene *w = arg->work;
+    s32 i;
+    float t;
+    float u;
+    s32 n;
+
+    t = w->elapsed + (1.0f / 30.0f);
+    u = w->phaseTime + (1.0f / 30.0f);
+    n = w->frame + 1;
+    w->elapsed = t;
+    w->phaseTime = u;
+    w->frame = n;
+
+again:
     switch (w->state) {
-    case 0: {
-        int alternate = battleMode() != 0;
-        setResource(7, alternate, getResource(indexValue, 5, 0));
+    case 0:
+        if (battleMode()) {
+            setResource(7, 1, getResource(indexValue, 5, 0));
+        } else {
+            setResource(7, 0, getResource(indexValue, 5, 0));
+        }
         w->state = 100;
-    }
-    /* fall through */
+        goto again;
+
     case 100:
-        startEffect(&opening, &openingPosition, 1);
+        START_EFFECT(opening, openingPosition, 1);
         w->frame = 0;
-        ++w->state;
+        w->state++;
         break;
+
     case 101:
-        if ((int)w->frame < 60)
+        if (w->frame < 60) {
             break;
-        w->elapsed = 0;
+        }
+        w->elapsed = 0.0f;
         w->state = 90;
-        /* fall through */
-    case 90: {
-        void *record[6];
-        EffectMode enable;
-        enable.effect = (Effect *)&child;
-        enable.mode = 1;
-        startChild(&enable);
-        openingOffset[0] = 100;
-        openingOffset[1] = 0;
-        openingOffset[2] = -50;
-        initChild(initNode, &w->translationNode, &resource);
-        copyVec(w->translationNode.v.f, initialPosition);
-        initChild(initNode, &w->scaleNode, &resource);
-        w->scaleNode.v.f[0] = 1;
-        w->scaleNode.v.f[1] = 1;
-        w->scaleNode.v.f[2] = 1;
-        w->scaleNode.v.f[3] = 0.9f;
-        record[0] = w->transform;
-        record[1] = &resource;
-        record[2] = &p8;
-        record[3] = &w->translationNode;
-        record[4] = &baseRotation;
-        record[5] = &w->scaleNode;
-        setupTransform(record);
-        createEmitter(&w->emitter, w->transform, 4);
+        goto again;
+
+    case 90:
+        call_startChild(child, (void *)1);
+        openingOffset.v20.f[0] = 100.0f;
+        openingOffset.v20.f[1] = 0.0f;
+        openingOffset.v20.f[2] = -50.0f;
+        call_initNode(&w->translationNode, resource);
+        copyVec(&w->translationNode.v20, initialPosition);
+        call_initNode(&w->scaleNode, resource);
+        w->scaleNode.v20.f[0] = 1.0f;
+        w->scaleNode.v20.f[3] = 0.9f;
+        w->scaleNode.v20.f[1] = 1.0f;
+        w->scaleNode.v20.f[2] = 1.0f;
+        call_setupTransform(w->transform, resource, p8, &w->translationNode, baseRotation, &w->scaleNode);
+        MAKE_EMITTER(&w->emitter, w->transform, 4);
         while (poll(2)) {
         }
 #ifdef SCENE_09196
-        /* 09196 attaches effect 6 to the global node. */
-        startEffect(&effect6, &p8, 6);
+        START_EFFECT(effect6, p8, 6);
 #else
-        startEffect(&effect6, w->transform, 6);
+        START_EFFECT(effect6, w->transform, 6);
 #endif
         phase = 90;
-        ++w->state;
-    }
-    /* fall through */
+        w->state++;
+
     case 91:
-        if (w->elapsed < 2.2f)
+        if (w->elapsed < 2.2f) {
             break;
-        {
-            int i;
-            loadActor(0x300f, 1);
-            leadActor = spawnActor(0x300f);
-            actorOption(leadActor, 0);
-            reset(leadActor);
-            actorOption2(leadActor, 0);
-            actorOption3(leadActor, 1);
-            setMatrix(leadActor, &leadMatrix);
-            actorOption3(leadActor, 0);
-            motion(leadActor, 1, 178);
-            blend(leadActor, 0);
-            initChild(spinLink, &w->controls[2], &spinRoot);
-            w->controls[2].v.i[0] = 0;
-            w->controls[2].v.i[1] = 1024;
-            w->controls[2].v.i[2] = 0;
-            initChild(driftLink, &w->controls[0], &offsetRoot);
-            setVector(w->controls[0].v.f, 0, 3, 0, 0);
-            initChild(driftLink, &w->controls[1], &w->controls[0]);
-            setVector(w->controls[1].v.f, 0, 0.45000002f, 0, 0);
-            for (i = 0; i < 2; ++i) {
-                union {
-                    void *nodes[4];
-                    struct {
-                        void *object, *parent, *buffer;
-                        unsigned short length, stride;
-                        void *link;
-                    } ribbon;
-                } message;
-                initChild(initNode, &roots[i], &resource);
-                roots[i].v.f[1] = 81250;
-                roots[i].v.f[3] = 1;
-                message.nodes[0] = linksA[i];
-                message.nodes[1] = &resource;
-                message.nodes[2] = &roots[i];
-                message.nodes[3] = &linkARoot;
-                linkA(message.nodes);
-                message.nodes[0] = linksB[i];
-                message.nodes[1] = &resource;
-                message.nodes[2] = &roots[i];
-                message.nodes[3] = &linkBRoot;
-                linkB(message.nodes);
-                message.ribbon.object = ribbons[i];
-                message.ribbon.parent = &resource;
-                message.ribbon.buffer = ribbonData[i];
-                message.ribbon.length = 64;
-                message.ribbon.stride = 16;
-                message.ribbon.link = linksB[i];
-                initRibbon(&message.ribbon);
-                message.nodes[0] = &passes[i];
-                message.nodes[1] = &emitterManager;
-                message.nodes[2] = ribbons[i];
-                initPass(message.nodes);
-                passes[i].priority = 4 + 3 * i;
-            }
-            roots[0].v.f[0] = -6000;
-            roots[0].v.f[2] = 3000;
-            roots[1].v.f[0] = 4000;
-            roots[1].v.f[2] = 0;
-            w->state = 20;
-            w->count = 0;
-            w->phaseTime = 0;
-            w->frame = 0;
         }
-        break;
-    case 20: {
-        int i = w->count;
-        if (i < 4 && w->phaseTime >= 0.17f) {
-            unsigned int angle = randInt();
-            void *msg[4];
-            Node *pos = &w->openingPos[i], *scale = &w->openingScale[i], *rot = &w->openingRot[i];
-            Node *spin = &w->openingSpin[i], *growth = &w->openingGrowth[i];
-            initChild(initNode, pos, &resource);
-            copyVec(pos->v.f, leadPosition);
-            pos->v.f[1] += 320;
-            initChild(initNode, scale, &resource);
-            copyVec(scale->v.f, unitScale);
-            scale->v.f[1] = 2;
-            scale->v.f[3] = 0;
-            initChild(initRotation, rot, &resource);
-            rot->v.i[0] = 0x8000;
-            rot->v.i[1] = angle & 0xffff;
-            rot->v.i[2] = 0;
-            initChild(spinLink, spin, rot);
-            spin->v.i[0] = 0;
-            spin->v.i[1] = (angle & 0x400) + 512;
-            spin->v.i[2] = 0;
-            initChild(driftLink, growth, scale);
-            copyVec(growth->v.f, zeroVector);
-            growth->v.f[3] = (randFloat() - 0.99f) * 0.0004f + 0.0001f;
-            transform(&w->openingTransforms[i], &p8, pos, rot, scale);
-            msg[0] = w->openingDraws[i];
-            msg[1] = &emitterManager;
-            msg[2] = &w->openingTransforms[i];
-            msg[3] = getResource(indexValue, 4, 0);
-            openDraw(msg);
-            w->openingDraws[i][39] = 0x40;
-            w->phaseTime = 0;
-            ++w->count;
+        loadActor(0x300F, 1);
+        leadActor = spawnActor(0x300F);
+        actorOption(leadActor, 0);
+        reset(leadActor);
+        actorOption2(leadActor, 0);
+        actorOption3(leadActor, 1);
+        setMatrix(leadActor, linkBRoot.pad00 + 0xA0);
+        actorOption3(leadActor, 0);
+        motion(leadActor, 1, 178);
+        blend(leadActor, 0);
+        call_spinLink(&w->n60, &spinRoot);
+        w->n60.v20.w[0] = 0;
+        w->n60.v20.w[1] = 1024;
+        w->n60.v20.w[2] = 0;
+        call_driftLink(w, &offsetRoot);
+        ((s32 *)w->n00.v20.f)[0] = 0;
+        ((s32 *)w->n00.v20.f)[2] = 0;
+        ((s32 *)w->n00.v20.f)[3] = 0;
+        w->n00.v20.f[1] = 3.0f;
+        call_driftLink(&w->n30, w);
+        w->n30.v20.f[1] = 0.45000002f;
+        ((s32 *)w->n30.v20.f)[0] = 0;
+        ((s32 *)w->n30.v20.f)[2] = 0;
+        ((s32 *)w->n30.v20.f)[3] = 0;
+        for (i = 0; i < 2; i++) {
+            call_initNode(&roots[i], resource);
+            roots[i].v20.f[1] = 81250.0f;
+            roots[i].v20.f[3] = 1.0f;
+            call_linkA(linksA[i], resource, &roots[i], &linkARoot);
+            call_linkB(linksB[i], resource, &roots[i], &linkBRoot);
+            call_initRibbon(ribbons[i], resource, ribbonData[i], 64, 16, linksB[i]);
+            call_initPass(&passes[i], emitterManager, ribbons[i]);
+            passes[i].priority = i * 3 + 4;
+        }
+        roots[0].v20.f[0] = -6000.0f;
+        roots[0].v20.f[2] = 3000.0f;
+        roots[1].v20.f[0] = 4000.0f;
+        ((s32 *)roots[1].v20.f)[2] = 0;
+        w->state = 20;
+        w->count = 0;
+        w->frame = 0;
+        w->phaseTime = 0.0f;
+
+    case 20:
+        if (w->count < 4 && w->phaseTime >= 0.17f) {
+            u32 r = randInt();
+
+            call_initNode(&w->a090[w->count], resource);
+            copyVec(&w->a090[w->count].v20, leadPosition);
+            ((float *)&w->a090[w->count])[9] += 320.0f;
+            call_initNode(&w->a150[w->count], resource);
+            copyVec(&w->a150[w->count].v20, unitScale);
+            ((float *)&w->a150[w->count])[9] = 2.0f;
+            ((float *)&w->a150[w->count])[11] = 0.0f;
+            call_initRotation(&w->a2D0[w->count], resource);
+            ((s32 *)&w->a2D0[w->count])[8] = 0x8000;
+            ((s32 *)&w->a2D0[w->count])[9] = r & 0xFFFF;
+            ((s32 *)&w->a2D0[w->count])[10] = 0;
+            call_spinLink(&w->a390[w->count], &w->a2D0[w->count]);
+            ((s32 *)&w->a390[w->count])[8] = 0;
+            ((s32 *)&w->a390[w->count])[9] = (r & 0x400) + 512;
+            ((s32 *)&w->a390[w->count])[10] = 0;
+            call_driftLink(&w->a210[w->count], &w->a150[w->count]);
+            copyVec(&w->a210[w->count].v20, &pc.v20);
+            ((float *)&w->a210[w->count])[11] = (randFloat() - 0.99f) * 0.0004f + 0.0001f;
+            call_setupTransform(w->a450[w->count], resource, p8, &w->a090[w->count], &w->a2D0[w->count], &w->a150[w->count]);
+            call_openDraw(&w->a990[w->count], emitterManager, w->a450[w->count], getResource(indexValue, 4, 0));
+            w->a990[w->count].b27 = 64;
+            w->phaseTime = 0.0f;
+            w->count++;
         }
 #ifdef SCENE_09196
-        /* 09196 signals one frame before the camera transition. */
-        if (w->frame == 44)
+        if (w->frame == 44) {
             phase = 10;
-#else
-        if ((int)w->frame >= 45)
+        }
+#endif
+        if (w->frame < 45) {
+            break;
+        }
+        {
+            void *m32[1];
+            void *m36[1];
+            void *m40[1];
+            void *m44[1];
+            void *m48[1];
+            void *m52[1];
+
+#ifndef SCENE_09196
             phase = 10;
 #endif
-        if ((int)w->frame >= 45) {
-            int i;
-            for (i = 0; i < 3; i++)
-                cameraOffset[i] = zeroVector[i];
-            cameraOffset[1] -= 200;
-            cameraLink = &pc;
-            cameraTransform = &secondCamera;
+            {
+                float *dst = offsetRoot.v20.f;
+                float *src = pc.v20.f;
+
+                VU0_RIBBON_COPY_XYZ(dst, src);
+            }
+            offsetRoot.v20.f[1] -= 200.0f;
+            linkARoot.link = &pc;
+            linkBRoot.source = secondCamera;
             motion(leadActor, 1, 179);
             blend(leadActor, 0);
-            for (i = 0; i < 4; i++)
-                closeItem(closeDraw, w->openingDraws[i]);
-            for (i = 0; i < 2; i++) {
-                closeItem(closeNode, &roots[i]);
-                closeItem(closeA, linksA[i]);
-                closeItem(closeB, linksB[i]);
-                closeItem(closeRibbon, ribbons[i]);
-                closeItem(closePass, &passes[i]);
+            for (i = 0; i < 4; i++) {
+                /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
+                __asm__("" : : "r"(i));
+                m32[0] = &w->a990[i];
+                closeDraw(m32);
             }
-            w->phaseTime = 0;
+            for (i = 0; i < 2; i++) {
+                /* DEBT(FAKE): Extra uses of i keep the loop counting up. */
+                __asm__("" : : "r"(i));
+                __asm__("" : : "r"(i));
+                m36[0] = &roots[i];
+                closeNode(m36);
+                m40[0] = linksA[i];
+                closeA(m40);
+                m44[0] = linksB[i];
+                closeB(m44);
+                m48[0] = ribbons[i];
+                closeRibbon(m48);
+                m52[0] = &passes[i];
+                closePass(m52);
+            }
+            w->phaseTime = 0.0f;
             w->state = 30;
             w->frame = 0;
         }
         break;
-    }
+
     case 30:
         w->state = 31;
         break;
+
     case 31:
-        if ((int)w->frame >= 7) {
-            void *output = &w->emitter;
-            EmitterInit init;
-            offsetY = 0;
-            w->controls[1].v.f[1] = 0;
-            w->controls[0].v.f[1] = 0;
-            copyVec(w->translationNode.v.f, position);
-            w->scaleNode.v.f[3] = 0.2f;
-            w->translationNode.v.f[1] -= 7.5f;
-            stopEmitter(&output);
-            init.output = &w->emitter;
-            init.manager = &emitterManager;
-            init.transform = w->transform;
-            init.resource = emitterResource;
-            init.table = &emitterTable;
-            init.count = 1;
-            makeEmitter(&init);
+        if (w->frame < 7) {
+            break;
+        }
+        {
+            void *m56[1];
+
+            ((s32 *)offsetRoot.v20.f)[1] = 0;
+            ((s32 *)w->n30.v20.f)[1] = 0;
+            ((s32 *)w->n00.v20.f)[1] = 0;
+            copyVec(&w->translationNode.v20, position);
+            w->translationNode.v20.f[1] -= 7.5f;
+            w->scaleNode.v20.f[3] = 0.2f;
+            m56[0] = &w->emitter;
+            stopEmitter(m56);
+            MAKE_EMITTER(&w->emitter, w->transform, 1);
             while (poll(2)) {
             }
-            startEffect(&effect7, w->transform, 7);
+            START_EFFECT(effect7, w->transform, 7);
             cue(getResource(indexValue, 6, 8), 0, 2);
-            startEffect(&effect2, w->transform, 2);
+            START_EFFECT(effect2, w->transform, 2);
             phase = 100;
-            ++w->state;
+            w->state++;
         }
         break;
+
     case 32:
-        if (w->controls[2].v.i[1] >= 0) {
-            w->controls[2].v.i[1] -= 64;
+        if (w->n60.v20.w[1] >= 0) {
+            w->n60.v20.w[1] -= 64;
             break;
         }
         if (w->frame == 119) {
-            int count, i;
-            unsigned char *list;
+            void *m60[1];
+            s32 count;
+            u8 *list;
+
             phase = 20;
-            closeItem(unlinkSpin, &w->controls[2]);
-            cameraOffset[1] -= sourcePosition[1] * 150;
-            w->controls[0].v.f[1] = 0;
-            w->controls[1].v.f[1] = -0.012f;
+            m60[0] = &w->n60;
+            unlinkSpin(m60);
+            offsetRoot.v20.f[1] -= sourceNode.v20.f[1] * 150.0f;
+            ((s32 *)w->n00.v20.f)[1] = 0;
+            w->n30.v20.f[1] = -0.012f;
             motion(leadActor, 1, 176);
             blend(leadActor, 0);
 #ifdef SCENE_09196
             list = listCharacters(11, &count);
-#else
-            list = listCharacters(16, &count);
-#endif
             for (i = 0; i < count; i++) {
-#ifndef SCENE_09196
-                if (list[i] == character || list[i] == otherCharacter)
-                    continue;
-#endif
                 visible(list[i], 0);
             }
+#else
+            list = listCharacters(16, &count);
+            for (i = 0; i < count; i++) {
+                if (list[i] != character && list[i] != otherCharacter) {
+                    visible(list[i], 0);
+                }
+            }
+#endif
         }
-        if ((int)w->frame < 120)
+        if (w->frame < 120) {
             break;
-        if (!(w->emitter.flags & 4))
-            closeItem(stopEmitter, &w->emitter);
-        startEffect(&effect3, w->transform, 3);
-        w->phaseTime = 0;
-        w->state = 40;
-        /* fall through */
-    case 40:
-        if (w->phaseTime < 1.3f)
-            break;
+        }
         {
-            int i;
-            closeItem(unlinkDrift, &w->controls[1]);
-            w->controls[0].v.f[1] = -0.7f;
-            copyVec(w->scaleNode.v.f, unitScale);
-            w->scaleNode.v.f[3] = 0.15f;
-            w->translationNode.v.f[1] += 6;
-            createEmitter(&w->emitter, w->transform, 6);
-            sourcePosition[3] *= 4;
+            void *m68[1];
+
+            if (!(w->emitter.flags & 4)) {
+                m68[0] = &w->emitter;
+                stopEmitter(m68);
+            }
+            START_EFFECT(effect3, w->transform, 3);
+            w->phaseTime = 0.0f;
+            w->state = 40;
+        }
+
+    case 40:
+        if (w->phaseTime < 1.3f) {
+            break;
+        }
+        {
+            void *m72[1];
+
+            m72[0] = &w->n30;
+            unlinkDrift(m72);
+            w->n00.v20.f[1] = -0.7f;
+            copyVec(&w->scaleNode.v20, unitScale);
+            w->translationNode.v20.f[1] += 6.0f;
+            w->scaleNode.v20.f[3] = 0.15f;
+            MAKE_EMITTER(&w->emitter, w->transform, 6);
+            sourceNode.v20.f[3] *= 4.0f;
             loadActor(0x3010, 1);
-            initChild(initNode, &w->pairPosition, &resource);
-            setVector(w->pairPosition.v.f, 0, -0.1f, 205, 1);
-            initChild(initNode, &w->pairScale, &resource);
-            setVector(w->pairScale.v.f, 1, 1, 1, .1f);
+            call_initNode(&w->pairPosition, resource);
+            ((s32 *)w->pairPosition.v20.f)[0] = 0;
+            w->pairPosition.v20.f[1] = -0.1f;
+            w->pairPosition.v20.f[2] = 205.0f;
+            w->pairPosition.v20.f[3] = 1.0f;
+            call_initNode(&w->pairScale, resource);
+            w->pairScale.v20.f[0] = 1.0f;
+            w->pairScale.v20.f[3] = 0.1f;
+            w->pairScale.v20.f[1] = 1.0f;
+            w->pairScale.v20.f[2] = 1.0f;
             for (i = 0; i < 2; i++) {
                 actors[i] = spawnActor(0x3010);
                 actorOption(actors[i], 0);
                 reset(actors[i]);
                 actorOption2(actors[i], 0);
-                initChild(initNode, &w->actorPosition[i], &resource);
-                copyVec(w->actorPosition[i].v.f, position);
-                initChild(driftLink, &w->actorDrift[i], &w->actorPosition[i]);
-                w->actorDrift[i].v.f[0] = 0;
-                w->actorDrift[i].v.f[1] = -.2f;
-                w->actorDrift[i].v.f[2] = 0;
-                initChild(initRotation, &w->actorRot[i], &resource);
-                w->actorRot[i].v.i[0] = 0;
-                w->actorRot[i].v.i[1] = baseAngle - (i * 16384 - 40960);
-                w->actorRot[i].v.i[2] = 0;
-                transform(&actorMeshes[i], &p8, &w->actorPosition[i], &w->actorRot[i], &scaleRoot);
+                call_initNode(&w->actorPosition[i], resource);
+                copyVec(&w->actorPosition[i].v20, position);
+                call_driftLink(&w->actorDrift[i], &w->actorPosition[i]);
+                ((s32 *)w->actorDrift[i].v20.f)[0] = 0;
+                w->actorDrift[i].v20.f[1] = -0.2f;
+                ((s32 *)w->actorDrift[i].v20.f)[2] = 0;
+                call_initRotation(&w->actorRot[i], resource);
+                w->actorRot[i].v20.w[0] = 0;
+                w->actorRot[i].v20.w[1] = cameraRotation.v20.w[1] - (i * 16384 - 40960);
+                w->actorRot[i].v20.w[2] = 0;
+                call_setupTransform(&actorMeshes[i], resource, p8, &w->actorPosition[i], &w->actorRot[i], &sourceNode);
                 actorMeshes[i].enabled = 1;
-                setMatrix(actors[i], (char *)&actorMeshes[i] + 0x20);
+                setMatrix(actors[i], actorMeshes[i].pad00 + 0x20);
                 motion(actors[i], 1, 176);
                 blend(actors[i], 0);
-                transform(&pairMeshes[i], &p8, &pairBase, &w->actorRot[i], &cameraScale);
-                transform(w->pairTransforms[i], &pairMeshes[i], &w->pairPosition, &baseRotation,
-                          &w->pairScale);
-                createEmitter(w->pairEmitters[i], w->pairTransforms[i], 3);
+                call_setupTransform(&pairMeshes[i], resource, p8, pairBase, &w->actorRot[i], cameraScale);
+                call_setupTransform(w->pairTransforms[i], resource, &pairMeshes[i], &w->pairPosition, baseRotation, &w->pairScale);
+                MAKE_EMITTER(w->pairEmitters[i], w->pairTransforms[i], 3);
             }
             phase = 30;
             w->state = 50;
         }
-        /* fall through */
+
     case 50:
-        if (!waitMotion(actors[0])) {
-            if (battleMode())
-                w->state = 54;
-            else {
-                w->frame = 0;
-                ++w->state;
-            }
+        if (waitMotion(actors[0])) {
+            break;
         }
+        if (battleMode()) {
+            w->state = 54;
+            break;
+        }
+        w->frame = 0;
+        w->state++;
         break;
+
     case 51:
         if (w->frame == 1) {
 #ifndef SCENE_09196
             phase = 40;
 #endif
-            copyVec(w->actorPosition[1].v.f, position);
+            copyVec(&w->actorPosition[1].v20, position);
             motion(actors[1], 1, 177);
             blend(actors[1], 0);
 #ifdef SCENE_09196
             phase = 40;
 #endif
         }
-        if ((int)w->frame < 2)
+        if (w->frame < 2) {
             break;
+        }
         {
-            void *node = &w->emitter;
-            offsetY = sourcePosition[1] * -150.0f;
-            stopEmitter(&node);
-            createEmitter(&w->emitter, w->transform, 3);
+            void *m76[1];
+
+            offsetRoot.v20.f[1] = sourceNode.v20.f[1] * -150.0f;
+            m76[0] = &w->emitter;
+            stopEmitter(m76);
+            MAKE_EMITTER(&w->emitter, w->transform, 3);
             w->count = 8;
-            w->phaseTime = 0;
-            startEffect(&effect5, w->transform, 5);
+            w->phaseTime = 0.0f;
+            START_EFFECT(effect5, w->transform, 5);
             while (poll(2)) {
             }
-            startEffect(&effect8, w->transform, 8);
+            START_EFFECT(effect8, w->transform, 8);
             cue(getResource(indexValue, 6, 9), 1, 2);
             w->frame = 0;
-            ++w->state;
+            w->state++;
         }
-        /* fall through */
+
     case 52:
-        burst(w, 1);
-        if ((int)w->frame < 30)
+        n = w->count;
+        if (n > 0 && w->phaseTime >= 0.1f) {
+            n--;
+            w->count = n;
+            w->phaseTime = 0.0f;
+            call_initNode(&w->burstPosition[n], resource);
+            w->burstPosition[n].v20.f[0] = 0.0f;
+            w->burstPosition[n].v20.f[1] = 0.0f;
+            w->burstPosition[n].v20.f[2] = n * 18.0f + 70.0f;
+            w->burstPosition[n].v20.f[3] = 1.0f;
+            call_initNode(&w->burstScale[n], resource);
+            copyVec(&w->burstScale[n].v20, unitScale);
+            w->burstScale[n].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
+            call_initRotation(&w->burstRotation[n], resource);
+            w->burstRotation[n].v20.w[0] = 0;
+            w->burstRotation[n].v20.w[1] = randInt() & 0xFFFF;
+            w->burstRotation[n].v20.w[2] = 0;
+            call_setupTransform(&w->burstTransforms[n], resource, burstModel, &w->burstPosition[n], &w->burstRotation[n], &w->burstScale[n]);
+            w->burstTransforms[n].enabled = 1;
+            MAKE_EMITTER(w->burstEmitters[n], &w->burstTransforms[n], 0);
+        }
+        if (w->frame < 30) {
             break;
+        }
         phase = 50;
-        offsetY = sourcePosition[1] * -150.0f;
-        copyVec(w->actorPosition[0].v.f, position);
+        offsetRoot.v20.f[1] = sourceNode.v20.f[1] * -150.0f;
+        copyVec(&w->actorPosition[0].v20, position);
         reset(actors[0]);
         motion(actors[0], 1, 177);
         blend(actors[0], 0);
         w->count = 8;
-        w->phaseTime = 0;
-        ++w->state;
+        w->phaseTime = 0.0f;
+        w->state++;
         w->frame = 0;
-        /* fall through */
+
     case 53:
-        burst(w, 0);
-        if ((int)w->frame < 30)
+        n = w->count;
+        if (n > 0 && w->phaseTime >= 0.1f) {
+            void *m80[1];
+
+            n--;
+            w->phaseTime = 0.0f;
+            w->count = n;
+            w->burstPosition[n].v20.f[0] = 0.0f;
+            w->burstPosition[n].v20.f[1] = 0.0f;
+            w->burstPosition[n].v20.f[2] = n * 18.0f + 70.0f;
+            w->burstPosition[n].v20.f[3] = 1.0f;
+            copyVec(&w->burstScale[n].v20, unitScale);
+            w->burstScale[n].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
+            w->burstRotation[n].v20.w[0] = 0;
+            w->burstRotation[n].v20.w[1] = randInt() & 0xFFFF;
+            w->burstRotation[n].v20.w[2] = 0;
+            w->burstTransforms[n].source = burstModelAlt;
+            m80[0] = w->burstEmitters[n];
+            stopEmitter(m80);
+            MAKE_EMITTER(w->burstEmitters[n], &w->burstTransforms[n], 0);
+        }
+        if (w->frame < 30) {
             break;
-        ++w->state;
-        /* fall through */
+        }
+        w->state++;
+
     case 54:
         phase = 60;
         visible(character, 1);
         motion(model, 1, 201);
         blend(model, 0);
-        setMatrix(model, &orgMatrix);
-        dispose(actors[0]);
-        dispose(actors[1]);
-        w->phaseTime = 0;
-        w->frame = 0;
-        ++w->state;
-        break;
-    case 55: {
-        int i;
-        void *node;
-        EmitterInit init;
-        for (i = 0; i < 2; ++i) {
-            node = w->pairTransforms[i];
-            unlinkTransform(&node);
-            node = w->pairEmitters[i];
-            stopEmitter(&node);
+        setMatrix(model, orgMatrix);
+        for (i = 0; i < 2; i++) {
+            dispose(actors[i]);
         }
-        if (!battleMode())
-            for (i = 0; i < 8; ++i) {
-                node = &w->burstTransforms[i];
-                unlinkTransform(&node);
-                node = w->burstEmitters[i];
-                stopEmitter(&node);
+        w->phaseTime = 0.0f;
+        w->frame = 0;
+        w->state++;
+        break;
+
+    case 55:
+        {
+            void *m84[1];
+            void *m88[1];
+            void *m92[1];
+            void *m96[1];
+            void *m100[1];
+
+            for (i = 0; i < 2; i++) {
+                m84[0] = w->pairTransforms[i];
+                unlinkTransform(m84);
+                m88[0] = w->pairEmitters[i];
+                stopEmitter(m88);
             }
-        w->scaleNode.v.f[3] = 0.35f;
-        w->translationNode.v.f[1] -= 2.0f;
-        node = &w->emitter;
-        stopEmitter(&node);
-        init.output = &w->emitter;
-        init.manager = &emitterManager;
-        init.transform = w->transform;
-        init.resource = emitterResource;
-        init.table = &emitterTable;
-        init.count = 2;
-        makeEmitter(&init);
-        ++w->state;
-    }
-    /* fall through */
-    case 56: {
-        void *record[6];
-        record[0] = &camera;
-        record[1] = &resource;
-        record[2] = &p8;
-        record[3] = &cameraBase;
-        record[4] = &cameraRotation;
-        record[5] = &cameraScale;
-        setupTransform(record);
-        w->controls[0].v.f[1] = 0;
-        rotationY = 0;
-        cameraLink = &pc;
-        cameraTransform = &camera;
-        cameraOffset[1] = sourcePosition[1] * -317.0f;
-        cameraOffset[0] = sourcePosition[0] * 2.0f;
-        cameraOffset[2] = sourcePosition[2] * 15.0f;
+            if (!battleMode()) {
+                for (i = 0; i < 8; i++) {
+                    m92[0] = &w->burstTransforms[i];
+                    unlinkTransform(m92);
+                    m96[0] = w->burstEmitters[i];
+                    stopEmitter(m96);
+                }
+            }
+            w->translationNode.v20.f[1] -= 2.0f;
+            w->scaleNode.v20.f[3] = 0.35f;
+            m100[0] = &w->emitter;
+            stopEmitter(m100);
+            MAKE_EMITTER(&w->emitter, w->transform, 2);
+            w->state++;
+        }
+
+    case 56:
+        call_setupTransform(camera, resource, p8, cameraBase, &cameraRotation, cameraScale);
+        ((s32 *)w->n00.v20.f)[1] = 0;
+        spinRoot.v20.w[1] = 0;
+        linkARoot.link = &pc;
+        linkBRoot.source = camera;
+        offsetRoot.v20.f[1] = sourceNode.v20.f[1] * -317.0f;
+        offsetRoot.v20.f[0] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
+        offsetRoot.v20.f[2] = sourceNode.v20.f[2] * 15.0f;
         motion(leadActor, 1, 177);
         blend(leadActor, 0);
         w->frame = 0;
-        startEffect(&effect4, w->transform, 4);
+        START_EFFECT(effect4, w->transform, 4);
         while (poll(2)) {
         }
-        startEffect(&effect9, w->transform, 9);
+        START_EFFECT(effect9, w->transform, 9);
         cue(getResource(indexValue, 6, 0), 0, 2);
         sound(soundOwner, 12, 12, 2);
-        w->phaseTime = 0;
-        ++w->state;
-    }
-    /* fall through */
+        w->phaseTime = 0.0f;
+        w->state++;
+
     case 57:
-        if (w->phaseTime < 1.2f)
+        if (w->phaseTime < 1.2f) {
             break;
-        phase = 70;
-        ++w->state;
-        /* fall through */
-    case 58:
-        if (!(w->phaseTime < 4.45f)) {
-            w->state = 70;
-            w->controls[0].v.f[2] = -0.4f;
-            w->controls[0].v.f[1] = -1.0f;
         }
+        phase = 70;
+        w->state++;
+
+    case 58:
+        if (w->phaseTime < 4.45f) {
+            break;
+        }
+        w->state = 70;
+        w->n00.v20.f[2] = -0.4f;
+        w->n00.v20.f[1] = -1.0f;
         break;
+
     case 70:
         bindEffect(model);
         phase = 80;
-        w->phaseTime = 0;
-        ++w->state;
+        w->phaseTime = 0.0f;
+        w->state++;
         break;
+
     case 71:
-        if ((int)w->frame >= 178) {
-            phase = 110;
-            motion(model, 1, 200);
-            blend(model, 0);
-            while (poll(2)) {
-            }
-            startEffect(&effect, &p8, 0);
-            w->frame = 0;
-            w->state = 80;
-        }
-        break;
-    case 80:
-        if ((int)w->frame < 126)
+        if (w->frame < 178) {
             break;
+        }
+        phase = 110;
+        motion(model, 1, 200);
+        blend(model, 0);
+        while (poll(2)) {
+        }
+        START_EFFECT(effect, p8, 0);
+        w->frame = 0;
+        w->state = 80;
+        break;
+
+    case 80:
+        if (w->frame < 126) {
+            break;
+        }
         w->state = 10000;
-        /* fall through */
+
     case 10000:
         phase = 10000;
-        ++w->state;
-        /* fall through */
-    case 10001: {
-        void *first = &child, *second = &child, *owner;
-        reset(model);
-        closeFirst(&first);
-        closeSecond(&second);
-        owner = args->owner;
-        closeOwner(&owner);
+        w->state++;
+
+    case 10001:
+        {
+            void *m104[1];
+            void *m108[1];
+            void *m112[1];
+
+            reset(model);
+            m104[0] = child;
+            closeFirst(m104);
+            m108[0] = child;
+            closeSecond(m108);
+            m112[0] = arg->owner;
+            closeOwner(m112);
+        }
         break;
-    }
     }
 #ifdef SCENE_09196
     sample(character, position);
