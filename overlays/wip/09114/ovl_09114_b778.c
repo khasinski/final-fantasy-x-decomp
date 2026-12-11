@@ -226,6 +226,7 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 150: {
+        SceneCommand *first = &work.first;
         SceneVectorNode *translation = p5060 - 9;
         SceneRotationNode *rotationNode = p51e0 - 4;
         u8 *list;
@@ -263,14 +264,14 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.b.p0 = p4af0;
         func_01B14088(&work.first);
         work.first.p.p0 = translation;
-        work.first.p.p4 = &D_01B00F90;
+        first->p.p4 = &D_01B00F90;
         func_01B17A08(&work.first);
         work.first.vectorOutput.vector = translation->vector;
         work.first.vectorOutput.character = p4af0;
         func_01B13E28(&work.first.vectorOutput);
         translation->vector[3] = 1.0f;
         work.first.p.p0 = rotationNode;
-        work.first.p.p4 = &D_01B00F90;
+        first->p.p4 = &D_01B00F90;
         func_01B18B00(&work.first);
         work.first.anglesOutput.angles = rotationNode->angles;
         work.first.anglesOutput.character = p4af0;
@@ -291,7 +292,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.b.b5 = D_01B00964;
         work.first.b.p0 = p5600;
         func_01B19840(&work.first);
-        work.first.p.p4 = &D_01B00F90;
+        first->p.p4 = &D_01B00F90;
         work.first.p.p0 = &D_01B00FF0;
         func_01B17A08(&work.first);
         D_01B00FF0.vector[0] = 0.0f;
@@ -307,7 +308,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->vector = D_01B01020.vector;
             func_01B136B8(message);
         }
-        work.first.p.p4 = &D_01B00F90;
+        first->p.p4 = &D_01B00F90;
         work.first.p.p0 = &D_01B01050;
         func_01B18B00(&work.first);
         {
@@ -326,7 +327,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.b.b5 = D_01B00964;
         work.first.b.p0 = &D_01B01080;
         func_01B19840(&work.first);
-        work.first.p.p4 = &D_01B01080;
+        first->p.p4 = &D_01B01080;
         work.first.p.p0 = p4af0;
         func_01B138B0(&work.first);
         mA0 = p4af0;
@@ -385,7 +386,7 @@ void ovl_09114_b778(ArgB778 *update)
         controller->stateFrames = 0;
         controller->state++;
     }
-    case 151:
+    case 151: {
         position.components[1] = -1.0f;
         position.components[2] = -50.0f;
         position.components[0] = 0.0f;
@@ -412,6 +413,7 @@ void ovl_09114_b778(ArgB778 *update)
         controller->stateFrames = 0;
         controller->state++;
         break;
+    }
 
     case 152: {
         s32 v = (s32)(((float)((s32)(70U - (u32)controller->stateFrames)) / 70.0f) * 110.0f);
@@ -429,7 +431,7 @@ void ovl_09114_b778(ArgB778 *update)
         controller->stateFrames = 0;
         break;
 
-    case 161:
+    case 161: {
         if (controller->stateFrames >= 25) {
             work.withVector.command.p.p0 = p4a90;
             work.withVector.command.p.p4 = D_01B00FB0;
@@ -466,6 +468,7 @@ void ovl_09114_b778(ArgB778 *update)
             controller->state = 200;
         }
         break;
+    }
 
     case 162:
         break;
@@ -473,9 +476,10 @@ void ovl_09114_b778(ArgB778 *update)
     /* The retail linear command consumes three floats per input. In states
      * 200, 411 and 900 the caller replaces only X/Y of some inputs. The Z
      * lane is retained from earlier writes or from the incoming stack. */
-    case 200:
+    case 200: {
+        SceneCommand *sceneCommand = &work.withVector.command;
         work.withVector.command.p.p0 = p51e0;
-        work.withVector.command.p.p4 = &D_01B00F90;
+        sceneCommand->p.p4 = &D_01B00F90;
         func_01B18B00(&work.withVector.command);
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0x6000;
@@ -497,7 +501,7 @@ void ovl_09114_b778(ArgB778 *update)
             command->parent = &D_01B00F90;
             func_01B197B8(command);
         }
-        work.withVector.command.translation.parent = &D_01B00F90;
+        sceneCommand->translation.parent = &D_01B00F90;
         p5b40->state = 2;
         work.withVector.command.translation.source = p5b40;
         work.withVector.command.translation.object = p4d70;
@@ -538,6 +542,7 @@ void ovl_09114_b778(ArgB778 *update)
         controller->f1C = 3.0f;
         controller->state++;
         break;
+    }
 
     case 201:
         p4d70->translation[2] -= controller->f1C;
@@ -558,7 +563,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 181:
         break;
 
-    case 410:
+    case 410: {
         work.withVector.command.blur.object = p4330;
         work.withVector.command.blur.parent = D_01B00FB0;
         work.withVector.command.blur.position = &D_01B00CA0;
@@ -585,8 +590,9 @@ void ovl_09114_b778(ArgB778 *update)
         controller->stateFrames = 0;
         controller->state++;
         break;
+    }
 
-    case 411:
+    case 411: {
         if (controller->stateFrames >= 10) {
             position.components[0] = -200.0f;
             vec50[1] = 0.98f;
@@ -620,6 +626,7 @@ void ovl_09114_b778(ArgB778 *update)
             controller->state++;
         }
         break;
+    }
 
     case 412:
         if (controller->stateFrames >= 25) {
@@ -639,7 +646,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 400:
         controller->state = 401;
         controller->stateFrames = 0;
-    case 401:
+    case 401: {
         if (controller->stateFrames >= 4) {
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
@@ -652,6 +659,7 @@ void ovl_09114_b778(ArgB778 *update)
             }
             controller->state++;
         }
+    }
     case 402:
         controller->f1C += 0.05f;
         if (p4d70->translation[2] < 30.0f) {
@@ -667,6 +675,7 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 700: {
+        SceneCommand *sceneCommand = &work.withVector.command;
         float (*mat56a0)[4] = p5600->matrix;
         D_01B04280.f20 = 1.0f;
         {
@@ -692,7 +701,7 @@ void ovl_09114_b778(ArgB778 *update)
         func_002DCE08(position.components, mat56a0, position.components);
         func_002DD020(position.components, &D_01B04C80[0].node.v, position.components);
         work.withVector.command.vectorCommand.object = p43b0;
-        work.withVector.command.vectorCommand.vector = position.components;
+        sceneCommand->vectorCommand.vector = position.components;
         func_01B10D48(&work.withVector.command.vectorCommand);
         {
             CameraValue *message = &work.withVector.command.cameraValue;
@@ -713,7 +722,7 @@ void ovl_09114_b778(ArgB778 *update)
         func_002DCE08(position.components, mat56a0, position.components);
         func_002DD020(position.components, &baseNode->node.v, position.components);
         work.withVector.command.vectorCommand.object = p43b0;
-        work.withVector.command.vectorCommand.vector = position.components;
+        sceneCommand->vectorCommand.vector = position.components;
         func_01B10D68(&work.withVector.command.vectorCommand);
         position.components[0] = 60.0f;
         position.components[1] = -10.0f;
@@ -731,7 +740,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 701:
         break;
 
-    case 702:
+    case 702: {
         position.components[0] = 10.0f;
         position.components[2] = -70.0f;
         position.components[1] = 0.0f;
@@ -757,6 +766,7 @@ void ovl_09114_b778(ArgB778 *update)
         }
         controller->state++;
         break;
+    }
 
     case 703:
         break;
@@ -768,7 +778,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 705:
         break;
 
-    case 170:
+    case 170: {
         position.components[0] = 0.0f;
         position.components[1] = -14.0f;
         position.components[2] = 0.0f;
@@ -809,9 +819,10 @@ void ovl_09114_b778(ArgB778 *update)
         }
         controller->f1C = -100.0f;
         controller->state++;
+    }
     case 171:
         controller->state++;
-    case 172:
+    case 172: {
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->position = position.components;
@@ -825,12 +836,14 @@ void ovl_09114_b778(ArgB778 *update)
         controller->f1C = (controller->f1C + 3.0f) - 1.0f;
         p4d70->translation[2] -= 0.45f;
         break;
+    }
 
     case 1000: {
+        SceneCommand *sceneCommand = &work.withVector.command;
         float *t18 = D_01B04C80[0].translation;
-        work.withVector.command.flag.object = p43b0;
         work.withVector.command.flag.shift = 0;
-        work.withVector.command.flag.set = 1;
+        work.withVector.command.flag.object = p43b0;
+        sceneCommand->flag.set = 1;
         func_01B11120(&work.withVector.command.flag);
         {
             CameraFlag *message = &work.withVector.command.flag;
@@ -887,7 +900,7 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 1001:
         controller->state = 1002;
-    case 1002:
+    case 1002: {
         if (controller->stateFrames >= 10) {
             p4330->fade.currentColor[3] = 0.0f;
             p4330->fade.targetColor[3] = 80.0f;
@@ -901,6 +914,7 @@ void ovl_09114_b778(ArgB778 *update)
             }
             controller->state++;
         }
+    }
     case 1003:
         controller->f1C += 1.0f;
         p4d70->translation[0] += 2.0f;
@@ -909,7 +923,7 @@ void ovl_09114_b778(ArgB778 *update)
         if (controller->stateFrames >= 30) {
             controller->state++;
         }
-    case 1004:
+    case 1004: {
         func_002DD0B0(position.components, D_01B04C80[0].translation);
         position.components[2] += 2.0f;
         position.components[1] -= controller->f1C;
@@ -921,6 +935,7 @@ void ovl_09114_b778(ArgB778 *update)
             func_01B10D68(message);
         }
         break;
+    }
 
     case 800:
         controller->state = 801;
@@ -929,7 +944,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 801:
         break;
 
-    case 900:
+    case 900: {
         {
             ColorAndScalarFade *message = &work.withVector.command.fade;
             p4330->fade.targetColor[3] = 0.0f;
@@ -990,8 +1005,9 @@ void ovl_09114_b778(ArgB778 *update)
         controller->stateFrames = 0;
         controller->state++;
         break;
+    }
 
-    case 901:
+    case 901: {
         p4d70->translation[2] -= 1.2f;
         if (controller->stateFrames >= 70) {
             position.components[0] = -12.0f;
@@ -1048,8 +1064,9 @@ void ovl_09114_b778(ArgB778 *update)
             controller->state++;
         }
         break;
+    }
 
-    case 902:
+    case 902: {
         p4d70->translation[2] += controller->f1C;
         controller->f1C += 0.1f;
         if (controller->stateFrames >= 20) {
@@ -1068,8 +1085,9 @@ void ovl_09114_b778(ArgB778 *update)
             controller->state++;
         }
         break;
+    }
 
-    case 903:
+    case 903: {
         if (controller->stateFrames >= 65) {
             position.components[0] = -7.0f;
             position.components[1] = -20.0f;
@@ -1095,6 +1113,7 @@ void ovl_09114_b778(ArgB778 *update)
             controller->state++;
         }
         break;
+    }
 
     case 904:
         break;
