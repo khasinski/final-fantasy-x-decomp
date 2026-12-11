@@ -143,4 +143,9 @@
 #define SCENE_BEAM func_01B05BF8
 #define SCENE_CLEAR_BEAMS func_01B05BB8
 #define SCENE_ALLOCATE_SPRITE func_01B056A8
+#define STATE_CASE3(n) STATE_JUMP(n, tail24)
+#define STATE_CASE6(n) STATE_JUMP(n, tail13)
+#define STATE_CASE9(n) STATE_JUMP(n, tail13)
+#define STATE_CASE13(n) STATE_LAND(n, tail13)
+#define STATE_CASE24(n) STATE_LAND(n, tail24)
 #include "../update_formation_scene.inc.c"

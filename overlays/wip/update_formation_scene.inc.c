@@ -263,6 +263,42 @@ extern void SCENE_DIRECTION_MATRIX(float (*)[4], Position),
     SCENE_BEAM(Position, Position, int, void *, int, int, float), SCENE_CLEAR_BEAMS(void);
 extern Sprite *SCENE_ALLOCATE_SPRITE(void);
 
+/* Retail shares some "store the next state" tails between cases; which case lands in which tail differs per
+ * build, so each wrapper picks with STATE_CASE<n> (default: a plain store). */
+#define STATE_JUMP(n, tail) \
+    { \
+        next = n; \
+        goto tail; \
+    }
+#define STATE_LAND(n, tail) \
+    { \
+        next = n; \
+    tail: \
+        SCENE_STATE = next; \
+    }
+#define STATE_STORE(n) SCENE_STATE = n
+#ifndef STATE_CASE1
+#define STATE_CASE1 STATE_STORE
+#endif
+#ifndef STATE_CASE3
+#define STATE_CASE3 STATE_STORE
+#endif
+#ifndef STATE_CASE6
+#define STATE_CASE6 STATE_STORE
+#endif
+#ifndef STATE_CASE8
+#define STATE_CASE8 STATE_STORE
+#endif
+#ifndef STATE_CASE9
+#define STATE_CASE9 STATE_STORE
+#endif
+#ifndef STATE_CASE13
+#define STATE_CASE13 STATE_STORE
+#endif
+#ifndef STATE_CASE24
+#define STATE_CASE24 STATE_STORE
+#endif
+
 #define GRAY(c) ((c) | (c) << 8 | (c) << 16 | (c) << 24)
 /* Each batch connects all three actor pairs in both directions. Selected emissions use a three-point sprite
  * path. */
@@ -392,7 +428,7 @@ int UPDATE_FORMATION_SCENE(void)
         if (!D_006A3BC4)
             SCENE_STATE_FRAME++;
         if (SCENE_TIME_LINE.clock[2] >= (s32)((u32)SCENE_TIME_LINE.clock[1] - 0x2d000))
-            SCENE_STATE = 3;
+            STATE_CASE1(3);
         break;
     /* Gather the party and scale the target formation. */
     case 3: {
@@ -517,10 +553,8 @@ int UPDATE_FORMATION_SCENE(void)
                 for (n = 0; n < SCENE_ACTOR_COUNT; n++, a++)
                     a->scaledRadius = a->radius * root;
             }
-            if ((s16)SCENE_GATHER_FRAME >= 320) {
-                next = 6;
-                goto finish_state;
-            }
+            if ((s16)SCENE_GATHER_FRAME >= 320)
+                STATE_CASE3(6);
         }
         break;
     }
@@ -566,10 +600,8 @@ int UPDATE_FORMATION_SCENE(void)
                     break;
                 }
             }
-            if (++SCENE_DESCENT_FRAME >= 105) {
-                next = 8;
-                goto set_state;
-            }
+            if (++SCENE_DESCENT_FRAME >= 105)
+                STATE_CASE6(8);
         }
         break;
     }
@@ -627,7 +659,7 @@ int UPDATE_FORMATION_SCENE(void)
                 func_002D02E8(SCENE_FORMATION_SOUND, 10, 14, 256);
             }
             if (++SCENE_ASCENT_FRAME >= 265)
-                SCENE_STATE = 9;
+                STATE_CASE8(9);
         }
         break;
     }
@@ -698,10 +730,8 @@ int UPDATE_FORMATION_SCENE(void)
             }
             if (SCENE_FLIGHT_ELAPSED >= 0)
                 SCENE_FLIGHT_ELAPSED++;
-            if ((s16)++SCENE_FLIGHT_FRAME >= 190) {
-                next = 13;
-                goto set_state;
-            }
+            if ((s16)++SCENE_FLIGHT_FRAME >= 190)
+                STATE_CASE9(13);
         }
         break;
     }
@@ -730,11 +760,8 @@ int UPDATE_FORMATION_SCENE(void)
             }
             SCENE_START_EFFECT(SCENE_FORMATION_EFFECT, 21, 0, 0, 0, 0, 0, 0, 0.5f, 0.5f, 0.5f);
         }
-        if (!D_006A3BC4 && (s16)++SCENE_FORMATION_FRAME >= 60) {
-            next = 16;
-        set_state:
-            SCENE_STATE = next;
-        }
+        if (!D_006A3BC4 && (s16)++SCENE_FORMATION_FRAME >= 60)
+            STATE_CASE13(16);
         break;
     /* Charge the party with beams and sprites. */
     case 16: {
@@ -1280,11 +1307,8 @@ int UPDATE_FORMATION_SCENE(void)
                 SCENE_FADE_FRAME++;
             } else
                 SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
-            if ((s16)++SCENE_FINALE_FRAME >= 160) {
-                next = 100;
-            finish_state:
-                SCENE_STATE = next;
-            }
+            if ((s16)++SCENE_FINALE_FRAME >= 160)
+                STATE_CASE24(100);
         }
         break;
     }
