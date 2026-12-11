@@ -407,7 +407,7 @@ void ovl_09114_b778(ArgB778 *update)
         D_01B04280.f20 = 1.0f;
         D_01B04280.b1C = 0;
         D_01B04280.w24 = 0;
-        work.withVector.command.flags.p0 = p43b0;
+        work.withVector.command.flags.p0 = &D_01B043B0;
         work.withVector.command.flags.b5 = D_01B00964;
         func_01B11280(&work.withVector.command);
         controller->stateFrames = 0;
