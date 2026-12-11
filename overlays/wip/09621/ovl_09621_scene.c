@@ -186,7 +186,7 @@ again:
         w->rotation.angles[2] = w->sourceRotation.angles[2];
         q = &a.attach.command;
         a.attach.command.object = &w->transforms[0];
-        a.attach.command.position = &w->positionNode;
+        p->attach.command.position = &w->positionNode;
         a.attach.command.rotation = &w->rotation;
         q->scale = D_01B00910;
         q->parent = D_01B00BB0;
@@ -212,8 +212,8 @@ again:
 
         a.resource.resource = D_01B0070C;
         p->resource.parent = D_01B00BB0;
-        a.resource.target = &w->positionNode;
         p->resource.source = D_01B00970;
+        a.resource.target = &w->positionNode;
         p->resource.index = 1;
         a.resource.object = &w->sound;
         func_01B15278(&p->resource);
@@ -259,7 +259,7 @@ again:
         start_effect(&a.effect, &p->effect, &w->effects[0], &w->transforms[1], 1);
         func_01B15AE8(&p->effect);
 
-        p->ramp.value = 1.0f;
+        a.ramp.value = 1.0f;
         a.ramp.object = &w->actor;
         p->ramp.duration = 10;
         func_01B0D840(p);
@@ -352,7 +352,7 @@ again:
         p->pulse.initialY = 3.0f;
         p->pulse.finalY = 8.0f;
         p->pulse.finalGain = 1.0f;
-        p->pulse.duration = 15.0f;
+        a.pulse.duration = 15.0f;
         p->pulse.initialX = 3.0f;
         p->pulse.finalX = 8.0f;
         p->pulse.initialGain = 1.0f;
@@ -465,7 +465,7 @@ again:
         origin = a.v[2];
         sum = a.v[1];
         func_002DD0B0(origin, D_01B00900);
-        p->v[1][3] = 1.0f;
+        a.v[1][3] = 1.0f;
         a.v[1][0] = 0.0f;
         a.v[1][1] = 0.0f;
         a.v[1][2] = 0.0f;
@@ -520,7 +520,7 @@ again:
         for (i = 0; i < 20; i++)
             func_01B07730(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
         p->pulse.finalX = 5.0f;
-        a.pulse.target = w->pulseTarget;
+        p->pulse.target = w->pulseTarget;
         p->pulse.initialX = 2.0f;
         p->pulse.finalY = 14.0f;
         p->pulse.initialY = 6.0f;
