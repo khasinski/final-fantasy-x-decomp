@@ -1011,18 +1011,19 @@ int UPDATE_FORMATION_SCENE(void)
                     int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
                     int i;
                     Actor *a = SCENE_PARTY;
+                    Trail *trail;
                     SCENE_CIRCLE_PARTY(a, 3, formationCenter, 0, 0x8000, sampleAngle(yaw) * 112.32000000000001);
-                    for (i = 0; i < 3; i++, a++) {
-                        SCENE_BEAMS[i].from = a->transform.position;
+                    for (i = 0, trail = SCENE_TRAILS, beam = SCENE_BEAMS; i < 3; i++, a++, beam++, trail++) {
+                        beam->from = a->transform.position;
                         {
                             Actor *b;
                             if (i >= 2)
                                 b = SCENE_PARTY;
                             else
                                 b = &SCENE_PARTY[i + 1];
-                            SCENE_BEAMS[i].to = b->transform.position;
+                            beam->to = b->transform.position;
                         }
-                        SCENE_TRAILS[i].position = a->transform.position;
+                        trail->position = a->transform.position;
                     }
                     if (t < 30) {
                         s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
