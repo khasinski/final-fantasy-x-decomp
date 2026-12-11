@@ -277,8 +277,8 @@ retry:
         func_01B0DE30(m);
         {
             TransformNodeInit *message = &m50.m60.message;
-            m50.m60.message.rotation = D_01B07750;
-            message->position = D_01B00A20;
+            m->m60.message.rotation = D_01B07750;
+            m50.m60.message.position = D_01B00A20;
             message->scale = D_01B00A50;
             m50.m60.message.object = &p6bd0->node;
             message->parent = &D_01B00CF0;
@@ -547,7 +547,7 @@ retry:
             m50.animation.resource = D_01B1C15C;
             m->animation.data = D_01B1C130;
             m->animation.index = 2;
-            m50.animation.parent = &D_01B00D30;
+            m->animation.parent = &D_01B00D30;
             func_01B19D70(&m->animation);
             p73c0->vec20[0] = 1.0f;
             p73c0->vec20[1] = 1.0f;
