@@ -178,5 +178,60 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09096_draw_height_band_mesh.c",
+    "containers": [
+      9096,
+      9108
+    ],
+    "text_start": "0x01B00588",
+    "text_end": "0x01B01340",
+    "functions": 1,
+    "discovered_code_bytes": 3512,
+    "cflags": [
+      "-O2",
+      "-Btools/cc/ee-as-delay-r5900/",
+      "-malign-loops=3"
+    ],
+    "syms": {
+      "func_01B00588": "0x01B00588",
+      "func_01B03C10": "0x01B03C10",
+      "func_01B03428": "0x01B03428",
+      "func_01B035D8": "0x01B035D8",
+      "func_01B004E8": "0x01B004E8",
+      "func_01B01D58": "0x01B01D58",
+      "func_01B02080": "0x01B02080"
+    },
+    "container_layouts": [
+      {
+        "cid": 9096,
+        "text_start": "0x01B00588",
+        "text_end": "0x01B01340",
+        "syms": {
+          "func_01B00588": "0x01B00588",
+          "func_01B03C10": "0x01B03C10",
+          "func_01B03428": "0x01B03428",
+          "func_01B035D8": "0x01B035D8",
+          "func_01B004E8": "0x01B004E8",
+          "func_01B01D58": "0x01B01D58",
+          "func_01B02080": "0x01B02080"
+        }
+      },
+      {
+        "cid": 9108,
+        "text_start": "0x01B00570",
+        "text_end": "0x01B01328",
+        "syms": {
+          "func_01B00588": "0x01B00570",
+          "func_01B03C10": "0x01B03B50",
+          "func_01B03428": "0x01B03368",
+          "func_01B035D8": "0x01B03518",
+          "func_01B004E8": "0x01B004D0",
+          "func_01B01D58": "0x01B01C98",
+          "func_01B02080": "0x01B01FC0"
+        }
+      }
+    ]
   }
 ]

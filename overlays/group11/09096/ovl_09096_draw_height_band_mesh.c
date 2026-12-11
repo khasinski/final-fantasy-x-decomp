@@ -5,4 +5,4 @@
 #define PROJECT_POINTS func_01B004E8
 #define CHARACTER_POSITION func_01B01D58
 #define CHARACTER_HEIGHT func_01B02080
-#include "../draw_height_band_mesh.inc.c"
+#include "draw_height_band_mesh.inc.c"
