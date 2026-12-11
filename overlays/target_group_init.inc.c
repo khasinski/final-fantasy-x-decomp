@@ -178,9 +178,12 @@ void func_01B0E198(TargetGroupInit *args)
         __asm__("" : : "r"(flags & 1));
         group->flags = flags;
     }
-    /* DEBT(FAKE): An empty instruction. Retail has one more insn at GCSE time, which sizes the expression hash
+    /* DEBT(FAKE): Empty instructions. Retail has more insns at GCSE time, which sizes the expression hash
        table so PRE numbers the hoisted group field addresses, and so their spill slots, in retail order. */
     __asm__ volatile("");
+#ifdef TARGET_GROUP_SPECIAL_CENTER
+    __asm__ volatile("");
+#endif
     group->ids = MsGetTargetList(group->sourceId, &group->count);
     /* DEBT(ORDER): Require group->ids at this point to constrain instruction scheduling. */
     __asm__("" : : "m"(group->ids));
@@ -200,15 +203,15 @@ void func_01B0E198(TargetGroupInit *args)
     sum.y = 0.0f;
     sum.x = 0.0f;
 #ifdef TARGET_GROUP_SPECIAL_CENTER
-    for (i = 0, target = group->targets; i < group->count; i++, target++) {
+    for (i = 0; i < group->count; i++) {
         if (func_001B4E18(group->targets[i].character.id) == 0x1084) {
-            get_center(&target->character, &group->center.v);
+            get_center(&group->targets[i].character, &group->center.v);
             group->center.v.w = 1.0f;
             func_002DD0B0(&group->special_position, &group->center.v);
             group->flags |= 8;
             goto center_ready;
         }
-        get_center(&target->character, &position);
+        get_center(&group->targets[i].character, &position);
 #else
     for (i = 0; i < group->count; i++) {
         get_center(&group->targets[i].character, &position);

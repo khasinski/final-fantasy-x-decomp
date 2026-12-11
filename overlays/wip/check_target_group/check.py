@@ -18,7 +18,7 @@ LAYOUTS = {
 
 
 def run(cid, args):
-    folder = ROOT / f"overlays/wip/{cid:05}"
+    folder = ROOT / f"overlays/group11/{cid:05}"
     special_center = cid in (9208, 9657)
     suffix = "init_target_group" if special_center else "target_init"
     wrapper = folder / f"ovl_{cid:05}_{suffix}.c"
