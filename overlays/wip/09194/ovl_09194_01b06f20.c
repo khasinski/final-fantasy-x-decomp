@@ -132,9 +132,9 @@ DEF_CALL2(func_01B10348)
 static __inline__ void call_func_01B10348_r(void *a, void *b) { void *m[2]; m[1] = b; m[0] = a; func_01B10348(m); }
 static __inline__ void call_func_01B10EB0_r(void *a, void *b) { void *m[2]; m[1] = b; m[0] = a; func_01B10EB0(m); }
 DEF_CALL2(func_01B10EB0)
-DEF_CALL3(func_01B10818)
+static __inline__ void call_func_01B10818(void *a, void *b, void *c) { void *m[3]; m[1] = b; m[2] = c; m[0] = a; func_01B10818(m); }
 DEF_CALL5(func_01B13FF8)
-DEF_CALL6(func_01B11A28)
+static __inline__ void call_func_01B11A28(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[2] = c; m[3] = d; m[4] = e; m[5] = f; m[0] = a; m[1] = b; func_01B11A28(m); }
 
 static __inline__ void call_func_01B11AB0(void *node, u8 b)
 {
@@ -168,11 +168,7 @@ static __inline__ void calc_center(float *dst)
     }
     {
         float inv = 1.0f / n;
-        VU0_LQC2(31, 0, sum);
-        VU0_LQC2(29, 0, pos);
-        VU0_QMTC2(30, inv);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, pos);
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
     }
     OVL_VEC3_OP("vadd", dst, origin, pos);
     dst[3] = 1.0f;
@@ -214,8 +210,8 @@ s32 func_01B06F20(void)
     call_func_01B10348_r(&D_01B00CB0, &D_01B00A78);
     calc_center(D_01B00CB0.v20);
 
-    call_func_01B10EB0(&D_01B00B30, &D_01B00A78);
-    D_01B00B30.v20[0] = 0;
+    call_func_01B10EB0_r(&D_01B00B30, &D_01B00A78);
+    *(s32 *)&D_01B00B30.v20[0] = 0;
     func_001B6E48(D_01B00680, &angle);
     *(s32 *)&D_01B00B30.v20[2] = 0;
     *(s32 *)&D_01B00B30.v20[1] = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
