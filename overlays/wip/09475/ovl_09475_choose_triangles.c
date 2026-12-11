@@ -80,6 +80,7 @@ void ovl_09475_choose_triangles(void)
     int index, tries;
     int base, part;
     int count, stride, i;
+    int scale = 0x447A0000;
 
     func_01B03EF8(0, world);
     world[3][0] = world[3][1] = world[3][2] = 0.0f;
@@ -164,7 +165,7 @@ void ovl_09475_choose_triangles(void)
         func_002DCE08(b, matrix, item->points[1]);
         func_002DCE08(c, matrix, item->points[2]);
         func_01B01938(position, a, b, c);
-        VEC_SCALE(position, position, 0x447A0000);
+        VEC_SCALE(position, position, scale);
         func_01B06FF8(item->direction, origin, position);
         func_01B046E0(part, 1);
         hit->vertices = 0;
