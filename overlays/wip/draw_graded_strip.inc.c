@@ -1,4 +1,4 @@
-/* WIP (LEV 68 at -O2 -G0 in 9194 and 9647). The strip builder is an inline helper: its locals form a block of the
+/* WIP (LEV 83 at -O2 -G0 in 9194). The strip builder is an inline helper: its locals form a block of the
  * frame addressed through one base register (retail s4), and its constant-address argument folds into
  * sp-relative loads except where noted. */
 #include "../p6_overlay.h"
@@ -128,12 +128,12 @@ static inline void build_strip(Strip *s) {
     t = inner.x;
     inner.x = inner.y * s->width;
     inner.y = -t * s->width;
-    inner.z = inner.w = 0;
-    outer.x = inner.x * (s->width * 5.0f);
     outer.y = inner.y * (s->width * 5.0f);
-    outer.z = outer.w = 0;
     c0p = channels[0];
     c2p = channels[2];
+    inner.z = inner.w = 0;
+    outer.x = inner.x * (s->width * 5.0f);
+    outer.z = outer.w = 0;
     c1p = channels[1];
     VU0_QMTC2(31, 0x437f0000);
     VU0_LQC2(30, 0, sv->colors[2]);
@@ -303,21 +303,21 @@ void DRAW_GRADED_STRIP(Effect *e) {
     build_strip(&strip);
     header = (Header *)STRIP_HEADER;
     draw.flags = 0x2404;
-    draw.context = D_00303550;
     draw.material = header->blend.material;
+    draw.matrix[2] = D_01B009C0;
+    draw.vertices = (u8 *)header + header->va;
     draw.zeroC = 0;
     draw.offset = 0;
-    draw.rgba = 0x80808080;
-    draw.zero1C = 0;
+    draw.data = (u8 *)header + header->na;
     draw.zero40 = 0;
     draw.matrix[3] = D_01B009C0;
-    draw.matrix[2] = D_01B009C0;
+    draw.context = D_00303550;
+    draw.matrix44 = D_01B009C0;
     draw.matrix[1] = D_01B009C0;
     draw.matrix[0] = D_01B009C0;
-    draw.matrix44 = D_01B009C0;
     draw.light = D_01B008D0;
+    draw.rgba = 0x80808080;
+    draw.zero1C = 0;
     draw.packet = D_01B00048;
-    draw.vertices = (u8 *)header + header->va;
-    draw.data = (u8 *)header + header->na;
     D_01B00048 = op1_md_draw(header, &draw);
 }
