@@ -587,6 +587,8 @@ again:
             break;
         }
         {
+            Obj *cr;
+
             call1_unlinkDrift(&w->n30);
             w->n00.v20.f[1] = -0.7f;
             copyVec(&w->scaleNode.v20, unitScale);
@@ -605,6 +607,7 @@ again:
             w->pairScale.v20.f[3] = 0.1f;
             w->pairScale.v20.f[1] = 1.0f;
             w->pairScale.v20.f[2] = 1.0f;
+            cr = &cameraRotation;
             for (i = 0; i < 2; i++) {
                 actors[i] = spawnActor(0x3010);
                 actorOption(actors[i], 0);
@@ -618,11 +621,7 @@ again:
                 ((s32 *)&w->actorDrift[i])[10] = 0;
                 call_initRotation(&w->actorRot[i], resource);
                 ((s32 *)&w->actorRot[i])[8] = 0;
-                {
-                    s32 *cr = cameraRotation.v20.w;
-
-                    ((s32 *)&w->actorRot[i])[9] = cr[1] + 40960 - i * 16384;
-                }
+                ((s32 *)&w->actorRot[i])[9] = cr->v20.w[1] + 40960 - i * 16384;
                 ((s32 *)&w->actorRot[i])[10] = 0;
                 call_setupTransform(&actorMeshes[i], resource, p8, &w->actorPosition[i], &w->actorRot[i], &sourceNode);
                 actorMeshes[i].enabled = 1;
