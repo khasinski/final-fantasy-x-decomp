@@ -1,0 +1,73 @@
+{
+  "module": "MCSERV.IRX",
+  "align": 16,
+  "units": [
+    {
+      "src": "psii.S"
+    },
+    {
+      "src": "exports.S"
+    },
+    {
+      "src": "mcserv.c"
+    },
+    {
+      "src": "tables.S"
+    }
+  ],
+  "names": {
+    "loadcore_6": "RegisterLibraryEntries",
+    "loadcore_7": "ReleaseLibraryEntries",
+    "intrman_9": "CpuEnableIntr",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr",
+    "sysclib_12": "memcpy",
+    "sysclib_29": "strncmp",
+    "sysclib_36": "strtol",
+    "stdio_4": "printf",
+    "sifman_5": "sceSifInit",
+    "sifman_7": "sceSifSetDma",
+    "sifman_8": "sceSifDmaStat",
+    "sifman_29": "sceSifCheckInit",
+    "sifcmd_14": "sceSifInitRpc",
+    "sifcmd_17": "sceSifRegisterRpc",
+    "sifcmd_19": "sceSifSetRpcQueue",
+    "sifcmd_22": "sceSifRpcLoop",
+    "sifcmd_23": "sceSifGetOtherData",
+    "sifcmd_24": "sceSifRemoveRpc",
+    "sifcmd_25": "sceSifRemoveRpcQueue",
+    "thbase_4": "CreateThread",
+    "thbase_5": "DeleteThread",
+    "thbase_6": "StartThread",
+    "thbase_10": "TerminateThread",
+    "thbase_14": "ChangeThreadPriority",
+    "thbase_20": "GetThreadId",
+    "thbase_22": "ReferThreadStatus",
+    "thbase_33": "DelayThread",
+    "thsemap_6": "SignalSema",
+    "thsemap_8": "WaitSema",
+    "mcman_6": "McOpen",
+    "mcman_7": "McClose",
+    "mcman_8": "McRead",
+    "mcman_9": "McWrite",
+    "mcman_10": "McSeek",
+    "mcman_11": "McFormat",
+    "mcman_12": "McGetDir",
+    "mcman_13": "McDelete",
+    "mcman_14": "McFlush",
+    "mcman_15": "McChDir",
+    "mcman_16": "McSetFileInfo",
+    "mcman_21": "McDetectCard2",
+    "mcman_22": "McGetFormat",
+    "mcman_23": "McGetEntSpace",
+    "mcman_24": "McReplaceBadBlock",
+    "mcman_26": "McCloseAll",
+    "mcman_36": "McUnformat",
+    "mcman_37": "McRetOnly",
+    "mcman_38": "McGetFreeClusters",
+    "mcman_39": "McGetMcType",
+    "mcman_42": "McGetModuleInfo",
+    "mcman_45": "McCheckBlock",
+    "mcman_53": "McGetSemaId"
+  }
+}
