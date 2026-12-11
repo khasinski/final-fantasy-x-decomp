@@ -120,9 +120,12 @@ static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u
 typedef struct { SceneVectorNode *object; u8 *parent; } AttachArg;
 static inline void call_14b40(SceneVectorNode *p0, u8 *p4) {
     AttachArg m;
+    /* DEBT(REG): The argument register is live before the message stores, so reload skips a0 for them. */
+    register AttachArg *ap __asm__("$4") = &m;
+    __asm__("" : "+r"(ap));
     m.object = p0;
     m.parent = p4;
-    func_01B14B40(&m);
+    func_01B14B40(ap);
 }
 static inline void call_10f60(void *object, void *position) {
     ObjectMessage message = {{object, position}};
@@ -145,17 +148,19 @@ static inline void call_11078(P5Chr *p0, s32 *p4) {
     message.angles = p4;
     func_01B11078(&message);
 }
+/* 16360 message with every field a generic pointer: the object store keeps its place among the others. */
+typedef struct { void *object, *parent, *componentData, *position, *rotation, *scale; } TransformAttachInit;
 static inline void initialize_transform(ComponentTransformNode *object, void *parent, void *componentData,
                                         SceneVectorNode *position, Obj7760Elem *rotation, void *scale)
 {
-    ComponentTransformInit command;
+    TransformAttachInit command;
     command.position = position;
     command.object = object;
     command.parent = parent;
     command.scale = scale;
     command.componentData = componentData;
     command.rotation = rotation;
-    func_01B16360(&command);
+    func_01B16360((ComponentTransformInit *)&command);
 }
 static inline void initialize_transform2(ComponentTransformNode *object, void *parent, void *componentData,
                                         SceneVectorNode *position, Obj7760Elem *rotation, void *scale)
@@ -223,28 +228,13 @@ static inline void call_15010(SceneTranslation *node, void *parent, ComponentTra
     m.source = source;
     func_01B15010(&m);
 }
-/* DEBT(FAKE): Split literal addresses reproduce the retail loads in this constructor call. */
-static inline void call_15010_a(void) {
-    AttachmentMessage m;
-    /* DEBT(REG): Build the attachment address 01B06BE0 in a2 for message offset 8. */
-    register u32 attachmentAddress __asm__("$6");
-    /* DEBT(REG): Build the owner address 01B07190 in a3 for the first message field. */
-    register u32 ownerAddress __asm__("$7");
-    u8 *resource;
-    /* DEBT(ORDER): Start the attachment address before materializing the owner-address high half. */
-    attachmentAddress = 0x01B00000u; __asm__("" : "+r"(attachmentAddress));
-    /* DEBT(ORDER): Start the owner address before completing the attachment pointer. */
-    ownerAddress = 0x01B00000u; __asm__("" : "+r"(ownerAddress));
-    attachmentAddress += 0x6BE0;
-    ownerAddress += 0x7190;
-    m.args.attachment = (void *)attachmentAddress;
-    resource = D_01B00D00;
-    m.args.object = (void *)ownerAddress;
-    /* DEBT(ORDER): Keep the volatile resource store ahead of dispatch. */
-    *(void *volatile *)&m.args.argument = resource; __asm__ volatile("");
-    func_01B15010(&m.translation);
+static inline void call_15010_a(void *object, void *source) {
+    SceneTranslationInit m;
+    m.source = source;
+    m.object = object;
+    m.parent = (P6Node *)D_01B00D00;
+    func_01B15010(&m);
 }
-
 static inline void initialize_camera(void *object, void *parent, float distance)
 {
     CameraInit message;
@@ -314,6 +304,7 @@ void func_01B0B008(ArgB008 *s0)
     ParticleTracker *p52d0;
     SceneVectorNode *p7340;
     SceneTranslation *p7190;
+    SceneCharacterTransform *p6be0;
     ComponentTransformNode *p80f0;
     u8 *p6e00;
     TargetGroup *p5450;
@@ -337,6 +328,7 @@ void func_01B0B008(ArgB008 *s0)
     p5310 = D_01B05310;
     p7340 = &D_01B07340[0];
     p7190 = &D_01B07190[0];
+    p6be0 = &D_01B06BE0;
     p80f0 = &D_01B080F0;
     p6e00 = D_01B06E00;
     p5450 = &D_01B05450;
@@ -382,7 +374,7 @@ void func_01B0B008(ArgB008 *s0)
         *(float volatile *)&p7340->vector[3] = f1_0;
         call_156a8_v(&D_01B07760[0], D_01B00D20);
         call_11078(p70a0, &p7760->w20);
-        initialize_transform(D_01B07FA0, D_01B00D20, &D_01B00AC0, p7340, &D_01B07760[0], D_01B00A60);
+        initialize_transform(p7fa0, D_01B00D20, &D_01B00AC0, p7340, p7760, D_01B00A60);
         initModelLight(p6d40, (struct P6Node *)D_01B00D60);
         p6d40->factors[3] = 0.5f;
         p6d40->factors[2] = 0.5f;
@@ -395,7 +387,7 @@ void func_01B0B008(ArgB008 *s0)
         initialize_target_group(p5450, D_01B00D20, D_01B0090C, 0, 0, -112.0f);
         func_01B0ACA8(D_01B09BD8, p5450);
         call_0d3c0(p6e00, D_01B00D20, p5450);
-        call_15010_a();
+        call_15010_a(p7190, p6be0);
         set_translation(p7190, -0.55f, 15.0f, -0.1f);
         call_14b40(p7430, D_01B00D20);
         {
