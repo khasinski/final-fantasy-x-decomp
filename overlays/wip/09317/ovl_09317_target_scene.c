@@ -128,6 +128,13 @@ static __inline__ void start_group(void *group, void *parent, void *collection, 
     func_01B047C0(m);
 }
 
+static __inline__ void aim_camera(void *camera, int motion, void *target, float speed)
+{
+    Word m[4];
+    m[1].i = motion; m[2].p = target; m[3].f = speed; m[0].p = camera;
+    func_01B068F8(m);
+}
+
 static __inline__ void move_camera(void *camera, int motion, void *target, float speed)
 {
     Word m[4];
@@ -321,7 +328,7 @@ again:
         e = &D_01B01420[1];
         effect = D_01B01D00;
         model = D_01B00FB0;
-        move_camera(D_01B010A0, 185, pos[1].v, 20.f);
+        aim_camera(D_01B010A0, 185, pos[1].v, 20.f);
         call_func_01B097E8(pos, D_01B009A8);
         call_func_01B068C0(D_01B010A0, pos->v);
         pos->v[1] -= .1f;
