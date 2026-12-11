@@ -87,7 +87,7 @@ static inline void load_vertex(Vertex *v) {
         VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
         VU0_SQC2(31, 0, p);                                                                                \
         p++;                                                                                               \
-        copy_qword(p, color);                                                                                \
+        copy_qword(p, col);                                                                                  \
         p++;                                                                                               \
         VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
         VU0_SQC2(31, 0, p);                                                                                \
@@ -112,20 +112,24 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     Qword *pkt;
     int i, k, next;
     unsigned long tex;
-    u32 bank, tag;
     void *ch;
     Vertex *vertices;
     int left, info, cnt, drawn;
+    float *pos;
+    u32 *col;
+    u32 tag, bank;
 
     {
         /* DEBT(FAKE): a dead cycle that flow deletes; its insns size the GCSE hash table. */
-        int d1, d2, d3, d4, d5, d6;
+        int d1, d2, d3, d4, d5, d6, d7, d8;
         d1 = d2 ^ alpha;
         d2 = d1 + alpha;
         d3 = d4 ^ alpha;
         d4 = d3 + alpha;
         d5 = d6 ^ alpha;
         d6 = d5 + alpha;
+        d7 = d8 ^ alpha;
+        d8 = d7 + alpha;
     }
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
@@ -192,6 +196,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         func_002DA610(0, 0);
         func_002DBA28(ch, 0xF0000000);
         if (grp->type == 2) {
+            pos = local[3];
+            col = color;
             for (i = 0; i < grp->count; i++, part++, tri++) {
                 if (part->remaining <= 0) {
                     continue;
@@ -206,7 +212,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 store_angle(&part->angles[1], part->angles[1] + part->spin[1]);
                 func_002DD318(local, identity, part->angles[1]);
                 func_002DD270(local, local, part->angles[0]);
-                add_xyz(local[3], part->center, part->offset);
+                add_xyz(pos, part->center, part->offset);
                 multiply_matrix(local, combined, local);
                 LOAD_PROJECTION(local);
                 VU0_LQC2(19, 0, part->center);
