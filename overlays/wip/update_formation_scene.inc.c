@@ -431,8 +431,7 @@ int UPDATE_FORMATION_SCENE(void)
             frame = (s16)++SCENE_GATHER_FRAME;
             if (frame == 90) {
                 Actor *a = SCENE_PARTY;
-                i = 0;
-                do {
+                for (i = 0; i < 3; i++, a++) {
                     float pos[4];
                     SCENE_EFFECT_OFFSET(pos, a->yaw, 2 * a->width);
                     pos[0] += a->transform.coordinates[0];
@@ -440,8 +439,7 @@ int UPDATE_FORMATION_SCENE(void)
                     pos[2] += a->transform.coordinates[2];
                     SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], SCENE_GATHER_EFFECTS[i], pos[0], pos[1], pos[2],
                                        0, -a->yaw - 0x4000, 0, 0.5f, 0.5f, 0.5f);
-                    i++, a++;
-                } while (i < 3);
+                }
             } else if (frame == 110) {
                 SCENE_START_EFFECT(SCENE_GATHER_SCALE_EFFECT, 16, 0, 0, 0, 0, 0, 0, 0.5f, 0.5f, 0.5f);
             } else if (frame == 215) {
