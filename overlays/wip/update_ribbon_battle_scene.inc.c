@@ -276,6 +276,8 @@ void UPDATE_SCENE(Args *arg)
     float t;
     float u;
     s32 n;
+    s32 k;
+    u8 *ch = child;
 
     t = w->elapsed + (1.0f / 30.0f);
     u = w->phaseTime + (1.0f / 30.0f);
@@ -310,7 +312,7 @@ again:
         goto again;
 
     case 90:
-        call_startChild(child, (void *)1);
+        call_startChild(ch, (void *)1);
         openingOffset.v20.f[0] = 100.0f;
         openingOffset.v20.f[1] = 0.0f;
         openingOffset.v20.f[2] = -50.0f;
@@ -642,26 +644,26 @@ again:
         }
 
     case 52:
-        n = w->count;
-        if (n > 0 && w->phaseTime >= 0.1f) {
-            n--;
-            w->count = n;
+        k = w->count;
+        if (k > 0 && w->phaseTime >= 0.1f) {
+            k--;
+            w->count = k;
             w->phaseTime = 0.0f;
-            call_initNode(&w->burstPosition[n], resource);
-            w->burstPosition[n].v20.f[0] = 0.0f;
-            w->burstPosition[n].v20.f[1] = 0.0f;
-            w->burstPosition[n].v20.f[2] = n * 18.0f + 70.0f;
-            w->burstPosition[n].v20.f[3] = 1.0f;
-            call_initNode(&w->burstScale[n], resource);
-            copyVec(&w->burstScale[n].v20, unitScale);
-            w->burstScale[n].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
-            call_initRotation(&w->burstRotation[n], resource);
-            w->burstRotation[n].v20.w[0] = 0;
-            w->burstRotation[n].v20.w[1] = randInt() & 0xFFFF;
-            w->burstRotation[n].v20.w[2] = 0;
-            call_setupTransform(&w->burstTransforms[n], resource, burstModel, &w->burstPosition[n], &w->burstRotation[n], &w->burstScale[n]);
-            w->burstTransforms[n].enabled = 1;
-            MAKE_EMITTER(w->burstEmitters[n], &w->burstTransforms[n], 0);
+            call_initNode(&w->burstPosition[k], resource);
+            w->burstPosition[k].v20.f[0] = 0.0f;
+            w->burstPosition[k].v20.f[1] = 0.0f;
+            w->burstPosition[k].v20.f[2] = k * 18.0f + 70.0f;
+            w->burstPosition[k].v20.f[3] = 1.0f;
+            call_initNode(&w->burstScale[k], resource);
+            copyVec(&w->burstScale[k].v20, unitScale);
+            w->burstScale[k].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
+            call_initRotation(&w->burstRotation[k], resource);
+            w->burstRotation[k].v20.w[0] = 0;
+            w->burstRotation[k].v20.w[1] = randInt() & 0xFFFF;
+            w->burstRotation[k].v20.w[2] = 0;
+            call_setupTransform(&w->burstTransforms[k], resource, burstModel, &w->burstPosition[k], &w->burstRotation[k], &w->burstScale[k]);
+            w->burstTransforms[k].enabled = 1;
+            MAKE_EMITTER(w->burstEmitters[k], &w->burstTransforms[k], 0);
         }
         if (w->frame < 30) {
             break;
@@ -678,26 +680,26 @@ again:
         w->frame = 0;
 
     case 53:
-        n = w->count;
-        if (n > 0 && w->phaseTime >= 0.1f) {
+        k = w->count;
+        if (k > 0 && w->phaseTime >= 0.1f) {
             void *m80[1];
 
-            n--;
+            k--;
             w->phaseTime = 0.0f;
-            w->count = n;
-            w->burstPosition[n].v20.f[0] = 0.0f;
-            w->burstPosition[n].v20.f[1] = 0.0f;
-            w->burstPosition[n].v20.f[2] = n * 18.0f + 70.0f;
-            w->burstPosition[n].v20.f[3] = 1.0f;
-            copyVec(&w->burstScale[n].v20, unitScale);
-            w->burstScale[n].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
-            w->burstRotation[n].v20.w[0] = 0;
-            w->burstRotation[n].v20.w[1] = randInt() & 0xFFFF;
-            w->burstRotation[n].v20.w[2] = 0;
-            w->burstTransforms[n].source = burstModelAlt;
-            m80[0] = w->burstEmitters[n];
+            w->count = k;
+            w->burstPosition[k].v20.f[0] = 0.0f;
+            w->burstPosition[k].v20.f[1] = 0.0f;
+            w->burstPosition[k].v20.f[2] = k * 18.0f + 70.0f;
+            w->burstPosition[k].v20.f[3] = 1.0f;
+            copyVec(&w->burstScale[k].v20, unitScale);
+            w->burstScale[k].v20.f[3] = (randFloat() - 0.99f) * 0.05f + 0.05f;
+            w->burstRotation[k].v20.w[0] = 0;
+            w->burstRotation[k].v20.w[1] = randInt() & 0xFFFF;
+            w->burstRotation[k].v20.w[2] = 0;
+            w->burstTransforms[k].source = burstModelAlt;
+            m80[0] = w->burstEmitters[k];
             stopEmitter(m80);
-            MAKE_EMITTER(w->burstEmitters[n], &w->burstTransforms[n], 0);
+            MAKE_EMITTER(w->burstEmitters[k], &w->burstTransforms[k], 0);
         }
         if (w->frame < 30) {
             break;
@@ -823,9 +825,9 @@ again:
             void *m112[1];
 
             reset(model);
-            m104[0] = child;
+            m104[0] = ch;
             closeFirst(m104);
-            m108[0] = child;
+            m108[0] = ch;
             closeSecond(m108);
             m112[0] = arg->owner;
             closeOwner(m112);
