@@ -423,5 +423,30 @@
       "func_01B06FF8": "0x01B06FF8",
       "func_01B071A0": "0x01B071A0"
     }
+  },
+  {
+    "src": "ovl_09475_textured_mesh.c",
+    "containers": [
+      9475
+    ],
+    "text_start": "0x01B00CE8",
+    "text_end": "0x01B01424",
+    "functions": 1,
+    "discovered_code_bytes": 1852,
+    "syms": {
+      "func_01B00CA8": "0x01B00CA8",
+      "func_01B05078": "0x01B05078"
+    },
+    "container_layouts": [
+      {
+        "cid": 9475,
+        "text_start": "0x01B00CE8",
+        "text_end": "0x01B01424",
+        "syms": {
+          "func_01B00CA8": "0x01B00CA8",
+          "func_01B05078": "0x01B05078"
+        }
+      }
+    ]
   }
 ]
