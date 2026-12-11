@@ -64,14 +64,8 @@ static inline void transform(Vec out, Matrix m, Vec in, int project)
 /* STQ: the texture coordinates divided by the clip w. */
 static inline void stq(Qword *out, Vec st, float w)
 {
-    union {
-        float f;
-        u32 bits;
-    } clipW;
-
-    clipW.f = w;
     VU0_LQC2(1, 0, st);
-    VU0_QMTC2(2, clipW.bits);
+    VU0_QMTC2(2, w);
     VU0_OP("vdiv Q,$vf0w,$vf2x");
     VU0_OP("vwaitq");
     VU0_OP("vmulq.xyz $vf1,$vf1,Q");
