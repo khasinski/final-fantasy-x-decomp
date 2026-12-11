@@ -484,7 +484,8 @@ again:
 
                 VU0_RIBBON_COPY_XYZ(dst, src);
             }
-            offsetRoot.v20.f[1] -= 200.0f;
+            /* DEBT(TYPE): a plain float node view keeps this store out of the int alias set so the lead actor load is free to move. */
+            ((NodeF *)&offsetRoot)->v20.f[1] -= 200.0f;
             linkARoot.link = &pc;
             linkBRoot.source = secondCamera;
             motion(leadActor, 1, 179);
