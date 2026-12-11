@@ -11,7 +11,7 @@ ROOT, BASE, bits = (dispatch[key] for key in ("ROOT", "BASE", "bits"))
 def main():
     raw = (ROOT / 'build/overlay-audit/overlay-group11-file09199.bin').read_bytes()
     with tempfile.TemporaryDirectory() as work:
-        image, size = dispatch['rebuild'](Path(work), HERE.parent / 'ovl_09199_b098.c', BASE + 0xb098)
+        image, size = dispatch['rebuild'](Path(work), ROOT / 'overlays/group11/09199/ovl_09199_b098.c', BASE + 0xb098)
     linked = bytearray(raw)
     linked[0xb098:0xb098 + len(image)] = image
 
