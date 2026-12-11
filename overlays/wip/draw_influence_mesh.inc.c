@@ -283,7 +283,9 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
         multiply_matrix(transform, lighting, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
-            TRANSFORM_INFLUENCE(influences[j].transformed, influences[j].position, object);
+            Influence *inf = &influences[j];
+
+            TRANSFORM_INFLUENCE(inf->transformed, inf->position, object);
         }
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
