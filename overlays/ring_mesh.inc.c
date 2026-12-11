@@ -93,8 +93,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     out->normalOffset = 0x10450;
     hdr->type = 7;
     mesh = out;
-    hdr->tex = tex->tex0;
-    hdr->count = out->primitiveCount;
+    {
+        u64 tex0 = tex->tex0;
+        hdr->count = out->primitiveCount;
+        hdr->tex = tex0;
+    }
     np = (Vec4 *)((u8 *)mesh + mesh->normalOffset);
     vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset);
     for (i = 0; i < 33; i++) {
