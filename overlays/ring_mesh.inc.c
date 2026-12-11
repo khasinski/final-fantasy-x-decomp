@@ -56,6 +56,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int w;
     float r;
     float dr;
+    register float te __asm__("$f11"); /* DEBT(REG): the outer radius of the band sweep lives in $f11 */
     float ang;
     float t;
     float phase;
@@ -126,7 +127,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         t += r;
         ang += g;
     }
-    dr = t;
+    te = t;
     ox = ang;
     t = rg->r;
     r = rg->dr;
@@ -141,7 +142,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         off = i * 16;
         p = (Vec4 *)((u8 *)mesh + mesh->vertexOffset + off);
         w = (int)(ox - ang) & 0xFFF;
-        hz = dr - t;
+        hz = te - t;
         hz = eff_sin_t[w] * hz;
         if (w < 0x800) {
             k = w / 2;
