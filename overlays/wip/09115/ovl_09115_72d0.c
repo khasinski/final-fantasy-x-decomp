@@ -56,9 +56,6 @@ void func_01B072D0(P6Iter *arg)
         register float scale __asm__("$f26");
         /* DEBT(REG): Keep random in $3 for the assignment from func_001ACEA0(). */
         register s32 random __asm__("$3");
-        /* DEBT(REG): Keep amplitude in $f21 for the assignment from 0.2f. */
-        register float amplitude __asm__("$f21");
-        float sizeFactor;
         if (st->cooldown-- != 0) goto draw;
         random = func_001ACEA0();
         spawn.n = ((random >> 2) & 31) + 16;
@@ -70,10 +67,6 @@ void func_01B072D0(P6Iter *arg)
         center = 0.99f;
         /* DEBT(ORDER): Keep center live across this point. */
         __asm__("" : "+f"(center));
-        amplitude = 0.2f;
-        sizeFactor = 0.6f;
-        /* DEBT(ORDER): Keep center, scale live across this point with amplitude available. */
-        __asm__("" : "+f"(center), "+f"(scale) : "f"(amplitude));
         for (k = 0; k < 2; k++) {
             SpriteParticle *p = spawn.out_p[k];
             for (i = 0; i < (s32)spawn.out_n[k]; i++, p++) {
@@ -93,7 +86,7 @@ void func_01B072D0(P6Iter *arg)
                     size = term + bias;
                     p->c.color = 0x80808080;
                     p->rot = 0;
-                    p->baseScale = (size * amplitude + amplitude) * sizeFactor;
+                    p->baseScale = (size * 0.2f + 0.2f) * 0.6f;
                 } else {
                     /* DEBT(REG): Keep product in $f0 for the assignment from r * 0.75f. */
                     register float product __asm__("$f0");
@@ -101,7 +94,7 @@ void func_01B072D0(P6Iter *arg)
                     product = r * 0.75f;
                     size = product + 0.15f;
                     p->rot = p->anim.timer;
-                    p->baseScale = (size * amplitude + amplitude) * sizeFactor;
+                    p->baseScale = (size * 0.2f + 0.2f) * 0.6f;
                 }
                 p->growth = 0.0f;
                 p->active = 1;
