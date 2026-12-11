@@ -50,6 +50,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int h;
     int prev;
     int cur;
+    int n;
+    int q;
+    int w;
     float r;
     float dr;
     float ang;
@@ -70,6 +73,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float c0;
     float s1;
     float c1;
+    float height;
+    float height2;
+    float f;
+    float g;
+    float e;
 
     hdr = &out->hdr;
     out->primitiveCount = 0x400;
@@ -87,57 +95,55 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     for (i = 0; i < 33; i++) {
         r = wv->r;
         t = 0.0f;
-        ang = t;
+        height = t;
         for (j = 32; j >= 0; j--) {
 #ifdef RING_MESH_TWIST
-            a = (int)(i * 128.0f + ang) & 0xFFF;
+            k = (int)(i * 128.0f + height) & 0xFFF;
 #else
             /* Sector 32 reads the sine table at 4096 for the closing seam. */
-            a = i * 128;
+            k = i * 128;
 #endif
-            c = (a + 0x400) & 0xFFF;
-            set_ring_vertex_xy(vp, np, a, c, t);
+            c = (k + 0x400) & 0xFFF;
+            set_ring_vertex_xy(vp, np, k, c, t);
             np++;
             vp++;
             r += wv->dr;
 #ifdef RING_MESH_TWIST
-            ang += rg->step;
+            height += rg->step;
 #endif
             t += r;
         }
     }
 
-    /* Integrate the radial profile, then write each band across all sectors. */
     t = rg->r;
     r = rg->dr;
     ang = rg->a;
-    phase = rg->da;
+    g = rg->da;
     for (i = 32; i >= 0; i--) {
         r += rg->ddr;
-        phase += rg->dda;
+        g += rg->dda;
         t += r;
-        ang += phase;
+        ang += g;
     }
-    rEnd = t;
-    aEnd = ang;
+    f = t;
+    ox = ang;
     t = rg->r;
     r = rg->dr;
     ang = rg->a;
-    phase = rg->da;
+    g = rg->da;
     for (i = 0; i < 33; i++) {
-        float height;
         Vec4 *p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
 
-        a = (int)(aEnd - ang) & 0xFFF;
-        height = eff_sin_t[a] * (rEnd - t);
+        a = (int)(ox - ang) & 0xFFF;
+        height = eff_sin_t[a] * (f - t);
         if (a < 0x800) {
             h = a / 2;
         } else {
             h = (a - 0x800) / 2;
         }
         cs = eff_sin_t[h + 0x200];
-        /* The retail routine computes this VU magnitude and discards the result. */
-        VU0_SQRT(cs, cs * cs);
+        sc = cs * cs;
+        VU0_SQRT(cs, sc);
         /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
         __asm__ volatile("" : : "f"(cs));
         for (j = 32; j >= 0; j--) {
@@ -146,20 +152,20 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             p += 33;
         }
         r += rg->ddr;
-        phase += rg->dda;
+        g += rg->dda;
         t += r;
-        ang += phase;
+        ang += g;
     }
 
     vp = (Vec4 *)((u8 *)out + out->vertexOffset);
     ang = op_deg_get(0, vp[0].x, vp[0].z, vp[1].x, vp[1].z);
-    prev = (int)ang;
-    prev = ((u32)prev - 0x400U) & 0xFFFU;
+    n = (int)ang;
+    n = ((u32)n - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
         Vec4 *p;
 
         if (i == 0) {
-            cur = prev;
+            cur = n;
         } else if (i == 32) {
             cur = (int)ang;
             cur = ((u32)cur - 0x400U) & 0xFFFU;
@@ -172,14 +178,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         if (cur >= 0x800) {
             cur -= 0x1000;
         }
-        if (prev >= 0x800) {
-            prev -= 0x1000;
+        if (n >= 0x800) {
+            n -= 0x1000;
         }
-        prev = ((cur + prev) / 2) & 0xFFF;
+        n = ((cur + n) / 2) & 0xFFF;
         p = (Vec4 *)((u8 *)out + out->normalOffset) + i;
-        horizontalExtent = eff_sin_t[prev];
-        cs = eff_sin_t[(prev + 0x400) & 0xFFF];
-        for (j = 32; j >= 0; j--) {
+        horizontalExtent = eff_sin_t[n];
+        cs = eff_sin_t[(n + 0x400) & 0xFFF];
+        for (k = 32; k >= 0; k--) {
             p->z = cs;
             p->x *= horizontalExtent;
             p->y *= horizontalExtent;
@@ -187,30 +193,29 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         }
     }
 
-    /* Project the center and the four extrema to scale the screen-space UVs. */
-    R = 0.0f;
+    s1 = 0.0f;
     r = wv->r;
     for (i = 32; i >= 0; i--) {
         r += wv->dr;
-        R += r;
+        s1 += r;
     }
     func_002B56D8(m, m1, m0);
     func_002B56D8(m, m2, m);
     MMI_SQ_ZERO(0, &point);
     func_002B58B0(&projected.packed, m, &point);
-    point.x = R;
+    point.x = s1;
     ox = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     oy = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     func_002B58B0(&projected.packed, m, &point);
     x0 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
-    point.x = -R;
+    point.x = -s1;
     func_002B58B0(&projected.packed, m, &point);
     horizontalExtent = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     MMI_SQ_ZERO(0, &point);
-    point.y = R;
+    point.y = s1;
     func_002B58B0(&projected.packed, m, &point);
     y0 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
-    point.y = -R;
+    point.y = -s1;
     func_002B58B0(&projected.packed, m, &point);
     y1 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     x0 = x0 - ox;
@@ -229,8 +234,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (y1 < 0.0f) {
         y1 = 0.0f - y1;
     }
-    y0 = (y0 + y1) / (R + R);
-    x0 = (x0 + horizontalExtent) / (R + R);
+    y0 = (y0 + y1) / (s1 + s1);
+    x0 = (x0 + horizontalExtent) / (s1 + s1);
 #ifdef RING_MESH_TWIST
     sc = rg->scale * (1.0f / 256.0f);
 #else
@@ -238,54 +243,60 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
 #endif
 
     pr = out->prim;
+    rEnd = wv->r;
+    dr = wv->dr;
     for (i = 0; i < 32; i++) {
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
         c0 = eff_sin_t[c];
         c1 = eff_sin_t[(c + 0x80) & 0xFFF];
         s0 = eff_sin_t[a];
-        s1 = eff_sin_t[(a + 0x80) & 0xFFF];
+        aEnd = eff_sin_t[(a + 0x80) & 0xFFF];
         t = 0.0f;
-        r = wv->r;
+        r = rEnd;
         k = i * 33;
-        for (j = 0; j < 32; j++, pr++) {
-            pr->vertex[0] = pr->normal[0] = k + j;
-            pr->vertex[1] = pr->normal[1] = k + j + 1;
-            pr->vertex[2] = pr->normal[2] = k + j + 33;
-            pr->vertex[3] = pr->normal[3] = k + j + 34;
-            /* The retail loop builds a radial alpha color and then stores a constant gray instead. */
-            col = 0x808080;
-            col |= (u64)((128 - j * 4) & 0xFF) << 24;
-            /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
-            __asm__ volatile("" : : "r"(col));
-            col = 0x80808080;
-            pr->rgba[0] = col;
-            pr->rgba[1] = col;
-            pr->rgba[2] = col;
-            pr->rgba[3] = col;
-            {
-                float u0, v0, u1, v1, u2, v2, u3, v3, tn;
-                u0 = c0 * t;
-                v0 = s0 * t;
-                r += wv->dr;
-                u2 = c1 * t;
-                v2 = s1 * t;
-                tn = t + r;
-                u1 = c0 * tn;
-                v1 = s0 * tn;
-                u3 = c1 * tn;
-                v3 = s1 * tn;
-                pr->uv[0][0] = ring_texcoord(u0, x0, ox, sc);
-                pr->uv[0][1] = ring_texcoord(v0, y0, oy, sc);
-                pr->uv[2][0] = ring_texcoord(u2, x0, ox, sc);
-                pr->uv[1][0] = ring_texcoord(u1, x0, ox, sc);
-                pr->uv[2][1] = ring_texcoord(v2, y0, oy, sc);
-                pr->uv[1][1] = ring_texcoord(v1, y0, oy, sc);
-                pr->uv[3][0] = ring_texcoord(u3, x0, ox, sc);
-                pr->uv[3][1] = ring_texcoord(v3, y0, oy, sc);
-                t = tn;
-            }
+        j = 0;
+    sector:
+        pr->vertex[0] = pr->normal[0] = k + j;
+        pr->vertex[1] = pr->normal[1] = k + j + 1;
+        pr->vertex[2] = pr->normal[2] = k + j + 33;
+        pr->vertex[3] = pr->normal[3] = k + j + 34;
+        col = 0x808080;
+        prev = 128 - j * 4;
+        col |= (u64)(u8)prev << 24;
+        /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
+        __asm__ volatile("" : : "r"(col));
+        h = 0x80808080;
+        pr->rgba[0] = h;
+        pr->rgba[1] = h;
+        pr->rgba[2] = h;
+        pr->rgba[3] = h;
+        {
+            float u0, v0, u1, v1, u2, v2, u3, v3, tn;
+            u0 = c0 * t;
+            v0 = s0 * t;
+            r += dr;
+            u2 = c1 * t;
+            v2 = aEnd * t;
+            tn = t + r;
+            u1 = c0 * tn;
+            v1 = s0 * tn;
+            u3 = c1 * tn;
+            v3 = aEnd * tn;
+            pr->uv[0][0] = ring_texcoord(u0, x0, ox, sc);
+            pr->uv[0][1] = ring_texcoord(v0, y0, oy, sc);
+            pr->uv[2][0] = ring_texcoord(u2, x0, ox, sc);
+            pr->uv[1][0] = ring_texcoord(u1, x0, ox, sc);
+            pr->uv[2][1] = ring_texcoord(v2, y0, oy, sc);
+            pr->uv[1][1] = ring_texcoord(v1, y0, oy, sc);
+            pr->uv[3][0] = ring_texcoord(u3, x0, ox, sc);
+            pr->uv[3][1] = ring_texcoord(v3, y0, oy, sc);
+            t = tn;
         }
+        j++;
+        pr++;
+        if (j < 32)
+            goto sector;
     }
     ((P2PrimHdr *)pr)->type = -1;
     return (u8 *)out + out->normalOffset + out->normalCount * 16;
