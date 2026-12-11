@@ -22,15 +22,6 @@ static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineInde
     position->x = x;
 }
 
-static inline int ring_texcoord(float component, float stretch, float origin, float scale)
-{
-    float coordinate = component * stretch;
-#ifdef RING_MESH_TWIST
-    coordinate *= scale;
-#endif
-    return (int)((coordinate + origin) * 4096.0f);
-}
-
 void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
 {
@@ -46,27 +37,20 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     Vec4 *vp;
     Vec4 *np;
     int k;
-    u64 col;
     int i;
     int j;
     int a;
     int c;
-    int h;
-    int prev;
     int cur;
     int n;
     int q;
-    int w;
     float r;
     float dr;
     register float te __asm__("$f11"); /* DEBT(REG): the outer radius of the band sweep lives in $f11 */
     float ang;
     float t;
-    float phase;
     float rEnd;
-    float aEnd;
     float cs;
-    float R;
     float ox;
     float oy;
     float x0;
@@ -74,15 +58,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float y0;
     float y1;
     register float sc __asm__("$f9"); /* DEBT(REG): the texture scale lives in $f9 */
-    float s0;
-    float c0;
     float s1;
-    float c1;
     register float height __asm__("$f3"); /* DEBT(REG): the twist offset lives in $f3 */
     float height2;
-    float f;
     float g;
-    float e;
 
     hdr = &out->hdr;
     out->flags = 0x10;
@@ -183,7 +162,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     n = ((u32)n - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
         register Vec4 *p __asm__("$6"); /* DEBT(REG): the normal column pointer lives in $6 */
-
         register int kk __asm__("$11"); /* DEBT(REG): the band counter lives in $11 */
 
         if (i == 0) {
@@ -270,11 +248,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     }
 #ifdef RING_MESH_TWIST
     {
-        register float k __asm__("$f0"); /* DEBT(REG): the 1/256 scale constant is loaded into $f0 */
-        register float l __asm__("$f1"); /* DEBT(REG): the ring scale is loaded into $f1 */
-        l = rg->scale;
-        k = 1.0f / 256.0f;
-        sc = l * k;
+        register float unit __asm__("$f0"); /* DEBT(REG): the 1/256 scale constant is loaded into $f0 */
+        register float scale __asm__("$f1"); /* DEBT(REG): the ring scale is loaded into $f1 */
+        scale = rg->scale;
+        unit = 1.0f / 256.0f;
+        sc = scale * unit;
     }
 #else
     sc = 1.0f;
@@ -291,49 +269,57 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         k = i * 33;
         for (j = 0; j < 32; j++) {
             float x, y, ax, ay, bx, by, cx, cy, dx, dy;
-            register int n1 __asm__("$2");
-            register int n33 __asm__("$3");
-            register int n34 __asm__("$4");
+            register int n1 __asm__("$2"); /* DEBT(REG): the corner indices live in $2, $3 and $4 */
+            register int n33 __asm__("$3"); /* DEBT(REG): see n1 */
+            register int n34 __asm__("$4"); /* DEBT(REG): see n1 */
             int a4;
             q = k + j;
             a4 = j * 4;
             n34 = q + 34;
+            /* DEBT(ORDER): the far corner index is formed before the near ones. */
             __asm__("" : "+r"(q) : "r"(n34));
             n1 = q + 1;
             n33 = q + 33;
             pr->vertex[0] = q;
             pr->normal[0] = q;
             pr->vertex[1] = n1;
+            /* DEBT(ORDER): the first three index stores precede the alpha ramp. */
             __asm__ volatile("");
             q = 128 - a4;
+            /* DEBT(FAKE): keeps the alpha ramp in its own register instead of folding it into the shift. */
             __asm__("" : "+r"(q));
+            /* DEBT(ORDER): the alpha ramp is formed before the remaining index stores. */
             __asm__ volatile("");
             pr->normal[2] = n33;
             pr->normal[3] = n34;
             pr->vertex[2] = n33;
             pr->vertex[3] = n34;
             pr->normal[1] = n1;
+            /* DEBT(ORDER): the index stores finish before the alpha color is built. */
             __asm__ volatile("");
             {
-                register u64 al __asm__("$6");
-                register u64 cc __asm__("$2");
+                register u64 al __asm__("$6"); /* DEBT(REG): the shifted alpha lives in $6 */
+                register u64 cc __asm__("$2"); /* DEBT(REG): the alpha color is built in $2 */
                 al = (u8)q;
                 al <<= 24;
+                /* DEBT(ORDER): the alpha shift precedes the grey constant. */
                 __asm__ volatile("");
                 cc = 0x808080;
+                /* DEBT(FAKE): keeps the grey constant from folding into the OR. */
                 __asm__("" : "+r"(cc));
                 cc |= al;
                 /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
                 __asm__ volatile("" : : "r"(cc));
             }
             {
-                register u32 w __asm__("$2");
+                register u32 w __asm__("$2"); /* DEBT(REG): the white color reuses $2 */
                 w = 0x80808080;
                 pr->rgba[1] = w;
                 pr->rgba[2] = w;
                 pr->rgba[3] = w;
                 pr->rgba[0] = w;
             }
+            /* DEBT(ORDER): the texture coordinates are computed after the color stores. */
             __asm__ volatile("");
             x = eff_sin_t[c] * t;
             y = eff_sin_t[a] * t;
