@@ -844,7 +844,10 @@ int UPDATE_FORMATION_SCENE(void)
                             func_002DCE08(mirror, SCENE_STORM_MATRICES[i], mirror);
                             if (fork)
                                 func_002DCE08(extra, SCENE_STORM_MATRICES[i], extra);
-                            to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
+                            {
+                                Actor *b = i < 2 ? &SCENE_PARTY[i + 1] : SCENE_PARTY;
+                                to = b->transform.coordinates;
+                            }
                             func_002DD020(path[0], from, v);
                             path[0][3] = 1;
                             func_002DD020(path[2], to, mirror);
