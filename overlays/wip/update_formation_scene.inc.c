@@ -367,7 +367,7 @@ static inline void spawnStormBeams(int age, int frame)
         for (i = 0; i < 3; i++) {
             float *from = SCENE_PARTY[i].transform.coordinates;
             for (j = 0; j < 2; j++, sequence++) {
-                Position v, extra, mirror, pad[2], path[3];
+                Position v, extra, mirror, path[3];
                 float w, *to;
                 int steps;
                 int fork;
@@ -1237,11 +1237,12 @@ int UPDATE_FORMATION_SCENE(void)
         break;
     }
     if (!D_006A3BC4) {
+        Actor *a;
         SCENE_UPDATE_SCENE();
-        for (i = 0; i < 3; i++)
-            SCENE_PARTY[i].frame++;
-        for (i = 0; i < SCENE_ACTOR_COUNT; i++)
-            SCENE_TARGETS[i].frame++;
+        for (i = 2, a = SCENE_PARTY; i >= 0; i--, a++)
+            a->frame++;
+        for (i = 0, a = SCENE_TARGETS; i < SCENE_ACTOR_COUNT; i++, a++)
+            a->frame++;
         SCENE_UPDATE_PARTICLES();
     }
     SCENE_DRAW_ACTORS(SCENE_PARTY, 3);
