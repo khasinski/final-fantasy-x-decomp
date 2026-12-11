@@ -1,3 +1,7 @@
+/* Scene controller at 0x01B01CA8. It starts the target group and camera, centres the
+ * camera target on the selected targets, fades in, hides every battle character that
+ * is not a target, runs the second effect wave and fades back out.
+ */
 #include "vector_ops.h"
 
 typedef struct {
@@ -69,10 +73,12 @@ extern void func_01B02D68(void *), func_01B07D70(void *), func_01B070B8(void *),
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+#define DEF_CALL2R(name) static __inline__ void call_##name##_r(void *a, void *b) { void *m[2]; m[1] = b; m[0] = a; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[0] = a; m[5] = f; name(m); }
 
 DEF_CALL1(func_01B0B2A0)
 DEF_CALL2(func_01B07D70)
+DEF_CALL2R(func_01B07D70)
 DEF_CALL2(func_01B070B8)
 DEF_CALL2(func_01B0A7B0)
 DEF_CALL6(func_01B0A7E8)
@@ -162,20 +168,21 @@ void func_01B01CA8(Task *task)
 dispatch:
     switch (scene->state) {
     case 0: {
+        /* The camera's address is taken before the group setup, so it stays in a saved
+           register across func_01B02D68. */
         float *camera;
 
         func_002B2C50(1);
         func_00118058(0);
         camera = D_01B01160;
         start_group(group, D_01B00B18, D_01B00734);
-        call_func_01B07D70(camera, D_01B00B18);
+        call_func_01B07D70_r(camera, D_01B00B18);
         calc_center(D_01B01180);
         D_01B01160[9] -= 10;
         func_001E4C30(0, D_01B01160[8]);
         func_001E4C30(1, D_01B01160[9]);
         func_001E4C30(2, D_01B01160[10]);
         call_func_01B070B8(&D_01B00B60, D_01B00B38);
-        D_01B00B60.f20 = 1;
         D_01B00B60.f3C = 1;
         D_01B00B60.f38 = 1;
         D_01B00B60.f34 = 1;
@@ -183,6 +190,7 @@ dispatch:
         D_01B00B60.f2C = 1;
         D_01B00B60.f28 = 1;
         D_01B00B60.f24 = 1;
+        D_01B00B60.f20 = 1;
         call_func_01B0A7E8(scene->first, D_01B00B18, D_01B008F0, D_01B01160, D_01B00730, 0);
         call_func_01B0A7B0(scene->first, 0);
         scene->state = 70;
