@@ -545,7 +545,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 CameraAngularAxes *message = &work.withVector.command.angularAxes;
                 message->angles = vec60;
                 message->rates = vec40;
-                message->mode = 1;
+                ((CameraAngularAxes *)&work.withVector.command)->mode = 1;
                 vec60[0] = 0;
                 vec40[0] = 0.0f;
                 vec60[1] = 0;
