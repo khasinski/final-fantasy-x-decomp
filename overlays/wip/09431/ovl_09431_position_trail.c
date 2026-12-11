@@ -148,7 +148,8 @@ void func_01B1B290(PositionTrailTask *task)
             }
         }
     case 0x1000:
-        if (trail->flags & 4) {
+        copies = trail->flags & 4;
+        if (copies) {
             work.release[0] = &trail->position;
             func_01B26338(&work.release[0]);
             work.release[1] = &trail->position;
