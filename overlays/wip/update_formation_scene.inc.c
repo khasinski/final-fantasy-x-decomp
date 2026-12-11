@@ -1246,6 +1246,7 @@ int UPDATE_FORMATION_SCENE(void)
             if ((s16)SCENE_SPARKS_FRAME < 60) {
                 int n = 16;
                 while (n--) {
+                    float r;
                     Spark *s = SCENE_ALLOCATE_SPARK();
                     if (!s)
                         break;
@@ -1259,13 +1260,15 @@ int UPDATE_FORMATION_SCENE(void)
                     s->acceleration = -0.0002f;
                     s->position[0] = variedSpark(0.5, 8);
                     s->position[1] = variedSpark(0.5, 8);
-                    s->position[2] = ((func_001ACED8() - 1.0f) + 1.0f) * 10.0f;
+                    r = func_001ACED8() - 1.0f;
+                    s->position[2] = (r + 1.0f) * 10.0f;
                     s->position[3] = 1;
                     s->velocity[0] = variedSpark(0.5, 0.1f);
                     s->velocity[1] = variedSpark(0.3, 0.02f);
                     s->velocity[2] = variedSpark(0.5, 0.1f);
                     s->spin[0] = variedSpark(0.5, 0.01f);
-                    s->spin[1] = (func_001ACED8() - 1.0f) * 0.002f;
+                    r = func_001ACED8() - 1.0f;
+                    s->spin[1] = r * 0.002f;
                     s->spin[2] = variedSpark(0.5, 0.01f);
                 }
             }
