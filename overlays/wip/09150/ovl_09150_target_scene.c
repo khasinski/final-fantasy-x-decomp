@@ -62,9 +62,9 @@ extern void func_01B02E70(void *), func_01B07E78(void *), func_01B0AFC0(void *),
     func_01B071C0(void *), func_01B02B40(void *), func_01B0B830(void *), func_01B072F0(void *),
     func_01B08348(void *), func_01B096D0(void *), func_01B02D98(void *), func_01B073D0(void *),
     func_01B0C888(void *);
-extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int, float *),
-    MsSetChrTransparent(int, int, float), MsSetChrVisible(int, int), func_001C5E90(int, int, int);
-extern int MsEffectGetTargetFlag(int);
+extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int id, float *v);
+extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b), func_001C5E90(int id, int v, int z);
+extern s8 MsEffectGetTargetFlag(u8 id);
 extern u8 *MsGetBattleList(int, int *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
@@ -244,7 +244,7 @@ again:
                 for (j = 0; j < group->count; j++)
                     if (targets[j].actor == *list)
                         goto nextActor;
-                MsSetChrTransparent(*list, 15, 0);
+                MsSetChrTransparent(*list, 0.0f, 15);
                 s->hidden[s->hiddenCount] = *list;
                 s->hiddenCount++;
             nextActor:;
@@ -316,7 +316,7 @@ again:
             break;
         for (i = 0; i < s->hiddenCount; i++) {
             MsSetChrVisible(s->hidden[i], 1);
-            MsSetChrTransparent(s->hidden[i], 15, 1);
+            MsSetChrTransparent(s->hidden[i], 1.0f, 15);
         }
         s->frame = 0;
         s->state++;
