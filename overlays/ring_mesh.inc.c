@@ -323,8 +323,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             q = 128 - a4;
             /* DEBT(FAKE): keeps the alpha ramp in its own register instead of folding it into the shift. */
             __asm__("" : "+r"(q));
-            /* DEBT(ORDER): the alpha ramp is formed before the remaining index stores. */
-            __asm__ volatile("");
             pr->normal[2] = n33;
             pr->normal[3] = n34;
             pr->vertex[2] = n33;
