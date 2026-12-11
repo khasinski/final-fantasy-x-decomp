@@ -1,7 +1,7 @@
 /* Sequence the target effects, hide excluded battle actors, and restore them before release. */
-#include "../../color_transition.h"
-#include "../../effect_resource_nodes.h"
-#include "../../vector_ops.h"
+#include "color_transition.h"
+#include "effect_resource_nodes.h"
+#include "vector_ops.h"
 
 typedef struct {
     u8 pad00[0x18];
@@ -256,8 +256,11 @@ again:
     case 42:
         if (s->frame < 40)
             break;
-        for (i = 0; i < s->hiddenCount; i++)
-            MsSetChrVisible(s->hidden[i], 0);
+        {
+            int k;
+            for (k = 0; k < s->hiddenCount; k++)
+                MsSetChrVisible(s->hidden[k], 0);
+        }
         s->state = 20;
         goto again;
     case 20: {
@@ -270,9 +273,9 @@ again:
         D_01B01270.offset[1] = -10;
         D_01B01270.offset[2] = 0;
         call_func_01B07E78(scale, D_01B00AE8);
-        scale->value[0] = scale->value[1] = scale->value[2] = 1;
+        scale->value[2] = scale->value[1] = scale->value[0] = 1;
         scale->value[3] = 0.56f;
-        start_transform(&D_01B01310, D_01B00AE8, &D_01B008C0, &D_01B01270, D_01B00890, scale);
+        start_transform(transform, D_01B00AE8, &D_01B008C0, &D_01B01270, D_01B00890, scale);
         start_particles(particles, D_01B00B08, &D_01B01310, D_01B0DBFC, D_01B0DBD0, 1);
         start_sound(&D_01B00B28[1], D_01B00AE8, &D_01B01310, D_01B00830, D_01B00708, 2);
         play_sound(&D_01B00B28[1], 0);
