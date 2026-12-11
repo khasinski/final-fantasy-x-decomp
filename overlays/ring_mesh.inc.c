@@ -52,15 +52,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int cur;
     float r;
     float dr;
-    float initialRadiusStep;
     float ang;
     float t;
     float phase;
     float rEnd;
     float aEnd;
-    float sn;
     float cs;
-    float deg;
     float R;
     float ox;
     float oy;
@@ -68,7 +65,6 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float horizontalExtent;
     float y0;
     float y1;
-    float ky;
     float sc;
     float s0;
     float c0;
@@ -233,8 +229,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     if (y1 < 0.0f) {
         y1 = 0.0f - y1;
     }
-    ky = (y0 + y1) / (R + R);
-    horizontalExtent = (x0 + horizontalExtent) / (R + R);
+    y0 = (y0 + y1) / (R + R);
+    x0 = (x0 + horizontalExtent) / (R + R);
 #ifdef RING_MESH_TWIST
     sc = rg->scale * (1.0f / 256.0f);
 #else
@@ -257,8 +253,10 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             pr->vertex[1] = pr->normal[1] = k + j + 1;
             pr->vertex[2] = pr->normal[2] = k + j + 33;
             pr->vertex[3] = pr->normal[3] = k + j + 34;
+            /* The retail loop builds a radial alpha color and then stores a constant gray instead. */
             col = 0x808080;
             col |= (u64)((128 - j * 4) & 0xFF) << 24;
+            /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
             __asm__ volatile("" : : "r"(col));
             col = 0x80808080;
             pr->rgba[0] = col;
@@ -277,14 +275,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
                 v1 = s0 * tn;
                 u3 = c1 * tn;
                 v3 = s1 * tn;
-                pr->uv[0][0] = ring_texcoord(u0, horizontalExtent, ox, sc);
-                pr->uv[0][1] = ring_texcoord(v0, ky, oy, sc);
-                pr->uv[2][0] = ring_texcoord(u2, horizontalExtent, ox, sc);
-                pr->uv[1][0] = ring_texcoord(u1, horizontalExtent, ox, sc);
-                pr->uv[2][1] = ring_texcoord(v2, ky, oy, sc);
-                pr->uv[1][1] = ring_texcoord(v1, ky, oy, sc);
-                pr->uv[3][0] = ring_texcoord(u3, horizontalExtent, ox, sc);
-                pr->uv[3][1] = ring_texcoord(v3, ky, oy, sc);
+                pr->uv[0][0] = ring_texcoord(u0, x0, ox, sc);
+                pr->uv[0][1] = ring_texcoord(v0, y0, oy, sc);
+                pr->uv[2][0] = ring_texcoord(u2, x0, ox, sc);
+                pr->uv[1][0] = ring_texcoord(u1, x0, ox, sc);
+                pr->uv[2][1] = ring_texcoord(v2, y0, oy, sc);
+                pr->uv[1][1] = ring_texcoord(v1, y0, oy, sc);
+                pr->uv[3][0] = ring_texcoord(u3, x0, ox, sc);
+                pr->uv[3][1] = ring_texcoord(v3, y0, oy, sc);
                 t = tn;
             }
         }
