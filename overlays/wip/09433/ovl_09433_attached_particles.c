@@ -116,17 +116,16 @@ void func_01B04380(P6Iter *arg)
         spawn.ring = &st->ring;
         func_01B041C8(&spawn);
 
-        amplitude = 0.05f;
         center = 0.99f;
-        /* DEBT(ORDER): Keep center live across this point. */
-        __asm__("" : "+f"(center));
+        
         {
-            work.query.character = st->attached;
-            work.query.joint = 50;
-            work.query.out = &vectors.origin;
-            /* DEBT(ORDER): Keep amplitude live across this point. */
-            __asm__("" : "+f"(amplitude));
-            func_01B05AB8(&work.query);
+            JointPosition *q = &work.query;
+            q->character = st->attached;
+            q->joint = 50;
+            q->out = &vectors.origin;
+            amplitude = 0.05f;
+            
+            func_01B05AB8(q);
         }
         sizeFactor = 0.6f;
 
