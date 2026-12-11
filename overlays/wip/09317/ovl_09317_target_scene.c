@@ -34,13 +34,6 @@ typedef struct {
     u8 hdr[0x14c];
     u8 active;
 } Emitter;
-typedef union {
-    void *p[8];
-    int i[8];
-    float f[8];
-    u8 b[32];
-    u16 h[16];
-} Msg;
 extern Collection D_01B009F0;
 extern Transform D_01B01210, D_01B01240, D_01B01270, D_01B011E0;
 extern Emitter D_01B01420, D_01B01570;
@@ -55,25 +48,36 @@ extern int MsEffectGetTargetFlag(int);
 extern void MsGetChrBtlPos(int, float *), func_002DD0B0(float *, float *);
 extern void func_01B02F70(void *, void *, void *), func_01B039E0(void *, void *, int),
     func_01B03268(void *, void *, int);
-extern void func_01B04B18(Msg *), func_01B06268(Msg *), func_01B06A48(Msg *), func_01B05430(Msg *),
-    func_01B047C0(Msg *), func_01B04E48(Msg *), func_01B097E8(Msg *), func_01B09CB8(Msg *),
-    func_01B069D8(Msg *), func_01B065E8(Msg *), func_01B06968(Msg *), func_01B06508(Msg *),
-    func_01B068F8(Msg *), func_01B068C0(Msg *), func_01B0A970(Msg *), func_01B0CAD0(Msg *),
-    func_01B0C260(Msg *), func_01B0C228(Msg *), func_01B04DC8(Msg *), func_01B06658(Msg *),
-    func_01B06310(Msg *), func_01B053D0(Msg *), func_01B06818(Msg *), func_01B06BF0(Msg *),
-    func_01B06AE8(Msg *), func_01B0DB28(Msg *);
+/* Messages for the effect command handlers; each call site builds one of the size the handler reads. */
+#define MSG(n)                                                                                     \
+    union {                                                                                        \
+        void *p[n];                                                                                \
+        int i[n];                                                                                  \
+        float f[n];                                                                                \
+        u8 b[4 * (n)];                                                                             \
+        u16 h[2 * (n)];                                                                            \
+    }
+extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *), func_01B05430(void *),
+    func_01B047C0(void *), func_01B04E48(void *), func_01B097E8(void *), func_01B09CB8(void *),
+    func_01B069D8(void *), func_01B065E8(void *), func_01B06968(void *), func_01B06508(void *),
+    func_01B068F8(void *), func_01B068C0(void *), func_01B0A970(void *), func_01B0CAD0(void *),
+    func_01B0C260(void *), func_01B0C228(void *), func_01B04DC8(void *), func_01B06658(void *),
+    func_01B06310(void *), func_01B053D0(void *), func_01B06818(void *), func_01B06BF0(void *),
+    func_01B06AE8(void *), func_01B0DB28(void *);
 void func_01B03A58(Task *task)
 {
     Collection *c = &D_01B009F0;
     Scene *w = task->scene;
-    Msg m;
-    float pos[4] __attribute__((aligned(16))), sum[4] __attribute__((aligned(16))),
-        origin[4] __attribute__((aligned(16)));
-    int i, j, valid, count;
-    u8 *list;
+    int i;
 again:
     switch (w->state) {
-    case 0:
+    case 0: {
+        MSG(4) m;
+        float pos[4] __attribute__((aligned(16))), sum[4] __attribute__((aligned(16))),
+            origin[4] __attribute__((aligned(16))), unused[4] __attribute__((aligned(16)));
+        int count;
+        int j, valid;
+        u8 *list;
         m.p[0] = c;
         m.p[1] = D_01B009A8;
         m.i[2] = D_01B005D0;
@@ -149,7 +153,9 @@ again:
         func_01B02F70(w->follow, &D_01B01270, D_01B00FB0);
         w->state = 10;
         break;
-    case 10:
+    }
+    case 10: {
+        MSG(2) m;
         m.p[0] = D_01B010A0;
         m.i[1] = 184;
         func_01B065E8(&m);
@@ -159,10 +165,13 @@ again:
         func_01B039E0(D_01B02238, w->selected, w->count);
         w->state++;
         break;
-    case 11:
-        m.p[0] = D_01B010A0;
-        func_01B06508(&m);
-        if (!m.i[1])
+    }
+    case 11: {
+        MSG(2) poll;
+        MSG(6) m;
+        poll.p[0] = D_01B010A0;
+        func_01B06508(&poll);
+        if (!poll.i[1])
             break;
         m.p[0] = D_01B010A0;
         m.i[1] = 185;
@@ -209,15 +218,19 @@ again:
         func_01B0C228(&m);
         w->state++;
         break;
-    case 12:
-        m.p[0] = D_01B010A0;
-        func_01B06508(&m);
-        if (m.i[1]) {
+    }
+    case 12: {
+        MSG(2) poll;
+        poll.p[0] = D_01B010A0;
+        func_01B06508(&poll);
+        if (poll.i[1]) {
             w->state = 20;
             goto again;
         }
         break;
-    case 20:
+    }
+    case 20: {
+        MSG(5) m;
         m.p[0] = D_01B010A0;
         m.i[1] = 186;
         func_01B065E8(&m);
@@ -232,7 +245,9 @@ again:
         w->frame = 0;
         w->state++;
         break;
-    case 21:
+    }
+    case 21: {
+        MSG(7) m;
         if ((s32)w->frame < 5)
             break;
         m.p[0] = &D_01B011E0;
@@ -279,10 +294,13 @@ again:
         func_01B053D0(&m);
         w->state++;
         break;
+    }
     case 22:
         w->state = 30;
         goto again;
-    case 30:
+    case 30: {
+        float pos[4] __attribute__((aligned(16)));
+        MSG(4) m;
         m.p[0] = D_01B010A0;
         m.p[1] = pos;
         func_01B06818(&m);
@@ -293,31 +311,38 @@ again:
         func_01B068F8(&m);
         w->state++;
         break;
-    case 31:
-        m.p[0] = D_01B010A0;
-        func_01B06508(&m);
-        if (!m.i[1])
+    }
+    case 31: {
+        MSG(2) poll, m;
+        poll.p[0] = D_01B010A0;
+        func_01B06508(&poll);
+        if (!poll.i[1])
             break;
         m.p[0] = D_01B010A0;
         m.i[1] = 188;
         func_01B065E8(&m);
         w->state++;
         break;
-    case 32:
-        m.p[0] = D_01B010A0;
-        func_01B06508(&m);
-        if (!m.i[1])
+    }
+    case 32: {
+        MSG(2) poll;
+        poll.p[0] = D_01B010A0;
+        func_01B06508(&poll);
+        if (!poll.i[1])
             break;
         w->state = 10000;
         goto again;
-    case 10000:
-        m.p[0] = D_01B010A0;
-        func_01B06BF0(&m);
-        m.p[0] = D_01B010A0;
-        func_01B06AE8(&m);
-        m.p[0] = task->node;
-        func_01B0DB28(&m);
+    }
+    case 10000: {
+        MSG(1) a, b, n;
+        a.p[0] = D_01B010A0;
+        func_01B06BF0(&a);
+        b.p[0] = D_01B010A0;
+        func_01B06AE8(&b);
+        n.p[0] = task->node;
+        func_01B0DB28(&n);
         break;
+    }
     }
     w->frame++;
 }
