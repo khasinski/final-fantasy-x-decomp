@@ -25,8 +25,8 @@ def signatures(code):
 
 def verify(cid, offset, tmp):
     unit, fixed, ld, elf, blob = [tmp / name for name in ("unit.o", "fixed.o", "unit.ld", "unit.elf", "unit.bin")]
-    source = HERE.parent / "ovl_09392_draw_triangle_particles.c"
-    run("tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc", "-O2", "-G0", "-g0", "-Iinclude","-Ioverlays/wip", "-c", source, "-o", unit)
+    source = ROOT / "overlays/group11/09392/ovl_09392_draw_triangle_particles.c"
+    run("tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc", "-O2", "-G0", "-g0", "-Iinclude","-Ioverlays", "-c", source, "-o", unit)
     run("mipsel-linux-gnu-objcopy", unit, fixed)
     symbols = {}
     for symbol in run("mipsel-linux-gnu-nm", "-u", fixed).split():

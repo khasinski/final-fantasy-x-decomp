@@ -31,7 +31,7 @@ static void op(const char *s) {
 #define multiply_matrix(a, b, c) ((void)0)
 #define MMI_OP3(op, d, a, b) ((d) = 0)
 #define MMI_OP3Z(op, d, b) ((d) = 0)
-#include "../ovl_09392_draw_triangle_particles.c"
+#include "../../../group11/09392/ovl_09392_draw_triangle_particles.c"
 static int ids[160], alphas[160], next, packets, materials;
 static void capture(int vf, void *dst) {
     if (vf == 1)

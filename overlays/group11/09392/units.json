@@ -115,5 +115,28 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09392_draw_triangle_particles.c",
+    "containers": [
+      9392
+    ],
+    "text_start": "0x01B01AD0",
+    "text_end": "0x01B023E4",
+    "functions": 1,
+    "discovered_code_bytes": 2324,
+    "syms": {
+      "func_01B04988": "0x01B04988"
+    },
+    "container_layouts": [
+      {
+        "cid": 9392,
+        "text_start": "0x01B01AD0",
+        "text_end": "0x01B023E4",
+        "syms": {
+          "func_01B04988": "0x01B04988"
+        }
+      }
+    ]
   }
 ]

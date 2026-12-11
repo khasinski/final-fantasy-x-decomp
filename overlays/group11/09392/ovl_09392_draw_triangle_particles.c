@@ -10,8 +10,8 @@ typedef union {
     u32 w[4];
 } Qword;
 static inline int clip_status(void) {
-    /* DEBT(REG): retail reads the clip flags into a3. */
-    register int status __asm__("$7");
+    /* DEBT(REG): retail reads the clip flags through a3 and masks them into v1 inside the block. */
+    register int status __asm__("$3");
     VU0_OP("vnop");
     VU0_OP("ctc2 $0, $vi16");
     VU0_OP("vsub.xyw $vf30, $vf22, $vf21");
@@ -25,15 +25,16 @@ static inline int clip_status(void) {
     VU0_OP("vnop");
     VU0_OP("vnop");
     VU0_OP("vnop");
-    VU0_CFC2(status, 16);
+    __asm__ volatile("cfc2 $7, $vi16\n\tandi %0, $7, 0xc0" : "=r"(status) : : "$7");
     return status;
 }
 
-/* DEBT(REG): retail packs the texture coordinates through a3..t1 in one block. */
+/* DEBT(REG): retail packs the texture coordinates through a3..t1 in one block.
+ * DEBT(FAKE): the v1 clobber forgets the zero clip flags, so CSE does not reuse v1 as a zero argument. */
 static inline void load_uv(const u16 uv[2]) {
     __asm__ volatile("li $9, 4096\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\t"
                      "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\tqmtc2 $7, $vf31"
-                     : : "r"(uv) : "$7", "$8", "$9");
+                     : : "r"(uv) : "$3", "$7", "$8", "$9");
     VU0_OP("vitof12.xyzw $vf31,$vf31");
 }
 
@@ -70,9 +71,9 @@ static inline void load_vertex(Vertex *v) {
                      : : "r"(v) : "$7", "$8", "$9", "$10");
     VU0_OP("vitof0.xyzw $vf31,$vf31");
 }
-#define PROJECT(k, vf)                                                                                       \
+#define PROJECT(v, vf)                                                                                       \
     {                                                                                                        \
-        load_vertex(&vertices[tri->index[k]]);                                                               \
+        load_vertex(v);                                                                                      \
         VU0_OP("vsub.xyz $vf31,$vf31,$vf19");                                                                \
         VU0_OP("vmulax.xyzw ACC,$vf10,$vf31x");                                                              \
         VU0_OP("vmadday.xyzw ACC,$vf11,$vf31y");                                                             \
@@ -82,7 +83,7 @@ static inline void load_vertex(Vertex *v) {
         VU0_OP("vwaitq");                                                                                    \
         VU0_OP("vmulq.xyz $vf" #vf ",$vf" #vf ",Q");                                                         \
         VU0_OP("vmulq.w $vf" #vf ",$vf" #vf ",Q");                                                           \
-    }          
+    }
 #define EMIT(k, vf)                                                                                          \
     {                                                                                                        \
         load_uv(tri->uv[k]);                                                                                 \
@@ -94,7 +95,7 @@ static inline void load_vertex(Vertex *v) {
         VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
         VU0_SQC2(31, 0, p);                                                                                \
         p++;                                                                                               \
-    }          
+    }
 #define LOAD_PROJECTION(m)                                                                                   \
     {                                                                                                        \
         __asm__ volatile("lqc2 $vf10, 0(%0)\n\tlqc2 $vf11, 16(%0)" : : "r"(m) : "memory");                   \
@@ -118,6 +119,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     float *pos;
     u32 *col;
     float *acc;
+    /* DEBT(REG): retail loads the middle vertex index into v1. */
+    register u32 idx __asm__("$3");
     u32 tag, bank;
 
     func_002DA610(0, 0);
@@ -192,6 +195,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 part->remaining--;
                 color[3] = alpha * part->remaining / part->lifetime;
                 acc = part->acceleration;
+                /* DEBT(REG): the loop scope weights these references so the allocator ranks them as retail. */
                 do { add_xyz(part->velocity, part->velocity, acc); } while (0);
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
@@ -205,10 +209,11 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 multiply_matrix(local, combined, local);
                 LOAD_PROJECTION(local);
                 VU0_LQC2(19, 0, part->center);
-                PROJECT(0, 22);
-                PROJECT(1, 23);
-                PROJECT(2, 24);
-                if (clip_status() & 0xC0) {
+                PROJECT(&vertices[tri->index[0]], 22);
+                idx = tri->index[1];
+                PROJECT(&vertices[idx], 23);
+                PROJECT(&vertices[tri->index[2]], 24);
+                if (clip_status() != 0) {
                     continue;
                 }
                 p++;
