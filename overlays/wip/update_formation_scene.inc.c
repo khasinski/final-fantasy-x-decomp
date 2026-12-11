@@ -1125,6 +1125,9 @@ int UPDATE_FORMATION_SCENE(void)
                 func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
                 func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
                 SCENE_BURST_POSITIONS[0][1] -= 2000;
+                /* DEBT(ORDER): keeps the height update ahead of the sprite argument setup (case 21 14 -> 11); a partial
+                 * stand-in until the colour constant's lui priority versus the float argument loads is explained. */
+                __asm__ __volatile__("");
                 SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE,
                                    0x40808ca0, 0x02000000, 4, 5.6f, -0.4f, 0.08f);
             }
