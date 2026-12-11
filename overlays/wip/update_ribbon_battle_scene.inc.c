@@ -328,7 +328,13 @@ again:
         goto again;
 
     case 100:
-        START_EFFECT(effects[0], openingPosition, 1);
+        {
+            Effect *e = &effects[0];
+
+            call_initEffect(e, resource, openingPosition, &pc, indexValue, (void *)1);
+            e->flags |= 6;
+            call_modeEffect(e, 0);
+        }
         w->frame = 0;
         w->state++;
         break;
@@ -358,7 +364,13 @@ again:
         while (poll(2)) {
         }
 #ifdef SCENE_09196
-        START_EFFECT(effects[6], p8, 6);
+        {
+            Effect *e = &effects[6];
+
+            call_initEffect(e, resource, p8, &pc, indexValue, (void *)6);
+            e->flags |= 6;
+            call_modeEffect(e, 0);
+        }
 #else
         START_EFFECT(effects[6], w->transform, 6);
 #endif
@@ -816,7 +828,13 @@ again:
         blend(model, 0);
         while (poll(2)) {
         }
-        START_EFFECT(effects[5], p8, 0);
+        {
+            Effect *e = &effects[5];
+
+            call_initEffect(e, resource, p8, &pc, indexValue, (void *)0);
+            e->flags |= 6;
+            call_modeEffect(e, 0);
+        }
         w->frame = 0;
         w->state = 80;
         break;
