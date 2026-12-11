@@ -47,29 +47,24 @@ extern unsigned long D_006F2CE0[];
 /* out = m * in, optionally divided by its w. */
 static inline void transform(Vec out, Matrix m, Vec in, int project)
 {
-    VU0_LQC2(5, 0, in);
-    VU0_LOAD_MATRIX_ROWS(m);
-    VU0_OP("vmulax.xyzw ACC,$vf1,$vf5x");
-    VU0_OP("vmadday.xyzw ACC,$vf2,$vf5y");
-    VU0_OP("vmaddaz.xyzw ACC,$vf3,$vf5z");
-    VU0_OP("vmaddw.xyzw $vf6,$vf4,$vf5w");
     if (project) {
-        VU0_OP("vdiv Q,$vf0w,$vf6w");
-        VU0_OP("vwaitq");
-        VU0_OP("vmulq.xyz $vf6,$vf6,Q");
+        __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x10(%1)\n\tlqc2 $vf3, 0x20(%1)\n\tlqc2 $vf4, 0x30(%1)\n\t"
+                         "vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf6,$vf4,$vf5w\n\t"
+                         "vdiv Q,$vf0w,$vf6w\n\tvwaitq\n\tvmulq.xyz $vf6,$vf6,Q\n\tsqc2 $vf6, 0(%0)"
+                         : : "r"(out), "r"(m), "r"(in) : "memory");
+    } else {
+        __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x10(%1)\n\tlqc2 $vf3, 0x20(%1)\n\tlqc2 $vf4, 0x30(%1)\n\t"
+                         "vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf6,$vf4,$vf5w\n\t"
+                         "sqc2 $vf6, 0(%0)"
+                         : : "r"(out), "r"(m), "r"(in) : "memory");
     }
-    VU0_SQC2(6, 0, out);
 }
 
 /* STQ: the texture coordinates divided by the clip w. */
 static inline void stq(Qword *out, Vec st, float w)
 {
-    VU0_LQC2(1, 0, st);
-    VU0_QMTC2(2, w);
-    VU0_OP("vdiv Q,$vf0w,$vf2x");
-    VU0_OP("vwaitq");
-    VU0_OP("vmulq.xyz $vf1,$vf1,Q");
-    VU0_SQC2(1, 0, out);
+    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tqmtc2 %2, $vf2\n\tvdiv Q,$vf0w,$vf2x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q\n\tsqc2 $vf1, 0(%0)"
+                     : : "r"(out), "r"(st), "r"(w) : "memory");
 }
 
 static inline void copy_qword(void *dst, void *src)
