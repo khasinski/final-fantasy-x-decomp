@@ -17,5 +17,10 @@ python3 iop/sdk/verify_sdk.py --extract        # build/iopsdk/<MODULE>.irx from 
 python3 iop/sdk/verify_sdk.py --gen-tables EESYNC 0x190 > iop/sdk/eesync/tables.S
 ```
 
+Most modules were linked from objects with 16-byte aligned `.text` and `.rodata`; `"align": 16` in
+`module.json` reproduces the padding between units. Sony's link also moved common symbols of up to 8 bytes
+into `.sbss`, so such variables must be plain (non-static) uninitialised globals.
+`--gen-tables MODULE START --end END` generates a table that sits in the middle of `.text`.
+
 The `.data` section starts with an SDK build tag such as `"PsIIeesync  2340"`. The `ModuleInfo` record that
 the IOP loader reads, `{name, version}`, is defined in C.
