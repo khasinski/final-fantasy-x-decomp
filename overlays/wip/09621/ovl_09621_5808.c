@@ -203,13 +203,13 @@ again:
         a.attach.init.object = &w->bodyRotation;
         p->attach.init.parent = D_01B00BD0;
         func_01B116C0(p);
-        a.attach.command.position = &w->glow;
         q = &a.attach.command;
         q->object = &w->bodyTransform;
         w->bodyRotation.angles[0] = 0;
         q->scale = D_01B00910;
         w->bodyRotation.angles[2] = 0;
         q->parent = D_01B00BD0;
+        a.attach.command.position = &w->glow;
         q->componentData = D_01B00970;
         w->bodyRotation.angles[1] = 0x10000;
         a.attach.command.rotation = &w->bodyRotation;
@@ -221,10 +221,10 @@ again:
         a.attach.init.object = &w->cameraRotation;
         p->attach.init.parent = D_01B00BD0;
         func_01B116C0(p);
+        a.transform.position = &w->focus;
         a.transform.rotation = &w->cameraRotation;
         p->transform.scale = D_01B00910;
         a.transform.object = &w->cameraTransform;
-        a.transform.position = &w->focus;
         p->transform.parent = D_01B00BD0;
         a.transform.componentData = &w->bodyTransform;
         func_01B12B10(p);
@@ -259,8 +259,7 @@ again:
     }
     case 100: {
         Args *p;
-
-                w->eye.offset[0] = w->focus.value[0] = D_01B17E80;
+        w->eye.offset[0] = w->focus.value[0] = D_01B17E80;
         w->eye.offset[1] = w->focus.value[1] = -25.0f;
         w->eye.offset[2] = w->focus.value[2] = -12.0f;
         w->cameraRotation.angles[0] = 0x3400;
@@ -298,7 +297,6 @@ again:
         break;
     case 150: {
         Args *p;
-
         p = &a;
         D_01B00C60.alpha = 0.0f;
         D_01B00C60.targetAlpha = 0.0f;
@@ -337,7 +335,6 @@ again:
         w->speed = -80.0f;
         w->eye.offset[1] = -30.0f;
         w->eye.offset[2] = -3.0f;
-        w->target.offset[2] = -20.0f;
         w->cameraRotation.angles[0] = -0x400;
         w->delay = 180;
         w->stage++;
@@ -347,6 +344,7 @@ again:
         w->cameraRotation.angles[1] = 0;
         w->cameraRotation.angles[2] = 0;
         w->base = -20.0f;
+        w->target.offset[2] = -20.0f;
         w->target.offset[0] = 0.0f;
         w->target.offset[1] = 0.0f;
     case 161:
@@ -403,20 +401,20 @@ again:
         w->flareScale.value[3] = 0.28f;
         INIT(&w->flareScale, func_01B10B58);
         w->flareScale.value[2] = 1.0f;
-        w->flareScale.value[3] = 0.28f;
         a.transform.object = &w->flareTransform;
+        p->transform.componentData = D_01B00970;
         w->flareScale.value[1] = 1.0f;
         w->flareScale.value[0] = 1.0f;
         p->transform.parent = D_01B00BD0;
-        p->transform.componentData = D_01B00970;
-        p->transform.position = &w->flareOffset;
+        w->flareScale.value[3] = 0.28f;
+        a.transform.position = &w->flareOffset;
         p->transform.rotation = D_01B00940;
         a.transform.scale = &w->flareScale;
         func_01B12B10(p);
-        a.effect.parent = D_01B00BF0;
+        p->effect.parent = D_01B00BF0;
         a.effect.object = (AnimationNode *)&w->effect;
-        a.effect.data = D_01B17E88;
-        p->effect.transform = &w->flareTransform;
+        a.effect.transform = &w->flareTransform;
+        p->effect.data = D_01B17E88;
         a.effect.resource = D_01B17EB4;
         p->effect.index = 3;
         func_01B15AE8(p);
@@ -427,10 +425,10 @@ again:
         if (w->delay <= 0) {
             Args *p = &a;
             p->pulse.initialY = 4.0f;
-            a.pulse.finalY = 8.0f;
+            p->pulse.finalY = 8.0f;
+            a.pulse.initialGain = 0.0f;
             p->pulse.initialX = 4.0f;
             p->pulse.finalX = 8.0f;
-            a.pulse.initialGain = 0.0f;
             a.pulse.target = w->pulseTarget;
             p->pulse.finalGain = 1.0f;
             p->pulse.duration = 35.0f;
@@ -450,14 +448,14 @@ again:
         if (w->delay < 41) {
             Args *p = &a;
             p->pulse.initialGain = 1.0f;
-            ((PulseArgs *)&a)->initialY = 4.0f;
-            p->pulse.target = w->pulseTarget;
-            ((PulseArgs *)&a)->initialX = 4.0f;
+            p->pulse.initialX = 4.0f;
+            p->pulse.initialY = 4.0f;
             p->pulse.finalX = 8.0f;
             p->pulse.finalY = 8.0f;
             a.pulse.finalGain = 0.0f;
-            p->pulse.duration = 30.0f;
             a.pulse.flags = 0;
+            p->pulse.duration = 30.0f;
+            p->pulse.target = w->pulseTarget;
             func_01B0B758(&a.pulse);
             w->stage++;
         }
@@ -635,7 +633,6 @@ again:
         break;
     case 600: {
         Args *p;
-
         p = &a;
         D_01B00C60.alpha = 0.0f;
         D_01B00C60.targetAlpha = 0.0f;
