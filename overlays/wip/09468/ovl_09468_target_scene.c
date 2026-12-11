@@ -14,13 +14,6 @@ typedef struct {
     Scene *scene;
 } Task;
 
-typedef union {
-    void *p[8];
-    int i[8];
-    float f[8];
-    u8 b[32];
-} Args;
-
 typedef struct {
     u8 pad00[0x74];
     int actor;
@@ -33,12 +26,36 @@ typedef struct {
     int count;
 } TargetGroup;
 
+typedef struct {
+    void *group;
+    void *parent;
+    int targetCount;
+    int unk0C;
+    u8 flags;
+} GroupInitMsg;
+
+typedef struct {
+    void *fade;
+    void *parent;
+    float rate;
+    float end;
+} FadeMsg;
+
+/* Fade target driven by func_01B071E8 (fade in) and func_01B072C8 (fade out). */
+typedef struct {
+    u8 pad00[0x20];
+    float f20, f24, f28, f2C, f30, f34, f38, f3C;
+    u8 pad40[0x20];
+    float f60, f64, f68, f6C;
+} FadeTarget;
+
 extern TargetGroup D_01B00C20;
 extern int D_01B00734, D_01B00738, D_01B0073C;
 extern u8 D_01B00748[], D_01B008C0[], D_01B008F0[], D_01B00B18[], D_01B00B38[];
 extern u8 D_01B01220[], D_01B01470[], D_01B0C5E0[];
 extern void *D_01B00730, *D_01B0C60C;
-extern float D_01B00880[], D_01B01160[], D_01B01180[], D_01B00B60[];
+extern float D_01B00880[], D_01B01160[], D_01B01180[];
+extern FadeTarget D_01B00B60;
 extern void func_002B2C50(int), func_00118058(int);
 extern void func_002DD0B0(void *, void *), func_001E4C30(int, float);
 extern int MsEffectGetTargetFlag(int);
@@ -50,152 +67,149 @@ extern void func_01B02D68(void *), func_01B07D70(void *), func_01B070B8(void *),
     func_01B0A7E8(void *), func_01B0A7B0(void *), func_01B08EF8(void *),
     func_01B02AC8(void *), func_01B071E8(void *), func_01B072C8(void *), func_01B0B2A0(void *);
 
-static __inline__ void fadeColor(float value)
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[0] = a; m[5] = f; name(m); }
+
+DEF_CALL1(func_01B0B2A0)
+DEF_CALL2(func_01B07D70)
+DEF_CALL2(func_01B070B8)
+DEF_CALL2(func_01B0A7B0)
+DEF_CALL6(func_01B0A7E8)
+DEF_CALL6(func_01B08EF8)
+#define DEF_CALL6A(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
+DEF_CALL6A(func_01B02AC8)
+
+static __inline__ void start_group(void *group, void *parent, int count)
 {
-    /* DEBT(ORDER): Preserve the compiler-visible volatile access at this point. */
-    volatile float *color = D_01B00B60;
-    color[0x6c / 4] = value;
-    color[0x68 / 4] = value;
-    color[0x64 / 4] = value;
-    color[0x60 / 4] = value;
-    color[0x38 / 4] = value;
-    color[0x34 / 4] = value;
-    color[0x30 / 4] = value;
+    GroupInitMsg m;
+    m.group = group;
+    m.parent = parent;
+    m.targetCount = count;
+    m.unk0C = 0;
+    m.flags = 1;
+    func_01B02D68(&m);
 }
 
-void func_01B01CA8(Task *incoming)
+static __inline__ void fade_in(FadeTarget *fade, float rate, float value)
 {
-    /* DEBT(REG): Keep task in $17 for the assignment to Scene *scene. */
-    register Task *task __asm__("$17") = incoming;
-    struct {
-        Args args;
-        float position[4], sum[4], origin[4];
-    } frame;
-    /* DEBT(REG): Keep group in $22 for the assignment to frame.args.p[0]. */
-    register TargetGroup *group __asm__("$22") = &D_01B00C20;
-    int listCount;
-    void *handle;
+    FadeMsg m;
+    fade->f6C = value;
+    fade->f68 = value;
+    fade->f64 = value;
+    fade->f60 = value;
+    fade->f38 = value;
+    fade->f34 = value;
+    fade->f30 = value;
+    m.fade = fade;
+    m.rate = rate;
+    m.parent = 0;
+    func_01B071E8(&m);
+}
+
+static __inline__ void fade_out(FadeTarget *fade, float rate, float value)
+{
+    FadeMsg m;
+    fade->f6C = value;
+    fade->f68 = value;
+    fade->f64 = value;
+    fade->f60 = value;
+    fade->f38 = value;
+    fade->f34 = value;
+    fade->f30 = value;
+    m.fade = fade;
+    m.rate = rate;
+    m.end = value;
+    m.parent = 0;
+    func_01B072C8(&m);
+}
+
+static __inline__ void calc_center(float *dst)
+{
+    float pos[4];
+    float sum[4];
+    float origin[4];
+    s32 i;
+    s32 n;
+
+    n = 0;
+    func_002DD0B0(origin, D_01B00880);
+    sum[0] = 0.0f;
+    sum[1] = 0.0f;
+    sum[2] = 0.0f;
+    sum[3] = 1.0f;
+    for (i = 0; i < D_01B0073C; i++) {
+        if (MsEffectGetTargetFlag(D_01B00748[i])) {
+            MsGetChrBtlPos(D_01B00748[i], pos);
+            OVL_VEC3_OP("vsub", pos, pos, origin);
+            OVL_VEC3_OP("vadd", sum, sum, pos);
+            n++;
+        }
+    }
+    {
+        float inv = 1.0f / n;
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
+    }
+    OVL_VEC3_OP("vadd", dst, origin, pos);
+    dst[3] = 1.0f;
+}
+
+void func_01B01CA8(Task *task)
+{
+    TargetGroup *group = &D_01B00C20;
     Scene *scene = task->scene;
     int i, j;
 dispatch:
     switch (scene->state) {
-    case 0: {
-        /* DEBT(REG): Keep count in $21 for the assignment to reciprocal. */
-        register int count __asm__("$21") = 0;
-        /* DEBT(REG): Keep i in $19 for the assignment from D_01B00734. */
-        register int i __asm__("$19");
-        float reciprocal;
-        /* DEBT(REG): Keep base in $29 for the MsGetChrBtlPos operands. */
-        register u8 *base __asm__("$29") = (u8 *)&frame;
-        /* DEBT(REG): Keep pos in $18 for the OVL_VEC3_OP operands. */
-        register float *pos __asm__("$18") = frame.position;
+    case 0:
         func_002B2C50(1);
         func_00118058(0);
-        frame.args.p[0] = group;
-        frame.args.p[1] = D_01B00B18;
-        frame.args.i[2] = D_01B00734;
-        frame.args.i[3] = 0;
-        frame.args.b[16] = 1;
-        func_01B02D68(&frame.args);
-        frame.args.p[0] = D_01B01160;
-        frame.args.p[1] = D_01B00B18;
-        func_01B07D70(&frame.args);
-        /* DEBT(ORDER): Keep base live across this point. */
-        __asm__("" : "+r"(base));
-        func_002DD0B0(frame.origin, D_01B00880);
-        frame.sum[0] = 0;
-        frame.sum[1] = 0;
-        frame.sum[2] = 0;
-        frame.sum[3] = 1;
-        for (i = 0; i < D_01B0073C; i++) {
-            u8 *actor = &D_01B00748[i];
-            if (MsEffectGetTargetFlag(*actor)) {
-                MsGetChrBtlPos(*actor, (float *)(base + 32));
-                OVL_VEC3_OP("vsub", pos, pos, (float *)(base + 64));
-                OVL_VEC3_OP("vadd", frame.sum, frame.sum, pos);
-                count++;
-            }
-        }
-        reciprocal = 1.0f / count;
-        VU0_LQC2(31, 0, frame.sum);
-        VU0_LQC2(29, 0, pos);
-        VU0_QMTC2(30, reciprocal);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, pos);
-        OVL_VEC3_OP("vadd", D_01B01180, frame.origin, pos);
-        D_01B01180[3] = 1;
+        start_group(group, D_01B00B18, D_01B00734);
+        call_func_01B07D70(D_01B01160, D_01B00B18);
+        calc_center(D_01B01180);
         D_01B01160[9] -= 10;
         func_001E4C30(0, D_01B01160[8]);
         func_001E4C30(1, D_01B01160[9]);
         func_001E4C30(2, D_01B01160[10]);
-        frame.args.p[0] = D_01B00B60;
-        frame.args.p[1] = D_01B00B38;
-        func_01B070B8(&frame.args);
-        D_01B00B60[8] = 1;
-        D_01B00B60[15] = D_01B00B60[14] = D_01B00B60[13] = D_01B00B60[12] =
-            D_01B00B60[11] = D_01B00B60[10] = D_01B00B60[9] = 1;
-        frame.args.p[0] = scene->first;
-        frame.args.p[1] = D_01B00B18;
-        frame.args.p[2] = D_01B008F0;
-        frame.args.p[3] = D_01B01160;
-        frame.args.p[4] = D_01B00730;
-        frame.args.i[5] = 0;
-        func_01B0A7E8(&frame.args);
-        frame.args.p[0] = scene->first;
-        frame.args.p[1] = 0;
-        func_01B0A7B0(&frame.args);
+        call_func_01B070B8(&D_01B00B60, D_01B00B38);
+        D_01B00B60.f20 = 1;
+        D_01B00B60.f3C = 1;
+        D_01B00B60.f38 = 1;
+        D_01B00B60.f34 = 1;
+        D_01B00B60.f30 = 1;
+        D_01B00B60.f2C = 1;
+        D_01B00B60.f28 = 1;
+        D_01B00B60.f24 = 1;
+        call_func_01B0A7E8(scene->first, D_01B00B18, D_01B008F0, D_01B01160, D_01B00730, 0);
+        call_func_01B0A7B0(scene->first, 0);
         scene->state = 70;
-    }
     case 70:
-        frame.args.p[0] = (D_01B01160 + 12);
-        frame.args.p[1] = D_01B00B18;
-        func_01B07D70(&frame.args);
-        (D_01B01160 + 12)[10] = 1;
+        call_func_01B07D70(D_01B01160 + 12, D_01B00B18);
         (D_01B01160 + 12)[8] = 1;
         (D_01B01160 + 12)[9] = 1;
+        (D_01B01160 + 12)[10] = 1;
         (D_01B01160 + 12)[11] = 0.56f;
-        frame.args.p[0] = D_01B01220;
-        frame.args.p[1] = D_01B00B18;
-        frame.args.p[2] = D_01B008F0;
-        frame.args.p[3] = D_01B01160;
-        frame.args.p[4] = D_01B008C0;
-        frame.args.p[5] = (D_01B01160 + 12);
-        func_01B08EF8(&frame.args);
-        frame.args.p[0] = D_01B01470;
-        frame.args.p[1] = D_01B00B38;
-        frame.args.p[2] = D_01B01220;
-        frame.args.p[3] = D_01B0C60C;
-        frame.args.p[4] = D_01B0C5E0;
-        frame.args.p[5] = 0;
-        func_01B02AC8(&frame.args);
-        frame.args.p[0] = D_01B00B60;
-        frame.args.p[1] = 0;
-        frame.args.f[2] = 0.0133333337f;
-        fadeColor(0);
-        func_01B071E8(&frame.args);
+        call_func_01B08EF8(D_01B01220, D_01B00B18, D_01B008F0, D_01B01160, D_01B008C0, D_01B01160 + 12);
+        call_func_01B02AC8(D_01B01470, D_01B00B38, D_01B01220, D_01B0C60C, D_01B0C5E0, 0);
+        fade_in(&D_01B00B60, 0.0133333337f, 0);
         scene->state++;
         scene->frame = 0;
         break;
     case 71:
         if (scene->frame >= 50) {
+            int listCount;
             u8 *list;
-            /* DEBT(REG): Keep i in $3 for the test (i = 0; i < listCount;). */
-            register int i __asm__("$3");
             scene->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
-            for (i = 0; i < listCount;) {
-                int next = i + 1;
-                /* DEBT(REG): Keep nextActorPtr in $17 for the assignment to list. */
-                register u8 *nextActorPtr __asm__("$17") = list + 1;
+            for (i = 0; i < listCount; i++) {
+                u8 *actor = list++;
                 for (j = 0; j < group->count; j++)
-                    if (group->targets[j].actor == *list)
+                    if (group->targets[j].actor == *actor)
                         goto nextActor;
-                MsSetChrTransparent(*list, 25, 0.0f);
-                scene->hidden[scene->hiddenCount] = *list;
+                MsSetChrTransparent(*actor, 25, 0.0f);
+                scene->hidden[scene->hiddenCount] = *actor;
                 scene->hiddenCount++;
-nextActor:
-                list = nextActorPtr;
-                i = next;
+nextActor:;
             }
             scene->state++;
             scene->frame = 0;
@@ -213,16 +227,8 @@ nextActor:
         break;
     case 81:
         if (scene->frame >= 82) {
-            frame.args.p[0] = scene->second;
-            frame.args.p[1] = D_01B00B18;
-            frame.args.p[2] = D_01B008F0;
-            frame.args.p[3] = D_01B01160;
-            frame.args.p[4] = D_01B00730;
-            frame.args.i[5] = 1;
-            func_01B0A7E8(&frame.args);
-            frame.args.p[0] = scene->second;
-            frame.args.p[1] = 0;
-            func_01B0A7B0(&frame.args);
+            call_func_01B0A7E8(scene->second, D_01B00B18, D_01B008F0, D_01B01160, D_01B00730, (void *)1);
+            call_func_01B0A7B0(scene->second, 0);
             scene->state = 60;
             goto dispatch;
         }
@@ -242,20 +248,14 @@ nextActor:
         break;
     case 62:
         if (scene->frame >= 15) {
-            frame.args.p[0] = D_01B00B60;
-            frame.args.p[1] = 0;
-            frame.args.f[2] = 0.05f;
-            frame.args.f[3] = 1;
-            fadeColor(1);
-            func_01B072C8(&frame.args);
+            fade_out(&D_01B00B60, 0.05f, 1);
             scene->state = 10000;
             goto dispatch;
         }
         break;
     case 10000:
         func_002B2C50(0);
-        handle = task->handle;
-        func_01B0B2A0(&handle);
+        call_func_01B0B2A0(task->handle);
         break;
     }
     scene->frame++;
