@@ -1,0 +1,25 @@
+{
+  "module": "EESYNC",
+  "units": [
+    {
+      "src": "psii.S"
+    },
+    {
+      "src": "eesync.c"
+    },
+    {
+      "src": "tables.S"
+    }
+  ],
+  "names": {
+    "eesync_exp_0": "_start",
+    "sifman_24": "sceSifSetSMFlag",
+    "loadcore_6": "RegisterLibraryEntries",
+    "loadcore_12": "QueryBootMode",
+    "loadcore_20": "RegisterPostBootCallback",
+    "ioman_4": "open",
+    "ioman_5": "close",
+    "ioman_8": "lseek",
+    "sysmem_4": "AllocSysMemory"
+  }
+}
