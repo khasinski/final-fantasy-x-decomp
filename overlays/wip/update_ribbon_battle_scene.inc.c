@@ -740,6 +740,8 @@ again:
             Msg1 m100[1];
 
             for (i = 0; i < 2; i++) {
+                /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
+                __asm__("" : : "r"(i));
                 m84[0].p = w->pairTransforms[i];
                 unlinkTransform(m84);
                 m88[0].p = w->pairEmitters[i];
@@ -747,6 +749,8 @@ again:
             }
             if (!battleMode()) {
                 for (i = 0; i < 8; i++) {
+                    /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
+                    __asm__("" : : "r"(i));
                     m92[0].p = &w->burstTransforms[i];
                     unlinkTransform(m92);
                     m96[0].p = w->burstEmitters[i];
