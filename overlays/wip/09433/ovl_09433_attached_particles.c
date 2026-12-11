@@ -45,11 +45,14 @@ void func_01B04380(P6Iter *arg)
     SpriteSpawnBatch spawn;
     SpriteDraw spr;
     P6Iter child;
-    struct {
+    struct Vectors {
         P5Vec origin;
         float offset[4];
         u32 angles[4];
     } vectors;
+    /* DEBT(REG): the rotation angles and offset are read through a separate pointer
+       taken inside the matrix setup; it reproduces the original register use. */
+    struct Vectors *vp;
     union {
         JointPosition query;
         float sc[4];
@@ -183,10 +186,11 @@ void func_01B04380(P6Iter *arg)
                     matrices[0][1][1] = cs;
                     matrices[0][1][2] = 0;
                     matrices[0][1][3] = 0;
+                    vp = &vectors;
                     matrices[0][2][0] = 0;
                     matrices[0][2][1] = 0;
-                    sn = eff_sin_t[(vectors.angles[1] >> 4) & 4095];
-                    cs = eff_sin_t[((vectors.angles[1] + 16384) >> 4) & 4095];
+                    sn = eff_sin_t[(vp->angles[1] >> 4) & 4095];
+                    cs = eff_sin_t[((vp->angles[1] + 16384) >> 4) & 4095];
                     initial[0][2][2] = 1;
                     matrices[0][2][3] = 0;
                     matrices[0][3][0] = 0;
@@ -216,8 +220,8 @@ void func_01B04380(P6Iter *arg)
                         __asm__("" : "+r"(second));
                         func_01B04BA8(second, second, initial[0]);
                     }
-                    sn = eff_sin_t[(vectors.angles[0] >> 4) & 4095];
-                    cs = eff_sin_t[((vectors.angles[0] + 16384) >> 4) & 4095];
+                    sn = eff_sin_t[(vp->angles[0] >> 4) & 4095];
+                    cs = eff_sin_t[((vp->angles[0] + 16384) >> 4) & 4095];
                     matrices[0][0][0] = 1;
                     matrices[0][0][1] = 0;
                     matrices[0][0][2] = 0;
@@ -233,7 +237,7 @@ void func_01B04380(P6Iter *arg)
                     func_01B04BA8(mat, initial[0], matrices[1]);
                 }
                 vectors.offset[0] = 10.0f;
-                func_002DCE08(p->pos, mat, vectors.offset);
+                func_002DCE08(p->pos, mat, vp->offset);
                 func_002DD020(p->pos, &vectors.origin, p->pos);
                 p->pos[3] = 1.0f;
             }
