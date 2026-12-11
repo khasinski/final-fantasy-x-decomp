@@ -133,9 +133,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        register Vec4 *p __asm__("$5"); /* DEBT(REG) */
-        register int off __asm__("$2"); /* DEBT(REG) */
-        register int w __asm__("$6"); /* DEBT(REG) */
+        register Vec4 *p __asm__("$5"); /* DEBT(REG): the vertex column pointer lives in $5 */
+        register int off __asm__("$2"); /* DEBT(REG): the column byte offset is formed in $2 */
+        register int w __asm__("$6"); /* DEBT(REG): the wrapped twist angle lives in $6 */
         register float hz __asm__("$f1"); /* DEBT(REG): the band height lives in $f1 */
 
         off = i * 16;
@@ -175,7 +175,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     n = (int)ang;
     n = ((u32)n - 0x400U) & 0xFFFU;
     for (i = 0; i < 33; i++) {
-        Vec4 *p;
+        register Vec4 *p __asm__("$6"); /* DEBT(REG): the normal column pointer lives in $6 */
+
+        register int kk __asm__("$11"); /* DEBT(REG): the band counter lives in $11 */
 
         if (i == 0) {
             cur = n;
@@ -197,10 +199,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             n -= 0x1000;
         }
         n = ((cur + n) / 2) & 0xFFF;
-        p = (Vec4 *)((u8 *)mesh + mesh->normalOffset) + i;
+        {
+            register Vec4 *q __asm__("$3"); /* DEBT(REG): the normal block base is formed in $3 */
+            q = (Vec4 *)((u8 *)mesh + mesh->normalOffset);
+            p = q + i;
+        }
         horizontalExtent = eff_sin_t[n];
         cs = eff_sin_t[(n + 0x400) & 0xFFF];
-        for (k = 32; k >= 0; k--) {
+        for (kk = 32; kk >= 0; kk--) {
             p->z = cs;
             p->x *= horizontalExtent;
             p->y *= horizontalExtent;
@@ -257,8 +263,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     }
 #ifdef RING_MESH_TWIST
     {
-        register float k __asm__("$f0"); /* DEBT(REG) */
-        register float l __asm__("$f1"); /* DEBT(REG) */
+        register float k __asm__("$f0"); /* DEBT(REG): the 1/256 scale constant is loaded into $f0 */
+        register float l __asm__("$f1"); /* DEBT(REG): the ring scale is loaded into $f1 */
         l = rg->scale;
         k = 1.0f / 256.0f;
         sc = l * k;
