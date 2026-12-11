@@ -108,7 +108,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     float rate, uvScale;
     int fogColor[4];
     Vec cross;
-    int i = 0, j, next;
+    int i = 0, j, next, slot;
     void *ch;
     Vec *normals, *projected, *worldPoints;
     float *fog;
@@ -157,7 +157,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
         next = i + 1;
         out = (Word *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
         out++;
-        for (j = 39; j >= 0; j--) {
+        for (slot = 39; slot >= 0; slot--) {
             out->q = 0;
             out->d[0] = 0x303dc00000008003UL;
             out->d[1] = 0x412;
@@ -180,7 +180,10 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     neutral[3] = 128.0f;
     {
         /* DEBT(REG): retail builds I = 255.0f in a3. */
-        register u32 unit __asm__("$7") = 0x437f0000;
+        register u32 unit __asm__("$7");
+
+        /* DEBT(ORDER): keeps the lui after the vector stores. */
+        __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
         VU0_CTC2(21, unit);
     }
     VU0_LQC2(7, 0, depth);
