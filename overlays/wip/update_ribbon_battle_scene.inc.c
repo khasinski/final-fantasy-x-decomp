@@ -285,7 +285,6 @@ void UPDATE_SCENE(Args *arg)
     float t;
     float u;
     s32 n;
-    s32 k;
     u8 *ch = child;
 
     t = w->elapsed + (1.0f / 30.0f);
@@ -655,9 +654,9 @@ again:
         }
 
     case 52:
-        k = w->count;
-        if (k > 0 && w->phaseTime >= 0.1f) {
-            k--;
+        if (w->count > 0 && w->phaseTime >= 0.1f) {
+            s32 k = w->count - 1;
+
             w->count = k;
             w->phaseTime = 0.0f;
             call_initNode(&w->burstPosition[k], resource);
@@ -691,11 +690,10 @@ again:
         w->frame = 0;
 
     case 53:
-        k = w->count;
-        if (k > 0 && w->phaseTime >= 0.1f) {
+        if (w->count > 0 && w->phaseTime >= 0.1f) {
             Msg1 m80[1];
+            s32 k = w->count - 1;
 
-            k--;
             w->phaseTime = 0.0f;
             w->count = k;
             w->burstPosition[k].v20.f[0] = 0.0f;
