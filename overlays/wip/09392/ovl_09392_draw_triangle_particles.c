@@ -111,7 +111,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     Triangle *tri;
     Qword *p;
     Qword *pkt;
-    int i, j, k, next;
+    int i, k, next;
     void *ch;
     Vertex *vertices;
     int left, info, cnt, drawn;
@@ -182,7 +182,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         if (grp->type == 2) {
             pi = 3.1415927f;
             twoPi = 6.2831855f;
-            for (j = 0; j < grp->count; j++, part++, tri++) {
+            for (i = 0; i < grp->count; i++, part++, tri++) {
                 if (part->remaining <= 0) {
                     continue;
                 }
