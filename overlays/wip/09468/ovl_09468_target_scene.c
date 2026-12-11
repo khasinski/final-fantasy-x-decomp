@@ -62,7 +62,7 @@ extern int MsEffectGetTargetFlag(int);
 extern void MsGetChrBtlPos(int, float *);
 extern u8 *MsGetBattleList(int, int *);
 extern void MsSetChrTransparent(int, int, float);
-extern void func_001C5E90(int, int, int);
+extern int func_001C5E90(int, int, int);
 extern void func_01B02D68(void *), func_01B07D70(void *), func_01B070B8(void *),
     func_01B0A7E8(void *), func_01B0A7B0(void *), func_01B08EF8(void *),
     func_01B02AC8(void *), func_01B071E8(void *), func_01B072C8(void *), func_01B0B2A0(void *);
@@ -199,15 +199,16 @@ dispatch:
         if (scene->frame >= 50) {
             int listCount;
             u8 *list;
+            Target *targets;
             scene->hiddenCount = 0;
             list = MsGetBattleList(16, &listCount);
-            for (i = 0; i < listCount; i++) {
-                u8 *actor = list++;
+            targets = group->targets;
+            for (i = 0; i < listCount; i++, list++) {
                 for (j = 0; j < group->count; j++)
-                    if (group->targets[j].actor == *actor)
+                    if (targets[j].actor == *list)
                         goto nextActor;
-                MsSetChrTransparent(*actor, 25, 0.0f);
-                scene->hidden[scene->hiddenCount] = *actor;
+                MsSetChrTransparent(*list, 25, 0.0f);
+                scene->hidden[scene->hiddenCount] = *list;
                 scene->hiddenCount++;
 nextActor:;
             }
