@@ -294,12 +294,15 @@ retry:
             m50.nodeInit.object = &p6bf0->node;
             m50.nodeInit.rotation = p7770;
             func_01B17920(&m->nodeInit);
-            m->positionInit.object = p7150;
-            p6bf0->character = p70b0->chr;
-            m50.positionInit.parent = &D_01B00D20;
-            p6bf0->joint = 114;
-            m50.positionInit.source = &p6bf0->node;
-            func_01B14D18(&m->positionInit);
+            {
+                SceneTranslationInit *tr = &m50.positionInit;
+                p6bf0->character = p70b0->chr;
+                tr->parent = &D_01B00D20;
+                p6bf0->joint = 114;
+                m50.positionInit.object = p7150;
+                m50.positionInit.source = &p6bf0->node;
+                func_01B14D18(&m->positionInit);
+            }
             {
                 LinkedEffectInit *message = &m50.linkedInit;
                 p7150->translation[0] = -0.25f;
@@ -387,12 +390,12 @@ retry:
             m50.bonePosition.bone = D_01B00850[1];
             m50.bonePosition.position = &p73b0->v.x;
             func_01B108E8(&m->bonePosition);
+            transform->parent = D_01B00D00;
             m50.transform.object = p7d10;
-            m->transform.parent = D_01B00D00;
-            m50.transform.position = p73b0;
-            m50.transform.componentData = &D_01B00AC0;
-            m50.transform.rotation = p7770;
             p73b0->v.w = 1.0f;
+            transform->componentData = &D_01B00AC0;
+            m50.transform.position = p73b0;
+            m50.transform.rotation = p7770;
             m50.transform.scale = p73e0;
             func_01B16068(transform);
             s4->state++;
