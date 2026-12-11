@@ -294,7 +294,7 @@ retry:
         p7130->translation[0] = -0.05f;
         p7130->translation[1] = 3.8f;
         p7130->translation[2] = -0.1f;
-        m50.translation.parent = &D_01B00CF0;
+        ((SceneTranslationInit *)m)->parent = &D_01B00CF0;
         m50.translation.object = p7180;
         m50.translation.source = &p6bd0->node;
         func_01B15A48(&m->translation);

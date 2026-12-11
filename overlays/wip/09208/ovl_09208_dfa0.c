@@ -266,8 +266,8 @@ void ovl_09208_dfa0(EffectUpdate *update)
     P6Node30 *center = &D_01B09140[0];
     P6Node30 *particleScale = center + 3;
     ModelLight *lighting = &D_01B08B40;
-    ColorTransition *color = &D_01B08D40;
     P5Chr *sceneCharacter = &D_01B08E00;
+    ColorTransition *color = &D_01B08D40;
     P6Obj150 *particleTransform2 = &D_01B095C0[2];
     P6Obj150 *particleTransform3 = &D_01B095C0[3];
     P6Obj150 *particleTransform4 = &D_01B095C0[4];
