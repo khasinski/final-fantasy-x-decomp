@@ -259,8 +259,8 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.scalar.character = p4af0;
         work.first.scalar.value = 0.0f;
         func_01B13F08(&work.first.scalar);
-        work.first.b.p0 = p4af0;
         work.first.b.b5 = D_01B00964;
+        work.first.b.p0 = p4af0;
         func_01B14088(&work.first);
         work.first.p.p0 = translation;
         work.first.p.p4 = &D_01B00F90;
@@ -288,8 +288,8 @@ void ovl_09114_b778(ArgB778 *update)
             command->scale = D_01B00CD0;
             func_01B197B8(command);
         }
-        work.first.b.p0 = p5600;
         work.first.b.b5 = D_01B00964;
+        work.first.b.p0 = p5600;
         func_01B19840(&work.first);
         work.first.p.p4 = &D_01B00F90;
         work.first.p.p0 = &D_01B00FF0;
@@ -323,8 +323,8 @@ void ovl_09114_b778(ArgB778 *update)
             command->componentData = p5600;
             func_01B197B8(command);
         }
-        work.first.b.p0 = &D_01B01080;
         work.first.b.b5 = D_01B00964;
+        work.first.b.p0 = &D_01B01080;
         func_01B19840(&work.first);
         work.first.p.p4 = &D_01B01080;
         work.first.p.p0 = p4af0;
@@ -438,15 +438,15 @@ void ovl_09114_b778(ArgB778 *update)
             p4a90->current.a = 128.0f;
             {
                 ColorTransitionMessage *message = &work.withVector.command.color;
-                message->transition = p4a90;
-                message->step = 1.0f / 30.0f;
                 p4a90->current.g = 255.0f;
                 p4a90->current.r = 255.0f;
                 p4a90->target.b = 255.0f;
                 p4a90->target.g = 255.0f;
-                p4a90->target.a = 0.0f;
-                message->repetitions = 1;
                 p4a90->current.b = 255.0f;
+                p4a90->target.a = 0.0f;
+                message->transition = p4a90;
+                message->repetitions = 1;
+                message->step = 1.0f / 30.0f;
                 func_01B12B70(message);
             }
             position.components[0] = -45.0f;
@@ -489,10 +489,10 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.command.transform.componentData = p5600;
             command->rotation = p51e0;
             command->scale = D_01B00CD0;
-            p5060->vector[0] = 0.0f;
             p5060->vector[1] = 0.0f;
             p5060->vector[2] = 0.0f;
             p5060->vector[3] = 1.0f;
+            p5060->vector[0] = 0.0f;
             command->object = p5b40;
             command->parent = &D_01B00F90;
             func_01B197B8(command);
@@ -503,10 +503,10 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.translation.object = p4d70;
         func_01B18468(&work.withVector.command.translation);
         p4d70->translation[1] = -10.0f;
-        p4d70->translation[2] = 120.0f;
         p4d70->translation[3] = 1.0f;
         work.withVector.command.target.target = p4d70;
         p4d70->translation[0] = 0.0f;
+        p4d70->translation[2] = 120.0f;
         work.withVector.command.target.object = p43b0;
         func_01B10D08(&work.withVector.command.target);
         {
@@ -514,9 +514,9 @@ void ovl_09114_b778(ArgB778 *update)
             message->angles = vec60;
             vec60[2] = 0xE000;
             vec60[0] = 0;
-            position.components[0] = 0.0f;
             vec60[1] = 0;
             position.components[1] = 0.0f;
+            position.components[0] = 0.0f;
             position.components[2] = 0.98f;
             message->object = p43b0;
             message->rates = position.components;
@@ -568,17 +568,17 @@ void ovl_09114_b778(ArgB778 *update)
         p4330->fade.targetColor[3] = 90.0f;
         {
             ColorAndScalarFade *message = &work.withVector.command.fade;
-            message->object = p4330;
             message->colorRate = 0.1f;
             message->scalarRate = 1.0f;
             p4330->fade.currentColor[2] = 128.0f;
-            p4330->fade.currentColor[1] = 128.0f;
+            message->object = p4330;
             p4330->fade.currentColor[0] = 128.0f;
             p4330->fade.currentColor[3] = 0.0f;
             p4330->fade.targetColor[2] = 128.0f;
             p4330->fade.targetColor[1] = 128.0f;
             p4330->fade.currentScalar = 1.0f;
             p4330->fade.targetScalar = 1.0f;
+            p4330->fade.currentColor[1] = 128.0f;
             message->mode = 0;
             func_01B12890(message);
         }
@@ -643,10 +643,10 @@ void ovl_09114_b778(ArgB778 *update)
         if (controller->stateFrames >= 4) {
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
+                p4330->fade.targetColor[3] = 0.0f;
                 message->object = p4330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
-                p4330->fade.targetColor[3] = 0.0f;
                 message->mode = 0;
                 func_01B12890(message);
             }
@@ -781,12 +781,12 @@ void ovl_09114_b778(ArgB778 *update)
             message->object = p43b0;
             func_01B11078(message);
         }
+        p5060->vector[0] = 0.0f;
         p5b40->state = 3;
         p5060->vector[1] = -14.0f;
         p5060->vector[2] = 0.0f;
         p4d70->translation[2] = 50.0f;
         p4d70->translation[3] = 1.0f;
-        p5060->vector[0] = 0.0f;
         p51e0->angles[0] = 0x1400;
         p51e0->angles[1] = 0x1000;
         p51e0->angles[2] = 0;
@@ -828,8 +828,8 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 1000: {
         float *t18 = D_01B04C80[0].translation;
-        work.withVector.command.flag.shift = 0;
         work.withVector.command.flag.object = p43b0;
+        work.withVector.command.flag.shift = 0;
         work.withVector.command.flag.set = 1;
         func_01B11120(&work.withVector.command.flag);
         {
@@ -854,13 +854,13 @@ void ovl_09114_b778(ArgB778 *update)
             func_01B10D68(message);
         }
         func_002DD0B0(p5060->vector, t18);
-        p51e0->angles[2] = 0;
         p4d70->translation[0] = 15.0f;
         p4d70->translation[1] = -7.5f;
         p4d70->translation[2] = -22.5f;
         p4d70->translation[3] = 1.0f;
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
+        p51e0->angles[2] = 0;
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
@@ -932,8 +932,8 @@ void ovl_09114_b778(ArgB778 *update)
     case 900:
         {
             ColorAndScalarFade *message = &work.withVector.command.fade;
-            message->object = p4330;
             p4330->fade.targetColor[3] = 0.0f;
+            message->object = p4330;
             message->mode = 0;
             message->colorRate = 1.0f;
             message->scalarRate = 1.0f;
@@ -951,14 +951,14 @@ void ovl_09114_b778(ArgB778 *update)
             message->vector = position.components;
             func_01B11078(message);
         }
-        p5060->vector[2] = -70.0f;
         p5060->vector[0] = -7.0f;
         p5060->vector[1] = -10.0f;
+        p5060->vector[2] = -70.0f;
+        p51e0->angles[0] = 0;
+        p51e0->angles[1] = 0;
         p51e0->angles[2] = 0;
         p4d70->translation[2] = 130.0f;
         p4d70->translation[3] = 1.0f;
-        p51e0->angles[0] = 0;
-        p51e0->angles[1] = 0;
         p4d70->translation[0] = 0.0f;
         p4d70->translation[1] = 0.0f;
         work.withVector.command.cameraValue.object = p43b0;
@@ -1013,12 +1013,12 @@ void ovl_09114_b778(ArgB778 *update)
                 p5060->vector[1] = -5.0f;
                 p51e0->angles[1] = 0x4400;
                 p4d70->translation[2] = 35.0f;
-                p4d70->translation[3] = 1.0f;
-                p5060->vector[0] = 0.0f;
-                p51e0->angles[2] = 0;
                 p51e0->angles[0] = 0;
+                p51e0->angles[2] = 0;
                 p4d70->translation[0] = 0.0f;
                 p4d70->translation[1] = 0.0f;
+                p4d70->translation[3] = 1.0f;
+                p5060->vector[0] = 0.0f;
                 message->object = p43b0;
                 message->rate = 0.0f;
                 message->mode = 0;
@@ -1035,11 +1035,11 @@ void ovl_09114_b778(ArgB778 *update)
             p4330->position = &baseNode->node;
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
+                p4330->fade.currentColor[3] = 0.0f;
+                p4330->fade.currentScalar = 1.0f;
                 message->object = p4330;
                 message->colorRate = 1.0f / 45.0f;
                 message->scalarRate = 1.0f;
-                p4330->fade.currentColor[3] = 0.0f;
-                p4330->fade.currentScalar = 1.0f;
                 message->mode = 0;
                 func_01B12890(message);
             }
@@ -1085,10 +1085,10 @@ void ovl_09114_b778(ArgB778 *update)
             }
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
+                p4330->fade.targetColor[3] = 0.0f;
                 message->object = p4330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
-                p4330->fade.targetColor[3] = 0.0f;
                 message->mode = 0;
                 func_01B12890(message);
             }
