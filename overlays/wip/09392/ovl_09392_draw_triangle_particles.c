@@ -10,7 +10,8 @@ typedef union {
     u32 w[4];
 } Qword;
 static inline int clip_status(void) {
-    int status;
+    /* DEBT(REG): retail reads the clip flags into a3. */
+    register int status __asm__("$7");
     VU0_OP("vnop");
     VU0_OP("ctc2 $0, $vi16");
     VU0_OP("vsub.xyw $vf30, $vf22, $vf21");
