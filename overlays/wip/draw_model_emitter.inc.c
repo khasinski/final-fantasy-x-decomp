@@ -183,8 +183,8 @@ static inline void draw_emitter(P6Iter *it)
     {
     struct { Matrix local, projected; } matrices;
     SpriteDraw spriteDraw;
-    animation = e->sprite;
     p = e->positions;
+    animation = e->sprite;
     v = e->velocities;
     state = e->animation;
     if (!D_01B00040)
@@ -221,16 +221,17 @@ static inline void draw_emitter(P6Iter *it)
     matrices.local[2][0] = 0;
     matrices.local[2][1] = 0;
     matrices.local[2][3] = 0;
-    spriteDraw.drawFlags = 128;
     spriteDraw.color.rgba = 0x80808080;
-    spriteDraw.offset = 0;
-    spriteDraw.matrix = spriteDraw.secondMatrix = matrices.projected;
     spriteDraw.field18 = 0;
+    spriteDraw.matrix = matrices.projected;
+    spriteDraw.offset = 0;
+    spriteDraw.secondMatrix = matrices.projected;
     spriteDraw.packet = D_01B00048;
+    spriteDraw.drawFlags = 128;
     i = e->cursor;
     if (i > 64)
         i = 64;
-    for (; i > 0; i--, p++, v++, state++) {
+    for (; i > 0; state++, p++, i--, v++) {
         spriteDraw.color.channel[3] = (int)(v->w * 255.0f);
         if (!spriteDraw.color.channel[3])
             continue;
