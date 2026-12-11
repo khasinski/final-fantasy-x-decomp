@@ -892,6 +892,8 @@ int UPDATE_FORMATION_SCENE(void)
                     }
                     if (t >= 15) {
                         int fade = t - 15;
+                        int n = 3;
+                        Beam *b;
                         color = fade * 96 / 85;
                         life = 30 - fade * 30 / 85;
                         k = fade >> 2;
@@ -901,20 +903,17 @@ int UPDATE_FORMATION_SCENE(void)
                             color = 96;
                         if (life < 4)
                             life = 4;
-                        {
-                            int n = 3;
-                            Beam *b = SCENE_BEAMS;
-                            do {
-                                if (b->active) {
-                                    b->subdivisions = k;
-                                    b->lifetime = life;
-                                    b->color = GRAY(color);
-                                    if (++b->age >= life)
-                                        b->age = 0;
-                                }
-                                b++;
-                            } while (--n);
-                        }
+                        b = SCENE_BEAMS;
+                        do {
+                            if (b->active) {
+                                b->subdivisions = k;
+                                b->lifetime = life;
+                                b->color = GRAY(color);
+                                if (++b->age >= life)
+                                    b->age = 0;
+                            }
+                            b++;
+                        } while (--n);
                     }
                 }
                 if (SCENE_STORM_FRAME == 150) {
