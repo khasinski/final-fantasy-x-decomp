@@ -241,10 +241,13 @@ static inline void draw_emitter(P6Iter *it)
             Frame *f = &animation->frames[state->frame];
             spriteDraw.packet = func_002CD590((u8 *)animation + f->offset, &spriteDraw);
             state->timer += 256;
-            if ((int)state->timer >= f->duration) {
-                state->timer -= f->duration;
-                if (++state->frame >= animation->count)
-                    state->frame = state->timer = 0;
+            if (state->timer >= f->duration) {
+                state->timer = state->timer - f->duration;
+                state->frame++;
+                if (state->frame >= animation->count) {
+                    state->frame = 0;
+                    state->timer = 0;
+                }
             }
         }
         if (!D_01B00040) {
