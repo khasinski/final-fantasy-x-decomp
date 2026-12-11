@@ -80,13 +80,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float e;
 
     hdr = &out->hdr;
+    out->flags = 0x10;
     out->primitiveCount = 0x400;
+    out->vertexCount = out->normalCount = 0x441;
+    out->primitiveOffset = 0x20;
     out->vertexOffset = 0xc040;
     out->normalOffset = 0x10450;
-    out->normalCount = 0x441;
-    out->vertexCount = 0x441;
-    out->flags = 0x10;
-    out->primitiveOffset = 0x20;
     hdr->type = 7;
     hdr->tex = tex->tex0;
     hdr->count = out->primitiveCount;
