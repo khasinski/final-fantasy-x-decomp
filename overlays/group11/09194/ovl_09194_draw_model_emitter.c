@@ -4,4 +4,4 @@
 #define QUERY_TRAIL func_01B0B508
 #define UPDATE_EMITTER func_01B08A78
 #define ROTATIONS D_01B04AF0
-#include "../draw_model_emitter.inc.c"
+#include "../../draw_model_emitter.inc.c"

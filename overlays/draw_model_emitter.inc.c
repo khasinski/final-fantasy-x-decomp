@@ -1,5 +1,5 @@
-#include "../p6_overlay.h"
-#include "../trail_ring.h"
+#include "p6_overlay.h"
+#include "trail_ring.h"
 #include "vu0.h"
 
 typedef float Matrix[4][4];
@@ -194,8 +194,9 @@ static inline void draw_emitter(P6Iter *it)
     if (e->cooldown <= 0) {
         count = (func_001ACEA0() & 3) + 1;
         for (j = 0; j < count; j++) {
-            i = e->cursor;
-            i &= 63;
+            i = e->cursor & 63;
+            /* DEBT(REG): the empty asm adds a use/set of i so global alloc ranks it above v and keeps i in s1. */
+            __asm__("" : "+r"(i));
             state[i].timer = state[i].frame = 0;
             func_002DD0B0(&p[i], &position);
             if (e->directional) {
