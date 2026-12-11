@@ -611,14 +611,14 @@ retry:
     case 41:
         if (s7->w2C >= 30) {
             D_01B09E40.state = 200;
-            s7->state++;
             D_01B09BC8.state = 10;
+            s7->state++;
         }
         break;
     case 42:
         if (s7->w2C >= 50) {
-            s7->state++;
             D_01B09DC0.state = 50;
+            s7->state++;
         }
         break;
     case 43:
@@ -638,7 +638,6 @@ retry:
         s7->state = 51;
         /* fallthrough */
     case 51: {
-        Msg50 *m = &m50;
         func_0014D3F0(7, 1, func_002B49A0(D_01B00848, 5, 0));
         D_01B09E40.state = 410;
         /* Macro-style block: its loop notes weight p7270 so it keeps $22 over center. */
@@ -650,23 +649,26 @@ retry:
         } while (0);
         m84 = &D_01B08CB0[0];
         func_01B19DC0(&m84);
-        m->animation.parent = &D_01B00D30;
-        m->animation.transform = &D_01B077B0[0];
-        m->animation.resource = D_01B1C15C;
-        m->animation.object = &D_01B08CB0[0];
-        m->animation.data = D_01B1C130;
-        m->animation.index = 4;
-        func_01B19D70(&m->animation);
-        m50.resource.parent = &D_01B00CF0;
-        m50.resource.resource = D_01B00848;
-        m50.resource.target = p7130;
-        m50.resource.source = D_01B00AB0;
-        m50.resource.object = &D_01B09AB0[2];
-        m50.resource.index = 2;
-        func_01B19500(&m->resource);
-        m50.countdown.object = &D_01B09AB0[2];
-        m50.countdown.frames = 0;
-        func_01B194C8(&m->countdown);
+        {
+            Msg50 *m = &m50;
+            m->animation.parent = &D_01B00D30;
+            m->animation.transform = &D_01B077B0[0];
+            m->animation.resource = D_01B1C15C;
+            m->animation.object = &D_01B08CB0[0];
+            m->animation.data = D_01B1C130;
+            m->animation.index = 4;
+            func_01B19D70(&m->animation);
+            m50.resource.parent = &D_01B00CF0;
+            m50.resource.resource = D_01B00848;
+            m50.resource.target = p7130;
+            m50.resource.source = D_01B00AB0;
+            m50.resource.object = &D_01B09AB0[2];
+            m50.resource.index = 2;
+            func_01B19500(&m->resource);
+            m50.countdown.object = &D_01B09AB0[2];
+            m50.countdown.frames = 0;
+            func_01B194C8(&m->countdown);
+        }
         s7->w2C = 0;
         s7->state++;
         break;
@@ -725,7 +727,6 @@ retry:
         s7->state = 61;
         /* fallthrough */
     case 61: {
-        Msg50 *m = &m50;
         p73c0->vec20[0] = 1.0f;
         p73c0->vec20[1] = 1.0f;
         p73c0->vec20[2] = 1.0f;
@@ -734,23 +735,26 @@ retry:
         p7ba0->position = p7360;
         m9C = p8fb0;
         func_01B19DC0(&m9C);
-        m->animation.resource = D_01B1C15C;
-        m->animation.object = p8fb0;
-        m->animation.parent = &D_01B00D30;
-        m->animation.transform = p7ba0;
-        m->animation.data = D_01B1C130;
-        m->animation.index = 0;
-        func_01B19D70(&m->animation);
-        m50.resource.object = &D_01B09AB0[3];
-        m->resource.parent = &D_01B00CF0;
-        m50.resource.source = p7ba0;
-        m->resource.target = D_01B00A20;
-        m50.resource.resource = D_01B00848;
-        m->resource.index = 3;
-        func_01B19500(&m->resource);
-        m50.countdown.object = &D_01B09AB0[3];
-        m50.countdown.frames = 0;
-        func_01B194C8(&m->countdown);
+        {
+            Msg50 *m = &m50;
+            m->animation.resource = D_01B1C15C;
+            m->animation.object = p8fb0;
+            m->animation.parent = &D_01B00D30;
+            m->animation.transform = p7ba0;
+            m->animation.data = D_01B1C130;
+            m->animation.index = 0;
+            func_01B19D70(&m->animation);
+            m50.resource.object = &D_01B09AB0[3];
+            m->resource.parent = &D_01B00CF0;
+            m50.resource.source = p7ba0;
+            m->resource.target = D_01B00A20;
+            m50.resource.resource = D_01B00848;
+            m->resource.index = 3;
+            func_01B19500(&m->resource);
+            m50.countdown.object = &D_01B09AB0[3];
+            m50.countdown.frames = 0;
+            func_01B194C8(&m->countdown);
+        }
         s7->w2C = 0;
         s7->state++;
         break;
