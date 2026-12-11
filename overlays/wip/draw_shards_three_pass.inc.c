@@ -128,6 +128,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     s16(*normals)[3];
     ShardVec *projected;
     float *depth;
+    void *vertices;
     u64 tex;
     int i, k, left, next, used, info;
     int j = 0;
@@ -230,6 +231,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     pkt = (ShardQword *)0x70000000;
     p = (ShardQword *)0x70000010;
     group = (OmdPrimH *)((u8 *)mesh + mesh->pa);
+    vertices = (u8 *)mesh + mesh->va;
     otherGroup = (OmdPrimH *)((u8 *)overlayMesh + overlayMesh->pa);
     normals = (s16(*)[3])((u8 *)mesh + mesh->na);
     multiply_matrix(transform, camera, model);
@@ -237,7 +239,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     VU0_LOAD_MATRIX_ROWS(transform);
     projected = func_001038F8();
     depth = (float *)((u8 *)func_001038F8() + 0x80000);
-    PROJECT_VERTICES((u8 *)mesh + mesh->va, projected, depth, mesh->vc);
+    PROJECT_VERTICES(vertices, projected, depth, mesh->vc);
     for (left = mesh->pc; left > 0; left -= group->pc, group = (OmdPrimH *)tri) {
         tex = ((u64)group->tex0[1] << 32) | group->tex0[0];
         tri = (ShardTriangle *)(group + 1);
