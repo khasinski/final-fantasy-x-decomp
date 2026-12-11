@@ -790,13 +790,13 @@ int UPDATE_FORMATION_SCENE(void)
                 float fraction = age / 100.f;
                 int count = (age >> 3) + 2;
                 int sequence = SCENE_STORM_FRAME;
-                int forkFrame = SCENE_STORM_FRAME - 21;
                 float width = (fraction + 3.0f) * 0.025;
                 float life = (60.0f - fraction * 24.0f) * 0.25f;
                 int i, j;
                 if (age == 0)
                     count = 32;
                 do {
+                    int forkFrame = age - 1;
                     for (i = 0; i < 3; i++) {
                         float *from = SCENE_PARTY[i].transform.coordinates;
                         for (j = 0; j < 2; j++, sequence++) {
