@@ -1082,14 +1082,15 @@ int UPDATE_FORMATION_SCENE(void)
             if (SCENE_BURST_FRAME == 5)
                 op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
     #endif
-            if (SCENE_BURST_FRAME == delay) {
+            /* DEBT(TYPE): retail re-reads the counter with lhu here and sign-extends by hand for frame */
+            if (*(u16 *)&SCENE_BURST_FRAME == delay) {
                 func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
                 func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
                 SCENE_BURST_POSITIONS[0][1] -= 2000;
                 SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE,
                                    0x40808ca0, 0x02000000, 4, 5.6f, -0.4f, 0.08f);
             }
-            frame = (s16)SCENE_BURST_FRAME;
+            frame = (s16)*(u16 *)&SCENE_BURST_FRAME;
             if (frame >= delay + 15 && frame < delay + 30) {
                 int layer;
                 scale = 1.0f - (u32)(frame - delay - 15) / 15.0f;
