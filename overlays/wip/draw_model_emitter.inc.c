@@ -161,21 +161,21 @@ static inline void draw_emitter(P6Iter *it)
             modelDraw.flags = 0;
         if (!(m->flags & 2))
             modelDraw.flags |= 16;
+        modelDraw.material = m->material;
+        modelDraw.zero1C = 0;
         modelDraw.data08 = (u8 *)m + m->offset08;
+        modelDraw.matrix[3] = matrices.effect;
+        modelDraw.data0C = (u8 *)m + m->offset0C;
+        modelDraw.zero0C = 0;
+        modelDraw.offset = 0;
+        modelDraw.zero40 = 0;
+        modelDraw.drawContext = D_00303550;
         modelDraw.matrix44 = matrices.effect;
-        modelDraw.matrix[0] = matrices.effect;
+        modelDraw.color.rgba = 0x80808080;
         modelDraw.matrix[1] = matrices.effect;
         modelDraw.matrix[2] = matrices.effect;
-        modelDraw.matrix[3] = matrices.effect;
-        modelDraw.material = m->material;
-        modelDraw.data0C = (u8 *)m + m->offset0C;
-        modelDraw.color.rgba = 0x80808080;
         modelDraw.color.channel[3] = (int)(opacity * 128.0f);
-        modelDraw.offset = 0;
-        modelDraw.drawContext = D_00303550;
-        modelDraw.zero40 = 0;
-        modelDraw.zero1C = 0;
-        modelDraw.zero0C = 0;
+        modelDraw.matrix[0] = matrices.effect;
         modelDraw.packet = D_01B00048;
         D_01B00048 = op1_md_draw(m, &modelDraw);
     }
@@ -224,12 +224,12 @@ static inline void draw_emitter(P6Iter *it)
     matrices.local[2][1] = 0;
     matrices.local[2][3] = 0;
     spriteDraw.color.rgba = 0x80808080;
-    spriteDraw.field18 = 0;
-    spriteDraw.matrix = matrices.projected;
-    spriteDraw.offset = 0;
     spriteDraw.secondMatrix = matrices.projected;
-    spriteDraw.packet = D_01B00048;
+    spriteDraw.offset = 0;
+    spriteDraw.matrix = matrices.projected;
+    spriteDraw.field18 = 0;
     spriteDraw.drawFlags = 128;
+    spriteDraw.packet = D_01B00048;
     i = e->cursor;
     if (i > 64)
         i = 64;
