@@ -283,6 +283,7 @@ static __inline__ void calc_center(float *dst)
     float origin[4];
     s32 i;
     s32 n;
+    float *p = pos;
 
     n = 0;
     func_002DD0B0(origin, D_01B009A0);
@@ -293,16 +294,16 @@ static __inline__ void calc_center(float *dst)
     for (i = 0; i < D_01B00860; i++) {
         if (MsEffectGetTargetFlag(D_01B00868[i])) {
             MsGetChrBtlPos(D_01B00868[i], pos);
-            OVL_VEC3_OP("vsub", pos, pos, origin);
-            OVL_VEC3_OP("vadd", sum, sum, pos);
+            OVL_VEC3_OP("vsub", p, p, origin);
+            OVL_VEC3_OP("vadd", sum, sum, p);
             n++;
         }
     }
     {
         float inv = 1.0f / n;
-        VU0_KE_SCALE_XYZ(pos, sum, inv);
+        VU0_KE_SCALE_XYZ(p, sum, inv);
     }
-    OVL_VEC3_OP("vadd", dst, origin, pos);
+    OVL_VEC3_OP("vadd", dst, origin, p);
     dst[3] = 1.0f;
 }
 
