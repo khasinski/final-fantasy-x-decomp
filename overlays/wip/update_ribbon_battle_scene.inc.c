@@ -670,7 +670,13 @@ again:
             MAKE_EMITTER(&w->emitter, w->transform, 3);
             w->count = 8;
             w->phaseTime = 0.0f;
-            START_EFFECT(effects[3], w->transform, 5);
+            {
+                Effect *e = &effects[3];
+
+                call_initEffect(e, resource, w->transform, &pc, indexValue, 5);
+                e->flags |= 6;
+                call_modeEffect(e, 0);
+            }
             while (poll(2)) {
             }
             START_EFFECT(effects[8], w->transform, 8);
