@@ -451,81 +451,84 @@ dispatch:
     case 0xB:
         frame = object->stateFrames;
         if (frame >= 0x19) {
+            SceneCommand *message = &command;
             command.slots[0].pointer = scaleNode0;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             command.component.obj = particleTransform0;
-            command.component.parent = &D_01B00AB0;
+            message->component.parent = &D_01B00AB0;
             scaleNode0->v.z = 1.0f;
             scaleNode0->v.w = 0.080000006f;
-            command.component.ringParent = &D_01B00CF0;
+            message->component.ringParent = &D_01B00CF0;
             command.component.n0 = &translation0->node;
             command.component.n1 = rotation;
             command.component.n2 = scaleNode0;
             scaleNode0->v.x = 1.0f;
             scaleNode0->v.y = 1.0f;
-            func_01B18FB0(&command.component);
-            prepareSceneParticle(&command.particle, particleObject0, particleTransform0, 5);
-            func_01B1BF88(&command.particle);
+            func_01B18FB0(&message->component);
+            prepareSceneParticle(&message->particle, particleObject0, particleTransform0, 5);
+            func_01B1BF88(&message->particle);
             goto advanceState;
         }
         break;
     case 0xC:
         frame = object->stateFrames;
         if (frame >= 0x35) {
+            SceneCommand *message = &command;
             P6PartObj *particle = particleObject4;
             command.slots[0].pointer = particleScale;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             particleScale->v.x = 1.0f;
             particleScale->v.w = 0.05f;
             particleScale->v.y = 1.0f;
             particleScale->v.z = 1.0f;
             command.slots[0].pointer = node9170;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             command.bone.character = chr8ea0;
             command.bone.bone = D_01B00854;
             command.bone.out = &node9170->v;
-            func_01B13830(&command.bone);
+            func_01B13830(&message->bone);
             command.component.obj = particleTransform4;
-            command.component.parent = &D_01B00AB0;
-            D_01B09140[2].v.w = 1.0f;
-            command.component.ringParent = &D_01B00CF0;
+            message->component.parent = &D_01B00AB0;
+            node9170->v.w = 1.0f;
+            message->component.ringParent = &D_01B00CF0;
             command.component.n0 = node9170;
             command.component.n1 = rotation;
             command.component.n2 = particleScale;
-            func_01B18FB0(&command.component);
+            func_01B18FB0(&message->component);
             command.particle.obj = particle;
             command.particle.transform = particleTransform4;
-            command.particle.parent = &D_01B00D30;
+            message->particle.parent = &D_01B00D30;
             command.particle.res = D_01B1E36C;
             command.particle.heap = &D_01B1E340;
             command.particle.idx = 8;
-            func_01B1BF88(&command.particle);
+            func_01B1BF88(&message->particle);
             goto advanceState;
         }
         break;
     case 0xD:
         frame = object->stateFrames;
         if (frame >= 0x36) {
+            SceneCommand *message = &command;
             command.slots[0].pointer = vectorNode1;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             command.bone.bone = D_01B00850;
             command.bone.out = &vectorNode1->v;
             command.bone.character = chr8ea0;
-            func_01B13830(&command.bone);
+            func_01B13830(&message->bone);
             command.component.obj = particleTransform3;
-            command.component.parent = &D_01B00AB0;
-            command.component.ringParent = &D_01B00CF0;
+            message->component.parent = &D_01B00AB0;
+            message->component.ringParent = &D_01B00CF0;
             vectorNode1->v.w = 1.0f;
             command.component.n0 = vectorNode1;
             command.component.n1 = rotation;
             command.component.n2 = particleScale;
-            func_01B18FB0(&command.component);
-            prepareSceneParticle(&command.particle, particleObject3, particleTransform3, 8);
-            func_01B1BF88(&command.particle);
+            func_01B18FB0(&message->component);
+            prepareSceneParticle(&message->particle, particleObject3, particleTransform3, 8);
+            func_01B1BF88(&message->particle);
             object->state = 0x14U;
             goto dispatch;
         }
@@ -544,27 +547,28 @@ dispatch:
     case 0x16:
         frame = object->stateFrames;
         if (frame >= 0x14) {
+            SceneCommand *message = &command;
             command.slots[0].pointer = scaleNode1;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             command.component.obj = particleTransform1;
-            command.component.parent = &D_01B00AB0;
+            message->component.parent = &D_01B00AB0;
             D_01B09080[1].v.z = 1.0f;
             D_01B09080[1].v.w = 0.03f;
-            command.component.ringParent = &D_01B00CF0;
+            message->component.ringParent = &D_01B00CF0;
             command.component.n0 = &translation0->node;
             command.component.n1 = rotation;
             command.component.n2 = scaleNode1;
             D_01B09080[1].v.x = 1.0f;
             D_01B09080[1].v.y = 1.0f;
-            func_01B18FB0(&command.component);
+            func_01B18FB0(&message->component);
             command.particle.obj = &D_01B0AAC0[1];
-            command.particle.parent = &D_01B00D30;
+            message->particle.parent = &D_01B00D30;
             command.particle.res = D_01B1E36C;
             command.particle.transform = particleTransform1;
             command.particle.heap = &D_01B1E340;
             command.particle.idx = 7;
-            func_01B1BF88(&command.particle);
+            func_01B1BF88(&message->particle);
             frame = 0;
             object->stateFrames = 0;
             goto incrementState;
@@ -599,9 +603,10 @@ dispatch:
     case 0x20:
         frame = object->stateFrames;
         if (frame >= 9) {
+            SceneCommand *message = &command;
             command.colorInit.transition = color;
-            command.colorInit.parent = &D_01B00D30;
-            func_01B126B0(&command.colorInit);
+            message->colorInit.parent = &D_01B00D30;
+            func_01B126B0(&message->colorInit);
             color->target.r = 255.0f;
             color->current.a = 128.0f;
             command.color.transition = color;
@@ -613,14 +618,14 @@ dispatch:
             color->target.g = 255.0f;
             color->target.a = 0.0f;
             command.color.repetitions = 1;
-            func_01B128A8(&command.color);
+            func_01B128A8(&message->color);
             command.slots[0].pointer = copiedPosition;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             func_002DD0B0(&copiedPosition->v, &translation0->node.v);
             command.slots[0].pointer = scaleNode3;
-            command.slots[1].pointer = &D_01B00CF0;
-            func_01B17790(&command);
+            message->slots[1].pointer = &D_01B00CF0;
+            func_01B17790(message);
             command.component.obj = particleTransform2;
             scaleNode3->v.w = 0.048f;
             command.component.n1 = rotation;
@@ -628,17 +633,17 @@ dispatch:
             scaleNode3->v.x = 1.0f;
             scaleNode3->v.y = 1.0f;
             scaleNode3->v.z = 1.0f;
-            command.component.ringParent = &D_01B00CF0;
-            command.component.parent = &D_01B00AB0;
+            message->component.ringParent = &D_01B00CF0;
+            message->component.parent = &D_01B00AB0;
             command.component.n0 = &translation0->node;
-            func_01B18FB0(&command.component);
+            func_01B18FB0(&message->component);
             command.particle.obj = &D_01B0AAC0[2];
             command.particle.transform = particleTransform2;
             command.particle.res = D_01B1E36C;
             command.particle.heap = &D_01B1E340;
             command.particle.idx = 2;
-            command.particle.parent = &D_01B00D30;
-            func_01B1BF88(&command.particle);
+            message->particle.parent = &D_01B00D30;
+            func_01B1BF88(&message->particle);
             particleScale->v.z = 1.0f;
             particleScale->v.w = 0.4f;
             particleScale->v.x = 1.0f;
@@ -647,22 +652,22 @@ dispatch:
             m70 = particleObject3;
             func_01B1BFD8(&m70);
             command.particle.obj = particleObject3;
-            command.particle.parent = &D_01B00D30;
+            message->particle.parent = &D_01B00D30;
             command.particle.transform = particleTransform3;
             command.particle.res = D_01B1E36C;
             command.particle.heap = &D_01B1E340;
             command.particle.idx = 9;
-            func_01B1BF88(&command.particle);
-            command.resource.parent = &D_01B00CF0;
+            func_01B1BF88(&message->particle);
+            message->resource.parent = &D_01B00CF0;
             command.resource.source = &D_01B00AB0;
             command.resource.target = translation0;
             command.resource.resource = D_01B00848;
             command.resource.index = 1;
             command.resource.object = &D_01B0B8C0[1];
-            func_01B1B718(&command.resource);
+            func_01B1B718(&message->resource);
             command.countdown.object = &D_01B0B8C0[1];
             command.countdown.frames = 0;
-            func_01B1B6E0(&command.countdown);
+            func_01B1B6E0(&message->countdown);
             D_01B0BC08.state = 0xA;
             frame = 0;
             object->stateFrames = 0;
@@ -676,32 +681,34 @@ dispatch:
             goto dispatch;
         }
         break;
-    case 0x28:
+    case 0x28: {
+        SceneCommand *message = &command;
         command.slots[0].pointer = node9200;
-        command.slots[1].pointer = &D_01B00CF0;
-        func_01B17790(&command);
+        message->slots[1].pointer = &D_01B00CF0;
+        func_01B17790(message);
         command.component.obj = particleTransform5;
-        command.component.parent = &D_01B00AB0;
+        message->component.parent = &D_01B00AB0;
         D_01B09200.v.z = 1.0f;
         D_01B09200.v.w = 0.12f;
-        command.component.ringParent = &D_01B00CF0;
+        message->component.ringParent = &D_01B00CF0;
         command.component.n0 = node8c00;
         command.component.n1 = rotation;
         command.component.n2 = node9200;
         D_01B09200.v.x = 1.0f;
         D_01B09200.v.y = 1.0f;
-        func_01B18FB0(&command.component);
+        func_01B18FB0(&message->component);
         command.particle.obj = particleObject5;
-        command.particle.parent = &D_01B00D30;
+        message->particle.parent = &D_01B00D30;
         command.particle.res = D_01B1E36C;
         command.particle.transform = particleTransform5;
         command.particle.heap = &D_01B1E340;
         command.particle.idx = 3;
-        func_01B1BF88(&command.particle);
+        func_01B1BF88(&message->particle);
         D_01B0BA28 = 0x1E;
         frame = 0;
         object->stateFrames = 0;
         goto incrementState;
+    }
     case 0x29:
         frame = object->stateFrames;
         if (frame >= 0x1E) {
@@ -736,7 +743,8 @@ dispatch:
     case 0x32:
         object->state = 0x33U;
         /* fall through */
-    case 0x33:
+    case 0x33: {
+        SceneCommand *message = &command;
         func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00848, 5, 0));
         D_01B0BC50.state = 0x19A;
         scaleNode0->v.z = 1.0f;
@@ -745,27 +753,29 @@ dispatch:
         scaleNode0->v.y = 1.0f;
         m74 = particleObject0;
         func_01B1BFD8(&m74);
-        prepareSceneParticle(&command.particle, particleObject0, particleTransform0, 4);
-        func_01B1BF88(&command.particle);
-        command.resource.parent = &D_01B00CF0;
+        prepareSceneParticle(&message->particle, particleObject0, particleTransform0, 4);
+        func_01B1BF88(&message->particle);
+        message->resource.parent = &D_01B00CF0;
         command.resource.source = &D_01B00AB0;
         command.resource.target = translation0;
         command.resource.resource = D_01B00848;
         command.resource.index = 2;
         command.resource.object = &D_01B0B8C0[2];
-        func_01B1B718(&command.resource);
+        func_01B1B718(&message->resource);
         command.countdown.object = &D_01B0B8C0[2];
         command.countdown.frames = 0;
-        func_01B1B6E0(&command.countdown);
+        func_01B1B6E0(&message->countdown);
         frame = 0;
         object->stateFrames = 0;
         goto incrementState;
+    }
     case 0x34:
         if (scaleNode3->v.w > 0.03f) {
             scaleNode3->v.w = (float)(scaleNode3->v.w - 0.001f);
         }
         frame = object->stateFrames;
         if (frame >= 0x43) {
+            SceneCommand *message = &command;
             D_01B0BC08.state = 0x1E;
             D_01B0BC50.state = 0x190;
             D_01B0B9D8.state = 0x3C;
@@ -777,22 +787,22 @@ dispatch:
             m78 = particleObject4;
             func_01B1BFD8(&m78);
             command.particle.obj = particleObject4;
-            command.particle.parent = &D_01B00D30;
+            message->particle.parent = &D_01B00D30;
             command.particle.res = D_01B1E36C;
             command.particle.transform = particleTransform4;
             command.particle.heap = &D_01B1E340;
             command.particle.idx = 6;
-            func_01B1BF88(&command.particle);
+            func_01B1BF88(&message->particle);
             command.resource.object = &D_01B0B8C0[4];
-            command.resource.parent = &D_01B00CF0;
+            message->resource.parent = &D_01B00CF0;
             command.resource.source = &D_01B00AB0;
             command.resource.target = positionEffect0;
             command.resource.resource = D_01B00848;
             command.resource.index = 5;
-            func_01B1B718(&command.resource);
+            func_01B1B718(&message->resource);
             command.countdown.object = &D_01B0B8C0[4];
             command.countdown.frames = 0;
-            func_01B1B6E0(&command.countdown);
+            func_01B1B6E0(&message->countdown);
             goto advanceState;
         }
         break;
@@ -814,7 +824,8 @@ dispatch:
     case 0x3C:
         object->state = 0x3DU;
         /* fall through */
-    case 0x3D:
+    case 0x3D: {
+        SceneCommand *message = &command;
         particleScale->v.z = 1.0f;
         particleScale->v.w = 0.28f;
         particleScale->v.x = 1.0f;
@@ -824,33 +835,35 @@ dispatch:
         m8C = particleObject3;
         func_01B1BFD8(&m8C);
         command.particle.obj = particleObject3;
-        command.particle.parent = &D_01B00D30;
+        message->particle.parent = &D_01B00D30;
         command.particle.res = D_01B1E36C;
         command.particle.heap = &D_01B1E340;
         command.particle.idx = 0;
         command.particle.transform = particleTransform3;
-        func_01B1BF88(&command.particle);
+        func_01B1BF88(&message->particle);
         command.resource.object = &D_01B0B8C0[3];
-        command.resource.parent = &D_01B00CF0;
+        message->resource.parent = &D_01B00CF0;
         command.resource.source = particleTransform3;
         command.resource.target = D_01B00A20;
         command.resource.resource = D_01B00848;
         command.resource.index = 3;
-        func_01B1B718(&command.resource);
+        func_01B1B718(&message->resource);
         command.countdown.object = &D_01B0B8C0[3];
         command.countdown.frames = 0;
-        func_01B1B6E0(&command.countdown);
+        func_01B1B6E0(&message->countdown);
         frame = 0;
         object->stateFrames = 0;
         goto incrementState;
+    }
     case 0x3E:
         frame = object->stateFrames;
         if (frame >= 8) {
+            SceneCommand *message = &command;
             command.blurInit.position = (BlurPositionNode *)vectorNode1;
-            command.blurInit.parent = &D_01B00D30;
+            message->blurInit.parent = &D_01B00D30;
             command.blurInit.transform = (ComponentTransformNode *)&D_01B00AB0;
             command.blurInit.object = blur;
-            func_01B11F68(&command.blurInit);
+            func_01B11F68(&message->blurInit);
             D_01B08C40.fade.targetColor[0] = 128.0f;
             D_01B08C40.fade.targetColor[3] = 64.0f;
             D_01B08C40.fade.currentScalar = 1.0f;
@@ -865,7 +878,7 @@ dispatch:
             D_01B08C40.fade.targetColor[1] = 128.0f;
             command.colorAndScalar.mode = 0;
             command.colorAndScalar.colorRate = 1.0f / 29.0f;
-            func_01B12628(&command.colorAndScalar);
+            func_01B12628(&message->colorAndScalar);
             frame = 0;
             object->stateFrames = 0;
             object->state = (u32)(object->state + 1);
@@ -875,6 +888,7 @@ dispatch:
     case 0x3F:
         frame = object->stateFrames;
         if (frame >= 0x1E) {
+            SceneCommand *message = &command;
             color->target.r = 255.0f;
             color->target.a = 128.0f;
             command.color.transition = color;
@@ -886,7 +900,7 @@ dispatch:
             color->current.a = 0.0f;
             color->target.b = 255.0f;
             color->target.g = 255.0f;
-            func_01B128F8(&command.color);
+            func_01B128F8(&message->color);
             goto advanceState;
         }
         break;
@@ -951,6 +965,7 @@ dispatch:
     case 0x48:
         frame = object->stateFrames;
         if (frame >= 2) {
+            SceneCommand *message = &command;
             color->target.r = 255.0f;
             color->current.a = 128.0f;
             command.color.transition = color;
@@ -962,7 +977,7 @@ dispatch:
             color->target.b = 255.0f;
             color->target.g = 255.0f;
             color->target.a = 0.0f;
-            func_01B128F8(&command.color);
+            func_01B128F8(&message->color);
             func_001C5E90(D_01B00904, -5, 0);
             command.lightThreshold.fade.object = lighting;
             command.lightThreshold.fade.rate = 0.02f;
@@ -975,7 +990,7 @@ dispatch:
             lighting->color[1] = 1.0f;
             lighting->color[0] = 1.0f;
             command.lightThreshold.fade.mode = 0;
-            func_01B16CE8(&command.lightThreshold);
+            func_01B16CE8(&message->lightThreshold);
             goto advanceState;
         }
         break;
