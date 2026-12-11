@@ -396,7 +396,7 @@ int UPDATE_FORMATION_SCENE(void)
     /* Gather the party and scale the target formation. */
     case 3: {
         int i, frame;
-        float ratio, root;
+        float root, ratio;
         Actor *a;
         if (!SCENE_GATHER_STARTED) {
             SCENE_GATHER_STARTED = 1;
@@ -428,7 +428,8 @@ int UPDATE_FORMATION_SCENE(void)
             ratio = SCENE_FRAME_RATIO((s16)SCENE_GATHER_FRAME - 205, 60);
             if (!(s16)SCENE_GATHER_FRAME)
                 op_oef2_se_on(SCENE_GATHER_SOUND, 64, 256);
-            root = sqrtBits(ratio);
+            ratio = sqrtBits(ratio);
+            root = ratio;
             frame = (s16)++SCENE_GATHER_FRAME;
             if (frame == 90) {
                 Actor *a = SCENE_PARTY;
@@ -494,9 +495,10 @@ int UPDATE_FORMATION_SCENE(void)
             }
             if ((s16)SCENE_GATHER_FRAME >= 205) {
                 float half = root * 0.5f;
-                *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x60) = half;
-                *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x68) = half;
-                *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x64) = half;
+                float *scale = (float *)SCENE_GATHER_SCALE_EFFECT;
+                scale[26] = half;
+                scale[25] = half;
+                scale[24] = half;
             }
             a = SCENE_TARGETS;
     #ifdef SCENE_MODEL_PARTS
@@ -504,12 +506,16 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_TARGET_CIRCLE(a, SCENE_ACTOR_COUNT, formationCenter, (u16)(SCENE_GATHER_FRAME << 8), 0,
                                 root * 25);
     #else
+            root = root * 0.5f + 0.5f;
             SCENE_TARGET_CIRCLE(a, SCENE_ACTOR_COUNT, formationCenter, (u16)(SCENE_GATHER_FRAME << 8), 0,
-                                (root * 0.5f + 0.5f) * 25);
-            root = root / 3.0f + 1.0f / 3.0f;
+                                root * 25);
+            root = ratio / 3.0f + 1.0f / 3.0f;
     #endif
-            for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++)
-                a->scaledRadius = a->radius * root;
+            {
+                int n;
+                for (n = 0; n < SCENE_ACTOR_COUNT; n++, a++)
+                    a->scaledRadius = a->radius * root;
+            }
             if ((s16)SCENE_GATHER_FRAME >= 320)
                 SCENE_STATE = 6;
         }
