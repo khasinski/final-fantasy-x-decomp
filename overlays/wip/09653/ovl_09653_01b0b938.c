@@ -300,25 +300,21 @@ retry:
             /* fallthrough */
         }
         case 11: {
-            u8 *rotation = D_01B07760;
             Msg50 *m = &m50;
             m50.scaleInit.node = &p7280->node;
             m->scaleInit.parent = (P6Node *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
-            p7280->v.w = 0.08000000566244125f;
+            m->transform.parent = D_01B00D00;
+            m->transform.componentData = &D_01B00AC0;
+            m50.transform.rotation = D_01B07760;
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
-            {
-                ComponentTransformInit *message = &m50.transform;
-                m50.transform.object = firstComponent;
-                m50.transform.parent = D_01B00D00;
-                message->componentData = &D_01B00AC0;
-                m50.transform.position = p7140;
-                message->rotation = rotation;
-                m50.transform.scale = p7280;
-                func_01B16360(message);
-            }
+            p7280->v.w = 0.08000000566244125f;
+            m50.transform.position = p7140;
+            m50.transform.object = firstComponent;
+            m50.transform.scale = p7280;
+            func_01B16360(&m->transform);
             s4->state++;
             /* fallthrough */
         }
