@@ -574,7 +574,6 @@ void ovl_09114_b778(ArgB778 *update)
         {
             ColorAndScalarFade *message = &work.withVector.command.fade;
             message->colorRate = 0.1f;
-            message->scalarRate = 1.0f;
             p4330->fade.currentColor[2] = 128.0f;
             message->object = p4330;
             p4330->fade.currentColor[0] = 128.0f;
@@ -583,6 +582,7 @@ void ovl_09114_b778(ArgB778 *update)
             p4330->fade.targetColor[1] = 128.0f;
             p4330->fade.currentScalar = 1.0f;
             p4330->fade.targetScalar = 1.0f;
+            message->scalarRate = 1.0f;
             p4330->fade.currentColor[1] = 128.0f;
             message->mode = 0;
             func_01B12890(message);
