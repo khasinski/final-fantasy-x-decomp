@@ -407,13 +407,13 @@ retry:
     case 10:
         {
             LightFadeSetup *message = &m60.h.light;
-            D_01B04970.color[0] = 0.5f;
             D_01B04970.factors[3] = 0.5f;
             D_01B04970.factors[2] = 0.5f;
             D_01B04970.factors[1] = 0.5f;
             D_01B04970.factors[0] = 0.5f;
             D_01B04970.color[2] = 0.5f;
             D_01B04970.color[1] = 0.5f;
+            D_01B04970.color[0] = 0.5f;
             ((LightFadeSetup *)&m60.h)->object = &D_01B04970;
             message->rate = 0.02f;
             ((LightFadeSetup *)&m60.h)->mode = 0;
@@ -517,9 +517,9 @@ retry:
             func_01B18230(&d->link);
             D_01B05210[0].state = 1;
             ((AnimationNodeInit *)&m60.h)->transform = &D_01B05210[0];
-            ((AnimationNodeInit *)&m60.h)->object = &D_01B061D0[0];
-            ((AnimationNodeInit *)d)->parent = D_01B00FB0;
             ((AnimationNodeInit *)&m60.h)->resource = D_01B1D5EC;
+            ((AnimationNodeInit *)d)->parent = D_01B00FB0;
+            ((AnimationNodeInit *)&m60.h)->object = &D_01B061D0[0];
             ((AnimationNodeInit *)d)->data = D_01B1D5C0;
             ((AnimationNodeInit *)&m60.h)->index = 0;
             func_01B1B208(&d->particle);
