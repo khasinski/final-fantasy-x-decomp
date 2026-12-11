@@ -22,8 +22,8 @@ def run(cid, args):
     special_center = cid in (9208, 9657)
     suffix = "init_target_group" if special_center else "target_init"
     wrapper = folder / f"ovl_{cid:05}_{suffix}.c"
-    header = wrapper.read_text().split('#include "../target_group_init.inc.c"')[0]
-    source = (ROOT / "overlays/wip/target_group_init.inc.c").read_text()
+    header = wrapper.read_text().split('#include "target_group_init.inc.c"')[0]
+    source = (ROOT / "overlays/target_group_init.inc.c").read_text()
     header = header.replace("func_01B0E198 ", "TARGET_GROUP_INIT ")
     source = source.replace("func_01B0E198(", "TARGET_GROUP_INIT(")
     if special_center:

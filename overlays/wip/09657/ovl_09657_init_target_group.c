@@ -11,4 +11,4 @@
 #define func_01B16E20 func_01B160F0
 #define func_01B11AB0 func_01B10D80
 #define func_01B11420 func_01B106F0
-#include "../target_group_init.inc.c"
+#include "target_group_init.inc.c"

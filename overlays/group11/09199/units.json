@@ -1040,5 +1040,50 @@
       "func_01B194C8": "0x01B194C8",
       "func_01B1ADC8": "0x01B1ADC8"
     }
+  },
+  {
+    "src": "ovl_09199_target_init.c",
+    "containers": [
+      9199
+    ],
+    "text_start": "0x01B0E198",
+    "text_end": "0x01B0E5FC",
+    "functions": 1,
+    "discovered_code_bytes": 1124,
+    "syms": {
+      "D_01B09EF0": "0x01B09EF0",
+      "D_01B00AB0": "0x01B00AB0",
+      "func_01B11B20": "0x01B11B20",
+      "func_01B11768": "0x01B11768",
+      "func_01B11998": "0x01B11998",
+      "func_01B11810": "0x01B11810",
+      "func_01B15578": "0x01B15578",
+      "func_01B160E0": "0x01B160E0",
+      "func_01B16D98": "0x01B16D98",
+      "func_01B16E20": "0x01B16E20",
+      "func_01B11AB0": "0x01B11AB0",
+      "func_01B11420": "0x01B11420"
+    },
+    "container_layouts": [
+      {
+        "cid": 9199,
+        "text_start": "0x01B0E198",
+        "text_end": "0x01B0E5FC",
+        "syms": {
+          "D_01B09EF0": "0x01B09EF0",
+          "D_01B00AB0": "0x01B00AB0",
+          "func_01B11B20": "0x01B11B20",
+          "func_01B11768": "0x01B11768",
+          "func_01B11998": "0x01B11998",
+          "func_01B11810": "0x01B11810",
+          "func_01B15578": "0x01B15578",
+          "func_01B160E0": "0x01B160E0",
+          "func_01B16D98": "0x01B16D98",
+          "func_01B16E20": "0x01B16E20",
+          "func_01B11AB0": "0x01B11AB0",
+          "func_01B11420": "0x01B11420"
+        }
+      }
+    ]
   }
 ]

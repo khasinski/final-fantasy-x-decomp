@@ -10,4 +10,4 @@
 #define func_01B16E20 func_01B19038
 #define func_01B11AB0 func_01B13CC8
 #define func_01B11420 func_01B13638
-#include "../target_group_init.inc.c"
+#include "target_group_init.inc.c"
