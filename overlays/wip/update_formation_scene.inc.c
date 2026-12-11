@@ -318,6 +318,7 @@ int UPDATE_FORMATION_SCENE(void)
 {
     int i;
     int next;
+    int t;
     if (!SCENE_RESOURCE_READY) {
         if (func_0029B830(SCENE_CHARACTER))
             return 0;
@@ -778,7 +779,7 @@ int UPDATE_FORMATION_SCENE(void)
         break;
     /* Charge the party with beams and sprites. */
     case 16: {
-        int t, k, life, color;
+        int k, life, color;
         Beam *beam;
         if (!SCENE_STORM_STARTED) {
             int i;
