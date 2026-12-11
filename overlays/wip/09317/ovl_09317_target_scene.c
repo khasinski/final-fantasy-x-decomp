@@ -35,8 +35,8 @@ typedef struct {
     u8 active;
 } Emitter;
 extern Collection D_01B009F0;
-extern Transform D_01B01210, D_01B01240, D_01B01270, D_01B011E0;
-extern Emitter D_01B01420, D_01B01570;
+extern Transform D_01B011E0[4];
+extern Emitter D_01B01420[2];
 extern int D_01B005D0, D_01B005D4;
 extern float D_01B005D8, D_01B00710[4];
 extern u8 D_01B005E0[];
@@ -48,15 +48,6 @@ extern int MsEffectGetTargetFlag(int);
 extern void MsGetChrBtlPos(int, float *), func_002DD0B0(float *, float *);
 extern void func_01B02F70(void *, void *, void *), func_01B039E0(void *, void *, int),
     func_01B03268(void *, void *, int);
-/* Messages for the effect command handlers; each call site builds one of the size the handler reads. */
-#define MSG(n)                                                                                     \
-    union {                                                                                        \
-        void *p[n];                                                                                \
-        int i[n];                                                                                  \
-        float f[n];                                                                                \
-        u8 b[4 * (n)];                                                                             \
-        u16 h[2 * (n)];                                                                            \
-    }
 extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *), func_01B05430(void *),
     func_01B047C0(void *), func_01B04E48(void *), func_01B097E8(void *), func_01B09CB8(void *),
     func_01B069D8(void *), func_01B065E8(void *), func_01B06968(void *), func_01B06508(void *),
@@ -64,6 +55,201 @@ extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *),
     func_01B0C260(void *), func_01B0C228(void *), func_01B04DC8(void *), func_01B06658(void *),
     func_01B06310(void *), func_01B053D0(void *), func_01B06818(void *), func_01B06BF0(void *),
     func_01B06AE8(void *), func_01B0DB28(void *);
+
+/* Each message is built in the frame of an inline helper, so the frames of consecutive calls share
+   stack; the replies that are read back after the call are block locals of their case. */
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+#define DEF_CALL2I(name) static __inline__ void call_##name(void *a, int b) { union { void *p; int i; } m[2]; m[0].p = a; m[1].i = b; name(m); }
+#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
+DEF_CALL1(func_01B06BF0)
+DEF_CALL1(func_01B06AE8)
+DEF_CALL1(func_01B0DB28)
+DEF_CALL2(func_01B05430)
+DEF_CALL2(func_01B04E48)
+DEF_CALL2(func_01B097E8)
+DEF_CALL2(func_01B09CB8)
+DEF_CALL2(func_01B069D8)
+DEF_CALL2(func_01B06968)
+DEF_CALL2(func_01B068C0)
+DEF_CALL2(func_01B0C228)
+DEF_CALL2(func_01B06818)
+DEF_CALL2I(func_01B065E8)
+DEF_CALL6(func_01B0A970)
+
+typedef union {
+    void *p;
+    int i;
+    float f;
+} Word;
+
+static __inline__ void start_collection(void *c, void *parent, int target, int flags)
+{
+    Word m[4];
+    m[0].p = c;
+    m[1].p = parent;
+    m[2].i = target;
+    m[3].i = flags;
+    func_01B04B18(m);
+}
+
+static __inline__ void show_actor(void *actor, u8 alpha)
+{
+    struct {
+        void *actor;
+        u8 alpha;
+    } m;
+    m.actor = actor;
+    m.alpha = alpha;
+    func_01B06268(&m);
+}
+
+static __inline__ void start_camera(void *camera, void *parent, int kind, u8 flags)
+{
+    struct {
+        void *camera, *parent;
+        int kind;
+        u8 flags;
+    } m;
+    m.camera = camera;
+    m.parent = parent;
+    m.kind = kind;
+    m.flags = flags;
+    func_01B06A48(&m);
+}
+
+static __inline__ void start_group(void *group, void *parent, void *collection, int alpha)
+{
+    Word m[4];
+    m[0].p = group;
+    m[1].p = parent;
+    m[2].p = collection;
+    m[3].i = alpha;
+    func_01B047C0(m);
+}
+
+static __inline__ void move_camera(void *camera, int motion, void *target, float speed)
+{
+    Word m[4];
+    m[0].p = camera;
+    m[1].i = motion;
+    m[2].p = target;
+    m[3].f = speed;
+    func_01B068F8(m);
+}
+
+static __inline__ void start_effect(void *effect, void *parent, void *emitter, void *a, void *b, int c)
+{
+    Word m[6];
+    m[0].p = effect;
+    m[1].p = parent;
+    m[2].p = emitter;
+    m[3].p = a;
+    m[4].p = b;
+    m[5].i = c;
+    func_01B0CAD0(m);
+}
+
+static __inline__ void start_light(void *light, void *parent, void *a, void *b, void *c, int d)
+{
+    Word m[6];
+    m[0].p = light;
+    m[1].p = parent;
+    m[2].p = a;
+    m[3].p = b;
+    m[4].p = c;
+    m[5].i = d;
+    func_01B0C260(m);
+}
+
+static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 hold, u16 out, u8 mode)
+{
+    struct {
+        void *group;
+        u8 alpha;
+        float scale;
+        u16 in, hold, out;
+        u8 mode;
+    } m;
+    m.group = group;
+    m.alpha = alpha;
+    m.scale = scale;
+    m.in = in;
+    m.hold = hold;
+    m.out = out;
+    m.mode = mode;
+    func_01B04DC8(&m);
+}
+
+static __inline__ void set_motion(void *actor, int first, int second)
+{
+    Word m[3];
+    m[0].p = actor;
+    m[1].i = first;
+    m[2].i = second;
+    func_01B06658(m);
+}
+
+static __inline__ void shake(void *actor, float a, float b, float c, u8 mode, float d)
+{
+    struct {
+        void *actor;
+        float a, b, c;
+        u8 mode;
+        float d;
+    } m;
+    m.actor = actor;
+    m.a = a;
+    m.b = b;
+    m.c = c;
+    m.mode = mode;
+    m.d = d;
+    func_01B06310(&m);
+}
+
+static __inline__ void quake(void *camera, int a, float b, float c, float d, float e, int f)
+{
+    Word m[7];
+    m[0].p = camera;
+    m[1].i = a;
+    m[2].f = b;
+    m[3].f = c;
+    m[4].f = d;
+    m[5].f = e;
+    m[6].i = f;
+    func_01B053D0(m);
+}
+
+static __inline__ void calc_center(float *dst)
+{
+    float pos[4];
+    float sum[4];
+    float origin[4];
+    s32 i;
+    s32 n;
+
+    n = 0;
+    func_002DD0B0(origin, D_01B00710);
+    sum[0] = 0.0f;
+    sum[1] = 0.0f;
+    sum[2] = 0.0f;
+    sum[3] = 1.0f;
+    for (i = 0; i < D_01B005D4; i++) {
+        if (MsEffectGetTargetFlag(D_01B005E0[i])) {
+            MsGetChrBtlPos(D_01B005E0[i], pos);
+            OVL_VEC3_OP("vsub", pos, pos, origin);
+            OVL_VEC3_OP("vadd", sum, sum, pos);
+            n++;
+        }
+    }
+    {
+        float inv = 1.0f / n;
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
+    }
+    OVL_VEC3_OP("vadd", dst, origin, pos);
+    dst[3] = 1.0f;
+}
+
 void func_01B03A58(Task *task)
 {
     Collection *c = &D_01B009F0;
@@ -72,23 +258,14 @@ void func_01B03A58(Task *task)
 again:
     switch (w->state) {
     case 0: {
-        MSG(4) m;
-        float pos[4] __attribute__((aligned(16))), sum[4] __attribute__((aligned(16))),
-            origin[4] __attribute__((aligned(16))), unused[4] __attribute__((aligned(16)));
         int count;
-        int j, valid;
+        int j;
         u8 *list;
-        m.p[0] = c;
-        m.p[1] = D_01B009A8;
-        m.i[2] = D_01B005D0;
-        m.i[3] = 16;
-        func_01B04B18(&m);
+        start_collection(c, D_01B009A8, D_01B005D0, 16);
         list = MsGetTargetList(D_01B005D0, &count);
         w->count = 0;
         for (i = 0; i < c->count; i++) {
-            m.p[0] = &c->actors[i];
-            m.b[4] = 255;
-            func_01B06268(&m);
+            show_actor(&c->actors[i], 255);
             /* The scan compares every slot against the cursor's byte, and the cursor moves once per actor. */
             for (j = 0; j < count; j++) {
                 if (c->actors[i].id == *list) {
@@ -98,251 +275,113 @@ again:
             }
             list++;
         }
-        m.p[0] = D_01B010A0;
-        m.p[1] = D_01B009A8;
-        m.i[2] = 21;
-        m.b[12] = 0;
-        func_01B06A48(&m);
-        m.p[0] = D_01B00F78;
-        m.p[1] = D_01B009A8;
-        func_01B05430(&m);
-        m.p[0] = D_01B00F20;
-        m.p[1] = D_01B009C8;
-        m.p[2] = c;
-        m.i[3] = 255;
-        func_01B047C0(&m);
-        m.p[0] = D_01B00F48;
-        m.p[1] = D_01B009C8;
-        func_01B04E48(&m);
-        m.p[0] = &D_01B01270;
-        m.p[1] = D_01B009A8;
-        func_01B097E8(&m);
-        func_002DD0B0(origin, D_01B00710);
-        sum[0] = sum[1] = sum[2] = 0.0f;
-        sum[3] = 1.0f;
-        valid = 0;
-        for (i = 0; i < D_01B005D4; i++)
-            if (MsEffectGetTargetFlag(D_01B005E0[i])) {
-                MsGetChrBtlPos(D_01B005E0[i], pos);
-                OVL_VEC3_OP("vsub", pos, pos, origin);
-                OVL_VEC3_OP("vadd", sum, sum, pos);
-                valid++;
-            }
-        {
-            float f = 1.f / valid;
-            union {
-                float f;
-                u32 bits;
-            } u;
-            u.f = f;
-            VU0_LQC2(31, 0, sum);
-            VU0_LQC2(29, 0, pos);
-            VU0_QMTC2(30, u.bits);
-            VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-            VU0_SQC2(29, 0, pos);
-        }
-        OVL_VEC3_OP("vadd", D_01B01270.v, origin, pos);
-        D_01B01270.v[3] = 1.f;
-        D_01B01270.v[1] = D_01B005D8;
-        m.p[0] = D_01B00FB0;
-        m.p[1] = D_01B009A8;
-        func_01B09CB8(&m);
-        m.p[0] = D_01B010A0;
-        m.p[1] = D_01B00FD0;
-        func_01B069D8(&m);
-        func_01B02F70(w->follow, &D_01B01270, D_01B00FB0);
+        start_camera(D_01B010A0, D_01B009A8, 21, 0);
+        call_func_01B05430(D_01B00F78, D_01B009A8);
+        start_group(D_01B00F20, D_01B009C8, c, 255);
+        call_func_01B04E48(D_01B00F48, D_01B009C8);
+        call_func_01B097E8(&D_01B011E0[3], D_01B009A8);
+        calc_center(D_01B011E0[3].v);
+        D_01B011E0[3].v[1] = D_01B005D8;
+        call_func_01B09CB8(D_01B00FB0, D_01B009A8);
+        call_func_01B069D8(D_01B010A0, D_01B00FD0);
+        func_01B02F70(w->follow, &D_01B011E0[3], D_01B00FB0);
         w->state = 10;
         break;
     }
-    case 10: {
-        MSG(2) m;
-        m.p[0] = D_01B010A0;
-        m.i[1] = 184;
-        func_01B065E8(&m);
-        m.p[0] = D_01B010A0;
-        m.p[1] = D_01B01270.v;
-        func_01B06968(&m);
+    case 10:
+        call_func_01B065E8(D_01B010A0, 184);
+        call_func_01B06968(D_01B010A0, D_01B011E0[3].v);
         func_01B039E0(D_01B02238, w->selected, w->count);
         w->state++;
         break;
-    }
     case 11: {
-        MSG(2) poll;
-        MSG(6) m;
-        poll.p[0] = D_01B010A0;
-        func_01B06508(&poll);
-        if (!poll.i[1])
+        void *poll[2];
+        poll[0] = D_01B010A0;
+        func_01B06508(poll);
+        if (!poll[1])
             break;
-        m.p[0] = D_01B010A0;
-        m.i[1] = 185;
-        m.p[2] = D_01B01270.v;
-        m.f[3] = 20.f;
-        func_01B068F8(&m);
-        m.p[0] = &D_01B01240;
-        m.p[1] = D_01B009A8;
-        func_01B097E8(&m);
-        m.p[0] = D_01B010A0;
-        m.p[1] = D_01B01240.v;
-        func_01B068C0(&m);
-        D_01B01240.v[1] -= .1f;
-        D_01B01240.v[3] = 1.f;
-        m.p[0] = &D_01B01210;
-        m.p[1] = D_01B009A8;
-        func_01B097E8(&m);
-        for (i = 0; i < 4; i++)
-            D_01B01210.v[i] = 1.f;
-        m.p[0] = &D_01B01570;
-        m.p[1] = D_01B009A8;
-        m.p[2] = D_01B00780;
-        m.p[3] = &D_01B01240;
-        m.p[4] = D_01B00FB0;
-        m.p[5] = &D_01B01210;
-        func_01B0A970(&m);
-        D_01B01570.active = 1;
-        m.p[0] = D_01B01D00;
-        m.p[1] = D_01B009C8;
-        m.p[2] = &D_01B01570;
-        m.p[3] = D_01B0EE9C;
-        m.p[4] = D_01B0EE70;
-        m.i[5] = 0;
-        func_01B0CAD0(&m);
-        m.p[0] = D_01B02200;
-        m.p[1] = D_01B009A8;
-        m.p[2] = D_01B00780;
-        m.p[3] = &D_01B01270;
-        m.p[4] = D_01B005C8;
-        m.i[5] = 0;
-        func_01B0C260(&m);
-        m.p[0] = D_01B02200;
-        m.p[1] = 0;
-        func_01B0C228(&m);
+        move_camera(D_01B010A0, 185, D_01B011E0[3].v, 20.f);
+        call_func_01B097E8(&D_01B011E0[2], D_01B009A8);
+        call_func_01B068C0(D_01B010A0, D_01B011E0[2].v);
+        D_01B011E0[2].v[1] -= .1f;
+        D_01B011E0[2].v[3] = 1.f;
+        call_func_01B097E8(&D_01B011E0[1], D_01B009A8);
+        D_01B011E0[1].v[0] = D_01B011E0[1].v[1] = D_01B011E0[1].v[2] = D_01B011E0[1].v[3] = 1.f;
+        call_func_01B0A970(&D_01B01420[1], D_01B009A8, D_01B00780, &D_01B011E0[2], D_01B00FB0, &D_01B011E0[1]);
+        D_01B01420[1].active = 1;
+        start_effect(D_01B01D00, D_01B009C8, &D_01B01420[1], D_01B0EE9C, D_01B0EE70, 0);
+        start_light(D_01B02200, D_01B009A8, D_01B00780, &D_01B011E0[3], D_01B005C8, 0);
+        call_func_01B0C228(D_01B02200, 0);
         w->state++;
         break;
     }
     case 12: {
-        MSG(2) poll;
-        poll.p[0] = D_01B010A0;
-        func_01B06508(&poll);
-        if (poll.i[1]) {
+        void *poll[2];
+        poll[0] = D_01B010A0;
+        func_01B06508(poll);
+        if (poll[1]) {
             w->state = 20;
             goto again;
         }
         break;
     }
-    case 20: {
-        MSG(5) m;
-        m.p[0] = D_01B010A0;
-        m.i[1] = 186;
-        func_01B065E8(&m);
-        m.p[0] = D_01B00F48;
-        m.b[4] = 64;
-        m.f[2] = 1.f;
-        m.h[6] = 10;
-        m.h[7] = 60;
-        m.h[8] = 10;
-        m.b[18] = 1;
-        func_01B04DC8(&m);
+    case 20:
+        call_func_01B065E8(D_01B010A0, 186);
+        flash(D_01B00F48, 64, 1.f, 10, 60, 10, 1);
         w->frame = 0;
         w->state++;
         break;
-    }
-    case 21: {
-        MSG(7) m;
+    case 21:
         if ((s32)w->frame < 5)
             break;
-        m.p[0] = &D_01B011E0;
-        m.p[1] = D_01B009A8;
-        func_01B097E8(&m);
-        D_01B011E0.v[0] = D_01B011E0.v[1] = D_01B011E0.v[2] = 1.f;
-        D_01B011E0.v[3] = .08f;
-        m.p[0] = &D_01B01420;
-        m.p[1] = D_01B009A8;
-        m.p[2] = D_01B00780;
-        m.p[3] = &D_01B01270;
-        m.p[4] = D_01B00FB0;
-        m.p[5] = &D_01B011E0;
-        func_01B0A970(&m);
-        D_01B01420.active = 1;
-        m.p[0] = D_01B01C00;
-        m.p[1] = D_01B009C8;
-        m.p[2] = &D_01B01420;
-        m.p[3] = D_01B0EE9C;
-        m.p[4] = D_01B0EE70;
-        m.i[5] = 1;
-        func_01B0CAD0(&m);
+        call_func_01B097E8(&D_01B011E0[0], D_01B009A8);
+        D_01B011E0[0].v[0] = D_01B011E0[0].v[1] = D_01B011E0[0].v[2] = 1.f;
+        D_01B011E0[0].v[3] = .08f;
+        call_func_01B0A970(&D_01B01420[0], D_01B009A8, D_01B00780, &D_01B011E0[3], D_01B00FB0, &D_01B011E0[0]);
+        D_01B01420[0].active = 1;
+        start_effect(D_01B01C00, D_01B009C8, &D_01B01420[0], D_01B0EE9C, D_01B0EE70, 1);
         for (i = 0; i < w->count; i++) {
-            m.p[0] = w->selected[i];
-            m.i[1] = 72;
-            m.i[2] = 73;
-            func_01B06658(&m);
-            m.p[0] = w->selected[i];
-            m.f[1] = 20.f;
-            m.f[2] = .065f;
-            m.f[3] = .25f;
-            m.b[16] = 1;
-            m.f[5] = .4f;
-            func_01B06310(&m);
+            set_motion(w->selected[i], 72, 73);
+            shake(w->selected[i], 20.f, .065f, .25f, 1, .4f);
             func_01B03268(w->children[i], w->selected[i], w->count);
         }
-        m.p[0] = D_01B00F78;
-        m.i[1] = 0;
-        m.f[2] = 1.f;
-        m.f[3] = .3f;
-        m.f[4] = 10.f;
-        m.f[5] = 20.f;
-        m.i[6] = 1;
-        func_01B053D0(&m);
+        quake(D_01B00F78, 0, 1.f, .3f, 10.f, 20.f, 1);
         w->state++;
         break;
-    }
     case 22:
         w->state = 30;
         goto again;
     case 30: {
-        float pos[4] __attribute__((aligned(16)));
-        MSG(4) m;
-        m.p[0] = D_01B010A0;
-        m.p[1] = pos;
-        func_01B06818(&m);
-        m.p[0] = D_01B010A0;
-        m.i[1] = 187;
-        m.p[2] = pos;
-        m.f[3] = 0;
-        func_01B068F8(&m);
+        float pos[4];
+        call_func_01B06818(D_01B010A0, pos);
+        move_camera(D_01B010A0, 187, pos, 0);
         w->state++;
         break;
     }
     case 31: {
-        MSG(2) poll, m;
-        poll.p[0] = D_01B010A0;
-        func_01B06508(&poll);
-        if (!poll.i[1])
+        void *poll[2];
+        poll[0] = D_01B010A0;
+        func_01B06508(poll);
+        if (!poll[1])
             break;
-        m.p[0] = D_01B010A0;
-        m.i[1] = 188;
-        func_01B065E8(&m);
+        call_func_01B065E8(D_01B010A0, 188);
         w->state++;
         break;
     }
     case 32: {
-        MSG(2) poll;
-        poll.p[0] = D_01B010A0;
-        func_01B06508(&poll);
-        if (!poll.i[1])
+        void *poll[2];
+        poll[0] = D_01B010A0;
+        func_01B06508(poll);
+        if (!poll[1])
             break;
         w->state = 10000;
         goto again;
     }
-    case 10000: {
-        MSG(1) a, b, n;
-        a.p[0] = D_01B010A0;
-        func_01B06BF0(&a);
-        b.p[0] = D_01B010A0;
-        func_01B06AE8(&b);
-        n.p[0] = task->node;
-        func_01B0DB28(&n);
+    case 10000:
+        call_func_01B06BF0(D_01B010A0);
+        call_func_01B06AE8(D_01B010A0);
+        call_func_01B0DB28(task->node);
         break;
-    }
     }
     w->frame++;
 }
