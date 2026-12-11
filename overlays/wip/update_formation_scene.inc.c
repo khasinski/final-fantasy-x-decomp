@@ -588,7 +588,8 @@ int UPDATE_FORMATION_SCENE(void)
                 SCENE_PLACE_ACTOR(&SCENE_PARTY[1], 15, -405, 0);
                 SCENE_PLACE_ACTOR(&SCENE_PARTY[2], -15, -400, 0);
             }
-            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
+            a = SCENE_PARTY;
+            for (i = 0; i < 3; i++, a++) {
                 switch (i) {
                 case 0:
                     descendActor(a, SCENE_DESCENT_PATH0, 1.5f);
@@ -626,7 +627,8 @@ int UPDATE_FORMATION_SCENE(void)
         if (!D_006A3BC4) {
             if (SCENE_ASCENT_FRAME == 85)
                 op_oef2_se_on(SCENE_ASCENT_SOUND, 64, 256);
-            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
+            a = SCENE_PARTY;
+            for (i = 0; i < 3; i++, a++) {
                 switch (i) {
                 case 0:
                     ASCEND_ACTOR(a, 196, 50, 44, SCENE_DESCENT_PATH0, rise0, ;);
@@ -1259,7 +1261,8 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(SCENE_FINALE_SOUND, 64, 256);
                 func_0014D3F0(7, 3, SCENE_MOTION_RESOURCE);
             }
-            for (i = 0, actor = SCENE_PARTY; i < 3; i++, actor++) {
+            actor = SCENE_PARTY;
+            for (i = 0; i < 3; i++, actor++) {
                 switch (i) {
                 case 0:
                     if (SCENE_FINALE_FRAME == 40) {
