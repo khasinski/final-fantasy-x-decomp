@@ -742,9 +742,9 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(SCENE_FORMATION_PARTICLES);
             SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
             for (i = 0, n = SCENE_STORM_DIRS[0]; i < 3; i++, n += 4) {
+                Position *path = SCENE_STORM_PATHS[i];
                 Actor *a = &SCENE_PARTY[i];
                 float x, y, z;
-                Position *path;
                 n[1] = n[3] = 0;
                 n[0] = a->transform.coordinates[0];
                 n[2] = a->transform.coordinates[2];
@@ -753,7 +753,6 @@ int UPDATE_FORMATION_SCENE(void)
                 y = a->transform.coordinates[1];
                 z = a->transform.coordinates[2];
                 SCENE_TRAILS[i].position = a->transform.position;
-                path = SCENE_STORM_PATHS[i];
                 path[0][0] = x * 8;
                 path[0][2] = z * 8;
                 path[1][0] = x * 4;
