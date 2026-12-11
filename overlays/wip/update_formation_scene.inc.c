@@ -1090,6 +1090,7 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_SELECT_VIEW(1);
             SCENE_TARGET_CIRCLE(SCENE_TARGETS, SCENE_ACTOR_COUNT, formationCenter, 0, 0, 10.0f);
         }
+        do {} while (0); /* DEBT(FAKE): empty loop (likely an empty debug macro) gives retail's loop-align nop */
         if (!D_006A3BC4) {
             if (!SCENE_BURST_FRAME) {
     #ifndef SCENE_SHORT_OPENING
@@ -1113,7 +1114,17 @@ int UPDATE_FORMATION_SCENE(void)
             if (frame >= delay + 15 && frame < delay + 30) {
                 int layer;
                 {
-                    float f = (u32)(frame - delay - 15);
+                    /* DEBT(FAKE): hand-expanded u32->float; the asm stops gas from moving cvt.s.w into the
+                     * b delay slot, which retail leaves as a nop */
+                    u32 d = frame - delay - 15;
+                    float f;
+                    if ((s32)d >= 0) {
+                        f = (s32)d;
+                        __asm__ volatile(".set noreorder\n\t.set reorder");
+                    } else {
+                        f = (s32)((d & 1) | (d >> 1));
+                        f += f;
+                    }
                     scale = 1.0f;
                     scale -= f / 15.0f;
                 }
