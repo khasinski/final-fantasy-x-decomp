@@ -111,16 +111,16 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
                      : "r"(p), "r"(tri->uv[k])                                                     \
                      : "$7", "$8", "$9", "memory")
 #else
-/* Tier 1.5: STQ of one corner, its texture coordinates divided by the clip w. */
+/* Tier 1.5: STQ of one corner, its texture coordinates divided by the clip w.
+ * DEBT(ORDER): split in two asm statements like CORNER_LIGHT and CORNER_XYZF below. */
 #define CORNER_STQ(vf, k)                                                                          \
     st[0] = tri->uv[k][0] * scale;                                                                 \
     st[1] = tri->uv[k][1] * scale;                                                                 \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)" \
-                     :                                                                             \
-                     : "r"(p), "r"(st)                                                             \
-                     : "memory")
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w" : : "r"(st) : "memory"); \
+    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
 #endif
 
+#ifdef PACKED_SIGNED_UV
 /* Tier 1.5: RGBA of one corner: the base color with its influence alpha, lit by its normal. */
 #define CORNER_LIGHT(normal)                                                                       \
     __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                  \
@@ -142,6 +142,30 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
                      : "r"(p), "r"(f)                                                              \
                      : "memory")
 
+#else
+/* DEBT(ORDER): the float-UV build stores each corner in its own asm statement; the extra statements
+ * resize GCSE's hash table so the stack addresses spill in retail's slot order. */
+/* Tier 1.5: RGBA of one corner: the base color with its influence alpha, lit by its normal. */
+#define CORNER_LIGHT(normal)                                                                       \
+    __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                  \
+                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"        \
+                     "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"       \
+                     "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"       \
+                     "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"      \
+                     "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"           \
+                     "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31"                     \
+                     :                                                                             \
+                     : "r"(p), "r"(normal), "r"(color) COLOR_PIN(color)                                \
+                     : "memory");                                                                  \
+    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
+
+/* Tier 1.5: XYZF2 of one corner with its fog coefficient in w. */
+#define CORNER_XYZF(vf, f)                                                                         \
+    __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #vf ", $vf21, $vf31x" : : "r"(f) : "memory"); \
+    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\tsqc2 $vf31, 0(%0)" : : "r"(p) : "memory")
+
+#endif
+
 #define WRITE_VERTEX(vf, k)                                                                        \
     CORNER_STQ(vf, k);                                                                             \
     p++;                                                                                           \
@@ -151,13 +175,11 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
     CORNER_XYZF(vf, fog[tri->vertex[k]]);                                                          \
     p++
 
-#ifdef PACKED_SIGNED_UV
 /* One influence centre into object space; the inlined call keeps its own copy of the source. */
 static inline void apply_influence(float *dst, float *src, float *m)
 {
     TRANSFORM_INFLUENCE(dst, src, m);
 }
-#endif
 
 void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatrix, Matrix light,
                          Influence *influences, int count)
@@ -294,13 +316,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
         multiply_matrix(transform, lighting, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
-#ifdef PACKED_SIGNED_UV
             apply_influence(influences[j].transformed, influences[j].position, (float *)object);
-#else
-            Influence *inf = &influences[j];
-
-            TRANSFORM_INFLUENCE(inf->transformed, inf->position, object);
-#endif
         }
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {

@@ -214,5 +214,36 @@
         "syms": {}
       }
     ]
+  },
+  {
+    "src": "ovl_09293_draw_influence_mesh.c",
+    "containers": [
+      9293
+    ],
+    "text_start": "0x01B00CF8",
+    "text_end": "0x01B01898",
+    "functions": 1,
+    "discovered_code_bytes": 2976,
+    "syms": {
+      "func_01B04678": "0x01B04678",
+      "func_01B03E90": "0x01B03E90",
+      "func_01B04040": "0x01B04040",
+      "func_01B00C58": "0x01B00C58",
+      "func_01B00B58": "0x01B00B58"
+    },
+    "container_layouts": [
+      {
+        "cid": 9293,
+        "text_start": "0x01B00CF8",
+        "text_end": "0x01B01898",
+        "syms": {
+          "func_01B04678": "0x01B04678",
+          "func_01B03E90": "0x01B03E90",
+          "func_01B04040": "0x01B04040",
+          "func_01B00C58": "0x01B00C58",
+          "func_01B00B58": "0x01B00B58"
+        }
+      }
+    ]
   }
 ]
