@@ -716,10 +716,11 @@ int UPDATE_FORMATION_SCENE(void)
         break;
     /* Charge the party with beams and sprites. */
     case 16: {
-        int i, t, k, life, color;
+        int t, k, life, color;
         Beam *beam;
         if (!SCENE_STORM_STARTED) {
             float zero = 0;
+            int i;
             SCENE_STORM_STARTED = 1;
             SCENE_RESET_SPRITES();
             formationCenter[1] = -1000;
@@ -763,6 +764,7 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
             if (SCENE_STORM_FRAME == 20) {
                 Actor *a = SCENE_PARTY;
+                int i;
                 for (i = 0; i < 3; i++, a++) {
                     Position pos, delta;
                     float *n = SCENE_STORM_DIRS[i];
@@ -863,6 +865,7 @@ int UPDATE_FORMATION_SCENE(void)
                 } while (--count);
                 }
                 if (SCENE_STORM_FRAME < 184) {
+                    int i;
                     for (i = 3, beam = &SCENE_BEAMS[3]; i < 512; i++, beam++)
                         if (beam->active && ++beam->age >= beam->lifetime)
                             beam->active = 0;
@@ -889,6 +892,7 @@ int UPDATE_FORMATION_SCENE(void)
                 }
                 if (SCENE_STORM_FRAME == 150) {
                     float *layer = (float *)SCENE_GET_LAYER(0);
+                    int i;
                     SCENE_CAMERA_KEYS[0][0] = layer[36];
                     SCENE_CAMERA_KEYS[0][1] = layer[37];
                     SCENE_CAMERA_KEYS[0][2] = layer[38];
@@ -902,6 +906,7 @@ int UPDATE_FORMATION_SCENE(void)
                 t = SCENE_STORM_FRAME - 150;
                 if (t >= 0 && t <= 70) {
                     int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
+                    int i;
                     SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000,
                                        sampleAngle(yaw) * 112.32000000000001);
                     for (i = 0; i < 3; i++) {
@@ -923,6 +928,7 @@ int UPDATE_FORMATION_SCENE(void)
                 if (t >= 0 && t < 60) {
                     int rest = 60 - t;
                     float width = rest / 12.0f;
+                    int i;
                     k = rest / 3;
                     color = rest * 96 / 60;
                     for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++) {
@@ -937,6 +943,7 @@ int UPDATE_FORMATION_SCENE(void)
                 if (SCENE_STORM_FRAME == 184) {
                     SCENE_START_EFFECT(SCENE_BURST_B, 15, 0, formationCenter[1], 0, 0, 0, 0, 0.4f, 0.4f, 0.4f);
                 } else if (SCENE_STORM_FRAME == 194) {
+                    int i;
                     for (i = 0; i < 3; i++)
                         resetParticle(SCENE_ASCENT_OBJECTS[i]);
                     SCENE_RESET_SPRITES();
