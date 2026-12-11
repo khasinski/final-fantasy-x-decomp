@@ -765,10 +765,10 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
             if (SCENE_STORM_FRAME == 20) {
                 Actor *a = SCENE_PARTY;
+                float *n = SCENE_STORM_DIRS[0];
                 int i;
-                for (i = 0; i < 3; i++, a++) {
+                for (i = 0; i < 3; i++, a++, n += 4) {
                     Position pos, delta;
-                    float *n = SCENE_STORM_DIRS[i];
                     int angle;
                     pos[0] = a->transform.coordinates[0] + n[0] * 10;
                     pos[1] = a->transform.coordinates[1];
@@ -777,11 +777,10 @@ int UPDATE_FORMATION_SCENE(void)
                     SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
                                        0.5f);
                     {
-                        float *next = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
-                        float *p = a->transform.coordinates;
-                        func_002DD038(delta, next, p);
+                        Actor *b = i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0];
+                        func_002DD038(delta, b->transform.coordinates, a->transform.coordinates);
                         SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
-                        SCENE_BEAM(p, next, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
+                        SCENE_BEAM(a->transform.coordinates, b->transform.coordinates, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
                     }
                 }
                 SCENE_BEAM_COUNT = 3;
