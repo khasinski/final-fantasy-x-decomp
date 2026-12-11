@@ -65,17 +65,15 @@ extern void func_01B04320(Vec *, Vec *, int);
 
 /* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
 /* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
-#define CLIP_FLAGS(flags)                                                                          \
-    VU0_OP("vnop");                                                                                \
-    VU0_OP("ctc2 $0, $vi16");                                                                      \
-    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
-    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
-                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
-                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
-                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
-                     : "=r"(flags)                                                                 \
-                     :                                                                             \
-                     : "$7")
+#define CLIP_FLAGS(flags) \
+    VU0_OP("vnop"); \
+    VU0_OP("ctc2 $0, $vi16"); \
+    VU0_OP("vsub.xyw $vf30, $vf22, $vf21"); \
+    VU0_OP("vsub.xy $vf30, $vf20, $vf22"); \
+    VU0_OP("vsub.xyw $vf30, $vf23, $vf21"); \
+    VU0_OP("vsub.xy $vf30, $vf20, $vf23"); \
+    VU0_OP("vsub.xyw $vf30, $vf24, $vf21"); \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf24\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" : "=r"(flags) : : "$7")
 
 /* Tier 1.5: one corner of both passes: the environment STQ and the shade of the first pass, the normal STQ of the
  * second pass (the lit normal is in vf18, the projected corner in vf<vf>). */
@@ -143,16 +141,16 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     Vec v, scale, tmp;
     u32 color[4];
     Vec normal;
-    void *ch;
-    Vec *vertices, *normals, *projected;
-    Qword *p;
-    Qword *pkt;
-    u64 tex;
-    int j, k, left, info, cnt, next;
+    void *ch = 0;
+    Vec *vertices = 0, *normals = 0, *projected = 0;
+    Qword *p = 0;
+    Qword *pkt = 0;
+    u64 tex = 0;
+    int j = 0, k = 0, left = 0, info = 0, cnt = 0, next = 0;
     int bank = 0;
-    Submesh *sub;
-    Group *grp;
-    Triangle *tri;
+    Submesh *sub = 0;
+    Group *grp = 0;
+    Triangle *tri = 0;
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
@@ -258,8 +256,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     v[3] = shade;
     multiply_matrix(transform, envMatrix, *entry->matrix);
     multiply_matrix(transform, camera, transform);
-    LOAD_ROWS3(9, 10, 11, transform);
-    VU0_LQC2(19, 0, v);
+    __asm__ volatile("lqc2 $vf9, 0(%0)\n\tlqc2 $vf10, 16(%0)\n\tlqc2 $vf11, 32(%0)\n\tlqc2 $vf19, 0(%1)" : : "r"(transform), "r"(v) : "memory");
     multiply_matrix(transform, normalMatrix, *entry->matrix);
     multiply_matrix(transform, camera, transform);
     multiply_matrix(transform, screen, transform);
