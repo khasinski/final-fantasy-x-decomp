@@ -210,7 +210,11 @@ static inline float sqrtBits(float x)
 {
     FloatBits v;
     v.f = x;
-    VU0_ABM_SQRT(v.bits, v.bits);
+    /* VU0 square root as in VU0_ABM_SQRT, but ordered against memory like the retail block */
+    __asm__ volatile("qmtc2.ni %1, $vf2\n\t.word 0x4A0203BD\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2.ni %0, $vf2"
+                     : "=r"(v.bits)
+                     : "r"(v.bits)
+                     : "memory");
     return v.f;
 }
 extern s16 SCENE_GATHER_STARTED;
