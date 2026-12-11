@@ -70,6 +70,7 @@ void UPDATE_SHARDS(void)
     u64 tag0, tag1;
     Shard *s;
     float k;
+    AnimatedParticleSlot *p;
     int i;
     if (w->countdown > 0 && --w->countdown == 0)
         SET_TIMER(-5, 0);
@@ -145,7 +146,6 @@ void UPDATE_SHARDS(void)
     }
     END_SHARDS();
     for (i = 1; i >= 0; i--) {
-        AnimatedParticleSlot *p;
         s = &w->shards[func_002EFD78() % 100];
         if (s->delay > 0 || s->scaleLeft < 11)
             continue;
@@ -172,14 +172,15 @@ void UPDATE_SHARDS(void)
         p->colorDuration = 0;
     }
     for (i = 1; i >= 0; i--) {
-        AnimatedParticleSlot *p;
+        void **m;
         s = &w->shards[func_002EFD78() % 100];
         if (s->delay > 0 || s->scaleLeft < 51)
             continue;
         p = ALLOC_PARTICLE();
         if (!p)
             continue;
-        INIT_MATERIAL(&p->animation, *GET_MATERIAL(PARTICLE_MATERIALS, 0));
+        m = GET_MATERIAL(PARTICLE_MATERIALS, 0);
+        INIT_MATERIAL(&p->animation, *m);
         add(p->pos, w->origin, s->pos);
         p->pos[0] += func_002B3DB0(5.f);
         p->pos[1] += func_002B3DB0(5.f);
