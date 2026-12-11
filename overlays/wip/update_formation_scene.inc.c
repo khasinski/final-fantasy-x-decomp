@@ -82,6 +82,13 @@ extern void _pppAllFreePObject(void *), SCENE_START_SCRIPT(void *);
 extern void SCENE_START_SPRITE(Sprite *, void *, int, int, int, int, void *, int, int, int, float, float,
                                float);
 extern void SCENE_START_EFFECT(void *, int, float, float, float, float, float, float, float, float, float);
+/* The burst sprites go through a helper that takes the three floats ahead of the colour: inlining copies its
+ * parameters in this order, which puts the float loads ahead of the colour constant as in retail. */
+static inline void startBurstSprite(Sprite *sprite, void *path, int points, int life, int a, int b, void *texture,
+                                    float size, float speed, float accel, int color, int flags, int count)
+{
+    SCENE_START_SPRITE(sprite, path, points, life, a, b, texture, color, flags, count, size, speed, accel);
+}
 
 extern s16 SCENE_DESCENT_STARTED;
 extern s16 SCENE_DESCENT_FRAME;
@@ -1059,8 +1066,8 @@ int UPDATE_FORMATION_SCENE(void)
                     func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
                     func_002DD0B0(SCENE_FINISH_PATH[1], formationCenter);
                     SCENE_FINISH_PATH[1][1] += 2000;
-                    SCENE_START_SPRITE(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 0x10808ca0,
-                                       0, 8, 4, -0.4f, 0.08f);
+                    startBurstSprite(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 4, -0.4f, 0.08f,
+                                     0x10808ca0, 0, 8);
                     SCENE_START_EFFECT(SCENE_BURST_A, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
                 }
             }
@@ -1125,11 +1132,8 @@ int UPDATE_FORMATION_SCENE(void)
                 func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
                 func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
                 SCENE_BURST_POSITIONS[0][1] -= 2000;
-                /* DEBT(ORDER): keeps the height update ahead of the sprite argument setup (case 21 14 -> 11); a partial
-                 * stand-in until the colour constant's lui priority versus the float argument loads is explained. */
-                __asm__ __volatile__("");
-                SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE,
-                                   0x40808ca0, 0x02000000, 4, 5.6f, -0.4f, 0.08f);
+                startBurstSprite(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE, 5.6f, -0.4f, 0.08f,
+                                 0x40808ca0, 0x02000000, 4);
             }
             frame = (s16)*(u16 *)&SCENE_BURST_FRAME;
             if (frame >= delay + 15 && frame < delay + 30) {
