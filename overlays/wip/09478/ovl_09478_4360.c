@@ -137,15 +137,16 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     u32 color[4];
     Vec normal;
     void *ch;
+    Vec *vertices, *normals, *projected;
     Qword *p;
     Qword *pkt;
     u64 tex;
-    int j, k, info, cnt, left, next;
+    int j, k, left, info, cnt, next;
+    float *row2 = model[2], *origin = model[3];
     int bank = 0;
     Submesh *sub;
     Group *grp;
     Triangle *tri;
-    Vec *vertices, *normals, *projected;
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
@@ -222,8 +223,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
         __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
         VU0_CTC2(21, unit);
     }
-    VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
-    __asm__ volatile("lqc2 $vf25, 0(%0)\n\tlqc2 $vf16, 0(%1)" : : "r"(v), "r"(scale) : "memory");
+    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n\tlqc2 $vf25, 0(%0)\n\tlqc2 $vf16, 0(%1)" : : "r"(v), "r"(scale) : "memory");
     {
         /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
         register u64 guard __asm__("$7") = 0x4580000045800000ULL;
@@ -236,17 +236,14 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     grp = (Group *)((u8 *)sub + sub->group_offset);
     vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
     normals = (Vec *)((u8 *)sub + sub->normal_offset);
-    MMI_COPY_LQ_A3(transform[0], model[0]);
-    MMI_COPY_SQ_A3(transform[0]);
-    MMI_COPY_LQ_A3(transform[1], model[1]);
-    MMI_COPY_SQ_A3(transform[1]);
-    MMI_COPY_LQ_A3(transform[2], model[2]);
-    MMI_COPY_SQ_A3(transform[2]);
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[0]), "r"(model[0]) : "$7", "memory");
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[1]), "r"(model[1]) : "$7", "memory");
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[2]), "r"(row2) : "$7", "memory");
     transform[3][0] = 0.0f;
     transform[3][1] = 0.0f;
     transform[3][2] = 0.0f;
     transform[3][3] = 1.0f;
-    ORIGIN_POINT(transform, model[3]);
+    ORIGIN_POINT(transform, origin);
     __asm__ volatile("" : : "r"(vertices));
     multiply_matrix(transform, transform, *entry->matrix);
     LOAD_ROWS(5, 6, 7, 8, transform);
