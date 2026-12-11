@@ -299,20 +299,28 @@ again:
         break;
     case 11: {
         void *poll[2];
+        Transform *pos, *color;
+        Emitter *e;
+        void *model, *effect;
         poll[0] = D_01B010A0;
         func_01B06508(poll);
         if (!poll[1])
             break;
-        move_camera(D_01B010A0, 185, D_01B011E0[3].v, 20.f);
-        call_func_01B097E8(&D_01B011E0[2], D_01B009A8);
-        call_func_01B068C0(D_01B010A0, D_01B011E0[2].v);
-        D_01B011E0[2].v[1] -= .1f;
-        D_01B011E0[2].v[3] = 1.f;
-        call_func_01B097E8(&D_01B011E0[1], D_01B009A8);
-        D_01B011E0[1].v[0] = D_01B011E0[1].v[1] = D_01B011E0[1].v[2] = D_01B011E0[1].v[3] = 1.f;
-        call_func_01B0A970(&D_01B01420[1], D_01B009A8, D_01B00780, &D_01B011E0[2], D_01B00FB0, &D_01B011E0[1]);
-        D_01B01420[1].active = 1;
-        start_effect(D_01B01D00, D_01B009C8, &D_01B01420[1], D_01B0EE9C, D_01B0EE70, 0);
+        color = &D_01B011E0[1];
+        pos = &D_01B011E0[2];
+        e = &D_01B01420[1];
+        effect = D_01B01D00;
+        model = D_01B00FB0;
+        move_camera(D_01B010A0, 185, pos[1].v, 20.f);
+        call_func_01B097E8(pos, D_01B009A8);
+        call_func_01B068C0(D_01B010A0, pos->v);
+        pos->v[1] -= .1f;
+        pos->v[3] = 1.f;
+        call_func_01B097E8(color, D_01B009A8);
+        color->v[0] = color->v[1] = color->v[2] = color->v[3] = 1.f;
+        call_func_01B0A970(e, D_01B009A8, D_01B00780, pos, model, color);
+        e->active = 1;
+        start_effect(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 0);
         start_light(D_01B02200, D_01B009A8, D_01B00780, &D_01B011E0[3], D_01B005C8, 0);
         call_func_01B0C228(D_01B02200, 0);
         w->state++;
