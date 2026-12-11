@@ -1,16 +1,16 @@
-/* Spawn one child per damage event at the target center, then restore the other battle actors. */
+/* Spawn one child per damage hit at the target center, then restore the other battle actors. */
 #include "../../color_transition.h"
 #include "../../effect_resource_nodes.h"
 #include "../../vector_ops.h"
 
 typedef struct {
-    u8 pad00[0x54];
+    u8 pad00[0x74];
     int actor;
-    u8 pad58[0x48];
+    u8 pad78[0x28];
 } Target;
 typedef struct {
-    u8 node[0x20];
-    Target entries[8];
+    Target targets[8];
+    u8 pad500[0x20];
     int count;
 } TargetGroup;
 typedef struct {
@@ -24,27 +24,16 @@ typedef struct {
     float targetAmbient[4];
 } Fade;
 typedef struct {
-    u8 node[0x1c];
-    ComponentTransformNode *frame;
-    VectorNode *position;
-    void *sound;
-    int field28;
+    u8 pad[0x2c];
     u32 flags;
-    int delay, volume;
+    u8 pad30[8];
 } Emitter;
-/* Constructor 030F0 starts the particle, transform and sound. Update 02F78
- * releases those children and writes state 255 when this slot is reusable. */
+/* Constructor 030F0 starts one hit's particle, transform and sound; update 02F78 releases them and
+ * writes state 255 when the slot is reusable. */
 typedef struct {
-    u8 task[0x20];
-    AnimationNode particle;
-    VectorNode position;
-    VectorNode scale;
-    ComponentTransformNode transform;
-    float initialScale;
-    int field2d4, frame, state;
-    TargetGroup *targets;
-    Emitter sound;
-    u8 tail[4];
+    u8 body[0x2dc];
+    int state;
+    u8 tail[0x40];
 } DamageEffect;
 typedef struct {
     u8 pad00[0x18];
@@ -58,182 +47,214 @@ typedef struct {
     void *node;
     Controller *controller;
 } Update;
-typedef struct {
-    void *object, *parent;
-} NodeSetup;
-typedef struct {
-    Emitter *object;
-    void *parent;
-    ComponentTransformNode *frame;
-    VectorNode *position;
-    struct Oef2Hdr *resource;
-    int index;
-} SoundSetup;
-typedef struct {
-    Emitter *object;
-    int delay;
-} SoundStart;
-typedef struct {
-    TargetGroup *object;
-    void *parent;
-    int targetSelector;
-    void *context;
-    u8 flags;
-} TargetSetup;
-typedef struct {
-    Fade *object;
-    int mode;
-    float rate, threshold;
-} LightFadeMessage;
-typedef union {
-    NodeSetup node;
-    SoundSetup sound;
-    SoundStart start;
-    TargetSetup group;
-    LightFadeMessage fade;
-    ColorTransitionMessage color;
-    AnimationNodeInit particle;
-    ComponentTransformInit transform;
-} Message;
 
 extern struct Oef2Hdr *D_01B00708;
-extern int D_01B00720;
-extern int D_01B00724, D_01B00728;
+extern int D_01B00720, D_01B00724, D_01B00728;
 extern void *D_01B0EA8C;
-extern VectorNode D_01B00840;
 extern u8 D_01B00730[], D_01B008A0[], D_01B00AF8[], D_01B00B18[], D_01B0EA60[];
 extern float D_01B00860[4];
-extern Emitter D_01B011A0, D_01B011D8;
+extern VectorNode D_01B00840;
+extern Emitter D_01B011A0[2];
 extern TargetGroup D_01B00C00;
 extern ColorTransition D_01B01210;
 extern Fade D_01B00B40;
-extern VectorNode D_01B01140, D_01B01170;
+extern VectorNode D_01B01140[2];
 extern ComponentTransformNode D_01B008D0, D_01B01270;
-extern AnimationNode D_01B013C0, D_01B014C0;
-extern void func_01B043D0(TargetSetup *), func_01B093D8(NodeSetup *), func_01B0BE50(SoundSetup *),
-    func_01B0BE18(SoundStart *), func_01B08720(NodeSetup *), func_01B040A0(NodeSetup *),
-    func_01B0C6C0(AnimationNodeInit *), func_01B08850(LightFadeMessage *),
-    func_01B0A560(ComponentTransformInit *), func_01B042A8(ColorTransitionMessage *),
-    func_01B08930(LightFadeMessage *), func_01B0D718(void **);
-extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int, float *),
-    MsSetChrTransparent(int, int, float), MsSetChrVisible(int, int);
-extern int MsEffectGetTargetFlag(int);
+extern AnimationNode D_01B013C0[2];
+extern void func_01B043D0(void *), func_01B093D8(void *), func_01B0BE50(void *), func_01B0BE18(void *),
+    func_01B08720(void *), func_01B040A0(void *), func_01B0C6C0(void *), func_01B08850(void *),
+    func_01B08348(void *), func_01B0A560(void *), func_01B042A8(void *), func_01B08930(void *),
+    func_01B0D718(void *);
+extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int id, float *v);
+extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b);
+extern int MsGetDamageInfo(int, int, int *, int *, int *), MsEffectCheckMotion(int v);
+extern void MsEffectEndMotion(int id, int value), func_001CDD38(int);
+extern float func_001ACED8(void);
+extern void func_01B030F0(DamageEffect *, TargetGroup *, float *, int, float);
+extern s8 MsEffectGetTargetFlag(u8 id);
 extern u8 *MsGetBattleList(int, int *);
 
-extern int MsGetDamageInfo(int, int, int *, int *, int *);
-extern float func_001ACED8(void);
-extern void func_01B030F0(DamageEffect *child, TargetGroup *targets, float *center, int firstHit,
-                          float scale);
-extern void func_001CDD38(int);
-extern int MsEffectCheckMotion(int);
-extern void MsEffectEndMotion(int, int), func_01B04368(ColorTransition **), func_01B04118(ColorTransition **);
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+DEF_CALL1(func_01B0D718)
+DEF_CALL1(func_01B04368)
+DEF_CALL1(func_01B04118)
+DEF_CALL2(func_01B093D8)
+DEF_CALL2(func_01B08720)
+DEF_CALL2(func_01B040A0)
+
+typedef union {
+    void *p;
+    int i;
+    float f;
+} Word;
+
+static __inline__ void start_group(void *group, void *parent, int selector, void *context, u8 flags)
+{
+    struct {
+        void *group, *parent;
+        int selector;
+        void *context;
+        u8 flags;
+    } m;
+    m.group = group;
+    m.parent = parent;
+    m.selector = selector;
+    m.context = context;
+    m.flags = flags;
+    func_01B043D0(&m);
+}
+
+static __inline__ void start_sound(void *sound, void *parent, void *frame, void *position, void *resource, int index)
+{
+    Word m[6];
+    m[0].p = sound;
+    m[1].p = parent;
+    m[2].p = frame;
+    m[3].p = position;
+    m[4].p = resource;
+    m[5].i = index;
+    func_01B0BE50(m);
+}
+
+static __inline__ void play_sound(void *sound, int delay)
+{
+    Word m[2];
+    m[0].p = sound;
+    m[1].i = delay;
+    func_01B0BE18(m);
+}
+
+static __inline__ void start_particles(void *node, void *parent, void *transform, void *resource, void *data, int index)
+{
+    Word m[6];
+    m[0].p = node;
+    m[1].p = parent;
+    m[2].p = transform;
+    m[3].p = resource;
+    m[4].p = data;
+    m[5].i = index;
+    func_01B0C6C0(m);
+}
+
+static __inline__ void start_transform(void *node, void *parent, void *data, void *position, void *rotation, void *scale)
+{
+    void *m[6];
+    m[0] = node;
+    m[1] = parent;
+    m[2] = data;
+    m[3] = position;
+    m[4] = rotation;
+    m[5] = scale;
+    func_01B0A560(m);
+}
+
+static __inline__ void fade_light(Fade *fade, int mode, float rate)
+{
+    Word m[4];
+    m[0].p = fade;
+    m[1].i = mode;
+    m[2].f = rate;
+    func_01B08850(m);
+}
+
+static __inline__ void restore_light(Fade *fade, int mode, float rate, float threshold)
+{
+    Word m[4];
+    m[0].p = fade;
+    m[1].i = mode;
+    m[2].f = rate;
+    m[3].f = threshold;
+    func_01B08930(m);
+}
+
+static __inline__ void start_color(ColorTransition *transition, float step, int repetitions)
+{
+    Word m[3];
+    m[0].p = transition;
+    m[1].f = step;
+    m[2].i = repetitions;
+    func_01B042A8(m);
+}
+
+static __inline__ void calc_center(float *dst)
+{
+    float pos[4];
+    float sum[4];
+    float origin[4];
+    s32 i;
+    s32 n;
+
+    n = 0;
+    func_002DD0B0(origin, D_01B00860);
+    sum[0] = 0.0f;
+    sum[1] = 0.0f;
+    sum[2] = 0.0f;
+    sum[3] = 1.0f;
+    for (i = 0; i < D_01B00728; i++) {
+        if (MsEffectGetTargetFlag(D_01B00730[i])) {
+            MsGetChrBtlPos(D_01B00730[i], pos);
+            OVL_VEC3_OP("vsub", pos, pos, origin);
+            OVL_VEC3_OP("vadd", sum, sum, pos);
+            n++;
+        }
+    }
+    {
+        float inv = 1.0f / n;
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
+    }
+    OVL_VEC3_OP("vadd", dst, origin, pos);
+    dst[3] = 1.0f;
+}
+
 void func_01B03370(Update *u)
 {
     Controller *s = u->controller;
-    Message msg;
-    float pos[4] __attribute__((aligned(16))), sum[4] __attribute__((aligned(16))),
-        origin[4] __attribute__((aligned(16)));
-    int i, j, n, accepted;
-    float scale;
-    u8 *actors;
-    void *release;
-    ColorTransition *fadeRelease, *fadeUnlink;
-    /* MsGetDamageInfo writes all three summaries here; only its hit count is used. */
-    int unusedDamageSummary;
     TargetGroup *targets = &D_01B00C00;
+    int i, j;
 again:
     switch (s->state) {
     case 0:
-        msg.group.object = targets;
-        msg.group.parent = D_01B00AF8;
-        msg.group.targetSelector = D_01B00720;
-        msg.group.context = 0;
-        msg.group.flags = 1;
-        func_01B043D0(&msg.group);
-        msg.node.object = &D_01B01140;
-        msg.node.parent = D_01B00AF8;
-        func_01B093D8(&msg.node);
-        func_002DD0B0(origin, D_01B00860);
-        sum[0] = 0;
-        sum[1] = 0;
-        sum[2] = 0;
-        sum[3] = 1;
-        accepted = 0;
-        for (i = 0; i < D_01B00728; ++i) {
-            if (MsEffectGetTargetFlag(D_01B00730[i])) {
-                MsGetChrBtlPos(D_01B00730[i], pos);
-                OVL_VEC3_OP("vsub", pos, pos, origin);
-                OVL_VEC3_OP("vadd", sum, sum, pos);
-                ++accepted;
-            }
-        }
-        scale = 1.0f / accepted;
-        VU0_LQC2(31, 0, sum);
-        VU0_LQC2(29, 0, pos);
-        VU0_QMTC2(30, scale);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, pos);
-        OVL_VEC3_OP("vadd", D_01B01140.value, origin, pos);
-        D_01B01140.value[3] = 1;
-        D_01B01140.value[1] -= 10.0f;
-        msg.sound.object = &D_01B011A0;
-        msg.sound.parent = D_01B00AF8;
-        msg.sound.frame = &D_01B008D0;
-        msg.sound.position = &D_01B01140;
-        msg.sound.resource = D_01B00708;
-        msg.sound.index = 0;
-        func_01B0BE50(&msg.sound);
-        D_01B011A0.flags |= 6;
-        msg.start.object = &D_01B011A0;
-        msg.start.delay = 0;
-        func_01B0BE18(&msg.start);
-        msg.node.object = &D_01B00B40;
-        msg.node.parent = D_01B00B18;
-        func_01B08720(&msg.node);
-        D_01B00B40.currentColor[0] = 1;
-        D_01B00B40.targetColor[3] = 1;
-        D_01B00B40.targetColor[2] = 1;
-        D_01B00B40.targetColor[1] = 1;
-        D_01B00B40.targetColor[0] = 1;
-        D_01B00B40.currentColor[3] = 1;
-        D_01B00B40.currentColor[2] = 1;
-        D_01B00B40.currentColor[1] = 1;
-        msg.node.object = &D_01B01210;
-        msg.node.parent = D_01B00B18;
-        func_01B040A0(&msg.node);
+        start_group(targets, D_01B00AF8, D_01B00720, 0, 1);
+        call_func_01B093D8(&D_01B01140[0], D_01B00AF8);
+        calc_center(D_01B01140[0].value);
+        D_01B01140[0].value[1] -= 10.0f;
+        start_sound(&D_01B011A0[0], D_01B00AF8, &D_01B008D0, &D_01B01140[0], D_01B00708, 0);
+        D_01B011A0[0].flags |= 6;
+        play_sound(&D_01B011A0[0], 0);
+        call_func_01B08720(&D_01B00B40, D_01B00B18);
+        D_01B00B40.currentColor[0] = D_01B00B40.currentColor[1] = D_01B00B40.currentColor[2] = D_01B00B40.currentColor[3] = D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetColor[3] = 1;
+        call_func_01B040A0(&D_01B01210, D_01B00B18);
         s->state = 70;
         /* fall through */
     case 70:
-        msg.particle.object = &D_01B013C0;
-        msg.particle.parent = D_01B00B18;
-        msg.particle.transform = &D_01B008D0;
-        msg.particle.resource = D_01B0EA8C;
-        msg.particle.data = D_01B0EA60;
-        msg.particle.index = 2;
-        func_01B0C6C0(&msg.particle);
+        start_particles(&D_01B013C0[0], D_01B00B18, &D_01B008D0, D_01B0EA8C, D_01B0EA60, 2);
         s->frame = 0;
         s->state++;
         break;
     case 71:
         if (s->frame < 10)
             break;
-        D_01B00B40.targetAmbient[3] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[1] =
-            D_01B00B40.targetAmbient[0] = 0;
-        D_01B00B40.targetColor[2] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[0] = 0;
-        msg.fade.object = &D_01B00B40;
-        msg.fade.mode = 0;
-        msg.fade.rate = 0.05f;
-        func_01B08850(&msg.fade);
-        s->hiddenCount = 0;
-        actors = MsGetBattleList(16, &n);
-        for (i = 0; i < n; ++i, ++actors) {
-            for (j = 0; j < targets->count; ++j) {
-                if (targets->entries[j].actor == *actors)
-                    goto nextActor;
+        D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetAmbient[0] = D_01B00B40.targetAmbient[1] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[3] = 0;
+        fade_light(&D_01B00B40, 0, 0.05f);
+        {
+            TargetGroup *group = &D_01B00C00;
+            int listCount;
+            u8 *list;
+            Target *entries;
+            int k;
+            s->hiddenCount = 0;
+            list = MsGetBattleList(16, &listCount);
+            entries = group->targets;
+            for (k = 0; k < listCount; k++, list++) {
+                for (j = 0; j < group->count; j++)
+                    if (entries[j].actor == *list)
+                        goto nextActor;
+                MsSetChrTransparent(*list, 0.0f, 15);
+                s->hidden[s->hiddenCount] = *list;
+                s->hiddenCount++;
+            nextActor:;
             }
-            MsSetChrTransparent(*actors, 15, 0);
-            s->hidden[s->hiddenCount++] = *actors;
-        nextActor:;
         }
         s->frame = 0;
         s->state++;
@@ -241,64 +262,48 @@ again:
     case 72:
         if (s->frame < 40)
             break;
-        for (i = 0; i < s->hiddenCount; i++)
-            MsSetChrVisible(s->hidden[i], 0);
+        {
+            int k;
+            for (k = 0; k < s->hiddenCount; k++)
+                MsSetChrVisible(s->hidden[k], 0);
+        }
         s->state = 80;
         goto again;
-    case 80:
-        msg.node.object = &D_01B01170;
-        msg.node.parent = D_01B00AF8;
-        func_01B093D8(&msg.node);
-        D_01B01170.value[0] = D_01B01170.value[1] = D_01B01170.value[2] = 1;
-        D_01B01170.value[3] = 0.56f;
-        msg.transform.object = &D_01B01270;
-        msg.transform.parent = D_01B00AF8;
-        msg.transform.componentData = &D_01B008D0;
-        msg.transform.position = &D_01B01140;
-        msg.transform.rotation = D_01B008A0;
-        msg.transform.scale = &D_01B01170;
-        func_01B0A560(&msg.transform);
-        msg.particle.object = &D_01B014C0;
-        msg.particle.parent = D_01B00B18;
-        msg.particle.transform = &D_01B01270;
-        msg.particle.resource = D_01B0EA8C;
-        msg.particle.data = D_01B0EA60;
-        msg.particle.index = 1;
-        func_01B0C6C0(&msg.particle);
-        msg.sound.object = &D_01B011D8;
-        msg.sound.parent = D_01B00AF8;
-        msg.sound.frame = &D_01B01270;
-        msg.sound.position = &D_01B00840;
-        msg.sound.resource = D_01B00708;
-        msg.sound.index = 1;
-        func_01B0BE50(&msg.sound);
-        msg.start.object = &D_01B011D8;
-        msg.start.delay = 0;
-        func_01B0BE18(&msg.start);
+    case 80: {
+        VectorNode *scale = &D_01B01140[1];
+        ComponentTransformNode *transform = &D_01B01270;
+        AnimationNode *particles = &D_01B013C0[1];
+        call_func_01B093D8(scale, D_01B00AF8);
+        scale->value[2] = scale->value[1] = scale->value[0] = 1;
+        scale->value[3] = 0.56f;
+        start_transform(transform, D_01B00AF8, &D_01B008D0, &D_01B01140[0], D_01B008A0, scale);
+        start_particles(particles, D_01B00B18, &D_01B01270, D_01B0EA8C, D_01B0EA60, 1);
+        start_sound(&D_01B011A0[1], D_01B00AF8, &D_01B01270, &D_01B00840, D_01B00708, 1);
+        play_sound(&D_01B011A0[1], 0);
         s->frame = 0;
         s->state++;
         break;
+    }
     case 81:
         if (s->frame >= 122) {
             s->state = 10;
             goto again;
         }
         break;
-    case 10:
-        s->remaining = MsGetDamageInfo(D_01B00724, targets->entries[0].actor, &unusedDamageSummary,
-                                       &unusedDamageSummary, &unusedDamageSummary);
-        for (i = 5; i >= 0; --i)
+    case 10: {
+        /* MsGetDamageInfo writes all three summaries here; only its hit count is used. */
+        int unused;
+        s->remaining = MsGetDamageInfo(D_01B00724, targets->targets[0].actor, &unused, &unused, &unused);
+        for (i = 5; i >= 0; i--)
             s->effects[i].state = 255;
         s->emitted = 0;
         s->delay = 0;
         s->state++;
-        /* fall through */
-    case 11: {
-        s32 previousDelay = s->delay;
-        s->delay = (s32)((u32)previousDelay - 1U);
-        if (previousDelay > 0)
-            break;
     }
+        /* fall through */
+    case 11:
+        if (s->delay-- > 0)
+            break;
         /* State 10 clears six slots. The spawn sequence cycles through the first five. */
         j = s->remaining % 5;
         if (s->effects[j].state != 255)
@@ -307,14 +312,11 @@ again:
         D_01B01210.current.a = 128;
         D_01B01210.target.r = D_01B01210.target.g = D_01B01210.target.b = 0;
         D_01B01210.target.a = 128;
-        msg.color.transition = &D_01B01210;
-        msg.color.step = 0.05f;
-        msg.color.repetitions = 1;
-        func_01B042A8(&msg.color);
-        scale = (func_001ACED8() - 0.99f) * 0.4f + 0.8f;
-        func_01B030F0(&s->effects[j], targets, D_01B01140.value, s->emitted == 0, scale);
-        s->remaining = (s32)((u32)s->remaining - 1U);
-        s->emitted = (s32)((u32)s->emitted + 1U);
+        start_color(&D_01B01210, 0.05f, 1);
+        func_01B030F0(&s->effects[j], targets, D_01B01140[0].value, s->emitted == 0,
+                      (func_001ACED8() - 0.99f) * 0.4f + 0.8f);
+        s->remaining--;
+        s->emitted++;
         if (s->remaining == 0) {
             func_001CDD38(D_01B00720);
             s->state = 60;
@@ -337,7 +339,7 @@ again:
             break;
         for (i = 0; i < s->hiddenCount; i++) {
             MsSetChrVisible(s->hidden[i], 1);
-            MsSetChrTransparent(s->hidden[i], 15, 1);
+            MsSetChrTransparent(s->hidden[i], 1.0f, 15);
         }
         s->frame = 0;
         s->state++;
@@ -345,24 +347,15 @@ again:
     case 63:
         if (s->frame < 15)
             break;
-        D_01B00B40.targetAmbient[3] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[1] =
-            D_01B00B40.targetAmbient[0] = 1;
-        D_01B00B40.targetColor[2] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[0] = 1;
-        msg.fade.object = &D_01B00B40;
-        msg.fade.mode = 0;
-        msg.fade.rate = 0.05f;
-        msg.fade.threshold = 1;
-        func_01B08930(&msg.fade);
-        fadeRelease = &D_01B01210;
-        func_01B04368(&fadeRelease);
-        fadeUnlink = &D_01B01210;
-        func_01B04118(&fadeUnlink);
+        D_01B00B40.targetColor[0] = D_01B00B40.targetColor[1] = D_01B00B40.targetColor[2] = D_01B00B40.targetAmbient[0] = D_01B00B40.targetAmbient[1] = D_01B00B40.targetAmbient[2] = D_01B00B40.targetAmbient[3] = 1;
+        restore_light(&D_01B00B40, 0, 0.05f, 1);
+        call_func_01B04368(&D_01B01210);
+        call_func_01B04118(&D_01B01210);
         s->state = 10000;
         goto again;
     case 10000:
-        release = u->node;
-        func_01B0D718(&release);
+        call_func_01B0D718(u->node);
         break;
     }
-    s->frame = (s32)((u32)s->frame + 1U);
+    s->frame++;
 }
