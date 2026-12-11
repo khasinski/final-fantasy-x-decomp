@@ -811,8 +811,8 @@ int UPDATE_FORMATION_SCENE(void)
                 if (age == 0)
                     count = 32;
                 do {
-                    Actor *actor;
-                    for (i = 0, actor = SCENE_PARTY; i < 3; i++, actor++) {
+                    Actor *actor = SCENE_PARTY;
+                    for (i = 0; i < 3; i++, actor++) {
                         for (j = 0; j < 2; j++, sequence++) {
                             Position v, extra, mirror, pad[2], path[3];
                             float w, *to;
