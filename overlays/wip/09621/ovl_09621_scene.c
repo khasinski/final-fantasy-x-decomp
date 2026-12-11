@@ -47,7 +47,7 @@ typedef struct {
     SceneAnimation *object;
     void *parent;
     ComponentTransformNode *transform;
-    struct Oef2Hdr *resource;
+    AnimationPrograms *resource;
     void *data;
     s32 index;
 } SceneAnimationInit;
@@ -101,7 +101,7 @@ typedef union {
 } Args;
 extern u8 D_01B00BB0[], D_01B00970[], D_01B00910[], D_01B00940[], D_01B00BF0[], D_01B17E88[], D_01B007C8[],
     D_01B00CE0;
-extern struct Oef2Hdr *D_01B17EB4;
+extern AnimationPrograms *D_01B17EB4;
 extern struct Oef2Hdr *D_01B0070C;
 extern int D_01B007C0;
 extern Vec D_01B00900, D_01B00CF0;
