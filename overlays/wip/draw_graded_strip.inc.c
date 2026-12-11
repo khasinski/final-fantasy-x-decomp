@@ -1,3 +1,11 @@
+/* WIP (LEV 324 at -O2 -G0 in 9194 and 9647). Locals are declared in retail's frame order: every
+ * slot through 0x300 matches (frame 976 + spills). Retail details still missing:
+ * - only &start lives in a saved register (s4); the other local addresses passed to the vector
+ *   calls are rematerialised (addiu aN,sp,N) at each call, and the w = 1 stores are addressed off
+ *   s4 (e.g. 236(s4) for previous[0].w). Here CSE keeps most addresses in saved registers and spills.
+ * - the 32-byte slot at 0x130 and the 16-byte slot at 0x1B0 are unidentified (spare, spare2).
+ * - helpers ending in a call cannot be inlined by this compiler ("sibling calls"), so retail's
+ *   calls are not inside one-call wrappers. */
 #include "../p6_overlay.h"
 #include "vu0.h"
 
@@ -20,7 +28,12 @@ typedef struct {
 typedef struct {
     s32 flag, pa, va, na;
     s16 pc, vc, nc;
-    u8 alpha, alphafix;
+    union {
+        struct {
+            u8 alpha, alphafix;
+        } b;
+        u16 material;
+    } blend;
     s16 reserved[2];
     s32 vna;
 } Header;
@@ -29,10 +42,7 @@ typedef struct {
     s8 flag, ptype;
     s16 pc;
     u8 tno, timposx, res[2];
-    union {
-        u32 word[2];
-        unsigned long packed;
-    } tex0;
+    unsigned long tex0;
 } Prim;
 typedef struct {
     u32 colors[4];
@@ -47,10 +57,17 @@ typedef struct {
     void *matrix[4], *light, *packet, *vertices, *data;
     u32 zero40;
     void *matrix44;
-    /* func_002C19A0 copies the complete quadword at +0x40. */
     u32 value48;
-    u8 value4C, value4D, reserved4E[34];
+    u8 value4C, value4D, reserved4E[2];
 } Draw;
+typedef struct {
+    u8 *backing;
+    void *slots[2];
+    Matrix *projection;
+    void *unused10;
+    P6Vec *colors[3];
+    float width, tip[3], last[3];
+} Strip;
 
 /* Both overlays reserve zero-filled storage before the next resource. */
 extern u8 STRIP_HEADER[] __attribute__((aligned(16)));
@@ -64,187 +81,230 @@ extern void func_002DD020(void *, void *, void *), func_002DD038(void *, void *,
     func_002DCEC8(void *, void *);
 extern void *op1_md_draw(Header *, Draw *);
 
-static inline void convert_color(u32 lanes[4], P6Vec *v) {
-    VU0_LQC2(30, 0, v);
-    VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
-    VU0_OP("vftoi0.xyzw $vf30, $vf30");
-    VU0_SQC2(30, 0, lanes);
-}
-
-static inline u32 pack_color(const u32 lanes[4]) {
-    return (lanes[0] & 255) | ((lanes[1] & 255) << 8) | ((lanes[2] & 255) << 16) | (lanes[3] << 24);
-}
-
-static inline void section(P6Vec *dst, P6Vec *center, P6Vec *inner, P6Vec *outer,
-                           int finalizeOuter) {
-    func_002DD020(dst, center, outer);
-    dst[0].w = 1;
-    func_002DD020(dst + 1, center, inner);
-    dst[1].w = 1;
-    func_002DD0B0(dst + 2, center);
-    dst[2].w = 1;
-    func_002DD038(dst + 3, center, inner);
-    dst[3].w = 1;
-    func_002DD038(dst + 4, center, outer);
-    if (finalizeOuter)
-        dst[4].w = 1;
-}
-
 void DRAW_GRADED_STRIP(Effect *e) {
-    struct {
-        P6Vec colors[3], last, tip;
-        Matrix world;
-        struct {
-            u8 *backing;
-            void *slots[2];
-            Matrix *projection;
-            void *unused10;
-            P6Vec *colors[3];
-            float width, tip[3], last[3];
-        } strip;
-        Query q;
-        Draw draw;
-        P6Vec start, delta, inner, outer, center, source;
-        Matrix view;
-        u32 channels[3][4];
-        P6Vec previous[5], next[5];
-    } work;
-    P6Vec *vertices;
-    u32 gradient[5];
-    int row;
-    float t;
-    float width, opacity;
+    P6Vec colors[3], last, tip;
+    Matrix world;
+    Strip strip;
+    Query q;
+    Draw draw;
+    u32 spare[5];
+    P6Vec start, delta, inner, outer, center, source, spare2;
+    Matrix view;
+    u32 channels[3][4];
+    P6Vec previous[5], next[5];
+    u32 rowA[5], rowB[5];
+    Strip *s;
     Header *header;
+    P6Vec *vertices;
     Prim *primitive;
     Quad *quad;
-    int i;
+    float t, opacity, width;
+    int row, index;
+    u32 c0, c1, c2;
+
     if (e->opacity <= 0.0f) {
         func_002B2F18(e->channel);
         return;
     }
-    work.q.node = e->trail;
-    QUERY_TRAIL(&work.q);
-    func_002DD0B0(&work.last, work.q.points[1] + work.q.count[1] - 1);
-    work.last.w = 1.0f;
-    func_002DD0B0(&work.tip, e->tip + 0xD0);
-    func_002DCE38(work.world, D_01B00A00, e->root + 0xA0);
+    q.node = e->trail;
+    QUERY_TRAIL(&q);
+    func_002DD0B0(&last, q.points[1] + q.count[1] - 1);
+    last.w = 1.0f;
+    func_002DD0B0(&tip, e->tip + 0xD0);
+    func_002DCE38(world, D_01B00A00, e->root + 0xA0);
     opacity = e->opacity;
-    work.colors[0].x = 0.9375f;
-    work.colors[0].y = 0.5f;
-    work.colors[0].z = 0.5f;
-    work.colors[0].w = opacity;
-    work.colors[1].x = 0.5f;
-    work.colors[1].y = 0.125f;
-    work.colors[1].z = 0;
-    work.colors[1].w = opacity * 0.1875f;
-    work.colors[2].x = 0;
-    work.colors[2].y = 0.125f;
-    work.colors[2].z = 0.5f;
-    work.colors[2].w = opacity * 0.0f;
-    work.strip.backing = STRIP_HEADER;
-    work.strip.projection = &D_01B00980;
-    work.strip.colors[0] = &work.colors[0];
-    work.strip.colors[1] = &work.colors[1];
-    work.strip.colors[2] = &work.colors[2];
+    colors[0].x = 0.9375f;
+    colors[0].y = 0.5f;
+    colors[0].z = 0.5f;
+    colors[0].w = opacity;
+    colors[1].x = 0.5f;
+    colors[1].y = 0.125f;
+    colors[1].z = 0;
+    colors[1].w = opacity * 0.1875f;
+    colors[2].x = 0;
+    colors[2].y = 0.125f;
+    colors[2].z = 0.5f;
+    colors[2].w = opacity * 0.0f;
+    strip.backing = STRIP_HEADER;
+    strip.projection = &D_01B00980;
+    strip.colors[0] = &colors[0];
+    strip.colors[1] = &colors[1];
+    strip.colors[2] = &colors[2];
     width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
-    work.strip.width = width;
-    work.strip.tip[0] = work.tip.x;
-    work.strip.tip[1] = work.tip.y;
-    work.strip.tip[2] = work.tip.z;
-    work.strip.last[0] = work.last.x;
-    work.strip.last[1] = work.last.y;
-    work.strip.last[2] = work.last.z;
-    header = (Header *)work.strip.backing;
-    {
-        u8 *base = work.strip.backing;
-        u32 first = sizeof(Header) + (-(u32)(base + sizeof(Header)) & 15U);
-        vertices = (P6Vec *)(base + first);
-        primitive = (Prim *)(base + first + 10 * sizeof(P6Vec));
-        quad = (Quad *)(base + first + 10 * sizeof(P6Vec) + sizeof(Prim));
-    }
-    header->alpha = 72;
-    header->alphafix = 0;
+    strip.width = width;
+    strip.tip[0] = tip.x;
+    strip.tip[1] = tip.y;
+    strip.tip[2] = tip.z;
+    strip.last[0] = last.x;
+    strip.last[1] = last.y;
+    strip.last[2] = last.z;
+
+    s = &strip;
+    header = (Header *)s->backing;
+    vertices = (P6Vec *)(((u32)(header + 1) + 15) & ~15);
+    primitive = (Prim *)(vertices + 10);
+    quad = (Quad *)(primitive + 1);
+    header->flag = 0;
+    header->pa = (u8 *)primitive - (u8 *)header;
+    header->va = (u8 *)vertices - (u8 *)header;
+    header->na = 0;
     header->pc = 1;
     header->vc = 10;
-    header->flag = 0;
-    header->pa = (u8 *)primitive - work.strip.backing;
-    header->va = (u8 *)vertices - work.strip.backing;
-    header->na = 0;
     header->nc = 0;
+    header->blend.b.alpha = 72;
+    header->blend.b.alphafix = 0;
     header->vna = 0;
-    func_002DD0C0(work.view, work.strip.projection);
-    work.source.x = work.strip.tip[0];
-    work.source.y = work.strip.tip[1];
-    work.source.z = work.strip.tip[2];
-    work.source.w = 1;
-    func_002DCE08(&work.start, work.view, &work.source);
-    work.source.x = work.strip.last[0];
-    work.source.y = work.strip.last[1];
-    work.source.z = work.strip.last[2];
-    work.source.w = 1;
-    func_002DCE08(&work.delta, work.view, &work.source);
-    func_002DD038(&work.delta, &work.delta, &work.start);
-    func_002DCEC8(&work.inner, &work.delta);
+    func_002DD0C0(view, s->projection);
+    source.x = s->tip[0];
+    source.y = s->tip[1];
+    source.z = s->tip[2];
+    source.w = 1.0f;
+    func_002DCE08(&start, view, &source);
+    source.x = s->last[0];
+    source.y = s->last[1];
+    source.z = s->last[2];
+    source.w = 1.0f;
+    func_002DCE08(&delta, view, &source);
+    func_002DD038(&delta, &delta, &start);
+    func_002DCEC8(&inner, &delta);
     {
-        float x = work.inner.x;
-        work.inner.x = work.inner.y * work.strip.width;
-        work.inner.y = -x * work.strip.width;
+        float x = inner.x;
+        inner.x = inner.y * s->width;
+        inner.y = -x * s->width;
     }
-    work.inner.z = work.inner.w = 0;
-    work.outer.x = work.inner.x * (work.strip.width * 5.0f);
-    work.outer.y = work.inner.y * (work.strip.width * 5.0f);
-    work.outer.z = work.outer.w = 0;
+    inner.z = inner.w = 0;
+    outer.x = inner.x * (s->width * 5.0f);
+    outer.y = inner.y * (s->width * 5.0f);
+    outer.z = outer.w = 0;
     VU0_QMTC2(31, 0x437f0000);
-    convert_color(work.channels[0], work.strip.colors[2]);
-    convert_color(work.channels[1], work.strip.colors[1]);
-    convert_color(work.channels[2], work.strip.colors[0]);
+    VU0_LQC2(30, 0, s->colors[2]);
+    VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
+    VU0_OP("vftoi0.xyzw $vf30, $vf30");
+    VU0_SQC2(30, 0, channels[0]);
+    VU0_LQC2(30, 0, s->colors[1]);
+    VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
+    VU0_OP("vftoi0.xyzw $vf30, $vf30");
+    VU0_SQC2(30, 0, channels[1]);
+    VU0_LQC2(30, 0, s->colors[0]);
+    VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
+    VU0_OP("vftoi0.xyzw $vf30, $vf30");
+    VU0_SQC2(30, 0, channels[2]);
     t = 0.0f;
-    func_002DD068(&work.center, &work.delta, t);
-    func_002DD020(&work.center, &work.center, &work.start);
+    func_002DD068(&center, &delta, t);
+    func_002DD020(&center, &center, &start);
     primitive->flag = 0;
     primitive->ptype = 4;
     primitive->pc = 4;
-    primitive->tex0.packed = 0;
-    gradient[0] = gradient[4] = pack_color(work.channels[0]);
-    gradient[1] = gradient[3] = pack_color(work.channels[1]);
-    gradient[2] = pack_color(work.channels[2]);
-    section(work.previous, &work.center, &work.inner, &work.outer, 1);
-    for (i = 0; i < 5; i++)
-        ((u_long128 *)vertices)[i] = ((u_long128 *)work.previous)[i];
-    /* The leading row is already in the vertex buffer. Each subsequent row
-     * adds four quads connecting the five corresponding vertices. */
-    for (row = 1; row < 2; ++row) {
+    primitive->tex0 = 0;
+    c0 = (channels[0][0] & 255) | ((channels[0][1] & 255) << 8) | ((channels[0][2] & 255) << 16) | (channels[0][3] << 24);
+    c1 = (channels[1][0] & 255) | ((channels[1][1] & 255) << 8) | ((channels[1][2] & 255) << 16) | (channels[1][3] << 24);
+    c2 = (channels[2][0] & 255) | ((channels[2][1] & 255) << 8) | ((channels[2][2] & 255) << 16) | (channels[2][3] << 24);
+    rowA[0] = rowA[4] = c0;
+    rowA[1] = rowA[3] = c1;
+    rowA[2] = c2;
+    rowB[0] = rowB[4] = c0;
+    rowB[1] = rowB[3] = c1;
+    rowB[2] = c2;
+    func_002DD020(&previous[0], &center, &outer);
+    previous[0].w = 1.0f;
+    func_002DD020(&previous[1], &center, &inner);
+    previous[1].w = 1.0f;
+    func_002DD0B0(&previous[2], &center);
+    previous[2].w = 1.0f;
+    func_002DD038(&previous[3], &center, &inner);
+    previous[3].w = 1.0f;
+    func_002DD038(&previous[4], &center, &outer);
+    previous[4].w = 1.0f;
+    ((u_long128 *)vertices)[0] = ((u_long128 *)previous)[0];
+    ((u_long128 *)vertices)[1] = ((u_long128 *)previous)[1];
+    ((u_long128 *)vertices)[2] = ((u_long128 *)previous)[2];
+    ((u_long128 *)vertices)[3] = ((u_long128 *)previous)[3];
+    ((u_long128 *)vertices)[4] = ((u_long128 *)previous)[4];
+    vertices += 5;
+    index = 5;
+    row = 0;
+loop:
+    {
         t += 1.0f;
-        func_002DD068(&work.center, &work.delta, t);
-        func_002DD020(&work.center, &work.center, &work.start);
-        /* Retail copies the final vertex before setting its temporary w to one. */
-        section(work.next, &work.center, &work.inner, &work.outer, 0);
-        for (i = 0; i < 5; i++)
-            ((u_long128 *)vertices)[5 * row + i] = ((u_long128 *)work.next)[i];
-        for (i = 0; i < 4; i++) {
-            quad[i].colors[0] = quad[i].colors[2] = gradient[i];
-            quad[i].colors[1] = quad[i].colors[3] = gradient[i + 1];
-            quad[i].indices[0] = 5 * (row - 1) + i;
-            quad[i].indices[1] = 5 * (row - 1) + i + 1;
-            quad[i].indices[2] = 5 * row + i;
-            quad[i].indices[3] = 5 * row + i + 1;
-        }
+        func_002DD068(&center, &delta, t);
+        func_002DD020(&center, &center, &start);
+        func_002DD020(&next[0], &center, &outer);
+        next[0].w = 1.0f;
+        func_002DD020(&next[1], &center, &inner);
+        next[1].w = 1.0f;
+        func_002DD0B0(&next[2], &center);
+        next[2].w = 1.0f;
+        func_002DD038(&next[3], &center, &inner);
+        next[3].w = 1.0f;
+        func_002DD038(&next[4], &center, &outer);
+        ((u_long128 *)vertices)[0] = ((u_long128 *)next)[0];
+        ((u_long128 *)vertices)[1] = ((u_long128 *)next)[1];
+        ((u_long128 *)vertices)[2] = ((u_long128 *)next)[2];
+        ((u_long128 *)vertices)[3] = ((u_long128 *)next)[3];
+        ((u_long128 *)vertices)[4] = ((u_long128 *)next)[4];
+        quad[0].colors[0] = rowA[0];
+        quad[0].colors[1] = rowA[1];
+        quad[0].colors[2] = rowB[0];
+        quad[0].colors[3] = rowB[1];
+        quad[0].indices[0] = index - 5;
+        quad[0].indices[1] = index - 4;
+        quad[0].indices[2] = index;
+        quad[0].indices[3] = index + 1;
+        quad[1].colors[0] = rowA[1];
+        quad[1].colors[1] = rowA[2];
+        quad[1].colors[2] = rowB[1];
+        quad[1].colors[3] = rowB[2];
+        quad[1].indices[0] = index - 4;
+        quad[1].indices[1] = index - 3;
+        quad[1].indices[2] = index + 1;
+        quad[1].indices[3] = index + 2;
+        quad[2].colors[0] = rowA[2];
+        quad[2].colors[1] = rowA[3];
+        quad[2].colors[2] = rowB[2];
+        quad[2].colors[3] = rowB[3];
+        quad[2].indices[0] = index - 3;
+        quad[2].indices[1] = index - 2;
+        quad[2].indices[2] = index + 2;
+        quad[2].indices[3] = index + 3;
+        quad[3].colors[0] = rowA[3];
+        quad[3].colors[1] = rowA[4];
+        quad[3].colors[2] = rowB[3];
+        quad[3].colors[3] = rowB[4];
+        quad[3].indices[0] = index - 2;
+        quad[3].indices[1] = index - 1;
+        quad[3].indices[2] = index + 3;
+        quad[3].indices[3] = index + 4;
+        next[4].w = 1.0f;
+        quad += 4;
+        if (++row > 0)
+            goto done;
+        index += 5;
+        vertices += 5;
+        previous[0] = next[0];
+        previous[1] = next[1];
+        previous[2] = next[2];
+        previous[3] = next[3];
+        previous[4] = next[4];
     }
-    ((Prim *)(work.strip.backing + header->pa + sizeof(Prim) + 4 * sizeof(Quad)))->ptype = -1;
-    work.draw.flags = 0x2404;
-    work.draw.context = D_00303550;
-    work.draw.material = header->alpha | ((u16)header->alphafix << 8);
-    work.draw.zeroC = 0;
-    work.draw.offset = 0;
-    work.draw.rgba = 0x80808080;
-    work.draw.zero1C = 0;
-    work.draw.zero40 = 0;
-    work.draw.matrix[0] = work.draw.matrix[1] = work.draw.matrix[2] = work.draw.matrix[3] =
-        D_01B009C0;
-    work.draw.matrix44 = D_01B009C0;
-    work.draw.light = D_01B008D0;
-    work.draw.packet = D_01B00048;
-    work.draw.vertices = STRIP_HEADER + header->va;
-    work.draw.data = STRIP_HEADER + header->na;
-    D_01B00048 = op1_md_draw(header, &work.draw);
+    goto loop;
+done:
+    primitive = (Prim *)(((u32)quad + 3) & ~3);
+    primitive->ptype = -1;
+    s->backing = (u8 *)(((u32)(primitive + 1) + 15) & ~15);
+    header = (Header *)STRIP_HEADER;
+    draw.flags = 0x2404;
+    draw.context = D_00303550;
+    draw.material = header->blend.material;
+    draw.zeroC = 0;
+    draw.offset = 0;
+    draw.rgba = 0x80808080;
+    draw.zero1C = 0;
+    draw.zero40 = 0;
+    draw.matrix[0] = draw.matrix[1] = draw.matrix[2] = draw.matrix[3] = D_01B009C0;
+    draw.matrix44 = D_01B009C0;
+    draw.light = D_01B008D0;
+    draw.packet = D_01B00048;
+    draw.vertices = (u8 *)header + header->va;
+    draw.data = (u8 *)header + header->na;
+    D_01B00048 = op1_md_draw(header, &draw);
 }
