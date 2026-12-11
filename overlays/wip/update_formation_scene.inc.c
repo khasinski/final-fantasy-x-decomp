@@ -729,7 +729,10 @@ int UPDATE_FORMATION_SCENE(void)
                 } else
                     op_spline_xyz(flash + 0x40, SCENE_FLIGHT_POINTS, SCENE_FLIGHT_SPLINE, 3,
                                   SCENE_FLIGHT_STEP++ / 50.0f);
-                *(float *)(SCENE_ASCENT_FLASH + 0x4c) = 1;
+                {
+                    u8 *g = SCENE_ASCENT_FLASH;
+                    *(float *)(g + 0x4c) = 1;
+                }
             }
             if (SCENE_FLIGHT_FRAME == 131) {
                 op_oef2_se_on(SCENE_IMPACT_SOUND, 64, 256);
