@@ -770,11 +770,15 @@ again:
         call_setupTransform(camera, resource, p8, cameraBase, &cameraRotation, cameraScale);
         ((s32 *)w->n00.v20.f)[1] = 0;
         spinRoot.v20.w[1] = 0;
-        linkARoot.link = &pc;
-        linkBRoot.source = camera;
-        offsetRoot.v20.f[1] = sourceNode.v20.f[1] * -317.0f;
-        offsetRoot.v20.f[0] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
-        offsetRoot.v20.f[2] = sourceNode.v20.f[2] * 15.0f;
+        {
+            float *d = (float *)&offsetRoot;
+
+            linkBRoot.source = camera;
+            d[8] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
+            d[10] = sourceNode.v20.f[2] * 15.0f;
+            linkARoot.link = &pc;
+            d[9] = sourceNode.v20.f[1] * -317.0f;
+        }
         motion(leadActor, 1, 177);
         blend(leadActor, 0);
         w->frame = 0;
@@ -798,9 +802,9 @@ again:
         if (w->phaseTime < 4.45f) {
             break;
         }
-        w->state = 70;
         w->n00.v20.f[2] = -0.4f;
         w->n00.v20.f[1] = -1.0f;
+        w->state = 70;
         break;
 
     case 70:
