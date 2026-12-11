@@ -576,9 +576,12 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             {
                 CameraAngularAxes *message = &work.withVector.command.angularAxes;
                 CameraMessage *cm = &work.withVector.command;
+                /* DEBT(REG): retail materializes the angular mode in a1. */
+                register s32 modeA1 __asm__("$5");
                 cm->angularAxes.angles = vec60;
                 cm->angularAxes.rates = vec40;
-                message->mode = 1;
+                modeA1 = 1;
+                message->mode = modeA1;
                 vec60[0] = 0;
                 vec40[0] = 0.0f;
                 vec60[1] = 0;
