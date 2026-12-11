@@ -236,9 +236,15 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     ld = ["SECTIONS {", "  .text 0 : {"] + [f"    . = ALIGN({al}); {o}(.text)" for (o, _), al in zip(objs, aligns)] + ["  }"]
     for n in (".rodata", ".data"):
         if n in sec:
-            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
+            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f". = ALIGN(16); {o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
+    # Sony's ld (-G 8) moved common symbols of up to 8 bytes to .sbss; larger ones follow every object's .bss
+    if ".sbss" in orig.sec:
+        ld.append(f"  .sbss 0x{orig.sec['.sbss']['addr']:x} : {{ *(.sbss) *(.scommon) }}")
+        small = ""
+    else:
+        small = " *(.sbss) *(.scommon)"
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + " . = ALIGN(16); }")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f". = ALIGN(16); {o}(.bss)" for o, _ in objs) + small + " *(COMMON) . = ALIGN(16); }")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"
@@ -267,9 +273,10 @@ def verify(name: str, mod: dict, diff: bool = False) -> bool:
             ok = False
             first = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
             print(f"  {n}: DIFF (orig {len(a)} B, built {len(b)} B, first difference at 0x{first:x})")
-    if ".bss" in orig.sec and orig.sec[".bss"]["size"] != linked.sec.get(".bss", {}).get("size", 0):
-        ok = False
-        print(f"  .bss size: orig {orig.sec['.bss']['size']}, built {linked.sec.get('.bss', {}).get('size', 0)}")
+    for n in (".sbss", ".bss"):
+        if n in orig.sec and orig.sec[n]["size"] != linked.sec.get(n, {}).get("size", 0):
+            ok = False
+            print(f"  {n} size: orig {orig.sec[n]['size']}, built {linked.sec.get(n, {}).get('size', 0)}")
     # relocations inside decompiled/assembled units
     inc = [(a, b) for a, b, l in ranges if l.startswith("incbin")]
     def keep(off):

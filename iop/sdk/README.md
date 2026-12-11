@@ -22,5 +22,9 @@ Sony's objects have `.text` aligned to 16 bytes, so every source unit starts on 
 range continues where the previous unit ended; `"align"` in a unit overrides the default). `"cflags"` in a unit
 replaces the default `-O2 -G0`.
 
+`.rodata`, `.data` and `.bss` of every unit are aligned to 16 bytes as well. Common symbols (uninitialised
+globals) go after every unit's `.bss`; those of up to 8 bytes land in `.sbss` when the original has one
+(Sony's ld ran with the default `-G 8` even though the code was compiled with `-G0`).
+
 The `.data` section starts with an SDK build tag such as `"PsIIeesync  2340"`. The `ModuleInfo` record that
 the IOP loader reads, `{name, version}`, is defined in C.
