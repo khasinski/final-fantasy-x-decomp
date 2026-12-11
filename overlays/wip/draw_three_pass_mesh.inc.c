@@ -28,7 +28,10 @@ typedef struct {
     u16 uv[3][2];
     u16 normal[3], unused;
 } Face;
-typedef s16 ShortVec[3];
+/* Fixed-point XYZ triple; a struct (not s16[3]) so its loads are scheduled ahead of the vector stores. */
+typedef struct {
+    s16 x, y, z;
+} ShortVec;
 
 extern void func_002DA610(int, int);
 extern void *func_002DB6D8(int);
@@ -74,21 +77,22 @@ static inline void copy_qword(void *dst, void *src)
 }
 
 /* One corner: STQ of each pass, the face color (pass 2) shared by the other two passes with their own alpha,
- * then the shared XYZF2. */
+ * then the shared XYZF2. A plain block (not do/while) so CSE shares the reflection alpha across corners.
+ * DEBT(TYPE): the narrowing casts give each divide-by-zero trap its own copy of 128, as in retail. */
 #define VERTEX(k)                                                                                  \
-    do {                                                                                           \
-        position[0] = positions[face->pos[k]][0];                                                  \
-        position[1] = positions[face->pos[k]][1];                                                  \
-        position[2] = positions[face->pos[k]][2];                                                  \
+    {                                                                                              \
+        position[0] = positions[face->pos[k]].x;                                                   \
+        position[1] = positions[face->pos[k]].y;                                                   \
+        position[2] = positions[face->pos[k]].z;                                                   \
         transform(projected[k], matrix, position, 1);                                              \
         st[0] = face->uv[k][0] * (1.f / 4096.f);                                                   \
         st[1] = face->uv[k][1] * (1.f / 4096.f);                                                   \
         stq(p, st, projected[k][3]);                                                               \
         p++;                                                                                       \
         /* XYZ are signed 12-bit fixed-point normals. */                                           \
-        normal[0] = normals[face->normal[k]][0] * (1.f / 4096.f);                                  \
-        normal[1] = normals[face->normal[k]][1] * (1.f / 4096.f);                                  \
-        normal[2] = normals[face->normal[k]][2] * (1.f / 4096.f);                                  \
+        normal[0] = normals[face->normal[k]].x * (1.f / 4096.f);                                   \
+        normal[1] = normals[face->normal[k]].y * (1.f / 4096.f);                                   \
+        normal[2] = normals[face->normal[k]].z * (1.f / 4096.f);                                   \
         transform(st, axis, normal, 0);                                                            \
         st[0] = (*externalUV)[0];                                                                  \
         st[1] = (*externalUV)[1];                                                                  \
@@ -102,14 +106,15 @@ static inline void copy_qword(void *dst, void *src)
         st[2] = 1;                                                                                 \
         stq(reflection, st, projected[k][3]);                                                      \
         reflection++;                                                                              \
+        full = 128;                                                                                \
         p->w[0] = face->color[k][0];                                                               \
         p->w[1] = face->color[k][1];                                                               \
         p->w[2] = face->color[k][2];                                                               \
-        p->w[3] = (int)(face->color[k][3] * alpha) / full;                                         \
+        p->w[3] = (int)(face->color[k][3] * alpha) / (int)(short)full;                             \
         copy_qword(map, p);                                                                        \
         map->w[3] = full;                                                                          \
         copy_qword(reflection, p);                                                                 \
-        reflection->w[3] = (int)(reflectionAlpha << 7) / full;                                     \
+        reflection->w[3] = (int)(reflectionAlpha << 7) / (int)(short)full;                         \
         map++;                                                                                     \
         p++;                                                                                       \
         reflection++;                                                                              \
@@ -122,7 +127,7 @@ static inline void copy_qword(void *dst, void *src)
         p++;                                                                                       \
         map++;                                                                                     \
         reflection++;                                                                              \
-    } while (0)
+    }
 
 void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha, int blend, int reflectionAlpha)
 {
@@ -223,10 +228,9 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 reflection++;
                 reflection->d[0] = *op_oef2_a_get(TEXTURES, 2, 14);
                 reflection++;
-                full = 128;
-                VERTEX(0);
-                VERTEX(1);
-                VERTEX(2);
+                VERTEX(0)
+                VERTEX(1)
+                VERTEX(2)
                 if (!func_002DD9F8(projected[0], projected[1], projected[2])) {
                     func_002DA610(0, 0);
                     func_002DBA28(ch, (u32)base | 0x80000000);
