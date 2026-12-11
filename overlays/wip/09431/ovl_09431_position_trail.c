@@ -27,6 +27,16 @@ extern void func_01B26338(void *), func_01B26240(void *), func_01B27968(void *),
     func_01B278C0(void *), func_01B28DB8(void *), func_01B28D10(void *),
     func_01B2CCF0(void *), func_01B2CCC8(void *);
 
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+DEF_CALL1(func_01B26338)
+DEF_CALL1(func_01B26240)
+DEF_CALL1(func_01B27968)
+DEF_CALL1(func_01B278C0)
+DEF_CALL1(func_01B28DB8)
+DEF_CALL1(func_01B28D10)
+DEF_CALL1(func_01B2CCF0)
+DEF_CALL1(func_01B2CCC8)
+
 void func_01B1B290(PositionTrailTask *task)
 {
     struct {
@@ -34,14 +44,13 @@ void func_01B1B290(PositionTrailTask *task)
         Vector basis[4], matrix[4], current, previous, difference, next, color, colorStep;
         Draw draw;
         P6Iter visit;
-        void *release[10];
-        u8 *image;
-        int firstSample;
     } work;
     PositionTrail *trail = task->trail;
     Vector *history;
     int index, stop, copies;
     float scale, spacing, remaining, distance, length;
+    u8 *image;
+    int firstSample;
 
     work.visit.cur = &trail->source->node;
     work.visit.mark = D_01B00B04;
@@ -53,7 +62,7 @@ void func_01B1B290(PositionTrailTask *task)
     case 1:
         index = trail->frame % 4;
         index = 3 - index;
-        work.firstSample = index;
+        firstSample = index;
         /* A negative frame can select slots 4..6 in the adjacent position node
          * before the signed frame check. The copy still lies within the trail. */
         func_002DD0B0((u8 *)trail + offsetof(PositionTrail, history) + index * sizeof(Vector),
@@ -89,7 +98,7 @@ void func_01B1B290(PositionTrailTask *task)
             work.draw.textureOffset = 0;
             work.draw.field0e = work.draw.orderIndex = 0;
             work.draw.secondMatrix = 0;
-            work.image = trail->animation + *(s16 *)(trail->animation + 0x10);
+            image = trail->animation + *(s16 *)(trail->animation + 0x10);
             func_002DD0C0(work.basis, D_01B00980);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
@@ -99,7 +108,7 @@ void func_01B1B290(PositionTrailTask *task)
 
             func_002DD0B0(work.current, history[index]);
             func_002DD0B0(work.previous, work.current);
-            index = work.firstSample == 3 ? 0 : index + 1;
+            index = firstSample == 3 ? 0 : index + 1;
             func_002DD0B0(work.next, history[index]);
             func_002DD038(work.difference, work.next, work.previous);
             distance = KeVu0VecLen(work.difference);
@@ -114,17 +123,18 @@ void func_01B1B290(PositionTrailTask *task)
                 VU0_MUL_MATRIX(work.matrix, D_01B00A70, work.matrix);
                 /* The sprite builder returns the next write cursor for this packet. */
                 work.draw.packet = D_01B00048;
-                D_01B00048 = func_002CD590(work.image, &work.draw);
+                D_01B00048 = func_002CD590(image, &work.draw);
                 if (--copies == 0)
                     return;
-                VU0_KE_SUB_XYZW(color, work.color, work.colorStep);
+                VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);
                 spacing -= fade;
                 scale -= fade;
                 if (spacing <= 0)
                     return;
                 for (;;) {
                     if (spacing <= distance) {
-                        VU0_KE_SCALE_XYZW(work.current, work.difference, remaining / length);
+                        float q = remaining / length;
+                        VU0_KE_SCALE_XYZW(work.current, work.difference, q);
                         VU0_KE_ADD_XYZW(work.current, work.previous, work.current);
                         remaining += spacing;
                         distance -= spacing;
@@ -150,26 +160,16 @@ void func_01B1B290(PositionTrailTask *task)
     case 0x1000:
         copies = trail->flags & 4;
         if (copies) {
-            work.release[0] = &trail->position;
-            func_01B26338(&work.release[0]);
-            work.release[1] = &trail->position;
-            func_01B26240(&work.release[1]);
-            work.release[2] = &trail->scale;
-            func_01B26338(&work.release[2]);
-            work.release[3] = &trail->scale;
-            func_01B26240(&work.release[3]);
-            work.release[4] = &trail->rotation;
-            func_01B27968(&work.release[4]);
-            work.release[5] = &trail->rotation;
-            func_01B278C0(&work.release[5]);
-            work.release[6] = &trail->transform;
-            func_01B28DB8(&work.release[6]);
-            work.release[7] = &trail->transform;
-            func_01B28D10(&work.release[7]);
-            work.release[8] = task->handle;
-            func_01B2CCF0(&work.release[8]);
-            work.release[9] = task->handle;
-            func_01B2CCC8(&work.release[9]);
+            call_func_01B26338(&trail->position);
+            call_func_01B26240(&trail->position);
+            call_func_01B26338(&trail->scale);
+            call_func_01B26240(&trail->scale);
+            call_func_01B27968(&trail->rotation);
+            call_func_01B278C0(&trail->rotation);
+            call_func_01B28DB8(&trail->transform);
+            call_func_01B28D10(&trail->transform);
+            call_func_01B2CCF0(task->handle);
+            call_func_01B2CCC8(task->handle);
             trail->state = 0x2000;
         }
         break;
