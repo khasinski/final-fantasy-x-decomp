@@ -373,7 +373,7 @@ void ovl_09614_d248(EffectControllerArg *arg)
     ColorTransition *p4a30 = &D_01B04A30;
     /* DEBT(REG): The original keeps this translation in s3 for the whole function; unpinned,
      * global allocation trades it with the shared high half of the vector pool address. */
-    register SceneTranslation *p4cd0 __asm__("$19") = &D_01B04C80[1];
+    SceneTranslation *p4cd0 = &D_01B04C80[1];
     Node30 *p4f70 = &D_01B04DC0[9];
     ComponentTransformNode *p5600 = &D_01B05210[3];
 
