@@ -783,6 +783,7 @@ int UPDATE_FORMATION_SCENE(void)
             int i;
             float *n;
             Position (*paths)[3];
+            Trail *trail;
             SCENE_STORM_STARTED = 1;
             SCENE_RESET_SPRITES();
             formationCenter[1] = -1000;
@@ -791,7 +792,8 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(SCENE_FORMATION_EFFECT);
             resetParticle(SCENE_FORMATION_PARTICLES);
             SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
-            for (i = 0, n = SCENE_STORM_DIRS[0], paths = SCENE_STORM_PATHS; i < 3; i++, n += 4) {
+            for (i = 0, n = SCENE_STORM_DIRS[0], trail = SCENE_TRAILS, paths = SCENE_STORM_PATHS; i < 3;
+                 trail++, n += 4, i++) {
                 Position *path;
                 Actor *a = &SCENE_PARTY[i];
                 float x, y, z;
@@ -803,16 +805,14 @@ int UPDATE_FORMATION_SCENE(void)
                 x = a->transform.coordinates[0];
                 y = a->transform.coordinates[1];
                 z = a->transform.coordinates[2];
-                SCENE_TRAILS[i].position = a->transform.position;
+                trail->position = a->transform.position;
                 path[0][0] = x * 8;
                 path[0][2] = z * 8;
                 path[1][0] = x * 4;
                 path[1][2] = z * 4;
                 path[2][0] = x + n[0] * 10;
-                path[2][1] = y;
+                path[2][1] = path[1][1] = path[0][1] = y;
                 path[2][2] = z + n[2] * 10;
-                path[0][1] = y;
-                path[1][1] = y;
                 SCENE_START_SPRITE(&SCENE_SPRITES[i], path, 3, 20, 0, 0, SCENE_FORMATION_TEXTURE,
                                    SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 8, 2, -0.2f, 0.04f);
             }
