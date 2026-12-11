@@ -1,6 +1,6 @@
 /* Draw a trail along four recorded positions, interpolating sprites at decreasing intervals. */
 #include "vu0.h"
-#include "../../position_trail.h"
+#include "position_trail.h"
 
 typedef float Vector[4];
 typedef struct {
@@ -71,7 +71,6 @@ void func_01B1B290(PositionTrailTask *task)
         if (trail->frame < 2)
             return;
         {
-            float *color = work.color;
             float fade;
             work.color[0] = 128;
             work.color[1] = 110;
@@ -83,11 +82,9 @@ void func_01B1B290(PositionTrailTask *task)
             work.current[3] = 0;
 
             copies = 16;
-            /* DEBT(ORDER): Keep copies live across this point. */
-            __asm__("" : "+r"(copies));
             scale = 1.0f;
             fade = 0.046666667f;
-            func_002DD038(work.previous, color, work.current);
+            func_002DD038(work.previous, work.color, work.current);
             history = trail->history;
             spacing = scale;
             remaining = spacing;
@@ -115,7 +112,6 @@ void func_01B1B290(PositionTrailTask *task)
             length = distance;
 
             for (;;) {
-
                 VU0_KE_FTOI0_SB4(work.draw.color, work.color);
                 VU0_KE_SCALE_XYZ(work.matrix[0], work.basis[0], scale);
                 VU0_KE_SCALE_XYZ(work.matrix[1], work.basis[1], scale);
@@ -133,8 +129,7 @@ void func_01B1B290(PositionTrailTask *task)
                     return;
                 for (;;) {
                     if (spacing <= distance) {
-                        float q = remaining / length;
-                        VU0_KE_SCALE_XYZW(work.current, work.difference, q);
+                        VU0_KE_SCALE_XYZW(work.current, work.difference, remaining / length);
                         VU0_KE_ADD_XYZW(work.current, work.previous, work.current);
                         remaining += spacing;
                         distance -= spacing;
@@ -149,7 +144,8 @@ void func_01B1B290(PositionTrailTask *task)
                     if (index == stop)
                         return;
                     VU0_KE_COPY_XYZW(work.previous, work.next);
-                    VU0_KE_COPY_XYZW(work.next, history[index]);
+                    /* DEBT(TYPE): retail forms this address as an integer sum with the scaled index first. */
+                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (u32)history));
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
                     remaining -= length;
                     length = VU0_KE_LENGTH_XYZ(work.difference);
