@@ -126,6 +126,7 @@ void func_01B16A18(void *);
 
 DEF_CALL1(func_01B16A18)
 DEF_CALL2(func_01B0BAC0)
+static __inline__ void call_func_01B0BAC0_r(void *a, void *b) { void *m[2]; m[1] = b; m[0] = a; func_01B0BAC0(m); }
 DEF_CALL2(func_01B10348)
 #define call_r_func_01B10348 call_func_01B10348_r
 static __inline__ void call_func_01B10348_r(void *a, void *b) { void *m[2]; m[1] = b; m[0] = a; func_01B10348(m); }
@@ -205,12 +206,12 @@ s32 func_01B06F20(void)
     func_001B6790(D_01B00680, D_01B00FB0);
     D_01B00FB0[3] = 1.0f;
 
-    call_func_01B10348_r(&D_01B00F80, &D_01B00A78);
+    call_func_01B10348(&D_01B00F80, &D_01B00A78);
     func_002DD0B0(D_01B00F80.v20, D_01B00FB0);
     D_01B00F80.v20[1] = D_01B00688;
     D_01B00FF0 = func_001B4E58(D_01B00680);
 
-    call_func_01B10348(&D_01B00CB0, &D_01B00A78);
+    call_func_01B10348_r(&D_01B00CB0, &D_01B00A78);
     calc_center(D_01B00CB0.v20);
 
     call_func_01B10EB0(&D_01B00B30, &D_01B00A78);
