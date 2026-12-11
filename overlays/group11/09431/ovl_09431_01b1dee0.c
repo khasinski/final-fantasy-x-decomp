@@ -1,7 +1,6 @@
 /* Scene controller at 0x01B1DEE0. The sequence starts the child effects, waits for
  * their frame thresholds, emits an effect at the selected targets' mean position
  * and releases the scene when its final child reaches state 20000.
- * Unmatched. The setup and target-center blocks still differ in register allocation.
  */
 #include "vector_ops.h"
 typedef struct {
@@ -29,35 +28,22 @@ typedef struct {
     void *task;
     SceneController *work;
 } Task;
+
+/* Fade target driven by func_01B25668 (fade in) and func_01B25748 (fade out). */
 typedef struct {
-    float targetPosition[4];
-    float offsetSum[4];
-    float origin[4];
-} TargetParameters;
-typedef union {
-    void *p[12];
-    struct {
-        void *object;
-        void *parent;
-        int targetSelector;
-        u8 flags;
-    } sceneInit;
-    struct {
-        void *prefix[4];
-        void *object, *parent;
-        int targetSelector;
-        void *context;
-        u8 flags;
-    } groupInit;
-    TargetParameters targets;
-    struct {
-        void *fade;
-        void *parent;
-        float rate;
-        float end;
-    } fade;
-} Parameters;
-extern u8 D_01B00B08[], D_01B00B28[], D_01B00B50[], D_01B00C10[], D_01B008E0[], D_01B00740[];
+    u8 pad00[0x30];
+    float level30;
+    float level34;
+    float level38;
+    u8 pad3C[0x24];
+    float level60;
+    float level64;
+    float level68;
+    float level6C;
+} FadeTarget;
+
+extern u8 D_01B00B08[], D_01B00B28[], D_01B00C10[], D_01B008E0[], D_01B00740[];
+extern FadeTarget D_01B00B50;
 extern float D_01B00870[4];
 extern int D_01B00730;
 extern void *D_01B00640;
@@ -160,32 +146,32 @@ static __inline__ void call_func_01B2B428(void *a, void *b, void *c, void *d, vo
     func_01B2B428(m);
 }
 
-static __inline__ void fade_in(u8 *fade, float rate, float value)
+static __inline__ void fade_in(FadeTarget *fade, float rate, float value)
 {
     FadeMsg m;
-    FIELD(float, fade, 0x6c) = value;
-    FIELD(float, fade, 0x68) = value;
-    FIELD(float, fade, 0x64) = value;
-    FIELD(float, fade, 0x60) = value;
-    FIELD(float, fade, 0x38) = value;
-    FIELD(float, fade, 0x34) = value;
-    FIELD(float, fade, 0x30) = value;
+    fade->level6C = value;
+    fade->level68 = value;
+    fade->level64 = value;
+    fade->level60 = value;
+    fade->level38 = value;
+    fade->level34 = value;
+    fade->level30 = value;
     m.fade = fade;
     m.rate = rate;
     m.parent = 0;
     func_01B25668(&m);
 }
 
-static __inline__ void fade_out(u8 *fade, float rate, float value)
+static __inline__ void fade_out(FadeTarget *fade, float rate, float value)
 {
     FadeMsg m;
-    FIELD(float, fade, 0x6c) = value;
-    FIELD(float, fade, 0x68) = value;
-    FIELD(float, fade, 0x64) = value;
-    FIELD(float, fade, 0x60) = value;
-    FIELD(float, fade, 0x38) = value;
-    FIELD(float, fade, 0x34) = value;
-    FIELD(float, fade, 0x30) = value;
+    fade->level6C = value;
+    fade->level68 = value;
+    fade->level64 = value;
+    fade->level60 = value;
+    fade->level38 = value;
+    fade->level34 = value;
+    fade->level30 = value;
     m.fade = fade;
     m.rate = rate;
     m.end = value;
@@ -216,13 +202,8 @@ static __inline__ void calc_center(float *dst)
         }
     }
     {
-        union { float f; int i; } inv;
-        inv.f = 1.0f / n;
-        VU0_LQC2(31, 0, sum);
-        VU0_LQC2(29, 0, pos);
-        VU0_QMTC2(30, inv.i);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, pos);
+        float inv = 1.0f / n;
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
     }
     OVL_VEC3_OP("vadd", dst, origin, pos);
     dst[3] = 1.0f;
@@ -235,12 +216,12 @@ void func_01B1DEE0(Task *task)
 loop:
     switch (w->state) {
     case 0: {
-        u8 *fade;
+        FadeTarget *fade;
         start_scene(D_01B00C10, D_01B00B08);
         start_group(w->actor, D_01B00B08);
         call_func_01B1ECC0(w->motion, D_01B00B28);
-        call_func_01B25538(D_01B00B50, D_01B00B28);
-        fade = D_01B00B50;
+        call_func_01B25538(&D_01B00B50, D_01B00B28);
+        fade = &D_01B00B50;
         fade_in(fade, 0.03f, 0.5f);
         call_func_01B266C0(w->texture, D_01B00B08, FIELD(void *, D_01B00C10, 0x58), (void *)0x70);
         call_func_01B2B428(w->emitter, D_01B00B08, D_01B008E0, w->texture, D_01B00640, 0);
@@ -279,7 +260,7 @@ loop:
         break;
     case 21:
         if (w->releaseDelay <= 0) {
-            fade_out(D_01B00B50, 0.02f, 1.0f);
+            fade_out(&D_01B00B50, 0.02f, 1.0f);
             w->state = 10000;
             goto loop;
         }

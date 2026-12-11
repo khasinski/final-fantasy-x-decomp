@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--pcsx2", type=Path, default=Path("/Applications/PCSX2.app/Contents/MacOS/PCSX2"))
     parser.add_argument("--control", action="store_true")
     args = parser.parse_args()
-    source = (ROOT / "overlays/wip/09431/ovl_09431_target_scene.c").read_text()
+    source = (ROOT / "overlays/group11/09431/ovl_09431_01b1dee0.c").read_text()
     types, source = source.split("extern u8 D_01B00B08", 1)
     source = ("extern u8 D_01B00B08" + source).replace("func_01B1DEE0(", "SCENE(")
     header = types + "\n#define SCENE func_01B1DEE0\n"
