@@ -1040,7 +1040,7 @@ retry:
             ((AnimationNodeInit *)&m60.h)->resource = D_01B1D5EC;
             ((AnimationNodeInit *)command)->object = &D_01B061D0[0];
             p4cd0->translation[1] = 2.5f;
-            D_01B04DC0[1].vector[3] = 0.1225f;
+            D_01B04DC0[1].vector[3] = 0.122499995f;
             ((AnimationNodeInit *)&m60.h)->parent = D_01B00FB0;
             ((AnimationNodeInit *)&m60.h)->transform = &D_01B05210[0];
             ((AnimationNodeInit *)&m60.h)->data = D_01B1D5C0;
