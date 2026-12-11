@@ -226,6 +226,9 @@ void func_01B0C000(ArgC000 *arg)
     AnimationNode *p8fb0 = &D_01B08CB0[3];
     AnimationNode *p90b0 = &D_01B08CB0[4];
     AnimationNode *p91b0 = &D_01B08CB0[5];
+    u8 *p5440 = D_01B05440;
+    u8 *p860 = D_01B00860;
+    u8 *p8b0 = D_01B008B0;
     struct Pool *pool70 = &D_01B00D70;
     struct Pool *pool1fd0 = &D_01B01FD0;
     u8 *p6df0 = D_01B06DF0;
@@ -267,7 +270,7 @@ retry:
         func_01B149F0(m);
         m->p.p4 = &D_01B00CF0;
         m50.p.p0 = p6df0;
-        m50.p.p8 = D_01B05440;
+        m50.p.p8 = p5440;
         func_01B0DE30(m);
         {
             TransformNodeInit *message = &m50.m60.message;
@@ -311,7 +314,7 @@ retry:
         m50.particle.p4C = p5230;
         m50.particle.p44 = p7130;
         m50.particle.pool = pool70;
-        m50.particle.p40 = D_01B00860;
+        m50.particle.p40 = p860;
         m50.particle.p48 = p6bd0;
         func_01B0F7F8(&m->particle);
         m50.particle.node = p5180;
@@ -319,7 +322,7 @@ retry:
         m50.particle.p44 = p7130;
         m->particle.parent = &D_01B00D30;
         m50.particle.pool = pool1fd0;
-        m50.particle.p40 = D_01B008B0;
+        m50.particle.p40 = p8b0;
         m50.particle.p48 = p6bd0;
         func_01B0F7F8(&m->particle);
         m->tracker.parent = &D_01B00D30;
