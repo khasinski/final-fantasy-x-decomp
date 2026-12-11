@@ -1158,8 +1158,8 @@ int UPDATE_FORMATION_SCENE(void)
         }
         if (!D_006A3BC4) {
             if ((s16)SCENE_SPARKS_FRAME < 60) {
-                int i;
-                for (i = 0; i < 16; i++) {
+                int n = 16;
+                while (n--) {
                     Spark *s = SCENE_ALLOCATE_SPARK();
                     if (!s)
                         break;
