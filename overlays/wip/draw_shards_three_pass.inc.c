@@ -231,8 +231,8 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     p = (ShardQword *)0x70000010;
     group = (OmdPrimH *)((u8 *)mesh + mesh->pa);
     vertices = (u8 *)mesh + mesh->va;
-    otherGroup = (OmdPrimH *)((u8 *)overlayMesh + overlayMesh->pa);
     normals = (s16(*)[3])((u8 *)mesh + mesh->na);
+    otherGroup = (OmdPrimH *)((u8 *)overlayMesh + overlayMesh->pa);
     multiply_matrix(transform, camera, model);
     multiply_matrix(transform, screen, transform);
     VU0_LOAD_MATRIX_ROWS(transform);
