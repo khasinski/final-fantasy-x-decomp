@@ -91,8 +91,8 @@ extern void func_01B050F8(Vec *, Vec *, int);
                      : "memory")
 
 #define WRITE_VERTEX(vf, k)                                                                        \
-    st[0] = tri->uv[k][0] * (1.0f / 4096.0f);                                                      \
-    st[1] = tri->uv[k][1] * (1.0f / 4096.0f);                                                      \
+    st[0] = tri->uv[k][0] * scale;                                                      \
+    st[1] = tri->uv[k][1] * scale;                                                      \
     CORNER_STQ(vf);                                                                                \
     p++;                                                                                           \
     CORNER_LIGHT(normals[tri->normal[k]]);                                                         \
@@ -110,6 +110,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     Qword *p;
     Qword *pkt;
     int full;
+    float scale;
     int opacity;
     int bank = 0;
     int j, k, info, cnt, left, next;
@@ -147,9 +148,10 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
         }
     }
 
+    scale = 1.0f / 4096.0f;
     ch = func_002DB6D8(2);
-    info = 0;
     cnt = 0;
+    info = 0;
     func_01B0A440(screen, camera);
     func_01B0A5F0(lighting);
     full = 128;
@@ -188,10 +190,14 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     multiply_matrix(transform, lighting, transform);
     LOAD_ROWS3(9, 10, 11, transform);
     for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
-        ((Qword *)0x70000020)->d[0] = ((u64)grp->tex0[1] << 32) | grp->tex0[0];
-        ((Qword *)0x70000020)->d[1] = 6;
-        ((Qword *)0x70000030)->d[0] = ((u64)grp->alpha[1] << 32) | grp->alpha[0];
-        ((Qword *)0x70000030)->d[1] = 0x42;
+        {
+            Qword *q = (Qword *)0x70000020;
+            q->d[0] = ((u64)grp->tex0[1] << 32) | grp->tex0[0];
+            q->d[1] = 6;
+            q = (Qword *)0x70000030;
+            q->d[0] = ((u64)grp->alpha[1] << 32) | grp->alpha[0];
+            q->d[1] = 0x42;
+        }
         tri = (Triangle *)(grp + 1);
         func_002DA610(0, 0);
         func_002DBA28(ch, 0xF0000000);
