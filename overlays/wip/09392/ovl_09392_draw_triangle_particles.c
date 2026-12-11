@@ -111,10 +111,22 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     Qword *p;
     Qword *pkt;
     int i, k, next;
+    unsigned long tex;
+    u32 bank, tag;
     void *ch;
     Vertex *vertices;
     int left, info, cnt, drawn;
 
+    {
+        /* DEBT(FAKE): a dead cycle that flow deletes; its insns size the GCSE hash table. */
+        int d1, d2, d3, d4, d5, d6;
+        d1 = d2 ^ alpha;
+        d2 = d1 + alpha;
+        d3 = d4 ^ alpha;
+        d4 = d3 + alpha;
+        d5 = d6 ^ alpha;
+        d6 = d5 + alpha;
+    }
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -171,8 +183,11 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     multiply_matrix(combined, screen, combined);
     LOAD_PROJECTION(combined);
     for (left = mesh->count; left > 0; left -= grp->count, grp = (Group *)tri) {
-        ((Qword *)0x70000020)->d[0] = ((unsigned long)grp->tex0[1] << 32) | grp->tex0[0];
+        bank = 0x70000100;
+        tag = 0x700000C8;
+        tex = ((unsigned long)grp->tex0[1] << 32) | grp->tex0[0];
         ((Qword *)0x70000020)->d[1] = 6;
+        ((Qword *)0x70000020)->d[0] = tex;
         tri = (Triangle *)(grp + 1);
         func_002DA610(0, 0);
         func_002DBA28(ch, 0xF0000000);
@@ -211,10 +226,10 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 func_002DA610(0, 0);
                 func_002DBA28(ch, (u32)pkt | 0x80000000);
                 info ^= 1;
-                p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                p = (Qword *)(info == 0 ? bank : 0x70002100);
                 pkt = p;
                 p->q = 0;
-                p->w[0] = 0x700000C8;
+                p->w[0] = tag;
                 cnt = 0;
                 p++;
                 drawn += 20;
@@ -225,13 +240,13 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
             pkt->w[0] = (cnt * 10) | 0x70000000;
             info ^= 1;
             drawn += cnt;
-            p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+            p = (Qword *)(info == 0 ? bank : 0x70002100);
             cnt = 0;
             func_002DA610(0, 0);
             func_002DBA28(ch, (u32)pkt | 0x80000000);
             pkt = p;
             p->q = 0;
-            p->w[0] = 0x700000C8;
+            p->w[0] = tag;
             p++;
         }
     }
