@@ -63,11 +63,12 @@ static inline void transform(Vec out, Matrix m, Vec in, int project)
     }
 }
 
-/* STQ: the texture coordinates divided by the clip w. */
-static inline void stq(Qword *out, Vec st, float w)
+/* STQ: the texture coordinates divided by the clip w; returns the next quadword. */
+static inline Qword *stq(Qword *out, Vec st, float w)
 {
     __asm__ volatile("lqc2 $vf1, 0(%1)\n\tqmtc2 %2, $vf2\n\tvdiv Q,$vf0w,$vf2x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q\n\tsqc2 $vf1, 0(%0)"
                      : : "r"(out), "r"(st), "r"(w) : "memory");
+    return out + 1;
 }
 
 static inline void copy_qword(void *dst, void *src)
@@ -87,8 +88,7 @@ static inline void copy_qword(void *dst, void *src)
         transform(projected[k], matrix, position, 1);                                              \
         st[0] = face->uv[k][0] * (1.f / 4096.f);                                                   \
         st[1] = face->uv[k][1] * (1.f / 4096.f);                                                   \
-        stq(p, st, projected[k][3]);                                                               \
-        p++;                                                                                       \
+        p = stq(p, st, projected[k][3]);                                                           \
         /* XYZ are signed 12-bit fixed-point normals. */                                           \
         normal[0] = normals[face->normal[k]].x * (1.f / 4096.f);                                   \
         normal[1] = normals[face->normal[k]].y * (1.f / 4096.f);                                   \
@@ -98,15 +98,13 @@ static inline void copy_qword(void *dst, void *src)
         st[1] = (*externalUV)[1];                                                                  \
         externalUV++;                                                                              \
         st[2] = 1;                                                                                 \
-        stq(map, st, projected[k][3]);                                                             \
-        map++;                                                                                     \
+        map = stq(map, st, projected[k][3]);                                                       \
         transform(st, env, normal, 0);                                                             \
         st[0] = (st[0] + 1.f) * .5f;                                                               \
         st[1] = (st[1] + 1.f) * .5f;                                                               \
         st[2] = 1;                                                                                 \
         stq(reflection, st, projected[k][3]);                                                      \
         reflection++;                                                                              \
-        full = 128;                                                                                \
         p->w[0] = face->color[k][0];                                                               \
         p->w[1] = face->color[k][1];                                                               \
         p->w[2] = face->color[k][2];                                                               \
@@ -228,6 +226,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 reflection++;
                 reflection->d[0] = *op_oef2_a_get(TEXTURES, 2, 14);
                 reflection++;
+                full = 128;
                 VERTEX(0)
                 VERTEX(1)
                 VERTEX(2)
