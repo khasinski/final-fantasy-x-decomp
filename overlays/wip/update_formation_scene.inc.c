@@ -777,7 +777,11 @@ int UPDATE_FORMATION_SCENE(void)
                     SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
                                        0.5f);
                     {
-                        Actor *b = i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0];
+                        Actor *b;
+                        if (i >= 2)
+                            b = SCENE_PARTY;
+                        else
+                            b = &SCENE_PARTY[i + 1];
                         func_002DD038(delta, b->transform.coordinates, a->transform.coordinates);
                         SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
                         SCENE_BEAM(a->transform.coordinates, b->transform.coordinates, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
