@@ -80,7 +80,7 @@ void UPDATE_SHARDS(void)
     func_002DD128(identity);
     world[3][3] = 1.f;
     s = w->shards;
-    for (i = 99; i >= 0; i--, s++) {
+    for (i = 99; i >= 0; s++, i--) {
         int c2, c1, alpha;
         struct OmdH *mesh, *pass;
         c1 = s->color1;
