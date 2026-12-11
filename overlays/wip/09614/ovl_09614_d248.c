@@ -436,8 +436,8 @@ retry:
             Node30 *p4dc0 = base - 9;
             Node30 *p4df0 = base - 8;
             Rot30 *rot = &D_01B051B0;
-            SceneTranslation *t0 = &D_01B04C80[0];
             ComponentTransformNode *x4 = &D_01B05210[4];
+            SceneTranslation *t0 = &D_01B04C80[0];
             MsgU *c = &m60.h;
             /* The record area starts 0x10 bytes into the shared message buffer. */
             c = (MsgU *)((u8 *)c + 0x10);
