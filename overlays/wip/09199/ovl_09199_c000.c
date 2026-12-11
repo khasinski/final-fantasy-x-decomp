@@ -543,9 +543,9 @@ retry:
             p7300->vec20[3] = 0.048f;
             func_01B16D98(&m->transform);
             m->animation.object = p8eb0;
-            m->animation.parent = &D_01B00D30;
-            m->animation.transform = p7a50;
-            m->animation.resource = D_01B1C15C;
+            m50.animation.parent = &D_01B00D30;
+            m50.animation.transform = p7a50;
+            m50.animation.resource = D_01B1C15C;
             m->animation.data = D_01B1C130;
             m->animation.index = 2;
             func_01B19D70(&m->animation);
@@ -879,13 +879,13 @@ retry:
         D_01B09DC0.state = 10000;
         D_01B09BC8.state = 10000;
         D_01B09DF8.state = 10000;
-        p6d30->factors[3] = 1.0f;
         p6d30->factors[2] = 1.0f;
         p6d30->factors[1] = 1.0f;
         p6d30->factors[0] = 1.0f;
         p6d30->color[2] = 1.0f;
         p6d30->color[1] = 1.0f;
         p6d30->color[0] = 1.0f;
+        p6d30->factors[3] = 1.0f;
         m50.lightFade.fade.object = p6d30;
         m50.lightFade.fade.mode = 0;
         m->lightFade.fade.rate = 0.1f;
