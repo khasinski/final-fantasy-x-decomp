@@ -80,33 +80,40 @@ extern void func_01B04320(Vec *, Vec *, int);
 /* Tier 1.5: one corner of both passes: the environment STQ and the shade of the first pass, the normal STQ of the
  * second pass (the lit normal is in vf18, the projected corner in vf<vf>). */
 #define ENV_CORNER(vf, vertex)                                                                     \
-    __asm__ volatile("lqc2 $vf31, 0(%2)\n\t"                                                       \
-                     "vmulax.xyzw ACC, $vf5, $vf31x\n\tvmadday.xyzw ACC, $vf6, $vf31y\n\t"         \
-                     "vmaddaz.xyzw ACC, $vf7, $vf31z\n\tvmaddw.xyzw $vf30, $vf8, $vf31w\n\t"       \
-                     "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\t"            \
-                     "vsub.xyz $vf30, $vf30, $vf17\n\tsqc2 $vf30, 0(%1)\n\t"                       \
-                     "lqc2 $vf31, 0(%1)\n\tvmul.xyz $vf30, $vf31, $vf31\n\t"                       \
-                     "vaddy.x $vf30, $vf30, $vf30y\n\tvaddz.x $vf30, $vf30, $vf30z\n\t"            \
-                     "vsqrt Q, $vf30x\n\tvwaitq\n\tvaddq.x $vf30, $vf0, Q\n\t"                      \
-                     "vdiv Q, $vf0w, $vf30x\n\tvwaitq\n\tvmulq.xyz $vf29, $vf31, Q\n\t"             \
-                     "sqc2 $vf29, 0(%1)\n\tlqc2 $vf31, 0(%1)\n\t"                                  \
-                     "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf16\n\t"            \
-                     "vadd.z $vf31, $vf0, $vf25\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\t"        \
-                     "sqc2 $vf31, 0(%0)\n\t"                                                       \
-                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"        \
-                     "vmaddz.xyzw $vf31, $vf11, $vf18z\n\tvmul.xyz $vf30, $vf31, $vf31\n\t"        \
-                     "vaddy.x $vf30, $vf30, $vf30y\n\tvsqrt Q, $vf30x\n\tvwaitq\n\t"               \
-                     "vaddq.w $vf30, $vf21, Q\n\tvsub.w $vf31, $vf0, $vf30\n\t"                    \
-                     "vadd.xyz $vf31, $vf0, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf19\n\t"            \
-                     "vmaxx.xyzw $vf31, $vf31, $vf0x\n\tvminii.xyzw $vf31, $vf31, I\n\t"           \
-                     "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 16(%0)\n\t"                          \
-                     "vmulax.xyzw ACC, $vf12, $vf18x\n\tvmadday.xyzw ACC, $vf13, $vf18y\n\t"       \
-                     "vmaddaz.xyzw ACC, $vf14, $vf18z\n\tvmaddw.xyzw $vf31, $vf15, $vf18w\n\t"     \
-                     "vmul.xyz $vf31, $vf31, $vf31\n\tvadd.xy $vf30, $vf31, $vf25\n\t"             \
-                     "vmul.xyzw $vf30, $vf30, $vf26\n\tvadd.z $vf30, $vf0, $vf25\n\t"              \
-                     "vmulw.xyz $vf30, $vf30, $vf" #vf "w\n\tsqc2 $vf30, 160(%0)"                  \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t"                                                      \
+                     "vmulax.xyzw ACC, $vf5, $vf31x\n\tvmadday.xyzw ACC, $vf6, $vf31y\n\t"        \
+                     "vmaddaz.xyzw ACC, $vf7, $vf31z\n\tvmaddw.xyzw $vf30, $vf8, $vf31w\n\t"      \
+                     "vdiv Q, $vf0w, $vf30w\n\tvwaitq\n\tvmulq.xyz $vf30, $vf30, Q\n\t"           \
+                     "vsub.xyz $vf30, $vf30, $vf17\n\tsqc2 $vf30, 0(%0)"                           \
                      :                                                                             \
-                     : "r"(p), "r"(tmp), "r"(vertex)                                               \
+                     : "r"(tmp), "r"(vertex)                                                       \
+                     : "memory");                                                                  \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmul.xyz $vf30, $vf31, $vf31\n\t"                      \
+                     "vaddy.x $vf30, $vf30, $vf30y\n\tvaddz.x $vf30, $vf30, $vf30z\n\t"           \
+                     "vsqrt Q, $vf30x\n\tvwaitq\n\tvaddq.x $vf30, $vf0, Q\n\t"                     \
+                     "vdiv Q, $vf0w, $vf30x\n\tvwaitq\n\tvmulq.xyz $vf29, $vf31, Q\n\t"            \
+                     "sqc2 $vf29, 0(%0)"                                                           \
+                     :                                                                             \
+                     : "r"(tmp)                                                                    \
+                     : "memory");                                                                  \
+    __asm__ volatile("lqc2 $vf31, 0(%1)\n\t"                                                      \
+                     "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf16\n\t"           \
+                     "vadd.z $vf31, $vf0, $vf25\n\tvmulw.xyz $vf31, $vf31, $vf" #vf "w\n\t"       \
+                     "sqc2 $vf31, 0(%0)\n\t"                                                      \
+                     "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"       \
+                     "vmaddz.xyzw $vf31, $vf11, $vf18z\n\tvmul.xyz $vf30, $vf31, $vf31\n\t"       \
+                     "vaddy.x $vf30, $vf30, $vf30y\n\tvsqrt Q, $vf30x\n\tvwaitq\n\t"              \
+                     "vaddq.w $vf30, $vf21, Q\n\tvsub.w $vf31, $vf0, $vf30\n\t"                   \
+                     "vadd.xyz $vf31, $vf0, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf19\n\t"           \
+                     "vmaxx.xyzw $vf31, $vf31, $vf0x\n\tvminii.xyzw $vf31, $vf31, I\n\t"          \
+                     "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 16(%0)\n\t"                         \
+                     "vmulax.xyzw ACC, $vf12, $vf18x\n\tvmadday.xyzw ACC, $vf13, $vf18y\n\t"      \
+                     "vmaddaz.xyzw ACC, $vf14, $vf18z\n\tvmaddw.xyzw $vf31, $vf15, $vf18w\n\t"    \
+                     "vmul.xyz $vf31, $vf31, $vf31\n\tvadd.xy $vf30, $vf31, $vf25\n\t"            \
+                     "vmul.xyzw $vf30, $vf30, $vf26\n\tvadd.z $vf30, $vf0, $vf25\n\t"             \
+                     "vmulw.xyz $vf30, $vf30, $vf" #vf "w\n\tsqc2 $vf30, 160(%0)"                 \
+                     :                                                                             \
+                     : "r"(p), "r"(tmp)                                                            \
                      : "memory")
 
 /* Tier 1.5: XYZF2 of one corner into both passes. */
@@ -275,7 +282,8 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
         tri = (Triangle *)(grp + 1);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
-                FACE_NORMAL(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
+                FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
+                            tri->vertex[2] * 16 + (u32)projected);
                 if (normal[2] > 0.0f) {
                     continue;
                 }
