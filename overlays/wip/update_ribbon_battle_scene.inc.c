@@ -470,8 +470,8 @@ again:
                 closePass(m52);
             }
             w->phaseTime = 0.0f;
-            w->state = 30;
             w->frame = 0;
+            w->state = 30;
         }
         break;
 
