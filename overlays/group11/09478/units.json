@@ -880,5 +880,32 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09478_01b04360.c",
+    "containers": [
+      9478
+    ],
+    "text_start": "0x01B04360",
+    "text_end": "0x01B04F74",
+    "functions": 1,
+    "discovered_code_bytes": 3092,
+    "syms": {
+      "D_01B167A0": "0x01B167A0",
+      "func_01B0A440": "0x01B0A440",
+      "func_01B04320": "0x01B04320"
+    },
+    "container_layouts": [
+      {
+        "cid": 9478,
+        "text_start": "0x01B04360",
+        "text_end": "0x01B04F74",
+        "syms": {
+          "D_01B167A0": "0x01B167A0",
+          "func_01B0A440": "0x01B0A440",
+          "func_01B04320": "0x01B04320"
+        }
+      }
+    ]
   }
 ]

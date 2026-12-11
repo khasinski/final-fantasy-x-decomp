@@ -143,7 +143,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     u64 tex;
     int j, k, left, info, cnt, next;
     int bank = 0;
-    float *row2 = model[2], *origin = model[3];
+    float *row2, *origin;
     Submesh *sub;
     Group *grp;
     Triangle *tri;
@@ -176,6 +176,9 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */
     for (; bank < 2; bank = next) {
+        /* Loop-invariant: hoisted out of the prefill loop, after the second model row. */
+        row2 = model[2];
+        origin = model[3];
         next = bank + 1;
         p = (Qword *)((bank & 1) == 0 ? 0x70000000 : 0x70002000);
         p->q = 0;
