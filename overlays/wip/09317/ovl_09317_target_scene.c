@@ -142,9 +142,9 @@ static __inline__ void start_effect(void *effect, void *parent, void *emitter, v
 {
     Word m[6];
     m[0].p = effect;
-    m[1].p = parent;
-    m[2].p = emitter;
     m[3].p = a;
+    m[2].p = emitter;
+    m[1].p = parent;
     m[4].p = b;
     m[5].i = c;
     func_01B0CAD0(m);
@@ -184,8 +184,8 @@ static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 hol
 static __inline__ void set_motion(void *actor, int first, int second)
 {
     Word m[3];
-    m[0].p = actor;
     m[1].i = first;
+    m[0].p = actor;
     m[2].i = second;
     func_01B06658(m);
 }
@@ -343,10 +343,12 @@ again:
         pos = &D_01B011E0[3];
         color = &D_01B011E0[0];
         e = &D_01B01420[0];
-        model = D_01B00FB0;
         effect = D_01B01C00;
+        model = D_01B00FB0;
         call_func_01B097E8(color, D_01B009A8);
-        color->v[0] = color->v[1] = color->v[2] = 1.f;
+        color->v[0] = 1.f;
+        color->v[1] = 1.f;
+        color->v[2] = 1.f;
         color->v[3] = .08f;
         call_func_01B0A970(e, D_01B009A8, D_01B00780, pos, model, color);
         e->active = 1;
