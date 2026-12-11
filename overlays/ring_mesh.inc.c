@@ -134,9 +134,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     g = rg->da;
     for (i = 0; i < 33; i++) {
         Vec4 *p = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
+        register float hz __asm__("$f1"); /* DEBT(REG): the band height lives in $f1 */
 
         a = (int)(ox - ang) & 0xFFF;
-        height = eff_sin_t[a] * (dr - t);
+        hz = dr - t;
+        hz = eff_sin_t[a] * hz;
         if (a < 0x800) {
             k = a / 2;
         } else {
@@ -144,12 +146,16 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         }
         k += 0x200;
         cs = eff_sin_t[k];
-        f = cs * cs;
-        VU0_SQRT(cs, f);
-        /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
-        __asm__ volatile("" : : "f"(cs));
+        {
+            register float sq __asm__("$f0"); /* DEBT(REG): the squared cosine is formed in $f0 */
+            register float root __asm__("$f12"); /* DEBT(REG): the unused root lands in $f12 */
+            sq = cs * cs;
+            VU0_SQRT(root, sq);
+            /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
+            __asm__ volatile("" : : "f"(root));
+        }
         for (j = 32; j >= 0; j--) {
-            p->z = height;
+            p->z = hz;
             p->w = 1.0f;
             p += 33;
         }
