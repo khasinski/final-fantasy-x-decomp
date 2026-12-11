@@ -206,12 +206,12 @@ void ovl_09114_b778(ArgB778 *update)
     void *mA0;
     s32 cntA4;
     SceneRotationNode *p51e0 = &D_01B05120[4];
-    P5Chr *p4af0 = &D_01B04AF0;
     SceneTranslation *p4d70 = &D_01B04C80[3];
     ComponentTransformNode *p5b40 = &D_01B05210[7];
     CameraTargetState *p43b0 = &D_01B043B0;
     Obj4280 *p4280 = &D_01B04280;
     ColorTransition *p4a90 = &D_01B04A90;
+    P5Chr *p4af0 = &D_01B04AF0;
     SceneVectorNode *p5060 = &D_01B04EB0[9];
     SceneTranslation *baseNode = p4d70 - 2;
     ComponentTransformNode *p5600 = &D_01B05210[3];
