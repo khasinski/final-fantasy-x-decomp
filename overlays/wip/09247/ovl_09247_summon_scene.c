@@ -283,10 +283,11 @@ static __inline__ void calc_center(float *dst)
     float origin[4];
     s32 i;
     s32 n;
-    float *p = pos;
+    float *p;
 
     n = 0;
     func_002DD0B0(origin, D_01B009A0);
+    p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
