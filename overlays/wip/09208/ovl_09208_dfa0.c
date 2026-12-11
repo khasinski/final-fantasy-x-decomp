@@ -385,9 +385,9 @@ dispatch:
         command.translation.object = translation1;
         command.translation.source = &characterTransform->node;
         func_01B17C60(&message->translation);
-        D_01B08F40[1].translation[0] = -0.55f;
-        D_01B08F40[1].translation[1] = 15.0f;
-        D_01B08F40[1].translation[2] = -0.1f;
+        translation1->translation[0] = -0.55f;
+        translation1->translation[1] = 15.0f;
+        translation1->translation[2] = -0.1f;
         message->linked.parent = &D_01B00CF0;
         command.linked.node = linked0;
         command.linked.source = node8c00;
