@@ -140,12 +140,19 @@ extern float func_001ACED8(void);
     graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 5, on); \
     graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 6, on); \
     graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 7, on)
-static inline void resetParticle(u8 *obj)
+/* The storm's spent ascent objects are freed through a real (inlined) call; every other reset is expanded in place. */
+static inline void freeParticle(u8 *obj)
 {
     D_006A3924 = SCENE_PARTICLE_ENV;
     _pppAllFreePObject(obj);
     *(u16 *)(obj + 0x1e) = 0;
 }
+#define resetParticle(obj) \
+    { \
+        D_006A3924 = SCENE_PARTICLE_ENV; \
+        _pppAllFreePObject(obj); \
+        *(u16 *)((u8 *)(obj) + 0x1e) = 0; \
+    }
 #define centerEffect(obj, effect, scale) \
     SCENE_START_EFFECT(obj, effect, 0, formationCenter[0], 0, 0, 0, 0, scale, scale, scale)
 
@@ -714,9 +721,9 @@ int UPDATE_FORMATION_SCENE(void)
             if (*(u16 *)(flash + 0x1e)) {
                 if (!SCENE_FLIGHT_ARMED)
                     func_00107428(SCENE_PARTY[1].model, 123, 0, (float *)(flash + 0x40));
-                else if (SCENE_FLIGHT_STEP >= 51)
+                else if (SCENE_FLIGHT_STEP >= 51) {
                     resetParticle(flash);
-                else
+                } else
                     op_spline_xyz(flash + 0x40, SCENE_FLIGHT_POINTS, SCENE_FLIGHT_SPLINE, 3,
                                   SCENE_FLIGHT_STEP++ / 50.0f);
                 *(float *)(SCENE_ASCENT_FLASH + 0x4c) = 1;
@@ -1019,7 +1026,7 @@ int UPDATE_FORMATION_SCENE(void)
                 } else if (SCENE_STORM_FRAME == 194) {
                     int i;
                     for (i = 0; i < 3; i++)
-                        resetParticle(SCENE_ASCENT_OBJECTS[i]);
+                        freeParticle(SCENE_ASCENT_OBJECTS[i]);
                     SCENE_RESET_SPRITES();
                 } else if (SCENE_STORM_FRAME == 274) {
                     func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
