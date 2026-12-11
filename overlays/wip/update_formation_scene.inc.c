@@ -210,10 +210,10 @@ typedef union {
 } FloatBits;
 static inline float sqrtBits(float x)
 {
-    FloatBits in, out;
-    in.f = x;
-    VU0_ABM_SQRT(out.bits, in.bits);
-    return out.f;
+    FloatBits v;
+    v.f = x;
+    VU0_ABM_SQRT(v.bits, v.bits);
+    return v.f;
 }
 extern s16 SCENE_GATHER_STARTED;
 extern int SCENE_GATHER_SOUND, SCENE_GATHER_EFFECTS[3];
@@ -576,8 +576,12 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_ASCENT_STARTED = 1;
             SCENE_START_SCRIPT(SCENE_ASCENT_SCRIPT);
             SCENE_RESET_PATH();
-            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++)
-                a->phase = a->age = 0;
+            {
+                int n;
+                Actor *p;
+                for (n = 0, p = SCENE_PARTY; n < 3; n++, p++)
+                    p->phase = p->age = 0;
+            }
             SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000, 72);
             SCENE_PARTY[0].transform.coordinates[1] = -275;
         }
