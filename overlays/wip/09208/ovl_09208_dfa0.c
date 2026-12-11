@@ -444,10 +444,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0xF) {
             func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00848, 5, 0));
-        advanceState:
-            frame = object->stateFrames;
-        incrementState:
-            object->state = (u32)(object->state + 1);
+            goto advanceState;
         }
         break;
     case 0xB:
@@ -891,11 +888,12 @@ dispatch:
             frame = 0;
             object->stateFrames = 0;
             object->state = (u32)(object->state + 1);
+            goto check3F;
         }
         break;
-
     case 0x3F:
         frame = object->stateFrames;
+    check3F:
         if (frame >= 0x1E) {
             SceneCommand *message = &command;
             message->color.repetitions = 1;
@@ -1000,7 +998,10 @@ dispatch:
             lighting->color[0] = 1.0f;
             command.lightThreshold.fade.mode = 0;
             func_01B16CE8(&message->lightThreshold);
-            goto advanceState;
+        advanceState:
+            frame = object->stateFrames;
+        incrementState:
+            object->state = (u32)(object->state + 1);
         }
         break;
     case 0x49:
