@@ -170,6 +170,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
 #define FACE_Z normal
 #endif
     int left, info;
+    int n;
 
     func_002DA610(0, 0);
     Ch_TextureLoadImage(chr, -1);
@@ -269,7 +270,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     cnt = 0;
     fog = (float *)((u8 *)func_001038F8() + 0xC0000);
     alpha = (float *)((u8 *)func_001038F8() + 0xF0000);
-    for (i = 0, entry = mesh->entries; i < mesh->count; entry++, i++) {
+    for (n = 0, entry = mesh->entries; n < mesh->count; entry++, n++) {
         sub = entry->submesh;
         grp = (Group *)((u8 *)sub + sub->group_offset);
         vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
