@@ -1293,8 +1293,12 @@ int UPDATE_FORMATION_SCENE(void)
         SCENE_UPDATE_SCENE();
         for (i = 0, a = SCENE_PARTY; i < 3; i++, a++)
             a->frame++;
-        for (i = 0, a = SCENE_TARGETS; i < SCENE_ACTOR_COUNT; i++, a++)
-            a->frame++;
+        {
+            Actor *t;
+            int n;
+            for (n = 0, t = SCENE_TARGETS; n < SCENE_ACTOR_COUNT; n++, t++)
+                t->frame++;
+        }
         SCENE_UPDATE_PARTICLES();
     }
     SCENE_DRAW_ACTORS(SCENE_PARTY, 3);
