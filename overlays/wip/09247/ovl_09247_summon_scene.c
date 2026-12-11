@@ -321,11 +321,11 @@ void func_01B02F90(Update *update)
     Group *group = &D_01B00DA0;
     ColorTransition *flash = &D_01B00C80;
     int i, j;
-    Rotation *rotation;
+    int *angle;
 
     switch (s->state) {
     case 0: {
-        int *angle;
+        Rotation *rotation;
         float *center;
         Entry *entries = (Entry *)group;
         Target *targets = (Target *)group;
@@ -334,9 +334,6 @@ void func_01B02F90(Update *update)
         start_actor(&D_01B01370, D_01B00C38, D_01B0085C, 0);
         func_01B02970(s->actorMotionTask, &D_01B01370);
         s->count = 0;
-        rotation = &s->rotation;
-        angle = s->rotation.angle;
-        center = s->center;
         for (i = 0; i < group->count; i++) {
             if ((&group->actors[i])->actor == D_01B0085C)
                 continue;
@@ -349,6 +346,9 @@ void func_01B02F90(Update *update)
             s->count = k + 1;
             s->selected[k] = &group->actors[i];
         }
+        rotation = &s->rotation;
+        angle = s->rotation.angle;
+        center = s->center;
         calc_center(center);
         s->center[3] = 1;
         s->center[1] = D_01B00864;
@@ -412,17 +412,18 @@ void func_01B02F90(Update *update)
         s->state = 22;
         /* fall through */
     case 22: {
+        Rotation *rotation;
         LitParticle *particle;
         void *effect;
         ResourceNode *sound;
         if (s->frame < 40)
             break;
+        for (i = 0; i < group->count; i++)
+            show_actor(&group->actors[i], 255);
         rotation = &s->rotation;
         particle = &s->particle;
         effect = s->effect;
         sound = &s->sound;
-        for (i = 0; i < group->count; i++)
-            show_actor(&group->actors[i], 255);
         show_actor(&D_01B01370, 255);
         start_actor_group(D_01B012D0, D_01B00C58, &D_01B01370, group, 255);
         for (i = 0; i < s->count; i++) {
