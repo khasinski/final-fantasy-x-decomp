@@ -97,8 +97,8 @@ static inline void load_vertex(Vertex *v) {
     }          
 #define LOAD_PROJECTION(m)                                                                                   \
     {                                                                                                        \
-        __asm__ volatile("lqc2 $vf10, 0(%0)\n\tlqc2 $vf11, 16(%0)\n\tlqc2 $vf12, 32(%0)\n\tlqc2 $vf13, 48(%0)" \
-                         : : "r"(m) : "memory");                                                     \
+        __asm__ volatile("lqc2 $vf10, 0(%0)\n\tlqc2 $vf11, 16(%0)" : : "r"(m) : "memory");                   \
+        __asm__ volatile("lqc2 $vf12, 32(%0)\n\tlqc2 $vf13, 48(%0)" : : "r"(m) : "memory");                  \
     }
 /* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
  * projected and packed into the double-buffered scratchpad banks.  Returns the triangles drawn. */
