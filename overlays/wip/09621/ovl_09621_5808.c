@@ -605,7 +605,7 @@ again:
             if (func_001CE920(D_01B007C8[i])) {
                 func_001B72F0(D_01B007C8[i], a.center.position);
                 OVL_VEC3_OP("vsub", p->center.position, p->center.position, p->center.origin);
-                OVL_VEC3_OP("vadd", a.center.sum, a.center.sum, p->center.position);
+                OVL_VEC3_OP("vadd", a.center.sum, p->center.sum, p->center.position);
                 count++;
             }
         }
