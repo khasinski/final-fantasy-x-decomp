@@ -28,13 +28,11 @@ static inline int clip_status(void) {
     return status;
 }
 
+/* DEBT(REG): retail packs the texture coordinates through a3..t1 in one block. */
 static inline void load_uv(const u16 uv[2]) {
-    int s = (s16)uv[0], t = (s16)uv[1];
-    u_long128 sq, tq, packed;
-    MMI_OP3("pextlw", sq, 4096, s);
-    MMI_OP3Z("pextlw", tq, t);
-    MMI_OP3("pextlw", packed, tq, sq);
-    VU0_QMTC2(31, packed);
+    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\t"
+                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\tqmtc2 $7, $vf31"
+                     : : "r"(uv) : "$7", "$8", "$9");
     VU0_OP("vitof12.xyzw $vf31,$vf31");
 }
 
@@ -61,12 +59,11 @@ static inline float wrap_angle(float angle) {
         return angle + 6.2831855f;
     return angle;
 }
+/* DEBT(REG): retail packs the vertex through a3..t2 in one block. */
 static inline void load_vertex(Vertex *v) {
-    u_long128 xz, yw, packed;
-    MMI_OP3("pextlw", xz, (int)v->z, (int)v->x);
-    MMI_OP3("pextlw", yw, 1, (int)v->y);
-    MMI_OP3("pextlw", packed, yw, xz);
-    VU0_QMTC2(31, packed);
+    __asm__ volatile("li $10, 1\n\tlh $7, 0(%0)\n\tlh $8, 2(%0)\n\tlh $9, 4(%0)\n\t"
+                     "pextlw $7, $9, $7\n\tpextlw $9, $10, $8\n\tpextlw $7, $9, $7\n\tqmtc2 $7, $vf31"
+                     : : "r"(v) : "$7", "$8", "$9", "$10");
     VU0_OP("vitof0.xyzw $vf31,$vf31");
 }
 #define PROJECT(k, vf)                                                                                       \
@@ -88,7 +85,7 @@ static inline void load_vertex(Vertex *v) {
         VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
         VU0_SQC2(31, 0, p);                                                                                \
         p++;                                                                                               \
-        p->q = *(u_long128 *)color;                                                                                    \
+        copy_qword(p, color);                                                                                \
         p++;                                                                                               \
         VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
         VU0_SQC2(31, 0, p);                                                                                \
@@ -116,7 +113,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     Vertex *vertices;
     int left, info, cnt, drawn;
     float a;
-    float pi, twoPi;
+    float pi, twoPi, negPi;
 
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
@@ -180,9 +177,11 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         func_002DA610(0, 0);
         func_002DBA28(ch, 0xF0000000);
         if (grp->type == 2) {
-            pi = 3.1415927f;
-            twoPi = 6.2831855f;
             for (i = 0; i < grp->count; i++, part++, tri++) {
+                /* Set per particle; loop motion hoists all three into f22/f20/f21 as in retail. */
+                pi = 3.1415927f;
+                twoPi = 6.2831855f;
+                negPi = -3.1415927f;
                 if (part->remaining <= 0) {
                     continue;
                 }
@@ -195,14 +194,14 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 a = part->angles[0] + part->spin[0];
                 if (a > pi) {
                     a -= twoPi;
-                } else if (a < -pi) {
+                } else if (a < negPi) {
                     a += twoPi;
                 }
                 part->angles[0] = a;
                 a = part->angles[1] + part->spin[1];
                 if (a > pi) {
                     a -= twoPi;
-                } else if (a < -pi) {
+                } else if (a < negPi) {
                     a += twoPi;
                 }
                 part->angles[1] = a;
