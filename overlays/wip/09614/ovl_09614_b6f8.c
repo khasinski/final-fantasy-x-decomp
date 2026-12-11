@@ -528,8 +528,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
     case 411:
         if (s->stateFrames >= 10) {
             vec40[0] = -200.0f;
-            vec50[1] = 0.98f;
             vec50[0] = 0.98f;
+            vec50[1] = 0.98f;
             {
                 CameraLinearAxes *axes = &work.withVector.command.linearAxes;
                 axes->object = p43b0;
@@ -750,9 +750,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             message->rate = 0.01f;
             func_01B108A0(message);
         }
-        p5b40->state = 3;
-        p5060->vector[0] = 0.0f;
         p5060->vector[1] = -14.0f;
+        p5060->vector[0] = 0.0f;
+        p5b40->state = 3;
         p5060->vector[2] = 0.0f;
         p51e0->angles[0] = 0x1400;
         p51e0->angles[1] = 0x1000;
