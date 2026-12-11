@@ -48,10 +48,7 @@ extern unsigned long D_006F2CE0[];
 static inline void transform(Vec out, Matrix m, Vec in, int project)
 {
     VU0_LQC2(5, 0, in);
-    VU0_LQC2(1, 0, m);
-    VU0_LQC2(2, 16, m);
-    VU0_LQC2(3, 32, m);
-    VU0_LQC2(4, 48, m);
+    VU0_LOAD_MATRIX_ROWS(m);
     VU0_OP("vmulax.xyzw ACC,$vf1,$vf5x");
     VU0_OP("vmadday.xyzw ACC,$vf2,$vf5y");
     VU0_OP("vmaddaz.xyzw ACC,$vf3,$vf5z");
