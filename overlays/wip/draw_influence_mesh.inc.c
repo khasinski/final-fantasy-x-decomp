@@ -151,6 +151,12 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
     CORNER_XYZF(vf, fog[tri->vertex[k]]);                                                          \
     p++
 
+/* One influence centre into object space; the inlined call keeps its own copy of the source. */
+static inline void apply_influence(float *dst, float *src, float *m)
+{
+    TRANSFORM_INFLUENCE(dst, src, m);
+}
+
 void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatrix, Matrix light,
                          Influence *influences, int count)
 {
@@ -173,9 +179,6 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     float *alpha, *fog;
     int left, info;
     int n;
-#ifdef PACKED_SIGNED_UV
-    u8 *src, *dst;
-#endif
 
     func_002DA610(0, 0);
     Ch_TextureLoadImage(chr, -1);
@@ -289,17 +292,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
         multiply_matrix(transform, lighting, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
-#ifdef PACKED_SIGNED_UV
-            /* DEBT(REG): stepping one pointer to the transformed centre leaves the copy in v0, as in retail. */
-            dst = (u8 *)&influences[j];
-            src = dst;
-            dst += 16;
-            TRANSFORM_INFLUENCE(dst, src, object);
-#else
-            Influence *inf = &influences[j];
-
-            TRANSFORM_INFLUENCE(inf->transformed, inf->position, object);
-#endif
+            apply_influence(influences[j].transformed, influences[j].position, (float *)object);
         }
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
