@@ -197,7 +197,8 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     GET_PROJECTION_MATRICES(screen, camera);
     LIGHT_MATRIX(lighting);
     full = 128;
-    litAlpha = (int)(litAlpha << 7) / full;
+    /* DEBT(TYPE): the narrowing cast gives the divide-by-zero trap its own copy of 128, as in retail. */
+    litAlpha = (int)(litAlpha << 7) / (int)(short)full;
     bias[0] = 1.0f;
     bias[1] = 1.0f;
     bias[2] = 1.0f;
