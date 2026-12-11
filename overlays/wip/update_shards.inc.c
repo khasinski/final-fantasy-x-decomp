@@ -51,12 +51,11 @@ static inline void wrapStep(float *a, float d)
 }
 static inline void wrapUV(float *a, float d, float hi)
 {
-    float f = d + *a;
-    *a = f;
-    if (f > hi)
-        *a = f - 1.f;
-    else if (f < 1.f)
-        *a = f + 1.f;
+    *a += d;
+    if (*a > hi)
+        *a -= 1.f;
+    else if (*a < 1.f)
+        *a += 1.f;
 }
 static inline float strength(Shard *s)
 {
