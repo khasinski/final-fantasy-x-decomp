@@ -402,7 +402,10 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_PREPARE_ACTORS(SCENE_PARTY, 3);
             SCENE_PREPARE_ACTORS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
             SCENE_OPENING_REMAINING = SCENE_SET_MOTION(SCENE_PARTY, 192);
-            SCENE_PARTY[0].transform.position = SCENE_FORMATION_ORIGIN.position;
+            {
+                u_long128 *p = &SCENE_PARTY[0].transform.position;
+                *p = SCENE_FORMATION_ORIGIN.position;
+            }
             SCENE_SET_CENTER(formationCenter, SCENE_PARTY[0].yaw);
             SCENE_START_SCRIPT(SCENE_OPENING_SCRIPT);
         }
