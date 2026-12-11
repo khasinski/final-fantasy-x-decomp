@@ -113,6 +113,11 @@ typedef struct {
 } VectorNodeInit;
 
 typedef struct {
+    u8 *object;
+    ComponentTransformNode *transform;
+} CharacterTransformBind;
+
+typedef struct {
     ComponentTransformNode *object;
     P6Node *parent;
     ComponentTransformNode *componentData;
@@ -282,17 +287,17 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             ComponentTransformInit *frame = &m->component;
             frame->object = &D_01B01080;
             frame->parent = &D_01B00F90;
-            frame->componentData = p5600;
             frame->position = &D_01B00FF0;
             frame->rotation = &D_01B01050;
             frame->scale = &D_01B01020;
+            ((TypedTransformInit *)&work.head)->componentData = p5600;
             func_01B18230(frame);
         }
         work.head.b1.p0 = &D_01B01080;
         work.head.b1.b5 = D_01B00F6C;
         func_01B182B8(m);
+        ((CharacterTransformBind *)m)->transform = &D_01B01080;
         work.head.p.p0 = p4af0;
-        work.head.p.p4 = &D_01B01080;
         func_01B128B8(m);
         mA0 = p4af0;
         func_01B12650(&mA0);
