@@ -2,7 +2,7 @@
 #include "../../model_light_fade.h"
 /* Group 11 effect 09208. State controller at 0x01B0DFA0.
  * The outer dispatch has 33 explicit state values. The controller signals three
- * companion callbacks through their state fields and also writes D_01B0BA28.
+ * companion callbacks through their state fields and also writes D_01B0BA10.
  */
 #include "../../p6_overlay.h"
 #include "../../particle_tracker.h"
@@ -182,7 +182,7 @@ typedef struct {
 } CompanionController;
 extern CompanionController D_01B0BC50;
 
-extern int D_01B0BA28;
+extern CompanionController D_01B0BA10;
 
 extern BlurNode D_01B08C40;
 
@@ -570,7 +570,8 @@ dispatch:
             func_01B1BF88(&message->particle);
             object->stateFrames = 0;
             frame = 0;
-            goto incrementState;
+            object->state = (u32)(object->state + 1);
+            break;
         }
         break;
     case 0x17:
@@ -593,10 +594,11 @@ dispatch:
     case 0x1F:
         frame = object->stateFrames;
         if (frame >= 5) {
+            D_01B0B9D8.state = 0x1E;
             frame = 0;
             object->stateFrames = 0;
-            D_01B0B9D8.state = 0x1E;
-            goto incrementState;
+            object->state = (u32)(object->state + 1);
+            break;
         }
         break;
     case 0x20:
@@ -667,10 +669,11 @@ dispatch:
             command.countdown.object = &D_01B0B8C0[1];
             command.countdown.frames = 0;
             func_01B1B6E0(&message->countdown);
+            D_01B0BC08.state = 0xA;
             frame = 0;
             object->stateFrames = 0;
-            D_01B0BC08.state = 0xA;
-            goto incrementState;
+            object->state = (u32)(object->state + 1);
+            break;
         }
         break;
     case 0x21:
@@ -703,10 +706,11 @@ dispatch:
         command.particle.obj = particleObject5;
         command.particle.heap = &D_01B1E340;
         func_01B1BF88(&message->particle);
-        D_01B0BA28 = 0x1E;
+        D_01B0BA10.state = 0x1E;
         frame = 0;
         object->stateFrames = 0;
-        goto incrementState;
+        object->state = (u32)(object->state + 1);
+            break;
     }
     case 0x29:
         frame = object->stateFrames;
@@ -725,11 +729,12 @@ dispatch:
     case 0x2B:
         frame = object->stateFrames;
         if (frame >= 0x46) {
-            D_01B0BA28 = 0xA;
+            D_01B0BA10.state = 0xA;
             D_01B0BC50.state = 0xB4;
             frame = 0;
             object->stateFrames = 0;
-            goto incrementState;
+            object->state = (u32)(object->state + 1);
+            break;
         }
         break;
     case 0x2C:
@@ -773,7 +778,8 @@ dispatch:
         }
         frame = 0;
         object->stateFrames = 0;
-        goto incrementState;
+        object->state = (u32)(object->state + 1);
+            break;
     }
     case 0x34:
         if (scaleNode3->v.w > 0.03f) {
@@ -859,7 +865,8 @@ dispatch:
         func_01B1B6E0(&message->countdown);
         frame = 0;
         object->stateFrames = 0;
-        goto incrementState;
+        object->state = (u32)(object->state + 1);
+            break;
     }
     case 0x3E:
         frame = object->stateFrames;
@@ -922,11 +929,12 @@ dispatch:
         break;
     case 0x46:
         func_001CE2F0(D_01B08EA0.id, 0);
-        D_01B0BA28 = 0x14;
+        D_01B0BA10.state = 0x14;
         D_01B0BC50.state = 0x2BC;
         frame = 0;
         object->stateFrames = 0;
-        goto incrementState;
+        object->state = (u32)(object->state + 1);
+            break;
     case 0x47:
         frame = object->stateFrames;
         if (frame > 0) {
@@ -1000,7 +1008,6 @@ dispatch:
             func_01B16CE8(&message->lightThreshold);
         advanceState:
             frame = object->stateFrames;
-        incrementState:
             object->state = (u32)(object->state + 1);
         }
         break;
@@ -1012,7 +1019,7 @@ dispatch:
         }
         break;
     case 0x2710:
-        D_01B0BA28 = (s32)state;
+        D_01B0BA10.state = (s32)state;
         D_01B0BC50.state = (s32)state;
         D_01B0B9D8.state = (s32)state;
         D_01B0BC08.state = (s32)state;
