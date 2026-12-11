@@ -611,7 +611,7 @@ again:
             VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
             VU0_SQC2(29, 0, p->center.position);
             center = w->center;
-            OVL_VEC3_OP("vadd", center, a.center.origin, p->center.position);
+            OVL_VEC3_OP("vadd", center, p->center.origin, p->center.position);
             center[3] = 1.0f;
             func_002DD038(center, center, w->bodyTransform.matrix[3]);
             w->center[3] = 1.0f;
