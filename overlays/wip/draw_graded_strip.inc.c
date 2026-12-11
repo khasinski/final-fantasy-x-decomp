@@ -1,4 +1,4 @@
-/* WIP (LEV 83 at -O2 -G0 in 9194). The strip builder is an inline helper: its locals form a block of the
+/* WIP (LEV 68 at -O2 -G0 in 9194 and 9647). The strip builder is an inline helper: its locals form a block of the
  * frame addressed through one base register (retail s4), and its constant-address argument folds into
  * sp-relative loads except where noted. */
 #include "../p6_overlay.h"
@@ -103,15 +103,15 @@ static inline void build_strip(Strip *s) {
     primitive = (Prim *)p;
     quad = (Quad *)(primitive + 1);
     header->blend.b.alpha = 72;
-    header->blend.b.alphafix = 0;
-    header->vc = 10;
-    header->pa = p - (u8 *)header;
-    header->va = (u8 *)vertices - (u8 *)header;
-    header->pc = 1;
     header->flag = 0;
+    header->pa = p - (u8 *)header;
     header->na = 0;
+    header->blend.b.alphafix = 0;
+    header->va = (u8 *)vertices - (u8 *)header;
     header->nc = 0;
     header->vna = 0;
+    header->pc = 1;
+    header->vc = 10;
     func_002DD0C0(view, s->projection);
     source.x = s->tip[0];
     source.y = s->tip[1];
@@ -133,8 +133,8 @@ static inline void build_strip(Strip *s) {
     outer.y = inner.y * (s->width * 5.0f);
     outer.z = outer.w = 0;
     c0p = channels[0];
-    c1p = channels[1];
     c2p = channels[2];
+    c1p = channels[1];
     VU0_QMTC2(31, 0x437f0000);
     VU0_LQC2(30, 0, sv->colors[2]);
     VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
@@ -158,12 +158,16 @@ static inline void build_strip(Strip *s) {
     c0 = (channels[0][0] & 255) | ((channels[0][1] & 255) << 8) | ((channels[0][2] & 255) << 16) | ((channels[0][3] & 255) << 24);
     c1 = (channels[1][0] & 255) | ((channels[1][1] & 255) << 8) | ((channels[1][2] & 255) << 16) | ((channels[1][3] & 255) << 24);
     c2 = (channels[2][0] & 255) | ((channels[2][1] & 255) << 8) | ((channels[2][2] & 255) << 16) | ((channels[2][3] & 255) << 24);
-    rowA[0] = rowA[4] = c0;
-    rowA[1] = rowA[3] = c1;
+    rowA[0] = c0;
+    rowA[1] = c1;
     rowA[2] = c2;
-    rowB[0] = rowB[4] = c0;
-    rowB[1] = rowB[3] = c1;
+    rowA[3] = c1;
     rowB[2] = c2;
+    rowA[4] = c0;
+    rowB[0] = c0;
+    rowB[1] = c1;
+    rowB[3] = c1;
+    rowB[4] = c0;
     func_002DD020(&previous[0], &center, &outer);
     previous[0].w = 1.0f;
     func_002DD020(&previous[1], &center, &inner);
@@ -306,7 +310,10 @@ void DRAW_GRADED_STRIP(Effect *e) {
     draw.rgba = 0x80808080;
     draw.zero1C = 0;
     draw.zero40 = 0;
-    draw.matrix[0] = draw.matrix[1] = draw.matrix[2] = draw.matrix[3] = D_01B009C0;
+    draw.matrix[3] = D_01B009C0;
+    draw.matrix[2] = D_01B009C0;
+    draw.matrix[1] = D_01B009C0;
+    draw.matrix[0] = D_01B009C0;
     draw.matrix44 = D_01B009C0;
     draw.light = D_01B008D0;
     draw.packet = D_01B00048;
