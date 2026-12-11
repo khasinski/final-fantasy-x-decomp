@@ -4,4 +4,4 @@
 #define LIGHT_MATRIX func_01B04028
 #define PROJECT_POINTS func_01B00C60
 #define COMPUTE_ALPHA func_01B00B60
-#include "../draw_influence_mesh.inc.c"
+#include "../../draw_influence_mesh.inc.c"

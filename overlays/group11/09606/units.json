@@ -47,5 +47,36 @@
       "func_01B07110": "0x01B07110",
       "func_01B07348": "0x01B07348"
     }
+  },
+  {
+    "src": "ovl_09606_draw_influence_mesh.c",
+    "containers": [
+      9606
+    ],
+    "text_start": "0x01B00D00",
+    "text_end": "0x01B018A0",
+    "functions": 1,
+    "discovered_code_bytes": 2976,
+    "syms": {
+      "func_01B04660": "0x01B04660",
+      "func_01B03E78": "0x01B03E78",
+      "func_01B04028": "0x01B04028",
+      "func_01B00C60": "0x01B00C60",
+      "func_01B00B60": "0x01B00B60"
+    },
+    "container_layouts": [
+      {
+        "cid": 9606,
+        "text_start": "0x01B00D00",
+        "text_end": "0x01B018A0",
+        "syms": {
+          "func_01B04660": "0x01B04660",
+          "func_01B03E78": "0x01B03E78",
+          "func_01B04028": "0x01B04028",
+          "func_01B00C60": "0x01B00C60",
+          "func_01B00B60": "0x01B00B60"
+        }
+      }
+    ]
   }
 ]
