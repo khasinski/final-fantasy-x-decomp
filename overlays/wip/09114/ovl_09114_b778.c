@@ -184,6 +184,8 @@ extern void func_01B197B8(ComponentTransformInit *);
 extern void func_01B19840(void *);
 extern void func_01B1D7E8(void *);
 
+typedef struct { void *obj; } PtrMsg;
+
 void ovl_09114_b778(ArgB778 *update)
 {
     /* DEBT(PADDING): The retail frame leaves 64 bytes before its first live vector. */
@@ -202,8 +204,6 @@ void ovl_09114_b778(ArgB778 *update)
         } withVector;
     } work __attribute__((aligned(16)));
     void *mA0;
-    /* The cleanup callbacks consume one object pointer synchronously. */
-    void *objectMessage;
     s32 cntA4;
     SceneRotationNode *p51e0 = &D_01B05120[4];
     P5Chr *p4af0 = &D_01B04AF0;
@@ -391,7 +391,7 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[2] = -50.0f;
         position.components[0] = 0.0f;
         position.components[3] = 1.0f;
-        func_002DCE08(position.components, p5600->matrix, position.components);
+        func_002DCE08(position.components, D_01B05210[3].matrix, position.components);
         work.withVector.command.vectorCommand.vector = position.components;
         work.withVector.command.vectorCommand.object = p43b0;
         func_01B10D48(&work.withVector.command.vectorCommand);
@@ -1118,18 +1118,21 @@ void ovl_09114_b778(ArgB778 *update)
     case 904:
         break;
 
-    case 10000:
-        objectMessage = p4330;
-        func_01B12828(&objectMessage);
-        objectMessage = &D_01B04280;
-        func_01B10C80(&objectMessage);
-        objectMessage = p43b0;
-        func_01B11878(&objectMessage);
-        objectMessage = p43b0;
-        func_01B11278(&objectMessage);
-        objectMessage = update->node;
-        func_01B1D7E8(&objectMessage);
+    case 10000: {
+        /* Each cleanup callback gets its own one-pointer message. */
+        PtrMsg m0, m1, m2, m3, m4;
+        m0.obj = p4330;
+        func_01B12828(&m0);
+        m1.obj = &D_01B04280;
+        func_01B10C80(&m1);
+        m2.obj = p43b0;
+        func_01B11878(&m2);
+        m3.obj = p43b0;
+        func_01B11278(&m3);
+        m4.obj = update->node;
+        func_01B1D7E8(&m4);
         break;
+    }
     }
 
     controller->stateFrames = (s32)((u32)controller->stateFrames + 1U);
