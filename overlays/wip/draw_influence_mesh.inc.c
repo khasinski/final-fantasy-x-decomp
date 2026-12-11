@@ -73,7 +73,7 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
                      "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
                      "sqc2 $vf30, 0(%0)"                                                           \
                      :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
+                     : "r"(dst), "r"((a)), "r"((b)), "r"((c))                                          \
                      : "memory")
 
 /* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
@@ -222,6 +222,9 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
         }
     }
 
+#ifndef PACKED_SIGNED_UV
+    scale = 1.0f / 4096.0f;
+#endif
     PROJECT_MATRICES(screen, camera);
     LIGHT_MATRIX(lighting);
     st[2] = 1.0f;
