@@ -357,31 +357,31 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_SET_CENTER(formationCenter, SCENE_PARTY[0].yaw);
             SCENE_START_SCRIPT(SCENE_OPENING_SCRIPT);
         }
-        if (D_006A3BC4)
-            break;
-        if (SCENE_OPENING_MODE == 2 && !SCENE_OPENING_BUSY)
-            SCENE_UPDATE_OPENING();
-        if (SCENE_OPENING_REMAINING == 62) {
-            op_oef2_se_on(SCENE_OPENING_SOUND, 64, 256);
-            SCENE_START_EFFECT(SCENE_OPENING_PARTICLE, 10, formationCenter[0], formationCenter[1],
-                               formationCenter[2], 0, SCENE_PARTY[0].yaw, 0, 0.2f, 0.2f, 0.2f);
-        } else if (SCENE_OPENING_REMAINING == 25) {
-            func_00107428(SCENE_PARTY[0].model, 5, 0, formationCenter);
-            formationCenter[1] = MsGetChrGround(SCENE_PARTY[0].actorId) - 0.1f;
-            SCENE_START_EFFECT(SCENE_TIME_LINE.particle, 12, formationCenter[0], formationCenter[1],
-                               formationCenter[2], 0, SCENE_PARTY[0].yaw, 0, 0.09f, 0.09f, 0.09f);
-            SCENE_RESET_ACTOR(SCENE_PARTY, 1);
-        }
-        if (SCENE_OPENING_REMAINING >= 6 && SCENE_OPENING_REMAINING <= 21) {
-            scale = (SCENE_OPENING_REMAINING - 6) / 15.0f;
-            layer = SCENE_GET_LAYER(0);
-            SCENE_SET_LAYER_SCALE(layer, 1, 1, scale, scale);
-        } else
-            SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
-        SCENE_OPENING_FRAME++;
-        if (!--SCENE_OPENING_REMAINING) {
-            SCENE_OPENING_REMAINING = SCENE_SET_MOTION(SCENE_PARTY, 193);
-            SCENE_STATE = 1;
+        if (!D_006A3BC4) {
+            if (SCENE_OPENING_MODE == 2 && !SCENE_OPENING_BUSY)
+                SCENE_UPDATE_OPENING();
+            if (SCENE_OPENING_REMAINING == 62) {
+                op_oef2_se_on(SCENE_OPENING_SOUND, 64, 256);
+                SCENE_START_EFFECT(SCENE_OPENING_PARTICLE, 10, formationCenter[0], formationCenter[1],
+                                   formationCenter[2], 0, SCENE_PARTY[0].yaw, 0, 0.2f, 0.2f, 0.2f);
+            } else if (SCENE_OPENING_REMAINING == 25) {
+                func_00107428(SCENE_PARTY[0].model, 5, 0, formationCenter);
+                formationCenter[1] = MsGetChrGround(SCENE_PARTY[0].actorId) - 0.1f;
+                SCENE_START_EFFECT(SCENE_TIME_LINE.particle, 12, formationCenter[0], formationCenter[1],
+                                   formationCenter[2], 0, SCENE_PARTY[0].yaw, 0, 0.09f, 0.09f, 0.09f);
+                SCENE_RESET_ACTOR(SCENE_PARTY, 1);
+            }
+            if (SCENE_OPENING_REMAINING >= 6 && SCENE_OPENING_REMAINING <= 21) {
+                scale = (SCENE_OPENING_REMAINING - 6) / 15.0f;
+                layer = SCENE_GET_LAYER(0);
+                SCENE_SET_LAYER_SCALE(layer, 1, 1, scale, scale);
+            } else
+                SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
+            SCENE_OPENING_FRAME++;
+            if (!--SCENE_OPENING_REMAINING) {
+                SCENE_OPENING_REMAINING = SCENE_SET_MOTION(SCENE_PARTY, 193);
+                SCENE_STATE = 1;
+            }
         }
         break;
     }
@@ -423,97 +423,97 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_START_EFFECT(SCENE_BURST_BASE, 0, formationCenter[0], -410, formationCenter[2], 0, 5461, 0,
                                0.051f, 0.051f, 0.051f);
         }
-        if (D_006A3BC4)
-            break;
-        ratio = SCENE_FRAME_RATIO((s16)SCENE_GATHER_FRAME - 205, 60);
-        if (!(s16)SCENE_GATHER_FRAME)
-            op_oef2_se_on(SCENE_GATHER_SOUND, 64, 256);
-        root = sqrtBits(ratio);
-        frame = (s16)++SCENE_GATHER_FRAME;
-        if (frame == 90) {
-            Actor *a = SCENE_PARTY;
-            i = 0;
-            do {
-                float pos[4];
-                SCENE_EFFECT_OFFSET(pos, a->yaw, 2 * a->width);
-                pos[0] += a->transform.coordinates[0];
-                pos[1] = a->transform.coordinates[1] - a->height * 0.25f;
-                pos[2] += a->transform.coordinates[2];
-                SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], SCENE_GATHER_EFFECTS[i], pos[0], pos[1], pos[2],
-                                   0, -a->yaw - 0x4000, 0, 0.5f, 0.5f, 0.5f);
-                i++, a++;
-            } while (i < 3);
-        } else if (frame == 110) {
-            SCENE_START_EFFECT(SCENE_GATHER_SCALE_EFFECT, 16, 0, 0, 0, 0, 0, 0, 0.5f, 0.5f, 0.5f);
-        } else if (frame == 215) {
-            SCENE_START_EFFECT(SCENE_FORMATION_EFFECT, 2, 0, 0, 0, 0, -5461, 0, 0.5f, 0.5f, 0.5f);
-        } else if (frame == 278) {
-            resetParticle(SCENE_GATHER_SCALE_EFFECT);
-        }
-        if ((s16)SCENE_GATHER_FRAME >= 260) {
-            if ((s16)SCENE_GATHER_FRAME == 260) {
-                SCENE_SET_MOTION(&SCENE_PARTY[0], 195);
-                SCENE_SET_MOTION(&SCENE_PARTY[1], 193);
-                SCENE_SET_MOTION(&SCENE_PARTY[2], 193);
+        if (!D_006A3BC4) {
+            ratio = SCENE_FRAME_RATIO((s16)SCENE_GATHER_FRAME - 205, 60);
+            if (!(s16)SCENE_GATHER_FRAME)
+                op_oef2_se_on(SCENE_GATHER_SOUND, 64, 256);
+            root = sqrtBits(ratio);
+            frame = (s16)++SCENE_GATHER_FRAME;
+            if (frame == 90) {
+                Actor *a = SCENE_PARTY;
+                i = 0;
+                do {
+                    float pos[4];
+                    SCENE_EFFECT_OFFSET(pos, a->yaw, 2 * a->width);
+                    pos[0] += a->transform.coordinates[0];
+                    pos[1] = a->transform.coordinates[1] - a->height * 0.25f;
+                    pos[2] += a->transform.coordinates[2];
+                    SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], SCENE_GATHER_EFFECTS[i], pos[0], pos[1], pos[2],
+                                       0, -a->yaw - 0x4000, 0, 0.5f, 0.5f, 0.5f);
+                    i++, a++;
+                } while (i < 3);
+            } else if (frame == 110) {
+                SCENE_START_EFFECT(SCENE_GATHER_SCALE_EFFECT, 16, 0, 0, 0, 0, 0, 0, 0.5f, 0.5f, 0.5f);
+            } else if (frame == 215) {
+                SCENE_START_EFFECT(SCENE_FORMATION_EFFECT, 2, 0, 0, 0, 0, -5461, 0, 0.5f, 0.5f, 0.5f);
+            } else if (frame == 278) {
+                resetParticle(SCENE_GATHER_SCALE_EFFECT);
             }
-            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
-                switch (i) {
-                case 0:
-                    if (a->motion == 195) {
-                        if ((s32)a->frame < 23)
+            if ((s16)SCENE_GATHER_FRAME >= 260) {
+                if ((s16)SCENE_GATHER_FRAME == 260) {
+                    SCENE_SET_MOTION(&SCENE_PARTY[0], 195);
+                    SCENE_SET_MOTION(&SCENE_PARTY[1], 193);
+                    SCENE_SET_MOTION(&SCENE_PARTY[2], 193);
+                }
+                for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
+                    switch (i) {
+                    case 0:
+                        if (a->motion == 195) {
+                            if ((s32)a->frame < 23)
+                                break;
+                            if (a->frame == a->endFrame)
+                                SCENE_SET_MOTION(a, 196);
+                        } else if (a->motion != 196)
                             break;
-                        if (a->frame == a->endFrame)
-                            SCENE_SET_MOTION(a, 196);
-                    } else if (a->motion != 196)
+                        SCENE_MOVE_ALONG_PATH(a, SCENE_DESCENT_PATH0, 4, 0.06f);
+                        a->transform.coordinates[1] -= 1.5f;
                         break;
-                    SCENE_MOVE_ALONG_PATH(a, SCENE_DESCENT_PATH0, 4, 0.06f);
-                    a->transform.coordinates[1] -= 1.5f;
-                    break;
-                case 1:
-                    if (a->motion == 193) {
-                        if ((s32)a->frame < 20)
+                    case 1:
+                        if (a->motion == 193) {
+                            if ((s32)a->frame < 20)
+                                break;
+                            if (a->frame == a->endFrame)
+                                SCENE_SET_MOTION(a, 194);
+                        } else if (a->motion != 194)
                             break;
-                        if (a->frame == a->endFrame)
-                            SCENE_SET_MOTION(a, 194);
-                    } else if (a->motion != 194)
+                        SCENE_MOVE_ALONG_PATH(a, SCENE_DESCENT_PATH1, 4, 0.06f);
+                        a->transform.coordinates[1] -= 5.0f;
                         break;
-                    SCENE_MOVE_ALONG_PATH(a, SCENE_DESCENT_PATH1, 4, 0.06f);
-                    a->transform.coordinates[1] -= 5.0f;
-                    break;
-                case 2:
-                    if (a->motion == 193) {
-                        if ((s32)a->frame < 28)
+                    case 2:
+                        if (a->motion == 193) {
+                            if ((s32)a->frame < 28)
+                                break;
+                            if (a->frame == a->endFrame)
+                                SCENE_SET_MOTION(a, 194);
+                        } else if (a->motion != 194)
                             break;
-                        if (a->frame == a->endFrame)
-                            SCENE_SET_MOTION(a, 194);
-                    } else if (a->motion != 194)
+                        SCENE_MOVE_ALONG_PATH(a, SCENE_DESCENT_PATH2, 4, 0.06f);
+                        a->transform.coordinates[1] -= 5.0f;
                         break;
-                    SCENE_MOVE_ALONG_PATH(a, SCENE_DESCENT_PATH2, 4, 0.06f);
-                    a->transform.coordinates[1] -= 5.0f;
-                    break;
+                    }
                 }
             }
+            if ((s16)SCENE_GATHER_FRAME >= 205) {
+                float half = root * 0.5f;
+                *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x60) = half;
+                *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x68) = half;
+                *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x64) = half;
+            }
+            a = SCENE_TARGETS;
+    #ifdef SCENE_MODEL_PARTS
+            root = root * 0.5f + 0.5f;
+            SCENE_TARGET_CIRCLE(a, SCENE_ACTOR_COUNT, formationCenter, (u16)(SCENE_GATHER_FRAME << 8), 0,
+                                root * 25);
+    #else
+            SCENE_TARGET_CIRCLE(a, SCENE_ACTOR_COUNT, formationCenter, (u16)(SCENE_GATHER_FRAME << 8), 0,
+                                (root * 0.5f + 0.5f) * 25);
+            root = root / 3.0f + 1.0f / 3.0f;
+    #endif
+            for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++)
+                a->scaledRadius = a->radius * root;
+            if ((s16)SCENE_GATHER_FRAME >= 320)
+                SCENE_STATE = 6;
         }
-        if ((s16)SCENE_GATHER_FRAME >= 205) {
-            float half = root * 0.5f;
-            *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x60) = half;
-            *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x68) = half;
-            *(float *)(SCENE_GATHER_SCALE_EFFECT + 0x64) = half;
-        }
-        a = SCENE_TARGETS;
-#ifdef SCENE_MODEL_PARTS
-        root = root * 0.5f + 0.5f;
-        SCENE_TARGET_CIRCLE(a, SCENE_ACTOR_COUNT, formationCenter, (u16)(SCENE_GATHER_FRAME << 8), 0,
-                            root * 25);
-#else
-        SCENE_TARGET_CIRCLE(a, SCENE_ACTOR_COUNT, formationCenter, (u16)(SCENE_GATHER_FRAME << 8), 0,
-                            (root * 0.5f + 0.5f) * 25);
-        root = root / 3.0f + 1.0f / 3.0f;
-#endif
-        for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++)
-            a->scaledRadius = a->radius * root;
-        if ((s16)SCENE_GATHER_FRAME >= 320)
-            SCENE_STATE = 6;
         break;
     }
     /* Move the three actors down their individual paths. */
@@ -535,32 +535,32 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_PLACE_ACTOR(&SCENE_PARTY[2], -15, -400, 0);
             SCENE_PARTY[2].yaw = -0x400;
         }
-        if (D_006A3BC4)
-            break;
-        if (SCENE_DESCENT_FRAME == 0)
-            op_oef2_se_on(SCENE_DESCENT_SOUND, 64, 256);
-        if (SCENE_DESCENT_FRAME == 45) {
-            SCENE_RESET_PATH();
-            SCENE_PLACE_ACTOR(&SCENE_PARTY[0], 0, -390, 0);
-            SCENE_PARTY[0].yaw = 0x4000;
-            SCENE_PLACE_ACTOR(&SCENE_PARTY[1], 15, -405, 0);
-            SCENE_PLACE_ACTOR(&SCENE_PARTY[2], -15, -400, 0);
-        }
-        for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
-            switch (i) {
-            case 0:
-                descendActor(a, SCENE_DESCENT_PATH0, 1.5f);
-                break;
-            case 1:
-                descendActor(a, SCENE_DESCENT_PATH1, 5.0f);
-                break;
-            case 2:
-                descendActor(a, SCENE_DESCENT_PATH2, 5.0f);
-                break;
+        if (!D_006A3BC4) {
+            if (SCENE_DESCENT_FRAME == 0)
+                op_oef2_se_on(SCENE_DESCENT_SOUND, 64, 256);
+            if (SCENE_DESCENT_FRAME == 45) {
+                SCENE_RESET_PATH();
+                SCENE_PLACE_ACTOR(&SCENE_PARTY[0], 0, -390, 0);
+                SCENE_PARTY[0].yaw = 0x4000;
+                SCENE_PLACE_ACTOR(&SCENE_PARTY[1], 15, -405, 0);
+                SCENE_PLACE_ACTOR(&SCENE_PARTY[2], -15, -400, 0);
             }
+            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
+                switch (i) {
+                case 0:
+                    descendActor(a, SCENE_DESCENT_PATH0, 1.5f);
+                    break;
+                case 1:
+                    descendActor(a, SCENE_DESCENT_PATH1, 5.0f);
+                    break;
+                case 2:
+                    descendActor(a, SCENE_DESCENT_PATH2, 5.0f);
+                    break;
+                }
+            }
+            if (++SCENE_DESCENT_FRAME >= 105)
+                SCENE_STATE = 8;
         }
-        if (++SCENE_DESCENT_FRAME >= 105)
-            SCENE_STATE = 8;
         break;
     }
     /* Advance the ascent animations and trigger their effects. */
@@ -576,43 +576,43 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000, 72);
             SCENE_PARTY[0].transform.coordinates[1] = -275;
         }
-        if (D_006A3BC4)
-            break;
-        if (SCENE_ASCENT_FRAME == 85)
-            op_oef2_se_on(SCENE_ASCENT_SOUND, 64, 256);
-        for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
-            switch (i) {
-            case 0:
-                ASCEND_ACTOR(a, 196, 50, 44, SCENE_DESCENT_PATH0, rise0, ;);
-                break;
-            case 1:
-                ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH1, rise1, ;);
-                break;
-            case 2:
-                ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH2, rise2,
-                             if (a->motion == 197 && (s32)a->frame >= a->endFrame) SCENE_SET_MOTION(a, 198););
-                break;
+        if (!D_006A3BC4) {
+            if (SCENE_ASCENT_FRAME == 85)
+                op_oef2_se_on(SCENE_ASCENT_SOUND, 64, 256);
+            for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
+                switch (i) {
+                case 0:
+                    ASCEND_ACTOR(a, 196, 50, 44, SCENE_DESCENT_PATH0, rise0, ;);
+                    break;
+                case 1:
+                    ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH1, rise1, ;);
+                    break;
+                case 2:
+                    ASCEND_ACTOR(a, 194, 20, 30, SCENE_DESCENT_PATH2, rise2,
+                                 if (a->motion == 197 && (s32)a->frame >= a->endFrame) SCENE_SET_MOTION(a, 198););
+                    break;
+                }
+                a->age++;
             }
-            a->age++;
+            frame = SCENE_ASCENT_FRAME;
+            if (frame == 105) {
+                func_0014D3F0(7, 1, SCENE_MOTION_RESOURCE);
+                SCENE_SET_MOTION(&SCENE_PARTY[2], 197);
+            } else if (frame == 125) {
+                SCENE_START_EFFECT(SCENE_ASCENT_FLASH, 13, SCENE_PARTY[2].transform.coordinates[0],
+                                   SCENE_PARTY[2].transform.coordinates[1] + 8,
+                                   SCENE_PARTY[2].transform.coordinates[2], 0, 0, 0, 0.05f, 0.05f, 0.05f);
+            } else if (frame == 165) {
+                for (i = 0; i < 3; i++)
+                    SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], 18, SCENE_PARTY[i].transform.coordinates[0],
+                                       SCENE_PARTY[i].transform.coordinates[1],
+                                       SCENE_PARTY[i].transform.coordinates[2], 0, 0, 0, 0.084f, 0.084f, 0.084f);
+            } else if (frame == 225) {
+                func_002D02E8(SCENE_FORMATION_SOUND, 10, 14, 256);
+            }
+            if (++SCENE_ASCENT_FRAME >= 265)
+                SCENE_STATE = 9;
         }
-        frame = SCENE_ASCENT_FRAME;
-        if (frame == 105) {
-            func_0014D3F0(7, 1, SCENE_MOTION_RESOURCE);
-            SCENE_SET_MOTION(&SCENE_PARTY[2], 197);
-        } else if (frame == 125) {
-            SCENE_START_EFFECT(SCENE_ASCENT_FLASH, 13, SCENE_PARTY[2].transform.coordinates[0],
-                               SCENE_PARTY[2].transform.coordinates[1] + 8,
-                               SCENE_PARTY[2].transform.coordinates[2], 0, 0, 0, 0.05f, 0.05f, 0.05f);
-        } else if (frame == 165) {
-            for (i = 0; i < 3; i++)
-                SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], 18, SCENE_PARTY[i].transform.coordinates[0],
-                                   SCENE_PARTY[i].transform.coordinates[1],
-                                   SCENE_PARTY[i].transform.coordinates[2], 0, 0, 0, 0.084f, 0.084f, 0.084f);
-        } else if (frame == 225) {
-            func_002D02E8(SCENE_FORMATION_SOUND, 10, 14, 256);
-        }
-        if (++SCENE_ASCENT_FRAME >= 265)
-            SCENE_STATE = 9;
         break;
     }
     /* Follow the second actor's joint, then sample the effect spline. */
@@ -632,59 +632,59 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_FLIGHT_ELAPSED = -1;
             SCENE_FLIGHT_ARMED = 0;
         }
-        if (D_006A3BC4)
-            break;
-        a = &SCENE_PARTY[1];
-        if (!SCENE_FLIGHT_FRAME)
-            op_oef2_se_on(SCENE_FLIGHT_SOUND, 64, 256);
-        if (a->motion == 197) {
-            if (a->frame == (u32)a->endFrame - 10) {
-                SCENE_START_EFFECT(SCENE_ASCENT_FLASH, 7, 0, 0, 0, 0, 0, 0, 0.05f, 0.05f, 0.05f);
-            } else if ((s32)a->frame >= a->endFrame)
-                SCENE_SET_MOTION(a, 198);
-        } else if (a->motion == 198) {
-            if ((s32)a->frame >= 28)
-                SCENE_SET_MOTION(a, 199);
-        } else if (a->motion == 199) {
-            if ((s32)a->frame >= 23 && !SCENE_FLIGHT_ARMED) {
-                func_00107428(a->model, 123, 0, SCENE_FLIGHT_POINTS[0]);
-                SCENE_FLIGHT_POINTS[0][3] = SCENE_FLIGHT_POINTS[1][3] = SCENE_FLIGHT_POINTS[2][3] = 1;
-                SCENE_FLIGHT_POINTS[2][0] = SCENE_FLIGHT_POINTS[2][2] = 0;
-                SCENE_FLIGHT_POINTS[2][1] = ground;
-                SCENE_FLIGHT_POINTS[1][0] = SCENE_FLIGHT_POINTS[0][0] * 0.7 + SCENE_FLIGHT_POINTS[2][0] * 0.3;
-                SCENE_FLIGHT_POINTS[1][1] = SCENE_FLIGHT_POINTS[0][1] * 0.5 + SCENE_FLIGHT_POINTS[2][1] * 0.5;
-                SCENE_FLIGHT_POINTS[1][2] = SCENE_FLIGHT_POINTS[0][2] * 0.7 + SCENE_FLIGHT_POINTS[2][2] * 0.3;
-                op_spline_xyz_table(SCENE_FLIGHT_SPLINE, SCENE_FLIGHT_POINTS, 3);
-                SCENE_FLIGHT_ELAPSED = 0;
-                SCENE_FLIGHT_ARMED = 1;
+        if (!D_006A3BC4) {
+            a = &SCENE_PARTY[1];
+            if (!SCENE_FLIGHT_FRAME)
+                op_oef2_se_on(SCENE_FLIGHT_SOUND, 64, 256);
+            if (a->motion == 197) {
+                if (a->frame == (u32)a->endFrame - 10) {
+                    SCENE_START_EFFECT(SCENE_ASCENT_FLASH, 7, 0, 0, 0, 0, 0, 0, 0.05f, 0.05f, 0.05f);
+                } else if ((s32)a->frame >= a->endFrame)
+                    SCENE_SET_MOTION(a, 198);
+            } else if (a->motion == 198) {
+                if ((s32)a->frame >= 28)
+                    SCENE_SET_MOTION(a, 199);
+            } else if (a->motion == 199) {
+                if ((s32)a->frame >= 23 && !SCENE_FLIGHT_ARMED) {
+                    func_00107428(a->model, 123, 0, SCENE_FLIGHT_POINTS[0]);
+                    SCENE_FLIGHT_POINTS[0][3] = SCENE_FLIGHT_POINTS[1][3] = SCENE_FLIGHT_POINTS[2][3] = 1;
+                    SCENE_FLIGHT_POINTS[2][0] = SCENE_FLIGHT_POINTS[2][2] = 0;
+                    SCENE_FLIGHT_POINTS[2][1] = ground;
+                    SCENE_FLIGHT_POINTS[1][0] = SCENE_FLIGHT_POINTS[0][0] * 0.7 + SCENE_FLIGHT_POINTS[2][0] * 0.3;
+                    SCENE_FLIGHT_POINTS[1][1] = SCENE_FLIGHT_POINTS[0][1] * 0.5 + SCENE_FLIGHT_POINTS[2][1] * 0.5;
+                    SCENE_FLIGHT_POINTS[1][2] = SCENE_FLIGHT_POINTS[0][2] * 0.7 + SCENE_FLIGHT_POINTS[2][2] * 0.3;
+                    op_spline_xyz_table(SCENE_FLIGHT_SPLINE, SCENE_FLIGHT_POINTS, 3);
+                    SCENE_FLIGHT_ELAPSED = 0;
+                    SCENE_FLIGHT_ARMED = 1;
+                }
             }
-        }
-        flash = SCENE_ASCENT_FLASH;
-        if (*(u16 *)(flash + 0x1e)) {
-            if (!SCENE_FLIGHT_ARMED)
-                func_00107428(SCENE_PARTY[1].model, 123, 0, (float *)(flash + 0x40));
-            else if (SCENE_FLIGHT_STEP >= 51)
-                resetParticle(flash);
-            else
-                op_spline_xyz(flash + 0x40, SCENE_FLIGHT_POINTS, SCENE_FLIGHT_SPLINE, 3,
-                              SCENE_FLIGHT_STEP++ / 50.0f);
-            *(float *)(SCENE_ASCENT_FLASH + 0x4c) = 1;
-        }
-        if (SCENE_FLIGHT_FRAME == 131) {
-            op_oef2_se_on(SCENE_IMPACT_SOUND, 64, 256);
-            SCENE_START_EFFECT(SCENE_BURST_A, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
-        } else if (SCENE_FLIGHT_FRAME == 151) {
-            for (i = 0; i < 3; i++) {
-                float *p = SCENE_FLIGHT_PATHS[i][0];
-                SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 3, p[0], p[1], p[2], 0, 0, 0, 1.2f, 1.2f, 1.2f);
-                SCENE_START_SPRITE(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE,
-                                   SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 4, 2, -0.2f, 0.04f);
+            flash = SCENE_ASCENT_FLASH;
+            if (*(u16 *)(flash + 0x1e)) {
+                if (!SCENE_FLIGHT_ARMED)
+                    func_00107428(SCENE_PARTY[1].model, 123, 0, (float *)(flash + 0x40));
+                else if (SCENE_FLIGHT_STEP >= 51)
+                    resetParticle(flash);
+                else
+                    op_spline_xyz(flash + 0x40, SCENE_FLIGHT_POINTS, SCENE_FLIGHT_SPLINE, 3,
+                                  SCENE_FLIGHT_STEP++ / 50.0f);
+                *(float *)(SCENE_ASCENT_FLASH + 0x4c) = 1;
             }
+            if (SCENE_FLIGHT_FRAME == 131) {
+                op_oef2_se_on(SCENE_IMPACT_SOUND, 64, 256);
+                SCENE_START_EFFECT(SCENE_BURST_A, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
+            } else if (SCENE_FLIGHT_FRAME == 151) {
+                for (i = 0; i < 3; i++) {
+                    float *p = SCENE_FLIGHT_PATHS[i][0];
+                    SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 3, p[0], p[1], p[2], 0, 0, 0, 1.2f, 1.2f, 1.2f);
+                    SCENE_START_SPRITE(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE,
+                                       SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 4, 2, -0.2f, 0.04f);
+                }
+            }
+            if (SCENE_FLIGHT_ELAPSED >= 0)
+                SCENE_FLIGHT_ELAPSED++;
+            if ((s16)++SCENE_FLIGHT_FRAME >= 190)
+                SCENE_STATE = 13;
         }
-        if (SCENE_FLIGHT_ELAPSED >= 0)
-            SCENE_FLIGHT_ELAPSED++;
-        if ((s16)++SCENE_FLIGHT_FRAME >= 190)
-            SCENE_STATE = 13;
         break;
     }
     /* Place the three actors and start their marker sprites. */
@@ -759,200 +759,200 @@ int UPDATE_FORMATION_SCENE(void)
             for (i = 0; i < 3; i++)
                 resetParticle(SCENE_FLIGHT_OBJECTS[i]);
         }
-        if (D_006A3BC4)
-            break;
-        if (!SCENE_STORM_FRAME)
-            op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
-        if (SCENE_STORM_FRAME == 20) {
-            Actor *a = SCENE_PARTY;
-            for (i = 0; i < 3; i++, a++) {
-                Position pos, delta;
-                float *n = SCENE_STORM_DIRS[i];
-                int angle;
-                pos[0] = a->transform.coordinates[0] + n[0] * 10;
-                pos[1] = a->transform.coordinates[1];
-                pos[2] = a->transform.coordinates[2] + n[2] * 10;
-                angle = SCENE_DIRECTION_ANGLE(n[0], n[2]);
-                SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
-                                   0.5f);
-                {
-                    float *next = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
-                    float *p = a->transform.coordinates;
-                    func_002DD038(delta, next, p);
-                    SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
-                    SCENE_BEAM(p, next, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
-                }
-            }
-            SCENE_BEAM_COUNT = 3;
-        }
-        t = SCENE_STORM_FRAME - 20;
-        if (t >= 0) {
-            if (t < 100) {
-            int age = t;
-            float fraction = age / 100.f;
-            int count = (age >> 3) + 2;
-            int sequence = SCENE_STORM_FRAME;
-            int forkFrame = SCENE_STORM_FRAME - 21;
-            float width = (fraction + 3.0f) * 0.025;
-            float life = (60.0f - fraction * 24.0f) * 0.25f;
-            int i, j;
-            if (age == 0)
-                count = 32;
-            do {
-                for (i = 0; i < 3; i++) {
-                    float *from = SCENE_PARTY[i].transform.coordinates;
-                    for (j = 0; j < 2; j++, sequence++) {
-                        Position v, extra, mirror, pad[2], path[3];
-                        float w, *to;
-                        int steps;
-                        int fork;
-                        v[0] = variedSpark(0.5, 2);
-                        v[1] = variedSpark(0.5, 2);
-                        v[2] = (func_001ACED8() - 1.0f) + 0.2;
-                        fork = 0;
-                        if ((u32)forkFrame < 69 && (sequence & 31) == 0) {
-                            fork = 1;
-                            if (v[0] > 0)
-                                v[0] += 1;
-                            else
-                                v[0] -= 1;
-                            if (v[1] > 0)
-                                v[1] += 1;
-                            else
-                                v[1] -= 1;
-                        }
-                        v[3] = 0;
-                        func_002DCEC8(v, v);
-                        func_002DD068(v, v, 20);
-                        v[3] = 1;
-                        mirror[0] = v[0];
-                        mirror[1] = v[1];
-                        mirror[2] = -v[2];
-                        mirror[3] = 1;
-                        if (fork) {
-                            extra[0] = 2 * v[0];
-                            extra[1] = 2 * v[1];
-                            extra[2] = 0;
-                            extra[3] = 1;
-                        }
-                        func_002DCE08(v, SCENE_STORM_MATRICES[i], v);
-                        func_002DCE08(mirror, SCENE_STORM_MATRICES[i], mirror);
-                        if (fork)
-                            func_002DCE08(extra, SCENE_STORM_MATRICES[i], extra);
-                        to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
-                        func_002DD020(path[0], from, v);
-                        path[0][3] = 1;
-                        func_002DD020(path[2], to, mirror);
-                        path[2][3] = 1;
-                        w = (func_001ACED8() - 1.0f) * 3.0 * width;
-                        steps = (int)((func_001ACED8() - 1.0f) * 3.0 * life);
-                        if (fork) {
-                            Sprite *sprite;
-                            func_002DD020(path[1], from, to);
-                            func_002DD068(path[1], path[1], 0.5);
-                            func_002DD020(path[1], path[1], extra);
-                            path[1][3] = 1;
-                            sprite = SCENE_ALLOCATE_SPRITE();
-                            if (sprite)
-                                SCENE_START_SPRITE(sprite, path, 3, (steps >> 2) + 5, 1, j & 1, SCENE_SPARK_TEXTURE,
-                                                   0x80808ca0, 0x04040404, 1, 0.05f, 0.0015625f, 0);
-                        } else if (j == 0)
-                            SCENE_BEAM(path[0], path[2], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
-                        else
-                            SCENE_BEAM(path[2], path[0], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
+        if (!D_006A3BC4) {
+            if (!SCENE_STORM_FRAME)
+                op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
+            if (SCENE_STORM_FRAME == 20) {
+                Actor *a = SCENE_PARTY;
+                for (i = 0; i < 3; i++, a++) {
+                    Position pos, delta;
+                    float *n = SCENE_STORM_DIRS[i];
+                    int angle;
+                    pos[0] = a->transform.coordinates[0] + n[0] * 10;
+                    pos[1] = a->transform.coordinates[1];
+                    pos[2] = a->transform.coordinates[2] + n[2] * 10;
+                    angle = SCENE_DIRECTION_ANGLE(n[0], n[2]);
+                    SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
+                                       0.5f);
+                    {
+                        float *next = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
+                        float *p = a->transform.coordinates;
+                        func_002DD038(delta, next, p);
+                        SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
+                        SCENE_BEAM(p, next, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
                     }
                 }
-            } while (--count);
+                SCENE_BEAM_COUNT = 3;
             }
-            if (SCENE_STORM_FRAME < 184) {
-                for (i = 3, beam = &SCENE_BEAMS[3]; i < 512; i++, beam++)
-                    if (beam->active && ++beam->age >= beam->lifetime)
-                        beam->active = 0;
-                if (t >= 15) {
-                    t -= 15;
-                    color = t * 96 / 85;
-                    life = 30 - t * 30 / 85;
-                    k = t >> 2;
-                    if (k > 20)
-                        k = 20;
-                    if (color > 96)
-                        color = 96;
-                    if (life < 4)
-                        life = 4;
-                    for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++)
-                        if (beam->active) {
-                            beam->subdivisions = k;
-                            beam->lifetime = life;
-                            beam->color = GRAY(color);
-                            if (++beam->age >= life)
-                                beam->age = 0;
-                        }
-                }
-            }
-            if (SCENE_STORM_FRAME == 150) {
-                float *layer = (float *)SCENE_GET_LAYER(0);
-                SCENE_CAMERA_KEYS[0][0] = layer[36];
-                SCENE_CAMERA_KEYS[0][1] = layer[37];
-                SCENE_CAMERA_KEYS[0][2] = layer[38];
-                SCENE_CAMERA_KEYS[1][0] = layer[40];
-                SCENE_CAMERA_KEYS[1][1] = layer[41];
-                SCENE_CAMERA_KEYS[1][2] = layer[42];
-                func_002D02E8(SCENE_FORMATION_SOUND, 20, 24, 256);
-                for (i = 0; i < 3; i++)
-                    SCENE_SHOW_ACTOR(&SCENE_PARTY[i], 0);
-            }
-            t = SCENE_STORM_FRAME - 150;
-            if (t >= 0 && t <= 70) {
-                int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
-                SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000,
-                                   sampleAngle(yaw) * 112.32000000000001);
-                for (i = 0; i < 3; i++) {
-                    SCENE_BEAMS[i].from = SCENE_TRAILS[i].position = SCENE_PARTY[i].transform.position;
-                    SCENE_BEAMS[i].to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.position;
-                }
-                if (t < 30) {
-                    s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
+            t = SCENE_STORM_FRAME - 20;
+            if (t >= 0) {
+                if (t < 100) {
+                int age = t;
+                float fraction = age / 100.f;
+                int count = (age >> 3) + 2;
+                int sequence = SCENE_STORM_FRAME;
+                int forkFrame = SCENE_STORM_FRAME - 21;
+                float width = (fraction + 3.0f) * 0.025;
+                float life = (60.0f - fraction * 24.0f) * 0.25f;
+                int i, j;
+                if (age == 0)
+                    count = 32;
+                do {
                     for (i = 0; i < 3; i++) {
-                        s16 *scale = (s16 *)(SCENE_ASCENT_OBJECTS[i] + 0x70);
-                        scale[3] = fade;
-                        scale[2] = fade;
-                        scale[1] = fade;
-                        scale[0] = fade;
+                        float *from = SCENE_PARTY[i].transform.coordinates;
+                        for (j = 0; j < 2; j++, sequence++) {
+                            Position v, extra, mirror, pad[2], path[3];
+                            float w, *to;
+                            int steps;
+                            int fork;
+                            v[0] = variedSpark(0.5, 2);
+                            v[1] = variedSpark(0.5, 2);
+                            v[2] = (func_001ACED8() - 1.0f) + 0.2;
+                            fork = 0;
+                            if ((u32)forkFrame < 69 && (sequence & 31) == 0) {
+                                fork = 1;
+                                if (v[0] > 0)
+                                    v[0] += 1;
+                                else
+                                    v[0] -= 1;
+                                if (v[1] > 0)
+                                    v[1] += 1;
+                                else
+                                    v[1] -= 1;
+                            }
+                            v[3] = 0;
+                            func_002DCEC8(v, v);
+                            func_002DD068(v, v, 20);
+                            v[3] = 1;
+                            mirror[0] = v[0];
+                            mirror[1] = v[1];
+                            mirror[2] = -v[2];
+                            mirror[3] = 1;
+                            if (fork) {
+                                extra[0] = 2 * v[0];
+                                extra[1] = 2 * v[1];
+                                extra[2] = 0;
+                                extra[3] = 1;
+                            }
+                            func_002DCE08(v, SCENE_STORM_MATRICES[i], v);
+                            func_002DCE08(mirror, SCENE_STORM_MATRICES[i], mirror);
+                            if (fork)
+                                func_002DCE08(extra, SCENE_STORM_MATRICES[i], extra);
+                            to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
+                            func_002DD020(path[0], from, v);
+                            path[0][3] = 1;
+                            func_002DD020(path[2], to, mirror);
+                            path[2][3] = 1;
+                            w = (func_001ACED8() - 1.0f) * 3.0 * width;
+                            steps = (int)((func_001ACED8() - 1.0f) * 3.0 * life);
+                            if (fork) {
+                                Sprite *sprite;
+                                func_002DD020(path[1], from, to);
+                                func_002DD068(path[1], path[1], 0.5);
+                                func_002DD020(path[1], path[1], extra);
+                                path[1][3] = 1;
+                                sprite = SCENE_ALLOCATE_SPRITE();
+                                if (sprite)
+                                    SCENE_START_SPRITE(sprite, path, 3, (steps >> 2) + 5, 1, j & 1, SCENE_SPARK_TEXTURE,
+                                                       0x80808ca0, 0x04040404, 1, 0.05f, 0.0015625f, 0);
+                            } else if (j == 0)
+                                SCENE_BEAM(path[0], path[2], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
+                            else
+                                SCENE_BEAM(path[2], path[0], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
+                        }
+                    }
+                } while (--count);
+                }
+                if (SCENE_STORM_FRAME < 184) {
+                    for (i = 3, beam = &SCENE_BEAMS[3]; i < 512; i++, beam++)
+                        if (beam->active && ++beam->age >= beam->lifetime)
+                            beam->active = 0;
+                    if (t >= 15) {
+                        t -= 15;
+                        color = t * 96 / 85;
+                        life = 30 - t * 30 / 85;
+                        k = t >> 2;
+                        if (k > 20)
+                            k = 20;
+                        if (color > 96)
+                            color = 96;
+                        if (life < 4)
+                            life = 4;
+                        for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++)
+                            if (beam->active) {
+                                beam->subdivisions = k;
+                                beam->lifetime = life;
+                                beam->color = GRAY(color);
+                                if (++beam->age >= life)
+                                    beam->age = 0;
+                            }
                     }
                 }
-            }
-            t = SCENE_STORM_FRAME - 190;
-            if (t >= 0 && t < 60) {
-                int rest = 60 - t;
-                float width = rest / 12.0f;
-                k = rest / 3;
-                color = rest * 96 / 60;
-                for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++) {
-                    if (!beam->active)
-                        continue;
-                    beam->color = GRAY(color);
-                    beam->subdivisions = k;
-                    beam->width = width;
+                if (SCENE_STORM_FRAME == 150) {
+                    float *layer = (float *)SCENE_GET_LAYER(0);
+                    SCENE_CAMERA_KEYS[0][0] = layer[36];
+                    SCENE_CAMERA_KEYS[0][1] = layer[37];
+                    SCENE_CAMERA_KEYS[0][2] = layer[38];
+                    SCENE_CAMERA_KEYS[1][0] = layer[40];
+                    SCENE_CAMERA_KEYS[1][1] = layer[41];
+                    SCENE_CAMERA_KEYS[1][2] = layer[42];
+                    func_002D02E8(SCENE_FORMATION_SOUND, 20, 24, 256);
+                    for (i = 0; i < 3; i++)
+                        SCENE_SHOW_ACTOR(&SCENE_PARTY[i], 0);
                 }
-            } else if (t == 60)
-                SCENE_CLEAR_BEAMS();
-            if (SCENE_STORM_FRAME == 184) {
-                SCENE_START_EFFECT(SCENE_BURST_B, 15, 0, formationCenter[1], 0, 0, 0, 0, 0.4f, 0.4f, 0.4f);
-            } else if (SCENE_STORM_FRAME == 194) {
-                for (i = 0; i < 3; i++)
-                    resetParticle(SCENE_ASCENT_OBJECTS[i]);
-                SCENE_RESET_SPRITES();
-            } else if (SCENE_STORM_FRAME == 274) {
-                func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
-                func_002DD0B0(SCENE_FINISH_PATH[1], formationCenter);
-                SCENE_FINISH_PATH[1][1] += 2000;
-                SCENE_START_SPRITE(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 0x10808ca0,
-                                   0, 8, 4, -0.4f, 0.08f);
-                SCENE_START_EFFECT(SCENE_BURST_A, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
+                t = SCENE_STORM_FRAME - 150;
+                if (t >= 0 && t <= 70) {
+                    int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
+                    SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000,
+                                       sampleAngle(yaw) * 112.32000000000001);
+                    for (i = 0; i < 3; i++) {
+                        SCENE_BEAMS[i].from = SCENE_TRAILS[i].position = SCENE_PARTY[i].transform.position;
+                        SCENE_BEAMS[i].to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.position;
+                    }
+                    if (t < 30) {
+                        s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
+                        for (i = 0; i < 3; i++) {
+                            s16 *scale = (s16 *)(SCENE_ASCENT_OBJECTS[i] + 0x70);
+                            scale[3] = fade;
+                            scale[2] = fade;
+                            scale[1] = fade;
+                            scale[0] = fade;
+                        }
+                    }
+                }
+                t = SCENE_STORM_FRAME - 190;
+                if (t >= 0 && t < 60) {
+                    int rest = 60 - t;
+                    float width = rest / 12.0f;
+                    k = rest / 3;
+                    color = rest * 96 / 60;
+                    for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++) {
+                        if (!beam->active)
+                            continue;
+                        beam->color = GRAY(color);
+                        beam->subdivisions = k;
+                        beam->width = width;
+                    }
+                } else if (t == 60)
+                    SCENE_CLEAR_BEAMS();
+                if (SCENE_STORM_FRAME == 184) {
+                    SCENE_START_EFFECT(SCENE_BURST_B, 15, 0, formationCenter[1], 0, 0, 0, 0, 0.4f, 0.4f, 0.4f);
+                } else if (SCENE_STORM_FRAME == 194) {
+                    for (i = 0; i < 3; i++)
+                        resetParticle(SCENE_ASCENT_OBJECTS[i]);
+                    SCENE_RESET_SPRITES();
+                } else if (SCENE_STORM_FRAME == 274) {
+                    func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
+                    func_002DD0B0(SCENE_FINISH_PATH[1], formationCenter);
+                    SCENE_FINISH_PATH[1][1] += 2000;
+                    SCENE_START_SPRITE(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 0x10808ca0,
+                                       0, 8, 4, -0.4f, 0.08f);
+                    SCENE_START_EFFECT(SCENE_BURST_A, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
+                }
             }
+            if (++SCENE_STORM_FRAME >= 304)
+                SCENE_STATE = 21;
         }
-        if (++SCENE_STORM_FRAME >= 304)
-            SCENE_STATE = 21;
         break;
     }
     /* Time the burst effects and target cues. */
@@ -993,57 +993,57 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_SELECT_VIEW(1);
             SCENE_TARGET_CIRCLE(SCENE_TARGETS, SCENE_ACTOR_COUNT, formationCenter, 0, 0, 10.0f);
         }
-        if (D_006A3BC4)
-            break;
-        if (!SCENE_BURST_FRAME) {
-#ifndef SCENE_SHORT_OPENING
-            op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
-#endif
-            func_0014D3F0(7, 2, SCENE_MOTION_RESOURCE);
-        }
-#ifdef SCENE_SHORT_OPENING
-        if (SCENE_BURST_FRAME == 5)
-            op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
-#endif
-        if (SCENE_BURST_FRAME == delay) {
-            func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
-            func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
-            SCENE_BURST_POSITIONS[0][1] -= 2000;
-            SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE,
-                               0x40808ca0, 0x02000000, 4, 5.6f, -0.4f, 0.08f);
-        }
-        frame = (s16)SCENE_BURST_FRAME;
-        if (frame >= delay + 15 && frame < delay + 30) {
-            int layer;
-            scale = 1.0f - (u32)(frame - delay - 15) / 15.0f;
-            layer = SCENE_GET_LAYER(0);
-            scale *= 5.0f;
-            SCENE_SET_LAYER_SCALE(layer, 1, 1, scale, scale);
-        } else if (frame >= delay + 55) {
-            scale = 1.0f - (frame / 150);
-            SCENE_SET_LAYER_SCALE(SCENE_GET_LAYER(0), 1, 1, scale, scale);
-            if (FFXGetLang() != 1) {
-                if (!SCENE_BURST_DELAY && (s16)SCENE_BURST_SHOTS > 0) {
-                    SCENE_BURST_DELAY = (int)(((func_001ACED8() - 1.0f) * 10.0f + 20.0f) / SCENE_ACTOR_COUNT);
-                    func_001C5E90(SCENE_CHARACTER,
-                                  SCENE_TARGETS[(s16)SCENE_BURST_SHOTS % SCENE_ACTOR_COUNT].actorId, 0);
-                    SCENE_BURST_SHOTS--;
-                }
-                SCENE_BURST_DELAY--;
+        if (!D_006A3BC4) {
+            if (!SCENE_BURST_FRAME) {
+    #ifndef SCENE_SHORT_OPENING
+                op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
+    #endif
+                func_0014D3F0(7, 2, SCENE_MOTION_RESOURCE);
             }
-        } else
-            SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
-        if ((s16)SCENE_BURST_FRAME == delay + 15) {
-            centerEffect(SCENE_BURST_C, 8, 2);
-            centerEffect(SCENE_BURST_A, 23, 2);
-        } else if ((s16)SCENE_BURST_FRAME == delay + 55)
-            centerEffect(SCENE_BURST_B, 1, 2);
-        if ((s16)SCENE_BURST_FRAME == delay + 61) {
-            resetParticle(SCENE_FORMATION_EFFECT);
-            SCENE_SELECT_VIEW(0);
+    #ifdef SCENE_SHORT_OPENING
+            if (SCENE_BURST_FRAME == 5)
+                op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
+    #endif
+            if (SCENE_BURST_FRAME == delay) {
+                func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
+                func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
+                SCENE_BURST_POSITIONS[0][1] -= 2000;
+                SCENE_START_SPRITE(SCENE_SPRITES, SCENE_BURST_POSITIONS, 2, 15, 0, 0, SCENE_BURST_TEXTURE,
+                                   0x40808ca0, 0x02000000, 4, 5.6f, -0.4f, 0.08f);
+            }
+            frame = (s16)SCENE_BURST_FRAME;
+            if (frame >= delay + 15 && frame < delay + 30) {
+                int layer;
+                scale = 1.0f - (u32)(frame - delay - 15) / 15.0f;
+                layer = SCENE_GET_LAYER(0);
+                scale *= 5.0f;
+                SCENE_SET_LAYER_SCALE(layer, 1, 1, scale, scale);
+            } else if (frame >= delay + 55) {
+                scale = 1.0f - (frame / 150);
+                SCENE_SET_LAYER_SCALE(SCENE_GET_LAYER(0), 1, 1, scale, scale);
+                if (FFXGetLang() != 1) {
+                    if (!SCENE_BURST_DELAY && (s16)SCENE_BURST_SHOTS > 0) {
+                        SCENE_BURST_DELAY = (int)(((func_001ACED8() - 1.0f) * 10.0f + 20.0f) / SCENE_ACTOR_COUNT);
+                        func_001C5E90(SCENE_CHARACTER,
+                                      SCENE_TARGETS[(s16)SCENE_BURST_SHOTS % SCENE_ACTOR_COUNT].actorId, 0);
+                        SCENE_BURST_SHOTS--;
+                    }
+                    SCENE_BURST_DELAY--;
+                }
+            } else
+                SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
+            if ((s16)SCENE_BURST_FRAME == delay + 15) {
+                centerEffect(SCENE_BURST_C, 8, 2);
+                centerEffect(SCENE_BURST_A, 23, 2);
+            } else if ((s16)SCENE_BURST_FRAME == delay + 55)
+                centerEffect(SCENE_BURST_B, 1, 2);
+            if ((s16)SCENE_BURST_FRAME == delay + 61) {
+                resetParticle(SCENE_FORMATION_EFFECT);
+                SCENE_SELECT_VIEW(0);
+            }
+            if ((s16)++SCENE_BURST_FRAME >= delay + 205)
+                SCENE_STATE = 23;
         }
-        if ((s16)++SCENE_BURST_FRAME >= delay + 205)
-            SCENE_STATE = 23;
         break;
     }
     /* Restore the scene and scatter sparks. */
@@ -1117,37 +1117,37 @@ int UPDATE_FORMATION_SCENE(void)
     #endif
                 SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[0]);
         }
-        if (D_006A3BC4)
-            break;
-        if ((s16)SCENE_SPARKS_FRAME < 60) {
-            for (i = 0; i < 16; i++) {
-                Spark *s = SCENE_ALLOCATE_SPARK();
-                if (!s)
-                    break;
-                s->update = SCENE_TICK_SPARK;
-                s->age = s->flags = 0;
-                s->texture = SCENE_SPARK_TEXTURE;
-                s->type = 1;
-                s->color = 0x20808080;
-                s->size = 0.005f;
-                s->growth = 0.001f;
-                s->acceleration = -0.0002f;
-                s->position[0] = variedSpark(0.5, 8);
-                s->position[1] = variedSpark(0.5, 8);
-                s->position[2] = ((func_001ACED8() - 1.0f) + 1.0f) * 10.0f;
-                s->position[3] = 1;
-                s->velocity[0] = variedSpark(0.5, 0.1f);
-                s->velocity[1] = variedSpark(0.3, 0.02f);
-                s->velocity[2] = variedSpark(0.5, 0.1f);
-                s->spin[0] = variedSpark(0.5, 0.01f);
-                s->spin[1] = (func_001ACED8() - 1.0f) * 0.002f;
-                s->spin[2] = variedSpark(0.5, 0.01f);
+        if (!D_006A3BC4) {
+            if ((s16)SCENE_SPARKS_FRAME < 60) {
+                for (i = 0; i < 16; i++) {
+                    Spark *s = SCENE_ALLOCATE_SPARK();
+                    if (!s)
+                        break;
+                    s->update = SCENE_TICK_SPARK;
+                    s->age = s->flags = 0;
+                    s->texture = SCENE_SPARK_TEXTURE;
+                    s->type = 1;
+                    s->color = 0x20808080;
+                    s->size = 0.005f;
+                    s->growth = 0.001f;
+                    s->acceleration = -0.0002f;
+                    s->position[0] = variedSpark(0.5, 8);
+                    s->position[1] = variedSpark(0.5, 8);
+                    s->position[2] = ((func_001ACED8() - 1.0f) + 1.0f) * 10.0f;
+                    s->position[3] = 1;
+                    s->velocity[0] = variedSpark(0.5, 0.1f);
+                    s->velocity[1] = variedSpark(0.3, 0.02f);
+                    s->velocity[2] = variedSpark(0.5, 0.1f);
+                    s->spin[0] = variedSpark(0.5, 0.01f);
+                    s->spin[1] = (func_001ACED8() - 1.0f) * 0.002f;
+                    s->spin[2] = variedSpark(0.5, 0.01f);
+                }
             }
+            if (SCENE_SPARKS_FRAME == 30)
+                func_001C5E90(SCENE_CHARACTER, -5, 0);
+            if ((s16)++SCENE_SPARKS_FRAME >= 90)
+                SCENE_STATE = 24;
         }
-        if (SCENE_SPARKS_FRAME == 30)
-            func_001C5E90(SCENE_CHARACTER, -5, 0);
-        if ((s16)++SCENE_SPARKS_FRAME >= 90)
-            SCENE_STATE = 24;
         break;
     }
     /* Finish the actor animations and fade the effect layer. */
@@ -1176,63 +1176,63 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_SET_CENTER(formationCenter, SCENE_PARTY[0].yaw);
             SCENE_START_SCRIPT(SCENE_FINALE_SCRIPT);
         }
-        if (D_006A3BC4)
-            break;
-        if (SCENE_FINALE_FRAME == 0) {
-            op_oef2_se_on(SCENE_FINALE_SOUND, 64, 256);
-            func_0014D3F0(7, 3, SCENE_MOTION_RESOURCE);
-        }
-        for (i = 0, actor = SCENE_PARTY; i < 3; i++, actor++) {
-            switch (i) {
-            case 0:
-                if (SCENE_FINALE_FRAME == 40) {
-                    SCENE_SHOW_ACTOR(actor, 1);
-                    SCENE_SET_MOTION(actor, 200);
-                }
-                if (actor->motion == 200) {
-                    if (actor->frame == 17) {
-                        SCENE_START_EFFECT(SCENE_FINALE_EFFECT_A, 11, actor->transform.coordinates[0],
-                                           actor->transform.coordinates[1] - 0.1f,
-                                           actor->transform.coordinates[2], 0, 0, 0, 0.17f, 0.17f, 0.17f);
-                        SCENE_FADE_FRAME = 0;
-                    } else if (actor->frame == actor->endFrame)
-                        SCENE_SET_MOTION(actor, 201);
-                }
-                break;
-            case 1:
-                if (actor->motion == 200) {
-                    if (actor->frame == actor->endFrame)
-                        SCENE_SET_MOTION(actor, 201);
-                }
-                break;
-            case 2:
-                if (SCENE_FINALE_FRAME == 40) {
-                    SCENE_SHOW_ACTOR(actor, 1);
-                    SCENE_SET_MOTION(actor, 200);
-                }
-                if (actor->motion == 200) {
-                    if (actor->frame == 84) {
-                        func_00107428(actor->model, 28, 0, right);
-                        func_00107428(actor->model, 17, 0, left);
-                        right[0] = (right[0] + left[0]) * 0.5f;
-                        right[1] = (right[1] + left[1]) * 0.5f;
-                        right[2] = (right[2] + left[2]) * 0.5f;
-                        SCENE_START_EFFECT(SCENE_FINALE_EFFECT_B, 19, right[0], right[1], right[2], 0, 0, 0,
-                                           0.1f, 0.1f, 0.1f);
-                    } else if (actor->frame == actor->endFrame)
-                        SCENE_SET_MOTION(actor, 201);
-                }
-                break;
+        if (!D_006A3BC4) {
+            if (SCENE_FINALE_FRAME == 0) {
+                op_oef2_se_on(SCENE_FINALE_SOUND, 64, 256);
+                func_0014D3F0(7, 3, SCENE_MOTION_RESOURCE);
             }
+            for (i = 0, actor = SCENE_PARTY; i < 3; i++, actor++) {
+                switch (i) {
+                case 0:
+                    if (SCENE_FINALE_FRAME == 40) {
+                        SCENE_SHOW_ACTOR(actor, 1);
+                        SCENE_SET_MOTION(actor, 200);
+                    }
+                    if (actor->motion == 200) {
+                        if (actor->frame == 17) {
+                            SCENE_START_EFFECT(SCENE_FINALE_EFFECT_A, 11, actor->transform.coordinates[0],
+                                               actor->transform.coordinates[1] - 0.1f,
+                                               actor->transform.coordinates[2], 0, 0, 0, 0.17f, 0.17f, 0.17f);
+                            SCENE_FADE_FRAME = 0;
+                        } else if (actor->frame == actor->endFrame)
+                            SCENE_SET_MOTION(actor, 201);
+                    }
+                    break;
+                case 1:
+                    if (actor->motion == 200) {
+                        if (actor->frame == actor->endFrame)
+                            SCENE_SET_MOTION(actor, 201);
+                    }
+                    break;
+                case 2:
+                    if (SCENE_FINALE_FRAME == 40) {
+                        SCENE_SHOW_ACTOR(actor, 1);
+                        SCENE_SET_MOTION(actor, 200);
+                    }
+                    if (actor->motion == 200) {
+                        if (actor->frame == 84) {
+                            func_00107428(actor->model, 28, 0, right);
+                            func_00107428(actor->model, 17, 0, left);
+                            right[0] = (right[0] + left[0]) * 0.5f;
+                            right[1] = (right[1] + left[1]) * 0.5f;
+                            right[2] = (right[2] + left[2]) * 0.5f;
+                            SCENE_START_EFFECT(SCENE_FINALE_EFFECT_B, 19, right[0], right[1], right[2], 0, 0, 0,
+                                               0.1f, 0.1f, 0.1f);
+                        } else if (actor->frame == actor->endFrame)
+                            SCENE_SET_MOTION(actor, 201);
+                    }
+                    break;
+                }
+            }
+            if ((s16)SCENE_FADE_FRAME < 15) {
+                scale = 1.0f - (s16)SCENE_FADE_FRAME / 15.0f;
+                SCENE_SET_LAYER_SCALE(SCENE_GET_LAYER(0), 1, 1, scale, scale);
+                SCENE_FADE_FRAME++;
+            } else
+                SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
+            if ((s16)++SCENE_FINALE_FRAME >= 160)
+                SCENE_STATE = 100;
         }
-        if ((s16)SCENE_FADE_FRAME < 15) {
-            scale = 1.0f - (s16)SCENE_FADE_FRAME / 15.0f;
-            SCENE_SET_LAYER_SCALE(SCENE_GET_LAYER(0), 1, 1, scale, scale);
-            SCENE_FADE_FRAME++;
-        } else
-            SCENE_CLEAR_LAYER(SCENE_GET_LAYER(0));
-        if ((s16)++SCENE_FINALE_FRAME >= 160)
-            SCENE_STATE = 100;
         break;
     }
     case 100:
