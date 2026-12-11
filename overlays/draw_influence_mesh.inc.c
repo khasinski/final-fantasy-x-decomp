@@ -13,7 +13,7 @@ typedef union {
     u32 w[4];
 } Qword;
 
-#include "../p1_overlay.h"
+#include "p1_overlay.h"
 #include "textured_mesh_geometry.h"
 
 typedef struct {
