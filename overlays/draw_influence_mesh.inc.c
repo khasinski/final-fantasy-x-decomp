@@ -151,11 +151,13 @@ extern void COMPUTE_ALPHA(float *, Vec *, int, Influence *, int);
     CORNER_XYZF(vf, fog[tri->vertex[k]]);                                                          \
     p++
 
+#ifdef PACKED_SIGNED_UV
 /* One influence centre into object space; the inlined call keeps its own copy of the source. */
 static inline void apply_influence(float *dst, float *src, float *m)
 {
     TRANSFORM_INFLUENCE(dst, src, m);
 }
+#endif
 
 void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatrix, Matrix light,
                          Influence *influences, int count)
@@ -292,7 +294,13 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
         multiply_matrix(transform, lighting, transform);
         LOAD_ROWS3(9, 10, 11, transform);
         for (j = 0; j < count; j++) {
+#ifdef PACKED_SIGNED_UV
             apply_influence(influences[j].transformed, influences[j].position, (float *)object);
+#else
+            Influence *inf = &influences[j];
+
+            TRANSFORM_INFLUENCE(inf->transformed, inf->position, object);
+#endif
         }
         COMPUTE_ALPHA(alpha, worldPoints, sub->points, influences, count);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
