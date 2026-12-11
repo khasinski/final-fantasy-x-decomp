@@ -259,6 +259,7 @@ again:
     }
     case 100: {
         Args *p;
+
         w->eye.offset[0] = w->focus.value[0] = D_01B17E80;
         w->eye.offset[1] = w->focus.value[1] = -25.0f;
         w->eye.offset[2] = w->focus.value[2] = -12.0f;
@@ -297,6 +298,7 @@ again:
         break;
     case 150: {
         Args *p;
+
         p = &a;
         D_01B00C60.alpha = 0.0f;
         D_01B00C60.targetAlpha = 0.0f;
@@ -633,6 +635,7 @@ again:
         break;
     case 600: {
         Args *p;
+
         p = &a;
         D_01B00C60.alpha = 0.0f;
         D_01B00C60.targetAlpha = 0.0f;
