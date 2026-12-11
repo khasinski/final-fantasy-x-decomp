@@ -44,6 +44,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     Vec4 *np;
     int k;
     u64 col;
+    u64 grey;
     int i;
     int j;
     int a;
@@ -80,6 +81,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     float g;
     float e;
 
+    grey = 0x808080;
     hdr = &out->hdr;
     out->flags = 0x10;
     out->primitiveCount = 0x400;
@@ -249,63 +251,82 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     for (i = 0; i < 32; i++) {
         a = i * 128;
         c = (a + 0x400) & 0xFFF;
-        c0 = eff_sin_t[c];
-        s0 = eff_sin_t[a];
-        c1 = eff_sin_t[(c + 0x80) & 0xFFF];
-        e = eff_sin_t[(a + 0x80) & 0xFFF];
         t = 0.0f;
         r = rEnd;
         k = i * 33;
-        j = 0;
-    sector:
-        q = k + j;
-        pr->vertex[0] = pr->normal[0] = q;
-        pr->vertex[1] = q + 1;
-        pr->vertex[2] = q + 33;
-        pr->vertex[3] = q + 34;
-        pr->normal[1] = q + 1;
-        pr->normal[2] = q + 33;
-        pr->normal[3] = q + 34;
-        q = 128 - j * 4;
-        /* DEBT(ORDER): retail builds the discarded alpha color only after the index stores. */
-        __asm__ volatile("" ::: "memory");
-        col = 0x808080;
-        col |= (u64)(u8)q << 24;
-        /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
-        __asm__ volatile("" : : "r"(col));
-        h = 0x80808080;
-        pr->rgba[0] = h;
-        pr->rgba[1] = h;
-        pr->rgba[2] = h;
-        pr->rgba[3] = h;
-        {
-            float u0, v0, u1, v1, u2, v2, u3, v3, tn;
-            u0 = c0 * t;
-            v0 = s0 * t;
-            r += dr;
-            u2 = c1 * t;
-            v2 = e * t;
-            /* DEBT(ORDER): retail finishes every product of the old radius before advancing it. */
+        for (j = 0; j < 32; j++) {
+            float x, y, ax, ay, bx, by, cx, cy, dx, dy;
+            register int n1 __asm__("$2");
+            register int n33 __asm__("$3");
+            register int n34 __asm__("$4");
+            int a4;
+            q = k + j;
+            a4 = j * 4;
+            n34 = q + 34;
+            __asm__("" : "+r"(q) : "r"(n34));
+            n1 = q + 1;
+            n33 = q + 33;
+            pr->vertex[0] = q;
+            pr->normal[0] = q;
+            pr->vertex[1] = n1;
             __asm__ volatile("");
-            tn = t + r;
-            u1 = c0 * tn;
-            v1 = s0 * tn;
-            u3 = c1 * tn;
-            v3 = e * tn;
-            pr->uv[0][0] = ring_texcoord(u0, x0, height2, sc);
-            pr->uv[0][1] = ring_texcoord(v0, y0, oy, sc);
-            pr->uv[2][0] = ring_texcoord(u2, x0, height2, sc);
-            pr->uv[1][0] = ring_texcoord(u1, x0, height2, sc);
-            pr->uv[2][1] = ring_texcoord(v2, y0, oy, sc);
-            pr->uv[1][1] = ring_texcoord(v1, y0, oy, sc);
-            pr->uv[3][0] = ring_texcoord(u3, x0, height2, sc);
-            pr->uv[3][1] = ring_texcoord(v3, y0, oy, sc);
-            t = tn;
+            q = 128 - a4;
+            __asm__("" : "+r"(q));
+            __asm__ volatile("");
+            pr->normal[2] = n33;
+            pr->normal[3] = n34;
+            pr->vertex[2] = n33;
+            pr->vertex[3] = n34;
+            pr->normal[1] = n1;
+            __asm__ volatile("");
+            {
+                register u64 al __asm__("$6");
+                register u64 cc __asm__("$2");
+                al = (u8)q;
+                al <<= 24;
+                __asm__ volatile("");
+                cc = 0x808080;
+                __asm__("" : "+r"(cc));
+                cc |= al;
+                /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
+                __asm__ volatile("" : : "r"(cc));
+            }
+            do {
+                register u32 w __asm__("$2");
+                w = 0x80808080;
+                pr->rgba[1] = w;
+                pr->rgba[2] = w;
+                pr->rgba[3] = w;
+                pr->rgba[0] = w;
+            } while (0);
+            x = eff_sin_t[c] * t;
+            y = eff_sin_t[a] * t;
+            r += dr;
+            ax = x * x0;
+            ay = y * y0;
+            x = eff_sin_t[(c + 0x80) & 0xFFF] * t;
+            y = eff_sin_t[(a + 0x80) & 0xFFF] * t;
+            t += r;
+            bx = x * x0;
+            by = y * y0;
+            x = eff_sin_t[c] * t;
+            y = eff_sin_t[a] * t;
+            cx = x * x0;
+            cy = y * y0;
+            x = eff_sin_t[(c + 0x80) & 0xFFF] * t;
+            y = eff_sin_t[(a + 0x80) & 0xFFF] * t;
+            dx = x * x0;
+            dy = y * y0;
+            pr->uv[0][0] = (int)((ax * sc + height2) * 4096.0f);
+            pr->uv[0][1] = (int)((ay * sc + oy) * 4096.0f);
+            pr->uv[2][0] = (int)((bx * sc + height2) * 4096.0f);
+            pr->uv[2][1] = (int)((by * sc + oy) * 4096.0f);
+            pr->uv[1][0] = (int)((cx * sc + height2) * 4096.0f);
+            pr->uv[1][1] = (int)((cy * sc + oy) * 4096.0f);
+            pr->uv[3][0] = (int)((dx * sc + height2) * 4096.0f);
+            pr->uv[3][1] = (int)((dy * sc + oy) * 4096.0f);
+            pr++;
         }
-        j++;
-        pr++;
-        if (j < 32)
-            goto sector;
     }
     ((P2PrimHdr *)pr)->type = -1;
     return (u8 *)mesh + mesh->normalOffset + mesh->normalCount * 16;
