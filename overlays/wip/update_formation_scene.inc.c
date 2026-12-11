@@ -111,7 +111,6 @@ extern void SCENE_RESET_SCRIPT(void), graphicCharacterInstanceSetMeshSegmentAlph
 extern void SCENE_HIDE_TARGETS(Actor *, int), SCENE_SHOW_ACTOR(Actor *, int),
     SCENE_SHOW_ACTORS(Actor *, int, int);
 
-#ifndef SCENE_SHORT_OPENING
 extern int SCENE_MOTION_RESOURCE, SCENE_OPENING_SOUND, SCENE_OPENING_MODE, SCENE_OPENING_BUSY;
 extern s16 SCENE_OPENING_REMAINING;
 extern u8 SCENE_OPENING_SCRIPT[], SCENE_OPENING_PARTICLE[];
@@ -120,8 +119,6 @@ extern void func_00107428(int, int, int, float *);
 extern float MsGetChrGround(int);
 extern int SCENE_GET_LAYER(int);
 extern void SCENE_SET_LAYER_SCALE(int, int, int, float, float), SCENE_CLEAR_LAYER(int);
-
-#endif
 
 extern void func_0014D3F0(int, int, int), func_00107428(int, int, int, float *);
 extern void SCENE_SET_LAYER_SCALE(int, int, int, float, float), SCENE_CLEAR_LAYER(int);
@@ -311,38 +308,11 @@ int UPDATE_FORMATION_SCENE(void)
     /* Start the full or abbreviated opening. */
     case 0:
 #ifdef SCENE_SHORT_OPENING
-    {
-        int i;
-        if (!SCENE_OPENING_STARTED) {
-            SCENE_OPENING_STARTED = 1;
-            SCENE_RESET_SCRIPT();
-            SCENE_SELECT_VIEW(0);
-            func_002D02E8(SCENE_FORMATION_SOUND, 0, 29, 256);
-#ifdef SCENE_MODEL_PARTS
-            if (SCENE_ENABLE_PART_A) {
-                SET_MODEL_PARTS(1);
-            } else if (SCENE_ENABLE_PART_B) {
-                SET_MODEL_PARTS(1);
-            }
+    /* DEBT(FAKE): the abbreviated builds still compile the full opening behind a constant-false test. It
+     * emits nothing, but its pseudos shift the numbering of the later PRE registers so the burst sprite
+     * loop's spill slots come out in retail's order. */
+    if (0)
 #endif
-        }
-        if (!D_006A3BC4 && (s16)++SCENE_OPENING_FRAME >= 20) {
-            yiRenderDisable(1);
-            yiRenderDisable(4);
-            yiRenderDisable(16);
-            yiGetBackColor(SCENE_BACK_COLOR);
-            func_00173650(SCENE_BLACK);
-            SCENE_HIDE_TARGETS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
-            SCENE_SHOW_ACTOR(&SCENE_EXTRA_ACTOR, 0);
-            SCENE_SHOW_ACTORS(SCENE_AUX_ACTORS, SCENE_AUX_COUNT, 0);
-            SCENE_SHOW_ACTOR(&SCENE_PARTY[0], 0);
-            SCENE_SHOW_ACTOR(&SCENE_PARTY[1], 0);
-            SCENE_SHOW_ACTOR(&SCENE_PARTY[2], 0);
-            SCENE_STATE = 21;
-        }
-        break;
-    }
-#else
     {
         float scale;
         int i, layer;
@@ -397,6 +367,39 @@ int UPDATE_FORMATION_SCENE(void)
                 SCENE_OPENING_REMAINING = SCENE_SET_MOTION(SCENE_PARTY, 193);
                 SCENE_STATE = 1;
             }
+        }
+        break;
+    }
+#ifdef SCENE_SHORT_OPENING
+    else
+    {
+        int i;
+        if (!SCENE_OPENING_STARTED) {
+            SCENE_OPENING_STARTED = 1;
+            SCENE_RESET_SCRIPT();
+            SCENE_SELECT_VIEW(0);
+            func_002D02E8(SCENE_FORMATION_SOUND, 0, 29, 256);
+#ifdef SCENE_MODEL_PARTS
+            if (SCENE_ENABLE_PART_A) {
+                SET_MODEL_PARTS(1);
+            } else if (SCENE_ENABLE_PART_B) {
+                SET_MODEL_PARTS(1);
+            }
+#endif
+        }
+        if (!D_006A3BC4 && (s16)++SCENE_OPENING_FRAME >= 20) {
+            yiRenderDisable(1);
+            yiRenderDisable(4);
+            yiRenderDisable(16);
+            yiGetBackColor(SCENE_BACK_COLOR);
+            func_00173650(SCENE_BLACK);
+            SCENE_HIDE_TARGETS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
+            SCENE_SHOW_ACTOR(&SCENE_EXTRA_ACTOR, 0);
+            SCENE_SHOW_ACTORS(SCENE_AUX_ACTORS, SCENE_AUX_COUNT, 0);
+            SCENE_SHOW_ACTOR(&SCENE_PARTY[0], 0);
+            SCENE_SHOW_ACTOR(&SCENE_PARTY[1], 0);
+            SCENE_SHOW_ACTOR(&SCENE_PARTY[2], 0);
+            SCENE_STATE = 21;
         }
         break;
     }
