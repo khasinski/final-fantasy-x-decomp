@@ -13,6 +13,7 @@ Each module lives in iop/sdk/<module>/ with a module.json:
       ],
       "align": 16,                        # optional: align .text/.rodata of every unit (most modules need it)
       "align_data": 16,                   # optional: align .data/.bss of every unit as well
+      "common_last": true,                # optional: common symbols go after all .bss, without padding at the end
       "names": {"ioman_4": "open"}        # import stub names for tables generated with --gen-tables
     }
 
@@ -187,30 +188,59 @@ def gen_tables(name: str, start: int, names: dict[str, str], end: int | None = N
 
 # ---------------------------------------------------------------- build
 
-def hi16_ok(obj) -> bool:
-    """Every R_MIPS_HI16 must sit on a lui."""
-    e = Elf(Path(obj).read_bytes())
+def bad_hi16(obj) -> list[int]:
+    """File offsets of the R_MIPS_HI16 words that are not a lui."""
+    data = Path(obj).read_bytes()
+    e = Elf(data)
+    out = []
     for n, sec in e.sec.items():
         if sec["type"] == 9:
             tgt = e.order[sec["info"]]
+            base = e.sec[tgt]["off"]
             for off, t in e.relocs(tgt):
-                if t == 5 and struct.unpack_from("<I", e.bytes(tgt), off)[0] >> 26 != 0x0F:
-                    return False
-    return True
+                if t == 5 and struct.unpack_from("<I", data, base + off)[0] >> 26 != 0x0F:
+                    out.append(base + off)
+    return sorted(set(out))
+
+
+def hi16_ok(obj) -> bool:
+    """Every R_MIPS_HI16 must sit on a lui."""
+    return not bad_hi16(obj)
 
 
 def assemble(src, obj, asflags=()):
     # Our gas 2.9.1 build with -g sometimes corrupts the lui of a relaxed `lw reg,sym(reg)` macro (the word gets
     # the opcode of the load). It depends on the heap layout, which the length of the output path changes.
     # Detect it and assemble again under a longer name.
+    # A big unit with many such macros (CDVDFSV) has a corrupted lui under every name, but each time a different
+    # one: then the bad words of the first object are taken from another run, whose bytes must otherwise be the same.
     obj = Path(obj)
+    runs = []
     for pad in range(16):
         tmp = obj.with_name(obj.stem + "_" * pad + ".o")
         run([IOP_AS, *ASFLAGS, *asflags, src, "-o", tmp])
-        if hi16_ok(tmp):
+        bad = bad_hi16(tmp)
+        if not bad:
             break
+        runs.append((tmp, bad))
     else:
-        raise SystemExit(f"{src}: gas keeps corrupting a lui")
+        tmp, bad = runs[0]
+        data = bytearray(tmp.read_bytes())
+        for off in bad:
+            for other, obad in runs[1:]:
+                if off in obad:
+                    continue
+                od = other.read_bytes()
+                mask = set(bad) | set(obad)
+                if len(od) == len(data) and all(od[i:i + 4] == data[i:i + 4] for i in range(0, len(od), 4)
+                                                if i not in mask and not (set(range(i, i + 4)) & {m + k for m in mask for k in range(4)})):
+                    data[off:off + 4] = od[off:off + 4]
+                    break
+            else:
+                raise SystemExit(f"{src}: gas keeps corrupting a lui")
+        tmp.write_bytes(bytes(data))
+        if bad_hi16(tmp):
+            raise SystemExit(f"{src}: gas keeps corrupting a lui")
     if tmp != obj:
         os.replace(tmp, obj)
     # gas 2.9.1 writes a local symbol after sh_info; objcopy rewrites the symbol table for modern ld
@@ -269,7 +299,12 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
         # Sony's link (default -G8) moved common symbols of up to 8 bytes to .sbss; modern ld does the same
         ld.append(f"  .sbss 0x{orig.sec['.sbss']['addr']:x} : {{ *(.sbss .scommon) }}")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{ald}{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {al}}}")
+        if mod.get("common_last"):
+            # "common_last": true: common symbols follow the (padded) .bss of all objects, as in a default link, and
+            # the section is not padded after them (THREADMAN: one 0x4cc byte common)
+            ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{ald}{o}(.sbss .bss)" for o, _ in objs) + f" {al}*(COMMON .scommon) }}")
+        else:
+            ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{ald}{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {al}}}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"
