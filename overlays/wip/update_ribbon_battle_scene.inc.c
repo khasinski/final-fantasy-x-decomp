@@ -769,14 +769,14 @@ again:
     case 56:
         call_setupTransform(camera, resource, p8, cameraBase, &cameraRotation, cameraScale);
         ((s32 *)w->n00.v20.f)[1] = 0;
-        spinRoot.v20.w[1] = 0;
         {
             float *d = (float *)&offsetRoot;
 
-            linkBRoot.source = camera;
             d[8] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
-            d[10] = sourceNode.v20.f[2] * 15.0f;
             linkARoot.link = &pc;
+            linkBRoot.source = camera;
+            d[10] = sourceNode.v20.f[2] * 15.0f;
+            spinRoot.v20.w[1] = 0;
             d[9] = sourceNode.v20.f[1] * -317.0f;
         }
         motion(leadActor, 1, 177);
