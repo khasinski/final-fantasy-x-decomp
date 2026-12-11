@@ -262,7 +262,9 @@ again:
         int i, j;
         u8 *list;
         Transform *pos;
+        float *center;
         pos = &D_01B011E0[3];
+        center = pos->v;
         start_collection(c, D_01B009A8, D_01B005D0, 16);
         list = MsGetTargetList(D_01B005D0, &count);
         w->count = 0;
@@ -282,7 +284,7 @@ again:
         start_group(D_01B00F20, D_01B009C8, c, 255);
         call_func_01B04E48(D_01B00F48, D_01B009C8);
         call_func_01B097E8(pos, D_01B009A8);
-        calc_center(pos->v);
+        calc_center(center);
         pos->v[1] = D_01B005D8;
         call_func_01B09CB8(D_01B00FB0, D_01B009A8);
         call_func_01B069D8(D_01B010A0, D_01B00FD0);
