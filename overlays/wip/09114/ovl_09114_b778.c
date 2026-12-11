@@ -335,7 +335,7 @@ void ovl_09114_b778(ArgB778 *update)
         func_001CE050(D_01B00B90, 0xD8);
         Ch_MotionSetHokan(p4af0->chr, 0);
         work.withVector.command.translation.parent = &D_01B00F90;
-        work.withVector.command.translation.source = p5600;
+        work.withVector.command.translation.source = &D_01B05210[3];
         work.withVector.command.translation.object = &D_01B04C80[2];
         func_01B18468(&work.withVector.command.translation);
         D_01B04C80[2].translation[1] = -14.0f;
@@ -906,7 +906,7 @@ void ovl_09114_b778(ArgB778 *update)
             p4330->fade.targetColor[3] = 80.0f;
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;
-                message->object = p4330;
+                message->object = &D_01B04330;
                 message->colorRate = 0.05f;
                 message->scalarRate = 1.0f;
                 message->mode = 0;

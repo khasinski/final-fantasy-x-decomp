@@ -750,7 +750,7 @@ retry:
             func_01B19D70(&m->animation);
             m50.resource.object = &D_01B09AB0[3];
             m->resource.parent = &D_01B00CF0;
-            m50.resource.source = p7ba0;
+            m50.resource.source = &D_01B077B0[3];
             m->resource.target = D_01B00A20;
             m50.resource.resource = D_01B00848;
             m->resource.index = 3;
