@@ -122,7 +122,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
 
     {
         /* DEBT(FAKE): a dead cycle that flow deletes; its insns size the GCSE hash table. */
-        int d1, d2, d3, d4, d5, d6, d7, d8;
+        int d1, d2, d3, d4, d5, d6, d7, d8, d9, d10;
         d1 = d2 ^ alpha;
         d2 = d1 + alpha;
         d3 = d4 ^ alpha;
@@ -131,6 +131,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         d6 = d5 + alpha;
         d7 = d8 ^ alpha;
         d8 = d7 + alpha;
+        d9 = d10 ^ alpha;
+        d10 = d9 + alpha;
     }
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
