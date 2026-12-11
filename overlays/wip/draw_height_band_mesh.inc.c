@@ -108,12 +108,12 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     float rate, uvScale;
     int fogColor[4];
     Vec cross;
-    int i, j, num, which;
+    int i, j;
     void *ch;
-    Vec *projected, *worldPoints;
+    Vec *normals, *projected, *worldPoints;
     float *fog;
+    int which, num;
     Word *out, *base;
-    Entry *e;
     Entry *entries = mesh->entries;
     func_002DA610(0, 0);
     Ch_TextureLoadImage(character, -1);
@@ -173,10 +173,21 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     LIGHT_MATRIX(lighting);
     st[2] = 1.0f;
     st[3] = 0;
-    neutral[0] = neutral[1] = neutral[2] = neutral[3] = 128.0f;
-    VU0_CTC2(21, 0x437f0000);
+    neutral[0] = 128.0f;
+    neutral[1] = 128.0f;
+    neutral[2] = 128.0f;
+    neutral[3] = 128.0f;
+    {
+        /* DEBT(REG): retail builds I = 255.0f in a3. */
+        register u32 unit __asm__("$7") = 0x437f0000;
+        VU0_CTC2(21, unit);
+    }
     VU0_LQC2(7, 0, depth);
-    VU0_QMTC2(20, 0x4580000045800000UL);
+    {
+        /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
+        register unsigned long guard __asm__("$7") = 0x4580000045800000UL;
+        VU0_QMTC2(20, guard);
+    }
     VU0_OP("vsub.xyzw $vf21,$vf0,$vf0");
     VU0_LQC2(13, 0, light);
     VU0_LQC2(14, 16, light);
@@ -185,16 +196,21 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     VU0_LQC2(5, 0, neutral);
     VU0_LQC2(6, 0, targetColor);
     num = which = 0;
-    base = bank(0);
-    base->q = 0;
-    base->w[0] = 0x70000190;
-    out = base + 1;
-    for (i = 0, e = entries; i < mesh->count; i++, e++) {
+    out = bank(0);
+    base = out;
+    out->q = 0;
+    out->w[0] = 0x70000190;
+    out++;
+    {
+    Entry *e;
+    int k;
+    for (k = 0, e = entries; k < mesh->count; k++, e++) {
         Submesh *sub = e->submesh;
         /* The 32-byte group header has kind/count at +1/+2, TEX0 at +8 and ALPHA bytes at +0x10. */
         Group *group = (Group *)((u8 *)sub + sub->group_offset);
-        Vec *positions = (Vec *)((u8 *)sub + sub->vertex_offset), *normals = (Vec *)((u8 *)sub + sub->normal_offset);
+        Vec *positions = (Vec *)((u8 *)sub + sub->vertex_offset);
         int remaining;
+        normals = (Vec *)((u8 *)sub + sub->normal_offset);
         projected = (Vec *)Sg_PacketGetPtr();
         worldPoints = (Vec *)((u32)Sg_PacketGetPtr() + 0x60000U);
         fog = (float *)((u32)Sg_PacketGetPtr() + 0xc0000U);
@@ -275,6 +291,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
             remaining -= group->count;
             group = (Group *)face;
         }
+    }
     }
     func_002DA610(0, 0);
 }
