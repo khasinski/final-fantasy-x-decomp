@@ -162,6 +162,13 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     Triangle *tri;
     Vec *vertices, *normals, *projected, *worldPoints;
     float *alpha, *fog;
+#ifdef PACKED_SIGNED_UV
+    /* DEBT(REG): reaching the face normal through a pointer keeps it in a register, as in retail. */
+    float *z;
+#define FACE_Z z
+#else
+#define FACE_Z normal
+#endif
     int left, info;
 
     func_002DA610(0, 0);
@@ -290,9 +297,12 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
             func_002DBA28(ch, 0xF0000000);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-                    FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
+#ifdef PACKED_SIGNED_UV
+                    z = normal;
+#endif
+                    FACE_NORMAL(FACE_Z, tri->vertex[0] * 16 + (u32)projected,
                                 tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
-                    if (normal[2] >= 0.0f) {
+                    if (FACE_Z[2] >= 0.0f) {
                         continue;
                     }
                     {
