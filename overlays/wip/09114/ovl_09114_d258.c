@@ -783,8 +783,8 @@ retry:
             P6RotNode30 *rot2 = &D_01B05150;
             P6Node30 *scale3 = &D_01B04DC0[7];
             ComponentTransformNode *transform = &D_01B058A0;
-            func_002DD0B0(&base->v, pos4610 + 0x20);
             m = &m60;
+            func_002DD0B0(&base->v, pos4610 + 0x20);
             scale = base + 4;
             f70 = &D_01B00F70;
             ((Msg_p *)&m60)->p0 = scale;

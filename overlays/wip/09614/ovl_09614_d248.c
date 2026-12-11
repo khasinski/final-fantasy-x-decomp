@@ -644,8 +644,8 @@ retry:
             func_01B0F038(&command->init);
             {
                 Node30 *pos = &D_01B04DC0[6];
-                Rot30 *rot = &D_01B05150;
                 ComponentTransformNode *xf = &D_01B05210[5];
+                Rot30 *rot = &D_01B05150;
                 AnimationNode *trail = &D_01B061D0[3];
                 Node30 *p4f10 = pos + 1;
                 ComponentTransformNode *p5360 = xf - 4;
