@@ -23,10 +23,13 @@ extern void CHARACTER_POSITION(int, Vec, int);
 extern float CHARACTER_HEIGHT(int);
 #define BASE ((Word *)0x70000000)
 static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); }
-static inline void ad(Word *w, unsigned long val, unsigned long reg) {
-    w->d[0] = val;
-    w->d[1] = reg;
-}
+/* DEBT(REG): retail addresses the TEX0/ALPHA header quadwords through a3. */
+#define ad(w, val, reg)                                                                                            \
+    do {                                                                                                           \
+        register Word *header __asm__("$7") = (w);                                                                 \
+        header->d[0] = (val);                                                                                      \
+        header->d[1] = (reg);                                                                                      \
+    } while (0)
 #define kick(ch, w)                                                                                                    \
     do {                                                                                                               \
         func_002DA610(0, 0);                                                                                           \
@@ -232,9 +235,10 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
         VU0_LQC2(10, 16, transform);
         VU0_LQC2(11, 32, transform);
         for (remaining = sub->faces; remaining > 0;) {
-            Triangle *face = (Triangle *)(group + 1);
-            ad(BASE + 2, group->tex0[0] | ((unsigned long)group->tex0[1] << 32), 6);
-            ad(BASE + 3, group->alpha[0] | ((unsigned long)group->alpha[1] << 32), 66);
+            Triangle *face;
+            ad(BASE + 2, ((unsigned long)group->tex0[1] << 32) | group->tex0[0], 6);
+            ad(BASE + 3, ((unsigned long)group->alpha[1] << 32) | group->alpha[0], 66);
+            face = (Triangle *)(group + 1);
             kick(ch, BASE);
             if (group->kind == 16)
                 for (j = 0; j < group->count; j++, face++) {
