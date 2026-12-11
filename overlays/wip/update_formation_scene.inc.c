@@ -202,6 +202,18 @@ extern int SCENE_FLIGHT_ARMED, SCENE_FLIGHT_STEP, SCENE_FLIGHT_ELAPSED, SCENE_FL
 extern void op_spline_xyz_table(void *, void *, int), op_spline_xyz(void *, void *, void *, int, float);
 
 extern s16 SCENE_GATHER_FRAME;
+/* DEBT(TYPE): the VU0 square root takes and returns the raw float bits in a GPR. */
+typedef union {
+    float f;
+    int bits;
+} FloatBits;
+static inline float sqrtBits(float x)
+{
+    FloatBits in, out;
+    in.f = x;
+    VU0_ABM_SQRT(out.bits, in.bits);
+    return out.f;
+}
 extern s16 SCENE_GATHER_STARTED;
 extern int SCENE_GATHER_SOUND, SCENE_GATHER_EFFECTS[3];
 extern u8 SCENE_GATHER_SCRIPT[], SCENE_GATHER_SCALE_EFFECT[];
@@ -228,109 +240,6 @@ extern void SCENE_RESET_SPARKS(void), SCENE_REFRESH_ACTORS(Actor *, int), MsGetC
 extern float func_00110AF0(int), MsGetChrGround(int);
 extern Spark *SCENE_ALLOCATE_SPARK(void);
 #define variedSpark(center, range) (((func_001ACED8() - 1.0f) - (center)) * (range))
-static inline void sparks(void)
-{
-    float scale[4];
-    int i;
-    if (!SCENE_SPARKS_STARTED) {
-        float minX, maxX, minZ, maxZ;
-        Actor *a;
-        SCENE_SPARKS_STARTED = 1;
-        SCENE_RESET_SPRITES();
-        SCENE_RESET_PATH();
-        SCENE_RESET_SPARKS();
-        func_002D02E8(SCENE_FORMATION_SOUND, 35, 36, 256);
-        minZ = 1e17f;
-        maxZ = -1e17f;
-        resetParticle(SCENE_BURST_BASE);
-        minX = minZ;
-        resetParticle(SCENE_FORMATION_EFFECT);
-        maxX = maxZ;
-        resetParticle(SCENE_BURST_A);
-        resetParticle(SCENE_BURST_B);
-        yiRenderEnable(1);
-        yiRenderEnable(4);
-        yiRenderEnable(16);
-        func_00173650(SCENE_BACK_COLOR);
-        formationCenter[1] = 0;
-        formationCenter[0] = 0;
-        formationCenter[2] = 0;
-        a = SCENE_TARGETS;
-        SCENE_REFRESH_ACTORS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
-        for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++) {
-            if (a->original.coordinates[0] < minX)
-                minX = a->original.coordinates[0];
-            if (a->original.coordinates[0] > maxX)
-                maxX = a->original.coordinates[0];
-            if (a->original.coordinates[2] < minZ)
-                minZ = a->original.coordinates[2];
-            if (a->original.coordinates[2] > maxZ)
-                maxZ = a->original.coordinates[2];
-            a->transform.position = a->original.position;
-            MsGetChrScale(a->actorId, scale);
-            a->scaledRadius = func_00110AF0(a->model) * scale[1] * 0.001f;
-            a->yaw = a->originalYaw;
-            SCENE_SHOW_ACTOR(a, 1);
-            Ch_SetOrgMatrix(a->model, 0);
-        }
-        formationCenter[0] = (minX + maxX) * 0.5f;
-        formationCenter[1] = MsGetChrGround(SCENE_TARGETS[0].actorId);
-        formationCenter[2] = (minZ + maxZ) * 0.5f;
-        formationCenter[3] = 1;
-        SCENE_SET_CENTER(formationCenter, SCENE_TARGETS[0].yaw);
-#ifdef SCENE_MODEL_PARTS
-        if (SCENE_ENABLE_PART_A) {
-            SET_MODEL_PARTS(0);
-            Ch_SetOrgMatrix(SCENE_TARGETS[0].model, 0);
-            SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[1]);
-        } else if (SCENE_ENABLE_PART_B) {
-            SET_MODEL_PARTS(0);
-            Ch_SetOrgMatrix(SCENE_TARGETS[0].model, 0);
-            SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[2]);
-        } else if (SCENE_ENABLE_AUX_A) {
-            SCENE_SHOW_ACTORS(SCENE_AUX_ACTORS, SCENE_AUX_COUNT, 1);
-            SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[3]);
-        } else if (SCENE_ENABLE_AUX_B) {
-            SCENE_SHOW_ACTORS(SCENE_AUX_ACTORS, SCENE_AUX_COUNT, 1);
-            SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[4]);
-        } else if (SCENE_ALTERNATE_SCRIPT)
-            SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[5]);
-        else
-#endif
-            SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[0]);
-    }
-    if (D_006A3BC4)
-        return;
-    if ((s16)SCENE_SPARKS_FRAME < 60) {
-        for (i = 0; i < 16; i++) {
-            Spark *s = SCENE_ALLOCATE_SPARK();
-            if (!s)
-                break;
-            s->update = SCENE_TICK_SPARK;
-            s->age = s->flags = 0;
-            s->texture = SCENE_SPARK_TEXTURE;
-            s->type = 1;
-            s->color = 0x20808080;
-            s->size = 0.005f;
-            s->growth = 0.001f;
-            s->acceleration = -0.0002f;
-            s->position[0] = variedSpark(0.5, 8);
-            s->position[1] = variedSpark(0.5, 8);
-            s->position[2] = ((func_001ACED8() - 1.0f) + 1.0f) * 10.0f;
-            s->position[3] = 1;
-            s->velocity[0] = variedSpark(0.5, 0.1f);
-            s->velocity[1] = variedSpark(0.3, 0.02f);
-            s->velocity[2] = variedSpark(0.5, 0.1f);
-            s->spin[0] = variedSpark(0.5, 0.01f);
-            s->spin[1] = (func_001ACED8() - 1.0f) * 0.002f;
-            s->spin[2] = variedSpark(0.5, 0.01f);
-        }
-    }
-    if (SCENE_SPARKS_FRAME == 30)
-        func_001C5E90(SCENE_CHARACTER, -5, 0);
-    if ((s16)++SCENE_SPARKS_FRAME >= 90)
-        SCENE_STATE = 24;
-}
 typedef float Position[4];
 typedef struct {
     u_long128 from, to;
@@ -356,247 +265,7 @@ extern Sprite *SCENE_ALLOCATE_SPRITE(void);
 #define GRAY(c) ((c) | (c) << 24 | ((c) << 16 | (c) << 8))
 /* Each batch connects all three actor pairs in both directions. Selected emissions use a three-point sprite
  * path. */
-static inline void spawnStormBeams(int age, int frame)
-{
-    float fraction = age / 100.f;
-    int count = (age >> 3) + 2;
-    int sequence = frame;
-    int forkFrame = frame - 21;
-    float width = (fraction + 3.0f) * 0.025;
-    float life = (60.0f - fraction * 24.0f) * 0.25f;
-    int i, j;
-    if (age == 0)
-        count = 32;
-    do {
-        for (i = 0; i < 3; i++) {
-            float *from = SCENE_PARTY[i].transform.coordinates;
-            for (j = 0; j < 2; j++, sequence++) {
-                Position v, extra, mirror, path[3];
-                float w, *to;
-                int steps;
-                int fork;
-                v[0] = variedSpark(0.5, 2);
-                v[1] = variedSpark(0.5, 2);
-                v[2] = (func_001ACED8() - 1.0f) + 0.2;
-                fork = 0;
-                if ((u32)forkFrame < 69 && (sequence & 31) == 0) {
-                    fork = 1;
-                    if (v[0] > 0)
-                        v[0] += 1;
-                    else
-                        v[0] -= 1;
-                    if (v[1] > 0)
-                        v[1] += 1;
-                    else
-                        v[1] -= 1;
-                }
-                v[3] = 0;
-                func_002DCEC8(v, v);
-                func_002DD068(v, v, 20);
-                v[3] = 1;
-                mirror[0] = v[0];
-                mirror[1] = v[1];
-                mirror[2] = -v[2];
-                mirror[3] = 1;
-                if (fork) {
-                    extra[0] = 2 * v[0];
-                    extra[1] = 2 * v[1];
-                    extra[2] = 0;
-                    extra[3] = 1;
-                }
-                func_002DCE08(v, SCENE_STORM_MATRICES[i], v);
-                func_002DCE08(mirror, SCENE_STORM_MATRICES[i], mirror);
-                if (fork)
-                    func_002DCE08(extra, SCENE_STORM_MATRICES[i], extra);
-                to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
-                func_002DD020(path[0], from, v);
-                path[0][3] = 1;
-                func_002DD020(path[2], to, mirror);
-                path[2][3] = 1;
-                w = (func_001ACED8() - 1.0f) * 3.0 * width;
-                steps = (int)((func_001ACED8() - 1.0f) * 3.0 * life);
-                if (fork) {
-                    Sprite *sprite;
-                    func_002DD020(path[1], from, to);
-                    func_002DD068(path[1], path[1], 0.5);
-                    func_002DD020(path[1], path[1], extra);
-                    path[1][3] = 1;
-                    sprite = SCENE_ALLOCATE_SPRITE();
-                    if (sprite)
-                        SCENE_START_SPRITE(sprite, path, 3, (steps >> 2) + 5, 1, j & 1, SCENE_SPARK_TEXTURE,
-                                           0x80808ca0, 0x04040404, 1, 0.05f, 0.0015625f, 0);
-                } else if (j == 0)
-                    SCENE_BEAM(path[0], path[2], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
-                else
-                    SCENE_BEAM(path[2], path[0], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
-            }
-        }
-    } while (--count);
-}
 
-static inline void storm(void)
-{
-    int i, t, k, life, color;
-    Beam *beam;
-    if (!SCENE_STORM_STARTED) {
-        float zero = 0;
-        SCENE_STORM_STARTED = 1;
-        SCENE_RESET_SPRITES();
-        formationCenter[1] = -1000;
-        SCENE_SET_CENTER(formationCenter, 0);
-        SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000, 112.32f);
-        resetParticle(SCENE_FORMATION_EFFECT);
-        resetParticle(SCENE_FORMATION_PARTICLES);
-        SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
-        for (i = 0; i < 3; i++) {
-            Actor *a = &SCENE_PARTY[i];
-            float *n = SCENE_STORM_DIRS[i];
-            float x, y, z;
-            Position *path;
-            n[3] = zero;
-            n[1] = zero;
-            n[0] = a->transform.coordinates[0];
-            n[2] = a->transform.coordinates[2];
-            func_002DCEC8(n, n);
-            x = a->transform.coordinates[0];
-            y = a->transform.coordinates[1];
-            z = a->transform.coordinates[2];
-            SCENE_TRAILS[i].position = a->transform.position;
-            path = SCENE_STORM_PATHS[i];
-            path[0][0] = x * 8;
-            path[0][2] = z * 8;
-            path[1][0] = x * 4;
-            path[1][2] = z * 4;
-            path[2][0] = x + n[0] * 10;
-            path[2][1] = y;
-            path[2][2] = z + n[2] * 10;
-            path[0][1] = y;
-            path[1][1] = y;
-            SCENE_START_SPRITE(&SCENE_SPRITES[i], path, 3, 20, 0, 0, SCENE_FORMATION_TEXTURE,
-                               SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 8, 2, -0.2f, 0.04f);
-        }
-        for (i = 0; i < 3; i++)
-            resetParticle(SCENE_FLIGHT_OBJECTS[i]);
-    }
-    if (D_006A3BC4)
-        return;
-    if (!SCENE_STORM_FRAME)
-        op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
-    if (SCENE_STORM_FRAME == 20) {
-        Actor *a = SCENE_PARTY;
-        for (i = 0; i < 3; i++, a++) {
-            Position pos, delta;
-            float *n = SCENE_STORM_DIRS[i];
-            float *next, *p;
-            int angle;
-            pos[0] = a->transform.coordinates[0] + n[0] * 10;
-            pos[1] = a->transform.coordinates[1];
-            pos[2] = a->transform.coordinates[2] + n[2] * 10;
-            angle = SCENE_DIRECTION_ANGLE(n[0], n[2]);
-            SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
-                               0.5f);
-            next = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
-            p = a->transform.coordinates;
-            func_002DD038(delta, next, p);
-            SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
-            SCENE_BEAM(p, next, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
-        }
-        SCENE_BEAM_COUNT = 3;
-    }
-    t = SCENE_STORM_FRAME - 20;
-    if (t >= 0) {
-        if (t < 100)
-            spawnStormBeams(t, SCENE_STORM_FRAME);
-        if (SCENE_STORM_FRAME < 184) {
-            for (i = 3, beam = &SCENE_BEAMS[3]; i < 512; i++, beam++)
-                if (beam->active && ++beam->age >= beam->lifetime)
-                    beam->active = 0;
-            if (t >= 15) {
-                t -= 15;
-                color = t * 96 / 85;
-                life = 30 - t * 30 / 85;
-                k = t >> 2;
-                if (k > 20)
-                    k = 20;
-                if (color > 96)
-                    color = 96;
-                if (life < 4)
-                    life = 4;
-                for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++)
-                    if (beam->active) {
-                        beam->subdivisions = k;
-                        beam->lifetime = life;
-                        beam->color = GRAY(color);
-                        if (++beam->age >= life)
-                            beam->age = 0;
-                    }
-            }
-        }
-        if (SCENE_STORM_FRAME == 150) {
-            float *layer = (float *)SCENE_GET_LAYER(0);
-            SCENE_CAMERA_KEYS[0][0] = layer[36];
-            SCENE_CAMERA_KEYS[0][1] = layer[37];
-            SCENE_CAMERA_KEYS[0][2] = layer[38];
-            SCENE_CAMERA_KEYS[1][0] = layer[40];
-            SCENE_CAMERA_KEYS[1][1] = layer[41];
-            SCENE_CAMERA_KEYS[1][2] = layer[42];
-            func_002D02E8(SCENE_FORMATION_SOUND, 20, 24, 256);
-            for (i = 0; i < 3; i++)
-                SCENE_SHOW_ACTOR(&SCENE_PARTY[i], 0);
-        }
-        t = SCENE_STORM_FRAME - 150;
-        if (t >= 0 && t <= 70) {
-            int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
-            SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000,
-                               sampleAngle(yaw) * 112.32000000000001);
-            for (i = 0; i < 3; i++) {
-                SCENE_BEAMS[i].from = SCENE_TRAILS[i].position = SCENE_PARTY[i].transform.position;
-                SCENE_BEAMS[i].to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.position;
-            }
-            if (t < 30) {
-                s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
-                for (i = 0; i < 3; i++) {
-                    s16 *scale = (s16 *)(SCENE_ASCENT_OBJECTS[i] + 0x70);
-                    scale[3] = fade;
-                    scale[2] = fade;
-                    scale[1] = fade;
-                    scale[0] = fade;
-                }
-            }
-        }
-        t = SCENE_STORM_FRAME - 190;
-        if (t >= 0 && t < 60) {
-            int rest = 60 - t;
-            float width = rest / 12.0f;
-            k = rest / 3;
-            color = rest * 96 / 60;
-            for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++) {
-                if (!beam->active)
-                    continue;
-                beam->color = GRAY(color);
-                beam->subdivisions = k;
-                beam->width = width;
-            }
-        } else if (t == 60)
-            SCENE_CLEAR_BEAMS();
-        if (SCENE_STORM_FRAME == 184) {
-            SCENE_START_EFFECT(SCENE_BURST_B, 15, 0, formationCenter[1], 0, 0, 0, 0, 0.4f, 0.4f, 0.4f);
-        } else if (SCENE_STORM_FRAME == 194) {
-            for (i = 0; i < 3; i++)
-                resetParticle(SCENE_ASCENT_OBJECTS[i]);
-            SCENE_RESET_SPRITES();
-        } else if (SCENE_STORM_FRAME == 274) {
-            func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
-            func_002DD0B0(SCENE_FINISH_PATH[1], formationCenter);
-            SCENE_FINISH_PATH[1][1] += 2000;
-            SCENE_START_SPRITE(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 0x10808ca0,
-                               0, 8, 4, -0.4f, 0.08f);
-            SCENE_START_EFFECT(SCENE_BURST_A, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
-        }
-    }
-    if (++SCENE_STORM_FRAME >= 304)
-        SCENE_STATE = 21;
-}
 
 int UPDATE_FORMATION_SCENE(void)
 {
@@ -726,8 +395,7 @@ int UPDATE_FORMATION_SCENE(void)
     /* Gather the party and scale the target formation. */
     case 3: {
         int i, frame;
-        float ratio, root, pos[4];
-        int bits;
+        float ratio, root;
         Actor *a;
         if (!SCENE_GATHER_STARTED) {
             SCENE_GATHER_STARTED = 1;
@@ -760,13 +428,12 @@ int UPDATE_FORMATION_SCENE(void)
         ratio = SCENE_FRAME_RATIO((s16)SCENE_GATHER_FRAME - 205, 60);
         if (!(s16)SCENE_GATHER_FRAME)
             op_oef2_se_on(SCENE_GATHER_SOUND, 64, 256);
-        bits = *(int *)&ratio;
-        VU0_ABM_SQRT(bits, bits);
-        root = *(float *)&bits;
+        root = sqrtBits(ratio);
         frame = (s16)++SCENE_GATHER_FRAME;
         if (frame == 90) {
             for (i = 0; i < 3; i++) {
                 Actor *a = &SCENE_PARTY[i];
+                float pos[4];
                 SCENE_EFFECT_OFFSET(pos, a->yaw, 2 * a->width);
                 pos[0] += a->transform.coordinates[0];
                 pos[1] = a->transform.coordinates[1] - a->height * 0.25f;
@@ -1046,9 +713,245 @@ int UPDATE_FORMATION_SCENE(void)
         if (!D_006A3BC4 && (s16)++SCENE_FORMATION_FRAME >= 60)
             SCENE_STATE = 16;
         break;
-    case 16:
-        storm();
+    /* Charge the party with beams and sprites. */
+    case 16: {
+        int i, t, k, life, color;
+        Beam *beam;
+        if (!SCENE_STORM_STARTED) {
+            float zero = 0;
+            SCENE_STORM_STARTED = 1;
+            SCENE_RESET_SPRITES();
+            formationCenter[1] = -1000;
+            SCENE_SET_CENTER(formationCenter, 0);
+            SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000, 112.32f);
+            resetParticle(SCENE_FORMATION_EFFECT);
+            resetParticle(SCENE_FORMATION_PARTICLES);
+            SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
+            for (i = 0; i < 3; i++) {
+                Actor *a = &SCENE_PARTY[i];
+                float *n = SCENE_STORM_DIRS[i];
+                float x, y, z;
+                Position *path;
+                n[3] = zero;
+                n[1] = zero;
+                n[0] = a->transform.coordinates[0];
+                n[2] = a->transform.coordinates[2];
+                func_002DCEC8(n, n);
+                x = a->transform.coordinates[0];
+                y = a->transform.coordinates[1];
+                z = a->transform.coordinates[2];
+                SCENE_TRAILS[i].position = a->transform.position;
+                path = SCENE_STORM_PATHS[i];
+                path[0][0] = x * 8;
+                path[0][2] = z * 8;
+                path[1][0] = x * 4;
+                path[1][2] = z * 4;
+                path[2][0] = x + n[0] * 10;
+                path[2][1] = y;
+                path[2][2] = z + n[2] * 10;
+                path[0][1] = y;
+                path[1][1] = y;
+                SCENE_START_SPRITE(&SCENE_SPRITES[i], path, 3, 20, 0, 0, SCENE_FORMATION_TEXTURE,
+                                   SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 8, 2, -0.2f, 0.04f);
+            }
+            for (i = 0; i < 3; i++)
+                resetParticle(SCENE_FLIGHT_OBJECTS[i]);
+        }
+        if (D_006A3BC4)
+            break;
+        if (!SCENE_STORM_FRAME)
+            op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
+        if (SCENE_STORM_FRAME == 20) {
+            Actor *a = SCENE_PARTY;
+            for (i = 0; i < 3; i++, a++) {
+                Position pos, delta;
+                float *n = SCENE_STORM_DIRS[i];
+                float *next, *p;
+                int angle;
+                pos[0] = a->transform.coordinates[0] + n[0] * 10;
+                pos[1] = a->transform.coordinates[1];
+                pos[2] = a->transform.coordinates[2] + n[2] * 10;
+                angle = SCENE_DIRECTION_ANGLE(n[0], n[2]);
+                SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
+                                   0.5f);
+                next = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
+                p = a->transform.coordinates;
+                func_002DD038(delta, next, p);
+                SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
+                SCENE_BEAM(p, next, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
+            }
+            SCENE_BEAM_COUNT = 3;
+        }
+        t = SCENE_STORM_FRAME - 20;
+        if (t >= 0) {
+            if (t < 100) {
+            int age = t;
+            float fraction = age / 100.f;
+            int count = (age >> 3) + 2;
+            int sequence = SCENE_STORM_FRAME;
+            int forkFrame = SCENE_STORM_FRAME - 21;
+            float width = (fraction + 3.0f) * 0.025;
+            float life = (60.0f - fraction * 24.0f) * 0.25f;
+            int i, j;
+            if (age == 0)
+                count = 32;
+            do {
+                for (i = 0; i < 3; i++) {
+                    float *from = SCENE_PARTY[i].transform.coordinates;
+                    for (j = 0; j < 2; j++, sequence++) {
+                        Position v, extra, mirror, pad[2], path[3];
+                        float w, *to;
+                        int steps;
+                        int fork;
+                        v[0] = variedSpark(0.5, 2);
+                        v[1] = variedSpark(0.5, 2);
+                        v[2] = (func_001ACED8() - 1.0f) + 0.2;
+                        fork = 0;
+                        if ((u32)forkFrame < 69 && (sequence & 31) == 0) {
+                            fork = 1;
+                            if (v[0] > 0)
+                                v[0] += 1;
+                            else
+                                v[0] -= 1;
+                            if (v[1] > 0)
+                                v[1] += 1;
+                            else
+                                v[1] -= 1;
+                        }
+                        v[3] = 0;
+                        func_002DCEC8(v, v);
+                        func_002DD068(v, v, 20);
+                        v[3] = 1;
+                        mirror[0] = v[0];
+                        mirror[1] = v[1];
+                        mirror[2] = -v[2];
+                        mirror[3] = 1;
+                        if (fork) {
+                            extra[0] = 2 * v[0];
+                            extra[1] = 2 * v[1];
+                            extra[2] = 0;
+                            extra[3] = 1;
+                        }
+                        func_002DCE08(v, SCENE_STORM_MATRICES[i], v);
+                        func_002DCE08(mirror, SCENE_STORM_MATRICES[i], mirror);
+                        if (fork)
+                            func_002DCE08(extra, SCENE_STORM_MATRICES[i], extra);
+                        to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.coordinates;
+                        func_002DD020(path[0], from, v);
+                        path[0][3] = 1;
+                        func_002DD020(path[2], to, mirror);
+                        path[2][3] = 1;
+                        w = (func_001ACED8() - 1.0f) * 3.0 * width;
+                        steps = (int)((func_001ACED8() - 1.0f) * 3.0 * life);
+                        if (fork) {
+                            Sprite *sprite;
+                            func_002DD020(path[1], from, to);
+                            func_002DD068(path[1], path[1], 0.5);
+                            func_002DD020(path[1], path[1], extra);
+                            path[1][3] = 1;
+                            sprite = SCENE_ALLOCATE_SPRITE();
+                            if (sprite)
+                                SCENE_START_SPRITE(sprite, path, 3, (steps >> 2) + 5, 1, j & 1, SCENE_SPARK_TEXTURE,
+                                                   0x80808ca0, 0x04040404, 1, 0.05f, 0.0015625f, 0);
+                        } else if (j == 0)
+                            SCENE_BEAM(path[0], path[2], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
+                        else
+                            SCENE_BEAM(path[2], path[0], steps, SCENE_SPARK_TEXTURE, 0x40808080, 1, w);
+                    }
+                }
+            } while (--count);
+            }
+            if (SCENE_STORM_FRAME < 184) {
+                for (i = 3, beam = &SCENE_BEAMS[3]; i < 512; i++, beam++)
+                    if (beam->active && ++beam->age >= beam->lifetime)
+                        beam->active = 0;
+                if (t >= 15) {
+                    t -= 15;
+                    color = t * 96 / 85;
+                    life = 30 - t * 30 / 85;
+                    k = t >> 2;
+                    if (k > 20)
+                        k = 20;
+                    if (color > 96)
+                        color = 96;
+                    if (life < 4)
+                        life = 4;
+                    for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++)
+                        if (beam->active) {
+                            beam->subdivisions = k;
+                            beam->lifetime = life;
+                            beam->color = GRAY(color);
+                            if (++beam->age >= life)
+                                beam->age = 0;
+                        }
+                }
+            }
+            if (SCENE_STORM_FRAME == 150) {
+                float *layer = (float *)SCENE_GET_LAYER(0);
+                SCENE_CAMERA_KEYS[0][0] = layer[36];
+                SCENE_CAMERA_KEYS[0][1] = layer[37];
+                SCENE_CAMERA_KEYS[0][2] = layer[38];
+                SCENE_CAMERA_KEYS[1][0] = layer[40];
+                SCENE_CAMERA_KEYS[1][1] = layer[41];
+                SCENE_CAMERA_KEYS[1][2] = layer[42];
+                func_002D02E8(SCENE_FORMATION_SOUND, 20, 24, 256);
+                for (i = 0; i < 3; i++)
+                    SCENE_SHOW_ACTOR(&SCENE_PARTY[i], 0);
+            }
+            t = SCENE_STORM_FRAME - 150;
+            if (t >= 0 && t <= 70) {
+                int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
+                SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000,
+                                   sampleAngle(yaw) * 112.32000000000001);
+                for (i = 0; i < 3; i++) {
+                    SCENE_BEAMS[i].from = SCENE_TRAILS[i].position = SCENE_PARTY[i].transform.position;
+                    SCENE_BEAMS[i].to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.position;
+                }
+                if (t < 30) {
+                    s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
+                    for (i = 0; i < 3; i++) {
+                        s16 *scale = (s16 *)(SCENE_ASCENT_OBJECTS[i] + 0x70);
+                        scale[3] = fade;
+                        scale[2] = fade;
+                        scale[1] = fade;
+                        scale[0] = fade;
+                    }
+                }
+            }
+            t = SCENE_STORM_FRAME - 190;
+            if (t >= 0 && t < 60) {
+                int rest = 60 - t;
+                float width = rest / 12.0f;
+                k = rest / 3;
+                color = rest * 96 / 60;
+                for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++) {
+                    if (!beam->active)
+                        continue;
+                    beam->color = GRAY(color);
+                    beam->subdivisions = k;
+                    beam->width = width;
+                }
+            } else if (t == 60)
+                SCENE_CLEAR_BEAMS();
+            if (SCENE_STORM_FRAME == 184) {
+                SCENE_START_EFFECT(SCENE_BURST_B, 15, 0, formationCenter[1], 0, 0, 0, 0, 0.4f, 0.4f, 0.4f);
+            } else if (SCENE_STORM_FRAME == 194) {
+                for (i = 0; i < 3; i++)
+                    resetParticle(SCENE_ASCENT_OBJECTS[i]);
+                SCENE_RESET_SPRITES();
+            } else if (SCENE_STORM_FRAME == 274) {
+                func_002DD0B0(SCENE_FINISH_PATH[0], formationCenter);
+                func_002DD0B0(SCENE_FINISH_PATH[1], formationCenter);
+                SCENE_FINISH_PATH[1][1] += 2000;
+                SCENE_START_SPRITE(SCENE_SPRITES, SCENE_FINISH_PATH, 2, 60, 0, 0, SCENE_BURST_TEXTURE, 0x10808ca0,
+                                   0, 8, 4, -0.4f, 0.08f);
+                SCENE_START_EFFECT(SCENE_BURST_A, 14, 0, formationCenter[1] + 100, 0, 0, 0, 0, 1, 1, 1);
+            }
+        }
+        if (++SCENE_STORM_FRAME >= 304)
+            SCENE_STATE = 21;
         break;
+    }
     /* Time the burst effects and target cues. */
     case 21: {
         int i, frame;
@@ -1140,9 +1043,110 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_STATE = 23;
         break;
     }
-    case 23:
-        sparks();
+    /* Restore the scene and scatter sparks. */
+    case 23: {
+        float scale[4];
+        int i;
+        if (!SCENE_SPARKS_STARTED) {
+            float minX, maxX, minZ, maxZ;
+            Actor *a;
+            SCENE_SPARKS_STARTED = 1;
+            SCENE_RESET_SPRITES();
+            SCENE_RESET_PATH();
+            SCENE_RESET_SPARKS();
+            func_002D02E8(SCENE_FORMATION_SOUND, 35, 36, 256);
+            minZ = 1e17f;
+            maxZ = -1e17f;
+            resetParticle(SCENE_BURST_BASE);
+            minX = minZ;
+            resetParticle(SCENE_FORMATION_EFFECT);
+            maxX = maxZ;
+            resetParticle(SCENE_BURST_A);
+            resetParticle(SCENE_BURST_B);
+            yiRenderEnable(1);
+            yiRenderEnable(4);
+            yiRenderEnable(16);
+            func_00173650(SCENE_BACK_COLOR);
+            formationCenter[1] = 0;
+            formationCenter[0] = 0;
+            formationCenter[2] = 0;
+            a = SCENE_TARGETS;
+            SCENE_REFRESH_ACTORS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
+            for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++) {
+                if (a->original.coordinates[0] < minX)
+                    minX = a->original.coordinates[0];
+                if (a->original.coordinates[0] > maxX)
+                    maxX = a->original.coordinates[0];
+                if (a->original.coordinates[2] < minZ)
+                    minZ = a->original.coordinates[2];
+                if (a->original.coordinates[2] > maxZ)
+                    maxZ = a->original.coordinates[2];
+                a->transform.position = a->original.position;
+                MsGetChrScale(a->actorId, scale);
+                a->scaledRadius = func_00110AF0(a->model) * scale[1] * 0.001f;
+                a->yaw = a->originalYaw;
+                SCENE_SHOW_ACTOR(a, 1);
+                Ch_SetOrgMatrix(a->model, 0);
+            }
+            formationCenter[0] = (minX + maxX) * 0.5f;
+            formationCenter[1] = MsGetChrGround(SCENE_TARGETS[0].actorId);
+            formationCenter[2] = (minZ + maxZ) * 0.5f;
+            formationCenter[3] = 1;
+            SCENE_SET_CENTER(formationCenter, SCENE_TARGETS[0].yaw);
+    #ifdef SCENE_MODEL_PARTS
+            if (SCENE_ENABLE_PART_A) {
+                SET_MODEL_PARTS(0);
+                Ch_SetOrgMatrix(SCENE_TARGETS[0].model, 0);
+                SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[1]);
+            } else if (SCENE_ENABLE_PART_B) {
+                SET_MODEL_PARTS(0);
+                Ch_SetOrgMatrix(SCENE_TARGETS[0].model, 0);
+                SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[2]);
+            } else if (SCENE_ENABLE_AUX_A) {
+                SCENE_SHOW_ACTORS(SCENE_AUX_ACTORS, SCENE_AUX_COUNT, 1);
+                SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[3]);
+            } else if (SCENE_ENABLE_AUX_B) {
+                SCENE_SHOW_ACTORS(SCENE_AUX_ACTORS, SCENE_AUX_COUNT, 1);
+                SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[4]);
+            } else if (SCENE_ALTERNATE_SCRIPT)
+                SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[5]);
+            else
+    #endif
+                SCENE_START_SCRIPT(SCENE_ENDING_SCRIPTS[0]);
+        }
+        if (D_006A3BC4)
+            break;
+        if ((s16)SCENE_SPARKS_FRAME < 60) {
+            for (i = 0; i < 16; i++) {
+                Spark *s = SCENE_ALLOCATE_SPARK();
+                if (!s)
+                    break;
+                s->update = SCENE_TICK_SPARK;
+                s->age = s->flags = 0;
+                s->texture = SCENE_SPARK_TEXTURE;
+                s->type = 1;
+                s->color = 0x20808080;
+                s->size = 0.005f;
+                s->growth = 0.001f;
+                s->acceleration = -0.0002f;
+                s->position[0] = variedSpark(0.5, 8);
+                s->position[1] = variedSpark(0.5, 8);
+                s->position[2] = ((func_001ACED8() - 1.0f) + 1.0f) * 10.0f;
+                s->position[3] = 1;
+                s->velocity[0] = variedSpark(0.5, 0.1f);
+                s->velocity[1] = variedSpark(0.3, 0.02f);
+                s->velocity[2] = variedSpark(0.5, 0.1f);
+                s->spin[0] = variedSpark(0.5, 0.01f);
+                s->spin[1] = (func_001ACED8() - 1.0f) * 0.002f;
+                s->spin[2] = variedSpark(0.5, 0.01f);
+            }
+        }
+        if (SCENE_SPARKS_FRAME == 30)
+            func_001C5E90(SCENE_CHARACTER, -5, 0);
+        if ((s16)++SCENE_SPARKS_FRAME >= 90)
+            SCENE_STATE = 24;
         break;
+    }
     /* Finish the actor animations and fade the effect layer. */
     case 24: {
         float offset[4], matrix[4][4], right[4], left[4], scale;
