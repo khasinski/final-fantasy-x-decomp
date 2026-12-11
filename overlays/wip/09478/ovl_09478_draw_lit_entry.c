@@ -1,6 +1,6 @@
 /* 09478:5138. The caller supplies one entry for each visible model part. */
 #include "common.h"
-#include "../textured_mesh_matrix.h"
+#include "../../textured_mesh_matrix.h"
 #include "vu0.h"
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];

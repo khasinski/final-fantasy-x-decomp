@@ -241,7 +241,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     pkt = (Qword *)0x70000000;
     p = (Qword *)0x70000010;
 #ifdef DRAW_FIRST_ENTRY_ONLY
-    for (i = 0, entry = entries; i < 1; entry = &entries[++i]) {
+    for (i = 0, entry = entries; i < 1; entry++, i++) {
 #else
     for (i = 0, entry = entries; i < mesh->count; entry++, i++) {
 #endif
