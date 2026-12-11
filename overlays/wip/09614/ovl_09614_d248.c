@@ -431,7 +431,9 @@ retry:
 
     case 12:
         if (s->timer >= 10) {
-            Node30 *base = &D_01B04DC0[9];
+            /* DEBT(REG): The original gives this vector s2 ahead of the rotation; here local
+             * allocation ties the rotation's high half into it and lets it win s2. */
+            register Node30 *base __asm__("$18") = &D_01B04DC0[9];
             Node30 *p4fa0 = base + 1;
             Node30 *p4dc0 = base - 9;
             Node30 *p4df0 = base - 8;
