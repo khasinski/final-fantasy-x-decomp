@@ -291,14 +291,15 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
                 /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
                 __asm__ volatile("" : : "r"(cc));
             }
-            do {
+            {
                 register u32 w __asm__("$2");
                 w = 0x80808080;
                 pr->rgba[1] = w;
                 pr->rgba[2] = w;
                 pr->rgba[3] = w;
                 pr->rgba[0] = w;
-            } while (0);
+            }
+            __asm__ volatile("");
             x = eff_sin_t[c] * t;
             y = eff_sin_t[a] * t;
             r += dr;
