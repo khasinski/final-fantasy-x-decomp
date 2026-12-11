@@ -655,11 +655,11 @@ retry:
             p4a30->target.a = 128.0f;
             command->color.transition = p4a30;
             ((ColorTransitionMessage *)command)->step = 0.125f;
-            p4a30->current.b = 0.0f;
             p4a30->current.g = 0.0f;
             p4a30->current.a = 128.0f;
             p4a30->target.g = 255.0f;
             p4a30->target.b = 255.0f;
+            p4a30->current.b = 0.0f;
             func_01B12B20(&command->color);
             s8->stateFrames = 0;
             s8->state++;
@@ -881,12 +881,12 @@ retry:
             ((ComponentTransformInit *)&m60)->scale = scale3;
             func_01B197B8(&m->component);
             transform->state = 1;
+            ((AnimationNodeInit *)m)->parent = &D_01B00FB0;
             ((AnimationNodeInit *)&m60)->resource = D_01B1EB7C;
             m60.particle.transform = transform;
             ((AnimationNodeInit *)m)->data = eb50;
             ((AnimationNodeInit *)m)->index = 7;
             ((AnimationNodeInit *)&m60)->object = trail;
-            ((AnimationNodeInit *)m)->parent = &D_01B00FB0;
             func_01B1C790(&m->particle);
             trail->pE0 = D_01B009C0;
             m60.w.p0 = trail;
@@ -898,9 +898,9 @@ retry:
                 u8 *p4510 = D_01B04510;
                 u8 *pool = D_01B011D0;
                 u8 *p970 = D_01B00970;
+                ((TransformNodeInit *)m)->position = D_01B00CA0;
                 ((TransformNodeInit *)m)->scale = D_01B00CD0;
                 ((TransformNodeInit *)&m60)->object = &joint->transform.node;
-                ((TransformNodeInit *)m)->position = D_01B00CA0;
                 ((TransformNodeInit *)m)->rotation = D_01B00D00;
                 ((TransformNodeInit *)m)->parent = f70;
                 func_01B1B070(&m->joint);
@@ -1007,11 +1007,11 @@ retry:
             func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
             {
                 ResourceNodeInit *message = &m60.resource;
-                message->parent = &D_01B00F70;
                 message->source = &D_01B00D30;
                 message->target = &D_01B04C80[0];
                 message->resource = D_01B00960;
                 message->index = 2;
+                message->parent = &D_01B00F70;
                 message->object = effect;
                 func_01B1BF20(message);
             }
@@ -1275,8 +1275,8 @@ retry:
                 ((ComponentTransformInit *)&m60)->scale = p4f40;
                 func_01B197B8(&m60.component);
                 p5c90->state = 1;
-                ((AnimationNodeInit *)&m60)->object = particleCursor;
                 ((AnimationNodeInit *)&m60)->transform = p5c90;
+                ((AnimationNodeInit *)&m60)->object = particleCursor;
                 ((AnimationNodeInit *)&m60)->resource = D_01B1EB7C;
                 ((AnimationNodeInit *)&m60)->parent = &D_01B00FB0;
                 ((AnimationNodeInit *)&m60)->data = D_01B1EB50;
@@ -1295,10 +1295,10 @@ retry:
                 ResourceNodeInit *message = &command->resource;
                 message->object = &D_01B0AB50[5];
                 message->parent = &D_01B00F70;
+                message->index = 5;
                 message->source = p5210;
                 message->target = D_01B00CA0;
                 message->resource = D_01B00960;
-                message->index = 5;
                 func_01B1BF20(message);
             }
             ((ResourceCountdown *)command)->object = &D_01B0AB50[5];
@@ -1315,11 +1315,11 @@ retry:
             D_01B04C80[1].translation[1] = 2.5f;
             D_01B04DC0[1].v.w = 0.122499995f;
             D_01B04DC0[1].v.z = 1.0f;
-            message->object = &D_01B061D0[0];
             message->parent = &D_01B00FB0;
             message->resource = D_01B1EB7C;
             message->data = D_01B1EB50;
             message->index = 8;
+            message->object = &D_01B061D0[0];
             p5210->position = p4cd0;
             D_01B04DC0[1].v.x = 1.0f;
             D_01B04DC0[1].v.y = 1.0f;
