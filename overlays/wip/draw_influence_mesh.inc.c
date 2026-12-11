@@ -242,7 +242,10 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     color[3] = 128.0f;
     {
         /* DEBT(REG): retail builds I = 255.0f in a3. */
-        register u32 unit __asm__("$7") = 0x437F0000;
+        register u32 unit __asm__("$7");
+
+        /* DEBT(ORDER): keeps the lui after the vector stores. */
+        __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
         VU0_CTC2(21, unit);
     }
     VU0_LQC2(25, 0, depth);
