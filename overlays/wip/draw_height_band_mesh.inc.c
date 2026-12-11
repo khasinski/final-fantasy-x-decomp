@@ -231,7 +231,10 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
             ad(BASE + 2, ((unsigned long)group->tex0[1] << 32) | group->tex0[0], 6);
             ad(BASE + 3, ((unsigned long)group->alpha[1] << 32) | group->alpha[0], 66);
             face = (Triangle *)(group + 1);
-            kick(ch, BASE);
+            {
+                Word *packet = BASE;
+                kick(ch, packet);
+            }
             if (group->kind == 16)
                 for (j = 0; j < group->count; j++, face++) {
                     unsigned flags;
