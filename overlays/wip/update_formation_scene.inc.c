@@ -492,7 +492,8 @@ int UPDATE_FORMATION_SCENE(void)
                     SCENE_SET_MOTION(&SCENE_PARTY[1], 193);
                     SCENE_SET_MOTION(&SCENE_PARTY[2], 193);
                 }
-                for (i = 0, a = SCENE_PARTY; i < 3; i++, a++) {
+                a = SCENE_PARTY;
+                for (i = 0; i < 3; i++, a++) {
                     switch (i) {
                     case 0:
                         if (a->motion == 195) {
