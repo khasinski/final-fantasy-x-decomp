@@ -602,6 +602,7 @@ int UPDATE_FORMATION_SCENE(void)
                                    SCENE_PARTY[2].transform.coordinates[1] + 8,
                                    SCENE_PARTY[2].transform.coordinates[2], 0, 0, 0, 0.05f, 0.05f, 0.05f);
             } else if (frame == 165) {
+                int i;
                 for (i = 0; i < 3; i++)
                     SCENE_START_EFFECT(SCENE_ASCENT_OBJECTS[i], 18, SCENE_PARTY[i].transform.coordinates[0],
                                        SCENE_PARTY[i].transform.coordinates[1],
@@ -1125,6 +1126,7 @@ int UPDATE_FORMATION_SCENE(void)
         }
         if (!D_006A3BC4) {
             if ((s16)SCENE_SPARKS_FRAME < 60) {
+                int i;
                 for (i = 0; i < 16; i++) {
                     Spark *s = SCENE_ALLOCATE_SPARK();
                     if (!s)
