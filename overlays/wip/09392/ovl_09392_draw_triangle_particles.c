@@ -42,7 +42,8 @@ static inline void copy_qword(void *dst, void *src)
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
 }
 /* Wraps an angle into [-pi, pi] and stores it; retail stores through the passed address. */
-static inline void store_angle(float *dst, float a) {
+static inline void add_angle(float *dst, float d) {
+    float a = *dst + d;
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {
@@ -198,7 +199,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         if (grp->type == 2) {
             pos = local[3];
             col = color;
-            for (i = 0; i < grp->count; i++, part++, tri++) {
+            for (i = 0; i < grp->count; i++, tri++, part++) {
                 if (part->remaining <= 0) {
                     continue;
                 }
@@ -208,8 +209,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
                 add_xyz(part->angles, part->angles, part->spin);
-                store_angle(&part->angles[0], part->angles[0] + part->spin[0]);
-                store_angle(&part->angles[1], part->angles[1] + part->spin[1]);
+                add_angle(&part->angles[0], part->spin[0]);
+                add_angle(&part->angles[1], part->spin[1]);
                 func_002DD318(local, identity, part->angles[1]);
                 func_002DD270(local, local, part->angles[0]);
                 add_xyz(pos, part->center, part->offset);
