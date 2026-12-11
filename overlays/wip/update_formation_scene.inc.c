@@ -1149,9 +1149,8 @@ int UPDATE_FORMATION_SCENE(void)
             yiRenderEnable(16);
             func_00173650(SCENE_BACK_COLOR);
             formationCenter[1] = formationCenter[2] = formationCenter[0] = 0;
-            a = SCENE_TARGETS;
             SCENE_REFRESH_ACTORS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
-            for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++) {
+            for (i = 0, a = SCENE_TARGETS; i < SCENE_ACTOR_COUNT; i++, a++) {
                 if (a->original.coordinates[0] < minX)
                     minX = a->original.coordinates[0];
                 if (a->original.coordinates[0] > maxX)
