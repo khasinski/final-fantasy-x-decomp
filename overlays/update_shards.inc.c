@@ -1,13 +1,6 @@
-#include "../animated_particle_slot.h"
+#include "animated_particle_slot.h"
 #include "ffx/types.h"
 #include "vu0.h"
-/* WIP note (LEV 12, spill slots only): the five hoisted addresses get slots in PRE
- * reaching-reg order = GCSE expression-hash order, hash(at+off) = (14030 + off) mod T,
- * hash(w+off) = (14029 + regno(w) + off) mod T, T = (pre-GCSE insn count / 2) | 1.
- * Now 530 insns -> T 265 -> world before &world[3]. Retail order (&world[3], light, origin,
- * world) needs T in {263 (524..527 insns), 249, 241, 237, 233, 229, 215, 209}.
- * Verified: a 527-insn variant (wrapStep as a macro) gives exactly retail's regno order,
- * but that variant changes the wrap code; need another way to drop 3..6 pre-GCSE insns. */
 /* Each record drives two transforms, a pair of mesh materials, and two independent UV phases. */
 typedef struct {
     float pos[4], angles[4], velocity[4], acceleration[4], angularVelocity[4], angularAccel[4];
@@ -52,9 +45,17 @@ static inline float wrap(float f)
         f += 6.2831855f;
     return f;
 }
+/* Wraps in place rather than through wrap(): the extra inline return copy would grow the
+ * pre-GCSE insn count, and with it the expression hash table, which reorders the spill
+ * slots of the loop's hoisted addresses. */
 static inline void wrapStep(float *a, float d)
 {
-    *a = wrap(*a + d);
+    float f = *a + d;
+    if (f > 3.1415927f)
+        f -= 6.2831855f;
+    else if (f < -3.1415927f)
+        f += 6.2831855f;
+    *a = f;
 }
 static inline void wrapUV(float *a, float d, float hi)
 {

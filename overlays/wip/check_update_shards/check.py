@@ -398,7 +398,7 @@ CALLEES = {
 
 def main():
     for cid, entry in ((9209, 0x1B03BE8), (9650, 0x1B02A08)):
-        source = ROOT / ("overlays/wip/%05d/ovl_%05d_update_shards.c" % (cid, cid))
+        source = ROOT / ("overlays/group11/%05d/ovl_%05d_update_shards.c" % (cid, cid))
         data = (
             ROOT / ("build/overlay-audit/overlay-group11-file%05d.bin" % cid)
         ).read_bytes()

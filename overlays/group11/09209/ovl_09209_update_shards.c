@@ -10,4 +10,4 @@
 #define SHARD_RESOURCES D_01B123A0
 #define PARTICLE_MATERIALS D_01B0BC30
 #define SHARD_COUNTDOWN_OFFSET 0x62A4
-#include "../update_shards.inc.c"
+#include "../../update_shards.inc.c"
