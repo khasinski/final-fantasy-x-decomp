@@ -48,26 +48,6 @@ static inline void copy_vec(void *dst, void *src)
                      : : "r"(dst), "r"(src) : "$7", "memory");
 }
 
-/* Scale the computed direction before converting it to angles. */
-static inline void scale_direction(float *p)
-{
-    /* DEBT(REG): Keep point in $4 for the subtract_origin operands. */
-    register float *point __asm__("$4") = p;
-    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tqmtc2 %1, $vf2\n\t"
-                     "vmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
-                     : : "r"(point), "r"(0x447A0000) : "memory");
-}
-
-/* Subtract the origin from all four components in place. */
-static inline void subtract_origin(float *point, float *source)
-{
-    /* DEBT(REG): Keep origin in $4 for the func_01B039A8 operands. */
-    register float *origin __asm__("$4") = source;
-    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\t"
-                     "vsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
-                     : : "r"(point), "r"(origin) : "memory");
-}
-
 void ovl_09475_choose_triangles(void)
 {
     Matrix world, matrix;
@@ -80,7 +60,7 @@ void ovl_09475_choose_triangles(void)
     int index, tries;
     int base, part;
     int count, stride, i;
-    int scale = 0x447A0000;
+    int scale = 0x447A0000; /* 1000.0f as IEEE bits for VEC_SCALE */
 
     func_01B03EF8(0, world);
     world[3][0] = world[3][1] = world[3][2] = 0.0f;
@@ -104,7 +84,7 @@ void ovl_09475_choose_triangles(void)
         item = work->selected;
         origin[0] = 5000.0f;
         origin[3] = 1.0f;
-        for (part = 2, i = 0; i < 3; item++, part++, i++) {
+        for (part = 2, i = 0; i < 3; part++, i++, item++) {
             func_002DD128(work->matrices[i]);
             copy_vec(work->a[i], position);
             origin[1] = func_002B3DB0(4000.0f);
