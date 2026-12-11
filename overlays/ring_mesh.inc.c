@@ -38,6 +38,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     } projected;
     Vec4 point __attribute__((aligned(16)));
     P2PrimHdr *hdr;
+    P2Mesh *mesh;
     P2Prim *pr;
     Vec4 *vp;
     Vec4 *np;
@@ -87,10 +88,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     out->vertexOffset = 0xc040;
     out->normalOffset = 0x10450;
     hdr->type = 7;
+    mesh = out;
     hdr->tex = tex->tex0;
     hdr->count = out->primitiveCount;
-    np = (Vec4 *)((u8 *)out + out->normalOffset);
-    vp = (Vec4 *)((u8 *)out + out->vertexOffset);
+    np = (Vec4 *)((u8 *)mesh + mesh->normalOffset);
+    vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset);
     for (i = 0; i < 33; i++) {
         r = wv->r;
         t = 0.0f;
@@ -131,7 +133,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        Vec4 *p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
+        Vec4 *p = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
 
         a = (int)(ox - ang) & 0xFFF;
         height = eff_sin_t[a] * (dr - t);
@@ -156,7 +158,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         ang += g;
     }
 
-    vp = (Vec4 *)((u8 *)out + out->vertexOffset);
+    vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset);
     ang = op_deg_get(0, vp[0].x, vp[0].z, vp[1].x, vp[1].z);
     n = (int)ang;
     n = ((u32)n - 0x400U) & 0xFFFU;
@@ -169,7 +171,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             cur = (int)ang;
             cur = ((u32)cur - 0x400U) & 0xFFFU;
         } else {
-            vp = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
+            vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
             ang = op_deg_get(0, vp[1].x, vp[1].z, vp[0].x, vp[0].z);
             cur = (int)ang;
             cur = ((u32)cur - 0x400U) & 0xFFFU;
@@ -181,7 +183,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             n -= 0x1000;
         }
         n = ((cur + n) / 2) & 0xFFF;
-        p = (Vec4 *)((u8 *)out + out->normalOffset) + i;
+        p = (Vec4 *)((u8 *)mesh + mesh->normalOffset) + i;
         horizontalExtent = eff_sin_t[n];
         cs = eff_sin_t[(n + 0x400) & 0xFFF];
         for (k = 32; k >= 0; k--) {
@@ -241,7 +243,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     sc = 1.0f;
 #endif
 
-    pr = out->prim;
+    pr = mesh->prim;
     rEnd = wv->r;
     dr = wv->dr;
     for (i = 0; i < 32; i++) {
@@ -304,5 +306,5 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             goto sector;
     }
     ((P2PrimHdr *)pr)->type = -1;
-    return (u8 *)out + out->normalOffset + out->normalCount * 16;
+    return (u8 *)mesh + mesh->normalOffset + mesh->normalCount * 16;
 }
