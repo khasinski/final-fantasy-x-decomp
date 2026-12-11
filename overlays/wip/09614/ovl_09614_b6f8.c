@@ -644,10 +644,10 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec50[1] = 0.0f;
         {
             CameraLinearAxes *axes = &work.withVector.command.linearAxes;
-            axes->mode = 0;
             axes->object = p43b0;
-            axes->rates = vec50;
             axes->values = vec40;
+            ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
+            axes->rates = vec50;
             func_01B107E0(axes);
         }
         vec60[0] = 0;
