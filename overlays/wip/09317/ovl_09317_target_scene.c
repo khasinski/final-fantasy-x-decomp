@@ -163,8 +163,8 @@ static __inline__ void start_light(void *light, void *parent, void *a, void *b, 
     m[0].p = light;
     m[1].p = parent;
     m[2].p = a;
-    m[3].p = b;
     m[4].p = c;
+    m[3].p = b;
     m[5].i = d;
     func_01B0C260(m);
 }
