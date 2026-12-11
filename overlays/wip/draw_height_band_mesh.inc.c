@@ -188,10 +188,11 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
         VU0_QMTC2(20, guard);
     }
     VU0_OP("vsub.xyzw $vf21,$vf0,$vf0");
-    VU0_LQC2(13, 0, light);
-    VU0_LQC2(14, 16, light);
-    VU0_LQC2(15, 32, light);
-    VU0_LQC2(16, 48, light);
+    /* Tier 1.5: light matrix rows into vf13..vf16. */
+    __asm__ volatile("lqc2 $vf13, 0(%0)\n\tlqc2 $vf14, 16(%0)\n\tlqc2 $vf15, 32(%0)\n\tlqc2 $vf16, 48(%0)"
+                     :
+                     : "r"(light)
+                     : "memory");
     VU0_LQC2(5, 0, neutral);
     VU0_LQC2(6, 0, targetColor);
     out = bank(0);
