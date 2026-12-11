@@ -102,6 +102,11 @@ extern SceneVectorNode D_01B04EB0[10];
 extern SceneRotationNode D_01B05120[5];
 extern ComponentTransformNode D_01B05210[];
 
+typedef struct {
+    SceneRotationNode *object;
+    P6Node *parent;
+} RotationNodeInit;
+
 typedef union {
     ComponentTransformInit component;
     CameraInit cameraInit;
@@ -223,8 +228,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.head.p.p4 = &p4eb0->vector[0];
         func_01B12E30(m);
         p4eb0->vector[3] = 1.0f;
-        work.head.p.p0 = p5120;
-        work.head.p.p4 = &D_01B00F90;
+        ((RotationNodeInit *)m)->object = p5120;
+        ((RotationNodeInit *)m)->parent = &D_01B00F90;
         func_01B17578(m);
         work.head.p.p0 = p4af0;
         work.head.p.p4 = &p5120->angles[0];
