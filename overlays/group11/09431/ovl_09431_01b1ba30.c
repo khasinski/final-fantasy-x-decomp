@@ -268,9 +268,14 @@ static inline void ba30_start_model(void *drawable_in, void *transform_in)
     link->model = model;
     m.transform = transform;
     m.anim = anim;
-    link->table = table;
-    link->count = count;
-    func_01B2BC98(link);
+    {
+        /* The argument copy is taken before the last two stores, so move a0,v0 precedes them. */
+        ModelMsgBA30 *arg = link;
+
+        link->table = table;
+        link->count = count;
+        func_01B2BC98(arg);
+    }
 }
 
 static inline void ba30_spawn_ring(int src, float scale)
