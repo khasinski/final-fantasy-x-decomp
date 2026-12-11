@@ -155,13 +155,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        register Vec4 *p RING_PIN("$5", "$7"); /* DEBT(REG): the vertex column pointer lives in $5 */
         register int off __asm__("$2"); /* DEBT(REG): the column byte offset is formed in $2 */
         register int w __asm__("$6"); /* DEBT(REG): the wrapped twist angle lives in $6 */
         register float hz __asm__("$f1"); /* DEBT(REG): the band height lives in $f1 */
 
         off = i * 16;
-        p = (Vec4 *)((u8 *)mesh + mesh->vertexOffset + off);
+        vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset + off);
         w = (int)(ox - ang) & 0xFFF;
         hz = te - t;
         hz = eff_sin_t[w] * hz;
@@ -182,9 +181,9 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             __asm__ volatile("" : : "f"(root));
         }
         for (j = 32; j >= 0; j--) {
-            p->z = hz;
-            p->w = 1.0f;
-            p += 33;
+            vp->z = hz;
+            vp->w = 1.0f;
+            vp += 33;
         }
         r += rg->ddr;
         g += rg->dda;
