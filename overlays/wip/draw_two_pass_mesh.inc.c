@@ -215,8 +215,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
         VU0_CTC2(21, unit);
     }
     VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
-    VU0_LQC2(25, 0, bias);
-    VU0_LQC2(12, 0, scale);
+    __asm__ volatile("lqc2 $vf25, 0(%0)\n\tlqc2 $vf12, 0(%1)" : : "r"(bias), "r"(scale) : "memory");
     {
         /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
         register u64 guard __asm__("$7") = 0x4580000045800000ULL;
