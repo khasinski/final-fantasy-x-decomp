@@ -302,12 +302,12 @@ again:
         func_002DD020(w->tracking.position, w->start, v);
         func_002DD0B0(D_01B00CF0, w->tracking.position);
         if (w->position >= 1.0f) {
-            v[2] = 1.0f;
+            v[0] = 1.0f;
             a.tint.object = &w->effects[0];
             v[1] = 1.0f;
-            v[0] = 1.0f;
-            a.tint.frames = 10;
             v[3] = 0.0f;
+            v[2] = 1.0f;
+            a.tint.frames = 10;
             a.tint.values = v;
             func_01B15A78(&a.tint);
             func_002DD0B0(w->tracking.position, w->target);
@@ -404,12 +404,12 @@ again:
         w->stage = 31;
     case 31:
         if (w->delay < 11) {
-            v[2] = 1.0f;
+            v[0] = 1.0f;
             a.tint.object = &w->effects[2];
             v[1] = 1.0f;
-            v[0] = 1.0f;
-            a.tint.frames = 10;
             v[3] = 0.0f;
+            v[2] = 1.0f;
+            a.tint.frames = 10;
             a.tint.values = v;
             func_01B15A78(&a.tint);
             w->stage++;
