@@ -782,6 +782,7 @@ int UPDATE_FORMATION_SCENE(void)
         if (!SCENE_STORM_STARTED) {
             int i;
             float *n;
+            Position (*paths)[3];
             SCENE_STORM_STARTED = 1;
             SCENE_RESET_SPRITES();
             formationCenter[1] = -1000;
@@ -790,14 +791,15 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(SCENE_FORMATION_EFFECT);
             resetParticle(SCENE_FORMATION_PARTICLES);
             SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
-            for (i = 0, n = SCENE_STORM_DIRS[0]; i < 3; i++, n += 4) {
-                Position *path = SCENE_STORM_PATHS[i];
+            for (i = 0, n = SCENE_STORM_DIRS[0], paths = SCENE_STORM_PATHS; i < 3; i++, n += 4) {
+                Position *path;
                 Actor *a = &SCENE_PARTY[i];
                 float x, y, z;
                 n[1] = n[3] = 0;
                 n[0] = a->transform.coordinates[0];
                 n[2] = a->transform.coordinates[2];
                 func_002DCEC8(n, n);
+                path = paths[i];
                 x = a->transform.coordinates[0];
                 y = a->transform.coordinates[1];
                 z = a->transform.coordinates[2];
