@@ -448,7 +448,9 @@ retry:
             P6Node *f70;
             ComponentTransformNode *xf4;
             SceneTranslation *c80;
-            P6RotNode30 *rot;
+            /* DEBT(REG): The original rematerializes the rotation into s3; here it shares
+             * the function-wide high half and would otherwise take a later register. */
+            register P6RotNode30 *rot __asm__("$19");
             P6Node30 *t23;
             P6Node30 *t20;
             P6Node30 *t17;
