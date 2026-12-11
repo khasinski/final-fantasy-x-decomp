@@ -811,10 +811,8 @@ int UPDATE_FORMATION_SCENE(void)
                 if (age == 0)
                     count = 32;
                 do {
-                    int forkFrame = age - 1;
                     Actor *actor;
                     for (i = 0, actor = SCENE_PARTY; i < 3; i++, actor++) {
-                        float *from = actor->transform.coordinates;
                         for (j = 0; j < 2; j++, sequence++) {
                             Position v, extra, mirror, pad[2], path[3];
                             float w, *to;
@@ -823,7 +821,7 @@ int UPDATE_FORMATION_SCENE(void)
                             v[0] = variedSpark(0.5, 2);
                             v[1] = variedSpark(0.5, 2);
                             v[2] = (func_001ACED8() - 1.0f) + 0.2;
-                            if ((u32)forkFrame < 69 && (sequence & 31) == 0) {
+                            if (age > 0 && age < 70 && (sequence & 31) == 0) {
                                 fork = 1;
                                 if (v[0] > 0)
                                     v[0] += 1;
@@ -857,7 +855,7 @@ int UPDATE_FORMATION_SCENE(void)
                                 Actor *b = i < 2 ? &SCENE_PARTY[i + 1] : SCENE_PARTY;
                                 to = b->transform.coordinates;
                             }
-                            func_002DD020(path[0], from, v);
+                            func_002DD020(path[0], actor->transform.coordinates, v);
                             path[0][3] = 1;
                             func_002DD020(path[2], to, mirror);
                             path[2][3] = 1;
@@ -865,7 +863,7 @@ int UPDATE_FORMATION_SCENE(void)
                             steps = (int)((func_001ACED8() - 1.0f) * 3.0 * life);
                             if (fork) {
                                 Sprite *sprite;
-                                func_002DD020(path[1], from, to);
+                                func_002DD020(path[1], actor->transform.coordinates, to);
                                 func_002DD068(path[1], path[1], 0.5);
                                 func_002DD020(path[1], path[1], extra);
                                 path[1][3] = 1;
