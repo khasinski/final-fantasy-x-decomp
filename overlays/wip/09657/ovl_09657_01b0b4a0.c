@@ -264,9 +264,9 @@ retry:
                 s32 v = MsGetSummonerNum(D_01B00908);
                 Msg50 *m = &m50;
                 m->character.parent = D_01B00D00;
-                m50.character.object = p7010;
                 m50.character.characterId = v;
                 m50.character.flags = 0;
+                m50.character.object = p7010;
                 func_01B10DF0(&m->character);
             }
             {
@@ -341,7 +341,7 @@ retry:
 
             func_01B0EAC8(&m->particle);
             m->trackerInit.parent = &D_01B00D40;
-            m50.trackerInit.node = p5290;
+            m->trackerInit.node = p5290;
             m50.trackerInit.particle = p5130;
             func_01B0CD80(&m->trackerInit);
             m->trackerInit.parent = &D_01B00D40;
@@ -360,15 +360,15 @@ retry:
             m->scaleInit.parent = D_01B00D00;
             func_01B14848(&m->scaleInit);
             m->transform.parent = D_01B00D00;
-            m50.transform.object = p77d0;
+            m->transform.object = p77d0;
             m->transform.componentData = &D_01B00AC0;
             p7290->v.x = 1.0f;
             p7290->v.y = 1.0f;
-            p7290->v.z = 1.0f;
-            p7290->v.w = 0.080000006f;
             m50.transform.position = p7150;
+            p7290->v.w = 0.080000006f;
             m50.transform.rotation = p7770;
             m50.transform.scale = p7290;
+            p7290->v.z = 1.0f;
             func_01B16068(&m->transform);
             s4->state++;
             /* fallthrough */
@@ -376,7 +376,7 @@ retry:
         case 12: {
             Msg50 *m = &m50;
             ComponentTransformInit *transform = &m50.transform;
-            m->scaleInit.node = p73e0;
+            m50.scaleInit.node = p73e0;
             m->scaleInit.parent = D_01B00D00;
             func_01B14848(&m->scaleInit);
             m->scaleInit.parent = D_01B00D00;
@@ -391,12 +391,12 @@ retry:
             m50.bonePosition.position = &p73b0->v.x;
             func_01B108E8(&m->bonePosition);
             transform->parent = D_01B00D00;
-            m50.transform.object = p7d10;
+            m->transform.object = p7d10;
             p73b0->v.w = 1.0f;
             transform->componentData = &D_01B00AC0;
             m50.transform.position = p73b0;
             m50.transform.rotation = p7770;
-            m50.transform.scale = p73e0;
+            m->transform.scale = p73e0;
             func_01B16068(transform);
             s4->state++;
             /* fallthrough */
@@ -519,8 +519,8 @@ retry:
             m50.transform.object = p7e60;
             p7410->v.w = 0.12f;
             m->transform.componentData = &D_01B00AC0;
-            p7410->v.z = p7410->v.y = p7410->v.x = 1.0f;
             m50.transform.parent = D_01B00D00;
+            p7410->v.z = p7410->v.y = p7410->v.x = 1.0f;
             m->transform.rotation = p7770;
             m->transform.scale = p7410;
             m->transform.position = p6e10;
@@ -569,17 +569,17 @@ retry:
             m50.animation.object = p8cd0;
             m50.animation.parent = &D_01B00D40;
             m50.animation.transform = p77d0;
+            m50.animation.index = 4;
             m50.animation.data = D_01B1B400;
             m50.animation.resource = D_01B1B42C;
-            m50.animation.index = 4;
             p7290->v.w = 0.0385f;
             func_01B19040(&m50.animation);
             m50.resource.object = &D_01B09B40[0];
             m50.resource.parent = D_01B00D00;
             m50.resource.target = p7150;
+            m50.resource.index = 2;
             m50.resource.resource = D_01B00848;
             m50.resource.source = &D_01B00AC0;
-            m50.resource.index = 2;
             func_01B187D0(&m50.resource);
             m50.countdown.object = &D_01B09B40[0];
             m50.countdown.frames = 0;
@@ -596,8 +596,8 @@ retry:
             if (s4->stateFrames >= 67) {
                 D_01B09BE8.state = 60;
                 D_01B09C38 = 30;
-                D_01B09C68.state = 400;
                 p73e0->v.x = 1.0f;
+                D_01B09C68.state = 400;
                 p73e0->v.y = 1.0f;
                 p7d10->position = p5290;
                 p73e0->v.z = 1.0f;
@@ -798,7 +798,6 @@ retry:
                 m->color.repetitions = 1;
                 func_01B0F9B0(&m->color);
                 func_001C5E90(D_01B00908, -5, 0);
-                p6d50->factors[3] = 1.0f;
                 p6d50->factors[2] = 1.0f;
                 p6d50->factors[1] = 1.0f;
                 p6d50->factors[0] = 1.0f;
@@ -806,6 +805,7 @@ retry:
                 p6d50->color[1] = 1.0f;
                 p6d50->color[0] = 1.0f;
                 m50.lightFade.fade.object = p6d50;
+                p6d50->factors[3] = 1.0f;
                 m->lightFade.fade.rate = 0.02f;
                 m->lightFade.endThreshold = 1.0f;
                 m50.lightFade.fade.mode = 0;
