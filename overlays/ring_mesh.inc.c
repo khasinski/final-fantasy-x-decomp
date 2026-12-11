@@ -55,7 +55,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     int n;
     int q;
     int w;
-    float r;
+    register float r __asm__("$f8"); /* DEBT(REG): the shared radius accumulator lives in $f8 throughout */
     float dr;
     float ang;
     float t;
