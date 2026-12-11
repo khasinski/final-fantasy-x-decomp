@@ -363,8 +363,8 @@ retry:
             p7290->v.y = 1.0f;
             p7290->v.z = 1.0f;
             p7290->v.w = 0.080000006f;
-            m->transform.position = p7150;
-            m->transform.rotation = p7770;
+            m50.transform.position = p7150;
+            m50.transform.rotation = p7770;
             m50.transform.scale = p7290;
             func_01B16068(&m->transform);
             s4->state++;
