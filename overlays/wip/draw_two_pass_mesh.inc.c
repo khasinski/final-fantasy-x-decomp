@@ -121,6 +121,14 @@ extern void PROJECT_VERTICES(Vec *, Vec *, int);
     q++;                                                                                           \
     p++
 
+/* Face normal of the projected triangle (corners stay in vf22..vf24); returns its z. */
+static inline float face_z(Vec normal, Triangle *tri, Vec *projected)
+{
+    FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
+                tri->vertex[2] * 16 + (u32)projected);
+    return normal[2];
+}
+
 static inline void copy_qword(void *dst, void *src)
 {
     MMI_COPY_LQ_A3(dst, src);
@@ -131,7 +139,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
                         int litAlpha, int secondAlpha, int winding)
 {
     Matrix screen, camera, lighting, transform;
-    Vec bias, scale, neutral;
+    Vec neutral, bias, scale;
     u32 color[4];
     Vec normal;
     Entry *entries = mesh->entries;
@@ -170,8 +178,8 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
             p->q = 0;
             p->d[0] = 0xB02DC00000008002ULL;
             p->d[1] = 0x04124124126EULL;
+            q = p + 12;
             p++;
-            q = p + 11;
             p->d[0] = 0x0000008000000044ULL;
             p->d[1] = 0x42;
             q->d[0] = 0x0000008000000048ULL;
@@ -243,18 +251,9 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
-                    if (winding == 1) {
-                        FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
-                                    tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
-                        if (normal[2] > 0.0f) {
-                            continue;
-                        }
-                    } else {
-                        FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
-                                    tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
-                        if (normal[2] < 0.0f) {
-                            continue;
-                        }
+                    if (winding == 1 ? face_z(normal, tri, projected) > 0.0f
+                                     : face_z(normal, tri, projected) < 0.0f) {
+                        continue;
                     }
                     {
                         u32 clipped;
