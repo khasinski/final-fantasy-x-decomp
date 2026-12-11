@@ -153,8 +153,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     void *ch;
     Qword *p;
     Qword *pkt;
-    int bank = 0;
-    int i, j, k, left, info, cnt, next;
+    int i, j, k, cnt, next;
 #ifndef PACKED_SIGNED_UV
     float scale;
 #endif
@@ -162,7 +161,8 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     Group *grp;
     Triangle *tri;
     Vec *vertices, *normals, *projected, *worldPoints;
-    float *fog, *alpha;
+    float *alpha, *fog;
+    int left, info;
 
     func_002DA610(0, 0);
     Ch_TextureLoadImage(chr, -1);
@@ -210,9 +210,9 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, Mesh *mesh, Matrix model, Matrix normalMatr
     p->d[1] = 14;
 
     /* Prefill both scratchpad banks with the triangle GIF tags. */
-    for (; bank < 2; bank = next) {
-        next = bank + 1;
-        p = (Qword *)((bank & 1) == 0 ? 0x70000100 : 0x70002100);
+    for (j = 0; j < 2; j = next) {
+        next = j + 1;
+        p = (Qword *)((j & 1) == 0 ? 0x70000100 : 0x70002100);
         p++;
         for (k = TRIANGLES_PER_BANK - 1; k >= 0; k--) {
             p->q = 0;
