@@ -191,8 +191,8 @@ s32 func_01B06F20(void)
     func_01B04E80();
     {
         u8 *base = D_01C8B2A0;
-        D_01B0004C = base + 0x48000;
         D_01B00A40 = base;
+        D_01B0004C = base + 0x48000;
     }
     call_func_01B16A18(D_01B00A60);
     call_func_01B16A18(D_01B00A48);
@@ -205,12 +205,12 @@ s32 func_01B06F20(void)
     func_001B6790(D_01B00680, D_01B00FB0);
     D_01B00FB0[3] = 1.0f;
 
-    call_func_01B10348(&D_01B00F80, &D_01B00A78);
+    call_func_01B10348_r(&D_01B00F80, &D_01B00A78);
     func_002DD0B0(D_01B00F80.v20, D_01B00FB0);
     D_01B00F80.v20[1] = D_01B00688;
     D_01B00FF0 = func_001B4E58(D_01B00680);
 
-    call_func_01B10348_r(&D_01B00CB0, &D_01B00A78);
+    call_func_01B10348(&D_01B00CB0, &D_01B00A78);
     calc_center(D_01B00CB0.v20);
 
     call_func_01B10EB0(&D_01B00B30, &D_01B00A78);
