@@ -210,7 +210,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
     VU0_LQC2(25, 0, bias);
     VU0_LQC2(19, 0, scale);
-#if defined(MATERIAL_POSITION_SCALE) && !defined(DRAW_FIRST_ENTRY_ONLY)
+#if defined(MATERIAL_POSITION_SCALE)
     /* DEBT(REG): the repeated operand raises the pointer's allocation priority so the bias, position-scale and
      * scale pointers land in s1, s4 and s5 as in retail. */
     VU0_LQC2_WITH(16, positionScale, positionScale);
@@ -227,7 +227,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     bias[1] = v;
     bias[2] = 100.0f;
     bias[3] = 0.0f;
-#if defined(MATERIAL_POSITION_SCALE) && !defined(DRAW_FIRST_ENTRY_ONLY)
+#if defined(MATERIAL_POSITION_SCALE)
     /* DEBT(REG): see the position-scale load above. */
     VU0_LQC2_WITH(17, bias, bias);
 #else
@@ -252,6 +252,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
         VU0_LOAD_MATRIX_ROWS(transform);
         projected = func_001038F8();
         PROJECT_VERTICES(vertices, projected, sub->points);
+        __asm__ volatile("" : : "r"(projected));
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
@@ -271,8 +272,11 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
                     }
                     p++;
                     WRITE_VERTEX(22, 0);
-                    WRITE_VERTEX(23, 1);
-                    WRITE_VERTEX(24, 2);
+                    CORNER_STQ(23, normals[tri->normal[1]], vertices[tri->vertex[1]]);
+                    do {
+                        CORNER_XYZ(23);
+                        WRITE_VERTEX(24, 2);
+                    } while (0);
                     if (++cnt >= 20) {
                         func_002DA610(0, 0);
                         func_002DBA28(ch, (u32)pkt | 0x80000000);
