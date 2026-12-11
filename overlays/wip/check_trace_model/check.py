@@ -13,12 +13,11 @@ LAYOUTS = {9194: (0xA998, 908), 9647: (0xA288, 908)}
 
 
 def run(cid, args):
-    folder = ROOT / f"overlays/wip/{cid:05}"
-    header = (folder / f"ovl_{cid:05}_trace_model.c").read_text().split('#include "../trace_model.inc.c"')[0]
-    source = (ROOT / "overlays/wip/trace_model.inc.c").read_text()
+    header = f"#define TRACE_MODEL func_{0x01B00000 + LAYOUTS[cid][0]:08X}\n"
+    source = (ROOT / "overlays/trace_model.inc.c").read_text()
     EE.compare(cid, args, *LAYOUTS[cid], header, source, "TRACE_MODEL", set(),
                HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11,
-               includes=(HERE.parent / "textured_mesh_geometry.h",))
+               includes=(ROOT / "overlays/textured_mesh_geometry.h",))
 
 
 if __name__ == "__main__":

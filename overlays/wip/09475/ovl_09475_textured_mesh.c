@@ -20,7 +20,7 @@ typedef struct {
     PackedVertex vertices[3];
 } TrianglePacket;
 
-#include "../textured_mesh_geometry.h"
+#include "textured_mesh_geometry.h"
 
 extern void *func_001038F8(void);
 extern void *func_002DB6D8(int);

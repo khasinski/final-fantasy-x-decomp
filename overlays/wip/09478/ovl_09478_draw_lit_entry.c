@@ -10,7 +10,7 @@ typedef union {
     u32 w[4];
 } Word;
 #include "../../p1_overlay.h"
-#include "../textured_mesh_geometry.h"
+#include "textured_mesh_geometry.h"
 
 extern int func_002DA610(int, int);
 extern int Sg_PacketGetPtr(void);

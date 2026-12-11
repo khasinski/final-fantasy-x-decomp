@@ -1,5 +1,4 @@
-/* Intersect a directed line with the triangles of a transformed model.
- * One local jump compiles as a PC-relative branch to the same instruction. */
+/* Intersect a directed line with the triangles of a transformed model. */
 #include "vu0.h"
 #include "ffx/mdc_model.h"
 
@@ -160,12 +159,19 @@ int TRACE_MODEL(MdcHdr *model, Vector direction, Vector origin, Vector result, i
                     sign = negative_x();
                     /* DEBT(ORDER): Keep sign live across this point. */
                     __asm__("" : "+r"(sign));
-                    if (mode == 0) {
-                        if (!sign)
-                            goto next;
-                    } else if (sign) {
+                    if (mode != 0)
+                        goto select_maximum;
+                    if (!sign)
                         goto next;
-                    }
+                    /* DEBT(FAKE): The retail code leaves the minimum test with an absolute
+                       `j` to the update below, which ee-gcc never emits for a local jump.
+                       GCC sees this jump as a fall-through into the maximum test; the
+                       update does not depend on that test. */
+                    __asm__ volatile("j 1f");
+select_maximum:
+                    if (sign)
+                        goto next;
+                    __asm__ volatile("1:");
                     VU0_OP("vaddq.x $vf31, $vf0, Q");
                     VU0_SQC2(31, 208, trace);
                     /* DEBT(FAKE): MIPS_ADDI0 explicitly selects the instruction for sign, 1. */

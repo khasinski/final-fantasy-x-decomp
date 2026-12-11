@@ -1088,5 +1088,31 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09194_trace_model.c",
+    "containers": [
+      9194,
+      9647
+    ],
+    "text_start": "0x01B0A998",
+    "text_end": "0x01B0AD24",
+    "discovered_code_bytes": 908,
+    "functions": 1,
+    "syms": {},
+    "container_layouts": [
+      {
+        "cid": 9194,
+        "text_start": "0x01B0A998",
+        "text_end": "0x01B0AD24",
+        "syms": {}
+      },
+      {
+        "cid": 9647,
+        "text_start": "0x01B0A288",
+        "text_end": "0x01B0A614",
+        "syms": {}
+      }
+    ]
   }
 ]
