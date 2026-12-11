@@ -731,7 +731,6 @@ int UPDATE_FORMATION_SCENE(void)
         int t, k, life, color;
         Beam *beam;
         if (!SCENE_STORM_STARTED) {
-            float zero = 0;
             int i;
             float *n;
             SCENE_STORM_STARTED = 1;
@@ -746,8 +745,7 @@ int UPDATE_FORMATION_SCENE(void)
                 Actor *a = &SCENE_PARTY[i];
                 float x, y, z;
                 Position *path;
-                n[3] = zero;
-                n[1] = zero;
+                n[1] = n[3] = 0;
                 n[0] = a->transform.coordinates[0];
                 n[2] = a->transform.coordinates[2];
                 func_002DCEC8(n, n);
