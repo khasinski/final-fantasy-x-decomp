@@ -41,6 +41,15 @@ static inline void copy_qword(void *dst, void *src)
 {
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
 }
+/* Wraps an angle into [-pi, pi] and stores it; retail stores through the passed address. */
+static inline void store_angle(float *dst, float a) {
+    if (a > 3.1415927f) {
+        a -= 6.2831855f;
+    } else if (a < -3.1415927f) {
+        a += 6.2831855f;
+    }
+    *dst = a;
+}
 extern void func_002DA610(int, int);
 extern void *func_002DB6D8(int);
 extern void func_002DBA28(void *, int);
@@ -51,13 +60,6 @@ extern void func_002DD270(Matrix, Matrix, float);
 static inline void add_xyz(float *d, float *a, float *b) {
     __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1, 0(%0)"
                      : : "r"(d), "r"(a), "r"(b) : "memory");
-}
-static inline float wrap_angle(float angle) {
-    if (angle > 3.1415927f)
-        return angle - 6.2831855f;
-    if (angle < -3.1415927f)
-        return angle + 6.2831855f;
-    return angle;
 }
 /* DEBT(REG): retail packs the vertex through a3..t2 in one block. */
 static inline void load_vertex(Vertex *v) {
@@ -112,8 +114,6 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     void *ch;
     Vertex *vertices;
     int left, info, cnt, drawn;
-    float a;
-    float pi, twoPi, negPi;
 
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
@@ -178,10 +178,6 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         func_002DBA28(ch, 0xF0000000);
         if (grp->type == 2) {
             for (i = 0; i < grp->count; i++, part++, tri++) {
-                /* Set per particle; loop motion hoists all three into f22/f20/f21 as in retail. */
-                pi = 3.1415927f;
-                twoPi = 6.2831855f;
-                negPi = -3.1415927f;
                 if (part->remaining <= 0) {
                     continue;
                 }
@@ -191,20 +187,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
                 add_xyz(part->angles, part->angles, part->spin);
-                a = part->angles[0] + part->spin[0];
-                if (a > pi) {
-                    a -= twoPi;
-                } else if (a < negPi) {
-                    a += twoPi;
-                }
-                part->angles[0] = a;
-                a = part->angles[1] + part->spin[1];
-                if (a > pi) {
-                    a -= twoPi;
-                } else if (a < negPi) {
-                    a += twoPi;
-                }
-                part->angles[1] = a;
+                store_angle(&part->angles[0], part->angles[0] + part->spin[0]);
+                store_angle(&part->angles[1], part->angles[1] + part->spin[1]);
                 func_002DD318(local, identity, part->angles[1]);
                 func_002DD270(local, local, part->angles[0]);
                 add_xyz(local[3], part->center, part->offset);
