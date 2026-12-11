@@ -259,41 +259,25 @@ static inline void call_0dff0(void *p0, void *p4) {
 static inline void call_0e010(void *p0, void *p4) {
     ObjectMessage m; m.args.object = p0; m.args.argument = p4; func_01B0E010(&m);
 }
-static inline void do_400_init(SceneTranslation *p71e0, SceneVectorNode *p7430, Obj7760Elem *p7790, u8 *p5310, ParticleTracker *p52d0, float *vec40) {
-    union {
-        ObjectMessage pair;
-        CameraPosition position;
-        CameraRange range;
-        CameraAngle angle;
-    } message;
-    message.position.position = vec40;
-    p7430->vector[2] = 0.0f;
-    p7790->w20 = -0x3000;
-    p71e0->translation[0] = 0.0f;
-    p71e0->translation[1] = 0.0f;
-    p71e0->translation[2] = -80.0f;
-    p7790->w24 = 0x1000;
-    p7790->w28 = 0;
-    vec40[0] = 0.0f;
-    vec40[1] = 0.0f;
-    vec40[2] = 0.0f;
-    p7430->vector[1] = -14.0f;
-    message.position.object = p5310;
-    p7430->vector[0] = 0.0f;
-    func_01B0E2E0(&message.position);
-
-    message.range.object = p5310;
-    message.range.distance = 786.0f;
-    message.range.rate = 0.0f;
-    message.range.mode = 0;
-    func_01B0E430(&message.range);
-
-    message.angle.object = p5310;
-    message.angle.angle = 0;
-    func_01B0E250(&message.angle);
-    message.pair.args.object = p5310;
-    message.pair.args.argument = p52d0;
-    func_01B0DFF0(&message.pair);
+static inline void camera_position(void *object, float *position) {
+    CameraPosition m;
+    m.object = object;
+    m.position = position;
+    func_01B0E2E0(&m);
+}
+static inline void camera_range(void *object, float distance, float rate, u32 mode) {
+    CameraRange m;
+    m.object = object;
+    m.distance = distance;
+    m.rate = rate;
+    m.mode = mode;
+    func_01B0E430(&m);
+}
+static inline void camera_angle(void *object, s32 angle) {
+    CameraAngle m;
+    m.object = object;
+    m.angle = angle;
+    func_01B0E250(&m);
 }
 static inline void set_camera_value_60(void *object, float value)
 {
@@ -522,7 +506,22 @@ next_chr:
         break;
 
     case 400:
-        do_400_init(p71e0, p7430, p7790, p5310, p52d0, vec40);
+        p71e0->translation[2] = -80.0f;
+        p7430->vector[1] = -14.0f;
+        p7430->vector[0] = 0.0f;
+        p7430->vector[2] = 0.0f;
+        p7790->w20 = -0x3000;
+        p7790->w24 = 0x1000;
+        p7790->w28 = 0;
+        p71e0->translation[0] = 0.0f;
+        p71e0->translation[1] = 0.0f;
+        vec40[0] = 0.0f;
+        vec40[1] = 0.0f;
+        vec40[2] = 0.0f;
+        camera_position(p5310, vec40);
+        camera_range(p5310, 786.0f, 0.0f, 0);
+        camera_angle(p5310, 0);
+        call_0dff0(p5310, p52d0);
         s3->state++;
         break;
 
