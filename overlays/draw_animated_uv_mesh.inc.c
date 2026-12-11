@@ -114,7 +114,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
 #endif
     u32 color[4];
     Vec normal;
+#ifndef DRAW_FIRST_ENTRY_ONLY
     Entry *entries = mesh->entries;
+#endif
     Entry *entry;
     void *ch;
     Qword *p;
@@ -125,6 +127,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     Group *grp;
     Triangle *tri;
     Vec *vertices, *normals, *projected;
+#ifdef DRAW_FIRST_ENTRY_ONLY
+    Entry *entries;
+#endif
 #ifdef MATERIAL_POSITION_SCALE
 #define CAMERA camera
 #else
@@ -133,6 +138,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
 #define CAMERA cam
 #endif
 
+#ifdef DRAW_FIRST_ENTRY_ONLY
+    entries = mesh->entries;
+#endif
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
 
