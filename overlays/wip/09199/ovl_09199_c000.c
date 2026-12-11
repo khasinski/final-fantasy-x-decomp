@@ -285,7 +285,8 @@ retry:
             func_01B18650(message);
         }
         p6bd0->character = p7090->chr;
-        m->translation.parent = &D_01B00CF0;
+        /* Typed store, outside the union alias set. */
+        ((SceneTranslationInit *)m)->parent = &D_01B00CF0;
         p6bd0->joint = 114;
         m50.translation.source = &p6bd0->node;
         m50.translation.object = p7130;
