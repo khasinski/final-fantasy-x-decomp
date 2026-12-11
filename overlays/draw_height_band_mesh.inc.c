@@ -65,10 +65,8 @@ static inline void blend_vertex_color(Vec output, float weight)
         st[0] = face->uv[k][0] * uvScale;                                                                        \
         st[1] = face->uv[k][1] * uvScale;                                                                        \
         /* Tier 1.5: STQ = ST * Q of the projected corner. */                                                        \
-        __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmulw.xyz $vf31, $vf31, $vf" #f "w\n\tsqc2 $vf31, 0(%0)"               \
-                         :                                                                                              \
-                         : "r"(out), "r"(st)                                                                            \
-                         : "memory");                                                                                   \
+        __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvmulw.xyz $vf31, $vf31, $vf" #f "w" : : "r"(st) : "memory"); \
+        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(out) : "memory"); \
         out++;                                                                                                         \
         /* Tier 1.5: light the blended color with the vertex normal and store RGBAQ. */                             \
         __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                                 \
@@ -83,11 +81,8 @@ static inline void blend_vertex_color(Vec output, float weight)
                          : "memory");                                                                                   \
         out++;                                                                                                         \
         /* Tier 1.5: XYZF2 with the vertex fog in w. */                                                               \
-        __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #f ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #f "\n\t"       \
-                         "sqc2 $vf31, 0(%1)"                                                                            \
-                         :                                                                                              \
-                         : "r"(fog[face->vertex[k]]), "r"(out)                                                          \
-                         : "memory");                                                                                   \
+        __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #f ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #f : : "r"(fog[face->vertex[k]])); \
+        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(out) : "memory"); \
         out++;                                                                                                         \
     }
 
@@ -103,6 +98,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     float rate, uvScale;
     int fogColor[4];
     Vec cross;
+    Entry *e;
     int i = 0, j, next, slot;
     void *ch;
     Vec *normals, *projected, *worldPoints;
@@ -110,6 +106,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     int which, num;
     Word *out, *base;
     Entry *entries = mesh->entries;
+    int k;
     func_002DA610(0, 0);
     Ch_TextureLoadImage(character, -1);
     func_0010D4D8(character, -1);
@@ -202,8 +199,6 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     out++;
     num = which = 0;
     {
-    Entry *e;
-    int k;
     for (k = 0, e = entries; k < mesh->count; e++, k++) {
         Submesh *sub = e->submesh;
         /* The 32-byte group header has kind/count at +1/+2, TEX0 at +8 and ALPHA bytes at +0x10. */
