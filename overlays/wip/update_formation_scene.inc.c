@@ -917,6 +917,7 @@ int UPDATE_FORMATION_SCENE(void)
                     }
                 }
                 if (SCENE_STORM_FRAME == 150) {
+                    Actor *a = SCENE_PARTY;
                     float *layer = (float *)SCENE_GET_LAYER(0);
                     int i;
                     SCENE_CAMERA_KEYS[0] = layer[36];
@@ -926,8 +927,8 @@ int UPDATE_FORMATION_SCENE(void)
                     SCENE_CAMERA_TARGET[1] = layer[41];
                     SCENE_CAMERA_TARGET[2] = layer[42];
                     func_002D02E8(SCENE_FORMATION_SOUND, 20, 24, 256);
-                    for (i = 0; i < 3; i++)
-                        SCENE_SHOW_ACTOR(&SCENE_PARTY[i], 0);
+                    for (i = 0; i < 3; i++, a++)
+                        SCENE_SHOW_ACTOR(a, 0);
                 }
                 t = SCENE_STORM_FRAME - 150;
                 if (t >= 0 && t <= 70) {
