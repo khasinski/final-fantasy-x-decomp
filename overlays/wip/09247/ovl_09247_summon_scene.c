@@ -35,30 +35,12 @@ typedef struct {
     u8 data[1196];
     int state;
 } Child;
-/* The scene uses the light-modulated variant constructed by 01B04128 and
- * updated by 01B04280. Its transform and flags are at +0x60 and +0xF8. */
+/* The scene uses the light-modulated particle constructed by 01B04128 and updated by 01B04280. */
 typedef struct {
-    u8 pad00[0x60];
-    ComponentTransformNode *transform;
-    void *manager;
-    u8 pad68[0x90];
+    u8 pad00[0xf8];
     u32 flags;
-    s32 delay;
-    void *effectState;
-    void *parameter;
-    Light *modulator;
+    u8 pad[0x10];
 } LitParticle;
-
-typedef struct {
-    LitParticle *object;
-    void *parent;
-    ComponentTransformNode *transform;
-    void *resource;
-    void *data;
-    s32 index;
-    Light *modulator;
-} LitParticleInit;
-
 typedef struct {
     u8 pad00[0x18];
     u32 state;
@@ -71,7 +53,6 @@ typedef struct {
     Actor *selected[3];
     int count;
     LitParticle particle;
-    u8 pad16c[4];
     Rotation rotation;
     ResourceNode sound;
     u8 actorMotionTask[40];
@@ -81,44 +62,6 @@ typedef struct {
     void *node;
     Scene *scene;
 } Update;
-typedef union {
-    struct {
-        void *object, *parent;
-    } node;
-    struct {
-        void *object, *parent;
-        Actor *actor;
-        Group *group;
-        int intensity;
-    } actorGroup;
-    struct {
-        Actor *object;
-        int first, second;
-    } motion;
-    struct {
-        Actor *object;
-        u8 value;
-    } actor;
-    struct {
-        void *object;
-        int mode;
-        float rate, threshold;
-    } lighting;
-    struct {
-        void *object;
-        float values[5];
-        int mode;
-    } shake;
-    AnimationNodeInit particle;
-    LitParticleInit litParticle;
-    ResourceNodeInit sound;
-    ComponentTransformInit transform;
-    struct {
-        void *object;
-        int delay;
-    } start;
-    ColorTransitionMessage color;
-} Message;
 
 extern struct Oef2Hdr *D_01B00848;
 extern void *D_01B0F77C;
@@ -128,170 +71,293 @@ extern u8 D_01B00868[], D_01B00980[], D_01B009B0[], D_01B009E0[], D_01B00A10[], 
     D_01B012D0[], D_01B01300[], D_01B0F750[];
 extern ComponentTransformNode D_01B014A0, D_01B015F0, D_01B01740;
 extern AnimationNode D_01B01890;
-extern ResourceNode D_01B01990, D_01B019C8, D_01B01A00;
+extern ResourceNode D_01B01990[3];
 extern Group D_01B00DA0;
 extern Actor D_01B01370;
 extern Rotation D_01B01340;
 extern Child D_01B0F790[16];
-extern VectorNode D_01B01410, D_01B01440, D_01B01470;
+extern VectorNode D_01B01410[3];
 extern Light D_01B00CE0;
 extern ColorTransition D_01B00C80;
-extern void func_01B04B00(void *);
-extern void func_01B06670(void *);
+extern void func_01B04B00(void *), func_01B06670(void *), func_01B0A0C8(void *), func_01B0A598(void *),
+    func_01B06600(void *), func_01B05058(void *), func_01B0CB40(void *), func_01B0CB08(void *),
+    func_01B09410(void *), func_01B09540(void *), func_01B0B250(void *), func_01B0D3B0(void *),
+    func_01B05E90(void *), func_01B04DC8(void *), func_01B06280(void *), func_01B04FF8(void *),
+    func_01B04128(void *), func_01B04680(void *), func_01B04888(void *), func_01B048D8(void *),
+    func_01B09620(void *), func_01B04DB0(void *), func_01B0E408(void *);
 extern void func_01B02970(void *, Actor *);
-extern void func_002DD0B0(float *, const float *);
-extern void MsGetChrBtlPos(int, float *);
-extern void func_01B0A0C8(void *);
-extern void func_01B0A598(void *);
-extern void func_01B06600(void *);
-extern void func_01B05058(void *);
-extern void func_01B0CB40(ResourceNodeInit *);
-extern void func_01B0CB08(void *);
-extern void func_01B09410(void *);
-extern void func_01B09540(void *);
 extern void func_01B02CB8(Child *, float *, int, Actor **, int);
-extern void func_01B0B250(ComponentTransformInit *);
-extern void func_01B0D3B0(AnimationNodeInit *);
-extern void func_01B05E90(void *);
-extern void func_01B04DC8(void *);
-extern void func_001C5E90(int, int, int);
-extern void func_01B06280(void *);
-extern void func_01B04FF8(void *);
-extern void func_01B04128(LitParticleInit *);
 extern void func_01B02720(void *, VectorNode *, Rotation *);
-extern void func_002D02E8(void *, int, int, int);
-extern void func_01B04680(void *);
-extern void func_01B04888(ColorTransitionMessage *);
-extern void func_01B048D8(ColorTransitionMessage *);
-extern void func_01B09620(void *);
-extern void func_01B04DB0(void *);
-extern void func_01B0E408(void *);
-extern int MsEffectGetTargetFlag(int);
+extern void func_002DD0B0(float *, const float *), MsGetChrBtlPos(int id, float *v);
+extern s8 MsEffectGetTargetFlag(u8 id);
+extern int func_001C5E90(int id, int v, int z);
 extern int func_001ACEA0(void);
-extern int MsGetSaveChrSummon(int);
+extern int MsGetSaveChrSummon(int a);
+extern void func_002D02E8(int a, int b, int c, int d);
+
+typedef union {
+    void *p;
+    int i;
+    float f;
+} Word;
+
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+DEF_CALL1(func_01B04DB0)
+DEF_CALL1(func_01B0E408)
+DEF_CALL2(func_01B0A0C8)
+DEF_CALL2(func_01B0A598)
+DEF_CALL2(func_01B06600)
+DEF_CALL2(func_01B05058)
+DEF_CALL2(func_01B09410)
+DEF_CALL2(func_01B04680)
+
+static __inline__ void start_group(Group *group, void *parent, int actor, int mode)
+{
+    Word m[4];
+    m[0].p = group;
+    m[1].p = parent;
+    m[2].i = actor;
+    m[3].i = mode;
+    func_01B04B00(m);
+}
+
+static __inline__ void start_actor(Actor *actor, void *parent, int id, u8 flags)
+{
+    struct {
+        Actor *actor;
+        void *parent;
+        int id;
+        u8 flags;
+    } m;
+    m.actor = actor;
+    m.parent = parent;
+    m.id = id;
+    m.flags = flags;
+    func_01B06670(&m);
+}
+
+static __inline__ void show_actor(Actor *actor, u8 alpha)
+{
+    struct {
+        Actor *actor;
+        u8 alpha;
+    } m;
+    m.actor = actor;
+    m.alpha = alpha;
+    func_01B05E90(&m);
+}
+
+static __inline__ void start_sound(ResourceNode *sound, void *parent, void *source, void *target, void *resource, int index)
+{
+    Word m[6];
+    m[0].p = sound;
+    m[1].p = parent;
+    m[2].p = source;
+    m[3].p = target;
+    m[4].p = resource;
+    m[5].i = index;
+    func_01B0CB40(m);
+}
+
+static __inline__ void play_sound(ResourceNode *sound, int delay)
+{
+    Word m[2];
+    m[0].p = sound;
+    m[1].i = delay;
+    func_01B0CB08(m);
+}
+
+static __inline__ void start_transform(void *node, void *parent, void *data, void *position, void *rotation, void *scale)
+{
+    void *m[6];
+    m[0] = node;
+    m[1] = parent;
+    m[2] = data;
+    m[3] = position;
+    m[4] = rotation;
+    m[5] = scale;
+    func_01B0B250(m);
+}
+
+static __inline__ void start_particles(void *node, void *parent, void *transform, void *resource, void *data, int index)
+{
+    Word m[6];
+    m[0].p = node;
+    m[1].p = parent;
+    m[2].p = transform;
+    m[3].p = resource;
+    m[4].p = data;
+    m[5].i = index;
+    func_01B0D3B0(m);
+}
+
+static __inline__ void start_lit_particles(void *node, void *parent, void *transform, void *resource, void *data,
+                                           int index, Light *light)
+{
+    Word m[7];
+    m[0].p = node;
+    m[1].p = parent;
+    m[2].p = transform;
+    m[3].p = resource;
+    m[4].p = data;
+    m[5].i = index;
+    m[6].p = light;
+    func_01B04128(m);
+}
+
+static __inline__ void fade_light(Light *light, int mode, float rate)
+{
+    Word m[4];
+    m[0].p = light;
+    m[1].i = mode;
+    m[2].f = rate;
+    func_01B09540(m);
+}
+
+static __inline__ void restore_light(Light *light, int mode, float rate, float threshold)
+{
+    Word m[4];
+    m[0].p = light;
+    m[1].i = mode;
+    m[2].f = rate;
+    m[3].f = threshold;
+    func_01B09620(m);
+}
+
+static __inline__ void start_actor_group(void *node, void *parent, Actor *actor, Group *group, int alpha)
+{
+    Word m[5];
+    m[0].p = node;
+    m[1].p = parent;
+    m[2].p = actor;
+    m[3].p = group;
+    m[4].i = alpha;
+    func_01B04DC8(m);
+}
+
+static __inline__ void set_motion(Actor *actor, int first, int second)
+{
+    Word m[3];
+    m[0].p = actor;
+    m[1].i = first;
+    m[2].i = second;
+    func_01B06280(m);
+}
+
+static __inline__ void shake(void *node, float a, float b, float c, float d, float e, int mode)
+{
+    Word m[7];
+    m[0].p = node;
+    m[1].f = a;
+    m[2].f = b;
+    m[3].f = c;
+    m[4].f = d;
+    m[5].f = e;
+    m[6].i = mode;
+    func_01B04FF8(m);
+}
+
+static __inline__ void blend_color(ColorTransition *transition, float step, int repetitions)
+{
+    Word m[3];
+    m[0].p = transition;
+    m[1].f = step;
+    m[2].i = repetitions;
+    func_01B04888(m);
+}
+
+static __inline__ void fade_color(ColorTransition *transition, float step, int repetitions)
+{
+    Word m[3];
+    m[0].p = transition;
+    m[1].f = step;
+    m[2].i = repetitions;
+    func_01B048D8(m);
+}
+
+static __inline__ void calc_center(float *dst)
+{
+    float pos[4];
+    float sum[4];
+    float origin[4];
+    s32 i;
+    s32 n;
+
+    n = 0;
+    func_002DD0B0(origin, D_01B009A0);
+    sum[0] = 0.0f;
+    sum[1] = 0.0f;
+    sum[2] = 0.0f;
+    sum[3] = 1.0f;
+    for (i = 0; i < D_01B00860; i++) {
+        if (MsEffectGetTargetFlag(D_01B00868[i])) {
+            MsGetChrBtlPos(D_01B00868[i], pos);
+            OVL_VEC3_OP("vsub", pos, pos, origin);
+            OVL_VEC3_OP("vadd", sum, sum, pos);
+            n++;
+        }
+    }
+    {
+        float inv = 1.0f / n;
+        VU0_KE_SCALE_XYZ(pos, sum, inv);
+    }
+    OVL_VEC3_OP("vadd", dst, origin, pos);
+    dst[3] = 1.0f;
+}
 
 void func_01B02F90(Update *update)
 {
     Scene *s = update->scene;
-    /* State 0 computes the target center in three aligned vectors. Later
-     * constructor messages reuse this storage after the center is saved. */
-    union {
-        struct {
-            union {
-                struct {
-                    void *object, *parent;
-                    int actor, mode;
-                } group;
-                struct {
-                    Actor *object;
-                    void *parent;
-                    int actor;
-                    u8 flags;
-                } actorSetup;
-            } init;
-            float pos[4] __attribute__((aligned(16)));
-            float sum[4] __attribute__((aligned(16)));
-            float origin[4] __attribute__((aligned(16)));
-        } center;
-        Message command;
-    } work;
-    int i, j, n;
-    float reciprocal;
-    void *unlink, *release;
-    Actor *a;
+    Group *group = &D_01B00DA0;
     ColorTransition *flash = &D_01B00C80;
+    int i, j;
+
     switch (s->state) {
-    case 0:
-        work.center.init.group.object = &D_01B00DA0;
-        work.center.init.group.parent = D_01B00C38;
-        work.center.init.group.actor = D_01B0085C;
-        work.center.init.group.mode = 16;
-        func_01B04B00(&work.center.init.group);
-        work.center.init.actorSetup.object = &D_01B01370;
-        work.center.init.actorSetup.parent = D_01B00C38;
-        work.center.init.actorSetup.actor = D_01B0085C;
-        work.center.init.actorSetup.flags = 0;
-        func_01B06670(&work.center.init.actorSetup);
+    case 0: {
+        Rotation *rotation;
+        int *angle;
+        float *center;
+        start_group(group, D_01B00C38, D_01B0085C, 16);
+        start_actor(&D_01B01370, D_01B00C38, D_01B0085C, 0);
         func_01B02970(s->actorMotionTask, &D_01B01370);
         s->count = 0;
-        for (i = 0; i < D_01B00DA0.count; i++) {
-            a = &D_01B00DA0.actors[i];
-            if (a->actor != D_01B0085C)
-                for (j = 0; j < D_01B00860; j++)
-                    if (a->actor == D_01B00868[j]) {
-                        s->selected[s->count++] = a;
+        rotation = &s->rotation;
+        angle = s->rotation.angle;
+        center = s->center;
+        for (i = 0; i < group->count; i++) {
+            if (group->actors[i].actor != D_01B0085C) {
+                for (j = 0; j < D_01B00860; j++) {
+                    if (group->actors[i].actor == D_01B00868[j]) {
+                        s->selected[s->count++] = &group->actors[i];
                         break;
                     }
-        }
-        func_002DD0B0(work.center.origin, D_01B009A0);
-        work.center.sum[0] = work.center.sum[1] = work.center.sum[2] = 0;
-        work.center.sum[3] = 1;
-        n = 0;
-        for (i = 0; i < D_01B00860; i++)
-            if (MsEffectGetTargetFlag(D_01B00868[i])) {
-                MsGetChrBtlPos(D_01B00868[i], work.center.pos);
-                OVL_VEC3_OP("vsub", work.center.pos, work.center.pos, work.center.origin);
-                OVL_VEC3_OP("vadd", work.center.sum, work.center.sum, work.center.pos);
-                n++;
+                }
             }
-        reciprocal = 1.f / n;
-        VU0_LQC2(31, 0, work.center.sum);
-        VU0_LQC2(29, 0, work.center.pos);
-        VU0_QMTC2(30, reciprocal);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, work.center.pos);
-        OVL_VEC3_OP("vadd", s->center, work.center.origin, work.center.pos);
+        }
+        calc_center(center);
         s->center[3] = 1;
         s->center[1] = D_01B00864;
-        work.command.node.object = &D_01B01440;
-        work.command.node.parent = D_01B00C38;
-        func_01B0A0C8(&work.command);
-        func_002DD0B0(D_01B01440.value, s->center);
-        D_01B01440.value[1] -= 0.2f;
-        work.command.node.object = &s->rotation;
-        work.command.node.parent = D_01B00C38;
-        func_01B0A598(&work.command);
-        work.command.node.object = &D_01B01370;
-        work.command.node.parent = s->rotation.angle;
-        func_01B06600(&work.command);
-        work.command.node.object = D_01B01300;
-        work.command.node.parent = D_01B00C58;
-        func_01B05058(&work.command);
-        work.command.sound.object = &D_01B01A00;
-        work.command.sound.parent = D_01B00C38;
-        work.command.sound.source = D_01B00A10;
-        work.command.sound.target = D_01B00980;
-        work.command.sound.resource = D_01B00848;
-        work.command.sound.index = 2;
-        func_01B0CB40(&work.command.sound);
-        work.command.start.object = &D_01B01A00;
-        work.command.start.delay = 0;
-        func_01B0CB08(&work.command);
-        work.command.node.object = &D_01B00CE0;
-        work.command.node.parent = D_01B00C58;
-        func_01B09410(&work.command);
+        call_func_01B0A0C8(&D_01B01410[1], D_01B00C38);
+        func_002DD0B0(D_01B01410[1].value, center);
+        D_01B01410[1].value[1] -= 0.2f;
+        call_func_01B0A598(rotation, D_01B00C38);
+        call_func_01B06600(&D_01B01370, angle);
+        call_func_01B05058(D_01B01300, D_01B00C58);
+        start_sound(&D_01B01990[2], D_01B00C38, D_01B00A10, D_01B00980, D_01B00848, 2);
+        play_sound(&D_01B01990[2], 0);
+        call_func_01B09410(&D_01B00CE0, D_01B00C58);
         D_01B00CE0.color[0] = 0.5f;
         D_01B00CE0.color[1] = D_01B00CE0.color[2] = 0.35f;
         D_01B00CE0.color[3] = 1;
-        for (i = 0; i < 4; i++)
-            D_01B00CE0.ambient[i] = 1;
-        work.command.lighting.object = &D_01B00CE0;
-        work.command.lighting.mode = 0;
-        work.command.lighting.rate = 0.03f;
-        func_01B09540(&work.command);
+        D_01B00CE0.ambient[0] = D_01B00CE0.ambient[1] = D_01B00CE0.ambient[2] = D_01B00CE0.ambient[3] = 1;
+        fade_light(&D_01B00CE0, 0, 0.03f);
         goto advance;
+    }
     case 1:
         if (s->frame >= 20) {
-            work.command.sound.object = &D_01B01990;
-            work.command.sound.parent = D_01B00C38;
-            work.command.sound.source = D_01B00A10;
-            work.command.sound.target = &D_01B01440;
-            work.command.sound.resource = D_01B00848;
-            work.command.sound.index = 0;
-            func_01B0CB40(&work.command.sound);
-            work.command.start.object = &D_01B01990;
-            work.command.start.delay = 0;
-            func_01B0CB08(&work.command);
+            start_sound(&D_01B01990[0], D_01B00C38, D_01B00A10, &D_01B01410[1], D_01B00848, 0);
+            play_sound(&D_01B01990[0], 0);
             s->state = 10;
         }
         break;
@@ -302,211 +368,120 @@ void func_01B02F90(Update *update)
         s->delay = 0;
         s->state++;
         break;
-    case 11: {
-        s32 previous = s->delay;
-        s->delay = (s32)((u32)previous - 1);
-        if (previous > 0)
+    case 11:
+        if (s->delay-- > 0)
             break;
-    }
         for (i = 0; i < 16; i++)
             if (D_01B0F790[i].state == 20000)
                 break;
         if (i == 16)
             break;
         func_01B02CB8(&D_01B0F790[i], s->center, s->rotation.angle[1], s->selected, s->count);
-        s->remaining = (s32)((u32)s->remaining - 1);
-        if (s->remaining == 0)
+        if (--s->remaining == 0)
             s->state = 20;
         else
             s->delay = func_001ACEA0() % 5 + 5;
         break;
     case 20:
-        work.command.node.object = &D_01B01340;
-        work.command.node.parent = D_01B00C38;
-        func_01B0A598(&work.command);
+        call_func_01B0A598(&D_01B01340, D_01B00C38);
         D_01B01340.angle[0] = 0;
-        D_01B01340.angle[1] = (s32)((u32)s->rotation.angle[1] - 0x4000);
+        D_01B01340.angle[1] = s->rotation.angle[1] - 0x4000;
         D_01B01340.angle[2] = 1820;
-        work.command.transform.object = &D_01B01740;
-        work.command.transform.parent = D_01B00C38;
-        work.command.transform.componentData = D_01B00A10;
-        work.command.transform.position = &D_01B01440;
-        work.command.transform.rotation = &D_01B01340;
-        work.command.transform.scale = D_01B009B0;
-        func_01B0B250(&work.command.transform);
-        work.command.node.object = &D_01B01410;
-        work.command.node.parent = D_01B00C38;
-        func_01B0A0C8(&work.command);
-        D_01B01410.value[0] = D_01B01410.value[1] = D_01B01410.value[2] = 1;
-        D_01B01410.value[3] = 1.25f;
-        work.command.transform.object = &D_01B014A0;
-        work.command.transform.parent = D_01B00C38;
-        work.command.transform.componentData = &D_01B01740;
-        work.command.transform.position = D_01B00980;
-        work.command.transform.rotation = D_01B009E0;
-        work.command.transform.scale = &D_01B01410;
-        func_01B0B250(&work.command.transform);
-        work.command.particle.object = &D_01B01890;
-        work.command.particle.parent = D_01B00C58;
-        work.command.particle.transform = &D_01B014A0;
-        work.command.particle.resource = D_01B0F77C;
-        work.command.particle.data = D_01B0F750;
-        work.command.particle.index = 0;
-        func_01B0D3B0(&work.command.particle);
+        start_transform(&D_01B01740, D_01B00C38, D_01B00A10, &D_01B01410[1], &D_01B01340, D_01B009B0);
+        call_func_01B0A0C8(&D_01B01410[0], D_01B00C38);
+        D_01B01410[0].value[0] = D_01B01410[0].value[1] = D_01B01410[0].value[2] = 1;
+        D_01B01410[0].value[3] = 1.25f;
+        start_transform(&D_01B014A0, D_01B00C38, &D_01B01740, D_01B00980, D_01B009E0, &D_01B01410[0]);
+        start_particles(&D_01B01890, D_01B00C58, &D_01B014A0, D_01B0F77C, D_01B0F750, 0);
         goto advance;
     case 21:
         s->state = 22;
-    /* fall through */
-    case 22:
+        /* fall through */
+    case 22: {
+        Rotation *rotation;
+        LitParticle *particle;
+        void *effect;
+        ResourceNode *sound;
         if (s->frame < 40)
             break;
-        for (i = 0; i < D_01B00DA0.count; i++) {
-            work.command.actor.object = &D_01B00DA0.actors[i];
-            work.command.actor.value = 255;
-            func_01B05E90(&work.command);
-        }
-        work.command.actor.object = &D_01B01370;
-        work.command.actor.value = 255;
-        func_01B05E90(&work.command);
-        work.command.actorGroup.object = D_01B012D0;
-        work.command.actorGroup.parent = D_01B00C58;
-        work.command.actorGroup.actor = &D_01B01370;
-        work.command.actorGroup.group = &D_01B00DA0;
-        work.command.actorGroup.intensity = 255;
-        func_01B04DC8(&work.command.actorGroup);
+        rotation = &s->rotation;
+        particle = &s->particle;
+        effect = s->effect;
+        sound = &s->sound;
+        for (i = 0; i < group->count; i++)
+            show_actor(&group->actors[i], 255);
+        show_actor(&D_01B01370, 255);
+        start_actor_group(D_01B012D0, D_01B00C58, &D_01B01370, group, 255);
         for (i = 0; i < s->count; i++) {
-            a = s->selected[i];
-            func_001C5E90(D_01B0085C, a->actor, 2);
-            if (MsGetSaveChrSummon(a->actor)) {
-                work.command.motion.object = a;
-                work.command.motion.first = 24;
-                work.command.motion.second = 25;
-                func_01B06280(&work.command);
-                a->motionMode = 4;
+            func_001C5E90(D_01B0085C, s->selected[i]->actor, 2);
+            if (MsGetSaveChrSummon(s->selected[i]->actor)) {
+                set_motion(s->selected[i], 24, 25);
+                s->selected[i]->motionMode = 4;
             } else {
-                work.command.motion.object = a;
-                work.command.motion.first = 72;
-                work.command.motion.second = 73;
-                func_01B06280(&work.command);
-                a->motionMode = 5;
+                set_motion(s->selected[i], 72, 73);
+                s->selected[i]->motionMode = 5;
             }
         }
-        work.command.shake.object = D_01B01300;
-        work.command.shake.values[0] = 2;
-        work.command.shake.values[1] = 10;
-        work.command.shake.values[2] = 5;
-        work.command.shake.values[3] = 20;
-        work.command.shake.values[4] = 28;
-        work.command.shake.mode = 1;
-        func_01B04FF8(&work.command);
-        work.command.node.object = &D_01B01470;
-        work.command.node.parent = D_01B00C38;
-        func_01B0A0C8(&work.command);
-        for (i = 0; i < 4; i++)
-            D_01B01470.value[i] = 1;
-        work.command.transform.object = &D_01B015F0;
-        work.command.transform.parent = D_01B00C38;
-        work.command.transform.componentData = D_01B00A10;
-        work.command.transform.position = &D_01B01440;
-        work.command.transform.rotation = &s->rotation;
-        work.command.transform.scale = &D_01B01470;
-        func_01B0B250(&work.command.transform);
-        work.command.litParticle.object = &s->particle;
-        work.command.litParticle.parent = D_01B00C58;
-        work.command.litParticle.transform = &D_01B015F0;
-        work.command.litParticle.resource = D_01B0F77C;
-        work.command.litParticle.data = D_01B0F750;
-        work.command.litParticle.index = 1;
-        work.command.litParticle.modulator = &D_01B00CE0;
-        func_01B04128(&work.command.litParticle);
-        func_01B02720(s->effect, &D_01B01440, &s->rotation);
-        work.command.sound.object = &D_01B019C8;
-        work.command.sound.parent = D_01B00C38;
-        work.command.sound.source = &D_01B015F0;
-        work.command.sound.target = D_01B00980;
-        work.command.sound.resource = D_01B00848;
-        work.command.sound.index = 1;
-        func_01B0CB40(&work.command.sound);
-        work.command.start.object = &D_01B019C8;
-        work.command.start.delay = 0;
-        func_01B0CB08(&work.command);
-        work.command.sound.object = &s->sound;
-        work.command.sound.parent = D_01B00C38;
-        work.command.sound.source = &D_01B015F0;
-        work.command.sound.target = D_01B00980;
-        work.command.sound.resource = D_01B00848;
-        work.command.sound.index = 3;
-        func_01B0CB40(&work.command.sound);
-        work.command.start.object = &s->sound;
-        work.command.start.delay = 0;
-        func_01B0CB08(&work.command);
-        func_002D02E8(D_01B00848, 17, 18, 2);
-        work.command.node.object = flash;
-        work.command.node.parent = D_01B00C58;
-        func_01B04680(&work.command);
+        shake(D_01B01300, 2, 10, 5, 20, 28, 1);
+        call_func_01B0A0C8(&D_01B01410[2], D_01B00C38);
+        D_01B01410[2].value[0] = D_01B01410[2].value[1] = D_01B01410[2].value[2] = D_01B01410[2].value[3] = 1;
+        start_transform(&D_01B015F0, D_01B00C38, D_01B00A10, &D_01B01410[1], rotation, &D_01B01410[2]);
+        start_lit_particles(particle, D_01B00C58, &D_01B015F0, D_01B0F77C, D_01B0F750, 1, &D_01B00CE0);
+        func_01B02720(effect, &D_01B01410[1], rotation);
+        start_sound(&D_01B01990[1], D_01B00C38, &D_01B015F0, D_01B00980, D_01B00848, 1);
+        play_sound(&D_01B01990[1], 0);
+        start_sound(sound, D_01B00C38, &D_01B015F0, D_01B00980, D_01B00848, 3);
+        play_sound(sound, 0);
+        func_002D02E8((int)D_01B00848, 17, 18, 2);
+        call_func_01B04680(flash, D_01B00C58);
         flash->current.r = flash->current.g = flash->current.b = 0;
         flash->current.a = 128;
         flash->target.r = 140;
         flash->target.g = 120;
         flash->target.b = 165;
         flash->target.a = 128;
-        work.command.color.transition = flash;
-        work.command.color.step = 0.125f;
-        work.command.color.repetitions = 1;
-        func_01B04888(&work.command.color);
+        blend_color(flash, 0.125f, 1);
         goto advance;
+    }
     case 23:
         if (s->frame >= 7) {
             flash->target.r = 130;
             flash->target.g = 125;
             flash->target.b = 110;
             flash->target.a = 212;
-            work.command.color.transition = flash;
-            work.command.color.step = 1.f / 30;
-            work.command.color.repetitions = 1;
-            func_01B04888(&work.command.color);
+            blend_color(flash, 1.f / 30, 1);
             s->state++;
         }
-    /* State 23 immediately checks the next threshold with the same frame. */
+        /* fall through */
     case 24:
         if (s->frame >= 36) {
             flash->target.r = 180;
             flash->target.g = 120;
             flash->target.b = 64;
             flash->target.a = 0;
-            work.command.color.transition = flash;
-            work.command.color.step = 1.f / 62;
-            work.command.color.repetitions = 1;
-            func_01B048D8(&work.command.color);
+            fade_color(flash, 1.f / 62, 1);
             s->state++;
         }
         break;
     case 25:
         if (s->frame >= 40) {
             D_01B00CE0.color[0] = D_01B00CE0.color[1] = D_01B00CE0.color[2] = 1;
-            work.command.lighting.object = &D_01B00CE0;
-            work.command.lighting.mode = 0;
-            work.command.lighting.rate = .02f;
-            work.command.lighting.threshold = 1;
-            func_01B09620(&work.command);
+            restore_light(&D_01B00CE0, 0, 0.02f, 1);
             s->state = 10000;
         }
         break;
     case 10000:
         if (!(s->particle.flags & 4))
             break;
-        unlink = D_01B012D0;
-        func_01B04DB0(&unlink);
+        call_func_01B04DB0(D_01B012D0);
     advance:
         s->frame = 0;
         s->state++;
         break;
     case 10001:
-        if (s->frame >= 3) {
-            release = update->node;
-            func_01B0E408(&release);
-        }
+        if (s->frame >= 3)
+            call_func_01B0E408(update->node);
         break;
     }
-    s->frame = (s32)((u32)s->frame + 1U);
+    s->frame++;
 }
