@@ -767,13 +767,9 @@ retry:
             m->p.pC = D_01B00AB0;
             m->p.p0 = p6e30;
             func_01B0FD50(m);
-            p6e30->channels.currentColor[0] = 64.0f;
-            p6e30->channels.currentColor[1] = 64.0f;
-            p6e30->channels.currentColor[2] = 64.0f;
+            p6e30->channels.currentColor[0] = p6e30->channels.currentColor[1] = p6e30->channels.currentColor[2] = 64.0f;
             p6e30->channels.currentColor[3] = 0.0f;
-            p6e30->channels.targetColor[0] = 128.0f;
-            p6e30->channels.targetColor[1] = 128.0f;
-            p6e30->channels.targetColor[2] = 128.0f;
+            p6e30->channels.targetColor[0] = p6e30->channels.targetColor[1] = p6e30->channels.targetColor[2] = 128.0f;
             p6e30->channels.targetColor[3] = 64.0f;
             p6e30->channels.currentScalar = 1.0f;
             p6e30->channels.targetScalar = 0.9f;
