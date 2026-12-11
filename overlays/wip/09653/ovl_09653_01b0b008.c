@@ -109,11 +109,10 @@ static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u
     s32 w8;
 
     w8 = *(s32 *)(base90c + 0x90C);
-    /* DEBT(ORDER): Keep the resource-field store ahead of the call-argument move. */
     mp->parent = parent;
-    __asm__ volatile("");
-
     m.object = object;
+    /* DEBT(ORDER): The object store is pinned behind the call-argument move and ahead of the ID store. */
+    __asm__("" : "+m"(m.object));
     m.characterId = w8;
     m.flags = flags;
     func_01B110E8(mp);
