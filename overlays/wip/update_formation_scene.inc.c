@@ -935,10 +935,10 @@ int UPDATE_FORMATION_SCENE(void)
                 if (t >= 0 && t <= 70) {
                     int yaw = (int)((t / 70.0f) * 16384) + 0x4000;
                     int i;
-                    SCENE_CIRCLE_PARTY(SCENE_PARTY, 3, formationCenter, 0, 0x8000,
-                                       sampleAngle(yaw) * 112.32000000000001);
-                    for (i = 0; i < 3; i++) {
-                        SCENE_BEAMS[i].from = SCENE_TRAILS[i].position = SCENE_PARTY[i].transform.position;
+                    Actor *a = SCENE_PARTY;
+                    SCENE_CIRCLE_PARTY(a, 3, formationCenter, 0, 0x8000, sampleAngle(yaw) * 112.32000000000001);
+                    for (i = 0; i < 3; i++, a++) {
+                        SCENE_TRAILS[i].position = SCENE_BEAMS[i].from = a->transform.position;
                         SCENE_BEAMS[i].to = (i < 2 ? &SCENE_PARTY[i + 1] : &SCENE_PARTY[0])->transform.position;
                     }
                     if (t < 30) {
