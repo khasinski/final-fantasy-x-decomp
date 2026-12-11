@@ -1,11 +1,14 @@
 /* WIP: draw a trail as a three-vertex cross-section per sample (9194:0x01B08A78, 9647:0x01B08368).
  * Samples whose w exceeds 0.98 mark gaps: no faces connect them. Sibling of 9431 draw_trail_strip.
- * LEV 394 (-O2 -G0). Retail notes: the first sample of span 0 has its own copy of the body (writes
- * the section to verts[0..2], no faces) that joins the shared tail (older = prev, cursor++, prev =
- * next); when counts[0] <= 0 retail spins reloading points[1] (like 9431). The constants 0.1/4.0/1.0
- * are rematerialised in every block (no loop hoisting: the loops are probably not loop.c loops), the
- * span counter lives in a stack slot (512) holding span + 1, and verts is kept in t1 across calls
- * (caller-save sq/lq). Frame 720: locals 0..0x1A8 as declared here, then spills. */
+ * LEV 303 (-O2 -G0), frame 720 matches. Control flow reproduced from the retail block graph: a spin
+ * while counts[0] <= 0, a first-sample copy of the body placed between the face block and the vertex
+ * writes of the main loop and joining its tail, out1/out2 recomputed at the loop head and on loop
+ * exit, the span switch re-entering the body below the head. Retail rematerialises constants in
+ * every block, so its loops are not optimised by loop.c (they are entered from outside, as the gotos
+ * here do), yet the structured do/while loops are needed for loop-depth weighted register priorities.
+ * Remaining: register allocation (retail: s0 faces, s1 vi, s2 cursor, s3 out0, s4 left, s5 &next,
+ * s6/s7 colours, fp out1; verts, group, &prev spilled; a second verts copy in t1 for the first
+ * sample) and scheduling. spare[2] pads the frame: retail spills start at 0x1D0. */
 #include "vu0.h"
 #include "ffx/t2.h"
 #include "../../trail_ring.h"
@@ -25,6 +28,12 @@ typedef struct {
     u32 projected;
     u32 center, edge;
 } TrailEffect;
+typedef struct {
+    s8 flag, ptype;
+    s16 pc;
+    u8 tno, timposx, res[2];
+    unsigned long tex0;
+} Prim;
 typedef struct {
     u32 colors[4];
     u16 index[4];
@@ -81,10 +90,11 @@ void func_01B08A78(TrailEffect *e)
     Matrix world, view, override;
     int counts[2];
     Draw draw;
+    Vec spare[2];
     TrailRing *trail;
     OmdH *h;
     Vec *verts, *cursor, *out0, *out1, *out2;
-    OmdPrimH *group;
+    Prim *group;
     Quad *faces;
     u32 centerColor, edgeColor;
     int span, left, vi;
@@ -100,7 +110,7 @@ void func_01B08A78(TrailEffect *e)
     h = (OmdH *)D_01B17B90;
     verts = (Vec *)(((u32)h + offsetof(OmdH, prim) + 15) & ~15u);
     h->vc = trail->count * 3;
-    group = (OmdPrimH *)(verts + h->vc);
+    group = (Prim *)(verts + h->vc);
     h->flag = 0;
     h->pa = (u32)group - (u32)h;
     h->va = (u32)verts - (u32)h;
@@ -113,65 +123,101 @@ void func_01B08A78(TrailEffect *e)
     group->flag = 0;
     group->ptype = 4;
     group->pc = 0;
-    group->tex0[0] = group->tex0[1] = 0;
+    group->tex0 = 0;
     faces = (Quad *)(group + 1);
     centerColor = e->center | ((s32)(e->opacity * 100.0f) << 24);
     edgeColor = e->edge;
-    counts[0] = q.count[0] - 1;
-    counts[1] = q.count[1];
     edge.w = 1.0f;
     cursor = (Vec *)q.points[0];
     VU0_LQC2(31, 0, cursor);
     VU0_SQC2(31, 0, &prev);
     *(u_long128 *)&delta = 0;
     cursor++;
-    out0 = verts;
+    out0 = verts + 3;
     out1 = verts + 1;
     out2 = verts + 2;
     vi = 3;
-    for (span = 0; span < 2; span++) {
-        for (left = counts[span]; left > 0; left--) {
-            func_002DD0B0(&next, cursor);
-            section(&delta, &side, &next, &prev);
-            if (out0 != verts && older.w <= 0.98f && prev.w <= 0.98f) {
-                faces[0].colors[0] = faces[0].colors[2] = centerColor;
-                faces[0].colors[1] = faces[0].colors[3] = edgeColor;
-                faces[0].index[0] = vi - 3;
-                faces[0].index[1] = vi - 2;
-                faces[0].index[2] = vi;
-                faces[0].index[3] = vi + 1;
-                faces[1].colors[0] = faces[1].colors[2] = centerColor;
-                faces[1].colors[1] = faces[1].colors[3] = edgeColor;
-                faces[1].index[0] = vi - 3;
-                faces[1].index[1] = vi - 1;
-                faces[1].index[2] = vi;
-                faces[1].index[3] = vi + 2;
-                group->pc += 2;
-                faces += 2;
-            }
-            center.x = prev.x;
-            center.y = prev.y - 0.1f;
-            center.z = prev.z;
-            center.w = prev.w;
-            func_002DD0B0(out0, &center);
-            edge.y = center.y;
-            edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
-            edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-            func_002DD0B0(out1, &edge);
-            edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
-            edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-            func_002DD0B0(out2, &edge);
-            if (out0 != verts)
-                vi += 3;
+    counts[1] = q.count[1];
+    left = counts[0] = q.count[0] - 1;
+    span = 1;
+spin:
+    if (left <= 0) {
+        cursor = (Vec *)q.points[1];
+        goto spin;
+    }
+    goto first;
+    do {
+        do {
+            out1 = out0 + 1;
+            out2 = out0 + 2;
+main:
+    func_002DD0B0(&next, cursor);
+    section(&delta, &side, &next, &prev);
+    if (older.w <= 0.98f && prev.w <= 0.98f) {
+        faces[0].colors[0] = faces[0].colors[2] = centerColor;
+        faces[0].colors[1] = faces[0].colors[3] = edgeColor;
+        faces[0].index[0] = vi - 3;
+        faces[0].index[1] = vi - 2;
+        faces[0].index[2] = vi;
+        faces[0].index[3] = vi + 1;
+        faces[1].colors[0] = faces[1].colors[2] = centerColor;
+        faces[1].colors[1] = faces[1].colors[3] = edgeColor;
+        faces[1].index[0] = vi - 3;
+        faces[1].index[1] = vi - 1;
+        faces[1].index[2] = vi;
+        faces[1].index[3] = vi + 2;
+        group->pc += 2;
+        faces += 2;
+    }
+            goto bottom;
+first:
+    func_002DD0B0(&next, cursor);
+    section(&delta, &side, &next, &prev);
+    center.x = prev.x;
+    center.y = prev.y - 0.1f;
+    center.z = prev.z;
+    center.w = prev.w;
+    func_002DD0B0(verts, &center);
+    edge.y = center.y;
+    edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
+    edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
+    func_002DD0B0(out1, &edge);
+    edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
+    edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
+    func_002DD0B0(out2, &edge);
+            goto tail;
+bottom:
+    center.x = prev.x;
+    center.y = prev.y - 0.1f;
+    center.z = prev.z;
+    center.w = prev.w;
+    func_002DD0B0(out0, &center);
+    edge.y = center.y;
+    edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
+    edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
+    func_002DD0B0(out1, &edge);
+    edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
+    edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
+    func_002DD0B0(out2, &edge);
             out0 += 3;
-            out1 += 3;
-            out2 += 3;
+            vi += 3;
+tail:
             func_002DD0B0(&older, &prev);
             cursor++;
+            left--;
             func_002DD0B0(&prev, &next);
-        }
-        cursor = (Vec *)q.points[1];
-    }
+        } while (left > 0);
+        out1 = out0 + 1;
+        out2 = out0 + 2;
+        do {
+            if (span >= 2)
+                goto last;
+            cursor = (Vec *)q.points[1];
+            left = counts[span];
+            span++;
+        } while (left <= 0);
+    } while (1);
+last:
     func_002DD0B0(&next, cursor);
     section(&delta, &side, &next, &prev);
     if (older.w <= 0.98f && prev.w <= 0.98f) {
@@ -202,7 +248,8 @@ void func_01B08A78(TrailEffect *e)
     edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
     func_002DD0B0(out2, &edge);
-    ((OmdPrimH *)faces)->ptype = -1;
+
+    ((Prim *)faces)->ptype = -1;
     draw.flags = 0x404;
     draw.context = D_00303550;
     draw.material = 0x44;
