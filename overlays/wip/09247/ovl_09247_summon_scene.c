@@ -287,11 +287,11 @@ static __inline__ void calc_center(float *dst)
 
     n = 0;
     func_002DD0B0(origin, D_01B009A0);
-    p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
     sum[3] = 1.0f;
+    p = pos;
     for (i = 0; i < D_01B00860; i++) {
         if (MsEffectGetTargetFlag(D_01B00868[i])) {
             MsGetChrBtlPos(D_01B00868[i], pos);
@@ -350,10 +350,14 @@ void func_01B02F90(Update *update)
         start_sound(&D_01B01990[2], D_01B00C38, D_01B00A10, D_01B00980, D_01B00848, 2);
         play_sound(&D_01B01990[2], 0);
         call_func_01B09410(&D_01B00CE0, D_01B00C58);
+        D_01B00CE0.ambient[0] = 1;
+        D_01B00CE0.ambient[1] = 1;
+        D_01B00CE0.ambient[2] = 1;
+        D_01B00CE0.ambient[3] = 1;
         D_01B00CE0.color[0] = 0.5f;
-        D_01B00CE0.color[1] = D_01B00CE0.color[2] = 0.35f;
+        D_01B00CE0.color[2] = 0.35f;
+        D_01B00CE0.color[1] = 0.35f;
         D_01B00CE0.color[3] = 1;
-        D_01B00CE0.ambient[0] = D_01B00CE0.ambient[1] = D_01B00CE0.ambient[2] = D_01B00CE0.ambient[3] = 1;
         fade_light(&D_01B00CE0, 0, 0.03f);
         goto advance;
     }
@@ -392,7 +396,9 @@ void func_01B02F90(Update *update)
         D_01B01340.angle[2] = 1820;
         start_transform(&D_01B014A0[2], D_01B00C38, D_01B00A10, &D_01B01410[1], &D_01B01340, D_01B009B0);
         call_func_01B0A0C8(&D_01B01410[0], D_01B00C38);
-        D_01B01410[0].value[0] = D_01B01410[0].value[1] = D_01B01410[0].value[2] = 1;
+        D_01B01410[0].value[0] = 1;
+        D_01B01410[0].value[1] = 1;
+        D_01B01410[0].value[2] = 1;
         D_01B01410[0].value[3] = 1.25f;
         start_transform(&D_01B014A0[0], D_01B00C38, &D_01B014A0[2], D_01B00980, D_01B009E0, &D_01B01410[0]);
         start_particles(&D_01B01890, D_01B00C58, &D_01B014A0[0], D_01B0F77C, D_01B0F750, 0);
@@ -427,7 +433,10 @@ void func_01B02F90(Update *update)
         }
         shake(D_01B01300, 2, 10, 5, 20, 28, 1);
         call_func_01B0A0C8(&D_01B01410[2], D_01B00C38);
-        D_01B01410[2].value[0] = D_01B01410[2].value[1] = D_01B01410[2].value[2] = D_01B01410[2].value[3] = 1;
+        D_01B01410[2].value[0] = 1;
+        D_01B01410[2].value[1] = 1;
+        D_01B01410[2].value[2] = 1;
+        D_01B01410[2].value[3] = 1;
         start_transform(&D_01B014A0[1], D_01B00C38, D_01B00A10, &D_01B01410[1], rotation, &D_01B01410[2]);
         start_lit_particles(particle, D_01B00C58, &D_01B014A0[1], D_01B0F77C, D_01B0F750, 1, &D_01B00CE0);
         func_01B02720(effect, &D_01B01410[1], rotation);
