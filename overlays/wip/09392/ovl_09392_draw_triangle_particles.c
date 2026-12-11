@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "../../triangle_particle_mesh.h"
-#include "../textured_mesh_matrix.h"
+#include "../../textured_mesh_matrix.h"
 typedef float Matrix[4][4];
 typedef union {
     u_long128 q;

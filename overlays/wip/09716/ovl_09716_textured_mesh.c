@@ -8,4 +8,4 @@
 #define MATERIAL_POSITION_SCALE 0.00003f
 #define MATERIAL_UV_ALPHA_ARGS int alpha, float u, float v
 #define DRAW_FIRST_ENTRY_ONLY
-#include "../draw_animated_uv_mesh.inc.c"
+#include "../../draw_animated_uv_mesh.inc.c"

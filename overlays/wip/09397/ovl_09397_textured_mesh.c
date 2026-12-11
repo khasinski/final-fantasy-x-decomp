@@ -7,4 +7,4 @@
 #define MATERIAL_UV_SCALE 0.5f
 #define MATERIAL_POSITION_SCALE 0.00003f
 #define MATERIAL_UV_ALPHA_ARGS float u, float v, int alpha
-#include "../draw_animated_uv_mesh.inc.c"
+#include "../../draw_animated_uv_mesh.inc.c"

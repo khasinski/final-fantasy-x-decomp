@@ -80,5 +80,40 @@
     "syms": {},
     "text_end": "0x01B01904",
     "text_start": "0x01B015A0"
+  },
+  {
+    "src": "ovl_09392_textured_mesh.c",
+    "containers": [
+      9392,
+      9394
+    ],
+    "text_start": "0x01B00E20",
+    "text_end": "0x01B015A0",
+    "functions": 1,
+    "discovered_code_bytes": 1920,
+    "syms": {
+      "func_01B00DE0": "0x01B00DE0",
+      "func_01B04988": "0x01B04988"
+    },
+    "container_layouts": [
+      {
+        "cid": 9392,
+        "text_start": "0x01B00E20",
+        "text_end": "0x01B015A0",
+        "syms": {
+          "func_01B00DE0": "0x01B00DE0",
+          "func_01B04988": "0x01B04988"
+        }
+      },
+      {
+        "cid": 9394,
+        "text_start": "0x01B00E58",
+        "text_end": "0x01B015D8",
+        "syms": {
+          "func_01B00DE0": "0x01B00E18",
+          "func_01B04988": "0x01B03D48"
+        }
+      }
+    ]
   }
 ]

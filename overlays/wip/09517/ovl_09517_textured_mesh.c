@@ -66,7 +66,7 @@ extern void func_002DA610(int, int);
 extern void func_01B03AC0(Matrix, Matrix);
 extern void func_01B00CF0(Vec *, Vec *, int);
 
-#include "../textured_mesh_matrix.h"
+#include "../../textured_mesh_matrix.h"
 
 /* Check the projected triangle against the screen limits in vf20 and vf21. */
 static inline int clip_status(void)
