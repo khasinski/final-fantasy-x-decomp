@@ -206,10 +206,12 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
     VU0_LQC2(25, 0, bias);
     VU0_LQC2(19, 0, scale);
-#ifdef MATERIAL_POSITION_SCALE
+#if defined(MATERIAL_POSITION_SCALE) && !defined(DRAW_FIRST_ENTRY_ONLY)
     /* DEBT(REG): the repeated operand raises the pointer's allocation priority so the bias, position-scale and
      * scale pointers land in s1, s4 and s5 as in retail. */
     VU0_LQC2_WITH(16, positionScale, positionScale);
+#elif defined(MATERIAL_POSITION_SCALE)
+    VU0_LQC2(16, 0, positionScale);
 #endif
     {
         /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
@@ -221,7 +223,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     bias[1] = v;
     bias[2] = 100.0f;
     bias[3] = 0.0f;
-#ifdef MATERIAL_POSITION_SCALE
+#if defined(MATERIAL_POSITION_SCALE) && !defined(DRAW_FIRST_ENTRY_ONLY)
     /* DEBT(REG): see the position-scale load above. */
     VU0_LQC2_WITH(17, bias, bias);
 #else
@@ -231,7 +233,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     pkt = (Qword *)0x70000000;
     p = (Qword *)0x70000010;
 #ifdef DRAW_FIRST_ENTRY_ONLY
-    for (i = 0, entry = entries; i < 1; entry++, i++) {
+    for (i = 0, entry = entries; i < 1; entry = &entries[++i]) {
 #else
     for (i = 0, entry = entries; i < mesh->count; entry++, i++) {
 #endif
