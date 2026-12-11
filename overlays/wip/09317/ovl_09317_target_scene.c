@@ -262,6 +262,32 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
+/* Case 11 fills its emitter and effect messages in a different order than case 21 does, so it has
+   helpers of its own. */
+static __inline__ void attach_emitter(void *e, void *parent, void *a, void *pos, void *model, void *color)
+{
+    Word m[6];
+    m[0].p = e;
+    m[1].p = parent;
+    m[3].p = pos;
+    m[4].p = model;
+    m[5].p = color;
+    m[2].p = a;
+    func_01B0A970(m);
+}
+
+static __inline__ void start_effect_at(void *effect, void *parent, void *emitter, void *a, void *b, int c)
+{
+    Word m[6];
+    m[0].p = effect;
+    m[4].p = b;
+    m[2].p = emitter;
+    m[5].i = c;
+    m[1].p = parent;
+    m[3].p = a;
+    func_01B0CAD0(m);
+}
+
 void func_01B03A58(Task *task)
 {
     Collection *c = &D_01B009F0;
@@ -345,9 +371,9 @@ again:
         color->v[1] = 1.f;
         color->v[2] = 1.f;
         color->v[3] = 1.f;
-        call_func_01B0A970(e, D_01B009A8, D_01B00780, pos, model, color);
+        attach_emitter(e, D_01B009A8, D_01B00780, pos, model, color);
         e->active = 1;
-        start_effect(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 0);
+        start_effect_at(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 0);
         start_light(D_01B02200, D_01B009A8, D_01B00780, target, D_01B005C8, 0);
         call_func_01B0C228(D_01B02200, 0);
         w->state++;
