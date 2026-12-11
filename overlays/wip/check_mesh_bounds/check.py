@@ -13,11 +13,11 @@ LAYOUTS = {9206: (0x1550, 1204), 9630: (0x1300, 1204)}
 
 
 def run(cid, args):
-    source = (ROOT / "overlays/wip/09206/ovl_09206_mesh_bounds.c").read_text()
+    source = (ROOT / "overlays/group11/09206/ovl_09206_mesh_bounds.c").read_text()
     source = source.replace("func_01B01550(", "MESH_BOUNDS(")
     header = "#define MESH_BOUNDS func_01B01550\n"
     if cid == 9630:
-        wrapper = (ROOT / "overlays/wip/09630/ovl_09630_mesh_bounds.c").read_text()
+        wrapper = (ROOT / "overlays/group11/09630/ovl_09630_mesh_bounds.c").read_text()
         header = wrapper.split("#include")[0].replace("func_01B01550 ", "MESH_BOUNDS ")
     EE.compare(cid, args, *LAYOUTS[cid], header, source, "MESH_BOUNDS", set(),
                HERE / "driver.c", SUPPORT / "seeded_entry.s", 128, 0x11)

@@ -1,10 +1,4 @@
-/* Mesh bounds, vertex centroid and face normals. 9206:1550, with a second layout in 9630.
- * Unmatched. DEBT(REG): The original computes three vertex addresses from independent
- * copies of each index. At function offsets 0x1bc and 0x2b4 retail multiplies
- * a1 by a3 into v0, then copies a1 into v1. Both instructions read the index
- * independently. The following address addition consumes v0. GCC can schedule
- * the copy while the multiply waits for the stride and first centroid load.
- */
+/* Mesh bounds, vertex centroid and face normals, shared by 9206 and 9630. */
 #include "vu0.h"
 
 extern void func_01B01A08(float *, float *, float *, float *);
@@ -95,12 +89,12 @@ static inline void load_first_vertex(float *v, Vertex *verts, unsigned index, fl
 static inline int load_next_vertex(float *v, Vertex *verts, unsigned index, int stride, float *previous,
                                    float *min, float *max, float *sum)
 {
-    int x, y;
+    int x, y, offset;
     /* DEBT(REG): Keep z in $4 for the assignment from y. */
     register int z __asm__("$4");
     /* DEBT(REG): Keep vertex_stride in $7 for the assignment from stride. */
     register int vertex_stride __asm__("$7");
-    /* DEBT(REG): Keep px in $5 for the assignment from (Vertex *)((u8 *)verts + x * vertex_stride). */
+    /* DEBT(REG): Keep px in $5 for the assignment from (Vertex *)((u8 *)verts + offset). */
     register Vertex *px __asm__("$5");
     Vertex *py;
     Vertex *pz;
@@ -111,28 +105,29 @@ static inline int load_next_vertex(float *v, Vertex *verts, unsigned index, int 
     int vertex_z_raw;
     /* DEBT(REG): Keep sum_x in $f0 for the assignment from sum[0]. */
     register float sum_x __asm__("$f0");
-    /* DEBT(REG): Keep sum_y in $f1 for the assignment from ((volatile float *)sum)[1]. */
+    /* DEBT(REG): Keep sum_y in $f1 for the assignment from sum[1]. */
     register float sum_y __asm__("$f1");
     float sum_z;
     sum_x = sum[0];
+    x = index;
+    vertex_stride = stride;
+    /* DEBT(ORDER): Reserve v1 and f1 until the index and first centroid load are ready. */
+    __asm__("" : "+r"(vertex_stride) : "r"(x), "f"(sum_x) : "$3", "$f1");
     /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to sum_y. */
     sum_y = ((volatile float *)sum)[1];
     /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to sum_z. */
     sum_z = ((volatile float *)sum)[2];
-    x = index;
-    vertex_stride = stride;
-    /* DEBT(ORDER): Keep vertex_stride live across this point with x, sum_x available. */
-    __asm__("" : "+r"(vertex_stride) : "r"(x), "f"(sum_x));
-    y = x;
-    /* DEBT(ORDER): Keep y live across this point. */
-    __asm__("" : "+r"(y));
+    offset = x * vertex_stride;
+    /* DEBT(FAKE): Use a single nonvolatile move for the independent Y index.
+     * The stride input keeps the copy after the X multiply on both vertices. */
+    __asm__("move %0, %1" : "=&r"(y) : "r"(x), "r"(vertex_stride));
     z = y;
     /* DEBT(ORDER): Keep z live across this point with sum_z available. */
     __asm__("" : "+r"(z) : "f"(sum_z));
     sum_x += previous[0];
     sum_y += previous[1];
     sum_z += previous[2];
-    px = (Vertex *)((u8 *)verts + x * vertex_stride);
+    px = (Vertex *)((u8 *)verts + offset);
     /* DEBT(ORDER): Keep px live across this point with sum_y available. */
     __asm__("" : "+r"(px) : "f"(sum_y));
     py = (Vertex *)((u8 *)verts + y * vertex_stride);

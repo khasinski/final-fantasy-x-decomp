@@ -19024,5 +19024,18 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09206_mesh_bounds.c",
+    "containers": [
+      9206
+    ],
+    "text_start": "0x01B01550",
+    "text_end": "0x01B01A04",
+    "functions": 1,
+    "discovered_code_bytes": 1204,
+    "syms": {
+      "func_01B01A08": "0x01B01A08"
+    }
   }
 ]
