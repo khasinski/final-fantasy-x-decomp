@@ -299,6 +299,10 @@ void func_01B1BA30(MsgBA30 *a0)
     float jitter_base;
 
     jitter_base = 0.99f;
+    /* DEBT(FAKE): an empty clobber of $7 and $8 gives the pinned transform and count registers a second
+       set, so the first scheduling pass no longer treats their model-message loads as register births and
+       hoists them; li t0,5 then follows the table address as in retail. */
+    __asm__ volatile("" : : : "$7", "$8");
 loop:
     switch (s4->state) {
     case 0:
@@ -374,9 +378,6 @@ loop:
             ba30_01b27e78(p2);
         }
         s4->fAC *= ((func_001ACED8() - jitter_base) * 0.8f + 0.4f) * 1000.0f;
-        /* DEBT(FAKE): no-op pair; it shifts the scheduler's tie-breaks for the BC98 setup. */
-        s4->state++;
-        s4->state--;
         ba30_start_model(s4->f420, s4->f170);
         len = s4->fAC;
         ba30_spawn_ring(s4->f30, len);
