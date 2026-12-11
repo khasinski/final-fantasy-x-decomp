@@ -146,10 +146,8 @@ static inline void resetParticle(u8 *obj)
     _pppAllFreePObject(obj);
     *(u16 *)(obj + 0x1e) = 0;
 }
-static inline void centerEffect(void *obj, int effect, float scale)
-{
-    SCENE_START_EFFECT(obj, effect, 0, formationCenter[0], 0, 0, 0, 0, scale, scale, scale);
-}
+#define centerEffect(obj, effect, scale) \
+    SCENE_START_EFFECT(obj, effect, 0, formationCenter[0], 0, 0, 0, 0, scale, scale, scale)
 
 extern s16 SCENE_ASCENT_FRAME;
 extern s16 SCENE_ASCENT_STARTED;
