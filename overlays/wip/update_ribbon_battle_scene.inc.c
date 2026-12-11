@@ -223,10 +223,24 @@ extern void closePass(void *) __asm__(SYM_closePass);
 extern void unlinkDrift(void *) __asm__(SYM_unlinkDrift);
 extern void unlinkSpin(void *) __asm__(SYM_unlinkSpin);
 
+#define DEF_CALL1(name) static __inline__ void call1_##name(void *a) { Msg1 m[1]; m[0].p = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
+DEF_CALL1(closeA)
+DEF_CALL1(closeB)
+DEF_CALL1(closeDraw)
+DEF_CALL1(closeFirst)
+DEF_CALL1(closeNode)
+DEF_CALL1(closeOwner)
+DEF_CALL1(closePass)
+DEF_CALL1(closeRibbon)
+DEF_CALL1(closeSecond)
+DEF_CALL1(stopEmitter)
+DEF_CALL1(unlinkDrift)
+DEF_CALL1(unlinkSpin)
+DEF_CALL1(unlinkTransform)
 DEF_CALL2(modeEffect)
 DEF_CALL2(startChild)
 DEF_CALL2(initNode)
@@ -435,13 +449,6 @@ again:
             break;
         }
         {
-            void *m32[1];
-            void *m36[1];
-            void *m40[1];
-            void *m44[1];
-            void *m48[1];
-            void *m52[1];
-
 #ifndef SCENE_09196
             phase = 10;
 #endif
@@ -459,23 +466,17 @@ again:
             for (i = 0; i < 4; i++) {
                 /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
                 __asm__("" : : "r"(i));
-                m32[0] = &w->a990[i];
-                closeDraw(m32);
+                call1_closeDraw(&w->a990[i]);
             }
             for (i = 0; i < 2; i++) {
                 /* DEBT(FAKE): Extra uses of i keep the loop counting up. */
                 __asm__("" : : "r"(i));
                 __asm__("" : : "r"(i));
-                m36[0] = &roots[i];
-                closeNode(m36);
-                m40[0] = linksA[i];
-                closeA(m40);
-                m44[0] = linksB[i];
-                closeB(m44);
-                m48[0] = ribbons[i];
-                closeRibbon(m48);
-                m52[0] = &passes[i];
-                closePass(m52);
+                call1_closeNode(&roots[i]);
+                call1_closeA(linksA[i]);
+                call1_closeB(linksB[i]);
+                call1_closeRibbon(ribbons[i]);
+                call1_closePass(&passes[i]);
             }
             w->phaseTime = 0.0f;
             w->frame = 0;
@@ -492,16 +493,13 @@ again:
             break;
         }
         {
-            Msg1 m56[1];
-
             ((s32 *)offsetRoot.v20.f)[1] = 0;
             ((s32 *)w->n30.v20.f)[1] = 0;
             ((s32 *)w->n00.v20.f)[1] = 0;
             copyVec(&w->translationNode.v20, position);
             w->translationNode.v20.f[1] -= 7.5f;
             w->scaleNode.v20.f[3] = 0.2f;
-            m56[0].p = &w->emitter;
-            stopEmitter(m56);
+            call1_stopEmitter(&w->emitter);
             MAKE_EMITTER(&w->emitter, w->transform, 1);
             while (poll(2)) {
             }
@@ -519,14 +517,12 @@ again:
             break;
         }
         if (w->frame == 119) {
-            Msg1 m60[1];
             s32 count;
             s32 j;
             u8 *list;
 
             phase = 20;
-            m60[0].p = &w->n60;
-            unlinkSpin(m60);
+            call1_unlinkSpin(&w->n60);
             offsetRoot.v20.f[1] -= sourceNode.v20.f[1] * 150.0f;
             ((s32 *)w->n00.v20.f)[1] = 0;
             w->n30.v20.f[1] = -0.012f;
@@ -552,11 +548,8 @@ again:
             break;
         }
         {
-            Msg1 m68[1];
-
             if (!(w->emitter.flags & 4)) {
-                m68[0].p = &w->emitter;
-                stopEmitter(m68);
+                call1_stopEmitter(&w->emitter);
             }
             START_EFFECT(effects[2], w->transform, 3);
             w->phaseTime = 0.0f;
@@ -568,10 +561,7 @@ again:
             break;
         }
         {
-            Msg1 m72[1];
-
-            m72[0].p = &w->n30;
-            unlinkDrift(m72);
+            call1_unlinkDrift(&w->n30);
             w->n00.v20.f[1] = -0.7f;
             copyVec(&w->scaleNode.v20, unitScale);
             w->translationNode.v20.f[1] += 6.0f;
@@ -645,11 +635,8 @@ again:
             break;
         }
         {
-            Msg1 m76[1];
-
             offsetRoot.v20.f[1] = sourceNode.v20.f[1] * -150.0f;
-            m76[0].p = &w->emitter;
-            stopEmitter(m76);
+            call1_stopEmitter(&w->emitter);
             MAKE_EMITTER(&w->emitter, w->transform, 3);
             w->count = 8;
             w->phaseTime = 0.0f;
@@ -751,34 +738,23 @@ again:
 
     case 55:
         {
-            Msg1 m84[1];
-            Msg1 m88[1];
-            Msg1 m92[1];
-            Msg1 m96[1];
-            Msg1 m100[1];
-
             for (i = 0; i < 2; i++) {
                 /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
                 __asm__("" : : "r"(i));
-                m84[0].p = w->pairTransforms[i];
-                unlinkTransform(m84);
-                m88[0].p = w->pairEmitters[i];
-                stopEmitter(m88);
+                call1_unlinkTransform(w->pairTransforms[i]);
+                call1_stopEmitter(w->pairEmitters[i]);
             }
             if (!battleMode()) {
                 for (i = 0; i < 8; i++) {
                     /* DEBT(FAKE): An extra use of i keeps gcc from reversing this loop into a count-down. */
                     __asm__("" : : "r"(i));
-                    m92[0].p = &w->burstTransforms[i];
-                    unlinkTransform(m92);
-                    m96[0].p = w->burstEmitters[i];
-                    stopEmitter(m96);
+                    call1_unlinkTransform(&w->burstTransforms[i]);
+                    call1_stopEmitter(w->burstEmitters[i]);
                 }
             }
             w->translationNode.v20.f[1] -= 2.0f;
             w->scaleNode.v20.f[3] = 0.35f;
-            m100[0].p = &w->emitter;
-            stopEmitter(m100);
+            call1_stopEmitter(&w->emitter);
             MAKE_EMITTER(&w->emitter, w->transform, 2);
             w->state++;
         }
@@ -857,17 +833,10 @@ again:
 
     case 10001:
         {
-            void *m104[1];
-            void *m108[1];
-            void *m112[1];
-
             reset(model);
-            m104[0] = ch;
-            closeFirst(m104);
-            m108[0] = ch;
-            closeSecond(m108);
-            m112[0] = arg->owner;
-            closeOwner(m112);
+            call1_closeFirst(ch);
+            call1_closeSecond(ch);
+            call1_closeOwner(arg->owner);
         }
         break;
     }
