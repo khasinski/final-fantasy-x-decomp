@@ -809,7 +809,7 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(SCENE_FORMATION_EFFECT);
             resetParticle(SCENE_FORMATION_PARTICLES);
             SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
-            for (i = 0, n = SCENE_STORM_DIRS[0], trail = SCENE_TRAILS, paths = SCENE_STORM_PATHS; i < 3;
+            for (i = 0, trail = SCENE_TRAILS, n = SCENE_STORM_DIRS[0], paths = SCENE_STORM_PATHS; i < 3;
                  trail++, n += 4, i++) {
                 Position *path;
                 Actor *a = &SCENE_PARTY[i];
