@@ -168,12 +168,14 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
 
         if (i == 0) {
             cur = n;
-        } else if (i == 32) {
-            cur = (int)ang;
-            cur = ((u32)cur - 0x400U) & 0xFFFU;
         } else {
-            vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
-            ang = op_deg_get(0, vp[1].x, vp[1].z, vp[0].x, vp[0].z);
+            if (i == 32) {
+                /* DEBT(ORDER): the closing sector keeps its own block so it jumps into the shared angle conversion. */
+                __asm__ volatile("");
+            } else {
+                vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
+                ang = op_deg_get(0, vp[1].x, vp[1].z, vp[0].x, vp[0].z);
+            }
             cur = (int)ang;
             cur = ((u32)cur - 0x400U) & 0xFFFU;
         }
