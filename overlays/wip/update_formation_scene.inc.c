@@ -162,7 +162,7 @@ static inline void descendActor(Actor *a, void *path, float drop)
     SCENE_MOVE_ALONG_PATH(a, path, 4, 0.06f);
     a->transform.coordinates[1] -= drop;
 }
-static inline int scaleAngle(int value, int range, int total) { return value * range / total; }
+#define scaleAngle(value, range, total) ((value) * (range) / (total))
 /* Rise along a descent path; the height combines the overall ascent with a bob of the given phase. */
 #define ASCEND_ALONG(a, path, TOTAL) \
     SCENE_MOVE_ALONG_PATH(a, path, 4, 0.06f); \
