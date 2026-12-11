@@ -83,8 +83,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     out->primitiveCount = 0x400;
     out->vertexOffset = 0xc040;
     out->normalOffset = 0x10450;
-    out->vertexCount = 0x441;
     out->normalCount = 0x441;
+    out->vertexCount = 0x441;
     out->flags = 0x10;
     out->primitiveOffset = 0x20;
     hdr->type = 7;
@@ -125,7 +125,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         t += r;
         ang += g;
     }
-    f = t;
+    dr = t;
     ox = ang;
     t = rg->r;
     r = rg->dr;
@@ -135,7 +135,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         Vec4 *p = (Vec4 *)((u8 *)out + out->vertexOffset) + i;
 
         a = (int)(ox - ang) & 0xFFF;
-        height = eff_sin_t[a] * (f - t);
+        height = eff_sin_t[a] * (dr - t);
         if (a < 0x800) {
             h = a / 2;
         } else {
@@ -204,7 +204,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     MMI_SQ_ZERO(0, &point);
     func_002B58B0(&projected.packed, m, &point);
     point.x = s1;
-    ox = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
+    height2 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     oy = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     func_002B58B0(&projected.packed, m, &point);
     x0 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
@@ -218,11 +218,11 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     point.y = -s1;
     func_002B58B0(&projected.packed, m, &point);
     y1 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
-    x0 = x0 - ox;
+    x0 = x0 - height2;
     if (x0 < 0.0f) {
         x0 = 0.0f - x0;
     }
-    horizontalExtent = horizontalExtent - ox;
+    horizontalExtent = horizontalExtent - height2;
     if (horizontalExtent < 0.0f) {
         horizontalExtent = 0.0f - horizontalExtent;
     }
@@ -251,7 +251,7 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         c0 = eff_sin_t[c];
         c1 = eff_sin_t[(c + 0x80) & 0xFFF];
         s0 = eff_sin_t[a];
-        aEnd = eff_sin_t[(a + 0x80) & 0xFFF];
+        e = eff_sin_t[(a + 0x80) & 0xFFF];
         t = 0.0f;
         r = rEnd;
         k = i * 33;
@@ -262,8 +262,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         pr->vertex[2] = pr->normal[2] = k + j + 33;
         pr->vertex[3] = pr->normal[3] = k + j + 34;
         col = 0x808080;
-        prev = 128 - j * 4;
-        col |= (u64)(u8)prev << 24;
+        q = 128 - j * 4;
+        col |= (u64)(u8)q << 24;
         /* DEBT(FAKE): keeps the discarded alpha color alive; the retail code computes it without a use. */
         __asm__ volatile("" : : "r"(col));
         h = 0x80808080;
@@ -277,19 +277,19 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             v0 = s0 * t;
             r += dr;
             u2 = c1 * t;
-            v2 = aEnd * t;
+            v2 = e * t;
             tn = t + r;
             u1 = c0 * tn;
             v1 = s0 * tn;
             u3 = c1 * tn;
-            v3 = aEnd * tn;
-            pr->uv[0][0] = ring_texcoord(u0, x0, ox, sc);
+            v3 = e * tn;
+            pr->uv[0][0] = ring_texcoord(u0, x0, height2, sc);
             pr->uv[0][1] = ring_texcoord(v0, y0, oy, sc);
-            pr->uv[2][0] = ring_texcoord(u2, x0, ox, sc);
-            pr->uv[1][0] = ring_texcoord(u1, x0, ox, sc);
+            pr->uv[2][0] = ring_texcoord(u2, x0, height2, sc);
+            pr->uv[1][0] = ring_texcoord(u1, x0, height2, sc);
             pr->uv[2][1] = ring_texcoord(v2, y0, oy, sc);
             pr->uv[1][1] = ring_texcoord(v1, y0, oy, sc);
-            pr->uv[3][0] = ring_texcoord(u3, x0, ox, sc);
+            pr->uv[3][0] = ring_texcoord(u3, x0, height2, sc);
             pr->uv[3][1] = ring_texcoord(v3, y0, oy, sc);
             t = tn;
         }
