@@ -402,7 +402,7 @@ dispatch:
         func_00282060(pool1, 4, 0x60);
         message->pathParticle.node = particle0;
         message->pathParticle.parent = (ParticleNode *)&D_01B00D30;
-        command.pathParticle.p4C = linked1;
+        message->pathParticle.p4C = linked1;
         command.pathParticle.p44 = translation0;
         message->pathParticle.pool = pool0;
         message->pathParticle.p40 = D_01B00860;
@@ -611,7 +611,7 @@ dispatch:
             func_01B126B0(&message->colorInit);
             color->current.a = 128.0f;
             command.color.transition = color;
-            command.color.step = 1.0f / 24.0f;
+            message->color.step = 1.0f / 24.0f;
             color->current.b = 255.0f;
             color->current.g = 255.0f;
             color->current.r = 255.0f;
@@ -619,7 +619,7 @@ dispatch:
             color->target.g = 255.0f;
             color->target.a = 0.0f;
             color->target.r = 255.0f;
-            command.color.repetitions = 1;
+            message->color.repetitions = 1;
             func_01B128A8(&message->color);
             command.slots[0].pointer = copiedPosition;
             message->slots[1].pointer = &D_01B00CF0;
@@ -658,7 +658,7 @@ dispatch:
             message->particle.parent = &D_01B00D30;
             command.particle.transform = particleTransform3;
             message->particle.heap = &D_01B1E340;
-            command.particle.idx = 9;
+            message->particle.idx = 9;
             func_01B1BF88(&message->particle);
             message->resource.source = &D_01B00AB0;
             message->resource.parent = &D_01B00CF0;
