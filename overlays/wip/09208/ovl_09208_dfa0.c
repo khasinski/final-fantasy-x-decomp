@@ -372,9 +372,9 @@ dispatch:
             func_01B1A868(&message->transform);
         }
         D_01B089E0.joint = 0x72;
-        command.translation.source = &characterTransform->node;
-        message->translation.parent = &D_01B00CF0;
+        command.translation.source = &D_01B089E0.node;
         D_01B089E0.character = D_01B08EA0.chr;
+        message->translation.parent = &D_01B00CF0;
         command.translation.object = translation0;
         func_01B17C60(&message->translation);
         translation0->translation[0] = -0.05f;
