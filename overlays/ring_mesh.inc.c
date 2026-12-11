@@ -10,13 +10,16 @@ float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
 static inline void set_ring_vertex_xy(Vec4 *position, Vec4 *normal, int sineIndex, int cosineIndex, float radius)
 {
-    float x, y;
+    float x;
+    register float y __asm__("$f2"); /* DEBT(REG): the scaled sine lands in $f2 */
+    register float s __asm__("$f1"); /* DEBT(REG): the reloaded sine lands in $f1 */
     normal->x = eff_sin_t[cosineIndex];
     normal->y = eff_sin_t[sineIndex];
+    s = eff_sin_t[sineIndex];
+    y = s * radius;
     x = eff_sin_t[cosineIndex] * radius;
-    y = eff_sin_t[sineIndex] * radius;
-    position->x = x;
     position->y = y;
+    position->x = x;
 }
 
 static inline int ring_texcoord(float component, float stretch, float origin, float scale)
