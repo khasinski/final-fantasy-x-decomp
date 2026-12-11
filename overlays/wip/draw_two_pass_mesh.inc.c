@@ -149,7 +149,6 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Qword *q;
     Qword *pkt;
     u64 tex;
-    u64 *texture0;
     int full;
     int bank = 0;
     int i, j, k, info, cnt, left, next;
@@ -165,10 +164,9 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(secondAlpha << 7) / (int)color[2];
-    texture0 = op_oef2_a_get(TEXTURE_TABLE, 2, 14);
-    lit = lighting;
+    tex = *op_oef2_a_get(TEXTURE_TABLE, 2, 14);
     cam = camera;
-    tex = *texture0;
+    lit = lighting;
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
     for (; bank < 2; bank = next) {
