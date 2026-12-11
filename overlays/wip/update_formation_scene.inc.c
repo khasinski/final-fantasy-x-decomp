@@ -1164,6 +1164,7 @@ int UPDATE_FORMATION_SCENE(void)
         int i;
         Actor *actor;
         if (!SCENE_FINALE_STARTED) {
+            int i;
             SCENE_FINALE_STARTED = 1;
             SCENE_SELECT_VIEW(0);
             func_002DD0B0(formationCenter, SCENE_ORIGINAL_CENTER);
