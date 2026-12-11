@@ -233,8 +233,8 @@ retry:
             Msg50 *m = &m50;
             {
                 TransformNodeInit *message;
-                m50.m60.message.rotation = D_01B07760;
                 message = &m50.m60.message;
+                m50.m60.message.rotation = D_01B07760;
                 message->parent = D_01B00D20;
                 message->position = D_01B00A30;
                 message->scale = D_01B00A60;
@@ -243,29 +243,29 @@ retry:
             }
             {
                 struct Chr *chr = p70a0->chr;
-                m->translation.parent = (P6Node *)D_01B00D20;
                 p6be0->character = chr;
+                m50.translation.parent = (P6Node *)D_01B00D20;
                 p6be0->joint = 114;
             }
             m->translation.object = p7140;
             m50.translation.source = &p6be0->node;
             func_01B15010(&m->translation);
-            m->linkedInit.node = p51f0;
+            m->linkedInit.parent = D_01B00D00;
+            m50.linkedInit.node = p51f0;
             p7140->translation[0] = -0.25f;
             m50.linkedInit.source = firstLinkedSource;
-            m50.linkedInit.parent = D_01B00D00;
             p7140->translation[1] = 4.0f;
             p7140->translation[2] = -0.1f;
             m50.linkedInit.link = 0;
             func_01B0F0D0(&m50.linkedInit);
-            m->linkedInit.node = p5240;
-            m50.linkedInit.source = D_01B07190;
+            m50.linkedInit.node = p5240;
             m50.linkedInit.link = p51f0;
+            m50.linkedInit.source = D_01B07190;
             m->linkedInit.parent = D_01B00D00;
             func_01B0F0D0(&m50.linkedInit);
             func_00282060(effectPool, 1, 96);
             func_00282060(secondaryPool, 4, 64);
-            m->particle.node = p5130;
+            m50.particle.node = p5130;
             m50.particle.p40 = D_01B00860;
             m->particle.parent = &D_01B00D40;
             m50.particle.p44 = p7140;
@@ -274,7 +274,7 @@ retry:
             m50.particle.p48 = p6be0;
             func_01B0EDC0(&m50.particle);
             m->particle.parent = &D_01B00D40;
-            m50.particle.node = p5190;
+            m->particle.node = p5190;
             m->particle.p4C = p5240;
             m50.particle.pool = secondaryPool;
             m50.particle.p44 = p7140;
@@ -283,15 +283,15 @@ retry:
             func_01B0EDC0(&m50.particle);
             {
                 ParticleTrackerInit *message = &m50.tracker;
-                message->node = p5290;
                 message->parent = &D_01B00D40;
+                message->node = p5290;
                 m50.tracker.particle = p5130;
                 func_01B0D1B0(message);
             }
             {
                 ParticleTrackerInit *message = &m50.tracker;
-                message->node = p52d0;
                 message->parent = &D_01B00D40;
+                message->node = p52d0;
                 m50.tracker.particle = p5130;
                 func_01B0D1B0(message);
             }
@@ -305,15 +305,15 @@ retry:
             m50.scaleInit.parent = (P6Node *)D_01B00D00;
             m50.scaleInit.node = &p7280->node;
             func_01B14B40(&m->scaleInit);
-            m50.transform.parent = D_01B00D00;
+            m->transform.parent = D_01B00D00;
             m->transform.componentData = &D_01B00AC0;
             p7280->v.x = 1.0f;
-            p7280->v.y = 1.0f;
             m50.transform.rotation = D_01B07760;
-            p7280->v.z = 1.0f;
-            p7280->v.w = 0.08000000566244125f;
+            p7280->v.y = 1.0f;
             m50.transform.position = p7140;
-            m->transform.object = firstComponent;
+            p7280->v.w = 0.08000000566244125f;
+            m50.transform.object = firstComponent;
+            p7280->v.z = 1.0f;
             m50.transform.scale = p7280;
             func_01B16360(&m->transform);
             s4->state++;
@@ -327,17 +327,17 @@ retry:
             p73d0->v.w = 0.05f;
             p73d0->v.y = p73d0->v.x = p73d0->v.z = 1.0f;
             m->scaleInit.parent = (P6Node *)D_01B00D00;
-            m->scaleInit.node = &p73a0->node;
+            m50.scaleInit.node = &p73a0->node;
             func_01B14B40(&m->scaleInit);
             {
                 BonePositionMessage *message = &m50.bonePosition;
-                m->bonePosition.object = p70a0;
-                m50.bonePosition.bone = D_01B00850[1];
                 m50.bonePosition.position = &p73a0->v.x;
+                m50.bonePosition.bone = D_01B00850[1];
+                message->object = p70a0;
                 func_01B10BE0(message);
             }
             m->transform.parent = D_01B00D00;
-            m->transform.object = p7d00;
+            m50.transform.object = p7d00;
             m50.transform.rotation = D_01B07760;
             m50.transform.componentData = &D_01B00AC0;
             m50.transform.position = p73a0;
