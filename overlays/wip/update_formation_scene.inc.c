@@ -1086,6 +1086,7 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_START_EFFECT(SCENE_BURST_BASE, 0, formationCenter[0], -410, formationCenter[2], 0, 5461, 0,
                                0.051f, 0.051f, 0.051f);
 #else
+            do {} while (0); /* DEBT(FAKE): another empty debug-macro loop; keeps the particle-env high part after the centre call */
             resetParticle(SCENE_BURST_A);
             resetParticle(SCENE_BURST_B);
             resetParticle(SCENE_FORMATION_PARTICLES);
