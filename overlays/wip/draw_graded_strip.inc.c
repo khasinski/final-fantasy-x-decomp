@@ -1,4 +1,4 @@
-/* WIP (LEV 45 at -O2 -G0 in 9194 and 9647). The strip builder is an inline helper: its locals form a block of the
+/* WIP (LEV 43 at -O2 -G0 in 9194 and 9647). The strip builder is an inline helper: its locals form a block of the
  * frame addressed through one base register (retail s4), and its constant-address argument folds into
  * sp-relative loads except where noted. */
 #include "../p6_overlay.h"
@@ -282,7 +282,6 @@ void DRAW_GRADED_STRIP(Effect *e) {
     colors[2].y = 0.125f;
     colors[1].z = 0;
     colors[0].y = 0.5f;
-    strip.projection = &D_01B00980;
     colors[0].z = 0.5f;
     colors[0].w = opacity;
     colors[2].z = 0.5f;
@@ -291,6 +290,7 @@ void DRAW_GRADED_STRIP(Effect *e) {
     strip.colors[1] = &colors[1];
     colors[2].x = 0;
     strip.colors[2] = &colors[2];
+    strip.projection = &D_01B00980;
     width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
     strip.width = width;
     strip.tip[0] = tip.x;
