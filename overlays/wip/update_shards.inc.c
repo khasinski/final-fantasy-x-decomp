@@ -57,10 +57,13 @@ static inline void wrapUV(float *a, float d, float hi)
     else if (*a < 1.f)
         *a += 1.f;
 }
+static inline float lerp(float a, float b, float t)
+{
+    return (1.f - t) * a + t * b;
+}
 static inline float strength(Shard *s)
 {
-    float r = (float)s->scaleLeft / (float)s->scaleDuration;
-    return (1.f - r) * .5f + r;
+    return lerp(.5f, 1.f, (float)s->scaleLeft / (float)s->scaleDuration);
 }
 void UPDATE_SHARDS(void)
 {
