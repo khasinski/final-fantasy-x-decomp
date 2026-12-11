@@ -144,7 +144,7 @@ void UPDATE_SHARDS(void)
             DRAW_SHARD(mesh, pass, world, light, tag0, tag1, alpha, c1, c2, s->drawFlags, s->uv[0], s->uv[1]);
     }
     END_SHARDS();
-    for (i = 1; i >= 0; i--) {
+    for (i = 0; i < 2; i++) {
         s = &w->shards[func_002EFD78() % 100];
         if (s->delay > 0 || s->scaleLeft < 11)
             continue;
@@ -170,7 +170,7 @@ void UPDATE_SHARDS(void)
         p->life = 19;
         p->colorDuration = 0;
     }
-    for (i = 1; i >= 0; i--) {
+    for (i = 0; i < 2; i++) {
         void **m;
         s = &w->shards[func_002EFD78() % 100];
         if (s->delay > 0 || s->scaleLeft < 51)
