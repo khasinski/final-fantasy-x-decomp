@@ -161,5 +161,6 @@
     "loadcore_12": "QueryBootMode",
     "loadcore_20": "RegisterPostBootCallback",
     "loadcore_24": "FindImageInfo"
-  }
+  },
+  "align_data": 0
 }

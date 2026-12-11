@@ -17,9 +17,17 @@ python3 iop/sdk/verify_sdk.py --extract        # build/iopsdk/<MODULE>.irx from 
 python3 iop/sdk/verify_sdk.py --gen-tables EESYNC 0x190 > iop/sdk/eesync/tables.S
 ```
 
-Most modules were linked from objects with 16-byte aligned `.text` and `.rodata`; `"align": 16` in
-`module.json` reproduces the padding between units. Sony's link also moved common symbols of up to 8 bytes
-into `.sbss`, so such variables must be plain (non-static) uninitialised globals.
+Sony's objects have 16-byte aligned sections, so a module made of several objects has padding between them.
+`"align": 16` in `module.json` pads every unit's `.text`, `.rodata`, `.data` and `.bss` to that boundary.
+Uninitialised non-static globals are commons: the linker puts them after every unit's `.bss` (16-byte aligned
+when larger than 8 bytes), and the ones of at most 8 bytes in `.sbss` even though the code is `-G0`
+(LOADFILE's `heap_last_*`). A variable that has to land there must not be `static`.
+
+The kernel's LOADCORE is linked differently: its `.bss` is not padded between objects, so its `module.json`
+has `"bss_align": 4`. It also uses the symbols of Sony's link script, which the verifier's link script provides
+for every module: `_ftext`, `_etext`, `_end` and `_gp` (start of `.sbss`/`.bss` + 0x7ff0).
+
+`"align_data"` replaces `"align"` for `.data` and `.bss` (HDD.IRX: 16; STDIO and THREADMAN: 0, unpadded `.data`).
 `--gen-tables MODULE START --end END` generates a table that sits in the middle of `.text`.
 
 The `.data` section starts with an SDK build tag such as `"PsIIeesync  2340"`. The `ModuleInfo` record that

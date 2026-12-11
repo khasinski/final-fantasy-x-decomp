@@ -11,10 +11,13 @@ Each module lives in iop/sdk/<module>/ with a module.json:
         {"incbin": ["0x100", "0x180"]},   # not yet decompiled: original .text bytes
         {"src": "x.c", "cflags": ["-O2", "-G0", "-fexceptions"], "asflags": ["-G8"]}  # per unit compiler/assembler flags
       ],
-      "align": 16,                        # optional: align .text/.rodata of every unit (most modules need it)
-      "align_data": 16,                   # optional: align .data/.bss of every unit as well
-      "common_last": true,                # optional: common symbols go after all .bss, without padding at the end
-      "names": {"ioman_4": "open"}        # import stub names for tables generated with --gen-tables
+      "names": {"ioman_4": "open"},       # import stub names for tables generated with --gen-tables
+      "align": 16,                        # optional: pad every unit's sections to this boundary (Sony's objects
+                                          # have 16-byte aligned sections; ours are 4-byte aligned); a unit may
+                                          # override it with its own "align"
+      "align_data": 16,                   # optional: pad .data/.bss of every unit to this boundary instead of "align"
+      "bss_align": 4,                     # optional: pad .bss of every unit to this boundary (LOADCORE)
+      "common_last": true                 # accepted for compatibility: common symbols always follow all .bss
     }
 
 The modules are relocatable ELFs linked at 0, so linking the units at the original
@@ -157,6 +160,8 @@ def gen_tables(name: str, start: int, names: dict[str, str], end: int | None = N
                     tgt = words[i]
                     if (i * 4) not in rel:
                         sym = f"0x{tgt:x}"
+                    elif f"{lib}_exp_{k}" in names:
+                        sym = names[f"{lib}_exp_{k}"]
                     elif start <= tgt < n * 4:
                         sym = f"exp_{tgt:x}"
                     else:
@@ -285,39 +290,48 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
         assemble(s, o, u.get("asflags", ()))
         objs.append((o, u["src"]))
 
-    sec = {n: orig.sec[n]["addr"] for n in (".rodata", ".data", ".bss") if n in orig.sec}
-    # "align": 16 in module.json: Sony's objects had 16-byte aligned .text and .rodata
-    al = f". = ALIGN({mod['align']}); " if mod.get("align") else ""
-    # "align_data": 16: the same for .data and .bss (HDD.IRX)
-    ald = f". = ALIGN({mod['align_data']}); " if mod.get("align_data") else ""
-    ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {al}{o}(.text)" for o, _ in objs] + [f"    {al}", "  }"]
-    for n in (".rodata", ".data"):
-        if n in sec:
-            a2 = al if n == ".rodata" else ald
-            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{a2}{o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
-    if ".sbss" in orig.sec:
+    sec = {n: orig.sec[n]["addr"] for n in (".rodata", ".data", ".sbss", ".bss") if n in orig.sec}
+    align = mod.get("align", 0)
+    pad = f". = ALIGN({align}); " if align else ""
+    pads = [f". = ALIGN({u.get('align', align)}); " if u.get("align", align) else "" for u in mod["units"]]
+    objp = list(zip(pads, (o for o, _ in objs)))
+    # .data/.bss padding: "align_data" if given, else the unit's .text padding; "bss_align" overrides .bss
+    if "align_data" in mod:
+        dpads = [f". = ALIGN({mod['align_data']}); " if mod["align_data"] else ""] * len(objs)
+    else:
+        dpads = pads
+    bpads = [f". = ALIGN({mod['bss_align']}); "] * len(objs) if mod.get("bss_align") else dpads
+    ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {p}{o}(.text)" for p, o in objp] + [f"  {pad}}}"]
+    if ".rodata" in sec:
+        ld.append(f"  .rodata 0x{sec['.rodata']:x} : {{ " + " ".join(f"{p}{o}(.rodata)" for p, o in objp) + " . = ALIGN(16); }")
+    if ".data" in sec:
+        ld.append(f"  .data 0x{sec['.data']:x} : {{ " + " ".join(f"{p}{o}(.data)" for p, (_, o) in zip(dpads, objp)) + " . = ALIGN(16); }")
+    if ".sbss" in sec:
         # Sony's link (default -G8) moved common symbols of up to 8 bytes to .sbss; modern ld does the same
-        ld.append(f"  .sbss 0x{orig.sec['.sbss']['addr']:x} : {{ *(.sbss .scommon) }}")
+        ld.append(f"  .sbss 0x{sec['.sbss']:x} : {{ " + " ".join(f"{o}(.sbss .scommon)" for o, _ in objs) + " }")
     if ".bss" in sec:
-        if mod.get("common_last"):
-            # "common_last": true: common symbols follow the (padded) .bss of all objects, as in a default link, and
-            # the section is not padded after them (THREADMAN: one 0x4cc byte common)
-            ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{ald}{o}(.sbss .bss)" for o, _ in objs) + f" {al}*(COMMON .scommon) }}")
-        else:
-            ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{ald}{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {al}}}")
+        # common symbols follow the (padded) .bss of all objects, as in a default link
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{p}{o}(.sbss .bss .scommon)" for p, (_, o) in zip(bpads, objp)) + f" {bpads[-1] if bpads else ''}*(COMMON) }}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
+    # the symbols of Sony's link script, for the kernel modules that use them (LOADCORE)
+    gp = sec.get(".sbss", sec.get(".bss"))
+    ld.append("PROVIDE(_ftext = ADDR(.text)); PROVIDE(_etext = ADDR(.text) + SIZEOF(.text));")
+    if gp is not None:
+        last = ".bss" if ".bss" in sec else ".sbss"
+        ld.append(f"PROVIDE(_gp = 0x{gp:x} + 0x7ff0); PROVIDE(_end = ADDR({last}) + SIZEOF({last}));")
     ldp = odir / "link.ld"
     ldp.write_text("\n".join(ld) + "\n")
     elf_path = odir / f"{name}.elf"
-    run(["mipsel-linux-gnu-ld", "-EL", "--emit-relocs", "-T", ldp, "-o", elf_path, *[o for o, _ in objs]])
+    run(["mipsel-linux-gnu-ld", "-EL", "--emit-relocs", "--no-check-sections", "-T", ldp, "-o", elf_path, *[o for o, _ in objs]])
     linked = Elf(elf_path.read_bytes())
     # unit ranges from the symbol-free layout: sizes of each object's .text, in order
     ranges, pos = [], 0
-    for o, label in objs:
+    for (o, label), u in zip(objs, mod["units"]):
         sz = Elf(Path(o).read_bytes()).sec.get(".text", {}).get("size", 0)
-        if mod.get("align"):
-            pos = (pos + mod["align"] - 1) & -mod["align"]
+        ua = u.get("align", align)
+        if ua:
+            pos = (pos + ua - 1) & -ua
         ranges.append((pos, pos + sz, label))
         pos += sz
     return linked, ranges
