@@ -122,10 +122,10 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     ShardQword colors[3];
     ShardVec normal;
     void *ch;
+    s16(*normals)[3];
     ShardQword *p, *q, *r, *pkt;
     OmdPrimH *group, *otherGroup;
     ShardTriangle *tri, *overlay;
-    s16(*normals)[3];
     ShardVec *projected;
     float *depth;
     void *vertices;
@@ -212,8 +212,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
         __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
         VU0_CTC2(21, unit);
     }
-    VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
-    __asm__ volatile("lqc2 $vf25, 0(%0)\n\tlqc2 $vf12, 0(%1)\n\tlqc2 $vf19, 0(%2)"
+    __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0\n\tlqc2 $vf25, 0(%0)\n\tlqc2 $vf12, 0(%1)\n\tlqc2 $vf19, 0(%2)"
                      :
                      : "r"(bias), "r"(scale), "r"(shift)
                      : "memory");
