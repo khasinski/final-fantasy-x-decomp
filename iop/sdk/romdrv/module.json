@@ -1,0 +1,20 @@
+{
+  "module": "ROMDRV",
+  "align": 16,
+  "units": [
+    {"src": "romdrv.c"},
+    {"src": "tables.S"}
+  ],
+  "names": {
+    "romdrv_exp_0": "romdrv_init",
+    "romdrv_exp_4": "romAddDevice",
+    "romdrv_exp_5": "romDelDevice",
+    "loadcore_6": "RegisterLibraryEntries",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr",
+    "sysclib_12": "memcpy",
+    "sysclib_14": "memset",
+    "ioman_20": "AddDrv",
+    "ioman_21": "DelDrv"
+  }
+}

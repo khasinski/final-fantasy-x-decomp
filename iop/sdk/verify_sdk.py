@@ -185,8 +185,32 @@ def gen_tables(name: str, start: int, names: dict[str, str], end: int | None = N
 
 # ---------------------------------------------------------------- build
 
+def hi16_ok(obj) -> bool:
+    """Every R_MIPS_HI16 must sit on a lui."""
+    e = Elf(Path(obj).read_bytes())
+    for n, sec in e.sec.items():
+        if sec["type"] == 9:
+            tgt = e.order[sec["info"]]
+            for off, t in e.relocs(tgt):
+                if t == 5 and struct.unpack_from("<I", e.bytes(tgt), off)[0] >> 26 != 0x0F:
+                    return False
+    return True
+
+
 def assemble(src, obj):
-    run([IOP_AS, *ASFLAGS, src, "-o", obj])
+    # Our gas 2.9.1 build with -g sometimes corrupts the lui of a relaxed `lw reg,sym(reg)` macro (the word gets
+    # the opcode of the load). It depends on the heap layout, which the length of the output path changes.
+    # Detect it and assemble again under a longer name.
+    obj = Path(obj)
+    for pad in range(16):
+        tmp = obj.with_name(obj.stem + "_" * pad + ".o")
+        run([IOP_AS, *ASFLAGS, src, "-o", tmp])
+        if hi16_ok(tmp):
+            break
+    else:
+        raise SystemExit(f"{src}: gas keeps corrupting a lui")
+    if tmp != obj:
+        os.replace(tmp, obj)
     # gas 2.9.1 writes a local symbol after sh_info; objcopy rewrites the symbol table for modern ld
     run(["mipsel-linux-gnu-objcopy", obj, obj])
 
