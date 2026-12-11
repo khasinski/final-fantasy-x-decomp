@@ -108,6 +108,11 @@ typedef struct {
 } RotationNodeInit;
 
 typedef struct {
+    SceneVectorNode *object;
+    P6Node *parent;
+} VectorNodeInit;
+
+typedef struct {
     ComponentTransformNode *object;
     P6Node *parent;
     ComponentTransformNode *componentData;
@@ -254,15 +259,15 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.head.b1.p0 = p5600;
         work.head.b1.b5 = D_01B00F6C;
         func_01B182B8(m);
-        work.head.p.p0 = &D_01B00FF0;
-        work.head.p.p4 = &D_01B00F90;
+        ((VectorNodeInit *)m)->object = &D_01B00FF0;
+        ((VectorNodeInit *)m)->parent = &D_01B00F90;
         func_01B16A10(m);
         D_01B00FF0.vector[0] = 0.0f;
         D_01B00FF0.vector[1] = 0.0f;
-        D_01B00FF0.vector[3] = 1.0f;
         D_01B00FF0.vector[2] = 0.0f;
-        work.head.p.p0 = &D_01B01020;
-        m->p.p4 = &D_01B00F90;
+        D_01B00FF0.vector[3] = 1.0f;
+        ((VectorNodeInit *)m)->object = &D_01B01020;
+        ((VectorNodeInit *)m)->parent = &D_01B00F90;
         func_01B16A10(m);
         work.head.p.p0 = p4af0;
         m->p.p4 = &D_01B01020.vector[0];
