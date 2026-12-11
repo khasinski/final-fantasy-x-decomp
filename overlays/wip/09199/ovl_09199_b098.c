@@ -176,7 +176,12 @@ void func_01B0B098(ArgB098 *s0)
     void *mB0;
     void *mB4;
     /* DEBT(FAKE): This WIP uses fixed registers, empty assembly barriers and
-     * volatile accesses to reproduce the retail instruction schedule. */
+     * volatile accesses to reproduce the retail instruction schedule.
+     * Remaining LEV 12: every &D_01B05300 that is copied into a pinned register ($4/$5) is emitted as one
+     * movsi of the symbol (an unsplittable `la`), while retail has the split lui/addiu pair that reload
+     * produces when it rematerializes the spilled p5300 pseudo. Dropping the pin in state 101 alone
+     * (plain `m70.setTarget.object = p5300`) matches that site; in states 105/106 the pair is then placed
+     * right before the late message store, so the stores around it need reordering too. */
     SceneTranslation *p71d0 = D_01B071D0;
     SceneEffectNode *p7420 = &D_01B07330.position;
     TargetGroup *p5440 = &D_01B05440;
