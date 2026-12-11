@@ -127,7 +127,7 @@ static inline void draw_emitter(P6Iter *it)
     TrailAttachment *trail;
     Animation *animation;
     float opacity;
-    int i, count;
+    int i, j, count;
     P6Vec *p, *v;
     FrameState *state;
 
@@ -191,21 +191,22 @@ static inline void draw_emitter(P6Iter *it)
         e->cooldown--;
     if (e->cooldown <= 0) {
         count = (func_001ACEA0() & 3) + 1;
-        for (i = 0; i < count; i++) {
-            int index = e->cursor & 63;
-            state[index].timer = state[index].frame = 0;
-            func_002DD0B0(&p[index], &position);
+        for (j = 0; j < count; j++) {
+            i = e->cursor;
+            i &= 63;
+            state[i].timer = state[i].frame = 0;
+            func_002DD0B0(&p[i], &position);
             if (e->directional) {
-                func_002DD068(&v[index], trail->transform[3], -((func_001ACED8() - 0.99f) * 5.0f + 3.0f));
-                v[index].x += (func_001ACED8() - 1.49f) * 3.0f;
-                v[index].y += (func_001ACED8() - 1.49f) * 3.0f;
-                v[index].z += (func_001ACED8() - 1.49f) * 3.0f;
+                func_002DD068(&v[i], trail->transform[3], -((func_001ACED8() - 0.99f) * 5.0f + 3.0f));
+                v[i].x += (func_001ACED8() - 1.49f) * 3.0f;
+                v[i].y += (func_001ACED8() - 1.49f) * 3.0f;
+                v[i].z += (func_001ACED8() - 1.49f) * 3.0f;
             } else {
-                v[index].x = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
-                v[index].z = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
-                v[index].y = -((func_001ACED8() - 0.99f) * 8.0f + 1.0f);
+                v[i].x = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
+                v[i].z = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
+                v[i].y = -((func_001ACED8() - 0.99f) * 8.0f + 1.0f);
             }
-            v[index].w = opacity;
+            v[i].w = opacity;
             e->cooldown = 1;
             e->cursor++;
         }
@@ -226,10 +227,10 @@ static inline void draw_emitter(P6Iter *it)
     spriteDraw.matrix = spriteDraw.secondMatrix = matrices.projected;
     spriteDraw.field18 = 0;
     spriteDraw.packet = D_01B00048;
-    count = e->cursor;
-    if (count > 64)
-        count = 64;
-    for (i = count; i > 0; i--, p++, v++, state++) {
+    i = e->cursor;
+    if (i > 64)
+        i = 64;
+    for (; i > 0; i--, p++, v++, state++) {
         spriteDraw.color.channel[3] = (int)(v->w * 255.0f);
         if (!spriteDraw.color.channel[3])
             continue;
