@@ -722,6 +722,7 @@ int UPDATE_FORMATION_SCENE(void)
         if (!SCENE_STORM_STARTED) {
             float zero = 0;
             int i;
+            float *n;
             SCENE_STORM_STARTED = 1;
             SCENE_RESET_SPRITES();
             formationCenter[1] = -1000;
@@ -730,9 +731,8 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(SCENE_FORMATION_EFFECT);
             resetParticle(SCENE_FORMATION_PARTICLES);
             SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
-            for (i = 0; i < 3; i++) {
+            for (i = 0, n = SCENE_STORM_DIRS[0]; i < 3; i++, n += 4) {
                 Actor *a = &SCENE_PARTY[i];
-                float *n = SCENE_STORM_DIRS[i];
                 float x, y, z;
                 Position *path;
                 n[3] = zero;
