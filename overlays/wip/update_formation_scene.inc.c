@@ -1109,9 +1109,7 @@ int UPDATE_FORMATION_SCENE(void)
             yiRenderEnable(4);
             yiRenderEnable(16);
             func_00173650(SCENE_BACK_COLOR);
-            formationCenter[1] = 0;
-            formationCenter[0] = 0;
-            formationCenter[2] = 0;
+            formationCenter[1] = formationCenter[2] = formationCenter[0] = 0;
             a = SCENE_TARGETS;
             SCENE_REFRESH_ACTORS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
             for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++) {
