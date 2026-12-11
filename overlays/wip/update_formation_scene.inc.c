@@ -1091,12 +1091,15 @@ int UPDATE_FORMATION_SCENE(void)
             formationCenter[3] = 1;
             SCENE_SET_CENTER(formationCenter, 0);
 #ifdef SCENE_SHORT_OPENING
-            for (i = 0; i < SCENE_ACTOR_COUNT; i++) {
+            {
+                Actor *a = SCENE_TARGETS;
 #ifdef SCENE_MODEL_PARTS
-                SCENE_TARGETS[i].scaledRadius = SCENE_TARGETS[i].radius * 0.5f;
+                float k = 0.5f;
 #else
-                SCENE_TARGETS[i].scaledRadius = SCENE_TARGETS[i].radius * (1.0f / 3.0f);
+                float k = 1.0f / 3.0f;
 #endif
+                for (i = 0; i < SCENE_ACTOR_COUNT; i++, a++)
+                    a->scaledRadius = a->radius * k;
             }
             SCENE_PREPARE_ACTORS(SCENE_PARTY, 3);
             SCENE_PREPARE_ACTORS(SCENE_TARGETS, SCENE_ACTOR_COUNT);
@@ -1125,8 +1128,8 @@ int UPDATE_FORMATION_SCENE(void)
             if (SCENE_BURST_FRAME == 5)
                 op_oef2_se_on(SCENE_BURST_SOUND, 64, 256);
     #endif
-            /* DEBT(TYPE): retail re-reads the counter with lhu here and sign-extends by hand for frame */
-            if (*(u16 *)&SCENE_BURST_FRAME == delay) {
+            /* DEBT(TYPE): retail re-reads the counter with lhu here and sign-extends it by hand */
+            if ((s16)*(u16 *)&SCENE_BURST_FRAME == delay) {
                 func_002DD0B0(SCENE_BURST_POSITIONS[0], formationCenter);
                 func_002DD0B0(SCENE_BURST_POSITIONS[1], formationCenter);
                 SCENE_BURST_POSITIONS[0][1] -= 2000;
