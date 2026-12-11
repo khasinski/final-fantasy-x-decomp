@@ -523,7 +523,8 @@ again:
 #ifdef SCENE_09196
             list = listCharacters(11, &count);
             for (i = 0; i < count; i++) {
-                visible(list[i], 0);
+                visible(*list, 0);
+                list++;
             }
 #else
             list = listCharacters(16, &count);
