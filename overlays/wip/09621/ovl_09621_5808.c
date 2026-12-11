@@ -121,7 +121,7 @@ typedef union {
 extern u8 D_01B00BB0[], D_01B00BD0[], D_01B00BF0[], D_01B00970[], D_01B00910[], D_01B00940[], D_01B008E0[],
     D_01B007C8[], D_01B00CE0;
 extern Blur D_01B00C60;
-extern void *D_01B17EB4;
+extern AnimationPrograms *D_01B17EB4;
 extern void *D_01B17EB8;
 extern u8 D_01B17E88[];
 extern float D_01B17E80;
@@ -183,12 +183,14 @@ extern void func_01B16B40(void *);
     func_01B0A6C8(p); \
 }
 
-static __inline__ void start_effect(AnimationNodeInit *e, AnimationNode *object, ComponentTransformNode *transform, int index)
+/* f and e are the same message: the original stores the transform and resource through the frame
+   and the rest through the message pointer. */
+static __inline__ void start_effect(AnimationNodeInit *f, AnimationNodeInit *e, AnimationNode *object, ComponentTransformNode *transform, int index)
 {
     e->object = object;
     e->parent = D_01B00BF0;
-    e->transform = transform;
-    e->resource = D_01B17EB4;
+    f->transform = transform;
+    f->resource = D_01B17EB4;
     e->data = D_01B17E88;
     e->index = index;
 }
@@ -428,7 +430,7 @@ again:
         p->transform.rotation = D_01B00940;
         a.transform.scale = &w->flareScale;
         func_01B12B10(p);
-        start_effect(&p->effect, (AnimationNode *)&w->effect, &w->flareTransform, 3);
+        start_effect(&a.effect, &p->effect, (AnimationNode *)&w->effect, &w->flareTransform, 3);
         func_01B15AE8(p);
 
         w->delay = 50;
