@@ -907,8 +907,12 @@ next_chr:
         {
             Msg70 *a = &m70;
             /* DEBT(ORDER): Materialize the scalar message address for the zero-value EAE0 call. */
-            __asm__("" : "+r"(a));
-            func_01B0EAE0(&a->cameraValue);
+            /* DEBT(ORDER): The do-while(0) scope keeps the call in its own block, which orders the
+             * value store before the object store as in retail. */
+            do {
+                __asm__("" : "+r"(a));
+                func_01B0EAE0(&a->cameraValue);
+            } while (0);
         }
         f80 = p71d0[1].translation;
         func_002DD0B0(f80, p6df0 + 0x20);
