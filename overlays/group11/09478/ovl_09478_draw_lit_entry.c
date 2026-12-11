@@ -113,7 +113,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     float scale;
     int opacity;
     int bank = 0;
-    int j, k, info, cnt, left, next;
+    int j, k, left, info, cnt, next;
     Submesh *sub;
     Group *grp;
     Triangle *tri;
@@ -150,8 +150,8 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
 
     scale = 1.0f / 4096.0f;
     ch = func_002DB6D8(2);
-    cnt = 0;
     info = 0;
+    cnt = 0;
     func_01B0A440(screen, camera);
     func_01B0A5F0(lighting);
     full = 128;
@@ -161,7 +161,10 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     st[3] = 0.0f;
     {
         /* DEBT(REG): retail builds I = 255.0f in a3. */
-        register u32 unit __asm__("$7") = 0x437F0000;
+        register u32 unit __asm__("$7");
+
+        /* DEBT(ORDER): keeps the lui after the stores around it. */
+        __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
         VU0_CTC2(21, unit);
     }
     {
@@ -171,7 +174,10 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     }
     VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
     LOAD_ROWS(13, 14, 15, 16, light);
-    color[0] = color[1] = color[2] = color[3] = 128.0f;
+    color[0] = 128.0f;
+    color[1] = 128.0f;
+    color[2] = 128.0f;
+    color[3] = 128.0f;
     VU0_LQC2(19, 0, color);
 
     pkt = (Qword *)0x70000100;

@@ -853,5 +853,32 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09478_draw_lit_entry.c",
+    "containers": [
+      9478
+    ],
+    "text_start": "0x01B05138",
+    "text_end": "0x01B05A38",
+    "functions": 1,
+    "discovered_code_bytes": 2304,
+    "syms": {
+      "func_01B050F8": "0x01B050F8",
+      "func_01B0A440": "0x01B0A440",
+      "func_01B0A5F0": "0x01B0A5F0"
+    },
+    "container_layouts": [
+      {
+        "cid": 9478,
+        "text_start": "0x01B05138",
+        "text_end": "0x01B05A38",
+        "syms": {
+          "func_01B050F8": "0x01B050F8",
+          "func_01B0A440": "0x01B0A440",
+          "func_01B0A5F0": "0x01B0A5F0"
+        }
+      }
+    ]
   }
 ]
