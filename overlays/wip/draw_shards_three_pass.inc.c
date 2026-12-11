@@ -107,10 +107,10 @@ extern void PROJECT_VERTICES(void *, void *, void *, int);
     p += 2;                                                                                        \
     CORNER_XYZ(vf, depth[tri->vertex[k]])
 
+/* DEBT(REG): retail copies every colour quadword through a3. */
 static inline void copy_qword(void *dst, void *src)
 {
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
 }
 
 void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix normalMatrix, u64 secondTexture,
