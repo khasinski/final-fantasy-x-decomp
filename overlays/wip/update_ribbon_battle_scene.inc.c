@@ -16,6 +16,18 @@ typedef struct {
     VecF v20;
 } NodeF;
 
+typedef union {
+    float f[4];
+    s32 w[4];
+    u_long128 q;
+} VecU;
+
+/* Global scene object: an effect node whose vector at 0x20 is read as floats, integers or a quadword. */
+typedef struct {
+    u8 pad00[0x20];
+    VecU v20;
+} Obj;
+
 /* Rotation/spin node: the vector at 0x20 holds integer angles. */
 typedef struct {
     u8 pad00[0x20];
@@ -91,6 +103,7 @@ typedef struct {
 typedef struct {
     u8 pad00[0x2C];
     u32 flags;
+    u8 pad30[0x38 - 0x30];
 } Effect;
 
 typedef struct {
@@ -113,22 +126,21 @@ extern void *indexValue __asm__("D_01B00734");
 extern s32 character __asm__(SYM_character);
 extern u8 resource[] __asm__(SYM_resource);
 extern u8 p8[] __asm__("D_01B008F0");
-extern NodeF pc __asm__("D_01B00860");
+extern Obj pc __asm__("D_01B00860");
 extern u8 child[] __asm__("D_01B02840");
-extern Effect effect __asm__("D_01B02B38");
 extern float position[4] __asm__("D_01B00BC0");
-extern Effect opening __asm__("D_01B02A20");
+extern Effect effects[10] __asm__("D_01B02A20");
 extern u8 openingPosition[] __asm__("D_01B026F0");
-extern NodeF openingOffset __asm__("D_01B02690");
+extern Obj openingOffset __asm__("D_01B02690");
 extern s32 actors[2] __asm__(SYM_actors);
 extern s32 leadActor __asm__(SYM_leadActor);
 extern s32 soundOwner __asm__("D_01B00730");
-extern NodeF sourceNode __asm__("D_01B02420");
-extern NodeF offsetRoot __asm__("D_01B01F90");
-extern NodeI spinRoot __asm__("D_01B01FF0");
+extern Obj sourceNode __asm__("D_01B02420");
+extern Obj offsetRoot __asm__("D_01B01F90");
+extern Obj spinRoot __asm__("D_01B01FF0");
 extern LinkRoot linkARoot __asm__("D_01B01F50");
 extern Mesh linkBRoot __asm__("D_01B02020");
-extern NodeI cameraRotation __asm__("D_01B02480");
+extern Obj cameraRotation __asm__("D_01B02480");
 extern u8 orgMatrix[] __asm__("D_01B024D0");
 extern u8 camera[] __asm__("D_01B01230");
 extern u8 cameraBase[] __asm__("D_01B02600");
@@ -141,18 +153,10 @@ extern float initialPosition[4] __asm__("D_01B00E00");
 extern float leadPosition[4] __asm__("D_01B020F0");
 extern u8 burstModel[] __asm__("D_01B010E0");
 extern u8 burstModelAlt[] __asm__("D_01B00F90");
-extern Effect effect2 __asm__("D_01B02A58");
-extern Effect effect3 __asm__("D_01B02A90");
-extern Effect effect4 __asm__("D_01B02B00");
-extern Effect effect5 __asm__("D_01B02AC8");
-extern Effect effect6 __asm__("D_01B02B70");
-extern Effect effect7 __asm__("D_01B02BA8");
-extern Effect effect8 __asm__("D_01B02BE0");
-extern Effect effect9 __asm__("D_01B02C18");
 extern u8 emitterManager[] __asm__(SYM_emitterManager);
 extern u8 emitterTable[] __asm__(SYM_emitterTable);
 extern void *emitterResource __asm__(SYM_emitterResource);
-extern NodeF roots[2] __asm__("D_01B01D00");
+extern Obj roots[2] __asm__("D_01B01D00");
 extern u8 linksA[2][64] __asm__("D_01B01C50");
 extern u8 linksB[2][64] __asm__("D_01B01EB0");
 extern u8 ribbons[2][60] __asm__("D_01B01BD0");
@@ -298,7 +302,7 @@ again:
         goto again;
 
     case 100:
-        START_EFFECT(opening, openingPosition, 1);
+        START_EFFECT(effects[0], openingPosition, 1);
         w->frame = 0;
         w->state++;
         break;
@@ -328,9 +332,9 @@ again:
         while (poll(2)) {
         }
 #ifdef SCENE_09196
-        START_EFFECT(effect6, p8, 6);
+        START_EFFECT(effects[6], p8, 6);
 #else
-        START_EFFECT(effect6, w->transform, 6);
+        START_EFFECT(effects[6], w->transform, 6);
 #endif
         phase = 90;
         w->state++;
@@ -489,9 +493,9 @@ again:
             MAKE_EMITTER(&w->emitter, w->transform, 1);
             while (poll(2)) {
             }
-            START_EFFECT(effect7, w->transform, 7);
+            START_EFFECT(effects[7], w->transform, 7);
             cue(getResource(indexValue, 6, 8), 0, 2);
-            START_EFFECT(effect2, w->transform, 2);
+            START_EFFECT(effects[1], w->transform, 2);
             phase = 100;
             w->state++;
         }
@@ -539,7 +543,7 @@ again:
                 m68[0] = &w->emitter;
                 stopEmitter(m68);
             }
-            START_EFFECT(effect3, w->transform, 3);
+            START_EFFECT(effects[2], w->transform, 3);
             w->phaseTime = 0.0f;
             w->state = 40;
         }
@@ -634,10 +638,10 @@ again:
             MAKE_EMITTER(&w->emitter, w->transform, 3);
             w->count = 8;
             w->phaseTime = 0.0f;
-            START_EFFECT(effect5, w->transform, 5);
+            START_EFFECT(effects[3], w->transform, 5);
             while (poll(2)) {
             }
-            START_EFFECT(effect8, w->transform, 8);
+            START_EFFECT(effects[8], w->transform, 8);
             cue(getResource(indexValue, 6, 9), 1, 2);
             w->frame = 0;
             w->state++;
@@ -762,10 +766,10 @@ again:
         motion(leadActor, 1, 177);
         blend(leadActor, 0);
         w->frame = 0;
-        START_EFFECT(effect4, w->transform, 4);
+        START_EFFECT(effects[4], w->transform, 4);
         while (poll(2)) {
         }
-        START_EFFECT(effect9, w->transform, 9);
+        START_EFFECT(effects[9], w->transform, 9);
         cue(getResource(indexValue, 6, 0), 0, 2);
         sound(soundOwner, 12, 12, 2);
         w->phaseTime = 0.0f;
@@ -803,7 +807,7 @@ again:
         blend(model, 0);
         while (poll(2)) {
         }
-        START_EFFECT(effect, p8, 0);
+        START_EFFECT(effects[5], p8, 0);
         w->frame = 0;
         w->state = 80;
         break;
