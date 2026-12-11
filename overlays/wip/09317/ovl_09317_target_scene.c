@@ -334,15 +334,23 @@ again:
         w->frame = 0;
         w->state++;
         break;
-    case 21:
+    case 21: {
+        Transform *pos, *color;
+        Emitter *e;
+        void *model, *effect;
         if ((s32)w->frame < 5)
             break;
-        call_func_01B097E8(&D_01B011E0[0], D_01B009A8);
-        D_01B011E0[0].v[0] = D_01B011E0[0].v[1] = D_01B011E0[0].v[2] = 1.f;
-        D_01B011E0[0].v[3] = .08f;
-        call_func_01B0A970(&D_01B01420[0], D_01B009A8, D_01B00780, &D_01B011E0[3], D_01B00FB0, &D_01B011E0[0]);
-        D_01B01420[0].active = 1;
-        start_effect(D_01B01C00, D_01B009C8, &D_01B01420[0], D_01B0EE9C, D_01B0EE70, 1);
+        pos = &D_01B011E0[3];
+        color = &D_01B011E0[0];
+        e = &D_01B01420[0];
+        model = D_01B00FB0;
+        effect = D_01B01C00;
+        call_func_01B097E8(color, D_01B009A8);
+        color->v[0] = color->v[1] = color->v[2] = 1.f;
+        color->v[3] = .08f;
+        call_func_01B0A970(e, D_01B009A8, D_01B00780, pos, model, color);
+        e->active = 1;
+        start_effect(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 1);
         for (i = 0; i < w->count; i++) {
             set_motion(w->selected[i], 72, 73);
             shake(w->selected[i], 20.f, .065f, .25f, 1, .4f);
@@ -351,6 +359,7 @@ again:
         quake(D_01B00F78, 0, 1.f, .3f, 10.f, 20.f, 1);
         w->state++;
         break;
+    }
     case 22:
         w->state = 30;
         goto again;
