@@ -532,8 +532,6 @@ retry:
                 func_01B19040(message);
             }
             D_01B09BE8.state = 50;
-            /* DEBT(ORDER): Keep the scene phase store ahead of resetting this controller's frame counter. */
-            __asm__("" : : : "memory");
             s4->stateFrames = 0;
             s4->state++;
             /* fallthrough */
