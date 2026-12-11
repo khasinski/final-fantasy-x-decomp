@@ -259,7 +259,7 @@ again:
     switch (w->state) {
     case 0: {
         int count;
-        int j;
+        int i, j;
         u8 *list;
         Transform *pos;
         pos = &D_01B011E0[3];
