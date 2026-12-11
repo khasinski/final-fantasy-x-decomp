@@ -214,9 +214,7 @@ again:
         D_01B00B28[0].flags |= 6;
         play_sound(&D_01B00B28[0], 0);
         call_func_01B071C0(&D_01B011B0, D_01B00B08);
-        D_01B011B0.currentColor[1] = D_01B011B0.currentColor[2] = D_01B011B0.currentColor[3] =
-            D_01B011B0.targetColor[0] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] =
-                D_01B011B0.targetColor[3] = D_01B011B0.currentColor[0] = 1;
+        D_01B011B0.currentColor[0] = D_01B011B0.currentColor[1] = D_01B011B0.currentColor[2] = D_01B011B0.currentColor[3] = D_01B011B0.targetColor[0] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] = D_01B011B0.targetColor[3] = 1;
         call_func_01B02B40(&D_01B01150, D_01B00B08);
         s->state = 10;
         /* fall through */
@@ -231,9 +229,7 @@ again:
     case 41:
         if (s->frame < 10)
             break;
-        D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] = D_01B011B0.targetAmbient[0] =
-            D_01B011B0.targetAmbient[1] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[3] =
-                D_01B011B0.targetColor[0] = 0;
+        D_01B011B0.targetColor[0] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] = D_01B011B0.targetAmbient[0] = D_01B011B0.targetAmbient[1] = D_01B011B0.targetAmbient[2] = D_01B011B0.targetAmbient[3] = 0;
         fade_light(&D_01B011B0, 0, 0.05f);
         {
             TargetGroup *group = &D_01B00C10;
@@ -263,21 +259,26 @@ again:
             MsSetChrVisible(s->hidden[i], 0);
         s->state = 20;
         goto again;
-    case 20:
+    case 20: {
+        VectorNode *scale = &D_01B012B0[1];
+        PositionNode *position = &D_01B01270;
+        ComponentTransformNode *transform = &D_01B01310;
+        AnimationNode *particles = &D_01B01460[1];
         call_func_01B08348(&D_01B01270, D_01B00AE8, &D_01B012B0[0]);
         D_01B01270.offset[0] = 0;
         D_01B01270.offset[1] = -10;
         D_01B01270.offset[2] = 0;
-        call_func_01B07E78(&D_01B012B0[1], D_01B00AE8);
-        D_01B012B0[1].value[0] = D_01B012B0[1].value[1] = D_01B012B0[1].value[2] = 1;
-        D_01B012B0[1].value[3] = 0.56f;
-        start_transform(&D_01B01310, D_01B00AE8, &D_01B008C0, &D_01B01270, D_01B00890, &D_01B012B0[1]);
-        start_particles(&D_01B01460[1], D_01B00B08, &D_01B01310, D_01B0DBFC, D_01B0DBD0, 1);
+        call_func_01B07E78(scale, D_01B00AE8);
+        scale->value[0] = scale->value[1] = scale->value[2] = 1;
+        scale->value[3] = 0.56f;
+        start_transform(&D_01B01310, D_01B00AE8, &D_01B008C0, &D_01B01270, D_01B00890, scale);
+        start_particles(particles, D_01B00B08, &D_01B01310, D_01B0DBFC, D_01B0DBD0, 1);
         start_sound(&D_01B00B28[1], D_01B00AE8, &D_01B01310, D_01B00830, D_01B00708, 2);
         play_sound(&D_01B00B28[1], 0);
         s->frame = 0;
         s->state++;
         break;
+    }
     case 21:
         if (s->frame >= 122) {
             s->state = 30;
