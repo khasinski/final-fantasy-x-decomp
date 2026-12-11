@@ -23,5 +23,9 @@ Uninitialised non-static globals are commons: the linker puts them after every u
 when larger than 8 bytes), and the ones of at most 8 bytes in `.sbss` even though the code is `-G0`
 (LOADFILE's `heap_last_*`). A variable that has to land there must not be `static`.
 
+The kernel's LOADCORE is linked differently: its `.bss` is not padded between objects, so its `module.json`
+has `"bss_align": 4`. It also uses the symbols of Sony's link script, which the verifier's link script provides
+for every module: `_ftext`, `_etext`, `_end` and `_gp` (start of `.sbss`/`.bss` + 0x7ff0).
+
 The `.data` section starts with an SDK build tag such as `"PsIIeesync  2340"`. The `ModuleInfo` record that
 the IOP loader reads, `{name, version}`, is defined in C.

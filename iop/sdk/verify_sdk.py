@@ -241,12 +241,21 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     for n in (".rodata", ".data"):
         if n in sec:
             ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{p}{o}({n})" for p, o in objp) + " . = ALIGN(16); }")
+    # the kernel's LOADCORE does not pad its .bss between objects ("bss_align": 4)
+    ba = mod.get("bss_align")
+    bpad = (lambda p: f". = ALIGN({ba}); ") if ba else (lambda p: p)
     if ".sbss" in sec:
         ld.append(f"  .sbss 0x{sec['.sbss']:x} : {{ " + " ".join(f"{o}(.sbss .scommon)" for o, _ in objs) + " }")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{p}{o}(.sbss .bss .scommon)" for p, o in objp) + f" {pad}*(COMMON) }}")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{bpad(p)}{o}(.sbss .bss .scommon)" for p, o in objp) + f" {bpad(pad)}*(COMMON) }}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
+    # the symbols of Sony's link script, for the kernel modules that use them (LOADCORE)
+    gp = sec.get(".sbss", sec.get(".bss"))
+    ld.append("PROVIDE(_ftext = ADDR(.text)); PROVIDE(_etext = ADDR(.text) + SIZEOF(.text));")
+    if gp is not None:
+        last = ".bss" if ".bss" in sec else ".sbss"
+        ld.append(f"PROVIDE(_gp = 0x{gp:x} + 0x7ff0); PROVIDE(_end = ADDR({last}) + SIZEOF({last}));")
     ldp = odir / "link.ld"
     ldp.write_text("\n".join(ld) + "\n")
     elf_path = odir / f"{name}.elf"
