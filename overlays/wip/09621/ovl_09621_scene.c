@@ -137,6 +137,16 @@ extern void func_01B15B38(void *);
 extern void func_01B15C40(void *);
 extern void func_01B16B40(void *);
 
+static __inline__ void start_effect(SceneAnimationInit *e, SceneAnimation *object, ComponentTransformNode *transform, int index)
+{
+    e->object = object;
+    e->parent = D_01B00BF0;
+    e->transform = transform;
+    e->resource = D_01B17EB4;
+    e->data = D_01B17E88;
+    e->index = index;
+}
+
 void func_01B07890(Task *task)
 {
     Vec v;
@@ -195,13 +205,9 @@ again:
         p->transform.componentData = D_01B00970;
         a.transform.position = &w->positionNode;
         func_01B12B10(&p->transform);
-        a.effect.resource = D_01B17EB4;
-        a.effect.object = &w->effects[2];
-        p->effect.parent = D_01B00BF0;
-        a.effect.transform = &w->transforms[3];
-        p->effect.data = D_01B17E88;
-        p->effect.index = 2;
+        start_effect(&p->effect, &w->effects[2], &w->transforms[3], 2);
         func_01B15AE8(&p->effect);
+
         a.resource.resource = D_01B0070C;
         p->resource.parent = D_01B00BB0;
         a.resource.target = &w->positionNode;
@@ -248,13 +254,9 @@ again:
         a.transform.object = &w->transforms[1];
         func_01B12B10(&p->transform);
         w->transforms[1].state = w->transforms[0].state;
-        a.effect.object = &w->effects[0];
-        a.effect.transform = &w->transforms[1];
-        p->effect.parent = D_01B00BF0;
-        p->effect.data = D_01B17E88;
-        a.effect.resource = D_01B17EB4;
-        p->effect.index = 1;
+        start_effect(&p->effect, &w->effects[0], &w->transforms[1], 1);
         func_01B15AE8(&p->effect);
+
         p->ramp.value = 1.0f;
         a.ramp.object = &w->actor;
         p->ramp.duration = 10;
@@ -342,13 +344,7 @@ again:
         a.transform.rotation = &w->rotation;
         a.transform.scale = &w->endScale;
         func_01B12B10(&p->transform);
-        a.effect.resource = D_01B17EB4;
-        a.effect.object = &w->effects[1];
-        p->effect.parent = D_01B00BF0;
-        a.effect.transform = &w->transforms[2];
-        p->effect.data = D_01B17E88;
-        p->effect.index = 10;
-
+        start_effect(&p->effect, &w->effects[1], &w->transforms[2], 10);
         func_01B15AE8(&p->effect);
         a.pulse.target = w->pulseTarget;
         p->pulse.initialY = 3.0f;
@@ -382,13 +378,9 @@ again:
             {
                 Args *p = &a;
 
-                a.effect.object = &w->effects[2];
-                p->effect.parent = D_01B00BF0;
-                p->effect.data = D_01B17E88;
-                a.effect.transform = &w->transforms[3];
-                a.effect.resource = D_01B17EB4;
-                p->effect.index = 11;
+                start_effect(&p->effect, &w->effects[2], &w->transforms[3], 11);
                 func_01B15AE8(&p->effect);
+
             }
             w->stage++;
         }
@@ -462,13 +454,9 @@ again:
         func_01B15B38(&release7);
         count = 0;
         start = w->start;
-        a.effect.object = &w->effects[1];
-        p->effect.parent = D_01B00BF0;
-        a.effect.transform = &w->transforms[2];
-        a.effect.resource = D_01B17EB4;
-        p->effect.data = D_01B17E88;
-        p->effect.index = 9;
+        start_effect(&p->effect, &w->effects[1], &w->transforms[2], 9);
         func_01B15AE8(&p->effect);
+
         func_002DD0B0(start, w->tracking.position);
         center = v;
         func_002DD0B0(a.v[2], D_01B00900);
