@@ -73,94 +73,179 @@ extern void func_01B1A2D0(void *, void *), func_01B1AFD8(void *, void *, void *,
     func_01B1C758(void *, void *, void *, void *), func_01B1CC08(void *, void *),
     func_01B1DC80(void *, void *, void *, void *, void *);
 #define FIELD(type, p, off) (*(type *)((u8 *)(p) + (off)))
+
+typedef struct {
+    void *object;
+    void *parent;
+    int targetSelector;
+    u8 flags;
+} SceneInitMsg;
+
+typedef struct {
+    void *object;
+    void *parent;
+    int targetSelector;
+    void *context;
+    u8 flags;
+} GroupInitMsg;
+
+typedef struct {
+    void *fade;
+    void *parent;
+    float rate;
+    float end;
+} FadeMsg;
+
+static __inline__ void start_scene(void *object, void *parent)
+{
+    SceneInitMsg m;
+    m.parent = parent;
+    m.object = object;
+    m.targetSelector = D_01B00730;
+    m.flags = 0;
+    func_01B22798(&m);
+}
+
+static __inline__ void start_group(void *object, void *parent)
+{
+    GroupInitMsg m;
+    m.parent = parent;
+    m.object = object;
+    m.targetSelector = D_01B00730;
+    m.context = 0;
+    m.flags = 0;
+    func_01B211E8(&m);
+}
+
+#define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
+#define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
+
+DEF_CALL2(func_01B1ECC0)
+DEF_CALL2(func_01B2B3F0)
+DEF_CALL1(func_01B1EF20)
+DEF_CALL1(func_01B1ED28)
+DEF_CALL1(func_01B213C8)
+DEF_CALL1(func_01B212F8)
+DEF_CALL1(func_01B22940)
+DEF_CALL1(func_01B22838)
+DEF_CALL1(func_01B2CCF0)
+
+static __inline__ void call_func_01B25538(void *a, void *b)
+{
+    void *m[2];
+    m[1] = b;
+    m[0] = a;
+    func_01B25538(m);
+}
+
+static __inline__ void call_func_01B266C0(void *a, void *b, void *c, void *d)
+{
+    void *m[4];
+    m[0] = a;
+    m[2] = c;
+    m[3] = d;
+    m[1] = b;
+    func_01B266C0(m);
+}
+
+static __inline__ void call_func_01B2B428(void *a, void *b, void *c, void *d, void *e, void *f)
+{
+    void *m[6];
+    m[1] = b;
+    m[2] = c;
+    m[3] = d;
+    m[4] = e;
+    m[0] = a;
+    m[5] = f;
+    func_01B2B428(m);
+}
+
+static __inline__ void fade_in(u8 *fade, float rate, float value)
+{
+    FadeMsg m;
+    FIELD(float, fade, 0x6c) = value;
+    FIELD(float, fade, 0x68) = value;
+    FIELD(float, fade, 0x64) = value;
+    FIELD(float, fade, 0x60) = value;
+    FIELD(float, fade, 0x38) = value;
+    FIELD(float, fade, 0x34) = value;
+    FIELD(float, fade, 0x30) = value;
+    m.fade = fade;
+    m.rate = rate;
+    m.parent = 0;
+    func_01B25668(&m);
+}
+
+static __inline__ void fade_out(u8 *fade, float rate, float value)
+{
+    FadeMsg m;
+    FIELD(float, fade, 0x6c) = value;
+    FIELD(float, fade, 0x68) = value;
+    FIELD(float, fade, 0x64) = value;
+    FIELD(float, fade, 0x60) = value;
+    FIELD(float, fade, 0x38) = value;
+    FIELD(float, fade, 0x34) = value;
+    FIELD(float, fade, 0x30) = value;
+    m.fade = fade;
+    m.rate = rate;
+    m.end = value;
+    m.parent = 0;
+    func_01B25748(&m);
+}
+
+static __inline__ void calc_center(float *dst)
+{
+    float pos[4];
+    float sum[4];
+    float origin[4];
+    s32 i;
+    s32 n;
+
+    n = 0;
+    func_002DD0B0(origin, D_01B00870);
+    sum[0] = 0.0f;
+    sum[1] = 0.0f;
+    sum[2] = 0.0f;
+    sum[3] = 1.0f;
+    for (i = 0; i < D_01B00734; i++) {
+        if (MsEffectGetTargetFlag(D_01B00740[i])) {
+            MsGetChrBtlPos(D_01B00740[i], pos);
+            OVL_VEC3_OP("vsub", pos, pos, origin);
+            OVL_VEC3_OP("vadd", sum, sum, pos);
+            n++;
+        }
+    }
+    {
+        union { float f; int i; } inv;
+        inv.f = 1.0f / n;
+        VU0_LQC2(31, 0, sum);
+        VU0_LQC2(29, 0, pos);
+        VU0_QMTC2(30, inv.i);
+        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
+        VU0_SQC2(29, 0, pos);
+    }
+    OVL_VEC3_OP("vadd", dst, origin, pos);
+    dst[3] = 1.0f;
+}
+
 void func_01B1DEE0(Task *task)
 {
-    struct {
-        float center[4];
-        Parameters args;
-    } frame;
-    void *release0, *release1, *release2, *release3, *release4, *release5, *release6;
+    float center[4];
     SceneController *w = task->work;
 loop:
     switch (w->state) {
     case 0: {
-        void **p = frame.args.p;
-        u8 *a = D_01B00C10;
-        u8 *parent = D_01B00B08;
-        u8 *sub;
         u8 *fade;
-        /* DEBT(REG): Keep object in $21 for the group initialization. */
-        register u8 *object __asm__("$21") = w->actor;
-        u8 *motion = w->motion;
-        u8 *texture = w->texture;
-        /* DEBT(REG): Keep p2 in $17 for the assignment from frame.args.p + 4. */
-        register void **p2 __asm__("$17");
-        /* DEBT(REG): The retail scene reuses the same scratch argument block across setup calls. */
-        /* DEBT(ORDER): Keep parent live across this point. */
-        __asm__("" : "+r"(parent));
-        /* DEBT(ORDER): Keep p live across this point. */
-        __asm__("" : "+r"(p));
-        p[1] = parent;
-        frame.args.sceneInit.object = a;
-        frame.args.sceneInit.targetSelector = D_01B00730;
-        frame.args.sceneInit.flags = 0;
-        func_01B22798(p);
-        p2 = frame.args.p + 4;
-        /* DEBT(ORDER): Keep p2 live across this point with D_01B00730 available. */
-        __asm__("" : "+r"(p2) : "r"(D_01B00730));
-        p2[1] = parent;
-        frame.args.groupInit.object = object;
-        frame.args.groupInit.targetSelector = D_01B00730;
-        frame.args.groupInit.context = 0;
-        frame.args.groupInit.flags = 0;
-        func_01B211E8(p2);
-        sub = D_01B00B28;
-        frame.args.p[0] = motion;
-        p[1] = sub;
-        func_01B1ECC0(p);
+        start_scene(D_01B00C10, D_01B00B08);
+        start_group(w->actor, D_01B00B08);
+        call_func_01B1ECC0(w->motion, D_01B00B28);
+        call_func_01B25538(D_01B00B50, D_01B00B28);
         fade = D_01B00B50;
-        p[1] = sub;
-        frame.args.fade.fade = fade;
-        func_01B25538(p);
-        FIELD(float, fade, 0x30) = 0.5f;
-        frame.args.fade.fade = fade;
-        ((Parameters *)p)->fade.rate = 0.03f;
-        /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x6c). */
-        FIELD(volatile float, fade, 0x6c) = 0.5f;
-        /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x68). */
-        FIELD(volatile float, fade, 0x68) = 0.5f;
-        /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x64). */
-        FIELD(volatile float, fade, 0x64) = 0.5f;
-        /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x60). */
-        FIELD(volatile float, fade, 0x60) = 0.5f;
-        /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x38). */
-        FIELD(volatile float, fade, 0x38) = 0.5f;
-        /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x34). */
-        FIELD(volatile float, fade, 0x34) = 0.5f;
-        frame.args.fade.parent = 0;
-        func_01B25668(p);
-        {
-            void **arg = p;
-            frame.args.p[0] = texture;
-            frame.args.p[2] = FIELD(void *, a, 0x58);
-            *(void *volatile *)&p[3] = (void *)0x70;
-            /* DEBT(ORDER): Keep arg live across this point. The memory clobber also constrains loads and stores. */
-            __asm__("" : "+r"(arg) : : "memory");
-            p[1] = parent;
-            func_01B266C0(arg);
-        }
-        object = w->emitter;
-        p[1] = parent;
-        p[2] = D_01B008E0;
-        frame.args.p[3] = texture;
-        frame.args.p[4] = D_01B00640;
-        frame.args.p[0] = object;
-        frame.args.p[5] = 0;
-        func_01B2B428(p);
-        frame.args.p[0] = object;
-        frame.args.p[1] = 0;
-        func_01B2B3F0(p);
-        func_01B1A2D0(&w->finalChild, a);
+        fade_in(fade, 0.03f, 0.5f);
+        call_func_01B266C0(w->texture, D_01B00B08, FIELD(void *, D_01B00C10, 0x58), (void *)0x70);
+        call_func_01B2B428(w->emitter, D_01B00B08, D_01B008E0, w->texture, D_01B00640, 0);
+        call_func_01B2B3F0(w->emitter, 0);
+        func_01B1A2D0(&w->finalChild, D_01B00C10);
         w->state = 10;
         goto loop;
     }
@@ -186,116 +271,31 @@ loop:
         break;
     case 20:
         if (w->frame >= 298) {
-            float r;
-            /* DEBT(REG): Keep the target position in s2 across the query and VU operations. */
-            register float *pos __asm__("$18") = frame.args.targets.targetPosition;
-            /* DEBT(REG): Keep the accumulated offset in s1 across target queries. */
-            register float *sum __asm__("$17");
-            float *destination = frame.center;
-            int cur = 0;
-            /* DEBT(REG): Keep accepted in $22 for the assignment to r. */
-            register int accepted __asm__("$22") = 0;
-            sum = frame.args.targets.offsetSum;
-            func_002DD0B0(frame.args.targets.origin, D_01B00870);
-            frame.args.targets.offsetSum[3] = 1.0f;
-            frame.args.targets.offsetSum[2] = 0.0f;
-            frame.args.targets.offsetSum[1] = 0.0f;
-            frame.args.targets.offsetSum[0] = 0.0f;
-            if (cur < D_01B00734) {
-                for (;;) {
-                    u8 *actor;
-                    int limit;
-                    actor = D_01B00740 + cur;
-                    if (MsEffectGetTargetFlag(*actor)) {
-                        MsGetChrBtlPos(*actor, pos);
-                        {
-                            float *right = frame.args.targets.origin;
-                            OVL_VEC3_OP("vsub", pos, pos, right);
-                        }
-                        OVL_VEC3_OP("vadd", sum, sum, pos);
-                        accepted++;
-                    }
-                    ++cur;
-                    /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to limit. */
-                    limit = *(volatile int *)&D_01B00734;
-                    if (cur >= limit)
-                        break;
-                }
-            }
-            r = 1.0f / accepted;
-            VU0_LQC2(31, 0, sum);
-            VU0_LQC2(29, 0, pos);
-            VU0_QMTC2(30, r);
-            VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-            VU0_SQC2(29, 0, pos);
-            {
-                /* DEBT(REG): Keep out in $2 for the OVL_VEC3_OP operands. */
-                register float *out __asm__("$2") = destination;
-                OVL_VEC3_OP("vadd", out, frame.args.targets.origin, pos);
-                out[3] = 1;
-            }
-            func_01B1DC80(w->targetEffect, D_01B00C10, frame.center, w->motion, w->actor);
+            calc_center(center);
+            func_01B1DC80(w->targetEffect, D_01B00C10, center, w->motion, w->actor);
             w->releaseDelay = 40;
             w->state++;
         }
         break;
     case 21:
         if (w->releaseDelay <= 0) {
-            u8 *fade;
-            float one;
-            float rate;
-            /* DEBT(REG): Keep p in $3 for the update p = frame.args.p. */
-            register void **p __asm__("$3");
-            fade = D_01B00B50;
-            rate = 0.02f;
-            p = frame.args.p;
-            one = 1.0f;
-            frame.args.fade.fade = fade;
-            /* DEBT(ORDER): Require rate at this point to constrain instruction scheduling. */
-            __asm__("" : : "f"(rate));
-            /* DEBT(ORDER): Keep fade, p live across this point. */
-            __asm__("" : "+r"(fade), "+r"(p));
-            ((Parameters *)p)->fade.rate = rate;
-            ((Parameters *)p)->fade.end = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x6c). */
-            FIELD(volatile float, fade, 0x6c) = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x68). */
-            FIELD(volatile float, fade, 0x68) = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x64). */
-            FIELD(volatile float, fade, 0x64) = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x60). */
-            FIELD(volatile float, fade, 0x60) = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x38). */
-            FIELD(volatile float, fade, 0x38) = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x34). */
-            FIELD(volatile float, fade, 0x34) = one;
-            /* DEBT(ORDER): Preserve the compiler-visible volatile access in the assignment to FIELD(volatile float, fade, 0x30). */
-            FIELD(volatile float, fade, 0x30) = one;
-            frame.args.p[1] = 0;
-            func_01B25748(p);
+            fade_out(D_01B00B50, 0.02f, 1.0f);
             w->state = 10000;
             goto loop;
         }
         break;
     case 10000:
         if (w->finalChild.state == 20000) {
-            release0 = w->motion;
-            func_01B1EF20(&release0);
-            release1 = w->motion;
-            func_01B1ED28(&release1);
-            release2 = w->actor;
-            func_01B213C8(&release2);
-            release3 = w->actor;
-            func_01B212F8(&release3);
-            release4 = D_01B00C10;
-            func_01B22940(&release4);
-            release5 = D_01B00C10;
-            func_01B22838(&release5);
-            release6 = task->task;
-            func_01B2CCF0(&release6);
+            call_func_01B1EF20(w->motion);
+            call_func_01B1ED28(w->motion);
+            call_func_01B213C8(w->actor);
+            call_func_01B212F8(w->actor);
+            call_func_01B22940(D_01B00C10);
+            call_func_01B22838(D_01B00C10);
+            call_func_01B2CCF0(task->task);
         }
         break;
     }
-    w->frame = (s32)((u32)w->frame + 1U);
-    w->releaseDelay = (s32)((u32)w->releaseDelay - 1U);
+    w->frame++;
+    w->releaseDelay--;
 }
