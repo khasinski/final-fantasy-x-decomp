@@ -1,6 +1,5 @@
 #include "../../transform_node_init.h"
 
-typedef unsigned char u8;
 typedef struct { u8 pad[300]; int f12c; u8 pad2[16]; void *f140; void *f144; void *f148; u8 f14c; } Obj;
 extern void fn_ovl_1b640(void *);
 extern void fn_ovl_1b618(void *);

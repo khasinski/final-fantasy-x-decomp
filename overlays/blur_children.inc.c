@@ -78,7 +78,7 @@ void BLUR_DRAW(P6Iter *arg0) {
         /* DEBT(REG): Keep inv1024 in $f6 for the assignment from 1.0f / 1024.0f. */
         register float inv1024 __asm__("$f6");
         float s0_u, t0_v, s1_u, t1_v;
-        /* DEBT(REG): Keep pos3d in $6 for the assignment from s2->position->vec20. */
+        /* DEBT(REG): Keep pos3d in $6 for the assignment from &s2->position->v.x. */
         register float *pos3d __asm__("$6");
         /* DEBT(REG): Keep pproj in $9 for the assignment from proj. */
         register float *pproj __asm__("$9");
@@ -105,7 +105,7 @@ void BLUR_DRAW(P6Iter *arg0) {
         __asm__("" : "+f"(inv1024));
         p.frame = *(unsigned long *)(dbuf + ((dbIdx + ((BlurNode *)arg0->cur)->bufferOffset) & 1) * 40 + 16);
         base = D_01B00048;
-        pos3d = s2->position->vec20;
+        pos3d = &s2->position->v.x;
         p.pos3d = pos3d;
         /* DEBT(ORDER): Keep p.pos3d live across this point. */
         __asm__("" : "+m"(p.pos3d));
