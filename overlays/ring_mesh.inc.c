@@ -99,13 +99,13 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         height = t;
         for (j = 32; j >= 0; j--) {
 #ifdef RING_MESH_TWIST
-            k = (int)(i * 128.0f + height) & 0xFFF;
+            a = (int)(i * 128.0f + height) & 0xFFF;
 #else
             /* Sector 32 reads the sine table at 4096 for the closing seam. */
-            k = i * 128;
+            a = i * 128;
 #endif
-            c = (k + 0x400) & 0xFFF;
-            set_ring_vertex_xy(vp, np, k, c, t);
+            c = (a + 0x400) & 0xFFF;
+            set_ring_vertex_xy(vp, np, a, c, t);
             np++;
             vp++;
             r += wv->dr;
@@ -138,11 +138,12 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         a = (int)(ox - ang) & 0xFFF;
         height = eff_sin_t[a] * (dr - t);
         if (a < 0x800) {
-            h = a / 2;
+            k = a / 2;
         } else {
-            h = (a - 0x800) / 2;
+            k = (a - 0x800) / 2;
         }
-        cs = eff_sin_t[h + 0x200];
+        k += 0x200;
+        cs = eff_sin_t[k];
         sc = cs * cs;
         VU0_SQRT(cs, sc);
         /* DEBT(ORDER): The retail VU square root transfers its unused result back to the FPU. */
