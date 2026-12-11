@@ -2,7 +2,11 @@
  * Same control-flow skeleton as the 9194/9647 gap trail (overlays/wip/09194/ovl_09194_draw_gap_trail.c):
  * a spin reloading counts[0] while it is <= 0, a first-sample copy of the body (placed before the
  * main loop here) joining the loop tail, out1/out2 recomputed at the loop head and on loop exit, and
- * a span switch re-entering the body below the head. LEV 377 at -O2 -G0, frame 704 matches.
+ * a span switch re-entering the body below the head. LEV 369 at -O2 -G0 (frame 736, retail 704).
+ * Retail hoists 0.2f into fs0 before the spin, so its spin is a loop.c loop that contains the
+ * first-sample body (written here as a for (;;) leaving through goto tail); the face indices and
+ * out1/out2 on the loop exit look like invariants hoisted out of a span-switch loop that contains
+ * the last-sample body.
  * Remaining: retail also computes the face indices vi-3, vi-2, vi+1, vi-1, vi+2 (s2, s3, s4, s5, s1)
  * at the loop head and on loop exit; register allocation (verts, group, colours spilled). */
 #include "vu0.h"
@@ -131,9 +135,8 @@ void func_01B1F7D8(TrailEffect *e)
     out2 = verts + 2;
     vi = 3;
     span = 1;
-spin:
-    if ((left = counts[0]) <= 0)
-        goto respin;
+    for (;;) {
+        if ((left = counts[0]) > 0) {
             func_002DD0B0(&next, cursor);
             section(&delta, &side, &next, &prev);
             center.x = prev.x;
@@ -148,10 +151,10 @@ spin:
             edge.x = center.x - (side.x + side.x) * prev.w;
             edge.z = center.z - (side.z + side.z) * prev.w;
             func_002DD0B0(out2, &edge);
-    goto tail;
-respin:
-    cursor = (Vec *)q.points[1];
-    goto spin;
+            goto tail;
+        }
+        cursor = (Vec *)q.points[1];
+    }
     do {
         do {
             out1 = out0 + 1;
