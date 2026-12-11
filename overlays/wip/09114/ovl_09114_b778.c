@@ -395,18 +395,24 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[0] = 0.0f;
         position.components[3] = 1.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
-        work.withVector.command.vectorCommand.vector = position.components;
-        work.withVector.command.vectorCommand.object = p43b0;
-        func_01B10D48(&work.withVector.command.vectorCommand);
+        {
+            CameraVectorCommand *message = &work.withVector.command.vectorCommand;
+            message->vector = position.components;
+            work.withVector.command.vectorCommand.object = p43b0;
+            func_01B10D48(&work.withVector.command.vectorCommand);
+        }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
             message->value = 0.985f;
             func_01B10DA0(message);
         }
-        work.withVector.command.p.p0 = p4280;
-        work.withVector.command.p.p4 = D_01B00FB0;
-        func_01B10838(&work.withVector.command);
+        {
+            SceneCommand *message = &work.withVector.command;
+            work.withVector.command.p.p0 = p4280;
+            message->p.p4 = D_01B00FB0;
+            func_01B10838(&work.withVector.command);
+        }
         D_01B04280.f20 = 1.0f;
         D_01B04280.b1C = 0;
         D_01B04280.w24 = 0;
@@ -436,9 +442,12 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 161: {
         if (controller->stateFrames >= 25) {
-            work.withVector.command.p.p0 = p4a90;
-            work.withVector.command.p.p4 = D_01B00FB0;
-            func_01B12918(&work.withVector.command);
+            {
+                SceneCommand *message = &work.withVector.command;
+                work.withVector.command.p.p0 = p4a90;
+                message->p.p4 = D_01B00FB0;
+                func_01B12918(&work.withVector.command);
+            }
             p4a90->target.r = 255.0f;
             p4a90->current.a = 128.0f;
             {
@@ -750,9 +759,12 @@ void ovl_09114_b778(ArgB778 *update)
         position.components[3] = 0.0f;
         func_002DCE08(position.components, p5600->matrix, position.components);
         func_002DD020(position.components, &D_01B04C80[0].node.v, position.components);
-        work.withVector.command.vectorCommand.object = p43b0;
-        work.withVector.command.vectorCommand.vector = position.components;
-        func_01B10D48(&work.withVector.command.vectorCommand);
+        {
+            CameraVectorCommand *message = &work.withVector.command.vectorCommand;
+            work.withVector.command.vectorCommand.object = p43b0;
+            message->vector = position.components;
+            func_01B10D48(&work.withVector.command.vectorCommand);
+        }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
