@@ -137,5 +137,19 @@
       "func_01B02940": "0x01B02940",
       "func_01B04A30": "0x01B04A30"
     }
+  },
+  {
+    "src": "ovl_09517_textured_mesh.c",
+    "containers": [
+      9517
+    ],
+    "text_start": "0x01B00D40",
+    "text_end": "0x01B01608",
+    "functions": 1,
+    "discovered_code_bytes": 2248,
+    "syms": {
+      "func_01B00CF0": "0x01B00CF0",
+      "func_01B03AC0": "0x01B03AC0"
+    }
   }
 ]
