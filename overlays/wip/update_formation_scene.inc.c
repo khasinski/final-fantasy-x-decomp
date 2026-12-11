@@ -814,7 +814,6 @@ int UPDATE_FORMATION_SCENE(void)
                             v[0] = variedSpark(0.5, 2);
                             v[1] = variedSpark(0.5, 2);
                             v[2] = (func_001ACED8() - 1.0f) + 0.2;
-                            fork = 0;
                             if ((u32)forkFrame < 69 && (sequence & 31) == 0) {
                                 fork = 1;
                                 if (v[0] > 0)
@@ -825,7 +824,8 @@ int UPDATE_FORMATION_SCENE(void)
                                     v[1] += 1;
                                 else
                                     v[1] -= 1;
-                            }
+                            } else
+                                fork = 0;
                             v[3] = 0;
                             func_002DCEC8(v, v);
                             func_002DD068(v, v, 20);
