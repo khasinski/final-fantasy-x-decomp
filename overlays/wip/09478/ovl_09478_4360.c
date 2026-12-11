@@ -236,9 +236,9 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     grp = (Group *)((u8 *)sub + sub->group_offset);
     vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
     normals = (Vec *)((u8 *)sub + sub->normal_offset);
-    copy_qword(transform[0], model[0]);
-    copy_qword(transform[1], model[1]);
-    copy_qword(transform[2], model[2]);
+    ((u_long128 *)transform)[0] = ((u_long128 *)model)[0];
+    ((u_long128 *)transform)[1] = ((u_long128 *)model)[1];
+    ((u_long128 *)transform)[2] = ((u_long128 *)model)[2];
     transform[3][0] = 0.0f;
     transform[3][1] = 0.0f;
     transform[3][2] = 0.0f;
@@ -274,8 +274,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
         tri = (Triangle *)(grp + 1);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
-                FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
-                            tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
+                FACE_NORMAL(normal, projected[tri->vertex[0]], projected[tri->vertex[1]], projected[tri->vertex[2]]);
                 if (normal[2] > 0.0f) {
                     continue;
                 }
