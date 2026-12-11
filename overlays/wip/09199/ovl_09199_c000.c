@@ -452,8 +452,8 @@ retry:
         /* fallthrough */
     case 21:
         if (s7->w2C >= 15) {
-            D_01B09E40.state = 150;
             s7->state++;
+            D_01B09E40.state = 150;
         }
         break;
     case 22:
@@ -617,8 +617,8 @@ retry:
         break;
     case 42:
         if (s7->w2C >= 50) {
-            D_01B09DC0.state = 50;
             s7->state++;
+            D_01B09DC0.state = 50;
         }
         break;
     case 43:
@@ -651,8 +651,8 @@ retry:
         func_01B19DC0(&m84);
         {
             Msg50 *m = &m50;
-            m->animation.parent = &D_01B00D30;
             m->animation.transform = &D_01B077B0[0];
+            m->animation.parent = &D_01B00D30;
             m->animation.resource = D_01B1C15C;
             m->animation.object = &D_01B08CB0[0];
             m->animation.data = D_01B1C130;
@@ -737,9 +737,9 @@ retry:
         func_01B19DC0(&m9C);
         {
             Msg50 *m = &m50;
-            m->animation.resource = D_01B1C15C;
             m->animation.object = p8fb0;
             m->animation.parent = &D_01B00D30;
+            m->animation.resource = D_01B1C15C;
             m->animation.transform = p7ba0;
             m->animation.data = D_01B1C130;
             m->animation.index = 0;
