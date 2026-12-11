@@ -79,7 +79,8 @@ static inline void copy_qword(void *dst, void *src)
 
 /* One corner: STQ of each pass, the face color (pass 2) shared by the other two passes with their own alpha,
  * then the shared XYZF2. A plain block (not do/while) so CSE shares the reflection alpha across corners.
- * DEBT(TYPE): the narrowing casts give each divide-by-zero trap its own copy of 128, as in retail. */
+ * DEBT(TYPE): the narrowing casts give each divide-by-zero trap its own copy of 128, as in retail;
+ * the first corner's colour divide shares the plain register like retail. */
 #define VERTEX(k)                                                                                  \
     {                                                                                              \
         position[0] = positions[face->pos[k]].x;                                                   \
@@ -98,7 +99,8 @@ static inline void copy_qword(void *dst, void *src)
         st[1] = (*externalUV)[1];                                                                  \
         externalUV++;                                                                              \
         st[2] = 1;                                                                                 \
-        map = stq(map, st, projected[k][3]);                                                       \
+        stq(map, st, projected[k][3]);                                                             \
+        map++;                                                                                     \
         transform(st, env, normal, 0);                                                             \
         st[0] = (st[0] + 1.f) * .5f;                                                               \
         st[1] = (st[1] + 1.f) * .5f;                                                               \
@@ -108,7 +110,7 @@ static inline void copy_qword(void *dst, void *src)
         p->w[0] = face->color[k][0];                                                               \
         p->w[1] = face->color[k][1];                                                               \
         p->w[2] = face->color[k][2];                                                               \
-        p->w[3] = (int)(face->color[k][3] * alpha) / (int)(short)full;                             \
+        p->w[3] = (int)(face->color[k][3] * alpha) / (k ? (int)(short)full : full);                \
         copy_qword(map, p);                                                                        \
         map->w[3] = full;                                                                          \
         copy_qword(reflection, p);                                                                 \
@@ -143,6 +145,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     int full;
     int left, j;
     u32 flags;
+    unsigned long wide;
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
@@ -190,6 +193,9 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
         tex = ((unsigned long)g->tex0[1] << 32) | g->tex0[0];
         /* Bank parity restarts per group and counts culled triangles as well. */
         if (g->kind == 3) {
+            /* DEBT(ORDER): widening the blend factor once per group gives its pseudo the
+               low number retail's spill-slot order implies. */
+            wide = blend;
             for (j = 0; j < g->count; j++, face++) {
                 base = (Qword *)(j & 1 ? 0x70002000 : 0x70000000);
                 p = base;
@@ -212,7 +218,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 map->d[0] = 0xb02dc00000008001UL;
                 map->d[1] = 0x05125125126eUL;
                 map++;
-                map->d[0] = ((unsigned long)blend << 32) | 100;
+                map->d[0] = (wide << 32) | 100;
                 map->d[1] = 66;
                 map++;
                 map->d[0] = 0x664a21a00UL;
