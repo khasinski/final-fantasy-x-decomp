@@ -300,6 +300,7 @@ void ovl_09208_dfa0(EffectUpdate *update)
     P5Chr *chr8ea0 = &D_01B08EA0;
     BlurNode *blur = &D_01B08C40;
     P6RotNode30 *rotation = &D_01B09560;
+    ScenePositionSource *source7240 = &D_01B07240;
     object = update->object;
 dispatch:
     state = object->state;
@@ -309,6 +310,8 @@ dispatch:
         break;
     case 0x0: {
         SceneCommand *message;
+        float *effectVector;
+        float *position = object->position;
         if (MsGetSummonerNum(D_01B00904) == 0xFF) {
             message = &command;
             command.character.object = sceneCharacter;
@@ -327,6 +330,7 @@ dispatch:
         }
         command.lightInit.object = lighting;
         message->lightInit.parent = &D_01B00D30;
+        effectVector = source7240->position;
         func_01B16AD8(&message->lightInit);
         lighting->color[0] = 0.3f;
         lighting->factors[3] = 0.3f;
@@ -342,24 +346,22 @@ dispatch:
             func_01B16C08(&message->light);
         }
         {
-            float *effectVector = D_01B07240.position;
-
             command.position.offset[0] = 0.0f;
             command.position.offset[1] = 0.0f;
             command.position.offset[2] = 0.0f;
             command.position.offset[3] = 0.0f;
-            func_001B6790(D_01B00910, object->position);
+            func_001B6790(D_01B00910, position);
             func_002DD0B0(object->savedVector, effectVector);
             if (func_001AF358() == 0x01590000) {
                 command.position.offset[2] += 80.0f;
-                func_002DD020(message->position.adjusted, object->position, message->position.offset);
+                func_002DD020(message->position.adjusted, position, message->position.offset);
                 MsSetChrPos(D_01B00910, message->position.adjusted);
                 func_002DD020(effectVector, effectVector, message->position.offset);
             }
         }
         command.slots[0].pointer = node8c00;
         message->slots[1].pointer = &D_01B00CF0;
-        command.slots[2].pointer = &D_01B07240;
+        command.slots[2].pointer = source7240;
         func_01B0FED8(message);
         {
             message->transform.scale = D_01B00A50;
