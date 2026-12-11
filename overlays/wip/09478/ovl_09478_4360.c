@@ -247,10 +247,10 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     __asm__ volatile("" : : "r"(vertices));
     multiply_matrix(transform, transform, *entry->matrix);
     LOAD_ROWS(5, 6, 7, 8, transform);
-    v[3] = shade;
-    v[2] = 128.0f;
     v[0] = 128.0f;
     v[1] = 128.0f;
+    v[2] = 128.0f;
+    v[3] = shade;
     multiply_matrix(transform, envMatrix, *entry->matrix);
     multiply_matrix(transform, camera, transform);
     LOAD_ROWS3(9, 10, 11, transform);
@@ -259,9 +259,9 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     multiply_matrix(transform, camera, transform);
     multiply_matrix(transform, screen, transform);
     LOAD_ROWS(1, 2, 3, 4, transform);
-    v[2] = 0.0f;
-    v[1] = 0.5f;
     v[0] = 0.5f;
+    v[1] = 0.5f;
+    v[2] = 0.0f;
     v[3] = 0.0f;
     /* The fourth texture row repeats the third, as in retail. */
     __asm__ volatile("lqc2 $vf12, 0(%0)\n\tlqc2 $vf13, 16(%0)\n\tlqc2 $vf14, 32(%0)\n\tlqc2 $vf15, 32(%0)"
