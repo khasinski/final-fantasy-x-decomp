@@ -149,6 +149,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Qword *q;
     Qword *pkt;
     u64 tex;
+    int full;
     int bank = 0;
     int i, j, k, info, cnt, left, next;
     Submesh *sub;
@@ -199,7 +200,8 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     cnt = 0;
     GET_PROJECTION_MATRICES(screen, cam);
     LIGHT_MATRIX(lit);
-    litAlpha = (int)(litAlpha << 7) / (int)color[2];
+    full = 128;
+    litAlpha = (int)(litAlpha << 7) / full;
     bias[0] = 1.0f;
     bias[1] = 1.0f;
     bias[2] = 1.0f;
