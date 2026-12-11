@@ -943,12 +943,12 @@ int UPDATE_FORMATION_SCENE(void)
                     }
                     if (t < 30) {
                         s16 fade = (int)(4096.0f - (t << 12) / 30.0f);
-                        for (i = 0; i < 3; i++) {
-                            s16 *scale = (s16 *)(SCENE_ASCENT_OBJECTS[i] + 0x70);
-                            scale[3] = fade;
-                            scale[2] = fade;
-                            scale[1] = fade;
-                            scale[0] = fade;
+                        u8 *o = SCENE_ASCENT_OBJECTS[0];
+                        for (i = 0; i < 3; i++, o += 0x80) {
+                            *(s16 *)(o + 0x76) = fade;
+                            *(s16 *)(o + 0x74) = fade;
+                            *(s16 *)(o + 0x72) = fade;
+                            *(s16 *)(o + 0x70) = fade;
                         }
                     }
                 }
