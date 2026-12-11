@@ -64,31 +64,35 @@ extern void func_01B04B18(Msg *), func_01B06268(Msg *), func_01B06A48(Msg *), fu
     func_01B06AE8(Msg *), func_01B0DB28(Msg *);
 void func_01B03A58(Task *task)
 {
+    Collection *c = &D_01B009F0;
     Scene *w = task->scene;
     Msg m;
     float pos[4] __attribute__((aligned(16))), sum[4] __attribute__((aligned(16))),
         origin[4] __attribute__((aligned(16)));
-    int i, valid, count;
+    int i, j, valid, count;
     u8 *list;
 again:
     switch (w->state) {
     case 0:
-        m.p[0] = &D_01B009F0;
+        m.p[0] = c;
         m.p[1] = D_01B009A8;
         m.i[2] = D_01B005D0;
         m.i[3] = 16;
         func_01B04B18(&m);
         list = MsGetTargetList(D_01B005D0, &count);
         w->count = 0;
-        for (i = 0; i < D_01B009F0.count; i++) {
-            Actor *a = &D_01B009F0.actors[i];
-            m.p[0] = a;
+        for (i = 0; i < c->count; i++) {
+            m.p[0] = &c->actors[i];
             m.b[4] = 255;
             func_01B06268(&m);
-            /* Retail advances the target-list cursor once per actor. Its inner scan rechecks the same byte.
-             */
-            if (count > 0 && a->id == list[i])
-                w->selected[w->count++] = a;
+            /* The scan compares every slot against the cursor's byte, and the cursor moves once per actor. */
+            for (j = 0; j < count; j++) {
+                if (c->actors[i].id == *list) {
+                    w->selected[w->count++] = &c->actors[i];
+                    break;
+                }
+            }
+            list++;
         }
         m.p[0] = D_01B010A0;
         m.p[1] = D_01B009A8;
@@ -100,7 +104,7 @@ again:
         func_01B05430(&m);
         m.p[0] = D_01B00F20;
         m.p[1] = D_01B009C8;
-        m.p[2] = &D_01B009F0;
+        m.p[2] = c;
         m.i[3] = 255;
         func_01B047C0(&m);
         m.p[0] = D_01B00F48;
