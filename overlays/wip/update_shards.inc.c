@@ -69,7 +69,7 @@ void UPDATE_SHARDS(void)
     Matrix identity, scale, world, light;
     u64 tag0, tag1;
     Shard *s;
-    float two, k;
+    float k;
     int i;
     if (w->countdown > 0 && --w->countdown == 0)
         SET_TIMER(-5, 0);
@@ -78,7 +78,6 @@ void UPDATE_SHARDS(void)
     tag1 = *(u64 *)func_002B49A0(SHARD_RESOURCES, 2, 6);
     func_002DD128(identity);
     world[3][3] = 1.f;
-    two = 2.f;
     s = w->shards;
     for (i = 99; i >= 0; i--, s++) {
         int c2, c1, alpha;
@@ -125,6 +124,11 @@ void UPDATE_SHARDS(void)
         func_002DD270(light, light, s->lightAngles[0]);
         func_002DD318(light, light, s->lightAngles[1]);
         switch (s->material) {
+        case 0:
+        default:
+            mesh = func_002B49A0(SHARD_RESOURCES, 4, 1);
+            pass = func_002B49A0(SHARD_RESOURCES, 4, 1);
+            break;
         case 1:
             mesh = func_002B49A0(SHARD_RESOURCES, 4, 2);
             pass = func_002B49A0(SHARD_RESOURCES, 4, 3);
@@ -133,13 +137,9 @@ void UPDATE_SHARDS(void)
             mesh = func_002B49A0(SHARD_RESOURCES, 4, 4);
             pass = func_002B49A0(SHARD_RESOURCES, 4, 5);
             break;
-        default:
-            mesh = func_002B49A0(SHARD_RESOURCES, 4, 1);
-            pass = func_002B49A0(SHARD_RESOURCES, 4, 1);
-            break;
         }
-        wrapUV(&s->uv[0], s->uvStep[0], two);
-        wrapUV(&s->uv[1], s->uvStep[1], two);
+        wrapUV(&s->uv[0], s->uvStep[0], 2.f);
+        wrapUV(&s->uv[1], s->uvStep[1], 2.f);
         if (alpha > 0)
             DRAW_SHARD(mesh, pass, world, light, tag0, tag1, alpha, c1, c2, s->drawFlags, s->uv[0], s->uv[1]);
     }
