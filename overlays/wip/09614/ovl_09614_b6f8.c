@@ -111,7 +111,7 @@ typedef struct {
     ComponentTransformNode *object;
     P6Node *parent;
     ComponentTransformNode *componentData;
-    SceneVectorNode *position;
+    u8 *position;
     SceneRotationNode *rotation;
     u8 *scale;
 } TypedTransformInit;
