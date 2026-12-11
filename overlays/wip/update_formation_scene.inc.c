@@ -955,16 +955,19 @@ int UPDATE_FORMATION_SCENE(void)
                 if (t >= 0 && t < 60) {
                     int rest = 60 - t;
                     float width = rest / 12.0f;
-                    int i;
+                    int n = 3;
+                    Beam *b;
                     k = rest / 3;
                     color = rest * 96 / 60;
-                    for (i = 0, beam = SCENE_BEAMS; i < 3; i++, beam++) {
-                        if (!beam->active)
-                            continue;
-                        beam->color = GRAY(color);
-                        beam->subdivisions = k;
-                        beam->width = width;
-                    }
+                    b = SCENE_BEAMS;
+                    do {
+                        if (b->active) {
+                            b->color = GRAY(color);
+                            b->subdivisions = k;
+                            b->width = width;
+                        }
+                        b++;
+                    } while (--n);
                 } else if (t == 60)
                     SCENE_CLEAR_BEAMS();
                 if (SCENE_STORM_FRAME == 184) {
