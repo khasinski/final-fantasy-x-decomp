@@ -271,11 +271,11 @@ retry:
         func_01B0DE30(m);
         {
             TransformNodeInit *message = &m50.m60.message;
-            message->scale = D_01B00A50;
+            m50.m60.message.rotation = D_01B07750;
             message->position = D_01B00A20;
+            message->scale = D_01B00A50;
             m50.m60.message.object = &p6bd0->node;
             message->parent = &D_01B00CF0;
-            m50.m60.message.rotation = D_01B07750;
             func_01B18650(message);
         }
         p6bd0->character = p7090->chr;
@@ -291,9 +291,9 @@ retry:
         m50.translation.object = p7180;
         m50.translation.source = &p6bd0->node;
         func_01B15A48(&m->translation);
+        p7180->translation[2] = -0.1f;
         p7180->translation[0] = -0.55f;
         p7180->translation[1] = 15.0f;
-        p7180->translation[2] = -0.1f;
         m50.linked.parent = &D_01B00CF0;
         m50.linked.node = p51e0;
         m50.linked.source = p6df0;
@@ -331,11 +331,11 @@ retry:
         m50.tracker.particle = p5120;
         func_01B0DC20(&m->tracker);
         func_01B0AFE8(&D_01B09DF8, p5120, p5180, p51e0, p5230, p5280);
+        m->resource.index = 0;
         m->resource.parent = &D_01B00CF0;
         m->resource.source = D_01B00AB0;
         m50.resource.resource = D_01B00848;
         m50.resource.object = &D_01B09AB0[0];
-        m50.resource.index = 0;
         m50.resource.target = center;
         func_01B19500(&m->resource);
         m50.countdown.object = &D_01B09AB0[0];
@@ -393,8 +393,8 @@ retry:
             m50.p.p4 = &D_01B00CF0;
             func_01B15578(m);
             m50.bonePosition.object = p7090;
-            m50.bonePosition.position = p7390->vec20;
             m50.bonePosition.bone = D_01B00854;
+            m50.bonePosition.position = p7390->vec20;
             func_01B11618(&m->bonePosition);
             m50.transform.object = p7cf0;
             m->transform.componentData = D_01B00AB0;
@@ -587,17 +587,17 @@ retry:
         p73f0->vec20[2] = 1.0f;
         p73f0->vec20[3] = 0.12f;
         m50.transform.object = p7e40;
-        m50.transform.rotation = D_01B07750;
         m->transform.componentData = D_01B00AB0;
-        m->transform.parent = &D_01B00CF0;
+        m50.transform.parent = &D_01B00CF0;
         m50.transform.position = p6df0;
+        m50.transform.rotation = D_01B07750;
         m50.transform.scale = p73f0;
         func_01B16D98(&m->transform);
+        m->animation.object = p91b0;
         m->animation.parent = &D_01B00D30;
         m->animation.transform = p7e40;
         m->animation.resource = D_01B1C15C;
         m->animation.data = D_01B1C130;
-        m->animation.object = p91b0;
         m->animation.index = 3;
         func_01B19D70(&m->animation);
         D_01B09BC8.state = 30;
@@ -755,10 +755,10 @@ retry:
     case 62:
         if (s7->w2C >= 8) {
             Msg50 *m = &m50;
-            m->p.p8 = p7360;
-            m->p.p0 = p6e30;
+            m50.p.p8 = p7360;
             m->p.p4 = &D_01B00D30;
             m->p.pC = D_01B00AB0;
+            m->p.p0 = p6e30;
             func_01B0FD50(m);
             p6e30->channels.currentColor[0] = 64.0f;
             p6e30->channels.currentColor[1] = 64.0f;
