@@ -159,8 +159,8 @@ extern void func_01B16B40(void *);
     func_01B15AE8(&a.effect); \
 } while (0)
 #define RELEASE(n, dest, fn) do { \
-    release[n] = dest; \
-    fn(&release[n]); \
+    release##n = dest; \
+    fn(&release##n); \
 } while (0)
 #define GAIN(vec, gain) do { \
     (vec)[0] = 1; \
@@ -200,7 +200,7 @@ extern void func_01B16B40(void *);
 void func_01B07890(Task *task) {
     Vec v;
     Args a;
-    void *release[23];
+    void *release0, *release1, *release2, *release3, *release4, *release5, *release6, *release7, *release8, *release9, *release10, *release11, *release12, *release13, *release14, *release15, *release16, *release17, *release18, *release19, *release20, *release21, *release22;
     Scene *w = task->work;
     int i, bits;
 again:
@@ -447,8 +447,8 @@ again:
         RELEASE(20, &w->actor, func_01B0DF60);
         RELEASE(21, &w->actor, func_01B0DE58);
         func_00103208(w->actor.actor);
-        release[22] = task->task;
-        func_01B16B40(&release[22]);
+        release22 = task->task;
+        func_01B16B40(&release22);
         w->stage = 20000;
         break;
     }
