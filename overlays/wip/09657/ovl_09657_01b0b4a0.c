@@ -387,13 +387,13 @@ retry:
             m->bonePosition.object = p70b0;
             m50.bonePosition.bone = D_01B00850[1];
             func_01B108E8(&m->bonePosition);
-            transform->scale = p73e0;
-            transform->position = p73b0;
-            transform->parent = D_01B00D00;
-            transform->componentData = &D_01B00AC0;
-            transform->object = p7d10;
-            transform->rotation = p7770;
+            m50.transform.object = p7d10;
+            m->transform.parent = D_01B00D00;
+            m50.transform.position = p73b0;
+            m->transform.componentData = &D_01B00AC0;
+            m50.transform.rotation = p7770;
             p73b0->v.w = 1.0f;
+            m50.transform.scale = p73e0;
             func_01B16068(transform);
             s4->state++;
             /* fallthrough */
