@@ -659,9 +659,9 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         {
             CameraAngularAxes *axes = &work.withVector.command.angularAxes;
             axes->object = p43b0;
-            work.withVector.command.angularAxes.angles = vec60;
-            work.withVector.command.angularAxes.rates = vec40;
-            work.withVector.command.angularAxes.mode = 1;
+            axes->angles = vec60;
+            axes->rates = vec40;
+            ((CameraAngularAxes *)&work.withVector.command)->mode = 1;
             func_01B105E0(axes);
         }
         p4280->b1C = 0;
