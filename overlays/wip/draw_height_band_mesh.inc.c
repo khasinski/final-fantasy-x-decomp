@@ -38,16 +38,16 @@ static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); 
 #define CLIP(f)                                                                                                        \
     VU0_OP("vsub.xyw $vf30,$vf" #f ",$vf21");                                                                          \
     VU0_OP("vsub.xy $vf30,$vf20,$vf" #f)
+/* Tier 1.5: blend the neutral (vf5) and target (vf6) colors by weight into output. */
 static inline void blend_vertex_color(Vec output, float weight)
 {
     union { float value; u32 bits; } factor;
     factor.value = weight;
-    VU0_QMTC2(31, factor.bits);
-    VU0_OP("vaddw.x $vf30,$vf0,$vf0w");
-    VU0_OP("vsub.x $vf29,$vf30,$vf31");
-    VU0_OP("vmulax.xyzw ACC,$vf6,$vf31x");
-    VU0_OP("vmaddx.xyzw $vf28,$vf5,$vf29x");
-    VU0_SQC2(28, 0, output);
+    __asm__ volatile("qmtc2 %0, $vf31\n\tvaddw.x $vf30, $vf0, $vf0w\n\tvsub.x $vf29, $vf30, $vf31\n\t"
+                     "vmulax.xyzw ACC, $vf6, $vf31x\n\tvmaddx.xyzw $vf28, $vf5, $vf29x\n\tsqc2 $vf28, 0(%1)"
+                     :
+                     : "r"(factor.bits), "r"(output)
+                     : "memory");
 }
 static inline void set_fog(float value)
 {
