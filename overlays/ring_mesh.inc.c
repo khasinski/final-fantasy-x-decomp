@@ -256,10 +256,16 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         k = i * 33;
         j = 0;
     sector:
-        pr->vertex[0] = pr->normal[0] = k + j;
-        pr->vertex[1] = pr->normal[1] = k + j + 1;
-        pr->vertex[2] = pr->normal[2] = k + j + 33;
-        pr->vertex[3] = pr->normal[3] = k + j + 34;
+        q = k + j;
+        /* DEBT(ORDER): volatile keeps the retail index store order (normal 0, vertices, normals 1-3). */
+        ((volatile P2Prim *)pr)->normal[0] = q;
+        ((volatile P2Prim *)pr)->vertex[0] = q;
+        ((volatile P2Prim *)pr)->vertex[1] = q + 1;
+        ((volatile P2Prim *)pr)->vertex[2] = q + 33;
+        ((volatile P2Prim *)pr)->vertex[3] = q + 34;
+        ((volatile P2Prim *)pr)->normal[1] = q + 1;
+        ((volatile P2Prim *)pr)->normal[2] = q + 33;
+        ((volatile P2Prim *)pr)->normal[3] = q + 34;
         col = 0x808080;
         q = 128 - j * 4;
         col |= (u64)(u8)q << 24;
