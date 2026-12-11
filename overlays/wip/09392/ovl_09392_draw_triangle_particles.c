@@ -71,7 +71,7 @@ static inline void load_vertex(Vertex *v) {
     VU0_OP("vitof0.xyzw $vf31,$vf31");
 }
 #define PROJECT(k, vf)                                                                                       \
-    do {                                                                                                     \
+    {                                                                                                        \
         load_vertex(&vertices[tri->index[k]]);                                                               \
         VU0_OP("vsub.xyz $vf31,$vf31,$vf19");                                                                \
         VU0_OP("vmulax.xyzw ACC,$vf10,$vf31x");                                                              \
@@ -82,9 +82,9 @@ static inline void load_vertex(Vertex *v) {
         VU0_OP("vwaitq");                                                                                    \
         VU0_OP("vmulq.xyz $vf" #vf ",$vf" #vf ",Q");                                                         \
         VU0_OP("vmulq.w $vf" #vf ",$vf" #vf ",Q");                                                           \
-    } while (0)
+    }          
 #define EMIT(k, vf)                                                                                          \
-    do {                                                                                                     \
+    {                                                                                                        \
         load_uv(tri->uv[k]);                                                                                 \
         VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
         VU0_SQC2(31, 0, p);                                                                                \
@@ -94,13 +94,11 @@ static inline void load_vertex(Vertex *v) {
         VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
         VU0_SQC2(31, 0, p);                                                                                \
         p++;                                                                                               \
-    } while (0)
+    }          
 #define LOAD_PROJECTION(m)                                                                                   \
     {                                                                                                        \
-        VU0_LQC2(10, 0, m);                                                                                  \
-        VU0_LQC2(11, 16, m);                                                                                 \
-        VU0_LQC2(12, 32, m);                                                                                 \
-        VU0_LQC2(13, 48, m);                                                                                 \
+        __asm__ volatile("lqc2 $vf10, 0(%0)\n\tlqc2 $vf11, 16(%0)\n\tlqc2 $vf12, 32(%0)\n\tlqc2 $vf13, 48(%0)" \
+                         : : "r"(m) : "memory");                                                     \
     }
 /* Draw the live triangle particles of a mesh: each one moves, spins and fades, then its triangle is
  * projected and packed into the double-buffered scratchpad banks.  Returns the triangles drawn. */
@@ -119,22 +117,9 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     int left, info, cnt, drawn;
     float *pos;
     u32 *col;
+    float *acc;
     u32 tag, bank;
 
-    {
-        /* DEBT(FAKE): a dead cycle that flow deletes; its insns size the GCSE hash table. */
-        int d1, d2, d3, d4, d5, d6, d7, d8, d9, d10;
-        d1 = d2 ^ alpha;
-        d2 = d1 + alpha;
-        d3 = d4 ^ alpha;
-        d4 = d3 + alpha;
-        d5 = d6 ^ alpha;
-        d6 = d5 + alpha;
-        d7 = d8 ^ alpha;
-        d8 = d7 + alpha;
-        d9 = d10 ^ alpha;
-        d10 = d9 + alpha;
-    }
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -201,14 +186,14 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
         func_002DBA28(ch, 0xF0000000);
         if (grp->type == 2) {
             pos = local[3];
-            col = color;
             for (i = 0; i < grp->count; i++, tri++, part++) {
                 if (part->remaining <= 0) {
                     continue;
                 }
                 part->remaining--;
                 color[3] = alpha * part->remaining / part->lifetime;
-                do { add_xyz(part->velocity, part->velocity, part->acceleration); } while (0);
+                acc = part->acceleration;
+                do { add_xyz(part->velocity, part->velocity, acc); } while (0);
                 add_xyz(part->offset, part->offset, part->velocity);
                 add_xyz(part->spin, part->spin, part->damping);
                 add_xyz(part->angles, part->angles, part->spin);
@@ -227,6 +212,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                     continue;
                 }
                 p++;
+                col = color;
                 EMIT(0, 22);
                 EMIT(1, 23);
                 EMIT(2, 24);
