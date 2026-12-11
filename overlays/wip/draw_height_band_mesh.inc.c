@@ -70,21 +70,17 @@ static inline void blend_vertex_color(Vec output, float weight)
         VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #f "w");                                                                    \
         VU0_SQC2(31, 0, out);                                                                                          \
         out++;                                                                                                         \
-        VU0_LQC2(18, 0, normals[face->normal[k]]);                                                                     \
-        VU0_LQC2(31, 0, color);                                                                                        \
-        VU0_OP("vmulax.xyzw ACC,$vf9,$vf18x");                                                                         \
-        VU0_OP("vmadday.xyzw ACC,$vf10,$vf18y");                                                                       \
-        VU0_OP("vmaddz.xyzw $vf30,$vf11,$vf18z");                                                                      \
-        VU0_OP("vmaxx.xyz $vf30,$vf30,$vf0x");                                                                         \
-        VU0_OP("vmulax.xyzw ACC,$vf13,$vf30x");                                                                        \
-        VU0_OP("vmadday.xyzw ACC,$vf14,$vf30y");                                                                       \
-        VU0_OP("vmaddaz.xyzw ACC,$vf15,$vf30z");                                                                       \
-        VU0_OP("vmaddw.xyzw $vf30,$vf16,$vf0w");                                                                       \
-        VU0_OP("vmul.xyz $vf31,$vf31,$vf30");                                                                          \
-        VU0_OP("vmaxx.xyz $vf31,$vf31,$vf0x");                                                                         \
-        VU0_OP("vminii.xyz $vf31,$vf31,I");                                                                            \
-        VU0_OP("vftoi0.xyzw $vf31,$vf31");                                                                             \
-        VU0_SQC2(31, 0, out);                                                                                          \
+        /* Tier 1.5: light the blended color with the vertex normal and store RGBAQ. */                             \
+        __asm__ volatile("lqc2 $vf18, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t"                                                 \
+                         "vmulax.xyzw ACC, $vf9, $vf18x\n\tvmadday.xyzw ACC, $vf10, $vf18y\n\t"                       \
+                         "vmaddz.xyzw $vf30, $vf11, $vf18z\n\tvmaxx.xyz $vf30, $vf30, $vf0x\n\t"                       \
+                         "vmulax.xyzw ACC, $vf13, $vf30x\n\tvmadday.xyzw ACC, $vf14, $vf30y\n\t"                      \
+                         "vmaddaz.xyzw ACC, $vf15, $vf30z\n\tvmaddw.xyzw $vf30, $vf16, $vf0w\n\t"                     \
+                         "vmul.xyz $vf31, $vf31, $vf30\n\tvmaxx.xyz $vf31, $vf31, $vf0x\n\t"                          \
+                         "vminii.xyz $vf31, $vf31, I\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)"               \
+                         :                                                                                              \
+                         : "r"(out), "r"(normals[face->normal[k]]), "r"(color)                                          \
+                         : "memory");                                                                                   \
         out++;                                                                                                         \
         /* Tier 1.5: XYZF2 with the vertex fog in w. */                                                               \
         __asm__ volatile("qmtc2 %0, $vf31\n\tvaddx.w $vf" #f ", $vf21, $vf31x\n\tvftoi4.xyzw $vf31, $vf" #f "\n\t"       \
