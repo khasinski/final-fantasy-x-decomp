@@ -183,10 +183,17 @@ s32 func_01B06F20(void)
     float dir[4];
     float ofs[4];
     float angle;
+    /* DEBT(REG): the original keeps the offset vector's address in a saved register
+       from the prologue on; a separate pointer reproduces that allocation. */
+    float *offset;
 
+    offset = ofs;
     func_01B04E80();
-    D_01B0004C = D_01C8B2A0 + 0x48000;
-    D_01B00A40 = D_01C8B2A0;
+    {
+        u8 *base = D_01C8B2A0;
+        D_01B0004C = base + 0x48000;
+        D_01B00A40 = base;
+    }
     call_func_01B16A18(D_01B00A60);
     call_func_01B16A18(D_01B00A48);
     call_func_01B0BAC0(&D_01B00A78, 0);
@@ -248,7 +255,7 @@ s32 func_01B06F20(void)
         D_01B011E0 = 1;
         ofs[0] = dir[0] * 300.0f;
         ofs[2] = dir[2] * 300.0f;
-        func_002DD020(D_01B00FD0, D_01B00CB0.v20, ofs);
+        func_002DD020(D_01B00FD0, D_01B00CB0.v20, offset);
         ofs[0] = dir[0] * 200.0f;
         ofs[2] = dir[2] * 200.0f;
         func_002DD038(ofs, D_01B00CB0.v20, ofs);
@@ -257,10 +264,10 @@ s32 func_01B06F20(void)
         D_01B011E0 = 1;
         ofs[0] = dir[0] * -200.0f;
         ofs[2] = dir[2] * -200.0f;
-        func_002DD020(D_01B00FD0, D_01B00CB0.v20, ofs);
+        func_002DD020(D_01B00FD0, D_01B00CB0.v20, offset);
         ofs[0] = dir[0] * -300.0f;
         ofs[2] = dir[2] * -300.0f;
-        func_002DD038(ofs, D_01B00CB0.v20, ofs);
+        func_002DD038(ofs, D_01B00CB0.v20, offset);
         break;
     case 0x108C:
         D_01B011E0 = 1;
@@ -275,16 +282,16 @@ s32 func_01B06F20(void)
             func_002DD020(D_01B00FD0, D_01B00CB0.v20, ofs);
             ofs[0] = dir[0] * 10.0f;
             ofs[2] = dir[2] * 10.0f;
-            func_002DD038(ofs, D_01B00CB0.v20, ofs);
+            func_002DD038(ofs, D_01B00CB0.v20, offset);
             break;
         case 2:
             ofs[0] = dir[0] * 220.0f;
             ofs[2] = dir[2] * 220.0f;
             D_01B00CB0.v20[1] -= 120.0f;
-            func_002DD020(D_01B00FD0, D_01B00CB0.v20, ofs);
+            func_002DD020(D_01B00FD0, D_01B00CB0.v20, offset);
             ofs[0] = dir[0] * 10.0f;
             ofs[2] = dir[2] * 10.0f;
-            func_002DD038(ofs, D_01B00CB0.v20, ofs);
+            func_002DD038(offset, D_01B00CB0.v20, offset);
             break;
         default:
             goto common;
@@ -298,13 +305,13 @@ s32 func_01B06F20(void)
     common:
         ofs[0] = dir[0] * 90.0f;
         ofs[2] = dir[2] * 90.0f;
-        func_002DD020(D_01B00FD0, D_01B00CB0.v20, ofs);
+        func_002DD020(D_01B00FD0, D_01B00CB0.v20, offset);
         ofs[0] = dir[0] * 120.0f;
         ofs[2] = dir[2] * 120.0f;
-        func_002DD038(ofs, D_01B00CB0.v20, ofs);
+        func_002DD038(offset, D_01B00CB0.v20, offset);
         break;
     }
-    func_002DD038(D_01B00FE0, ofs, D_01B00FD0);
+    func_002DD038(D_01B00FE0, offset, D_01B00FD0);
     D_01B00FE0[1] = 0.0f;
 
     func_002B4980(D_01B00668);
