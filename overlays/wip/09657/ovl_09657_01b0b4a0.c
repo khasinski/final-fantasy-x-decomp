@@ -733,8 +733,6 @@ retry:
         case 70:
             MsEffectEndMotion(p70b0->id, 0);
             D_01B09C68.state = 700;
-            /* DEBT(ORDER): Publish phase 700 before advancing the local controller state and counter. */
-            __asm__("" : : : "memory");
             s4->stateFrames = 0;
             s4->state++;
             break;
