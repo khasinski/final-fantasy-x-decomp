@@ -203,7 +203,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     {
     Entry *e;
     int k;
-    for (k = 0, e = entries; k < mesh->count; k++, e++) {
+    for (k = 0, e = entries; k < mesh->count; e++, k++) {
         Submesh *sub = e->submesh;
         /* The 32-byte group header has kind/count at +1/+2, TEX0 at +8 and ALPHA bytes at +0x10. */
         Group *group = (Group *)((u8 *)sub + sub->group_offset);
