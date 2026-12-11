@@ -207,6 +207,7 @@ void func_01B0B938(ArgB938 *arg)
     AnimationNode *p90c0 = &D_01B08CC0[4];
     AnimationNode *p91c0 = &D_01B08CC0[5];
     u8 *p7760 = D_01B07760;
+    u8 *p7190 = D_01B07190;
     ObjB938 *s4 = arg->obj;
 
 retry:
@@ -259,10 +260,10 @@ retry:
             p7140->translation[2] = -0.1f;
             m50.linkedInit.link = 0;
             func_01B0F0D0(&m50.linkedInit);
-            m50.linkedInit.node = p5240;
-            m50.linkedInit.link = p51f0;
-            m50.linkedInit.source = D_01B07190;
             m->linkedInit.parent = D_01B00D00;
+            m50.linkedInit.node = p5240;
+            m50.linkedInit.source = p7190;
+            m50.linkedInit.link = p51f0;
             func_01B0F0D0(&m50.linkedInit);
             func_00282060(effectPool, 1, 96);
             func_00282060(secondaryPool, 4, 64);
