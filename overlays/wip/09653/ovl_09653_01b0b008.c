@@ -158,8 +158,8 @@ static inline void initialize_transform(ComponentTransformNode *object, void *pa
 {
     ComponentTransformInit command;
     command.position = position;
-    command.parent = parent;
     command.object = object;
+    command.parent = parent;
     command.scale = scale;
     command.componentData = componentData;
     command.rotation = rotation;
