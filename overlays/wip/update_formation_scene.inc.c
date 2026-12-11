@@ -803,8 +803,9 @@ int UPDATE_FORMATION_SCENE(void)
                     count = 32;
                 do {
                     int forkFrame = age - 1;
-                    for (i = 0; i < 3; i++) {
-                        float *from = SCENE_PARTY[i].transform.coordinates;
+                    Actor *actor;
+                    for (i = 0, actor = SCENE_PARTY; i < 3; i++, actor++) {
+                        float *from = actor->transform.coordinates;
                         for (j = 0; j < 2; j++, sequence++) {
                             Position v, extra, mirror, pad[2], path[3];
                             float w, *to;
