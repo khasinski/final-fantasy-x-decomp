@@ -180,43 +180,57 @@ s32 func_01B06F20(void)
     float dir[4];
     float ofs[4];
     float angle;
+    FlagObj *grp;
     /* DEBT(REG): the original keeps the offset vector's address in a saved register
        from the prologue on; a separate pointer reproduces that allocation. */
     float *offset;
 
     offset = ofs;
+    grp = &D_01B00A78;
     func_01B04E80();
     {
         u8 *base = D_01C8B2A0;
         D_01B00A40 = base;
         D_01B0004C = base + 0x48000;
     }
+
     call_func_01B16A18(D_01B00A60);
+
     call_func_01B16A18(D_01B00A48);
+
     call_func_01B0BAC0(&D_01B00A78, 0);
     D_01B00A78.b1B = 1;
+
     call_func_01B0BAC0(&D_01B00A98, 0);
     D_01B00A98.b1B = 1;
+
     call_func_01B0BAC0(D_01B00AB8, 0);
+
     call_func_01B0BAC0(D_01B00AD8, 0);
+
     func_001B6790(D_01B00680, D_01B00FB0);
     D_01B00FB0[3] = 1.0f;
 
-    call_func_01B10348(&D_01B00F80, &D_01B00A78);
+    call_func_01B10348(&D_01B00F80, grp);
+
     func_002DD0B0(D_01B00F80.v20, D_01B00FB0);
     D_01B00F80.v20[1] = D_01B00688;
+
     D_01B00FF0 = func_001B4E58(D_01B00680);
 
-    call_func_01B10348_r(&D_01B00CB0, &D_01B00A78);
+    call_func_01B10348_r(&D_01B00CB0, grp);
+
     calc_center(D_01B00CB0.v20);
 
     call_func_01B10EB0_r(&D_01B00B30, &D_01B00A78);
     *(s32 *)&D_01B00B30.v20[0] = 0;
+
     func_001B6E48(D_01B00680, &angle);
     *(s32 *)&D_01B00B30.v20[2] = 0;
     *(s32 *)&D_01B00B30.v20[1] = (s32)((4.712389f - angle) * 32768.0f / 3.1415927f);
 
     call_func_01B10348(body = &D_01B00B00, &D_01B00A78);
+
     func_00110220(D_01B00FF0, &D_01B00B00.v20[0], &D_01B00B00.v20[1], &D_01B00B00.v20[2]);
     D_01B00B00.v20[3] = 1.0f;
 
@@ -228,18 +242,22 @@ s32 func_01B06F20(void)
 
     call_func_01B11A28(&D_01B00B60, &D_01B00A78, D_01B00830, body, &D_01B00B30, &D_01B011F0);
     D_01B00B60.b14C = 1;
+
     call_func_01B11AB0(&D_01B00B60, D_01B00A74);
 
     call_func_01B13FF8(&D_01B01050, &D_01B00A78, D_01B007A0, D_01B00800, D_01B007D0);
     D_01B01050.kind = 0x10;
     D_01B01050.handle = D_01B00FF0;
+
     call_func_01B10818(&D_01B01000, &D_01B00A78, &D_01B01050);
     D_01B01000.v30[0] = -0.3f;
     D_01B01000.v30[1] = -0.2f;
     D_01B01000.v30[2] = 0.0f;
+
     func_002DD038(D_01B00FC0, D_01B00CB0.v20, D_01B00FB0);
 
     call_func_01B10348_r(&D_01B011B0, &D_01B00A78);
+
     func_002DCEC8(dir, D_01B00FC0);
     dir[3] = dir[0];
     dir[0] = dir[2];
@@ -308,18 +326,27 @@ s32 func_01B06F20(void)
         func_002DD038(offset, D_01B00CB0.v20, offset);
         break;
     }
+
     func_002DD038(D_01B00FE0, offset, D_01B00FD0);
     D_01B00FE0[1] = 0.0f;
 
     func_002B4980(D_01B00668);
     D_01B17B84 = func_002B49A0(D_01B00668, 8, 0);
+
     func_002678E0(D_01B17B84, D_01B00050);
+
     func_00267A68(D_01B17B58, D_01B17B84, D_01C0B2A0, 0x80000);
+
     func_002D02E8(D_01B00668, 0, 1000, 2);
+
     func_002944B0(D_01B00668, 0, 1000, 2);
+
     func_00294468(func_002B49A0(D_01B00668, 6, 4), 0, 2);
+
     func_01B06DB8(D_01B015C0);
+
     func_01B067D0();
+
     func_00110648(D_01B00FF0, 0);
     return 0;
 }
