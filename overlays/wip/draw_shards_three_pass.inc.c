@@ -1,8 +1,18 @@
+/* Three-pass shard renderer: back-face and guard-band culls each OMD type-3 triangle on VU0 and streams ten-triangle
+ * GIF packets from two alternating scratchpad banks. Each triangle packet carries a pass with the mesh UVs, a pass
+ * with the overlay mesh UVs shifted by (u, v), and a pass whose texture coordinates follow the view-space normals.
+ * The including file defines DRAW_SHARD, GET_PROJECTION_MATRICES, GET_FOG_VECTORS and PROJECT_VERTICES. */
 #include "vu0.h"
 #include "ffx/t2.h"
+
 typedef float ShardVec[4] __attribute__((aligned(16)));
 typedef ShardVec ShardMatrix[4];
-typedef R2Qw ShardQword;
+typedef union {
+    u_long128 q;
+    u64 d[2];
+    u32 w[4];
+} ShardQword;
+
 /* OMD type 3 uses a 40-byte per-triangle record after the 16-byte primitive header. */
 typedef struct {
     u8 colors[12];
@@ -12,216 +22,274 @@ typedef struct {
     u16 normal[3];
     u16 pad26;
 } ShardTriangle;
-enum { QWORDS_PER_FACE = 34, FACES_PER_BANK = 10 };
+
+extern void *func_001038F8(void);
 extern void GET_PROJECTION_MATRICES(ShardMatrix, ShardMatrix);
 extern void GET_FOG_VECTORS(ShardVec, s32 *);
-extern void PROJECT_VERTICES(s16 *, float *, int, int);
+extern void PROJECT_VERTICES(void *, void *, void *, int);
+
 #include "textured_mesh_matrix.h"
-/* Check the projected triangle against the screen limits in vf20 and vf21. */
-static inline int clip_status(void)
-{
-    int status;
-    VU0_OP("vnop");
-    VU0_OP("ctc2 $0, $vi16");
-    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");
-    VU0_OP("vsub.xy $vf30, $vf20, $vf22");
-    VU0_OP("vsub.xyw $vf30, $vf23, $vf21");
-    VU0_OP("vsub.xy $vf30, $vf20, $vf23");
-    VU0_OP("vsub.xyw $vf30, $vf24, $vf21");
-    VU0_OP("vsub.xy $vf30, $vf20, $vf24");
-    VU0_OP("vnop");
-    VU0_OP("vnop");
-    VU0_OP("vnop");
-    VU0_OP("vnop");
-    VU0_OP("vnop");
-    VU0_CFC2(status, 16);
-    return status;
-}
 
-static inline ShardQword *bank_address(int n) { return (ShardQword *)(n ? 0x70002000 : 0x70000000); }
+/* Tier 1.5: load the three projected corners into vf22..vf24 and store their face normal. */
+#define FACE_NORMAL(dst, a, b, c)                                                                  \
+    __asm__ volatile("lqc2 $vf22, 0(%1)\n\tlqc2 $vf23, 0(%2)\n\tlqc2 $vf24, 0(%3)\n\t"             \
+                     "vsub.xyz $vf31, $vf23, $vf22\n\tvsub.xyz $vf30, $vf24, $vf22\n\t"            \
+                     "vopmula.xyz ACC, $vf31, $vf30\n\tvopmsub.xyz $vf30, $vf30, $vf31\n\t"        \
+                     "sqc2 $vf30, 0(%0)"                                                           \
+                     :                                                                             \
+                     : "r"(dst), "r"(a), "r"(b), "r"(c)                                            \
+                     : "memory")
 
-static inline void load_uv(const s16 uv[2])
-{
-    int s = (s16)uv[0], t = (s16)uv[1];
-    u_long128 sq, tq, packed;
-    MMI_OP3("pextlw", sq, 4096, s);
-    MMI_OP3Z("pextlw", tq, t);
-    MMI_OP3("pextlw", packed, tq, sq);
-    VU0_QMTC2(31, packed);
-    VU0_OP("vitof12.xyzw $vf31,$vf31");
-}
+/* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
+/* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
+#define CLIP_FLAGS(flags)                                                                          \
+    VU0_OP("vnop");                                                                                \
+    VU0_OP("ctc2 $0, $vi16");                                                                      \
+    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
+                     "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
+                     "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
+                     "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
+                     : "=r"(flags)                                                                 \
+                     :                                                                             \
+                     : "$7")
 
-static inline void load_normal(const s16 v[3])
-{
-    u_long128 a, b;
-    MMI_OP3("pextlw", a, (int)v[2], (int)v[0]);
-    MMI_OP3("pextlw", b, 4096, (int)v[1]);
-    MMI_OP3("pextlw", a, b, a);
-    VU0_QMTC2(18, a);
-    VU0_OP("vitof12.xyzw $vf18,$vf18");
-}
-#define EMIT(vf, k)                                                                                          \
-    do {                                                                                                     \
-        ShardQword *first = packet + 3 + 3 * k, *second = first + 11, *third = second + 11;                  \
-        load_uv(tri->uv[k]);                                                                                 \
-        VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
-        VU0_SQC2(31, 0, first);                                                                              \
-        load_uv(overlay->uv[k]);                                                                             \
-        VU0_OP("vadd.xy $vf31,$vf31,$vf19");                                                                 \
-        VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
-        VU0_SQC2(31, 0, second);                                                                             \
-        load_normal(normals[tri->normal[k]]);                                                                \
-        VU0_OP("vmulax.xyzw ACC,$vf5,$vf18x");                                                               \
-        VU0_OP("vmadday.xyzw ACC,$vf6,$vf18y");                                                              \
-        VU0_OP("vmaddaz.xyzw ACC,$vf7,$vf18z");                                                              \
-        VU0_OP("vmaddw.xyzw $vf31,$vf8,$vf18w");                                                             \
-        VU0_OP("vadd.xy $vf31,$vf31,$vf25");                                                                 \
-        VU0_OP("vmul.xyzw $vf31,$vf31,$vf12");                                                               \
-        VU0_OP("vadd.z $vf31,$vf0,$vf25");                                                                   \
-        VU0_OP("vmulw.xyz $vf31,$vf31,$vf" #vf "w");                                                         \
-        VU0_SQC2(31, 0, third);                                                                              \
-        /* Retail reads the auxiliary depth word before VU conversion, leaving the packet XYZ unchanged. */  \
-        (void)depth[tri->vertex[k]];                                                                         \
-        VU0_OP("vftoi4.xyzw $vf31,$vf" #vf);                                                                 \
-        VU0_SQC2(31, 32, first);                                                                             \
-        VU0_SQC2(31, 32, second);                                                                            \
-        VU0_SQC2(31, 32, third);                                                                             \
-    } while (0)
+/* Tier 1.5: STQ of one corner from its 4.12 fixed-point mesh UV (first pass). */
+/* DEBT(REG): retail unpacks the UV through a3, t0 and t1. */
+#define CORNER_UV(vf, uv)                                                                          \
+    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\t"                             \
+                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t"             \
+                     "qmtc2 $7, $vf31\n\tvitof12.xyzw $vf31, $vf31\n\t"                            \
+                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0(%0)"                    \
+                     :                                                                             \
+                     : "r"(p), "r"(uv)                                                             \
+                     : "$7", "$8", "$9", "memory")
 
-static inline void set_colors(ShardQword *first, const ShardQword *color)
+/* Tier 1.5: STQ of one corner from the overlay UV shifted by vf19 (second pass, eleven quadwords on). */
+/* DEBT(REG): retail unpacks the UV through a3, t0 and t1. */
+#define CORNER_SHIFTED_UV(vf, uv)                                                                  \
+    __asm__ volatile("li $9, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\t"                             \
+                     "pextlw $7, $9, $7\n\tpextlw $9, $0, $8\n\tpextlw $7, $9, $7\n\t"             \
+                     "qmtc2 $7, $vf31\n\tvitof12.xyzw $vf31, $vf31\n\t"                            \
+                     "vadd.xy $vf31, $vf31, $vf19\n\t"                                             \
+                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0xb0(%0)"                 \
+                     :                                                                             \
+                     : "r"(p), "r"(uv)                                                             \
+                     : "$7", "$8", "$9", "memory")
+
+/* Tier 1.5: STQ of one corner from its view-space normal (third pass, 22 quadwords on). */
+/* DEBT(REG): retail unpacks the normal through a3, t0, t1 and t2. */
+#define CORNER_NORMAL_STQ(vf, normal)                                                              \
+    __asm__ volatile("li $10, 4096\n\tlh $7, 0(%1)\n\tlh $8, 2(%1)\n\tlh $9, 4(%1)\n\t"            \
+                     "pextlw $7, $9, $7\n\tpextlw $9, $10, $8\n\tpextlw $7, $9, $7\n\t"            \
+                     "qmtc2 $7, $vf18\n\tvitof12.xyzw $vf18, $vf18\n\t"                            \
+                     "vmulax.xyzw ACC, $vf5, $vf18x\n\tvmadday.xyzw ACC, $vf6, $vf18y\n\t"         \
+                     "vmaddaz.xyzw ACC, $vf7, $vf18z\n\tvmaddw.xyzw $vf31, $vf8, $vf18w\n\t"       \
+                     "vadd.xy $vf31, $vf31, $vf25\n\tvmul.xyzw $vf31, $vf31, $vf12\n\t"            \
+                     "vadd.z $vf31, $vf0, $vf25\n\t"                                               \
+                     "vmulw.xyz $vf31, $vf31, $vf" #vf "w\n\tsqc2 $vf31, 0x160(%0)"                \
+                     :                                                                             \
+                     : "r"(p), "r"(normal)                                                         \
+                     : "$7", "$8", "$9", "$10", "memory")
+
+/* Tier 1.5: XYZF2 of one corner into all three passes. The auxiliary depth word is read but unused. */
+#define CORNER_XYZ(vf, depth)                                                                      \
+    __asm__ volatile("vftoi4.xyzw $vf31, $vf" #vf "\n\t"                                           \
+                     "sqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 0xb0(%0)\n\tsqc2 $vf31, 0x160(%0)"          \
+                     :                                                                             \
+                     : "r"(p), "r"(depth)                                                          \
+                     : "memory")
+
+#define WRITE_VERTEX(vf, k)                                                                        \
+    CORNER_UV(vf, tri->uv[k]);                                                                     \
+    CORNER_SHIFTED_UV(vf, overlay->uv[k]);                                                         \
+    CORNER_NORMAL_STQ(vf, normals[tri->normal[k]]);                                                \
+    p += 2;                                                                                        \
+    CORNER_XYZ(vf, depth[tri->vertex[k]])
+
+static inline void copy_qword(void *dst, void *src)
 {
-    int k;
-    for (k = 0; k < 3; k++, first += 3) {
-        first->q = color->q;
-    }
+    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_SQ_A3(dst);
 }
 
 void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix normalMatrix, u64 secondTexture,
                 u64 thirdTexture, int firstAlpha, int secondAlpha, int thirdAlpha, int tint, float u, float v)
 {
     ShardMatrix screen, camera, transform;
-    ShardVec bias, scale, shift, fogParameters, normal;
+    ShardVec bias, scale, shift, fogParameters;
     s32 fogColor[4];
-    ShardQword colors[3], *packet, *bank;
+    ShardQword colors[3];
+    ShardVec normal;
+    void *ch;
+    ShardQword *p, *q, *r, *pkt;
     OmdPrimH *group, *otherGroup;
-    ShardTriangle *overlay;
-    s16(*vertices)[3], (*normals)[3];
+    ShardTriangle *tri, *overlay;
+    s16(*normals)[3];
     ShardVec *projected;
-    volatile float *depth;
-    int i, j, left, bankIndex = 0, used = 0;
-    void *channel;
+    float *depth;
+    u64 tex;
+    int i, k, left, next, used, info;
+    int j = 0;
+
     func_002DA610(0, 0);
-    colors[0].w[0] = colors[0].w[1] = colors[0].w[2] = 128;
-    colors[0].w[3] = (s32)((u32)firstAlpha << 7) / 128;
-    colors[1].w[0] = (u32)tint + 64;
+    colors[0].w[0] = 128;
+    colors[0].w[1] = 128;
+    colors[0].w[2] = 128;
+    colors[0].w[3] = (int)(firstAlpha << 7) / (int)colors[0].w[2];
+    colors[1].w[0] = tint + 64;
     colors[1].w[1] = 64;
     colors[1].w[2] = 128;
-    colors[1].w[3] = (s32)((u32)secondAlpha << 7) / 128;
-    colors[2].w[0] = colors[2].w[1] = colors[2].w[2] = 128;
-    colors[2].w[3] = (s32)((u32)thirdAlpha << 7) / 128;
-    /* Each bank holds ten triangles. One GIFtag repeats the eleven-register format for all three passes. */
-    for (i = 0; i < 2; i++) {
-        bank = bank_address(i & 1);
-        bank->q = 0;
-        bank->w[0] = 0x70000000 | QWORDS_PER_FACE * FACES_PER_BANK;
-        packet = bank + 1;
-        for (j = 0; j < FACES_PER_BANK; j++, packet += QWORDS_PER_FACE) {
-            ShardQword *second = packet + 12, *third = packet + 23;
-            packet[0].d.lo = 0xb02dc00000008003UL;
-            packet[0].d.hi = 0x04124124126eUL;
-            packet[1].d.lo = 0x8000000044UL;
-            packet[1].d.hi = 66;
-            set_colors(packet + 4, &colors[0]);
-            second[0].d.lo = 0x8000000048UL;
-            second[0].d.hi = 66;
-            second[1].d.lo = secondTexture;
-            set_colors(second + 3, &colors[1]);
-            third[0].d.lo = 0x8000000048UL;
-            third[0].d.hi = 66;
-            third[1].d.lo = thirdTexture;
-            set_colors(third + 3, &colors[2]);
+    colors[1].w[3] = (int)(secondAlpha << 7) / (int)colors[1].w[2];
+    colors[2].w[0] = 128;
+    colors[2].w[1] = 128;
+    colors[2].w[2] = 128;
+    colors[2].w[3] = (int)(thirdAlpha << 7) / (int)colors[2].w[2];
+
+    /* Prefill both scratchpad banks with ten triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ of all passes). */
+    for (; j < 2; j = next) {
+        next = j + 1;
+        p = (ShardQword *)((j & 1) == 0 ? 0x70000000 : 0x70002000);
+        p->q = 0;
+        p->w[0] = 0x70000154;
+        p++;
+        for (k = 9; k >= 0; k--) {
+            q = p + 12;
+            r = p + 23;
+            p->q = 0;
+            p->d[0] = 0xB02DC00000008003ULL;
+            p->d[1] = 0x04124124126EULL;
+            p++;
+            p->d[0] = 0x0000008000000044ULL;
+            p->d[1] = 0x42;
+            p++;
+            copy_qword(&p[2], &colors[0]);
+            copy_qword(&p[5], &colors[0]);
+            copy_qword(&p[8], &colors[0]);
+            q->d[0] = 0x0000008000000048ULL;
+            q->d[1] = 0x42;
+            q++;
+            q->d[0] = secondTexture;
+            q++;
+            copy_qword(&q[1], &colors[1]);
+            copy_qword(&q[4], &colors[1]);
+            copy_qword(&q[7], &colors[1]);
+            r->d[0] = 0x0000008000000048ULL;
+            r->d[1] = 0x42;
+            r++;
+            r->d[0] = thirdTexture;
+            r++;
+            copy_qword(&r[1], &colors[2]);
+            copy_qword(&r[4], &colors[2]);
+            copy_qword(&r[7], &colors[2]);
+            p = r + 9;
         }
     }
-    channel = func_002DB6D8(2);
+
+    info = 0;
+    ch = func_002DB6D8(2);
+    used = 0;
     GET_PROJECTION_MATRICES(screen, camera);
     GET_FOG_VECTORS(fogParameters, fogColor);
-    bias[0] = bias[1] = bias[2] = 1;
-    bias[3] = 0;
-    scale[0] = scale[1] = .5f;
-    scale[2] = scale[3] = 0;
+    bias[0] = 1.0f;
+    bias[1] = 1.0f;
+    bias[2] = 1.0f;
+    bias[3] = 0.0f;
+    scale[0] = 0.5f;
+    scale[1] = 0.5f;
+    scale[2] = 0.0f;
+    scale[3] = 0.0f;
     shift[0] = u;
     shift[1] = v;
-    shift[2] = shift[3] = 0;
-    VU0_CTC2(21, 0x437f0000);
-    VU0_OP("vsub.xyzw $vf21,$vf0,$vf0");
-    VU0_LQC2(25, 0, bias);
-    VU0_LQC2(12, 0, scale);
-    VU0_LQC2(19, 0, shift);
+    shift[2] = 0.0f;
+    shift[3] = 0.0f;
+    {
+        /* DEBT(REG): retail builds I = 255.0f in a3 right before the ctc2. */
+        register u32 unit __asm__("$7");
+
+        /* DEBT(ORDER): keeps the lui after the vector stores. */
+        __asm__ volatile("lui %0, 0x437f" : "=r"(unit));
+        VU0_CTC2(21, unit);
+    }
+    VU0_OP("vsub.xyzw $vf21, $vf0, $vf0");
+    __asm__ volatile("lqc2 $vf25, 0(%0)\n\tlqc2 $vf12, 0(%1)\n\tlqc2 $vf19, 0(%2)"
+                     :
+                     : "r"(bias), "r"(scale), "r"(shift)
+                     : "memory");
     VU0_LQC2(17, 0, fogParameters);
-    VU0_QMTC2(20, 0x4580000045800000UL);
-    VU0_LQC2(5, 0, normalMatrix);
-    VU0_LQC2(6, 16, normalMatrix);
-    VU0_LQC2(7, 32, normalMatrix);
-    VU0_LQC2(8, 48, normalMatrix);
-    bank = bank_address(0);
-    packet = bank + 1;
+    {
+        /* DEBT(REG): retail builds the 4096,4096 guard band in a3. */
+        register u64 guard __asm__("$7") = 0x4580000045800000ULL;
+        VU0_QMTC2(20, guard);
+    }
+    __asm__ volatile("lqc2 $vf5, 0(%0)\n\tlqc2 $vf6, 16(%0)\n\tlqc2 $vf7, 32(%0)\n\tlqc2 $vf8, 48(%0)"
+                     :
+                     : "r"(normalMatrix)
+                     : "memory");
+
+    pkt = (ShardQword *)0x70000000;
+    p = (ShardQword *)0x70000010;
     group = (OmdPrimH *)((u8 *)mesh + mesh->pa);
     otherGroup = (OmdPrimH *)((u8 *)overlayMesh + overlayMesh->pa);
-    vertices = (s16(*)[3])((u8 *)mesh + mesh->va);
     normals = (s16(*)[3])((u8 *)mesh + mesh->na);
     multiply_matrix(transform, camera, model);
     multiply_matrix(transform, screen, transform);
     VU0_LOAD_MATRIX_ROWS(transform);
-    projected = (ShardVec *)Sg_PacketGetPtr();
-    depth = (float *)((u8 *)Sg_PacketGetPtr() + 0x80000);
-    PROJECT_VERTICES((s16 *)vertices, (float *)projected, (s32)depth, mesh->vc);
-    for (left = mesh->pc; left > 0;) {
-        ShardTriangle *tri = (ShardTriangle *)(group + 1);
-        u64 groupTexture = group->tex0[0] | ((u64)group->tex0[1] << 32);
+    projected = func_001038F8();
+    depth = (float *)((u8 *)func_001038F8() + 0x80000);
+    PROJECT_VERTICES((u8 *)mesh + mesh->va, projected, depth, mesh->vc);
+    for (left = mesh->pc; left > 0; left -= group->pc, group = (OmdPrimH *)tri) {
+        tex = ((u64)group->tex0[1] << 32) | group->tex0[0];
+        tri = (ShardTriangle *)(group + 1);
         overlay = (ShardTriangle *)(otherGroup + 1);
-        if (group->ptype == 3)
+        if (group->ptype == 3) {
             for (i = 0; i < group->pc; i++, tri++, overlay++) {
-                VU0_LQC2(22, 0, projected[tri->vertex[0]]);
-                VU0_LQC2(23, 0, projected[tri->vertex[1]]);
-                VU0_LQC2(24, 0, projected[tri->vertex[2]]);
-                VU0_OP("vsub.xyz $vf31,$vf23,$vf22");
-                VU0_OP("vsub.xyz $vf30,$vf24,$vf22");
-                VU0_OP("vopmula.xyz ACC,$vf31,$vf30");
-                VU0_OP("vopmsub.xyz $vf30,$vf30,$vf31");
-                VU0_SQC2(30, 0, normal);
-                if (normal[2] < 0.f || (clip_status() & 0xc0))
+                u32 clipped;
+
+                FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
+                            tri->vertex[2] * 16 + (u32)projected);
+                if (normal[2] < 0.0f) {
                     continue;
-                packet[2].d.lo = groupTexture;
-                EMIT(22, 0);
-                EMIT(23, 1);
-                EMIT(24, 2);
-                packet += QWORDS_PER_FACE;
-                if (++used >= FACES_PER_BANK) {
+                }
+                CLIP_FLAGS(clipped);
+                if (clipped != 0) {
+                    continue;
+                }
+                p += 2;
+                p->d[0] = tex;
+                p++;
+                WRITE_VERTEX(22, 0);
+                p++;
+                WRITE_VERTEX(23, 1);
+                p++;
+                WRITE_VERTEX(24, 2);
+                p += 23;
+                if (++used >= 10) {
                     func_002DA610(0, 0);
-                    func_002DBA28(channel, (s32)((u32)bank | 0x80000000));
-                    bankIndex ^= 1;
-                    bank = bank_address(bankIndex);
-                    bank->q = 0;
-                    bank->w[0] = 0x70000000 | QWORDS_PER_FACE * FACES_PER_BANK;
-                    packet = bank + 1;
+                    func_002DBA28(ch, (u32)pkt | 0x80000000);
                     used = 0;
+                    info ^= 1;
+                    p = (ShardQword *)(info == 0 ? 0x70000000 : 0x70002000);
+                    pkt = p;
+                    p->q = 0;
+                    p->w[0] = 0x70000154;
+                    p++;
                 }
             }
-        if (used) {
-            bank->q = 0;
-            bank->w[0] = 0x70000000 | used * QWORDS_PER_FACE;
-            func_002DA610(0, 0);
-            func_002DBA28(channel, (s32)((u32)bank | 0x80000000));
-            bankIndex ^= 1;
-            bank = bank_address(bankIndex);
-            bank->q = 0;
-            bank->w[0] = 0x70000000 | QWORDS_PER_FACE * FACES_PER_BANK;
-            packet = bank + 1;
-            used = 0;
         }
-        /* Other primitive types consume the group header alone in both streams. */
-        left -= group->pc;
-        group = (OmdPrimH *)tri;
+        if (used != 0) {
+            pkt->q = 0;
+            pkt->w[0] = (used * 34) | 0x70000000;
+            used = 0;
+            func_002DA610(0, 0);
+            func_002DBA28(ch, (u32)pkt | 0x80000000);
+            info ^= 1;
+            p = (ShardQword *)(info == 0 ? 0x70000000 : 0x70002000);
+            pkt = p;
+            p->q = 0;
+            p->w[0] = 0x70000154;
+            p++;
+        }
         otherGroup = (OmdPrimH *)overlay;
     }
     func_002DA610(0, 0);
