@@ -133,16 +133,21 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
     ang = rg->a;
     g = rg->da;
     for (i = 0; i < 33; i++) {
-        Vec4 *p = (Vec4 *)((u8 *)mesh + mesh->vertexOffset) + i;
+        register Vec4 *p __asm__("$5"); /* DEBT(REG) */
+        register int off __asm__("$2"); /* DEBT(REG) */
+        register int w __asm__("$6"); /* DEBT(REG) */
         register float hz __asm__("$f1"); /* DEBT(REG): the band height lives in $f1 */
 
-        a = (int)(ox - ang) & 0xFFF;
+        off = i * 16;
+        p = (Vec4 *)((u8 *)mesh + mesh->vertexOffset + off);
+        w = (int)(ox - ang) & 0xFFF;
         hz = dr - t;
-        hz = eff_sin_t[a] * hz;
-        if (a < 0x800) {
-            k = a / 2;
+        hz = eff_sin_t[w] * hz;
+        if (w < 0x800) {
+            k = w / 2;
         } else {
-            k = (a - 0x800) / 2;
+            k = w - 0x800;
+            k = k / 2;
         }
         k += 0x200;
         cs = eff_sin_t[k];
