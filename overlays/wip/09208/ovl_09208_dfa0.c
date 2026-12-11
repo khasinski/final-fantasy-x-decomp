@@ -758,20 +758,20 @@ dispatch:
             SceneCommand *message = &command;
             command.particle.obj = particleObject0;
             message->particle.parent = &D_01B00D30;
-            command.particle.transform = particleTransform0;
             command.particle.res = D_01B1E36C;
             message->particle.heap = &D_01B1E340;
+            message->particle.transform = particleTransform0;
             message->particle.idx = 4;
             func_01B1BF88(&message->particle);
-            message->resource.parent = &D_01B00CF0;
             message->resource.resource = D_01B00848;
+            message->resource.parent = &D_01B00CF0;
             message->resource.source = &D_01B00AB0;
             message->resource.target = translation0;
             message->resource.index = 2;
             message->resource.object = &D_01B0B8C0[2];
             func_01B1B718(&message->resource);
             message->countdown.object = &D_01B0B8C0[2];
-            message->countdown.frames = 0;
+            command.countdown.frames = 0;
             func_01B1B6E0(&message->countdown);
         }
         frame = 0;
