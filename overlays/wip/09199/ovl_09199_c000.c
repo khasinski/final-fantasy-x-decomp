@@ -888,8 +888,8 @@ retry:
         p6d30->color[0] = 1.0f;
         m50.lightFade.fade.object = p6d30;
         m50.lightFade.fade.mode = 0;
-        m50.lightFade.fade.rate = 0.1f;
-        m50.lightFade.endThreshold = 1.0f;
+        m->lightFade.fade.rate = 0.1f;
+        m->lightFade.endThreshold = 1.0f;
         func_01B14AD0(&m->lightFade);
         mE8 = p6ff0;
         func_01B11CC8(&mE8);
