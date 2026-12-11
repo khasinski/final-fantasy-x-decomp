@@ -85,7 +85,7 @@ extern void SCENE_START_EFFECT(void *, int, float, float, float, float, float, f
 /* Sprites are started through a helper that takes the three floats ahead of the colour: inlining copies its
  * parameters in this order, which puts the float loads ahead of the colour constant as in retail. */
 static inline void startSprite(Sprite *sprite, void *path, int points, int life, int a, int b, void *texture,
-                                    float size, float speed, float accel, int color, int flags, int count)
+                               float size, float speed, float accel, int color, int flags, int count)
 {
     SCENE_START_SPRITE(sprite, path, points, life, a, b, texture, color, flags, count, size, speed, accel);
 }
