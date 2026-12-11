@@ -285,6 +285,8 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
             r += dr;
             u2 = c1 * t;
             v2 = e * t;
+            /* DEBT(ORDER): retail finishes every product of the old radius before advancing it. */
+            __asm__ volatile("");
             tn = t + r;
             u1 = c0 * tn;
             v1 = s0 * tn;
