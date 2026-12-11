@@ -258,14 +258,14 @@ static __inline__ void call_initPass(void *a, void *b, void *c)
 }
 
 /* Start effect E on TARGET, enable it and put it in mode 0. */
-#define START_EFFECT(e, target, type) \
-    do { \
-        Effect *e_ = &(e); \
-        call_initEffect(e_, resource, (target), &pc, indexValue, (void *)(type)); \
-        e_->flags |= 6; \
-        call_modeEffect(e_, 0); \
-    } while (0)
+static __inline__ void startEffect(Effect *e, void *target, s32 type)
+{
+    call_initEffect(e, resource, target, &pc, indexValue, (void *)type);
+    e->flags |= 6;
+    call_modeEffect(e, 0);
+}
 
+#define START_EFFECT(e, target, type) startEffect(&(e), (target), (type))
 #define MAKE_EMITTER(out, xform, n) \
     call_makeEmitter((out), emitterManager, (xform), emitterResource, emitterTable, (void *)(n))
 
