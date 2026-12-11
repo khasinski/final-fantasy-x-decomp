@@ -31,15 +31,15 @@
 <rect x="370" y="84" width="322" height="104" rx="8" fill="#161b22" stroke="#30363d"/>
 <rect x="370" y="84" width="322" height="4" rx="2" fill="#06b6d4"/>
 <text x="386" y="110" class="kpi-lbl">584 EE Overlays</text>
-<text x="386" y="142" class="kpi-val" style="fill:#06b6d4">98.90%</text>
+<text x="386" y="142" class="kpi-val" style="fill:#06b6d4">98.92%</text>
 <text x="386" y="162" class="kpi-sub">C; 0.12 MB VU0/MMI unverified</text>
 <text x="386" y="178" class="tiny muted">427 / 584 full containers (73.1%)</text>
 <rect x="708" y="84" width="322" height="104" rx="8" fill="#161b22" stroke="#30363d"/>
 <rect x="708" y="84" width="322" height="4" rx="2" fill="#38bdf8"/>
 <text x="724" y="110" class="kpi-lbl">Combined Known EE</text>
-<text x="724" y="142" class="kpi-val" style="fill:#38bdf8">~99.02%</text>
+<text x="724" y="142" class="kpi-val" style="fill:#38bdf8">~99.04%</text>
 <text x="724" y="162" class="kpi-sub">C; + 1.60 MB HASM outside</text>
-<text x="724" y="178" class="tiny muted">17.63 / 17.81 MB  |  open 0.17 MB</text>
+<text x="724" y="178" class="tiny muted">17.64 / 17.81 MB  |  open 0.17 MB</text>
 <rect x="1046" y="84" width="322" height="104" rx="8" fill="#161b22" stroke="#30363d"/>
 <rect x="1046" y="84" width="322" height="4" rx="2" fill="#22c55e"/>
 <text x="1062" y="110" class="kpi-lbl">IOP &amp; VU1</text>
@@ -6586,14 +6586,14 @@
 <rect x="922" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09754 | PARTIAL | 100.0% C | matched 28,708B / open 0B (heuristic 0B) / proven asm 11,348B</title></rect>
 <rect x="947" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09756 | PARTIAL | 100.0% C | matched 28,724B / open 0B (heuristic 0B) / proven asm 11,348B</title></rect>
 <rect x="972" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09086 | PARTIAL | 97.7% C | matched 69,252B / open 1,608B (heuristic 1,608B) / proven asm 0B</title></rect>
-<rect x="997" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09654 | PARTIAL | 96.7% C | matched 49,884B / open 1,692B (heuristic 1,692B) / proven asm 0B</title></rect>
-<rect x="1022" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09431 | PARTIAL | 95.6% C | matched 77,932B / open 3,576B (heuristic 3,576B) / proven asm 0B</title></rect>
-<rect x="1047" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09317 | PARTIAL | 94.9% C | matched 46,720B / open 2,532B (heuristic 2,532B) / proven asm 0B</title></rect>
-<rect x="1072" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09194 | PARTIAL | 94.5% C | matched 72,312B / open 4,184B (heuristic 4,184B) / proven asm 0B</title></rect>
-<rect x="1097" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09647 | PARTIAL | 94.4% C | matched 70,844B / open 4,184B (heuristic 4,184B) / proven asm 0B</title></rect>
-<rect x="1122" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09053 | PARTIAL | 94.0% C | matched 19,708B / open 1,268B (heuristic 1,268B) / proven asm 0B</title></rect>
-<rect x="1147" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09392 | PARTIAL | 93.5% C | matched 33,372B / open 2,324B (heuristic 2,324B) / proven asm 0B</title></rect>
-<rect x="1172" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09478 | PARTIAL | 92.1% C | matched 55,852B / open 4,784B (heuristic 4,784B) / proven asm 0B</title></rect>
+<rect x="997" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09478 | PARTIAL | 97.2% C | matched 58,944B / open 1,692B (heuristic 1,692B) / proven asm 0B</title></rect>
+<rect x="1022" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09654 | PARTIAL | 96.7% C | matched 49,884B / open 1,692B (heuristic 1,692B) / proven asm 0B</title></rect>
+<rect x="1047" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09431 | PARTIAL | 95.6% C | matched 77,932B / open 3,576B (heuristic 3,576B) / proven asm 0B</title></rect>
+<rect x="1072" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09317 | PARTIAL | 94.9% C | matched 46,720B / open 2,532B (heuristic 2,532B) / proven asm 0B</title></rect>
+<rect x="1097" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09194 | PARTIAL | 94.5% C | matched 72,312B / open 4,184B (heuristic 4,184B) / proven asm 0B</title></rect>
+<rect x="1122" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09647 | PARTIAL | 94.4% C | matched 70,844B / open 4,184B (heuristic 4,184B) / proven asm 0B</title></rect>
+<rect x="1147" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09053 | PARTIAL | 94.0% C | matched 19,708B / open 1,268B (heuristic 1,268B) / proven asm 0B</title></rect>
+<rect x="1172" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09392 | PARTIAL | 93.5% C | matched 33,372B / open 2,324B (heuristic 2,324B) / proven asm 0B</title></rect>
 <rect x="1197" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09206 | PARTIAL | 90.2% C | matched 41,528B / open 4,524B (heuristic 4,524B) / proven asm 0B</title></rect>
 <rect x="1222" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09630 | PARTIAL | 89.9% C | matched 40,132B / open 4,524B (heuristic 4,524B) / proven asm 0B</title></rect>
 <rect x="1247" y="1436" width="21" height="21" rx="3" fill="#10b981" opacity="0.92"><title>file09196 | PARTIAL | 88.2% C | matched 69,068B / open 9,252B (heuristic 9,252B) / proven asm 0B</title></rect>
@@ -6619,8 +6619,8 @@
 <text x="1022.0" y="1594" class="small mono muted">2,022.4 KB — EE Resident Executable</text>
 <text x="238" y="1642" text-anchor="end" class="small" style="font-weight:600">EE Overlays (distinct)</text>
 <rect x="250" y="1626" width="578.66" height="24" rx="3" fill="#0b0f14"/>
-<rect x="250" y="1626" width="506.25" height="24" fill="#22c55e"/>
-<rect x="756.25" y="1626" width="61.16" height="24" fill="#ef4444"/>
+<rect x="250" y="1626" width="507.38" height="24" fill="#22c55e"/>
+<rect x="757.38" y="1626" width="60.02" height="24" fill="#ef4444"/>
 <rect x="817.41" y="1626" width="11.25" height="24" fill="#475569"/>
 <text x="840.6579156783819" y="1642" class="small mono muted">1,539.8 KB — 4,219 distinct bodies across 584 containers</text>
 <text x="238" y="1690" text-anchor="end" class="small" style="font-weight:600">IOP Game (IOPSOUND.IRX)</text>
