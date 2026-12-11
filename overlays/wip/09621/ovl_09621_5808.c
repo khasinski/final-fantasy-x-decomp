@@ -183,6 +183,16 @@ extern void func_01B16B40(void *);
     func_01B0A6C8(p); \
 }
 
+static __inline__ void start_effect(AnimationNodeInit *e, AnimationNode *object, ComponentTransformNode *transform, int index)
+{
+    e->object = object;
+    e->parent = D_01B00BF0;
+    e->transform = transform;
+    e->resource = D_01B17EB4;
+    e->data = D_01B17E88;
+    e->index = index;
+}
+
 void func_01B05808(Task *task)
 {
     Vec v;
@@ -418,13 +428,9 @@ again:
         p->transform.rotation = D_01B00940;
         a.transform.scale = &w->flareScale;
         func_01B12B10(p);
-        p->effect.parent = D_01B00BF0;
-        a.effect.object = (AnimationNode *)&w->effect;
-        a.effect.transform = &w->flareTransform;
-        p->effect.data = D_01B17E88;
-        a.effect.resource = D_01B17EB4;
-        p->effect.index = 3;
+        start_effect(&p->effect, (AnimationNode *)&w->effect, &w->flareTransform, 3);
         func_01B15AE8(p);
+
         w->delay = 50;
         w->stage++;
     }
