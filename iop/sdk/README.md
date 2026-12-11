@@ -17,5 +17,8 @@ python3 iop/sdk/verify_sdk.py --extract        # build/iopsdk/<MODULE>.irx from 
 python3 iop/sdk/verify_sdk.py --gen-tables EESYNC 0x190 > iop/sdk/eesync/tables.S
 ```
 
+Sony's objects have 16-byte aligned sections, so a module made of several objects has padding between them.
+`"align": 16` in `module.json` pads every unit's `.text`, `.rodata`, `.data` and `.bss` to that boundary.
+
 The `.data` section starts with an SDK build tag such as `"PsIIeesync  2340"`. The `ModuleInfo` record that
 the IOP loader reads, `{name, version}`, is defined in C.

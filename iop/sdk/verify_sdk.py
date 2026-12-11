@@ -10,8 +10,9 @@ Each module lives in iop/sdk/<module>/ with a module.json:
         {"src": "tables.S"},              # assembly (export/import tables), run through cpp
         {"incbin": ["0x100", "0x180"]}    # not yet decompiled: original .text bytes
       ],
-      "names": {"ioman_4": "open"}        # import stub names for tables generated with --gen-tables
-    }
+      "names": {"ioman_4": "open"},       # import stub names for tables generated with --gen-tables
+      "align": 16                         # optional: pad every unit's sections to this boundary (Sony's objects
+    }                                     # have 16-byte aligned sections; ours are 4-byte aligned)
 
 The modules are relocatable ELFs linked at 0, so linking the units at the original
 section addresses reproduces the stored bytes (addends are kept in place). The
@@ -228,13 +229,17 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
         assemble(s, o)
         objs.append((o, u["src"]))
 
-    sec = {n: orig.sec[n]["addr"] for n in (".rodata", ".data", ".bss") if n in orig.sec}
-    ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {o}(.text)" for o, _ in objs] + ["  }"]
+    sec = {n: orig.sec[n]["addr"] for n in (".rodata", ".data", ".sbss", ".bss") if n in orig.sec}
+    align = mod.get("align", 0)
+    pad = f". = ALIGN({align}); " if align else ""
+    ld = ["SECTIONS {", "  .text 0 : {"] + [f"    {pad}{o}(.text)" for o, _ in objs] + [f"  {pad}}}"]
     for n in (".rodata", ".data"):
         if n in sec:
-            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
+            ld.append(f"  {n} 0x{sec[n]:x} : {{ " + " ".join(f"{pad}{o}({n})" for o, _ in objs) + " . = ALIGN(16); }")
+    if ".sbss" in sec:
+        ld.append(f"  .sbss 0x{sec['.sbss']:x} : {{ " + " ".join(f"{o}(.sbss .scommon)" for o, _ in objs) + " }")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + " }")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{pad}{o}(.sbss .bss COMMON .scommon)" for o, _ in objs) + f" {pad}}}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"
@@ -246,7 +251,8 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     ranges, pos = [], 0
     for o, label in objs:
         sz = Elf(Path(o).read_bytes()).sec.get(".text", {}).get("size", 0)
-        pos = (pos + 15) & ~15 if False else pos
+        if align:
+            pos = (pos + align - 1) & -align
         ranges.append((pos, pos + sz, label))
         pos += sz
     return linked, ranges
@@ -277,8 +283,8 @@ def verify(name: str, mod: dict, diff: bool = False) -> bool:
             missing = sorted(set(ro) - set(rl))[:5]
             extra = sorted(set(rl) - set(ro))[:5]
             print(f"  {n} relocs differ: orig {len(ro)}, built {len(rl)}; missing {missing} extra {extra}")
-    done = sum(b - a for a, b, l in ranges if not l.startswith("incbin"))
     total = len(orig.bytes(".text"))
+    done = total - sum(b - a for a, b, l in ranges if l.startswith("incbin"))
     print(f"{'OK ' if ok else 'BAD'} {name}: .text {done}/{total} B from source")
     if diff and not ok:
         a, b = orig.bytes(".text"), linked.bytes(".text")

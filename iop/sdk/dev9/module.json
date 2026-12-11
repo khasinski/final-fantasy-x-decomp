@@ -1,0 +1,35 @@
+{
+  "module": "DEV9.IRX",
+  "align": 16,
+  "units": [
+    {"src": "psii.S"},
+    {"src": "dev9.c"},
+    {"src": "exports.S"},
+    {"src": "speed.c"},
+    {"src": "pcmcia.c"},
+    {"src": "expbay.c"},
+    {"src": "imports.S"}
+  ],
+  "names": {
+    "dev9_exp_0": "_start",
+    "dev9_exp_2": "dev9Exit",
+    "dev9_exp_4": "dev9RegisterIntrCb",
+    "dev9_exp_5": "dev9DmaTransfer",
+    "dev9_exp_6": "dev9Shutdown",
+    "stdio_4": "printf",
+    "loadcore_6": "RegisterLibraryEntries",
+    "loadcore_12": "QueryBootMode",
+    "thbase_33": "DelayThread",
+    "thsemap_4": "CreateSema",
+    "thsemap_6": "SignalSema",
+    "thsemap_8": "WaitSema",
+    "ioman_20": "AddDrv",
+    "ioman_21": "DelDrv",
+    "intrman_4": "RegisterIntrHandler",
+    "intrman_6": "EnableIntr",
+    "intrman_8": "CpuDisableIntr",
+    "intrman_9": "CpuEnableIntr",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr"
+  }
+}
