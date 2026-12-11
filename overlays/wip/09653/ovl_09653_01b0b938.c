@@ -232,12 +232,13 @@ retry:
         case 10: {
             Msg50 *m = &m50;
             {
-                TransformNodeInit *message = &m50.m60.message;
-                message->object = p6be0;
-                message->position = D_01B00A30;
+                TransformNodeInit *message;
+                m50.m60.message.rotation = D_01B07760;
+                message = &m50.m60.message;
                 message->parent = D_01B00D20;
+                message->position = D_01B00A30;
                 message->scale = D_01B00A60;
-                message->rotation = D_01B07760;
+                m50.m60.message.object = p6be0;
                 func_01B17C18(message);
             }
             {
@@ -522,9 +523,9 @@ retry:
             {
                 AnimationNodeInit *message = &m50.animation;
                 message->object = firstAnimation;
-                message->resource = D_01B1B71C;
                 message->parent = &D_01B00D40;
                 message->transform = firstComponent;
+                message->resource = D_01B1B71C;
                 message->data = D_01B1B6F0;
                 message->index = 4;
                 func_01B19338(message);
@@ -532,15 +533,15 @@ retry:
             {
                 ResourceNodeInit *message = &m50.resource;
                 m50.resource.parent = D_01B00D00;
-                m50.resource.object = &D_01B09B30[0];
                 m50.resource.source = &D_01B00AC0;
+                message->object = &D_01B09B30[0];
+                m50.resource.index = 2;
                 message->target = p7140;
                 message->resource = D_01B00848;
-                m50.resource.index = 2;
                 func_01B18AC8(message);
             }
-            m50.countdown.frames = 0;
             m50.countdown.object = &D_01B09B30[0];
+            m50.countdown.frames = 0;
             func_01B18A90(&m50.countdown);
             s4->w2C = 0;
             s4->state++;
