@@ -572,7 +572,11 @@ again:
             goto again;
         }
         break;
-    case 500:
+    case 500: {
+        Args *p;
+        float *center;
+        float inverse;
+
         v[0] = 0.0f;
         v[1] = 0.0f;
         v[2] = -280.0f;
@@ -580,43 +584,39 @@ again:
         count = 0;
         func_002DCE08(v, w->cameraTransform.matrix, v);
         func_002DD020(w->focus.value, w->focus.value, v);
+        center = w->center;
         func_002DD020(w->eye.offset, w->eye.offset, v);
         w->target.offset[2] -= -280.0f;
-        {
-            Args *p = &a;
-            float *center;
-            float inverse;
-
-            func_002DD0B0(a.center.origin, D_01B00900);
-            a.center.sum[0] = 0.0f;
-            a.center.sum[1] = 0.0f;
-            a.center.sum[2] = 0.0f;
-            p->center.sum[3] = 1.0f;
-            for (i = 0; i < D_01B007C0; i++) {
-                if (func_001CE920(D_01B007C8[i])) {
-                    func_001B72F0(D_01B007C8[i], a.center.position);
-                    OVL_VEC3_OP("vsub", p->center.position, p->center.position, a.center.origin);
-                    OVL_VEC3_OP("vadd", a.center.sum, a.center.sum, p->center.position);
-                    count++;
-                }
+        p = &a;
+        func_002DD0B0(a.center.origin, D_01B00900);
+        a.center.sum[0] = 0.0f;
+        a.center.sum[1] = 0.0f;
+        a.center.sum[2] = 0.0f;
+        p->center.sum[3] = 1.0f;
+        for (i = 0; i < D_01B007C0; i++) {
+            if (func_001CE920(D_01B007C8[i])) {
+                func_001B72F0(D_01B007C8[i], a.center.position);
+                OVL_VEC3_OP("vsub", p->center.position, p->center.position, p->center.origin);
+                OVL_VEC3_OP("vadd", a.center.sum, a.center.sum, p->center.position);
+                count++;
             }
-            inverse = 1.0f / count;
-            VU0_LQC2(31, 0, a.center.sum);
-            VU0_LQC2(29, 0, p->center.position);
-            VU0_QMTC2(30, inverse);
-            VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-            VU0_SQC2(29, 0, p->center.position);
-            center = w->center;
-            OVL_VEC3_OP("vadd", center, p->center.origin, p->center.position);
-            center[3] = 1.0f;
-            func_002DD038(center, center, w->bodyTransform.matrix[3]);
-            w->center[3] = 1.0f;
-            func_002DD038(w->direction, w->focus.value, center);
         }
+        inverse = 1.0f / count;
+        VU0_LQC2(31, 0, a.center.sum);
+        VU0_LQC2(29, 0, p->center.position);
+        VU0_QMTC2(30, inverse);
+        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
+        VU0_SQC2(29, 0, p->center.position);
+        OVL_VEC3_OP("vadd", center, p->center.origin, p->center.position);
+        center[3] = 1.0f;
+        func_002DD038(center, center, w->bodyTransform.matrix[3]);
+        w->center[3] = 1.0f;
+        func_002DD038(w->direction, w->focus.value, center);
         w->stage++;
         w->speedX = 0;
         w->base = 1.0f;
         w->delay = 290;
+    }
     case 501:
         w->base -= 0.005f;
         if (w->base <= 0.0f) {
