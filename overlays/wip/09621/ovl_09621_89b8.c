@@ -398,12 +398,12 @@ again:
             p->init.parent = D_01B00BB0;
             p->init.object = &w->position;
             func_01B10B58(p);
-            w->position.value[3] = 1.0f;
             w->position.value[0] = -15.0f;
             w->position.value[1] = 19.7f;
             w->position.value[2] = -57.0f;
             r[SLOT_BLUR] = &w->blur;
             a.init.object = &w->scale;
+            w->position.value[3] = 1.0f;
             p->init.parent = D_01B00BB0;
             func_01B10B58(p);
             w->scale.value[3] = 6.0f;
@@ -621,9 +621,9 @@ again:
             VU0_SQC2(29, 0, position);
             result = ACD_V(float *, r[SLOT_RESULT]);
             OVL_VEC3_OP("vadd", result, origin, position);
-            result[3] = 1.0f;
             w->scale.value[2] = 1.0f;
             w->scale.value[3] = 0.7f / 25.0f;
+            result[3] = 1.0f;
             SEQ();
             w->scale.value[1] = 1.0f;
             w->scale.value[0] = 1.0f;
@@ -638,16 +638,16 @@ again:
             a.effect.object = (AnimationNode *)effect;
             a.effect.transform = transform;
             p->effect.data = D_01B17E88;
-            p->effect.parent = D_01B00BF0;
+            a.effect.parent = D_01B00BF0;
             p->effect.index = 8;
             func_01B15AE8(p);
             func_002D02E8(D_01B0070C, 21, 25, 2);
             v[0] = 200.0f;
+            v[1] = 200.0f;
             v[2] = 200.0f;
             a.tint.object = ACD_V(Blur *, r[SLOT_BLUR]);
             v[3] = 128.0f;
             p->tint.rate = 0.02f;
-            v[1] = 200.0f;
             a.tint.color = v;
             a.tint.mode = 0;
             func_01B0AA80(p);
@@ -742,9 +742,9 @@ again:
             ((AnimationNodeInit *)&a)->index = 0;
             func_01B15AE8(p);
             for (i = 0; i < w->beamCount; i++)
-                w->sparks[i].delay = 10000;
             w->delay = 90;
             w->stage++;
+                w->sparks[i].delay = 10000;
         }
         break;
     case 66:
