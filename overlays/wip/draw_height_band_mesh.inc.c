@@ -56,8 +56,8 @@ static inline void set_fog(float value)
 #define WRITE_VERTEX(f, k)                                                                                                    \
     do {                                                                                                               \
         float y = worldPoints[face->vertex[k]][1];                                    \
-        if (y < limit) {                                                               \
-            vertical.values.heightOrDelta = limit - y;                                                   \
+        if (y < progress) {                                                               \
+            vertical.values.heightOrDelta = progress - y;                                                   \
             if (vertical.values.heightOrDelta < vertical.values.band) {                                                        \
                 float fraction = vertical.values.heightOrDelta * rate;                                         \
                 blend_vertex_color(color, (1.0f - fraction) * 0.0f + fade * fraction);  \
@@ -105,7 +105,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     } vertical;
     Vec depth;
     /* The height query returns Ch_GetFixHeight(character) * Ch_GetScaleY(character). */
-    float limit, rate, uvScale;
+    float rate, uvScale;
     int fogColor[4];
     Vec cross;
     int i, j, num, which;
@@ -168,7 +168,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, Mesh *mesh, Matrix world, Matrix no
     CHARACTER_POSITION(0, vertical.position, 2);
     vertical.values.heightOrDelta = CHARACTER_HEIGHT(0);
     vertical.values.band = vertical.values.heightOrDelta * 0.1f;
-    limit = vertical.values.originY + ((1.0f - progress) * -4.0f + (vertical.values.heightOrDelta + 4.0f) * progress);
+    progress = vertical.values.originY + ((1.0f - progress) * -4.0f + (vertical.values.heightOrDelta + 4.0f) * progress);
     rate = (1.f - fade) * 0.0f + (1.0f / vertical.values.band) * fade;
     LIGHT_MATRIX(lighting);
     st[2] = 1.0f;
