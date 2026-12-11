@@ -3752,5 +3752,22 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09114_10198.c",
+    "containers": [
+      9114
+    ],
+    "text_start": "0x01B10198",
+    "text_end": "0x01B10794",
+    "discovered_code_bytes": 1532,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B00E80": "0x01B00E80",
+      "D_01B00EC0": "0x01B00EC0",
+      "func_01B0FFE0": "0x01B0FFE0",
+      "func_01B107D0": "0x01B107D0"
+    }
   }
 ]

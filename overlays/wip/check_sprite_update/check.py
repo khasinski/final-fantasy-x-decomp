@@ -18,9 +18,9 @@ LAYOUTS = {
 def run(cid, args):
     start, size, spawn, release, projection, world = LAYOUTS[cid]
     unit = f"ovl_{cid:05}_{start:x}.c"
-    source = (ROOT / f"overlays/wip/{cid:05}" / unit).read_text()
-    if '#include "../update_spawn_particles.inc.c"' in source:
-        shared = (HERE.parent / "update_spawn_particles.inc.c").read_text()
+    source = (ROOT / f"overlays/group11/{cid:05}" / unit).read_text()
+    if '#include "../../update_spawn_particles.inc.c"' in source:
+        shared = (ROOT / "overlays/update_spawn_particles.inc.c").read_text()
         for line in source.splitlines():
             if line.startswith("#define "):
                 _, macro, symbol = line.split()

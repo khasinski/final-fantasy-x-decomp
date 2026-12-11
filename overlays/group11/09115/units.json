@@ -238,5 +238,22 @@
     "syms": {
       "D_01B04FE8": "0x01B04FE8"
     }
+  },
+  {
+    "src": "ovl_09115_72d0.c",
+    "containers": [
+      9115
+    ],
+    "text_start": "0x01B072D0",
+    "text_end": "0x01B07910",
+    "discovered_code_bytes": 1600,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B009B0": "0x01B009B0",
+      "D_01B009F0": "0x01B009F0",
+      "func_01B07118": "0x01B07118",
+      "func_01B07948": "0x01B07948"
+    }
   }
 ]
