@@ -41,12 +41,10 @@ static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); 
 /* Tier 1.5: blend the neutral (vf5) and target (vf6) colors by weight into output. */
 static inline void blend_vertex_color(Vec output, float weight)
 {
-    union { float value; u32 bits; } factor;
-    factor.value = weight;
     __asm__ volatile("qmtc2 %0, $vf31\n\tvaddw.x $vf30, $vf0, $vf0w\n\tvsub.x $vf29, $vf30, $vf31\n\t"
                      "vmulax.xyzw ACC, $vf6, $vf31x\n\tvmaddx.xyzw $vf28, $vf5, $vf29x\n\tsqc2 $vf28, 0(%1)"
                      :
-                     : "r"(factor.bits), "r"(output)
+                     : "r"(weight), "r"(output)
                      : "memory");
 }
 /* A 28-byte triangle holds position indices at +0, UV pairs at +8, and normal indices at +0x14. */
