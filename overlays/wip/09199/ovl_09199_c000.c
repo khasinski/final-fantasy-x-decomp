@@ -543,11 +543,11 @@ retry:
             p7300->vec20[3] = 0.048f;
             func_01B16D98(&m->transform);
             m->animation.object = p8eb0;
-            m50.animation.parent = &D_01B00D30;
             m50.animation.transform = p7a50;
             m50.animation.resource = D_01B1C15C;
             m->animation.data = D_01B1C130;
             m->animation.index = 2;
+            m50.animation.parent = &D_01B00D30;
             func_01B19D70(&m->animation);
             p73c0->vec20[0] = 1.0f;
             p73c0->vec20[1] = 1.0f;
