@@ -975,7 +975,12 @@ int UPDATE_FORMATION_SCENE(void)
                     Actor *a = SCENE_PARTY;
                     Trail *trail;
                     SCENE_CIRCLE_PARTY(a, 3, formationCenter, 0, 0x8000, sampleAngle(yaw) * 112.32000000000001);
-                    for (i = 0, trail = SCENE_TRAILS, beam = SCENE_BEAMS; i < 3; i++, a++, beam++, trail++) {
+                    trail = SCENE_TRAILS;
+                    beam = SCENE_BEAMS;
+                    /* DEBT(ORDER): Keep the beam address high part ahead of the trail's. The first
+                     * assignment below overwrites this whole field before it can be read. */
+                    __asm__("" : "=m"(*(u32 *)&SCENE_BEAMS[0].from));
+                    for (i = 0; i < 3; i++, a++, beam++, trail++) {
                         beam->from = a->transform.position;
                         {
                             Actor *b;
