@@ -587,8 +587,11 @@ int UPDATE_FORMATION_SCENE(void)
         if (!SCENE_DESCENT_STARTED) {
             func_002D02E8(SCENE_FORMATION_SOUND, 5, 9, 256);
             SCENE_DESCENT_STARTED = 1;
-            formationCenter[1] = -400.0f;
-            SCENE_SET_CENTER(formationCenter, 0);
+            {
+                float *center = formationCenter;
+                center[1] = -400.0f;
+                SCENE_SET_CENTER(center, 0);
+            }
             SCENE_START_SCRIPT(SCENE_DESCENT_SCRIPT);
             SCENE_RESET_PATH();
             SCENE_SELECT_VIEW(0);
