@@ -135,8 +135,8 @@ void ovl_09475_choose_triangles(void)
     origin[3] = 1.0f;
     item = work->selected;
     stride = count / 3;
-    hit = hits;
     index = 0;
+    hit = hits;
     base = 0;
     for (part = 2, i = 0; i < 3; part++, i++, base += stride, item++) {
         for (tries = 0; tries < 10; tries++) {
