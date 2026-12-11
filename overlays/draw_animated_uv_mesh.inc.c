@@ -44,8 +44,10 @@ extern void PROJECT_VERTICES(Vec *, Vec *, int);
 /* Tier 1.5: sign flags of the three corners against the 0..4096 guard band. */
 /* DEBT(REG): retail reads the clip flags through a3 and masks them inside the block. */
 #define CLIP_FLAGS(flags)                                                                          \
-    __asm__ volatile("vnop\n\tctc2 $0, $vi16\n\t"                                                   \
-                     "vsub.xyw $vf30, $vf22, $vf21\n\tvsub.xy $vf30, $vf20, $vf22\n\t"             \
+    VU0_OP("vnop");                                                                                \
+    VU0_OP("ctc2 $0, $vi16");                                                                      \
+    VU0_OP("vsub.xyw $vf30, $vf22, $vf21");                                                        \
+    __asm__ volatile("vsub.xy $vf30, $vf20, $vf22\n\t"                                             \
                      "vsub.xyw $vf30, $vf23, $vf21\n\tvsub.xy $vf30, $vf20, $vf23\n\t"             \
                      "vsub.xyw $vf30, $vf24, $vf21\n\tvsub.xy $vf30, $vf20, $vf24\n\t"             \
                      "vnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tcfc2 $7, $vi16\n\tandi %0, $7, 0xc0" \
@@ -123,7 +125,13 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     Group *grp;
     Triangle *tri;
     Vec *vertices, *normals, *projected;
+#ifdef MATERIAL_POSITION_SCALE
+#define CAMERA camera
+#else
+    /* Without the position scale the camera matrix goes through a pointer spilled after the loop copies. */
     Vec *cam;
+#define CAMERA cam
+#endif
 
     func_002DA610(0, 0);
     ch = func_002DB6D8(2);
@@ -144,7 +152,9 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
     p->d[1] = 6;
     func_002DBA28(ch, 0xF0000000);
     func_002DA610(0, 0);
+#ifndef MATERIAL_POSITION_SCALE
     cam = camera;
+#endif
     color[0] = MATERIAL_RED;
     color[1] = MATERIAL_GREEN;
     color[2] = 128;
@@ -168,7 +178,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
         }
     }
 
-    GET_PROJECTION_MATRICES(screen, cam);
+    GET_PROJECTION_MATRICES(screen, CAMERA);
     info = 0;
     bias[0] = 1.0f;
     bias[1] = 1.0f;
@@ -219,7 +229,7 @@ void DRAW_TEXTURED_MESH(int unused, Mesh *mesh, Matrix model, Matrix texture, u6
         vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
         normals = (Vec *)((u8 *)sub + sub->normal_offset);
         multiply_matrix(transform, model, *entry->matrix);
-        multiply_matrix(transform, cam, transform);
+        multiply_matrix(transform, CAMERA, transform);
         multiply_matrix(transform, screen, transform);
         VU0_LOAD_MATRIX_ROWS(transform);
         projected = func_001038F8();
