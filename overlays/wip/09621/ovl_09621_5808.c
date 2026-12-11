@@ -222,15 +222,15 @@ again:
         p->attach.init.parent = D_01B00BD0;
         func_01B116C0(p);
         q = &a.attach.command;
-        q->object = &w->bodyTransform;
         w->bodyRotation.angles[0] = 0;
+        q->object = &w->bodyTransform;
         q->scale = D_01B00910;
         w->bodyRotation.angles[2] = 0;
         q->parent = D_01B00BD0;
-        a.attach.command.position = &w->glow;
-        q->componentData = D_01B00970;
+        p->attach.command.position = &w->glow;
         w->bodyRotation.angles[1] = 0x10000;
-        a.attach.command.rotation = &w->bodyRotation;
+        q->componentData = D_01B00970;
+        p->attach.command.rotation = &w->bodyRotation;
         func_01B12B10(q);
         a.attach.init.object = &w->focus;
         p->attach.init.parent = D_01B00BD0;
@@ -536,7 +536,7 @@ again:
             Args *p = &a;
             HIDE(p);
             a.depth.object = &w->camera;
-            p->depth.depth = 600.0f;
+            a.depth.depth = 600.0f;
             p->depth.rate = 0.95f;
             a.depth.mode = 0;
             func_01B0C1C0(p);
