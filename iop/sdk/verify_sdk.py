@@ -244,7 +244,7 @@ def build(name: str, mod: dict) -> tuple[Elf, list[tuple[int, int, str]]]:
     if ".sbss" in sec:
         ld.append(f"  .sbss 0x{sec['.sbss']:x} : {{ " + " ".join(f"{o}(.sbss .scommon)" for o, _ in objs) + " }")
     if ".bss" in sec:
-        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{p}{o}(.sbss .bss COMMON .scommon)" for p, o in objp) + f" {pad}}}")
+        ld.append(f"  .bss 0x{sec['.bss']:x} : {{ " + " ".join(f"{p}{o}(.sbss .bss .scommon)" for p, o in objp) + f" {pad}*(COMMON) }}")
     ld.append("  /DISCARD/ : { *(.reginfo) *(.mdebug*) *(.pdr) *(.comment) *(.gnu.attributes) }")
     ld.append("}")
     ldp = odir / "link.ld"
