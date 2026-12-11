@@ -144,6 +144,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Vec normal;
     Entry *entry;
     void *ch;
+    Vec *normals;
     Qword *p;
     Qword *q;
     Qword *pkt;
@@ -154,7 +155,7 @@ void DRAW_TWO_PASS_MESH(int unused, Mesh *mesh, Matrix model, Matrix normalMatri
     Submesh *sub;
     Group *grp;
     Triangle *tri;
-    Vec *vertices, *normals, *projected;
+    Vec *vertices, *projected;
 
     func_002DA610(0, 0);
     color[0] = 128;
