@@ -1,0 +1,165 @@
+{
+  "module": "THREADMAN",
+  "align": 16,
+  "common_last": true,
+  "units": [
+    {
+      "src": "thbase.c"
+    },
+    {
+      "src": "psii.S"
+    },
+    {
+      "src": "thevent.c"
+    },
+    {
+      "src": "thsemap.c"
+    },
+    {
+      "src": "thmsgbx.c"
+    },
+    {
+      "src": "thvpool.c"
+    },
+    {
+      "src": "thfpool.c"
+    },
+    {
+      "src": "thtime.c"
+    },
+    {
+      "src": "list.c"
+    },
+    {
+      "src": "heap.c"
+    },
+    {
+      "src": "exports.S"
+    },
+    {
+      "src": "ntz.S"
+    },
+    {
+      "src": "tables.S"
+    }
+  ],
+  "names": {
+    "thbase_exp_0": "_start",
+    "thbase_exp_3": "GetThreadCtx",
+    "thbase_exp_4": "CreateThread",
+    "thbase_exp_5": "DeleteThread",
+    "thbase_exp_6": "StartThread",
+    "thbase_exp_7": "StartThreadArgs",
+    "thbase_exp_8": "ExitThread",
+    "thbase_exp_9": "ExitDeleteThread",
+    "thbase_exp_10": "TerminateThread",
+    "thbase_exp_11": "iTerminateThread",
+    "thbase_exp_12": "DisableDispatchThread",
+    "thbase_exp_13": "EnableDispatchThread",
+    "thbase_exp_14": "ChangeThreadPriority",
+    "thbase_exp_15": "iChangeThreadPriority",
+    "thbase_exp_16": "RotateThreadReadyQueue",
+    "thbase_exp_17": "iRotateThreadReadyQueue",
+    "thbase_exp_18": "ReleaseWaitThread",
+    "thbase_exp_19": "iReleaseWaitThread",
+    "thbase_exp_20": "GetThreadId",
+    "thbase_exp_21": "CheckThreadStack",
+    "thbase_exp_22": "ReferThreadStatus",
+    "thbase_exp_23": "iReferThreadStatus",
+    "thbase_exp_24": "SleepThread",
+    "thbase_exp_25": "WakeupThread",
+    "thbase_exp_26": "iWakeupThread",
+    "thbase_exp_27": "CancelWakeupThread",
+    "thbase_exp_28": "iCancelWakeupThread",
+    "thbase_exp_29": "SuspendThread",
+    "thbase_exp_30": "iSuspendThread",
+    "thbase_exp_31": "ResumeThread",
+    "thbase_exp_32": "iResumeThread",
+    "thbase_exp_33": "DelayThread",
+    "thbase_exp_34": "GetSystemTime",
+    "thbase_exp_35": "SetAlarm",
+    "thbase_exp_36": "iSetAlarm",
+    "thbase_exp_37": "CancelAlarm",
+    "thbase_exp_38": "iCancelAlarm",
+    "thbase_exp_39": "USec2SysClock",
+    "thbase_exp_40": "SysClock2USec",
+    "thbase_exp_41": "GetSystemStatusFlag",
+    "thevent_exp_4": "CreateEventFlag",
+    "thevent_exp_5": "DeleteEventFlag",
+    "thevent_exp_6": "SetEventFlag",
+    "thevent_exp_7": "iSetEventFlag",
+    "thevent_exp_8": "ClearEventFlag",
+    "thevent_exp_9": "iClearEventFlag",
+    "thevent_exp_10": "WaitEventFlag",
+    "thevent_exp_11": "PollEventFlag",
+    "thevent_exp_13": "ReferEventFlagStatus",
+    "thevent_exp_14": "iReferEventFlagStatus",
+    "thsemap_exp_4": "CreateSema",
+    "thsemap_exp_5": "DeleteSema",
+    "thsemap_exp_6": "SignalSema",
+    "thsemap_exp_7": "iSignalSema",
+    "thsemap_exp_8": "WaitSema",
+    "thsemap_exp_9": "PollSema",
+    "thsemap_exp_11": "ReferSemaStatus",
+    "thsemap_exp_12": "iReferSemaStatus",
+    "thmsgbx_exp_4": "CreateMbx",
+    "thmsgbx_exp_5": "DeleteMbx",
+    "thmsgbx_exp_6": "SendMbx",
+    "thmsgbx_exp_7": "iSendMbx",
+    "thmsgbx_exp_8": "ReceiveMbx",
+    "thmsgbx_exp_9": "PollMbx",
+    "thmsgbx_exp_11": "ReferMbxStatus",
+    "thmsgbx_exp_12": "iReferMbxStatus",
+    "thfpool_exp_4": "CreateFpl",
+    "thfpool_exp_5": "DeleteFpl",
+    "thfpool_exp_6": "AllocateFpl",
+    "thfpool_exp_7": "pAllocateFpl",
+    "thfpool_exp_8": "ipAllocateFpl",
+    "thfpool_exp_9": "FreeFpl",
+    "thfpool_exp_11": "ReferFplStatus",
+    "thfpool_exp_12": "iReferFplStatus",
+    "thvpool_exp_4": "CreateVpl",
+    "thvpool_exp_5": "DeleteVpl",
+    "thvpool_exp_6": "AllocateVpl",
+    "thvpool_exp_7": "pAllocateVpl",
+    "thvpool_exp_8": "ipAllocateVpl",
+    "thvpool_exp_9": "FreeVpl",
+    "thvpool_exp_11": "ReferVplStatus",
+    "thvpool_exp_12": "iReferVplStatus",
+    "sysmem_4": "AllocSysMemory",
+    "sysmem_5": "FreeSysMemory",
+    "sysmem_9": "QueryBlockTopAddress",
+    "sysmem_10": "QueryBlockSize",
+    "sysmem_14": "Kprintf",
+    "intrman_4": "RegisterIntrHandler",
+    "intrman_6": "EnableIntr",
+    "intrman_8": "CpuDisableIntr",
+    "intrman_9": "CpuEnableIntr",
+    "intrman_14": "CpuInvokeInKmode",
+    "intrman_17": "CpuSuspendIntr",
+    "intrman_18": "CpuResumeIntr",
+    "intrman_23": "QueryIntrContext",
+    "intrman_28": "SetNewCtxCb",
+    "intrman_30": "SetShouldPreemptCb",
+    "stdio_4": "printf",
+    "sysclib_12": "memcpy",
+    "sysclib_14": "memset",
+    "timrman_4": "AllocHardTimer",
+    "timrman_7": "SetTimerMode",
+    "timrman_8": "GetTimerStatus",
+    "timrman_9": "SetTimerCounter",
+    "timrman_10": "GetTimerCounter",
+    "timrman_11": "SetTimerCompare",
+    "timrman_16": "GetHardTimerIntrCode",
+    "heaplib_4": "CreateHeap",
+    "heaplib_5": "DeleteHeap",
+    "heaplib_6": "AllocHeapMemory",
+    "heaplib_7": "FreeHeapMemory",
+    "heaplib_8": "HeapTotalFreeSize",
+    "loadcore_6": "RegisterLibraryEntries",
+    "loadcore_10": "RegisterNonAutoLinkEntries",
+    "loadcore_12": "QueryBootMode",
+    "loadcore_20": "RegisterPostBootCallback",
+    "loadcore_24": "FindImageInfo"
+  }
+}
