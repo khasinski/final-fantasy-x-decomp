@@ -254,7 +254,7 @@ extern s16 SCENE_STORM_FRAME;
 extern u8 SCENE_STORM_SCRIPT[];
 extern int SCENE_STORM_SOUND, SCENE_BEAM_COUNT;
 extern Position SCENE_STORM_DIRS[3], SCENE_STORM_PATHS[3][3], SCENE_FINISH_PATH[2];
-extern float SCENE_STORM_MATRICES[3][4][4], SCENE_CAMERA_KEYS[2][6];
+extern float SCENE_STORM_MATRICES[3][4][4], SCENE_CAMERA_KEYS[6], SCENE_CAMERA_TARGET[6];
 extern Beam SCENE_BEAMS[512];
 extern void func_002DCEC8(Position, Position), func_002DD068(Position, Position, float),
     func_002DD020(Position, Position, Position), func_002DD038(Position, Position, Position);
@@ -919,12 +919,12 @@ int UPDATE_FORMATION_SCENE(void)
                 if (SCENE_STORM_FRAME == 150) {
                     float *layer = (float *)SCENE_GET_LAYER(0);
                     int i;
-                    SCENE_CAMERA_KEYS[0][0] = layer[36];
-                    SCENE_CAMERA_KEYS[0][1] = layer[37];
-                    SCENE_CAMERA_KEYS[0][2] = layer[38];
-                    SCENE_CAMERA_KEYS[1][0] = layer[40];
-                    SCENE_CAMERA_KEYS[1][1] = layer[41];
-                    SCENE_CAMERA_KEYS[1][2] = layer[42];
+                    SCENE_CAMERA_KEYS[0] = layer[36];
+                    SCENE_CAMERA_KEYS[1] = layer[37];
+                    SCENE_CAMERA_KEYS[2] = layer[38];
+                    SCENE_CAMERA_TARGET[0] = layer[40];
+                    SCENE_CAMERA_TARGET[1] = layer[41];
+                    SCENE_CAMERA_TARGET[2] = layer[42];
                     func_002D02E8(SCENE_FORMATION_SOUND, 20, 24, 256);
                     for (i = 0; i < 3; i++)
                         SCENE_SHOW_ACTOR(&SCENE_PARTY[i], 0);
