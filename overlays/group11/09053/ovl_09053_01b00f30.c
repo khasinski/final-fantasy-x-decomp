@@ -84,14 +84,11 @@ void func_01B00F30(void *task)
 
     if (beam->timer) {
         BeamSegment *cursor;
-        float step = 0.15707964f;
-
-        float *rotation_base = rotation[0];
         float *z_axis = object[2];
+        float step = 0.15707964f;
+        float *rotation_base = rotation[0];
 
         i = 3;
-        /* DEBT(ORDER): Form the temporary position and Z-axis addresses before using the angular increment in the loop. */
-        __asm__("" : "+f"(step) : "r"(position), "r"(z_axis));
         cursor = seg;
         for (; i >= 0; seg++, i--, cursor++) {
             BeamSegment *active = cursor;
@@ -144,7 +141,11 @@ draw:
             D_01B007A0.packet = func_002CD590((u8 *)seg->player.data + frame->ofs, &D_01B007A0);
             func_01B05730(&seg->trail, (P9Vec *)scale, (P9Vec *)point);
         }
+        /* DEBT(FAKE): Two extra uses of the Z-axis address around the sequence-state copy raise its allocation
+         * priority above the hoisted Y-axis address, so the Z axis keeps $fp and the Y axis is spilled. */
+        __asm__("" : : "r"(z_axis));
         func_01B03A88(D_01B05B60, position);
+        __asm__("" : : "r"(z_axis));
         /* DEBT(ORDER): Keep the copied beam position in sequence state before the sound/event step. */
         __asm__ volatile("" : : "m"(D_01B05B60[0]));
         func_01B038E8(D_01B05B60);
