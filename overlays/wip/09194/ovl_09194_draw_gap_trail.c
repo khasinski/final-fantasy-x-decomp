@@ -1,6 +1,6 @@
 /* WIP: draw a trail as a three-vertex cross-section per sample (9194:0x01B08A78, 9647:0x01B08368).
  * Samples whose w exceeds 0.98 mark gaps: no faces connect them. Sibling of 9431 draw_trail_strip.
- * LEV 303 (-O2 -G0), frame 720 matches. Control flow reproduced from the retail block graph: a spin
+ * Linked LEV 211 (-O2 -G0), frame 720 matches. Control flow reproduced from the retail block graph: a spin
  * while counts[0] <= 0, a first-sample copy of the body placed between the face block and the vertex
  * writes of the main loop and joining its tail, out1/out2 recomputed at the loop head and on loop
  * exit, the span switch re-entering the body below the head. Retail rematerialises constants in
@@ -34,10 +34,13 @@ typedef struct {
     u8 tno, timposx, res[2];
     unsigned long tex0;
 } Prim;
+/* Each connected pair of samples emits two adjacent quads sharing the center edge. */
 typedef struct {
     u32 colors[4];
     u16 index[4];
-} Quad;
+    u32 secondColors[4];
+    u16 secondIndex[4];
+} QuadPair;
 typedef struct {
     u32 flags, context;
     u8 material;
@@ -93,28 +96,50 @@ void func_01B08A78(TrailEffect *e)
     Draw draw;
     TrailRing *trail;
     OmdH *h;
-    Vec *verts, *cursor, *out0, *out1, *out2;
+    /* DEBT(ORDER): Save the vertex base on the stack before the first sample. */
+    Vec *volatile verts, *out2;
     Prim *group;
-    Quad *faces;
-    u32 centerColor, edgeColor;
-    int span, left, vi;
+    int span;
+    /* DEBT(REG): Advance the quad write pointer in s0 across vertex calls. */
+    register QuadPair *faces asm("$16");
+    /* DEBT(REG): Keep the shared vertex index in s1 for both face strips. */
+    register int vi asm("$17");
+    /* DEBT(REG): Keep the sample cursor in s2 across the vector copies. */
+    register Vec *cursor asm("$18");
+    /* DEBT(REG): Preserve the center output pointer in s3 across sample iterations. */
+    register Vec *out0 asm("$19");
+    /* DEBT(REG): Keep the remaining sample count in s4 through the span switch. */
+    register int left asm("$20");
+    /* DEBT(REG): Reuse the opacity-adjusted center color in s6 across spans. */
+    register u32 centerColor asm("$22");
+    /* DEBT(REG): Preserve the edge color in s7 across both quad writes. */
+    register u32 edgeColor asm("$23");
+    /* DEBT(REG): Retain the positive edge output in fp while copying the center. */
+    register Vec *out1 asm("$30");
+
+    Vec *firstPoint;
+    Vec *edgePtr;
+    Vec *olderPtr;
+    Vec *tipPtr;
 
     trail = e->trail;
     if (trail->count < 2)
         return;
     q.ring = trail;
     func_01B0B508(&q);
-    func_002DD0B0(&tip, e->tip + 0xD0);
+    tipPtr = &tip;
+    func_002DD0B0(tipPtr, e->tip + 0xD0);
     func_002DCE38(world, D_01B00A00, e->root + 0xA0);
     func_002DCE38(view, D_01B00980, e->root + 0xA0);
     h = (OmdH *)D_01B17B90;
-    verts = (Vec *)(((u32)h + offsetof(OmdH, prim) + 15) & ~15u);
+    firstPoint = (Vec *)(((u32)h + offsetof(OmdH, prim) + 15) & ~15u);
+    verts = firstPoint;
+    olderPtr = &older;
     h->vc = trail->count * 3;
-    group = (Prim *)(verts + h->vc);
+    group = (Prim *)(firstPoint + h->vc);
     h->flag = 0;
+    h->va = (u32)firstPoint - (u32)h;
     h->pa = (u32)group - (u32)h;
-    h->va = (u32)verts - (u32)h;
-    h->na = 0;
     h->pc = 1;
     h->nc = 0;
     h->alpha = 0x44;
@@ -122,11 +147,13 @@ void func_01B08A78(TrailEffect *e)
     h->vna = 0;
     group->flag = 0;
     group->ptype = 4;
+    h->na = 0;
     group->pc = 0;
     group->tex0 = 0;
-    faces = (Quad *)(group + 1);
+    faces = (QuadPair *)(group + 1);
     centerColor = e->center | ((s32)(e->opacity * 100.0f) << 24);
     edgeColor = e->edge;
+    edgePtr = &edge;
     edge.w = 1.0f;
     cursor = (Vec *)q.points[0];
     VU0_LQC2(31, 0, cursor);
@@ -154,20 +181,17 @@ main:
     func_002DD0B0(&next, cursor);
     section(&delta, &side, &next, &prev);
     if (older.w <= 0.98f && prev.w <= 0.98f) {
-        faces[0].colors[0] = faces[0].colors[2] = centerColor;
-        faces[0].colors[1] = faces[0].colors[3] = edgeColor;
-        faces[0].index[0] = vi - 3;
-        faces[0].index[1] = vi - 2;
-        faces[0].index[2] = vi;
-        faces[0].index[3] = vi + 1;
-        faces[1].colors[0] = faces[1].colors[2] = centerColor;
-        faces[1].colors[1] = faces[1].colors[3] = edgeColor;
-        faces[1].index[0] = vi - 3;
-        faces[1].index[1] = vi - 1;
-        faces[1].index[2] = vi;
-        faces[1].index[3] = vi + 2;
+        faces->colors[0] = faces->colors[2] = faces->secondColors[0] = faces->secondColors[2] = centerColor;
+        faces->colors[1] = faces->colors[3] = faces->secondColors[1] = faces->secondColors[3] = edgeColor;
+        faces->index[1] = vi - 2;
+        faces->index[3] = vi + 1;
+        faces->index[0] = faces->secondIndex[0] = vi - 3;
+        faces->secondIndex[1] = vi - 1;
+        faces->secondIndex[3] = vi + 2;
+        faces->index[2] = vi;
+        faces->secondIndex[2] = vi;
         group->pc += 2;
-        faces += 2;
+        faces++;
     }
             goto bottom;
 first:
@@ -177,14 +201,14 @@ first:
     center.y = prev.y - 0.1f;
     center.z = prev.z;
     center.w = prev.w;
-    func_002DD0B0(verts, &center);
+    func_002DD0B0(firstPoint, &center);
     edge.y = center.y;
     edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-    func_002DD0B0(out1, &edge);
+    func_002DD0B0(out1, edgePtr);
     edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-    func_002DD0B0(out2, &edge);
+    func_002DD0B0(out2, edgePtr);
             goto tail;
 bottom:
     center.x = prev.x;
@@ -195,14 +219,14 @@ bottom:
     edge.y = center.y;
     edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-    func_002DD0B0(out1, &edge);
+    func_002DD0B0(out1, edgePtr);
     edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-    func_002DD0B0(out2, &edge);
+    func_002DD0B0(out2, edgePtr);
             out0 += 3;
             vi += 3;
 tail:
-            func_002DD0B0(&older, &prev);
+            func_002DD0B0(olderPtr, &prev);
             cursor++;
             left--;
             func_002DD0B0(&prev, &next);
@@ -221,20 +245,17 @@ last:
     func_002DD0B0(&next, cursor);
     section(&delta, &side, &next, &prev);
     if (older.w <= 0.98f && prev.w <= 0.98f) {
-        faces[0].colors[0] = faces[0].colors[2] = centerColor;
-        faces[0].colors[1] = faces[0].colors[3] = edgeColor;
-        faces[0].index[0] = vi - 3;
-        faces[0].index[1] = vi - 2;
-        faces[0].index[2] = vi;
-        faces[0].index[3] = vi + 1;
-        faces[1].colors[0] = faces[1].colors[2] = centerColor;
-        faces[1].colors[1] = faces[1].colors[3] = edgeColor;
-        faces[1].index[0] = vi - 3;
-        faces[1].index[1] = vi - 1;
-        faces[1].index[2] = vi;
-        faces[1].index[3] = vi + 2;
+        faces->colors[0] = faces->colors[2] = faces->secondColors[0] = faces->secondColors[2] = centerColor;
+        faces->colors[1] = faces->colors[3] = faces->secondColors[1] = faces->secondColors[3] = edgeColor;
+        faces->index[1] = vi - 2;
+        faces->index[3] = vi + 1;
+        faces->index[0] = faces->secondIndex[0] = vi - 3;
+        faces->secondIndex[1] = vi - 1;
+        faces->secondIndex[3] = vi + 2;
+        faces->index[2] = vi;
+        faces->secondIndex[2] = vi;
         group->pc += 2;
-        faces += 2;
+        faces++;
     }
     center.x = prev.x;
     center.y = prev.y - 0.1f;
@@ -244,20 +265,20 @@ last:
     edge.y = center.y;
     edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-    func_002DD0B0(out1, &edge);
+    func_002DD0B0(out1, edgePtr);
     edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-    func_002DD0B0(out2, &edge);
+    func_002DD0B0(out2, edgePtr);
 
     ((Prim *)faces)->ptype = -1;
     draw.flags = 0x404;
+    draw.projection[0] = draw.projection[1] = draw.projection[2] = draw.projection[3] = &world;
     draw.context = D_00303550;
     draw.material = 0x44;
     draw.zeroC = 0;
     draw.offset = 0;
     draw.color = 0x80808080;
     draw.zero1C = 0;
-    draw.projection[0] = draw.projection[1] = draw.projection[2] = draw.projection[3] = &world;
     draw.light = &view;
     draw.packet = D_01B00048;
     draw.vertices = verts;
