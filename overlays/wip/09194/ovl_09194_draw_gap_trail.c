@@ -1,6 +1,6 @@
 /* WIP: draw a trail as a three-vertex cross-section per sample (9194:0x01B08A78, 9647:0x01B08368).
  * Samples whose w exceeds 0.98 mark gaps: no faces connect them. Sibling of 9431 draw_trail_strip.
- * Linked LEV 211 (-O2 -G0), frame 720 matches. Control flow reproduced from the retail block graph: a spin
+ * Linked LEV 166 (-O2 -G0), frame 720 matches. Control flow reproduced from the retail block graph: a spin
  * while counts[0] <= 0, a first-sample copy of the body placed between the face block and the vertex
  * writes of the main loop and joining its tail, out1/out2 recomputed at the loop head and on loop
  * exit, the span switch re-entering the body below the head. Retail rematerialises constants in
@@ -121,7 +121,10 @@ void func_01B08A78(TrailEffect *e)
     Vec *edgePtr;
     Vec *olderPtr;
     Vec *tipPtr;
-
+    Draw *drawPtr;
+    Vec *centerPtr;
+    /* DEBT(REG): Retain the next sample address in s5 across vector copies. */
+    register Vec *nextPtr asm("$21");
     trail = e->trail;
     if (trail->count < 2)
         return;
@@ -160,12 +163,19 @@ void func_01B08A78(TrailEffect *e)
     VU0_SQC2(31, 0, &prev);
     *(u_long128 *)&delta = 0;
     cursor++;
-    out0 = verts + 3;
     out1 = verts + 1;
     out2 = verts + 2;
+    out0 = verts + 3;
     vi = 3;
     counts[1] = q.count[1];
     left = counts[0] = q.count[0] - 1;
+    nextPtr = &next;
+    centerPtr = &center;
+    /* DEBT(ORDER): Keep the center address live through all three sample paths. */
+    asm("" : "+r"(centerPtr));
+    drawPtr = &draw;
+    /* DEBT(ORDER): Materialize the draw request address before the span loop. */
+    asm("" : "+r"(drawPtr));
     span = 1;
 spin:
     if (left <= 0) {
@@ -178,8 +188,10 @@ spin:
             out1 = out0 + 1;
             out2 = out0 + 2;
 main:
-    func_002DD0B0(&next, cursor);
-    section(&delta, &side, &next, &prev);
+    func_002DD0B0(nextPtr, cursor);
+    /* DEBT(ORDER): Keep s5 live at entry to the tangent calculation. */
+    asm("" : : "r"(nextPtr));
+    section(&delta, &side, nextPtr, &prev);
     if (older.w <= 0.98f && prev.w <= 0.98f) {
         faces->colors[0] = faces->colors[2] = faces->secondColors[0] = faces->secondColors[2] = centerColor;
         faces->colors[1] = faces->colors[3] = faces->secondColors[1] = faces->secondColors[3] = edgeColor;
@@ -187,21 +199,23 @@ main:
         faces->index[3] = vi + 1;
         faces->index[0] = faces->secondIndex[0] = vi - 3;
         faces->secondIndex[1] = vi - 1;
-        faces->secondIndex[3] = vi + 2;
         faces->index[2] = vi;
         faces->secondIndex[2] = vi;
+        faces->secondIndex[3] = vi + 2;
         group->pc += 2;
         faces++;
     }
             goto bottom;
 first:
-    func_002DD0B0(&next, cursor);
-    section(&delta, &side, &next, &prev);
+    func_002DD0B0(nextPtr, cursor);
+    /* DEBT(ORDER): Keep s5 live at entry to the tangent calculation. */
+    asm("" : : "r"(nextPtr));
+    section(&delta, &side, nextPtr, &prev);
     center.x = prev.x;
-    center.y = prev.y - 0.1f;
     center.z = prev.z;
     center.w = prev.w;
-    func_002DD0B0(firstPoint, &center);
+    center.y = prev.y - 0.1f;
+    func_002DD0B0(firstPoint, centerPtr);
     edge.y = center.y;
     edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
@@ -211,11 +225,13 @@ first:
     func_002DD0B0(out2, edgePtr);
             goto tail;
 bottom:
+    vi += 3;
     center.x = prev.x;
-    center.y = prev.y - 0.1f;
     center.z = prev.z;
     center.w = prev.w;
-    func_002DD0B0(out0, &center);
+    center.y = prev.y - 0.1f;
+    func_002DD0B0(out0, centerPtr);
+    out0 += 3;
     edge.y = center.y;
     edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
@@ -223,27 +239,30 @@ bottom:
     edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
     func_002DD0B0(out2, edgePtr);
-            out0 += 3;
-            vi += 3;
 tail:
             func_002DD0B0(olderPtr, &prev);
             cursor++;
             left--;
-            func_002DD0B0(&prev, &next);
+            func_002DD0B0(&prev, nextPtr);
         } while (left > 0);
         out1 = out0 + 1;
         out2 = out0 + 2;
         do {
+            /* DEBT(ORDER): Keep the span index separate from the loop exit comparison. */
+            asm("" : "+r"(span));
             if (span >= 2)
                 goto last;
             cursor = (Vec *)q.points[1];
             left = counts[span];
             span++;
         } while (left <= 0);
+        goto main;
     } while (1);
 last:
-    func_002DD0B0(&next, cursor);
-    section(&delta, &side, &next, &prev);
+    func_002DD0B0(nextPtr, cursor);
+    /* DEBT(ORDER): Keep s5 live at entry to the tangent calculation. */
+    asm("" : : "r"(nextPtr));
+    section(&delta, &side, nextPtr, &prev);
     if (older.w <= 0.98f && prev.w <= 0.98f) {
         faces->colors[0] = faces->colors[2] = faces->secondColors[0] = faces->secondColors[2] = centerColor;
         faces->colors[1] = faces->colors[3] = faces->secondColors[1] = faces->secondColors[3] = edgeColor;
@@ -251,17 +270,17 @@ last:
         faces->index[3] = vi + 1;
         faces->index[0] = faces->secondIndex[0] = vi - 3;
         faces->secondIndex[1] = vi - 1;
-        faces->secondIndex[3] = vi + 2;
         faces->index[2] = vi;
         faces->secondIndex[2] = vi;
+        faces->secondIndex[3] = vi + 2;
         group->pc += 2;
         faces++;
     }
     center.x = prev.x;
-    center.y = prev.y - 0.1f;
     center.z = prev.z;
     center.w = prev.w;
-    func_002DD0B0(out0, &center);
+    center.y = prev.y - 0.1f;
+    func_002DD0B0(out0, centerPtr);
     edge.y = center.y;
     edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
     edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
@@ -273,17 +292,17 @@ last:
     ((Prim *)faces)->ptype = -1;
     draw.flags = 0x404;
     draw.projection[0] = draw.projection[1] = draw.projection[2] = draw.projection[3] = &world;
-    draw.context = D_00303550;
     draw.material = 0x44;
+    draw.context = D_00303550;
+    draw.normals = 0;
     draw.zeroC = 0;
     draw.offset = 0;
     draw.color = 0x80808080;
-    draw.zero1C = 0;
     draw.light = &view;
     draw.packet = D_01B00048;
     draw.vertices = verts;
-    draw.normals = 0;
     draw.zero40 = 0;
+    draw.zero1C = 0;
     if (e->projected) {
         func_002DD0C0(override, view);
         override[3].z -= 10.0f;
@@ -292,5 +311,5 @@ last:
     } else {
         draw.override = 0;
     }
-    D_01B00048 = op1_md_draw(h, &draw);
+    D_01B00048 = op1_md_draw(h, drawPtr);
 }
