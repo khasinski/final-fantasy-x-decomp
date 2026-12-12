@@ -606,9 +606,11 @@ void ovl_09114_b778(ArgB778 *update)
 
     case 411: {
         if (controller->stateFrames >= 10) {
+            /* DEBT(REG): Keep the shared camera rate in f2 so f0 and f1 hold the two position components. */
+            register float rate __asm__("$f2") = 0.98f;
             position.components[0] = -200.0f;
-            vec50[1] = 0.98f;
-            vec50[0] = 0.98f;
+            vec50[0] = rate;
+            vec50[1] = rate;
             {
                 CameraLinearAxes *axes = &work.withVector.command.linearAxes;
                 axes->object = p43b0;
