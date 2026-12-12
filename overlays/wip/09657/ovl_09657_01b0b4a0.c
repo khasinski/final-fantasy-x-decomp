@@ -436,8 +436,8 @@ retry:
             func_01B14848(&m->scaleInit);
             m->transform.parent = D_01B00D00;
             m50.transform.object = &D_01B077D0[1];
-            m50.transform.scale = p72c0;
-            m->transform.componentData = &D_01B00AC0;
+            m->transform.scale = p72c0;
+            m50.transform.componentData = &D_01B00AC0;
             p72c0->v.w = 0.03f;
             p72c0->v.x = p72c0->v.y = p72c0->v.z = 1.0f;
             m50.transform.position = p7150;
@@ -521,9 +521,9 @@ retry:
             m->transform.componentData = &D_01B00AC0;
             m50.transform.parent = D_01B00D00;
             p7410->v.z = p7410->v.y = p7410->v.x = 1.0f;
-            m->transform.rotation = p7770;
             m->transform.scale = p7410;
             m->transform.position = p6e10;
+            m->transform.rotation = p7770;
             func_01B16068(&m->transform);
             m50.nodeValue.value = 0xFF;
             m->nodeValue.node = p7e60;
@@ -561,32 +561,35 @@ retry:
             /* fallthrough */
         case 51: {
             func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
-            {
-            Msg50 *m = &m50;
             p7290->v.x = 1.0f;
             p7290->v.y = 1.0f;
             p7290->v.z = 1.0f;
-            m50.animation.object = p8cd0;
-            m50.animation.parent = &D_01B00D40;
-            m50.animation.transform = p77d0;
-            m50.animation.index = 4;
-            m50.animation.data = D_01B1B400;
-            m50.animation.resource = D_01B1B42C;
-            p7290->v.w = 0.0385f;
-            func_01B19040(&m50.animation);
-            m50.resource.object = &D_01B09B40[0];
-            m50.resource.parent = D_01B00D00;
-            m50.resource.target = p7150;
-            m50.resource.index = 2;
-            m50.resource.resource = D_01B00848;
-            m50.resource.source = &D_01B00AC0;
-            func_01B187D0(&m50.resource);
+            {
+                AnimationNodeInit *message = &m50.animation;
+                message->object = p8cd0;
+                message->parent = &D_01B00D40;
+                message->transform = p77d0;
+                message->index = 4;
+                message->data = D_01B1B400;
+                message->resource = D_01B1B42C;
+                p7290->v.w = 0.0385f;
+                func_01B19040(message);
+            }
+            {
+                ResourceNodeInit *message = &m50.resource;
+                message->object = &D_01B09B40[0];
+                message->parent = D_01B00D00;
+                message->target = p7150;
+                message->index = 2;
+                message->resource = D_01B00848;
+                message->source = &D_01B00AC0;
+                func_01B187D0(message);
+            }
             m50.countdown.object = &D_01B09B40[0];
             m50.countdown.frames = 0;
             func_01B18798(&m50.countdown);
             s4->stateFrames = 0;
             s4->state++;
-            }
             break;
         }
         case 52: {
@@ -614,13 +617,16 @@ retry:
                     message->index = 6;
                     func_01B19040(message);
                 }
-                m50.resource.source = &D_01B00AC0;
-                m50.resource.object = &D_01B09B40[2];
-                m50.resource.parent = D_01B00D00;
-                m50.resource.target = p5290;
-                m50.resource.resource = D_01B00848;
-                m50.resource.index = 5;
-                func_01B187D0(&m50.resource);
+                {
+                    ResourceNodeInit *message = &m50.resource;
+                    message->source = &D_01B00AC0;
+                    message->object = &D_01B09B40[2];
+                    m50.resource.parent = D_01B00D00;
+                    m50.resource.target = p5290;
+                    m50.resource.resource = D_01B00848;
+                    message->index = 5;
+                    func_01B187D0(message);
+                }
                 m50.countdown.object = &D_01B09B40[2];
                 m50.countdown.frames = 0;
                 func_01B18798(&m50.countdown);

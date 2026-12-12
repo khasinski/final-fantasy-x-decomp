@@ -1043,9 +1043,9 @@ retry:
             ((AnimationNodeInit *)command)->object = &D_01B061D0[0];
             p4cd0->translation[1] = 2.5f;
             D_01B04DC0[1].vector[3] = 0.122499995f;
+            ((AnimationNodeInit *)&m60.h)->data = D_01B1D5C0;
             ((AnimationNodeInit *)&m60.h)->parent = D_01B00FB0;
             ((AnimationNodeInit *)&m60.h)->transform = &D_01B05210[0];
-            ((AnimationNodeInit *)&m60.h)->data = D_01B1D5C0;
             ((AnimationNodeInit *)&m60.h)->index = 8;
             func_01B1B208(&command->particle);
             ((ResourceNodeInit *)command)->object = &D_01B0AB50[4];

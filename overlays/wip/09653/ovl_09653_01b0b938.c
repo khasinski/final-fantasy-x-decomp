@@ -347,9 +347,9 @@ retry:
                 func_01B10BE0(message);
             }
             m->transform.parent = D_01B00D00;
-            m50.transform.rotation = D_01B07760;
             m->transform.object = p7d00;
             m50.transform.componentData = &D_01B00AC0;
+            m50.transform.rotation = D_01B07760;
             m50.transform.position = p73a0;
             p73a0->v.w = 1.0f;
             m->transform.scale = p73d0;
@@ -392,16 +392,20 @@ retry:
             m->scaleInit.node = &p72b0->node;
             m->scaleInit.parent = (P6Node *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
-            m->transform.parent = D_01B00D00;
-            m->transform.object = &D_01B077C0[1];
-            m->transform.componentData = &D_01B00AC0;
-            p72b0->v.x = 1.0f;
-            p72b0->v.z = 1.0f;
-            p72b0->v.y = 1.0f;
-            p72b0->v.w = 0.03f;
-            m->transform.position = p7140;
-            m->transform.rotation = D_01B07760;
-            m50.transform.scale = p72b0;
+            {
+                /* DEBT(REG): Keep the component address in v0 until the transform command stores it. */
+                register ComponentTransformNode *component asm("$2") = &D_01B00AC0;
+                m->transform.parent = D_01B00D00;
+                m->transform.object = &D_01B077C0[1];
+                m->transform.componentData = component;
+                p72b0->v.x = 1.0f;
+                p72b0->v.z = 1.0f;
+                p72b0->v.y = 1.0f;
+                p72b0->v.w = 0.03f;
+                m->transform.position = p7140;
+                m->transform.rotation = D_01B07760;
+                m50.transform.scale = p72b0;
+            }
             func_01B16360(&m->transform);
             s4->w2C = 0;
             s4->state++;
@@ -444,8 +448,8 @@ retry:
             p7310->v.y = 1.0f;
             p7310->v.z = 1.0f;
             p7310->v.w = 0.048f;
-            m->transform.position = p7140;
-            m->transform.rotation = p7760;
+            m50.transform.position = p7140;
+            m50.transform.rotation = p7760;
             m50.transform.scale = p7310;
             func_01B16360(&m->transform);
             {
@@ -476,12 +480,12 @@ retry:
             func_01B14B40(&m->scaleInit);
             {
                 ComponentTransformInit *message = &m50.transform;
-                message->object = p7e50;
+                m50.transform.object = p7e50;
                 p7400->v.z = 1.0f;
-                message->parent = D_01B00D00;
-                message->componentData = &D_01B00AC0;
-                m->transform.scale = p7400;
-                message->position = firstLinkedSource;
+                m->transform.parent = D_01B00D00;
+                m->transform.componentData = &D_01B00AC0;
+                m50.transform.scale = p7400;
+                m50.transform.position = firstLinkedSource;
                 m50.transform.rotation = p7760;
                 p7400->v.y = 1.0f;
                 p7400->v.x = 1.0f;
@@ -542,8 +546,8 @@ retry:
             }
             {
                 ResourceNodeInit *message = &m50.resource;
-                m50.resource.source = &D_01B00AC0;
                 m50.resource.parent = D_01B00D00;
+                m50.resource.source = &D_01B00AC0;
                 message->object = &D_01B09B30[0];
                 m50.resource.index = 2;
                 message->target = p7140;
