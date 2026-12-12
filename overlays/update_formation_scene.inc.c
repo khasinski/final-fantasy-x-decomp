@@ -376,6 +376,8 @@ int UPDATE_FORMATION_SCENE(void)
             SCENE_SELECT_VIEW(0);
             func_002D02E8(SCENE_FORMATION_SOUND, 0, 29, 256);
 #ifdef SCENE_MODEL_PARTS
+            /* DEBT(ORDER): Keep v0 free for the flag load so its address uses v1. */
+            __asm__("" ::: "$2");
             if (SCENE_ENABLE_PART_A) {
                 SET_MODEL_PARTS(1);
             } else if (SCENE_ENABLE_PART_B) {
