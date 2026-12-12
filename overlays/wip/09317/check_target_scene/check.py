@@ -360,7 +360,7 @@ def main():
             "-Iinclude",
             "-Ioverlays",
             "-c",
-            HERE.parent / "ovl_09317_target_scene.c",
+            ROOT / "overlays/group11/09317/ovl_09317_target_scene.c",
             "-o",
             d / "kernel.o",
         )

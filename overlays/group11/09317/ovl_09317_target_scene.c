@@ -1,4 +1,4 @@
-/* Target scene callback registered by func_01B04440. Unmatched. */
+/* Target scene callback registered by func_01B04440. */
 #include "common.h"
 #include "../../vector_ops.h"
 typedef struct {
@@ -33,7 +33,11 @@ typedef struct {
 typedef struct {
     u8 hdr[0x14c];
     u8 active;
+    u8 pad14D[3]; /* The second emitter starts at offset 0x150. */
 } Emitter;
+/* DEBT(ORDER): Keep the camera initialization address independent of the
+ * reference saved for the later binding call. Both refer to D_01B010A0. */
+extern u8 cameraInit[] __asm__("D_01B010A0");
 extern Collection D_01B009F0;
 extern Transform D_01B011E0[4];
 extern Emitter D_01B01420[2];
@@ -61,13 +65,18 @@ extern void func_01B04B18(void *), func_01B06268(void *), func_01B06A48(void *),
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL2I(name) static __inline__ void call_##name(void *a, int b) { struct { void *a; int b; } m; m.a = a; m.b = b; name(&m); }
-#define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 DEF_CALL1(func_01B06BF0)
 DEF_CALL1(func_01B06AE8)
 DEF_CALL1(func_01B0DB28)
 DEF_CALL2(func_01B05430)
 DEF_CALL2(func_01B04E48)
-DEF_CALL2(func_01B097E8)
+static __inline__ void init_transform(void *transform, void *parent)
+{
+    struct { void *transform; u8 *parent; } m;
+    m.transform = transform;
+    m.parent = parent;
+    func_01B097E8(&m);
+}
 DEF_CALL2(func_01B09CB8)
 DEF_CALL2(func_01B069D8)
 DEF_CALL2(func_01B06968)
@@ -75,7 +84,24 @@ DEF_CALL2(func_01B068C0)
 DEF_CALL2(func_01B0C228)
 DEF_CALL2(func_01B06818)
 DEF_CALL2I(func_01B065E8)
-DEF_CALL6(func_01B0A970)
+static __inline__ void attach_emitter(void *emitter, void *parent, void *resource, void *position, void *model, void *color)
+{
+    struct {
+        void *emitter;
+        void *parent;
+        void *resource;
+        u8 *position;
+        u8 *model;
+        u8 *color;
+    } m;
+    m.emitter = emitter;
+    m.parent = parent;
+    m.resource = resource;
+    m.position = position;
+    m.model = model;
+    m.color = color;
+    func_01B0A970(&m);
+}
 
 typedef union {
     void *p;
@@ -111,13 +137,10 @@ static __inline__ void start_camera(void *camera, void *parent, int kind, u8 fla
         int kind;
         u8 flags;
     } m;
-    /* DEBT(REG): retail builds the camera address in v1; unpinned, local-alloc gives it v0 and the
-       reloaded parent upper half moves to v1. */
-    register void *c asm("$3") = camera;
-    m.camera = c;
     m.parent = parent;
-    m.kind = kind;
     m.flags = flags;
+    m.kind = kind;
+    m.camera = camera;
     func_01B06A48(&m);
 }
 
@@ -155,26 +178,40 @@ static __inline__ void move_camera(void *camera, int motion, void *target, float
 
 static __inline__ void start_effect(void *effect, void *parent, void *emitter, void *a, void *b, int c)
 {
-    Word m[6];
-    m[0].p = effect;
-    m[3].p = a;
-    m[2].p = emitter;
-    m[1].p = parent;
-    m[4].p = b;
-    m[5].i = c;
-    func_01B0CAD0(m);
+    struct {
+        void *effect;
+        u8 *parent;
+        void *emitter;
+        void *source;
+        u8 *resource;
+        int mode;
+    } m;
+    m.effect = effect;
+    m.parent = parent;
+    m.emitter = emitter;
+    m.source = a;
+    m.resource = b;
+    m.mode = c;
+    func_01B0CAD0(&m);
 }
 
 static __inline__ void start_light(void *light, void *parent, void *a, void *b, void *c, int d)
 {
-    Word m[6];
-    m[0].p = light;
-    m[1].p = parent;
-    m[2].p = a;
-    m[4].p = c;
-    m[3].p = b;
-    m[5].i = d;
-    func_01B0C260(m);
+    struct {
+        void *light;
+        u8 *parent;
+        u8 *resource;
+        u8 *target;
+        void *source;
+        int mode;
+    } m;
+    m.light = light;
+    m.parent = parent;
+    m.resource = a;
+    m.target = b;
+    m.source = c;
+    m.mode = d;
+    func_01B0C260(&m);
 }
 
 static __inline__ void flash(void *group, u8 alpha, float scale, u16 in, u16 hold, u16 out, u8 mode)
@@ -282,32 +319,6 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
-/* Case 11 fills its emitter and effect messages in a different order than case 21 does, so it has
-   helpers of its own. */
-static __inline__ void attach_emitter(void *e, void *parent, void *a, void *pos, void *model, void *color)
-{
-    Word m[6];
-    m[0].p = e;
-    m[1].p = parent;
-    m[3].p = pos;
-    m[4].p = model;
-    m[5].p = color;
-    m[2].p = a;
-    func_01B0A970(m);
-}
-
-static __inline__ void start_effect_at(void *effect, void *parent, void *emitter, void *a, void *b, int c)
-{
-    Word m[6];
-    m[0].p = effect;
-    m[4].p = b;
-    m[2].p = emitter;
-    m[5].i = c;
-    m[1].p = parent;
-    m[3].p = a;
-    func_01B0CAD0(m);
-}
-
 void func_01B03A58(Task *task)
 {
     Collection *c = &D_01B009F0;
@@ -319,12 +330,13 @@ again:
         int count;
         int i, j;
         u8 *list;
+        void *cam, *data;
         Transform *pos;
         float *center;
         void *model = D_01B00FB0;
-        /* DEBT(TYPE): as a 64-bit local the camera kind is not propagated into the message by gcse; it is
-           rematerialized there after scheduling, which lets the center pointer be spilled before the call. */
-        long kind = 21;
+        int kind = 21;
+        cam = D_01B010A0;
+        data = D_01B00FD0;
         pos = &D_01B011E0[3];
         start_collection(c, D_01B009A8, D_01B005D0, 16);
         list = MsGetTargetList(D_01B005D0, &count);
@@ -341,15 +353,15 @@ again:
             }
         }
         center = pos->v;
-        start_camera(D_01B010A0, D_01B009A8, kind, 0);
+        start_camera(cameraInit, D_01B009A8, kind, 0);
         call_func_01B05430(D_01B00F78, D_01B009A8);
         start_group(D_01B00F20, D_01B009C8, c, 255);
         call_func_01B04E48(D_01B00F48, D_01B009C8);
-        call_func_01B097E8(pos, D_01B009A8);
+        init_transform(pos, D_01B009A8);
         calc_center(center);
         pos->v[1] = D_01B005D8;
         call_func_01B09CB8(model, D_01B009A8);
-        call_func_01B069D8(D_01B010A0, D_01B00FD0);
+        call_func_01B069D8(cam, data);
         func_01B02F70(w->follow, pos, model);
         w->state = 10;
         break;
@@ -367,7 +379,6 @@ again:
         Transform *pos, *color, *target;
         Emitter *e;
         void *model, *effect;
-        u8 *parent;
         poll[0] = D_01B010A0;
         func_01B06508(poll);
         if (!poll[1])
@@ -378,23 +389,20 @@ again:
         e = &D_01B01420[1];
         effect = D_01B01D00;
         model = D_01B00FB0;
-        aim_camera(D_01B010A0, 185, pos[1].v, 20.f);
-        call_func_01B097E8(pos, D_01B009A8);
-        /* DEBT(FAKE): the parent is read into a local before the camera call; it only changes where
-           the second D_01B009A8 load is scheduled. */
-        parent = D_01B009A8;
+        aim_camera(D_01B010A0, 185, target->v, 20.f);
+        init_transform(pos, D_01B009A8);
         call_func_01B068C0(D_01B010A0, pos->v);
         pos->v[1] -= .1f;
         pos->v[3] = 1.f;
-        call_func_01B097E8(color, parent);
+        init_transform(color, D_01B009A8);
+        color->v[0] = 1.f;
         color->v[1] = 1.f;
         color->v[2] = 1.f;
         color->v[3] = 1.f;
-        color->v[0] = 1.f;
         attach_emitter(e, D_01B009A8, D_01B00780, pos, model, color);
         e->active = 1;
-        start_effect_at(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 0);
-        start_light(D_01B02200, D_01B009A8, D_01B00780, target, D_01B005C8, 0);
+        start_effect(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 0);
+        start_light(D_01B02200, D_01B009A8, D_01B00780, &D_01B011E0[3], D_01B005C8, 0);
         call_func_01B0C228(D_01B02200, 0);
         w->state++;
         break;
@@ -426,12 +434,12 @@ again:
         e = &D_01B01420[0];
         effect = D_01B01C00;
         model = D_01B00FB0;
-        call_func_01B097E8(color, D_01B009A8);
+        init_transform(color, D_01B009A8);
         color->v[0] = 1.f;
         color->v[1] = 1.f;
         color->v[2] = 1.f;
         color->v[3] = .08f;
-        call_func_01B0A970(e, D_01B009A8, D_01B00780, pos, model, color);
+        attach_emitter(e, D_01B009A8, D_01B00780, pos, model, color);
         e->active = 1;
         start_effect(effect, D_01B009C8, e, D_01B0EE9C, D_01B0EE70, 1);
         for (i = 0; i < w->count; i++) {
