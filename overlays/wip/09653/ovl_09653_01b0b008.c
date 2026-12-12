@@ -548,7 +548,12 @@ next_chr:
         func_002DD0B0(f80, p6e00 + 0x20);
         call_10f60_p(p70a0, vec40);
         p7230->translation[1] = vec40[1] - 20.0f;
-        func_002DCF48(mat00, (p80f0 - 1)->matrix);
+        {
+            /* DEBT(TYPE): The EE addresses the matrix at 0x01B08040 from the next
+             * transform. Use address arithmetic since p80f0 denotes a single node. */
+            ComponentTransformNode *previous = (ComponentTransformNode *)((u32)p80f0 - sizeof(*p80f0));
+            func_002DCF48(mat00, previous->matrix);
+        }
         func_002DCE08(p7430->vector, mat00, f80);
         p71e0->translation[2] = 150.0f;
         p7790->w20 = 0x2000;
