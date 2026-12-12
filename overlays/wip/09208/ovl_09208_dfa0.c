@@ -116,8 +116,11 @@ extern void func_01B1CFE0(void *);
  * 091D0 as 09140 + 0x90 and uses 09200 for another scale node. The
  * 0x30 stride is observable; the original array boundaries are inferred. */
 extern P6Node30 D_01B09080[4];
-extern P6Node30 D_01B09140[4];
-extern P6Node30 D_01B09200;
+extern P6Node30 D_01B09140[5];
+/* DEBT(ORDER): The linker aliases nodes 1 and 2 at their array addresses.
+ * Separate references preserve the two address loads in each bone setup. */
+extern P6Node30 D_01B09170;
+extern P6Node30 D_01B091A0;
 
 extern ModelLight D_01B08B40;
 
@@ -288,7 +291,7 @@ void ovl_09208_dfa0(EffectUpdate *update)
     ParticleNode *particle1 = &D_01B06F80;
     struct Pool *pool0 = &D_01B00D70;
     struct Pool *pool1 = &D_01B025D0;
-    P6Node30 *node9170 = center + 2;
+    P6Node30 *node91a0 = center + 2;
     P6Node30 *node9200 = center + 4;
     P6PartObj *particleObject3 = &D_01B0AAC0[3];
     ScenePositionEffect *positionEffect0 = &D_01B07080[0];
@@ -483,18 +486,18 @@ dispatch:
             particleScale->v.w = 0.05f;
             particleScale->v.y = 1.0f;
             particleScale->v.z = 1.0f;
-            command.slots[0].pointer = node9170;
+            command.slots[0].pointer = node91a0;
             command.slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
             command.bone.character = chr8ea0;
             command.bone.bone = D_01B00854;
-            command.bone.out = &node9170->v;
+            command.bone.out = &node91a0->v;
             func_01B13830(&message->bone);
             command.component.obj = particleTransform4;
             message->component.parent = &D_01B00AB0;
-            node9170->v.w = 1.0f;
+            node91a0->v.w = 1.0f;
             message->component.ringParent = &D_01B00CF0;
-            command.component.n0 = node9170;
+            command.component.n0 = &D_01B091A0;
             command.component.n1 = rotation;
             command.component.n2 = particleScale;
             func_01B18FB0(&message->component);
@@ -522,7 +525,7 @@ dispatch:
             command.component.obj = particleTransform3;
             message->component.parent = &D_01B00AB0;
             message->component.ringParent = &D_01B00CF0;
-            command.component.n0 = vectorNode1;
+            command.component.n0 = &D_01B09170;
             vectorNode1->v.w = 1.0f;
             command.component.n1 = rotation;
             command.component.n2 = particleScale;
@@ -551,16 +554,16 @@ dispatch:
             command.slots[0].pointer = scaleNode1;
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
+            command.component.obj = particleTransform1;
             message->component.parent = &D_01B00AB0;
             command.component.n2 = scaleNode1;
-            D_01B09080[1].v.z = 1.0f;
-            D_01B09080[1].v.w = 0.03f;
+            scaleNode1->v.z = 1.0f;
+            scaleNode1->v.w = 0.03f;
             message->component.ringParent = &D_01B00CF0;
-            command.component.obj = particleTransform1;
             command.component.n0 = &translation0->node;
             command.component.n1 = rotation;
-            D_01B09080[1].v.x = 1.0f;
-            D_01B09080[1].v.y = 1.0f;
+            scaleNode1->v.x = 1.0f;
+            scaleNode1->v.y = 1.0f;
             func_01B18FB0(&message->component);
             message->particle.idx = 7;
             message->particle.parent = &D_01B00D30;
@@ -691,14 +694,14 @@ dispatch:
         func_01B17790(message);
         command.component.obj = particleTransform5;
         message->component.parent = &D_01B00AB0;
-        D_01B09200.v.z = 1.0f;
-        D_01B09200.v.w = 0.12f;
-        command.component.n0 = node8c00;
+        node9200->v.w = 0.12f;
         message->component.ringParent = &D_01B00CF0;
+        command.component.n0 = node8c00;
         command.component.n1 = rotation;
         command.component.n2 = node9200;
-        D_01B09200.v.x = 1.0f;
-        D_01B09200.v.y = 1.0f;
+        node9200->v.x = 1.0f;
+        node9200->v.y = 1.0f;
+        node9200->v.z = 1.0f;
         func_01B18FB0(&message->component);
         message->particle.parent = &D_01B00D30;
         command.particle.transform = particleTransform5;
