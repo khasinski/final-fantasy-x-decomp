@@ -1833,5 +1833,21 @@
       "-O2",
       "-malign-loops=2"
     ]
+  },
+  {
+    "src": "ovl_09086_point_fan.c",
+    "containers": [
+      9086
+    ],
+    "text_start": "0x01B09A98",
+    "text_end": "0x01B0A0E0",
+    "discovered_code_bytes": 1608,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B00A40": "0x01B00A40",
+      "D_01B00A80": "0x01B00A80",
+      "D_01B173B0": "0x01B173B0"
+    }
   }
 ]

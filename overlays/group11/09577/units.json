@@ -565,5 +565,21 @@
       "func_01B166E8": "0x01B166E8",
       "func_01B175E8": "0x01B175E8"
     }
+  },
+  {
+    "src": "ovl_09577_point_fan.c",
+    "containers": [
+      9577
+    ],
+    "text_start": "0x01B0B020",
+    "text_end": "0x01B0B668",
+    "discovered_code_bytes": 1608,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B00A40": "0x01B00A40",
+      "D_01B00A80": "0x01B00A80",
+      "D_01B18960": "0x01B18960"
+    }
   }
 ]

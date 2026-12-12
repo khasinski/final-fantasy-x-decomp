@@ -1,4 +1,4 @@
-#include "../p6_overlay.h"
+#include "p6_overlay.h"
 #include "vu0.h"
 
 extern unsigned char *D_01B00048;
@@ -47,7 +47,8 @@ typedef struct {
 } FanParams;
 
 
-/* Load the view scale, the projection matrix and the fan parameters, then scale the axis and diagonal
+/* DEBT(FAKE): FAN_SETUP, FAN_PROJECT and FAN_EMIT reproduce handwritten VU0 blocks.
+ * Load the view scale, the projection matrix and the fan parameters, then scale the axis and diagonal
  * spokes of the fan and their texture steps.  $v0 is the scratch register for the two constants
  * (DEBT(REG): named outright; as an operand it is not allocated to $v0). */
 #define FAN_SETUP(view, proj, p) \
@@ -274,6 +275,9 @@ void DRAW_FAN(P6Iter *it)
             fan = base + 112;
             p.packet = fan;
             FAN_PROJECT(&p);
+            /* DEBT(FAKE): Extra uses keep the depth buffer in s5 and the count offset in s6
+             * while preserving the point cursor, index and next group across the packet call. */
+            __asm__ volatile("" : : "r"(depth), "r"(group + 1), "r"(local[3]), "r"(point), "r"(i));
             VU0_CFC2(flags, 16);
             /* DEBT(FAKE): the address of depth is taken before the branch and copied inside it; the original
              * block computed it unconditionally, which is what lets it be hoisted out of the loop. */

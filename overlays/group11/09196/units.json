@@ -849,5 +849,21 @@
       "func_01B174A8": "0x01B174A8",
       "func_01B183A8": "0x01B183A8"
     }
+  },
+  {
+    "src": "ovl_09196_point_fan.c",
+    "containers": [
+      9196
+    ],
+    "text_start": "0x01B0B750",
+    "text_end": "0x01B0BD98",
+    "discovered_code_bytes": 1608,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B00A40": "0x01B00A40",
+      "D_01B00A80": "0x01B00A80",
+      "D_01B19720": "0x01B19720"
+    }
   }
 ]
