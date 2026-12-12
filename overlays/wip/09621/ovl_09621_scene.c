@@ -167,6 +167,12 @@ again:
     case 1: {
         Args *p;
         ComponentTransformInit *q;
+        /* DEBT(REG): Keep the X angle in a2 while the transform message is filled. */
+        register int x asm("$6");
+        /* DEBT(REG): Apply the quarter turn in a1 before storing the rotation. */
+        register int y asm("$5");
+        /* DEBT(REG): Carry the Z angle in a3 across the transform stores. */
+        register int z asm("$7");
 
         if (w->delay > 0)
             break;
@@ -181,28 +187,38 @@ again:
         a.attach.init.object = &w->rotation;
         p->attach.init.parent = D_01B00BB0;
         func_01B116C0(p);
-        w->rotation.angles[1] = w->sourceRotation.angles[1] + 0x4000;
-        w->rotation.angles[0] = w->sourceRotation.angles[0];
-        w->rotation.angles[2] = w->sourceRotation.angles[2];
+        x = w->sourceRotation.angles[0];
+        y = w->sourceRotation.angles[1] + 0x4000;
+        z = w->sourceRotation.angles[2];
         q = &a.attach.command;
-        a.attach.command.object = &w->transforms[0];
-        p->attach.command.position = &w->positionNode;
-        a.attach.command.rotation = &w->rotation;
-        q->parent = D_01B00BB0;
-        q->componentData = D_01B00970;
-        q->scale = D_01B00910;
+        {
+            /* DEBT(REG): Build the transform address in a0 before passing the message. */
+            register void *node asm("$4");
+            node = &w->transforms[0];
+            a.attach.command.object = node;
+            a.attach.command.position = &w->positionNode;
+            w->rotation.angles[0] = x;
+            w->rotation.angles[1] = y;
+            w->rotation.angles[2] = z;
+            a.attach.command.rotation = &w->rotation;
+            q->parent = D_01B00BB0;
+            q->componentData = D_01B00970;
+            q->scale = D_01B00910;
+        }
         func_01B12B10(q);
         w->transforms[0].state = w->tracking.base.state;
         a.attach.init.object = &w->initialScale;
         p->attach.init.parent = D_01B00BB0;
         func_01B10B58(p);
         a.transform.object = &w->transforms[3];
-        w->initialScale.value[2] = 1.0f;
+        /* DEBT(ORDER): Preserve the scale store order across the transform setup. */
+        *(volatile float *)&w->initialScale.value[2] = 1.0f;
         w->initialScale.value[3] = 0.1f;
         p->transform.rotation = D_01B00940;
         a.transform.scale = &w->initialScale;
         w->initialScale.value[1] = 1.0f;
-        w->initialScale.value[0] = 1.0f;
+        /* DEBT(ORDER): Preserve the scale store order across the transform setup. */
+        *(volatile float *)&w->initialScale.value[0] = 1.0f;
         p->transform.parent = D_01B00BB0;
         p->transform.componentData = D_01B00970;
         a.transform.position = &w->positionNode;
@@ -319,9 +335,17 @@ again:
         Args *p;
 
         p = &a;
-        a.reparent.parent = w->resource;
-        a.reparent.object = &w->tracking;
-        p->reparent.weight = 0.25f;
+        {
+            /* DEBT(REG): Keep the resource in v1 until the reparent call. */
+            register void *parent asm("$3");
+            /* DEBT(REG): Build the tracking address in v0 beside the parent load. */
+            register void *obj asm("$2");
+            parent = w->resource;
+            obj = &w->tracking;
+            a.reparent.object = obj;
+            a.reparent.parent = parent;
+            p->reparent.weight = 0.25f;
+        }
         func_01B0B260(p);
         a.attach.init.object = &w->endOffset;
         p->attach.init.parent = D_01B00BB0;
@@ -367,9 +391,9 @@ again:
             func_01B15C40(&release0);
             release1 = &w->effects[0];
             func_01B15B38(&release1);
-            w->initialScale.value[2] = 1.0f;
-            w->initialScale.value[1] = 1.0f;
             w->initialScale.value[0] = 1.0f;
+            w->initialScale.value[1] = 1.0f;
+            w->initialScale.value[2] = 1.0f;
             w->initialScale.value[3] = 0.1f;
             if (!(w->effects[2].flags & 4)) {
                 release2 = &w->effects[2];
@@ -427,6 +451,8 @@ again:
         break;
     case 10: {
         Args *p;
+        /* DEBT(REG): Keep the actor index in s2 across calls in the center loop. */
+        register int i asm("$18");
         float *start;
         float *center;
         float inverse;
@@ -454,7 +480,7 @@ again:
         }
         release7 = &w->effects[1];
         func_01B15B38(&release7);
-        count = 0;
+        i = 0;
         start = w->start;
         start_effect(&a.effect, &p->effect, &w->effects[1], &w->transforms[2], 9);
         func_01B15AE8(&p->effect);
@@ -466,13 +492,17 @@ again:
         a.v[1][0] = 0.0f;
         a.v[1][1] = 0.0f;
         a.v[1][2] = 0.0f;
-        for (i = 0; i < D_01B007C0; i++) {
-            if (func_001CE920(D_01B007C8[i])) {
-                func_001B72F0(D_01B007C8[i], a.v[0]);
-                OVL_VEC3_OP("vsub", p->v[0], p->v[0], p->v[2]);
-                OVL_VEC3_OP("vadd", p->v[1], p->v[1], p->v[0]);
-                count++;
-            }
+        count = 0;
+        if (D_01B007C0 > 0) {
+            do {
+                if (func_001CE920(D_01B007C8[i])) {
+                    func_001B72F0(D_01B007C8[i], a.v[0]);
+                    OVL_VEC3_OP("vsub", p->v[0], p->v[0], p->v[2]);
+                    OVL_VEC3_OP("vadd", p->v[1], p->v[1], p->v[0]);
+                    count++;
+                }
+                i++;
+            } while (i < D_01B007C0);
         }
         inverse = 1.0f / count;
         VU0_LQC2(31, 0, p->v[1]);
@@ -516,15 +546,23 @@ again:
         p = &a;
         for (i = 0; i < 20; i++)
             func_01B07730(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
-        p->pulse.finalX = 5.0f;
-        p->pulse.initialX = 2.0f;
-        p->pulse.initialY = 6.0f;
-        p->pulse.finalY = 14.0f;
-        p->pulse.initialGain = 1.0f;
-        a.pulse.target = w->pulseTarget;
-        p->pulse.duration = 20.0f;
-        a.pulse.finalGain = 0.0f;
-        a.pulse.flags = 0;
+        {
+            /* DEBT(REG): Load the final horizontal scale in f0 before the other pulse fields. */
+            register float finalX asm("$f0") = 5.0f;
+            /* DEBT(REG): Hold the starting horizontal scale in f4 through the target load. */
+            register float initialX asm("$f4") = 2.0f;
+            void *target;
+            p->pulse.finalX = finalX;
+            p->pulse.initialX = initialX;
+            p->pulse.initialY = 6.0f;
+            p->pulse.finalY = 14.0f;
+            p->pulse.initialGain = 1.0f;
+            target = w->pulseTarget;
+            a.pulse.finalGain = 0.0f;
+            a.pulse.target = target;
+            p->pulse.duration = 20.0f;
+            a.pulse.flags = 0;
+        }
         func_01B0B758(&p->pulse);
         w->stage++;
     }
