@@ -303,28 +303,26 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
         register u32 base __asm__("$4") = 0x70000000;
         /* DEBT(REG): Keep tag in $5 for the assignment from 0xc8. */
         register u32 tag __asm__("$5") = 0x70000000;
-        /* DEBT(ORDER): Keep base, tag live across this point. */
-        __asm__("" : "+r"(base), "+r"(tag));
+        /* DEBT(ORDER): Materialize both scratchpad bases before the normal pointer. */
+        __asm__ volatile("" : "+r"(base), "+r"(tag));
         base_bank = (Word *)base;
-        /* DEBT(ORDER): Require base at this point to constrain instruction scheduling. */
-        __asm__("" : : "r"(base));
+        /* DEBT(FAKE): Retain the intermediate bank base in the stack slot before adding the offset. */
+        __asm__("" : "+r"(base) : "g"(base_bank));
+        full_tag = tag;
+        /* DEBT(FAKE): Preserve the initial tag spill before merging the packet length. */
+        __asm__("" : "+r"(tag) : "g"(full_tag));
         normal_ptr = normal;
-        /* DEBT(ORDER): Require base_bank, tag at this point to constrain instruction scheduling. */
-        __asm__ volatile("" : : "g"(base_bank), "r"(tag));
-        /* DEBT(ORDER): Keep normal_ptr live across this point. */
-        __asm__("" : "+r"(normal_ptr));
+        /* DEBT(ORDER): Keep the unmodified bank and tag available until both spills are complete. */
+        __asm__("" : "+r"(tag) : "g"(base_bank), "g"(full_tag));
         base |= 0x100;
-        /* DEBT(ORDER): Keep base live across this point. */
+        /* DEBT(ORDER): Finalize the first packet address before publishing the tag. */
         __asm__("" : "+r"(base));
         base_bank = (Word *)base;
         tag |= 0xc8;
-        /* DEBT(ORDER): Keep tag live across this point. */
-        __asm__("" : "+r"(tag));
         full_tag = tag;
-        {
-            Word *back = &back_color;
-            back_addr = back;
-        }
+        back_addr = &back_color;
+        /* DEBT(ORDER): Prepare back-face shading after the bank and tag are ready. */
+        __asm__("" : "+r"(back_addr) : "g"(base_bank), "r"(tag));
     }
     do {
         Triangle *tri = (Triangle *)(packet + 1);

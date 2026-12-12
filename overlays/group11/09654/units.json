@@ -842,5 +842,19 @@
         }
       }
     ]
+  },
+  {
+    "src": "ovl_09654_draw_lit_mesh.c",
+    "containers": [
+      9654
+    ],
+    "text_start": "0x01B036B0",
+    "text_end": "0x01B03D4C",
+    "discovered_code_bytes": 1692,
+    "functions": 1,
+    "syms": {
+      "func_01B07C70": "0x01B07C70",
+      "func_01B08458": "0x01B08458"
+    }
   }
 ]

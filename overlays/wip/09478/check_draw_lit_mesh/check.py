@@ -14,9 +14,9 @@ LAYOUTS = {9478: 0x3AF0, 9654: 0x36B0}
 
 def run(cid, args):
     start = LAYOUTS[cid]
-    folder = ROOT / "overlays/wip"
-    wrapper = folder / f"{cid:05}/ovl_{cid:05}_draw_lit_mesh.c"
-    header = wrapper.read_text().split('#include "../draw_lit_mesh.inc.c"')[0]
+    folder = ROOT / "overlays"
+    wrapper = folder / "group11" / f"{cid:05}/ovl_{cid:05}_draw_lit_mesh.c"
+    header = wrapper.read_text().split('#include "../../draw_lit_mesh.inc.c"')[0]
     src = (folder / "draw_lit_mesh.inc.c").read_text()
     EE.compare(cid, args, start, 1692, header, src, "DRAW_LIT_MESH", set(), HERE / "driver.c",
                HERE / "entry.s", 576, 16, includes=(ROOT / "overlays/point_projection.h",))
