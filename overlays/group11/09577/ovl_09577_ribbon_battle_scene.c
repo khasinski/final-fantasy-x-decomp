@@ -34,4 +34,4 @@
 #define SYM_unlinkDrift "func_01B11710"
 #define SYM_unlinkSpin "func_01B12F68"
 #define SYM_unlinkTransform "func_01B13E00"
-#include "../update_ribbon_battle_scene.inc.c"
+#include "../../update_ribbon_battle_scene.inc.c"

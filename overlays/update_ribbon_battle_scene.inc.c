@@ -800,10 +800,16 @@ again:
         ((s32 *)w->n00.v20.f)[1] = 0;
         {
             float *d = (float *)&offsetRoot;
+            /* DEBT(TYPE): The integer address and float zero keep the three
+             * independent root stores in the original scheduling order. */
+            typedef struct {
+                u8 pad00[0x34];
+                s32 link;
+            } IntRoot;
 
-            linkARoot.link = &pc;
             linkBRoot.source = camera;
-            spinRoot.v20.w[1] = 0;
+            ((NodeF *)&spinRoot)->v20.f[1] = 0.0f;
+            ((IntRoot *)&linkARoot)->link = (s32)&pc;
             d[8] = sourceNode.v20.f[0] + sourceNode.v20.f[0];
             d[10] = sourceNode.v20.f[2] * 15.0f;
             d[9] = sourceNode.v20.f[1] * -317.0f;
