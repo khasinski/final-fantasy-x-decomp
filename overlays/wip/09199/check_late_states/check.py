@@ -1,4 +1,4 @@
-"""Compare the C000 fade, termination and timer rollover paths with retail."""
+"""Compare C000 resource setup, fades, termination and timer rollover with retail."""
 import runpy
 import tempfile
 from pathlib import Path
@@ -18,6 +18,20 @@ def main():
         image, size = dispatch['rebuild'](Path(work), HERE.parent / 'ovl_09199_c000.c', ENTRY)
     linked = bytearray(raw)
     linked[0xc000:0xc000 + len(image)] = image
+    setup = {0x10498: 2, 0x10690: 3, 0x15578: 2, 0x16d98: 6,
+             0x19dc0: 1, 0x19d70: 6, 0x19500: 6, 0x194c8: 2}
+    for state, timer, index in ((32, 8, None), (32, 9, 1), (51, 0, 2),
+                                (52, 66, None), (52, 67, 5), (61, 0, 3)):
+        traces = [dispatch['trace'](blob, length, state, timer, entry=ENTRY,
+                                    signals=signals, widths=setup)
+                  for blob, length in ((raw, 6032), (linked, size))]
+        assert traces[0] == traces[1], (state, timer)
+        calls = traces[0][0]
+        resources = [args for fn, args in calls if fn == BASE + 0x19500]
+        assert [args[5] for args in resources] == ([] if index is None else [index])
+        if resources:
+            assert calls[-1] == (BASE + 0x194c8, (resources[0][0], 0))
+    print("Verified six resource setup and timer boundary cases")
     cases = [(62, 7), (62, 8), (62, 30), (63, 29), (63, 30),
              (72, 1), (72, 2), (73, 89), (73, 90), (10000, 0),
              (999, 0x7fffffff), (999, 0xffffffff)]
