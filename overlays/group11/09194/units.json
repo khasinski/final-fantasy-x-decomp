@@ -1302,5 +1302,24 @@
       }
     ],
     "rodata_start": "0x01B17AD0"
+  },
+  {
+    "src": "ovl_09194_graded_strip.c",
+    "containers": [
+      9194
+    ],
+    "text_start": "0x01B09900",
+    "text_end": "0x01B0A074",
+    "discovered_code_bytes": 1908,
+    "functions": 1,
+    "syms": {
+      "D_01B00048": "0x01B00048",
+      "D_01B008D0": "0x01B008D0",
+      "D_01B00980": "0x01B00980",
+      "D_01B009C0": "0x01B009C0",
+      "D_01B00A00": "0x01B00A00",
+      "D_01B17B90": "0x01B17B90",
+      "func_01B0B508": "0x01B0B508"
+    }
   }
 ]

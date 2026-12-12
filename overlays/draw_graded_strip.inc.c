@@ -1,7 +1,5 @@
-/* WIP (LEV 42 at -O2 -G0 in 9194 and 9647). The strip builder is an inline helper: its locals form a block of the
- * frame addressed through one base register (retail s4), and its constant-address argument folds into
- * sp-relative loads except where noted. */
-#include "../p6_overlay.h"
+/* Build a ten-vertex strip across the trail using three colour bands. */
+#include "p6_overlay.h"
 #include "vu0.h"
 
 typedef float Matrix[4][4];
@@ -84,13 +82,19 @@ static inline void build_strip(Strip *s) {
     u32 rowA[5], rowB[5];
     Strip *sv = s;
     u8 *p;
-    u32 *c0p, *c1p, *c2p;
+    /* DEBT(REG): Keep the first colour destination in a1 through the scale calculation. */
+    register u32 *c0p asm("$5");
+    u32 *c1p;
+    /* DEBT(REG): Hold the final colour destination in v1 across the VU conversions. */
+    register u32 *c2p asm("$3");
     Header *header;
     P6Vec *vertices;
     Prim *primitive;
     register Quad *quad asm("$18"); /* DEBT(REG): retail allocates the walking packet pointer before the quad cursor */
     float t, step = 1.0f;
     int row, index;
+    /* DEBT(REG): Load the 255.0f bit pattern in v0 for the transfer to vf31. */
+    register u32 scale asm("$2");
     u32 c0, c1, c2;
 
     /* DEBT(FAKE): keeps the colour reads off a separate copy of the strip pointer (retail s0) */
@@ -102,9 +106,13 @@ static inline void build_strip(Strip *s) {
     p += 10 * sizeof(P6Vec);
     primitive = (Prim *)p;
     quad = (Quad *)(primitive + 1);
+    /* DEBT(ORDER): Establish the quad cursor before writing blend alpha. */
+    __asm__("" : "+r"(quad));
     header->blend.b.alpha = 72;
     header->flag = 0;
     header->pa = p - (u8 *)header;
+    /* DEBT(ORDER): Keep the packet pointer live through the primitive offset store. */
+    __asm__("" : "+r"(p));
     header->na = 0;
     header->blend.b.alphafix = 0;
     header->va = (u8 *)vertices - (u8 *)header;
@@ -127,15 +135,18 @@ static inline void build_strip(Strip *s) {
     func_002DCEC8(&inner, &delta);
     t = inner.x;
     inner.x = inner.y * s->width;
-    inner.y = s->width * -t;
     c0p = channels[0];
     c2p = channels[2];
     inner.z = inner.w = 0;
     outer.x = inner.x * (s->width * 5.0f);
+    inner.y = -t * s->width;
     outer.y = inner.y * (s->width * 5.0f);
     outer.z = outer.w = 0;
     c1p = channels[1];
-    VU0_QMTC2(31, 0x437f0000);
+    /* DEBT(ORDER): Finish the outer vector before using v0 for the colour scale. */
+    __asm__("" : "+r"(c0p) : "m"(outer) : "$2");
+    scale = 0x437f0000;
+    VU0_QMTC2(31, scale);
     VU0_LQC2(30, 0, sv->colors[2]);
     VU0_OP("vmulx.xyzw $vf30, $vf30, $vf31x");
     VU0_OP("vftoi0.xyzw $vf30, $vf30");
@@ -213,12 +224,12 @@ static inline void build_strip(Strip *s) {
         quad[1].colors[1] = rowA[2];
         ((u_long128 *)vertices)[3] = ((u_long128 *)next)[3];
         quad[1].colors[2] = rowB[1];
-        quad[2].indices[3] = index + 3;
+        next[4].w = 1.0f;
         ((u_long128 *)vertices)[4] = ((u_long128 *)next)[4];
         quad[1].indices[0] = index - 4;
-        quad[1].indices[1] = index - 3;
         quad[1].colors[3] = rowB[2];
         quad[0].indices[3] = index + 1;
+        quad[1].indices[1] = index - 3;
         quad[1].indices[2] = index + 1;
         quad[2].indices[0] = index - 3;
         quad[2].colors[0] = rowA[2];
@@ -226,6 +237,7 @@ static inline void build_strip(Strip *s) {
         quad[2].colors[2] = rowB[2];
         quad[1].indices[3] = index + 2;
         quad[2].indices[1] = index - 2;
+        quad[2].indices[3] = index + 3;
         quad[2].colors[3] = rowB[3];
         quad[3].colors[0] = rowA[3];
         quad[3].colors[1] = rowA[4];
@@ -236,7 +248,6 @@ static inline void build_strip(Strip *s) {
         quad[3].indices[1] = index - 1;
         quad[3].indices[2] = index + 3;
         quad[3].indices[3] = index + 4;
-        next[4].w = 1.0f;
         quad += 4;
         if (++row > 0)
             break;
@@ -248,7 +259,11 @@ static inline void build_strip(Strip *s) {
         ((u_long128 *)previous)[3] = ((u_long128 *)next)[3];
         ((u_long128 *)previous)[4] = ((u_long128 *)next)[4];
     }
-    p = (u8 *)(((u32)quad + 3) & ~3);
+    {
+        /* DEBT(REG): Round the end pointer via v1 without updating the quad cursor. */
+        register u32 tail __asm__("$3") = (u32)quad + 3;
+        p = (u8 *)(tail & ~3);
+    }
     ((Prim *)p)->ptype = -1;
     s->backing = (u8 *)(((u32)(p + sizeof(Prim)) + 15) & ~15);
 }
@@ -310,14 +325,14 @@ void DRAW_GRADED_STRIP(Effect *e) {
     draw.offset = 0;
     draw.data = (u8 *)header + header->na;
     draw.zero40 = 0;
-    draw.matrix[3] = D_01B009C0;
+    draw.matrix[0] = D_01B009C0;
     draw.context = D_00303550;
     draw.matrix44 = D_01B009C0;
     draw.matrix[1] = D_01B009C0;
     draw.rgba = 0x80808080;
     draw.light = D_01B008D0;
     draw.matrix[2] = D_01B009C0;
-    draw.matrix[0] = D_01B009C0;
+    draw.matrix[3] = D_01B009C0;
     draw.packet = D_01B00048;
     D_01B00048 = op1_md_draw(header, &draw);
 }
