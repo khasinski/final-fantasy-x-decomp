@@ -341,15 +341,19 @@ void ovl_09114_d258(ArgD258 *update)
     void *mE8;
     void *mEC;
     void *mF0;
-    /* DEBT(REG): The scene pointers the original keeps in saved registers
-     * across the state dispatch are pinned to its assignment (s0, s7, s2,
-     * s3, s4, s5, s6); unpinned, global allocation orders them differently. */
+    /* DEBT(REG): Keep the vector base in s0 for the adjacent node offsets. */
     register P6Node30 *p4f70 __asm__("$16");
+    /* DEBT(REG): Carry the sixth node after the base in s7 through dispatch. */
     register P6Node30 *p5090 __asm__("$23");
+    /* DEBT(REG): Keep the seventh node after the base in s2 across calls. */
     register P6Node30 *p50c0 __asm__("$18");
+    /* DEBT(REG): Keep the eighth node after the base in s3 across calls. */
     register P6Node30 *p50f0 __asm__("$19");
+    /* DEBT(REG): Carry the color transition in s4 across dispatch. */
     register ColorTransition *p4a30 __asm__("$20");
+    /* DEBT(REG): Retain the animation node in s5 for the release calls. */
     register AnimationNode *p62d0 __asm__("$21");
+    /* DEBT(REG): Keep the transform in s6 through the state 71 setup. */
     register ComponentTransformNode *p5f30 __asm__("$22");
     ObjD258 *s8;
     ComponentTransformNode *p5600;
@@ -381,8 +385,6 @@ void ovl_09114_d258(ArgD258 *update)
     p5120 = &D_01B05120;
     p51b0 = &D_01B051B0;
     p5360 = &D_01B05210[1];
-    /* DEBT(ORDER): Keep both effect and vector addresses live across the state dispatch. */
-    __asm__("" : "+r"(p62d0), "+r"(p50f0));
     /* DEBT(ORDER): Keep p4a30 live across this point. */
     __asm__("" : "+r"(p4a30));
 
@@ -492,7 +494,7 @@ retry:
             ((Msg_m70c *)&m60)->characterInit.object = p4b90;
             ((Msg_m70c *)&m60)->characterInit.characterId = D_01B00B84;
             ((Msg_m70c *)&m60)->characterInit.flags = 0;
-            func_01B13FB0(m);
+            func_01B13FB0(&m->characterInit);
             ((Msg_m70 *)&m60)->p0 = p4b90;
             ((Msg_m70 *)&m60)->p4 = xf4;
             func_01B138B0(m);
@@ -770,12 +772,15 @@ retry:
             Msg60 *m;
             u8 *pos4610 = D_01B04610;
             P6Node30 *base = &D_01B04DC0[0];
-            ComponentTransformNode *xf = &D_01B05210[2];
+            /* DEBT(REG): Hold the first transform in s4 across the node setup calls. */
+            register ComponentTransformNode *xf __asm__("$20") = &D_01B05210[2];
             /* DEBT(REG): The original gives the rotation s1 and the first scale s3; local
              * allocation here ranks the short-lived scale above the rotation. */
             register P6RotNode30 *rot __asm__("$17") = &D_01B05180;
             AnimationNode *particle = &D_01B061D0[2];
-            P6Node *f70;
+            /* DEBT(REG): Keep the common parent in s6 while building the three transforms. */
+            register P6Node *f70 __asm__("$22");
+            /* DEBT(REG): Keep the first scale in s3 until its transform is attached. */
             register P6Node30 *scale __asm__("$19");
             P6Node30 *scale2;
             ComponentTransformNode *d30;
@@ -1330,17 +1335,19 @@ retry:
         if (s8->stateFrames >= 60) {
             ResourceNode *effect = &D_01B0AB50[4];
             AnimationNodeInit *message = &m60.particle;
-            D_01B04C80[1].translation[1] = 2.5f;
-            D_01B04DC0[1].v.w = 0.122499995f;
-            D_01B04DC0[1].v.z = 1.0f;
+            /* DEBT(REG): Use v0 for the four scale stores before the animation call. */
+            register P6Node30 *scale __asm__("$2") = &D_01B04DC0[1];
+            p4cd0->translation[1] = 2.5f;
+            scale->v.w = 0.122499995f;
+            scale->v.z = 1.0f;
             message->parent = &D_01B00FB0;
             message->resource = D_01B1EB7C;
-            message->data = D_01B1EB50;
-            message->index = 8;
-            message->object = &D_01B061D0[0];
+            m60.particle.data = D_01B1EB50;
+            m60.particle.index = 8;
+            m60.particle.object = &D_01B061D0[0];
             p5210->position = p4cd0;
-            D_01B04DC0[1].v.x = 1.0f;
-            D_01B04DC0[1].v.y = 1.0f;
+            scale->v.x = 1.0f;
+            scale->v.y = 1.0f;
             message->transform = p5210;
             func_01B1C790(message);
             {
