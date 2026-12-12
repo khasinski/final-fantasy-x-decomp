@@ -2,13 +2,8 @@
  * Same control-flow skeleton as the 9194/9647 gap trail (overlays/wip/09194/ovl_09194_draw_gap_trail.c):
  * a spin reloading counts[0] while it is <= 0, a first-sample copy of the body (placed before the
  * main loop here) joining the loop tail, out1/out2 recomputed at the loop head and on loop exit, and
- * a span switch re-entering the body below the head. LEV 369 at -O2 -G0 (frame 736, retail 704).
- * Retail hoists 0.2f into fs0 before the spin, so its spin is a loop.c loop that contains the
- * first-sample body (written here as a for (;;) leaving through goto tail); the face indices and
- * out1/out2 on the loop exit look like invariants hoisted out of a span-switch loop that contains
- * the last-sample body.
- * Remaining: retail also computes the face indices vi-3, vi-2, vi+1, vi-1, vi+2 (s2, s3, s4, s5, s1)
- * at the loop head and on loop exit; register allocation (verts, group, colours spilled). */
+ * a span switch re-entering the body below the head. The face indices are computed before
+ * each pair of quads and reused when the cursor switches to the second span. */
 #include "vu0.h"
 #include "ffx/t2.h"
 #include "../../trail_ring.h"
@@ -90,11 +85,24 @@ void func_01B1F7D8(TrailEffect *e)
     Draw draw;
     TrailRing *trail;
     OmdH *h;
-    Vec *verts, *cursor, *out0, *out1, *out2;
+    Vec *verts, *cursor, *out1, *out2;
+    /* DEBT(REG): Keep the center vertex pointer in s7 across the three vector copies. */
+    register Vec *out0 __asm__("$23");
     Prim *group;
     Quad *faces;
     u32 centerColor, edgeColor;
     int span, left, vi;
+
+    /* DEBT(REG): Use s2 for the previous center shared by both faces. */
+    register int prevCenter __asm__("$18");
+    /* DEBT(REG): Keep the previous left vertex in s3 across the tangent calculation. */
+    register int prevLeft __asm__("$19");
+    /* DEBT(REG): Use s4 for the new left vertex of the first face. */
+    register int leftIndex __asm__("$20");
+    /* DEBT(REG): Keep the previous right vertex in s5 until the second face is written. */
+    register int prevRight __asm__("$21");
+    /* DEBT(REG): Use s1 for the new right vertex of the second face. */
+    register int rightIndex __asm__("$17");
 
     trail = e->trail;
     if (trail->count < 2)
@@ -159,22 +167,27 @@ void func_01B1F7D8(TrailEffect *e)
         do {
             out1 = out0 + 1;
             out2 = out0 + 2;
+            prevCenter = vi - 3;
+            prevLeft = vi - 2;
+            leftIndex = vi + 1;
+            prevRight = vi - 1;
+            rightIndex = vi + 2;
 main:
             func_002DD0B0(&next, cursor);
             section(&delta, &side, &next, &prev);
             centerColor = e->center | ((u32)(s32)((e->opacity * 100.0f) * prev.w) << 24);
             faces[0].colors[0] = faces[0].colors[2] = centerColor;
             faces[0].colors[1] = faces[0].colors[3] = edgeColor;
-            faces[0].index[0] = vi - 3;
-            faces[0].index[1] = vi - 2;
+            faces[0].index[0] = prevCenter;
+            faces[0].index[1] = prevLeft;
             faces[0].index[2] = vi;
-            faces[0].index[3] = vi + 1;
+            faces[0].index[3] = leftIndex;
             faces[1].colors[0] = faces[1].colors[2] = centerColor;
             faces[1].colors[1] = faces[1].colors[3] = edgeColor;
-            faces[1].index[0] = vi - 3;
-            faces[1].index[1] = vi - 1;
+            faces[1].index[0] = prevCenter;
+            faces[1].index[1] = prevRight;
             faces[1].index[2] = vi;
-            faces[1].index[3] = vi + 2;
+            faces[1].index[3] = rightIndex;
             group->pc += 2;
             faces += 2;
             center.x = prev.x;
@@ -199,6 +212,12 @@ tail:
         } while (left > 0);
         out1 = out0 + 1;
         out2 = out0 + 2;
+        prevCenter = vi - 3;
+        prevLeft = vi - 2;
+        leftIndex = vi + 1;
+        prevRight = vi - 1;
+        rightIndex = vi + 2;
+
         do {
             if (span >= 2)
                 goto last;
@@ -206,37 +225,39 @@ tail:
             left = counts[span];
             span++;
         } while (left <= 0);
+        goto main;
     } while (1);
 last:
-            func_002DD0B0(&next, cursor);
-            section(&delta, &side, &next, &prev);
-            centerColor = e->center | ((u32)(s32)((e->opacity * 100.0f) * prev.w) << 24);
-            faces[0].colors[0] = faces[0].colors[2] = centerColor;
-            faces[0].colors[1] = faces[0].colors[3] = edgeColor;
-            faces[0].index[0] = vi - 3;
-            faces[0].index[1] = vi - 2;
-            faces[0].index[2] = vi;
-            faces[0].index[3] = vi + 1;
-            faces[1].colors[0] = faces[1].colors[2] = centerColor;
-            faces[1].colors[1] = faces[1].colors[3] = edgeColor;
-            faces[1].index[0] = vi - 3;
-            faces[1].index[1] = vi - 1;
-            faces[1].index[2] = vi;
-            faces[1].index[3] = vi + 2;
-            group->pc += 2;
-            faces += 2;
-            center.x = prev.x;
-            center.y = prev.y - 0.2f;
-            center.z = prev.z;
-            center.w = prev.w;
-            func_002DD0B0(out0, &center);
-            edge.y = center.y;
-            edge.x = center.x + (side.x + side.x) * prev.w;
-            edge.z = center.z + (side.z + side.z) * prev.w;
-            func_002DD0B0(out1, &edge);
-            edge.x = center.x - (side.x + side.x) * prev.w;
-            edge.z = center.z - (side.z + side.z) * prev.w;
-            func_002DD0B0(out2, &edge);
+    func_002DD0B0(&next, cursor);
+    section(&delta, &side, &next, &prev);
+    centerColor = e->center | ((u32)(s32)((e->opacity * 100.0f) * prev.w) << 24);
+    faces[0].colors[0] = faces[0].colors[2] = centerColor;
+    faces[0].colors[1] = faces[0].colors[3] = edgeColor;
+    faces[0].index[0] = prevCenter;
+    faces[0].index[1] = prevLeft;
+    faces[0].index[2] = vi;
+    faces[0].index[3] = leftIndex;
+    faces[1].colors[0] = faces[1].colors[2] = centerColor;
+    faces[1].colors[1] = faces[1].colors[3] = edgeColor;
+    faces[1].index[0] = prevCenter;
+    faces[1].index[1] = prevRight;
+    faces[1].index[2] = vi;
+    faces[1].index[3] = rightIndex;
+    group->pc += 2;
+    faces += 2;
+    center.x = prev.x;
+    center.y = prev.y - 0.2f;
+    center.z = prev.z;
+    center.w = prev.w;
+    func_002DD0B0(out0, &center);
+    edge.y = center.y;
+    edge.x = center.x + (side.x + side.x) * prev.w;
+    edge.z = center.z + (side.z + side.z) * prev.w;
+    func_002DD0B0(out1, &edge);
+    edge.x = center.x - (side.x + side.x) * prev.w;
+    edge.z = center.z - (side.z + side.z) * prev.w;
+    func_002DD0B0(out2, &edge);
+
     ((Prim *)faces)->ptype = -1;
     draw.flags = 0x404;
     draw.context = D_00303550;

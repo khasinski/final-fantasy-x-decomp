@@ -99,7 +99,7 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
         d = A[0] if A else ""
         b = A[1] if len(A) > 1 else ""
         c = A[2] if len(A) > 2 else ""
-        if op in ("beqz", "bnez", "blez", "bgtz", "b", "beqzl", "bnel", "beq", "bne"):
+        if op in ("beqz", "bnez", "blez", "blezl", "bgtz", "b", "beqzl", "bnel", "beq", "bne"):
             r = R.get(d, 0)
             take = (
                 op == "b"
@@ -107,7 +107,7 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
                 and r != 0
                 or op == "beqz"
                 and r == 0
-                or op == "blez"
+                or op in ("blez", "blezl")
                 and signed(r) <= 0
                 or op == "bgtz"
                 and signed(r) > 0
@@ -116,7 +116,7 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
                 take = r == 0
             if op in ("beq", "bne", "bnel"):
                 take = (r == R[b]) == (op == "beq")
-            if take or op not in ("beqzl", "bnel"):
+            if take or op not in ("beqzl", "bnel", "blezl"):
                 step(p + 4)
             return int(A[-1], 0) if take else p + 8
         if op == "jal":
@@ -196,14 +196,14 @@ def run(code, n, m, opacity, head=None, producer=None, adjacent_z=None):
                 "ori": x | y,
                 "xori": x ^ y,
             }[op] & 0xFFFFFFFF
-        elif op in ("lh", "lhu", "lw", "ld", "lwc1", "lqc2"):
+        elif op in ("lh", "lhu", "lw", "ld", "lq", "lwc1", "lqc2"):
             a = loc(b)
             if op == "lqc2":
                 V[vr(d)] = [get(a + 4 * i, 4) for i in range(4)]
             elif op == "lwc1":
                 F[d] = get(a, 4)
             else:
-                R[d] = get(a, {"lh": 2, "lhu": 2, "lw": 4, "ld": 8}[op])
+                R[d] = get(a, {"lh": 2, "lhu": 2, "lw": 4, "ld": 8, "lq": 16}[op])
         elif op in ("sb", "sh", "sw", "sd", "sq", "swc1", "sqc2"):
             a = loc(b)
             if op == "sqc2":
