@@ -212,6 +212,7 @@ extern void op_spline_xyz_table(void *, void *, int), op_spline_xyz(void *, void
 extern s16 SCENE_GATHER_FRAME;
 /* VU0 square root of a float, as in VU0_ABM_SQRT; the float goes through a GPR in both directions.
  * DEBT(ORDER): memory clobber so memory reads keep the retail order around the block. */
+/* DEBT(FAKE): Inline VU0 square root sequence, including the encoded square root operation. */
 #define SQRT_FLOAT(r, x) \
     __asm__ volatile("qmtc2.ni %1, $vf2\n\t.word 0x4A0203BD\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2.ni %0, $vf2" \
                      : "=r"(r) \
@@ -706,19 +707,27 @@ int UPDATE_FORMATION_SCENE(void)
                 op_oef2_se_on(SCENE_IMPACT_SOUND, 64, 256);
                 SCENE_START_EFFECT(SCENE_BURST_A, 4, 0, ground, 0, 0, 0, 0, 1.1f, 1.1f, 1.1f);
             } else if (SCENE_FLIGHT_FRAME == 151) {
-                /* The style entry is read through a byte offset so its shift precedes the table address: the
-                 * address then stays in the loop on the first loop pass and keeps sharing the style table's high
-                 * half with cases 13 and 16 (retail t3).
-                 * DEBT(FAKE): the shift count in a local (found by the permuter) starts the style pointer ahead of
-                 * the object pointer, which gives the object pointer retail's register. */
-                int shift = 2;
+                /* DEBT(REG): Reserve a1 while the flight object and style bases are formed. */
+                register int guard __asm__("$5");
+                int unused;
+                /* DEBT(FAKE): This dead reference makes GCC consider sprites before colors
+                 * for common address calculations across the flight and storm cases. */
+                __asm__("" : "=r"(unused) : "m"(*(u32 *)SCENE_SPRITES));
+                /* DEBT(FAKE): The dummy output keeps v0 free for the path address. */
+                __asm__("" : "=r"(guard) : : "$2");
+                /* DEBT(ORDER): Consume the dummy guard to form the color and object bases before the style table. */
+                __asm__("" : "+m"(SCENE_FLIGHT_OBJECTS[0][0]) : "m"(SCENE_SPRITE_COLOR[0]), "r"(guard) : "$3");
+                /* DEBT(FAKE): The style output only constrains address allocation to t3.
+                 * The empty block emits no store and the table retains its contents. */
+                __asm__("" : "+m"(*(u32 *)SCENE_SPRITES), "=m"(SCENE_SPRITE_STYLE[0])
+                        : : "$3", "$5", "$6", "$7", "$8", "$9", "$10");
                 for (i = 0; i < 3; i++) {
                     float zero = 0;
                     u8 *obj = SCENE_FLIGHT_OBJECTS[i];
                     float *p = SCENE_FLIGHT_PATHS[i][0];
                     SCENE_START_EFFECT(obj, 3, p[0], p[1], p[2], zero, zero, zero, 1.2f, 1.2f, 1.2f);
                     SCENE_START_SPRITE(&SCENE_SPRITES[i], p, 3, 76, 0, 0, SCENE_FORMATION_TEXTURE, 2, -0.2f, 0.04f,
-                                *(int *)((u8 *)SCENE_SPRITE_STYLE + (i << shift)), SCENE_SPRITE_COLOR[i], 4);
+                                SCENE_SPRITE_STYLE[i], SCENE_SPRITE_COLOR[i], 4);
                 }
             }
             if (SCENE_FLIGHT_ELAPSED >= 0)
@@ -745,6 +754,9 @@ int UPDATE_FORMATION_SCENE(void)
             _pppAllFreePObject(SCENE_FORMATION_PARTICLES);
             *(u16 *)(SCENE_FORMATION_PARTICLES + 0x1e) = 0;
             SCENE_START_SCRIPT(SCENE_FORMATION_SCRIPT);
+            /* DEBT(FAKE): Model a style-table write to reuse t3 for its high half.
+             * No store is emitted here or in the corresponding storm setup. */
+            __asm__("" : "=m"(SCENE_SPRITE_STYLE[0]) : : "$4", "$5", "$6", "$7", "$8", "$9", "$10");
             {
                 Actor *party = SCENE_PARTY;
                 for (i = 0; i < 3; i++) {
@@ -777,7 +789,11 @@ int UPDATE_FORMATION_SCENE(void)
             resetParticle(SCENE_FORMATION_EFFECT);
             resetParticle(SCENE_FORMATION_PARTICLES);
             SCENE_START_SCRIPT(SCENE_STORM_SCRIPT);
-            for (i = 0, trail = SCENE_TRAILS, n = SCENE_STORM_DIRS[0], paths = SCENE_STORM_PATHS; i < 3;
+            /* DEBT(FAKE): Keep the style and direction addresses in t3 and a0.
+             * Only the subsequent loop actually writes the directions. */
+            __asm__("" : "=m"(SCENE_SPRITE_STYLE[0]), "+m"(SCENE_STORM_DIRS[0][0])
+                    : : "$5", "$6", "$7", "$8", "$9", "$10");
+            for (i = 0, paths = SCENE_STORM_PATHS, trail = SCENE_TRAILS, n = SCENE_STORM_DIRS[0]; i < 3;
                  trail++, n += 4, i++) {
                 Position *path;
                 Actor *a = &SCENE_PARTY[i];
@@ -811,30 +827,35 @@ int UPDATE_FORMATION_SCENE(void)
             if (!SCENE_STORM_FRAME)
                 op_oef2_se_on(SCENE_STORM_SOUND, 64, 256);
             if (SCENE_STORM_FRAME == 20) {
-                Actor *a = SCENE_PARTY;
-                float *n = SCENE_STORM_DIRS[0];
-                int i;
-                for (i = 0; i < 3; n += 4, i++, a++) {
-                    Position pos, delta;
-                    int angle;
-                    pos[0] = a->transform.coordinates[0] + n[0] * 10;
-                    pos[1] = a->transform.coordinates[1];
-                    pos[2] = a->transform.coordinates[2] + n[2] * 10;
-                    angle = SCENE_DIRECTION_ANGLE(n[0], n[2]);
-                    SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
-                                       0.5f);
-                    {
-                        Actor *b;
-                        if (i >= 2)
-                            b = SCENE_PARTY;
-                        else
-                            b = &SCENE_PARTY[i + 1];
-                        func_002DD038(delta, b->transform.coordinates, a->transform.coordinates);
-                        SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
-                        SCENE_BEAM(a->transform.coordinates, b->transform.coordinates, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
+                /* DEBT(FAKE): The fictitious output schedules the object base before
+                 * the direction base. The effect call initializes the object. */
+                __asm__("" : "=m"(SCENE_FLIGHT_OBJECTS[0][0]) : : "$3");
+                {
+                    Actor *a = SCENE_PARTY;
+                    float *n = SCENE_STORM_DIRS[0];
+                    int i;
+                    for (i = 0; i < 3; n += 4, i++, a++) {
+                        Position pos, delta;
+                        int angle;
+                        pos[0] = a->transform.coordinates[0] + n[0] * 10;
+                        pos[1] = a->transform.coordinates[1];
+                        pos[2] = a->transform.coordinates[2] + n[2] * 10;
+                        angle = SCENE_DIRECTION_ANGLE(n[0], n[2]);
+                        SCENE_START_EFFECT(SCENE_FLIGHT_OBJECTS[i], 20, pos[0], pos[1], pos[2], 0, angle, 0, 0.5f, 0.5f,
+                                           0.5f);
+                        {
+                            Actor *b;
+                            if (i >= 2)
+                                b = SCENE_PARTY;
+                            else
+                                b = &SCENE_PARTY[i + 1];
+                            func_002DD038(delta, b->transform.coordinates, a->transform.coordinates);
+                            SCENE_DIRECTION_MATRIX(SCENE_STORM_MATRICES[i], delta);
+                            SCENE_BEAM(a->transform.coordinates, b->transform.coordinates, 10, SCENE_BURST_TEXTURE, 0, 1, 5);
+                        }
                     }
+                    SCENE_BEAM_COUNT = 3;
                 }
-                SCENE_BEAM_COUNT = 3;
             }
             t = SCENE_STORM_FRAME - 20;
             if (t >= 0) {
@@ -1118,6 +1139,7 @@ int UPDATE_FORMATION_SCENE(void)
                     float f;
                     if ((s32)d >= 0) {
                         f = (s32)d;
+                        /* DEBT(FAKE): Preserve the empty branch delay slot. */
                         __asm__ volatile(".set noreorder\n\t.set reorder");
                     } else {
                         f = (s32)((d & 1) | (d >> 1));

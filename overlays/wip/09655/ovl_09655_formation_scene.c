@@ -143,4 +143,4 @@
 #define SCENE_BEAM func_01B05BF8
 #define SCENE_CLEAR_BEAMS func_01B05BB8
 #define SCENE_ALLOCATE_SPRITE func_01B056A8
-#include "../update_formation_scene.inc.c"
+#include "../../update_formation_scene.inc.c"

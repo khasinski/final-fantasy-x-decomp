@@ -48,6 +48,7 @@ def main(d):
         src = Path("overlays/wip") / f"{cid:05}" / f"ovl_{cid:05}_formation_scene.c"
         cmd(
             "tools/cc/ee-gcc2.9-991111-01/bin/ee-gcc",
+            "-Btools/cc/ee-as-delay-r5900/",
             "-O2",
             "-G0",
             "-g0",
