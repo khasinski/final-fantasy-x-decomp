@@ -124,7 +124,8 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     register int bank_index __asm__("$21") = 0;
     Packet *packet;
     float uv_scale;
-    int side;
+    /* DEBT(REG): Keep the active packet bank index in s7 across both flush paths. */
+    register int side __asm__("$23");
     /* DEBT(REG): Carry the element index in $21 through the draw loop. */
     /* DEBT(REG): Keep the mesh element count in $22 during iteration. */
     register int i __asm__("$21"), count __asm__("$22");
@@ -156,7 +157,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
         __asm__("" : "+r"(endTag));
         empty = 0;
         /* DEBT(ORDER): Require empty at this point to constrain instruction scheduling. */
-        __asm__ volatile("" : : "r"(empty));
+        __asm__("" : "+r"(empty));
         setup->q = empty;
         endTag |= 3;
         setup->w[0] = endTag;
@@ -165,20 +166,22 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
         emptyGif = 0;
         /* DEBT(ORDER): Keep emptyGif live across this point. */
         __asm__("" : "+r"(emptyGif));
+        /* DEBT(ORDER): Prepare the GIF tag as the setup pointer advances. */
+        __asm__("" : "+r"(gifTag) : "r"(setup));
         setup->q = emptyGif;
         {
             /* DEBT(REG): Keep ad in $5 for the assignment to setup->d[1]. */
             register unsigned long ad __asm__("$5") = 14;
-            /* DEBT(ORDER): Require ad, *setup at this point to constrain instruction scheduling. */
-            __asm__ volatile("" : : "r"(ad), "m"(*setup));
+            /* DEBT(ORDER): Keep the AD register code after the blank tag and GIF constant. */
+            __asm__("" : "+r"(ad) : "m"(*setup), "r"(gifTag));
             first_base = 0x70000000;
-            /* DEBT(ORDER): Require first_base, ad at this point to constrain instruction scheduling. */
-            __asm__ volatile("" : : "r"(first_base), "r"(ad));
+            /* DEBT(ORDER): Keep the bank base and AD code ready before the tag store. */
+            __asm__("" : "+r"(gifTag) : "r"(first_base), "r"(ad));
             setup->d[1] = ad;
         }
         setup->d[0] = gifTag;
-        /* DEBT(ORDER): Require *setup at this point to constrain instruction scheduling. The memory clobber also constrains loads and stores. */
-        __asm__("" : : "m"(*setup) : "memory");
+        /* DEBT(ORDER): Finish the setup word before preparing the packet header. */
+        __asm__("" : "+m"(*setup));
     }
     {
         /* DEBT(REG): Keep header in $8 for the assignment to gif_tag->d[0]. */
@@ -190,7 +193,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
         /* DEBT(REG): Keep next in $5 for the assignment from bank_index + 1. */
         register int next __asm__("$5");
         /* DEBT(ORDER): Require &view, &fog_params, &fog_color, &transform at this point to constrain instruction scheduling. */
-        __asm__("" : : "r"(&view), "r"(&fog_params), "r"(&fog_color), "r"(&transform));
+        __asm__("" : "+r"(header) : "r"(&view), "r"(&fog_params), "r"(&fog_color), "r"(&transform));
         /* DEBT(ORDER): Keep header live across this point with *SETUP available. */
         __asm__("" : "+r"(header) : "m"(*SETUP));
         do {
@@ -397,13 +400,21 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                                 /* DEBT(ORDER): Keep side live across this point. */
                                 __asm__("" : "+r"(side));
                                 func_002DBA28(channel, (int)((u32)bank | mask));
-                                if (!side) out = base_bank;
+                                {
+                                    /* DEBT(REG): Clear the next packet with the quadword in t1. */
+                                    register u_long128 empty __asm__("$9") = 0;
+                                    count = 0;
+                                    /* DEBT(FAKE): Handwritten movz reproduces the bank selection.
+                                     * Exclude v1 to reload the first bank in a0 and have the
+                                     * empty quadword ready before selecting the destination. */
+                                    __asm__("movz %0,%1,%2" : "+r"(out)
+                                            : "r"(base_bank), "r"(side), "r"(empty) : "$3");
+                                    out->q = empty;
+                                }
                             }
-                            out->q = 0;
                             bank = out;
                             out->w[0] = full_tag;
                             out++;
-                            count = 0;
                         }
                     }
                     limit = packet->count;
@@ -420,6 +431,8 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
             /* DEBT(REG): Keep wait_arg in $4 for the func_002DA610 operands. */
             register int wait_arg __asm__("$4");
             int wait_mode = 0;
+            /* DEBT(ORDER): Prepare the packet length before clearing the partial bank. */
+            __asm__("" : "+r"(size) : "r"(out));
             /* DEBT(ORDER): Keep zero live across this point. */
             __asm__("" : "+r"(zero));
             bank->q = zero;
@@ -436,13 +449,15 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                 /* DEBT(ORDER): Keep first live across this point with wait_arg available. */
                 __asm__("" : "+r"(first) : "r"(wait_arg));
                 side ^= 1;
+                /* DEBT(ORDER): Toggle banks before forming the partial packet tag. */
+                __asm__("" : "+r"(side));
                 out = (Word *)((u32)out | 0x2100);
+                /* DEBT(ORDER): Keep the bank selection ahead of the tag merge. */
+                __asm__ volatile("" : : "r"(side));
                 /* DEBT(ORDER): Keep wait_mode live across this point. */
                 __asm__("" : "+r"(wait_mode));
                 size |= type;
                 if (!side) out = first;
-                /* DEBT(ORDER): Keep size live across this point with bank available. */
-                __asm__("" : "+r"(size) : "r"(bank));
                 bank->w[0] = size;
             }
             func_002DA610(wait_arg, wait_mode);
