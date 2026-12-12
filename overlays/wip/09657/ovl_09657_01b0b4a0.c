@@ -209,8 +209,8 @@ void func_01B0B4A0(ArgB4A0 *arg)
     P5Chr *mD8;
     P5Chr *mDC;
     void *mE0;
-    Node30 *p7290 = &D_01B07290[0];
     ComponentTransformNode *p7e60 = &D_01B077D0[5];
+    Node30 *p7290 = &D_01B07290[0];
     BlurNode *p6e50 = &D_01B06E50;
     Table5450 *p5450 = &D_01B05450;
     struct Pool *p0d80 = &D_01B00D80;
@@ -222,6 +222,7 @@ void func_01B0B4A0(ArgB4A0 *arg)
     Node30 *p73b0 = p7290 + 6;
     u8 *p7770 = D_01B07770;
     ComponentTransformNode *p77d0 = &D_01B077D0[0];
+    ColorTransition *p6f50 = &D_01B06F50;
     ComponentTransformNode *p7bc0 = &D_01B077D0[3];
     ComponentTransformNode *p7d10 = &D_01B077D0[4];
     P5Chr *p7010 = &D_01B07010;
@@ -244,7 +245,6 @@ void func_01B0B4A0(ArgB4A0 *arg)
     LinkedEffectNode *p5240 = &D_01B051F0[1];
     Node30 *p72f0 = p7290 + 2;
     u8 *p71a0 = D_01B071A0;
-    ColorTransition *p6f50 = &D_01B06F50;
     ParticleTracker *p52d0 = &D_01B05290[1];
     LinkedEffectNode *p51f0 = &D_01B051F0[0];
     ParticlePathTiming *p0860 = &D_01B00860;
@@ -500,10 +500,13 @@ retry:
                 m50.animation.object = p8ed0;
                 func_01B19040(message);
             }
-            p7bc0->position = &D_01B07150;
+            /* DEBT(ORDER): Issue the companion state change before the scale and position stores. */
+            *(volatile s32 *)&D_01B09C38 = 10;
             p73e0->v.w = 0.4f;
-            p73e0->v.x = p73e0->v.y = p73e0->v.z = 1.0f;
-            D_01B09C38 = 10;
+            p7bc0->position = p7150;
+            p73e0->v.z = 1.0f;
+            p73e0->v.x = 1.0f;
+            p73e0->v.y = 1.0f;
             s4->state++;
             s4->stateFrames = 0;
             /* fallthrough */
