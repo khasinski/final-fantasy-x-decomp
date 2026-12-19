@@ -104,7 +104,33 @@ extern void func_01B18AC8(ResourceNodeInit *);
 extern void func_01B19338(AnimationNodeInit *);
 extern void func_01B19388(AnimationNode **);
 extern void func_01B19490(AnimationNode **);
-extern u8 D_01B07400[];
+
+typedef struct {
+    ComponentTransformNode *object;
+    P6Node *parent;
+    ComponentTransformNode *componentData;
+    void *position;
+    void *rotation;
+    Node30 *scale;
+} TypedTransformInit;
+
+typedef struct {
+    ResourceNode *object;
+    P6Node *parent;
+    ComponentTransformNode *source;
+    void *target;
+    struct Oef2Hdr *resource;
+    s32 index;
+} TypedResourceInit;
+
+typedef struct {
+    AnimationNode *object;
+    ParticleNode *parent;
+    ComponentTransformNode *transform;
+    AnimationPrograms *resource;
+    void *data;
+    s32 index;
+} TypedAnimationInit;
 
 typedef union {
     ColorTransitionInit colorInit;
@@ -132,13 +158,6 @@ typedef union {
 
 void func_01B0B938(ArgB938 *arg)
 {
-    register ResourceNode *r2_17_1 __asm__("$17");
-    register u8 *r2_4_2 __asm__("$4");
-    register u8 *r2_2_1 __asm__("$2");
-    register u8 *r2_5_1 __asm__("$5");
-    register void *r2_6_1 __asm__("$6");
-    register u8 *r2_7_1 __asm__("$7");
-    register u8 *r2_3_1 __asm__("$3");
     register float rf2 __asm__("$f2");
     /* DEBT(FAKE): Reserve the unused stack prefix before the message at sp+0x50. */
     u8 pad00[0x50];
@@ -332,7 +351,6 @@ retry:
             /* fallthrough */
         }
         case 12: {
-            ComponentTransformInit *transform = &m50.transform;
             Msg50 *m = &m50;
             m50.scaleInit.node = &p73d0->node;
             m->scaleInit.parent = (P6Node *)D_01B00D00;
@@ -352,29 +370,21 @@ retry:
                 func_01B10BE0(message);
             }
             {
-                ComponentTransformInit *arg0;
-                m->transform.parent = D_01B00D00;
-                m->transform.object = p7d00;
+                TypedTransformInit *xf = (TypedTransformInit *)m;
+                xf->parent = (P6Node *)D_01B00D00;
+                ((TypedTransformInit *)&m50)->object = p7d00;
                 p73a0->v.w = 1.0f;
-                transform->componentData = &D_01B00AC0;
-                arg0 = transform;
-                m50.transform.position = p73a0;
-                m50.transform.rotation = p7760;
-                /* DEBT(FAKE): Keep the component store after W while scale stays in the call delay slot. */
-                asm("" : "=m"(m->transform.scale));
-                m50.transform.scale = p73d0;
-                /* DEBT(ORDER): Raise arg0 priority in sched2 so move a0, s3 precedes sw a1, 92(sp). */
-                asm("" : "+r"(arg0));
-                asm("" : "+r"(arg0));
-                asm("" : "+r"(arg0));
-                func_01B16360(arg0);
+                xf->componentData = &D_01B00AC0;
+                ((TypedTransformInit *)&m50)->position = p73a0;
+                ((TypedTransformInit *)&m50)->rotation = p7760;
+                ((TypedTransformInit *)&m50)->scale = p73d0;
+                func_01B16360((ComponentTransformInit *)xf);
             }
             s4->state++;
             /* fallthrough */
         }
         case 13: {
             Msg50 *m = &m50;
-            ComponentTransformInit *transform = &m50.transform;
             m50.scaleInit.node = &p7370->node;
             m->scaleInit.parent = (P6Node *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
@@ -383,30 +393,15 @@ retry:
             m50.bonePosition.position = &p7370->v.x;
             func_01B10BE0(&m->bonePosition);
             {
-                ComponentTransformNode *c13;
-                float f13;
-                ComponentTransformInit *arg13;
-                m->transform.parent = D_01B00D00;
-                c13 = &D_01B00AC0;
-                r2_3_1 = (u8 *)0x01B00000;
-                asm("" : "+r"(r2_3_1));
-                asm("" :  : "r"(c13));
-                f13 = 1.0f;
-                r2_3_1 += 0x7BB0;
-                r2_5_1 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r2_5_1));
-                *(void *volatile *)&m50.transform.object = r2_3_1;
-                r2_5_1 += 0x7370;
-                r2_7_1 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r2_5_1), "+r"(r2_7_1));
-                *(volatile float *)(r2_5_1 + 0x2C) = f13;
-                r2_7_1 += 0x7760;
-                transform->componentData = c13;
-                arg13 = transform;
-                m50.transform.position = r2_5_1;
-                m50.transform.rotation = r2_7_1;
-                m50.transform.scale = p73d0;
-                func_01B16360(arg13);
+                TypedTransformInit *xf = (TypedTransformInit *)m;
+                xf->parent = (P6Node *)D_01B00D00;
+                ((TypedTransformInit *)&m50)->object = p7bb0;
+                p7370->v.w = 1.0f;
+                xf->componentData = &D_01B00AC0;
+                ((TypedTransformInit *)&m50)->position = p7370;
+                ((TypedTransformInit *)&m50)->rotation = p7760;
+                ((TypedTransformInit *)&m50)->scale = p73d0;
+                func_01B16360((ComponentTransformInit *)xf);
             }
             s4->state = 20;
             goto retry;
@@ -483,44 +478,25 @@ retry:
             m50.transform.scale = p7310;
             func_01B16360(&m->transform);
             {
-                AnimationNodeInit *message = &m50.animation;
-                r2_5_1 = (u8 *)D_01B1B71C;
-                r2_2_1 = D_01B1B6F0;
-                asm("" : "+r"(r2_2_1));
-                *(ParticleNode *volatile *)&message->parent = &D_01B00D40;
-                r2_7_1 = (u8 *)&D_01B077C0[2];
-                message->index = 10;
-                m50.animation.resource = (AnimationPrograms *)r2_5_1;
-                r2_4_2 = (u8 *)message;
-                r2_5_1 = (u8 *)0x01B10000;
-                asm volatile("" : "+r"(r2_4_2), "+r"(r2_5_1));
-                message->data = r2_2_1;
-                r2_5_1 += -28992;
-                m50.animation.transform = (ComponentTransformNode *)r2_7_1;
-                m50.animation.object = (AnimationNode *)r2_5_1;
-                func_01B19338((AnimationNodeInit *)r2_4_2);
+                TypedAnimationInit *an = (TypedAnimationInit *)m;
+                AnimationPrograms *resource = D_01B1B71C;
+                void *table = D_01B1B6F0;
+                an->parent = &D_01B00D40;
+                an->index = 10;
+                ((TypedAnimationInit *)&m50)->resource = resource;
+                an->data = table;
+                ((TypedAnimationInit *)&m50)->object = p8ec0;
+                ((TypedAnimationInit *)&m50)->transform = p7a60;
+                func_01B19338((AnimationNodeInit *)an);
             }
-            /* DEBT(ORDER): Keep the companion signal and Z scale before the state increment,
-             * then write the Y scale before clearing the frame counter. */
-            {
-                float w = 0.4f;
-                SceneTranslation *pos;
-                (D_01B09E08.state) = 10;
-                pos = p7140;
-                asm("" : "+r"(pos));
-                (*(volatile float *)&p73d0->v.z) = 1.0f;
-                r2_2_1 = (u8 *)(s4->state);
-                (p73d0->v.w) = w;
-                r2_2_1 = (u8 *)((u32)r2_2_1 + 1);
-                (*(volatile float *)&p73d0->v.x) = 1.0f;
-                (s4->state) = (u32)r2_2_1;
-                r2_2_1 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r2_2_1));
-                (*(volatile float *)&p73d0->v.y) = 1.0f;
-                r2_2_1 += 0x7BB0;
-                (*(volatile s32 *)&s4->w2C) = 0;
-                *(void *volatile *)&((ComponentTransformNode *)r2_2_1)->position = pos;
-            }
+            D_01B09E08.state = 10;
+            p73d0->v.x = 1.0f;
+            p73d0->v.y = 1.0f;
+            p73d0->v.z = 1.0f;
+            p73d0->v.w = 0.4f;
+            s4->state++;
+            s4->w2C = 0;
+            p7bb0->position = p7140;
             /* fallthrough */
         }
         case 33:
@@ -532,60 +508,31 @@ retry:
             m->scaleInit.parent = (P6Node *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
             {
-                ComponentTransformInit *message = &m50.transform;
-                ComponentTransformNode *obj40 = p7e50;
-                ComponentTransformNode *c40 = &D_01B00AC0;
-                float f1;
-                float f012;
-                *(void *volatile *)&m50.transform.object = obj40;
-                r2_7_1 = D_01B07400;
-                m->transform.componentData = c40;
-                f1 = 1.0f;
-                r2_2_1 = (u8 *)0x01B00000;
-                f012 = 0.12f;
-                __asm__("" : "+r"(r2_2_1) : "f"(f1), "m"(m50) : "$2", "$3");
-                r2_3_1 = (u8 *)0x01B00000;
-                __asm__("" : "+r"(r2_3_1), "+r"(r2_2_1) : "m"(m50) : "$4");
-                *(volatile float *)(r2_7_1 + 0x28) = f1;
-                r2_2_1 += 0x6E00;
-                *(volatile float *)(r2_7_1 + 0x2C) = f012;
-                r2_3_1 += 0x7760;
-                m->transform.parent = D_01B00D00;
-                *(volatile float *)(r2_7_1 + 0x20) = f1;
-                *(volatile float *)(r2_7_1 + 0x24) = f1;
-                m50.transform.position = (void *)r2_2_1;
-                m50.transform.rotation = (void *)r2_3_1;
-                m50.transform.scale = (Node30 *)r2_7_1;
-                func_01B16360(message);
+                TypedTransformInit *xf = (TypedTransformInit *)m;
+                ((TypedTransformInit *)&m50)->object = p7e50;
+                xf->componentData = &D_01B00AC0;
+                p7400->v.x = 1.0f;
+                p7400->v.y = 1.0f;
+                p7400->v.z = 1.0f;
+                p7400->v.w = 0.12f;
+                xf->parent = (P6Node *)D_01B00D00;
+                ((TypedTransformInit *)&m50)->position = firstLinkedSource;
+                ((TypedTransformInit *)&m50)->rotation = p7760;
+                ((TypedTransformInit *)&m50)->scale = p7400;
+                func_01B16360((ComponentTransformInit *)xf);
             }
+            m->visit.cur = (void *)p7e50;
+            m50.visit.mark = 0xFF;
+            func_01B163E8(&m->visit);
             {
-                r2_4_2 = (u8 *)&D_01B077C0[5];
-                m->visit.cur = (void *)r2_4_2;
-                m50.visit.mark = 0xFF;
-                func_01B163E8(&m->visit);
-            }
-            {
-                AnimationNodeInit *message = &m50.animation;
-                r2_4_2 = (u8 *)0x01B20000;
-                r2_6_1 = *(void *volatile *)(r2_4_2 - 18660);
-                message->parent = &D_01B00D40;
-                r2_5_1 = (u8 *)3;
-                *(void *volatile *)&m50.animation.resource = r2_6_1;
-                r2_3_1 = (u8 *)0x01B20000;
-                asm volatile("" : "+r"(r2_3_1));
-                message->index = (int)r2_5_1;
-                r2_3_1 += -18704;
-                r2_5_1 = (u8 *)0x01B10000;
-                r2_7_1 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r2_5_1), "+r"(r2_7_1));
-                message->data = r2_3_1;
-                r2_5_1 += -28224;
-                r2_7_1 += 0x7E50;
-                r2_4_2 = (u8 *)message;
-                asm("" : "+r"(r2_4_2));
-                *(void *volatile *)&m50.animation.object = r2_5_1;
-                m50.animation.transform = (ComponentTransformNode *)r2_7_1;
-                func_01B19338((AnimationNodeInit *)r2_4_2);
+                TypedAnimationInit *an = (TypedAnimationInit *)m;
+                an->parent = &D_01B00D40;
+                ((TypedAnimationInit *)&m50)->resource = D_01B1B71C;
+                an->data = D_01B1B6F0;
+                an->index = 3;
+                ((TypedAnimationInit *)&m50)->object = p91c0;
+                ((TypedAnimationInit *)&m50)->transform = p7e50;
+                func_01B19338((AnimationNodeInit *)an);
             }
             D_01B09BD8.state = 30;
             D_01B09DD0.state = 50;
@@ -612,41 +559,30 @@ retry:
             /* fallthrough */
         case 51: {
             func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
-            /* DEBT(FAKE): Reserve s1 for the resource node so the header base stays in s2. */
-            asm("" ::: "$17");
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
-            p7280->v.w = 0.0385f;
             {
-                SceneTranslation *target;
                 Msg50 *m = &m50;
                 ResourceNode *restartNode;
-                int resourceIndex;
-                struct Oef2Hdr *header;
                 {
                     AnimationNodeInit *message = &m50.animation;
                     prepareProgram4(&m50.animation, message, firstAnimation, firstComponent,
                                     D_01B1B71C, D_01B1B6F0, &D_01B00D40);
+                    p7280->v.w = 0.0385f;
                     func_01B19338(message);
                 }
                 {
-                    /* DEBT(ORDER): Two independent empty memory asms after the animation call fill the post-call scheduling slots without polluting the call's LOG_LINKS. */
-                    asm("" : "=r"(r2_4_2) :: "memory");
-                    asm("" : "+m"(m50.animation.index));
+                    TypedResourceInit *res = (TypedResourceInit *)m;
+                    struct Oef2Hdr *header = D_01B00848;
                     restartNode = &D_01B09B30[0];
-                    header = *(struct Oef2Hdr *volatile *)&D_01B00848;
-                    resourceIndex = 2;
-                    target = p7140;
-                    *(void *volatile *)&m->resource.parent = D_01B00D00;
-                    m->resource.source = &D_01B00AC0;
-                    *(void *volatile *)&m50.resource.target = target;
-                    *(struct Oef2Hdr *volatile *)&m50.resource.resource = header;
-                    /* DEBT(ORDER): Consume _d4 after the resource store so the index and object stores follow it. */
-                    asm("" : "+m"(m50.resource.resource) : "r"(r2_4_2));
-                    m->resource.index = resourceIndex;
-                    m50.resource.object = restartNode;
-                    func_01B18AC8(&m->resource);
+                    res->parent = (P6Node *)D_01B00D00;
+                    res->source = &D_01B00AC0;
+                    ((TypedResourceInit *)&m50)->target = p7140;
+                    ((TypedResourceInit *)&m50)->resource = header;
+                    res->index = 2;
+                    ((TypedResourceInit *)&m50)->object = restartNode;
+                    func_01B18AC8((ResourceNodeInit *)res);
                 }
                 m50.countdown.object = restartNode;
                 m50.countdown.frames = 0;
@@ -678,17 +614,16 @@ retry:
                     func_01B19338(message);
                 }
                 {
-                    ResourceNodeInit *message = &m50.resource;
-                    r2_6_1 = *(struct Oef2Hdr *volatile *)&D_01B00848;
-                    r2_5_1 = (u8 *)5;
-                    r2_17_1 = &D_01B09B30[2];
-                    *(void *volatile *)&message->parent = D_01B00D00;
-                    *(void *volatile *)&message->source = &D_01B00AC0;
-                    m50.resource.target = p5290;
-                    m50.resource.resource = (struct Oef2Hdr *)r2_6_1;
-                    message->index = (int)r2_5_1;
-                    m50.resource.object = r2_17_1;
-                    func_01B18AC8(message);
+                    Msg50 *m = &m50;
+                    TypedResourceInit *res = (TypedResourceInit *)m;
+                    ResourceNode *node = &D_01B09B30[2];
+                    res->parent = (P6Node *)D_01B00D00;
+                    res->source = &D_01B00AC0;
+                    ((TypedResourceInit *)&m50)->target = p5290;
+                    ((TypedResourceInit *)&m50)->resource = D_01B00848;
+                    res->index = 5;
+                    ((TypedResourceInit *)&m50)->object = node;
+                    func_01B18AC8((ResourceNodeInit *)res);
                 }
                 m50.countdown.frames = 0;
                 m50.countdown.object = &D_01B09B30[2];
@@ -725,29 +660,27 @@ retry:
             {
                 Msg50 *m = &m50;
                 {
-                    AnimationNodeInit *message = &m50.animation;
-                    r2_6_1 = *(void *volatile *)&D_01B1B71C;
-                    r2_5_1 = D_01B1B6F0;
-                    m50.animation.object = p8fc0;
-                    *(void *volatile *)&message->parent = &D_01B00D40;
-                    m50.animation.resource = r2_6_1;
-                    message->data = r2_5_1;
-                    m50.animation.transform = p7bb0;
-                    m50.animation.index = 0;
-                    func_01B19338(message);
+                    TypedAnimationInit *an = (TypedAnimationInit *)m;
+                    ((TypedAnimationInit *)&m50)->object = p8fc0;
+                    an->parent = &D_01B00D40;
+                    ((TypedAnimationInit *)&m50)->resource = D_01B1B71C;
+                    an->data = D_01B1B6F0;
+                    ((TypedAnimationInit *)&m50)->transform = p7bb0;
+                    ((TypedAnimationInit *)&m50)->index = 0;
+                    func_01B19338((AnimationNodeInit *)an);
                 }
                 {
-                    r2_6_1 = *(struct Oef2Hdr *volatile *)&D_01B00848;
-                    r2_17_1 = &D_01B09B30[1];
-                    *(void *volatile *)&m->resource.parent = D_01B00D00;
-                    m50.resource.source = p7bb0;
-                    m->resource.target = D_01B00A30;
-                    r2_5_1 = (u8 *)3;
-                    m50.resource.resource = (struct Oef2Hdr *)r2_6_1;
-                    m->resource.index = (int)r2_5_1;
-                    restartSceneResource(&m->resource, r2_17_1, func_01B18AC8);
+                    TypedResourceInit *res = (TypedResourceInit *)m;
+                    ResourceNode *node = &D_01B09B30[1];
+                    res->parent = (P6Node *)D_01B00D00;
+                    ((TypedResourceInit *)&m50)->source = p7bb0;
+                    res->target = D_01B00A30;
+                    ((TypedResourceInit *)&m50)->resource = D_01B00848;
+                    res->index = 3;
+                    ((TypedResourceInit *)&m50)->object = node;
+                    func_01B18AC8((ResourceNodeInit *)res);
+                    m50.countdown.object = node;
                 }
-                m50.countdown.object = r2_17_1;
                 m50.countdown.frames = 0;
                 func_01B18A90(&m->countdown);
             }

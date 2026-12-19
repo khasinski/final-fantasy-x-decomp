@@ -1,5 +1,6 @@
 #include "common.h"
 #include "ffx/oef2.h"
+#include "transform_node_init.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
@@ -18,10 +19,6 @@ typedef struct {
     void *f00;
     ObjA908 *obj;
 } MsgA908;
-
-typedef struct {
-    void *w[6];
-} Msg6A908;
 
 extern void *D_01B00848;
 extern u8 D_01B07450[];
@@ -43,7 +40,7 @@ void func_01B0A908(MsgA908 *a0)
         void *m0[6];
         struct {
             void *pad[4];
-            Msg6A908 m1;
+            ComponentTransformInit m1;
         } s;
         void *pad_all[12];
     } u;
@@ -53,9 +50,10 @@ void func_01B0A908(MsgA908 *a0)
     u8 *p1680 = base + 0x1680;
     u8 *p16E0 = base + 0x16E0;
     u32 state = fp->state;
-    register Msg6A908 *r3 __asm__("$3") = (Msg6A908 *)20;
+    /* DEBT(REG): Retail compares state with 20 in $3. */
+    register u32 k20 __asm__("$3") = 20;
 
-    if (state == (u32)r3) {
+    if (state == k20) {
         goto case_20;
     }
     if (state < 21) {
@@ -179,30 +177,21 @@ case_21:
                 *(float *)(s1 + 0x24) = 1.0f;
                 *(float *)(s1 + 0x28) = 1.0f;
                 {
-                    float w = MsGetChrWidth(*(int *)(s6 + 0x54));
-                    float inv60 = (1.0f / 60.0f);
-                    u8 *d750;
-                    Msg6A908 *a0_p;
-                    __asm__("" : "+f"(inv60) :  : "memory");
-                    r3 = &u.s.m1;
-                    u.s.m1.w[0] = s2;
-                    w = w * inv60;
-                    {
-                        u8 *ab0 = D_01B00AB0;
-                        __asm__("" : "+f"(w) :  : "$6");
-                        r3->w[2] = ab0;
-                    }
-                    __asm__("" : "+f"(w) : "m"(r3->w[2]) : "$2", "$4", "$5");
-                    u.s.m1.w[3] = s0;
+                    float w = MsGetChrWidth(*(int *)(s6 + 0x54)) * (1.0f / 60.0f);
+                    ComponentTransformInit *tr = &u.s.m1;
+                    /* DEBT(REG): Keep the rotation node address in $6 to match retail register allocation. */
+                    register u8 *d750 __asm__("$6");
+                    u.s.m1.object = (ComponentTransformNode *)s2;
+                    tr->componentData = (ComponentTransformNode *)D_01B00AB0;
+                    u.s.m1.position = s0;
                     d750 = D_01B07750;
-                    __asm__("" : "+r"(r3) : "m"(u.s.m1.w[3]));
                     *(float *)(s1 + 0x2C) = w;
-                    a0_p = r3;
-                    __asm__("" : "+r"(r3) : "m"(*(float *)(s1 + 0x2C)));
-                    u.s.m1.w[5] = s1;
-                    r3->w[1] = s4;
-                    u.s.m1.w[4] = d750;
-                    func_01B16D98(a0_p);
+                    /* DEBT(ORDER): Keep the scale W store before the remaining transform message fields. */
+                    __asm__("" : "+m"(u.s.m1.parent), "+m"(u.s.m1.scale) : "m"(*(float *)(s1 + 0x2C)), "r"(tr));
+                    u.s.m1.scale = s1;
+                    tr->parent = s4;
+                    u.s.m1.rotation = d750;
+                    func_01B16D98(tr);
                 }
 
                 u.m0[0] = p92B0;

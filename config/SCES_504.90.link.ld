@@ -1290,23 +1290,23 @@ SECTIONS
         . = 0x575cb8 - 0x568f00;
         build/asm/data/rodata/piece_00575CB8.s.o(.rodata)
         . = 0x575d30 - 0x568f00;
-        build/src/game/op/op_2B6B50.c.o(.rodata.jtbl_00575D30)
+        build/src/game/op/op_2B6B50.c.o(.rodata.cjt0)
         . = 0x575d50 - 0x568f00;
-        build/src/game/op/op_2B6B50.c.o(.rodata.jtbl_00575D50)
+        build/src/game/op/op_2B6B50.c.o(.rodata.cjt1)
         . = 0x575de0 - 0x568f00;
-        build/src/game/op/op_2B6B50.c.o(.rodata.jtbl_00575DE0)
+        build/src/game/op/op_2B6B50.c.o(.rodata.cjt2)
         . = 0x575e00 - 0x568f00;
         build/asm/data/rodata/piece_00575E00.s.o(.rodata)
         . = 0x575e50 - 0x568f00;
-        build/src/game/op/op_2B6B50.c.o(.rodata.jtbl_00575E50)
+        build/src/game/op/op_2B6B50.c.o(.rodata.cjt3)
         . = 0x575e70 - 0x568f00;
         build/asm/data/rodata/piece_00575E70.s.o(.rodata)
         . = 0x575ea0 - 0x568f00;
-        build/src/game/op/op_2B6B50.c.o(.rodata.jtbl_00575EA0)
+        build/src/game/op/op_2B6B50.c.o(.rodata.cjt4)
         . = 0x575ec0 - 0x568f00;
         build/asm/data/rodata/piece_00575EC0.s.o(.rodata)
         . = 0x575f20 - 0x568f00;
-        build/src/game/op/op_2B6B50.c.o(.rodata.jtbl_00575F20)
+        build/src/game/op/op_2B6B50.c.o(.rodata.cjt5)
         . = 0x575f40 - 0x568f00;
         build/asm/data/rodata/piece_00575F40.s.o(.rodata)
         . = 0x576020 - 0x568f00;

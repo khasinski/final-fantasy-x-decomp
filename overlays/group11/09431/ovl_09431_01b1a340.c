@@ -1,4 +1,5 @@
 #include "effect_character.h"
+#include "effect_resource_nodes.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -39,6 +40,8 @@ typedef struct {
     ObjA340 *obj;           /* 0x04 */
 } ArgA340;
 
+extern u8 g_sym_0650[];
+extern u8 g_ptr_0738[];
 extern u8 g_sym_0b28[];
 extern s32 g_tbl_06a0[];
 
@@ -60,12 +63,16 @@ extern void func_01B2CCC8(void *m);
 
 void ovl_09431_01b1a340(ArgA340 *arg)
 {
-    register void **r_4_1 __asm__("$4");
     ArgA340 *arg_r = arg;
     ObjA340 *o = arg_r->obj;
     void *m0[4];            /* sp+0x00 */
-    void *m1[4];            /* sp+0x10 */
-    void *m2[6];            /* sp+0x20 */
+    union {
+        void *raw[10];
+        struct {
+            u8 pad[0x10];
+            ComponentTransformInit tr;
+        } m2;
+    } u1;                   /* sp+0x10..0x37 */
     void *c0[1];            /* sp+0x40 */
     void *c1[1];            /* sp+0x44 */
     void *c2[1];            /* sp+0x48 */
@@ -96,96 +103,60 @@ retry:
         func_01B20DF0(m0);
         if (m0[1] != 0) {
             u8 *m0_0 = (u8 *)m0[0];
-            u8 *sub6f0;
-            u8 *s0b08;
-            void **p1;
-            u8 *s2;
+            u8 *sub6f0 = o->sub6F0;
+            u8 *s0b08 = g_ptr_0738 + 0x3D0;
+            void **p1 = u1.raw;
+            u8 *s2 = *(void **)(m0_0 + 0x30);
             u8 *sub720;
             u8 *sub8d0;
-            sub6f0 = o->sub6F0;
-            s0b08 = (u8 *)0x01B00000;
-            /* DEBT(ORDER): Keep s0b08 live at this point to preserve instruction scheduling. */
-            __asm__ volatile("" : "+r"(s0b08));
-            p1 = m1;
-            /* DEBT(ORDER): Keep p1 live at this point to preserve instruction scheduling. */
-            __asm__("");
-            s2 = *(u8 **)(m0_0 + 0x30);
-            s0b08 += 0xB08;
-            m1[0] = sub6f0;
-            {
-                void **a0r = p1;
-                /* DEBT(ORDER): Keep a0r live at this point to preserve instruction scheduling. */
-                __asm__ volatile("" : "+r"(a0r));
-                p1[1] = s0b08;
-                func_01B261F0(a0r);
-            }
+
+            u1.raw[0] = sub6f0;
+            p1[1] = s0b08;
+            func_01B261F0(p1);
 
             sub720 = o->sub720;
-            /* DEBT(ORDER): Keep sub720 live at this point to preserve instruction scheduling. */
-            __asm__("");
             sub8d0 = o->sub8D0;
-            /* DEBT(ORDER): Keep sub8d0 live at this point to preserve instruction scheduling. */
-            __asm__("");
             func_00282798(o->v710, s2 + (*(u8 *)(s2 + 0x36) * 0x30 + 0x40));
-            {
-                float f1 = 1.0f;
-                void **a0r;
-                a0r = p1;
-                m1[0] = sub720;
-                o->v710[3] = f1;
-                /* DEBT(ORDER): Keep o->v710[3] live through the access to o->v710[3]. */
-                __asm__ volatile("" : "+r"(a0r));
-                p1[1] = s0b08;
-                func_01B261F0(a0r);
-            }
+
+            u1.raw[0] = sub720;
+            o->v710[3] = 1.0f;
+            p1[1] = s0b08;
+            func_01B261F0(p1);
 
             func_002DD0B0(o->v740, o->sub6E0);
             {
-                float f74c = o->v740[3];
-                u8 *s8e0 = (u8 *)0x01B00000;
-                void **p2;
-                u8 *s8b0;
-                /* DEBT(ORDER): Keep f74c, s8e0 live at this point to preserve instruction scheduling. */
-                __asm__ volatile("" : "+r"(s8e0) :  : "$2");
-                p2 = m2;
-                m2[0] = sub8d0;
-                s8e0 += 0x8E0;
-                f74c *= 0.65f;
-                p2[1] = s0b08;
-                p2[2] = s8e0;
-                /* DEBT(ORDER): Keep p2[2] live through the access to p2[2]. */
-                __asm__("" : : "r"(p2), "m"(p2[2]));
+                ComponentTransformInit *p2 = &u1.m2.tr;
+                /* DEBT(REG): Keep componentData in $3 and rotation in $5 so p2 stays in $2. */
+                register u8 *s8e0 __asm__("$3");
+                register u8 *s8b0 __asm__("$5");
+                float f = o->v740[3] * 0.65f;
+                s8e0 = g_sym_0650 + 0x290;
+                u1.m2.tr.object = (ComponentTransformNode *)sub8d0;
+                p2->parent = s0b08;
+                p2->componentData = (ComponentTransformNode *)s8e0;
                 s8b0 = g_sym_08b0;
-                /* DEBT(ORDER): Keep s8b0 live at this point to preserve instruction scheduling. */
-                __asm__("" :  : "r"(p2) : "$3", "$4");
-                {
-                    r_4_1 = p2;
-                    /* DEBT(ORDER): Keep r_4_1 live at this point to preserve instruction scheduling. */
-                    __asm__ volatile("" : "+r"(r_4_1));
-                    *(volatile float *)&o->v740[3] = f74c;
-                    m2[3] = sub6f0;
-                    *(void * volatile *)&p2[4] = s8b0;
-                    m2[5] = sub720;
-                    func_01B28CC0(r_4_1);
-                }
+                o->v740[3] = f;
+                u1.m2.tr.position = sub6f0;
+                p2->rotation = s8b0;
+                u1.m2.tr.scale = sub720;
+                func_01B28CC0(p2);
             }
 
             {
                 void *ptr = g_ptr_2e0d4;
                 u8 *s0b28 = g_sym_0b28;
-                u8 *subb20;
-                u8 *s2e0a8;
+                u8 *subb20 = o->subB20;
+                u8 *s2e0a8 = (u8 *)0x01B30000;
                 /* DEBT(REG): Keep c3 in $6 to match the original register allocation. */
                 register void *c3 __asm__("$6");
-                subb20 = o->subB20;
-                s2e0a8 = (u8 *)0x01B30000;
+                /* DEBT(ORDER): Keep all four address loads before the first message store. */
                 __asm__ volatile("" : "+r"(ptr), "+r"(s0b28), "+r"(subb20), "+r"(s2e0a8) : "m"(p1[1]));
-                m1[0] = subb20;
+                u1.raw[0] = subb20;
                 s2e0a8 -= 0x1F58;
                 p1[1] = s0b28;
-                m1[2] = sub8d0;
+                u1.raw[2] = sub8d0;
                 c3 = (void *)3;
-                m1[3] = ptr;
+                u1.raw[3] = ptr;
                 p1[4] = s2e0a8;
                 p1[5] = c3;
                 func_01B2BC98(p1);

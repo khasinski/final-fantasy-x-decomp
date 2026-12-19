@@ -38,12 +38,12 @@ typedef struct {
 } Obj9247;
 
 typedef struct {
-    void *f0;
-    void *f4;
-    void *f8;
-    void *fc;
-    void *f10;
-    void *f14;
+    u8 *f0;
+    u8 *f4;
+    u8 *f8;
+    u8 *fc;
+    u8 *f10;
+    u8 *f14;
 } Param6_09247;
 
 extern u8 D_01B009E0[];
@@ -63,13 +63,13 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
         } s;
     } u;
 
-    u.p.f0 = obj;
+    u.p.f0 = (u8 *)obj;
     u.p.f4 = D_01B029E8;
-    u.p.f8 = obj;
+    u.p.f8 = (u8 *)obj;
     func_01B0E360(&u.p);
 
     u.p.f0 = D_01B00C20;
-    u.p.f4 = obj;
+    u.p.f4 = (u8 *)obj;
     func_01B0E768(&u.p);
 
     obj->w480 = a3;
@@ -98,26 +98,21 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
         obj->w0D4 = a2 - 16384;
         {
             int r = func_001ACEA0() & 0x400;
-            u8 *pA10;
-            register Param6_09247 *q __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
+            Param6_09247 *q;
+            register u8 *pA10 __asm__("$5") = (u8 *)0x01B00000; /* DEBT(REG): pin to match ee-gcc register allocation */
             register u8 *p9B0 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
-            pA10 = (u8 *)0x01B00000;
-            __asm__("" : "+r"(pA10) : "r"(r) : "$3", "$4"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" : "+r"(pA10) : "r"(r)); /* DEBT(ORDER): keep 0x01B00A10 as lui+addiu */
             u.s.q.fc = p050;
             q = &u.s.q;
-            __asm__("" : "+r"(q), "=m"(u.s.q.f0), "+r"(pA10) : "m"(u.s.q.f0), "r"(r)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" : "+r"(q) : "m"(u.s.q.fc)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             u.s.q.f0 = obj->s230;
-            r += 1308;
-            pA10 += 0xA10;
-            *(volatile int *)&obj->w0D8 = r;
-            q->f8 = pA10;
-            __asm__("" : "+r"(q) : "m"(((volatile Param6_09247 *)q)->f8) : "$6"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            obj->w0D8 = r + 1308;
+            q->f8 = pA10 + 0xA10;
             p9B0 = (u8 *)0x01B00000;
-            __asm__("" : "+r"(p9B0), "+r"(q)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" : "+r"(p9B0), "+r"(q) : "m"(q->f8), "m"(obj->w0D8)); /* DEBT(ORDER): keep 0x01B009B0 as lui+addiu */
             u.s.q.f10 = obj->s0B0;
-            p9B0 += 0x9B0;
             q->f4 = D_01B00C38;
-            q->f14 = p9B0;
+            q->f14 = p9B0 + 0x9B0;
             func_01B0B250(q);
         }
 
