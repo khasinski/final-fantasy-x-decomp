@@ -6,21 +6,13 @@
 static __inline__ void copy_first_position(float *dest, float *src)
 {
     /* DEBT(REG): Keep the first position destination in s7. */
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dest), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dest, src);
 }
 
 static __inline__ void copy_middle_position(float *dest, float *src)
 {
     /* DEBT(REG): Carry the middle position source in fp. */
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dest), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dest, src);
 }
 
 static __inline__ void copy_last_position(P8PObj *part, float *src)

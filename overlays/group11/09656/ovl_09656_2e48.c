@@ -29,20 +29,12 @@ void func_01B02EA8(void)
     {
         float *dst = model->position;
         float *src = s0->ground;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(src)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
         model->heading = s0->heading;
         model->position[1] -= 60.0f;
         {
             float *dst2 = s0->origin;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(dst2), "r"(dst)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(dst2, dst);
         }
     }
 }

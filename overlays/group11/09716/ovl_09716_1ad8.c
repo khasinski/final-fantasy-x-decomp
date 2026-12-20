@@ -42,11 +42,7 @@ extern void func_00117D58(struct Chr *chr, int value);
 
 static inline void copy_vec(void *dst, void *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 static inline int lerp_int(int x, int t, int d)

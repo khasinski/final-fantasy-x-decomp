@@ -46,11 +46,7 @@ void ovl_09649_01b01318(void)
     rot[2] = 0.0f;
     rot[3] = 0.0f;
 
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(v0), "r"(s3->v1480)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(v0, s3->v1480);
     func_01B077F0(rot, v0, off);
 
     a = s3->ang - 1.74532926f;
@@ -90,15 +86,7 @@ void ovl_09649_01b01318(void)
 
     {
         float *pcc0 = s3->v1510;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(pcc0), "r"(pmin)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(pcc0, pmin);
     }
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s3->v1520), "r"(pmax)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s3->v1520, pmax);
 }

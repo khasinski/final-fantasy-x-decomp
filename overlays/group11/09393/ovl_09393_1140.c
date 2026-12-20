@@ -56,20 +56,12 @@ void func_01B01140(void)
         ctx->fC4 = w->unk1A14;
         {
             Vec4 *vp = &ctx->pos;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(vp), "r"(vpos)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(vp, vpos);
         }
         {
             Vec4 *ve = &ctx->vecE0;
             Vec4 *vs = &D_01B00590[i];
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(ve), "r"(vs)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(ve, vs);
         }
         ctx++;
     }

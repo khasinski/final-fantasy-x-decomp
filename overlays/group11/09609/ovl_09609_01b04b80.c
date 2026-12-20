@@ -24,11 +24,7 @@ void func_01B04B80(P8Task *task) {
     }
     pos[3] = 1.0f;
     func_01B06FA8(p280, pos, 0x80);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(item->moving.trans.f), "r"(pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(item->moving.trans.f, pos);
     if (item->remaining <= 0) {
         func_01B04A88(item, p280, blk->mode);
         func_01B0A388(&D_01B0DEB0, &item->moving);

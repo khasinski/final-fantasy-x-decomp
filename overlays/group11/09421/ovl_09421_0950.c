@@ -100,11 +100,7 @@ int ovl_09421_0950(void)
         sub = p + ((i << 6) + 0x190040);
         fn_ovl_35c0(sub, g_ovl_res, g_ovl_dat_04b8);
         ctx->w110 = sub;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(ctx->pos2), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(ctx->pos2, pos);
         ctx->pos2[1] -= 50.0f;
         ctx->w140 = 103;
         ctx->w144 = 30;

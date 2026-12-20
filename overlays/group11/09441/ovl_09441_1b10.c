@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "vu0.h"
 
 float func_01B06C50(float a0, float a1);
 void func_01B032B8(int a0, float a1);
@@ -57,11 +58,7 @@ void func_01B01C80(void)
     {
         float *dst = s0->objects[0].trans.f;
         float *src = s0->origin;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(src)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     s0->objects[0].on_tick = func_01B01BE0;
     s0->objects[0].rot.v.y = s0->targetYaw;

@@ -94,11 +94,7 @@ int func_01B01278(void)
     e = D_01B06C70;
     w->trans.f[1] -= 30.0f;
     w->offset.f[2] += 45.0f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(v40), "r"(w->trans.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(v40, w->trans.f);
     func_01B05AD0(w->rot.f, v40, w->offset.f);
 
     for (i = 0; i < D_01B00510.count; i++, e++) {

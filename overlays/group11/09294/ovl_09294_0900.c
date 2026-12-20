@@ -72,11 +72,7 @@ s32 ovl_09294_0900(void)
         float *dst;
         func_01B040F8(mgr, e0, 1, 0x1D, 0, 0, 0.5f);
         dst = e0->trans.f;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(v00)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, v00);
         e0->trans.f[1] -= 4.0f;
         e0->rot.v.y = func_01B016B0(-1);
     }

@@ -68,9 +68,7 @@ s32 ovl_09224_08b0(void)
     w = &D_01B05D50;
     {
         P9Vec *pos = &w->pos;
-        __asm__ volatile("lq $7, 0(%1)\n"
-                         "sq $7, 0(%0)"
-                         : : "r"(pos), "r"(&s0->trans.f) : "$7", "memory");
+        MMI_COPY_VEC_A3(pos, &s0->trans.f);
         __asm__ volatile("lq $7, 0(%1)" : : "r"(&w->target), "r"(&v10) : "$7", "memory");
         __asm__ volatile("sq $7, 0(%0)" : : "r"(&w->target) : "memory");
         w->flags = 1;

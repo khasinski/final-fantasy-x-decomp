@@ -12,11 +12,7 @@ void ovl_09209_01b04860(void)
     *(float *)(p + 104) = 0.26f;
     *(float *)(p + 100) = 0.26f;
     *(float *)(p + 96) = 0.26f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s + 1120), "r"(s + 2544)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s + 1120, s + 2544);
     *(float *)(p + 232) = 140.0f;
     *(float *)(p + 212) -= 15.0f;
 }

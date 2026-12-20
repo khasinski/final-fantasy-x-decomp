@@ -50,11 +50,7 @@ void ovl_09493_13a0(P9Vm *arg)
         func_01B012E8();
     }
     if (s2->w5720 <= 0) {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(s2->fF60), "r"(s2->fFA0)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(s2->fF60, s2->fFA0);
         arg->state = P9_RUNNING;
     }
 }

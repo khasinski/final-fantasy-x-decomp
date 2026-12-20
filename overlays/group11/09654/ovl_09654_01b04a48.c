@@ -25,19 +25,11 @@ void func_01B04A48(void)
     g_fn_7810(0, p);
     dst = st + 0xC80;
     src = st + 0xC60;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
     {
         u8 *src2 = st + 0xC70;
         st = st + 0xC90;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(st), "r"(src2)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(st, src2);
     }
     g_fn_7d90(0, p, dst);
     g_fn_72d8(0, 1);

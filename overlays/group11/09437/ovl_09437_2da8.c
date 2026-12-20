@@ -1,4 +1,5 @@
 #include "common.h"
+#include "vu0.h"
 
 typedef struct {
     u8 pad00[0xC0];
@@ -44,11 +45,7 @@ extern void func_01B07118(float *, void *, void *);
 
 static inline void copy_vec(float *dst, float *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B02DA8(void)

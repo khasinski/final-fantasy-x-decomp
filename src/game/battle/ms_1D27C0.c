@@ -143,11 +143,7 @@ void func_001D2958(int arg0)
         float ret = MsGetMoveTargetPos(arg0, chr, chr->fD5, tp, 0);
 
         if (arg0 == 0) {
-            __asm__ volatile("lq       $8, 0(%1)\n"
-                             "sq       $8, 0(%0)"
-                             :
-                             : "r"(D_00662CA0), "r"(tp)
-                             : "$8", "memory");
+            MMI_COPY_VEC_T0(D_00662CA0, tp);
         }
         if (chr->fD5 & 0x80) {
             register float d __asm__("$f1");
@@ -851,11 +847,7 @@ void MsMoveSplineRegist(u32 idx, int chr_id, int mode, const float *pos)
             D_00662660[idx] = cnt + 1;
             dst = (u_long128 *)((u8 *)&D_00662670[idx] + (cnt + 1) * sizeof(Vec4));
             if (pos != 0) {
-                __asm__ volatile("lq       $8, 0(%1)\n"
-                                 "sq       $8, 0(%0)"
-                                 :
-                                 : "r"(dst), "r"(pos)
-                                 : "$8", "memory");
+                MMI_COPY_VEC_T0(dst, pos);
             }
             MsGetMoveTargetPos(chr_id, MsGetChr(chr_id), mode, (float *)dst, 0);
         }
@@ -918,11 +910,7 @@ void MsGetChrPredictPos(int id, float *out)
     int cnt;
 
     if (((u8 *)chr)[0xE5] != 0) {
-        __asm__ volatile("lq       $8, 0(%1)\n"
-                         "sq       $8, 0(%0)"
-                         :
-                         : "r"(out), "r"((u8 *)chr + 0x80)
-                         : "$8", "memory");
+        MMI_COPY_VEC_T0(out, (u8 *)chr + 0x80);
         return;
     }
     func_001B6790(id, out);

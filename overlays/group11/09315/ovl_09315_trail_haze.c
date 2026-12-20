@@ -80,11 +80,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
 
     {
         P9Vec *dst = ShapeTrailSample(tr, tr->head);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(curPos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, curPos);
     }
     tr->valid[tr->head] = 1;
     idx = tr->head;
@@ -111,11 +107,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
             if (tr->valid[prev] != 1) {
                 break;
             }
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&p0), "r"(ShapeTrailSample(tr, idx))
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
             func_002DD038(&diff, &tr->position[prev], &p0);
             /* DEBT(FAKE): Handwritten template uses mtc1 to control the emitted instructions. */
             __asm__ volatile("lqc2     $vf1, 0(%1)\n"
@@ -150,11 +142,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
 
         if (acc >= segLen) {
             interp = &interpolated;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(interp), "r"(&p0)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(interp, &p0);
         } else {
             interp = &interpolated;
             func_002DD998(interp, &diff, acc / segLen);
@@ -172,11 +160,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
             func_002DD998(&mat0[2], &basis[2], scale);
             func_002DD1C8(mat0, mat0, ((float)(seed - 0x7FFF) * (1.0f / 32768.0f)) * 3.1415927f);
             func_002DCE08(&mat0[3], m2, interp);
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&haze.pos), "r"(&mat0[3])
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&haze.pos, &mat0[3]);
             func_002DCE38(mat0, m1, mat0);
         }
 

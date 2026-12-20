@@ -15,11 +15,7 @@ void func_01B03AF8(void) {
     ParticleShake *p;
 
     func_01B076C8(&D_01B0BF48, s1, 3, 0, 0, 0, 0.12f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s1->trans.f), "r"(s0->emissionPosition.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s1->trans.f, s0->emissionPosition.f);
     *(s1->rot.f + 1) = s0->heading;
     *(s1->trans.f + 1) -= 1.0f;
 

@@ -141,18 +141,10 @@ void ovl_09297_0f98(void)
 
     func_001B6790(s->characterId, pos);
     pos[3] = 1.0f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&s->origin), "r"(pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&s->origin, pos);
 
     pos[1] += 300.0f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&s->destination), "r"(pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&s->destination, pos);
 
     s->control[4].x = 0.0f;
     s->control[4].y = 300.0f;

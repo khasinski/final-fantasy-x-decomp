@@ -1,6 +1,7 @@
 #include "particle_draw_setup.h"
 
 #include "ovl_resident.h"
+#include "vu0.h"
 extern ParticleScene9351 *D_01B0E828;
 extern void func_01B0A550(int);
 extern ParticleMeshTransform *func_01B0A880(int);
@@ -15,11 +16,7 @@ void func_01B022D0(void)
     obj->active = 1;
     func_002DD128(obj->matrix);
     func_002DD318(obj->matrix, obj->matrix, scene->heading);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(obj->matrix[3]), "r"(scene->front)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(obj->matrix[3], scene->front);
 }
 
 void func_01B02340(void)

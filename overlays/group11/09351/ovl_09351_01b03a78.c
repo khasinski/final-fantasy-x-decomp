@@ -2,6 +2,7 @@
 #include "animated_particle_slot.h"
 
 #include "ovl_resident.h"
+#include "vu0.h"
 
 extern u8 D_01B0D6B8[];
 
@@ -12,13 +13,7 @@ extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
 /* Tier-1 MMI quadword vector copy (matches Sony libvu0 inline copy). */
 static inline void copyVec128(float *dst, const float *src)
 {
-    __asm__ volatile(
-        "lq $7, 0(%1)\n\t"
-        "sq $7, 0(%0)"
-        :
-        : "r"(dst), "r"(src)
-        : "$7", "memory"
-    );
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B03A78(ParticleModel *s2)

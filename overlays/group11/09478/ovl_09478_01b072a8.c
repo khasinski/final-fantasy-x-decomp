@@ -21,11 +21,7 @@ void ovl_09478_01b072a8(void)
     base->scene.spinFrames = 48;
 
     rotation = base->scene.poses[1].rotation.f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(rotation), "r"(base->scene.poses[0].rotation.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(rotation, base->scene.poses[0].rotation.f);
 
     base->scene.poses[1].rotation.v.z = -1.5707963705062866f;
     base->scene.poses[1].position.v.y -= 15.0f;

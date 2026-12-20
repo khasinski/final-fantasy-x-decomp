@@ -38,11 +38,7 @@ void ovl_09304_5778(P8Task *t)
     }
 
     if (o->delay == 0) {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(tmp), "r"(o->object.trans.f)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(tmp, o->object.trans.f);
     } else {
         func_002DD020(tmp, o->object.trans.f, o->velocity);
     }
@@ -58,11 +54,7 @@ void ovl_09304_5778(P8Task *t)
             o->onMove(o);
         }
     } else {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(o->object.trans.f), "r"(o->target)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(o->object.trans.f, o->target);
         o->object.trans.f[3] = 1.0f;
         if (o->onHit != 0) {
             o->onHit(o);

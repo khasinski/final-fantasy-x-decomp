@@ -38,11 +38,7 @@ void func_01B04200(P8Task *task) {
     m0[5] = 0.002f;
     m0[0] = 0.002f;
     func_002DD3C0(m0, m0, s2->mesh.modelRotation);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&m0[12]), "r"(s2->mesh.modelPosition)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&m0[12], s2->mesh.modelPosition);
     func_002DCE38(m0, m2, m0);
     func_002DCE38(m0, m1, m0);
 
@@ -79,11 +75,7 @@ void func_01B04380(void) {
     if (func_001ACEA0() & 1) {
         float ang1;
         float ang2;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(sp10), "r"(s1->poses[0].rotation.f)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(sp10, s1->poses[0].rotation.f);
         ang1 = sp10[1] - 1.0995574f;
         if (ang1 > 3.1415927f) {
             ang1 -= 6.2831855f;
@@ -105,11 +97,7 @@ void func_01B04380(void) {
         sp0[1] = 0.6f;
         sp0[2] = 1.5f;
         func_01B08500(sp10, s1->poses[0].position.f, sp0);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(s1->poses[1].position.f), "r"(s1->poses[0].position.f)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(s1->poses[1].position.f, s1->poses[0].position.f);
         s1->restorePose = 1;
     } else {
         s1->restorePose = 0;

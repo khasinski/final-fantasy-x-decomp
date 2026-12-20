@@ -2,6 +2,7 @@
 #include "p9_vm.h"
 #include "particle_part_scene.h"
 #include "externs.h"
+#include "vu0.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));
 
@@ -26,7 +27,7 @@ void func_01B01D28(void *a0) {
     r = func_01B09260(&D_01B0A488);
     func_01B09260(&D_01B0A4E8);
     if (r == 0) {
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(s->vec14E0), "r"(s->vec1500) : "$7", "memory");
+        MMI_COPY_VEC_A3(s->vec14E0, s->vec1500);
         func_01B04E30(&D_01B0A548);
         func_01B07860();
     } else {

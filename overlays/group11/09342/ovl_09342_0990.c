@@ -90,11 +90,7 @@ int ovl_09342_0990(void)
     pos0p = pos0;
 
     ctx->attachment = p;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(pos0p), "r"(ctx->trans.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(pos0p, ctx->trans.f);
 
     off[0] = 0.0f;
     off[1] = -20.0f;
@@ -172,11 +168,7 @@ void ovl_09342_0d50(void)
 
     func_002DD128(m);
     func_002DD3C0(m, m, ctx->rot.f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(pos), "r"(ctx->trans.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(pos, ctx->trans.f);
     pos[1] = fn_ovl_19f0(-1);
     off[0] = 1.5f;
     off[1] = 0.0f;

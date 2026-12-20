@@ -18,11 +18,7 @@ void ovl_09176_5668(AnimatedTrail *trail, ShapeAnimation *data, float *src)
     trail->endScale = 1.0f;
     i = 0;
     do {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&trail->position[i]), "r"(src)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&trail->position[i], src);
         i++;
         cond = (i < 0x20);
         /* DEBT(FAKE): Explicit nop reproduces the original copy loop timing before the branch. */

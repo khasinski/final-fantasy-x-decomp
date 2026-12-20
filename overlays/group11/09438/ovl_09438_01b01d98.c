@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "vu0.h"
 
 extern void func_01B03E68(s32, float *);
 extern void func_01B03F38(s32, float *, float *);
@@ -56,11 +57,7 @@ void ovl_09438_01b01d98(P8Task *a0)
     func_01B03E68(0, m);
     func_01B03F38(0, m, work->rot);
 
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&work->matrix[12]), "r"(pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&work->matrix[12], pos);
 
     work->flightFrames--;
     if (work->flightFrames == 10) {

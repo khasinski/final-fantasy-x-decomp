@@ -1,6 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0.h"
 
 extern u8 g_data_540[];
 extern const P8MotCmd g_data_5a0[];
@@ -21,7 +22,7 @@ extern P8PObj *func_ovl_5350(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, floa
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B021B0(TargetMotion_09492 *s)

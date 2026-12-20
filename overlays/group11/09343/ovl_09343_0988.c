@@ -82,11 +82,7 @@ int ovl_09343_0988(void)
     fn_ovl_3208(p + 0x140000, g_ovl_res, g_ovl_dat_0508);
     ctx->attachment = p + 0x140000;
 
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(pos0), "r"(ctx->trans.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(pos0, ctx->trans.f);
     pos0[1] = 0.0f;
 
     ctx = g_ovl_5330;

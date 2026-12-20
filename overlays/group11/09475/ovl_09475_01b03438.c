@@ -27,11 +27,7 @@ void func_01B03438(void) {
         ang += 6.2831855f;
     }
     work->actors[0].yaw = ang;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(work->actors[0].position), "r"(work->origin)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(work->actors[0].position, work->origin);
     work->actors[0].position[1] -= 20.0f;
     work->actors[0].unkE0 = -20.0f;
 }

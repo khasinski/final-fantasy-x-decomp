@@ -4,6 +4,7 @@
 #include "p9_vm.h"
 #include "common.h"
 #include "scene.h"
+#include "vu0.h"
 
 extern u8 D_01B0F660[];
 extern u8 D_01B00440[];
@@ -36,11 +37,7 @@ void func_01B01F80(void)
     {
         float *dst = w->object.trans.f;
         float *src = w->target;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(src)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     w->object.trans.f[1] = w->origin[1] - 10.0f;
     w->object.offset.f[2] = 8.0f;

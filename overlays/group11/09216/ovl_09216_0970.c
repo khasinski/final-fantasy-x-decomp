@@ -181,11 +181,7 @@ void ovl_09216_0db8(OvlCtx_09216_0970 *a0)
         Vec4 *dst = &a0->pos;
         Vec4 *src = (Vec4 *)a0->mat80[3];
         /* DEBT(REG): Keep two in $3 to avoid an extra move. */
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(src)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
         a0->b126 = 2;
     }
 }

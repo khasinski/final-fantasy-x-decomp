@@ -119,11 +119,7 @@ extern void func_01B04320(Vec *, Vec *, int);
 
 static inline void copy_qword(void *dst, void *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, Matrix envMatrix, Matrix texture,
@@ -225,9 +221,9 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     grp = (Group *)((u8 *)sub + sub->group_offset);
     vertices = (Vec *)((u8 *)sub + sub->vertex_offset);
     normals = (Vec *)((u8 *)sub + sub->normal_offset);
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[0]), "r"(model[0]) : "$7", "memory");
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[1]), "r"(model[1]) : "$7", "memory");
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(transform[2]), "r"(row2) : "$7", "memory");
+    MMI_COPY_VEC_A3(transform[0], model[0]);
+    MMI_COPY_VEC_A3(transform[1], model[1]);
+    MMI_COPY_VEC_A3(transform[2], row2);
     transform[3][0] = 0.0f;
     transform[3][1] = 0.0f;
     transform[3][2] = 0.0f;

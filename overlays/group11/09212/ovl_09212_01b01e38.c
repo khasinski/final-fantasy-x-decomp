@@ -57,11 +57,7 @@ done_anim:
         draw = &D_01B012F0;
         draw->matrix = mat0;
         draw->secondMatrix = 0;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(curPos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, curPos);
     }
     tr->valid[tr->head] = 1;
     idx = tr->head;
@@ -86,11 +82,7 @@ done_anim:
         }
         if (tr->valid[prev] != 0) {
             while (1) {
-                __asm__ volatile("lq       $7, 0(%1)\n"
-                                 "sq       $7, 0(%0)"
-                                 :
-                                 : "r"(&p0), "r"(trailPosition(tr, idx))
-                                 : "$7", "memory");
+                MMI_COPY_VEC_A3(&p0, trailPosition(tr, idx));
                 func_002DD038(&diff, &tr->pos[prev], &p0);
                 __asm__ volatile("lqc2     $vf1, 0(%1)\n"
                                  "vmul.xyz $vf1, $vf1, $vf1\n"
@@ -119,11 +111,7 @@ draw_step:
                     draw->color.channel[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
                     if (acc >= segLen) {
-                        __asm__ volatile("lq       $7, 0(%1)\n"
-                                         "sq       $7, 0(%0)"
-                                         :
-                                         : "r"(&interp), "r"(&p0)
-                                         : "$7", "memory");
+                        MMI_COPY_VEC_A3(&interp, &p0);
                     } else {
                         func_002DD998(&interp, &diff, acc / segLen);
                         func_002DD020(&interp, &p0, &interp);

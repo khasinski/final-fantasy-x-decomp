@@ -58,11 +58,7 @@ void func_01B00DB8(void *a0)
         Vec4_09393_0db8 *src = w->unk19E0;
         u8 *dp = (u8 *)&w->unk18F0[0].pos;
         for (i = 0; i < 3; ) {
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(dp), "r"(src)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(dp, src);
             i++;
             src++;
             dp += 0x40;

@@ -9,6 +9,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0.h"
 extern void *D_01B00764;
 extern int D_01B08F88;
 extern int D_01B0904C;
@@ -138,11 +139,7 @@ void func_01B018B8(P9Vm *command)
     if (func_01B05F80(pos, w->target) < 30.0f) {
         float *dst = w->returnPoint;
         SceneEffect *effect;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, pos);
         w->moveFrames = 0x15;
         effect = &w->effect;
         func_01B08E20(effect, D_01B0F660, D_01B00428, 1);

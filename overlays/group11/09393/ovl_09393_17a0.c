@@ -40,17 +40,9 @@ void func_01B017A0(void)
         func_01B045C0(D_01B07AE8, p, 3, D_01B00660[i], r, 0, 0);
         *(float *)(p + 0xC4) = w->unk1A14;
         d0 = p + 0xD0;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(d0), "r"(w->unk1A20)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(d0, w->unk1A20);
         d1 = p + 0xE0;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(d1), "r"(D_01B00610[i])
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(d1, D_01B00610[i]);
         p += 0x130;
     }
 

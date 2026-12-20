@@ -30,11 +30,7 @@ void ovl_09177_0c30(BeamWork *work)
     fn_ovl_17a0(work->target, p0, 5);
     fn_ovl_17a0(-1, p1, 5);
     fn_ovl_40c0(&g_ovl_mgr, &work->projectile, 1, 0, 16, g_ovl_dat_4680, 0.06f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(work->projectile.trans.f), "r"(p0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
     work->projectile.rot.v.y = fn_ovl_1678(0);
     work->projectile.param.chr = fn_ovl_1550(work->target);
     fn_ovl_3848(work->attachment, g_ovl_res, g_ovl_dat_04c8);
@@ -43,11 +39,7 @@ void ovl_09177_0c30(BeamWork *work)
     dx = (p1[0] - p0[0]) / 3.0f;
     dy = (p1[1] - p0[1]) / 3.0f;
     dz = (p1[2] - p0[2]) / 3.0f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(work->control[0].f), "r"(p0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(work->control[0].f, p0);
 
     off[0] = func_002B3DB0(40.0f);
     off[1] = func_002B3DF8(20.0f);
@@ -75,11 +67,7 @@ void ovl_09177_0c30(BeamWork *work)
         vp[2] = p0[2] + (dz + dz) - off[2];
         vp[3] = 1.0f;
     }
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(work->control[3].f), "r"(p1)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(work->control[3].f, p1);
 
     work->t = 0.0f;
     work->dt = 1.0f / 12.0f;

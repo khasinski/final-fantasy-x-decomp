@@ -22,22 +22,14 @@ void func_01B041E0(P8Task *task) {
     if (blk->remaining <= 0) {
         if (blk->mode == 0 && sub->steps > 0) {
             sub->steps--;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(pos), "r"(blk->lastPosition)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(pos, blk->lastPosition);
         } else {
             func_01B09C38(task);
             return;
         }
     } else {
         func_01B04188(blk->mode, pos);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(blk->lastPosition), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(blk->lastPosition, pos);
     }
 
     if (blk->mode == 0) {

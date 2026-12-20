@@ -29,11 +29,7 @@ extern Ctx2D40_09437_2f78 *func_01B0A470(void);
 
 static inline void copy_vec(float *dst, float *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B02F78(void)

@@ -35,11 +35,7 @@ void ovl_09478_01b10040(u8 *a0)
         case 4: {
             u8 *p = func_01B0D958(*(s32 *)(a0 + 288));
             if (*(s8 *)(p + 326) == 0) {
-                __asm__ volatile("lq       $7, 0(%1)\n"
-                                 "sq       $7, 0(%0)"
-                                 :
-                                 : "r"(vC0), "r"(p + 96)
-                                 : "$7", "memory");
+                MMI_COPY_VEC_A3(vC0, p + 96);
             } else {
                 func_002DCE08(vC0, p, p + 96);
             }

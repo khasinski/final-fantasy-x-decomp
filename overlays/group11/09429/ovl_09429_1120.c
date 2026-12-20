@@ -103,9 +103,5 @@ void ovl_09429_1400(P8PObj *obj)
     func_002DD128(m1);
     func_002DD1C8(m1, m1, 1.5707964f);
     func_002DCE38(obj->basis.matrix[0], m0, m1);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(obj->trans.f), "r"(&m0[12])
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(obj->trans.f, &m0[12]);
 }

@@ -1,8 +1,9 @@
 #include "scene.h"
+#include "vu0.h"
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 extern const P8MotCmd D_01B00590[];

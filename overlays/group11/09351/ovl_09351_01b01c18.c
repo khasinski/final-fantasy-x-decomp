@@ -1,6 +1,7 @@
 #include "model_particle_scene.h"
 
 #include "ovl_resident.h"
+#include "vu0.h"
 extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
 extern void func_01B09950(float *, float *, float *);
@@ -36,11 +37,7 @@ void ovl_09351_01b01c18(void)
     rot[2] = 0.0f;
     rot[3] = 0.0f;
 
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(v0), "r"(s3->front)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(v0, s3->front);
     func_01B09950(rot, v0, off);
 
     a = s3->facing[1] - 1.74532926f;
@@ -83,15 +80,7 @@ void ovl_09351_01b01c18(void)
 
     {
         float *pcc0 = s3->bounds.min;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(pcc0), "r"(pmin)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(pcc0, pmin);
     }
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s3->bounds.max), "r"(pmax)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s3->bounds.max, pmax);
 }

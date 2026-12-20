@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ffx/oef2.h"
 #include "p8_types.h"
+#include "vu0.h"
 
 typedef struct {
     u8 pad00[0xC4];
@@ -77,11 +78,7 @@ extern void fn_5fe0(void *, int);
 
 static inline void copy_vec(void *dst, void *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 #define COPY_VEC(dst_ptr, src_ptr) copy_vec((dst_ptr), (src_ptr))

@@ -15,11 +15,7 @@ void func_01B04478(TrailFlight *item, float *rot, s32 idx) {
 
     func_01B09F18(&D_01B0DEB0, sub, D_01B00B58[idx], 0, 0, &D_01B0A4D8, 0.2f);
     dst = &sub->trans;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(item->end)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, item->end);
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];
     sub->param.chr = func_01B073A8(item->target);

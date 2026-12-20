@@ -77,11 +77,7 @@ int func_01B00820(void)
                       (i == 3) ? func_01B03EC0 : func_01B03ED0);
         {
             Vec4 *vp = &ctx->pos;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(vp), "r"(&v0)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(vp, &v0);
         }
         ctx->fC0 = func_002B3DB0(6.2831855f);
         ctx->fC4 = func_002B3DB0(6.2831855f);

@@ -26,8 +26,7 @@ extern void func_01B046E0(int, int);
 static inline void copy_vec(void *dst, void *src)
 {
     /* DEBT(FAKE): Handwritten template uses lq to control the emitted instructions. */
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)"
-                     : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void ovl_09475_choose_triangles(void)

@@ -10,10 +10,6 @@ void func_01B06408(u_long128 *a0, int a1) {
     SceneCamera *c = func_01B02810(0);
     c->useMatrix = 1;
     func_0026BE48(c->transform, -a1 - 0x4000);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&c->transform[3]), "r"(a0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&c->transform[3], a0);
     func_002DCF48(c->transpose, c->transform);
 }

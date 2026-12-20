@@ -23,7 +23,7 @@ extern int func_002DD9F8(RibbonVector *, RibbonVector *, RibbonVector *);
 /* Copy one quadword. */
 static __inline__ void copyQuad(RibbonVector *dst, RibbonVector *src)
 {
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 /* Transform a homogeneous point and divide xyz by its projected w. */

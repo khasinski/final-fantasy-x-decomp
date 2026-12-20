@@ -81,11 +81,7 @@ void ovl_09351_01b056f0(void)
 
         {
             void *dst = model->position;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(dst), "r"(&sp00)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(dst, &sp00);
         }
         model->position[1] -= 2.0f;
         model->arg.value = i;
@@ -144,11 +140,7 @@ void ovl_09351_01b05948(void)
         sp60.f[2] = r;
         func_002DCE08(&sp50, mtx, &sp60);
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(p), "r"(&sp40)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(p, &sp40);
         p->pos[0] += func_002B3DB0(50.0f);
         p->pos[1] = scene->origin[1] - func_002B3DF8(10.0f) + 30.0f - 50.0f;
         p->pos[2] += func_002B3DB0(50.0f);
@@ -181,11 +173,7 @@ void ovl_09351_01b05948(void)
         sp60.f[2] = r;
         func_002DCE08(&sp50, mtx, &sp60);
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(p), "r"(&sp40)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(p, &sp40);
         p->pos[0] += func_002B3DB0(50.0f);
         p->pos[1] = scene->origin[1] - func_002B3DF8(10.0f) + 30.0f - 50.0f;
         p->pos[2] += func_002B3DB0(50.0f);

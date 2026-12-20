@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0.h"
 extern ParticleScene9351 *D_01B0E828;
 extern ParticleModel D_01B0D700;
 extern struct {
@@ -71,11 +72,7 @@ void func_01B04F20(void) {
         /* DEBT(ORDER): Keep model->update store before model->position address setup. */
         __asm__("");
         position = model->position;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(position), "r"(effect->origin)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(position, effect->origin);
         v1_tmp = 2;
         emitter->phase = (s32)v1_tmp;
     }

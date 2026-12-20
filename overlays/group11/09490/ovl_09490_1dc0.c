@@ -26,11 +26,7 @@ void func_01B01E90(TrailFlight *obj, float *vec, s32 idx) {
     P8PObj *elem = &obj->impact;
 
     func_01B07360(&D_01B0B2D0, elem, D_01B00948[idx], 0, 0, func_01B07978, 0.2f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(elem->trans.f), "r"(obj->end)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(elem->trans.f, obj->end);
     /* EE GCC allocates the object and impact pointers differently for named lanes. */
     *elem->rot.f = vec[0];
     *(elem->rot.f + 1) = vec[1];

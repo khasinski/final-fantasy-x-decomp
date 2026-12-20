@@ -39,11 +39,7 @@ extern void fn_ovl_4b80(void *, void *, void *);
 
 static inline void copy_vec(float *dst, float *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 int ovl_09290_0a50(void)
@@ -84,11 +80,7 @@ int ovl_09290_0a50(void)
     ctx->trans.f[1] -= 45.0f;
     arc = &g_ovl_5110;
     arc_p1 = arc->p1;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(arc_p1), "r"(ctx->trans.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(arc_p1, ctx->trans.f);
     ctx++;
     fn_ovl_1428(0, arc->p0, 2);
     {
@@ -101,11 +93,7 @@ int ovl_09290_0a50(void)
 
         fn_ovl_3d48(mgr, ctx, 0.19f, 1, 16, 20, g_ovl_dat_42e8);
         fn_ovl_1428(0, pos2, 0);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(pos2), "r"(arc_p1)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(pos2, arc_p1);
     }
     p += 0x140040;
     fn_ovl_34d0(p, res, g_ovl_dat_05d8);

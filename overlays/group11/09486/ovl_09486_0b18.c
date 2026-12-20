@@ -79,11 +79,7 @@ s32 ovl_09486_0b18(void)
     ang = func_01B01198(-1);
     ctx = D_01B04A40;
     delay = 0;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&v1), "r"(&v0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&v1, &v0);
     n = D_01B00824.w0C;
     for (i = 0; i < n; i++) {
         float s;
@@ -92,11 +88,7 @@ s32 ovl_09486_0b18(void)
 
         s = (func_002B3DF8(0.2f) + 1.0f) * 0.27f;
         func_01B03BE0(mgr, ctx, 0, delay, s, 30, D_01B04180);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&ctx->trans), "r"(&v1)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&ctx->trans, &v1);
         ctx->rot.v.y = ang;
         off = (i << 6) + 0x140000;
         q = p + off;
@@ -105,11 +97,7 @@ s32 ovl_09486_0b18(void)
         ctx++;
 
         func_01B03BE0(mgr, ctx, 1, delay, s, 0, 0);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&ctx->trans), "r"(&v1)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&ctx->trans, &v1);
         ctx->rot.v.y = ang;
         delay += 75;
         ctx++;

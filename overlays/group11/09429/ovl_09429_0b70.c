@@ -10,11 +10,7 @@
 #include "externs.h"
 static inline void copy_vec(void *dst, void *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 typedef struct {

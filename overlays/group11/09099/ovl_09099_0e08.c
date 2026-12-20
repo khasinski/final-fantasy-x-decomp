@@ -77,17 +77,9 @@ void ovl_09099_0e08(void)
     func_002DD128(mat);
     func_002DD318(mat, mat, v70[1]);
 
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(v50), "r"(v40)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(v50, v40);
     dst = g_5800[0];
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(v40)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, v40);
     dst[3] = ovl_1488(0);
 
     src = (found == 0) ? g_4b0[0] : g_500[0];
@@ -103,11 +95,7 @@ void ovl_09099_0e08(void)
                          : "memory");
         ovl_4c00(v70, v50, dst);
         dst[3] = v70[1];
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(v50), "r"(dst)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(v50, dst);
     }
 
     g_5900 = 0.0f;

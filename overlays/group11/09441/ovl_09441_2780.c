@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0.h"
 extern u8 D_01B00598[];
 extern s32 D_01B093BC;
 
@@ -61,11 +62,7 @@ void func_01B02780(void) {
             func_01B05C48(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, func_01B02750);
             {
                 float *d = object->trans.f;
-                __asm__ volatile("lq       $7, 0(%1)\n"
-                                 "sq       $7, 0(%0)"
-                                 :
-                                 : "r"(d), "r"(v)
-                                 : "$7", "memory");
+                MMI_COPY_VEC_A3(d, v);
             }
             object->trans.v.y -= 1.0f;
             object->rot.v.y = base->targetYaw;

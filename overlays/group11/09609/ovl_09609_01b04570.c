@@ -30,11 +30,7 @@ void func_01B04570(P8Task *task) {
         p280 = item->angles;
         func_01B04188(blk->mode, pos);
         func_01B06FA8(p280, pos, 0x80);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(item->moving.trans.f), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(item->moving.trans.f, pos);
         if (item->remaining == 0) {
             s32 mode;
             func_01B04478(item, p280, blk->mode);
@@ -54,11 +50,7 @@ void func_01B04570(P8Task *task) {
             return;
         }
         sub->steps--;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(pos), "r"(item->end)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(pos, item->end);
     }
 
     if (blk->mode == 0) {

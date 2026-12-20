@@ -13,11 +13,7 @@ extern void func_01B0AD78(ColorTrack *, s32);
 extern void func_01B0BAA0(Burst *, s32);
 
 static inline void copy_vec(void *dst, void *src) {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B04640(void) {
@@ -49,11 +45,7 @@ void func_01B04640(void) {
 
     s2++;
     func_01B076C8(&D_01B0BF48, s2, 0, 0, 0, 0, 0.00035f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s2->trans.f), "r"(s3->emissionPosition.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s2->trans.f, s3->emissionPosition.f);
     ang2 = s3->heading + -0.7853982f;
     if (ang2 > 3.1415927f) {
         ang2 -= 6.2831855f;
@@ -67,11 +59,7 @@ void func_01B04640(void) {
 
     if (s3->restorePose == 1) {
         func_01B06598(-1, s3->transforms[0].r, s3->poses[0].rotation.f);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(s3->poses[0].position.f), "r"(s3->restorePosition.f)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(s3->poses[0].position.f, s3->restorePosition.f);
     }
 
     func_01B06018(2, s3->transforms[2].r);
@@ -80,11 +68,7 @@ void func_01B04640(void) {
     __asm__ volatile("lq $7, 0(%1)" : : "r"(s3->poses[2].position.f), "r"(s3->poses[0].position.f) : "$7", "memory");
     __asm__ volatile("sq $7, 0(%0)" : : "r"(s3->poses[2].position.f) : "memory");
     func_01B06598(2, s3->transforms[2].r, s3->poses[2].rotation.f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s3->transforms[2].r[3].f), "r"(s3->poses[2].position.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s3->transforms[2].r[3].f, s3->poses[2].position.f);
     func_01B05E98(2, 1);
 
     {

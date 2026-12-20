@@ -5,6 +5,7 @@
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
+#include "vu0.h"
 
 void MsSEP3Dinit(void) {
     D_00662FF0 = 0;
@@ -88,11 +89,7 @@ int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
             found->h4 = 0;
             found->h6 = 0;
             if (mode == 0 && pos != 0) {
-                __asm__ volatile("lq       $8, 0(%1)\n"
-                                 "sq       $8, 0(%0)"
-                                 :
-                                 : "r"(found->pos), "r"(pos)
-                                 : "$8", "memory");
+                MMI_COPY_VEC_T0(found->pos, pos);
             } else {
                 func_001E1F58(mode, id, found->pos);
             }

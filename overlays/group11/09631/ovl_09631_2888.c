@@ -27,11 +27,7 @@ void func_01B02888(void)
     func_01B06268(D_01B0A0B8, s1, 3, 0, 0, 0, 0.8f);
     {
         u8 *dst = s3 + 0x460;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(s2)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s1 + 0xC4) = scene->set.yaw;
     *(float *)(s3 + 0xA40) = 0.0f;

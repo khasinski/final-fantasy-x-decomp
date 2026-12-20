@@ -1,5 +1,6 @@
 #include "scene.h"
 #include "externs.h"
+#include "vu0.h"
 
 extern const P8MotCmd g_data_620[];
 extern const P8MotCmd g_data_630[];
@@ -10,7 +11,7 @@ extern void func_ovl_4418(int, P8Motion *, const P8MotCmd *);
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B02358(TargetMotion_09492 *s)

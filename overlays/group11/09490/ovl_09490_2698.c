@@ -18,11 +18,7 @@ void func_01B02698(void) {
 
     for (i = 0; i < count; i++, item++) {
         P8Task *task;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(item->start), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(item->start, pos);
         func_01B04A88(i, item->end, 4);
         func_01B080C8(item->angles, item->start, item->end);
         item->remaining = (s32)(func_01B08270(item->start, item->end) * 0.125f);
@@ -31,11 +27,7 @@ void func_01B02698(void) {
         }
         item->duration = item->remaining;
         func_01B02658(item, blk->mode);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(item->moving.rot.f), "r"(item->angles)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->target = i;
         task = func_01B07000(&D_01B02510);
         task->arg.work = item;

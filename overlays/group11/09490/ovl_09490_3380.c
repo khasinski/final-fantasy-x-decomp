@@ -12,11 +12,7 @@ void func_01B03398(void) {
 
     d = &D_01B0B2D0;
     func_01B07360(d, w, 6, 0, 0, 0, 0.4f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&w->trans), "r"(&s->origin)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
     w->offset.v.z = -5.0f;
 

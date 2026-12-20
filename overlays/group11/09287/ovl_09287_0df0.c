@@ -41,17 +41,9 @@ void ovl_09287_0df0(void)
             return;
         }
         if ((i & 1) == 0) {
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&v00), "r"(&v10)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&v00, &v10);
         } else {
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&v00), "r"(&v20)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&v00, &v20);
         }
         func_01B053A8(s0, *func_01B04570(D_01B069F8, 1));
         s0->position[0] = v00.x + func_002B3DB0(5.0f);
@@ -79,17 +71,9 @@ void ovl_09287_0df0(void)
             return;
         }
         if ((i & 1) == 0) {
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&v00), "r"(&v10)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&v00, &v10);
         } else {
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&v00), "r"(&v20)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&v00, &v20);
         }
         func_01B053A8(s0, *func_01B04570(D_01B069F8, 0));
         s0->position[0] = v00.x + func_002B3DB0(5.0f);

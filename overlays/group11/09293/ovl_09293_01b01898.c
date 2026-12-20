@@ -84,21 +84,13 @@ int func_01B01898(void)
 
     p = &D_01B07760[0];
     func_01B050E0(&D_01B08190, p, 3, 10, -1, 0, 0.06f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(p->trans.f), "r"(v00)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &D_01B07760[1];
     func_01B050E0(&D_01B08190, p, 3, 35, -1, 0, 0.06f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(p->trans.f), "r"(v00)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
@@ -108,33 +100,21 @@ int func_01B01898(void)
 
     p = &D_01B07760[3];
     func_01B050E0(&D_01B08190, p, 4, 118, -1, 0, 0.03f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(p->trans.f), "r"(v00)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 10.0f;
     p->offset.v.z -= 20.0f;
 
     p = &D_01B07760[4];
     func_01B050E0(&D_01B08190, p, 5, 168, -1, 0, 0.52f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(p->trans.f), "r"(v00)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 20.0f;
     p->offset.v.z -= 5.0f;
 
     p = &D_01B07760[5];
     func_01B050E0(&D_01B08190, p, 2, 208, 0, D_01B02140, 0.32f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(p->trans.f), "r"(v00)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 12.0f;
     p->offset.v.z -= 7.0f;

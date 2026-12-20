@@ -1,5 +1,6 @@
 #include "scene.h"
 #include "externs.h"
+#include "vu0.h"
 
 
 extern void func_01B01B70(TargetMotion_09492 *);
@@ -16,7 +17,7 @@ extern void func_01B04A40(void *, int, void *, int);
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B023E8(P9Vm *a0)

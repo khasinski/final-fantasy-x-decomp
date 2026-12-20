@@ -26,11 +26,7 @@ void func_01B04790(void) {
         u8 id = work->current->targets[i];
         P8Task *task;
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(item->start), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(item->start, pos);
         func_01B075F8(id, item->end, 4);
         func_01B0ADC0(item->angles, item->start, item->end);
         item->remaining = (s32)(func_01B0AF68(item->start, item->end) / 6.0f);
@@ -42,11 +38,7 @@ void func_01B04790(void) {
             func_01B042D8(&item->trail);
         }
         func_01B04750(item, blk->mode);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(item->moving.rot.f), "r"(item->angles)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->unk51C = i;
         item->target = id;
         task = func_01B09BB8(&D_01B04570);

@@ -15,19 +15,11 @@ void func_01B03C08(void) {
     P8Vec *s2;
 
     func_01B076C8(&D_01B0BF48, s1, 2, 0, 0, 0, 0.2f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s1->trans.f), "r"(s0->restorePosition.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s1->trans.f, s0->restorePosition.f);
     *(s1->rot.f + 1) = s0->heading;
     *(s1->trans.f + 1) -= 120.0f;
     s3 = s0->poses[0].position.f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s3), "r"(s0->restorePosition.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s3, s0->restorePosition.f);
     s2 = s0->transforms[1].r;
     s0->poses[0].position.v.y -= 100.0f;
     func_01B06018(1, s2);
@@ -36,9 +28,5 @@ void func_01B03C08(void) {
     __asm__ volatile("lq $7, 0(%1)" : : "r"(s0->poses[1].position.f), "r"(s3) : "$7", "memory");
     __asm__ volatile("sq $7, 0(%0)" : : "r"(s0->poses[1].position.f) : "memory");
     func_01B06598(1, s2, s0->poses[1].rotation.f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(s0->transforms[1].r[3].f), "r"(s0->poses[1].position.f)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(s0->transforms[1].r[3].f, s0->poses[1].position.f);
 }

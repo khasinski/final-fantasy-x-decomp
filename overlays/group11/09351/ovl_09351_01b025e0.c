@@ -1,5 +1,6 @@
 #include "model_particle_scene.h"
 #include "ovl_resident.h"
+#include "vu0.h"
 
 extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0DF50;
@@ -64,11 +65,7 @@ void func_01B026F8(void)
     ParticleModel *o = &D_01B0DF50;
 
     func_01B08B18(D_01B0D6B8, o, 7, 0, 0, 0, 0.12f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(o->position), "r"(s->front)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(o->position, s->front);
     o->heading = s->heading;
     o->position[1] -= 1.0f;
 }

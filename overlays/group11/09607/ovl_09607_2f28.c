@@ -30,19 +30,11 @@ void func_01B02F28(void) {
     scene->facing[2] = 0;
 
     func_01B061C0(-1, scene->transform, scene->facing);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(scene->source), "r"(scene->offsetPoint)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(scene->source, scene->offsetPoint);
 
     model = &scene->burstModel;
     func_01B072F0(D_01B0BB70, model, 6, 17, 0, 0, 0.12f);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(scene->burstModel.position), "r"(scene->offsetPoint)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(scene->burstModel.position, scene->offsetPoint);
     model->heading = scene->facing[1];
     model->position[1] -= 1.0f;
     model->scale[0] = 10.0f;

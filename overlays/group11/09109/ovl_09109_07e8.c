@@ -50,11 +50,7 @@ void ovl_09109_07e8(void)
                 break;
             }
             fn_4438(&s->animation, func_002B49A0(g_b410, 9, 0));
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&s->pos), "r"(&pos)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&s->pos, &pos);
             s->pos[0] += func_002B3DB0(1.0f);
             s->pos[2] += func_002B3DB0(1.0f);
             s->velocity[0] = func_002B3DB0(0.25f) + func_002B3DB0(0.25f);

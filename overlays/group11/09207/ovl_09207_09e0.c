@@ -45,11 +45,7 @@ void ovl_09207_0eb0(P8PObj *a0);
 
 static inline void copy_vec(P8Vec *dst, P8Vec *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 int ovl_09207_09e0(void)
@@ -85,11 +81,7 @@ int ovl_09207_09e0(void)
     ctx->on_tick = ovl_09207_0eb0;
     pos1p = &pos1;
     ctx->trans.v.y -= 150.0f;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(pos1p), "r"(&ctx->trans)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(pos1p, &ctx->trans);
 
     ctx = &D_01B05D10[0];
     func_01B03BF8(mgr, ctx, 0.06f, 0, 16, 0, D_01B04198);

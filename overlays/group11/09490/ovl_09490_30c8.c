@@ -30,11 +30,7 @@ void func_01B030C8(P9Vm *arg0) {
     }
 
     if (sub->mode == 0) {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&v0), "r"(&s->origin)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&v0, &s->origin);
     } else {
         func_01B03E00(v0.f);
     }
@@ -56,11 +52,7 @@ void func_01B030C8(P9Vm *arg0) {
     }
 
     positionPtr = &obj->position;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(positionPtr), "r"(&v0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(positionPtr, &v0);
 
     destinationPtr = &obj->motion.destination;
     func_01B04A88(0, &destinationPtr->x, 4);

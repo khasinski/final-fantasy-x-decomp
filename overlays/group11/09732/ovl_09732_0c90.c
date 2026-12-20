@@ -39,11 +39,7 @@ P8PObj *ovl_09732_0c90(int idx)
 
     ovl_3bc0(g_7818, ctx, e->w18, 0, e->f10, 0, 0);
     dst = &ctx->trans;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(&e->pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, &e->pos);
     ctx->rot.v.y = e->f14;
     return ctx;
 }

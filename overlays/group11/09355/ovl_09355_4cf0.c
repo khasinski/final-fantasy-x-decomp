@@ -1,6 +1,7 @@
 #include "p8_character_path.h"
 
 #include "ovl_resident.h"
+#include "vu0.h"
 extern int func_001B6BB0(int, P8Point *);
 
 extern int func_01B00DF8(int);
@@ -14,11 +15,7 @@ void ovl_09355_4e78(P8Task *a0);
 
 static inline void copy_vec(P8Point *dst, P8Point *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12, float f13, float f14)

@@ -40,11 +40,7 @@ void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
     }
     {
         P9Vec *dst = ShapeTrailSample(tr, tr->head);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(curPos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, curPos);
     }
 
     remain = 32;
@@ -58,11 +54,7 @@ void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
                 prev = 31;
             }
             acc -= segLen;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&p0), "r"(ShapeTrailSample(tr, idx))
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
             func_002DD038(&diff, &tr->position[prev], &p0);
             __asm__ volatile("lqc2     $vf1, 0(%1)\n"
                              "vmul.xyz $vf1, $vf1, $vf1\n"
@@ -94,11 +86,7 @@ void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
         draw->color.channel[3] = (tr->endColor.rgba[3] * i + tr->startColor.rgba[3] * (tr->steps - i)) / tr->steps;
 
         if (acc >= segLen) {
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(&interp), "r"(&p0)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(&interp, &p0);
         } else {
             func_002DD998(&interp, &diff, acc / segLen);
             func_002DD020(&interp, &p0, &interp);

@@ -8,6 +8,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0.h"
 extern void *D_01B00974;
 extern void *D_01B0A2C8;
 extern u8 *D_01B0A23C;
@@ -147,11 +148,7 @@ void func_01B01AF8(void)
         {
             float *dst = s1->trans.f;
             float *src = w->origin;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(dst), "r"(src)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(dst, src);
         }
         s1->trans.f[1] -= 14.8f;
         s1->offset.f[0] = 0.5f;
@@ -241,11 +238,7 @@ void func_01B01E60(void)
     {
         float *dst = s0->trans.f;
         float *src = w->origin;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dst), "r"(src)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     s0->trans.f[1] -= 0.5f;
     s0->offset.f[2] = -20.0f;
@@ -299,22 +292,14 @@ void func_01B01FF0(PathTask *arg)
                 func_01B06EE0(path->moving.rot.f, path->moving.trans.f, pos);
             }
         }
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(path->moving.trans.f), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(path->moving.trans.f, pos);
     } else {
         if (path->intensity < 2) {
             func_01B05ED0(arg);
             return;
         }
         path->intensity -= 2;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(pos), "r"(path->moving.trans.f)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(pos, path->moving.trans.f);
     }
     if (path->spline.mode == 2) {
         func_002DD128(m);
@@ -344,11 +329,7 @@ void func_01B01FF0(PathTask *arg)
         impact->rot.f[1] = path->moving.rot.f[1];
         {
             float *dst = path->impact.trans.f;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(dst), "r"(pos)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(dst, pos);
         }
         if (path->spline.mode != 2) {
             func_01B05ED0(arg);

@@ -20,11 +20,7 @@ void func_01B02830(void) {
     func_01B07360(&D_01B0B2D0, w, 0x10, 0, 0, 0, 0.5f);
     dst = &w->trans;
     src = &s->origin;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
     hi = (u8 *)s + 0x8000;
     *(w->rot.f + 1) = *(float *)(hi + (offsetof(TrailScene, yaw) - 0x8000));
     *(s32 *)(hi + (offsetof(TrailScene, bounce.mode) - 0x8000)) = 0;
@@ -37,11 +33,7 @@ void func_01B028B0(BounceFlight *arg0, float *arg1) {
     idx = func_001C00A0(func_01B04838(-1)) - 0x4029;
     w = &arg0->impact;
     func_01B07360(&D_01B0B2D0, w, D_01B00B20[idx], 0, 0, D_01B07978, D_01B00B38[idx]);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&w->trans), "r"(&arg0->motion.destination)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];
     w->param.chr = func_01B04838(arg0->target);
@@ -68,11 +60,7 @@ void func_01B02970(P8Task *arg0) {
     }
 
     pos = &obj->position;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&prev), "r"(pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&prev, pos);
 
     vel = &obj->velocity;
     obj->velocity.y += 0.4f;
@@ -113,11 +101,7 @@ void func_01B02970(P8Task *arg0) {
             }
         }
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(vel), "r"(&obj->motion.rebound)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(vel, &obj->motion.rebound);
 
         if (obj->motion.rebound.y > 0.0f) {
             t = obj->position.y - floorY;
@@ -224,21 +208,13 @@ void func_01B02CD0(P8Task *arg0) {
         float len;
 
         func_01B028B0(obj, &anglesPtr->x);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(v260), "r"(&pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(v260, &pos);
 
         zero.x = 0.0f;
         zero.y = 0.0f;
         zero.z = 0.0f;
         zero.w = 1.0f;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&obj->velocity), "r"(&zero)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&obj->velocity, &zero);
 
         pos.x = func_002B3DB0(1.0f);
         pos.y = -(func_002B3DB0(1.0f) + 3.0f);
@@ -258,18 +234,10 @@ void func_01B02CD0(P8Task *arg0) {
         pos.y = 0.0f;
         pos.z = -0.7f;
         pos.w = 1.0f;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&obj->direction), "r"(&zero)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&obj->direction, &zero);
         func_01B081D0(&rot, &obj->direction, &pos);
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(v270), "r"(&obj->velocity)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(v270, &obj->velocity);
 
         __asm__ volatile("lqc2     $vf1, 0(%1)\n"
                          "vmul.xyz $vf1, $vf1, $vf1\n"

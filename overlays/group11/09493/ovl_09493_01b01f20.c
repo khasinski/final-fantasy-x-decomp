@@ -114,11 +114,7 @@ void func_01B01F20(void) {
     obj = &work->objs[idx];
     func_01B05018(D_01B08D60, obj, idx, 0, 0, 0, 0.3f);
     obj->rot.v.y = work->unkFB4;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(obj->trans.f), "r"(work->vecFC0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(obj->trans.f, work->vecFC0);
     obj->trans.f[1] -= 0.5f;
 
     func_01B047A0(work->unk56D0, D_01B0F3A0, tbl);
@@ -158,11 +154,7 @@ void func_01B01F20(void) {
         /* DEBT(REG): Keep duration in a1 for the frame counters. */
         register s32 dur __asm__("$5");
         func_01B02C48(i, item->mat40);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(item->vA0), "r"(item->v70)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(item->vA0, item->v70);
         func_01B03968(i, item->mat40);
         dur = func_002EFD78() % 6 + 45;
         item->unkD0 = dur;

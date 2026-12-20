@@ -1,20 +1,13 @@
 #include "particle_part_scene.h"
+#include "vu0.h"
 
 static inline void copy_vec(void *dst, void *src) {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 static inline void copy_vec_v1(void *dst, void *src) {
     void *d = dst;
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(d), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(d, src);
 }
 
 extern PartScene9348 *D_01B0AB88;

@@ -42,18 +42,10 @@ void ovl_09329_0df0(Work2A0_09329 *s2)
             s2->pos.z -= s2->vz * t;
         }
         s2->pos.y = 0.0f;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&s2->pos260), "r"(&s2->pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&s2->pos260, &s2->pos);
         obj = &D_01B062E0[s2->idx294];
         func_01B03F88(D_01B07358, obj, 2, 0, 0, 0, 0.1f);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&obj->vecD0), "r"(&s2->pos260)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&obj->vecD0, &s2->pos260);
         s2->cb280 = 0;
         func_01B010B8(s2);
     }

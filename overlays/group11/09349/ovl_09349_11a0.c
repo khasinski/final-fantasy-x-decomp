@@ -26,11 +26,7 @@ void ovl_09349_11a0(Ovl09349Obj_11a0 *obj)
             break;
         }
         fn_ovl_53d8(&part->animation, *fn_ovl_45a0(g_ovl_mgr, 3));
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(part), "r"(pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(part, pos);
         part->pos[0] += func_002B3DB0(4.0f);
         part->pos[1] += func_002B3DB0(4.0f);
         part->pos[2] += func_002B3DB0(4.0f);

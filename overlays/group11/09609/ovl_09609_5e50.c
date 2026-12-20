@@ -43,11 +43,7 @@ void func_01B05E50(P8Task *arg0) {
     pos.w = 1.0f;
 
     func_01B06FA8(&obj->angles, &pos, 0x80);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(&obj->moving.trans.v), "r"(&pos)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(&obj->moving.trans.v, &pos);
 
     if (obj->remaining <= 0) {
         P8PObj *w;
@@ -65,11 +61,7 @@ void func_01B05E50(P8Task *arg0) {
 
         w = &obj->impact;
         func_01B09F18(&D_01B0DEB0, w, type, 0, 0, 0, 0.4f);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&obj->impact.trans.v), "r"(p270)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&obj->impact.trans.v, p270);
         w->rot.v.y = s->yaw;
         w->trans.v.y -= 0.5f;
         func_01B0A388(&D_01B0DEB0, &obj->moving);
@@ -144,11 +136,7 @@ void func_01B060C0(void) {
         func_01B09F18(&D_01B0DEB0, &obj->moving, 0x27, 0, 0, 0, 0.08f);
         {
             P8Vec *c0 = &obj->moving.rot;
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"(c0), "r"(&obj->angles)
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3(c0, &obj->angles);
         }
         obj->target = i;
         task = func_01B09BB8(func_01B05E50);
