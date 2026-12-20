@@ -20,7 +20,7 @@ static __inline__ void copy_last_position(P8PObj *part, float *src)
     float *rs = src;
     __asm__ volatile("lq $7, 0(%0)" : : "r"(rs) : "$7", "memory");
     /* DEBT(ORDER): Consume the source before storing the last position. */
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(part->trans.f) : "memory");
+    MMI_COPY_SQ_A3(part->trans.f);
 }
 
 extern PartScene9348 *D_01B0AB88;

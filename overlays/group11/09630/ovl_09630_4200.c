@@ -55,10 +55,10 @@ void func_01B04380(void) {
     P8Task *s0;
 
     func_01B07B38(&D_01B0BF48, &s1->objects[3]);
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s1->mesh.modelRotation), "r"(s1->poses[0].rotation.f) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s1->mesh.modelRotation) : "memory");
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s1->mesh.modelPosition), "r"(s1->poses[0].position.f) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s1->mesh.modelPosition) : "memory");
+    MMI_COPY_LQ_A3(s1->mesh.modelRotation, s1->poses[0].rotation.f);
+    MMI_COPY_SQ_A3(s1->mesh.modelRotation);
+    MMI_COPY_LQ_A3(s1->mesh.modelPosition, s1->poses[0].position.f);
+    MMI_COPY_SQ_A3(s1->mesh.modelPosition);
     sp0[0] = 0.0f;
     sp0[1] = -16.0f;
     sp0[2] = -2.0f;

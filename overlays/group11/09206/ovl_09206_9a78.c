@@ -33,10 +33,10 @@ void func_01B09A78(P9Camera *a0)
         int cam;
 
         if (a0->useTransform == 0) {
-            __asm__ volatile("lq $7, 0(%1)" : : "r"(&v0), "r"(&a0->ref1) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(&v0) : "memory");
-            __asm__ volatile("lq $7, 0(%1)" : : "r"(&v1), "r"(&a0->ref0) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(&v1) : "memory");
+            MMI_COPY_LQ_A3(&v0, &a0->ref1);
+            MMI_COPY_SQ_A3(&v0);
+            MMI_COPY_LQ_A3(&v1, &a0->ref0);
+            MMI_COPY_SQ_A3(&v1);
         } else {
             func_002DCE08(&v0, a0, &a0->ref1);
             func_002DCE08(&v1, a0, &a0->ref0);

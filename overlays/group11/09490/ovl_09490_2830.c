@@ -64,13 +64,7 @@ void func_01B02970(P8Task *arg0) {
 
     vel = &obj->velocity;
     obj->velocity.y += 0.4f;
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(pos), "r"(vel)
-                     : "memory");
+    VU0_ADD_XYZ_INPLACE(pos, vel);
 
     floorY = s->origin.v.y - 2.0f;
     if (obj->position.y >= floorY) {
@@ -111,18 +105,7 @@ void func_01B02970(P8Task *arg0) {
         }
         obj->position.y = floorY;
 
-        __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                         "vmul.xyz $vf1, $vf1, $vf1\n"
-                         "vaddy.x  $vf1, $vf1, $vf1\n"
-                         "vaddz.x  $vf1, $vf1, $vf1\n"
-                         "vsqrt    Q, $vf1x\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf1, $vf0, Q\n"
-                         "qmfc2    $7, $vf1\n"
-                         "mtc1     $7, %0"
-                         : "=f"(len)
-                         : "r"(vel)
-                         : "$7", "memory");
+        VU0_LENGTH_XYZ_A3(len, vel);
 
         {
             t = len / obj->motion.rebound.w;
@@ -239,18 +222,7 @@ void func_01B02CD0(P8Task *arg0) {
 
         MMI_COPY_VEC_A3(v270, &obj->velocity);
 
-        __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                         "vmul.xyz $vf1, $vf1, $vf1\n"
-                         "vaddy.x  $vf1, $vf1, $vf1\n"
-                         "vaddz.x  $vf1, $vf1, $vf1\n"
-                         "vsqrt    Q, $vf1x\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf1, $vf0, Q\n"
-                         "qmfc2    $7, $vf1\n"
-                         "mtc1     $7, %0"
-                         : "=f"(len)
-                         : "r"(&obj->velocity)
-                         : "$7", "memory");
+        VU0_LENGTH_XYZ_A3(len, &obj->velocity);
         obj->motion.rebound.w = len;
 
         obj->angularVelocity.x = (func_002B3DB0(0.1f) + 0.05f) * 3.1415927f;

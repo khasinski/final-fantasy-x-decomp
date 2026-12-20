@@ -1,4 +1,5 @@
 #include "three_pass_mesh_state.h"
+#include "vu0.h"
 
 typedef struct {
     float x, y, z, w;
@@ -7,7 +8,7 @@ typedef struct {
 static __inline__ void copy_vec(void *dst, const void *src)
 {
     __asm__ volatile("lq $7, 0(%0)" : : "r"(src), "r"(dst) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_SQ_A3(dst);
 }
 
 typedef struct {

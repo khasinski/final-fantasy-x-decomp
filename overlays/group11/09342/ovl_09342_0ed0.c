@@ -57,22 +57,10 @@ void ovl_09342_0fb0(P8Task *a0)
     if (e->motion.done == 0 && func_01B03040(&e->motion) == 1) {
         func_01B02900(e->motion.slot, 2);
     }
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1xyz, $vf1xyz, $vf2xyz\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(&e->velocity), "r"(&e->acceleration)
-                     : "memory");
+    VU0_ADD_XYZ_INPLACE(&e->velocity, &e->acceleration);
 
     func_01B015A0(e->target, &v00, 0);
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1xyz, $vf1xyz, $vf2xyz\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(&v00), "r"(&e->velocity)
-                     : "memory");
+    VU0_ADD_XYZ_INPLACE(&v00, &e->velocity);
     func_01B016D0(e->target, &v00);
 
     if (e->remaining > 0) {

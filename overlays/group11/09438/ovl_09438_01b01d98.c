@@ -45,13 +45,7 @@ void ovl_09438_01b01d98(P8Task *a0)
     }
 
     pos = work->pos;
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(pos), "r"(vel)
-                     : "memory");
+    VU0_ADD_XYZ_INPLACE(pos, vel);
 
     m = work->matrix;
     func_01B03E68(0, m);

@@ -10,18 +10,7 @@ extern void fn_5938(P8Task *);
 static inline float vu0_vec3_len(float *v)
 {
     float f;
-    __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                     "vmul.xyz $vf1, $vf1, $vf1\n"
-                     "vaddy.x  $vf1, $vf1, $vf1y\n"
-                     "vaddz.x  $vf1, $vf1, $vf1z\n"
-                     "vsqrt    Q, $vf1x\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf1, $vf0, Q\n"
-                     "qmfc2    $7, $vf1\n"
-                     "mtc1     $7, %0"
-                     : "=f"(f)
-                     : "r"(v)
-                     : "$7", "memory");
+    VU0_LENGTH_XYZ_A3(f, v);
     return f;
 }
 

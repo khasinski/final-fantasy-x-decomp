@@ -23,8 +23,8 @@ void func_01B00D40(float *a0, void *a1, void *a2)
         float *position = segment->position;
         AnimatedTrail *trail = &segment->trail;
         func_01B054D0(&segment->player, segmentData);
-        __asm__ volatile("lq $7, 0(%1)" : : "r"(position), "r"(a0) : "$7", "memory");
-        __asm__ volatile("sq $7, 0(%0)" : : "r"(position) : "memory");
+        MMI_COPY_LQ_A3(position, a0);
+        MMI_COPY_SQ_A3(position);
         segment->color.rgba[0] = 0x80;
         segment->color.rgba[1] = 0x80;
         segment->color.rgba[2] = 0x80;
@@ -46,8 +46,8 @@ void func_01B00D40(float *a0, void *a1, void *a2)
 
     func_002DD128(beam->transform);
     func_01B05060(beam->transform, a2);
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(beam->origin), "r"(a0) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(beam->origin) : "memory");
+    MMI_COPY_LQ_A3(beam->origin, a0);
+    MMI_COPY_SQ_A3(beam->origin);
     beam->start[0] = 0.0f;
     beam->start[1] = 0.0f;
     beam->start[2] = 0.0f;

@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src) {
 /* DEBT(FAKE): This copy loads the center into $7 before preparing the stack destination. */
 #define copy_vec_r(dst, src) { \
     __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory"); \
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory"); \
+    MMI_COPY_SQ_A3(dst); \
 }
 
 extern void func_01B03458(s32, float *);

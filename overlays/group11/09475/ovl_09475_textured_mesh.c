@@ -74,8 +74,8 @@ extern void func_01B00CA8(Vec *, Vec *, int);
 
 static inline void copy_qword(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_SQ_A3(dst);
 }
 
 void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix texture, u64 tex0, int alpha)

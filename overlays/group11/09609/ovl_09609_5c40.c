@@ -29,7 +29,7 @@ void func_01B05D38(void) {
     P8PObj *w = &s->objects[16];
 
     func_01B09F18(&D_01B0DEB0, w, 0x10, 0, 0, 0, 0.2f);
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(&w->trans), "r"(&s->origin) : "$7", "memory");
+    MMI_COPY_LQ_A3(&w->trans, &s->origin);
     /* DEBT(ORDER): Keep the origin address live through the particle store. */
     __asm__ volatile("sq $7, 0(%0)" : : "r"(&w->trans), "r"(&s->origin) : "memory");
     w->rot.v.y = s->yaw;

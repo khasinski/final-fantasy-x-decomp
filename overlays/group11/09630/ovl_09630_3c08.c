@@ -23,10 +23,10 @@ void func_01B03C08(void) {
     s2 = s0->transforms[1].r;
     s0->poses[0].position.v.y -= 100.0f;
     func_01B06018(1, s2);
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s0->poses[1].rotation.f), "r"(s0->poses[0].rotation.f) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s0->poses[1].rotation.f) : "memory");
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s0->poses[1].position.f), "r"(s3) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s0->poses[1].position.f) : "memory");
+    MMI_COPY_LQ_A3(s0->poses[1].rotation.f, s0->poses[0].rotation.f);
+    MMI_COPY_SQ_A3(s0->poses[1].rotation.f);
+    MMI_COPY_LQ_A3(s0->poses[1].position.f, s3);
+    MMI_COPY_SQ_A3(s0->poses[1].position.f);
     func_01B06598(1, s2, s0->poses[1].rotation.f);
     MMI_COPY_VEC_A3(s0->transforms[1].r[3].f, s0->poses[1].position.f);
 }

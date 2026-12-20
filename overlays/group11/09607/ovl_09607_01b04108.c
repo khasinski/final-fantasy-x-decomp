@@ -35,8 +35,8 @@ void func_01B04108(void)
 
             func_01B072F0(D_01B0BB70, obj, 9, delay, 0, 0, speed);
             dst = obj->position;
-            __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(buf) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+            MMI_COPY_LQ_A3(dst, buf);
+            MMI_COPY_SQ_A3(dst);
             obj->scale[0] = func_002B3DB0(20.0f);
             obj->scale[1] = func_002B3DB0(20.0f);
             obj->scale[2] = func_002B3DB0(10.0f);

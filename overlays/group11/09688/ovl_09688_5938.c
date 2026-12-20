@@ -108,7 +108,7 @@ void func_01B05B60(P8Task *task)
         func_01B06CD8(rotation, tmp, 128);
     }
     __asm__ volatile("lq $7, 0(%0)" : : "r"(tmp) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(position) : "memory");
+    MMI_COPY_SQ_A3(position);
 
     if (sub->remaining <= 0) {
         P8PObj *w;
@@ -122,7 +122,7 @@ void func_01B05B60(P8Task *task)
         w = &sub->impact;
         func_01B09C48(&D_01B0DBE0, w, 4, 0, 0, 0, 0.4f);
         __asm__ volatile("lq $7, 0(%0)" : : "r"(sub->end) : "$7", "memory");
-        __asm__ volatile("sq $7, 0(%0)" : : "r"(&w->trans.q) : "memory");
+        MMI_COPY_SQ_A3(&w->trans.q);
         w->rot.v.y = base->heading;
         w->trans.v.y -= 0.5f;
         func_01B0A0B8(&D_01B0DBE0, &sub->object);
@@ -155,9 +155,9 @@ void func_01B05DC0(void)
 
     for (i = 0; i < 3; i++, sub++) {
         __asm__ volatile("lq $7, 0(%0)" : : "r"(v0) : "$7", "memory");
-        __asm__ volatile("sq $7, 0(%0)" : : "r"(sub->start) : "memory");
+        MMI_COPY_SQ_A3(sub->start);
         __asm__ volatile("lq $7, 0(%0)" : : "r"(v1) : "$7", "memory");
-        __asm__ volatile("sq $7, 0(%0)" : : "r"(sub->end) : "memory");
+        MMI_COPY_SQ_A3(sub->end);
         switch (i) {
         case 0:
             v3[0] = 0.0f;
@@ -189,7 +189,7 @@ void func_01B05DC0(void)
         {
             void *dst = &sub->object.rot.q;
             __asm__ volatile("lq $7, 0(%0)" : : "r"(sub->rotation) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+            MMI_COPY_SQ_A3(dst);
         }
         sub->target = i;
         {

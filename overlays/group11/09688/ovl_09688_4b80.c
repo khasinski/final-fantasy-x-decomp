@@ -163,13 +163,7 @@ void func_01B04EE8(P8Task *task)
         copy_vec(tmp, pos);
         vel = sub->velocity;
         sub->velocity[1] += 0.05f;
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1, $vf1, $vf2\n"
-                         "sqc2     $vf1, 0(%0)"
-                         :
-                         : "r"(pos), "r"(vel)
-                         : "memory");
+        VU0_ADD_XYZ_INPLACE(pos, vel);
     }
 
     wrap_angle(&sub->rotation[0], sub->spin[0]);
@@ -280,14 +274,14 @@ void func_01B05230(P8Task *task)
             float *v2a0;
             float *v2b0;
             __asm__ volatile("lq $7, 0(%0)" : : "r"(tmp) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(sub->start) : "memory");
+            MMI_COPY_SQ_A3(sub->start);
             v2a0 = sub->velocity;
             v2[0] = 0.0f;
             v2[1] = 0.0f;
             v2[2] = 0.0f;
             v2[3] = 1.0f;
             __asm__ volatile("lq $7, 0(%0)" : : "r"(v2) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(v2a0) : "memory");
+            MMI_COPY_SQ_A3(v2a0);
             tmp[0] = func_002B3DB0(0.5f);
             tmp[1] = -(func_002B3DB0(0.5f) + 1.0f);
             t = func_002B3DB0(0.05f) + 0.05f;
@@ -324,10 +318,10 @@ void func_01B05230(P8Task *task)
                 }
             }
             __asm__ volatile("lq $7, 0(%0)" : : "r"(v2) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(v2b0) : "memory");
+            MMI_COPY_SQ_A3(v2b0);
             func_01B0ABF8(v1, v2b0, tmp);
             __asm__ volatile("lq $7, 0(%0)" : : "r"(v2a0) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(sub->end) : "memory");
+            MMI_COPY_SQ_A3(sub->end);
             {
                 float len;
                 __asm__ volatile("lqc2     $vf1, 0(%1)\n"

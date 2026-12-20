@@ -4,7 +4,7 @@
 
 #define COPY_VEC4(dst, src) { \
     __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory"); \
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory"); \
+    MMI_COPY_SQ_A3(dst); \
 }
 
 #define COPY_VEC4_BOTH(dst, src) do { \

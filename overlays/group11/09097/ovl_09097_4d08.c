@@ -68,21 +68,9 @@ void func_01B04D08(void)
             func_002DD998(p->acceleration, p->acceleration, p->accelerationScale);
         }
 
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1, $vf1, $vf2\n"
-                         "sqc2     $vf1, 0(%0)"
-                         :
-                         : "r"(p->velocity), "r"(p->acceleration)
-                         : "memory");
+        VU0_ADD_XYZ_INPLACE(p->velocity, p->acceleration);
 
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1, $vf1, $vf2\n"
-                         "sqc2     $vf1, 0(%0)"
-                         :
-                         : "r"(p->pos), "r"(p->velocity)
-                         : "memory");
+        VU0_ADD_XYZ_INPLACE(p->pos, p->velocity);
 
         sc = p->baseScale;
         if (p->scaleDuration > 0) {

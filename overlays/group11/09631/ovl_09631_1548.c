@@ -8,7 +8,7 @@
 static __inline__ void copy_vec4(void *dst, void *src)
 {
     __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_SQ_A3(dst);
 }
 
 extern u8 D_01BEC010[];

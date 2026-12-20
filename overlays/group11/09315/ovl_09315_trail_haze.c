@@ -110,18 +110,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
             MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
             func_002DD038(&diff, &tr->position[prev], &p0);
             /* DEBT(FAKE): Handwritten template uses mtc1 to control the emitted instructions. */
-            __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                             "vmul.xyz $vf1, $vf1, $vf1\n"
-                             "vaddy.x  $vf1, $vf1, $vf1\n"
-                             "vaddz.x  $vf1, $vf1, $vf1\n"
-                             "vsqrt    Q, $vf1x\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf1, $vf0, Q\n"
-                             "qmfc2    $7, $vf1\n"
-                             "mtc1     $7, %0"
-                             : "=f"(segLen)
-                             : "r"(&diff)
-                             : "$7", "memory");
+            VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
             if (idx < 0) {
                 idx = 31;

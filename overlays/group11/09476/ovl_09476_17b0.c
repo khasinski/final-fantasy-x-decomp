@@ -4,6 +4,7 @@
 #include "../../types/QVec.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0.h"
 
 typedef struct {
     u8 pad00[0xC4];
@@ -53,7 +54,7 @@ extern void func_01B03F18(void *, void *, void *);
 static __inline__ void copy_q(void *dst, void *src)
 {
     __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_SQ_A3(dst);
 }
 
 void func_01B017B0(void)

@@ -127,18 +127,7 @@ void ovl_09215_sequence(void)
         func_01B05980(burst, 1, 6.0f);
 
         func_002DD038(delta, burst->effect.pos, burst->target);
-        __asm__ volatile(
-            "lqc2 $vf1, 0(%1)\n\t"
-            "vmul.xyz $vf1, $vf1, $vf1\n\t"
-            "vaddy.x $vf1, $vf1, $vf1\n\t"
-            "vaddz.x $vf1, $vf1, $vf1\n\t"
-            "vsqrt Q, $vf1x\n\t"
-            "vwaitq\n\t"
-            "vaddq.x $vf1, $vf0, Q\n\t"
-            "qmfc2 $7, $vf1\n\t"
-            "mtc1 $7, %0"
-            : "=f"(distance)
-            : "r"(delta) : "$7", "memory");
+        VU0_LENGTH_XYZ_A3(distance, delta);
         frames = (int)(distance / 6.0f);
         if (frames >= 2)
             frames--;

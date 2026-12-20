@@ -16,7 +16,7 @@ static inline void copy_vec(void *dst, void *src) {
 
 static inline void copy_vec_r(void *dst, void *src) {
     __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_SQ_A3(dst);
 }
 
 void func_01B02630(void) {

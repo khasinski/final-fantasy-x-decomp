@@ -1,5 +1,6 @@
 /* Shared 09053-family helper (TU rank 28, 225 containers): average target position via VU0. */
 #include "p8_overlay.h"
+#include "vu0.h"
 
 extern u8 *func_001E4F58(int, int *);
 extern void *func_001B4E58(int);
@@ -17,13 +18,7 @@ void func_01B02028(float *out)
     sum[0] = sum[1] = sum[2] = 0.0f;
     for (i = 0; i < cnt; i++) {
         func_00110220(func_001B4E58(ids[i]), &pos[0], &pos[1], &pos[2]);
-        __asm__ volatile(
-            "lqc2 $vf1, 0(%1)\n\t"
-            "lqc2 $vf2, 0(%2)\n\t"
-            "vadd.xyz $vf1, $vf1, $vf2\n\t"
-            "sqc2 $vf1, 0(%0)"
-            : : "r"(sum), "r"(sum), "r"(pos) : "memory"
-        );
+        VU0_ADD_XYZ(sum, sum, pos);
     }
     __asm__ volatile(
         "lqc2 $vf1, 0(%1)\n\t"

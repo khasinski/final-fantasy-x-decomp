@@ -48,13 +48,7 @@ void ovl_09436_01b017a0(P9Vm *a0)
     {
         float *pfd0 = s1->vFD0;
         /* DEBT(ORDER): Compute the vector address before the transform setup. */
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1, $vf1, $vf2\n"
-                         "sqc2     $vf1, 0(%0)"
-                         :
-                         : "r"(s2), "r"(pfd0)
-                         : "memory");
+        VU0_ADD_XYZ_INPLACE(s2, pfd0);
     }
 
     if (s1->i54B0 == 8) {

@@ -50,10 +50,10 @@ void ovl_09524_6bc8(LightMgr_09524 *mgr, int idx, float *target, int duration)
 {
     LightSlot_09524 *s = &mgr->dir[idx];
 
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s->start), "r"(s->cur) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s->start) : "memory");
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s->end), "r"(target) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s->end) : "memory");
+    MMI_COPY_LQ_A3(s->start, s->cur);
+    MMI_COPY_SQ_A3(s->start);
+    MMI_COPY_LQ_A3(s->end, target);
+    MMI_COPY_SQ_A3(s->end);
     s->duration = duration;
     s->timer = duration;
 }
@@ -62,10 +62,10 @@ void ovl_09524_6bf8(LightMgr_09524 *mgr, int idx, float *target, int duration)
 {
     LightSlot_09524 *s = &mgr->col[idx];
 
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s->start), "r"(s->cur) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s->start) : "memory");
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(s->end), "r"(target) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(s->end) : "memory");
+    MMI_COPY_LQ_A3(s->start, s->cur);
+    MMI_COPY_SQ_A3(s->start);
+    MMI_COPY_LQ_A3(s->end, target);
+    MMI_COPY_SQ_A3(s->end);
     s->duration = duration;
     s->timer = duration;
 }

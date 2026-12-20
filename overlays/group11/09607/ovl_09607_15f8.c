@@ -28,10 +28,10 @@ void func_01B015F8(void) {
     scene->ground[1] = func_01B04E20(func_01B05100(ground));
     func_01B08020(sp10, sp0, ground);
     sp10[0] = 0.0f;
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(scene->facing), "r"(sp10) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(scene->facing) : "memory");
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(scene->source), "r"(sp0) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(scene->source) : "memory");
+    MMI_COPY_LQ_A3(scene->facing, sp10);
+    MMI_COPY_SQ_A3(scene->facing);
+    MMI_COPY_LQ_A3(scene->source, sp0);
+    MMI_COPY_SQ_A3(scene->source);
     func_01B05C40(-1, scene->transform);
     func_01B061C0(-1, scene->transform, sp10);
 

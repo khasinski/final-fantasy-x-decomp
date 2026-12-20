@@ -37,13 +37,7 @@ void func_01B056E8(void)
             float sc;
 
             active++;
-            __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                             "lqc2     $vf2, 0(%1)\n"
-                             "vadd.xyz $vf1, $vf1, $vf2\n"
-                             "sqc2     $vf1, 0(%0)"
-                             :
-                             : "r"(&item->pos), "r"(item->velocity)
-                             : "memory");
+            VU0_ADD_XYZ_INPLACE(&item->pos, item->velocity);
 
             sc = item->scale;
             m0[2][2] = sc;

@@ -87,8 +87,8 @@ void func_01B00F30(void *task)
             point = active->position;
             /* DEBT(ORDER): Materialize the destination address before copying the transformed position. */
             __asm__("" : "+r"(point));
-            __asm__ volatile("lq $7, 0(%1)" : : "r"(active->position), "r"(position) : "$7", "memory");
-            __asm__ volatile("sq $7, 0(%0)" : : "r"(point) : "memory");
+            MMI_COPY_LQ_A3(active->position, position);
+            MMI_COPY_SQ_A3(point);
             D_01B007A0.draw.color.word = active->color.packed;
             func_002DD128(object);
             func_002DD998(object[0], object[0], active->scale);
