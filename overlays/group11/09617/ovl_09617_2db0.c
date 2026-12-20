@@ -53,7 +53,7 @@ void func_01B02DB0(u8 *a0, void *a1, void *a2) {
     arg.p.f = 0;
     func_01B0DA30(&arg.p);
 
-    *(volatile s32 *)(a0 + 0x18) = 0;
-    *(volatile s32 *)(a0 + 0x20) = 0;
-    *(volatile s32 *)(a0 + 0x1C) = 0;
+    *(s32 *)(a0 + 0x20) = 0;
+    *(s32 *)(a0 + 0x1C) = 0;
+    *(s32 *)(a0 + 0x18) = 0;
 }

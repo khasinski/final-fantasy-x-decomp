@@ -189,9 +189,9 @@ void ovl_09718_3cc8(Work9718 *w, P5Chr *target, float scale)
     w->pos240.y += (func_001ACED8() - c99) * 4.0f + -2.0f;
     w->pos240.z += (func_001ACED8() - c99) * c10 + cm5;
 
-    *(volatile float *)&w->f584 = scale;
-    *(void *volatile *)&w->w590 = target;
-    *(volatile s32 *)&w->state = 0;
-    *(volatile float *)&w->f580 = 0.0f;
-    *(volatile s32 *)&w->w588 = 0;
+    w->f580 = 0.0f;
+    w->f584 = scale;
+    w->w588 = 0;
+    w->w590 = target;
+    w->state = 0;
 }

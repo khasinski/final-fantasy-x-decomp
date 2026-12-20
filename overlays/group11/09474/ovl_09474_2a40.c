@@ -90,7 +90,7 @@ void func_01B02A40(void)
     }
 
     sub->p10C = s->arrAB0;
-    *(void * volatile *)&s->arrAB0[0] = func_01B02928;
-    *(void * volatile *)&s->arrAB0[2] = func_01B02928;
-    *(void * volatile *)&s->arrAB0[1] = func_01B02928;
+    s->arrAB0[2] = func_01B02928;
+    s->arrAB0[1] = func_01B02928;
+    s->arrAB0[0] = func_01B02928;
 }

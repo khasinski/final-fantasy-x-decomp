@@ -119,11 +119,11 @@ void ovl_09196_01b06638(Obj6638 *s0, void *a1) {
 
     call_fn_01b12fe0(s0->f80, g_sym_0b50, s0->f160);
 
-    *(void *volatile *)&s0->f24 = s0->f30;
-    *(void *volatile *)&s0->f28 = s0->f80;
-    *(void *volatile *)&s0->f2C = a1;
-    *(volatile s32 *)&s0->f1C = 0;
-    *(volatile s32 *)&s0->fB0 = 0;
-    *(volatile s32 *)&s0->fB4 = 0;
-    *(volatile s32 *)&s0->fB8 = 0;
+    s0->f24 = s0->f30;
+    s0->f28 = s0->f80;
+    s0->f2C = a1;
+    s0->fB0 = 0;
+    s0->fB4 = 0;
+    s0->fB8 = 0;
+    s0->f1C = 0;
 }
