@@ -225,10 +225,10 @@ void MsEquipSaveWeapon(int arg, int which, int id) {
     PartySlot *p = &D_0031EA9C[slot];
     u8 old;
     id &= 0xFFF;
-    if (which == 0) old = p->f2D; else old = p->f2E;
+    if (which == 0) old = p->weapon; else old = p->armor;
     if (old != 0xFF) MsGetSaveWeapon(old, 0)->equippedBy = 0xFF;
     if (id != 0xFF) MsGetSaveWeapon(id, 0)->equippedBy = slot;
-    if (which == 0) p->f2D = id; else p->f2E = id;
+    if (which == 0) p->weapon = id; else p->armor = id;
 }
 
 u8 *func_001C0040(int a) {
@@ -241,7 +241,7 @@ u8 *func_001C0040(int a) {
 }
 
 int MsGetSaveChrWeaponModel(int id) {
-    SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].f2D, 0);
+    SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].weapon, 0);
     if (p != 0) {
         return p->fC;
     }
@@ -249,7 +249,7 @@ int MsGetSaveChrWeaponModel(int id) {
 }
 
 int MsGetSaveChrArmorModel(int id) {
-    SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].f2E, 0);
+    SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].armor, 0);
     if (p != 0) {
         return p->fC;
     }
@@ -294,11 +294,11 @@ void MsInitSaveWeaponEquipFlag(void) {
     }
     for (i = 0; i < 18; i++) {
         SaveData *s = &D_003194D0;
-        if (s->slot[i].f2D != 0xFF) {
-            s->equipment[s->slot[i].f2D].equippedBy = i;
+        if (s->slot[i].weapon != 0xFF) {
+            s->equipment[s->slot[i].weapon].equippedBy = i;
         }
-        if (s->slot[i].f2E != 0xFF) {
-            s->equipment[s->slot[i].f2E].equippedBy = i;
+        if (s->slot[i].armor != 0xFF) {
+            s->equipment[s->slot[i].armor].equippedBy = i;
         }
     }
 }
@@ -346,8 +346,8 @@ int func_001C0318(int id) {
                 int i;
                 id &= 0xFFF;
                 for (i = 0; i < 18; i++) {
-                    if (D_003194D0.slot[i].f2D == id) D_003194D0.slot[i].f2D = 0xFF;
-                    if (D_003194D0.slot[i].f2E == id) D_003194D0.slot[i].f2E = 0xFF;
+                    if (D_003194D0.slot[i].weapon == id) D_003194D0.slot[i].weapon = 0xFF;
+                    if (D_003194D0.slot[i].armor == id) D_003194D0.slot[i].armor = 0xFF;
                 }
             }
             return 0;
@@ -382,38 +382,38 @@ int func_001C03B0(int id1, int id2)
             ok = 0;
         }
         for (i = 0; i < 18; i++) {
-            if (D_003194D0.slot[i].f2D == id1) {
+            if (D_003194D0.slot[i].weapon == id1) {
                 if (ok != 0) {
                     w2->equippedBy = i;
-                    D_003194D0.slot[i].f2D = id2;
+                    D_003194D0.slot[i].weapon = id2;
                 } else {
                     w2->equippedBy = 0xFF;
-                    D_003194D0.slot[i].f2D = 0xFF;
+                    D_003194D0.slot[i].weapon = 0xFF;
                 }
-            } else if (D_003194D0.slot[i].f2D == id2) {
+            } else if (D_003194D0.slot[i].weapon == id2) {
                 if (ok != 0) {
                     w1->equippedBy = i;
-                    D_003194D0.slot[i].f2D = id1;
+                    D_003194D0.slot[i].weapon = id1;
                 } else {
                     w1->equippedBy = 0xFF;
-                    D_003194D0.slot[i].f2D = 0xFF;
+                    D_003194D0.slot[i].weapon = 0xFF;
                 }
             }
-            if (D_003194D0.slot[i].f2E == id1) {
+            if (D_003194D0.slot[i].armor == id1) {
                 if (ok != 0) {
                     w2->equippedBy = i;
-                    D_003194D0.slot[i].f2E = id2;
+                    D_003194D0.slot[i].armor = id2;
                 } else {
                     w2->equippedBy = 0xFF;
-                    D_003194D0.slot[i].f2E = 0xFF;
+                    D_003194D0.slot[i].armor = 0xFF;
                 }
-            } else if (D_003194D0.slot[i].f2E == id2) {
+            } else if (D_003194D0.slot[i].armor == id2) {
                 if (ok != 0) {
                     w1->equippedBy = i;
-                    D_003194D0.slot[i].f2E = id1;
+                    D_003194D0.slot[i].armor = id1;
                 } else {
                     w1->equippedBy = 0xFF;
-                    D_003194D0.slot[i].f2E = 0xFF;
+                    D_003194D0.slot[i].armor = 0xFF;
                 }
             }
         }

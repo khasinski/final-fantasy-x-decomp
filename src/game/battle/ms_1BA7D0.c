@@ -28,8 +28,8 @@ void MsSetRamChrParam(int chr_id)
     sub->luck = MsCheckRange(p->stats[5] + sub->statBonuses[5], 1, 0xFF);
     sub->evasion = MsCheckRange(p->stats[6] + sub->statBonuses[6], 0, 0xFF);
     sub->accuracy = MsCheckRange(p->stats[7] + sub->statBonuses[7], 1, 0xFF);
-    sub->equipmentIds[0] = p->f2D;
-    sub->equipmentIds[1] = p->f2E;
+    sub->equipmentIds[0] = p->weapon;
+    sub->equipmentIds[1] = p->armor;
 
     for (i = 0; i < 2; i++) {
         wpn[i] = MsGetSaveWeapon(chr->params.equipmentIds[i], 0);

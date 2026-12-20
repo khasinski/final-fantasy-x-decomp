@@ -2040,15 +2040,15 @@ int func_0016CB18(void) {
 }
 
 int func_0016CB38(int id) {
-    return func_0016CAC8(id)->v50;
+    return func_0016CAC8(id)->battles;
 }
 
 int func_0016CB58(int id) {
-    return func_0016CAC8(id)->v58;
+    return func_0016CAC8(id)->knockouts;
 }
 
 int func_0016CB78(int id) {
-    return func_0016CAC8(id)->v54;
+    return func_0016CAC8(id)->kills;
 }
 
 /* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (D_0030E0C0[i]). */

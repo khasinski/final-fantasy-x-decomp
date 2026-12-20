@@ -513,9 +513,9 @@ void func_00225500(int a, s32 *b, s32 *c, s32 *d, s32 *e)
     }
 }
 
-u8 TkMn2GetOverDriveId(int idx) { return MsGetSavePlayerPtr(idx)->b38; }
+u8 TkMn2GetOverDriveId(int idx) { return MsGetSavePlayerPtr(idx)->overdriveMode; }
 
-void func_00225620(int idx, int v) { MsGetSavePlayerPtr(idx)->b38 = v; }
+void func_00225620(int idx, int v) { MsGetSavePlayerPtr(idx)->overdriveMode = v; }
 
 s32 func_00225648(int idx) { return MsGetSavePlayerPtr(idx)->learnedModeMask; }
 

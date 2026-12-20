@@ -618,7 +618,7 @@ int func_00130C20(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int func_00130C98(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     PartySlot *p = MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx));
 
-    p->b3D = 0;
+    p->recoveryBattles = 0;
     if ((u32)p->hp > (u32)p->maxHp) {
         return p->hp;
     }
@@ -1144,15 +1144,15 @@ int func_00131FB8(Actor *a, AtelOpState *op) {
 }
 
 int func_00131FE8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->v54;
+    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->kills;
 }
 
 int func_00132010(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->v50;
+    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->battles;
 }
 
 int func_00132038(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->v58;
+    return MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx))->knockouts;
 }
 
 int func_00132060(void) {

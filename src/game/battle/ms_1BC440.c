@@ -239,7 +239,7 @@ void func_001BCF50(int d) {
 void func_001BCFD0(void) {
     int i;
     for (i = 0; i < 18; i++) {
-        D_003194D0.slot[i].f3B = 0x62;
+        D_003194D0.slot[i].sphereLevels = 0x62;
     }
 }
 
@@ -849,8 +849,8 @@ void MsSetSaveData(void) {
     for (i = 0; i < 18; i++, s++) {
         BtlChrSub200 *c = (BtlChrSub200 *)((u8 *)MsGetChr(i) + 0x200);
         int cnt;
-        s->f2D = c->item52[0];
-        s->f2E = c->item52[1];
+        s->weapon = c->item52[0];
+        s->armor = c->item52[1];
         cnt = c->f198;
         if (c->f90 > 0 || cnt != 0) {
             s->hp = c->f90;
@@ -865,12 +865,12 @@ void MsSetSaveData(void) {
                 s->mp = s->maxMp;
             }
         }
-        s->b3D = cnt;
+        s->recoveryBattles = cnt;
         s->hp = MsCheckRange(s->hp, 0, s->maxHp);
         s->mp = MsCheckRange(s->mp, 0, s->maxMp);
-        s->b38 = c->f7B;
-        s->b39 = c->f7C;
-        s->b3A = c->f7D;
+        s->overdriveMode = c->f7B;
+        s->overdrive = c->f7C;
+        s->overdriveMax = c->f7D;
     }
     for (i = 8; i < 18; i++) {
         MsSetSaveParam(i);
@@ -915,16 +915,16 @@ int MsPayGIL(int cost) {
 }
 
 s32 func_001BE5A0(u8 id) {
-    return D_003194D0.slot[id].f14;
+    return D_003194D0.slot[id].ap;
 }
 
 s32 func_001BE5C0(int id) {
-    return D_003194D0.slot[(u8)id].f18;
+    return D_003194D0.slot[(u8)id].nextAp;
 }
 
 int MsGetNextAP(int a0) {
     BattlePlayerData *player = MsGetExcelData(a0, D_00317358, 0);
-    int lvl = D_003194D0.slot[a0].f3B + D_003194D0.slot[a0].b3C;
+    int lvl = D_003194D0.slot[a0].sphereLevels + D_003194D0.slot[a0].sphereLevelsUsed;
     if (lvl < 0x65) {
         int lvl2 = lvl * lvl;
         return ((lvl * player->apCubic * lvl2) / 100) + ((lvl2 * player->apQuadratic) / 10) + ((lvl + 1) * player->apLinear);
@@ -936,13 +936,13 @@ u32 func_001BE690(int a, int b) {
     u8 i = a;
     int add = MsCheckRange(b, 0, 999999999);
     u32 next;
-    D_003194D0.slot[i].f14 = MsCheckRange(D_003194D0.slot[i].f14 + add, 0, 999999999);
-    D_003194D0.slot[i].f18 = MsCheckRange(D_003194D0.slot[i].f18 + add, 0, 999999999);
+    D_003194D0.slot[i].ap = MsCheckRange(D_003194D0.slot[i].ap + add, 0, 999999999);
+    D_003194D0.slot[i].nextAp = MsCheckRange(D_003194D0.slot[i].nextAp + add, 0, 999999999);
     while (1) {
         next = MsGetNextAP(i);
-        if ((u32)D_003194D0.slot[i].f18 >= next && (s32)next > 0 && D_003194D0.slot[i].f3B < 99) {
-            D_003194D0.slot[i].f18 -= next;
-            D_003194D0.slot[i].f3B = MsCheckRange(D_003194D0.slot[i].f3B + 1, 0, 99);
+        if ((u32)D_003194D0.slot[i].nextAp >= next && (s32)next > 0 && D_003194D0.slot[i].sphereLevels < 99) {
+            D_003194D0.slot[i].nextAp -= next;
+            D_003194D0.slot[i].sphereLevels = MsCheckRange(D_003194D0.slot[i].sphereLevels + 1, 0, 99);
             continue;
         }
         break;
@@ -951,16 +951,16 @@ u32 func_001BE690(int a, int b) {
 }
 
 int func_001BE7B8(int id) {
-    return D_003194D0.slot[(u8)id].f3B;
+    return D_003194D0.slot[(u8)id].sphereLevels;
 }
 
 int func_001BE7D8(int a, int n) {
     u8 i = a;
-    int v = D_003194D0.slot[i].f3B - n;
+    int v = D_003194D0.slot[i].sphereLevels - n;
 
     if (v >= 0) {
-        D_003194D0.slot[i].f3B = v;
-        D_003194D0.slot[i].b3C = MsCheckRange(D_003194D0.slot[i].b3C + n, 0, 101);
+        D_003194D0.slot[i].sphereLevels = v;
+        D_003194D0.slot[i].sphereLevelsUsed = MsCheckRange(D_003194D0.slot[i].sphereLevelsUsed + n, 0, 101);
         return 0;
     }
     return -1;
@@ -1075,7 +1075,7 @@ void MsSetSaveParam(int id)
         }
     }
     for (i = 0; i < 2; i++) {
-        SaveEquipment *w = MsGetSaveWeapon(i == 0 ? p->f2D : p->f2E, 0);
+        SaveEquipment *w = MsGetSaveWeapon(i == 0 ? p->weapon : p->armor, 0);
 
         if (w != 0) {
             for (j = 0; j < 4; j++) {

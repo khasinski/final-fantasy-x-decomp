@@ -81,13 +81,13 @@ int TkMenuSummonEnableMask(void) {
 
 s32 func_002423B0(int idx) { return func_00124828()->playSeconds; }
 
-int TkMenuGetWeapon(int idx) { return MsGetSavePlayerPtr(idx)->f2D; }
+int TkMenuGetWeapon(int idx) { return MsGetSavePlayerPtr(idx)->weapon; }
 
 u8 *func_002423F0(void) { return (u8 *)&func_00124828()->party.gil; }
 
 int func_00242410(u16 *a0, int a1) { return (a0[a1 / 16] >> (a1 % 16)) & 1; }
 
-int TkMenuGetArmor(int idx) { return MsGetSavePlayerPtr(idx)->f2E; }
+int TkMenuGetArmor(int idx) { return MsGetSavePlayerPtr(idx)->armor; }
 
 int func_00242468(int id) { return func_001BE7B8(id); }
 
@@ -104,15 +104,15 @@ void TkMenuSetHP(int idx, int v) {
 
     s->hp = v;
     if (v != 0) {
-        s->b3D = 0;
+        s->recoveryBattles = 0;
     }
 }
 
 s32 TkMenuGetMaxHP(int idx) { return MsGetSavePlayerPtr(idx)->maxHp; }
 
-u8 func_00242578(int idx) { return MsGetSavePlayerPtr(idx)->b39; }
+u8 func_00242578(int idx) { return MsGetSavePlayerPtr(idx)->overdrive; }
 
-u8 func_00242598(int idx) { return MsGetSavePlayerPtr(idx)->b3A; }
+u8 func_00242598(int idx) { return MsGetSavePlayerPtr(idx)->overdriveMax; }
 
 s32 TkMenuGetMP(int idx) { return MsGetSavePlayerPtr(idx)->mp; }
 
@@ -128,7 +128,7 @@ int func_00242630(void) {
     return D_0069BB98;
 }
 
-void func_00242640(int idx, int v) { MsGetSavePlayerPtr(idx)->f3B = v; }
+void func_00242640(int idx, int v) { MsGetSavePlayerPtr(idx)->sphereLevels = v; }
 
 void func_00242668(void) { func_00258B48(); }
 

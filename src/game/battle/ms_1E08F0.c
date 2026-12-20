@@ -157,7 +157,7 @@ void MsChangeWeaponInvisible(int arg, int flag) {
         PartySlot *p = &D_0031EA9C[slot];
         int i;
         for (i = 0; i < 2; i++) {
-            u8 id = i == 0 ? p->f2D : p->f2E;
+            u8 id = i == 0 ? p->weapon : p->armor;
             if (id != 0xFF) {
                 SaveEquipment *e = MsGetSaveWeapon(id, 0);
                 e->flags = (e->flags & ~2) | ((flag & 1) << 1);

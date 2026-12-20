@@ -11,28 +11,28 @@ typedef struct PartySlot {
     s32 baseHp;
     s32 baseMp;
     u8 baseStats[8]; /* same order as stats[] */
-    s32 f14;
-    s32 f18;
+    s32 ap; /* total AP earned (MsGetSaveAP) */
+    s32 nextAp; /* AP toward the next sphere level (MsGetSaveNextAP) */
     s32 hp;
     s32 mp;
     s32 maxHp;
     s32 maxMp;
     u8 flags2C;
-    u8 f2D;
-    u8 f2E;
+    u8 weapon; /* index into SaveData.equipment */
+    u8 armor; /* index into SaveData.equipment */
     u8 stats[8]; /* strength, defense, magic, magicDefense, agility, luck, evasion, accuracy */
     u8 b37;
-    u8 b38;
-    u8 b39;
-    u8 b3A;
-    u8 f3B;
-    u8 b3C;
-    u8 b3D;
+    u8 overdriveMode; /* TkMn2GetOverDriveId */
+    u8 overdrive;
+    u8 overdriveMax;
+    u8 sphereLevels; /* unspent S.Lv, 0..99 (TkMenuSetSP) */
+    u8 sphereLevelsUsed;
+    u8 recoveryBattles; /* KO countdown: HP/MP refill when it reaches 0 after a battle */
     u16 commandBits[6]; /* 0x3000..0x305F */
     u16 abilityFlags[3];
-    s32 v50;
-    s32 v54;
-    s32 v58;
+    s32 battles;
+    s32 kills;
+    s32 knockouts;
     u8 pad5C[4];
     u16 modeUsesRemaining[20];
     s32 learnedModeMask;
