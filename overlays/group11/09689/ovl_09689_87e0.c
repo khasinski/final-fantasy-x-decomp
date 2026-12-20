@@ -54,8 +54,8 @@ void func_01B087E0(u8 *a0, void *a1) {
     }
 
     func_002DCE08(a0, mat, vec);
-    *(void * volatile *)(a0 + 0x34) = a1;
-    *(volatile s32 *)(a0 + 0x28) = 0;
-    *(volatile s32 *)(a0 + 0x30) = 0;
-    *(volatile s32 *)(a0 + 0x2C) = 0;
+    *(void **)(a0 + 0x34) = a1;
+    *(s32 *)(a0 + 0x30) = 0;
+    *(s32 *)(a0 + 0x2C) = 0;
+    *(s32 *)(a0 + 0x28) = 0;
 }

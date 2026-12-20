@@ -52,8 +52,8 @@ int ovl_09285_0928(void)
     OvlArc_09285_0928 *arc;
     P8PObj *ctx;
     u128 *pos_p;
-    /* DEBT(REG): pin q to s0 ($16) to match original callee-saved reg allocation. */
-    register u8 *q __asm__("$16");
+    u8 *q;
+    u8 *q2;
     float pos[4];
     int idx;
     int delay;
@@ -93,9 +93,9 @@ int ovl_09285_0928(void)
     ctx->trans.v.x = pos[0];
     ctx->trans.v.y -= 2.0f;
     ctx->trans.v.z = pos[2];
-    q = p + 0x140040;
-    fn_ovl_3228(q, g_ovl_res, g_ovl_dat_0498);
-    ctx->attachment = q;
+    q2 = p + 0x140040;
+    fn_ovl_3228(q2, g_ovl_res, g_ovl_dat_0498);
+    ctx->attachment = q2;
     MMI_COPY_VEC_A3(&arc->src, pos_p);
     arc->delay = delay;
     arc->idx = idx;

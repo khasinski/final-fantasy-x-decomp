@@ -23,8 +23,7 @@ void EMIT_PARTICLES(void) {
     Particle *p;
     float *dst, *src;
     float *refs[2];
-    /* DEBT(REG): Keep burst in $22 for the update burst = &effect->burst. */
-    register Burst *burst __asm__("$22");
+    Burst *burst;
 
     {
         float *velocity = effect->emitter.velocity;

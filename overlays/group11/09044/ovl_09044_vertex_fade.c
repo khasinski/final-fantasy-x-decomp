@@ -116,17 +116,10 @@ typedef struct {
         ".set reorder" \
         : \
         : "r"(mesh), "r"(part), "r"(state) \
-        : "$2", "$7", "$8", "$9", "$10", "$11", "$12", "$13", \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", \
           "$f0", "$f1", "$f2", "$f12", "$f13", "$f14", "$f15", "$f16", "memory")
 
-void func_01B02E48(FadeMesh *meshArg, FadePart *partArg, FadeState_09044_vertex_fade *stateArg)
+void func_01B02E48(FadeMesh *mesh, FadePart *part, FadeState_09044_vertex_fade *state)
 {
-    /* DEBT(REG): Original macro likely clobbered $3-$6 alongside $2/$7-$13, pushing inputs to $16/$15/$14. */
-    register FadeMesh *mesh __asm__("$16") = meshArg;
-    /* DEBT(REG): Keep part in $15 to match original operand allocation. */
-    register FadePart *part __asm__("$15") = partArg;
-    /* DEBT(REG): Keep state in $14 to match original operand allocation. */
-    register FadeState_09044_vertex_fade *state __asm__("$14") = stateArg;
-
     TRANSFORM_VERTEX_FADE(mesh, part, state);
 }

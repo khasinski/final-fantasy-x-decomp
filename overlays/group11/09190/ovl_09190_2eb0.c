@@ -42,9 +42,18 @@ extern u8 D_01B01838[];
 extern u8 *func_001E55F0(int, int *);
 extern void func_01B04AB8(Ovl4ab8Args *);
 
+static __inline__ void call_4ab8(void *p00, void *p04, int w08, u8 b0C)
+{
+    Ovl4ab8Args a;
+    a.p00 = p00;
+    a.p04 = p04;
+    a.w08 = w08;
+    a.b0C = b0C;
+    func_01B04AB8(&a);
+}
+
 void ovl_09190_2eb0(Ovl2eb0Args *args)
 {
-    Ovl4ab8Args sub;
     OvlNode_09190_2eb0 *node = args->p00;
     OvlNode_09190_2eb0 *parent = args->p04;
     u8 *p;
@@ -78,14 +87,9 @@ void ovl_09190_2eb0(Ovl2eb0Args *args)
     node->p528 = func_001E55F0(node->w530, &node->w524);
 
     for (i = 0; i < node->w524; i++) {
-        sub.w08 = node->p528[i];
-        sub.p04 = args->p04;
-        sub.b0C = 0;
-        sub.p00 = (u8 *)((int)node + i * 0xA0) + 0x20;
-        func_01B04AB8(&sub);
-        __asm__("" : "+r"(i)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        call_4ab8(node->arr20[i], args->p04, node->p528[i], 0);
         if (*p == node->p528[i]) {
-            node->p520 = (u8 *)node + (i * 0xA0 + 0x20);
+            node->p520 = node->arr20[i];
         }
     }
 }
