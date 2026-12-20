@@ -481,7 +481,7 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
             int val;
             int q;
             GetCD()->f10(0x28);
-            val = (u8)MsGetSaveWeapon(c->params.equipmentIds[0], 0)->fC;
+            val = (u8)MsGetSaveWeapon(c->params.equipmentIds[0], 0)->model;
             q = (val / 10) * 8 - 1;
             file = q + (val % 10);
         } else {

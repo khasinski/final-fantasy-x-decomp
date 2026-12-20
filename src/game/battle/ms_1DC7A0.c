@@ -148,9 +148,9 @@ int func_001DCAD8(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
         r->owner = owner;
         r->kind = brnd(12) & 1;
         r->equippedBy = 0xFF;
-        r->b8 = tbl->equipmentB8;
-        r->b9 = tbl->equipmentB9;
-        r->bA = tbl->equipmentBA;
+        r->damageFormula = tbl->equipmentDamageFormula;
+        r->attackPower = tbl->equipmentAttackPower;
+        r->critBonus = tbl->equipmentCritBonus;
         r1 = (brnd(12) & 7) + 1;
         r2 = (brnd(12) & 7) + 1;
         r->slots = MsCheckRange((tbl->slotRollBase + r1 - 5) / 4, 1, 4);
@@ -191,7 +191,7 @@ int func_001DCAD8(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
             r->abilities[slots] = 0xFF;
         }
         r->nameId = MsWeaponNameNum(r);
-        MsWeaponName(r->nameId, r->owner, 0, &r->fC);
+        MsWeaponName(r->nameId, r->owner, 0, &r->model);
         return 0;
     }
     return -1;
@@ -200,7 +200,7 @@ int func_001DCAD8(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
 void MsSetWeaponName(SaveEquipment *r)
 {
     r->nameId = MsWeaponNameNum(r);
-    MsWeaponName(r->nameId, r->owner, 0, &r->fC);
+    MsWeaponName(r->nameId, r->owner, 0, &r->model);
 }
 
 int MsApUp(int idx, BtlChr *c, int v, int r) {
@@ -320,9 +320,9 @@ s32 func_001DD2D0(s32 arg0, s32 arg1, s32 arg2) {
         var_16->owner = arg1;
         var_16->kind = 0;
         var_16->equippedBy = 0xFF;
-        var_16->b8 = 1;
-        var_16->b9 = 1;
-        var_16->bA = 0;
+        var_16->damageFormula = 1;
+        var_16->attackPower = 1;
+        var_16->critBonus = 0;
         var_16->slots = 1;
         for (var_5 = 0; var_5 < 4; var_5++) {
             var_16->abilities[var_5] = 0xFF;
@@ -398,9 +398,9 @@ void func_001DD5F8(int idx, BattleRewards *buf)
             w->owner = wrom->owner;
             w->kind = wrom->kind;
             w->equippedBy = 0xFF;
-            w->b8 = wrom->b4;
-            w->b9 = wrom->b5;
-            w->bA = wrom->b6;
+            w->damageFormula = wrom->damageFormula;
+            w->attackPower = wrom->attackPower;
+            w->critBonus = wrom->critBonus;
             slots = wrom->slots;
             n = 0;
             for (i = 0; i < 4; i++) {
@@ -418,7 +418,7 @@ void func_001DD5F8(int idx, BattleRewards *buf)
             }
             w->slots = slots;
             w->nameId = MsWeaponNameNum(w);
-            MsWeaponName(w->nameId, w->owner, 0, &w->fC);
+            MsWeaponName(w->nameId, w->owner, 0, &w->model);
         }
         break;
     default:

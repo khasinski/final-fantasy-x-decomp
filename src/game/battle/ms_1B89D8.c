@@ -638,10 +638,10 @@ void MsSetRamChr(int unused, int id)
             params->accuracy = MsCheckRange(m->stats[7], 1, 0xFF);
             params->f27A = MsCheckRange(m->b2A, 0, 0xFF);
             params->flags278 = m->flags;
-            params->f281 = 1;
+            params->damageFormula = 1;
             params->f285 = 0xFF;
             params->f286 = 0xFF;
-            params->f287 = 0x10;
+            params->attackPower = 0x10;
             params->maxOverdrive = 0x64;
             params->f27B = 0;
             params->overdrive = 0;

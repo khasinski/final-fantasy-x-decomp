@@ -97,11 +97,11 @@ typedef struct SaveEquipment {
     u8 kind;
     u8 equippedBy;
     u8 b7;
-    u8 b8;
-    u8 b9;
-    u8 bA;
+    u8 damageFormula;
+    u8 attackPower;
+    u8 critBonus;
     u8 slots;
-    u16 fC;
+    u16 model; /* MsGetSaveWeaponModel */
     u16 abilities[4];
 } SaveEquipment;
 
@@ -491,9 +491,9 @@ typedef struct FieldEquipment {
     u8 owner;
     u8 kind;
     u8 pad03;
-    u8 b4;
-    u8 b5;
-    u8 b6;
+    u8 damageFormula;
+    u8 attackPower;
+    u8 critBonus;
     u8 slots;
     u16 abilities[4];
 } FieldEquipment;

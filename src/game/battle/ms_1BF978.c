@@ -243,7 +243,7 @@ u8 *func_001C0040(int a) {
 int MsGetSaveChrWeaponModel(int id) {
     SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].weapon, 0);
     if (p != 0) {
-        return p->fC;
+        return p->model;
     }
     return 0;
 }
@@ -251,7 +251,7 @@ int MsGetSaveChrWeaponModel(int id) {
 int MsGetSaveChrArmorModel(int id) {
     SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].armor, 0);
     if (p != 0) {
-        return p->fC;
+        return p->model;
     }
     return 0;
 }
@@ -261,7 +261,7 @@ int MsGetSaveWeaponModel(int id) {
     if (id != 0xFF) {
         p = MsGetSaveWeapon(id, 0);
         if (p != 0) {
-            return p->fC;
+            return p->model;
         }
     }
     return 0;

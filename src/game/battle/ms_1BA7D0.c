@@ -35,9 +35,9 @@ void MsSetRamChrParam(int chr_id)
         wpn[i] = MsGetSaveWeapon(chr->params.equipmentIds[i], 0);
     }
 
-    sub->f281 = 1;
-    sub->f287 = 0x10;
-    sub->f298 = 0;
+    sub->damageFormula = 1;
+    sub->attackPower = 0x10;
+    sub->critBonus = 0;
     sub->f299 = 0;
     sub->f29A = 0;
     sub->f29B = 0;
@@ -71,10 +71,10 @@ void MsSetRamChrParam(int chr_id)
     for (i = 0; i < 2; i++) {
         if (wpn[i] != 0) {
             if (i == 0) {
-                sub->f281 = wpn[0]->b8;
-                sub->f287 = wpn[0]->b9;
+                sub->damageFormula = wpn[0]->damageFormula;
+                sub->attackPower = wpn[0]->attackPower;
             }
-            sub->f298 += wpn[i]->bA;
+            sub->critBonus += wpn[i]->critBonus;
             for (j = 0; j < 4; j++) {
                 u16 ab = wpn[i]->abilities[j];
                 if (ab != 0 && ab != 0xFF) {

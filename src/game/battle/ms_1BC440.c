@@ -73,7 +73,7 @@ void MsSetSaveStartGame(void)
             *dst = *p;
             if (dst->owner < 7) {
                 dst->nameId = MsWeaponNameNum(p);
-                MsWeaponName(dst->nameId, dst->owner, 0, &dst->fC);
+                MsWeaponName(dst->nameId, dst->owner, 0, &dst->model);
             }
         }
     }

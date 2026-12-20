@@ -1019,9 +1019,9 @@ void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
             int targets;
 
             if ((cmd->flags >> 18) & 1) {
-                v40 = ca->params.f281;
+                v40 = ca->params.damageFormula;
                 flg = 1;
-                v44 = ca->params.f287;
+                v44 = ca->params.attackPower;
             } else {
                 flg = 0;
                 v40 = cmd->damageFormula;

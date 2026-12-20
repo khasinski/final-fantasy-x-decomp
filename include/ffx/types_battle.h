@@ -273,9 +273,9 @@ typedef struct BtlItemSlot {
     u16 bribeItem;
     u8 bribeQuantity;
     u8 slotRollBase;
-    u8 equipmentB8;
-    u8 equipmentBA;
-    u8 equipmentB9;
+    u8 equipmentDamageFormula;
+    u8 equipmentCritBonus;
+    u8 equipmentAttackPower;
     u8 abilityRollBase;
     u16 equipmentAbilities[7][2][8]; /* owner, weapon/armor, ability */
     u8 b112;
@@ -387,13 +387,13 @@ typedef struct BattleChrParams {
     u8 savedOverdrive;
     u8 f27F;
     u8 f280;
-    u8 f281;
+    u8 damageFormula;
     u8 f282;
     u8 f283;
     u8 f284;
     u8 f285;
     u8 f286;
-    u8 f287;
+    u8 attackPower;
     u8 doomCount;
     u8 doomDuration;
     u8 f28A;
@@ -401,7 +401,7 @@ typedef struct BattleChrParams {
     s32 f28C;
     s32 currentHp;
     s32 currentMp;
-    u8 f298;
+    u8 critBonus;
     u8 f299;
     u8 f29A;
     u8 f29B;

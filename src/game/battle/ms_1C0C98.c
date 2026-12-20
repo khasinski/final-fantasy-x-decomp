@@ -455,9 +455,9 @@ int func_001C1908(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionDa
     mode_flag = 0;
     if (flag18) {
         u32 w_stat;
-        param_cc = caster->params.f281;
+        param_cc = caster->params.damageFormula;
         param_d4 = cmd->b2D | caster->params.f299;
-        param_d0 = caster->params.f287;
+        param_d0 = caster->params.attackPower;
         w_stat = caster->params.attackStatusFlags;
         if (((tmp_mask >> 1) & 1) || ((tmp_mask >> 2) & 1) || ((tmp_mask >> 3) & 1) || ((tmp_mask >> 4) & 1) || ((tmp_mask >> 5) & 1)) {
             w_stat &= ~2U;
@@ -888,7 +888,7 @@ s32 func_001C2C98(s32 id, s32 a, s32 b) {
     if (temp_2 != 0) {
         temp_4 = MsGetChr(id);
         if (!(!(((u32) temp_2->flags >> 0x12) & 1))) {
-            var_6 = temp_4->params.f281;
+            var_6 = temp_4->params.damageFormula;
             var_5 = temp_2->b2D | temp_4->params.f299;
         } else {
             var_6 = temp_2->damageFormula;
@@ -1279,7 +1279,7 @@ int func_001C3930(BtlChr *c, BtlChr *c2, BattleActionData *act, u32 *flags, int 
         r = brnd(MsGetRndChr(c->f0C, 0)) % 101;
         v = c->params.luck + c->params.statLevels[4] - c2->params.luck + c2->params.statLevels[5];
         if ((act->flags20 >> 3) & 1) {
-            v += c->params.f298;
+            v += c->params.critBonus;
         } else {
             v += act->b27;
         }
