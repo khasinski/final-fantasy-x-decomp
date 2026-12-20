@@ -108,20 +108,15 @@ s32 ovl_09424_0a50(void)
     func_01B05E38(&D_01B08250, 1);
     D_01B08250.flags |= 1;
 
-    {
-        ParticleShake *o = &D_01B08270;
-        func_01B05F40(o, 1);
-        o->flags |= 7;
-        o->curve[0][0] = 1.0f;
-        o->curve[0][1] = 1.0f;
-        o->curve[0][2] = 0.0f;
-        o->curve[1][0] = 4.0f;
-        o->curve[1][1] = 4.0f;
-        o->curve[1][2] = 0.0f;
-        /* DEBT(ORDER): Keep o live across this instruction boundary. */
-        __asm__("" : "+r"(o));
-        o->remaining = 0;
-    }
+    func_01B05F40(&D_01B08270, 1);
+    D_01B08270.curve[0][0] = 1.0f;
+    D_01B08270.curve[0][1] = 1.0f;
+    D_01B08270.curve[0][2] = 0.0f;
+    D_01B08270.curve[1][0] = 4.0f;
+    D_01B08270.curve[1][1] = 4.0f;
+    D_01B08270.curve[1][2] = 0.0f;
+    D_01B08270.remaining = 0;
+    D_01B08270.flags |= 7;
 
     t = func_01B03D88(func_01B010D0);
     func_01B03F50(t);

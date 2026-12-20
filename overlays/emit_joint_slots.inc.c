@@ -151,19 +151,11 @@ void EMIT_JOINT(void)
         emitter->velocity[3] = 0.0f;
         emitter->acceleration[0] = (delta[0] * -2.0f) / 29.0f;
         emitter->acceleration[1] = (delta[1] * -2.0f) / 29.0f;
-        {
-#ifdef LOWERED_ORIGIN
-            /* DEBT(REG): Keep the Z step in $f0 while adjusting vertical motion. */
-            register float dz __asm__("$f0") = delta[2];
-#else
-            float dz = delta[2];
-#endif
-            emitter->acceleration[2] = (dz * -2.0f) / 29.0f;
-        }
-        emitter->acceleration[3] = 0.0f;
+        emitter->acceleration[2] = (delta[2] * -2.0f) / 29.0f;
 #ifdef LOWERED_ORIGIN
         emitter->velocity[1] += -5.5172415f;
         emitter->acceleration[1] += 0.39408869f;
 #endif
+        emitter->acceleration[3] = 0.0f;
     }
 }

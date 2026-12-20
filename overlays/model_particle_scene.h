@@ -224,17 +224,16 @@ static inline void BindSecondBeamModel(ParticleModel *model, ParticleModelUpdate
     model->arg.value = joint;
 }
 
-static inline void SetImpactShake(volatile ParticleShake *shake)
+static inline void SetImpactShake(ParticleShake *shake)
 {
-    /* DEBT(ORDER): Preserve the retail shake parameter store order. */
-    shake->flags |= 3;
-    shake->curve[1][2] = 1.0f;
-    shake->curve[0][2] = 1.0f;
-    shake->curve[1][0] = 1.5f;
     shake->curve[0][0] = 1.5f;
     shake->curve[0][1] = 0.0f;
+    shake->curve[0][2] = 1.0f;
+    shake->curve[1][0] = 1.5f;
     shake->curve[1][1] = 0.0f;
+    shake->curve[1][2] = 1.0f;
     shake->delay = 124;
+    shake->flags |= 3;
 }
 
 static inline void SetImpactBurst(Burst *impact, int timer)

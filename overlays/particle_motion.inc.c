@@ -28,38 +28,14 @@ void PARTICLE_UPDATE(void)
         __asm__ volatile(".align 3");
         EMITTER_ADD_VECTOR(velocity, p->acceleration);
         EMITTER_ADD_VECTOR(position, velocity);
+        ANGLE(velocity, 0) = advance_angle(SPIN(velocity, 0), ANGLE(velocity, 0));
         {
-            /* DEBT(REG): Keep angle in $f0 for the assignment from ANGLE(velocity, 0). */
-            /* DEBT(REG): Keep spin in $f1 for the assignment from SPIN(velocity, 0). */
-            float angle __asm__("$f0"), spin;
-            float next;
-            spin = SPIN(velocity, 0);
-            angle = ANGLE(velocity, 0);
-            next = advance_angle(spin, angle);
-            ANGLE(velocity, 0) = next;
-        }
-        {
-            float *dst;
-            /* DEBT(REG): Keep angle in $f0 for the assignment from ANGLE(velocity, 1). */
-            /* DEBT(REG): Keep spin in $f1 for the assignment from SPIN(velocity, 1). */
-            float angle __asm__("$f0"), spin;
-            float next;
-            dst = &p->angles[1];
-            spin = SPIN(velocity, 1);
-            angle = ANGLE(velocity, 1);
-            next = advance_angle(spin, angle);
-            *dst = next;
+            float *dst = &p->angles[1];
+            *dst = advance_angle(SPIN(velocity, 1), ANGLE(velocity, 1));
         }
         {
             float *dst = &p->angles[2];
-            /* DEBT(REG): Keep angle in $f0 for the assignment from ANGLE(velocity, 2). */
-            /* DEBT(REG): Keep spin in $f1 for the assignment from SPIN(velocity, 2). */
-            float angle, spin __asm__("$f1");
-            float next;
-            spin = SPIN(velocity, 2);
-            angle = ANGLE(velocity, 2);
-            next = advance_angle(spin, angle);
-            *dst = next;
+            *dst = advance_angle(SPIN(velocity, 2), ANGLE(velocity, 2));
         }
     }
 }

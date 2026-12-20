@@ -86,18 +86,12 @@ void func_01B037E0(void) {
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
         p->baseScale = (func_002B3DB0(0.4f) + 1.0f) * 0.02f;
+        p->life = 80;
         p->colorDuration = 0;
         p->delay = 0;
-        {
-            s32 c40;
-            /* DEBT(REG): Keep c80 in $3 for the lifetime store. */
-            register s32 c80 __asm__("$3") = 80;
-            p->life = c80;
-            c40 = 40;
-            p->endColor.rgba[0] = c40;
-            p->endColor.rgba[1] = c40;
-            p->endColor.rgba[2] = c40;
-        }
+        p->endColor.rgba[0] = 40;
+        p->endColor.rgba[1] = 40;
+        p->endColor.rgba[2] = 40;
         p->angularVelocity = func_002B3DB0(0.62831855f);
     }
 }

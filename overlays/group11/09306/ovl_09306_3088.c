@@ -46,15 +46,9 @@ void func_01B03088(Ctx3088 *ctx) {
     } else {
         Node3088 *cur = n->last;
         while (cur != n) {
-            Node3088 *next;
-            Node3088 *p;
-            register void (*fn)(Ctx3088 *) __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
             ctx->node = cur;
-            next = cur->next;
-            p = *(Node3088 *volatile *)&ctx->node;
-            fn = p->vtable->unk1C;
-            fn(ctx);
-            cur = next;
+            cur = cur->next;
+            ctx->node->vtable->unk1C(ctx);
         }
         ctx->node = n;
         n->unk1A = ctx->unk05;

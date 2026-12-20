@@ -55,23 +55,15 @@ typedef struct {
     int finished;
 } PartScene9612;
 
-static inline void SetPartShake(volatile ParticleShake *shake)
+static inline void SetPartShake(ParticleShake *shake)
 {
-    float high = 4.0f;
-    float low = 2.0f;
-    /* DEBT(REG): Preserve the flag load in v0 until both controls are ready. */
-    u32 flags = shake->flags;
-    /* DEBT(ORDER): Load both constants before setting the channel flags. */
-    __asm__("" : "+r"(flags) : "f"(high));
-    shake->flags = flags | 3;
-    shake->curve[1][0] = high;
-    shake->curve[1][1] = low;
-    shake->curve[0][0] = high;
-    shake->curve[0][1] = low;
+    shake->curve[0][0] = 4.0f;
+    shake->curve[0][1] = 2.0f;
     shake->curve[0][2] = 0.0f;
+    shake->curve[1][0] = 4.0f;
+    shake->curve[1][1] = 2.0f;
     shake->curve[1][2] = 0.0f;
-    /* DEBT(ORDER): Finish the zero stores before the return sequence. */
-    __asm__("");
+    shake->flags |= 3;
 }
 
 #endif
