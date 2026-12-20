@@ -105,7 +105,11 @@ typedef struct SaveEquipment {
     u16 abilities[4];
 } SaveEquipment;
 
-/* New-game defaults from PAL group 13, files 3, 31 and 4 respectively. */
+/* New-game defaults from PAL group 13, files 3, 31 and 4 respectively.
+ * options bits, from the accessors in ms_1BC440.c (port names where known):
+ *   1  cursor memory (MsGetSaveConfigCursorSave)      3  hiragana text (MsGetSaveConfigHiragana)
+ *   5  credit names (MsGetSaveConfigCreditName)       16 English (MsSetSaveConfigEnglish)
+ *   14..15 Sphere Grid type: selects ability-map file 9, 10 or 11 (func_00265B58); all three occur in saves. */
 typedef struct SaveMenu {
     union {
         s32 flags;
