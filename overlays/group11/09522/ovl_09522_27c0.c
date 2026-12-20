@@ -15,6 +15,6 @@ void ovl_09522_27c0(u8 *a0)
     buf[0] = (u32)g_ovl_b20;
     buf[1] = (u32)a0;
     fn_ovl_c1e8(buf);
-    *(volatile u32 *)(a0 + 0x18) = 0;
-    *(volatile u32 *)(a0 + 0x1C) = 0;
+    *(u32 *)(a0 + 0x1C) = 0;
+    *(u32 *)(a0 + 0x18) = 0;
 }

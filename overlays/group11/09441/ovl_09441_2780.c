@@ -82,9 +82,8 @@ void func_01B02780(void) {
                 func_01B05C48(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
                 yaw = base->targetYaw;
                 object->param.chr = i;
-                /* DEBT(ORDER): Set the yaw before installing the follow callback. */
-                *(volatile float *)&object->rot.v.y = yaw;
-                *(volatile P8PObjFn *)&object->on_tick = func_01B02738;
+                object->on_tick = func_01B02738;
+                object->rot.v.y = yaw;
             }
 
             func_01B08DB8(track, 15);

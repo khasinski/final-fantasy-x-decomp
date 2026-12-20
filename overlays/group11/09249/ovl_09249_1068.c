@@ -106,9 +106,8 @@ void ovl_09249_11b8(void)
             s0->colorDuration = 24;
             s0->scaleFactor = 0.5f;
             s0->scaleDuration = 24;
-            /* DEBT(ORDER): Preserve the EE store sequence for particle scale and color. */
-            *(volatile float *)&s0->baseScale = sz;
-            *(volatile u8 *)&s0->endColor.rgba[3] = 0;
+            s0->endColor.rgba[3] = 0;
+            s0->baseScale = sz;
         }
     }
 }

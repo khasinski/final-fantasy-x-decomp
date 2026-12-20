@@ -523,8 +523,7 @@ void func_00279D28(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
             break;
         case 1:
             while (i-- != 0) {
-                register float r __asm__("$f1") = particleKeyRandom(); /* DEBT(REG): leave f0 for converting the group size. */
-                pt = pts[grp->idx[(int)(r * (float)grp->n)]];
+                pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
                 func_00279C10(base, ev, &pt);
             }
             break;

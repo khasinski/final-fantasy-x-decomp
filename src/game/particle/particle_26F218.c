@@ -1,6 +1,5 @@
 /* tu_295 0x26f218-0x26fbf8: low; unk_26F218 (config/tu_map.tsv) */
 #include "common.h"
-#include "vu0.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
 #include "ffx/particle_tables.h"
@@ -14,31 +13,28 @@ s8 func_0026F218(s8 a, float s) {
 
 void func_0026F248(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
-    ParticleKeyByte *kp = k;
     u8 *dst;
     float *v;
 
     if (D_006A3BC4 == 0) {
-        /* DEBT(ORDER): keep the key and script live together before the frame check. */
-        __asm__("" : "+r"(base) : "r"(kp));
-        if (kp->frameTime == base->frameTime) {
+        if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
-            if (kp->range != 0) {
+            if (k->range != 0) {
                 a += particleKeyRandom();
             } else {
                 a += a;
             }
             v = SLOT_WORK(float, base, ctx, 0);
             *v = a;
-            if (kp->dst != -1) {
-                dst = particleKeyTarget(base, kp->dst);
+            if (k->dst != -1) {
+                dst = particleKeyTarget(base, k->dst);
             } else {
                 dst = D_006EA450.bytes;
             }
-            dst[0] += func_0026F218(kp->delta[0], *v);
-            dst[1] += func_0026F218(kp->delta[1], *v);
-            dst[2] += func_0026F218(kp->delta[2], *v);
-            dst[3] += func_0026F218(kp->delta[3], *v);
+            dst[0] += func_0026F218(k->delta[0], *v);
+            dst[1] += func_0026F218(k->delta[1], *v);
+            dst[2] += func_0026F218(k->delta[2], *v);
+            dst[3] += func_0026F218(k->delta[3], *v);
         }
     }
 }
@@ -49,29 +45,26 @@ s8 func_0026F380(s8 a, float s) {
 
 void func_0026F3A8(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
-    ParticleKeyByte *kp = k;
     u8 *dst;
     float *v;
 
     if (D_006A3BC4 == 0) {
-        /* DEBT(ORDER): keep the key and script live together before the frame check. */
-        __asm__("" : "+r"(base) : "r"(kp));
-        if (kp->frameTime == base->frameTime) {
+        if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
-            if (kp->range != 0) {
+            if (k->range != 0) {
                 a = (a + particleKeyRandom()) * 0.5f;
             }
             v = SLOT_WORK(float, base, ctx, 0);
             *v = a;
-            if (kp->dst != -1) {
-                dst = particleKeyTarget(base, kp->dst);
+            if (k->dst != -1) {
+                dst = particleKeyTarget(base, k->dst);
             } else {
                 dst = D_006EA450.bytes;
             }
-            dst[0] += func_0026F380(kp->delta[0], *v);
-            dst[1] += func_0026F380(kp->delta[1], *v);
-            dst[2] += func_0026F380(kp->delta[2], *v);
-            dst[3] += func_0026F380(kp->delta[3], *v);
+            dst[0] += func_0026F380(k->delta[0], *v);
+            dst[1] += func_0026F380(k->delta[1], *v);
+            dst[2] += func_0026F380(k->delta[2], *v);
+            dst[3] += func_0026F380(k->delta[3], *v);
         }
     }
 }
@@ -82,30 +75,27 @@ s8 func_0026F4E8(s8 a, float s) {
 
 void func_0026F510(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
-    ParticleKeyByte *kp = k;
     u8 *dst;
     float *v;
 
     if (D_006A3BC4 == 0) {
-        /* DEBT(ORDER): keep the key and script live together before the frame check. */
-        __asm__("" : "+r"(base) : "r"(kp));
-        if (kp->frameTime == base->frameTime) {
+        if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             a = -a;
-            if (kp->range != 0) {
+            if (k->range != 0) {
                 a = (a - particleKeyRandom()) * 0.5f;
             }
             v = SLOT_WORK(float, base, ctx, 0);
             *v = a;
-            if (kp->dst != -1) {
-                dst = particleKeyTarget(base, kp->dst);
+            if (k->dst != -1) {
+                dst = particleKeyTarget(base, k->dst);
             } else {
                 dst = D_006EA450.bytes;
             }
-            dst[0] += func_0026F4E8(kp->delta[0], *v);
-            dst[1] += func_0026F4E8(kp->delta[1], *v);
-            dst[2] += func_0026F4E8(kp->delta[2], *v);
-            dst[3] += func_0026F4E8(kp->delta[3], *v);
+            dst[0] += func_0026F4E8(k->delta[0], *v);
+            dst[1] += func_0026F4E8(k->delta[1], *v);
+            dst[2] += func_0026F4E8(k->delta[2], *v);
+            dst[3] += func_0026F4E8(k->delta[3], *v);
         }
     }
 }
@@ -116,31 +106,28 @@ s16 func_0026F650(s16 a, float s) {
 
 void func_0026F680(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
-    ParticleKeyHalf *kp = k;
     u16 *dst;
     float *v;
 
     if (D_006A3BC4 == 0) {
-        /* DEBT(ORDER): keep the key and script live together before the frame check. */
-        __asm__("" : "+r"(kp), "+r"(base));
-        if (kp->frameTime == base->frameTime) {
+        if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
-            if (kp->range != 0) {
+            if (k->range != 0) {
                 a += particleKeyRandom();
             } else {
                 a += a;
             }
             v = SLOT_WORK(float, base, ctx, 0);
             *v = a;
-            if (kp->dst != -1) {
-                dst = particleKeyTarget(base, kp->dst);
+            if (k->dst != -1) {
+                dst = particleKeyTarget(base, k->dst);
             } else {
                 dst = D_006EA450.halves;
             }
-            dst[0] += func_0026F650(kp->delta[0], *v);
-            dst[1] += func_0026F650(kp->delta[1], *v);
-            dst[2] += func_0026F650(kp->delta[2], *v);
-            dst[3] += func_0026F650(kp->delta[3], *v);
+            dst[0] += func_0026F650(k->delta[0], *v);
+            dst[1] += func_0026F650(k->delta[1], *v);
+            dst[2] += func_0026F650(k->delta[2], *v);
+            dst[3] += func_0026F650(k->delta[3], *v);
         }
     }
 }
@@ -151,29 +138,26 @@ s16 func_0026F7B8(s16 a, float s) {
 
 void func_0026F7E0(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
-    ParticleKeyHalf *kp = k;
     u16 *dst;
     float *v;
 
     if (D_006A3BC4 == 0) {
-        /* DEBT(ORDER): keep the key and script live together before the frame check. */
-        __asm__("" : "+r"(kp), "+r"(base));
-        if (kp->frameTime == base->frameTime) {
+        if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
-            if (kp->range != 0) {
+            if (k->range != 0) {
                 a = (a + particleKeyRandom()) * 0.5f;
             }
             v = SLOT_WORK(float, base, ctx, 0);
             *v = a;
-            if (kp->dst != -1) {
-                dst = particleKeyTarget(base, kp->dst);
+            if (k->dst != -1) {
+                dst = particleKeyTarget(base, k->dst);
             } else {
                 dst = D_006EA450.halves;
             }
-            dst[0] += func_0026F7B8(kp->delta[0], *v);
-            dst[1] += func_0026F7B8(kp->delta[1], *v);
-            dst[2] += func_0026F7B8(kp->delta[2], *v);
-            dst[3] += func_0026F7B8(kp->delta[3], *v);
+            dst[0] += func_0026F7B8(k->delta[0], *v);
+            dst[1] += func_0026F7B8(k->delta[1], *v);
+            dst[2] += func_0026F7B8(k->delta[2], *v);
+            dst[3] += func_0026F7B8(k->delta[3], *v);
         }
     }
 }
@@ -184,30 +168,27 @@ s16 func_0026F920(s16 a, float s) {
 
 void func_0026F948(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
-    ParticleKeyHalf *kp = k;
     u16 *dst;
     float *v;
 
     if (D_006A3BC4 == 0) {
-        /* DEBT(ORDER): keep the key and script live together before the frame check. */
-        __asm__("" : "+r"(kp), "+r"(base));
-        if (kp->frameTime == base->frameTime) {
+        if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             a = -a;
-            if (kp->range != 0) {
+            if (k->range != 0) {
                 a = (a - particleKeyRandom()) * 0.5f;
             }
             v = SLOT_WORK(float, base, ctx, 0);
             *v = a;
-            if (kp->dst != -1) {
-                dst = particleKeyTarget(base, kp->dst);
+            if (k->dst != -1) {
+                dst = particleKeyTarget(base, k->dst);
             } else {
                 dst = D_006EA450.halves;
             }
-            dst[0] += func_0026F920(kp->delta[0], *v);
-            dst[1] += func_0026F920(kp->delta[1], *v);
-            dst[2] += func_0026F920(kp->delta[2], *v);
-            dst[3] += func_0026F920(kp->delta[3], *v);
+            dst[0] += func_0026F920(k->delta[0], *v);
+            dst[1] += func_0026F920(k->delta[1], *v);
+            dst[2] += func_0026F920(k->delta[2], *v);
+            dst[3] += func_0026F920(k->delta[3], *v);
         }
     }
 }

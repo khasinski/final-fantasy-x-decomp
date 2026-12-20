@@ -1,5 +1,4 @@
 #include "p8_character_path.h"
-#include "vu0.h"
 
 #include "ovl_resident.h"
 extern int func_001B6BB0(int, P8Point *);
@@ -38,9 +37,9 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
 
     {
         float z = 0.0f;
-        *(volatile float *)&a0->control[0].x = z;
-        *(volatile float *)&a0->control[0].z = z;
-        *(volatile float *)&a0->control[0].y = z;
+        a0->control[0].z = z;
+        a0->control[0].y = z;
+        a0->control[0].x = z;
     }
     copy_vec(&a0->control[4], &v10);
     func_002DD068(&a0->control[1], &v10, f12);
@@ -63,7 +62,6 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     t = func_01B03608(ovl_09355_4e78);
     t->group = 1;
     t->arg.work = a0;
-    /* DEBT(ORDER): Preserve the boundary between the preceding and following updates. */
     func_01B037D0(t);
 }
 
@@ -89,8 +87,7 @@ void ovl_09355_4e78(P8Task *a0)
         pos.z = func_01B044E0(s0->control[0].z, s0->control[1].z, s0->control[2].z, s0->control[3].z, s0->control[4].z, t);
         func_002DD020(&pos, &s0->origin, &pos);
     } else {
-        __asm__ volatile("lq $7, 0(%0)" : : "r"(&s0->destination) : "$7", "memory");
-        __asm__ volatile("sq $7, 0(%0)" : : "r"(&pos) : "memory");
+        copy_vec(&pos, &s0->destination);
     }
 
     func_001B6BB0(s0->characterId, &pos);

@@ -10,9 +10,8 @@ void ovl_09468_2a18(Msg2A18 *m) {
     o->col30[2] = (float)o->particle.scale[2] * (1.0f / 4096.0f);
     o->col30[3] = (float)o->particle.scale[3] * (1.0f / 4096.0f);
     func_002DD0B0(o->dst40, m->vec);
-    /* DEBT(ORDER): volatile stores preserve sw/sh/sh ordering */
-    *(volatile u32 *)&o->flags = o->flags | 1U;
     h = m->h08;
-    ((volatile Ovl9468Node *)o)->framesLeft = h;
-    ((volatile Ovl9468Node *)o)->duration = h;
+    o->duration = h;
+    o->framesLeft = h;
+    o->flags |= 1U;
 }

@@ -1,5 +1,4 @@
 #include "p6_overlay.h"
-#include "vu0.h"
 
 extern P6NodeVt D_01B050F0;
 extern void yiGetBackColor(void *);
@@ -39,7 +38,6 @@ void func_01B0ABA0(P6AttachArg *arg) {
         {
             char *one30 = base + 0x30;
             char *zero40 = base + 0x40;
-            /* DEBT(ORDER): Require one50, back, one60, zero70, one20, one30, zero40 at this point to constrain instruction scheduling. */
             __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                              "vitof0.xyzw $vf30, $vf31\n"
                              "sqc2     $vf30, 0(%1)\n"
@@ -62,9 +60,9 @@ void func_01B0ABA0(P6AttachArg *arg) {
     {
         float one = 1.0f;
         float step = 0.005f;
-        *(volatile float *)(base + 0xd4) = one;
-        *(volatile int *)(base + 0xe8) = 1;
-        *(volatile float *)(base + 0xdc) = step;
-        *(volatile float *)(base + 0xd8) = one;
+        *(float *)(base + 0xd8) = one;
+        *(int *)(base + 0xe8) = 1;
+        *(float *)(base + 0xdc) = step;
+        *(float *)(base + 0xd4) = one;
     }
 }

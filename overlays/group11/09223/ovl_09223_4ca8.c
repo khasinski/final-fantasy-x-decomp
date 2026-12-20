@@ -92,12 +92,12 @@ s32 func_01B04CA8(void) {
         Args6 *q = &arg.vecs.u.q;
         u8 id = (u8)D_01B004EC;
         arg.vecs.u.q.a = D_01B009E0;
-        *(volatile u8 *)(D_01B00990 + 0x40) = id;
-        *(void * volatile *)&q->d = D_01B00910;
-        *(void * volatile *)&q->e = D_01B00950;
-        *(void * volatile *)&q->f = D_01B00990;
-        *(volatile u8 *)(D_01B00910 + 0x30) = id;
-        *(volatile u8 *)(D_01B00950 + 0x34) = id;
+        q->f = D_01B00990;
+        D_01B00910[0x30] = id;
+        D_01B00950[0x34] = id;
+        q->d = D_01B00910;
+        q->e = D_01B00950;
+        D_01B00990[0x40] = id;
         q->b = D_01B008C8;
         q->c = D_01B006A0;
         func_01B08CB0(q);
@@ -118,13 +118,13 @@ s32 func_01B04CA8(void) {
     {
         u8 id = D_01B004F8;
         arg.p.c = D_01B006A0;
-        *(volatile u8 *)(D_01B00BB0 + 0x40) = id;
-        *(void * volatile *)&arg.p.d = D_01B00B30;
-        *(void * volatile *)&arg.p.e = D_01B00B70;
-        *(void * volatile *)&arg.p.f = D_01B00BB0;
-        *(void * volatile *)&arg.p.a = D_01B00C00;
-        *(volatile u8 *)(D_01B00B30 + 0x30) = id;
-        *(volatile u8 *)(D_01B00B70 + 0x34) = id;
+        arg.p.f = D_01B00BB0;
+        arg.p.a = D_01B00C00;
+        D_01B00B30[0x30] = id;
+        D_01B00B70[0x34] = id;
+        arg.p.d = D_01B00B30;
+        arg.p.e = D_01B00B70;
+        D_01B00BB0[0x40] = id;
         arg.p.b = D_01B008C8;
         func_01B08CB0(&arg.p);
     }

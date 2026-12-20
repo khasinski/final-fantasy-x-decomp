@@ -110,8 +110,7 @@ void func_0026B430(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
             break;
         case 1:
             while (i-- != 0) {
-                register float r __asm__("$f1") = particleKeyRandom(); /* DEBT(REG): leave f0 for converting the group size. */
-                pt = pts[grp->idx[(int)(r * (float)grp->n)]];
+                pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
                 func_0026B338(base, ev, &pt);
             }
             break;
@@ -190,8 +189,7 @@ void func_0026B730(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
             break;
         case 1:
             while (i-- != 0) {
-                register float r __asm__("$f1") = particleKeyRandom(); /* DEBT(REG): leave f0 for converting the group size. */
-                pt = pts[grp->idx[(int)(r * (float)grp->n)]];
+                pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
                 func_0026B678(base, ev, &pt);
             }
             break;
@@ -280,11 +278,6 @@ typedef struct PointMorphWork {
 void func_0026BB78(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
 {
     PointMorphWork *w = SLOT_WORK(PointMorphWork, base, ctx, 0);
-    T6_LtRes *res;
-    u32 ia;
-    u32 ib;
-    T6_LtRes *ra;
-    T6_LtRes *rb;
     T6_LtPt *a;
     T6_LtPt *b;
     T6_LtPt *dst;
@@ -301,19 +294,13 @@ void func_0026BB78(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
             w->acceleration += k->acceleration;
         }
     }
-    ia = k->resourceA;
-    if (ia == 0xFFFF && k->resourceB == ia) {
+    if (k->resourceA == 0xFFFF && k->resourceB == 0xFFFF) {
         return;
     }
-    ib = k->resourceB;
-    res = D_006A3924->res;
-    /* DEBT(CAST): index first, base second (the operand order of the original address sums) */
-    ra = (T6_LtRes *)((ia * sizeof(*res)) + (u32)res);
-    rb = (T6_LtRes *)((ib * sizeof(*res)) + (u32)res);
+    a = D_006A3924->res[k->resourceA].pts;
+    b = D_006A3924->res[k->resourceB].pts;
+    n = D_006A3924->res[k->resourceA].pointCount;
     t = w->weight;
-    b = rb->pts;
-    a = ra->pts;
-    n = ra->pointCount;
     dst = w->points;
     if (dst == 0) {
         T6_LtPt *p = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, n << 3);
@@ -325,16 +312,8 @@ void func_0026BB78(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
     }
     out = dst;
     __asm__ volatile("qmtc2.ni %0, $vf6" : : "r"(t));
-    /* DEBT(FAKE): reproduce the VU0 point loop with its three padding nops before the branch. */
-    n--;
-    if (n != -1) {
-        do {
-            VU0_MORPH_S16_POINT(out, a, b);
-            n--;
-            __asm__ volatile("nop");
-            __asm__ volatile("sll $0, $0, 0");
-            __asm__ volatile(".set noreorder\n\tnop\n\t.set reorder");
-        } while (n != -1);
+    while (n-- != 0) {
+        VU0_MORPH_S16_POINT(out, a, b);
     }
     base->pts = dst;
 }

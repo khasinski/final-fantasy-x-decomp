@@ -1,11 +1,6 @@
 #include "p8_motion.h"
 #include "common.h"
 
-#define COPY_VEC4(dst, src) { \
-    __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory"); \
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory"); \
-}
-
 static __inline__ void copy_vec4_a3(void *dst, void *src)
 {
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
@@ -78,7 +73,7 @@ void func_01B01CD8(Sub1CD8 *s)
             void *d = s->v7C0;
             copy_vec4_a3(d, p770);
         }
-        COPY_VEC4(s->v7A0, s->v750);
+        copy_vec4_a3(s->v7A0, s->v750);
     }
     {
         float f2 = s->v730[1];
@@ -91,12 +86,10 @@ void func_01B01CD8(Sub1CD8 *s)
         a0 = v20;
         f0 = 1.0f;
         a2 = v10;
-        /* DEBT(ORDER): Schedule the scalar and vector address together before clearing v780. */
-        __asm__("" :  : "r"(a2));
-        *(volatile float *)&s->v780[0] = 0.0f;
-        *(volatile float *)&s->v780[1] = 0.0f;
-        *(volatile float *)&s->v780[2] = 0.0f;
-        *(volatile float *)&s->v780[3] = 0.0f;
+        s->v780[0] = 0.0f;
+        s->v780[1] = 0.0f;
+        s->v780[2] = 0.0f;
+        s->v780[3] = 0.0f;
         v20[1] = f2;
         v10[2] = f1;
         v10[3] = f0;
