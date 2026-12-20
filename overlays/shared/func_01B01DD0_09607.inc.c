@@ -9,6 +9,5 @@ void SHARED_FN(void)
     obj->active = 1;
     func_002DD128(obj->matrix);
     func_002DD318(obj->matrix, obj->matrix, scene->heading);
-    MMI_COPY_LQ_A3(obj->matrix[3], scene->start);
-    MMI_COPY_SQ_A3(obj->matrix[3]);
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(obj->matrix[3]), "r"(scene->start) : "$7", "memory");
 }

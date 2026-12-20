@@ -1,6 +1,6 @@
 #include "model_particle_scene.h"
 
-#define COPY_VEC(dst, src) { MMI_COPY_LQ_A3(dst, src); MMI_COPY_SQ_A3(dst); }
+#define COPY_VEC(dst, src) __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
 
 extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0DE20[];

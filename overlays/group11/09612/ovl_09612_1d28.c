@@ -1,15 +1,9 @@
 #include "p8_motion.h"
 #include "p9_vm.h"
 #include "particle_part_scene.h"
-#include "vu0.h"
 #include "externs.h"
 
 typedef unsigned int u128 __attribute__((mode(TI)));
-
-#define copy_vec_m(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
-} while (0)
 
 extern PartScene9612 *D_01B0A568;
 extern u8 *D_01B01874;

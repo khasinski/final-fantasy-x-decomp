@@ -1,10 +1,4 @@
 #include "particle_part_scene.h"
-#include "vu0.h"
-
-#define copy_vec_m(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
-} while (0)
 
 static inline void copy_vec(void *dst, void *src) {
     __asm__ volatile("lq       $7, 0(%1)\n"
@@ -41,7 +35,7 @@ void func_01B01E90(void) {
         float *p14f0 = s->vec14F0;
         v1[2] = 0.0f;
         v1_p = v1;
-        copy_vec_m(p14f0, v1_p);
+        copy_vec(p14f0, v1_p);
     }
     copy_vec(s->vec1500, v0);
     func_01B04600(-1, s->buf14B0);

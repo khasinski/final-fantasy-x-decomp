@@ -1,9 +1,8 @@
 #include "model_particle_scene.h"
 #include "animated_particle_slot.h"
-#include "vu0.h"
 #include "ovl_resident.h"
 
-#define COPY_VEC(dst, src) { MMI_COPY_LQ_A3(dst, src); MMI_COPY_SQ_A3(dst); }
+#define COPY_VEC(dst, src) __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
 
 extern ParticleScene9351 *D_01B0E828;
 extern u8 D_01B0D6B8[];
