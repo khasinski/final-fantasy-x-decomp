@@ -64,7 +64,6 @@ void ovl_09649_01b01318(void)
         float *dst;
         float sc = 0.100000001f;
         dst = m0[3];
-        __asm__ volatile("" : "+r"(dst)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         VU0_SCALE_XYZ_VF1(dst, v0, sc);
     }
 

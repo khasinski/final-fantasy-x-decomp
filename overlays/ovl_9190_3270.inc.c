@@ -124,9 +124,7 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
             OvlNodeB *p44;
             float *pos;
             p44 = n->p44;
-            __asm__("" : : "r"(dir.v)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             h.node = n;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             pos = p44->f20;
             {
                 HelperArg *a0 = hp;

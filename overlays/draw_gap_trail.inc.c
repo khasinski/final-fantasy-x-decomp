@@ -445,7 +445,7 @@ last:
             register u8 mat asm("$6") = 0x44;
             u32 ctx;
             u32 col;
-            register u32 proj asm("$7");
+            u32 proj;
             asm("");
             ctx = D_00303550;
             col = 0x80808080;
@@ -476,7 +476,6 @@ last:
             func_002DCE38(override, D_01B009C0, override);
             draw.override = &override;
             } else {
-                asm("" : "+r"(proj));
                 draw.override = 0;
             }
         }

@@ -32,7 +32,7 @@ void ovl_09209_01b03528(void)
     func_01B07648(s1, s3, 5, 0, 0, 0, 0.08f);
     copy_vec128(s0 + 0x6C0, s2);
     {
-        register s32 idx __asm__("$8") = *(s32 *)(s0 + 0x62AC); /* DEBT(REG): pin to match ee-gcc register allocation */
+        s32 idx = *(s32 *)(s0 + 0x62AC);
         u8 *cur = s0 + idx * 0x130;
         *(u16 *)(cur + 0x124) &= ~1;
     }

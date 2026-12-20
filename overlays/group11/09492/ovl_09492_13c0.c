@@ -65,8 +65,6 @@ void func_01B013C0(TargetMotion_09492 *s2)
         {
             float *p760 = s2->approach;
             float *pv2 = v2;
-            /* DEBT(ORDER): Form the approach address before the temporary vector. */
-            __asm__("" : "+r"(pv2) : "r"(pv2), "r"(p760) : "$2");
             v3[2] = 0.0f;
             v2[0] = p3[0] + (p4[0] - p3[0]) * 0.5f;
             v2[1] = p3[1] + (p4[1] - p3[1]) * 0.5f;

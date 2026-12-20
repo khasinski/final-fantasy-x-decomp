@@ -200,8 +200,7 @@ void func_01B01A30(P8Task *task)
 
 void func_01B01A98(void)
 {
-    /* DEBT(REG): Keep w in $16 to avoid an extra move. */
-    register Ovl09555Work *w __asm__("$16") = D_01B0ABE8;
+    Ovl09555Work *w = D_01B0ABE8;
     float pos[4];
     float rot[4];
 

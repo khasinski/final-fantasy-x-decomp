@@ -64,8 +64,6 @@ static inline void restartSceneResource(ResourceNodeInit *message, ResourceNode 
                                         void (*start)(ResourceNodeInit *))
 {
     ResourceNodeInit *arg;
-    /* DEBT(ORDER): Finish forming the node address before passing the command. */
-    asm("" : "+m"(message->index) : "r"(node));
     arg = message;
     /* DEBT(ORDER): Leave the object store in the call delay slot. */
     message->object = node;

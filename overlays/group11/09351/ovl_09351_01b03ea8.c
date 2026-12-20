@@ -63,8 +63,7 @@ void func_01B03EA8(ParticleImpactModel *a0)
 
     {
         void *s2 = D_01B0D6B8;
-        /* DEBT(REG): Keep the model table anchor in s1 across the release and setup calls. */
-        register ParticleModel *s1 __asm__("$17") = D_01B0E540;
+        ParticleModel *s1 = D_01B0E540;
         func_01B08F88(s2, s1);
 
         s5 = s1 - 7;

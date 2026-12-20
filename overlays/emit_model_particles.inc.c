@@ -49,8 +49,7 @@ void EMIT_PARTICLES(void) {
         register ColorTrack *first __asm__("$19"), *second __asm__("$20");
         /* DEBT(REG): Keep model in $18 for the assignment to dst. */
         register ParticleModel *model __asm__("$18");
-        /* DEBT(REG): Preserve the emitter matrix in s8 across point-transform calls. */
-        register float (*transform)[4] __asm__("$30");
+        float (*transform)[4];
         dst = effect->model.position;
         transform = effect->emitter.matrix;
         model = &effect->model;
@@ -125,17 +124,10 @@ void EMIT_PARTICLES(void) {
         INIT_COLOR(second, 60);
 
         {
-            /* DEBT(REG): Keep object_index in $21 for the test (object_index = 0; (stop = (object_index < OBJECTS.count)); object_index++). */
-            register int object_index __asm__("$21");
+            int object_index;
             for (object_index = 0; (c_2_0 = (object_index < OBJECTS.count)); object_index++) {
                 SET_OBJECT(object_index, 6);
             }
-        }
-        {
-            /* DEBT(REG): Keep base in $23 for the value emitter. */
-            register Emitter *base __asm__("$23") = emitter;
-            /* DEBT(ORDER): Require base at this point to constrain instruction scheduling. */
-            __asm__("" : : "r"(base));
         }
         burst->color[0] = 128;
         burst->color[1] = 128;

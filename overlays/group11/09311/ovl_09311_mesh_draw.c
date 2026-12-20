@@ -154,8 +154,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     Qword *pkt;
     u64 alpha;
     int next_x;
-    /* DEBT(REG): retail counts the packet loop down in a0. */
-    register int j __asm__("$4");
+    int j;
     int i = 0;
     /* DEBT(REG): retail keeps the triangle cursor in s0 and the normal pointer in s1. */
     register MeshTri *tri __asm__("$16");
