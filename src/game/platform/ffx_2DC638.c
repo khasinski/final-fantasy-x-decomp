@@ -10,7 +10,7 @@ void func_002DC638(void)
 {
     int status;
 
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(status));
+    VU0_CFC2_NI(status, 28);
     status |= 0x200;
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(status));
 }

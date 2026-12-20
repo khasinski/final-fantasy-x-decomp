@@ -154,7 +154,7 @@ void rcfxParticleCalcForce(R2Obj1A44 *o)
     }
     {
         int k_dm;
-        __asm__ volatile("mfc1 %0, %1" : "=r"(k_dm) : "f"(dt_mass));
+        MIPS_MFC1(k_dm, dt_mass);
         for (i = 0; i < n; i++) {
             float *t = tmp;
             VU0_SCALE_XYZ_VF31(t, &force[i], k_dm);

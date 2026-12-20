@@ -40,13 +40,7 @@ void func_01B0A3B0(P9Track *tr, float *dst)
     func_01B08DD8(m, rot);
     func_002DCE08(vec, m, vec);
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%2)"
-                     :
-                     : "r"(tr->ref), "r"(vec), "r"(dst)
-                     : "memory");
+    VU0_ADD_XYZ_SRC_FIRST(dst, tr->ref, vec);
 }
 
 void func_01B0A4E0(P9Track *tr, float *dst)
@@ -84,11 +78,5 @@ void func_01B0A4E0(P9Track *tr, float *dst)
     func_01B08DD8(m, rot);
     func_002DCE08(vec, m, vec);
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%2)"
-                     :
-                     : "r"(tr->ref), "r"(vec), "r"(dst)
-                     : "memory");
+    VU0_ADD_XYZ_SRC_FIRST(dst, tr->ref, vec);
 }

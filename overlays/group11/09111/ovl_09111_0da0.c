@@ -63,13 +63,7 @@ void ovl_09111_0da0(void)
     for (i = 0; i < 5; i++) {
         dst += 4;
         func_002DCE08(v80, mat, g_4a0[i]);
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0(%1)\n"
-                         "vadd.xyz $vf1, $vf1, $vf2\n"
-                         "sqc2     $vf1, 0(%2)"
-                         :
-                         : "r"(v40), "r"(v80), "r"(dst)
-                         : "memory");
+        VU0_ADD_XYZ_SRC_FIRST(dst, v40, v80);
         ovl_4ad0(v70, v50, dst);
         dst[3] = v70[1];
         MMI_COPY_VEC_A3(v50, dst);

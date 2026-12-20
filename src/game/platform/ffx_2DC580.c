@@ -11,7 +11,7 @@ int func_002DC580(void)
 {
     u32 st;
 
-    __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(st));
+    VU0_CFC2_NI(st, 29);
     if ((st & 0xF) == 1) {
         return 1;
     }
@@ -29,7 +29,7 @@ void func_002DC5B0(u16 addr, V7VuQword *p)
     u64 hi = p->d[1];
     u64 lo = p->d[0];
     val.d[1] = hi;
-    __asm__ volatile("cfc2.ni %0, $vi1" : "=r"(vi1));
+    VU0_CFC2_NI(vi1, 1);
     val.d[0] = lo;
     __asm__ volatile("qmfc2.ni %0, $vf1" : "=r"(vf1));
     __asm__ volatile("qmtc2.ni %0, $vf1" : : "r"(*(u_long128 *)&val));

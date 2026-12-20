@@ -567,7 +567,7 @@ int func_002DD9B0(void *a)
     __asm__ volatile("vnop");
     __asm__ volatile("vnop");
     __asm__ volatile("vnop");
-    __asm__ volatile("cfc2.ni %0, $vi16" : "=r"(r));
+    VU0_CFC2_NI(r, 16);
     return r & 0xC0;
 }
 
@@ -593,7 +593,7 @@ int func_002DD9F8(void *a, void *b, void *c)
     __asm__ volatile("vnop");
     __asm__ volatile("vnop");
     __asm__ volatile("vnop");
-    __asm__ volatile("cfc2.ni %0, $vi16" : "=r"(r));
+    VU0_CFC2_NI(r, 16);
     return r & 0xC0;
 }
 

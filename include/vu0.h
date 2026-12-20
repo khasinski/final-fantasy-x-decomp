@@ -595,6 +595,9 @@
 #define VU0_ADD_XYZ(dst, a, b) \
     __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
                      : : "r"(dst), "r"(a), "r"(b) : "memory")
+#define VU0_ADD_XYZ_SRC_FIRST(dst, a, b) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" \
+                     : : "r"(a), "r"(b), "r"(dst) : "memory")
 #define VU0_ADD_XYZ_INPLACE(dst, src) \
     __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
                      : : "r"(dst), "r"(src) : "memory")
@@ -629,6 +632,14 @@
 #define VU0_ADD_XYZ_VF31_INPLACE(dst, src) \
     __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
                      : : "r"(dst), "r"(src) : "memory")
+#define VU0_SUB_XYZ_VF31_INPLACE(dst, src) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tvsub.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
+                     : : "r"(dst), "r"(src) : "memory")
+#define VU0_FTOI0_INPLACE(v) \
+    __asm__ volatile("qmtc2.ni %0, $vf31\n\tvftoi0.xyzw $vf31, $vf31\n\tqmfc2.ni %0, $vf31" : "+r"(v))
+#define VU0_FTOI4_VF31(dst, src) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tvftoi4.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%1)" \
+                     : : "r"(src), "r"(dst) : "memory")
 #define VU0_SCALE_XYZ_VF31(dst, src, bits) \
     __asm__ volatile("lqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%2)" \
                      : : "r"(src), "r"(bits), "r"(dst) : "memory")

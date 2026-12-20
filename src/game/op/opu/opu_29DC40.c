@@ -670,8 +670,8 @@ u16 *func_0029F2B8(ScriptThread *th, u16 *pc)
         __asm__("" : "+r"(dst)); /* DEBT(ORDER): form the destination address before loading the second position */
         end = s2->pos;
         scale = 0x39800000;
-        __asm__ volatile("mfc1 %0, %1" : "=r"(t3) : "f"(weight));
-        __asm__ volatile("mfc1 %0, %1" : "=r"(t4) : "f"(height));
+        MIPS_MFC1(t3, weight);
+        MIPS_MFC1(t4, height);
         __asm__ volatile("qmtc2.ni %0, $vf20" : : "r"(t3));
         __asm__ volatile("qmtc2.ni %0, $vf21" : : "r"(t4));
         __asm__ volatile("lqc2 $vf22, 0(%0)" : : "r"(start) : "memory");

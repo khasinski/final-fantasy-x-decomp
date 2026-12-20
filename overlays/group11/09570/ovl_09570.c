@@ -168,7 +168,7 @@ void func_01B00A20(W3Task *t)
     VEC3_SUB(d, q, p);
     rcVec3fLength((Vec4 *)d);
     k = 0.125f;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(ki) : "f"(k));
+    MIPS_MFC1(ki, k);
     VEC3_SCALE(d, d, ki);
     o->pos[0] = p[0];
     o->pos[1] = p[1];

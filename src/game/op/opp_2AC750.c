@@ -615,7 +615,7 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
             f2 = sub->params[0].xyz[2];
             f0v = w->scale;
             __asm__("cvt.w.s %0, %1" : "=f"(f3t) : "f"(f2)); /* DEBT(REG) */
-            __asm__ volatile("mfc1 %0, %1" : "=r"(sh) : "f"(f3t));
+            MIPS_MFC1(sh, f3t);
             f1 = w->scaleStep;
             e = w->phase;
             f0v -= f1;
@@ -1043,7 +1043,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
                 YOD_SEQ();
                 sp.pkt = rv;
                 __asm__("cvt.w.s %0, %1" : "=f"(f3t) : "f"(f2)); /* DEBT(REG) */
-                __asm__ volatile("mfc1 %0, %1" : "=r"(sh) : "f"(f3t));
+                MIPS_MFC1(sh, f3t);
                 r2 = sp.n;
                 f0 = w->scale;
                 f1 = w->scaleStep;
@@ -1293,10 +1293,7 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
 
     input.angle = e->position.parts.xyz[2];
     a = input.bits;
-    __asm__ volatile("qmtc2.ni    %0, $vf31\n\t"
-                     "vftoi0.xyzw $vf31, $vf31\n\t"
-                     "qmfc2.ni    %0, $vf31"
-                     : "+r"(a));
+    VU0_FTOI0_INPLACE(a);
     tb = eff_sin_t;
     /* DEBT(FAKE): hides the table address so that only its `lui` half is shared with the reload below */
     __asm__("" : "+r"(tb));

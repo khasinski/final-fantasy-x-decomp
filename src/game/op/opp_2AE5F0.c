@@ -499,10 +499,7 @@ void func_002AEDC0(ScriptThread *o, OpusPool *b)
     p->clamp.reg = a1;
     OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing a3. */
     a3 = *(s32 *)&t->params[0].xyz[1];
-    __asm__ volatile("qmtc2.ni %0, $vf31\n\t"
-                     "vftoi0.xyzw $vf31, $vf31\n\t"
-                     "qmfc2.ni %0, $vf31"
-                     : "+r"(a3));
+    VU0_FTOI0_INPLACE(a3);
     p->test.data = a2;
     OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing a3. */
     a3 = a3 * k13;
@@ -531,10 +528,7 @@ void func_002AEDC0(ScriptThread *o, OpusPool *b)
         u_long128 e;
 
         w = *(s32 *)&t->params[0].xyz[0];
-        __asm__ volatile("qmtc2.ni %0, $vf31\n\t"
-                         "vftoi0.xyzw $vf31, $vf31\n\t"
-                         "qmfc2.ni %0, $vf31"
-                         : "+r"(w));
+        VU0_FTOI0_INPLACE(w);
         {
         u8 alphaLow = t->data.draw.mode.alpha.low;
         w0 = alphaLow;
@@ -664,10 +658,7 @@ void func_002AEFB8(ScriptSub *a)
     k13 = 0xD;
     p->clamp.reg = a1;
     a3 = *(s32 *)&t->params[0].xyz[1];
-    __asm__ volatile("qmtc2.ni %0, $vf31\n\t"
-                     "vftoi0.xyzw $vf31, $vf31\n\t"
-                     "qmfc2.ni %0, $vf31"
-                     : "+r"(a3));
+    VU0_FTOI0_INPLACE(a3);
     p->test.data = a2;
     a3 = a3 * k13;
     p->test.reg = t0;
@@ -699,10 +690,7 @@ void func_002AEFB8(ScriptSub *a)
         u_long128 e;
 
         w = *(s32 *)&t->params[0].xyz[0];
-        __asm__ volatile("qmtc2.ni %0, $vf31\n\t"
-                         "vftoi0.xyzw $vf31, $vf31\n\t"
-                         "qmfc2.ni %0, $vf31"
-                         : "+r"(w));
+        VU0_FTOI0_INPLACE(w);
         f2 = 16.0f;
         w <<= 4;
         p->alpha.ui32[0] = w0;

@@ -76,7 +76,7 @@ void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles)
         denom = particles->endTime - prev;
         prev = b0 - prev;
         prev = prev / denom;
-        __asm__ volatile("mfc1 %0, %1" : "=r"(ti) : "f"(prev));
+        MIPS_MFC1(ti, prev);
         nail->lastTime = b0;
     }
 

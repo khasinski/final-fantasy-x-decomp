@@ -133,8 +133,8 @@ void func_001AC290(float *dst, float *a, float *b, float weightA, float weightB)
 {
     u32 firstWeightBits;
     u32 secondWeightBits;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(firstWeightBits) : "f"(weightA));
-    __asm__ volatile("mfc1 %0, %1" : "=r"(secondWeightBits) : "f"(weightB));
+    MIPS_MFC1(firstWeightBits, weightA);
+    MIPS_MFC1(secondWeightBits, weightB);
     __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(a) : "memory");
     __asm__ volatile("lqc2 $vf5, 0(%0)" : : "r"(b) : "memory");
     __asm__ volatile("qmtc2.ni %0, $vf6" : : "r"(firstWeightBits));
@@ -475,7 +475,7 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
         register float ratio __asm__("$f20") = v[2] / v[0];
         float ratio2;
         u32 mask = 0x7F800000;
-        __asm__ volatile("mfc1 %0, %1" : "=r"(bits) : "f"(ratio));
+        MIPS_MFC1(bits, ratio);
         exp = bits;
         __asm__("" :  : "r"(exp));
         exp &= mask;
@@ -501,7 +501,7 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     if (pitch != 0) {
         float ratio = v[1] / len[1];
         u32 mask = 0x7F800000;
-        __asm__ volatile("mfc1 %0, %1" : "=r"(bits) : "f"(ratio));
+        MIPS_MFC1(bits, ratio);
         exp = bits;
         __asm__("" :  : "r"(exp));
         exp &= mask;

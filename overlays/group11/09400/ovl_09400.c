@@ -128,7 +128,7 @@ void func_01B006B0(W3Task *t)
     func_002DCE08(vb, m2, vb);
     VEC3_SUB(d, vb, va);
     k = 0.06666667f;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(ki) : "f"(k));
+    MIPS_MFC1(ki, k);
     VEC3_SCALE(d, d, ki);
     ki = o->flagsBC | 0x2000;
     o->flagsBC = ki;

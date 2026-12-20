@@ -66,7 +66,7 @@ int func_00123C60(void)
 {
     int status;
 
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(status));
+    VU0_CFC2_NI(status, 28);
     return status;
 }
 

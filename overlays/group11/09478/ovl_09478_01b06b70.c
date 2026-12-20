@@ -167,7 +167,7 @@ void ovl_09478_01b06e90(void)
     {
         float half = 0.5f;
         u32 bits;
-        __asm__ volatile("mfc1 %0, %1" : "=r"(bits) : "f"(half));
+        MIPS_MFC1(bits, half);
         __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(v180) : "memory");
         __asm__ volatile("qmtc2 %0, $vf2" : : "r"(bits));
         __asm__ volatile("vmulx.xyzw $vf1xyzw, $vf1xyzw, $vf2x");

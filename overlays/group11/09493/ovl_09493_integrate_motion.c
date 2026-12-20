@@ -70,13 +70,7 @@ void func_01B01C90(void) {
                 float *acceleration = it->motion.acceleration;
                 ADD_VELOCITY(velocity, acceleration);
                 saved = position;
-                __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                                 "lqc2     $vf2, 0(%1)\n"
-                                 "vadd.xyz $vf1, $vf1, $vf2\n"
-                                 "sqc2     $vf1, 0(%2)"
-                                 :
-                                 : "r"(position), "r"(velocity), "r"(saved)
-                                 : "memory");
+                VU0_ADD_XYZ_SRC_FIRST(saved, position, velocity);
 
                 t = (float)it->motion.remaining / (float)m->duration;
                 m->angles[0] = lerp_ang(m->ends[0], 0.0f, t);

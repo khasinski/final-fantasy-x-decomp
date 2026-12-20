@@ -10,7 +10,7 @@ u32 func_002DC2B0(void)
 {
     u32 v;
 
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(v));
+    VU0_CFC2_NI(v, 28);
     return (v >> 2) & 1;
 }
 
@@ -18,7 +18,7 @@ u32 func_002DC2C0(void)
 {
     u32 v;
 
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(v));
+    VU0_CFC2_NI(v, 28);
     return (v >> 3) & 1;
 }
 
@@ -26,7 +26,7 @@ int func_002DC2D0(void)
 {
     u32 v;
 
-    __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(v));
+    VU0_CFC2_NI(v, 29);
     if (v & 2) {
         return 1;
     }
@@ -51,7 +51,7 @@ int func_002DC320(void)
 {
     int v;
 
-    __asm__ volatile("cfc2.ni %0, $vi26" : "=r"(v));
+    VU0_CFC2_NI(v, 26);
     return v & 0xFFFF;
 }
 

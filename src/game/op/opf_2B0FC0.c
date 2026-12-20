@@ -55,10 +55,7 @@ static inline u16 *opfOrbit(ScriptThread *th, u16 *pc, int relativeHeight)
     u32 quarterTurn;
 
     ang = opfAngleBits(sub);
-    __asm__ volatile("qmtc2.ni %0, $vf31\n\t"
-                     "vftoi0.xyzw $vf31, $vf31\n\t"
-                     "qmfc2.ni %0, $vf31"
-                     : "+r"(ang));
+    VU0_FTOI0_INPLACE(ang);
     sineTable = eff_sin_t;
     ang &= 0xFFF;
     {

@@ -2046,7 +2046,7 @@ void func_0025EDA0(void)
                 float qf;
                 u64 c;
 
-                __asm__ volatile("mfc1 %0, %1" : "=r"(bits) : "f"(v1[3]));
+                MIPS_MFC1(bits, v1[3]);
                 __asm__ volatile("lqc2 $vf4, 0x0(%0)" : : "r"(v1p) : "memory");
                 __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(bits));
                 __asm__ volatile("vdiv Q, $vf0w, $vf5x");

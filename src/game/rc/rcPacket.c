@@ -98,12 +98,7 @@ void func_0018FE80(R2Pkt *pkt, float *col, float cx, float cy, float w, float h)
         ftmp[2] = x1;
         ftmp[3] = y1;
     }
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "vftoi4.xyzw $vf31, $vf31\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(ftmp), "r"(ip)
-                     : "memory");
+    VU0_FTOI4_VF31(ip, ftmp);
     prim = ((s32)col[3] != 0x80) ? 0x44 : 0xC4;
     cur->d.hi = 5;
     cur->d.lo = 0x1000400000000004UL | (prim << 47);
@@ -164,12 +159,7 @@ void func_0018FFD8(R2Pkt *pkt, float *col, float cx, float cy, float r)
     for (ang2 = 0x4000; i < 0x11; i++, ang2 += 0x1000) {
         ftmp[0] = cx + eff_sin_t[(i << 8) & 0xF00] * r;
         ftmp[1] = cy + eff_sin_t[(ang2 >> 4) & 0xFFF] * r * (7.0f / 6.0f);
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "vftoi4.xyzw $vf31, $vf31\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(fp), "r"(ip)
-                         : "memory");
+        VU0_FTOI4_VF31(ip, fp);
         cur->w[0] = itmp[0];
         cur->w[1] = itmp[1];
         cur->w[2] = 0;
@@ -205,12 +195,7 @@ void func_00190120(R2Pkt *pkt, float *col, float x0, float y0, float x1, float y
     cur++;
     ftmp[0] = x0;
     ftmp[1] = y0;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "vftoi4.xyzw $vf31, $vf31\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(ftmp), "r"(ip)
-                     : "memory");
+    VU0_FTOI4_VF31(ip, ftmp);
     cur->w[0] = itmp[0];
     cur->w[1] = itmp[1];
     cur->w[2] = 0;
@@ -218,12 +203,7 @@ void func_00190120(R2Pkt *pkt, float *col, float x0, float y0, float x1, float y
     cur++;
     ftmp[0] = x1;
     ftmp[1] = y1;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "vftoi4.xyzw $vf31, $vf31\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(ftmp), "r"(ip)
-                     : "memory");
+    VU0_FTOI4_VF31(ip, ftmp);
     cur->w[0] = itmp[0];
     cur->w[1] = itmp[1];
     cur->w[2] = 0;
@@ -272,12 +252,7 @@ void func_00190230(R2Pkt *pkt, float *verts, int n, float *col, float *mat)
         flag &= 3;
         if (flag == 0) {
             s32 *ip = itmp;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "vftoi4.xyzw $vf31, $vf31\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(v), "r"(ip)
-                             : "memory");
+            VU0_FTOI4_VF31(ip, v);
             cur->w[0] = itmp[0];
             cur->w[1] = itmp[1];
             cur->w[2] = 0;
@@ -318,12 +293,7 @@ void func_00190408(int prim, float *verts, int n, int col_arg)
         cur->w[2] = itmp[2];
         cur->w[3] = itmp[3];
         cur++;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "vftoi4.xyzw $vf31, $vf31\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(vp), "r"(itmp)
-                         : "memory");
+        VU0_FTOI4_VF31(itmp, vp);
         cur->w[0] = itmp[0];
         cur->w[1] = itmp[1];
         cur->w[2] = 0;

@@ -216,7 +216,7 @@ void func_01B00B40(W3Task *t)
     VEC3_COPY(p, par->pos);
     VEC3_COPY(q, par->vel);
     k = 0.06f;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(ki) : "f"(k));
+    MIPS_MFC1(ki, k);
     VEC3_SCALE_L(q, q, ki);
     c = (float)func_002EFD78() * 4.656612873077393e-10f * 0.1f + 0.1f;
     q[1] = q[1] - c;
@@ -274,7 +274,7 @@ void func_01B00D48(W3Task *t)
     VEC3_COPY(p, par->pos);
     VEC3_COPY(q, par->vel);
     k = 0.1f;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(ki) : "f"(k));
+    MIPS_MFC1(ki, k);
     VEC3_SCALE(q, q, ki);
     o->rot[2] = a;
     o->pos[0] = p[0];

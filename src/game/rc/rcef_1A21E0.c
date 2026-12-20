@@ -1060,23 +1060,11 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
                      : "f"(k), "r"(p), "r"(q)
                      : "memory");
     func_002DCE08(v1, m1, q);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "lqc2     $vf30, 0(%1)\n"
-                     "vsub.xyz $vf31, $vf31, $vf30\n"
-                     "sqc2     $vf31, 0(%0)"
-                     :
-                     : "r"(v1), "r"(q)
-                     : "memory");
+    VU0_SUB_XYZ_VF31_INPLACE(v1, q);
     func_002DD128(m3);
     q = m3 + 12;
     func_001B6790(id, q);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "lqc2     $vf30, 0(%1)\n"
-                     "vsub.xyz $vf31, $vf31, $vf30\n"
-                     "sqc2     $vf31, 0(%0)"
-                     :
-                     : "r"(q), "r"(v1)
-                     : "memory");
+    VU0_SUB_XYZ_VF31_INPLACE(q, v1);
     func_001A2D58(dst);
     func_002DCE38(dst, m2, dst);
     func_002DCE38(dst, m0_r, dst);
@@ -1109,7 +1097,7 @@ void func_001A40E0(int a, int b, float *out)
                      : "r"(p), "r"((m1 + 12)), "r"(out)
                      : "memory");
     k = 10.0f;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(ki) : "f"(k));
+    MIPS_MFC1(ki, k);
     __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(out) : "memory");
     __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(ki));
     __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");

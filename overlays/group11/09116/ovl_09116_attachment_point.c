@@ -39,11 +39,5 @@ void func_01B01830(AttachmentEffect *effect)
     delta = &offset;
     transform[3].vector[0] = transform[3].vector[1] = transform[3].vector[2] = offset.vector[0];
     func_002DCE08(delta, transform, delta);
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%2)"
-                     :
-                     : "r"(saved), "r"(delta), "r"(effect->attachment)
-                     : "memory");
+    VU0_ADD_XYZ_SRC_FIRST(effect->attachment, saved, delta);
 }

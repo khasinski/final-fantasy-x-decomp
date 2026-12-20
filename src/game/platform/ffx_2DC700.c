@@ -8,7 +8,7 @@
 
 void func_002DC700(int enabled) {
     u32 status;
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(status));
+    VU0_CFC2_NI(status, 28);
     if (enabled == 1) status |= 0x400;
     else status &= 0xFFFFFBFF;
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(status));
@@ -16,7 +16,7 @@ void func_002DC700(int enabled) {
 
 void func_002DC730(int enabled) {
     u32 status;
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(status));
+    VU0_CFC2_NI(status, 28);
     if (enabled == 1) status |= 0x800;
     else status &= 0xFFFFF7FF;
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(status));
@@ -26,7 +26,7 @@ u32 func_002DC760(void)
 {
     u32 v;
 
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(v));
+    VU0_CFC2_NI(v, 28);
     return (v >> 10) & 1;
 }
 
@@ -34,13 +34,13 @@ u32 func_002DC770(void)
 {
     u32 v;
 
-    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(v));
+    VU0_CFC2_NI(v, 28);
     return (v >> 11) & 1;
 }
 
 int func_002DC780(void) {
     u32 status;
-    __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(status));
+    VU0_CFC2_NI(status, 29);
     if (status & 0x200) status = 1;
     else if (status & 0x400) status = 2;
     else if (status & 0x800) status = 3;

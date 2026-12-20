@@ -225,7 +225,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
         VU0_ADD_XYZ_VF31_INPLACE(center, p);
     }
     inv = 1.0f / (float)count;
-    __asm__ volatile("mfc1 %0, %1" : "=r"(kinv) : "f"(inv));
+    MIPS_MFC1(kinv, inv);
     __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(center) : "memory");
     __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(kinv));
     __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
@@ -237,13 +237,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
         for (i = 0; i < count; i++) {
             u32 p = (indices[i] << 4) + pos;
             float *c = center;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 0(%1)\n"
-                             "vsub.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%0)"
-                             :
-                             : "r"(p), "r"(c)
-                             : "memory");
+            VU0_SUB_XYZ_VF31_INPLACE(p, c);
             {
                 VU0_COPY_VEC_VF31(&dst[i], ((indices[i] << 4) + pos));
             }

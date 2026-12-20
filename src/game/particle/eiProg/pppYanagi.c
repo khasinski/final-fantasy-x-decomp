@@ -1735,12 +1735,7 @@ void func_00274FB0(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                 q->ui32[2] = (s32)col[2];
                 q->ui32[3] = (s32)col[3];
                 q++;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "vftoi4.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%1)"
-                                 :
-                                 : "r"(v0), "r"(p4)
-                                 : "memory");
+                VU0_FTOI4_VF31(p4, v0);
                 p0 = iv0;
                 __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                                  "vftoi0.xyzw $vf31, $vf31\n"
