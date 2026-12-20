@@ -670,6 +670,7 @@ u16 *func_0029F2B8(ScriptThread *th, u16 *pc)
         __asm__("" : "+r"(dst)); /* DEBT(ORDER): form the destination address before loading the second position */
         end = s2->pos;
         scale = 0x39800000;
+        /* DEBT(FAKE): Explicit MIPS_MFC1 keeps weight/height mfc1 ahead of the split qmtc2/lqc2 sequence (direct float "r" shifts schedule). */
         MIPS_MFC1(t3, weight);
         MIPS_MFC1(t4, height);
         __asm__ volatile("qmtc2.ni %0, $vf20" : : "r"(t3));

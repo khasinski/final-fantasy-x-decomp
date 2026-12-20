@@ -1097,11 +1097,7 @@ void func_001A40E0(int a, int b, float *out)
                      : "r"(p), "r"((m1 + 12)), "r"(out)
                      : "memory");
     k = 10.0f;
-    MIPS_MFC1(ki, k);
-    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(out) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(ki));
-    __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(out) : "memory");
+    RC_VEC3_SCALE(out, out, k);
 }
 
 void func_001A4190(s32 arg0, s32 arg1, float *out) {

@@ -32,13 +32,7 @@ void func_001A5358(RcfxForce *force, R2Obj1A44 *particles)
     {
         Vec4 *tp = &t1;
         Vec4 *src = &wind->variation;
-        u32 bits;
-
-        MIPS_MFC1(bits, s);
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(src) : "memory");
-        __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(bits));
-        __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(tp) : "memory");
+        RC_VEC3_SCALE(tp, src, s);
     }
 
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"

@@ -225,11 +225,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
         VU0_ADD_XYZ_VF31_INPLACE(center, p);
     }
     inv = 1.0f / (float)count;
-    MIPS_MFC1(kinv, inv);
-    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(center) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(kinv));
-    __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(center) : "memory");
+    RC_VEC3_SCALE(center, center, inv);
 
     func_001A4F20(nail, count);
     {

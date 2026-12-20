@@ -128,8 +128,7 @@ void func_01B006B0(W3Task *t)
     func_002DCE08(vb, m2, vb);
     VEC3_SUB(d, vb, va);
     k = 0.06666667f;
-    MIPS_MFC1(ki, k);
-    VEC3_SCALE(d, d, ki);
+    VEC3_SCALE(d, d, k);
     ki = o->flagsBC | 0x2000;
     o->flagsBC = ki;
     o->pos[0] = va[0];

@@ -188,8 +188,7 @@ void func_01B00B20(W3Task *t)
         len = (int)(rcVec3fLength((Vec4 *)D_01B01790) * 0.125f);
         D_01B01750 = len;
         D_01B0174C = len;
-        MIPS_MFC1(ki, 1.0f / (float)len);
-        VEC3_SCALE(D_01B01790, D_01B01790, ki);
+        VEC3_SCALE(D_01B01790, D_01B01790, 1.0f / (float)len);
         r = func_0019FF90(&D_00313CB0, func_01B014D8);
         D_01B01744 = r;
         func_001A1D20(t, func_01B00D18);

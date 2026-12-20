@@ -65,11 +65,7 @@ void ovl_09649_01b01318(void)
         float sc = 0.100000001f;
         dst = m0[3];
         __asm__ volatile("" : "+r"(dst)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        MIPS_MFC1(bits, sc);
-        VU0_LQC2(1, 0, v0);
-        VU0_QMTC2(2, bits);
-        VU0_OP("vmulx.xyz $vf1, $vf1, $vf2x");
-        VU0_SQC2(1, 0, dst);
+        VU0_SCALE_XYZ_VF1(dst, v0, sc);
     }
 
     func_002DCF48(&m1[0][0], &m0[0][0]);

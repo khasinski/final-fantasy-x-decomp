@@ -154,6 +154,7 @@ void rcfxParticleCalcForce(R2Obj1A44 *o)
     }
     {
         int k_dm;
+        /* DEBT(FAKE): Explicit MIPS_MFC1 hoists dt_mass float->GPR conversion once before the loop (direct float "r" repeats mfc1 inside loop). */
         MIPS_MFC1(k_dm, dt_mass);
         for (i = 0; i < n; i++) {
             float *t = tmp;

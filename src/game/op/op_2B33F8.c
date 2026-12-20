@@ -519,8 +519,9 @@ static inline float scaledOpRandom(float range, int signedRange)
 {
     u32 bits;
     float result;
-    MIPS_MFC1(bits, range);
-    advanceOpRandom(signedRange, OP_RANDOM_FLOAT, bits);
+    union { float f; u32 u; } _u;
+    _u.f = range;
+    advanceOpRandom(signedRange, OP_RANDOM_FLOAT, _u.u);
     __asm__ volatile("vmul.x   $vf31, $vf31, $vf30\n"
                      "qmfc2.ni %0, $vf31\n"
                      "mtc1     %0, %1\n"

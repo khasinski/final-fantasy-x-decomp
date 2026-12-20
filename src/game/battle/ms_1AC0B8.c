@@ -131,22 +131,7 @@ void func_001AC258(float *dst, float *src, float *origin, float scale)
 
 void func_001AC290(float *dst, float *a, float *b, float weightA, float weightB)
 {
-    u32 firstWeightBits;
-    u32 secondWeightBits;
-    MIPS_MFC1(firstWeightBits, weightA);
-    MIPS_MFC1(secondWeightBits, weightB);
-    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(a) : "memory");
-    __asm__ volatile("lqc2 $vf5, 0(%0)" : : "r"(b) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf6" : : "r"(firstWeightBits));
-    __asm__ volatile("qmtc2.ni %0, $vf7" : : "r"(secondWeightBits));
-    __asm__ volatile("vaddx.x $vf8, $vf6, $vf7x");
-    __asm__ volatile("vdiv Q, $vf0w, $vf8x");
-    __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf7x");
-    __asm__ volatile("vmulx.xyz $vf5, $vf5, $vf6x");
-    __asm__ volatile("vadd.xyz $vf4, $vf4, $vf5");
-    __asm__ volatile("vwaitq");
-    __asm__ volatile("vmulq.xyz $vf4, $vf4, Q");
-    __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(dst) : "memory");
+    VU0_WEIGHTED_BLEND_XYZ(dst, a, b, weightA, weightB);
 }
 
 /* vf4 holds the displacement. Planar distances omit the Y component. */
@@ -475,8 +460,11 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
         register float ratio __asm__("$f20") = v[2] / v[0];
         float ratio2;
         u32 mask = 0x7F800000;
-        MIPS_MFC1(bits, ratio);
-        exp = bits;
+        {
+            union { float f; u32 u; } _u;
+            _u.f = ratio;
+            exp = _u.u;
+        }
         __asm__("" :  : "r"(exp));
         exp &= mask;
         ratio2 = ratio;
@@ -501,8 +489,11 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     if (pitch != 0) {
         float ratio = v[1] / len[1];
         u32 mask = 0x7F800000;
-        MIPS_MFC1(bits, ratio);
-        exp = bits;
+        {
+            union { float f; u32 u; } _u;
+            _u.f = ratio;
+            exp = _u.u;
+        }
         __asm__("" :  : "r"(exp));
         exp &= mask;
         if (exp == mask) {

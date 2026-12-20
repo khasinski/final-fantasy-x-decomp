@@ -166,12 +166,7 @@ void ovl_09478_01b06e90(void)
     func_002DCE08(v180, m00, v180);
     {
         float half = 0.5f;
-        u32 bits;
-        MIPS_MFC1(bits, half);
-        __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(v180) : "memory");
-        __asm__ volatile("qmtc2 %0, $vf2" : : "r"(bits));
-        __asm__ volatile("vmulx.xyzw $vf1xyzw, $vf1xyzw, $vf2x");
-        __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(v180) : "memory");
+        VU0_SCALE_XYZW_VF1_INPLACE(v180, half);
     }
     VU0_ADD_XYZ_INPLACE(g->scene.transforms[1].m[3], v180);
 

@@ -44,12 +44,14 @@
 
 /* Capture the caller address before a C dispatcher makes any calls. */
 #define MIPS_STORE_RA(p) __asm__ volatile("sw $31, 0(%0)" : : "r"(p) : "memory")
+/* Split lq/sq halves via $a3 ($7): only for DEBT(ORDER) sites where merging into MMI_COPY_VEC_A3 changes ee-gcc scheduling/regalloc. */
 #define MMI_COPY_LQ_A3(dst, src) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
 #define MMI_COPY_LQ_A3_SRC(src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory")
 #define MMI_COPY_SQ_A3(dst) __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory")
 /* 128-bit vector copy through $a3 ($7), matching Square's inline asm copy block. */
 #define MMI_COPY_VEC_A3(dst, src) \
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+/* Same as MMI_COPY_VEC_A3; differs only in operand order (src before dst) to control ee-gcc register allocation. */
 #define MMI_COPY_VEC_A3_SRC_FIRST(dst, src) \
     __asm__ volatile("lq $7, 0(%0)\n\tsq $7, 0(%1)" : : "r"(src), "r"(dst) : "$7", "memory")
 /* 128-bit vector copy through $t0 ($8), matching Square's inline asm copy block. */
@@ -595,9 +597,17 @@
 #define VU0_ADD_XYZ(dst, a, b) \
     __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
                      : : "r"(dst), "r"(a), "r"(b) : "memory")
+/* Same as VU0_ADD_XYZ; differs only in operand order (a, b before dst) to control ee-gcc register allocation. */
 #define VU0_ADD_XYZ_SRC_FIRST(dst, a, b) \
     __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" \
                      : : "r"(a), "r"(b), "r"(dst) : "memory")
+/* Scale a vector's xyz or xyzw lanes by a float scalar through $vf1/$vf2 (compiler emits mfc1 for the float "r" operand). */
+#define VU0_SCALE_XYZ_VF1(dst, src, scale) \
+    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tqmtc2 %2, $vf2\n\tvmulx.xyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" \
+                     : : "r"(dst), "r"(src), "r"(scale) : "memory")
+#define VU0_SCALE_XYZW_VF1_INPLACE(v, scale) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tqmtc2 %1, $vf2\n\tvmulx.xyzw $vf1xyzw, $vf1xyzw, $vf2x\n\tsqc2 $vf1, 0(%0)" \
+                     : : "r"(v), "r"(scale) : "memory")
 #define VU0_ADD_XYZ_INPLACE(dst, src) \
     __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
                      : : "r"(dst), "r"(src) : "memory")
@@ -649,5 +659,14 @@
 #define VU0_ADD_XYZW_VF10(dst, a, b) \
     __asm__ volatile("lqc2 $vf10, 0(%1)\n\tlqc2 $vf11, 0(%2)\n\tvadd.xyzw $vf10, $vf10, $vf11\n\tsqc2 $vf10, 0(%0)" \
                      : : "r"(dst), "r"(a), "r"(b) : "memory")
+/* Weighted 3D vector blend: dst.xyz = (a.xyz * weightB + b.xyz * weightA) / (weightA + weightB). */
+#define VU0_WEIGHTED_BLEND_XYZ(dst, a, b, weightA, weightB) \
+    __asm__ volatile("lqc2 $vf4, 0(%0)\n\tlqc2 $vf5, 0(%1)\n\t" \
+                     "qmtc2.ni %2, $vf6\n\tqmtc2.ni %3, $vf7\n\t" \
+                     "vaddx.x $vf8, $vf6, $vf7x\n\tvdiv Q, $vf0w, $vf8x\n\t" \
+                     "vmulx.xyz $vf4, $vf4, $vf7x\n\tvmulx.xyz $vf5, $vf5, $vf6x\n\t" \
+                     "vadd.xyz $vf4, $vf4, $vf5\n\tvwaitq\n\t" \
+                     "vmulq.xyz $vf4, $vf4, Q\n\tsqc2 $vf4, 0(%4)" \
+                     : : "r"(a), "r"(b), "r"(weightA), "r"(weightB), "r"(dst) : "memory")
 
 #endif /* VU0_H */

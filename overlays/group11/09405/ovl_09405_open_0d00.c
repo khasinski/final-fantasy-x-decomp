@@ -214,8 +214,7 @@ void func_01B011C8(W3Task *t)
     D_01B01CF0[3] = 0.0f;
     func_0018F170(D_01B01CF0);
     s = 1.5f;
-    MIPS_MFC1(ki, s);
-    VEC3_SCALE(D_01B01CF0, D_01B01CF0, ki);
+    VEC3_SCALE(D_01B01CF0, D_01B01CF0, s);
     D_01B01D00[0] = -D_01B01CF0[0] / 6.0f;
     D_01B01D00[1] = -D_01B01CF0[1] / 6.0f;
     D_01B01D00[2] = -D_01B01CF0[2] / 6.0f;
@@ -289,9 +288,7 @@ void func_01B012E8(W3Task *t)
         D_01B01D00[3] = 0.0f;
         {
             float s = -2.0f;
-            int k2;
-            MIPS_MFC1(k2, s);
-            VEC3_SCALE(D_01B01CF0, D_01B01CF0, k2);
+            VEC3_SCALE(D_01B01CF0, D_01B01CF0, s);
         }
         D_01B01D00[2] = -D_01B01CF0[2] / 20.0f;
         D_01B01D10 = 0;
@@ -374,10 +371,9 @@ void func_01B01930(W3Task *t)
         c2[2] = 0.1f;
         c2[3] = 1.0f;
         f = (float)(10 - D_01B01D10) / 10.0f;
-        MIPS_MFC1(ki, f);
-        VEC4_SCALE(c0, c0, ki);
+        VEC4_SCALE(c0, c0, f);
         VEC4_SUB(c3, c2, c1);
-        VEC4_SCALE(c3, c3, ki);
+        VEC4_SCALE(c3, c3, f);
         VEC4_ADD(c3, c3, c1);
         func_001A3890(target, c0, c3);
     }

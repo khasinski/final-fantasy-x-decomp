@@ -615,6 +615,7 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
             f2 = sub->params[0].xyz[2];
             f0v = w->scale;
             __asm__("cvt.w.s %0, %1" : "=f"(f3t) : "f"(f2)); /* DEBT(REG) */
+            /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of w->scaleStep load (C cast reorders lwc1). */
             MIPS_MFC1(sh, f3t);
             f1 = w->scaleStep;
             e = w->phase;
@@ -1043,6 +1044,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
                 YOD_SEQ();
                 sp.pkt = rv;
                 __asm__("cvt.w.s %0, %1" : "=f"(f3t) : "f"(f2)); /* DEBT(REG) */
+                /* DEBT(FAKE): Explicit MIPS_MFC1 after cvt.w.s keeps trunc/mfc1 ahead of surrounding loads (C cast changes codegen). */
                 MIPS_MFC1(sh, f3t);
                 r2 = sp.n;
                 f0 = w->scale;

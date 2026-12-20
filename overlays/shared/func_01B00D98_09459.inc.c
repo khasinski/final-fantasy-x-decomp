@@ -15,8 +15,7 @@ void SHARED_FN(W3Task *t)
     VEC3_COPY(v, s->pos);
     VEC3_COPY(&v[4], s->vel);
     k = 0.1f;
-    MIPS_MFC1(ki, k);
-    VEC3_SCALE(&v[4], &v[4], ki);
+    VEC3_SCALE(&v[4], &v[4], k);
     o->rot[2] = ang;
     o->pos[3] = 0;
     o->vel[3] = 0;

@@ -591,6 +591,7 @@ typedef struct { s64 tag[2]; s64 tex0; s64 reg; struct { float st[4]; u_long128 
 #define XF_25C350(src, dstp) VU0_ABM_XFORM_XY4(dstp, src)
 
 #define DIV_25C350(w, p, q) \
+    /* DEBT(FAKE): Explicit MIPS_MFC1 forces mfc1 before lqc2 $vf4 (direct float "r" shifts register/schedule). */ \
     MIPS_MFC1(bits, w); \
     VU0_LQC2(4, 0x0, p); \
     VU0_QMTC2_NI(5, bits); \
@@ -2046,6 +2047,7 @@ void func_0025EDA0(void)
                 float qf;
                 u64 c;
 
+                /* DEBT(FAKE): Explicit MIPS_MFC1 keeps mfc1 in v0 instead of t3 for v1[3] perspective divide. */
                 MIPS_MFC1(bits, v1[3]);
                 __asm__ volatile("lqc2 $vf4, 0x0(%0)" : : "r"(v1p) : "memory");
                 __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(bits));

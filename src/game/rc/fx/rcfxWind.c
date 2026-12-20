@@ -75,8 +75,11 @@ void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles)
         b0 = particles->time;
         denom = particles->endTime - prev;
         prev = b0 - prev;
-        prev = prev / denom;
-        MIPS_MFC1(ti, prev);
+        {
+            union { float f; u32 u; } _u;
+            _u.f = prev / denom;
+            ti = _u.u;
+        }
         nail->lastTime = b0;
     }
 
