@@ -1,10 +1,6 @@
 #include "p8_motion.h"
 #include "p9_vm.h"
 #include "common.h"
-#include "vu0.h"
-
-#define MMI_COPY_LQ_A3_V0(src, dst) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
-#define MMI_COPY_SQ_A3_V1(dst) __asm__ volatile("sq $7, 0(%0)" : "=r"(dst) : "0"(dst) : "memory")
 
 extern u8 D_01B09290[];
 extern P8Motion D_01B09338;
@@ -35,8 +31,7 @@ void func_01B015F0(void)
     func_01B05548(D_01B09290, s1, 7, 0, 0, 0, 0.15f);
     {
         u8 *dst = s0 + 0x920;
-        MMI_COPY_LQ_A3_V0(s2, dst);
-        MMI_COPY_SQ_A3_V1(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
     }
     s3 = s0 + 0xD10;
     *(float *)(s1 + 0xC4) = *(float *)(s0 + 0x54A0);
@@ -48,13 +43,11 @@ void func_01B015F0(void)
     func_01B04418(-1, s3, s0 + 0xF50);
     {
         u8 *dst = s0 + 0xD40;
-        MMI_COPY_LQ_A3_V0(s2, dst);
-        MMI_COPY_SQ_A3_V1(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
     }
     {
         u8 *dst = s0 + 0xF60;
-        MMI_COPY_LQ_A3_V0(s2, dst);
-        MMI_COPY_SQ_A3_V1(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
     }
     func_01B03E98(-1, s3);
 }

@@ -1,4 +1,3 @@
-#include "vu0.h"
 #include "common.h"
 
 typedef struct {
@@ -30,14 +29,12 @@ void ovl_09644_17b0(void)
     pCB0 = &s0->vCB0;
     {
         u_long128 *src = &s0->vC70;
-        MMI_COPY_LQ_A3(pCB0, src);
-        MMI_COPY_SQ_A3(pCB0);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(pCB0), "r"(src) : "$7", "memory");
     }
     {
         u_long128 *dst = (u_long128 *)&s0->fCC0;
         u_long128 *src = &s0->vC80;
-        MMI_COPY_LQ_A3(dst, src);
-        MMI_COPY_SQ_A3(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
     }
     func_01B035F0(2, s1, pCB0);
     s0->fCC4 -= 5.0f;

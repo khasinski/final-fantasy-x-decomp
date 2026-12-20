@@ -3,7 +3,6 @@
 #include "p9_vm.h"
 #include "p9_camera.h"
 #include "common.h"
-#include "vu0.h"
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
@@ -151,8 +150,7 @@ void func_01B017B8(void)
     v1[3] = 0.0f;
     {
         u8 *dst = s1 + 0xA40;
-        MMI_COPY_LQ_A3(dst, v1);
-        MMI_COPY_SQ_A3(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(v1) : "$7", "memory");
     }
     copy_vec4(s1 + 0xA50, v0);
     s0 = s1 + 0x980;
@@ -206,13 +204,11 @@ void func_01B019A8(void *a0, int a1)
 
     {
         u8 *dst = v0 + 0xE50;
-        MMI_COPY_LQ_A3(dst, a2);
-        MMI_COPY_SQ_A3(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(a2) : "$7", "memory");
     }
     {
         u8 *dst = v0 + 0xE60;
-        MMI_COPY_LQ_A3(dst, a0);
-        MMI_COPY_SQ_A3(dst);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(a0) : "$7", "memory");
     }
     *(int *)(a2 + 0x34) = a1;
     *(int *)(a2 + 0x30) = a1;

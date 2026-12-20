@@ -1,8 +1,4 @@
 #include "common.h"
-#include "vu0.h"
-
-#define MMI_COPY_LQ_A3_V0(src, dst) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
-#define MMI_COPY_SQ_A3_V1(dst) __asm__ volatile("sq $7, 0(%0)" : "=r"(dst) : "0"(dst) : "memory")
 
 extern u8 D_01B0A2F8[];
 extern u8 *D_01B0A480;
@@ -23,8 +19,7 @@ void func_01B02708(void)
     s1 = s0 + 0x7F0;
     {
         u8 *src = s0 + 0xCD0;
-        MMI_COPY_LQ_A3_V0(src, s1);
-        MMI_COPY_SQ_A3_V1(s1);
+        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(s1), "r"(src) : "$7", "memory");
     }
     *(float *)(s2 + 0xC4) = *(float *)(s0 + 0xEC8);
     v0[0] = 0.0f;
