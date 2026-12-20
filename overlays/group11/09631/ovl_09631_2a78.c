@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "p8_types.h"
 #include "p9_vm.h"
 #include "common.h"
@@ -29,12 +30,12 @@ void func_01B02B28(void)
     {
         u8 *dst = s1 + 0x200;
         u8 *src = s1 + 0xA60;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
         *(float *)(s0 + 0xC4) = *(float *)(s1 + 0x3148);
         *(float *)(s0 + 0xD4) -= 200.0f;
         {
             u8 *dst2 = s1 + 0xA50;
-            __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst2), "r"(dst) : "$7", "memory");
+            MMI_COPY_VEC_A3(dst2, dst);
         }
     }
     *(float *)(s1 + 0xA54) -= 260.0f;

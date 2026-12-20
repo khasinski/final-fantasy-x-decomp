@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "blur_track.h"
 #include "model_trail.h"
 #include "externs.h"
@@ -41,7 +42,7 @@ void func_01B02888(void)
     func_01B05138(-1, s3 + 0x980, s3 + 0xA40);
     {
         u8 *dst = s3 + 0xA50;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s3 + 0xA54) += 100.0f;
     tex = *func_01B067F8(D_01B0A0B8, 8);

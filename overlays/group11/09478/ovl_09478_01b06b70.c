@@ -1,10 +1,11 @@
+#include "vu0.h"
 #include "paired_scene.h"
 #include "animated_particle_slot.h"
 
 #include "ovl_resident.h"
 typedef unsigned long u64;
 
-#define COPY_VEC(dst, src) __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+#define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 typedef struct Emitter6B70 {
     u8 pad00[0x2C];

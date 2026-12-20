@@ -1,11 +1,8 @@
+#include "vu0.h"
 #include "p8_types.h"
 #include "common.h"
 #include "externs.h"
 
-static __inline__ void copyVec128(void *dst, const void *src)
-{
-    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
-}
 
 typedef struct {
     u8 pad00[0x980];
@@ -38,7 +35,7 @@ void ovl_09493_1018(void)
     src = &s0->vF70;
     {
         u_long128 *dst = &s1->trans.q;
-        copyVec128(dst, src);
+        MMI_COPY_VEC_A3(dst, src);
     }
     {
         float y = s1->trans.v.y - 2.0f;
@@ -54,11 +51,11 @@ void ovl_09493_1018(void)
     func_01B03EE8(-1, s0->fD10, s0->fF50);
     {
         u_long128 *dst = &s0->vD40;
-        copyVec128(dst, src);
+        MMI_COPY_VEC_A3(dst, src);
     }
     {
         u_long128 *dst = &s0->vF60;
-        copyVec128(dst, src);
+        MMI_COPY_VEC_A3(dst, src);
     }
     func_01B03968(-1, s0->fD10);
 }

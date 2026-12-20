@@ -26,8 +26,7 @@ void SHARED_FN(void)
     {
         u8 *dst = (u8 *)scene->actors[6].position;
         u8 *src = (u8 *)scene->origin;
-        MMI_COPY_LQ_A3_M(src, dst);
-        MMI_COPY_SQ_A3_M(dst);
+        MMI_COPY_VEC_A3(dst, src);
     }
     first->position[1] += -850.0f;
     first->rotation[1] = scene->set.yaw;
@@ -37,8 +36,7 @@ void SHARED_FN(void)
     {
         u8 *dst = (u8 *)scene->actors[7].position;
         u8 *src = (u8 *)scene->origin;
-        MMI_COPY_LQ_A3_M(src, dst);
-        MMI_COPY_SQ_A3_M(dst);
+        MMI_COPY_VEC_A3(dst, src);
     }
     second->position[1] += -1070.0f;
     second->rotation[1] = scene->set.yaw;

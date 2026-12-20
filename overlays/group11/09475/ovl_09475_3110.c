@@ -1,4 +1,5 @@
 #include "triangle_scene.h"
+#include "vu0.h"
 
 #include "ovl_resident.h"
 extern u8 D_01B0FCB0[];
@@ -10,33 +11,11 @@ void func_01B03110(TriangleActor *actor) {
     Selected *item = &D_01B0A068->selected[actor->selectionIndex];
     func_01B03EF8(0, base);
     func_002DCE38(transform, base, *item->matrix);
-    __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                     "lqc2     $vf2, 0(%2)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(center), "r"(*item->points[0]), "r"(*item->points[1])
-                     : "memory");
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xyz $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(center), "r"(*item->points[2])
-                     : "memory");
+    VU0_ADD_XYZ(center, *item->points[0], *item->points[1]);
+    VU0_ADD_XYZ_INPLACE(center, *item->points[2]);
     {
         float count = 3.0f;
-        s32 bits;
-        __asm__ volatile("mfc1      %0, %2\n\t"
-                         "lqc2      $vf1, 0(%1)\n\t"
-                         "qmtc2     %0, $vf2\n\t"
-                         "vdiv      Q, $vf0w, $vf2x\n\t"
-                         "vwaitq\n\t"
-                         "vmulq.xyz $vf1, $vf1, Q\n\t"
-                         "sqc2      $vf1, 0(%1)"
-                         : "=&r"(bits)
-                         : "r"(center), "f"(count)
-                         : "memory");
+        VU0_DIV_XYZ_INPLACE(center, count);
     }
     func_002DCE08(actor->position, transform, center);
     actor->position[3] = 1.0f;

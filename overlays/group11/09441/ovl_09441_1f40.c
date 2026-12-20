@@ -1,4 +1,5 @@
 #include "scene.h"
+#include "vu0.h"
 
 #include "ovl_resident.h"
 
@@ -69,13 +70,7 @@ void func_01B01F40(P8Task *task) {
 
             {
                 float *dst = p->matrix[3];
-                __asm__ volatile("lqc2     $vf1, 0(%1)\n\t"
-                                 "lqc2     $vf2, 0(%2)\n\t"
-                                 "vadd.xyz $vf1, $vf1, $vf2\n\t"
-                                 "sqc2     $vf1, 0(%0)"
-                                 :
-                                 : "r"(dst), "r"(center), "r"(v1)
-                                 : "memory");
+                VU0_ADD_XYZ(dst, center, v1);
             }
             p->matrix[3][1] = p->position[1];
         }

@@ -31,16 +31,14 @@ void SHARED_FN(void)
     SHARED_S6(SHARED_S3, s2, 2, 0x15, 0, 0, 0.15f);
     {
         u8 *dst = s0 + 0x330;
-        MMI_COPY_LQ_A3(dst, s3);
-        MMI_COPY_SQ_A3(dst);
+        MMI_COPY_VEC_A3(dst, s3);
     }
     *(float *)(s2 + 0xC4) = *(float *)(s0 + 0x31C8);
     *(float *)(s2 + 0xD4) = *(float *)(s0 + 0xAB4) - 120.0f;
     SHARED_S6(SHARED_S3, s0, 0, 0x3A, 0, 0, 0.22500001f);
     {
         u8 *dst = s0 + 0xD0;
-        MMI_COPY_LQ_A3(dst, s3);
-        MMI_COPY_SQ_A3(dst);
+        MMI_COPY_VEC_A3(dst, s3);
     }
     *(float *)(s0 + 0xC4) = *(float *)(s0 + 0x31C8);
     *(float *)(s0 + 0xD4) -= 1.0f;

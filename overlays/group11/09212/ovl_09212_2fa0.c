@@ -1,9 +1,6 @@
+#include "vu0.h"
 #include "p8_types.h"
 #include "model_trail.h"
-#include "vu0.h"
-
-#define MMI_COPY_LQ_A3_M(src, dst) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
-#define MMI_COPY_SQ_A3_M(dst) __asm__ volatile("sq $7, 0($3)" : "=m"(*(dst)) : : "memory")
 
 extern u8 *D_01B0A8E8;
 extern u8 D_01B0A7A0[];

@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "p8_types.h"
 #include "model_trail.h"
 #include "externs.h"
@@ -39,7 +40,7 @@ void func_01B02D90(void)
     {
         u8 *dst = (u8 *)scene->actors[6].position;
         u8 *src = (u8 *)scene->origin;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     first->position[1] += -850.0f;
     first->rotation[1] = scene->set.yaw;
@@ -49,7 +50,7 @@ void func_01B02D90(void)
     {
         u8 *dst = (u8 *)scene->actors[7].position;
         u8 *src = (u8 *)scene->origin;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     second->position[1] += -1070.0f;
     second->rotation[1] = scene->set.yaw;

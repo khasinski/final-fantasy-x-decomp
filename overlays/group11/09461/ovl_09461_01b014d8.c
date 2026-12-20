@@ -1,5 +1,6 @@
 #include "impact_particle.h"
 #include "ffx/types.h"
+#include "vu0.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -40,22 +41,10 @@ void ovl_09461_01b014d8(P8Task *task) {
 
         {
             float *velocity = e->motion.velocity;
-            __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                             "lqc2     $vf2, 0(%1)\n"
-                             "vadd.xyz $vf1, $vf1, $vf2\n"
-                             "sqc2     $vf1, 0(%0)"
-                             :
-                             : "r"(velocity), "r"(e->motion.acceleration)
-                             : "memory");
+            VU0_ADD_XYZ_INPLACE(velocity, e->motion.acceleration);
 
             position = e->motion.position;
-            __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                             "lqc2     $vf2, 0(%2)\n"
-                             "vadd.xyz $vf1, $vf1, $vf2\n"
-                             "sqc2     $vf1, 0(%0)"
-                             :
-                             : "r"(position), "r"(position), "r"(velocity)
-                             : "memory");
+            VU0_ADD_XYZ(position, position, velocity);
         }
 
         if (e->motion.colorHold > 0.0f) {

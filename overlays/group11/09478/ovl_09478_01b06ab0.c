@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "common.h"
 #include "externs.h"
 
@@ -16,7 +17,7 @@ void func_01B06AB0(void)
         u_long128 *dst = (u_long128 *)(s1 + 0xD0);
         u_long128 *src = (u_long128 *)(s1 + 0xCA0);
         *(float *)(s1 + 0xC4) = f;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     *(float *)(s1 + 0xE0) = 2.0f;
     *(float *)(s1 + 0xE8) = -11.5f;

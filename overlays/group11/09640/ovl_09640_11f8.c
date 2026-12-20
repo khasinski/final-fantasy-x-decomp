@@ -1,9 +1,10 @@
+#include "vu0.h"
 #include "screen_projection.h"
 #include "blur_track.h"
 #include "particle_shake.h"
 #include "common.h"
 
-#define VEC_COPY(dst, src) __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+#define VEC_COPY(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 typedef struct {
     float x, y, z, w;

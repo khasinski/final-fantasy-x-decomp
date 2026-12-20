@@ -1,13 +1,11 @@
+#include "vu0.h"
 #include "p8_types.h"
 /* EE Battle-Effect Overlay: group 0x11, file 09643 (0x01B01D50..0x01B02324)
  * .text: 7 functions (1,492 bytes)
  */
 #include "model_trail.h"
-#include "vu0.h"
 
 #include "ovl_resident.h"
-#define MMI_COPY_LQ_A3_M(src, dst) __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory")
-#define MMI_COPY_SQ_A3_M(dst) __asm__ volatile("sq $7, 0($3)" : "=m"(*(dst)) : : "memory")
 
 extern u8 *D_01B094A8;
 extern u8 D_01B09360[];

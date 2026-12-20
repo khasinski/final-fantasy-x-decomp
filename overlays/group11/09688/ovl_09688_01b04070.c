@@ -1,7 +1,8 @@
+#include "vu0.h"
 #include "scene.h"
 #include "externs.h"
 
-#define COPY_VEC(dst, src) __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+#define COPY_VEC(dst, src) MMI_COPY_VEC_A3(dst, src)
 
 extern s32 D_01B00B20[];
 

@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "blur_track.h"
 #include "model_trail.h"
 
@@ -63,7 +64,7 @@ void func_01B02A20(void)
     {
         u8 *dst = s0 + 0x590;
         u8 *src = s0 + 0xAC0;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
     *(float *)(s1 + 0xC4) = ((FadeScene *)s0)->set.yaw;
 }
@@ -83,7 +84,7 @@ void func_01B02A98(void)
     func_01B064B8(D_01B0A7A0, s1, 3, 0, 0, 0, 0.8f);
     {
         u8 *dst = s3 + 0x460;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s1 + 0xC4) = scene->set.yaw;
     *(float *)(s3 + 0xAA0) = 0.0f;
@@ -94,7 +95,7 @@ void func_01B02A98(void)
     func_01B05388(-1, s3 + 0x9C0, s3 + 0xAA0);
     {
         u8 *dst = s3 + 0xAB0;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s3 + 0xAB4) += 100.0f;
     tex = *func_01B06A48(D_01B0A7A0, 8);

@@ -12,6 +12,6 @@ void SHARED_FN(void)
     {
         u_long128 *dst = &s0->transform.q[3];
         u_long128 *src = &s1->vC60;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, src);
     }
 }

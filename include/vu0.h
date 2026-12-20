@@ -568,4 +568,28 @@
                      "\t.word 0x4A0503BD\n\tvwaitq\n\tvaddq.x $vf5, $vf0, Q\n\tsqc2 $vf5, 0(%0)" \
                      : : "r"(out))
 
+/* Named blocks (§4 rule 5): overlay VU0 vector helpers using $vf1/$vf2.
+ *   VU0_ADD_XYZ(dst, a, b)         dst.xyz = a.xyz + b.xyz
+ *   VU0_ADD_XYZ_INPLACE(dst, src)  dst.xyz += src.xyz
+ *   VU0_DIV_XYZ_INPLACE(v, div)    v.xyz /= div (float scalar through a scratch GPR)
+ *   VU0_LENGTH_XYZ_A3(out, v)      out = |v.xyz| (result moved through $a3 / $7 to FPU) */
+#define VU0_ADD_XYZ(dst, a, b) \
+    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
+                     : : "r"(dst), "r"(a), "r"(b) : "memory")
+#define VU0_ADD_XYZ_INPLACE(dst, src) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
+                     : : "r"(dst), "r"(src) : "memory")
+#define VU0_DIV_XYZ_INPLACE(v, div) \
+    ({ \
+        s32 _vu0_bits; \
+        __asm__ volatile("mfc1 %0, %2\n\tlqc2 $vf1, 0(%1)\n\tqmtc2 %0, $vf2\n\t" \
+                         "vdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)" \
+                         : "=&r"(_vu0_bits) : "r"(v), "f"(div) : "memory"); \
+    })
+#define VU0_LENGTH_XYZ_A3(out, v) \
+    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1\n\t" \
+                     "vaddz.x $vf1, $vf1, $vf1\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tvaddq.x $vf1, $vf0, Q\n\t" \
+                     "qmfc2 $7, $vf1\n\tmtc1 $7, %0" \
+                     : "=f"(out) : "r"(v) : "$7", "memory")
+
 #endif /* VU0_H */

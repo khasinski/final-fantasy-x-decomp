@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "p8_motion.h"
 #include "p9_vm.h"
 #include "common.h"
@@ -31,7 +32,7 @@ void func_01B015F0(void)
     func_01B05548(D_01B09290, s1, 7, 0, 0, 0, 0.15f);
     {
         u8 *dst = s0 + 0x920;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     s3 = s0 + 0xD10;
     *(float *)(s1 + 0xC4) = *(float *)(s0 + 0x54A0);
@@ -43,11 +44,11 @@ void func_01B015F0(void)
     func_01B04418(-1, s3, s0 + 0xF50);
     {
         u8 *dst = s0 + 0xD40;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     {
         u8 *dst = s0 + 0xF60;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(s2) : "$7", "memory");
+        MMI_COPY_VEC_A3(dst, s2);
     }
     func_01B03E98(-1, s3);
 }

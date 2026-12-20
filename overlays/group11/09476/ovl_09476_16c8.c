@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "common.h"
 #include "ovl_resident.h"
 
@@ -27,7 +28,7 @@ void ovl_09476_16c8(Ovl09476Obj *s1)
             u_long128 *dst = (u_long128 *)&s0->fD0;
             u_long128 *src;
             src = (u_long128 *)&s1->fD0;
-            __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+            MMI_COPY_VEC_A3(dst, src);
         }
         s0->fD4 -= 1.0f;
         s0->fC4 = s1->fC4;

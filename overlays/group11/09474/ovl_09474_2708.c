@@ -1,3 +1,4 @@
+#include "vu0.h"
 #include "common.h"
 
 extern u8 D_01B0A2F8[];
@@ -19,7 +20,7 @@ void func_01B02708(void)
     s1 = s0 + 0x7F0;
     {
         u8 *src = s0 + 0xCD0;
-        __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(s1), "r"(src) : "$7", "memory");
+        MMI_COPY_VEC_A3(s1, src);
     }
     *(float *)(s2 + 0xC4) = *(float *)(s0 + 0xEC8);
     v0[0] = 0.0f;
