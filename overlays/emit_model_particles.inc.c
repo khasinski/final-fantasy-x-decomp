@@ -1,4 +1,5 @@
 #include "model_particle_scene.h"
+#include "vu0.h"
 
 extern PARTICLE_SCENE *EFFECT;
 extern u8 RESOURCES[];
@@ -100,11 +101,7 @@ void EMIT_PARTICLES(void) {
             }
             model->update = callback;
             c_2_0 = (u32)refs[0];
-            __asm__ volatile("lq       $7, 0(%1)\n"
-                             "sq       $7, 0(%0)"
-                             :
-                             : "r"((float *)c_2_0), "r"(refs[1])
-                             : "$7", "memory");
+            MMI_COPY_VEC_A3((float *)c_2_0, refs[1]);
             phase = 2;
             emitter->phase = phase;
         }

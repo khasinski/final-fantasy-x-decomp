@@ -133,7 +133,7 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         a = op_oef2_a_get(res, 4, pc[1]);
         n = pc[2];
         work = sub->work = op_malloc(th->heap, func_01B06FD0(a, n));
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         pc += 3;
         opus_rt_m_chara(m80_p, sub->chr, 256.0f, th, sub->rot, th->b21E);
         func_01B07018(work, a, m80_p, n);
@@ -143,7 +143,7 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         other_work = opus_no_get(obj, sub, pc[3])->work;
         m80_p = th->m80;
         other = opus_no_get(obj, sub, pc[1]);
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->m00[0][1] = sub->pos[1];
         opus_rt_m_chara(m80_p, sub->chr, 256.0f, th, sub->rot, th->b21E);
         f = work->f24 - (work->f24 - work->f14) * other->f44 * (1.0f / 256);
@@ -156,7 +156,7 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         m80_p = th->m80;
         m40_p = th->m40;
         mC0_p = th->mC0;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->m00[0][1] = sub->pos[1];
         flag = 0;
         ctx = &th->ctx;

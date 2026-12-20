@@ -15,14 +15,14 @@ u16 *func_01B025E0(P4Thread *th, u16 *pc)
     switch (th->h21A & 0xF000) {
     case 0x0000:
         prm->shards = op_malloc(th->heap, 0x27E20);
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->pos[0] = 0.0f;
         th->pos[1] = 0.0f;
         pc += 1;
         func_01B02B18(prm->shards, th);
         break;
     case 0x1000:
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->pos[0] = 2048.0f;
         th->pos[1] = 2048.0f;
         func_01B02D98(th, prm, prm->shards, (float *)((u8 *)prm + 0x90), *(void **)((u8 *)th + 0x328));

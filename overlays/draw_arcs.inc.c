@@ -193,7 +193,7 @@ extern u32 func_002DA610(s32, s32);
     p = buf->start; \
     diff = (s32)(buf->cur - p); \
     p -= 16; \
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory"); \
+    MMI_SQ_ZERO(0, p); \
     diff = (diff / 16) + 0x70000000; \
     *(u32 *)p = diff; \
     d2_wait(); \

@@ -104,7 +104,7 @@ u8 *func_01B05C48(F3aCtx_09044_5c48 *ctx, u8 *cmd)
         tmp = func_002A48D8(ctx, sub);
         func_002B56D8(&m1, &ctx->m2C0, tmp);
         func_002A6EB8(&m2, sub->b18, 256.0f, sub->m30, sub90, ctx->b21E);
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(ctx) : "memory");
+        MMI_SQ_ZERO(0, ctx);
         func_002A6EB8(&m3, sub->b18, 256.0f, ctx->m04, sub90, ctx->b21E);
         func_002A6EB8(p80, sub->b18, 256.0f, 0, sub90, ctx->b21E);
         work->p2C = &m4;

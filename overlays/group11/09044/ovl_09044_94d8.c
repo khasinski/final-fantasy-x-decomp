@@ -364,7 +364,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                         cur = buf->pkt_cur;
                         diff = (u8 *)cur - start;
                         start -= 0x10;
-                        __asm__ volatile("sq $0, 0(%0)" : : "r"(start) : "memory");
+                        MMI_SQ_ZERO(0, start);
                         diff = (diff / 16) + 0x70000000;
                         *(u32 *)start = diff;
                         d2_wait();
@@ -397,7 +397,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
         cur = buf->pkt_cur;
         diff = (u8 *)cur - start;
         start -= 0x10;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(start) : "memory");
+        MMI_SQ_ZERO(0, start);
         diff = (diff / 16) + 0x70000000;
         *(u32 *)start = diff;
         d2_wait();

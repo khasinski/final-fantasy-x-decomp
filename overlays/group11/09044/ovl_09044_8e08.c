@@ -420,7 +420,7 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
                 r6 = (u8 *)r2 - r8;
                 __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
                 r8 -= 0x10;
-                __asm__ volatile("sq $0, 0(%0)" : : "r"(r8) : "memory");
+                MMI_SQ_ZERO(0, r8);
                 next_tr = tr + 1;
                 r9 = ir + 1;
                 r6 = (r6 / 16) + 0x70000000;
@@ -458,7 +458,7 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
             r6 = (u8 *)r2 - r8;
             __asm__(""); /* DEBT(ORDER): compute diff before decrementing start */
             r8 -= 0x10;
-            __asm__ volatile("sq $0, 0(%0)" : : "r"(r8) : "memory");
+            MMI_SQ_ZERO(0, r8);
             r6 = (r6 / 16) + 0x70000000;
             *(u32 *)r8 = (u32)r6;
             d2_wait();

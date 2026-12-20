@@ -28,11 +28,7 @@ void START_TRAILS(void)
     {
         /* DEBT(REG): Keep dest in $3 for the MMI_COPY_LQ_A3 operands. */
         register u8 *dest __asm__("$3") = (u8 *)state->actors[5].position;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(dest), "r"(state->origin)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(dest, state->origin);
     }
     effect->rotation[1] = state->set.yaw;
     func_002DD128(matrix);

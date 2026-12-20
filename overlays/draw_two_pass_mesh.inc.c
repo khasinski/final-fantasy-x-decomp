@@ -129,8 +129,8 @@ static inline float face_z(Vec normal, Triangle *tri, Vec *projected)
 
 static inline void copy_qword(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_LQ_A3(dst, src);
+    MMI_COPY_SQ_A3(dst);
 }
 
 void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMatrix, Matrix light, Matrix texture,

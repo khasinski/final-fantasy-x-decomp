@@ -1,4 +1,5 @@
 #include "model_particle_scene.h"
+#include "vu0.h"
 
 extern ParticleScene9607 *EFFECT;
 extern struct YiMesh1854D8 *BOUNDS_BUFFER;
@@ -38,11 +39,7 @@ void BUILD_BOUNDS(void)
     rot[2] = 0.0f;
     rot[3] = 0.0f;
 
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(v0), "r"(scene->source)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(v0, scene->source);
     OFFSET_POINT(rot, v0, off);
 
     a = scene->facing[1] - 1.74532926f;
@@ -85,15 +82,7 @@ void BUILD_BOUNDS(void)
 
     {
         float *minimum = scene->bounds.min;
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(minimum), "r"(pmin)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(minimum, pmin);
     }
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(scene->bounds.max), "r"(pmax)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(scene->bounds.max, pmax);
 }

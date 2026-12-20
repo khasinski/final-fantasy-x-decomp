@@ -101,7 +101,7 @@ s16 *func_01B02C28(F2bTh *th, s16 *pc)
         m80_p = th->m80;
         m40_p = th->m40;
         mC0_p = th->mC0;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->m00[0][1] = sub->pos[1];
         ctx = &th->ctx;
         opus_rt_m_chara(m80_p, sub->chr, 256.0f, th, sub->rot, th->b21E);
