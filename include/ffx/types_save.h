@@ -191,6 +191,21 @@ typedef struct SaveBattleHistory {
     u16 keyItems[8];
 } SaveBattleHistory;
 
+/* Sphere Grid state (MsGetSaveAbilityMap, SaveData + 0x21EC). The standard grid uses 860 nodes. */
+typedef struct SaveSphereNode {
+    u8 content; /* node parameter id, 0xFF for an empty node */
+    u8 activatedBy; /* bit n: character n activated the node */
+} SaveSphereNode;
+
+typedef struct SaveSphereGrid {
+    SaveSphereNode nodes[0x500];
+    u8 linkTraversed[0x500]; /* per link, mask of characters that walked it */
+    u16 position[12]; /* node each of the seven characters stands on */
+    u8 tiltPreset;
+    u8 zoomPreset;
+    u8 pad[0x1320 - 0xF1A];
+} SaveSphereGrid;
+
 typedef struct SaveData {
     /* 0x00 */ AtelEventLocation location;
     /* 0x10 */ union {
@@ -232,7 +247,9 @@ typedef struct SaveData {
     /* 0xEC */ char textEC[32];
     /* 0x10C */ s32 words10C[0x38];
     /* 0x1EC */ AtelSaveVars eventVars;
-    u8 pad11EC[0x3D0C - 0x11EC];
+    /* 0x11EC */ u8 x11EC[0x1000];
+    /* 0x21EC */ SaveSphereGrid sphereGrid;
+    /* 0x350C */ u8 x350C[0x800]; /* func_001BE510; zero until late game */
     SaveMenu menu;
     SaveCommandPanel commandPanel;
     SaveParty party;

@@ -246,19 +246,6 @@ void func_002587A0(int ch, int idx, int item)
 }
 
 typedef struct {
-    u8 b0;
-    u8 b1;
-} SaveAbmNode;
-
-typedef struct {
-    SaveAbmNode nodes[0x500];
-    u8 links[0x500];
-    u16 pos[12];
-    u8 bF18;
-    u8 bF19;
-} SaveAbmMap;
-
-typedef struct {
     int v[7];
 } EiArr7;
 
@@ -280,11 +267,11 @@ void eiAbmParaGet(int a)
     int b6 = 0;
     int b7 = 0;
     SphereGridBonuses *dst = func_001E0378(tbl.v[a]);
-    SaveAbmMap *save = (SaveAbmMap *)MsGetSaveAbilityMap();
+    SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
 
     for (i = 0; i < 0x400; i++) {
-        if ((save->nodes[i].b1 >> a) & 1) {
-            AbmNodeParam *ent = func_00256F08(save->nodes[i].b0, &out);
+        if ((save->nodes[i].activatedBy >> a) & 1) {
+            AbmNodeParam *ent = func_00256F08(save->nodes[i].content, &out);
             u16 f = ent->flags;
 
             if (f & 1) b0 += ent->amount;
@@ -1203,7 +1190,7 @@ float func_00260B68(void);
 
 void func_0025A730(void)
 {
-    SaveAbmMap *save = (SaveAbmMap *)MsGetSaveAbilityMap();
+    SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
     int i;
     int j;
     int k;
@@ -1211,49 +1198,49 @@ void func_0025A730(void)
     for (i = 0; i < lpamng->count; i++) {
         WorkEnt *e = &lpamng->ents[i];
         if (e->parameterId != 0xFFFF) {
-            SaveAbmNode *sn = &save->nodes[i];
-            if (sn->b0 == 0xFF) {
+            SaveSphereNode *sn = &save->nodes[i];
+            if (sn->content == 0xFF) {
                 e->parameterId = 0xFFFF;
             } else {
-                e->parameterId = sn->b0;
+                e->parameterId = sn->content;
             }
-            e->flags = sn->b1;
+            e->flags = sn->activatedBy;
         }
     }
     for (j = 0; j < lpamng->count2; j++) {
         WorkEnt2 *e = &lpamng->ents2[j];
-        e->traversedMask = save->links[j];
+        e->traversedMask = save->linkTraversed[j];
     }
     for (k = 0; k < 7; k++) {
-        lpamng->points[k].nodeIndex = save->pos[k];
+        lpamng->points[k].nodeIndex = save->position[k];
     }
-    lpamng->tiltPreset = save->bF18;
-    lpamng->zoomPreset = save->bF19;
+    lpamng->tiltPreset = save->tiltPreset;
+    lpamng->zoomPreset = save->zoomPreset;
     lpamng->rotation[0] = func_00260D50();
     lpamng->scale[0] = lpamng->scale[1] = func_00260B68();
 }
 
 void func_0025A8D0(void)
 {
-    SaveAbmMap *save = (SaveAbmMap *)MsGetSaveAbilityMap();
+    SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
     int i;
     int j;
 
     for (i = 0; i < lpamng->count; i++) {
         WorkEnt *e = &lpamng->ents[i];
-        SaveAbmNode *sn = &save->nodes[i];
-        sn->b0 = e->parameterId;
-        sn->b1 = e->flags;
+        SaveSphereNode *sn = &save->nodes[i];
+        sn->content = e->parameterId;
+        sn->activatedBy = e->flags;
     }
     for (i = 0; i < lpamng->count2; i++) {
         WorkEnt2 *e = &lpamng->ents2[i];
-        save->links[i] = e->traversedMask;
+        save->linkTraversed[i] = e->traversedMask;
     }
     for (j = 0; j < 7; j++) {
-        save->pos[j] = lpamng->points[j].nodeIndex;
+        save->position[j] = lpamng->points[j].nodeIndex;
     }
-    save->bF18 = lpamng->tiltPreset;
-    save->bF19 = lpamng->zoomPreset;
+    save->tiltPreset = lpamng->tiltPreset;
+    save->zoomPreset = lpamng->zoomPreset;
 }
 
 void func_0025AA20(int a)

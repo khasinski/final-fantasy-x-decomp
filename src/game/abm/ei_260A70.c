@@ -2018,17 +2018,7 @@ extern u16 *D_0036E798[];
 extern u16 *D_0036E7F8[];
 extern u16 *D_0036E858[];
 
-typedef struct {
-    u8 a;
-    u8 b;
-} EiAbmCell;
-
-typedef struct {
-    EiAbmCell cells[0x780];
-    u16 out[7];
-} EiAbmSave;
-
-void func_00265B58(EiAbmSave *dst)
+void func_00265B58(SaveSphereGrid *dst)
 {
     u8 buf[0x500];
     u16 *hdr = (u16 *)buf;
@@ -2054,7 +2044,7 @@ void func_00265B58(EiAbmSave *dst)
         u8 *src = (u8 *)hdr + 6;
         int j;
         for (j = 0; j < n; j++) {
-            dst->cells[j].a = *src++;
+            dst->nodes[j].content = *src++;
         }
     }
     for (i = 0; i < 7; i++) {
@@ -2071,12 +2061,12 @@ void func_00265B58(EiAbmSave *dst)
             break;
         }
         while (*p != 0xFFFF) {
-            dst->cells[*p].b |= 1 << i;
+            dst->nodes[*p].activatedBy |= 1 << i;
             p++;
         }
     }
     {
-        u16 *out = (u16 *)((u8 *)dst + 0xF00);
+        u16 *out = dst->position;
         for (i = 0; i < 7; i++) {
             switch ((*flags >> 14) & 3) {
             case 0:
