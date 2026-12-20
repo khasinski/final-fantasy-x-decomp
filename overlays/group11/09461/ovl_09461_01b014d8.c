@@ -1,5 +1,4 @@
 #include "impact_particle.h"
-#include "vu0.h"
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
@@ -41,7 +40,6 @@ void ovl_09461_01b014d8(P8Task *task) {
 
         {
             float *velocity = e->motion.velocity;
-            /* DEBT(REG): Keep the acceleration address in v1 for the second VU load. */
             __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                              "lqc2     $vf2, 0(%1)\n"
                              "vadd.xyz $vf1, $vf1, $vf2\n"
@@ -51,10 +49,13 @@ void ovl_09461_01b014d8(P8Task *task) {
                              : "memory");
 
             position = e->motion.position;
-            __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(position) : "memory");
-            __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(velocity) : "memory");
-            __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-            __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(position) : "memory");
+            __asm__ volatile("lqc2     $vf1, 0(%1)\n"
+                             "lqc2     $vf2, 0(%2)\n"
+                             "vadd.xyz $vf1, $vf1, $vf2\n"
+                             "sqc2     $vf1, 0(%0)"
+                             :
+                             : "r"(position), "r"(position), "r"(velocity)
+                             : "memory");
         }
 
         if (e->motion.colorHold > 0.0f) {
@@ -100,9 +101,9 @@ void ovl_09461_01b014d8(P8Task *task) {
             s *= e->endScale;
         }
 
-        *(volatile float *)&mat00[0] = s;
-        *(volatile float *)&mat00[10] = s;
-        *(volatile float *)&mat00[5] = s;
+        mat00[10] = s;
+        mat00[5] = s;
+        mat00[0] = s;
         func_002DD1C8(matC0, mat00, e->motion.velocity[3]);
         func_002DCE08(&matC0[12], mat80, position);
         func_002DD0C0(mat100, matC0);

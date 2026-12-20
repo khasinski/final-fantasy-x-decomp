@@ -1,21 +1,6 @@
 #include "particle_part_scene.h"
-#include "vu0.h"
-
-#define copy_vec_m(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
-} while (0)
 
 static inline void copy_vec(void *dst, void *src) {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
-}
-
-static inline void copy_vec_s3(void *dst, void *src) {
-    /* DEBT(REG): Hold the destination in s3 across the quadword copy. */
     __asm__ volatile("lq       $7, 0(%1)\n"
                      "sq       $7, 0(%0)"
                      :
@@ -59,7 +44,7 @@ void ovl_09348_20a0(void) {
         v1[2] = 0.0f;
         copy_vec(p, v1);
     }
-    copy_vec_s3(s1->vec1540, v0);
+    copy_vec(s1->vec1540, v0);
     fn_01b04c00(0, s1->buf14B0);
     fn_01b05180(0, s1->buf14B0, v1);
     copy_vec(s1->vec14E0, s1->vec1540);

@@ -236,7 +236,7 @@ extern char D_0056A5E0[];
 extern char D_0056A5F8[];
 void func_00125268(s32 group, s32 index, void *buffer);
 
-void Sg_LightGetColor(int i, float *v);
+void Sg_LightGetColor(int i, void *v);
 void Sg_LightGetDir(int i, float *v);
 extern float D_0058E5C0[4];
 extern float D_0058E5D0[4];

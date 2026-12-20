@@ -94,8 +94,7 @@ s32 Sg_LightSetColor(int i, void *v)
     func_002DD5A8(&D_00303650, &D_003035F0, &D_00303600, &D_00303610, &D_00303620);
 }
 
-/* DEBT(CAST): the public vector pointer is copied as two 64-bit words. */
-void Sg_LightGetColor(int i, float *v)
+void Sg_LightGetColor(int i, void *v)
 {
     V128 *out = (V128 *)v;
     switch (i) {

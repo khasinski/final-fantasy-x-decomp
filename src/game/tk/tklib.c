@@ -54,7 +54,7 @@ u8 *TkGetFFXCofingAdrs(void)
     return D_00588E80;
 }
 
-int TkMsImportantSet(int a) /* DEBT(TYPE): returns nothing */
+void TkMsImportantSet(int a)
 {
     MsImportantSet(a);
     if ((u32)(a - 0xA004) < 0x1A) {

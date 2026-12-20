@@ -1,10 +1,4 @@
 #include "three_pass_mesh_state.h"
-#include "vu0.h"
-
-#define copy_vec_m(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
-} while (0)
 
 static inline void copy_vec(void *dst, void *src) {
     __asm__ volatile("lq       $7, 0(%1)\n"
@@ -65,7 +59,7 @@ void ovl_09206_49a8(void) {
 
     if (s3->restorePose == 1) {
         fn_01b06d50(-1, s3->transforms[1].r, s3->poses[1].rotation.f);
-        copy_vec_m(s3->poses[1].position.f, s3->restorePosition.f);
+        copy_vec(s3->poses[1].position.f, s3->restorePosition.f);
     }
 
     fn_01b067d0(2, s3->transforms[3].r);

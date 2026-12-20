@@ -2,7 +2,6 @@
 #include "common.h"
 #include "ffx/oef2.h"
 #include "p8_types.h"
-#include "vu0.h"
 
 typedef struct {
     u8 pad00[0xC4];
@@ -134,8 +133,7 @@ int ovl_09349_0b50(void)
 
     obj = (Ovl09349Obj *)&g_proj_65b0;
     fn_4010(mgr, obj, 4, 0.1f, 24, 0, 0);
-    MMI_COPY_LQ_A3(((OvlProj *)obj)->pos, p10);
-    MMI_COPY_SQ_A3(((OvlProj *)obj)->pos);
+    COPY_VEC(((OvlProj *)obj)->pos, p10);
     ((OvlProj *)obj)->fC4 = v00[1];
     fn_3798(heap + 0x168000, &g_res_data, g_data_06a8);
     ((OvlProj *)obj)->p110 = heap + 0x168000;
@@ -171,8 +169,7 @@ int ovl_09349_0b50(void)
 
     obj = &g_objs_6a20[0];
     fn_4010(mgr, obj, 0, 0.25f, t + 47, 0, 0);
-    MMI_COPY_LQ_A3(obj->pos, p20);
-    MMI_COPY_SQ_A3(obj->pos);
+    COPY_VEC(obj->pos, p20);
     obj->fE8 = -6.0f;
     ang = v00[1] + 3.1415927f;
     if (ang > 3.1415927f) {

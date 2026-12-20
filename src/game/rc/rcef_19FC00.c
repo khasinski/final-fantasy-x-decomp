@@ -1405,11 +1405,8 @@ void rcefTaskCtrlProc(W3Task *t)
 }
 
 void func_001A1FF0(W3Task *t, W3Task *n) {
-    int prio; /* DEBT(FAKE): temp only steers the loop entry */
-
     for (; t != 0; t = t->next) {
-        prio = t->prio;
-        if (n->prio < prio) {
+        if (t->prio > n->prio) {
             t->prev->next = n;
             n->prev = t->prev;
             t->prev = n;

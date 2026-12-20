@@ -1,12 +1,10 @@
 #include "ffx/oef2.h"
 #include "p8_effects.h"
 /* 09136 unique init function (736 B). */
-#include "vu0.h"
 
 static inline void copy_vec(P8Vec *dst, P8Vec *src)
 {
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
 }
 
 extern u8 g_heap_base[];

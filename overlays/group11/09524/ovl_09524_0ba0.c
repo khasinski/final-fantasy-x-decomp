@@ -51,20 +51,20 @@ void ovl_09524_0ba0(void)
             l->col[1].cur[0] = two;
             {
                 float *a2_ = vp;
-                *(volatile float *)&s->cur[2] = two;
+                s->cur[1] = two;
                 {
                     int a1_ = 1;
-                    s->cur[1] = two;
+                    s->cur[2] = two;
                     {
                         int a3_ = 5;
                         l->col[2].cur[0] = two;
                         s = &l->col[2];
-                        *(volatile float *)&s->cur[2] = two;
                         s->cur[1] = two;
+                        s->cur[2] = two;
                         l->col[3].cur[0] = zero;
                         s = &l->col[3];
-                        *(volatile float *)&s->cur[2] = zero;
-                        *(volatile float *)&s->cur[1] = zero;
+                        s->cur[1] = zero;
+                        s->cur[2] = zero;
                         v1.x = zero;
                         v1.y = zero;
                         v1.z = zero;

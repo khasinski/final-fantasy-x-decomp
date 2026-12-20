@@ -581,7 +581,7 @@ int MsRegSEplay(int id, u32 key);
 SphereGridBonuses *func_001E0378(int a);
 void func_001E0BF0(int id, int a, int b);
 int MsRegMotionRead(int a); /* callee asm reads no argument register (unused parameter); C callers c_1E6F08.c:93 pass 1 */
-W5Msg *func_001E1FD0(int a);
+struct Q4Node *func_001E1FD0(int a);
 int MsSEP3Dregist(int a, int b, int c, int d, int e);
 int func_001E2658(int a, int b, int c);
 int MsLimitUp(int a, BtlChr *c, int b);

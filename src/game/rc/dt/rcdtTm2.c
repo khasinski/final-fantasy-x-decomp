@@ -103,8 +103,7 @@ void func_0019F4A0(Tim2Img *t, int bp, int bw) {
     Tim2Pic *pic = &t->pic;
     u8 li[0x60];
 
-    /* DEBT(TYPE): s2.h declares the GS load-image setup with int parameters, the casts give its short ones */
-    func_002DA928(li, bp, (short)bw, (short)t->texType, 0, 0, (short)pic->width, (short)pic->height);
+    func_002DA928(li, bp, bw, t->texType, 0, 0, pic->width, pic->height);
     func_002F8660(0);
     func_002DAC50(li, t->image);
     func_002DA610(0, 0);
@@ -119,8 +118,7 @@ void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int d
 
     buf = _rcCalloc(1, bw8 * bh2, D_0056DDB8, 162);
     func_0019F658(t, buf, x, y, w, h);
-    /* DEBT(TYPE): s2.h declares the GS load-image setup with int parameters, the casts give its short ones */
-    func_002DA928(li, bp, (short)bw, (short)t->texType, (short)dx, (short)dy, (short)bw8, (short)bh2);
+    func_002DA928(li, bp, bw, t->texType, dx, dy, bw8, bh2);
     func_002F8660(0);
     func_002DAC50(li, buf);
     func_002DA610(0, 0);

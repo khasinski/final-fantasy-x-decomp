@@ -70,12 +70,6 @@ int func_001B0FE8(void);
 void func_0010AE48(void);
 s32 MsAtelRequestSystemCheckExe(int, int, Actor *, int *);
 
-typedef struct {
-    u8 pad0[0x3D14];
-    u32 w3D14;
-} Save3D14;
-
-extern Save3D14 _save_3d14 __asm__("D_003194D0");
 extern int D_0065FF78;
 extern int D_0065FF7C;
 extern int D_0065FF80;
@@ -142,8 +136,8 @@ void MsBtlReadManage(void)
             D_003172F0.firstAttackMode = D_003172F0.f53;
         }
         func_002D8778(D_003172F0.sceneBanks[1].scene->b1 == 1);
-        if (_save_3d14.w3D14 < 0xFFFFFFF && D_003172F0.f2115 != 2) {
-            _save_3d14.w3D14++;
+        if ((u32)D_003194D0.menu.battleCount < 0xFFFFFFFU && D_003172F0.f2115 != 2) {
+            D_003194D0.menu.battleCount++;
         }
         MsAtelRequestCamera(0, 0xFF, 0x18, 0xFFFF, 0, 1, 0, 0);
         D_003172F0.f49 = 0x3C;

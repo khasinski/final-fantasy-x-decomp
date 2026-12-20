@@ -658,7 +658,7 @@ void func_0024D108(int a0, int a1);
 void func_0024D3F0(int a0, int a1);
 void func_0024DA50(Task *window);
 /* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
-int TkMsImportantSet(int a);
+void TkMsImportantSet(int a);
 SaveData *func_00124828(void);
 void func_00124F08(void);
 int func_00125D90(int a);

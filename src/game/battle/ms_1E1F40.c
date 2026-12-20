@@ -1,6 +1,5 @@
 /* tu_210 0x1e1f40-0x1e2360: low; ~Ms (config/tu_map.tsv) */
 #include "common.h"
-#include "vu0.h"
 #include "ffx/battle_menu_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -32,12 +31,12 @@ void func_001E1F58(int mode, int a, float *pos)
     }
 }
 
-W5Msg *func_001E1FD0(int key) {
-    W5Msg *r = 0;
+Q4Node *func_001E1FD0(int key) {
+    Q4Node *r = 0;
     Q4Node *n;
     for (n = D_00662FF0; n != 0; n = n->next) {
         if (n->key == key) {
-            r = (W5Msg *)n; /* DEBT(CAST): W5Msg only models the first 8 bytes of the node */
+            r = n;
             break;
         }
     }
@@ -156,7 +155,7 @@ int MsSEP3Dprocess(void) {
 int MsSEP3DfadeOut(u32 a, int val)
 {
     int r = 0;
-    W5Msg *m = func_001E1FD0(a);
+    Q4Node *m = func_001E1FD0(a);
 
     if (m != 0 && m->h4 == 0) {
         m->h4 = val;

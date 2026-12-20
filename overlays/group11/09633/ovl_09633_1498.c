@@ -4,7 +4,6 @@
 #include "p9_camera.h"
 #include "color_track.h"
 #include "p8_types.h"
-#include "vu0.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -384,11 +383,11 @@ void ovl_09633_1d18(void)
     a->hold = 1;
 
     a = &w->objA[1];
-    *(volatile u8 *)&a->start[0] = 0xFF;
-    *(volatile u8 *)&a->start[3] = 0x80;
-    *(volatile u8 *)&a->blend = 0x48;
-    *(volatile u8 *)&a->start[2] = 0xFF;
-    *(volatile u8 *)&a->start[1] = 0xFF;
+    a->start[2] = 0xFF;
+    a->start[1] = 0xFF;
+    a->start[0] = 0xFF;
+    a->start[3] = 0x80;
+    a->blend = 0x48;
     a->end[3] = 0;
     a->end[2] = 0;
     a->end[1] = 0;

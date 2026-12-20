@@ -49,12 +49,12 @@ int func_01B01F50(Slot80 *obj)
         ((Slot80 *)obj)->pose.angles[0] = 0;
         scale = D_01B00958;
         obj->pose.angles[3] = 1;
-        *(volatile float *)&obj->pose.scale[2] = scale;
-        *(volatile float *)&obj->pose.scale[0] = scale;
+        obj->pose.scale[0] = scale;
         obj->pose.scale[1] = scale;
-        obj->pose.scale[3] = 1.0f;
+        obj->pose.scale[2] = scale;
+        obj->pose.angles[1] = 0;
         obj->pose.angles[2] = 0;
-        *(volatile int *)&obj->pose.angles[1] = 0;
+        obj->pose.scale[3] = 1.0f;
     }
 
     func_002DD0B0(D_01B01020[index], &obj->pose.position.x);

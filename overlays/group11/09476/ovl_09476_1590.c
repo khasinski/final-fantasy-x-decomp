@@ -1,5 +1,9 @@
-#include "vu0.h"
 #include "p8_types.h"
+
+static inline void copyVec128(void *dst, const void *src)
+{
+    __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory");
+}
 
 typedef struct {
     u8 pad00[0xC0];
@@ -45,9 +49,7 @@ void ovl_09476_1590(void)
         u_long128 *dst = (u_long128 *)&s0->fD0;
         u_long128 *src;
         src = &s1->vF70;
-        /* DEBT(ORDER): Keep src live at this point to preserve instruction scheduling. */
-        MMI_COPY_LQ_A3(dst, src);
-        MMI_COPY_SQ_A3(dst);
+        copyVec128(dst, src);
     }
     s0->fC0 = -0.174532935f;
     ang = s1->f3380 + 3.45575213f;

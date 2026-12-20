@@ -1,7 +1,6 @@
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
 #include "p8_types.h"
-#include "vu0.h"
 
 #include "ovl_vec.h"
 #include "ovl_resident.h"
@@ -110,8 +109,11 @@ s32 ovl_09329_0970(void)
 
     {
         Work2A0_09329_0970 *s1 = D_01B06540;
-        MMI_COPY_LQ_A3(&s1->pos, &s4->trans);
-        MMI_COPY_SQ_A3(&s1->pos);
+        __asm__ volatile("lq       $7, 0(%1)\n"
+                         "sq       $7, 0(%0)"
+                         :
+                         : "r"(&s1->pos), "r"(&s4->trans)
+                         : "$7", "memory");
         func_01B01668(0, &s1->pos260, 1);
         s4++;
         s1->w290 = 4;

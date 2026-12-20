@@ -359,8 +359,8 @@ void TOBtlDrawLimitGauge(int id, int x, int y)
     r1[2] = D_00324354;
     r1[3] = D_00324356;
     TOMakePktBoxXYWHRGBA(r0[0], r0[1], r0[2], r0[3], 0, 0, 0, 0x80);
-    gmax = (double)((s32 (*)(int))MsGetChrLimitGaugeMax)(id); /* DEBT(CAST): funcs.h declares u8 return */
-    gcur = (double)((s32 (*)(int))MsGetChrLimitGauge)(id); /* DEBT(CAST): funcs.h declares u8 return */
+    gmax = (double)MsGetChrLimitGaugeMax(id);
+    gcur = (double)MsGetChrLimitGauge(id);
     if (gmax != 0.0 && gcur != 0.0) {
         if (gcur >= gmax) {
             TOMakePktBoxXYWHRGBA(r1[0], r1[1], r1[2], r1[3], 0xF7, 0x79, 0x2E, 0x80);

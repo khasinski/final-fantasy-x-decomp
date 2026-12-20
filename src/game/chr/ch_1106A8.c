@@ -45,10 +45,7 @@ s32 Ch_GetHideEvent(Chr *chr)
 
 void func_00110770(Chr *chr, float v)
 {
-    /* DEBT(ORDER): descending order reproduces the original store sequence */
-    chr->f68 = v;
-    chr->f64 = v;
-    chr->f60 = v;
+    chr->f60 = chr->f64 = chr->f68 = v;
 }
 
 void Ch_SetScale(Chr *chr, s32 mask, float x, float y, float z)

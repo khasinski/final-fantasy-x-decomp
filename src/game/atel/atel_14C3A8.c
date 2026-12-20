@@ -71,9 +71,9 @@ typedef struct {
 } __attribute__((aligned(8))) ShapeMat;
 
 
-extern ShapeMat _ds_D_0030BA40 __asm__("D_0030BA40");
+extern ShapeMat D_0030BA40;
 struct OpTim2;
-extern void *_ds_func_002CFC70(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp) __asm__("func_002CFC70");
+void *func_002CFC70(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp);
 
 void AtelExecDrawShape(void) {
     ShapeMat mat;
@@ -104,13 +104,13 @@ void AtelExecDrawShape(void) {
     shapeWork.draw.field18 = 0;
     shapeWork.draw.params.depthBias = 0;
     if (D_0058F7F0 != 0) {
-        ptr = _ds_func_002CFC70((u8 *)ptr, 8, D_0058F7F0, 0x1A00, 0x1B00);
+        ptr = func_002CFC70((u8 *)ptr, 8, D_0058F7F0, 0x1A00, 0x1B00);
     }
     for (i = 0; i < 0x80; i++, e++) {
         if (e->active != 0 && e->animation != 0) {
             ShapeAnimation *base = e->animation;
             OpShapePacket *shape;
-            mat = _ds_D_0030BA40;
+            mat = D_0030BA40;
             mat.m[0][0] = (float)e->scaleX * (1.0f / 256.0f);
             mat.m[1][1] = (float)e->scaleY * (1.0f / 256.0f);
             mat.m[3][0] += (float)e->x;
