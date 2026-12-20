@@ -640,15 +640,15 @@ int func_001BDDC8(int v) {
 }
 
 int MsGetSavePlyJoin(int id) {
-    return D_0031EA9C[(u8)id].flags2C & 1;
+    return D_0031EA9C[(u8)id].partyFlags & 1;
 }
 
 int MsGetSavePlyJoined(int id) {
-    return (D_0031EA9C[(u8)id].flags2C >> 4) & 1;
+    return (D_0031EA9C[(u8)id].partyFlags >> 4) & 1;
 }
 
 void func_001BDE20(u8 id, int on) {
-    D_0031EA9C[id].flags2C = (D_0031EA9C[id].flags2C & ~0x10) | ((on & 1) << 4);
+    D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~0x10) | ((on & 1) << 4);
 }
 
 u8 *MsGetSaveOutParty(int *n);
@@ -662,8 +662,8 @@ void MsSetSavePlyJoin(int id, int join)
     id &= 0xFF;
     if (join != 0) {
         MsChangeWeaponInvisible(id, 0);
-        D_0031EA9C[id].flags2C = (D_0031EA9C[id].flags2C & ~1) | (join & 1);
-        D_0031EA9C[id].flags2C = (D_0031EA9C[id].flags2C & ~0x10) | ((join & 1) << 4);
+        D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~1) | (join & 1);
+        D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~0x10) | ((join & 1) << 4);
         if (id < 8) {
             int not_in;
             p = MsGetSaveInParty(0);
@@ -696,7 +696,7 @@ not_found:;
         }
     } else {
         if (func_001BE1F8(id) == 0) {
-            D_0031EA9C[id].flags2C &= ~1;
+            D_0031EA9C[id].partyFlags &= ~1;
             p = MsGetSaveInParty(0);
             for (i = 0; i < 0x14; i++) {
                 u8 *q = &p[i];
@@ -770,19 +770,19 @@ int MsExchangeSaveParty(int a, int b) {
 }
 
 int func_001BE1F8(u8 id) {
-    return (D_0031EA9C[id].flags2C >> 1) & 1;
+    return (D_0031EA9C[id].partyFlags >> 1) & 1;
 }
 
 void func_001BE220(u8 id, int on) {
-    D_0031EA9C[id].flags2C = (D_0031EA9C[id].flags2C & ~2) | ((on & 1) << 1);
+    D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~2) | ((on & 1) << 1);
 }
 
 int func_001BE258(int id) {
-    return (D_0031EA9C[(u8)id].flags2C >> 2) & 1;
+    return (D_0031EA9C[(u8)id].partyFlags >> 2) & 1;
 }
 
 void func_001BE280(u8 id, int on) {
-    D_0031EA9C[id].flags2C = (D_0031EA9C[id].flags2C & ~4) | ((on & 1) << 2);
+    D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~4) | ((on & 1) << 2);
 }
 
 void MsGetSavePartyMember(int *a, int *b, int *c) {

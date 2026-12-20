@@ -17,7 +17,7 @@ typedef struct PartySlot {
     s32 mp;
     s32 maxHp;
     s32 maxMp;
-    u8 flags2C;
+    u8 partyFlags; /* bit 0: in the party (MsGetSavePlyJoin), bit 4: has joined (MsGetSavePlyJoined) */
     u8 weapon; /* index into SaveData.equipment */
     u8 armor; /* index into SaveData.equipment */
     u8 stats[8]; /* strength, defense, magic, magicDefense, agility, luck, evasion, accuracy */

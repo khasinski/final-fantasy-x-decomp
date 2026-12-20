@@ -527,7 +527,7 @@ void MsSetRamChr(int unused, int id)
             params->name[j] = *name++;
         }
         params->flags250 = ex->flags;
-        params->partyFlags = ps->flags2C;
+        params->partyFlags = ps->partyFlags;
         params->f27A = MsCheckRange(ps->b37, 0, 0xFF);
         params->f285 = 0xFF;
         params->f286 = 0xFF;
@@ -781,7 +781,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 break;
             case 5:
                 for (j = 8; j < 0x12; j++) {
-                    if (D_0031EA9C[j].flags2C & 1) {
+                    if (D_0031EA9C[j].partyFlags & 1) {
                         has = 1;
                         break;
                     }
