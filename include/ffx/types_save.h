@@ -132,7 +132,7 @@ typedef struct SaveParty {
     u16 startingItems[8];
     u8 startingCounts[8];
     s32 yojimboCompatibility;
-    u8 pad60[4];
+    s32 yojimboType; /* D_0031D278, func_001E5CC0/func_001E5CD0 (port names MsGet/SetYoujinbouType, low confidence) */
     s32 tidusOverdriveUses;
     u8 pad68[0x1C];
 } SaveParty;
