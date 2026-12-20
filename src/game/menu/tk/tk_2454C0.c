@@ -1204,12 +1204,13 @@ GsAdPacket *func_00248910(GsAdPacket *q, int x, int y, int id, int w, int flag)
     register TkSpr *src __asm__("$19") = func_00247F48(id, &D_003264A0); /* DEBT(REG): keep the sprite in s3 and the packet cursor in s2. */
 
     func_00247F48(id + 1, &D_003264A0);
-    if (flag == 0) {
-        goto sub_w; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    if (flag == 1) {
-    sub_w:
+    switch (flag) {
+    case 0:
         w -= 0x24;
+        break;
+    case 1:
+        w -= 0x24;
+        break;
     }
     if (w < 0) {
         w = 0;
@@ -1278,12 +1279,13 @@ GsAdPacket *func_00248B30(GsAdPacket *q, int x, int y, int id, int w, int flag)
     TkSpr *src = func_00247F48(id, &D_003264A0);
 
     func_00247F48(id + 1, &D_003264A0);
-    if (flag == 0) {
-        goto sub_w; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    if (flag == 1) {
-    sub_w:
+    switch (flag) {
+    case 0:
         w -= 0x24;
+        break;
+    case 1:
+        w -= 0x24;
+        break;
     }
     if (w < 0) {
         w = 0;

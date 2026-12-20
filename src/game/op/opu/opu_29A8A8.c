@@ -730,25 +730,16 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         if (D_007649A0 != 0) {
             HwRegs2008250 *hw = &D_2008250;
             u32 *pad = &D_00551CBC;
-            if (D_00703FFA != 0) {
-                if (hw->h40 & OP_TEST_EXTRA) {
-                    goto chk_pad; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (D_00703FFA != 0 ? (hw->h40 & OP_TEST_EXTRA) : (hw->h40 & OP_TEST_BATTLE)) {
+                if ((*pad & 0xA0) == 0xA0) {
+                    pc += 1;
+                } else {
+                    th->yieldTicks = 1;
                 }
-                goto adv1; /* DEBT(GOTO): preserve ee-gcc CFG */
-            } else {
-                if (hw->h40 & OP_TEST_BATTLE) {
-                chk_pad:
-                    if ((*pad & 0xA0) != 0xA0) {
-                        goto set_wait; /* DEBT(GOTO): preserve ee-gcc CFG */
-                    }
-                }
+                break;
             }
         }
-    adv1:
         pc += 1;
-        break;
-    set_wait:
-        th->yieldTicks = 1;
         break;
     case 0xB000:
         func_00109590(owu_chr_hd[sub->characterId], th->result.values[0]);

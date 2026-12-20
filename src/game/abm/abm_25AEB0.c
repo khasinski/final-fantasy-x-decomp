@@ -643,7 +643,7 @@ void func_0025C350(void)
     func_00256650(0x31000108, 0x4E);
     func_00256650(0x3000D, 0x47);
     func_00256650(0x8000000044, 0x42);
-    while (n-- != 0) {
+    for (; n-- != 0; ent++) {
         u8 *tex;
         u8 *hd;
         u8 *vt;
@@ -711,22 +711,22 @@ void func_0025C350(void)
             u8 *s;
 
             XF_25C350(vt, v[0]);
-            if (v[0][3] <= 0.0f) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (v[0][3] <= 0.0f) continue;
             q1 = v[1];
             s = hd + 0x24;
             p1 = q1;
             XF_25C350(s, p1);
-            if (v[1][3] <= 0.0f) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (v[1][3] <= 0.0f) continue;
             q2 = v[2];
             s = hd + 0x28;
             p2 = q2;
             XF_25C350(s, p2);
-            if (v[2][3] <= 0.0f) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (v[2][3] <= 0.0f) continue;
             q3 = v[3];
             s = hd + 0x2C;
             p3 = q3;
             XF_25C350(s, p3);
-            if (v[3][3] <= 0.0f) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (v[3][3] <= 0.0f) continue;
         }
         {
             register float w __asm__("$f1"); /* DEBT(REG) */
@@ -755,7 +755,7 @@ void func_0025C350(void)
                     CLIP_25C350(q2);
                     if (cflag & 0xC0) {
                         CLIP_25C350(q3);
-                        if (cflag & 0xC0) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
+                        if (cflag & 0xC0) continue;
                     }
                 }
             }
@@ -784,7 +784,7 @@ void func_0025C350(void)
                              : "=r"(cflag)
                              : "r"(v[0]), "r"(p1), "r"(p2), "r"(p3), "r"(c1)
                              : "memory");
-            if (cflag & 0xC0) goto next;
+            if (cflag & 0xC0) continue;
         }
         {
             u8 *s;
@@ -908,8 +908,6 @@ void func_0025C350(void)
         DMA_GIF_MADR = DMA_SCRATCHPAD_ADDR(pkt);
         DMA_GIF_QWC = qwc;
         GIF_CHCR = 0x100;
-    next:
-        ent++;
     }
     func_00256608();
 }

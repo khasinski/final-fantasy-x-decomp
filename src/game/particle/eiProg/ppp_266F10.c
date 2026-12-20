@@ -560,27 +560,27 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
         return;
     }
     mask = 0;
-    obj = m->list;
     prev = &m->list;
-    while (obj != 0) {
-        ScriptWork *next = obj->next;
-        T6_PrDef *def = obj->cls->def;
+    {
+        ScriptWork *next;
+        for (obj = m->list; obj != 0; obj = next) {
+            T6_PrDef *def = obj->cls->def;
+            next = obj->next;
 
-        if (m->stopMode == PPP_STOP_NONE && obj->frameTime >= def->loopEnd) {
-            obj->frameTime = def->loopStart;
-            func_002671C0(obj);
-        } else {
-            u32 lim = def->endTime;
-            mask |= lim;
-            if ((u32)obj->frameTime >= lim) {
-                *prev = next;
-                pppDeletePObject(obj);
-                goto next_obj; /* DEBT(GOTO): preserve ee-gcc CFG */
+            if (m->stopMode == PPP_STOP_NONE && obj->frameTime >= def->loopEnd) {
+                obj->frameTime = def->loopStart;
+                func_002671C0(obj);
+            } else {
+                u32 lim = def->endTime;
+                mask |= lim;
+                if ((u32)obj->frameTime >= lim) {
+                    *prev = next;
+                    pppDeletePObject(obj);
+                    continue;
+                }
             }
+            prev = &obj->next;
         }
-        prev = &obj->next;
-    next_obj:
-        obj = next;
     }
     if (m->stopMode != PPP_STOP_NONE && mask == 0x70000000) {
         obj = m->list;

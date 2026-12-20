@@ -849,13 +849,11 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
     {
         u32 v;
         __asm__ volatile("lw %0, 0x50(%1)" : "=r"(v) : "r"(th) : "memory");
-        if (v != a1) {
-            goto no_flag;
+        if (v == a1) {
+            r3 = (s16)*events;
+            r3 |= 1;
+            *events = r3;
         }
-        r3 = (s16)*events;
-        r3 |= 1;
-        *events = r3;
-    no_flag:
     }
     {
         s32 c1;
