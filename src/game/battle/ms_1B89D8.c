@@ -541,9 +541,9 @@ void MsSetRamChr(int unused, int id)
         params->f398 = ps->b3D;
         params->f399 = ex->b2B;
         params->f28C = ps->f14;
-        params->currentHp = ps->v1C;
-        params->currentMp = ps->v20;
-        params->overkillThreshold = ps->v24;
+        params->currentHp = ps->hp;
+        params->currentMp = ps->mp;
+        params->overkillThreshold = ps->maxHp;
         params->f3A4 = params->currentHp;
         params->f3A8 = params->currentMp;
         params->f3BC = -1;

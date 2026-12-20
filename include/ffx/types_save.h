@@ -2,24 +2,25 @@
 #define FFX_TYPES_SAVE_H
 
 /* Party slot record, stride 0x94, array inside SaveData (+0x55CC == D_0031EA9C); also returned by MsGetSavePlayerPtr(id).
-   DEBT(NAME): member names are offsets until the meaning is known. v1C..v58 came from the (w7) "GameSettings" view of
-   the same record: MsGetSavePlayerPtr is defined in C as returning a PartySlot, so the two are the same object. */
+   baseHp..maxMp and stats were confirmed against PAL memory card saves (Tidus/Yuna/Auron base HP 520/475/1030,
+   MP 12/84/33) and their battle use (MsSetRamChr, MsSetRamChrParam).
+   DEBT(NAME): the remaining member names are offsets until the meaning is known. */
 typedef struct PartySlot {
     u16 nameOffset;
     u16 nameMetadata;
-    s32 f04;
-    s32 f08;
-    u8 f0C[8];
+    s32 baseHp;
+    s32 baseMp;
+    u8 baseStats[8]; /* same order as stats[] */
     s32 f14;
     s32 f18;
-    s32 v1C;
-    s32 v20;
-    s32 v24;
-    s32 v28;
+    s32 hp;
+    s32 mp;
+    s32 maxHp;
+    s32 maxMp;
     u8 flags2C;
     u8 f2D;
     u8 f2E;
-    u8 stats[8];
+    u8 stats[8]; /* strength, defense, magic, magicDefense, agility, luck, evasion, accuracy */
     u8 b37;
     u8 b38;
     u8 b39;

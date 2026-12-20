@@ -16,10 +16,10 @@ void MsSetRamChrParam(int chr_id)
     PartySlot *p = &D_0031EA9C[chr_id];
     int i, j, k;
 
-    sub->maxHp = p->v24;
-    sub->maxMp = p->v28;
-    sub->baseMaxHp = p->v24;
-    sub->baseMaxMp = p->v28;
+    sub->maxHp = p->maxHp;
+    sub->maxMp = p->maxMp;
+    sub->baseMaxHp = p->maxHp;
+    sub->baseMaxMp = p->maxMp;
     sub->strength = MsCheckRange(p->stats[0] + sub->statBonuses[0], 1, 0xFF);
     sub->defense = MsCheckRange(p->stats[1] + sub->statBonuses[1], 1, 0xFF);
     sub->magic = MsCheckRange(p->stats[2] + sub->statBonuses[2], 1, 0xFF);

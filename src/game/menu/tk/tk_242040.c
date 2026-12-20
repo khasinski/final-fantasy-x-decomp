@@ -97,28 +97,28 @@ int func_002424C8(void) { return MsGetGIL(); }
 
 int TkMsImportantGet(int id) { return MsImportantGet(id); }
 
-s32 TkMenuGetHP(int idx) { return MsGetSavePlayerPtr(idx)->v1C; }
+s32 TkMenuGetHP(int idx) { return MsGetSavePlayerPtr(idx)->hp; }
 
 void TkMenuSetHP(int idx, int v) {
     PartySlot *s = MsGetSavePlayerPtr(idx);
 
-    s->v1C = v;
+    s->hp = v;
     if (v != 0) {
         s->b3D = 0;
     }
 }
 
-s32 TkMenuGetMaxHP(int idx) { return MsGetSavePlayerPtr(idx)->v24; }
+s32 TkMenuGetMaxHP(int idx) { return MsGetSavePlayerPtr(idx)->maxHp; }
 
 u8 func_00242578(int idx) { return MsGetSavePlayerPtr(idx)->b39; }
 
 u8 func_00242598(int idx) { return MsGetSavePlayerPtr(idx)->b3A; }
 
-s32 TkMenuGetMP(int idx) { return MsGetSavePlayerPtr(idx)->v20; }
+s32 TkMenuGetMP(int idx) { return MsGetSavePlayerPtr(idx)->mp; }
 
-void TkMenuSetMP(int idx, int v) { MsGetSavePlayerPtr(idx)->v20 = v; }
+void TkMenuSetMP(int idx, int v) { MsGetSavePlayerPtr(idx)->mp = v; }
 
-s32 TkMenuGetMaxMP(int idx) { return MsGetSavePlayerPtr(idx)->v28; }
+s32 TkMenuGetMaxMP(int idx) { return MsGetSavePlayerPtr(idx)->maxMp; }
 
 void func_00242620(int v) {
     D_0069BB9C = v;

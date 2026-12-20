@@ -619,21 +619,21 @@ int func_00130C98(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     PartySlot *p = MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx));
 
     p->b3D = 0;
-    if ((u32)p->v1C > (u32)p->v24) {
-        return p->v1C;
+    if ((u32)p->hp > (u32)p->maxHp) {
+        return p->hp;
     }
-    p->v1C = p->v24;
-    return p->v24;
+    p->hp = p->maxHp;
+    return p->maxHp;
 }
 
 int func_00130CE8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     PartySlot *p = MsGetSavePlayerPtr(AtelPopStackInteger(a, ctx));
 
-    if ((u32)p->v20 > (u32)p->v28) {
-        return p->v20;
+    if ((u32)p->mp > (u32)p->maxMp) {
+        return p->mp;
     }
-    p->v20 = p->v28;
-    return p->v1C;
+    p->mp = p->maxMp;
+    return p->hp;
 }
 
 int func_00130D30(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

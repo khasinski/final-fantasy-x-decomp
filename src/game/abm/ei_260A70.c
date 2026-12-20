@@ -1610,10 +1610,10 @@ void ATTR_REG_PREC_S3 func_00264780(AbmMenuWindow *menu, AbmMenuEntry *entry, s3
     stat = entry->arg.word;
     switch (stat) {
     case 0:
-        value = player->v24;
+        value = player->maxHp;
         break;
     case 1:
-        value = player->v28;
+        value = player->maxMp;
         break;
     case 2:
         value = player->stats[0];

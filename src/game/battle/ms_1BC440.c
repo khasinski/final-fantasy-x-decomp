@@ -140,18 +140,18 @@ void func_001BCBE8(void) {
     int i;
     for (i = 0; i < 18; i++) {
         PartySlot *s = &D_0031EA9C[i];
-        s->f04 = 99999;
-        s->v1C = 99999;
-        s->f08 = 9999;
-        s->v20 = 9999;
-        s->f0C[0] = 0xFF;
-        s->f0C[1] = 0xFF;
-        s->f0C[2] = 0xFF;
-        s->f0C[3] = 0xFF;
-        s->f0C[4] = 0xFF;
-        s->f0C[5] = 0xFF;
-        s->f0C[6] = 0xFF;
-        s->f0C[7] = 0xFF;
+        s->baseHp = 99999;
+        s->hp = 99999;
+        s->baseMp = 9999;
+        s->mp = 9999;
+        s->baseStats[0] = 0xFF;
+        s->baseStats[1] = 0xFF;
+        s->baseStats[2] = 0xFF;
+        s->baseStats[3] = 0xFF;
+        s->baseStats[4] = 0xFF;
+        s->baseStats[5] = 0xFF;
+        s->baseStats[6] = 0xFF;
+        s->baseStats[7] = 0xFF;
     }
 }
 
@@ -853,21 +853,21 @@ void MsSetSaveData(void) {
         s->f2E = c->item52[1];
         cnt = c->f198;
         if (c->f90 > 0 || cnt != 0) {
-            s->v1C = c->f90;
+            s->hp = c->f90;
         } else {
-            s->v1C = 1;
+            s->hp = 1;
         }
-        s->v20 = c->f94;
+        s->mp = c->f94;
         if (cnt != 0) {
             if (--cnt <= 0) {
                 cnt = 0;
-                s->v1C = s->v24;
-                s->v20 = s->v28;
+                s->hp = s->maxHp;
+                s->mp = s->maxMp;
             }
         }
         s->b3D = cnt;
-        s->v1C = MsCheckRange(s->v1C, 0, s->v24);
-        s->v20 = MsCheckRange(s->v20, 0, s->v28);
+        s->hp = MsCheckRange(s->hp, 0, s->maxHp);
+        s->mp = MsCheckRange(s->mp, 0, s->maxMp);
         s->b38 = c->f7B;
         s->b39 = c->f7C;
         s->b3A = c->f7D;
@@ -1041,16 +1041,16 @@ void MsSetSaveParam(int id)
             if (a.fields.stats[6] < q->evasion) a.fields.stats[6] = q->evasion;
             if (a.fields.stats[4] < q->agility) a.fields.stats[4] = q->agility;
         }
-        a.fields.maxHp += p->f04;
-        a.fields.maxMp += p->f08;
-        a.fields.stats[0] += p->f0C[0];
-        a.fields.stats[1] += p->f0C[1];
-        a.fields.stats[2] += p->f0C[2];
-        a.fields.stats[3] += p->f0C[3];
-        a.fields.stats[4] += p->f0C[4];
-        a.fields.stats[5] += p->f0C[5];
-        a.fields.stats[6] += p->f0C[6];
-        a.fields.stats[7] += p->f0C[7];
+        a.fields.maxHp += p->baseHp;
+        a.fields.maxMp += p->baseMp;
+        a.fields.stats[0] += p->baseStats[0];
+        a.fields.stats[1] += p->baseStats[1];
+        a.fields.stats[2] += p->baseStats[2];
+        a.fields.stats[3] += p->baseStats[3];
+        a.fields.stats[4] += p->baseStats[4];
+        a.fields.stats[5] += p->baseStats[5];
+        a.fields.stats[6] += p->baseStats[6];
+        a.fields.stats[7] += p->baseStats[7];
     } else {
         SphereGridBonuses *w = MsGetChrAbilityMap(id, &a);
 
@@ -1119,12 +1119,12 @@ void MsSetSaveParam(int id)
     if ((p->abilityFlags[1] >> 9) & 1) {
         max = 99999;
     }
-    p->v24 = MsCheckRange(a.fields.maxHp, 0, max);
+    p->maxHp = MsCheckRange(a.fields.maxHp, 0, max);
     max = 999;
     if ((p->abilityFlags[1] >> 10) & 1) {
         max = 9999;
     }
-    p->v28 = MsCheckRange(a.fields.maxMp, 0, max);
+    p->maxMp = MsCheckRange(a.fields.maxMp, 0, max);
     p->stats[0] = MsCheckRange(a.fields.stats[0], 1, 255);
     p->stats[1] = MsCheckRange(a.fields.stats[1], 1, 255);
     p->stats[2] = MsCheckRange(a.fields.stats[2], 1, 255);
@@ -1133,8 +1133,8 @@ void MsSetSaveParam(int id)
     p->stats[5] = MsCheckRange(a.fields.stats[5], 1, 255);
     p->stats[6] = MsCheckRange(a.fields.stats[6], 0, 255);
     p->stats[7] = MsCheckRange(a.fields.stats[7], 1, 255);
-    p->v1C = MsCheckRange(p->v1C, 0, p->v24);
-    p->v20 = MsCheckRange(p->v20, 0, p->v28);
+    p->hp = MsCheckRange(p->hp, 0, p->maxHp);
+    p->mp = MsCheckRange(p->mp, 0, p->maxMp);
     if (MsGetSavePlyJoin(id) != 0 && ((p->abilityFlags[2] >> 1) & 1)) {
         D_003173F7 = 0;
     }
@@ -1144,28 +1144,28 @@ void MsSetSaveParam(int id)
 SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
     PartySlot *p = &D_0031EA9C[i];
     SphereGridBonuses *e = func_001E0378(i);
-    s32 w20 = p->f04;
+    s32 w20 = p->baseHp;
     s32 w24;
     u8 b0, b1, b2, b3, b4, b5, b6, b7;
 
     out->fields.maxHp = w20;
-    w24 = p->f08;
+    w24 = p->baseMp;
     out->fields.maxMp = w24;
-    b0 = p->f0C[0];
+    b0 = p->baseStats[0];
     out->fields.stats[0] = b0;
-    b1 = p->f0C[1];
+    b1 = p->baseStats[1];
     out->fields.stats[1] = b1;
-    b2 = p->f0C[2];
+    b2 = p->baseStats[2];
     out->fields.stats[2] = b2;
-    b3 = p->f0C[3];
+    b3 = p->baseStats[3];
     out->fields.stats[3] = b3;
-    b4 = p->f0C[4];
+    b4 = p->baseStats[4];
     out->fields.stats[4] = b4;
-    b5 = p->f0C[5];
+    b5 = p->baseStats[5];
     out->fields.stats[5] = b5;
-    b6 = p->f0C[6];
+    b6 = p->baseStats[6];
     out->fields.stats[6] = b6;
-    b7 = p->f0C[7];
+    b7 = p->baseStats[7];
     out->fields.stats[7] = b7;
     if (e != 0) {
         out->fields.maxHp = e->hpUnits * 50 + w20;
@@ -1247,14 +1247,14 @@ u8 *MsGetSaveOutParty(int *n) {
 
 void func_001BF470(int id, int add) {
     PartySlot *p = MsGetSavePlayerPtr(id);
-    p->v1C += add;
-    p->v1C = MsCheckRange(p->v1C, 0, p->v24);
+    p->hp += add;
+    p->hp = MsCheckRange(p->hp, 0, p->maxHp);
 }
 
 void func_001BF4C0(int id, int add) {
     PartySlot *p = MsGetSavePlayerPtr(id);
-    p->v20 += add;
-    p->v20 = MsCheckRange(p->v20, 0, p->v28);
+    p->mp += add;
+    p->mp = MsCheckRange(p->mp, 0, p->maxMp);
 }
 
 int MsSetSaveCommand(int id, int cmd, int on) {
