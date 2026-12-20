@@ -6,20 +6,15 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
-#define LQ_A3(src) MMI_COPY_LQ_A3_SRC(src)
-#define LQ_A3_2(dst, src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src), "r"(dst) : "$7", "memory")
-#define SQ_A3(dst) MMI_COPY_SQ_A3(dst)
 
 static inline void copy_q(void *dst, const void *src)
 {
-    LQ_A3(src);
-    SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 static inline void copy_q2(void *dst, const void *src)
 {
-    LQ_A3_2(dst, src);
-    SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 typedef struct Ovl09555D1258 {

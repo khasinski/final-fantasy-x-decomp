@@ -3,13 +3,11 @@
 #include "externs.h"
 
 #define COPY_VEC4(dst, src) { \
-    MMI_COPY_LQ_A3_SRC(src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 }
 
 #define COPY_VEC4_BOTH(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
 extern float D_01B004C0[][4];

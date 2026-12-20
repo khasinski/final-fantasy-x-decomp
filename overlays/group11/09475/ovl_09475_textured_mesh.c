@@ -74,6 +74,7 @@ extern void func_01B00CA8(Vec *, Vec *, int);
 
 static inline void copy_qword(void *dst, void *src)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps sp+192/sp+208 in s4/s1 and a1 spill at 284(sp) (merging swaps s1/s4 and moves spill to 276(sp)). */
     MMI_COPY_LQ_A3(dst, src);
     MMI_COPY_SQ_A3(dst);
 }

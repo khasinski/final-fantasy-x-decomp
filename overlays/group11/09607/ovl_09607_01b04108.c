@@ -35,6 +35,7 @@ void func_01B04108(void)
 
             func_01B072F0(D_01B0BB70, obj, 9, delay, 0, 0, speed);
             dst = obj->position;
+            /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps loop bound 2 in s6 and base in s7 (merging swaps s6/s7 and reorders li s4,10). */
             MMI_COPY_LQ_A3(dst, buf);
             MMI_COPY_SQ_A3(dst);
             obj->scale[0] = func_002B3DB0(20.0f);

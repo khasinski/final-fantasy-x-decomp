@@ -28,10 +28,8 @@ void func_01B015F8(void) {
     scene->ground[1] = func_01B04E20(func_01B05100(ground));
     func_01B08020(sp10, sp0, ground);
     sp10[0] = 0.0f;
-    MMI_COPY_LQ_A3(scene->facing, sp10);
-    MMI_COPY_SQ_A3(scene->facing);
-    MMI_COPY_LQ_A3(scene->source, sp0);
-    MMI_COPY_SQ_A3(scene->source);
+    MMI_COPY_VEC_A3(scene->facing, sp10);
+    MMI_COPY_VEC_A3(scene->source, sp0);
     func_01B05C40(-1, scene->transform);
     func_01B061C0(-1, scene->transform, sp10);
 

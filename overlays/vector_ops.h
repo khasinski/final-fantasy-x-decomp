@@ -15,14 +15,12 @@
 
 /* 128-bit quadword copy via $a3 ($7), retaining both address operands for ee-gcc scheduling. */
 static __inline__ void copy_vec(void *dst, void *src) {
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 /* 128-bit quadword copy via $a3 ($7) without tying dst to the load operand. */
 static __inline__ void copy_vec4_a3(void *dst, void *src) {
-    MMI_COPY_LQ_A3_SRC(src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 #endif

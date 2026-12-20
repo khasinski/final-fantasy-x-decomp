@@ -96,6 +96,7 @@ extern void PROJECT_VERTICES(Vec *, Vec *, int);
 
 static inline void copy_qword(void *dst, void *src)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc preserves spill slots at 300(sp)/304(sp) in ovl_09397_textured_mesh (merging shifts them to 288(sp)/304(sp)). */
     MMI_COPY_LQ_A3(dst, src);
     MMI_COPY_SQ_A3(dst);
 }

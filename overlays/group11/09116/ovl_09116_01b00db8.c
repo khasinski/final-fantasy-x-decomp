@@ -86,8 +86,7 @@ void func_01B00DB8(void) {
     mat0[12] = mat0[13] = mat0[14] = 0.0f;
     func_002DCE08(off, mat0, off);
 
-    MMI_COPY_LQ_A3(pos, &mat1[12]);
-    MMI_COPY_SQ_A3(pos);
+    MMI_COPY_VEC_A3(pos, &mat1[12]);
     __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(pos) : "memory");
     __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(off) : "memory");
     __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
@@ -100,8 +99,7 @@ void func_01B00DB8(void) {
             return;
         }
         tex = op_oef2_a_get(&D_01B0C730, 9, 0);
-        MMI_COPY_LQ_A3(elem->motion.position, pos);
-        MMI_COPY_SQ_A3(elem->motion.position);
+        MMI_COPY_VEC_A3(elem->motion.position, pos);
         elem->motion.velocity[0] = 0.0f;
         elem->motion.velocity[1] = 0.0f;
         elem->motion.velocity[2] = func_002B3DB0(1.5f) + 2.5f;
@@ -128,8 +126,7 @@ void func_01B00DB8(void) {
             return;
         }
         tex = *func_01B04BA8(D_01B06D38, 1);
-        MMI_COPY_LQ_A3(elem->motion.position, pos);
-        MMI_COPY_SQ_A3(elem->motion.position);
+        MMI_COPY_VEC_A3(elem->motion.position, pos);
         elem->motion.velocity[0] = 0.0f;
         elem->motion.velocity[1] = 0.0f;
         elem->motion.velocity[2] = func_002B3DB0(1.0f) + 2.0f;
@@ -155,8 +152,7 @@ void func_01B00DB8(void) {
         return;
     }
     tex = *func_01B04BA8(D_01B06D38, 2);
-    MMI_COPY_LQ_A3(elem->motion.position, pos);
-    MMI_COPY_SQ_A3(elem->motion.position);
+    MMI_COPY_VEC_A3(elem->motion.position, pos);
     elem->motion.velocity[0] = 0.0f;
     elem->motion.velocity[1] = 0.0f;
     elem->motion.velocity[2] = func_002B3DB0(1.0f) + 7.0f;

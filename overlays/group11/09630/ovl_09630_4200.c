@@ -55,10 +55,8 @@ void func_01B04380(void) {
     P8Task *s0;
 
     func_01B07B38(&D_01B0BF48, &s1->objects[3]);
-    MMI_COPY_LQ_A3(s1->mesh.modelRotation, s1->poses[0].rotation.f);
-    MMI_COPY_SQ_A3(s1->mesh.modelRotation);
-    MMI_COPY_LQ_A3(s1->mesh.modelPosition, s1->poses[0].position.f);
-    MMI_COPY_SQ_A3(s1->mesh.modelPosition);
+    MMI_COPY_VEC_A3(s1->mesh.modelRotation, s1->poses[0].rotation.f);
+    MMI_COPY_VEC_A3(s1->mesh.modelPosition, s1->poses[0].position.f);
     sp0[0] = 0.0f;
     sp0[1] = -16.0f;
     sp0[2] = -2.0f;

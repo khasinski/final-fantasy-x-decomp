@@ -45,8 +45,7 @@ void func_01B01090(P8Task *task)
                 register u_long128 *dst __asm__("$4") = &s0->trans.q;
                 u_long128 *src = &elem->control[3].q;
                 /* DEBT(ORDER): Form both addresses before copying the endpoint. */
-                MMI_COPY_LQ_A3(dst, src);
-                MMI_COPY_SQ_A3(dst);
+                MMI_COPY_VEC_A3(dst, src);
             }
             {
                 /* DEBT(REG): Hold the expired countdown in v1 across the yaw store. */

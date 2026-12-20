@@ -273,15 +273,13 @@ void func_01B05230(P8Task *task)
         } else {
             float *v2a0;
             float *v2b0;
-            MMI_COPY_LQ_A3_SRC(tmp);
-            MMI_COPY_SQ_A3(sub->start);
+            MMI_COPY_VEC_A3(sub->start, tmp);
             v2a0 = sub->velocity;
             v2[0] = 0.0f;
             v2[1] = 0.0f;
             v2[2] = 0.0f;
             v2[3] = 1.0f;
-            MMI_COPY_LQ_A3_SRC(v2);
-            MMI_COPY_SQ_A3(v2a0);
+            MMI_COPY_VEC_A3(v2a0, v2);
             tmp[0] = func_002B3DB0(0.5f);
             tmp[1] = -(func_002B3DB0(0.5f) + 1.0f);
             t = func_002B3DB0(0.05f) + 0.05f;
@@ -317,11 +315,9 @@ void func_01B05230(P8Task *task)
                     tmp[1] = 0.0f;
                 }
             }
-            MMI_COPY_LQ_A3_SRC(v2);
-            MMI_COPY_SQ_A3(v2b0);
+            MMI_COPY_VEC_A3(v2b0, v2);
             func_01B0ABF8(v1, v2b0, tmp);
-            MMI_COPY_LQ_A3_SRC(v2a0);
-            MMI_COPY_SQ_A3(sub->end);
+            MMI_COPY_VEC_A3(sub->end, v2a0);
             {
                 float len;
                 __asm__ volatile("lqc2     $vf1, 0(%1)\n"

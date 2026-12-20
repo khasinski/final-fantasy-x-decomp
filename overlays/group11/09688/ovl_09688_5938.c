@@ -107,8 +107,7 @@ void func_01B05B60(P8Task *task)
         position = &sub->object.trans.q;
         func_01B06CD8(rotation, tmp, 128);
     }
-    MMI_COPY_LQ_A3_SRC(tmp);
-    MMI_COPY_SQ_A3(position);
+    MMI_COPY_VEC_A3(position, tmp);
 
     if (sub->remaining <= 0) {
         P8PObj *w;
@@ -121,8 +120,7 @@ void func_01B05B60(P8Task *task)
         }
         w = &sub->impact;
         func_01B09C48(&D_01B0DBE0, w, 4, 0, 0, 0, 0.4f);
-        MMI_COPY_LQ_A3_SRC(sub->end);
-        MMI_COPY_SQ_A3(&w->trans.q);
+        MMI_COPY_VEC_A3(&w->trans.q, sub->end);
         w->rot.v.y = base->heading;
         w->trans.v.y -= 0.5f;
         func_01B0A0B8(&D_01B0DBE0, &sub->object);
@@ -154,10 +152,8 @@ void func_01B05DC0(void)
     func_01B07970(v1);
 
     for (i = 0; i < 3; i++, sub++) {
-        MMI_COPY_LQ_A3_SRC(v0);
-        MMI_COPY_SQ_A3(sub->start);
-        MMI_COPY_LQ_A3_SRC(v1);
-        MMI_COPY_SQ_A3(sub->end);
+        MMI_COPY_VEC_A3(sub->start, v0);
+        MMI_COPY_VEC_A3(sub->end, v1);
         switch (i) {
         case 0:
             v3[0] = 0.0f;
@@ -188,8 +184,7 @@ void func_01B05DC0(void)
         func_01B09C48(&D_01B0DBE0, &sub->object, 3, 0, 0, 0, 0.08f);
         {
             void *dst = &sub->object.rot.q;
-            MMI_COPY_LQ_A3_SRC(sub->rotation);
-            MMI_COPY_SQ_A3(dst);
+            MMI_COPY_VEC_A3(dst, sub->rotation);
         }
         sub->target = i;
         {

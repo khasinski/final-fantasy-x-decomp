@@ -3,8 +3,7 @@
 
 #include "ovl_resident.h"
 static inline void copy_vec(void *dst, void *src) {
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 extern ParticleScene9607 *D_01B0A988;

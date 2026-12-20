@@ -26,13 +26,11 @@ typedef struct {
 } State9435_1790;
 
 #define COPY_VEC4(dst, src) do { \
-    MMI_COPY_LQ_A3_SRC(src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
 #define COPY_VEC4_B(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
 #define ADD7(x) ({ float _r = (x); float _s = 7.0f; __asm__("" : "+f"(_s) : "f"(_r)); _r = _r + _s; _r; })

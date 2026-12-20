@@ -26,7 +26,7 @@ void START_TRAILS(void)
 
     START_EFFECT(MANAGER, effect, 5, 0, 0, 0, 4.2f);
     {
-        /* DEBT(REG): Keep dest in $3 for the MMI_COPY_LQ_A3 operands. */
+        /* DEBT(REG): Keep dest in $3 for the MMI_COPY_VEC_A3 operands. */
         register u8 *dest __asm__("$3") = (u8 *)state->actors[5].position;
         MMI_COPY_VEC_A3(dest, state->origin);
     }

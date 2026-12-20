@@ -50,10 +50,8 @@ void ovl_09524_6bc8(LightMgr_09524 *mgr, int idx, float *target, int duration)
 {
     LightSlot_09524 *s = &mgr->dir[idx];
 
-    MMI_COPY_LQ_A3(s->start, s->cur);
-    MMI_COPY_SQ_A3(s->start);
-    MMI_COPY_LQ_A3(s->end, target);
-    MMI_COPY_SQ_A3(s->end);
+    MMI_COPY_VEC_A3(s->start, s->cur);
+    MMI_COPY_VEC_A3(s->end, target);
     s->duration = duration;
     s->timer = duration;
 }
@@ -62,10 +60,8 @@ void ovl_09524_6bf8(LightMgr_09524 *mgr, int idx, float *target, int duration)
 {
     LightSlot_09524 *s = &mgr->col[idx];
 
-    MMI_COPY_LQ_A3(s->start, s->cur);
-    MMI_COPY_SQ_A3(s->start);
-    MMI_COPY_LQ_A3(s->end, target);
-    MMI_COPY_SQ_A3(s->end);
+    MMI_COPY_VEC_A3(s->start, s->cur);
+    MMI_COPY_VEC_A3(s->end, target);
     s->duration = duration;
     s->timer = duration;
 }

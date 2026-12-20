@@ -7,6 +7,7 @@
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps base pointer in s1 and secondary pointer in s0 (merging swaps s0/s1). */
     MMI_COPY_LQ_A3_SRC(src);
     MMI_COPY_SQ_A3(dst);
 }

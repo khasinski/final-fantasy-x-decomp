@@ -53,8 +53,7 @@ extern void func_01B03F18(void *, void *, void *);
 
 static __inline__ void copy_q(void *dst, void *src)
 {
-    MMI_COPY_LQ_A3_SRC(src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 void func_01B017B0(void)

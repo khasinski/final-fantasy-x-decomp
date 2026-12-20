@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-#define COPY_VEC(dst, src) { MMI_COPY_LQ_A3(dst, src); MMI_COPY_SQ_A3(dst); }
+#define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
 extern ParticleScene9351 *D_01B0E828;
 extern ParticleModel D_01B0DA90[];

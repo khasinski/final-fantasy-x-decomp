@@ -33,10 +33,8 @@ void func_01B09A78(P9Camera *a0)
         int cam;
 
         if (a0->useTransform == 0) {
-            MMI_COPY_LQ_A3(&v0, &a0->ref1);
-            MMI_COPY_SQ_A3(&v0);
-            MMI_COPY_LQ_A3(&v1, &a0->ref0);
-            MMI_COPY_SQ_A3(&v1);
+            MMI_COPY_VEC_A3(&v0, &a0->ref1);
+            MMI_COPY_VEC_A3(&v1, &a0->ref0);
         } else {
             func_002DCE08(&v0, a0, &a0->ref1);
             func_002DCE08(&v1, a0, &a0->ref0);

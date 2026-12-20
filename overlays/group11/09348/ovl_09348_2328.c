@@ -19,7 +19,7 @@ static __inline__ void copy_last_position(P8PObj *part, float *src)
 {
     float *rs = src;
     MMI_COPY_LQ_A3_SRC(rs);
-    /* DEBT(ORDER): Consume the source before storing the last position. */
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc preserves spill-slot order 4(sp)/8(sp)/0(sp) (merging rotates slots to 8/0/4). */
     MMI_COPY_SQ_A3(part->trans.f);
 }
 

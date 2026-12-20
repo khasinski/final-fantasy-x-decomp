@@ -53,10 +53,8 @@ void func_01B09008(Unk9008 *arg0) {
     if (arg0->unk140 == 1) {
         void *p;
         if (arg0->unk146 == 0) {
-            MMI_COPY_LQ_A3(&v0, &arg0->unk50);
-            MMI_COPY_SQ_A3(&v0);
-            MMI_COPY_LQ_A3(&v1, &arg0->unk60);
-            MMI_COPY_SQ_A3(&v1);
+            MMI_COPY_VEC_A3(&v0, &arg0->unk50);
+            MMI_COPY_VEC_A3(&v1, &arg0->unk60);
         } else {
             func_002DCE08(&v0, arg0, &arg0->unk50);
             func_002DCE08(&v1, arg0, &arg0->unk60);

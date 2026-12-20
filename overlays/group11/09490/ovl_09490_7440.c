@@ -74,6 +74,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                         /* DEBT(FAKE): hand-scheduled row copy uses the destination already in s2. */
                         __asm__ volatile("lq $7, 0(%1)" : : "r"(mat[1]), "r"(cur->basis.matrix[1]), "g"(mat[1]) : "$7");
                         __asm__ volatile("sq $7, 0($18)" : : : "memory");
+                        /* DEBT(ORDER): Keep lq/sq split on mat[2]/mat[3] so ee-gcc keeps mat[1] (sp+16) in v1 and mat[2] (sp+32) in s8 (merging swaps them). */
                         MMI_COPY_LQ_A3(mat[2], cur->basis.matrix[2]);
                         MMI_COPY_SQ_A3(mat[2]);
                         MMI_COPY_LQ_A3(mat[3], id_mat[3]);

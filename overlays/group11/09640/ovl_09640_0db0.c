@@ -6,7 +6,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-#define VEC_COPY(dst, src) do { MMI_COPY_LQ_A3((dst), (src)); MMI_COPY_SQ_A3((dst)); } while (0)
+#define VEC_COPY(dst, src) do { MMI_COPY_VEC_A3((dst), (src)); } while (0)
 
 typedef struct {
     float x, y, z, w;

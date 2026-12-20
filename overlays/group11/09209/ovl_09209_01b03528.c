@@ -10,8 +10,7 @@ static inline void copy_vec128(void *dst, void *src)
 {
     u_long128 *d = (u_long128 *)dst;
     u_long128 *s = (u_long128 *)src;
-    MMI_COPY_LQ_A3(d, s);
-    MMI_COPY_SQ_A3(d);
+    MMI_COPY_VEC_A3(d, s);
 }
 
 void ovl_09209_01b03528(void)

@@ -6,6 +6,7 @@
 static inline void copy_vec(void *src, void *dst)
 {
     /* DEBT(FAKE): Hand-scheduled quadword copy keeps the value in a3 until the paired sq. */
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc computes dst (a2/v1) before src (v0) (merging swaps v0/a2 and v0/v1). */
     MMI_COPY_LQ_A3_SRC(src);
     MMI_COPY_SQ_A3(dst);
 }

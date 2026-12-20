@@ -23,10 +23,8 @@ void func_01B03C08(void) {
     s2 = s0->transforms[1].r;
     s0->poses[0].position.v.y -= 100.0f;
     func_01B06018(1, s2);
-    MMI_COPY_LQ_A3(s0->poses[1].rotation.f, s0->poses[0].rotation.f);
-    MMI_COPY_SQ_A3(s0->poses[1].rotation.f);
-    MMI_COPY_LQ_A3(s0->poses[1].position.f, s3);
-    MMI_COPY_SQ_A3(s0->poses[1].position.f);
+    MMI_COPY_VEC_A3(s0->poses[1].rotation.f, s0->poses[0].rotation.f);
+    MMI_COPY_VEC_A3(s0->poses[1].position.f, s3);
     func_01B06598(1, s2, s0->poses[1].rotation.f);
     MMI_COPY_VEC_A3(s0->transforms[1].r[3].f, s0->poses[1].position.f);
 }

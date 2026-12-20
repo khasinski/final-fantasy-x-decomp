@@ -6,6 +6,7 @@
 #include "vu0.h"
 static inline void copy_vec(void *src, void *dst)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc emits src addiu s0,s0,48 before dst addiu s1,s1,3040 (merging swaps their order). */
     MMI_COPY_LQ_A3_SRC(src);
     MMI_COPY_SQ_A3(dst);
 }

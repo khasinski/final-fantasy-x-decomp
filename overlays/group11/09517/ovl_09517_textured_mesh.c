@@ -90,6 +90,7 @@ extern void func_01B00CF0(Vec *, Vec *, int);
 
 static inline void copy_qword(void *dst, const void *src)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps sp+192 in s8 and sp+208 in s7 (merging swaps s7/s8). */
     MMI_COPY_LQ_A3(dst, src);
     MMI_COPY_SQ_A3(dst);
 }

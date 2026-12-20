@@ -7,6 +7,7 @@
 #include "ovl_resident.h"
 static inline void copy_vec(void *dst, void *src)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps the 240-byte frame and $f20-$f23 saves (merging shifts to $f21-$f24 and a 256B frame). */
     MMI_COPY_LQ_A3(dst, src);
     MMI_COPY_SQ_A3(dst);
 }

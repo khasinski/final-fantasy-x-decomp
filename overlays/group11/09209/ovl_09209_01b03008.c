@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-#define COPY_VEC(dst, src) { MMI_COPY_LQ_A3(dst, src); MMI_COPY_SQ_A3(dst); }
+#define COPY_VEC(dst, src) { MMI_COPY_VEC_A3(dst, src); }
 
 typedef struct Sub6040 {
     u8 pad00[0x210];

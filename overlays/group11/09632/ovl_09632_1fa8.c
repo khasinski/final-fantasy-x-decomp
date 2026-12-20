@@ -4,6 +4,7 @@
 
 static inline void copy_vec(void *src, void *dst)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc computes dst v1 (s0+2640) before src v0 (s0+3088) (merging swaps v0/v1). */
     MMI_COPY_LQ_A3_SRC(src);
     MMI_COPY_SQ_A3(dst);
 }

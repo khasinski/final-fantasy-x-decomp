@@ -107,8 +107,7 @@ void func_01B018A0(void)
     {
         float *dst = p->trans.f;
         float *src = w->origin;
-        MMI_COPY_LQ_A3(dst, src);
-        MMI_COPY_SQ_A3(dst);
+        MMI_COPY_VEC_A3(dst, src);
     }
     p->rot.v.y = w->yaw;
     p->trans.v.y -= 0.5f;

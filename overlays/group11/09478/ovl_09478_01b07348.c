@@ -16,15 +16,13 @@ void func_01B07348(void)
         register u_long128 *dst __asm__("$6") = &s0->scene.poses[1].rotation.q;
         u_long128 *src = &s0->scene.poses[0].rotation.q;
         /* DEBT(ORDER): Form both vector addresses before the quadword load. */
-        MMI_COPY_LQ_A3(dst, src);
-        MMI_COPY_SQ_A3(dst);
+        MMI_COPY_VEC_A3(dst, src);
     }
     {
         u_long128 *dst = &s0->scene.poses[1].position.q;
         u_long128 *src = &s0->scene.poses[0].position.q;
         /* DEBT(ORDER): Form both vector addresses before the quadword load. */
-        MMI_COPY_LQ_A3(dst, src);
-        MMI_COPY_SQ_A3(dst);
+        MMI_COPY_VEC_A3(dst, src);
     }
     func_01B0A560(0, s0->scene.transforms[1].r);
     p = s0->scene.poseTask;

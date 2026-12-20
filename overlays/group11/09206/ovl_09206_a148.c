@@ -2,8 +2,7 @@
 #include "vu0.h"
 
 #define COPY_VEC(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
 void func_002DD968(float *dst, P9Vec *v1, P9Vec *v0, float t);

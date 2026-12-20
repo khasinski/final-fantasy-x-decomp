@@ -150,12 +150,9 @@ void ovl_09297_0f98(void)
     s->control[4].y = 300.0f;
     s->control[4].z = 0.0f;
     s->control[4].w = 1.0f;
-    MMI_COPY_LQ_A3(&s->control[1], &s->control[4]);
-    MMI_COPY_SQ_A3(&s->control[1]);
-    MMI_COPY_LQ_A3(&s->control[2], &s->control[4]);
-    MMI_COPY_SQ_A3(&s->control[2]);
-    MMI_COPY_LQ_A3(&s->control[3], &s->control[4]);
-    MMI_COPY_SQ_A3(&s->control[3]);
+    MMI_COPY_VEC_A3(&s->control[1], &s->control[4]);
+    MMI_COPY_VEC_A3(&s->control[2], &s->control[4]);
+    MMI_COPY_VEC_A3(&s->control[3], &s->control[4]);
 
     s->remaining = 50;
     s->increment = 0.02f;

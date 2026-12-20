@@ -72,6 +72,7 @@ void ovl_09216_0db8(OvlCtx_09216_0970 *a0);
 
 static inline void copy_vec(Vec4 *dst, Vec4 *src)
 {
+    /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps symbol bases in s6/s5 (merging swaps s5/s6). */
     MMI_COPY_LQ_A3(dst, src);
     MMI_COPY_SQ_A3(dst);
 }

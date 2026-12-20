@@ -106,8 +106,7 @@ extern double fabs(double);
 
 static inline void copy_qword(void *dst, void *src)
 {
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 #define CORNER(k, vf)                                                                              \

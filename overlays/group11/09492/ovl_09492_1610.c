@@ -5,13 +5,11 @@
 #include "externs.h"
 
 #define COPY_VEC4(dst, src) do { \
-    MMI_COPY_LQ_A3_SRC(src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
 #define COPY_VEC4_B(dst, src) do { \
-    MMI_COPY_LQ_A3(dst, src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
 static inline float TargetClearance(float radius)

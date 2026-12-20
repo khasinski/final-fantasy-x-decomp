@@ -7,8 +7,7 @@ static inline void copy_vec(void *dst, void *src) {
 
 /* DEBT(FAKE): This copy loads the center into $7 before preparing the stack destination. */
 #define copy_vec_r(dst, src) { \
-    MMI_COPY_LQ_A3_SRC(src); \
-    MMI_COPY_SQ_A3(dst); \
+    MMI_COPY_VEC_A3(dst, src); \
 }
 
 extern void func_01B03458(s32, float *);

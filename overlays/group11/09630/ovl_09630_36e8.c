@@ -27,10 +27,8 @@ void func_01B036E8(void) {
     sp10[1] = func_01B04C80(-1);
     sp10[2] = 0.0f;
     sp10[3] = 0.0f;
-    MMI_COPY_LQ_A3(s0->poses[0].rotation.f, sp10);
-    MMI_COPY_SQ_A3(s0->poses[0].rotation.f);
-    MMI_COPY_LQ_A3(s0->poses[0].position.f, sp0);
-    MMI_COPY_SQ_A3(s0->poses[0].position.f);
+    MMI_COPY_VEC_A3(s0->poses[0].rotation.f, sp10);
+    MMI_COPY_VEC_A3(s0->poses[0].position.f, sp0);
     func_01B06018(-1, s0->transforms[0].r);
     func_01B06598(-1, s0->transforms[0].r, sp10);
     MMI_COPY_VEC_A3(s0->transforms[0].r[3].f, s0->poses[0].position.f);

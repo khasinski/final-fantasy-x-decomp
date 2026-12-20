@@ -31,15 +31,13 @@ extern s32 func_01B060D0(void *, void *, int, int, int, int, float);
 
 static inline void copy_vec(void *dst, void *src)
 {
-    MMI_COPY_LQ_A3(dst, src);
-    MMI_COPY_SQ_A3(dst);
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 static inline void copy_vec_v1(void *dst, void *src)
 {
     void *d = dst;
-    MMI_COPY_LQ_A3(d, src);
-    MMI_COPY_SQ_A3(d);
+    MMI_COPY_VEC_A3(d, src);
 }
 
 void func_01B02A40(void)
