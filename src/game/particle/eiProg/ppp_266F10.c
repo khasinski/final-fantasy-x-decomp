@@ -237,31 +237,13 @@ void pppSetMatrix(Slot80 *slot)
     Vec4 *z;
 
     pppGetRotMatrixXYZ(matrix, slot->pose.angles);
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(slot->pose.scale[0]), "r"(matrix)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(matrix, slot->pose.scale[0]);
 
     y = &matrix->basis[1];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(slot->pose.scale[1]), "r"(y)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(y, slot->pose.scale[1]);
 
     z = &matrix->basis[2];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(slot->pose.scale[2]), "r"(z)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(z, slot->pose.scale[2]);
 
     matrix->x = slot->pose.position.x;
     matrix->y = slot->pose.position.y;

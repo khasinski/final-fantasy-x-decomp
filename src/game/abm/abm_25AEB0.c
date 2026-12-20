@@ -670,13 +670,7 @@ void func_0025C350(void)
         hd = tex + *(s16 *)(tex + 0x10);
         vt = 0x20 + hd;
         /* DEBT(FAKE): Give hd priority over the vertex pointers during register allocation. */
-        __asm__ volatile("sq       $0, 0x0(%0)\n"
-                         "sq       $0, 0x10(%0)\n"
-                         "sq       $0, 0x20(%0)\n"
-                         "sq       $0, 0x30(%0)"
-                         :
-                         : "r"(model)
-                         : "memory");
+        MMI_ZERO_MAT4(model);
         model[0] = model[5] = model[10] = 1.0f;
         VU0_ABM_PACK_XYZ1(&model[12], ent);
         mat = lpamng->m113D0;
@@ -949,22 +943,10 @@ void func_0025CB68(void)
     param.localMatrix = 0;
     param.lightPositions = 0;
     param.lightColors = 0;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(placementMatrix)
-                     : "memory");
+    MMI_ZERO_MAT4(placementMatrix);
     placementMatrix[14] = 12800.0f;
     placementMatrix[15] = 1.0f;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(modelMatrix)
-                     : "memory");
+    MMI_ZERO_MAT4(modelMatrix);
     {
         GlobalWork *b2 = lpamng;
         s = (b2->pulseSine * 3.0f + 125.0f) * 0.00078125f;
@@ -1072,13 +1054,7 @@ void func_0025CD18(void)
     shapeWork.draw.field18 = 0;
     shapeWork.draw.matrix = view;
     shapeWork.draw.secondMatrix = placement;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(placement)
-                     : "memory");
+    MMI_ZERO_MAT4(placement);
     shapeWork.draw.flags = 0x14;
     placementMatrix[14] = 16384.0f;
     placementMatrix[15] = 1.0f;
@@ -1094,13 +1070,7 @@ void func_0025CD18(void)
                 u8 *mat;
                 OpShapePacket *a0;
 
-                __asm__ volatile("sq       $0, 0x0(%0)\n"
-                                 "sq       $0, 0x10(%0)\n"
-                                 "sq       $0, 0x20(%0)\n"
-                                 "sq       $0, 0x30(%0)"
-                                 :
-                                 : "r"(modelMatrix)
-                                 : "memory");
+                MMI_ZERO_MAT4(modelMatrix);
                 modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = 1.0f;
                 __asm__ volatile(
                     "addiu    $11, $0, 1\n\t"
@@ -2479,13 +2449,7 @@ void func_0025F770(void)
     param.lightPositions = 0;
     param.lightColors = 0;
     param.localMatrix = modelMatrix;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(placementMatrix)
-                     : "memory");
+    MMI_ZERO_MAT4(placementMatrix);
     placementMatrix[14] = 16640.0f;
     placementMatrix[15] = 1.0f;
     func_002DD128(modelMatrix);
@@ -2573,23 +2537,11 @@ void func_0025F898(void)
     param.localMatrix = 0;
     param.lightPositions = 0;
     param.lightColors = 0;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(placement)
-                     : "memory");
+    MMI_ZERO_MAT4(placement);
     placementMatrix[14] = 28672.0f;
     placementMatrix[15] = 1.0f;
     model = modelMatrix;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(model)
-                     : "memory");
+    MMI_ZERO_MAT4(model);
     modelMatrix[14] = 0.0f;
     {
         register float *x __asm__("$2"); /* DEBT(REG): hold the projected vertex address during flag setup */

@@ -135,13 +135,7 @@ void op_unit_m(float *m)
 {
     int one = 0x3F800000;
 
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    MMI_ZERO_MAT4(m);
     ((int *)m)[5] = one;
     ((int *)m)[10] = one;
     ((int *)m)[15] = one;

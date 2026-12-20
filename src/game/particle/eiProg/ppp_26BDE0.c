@@ -23,13 +23,7 @@ void func_0026BDE0(void *dst, u32 rot) {
 
     sine = EFF_SIN(rot);
     cosine = EFF_COS(rot);
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    MMI_ZERO_MAT4(m);
     m[0][0] = 1.0f;
     m[1][1] = cosine;
     m[1][2] = sine;
@@ -44,13 +38,7 @@ void func_0026BE48(void *dst, u32 rot) {
     float sine = EFF_SIN(rot);
 
     cosine = EFF_COS(rot);
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    MMI_ZERO_MAT4(m);
     m[0][0] = cosine;
     m[0][2] = -sine;
     m[1][1] = 1.0f;
@@ -66,13 +54,7 @@ void func_0026BEB0(void *dst, u32 rot) {
 
     sine = EFF_SIN(rot);
     cosine = EFF_COS(rot);
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    MMI_ZERO_MAT4(m);
     m[0][0] = cosine;
     m[0][1] = sine;
     m[2][2] = 1.0f;

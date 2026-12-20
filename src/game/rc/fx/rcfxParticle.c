@@ -157,29 +157,11 @@ void rcfxParticleCalcForce(R2Obj1A44 *o)
         __asm__ volatile("mfc1 %0, %1" : "=r"(k_dm) : "f"(dt_mass));
         for (i = 0; i < n; i++) {
             float *t = tmp;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "qmtc2.ni %1, $vf30\n"
-                             "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                             "sqc2     $vf31, 0(%2)"
-                             :
-                             : "r"(&force[i]), "r"(k_dm), "r"(t)
-                             : "memory");
+            VU0_SCALE_XYZ_VF31(t, &force[i], k_dm);
 
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 0(%1)\n"
-                             "vadd.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%0)"
-                             :
-                             : "r"(&vel[i]), "r"(t)
-                             : "memory");
+            VU0_ADD_XYZ_VF31_INPLACE(&vel[i], t);
 
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "qmtc2.ni %1, $vf30\n"
-                             "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                             "sqc2     $vf31, 0(%2)"
-                             :
-                             : "r"(&vel[i]), "r"(dt), "r"(t)
-                             : "memory");
+            VU0_SCALE_XYZ_VF31(t, &vel[i], dt);
 
             __asm__ volatile("lqc2     $vf31, 0(%1)\n"
                              "lqc2     $vf30, 0(%2)\n"

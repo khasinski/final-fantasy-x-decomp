@@ -608,4 +608,32 @@
                      "qmfc2 $7, $vf1\n\tmtc1 $7, %0" \
                      : "=f"(out) : "r"(v) : "$7", "memory")
 
+/* Named blocks (§4 rule 5): common 128-bit MMI/VU0 vector and matrix helpers.
+ *   MMI_ZERO_MAT4(m)                       zero a 64-byte (4x4 matrix) aligned block with four sq $0 stores
+ *   VU0_STORE_UNIT_W(p)                    store $vf0 = (0, 0, 0, 1) to *p
+ *   VU0_COPY_VEC_VF31(dst, src)            128-bit vector copy through $vf31 (src operand first)
+ *   VU0_ADD_XYZ_VF31_INPLACE(dst, src)     dst.xyz += src.xyz through $vf31/$vf30
+ *   VU0_SCALE_XYZ_VF31(dst, src, bits)     dst.xyz = src.xyz * bits through $vf31/$vf30
+ *   VU0_SCALE_XYZ_BITS_INPLACE(v, bits)    v.xyz *= bits through $vf9/$vf10
+ *   VU0_ADD_XYZW_VF10(dst, a, b)           dst.xyzw = a.xyzw + b.xyzw through $vf10/$vf11 */
+#define MMI_ZERO_MAT4(m) \
+    __asm__ volatile("sq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)" \
+                     : : "r"(m) : "memory")
+#define VU0_STORE_UNIT_W(p) \
+    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(p) : "memory")
+#define VU0_COPY_VEC_VF31(dst, src) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 0(%1)" : : "r"(src), "r"(dst) : "memory")
+#define VU0_ADD_XYZ_VF31_INPLACE(dst, src) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
+                     : : "r"(dst), "r"(src) : "memory")
+#define VU0_SCALE_XYZ_VF31(dst, src, bits) \
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tqmtc2.ni %1, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%2)" \
+                     : : "r"(src), "r"(bits), "r"(dst) : "memory")
+#define VU0_SCALE_XYZ_BITS_INPLACE(v, bits) \
+    __asm__ volatile("qmtc2.ni %0, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%1)" \
+                     : : "r"(bits), "r"(v) : "memory")
+#define VU0_ADD_XYZW_VF10(dst, a, b) \
+    __asm__ volatile("lqc2 $vf10, 0(%1)\n\tlqc2 $vf11, 0(%2)\n\tvadd.xyzw $vf10, $vf10, $vf11\n\tsqc2 $vf10, 0(%0)" \
+                     : : "r"(dst), "r"(a), "r"(b) : "memory")
+
 #endif /* VU0_H */

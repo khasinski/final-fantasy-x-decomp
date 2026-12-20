@@ -226,11 +226,7 @@ void func_01B1F7D8(void *arg)
         r6 = (Vec *)q.points[0];
         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         cursor = r6;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(r6), "r"(&prev)
-                         : "memory");
+        VU0_COPY_VEC_VF31(&prev, r6);
     }
     {
         Vec *out1, *out2;

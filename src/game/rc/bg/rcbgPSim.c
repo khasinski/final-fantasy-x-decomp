@@ -222,13 +222,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     center[0] = center[1] = center[2] = center[3] = 0.0f;
     for (i = 0; i < count; i++) {
         u32 p = (indices[i] << 4) + pos;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyz $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(center), "r"(p)
-                         : "memory");
+        VU0_ADD_XYZ_VF31_INPLACE(center, p);
     }
     inv = 1.0f / (float)count;
     __asm__ volatile("mfc1 %0, %1" : "=r"(kinv) : "f"(inv));
@@ -251,11 +245,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
                              : "r"(p), "r"(c)
                              : "memory");
             {
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "sqc2     $vf31, 0(%1)"
-                                 :
-                                 : "r"(((indices[i] << 4) + pos)), "r"(&dst[i])
-                                 : "memory");
+                VU0_COPY_VEC_VF31(&dst[i], ((indices[i] << 4) + pos));
             }
         }
     }
@@ -298,11 +288,7 @@ void rcbgPSimAddGravity(R2ObjA8 *o, float *g)
     func_0018F5E8(D_0056DAD0, (double)g[0], (double)g[1], (double)g[2]);
     p = rcfxGravityNew();
     dst = &p->acceleration;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(g), "r"(dst)
-                     : "memory");
+    VU0_COPY_VEC_VF31(dst, g);
     rcfxParticleAddForce(o->particles, &p->base);
 }
 

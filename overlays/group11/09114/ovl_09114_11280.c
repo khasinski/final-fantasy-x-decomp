@@ -182,11 +182,7 @@ void func_01B11280(Ovl09114Ctx1280_09114_11280 *ctx) {
             {
                 float *src = ((Ovl09114VecNode1280_09114_11280 *)sub0.node)->vec20;
                 float *dst = node->vec30;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "sqc2     $vf31, 0(%1)"
-                                 :
-                                 : "r"(src), "r"(dst)
-                                 : "memory");
+                VU0_COPY_VEC_VF31(dst, src);
             }
         }
 
@@ -197,11 +193,7 @@ void func_01B11280(Ovl09114Ctx1280_09114_11280 *ctx) {
             {
                 float *src = ((Ovl09114VecNode1280_09114_11280 *)sub1.node)->vec20;
                 float *dst = node->vec50;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "sqc2     $vf31, 0(%1)"
-                                 :
-                                 : "r"(src), "r"(dst)
-                                 : "memory");
+                VU0_COPY_VEC_VF31(dst, src);
             }
         }
 

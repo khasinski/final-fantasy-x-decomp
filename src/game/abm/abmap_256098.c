@@ -113,21 +113,9 @@ void func_00256478(void)
     Vec4 *p2;
 
     p1 = lpamng->lightColors;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(p1)
-                     : "memory");
+    MMI_ZERO_MAT4(p1);
     p2 = lpamng->lightPositions;
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(p2)
-                     : "memory");
+    MMI_ZERO_MAT4(p2);
     lpamng->lightPositions[0].w =
     lpamng->lightPositions[1].w =
     lpamng->lightPositions[2].w =
@@ -308,13 +296,7 @@ void func_00256A90(u8 *arg0, float x, float y, float z)
     shapeWork.draw.secondMatrix = m2;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)"
-                     :
-                     : "r"(m2)
-                     : "memory");
+    MMI_ZERO_MAT4(m2);
     mats[2][3][2] = z;
     mats[2][3][3] = 1.0f;
     __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0\n"

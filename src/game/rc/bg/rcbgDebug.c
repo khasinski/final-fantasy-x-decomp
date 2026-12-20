@@ -294,11 +294,7 @@ void func_001914C0(R2Pkt *pkt, void *item)
             v->z = -eff_sin_t[((a + 0x4000) >> 4) & 0xFFF] * r;
         }
     }
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(&verts[0]), "r"(&verts[4])
-                     : "memory");
+    VU0_COPY_VEC_VF31(&verts[4], &verts[0]);
     verts[2].x = verts[2].y = verts[2].z = verts[2].w = 0.0f;
     col = (dbg->arr874[dbg->w8B4] == item) ? 1 : 6;
     func_00190230(pkt, verts, 5, D_003135C0[col], mtx);
@@ -343,7 +339,7 @@ void func_001916D0(R2Pkt *pkt, void *item)
         func_00192618((float *)sp40);
         func_001925D8(sp00, sp40);
         v = (float *)((u32)(i << 4) + (u32)s6);
-        __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(v) : "memory");
+        VU0_STORE_UNIT_W(v);
         func_002DCE08(v, sp00, v);
         func_002DCFD8(v, v, v[3]);
     }
@@ -386,7 +382,7 @@ void func_00191920(R2Pkt *a0, void *a1)
         func_001089E0(a1, i, 0, sp40);
         func_00192618((float *)sp40);
         func_001925D8(sp00, sp40);
-        __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(sp80) : "memory");
+        VU0_STORE_UNIT_W(sp80);
         func_002DCE08(sp80, sp00, sp80);
         func_002DCFD8(sp80, sp80, sp80[3]);
         col = (i == *(s32 *)(s3 + 0x8D4)) ? 1 : 6;
@@ -445,7 +441,7 @@ void func_00191A78(R2Pkt *a0, void *a1, int a2)
     func_00190230(a0, D_003136A0, 3, v1, a1);
 
     func_001925D8(a1, a1);
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(v0) : "memory");
+    VU0_STORE_UNIT_W(v0);
     func_002DCE08(v0, a1, v0);
     func_002DCFD8(v0, v0, v0[3]);
 
@@ -716,21 +712,9 @@ void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
         pool = 0;
     }
     s = *(int *)&pool->fFC; /* DEBT(CAST): the scale is moved as raw bits */
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "qmtc2.ni %1, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     :
-                     : "r"(eye), "r"(s), "r"(e)
-                     : "memory");
+    VU0_SCALE_XYZ_VF31(e, eye, s);
     tp = t;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "qmtc2.ni %1, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     :
-                     : "r"(tgt), "r"(s), "r"(tp)
-                     : "memory");
+    VU0_SCALE_XYZ_VF31(tp, tgt, s);
     func_001ACB48(out, e, tp, up, ang);
 }
 

@@ -97,7 +97,7 @@ int func_002DC410(u8 *buf)
     if (func_002DC170() != 0) {
         return 0;
     }
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(p) : "memory");
+    VU0_STORE_UNIT_W(p);
     __asm__ volatile("sqc2 $vf1, 0x10(%0)" : : "r"(p) : "memory");
     __asm__ volatile("sqc2 $vf2, 0x20(%0)" : : "r"(p) : "memory");
     __asm__ volatile("sqc2 $vf3, 0x30(%0)" : : "r"(p) : "memory");

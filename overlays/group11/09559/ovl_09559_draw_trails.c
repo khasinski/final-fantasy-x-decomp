@@ -35,13 +35,7 @@ void func_01B05C68(void)
     draw.flags08 = 0;
     draw.flags18 = 0;
     func_002DD128(model);
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 16(%0)\n"
-                     "sq       $0, 32(%0)\n"
-                     "sq       $0, 48(%0)"
-                     :
-                     : "r"(depth)
-                     : "memory");
+    MMI_ZERO_MAT4(depth);
     for (; i != 0; trail++, i--) {
         if (trail->shape) {
             int n;

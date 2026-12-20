@@ -55,13 +55,7 @@ void ovl_09559_01b07190(void)
     Model7190 *mdl;
 
     mdl = D_006A3924->sub->mdl;
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 16(%0)\n"
-                     "sq       $0, 32(%0)\n"
-                     "sq       $0, 48(%0)"
-                     :
-                     : "r"(mtx)
-                     : "memory");
+    MMI_ZERO_MAT4(mtx);
     mtx[3][0] = D_01B0D210[0];
     mtx[3][1] = D_01B0D210[1] + 0.2f;
     mtx[3][2] = D_01B0D210[2];

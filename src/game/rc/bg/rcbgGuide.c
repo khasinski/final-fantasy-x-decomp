@@ -193,13 +193,7 @@ void rcbgModelDraw(S2Vt *o)
                          : "memory");
         v1p = v[1];
         pA0 = &o->v90.v[4];
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(pA0), "r"(ki), "r"(v1p)
-                         : "memory");
+        VU0_SCALE_XYZ_VF31(v1p, pA0, ki);
         v[2][0] = v[0][0];
         v[2][1] = v[0][1];
         v[2][2] = v[1][2];
@@ -553,11 +547,7 @@ void func_001961F8(GuideMap *obj, float *p0, float *p1, float *rect, float f12_u
             r = (func_001960D0(p0, p1, c1, c3, hit) != 0);
         }
         if (!r) {
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(p1), "r"(hit)
-                             : "memory");
+            VU0_COPY_VEC_VF31(hit, p1);
         }
     }
 
@@ -579,11 +569,7 @@ void func_001961F8(GuideMap *obj, float *p0, float *p1, float *rect, float f12_u
     func_00190698((int)col, hit[0], hit[1], 6.0f, ang);
 
     t *= 10.0f;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"((u8 *)base + 0x50), "r"(col)
-                     : "memory");
+    VU0_COPY_VEC_VF31(col, (u8 *)base + 0x50);
     col[3] *= alpha;
     func_00190BF0((int)col, hit[0], hit[1], t);
 }

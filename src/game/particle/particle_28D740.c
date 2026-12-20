@@ -51,29 +51,11 @@ void func_0028D888(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     Vec4 *r2;
 
     func_0026C5A8(m, rot);
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(scl->x), "r"(m)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(m, scl->x);
     r1 = &m->basis[1];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(scl->y), "r"(r1)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(r1, scl->y);
     r2 = &m->basis[2];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(scl->z), "r"(r2)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(r2, scl->z);
     m->x = pos->x;
     m->y = pos->y;
     m->z = pos->z;

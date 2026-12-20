@@ -17,30 +17,18 @@ void func_001A4FC8(RcfxForce *force, R2Obj1A44 *particles)
     for (i = 0; i < nail->count; i++) {
         u32 src = (nail->indices[i] << 4) + b18;
         u32 dst = (i * 16) + (u32)nail->local;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(src), "r"(dst)
-                         : "memory");
+        VU0_COPY_VEC_VF31(dst, src);
         if (nail->anchor != 0) {
             func_0018F038(&nail->target[i], &nail->local[i], nail->anchor);
         } else {
             u32 d2 = (i * 16) + (u32)nail->target;
             u32 s2 = (i * 16) + (u32)nail->local;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(s2), "r"(d2)
-                             : "memory");
+            VU0_COPY_VEC_VF31(d2, s2);
         }
         {
             u32 d3 = (i * 16) + (u32)nail->current;
             u32 s3 = (i * 16) + (u32)nail->target;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(s3), "r"(d3)
-                             : "memory");
+            VU0_COPY_VEC_VF31(d3, s3);
         }
     }
     nail->lastTime = particles->time;
@@ -70,11 +58,7 @@ void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles)
         u32 dst = p28;
         i = cnt;
         do {
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(src), "r"(dst)
-                             : "memory");
+            VU0_COPY_VEC_VF31(dst, src);
             src += 16;
             dst += 16;
             i--;
@@ -113,28 +97,12 @@ void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles)
                              : "r"(v1), "r"(v0), "r"(&tmp0)
                              : "memory");
 
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "qmtc2.ni %1, $vf30\n"
-                             "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                             "sqc2     $vf31, 0(%2)"
-                             :
-                             : "r"(&tmp0), "r"(ti), "r"(&tmp1)
-                             : "memory");
+            VU0_SCALE_XYZ_VF31(&tmp1, &tmp0, ti);
 
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 0(%1)\n"
-                             "vadd.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%0)"
-                             :
-                             : "r"(v0), "r"(&tmp1)
-                             : "memory");
+            VU0_ADD_XYZ_VF31_INPLACE(v0, &tmp1);
 
             dst18 = (idx << 4) + b18;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(v0), "r"(dst18)
-                             : "memory");
+            VU0_COPY_VEC_VF31(dst18, v0);
 
             dst24 = (Vec4 *)((idx << 4) + b24);
             z = 0.0f;
@@ -186,16 +154,8 @@ void rcfxWindCalc(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, 
     Vec4 *dst = &wind->direction;
     Vec4 *spread;
 
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(direction), "r"(dst)
-                     : "memory");
+    VU0_COPY_VEC_VF31(dst, direction);
     spread = &wind->variation;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(variation), "r"(spread)
-                     : "memory");
+    VU0_COPY_VEC_VF31(spread, variation);
     wind->interval = windInterval;
 }

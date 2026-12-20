@@ -263,11 +263,7 @@ void func_00190230(R2Pkt *pkt, float *verts, int n, float *col, float *mat)
     }
     cur++;
     for (i = 0; i < n; i++) {
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"((float *)((i << 4) + (u32)verts)), "r"(v)
-                         : "memory");
+        VU0_COPY_VEC_VF31(v, (float *)((i << 4) + (u32)verts));
         v[3] = 1.0f;
         func_002DCE08(v, m, v);
         flag <<= 1;
@@ -380,11 +376,7 @@ void func_00190608(int a, float cx, float cy, float w, float h)
     v[12] = cx + hw;
     v[13] = cy + hh;
     v[14] = 256.0f;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(v), "r"(tp)
-                     : "memory");
+    VU0_COPY_VEC_VF31(tp, v);
     func_00190408(0x42, v, 5, a);
 }
 
@@ -431,11 +423,7 @@ void func_001907A8(int a, float cx, float cy, float r, float rot)
         p[1] = cy + eff_sin_t[((cur + 0x4000) >> 4) & 0xFFF] * r * (7.0f / 6.0f);
         p[2] = 256.0f;
     }
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(&v[0][0]), "r"(tp)
-                     : "memory");
+    VU0_COPY_VEC_VF31(tp, &v[0][0]);
     func_00190408(0x42, &v[0][0], 4, a);
 }
 
@@ -494,11 +482,7 @@ void func_00190A00(float cx, float cy, float r, float rot, int color)
         p[0] += cx;
         p[1] += cy;
     }
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(&v[0][0]), "r"(closing_vertex)
-                     : "memory");
+    VU0_COPY_VEC_VF31(closing_vertex, &v[0][0]);
     func_00190408(0x42, &v[0][0], 5, color);
 }
 

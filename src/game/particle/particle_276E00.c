@@ -112,7 +112,7 @@ void func_00277188(Particle *p, PtEmitterB *k, T6_PSysB *s)
     p->frame = 0;
     p->age = 0;
     p->flags |= 1;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->position) : "memory");
+    VU0_STORE_UNIT_W(&p->position);
     p->vel.x = k->velocity.x;
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
@@ -127,7 +127,7 @@ void func_00277188(Particle *p, PtEmitterB *k, T6_PSysB *s)
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->rotation) : "memory");
+    VU0_STORE_UNIT_W(&p->rotation);
     func_00270E40(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
@@ -149,11 +149,7 @@ void func_00277298(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         func_00277188(p, k, s);
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(&mat[3][0]), "r"(&p->position.x)
-                         : "memory");
+        VU0_COPY_VEC_VF31(&p->position.x, &mat[3][0]);
         func_00270E40(&p->position.x, k->spread, k->spreadMode);
         s->next++;
         if ((u32)s->next >= (u32)k->count) {

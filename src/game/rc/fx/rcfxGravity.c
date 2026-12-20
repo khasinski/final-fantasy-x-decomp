@@ -52,13 +52,7 @@ void func_001A5358(RcfxForce *force, R2Obj1A44 *particles)
     if (nrm != 0) {
         for (i = 0; i < cnt; i++) {
             float f = func_0018F0E8(&t0, &nrm[i]);
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n\t"
-                             "qmtc2.ni %1, $vf30\n\t"
-                             "vmulx.xyz $vf31, $vf31, $vf30x\n\t"
-                             "sqc2     $vf31, 0(%2)"
-                             :
-                             : "r"(&nrm[i]), "r"(f), "r"(&t1)
-                             : "memory");
+            VU0_SCALE_XYZ_VF31(&t1, &nrm[i], f);
 
             __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(&dst[i]) : "memory");
             __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(&t1) : "memory");
@@ -70,13 +64,7 @@ void func_001A5358(RcfxForce *force, R2Obj1A44 *particles)
         Vec4 *q = &t0;
         i = cnt;
         do {
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 0(%1)\n"
-                             "vadd.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%0)"
-                             :
-                             : "r"(p), "r"(q)
-                             : "memory");
+            VU0_ADD_XYZ_VF31_INPLACE(p, q);
             p++;
             i--;
             /* DEBT(FAKE): reproduce the handwritten VU0 loop padding before the branch. */

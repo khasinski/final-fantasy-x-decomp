@@ -400,7 +400,7 @@ void func_0027C8B8(Particle *p, ParticleTrackKey *k, ParticleTrackWork *s)
     p->frame = 0;
     p->age = 0;
     p->flags |= 1;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->position) : "memory");
+    VU0_STORE_UNIT_W(&p->position);
     p->vel.x = k->velocity.x;
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
@@ -415,7 +415,7 @@ void func_0027C8B8(Particle *p, ParticleTrackKey *k, ParticleTrackWork *s)
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->rotation) : "memory");
+    VU0_STORE_UNIT_W(&p->rotation);
     func_00270E40(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
@@ -434,7 +434,7 @@ void func_0027C9C8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
         Particle *p = &s->parts[s->next];
         u32 idx;
         func_0027C8B8(p, k, s);
-        __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->position) : "memory");
+        VU0_STORE_UNIT_W(&p->position);
         func_00270E40(&p->position.x, k->spread, k->spreadMode);
         idx = s->next + 1;
         s->next = idx;
@@ -754,7 +754,7 @@ void func_0027DE20(ParticleExt *p, ParticleAccelKey *k, ParticleAccelWork *s)
     p->frame = 0;
     p->age = 0;
     p->flags |= 1;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->position) : "memory");
+    VU0_STORE_UNIT_W(&p->position);
     p->vel.x = k->velocity.x;
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
@@ -773,7 +773,7 @@ void func_0027DE20(ParticleExt *p, ParticleAccelKey *k, ParticleAccelWork *s)
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->rotation) : "memory");
+    VU0_STORE_UNIT_W(&p->rotation);
     func_00270E40(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
@@ -797,11 +797,7 @@ void func_0027DF48(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
         Vec4 *q;
         func_0027DE20(p, k, s);
         q = &p->position;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "sqc2     $vf31, 0(%1)"
-                         :
-                         : "r"(D_006A3960), "r"(q)
-                         : "memory");
+        VU0_COPY_VEC_VF31(q, D_006A3960);
         func_00270E40(&q->x, k->spread, k->spreadMode);
         func_002DCE08(&p->vel, mat, &p->vel);
         func_002DCE08(&p->acceleration, mat, &p->acceleration);

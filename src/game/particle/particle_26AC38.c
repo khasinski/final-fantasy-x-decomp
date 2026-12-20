@@ -47,21 +47,9 @@ void func_0026ACA0(char *a0, int *a1, char *a2) {
     if (D_006A3BC4 == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "lqc2     $vf11, 0(%2)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(p1), "r"(p1), "r"(q)
-                             : "memory");
+            VU0_ADD_XYZW_VF10(p1, p1, q);
         }
-        __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                         "lqc2     $vf11, 0(%2)\n"
-                         "vadd.xyzw $vf10, $vf10, $vf11\n"
-                         "sqc2     $vf10, 0(%0)"
-                         :
-                         : "r"(p0), "r"(p0), "r"(p1)
-                         : "memory");
+        VU0_ADD_XYZW_VF10(p0, p0, p1);
     }
 }
 
@@ -78,21 +66,9 @@ void func_0026AD28(char *a0, int *a1, char *a2) {
     if (D_006A3BC4 == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "lqc2     $vf11, 0(%2)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(p1), "r"(p1), "r"(q)
-                             : "memory");
+            VU0_ADD_XYZW_VF10(p1, p1, q);
         }
-        __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                         "lqc2     $vf11, 0(%2)\n"
-                         "vadd.xyzw $vf10, $vf10, $vf11\n"
-                         "sqc2     $vf10, 0(%0)"
-                         :
-                         : "r"(p0), "r"(p0), "r"(p1)
-                         : "memory");
+        VU0_ADD_XYZW_VF10(p0, p0, p1);
     }
 }
 
@@ -216,21 +192,9 @@ void func_0026AF90(char *a0, int *a1, char *a2) {
     if (D_006A3BC4 == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "lqc2     $vf11, 0(%2)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(p1), "r"(p1), "r"(q)
-                             : "memory");
+            VU0_ADD_XYZW_VF10(p1, p1, q);
         }
-        __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                         "lqc2     $vf11, 0(%2)\n"
-                         "vadd.xyzw $vf10, $vf10, $vf11\n"
-                         "sqc2     $vf10, 0(%0)"
-                         :
-                         : "r"(p0), "r"(p0), "r"(p1)
-                         : "memory");
+        VU0_ADD_XYZW_VF10(p0, p0, p1);
     }
 }
 
@@ -247,21 +211,9 @@ void func_0026B018(char *a0, int *a1, char *a2) {
     if (D_006A3BC4 == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "lqc2     $vf11, 0(%2)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(p1), "r"(p1), "r"(q)
-                             : "memory");
+            VU0_ADD_XYZW_VF10(p1, p1, q);
         }
-        __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                         "lqc2     $vf11, 0(%2)\n"
-                         "vadd.xyzw $vf10, $vf10, $vf11\n"
-                         "sqc2     $vf10, 0(%0)"
-                         :
-                         : "r"(p0), "r"(p0), "r"(p1)
-                         : "memory");
+        VU0_ADD_XYZW_VF10(p0, p0, p1);
     }
 }
 

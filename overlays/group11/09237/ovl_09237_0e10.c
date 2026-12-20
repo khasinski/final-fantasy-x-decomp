@@ -78,11 +78,7 @@ void func_01B00E10(W3Task *t)
     g = *(float *)&t->frame[t->sp].arg2;
     *(float *)&t->frame[t->sp].arg2 = y;
     x = g;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(o->pos), "r"(p)
-                     : "memory");
+    VU0_COPY_VEC_VF31(p, o->pos);
     dy = y - x;
     p[1] += dy;
     o->pos[0] = p[0];

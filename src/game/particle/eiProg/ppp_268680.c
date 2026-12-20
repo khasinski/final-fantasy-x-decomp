@@ -363,29 +363,11 @@ void func_00269050(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
                 float *p2;
                 func_001072F8(attachment->target.character, attachment->boneIndex, m);
                 k = 0x447A0000;
-                __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                                 "lqc2     $vf10, 0(%1)\n"
-                                 "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                                 "sqc2     $vf10, 0(%1)"
-                                 :
-                                 : "r"(k), "r"(m)
-                                 : "memory");
+                VU0_SCALE_XYZ_BITS_INPLACE(m, k);
                 p1 = m[1];
-                __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                                 "lqc2     $vf10, 0(%1)\n"
-                                 "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                                 "sqc2     $vf10, 0(%1)"
-                                 :
-                                 : "r"(k), "r"(p1)
-                                 : "memory");
+                VU0_SCALE_XYZ_BITS_INPLACE(p1, k);
                 p2 = m[2];
-                __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                                 "lqc2     $vf10, 0(%1)\n"
-                                 "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                                 "sqc2     $vf10, 0(%1)"
-                                 :
-                                 : "r"(k), "r"(p2)
-                                 : "memory");
+                VU0_SCALE_XYZ_BITS_INPLACE(p2, k);
             } else if (attachment->flags & FP_ATTACH_MAP) {
                 func_001742A0(attachment->target.objectId, (struct Blk64 *)m);
             } else if (attachment->flags & FP_ATTACH_DISPLAY) {

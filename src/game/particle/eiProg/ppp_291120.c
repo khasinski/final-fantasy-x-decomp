@@ -201,31 +201,13 @@ void pppKeOfsMatXYZ(ScriptWork *base, PropertyEvent *event, T6_PrEnt *ctx)
     work = (KeOfsPtWork *)((char *)base + workOffset);
     __asm__("" : "+r"(angleOffset) : "r"(scale), "r"(work)); /* DEBT(ORDER): finish resolving the pivot first. */
     pppGetRotMatrixXYZ(matrix, (s32 *)((char *)base + angleOffset));
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(scale->x), "r"(matrix)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(matrix, scale->x);
 
     row = &matrix[1];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(scale->y), "r"(row)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(row, scale->y);
 
     row = &matrix[2];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(scale->z), "r"(row)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(row, scale->z);
 
     one = 1.0f;
     center = &work->center;

@@ -241,13 +241,7 @@ void func_001A2698(int a, int b, int c, int d)
         } else {
             func_001A2F00(id, c, v1);
         }
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyz $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(D_00313F30.center), "r"(v1)
-                         : "memory");
+        VU0_ADD_XYZ_VF31_INPLACE(D_00313F30.center, v1);
 
         horizontal = &slot->direction;
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
@@ -565,11 +559,7 @@ void func_001A2F00(int a, int b, float *c)
     float m[16];
 
     func_001072F8(rcefGetChrHandle(a), b, m);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(m + 12), "r"(c)
-                     : "memory");
+    VU0_COPY_VEC_VF31(c, m + 12);
 }
 
 void func_001A2F50(int a, int b, float *c, float *d)
@@ -937,11 +927,7 @@ void func_001A3BD8(int id, void *dst, float *in)
     float b[4];
     float m[16];
 
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(in), "r"(a)
-                     : "memory");
+    VU0_COPY_VEC_VF31(a, in);
     func_001A2DD8(a);
     func_001B6790(id, b);
     func_001A2D58(m);
@@ -966,11 +952,7 @@ void func_001A3C50(int id, int elem, float *dst, float *in)
 
     c = rcefGetChrHandle(id);
     func_002DD128(m3);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(in), "r"(v0)
-                     : "memory");
+    VU0_COPY_VEC_VF31(v0, in);
     func_001A2DD8(v0);
     v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
     op_rt_m_yxz(m0, m3, v0, v1);
@@ -1013,11 +995,7 @@ void func_001A3DC8(int id, int elem, float *dst, float *in)
     float *p;
 
     func_002DD128(m3);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(in), "r"(v0)
-                     : "memory");
+    VU0_COPY_VEC_VF31(v0, in);
     func_001A2DD8(v0);
     v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
     op_rt_m_yxz(m0, m3, v0, v1);
@@ -1059,11 +1037,7 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
 
     c = rcefGetChrHandle(id);
     func_002DD128(m4);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(in_r), "r"(v0)
-                     : "memory");
+    VU0_COPY_VEC_VF31(v0, in_r);
     func_001A2DD8(v0);
     v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
     m0_r = m0;
@@ -1151,11 +1125,7 @@ void func_001A41D0(int a, Vec4 *out)
     float m[16];
 
     func_001A2E80(a, 0, m);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(m + 8), "r"(out)
-                     : "memory");
+    VU0_COPY_VEC_VF31(out, m + 8);
     rcVec3fNormalize(out);
 }
 

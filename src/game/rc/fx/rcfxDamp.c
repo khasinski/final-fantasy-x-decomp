@@ -59,13 +59,7 @@ void func_001A5698(RcfxForce *base, R2Obj1A44 *particles)
     int i;
 
     for (i = 0; i < n; i++) {
-        __asm__ volatile("lqc2 $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2 $vf31, 0(%2)"
-                         :
-                         : "r"(&src[i]), "r"(damp->damping), "r"(&tmp)
-                         : "memory");
+        VU0_SCALE_XYZ_VF31(&tmp, &src[i], damp->damping);
         __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(&dst[i]) : "memory");
         __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(&tmp) : "memory");
         __asm__ volatile("vsub.xyz $vf31, $vf31, $vf30");

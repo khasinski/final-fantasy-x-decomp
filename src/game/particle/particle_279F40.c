@@ -47,31 +47,13 @@ void func_00279F40(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
         s[2] = t2;
     }
 
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(s[0]), "r"(mat)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(mat, s[0]);
 
     row1 = &base->m10[1];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(s[1]), "r"(row1)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(row1, s[1]);
 
     row2 = &base->m10[2];
-    __asm__ volatile("qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(s[2]), "r"(row2)
-                     : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(row2, s[2]);
 
     {
         base->position.vector.x = pos->x;
@@ -410,7 +392,7 @@ void func_0027ABB0(Particle *p, PtEmitter *k, T6_PSysW *s)
     p->frame = 0;
     p->age = 0;
     p->flags |= 1;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->position) : "memory");
+    VU0_STORE_UNIT_W(&p->position);
     p->vel.x = k->velocity.x;
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
@@ -425,7 +407,7 @@ void func_0027ABB0(Particle *p, PtEmitter *k, T6_PSysW *s)
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
-    __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->rotation) : "memory");
+    VU0_STORE_UNIT_W(&p->rotation);
     func_00270E40(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
@@ -452,7 +434,7 @@ void func_0027AD60(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
         Particle *p = &s->parts[s->next];
         u32 idx;
         func_0027ABB0(p, k, s);
-        __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(&p->position.x) : "memory");
+        VU0_STORE_UNIT_W(&p->position.x);
         func_00270E40(&p->position.x, k->spread, k->spreadMode);
         idx = s->next + 1;
         s->next = idx;
