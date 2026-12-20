@@ -19,7 +19,7 @@ s32 P1_MD_7938_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3, void *ar
     P1MdOmd *omd = omdArg;
     P1MdSprExt *spr;
     register void *nrm_buf __asm__("$22");
-    register P1MdPrim *prim __asm__("$24");
+    P1MdPrim *prim;
     void *vtx_buf;
     s32 fog;
 

@@ -639,7 +639,8 @@ typedef struct {
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
         : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
+          "$16", "$17", "$18", "memory")
 
 /* INLINE_ASM: Unpack an RGBA8 ambient colour into VU0 scratchpad slot 0x370. Evidence: COP2 macro-mode
  * instructions, which ee-gcc never emits; MMI/128-bit instructions. */
@@ -1003,7 +1004,8 @@ typedef struct {
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
         : "r"(vtx_buf), "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
+          "$16", "$17", "$18", "memory")
 
 /* INLINE_ASM: Copy one quadword through $v0. Evidence: both addresses are materialised as zero-offset base
  * registers, as asm operands require; a plain C quadword copy folds offsets into lq/sq. */
@@ -1292,7 +1294,8 @@ typedef struct {
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
         : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
+          "$16", "$17", "$18", "memory")
 
 /* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_3078 (16-byte vertex stride, constant 0x80808080 base
  * colour, and masked XYZ output without fog-in-Z copy). Evidence: COP2 macro-mode instructions; MMI/128-bit
@@ -1572,7 +1575,8 @@ typedef struct {
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
         : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
+          "$16", "$17", "$18", "memory")
 
 /* INLINE_ASM: Zero the UV scroll quadword at spr+0x360 and kick the GS state packet over GIF DMA. Evidence:
  * MMI/128-bit instruction (sq); .set noreorder with hand-filled delay slots; trapping addi; explicit nop
@@ -2290,7 +2294,8 @@ typedef struct {
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
         : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
+          "$16", "$17", "$18", "memory")
 
 /* INLINE_ASM: 09335 variant of P1_MD_DRAW_TRIS_7938 (16-byte vertex stride, masked XYZ output without
  * fog-in-Z copy). Evidence: COP2 macro-mode instructions; MMI/128-bit instructions; vnop padding for VU0
@@ -2697,6 +2702,7 @@ typedef struct {
         ".set reorder\n\t" \
         : "+r"(prim), "+r"(count) \
         : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
-        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory")
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
+          "$16", "$17", "$18", "memory")
 
 #endif

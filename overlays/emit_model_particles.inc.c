@@ -124,7 +124,7 @@ void EMIT_PARTICLES(void) {
 
         {
             int object_index;
-            for (object_index = 0; (c_2_0 = (object_index < OBJECTS.count)); object_index++) {
+            for (object_index = 0; object_index < OBJECTS.count; object_index++) {
                 SET_OBJECT(object_index, 6);
             }
         }

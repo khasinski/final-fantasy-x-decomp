@@ -18,8 +18,8 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
     P1MdOmd *omd = omdArg;
     P1MdSpr *spr;
     register void *nrm_buf __asm__("$21");
-    register P1MdPrim *prim __asm__("$24");
-    register void *vtx_buf __asm__("$25");
+    P1MdPrim *prim;
+    void *vtx_buf;
     s32 fog;
 
     (void)arg2;
@@ -48,17 +48,17 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
         void *m1;
         void *m2;
 #ifdef P1_MD_5F98_HAS_FOG
-        *(float *)&spr->f414 = arg3->range94.a;
+        spr->f414 = arg3->range94.a;
         base = req->vtx_base;
         g = arg3->range94.b;
 #else
-        *(float *)&spr->f414 = arg3->range44.a;
+        spr->f414 = arg3->range44.a;
         base = req->vtx_base;
         g = arg3->range44.b;
 #endif
-        *(volatile float *)&spr->f428 = f1;
-        *(volatile float *)&spr->f418 = g;
-        *(float *)&spr->f424 = f1;
+        spr->f418 = g;
+        spr->f424 = f1;
+        spr->f428 = f1;
         m1 = req->m1;
         {
             s32 n12 = omd->vtx_cnt;
@@ -117,7 +117,7 @@ next_prim:
 #endif
         P1_MD_KICK_STATE_ZERO_UV(spr);
         {
-            register s32 count __asm__("$19") = prim->tri_cnt;
+            s32 count = prim->tri_cnt;
             register s32 *st __asm__("$8") = D_006F2E60;
             prim++;
             c_2_0 = st[1];

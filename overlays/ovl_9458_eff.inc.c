@@ -63,61 +63,50 @@ void OVL_9458_FUNC(Ovl9458Eff *eff, P5Chr *tgt, float scale)
     message.words[1] = parent;
     fn_ovl_84f8(message.words);
 
-#ifdef OVL_9458_UNSCALED
     {
+#ifndef OVL_9458_UNSCALED
+        float adjustedScale = 1.1f;
+        void *rotation = g_ovl_dat_6a0;
+        float unitScale = 1.0f;
+#else
         float unitScale = 1.0f;
         void *rotation = g_ovl_dat_6a0;
+#endif
         ComponentTransformInit *init;
+#ifdef OVL_9458_UNSCALED
         /* DEBT(ORDER): Keep unitScale live at this point to preserve instruction scheduling. */
         __asm__("" : "+f"(unitScale));
         message.setup.transform.object = transform;
         init = &message.setup.transform;
-        {
-            void *componentData = g_ovl_dat_6d0;
-            /* DEBT(ORDER): Keep rotation live through the access to message.setup.transform.object. */
-            __asm__("" : "+r"(rotation) : "r"(init), "m"(message.setup.transform.object), "f"(unitScale));
-            eff->scale.vector[3] = scale;
-            /* DEBT(ORDER): Keep init live through the access to eff->scale.vector[3]. */
-            __asm__("" : "+r"(init));
-            {
-                ComponentTransformInit *argument = init;
-                /* DEBT(ORDER): Keep unitScale, argument, init live at this point to preserve instruction scheduling. */
-                __asm__("" : "+f"(unitScale), "+r"(init));
-                *(volatile float *)&eff->scale.vector[2] = unitScale;
-                command = argument;
-            }
-            init->componentData = componentData;
-            init->rotation = rotation;
-            init->parent = parent;
-        }
-        *(void *volatile *)&message.setup.transform.scale = scaleNode;
-        *(volatile float *)&eff->scale.vector[0] = unitScale;
-        *(volatile float *)&eff->scale.vector[1] = unitScale;
-        message.setup.transform.position = position;
-    }
 #else
-    {
-        float adjustedScale = 1.1f;
-        void *rotation = g_ovl_dat_6a0;
-        float unitScale = 1.0f;
-        ComponentTransformInit *init;
         adjustedScale = scale * adjustedScale;
         /* DEBT(ORDER): Keep unitScale, adjustedScale live at this point to preserve instruction scheduling. */
         __asm__("" : "+f"(unitScale) : "f"(adjustedScale));
         init = &message.setup.transform;
         message.setup.transform.object = transform;
+#endif
         {
             void *componentData = g_ovl_dat_6d0;
             /* DEBT(ORDER): Keep rotation live through the access to message.setup.transform.object. */
             __asm__("" : "+r"(rotation) : "r"(init), "m"(message.setup.transform.object), "f"(unitScale));
+#ifdef OVL_9458_UNSCALED
+            eff->scale.vector[3] = scale;
+#else
             eff->scale.vector[2] = unitScale;
-            /* DEBT(ORDER): Keep init live through the access to eff->scale.vector[2]. */
+#endif
+            /* DEBT(ORDER): Keep init live through the access to eff->scale.vector. */
             __asm__("" : "+r"(init));
             {
                 ComponentTransformInit *argument = init;
-                /* DEBT(ORDER): Keep adjustedScale, argument live at this point to preserve instruction scheduling. */
+#ifdef OVL_9458_UNSCALED
+                /* DEBT(ORDER): Keep unitScale, init live at this point to preserve instruction scheduling. */
+                __asm__("" : "+f"(unitScale), "+r"(init));
+                *(volatile float *)&eff->scale.vector[2] = unitScale;
+#else
+                /* DEBT(ORDER): Keep adjustedScale, init live at this point to preserve instruction scheduling. */
                 __asm__("" : "+f"(adjustedScale), "+r"(init));
                 *(volatile float *)&eff->scale.vector[3] = adjustedScale;
+#endif
                 command = argument;
             }
             init->componentData = componentData;
@@ -129,7 +118,6 @@ void OVL_9458_FUNC(Ovl9458Eff *eff, P5Chr *tgt, float scale)
         *(volatile float *)&eff->scale.vector[1] = unitScale;
         message.setup.transform.position = position;
     }
-#endif
     fn_ovl_9680(command);
 
     if (fn_ovl_2578(tgt->id) != 0) {

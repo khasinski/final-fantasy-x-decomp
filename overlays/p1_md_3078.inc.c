@@ -17,8 +17,8 @@ void P1_MD_3078_FUNC(P1MdOmd *omd, u8 *req_in, void *arg2, P1MdArg3 *arg3, P1MdA
     u8 stack_pad[0xA0];
     P1MdSpr *spr;
     P1MdReq *req;
-    register void *nrm_buf __asm__("$22");
-    register P1MdPrim *prim __asm__("$24");
+    void *nrm_buf;
+    P1MdPrim *prim;
     register void *vtx_buf __asm__("$25");
     s32 fog;
     P1MdEnv *env;
@@ -123,12 +123,12 @@ next_prim:
             unsigned long reglist = 0x0000000412412412UL;
             unsigned long tag0 = 0x902DC00000008001UL;
             unsigned long tag1 = 0x9025C00000008001UL;
-            spr->tex0_lo = prim->tex0_lo + req->tex_off_lo;
             spr->tag0 = tag0;
             spr->tag1 = tag1;
+            spr->reglist0 = reglist;
             spr->reglist1 = reglist;
-            *(volatile u32 *)&spr->tex0_hi = prim->tex0_hi + (req->tex_off_hi << 5);
-            *(volatile unsigned long *)&spr->reglist0 = reglist;
+            spr->tex0_lo = prim->tex0_lo + req->tex_off_lo;
+            spr->tex0_hi = prim->tex0_hi + (req->tex_off_hi << 5);
         }
 #endif
         {
