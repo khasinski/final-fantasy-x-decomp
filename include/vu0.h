@@ -62,6 +62,9 @@
                      : \
                      : "r"(src), "f"(scale), "r"(dst) \
                      : "$8", "memory")
+/* Transfer a VU0 x-lane scalar to an FPU register through $a3 ($7), matching Square's VU0 helpers. */
+#define VU0_QMFC2_TO_FLOAT_A3(f, vf) \
+    __asm__ volatile("qmfc2 $7, $vf" #vf "\n\tmtc1 $7, %0" : "=f"(f) : : "$7")
 
 /* VU0 setup immediates built through $a3 ($7), as the inline asm blocks of the mesh renderers do:
  * the I register = 255.0f, and the 4096.0f, 4096.0f guard band in a vector register. */

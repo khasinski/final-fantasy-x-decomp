@@ -6,6 +6,7 @@
 #include "particle_shake.h"
 #include "p8_motion.h"
 #include "mdc_draw.h"
+#include "vu0.h"
 
 typedef struct {
     float min[4];
@@ -252,11 +253,7 @@ static inline void SetImpactBurst(Burst *impact, int timer)
 
 static inline void RestoreParticleSource(ParticleScene9607 *scene)
 {
-    float *dst = scene->sourceCopy;
-    /* DEBT(REG): Keep the source in v0 and the destination in v1 for the quadword copy. */
-    register float *source __asm__("$2") = scene->source;
-    __asm__ volatile("lq $7, 0(%1)" : : "r"(dst), "r"(source) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_VEC_A3(scene->sourceCopy, scene->source);
 }
 
 #endif

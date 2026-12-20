@@ -1053,7 +1053,7 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
             if (omd->nc != 0) {
                 u32 f20 = flags & 0x20;
                 if (f20 == 0) {
-                    register u8 *nbDst __asm__("$17") = MODEL_RENDER(spr)->normals; /* DEBT(REG): keep the normal destination in $17 across the adjacent packet operations. */
+                    u8 *nbDst = MODEL_RENDER(spr)->normals;
                     func_002D0AF0(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                     OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                     {
@@ -1343,7 +1343,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
     volatile u32 savedPacket; /* volatile: 0x0($sp) slot read/written directly by OP_MD_DRAW_OT_FOG_QUAD_TEX asm */
     u8 *reqPtr = (u8 *)reqArg;
     register u8 *spr2 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 *spr __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *spr;
     register u8 *vtxBuf __asm__("$21"); /* DEBT(REG): pin to match ee-gcc register allocation */
     OpMdDrawReq *reqBuf;
     u8 *fogBuf;
@@ -2142,7 +2142,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
     OpMdDrawReq *reqBuf;
     register u32 keepS7 __asm__("$23"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
-    register u8 *rawVtxBuf __asm__("$25"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u8 *rawVtxBuf;
     register u32 tmp15 __asm__("$15"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register s32 tmp2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
     int spIdx;
@@ -3172,7 +3172,7 @@ void func_002CA930(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex, fl
 {
     s32 count;
     u8 *spr;
-    register u8 *normBuf __asm__("$22"); /* DEBT(REG): hold normal buffer for VU setup. */
+    u8 *normBuf;
     register OmdPrimH *prim __asm__("$24"); /* DEBT(REG): retain the advancing primitive cursor through the VU draw loop in $24. */
     register u8 *vtxBuf __asm__("$25"); /* DEBT(REG): hold vertex buffer for VU setup. */
     u8 *envBuf;

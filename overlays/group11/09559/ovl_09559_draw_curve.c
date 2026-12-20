@@ -51,8 +51,7 @@ void func_01B05780(void) {
     float model[4][4], projected[4][4], point[4];
     int i;
     float *translation_row;
-    /* DEBT(REG): Keep v in $21 for the assignment from point. */
-    register float *v __asm__("$21");
+    float *v;
     draw.flags08 = 0;
     draw.flags = 4;
     draw.flags18 = 0;
@@ -111,19 +110,17 @@ void func_01B05780(void) {
                 } while (1);
             } else {
                 spacing = curve->spacing;
-                /* DEBT(ORDER): Require spacing at this point to constrain instruction scheduling. */
-                __asm__("");
-                goto first; /* DEBT(GOTO): preserve ee-gcc CFG */
                 do {
+                    DRAW_POINT(0.9999999999);
+                    t -= spacing;
+                    color -= fade;
+                    if (func_002EC198(t, 0.0) < 0)
+                        break;
                     if (!(color & 0xFF000000))
                         break;
                     scale += step;
                     step += accel;
-                first:
-                    DRAW_POINT(0.9999999999);
-                    t -= spacing;
-                    color -= fade;
-                } while (func_002EC198(t, 0.0) >= 0);
+                } while (1);
             }
             curve->shape = shape;
         }

@@ -934,7 +934,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
     }
     if (n0 > 0) {
         u32 a0;
-        register OpFifoPoint *q __asm__("$7"); /* DEBT(REG): Use a3 for the selected point. */
+        OpFifoPoint *q;
 
         r3 = idx - 1;
         sp.s7 = r3;

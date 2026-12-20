@@ -1,28 +1,13 @@
 #include "model_node.h"
 
+extern P6NodeVt D_01B03650;
+
 void func_01B05998(MeshInit *arg)
 {
     MeshDraw *draw = arg->draw;
-    P6Node *parent = arg->parent;
-    P6LinkChild(&draw->node, parent);
-    {
-        /* DEBT(ORDER): Preserve the table, color and transform store order. */
-        MeshDraw *n = arg->draw;
-        u32 col = 0x80800000;
-        P6Obj150 *transform;
-        u8 *vt;
-        MeshData *mesh;
-        __asm__("" : "+r"(col) : "r"(n));
-        transform = arg->transform;
-        __asm__("" : "+r"(arg));
-        vt = (u8 *)0x01B00000;
-        mesh = arg->mesh;
-        __asm__("" : "+r"(vt), "+r"(transform) : "r"(mesh), "r"(n), "r"(col));
-        vt += 0x3650;
-        col |= 0x8080;
-        n->node.vt = (P6NodeVt *)vt;
-        draw->transform = transform;
-        draw->mesh = mesh;
-        draw->color = col;
-    }
+    P6LinkChild(&draw->node, arg->parent);
+    draw->transform = arg->transform;
+    draw->mesh = arg->mesh;
+    draw->color = 0x80808080;
+    arg->draw->node.vt = &D_01B03650;
 }

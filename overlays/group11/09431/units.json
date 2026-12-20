@@ -258,7 +258,9 @@
     "text_end": "0x01B209E8",
     "discovered_code_bytes": 128,
     "functions": 1,
-    "syms": {}
+    "syms": {
+      "D_01B19A40": "0x01B19A40"
+    }
   },
   {
     "src": "ovl_09431_01b1d1f0.c",

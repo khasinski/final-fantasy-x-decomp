@@ -7,8 +7,7 @@
 static __inline__ float pointDistance(void *a, void *b, int includeY)
 {
     float tmp[4] __attribute__((aligned(16)));
-    /* DEBT(REG): Transfer the low VU lane through a3 before returning it in f0. */
-    register float result __asm__("$7");
+    float result;
 
     VU0_LQC2(1, 0, a);
     VU0_LQC2(2, 0, b);
@@ -25,7 +24,7 @@ static __inline__ float pointDistance(void *a, void *b, int includeY)
     VU0_OP("vsqrt Q, $vf1x");
     VU0_OP("vwaitq");
     VU0_OP("vaddq.x $vf1, $vf0, Q");
-    VU0_QMFC2(result, 1);
+    VU0_QMFC2_TO_FLOAT_A3(result, 1);
     return result;
 }
 

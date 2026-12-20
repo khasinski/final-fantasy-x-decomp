@@ -511,6 +511,8 @@
     "text_end": "0x01B05A18",
     "discovered_code_bytes": 128,
     "functions": 1,
-    "syms": {}
+    "syms": {
+      "D_01B03650": "0x01B03650"
+    }
   }
 ]

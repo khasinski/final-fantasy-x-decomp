@@ -64,11 +64,7 @@ void func_01B03800(void) {
     D_01B00120 = angle;
     func_002DD128(local);
     func_002DD318(local, local, D_01B00120);
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(local[3]), "r"(actor + 0xA0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(local[3], actor + 0xA0);
     if (*(s8 *)(actor + 0x18A) == 1)
         func_002DCE08(local[3], actor, local[3]);
     func_002DCE38(local, view, local);
