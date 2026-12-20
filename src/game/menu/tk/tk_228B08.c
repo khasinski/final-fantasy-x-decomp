@@ -577,11 +577,7 @@ void func_00229F98(int chr, int x)
         if (a != 0xFF) {
             func_00227070(x + cx + D_006938C0[0], cy + D_006938C0[1], a, 0);
         } else {
-            int ex = x + cx;
-            register int ey __asm__("s0") = D_006938C8[1];
-            ex += D_006938C8[0];
-            ey = cy + ey;
-            func_00226350(ex, ey, func_00220A78(0x17), 0);
+            func_00226350(x + cx + D_006938C8[0], cy + D_006938C8[1], func_00220A78(0x17), 0);
         }
     }
 }

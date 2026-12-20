@@ -5,13 +5,6 @@
 #include "vu0.h"
 #include "externs.h"
 
-#define VEC_COPY(dst, src) \
-    __asm__ volatile("lq       $7, 0(%1)\n"   \
-                     "sq       $7, 0(%0)"     \
-                     :                        \
-                     : "r"((dst)), "r"((src)) \
-                     : "$7", "memory")
-
 typedef struct {
     int w00;
     int w04;
@@ -62,8 +55,7 @@ int func_01B01A48(void)
     u8 *p = D_01B9D100;
     u8 *res;
     P8PppMgr *mgr;
-    /* DEBT(REG): Keep ctx in s1 to avoid an extra move. */
-    register P8PObj *ctx __asm__("s1");
+    P8PObj *ctx;
     float (*trans)[4];
     float *d0;
     OvlWork65C0 *w;
@@ -87,7 +79,7 @@ int func_01B01A48(void)
     func_01B02770(-1, d0, 0);
     ctx->rot.v.y = func_01B02648(-1);
     ctx->trans.f[1] += 35.0f;
-    VEC_COPY(&vec, d0);
+    MMI_COPY_VEC_A3(&vec, d0);
 
     ctx++;
     func_01B05090(mgr, ctx, 1, 0.7f, 0xF0, 0, 0);
@@ -97,7 +89,7 @@ int func_01B01A48(void)
         func_01B02770(-1, a1, 0);
     }
     ctx->rot.v.y = func_01B02648(-1);
-    VEC_COPY(d0, &vec);
+    MMI_COPY_VEC_A3(d0, &vec);
 
     w = &D_01B065C0;
     func_01B039E0(-1, w);

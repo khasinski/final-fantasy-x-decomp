@@ -14,23 +14,23 @@ typedef struct {
     "vsqrt Q, $vf31x\n\t" \
     "vwaitq\n\t" \
     "vaddq.x $vf31, $vf0, Q\n\t" \
-    "qmfc2 %1, $vf31\n\tmtc1 %1, %0"
+    "qmfc2 $7, $vf31\n\tmtc1 $7, %0"
 
 /* Euclidean distance between two xyz coordinates. */
-#define POINT_DISTANCE(out, bits, point, center) \
+#define POINT_DISTANCE(out, point, center) \
     __asm__ volatile( \
-        "lqc2 $vf31, 0(%2)\n\t" \
-        "lqc2 $vf30, 0(%3)\n\t" \
+        "lqc2 $vf31, 0(%1)\n\t" \
+        "lqc2 $vf30, 0(%2)\n\t" \
         "vsub.xyz $vf31, $vf31, $vf30\n\t" \
         VU0_DISTANCE_ACCUMULATE \
-        : "=f"(out), "=r"(bits) : "r"(center), "r"(point) : "memory")
+        : "=f"(out) : "r"(center), "r"(point) : "$7", "memory")
 
 /* Length of a displacement vector in xyz. */
-#define VECTOR_LENGTH(out, bits, delta) \
+#define VECTOR_LENGTH(out, delta) \
     __asm__ volatile( \
-        "lqc2 $vf31, 0(%2)\n\t" \
+        "lqc2 $vf31, 0(%1)\n\t" \
         VU0_DISTANCE_ACCUMULATE \
-        : "=f"(out), "=r"(bits) : "r"(delta) : "memory")
+        : "=f"(out) : "r"(delta) : "$7", "memory")
 
 void OVL_FADE_POINTS(float *opacity, float (*points)[4], int count,
                    FadeSphere *spheres, int numSpheres)
@@ -42,15 +42,12 @@ void OVL_FADE_POINTS(float *opacity, float (*points)[4], int count,
     for (i = 0; i < count; opacity++, points++, i++) {
         float alpha = 128.0f;
         for (j = 0; j < numSpheres; j++) {
-            /* DEBT(REG): EE moves the VU0 result through a3 before the FPU comparison. */
-            /* DEBT(REG): Keep bits in $7 for the VECTOR_LENGTH operands. */
-            register int bits __asm__("$7");
             float distance;
 #ifdef STORE_FADE_DISPLACEMENT
             RC_VEC3_SUB(delta, spheres[j].center, *points);
-            VECTOR_LENGTH(distance, bits, delta);
+            VECTOR_LENGTH(distance, delta);
 #else
-            POINT_DISTANCE(distance, bits, *points, spheres[j].center);
+            POINT_DISTANCE(distance, *points, spheres[j].center);
 #endif
             if (distance < spheres[j].radius) {
                 float depth = spheres[j].radius - distance;

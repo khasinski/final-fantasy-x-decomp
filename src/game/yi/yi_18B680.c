@@ -220,12 +220,8 @@ void func_0018BC00(void *dst_p, void *src_p, int n)
     src = (u32 *)src_p;
     for (i = 0; i < n; i++) {
         u32 c = *src;
-        /* DEBT(REG): unpinned, the red temporary gets $v0 and the blue one $v1 (the original has them the other
-         * way round); everything else about the three conversions falls out of v being volatile */
-        register u32 r __asm__("$3");
 
-        r = (c << 4) & 0xFF0;
-        v[0] = r;
+        v[0] = (c << 4) & 0xFF0;
         v[1] = (c >> 4) & 0xFF0;
         v[2] = (c >> 12) & 0xFF0;
         __asm__ volatile("lqc2     $vf4, 0(%0)\n"

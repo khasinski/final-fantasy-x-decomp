@@ -1,8 +1,6 @@
-#include "effect_vector_copy.h"
 #include "vu0.h"
 #include "particle_step.h"
-/* Shared 09053-family ppp object update loop (TU rank 17, 912 B, 211 containers).
- * Pure-C u_long128 (TI-mode) vector copies emit native lq/sq with zero inline asm instructions. */
+/* Shared 09053-family ppp object update loop (TU rank 17, 912 B, 211 containers). */
 
 #include "p8_overlay.h"
 
@@ -13,50 +11,28 @@ extern void fn_ovl_3fa0(P8List *, P8PObj *);
 extern void fn_ovl_40d0(P8List *);
 extern P8PObj *fn_ovl_4130(P8List *);
 
-
 static __inline__ void copy_vec(P8Vec *dst, const P8Vec *src)
 {
-    const u_long128 *sp = &src->q;
-    u_long128 *dp = &dst->q;
-    /* DEBT(ORDER): preserve the SDK vector copy boundary. */
-    __asm__ volatile("" : "+r"(sp) : "r"(dp));
-    copyEffectVector(dp, sp);
-    /* DEBT(ORDER): preserve the SDK vector copy boundary. */
-    __asm__("");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
 {
-    /* DEBT(REG): keep the manager in s5 across particle callbacks */
-    register P8PppMgr *mgr __asm__("$21") = manager;
     P8Mtx m;
     P8Mtx unit;
     P8Vec v;
     int count;
-    /* DEBT(REG): preserve the list head in s4 across traversal calls. */
-    register P8List *list __asm__("$20") = &mgr->list;
+    P8List *list = &manager->list;
     P8PObj *node;
-    /* DEBT(REG): reserve s6 for the unit matrix so &m.r[1] spills to 148(sp). */
-    register P8Mtx *punit __asm__("$22");
-    P8Vec *m1, *m2, *m3;
 
-    {
-        P8Node *t0 = mgr->list.links.iter.head;
-        count = 0;
-        /* DEBT(ORDER): Keep the count reset between loading the head and storing the cursor. */
-        __asm__("");
-        list->links.iter.cur = t0;
-    }
-    D_006A3924 = mgr;
+    count = 0;
+    list->links.iter.cur = manager->list.links.iter.head;
+    D_006A3924 = manager;
     if (arg1 != 0) {
         D_006A3BCC = arg1;
     }
     fn_ovl_2510(&D_006A3A70, &D_006A3970);
-    punit = &unit;
-    func_002DD128(punit);
-    m1 = &m.r[1];
-    m2 = &m.r[2];
-    m3 = &m.r[3];
+    func_002DD128(&unit);
 
     while ((node = fn_ovl_4130(list)) != 0) {
         if (node->flags & 0x8000) {
@@ -64,10 +40,6 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                 if (node->delay == 0) {
                     Slot80 *slot = (Slot80 *)node;
                     int ret;
-                    P8Vec *rm1;
-                    /* DEBT(REG): Keep rm2 in $17 to avoid a register copy during setup. */
-                    register P8Vec *rm2 __asm__("$17");
-                    P8Vec *rm3;
                     if (node->on_tick != 0) {
                         node->on_tick(node);
                     }
@@ -76,40 +48,28 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                     }
                     switch (node->mode) {
                     case 1:
-                        func_002DD3C0(&m, punit, &node->rot);
-                    set_m23:
-                        rm1 = &m.r[1];
-                        rm2 = &m.r[2];
-                        rm3 = &m.r[3];
+                        func_002DD3C0(&m, &unit, &node->rot);
                         break;
                     case 2:
                         copy_vec(&m.r[0], &node->basis.mtx[0]);
-                        /* DEBT(ORDER): Keep row pointers distinct from set_m23. */
-                        __asm__ volatile("" : "+r"(m2), "+g"(m1), "+r"(m3));
-                        rm1 = m1;
-                        copy_vec(rm1, &node->basis.mtx[1]);
-                        rm2 = m2;
-                        copy_vec(m2, &node->basis.mtx[2]);
-                        rm3 = m3;
-                        /* DEBT(ORDER): Keep rm3 live at this point to preserve instruction scheduling. */
-                        __asm__("" : "+r"(rm3));
-                        copy_vec(m3, &unit.r[3]);
+                        copy_vec(&m.r[1], &node->basis.mtx[1]);
+                        copy_vec(&m.r[2], &node->basis.mtx[2]);
+                        copy_vec(&m.r[3], &unit.r[3]);
                         break;
                     default:
-                        func_002DD1C8(&m, punit, node->rot.f[2]);
+                        func_002DD1C8(&m, &unit, node->rot.f[2]);
                         func_002DD270(&m, &m, node->rot.f[0]);
                         func_002DD318(&m, &m, node->rot.f[1]);
-                        /* DEBT(GOTO): cross-jump to shared m[1..3] setup tail with case 1 */
-                        goto set_m23;
+                        break;
                     }
                     func_002DCE08(&v, &m, &node->offset);
                     func_002DD998(&m.r[0], &m.r[0], node->scale.v.x);
-                    func_002DD998(rm1, rm1, node->scale.v.y);
-                    func_002DD998(rm2, rm2, node->scale.v.z);
+                    func_002DD998(&m.r[1], &m.r[1], node->scale.v.y);
+                    func_002DD998(&m.r[2], &m.r[2], node->scale.v.z);
                     m.r[3].f[0] = node->trans.v.x + v.f[0];
                     m.r[3].f[1] = node->trans.v.y + v.f[1];
                     m.r[3].f[2] = node->trans.v.z + v.f[2];
-                    func_002DD948(&node->position, rm3);
+                    func_002DD948(&node->position, &m.r[3]);
                     func_002DD0C0(&D_006A3930, &m);
                     if (node->slotCallbacks != 0) {
                         D_006A3BC8 = node->slotCallbacks;
@@ -118,14 +78,14 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                     func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
                     func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
                     if (!(node->flags & 0x4000)) {
-                        D_006A3924 = mgr;
+                        D_006A3924 = manager;
                         ret = func_00267FA0(slot, PARTICLE_STEP_CALLBACKS);
                     } else {
                         node->flags &= 0xBFFF;
                         ret = 1;
                     }
                     if (ret == 1) {
-                        D_006A3924 = mgr;
+                        D_006A3924 = manager;
                         func_00267530(slot);
                         node->flags &= 0x7FFF;
                         fn_ovl_3fa0(list, node);
@@ -133,7 +93,7 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                         func_00268610(slot, node->partCallbacks, node);
                     }
                     if (node->attachment != 0) {
-                        fn_ovl_30e0(node->attachment, rm3);
+                        fn_ovl_30e0(node->attachment, &m.r[3]);
                         fn_ovl_2f40(node->attachment);
                     }
                     node->frame++;

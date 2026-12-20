@@ -44,12 +44,8 @@ void func_002CEC08(void *a0, void *a1, void *a2) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
-    /* DEBT(REG): keep the position w store separate from the matrix diagonal in v0. */
-    register s32 _one3 __asm__("$3");
-
     UNIT_MAT(q);
-    _one3 = 0x3F800000;
-    pos->w = _one3;
+    pos->w = 0x3F800000;
     func_002DCE08(&q[3], &D_004F3FD0, pos);
     func_002DCE38(q, &D_004F4010, q);
     ctx->secondMatrix = 0;
@@ -61,12 +57,8 @@ void func_002CEC98(void *a0, void *a1, void *a2) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
-    /* DEBT(REG): keep the position w store separate from the matrix diagonal in v0. */
-    register s32 _one3 __asm__("$3");
-
     UNIT_MAT(q);
-    _one3 = 0x3F800000;
-    pos->w = _one3;
+    pos->w = 0x3F800000;
     func_002DCE08(&q[3], &D_004F3FD0, pos);
     func_002DCE38(q, &D_004F4010, q);
     ctx->matrix = q;
