@@ -18,11 +18,8 @@ extern float D_01B01790[4];
 extern u8 D_01B017A0[];
 extern s32 D_00313E48;
 
-#define VEC3_ADD(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
-#define VEC3_COPY(d, s) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)" : : "r"(d), "r"(s) : "memory")
+#define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
+#define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
 void func_001A2F50(int chr, int a1, float out1[4], float out2[4]);
 void func_001A3000(int chr, int a1, float out[4]);

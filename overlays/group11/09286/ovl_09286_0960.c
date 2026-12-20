@@ -83,11 +83,7 @@ int ovl_09286_0960(void)
     fn_ovl_3338(p + 0x163040, g_ovl_res, g_ovl_dat_0498);
     ctx->attachment = p + 0x163040;
 
-    __asm__ volatile("lq       $7, 0(%0)\n"
-                     "sq       $7, 0(%1)"
-                     :
-                     : "r"(&v), "r"(&state->vec00)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3_SRC_FIRST(&state->vec00, &v);
     state->w24 = val;
     state->w28 = idx;
     state->w20 = 0;

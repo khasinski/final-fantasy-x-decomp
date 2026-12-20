@@ -26,7 +26,7 @@ typedef struct {
 } State9435_1790;
 
 #define COPY_VEC4(dst, src) do { \
-    __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory"); \
+    MMI_COPY_LQ_A3_SRC(src); \
     MMI_COPY_SQ_A3(dst); \
 } while (0)
 

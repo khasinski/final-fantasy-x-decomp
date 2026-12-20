@@ -17,9 +17,7 @@ extern Chr *D_01B01460;
 extern u8 D_01B01470[];
 extern s32 D_00313E48;
 
-#define VEC3_ADD(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+#define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
 #define VEC3_SCALEF(d, a, kf, tmp) \
     __asm__ volatile("mfc1 %0, %3\n\tlqc2 $vf31, 0(%2)\n\tqmtc2 %0, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%1)" \

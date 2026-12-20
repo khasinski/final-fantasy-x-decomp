@@ -31,11 +31,7 @@ void func_01B01F38(P8Task *arg0) {
             func_01B01B58(blk->mode, pos);
         }
         func_01B04478(item->angles, pos, 0x80);
-        __asm__ volatile("lq       $7, 0(%0)\n"
-                         "sq       $7, 0(%1)"
-                         :
-                         : "r"(pos), "r"(item->moving.trans.f)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3_SRC_FIRST(item->moving.trans.f, pos);
 
         if (item->remaining == 0) {
             func_01B01E90(item, item->angles, blk->mode);

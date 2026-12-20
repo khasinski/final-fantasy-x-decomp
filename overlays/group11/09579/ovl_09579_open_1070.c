@@ -1,8 +1,8 @@
 #include "rcef_overlay.h"
 #include "externs.h"
+#include "vu0.h"
 
-#define VEC3_COPY(d, a) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)" : : "r"(d), "r"(a) : "memory")
+#define VEC3_COPY(d, a) RC_VEC4_COPY(d, a)
 
 
 

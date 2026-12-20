@@ -6,7 +6,7 @@
 static inline void copy_vec(void *src, void *dst)
 {
     /* DEBT(FAKE): Hand-scheduled quadword copy keeps the value in a3 until the paired sq. */
-    __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory");
+    MMI_COPY_LQ_A3_SRC(src);
     MMI_COPY_SQ_A3(dst);
 }
 

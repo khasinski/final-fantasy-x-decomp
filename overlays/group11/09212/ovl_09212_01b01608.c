@@ -5,9 +5,10 @@
 #include "p8_types.h"
 
 #include "ovl_resident.h"
-#define LQ_A3(src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory")
+#include "vu0.h"
+#define LQ_A3(src) MMI_COPY_LQ_A3_SRC(src)
 #define LQ_A3_2(dst, src) __asm__ volatile("lq $7, 0(%0)" : : "r"(src), "r"(dst) : "$7", "memory")
-#define SQ_A3(dst) __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory")
+#define SQ_A3(dst) MMI_COPY_SQ_A3(dst)
 
 static inline void copy_q(void *dst, const void *src)
 {

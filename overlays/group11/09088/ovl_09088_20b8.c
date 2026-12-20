@@ -70,11 +70,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                         func_002DD3C0(m00, m40p, e->rotation);
                         break;
                     case 2:
-                        __asm__ volatile("lq       $7, 0(%0)\n"
-                                         "sq       $7, 0(%1)"
-                                         :
-                                         : "r"(e->basisX), "r"(m00[0])
-                                         : "$7", "memory");
+                        MMI_COPY_VEC_A3_SRC_FIRST(m00[0], e->basisX);
                         copy_vec(m00[1], e->basisY);
                         copy_vec(m00[2], e->basisZ);
                         copy_vec(m00[3], m40[3]);

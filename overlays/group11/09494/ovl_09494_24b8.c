@@ -1,8 +1,9 @@
 #include "common.h"
 
 #include "vector_ops.h"
+#include "vu0.h"
 static inline void copy_vec_sp(void *dst, void *src) {
-    __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory");
+    MMI_COPY_LQ_A3_SRC(src);
     __asm__ volatile("sq $7, %0" : "=m"(*(u_long128 *)dst) : : "memory");
 }
 

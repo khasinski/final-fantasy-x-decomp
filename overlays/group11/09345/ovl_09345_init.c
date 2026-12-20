@@ -12,9 +12,7 @@ int func_002EFD78(void);
 
 void func_01B00A20(W3Task *t);
 
-#define VEC3_ADD(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+#define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
 #define VEC3_SCALE_BITS(d, s, bits) \
     __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2 %2, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \

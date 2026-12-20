@@ -22,7 +22,7 @@ typedef struct {
     s32 w97C;
 } State9435_1518;
 
-#define COPY_VEC4(dst, src) __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+#define COPY_VEC4(dst, src) MMI_COPY_VEC_A3(dst, src)
 #define COPY_VEC4_BOTH(dst, src) COPY_VEC4(dst, src)
 
 extern float D_01B00500[][4];

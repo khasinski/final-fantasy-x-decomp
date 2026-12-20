@@ -24,12 +24,9 @@ int func_002EFD78(void);
 void func_001A3000(int chr_id, int idx, float *out);
 void func_001A3568(float *out);
 
-#define VEC3_ADD(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+#define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
-#define VEC3_COPY(d, s) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)" : : "r"(d), "r"(s) : "memory")
+#define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
 void func_01B006F8(W3Task *t);
 void func_01B00740(W3Task *t);

@@ -4,9 +4,7 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-#define VEC3_ADD(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyz $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+#define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
 #define VEC4_SCALE(d, a, ki) \
     __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2.ni %2, $vf30\n\tvmulx.xyzw $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)" \

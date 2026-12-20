@@ -42,22 +42,10 @@ void func_01B08448(void)
     displacement[1] = 0.0f;
     displacement[2] += 20.0f;
     displacement[3] = 1.0f;
-    __asm__ volatile("lq       $7, 0(%0)\n"
-                     "sq       $7, 0(%1)"
-                     :
-                     : "r"(state + 0xCA0), "r"(state + 0xCB0)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3_SRC_FIRST(state + 0xCB0, state + 0xCA0);
     func_01B0C4C8(rotation, (float *)(state + 0xCB0), displacement);
     displacement[2] = 100.0f;
-    __asm__ volatile("lq       $7, 0(%0)\n"
-                     "sq       $7, 0(%1)"
-                     :
-                     : "r"(state + 0xCB0), "r"(state + 0xC70)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3_SRC_FIRST(state + 0xC70, state + 0xCB0);
     func_01B0C4C8(rotation, (float *)(state + 0xC70), displacement);
-    __asm__ volatile("lq       $7, 0(%0)\n"
-                     "sq       $7, 0(%1)"
-                     :
-                     : "r"(state + 0xC70), "r"(state + 0xC90)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3_SRC_FIRST(state + 0xC90, state + 0xC70);
 }

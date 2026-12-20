@@ -17,8 +17,7 @@ void func_01B01590(W3Task *t);
 void func_01B01608(W3Task *t);
 void func_01B01650(W3Task *t);
 
-#define VEC3_COPY(d, s) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)" : : "r"(d), "r"(s) : "memory")
+#define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
 void func_01B01018(W3Task *t)
 {

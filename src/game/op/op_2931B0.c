@@ -348,10 +348,6 @@ void func_00293740(void)
     }
 }
 
-#ifndef MMI_SQ_ZERO
-#define MMI_SQ_ZERO(off, p) __asm__ volatile("sq $0, " #off "(%0)" : : "r"(p) : "memory")
-#endif
-
 typedef struct OpHeapSeg {
     u8 *start;
     u8 *end;

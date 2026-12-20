@@ -1174,9 +1174,6 @@ void func_00298708(void) {
     }
 }
 
-#ifndef MMI_SQ_ZERO
-#define MMI_SQ_ZERO(off, p) __asm__ volatile("sq $0, " #off "(%0)" : : "r"(p) : "memory")
-#endif
 void func_00298740(s32 i) {
     Chr **handle;
     Chr *chr;

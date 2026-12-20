@@ -739,9 +739,6 @@ void func_00295C00(u16 i, u16 n) {
     }
 }
 
-#ifndef MMI_SQ_ZERO
-#define MMI_SQ_ZERO(off, p) __asm__ volatile("sq $0, " #off "(%0)" : : "r"(p) : "memory")
-#endif
 /* DEBT(ORDER): direct sq stores avoid materializing a zero quadword in v0. */
 void func_00295C50(ScriptSub *b) {
     __asm__ volatile("sq       $0, 0(%0)\n"

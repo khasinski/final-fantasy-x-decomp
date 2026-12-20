@@ -10,8 +10,7 @@ extern int D_01B01158;
 extern u8 D_01B01160[];
 extern s32 D_00313E48;
 
-#define VEC3_COPY(d, s) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)" : : "r"(d), "r"(s) : "memory")
+#define VEC3_COPY(d, s) RC_VEC4_COPY(d, s)
 
 float rcVec3fLength(Vec4 *v);
 #define VEC3_SCALE_L(d, a, ki) \
