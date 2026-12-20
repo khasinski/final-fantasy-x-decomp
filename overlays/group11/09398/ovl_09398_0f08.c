@@ -1,16 +1,7 @@
 #include "p8_character_path.h"
 #include "animated_particle_slot.h"
 #include "ovl_resident.h"
-
-typedef unsigned int qword __attribute__((mode(TI)));
-
-#define VEC_COPY(dst, src) { \
-    /* DEBT(REG): Keep a3 in $7 for the position lq/sq pair. */ \
-    register qword a3 __asm__("$7") = *(qword *)(src); \
-    *(qword *)(dst) = a3; \
-    /* DEBT(ORDER): Keep the vector copy ahead of the following updates. */ \
-    __asm__(""); \
-}
+#include "vu0.h"
 
 typedef struct {
     float x, y, z, w;
@@ -32,7 +23,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
     p = func_01B05CC0();
     if (p != 0) {
         func_01B05290(&p->animation, *func_01B04458(D_01B06490, 0));
-        VEC_COPY(&p->pos, &v0);
+        MMI_COPY_VEC_A3(&p->pos, &v0);
         {
             float r = func_002B3DB0(2.0f);
             float fx = p->pos[0];
@@ -62,7 +53,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
         p = func_01B05CC0();
         if (p != 0) {
             func_01B05290(&p->animation, *func_01B04458(D_01B06490, 1));
-            VEC_COPY(&p->pos, &v0);
+            MMI_COPY_VEC_A3(&p->pos, &v0);
             p->pos[0] += func_002B3DB0(2.0f);
             p->pos[1] -= 2.0f;
             p->pos[2] += func_002B3DB0(2.0f);

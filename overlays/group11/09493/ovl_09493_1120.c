@@ -1,4 +1,3 @@
-#include "effect_vector_copy.h"
 #include "common.h"
 #include "vu0.h"
 #include "ovl_resident.h"

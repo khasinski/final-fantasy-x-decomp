@@ -885,15 +885,7 @@ float func_00115E20(const Vec4 *a, const Vec4 *b)
 
 void func_00115E48(Vec4 *dst, const Vec4 *src, float scale)
 {
-    register u32 bits __asm__("$8"); /* DEBT(REG): bits in $8 holds the scalar bit pattern crossing between the host and vector arithmetic registers. */
-    __asm__ volatile("lqc2     $vf4, 0(%1)\n"
-                     "mfc1     %0, %2\n"
-                     "qmtc2.ni %0, $vf5\n"
-                     "vmulx.xyz $vf6, $vf4, $vf5x\n"
-                     "sqc2     $vf6, 0(%3)"
-                     : "=&r"(bits)
-                     : "r"(src), "f"(scale), "r"(dst)
-                     : "memory");
+    VU0_SCALE_XYZ(dst, src, scale);
 }
 
 void func_00115E60(u_long128 *dst, u_long128 *src)

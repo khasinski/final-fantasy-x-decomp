@@ -113,12 +113,7 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
         p = &((BattleFormationFull *)p)[formation].header;
     }
     if (chr != 0 && out != 0 && chr->params.f394 != 0xFF) {
-        u_long128 *src = (u_long128 *)chr->positionOverride;
-        register u_long128 tmp __asm__("$8"); /* DEBT(REG): copy the position quadword through t0 */
-        __asm__("" : "+r"(src)); /* DEBT(ORDER): form the override address before the quadword load */
-        tmp = *src;
-        *(u_long128 *)out = tmp;
-        __asm__(""); /* DEBT(ORDER): finish the override copy before returning */
+        MMI_COPY_VEC_T0(out, chr->positionOverride);
         return 0;
     }
     switch (type) {

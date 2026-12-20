@@ -901,9 +901,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         {
             float *sin_tbl;
             __asm__ volatile("lui %0, %%hi(eff_sin_t)" : "=r"(sin_tbl)); /* DEBT(FAKE): split eff_sin_t load around mode |= 4 */
-            __asm__("" : "+r"(b)); /* DEBT(ORDER): keep mode |= 4 between lui and addiu */
             b |= OPUS_SKIP_POSITION_UPDATE;
-            __asm__("" : : "r"(b)); /* DEBT(ORDER): emit mode |= 4 before addiu */
             __asm__ volatile("addiu %0, %0, %%lo(eff_sin_t)" : "+r"(sin_tbl)); /* DEBT(FAKE): complete eff_sin_t address */
             sub->flags.mode = b;
             f = sin_tbl[ang];

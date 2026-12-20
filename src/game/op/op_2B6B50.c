@@ -1325,7 +1325,6 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
         c4 += s1e0;
         {
             s32 c3 = st->drawnQuads;
-            __asm__("" : : "r"(c3), "r"(idx)); /* DEBT(TYPE): keep lb instead of lbu & order before addu */
             st->drawnTriangles = c4;
             idx--;
             {
@@ -2803,7 +2802,6 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *reqArg)
         OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
     }
     reqPtr = (u8 *)reqBuf;
-    __asm__("" : "+r"(reqBuf)); /* DEBT(ORDER): keep reqBuf in $s6 */
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
     {
         u32 mask = 0x0FFFFFC0;
@@ -2933,7 +2931,6 @@ next_prim:
             s32 c = D_006F2E60.submittedQuads;
             prim++;
             D_006F2E60.submittedQuads = c + count;
-            __asm__("");
         }
         OP_MD_DRAW_ONE8_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
         goto next_prim;
@@ -2999,7 +2996,7 @@ u8 *func_002C9B78(OmdH *omd, OpMdDrawReq *reqArg)
     u8 *vtxBuf;
     int spIdx;
     u32 fogVal;
-    register u32 r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    u32 r2;
     register u32 r3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register void *r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
 

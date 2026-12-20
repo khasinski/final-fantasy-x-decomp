@@ -1285,7 +1285,7 @@ typedef struct {
  * the caller to apply after adding the optional finish position. */
 static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
 {
-    register u32 a __asm__("$3"); /* DEBT(REG): Pass the angle bits to vf31 and receive the integer index in v1. */
+    u32 a;
     u32 k;
     float *tb;
     register u32 ix __asm__("$2"); /* DEBT(REG): Keep the sine and cosine addresses in v0 across the two loads. */

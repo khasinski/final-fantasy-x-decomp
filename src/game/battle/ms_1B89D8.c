@@ -487,20 +487,15 @@ int func_001B97B0(s16 *bits, int n) {
 void MsClearStatus(s32 id, s32 dead) {
     BtlChr *chr = MsGetChr(id);
     BattleChrParams *p = &chr->params;
-    register u8 *levels __asm__("$5") = (u8 *)p + offsetof(BattleChrParams, statLevels); /* DEBT(REG): keep the stat array in a1 while a0 addresses both masks. */
-    u8 *cursor;
     int i;
 
     p->statusFlags = 0;
-    cursor = (u8 *)p + offsetof(BattleChrParams, statusTurns[BTL_SLOW]);
-    for (i = BTL_TIMED_COUNT - 1; i >= 0; i--) {
-        *cursor-- = 0;
+    for (i = 0; i < BTL_TIMED_COUNT; i++) {
+        p->statusTurns[i] = 0;
     }
     p->statusFlags2 = 0;
-    __asm__("" : "+r"(levels)); /* DEBT(ORDER): form the last stat address after clearing the second status mask. */
-    cursor = levels + 5;
-    for (i = 5; i >= 0; i--) {
-        *cursor-- = 0;
+    for (i = 0; i < 6; i++) {
+        p->statLevels[i] = 0;
     }
     MsLimitStatusProcess(id, chr, 0);
     chr->params.statusFlags = (chr->params.statusFlags & 0xFFFE) | (dead & 1);

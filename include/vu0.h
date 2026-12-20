@@ -49,6 +49,19 @@
 /* 128-bit vector copy through $a3 ($7), matching Square's inline asm copy block. */
 #define MMI_COPY_VEC_A3(dst, src) \
     __asm__ volatile("lq $7, 0(%1)\n\tsq $7, 0(%0)" : : "r"(dst), "r"(src) : "$7", "memory")
+/* 128-bit vector copy through $t0 ($8), matching Square's inline asm copy block. */
+#define MMI_COPY_VEC_T0(dst, src) \
+    __asm__ volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory")
+/* Scale a 3D vector's xyz components by a float scalar on VU0 ($vf4..$vf6, $t0 scratch). */
+#define VU0_SCALE_XYZ(dst, src, scale) \
+    __asm__ volatile("lqc2     $vf4, 0(%0)\n\t" \
+                     "mfc1     $8, %1\n\t" \
+                     "qmtc2.ni $8, $vf5\n\t" \
+                     "vmulx.xyz $vf6, $vf4, $vf5x\n\t" \
+                     "sqc2     $vf6, 0(%2)" \
+                     : \
+                     : "r"(src), "f"(scale), "r"(dst) \
+                     : "$8", "memory")
 
 /* VU0 setup immediates built through $a3 ($7), as the inline asm blocks of the mesh renderers do:
  * the I register = 255.0f, and the 4096.0f, 4096.0f guard band in a vector register. */

@@ -99,8 +99,7 @@ u16 *func_002A2220(ScriptThread *th, u16 *instruction)
         break;
     case 0x5000:
         {
-            /* DEBT(REG): Retain the second bytecode offset in v1 while resolving the first. */
-            register s32 o2 __asm__("$3");
+            s32 o2;
             float *p1;
             float *p2;
             r2 = pc[1];

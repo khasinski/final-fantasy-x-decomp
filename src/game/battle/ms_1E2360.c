@@ -146,8 +146,7 @@ int MsLimitUp(int a, BtlChr *c, int b) {
         }
         b <<= (c->params.statusFlags2 >> 7) & 1;
         if ((c->params.abilityFlags[1] >> 3) & 1) {
-            /* DEBT(REG): retain the conversion result in v0 until the factor is loaded. */
-            register double v __asm__("v0");
+            double v;
             double k;
             MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
             b = 0;

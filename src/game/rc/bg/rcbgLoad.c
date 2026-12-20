@@ -92,7 +92,7 @@ void rcbgSceneChkSortLayer(W3Pool *t) {
             register int neg1 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
             int h;
             int tmp;
-            register int cond __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
+            int cond;
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             neg1 = -1;
             h = e->i08;
