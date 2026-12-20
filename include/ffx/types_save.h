@@ -249,11 +249,12 @@ typedef struct SaveData {
     /* 0x1EC */ AtelSaveVars eventVars;
     /* 0x11EC */ u8 x11EC[0x1000];
     /* 0x21EC */ SaveSphereGrid sphereGrid;
-    /* 0x350C */ u8 x350C[0x800]; /* func_001BE510; zero until late game */
+    /* 0x350C */ u8 guideExplored[4][0x200]; /* func_001BE510: 64x64 explored-cell bitmap for each guide map (rcbgGuide) */
     SaveMenu menu;
     SaveCommandPanel commandPanel;
     SaveParty party;
-    u8 pad3DCC[0x3ECC - 0x3DCC];
+    /* 0x3DCC */ u8 eventFlags[0x80]; /* MsGetSaveEventFlag: read as bytes and as a bitset */
+    /* 0x3E4C */ u8 x3E4C[0x80]; /* func_001BF420; zero in all sample saves */
     u16 itemIds[256];
     u8 itemCounts[256];
     SaveBattleHistory history;
