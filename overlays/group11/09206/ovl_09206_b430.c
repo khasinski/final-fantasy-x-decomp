@@ -20,14 +20,16 @@ s32 func_01B0B430(P9Vm *vm)
                 vm->state = P9_RUNNING;
             }
         }
-        goto run_tick; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
     case P9_WAIT_CALLBACK:
         vm->onWait(vm);
-    run_tick:
-        if (vm->onTick != 0) {
-            vm->onTick(vm);
-        }
         break;
+    default:
+        return 0;
+    }
+
+    if (vm->onTick != 0) {
+        vm->onTick(vm);
     }
 
     return 0;

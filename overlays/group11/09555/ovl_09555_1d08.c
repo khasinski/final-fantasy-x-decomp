@@ -6,11 +6,7 @@
 #include "externs.h"
 static inline void copy_vec(void *dst, void *src)
 {
-    __asm__ volatile("lq       $7, 0(%1)\n"
-                     "sq       $7, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "$7", "memory");
+    MMI_COPY_VEC_A3(dst, src);
 }
 
 typedef struct {
@@ -511,17 +507,15 @@ void func_01B02B90(void)
 
     if (w->w22F8 > 0) {
         w->w22F8--;
-        if (w->w22F8 > 0) {
-            goto run; /* DEBT(GOTO): preserve ee-gcc CFG */
+    }
+    if (w->w22F8 <= 0) {
+        if (w->trail.w228 <= 8) {
+            func_01B062A0();
+            return;
         }
+        w->trail.w228 -= 8;
     }
-    if (w->trail.w228 <= 8) {
-        func_01B062A0();
-        return;
-    }
-    w->trail.w228 -= 8;
 
-run:
     func_002DD128(mat);
     mat[2][2] = 0.04f;
     mat[1][1] = 0.04f;

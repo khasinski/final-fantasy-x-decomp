@@ -44,18 +44,16 @@ void ovl_09209_01b03008(P8Task *task)
 
     if (g->w629C > 0) {
         g->w629C--;
-        if (g->w629C > 0) {
-            goto active; /* DEBT(GOTO): preserve ee-gcc CFG */
+    }
+    if (g->w629C <= 0) {
+        if (g->sub6040.w228 >= 2) {
+            g->sub6040.w228 -= 2;
+        } else {
+            func_01B07368();
+            return;
         }
     }
-    if (g->sub6040.w228 >= 2) {
-        g->sub6040.w228 -= 2;
-    } else {
-        func_01B07368();
-        return;
-    }
 
-active:
     func_002DD128(mtx);
     mtx[2][2] = 0.03f;
     mtx[1][1] = 0.03f;

@@ -36,8 +36,7 @@ void func_01B05AB8(P8Task *task)
 {
     float m[4][4];
     float diff[4];
-    /* DEBT(REG): Preserve the flight in s0 across movement and draw callbacks. */
-    register Flight *s __asm__("$16") = task->arg.work;
+    Flight *s = task->arg.work;
     P9Vec *target;
     float len;
 
@@ -46,28 +45,13 @@ void func_01B05AB8(P8Task *task)
         return;
     }
     if (s->delay == 0) {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(diff), "r"(&s->pos)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(diff, &s->pos);
     } else {
         func_002DD020(diff, (float *)&s->pos, (float *)&s->vel);
     }
     target = &s->target;
     func_002DD038(diff, diff, (float *)target);
-    __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                     "vmul.xyz $vf1, $vf1, $vf1\n"
-                     "vaddy.x  $vf1, $vf1, $vf1y\n"
-                     "vaddz.x  $vf1, $vf1, $vf1z\n"
-                     "vsqrt    Q, $vf1x\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf1, $vf0, Q\n"
-                     "qmfc2.ni $7, $vf1\n"
-                     "mtc1     $7, %0"
-                     : "=f"(len)
-                     : "r"(diff)
-                     : "$7", "memory");
+    VU0_LENGTH_XYZ_A3(len, diff);
 
     if (len > s->speed) {
         if (s->delay == 0) {
@@ -86,11 +70,7 @@ void func_01B05AB8(P8Task *task)
             func_01B04F68(s, m, 1);
         }
     } else {
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)"
-                         :
-                         : "r"(&s->pos), "r"(target)
-                         : "$7", "memory");
+        MMI_COPY_VEC_A3(&s->pos, target);
         if (s->cbHit != 0) {
             s->cbHit(s);
         }
