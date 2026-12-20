@@ -128,7 +128,7 @@ void MsGetChrCenter(int id, int count, float *out) {
     int i;
 
     id &= 0xFF;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(out) : "memory");
+    MMI_SQ_ZERO(0, out);
     for (i = 0; i < count; i++, id++) {
         if (MsGetChr(id)->participation.bytes.active != 0) {
             MsGetChrBtlPos(id, pos);
@@ -194,7 +194,7 @@ int func_001B78B0(int id, int kind, int arg2, float f, float *out) {
 
     id &= 0xFF;
     c = MsGetChr(id);
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(sp0) : "memory");
+    MMI_SQ_ZERO(0, sp0);
     chr = c->chr;
     switch (kind) {
     case 1:
@@ -265,7 +265,7 @@ int MsGetChrInfo(int kind, int mask, int arg2, float *out) {
             int first;
             int i;
 
-            __asm__ volatile("sq $0, 0(%0)" : : "r"(out) : "memory");
+            MMI_SQ_ZERO(0, out);
             f = 0.0f;
             first = 1;
             for (i = 0; i < 31; i++) {

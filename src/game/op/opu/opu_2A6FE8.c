@@ -1343,7 +1343,7 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 3:
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->result.vectors[0].y = sub->params[0].xyz[1];
         pc += 2;
         op_et_weapon_effect_on(sub->characterId, sub->pos, th);
@@ -1740,14 +1740,14 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         break;
     }
     case 12:
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->result.words[0] = 0;
         th->result.words[1] = 0;
         func_002AB3F8((EncRayWork *)ENC_RAY_ADDRESS, th->result.values[0]);
         pc += 1;
         break;
     case 13:
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         th->result.vectors[0].x = 2048.0f;
         th->result.vectors[0].y = 2048.0f;
         func_002AB678(th, sub, (EncRayWork *)ENC_RAY_ADDRESS, sub->pos, th->pool.slots.workBuffer);
@@ -2217,7 +2217,7 @@ void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurfa
         float nacc;
         float cx, cy, x2, y1, y2;
         float sy, sx;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(vec) : "memory");
+        MMI_SQ_ZERO(0, vec);
         k = 0.0001220703125f;
         func_002B58B0(scr, mtx, vec);
         nacc = -acc;
@@ -2229,7 +2229,7 @@ void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurfa
         x2 = (float)(scr[0] - 0x7000) * k;
         func_002B58B0(scr, mtx, vec);
         x1 = (float)(scr[0] - 0x7000) * k;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(vec) : "memory");
+        MMI_SQ_ZERO(0, vec);
         vec[1] = acc;
         func_002B58B0(scr, mtx, vec);
         x2 = x2 - cx;
@@ -3413,7 +3413,7 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
             *(u_long128 *)thread->m80[3] = *(u_long128 *)thread->m40[3];
             __asm__("" :  : "r"(i)); /* DEBT(ORDER): restore translation before computing rotation */
             func_002B5978((float *)m40, p->pos, p->pos[3]);
-            __asm__ volatile("sq $0, 0x50(%0)" : : "r"(thread) : "memory");
+            MMI_SQ_ZERO(0x50, thread);
             i++;
             {
                 register float c256 __asm__("$f12") = 0.00390625f; /* DEBT(REG): keep 1/256 in $f12; otherwise loop.c hoists it to $f20 and grows frame to 336B */

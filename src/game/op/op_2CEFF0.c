@@ -218,7 +218,7 @@ void func_002CF388(u8 *addr, int n_, int tbp_, int flag)
                 i = n;
                 do {
                     u_long128 q;
-                    __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory");
+                    MMI_SQ_ZERO(0, p);
                     k = 0x10000003;
                     p->count.tag = k;
                     q = buf[1].ul128;
@@ -228,7 +228,7 @@ void func_002CF388(u8 *addr, int n_, int tbp_, int flag)
                     p->buffer.bitblt.destination = tbp;
                     q = buf[5].ul128;
                     p->image.ul128 = q;
-                    __asm__ volatile("sq $0, 0x40(%0)" : : "r"(p) : "memory");
+                    MMI_SQ_ZERO(0x40, p);
                     k = 0x30000040;
                     p->reference.tag = k;
                     ORD(p);
@@ -240,7 +240,7 @@ void func_002CF388(u8 *addr, int n_, int tbp_, int flag)
                 } while (--i != 0);
             }
         }
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory");
+        MMI_SQ_ZERO(0, p);
         k = 0x70000000;
         p->count.tag = k;
         {
@@ -610,7 +610,7 @@ void *func_002CFC70(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
 
         func_002DA928(cur + 0x10, cbp, 1, 0, 0, 0, 16, 16);
         tag = (*(u32 *)(0x60 + cur) & 0x7FFF) | 0x30000000;
-        __asm__ volatile("sq $0, 0x70(%0)" : : "r"(cur) : "memory");
+        MMI_SQ_ZERO(0x70, cur);
         *(u32 *)(cur + 0x70) = tag;
         *(u32 *)(cur + 0x74) = (u32)clut;
         cur += 0x80;
@@ -638,7 +638,7 @@ void *func_002CFC70(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
     }
     func_002B2B30(pkt, 1, a1, 0);
     cur += 0x80;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(pkt) : "memory");
+    MMI_SQ_ZERO(0, pkt);
     *(u32 *)pkt = 0x10000006;
     func_002B2B30(cur, 1, a1, 0);
     return cur + 0x10;

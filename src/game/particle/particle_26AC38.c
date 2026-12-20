@@ -119,7 +119,7 @@ void func_0026ADB0(char *a0, int *a1, char *a2) {
 
 void func_0026ADF8(char *a0, char *a1) {
     a0 += **(int **)(a1 + 0xC) + 0xA0;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(a0) : "memory");
+    MMI_SQ_ZERO(0, a0);
 }
 
 void func_0026AE18(char *a0, int *a1, char *a2) {
@@ -150,7 +150,7 @@ void func_0026AE18(char *a0, int *a1, char *a2) {
 
 void func_0026AE80(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(a0) : "memory");
+    MMI_SQ_ZERO(0, a0);
 }
 
 void func_0026AEA0(char *a0, int *a1, char *a2) {
@@ -181,7 +181,7 @@ void func_0026AEA0(char *a0, int *a1, char *a2) {
 
 void func_0026AF08(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(a0) : "memory");
+    MMI_SQ_ZERO(0, a0);
 }
 
 void func_0026AF28(char *a0, int *a1, char *a2) {

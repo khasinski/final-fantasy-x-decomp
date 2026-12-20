@@ -53,7 +53,7 @@ void func_002AC750(u16 id)
         x += (s32)tab;
         r = *(OpusPool **)x;
         base = r->slots.subs;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(z) : "memory");
+        MMI_SQ_ZERO(0, z);
     }
     if ((D_00764990.pauseMasks[0] & D_00764990.pauseMasks[1]) || Sg_GetCurExecFrames() == 0) {
         th->updatesPaused = 1;
@@ -1142,7 +1142,7 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     tp = sub->a8.p;
     g = &D_006F2CE0;
     w = (KeHazeArg *)th->scratch.bytes;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(w) : "memory");
+    MMI_SQ_ZERO(0, w);
     one = 1.0f;
     {
         register float *dst __asm__("$5") = w->color; /* DEBT(REG): Prepare the floating-point color destination in a1. */
@@ -1173,10 +1173,10 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     *(u_long128 *)w->pos = q;
     op_unit_m(th->result.values[0]);
     func_002B52C0(th, th, sub->params[0].xyz);
-    __asm__ volatile("sq $0, 0x40(%0)" : : "r"(th) : "memory");
+    MMI_SQ_ZERO(0x40, th);
     th->m40[0][2] = sub->params[1].w * k;
     func_002B5880(m40, &th->result.vectors[0], m40);
-    __asm__ volatile("sq $0, 0xB0(%0)" : : "r"(th) : "memory");
+    MMI_SQ_ZERO(0xB0, th);
     func_002B5880(&th->result.vectors[0], m80, m40);
     {
         u8 *v0p;

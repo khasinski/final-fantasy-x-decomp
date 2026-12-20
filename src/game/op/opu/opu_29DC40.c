@@ -833,7 +833,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             th->result.vectors[0].x = *p0;
             th->result.vectors[0].y = *p1;
             th->result.vectors[0].z = *p2;
-            __asm__ volatile("sq $0, 0x10(%0)" : : "r"(th) : "memory");
+            MMI_SQ_ZERO(0x10, th);
             m40 = th->m40;
             op_unit_m(m40[0]);
             op_rt_m_6(m40, m40, th->result.values[0], th->result.values[1], cmd->order);
@@ -1143,7 +1143,7 @@ u16 *func_002A0010(ScriptThread *th, u16 *pc)
         func_002B5348(th->result.values[0], th->result.values[0], th->m80, sub->params[1].xyz);
         idx = pc[1] & 0xF;
         operands = OPUS_FLOAT_AT(sub, offsetof(ScriptSub, params));
-        __asm__ volatile("sq $0, 0x90(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0x90, th);
         th->m80[1][2] = operands[idx];
         pc += 2;
         func_002B5880((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->m80[1]);
@@ -1225,7 +1225,7 @@ u16 *opu_v_2d(ScriptThread *th, u16 *pc)
         func_002B5318((Vec4 *)th->m80, (const Vec4 *)th->m80, (const Vec4 *)tgt->pos);
         func_002B56D8(th->m80, opus_local_get(th, tgt), th->m80);
         func_002B56D8(th->mC0, th->m2C0, th->m80);
-        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0x0, th);
         pc += 2;
         func_002B58B0((u_long128 *)th->result.words, (const Vec4 *)th->mC0, &th->result.vectors[0]);
         sub->pos[0] = (float)((projected[0] - 0x8000) >> 4) * sub->params[1].xyz[0] * 0.00390625f;

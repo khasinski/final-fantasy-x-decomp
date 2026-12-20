@@ -92,7 +92,7 @@ u16 *func_002A4540(ScriptThread *s2, u16 *s4)
     }
     flag = s2->flags & 0x400;
     if (flag) {
-        __asm__ volatile("sq $0, 0x10(%0)" : : "r"(s2) : "memory");
+        MMI_SQ_ZERO(0x10, s2);
         s0 = (u8 *)s2 + 0x40;
         func_002B6278(s0, (u8 *)s2 + 0x10, s2);
     } else {
@@ -1349,7 +1349,7 @@ void opus_get_bone_matrix(void *dst, Chr *chr, int bone)
         func_002B5880(d + 0x30, d, &sp);
     } else {
         Ch_ElemGetBaseMatrix(chr, bone, dst);
-        __asm__ volatile("sq $0, 0x40(%0)" : : "r"(d) : "memory");
+        MMI_SQ_ZERO(0x40, d);
     }
 }
 

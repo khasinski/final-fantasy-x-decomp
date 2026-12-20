@@ -85,7 +85,7 @@ void func_00294CD8(int id_, int chr_)
     {
         /* DEBT(REG): Keep the clear address separate from the thread pointer. */
         register u8 *z __asm__("$6") = &th->yieldTicks;
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(z) : "memory");
+        MMI_SQ_ZERO(0, z);
     }
     th->listIndex = chr;
     {

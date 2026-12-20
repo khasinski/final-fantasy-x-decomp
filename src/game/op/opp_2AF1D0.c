@@ -148,7 +148,7 @@ void func_002AF4B8(u16 *src)
     pkt->sprite.st1 = (u_long128)0x000000003F8000003F8000003F800000;
     pkt->sprite.xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
     pkt->sprite.restore = D_006F2CE0.tex1.quad;
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(pkt) : "memory");
+    MMI_SQ_ZERO(0x0, pkt);
     pkt->header.dma.tag = 0x7000000A;
     func_002F8660(0);
     func_002DA610(0, 0);
@@ -396,7 +396,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         i = 0x3F;
         do {
             OppMarker *marker = (OppMarker *)s0;
-            __asm__ volatile("sq $0, 0x100(%0)" : : "r"(o) : "memory");
+            MMI_SQ_ZERO(0x100, o);
             o->scratch.matrix[0][0] = t3->pos[0];
             o->scratch.matrix[0][1] = 0.0f;
             o->scratch.matrix[0][2] = t3->pos[2] + t3->params[0].w * sc;
@@ -829,14 +829,14 @@ void func_002B0400(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Scrip
     const s16 *p = args + 1;
     register s32 i __asm__("$19"); /* DEBT(REG): count point lights in s3 */
 
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(positions) : "memory");
-    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(positions) : "memory");
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(positions) : "memory");
-    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(positions) : "memory");
+    MMI_SQ_ZERO(0x0, colors);
+    MMI_SQ_ZERO(0x10, colors);
+    MMI_SQ_ZERO(0x20, colors);
+    MMI_SQ_ZERO(0x30, colors);
+    MMI_SQ_ZERO(0x0, positions);
+    MMI_SQ_ZERO(0x10, positions);
+    MMI_SQ_ZERO(0x20, positions);
+    MMI_SQ_ZERO(0x30, positions);
     scratchAddr = 0x70003F00;
     fp = 0;
     i = 3;
@@ -1124,14 +1124,14 @@ int func_002B0DC8(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, Script
     const s16 *p = args + 1;
     register s32 i __asm__("$19"); /* DEBT(REG): count point lights in s3 */
 
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(colors) : "memory");
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(positions) : "memory");
-    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(positions) : "memory");
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(positions) : "memory");
-    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(positions) : "memory");
+    MMI_SQ_ZERO(0x0, colors);
+    MMI_SQ_ZERO(0x10, colors);
+    MMI_SQ_ZERO(0x20, colors);
+    MMI_SQ_ZERO(0x30, colors);
+    MMI_SQ_ZERO(0x0, positions);
+    MMI_SQ_ZERO(0x10, positions);
+    MMI_SQ_ZERO(0x20, positions);
+    MMI_SQ_ZERO(0x30, positions);
     scratchAddr = 0x70003F00;
     fp = 0;
     i = 3;

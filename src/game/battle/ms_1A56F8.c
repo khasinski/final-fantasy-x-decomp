@@ -502,7 +502,7 @@ int MsCameraGet(int a, int b, int c)
 
                     *dst = *src;
                     dst->nlim = 0;
-                    __asm__ volatile("sq $0, 0(%0)" : : "r"(&dst->v70.q) : "memory");
+                    MMI_SQ_ZERO(0, &dst->v70.q);
                 }
             }
             return id;
@@ -1942,9 +1942,9 @@ void MsEffectCameraInit(void) {
     ms_effect_camera_flag = 0;
     D_00317128 = 1024.0f;
     D_0065FDF0 = 0;
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&D_0065FE10) : "memory");
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&D_0065FE00) : "memory");
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&D_0065FE20) : "memory");
+    MMI_SQ_ZERO(0x0, &D_0065FE10);
+    MMI_SQ_ZERO(0x0, &D_0065FE00);
+    MMI_SQ_ZERO(0x0, &D_0065FE20);
     D_0065FE20.f[1] = -1.0f;
 }
 

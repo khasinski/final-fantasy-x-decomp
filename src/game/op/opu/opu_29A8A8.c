@@ -1274,8 +1274,8 @@ u16 *opu_en_on(ScriptThread *th, u16 *pc)
     case 0xB000: {
         int i;
         func_002967E8(th, pc);
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
-        __asm__ volatile("sq $0, 0x10(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
+        MMI_SQ_ZERO(0x10, th);
         for (i = 0; i < eff->targetCount; i++) {
             th->result.targeted[eff->targets[i]] = 1;
         }

@@ -190,7 +190,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
         register int q __asm__("$3") = i / 16;
         i = q - 1;
     }
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(head) : "memory");
+    MMI_SQ_ZERO(0x0, head);
     *(u32 *)pkt = i + dmaEnd;
     func_002F8660(0);
     ((void (*)(int, int))func_002DA610)(0, 0);
@@ -546,7 +546,7 @@ INCLUDE_HASM("game/op/op_2B33F8", func_002B3E38);
 
 void func_002B3EA8(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
 {
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(fifo) : "memory");
+    MMI_SQ_ZERO(0, fifo);
     fifo->type = type;
     fifo->flags = flags;
     fifo->capacity = capacity;

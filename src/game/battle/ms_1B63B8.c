@@ -436,7 +436,7 @@ int MsSetChrDirTarget(int id, int a, int b, int c, int d, int e) {
             chr->f150[0] = dir;
             if (b == 0) {
                 float target;
-                __asm__ volatile("sq $0, 0(%0)" : : "r"(zero_pos) : "memory");
+                MMI_SQ_ZERO(0, zero_pos);
                 target = MsGetDirMode(id, chr, zero_pos, 0, 0, 0);
                 chr->f150[1] = MsNearRag(dir, target) - dir;
             }

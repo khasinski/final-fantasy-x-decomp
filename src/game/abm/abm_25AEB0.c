@@ -1232,10 +1232,10 @@ void func_0025D050(void)
     param.lightPositions = 0;
     param.lightColors = 0;
     param.localMatrix = modelMatrix;
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(placement) : "memory");
-    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(placement) : "memory");
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(placement) : "memory");
-    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(placement) : "memory");
+    MMI_SQ_ZERO(0x0, placement);
+    MMI_SQ_ZERO(0x10, placement);
+    MMI_SQ_ZERO(0x20, placement);
+    MMI_SQ_ZERO(0x30, placement);
     placementMatrix[15] = 1.0f;
     {
         GlobalWork *b = lpamng;
@@ -1257,10 +1257,10 @@ void func_0025D050(void)
                 u32 mask;
                 register AbmOffset *offs __asm__("$22"); /* DEBT(REG) */
                 s = obj->scale;
-                __asm__ volatile("sq $0, 0x0(%0)" : : "r"(modelMatrix) : "memory");
-                __asm__ volatile("sq $0, 0x10(%0)" : : "r"(modelMatrix) : "memory");
-                __asm__ volatile("sq $0, 0x20(%0)" : : "r"(modelMatrix) : "memory");
-                __asm__ volatile("sq $0, 0x30(%0)" : : "r"(modelMatrix) : "memory");
+                MMI_SQ_ZERO(0x0, modelMatrix);
+                MMI_SQ_ZERO(0x10, modelMatrix);
+                MMI_SQ_ZERO(0x20, modelMatrix);
+                MMI_SQ_ZERO(0x30, modelMatrix);
                 pos = &modelMatrix[12];
                 modelMatrix[10] = s;
                 modelMatrix[5] = s;
@@ -1360,18 +1360,18 @@ void func_0025D050(void)
                             placementMatrix[14] = fb;
                         }
                         s = obj->scale;
-                        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(modelMatrix) : "memory");
-                        __asm__ volatile("sq $0, 0x10(%0)" : : "r"(modelMatrix) : "memory");
-                        __asm__ volatile("sq $0, 0x20(%0)" : : "r"(modelMatrix) : "memory");
-                        __asm__ volatile("sq $0, 0x30(%0)" : : "r"(modelMatrix) : "memory");
+                        MMI_SQ_ZERO(0x0, modelMatrix);
+                        MMI_SQ_ZERO(0x10, modelMatrix);
+                        MMI_SQ_ZERO(0x20, modelMatrix);
+                        MMI_SQ_ZERO(0x30, modelMatrix);
                         modelMatrix[10] = s;
                         modelMatrix[5] = s;
                         modelMatrix[0] = s;
                         VU0_ABM_PACK_XYZ1(pos, rec);
-                        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(modelMatrix) : "memory");
-                        __asm__ volatile("sq $0, 0x10(%0)" : : "r"(modelMatrix) : "memory");
-                        __asm__ volatile("sq $0, 0x20(%0)" : : "r"(modelMatrix) : "memory");
-                        __asm__ volatile("sq $0, 0x30(%0)" : : "r"(modelMatrix) : "memory");
+                        MMI_SQ_ZERO(0x0, modelMatrix);
+                        MMI_SQ_ZERO(0x10, modelMatrix);
+                        MMI_SQ_ZERO(0x20, modelMatrix);
+                        MMI_SQ_ZERO(0x30, modelMatrix);
                         modelMatrix[10] = fc;
                         modelMatrix[5] = fc;
                         modelMatrix[0] = fc;

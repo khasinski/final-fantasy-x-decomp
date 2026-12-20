@@ -772,14 +772,14 @@ u16 *func_002A1A60(ScriptThread *th, u16 *pc)
 
                 list->writeCursor = next_cur;
                 entry = &list->entries[idx];
-                __asm__ volatile("sq $0, 0(%0)" : : "r"(entry) : "memory");
+                MMI_SQ_ZERO(0, entry);
                 {
                     s32 v = (s16)pc[1];
                     entry->control.state.commandDelay = 1;
                     entry->animation = 0;
                     entry->pc = (u8 *)pc + v;
                     /* SQ aligns down to clear the final quadword, including subIndex. */
-                    __asm__ volatile("sq $0, 0x4C(%0)" : : "r"(entry) : "memory");
+                    MMI_SQ_ZERO(0x4C, entry);
                     {
                         register u32 d __asm__("$3") = ((u32)orig_sub - (u32)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
                         entry->subIndex = d;
@@ -924,7 +924,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
     case 0x3000:
         yiRenderEnable(4);
         yiRenderDisable(1);
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(th) : "memory");
+        MMI_SQ_ZERO(0, th);
         func_00173720(th->result.values[0]);
         func_002A21A8(th->result.values[0]);
         return pc + 1;

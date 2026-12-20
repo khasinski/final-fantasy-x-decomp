@@ -32,7 +32,7 @@ void func_002A06A0(int id, float *out)
 {
     Chr *chr;
 
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(out) : "memory");
+    MMI_SQ_ZERO(0x0, out);
     chr = owu_chr_hd[id];
     if (chr != 0) {
         Ch_GetPos(chr, out, out + 1, out + 2);

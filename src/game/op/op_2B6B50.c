@@ -1385,7 +1385,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
     }
     reqPtr = (u8 *)reqBuf;
     __asm__("" : "+r"(reqBuf)); /* DEBT(ORDER): keep reqBuf in $s6 for 0x34/0x38 accesses */
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
     {
         u32 mask = 0x0FFFFFC0;
         void *points = reqBuf->geometry.tables.points;
@@ -1619,7 +1619,7 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
         spTab[spIdx] = spr + 0x1800;
     }
     reqBuf = func_002B73D8(omd, reqBuf, spr);
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 
@@ -1978,7 +1978,7 @@ u8 *func_002C0068(OmdH *omd, OpMdDrawReq *reqArg)
         OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, (u8 *)r5);
     }
     reqPtr = (u8 *)reqBuf;
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
 
     {
         void *vp0 = (void *)reqBuf->geometry.tables.points;
@@ -2174,7 +2174,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
             OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
         }
     }
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
 
     {
         u8 *vs = (void *)reqBuf->geometry.tables.points;
@@ -2531,7 +2531,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
         OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
     }
     reqPtr = (u8 *)reqBuf;
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
     {
         u32 pkt = (u32)reqBuf->packet + 0x3F;
         void *points = reqBuf->geometry.tables.points;
@@ -2802,7 +2802,7 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *reqArg)
         OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
     }
     reqPtr = (u8 *)reqBuf;
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
     {
         u32 mask = 0x0FFFFFC0;
         void *points = reqBuf->geometry.tables.points;
@@ -3026,7 +3026,7 @@ u8 *func_002C9B78(OmdH *omd, OpMdDrawReq *reqArg)
     }
     reqPtr = (u8 *)reqBuf;
 
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
     {
         void *vp;
         void *np;
@@ -3324,7 +3324,7 @@ u8 *func_002CBCC0(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegAr
         spTab[spIdx] = spr + 0x1800;
     }
     reqBuf = func_002B73D8(omd, reqBuf, spr);
-    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(spr2) : "memory");
+    MMI_SQ_ZERO(0x1E0, spr2);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
 

@@ -274,7 +274,7 @@ void func_002B22F8(s32 x0, s32 n)
         p = qb;
         for (j = 7; j >= 0; j--) {
             /* DEBT(REG): the tag words are rebuilt in $4 on every iteration (not hoisted) */
-            __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory");
+            MMI_SQ_ZERO(0, p);
             k0 = 0x10000004;
             *(u32 *)p = k0;
             __asm__(""); /* DEBT(ORDER) */
@@ -286,7 +286,7 @@ void func_002B22F8(s32 x0, s32 n)
             *(u16 *)(p + 0x24) = x;
             __asm__(""); /* DEBT(ORDER) */
             *(u_long128 *)(p + 0x40) = *(u_long128 *)(buf + 0x50);
-            __asm__ volatile("sq $0, 0x50(%0)" : : "r"(p) : "memory");
+            MMI_SQ_ZERO(0x50, p);
             k0 = 0x30000040;
             __asm__("");
             *(u32 *)(p + 0x50) = k0;
@@ -295,7 +295,7 @@ void func_002B22F8(s32 x0, s32 n)
             x += 4;
             p += 0x60;
         }
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory");
+        MMI_SQ_ZERO(0, p);
         {
             /* DEBT(ORDER): DMA channel kick of the original asm block: order preserved,
              * including its unused `li $3, 4` */
@@ -402,7 +402,7 @@ void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
         regs = 0xEEEE;
         q = buf + 0x110;
         for (j = 7; j >= 0; j--) {
-            __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+            MMI_SQ_ZERO(0, q);
             k = 0x10000004;
             *(u32 *)q = k;
             __asm__ volatile("" : "+r"(tag), "+r"(regs) :  : "memory"); /* DEBT(ORDER) */
@@ -414,7 +414,7 @@ void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
             *(u16 *)(q + 0x24) = x;
             __asm__(""); /* DEBT(ORDER) */
             *(u_long128 *)(q + 0x40) = *(u_long128 *)(buf + 0x50);
-            __asm__ volatile("sq $0, 0x50(%0)" : : "r"(q) : "memory");
+            MMI_SQ_ZERO(0x50, q);
             k = 0x30000030;
             *(u32 *)(q + 0x50) = k;
             __asm__(""); /* DEBT(ORDER) */
@@ -422,7 +422,7 @@ void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
             x += 4;
             q += 0x60;
         }
-        __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+        MMI_SQ_ZERO(0, q);
         {
             k = 0x70000000;
             *(u32 *)q = k;
@@ -597,7 +597,7 @@ static inline int init_ordered_packet(OpChain10 *pkt, int qwc, int prio)
     register int p __asm__("$3") = prio;
     /* DEBT(REG): The lower clamp updates the incoming priority in a2. */
     register int r_prio __asm__("$6") = prio;
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(pkt) : "memory");
+    MMI_SQ_ZERO(0x0, pkt);
     pkt->tag = (qwc - 1) | 0x20000000;
     /* DEBT(ORDER): Keep both priority copies live until the packet tag has been stored. */
     __asm__ volatile("" : "+r"(r_prio) : "r"(p));

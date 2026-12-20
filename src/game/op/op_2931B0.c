@@ -976,7 +976,7 @@ int op_3d_vol_pan_get(const float *pos, int vol, int *out_vol)
     float deg;
 
     func_002B5880((struct Vec4 *)v0, (const struct Vec4 *)D_004F3FD0, (const struct Vec4 *)pos);
-    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(vp) : "memory");
+    MMI_SQ_ZERO(0x10, vp);
     f = op_length_get(v0, v1) * s->volumeSlope + s->volumeIntercept;
     if (f > s->maxVolume) {
         f = s->maxVolume;

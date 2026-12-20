@@ -790,8 +790,8 @@ retry:
                     *(volatile float *)&scale->v.w = f025;
                     ((volatile AnimationNodeInit *)&m60.particle)->object = particle;
                     ((volatile AnimationNodeInit *)&m->particle)->parent = &D_01B00FB0;
-                    ((volatile AnimationNodeInit *)&m60.particle)->transform = transform;
-                    ((volatile AnimationNodeInit *)&m60.particle)->resource = (AnimationPrograms *)r_2;
+                    m60.particle.transform = transform;
+                    m60.particle.resource = (AnimationPrograms *)r_2;
                     m->particle.data = D_01B1EB50;
                     m->particle.index = r_3;
                 }

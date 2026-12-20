@@ -84,7 +84,7 @@ void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3)
 
     *(u64 *)(p + 0x10) = t10;
     *(u64 *)(p + 0x18) = t18;
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(p) : "memory");
+    MMI_SQ_ZERO(0x20, p);
     p[0x20] = a2;
     p[0x24] = a3;
     *(u64 *)(p + 0x28) = 0x42ULL;
@@ -114,7 +114,7 @@ void func_002B2FF0(s32 col, s32 a1, s32 a2)
     *(u64 *)(p + 0x00) = 0x70000007ULL;
     *(u64 *)(p + 0x10) = 0x60A3400000008001ULL;
     *(u64 *)(p + 0x18) = 0xE441EEULL;
-    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(p) : "memory");
+    MMI_SQ_ZERO(0x20, p);
     *(u64 *)(p + 0x28) = 0x42ULL;
     *(u64 *)(p + 0x30) = 0x3000DULL;
     *(u64 *)(p + 0x38) = 0x47ULL;

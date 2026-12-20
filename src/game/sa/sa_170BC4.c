@@ -97,7 +97,7 @@ INCLUDE_HASM("game/sa/sa_170BC4", func_00170FBC);
 
 void func_00170FF8(void *task)
 {
-    __asm__ volatile("sq $0, 0xB0(%0)" : : "r"(task) : "memory");
+    MMI_SQ_ZERO(0xB0, task);
 }
 
 INCLUDE_HASM("game/sa/sa_170BC4", func_00171004);

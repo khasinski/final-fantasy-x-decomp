@@ -1197,8 +1197,7 @@ int func_001C3578(BattleActionData *command, int mask, BtlDamageEntry *f) {
 int func_001C3688(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleActionData *act) {
     int r = 0;
     int mode = act->flags20 & 3;
-    if (((act->targeting >> 2) & 3) == 0) {
-        if (c->activeCommandSub != 0) goto end; /* DEBT(GOTO): an early return r gets folded to return 0 */
+    if (((act->targeting >> 2) & 3) == 0 && c->activeCommandSub == 0) {
         if (a != b && *(s8 *)&D_00319432 != 0 /* DEBT(TYPE): read as signed here */) {
             if (mode == 1) {
                 if ((c2->params.abilityFlags[0] >> 4) & 1) {
@@ -1214,7 +1213,6 @@ int func_001C3688(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleActionDat
             }
         }
     }
-end:
     return r;
 }
 

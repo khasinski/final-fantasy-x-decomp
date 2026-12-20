@@ -676,9 +676,9 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
 
     n = func_002B69A8(rx, ry, cx, cy, r, sx0, sy0, sx1, sy1);
     pp0 = &p0;
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(pp0) : "memory");
+    MMI_SQ_ZERO(0, pp0);
     __asm__("" : "+r"(pp0)); /* DEBT(ORDER): keep pp0 ($a0) for lq 0($a0) */
-    __asm__ volatile("sq $0, 0(%0)" : : "r"(&p1) : "memory");
+    MMI_SQ_ZERO(0, &p1);
     p0.x = rx[0];
     p0.z = ry[0];
     p1.x = rx[1];

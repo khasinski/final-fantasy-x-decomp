@@ -36,43 +36,44 @@ void func_01B072D0(P6Iter *arg)
         float scale;
         /* DEBT(REG): Keep random in $3 for the assignment from func_001ACEA0(). */
         register s32 random __asm__("$3");
-        if (st->cooldown-- != 0) goto draw; /* DEBT(GOTO): preserve ee-gcc CFG */
-        random = func_001ACEA0();
-        spawn.count = ((random >> 2) & 31) + 16;
-        st->cooldown = (random & 3) + 1;
-        spawn.ring = &st->ring;
-        func_01B07118(&spawn);
+        if (st->cooldown-- == 0) {
+            random = func_001ACEA0();
+            spawn.count = ((random >> 2) & 31) + 16;
+            st->cooldown = (random & 3) + 1;
+            spawn.ring = &st->ring;
+            func_01B07118(&spawn);
 
-        center = 0.99f;
-        scale = 0.1f;
-        for (k = 0; k < 2; k++) {
-            SpriteParticle *p = SpriteSegment(spawn.segments[k]);
-            for (i = 0; i < (s32)spawn.lengths[k]; i++, p++) {
-                float r;
-                /* DEBT(REG): Keep rnd in $3 for the assignment from func_001ACEA0(). */
-                register u32 rnd __asm__("$3");
-                p->anim.frame = 0;
-                p->anim.timer = 0;
-                r = func_001ACED8() - center;
-                rnd = func_001ACEA0();
-                p->anim.timer = rnd;
-                p->animationIndex = ((rnd & 3) == 0);
-                if (p->animationIndex) {
-                    p->c.color = 0x80808080;
-                    p->rot = 0;
-                    p->baseScale = ((r * scale + 0.05f) * 0.2f + 0.2f) * 0.6f;
-                } else {
-                    p->c.color = 0x40808080;
-                    p->rot = p->anim.timer;
-                    p->baseScale = ((r * 0.75f + 0.15f) * 0.2f + 0.2f) * 0.6f;
+            center = 0.99f;
+            scale = 0.1f;
+            for (k = 0; k < 2; k++) {
+                SpriteParticle *p = SpriteSegment(spawn.segments[k]);
+                for (i = 0; i < (s32)spawn.lengths[k]; i++, p++) {
+                    float r;
+                    /* DEBT(REG): Keep rnd in $3 for the assignment from func_001ACEA0(). */
+                    register u32 rnd __asm__("$3");
+                    p->anim.frame = 0;
+                    p->anim.timer = 0;
+                    r = func_001ACED8() - center;
+                    rnd = func_001ACEA0();
+                    p->anim.timer = rnd;
+                    p->animationIndex = ((rnd & 3) == 0);
+                    if (p->animationIndex) {
+                        p->c.color = 0x80808080;
+                        p->rot = 0;
+                        p->baseScale = ((r * scale + 0.05f) * 0.2f + 0.2f) * 0.6f;
+                    } else {
+                        p->c.color = 0x40808080;
+                        p->rot = p->anim.timer;
+                        p->baseScale = ((r * 0.75f + 0.15f) * 0.2f + 0.2f) * 0.6f;
+                    }
+                    p->growth = 0.0f;
+                    p->active = 1;
+                    p->vx = 2.0f - (func_001ACED8() - center) * 4.0f;
+                    p->vy = -(func_001ACED8() - center) * scale;
+                    p->vz = 2.0f - (func_001ACED8() - center) * 4.0f;
+                    func_002DD0B0(p->pos, st->v40);
+                    p->pos[1] -= 2.0f;
                 }
-                p->growth = 0.0f;
-                p->active = 1;
-                p->vx = 2.0f - (func_001ACED8() - center) * 4.0f;
-                p->vy = -(func_001ACED8() - center) * scale;
-                p->vz = 2.0f - (func_001ACED8() - center) * 4.0f;
-                func_002DD0B0(p->pos, st->v40);
-                p->pos[1] -= 2.0f;
             }
         }
     } else if (st->live == 0) {
@@ -81,7 +82,6 @@ void func_01B072D0(P6Iter *arg)
         return;
     }
 
-draw:
     /* DEBT(ORDER): Preserve the compiler-visible access in the assignment to ((SpriteDraw *)&spr)->flags. */
     ((volatile SpriteDraw *)&spr)->flags = 0x80;
     /* DEBT(ORDER): Preserve the compiler-visible access in the assignment to ((SpriteDraw *)&spr)->field18. */
