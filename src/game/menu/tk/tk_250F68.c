@@ -74,6 +74,8 @@ void func_00251090(void) {
 void func_00251098(void) {
 }
 
+/* Save checksum: CRC-16/CCITT (poly 0x1021, init 0xFFFF, inverted result) over SaveData with its checksum
+ * field cleared. The table loop stops at 254, so tab[255] stays zero; real memory card saves verify with it. */
 int func_002510A0(int n, u8 *p)
 {
     u16 tab[256];

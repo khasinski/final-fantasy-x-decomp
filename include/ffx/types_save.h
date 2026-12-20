@@ -271,7 +271,7 @@ typedef struct SaveSummary {
     u8 party[7];
     u8 pad0C[4];
     s32 seconds;
-    s32 w14;
+    s32 gil;
     u16 area;
     u16 checksum;
     u8 b1C;

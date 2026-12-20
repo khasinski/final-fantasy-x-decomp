@@ -196,7 +196,7 @@ int func_0023D268(SaveFile *file, SaveData *src, int arg2)
     }
     hdr->slot = arg2;
     hdr->seconds = body->playSeconds;
-    hdr->w14 = func_002424C8();
+    hdr->gil = func_002424C8();
     hdr->area = func_001487D0();
     hdr->b1C = 0;
     hdr->version = 1;
