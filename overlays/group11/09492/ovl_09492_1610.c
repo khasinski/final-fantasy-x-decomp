@@ -143,14 +143,14 @@ void func_01B01610(TargetMotion_09492 *motion)
                 vectors.offset[1] = 0.0f;
                 {
                     float *a0 = rotation;
-                    /* DEBT(ORDER): Prepare rotation before storing the homogeneous coordinate. */
-                    __asm__ volatile("" : "+r"(a0) : "r"(offset));
+                    /* DEBT(ORDER): Prepare rotation after offset[1]=0.0f before storing the homogeneous coordinate. */
+                    __asm__("" : "+r"(a0) : "r"(offset), "m"(vectors.offset[1]));
                     vectors.offset[3] = one;
                     {
                         float *a1 = approach;
                         vectors.offset[2] = 0.0f;
-                        /* DEBT(ORDER): Pass the offset after all its components are stored. */
-                        __asm__("" : "+r"(offset) :  : "memory");
+                        /* DEBT(ORDER): Keep a1 and offset ordered after all offset components are stored. */
+                        __asm__("" : "+r"(offset), "+r"(a1) :  : "memory");
                         func_01B06188(a0, a1, offset);
                     }
                 }
