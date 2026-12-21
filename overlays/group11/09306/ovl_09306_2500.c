@@ -68,7 +68,6 @@ extern void *D_01B005A0_b;
 extern u8 D_01B006D0[];
 extern u8 D_01B00700[];
 extern u8 D_01B00730[];
-extern u8 D_01B00988_c[];
 extern u8 D_01B00988_d[];
 extern u8 D_01B00988_e[];
 extern u8 D_01B009A8[];
@@ -151,9 +150,9 @@ typedef union {
 
 void func_01B02500(Arg2500 *a0)
 {
-    register s32 r6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register void *r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register void *r2 __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register s32 r6 __asm__("$6"); /* DEBT(REG): keeps arg/temp in a2 for func_01B042C0 delay-slot store and D_01B0FE1C load */
+    register void *r5 __asm__("$5"); /* DEBT(REG): keeps D_01B00A44/D_01B0FDF0 temps in a1 across case 10/11 */
+    register void *r2 __asm__("$2"); /* DEBT(REG): keeps temp/const values in v0 across case 0/11 */
     StackBuf st;
     Obj2500 *fp = a0->p04;
 
@@ -231,7 +230,7 @@ void func_01B02500(Arg2500 *a0)
 
     case 10:
     {
-        register float *vp __asm__("$23") = st.a.m1.f; /* DEBT(REG): pin to match ee-gcc allocation */
+        register float *vp __asm__("$23") = st.a.m1.f; /* DEBT(REG): keeps sp+16 vector base in s7 across case 10 */
         float z;
         func_001CE050(D_01B005A8, 0xB2);
         {
@@ -250,26 +249,26 @@ void func_01B02500(Arg2500 *a0)
         {
             float f04;
             void *p00;
-            register float f02 __asm__("$f2"); /* DEBT(REG): pin to match ee-gcc allocation */
+            register float f02 __asm__("$f2"); /* DEBT(REG): keeps 0.02f constant in $f2 before delay-slot swc1 */
             Msg4250 *mp;
             void *a0m;
             z = 0.0f;
             mp = &st.b.m2.m4250;
-            __asm__("" :  : "r"(mp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" :  : "r"(mp)); /* DEBT(ORDER): keeps mtc1 zero,$f0 ordered before addiu v0,sp,32 */
             f04 = st.a.m0.m42c0.f04;
             a0m = mp;
             p00 = st.a.m0.m42c0.p00;
             f02 = 0.02f;
-            __asm__ volatile("" : "+f"(f02), "+r"(a0m)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" : "+f"(f02), "+r"(a0m) :  : "memory"); /* DEBT(ORDER): keeps 0.02f load and a0=mp before st.a.m1.f stores */
             st.a.m1.f[0] = z;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__(""); /* DEBT(ORDER): orders swc1 $f0,16(sp) before swc1 $f1,20(sp) */
             st.a.m1.f[1] = f04;
 
             st.a.m1.f[3] = z;
             st.a.m1.f[2] = z;
             st.b.m2.m4250.a = p00;
             mp->b = (u8 *)vp;
-            __asm__("" :  : "f"(z), "r"(p00)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" :  : "f"(z), "r"(p00)); /* DEBT(ORDER): keeps mp->c store in func_01B04250 delay slot */
             mp->c = f02;
             func_01B04250(a0m);
         }
@@ -282,12 +281,10 @@ void func_01B02500(Arg2500 *a0)
         if (fp->timer >= 0x19) {
             Sub12B0 *s12b0 = &D_01B012B0;
             u32 h4;
-            register u32 h5 __asm__("$21"); /* DEBT(REG): pin to match ee-gcc allocation */
-            u32 h2;
-            register u32 h3 __asm__("$19"); /* DEBT(REG): pin to match ee-gcc allocation */
+            register u32 h5 __asm__("$21"); /* DEBT(REG): keeps 0x01B00000 hi base for D_01B01640 in s5 */
             Sub13A0 *s13a0;
             u8 *s11e0;
-            Sub0FB0 *s0fb0;
+            register Sub0FB0 *s0fb0 __asm__("$19"); /* DEBT(REG): keeps &D_01B00FB0 in s3 (prevents s3/s4 swap with s13a0) */
             u8 *s1640;
             void **s1;
             u32 hv0;
@@ -296,26 +293,23 @@ void func_01B02500(Arg2500 *a0)
             hv0 = 0x01B00000;
             s1 = st.b.m2.w;
             st.b.m2.w[0] = s12b0;
-            __asm__ volatile("" : "+r"(hv0) : "r"(s1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__ volatile("" : "+r"(hv0) : "r"(s1)); /* DEBT(ORDER): keeps s1=sp+32 and st.b.m2.w[0] ordered around lui v0,0x1b0 */
             v0 = (void *)(hv0 + 0x0988);
             h4 = 0x01B00000;
             h5 = 0x01B00000;
-            __asm__ volatile("" : "+r"(h4), "+r"(h5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            h2 = 0x01B00000;
-            h3 = 0x01B00000;
-            __asm__("" : "+r"(h2), "+r"(h3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" : "+r"(h4), "+r"(h5) : "r"(v0)); /* DEBT(ORDER): keeps addiu v0,2440 before D_01B013A0/D_01B01640 hi/lo split */
             s13a0 = (Sub13A0 *)(h4 + 0x13A0);
-            s11e0 = (u8 *)(h2 + 0x11E0);
-            s0fb0 = (Sub0FB0 *)(h3 + 0x0FB0);
+            s11e0 = D_01B011E0;
+            s0fb0 = &D_01B00FB0;
             s1640 = (u8 *)(h5 + 0x1640);
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__(""); /* DEBT(ORDER): keeps address setup before s1[1]=v0 and func_01B07648 */
             s1[1] = v0;
             func_01B07648(s1);
 
             {
                 u32 hd760;
                 void *d760;
-                register float f0 __asm__("$f0"); /* DEBT(REG): pin to match ee-gcc allocation */
+                register float f0 __asm__("$f0"); /* DEBT(REG): keeps 1.0f in $f0 across s12b0->f28/f20/f24 stores */
                 void **q;
                 float f1;
                 void **a0m;
@@ -323,23 +317,23 @@ void func_01B02500(Arg2500 *a0)
                 st.c.m3[0] = s13a0;
                 f0 = 1.0f;
                 q = st.c.m3;
-                __asm__ volatile("" : "+r"(hd760) : "r"(s12b0), "r"(q)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__ volatile("" : "+r"(hd760) : "r"(s12b0), "r"(q)); /* DEBT(ORDER): keeps 1.0f load before addiu v1,sp,48 and D_01B00760 lo */
                 d760 = (void *)(hd760 + 0x0760);
                 f1 = 0.15f;
                 q[2] = d760;
                 a0m = q;
-                __asm__ volatile("" : "+r"(a0m), "+f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__("" : "+r"(a0m), "+f"(f0) : "f"(f1), "m"(q[2])); /* DEBT(ORDER): keeps f1/q[2]/a0m setup before s12b0->f28 store */
                 s12b0->f28 = f0;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__(""); /* DEBT(ORDER): orders swc1 $f0,40(s0) before D_01B00988 load and f2C store */
                 {
-                    u8 *d988 = D_01B00988_c;
+                    u8 *d988 = D_01B00988;
                     s12b0->f2C = f1;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                    __asm__(""); /* DEBT(ORDER): orders swc1 $f1,44(s0) before st.c.m3[3..5] stores */
                     st.c.m3[3] = s11e0;
                     st.c.m3[4] = s0fb0;
                     st.c.m3[5] = s12b0;
                     s12b0->f20 = f0;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                    __asm__(""); /* DEBT(ORDER): orders swc1 $f0,32(s0) before swc1 $f0,36(s0) */
                     s12b0->f24 = f0;
                     q[1] = d988;
                     func_01B0AA78(a0m);
@@ -367,12 +361,12 @@ void func_01B02500(Arg2500 *a0)
                 u8 *d6d0;
                 r2 = D_01B005A0;
                 p0 = &D_01B01740[0];
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__(""); /* DEBT(ORDER): orders D_01B005A0/p0 loads before st.b.m2.w[0] store */
                 st.b.m2.w[0] = &p0[0];
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__(""); /* DEBT(ORDER): orders st.b.m2.w[0] before D_01B006D0 load */
                 d6d0 = D_01B006D0;
                 st.b.m2.w[4] = r2;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__(""); /* DEBT(ORDER): orders st.b.m2.w[4] before D_01B00988_d load */
                 s1[1] = D_01B00988_d;
                 st.b.m2.w[2] = s13a0;
                 s1[3] = d6d0;
@@ -384,7 +378,7 @@ void func_01B02500(Arg2500 *a0)
                 func_01B0D1A8(s1);
 
                 {
-                    register void *rb2 __asm__("$4"); /* DEBT(REG): pin to match ee-gcc allocation */
+                    register void *rb2 __asm__("$4"); /* DEBT(REG): keeps D_01B00988_e in a0 before move a0,s1 */
                     r2 = D_01B005A0_b;
                     rb2 = D_01B00988_e;
                     s1[1] = rb2;
