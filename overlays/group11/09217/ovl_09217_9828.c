@@ -24,6 +24,16 @@ typedef struct {
 } List7B20;
 
 typedef struct {
+    u8 pad00[0x20];
+    float f20, f24, f28, f2C;
+} VecObj9828;
+
+typedef struct {
+    u8 pad00[0x30];
+    float f30, f34, f38;
+} Node7A30;
+
+typedef struct {
     u8 pad00[3];
     u8 b03;
     u8 pad04[3];
@@ -71,12 +81,14 @@ extern void func_01B12F58(void *);
 extern void func_01B137C8(void *);
 extern void func_01B14820(void *);
 
+static __inline__ void call_14820(void *p) { void *m = p; func_01B14820(&m); }
+
 void ovl_09217_9828(OvlCtx9828 *ctx)
 {
-    register u32 ha0 __asm__("$4");
-    register u32 ha1 __asm__("$5");
-    register u32 hv1_a __asm__("$3");
-    register u32 k160 __asm__("$2");
+    register u32 ha0 __asm__("$4"); /* DEBT(REG): keep $a0 for split base/loop-bound/flag temps across case 20/21 */
+    register u32 ha1 __asm__("$5"); /* DEBT(REG): keep $a1 for split base/flag temps across case 20/21 */
+    register u32 hv1_a __asm__("$3"); /* DEBT(REG): keep $v1 for split 0x01B00000 bases across case 20/21 */
+    register u32 k160 __asm__("$2"); /* DEBT(REG): keep $v0 for stride 0xA0 and split bases in case 20/21 */
     OvlObj9828 *obj = ctx->obj;
     union {
         u32 w[16];
@@ -87,7 +99,6 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
             u32 m2[6];
         } s;
     } msg;
-    void *m40;
     s32 i;
 
     switch (obj->state) {
@@ -137,10 +148,10 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         msg.w[1] = (u32)D_01B00AD8;
         func_01B0EC58(&msg);
 
-        *(float *)(p81e0 + 0x20) = 1.0f;
-        *(float *)(p81e0 + 0x24) = 1.0f;
-        *(float *)(p81e0 + 0x28) = 1.0f;
-        *(float *)(p81e0 + 0x2C) = 0.3f;
+        ((VecObj9828 *)p81e0)->f20 = 1.0f;
+        ((VecObj9828 *)p81e0)->f24 = 1.0f;
+        ((VecObj9828 *)p81e0)->f28 = 1.0f;
+        ((VecObj9828 *)p81e0)->f2C = 0.3f;
 
         msg.w[0] = (u32)p82d0;
         msg.w[1] = (u32)D_01B00AD8;
@@ -182,20 +193,20 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         u8 *p7a30;
         u8 *p80a0;
         List7B20 *list;
-        register s32 j __asm__("$17"); /* DEBT(REG): pin to match ee-gcc register allocation */
+        register s32 j __asm__("$17"); /* DEBT(REG): keep loop counter in $s1 over p7a30 ($s2) / p7910 ($s3) */
         if (obj->timer < 20) {
             break;
         }
         {
             u32 hv0 = 0x01B00000;
-            register u32 ha2 __asm__("$6") = 0x01B00000;
+            register u32 ha2 __asm__("$6") = 0x01B00000; /* DEBT(REG): keep D_01B07910 high half in $a2 */
             u32 hv1;
             ha1 = 0x01B00000;
             ha0 = 0x01B10000;
-            __asm__ volatile("" : "+r"(hv0), "+r"(ha2), "+r"(ha1), "+r"(ha0));
+            __asm__ volatile("" : "+r"(hv0), "+r"(ha2), "+r"(ha1), "+r"(ha0)); /* DEBT(ORDER): keep 4 lui bases before addiu s6,v0,2848 */
             p0b20 = (u8 *)(hv0 + 0x0B20);
             hv1 = 0x01B00000;
-            __asm__ volatile("" : "+r"(hv1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__ volatile("" : "+r"(hv1)); /* DEBT(ORDER): keep lui v1 before addiu s3/s2/s4/s5 */
             p7910 = (u8 *)(ha2 + 0x7910);
             p7a30 = (u8 *)(ha1 + 0x7A30);
             p80a0 = (u8 *)(ha0 - 0x7F60);
@@ -231,31 +242,31 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                         float f2 = 15.0f;
                         u32 hv0_a = 0x01B10000;
                         float f0 = 1.0f;
-                        register float f1 __asm__("$f1");
+                        register float f1 __asm__("$f1"); /* DEBT(REG): keep 6.0f in $f1 (local-alloc assigns $f0 due to shorter live range than f0) */
                         u32 hv1;
                         u32 v1_6a0;
                         u32 v0_8060;
-                        __asm__("" : "+r"(hv0_a) : "f"(f2));
+                        __asm__("" : "+r"(hv0_a) : "f"(f2)); /* DEBT(ORDER): keep lui v0,0x1b1 after 15.0f mtc1 */
                         k160 = hv0_a - 0x7E70;
                         f1 = 6.0f;
                         hv1 = 0x01B00000;
-                        __asm__ volatile("" : "+r"(hv1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        *(float *)(p7a30 + 0x30) = f2;
+                        __asm__ volatile("" : "+r"(hv1)); /* DEBT(ORDER): keep lui v1,0x1b0 before swc1 f2,48(s2) and addiu 1696 after */
+                        ((Node7A30 *)p7a30)->f30 = f2;
                         v1_6a0 = hv1 + 0x06A0;
-                        *(float *)(p7a30 + 0x34) = f0;
+                        ((Node7A30 *)p7a30)->f34 = f0;
                         ha0 = (u32)&msg;
-                        *(float *)(p7a30 + 0x38) = f1;
+                        ((Node7A30 *)p7a30)->f38 = f1;
                         msg.w[3] = k160;
                         k160 = 0x01B10000;
-                        __asm__("" : "+r"(k160));
+                        __asm__("" : "+r"(k160)); /* DEBT(ORDER): keep lui v0,0x1b1 before sw s3,0(sp) and addiu -32672 after */
                         v0_8060 = k160 - 0x7FA0;
                         msg.w[0] = (u32)p7910;
-                        __asm__ volatile("" : "+f"(f0), "+f"(f1));
+                        __asm__ volatile("" : "+f"(f0), "+f"(f1)); /* DEBT(ORDER): keep f0/f1 ref counts above f2 so f2 allocates $f2 */
                         msg.w[2] = (u32)p7a30;
                         msg.w[1] = (u32)D_01B00AD8;
                         p7a30 += 0x50;
                         msg.w[4] = (u32)p0b20;
-                        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                        __asm__(""); /* DEBT(ORDER): keep sw s6,16(sp) before sw v1,20(sp) and delay-slot sw v0,24(sp) */
                         msg.w[5] = v1_6a0;
                         msg.w[6] = v0_8060;
                         func_01B0A598((void *)ha0);
@@ -281,7 +292,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                 u32 ad8;
                 u8 *p90e8;
                 ha0 = 0x01B10000;
-                __asm__("" : "+r"(ha0));
+                __asm__("" : "+r"(ha0)); /* DEBT(ORDER): keep lui a0,0x1b1 before lw a2,1680(v1) */
                 d690 = *(u32 *)(hv1_a + 0x0690);
                 ad8 = (u32)D_01B00AD8;
                 p90e8 = (u8 *)(ha0 - 0x6F18);
@@ -292,13 +303,13 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                     void *a0p;
                     hv1_a = (u32)D_01B008B0;
                     ha1 = 1;
-                    __asm__ volatile("" : "+r"(hv0_2));
+                    __asm__ volatile("" : "+r"(hv0_2)); /* DEBT(ORDER): keep lui v0,0x1b1 before addiu v1/li a1 and addiu v0,-32368 after */
                     v0_8190 = hv0_2 - 0x7E70;
                     msg.w[2] = hv1_a;
                     a0p = &msg;
                     msg.w[3] = v0_8190;
                     msg.w[4] = d690;
-                    __asm__("" : "+r"(ha1));
+                    __asm__("" : "+r"(ha1)); /* DEBT(ORDER): keep sw a1,20(sp) after sw a2,16(sp) */
                     msg.w[5] = ha1;
                     msg.w[0] = (u32)p90e8;
                     func_01B12F58(a0p);
@@ -327,7 +338,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
             u32 hv1 = 0x01B00000;
             List7B20 *l0;
             k160 = 0x01B00000;
-            __asm__ volatile("" : "+r"(hv1), "+r"(k160));
+            __asm__ volatile("" : "+r"(hv1), "+r"(k160)); /* DEBT(ORDER): keep lui v1/v0 before addiu 31520/1776 (prevent D_01B07B20+1312 folding) */
             l0 = (List7B20 *)(hv1 + 0x7B20);
             p6f0 = (u8 *)(k160 + 0x06F0);
             cnt = l0->count;
@@ -337,12 +348,12 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
             float f20;
             u8 *p8db0;
             u32 *p1;
-            register u32 *p2 __asm__("$21");
+            register u32 *p2 __asm__("$21"); /* DEBT(REG): keep msg.s.m2 in $s5 over s3/s4/s6 */
             ha1 = 0x01B10000;
             f20 = 1.0f;
-            __asm__("" : "+r"(ha1));
+            __asm__("" : "+r"(ha1)); /* DEBT(ORDER): keep lui a1,0x1b1 before 1.0f mtc1 and addiu s8,-29264 after */
             p8db0 = (u8 *)(ha1 - 0x7250);
-            __asm__("" :  : "r"(j)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" :  : "r"(j)); /* DEBT(ORDER): keep move s4,zero in blez delay slot before p1/p2 setup */
             p1 = msg.s.m1;
             p2 = msg.s.m2;
             do {
@@ -366,25 +377,25 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                             u32 hv0;
                             void *a0p;
                             hv1_a = 0x01B00000;
-                            __asm__("" : "+f"(f0), "+r"(hv1_a));
+                            __asm__("" : "+f"(f0), "+r"(hv1_a)); /* DEBT(ORDER): keep lui v1 after 1.3f mtc1 and before sw s1,32(sp) */
                             msg.s.m2[0] = (u32)s1;
                             hv1_a = hv1_a + 0x0AD8;
-                            __asm__("");
-                            *(float *)(s0 + 0x2C) = f0;
+                            __asm__(""); /* DEBT(ORDER): keep addiu v1,2776 before swc1 f0,44(s0) */
+                            ((VecObj9828 *)s0)->f2C = f0;
                             hv0 = 0x01B00000;
-                            __asm__ volatile("" : "+r"(hv0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                            __asm__ volatile("" : "+r"(hv0)); /* DEBT(ORDER): keep lui v0 before sw s0,52(sp) and addiu v0,2224 after */
                             msg.s.m2[5] = (u32)s0;
                             k160 = hv0 + 0x08B0;
                             p2[1] = hv1_a;
                             a0p = p2;
-                            *(float *)(s0 + 0x20) = f20;
+                            ((VecObj9828 *)s0)->f20 = f20;
                             hv1_a = 0x01B00000;
-                            *(float *)(s0 + 0x24) = f20;
-                            __asm__ volatile("" : "+r"(a0p), "+r"(hv1_a));
+                            ((VecObj9828 *)s0)->f24 = f20;
+                            __asm__ volatile("" : "+r"(a0p), "+r"(hv1_a)); /* DEBT(ORDER): keep lui v1 before swc1 f20,36(s0) and addiu 2176 after */
                             hv1_a = hv1_a + 0x0880;
-                            *(float *)(s0 + 0x28) = f20;
+                            ((VecObj9828 *)s0)->f28 = f20;
                             p2[2] = k160;
-                            __asm__("" :  : "m"(s1[0x14C]));
+                            __asm__("" :  : "m"(s1[0x14C])); /* DEBT(ORDER): keep swc1 f20,40(s0) and sw v0,8(s5) before sw s2,44(sp) */
                             msg.s.m2[3] = (u32)s2;
                             p2[4] = hv1_a;
                             func_01B11668(a0p);
@@ -398,16 +409,16 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                             hv1_a = 1;
                             a0p = p1;
                             s1[0x14C] = (u8)hv1_a;
-                            __asm__("" : "+r"(a0p) : "r"(d5ba4), "m"(s1[0x14C]));
+                            __asm__("" : "+r"(a0p) : "r"(d5ba4), "m"(s1[0x14C])); /* DEBT(ORDER): keep lw a1,D_01B15BA4 and sb v1,332(s1) before msg stores */
                             msg.s.m1[2] = (u32)s1;
                             k160 = (u32)D_01B00AF8;
-                            __asm__("");
+                            __asm__(""); /* DEBT(ORDER): keep lui/addiu D_01B00AF8 before sw a1,28(sp) */
                             msg.s.m1[3] = d5ba4;
                             msg.s.m1[0] = (u32)p8db0;
                             v1_5b78 = (u32)D_01B15B78;
                             p1[1] = k160;
                             k1_b = 1;
-                            __asm__("" : "+r"(v1_5b78), "+r"(k1_b) : "m"(p1[1])); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                            __asm__("" : "+r"(v1_5b78), "+r"(k1_b) : "m"(p1[1])); /* DEBT(ORDER): keep sw v0,4(s3) before li v0,1 and delay-slot sw v0,20(s3) */
                             p1[4] = v1_5b78;
                             p1[5] = k1_b;
                             func_01B137C8(a0p);
@@ -418,7 +429,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                             List7B20 *l1;
                             ha0 = 1;
                             k160 = 0x01B00000;
-                            __asm__("" : "+r"(k160));
+                            __asm__("" : "+r"(k160)); /* DEBT(ORDER): keep lui v0,0x1b0 before sb a0,0(s6) and avoid extern lo_sum temp reg */
                             *p6f0 = (u8)ha0;
                             l1 = (List7B20 *)(k160 + 0x7B20);
                             cnt = l1->count;
@@ -426,7 +437,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                     } else {
                         List7B20 *l2;
                         hv1_a = 0x01B00000;
-                        __asm__("" : "+r"(hv1_a));
+                        __asm__("" : "+r"(hv1_a)); /* DEBT(ORDER): avoid extern lo_sum temp reg and prevent tail-merge with if-branch */
                         l2 = (List7B20 *)(hv1_a + 0x7B20);
                         cnt = l2->count;
                     }
@@ -438,7 +449,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         {
             u32 hv0 = 0x01B00000;
             Data6A0 *p6a0;
-            __asm__("" : "+r"(hv0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__("" : "+r"(hv0)); /* DEBT(ORDER): keep lui v0 before 0.8f mtc1 and coalesce addiu v0,v0,1696 */
             p6a0 = (Data6A0 *)(hv0 + 0x06A0);
             if (p6a0->f24 < 0.8f) {
                 float v = p6a0->f24 * 1.2f;
@@ -456,20 +467,20 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         float f1 = 1.0f;
         Data6A0 *p6a0;
         s32 st31;
-        __asm__ volatile("" : "+r"(ha1) : "f"(f1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        __asm__ volatile("" : "+r"(ha1) : "f"(f1)); /* DEBT(ORDER): keep lui a1,0x1b0 before 1.0f mtc1 so case 30/31 share section base */
         p6a0 = (Data6A0 *)(ha1 + 0x06A0);
         st31 = 31;
         obj->f1C = (float)p6a0->b03;
         obj->f20 = (float)p6a0->b07;
         obj->f24 = f1;
         obj->state = st31;
-        goto case31_body; /* DEBT(GOTO): preserve ee-gcc CFG */
+        goto case31_body; /* DEBT(GOTO): share section base lui a1,0x1b0 across case 30/31 fallthrough */
 
     case 31:
         ha1 = 0x01B00000;
     case31_body: {
         Data6A0 *p6a0_31;
-        __asm__("" : "+r"(ha1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+        __asm__("" : "+r"(ha1)); /* DEBT(ORDER): keep addiu v1,a1,1696 in bc1t delay slot */
         p6a0_31 = (Data6A0 *)(ha1 + 0x06A0);
         if (obj->f24 != 0.0f) {
             obj->f24 -= 0.15f;
@@ -488,8 +499,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
     case 10000:
         if (MsEffectCheckMotion(D_01B006F8) != 0) {
             MsEffectEndMotion(D_01B006F8, 0);
-            m40 = ctx->w00;
-            func_01B14820(&m40);
+            call_14820(ctx->w00);
         }
         break;
     }
