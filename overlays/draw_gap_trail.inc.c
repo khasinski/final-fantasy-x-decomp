@@ -295,10 +295,10 @@ main:
                     *((volatile u32 *)&faces->colors[2]) = centerColor;
                     pc += 2;
                     *((volatile u32 *)&faces->colors[0]) = centerColor;
-                    *((volatile u32 *)&faces->secondColors[3]) = edgeColor;
-                    *((volatile u32 *)&faces->secondColors[1]) = edgeColor;
-                    *((u32 *)&faces->colors[3]) = edgeColor;
-                    *((u32 *)&faces->colors[1]) = edgeColor;
+                    faces->secondColors[3] = edgeColor;
+                    faces->secondColors[1] = edgeColor;
+                    faces->colors[3] = edgeColor;
+                    faces->colors[1] = edgeColor;
                     *((s16 *)&gp->pc) = pc;
                     faces++;
                 }
@@ -494,11 +494,11 @@ last:
             vp = (Matrix *)viewPtr;
             dp = drawPtr;
             asm volatile("" : "+r"(vp), "+r"(dp)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-            *((void * volatile *)&draw.light) = vp;
-            *((void * volatile *)&draw.projection[3]) = wp;
-            *((void * volatile *)&draw.packet) = pkt;
-            draw.projection[2] = wp;
             draw.projection[1] = wp;
+            draw.projection[2] = wp;
+            draw.projection[3] = wp;
+            draw.light = vp;
+            draw.packet = pkt;
             {
                 void *ret = op1_md_draw(hp, dp);
                 u32 e3, e4 asm("$4"), e5 asm("$5"), e6 asm("$6");
