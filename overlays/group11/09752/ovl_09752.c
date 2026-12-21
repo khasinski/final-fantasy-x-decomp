@@ -298,8 +298,7 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
     MdlSub *sub;
     float *src;
     float *q;
-    /* DEBT(REG): preserve the inner vertex countdown in s0 across calls. */
-    register int n __asm__("$16");
+    int n;
     int tmp;
     float len;
 
@@ -309,68 +308,34 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
         q = e->q;
         n = sub->n;
         src = (float *)((u8 *)sub + sub->off);
-        __asm__ volatile(
-            "lqc2 $vf28, 0x00(%1)\n"
-            "lqc2 $vf29, 0x10(%1)\n"
-            "lqc2 $vf30, 0x20(%1)\n"
-            "lqc2 $vf31, 0x30(%1)\n"
-            "lqc2 $vf24, 0x00(%2)\n"
-            "lqc2 $vf25, 0x10(%2)\n"
-            "lqc2 $vf26, 0x20(%2)\n"
-            "lqc2 $vf27, 0x30(%2)\n"
-            "vmulax.xyzw ACC, $vf28, $vf24x\n"
-            "vmadday.xyzw ACC, $vf29, $vf24y\n"
-            "vmaddaz.xyzw ACC, $vf30, $vf24z\n"
-            "vmaddw.xyzw $vf24, $vf31, $vf24w\n"
-            "vmulax.xyzw ACC, $vf28, $vf25x\n"
-            "vmadday.xyzw ACC, $vf29, $vf25y\n"
-            "vmaddaz.xyzw ACC, $vf30, $vf25z\n"
-            "vmaddw.xyzw $vf25, $vf31, $vf25w\n"
-            "vmulax.xyzw ACC, $vf28, $vf26x\n"
-            "vmadday.xyzw ACC, $vf29, $vf26y\n"
-            "vmaddaz.xyzw ACC, $vf30, $vf26z\n"
-            "vmaddw.xyzw $vf26, $vf31, $vf26w\n"
-            "vmulax.xyzw ACC, $vf28, $vf27x\n"
-            "vmadday.xyzw ACC, $vf29, $vf27y\n"
-            "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-            "vmaddw.xyzw $vf27, $vf31, $vf27w\n"
-            "sqc2 $vf24, 0x00(%0)\n"
-            "sqc2 $vf25, 0x10(%0)\n"
-            "sqc2 $vf26, 0x20(%0)\n"
-            "sqc2 $vf27, 0x30(%0)\n"
-            : : "r"(w), "r"(mtx), "r"(q) : "memory");
+        VU0_ABM_MUL_MATRIX(w, mtx, q);
         for (n--; n != -1; n--) {
-            __asm__ volatile("lqc2 $vf27, 0x00(%0)" : : "r"(src) : "memory");
-            __asm__ volatile("lqc2 $vf28, 0x00(%0)" : : "r"(w) : "memory");
-            __asm__ volatile("lqc2 $vf29, 0x10(%0)" : : "r"(w) : "memory");
-            __asm__ volatile("lqc2 $vf30, 0x20(%0)" : : "r"(w) : "memory");
-            __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(w) : "memory");
-            __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf27x");
-            __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf27y");
-            __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf27z");
-            __asm__ volatile("vmaddw.xyzw $vf26, $vf31, $vf0w");
-            __asm__ volatile("sqc2 $vf26, 0x00(%0)" : : "r"(w + 16) : "memory");
+            VU0_ABM_APPLY_POINT(w + 16, w, src);
             func_002DD038(w + 20, w + 16, ref);
-            __asm__ volatile("lqc2 $vf10, 0x00(%0)" : : "r"(w + 20) : "memory");
-            __asm__ volatile("vadd.xyz $vf8, $vf0, $vf10");
-            __asm__ volatile("vmul.xyz $vf10, $vf10, $vf10");
-            __asm__ volatile("vmove.xyz $vf9, $vf10");
-            __asm__ volatile("vaddx.y $vf9, $vf9, $vf9x");
-            __asm__ volatile("vaddy.z $vf9, $vf9, $vf9y");
-            __asm__ volatile(".word 0x4B0903BD");
-            __asm__ volatile("vwaitq");
-            __asm__ volatile("vaddq.x $vf10, $vf0, Q");
-            __asm__ volatile("qmfc2 %0, $vf10" : "=r"(tmp));
-            __asm__ volatile(".word 0x4A6A03BC");
-            __asm__ volatile("vwaitq");
-            __asm__ volatile("vmulq.xyz $vf9, $vf8, Q");
-            __asm__ volatile("sqc2 $vf9, 0x00(%0)" : : "r"(w + 24) : "memory");
+            __asm__ volatile(
+                "lqc2 $vf10, 0x00(%1)\n"
+                "vadd.xyz $vf8, $vf0, $vf10\n"
+                "vmul.xyz $vf10, $vf10, $vf10\n"
+                "vmove.xyz $vf9, $vf10\n"
+                "vaddx.y $vf9, $vf9, $vf9x\n"
+                "vaddy.z $vf9, $vf9, $vf9y\n"
+                ".word 0x4B0903BD\n"
+                "vwaitq\n"
+                "vaddq.x $vf10, $vf0, Q\n"
+                "qmfc2 %0, $vf10\n"
+                ".word 0x4A6A03BC\n"
+                "vwaitq\n"
+                "vmulq.xyz $vf9, $vf8, Q\n"
+                "sqc2 $vf9, 0x00(%2)"
+                : "=&r"(tmp) : "r"(w + 20), "r"(w + 24) : "memory");
             __asm__("mtc1 %1, %0" : "=f"(len) : "r"(tmp));
             w[28] = len;
-            __asm__ volatile("qmtc2 %0, $vf9" : : "r"(k0));
-            __asm__ volatile("lqc2 $vf10, 0x00(%0)" : : "r"(w + 24) : "memory");
-            __asm__ volatile("vmulx.xyz $vf10, $vf10, $vf9x");
-            __asm__ volatile("sqc2 $vf10, 0x00(%0)" : : "r"(w + 24) : "memory");
+            __asm__ volatile(
+                "qmtc2 %0, $vf9\n"
+                "lqc2 $vf10, 0x00(%1)\n"
+                "vmulx.xyz $vf10, $vf10, $vf9x\n"
+                "sqc2 $vf10, 0x00(%2)"
+                : : "r"(k0), "r"(w + 24), "r"(w + 24) : "memory");
             func_002DCFF8(w + 16, w + 24, w + 20, k1);
             src += 4;
             func_002DD020(out, w + 16, ref);
