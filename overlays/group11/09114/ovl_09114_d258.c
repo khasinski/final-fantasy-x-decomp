@@ -469,7 +469,7 @@ retry:
             rot->v.y = 0;
             *(volatile s32 *)&rot->v.x = -0x1800;
             *(volatile s32 *)&rot->v.z = 0;
-            ((volatile Msg_m70 *)&m60.m70)->p0 = t23;
+            ((volatile Msg_m70 *)&m60.m70)->p0 = t23; /* DEBT(FAKE): volatile cast steers store order */
             m->p.p4 = f70;
             func_01B17A08(m);
             {
@@ -568,7 +568,7 @@ retry:
             scale = pos + 1;
             *(volatile float *)&pos->v.w = 1.0f;
             m60.p.p0 = scale;
-            ((volatile Msg_p_09114_d258 *)&m->p)->p4 = &D_01B00F70;
+            ((volatile Msg_p_09114_d258 *)&m->p)->p4 = &D_01B00F70; /* DEBT(FAKE): volatile cast steers store order */
             pos->v.y -= 3.0f;
             func_01B17A08(m);
             {
@@ -595,8 +595,8 @@ retry:
             (&m->particle)->index = 1;
             func_01B1C790(&m->particle);
             {
-                struct Oef2Hdr *res30 = *(struct Oef2Hdr *volatile *)&D_01B00960;
-                ((volatile ResourceNodeInit *)&m->resource)->parent = &D_01B00F70;
+                struct Oef2Hdr *res30 = *(struct Oef2Hdr *volatile *)&D_01B00960; /* DEBT(FAKE): volatile read steers load order */
+                ((volatile ResourceNodeInit *)&m->resource)->parent = &D_01B00F70; /* DEBT(FAKE): volatile cast steers store order */
                 m60.resource.source = xf;
                 effect = &D_01B0AB50[1];
                 m->resource.target = D_01B00CA0;
@@ -657,8 +657,8 @@ retry:
                 *(volatile float *)&p4a30->target.r = r_f1_1;
                 *(volatile float *)&p4a30->target.a = f128;
                 m60.color.transition = p4a30;
-                ((volatile ColorTransitionMessage *)&command->color)->step = step;
-                ((volatile ColorTransitionMessage *)&command->color)->repetitions = 1;
+                ((volatile ColorTransitionMessage *)&command->color)->step = step; /* DEBT(FAKE): volatile cast steers store order */
+                ((volatile ColorTransitionMessage *)&command->color)->repetitions = 1; /* DEBT(FAKE): volatile cast steers store order */
                 *(volatile float *)&p4a30->current.b = r_f0;
                 *(volatile float *)&p4a30->current.g = r_f0;
                 *(volatile float *)&p4a30->current.a = f128;
@@ -721,8 +721,8 @@ retry:
                 r_6 = (s32)&D_01B05210_g05[3];
                 *(volatile float *)&p50f0->v.z = r_f20;
                 *(volatile float *)&p50f0->v.w = 0.05f;
-                ((volatile ComponentTransformInit *)&m60.component)->position = p50c0;
-                ((volatile ComponentTransformInit *)&m60.component)->componentData = (void *)r_6;
+                ((volatile ComponentTransformInit *)&m60.component)->position = p50c0; /* DEBT(FAKE): volatile cast steers store order */
+                ((volatile ComponentTransformInit *)&m60.component)->componentData = (void *)r_6; /* DEBT(FAKE): volatile cast steers store order */
             }
             {
                 u8 *rot = D_01B00D00;
@@ -789,7 +789,7 @@ retry:
                     r_3 = 2;
                     *(volatile float *)&scale->v.w = f025;
                     m60.particle.object = particle;
-                    ((volatile AnimationNodeInit *)&m->particle)->parent = &D_01B00FB0;
+                    ((volatile AnimationNodeInit *)&m->particle)->parent = &D_01B00FB0; /* DEBT(FAKE): volatile cast steers store order */
                     m60.particle.transform = transform;
                     m60.particle.resource = (AnimationPrograms *)r_2;
                     m->particle.data = D_01B1EB50;
@@ -1026,7 +1026,7 @@ retry:
                 AnimationNodeInit *msg = &m60.particle;
                 int idx7 = 7;
                 *(volatile u8 *)&transform->state = 1;
-                ((volatile AnimationNodeInit *)&m60.particle)->resource = D_01B1EB7C;
+                ((volatile AnimationNodeInit *)&m60.particle)->resource = D_01B1EB7C; /* DEBT(FAKE): volatile cast steers store order */
                 m60.particle.transform = transform;
                 msg->data = eb50;
                 m->particle.index = idx7;
@@ -1373,8 +1373,8 @@ retry:
                 *(volatile float *)&p4a30->target.r = black;
                 *(volatile float *)&p4a30->target.a = f128;
                 m60.color.transition = p4a30;
-                ((volatile ColorTransitionMessage *)&command->color)->step = 1.0f / 30.0f;
-                ((volatile ColorTransitionMessage *)&command->color)->repetitions = one;
+                ((volatile ColorTransitionMessage *)&command->color)->step = 1.0f / 30.0f; /* DEBT(FAKE): volatile cast steers store order */
+                ((volatile ColorTransitionMessage *)&command->color)->repetitions = one; /* DEBT(FAKE): volatile cast steers store order */
                 *(volatile float *)&p4a30->current.b = r_f0;
                 *(volatile float *)&p4a30->current.g = r_f0;
                 *(volatile float *)&p4a30->current.a = f128;
@@ -1616,7 +1616,7 @@ retry:
             func_01B1C790(message);
             {
                 ResourceNodeInit *message = &m60.resource;
-                r_6 = (s32)*(struct Oef2Hdr *volatile *)&D_01B00960;
+                r_6 = (s32)*(struct Oef2Hdr *volatile *)&D_01B00960; /* DEBT(FAKE): volatile read steers load order */
                 r_5 = 4;
                 r_17_1 = &D_01B0AB50[4];
                 *(void *volatile *)&message->parent = &D_01B00F70;

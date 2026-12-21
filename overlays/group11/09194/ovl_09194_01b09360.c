@@ -180,7 +180,7 @@ void func_01B09360(void *node, void *unused)
     *((volatile float *) (&c1[2])) = f1_255;
     *((volatile float *) (&dc1[3])) = f2_div;
     *((volatile float *) (&v40[3])) = f0_1;
-    ((volatile TrailPrim *)prim_v1)->pc = (s32)n_a2;
+    ((volatile TrailPrim *)prim_v1)->pc = (s32)n_a2; /* DEBT(FAKE): volatile cast steers store order */
     *((volatile float *) (&c0[0])) = 0.0f;
     *((volatile float *) (&c0[1])) = 0.0f;
     *((volatile float *) (&c0[2])) = f1_255;

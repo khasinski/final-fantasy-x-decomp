@@ -56,8 +56,8 @@ void func_01B02188(u8 *s1)
     u8 *p350;
     void *res;
     u8 *volatile effect;
-    u8 *volatile p550;
-    u8 *volatile p2b0;
+    u8 *volatile p550; /* DEBT(FAKE): volatile keeps local pointer on stack */
+    u8 *volatile p2b0; /* DEBT(FAKE): volatile keeps local pointer on stack */
 
     {
         r2_4_1 = p;

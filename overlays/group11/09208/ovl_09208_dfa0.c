@@ -498,13 +498,13 @@ dispatch:
         D_01B0B9D8.state = 0xA;
         object->state = 0xAU;
         object->stateFrames = 0;
-        goto dispatch;
+        goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     }
     case 0xA:
         frame = object->stateFrames;
         if (frame >= 0xF) {
             func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00848, 5, 0));
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0xB:
@@ -539,7 +539,7 @@ dispatch:
             /* DEBT(FAKE): The index is dead after the call. A dummy output prevents
                GCC from merging the program 5 and program 8 call sequences. */
             asm("" : "+m"(command.particle.idx));
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0xC:
@@ -594,7 +594,7 @@ dispatch:
                 message->particle.idx = r3;
             }
             func_01B1BF88(&message->particle);
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0xD:
@@ -651,7 +651,7 @@ dispatch:
             }
             func_01B1BF88(&message->particle);
             object->state = 0x14U;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x14:
@@ -665,7 +665,7 @@ dispatch:
             r3 = 0x96;
 
             ((CompanionController *)r4)->state = r3;
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0x16:
@@ -709,7 +709,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x49) {
             object->state = 0x1EU;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x1E:
@@ -763,7 +763,7 @@ dispatch:
                 *(volatile float *)&scaleNode3->v.x = 1.0f;
                 *(volatile float *)&scaleNode3->v.y = 1.0f;
                 *(volatile float *)&scaleNode3->v.z = 1.0f;
-                ((volatile P6LinkArg *)&message->component)->ringParent = &D_01B00CF0;
+                ((volatile P6LinkArg *)&message->component)->ringParent = &D_01B00CF0; /* DEBT(FAKE): volatile cast steers store order */
                 ((P6LinkArg *)&message->component)->parent = parent;
                 command.component.n0 = &translation0->node;
             }
@@ -812,7 +812,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0xF) {
             object->state = 0x28U;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x28: {
@@ -849,7 +849,7 @@ dispatch:
             r3 = 0xC8;
 
             ((CompanionController *)r4)->state = r3;
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0x2A:
@@ -859,7 +859,7 @@ dispatch:
             r3 = 0x32;
 
             ((CharacterController *)r4)->state = r3;
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0x2B:
@@ -877,7 +877,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x78) {
             object->state = 0x32U;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x32:
@@ -901,7 +901,7 @@ dispatch:
             func_01B1BF88(&message->particle);
             {
                 ResourceNodeInit *message = &command.resource;
-                struct Oef2Hdr *resource = *(struct Oef2Hdr *volatile *)&D_01B00848;
+                struct Oef2Hdr *resource = *(struct Oef2Hdr *volatile *)&D_01B00848; /* DEBT(FAKE): volatile read steers load order */
                 int index = 2;
                 void *source;
                 r17 = &D_01B0B8C0[2];
@@ -955,7 +955,7 @@ dispatch:
             }
             {
                 ResourceNodeInit *message = &command.resource;
-                struct Oef2Hdr *resource = *(struct Oef2Hdr *volatile *)&D_01B00848;
+                struct Oef2Hdr *resource = *(struct Oef2Hdr *volatile *)&D_01B00848; /* DEBT(FAKE): volatile read steers load order */
                 r5 = 5;
                 r17 = &D_01B0B8C0[4];
                 /* DEBT(FAKE): Create a dummy a0 live range across address calculations. */
@@ -973,7 +973,7 @@ dispatch:
             command.countdown.frames = 0;
             command.countdown.object = &D_01B0B8C0[4];
             func_01B1B6E0(&command.countdown);
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0x35: {
@@ -987,7 +987,7 @@ dispatch:
             m88 = particleTransform4;
             func_01B19000(&m88);
             object->state = 0x3CU;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         frame = object->stateFrames;
         break;
@@ -1009,7 +1009,7 @@ dispatch:
         prepareParticleProgram(&command.particle, &message->particle, particleObject3, particleTransform3, 0);
         func_01B1BF88(&message->particle);
         {
-            r6 = *(struct Oef2Hdr *volatile *)&D_01B00848;
+            r6 = *(struct Oef2Hdr *volatile *)&D_01B00848; /* DEBT(FAKE): volatile read steers load order */
             r5 = 3;
             r17 = &D_01B0B8C0[3];
             /* DEBT(ORDER): Store the parent before the transform and target pointers. */
@@ -1044,7 +1044,7 @@ dispatch:
             object->stateFrames = 0;
             object->state = (u32)(object->state + 1);
         }
-        goto check3F;
+        goto check3F; /* DEBT(GOTO): skip redundant reload on fallthrough to case 0x3F */
     case 0x3F:
         frame = object->stateFrames;
     check3F:
@@ -1058,7 +1058,7 @@ dispatch:
             message->color.step = step;
             message->color.repetitions = 1;
             func_01B128F8(&message->color);
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0x40:
@@ -1070,7 +1070,7 @@ dispatch:
                 func_002DD0B0(source7240->position, saved);
             }
             object->state = 0x46U;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x46:
@@ -1120,7 +1120,7 @@ dispatch:
             func_01B11EE0(&mD0);
             mD4 = linked1;
             func_01B11D90(&mD4);
-            goto advanceState;
+            goto advanceState; /* DEBT(GOTO): tail-merged state increment; plain object->state++ likely original */
         }
         break;
     case 0x48:
@@ -1157,7 +1157,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x32) {
             object->state = 0x2710U;
-            goto dispatch;
+            goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x2710:

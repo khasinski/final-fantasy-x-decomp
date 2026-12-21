@@ -340,7 +340,7 @@ void func_01B0CE38(EffectUpdate *update)
                 n = p7240->count;
                 for (j = 0; j < n; j++) {
                     if (id == ((Entry7240 *)((u8 *)p7240 + j * 0x290))->id) {
-                        goto next_i;
+                        goto next_i; /* goto: search hit: continue outer loop from inner scan */
                     }
                 }
                 switch (func_001B4E18(id)) {

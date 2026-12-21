@@ -21,7 +21,7 @@ loop:
             break;
         }
         *(u32 *)(s + 0x18) = 10000;
-        goto loop;
+        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     case 10000: {
         void *p = arg->f0;
         func_01B0E408(&p);

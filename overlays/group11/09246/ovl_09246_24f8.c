@@ -548,7 +548,7 @@ retry:
                                 __asm__ volatile("" : "+r"(a2_p));
                                 t0_p = D_01B0CB7C;
                                 __asm__("" :  : "r"(a3_1), "l"(xf), "r"(r4));
-                                r4 = (u32)*(P6Obj150 *volatile *)&stk.u.part.transform;
+                                r4 = (u32)*(P6Obj150 *volatile *)&stk.u.part.transform; /* DEBT(FAKE): volatile stack read steers load order */
                                 v0_1 = 1;
                                 ((P6Obj150 *)r4)->order = v0_1;
                                 stk.u.part.obj = v1_b;
@@ -613,7 +613,7 @@ retry:
         func_01B041E8(&stk.u);
         if (stk.u.control.value) {
             effect->state = 10000;
-            goto retry;
+            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 10000:

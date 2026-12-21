@@ -96,7 +96,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
         p->angularVelocity = 0.0f;
         p->scale = (func_002B3DF8(0.4f) + 1.0f) * 0.006f;
         {
-            volatile BounceParticle *fade = p;
+            volatile BounceParticle *fade = p; /* DEBT(FAKE): volatile pointer only steers field store order */
             fade->endColor.rgba[3] = 0;
             fade->life = 6;
             fade->colorDuration = 6;
@@ -125,7 +125,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
         p->angle = func_002B3DB0(3.1415927f);
         p->scale = (func_002B3DF8(0.4f) + 1.0f) * 0.05f;
         {
-            volatile ShapeParticle *fade = p;
+            volatile ShapeParticle *fade = p; /* DEBT(FAKE): volatile pointer only steers field store order */
             fade->endColor.rgba[3] = 0;
             fade->life = 6;
             fade->colorDuration = 6;

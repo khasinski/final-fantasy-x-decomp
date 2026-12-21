@@ -166,7 +166,7 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
             if (obj_arg->mat80[3][1] > node->f94) {
                 node->hB0 |= 0x1000;
                 node2->hB0 |= 0x1000;
-                goto after_loop;
+                goto after_loop; /* goto: search hit: keep matching point and skip post-loop pts-- */
             }
 
             {

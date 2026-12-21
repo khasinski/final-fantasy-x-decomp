@@ -58,8 +58,8 @@ static __inline__ void init_resources(u8 **work, int id, void **middle, u8 *aren
 
 int func_01B0B728(int id)
 {
-    volatile int effect_flag;
-    volatile int target_flag;
+    volatile int effect_flag; /* DEBT(FAKE): volatile keeps stack slot and load order */
+    volatile int target_flag; /* DEBT(FAKE): volatile keeps stack slot and load order */
     int flags[4] __attribute__((aligned(16)));
     int i;
 

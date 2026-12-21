@@ -54,7 +54,7 @@ void func_01B0A908(MsgA908 *a0)
     register u32 k20 __asm__("$3") = 20;
 
     if (state == k20) {
-        goto case_20;
+        goto case_20; /* DEBT(GOTO): manual switch dispatch; switch likely original */
     }
     if (state < 21) {
         if (state == 10) {

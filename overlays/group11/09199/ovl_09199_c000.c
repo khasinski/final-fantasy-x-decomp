@@ -607,12 +607,12 @@ retry:
                 m50.transform.object = p7a50;
                 parent = &D_01B00AB0;
                 *(volatile float *)&p7300->v.w = 0.048f;
-                ((volatile ComponentTransformInit *)&m50)->rotation = rotationBase;
-                ((volatile ComponentTransformInit *)&m50)->scale = p7300;
+                ((volatile ComponentTransformInit *)&m50)->rotation = rotationBase; /* DEBT(FAKE): volatile cast steers store order */
+                ((volatile ComponentTransformInit *)&m50)->scale = p7300; /* DEBT(FAKE): volatile cast steers store order */
                 *(volatile float *)&p7300->v.x = 1.0f;
                 *(volatile float *)&p7300->v.y = 1.0f;
                 *(volatile float *)&p7300->v.z = 1.0f;
-                ((volatile ComponentTransformInit *)&m->transform)->parent = &D_01B00CF0;
+                ((volatile ComponentTransformInit *)&m->transform)->parent = &D_01B00CF0; /* DEBT(FAKE): volatile cast steers store order */
                 m->transform.componentData = parent;
                 m50.transform.position = p7130;
             }
@@ -851,7 +851,7 @@ retry:
             Msg50 *m = &m50;
             {
                 r5 = (int)D_01B1C130;
-                r6 = *(void *volatile *)&D_01B1C15C;
+                r6 = *(void *volatile *)&D_01B1C15C; /* DEBT(FAKE): volatile read steers load order */
                 m50.animation.object = p8fb0;
                 *(void *volatile *)&m->animation.parent = &D_01B00D30;
                 m50.animation.resource = r6;
@@ -861,7 +861,7 @@ retry:
                 func_01B19D70(&m->animation);
             }
             {
-                r6 = *(struct Oef2Hdr *volatile *)&D_01B00848;
+                r6 = *(struct Oef2Hdr *volatile *)&D_01B00848; /* DEBT(FAKE): volatile read steers load order */
                 r17 = &D_01B09AB0[3];
                 /* DEBT(ORDER): Store the parent before the source and target addresses. */
                 *(void *volatile *)&m->resource.parent = &D_01B00CF0;

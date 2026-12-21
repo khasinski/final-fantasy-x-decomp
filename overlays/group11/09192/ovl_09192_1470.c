@@ -17,7 +17,7 @@ extern void func_0206C3B8(int);
 
 void ovl_09192_1470(void)
 {
-    volatile int unused;
+    volatile int unused; /* DEBT(FAKE): volatile keeps unused stack slot */
     int chr;
     Struct4990 *p;
 
