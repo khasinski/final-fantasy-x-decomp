@@ -32,7 +32,7 @@ int func_0012AFD0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-float func_0012B058(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0091_GetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelGetPosWorkAdrs(a)->pose.rotation.yaw;
 }
 
@@ -52,8 +52,8 @@ float func_0012B0D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelGetPosWorkAdrs(a)->movePitch;
 }
 
-float func_0012B0F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0012B058(AtelGetBasicWork(AtelPopStackInteger(a, ctx)), op, ctx);
+float Native_0093_GetWorkerYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    return Native_0091_GetYaw(AtelGetBasicWork(AtelPopStackInteger(a, ctx)), op, ctx);
 }
 
 float func_0012B148(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

@@ -99,7 +99,7 @@ void func_0018D3F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0014D800(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D418(Actor *a, AtelOpState *op) {
+int Native_8006_MapJumpToEntrance_Poll(Actor *a, AtelOpState *op) {
     return 1;
 }
 
@@ -140,14 +140,14 @@ int func_0018D5B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D600(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_800c_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
     func_00269B68(on);
     return on;
 }
 
-int func_0018D638(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_800e_MapPartGetCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019BC08();
 }
 
@@ -161,7 +161,7 @@ int func_0018D680(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D6A8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8011_MapPartSetOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1, n2;
 
     n2 = AtelPopStackInteger(a, ctx);

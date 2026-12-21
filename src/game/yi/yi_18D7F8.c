@@ -21,7 +21,7 @@ int func_0018D898(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C000(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D8C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8019_MapPartSetSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1, n2;
 
     n2 = AtelPopStackInteger(a, ctx);
@@ -31,19 +31,19 @@ int func_0018D8C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D938(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_801a_MapPartGetWidth(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C0E0(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D960(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_801b_MapPartGetHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C148(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D988(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_801c_MapPartAnimCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C280(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D9B0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_801d_MapPartSetFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
 
     n1 = AtelPopStackInteger(a, ctx);
@@ -62,17 +62,17 @@ int func_0018DA38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DA60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8020_MapPartAnimOn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019C428(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
-int func_0018DA88(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8021_MapPartAnimOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019C490(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
-int func_0018DAB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8022_MapPartAnimMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
 
     n1 = AtelPopStackInteger(a, ctx);
@@ -81,7 +81,7 @@ int func_0018DAB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DB10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8023_BgSetScrOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f0, f1;
 
     f1 = AtelPopStackFloat(a, ctx);

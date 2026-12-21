@@ -27,7 +27,7 @@ int func_001508D0(Actor *a)
     return 0;
 }
 
-int func_00150900(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5007_ChrSetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *r1;
     float r2;
@@ -47,7 +47,7 @@ int func_00150900(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001509B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5006_ChrSetScaleAll(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *r1;
     float r2;
@@ -86,7 +86,7 @@ float func_00150A70(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Ch_SetWeight(c, v);
 }
 
-int func_00150AD8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500b_ChrSetGroundHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *r1;
     float r2;
@@ -100,7 +100,7 @@ int func_00150AD8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150B38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500a_ChrSetHitHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
@@ -126,7 +126,7 @@ int func_00150BA0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150C00(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500c_DropArg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
 
@@ -151,7 +151,7 @@ int func_00150C50(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150CB0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500d_ChrSetHideEvent(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
     int v1;
@@ -165,7 +165,7 @@ int func_00150CB0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150D10(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5011_ChrDisposeSystemMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     int v = AtelPopStackInteger(a, ctx);

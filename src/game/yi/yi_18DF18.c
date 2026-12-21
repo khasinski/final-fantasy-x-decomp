@@ -3,12 +3,12 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-int func_0018DF18(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8034_FpDispDebug(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019D038();
     return 1;
 }
 
-int func_0018DF38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8035_FpRunGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
 
@@ -20,7 +20,7 @@ int func_0018DF38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_0018DFA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8036_FpShowGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
 

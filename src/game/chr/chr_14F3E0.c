@@ -39,13 +39,13 @@ int func_0014F4B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_0014F4E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4006_FadeInWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00117DB0(AtelPopStackInteger(a, ctx), 1, 1);
     return 0;
 }
 
-int func_0014F518(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4007_FadeOutWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00117DB0(AtelPopStackInteger(a, ctx), 0, 1);
     return 0;
@@ -63,7 +63,7 @@ int func_0014F570(void)
     return 0;
 }
 
-int func_0014F590(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4008_FilterAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;
@@ -78,7 +78,7 @@ int func_0014F590(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 /* Script/event opcode stubs: thin handlers that forward to a helper and return 0 or its result. */
 
-int func_0014F628(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4009_FilterSub(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;
@@ -91,7 +91,7 @@ int func_0014F628(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_0014F6C0(void) {
+int Native_400c_FilterReset(void) {
     Sg_FilterReset();
     return 0;
 }

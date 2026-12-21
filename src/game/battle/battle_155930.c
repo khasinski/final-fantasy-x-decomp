@@ -5,7 +5,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_00155930(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6037_CamRefResetDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -33,7 +33,7 @@ int func_001559B0(Actor *a, AtelOpState *op)
     return r;
 }
 
-int func_001559F0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6039_CamFocusIsMoving(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_001A9C98(func_00154218(a, 0, 0), 0);
 }
@@ -47,7 +47,7 @@ int func_00155A20(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int func_00155AD0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_601e_CamSetFocusList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = func_00154218(a, 0, 0);
     float r = AtelPopStackFloat(a, ctx) * 3.1415927f / 180.0f;
@@ -78,7 +78,7 @@ int func_00155C68(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int func_00155D50(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6042_CamRefMoveStat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = func_00154218(a, 0, 0);
 
@@ -123,7 +123,7 @@ int func_00155F00(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode
     return h;
 }
 
-int func_00156070(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_603e_CamSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00155E20(a, op, ctx, 1);
     return 0;
@@ -159,7 +159,7 @@ int func_00156128(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156150(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604c_CamEyeSetBtlPc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00155F00(a, op, ctx, 1, 3);
     return 0;

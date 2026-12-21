@@ -2275,7 +2275,7 @@ int func_00134240(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelPushStackInteger(a, ctx, v);
-    func_0012C7C0(a, op, ctx);
+    Native_00cb_PartyRemove(a, op, ctx);
     CALL_func_001BDE20(v, 0);
     return 1;
 }

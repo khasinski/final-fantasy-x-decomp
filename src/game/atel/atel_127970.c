@@ -33,24 +33,24 @@ float func_001279E0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return offset;
 }
 
-float func_00127A78(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_001e_FloatDropTop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPopStackFloat(a, ctx);
     return AtelPopStackFloat(a, ctx);
 }
 
-int func_00127AB8(void) {
+int Native_000d_GetLastEventJumpId(void) {
     return func_0013A1B8();
 }
 
-int func_00127AD8(void) {
+int Native_000e_GetLastEventJumpIndex(void) {
     return func_0013A218();
 }
 
-int func_00127AF8(void) {
+int Native_000f_GetNowEventJumpId(void) {
     return func_0013A238();
 }
 
-int func_00127B18(void) {
+int Native_0010_GetNowEventJumpIndex(void) {
     return func_0013A258();
 }
 
@@ -183,7 +183,7 @@ int func_00128038(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00128098(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ab_MapChange(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -256,13 +256,13 @@ float func_001283D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return st->movePitch = AtelPopStackFloat(a, ctx);
 }
 
-void func_00128428(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_0021_MoveSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
     s->f44 = func_002D4338(AtelPopStackFloat(a, ctx));
 }
 
-void func_00128470(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_0022_TurnSetAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
     s->f48 = func_002D4338(AtelPopStackFloat(a, ctx));
@@ -288,7 +288,7 @@ float func_00128540(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-float func_001285C8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_002a_TurnSetPitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float v = func_002D4338(AtelPopStackFloat(a, ctx));
     ActorRotation *s = &a->rotations[a->slotIdx];
@@ -298,7 +298,7 @@ float func_001285C8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-float func_00128650(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0025_PosSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     return st->pose.rotation.yaw = func_002D4338(AtelPopStackFloat(a, ctx));

@@ -73,7 +73,7 @@ int func_00184AA8(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32 flags
 
 /* c_159A88 */
 extern s8 D_0030D438[];
-/* DEBT(NAME): 0x68-byte record passed by value to the stub handlers func_00159BC0 & co. */
+/* DEBT(NAME): 0x68-byte record passed by value to the stub handlers Native_b009_MovieCameraWait_Result & co. */
 typedef struct Arg68 { u32 w[0x1A]; } Arg68;
 extern const u8 func_00186C00[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
 void func_00158568(int v);

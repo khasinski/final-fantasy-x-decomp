@@ -10,7 +10,7 @@ s32 *func_00126108(void)
     return &D_0056A3C8;
 }
 
-s32 func_00126118(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_100a_Echo(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return AtelPopStackInteger(a, ctx);
 }
@@ -57,7 +57,7 @@ typedef struct {
     Entry126228 e[32];
 } CtrlWork126228;
 
-s32 func_00126228(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_1000_CtrlSetSlotEntry(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     s32 s4 = AtelPopStackInteger(a, ctx);
     s32 s2 = AtelPopStackInteger(a, ctx);
@@ -117,17 +117,17 @@ float func_00126470(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1.0f / sqrtf(v);
 }
 
-s32 func_001264C8(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_1008_SinTable(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return func_002D44E0(AtelPopStackInteger(a, ctx));
 }
 
-s32 func_001264F0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_1009_CosTable(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return func_002D4500(AtelPopStackInteger(a, ctx));
 }
 
-float func_00126518(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_1011_Atan2XZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float w = AtelPopStackFloat(a, ctx);
     float z = AtelPopStackFloat(a, ctx);
@@ -136,7 +136,7 @@ float func_00126518(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_002D4520(AtelPopStackFloat(a, ctx), y, z, w);
 }
 
-float func_001265A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_1012_YawPitchTo(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float f25 = AtelPopStackFloat(a, ctx);
     float f24 = AtelPopStackFloat(a, ctx);
@@ -151,12 +151,12 @@ float func_001265A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return *s0;
 }
 
-float func_001266C8(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+float Native_1013_WrapAngle(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return func_002D4338(AtelPopStackFloat(a, ctx));
 }
 
-float func_001266F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1014_AngleStep(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
 

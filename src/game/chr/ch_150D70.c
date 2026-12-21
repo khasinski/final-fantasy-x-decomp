@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_00150D70(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5013_ChrSetFieldMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *r1;
     int r2;
@@ -21,7 +21,7 @@ int func_00150D70(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150DE0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5014_ChrSetShade(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     int n = AtelPopStackInteger(a, ctx);
@@ -34,7 +34,7 @@ int func_00150DE0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150E58(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5015_ChrSetShadeColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     int n = AtelPopStackInteger(a, ctx);
@@ -81,7 +81,7 @@ int func_00150FA0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151000(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5018_ChrSetMotionSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *r1;
     int r2;
@@ -113,7 +113,7 @@ int func_001510B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001510D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_501d_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001521D8(a, ctx, 0);
     return 0;
@@ -181,7 +181,7 @@ int func_00151200(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151260(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5023_NoOp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
 
@@ -192,7 +192,7 @@ int func_00151260(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001512B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5024_NoOp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
 
@@ -219,7 +219,7 @@ int func_00151300(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151378(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5026_ChrGetElemPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     AtelVarRef z;
     AtelVarRef y;
@@ -254,7 +254,7 @@ int func_00151378(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151490(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5027_ChrElemPosOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     AtelVarRef z;
     AtelVarRef y;
@@ -300,7 +300,7 @@ int func_00151490(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-float func_00151608(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_5028_ChrSetChgRun(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
@@ -335,12 +335,12 @@ int func_001516D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Ch_EnClip(chr, v1);
 }
 
-int func_00151730(Actor *a) {
+int Native_502b_NoOp(Actor *a) {
     AtelGetCharHandle(a);
     return 0;
 }
 
-int func_00151750(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_502c_ChrAttachDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     int v = AtelPopStackInteger(a, ctx);
@@ -374,7 +374,7 @@ int func_00151800(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001518B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_502e_ChrGetMapId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
 
@@ -385,7 +385,7 @@ int func_001518B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Ch_IdGetMap(chr);
 }
 
-int func_001518E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_502f_ChrMapIdOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
 
@@ -396,7 +396,7 @@ int func_001518E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Ch_IdGetMap(chr);
 }
 
-int func_00151930(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5030_ChrGetSoundId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
 
@@ -407,7 +407,7 @@ int func_00151930(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_00121AA0(chr);
 }
 
-int func_00151968(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5031_ChrSoundIdOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
 
@@ -456,7 +456,7 @@ int func_00151A58(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151AB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5035_ChrGetSeqFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
 
@@ -514,19 +514,19 @@ int Ch_OptposGet_(Actor *actor, void *op, ScriptCtx *sc, int mode)
     return 0;
 }
 
-int func_00151C68(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5036_ChrGetOptPos(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     Ch_OptposGet_(a, b, c, 0);
     return 0;
 }
 
-int func_00151C88(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5037_ChrGetOptPos0(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     Ch_OptposGet_(a, b, c, 1);
     return 0;
 }
 
-int func_00151CA8(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5038_ChrCamRefPos(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     Ch_OptposGet_(a, b, c, 2);
     return 0;
@@ -543,7 +543,7 @@ float func_00151CC8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Ch_SetThickness(c, v);
 }
 
-float func_00151D30(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_503a_ChrSetClipZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
@@ -554,7 +554,7 @@ float func_00151D30(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return Ch_SetClipZ(c, v);
 }
 
-int func_00151D98(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_503b_ChrDisposeSystemMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
     int v1;
@@ -570,19 +570,19 @@ int func_00151D98(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151E10(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_503c_ChrDisposeMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00104EE0(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
-int func_00151E38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_503d_ChrDisposeData(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ChN_DataDispose(AtelPopStackInteger(a, ctx), 1);
     return 0;
 }
 
-int func_00151E68(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_503e_ChrDisposeData(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -591,7 +591,7 @@ int func_00151E68(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151EC8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_503f_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     Chr *chr;
@@ -667,25 +667,25 @@ int func_00152110(Actor *a, AtelOpState *b, ScriptCtx *c)
     return 0;
 }
 
-int func_00152138(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5043_ChrPlayMarksOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     func_00151F68(a, c, 0, 1);
     return 0;
 }
 
-int func_00152160(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5044_ChrPlayMotionOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     func_00151F68(a, c, 1, 1);
     return 0;
 }
 
-int func_00152188(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5045_ChrPlayMarksOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     func_00151F68(a, c, 0, 1);
     return 0;
 }
 
-int func_001521B0(Actor *a, AtelOpState *b, ScriptCtx *c)
+int Native_5046_ChrPlayMotionOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     func_00151F68(a, c, 1, 1);
     return 0;
@@ -707,24 +707,24 @@ int func_001521D8(Actor *a, ScriptCtx *ctx, int other)
     return 0;
 }
 
-int func_00152258(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5047_ChrSetSequenceOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001521D8(a, ctx, 1);
     return 0;
 }
 
-int func_00152280(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5048_ChrSetSequenceOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001521D8(a, ctx, 1);
     return 0;
 }
 
-int func_001522A8(Actor *a, Chr **work, ScriptCtx *ctx)
+int Native_5049_ChrWaitMotionOf(Actor *a, Chr **work, ScriptCtx *ctx)
 {
     *work = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
 }
 
-int func_001522E8(Actor *a, Chr **work)
+int Native_5049_ChrWaitMotionOf_Poll(Actor *a, Chr **work)
 {
     Chr *c = *work;
 

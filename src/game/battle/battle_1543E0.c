@@ -192,12 +192,12 @@ int func_00154FB0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-float func_00155010(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_6077_CamGetRoll_ResultF(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsNearRag(0.0f, func_001AA028()) * 180.0f / 3.1415927f;
 }
 
-float func_00155060(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_6078_CamGetScreenDepth(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return MsCameraGetScrDpt();
 }
 
@@ -213,7 +213,7 @@ int func_001550A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001550C0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6085_CamGetEyeVars(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154530(a, op, ctx, 1);
     return 0;
@@ -249,7 +249,7 @@ int func_00155180(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001551A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6009_CamSetTarget(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154880(a, op, ctx, 1);
     return 0;
@@ -261,25 +261,25 @@ int func_001551C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001551E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_600a_CamLineFilter(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154A20(a, op, ctx, 1, 0);
     return 0;
 }
 
-int func_00155210(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_600b_CamAddLineArea(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154A20(a, op, ctx, 1, 1);
     return 0;
 }
 
-int func_00155238(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_600c_CamEyeAddCircleArea(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154B08(a, op, ctx, 1, 0);
     return 0;
 }
 
-int func_00155260(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_600d_CamAddCircleArea(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154B08(a, op, ctx, 1, 1);
     return 0;
@@ -320,7 +320,7 @@ int func_00155380(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001553A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6013_CamEyeMoveFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154BB8(a, op, ctx, 1, 1, 3);
     return 0;
@@ -344,7 +344,7 @@ int func_00155420(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00155440(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6018_CamSetDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154DD0(a, op, ctx, 1);
     return 0;
@@ -378,7 +378,7 @@ int func_001554E0(Actor *a, AtelOpState *op)
     return r;
 }
 
-int func_00155520(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_601b_CamIsMoving(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_001A9C98(func_00154218(a, 0, 0), 1);
 }
@@ -395,37 +395,37 @@ int func_00155570(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00155590(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6086_CamGetRefVars(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154530(a, op, ctx, 0);
     return 0;
 }
 
-int func_001555B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6022_CamRefSetPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001545F0(a, op, ctx, 0, 0);
     return 0;
 }
 
-int func_001555D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6023_CamRefAddPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001545F0(a, op, ctx, 0, -1);
     return 0;
 }
 
-int func_00155600(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6024_CamEyeAddAreaMinus1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154708(a, op, ctx, 0, -1);
     return 0;
 }
 
-int func_00155628(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6025_CamEyeAddArea0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154708(a, op, ctx, 0, 0);
     return 0;
 }
 
-int func_00155650(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6026_CamEyeAddArea1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154708(a, op, ctx, 0, 1);
     return 0;
@@ -437,7 +437,7 @@ int func_00155678(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00155698(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_603d_CamRefSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154928(a, op, ctx, 0);
     return 0;
@@ -490,7 +490,7 @@ int func_00155800(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00155828(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_602f_CamRefMoveFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154BB8(a, op, ctx, 0, 1, 1);
     return 0;
@@ -502,7 +502,7 @@ int func_00155850(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00155878(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6031_CamRefMoveFrame3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154BB8(a, op, ctx, 0, 1, 3);
     return 0;
@@ -514,7 +514,7 @@ int func_001558A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001558C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6033_CamRefMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154C40(a, op, ctx, 0, 1);
     return 0;
@@ -526,7 +526,7 @@ int func_001558F0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00155910(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6036_CamRefSetDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00154DD0(a, op, ctx, 0);
     return 0;

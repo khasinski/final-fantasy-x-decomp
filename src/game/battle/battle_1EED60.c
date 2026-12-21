@@ -1,8 +1,8 @@
 /* tu_215 0x1ea000-0x1ef4e8: low; unk_1EA000 (config/tu_map.tsv) */
-#define func_001EA718 _hdr_func_001EA718
-#define func_001EE8E0 _hdr_func_001EE8E0
-#define func_001EE9E8 _hdr_func_001EE9E8
-#define func_001EBF18 _hdr_func_001EBF18
+#define Native_711a_ChrSetWind _hdr_Native_711a_ChrSetWind
+#define Native_70c2_ChrGetAngleTo _hdr_Native_70c2_ChrGetAngleTo
+#define Native_709c_ActorAngleTo _hdr_Native_709c_ActorAngleTo
+#define Native_70d6_CalcDamageCommand _hdr_Native_70d6_CalcDamageCommand
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -14,12 +14,12 @@
 #include "ffx/battle_ui_ext.h"
 #include "ffx/menu_caption.h"
 #include "ffx/menu_panel.h"
-#undef func_001EBF18
-#undef func_001EA718
-#undef func_001EE8E0
-#undef func_001EE9E8
+#undef Native_70d6_CalcDamageCommand
+#undef Native_711a_ChrSetWind
+#undef Native_70c2_ChrGetAngleTo
+#undef Native_709c_ActorAngleTo
 
-int func_001EED60(void)
+int Native_710e_ReelFirstSetByte(void)
 {
     int i;
     u8 *p;
@@ -59,7 +59,7 @@ s8 func_001EEE20(void)
     return D_00319435;
 }
 
-int func_001EEE30(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7017_ChrSetEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -71,7 +71,7 @@ int func_001EEE30(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EEEC8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7082_ChrSetEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -79,7 +79,7 @@ int func_001EEEC8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_001CF6F8(*func_00144158(a), y, 1, x, 1);
 }
 
-int func_001EEF38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7083_WeaponEffectCreate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int n = AtelPopStackInteger(a, ctx);
     BtlChr *c;
@@ -96,13 +96,13 @@ int func_001EEF38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EEFE0(Actor *ctx)
+int Native_7084_ResetAfterImage(Actor *ctx)
 {
     MsResetAfterImage(MsGetChr(*func_00144158(ctx)));
     return 0;
 }
 
-int func_001EF010(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7062_ChrSetEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -110,7 +110,7 @@ int func_001EF010(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_001CF458(*func_00144158(a), y, x, 1);
 }
 
-int func_001EF080(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7090_EtCriticalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
@@ -118,7 +118,7 @@ int func_001EF080(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EF0D0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+int Native_70d3_ChrSetEffect7(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -131,7 +131,7 @@ int func_001EF0D0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EF190(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70e5_SetOwnerEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -141,7 +141,7 @@ int func_001EF190(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EF228(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70e6_SetOwnerEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -151,7 +151,7 @@ int func_001EF228(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EF2C0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70d4_ChrSetEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -177,7 +177,7 @@ int func_001EF3B8(Actor *a)
     return 0;
 }
 
-int func_001EF3E0(Actor *a)
+int Native_7020_CheckStartEffect(Actor *a)
 {
     int id = *func_00144158(a);
 
@@ -192,13 +192,13 @@ int func_001EF430(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return id == 255 ? 0 : func_001CFA38(id, v);
 }
 
-int func_001EF490(Actor *a)
+int Native_7041_NoOp(Actor *a)
 {
     func_00144158(a);
     return 0;
 }
 
-int func_001EF4B0(Actor *ctx)
+int Native_7051_WaitEffect7(Actor *ctx)
 {
     int r = 5;
 

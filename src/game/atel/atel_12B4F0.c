@@ -12,7 +12,7 @@ u16 func_0012B4F0(Actor *a, s32 unused, ScriptCtx *ctx)
     return AtelGetMesWinWork(AtelPopStackInteger(a, ctx))->status;
 }
 
-int func_0012B518(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0098_VarSetCurLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float f = AtelPopStackInteger(a, ctx);
 
@@ -22,7 +22,7 @@ int func_0012B518(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 1;
 }
 
-int func_0012B5A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0099_SetPosOnSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float v[4];
     float f = AtelPopStackInteger(a, ctx);
@@ -32,7 +32,7 @@ int func_0012B5A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 1;
 }
 
-int func_0012B628(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_009c_SetPosOnSpline3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float v[4];
     float f = AtelPopStackInteger(a, ctx);
@@ -67,7 +67,7 @@ int func_0012B710(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-int func_0012B7B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_00a0_MsgSetMacroType(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int c = AtelPopStackInteger(a, ctx);
     int b = AtelPopStackInteger(a, ctx);
@@ -77,7 +77,7 @@ int func_0012B7B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-int func_0012B838(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_009f_MsgSetMacroValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int c = AtelPopStackInteger(a, ctx);
     int b = AtelPopStackInteger(a, ctx);
@@ -87,7 +87,7 @@ int func_0012B838(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-s32 func_0012B8B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_00a1_MsgWinSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 v = AtelPopStackInteger(a, ctx);
 
@@ -95,7 +95,7 @@ s32 func_0012B8B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-s32 func_0012B918(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_00a2_MsgWinSetColorBytes(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p0 = AtelPopStackInteger(a, ctx);
     int p1 = AtelPopStackInteger(a, ctx);
@@ -109,10 +109,10 @@ s32 func_0012B918(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     rgba = (p0 << 24) | (p3 << 16) | (p2 << 8) | p1;
 
     AtelPushStackInteger(a, ctx, rgba);
-    return func_0012B8B8(a, op, ctx);
+    return Native_00a1_MsgWinSetColor(a, op, ctx);
 }
 
-float func_0012B9E0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_00a4_WorkerDistance(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int id = AtelPopStackInteger(a, ctx);
     Actor *o = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
@@ -126,7 +126,7 @@ float func_0012B9E0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-float func_0012BAB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_00a5_WorkerDistanceXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int id = AtelPopStackInteger(a, ctx);
     Actor *o = AtelGetBasicWork(AtelPopStackInteger(a, ctx));

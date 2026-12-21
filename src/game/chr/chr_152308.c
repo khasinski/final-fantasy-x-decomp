@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_00152308(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_504a_ChrMotionActiveOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
 
@@ -16,7 +16,7 @@ int func_00152308(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return c->vm.b2A != 0;
 }
 
-int func_00152348(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_504b_ChrResetMotionOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(AtelGetBasicWork(AtelPopStackInteger(a, ctx)));
 
@@ -27,7 +27,7 @@ int func_00152348(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00152388(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_504c_ChrMotionSpeedOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int r1;
     int r2;
@@ -45,7 +45,7 @@ int func_00152388(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-float func_001523F8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_504d_ChrAllSetThickness(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001109F0(AtelPopStackFloat(a, ctx));
     return 0;

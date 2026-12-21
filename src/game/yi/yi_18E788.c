@@ -3,7 +3,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-int func_0018E788(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8052_MapPartSetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0;
     float f0, f1;
 
@@ -14,7 +14,7 @@ int func_0018E788(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E800(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8053_MapPartSetX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int idx = AtelPopStackInteger(a, ctx);
 
@@ -22,7 +22,7 @@ int func_0018E800(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E870(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8054_MapPartSetY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int idx = AtelPopStackInteger(a, ctx);
 
@@ -30,7 +30,7 @@ int func_0018E870(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E8E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8055_MapPartMoveTo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
     float f0, f1;
 
@@ -42,10 +42,10 @@ int func_0018E8E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018E978(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8056_MapPartPosX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019CC38(AtelPopStackInteger(a, ctx));
 }
 
-float func_0018E9A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8057_MapPartPosY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019CC98(AtelPopStackInteger(a, ctx));
 }

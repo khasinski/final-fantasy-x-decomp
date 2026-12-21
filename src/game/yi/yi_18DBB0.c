@@ -21,7 +21,7 @@ int func_0018DC60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DC80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8028_BgSetScrBank(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019C6A8(AtelPopStackFloat(a, ctx));
     return 1;
 }
@@ -57,7 +57,7 @@ int func_0018DDA0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DDC0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802e_MapPartAnimRate(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
 
     n1 = AtelPopStackInteger(a, ctx);
@@ -66,12 +66,12 @@ int func_0018DDC0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DE20(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802f_MapPartLastFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019C878(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
-int func_0018DE48(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8030_MapPartSetAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
 
     n1 = AtelPopStackInteger(a, ctx);
@@ -80,15 +80,15 @@ int func_0018DE48(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DEA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8031_MapPartGetAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C218(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018DED0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8032_GuideMapSetLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019CEC0(AtelPopStackFloat(a, ctx));
     return 1;
 }
 
-float func_0018DEF8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8033_GuideMapGetLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019CEF0();
 }

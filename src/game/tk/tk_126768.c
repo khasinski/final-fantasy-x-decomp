@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_fx_slot.h"
 
-int func_00126768(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_1015_FacingWithin(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float f6 = AtelPopStackFloat(a, ctx);
     float f5 = AtelPopStackFloat(a, ctx);
@@ -18,7 +18,7 @@ int func_00126768(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_002D47E8(f1, f2, f3, f4, f5, f6);
 }
 
-int func_00126830(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_1016_InRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float a0 = AtelPopStackFloat(a, ctx);
     float b0 = AtelPopStackFloat(a, ctx);
@@ -30,7 +30,7 @@ int func_00126830(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_002D4850(AtelPopStackFloat(a, ctx), c0 - c1, b0 - b1, a0 - a1);
 }
 
-float func_00126908(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_1017_CalcSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float f = AtelPopStackFloat(a, ctx);
     int c = AtelPopStackInteger(a, ctx);
@@ -42,7 +42,7 @@ float func_00126908(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0.0f;
 }
 
-float func_001269C0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_1018_PolarToVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
@@ -56,7 +56,7 @@ float func_00126A60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return __builtin_fabsf(AtelPopStackFloat(a, ctx));
 }
 
-float func_00126A80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_101a_DistanceXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float x0 = AtelPopStackFloat(a, ctx);
     float z0 = AtelPopStackFloat(a, ctx);
@@ -115,13 +115,13 @@ Pair32 *func_00126C20(Actor *a, void *op, ScriptCtx *ctx)
     return p;
 }
 
-s32 func_00126CB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_101c_SetVarSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00126C20(a, op, ctx)->w4 = 0;
     return 0;
 }
 
-s32 func_00126CE0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_101d_SetVarSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00126C20(a, op, ctx)->w4 = 1;
     return 0;

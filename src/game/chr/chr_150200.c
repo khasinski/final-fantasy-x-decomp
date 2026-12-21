@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_00150200(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_402e_PLightSetLight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -15,22 +15,22 @@ int func_00150200(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150260(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_402f_PLightGetLight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return Sg_PLightGetLight(AtelPopStackInteger(a, ctx));
 }
 
-int func_00150288(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4030_SetCameraFollow(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00115F70(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
-int func_001502B0(void) {
+int Native_4031_GetCameraFollow(void) {
     return func_00115F98();
 }
 
-int func_001502D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4032_PLightSetAttenuation(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float r1;
     int r2;
@@ -41,18 +41,18 @@ int func_001502D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-float func_00150330(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_4033_PLightGetAttenuation(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return Sg_PLightGetAttenuation(AtelPopStackInteger(a, ctx));
 }
 
-float func_00150358(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_4034_SetMapAlphaFast(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Sg_SetMapAlphaFast(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
-float func_00150380(void)
+float Native_4035_GetMapAlphaDropped(void)
 {
     return func_0011AAA8();
 }
@@ -81,12 +81,12 @@ int func_00150420(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150498(void) {
+int Native_4038_MemDump(void) {
     Sg_MemDump();
     return 0;
 }
 
-float func_001504B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_4039_AccSetClear(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;

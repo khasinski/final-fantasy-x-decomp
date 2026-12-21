@@ -8,7 +8,7 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/yi_map.h"
 
-int func_001561A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6065_CamSetPriority(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -69,7 +69,7 @@ int func_001563A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int func_001563E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604e_CamSetScreenVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -89,7 +89,7 @@ int func_001563E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001564C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6075_ScreenSetCamNo(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -98,7 +98,7 @@ int func_001564C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156528(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604f_CamSetScreenCamera(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -107,7 +107,7 @@ int func_00156528(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156558(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6050_CamSetScreenVector2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -124,7 +124,7 @@ int func_00156558(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156608(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6052_ScreenSetLink0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -133,7 +133,7 @@ int func_00156608(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156668(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6051_ScreenSetLink1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -142,7 +142,7 @@ int func_00156668(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001566C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6053_ScreenMoveKind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -151,7 +151,7 @@ int func_001566C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156730(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6054_ScreenMoveKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -160,7 +160,7 @@ int func_00156730(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156798(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6055_ScreenMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -175,7 +175,7 @@ int func_00156798(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156830(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6056_ScreenMoveSide1Kind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -184,7 +184,7 @@ int func_00156830(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156898(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6057_ScreenMoveSide1Kind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -193,7 +193,7 @@ int func_00156898(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156900(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6058_ScreenMoveAccSide1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -208,13 +208,13 @@ int func_00156900(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156998(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6079_ScreenMoveReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001AAA38(AtelPopStackInteger(a, ctx), 0);
     return 0;
 }
 
-int func_001569C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_607a_ScreenMoveResetSide1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001AAA38(AtelPopStackInteger(a, ctx), 1);
     return 0;
@@ -226,7 +226,7 @@ void func_001569F8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     op->battleMessage.screen = AtelPopStackInteger(a, ctx);
 }
 
-int func_00156A48(Actor *a, AtelOpState *op)
+int Native_607c_ScreenMoveWaitSide1_Poll(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -236,13 +236,13 @@ int func_00156A48(Actor *a, AtelOpState *op)
     return r;
 }
 
-void func_00156A80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_607b_ScreenMoveWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00144158(a);
     op->battleMessage.screen = AtelPopStackInteger(a, ctx);
 }
 
-int func_00156AD0(Actor *a, AtelOpState *op)
+int Native_607b_ScreenMoveWait_Poll(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -274,62 +274,62 @@ int func_00156C18(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_00156B08(a, op, ctx, 1, 1);
 }
 
-int func_00156C38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6066_CamFocusShakeKind2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 0, 2);
 }
 
-int func_00156C58(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6067_CamEyeShakeKind2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 1, 2);
 }
 
-int func_00156C78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6069_CamFocusShakeKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 0, 3);
 }
 
-int func_00156C98(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606a_CamEyeShakeKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 1, 3);
 }
 
-int func_00156CB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606c_CamFocusShakeKind4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 0, 4);
 }
 
-int func_00156CD8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606d_CamEyeShakeKind4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 1, 4);
 }
 
-int func_00156CF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606f_CamFocusShakeKind5(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 0, 5);
 }
 
-int func_00156D18(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6070_CamEyeShakeKind5(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 1, 5);
 }
 
-int func_00156D38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6072_CamFocusShakeKind6(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 0, 6);
 }
 
-int func_00156D58(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6073_CamEyeShakeKind6(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 1, 6);
 }
 
-int func_00156D78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6081_CamFocusShakeKind7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 0, 7);
 }
 
-int func_00156D98(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6082_CamEyeShakeKind7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return func_00156B08(a, op, ctx, 1, 7);
 }
@@ -356,13 +356,13 @@ int func_00156DF8(Actor *a, AtelOpState *op, ScriptCtx *ctx, int d)
     return 0;
 }
 
-int func_00156ED8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605e_ScreenShakeKind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00156DF8(a, op, ctx, 1);
     return 0;
 }
 
-int func_00156EF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6068_ScreenShakeKind2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00156DF8(a, op, ctx, 2);
     return 0;
@@ -374,7 +374,7 @@ int func_00156F18(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156F38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606e_ScreenShakeKind4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00156DF8(a, op, ctx, 4);
     return 0;
@@ -386,13 +386,13 @@ int func_00156F58(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00156F78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6074_ScreenShakeKind6(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_00156DF8(a, op, ctx, 6);
     return 0;
 }
 
-int func_00156F98(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6089_ScreenShakeKind9(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1 = AtelPopStackInteger(a, ctx);
     float f2 = AtelPopStackFloat(a, ctx);

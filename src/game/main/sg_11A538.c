@@ -420,7 +420,7 @@ void func_001578B8();
 void func_001A56F8(s32, s32);
 void func_00293148();
 void func_00293570();
-s32 func_002D63E0(int unused);
+s32 SsInitIopSound(int unused);
 void func_002D98A8(s32, s32, s32, s32);
 void sceGsResetPath();
 int func_002DB700(s32);
@@ -461,7 +461,7 @@ s32 Sg_MainInit(void) {
     func_002DB640(&D_005804F0, 0);
     Sg_DebugFill(-1);
     TkSg_IOPInit();
-    func_002D63E0(0);
+    SsInitIopSound(0);
     func_00111758();
     scePadInit(0);
     func_001578B8();

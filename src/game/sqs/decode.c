@@ -9,7 +9,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 
-int func_00254028(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
+int Native_d000_DebugAbilityMap(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
     AtelPopStackInteger(a, ctx);
     return 0;
 }

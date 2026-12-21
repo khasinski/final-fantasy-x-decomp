@@ -7,11 +7,11 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_0012BEC0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00b2_SgEnableTkAnti(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0011FD00(AtelPopStackInteger(a, ctx) != 0);
 }
 
-int func_0012BEE8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00b3_SetTkAntiX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[3];
 
     func_0011FD38(&v[0], &v[1], &v[2]);
@@ -20,7 +20,7 @@ int func_0012BEE8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v[0];
 }
 
-int func_0012BF48(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00b4_SetTkAntiY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x, y, z;
 
     func_0011FD38(&x, &y, &z);
@@ -29,7 +29,7 @@ int func_0012BF48(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return y;
 }
 
-int func_0012BFA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00b5_SetTkAntiB(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x, y, z;
 
     func_0011FD38(&x, &y, &z);
@@ -38,28 +38,28 @@ int func_0012BFA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return z;
 }
 
-int func_0012C008(void) {
+int Native_00b6_GetTkAntiX(void) {
     int v;
 
     func_0011FD38(&v, 0, 0);
     return v;
 }
 
-int func_0012C030(void) {
+int Native_00b7_GetTkAntiY(void) {
     int v;
 
     func_0011FD38(0, &v, 0);
     return v;
 }
 
-int func_0012C058(void) {
+int Native_00b8_GetTkAntiB(void) {
     int v;
 
     func_0011FD38(0, 0, &v);
     return v;
 }
 
-int func_0012C080(void) {
+int Native_00b9_SgTkAntiEnabled(void) {
     int v = func_0011FD00(0);
 
     func_0011FD00(v);
@@ -85,7 +85,7 @@ int func_0012C100(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_0012C138(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_00bd_SkipRequestLevels(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int n = AtelPopStackInteger(a, ctx);
 
@@ -104,18 +104,18 @@ int func_0012C188(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-float func_0012C1F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00bf_GetEntranceAtX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0013A378(a, AtelPopStackInteger(a, ctx))->f0C;
 }
 
-float func_0012C228(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00c0_GetEntranceAtY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0013A378(a, AtelPopStackInteger(a, ctx))->f10;
 }
 
-float func_0012C260(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00c1_GetEntranceAtZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0013A378(a, AtelPopStackInteger(a, ctx))->f14;
 }
 
-float func_0012C298(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00c2_GetEntranceAtYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0013A378(a, AtelPopStackInteger(a, ctx))->f08;
 }

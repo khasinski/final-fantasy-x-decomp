@@ -286,7 +286,7 @@ int func_0012AA80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_0012AAC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0079_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelPopStackInteger(a, ctx);
 }
 
@@ -331,7 +331,7 @@ int func_0012AAE8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_0012AC80(void) {
+int Native_007e_GetCtrlTopId(void) {
     return AtelGetNowCtrlTopId();
 }
 
@@ -362,23 +362,23 @@ float func_0012AD78(Actor *a) {
     return func_0013A358(a)->f08;
 }
 
-int func_0012AD98(void) {
+int Native_0086_GetEventJumpMap(void) {
     return func_0013A278();
 }
 
-int func_0012ADB8(void) {
+int Native_0087_GetNowEventJumpId(void) {
     return func_0013A238();
 }
 
-int func_0012ADD8(void) {
+int Native_0088_GetLastEventJumpMapNo(void) {
     return func_0013A1D8();
 }
 
-int func_0012ADF8(void) {
+int Native_0089_GetLastEventJumpId(void) {
     return func_0013A1B8();
 }
 
-int func_0012AE18(void) {
+int Native_008a_GetMapCameraId(void) {
     return func_00143D78();
 }
 
@@ -414,7 +414,7 @@ int func_0012AE80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return r;
 }
 
-int func_0012AF10(void) {
+int Native_008c_CtrlGetRemoveClears(void) {
     return AtelGetCurCtrlWork()->activeFrames;
 }
 

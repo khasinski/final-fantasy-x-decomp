@@ -517,7 +517,7 @@ void func_00158768(void)
     D_0030D3E8 = 0;
 }
 
-int func_00158868(void)
+int Native_b002_DebugPrint(void)
 {
     int result;
 
@@ -542,7 +542,7 @@ int func_00158868(void)
     return result;
 }
 
-int func_001588F8(void)
+int Native_b003_MovieGetFrame(void)
 {
     if (!func_002D9868()) {
         return D_0030D40C;
@@ -550,7 +550,7 @@ int func_001588F8(void)
     return D_0030D40C * 30 / 25;
 }
 
-int func_00158948(void) {
+int Native_b00f_DebugPrint(void) {
     return D_0030D40C;
 }
 
@@ -562,7 +562,7 @@ int func_00158958(void)
     return D_0030D40C * 30 / 25;
 }
 
-int func_001589A8(void) {
+int Native_b00c_MovieGetManager(void) {
     if (D_0058FE50 == 0 || D_0030D3EC == 0) {
         return 0xFFFF;
     }
@@ -576,12 +576,12 @@ int func_001589E0(void) {
     return D_0058FE54->w50708;
 }
 
-int func_00158A18(void) {
+int Native_b00d_MovieClearDone(void) {
     func_00159650();
     return 1;
 }
 
-int func_00158A38(void) {
+int Native_b00e_DebugPrint(void) {
     int v;
 
     Sg_GetDBuffDC(&v);
@@ -589,7 +589,7 @@ int func_00158A38(void) {
     return 1;
 }
 
-void func_00158A68(void) {
+void Native_b004_MovieClose(void) {
     if (D_0030D410 == 1 && D_0058FE50 != 0 && D_0030D3EC != 0) {
         func_00158508(8);
     }
@@ -603,7 +603,7 @@ void func_206C630(int a);
 int func_002E1D20(void);
 int func_002D64E0(int a);
 
-int func_00158AA8(void)
+int Native_b004_MovieClose_Poll(void)
 {
     s32 dc;
 
@@ -748,12 +748,12 @@ void func_00158D60(void)
     D_0030D410 = 0;
 }
 
-int func_00158E80(int a, int b, Arg68 r)
+int Native_b004_MovieClose_Result(int a, int b, Arg68 r)
 {
     return 0;
 }
 
-int func_00158F48(Actor *actor, AtelOpState *unused, ScriptCtx *op)
+int Native_b005_DebugPrint(Actor *actor, AtelOpState *unused, ScriptCtx *op)
 {
     if (D_0058FE50 != 0)
     {
@@ -767,7 +767,7 @@ int func_00158F48(Actor *actor, AtelOpState *unused, ScriptCtx *op)
     return 0;
 }
 
-int func_00158FA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_b006_DebugPrint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     D_0030D3F0 = v % 2;
@@ -787,7 +787,7 @@ void func_00158FE8(void) {
     }
 }
 
-s32 func_00159050(Actor *arg0, AtelOpState *unused1, ScriptCtx *arg2)
+s32 Native_b007_DebugPrint(Actor *arg0, AtelOpState *unused1, ScriptCtx *arg2)
 {
     s32 value0;
     s32 value1;
@@ -808,7 +808,7 @@ void func_001590B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     op->movie.path = path;
 }
 
-int func_00159120(Actor *a, AtelOpState *op) {
+int Native_b008_DebugPrint_Poll(Actor *a, AtelOpState *op) {
     return func_002D6788() ? 0 : 5;
 }
 
@@ -893,7 +893,7 @@ extern char D_0056B7F0[];
 void func_00159148(char *, char *, int);
 void func_0015FC20(MovieWork *work);
 
-int func_00159368(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_b008_DebugPrint_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     char buf0[0x40];
     char buf1[0x40];
@@ -1096,7 +1096,7 @@ void func_001596C8(int a0, int a1)
     D_0030D3EC = 1;
 }
 
-void func_00159A88(Actor *a, int *out, ScriptCtx *ctx)
+void Native_b000_MovieStart(Actor *a, int *out, ScriptCtx *ctx)
 {
     int x;
     int y;
@@ -1108,19 +1108,19 @@ void func_00159A88(Actor *a, int *out, ScriptCtx *ctx)
     out[1] = y;
 }
 
-int func_00159AF0(void) {
+int Native_b000_MovieStart_Poll(void) {
     return func_002D6788() ? 0 : 5;
 }
 
-int func_00159B18(int a, int *b) {
+int Native_b000_MovieStart_Result(int a, int *b) {
     func_001596C8(b[1], b[0]);
     return 0;
 }
 
-void func_00159B40(void) {
+void Native_b009_MovieCameraWait(void) {
 }
 
-int func_00159B48(void)
+int Native_b009_MovieCameraWait_Poll(void)
 {
     u32 f;
 
@@ -1140,7 +1140,7 @@ int func_00159B48(void)
     return 0;
 }
 
-int func_00159BC0(int a, int b, Arg68 r)
+int Native_b009_MovieCameraWait_Result(int a, int b, Arg68 r)
 {
     return 0;
 }
@@ -1219,7 +1219,7 @@ void func_00159E80(int c, int *a, int *b)
     }
 }
 
-int func_00159EC8(Actor *a0, AtelOpState *unused, ScriptCtx *a2)
+int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptCtx *a2)
 {
     register MovieWork *r_3_1 __asm__("$3");
     int v0;
@@ -1338,17 +1338,17 @@ int func_0015A120(void)
     return 1;
 }
 
-void func_0015A258(void) {
+void Native_b00b_MovieDestroyWait(void) {
 }
 
-int func_0015A260(void) {
+int Native_b00b_MovieDestroyWait_Poll(void) {
     if (D_0058FE50 == 0) {
         return 5;
     }
     return (D_0058FE54->w505C0 & 0x1000) ? 5 : 0;
 }
 
-int func_0015A298(int a, int b, Arg68 r)
+int Native_b00b_MovieDestroyWait_Result(int a, int b, Arg68 r)
 {
     return 0;
 }
@@ -1357,7 +1357,7 @@ void func_0015A360(int a, int *p) {
     *p = 0;
 }
 
-int func_0015A368(int a, int *p)
+int Native_b001_MovieWait_Poll(int a, int *p)
 {
     int f;
 
@@ -1399,7 +1399,7 @@ int func_0015A368(int a, int *p)
     return 5;
 }
 
-int func_0015A488(int a, int b, Arg68 r)
+int Native_b001_MovieWait_Result(int a, int b, Arg68 r)
 {
     return 0;
 }

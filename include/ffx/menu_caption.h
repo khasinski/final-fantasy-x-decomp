@@ -88,7 +88,7 @@ extern R4Obj *D_0066AF00[];
 extern SysVt *D_0068F420;
 extern DmaChannel *D_006632B0;
 
-s8 func_001EE238(void);
+s8 Native_70cf_BtlGetVoiceEvent(void);
 float func_001EED50(void);
 u8 *func_0020B880(int i);
 u8 *TOGetFontWidthTblAdrs(int i);
@@ -183,7 +183,7 @@ void func_0020E5B0(int a, int b, int c);
 MenuScene *func_0020EE38(int a, int idx);
 MenuScene *TkMenuIsTermScene(int a, int idx);
 u16 *func_0020F9D8(u16 *pc, MenuTrack *a, int op, int flag);
-int func_001EED60(void);
+int Native_710e_ReelFirstSetByte(void);
 void *func_001F4178(void *list, void *a, int b, int c);
 void func_001F5538(int a, int b, int c, int d);
 void func_001F5580(int a, int b, int c, int d);

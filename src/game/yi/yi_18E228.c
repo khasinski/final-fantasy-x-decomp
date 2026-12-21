@@ -73,7 +73,7 @@ int func_0018E3E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E448(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8046_BackSetRed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetBackColor(v);
@@ -82,7 +82,7 @@ int func_0018E448(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E498(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8047_BackSetGreen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetBackColor(v);
@@ -91,7 +91,7 @@ int func_0018E498(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E4E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8048_BackSetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetBackColor(v);
@@ -145,7 +145,7 @@ int func_0018E658(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E6B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_804f_MapPartScaleTo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n = AtelPopStackInteger(a, ctx);
     float f = AtelPopStackFloat(a, ctx);
 
@@ -153,10 +153,10 @@ int func_0018E6B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018E738(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8050_MapPartScaleX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019CA58(AtelPopStackInteger(a, ctx));
 }
 
-float func_0018E760(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8051_MapPartScaleY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019CAB8(AtelPopStackInteger(a, ctx));
 }

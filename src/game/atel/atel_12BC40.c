@@ -32,7 +32,7 @@ int func_0012BCF0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0012BD28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00aa_SetBattleStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     func_00143170(v);
@@ -54,31 +54,31 @@ int func_0012BDB8(void) {
     return func_00143248();
 }
 
-int func_0012BDD8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ac_SetSaveDicValue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     func_00148758(v);
     return v;
 }
 
-int func_0012BE10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ad_SetSaveDicIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelSetSaveDicIndex(v);
     return v;
 }
 
-int func_0012BE48(void) {
+int Native_00ae_GetSaveDic(void) {
     return func_001487D0();
 }
 
-int func_0012BE68(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00af_SetBattleSceneGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelSetBattleSceneGroup(v);
     return v;
 }
 
-int func_0012BEA0(void) {
+int Native_00b0_GetBattleSceneGroup(void) {
     return func_00148870();
 }

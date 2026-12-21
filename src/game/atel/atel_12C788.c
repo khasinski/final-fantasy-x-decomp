@@ -14,7 +14,7 @@ int func_0012C788(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_0012C7C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00cb_PartyRemove(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
     int v[3];
     int i;
@@ -30,11 +30,11 @@ int func_0012C7C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return id;
 }
 
-int func_0012C848(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00cc_PartyIsJoined(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return MsGetSavePlyJoin(AtelPopStackInteger(a, ctx)) == 1;
 }
 
-int func_0012C878(Actor *a) {
+int Native_00cd_WorkerInParty(Actor *a) {
     int v[3];
     int id = a->boundPcId;
     int i;
@@ -87,12 +87,12 @@ int func_0012CA18(Actor *a) {
 
 int func_0012CA20(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
-    return func_00128A58(a, op, ctx);
+    return Native_0036_WorkerStopMoveAll(a, op, ctx);
 }
 
 int func_0012CA78(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
-    return func_00128AF0(a, op, ctx);
+    return Native_0037_WorkerStopTurnAll(a, op, ctx);
 }
 
 int func_0012CAD0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

@@ -20,7 +20,7 @@ int func_001570D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00157100(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6061_ScreenResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsScreenResetShake(AtelPopStackInteger(a, ctx));
     return 0;

@@ -321,7 +321,7 @@ void func_002D63D8(int a) {
 extern char D_00576050[];
 extern int D_0078BA54;
 
-s32 func_002D63E0(int unused)
+s32 SsInitIopSound(int unused)
 {
     s32 r = func_00253E98(D_00576479);
     s32 i;

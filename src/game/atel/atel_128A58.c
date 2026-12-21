@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_00128A58(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0036_WorkerStopMoveAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
     int i;
 
@@ -22,7 +22,7 @@ int func_00128AB8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00128AF0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0037_WorkerStopTurnAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
     int i;
 
@@ -73,12 +73,12 @@ int func_00128CA0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00128CE8(Actor *a) {
+int Native_003d_CopyTurnAnglesAll(Actor *a) {
     func_0013C1C0(a, 0xFF);
     return 0;
 }
 
-int func_00128D08(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_003e_CopyTurnAngles(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0013C1C0(a, AtelPopStackInteger(a, ctx));
     return 0;
 }
@@ -164,11 +164,11 @@ int func_00128F48(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-int func_00128FF8(void) {
+int Native_0044_PadHeld(void) {
     return func_002D26C8(0, 0, func_0013AAD8());
 }
 
-int func_00129028(void) {
+int Native_0045_PadRepeat(void) {
     return func_002D26C8(0, 0, func_0013AAF8());
 }
 
@@ -180,16 +180,16 @@ int func_00129088(void) {
     return func_002D26C8(0, 0, func_0013AB18());
 }
 
-int func_001290B8(void) {
+int Native_0047_PadMapButtons(void) {
     return func_002D26C8(0, 0, func_0013AB28());
 }
 
-int func_001290E8(void)
+int Native_0048_PadHeldRaw(void)
 {
     return func_0013AAD8();
 }
 
-int func_00129108(void)
+int Native_0049_PadRepeatRaw(void)
 {
     return func_0013AAF8();
 }
@@ -199,24 +199,24 @@ int func_00129128(void)
     return func_0013AB08();
 }
 
-int func_00129148(void)
+int Native_004a_PadPressedRaw(void)
 {
     return func_0013AB18();
 }
 
-int func_00129168(void)
+int Native_004b_PadGetButtonsLow(void)
 {
     return func_0013AB28();
 }
 
-s32 func_00129188(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_004c_PadIsHeld(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
     return (func_002D26C8(0, 0, func_0013AAD8()) >> bit) & 1;
 }
 
-s32 func_001291D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_004f_PadIsRepeat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
@@ -230,28 +230,28 @@ s32 func_00129218(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return (func_002D26C8(0, 0, func_0013AB08()) >> bit) & 1;
 }
 
-s32 func_00129260(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_004d_PadIsPressed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
     return (func_002D26C8(0, 0, func_0013AB18()) >> bit) & 1;
 }
 
-s32 func_001292A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_004e_PadTestMapButton(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
     return (func_002D26C8(0, 0, func_0013AB28()) >> bit) & 1;
 }
 
-s32 func_001292F0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0050_PadIsHeldRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
     return (func_0013AAD8() >> bit) & 1;
 }
 
-s32 func_00129328(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0053_PadIsRepeatRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
@@ -265,14 +265,14 @@ s32 func_00129360(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return (func_0013AB08() >> bit) & 1;
 }
 
-s32 func_00129398(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0051_PadIsPressedRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
     return (func_0013AB18() >> bit) & 1;
 }
 
-s32 func_001293D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0052_PadTestButtonBit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
@@ -312,7 +312,7 @@ int func_00129408(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00129528(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_009b_TriggerSetLineVec(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float *p2 = (float *)AtelPopStackInteger(a, ctx); /* DEBT(CAST): reuse the second operand for its resolved address */
     int i1 = AtelPopStackInteger(a, ctx);
@@ -329,7 +329,7 @@ int func_00129528(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_00129408(a, op, ctx);
 }
 
-int func_00129628(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0055_TriggerSetRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float f = AtelPopStackFloat(a, ctx);
@@ -404,7 +404,7 @@ s32 func_00129830(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-s32 func_001298E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+s32 Native_0059_TriggerSetPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float halfWidth;
     float halfDepth;
     float halfHeight;
@@ -426,12 +426,12 @@ s32 func_001298E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_001299A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0058_TriggerSetPointDefault(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0013CE10(a, ctx, -1.0f);
-    return func_001298E8(a, op, ctx);
+    return Native_0059_TriggerSetPoint(a, op, ctx);
 }
 
-int func_001299F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_005a_TriggerSetPointYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float v = AtelPopStackFloat(a, ctx);
 
@@ -545,7 +545,7 @@ int func_00129E88(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00129F08(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_007b_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
     char *v;
 

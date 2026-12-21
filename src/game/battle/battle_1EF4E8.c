@@ -13,7 +13,7 @@ int func_001EF4E8(Actor *a, int *p, ScriptCtx *ctx)
     return *p = func_001B8198(*func_00144158(a), v, 0, 1);
 }
 
-int func_001EF548(Actor *ctx, int *p)
+int Native_70bc_ChrWaitEffect7_Poll(Actor *ctx, int *p)
 {
     int r = 5;
 
@@ -23,14 +23,14 @@ int func_001EF548(Actor *ctx, int *p)
     return r;
 }
 
-int func_001EF580(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70d1_ChrGetEffect7Count(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
     return MsGetChr(func_001B8198(*func_00144158(a), v, 0, 1))->fAD2;
 }
 
-int func_001EF5E0(Actor *ctx)
+int Native_7063_WaitEffect8(Actor *ctx)
 {
     int r = 5;
 
@@ -47,7 +47,7 @@ int func_001EF618(Actor *a, int *p, ScriptCtx *ctx)
     return *p = func_001B8198(*func_00144158(a), v, 0, 1);
 }
 
-int func_001EF678(Actor *ctx, int *p)
+int Native_70bd_ChrWaitEffect8_Poll(Actor *ctx, int *p)
 {
     int r = 5;
 
@@ -57,14 +57,14 @@ int func_001EF678(Actor *ctx, int *p)
     return r;
 }
 
-int func_001EF6B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70d2_ChrGetEffect8Count(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
     return MsGetChr(func_001B8198(*func_00144158(a), v, 0, 1))->fAD3;
 }
 
-int func_001EF710(Actor *ctx)
+int Native_7060_StatusEffectCheck(Actor *ctx)
 {
     u8 id = *func_00144158(ctx);
 
@@ -74,7 +74,7 @@ int func_001EF710(Actor *ctx)
     return 0;
 }
 
-int func_001EF748(Actor *ctx)
+int Native_7061_StatusEffectClear(Actor *ctx)
 {
     u8 id = *func_00144158(ctx);
 
@@ -84,7 +84,7 @@ int func_001EF748(Actor *ctx)
     return 0;
 }
 
-int func_001EF780(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70ef_EffectSendSignal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -93,7 +93,7 @@ int func_001EF780(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EF800(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7104_ComBufAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -111,12 +111,12 @@ int func_001EF878(Actor *ctx)
     return r;
 }
 
-int func_001EF8B0(Actor *a)
+int Native_7116_EffectSetGuard(Actor *a)
 {
     return func_001CFEC0(*func_00144158(a));
 }
 
-int func_001EF8D8(void)
+int Native_9000_DebugPrint(void)
 {
     func_002EF240(D_0056FE48);
     return 0;

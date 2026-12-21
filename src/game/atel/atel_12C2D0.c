@@ -7,11 +7,11 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_0012C2D0(Actor *a) {
+int Native_00c3_TurnIsActive(Actor *a) {
     return (func_0013C9C8(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) != 0;
 }
 
-int func_0012C300(Actor *a) {
+int Native_00c4_MoveIsActive(Actor *a) {
     return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) != 0;
 }
 
