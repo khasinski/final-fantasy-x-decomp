@@ -124,7 +124,7 @@ void func_01B09360(void *node, void *unused)
     /* DEBT(ORDER): Align the vertices before setting the blend state. */
     asm volatile("" : "+r"(vtx_tmp), "+r"(pkt_t1));
     r2_5_1 = 17;
-    *((float * volatile *) (&vtx_base)) = vtx_tmp;
+    vtx_base = vtx_tmp;
     vtx = vtx_tmp;
     {
       u8 b16_v = 0x48;
@@ -162,14 +162,14 @@ void func_01B09360(void *node, void *unused)
     r2_5_1 = (u32)tipPosition;
     /* DEBT(ORDER): Form the tip argument before writing packet offsets. */
     asm("" :  : "r"(r2_5_1));
-    ((volatile TrailHeader *)pkt_v0)->pa = n_a2;
+    pkt_v0->pa = n_a2;
     strip = (TrailQuad *)(prim_v1 + 1);
-    ((volatile TrailHeader *)pkt_v0)->va = vertexOffset;
-    ((volatile TrailHeader *)pkt_v0)->na = 0;
-    ((TrailHeader *)pkt_v0)->vna = 0;
-    ((TrailPrim *)prim_v1)->ptype = (u8)r2_9_1;
-    ((TrailPrim *)prim_v1)->flag = 0;
-    ((volatile TrailPrim *)prim_v1)->tex0 = 0;
+    pkt_v0->va = vertexOffset;
+    pkt_v0->vna = 0;
+    pkt_v0->na = 0;
+    prim_v1->ptype = (u8)r2_9_1;
+    prim_v1->flag = 0;
+    prim_v1->tex0 = 0;
     f1_255 = 255.0f;
     f0_1 = 1.0f;
     /* DEBT(ORDER): Separate the unit scale load from the segment count reload. */
@@ -332,21 +332,21 @@ void func_01B09360(void *node, void *unused)
         r2_5_1 = (u32)request;
         /* DEBT(ORDER): Set the lighting matrix and request argument before writing material and vertices. */
         asm("" :  : "r"(r2_9_1), "r"(r2_5_1));
-        ((volatile TrailDraw *)&draw)->material = a3_48;
-        ((volatile TrailDraw *)&draw)->vertices = (void *)n_a2;
-        ((volatile TrailDraw *)&draw)->context = t0_3550;
-        ((volatile TrailDraw *)&draw)->light = (void *)r2_9_1;
-        ((volatile TrailDraw *)&draw)->projection[3] = v1_m60;
-        ((volatile TrailDraw *)&draw)->packet = packet;
-        ((volatile TrailDraw *)&draw)->zero1C = 0;
-        ((volatile TrailDraw *)&draw)->normals = 0;
-        ((volatile TrailDraw *)&draw)->zeroC = 0;
-        ((volatile TrailDraw *)&draw)->offset = 0;
-        ((volatile TrailDraw *)&draw)->zero40 = 0;
-        ((volatile TrailDraw *)&draw)->projection[0] = v1_m60;
+        draw.material = a3_48;
+        draw.vertices = (void *)n_a2;
+        draw.context = t0_3550;
+        draw.light = (void *)r2_9_1;
+        draw.zero1C = 0;
+        draw.normals = 0;
+        draw.zeroC = 0;
+        draw.offset = 0;
+        draw.zero40 = 0;
+        draw.projection[0] = v1_m60;
+        draw.override = v1_m60;
         draw.projection[1] = v1_m60;
         draw.projection[2] = v1_m60;
-        ((volatile TrailDraw *)&draw)->override = v1_m60;
+        draw.projection[3] = v1_m60;
+        draw.packet = packet;
         D_01B00048 = func_002B7B20(a0_pkt, (TrailDraw *)r2_5_1);
       }
     }
