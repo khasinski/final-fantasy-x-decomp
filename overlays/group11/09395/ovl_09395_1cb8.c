@@ -24,7 +24,7 @@ int func_01B01CB8(Slot80 *a0)
     ((volatile Slot80 *)a0)->pose.angles[3] = 1;
     ((volatile Slot80 *)a0)->pose.angles[2] = 0;
     ((volatile Slot80 *)a0)->pose.scale[3] = 1.0f;
-    ((volatile Slot80 *)a0)->pose.scale[2] = f;
+    ((volatile Slot80 *)a0)->pose.scale[2] = f; /* DEBT(FAKE): volatile cast steers store order */
     ((volatile Slot80 *)a0)->pose.scale[0] = f;
     /* DEBT(ORDER): Keep f, a0->pose.scale[0] live across the preceding stores. */
     __asm__("" : "+f"(f));

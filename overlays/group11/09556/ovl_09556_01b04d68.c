@@ -67,7 +67,7 @@ retry:
     case 2:
         if (o->flags & 4) {
             o->state = 10000;
-            goto retry;
+            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 10000:

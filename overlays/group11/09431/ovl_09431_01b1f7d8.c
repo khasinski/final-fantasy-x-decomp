@@ -315,7 +315,7 @@ void func_01B1F7D8(void *arg)
                 edge.x = center.x - (side.x + side.x) * prev.w;
                 edge.z = center.z - (side.z + side.z) * prev.w;
                 func_002DD0B0(out2, f_edge);
-                goto tail;
+                goto tail; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
             }
             { r6 = (Vec *)q.points[1]; __asm__("" : "+r"(r6)); cursor = r6; } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         }
@@ -405,7 +405,7 @@ tail:
         prevRight = vi - 1;
         rightIndex = vi + 2;
 
-        goto check_span;
+        goto check_span; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
         do {
             {
                 __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -418,7 +418,7 @@ check_span:
             {
                 r3 = span;
                 if (r3 >= 2)
-                    goto last;
+                    goto last; /* DEBT(GOTO): rotated loop exit; structured loop likely original */
                 {
                     int off = r3 << 2;
                     int *sz = sizes;
@@ -432,7 +432,7 @@ check_span:
                 }
                 if (left > 0) {
                     span = r3 + 1;
-                    goto main;
+                    goto main; /* DEBT(GOTO): rotated loop back-edge; structured loop likely original */
                 }
             }
         } while (1);

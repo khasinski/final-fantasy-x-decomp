@@ -11,10 +11,10 @@ typedef struct {
     u8 sub190[0x0C];
     float f19C;
     u8 sub1A0[0x20];
-    volatile float f1C0;
-    volatile float f1C4;
-    volatile float f1C8;
-    volatile float f1CC;
+    volatile float f1C0; /* DEBT(FAKE): volatile field steers load/store order */
+    volatile float f1C4; /* DEBT(FAKE): volatile field steers load/store order */
+    volatile float f1C8; /* DEBT(FAKE): volatile field steers load/store order */
+    volatile float f1CC; /* DEBT(FAKE): volatile field steers load/store order */
     u8 sub1D0[0x10];
 } OvlObj4428;
 

@@ -40,7 +40,7 @@ typedef struct {
 
 typedef struct {
     u8 padding[0x640];
-    void *volatile handle;
+    void *volatile handle; /* DEBT(FAKE): volatile field steers load order */
 } Resources;
 /* Group 11 effect overlays load at this address. */
 #define EFFECT_RESOURCES ((Resources *)0x01B00000)

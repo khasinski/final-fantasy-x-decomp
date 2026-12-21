@@ -3,7 +3,7 @@
 #include "externs.h"
 #define F32(p, i) (*(float *)((u8 *)(p) + (i)))
 #define S32(p, i) (*(s32 *)((u8 *)(p) + (i)))
-#define VF32(p, i) (*(volatile float *)((u8 *)(p) + (i)))
+#define VF32(p, i) (*(volatile float *)((u8 *)(p) + (i))) /* DEBT(FAKE): volatile macro steers float load/store order */
 #define PTR(p, i) (*(void **)((u8 *)(p) + (i)))
 typedef struct {
     u8 pad[0x18];
@@ -147,9 +147,9 @@ void func_01B027F8(Task_09307_01b027f8 *task)
             }
             func_01B03A10(p.word);
             {
-                s32 z = *(volatile s32 *)(obj1130 + 0x28);
-                s32 x = *(volatile s32 *)(obj1130 + 0x20);
-                s32 y = *(volatile s32 *)(obj1130 + 0x24);
+                s32 z = *(volatile s32 *)(obj1130 + 0x28); /* DEBT(FAKE): volatile read steers load order */
+                s32 x = *(volatile s32 *)(obj1130 + 0x20); /* DEBT(FAKE): volatile read steers load order */
+                s32 y = *(volatile s32 *)(obj1130 + 0x24); /* DEBT(FAKE): volatile read steers load order */
                 S32(obj10E0, 0x30) = x;
                 S32(obj10E0, 0x34) = y;
                 S32(obj10E0, 0x38) = z;

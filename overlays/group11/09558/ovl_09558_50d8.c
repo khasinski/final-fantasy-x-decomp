@@ -95,7 +95,7 @@ loop:
             u8 *context = fp->context;
             u8 *parent = D_01B00B98;
             u8 *root;
-            volatile FadeState *fade;
+            volatile FadeState *fade; /* DEBT(FAKE): volatile pointer only steers field store order */
             u8 *model;
 
             *(volatile void **)&p[1] = parent;
@@ -180,7 +180,7 @@ loop:
 
             fade->f30 = 0.5f;
             a10.fade.state = (void *)fade;
-            ((volatile struct FadeMessage *)p)->step = 0.03f;
+            ((volatile struct FadeMessage *)p)->step = 0.03f; /* DEBT(FAKE): volatile cast steers store order */
             fade->f6C = 0.5f;
             fade->f68 = 0.5f;
             fade->f64 = 0.5f;
@@ -218,7 +218,7 @@ loop:
             func_01B03E30(&fp->animation, character);
             func_01B04080(&fp->model, character, &fp->source, (MdcHdr *)D_01B11100, 0x20000);
             fp->state = 10;
-            goto loop;
+            goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
     case 10:
         if (fp->frame < 40) {
@@ -232,7 +232,7 @@ loop:
             break;
         }
         fp->state = 30;
-        goto loop;
+        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     case 30:
         func_01B05018(&fp->emitter, &fp->source, &fp->target, fp->context, &fp->rotation);
         fp->timer = 39;
@@ -253,7 +253,7 @@ loop:
         fp->emitter.state = 10000;
         fp->attached.state = 20;
         fp->state = 20;
-        goto loop;
+        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     case 20:
         fp->timer = 20;
         fp->state = 21;
@@ -281,7 +281,7 @@ loop:
             func_01B0A818(pf);
         }
         fp->state = 10000;
-        goto loop;
+        goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     case 10000:
         {
             u32 t;

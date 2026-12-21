@@ -108,7 +108,7 @@ void func_01B01F48(Arg1F48 *a0)
     r_3_1 = (void *)12;
 
     if (st == (u32)r_3_1) {
-        goto case_12;
+        goto case_12; /* DEBT(GOTO): manual switch dispatch; switch likely original */
     } else if (st < 13) {
         if (st == 1)
             goto case_1; /* DEBT(GOTO): preserve ee-gcc CFG */

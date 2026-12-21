@@ -12,7 +12,7 @@ void func_01B05E38(CharacterInit *arg)
     func_002DD128(draw->matrix);
 
     {
-        volatile CharacterDraw *ordered = draw;
+        volatile CharacterDraw *ordered = draw; /* DEBT(FAKE): volatile pointer only steers field store order */
         P6Node30 *light = arg->light;
         u32 col;
         void *resource;

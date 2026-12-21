@@ -81,7 +81,7 @@ int func_01B010F8(float *out, float *p1, float *p2, float radius)
         if (t >= 0.0f) {
             t = z1 - p1[2];
             if (dz * t >= 0.0f) {
-                goto done;
+                goto done; /* DEBT(GOTO): plain if condition likely original */
             }
         }
         *(volatile float *)&out[2] = z2;

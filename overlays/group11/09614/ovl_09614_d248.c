@@ -565,7 +565,7 @@ retry:
             func_01B18230(&command->link);
             {
                 void *root = D_01B00FB0;
-                r_6 = (u32)(*(AnimationPrograms *volatile *)&D_01B1D5EC);
+                r_6 = (u32)(*(AnimationPrograms *volatile *)&D_01B1D5EC); /* DEBT(FAKE): volatile read steers load order */
                 r_5 = (u32)D_01B1D5C0;
 
                 m60.h.particle.object = slot;
@@ -687,7 +687,7 @@ retry:
                 ((volatile SceneCharacterTransform *)&D_01B04810)->character = character;
             }
             ((volatile SceneTranslationInit *)&m60.h.translation)->source = &D_01B04810.node;
-            ((volatile SceneTranslationInit *)&m60.h.translation)->object = p4cd0;
+            ((volatile SceneTranslationInit *)&m60.h.translation)->object = p4cd0; /* DEBT(FAKE): volatile cast steers store order */
             command->translation.parent = &D_01B00F70;
             func_01B16EE0(&command->translation);
             p4cd0->translation[1] = 5.0f;
@@ -717,7 +717,7 @@ retry:
                 *(volatile float *)&pos->vector[0] = 0.0f;
                 *(volatile float *)&pos->vector[1] = 0.0f;
                 *(volatile float *)&pos->vector[3] = 1.0f;
-                ((volatile Msg_p_09614 *)&m60.h.p)->p0 = rot;
+                ((volatile Msg_p_09614 *)&m60.h.p)->p0 = rot; /* DEBT(FAKE): volatile cast steers store order */
                 command->p.p4 = &D_01B00F70;
                 func_01B17578(command);
                 rot->angles[0] = 0x4000;
@@ -787,7 +787,7 @@ retry:
                     *(volatile float *)&scale->v.w = 0.126f;
                     m60.h.b1.p0 = p5360;
                     ((volatile ComponentTransformNode *)p5360)->position = position;
-                    r_3 = *(volatile u8 *)&D_01B00F6C;
+                    r_3 = *(volatile u8 *)&D_01B00F6C; /* DEBT(FAKE): volatile read steers load order */
                     m60.h.b1.b5 = (u8)r_3;
                 }
                 func_01B182B8(command);

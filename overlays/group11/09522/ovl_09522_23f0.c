@@ -191,7 +191,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
         fn_ovl_6fc0(p);
 
         {
-            u32 v = *(volatile u32 *)&g_ovl_758;
+            u32 v = *(volatile u32 *)&g_ovl_758; /* DEBT(FAKE): volatile read steers load order */
             *(volatile u32 *)&p[1] = (u32)g_ovl_b38;
             a10.w[2] = (u32)s4->sub7f0;
             p[3] = (u32)g_ovl_880;

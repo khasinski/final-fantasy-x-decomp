@@ -93,7 +93,7 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
         work->b4D = 0;
         *(volatile u8 *)&work->b4C = 0x80;
         *(volatile u_long64 *)&work->u10 = 0;
-        work->u18 = *(volatile u32 *)(obj + 0xC8);
+        work->u18 = *(volatile u32 *)(obj + 0xC8); /* DEBT(FAKE): volatile read steers load/store order */
         *(volatile u32 *)&work->u1C = 0;
         *(volatile u16 *)&sub->hA8 = 0;
         *(volatile u16 *)&sub->hAA = 0;

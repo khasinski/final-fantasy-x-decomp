@@ -54,13 +54,13 @@ retry:
     if (st != 1) {
         if (st != 0) {
             if (st == 2) {
-                goto state2;
+                goto state2; /* DEBT(GOTO): manual switch dispatch; switch likely original */
             }
             if (st == 10000) {
-                goto state10000;
+                goto state10000; /* DEBT(GOTO): manual switch dispatch; switch likely original */
             }
             tmr = o->timer;
-            goto done;
+            goto done; /* DEBT(GOTO): manual switch dispatch; switch likely original */
 
         }
         {
@@ -71,7 +71,7 @@ retry:
             next = st + 1;
             o->state = next;
         }
-        goto done;
+        goto done; /* DEBT(GOTO): manual switch dispatch; switch likely original */
 
     }
     tmr = o->timer;
@@ -189,7 +189,7 @@ state10000:
     func_01B10968(m1);
     tmr = o->timer;
     o->state = 20000;
-    goto done;
+    goto done; /* DEBT(GOTO): manual switch dispatch; switch likely original */
 
 done_load:
     tmr = o->timer;

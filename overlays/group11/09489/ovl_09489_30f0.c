@@ -8,7 +8,7 @@ typedef struct {
     u8 sub120[0x20];    /* 0x120 */
     float pos140[4];    /* 0x140 */
     u8 sub150[0x20];    /* 0x150 */
-    volatile float scale170[4];  /* 0x170 */
+    volatile float scale170[4];  /* 0x170 */ /* DEBT(FAKE): volatile field steers load/store order */
     u8 sub180[0x150];   /* 0x180 */
     float f2D0;         /* 0x2D0 */
     int w2D4;           /* 0x2D4 */

@@ -275,7 +275,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         func_01B02E58(D_01B02080);
         r2 = 10;
         work->state = r2;
-        goto case10_body;
+        goto case10_body; /* DEBT(GOTO): skip redundant address setup on fallthrough to case 10 */
     }
     case 10:
         p4 = &packet[4];

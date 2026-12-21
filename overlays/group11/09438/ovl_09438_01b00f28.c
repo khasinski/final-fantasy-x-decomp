@@ -221,7 +221,7 @@ void func_01B00F28(void) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = *(volatile u64 *)&D_006F2D40;
+    p->d[0] = *(volatile u64 *)&D_006F2D40; /* DEBT(FAKE): volatile read steers load order */
     p->d[1] = 0x47ULL;
     p++;
 
