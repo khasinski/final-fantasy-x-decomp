@@ -230,7 +230,7 @@ typedef struct SaveData {
     /* 0x28 */ u8 effectMode;
     /* 0x29 */ u8 x29;
     /* 0x2A */ u8 restoreEvent;
-    /* 0x2B */ u8 x2B;
+    /* 0x2B */ u8 x2B; /* read by an ATEL opcode only in debug builds (func_0012DA60) */
     /* 0x2C */ s32 loveParams[8];
     /* 0x4C */ u32 loveEventBits[20];
     /* 0x9C */ u8 pad9C[0x10];
@@ -245,11 +245,11 @@ typedef struct SaveData {
     /* 0xD3 */ u8 xD3;
     /* 0xD4 */ u16 areaOverride;
     /* 0xD6 */ u8 hasAreaOverride;
-    /* 0xD7 */ u8 xD7;
+    /* 0xD7 */ u8 waterBattleEffect; /* AtelGet/SetWaterBattleEffect (port names, medium); 1 in the early Baaj-area saves */
     /* 0xD8 */ AtelMovieRequest movie;
     /* 0xE4 */ AtelBattleEndStatus battleEnd;
     /* 0xE8 */ u16 dispatchAllBattleEndSignals;
-    /* 0xEA */ u16 xEA;
+    /* 0xEA */ u16 sphereMonitor; /* AtelGetSphereMonitor (port name, medium) */
     /* 0xEC */ char textEC[32];
     /* 0x10C */ s32 words10C[0x38];
     /* 0x1EC */ AtelSaveVars eventVars;

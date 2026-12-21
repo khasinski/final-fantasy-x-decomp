@@ -995,12 +995,12 @@ void func_0014AD58(int v)
     if (v != 0) {
         v = 1;
     }
-    r->xD7 = v;
+    r->waterBattleEffect = v;
 }
 
 int func_0014AD88(void)
 {
-    return func_00124828()->xD7;
+    return func_00124828()->waterBattleEffect;
 }
 
 void func_0014ADA8(void)
@@ -1068,12 +1068,12 @@ void TkCh_Dispose(Chr *v)
 
 void func_0014AEF8(u16 v)
 {
-    func_00124828()->xEA = v;
+    func_00124828()->sphereMonitor = v;
 }
 
 u16 func_0014AF20(void)
 {
-    return func_00124828()->xEA;
+    return func_00124828()->sphereMonitor;
 }
 
 s32 func_0014AF40(s32 def)

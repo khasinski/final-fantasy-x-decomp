@@ -940,7 +940,7 @@ void TkInitSaveWork(void)
     s->xD3 = 0;
     s->areaOverride = 0;
     s->hasAreaOverride = 0;
-    s->xD7 = 0;
+    s->waterBattleEffect = 0;
     for (i = 0; i < 0x38; i++) {
         s->words10C[i] = 0;
     }
@@ -969,7 +969,7 @@ void TkInitSaveWork(void)
     s->x2B = 0;
     s->battleEnd = 0;
     s->dispatchAllBattleEndSignals = 0;
-    s->xEA = 0;
+    s->sphereMonitor = 0;
     s->textEC[0] = 0;
     func_00145C10();
     TkRefreshSoundMode();
