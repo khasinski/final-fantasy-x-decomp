@@ -708,11 +708,11 @@ next_chr:
             *(float volatile *)&p7420->coord[0] = 0.0f;
             a0 = m;
 
-            *(s32 volatile *)&p7780->w20 = k3000;
-            *(s32 volatile *)&p7780->w24 = k800;
-            *(s32 volatile *)&p7780->w28 = 0;
-            *(float volatile *)p71d0->translation = 0.0f;
-            *(float volatile *)&p71d0->translation[1] = 0.0f;
+            p7780->w20 = k3000;
+            p7780->w24 = k800;
+            p7780->w28 = 0;
+            p71d0->translation[1] = 0.0f;
+            p71d0->translation[0] = 0.0f;
             vec40[0] = 0.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
@@ -772,11 +772,11 @@ next_chr:
             *(float volatile *)&p7420->coord[0] = 0.0f;
             a0 = m;
 
-            *(s32 volatile *)&p7780->w20 = k3000;
-            *(s32 volatile *)&p7780->w24 = k800;
-            *(s32 volatile *)&p7780->w28 = 0;
-            *(float volatile *)p71d0->translation = 0.0f;
-            *(float volatile *)&p71d0->translation[1] = 0.0f;
+            p7780->w20 = k3000;
+            p7780->w24 = k800;
+            p7780->w28 = 0;
+            p71d0->translation[1] = 0.0f;
+            p71d0->translation[0] = 0.0f;
             vec40[0] = 0.0f;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
