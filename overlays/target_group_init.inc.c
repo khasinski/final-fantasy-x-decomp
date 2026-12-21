@@ -209,7 +209,7 @@ void func_01B0E198(TargetGroupInit *args)
             group->center.v.w = 1.0f;
             func_002DD0B0(&group->special_position, &group->center.v);
             group->flags |= 8;
-            goto center_ready;
+            goto center_ready; /* goto: search hit: skip remaining targets and average calculation */
         }
         get_center(&group->targets[i].character, &position);
 #else

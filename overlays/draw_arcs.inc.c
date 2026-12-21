@@ -10,7 +10,7 @@ static inline void d2_wait(void)
 {
 wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
-        goto wait;
+        goto wait; /* DEBT(GOTO): DMA polling loop; while loop likely original */
     }
 }
 
@@ -255,7 +255,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
                 arc->fade_in--;
         } else {
             if (!arc->lifetime)
-                goto next;
+                goto next; /* DEBT(GOTO): plain continue in structured loop */
             if (arc->lifetime < 16)
                 buf->alpha = arc->lifetime * 8;
             else

@@ -107,7 +107,7 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
             u16 pc1;
             register TrailPrim *g0 asm("$2");
             s8 pt;
-            volatile OmdH *h2;
+            volatile OmdH *h2; /* DEBT(FAKE): volatile pointer only steers OmdH field store order */
             TrailPrim *g1;
             mask = ~15u;
             fp_raw = (u32)h0 + offsetof(OmdH, prim) + 15;
@@ -137,7 +137,7 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
             *((s32 *)&((OmdH *)GAP_TRAIL_HEADER)->flag) = 0;
             faces = (QuadPair *)(g0 + 1);
             f100 = 100.0f;
-            asm volatile("" : "+r"(pc1) : "f"(f100), "r"(pt), "r"(g0));
+            asm volatile("" : "+r"(pc1) : "f"(f100), "r"(pt), "r"(g0)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
             h2 = (OmdH *)GAP_TRAIL_HEADER;
             f1_0 = 1.0f;
             h2->blend.bytes.alphafix = 0;
@@ -170,12 +170,12 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
                 c1 = q.count[1];
                           rgb = e2->center;
                 edgeColor = e0->edge;
-                asm volatile("" : "+r"(edgeColor) : "r"(rgb));
+                asm volatile("" : "+r"(edgeColor) : "r"(rgb)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 alpha = (u32)(s32)op;
                 asm("" : "+r"(alpha));
                 *((int *)&counts[1]) = c1;
                 g2 = group;
-                asm volatile("" : "+r"(g2));
+                asm volatile("" : "+r"(g2)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 c0 = q.count[0];
                 asm("");
                 *((float *)&edge.w) = f1_0;
@@ -201,7 +201,7 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
             register Vec *cp asm("$3") = &center;
             register int *sz asm("$6") = counts;
             register Vec *sp_ asm("$7");
-            asm volatile("" : "+r"(cp), "+r"(sz));
+            asm volatile("" : "+r"(cp), "+r"(sz)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
             centerPtr = cp;
             sp_ = &side;
             {
@@ -210,7 +210,7 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
                 register Vec *ep asm("$5");
                 dp = &delta;
                 ep = &edge;
-                asm volatile("" : "+r"(sp_), "+r"(dp), "+r"(ep));
+                asm volatile("" : "+r"(sp_), "+r"(dp), "+r"(ep)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 sizes = sz;
                 sidePtr = sp_;
                 asm("");
@@ -228,7 +228,7 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
                     z0 = 0;
                     o2 = vp + 2;
                     spn = 1;
-                    asm volatile("" : "+r"(op), "+r"(drp), "+r"(z0), "+r"(spn) : "r"(o2));
+                    asm volatile("" : "+r"(op), "+r"(drp), "+r"(z0), "+r"(spn) : "r"(o2)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                     olderPtr = op;
                     drawPtr = drp;
                     asm("");
@@ -248,9 +248,9 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
 spin:
         if (left <= 0) {
             cursor = (Vec *)q.points[1];
-            goto spin;
+            goto spin; /* DEBT(GOTO): polling loop; structured while likely original */
         }
-        goto first;
+        goto first; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
         do {
             do {
                 {
@@ -302,7 +302,7 @@ main:
                     *((s16 *)&gp->pc) = pc;
                     faces++;
                 }
-                goto bottom;
+                goto bottom; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
 first:
                 func_002DD0B0(nextPtr, cursor);
                 {
@@ -324,7 +324,7 @@ first:
                 edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
                 edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
                 func_002DD0B0(out2, edgePtr);
-                goto tail;
+                goto tail; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
 bottom:
                 {
                     float py = prev.y;
@@ -368,7 +368,7 @@ tail:
                 out1 = out0 + 1;
                 out2 = o2e;
             }
-            goto check_span;
+            goto check_span; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
             do {
                 {
                     int sp_i = span;
@@ -380,12 +380,12 @@ check_span:
                     /* DEBT(REG): Keep the span index in v1 across the limit check and reload. */
                     register int s asm("$3") = span;
                     if (s >= 2)
-                        goto last;
+                        goto last; /* DEBT(GOTO): rotated loop exit; structured loop likely original */
                     cursor = (Vec *)q.points[1];
                     left = *(int *)((u8 *)sizes + (s << 2));
                     if (left > 0) {
                         span = s + 1;
-                        goto main;
+                        goto main; /* DEBT(GOTO): rotated loop back-edge; structured loop likely original */
                     }
                 }
             } while (1);
@@ -486,14 +486,14 @@ last:
             register OmdH *hp asm("$4");
             TrailDraw *dp;
             u32 d3, d4 asm("$4"), d5 asm("$5");
-            asm volatile("" : "=r"(d3), "=r"(d4), "=r"(d5));
+            asm volatile("" : "=r"(d3), "=r"(d4), "=r"(d5)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
             wp = (Matrix *)worldPtr;
             pkt = D_01B00048;
             asm("" :  : "r"(d3), "r"(d4), "r"(d5));
             hp = h;
             vp = (Matrix *)viewPtr;
             dp = drawPtr;
-            asm volatile("" : "+r"(vp), "+r"(dp));
+            asm volatile("" : "+r"(vp), "+r"(dp)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
             *((void * volatile *)&draw.light) = vp;
             *((void * volatile *)&draw.projection[3]) = wp;
             *((void * volatile *)&draw.packet) = pkt;
@@ -502,7 +502,7 @@ last:
             {
                 void *ret = op1_md_draw(hp, dp);
                 u32 e3, e4 asm("$4"), e5 asm("$5"), e6 asm("$6");
-                asm volatile("" : "=r"(e3), "=r"(e4), "=r"(e5), "=r"(e6));
+                asm volatile("" : "=r"(e3), "=r"(e4), "=r"(e5), "=r"(e6)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 D_01B00048 = ret;
                 asm("" : : "r"(e3), "r"(e4), "r"(e5), "r"(e6));
             }

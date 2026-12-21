@@ -83,7 +83,7 @@ next_prim:
         }
         prim++;
         P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, spr, P1_MD_4FD0_VTX_SHIFT);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
     default:
         break;
     }

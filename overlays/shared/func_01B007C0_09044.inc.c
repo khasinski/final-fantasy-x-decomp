@@ -11,12 +11,12 @@ void SHARED_FN(V6HeapOwner *o)
     key = (o->keyHigh << 16) + o->keyLow;
     for (i = 0; i < 64; i++) {
         if (SHARED_S2[i] == key) {
-            goto found;
+            goto found; /* goto: search hit: skip free-slot scan and error path */
         }
     }
     for (i = 0; i < 64; i++) {
         if (SHARED_S2[i] == 0) {
-            goto alloc;
+            goto alloc; /* goto: search hit: skip error path and free step */
         }
     }
     SHARED_S3(SHARED_S4);

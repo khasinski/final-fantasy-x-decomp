@@ -119,7 +119,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
 
     {
         void *v0_5310 = D_01B05310;
-        c_3_0 = *(void *volatile *)&sp.sub418;
+        c_3_0 = *(void *volatile *)&sp.sub418; /* DEBT(FAKE): volatile stack read steers load order */
         u.m.p00 = c_3_0;
         p->p04 = v0_5310;
         v0_5310 = s1->sub430;
@@ -175,7 +175,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         u.m.p10 = s4_29e0;
         u.m.u0C.h.h2 = r5;
         p->p18 = v1_1380;
-        c_3_0 = *(void *volatile *)&sp.a1;
+        c_3_0 = *(void *volatile *)&sp.a1; /* DEBT(FAKE): volatile stack read steers load order */
         {
             void *v0_430 = *(void**)&sp.sub430;
             *(void *volatile *)&u.m.p08 = s1;
@@ -210,8 +210,8 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         u.m.p00 = v1_540;
         p->p04 = (void *)r5;
         u.m.p18 = r4;
-        v1_540 = *(void *volatile *)&sp.sub430;
-        v0_fl = (void *)*(s32 volatile *)&sp.flag;
+        v1_540 = *(void *volatile *)&sp.sub430; /* DEBT(FAKE): volatile stack read steers load order */
+        v0_fl = (void *)*(s32 volatile *)&sp.flag; /* DEBT(FAKE): volatile stack read steers load order */
         u.m.u0C.p = v1_540;
         v1_540 = sp.a1;
         u.m.p14 = r9;

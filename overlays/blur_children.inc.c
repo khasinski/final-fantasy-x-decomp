@@ -237,7 +237,7 @@ void BLUR_DRAW(P6Iter *arg0) {
                 "sqc2 $vf29, 0x0(%2)"
                 : : "r"(s2->fade.currentColor), "r"(s2->fade.colorDelta), "r"(&s2->fade.colorRate) : "memory");
             if (t >= 1.0f) {
-                goto set_v30;
+                goto set_v30; /* goto: shared color clamp path with already-finished branch */
             }
         }
         if (s2->fade.scalarPhase >= 1.0f) {
@@ -247,7 +247,7 @@ void BLUR_DRAW(P6Iter *arg0) {
             s2->fade.scalarPhase += s2->fade.scalarRate;
             s2->fade.currentScalar += s2->fade.scalarDelta * s2->fade.scalarRate;
             if (t >= 1.0f) {
-                goto set_f64;
+                goto set_f64; /* goto: shared scalar clamp path with already-finished branch */
             }
         }
     }

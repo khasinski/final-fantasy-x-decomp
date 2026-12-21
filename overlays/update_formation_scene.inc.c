@@ -195,7 +195,7 @@ static inline void descendActor(Actor *a, void *path, float drop)
                 SCENE_SET_MOTION(a, MOTION + 2); \
             else { \
                 phase = ((a)->age - DELAY) * 0x8000 / (PERIOD); \
-                goto RISE; \
+                goto RISE; /* goto: shared ASCEND_ALONG tail with previous motion branch */ \
             } \
         } else { \
             EXTRA \

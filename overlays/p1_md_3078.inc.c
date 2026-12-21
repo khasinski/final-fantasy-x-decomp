@@ -148,13 +148,13 @@ next_prim:
             P1_MD_DRAW_TRIS_2FE0(prim, s3_tmp, vtx_buf, nrm_buf, spr);
 #endif
         }
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
     default:
         break;
     }
 wait_dma:
-    if (*(volatile u32 *)0x1000A000 & 0x100) {
-        goto wait_dma;
+    if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: GIF DMA D2_CHCR, bit 8 = STR (HW MMIO) */
+        goto wait_dma; /* DEBT(GOTO): DMA polling loop; while loop likely original */
     }
     func_002B39C0(0x1800);
     (void)stack_pad;

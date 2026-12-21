@@ -2,7 +2,7 @@
 void SHARED_FN(void)
 {
     OvlR6Obj *o = D_0054D5E8[1];
-    u16 t0 = *(volatile u32 *)0x10000000;
+    u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
     if (o->w58 != 0) {
         o->w54 = o->w58;
@@ -16,5 +16,5 @@ void SHARED_FN(void)
         SHARED_S1(SHARED_S2);
         func_002EA328(1);
     }
-    D_00551C98 = *(volatile u32 *)0x10000000 - t0;
+    D_00551C98 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 }

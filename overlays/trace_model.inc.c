@@ -191,7 +191,7 @@ int TRACE_MODEL(MdcHdr *model, const Vector direction, const Vector origin, Vect
                 Group *packet = trace->packet;
                 Triangle *triangle = (Triangle *)(packet + 1);
                 if (packet->kind != packet_type)
-                    goto done;
+                    goto done; /* goto: exit nested loops to cleanup on non-triangle packet */
                 trace->triangles = packet->count;
                 while (trace->triangles > 0) {
                     Vector *a = vertices + triangle->vertex[0];

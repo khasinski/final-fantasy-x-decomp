@@ -23,7 +23,7 @@ void SHARED_FN(void *a0, u_long128 *pts, int n)
                 if (SHARED_S1 < 0) {
                     SHARED_S1 = n - 1;
                 }
-                goto reload;
+                goto reload; /* goto: shared point-reload tail with previous branch */
             }
         }
         *cur = SHARED_S2;

@@ -87,7 +87,7 @@ void V6_RT0_FN_NOOP1(void)
 void V6_RT0_FN_STEP(void)
 {
     OvlR6Obj *o = D_0054D5E8[1];
-    u16 t0 = *(volatile u32 *)0x10000000;
+    u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
     if (o->w58 != 0) {
         o->w54 = o->w58;
@@ -101,13 +101,13 @@ void V6_RT0_FN_STEP(void)
         func_00120108(V6_RT0_ERR_MEM);
         func_002EA328(1);
     }
-    D_00551C98 = *(volatile u32 *)0x10000000 - t0;
+    D_00551C98 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 }
 
 void V6_RT0_FN_DRAW(void)
 {
     OvlR6Obj *o = D_0054D5E8[1];
-    u16 t0 = *(volatile u32 *)0x10000000;
+    u16 t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 
     if (o->w58 != 0) {
         o->w54 = o->w58;
@@ -122,7 +122,7 @@ void V6_RT0_FN_DRAW(void)
         D_003F3944 = o->w54;
     }
     if (D_007649A0 != 0) {
-        D_00551CA0 = *(volatile u32 *)0x10000000 - t0;
+        D_00551CA0 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
         if (o->heapBuffer != 0) {
             func_206C3F8(o->w54 - o->w58, o->wB0, 1);
             func_206C3F8(func_00293CD8(o->pA8), o->wAC, 2);
@@ -138,7 +138,7 @@ void V6_RT0_FN_POST(void)
 {
     OvlR6Obj *o = D_0054D5E8[1];
 
-    (void)*(volatile u32 *)0x10000000;
+    (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
     if (o != 0) {
         if (o->w58 == 0) {
             o->w54 = D_003F3944;
@@ -162,12 +162,12 @@ void V6_RT0_FN_START(V6HeapOwner *o)
     key = (o->keyHigh << 16) + o->keyLow;
     for (i = 0; i < 64; i++) {
         if (V6_RT0_KEYS[i] == key) {
-            goto found;
+            goto found; /* goto: search hit: skip free-slot scan and error path */
         }
     }
     for (i = 0; i < 64; i++) {
         if (V6_RT0_KEYS[i] == 0) {
-            goto alloc;
+            goto alloc; /* goto: search hit: skip error path and free step */
         }
     }
     func_00120108(V6_RT0_ERR_SLOT);

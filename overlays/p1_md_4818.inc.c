@@ -90,7 +90,7 @@ next_prim:
         }
         prim++;
         P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, P1_MD_4818_VTX_SHIFT);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
     default:
         break;
     }
