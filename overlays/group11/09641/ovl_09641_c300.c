@@ -837,7 +837,7 @@ loop:
     case 97:
         if (w->w2C >= 125) {
             w->state = 10000;
-            goto loop;
+            goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 10000:

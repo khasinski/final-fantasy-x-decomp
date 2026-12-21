@@ -227,7 +227,7 @@ void func_01B089B8(Task_09621_89b8 *task)
     int i;
 
     *(Task_09621_89b8 *volatile *)&r[SLOT_TASK] = task;
-    w = *(Work_09621_89b8 *volatile *)&task->work;
+    w = *(Work_09621_89b8 *volatile *)&task->work; /* DEBT(FAKE): volatile read steers load order */
 
 again:
     switch (w->stage) {
@@ -520,7 +520,7 @@ again:
             func_01B15AE8(a0p);
         }
         w->stage = 20;
-        goto again;
+        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     }
     case 20:
         w->delay = 110;
@@ -658,7 +658,7 @@ again:
                 f4 = 4.0f;
                 __asm__ volatile("" : "+r"(a0q));
                 *(volatile float *)&((PulseArgs_09621_89b8 *)s2_reg)->finalY = f8;
-                tgt = *(void *volatile *)&w->pulseTarget;
+                tgt = *(void *volatile *)&w->pulseTarget; /* DEBT(FAKE): volatile read steers load order */
                 *(volatile float *)&((PulseArgs_09621_89b8 *)s2_reg)->finalX = f2;
                 *(volatile float *)&((PulseArgs_09621_89b8 *)s2_reg)->initialY = f4;
                 *(volatile float *)&((PulseArgs_09621_89b8 *)s2_reg)->initialGain = f1_0;
@@ -675,7 +675,7 @@ again:
                 func_01B0B758(a0q);
             }
             w->stage = 40;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 40:
@@ -692,7 +692,7 @@ again:
             w->position.value[3] = 1.0f;
             func_01B06C08(w->burst, &w->bodyTransform, &w->position);
             w->stage = 30;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 30:
@@ -805,7 +805,7 @@ again:
             }
             func_01B08700(&w->spawner, &w->rightLink, &w->bodyTransform, w->pulseTarget);
             w->stage = 50;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 50:
@@ -830,7 +830,7 @@ again:
                 func_01B15A40(r2_4_1);
             }
             w->stage = 60;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 60:
@@ -905,7 +905,7 @@ again:
                     r2_2_1 = (void *)D_01B007C0;
                     __asm__("" : "+r"(r2_2_1), "=r"(pv) : "r"(r2_3_1));
                     if (s3_reg < (int)r2_2_1)
-                        goto next;
+                        goto next; /* DEBT(GOTO): goto loop prevents loop-invariant hoisting; for/do-while likely original */
                 }
             } else {
                 Blur_09621_89b8 *b2;
@@ -1152,7 +1152,7 @@ again:
     case 66:
         if (w->delay <= 0) {
             w->stage = 10000;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 10000: {

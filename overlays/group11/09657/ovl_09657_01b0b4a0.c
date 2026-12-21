@@ -443,7 +443,7 @@ retry:
                 func_01B16068((ComponentTransformInit *)xf);
             }
             s4->state = 20;
-            goto retry;
+            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         case 20:
             s4->stateFrames = 0;
@@ -480,7 +480,7 @@ retry:
             /* fallthrough */
         case 24:
             s4->state = 30;
-            goto retry;
+            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         case 30:
             s4->state = 31;
             s4->stateFrames = 0;
@@ -534,7 +534,7 @@ retry:
                 m50.animation.resource = (AnimationPrograms *)r_a1;
                 r_a0 = (u8 *)message;
                 r_a1 = (u8 *)0x01B10000;
-                asm volatile("" : "+r"(r_a0), "+r"(r_a1));
+                asm volatile("" : "+r"(r_a0), "+r"(r_a1)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 message->data = r_v0;
                 r_a1 += -28976;
                 m50.animation.transform = (ComponentTransformNode *)r_a3;
@@ -544,27 +544,27 @@ retry:
             {
                 float w = 0.4f;
                 SceneTranslation *pos;
-                (*(volatile s32 *)&D_01B09C38) = 10;
+                (*(volatile s32 *)&D_01B09C38) = 10; /* DEBT(FAKE): volatile cast steers store order */
                 pos = p7150;
                 asm("" : "+r"(pos));
-                (*(volatile float *)&p73e0->v.z) = 1.0f;
+                (*(volatile float *)&p73e0->v.z) = 1.0f; /* DEBT(FAKE): volatile cast steers store order */
                 r_v0 = (u8 *)(s4->state);
                 (p73e0->v.w) = w;
                 r_v0++;
-                (*(volatile float *)&p73e0->v.x) = 1.0f;
+                (*(volatile float *)&p73e0->v.x) = 1.0f; /* DEBT(FAKE): volatile cast steers store order */
                 (s4->state) = (u32)r_v0;
                 r_v0 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r_v0));
-                (*(volatile float *)&p73e0->v.y) = 1.0f;
+                asm volatile("" : "+r"(r_v0)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
+                (*(volatile float *)&p73e0->v.y) = 1.0f; /* DEBT(FAKE): volatile cast steers store order */
                 r_v0 += 0x7BC0;
-                (*(volatile s32 *)&s4->stateFrames) = 0;
+                (*(volatile s32 *)&s4->stateFrames) = 0; /* DEBT(FAKE): volatile cast steers store order */
                 *(void *volatile *)&((ComponentTransformNode *)r_v0)->position = pos;
             }
             /* fallthrough */
         }
         case 33:
             s4->state = 40;
-            goto retry;
+            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         case 40: {
             Msg50 *m = &m50;
             m50.scaleInit.node = p7410;
@@ -590,17 +590,17 @@ retry:
             {
                 AnimationNodeInit *message = &m50.animation;
                 r_a0 = (u8 *)0x01B20000;
-                r_a2 = *(void *volatile *)(r_a0 - 19412);
+                r_a2 = *(void *volatile *)(r_a0 - 19412); /* DEBT(FAKE): volatile read steers load order */
                 message->parent = &D_01B00D40;
                 r_a1 = (u8 *)3;
                 *(void *volatile *)&m50.animation.resource = r_a2;
                 r_v1 = (u8 *)0x01B20000;
-                asm volatile("" : "+r"(r_v1));
+                asm volatile("" : "+r"(r_v1)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 message->index = (s32)r_a1;
                 r_v1 += -19456;
                 r_a1 = (u8 *)0x01B10000;
                 r_a3 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r_a1), "+r"(r_a3));
+                asm volatile("" : "+r"(r_a1), "+r"(r_a3)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 message->data = r_v1;
                 r_a1 += -28208;
                 r_a3 += 0x7E60;
@@ -627,7 +627,7 @@ retry:
             /* fallthrough */
         case 44:
             s4->state = 50;
-            goto retry;
+            goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         case 50:
             s4->state = 51;
             /* fallthrough */
@@ -717,7 +717,7 @@ retry:
                 m80 = p7d10;
                 func_01B160B8(&m80);
                 s4->state = 60;
-                goto retry;
+                goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
             }
             break;
         case 60:
@@ -798,7 +798,7 @@ retry:
                 m8C = p8ed0;
                 func_01B19090(&m8C);
                 s4->state = 70;
-                goto retry;
+                goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
             }
             break;
         case 70:
@@ -877,7 +877,7 @@ retry:
         case 73:
             if (s4->stateFrames >= 50) {
                 s4->state = 10000;
-                goto retry;
+                goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
             }
             break;
         case 10000: {

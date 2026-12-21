@@ -81,7 +81,7 @@ loop:
                 float *vptr;
                 u8 *fbase = (u8 *)&st->batch.frames[0].timer;
                 vptr = vec;
-                goto loop_body;
+                goto loop_body; /* DEBT(GOTO): rotated loop entry; structured for loop likely original */
             loop_top:
                 next = i + 1;
             loop_body:
@@ -113,7 +113,7 @@ loop:
                 SPRITE_VELOCITY(p)[2] = 0.5f - (func_001ACED8() - 0.99f);
                 st->batch.angle[idx] = *(s16 *)(fbase + off4);
                 SPRITE_VELOCITY(p)[3] = (r * 0.75f + 0.15f) * 1.6f * 0.5f;
-                if (i < end) goto loop_top;
+                if (i < end) goto loop_top; /* DEBT(GOTO): rotated loop back-edge; structured for loop likely original */
                 }
             }
         }

@@ -464,7 +464,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
           origin = st.slots[FIRST_ORIGIN];
           *(float *)&obj->origins[1].v.z = 0.0f;
           transform = st.slots[FIRST_TRANSFORM];
-          asm volatile("" : "+r"(side) : "r"(&obj->actors[0]), "r"(transform));
+          asm volatile("" : "+r"(side) : "r"(&obj->actors[0]), "r"(transform)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
           obj->origins[1].v.x = fm12;
           func_01B0B430(sequence, actor, side, origin, transform);
         }
@@ -544,7 +544,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
         func_01B0CDF0(a0p);
       }
       obj->state = 10;
-      goto again;
+      goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     }
 
     case 10:
@@ -579,7 +579,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
       break;
     }
       obj->state = 10000;
-      goto again;
+      goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
 
     case 10000:
     {

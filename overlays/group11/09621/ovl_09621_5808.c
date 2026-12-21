@@ -263,7 +263,7 @@ again:
         a.pair.value = &w->target;
         func_01B0BDA0(p);
         w->stage = 100;
-        goto again;
+        goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     }
     case 100: {
         {
@@ -347,7 +347,7 @@ again:
         w->accel *= 0.9f;
         if (w->delay <= 0) {
             w->stage = 150;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 150: {
@@ -387,7 +387,7 @@ again:
         w->cameraRotation.angles[1] += 0x10;
         if (w->delay <= 0) {
             w->stage = 160;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 160:
@@ -427,7 +427,7 @@ again:
         w->target.offset[2] = w->base - (250.0f - w->speed);
         if (w->delay <= 0) {
             w->stage = 170;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 170: {
@@ -576,7 +576,7 @@ again:
         func_002DD020(w->eye.offset, D_01B00CF0, v);
         if (w->delay <= 0) {
             w->stage = 410;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 410: {
@@ -706,7 +706,7 @@ again:
         w->target.offset[2] = w->base - (w->speed + w->accel);
         if (w->delay <= 0) {
             w->stage = 500;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 500: {
@@ -774,7 +774,7 @@ again:
         w->cameraRotation.angles[1] += w->speedX;
         if (w->delay <= 0) {
             w->stage = 600;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 600: {
@@ -823,7 +823,7 @@ again:
     case 601:
         if (w->delay <= 0) {
             w->stage = 10000;
-            goto again;
+            goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 10000:

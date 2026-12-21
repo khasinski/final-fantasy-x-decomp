@@ -154,7 +154,7 @@ DEF_PP(func_01B13FF0)
 DEF_PP_R(func_01B13488)
 DEF_PPP(func_01B13958)
 static inline void call_func_01B13488_01(void *a0, void *a1) { struct { void *a0; void *a1; } m; m.a0 = a0; m.a1 = a1; func_01B13488(&m); }
-static inline void call_func_01B13FF0_v(void *a0, void *a1) { struct { void *a0; void *a1; } m; *(void * volatile *)&m.a0 = a0; m.a1 = a1; func_01B13FF0(&m); }
+static inline void call_func_01B13FF0_v(void *a0, void *a1) { struct { void *a0; void *a1; } m; *(void * volatile *)&m.a0 = a0; m.a1 = a1; func_01B13FF0(&m); } /* DEBT(FAKE): volatile cast steers store order */
 static inline void call_func_01B13FF0_10(void *a0, void *a1) { struct { void *a0; void *a1; } m; m.a1 = a1; m.a0 = a0; func_01B13FF0(&m); }
 DEF_PPPPPP(func_01B14CA8)
 DEF_PB1(func_01B14D30)

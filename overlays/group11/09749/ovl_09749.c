@@ -391,7 +391,7 @@ int func_01B01198(void)
         if (sw >= 5) {
             continue;
         }
-        goto *D_01B019B0[sw];
+        goto *D_01B019B0[sw]; /* DEBT(GOTO): computed goto jump table; switch likely original */
     L_c0:
         if (e->cnt == e->dur) {
             func_01B007D8(e, 0xC1);
