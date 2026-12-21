@@ -43,13 +43,14 @@ typedef struct PartySlot {
  * A memory card file prefixes this body with a separate 64-byte summary. */
 typedef char SaveCharacterName[0x14];
 
-/* The script reset clears this entire bank, including the halfword
- * read by func_0014AC00 at SaveData + 0xBEC. */
+/* The script reset clears this entire bank, including the story progress
+ * halfword read by func_0014AC00 at SaveData + 0xBEC (42 at the first save point,
+ * 3210 in a 175-hour save; menus unlock entries past thresholds such as 0x43 and 0x448). */
 typedef union AtelSaveVars {
     u8 bytes[ATEL_SAVE_VAR_BYTES];
     struct {
         u8 pad00[0xA00];
-        u16 hA00;
+        u16 storyProgress;
     } fields;
 } AtelSaveVars;
 
@@ -189,7 +190,8 @@ typedef struct MonsterCaptureEntry {
 typedef struct SaveBattleHistory {
     u16 itemsGained[16]; /* D_0031D69C */
     u16 itemsSpent[16]; /* D_0031D6BC */
-    u8 monsterCaptures[512]; /* DEBT(TYPE): ATEL can pass unchecked 12-bit indices. */
+    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (func_001E19A8); a late save fills 139 entries.
+                                DEBT(TYPE): ATEL can pass unchecked 12-bit indices. */
     u16 monstersMet[32]; /* D_0031D8DC */
     u16 monstersDefeated[32]; /* D_0031D91C */
     u16 keyItems[8];
