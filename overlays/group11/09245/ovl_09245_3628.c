@@ -543,10 +543,10 @@ retry:
                         a0 = cmd;
                         __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): place move a0,s0 at exact retail slot before msg stores */
                         st.s10.u10.m44d0.a = pfc0;
-                        *(float volatile *)&m44->c = f1;
-                        *(float volatile *)&m44->d = f03;
-                        *(float volatile *)&m44->f = f10;
-                        *(float volatile *)&m44->e = f10;
+                        m44->e = f10;
+                        m44->d = f03;
+                        m44->f = f10;
+                        m44->c = f1;
                         st.s10.u10.m44d0.g = 0;
                         func_01B044D0(a0);
                     }
