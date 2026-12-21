@@ -87,19 +87,6 @@ extern void func_01B080C8(void *msg);
 extern void func_01B0AA78(void *msg);
 extern void func_01B0EAA8(void *msg);
 
-static inline P5Chr *get_09f0(void)
-{
-    P5Chr *p = &D_01B009F0;
-    return p;
-}
-
-static inline void set_1340(Sub1340 *s, float a, float b, float c)
-{
-    s->f48 = a;
-    s->f4C = b;
-    s->f50 = c;
-}
-
 static __inline__ void init_particle_msg(void *data, void **q, float one, void *node)
 {
     q[0] = node;
@@ -108,8 +95,8 @@ static __inline__ void init_particle_msg(void *data, void **q, float one, void *
 }
 void func_01B01F48(Arg1F48 *a0)
 {
-    register void *r_3_1 __asm__("$3");
-    register s32 r18 __asm__("$18");
+    register void *r_3_1 __asm__("$3"); /* DEBT(REG): keeps switch root constant 12 and D_01B009F0 temps in v1 */
+    register s32 r18 __asm__("$18"); /* DEBT(REG): keeps D_01B00988 and shifted random value in s2 across case 11/20 */
     void *msg0[4]; /* sp+0x00 */
     void *msg1[6]; /* sp+0x10 */
     void *msg30;   /* sp+0x30 */
@@ -352,10 +339,10 @@ void func_01B01F48(Arg1F48 *a0)
                     __asm__("" :  : "r"(v1));
                     v0 = &D_01B009F0;
                     r18 <<= 14;
-                    a0m3 = msg0;
                     msg0[0] = v0;
-                    /* DEBT(ORDER): Keep r18, a0m3 live at this point to preserve instruction scheduling. */
-                    __asm__ volatile("" : "+r"(a0m3));
+                    a0m3 = msg0;
+                    /* DEBT(ORDER): Keep a0m3 ordered after msg0[0] = v0 and shift before s1->w44 store. */
+                    __asm__("" : "+r"(a0m3) : "r"(v0), "r"(r18) : "memory");
                     s1->w44 = r18;
                     msg0[1] = v1;
                     func_01B04480(a0m3);
