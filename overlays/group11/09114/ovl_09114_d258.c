@@ -477,8 +477,8 @@ retry:
 
                 m60.component70.message.rotation = rot;
                 m60.component70.message.scale = scale;
-                ((volatile Msg_component70 *)&m60.component70)->message.object = xf4;
-                ((volatile ComponentTransformInit *)&m->component)->parent = f70;
+                m60.component70.message.object = xf4;
+                m->component.parent = f70;
                 m60.component70.message.position = pos;
                 m60.component70.message.componentData = p5600;
             }
@@ -602,8 +602,8 @@ retry:
                 m->resource.target = D_01B00CA0;
                 /* DEBT(ORDER): Finish setting the resource target before the remaining message fields. */
                 asm("" : "+m"(m->resource.target));
-                ((volatile ResourceNodeInit *)&m60.resource)->resource = res30;
-                ((volatile ResourceNodeInit *)&m->resource)->index = 1;
+                m60.resource.resource = res30;
+                m->resource.index = 1;
                 m60.resource.object = effect;
             }
             func_01B1BF20(&m->resource);
@@ -656,7 +656,7 @@ retry:
                 *(volatile float *)&p4a30->current.r = r_f0;
                 *(volatile float *)&p4a30->target.r = r_f1_1;
                 *(volatile float *)&p4a30->target.a = f128;
-                ((volatile ColorTransitionMessage *)&m60.color)->transition = p4a30;
+                m60.color.transition = p4a30;
                 ((volatile ColorTransitionMessage *)&command->color)->step = step;
                 ((volatile ColorTransitionMessage *)&command->color)->repetitions = 1;
                 *(volatile float *)&p4a30->current.b = r_f0;
@@ -687,7 +687,7 @@ retry:
                 r_f0 = 255.0f;
                 *(volatile float *)&p4a30->current.r = r_f0;
                 *(volatile float *)&p4a30->target.a = 128.0f;
-                ((volatile ColorTransitionMessage *)&m60.color)->transition = p4a30;
+                m60.color.transition = p4a30;
                 black = 0.0f;
                 /* DEBT(ORDER): Keep black between the transition and step stores. */
                 asm("" : "+f"(black));
@@ -698,9 +698,9 @@ retry:
             *(volatile float *)&p4a30->current.b = r_f0;
             *(volatile float *)&p4a30->current.g = r_f0;
             *(volatile float *)&p4a30->current.a = 128.0f;
-            *(volatile float *)&p4a30->target.b = black;
-            *(volatile float *)&p4a30->target.g = black;
-            *(volatile float *)&p4a30->target.r = black;
+            p4a30->target.g = black;
+            p4a30->target.r = black;
+            p4a30->target.b = black;
             m->color.repetitions = 1;
             func_01B12B20(&m->color);
             r_f20 = 1.0f;
@@ -788,7 +788,7 @@ retry:
                     *(void *volatile *)&transform->position = target;
                     r_3 = 2;
                     *(volatile float *)&scale->v.w = f025;
-                    ((volatile AnimationNodeInit *)&m60.particle)->object = particle;
+                    m60.particle.object = particle;
                     ((volatile AnimationNodeInit *)&m->particle)->parent = &D_01B00FB0;
                     m60.particle.transform = transform;
                     m60.particle.resource = (AnimationPrograms *)r_2;
@@ -920,13 +920,13 @@ retry:
             m->p.p4 = f70;
             func_01B17A08(m);
             /* DEBT(ORDER): Set the object and uniform scale before the three axis stores. */
-            ((volatile ComponentTransformInit *)&m60.component)->object = xf6;
+            m60.component.object = xf6;
             *(volatile float *)&scale2->v.w = f06;
             m->component.componentData = d30;
             m60.component.scale = scale2;
-            *(volatile float *)&scale2->v.x = f1;
-            *(volatile float *)&scale2->v.y = f1;
-            *(volatile float *)&scale2->v.z = f1;
+            scale2->v.y = f1;
+            scale2->v.z = f1;
+            scale2->v.x = f1;
             m->component.parent = f70;
             m60.component.position = pos4610;
             m->component.rotation = D_01B00D00;
@@ -941,7 +941,7 @@ retry:
                 ((volatile AnimationNodeInit *)&m60.particle)->object = (AnimationNode *)r_4;
                 m60.particle.resource = programs;
                 ((volatile AnimationNodeInit *)&m60.particle)->transform = (ComponentTransformNode *)r_5;
-                ((volatile AnimationNodeInit *)&m->particle)->index = 3;
+                m->particle.index = 3;
                 ((ComponentTransformNode *)r_5)->state = 1;
                 m->particle.data = eb50;
                 m->particle.parent = &D_01B00FB0;
@@ -959,7 +959,7 @@ retry:
                 baseNode->position = r_21_p;
                 /* DEBT(ORDER): Store the transition step before setting the fade object. */
                 *(volatile float *)&((PositionTransition *)r_21_p)->step = 0.35f;
-                ((volatile Msg_w *)&m60.w)->p0 = p44f0;
+                m60.w.p0 = p44f0;
                 m->w.w8 = 0xFF;
                 m->p.p4 = parent;
             }
@@ -1372,7 +1372,7 @@ retry:
                 *(volatile float *)&p4a30->current.r = r_f0;
                 *(volatile float *)&p4a30->target.r = black;
                 *(volatile float *)&p4a30->target.a = f128;
-                ((volatile ColorTransitionMessage *)&m60.color)->transition = p4a30;
+                m60.color.transition = p4a30;
                 ((volatile ColorTransitionMessage *)&command->color)->step = 1.0f / 30.0f;
                 ((volatile ColorTransitionMessage *)&command->color)->repetitions = one;
                 *(volatile float *)&p4a30->current.b = r_f0;
@@ -1598,7 +1598,7 @@ retry:
             r_2 = (s32)&D_01B04DC0[1];
             r_f1_1 = 0.122499995f;
 
-            *(volatile float *)&p4cd0->translation[1] = height;
+            p4cd0->translation[1] = height;
             ((P6Node30 *)r_2)->v.w = r_f1_1;
             ((P6Node30 *)r_2)->v.z = 1.0f;
             m60.particle.object = (AnimationNode *)r_6;
