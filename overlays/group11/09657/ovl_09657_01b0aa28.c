@@ -7,6 +7,9 @@
 extern int D_01B00908;
 extern u8 D_01B00AC0[];
 extern u8 D_01B00D60[];
+extern u8 D_01B06BF0[];
+extern u8 D_01B071A0[];
+extern u8 D_01B08100[];
 typedef struct {
     P6Node30 position;
     u8 pad30[4];
@@ -28,15 +31,11 @@ extern u8 D_01B07770_b[];
 extern u8 D_01B07770_c[];
 extern u8 D_01B07FB0_b[];
 extern u8 D_01B07FB0_c[];
-extern u8 D_01B07FB0_d[];
-extern u8 D_01B08100_b[];
-extern u8 D_01B08100_c[];
 extern u8 D_01B077A0_b[];
 extern u8 D_01B077A0_c[];
 extern u8 D_01B05450_b[];
 extern u8 D_01B05450_c[];
 extern u8 D_01B071A0_b[];
-extern u8 D_01B06E10_a[];
 extern u8 D_01B08100_d[];
 extern float D_01B1B3F8;
 
@@ -65,12 +64,12 @@ extern void func_01B16068(void *);
 
 void func_01B0AA28(ControllerTask *a0)
 {
-    register int r2_2_1 __asm__("$2");
-    register float r2_f0_1 __asm__("$f0");
-    register u8 *r2_3_1 __asm__("$3");
-    register u8 *r2_6_1 __asm__("$6");
-    register u8 *r2_5_1 __asm__("$5");
-    register void *r2_4_1 __asm__("$4");
+    register int r2_2_1 __asm__("$2"); /* DEBT(REG): keeps temp/scalar loads in v0 across case 410/400/700 */
+    register float r2_f0_1 __asm__("$f0"); /* DEBT(REG): keeps float store temps in $f0 across case 410/700 */
+    register u8 *r2_3_1 __asm__("$3"); /* DEBT(REG): keeps pointer temps in v1 across case 410/700 */
+    register u8 *r2_6_1 __asm__("$6"); /* DEBT(REG): keeps address temps in a2 across case 410/700 */
+    register u8 *r2_5_1 __asm__("$5"); /* DEBT(REG): keeps address temps in a1 across case 410 */
+    register void *r2_4_1 __asm__("$4"); /* DEBT(REG): keeps call arg/address temps in a0 across case 410/400/700 */
     struct {
         float mtx[16];
         float vec[4];
@@ -119,12 +118,12 @@ void func_01B0AA28(ControllerTask *a0)
             {
                 u8 *v1 = (u8 *)0x01B00000;
                 void *arg0;
-                __asm__("" : "+r"(v1));
+                __asm__("" : "+r"(v1)); /* DEBT(ORDER): prevents folding 0x01B00000+0x908 so CSE does not hoist D_01B00908 */
                 c_r2 = (u8 *)0x01B00000;
                 m = &frame.u.m0;
-                __asm__ volatile("" : "+r"(c_r2), "+r"(m));
+                __asm__ volatile("" : "+r"(c_r2), "+r"(m)); /* DEBT(ORDER): keeps lui s2,0x1b0 and addiu s0,sp,112 ordered before +0xD20 */
                 c_r2 = c_r2 + 0xD20;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): keeps addiu s2,3360 before lw v0,2312(v1) */
                 r2_2_1 = *(int *)(v1 + 0x908);
                 arg0 = m;
                 m->p[1] = c_r2;
@@ -142,7 +141,7 @@ void func_01B0AA28(ControllerTask *a0)
                 r2_4_1 = D_01B07350;
                 frame.u.m0.p[0] = r2_4_1;
                 r2_4_1 = (u8 *)m;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders move a0,s0 before sw s2,4(s0) */
                 m->p[1] = c_r2;
                 func_01B14848(r2_4_1);
             }
@@ -151,9 +150,9 @@ void func_01B0AA28(ControllerTask *a0)
                 /* Position vector of D_01B07350 relative to the cached node address. */
                 P6Vec *v0 = (P6Vec *)((u32)position - 0xD0);
                 frame.u.m0.p[0] = actor;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders sw s3,112(sp) before move a0,s0 */
                 r2_4_1 = (u8 *)m;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders move a0,s0 before sw v0,116(sp) */
                 frame.u.m0.p[1] = v0;
                 func_01B10C68(r2_4_1);
             }
@@ -161,7 +160,7 @@ void func_01B0AA28(ControllerTask *a0)
             {
                 r2_5_1 = D_01B07350_b;
                 r2_6_1 = D_01B07770_b;
-                __asm__("" :  : "r"(r2_6_1));
+                __asm__("" :  : "r"(r2_6_1)); /* DEBT(ORDER): keeps D_01B07770_b load live in a2 before f20 store */
                 ((P6Node30 *)r2_5_1)->v.w = f20;
                 frame.u.m0.p[0] = r2_6_1;
                 m->p[1] = c_r2;
@@ -179,9 +178,9 @@ void func_01B0AA28(ControllerTask *a0)
                     r2_4_1 = D_01B07350_c;
                     r2_5_1 = D_01B07FB0_c;
                     r2_3_1 = (u8 *)0x01B00000;
-                    __asm__("" : "+r"(r2_3_1) : "r"(r2_5_1));
+                    __asm__("" : "+r"(r2_3_1) : "r"(r2_5_1)); /* DEBT(ORDER): splits D_01B00AC0 lui/addiu around sw a0,140(sp) */
                     frame.u.s.m1.p[3] = r2_4_1;
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): orders sw a0,140(sp) before addiu v0,sp,128 */
                     m1 = &frame.u.s.m1;
                     frame.u.s.m1.p[0] = r2_5_1;
                     r2_3_1 += 0xAC0;
@@ -232,7 +231,7 @@ void func_01B0AA28(ControllerTask *a0)
                 }
 
                 {
-                    r2_5_1 = D_01B06E10_a;
+                    r2_5_1 = D_01B06E10;
                     r2_6_1 = D_01B05450_c;
                     frame.u.m0.p[0] = r2_5_1;
                     m->p[1] = c_r2;
@@ -241,17 +240,11 @@ void func_01B0AA28(ControllerTask *a0)
                 }
 
                 {
-                    u8 *tv0 = (u8 *)0x01B00000;
-                    u8 *tv1;
-                    __asm__("" : "+r"(tv0)); /* DEBT(ORDER): Keep tv0 live in a register at this instruction boundary. */
-                    tv1 = (u8 *)0x01B00000;
-                    __asm__("" : "+r"(tv1)); /* DEBT(ORDER): Keep tv1 live in a register at this instruction boundary. */
+                    u8 *tv0 = D_01B06BF0;
+                    u8 *tv1 = D_01B071A0;
                     m->p[1] = c_r1;
-                    __asm__(""); /* DEBT(ORDER): Preserve scheduling after `m->p[1] = c_r1`. */
-                    tv0 += 0x6BF0;
-                    tv1 += 0x71A0;
                     r2_4_1 = m;
-                    __asm__(""); /* DEBT(ORDER): Preserve scheduling after `r2_4_1 = m`. */
+                    __asm__("" : "+r"(r2_4_1)); /* DEBT(ORDER): keeps move a0,s0 before D_01B06BF0/D_01B071A0 stores */
                     frame.u.m0.p[2] = tv0;
                     frame.u.m0.p[0] = tv1;
                     func_01B14D18(r2_4_1);
@@ -287,10 +280,10 @@ void func_01B0AA28(ControllerTask *a0)
                 void *arg0;
                 r2_3_1 = D_01B077A0_b;
                 frame.u.m0.p[3] = position;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders sw s6,124(sp) before tv0/-0x2000 and lui a1,0x1b1 */
                 tv0 = -0x2000;
                 r2_5_1 = (u8 *)0x01B10000;
-                __asm__("" : "+r"(r2_5_1) : "r"(tv0));
+                __asm__("" : "+r"(r2_5_1) : "r"(tv0)); /* DEBT(ORDER): splits D_01B08100 lui/addiu around m->p[5] and v.y stores */
                 m->p[5] = c_r3;
                 ((P6RotNode30 *)r2_3_1)->v.y = tv0;
                 r2_5_1 -= 0x7F00;
@@ -321,7 +314,7 @@ void func_01B0AA28(ControllerTask *a0)
             {
                 float f2 = position->v.x;
                 float fz;
-                r2_3_1 = D_01B08100_b;
+                r2_3_1 = D_01B08100;
                 r2_f0_1 = position->v.y;
                 fz = position->v.z;
                 second->translation[0] = f2;
@@ -383,10 +376,10 @@ void func_01B0AA28(ControllerTask *a0)
                 ((P6Obj150 *)r2_6_1)->order = 0;
                 tv0 = 0x1000;
                 f1 = -35.29838562011719f;
-                __asm__("" :  : "r"(r2_6_1), "r"(tv0), "f"(f1));
+                __asm__("" :  : "r"(r2_6_1), "r"(tv0), "f"(f1)); /* DEBT(ORDER): keeps r2_6_1/tv0/f1 live before D_01B07FB0_b load */
                 r2_6_1 = D_01B07FB0_b;
                 f2 = -14.0f;
-                __asm__("" :  : "f"(r2_f0_1));
+                __asm__("" :  : "f"(r2_f0_1)); /* DEBT(ORDER): preserves float reg/sched ordering before translation stores */
                 second->translation[0] = f3;
                 position->v.x = 0.0f;
                 second->translation[1] = f1;
@@ -534,7 +527,7 @@ void func_01B0AA28(ControllerTask *a0)
         {
             CallMsg *m_first = &frame.u.m0;
             func_01B0DDB0(m_first);
-            __asm__("" : "+r"(m_first) :  : "memory");
+            __asm__("" : "+r"(m_first) :  : "memory"); /* DEBT(ORDER): blocks hoisting case 700 loads across func_01B0DDB0 */
         }
 
         translation = second->translation;
@@ -553,31 +546,31 @@ void func_01B0AA28(ControllerTask *a0)
 
             {
                 float fv = frame.vec[1];
-                r2_2_1 = (int)D_01B08100_c;
+                r2_2_1 = (int)D_01B08100;
                 second->translation[1] = fv - 20.0f;
                 func_002DCF48(frame.mtx, (u8 *)r2_2_1 - 0xB0);
             }
             {
                 void *arg2 = translation;
-                __asm__("" : "+r"(arg2));
+                __asm__("" : "+r"(arg2)); /* DEBT(ORDER): preserves arg2 copy scheduling for func_002DCE08 */
                 func_002DCE08(&position->v, frame.mtx, arg2);
             }
 
             {
-                r2_4_1 = D_01B07FB0_d;
+                r2_4_1 = D_01B07FB0;
                 r2_f0_1 = -400.0f;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders -400.0f load before D_01B077A0 address load */
                 r2_3_1 = (u8 *)&D_01B077A0;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders D_01B077A0 load before first->source store */
                 first->source = (ComponentTransformNode *)r2_4_1;
                 ((P6RotNode30 *)r2_3_1)->v.z = 0;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): separates first->source/v.z stores from second->translation stores */
                 second->translation[2] = r2_f0_1;
                 second->source = (ComponentTransformNode *)r2_4_1;
                 second->translation[1] = 0.0f;
                 second->translation[0] = f50;
                 ((P6RotNode30 *)r2_3_1)->v.x = 0;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): orders v.x=0 before v.y=0 in sched2 */
                 ((P6RotNode30 *)r2_3_1)->v.y = 0;
             }
         }
