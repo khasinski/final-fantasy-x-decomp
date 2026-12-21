@@ -138,8 +138,8 @@ int func_00254EB8(int i, int a)
 /* libmscd / sce file I/O */
 int func_00162ED8(int i);
 int func_00165D90(int type, int id);
-extern int func_002FC4E0(const char *, int, ...);
-extern int func_002FCB20(int, void *, int);
+extern int sceOpen(const char *, int, ...);
+extern int sceRead(int, void *, int);
 void *func_0011D420(s32 size, s32 align, u8 *name, s32 line);
 extern s32 D_0078E4BC;
 
@@ -160,13 +160,13 @@ s32 CDfileSize_PC(s32 id) {
         if (func_00254B90() != 0) {
             name = func_00254BB0(idx);
             if (name != 0) {
-                fd = func_002FC4E0((const char *)name, 1);
+                fd = sceOpen((const char *)name, 1);
                 if (fd < 0) {
                     return 0;
                 }
-                size = func_002FC8E8(fd, 0, 2);
+                size = sceLseek(fd, 0, 2);
                 size = ((size + 0xF) / 16) * 0x10;
-                func_002FC768(fd);
+                sceClose(fd);
             }
         }
     }
@@ -187,18 +187,18 @@ void func_00254FF8(int fd, const char *name)
 
 /* load a whole host file into a new buffer; returns the buffer as an int handle (DEBT(TYPE), see funcs.h) */
 s32 func_00255020(const char *name, s32 *size_out) {
-    s32 fd = func_002FC4E0(name, 1);
+    s32 fd = sceOpen(name, 1);
     s32 size;
     s32 buf;
 
     func_00254FF8(fd, name);
-    size = func_002FC8E8(fd, 0, 2);
-    func_002FC8E8(fd, 0, 0);
+    size = sceLseek(fd, 0, 2);
+    sceLseek(fd, 0, 0);
     buf = (s32)user_malloc((size + 3) / 4 * 4, 0xA, D_00573850, 0x165);
-    func_002F8660(0);
-    func_002FCB20(fd, (void *)buf, size);
-    func_002FC768(fd);
-    func_002F8660(0);
+    GetCop0(0);
+    sceRead(fd, (void *)buf, size);
+    sceClose(fd);
+    GetCop0(0);
     if (size_out != 0) {
         *size_out = size;
     }
@@ -206,22 +206,22 @@ s32 func_00255020(const char *name, s32 *size_out) {
 }
 
 void *func_00255100(const char *name, s32 *size_out) {
-    s32 fd = func_002FC4E0(name, 1);
+    s32 fd = sceOpen(name, 1);
     s32 size;
     void *buf;
 
     func_00254FF8(fd, name);
-    size = func_002FC8E8(fd, 0, 2);
-    func_002FC8E8(fd, 0, 0);
+    size = sceLseek(fd, 0, 2);
+    sceLseek(fd, 0, 0);
     if (FFXIsPC() == 1 && ffx_debugmode == 0) {
         buf = user_malloc((size + 3) / 4 * 4, 0xA, D_00573850, 0x188);
     } else {
         buf = func_0011D420((size + 3) / 4 * 4, 0xA, (u8 *)D_00573850, 0x18A);
     }
-    func_002F8660(0);
-    func_002FCB20(fd, buf, size);
-    func_002FC768(fd);
-    func_002F8660(0);
+    GetCop0(0);
+    sceRead(fd, buf, size);
+    sceClose(fd);
+    GetCop0(0);
     if (size_out != 0) {
         *size_out = size;
     }
@@ -279,33 +279,33 @@ void func_00255238(void)
             if (entry != 0) {
                 int fd;
                 func_002F0008(D_006A3410, D_00573868, entry->name);
-                fd = func_002FC4E0(D_006A3410, 0x8001);
+                fd = sceOpen(D_006A3410, 0x8001);
                 if (fd < 0) {
                     BREAK();
                 }
                 while (1) {
-                    func_002FD050(fd, 1, &status);
+                    sceIoctl(fd, 1, &status);
                     if (status == 0)
                         break;
                     func_0017135C(1);
                 }
-                func_002FC8E8(fd, entry->offset, 0);
+                sceLseek(fd, entry->offset, 0);
                 while (1) {
-                    func_002FD050(fd, 1, &status);
+                    sceIoctl(fd, 1, &status);
                     if (status == 0)
                         break;
                     func_0017135C(1);
                 }
-                func_002F8660(0);
-                func_002FCB20(fd, req->buffer.dst, entry->size);
+                GetCop0(0);
+                sceRead(fd, req->buffer.dst, entry->size);
                 while (1) {
-                    func_002FD050(fd, 1, &status);
+                    sceIoctl(fd, 1, &status);
                     if (status == 0)
                         break;
                     func_0017135C(1);
                 }
-                func_002FC768(fd);
-                func_002F8660(0);
+                sceClose(fd);
+                GetCop0(0);
                 goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else if (D_005661F4 != 0) {
                 int total;
@@ -318,16 +318,16 @@ void func_00255238(void)
                         remainder = sectors << 11;
                         Sa_CdRead_task(req->lsn, total, req->buffer.dst, read_mode, req->file_type);
                         total -= remainder;
-                        func_002F8660(0);
+                        GetCop0(0);
                         func_002EEF1C(req->buffer.dst, req->buffer.dst + 5, remainder);
                         Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
                                        req->file_type);
-                        func_002F8660(0);
+                        GetCop0(0);
                         func_002EEF1C(req->buffer.dst + remainder, scratch, total - 5);
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     } else {
                         Sa_CdRead_task(req->lsn, 0x800, scratch, read_mode, req->file_type);
-                        func_002F8660(0);
+                        GetCop0(0);
                         func_002EEF1C(req->buffer.dst, scratch_payload, total - 5);
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
@@ -342,7 +342,7 @@ void func_00255238(void)
                             Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
                                            req->file_type);
                         } else {
-                            func_002F8660(0);
+                            GetCop0(0);
                             goto after_copy; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
                     } else {
@@ -353,7 +353,7 @@ void func_00255238(void)
                         __asm__(""); /* DEBT(ORDER): keep remainder mask after Sa_CdRead_task delay slot */
                         remainder = total & 0x7FF;
                     }
-                    func_002F8660(0);
+                    GetCop0(0);
                     func_002EEF1C(req->buffer.dst + total - remainder, scratch, remainder);
                 after_copy:
                     if (req->compressed == 0) {
@@ -382,30 +382,30 @@ void func_00255238(void)
             } else {
                 if (req->lsn != 0) {
                     char *path = D_0078F330[i];
-                    int fd = func_002FC4E0(path, 1);
+                    int fd = sceOpen(path, 1);
                     cd->fd5C = fd;
                     func_00254FF8(fd, path);
-                    func_002FC8E8(cd->fd5C, req->lsn << 11, 0);
-                    func_002F8660(0);
-                    func_002FCB20(cd->fd5C, req->buffer.dst, req->size);
-                    func_002FC768(cd->fd5C);
-                    func_002F8660(0);
+                    sceLseek(cd->fd5C, req->lsn << 11, 0);
+                    GetCop0(0);
+                    sceRead(cd->fd5C, req->buffer.dst, req->size);
+                    sceClose(cd->fd5C);
+                    GetCop0(0);
                     goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                 } else {
                     char *path = D_0078F330[i];
-                    int fd = func_002FC4E0(path, 0x8001);
+                    int fd = sceOpen(path, 0x8001);
                     cd->fd5C = fd;
                     func_00254FF8(fd, path);
-                    func_002F8660(0);
-                    func_002FCB20(cd->fd5C, req->buffer.dst, req->size);
+                    GetCop0(0);
+                    sceRead(cd->fd5C, req->buffer.dst, req->size);
                     while (1) {
-                        func_002FD050(cd->fd5C, 1, &status);
+                        sceIoctl(cd->fd5C, 1, &status);
                         if (status == 0)
                             break;
                         func_0017135C(1);
                     }
-                    func_002FC768(cd->fd5C);
-                    func_002F8660(0);
+                    sceClose(cd->fd5C);
+                    GetCop0(0);
                 }
             }
         }

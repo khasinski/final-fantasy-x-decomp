@@ -36,6 +36,6 @@ void ovl_09475_0b28(void) {
     p->d[0] = 0x5ULL;
     p->d[1] = 0x8ULL;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

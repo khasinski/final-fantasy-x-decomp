@@ -87,7 +87,7 @@ void func_01B01D00(void)
     }
     if (r == 1 && w->w1F2C == 1) {
         func_01B04A58(-1, 0);
-        func_001CDDD8(D_01B0A220);
+        MsEffectTerminate(D_01B0A220);
     }
 }
 

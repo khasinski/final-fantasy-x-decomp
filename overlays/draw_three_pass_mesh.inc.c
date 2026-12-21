@@ -171,7 +171,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     p++;
     p->d[0] = 0x8000008080UL;
     p->d[1] = 59;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
     g = (Group *)((u8 *)mesh + mesh->groups);
     positions = (ShortVec *)((u8 *)mesh + mesh->positions);
@@ -254,7 +254,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 }
                 if (!func_002DD9F8(projected[0], projected[1], projected[2])) {
                     func_002DA610(0, 0);
-                    func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(base));
+                    sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(base));
                 }
             }
         }
@@ -273,6 +273,6 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     p++;
     p->d[0] = D_006F2CE0[6];
     p->d[1] = 78;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

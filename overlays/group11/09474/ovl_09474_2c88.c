@@ -37,7 +37,7 @@ void func_01B02C88(void) {
 
     mat_ptr = ctx->model;
     draw.flags = 0x5C;
-    draw.packetStart = func_001038F8();
+    draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 0x44;
     draw.drawIdHi = 0x80;
     draw.x0A = 0;

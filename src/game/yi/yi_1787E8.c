@@ -142,12 +142,12 @@ int func_00178800(const u8 *str, int x0, int y0, int center, const u8 *rgba)
                 }
             }
 
-            func_002F8660(0);
-            func_002DBF78(func_002DB6D8(2), 0, 0x100);
+            GetCop0(0);
+            sceDmaSync(func_002DB6D8(2), 0, 0x100);
             func_002DA610(0, 0);
-            func_002DBB00(func_002DB6D8(2), pkt, p - pkt);
+            sceDmaSendN(func_002DB6D8(2), pkt, p - pkt);
             func_002DA610(0, 0);
-            func_002DBF78(func_002DB6D8(2), 0, 0x1000);
+            sceDmaSync(func_002DB6D8(2), 0, 0x1000);
             str++;
             x += 8;
         }
@@ -259,12 +259,12 @@ void func_00178C08(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, in
                 }
             }
 
-            func_002F8660(0);
-            func_002DBF78(func_002DB6D8(2), 0, 0x100);
+            GetCop0(0);
+            sceDmaSync(func_002DB6D8(2), 0, 0x100);
             func_002DA610(0, 0);
-            func_002DBB00(func_002DB6D8(2), pkt, p - pkt);
+            sceDmaSendN(func_002DB6D8(2), pkt, p - pkt);
             func_002DA610(0, 0);
-            func_002DBF78(func_002DB6D8(2), 0, 0x1000);
+            sceDmaSync(func_002DB6D8(2), 0, 0x1000);
             str++;
             x += 8;
             cur_col++;
@@ -288,7 +288,7 @@ extern const YiColor D_0056C3D8;
 extern const YiColor D_0056C3E0;
 
 extern int func_002F46B0(char *buf, const char *fmt, char *ap);
-extern void func_002D9A48(void);
+extern void sceGsResetPath(void);
 extern int func_002DE228(int port, int slot, u8 *buf);
 extern void func_002EA328(int status) __attribute__((noreturn));
 
@@ -371,7 +371,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   func_002EF240(D_0056C388);
   for (i = 0x77; i >= 0; i--)
   {
-    func_002DA578(0);
+    sceGsSyncV(0);
   }
 
   BREAK();
@@ -392,7 +392,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
     func_002EA328(1);
   }
   func_002DA610(0, 0);
-  func_002D9A48();
+  sceGsResetPath();
   pkt = D_0065B550;
   pkt->w[0] = 0x8000;
   pkt->w[1] = 0x10030000;
@@ -441,12 +441,12 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   yi_set_gs_reg(p++, YI_GS_XYZ((u32)((cx + 0xB8) << 4), (u32)((cy + 0xB0) << 4), 0x800000), 5);
   n = p - pkt;
   pkt->w[0] |= n - 1;
-  func_002F8660(0);
-  func_002DBF78(func_002DB6D8(2), 0, 0x100);
+  GetCop0(0);
+  sceDmaSync(func_002DB6D8(2), 0, 0x100);
   func_002DA610(0, 0);
-  func_002DBB00(func_002DB6D8(2), pkt, n);
+  sceDmaSendN(func_002DB6D8(2), pkt, n);
   func_002DA610(0, 0);
-  func_002DBF78(func_002DB6D8(2), 0, 0x100);
+  sceDmaSync(func_002DB6D8(2), 0, 0x100);
   func_00178C08(D_0056C3B0, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
   clear.r = 0;
   clear.g = 0;
@@ -469,7 +469,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   {
     for (i = 0x77; i >= 0; i--)
     {
-      func_002DA578(0);
+      sceGsSyncV(0);
     }
 
     while (1)
@@ -486,14 +486,14 @@ void yiAssert(int cont, char *file, char *fmt, ...)
       {
         break;
       }
-      func_002DA578(0);
+      sceGsSyncV(0);
     }
 
     return;
   }
   for (i = 0x77; i >= 0; i--)
   {
-    func_002DA578(0);
+    sceGsSyncV(0);
   }
 
   BREAK();
@@ -572,9 +572,9 @@ void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
 
     n = p - buf;
     buf[0].w[0] |= n - 1;
-    func_002F8660(0);
+    GetCop0(0);
     func_002DA610(0, 0);
-    func_002DBB00(func_002DB6D8(2), buf, n);
+    sceDmaSendN(func_002DB6D8(2), buf, n);
 }
 
 

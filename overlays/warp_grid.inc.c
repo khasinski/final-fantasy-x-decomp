@@ -134,7 +134,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p++;
     p->d[0] = 0x8000008080ULL;
     p->d[1] = 0x3B;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     uv = Sg_PacketGetPtr();
@@ -238,7 +238,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
             p->w[3] = 0;
             p++;
             func_002DA610(0, 0);
-            func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(packet));
+            sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(packet));
         }
         left = right;
     }
@@ -253,6 +253,6 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p++;
     p->d[0] = D_006F2CE0[12];
     p->d[1] = 0x47;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

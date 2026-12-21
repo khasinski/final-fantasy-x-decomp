@@ -128,12 +128,12 @@ extern s8 D_005661F3;
 extern s8 D_005661F5;
 extern IopModEntry D_00566188[];
 extern IopModEntry D_005660C8[];
-extern void func_002FAC88(int);
+extern void sceSifInitRpc(int);
 extern int func_002E1420(int);
 extern int func_00300170(char *);
 extern int func_00300138(void);
-extern int func_002E18F8(int);
-extern int func_002FC4A8(void);
+extern int sceCdMmode(int);
+extern int sceFsReset(void);
 extern s32 func_00164A70(int);
 extern void func_2031988(void);
 
@@ -162,7 +162,7 @@ void TkSg_IOPInit(void)
         hdd_flag = 0;
     }
 
-    func_002FAC88(0);
+    sceSifInitRpc(0);
     func_002E1420(0);
     func_002F0008(buf, D_00576410, dir, D_00576418);
 
@@ -172,15 +172,15 @@ void TkSg_IOPInit(void)
             }
             while (func_00300138() == 0) {
             }
-            func_002FAC88(0);
+            sceSifInitRpc(0);
             func_002E1420(0);
         }
         if (D_005661F5 == 0) {
-            func_002E18F8(2);
+            sceCdMmode(2);
         } else {
-            func_002E18F8(1);
+            sceCdMmode(1);
         }
-        func_002FC4A8();
+        sceFsReset();
     }
 
     D_005661E8 = 0;
@@ -226,7 +226,7 @@ void TkSg_IOPInit(void)
 
             arglen = func_002D9328(argbuf, m->arg);
             argp = (arglen != 0) ? argbuf : 0;
-            while ((r = func_002FFC70((int)buf, arglen, (int)argp)) < 0) { /* DEBT(TYPE): func_002FFC70 ptr args */
+            while ((r = sceSifLoadModule((int)buf, arglen, (int)argp)) < 0) { /* DEBT(TYPE): sceSifLoadModule ptr args */
                 if (retry < 0) {
                     for (i = 0; i < 100000; i++) {
                     }

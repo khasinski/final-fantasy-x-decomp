@@ -23,8 +23,8 @@ extern SifCmdSlot *D_007923AC;
 
 int func_002EF290(W11Reent *r, const char *s);
 char *func_002F1DA0(char *s, const char *delim, char **lasts); /* strtok_r */
-u32 *func_002F62F0(W11Reent *r);
-u32 func_002F87F0(u32 reg);
+u32 *_localeconv_r(W11Reent *r);
+u32 sceSifSetReg(u32 reg);
 void func_003002E0(void);
 void func_002F9090(void);
 int func_002F9240(void);
@@ -37,9 +37,9 @@ extern u8 D_005780C9[]; /* ctype table (bit0 upper, bit1 lower) */
 void func_002D05F0(int a);
 
 double func_002F0E20(W11Reent *r, const char *s, char **end);
-char *func_002F6268(W11Reent *r, int category, const char *locale);
+char *_setlocale_r(W11Reent *r, int category, const char *locale);
 long func_002F1E40(W11Reent *r, const char *s, char **end, int base);
-unsigned long func_002F74C0(W11Reent *rptr, const char *nptr, char **endptr, int base);
+unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int base);
 
 /* variadic argument pointer of the EE gcc: first anonymous argument = register save area just below next_arg;
    nreg = number of argument registers (8) minus named parameters */
@@ -59,7 +59,7 @@ extern R7Blk20 D_005662E8;
 
 /* IOP RPC client (libcdvd): sceSifCallRpc and helpers */
 void func_002FABD8(void *addr, int size);
-int func_002E12B0(int cmd);
+int _sceCd_scmd_prechk(int cmd);
 int func_00300280(void); /* DEBT(TYPE): DI wrapper, returns the old status */
 void func_003002C8(void);
 extern int D_005675C0[];
@@ -93,7 +93,7 @@ typedef struct R7CdRead {
 
 extern R7CdRead D_005664C0;
 extern int D_005663F4;
-extern volatile int D_00566414; /* volatile: set by the cdvd RPC end callback func_002E0790 (SIF interrupt context) */
+extern volatile int D_00566414; /* volatile: set by the cdvd RPC end callback _sceCd_cd_callback (SIF interrupt context) */
 extern int D_005663F0;
 extern int D_005663E8;
 extern int D_00567580;
@@ -101,9 +101,9 @@ extern int D_005674C0[];
 extern SifClientData D_00567590;
 extern char D_00576D78[];
 extern char D_00576D90[];
-int func_002E1108(void);
-int func_002E0F98(int a);
-void func_002E09C8(volatile void *data); /* volatile: SIF RPC end-callback argument */
+int sceCdNcmdDiskReady(void);
+int _sceCd_ncmd_prechk(int a);
+void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback argument */
 
 
 extern int D_00568E80;

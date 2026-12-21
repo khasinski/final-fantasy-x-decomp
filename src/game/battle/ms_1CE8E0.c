@@ -79,8 +79,8 @@ void func_001CEAD8(int a) {
     if (a != 0x29F) {
         func_00297EA0();
     } else {
-        func_002F8660(0);
-        ((int (*)(int))func_002F8660)(2); /* DEBT(CAST): func_002F8660 returns int, declared void in funcs.h */
+        GetCop0(0);
+        ((int (*)(int))GetCop0)(2); /* DEBT(CAST): GetCop0 returns int, declared void in funcs.h */
         (*(void (**)(int))0x1B00020)(D_00662620); /* DEBT(CAST): indirect call through fixed vector */
     }
 }

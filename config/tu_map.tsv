@@ -348,13 +348,13 @@ tu_344	func_002D8780	func_002D8978	0x2D8780	0x2D89C4	~Sqs	names:2/12 SqsEeSoundE
 tu_345	func_002D89C8	TkInitMc	0x2D89C8	0x2D9184	~Tk	names:1/26 TkInitMc..TkInitMc; start[low: stab2/4 x0.6]; pools rodata:576350-576350,bss:78bc00-78bc10	low
 tu_346	func_002D9188	TkSg_IOPInit	0x2D9188	0x2D9730	~FFXGetHddEnable	names:2/10 FFXGetHddEnable..TkSg_IOPInit; start[medium: stab4/4 x1.6 slack2d9140-2d9198]; pools rodata:576360-576458,data:5660c8-5661f5	low
 tu_347	TkIsDebug	func_002DB9C8	0x2D9730	0x2DBA00	libgraph	tag:libgraph; start[low: stab2/4 x2.2]; pools rodata:576468-5768c0,data:566210-567eb3	low
-tu_348	func_002DBA00	func_002DC040	0x2DBA00	0x2DC110	libdma	tag:libdma; start[medium: stab4/4 x1.0 slack2dba00-2dba28]; pools rodata:5769b0-5769b0	medium
+tu_348	sceDmaPutStallAddr	sceDmaWatch	0x2DBA00	0x2DC110	libdma	tag:libdma; start[medium: stab4/4 x1.0 slack2dba00-2dba28]; pools rodata:5769b0-5769b0	medium
 tu_349	func_002DC110	func_002DC410	0x2DC110	0x2DC57C	unk_2DC110	start[medium: stab4/4 x1.0 slack2dc110-2dc170]; pools rodata:5769d0-5769d0	medium
 tu_350	func_002DC580	func_002DCE08	0x2DC580	0x2DCE34	~FFXVu0ApplyMatrix	names:1/24 FFXVu0ApplyMatrix..FFXVu0ApplyMatrix; start[medium: stab3/4 x1.0]; pools rodata:5769f0-5769f0	medium
 tu_351	func_002DCE38	func_002DDAE8	0x2DCE38	0x2DDB44	~FFXVu0InnerProduct	names:16/41 FFXVu0InnerProduct..FFXVu0InterVectorXYZ; start[medium: stab3/4 x1.0 slack2dcda8-2dce80]; pools data:566300-566310	low
-tu_352	func_002DDB48	func_002DEE88	0x2DDB48	0x2DEEF0	libpad	tag:libpad; start[low: stab4/4 x1.0 slack2dd718-2ddb48]; pools rodata:576a08-576b28,data:566340-566368,bss:78bc40-78bf80	low
-tu_353	func_002DEEF0	func_002E06A8	0x2DEEF0	0x2E06CC	libmc	tag:libmc; start[medium: stab4/4 x1.6]; pools rodata:576b60-576ba0,data:566388-56638c,bss:78c000-78d5c0	medium
-tu_354	func_002E06D0	func_002E2128	0x2E06D0	0x2E2220	libcdvd	tag:libcdvd; start[medium: stab3/4 x1.5 slack2e06a8-2e06d0]; pools rodata:576bc8-576dd0,data:5663d0-567e08,bss:78d600-78d890	medium
+tu_352	_send_to_iop	scePadSetWarningLevel	0x2DDB48	0x2DEEF0	libpad	tag:libpad; start[low: stab4/4 x1.0 slack2dd718-2ddb48]; pools rodata:576a08-576b28,data:566340-566368,bss:78bc40-78bf80	low
+tu_353	sceMcInit	func_002E06A8	0x2DEEF0	0x2E06CC	libmc	tag:libmc; start[medium: stab4/4 x1.6]; pools rodata:576b60-576ba0,data:566388-56638c,bss:78c000-78d5c0	medium
+tu_354	sceCdDelayThread	func_002E2128	0x2E06D0	0x2E2220	libcdvd	tag:libcdvd; start[medium: stab3/4 x1.5 slack2e06a8-2e06d0]; pools rodata:576bc8-576dd0,data:5663d0-567e08,bss:78d600-78d890	medium
 tu_355	func_002E2220	func_002E3528	0x2E2220	0x2E4250	unk_2E2220	str:"ÈYå*"; start[medium: stab4/4 x0.0]; pools rodata:576e60-577210,data:567e40-567e90	medium
 tu_356	func_002E4250	func_002E7C30	0x2E4250	0x2E7C64	unk_2E4250	str:"ÈÉm0_ä?"; start[medium: sep:dupstr '\x9cu' stab4/4 x6.0 slack2e2128-2e4250]; pools rodata:577218-577b68	medium
 tu_357	func_002E7C68	func_002E7C88	0x2E7C68	0x2E7E60	unk_2E7C68	start[high: sep:dupstr '\x9cu' stab4/4 x27.0]; pools rodata:577b78-577b78	high
@@ -369,9 +369,9 @@ tu_365	func_002F032C	func_002F072C	0x2F032C	0x2F0840	unk_2F032C	start[high: sep:
 tu_366	func_002F0840	func_002F2130	0x2F0840	0x2F2150	unk_2F0840	str:"5 ÿÿß?5å¯5"; start[high: sep:asm-align stab4/4 x17.0]; pools rodata:5781e0-578ad0	medium
 tu_367	func_002F2150	func_002F3990	0x2F2150	0x2F3A70	newlib/vfprintf	tag:newlib/vfprintf; start[medium: stab3/4 x25.7 slack2f2110-2f2150]; pools rodata:5782b0-578350,data:568608-568608	medium
 tu_368	func_002F3A70	func_002F7FF0	0x2F3A70	0x2F8000	newlib/strtod	tag:newlib/strtod; start[high: sep:dupstr '0' stab3/4 x29.7]; pools rodata:5784c0-578ac8	low
-tu_369	func_002F8000	func_002FABD8	0x2F8000	0x2FAC84	libkernl/tty	tag:libkernl/tty; start[low: stab2/4 x4.0 slack2f7fc0-2f8000]; pools rodata:578af8-578bc0,data:568630-568dec,bss:791630-7924c0	low
+tu_369	RFU003	func_002FABD8	0x2F8000	0x2FAC84	libkernl/tty	tag:libkernl/tty; start[low: stab2/4 x4.0 slack2f7fc0-2f8000]; pools rodata:578af8-578bc0,data:568630-568dec,bss:791630-7924c0	low
 tu_370	func_002FAC84	func_002FAC84	0x2FAC84	0x2FAC88	unk_2FAC84	start[high: sep:asm-align stab4/4 x11.1]; asm-object	high
-tu_371	func_002FAC88	func_002FBBA8	0x2FAC88	0x2FBBE8	unk_2FAC88	start[high: sep:asm-align stab4/4 x11.1]; pools data:568df0-568df0,bss:792540-793d40	medium
-tu_372	func_002FBBE8	func_002FF0A8	0x2FBBE8	0x2FF270	~sce	names:2/40 sceOpen..umount; start[medium: stab4/4 x1.8]; pools rodata:578cf0-578cf0,data:568df8-568e88,bss:793d80-795100	medium
-tu_373	func_002FF270	func_002FFEF0	0x2FF270	0x2FFFCC	unk_2FF270	str:"ÿÿÿÿ`W"; start[medium: stab4/4 x2.5]; pools rodata:578d68-578d68,data:568e8c-568e90,bss:795140-795368	medium
+tu_371	sceSifInitRpc	sceSifRpcLoop	0x2FAC88	0x2FBBE8	unk_2FAC88	start[high: sep:asm-align stab4/4 x11.1]; pools data:568df0-568df0,bss:792540-793d40	medium
+tu_372	_sceFsIobSemaMK	sceReadlink	0x2FBBE8	0x2FF270	~sce	names:2/40 sceOpen..umount; start[medium: stab4/4 x1.8]; pools rodata:578cf0-578cf0,data:568df8-568e88,bss:793d80-795100	medium
+tu_373	_lf_bind	sceSifSetIopAddr	0x2FF270	0x2FFFCC	unk_2FF270	str:"ÿÿÿÿ`W"; start[medium: stab4/4 x2.5]; pools rodata:578d68-578d68,data:568e8c-568e90,bss:795140-795368	medium
 tu_374	func_002FFFD0	func_003003B0	0x2FFFD0	0x30049C	libkernl/iopreset	tag:libkernl/iopreset; start[medium: stab3/4 x1.0]; pools rodata:578d70-578d80,data:568e94-568e98,bss:795380-795380	medium

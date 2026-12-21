@@ -61,14 +61,14 @@ int func_01B1A0D8(void)
     if (func_0014AA50(5) != 0) {
         if (func_01B1AD18(D_01B18630) == 0) {
             func_01B1A348(D_01B1B108, D_01B181E8);
-            func_001CDDD8(D_01B00504);
+            MsEffectTerminate(D_01B00504);
             return 1;
         }
     }
     if (func_0014AA50(6) != 0) {
         func_01B1AE70(D_01B18630);
         func_01B1A348(D_01B1B108, D_01B181E8);
-        func_001CDDD8(D_01B00504);
+        MsEffectTerminate(D_01B00504);
         return 1;
     }
     for (i = 0; i < 2; i++) {

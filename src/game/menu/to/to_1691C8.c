@@ -935,7 +935,7 @@ done:
     return dst;
 }
 
-int func_002DA928(void *, s16, s16, s16, s16, s16, s16, s16);
+int sceGsSetDefLoadImage(void *, s16, s16, s16, s16, s16, s16, s16);
 int func_002DAC50(void *, void *);
 
 void func_0016AA88(s32 *a0, s32 *a1, s32 *a2)
@@ -945,13 +945,13 @@ void func_0016AA88(s32 *a0, s32 *a1, s32 *a2)
 
     *a1 = a0[0];
     *a2 = a0[1];
-    func_002DA928(sp, v, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(sp, v, 1, 0, 0, 0, 0x10, 0x10);
     v += 4;
-    func_002F8660(0);
+    GetCop0(0);
     func_002DAC50(sp, a0 + 4);
     func_002DA610(0, 0);
-    func_002DA928(sp, v, a0[0] / 64, 0x13, 0, 0, a0[0], a0[1]);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(sp, v, a0[0] / 64, 0x13, 0, 0, a0[0], a0[1]);
+    GetCop0(0);
     func_002DAC50(sp, a0 + 0x104);
     func_002DA610(0, 0);
 }
@@ -1181,8 +1181,8 @@ void func_0016AC00(void)
                         if (flag != 0) {
                             TOGetEasyMesWHFontL((u8 *)D_0030E0B8, &mw, &mh);
                             func_0016C920(pkt, x, y, mw, mh);
-                            func_002F8660(0);
-                            func_002DBA28(ch, pkt);
+                            GetCop0(0);
+                            sceDmaSend(ch, pkt);
                             func_002DA610(0, 0);
                         }
                         end = func_001F4350(pkt + 0x10, 7, (u8 *)D_0030E0B8, x, y, 0, 0x80, 0x80, 0x80, 0x80);
@@ -1203,8 +1203,8 @@ void func_0016AC00(void)
                             ((ToDmaQword *)pkt)->q = z2;
                             ((ToDmaQword *)pkt)->w[0] = tag;
                         }
-                        func_002F8660(0);
-                        func_002DBA28(ch, pkt);
+                        GetCop0(0);
+                        sceDmaSend(ch, pkt);
                         func_002DA610(0, 0);
                     }
                     {
@@ -1225,16 +1225,16 @@ void func_0016AC00(void)
             case 2:
                 if (D_00597A10 != 0 && func_0016AB78((To16AB78Arg *)ent) == 0) {
                     func_0016C328(pkt, ent, x, y);
-                    func_002F8660(0);
-                    func_002DBA28(ch, pkt);
+                    GetCop0(0);
+                    sceDmaSend(ch, pkt);
                     func_002DA610(0, 0);
                 }
                 break;
             case 1:
                 if (func_0016AB78((To16AB78Arg *)ent) == 0) {
                     func_0016C328(pkt, ent, x, y);
-                    func_002F8660(0);
-                    func_002DBA28(ch, pkt);
+                    GetCop0(0);
+                    sceDmaSend(ch, pkt);
                     func_002DA610(0, 0);
                 }
                 break;
@@ -1264,8 +1264,8 @@ void func_0016AC00(void)
                             ((ToDmaQword *)pkt)->q = z2;
                             ((ToDmaQword *)pkt)->w[0] = tag;
                         }
-                        func_002F8660(0);
-                        func_002DBA28(ch, pkt);
+                        GetCop0(0);
+                        sceDmaSend(ch, pkt);
                         func_002DA610(0, 0);
                         break;
                     }
@@ -1309,8 +1309,8 @@ void func_0016AC00(void)
                         ent->b2A = 2;
                     case 2:
                         func_0016C688(pkt, D_0030E094 + 4, D_0030E094, x, y, ent->h08, ent->h0A);
-                        func_002F8660(0);
-                        func_002DBA28(ch, pkt);
+                        GetCop0(0);
+                        sceDmaSend(ch, pkt);
                         func_002DA610(0, 0);
                         break;
                     }
@@ -1401,9 +1401,9 @@ int func_0016B5B0(s32 arg0)
         _to_D_00597A30[i].s.w = e->s.w;
         _to_D_00597A30[i].s.h = e->s.h;
         _to_D_00597A30[i].s.cbp = vram;
-        func_002DA928(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
         vram += 4;
-        func_002F8660(0);
+        GetCop0(0);
         func_002DAC50(sp, base + e->s.clutOff);
         func_002DA610(0, 0);
     }
@@ -1434,8 +1434,8 @@ int func_0016B5B0(s32 arg0)
         _to_D_00597A30[i].s.tbp = vram;
         w = e->s.w;
         h = e->s.h;
-        func_002DA928(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
-        func_002F8660(0);
+        sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
+        GetCop0(0);
         func_002DAC50(sp, base + e->s.imgOff);
         func_002DA610(0, 0);
         vram += (s32)(w * h * e->s.bpp) / 2048;

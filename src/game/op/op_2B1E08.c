@@ -170,8 +170,8 @@ void op_gs1_transfer(void)
     buf[9] = s->clamp.quad;
     buf[10] = s->fogcol.quad;
     func_002DA610(0, 0);
-    func_002F8660(0);
-    func_002DBA28(D_003F395C, buf);
+    GetCop0(0);
+    sceDmaSend(D_003F395C, buf);
     func_002DA610(0, 0);
 }
 
@@ -237,7 +237,7 @@ void func_002B22F8(s32 x0, s32 n)
 
     buf = (u8 *)func_002B3888(0xC00);
     x = xr;
-    func_002DA928(buf, (s16)x, 1, 0, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(buf, (s16)x, 1, 0, 0, 0, 0x10, 0x10);
     {
         /* DEBT(ORDER): the two constants are built interleaved */
         u32 k1;
@@ -353,7 +353,7 @@ void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
     s32 lim;
     s32 next;
 
-    func_002DA928(buf, (s16)x, 1, (s16)y, 0, 0, 0x10, 0x10);
+    sceGsSetDefLoadImage(buf, (s16)x, 1, (s16)y, 0, 0, 0x10, 0x10);
     {
         /* DEBT(ORDER): the two constants are built interleaved */
         u32 k1;
@@ -485,7 +485,7 @@ void func_002B2788(void)
     p[4] = 0;
     p[5] = 0x3FUL;
     func_002DA610(0, 0);
-    func_002DBA28(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     func_002B39C0(0x100);
 }
@@ -503,26 +503,26 @@ void func_002B2810(void) {
     func_002D0940();
     func_002D09E0();
     func_002DA610(0, 0);
-    func_002F8660(0);
-    func_002DBA28(D_003F395C, D_006F3960);
+    GetCop0(0);
+    sceDmaSend(D_003F395C, D_006F3960);
     func_002DA610(0, 0);
     func_00266E08(&D_0036F1F0);
     func_002B2D40();
     func_002DA610(0, 0);
-    func_002F8660(0);
-    func_002DBA28(D_003F395C, D_00703B60);
+    GetCop0(0);
+    sceDmaSend(D_003F395C, D_00703B60);
     if (D_00703FF0.b[7] != 0) {
         func_002B29D8();
     }
     _m2c_func_002B2810_func_002B2D48();
     if (D_00703FF0.b[7] != 0) {
         func_002DA610(0, 0);
-        func_002F8660(0);
-        func_002DBA28(D_003F395C, D_006F3A20);
+        GetCop0(0);
+        sceDmaSend(D_003F395C, D_006F3A20);
     }
     func_002DA610(0, 0);
-    func_002F8660(0);
-    func_002DBA28(D_003F395C, D_00703C60);
+    GetCop0(0);
+    sceDmaSend(D_003F395C, D_00703C60);
     func_002DA610(0, 0);
     _m2c_func_002B2810_func_002B2D50();
     D_00551C88 = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */

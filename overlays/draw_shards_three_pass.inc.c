@@ -256,7 +256,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                 p += 23;
                 if (++used >= 10) {
                     func_002DA610(0, 0);
-                    func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                    sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     used = 0;
                     info ^= 1;
                     p = (ShardQword *)(info == 0 ? 0x70000000 : 0x70002000);
@@ -272,7 +272,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
             pkt->w[0] = (used * 34) | 0x70000000;
             used = 0;
             func_002DA610(0, 0);
-            func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+            sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
             p = (ShardQword *)(info == 0 ? 0x70000000 : 0x70002000);
             pkt = p;

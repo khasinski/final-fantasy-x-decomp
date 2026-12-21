@@ -26,8 +26,8 @@ int func_002FFFD0(const char *arg, int mode)
     int i;
     u32 dst;
 
-    func_002F86B0();
-    dst = func_002F87F0(0x80000000U);
+    iCpuConfig();
+    dst = sceSifSetReg(0x80000000U);
     D_795380.mode = mode;
     for (i = 0; arg[i] != '\0'; i++) {
         D_795380.arg[i] = arg[i];
@@ -42,12 +42,12 @@ int func_002FFFD0(const char *arg, int mode)
     dma.size = sizeof(D_795380);
     dma.attributes.word = SIF_DMA_COMMAND;
     func_002FABD8(&D_795380, sizeof(D_795380));
-    func_002F87E0(4, 0x40000);
-    if (func_002F87A0(&dma, 1) != 0) {
-        func_002F87E0(4, 0x10000);
-        func_002F87E0(4, 0x20000);
-        func_002F87E0(0x80000002, 0);
-        func_002F87E0(0x80000000, 0);
+    isceSifSetDChain(4, 0x40000);
+    if (isceSifDmaStat(&dma, 1) != 0) {
+        isceSifSetDChain(4, 0x10000);
+        isceSifSetDChain(4, 0x20000);
+        isceSifSetDChain(0x80000002, 0);
+        isceSifSetDChain(0x80000000, 0);
         return 1;
     }
     return 0;
@@ -55,7 +55,7 @@ int func_002FFFD0(const char *arg, int mode)
 
 int func_00300110(void)
 {
-    if (func_002F87F0(4) & 0x10000) {
+    if (sceSifSetReg(4) & 0x10000) {
         return 1;
     }
     return 0;
@@ -63,8 +63,8 @@ int func_00300110(void)
 
 int func_00300138(void)
 {
-    if (func_002F87F0(4) & 0x40000) {
-        func_002F8850();
+    if (sceSifSetReg(4) & 0x40000) {
+        GetMemorySize();
         return 1;
     }
     return 0;
@@ -106,8 +106,8 @@ int func_00300138(void)
 
 extern char D_00578D70[];
 extern char D_00578D80[];
-void func_002FAC88(int);
-void func_002FAE28(void);
+void sceSifInitRpc(int);
+void sceSifExitRpc(void);
 
 int func_00300170(const char *img)
 {
@@ -122,8 +122,8 @@ int func_00300170(const char *img)
         func_002EF240(D_00578D80, img);
         return 0;
     }
-    func_002FAC88(0);
-    func_002FAE28();
+    sceSifInitRpc(0);
+    sceSifExitRpc();
     q = buf;
     while (*s != 0) {
         *q++ = *s++;
@@ -171,8 +171,8 @@ void func_003002E0(void)
     a.initCount = 1;
     b.maxCount = 1;
     b.initCount = 1;
-    D_00568E94 = func_002F83E0(&a);
-    D_00568E98 = func_002F83E0(&b);
+    D_00568E94 = RFU063(&a);
+    D_00568E98 = RFU063(&b);
 }
 
 void func_00300328(void)

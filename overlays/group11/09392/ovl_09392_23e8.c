@@ -172,7 +172,7 @@ void func_01B025A0(P8Task *task)
     Obj9392 *s0 = D_01B09910;
 
     if (func_01B05CB8(&D_01B09848, D_01B0988C) == 1 && s0->wD80C == 1) {
-        func_001CDDD8(D_01B09840);
+        MsEffectTerminate(D_01B09840);
     }
 }
 
@@ -200,11 +200,11 @@ void func_01B026B0(void)
 {
     int s0 = func_01B03100(-1);
 
-    func_0010D380(s0, -1, 0x3C00);
-    func_0010D3A8(s0, -1, 0x2EE0);
+    Ch_TextureSetImageBase(s0, -1, 0x3C00);
+    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     func_002A7308(D_01B09914, (struct Chr *)s0, 1, 0);
-    func_0010D380(s0, -1, -1);
-    func_0010D3A8(s0, -1, -1);
+    Ch_TextureSetImageBase(s0, -1, -1);
+    Ch_TextureSetClutBase(s0, -1, -1);
 }
 
 void func_01B02730(void)

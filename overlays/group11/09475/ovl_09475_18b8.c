@@ -8,11 +8,11 @@ void func_01B018B8(void)
 {
     struct Chr *p = func_01B037F0(0);
 
-    func_0010D380(p, -1, 0x3C00);
-    func_0010D3A8(p, -1, 0x2EE0);
+    Ch_TextureSetImageBase(p, -1, 0x3C00);
+    Ch_TextureSetClutBase(p, -1, 0x2EE0);
     func_002A7308(D_01B0A070, p, 1, 0);
-    func_0010D380(p, -1, -1);
-    func_0010D3A8(p, -1, -1);
+    Ch_TextureSetImageBase(p, -1, -1);
+    Ch_TextureSetClutBase(p, -1, -1);
 }
 
 #define SHARED_FN func_01B01938

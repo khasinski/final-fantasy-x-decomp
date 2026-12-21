@@ -192,9 +192,9 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     }
     MMI_SQ_ZERO(0x0, head);
     *(u32 *)pkt = i + dmaEnd;
-    func_002F8660(0);
+    GetCop0(0);
     ((void (*)(int, int))func_002DA610)(0, 0);
-    func_002DBA28(D_003F395C, pkt);
+    sceDmaSend(D_003F395C, pkt);
     ((void (*)(int, int))func_002DA610)(0, 0);
 }
 
@@ -378,20 +378,20 @@ int op_file_read(const char *path, void *buffer)
     if (D_00764990.mirror == 0 || D_00764990.mode15 == 0) {
         return 0;
     }
-    fd = func_002FC4E0((int)path, 1);
+    fd = sceOpen((int)path, 1);
     if (fd < 0) {
         func_00120108(D_00575BC0, path);
         func_002EA328(1);
     }
-    size = func_002FC8E8(fd, 0, 2);
-    func_002FC8E8(fd, 0, 0);
+    size = sceLseek(fd, 0, 2);
+    sceLseek(fd, 0, 0);
     func_002F0008(msg, D_00575BD8, path, buffer, size);
     func_00120108(msg);
-    if (size != func_002FCB20(fd, buffer, size)) {
+    if (size != sceRead(fd, buffer, size)) {
         size = 0;
     }
-    func_002FC768(fd);
-    func_002F8660(0);
+    sceClose(fd);
+    GetCop0(0);
     return size;
 }
 int func_002B3C88(int a)
@@ -403,13 +403,13 @@ int func_002B3C88(int a)
     if (D_007649A0 == 0) {
         return 0;
     }
-    fd = func_002FC4E0(a, 1);
+    fd = sceOpen(a, 1);
     if (fd < 0) {
         func_00120108(D_00575BC0, a);
         return 0;
     }
-    size = func_002FC8E8(fd, 0, 2);
-    func_002FC768(fd);
+    size = sceLseek(fd, 0, 2);
+    sceClose(fd);
     return size;
 }
 

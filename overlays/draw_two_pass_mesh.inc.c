@@ -261,7 +261,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
                     p = q;
                     if (++cnt >= 20) {
                         func_002DA610(0, 0);
-                        func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                        sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
                         p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
@@ -277,7 +277,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
                 pkt->w[0] = (cnt * 23) | 0x70000000;
                 cnt = 0;
                 func_002DA610(0, 0);
-                func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
                 pkt = p;

@@ -235,7 +235,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     p++;
     p->d[0] = (long)fogColor[0] | ((long)fogColor[1] << 8) | ((long)fogColor[2] << 16);
     p->d[1] = 61;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     /* Setup packet: the TEX0 and ALPHA registers follow per group. */
@@ -324,7 +324,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
             }
             tri = (Triangle *)(grp + 1);
             func_002DA610(0, 0);
-            func_002DBA28(ch, (void *)0xF0000000U);
+            sceDmaSend(ch, (void *)0xF0000000U);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
                     FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
@@ -346,7 +346,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                     WRITE_VERTEX(24, 2);
                     if (++cnt >= TRIANGLES_PER_BANK) {
                         func_002DA610(0, 0);
-                        func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                        sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
                         p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
@@ -362,7 +362,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                 pkt->w[0] = (cnt * 10) | 0x70000000;
                 cnt = 0;
                 func_002DA610(0, 0);
-                func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
                 pkt = p;

@@ -67,7 +67,7 @@ struct R2Sys460;
 struct R2Quad;
 extern void func_0018B558(struct R2Sys460 *o, struct R2Quad *src, int idx);
 extern void func_0018B5A8(struct R2Sys460 *o, struct R2Quad *src, int idx, int sub);
-extern int func_002DA928(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
+extern int sceGsSetDefLoadImage(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
 
 extern void func_001A2CC8(float *v);
 extern int func_001A3080(int a, int b);

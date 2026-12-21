@@ -1,8 +1,8 @@
 /* tu_368 0x2f5cb8-0x2f8000: low; newlib/strtod; split at 0x2f5cb8: flag split: 0x2F5CB8-0x2F6D58 (newlib Bigint helpers) needs -fno-strict-aliasing, func_002F3A70 and func_002F48D0 do not (config/tu_map.tsv) */
 #include "common.h"
-#define func_002F74C0 func_002F74C0_r7
+#define _strtoul_r _strtoul_r_r7
 #include "ffx/platform_cd.h"
-#undef func_002F74C0
+#undef _strtoul_r
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
@@ -193,7 +193,7 @@ err:
 #undef COPY
 #undef GETIOV
 
-char *func_002F6268(W11Reent *p, int category, const char *locale)
+char *_setlocale_r(W11Reent *p, int category, const char *locale)
 {
     if (locale) {
         if (func_002F05E8(locale, D_005789C8) && func_002F05E8(locale, D_005789B8)) {
@@ -205,19 +205,19 @@ char *func_002F6268(W11Reent *p, int category, const char *locale)
     return D_005789C8;
 }
 
-u32 *func_002F62F0(W11Reent *r)
+u32 *_localeconv_r(W11Reent *r)
 {
     return D_00578988;
 }
 
-char *func_002F6300(int category, const char *locale)
+char *setlocale(int category, const char *locale)
 {
-    return func_002F6268(D_005681A4, category, locale);
+    return _setlocale_r(D_005681A4, category, locale);
 }
 
-u32 *func_002F6330(void)
+u32 *localeconv(void)
 {
-    return func_002F62F0(D_005681A4);
+    return _localeconv_r(D_005681A4);
 }
 
 int func_002F6358(W11Reent *ptr, int fd, long off, int whence)
@@ -252,7 +252,7 @@ int func_002F63B8(W11Reent *r, int *pwc, const char *s, int n, int *state)
     return *t != 0;
 }
 
-W11Bigint *func_002F63F8(W11Reent *ptr, int k)
+W11Bigint *_Balloc(W11Reent *ptr, int k)
 {
     int x;
     W11Bigint *rv;
@@ -309,7 +309,7 @@ W11Bigint *func_002F64D0(W11Reent *ptr, W11Bigint *b, int m, int a)
     } while (++i < wds);
     if (a) {
         if (wds >= b->_maxwds) {
-            b1 = func_002F63F8(ptr, b->_k + 1);
+            b1 = _Balloc(ptr, b->_k + 1);
             func_002EEF1C(&b1->_sign, &b->_sign, b->_wds * sizeof(int) + 2 * sizeof(int));
             func_002F64A0(ptr, b);
             b = b1;
@@ -320,7 +320,7 @@ W11Bigint *func_002F64D0(W11Reent *ptr, W11Bigint *b, int m, int a)
     return b;
 }
 
-W11Bigint *func_002F65E8(W11Reent *ptr, const char *s, int nd0, int nd, u32 y9)
+W11Bigint *_s2b(W11Reent *ptr, const char *s, int nd0, int nd, u32 y9)
 {
     W11Bigint *b;
     int i, k;
@@ -329,7 +329,7 @@ W11Bigint *func_002F65E8(W11Reent *ptr, const char *s, int nd0, int nd, u32 y9)
     x = (nd + 8) / 9;
     for (k = 0, y = 1; x > y; y <<= 1, k++) {
     }
-    b = func_002F63F8(ptr, k);
+    b = _Balloc(ptr, k);
     b->_x[0] = y9;
     b->_wds = 1;
     i = 9;
@@ -421,9 +421,9 @@ int func_002F67B8(u32 *y)
     return k;
 }
 
-W11Bigint *func_002F6878(W11Reent *r, int i)
+W11Bigint *_i2b(W11Reent *r, int i)
 {
-    W11Bigint *b = func_002F63F8(r, 1);
+    W11Bigint *b = _Balloc(r, 1);
 
     b->_x[0] = i;
     b->_wds = 1;
@@ -450,7 +450,7 @@ W11Bigint *func_002F68B0(W11Reent *ptr, W11Bigint *a, W11Bigint *b)
     if (wc > a->_maxwds) {
         k++;
     }
-    c = func_002F63F8(ptr, k);
+    c = _Balloc(ptr, k);
     for (x = c->_x, xa = x + wc; x < xa; x++) {
         *x = 0;
     }
@@ -499,7 +499,7 @@ W11Bigint *func_002F68B0(W11Reent *ptr, W11Bigint *a, W11Bigint *b)
     return c;
 }
 
-W11Bigint *func_002F6AE0(W11Reent *ptr, W11Bigint *b, int k)
+W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k)
 {
     W11Bigint *b1, *p5, *p51;
     int i;
@@ -511,7 +511,7 @@ W11Bigint *func_002F6AE0(W11Reent *ptr, W11Bigint *b, int k)
         return b;
     }
     if (!(p5 = ptr->_p5s)) {
-        p5 = ptr->_p5s = func_002F6878(ptr, 625);
+        p5 = ptr->_p5s = _i2b(ptr, 625);
         p5->_next = 0;
     }
     for (;;) {
@@ -532,7 +532,7 @@ W11Bigint *func_002F6AE0(W11Reent *ptr, W11Bigint *b, int k)
     return b;
 }
 
-W11Bigint *func_002F6BE0(W11Reent *ptr, W11Bigint *b, int k)
+W11Bigint *_lshift(W11Reent *ptr, W11Bigint *b, int k)
 {
     int i, k1, n, n1;
     W11Bigint *b1;
@@ -544,7 +544,7 @@ W11Bigint *func_002F6BE0(W11Reent *ptr, W11Bigint *b, int k)
     for (i = b->_maxwds; n1 > i; i <<= 1) {
         k1++;
     }
-    b1 = func_002F63F8(ptr, k1);
+    b1 = _Balloc(ptr, k1);
     x1 = b1->_x;
     for (i = 0; i < n; i++) {
         *x1++ = 0;
@@ -608,7 +608,7 @@ W11Bigint *func_002F6DC0(W11Reent *ptr, W11Bigint *a, W11Bigint *b)
 
     i = func_002F6D58(a, b);
     if (!i) {
-        c = func_002F63F8(ptr, 0);
+        c = _Balloc(ptr, 0);
         c->_wds = 1;
         c->_x[0] = 0;
         return c;
@@ -621,7 +621,7 @@ W11Bigint *func_002F6DC0(W11Reent *ptr, W11Bigint *a, W11Bigint *b)
     } else {
         i = 0;
     }
-    c = func_002F63F8(ptr, a->_k);
+    c = _Balloc(ptr, a->_k);
     c->_sign = i;
     wa = a->_wds;
     xa = a->_x;
@@ -656,7 +656,7 @@ W11Bigint *func_002F6DC0(W11Reent *ptr, W11Bigint *a, W11Bigint *b)
     return c;
 }
 
-double func_002F6F50(double _x)
+double _ulp(double _x)
 {
     ieee_double_shape_type x, a;
     int L;
@@ -681,7 +681,7 @@ double func_002F6F50(double _x)
 }
 
 /* b2d; the goto is the one of the dtoa source */
-double func_002F6FE8(W11Bigint *a, int *e)
+double _b2d(W11Bigint *a, int *e)
 {
     u32 *xa, *xa0, w, y, z;
     int k;
@@ -711,7 +711,7 @@ ret_d:
     return d.value;
 }
 
-W11Bigint *func_002F7168(W11Reent *ptr, double _d, int *e, int *bits)
+W11Bigint *_d2b(W11Reent *ptr, double _d, int *e, int *bits)
 {
     ieee_double_shape_type d;
     W11Bigint *b;
@@ -719,7 +719,7 @@ W11Bigint *func_002F7168(W11Reent *ptr, double _d, int *e, int *bits)
     u32 *x, y, z;
 
     d.value = _d;
-    b = func_002F63F8(ptr, 1);
+    b = _Balloc(ptr, 1);
     x = b->_x;
     z = d.parts.msw & 0xfffff;
     d.parts.msw &= 0x7fffffff;
@@ -750,13 +750,13 @@ W11Bigint *func_002F7168(W11Reent *ptr, double _d, int *e, int *bits)
     return b;
 }
 
-double func_002F72E8(W11Bigint *a, W11Bigint *b)
+double _ratio(W11Bigint *a, W11Bigint *b)
 {
     ieee_double_shape_type da, db;
     int k, ka, kb;
 
-    da.value = func_002F6FE8(a, &ka);
-    db.value = func_002F6FE8(b, &kb);
+    da.value = _b2d(a, &ka);
+    db.value = _b2d(b, &kb);
     k = ka - kb + 32 * (a->_wds - b->_wds);
     if (k > 0) {
         da.parts.msw += k * 0x100000;
@@ -767,7 +767,7 @@ double func_002F72E8(W11Bigint *a, W11Bigint *b)
     return func_002EBF18(da.value, db.value);
 }
 
-double func_002F73A8(int dig)
+double _mprec_log10(int dig)
 {
     double v = 1.0;
 
@@ -806,7 +806,7 @@ int func_002F7478(double x)
     return 1 - (((u32)(hx | (-hx))) >> 31);
 }
 
-unsigned long func_002F74C0(W11Reent *rptr, const char *nptr, char **endptr, int base)
+unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int base)
 {
     const char *s = nptr;
     unsigned long acc;
@@ -866,7 +866,7 @@ unsigned long func_002F74C0(W11Reent *rptr, const char *nptr, char **endptr, int
 
 unsigned long func_002F76E0(const char *a, char **b, int c)
 {
-    return func_002F74C0(D_005681A4, a, b, c);
+    return _strtoul_r(D_005681A4, a, b, c);
 }
 
 int func_002F7718(W11File *fp)
@@ -899,7 +899,7 @@ int func_002F7718(W11File *fp)
     return 0;
 }
 
-int func_002F7808(int c, W11File *fp)
+int ungetc(int c, W11File *fp)
 {
     if (c == -1) {
         return -1;

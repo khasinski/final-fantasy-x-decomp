@@ -252,7 +252,7 @@ void ovl_09646_1600(P8Task *task)
 {
     Work9646 *w = D_01B098A0;
     if (func_01B05318(&D_01B09718, D_01B0975C) == 1 && w->w230C == 1) {
-        func_001CDDD8(D_01B09710);
+        MsEffectTerminate(D_01B09710);
     }
 }
 

@@ -36,7 +36,7 @@ int func_01B02808(void)
     mat0[1][1] = D_01B00F90[1] * 0.0010000001f;
     mat0[2][2] = D_01B00F90[2] * 0.0010000001f;
     func_002DCE38(D_01B00FA0, D_01B00FA0, mat0);
-    func_00110830(D_01B00788, D_01B00FA0);
+    Ch_SetOrgMatrix(D_01B00788, D_01B00FA0);
     func_01B057D8(D_01B01308);
     func_01B05458(D_01B01010, 5.0f);
     return D_01B01004 == 0;

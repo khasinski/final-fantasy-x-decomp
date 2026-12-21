@@ -568,17 +568,17 @@ void func_0017B390(void) {
     temp_2[2] = 0x4D;
     temp_2[3] = 0;
     temp_2_2 = func_002DB6D8(2);
-    func_002DBF78(temp_2_2, 0, 0x100);
+    sceDmaSync(temp_2_2, 0, 0x100);
     temp_2_2->chcr.bytes[0] |= 1;
     *(u8 *)(temp_2_2) |= 0x40;
     temp_2_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2_2);
-    func_002F8660(0);
-    func_002DBB00(temp_2_2, D_0065F750, 5);
+    GetCop0(0);
+    sceDmaSendN(temp_2_2, D_0065F750, 5);
     func_002DA610(0, 0);
 }
 
-int func_002DA928(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
+int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
 int func_002DAC50(void *ctx, void *buf);
 void func_0017BC40(YiLoadCtx *ctx, void *tex, void *p);
 void func_002DD270(void *dst, void *src, float a);
@@ -670,7 +670,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
             Sg_MFIFOSync();
             func_002DA610(0, 0);
             if (tex->psm == 0x14) {
-                func_002DA928(&gs_ctx, (s16)tex->w04, (s16)(tex->w08 >> 1), 0, 0, 0, (s16)(tex->w >> 1), (s16)(tex->h >> 2));
+                sceGsSetDefLoadImage(&gs_ctx, (s16)tex->w04, (s16)(tex->w08 >> 1), 0, 0, 0, (s16)(tex->w >> 1), (s16)(tex->h >> 2));
                 info[2] = tex->w08 >> 1;
                 info[3] = tex->w >> 1;
                 info[4] = tex->h >> 1;
@@ -678,7 +678,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
                 info[1] = 0;
             } else {
                 u32 w04, w08, psm, w, h;
-                func_002DA928(&gs_ctx, (s16)tex->w04, (s16)tex->w08, (s16)tex->psm, 0, 0, (s16)tex->w, (s16)tex->h);
+                sceGsSetDefLoadImage(&gs_ctx, (s16)tex->w04, (s16)tex->w08, (s16)tex->psm, 0, 0, (s16)tex->w, (s16)tex->h);
                 w04 = tex->w04;
                 w08 = tex->w08;
                 psm = tex->psm;
@@ -694,7 +694,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
                 func_0017BC40(ctx, tex, data);
             } else {
                 func_002DA610(0, 0);
-                func_002F8660(0);
+                GetCop0(0);
                 func_002DAC50(&gs_ctx, data);
             }
             data += chunk[1] - 0x40;
@@ -1222,11 +1222,11 @@ void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    func_002F8660(0);
+    GetCop0(0);
     Sg_MFIFOSync();
     func_002DA610(0, 0);
-    func_002DBF78(ch, 0, 0x100);
-    func_002DBB00(ch, start, qwc);
+    sceDmaSync(ch, 0, 0x100);
+    sceDmaSendN(ch, start, qwc);
     Sg_MFIFOSync();
     func_002DA610(0, 0);
     p[0] = 0x06000000;
@@ -1239,11 +1239,11 @@ void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    func_002F8660(0);
+    GetCop0(0);
     Sg_MFIFOSync();
     func_002DA610(0, 0);
-    func_002DBF78(ch, 0, 0x100);
-    func_002DBB00(ch, pkt, ((u8 *)p - (u8 *)pkt) >> 4);
+    sceDmaSync(ch, 0, 0x100);
+    sceDmaSendN(ch, pkt, ((u8 *)p - (u8 *)pkt) >> 4);
     Sg_MFIFOSync();
     func_002DA610(0, 0);
 }
@@ -1276,9 +1276,9 @@ void func_0017CA18(const GsStoreImage *packet, void *a1)
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    func_002DBF78(ch, 0, 0x100);
-    func_002F8660(0);
-    func_002DBB00(ch, p, 6);
+    sceDmaSync(ch, 0, 0x100);
+    GetCop0(0);
+    sceDmaSendN(ch, p, 6);
 wait_finish:
     if (((*(u8 *)0x12001000 >> 1) & 1) == 0) {
         goto wait_finish; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1307,9 +1307,9 @@ wait_finish:
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    func_002F8660(0);
-    func_002DBD98(ch, a1, size);
-    func_002DBF78(ch, 0, 0x100);
+    GetCop0(0);
+    sceDmaRecvN(ch, a1, size);
+    sceDmaSync(ch, 0, 0x100);
     ((YiOff1 *)0x1200103F)->x = *(u8 *)0x12001040 & 0xFE;
     p = D_0065F790;
     p[0] = 0x8001;
@@ -1329,17 +1329,17 @@ wait_finish:
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    func_002DBF78(ch, 0, 0x100);
-    func_002F8660(0);
-    func_002DBB00(ch, p, 2);
-    func_002DBF78(ch, 0, 0x100);
+    sceDmaSync(ch, 0, 0x100);
+    GetCop0(0);
+    sceDmaSendN(ch, p, 2);
+    sceDmaSync(ch, 0, 0x100);
     func_002DA610(0, 0);
-    func_002F8660(0);
+    GetCop0(0);
 }
 
 void func_0017CCF8(YiLoadCtx *ctx) {
     GsStoreImage sp;
-    func_002DAB10(&sp, 0x3C00, 1, 0, 0, 0, 0x40, 0x400);
+    sceGsSetDefStoreImage(&sp, 0x3C00, 1, 0, 0, 0, 0x40, 0x400);
     func_0017CA18(&sp, ctx->textureData);
 }
 
@@ -1394,13 +1394,13 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
     int size;
     u8 *buf;
 
-    fd = func_002FC4E0(filename, 0x602);
+    fd = sceOpen(filename, 0x602);
     func_0017CD50(hdr);
     hdr[0] = 0x214365;
     hdr[1] = 0x110;
     hdr[2] = 0;
     hdr[3] = 0;
-    func_002FCD90(fd, hdr, 0x40);
+    sceWrite(fd, hdr, 0x40);
 
     for (i = 0; i < ctx->texCnt; i++) {
 #define TEX(idx) (((YiSaveTexCtx *)((u8 *)ctx + (idx) * 0x28))->tex[0])
@@ -1430,51 +1430,51 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         switch (TEX(i).psm) {
         case 0x14:
             buf = (u8 *)func_0017DBA0(size << 1);
-            func_002DAB10(&gs_ctx, (s16)TEX(i).w04, (s16)(TEX(i).w08 >> 1), 0, 0, 0, (s16)(TEX(i).w >> 1), (s16)(TEX(i).h >> 2));
-            func_002F8660(0);
-            func_002DADD0(&gs_ctx, buf);
+            sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)(TEX(i).w08 >> 1), 0, 0, 0, (s16)(TEX(i).w >> 1), (s16)(TEX(i).h >> 2));
+            GetCop0(0);
+            sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            func_002F8660(0);
+            GetCop0(0);
             break;
         case 0x2C: {
             int j;
             buf = (u8 *)func_0017DBA0(size << 3);
-            func_002DAB10(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
-            func_002F8660(0);
-            func_002DADD0(&gs_ctx, buf);
+            sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
+            GetCop0(0);
+            sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            func_002F8660(0);
+            GetCop0(0);
             for (j = 0; j < size; j++) {
                 u8 lo = buf[j * 8 + 3] >> 4;
                 u8 hi = buf[j * 8 + 7] & 0xF0;
                 u8 val = lo | hi;
                 buf[j] = val;
             }
-            func_002F8660(0);
+            GetCop0(0);
             break;
         }
         case 0x24: {
             int j;
             buf = (u8 *)func_0017DBA0(size << 3);
-            func_002DAB10(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
-            func_002F8660(0);
-            func_002DADD0(&gs_ctx, buf);
+            sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
+            GetCop0(0);
+            sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            func_002F8660(0);
+            GetCop0(0);
             for (j = 0; j < size; j++) {
                 buf[j] = (buf[j * 8 + 3] & 0xF) | (buf[j * 8 + 7] << 4);
             }
-            func_002F8660(0);
+            GetCop0(0);
             break;
         }
         case 0x1B:
         default:
             buf = (u8 *)func_0017DBA0(size);
-            func_002DAB10(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, (s16)TEX(i).psm, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
-            func_002F8660(0);
-            func_002DADD0(&gs_ctx, buf);
+            sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, (s16)TEX(i).psm, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
+            GetCop0(0);
+            sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            func_002F8660(0);
+            GetCop0(0);
             break;
         }
 
@@ -1482,9 +1482,9 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         chunk[0] = 2;
         chunk[1] = size + 0x40;
         func_0017B178(&cpy38, (R2Cpy20 *)&ctx->tex[i]);
-        func_002FCD90(fd, chunk, 0x40);
-        func_002FCD90(fd, &cpy38, 0x40);
-        func_002FCD90(fd, buf, size);
+        sceWrite(fd, chunk, 0x40);
+        sceWrite(fd, &cpy38, 0x40);
+        sceWrite(fd, buf, size);
         if (buf != 0) {
             func_0017DC70(buf);
         }
@@ -1497,14 +1497,14 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
     buf = (u8 *)func_0017DBA0(size);
     switch (ctx->mode67F38) {
     case 0:
-        func_002DAB10(&gs_ctx, 0x2D80, 4, 0, 0, 0, 0x100, 0x48);
-        func_002F8660(0);
-        func_002DADD0(&gs_ctx, buf);
+        sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 4, 0, 0, 0, 0x100, 0x48);
+        GetCop0(0);
+        sceGsExecStoreImage(&gs_ctx, buf);
         break;
     case 1:
-        func_002DAB10(&gs_ctx, 0x2D80, 1, 0, 0, 0, 0x40, 0x120);
-        func_002F8660(0);
-        func_002DADD0(&gs_ctx, buf);
+        sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 1, 0, 0, 0, 0x40, 0x120);
+        GetCop0(0);
+        sceGsExecStoreImage(&gs_ctx, buf);
         break;
     case 2:
     case 3:
@@ -1527,7 +1527,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         break;
     }
     }
-    func_002F8660(0);
+    GetCop0(0);
     func_0017CD60(chunk);
     chunk[0] = 3;
     chunk[1] = size;
@@ -1535,14 +1535,14 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         u32 *sub = &chunk[8];
         sub[1] = ctx->mode67F38;
     }
-    func_002FCD90(fd, chunk, 0x40);
-    func_002FCD90(fd, buf, 0x12000);
+    sceWrite(fd, chunk, 0x40);
+    sceWrite(fd, buf, 0x12000);
     hdr[2] += size + 0x40;
     hdr[3]++;
     func_0017DC70(buf);
-    func_002FC8E8(fd, 0, 0);
-    func_002FCD90(fd, hdr, 0x40);
-    func_002FC768(fd);
+    sceLseek(fd, 0, 0);
+    sceWrite(fd, hdr, 0x40);
+    sceClose(fd);
     return 0;
 }
 
@@ -1642,12 +1642,12 @@ void func_0017D3C8(void *ctx_p, const char *filename)
     int i;
     u32 j;
 
-    fd = func_002FC4E0(filename, 0x602);
+    fd = sceOpen(filename, 0x602);
     hdr.w00 = 0x214365;
     hdr.w04 = 0x110;
     hdr.w08 = 0;
     hdr.w0C = 0;
-    func_002FCD90(fd, &hdr, 0x40);
+    sceWrite(fd, &hdr, 0x40);
 
     for (i = 0; i < ctx->w687B8; i++) {
         YiObjNode *p;
@@ -1655,19 +1655,19 @@ void func_0017D3C8(void *ctx_p, const char *filename)
         func_0017CD60(chunk);
         chunk[0] = 0;
         chunk[1] = 0x40;
-        func_002FCD90(fd, chunk, 0x40);
+        sceWrite(fd, chunk, 0x40);
         func_0017AE98(&state, (V2Save17AE *)&ctx->ent[i]);
-        func_002FCD90(fd, &state, 0x40);
+        sceWrite(fd, &state, 0x40);
         hdr.w08 += 0x40;
         hdr.w0C++;
         p = ctx->ent[i].pA8;
         while (p != 0) {
             chunk[0] = 1;
             chunk[1] = (p->w48 << 4) + 0x40;
-            func_002FCD90(fd, chunk, 0x40);
+            sceWrite(fd, chunk, 0x40);
             func_0017AFB0(&save17A, (Obj17A110 *)p);
-            func_002FCD90(fd, &save17A, 0x40);
-            func_002FCD90(fd, p->p44, p->w48 << 4);
+            sceWrite(fd, &save17A, 0x40);
+            sceWrite(fd, p->p44, p->w48 << 4);
             hdr.w08 += chunk[1];
             hdr.w0C++;
             p = p->next;
@@ -1678,8 +1678,8 @@ void func_0017D3C8(void *ctx_p, const char *filename)
     func_0017CD60(chunk);
     chunk[0] = 4;
     chunk[1] = 0x40;
-    func_002FCD90(fd, chunk, 0x40);
-    func_002FCD90(fd, &buf100, sizeof(buf100));
+    sceWrite(fd, chunk, 0x40);
+    sceWrite(fd, &buf100, sizeof(buf100));
     hdr.w08 += 0x40;
     hdr.w0C++;
 
@@ -1688,8 +1688,8 @@ void func_0017D3C8(void *ctx_p, const char *filename)
         func_0017CD60(chunk);
         chunk[0] = 7;
         chunk[1] = 0x140;
-        func_002FCD90(fd, chunk, 0x40);
-        func_002FCD90(fd, &mat40, chunk[1]);
+        sceWrite(fd, chunk, 0x40);
+        sceWrite(fd, &mat40, chunk[1]);
         hdr.w08 += chunk[1];
         hdr.w0C++;
     }
@@ -1705,8 +1705,8 @@ void func_0017D3C8(void *ctx_p, const char *filename)
                 chunk[8] = 1;
                 sub[1] = i;
                 sub[2] = ctx->w9FE08[i];
-                func_002FCD90(fd, chunk, 0x40);
-                func_002FCD90(fd, ctx->p9FC08[i], chunk[1]);
+                sceWrite(fd, chunk, 0x40);
+                sceWrite(fd, ctx->p9FC08[i], chunk[1]);
                 hdr.w08 += chunk[1];
                 hdr.w0C++;
             }
@@ -1721,10 +1721,10 @@ void func_0017D3C8(void *ctx_p, const char *filename)
                 chunk[8] = 1;
                 sub[1] = i;
                 sub[2] = ctx->w9FE08[i];
-                func_002FCD90(fd, chunk, 0x40);
-                func_002FCD90(fd, ctx->p9FD08[i], ctx->w9FE08[i] << 5);
+                sceWrite(fd, chunk, 0x40);
+                sceWrite(fd, ctx->p9FD08[i], ctx->w9FE08[i] << 5);
                 if (ctx->w9FE08[i] & 1) {
-                    func_002FCD90(fd, ctx->p9FD08[i], 0x20);
+                    sceWrite(fd, ctx->p9FD08[i], 0x20);
                 }
                 hdr.w08 += chunk[1];
                 hdr.w0C++;
@@ -1765,11 +1765,11 @@ void func_0017D3C8(void *ctx_p, const char *filename)
                 sub6.w20 = 0;
                 sub6.w28 = 0;
             }
-            func_002FCD90(fd, chunk, 0x40);
-            func_002FCD90(fd, &sub6, 0x40);
-            func_002FCD90(fd, ctx->grp[i].sub[j].p08, ctx->grp[i].sub[j].w0C << 4);
+            sceWrite(fd, chunk, 0x40);
+            sceWrite(fd, &sub6, 0x40);
+            sceWrite(fd, ctx->grp[i].sub[j].p08, ctx->grp[i].sub[j].w0C << 4);
             if (ctx->grp[i].sub[j].p10 != 0) {
-                func_002FCD90(fd, ctx->grp[i].sub[j].p10, sub6.w24 << 4);
+                sceWrite(fd, ctx->grp[i].sub[j].p10, sub6.w24 << 4);
             }
             hdr.w08 += chunk[1];
             hdr.w0C++;
@@ -1786,7 +1786,7 @@ void func_0017D3C8(void *ctx_p, const char *filename)
             hs->h14[i] = 0;
         }
     }
-    func_002FC8E8(fd, 0, 0);
-    func_002FCD90(fd, &hdr, 0x40);
-    func_002FC768(fd);
+    sceLseek(fd, 0, 0);
+    sceWrite(fd, &hdr, 0x40);
+    sceClose(fd);
 }

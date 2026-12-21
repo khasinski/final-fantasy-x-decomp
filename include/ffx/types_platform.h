@@ -230,7 +230,7 @@ typedef struct W11Reent {
     W11File __sf[3];
 } W11Reent;
 
-/* DEBT(NAME): ring buffer layout inferred from func_002F96D0/func_002F9710 */
+/* DEBT(NAME): ring buffer layout inferred from QueuePeekWriteDone/QueuePeekReadDone */
 typedef struct W11Ring {
     int size;
     int count;

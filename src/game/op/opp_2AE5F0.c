@@ -757,7 +757,7 @@ void func_002AEFB8(ScriptSub *a)
             func_002DA610(z, 0);
         }
     }
-    func_002DBA28(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     func_002B39C0(sizeof(*p));
 }

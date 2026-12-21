@@ -27,8 +27,8 @@ extern char D_00569D88[];
 extern char D_00569D98[];
 extern char D_00569DC0[];
 extern char D_00569DD0[];
-int func_002FC8E8(int fd, int offset, int whence);
-int func_002FCB20(int fd, void *buf, int len);
+int sceLseek(int fd, int offset, int whence);
+int sceRead(int fd, void *buf, int len);
 void *func_0011D4B8(s32 size, s32 heap, const char *file, s32 line);
 
 void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
@@ -36,16 +36,16 @@ void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
     char path[0x80];
     int fd = 0;
 
-    if (ffx_debugmode == 0 || (func_002F0008(path, D_00569D78, filename), (fd = func_002FC4E0(path, 1)) < 0)) {
+    if (ffx_debugmode == 0 || (func_002F0008(path, D_00569D78, filename), (fd = sceOpen(path, 1)) < 0)) {
         if (D_00307FA0 != 0) {
             D_00307FA0 = 1;
             return 0;
         }
         yiAssert(0, D_00569D88, D_00569D98, filename, offset, len);
     }
-    func_002FC8E8(fd, offset, 0);
-    func_002FCB20(fd, buf, len);
-    func_002FC768(fd);
+    sceLseek(fd, offset, 0);
+    sceRead(fd, buf, len);
+    sceClose(fd);
     D_00307FA0 = 1;
     return buf;
 }
@@ -57,7 +57,7 @@ void *_Sg_PcRead(const char *filename, s32 mode)
     void *buf;
 
     func_002F0008(path, D_00569D78, filename);
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         if (D_00307FA0 != 0) {
             D_00307FA0 = 1;
@@ -65,9 +65,9 @@ void *_Sg_PcRead(const char *filename, s32 mode)
         }
         yiAssert(0, D_00569DC0, D_00569DD0, filename);
     }
-    D_00580B00 = func_002FC8E8(fd, 0, 2);
+    D_00580B00 = sceLseek(fd, 0, 2);
     buf = 0;
-    func_002FC8E8(fd, 0, 0);
+    sceLseek(fd, 0, 0);
     switch (mode) {
     case 2:
         buf = func_0011D4B8(D_00580B00, 6, D_00569DE8, 0x93);
@@ -79,8 +79,8 @@ void *_Sg_PcRead(const char *filename, s32 mode)
         buf = user_malloc(D_00580B00, 6, D_00569DE8, 0x95);
         break;
     }
-    func_002FCB20(fd, buf, D_00580B00);
-    func_002FC768(fd);
+    sceRead(fd, buf, D_00580B00);
+    sceClose(fd);
     D_00307FA0 = 1;
     return buf;
 }
@@ -115,13 +115,13 @@ void Sg_PcWrite(int *data, int bytes, int index)
     int fd;
     if (ffx_debugmode != 0) {
         func_002F0008(path, D_00569DF0, D_00569DF8, index);
-        fd = func_002FC4E0(path, 0x602);
+        fd = sceOpen(path, 0x602);
         if (fd < 0) {
             yiAssert(0, D_00569E00, D_00569E10, index);
             return;
         }
-        func_002FCD90(fd, data, bytes);
-        func_002FC768(fd);
+        sceWrite(fd, data, bytes);
+        sceClose(fd);
     }
 }
 
@@ -162,7 +162,7 @@ s8 func_0011F2A8(void)
 
 extern char D_00569E30[];
 extern u8 D_00307FA8[];
-void func_002F8660(int);
+void GetCop0(int);
 void func_202CF08(char *, ...);
 void *user_malloc(int, int, const char *, int);
 
@@ -189,22 +189,22 @@ void Sg_CaptureToFile(char *name)
         tbp1 = 0xD00;
     }
     func_002F0008(path, D_00569DF0, D_00569DF8, name);
-    fd = func_002FC4E0(path, 0x602);
+    fd = sceOpen(path, 0x602);
     buf1 = (u8 *)func_0011D420(0xD0000, 6, D_00569DE8, 0x103);
     buf2 = (u8 *)func_0011D420(0xD0000, 6, D_00569DE8, 0x104);
     out = (u8 *)func_0011D420(0x138000, 6, D_00569DE8, 0x105);
-    func_002DAB10(&D_005809B0[0], tbp1, 8, 0, 0, 0, 0x200, 0x1A0);
-    func_002DAB10(&D_005809B0[1], tbp2, 8, 0, 0, 0, 0x200, 0x1A0);
-    func_002F8660(0);
-    func_002DADD0(&D_005809B0[0], buf1);
-    func_002DADD0(&D_005809B0[1], buf2);
+    sceGsSetDefStoreImage(&D_005809B0[0], tbp1, 8, 0, 0, 0, 0x200, 0x1A0);
+    sceGsSetDefStoreImage(&D_005809B0[1], tbp2, 8, 0, 0, 0, 0x200, 0x1A0);
+    GetCop0(0);
+    sceGsExecStoreImage(&D_005809B0[0], buf1);
+    sceGsExecStoreImage(&D_005809B0[1], buf2);
     func_002DA610(0, 0);
     {
         s8 *hdr = (s8 *)D_00307FA8;
 
         hdr[0x16] = -0x60;
         hdr[0x17] = 1;
-        func_002FCD90(fd, hdr, 0x36);
+        sceWrite(fd, hdr, 0x36);
     }
     bytes = 0;
     dst = out;
@@ -269,8 +269,8 @@ void Sg_CaptureToFile(char *name)
             bytes += 0xC00;
         }
     }
-    func_002FCD90(fd, out, bytes);
-    func_002FC768(fd);
+    sceWrite(fd, out, bytes);
+    sceClose(fd);
     func_002F0008(path, D_00569E30, name);
     func_202CF08(path, out);
     func_0011D590(buf2, 6);
@@ -291,19 +291,19 @@ void func_0011F658(char *name)
     int x;
 
     func_002F0008(path, D_00569DF0, D_00569DF8, name);
-    fd = func_002FC4E0(path, 0x602);
+    fd = sceOpen(path, 0x602);
     buf1 = (u8 *)user_malloc(0xD0000, 6, D_00569DE8, 0x19D);
     buf2 = (u8 *)user_malloc(0xD0000, 6, D_00569DE8, 0x19E);
     line = (u8 *)user_malloc(0xC00, 6, D_00569DE8, 0x19F);
-    func_002DAB10(&D_00580A90, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
-    func_002F8660(0);
-    func_002DADD0(&D_00580A90, buf1);
+    sceGsSetDefStoreImage(&D_00580A90, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
+    GetCop0(0);
+    sceGsExecStoreImage(&D_00580A90, buf1);
     func_002DA610(0, 0);
-    func_002DAB10(&D_00580A90, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
-    func_002F8660(0);
-    func_002DADD0(&D_00580A90, buf2);
+    sceGsSetDefStoreImage(&D_00580A90, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
+    GetCop0(0);
+    sceGsExecStoreImage(&D_00580A90, buf2);
     func_002DA610(0, 0);
-    func_002FCD90(fd, D_00307FA8, 0x36);
+    sceWrite(fd, D_00307FA8, 0x36);
     for (y = 0x1A0; y >= 0; y--) {
         dst = line;
         {
@@ -332,9 +332,9 @@ void func_0011F658(char *name)
                 dst += 3;
             }
         }
-        func_002FCD90(fd, line, 0xC00);
+        sceWrite(fd, line, 0xC00);
     }
-    func_002FC768(fd);
+    sceClose(fd);
     func_002F0008(path, D_00569E30, name);
     func_202CF08(path, line);
     func_0011D590(line, 6);

@@ -73,7 +73,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     p++;
     p->halves[0] = 0x8000000048ULL;
     p->halves[1] = 0x42;
-    func_002DBA28(dma, (void *)0xF0000000U);
+    sceDmaSend(dma, (void *)0xF0000000U);
     func_002DA610(0, 0);
     copyQuad(&r->left[r->next], left);
     copyQuad(&r->right[r->next], right);
@@ -145,7 +145,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
             !func_002DD9F8(&scr1, &scr2, &scr3)) {
             func_002DA610(0, 0);
             ++submitted;
-            func_002DBA28(dma, DMA_SCRATCHPAD_CHAIN(packet));
+            sceDmaSend(dma, DMA_SCRATCHPAD_CHAIN(packet));
         }
         copyQuad(&prev0, &next0);
         copyQuad(&prev1, &next1);

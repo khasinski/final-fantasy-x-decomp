@@ -92,7 +92,7 @@ extern HdlRec *D_0057E2A8;
 void func_00104718(void);
 
 /* GS upload and save-block helpers */
-int func_002DA928(void *packet, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h);
+int sceGsSetDefLoadImage(void *packet, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h);
 void func_00104248(int idx, char *str);
 void func_00104358(void);
 void Sg_LoadVramResource(void);

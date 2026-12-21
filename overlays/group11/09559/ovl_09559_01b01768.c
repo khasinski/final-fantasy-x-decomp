@@ -44,7 +44,7 @@ void func_01B01768(int a0, int a1, int a2) {
     while (1) {
         func_002DA610(0, 0);
         func_002D3FF0(1);
-        func_002F8660(0);
+        GetCop0(0);
         func_002DA518(&db, frame);
         frame ^= 1;
         func_01B022A8();

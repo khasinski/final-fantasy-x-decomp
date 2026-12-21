@@ -29,11 +29,11 @@ High-confidence game symbols are applied across the source tree (`config/names_a
 - **`medium`**: Supported by two weaker structural signals.
 - **`low`**: Single signal (such as order-fill without independent call/data confirmation); kept as a hint only.
 
-In total, `config/names_map.tsv` catalogues **3,304** PS2 functions (**2,147 high**, **743 medium**, **414 low**), and `config/names_data.tsv` catalogues **79** globals (**27 high**, **32 medium**, **20 low**).
+The port matching catalogued **3,304** PS2 functions (**2,147 high**, **743 medium**, **414 low**) and **79** globals (**27 high**, **32 medium**, **20 low**).
 
 ## Applied Names (`tools/apply_names.py`)
 
-`tools/apply_names.py` applies high-confidence game symbol names (`0x00100000..0x002DDA00`) across `src/`, `include/`, `asm/`, and `config/`. Currently **2,125** symbols (**2,099 functions** and **26 globals**) are applied.
+`tools/apply_names.py` applies high-confidence game symbol names (`0x00100000..0x002DDA00`) across `src/`, `include/`, `asm/`, and `config/`. `config/names_applied.tsv` lists every applied symbol.
 
 Selection rules enforced by `tools/apply_names.py`:
 - Only `confidence=high` entries in `game/` units are applied (SDK units and `sce*` symbols are excluded).
@@ -44,3 +44,12 @@ Selection rules enforced by `tools/apply_names.py`:
 python3 -P tools/apply_names.py --plan      # preview candidates and skip reasons
 python3 -P tools/apply_names.py --check     # verify consistency of applied names
 ```
+
+## Other sources
+
+- `ico` / `ico-mainmap-sizeseq`: Sony library names from ICO's retail MAIN.MAP, aligned by function-size
+  sequence. These are the only names applied in `sdk/` units.
+
+After applying names, delete `build/ee_hasm` and run `tools/eeasm.py asm/nonmatchings build/ee_asm --prune`.
+Then run the full build and every overlay unit: overlays that call a resident function without a prototype
+of their own take it from `include/`, so a rename there can turn the call implicit and change the code.

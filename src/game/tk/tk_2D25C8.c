@@ -431,16 +431,16 @@ void func_002D2F20(s32 port, s32 slot, W10PadInfo *info)
     }
 }
 
-int func_002DEB70(int, int);
-int func_002DEBD0(int, int);
+int scePadInfoPressMode(int, int);
+int scePadEnterPressMode(int, int);
 
 int func_002D30E0(int port, int slot, int state, u8 *info)
 {
     W10Pad *p = &D_0078ACC8[port][slot];
 
-    if (func_002DEB70(port, slot) == 1) {
+    if (scePadInfoPressMode(port, slot) == 1) {
         if ((info[1] & 0xF) != 9) {
-            if (func_002DEBD0(port, slot) != 0) {
+            if (scePadEnterPressMode(port, slot) != 0) {
                 state = 7;
             }
         }
@@ -461,18 +461,18 @@ int func_002D3180(int port, int slot)
     int id;
     int r;
 
-    r = func_002DE448(port, slot, -1, 0);
+    r = scePadInfoAct(port, slot, -1, 0);
     a = 0xFF;
     b = 0xFF;
     if (r != 0) {
-        n = func_002DE568(port, slot, -1, 0);
+        n = scePadInfoComb(port, slot, -1, 0);
         for (i = 0; i < n; i++) {
-            m = func_002DE568(port, slot, i, -1);
+            m = scePadInfoComb(port, slot, i, -1);
             a = 0xFF;
             b = 0xFF;
             for (j = 0; j < m; j++) {
-                id = func_002DE568(port, slot, i, j);
-                r = func_002DE448(port, slot, id, 2);
+                id = scePadInfoComb(port, slot, i, j);
+                r = scePadInfoAct(port, slot, id, 2);
                 if (r == 1) {
                     a = id;
                 }
@@ -509,7 +509,7 @@ int func_002D32F0(int a, int b, int c)
     if (c == 0xFF) {
         return 0;
     }
-    return func_002DE448(a, b, c, 3) == 0 ? 1 : 8;
+    return scePadInfoAct(a, b, c, 3) == 0 ? 1 : 8;
 }
 
 void func_002D3330(W10Pad *a, u8 b, u8 c) {
@@ -574,13 +574,13 @@ void func_002D3468(s32 port, s32 slot, u8 *buf)
     func_002D2C98(p, buf, p->buttons);
 }
 
-int func_002DE2A8(int, int);
-int func_002DE3C0(int, int);
-int func_002DE688(int, int, int, int);
-int func_002DE7C0(int, int, int, int);
+int scePadGetState(int, int);
+int scePadGetReqState(int, int);
+int scePadInfoMode(int, int, int, int);
+int scePadSetMainMode(int, int, int, int);
 int func_002D3180(int, int);
-int func_002DE930(int, int, void *);
-int func_002DE878(int, int, void *);
+int scePadSetActAlign(int, int, void *);
+int scePadSetActDirect(int, int, void *);
 
 void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
 {
@@ -590,7 +590,7 @@ void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
     s32 st;
     s32 r;
 
-    r = func_002DE2A8(port, slot);
+    r = scePadGetState(port, slot);
     st = p->type;
     switch (r) {
     case 0:
@@ -605,12 +605,12 @@ void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
     case 2:
     case 6:
         func_002D3468(port, slot, buf);
-        if (st == 6 && func_002DE3C0(port, slot) == 1) {
+        if (st == 6 && scePadGetReqState(port, slot) == 1) {
             st = 1;
             break;
         }
         if (st == 7) {
-            s32 r = func_002DE3C0(port, slot);
+            s32 r = scePadGetReqState(port, slot);
             if (r == 1) {
                 st = func_002D30E0(port, slot, 3, buf);
                 break;
@@ -625,8 +625,8 @@ void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
         }
         switch (st) {
         case 2:
-            if (func_002DE688(port, slot, 4, -1) != 0) {
-                st = func_002DE7C0(port, slot, 1, 3) ? 6 : 1;
+            if (scePadInfoMode(port, slot, 4, -1) != 0) {
+                st = scePadSetMainMode(port, slot, 1, 3) ? 6 : 1;
             } else {
                 st = 5;
             }
@@ -640,9 +640,9 @@ void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
             if (p->stat[3] == 0) {
                 p->stat[3]++;
             } else {
-                s32 m = func_002DE688(port, slot, 1, 0);
+                s32 m = scePadInfoMode(port, slot, 1, 0);
                 if (m != 0) {
-                    u16 m2 = func_002DE688(port, slot, 2, 0);
+                    u16 m2 = scePadInfoMode(port, slot, 2, 0);
                     if (m2 != 0) {
                         m = m2;
                     }
@@ -673,7 +673,7 @@ void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
             if ((hi | lo) == 0) {
                 st = 5;
             } else {
-                func_002DE930(port, slot, p->out);
+                scePadSetActAlign(port, slot, p->out);
                 st = 4;
             }
             break;
@@ -684,7 +684,7 @@ void func_002D34E8(s32 port, s32 slot, W10PadInfo *info)
             if (st == 5) {
                 ret = 2;
                 func_002D32B8(p);
-                func_002DE878(port, slot, p->res);
+                scePadSetActDirect(port, slot, p->res);
                 if (*(s8 *)buf == 0) {
                     ret = 1;
                 }
@@ -765,7 +765,7 @@ void func_002D3AA8(s32 a, s32 b) {
         } while (var_17 < 2);
     }
     if (((s32) D_0078ACC0[a] >> b) & 1) {
-        func_002DE0C0(a, b);
+        scePadPortClose(a, b);
         D_0078ACC0[a] &= ~(1 << b);
     }
 }

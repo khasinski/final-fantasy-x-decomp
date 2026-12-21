@@ -416,9 +416,9 @@ void func_001A06A8(void *priority, void *packet) {
     DmaChannel *temp_16;
 
     temp_16 = func_002DB6D8(2);
-    func_002F8660(0);
-    func_002DBA28(temp_16, packet);
-    func_002DBF78(temp_16, 0, 0);
+    GetCop0(0);
+    sceDmaSend(temp_16, packet);
+    sceDmaSync(temp_16, 0, 0);
 }
 
 void func_001A0700(int unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)

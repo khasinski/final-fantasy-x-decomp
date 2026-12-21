@@ -87,15 +87,15 @@ typedef struct SifRpcState {
 
 extern SifRpcState D_00793D40;
 
-SifRpcPkt *func_002FAE50(SifRpcState *rd);
-void func_002FAEF8(SifRpcPkt *pkt);
-SifRpcPkt *func_002FAF18(SifRpcState *rd);
-SifRpcPkt *func_002FAF48(SifRpcState *rd, int idx);
+SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd);
+void _sceRpcFreePacket(SifRpcPkt *pkt);
+SifRpcPkt *_sceRpcGetFPacket(SifRpcState *rd);
+SifRpcPkt *_sceRpcGetFPacket2(SifRpcState *rd, int idx);
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 int func_002FAA70(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 void func_002FA838(void);
-void func_002FB9E0(SifServeData *sd);
-SifServeData *func_002FB988(SifQueueData *qd);
+void sceSifExecRequest(SifServeData *sd);
+SifServeData *sceSifGetNextRequest(SifQueueData *qd);
 
 /* file I/O client (c_2FB4C8/c_2FD578) */
 enum { FIO_SLOT_COUNT = 32, FIO_SLOT_RESERVED = 0x10000000 };
@@ -119,7 +119,7 @@ typedef struct FioCallback {
 extern FioCallback D_00795100;
 int func_002FC250(void);
 int func_002EEE88(const void *a, const void *b, int n); /* memcmp; also in t4.h, which needs r4.h */
-void func_002FBBE8(void);
+void _sceFsIobSemaMK(void);
 
 /* ---- memory card client (Sony libmc, c_2DE7C0) ---- */
 typedef struct McDescParam {    /* 0x30-byte request for fd based calls */
@@ -160,14 +160,14 @@ extern s32 D_0078D5C0[];        /* rpc receive buffer */
 extern s32 D_00566388;          /* last command */
 extern s32 D_0056638C;          /* client semaphore */
 s32 func_002F8430(s32 sema);    /* PollSema */
-void func_002DF550(volatile void *p); /* volatile: SIF RPC end-callback argument */
-int func_002DE358(int a, int b, int c);
+void mceIntrReadFixAlign(volatile void *p); /* volatile: SIF RPC end-callback argument */
+int scePadSetReqState(int a, int b, int c);
 typedef struct U5Blk12 {        /* 12 bytes, byte aligned */
     u8 b[12];
 } U5Blk12;
 
 extern McTblGetDir D_0078C040;
-void func_002DF9D0(volatile void *arg); /* volatile: SIF RPC end-callback argument */
+void mceGetInfoApdx(volatile void *arg); /* volatile: SIF RPC end-callback argument */
 
 /* ---- cdvd callback thread (c_2DF880) ---- */
 extern volatile int D_00566418; /* volatile: copied from D_00566414 in the RPC end callback */
@@ -175,28 +175,28 @@ extern int D_005663D4;
 extern int D_005663E0;          /* callback thread semaphore */
 extern int D_0078D60C;
 extern char D_00576BC8[];
-void func_002F8220(void);
+void ExitThread(void);
 extern char D_0078C5C0[0x400];  /* dir/table name returned by the IOP (read uncached) */
 
 /* ---- cdvd client (Sony libcdvd, c_2E08F0) ---- */
-void func_002E0790(volatile void *arg); /* volatile: SIF RPC end-callback argument */
+void _sceCd_cd_callback(volatile void *arg); /* volatile: SIF RPC end-callback argument */
 void func_002FA8A0(u32 cid, SifCmdHandler func, void *data); /* sceSifAddCmdHandler */
 void func_002FA8D0(u32 cid);                         /* sceSifRemoveCmdHandler */
-void func_002E0BF0(void *packet, void *context);
-void func_002E0830(void *arg);  /* callback thread entry */
+void _sceCd_Poff_Intr(void *packet, void *context);
+void _Cdvd_cbLoop(void *arg);  /* callback thread entry */
 int func_002E0C30(void);
 extern int D_005663FC;
 extern int D_00566440;
 extern char D_00576CA0[];
 extern char D_00576CB0[];
-void func_002E06D0(u16 ms);
+void sceCdDelayThread(u16 ms);
 extern s32 D_0078D610;
 extern ThreadParam D_0078D618;
 extern ThreadParam D_0078D648;
 extern char D_00584670[];       /* _gp */
-s32 func_002F81E0(ThreadParam *p);          /* CreateThread */
+s32 iReleaseAlarm(ThreadParam *p);          /* CreateThread */
 void func_002F8200(s32 tid, void *arg);     /* StartThread */
-void func_002F8270(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
+void EnableDispatchThread(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
 
 /* ---- event resource slots (c_298D80) ---- */
 void func_00120108(char *fmt, ...); /* debug print, also in t6.h */
@@ -236,18 +236,18 @@ typedef struct U5LfBuf {         /* loadfile RPC buffer (0x200 bytes) */
 extern U5LfBuf D_00795140;
 extern int D_00568E94;
 extern int D_00568E98;
-int func_002FF270(void);
-int func_002FF370(void);
-void func_002F8850(void);
+int _lf_bind(void);
+int _lf_version(void);
+void GetMemorySize(void);
 
 /* ---- memory card wrappers (c_2D8340) ---- */
 extern int D_0078BA54;          /* card change mask seen last time */
 int func_002D8A18(int a, int b, int c);
-int func_002DFA28(int port, int slot, u32 *type, u32 *free, u32 *format);
-int func_002DFBB0(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table);
-int func_002E0188(int port, int slot, const char *name, McTblGetDir *info, u32 flags);
+int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format);
+int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table);
+int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u32 flags);
 
-void func_002FB790(SifServeData *server, u32 command,
+void sceSifRegisterRpc(SifServeData *server, u32 command,
     SifRpcHandler func, void *buffer,
     SifRpcHandler cfunc, void *cbuffer, SifQueueData *queue);
 

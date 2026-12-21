@@ -56,9 +56,9 @@ double func_002EBC70(double a, double b); /* __muldf3 (also in u4.h) */
 void func_002ED500(W11Reent *ptr); /* __sinit */
 extern char D_005789C8[]; /* "C" */
 extern char D_005789B8[]; /* "" */
-int func_002F9B08(void);
-int func_002F9A38(void *buf, int n);
-int func_002F98E8(const void *buf, int n);
+int sceTtyInit(void);
+int sceTtyRead(void *buf, int n);
+int sceTtyWrite(const void *buf, int n);
 
 /* DEBT(NAME): small character queue fed by func_002F93B0 */
 typedef struct V7CharQ {
@@ -74,7 +74,7 @@ extern V7CharQ D_00791A38;
 extern int D_00791A30; /* semaphore */
 
 int func_002F8ED8(int irq);
-int func_002F8110(int irq, int id);
+int AddDmacHandler2(int irq, int id);
 extern int D_00792394;
 extern int D_00568DEC;
 int func_002F9EE0(const char *fmt, void *ap);
@@ -93,7 +93,7 @@ static inline int v7_tolower(int c)
 
 void func_002ED338(W11File *ptr, int flags, int file, W11Reent *data); /* std() */
 
-double func_002F6FE8(W11Bigint *a, int *e); /* b2d */
+double _b2d(W11Bigint *a, int *e); /* b2d */
 W11File *func_002ED400(W11Reent *ptr); /* __sfp */
 struct W11Glue *func_002ED390(W11Reent *d, int n); /* __sfmoreglue */
 int func_002EDB68(W11File *fp, long off, int whence); /* fseek */

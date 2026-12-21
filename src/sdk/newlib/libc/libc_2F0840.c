@@ -28,14 +28,14 @@ char *func_002F0DD0(char *s, int i)
 extern const double D_00578AA8[]; /* bigtens */
 extern const double D_00578AD0[]; /* tinytens */
 extern const double D_00577B80[]; /* __infinity */
-W11Bigint *func_002F65E8(W11Reent *ptr, const char *s, int nd0, int nd, u32 y9);
-W11Bigint *func_002F6878(W11Reent *r, int i);
-W11Bigint *func_002F6AE0(W11Reent *ptr, W11Bigint *b, int k);
-W11Bigint *func_002F6BE0(W11Reent *ptr, W11Bigint *b, int k);
+W11Bigint *_s2b(W11Reent *ptr, const char *s, int nd0, int nd, u32 y9);
+W11Bigint *_i2b(W11Reent *r, int i);
+W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k);
+W11Bigint *_lshift(W11Reent *ptr, W11Bigint *b, int k);
 W11Bigint *func_002F6DC0(W11Reent *ptr, W11Bigint *a, W11Bigint *b);
-double func_002F6F50(double _x);
-W11Bigint *func_002F7168(W11Reent *ptr, double _d, int *e, int *bits);
-double func_002F72E8(W11Bigint *a, W11Bigint *b);
+double _ulp(double _x);
+W11Bigint *_d2b(W11Reent *ptr, double _d, int *e, int *bits);
+double _ratio(W11Bigint *a, W11Bigint *b);
 
 #define word0(x) ((x).parts.msw)
 #define word1(x) ((x).parts.lsw)
@@ -281,13 +281,13 @@ dig_done:
         }
     }
 
-    bb = bd0 = func_002F65E8(ptr, s0, nd0, nd, y);
+    bb = bd0 = _s2b(ptr, s0, nd0, nd, y);
 
     for (;;) {
-        bd = func_002F63F8(ptr, bd0->_k);
+        bd = _Balloc(ptr, bd0->_k);
         Bcopy(bd, bd0);
-        bb = func_002F7168(ptr, dval(rv), &bbe, &bbbits);
-        bs = func_002F6878(ptr, 1);
+        bb = _d2b(ptr, dval(rv), &bbe, &bbbits);
+        bs = _i2b(ptr, 1);
 
         if (e >= 0) {
             bb2 = bb5 = 0;
@@ -320,22 +320,22 @@ dig_done:
             bs2 -= i;
         }
         if (bb5 > 0) {
-            bs = func_002F6AE0(ptr, bs, bb5);
+            bs = _pow5mult(ptr, bs, bb5);
             bb1 = func_002F68B0(ptr, bs, bb);
             func_002F64A0(ptr, bb);
             bb = bb1;
         }
         if (bb2 > 0) {
-            bb = func_002F6BE0(ptr, bb, bb2);
+            bb = _lshift(ptr, bb, bb2);
         }
         if (bd5 > 0) {
-            bd = func_002F6AE0(ptr, bd, bd5);
+            bd = _pow5mult(ptr, bd, bd5);
         }
         if (bd2 > 0) {
-            bd = func_002F6BE0(ptr, bd, bd2);
+            bd = _lshift(ptr, bd, bd2);
         }
         if (bs2 > 0) {
-            bs = func_002F6BE0(ptr, bs, bs2);
+            bs = _lshift(ptr, bs, bs2);
         }
         delta = func_002F6DC0(ptr, bb, bd);
         dsign = delta->_sign;
@@ -345,7 +345,7 @@ dig_done:
             if (dsign || word1(rv) || word0(rv) & 0xfffff) {
                 break;
             }
-            delta = func_002F6BE0(ptr, delta, 1);
+            delta = _lshift(ptr, delta, 1);
             if (func_002F6D58(delta, bs) > 0) {
                 goto drop_down; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -369,16 +369,16 @@ dig_done:
                 break;
             }
             if (dsign) {
-                dval(rv) += func_002F6F50(dval(rv));
+                dval(rv) += _ulp(dval(rv));
             } else {
-                dval(rv) -= func_002F6F50(dval(rv));
+                dval(rv) -= _ulp(dval(rv));
                 if (!dval(rv)) {
                     goto undfl; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
             break;
         }
-        if ((aadj = func_002F72E8(delta, bs)) <= 2.) {
+        if ((aadj = _ratio(delta, bs)) <= 2.) {
             if (dsign) {
                 aadj = aadj1 = 1.;
             } else if (word1(rv) || word0(rv) & 0xfffff) {
@@ -404,7 +404,7 @@ dig_done:
         if (y == 0x100000 * (1024 + 1023 - 1)) {
             dval(rv0) = dval(rv);
             word0(rv) -= 53 * 0x100000;
-            adj = aadj1 * func_002F6F50(dval(rv));
+            adj = aadj1 * _ulp(dval(rv));
             dval(rv) += adj;
             if ((word0(rv) & 0x7ff00000) >= 0x100000 * (1024 + 1023 - 53)) {
                 if (word0(rv0) == 0x7fefffff && word1(rv0) == 0xffffffff) {
@@ -425,7 +425,7 @@ dig_done:
                     }
                 }
             }
-            adj = aadj1 * func_002F6F50(dval(rv));
+            adj = aadj1 * _ulp(dval(rv));
             dval(rv) += adj;
         }
         z = word0(rv) & 0x7ff00000;

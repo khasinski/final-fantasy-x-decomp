@@ -76,7 +76,7 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
             Sg_GsloadSetBase(tbl);
             p = tbl->data;
             if (p != 0) {
-                func_002DBF78(dmaGif, 0, 0);
+                sceDmaSync(dmaGif, 0, 0);
                 loaded = 1;
                 ((s32 *)pkt)[1] = (s32)tbl + 0x10;
                 ((s32 *)pkt)[0] = 0x30000005;
@@ -84,22 +84,22 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
                 pkt[3] = 0;
                 ((void **)pkt)[5] = (void *)(tbl->data - 0x10);
                 ((s32 *)pkt)[4] = (*(s32 *)(p - 0x10) & 0x7FFF) + 1;
-                func_002F8660(0);
-                func_002DBA28(dmaGif, pkt);
+                GetCop0(0);
+                sceDmaSend(dmaGif, pkt);
             }
         }
     }
     if (loaded != 0) {
-        func_002DBF78(dmaGif, 0, 0);
+        sceDmaSync(dmaGif, 0, 0);
         pkt[0] = 0x70000002;
         pkt[2] = 0x1000000000008001L;
         pkt[3] = 0xE;
         pkt[5] = 0x3F;
         pkt[1] = 0;
-        func_002F8660(0);
-        func_002DBA28(dmaGif, pkt);
+        GetCop0(0);
+        sceDmaSend(dmaGif, pkt);
     }
-    func_002DBF78(dmaGif, 0, 0);
+    sceDmaSync(dmaGif, 0, 0);
 }
 
 u16 Ch_TextureGetImageBase(Chr *o, s32 i) {
@@ -144,7 +144,7 @@ s32 Ch_TextureSetClutBase(Chr *chr, s32 v, s32 w)
     return func_0010D0A0(chr->clutUploads, chr->clutCount, w, v);
 }
 
-extern DmaChannel *D_00307F4C; /* DMA channel handle passed to func_002DBA28 */
+extern DmaChannel *D_00307F4C; /* DMA channel handle passed to sceDmaSend */
 void func_0010D3D0(Chr *chr) {
     u64 sp[0xA00 / 8];
     u64 *temp_2;
@@ -155,10 +155,10 @@ void func_0010D3D0(Chr *chr) {
             if (temp_2 != sp) {
                 temp_2[1] = 0;
                 temp_2[0] = 0x70000000;
-                func_002F8660(0);
+                GetCop0(0);
                 do {
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
-                func_002DBA28(D_00307F4C, sp);
+                sceDmaSend(D_00307F4C, sp);
                 do {
 
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */

@@ -13,7 +13,7 @@ int SHARED_FN(void)
     func_001A9EE0(&D_006A3970);
     D_006A3BCC = SHARED_S3;
     if (SHARED_S4(&SHARED_S5) == 0) {
-        func_001CDDD8(SHARED_S6);
+        MsEffectTerminate(SHARED_S6);
         return 1;
     }
     if (SHARED_S5 == 5) {

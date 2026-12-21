@@ -9,9 +9,9 @@
 #include "ffx/platform_cd.h"
 #include "ffx/platform_libc_ext.h"
 
-unsigned long func_002F8720(unsigned long mask);
+unsigned long iGsGetIMR(unsigned long mask);
 int func_002F8E08(int irq);
-void func_002F80E0(int irq, int id);
+void AddIntcHandler2(int irq, int id);
 void func_002F7FE0(int interlace, int omode, int ffmode);
 
 void func_002D98A8(int mode, int interlace, int omode, int ffmode)
@@ -24,16 +24,16 @@ void func_002D98A8(int mode, int interlace, int omode, int ffmode)
     ffmode = (s16)ffmode;
     switch (mode) {
     case 0:
-        gp = &func_002D9A38()->fields;
+        gp = &sceGsGetGParam()->fields;
         *(volatile unsigned long *)0x12001000 = 0x200; /* volatile: GS CSR (HW MMIO) */
         gp->interlace = interlace;
         gp->omode = omode;
         gp->version = (s16)((*(volatile unsigned long *)0x12001000 >> 16) & 0xFF); /* volatile: GS CSR (HW MMIO) */
-        func_002F8720(0xFF00);
+        iGsGetIMR(0xFF00);
         gp->ffmode = (ffmode != 0);
         if (gp->vimode != 0) {
             func_002F8E08(2);
-            func_002F80E0(2, gp->vblank_id);
+            AddIntcHandler2(2, gp->vblank_id);
             gp->vimode = 0;
             gp->vblank_id = 0;
         }
@@ -43,7 +43,7 @@ void func_002D98A8(int mode, int interlace, int omode, int ffmode)
         *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
         break;
     case 5:
-        gp = &func_002D9A38()->fields;
+        gp = &sceGsGetGParam()->fields;
         gp->ffmode = (ffmode != 0);
         gp->interlace = interlace;
         gp->omode = omode;
@@ -53,14 +53,14 @@ void func_002D98A8(int mode, int interlace, int omode, int ffmode)
     }
 }
 
-GsGParam *func_002D9A38(void)
+GsGParam *sceGsGetGParam(void)
 {
     return &D_00566210;
 }
 
 extern u_long128 _lg_D_00566220[2] __asm__("D_00566220");
 
-void func_002D9A48(void)
+void sceGsResetPath(void)
 {
     register u32 a0 __asm__("$4") = 0;
 
@@ -130,7 +130,7 @@ extern char D_00576480[]; /* "sceGsDefDispEnv:Not support displaymode for %d!!\n
 
 void func_002D9AB0(SgDispEnv *env, s16 psm, s16 w, s16 h, s16 dx, s16 dy)
 {
-    GsVideoMode *gp = &func_002D9A38()->fields;
+    GsVideoMode *gp = &sceGsGetGParam()->fields;
 
     GsDispEnvWords *disp = (GsDispEnvWords *)env;
     disp->pmode = 0x66;
@@ -219,8 +219,8 @@ void func_002D9AB0(SgDispEnv *env, s16 psm, s16 w, s16 h, s16 dx, s16 dy)
     disp->bgcolor = 0;
 }
 
-void func_002D9D20(SgDispEnv *env) {
-    if (func_002D9A38()->fields.version == 1) {
+void sceGsPutDispEnv(SgDispEnv *env) {
+    if (sceGsGetGParam()->fields.version == 1) {
         *(volatile unsigned long *)0x12000000 = env->pmode; /* volatile: GS PMODE (HW MMIO) */
         *(volatile unsigned long *)0x12000070 = env->dispfb.value; /* volatile: GS DISPFB1 (HW MMIO) */
         *(volatile unsigned long *)0x12000080 = env->display; /* volatile: GS DISPLAY1 (HW MMIO) */
@@ -235,7 +235,7 @@ void func_002D9D20(SgDispEnv *env) {
 }
 
 s16 func_002D9DE0(s16 format, s16 width, s16 height) {
-    GsGParam *state = func_002D9A38();
+    GsGParam *state = sceGsGetGParam();
     int columns = (width + 63) / 64;
     int rows;
     if (format & 2) rows = (height + 63) / 64;
@@ -305,7 +305,7 @@ int func_002DA090(unsigned long *p, s16 test, s16 x, s16 y, s16 width, s16 heigh
 
 extern char D_005764B8[];
 
-int func_002DA198(void *packet) {
+int sceGsPutDrawEnv(void *packet) {
     /* DEBT(CAST): EE hardware registers and packet addresses. */
     unsigned int timeout = 0;
     while (*(volatile unsigned int *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
@@ -324,9 +324,9 @@ int func_002DA198(void *packet) {
     return 0;
 }
 
-void func_002DA280(SgDBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s16 clear)
+void sceGsSetDefDBuff(SgDBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s16 clear)
 {
-    GsGParam *gp = func_002D9A38();
+    GsGParam *gp = sceGsGetGParam();
     s16 fbp;
 
     func_002D9AB0(&db->disp[0], psm, w, h, 0, 0);
@@ -359,34 +359,34 @@ void func_002DA280(SgDBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s16 
 
 /* Module: sound/vu glue */
 
-int func_002DA518(SgDBuff *base, int side)
+int sceGsSwapDBuff(SgDBuff *base, int side)
 {
     int ret;
 
     side &= 1;
-    func_002D9D20(&base->disp[side]);
+    sceGsPutDispEnv(&base->disp[side]);
     if (side != 0) {
-        ret = func_002DA198(&base->page[1].tag);
+        ret = sceGsPutDrawEnv(&base->page[1].tag);
     } else {
-        ret = func_002DA198(&base->page[0].tag);
+        ret = sceGsPutDrawEnv(&base->page[0].tag);
     }
     return ret;
 }
 
-void func_002F8860(void);
-long func_002F88A0(void);
+void InitSysCall(void);
+long VSync2(void);
 
-int func_002DA578(void)
+int sceGsSyncV(void)
 {
-    GsGParam *state = func_002D9A38();
+    GsGParam *state = sceGsGetGParam();
 
     if (state->fields.vimode == 0) {
-        func_002F8860();
+        InitSysCall();
         if (state->fields.interlace == 1) {
             return (int)((*(volatile unsigned long *)0x12001000 >> 13) & 1); /* volatile: GS CSR (HW MMIO) */
         }
     } else {
-        long bit = (func_002F88A0() >> 13) & 1;
+        long bit = (VSync2() >> 13) & 1;
         if (state->fields.interlace == 1) {
             return (int)bit;
         }
@@ -501,7 +501,7 @@ int func_002DA610(int mode, int timeout)
 extern char D_00576680[];
 
 
-int func_002DA928(GsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h)
+int sceGsSetDefLoadImage(GsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h)
 {
     int qwc = 0;
 
@@ -557,7 +557,7 @@ int func_002DA928(GsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 
 }
 
 
-int func_002DAB10(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h)
+int sceGsSetDefStoreImage(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h)
 {
     *(u_long128 *)&p->gif.giftag = 0;
     p->vifcode[0] = 0;
@@ -622,10 +622,10 @@ extern char D_00576818[];
 extern char D_00576848[];
 extern char D_00576888[];
 extern u_long128 D_00566240;
-unsigned long func_002F8700(void);
-unsigned long _libgraph_func_002F8720(unsigned long mask) __asm__("func_002F8720");
+unsigned long GetOsdConfigParam2(void);
+unsigned long _libgraph_iGsGetIMR(unsigned long mask) __asm__("iGsGetIMR");
 
-int func_002DADD0(GsStoreImage *sp, void *destination)
+int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
 {
     register s32 r2_3_1 __asm__("$3");
     int r_2_1;
@@ -757,7 +757,7 @@ int func_002DADD0(GsStoreImage *sp, void *destination)
         }
     }
 
-    old_imr = _libgraph_func_002F8720(func_002F8700() | 0x200);
+    old_imr = _libgraph_iGsGetIMR(GetOsdConfigParam2() | 0x200);
     *(volatile unsigned long *)0x12001000 = 2; /* volatile: GS CSR (HW MMIO) */
     *(volatile u32 *)0x10009020 = 7; /* volatile: DMA D1_QWC (VIF1) (HW MMIO) */
     if (((u32)sp & 0x70000000) == 0x70000000) {
@@ -855,7 +855,7 @@ int func_002DADD0(GsStoreImage *sp, void *destination)
 
     *(volatile u32 *)0x10003C00 = 0; /* volatile: VIF1_STAT (HW MMIO) */
     *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
-    _libgraph_func_002F8720(old_imr);
+    _libgraph_iGsGetIMR(old_imr);
     {
         u_long128 flush = D_00566240;
         *(volatile unsigned long *)0x12001000 = 2; /* volatile: GS CSR (HW MMIO) */
@@ -905,11 +905,11 @@ int func_002DB640(SgDBuffDc *base, int side)
     int ret;
 
     side &= 1;
-    func_002D9D20(&base->disp[side]);
+    sceGsPutDispEnv(&base->disp[side]);
     if (side != 0) {
-        ret = func_002DA198(&base->page[1].tag);
+        ret = sceGsPutDrawEnv(&base->page[1].tag);
     } else {
-        ret = func_002DA198(&base->page[0].tag);
+        ret = sceGsPutDrawEnv(&base->page[0].tag);
     }
     return ret;
 }

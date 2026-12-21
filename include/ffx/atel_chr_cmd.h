@@ -102,7 +102,7 @@ void func_001458A8(void);
 void func_002D3AA8(int a, int b);
 void func_002D24F8(void);
 void func_2064640(void);
-s32 func_002DDE58(void);
+s32 scePadEnd(void);
 void func_00124D70(int a);
 
 

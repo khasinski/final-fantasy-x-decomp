@@ -199,7 +199,7 @@ extern volatile u8 D_00567EB1;
 extern u8 D_00567EB2;
 extern volatile u8 D_00567EB3;
 extern W11Reent *D_005681A4; /* newlib _impure_ptr (_REENT): printf, strtod, strtol, fflush(NULL) all go through it */
-extern int D_00568E7C; /* kernel semaphore id stored from func_002F83E0 and passed to func_002F8420/func_002F8400 */
+extern int D_00568E7C; /* kernel semaphore id stored from RFU063 and passed to func_002F8420/func_002F8400 */
 extern s32 D_0056A3C8;
 extern s32 D_0056A408;
 extern s8 D_00576479;

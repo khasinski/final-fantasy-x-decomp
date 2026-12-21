@@ -11,9 +11,9 @@ void func_01B031E8(void)
 {
     void *s0 = func_01B035F8(2);
 
-    func_0010D380(s0, -1, 0x3540);
-    func_0010D3A8(s0, -1, 0x3BD0);
-    func_0010D4A0(s0, -1);
+    Ch_TextureSetImageBase(s0, -1, 0x3540);
+    Ch_TextureSetClutBase(s0, -1, 0x3BD0);
+    Ch_TextureLoadImage(s0, -1);
     func_0010D4D8(s0, -1);
 }
 

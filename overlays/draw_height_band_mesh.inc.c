@@ -32,7 +32,7 @@ static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); 
 #define kick(ch, w)                                                                                                    \
     {                                                                                                                  \
         func_002DA610(0, 0);                                                                                           \
-        func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(w));                                                                      \
+        sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(w));                                                                      \
     }
 #define CLIP(f)                                                                                                        \
     VU0_OP("vsub.xyw $vf30,$vf" #f ",$vf21");                                                                          \
@@ -134,7 +134,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     out++;
     out->d[0] = (long)fogColor[0] | ((unsigned long)(long)fogColor[1] << 8) | ((unsigned long)(long)fogColor[2] << 16);
     out->d[1] = 61;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
     out = BASE;
     out->q = 0;

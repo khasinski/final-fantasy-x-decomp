@@ -36,8 +36,8 @@ void ovl_09470_48e0(Arg48E0 *s0)
     }
     s2->w90 = s0->w04;
     s0->w08 = v1;
-    func_0010D380(s1, -1, s0->w0C >> 6);
-    func_0010D3A8(s1, -1, s0->w10 >> 6);
+    Ch_TextureSetImageBase(s1, -1, s0->w0C >> 6);
+    Ch_TextureSetClutBase(s1, -1, s0->w10 >> 6);
     if (s0->w1C != 0) {
         func_002A7308(s0->w04, s1, s0->w14, 0);
     } else {

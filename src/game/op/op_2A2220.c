@@ -1116,7 +1116,7 @@ void func_002A38A0(ScriptThread *p, u8 *t, int flag)
         A38_T(0x160) = t2;
         func_002DA610(z0, z1);
     }
-    func_002DBA28(D_003F395C, (void *)((s32)p - (s32)0x80000000));
+    sceDmaSend(D_003F395C, (void *)((s32)p - (s32)0x80000000));
     func_002DA610(0, 0);
 }
 

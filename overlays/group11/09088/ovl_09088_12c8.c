@@ -25,7 +25,7 @@ void func_01B01308(int a0, void *a1)
         func_001B6790(s0, buf);
         func_001B6BB0(s0, buf);
     }
-    func_00110830(s2, a1);
+    Ch_SetOrgMatrix(s2, a1);
 }
 
 void func_01B013A0(int a0, int a1, int a2)

@@ -100,7 +100,7 @@ void func_0015A740(S58FE54 *s)
 
 void func_0015A790(int a, int b, int c, int d, S58FE54 *s)
 {
-    func_002F8660(0);
+    GetCop0(0);
     func_002D76B8(a, b, c, d);
     if (s->w5072C + 1 != d) {
         s->b5076F++;

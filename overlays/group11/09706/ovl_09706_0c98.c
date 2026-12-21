@@ -27,7 +27,7 @@ int func_01B00C98(void) {
         func_002B2F20(D_01B00424);
         func_002B2C50(0);
         func_01B015A0(D_01B00538);
-        func_001CDDD8(D_01B00420);
+        MsEffectTerminate(D_01B00420);
         return 1;
     }
     D_01B004E0++;

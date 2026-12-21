@@ -54,17 +54,17 @@ int rcdtChunkLoadFromFile(W3Pair *p, char *file)
 
     ok = 0;
     rcdtChunkFini(p);
-    fd = func_002FC4E0(file, 1);
+    fd = sceOpen(file, 1);
     if (fd >= 0) {
-        size = func_002FC8E8(fd, 0, 2);
-        func_002FC8E8(fd, 0, 0);
+        size = sceLseek(fd, 0, 2);
+        sceLseek(fd, 0, 0);
         buf = _rcAlloc(size, D_0056DBA8, 0x4F);
         if (buf != 0) {
             ok = 1;
-            func_002FCB20(fd, buf, size);
+            sceRead(fd, buf, size);
             func_0019D508(p, buf, size);
         }
-        func_002FC768(fd);
+        sceClose(fd);
     }
     return ok;
 }

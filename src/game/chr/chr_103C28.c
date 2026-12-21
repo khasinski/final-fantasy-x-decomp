@@ -180,13 +180,13 @@ void func_00103D08(ChrTexture *tex, ChrTimHeader *tim_addr)
         out[3] = -0x80;
     }
     tex->clut_buf[3] = 0;
-    func_002DA928(&tex->img_dma, (s16)tex->tbp, tex->stride >> 6, (s16)psm, 0, 0, (s16)tex->tex_w, (s16)tex->tex_h);
-    func_002DA928(&tex->clut_dma, (s16)tex->cbp, 1, 0, 0, 0, 0x10, tex->clut_h);
+    sceGsSetDefLoadImage(&tex->img_dma, (s16)tex->tbp, tex->stride >> 6, (s16)psm, 0, 0, (s16)tex->tex_w, (s16)tex->tex_h);
+    sceGsSetDefLoadImage(&tex->clut_dma, (s16)tex->cbp, 1, 0, 0, 0, 0x10, tex->clut_h);
 }
 
 void func_00104158(ChrTexture *p)
 {
-    func_002F8660(0);
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(&p->img_dma, p->img_buf);
     func_002DA610(0, 0);

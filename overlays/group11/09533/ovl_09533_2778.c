@@ -17,7 +17,7 @@ int func_01B02778(void)
     }
     if (D_01B006A4 == 0) {
         D_01B006A4 = 1;
-        func_001CDC58(D_01B006C0, 0);
+        MsEffectReady(D_01B006C0, 0);
     }
     if (D_01B006A8 == 0) {
         if (func_001CDAF8(D_01B006C0) > 0) {

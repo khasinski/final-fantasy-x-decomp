@@ -252,7 +252,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
                      : "r"(texture)
                      : "memory");
     __asm__ volatile("lqc2 $vf26, 0(%0)" : : "r"(v) : "memory");
-    projected = func_001038F8();
+    projected = Sg_PacketGetPtr();
     func_01B04320(vertices, projected, sub->points);
     for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
         tri = (Triangle *)(grp + 1);

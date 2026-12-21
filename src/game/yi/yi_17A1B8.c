@@ -16,7 +16,7 @@ void func_0017A1B8(void)
     u32 i;
 
     func_002DA610(0, 0);
-    func_002DA578(0);
+    sceGsSyncV(0);
     for (i = 0; i < 0x400; i++) {
         func_002EF240(D_0056C3F8, i, i);
         func_002EF240(D_0056C408, *p++);
@@ -24,7 +24,7 @@ void func_0017A1B8(void)
         func_002EF240(D_0056C408, *p++);
         func_002EF240(D_0056C410, *p++);
         if ((i & 0xF) == 0) {
-            func_002DA578(0);
+            sceGsSyncV(0);
         }
     }
 }
@@ -35,13 +35,13 @@ void func_0017A2A8(void)
     u32 i;
 
     func_002DA610(0, 0);
-    func_002DA578(0);
+    sceGsSyncV(0);
     for (i = 0; i < 0x800; i++) {
         func_002EF240(D_0056C3F8, i, i);
         func_002EF240(D_0056C408, *p++);
         func_002EF240(D_0056C418, *p++);
         if ((i & 0xF) == 0) {
-            func_002DA578(0);
+            sceGsSyncV(0);
         }
     }
 }

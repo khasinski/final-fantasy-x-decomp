@@ -51,7 +51,7 @@ void MsBtlReadCueManage(void);
 void func_001B0100(CdReadRequest *req);
 int AtelIsCallbackQue(void);
 int func_001AE4A8(int, int);
-void func_002F8660(int);
+void GetCop0(int);
 void func_00173068(int, int);
 void func_00173010(int, int);
 int yiGetRenderStatus(void);
@@ -102,7 +102,7 @@ void MsBtlReadManage(void)
         }
         break;
     case 7:
-        func_002F8660(0);
+        GetCop0(0);
         if (MsBtlReadSetScene() != 10) {
         case 8:
             D_003172F0.battlePhase = 9;

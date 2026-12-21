@@ -12,13 +12,13 @@ typedef struct {
 } B4;
 
 
-int func_002FF270(void)
+int _lf_bind(void)
 {
     int i;
 
     if (D_00568E8C < 0) {
         while (1) {
-            if (func_002FB2F8(&D_795340, 0x80000006, 0) < 0) {
+            if (sceSifBindRpc(&D_795340, 0x80000006, 0) < 0) {
                 return -1;
             }
             if (D_795340.serve != 0) {
@@ -39,7 +39,7 @@ int func_002FF270(void)
     return 0;
 }
 
-int func_002FF370(void)
+int _lf_version(void)
 {
     u8 *p = D_0056862C;
     int ret = 0;
@@ -52,21 +52,21 @@ int func_002FF370(void)
     return ret;
 }
 
-int func_002FF400(void)
+int sceSifLoadFileReset(void)
 {
     D_00568E8C = -1;
     func_002EF0D0(&D_795368, 0, 4);
     return 0;
 }
 
-int func_002FF438(int id, int arglen, int args_i, int *res)
+int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
 {
     const char *args = (const char *)args_i;
 
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     D_00795140.r.i = id;
@@ -95,10 +95,10 @@ int func_002FF438(int id, int arglen, int args_i, int *res)
 
 int func_002FF640(int id, int arglen, const char *args, int *res)
 {
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     D_00795140.r.i = id;
@@ -125,10 +125,10 @@ int func_002FF640(int id, int arglen, const char *args, int *res)
 
 int func_002FF848(int id)
 {
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     D_00795140.r.i = id;
@@ -140,10 +140,10 @@ int func_002FF848(int id)
 
 int func_002FF8D8(const char *path)
 {
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     func_002F0C10(D_00795140.u.path, path, 0xFC);
@@ -156,10 +156,10 @@ int func_002FF8D8(const char *path)
 
 int func_002FF978(int id)
 {
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     D_00795140.r.i = id;
@@ -169,27 +169,27 @@ int func_002FF978(int id)
     return D_00795140.r.i;
 }
 
-int func_002FFA08(int a, int b, int c)
+int sceSifLoadModuleBuffer(int a, int b, int c)
 {
     int out;
 
-    return func_002FF438(a, b, c, &out);
+    return _sceSifLoadModuleBuffer(a, b, c, &out);
 }
 
-int func_002FFA28(int a, int b, int c, int *d)
+int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d)
 {
-    return func_002FF438(a, b, c, d);
+    return _sceSifLoadModuleBuffer(a, b, c, d);
 }
 
-int func_002FFA48(int path_i, int arglen, int args_i, int *res, int rpc)
+int _sceSifLoadModule(int path_i, int arglen, int args_i, int *res, int rpc)
 {
     const char *path = (const char *)path_i;
     const char *args = (const char *)args_i;
 
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     func_002F0C10(D_00795140.u.path, path, 0xFC);
@@ -216,26 +216,26 @@ int func_002FFA48(int path_i, int arglen, int args_i, int *res, int rpc)
     }
 }
 
-int func_002FFC70(int a, int b, int c)
+int sceSifLoadModule(int a, int b, int c)
 {
     int out;
 
-    return func_002FFA48(a, b, c, &out, 0);
+    return _sceSifLoadModule(a, b, c, &out, 0);
 }
 
-int func_002FFC90(int a, int b, int c, int *d)
+int sceSifLoadStartModule(int a, int b, int c, int *d)
 {
-    return func_002FFA48(a, b, c, d, 0);
+    return _sceSifLoadModule(a, b, c, d, 0);
 }
 
-int func_002FFCB0(const char *path, const char *arg, int result, int rpc)
+int _sceSifLoadElfPart(const char *path, const char *arg, int result, int rpc)
 {
     int *res = (int *)result; /* DEBT(TYPE): shared prototype passes the result pointer as int */
 
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
-    if (func_002FF370() != 0) {
+    if (_lf_version() != 0) {
         return -0x10004;
     }
     func_002F0C10(D_00795140.u.path, path, 0xFC);
@@ -253,19 +253,19 @@ int func_002FFCB0(const char *path, const char *arg, int result, int rpc)
     return 0;
 }
 
-int func_002FFDB8(const char *a, const char *b, int c)
+int sceSifLoadElfPart(const char *a, const char *b, int c)
 {
-    return func_002FFCB0(a, b, c, 1);
+    return _sceSifLoadElfPart(a, b, c, 1);
 }
 
-int func_002FFDD8(const char *a, int c)
+int sceSifLoadElf(const char *a, int c)
 {
-    return func_002FFCB0(a, D_00578D68, c, 1);
+    return _sceSifLoadElfPart(a, D_00578D68, c, 1);
 }
 
-int func_002FFE00(int addr, void *out, u32 type)
+int sceSifGetIopAddr(int addr, void *out, u32 type)
 {
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
     if (type >= 3) {
@@ -288,9 +288,9 @@ int func_002FFE00(int addr, void *out, u32 type)
     return 0;
 }
 
-int func_002FFEF0(int addr, void *data, int type)
+int sceSifSetIopAddr(int addr, void *data, int type)
 {
-    if (func_002FF270() < 0) {
+    if (_lf_bind() < 0) {
         return -0x10000;
     }
     D_00795140.r.i = addr;

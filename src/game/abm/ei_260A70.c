@@ -2094,7 +2094,7 @@ void eiAbmSetLang(void)
     T6_VT->readFile(0x12, D_006A38F4, 0, 0);
     T6_VT->readFile(0x11, D_006A38F0, 0, 0);
     T6_VT->f8(0);
-    func_002F8660(0);
+    GetCop0(0);
 }
 
 void *func_0011D678(s32 size);

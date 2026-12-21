@@ -18,7 +18,7 @@ extern void func_002B5FE8(void *, void *, void *, int, float);
 int func_01B00E08(void)
 {
     func_01B027D8(D_01B04990, D_01B00B20);
-    func_002B5C18(&D_01B00B50, D_01B00660, 3);
+    op_spline_xyz_table(&D_01B00B50, D_01B00660, 3);
     D_01B00B2C = 0.0f;
     return 1;
 }

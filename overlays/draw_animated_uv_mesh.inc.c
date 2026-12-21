@@ -159,7 +159,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
     p++;
     p->d[0] = tex0;
     p->d[1] = 6;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 #ifndef MATERIAL_POSITION_SCALE
     cam = camera;
@@ -290,7 +290,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
 #endif
                     if (++cnt >= 20) {
                         func_002DA610(0, 0);
-                        func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                        sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
                         p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
@@ -306,7 +306,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
                 pkt->w[0] = (cnt * 10) | 0x70000000;
                 cnt = 0;
                 func_002DA610(0, 0);
-                func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
                 pkt = p;

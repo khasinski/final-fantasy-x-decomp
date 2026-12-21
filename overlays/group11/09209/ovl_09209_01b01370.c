@@ -53,6 +53,6 @@ void ovl_09209_01b01370(void)
     spad->d[0] = (u64)buf1[0] | ((u64)buf1[1] << 8) | ((u64)buf1[2] << 16);
     spad->d[1] = 61;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

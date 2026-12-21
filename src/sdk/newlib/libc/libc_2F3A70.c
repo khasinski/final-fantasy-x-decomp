@@ -12,7 +12,7 @@ char *func_002F4578(char *tab, char *fmt);
 long func_002F2078(const char *s, char **end, int base);
 unsigned long func_002F76E0(const char *s, char **end, int base);
 int func_002F5D70(void *buf, int size, int count, W11File *fp);
-int func_002F7808(int c, W11File *fp);
+int ungetc(int c, W11File *fp);
 double func_002ED078(const char *s);
 
 #define VF_LONG 0x01
@@ -452,14 +452,14 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
 
             if (flags & VF_NDIGITS) {
                 if (p > buf) {
-                    func_002F7808(*--p, fp);
+                    ungetc(*--p, fp);
                 }
                 goto match_failure; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             c = p[-1];
             if (c == 'x' || c == 'X') {
                 --p;
-                func_002F7808(c, fp);
+                ungetc(c, fp);
             }
             if ((flags & VF_SUPPRESS) == 0) {
                 unsigned long res;
@@ -537,16 +537,16 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
             if (flags & VF_NDIGITS) {
                 if (flags & VF_EXPOK) {
                     while (p > buf) {
-                        func_002F7808(*--p, fp);
+                        ungetc(*--p, fp);
                     }
                     goto match_failure; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
                 c = *--p;
                 if (c != 'e' && c != 'E') {
-                    func_002F7808(c, fp);
+                    ungetc(c, fp);
                     c = *--p;
                 }
-                func_002F7808(c, fp);
+                ungetc(c, fp);
             }
             if ((flags & VF_SUPPRESS) == 0) {
                 double res;
@@ -771,12 +771,12 @@ int func_002F48D0(W11Bigint *b, W11Bigint *S)
 }
 
 extern const double D_00578AA8[]; /* bigtens */
-W11Bigint *func_002F63F8(W11Reent *ptr, int k);
-W11Bigint *func_002F6878(W11Reent *r, int i);
-W11Bigint *func_002F6AE0(W11Reent *ptr, W11Bigint *b, int k);
-W11Bigint *func_002F6BE0(W11Reent *ptr, W11Bigint *b, int k);
+W11Bigint *_Balloc(W11Reent *ptr, int k);
+W11Bigint *_i2b(W11Reent *r, int i);
+W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k);
+W11Bigint *_lshift(W11Reent *ptr, W11Bigint *b, int k);
 W11Bigint *func_002F6DC0(W11Reent *ptr, W11Bigint *a, W11Bigint *b);
-W11Bigint *func_002F7168(W11Reent *ptr, double _d, int *e, int *bits);
+W11Bigint *_d2b(W11Reent *ptr, double _d, int *e, int *bits);
 
 #define dtoa_word0(x) ((x).parts.msw)
 #define dtoa_word1(x) ((x).parts.lsw)
@@ -828,7 +828,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
         return s;
     }
 
-    b = func_002F7168(ptr, dtoa_dval(d), &be, &bbits);
+    b = _d2b(ptr, dtoa_dval(d), &be, &bbits);
     if ((i = (int)(dtoa_word0(d) >> 20 & (0x7ff00000 >> 20)))) {
         dtoa_dval(d2) = dtoa_dval(d);
         dtoa_word0(d2) &= 0xfffff;
@@ -913,7 +913,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
     for (ptr->_result_k = 0; sizeof(W11Bigint) - sizeof(u32) + j <= i; j <<= 1) {
         ptr->_result_k++;
     }
-    ptr->_result = func_002F63F8(ptr, ptr->_result_k);
+    ptr->_result = _Balloc(ptr, ptr->_result_k);
     s = s0 = (char *)ptr->_result;
 
     if (ilim >= 0 && ilim <= 14 && try_quick) {
@@ -1067,7 +1067,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
                 i = 0;
             }
         }
-        mhi = func_002F6878(ptr, 1);
+        mhi = _i2b(ptr, 1);
         b2 += i;
         s2 += i;
     }
@@ -1080,21 +1080,21 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
     if (b5 > 0) {
         if (leftright) {
             if (m5 > 0) {
-                mhi = func_002F6AE0(ptr, mhi, m5);
+                mhi = _pow5mult(ptr, mhi, m5);
                 b1 = func_002F68B0(ptr, mhi, b);
                 func_002F64A0(ptr, b);
                 b = b1;
             }
             if ((j = b5 - m5)) {
-                b = func_002F6AE0(ptr, b, j);
+                b = _pow5mult(ptr, b, j);
             }
         } else {
-            b = func_002F6AE0(ptr, b, b5);
+            b = _pow5mult(ptr, b, b5);
         }
     }
-    S = func_002F6878(ptr, 1);
+    S = _i2b(ptr, 1);
     if (s5 > 0) {
-        S = func_002F6AE0(ptr, S, s5);
+        S = _pow5mult(ptr, S, s5);
     }
 
     if (mode < 2) {
@@ -1122,10 +1122,10 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
         s2 += i;
     }
     if (b2 > 0) {
-        b = func_002F6BE0(ptr, b, b2);
+        b = _lshift(ptr, b, b2);
     }
     if (s2 > 0) {
-        S = func_002F6BE0(ptr, S, s2);
+        S = _lshift(ptr, S, s2);
     }
     if (k_check) {
         if (func_002F6D58(b, S) < 0) {
@@ -1150,14 +1150,14 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
     }
     if (leftright) {
         if (m2 > 0) {
-            mhi = func_002F6BE0(ptr, mhi, m2);
+            mhi = _lshift(ptr, mhi, m2);
         }
 
         mlo = mhi;
         if (spec_case) {
-            mhi = func_002F63F8(ptr, mhi->_k);
+            mhi = _Balloc(ptr, mhi->_k);
             dtoa_Bcopy(mhi, mlo);
-            mhi = func_002F6BE0(ptr, mhi, 1);
+            mhi = _lshift(ptr, mhi, 1);
         }
 
         for (i = 1;; i++) {
@@ -1178,7 +1178,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
             }
             if (j < 0 || (j == 0 && !mode && !(dtoa_word1(d) & 1))) {
                 if (j1 > 0) {
-                    b = func_002F6BE0(ptr, b, 1);
+                    b = _lshift(ptr, b, 1);
                     j1 = func_002F6D58(b, S);
                     if ((j1 > 0 || (j1 == 0 && (dig & 1))) && dig++ == '9') {
                         goto round_9_up; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1218,7 +1218,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
         }
     }
 
-    b = func_002F6BE0(ptr, b, 1);
+    b = _lshift(ptr, b, 1);
     j = func_002F6D58(b, S);
     if (j > 0 || (j == 0 && (dig & 1))) {
     roundoff:

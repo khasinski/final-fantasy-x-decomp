@@ -3408,7 +3408,7 @@ u8 *func_002CBCC0(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegAr
     }
 
     func_002B3778();
-    func_002DBA28(D_003F395C, (void *)((u32)spr + (0x80000000U + offsetof(ModelGsScratch, setup))));
+    sceDmaSend(D_003F395C, (void *)((u32)spr + (0x80000000U + offsetof(ModelGsScratch, setup))));
 
     prim = (OmdPrimH *)((u8 *)omd + omd->pa);
     vtxBuf = MODEL_RENDER(spr)->vertices;
@@ -3499,7 +3499,7 @@ next_prim:
     D_006F2E60.drawnTriangles += MODEL_RENDER(spr)->triangles;
     D_006F2E60.drawnQuads += MODEL_RENDER(spr)->quads;
     func_002B3778();
-    func_002DBA28(D_003F395C, (void *)((u32)spr + (0x80000000U + offsetof(ModelGsScratch, restore))));
+    sceDmaSend(D_003F395C, (void *)((u32)spr + (0x80000000U + offsetof(ModelGsScratch, restore))));
     func_002B3778();
     tmp3 = D_004F3F80;
     D_004F3F80 = tmp3 - 1;
@@ -3680,7 +3680,7 @@ void *func_002CD590(OpShapePacket *shapeArg, ShapeDrawParams *draw)
             if (flags & 4) {
                 hdr->dma = qwc + 0x6FFFFFFF;
                 func_002B3778();
-                func_002DBA28(D_003F395C, DMA_SCRATCHPAD_CHAIN(hdr));
+                sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(hdr));
                 func_002B3778();
                 func_002B39C0(0x1800);
                 return draw->packet;

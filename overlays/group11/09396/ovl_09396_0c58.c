@@ -51,7 +51,7 @@ void func_01B00CE8(void)
     int r = func_01B04568(D_01B07AA0, D_01B07AE4);
 
     if (r == 1 && *(int *)(w + 0xC00) == 1) {
-        func_001CDDD8(D_01B07A98);
+        MsEffectTerminate(D_01B07A98);
     }
 }
 

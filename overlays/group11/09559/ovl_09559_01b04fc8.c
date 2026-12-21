@@ -22,7 +22,7 @@ void func_01B05070(SceneActor *a0, int a1) {
     while (a1-- != 0) {
         if (a0->id != 0xFF) {
             func_01B04FC8(a0);
-            func_00110830(a0->handle, a0->mat);
+            Ch_SetOrgMatrix(a0->handle, a0->mat);
         }
         a0++;
     }

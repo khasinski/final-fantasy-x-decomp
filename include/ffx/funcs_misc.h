@@ -57,9 +57,9 @@ void func_001577A8(void *a, void *b, int line);
 
 void func_00171530(void *a, int b, void (*fn)(), void *arg); /* Assembly trampoline passes arg in a0. */
 
-s32 func_002FC768(s32 fd);
+s32 sceClose(s32 fd);
 
-int func_002FC8E8(int a, int b, int c);
+int sceLseek(int a, int b, int c);
 
 u8 *func_0019A408(W3Img *o, int n);
 
@@ -108,7 +108,7 @@ void *_rcAlloc(int size, const char *file, int line);
 
 void func_001596C8(int a, int b);
 
-int func_002E1E68(void);
+int sceCdGetError(void);
 
 void func_002E25F8(void);
 
@@ -137,7 +137,7 @@ void chr_movie_main(int i);
 
 void func_00171568(void (*fn)(void));
 
-s32 func_002FE048(u8 *a, void *buf);
+s32 sceGetstat(u8 *a, void *buf);
 
 W3ImgPair *func_0019A4A8(void);
 
@@ -214,7 +214,7 @@ int func_00188020(void *p, int a, int b);
 
 int func_001880A8(void *p, int a, int b);
 
-int func_002FD050(int fd, int cmd, void *arg);
+int sceIoctl(int fd, int cmd, void *arg);
 
 /* text item drawing (c_1F1408), see TextItem / R4CharInfo */
 struct R4CharInfo;

@@ -11,7 +11,7 @@ extern char D_00568638[], D_00568D78[];
 /* Typed interfaces to the handwritten kernel syscall wrappers. */
 extern void func_002F9028(int id, int value);
 extern void func_002F9038(void *dst, void *src, int size);
-extern void func_002F8660(int mode);
+extern void GetCop0(int mode);
 extern int func_002F9080(int id);
 
 void func_002F9090(void)
@@ -22,8 +22,8 @@ void func_002F9090(void)
         func_002F9028(D_00568DA0[0].id, D_00568DA0[0].value);
         func_002F9038((void *)0x80076000, D_00568638, 0x740);
         func_002F9038((void *)0x82000, D_00568D78, 0x28);
-        func_002F8660(0);
-        func_002F8660(2);
+        GetCop0(0);
+        GetCop0(2);
         func_002F9028(D_00568DA0[1].id, D_00568DA0[1].value);
         for (i = 2; i < 8; i++) {
             func_002F9028(D_00568DA0[i].id, func_002F9080(D_00568DA0[i].id));

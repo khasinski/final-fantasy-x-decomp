@@ -339,10 +339,10 @@ void func_0028BD28(void *context, int index, int frame)
     s6 = (rect1[1] - s6) >> 4;
     f20 = 0.0f;
     p = (u8 *)func_002B3888(0x3060);
-    func_002DAB10(&store_img, s1->zbuf.ZBP << 5, s1->frame.FBW, 0x31, s7, s6, s4, s0_h);
+    sceGsSetDefStoreImage(&store_img, s1->zbuf.ZBP << 5, s1->frame.FBW, 0x31, s7, s6, s4, s0_h);
     p += 0x60;
-    func_002F8660(0);
-    func_002DADD0(&store_img, p);
+    GetCop0(0);
+    sceGsExecStoreImage(&store_img, p);
     func_002DA610(0, 0);
     z = v10[2] >> 4;
     for (i = 0; i < s5; i++) {
@@ -899,7 +899,7 @@ void func_0028D250(ScriptWork *o)
 }
 
 u32 func_002ECF38(float v);
-void func_002F8660(s32 mode);
+void GetCop0(s32 mode);
 
 void func_0028D2F0(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
 {
@@ -1001,8 +1001,8 @@ void func_0028D2F0(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
         func_002DD020(&cur, &cur, &delta);
         dst += buf->steps.step[i & (PARTICLE_CLUT_BLOCK - 1)];
     }
-    func_002DA928(&image, (u16)tex0.cbp, 4, (u16)tex0.cpsm, 0, 0, 16, 16);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(&image, (u16)tex0.cbp, 4, (u16)tex0.cpsm, 0, 0, 16, 16);
+    GetCop0(0);
     func_002DAC50(&image, buf);
     func_002DA610(0, 0);
     func_002B39C0(sizeof(ParticleClutBuffer));

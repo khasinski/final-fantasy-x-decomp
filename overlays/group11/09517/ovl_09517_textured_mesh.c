@@ -206,7 +206,7 @@ void func_01B00D40(void *unused, MdcHdr *mesh, Matrix model, Matrix texture, Mat
         multiply_matrix(transform, cam, transform);
         multiply_matrix(transform, screen, transform);
         VU0_LOAD_MATRIX_ROWS(transform);
-        projected = func_001038F8();
+        projected = Sg_PacketGetPtr();
         func_01B00CF0(vertices, projected, sub->points);
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
             tri = (Triangle *)(grp + 1);
@@ -232,7 +232,7 @@ void func_01B00D40(void *unused, MdcHdr *mesh, Matrix model, Matrix texture, Mat
                     p += 11;
                     if (++cnt >= 20) {
                         func_002DA610(0, 0);
-                        func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                        sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
                         p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
@@ -248,7 +248,7 @@ void func_01B00D40(void *unused, MdcHdr *mesh, Matrix model, Matrix texture, Mat
                 pkt->w[0] = (cnt * 23) | 0x70000000;
                 cnt = 0;
                 func_002DA610(0, 0);
-                func_002DBA28(ch, DMA_SCRATCHPAD_CHAIN(pkt));
+                sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
                 p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
                 pkt = p;

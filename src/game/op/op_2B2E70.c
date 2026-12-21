@@ -129,7 +129,7 @@ void func_002B2FF0(s32 col, s32 a1, s32 a2)
     *(u_long128 *)(p + 0x60) = v1;
     *(u_long128 *)(p + 0x70) = gs->test.quad;
     func_002DA610(0, 0);
-    func_002DBA28(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     func_002B39C0(0x100);
 }
@@ -140,7 +140,7 @@ void func_002B3120(int a, u8 b, u8 c)
     func_002B2FF0(a, b, c);
 }
 
-void func_002F8660(int);
+void GetCop0(int);
 
 typedef struct {
     u64 dma_tag;      /* 0x00 */
@@ -271,7 +271,7 @@ void func_002B3168(int arg0)
     pkt.dma_tag = 0x70000016ULL;
     pkt.dma_pad = 0ULL;
     func_002DA610(0, 0);
-    func_002F8660(0);
-    func_002DBA28(D_003F395C, &pkt);
+    GetCop0(0);
+    sceDmaSend(D_003F395C, &pkt);
     func_002DA610(0, 0);
 }

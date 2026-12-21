@@ -284,7 +284,7 @@ int func_0017E788(Sys597F00 *ctx, YiImage *d, void *clut) {
                 func_0018B5A8((struct R2Sys460 *)ctx, clut, d->clutIndex, d->csa);
             }
         }
-        func_002DA928(buf, d->cbp, 1, 0, (d->csa & 1) << 3, (s16)((d->csa >> 1) << 1), 8, 2);
+        sceGsSetDefLoadImage(buf, d->cbp, 1, 0, (d->csa & 1) << 3, (s16)((d->csa >> 1) << 1), 8, 2);
         D_0030ECB0++;
         if (D_0030ECB0 >= 0x10) {
             D_0030ECB0 = 0;
@@ -300,12 +300,12 @@ int func_0017E788(Sys597F00 *ctx, YiImage *d, void *clut) {
             func_0018B558((struct R2Sys460 *)ctx, clut, d->clutIndex);
         }
         d->csa = 0;
-        func_002DA928(buf, d->cbp, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(buf, d->cbp, 1, 0, 0, 0, 0x10, 0x10);
         break;
     default:
         return 0;
     }
-    func_002F8660(0);
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(buf, clut);
 }
@@ -649,21 +649,21 @@ u32 func_0017FA08(void *unused, char *name, YiImage *img)
 
     func_0017EA28(img);
     func_002F0008(path, D_0056CBE8, name);
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         img->flags |= 2;
         yiAssert(0, D_0056CBF8, D_0056CC08, path);
         return 0xFFFFFFFFU;
     }
-    func_002FCB20(fd, &tim.fileHdr, sizeof(tim.fileHdr));
+    sceRead(fd, &tim.fileHdr, sizeof(tim.fileHdr));
     if (tim.fileHdr.pictureCount != 0) {
-        func_002FCB20(fd, &tim.pic, sizeof(tim.pic));
+        sceRead(fd, &tim.pic, sizeof(tim.pic));
         if (tim.pic.headerSize != sizeof(tim.pic)) {
             yiAssert(0, D_0056CC28, D_0056CC40);
         }
         img->texData = func_0017DBA0(tim.pic.imageSize);
         if (tim.pic.imageSize != 0) {
-            func_002FCB20(fd, img->texData, tim.pic.imageSize);
+            sceRead(fd, img->texData, tim.pic.imageSize);
         }
         {
             register u32 *psmTbl __asm__("$4") = D_0030EC08; /* DEBT(REG): match $a0/$v1 allocation */
@@ -678,7 +678,7 @@ u32 func_0017FA08(void *unused, char *name, YiImage *img)
             if (tim.pic.clutSize != 0) {
                 img->clutData = func_0017DBA0(tim.pic.clutSize);
                 clut = img->clutData;
-                func_002FCB20(fd, clut, tim.pic.clutSize);
+                sceRead(fd, clut, tim.pic.clutSize);
             }
             if (img->clutPsm != 0) {
                 img->flags |= 2;
@@ -707,7 +707,7 @@ u32 func_0017FA08(void *unused, char *name, YiImage *img)
             }
         }
     }
-    func_002FC768(fd);
+    sceClose(fd);
     return 0;
 }
 
@@ -753,23 +753,23 @@ u32 func_0017FC80(void *unused, char *name, YiImage *img)
 
     func_0017EA28(img);
     func_002F0008(path, D_0056CBE8, name);
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         img->flags |= 2;
         yiAssert(0, D_0056CBF8, D_0056CC08, path);
         return 0xFFFFFFFFU;
     }
-    func_002FCB20(fd, &hdr, 8);
+    sceRead(fd, &hdr, 8);
     if (hdr.id == 0x324D4954) {
-        func_002FC768(fd);
+        sceClose(fd);
         return 0xFFFFFFFFU;
     }
     if (hdr.cf == 1) {
-        func_002FCB20(fd, clutHdr, 0xC);
-        func_002F8660(0);
+        sceRead(fd, clutHdr, 0xC);
+        GetCop0(0);
         clutSize = *(s32 *)clutHdr - 0xC;
-        func_002FCB20(fd, clutBuf, clutSize);
-        func_002F8660(0);
+        sceRead(fd, clutBuf, clutSize);
+        GetCop0(0);
         for (i = 0; i < clutSize / 2; i++) {
             D_0065F810[i].r = clutBuf[i].r << 3;
             D_0065F810[i].g = clutBuf[i].g << 3;
@@ -796,11 +796,11 @@ u32 func_0017FC80(void *unused, char *name, YiImage *img)
     allocSize = clutSize * 2;
     img->clutData = func_0017DBA0(allocSize);
     func_002EEF1C(img->clutData, D_0065F810, allocSize);
-    func_002FCB20(fd, imgHdr, 0xC);
+    sceRead(fd, imgHdr, 0xC);
     imgSize = *(s32 *)imgHdr - 0xC;
     img->texData = func_0017DBA0(imgSize);
-    func_002FCB20(fd, img->texData, imgSize);
-    func_002FC768(fd);
+    sceRead(fd, img->texData, imgSize);
+    sceClose(fd);
     img->w = *(u16 *)(imgHdr + 8);
     img->h = *(u16 *)(imgHdr + 10);
     switch (hdr.pmode) {
@@ -838,8 +838,8 @@ int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
         yiAssert(0, D_0056CCE0, D_0056CCF8);
         return -1;
     }
-    func_002DA928(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(buf, img->texData);
     func_0017E788(s, img, img->clutData);
@@ -858,8 +858,8 @@ int func_001801A0(Sys597F00 *s, YiImage *img)
         yiAssert(0, D_0056CCE0, D_0056CCF8);
         return -1;
     }
-    func_002DA928(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(buf, img->texData);
     func_0017E788(s, img, img->clutData);

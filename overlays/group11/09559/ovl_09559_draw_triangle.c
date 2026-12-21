@@ -97,7 +97,7 @@ void func_01B03800(void) {
             p++;
         }
         if (!func_002DD9F8(p0, p1, p2)) {
-            func_002DBA28(channel, (void *)0xF0000000U);
+            sceDmaSend(channel, (void *)0xF0000000U);
             func_002DA610(0, 0);
         }
     }

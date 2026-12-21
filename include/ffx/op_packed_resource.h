@@ -37,8 +37,8 @@ int op_file_read(const char *path, void *buffer);
 /* Interrupt handler registration. */
 extern int D_0078ACAC;
 int func_002F8E08(int irq);
-void func_002F80E0(int irq, int handler_id);
+void AddIntcHandler2(int irq, int handler_id);
 int func_002F8E70(int irq);
-int func_002F80C0(int irq, void (*handler)(void), int priority);
+int SetVInterruptHandler(int irq, void (*handler)(void), int priority);
 
 #endif

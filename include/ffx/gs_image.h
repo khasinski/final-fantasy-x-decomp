@@ -42,7 +42,7 @@ typedef struct GsStoreImage {
     GsReadbackGif gif;
 } GsStoreImage;
 
-int func_002DAB10(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h);
-int func_002DADD0(GsStoreImage *sp, void *destination);
+int sceGsSetDefStoreImage(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s16 y, s16 w, s16 h);
+int sceGsExecStoreImage(GsStoreImage *sp, void *destination);
 
 #endif

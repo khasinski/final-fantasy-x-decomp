@@ -13,7 +13,7 @@ struct Chr;
 
 void func_01B01358(void)
 {
-    func_00107BE8(D_01B00788, 1);
+    Ch_SetCalcNorm(D_01B00788, 1);
     func_002A7120(D_01B00788, 2, 1);
     if (D_01B00978 == 0) {
         D_01B00978 = D_01B009AC;

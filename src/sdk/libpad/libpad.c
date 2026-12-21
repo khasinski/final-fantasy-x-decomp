@@ -41,7 +41,7 @@
 
 extern int D_00566344;
 extern char D_00576A08[];
-int func_002F8780(int id);
+int _print(int id);
 
 typedef struct PadOpenReply {
     int result;
@@ -62,7 +62,7 @@ typedef struct PadRpc {
 } PadRpc;
 extern PadRpc D_0078BF80;
 
-void func_002DDB48(int port, int slot)
+void _send_to_iop(int port, int slot)
 {
     SifDmaTransfer dma[16];
     PadOutput *p = D_0078BC90[port][slot].output;
@@ -70,7 +70,7 @@ void func_002DDB48(int port, int slot)
     int cnt;
     int id;
 
-    if (func_002F8780(D_0078BC90[port][slot].dmaId) >= 0) {
+    if (_print(D_0078BC90[port][slot].dmaId) >= 0) {
         if (D_00566344 != 0) {
             func_002EF240(D_00576A08);
         }
@@ -84,7 +84,7 @@ void func_002DDB48(int port, int slot)
     dma[0].eeAddress = (u32)p;
     dma[0].size = sizeof(*p);
     dma[0].attributes.word = SIF_DMA_NORMAL;
-    id = func_002F87A0(dma, 1);
+    id = isceSifDmaStat(dma, 1);
     if (id == 0) {
         if (D_00566344 != 0) {
             func_002EF240(D_00576A08);
@@ -94,19 +94,19 @@ void func_002DDB48(int port, int slot)
 }
 
 extern s32 D_00566340;
-s32 func_002DDDB8(int mode);
+s32 scePadInit2(int mode);
 extern char D_00576A50[];
 extern char D_00576A78[];
-int func_002DEE20(void);
+int scePadGetModVersion(void);
 
-int func_002DDC78(int mode)
+int scePadInit(int mode)
 {
     int i;
     int ver;
 
     D_00566340 = 1;
     while (1) {
-        func_002FB2F8(&D_0078BC40[0], 0x80000100, 0);
+        sceSifBindRpc(&D_0078BC40[0], 0x80000100, 0);
         if (D_0078BC40[0].serve != 0) {
             break;
         }
@@ -115,7 +115,7 @@ int func_002DDC78(int mode)
         }
     }
     while (1) {
-        func_002FB2F8(&D_0078BC40[1], 0x80000101, 0);
+        sceSifBindRpc(&D_0078BC40[1], 0x80000101, 0);
         if (D_0078BC40[1].serve != 0) {
             break;
         }
@@ -123,7 +123,7 @@ int func_002DDC78(int mode)
         while (i-- != 0) {
         }
     }
-    ver = func_002DEE20();
+    ver = scePadGetModVersion();
     if ((ver >> 8) != 4) {
         if (D_00566344 != 0) {
             func_002EF240(D_00576A50);
@@ -131,10 +131,10 @@ int func_002DDC78(int mode)
         }
         return 0;
     }
-    return func_002DDDB8(mode);
+    return scePadInit2(mode);
 }
 
-s32 func_002DDDB8(int mode) {
+s32 scePadInit2(int mode) {
     s32 i;
     (void)mode;
 
@@ -154,7 +154,7 @@ s32 func_002DDDB8(int mode) {
     return D_0078BF80.payload.words[0];
 }
 
-s32 func_002DDE58(void) {
+s32 scePadEnd(void) {
     s32 a3;
 
     D_0078BF80.command = 0xF;
@@ -223,7 +223,7 @@ s32 func_002DDED8(s32 port, s32 slot, PadBuffer *buf)
     return reply->result;
 }
 
-int func_002DE0C0(int a, int b)
+int scePadPortClose(int a, int b)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
@@ -239,7 +239,7 @@ int func_002DE0C0(int a, int b)
     return D_0078BF80.payload.words[0];
 }
 
-PadFrame *func_002DE178(int a, int b)
+PadFrame *scePadGetDmaStr(int a, int b)
 {
     PadBuffer *v = D_0078BC90[a][b].input;
     int i;
@@ -249,12 +249,12 @@ PadFrame *func_002DE178(int a, int b)
     return &v->frames[i];
 }
 
-int func_002DE1D8(int a, int b)
+int scePadGetFrameCount(int a, int b)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    return func_002DE178(a, b)->frame;
+    return scePadGetDmaStr(a, b)->frame;
 }
 
 int func_002DE228(int a, int b, void *dst)
@@ -264,26 +264,26 @@ int func_002DE228(int a, int b, void *dst)
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    h = func_002DE178(a, b);
+    h = scePadGetDmaStr(a, b);
     func_002EEF1C(dst, h->data, h->length);
     return h->length;
 }
 
-int func_002DE2A8(int a, int b)
+int scePadGetState(int a, int b)
 {
     PadFrame *h;
 
     if (D_0078BC90[a][b].open == 0) {
         return 99;
     }
-    h = func_002DE178(a, b);
+    h = scePadGetDmaStr(a, b);
     if (h->state == 6 && ((u8 *)h)[offsetof(PadFrame, requestState)] == 2) {
         return 5;
     }
     return h->state;
 }
 
-void func_002DE320(unsigned int i, char *dst)
+void scePadStateIntToStr(unsigned int i, char *dst)
 {
     if (i < 8) {
         func_002F072C(dst, D_00566348[i]);
@@ -292,24 +292,24 @@ void func_002DE320(unsigned int i, char *dst)
     }
 }
 
-int func_002DE358(int a, int b, int c)
+int scePadSetReqState(int a, int b, int c)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    func_002DE178(a, b)->requestState = c;
+    scePadGetDmaStr(a, b)->requestState = c;
     return 1;
 }
 
-int func_002DE3C0(int a, int b)
+int scePadGetReqState(int a, int b)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    return func_002DE178(a, b)->requestState;
+    return scePadGetDmaStr(a, b)->requestState;
 }
 
-void func_002DE410(unsigned int i, char *dst)
+void scePadReqIntToStr(unsigned int i, char *dst)
 {
     if (i < 4) {
         func_002F072C(dst, D_00566368[i]);
@@ -320,14 +320,14 @@ void func_002DE410(unsigned int i, char *dst)
 
 
 
-s32 func_002DE448(s32 a, s32 b, s32 c, s32 d)
+s32 scePadInfoAct(s32 a, s32 b, s32 c, s32 d)
 {
     PadFrame *h;
 
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    h = func_002DE178(a, b);
+    h = scePadGetDmaStr(a, b);
     if (h->b72 != 1) {
         return 0;
     }
@@ -353,14 +353,14 @@ s32 func_002DE448(s32 a, s32 b, s32 c, s32 d)
     return 0;
 }
 
-int func_002DE568(int a, int b, int c, int d)
+int scePadInfoComb(int a, int b, int c, int d)
 {
     PadFrame *h;
 
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    h = func_002DE178(a, b);
+    h = scePadGetDmaStr(a, b);
     if (h->b72 != 1) {
         return 0;
     }
@@ -386,14 +386,14 @@ int func_002DE568(int a, int b, int c, int d)
     return 0;
 }
 
-int func_002DE688(int a, int b, int c, int d)
+int scePadInfoMode(int a, int b, int c, int d)
 {
     PadFrame *h;
 
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    h = func_002DE178(a, b);
+    h = scePadGetDmaStr(a, b);
     if (h->b72 != 1) {
         return 0;
     }
@@ -431,7 +431,7 @@ int func_002DE688(int a, int b, int c, int d)
     return 0;
 }
 
-int func_002DE7C0(int a, int b, int c, int d)
+int scePadSetMainMode(int a, int b, int c, int d)
 {
     D_0078BF80.payload.words[0] = c;
     D_0078BF80.payload.words[1] = d;
@@ -442,18 +442,18 @@ int func_002DE7C0(int a, int b, int c, int d)
         return 0;
     }
     if (D_0078BF80.payload.words[2] == 1) {
-        func_002DE358(a, b, 2);
+        scePadSetReqState(a, b, 2);
     }
     return D_0078BF80.payload.words[2];
 }
 
-int func_002DE878(int a, int b, u8 *src)
+int scePadSetActDirect(int a, int b, u8 *src)
 {
     PadOutput *p;
     u8 *dst;
     int i;
 
-    if ((func_002DE178(a, b))->b72 != 1) {
+    if ((scePadGetDmaStr(a, b))->b72 != 1) {
         return 0;
     }
     p = D_0078BC90[a][b].output;
@@ -463,11 +463,11 @@ int func_002DE878(int a, int b, u8 *src)
     }
     p->length = 6;
     p->command = 1;
-    func_002DDB48(a, b);
+    _send_to_iop(a, b);
     return 1;
 }
 
-int func_002DE930(int a, int b, u8 *src)
+int scePadSetActAlign(int a, int b, u8 *src)
 {
     PadRpc *buf = &D_0078BF80;
     u8 *dst;
@@ -484,19 +484,19 @@ int func_002DE930(int a, int b, u8 *src)
         return 0;
     }
     if (buf->payload.words[2] == 1) {
-        func_002DE358(a, b, 2);
+        scePadSetReqState(a, b, 2);
     }
     return buf->payload.words[2];
 }
 
-int func_002DEA08(int a, int b)
+int scePadGetButtonMask(int a, int b)
 {
     PadFrame *h;
 
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    h = func_002DE178(a, b);
+    h = scePadGetDmaStr(a, b);
     if (h->b72 != 1) {
         return 0;
     }
@@ -509,7 +509,7 @@ int func_002DEA08(int a, int b)
     return h->status[0] + ((u64)h->status[1] << 8) + ((u64)h->status[2] << 16) + ((u64)h->status[3] << 24);
 }
 
-int func_002DEAC0(int a, int b, int c)
+int scePadSetButtonInfo(int a, int b, int c)
 {
     D_0078BF80.payload.words[0] = c;
     D_0078BF80.command = 0xA;
@@ -519,36 +519,36 @@ int func_002DEAC0(int a, int b, int c)
         return 0;
     }
     if (D_0078BF80.payload.words[1] == 1) {
-        func_002DE358(a, b, 2);
+        scePadSetReqState(a, b, 2);
     }
     return D_0078BF80.payload.words[1];
 }
 
-int func_002DEB70(int a, int b)
+int scePadInfoPressMode(int a, int b)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    return func_002DEA08(a, b) == 0x3FFFF;
+    return scePadGetButtonMask(a, b) == 0x3FFFF;
 }
 
-int func_002DEBD0(int a, int b)
+int scePadEnterPressMode(int a, int b)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    return func_002DEAC0(a, b, 0xFFF);
+    return scePadSetButtonInfo(a, b, 0xFFF);
 }
 
-int func_002DEC28(int a, int b)
+int scePadExitPressMode(int a, int b)
 {
     if (D_0078BC90[a][b].open == 0) {
         return 0;
     }
-    return func_002DEAC0(a, b, 0);
+    return scePadSetButtonInfo(a, b, 0);
 }
 
-int func_002DEC80(int a, int b, U5Blk12 *src)
+int scePadSetVrefParam(int a, int b, U5Blk12 *src)
 {
     D_0078BF80.port = a;
     D_0078BF80.command = 0xB;
@@ -558,12 +558,12 @@ int func_002DEC80(int a, int b, U5Blk12 *src)
         return 0;
     }
     if (D_0078BF80.payload.words[4] == 1) {
-        func_002DE358(a, b, 2);
+        scePadSetReqState(a, b, 2);
     }
     return D_0078BF80.payload.words[4];
 }
 
-int func_002DED50(void)
+int scePadGetPortMax(void)
 {
     D_0078BF80.command = 0xC;
     if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
@@ -572,7 +572,7 @@ int func_002DED50(void)
     return D_0078BF80.payload.words[0];
 }
 
-int func_002DEDB8(int a)
+int scePadGetSlotMax(int a)
 {
     D_0078BF80.port = a;
     D_0078BF80.command = 0xD;
@@ -582,7 +582,7 @@ int func_002DEDB8(int a)
     return D_0078BF80.payload.words[0];
 }
 
-int func_002DEE20(void)
+int scePadGetModVersion(void)
 {
     D_0078BF80.command = 0x12;
     if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
@@ -591,7 +591,7 @@ int func_002DEE20(void)
     return D_0078BF80.payload.words[0];
 }
 
-int func_002DEE88(int a)
+int scePadSetWarningLevel(int a)
 {
     D_0078BF80.port = a;
     D_0078BF80.command = 0x14;

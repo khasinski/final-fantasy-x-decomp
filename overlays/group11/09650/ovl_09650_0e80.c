@@ -46,6 +46,6 @@ void func_01B00E80(void) {
     p->d[0] = (u64)b[0] | ((u64)b[1] << 8) | ((u64)b[2] << 16);
     p->d[1] = 0x3DULL;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

@@ -10,98 +10,98 @@ void func_002F9C00(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
-void func_002F8000(int a);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8000);
+void RFU003(int a);
+INCLUDE_HASM("sdk/libkernl/tty", RFU003);
 
 void func_002F8010(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8010);
 
-void func_002F8020(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8020);
+void RFU005(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU005);
 
-void func_002F8030(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8030);
+void LoadExecPS2(void);
+INCLUDE_HASM("sdk/libkernl/tty", LoadExecPS2);
 
-void func_002F8040(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8040);
+void ExecPS2(void);
+INCLUDE_HASM("sdk/libkernl/tty", ExecPS2);
 
-void func_002F8050(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8050);
+void RFU008(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU008);
 
-void func_002F8060(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8060);
+void RFU009(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU009);
 
-void func_002F8070(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8070);
+void AddSbusIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", AddSbusIntcHandler);
 
-void func_002F8080(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8080);
+void RemoveSbusIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", RemoveSbusIntcHandler);
 
-void func_002F8090(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8090);
+void Interrupt2Iop(void);
+INCLUDE_HASM("sdk/libkernl/tty", Interrupt2Iop);
 
-void func_002F80A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F80A0);
+void SetVTLBRefillHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetVTLBRefillHandler);
 
-void func_002F80B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F80B0);
+void SetVCommonHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetVCommonHandler);
 
-void func_002F80C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F80C0);
+void SetVInterruptHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetVInterruptHandler);
 
-void func_002F80D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F80D0);
+void AddIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", AddIntcHandler);
 
-void func_002F80E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F80E0);
+void AddIntcHandler2(void);
+INCLUDE_HASM("sdk/libkernl/tty", AddIntcHandler2);
 
-void func_002F80F0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F80F0);
+void RemoveIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", RemoveIntcHandler);
 
-void func_002F8100(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8100);
+void AddDmacHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", AddDmacHandler);
 
-int func_002F8110(int irq, int id);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8110);
+int AddDmacHandler2(int irq, int id);
+INCLUDE_HASM("sdk/libkernl/tty", AddDmacHandler2);
 
-void func_002F8120(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8120);
+void RemoveDmacHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", RemoveDmacHandler);
 
-void func_002F8130(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8130);
+void _EnableIntc(void);
+INCLUDE_HASM("sdk/libkernl/tty", _EnableIntc);
 
-void func_002F8140(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8140);
+void _DisableIntc(void);
+INCLUDE_HASM("sdk/libkernl/tty", _DisableIntc);
 
-void func_002F8150(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8150);
+void _EnableDmac(void);
+INCLUDE_HASM("sdk/libkernl/tty", _EnableDmac);
 
-void func_002F8160(int a, void (*fn)(void), int b);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8160);
+void _DisableDmac(int a, void (*fn)(void), int b);
+INCLUDE_HASM("sdk/libkernl/tty", _DisableDmac);
 
-void func_002F8170(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8170);
+void SetAlarm(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetAlarm);
 
-void func_002F8180(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8180);
+void ReleaseAlarm(void);
+INCLUDE_HASM("sdk/libkernl/tty", ReleaseAlarm);
 
-void func_002F8190(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8190);
+void _iEnableIntc(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iEnableIntc);
 
-void func_002F81A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81A0);
+void _iDisableIntc(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iDisableIntc);
 
-void func_002F81B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81B0);
+void _iEnableDmac(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iEnableDmac);
 
-void func_002F81C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81C0);
+void _iDisableDmac(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iDisableDmac);
 
-void func_002F81D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81D0);
+void iSetAlarm(void);
+INCLUDE_HASM("sdk/libkernl/tty", iSetAlarm);
 
-void func_002F81E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81E0);
+void iReleaseAlarm(void);
+INCLUDE_HASM("sdk/libkernl/tty", iReleaseAlarm);
 
 void func_002F81F0(s32 tid);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F81F0);
@@ -112,41 +112,41 @@ INCLUDE_HASM("sdk/libkernl/tty", func_002F8200);
 void func_002F8210(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8210);
 
-void func_002F8220(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8220);
+void ExitThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", ExitThread);
 
-void func_002F8230(s32 tid);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8230);
+void ExitDeleteThread(s32 tid);
+INCLUDE_HASM("sdk/libkernl/tty", ExitDeleteThread);
 
 void func_002F8240(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8240);
 
-void func_002F8250(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8250);
+void iTerminateThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", iTerminateThread);
 
-void func_002F8260(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8260);
+void DisableDispatchThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", DisableDispatchThread);
 
-void func_002F8270(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8270);
+void EnableDispatchThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", EnableDispatchThread);
 
 void func_002F8280(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8280);
 
-void func_002F8290(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8290);
+void iChangeThreadPriority(void);
+INCLUDE_HASM("sdk/libkernl/tty", iChangeThreadPriority);
 
-void func_002F82A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82A0);
+void RotateThreadReadyQueue(void);
+INCLUDE_HASM("sdk/libkernl/tty", RotateThreadReadyQueue);
 
-void func_002F82B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82B0);
+void _iRotateThreadReadyQueue(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iRotateThreadReadyQueue);
 
-void func_002F82C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82C0);
+void ReleaseWaitThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", ReleaseWaitThread);
 
-s32 func_002F82D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82D0);
+s32 iReleaseWaitThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", iReleaseWaitThread);
 
 s32 func_002F82E0(s32 tid, ThreadParam * p);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F82E0);
@@ -154,53 +154,53 @@ INCLUDE_HASM("sdk/libkernl/tty", func_002F82E0);
 void func_002F82F0(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F82F0);
 
-void func_002F8300(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8300);
+void iReferThreadStatus(void);
+INCLUDE_HASM("sdk/libkernl/tty", iReferThreadStatus);
 
-void func_002F8310(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8310);
+void SleepThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", SleepThread);
 
-void func_002F8320(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8320);
+void WakeupThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", WakeupThread);
 
-void func_002F8330(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8330);
+void _iWakeupThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iWakeupThread);
 
-void func_002F8340(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8340);
+void CancelWakeupThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", CancelWakeupThread);
 
-void func_002F8350(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8350);
+void iCancelWakeupThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", iCancelWakeupThread);
 
-void func_002F8360(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8360);
+void SuspendThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", SuspendThread);
 
-void func_002F8370(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8370);
+void _iSuspendThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", _iSuspendThread);
 
-void func_002F8380(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8380);
+void ResumeThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", ResumeThread);
 
-void func_002F8390(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8390);
+void iResumeThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", iResumeThread);
 
-void func_002F83A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83A0);
+void JoinThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", JoinThread);
 
-void func_002F83B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83B0);
+void RFU060(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU060);
 
-void func_002F83C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83C0);
+void RFU061(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU061);
 
-void func_002F83D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83D0);
+void EndOfHeap(void);
+INCLUDE_HASM("sdk/libkernl/tty", EndOfHeap);
 
-s32 func_002F83E0(SemaParam * p);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83E0);
+s32 RFU063(SemaParam * p);
+INCLUDE_HASM("sdk/libkernl/tty", RFU063);
 
-s32 func_002F83F0(s32 sema);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83F0);
+s32 CreateSema(s32 sema);
+INCLUDE_HASM("sdk/libkernl/tty", CreateSema);
 
 s32 func_002F8400(s32 sema);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8400);
@@ -217,202 +217,202 @@ INCLUDE_HASM("sdk/libkernl/tty", func_002F8430);
 void func_002F8440(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8440);
 
-s32 func_002F8450(s32 sema, SemaParam * p);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8450);
+s32 iPollSema(s32 sema, SemaParam * p);
+INCLUDE_HASM("sdk/libkernl/tty", iPollSema);
 
 void func_002F8460(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8460);
 
-void func_002F8470(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8470);
+void iReferSemaStatus(void);
+INCLUDE_HASM("sdk/libkernl/tty", iReferSemaStatus);
 
-void func_002F8480(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8480);
+void RFU073(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU073);
 
-void func_002F8490(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8490);
+void SetOsdConfigParam(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetOsdConfigParam);
 
-void func_002F84A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F84A0);
+void GetOsdConfigParam(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetOsdConfigParam);
 
-void func_002F84B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F84B0);
+void GetGsHParam(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetGsHParam);
 
-void func_002F84C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F84C0);
+void GetGsVParam(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetGsVParam);
 
-void func_002F84D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F84D0);
+void SetGsHParam(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetGsHParam);
 
-void func_002F84E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F84E0);
+void SetGsVParam(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetGsVParam);
 
-void func_002F84F0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F84F0);
+void RFU080_CreateEventFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU080_CreateEventFlag);
 
-void func_002F8500(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8500);
+void RFU081_DeleteEventFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU081_DeleteEventFlag);
 
-void func_002F8510(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8510);
+void RFU082_SetEventFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU082_SetEventFlag);
 
-void func_002F8520(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8520);
+void RFU083_iSetEventFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU083_iSetEventFlag);
 
-void func_002F8530(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8530);
+void RFU084_ClearEventFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU084_ClearEventFlag);
 
-void func_002F8540(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8540);
+void RFU085_iClearEventFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU085_iClearEventFlag);
 
-void func_002F8550(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8550);
+void RFU086_WaitEvnetFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU086_WaitEvnetFlag);
 
-void func_002F8560(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8560);
+void RFU087_PollEvnetFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU087_PollEvnetFlag);
 
-void func_002F8570(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8570);
+void RFU088_iPollEvnetFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU088_iPollEvnetFlag);
 
-void func_002F8580(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8580);
+void RFU089_ReferEventFlagStatus(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU089_ReferEventFlagStatus);
 
-void func_002F8590(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8590);
+void RFU090_iReferEventFlagStatus(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU090_iReferEventFlagStatus);
 
-void func_002F85A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F85A0);
+void RFU091(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU091);
 
-void func_002F85B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F85B0);
+void EnableIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", EnableIntcHandler);
 
-void func_002F85C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F85C0);
+void iEnableIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", iEnableIntcHandler);
 
-void func_002F85D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F85D0);
+void DisableIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", DisableIntcHandler);
 
-void func_002F85E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F85E0);
+void iDisableIntcHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", iDisableIntcHandler);
 
-void func_002F85F0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F85F0);
+void EnableDmacHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", EnableDmacHandler);
 
-void func_002F8600(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8600);
+void iEnableDmacHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", iEnableDmacHandler);
 
-void func_002F8610(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8610);
+void DisableDmacHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", DisableDmacHandler);
 
-void func_002F8620(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8620);
+void iDisableDmacHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", iDisableDmacHandler);
 
-void func_002F8630(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8630);
+void KSeg0(void);
+INCLUDE_HASM("sdk/libkernl/tty", KSeg0);
 
-void func_002F8640(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8640);
+void EnableCache(void);
+INCLUDE_HASM("sdk/libkernl/tty", EnableCache);
 
-void func_002F8650(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8650);
+void DisableCache(void);
+INCLUDE_HASM("sdk/libkernl/tty", DisableCache);
 
-void func_002F8660(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8660);
+void GetCop0(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetCop0);
 
-void func_002F8670(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8670);
+void FlushCache(void);
+INCLUDE_HASM("sdk/libkernl/tty", FlushCache);
 
-void func_002F8680(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8680);
+void CpuConfig(void);
+INCLUDE_HASM("sdk/libkernl/tty", CpuConfig);
 
-void func_002F8690(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8690);
+void iGetCop0(void);
+INCLUDE_HASM("sdk/libkernl/tty", iGetCop0);
 
-void func_002F86A0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F86A0);
+void iFlushCache(void);
+INCLUDE_HASM("sdk/libkernl/tty", iFlushCache);
 
-void func_002F86B0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F86B0);
+void iCpuConfig(void);
+INCLUDE_HASM("sdk/libkernl/tty", iCpuConfig);
 
-void func_002F86C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F86C0);
+void sceSifStopDma(void);
+INCLUDE_HASM("sdk/libkernl/tty", sceSifStopDma);
 
-void func_002F86D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F86D0);
+void SetCPUTimerHandler(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetCPUTimerHandler);
 
-void func_002F86E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F86E0);
+void SetCPUTimer(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetCPUTimer);
 
-void func_002F86F0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F86F0);
+void SetOsdConfigParam2(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetOsdConfigParam2);
 
-void func_002F8700(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8700);
+void GetOsdConfigParam2(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetOsdConfigParam2);
 
-void func_002F8710(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8710);
+void GsGetIMR(void);
+INCLUDE_HASM("sdk/libkernl/tty", GsGetIMR);
 
-void func_002F8720(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8720);
+void iGsGetIMR(void);
+INCLUDE_HASM("sdk/libkernl/tty", iGsGetIMR);
 
-void func_002F8730(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8730);
+void GsPutIMR(void);
+INCLUDE_HASM("sdk/libkernl/tty", GsPutIMR);
 
-void func_002F8740(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8740);
+void iGsPutIMR(void);
+INCLUDE_HASM("sdk/libkernl/tty", iGsPutIMR);
 
-void func_002F8750(volatile int *flag, volatile long *value); /* volatile: IRQ completion wait variables */
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8750);
+void SetPgifHandler(volatile int *flag, volatile long *value); /* volatile: IRQ completion wait variables */
+INCLUDE_HASM("sdk/libkernl/tty", SetPgifHandler);
 
-void func_002F8760(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8760);
+void SetVSyncFlag(void);
+INCLUDE_HASM("sdk/libkernl/tty", SetVSyncFlag);
 
-void func_002F8770(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8770);
+void RFU116(void);
+INCLUDE_HASM("sdk/libkernl/tty", RFU116);
 
-void func_002F8780(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8780);
+void _print(void);
+INCLUDE_HASM("sdk/libkernl/tty", _print);
 
-void func_002F8790(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8790);
+void sceSifDmaStat(void);
+INCLUDE_HASM("sdk/libkernl/tty", sceSifDmaStat);
 
-INCLUDE_HASM("sdk/libkernl/tty", func_002F87A0);
+INCLUDE_HASM("sdk/libkernl/tty", isceSifDmaStat);
 
-INCLUDE_HASM("sdk/libkernl/tty", func_002F87B0);
+INCLUDE_HASM("sdk/libkernl/tty", sceSifSetDma);
 
-void func_002F87C0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F87C0);
+void isceSifSetDma(void);
+INCLUDE_HASM("sdk/libkernl/tty", isceSifSetDma);
 
-void func_002F87D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F87D0);
+void sceSifSetDChain(void);
+INCLUDE_HASM("sdk/libkernl/tty", sceSifSetDChain);
 
-void func_002F87E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F87E0);
+void isceSifSetDChain(void);
+INCLUDE_HASM("sdk/libkernl/tty", isceSifSetDChain);
 
-u32 func_002F87F0(u32 reg);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F87F0);
+u32 sceSifSetReg(u32 reg);
+INCLUDE_HASM("sdk/libkernl/tty", sceSifSetReg);
 
-void func_002F8800(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8800);
+void sceSifGetReg(void);
+INCLUDE_HASM("sdk/libkernl/tty", sceSifGetReg);
 
-int func_002F8810(int num, void * args);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8810);
+int ExecOSD(int num, void * args);
+INCLUDE_HASM("sdk/libkernl/tty", ExecOSD);
 
-void func_002F8820(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8820);
+void Deci2Call(void);
+INCLUDE_HASM("sdk/libkernl/tty", Deci2Call);
 
-void func_002F8830(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8830);
+void PSMode(void);
+INCLUDE_HASM("sdk/libkernl/tty", PSMode);
 
-void func_002F8840(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8840);
+void MachineType(void);
+INCLUDE_HASM("sdk/libkernl/tty", MachineType);
 
-void func_002F8850(void)
+void GetMemorySize(void)
 {
     D_00568630 = 0;
 }
 
-void func_002F8860(void)
+void InitSysCall(void)
 {
     volatile u32 *p; /* volatile: INTC_STAT (HW MMIO) pointer */
 
@@ -423,14 +423,14 @@ void func_002F8860(void)
     *p = 4;
 }
 
-long func_002F88A0(void)
+long VSync2(void)
 {
     volatile u32 *p; /* volatile: INTC_STAT (HW MMIO) pointer */
     volatile int flag; /* volatile: IRQ completion flag */
     volatile long val; /* volatile: IRQ completion value */
 
     flag = 0;
-    func_002F8750(&flag, &val);
+    SetPgifHandler(&flag, &val);
     p = (volatile u32 *)0x1000F000; /* volatile: INTC_STAT (HW MMIO) */
     *p = 4;
     while (!(*p & 4) && flag == 0) {
@@ -442,8 +442,8 @@ long func_002F88A0(void)
 /* write(): only stdout/stderr */
 int func_002F8900(int fd, const void *buf, int n)
 {
-    if ((fd == 1 || fd == 2) && (D_00568630 != 0 || (func_002F9B08() != 0 && (D_00568630 = 1) != 0))) {
-        return func_002F98E8(buf, n);
+    if ((fd == 1 || fd == 2) && (D_00568630 != 0 || (sceTtyInit() != 0 && (D_00568630 = 1) != 0))) {
+        return sceTtyWrite(buf, n);
     }
     return -1;
 }
@@ -451,8 +451,8 @@ int func_002F8900(int fd, const void *buf, int n)
 /* read(): only stdin, the console is opened on first use */
 int func_002F8980(int fd, void *buf, int n)
 {
-    if (fd == 0 && (D_00568630 != 0 || (func_002F9B08() != 0 && (D_00568630 = 1) != 0))) {
-        return func_002F9A38(buf, n);
+    if (fd == 0 && (D_00568630 != 0 || (sceTtyInit() != 0 && (D_00568630 = 1) != 0))) {
+        return sceTtyRead(buf, n);
     }
     return -1;
 }
@@ -494,7 +494,7 @@ u32 func_002F8A38(int a)
         } while (t & 0x10000);
     }
     end = D_00568634 + a;
-    if (((u32(*)(void))func_002F83C0)() < end) {
+    if (((u32(*)(void))RFU061)() < end) {
         func_002ED118()->_errno = 12;
         if (en) {
             EI();
@@ -521,7 +521,7 @@ int func_002F8AF0(int fd, V7Stat *st)
     return 0;
 }
 
-int func_002F8B08(void)
+int getpid(void)
 {
     return 1;
 }
@@ -529,7 +529,7 @@ int func_002F8B08(void)
 int func_002F8B10(int a, int b)
 {
     if (a == 1) {
-        func_002F8000(b);
+        RFU003(b);
     }
     return 0;
 }
@@ -653,7 +653,7 @@ int func_002F8E08(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))func_002F8130)(a);
+    r = ((int (*)(int))_EnableIntc)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -669,7 +669,7 @@ int func_002F8E70(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))func_002F8120)(a);
+    r = ((int (*)(int))RemoveDmacHandler)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -685,7 +685,7 @@ int func_002F8ED8(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))func_002F8150)(a);
+    r = ((int (*)(int))_EnableDmac)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -701,7 +701,7 @@ int func_002F8F40(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))func_002F8140)(a);
+    r = ((int (*)(int))_DisableIntc)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -711,7 +711,7 @@ int func_002F8F40(int a)
 
 void func_002F8FA8(void)
 {
-    func_002F8180();
+    ReleaseAlarm();
     SYNC();
 }
 
@@ -719,19 +719,19 @@ void func_002F8FA8(void)
 
 void func_002F8FC8(void)
 {
-    func_002F8190();
+    _iEnableIntc();
     SYNC();
 }
 
 void func_002F8FE8(void)
 {
-    func_002F81A0();
+    _iDisableIntc();
     SYNC();
 }
 
 void func_002F9008(void)
 {
-    func_002F81B0();
+    _iEnableDmac();
     SYNC();
 }
 

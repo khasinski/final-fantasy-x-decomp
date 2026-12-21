@@ -12,13 +12,13 @@ void func_00188D98(s32 arg0, s32 arg1) {
     Sg_MFIFOSync();
     func_002DA610(0, 0);
     temp_2 = func_002DB6D8(2);
-    func_002DBF78(temp_2, 0, 0x100);
+    sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
     *(u8 *)(temp_2) |= 0x40;
     temp_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2);
-    func_002F8660(0);
-    func_002DBB00(temp_2, (void *)arg0, arg1);
+    GetCop0(0);
+    sceDmaSendN(temp_2, (void *)arg0, arg1);
 }
 
 void func_00188E40(Sys597F00 *s, int a) {

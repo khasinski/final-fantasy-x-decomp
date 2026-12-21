@@ -16,7 +16,7 @@ int SHARED_FN(Elem3900 *p)
             func_001BB930(a, id, &flag, 0, 0, 0, 0, 0);
             p->f08 = 0x23;
             p->f04 = flag & 1;
-            func_00108910(func_001B4E58(p->f00), 0x10, p->f10);
+            Ch_OptposGet(MsGetChrHandle(p->f00), 0x10, p->f10);
             func_01B03778(p->f20, p->f10);
             i++;
             p++;

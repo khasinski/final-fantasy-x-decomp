@@ -1,18 +1,18 @@
 /* tu_353 0x2deef0-0x2e06d0: medium; libmc (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/platform_cd.h"
-#define func_002DEEF0 func_002DEEF0_orig
+#define sceMcInit sceMcInit_orig
 #include "ffx/op_trail.h"
-#undef func_002DEEF0
+#undef sceMcInit
 #include "ffx/sif_rpc.h"
 
 extern char D_00576B60[];
 extern char D_00576B78[];
 extern char D_00576BA0[];
 int func_002F8420(int);
-void func_002FAC88(int);
+void sceSifInitRpc(int);
 
-int func_002DEEF0(void)
+int sceMcInit(void)
 {
     SemaParam sema;
     int ret;
@@ -22,13 +22,13 @@ int func_002DEEF0(void)
         sema.option = 0;
         sema.initCount = 1;
         sema.maxCount = 1;
-        D_0056638C = func_002F83E0(&sema);
+        D_0056638C = RFU063(&sema);
     }
-    func_002DF8F0(0, 0, 0);
+    sceMcSync(0, 0, 0);
     func_002F8420(D_0056638C);
-    func_002FAC88(0);
+    sceSifInitRpc(0);
     while (1) {
-        if (func_002FB2F8(&D_0078C000, 0x80000400, 0) < 0) {
+        if (sceSifBindRpc(&D_0078C000, 0x80000400, 0) < 0) {
             func_002EF240(D_00576B60);
             while (1) {
                 __asm__ volatile("nop");
@@ -69,7 +69,7 @@ int func_002DEEF0(void)
     return D_0078D5C0[0];
 }
 
-SifClientData *func_002DF0A8(s32 **rdata, s32 **cmd)
+SifClientData *_lmcGetClientPtr(s32 **rdata, s32 **cmd)
 {
     *rdata = D_0078D5C0;
     *cmd = &D_00566388;
@@ -77,7 +77,7 @@ SifClientData *func_002DF0A8(s32 **rdata, s32 **cmd)
     return &D_0078C000;
 }
 
-int func_002DF0D8(int a)
+int sceMcChangeThreadPriority(int a)
 {
     int ret;
 
@@ -98,7 +98,7 @@ int func_002DF0D8(int a)
     return ret;
 }
 
-int func_002DF190(int port)
+int sceMcGetSlotMax(int port)
 {
     int ret;
 
@@ -119,7 +119,7 @@ int func_002DF190(int port)
     return D_0078D5C0[0];
 }
 
-int func_002DF250(int port, int slot, const char *path, int flags)
+int sceMcOpen(int port, int slot, const char *path, int flags)
 {
     int ret;
 
@@ -148,9 +148,9 @@ int func_002DF250(int port, int slot, const char *path, int flags)
     return ret;
 }
 
-int func_002DF388(int port, int slot, const char *path)
+int sceMcMkdir(int port, int slot, const char *path)
 {
-    int ret = func_002DF250(port, slot, path, 0x40);
+    int ret = sceMcOpen(port, slot, path, 0x40);
 
     if (ret == 0) {
         D_00566388 = 0xB;
@@ -158,7 +158,7 @@ int func_002DF388(int port, int slot, const char *path)
     return ret;
 }
 
-int func_002DF3C0(int fd)
+int sceMcClose(int fd)
 {
     int ret;
 
@@ -179,7 +179,7 @@ int func_002DF3C0(int fd)
     return ret;
 }
 
-int func_002DF478(int fd, int offset, int origin)
+int sceMcSeek(int fd, int offset, int origin)
 {
     int ret;
 
@@ -202,7 +202,7 @@ int func_002DF478(int fd, int offset, int origin)
     return ret;
 }
 
-void func_002DF550(volatile void *p) /* volatile: SIF RPC async completion callback arg */
+void mceIntrReadFixAlign(volatile void *p) /* volatile: SIF RPC async completion callback arg */
 {
     SifReadCompletion *u = UNCACHED(p);
     u8 *dst;
@@ -222,7 +222,7 @@ void func_002DF550(volatile void *p) /* volatile: SIF RPC async completion callb
     }
 }
 
-int func_002DF5E0(int fd, void *buf, int size)
+int sceMcRead(int fd, void *buf, int size)
 {
     int ret;
 
@@ -239,7 +239,7 @@ int func_002DF5E0(int fd, void *buf, int size)
     D_0078C080.size = size;
     func_002FABD8(buf, size);
     func_002FABD8(&D_0078C500, 0xC0);
-    ret = func_002FB4C8(&D_0078C000, 5, 1, &D_0078C080, 0x30, D_0078D5C0, 4, func_002DF550, &D_0078C500);
+    ret = func_002FB4C8(&D_0078C000, 5, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceIntrReadFixAlign, &D_0078C500);
     if (ret == 0) {
         D_00566388 = 5;
     } else {
@@ -248,7 +248,7 @@ int func_002DF5E0(int fd, void *buf, int size)
     return ret;
 }
 
-int func_002DF700(int fd, void *buf, int size)
+int sceMcWrite(int fd, void *buf, int size)
 {
     u8 *src = buf;
     u8 *base;
@@ -276,7 +276,7 @@ int func_002DF700(int fd, void *buf, int size)
     for (i = 0; i < D_0078C080.origin; i++) {
         D_0078C080.data[i] = src[i];
     }
-    func_002F8660(0);
+    GetCop0(0);
     ret = func_002FB4C8(&D_0078C000, 6, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 6;
@@ -287,31 +287,31 @@ int func_002DF700(int fd, void *buf, int size)
 }
 
 extern int func_002F9318(s32 sema);
-void func_002DF880_(s32 a, s32 b, s32 sema) __asm__("func_002DF880");
-void func_002DF880_(s32 a, s32 b, s32 sema)
+void mcHearAlarm_(s32 a, s32 b, s32 sema) __asm__("mcHearAlarm");
+void mcHearAlarm_(s32 a, s32 b, s32 sema)
 {
     func_002F9318(sema);
     SYNC();
     EI();
 }
 
-void func_002DF8A8(u16 id)
+void mcDelayThread(u16 id)
 {
-    func_002F8160(id, func_002DF880, func_002F82D0());
-    func_002F8300();
+    _DisableDmac(id, mcHearAlarm, iReleaseWaitThread());
+    iReferThreadStatus();
 }
 
-int func_002DF8F0(int mode, int *cmd, int *result)
+int sceMcSync(int mode, int *cmd, int *result)
 {
     int ret;
 
     if (D_00566388 == 0) {
         return -1;
     }
-    ret = func_002FB6B8(&D_0078C000);
+    ret = sceSifCheckStatRpc(&D_0078C000);
     if (mode == 0 && ret != 0) {
-        while (func_002FB6B8(&D_0078C000) != 0) {
-            func_002DF8A8(0x3C);
+        while (sceSifCheckStatRpc(&D_0078C000) != 0) {
+            mcDelayThread(0x3C);
         }
         ret = 0;
     }
@@ -329,7 +329,7 @@ int func_002DF8F0(int mode, int *cmd, int *result)
     return ret;
 }
 
-void func_002DF9D0(volatile void *arg) /* volatile: SIF RPC async completion callback arg */
+void mceGetInfoApdx(volatile void *arg) /* volatile: SIF RPC async completion callback arg */
 {
     u32 *r = (u32 *)((u32)arg | 0x20000000);
 
@@ -344,7 +344,7 @@ void func_002DF9D0(volatile void *arg) /* volatile: SIF RPC async completion cal
     }
 }
 
-int func_002DFA28(int port, int slot, u32 *type, u32 *free, u32 *format)
+int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format)
 {
     int ret;
 
@@ -377,7 +377,7 @@ int func_002DFA28(int port, int slot, u32 *type, u32 *free, u32 *format)
     D_0078C02C = free;
     D_0078C030 = format;
     func_002FABD8(&D_0078C500, 0xC0);
-    ret = func_002FB4C8(&D_0078C000, 1, 1, &D_0078C080, 0x30, D_0078D5C0, 4, func_002DF9D0, &D_0078C500);
+    ret = func_002FB4C8(&D_0078C000, 1, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceGetInfoApdx, &D_0078C500);
     if (ret == 0) {
         D_00566388 = 1;
     } else {
@@ -386,7 +386,7 @@ int func_002DFA28(int port, int slot, u32 *type, u32 *free, u32 *format)
     return ret;
 }
 
-int func_002DFBB0(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table)
+int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table)
 {
     int ret;
 
@@ -420,7 +420,7 @@ int func_002DFBB0(int port, int slot, const char *name, int flags, int maxent, M
     return ret;
 }
 
-void func_002DFD08(volatile void *arg) /* volatile: SIF RPC async completion callback arg */
+void mceStorePwd(volatile void *arg) /* volatile: SIF RPC async completion callback arg */
 {
     char *dst = (char *)arg;
     u32 n;
@@ -433,7 +433,7 @@ void func_002DFD08(volatile void *arg) /* volatile: SIF RPC async completion cal
     }
 }
 
-int func_002DFD90(int port, int slot, const char *path, char *dst)
+int sceMcChdir(int port, int slot, const char *path, char *dst)
 {
     int ret;
 
@@ -454,7 +454,7 @@ int func_002DFD90(int port, int slot, const char *path, char *dst)
     func_002F0C10(D_0078C0B0.name, path, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
     func_002FABD8(D_0078C5C0, 0x400);
-    ret = func_002FB4C8(&D_0078C000, 0xC, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, func_002DFD08, dst);
+    ret = func_002FB4C8(&D_0078C000, 0xC, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, mceStorePwd, dst);
     if (ret == 0) {
         D_00566388 = 0xC;
     } else {
@@ -463,7 +463,7 @@ int func_002DFD90(int port, int slot, const char *path, char *dst)
     return ret;
 }
 
-int func_002DFEE0(int port, int slot)
+int sceMcFormat(int port, int slot)
 {
     int ret;
 
@@ -485,7 +485,7 @@ int func_002DFEE0(int port, int slot)
     return ret;
 }
 
-int func_002DFFA8(int port, int slot, const char *path)
+int sceMcDelete(int port, int slot, const char *path)
 {
     int ret;
 
@@ -514,7 +514,7 @@ int func_002DFFA8(int port, int slot, const char *path)
     return ret;
 }
 
-int func_002E00D0(int fd)
+int sceMcFlush(int fd)
 {
     int ret;
 
@@ -535,7 +535,7 @@ int func_002E00D0(int fd)
     return ret;
 }
 
-int func_002E0188(int port, int slot, const char *name, McTblGetDir *info, u32 flags)
+int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u32 flags)
 {
     int ret;
 
@@ -558,7 +558,7 @@ int func_002E0188(int port, int slot, const char *name, McTblGetDir *info, u32 f
     D_0078C0B0.table = &D_0078C040;
     func_002F0C10(D_0078C0B0.name, name, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
-    func_002F8660(0);
+    GetCop0(0);
     ret = func_002FB4C8(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0xE;
@@ -568,7 +568,7 @@ int func_002E0188(int port, int slot, const char *name, McTblGetDir *info, u32 f
     return ret;
 }
 
-int func_002E0360(int port, int slot, const char *path, const char *dst)
+int sceMcRename(int port, int slot, const char *path, const char *dst)
 {
     int ret;
 
@@ -591,7 +591,7 @@ int func_002E0360(int port, int slot, const char *path, const char *dst)
     func_002F0C10(D_0078C040.name, dst, 0x20);
     D_0078C040.name[0x1F] = 0;
     D_0078C0B0.table = &D_0078C040;
-    func_002F8660(0);
+    GetCop0(0);
     ret = func_002FB4C8(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x13;
@@ -601,7 +601,7 @@ int func_002E0360(int port, int slot, const char *path, const char *dst)
     return ret;
 }
 
-int func_002E04C8(int port, int slot)
+int sceMcUnformat(int port, int slot)
 {
     int ret;
 
@@ -623,7 +623,7 @@ int func_002E04C8(int port, int slot)
     return ret;
 }
 
-int func_002E0590(int port, int slot, const char *path)
+int sceMcGetEntSpace(int port, int slot, const char *path)
 {
     int ret;
 

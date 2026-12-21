@@ -47,7 +47,7 @@ RESIDENT_SYMS, OVERLAY_UNITS = load_registry()
 
 
 def resident_symbol(name: str, funcs_txt: dict[str, int]):
-    """Address of an undefined resident symbol: RESIDENT_SYMS, then config/funcs.txt names, then
+    """Address of an undefined resident symbol: RESIDENT_SYMS, then config/funcs.txt and applied data names, then
     the func_XXXXXXXX / D_XXXXXXXX spelling. Overlay-internal (>= 0x01B00000) names are never
     guessed: they must come from the unit's syms / container_layouts."""
     if name in RESIDENT_SYMS:
@@ -61,7 +61,14 @@ def resident_symbol(name: str, funcs_txt: dict[str, int]):
 
 
 def load_funcs_txt() -> dict[str, int]:
+    """resident name -> address: config/funcs.txt, plus the applied data names (config/names_applied.tsv)"""
     out = {}
+    path = ROOT / "config" / "names_applied.tsv"
+    if path.exists():
+        for line in path.read_text().splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 4 and not line.startswith("#") and parts[3] == "data":
+                out[parts[2]] = int(parts[0], 16)
     path = ROOT / "config" / "funcs.txt"
     if path.exists():
         for line in path.read_text().splitlines():

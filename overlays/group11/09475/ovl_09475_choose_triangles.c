@@ -34,7 +34,7 @@ void ovl_09475_choose_triangles(void)
     Matrix world, matrix;
     Vec origin, position, angles, a, b, c;
     TriangleScene *work = D_01B0A068;
-    Hit *hits = (Hit *)((u8 *)func_001038F8() + 0x80000);
+    Hit *hits = (Hit *)((u8 *)Sg_PacketGetPtr() + 0x80000);
     Selected *item;
     Hit *hit;
     float angle;

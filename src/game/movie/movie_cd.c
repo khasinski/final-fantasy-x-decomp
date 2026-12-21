@@ -19,12 +19,12 @@ int func_0015B368(S58FE54 *s)
     if (s->b5075D != 0) {
         return 0;
     }
-    if (func_002E1F00() == 1) {
+    if (sceCdStatus() == 1) {
         D_00591EB0 = 1;
         audioStop(s);
         for (;;) {
-            if (func_002E1700(1) == 2) {
-                if (func_002E1F00() != 1) {
+            if (sceCdDiskReady(1) == 2) {
+                if (sceCdStatus() != 1) {
                     return 0;
                 }
             }
@@ -38,10 +38,10 @@ int func_0015B368(S58FE54 *s)
 
 int func_0015B418(int a)
 {
-    if (func_002E1F00() == 1) {
+    if (sceCdStatus() == 1) {
         for (;;) {
-            if (func_002E1700(1) == 2) {
-                if (func_002E1F00() != 1) {
+            if (sceCdDiskReady(1) == 2) {
+                if (sceCdStatus() != 1) {
                     return 0;
                 }
             }
@@ -63,8 +63,8 @@ extern char D_0056B800[];
 extern char D_0056B810[];
 int hd_file_read_no_wait(int unused, char *buf, int size, int i, int fd);
 struct R7CdMode;
-int func_002E19C0(int lbn, int sectors, void *buf, struct R7CdMode *mode);
-int func_002E1FB8(void);
+int sceCdRead(int lbn, int sectors, void *buf, struct R7CdMode *mode);
+int sceCdBreak(void);
 
 void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
 {
@@ -74,7 +74,7 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
     D_00591EA8 = sectors;
     if (D_00591EB0 == 0) {
         if (lsn == D_00591EA4 + D_00591EAC - 1) {
-            func_002F8660(0);
+            GetCop0(0);
             __builtin_memcpy((void *)buf, (void *)D_00591EB8, 0x800);
             buf += 0x800;
             sectors -= 1;
@@ -96,13 +96,13 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
         func_001631E0(0);
         for (;;) {
             for (cnt = 0; cnt < 60; cnt++) {
-                if (func_002E1700(1) == 2) {
+                if (sceCdDiskReady(1) == 2) {
                     func_0015B350();
                     D_00591EB8 = buf + ((sectors - 1) << 11);
                     D_00591EC0 = 0;
                     if (D_00591EC4 == 0) {
-                        func_002F8660(0);
-                        if (func_002E19C0(lsn, sectors, (void *)buf, (struct R7CdMode *)mode) == 1) {
+                        GetCop0(0);
+                        if (sceCdRead(lsn, sectors, (void *)buf, (struct R7CdMode *)mode) == 1) {
                             return;
                         }
                     }
@@ -112,7 +112,7 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
                 func_0015C808();
                 func_0015DDB8();
             }
-            func_002E1FB8();
+            sceCdBreak();
             func_0015C808();
             func_0015DDB8();
         }
@@ -137,7 +137,7 @@ int func_0015B798(int a, int size, int c, S58FE54 *s)
 
 void func_0015B808(int a) {
     D_00591EC0 = a;
-    D_00591EC4 = func_002E1E68();
+    D_00591EC4 = sceCdGetError();
 }
 
 CdCallback func_0015B830(CdCallback cb) {
@@ -203,7 +203,7 @@ int func_0015B9E8(int a0, S58FE54 *s)
     if (s->b5075D != 0) {
         stopped = 0;
         for (;;) {
-            func_002FD050(s->w50544, 1, &st);
+            sceIoctl(s->w50544, 1, &st);
             if (st == 0) {
                 D_00591EB0 = 0;
                 return 1;

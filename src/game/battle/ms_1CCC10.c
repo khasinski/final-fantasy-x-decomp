@@ -240,8 +240,8 @@ void MsEffectStart(void)
                 c->magicEffectSerial++;
                 MsSetChrMoveFlagAll(c->fD3);
                 func_001CFBC8(i);
-                func_002F8660(0);
-                func_002F8660(2);
+                GetCop0(0);
+                GetCop0(2);
                 fx->start(eff_id);
                 func_0011AB80(1);
             }
@@ -350,7 +350,7 @@ void MsEffectProcess(int mode) {
             if ((u8)c->effectState == 4 || (u8)c->effectState == 5) {
                 one = 1;
                 obj = c->effectOverlay;
-                func_002F8660(0);
+                GetCop0(0);
                 if (mode != 0) {
                     if (mode == one) {
                         goto loop_c1; /* DEBT(GOTO): structured if/loop likely original */
@@ -367,7 +367,7 @@ void MsEffectProcess(int mode) {
     if ((u8)D_00662618 == 4 || (u8)D_00662618 == 5) {
         one = 1;
         obj = D_00662614;
-        func_002F8660(0);
+        GetCop0(0);
         if (mode != 0) {
             if (mode == one) {
                 goto end_c1; /* DEBT(GOTO): structured if/loop likely original */
@@ -404,13 +404,13 @@ void MsEffectFree(int id) {
             }
             if (c->effectOverlay != 0) {
                 g->f2C = g->f2D;
-                func_002F8660(0);
+                GetCop0(0);
                 {
                     BattleEffectOverlay *fx = c->effectOverlay;
 
                     fx->release(0);
                 }
-                func_002F8660(0);
+                GetCop0(0);
                 op_ovl_effect_free();
                 SndStopBattleStream();
                 c->effectOverlay = 0;
@@ -892,9 +892,9 @@ void MsEventEffectProcess(void)
 {
     if (D_00662618 == 6) {
         if (D_00662614 != 0) {
-            func_002F8660(0);
+            GetCop0(0);
             D_00662614->release(0);
-            func_002F8660(0);
+            GetCop0(0);
             MsEffectCameraEnd(1);
             op_ovl_effect_free();
             D_00662618 = 0;
@@ -927,8 +927,8 @@ int MsEventEffectStart(int a) {
         D_00662620 = id;
         D_00662618 = 4;
         cb = D_00662614;
-        func_002F8660(0);
-        func_002F8660(2);
+        GetCop0(0);
+        GetCop0(2);
         cb->start(id);
         D_0031FA14++;
     }

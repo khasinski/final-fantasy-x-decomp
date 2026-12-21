@@ -491,8 +491,8 @@ void Sg_IdDrawMain(void)
         func_002DCE38(m1, m1, m2);
         for (; i < m->ngrp; i++) {
             func_00123368(m->vtx, &m->grp[i], m1, pkt, dmaGif);
-            func_002F8660(0);
-            func_002DBA28(dmaGif, pkt);
+            GetCop0(0);
+            sceDmaSend(dmaGif, pkt);
             func_002DA610(0, 0);
         }
     }

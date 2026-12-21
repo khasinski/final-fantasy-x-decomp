@@ -48,7 +48,7 @@ int func_01B071E8(void)
 
     if (D_01B00A60.f10 & D_01B00A58) {
         if (D_01B00AB8.f18 == 0) {
-            func_001CDDD8(D_01B00678);
+            MsEffectTerminate(D_01B00678);
         }
     }
     return 0;

@@ -682,8 +682,8 @@ void func_002259E8(int a0) {
     DmaChannel *p = func_002DB6D8(1);
 
     DMA_ENABLE_TAG_TRANSFER(p);
-    func_002F8660(0);
-    func_002DBA28(p, (void *)a0);
+    GetCop0(0);
+    sceDmaSend(p, (void *)a0);
 }
 
 void func_00225A38(void) { func_00124F08(); }

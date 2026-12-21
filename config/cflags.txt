@@ -33,7 +33,7 @@ game/op/opus_294CD8 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/yi/yi_171EF0 -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/chr/tex_anim_old -fno-strict-aliasing -Btools/cc/ee-as-delay-r5900/
 game/chr/chr_10EA50 -Btools/cc/ee-as-delay/ -Wa,-mips4
-# Period assembler: fills call delay slots with the volatile semaphore-id stores (func_002E0A68).
+# Period assembler: fills call delay slots with the volatile semaphore-id stores (cmd_sem_init).
 sdk/libcdvd/libcdvd -Btools/cc/ee-as-delay/ -Wa,-mips4
 
 # This assembly-origin unit uses 4-byte function alignment.
@@ -90,7 +90,7 @@ game/sqs/sqs_255EA4 -malign-functions=2 -malign-loops=2
 sdk/libkernl/tty_2F9318 -Btools/cc/ee-as-delay/
 # Period assembler: sceGsSyncPath (func_002DA610) has its register-dump loads in the printf delay slots.
 sdk/libgraph/libgraph -Btools/cc/ee-as-delay/ -Wa,-mips4
-# Period assembler fills the jr $ra delay slot with the tail of a constant-address store (func_002F8860).
+# Period assembler fills the jr $ra delay slot with the tail of a constant-address store (InitSysCall).
 sdk/libkernl/tty -Btools/cc/ee-as-delay-r5900/
 game/main/mem -Btools/cc/ee-as-delay/ -Wa,-mips4
 # Period assembler: fills the float-convert branch delay slot in the keyframe update.

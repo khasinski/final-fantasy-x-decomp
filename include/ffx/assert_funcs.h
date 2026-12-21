@@ -5,14 +5,14 @@
 #include "common.h"
 #include "ffx/types.h"
 
-s32 func_002FC4E0(const char *name, s32 flags, ...); /* open */
-int func_002FCB20(int fd, void *buf, int size); /* read */
+s32 sceOpen(const char *name, s32 flags, ...); /* open */
+int sceRead(int fd, void *buf, int size); /* read */
 void printf_write(void);
-s32 func_002FD910(s8 *dev, s8 *a, u8 *b, s32 c);
+s32 sceFormat(s8 *dev, s8 *a, u8 *b, s32 c);
 int func_00180B10(u32 group, int idx); /* size of a map file */
 void func_00180A88(u32 group, int idx, char *buf); /* TkReadMapFile */
 char *get_hdd_name(int a);
-s64 func_002FEA60(int fd, s64 offset, int whence);
+s64 sceLseek64(int fd, s64 offset, int whence);
 struct YiMapHeader;
 struct Sys597F00;
 struct YiMapHeader *func_001725A8(int a, int b);

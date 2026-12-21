@@ -46,14 +46,14 @@ extern s32 *D_0057CB84 __asm__("D_0057CB80+4");
 extern s32 D_0057CB88 __asm__("D_0057CB80+8");
 extern s32 D_0057CB8C __asm__("D_0057CB80+12");
 extern int D_0057CB94;
-s32 func_002FD3A0(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
+s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
 int hdd_ins_check(HddInstallEntry *out);
 void func_00168608(int a, int b);
 void func_00168760(int a, int b);
 void func_0016C920(u32 *pkt, int x, int y, int w, int h);
 void func_00170A90(void);
 void func_00170B10(void);
-int func_002DA928(void *buf, short tbp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h);
+int sceGsSetDefLoadImage(void *buf, short tbp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h);
 int func_002DAC50(void *buf, void *src);
 
 void TkyiAssert(const char *msg)
@@ -217,7 +217,7 @@ void func_00166358(u16 *p) {
 void func_00166360(int a) {
     u16 buf[0x20];
 
-    if (func_002FE048((u8 *)a, buf) >= 0) {
+    if (sceGetstat((u8 *)a, buf) >= 0) {
         func_00166358(buf);
     }
 }
@@ -235,7 +235,7 @@ int func_001663A0(void)
         func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
         func_001661A8();
         TkyiAssert(D_0056BD80);
-        if (func_002FE7D0(D_0056BD90, path, 0, 0, 0) < 0) {
+        if (sceMount(D_0056BD90, path, 0, 0, 0) < 0) {
             TkyiAssert(D_0056BD98);
             return 1;
         }
@@ -251,7 +251,7 @@ int func_00166458(void)
 
     if (D_0030DE81 != 0) {
         TkyiAssert(D_0056BDC8);
-        r = func_002FEA40(D_0056BD90);
+        r = sceUmount(D_0056BD90);
         if (r == 0) {
             TkyiAssert(D_0056BDD8);
             D_0030DE81 = 0;
@@ -276,31 +276,31 @@ int func_001664D8(u32 sector, u8 *buf, int size, int i)
     }
     path = get_hdd_name(i);
     offset = ((u64)sector - D_00597490[i].q00) << 11;
-    fd = func_002FC4E0(path, 0x8001);
+    fd = sceOpen(path, 0x8001);
     D_0078E498.fd5C = fd;
     if (fd < 0) {
         BREAK();
     }
     if (offset > 0x7FFFFFFF) {
-        r = func_002FEA60(fd, offset, 0) << 32;
+        r = sceLseek64(fd, offset, 0) << 32;
         __asm__("" :  : "r"(r));
         r >>= 32;
     } else {
-        r = func_002FC8E8(fd, offset, 0);
+        r = sceLseek(fd, offset, 0);
     }
     if (r < 0) {
         BREAK();
     }
-    while (func_002FD050(D_0078E498.fd5C, 1, &busy), busy != 0) {
+    while (sceIoctl(D_0078E498.fd5C, 1, &busy), busy != 0) {
         func_0017135C(1);
     }
-    if (func_002FCB20(D_0078E498.fd5C, (char *)buf, size) < 0) {
+    if (sceRead(D_0078E498.fd5C, (char *)buf, size) < 0) {
         D_0030DE50 = 1;
     }
-    while (func_002FD050(D_0078E498.fd5C, 1, &busy), busy != 0) {
+    while (sceIoctl(D_0078E498.fd5C, 1, &busy), busy != 0) {
         func_0017135C(1);
     }
-    func_002FC768(D_0078E498.fd5C);
+    sceClose(D_0078E498.fd5C);
     D_0078E498.fd5C = -1;
     return 0;
 }
@@ -365,23 +365,23 @@ void hd_file_read_th_main(void)
     int fd;
     s64 r;
 
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     D_0078E498.fd5C = fd;
     if (fd < 0) {
         D_0030DE50 = 1;
         return;
     }
     if (offset > 0x7FFFFFFF) {
-        r = func_002FEA60(fd, offset, 0) << 32;
+        r = sceLseek64(fd, offset, 0) << 32;
         __asm__("" :  : "r"(r));
         r >>= 32;
     } else {
-        r = func_002FC8E8(fd, offset, 0);
+        r = sceLseek(fd, offset, 0);
     }
-    if (r < 0 || func_002FCB20(D_0078E498.fd5C, (char *)buf, size) < 0) {
+    if (r < 0 || sceRead(D_0078E498.fd5C, (char *)buf, size) < 0) {
         D_0030DE50 = 1;
     }
-    func_002FC768(D_0078E498.fd5C);
+    sceClose(D_0078E498.fd5C);
     D_0078E498.fd5C = -1;
 }
 
@@ -390,7 +390,7 @@ int hd_file_read_no_wait(int unused, char *buf, int size, int i, int fd)
     if (D_00597490[i].q08 == 0) {
         return 0;
     }
-    func_002FCB20(fd, buf, size);
+    sceRead(fd, buf, size);
     return 0;
 }
 
@@ -405,16 +405,16 @@ int movie_hdd_file_open(int i, u64 sector) {
     }
     path = get_hdd_name(i);
     offset = (sector - D_00597490[i].q00) << 11;
-    fd = func_002FC4E0(path, 0x8001);
+    fd = sceOpen(path, 0x8001);
     if (fd < 0) {
         BREAK();
         return -1;
     }
-    if ((int)func_002FEA60(fd, offset, 0) < 0) {
+    if ((int)sceLseek64(fd, offset, 0) < 0) {
         BREAK();
         return -1;
     }
-    while (func_002FD050(fd, 1, &busy), busy != 0) {
+    while (sceIoctl(fd, 1, &busy), busy != 0) {
         func_0017135C(1);
     }
     return fd;
@@ -451,10 +451,10 @@ int func_00166AB0(char *path, int *cnt, HddInstallEntry *out)
         return 1;
     }
     n = 0;
-    while (func_002FDEF0(fd, &dent) > 0) {
+    while (sceDread(fd, &dent) > 0) {
         n++;
     }
-    func_002FDD88(fd);
+    sceDclose(fd);
     if (n == 0) {
         return 0;
     }
@@ -464,7 +464,7 @@ int func_00166AB0(char *path, int *cnt, HddInstallEntry *out)
     }
     list = (DirListEnt *)user_malloc(n * sizeof(DirListEnt), 10, D_0056BE08, 0x480);
     n = 0;
-    while (func_002FDEF0(fd, &dent) > 0) {
+    while (sceDread(fd, &dent) > 0) {
         list[n].is_dir = dent.mode & 0x20;
         for (i = 0; ; i++) {
             list[n].name[i] = dent.name[i];
@@ -474,7 +474,7 @@ int func_00166AB0(char *path, int *cnt, HddInstallEntry *out)
         }
         n++;
     }
-    func_002FDD88(fd);
+    sceDclose(fd);
     tmp = (char *)user_malloc(0x100, 10, D_0056BE08, 0x48C);
     for (i = 0; i < n; i++) {
         if (list[i].is_dir != 0) {
@@ -537,11 +537,11 @@ int hdd_ins_check(HddInstallEntry *out)
     func_002EEF1C(tmp, out, count * sizeof(HddInstallEntry));
     for (i = 0; i < count; i++) {
         func_002F0008(buf, D_0056BE80, tmp[i].name);
-        fd = func_002FC4E0(buf, 1);
+        fd = sceOpen(buf, 1);
         if (fd >= 0) {
-            func_002FCB20(fd, &subcount, 4);
+            sceRead(fd, &subcount, 4);
             for (j = 0; j < subcount; j++) {
-                func_002FCB20(fd, &out[total], offsetof(HddInstallEntry, name));
+                sceRead(fd, &out[total], offsetof(HddInstallEntry, name));
                 func_002EF0D0(out[total].name, 0, sizeof(out[total].name));
                 k = 0;
                 out[total].name[0] = tmp[i].name[0];
@@ -551,7 +551,7 @@ int hdd_ins_check(HddInstallEntry *out)
                 }
                 total++;
             }
-            func_002FC768(fd);
+            sceClose(fd);
         }
     }
     func_0011D590(tmp, 10);
@@ -564,7 +564,7 @@ int func_00166FC0(void)
     int r;
 
     TkyiAssert(D_0056BEA8);
-    r = func_002FEC98(D_0056BEC0, 0x4807, 0, 0, 0, 0);
+    r = sceDevctl(D_0056BEC0, 0x4807, 0, 0, 0, 0);
     TkyiAssert(D_0056BEC8);
     return r;
 }
@@ -572,7 +572,7 @@ int func_00166FC0(void)
 extern char D_0056BEE0[];
 extern char D_0056BEF8[];
 extern char D_0030DE60[];
-int func_002FE638(const char *path, int arg);
+int sceSync(const char *path, int arg);
 
 int func_00167020(void)
 {
@@ -587,17 +587,17 @@ int func_00167020(void)
     func_001660C0();
     func_00166458();
     func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
-    fd = func_002FC4E0(path, 2);
+    fd = sceOpen(path, 2);
     if (fd >= 0) {
-        func_002FD3A0(fd, 0x6802, 0, 0, 0, 0);
-        func_002FC768(fd);
-        func_002FD720(path);
+        sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
+        sceClose(fd);
+        sceRemove(path);
     }
     retry_busy = 0;
     retry_io = 0;
 retry: /* DEBT(GOTO): original retries partition open/create via backward goto (no loop hoisting) */
     func_002F0008(path, D_0056BEE0, func_001672C0(), D_0030DE68, D_0030DE78);
-    fd = func_002FC4E0(path, 0x203);
+    fd = sceOpen(path, 0x203);
     if (fd < 0) {
         switch (fd) {
         case -0x10:
@@ -619,24 +619,24 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
     }
     n = func_00167920(0) / 128;
     for (i = 0; i < n; i++) {
-        if (func_002FD3A0(fd, 0x6801, D_0030DE60, func_002F0840(D_0030DE60) + 1, 0, 0) < 0) {
-            func_002FD3A0(fd, 0x6802, 0, 0, 0, 0);
+        if (sceIoctl2(fd, 0x6801, D_0030DE60, func_002F0840(D_0030DE60) + 1, 0, 0) < 0) {
+            sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
             retry_io++;
-            func_002FC768(fd);
-            func_002FD720(path);
+            sceClose(fd);
+            sceRemove(path);
             if (retry_io < 2) {
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return 2;
         }
     }
-    func_002FC768(fd);
+    sceClose(fd);
     func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
-    if (func_002FD910(D_0056BEF8, path, (u8 *)&arg, 4) < 0) {
+    if (sceFormat(D_0056BEF8, path, (u8 *)&arg, 4) < 0) {
         func_001661A8();
         return 1;
     }
-    func_002FE638(path, 0);
+    sceSync(path, 0);
     func_001661A8();
     return 0;
 }
@@ -749,7 +749,7 @@ int func_00167488(void)
         {
             char *fn = get_hdd_name(i);
             fname = fn;
-            fd = func_002FC4E0(fn, 0x603, 0x1FF);
+            fd = sceOpen(fn, 0x603, 0x1FF);
         }
         if (fd < 0) {
             goto err_break; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -777,18 +777,18 @@ int func_00167488(void)
         do {
             {
                 s32 neg_c2 = -chunk2;
-                ret = func_002FC8E8(fd, neg_c2, 1);
+                ret = sceLseek(fd, neg_c2, 1);
                 if (ret < 0) {
                     continue;
                 }
-                ret = func_002FCB20(fd, buf2, chunk2);
+                ret = sceRead(fd, buf2, chunk2);
                 if (ret != rem) {
                     break;
                 }
                 if (func_002EEE88(buf1, buf2, chunk2) == 0) {
                     break;
                 }
-                ret = func_002FC8E8(fd, neg_c2, 1);
+                ret = sceLseek(fd, neg_c2, 1);
                 if (ret < 0) {
                     continue;
                 }
@@ -800,7 +800,7 @@ int func_00167488(void)
                     goto small_chunk_write; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             }
-            func_002FC768(fd);
+            sceClose(fd);
             __asm__("");
             goto unlink_and_retry; /* DEBT(GOTO): preserve ee-gcc CFG */
 
@@ -819,20 +819,20 @@ int func_00167488(void)
             }
             func_002D1FF0();
         big_chunk_write:
-            ret = func_002FCD90(fd, buf1, 0x100000);
+            ret = sceWrite(fd, buf1, 0x100000);
             if (ret < 0) {
                 continue;
             }
-            ret = func_002FC8E8(fd, -0x100000, 1);
+            ret = sceLseek(fd, -0x100000, 1);
             if (ret < 0) {
                 continue;
             }
-            ret = func_002FCB20(fd, buf2, 0x100000);
+            ret = sceRead(fd, buf2, 0x100000);
             if (ret != max_chunk) {
                 break;
             }
             if (func_002EEE88(buf1, buf2, 0x100000) != 0) {
-                ret = func_002FC8E8(fd, -0x100000, 1);
+                ret = sceLseek(fd, -0x100000, 1);
                 if (ret < 0) {
                     continue;
                 }
@@ -845,7 +845,7 @@ int func_00167488(void)
                         goto big_chunk_write; /* goto: retry a short write */
                     }
                 }
-                func_002FC768(fd);
+                sceClose(fd);
                 goto unlink_and_retry; /* goto: shared cleanup: unlink the partial file and retry */
 
             }
@@ -875,11 +875,11 @@ int func_00167488(void)
             }
             func_002D1FF0();
         small_chunk_write:
-            ret = func_002FCD90(fd, buf1, chunk);
+            ret = sceWrite(fd, buf1, chunk);
         } while (ret >= 0);
 
-        func_002FC768(fd);
-        func_002FE638(path, 0);
+        sceClose(fd);
+        sceSync(path, 0);
         if (ret == 0) {
             goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -895,7 +895,7 @@ int func_00167488(void)
             }
         }
     unlink_and_retry:
-        if (func_002FD720(fname) != 0) {
+        if (sceRemove(fname) != 0) {
             return 1;
         }
         goto retry_file; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -971,12 +971,12 @@ int func_00167A30(char *path, int mode)
     if (fd < 0) {
         return 0;
     }
-    while (func_002FDEF0(fd, &ent) > 0) {
+    while (sceDread(fd, &ent) > 0) {
         if (ent.w0 == 0 && ent.size == mode) {
             n++;
         }
     }
-    func_002FDD88(fd);
+    sceDclose(fd);
     return n;
 }
 
@@ -990,10 +990,10 @@ int func_00167AB8(char *path)
     if (fd < 0) {
         return 0;
     }
-    while (func_002FDEF0(fd, &ent) > 0) {
+    while (sceDread(fd, &ent) > 0) {
         total += ent.size;
     }
-    func_002FDD88(fd);
+    sceDclose(fd);
     return total;
 }
 
@@ -1001,7 +1001,7 @@ int func_00167B20(char *dev, u32 need)
 {
     u32 st[4];
 
-    if (func_002FEC98(dev, 0x480A, 0, 0, st, 4) != 0) {
+    if (sceDevctl(dev, 0x480A, 0, 0, st, 4) != 0) {
         return 0;
     }
     return (st[0] >> 18) >= need;
@@ -1021,13 +1021,13 @@ void hdd_ins_size_check(void)
     }
     func_001660C0();
     func_002F0008(path, D_0056BFD0, func_001672C0(), D_0030DE78);
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd >= 0) {
-        cur_size = func_002FD3A0(fd, 0x6803, 0, 0, 0, 0);
+        cur_size = sceIoctl2(fd, 0x6803, 0, 0, 0, 0);
         if (cur_size < 0) {
             cur_size = 0;
         }
-        func_002FDD88(fd);
+        sceDclose(fd);
         cur_size++;
     }
     func_001661A8();
@@ -1099,7 +1099,7 @@ int func_00167D98(void)
 }
 
 void hdd_format_sub(void) {
-    if (func_002FD910(D_0056BEC0, 0, 0, 0) < 0) {
+    if (sceFormat(D_0056BEC0, 0, 0, 0) < 0) {
         BREAK();
     }
 }
@@ -1116,12 +1116,12 @@ int func_00167E30(void)
     for (i = 0; i < D_0030DE54; i++) {
         size = D_00597490[i].q08;
         if (size != 0 && hdd_rmode_get(i) != 0) {
-            fd = func_002FC4E0(get_hdd_name(i), 1);
+            fd = sceOpen(get_hdd_name(i), 1);
             if (fd < 0) {
                 err++;
             } else {
-                end = func_002FEA60(fd, 0, 2);
-                func_002FC768(fd);
+                end = sceLseek64(fd, 0, 2);
+                sceClose(fd);
                 if (size != end) {
                     err++;
                 }
@@ -1200,8 +1200,8 @@ extern char D_0056C010[];
 extern char D_0030DEB8[];
 extern HddPatch31 D_0030DE98;
 extern void *D_0030E0D8;
-int func_002FCD90(int, void *, int);
-int func_002FC8E8(int, int, int);
+int sceWrite(int, void *, int);
+int sceLseek(int, int, int);
 
 int func_00168090(int fd)
 {
@@ -1228,7 +1228,7 @@ int func_00168090(int fd)
     hdr.off28 = off2;
     hdr.sz2C = len;
     func_002EF0D0(hdr.pad30, 0, 0x1D0);
-    ret = func_002FCD90(fd, &hdr, 0x200);
+    ret = sceWrite(fd, &hdr, 0x200);
     if (ret < 0) {
         return ret;
     }
@@ -1270,11 +1270,11 @@ int func_00168090(int fd)
             func_002EEF1C(buf, D_0030E0D8, sz);
         sw_done:;
         }
-        ret = func_002FC8E8(fd, off, 0);
+        ret = sceLseek(fd, off, 0);
         if (ret < 0) {
             return ret;
         }
-        ret = func_002FCD90(fd, buf, len);
+        ret = sceWrite(fd, buf, len);
         if (ret <= -1) {
             return ret;
         }
@@ -1304,10 +1304,10 @@ void func_00168328(void)
             func_001660C0();
             func_002F0008(path, D_0056BEE0, func_001672C0(), D_0030DE68, D_0030DE78);
             func_001661A8();
-            fd = func_002FC4E0(path, 3);
+            fd = sceOpen(path, 3);
             if (fd >= 0) {
                 func_00168090(fd);
-                func_002FC768(fd);
+                sceClose(fd);
             }
             func_001663A0();
         }
@@ -1387,12 +1387,12 @@ void func_00168608(int idx, int tbp)
             D_0030E0BC[(y << 7) + x] = *src++;
         }
     }
-    func_002DA928(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
+    GetCop0(0);
     func_002DAC50(buf, pal);
     func_002DA610(0, 0);
-    func_002DA928(buf, tbp + 4, 2, 0x13, 0, 0, 0x80, 0x80);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(buf, tbp + 4, 2, 0x13, 0, 0, 0x80, 0x80);
+    GetCop0(0);
     func_002DAC50(buf, D_0030E0BC);
     func_002DA610(0, 0);
 }
@@ -1424,12 +1424,12 @@ void func_00168760(int idx, int tbp)
             D_0030E0BC[(y << 9) + x] = *src++;
         }
     }
-    func_002DA928(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
+    GetCop0(0);
     func_002DAC50(buf, pal);
     func_002DA610(0, 0);
-    func_002DA928(buf, tbp + 4, 8, 0x13, 0, 0, 0x200, 0x200);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(buf, tbp + 4, 8, 0x13, 0, 0, 0x200, 0x200);
+    GetCop0(0);
     func_002DAC50(buf, D_0030E0BC);
     func_002DA610(i, 0);
 }
@@ -1486,8 +1486,8 @@ void func_00168A60(void)
         pkt = Sg_PacketGetPtr();
         ch = func_002DB6D8(2);
         func_0016C920(pkt, 0, 0, 0x200, 0x1A0);
-        func_002F8660(0);
-        func_002DBA28(ch, pkt);
+        GetCop0(0);
+        sceDmaSend(ch, pkt);
         func_002DA610(0, 0);
         i = 0;
         if (cnt > 0) {
@@ -1568,9 +1568,9 @@ int func_00168B88(void)
             continue;
         }
         lba = D_00597490[i].q00;
-        fd = func_002FC4E0(get_hdd_name(i), 1);
-        fsize = func_002FEA60(fd, 0, 2);
-        func_002FC8E8(fd, 0, 0);
+        fd = sceOpen(get_hdd_name(i), 1);
+        fsize = sceLseek64(fd, 0, 2);
+        sceLseek(fd, 0, 0);
         if (rem != fsize) {
             D_005979E8[i].failed = 1;
             D_005979E8[i].sizeMismatch = 1;
@@ -1581,7 +1581,7 @@ int func_00168B88(void)
             err = 0;
             if (rem <= 0x100000) {
                 s32 chunk = (s32)rem;
-                r = func_002FCB20(fd, buf_hdd, chunk);
+                r = sceRead(fd, buf_hdd, chunk);
                 if (r == 0 || ({  r < 0; })) {
                     if (r == 0) {
                         break;
@@ -1596,7 +1596,7 @@ int func_00168B88(void)
                     while (D_0078E498.f8(1) != 0) {
                         func_0017135C(1);
                     }
-                    func_002F8660(0);
+                    GetCop0(0);
                     if (func_002EEE88(buf_dvd, buf_hdd, chunk) != 0) {
                         D_005979E8[i].failed = 1;
                         D_005979E8[i].mismatch = 1;
@@ -1628,7 +1628,7 @@ int func_00168B88(void)
                 }
                 break;
             } else {
-                r = func_002FCB20(fd, buf_hdd, 0x100000);
+                r = sceRead(fd, buf_hdd, 0x100000);
                 if (r == 0) {
                     break;
                 }
@@ -1649,7 +1649,7 @@ int func_00168B88(void)
                 }) != 0) {
                     func_0017135C(1);
                 }
-                func_002F8660(0);
+                GetCop0(0);
                 if (func_002EEE88(buf_dvd, buf_hdd, 0x100000) != 0) {
                     D_005979E8[i].failed = 1;
                     D_005979E8[i].mismatch = 1;
@@ -1692,7 +1692,7 @@ int func_00168B88(void)
                 D_005979E8[i].readErrorLba = lba32;
             }
         }
-        func_002FC768(fd);
+        sceClose(fd);
         D_005979E8[i].complete = 1;
         func_0017135C(1);
     }

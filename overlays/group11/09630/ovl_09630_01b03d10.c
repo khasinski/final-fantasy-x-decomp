@@ -52,8 +52,8 @@ void ovl_09630_01b03d10(void) {
     func_01B02710();
 
     s7 = func_01B04BF0(-1);
-    func_0010D380(s7, -1, 15360);
-    func_0010D3A8(s7, -1, 12000);
+    Ch_TextureSetImageBase(s7, -1, 15360);
+    Ch_TextureSetClutBase(s7, -1, 12000);
     func_0010D4A0(s7, -1);
     func_0010D4D8(s7, -1);
     func_002DD128(m_90);
@@ -61,8 +61,8 @@ void ovl_09630_01b03d10(void) {
     func_01B028E0(s7, D_01B0C0B8, work->transforms[0].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
 
     s7 = func_01B04BF0(1);
-    func_0010D380(s7, -1, 15360);
-    func_0010D3A8(s7, -1, 12000);
+    Ch_TextureSetImageBase(s7, -1, 15360);
+    Ch_TextureSetClutBase(s7, -1, 12000);
     func_0010D4A0(s7, -1);
     func_0010D4D8(s7, -1);
     func_002DD128(m_90);

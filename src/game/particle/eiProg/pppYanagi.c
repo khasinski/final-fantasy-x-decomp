@@ -43,9 +43,9 @@ void func_00270C80(const void *chain)
 {
     DmaChannel *h = func_002DB6D8(2);
 
-    func_002F8660(0);
-    func_002DBA28(h, chain);
-    func_002DBF78(h, 0, 0);
+    GetCop0(0);
+    sceDmaSend(h, chain);
+    sceDmaSync(h, 0, 0);
 }
 
 void func_00270CD8(struct W3Whole *arg0) {

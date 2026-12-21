@@ -139,7 +139,7 @@ void func_01B03068(s32 x, s32 y) {
     p->w[3] = 0;
     p++;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
     func_01B02E18(x, y, 0x37, 0x69, 0xC0, 0x50, 0x80);
 }

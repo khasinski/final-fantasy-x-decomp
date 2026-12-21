@@ -422,13 +422,13 @@ void func_00293148();
 void func_00293570();
 s32 func_002D63E0(int unused);
 void func_002D98A8(s32, s32, s32, s32);
-void func_002D9A48();
+void sceGsResetPath();
 int func_002DB700(s32);
 void func_002DC188();
 void func_002DC638();
 void func_002DCAD8();
 void func_002DDAE8();
-int func_002DDC78(s32);
+int scePadInit(s32);
 void func_202C7C8();
 void func_2031620();
 void op_init_ffx();
@@ -448,7 +448,7 @@ s32 Sg_MainInit(void) {
     MsDebugInfoRead();
     temp_16 = ((CALL_func_002D9868_INT() ^ 1) != 0) ? 2 : 3;
     func_002D98A8(0, 1, temp_16, 0);
-    func_002D9A48();
+    sceGsResetPath();
     dmaGif = func_002DB6D8(2);
     D_00307F48 = func_002DB6D8(0);
     D_00307F4C = func_002DB6D8(1);
@@ -457,13 +457,13 @@ s32 Sg_MainInit(void) {
     func_002D98A8(0, 1, temp_16, 0);
     Sg_SetDBuffDc(1);
     Sg_SetDBuffDc(0);
-    func_002F8660(0);
+    GetCop0(0);
     func_002DB640(&D_005804F0, 0);
     Sg_DebugFill(-1);
     TkSg_IOPInit();
     func_002D63E0(0);
     func_00111758();
-    func_002DDC78(0);
+    scePadInit(0);
     func_001578B8();
     func_00125E40();
     Sg_InitAll();
@@ -771,7 +771,7 @@ void Sg_MainLoop(void)
             func_0011AD00(0xB);
         }
     }
-    func_002F8660(0);
+    GetCop0(0);
     func_002DA610(0, 0);
     Cache_SweepBG(1);
     Ch_MemMove();

@@ -29,7 +29,7 @@ s32 func_01B02688(Slot2688 *a0) {
         return 1;
     }
     D_006A3924 = D_01B009D8;
-    func_00267530(a0);
+    _pppAllFreePObject(a0);
     return 1;
 }
 

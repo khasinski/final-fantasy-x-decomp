@@ -929,13 +929,13 @@ struct GuideSrc *rcbgIDLoad(void)
 
     ptr = 0;
     func_002F0008(path, D_0056D7F8, R2_DBGWORK_FULL->dir);
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd >= 0) {
-        size = func_002FC8E8(fd, 0, 2);
-        func_002FC8E8(fd, 0, 0);
+        size = sceLseek(fd, 0, 2);
+        sceLseek(fd, 0, 0);
         ptr = func_0011D678(size);
-        func_002FCB20(fd, ptr, size);
-        func_002FC768(fd);
+        sceRead(fd, ptr, size);
+        sceClose(fd);
         Sg_MapSetPtr(ptr);
         Ch_EnMapID(Sg_GetPlayer(), 1);
     }
@@ -1059,7 +1059,7 @@ void func_00192BC0(W3Voice *v, int mode)
     }
 }
 
-void func_002F8660(int a);
+void GetCop0(int a);
 
 void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
 {
@@ -1152,9 +1152,9 @@ void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
     *(u_long128 *)base = 0;
     base->w[0] = (((u32)((u8 *)q - (u8 *)base) >> 4) - 1) | 0x70000000;
     ch = func_002DB6D8(2);
-    func_002F8660(0);
-    func_002DBA28(ch, pool->pktCur);
-    func_002DBF78(ch, 0, 0);
+    GetCop0(0);
+    sceDmaSend(ch, pool->pktCur);
+    sceDmaSync(ch, 0, 0);
     pool->pktCur = q;
 }
 

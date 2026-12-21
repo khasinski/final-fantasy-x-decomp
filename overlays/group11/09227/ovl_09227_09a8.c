@@ -41,7 +41,7 @@ int ovl_09227_09a8(void)
     }
     if (D_01B00634 == 0) {
         D_01B00634 = 1;
-        func_001CDC58(D_01B012C0, 0);
+        MsEffectReady(D_01B012C0, 0);
     }
     if (D_01B00638 == 0) {
         if (func_001CDAF8(D_01B012C0) <= 0) {

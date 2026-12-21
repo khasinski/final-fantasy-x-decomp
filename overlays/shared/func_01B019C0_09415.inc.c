@@ -17,7 +17,7 @@ int SHARED_FN(void)
     if (func_0014AA50(1) != 0) {
         SHARED_S11(&SHARED_S9);
         SHARED_S12(SHARED_S13);
-        func_001CDDD8(SHARED_S14);
+        MsEffectTerminate(SHARED_S14);
         return 1;
     }
     SHARED_S15++;

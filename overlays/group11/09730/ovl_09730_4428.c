@@ -22,7 +22,7 @@ struct Chr;
 int func_01B04428(void *a0)
 {
     D_006A3924 = &D_01B007B8;
-    func_00267530(a0);
+    _pppAllFreePObject(a0);
     return 1;
 }
 
@@ -50,7 +50,7 @@ int func_01B04528(void)
 
     func_01B04D30(mat, D_01B00748 * 0.00100000005f);
     func_002DCE38(&D_01B05B80, &D_01B00A30, mat);
-    func_00110830(D_01B00658, &D_01B05B80);
+    Ch_SetOrgMatrix(D_01B00658, &D_01B05B80);
     func_01B05478(&D_01B033D8);
     return D_01B00AA8 == 0;
 }

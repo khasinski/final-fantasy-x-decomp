@@ -62,7 +62,7 @@ s32 ovl_09470_3e20(void)
     c0.b05 = D_01B00894;
     func_1B05728(&c0);
     if ((D_01B00880.w10 & 1) && D_01B008B8.h18 == 0) {
-        func_001CDDD8(D_01B004B4);
+        MsEffectTerminate(D_01B004B4);
     }
     return 0;
 }

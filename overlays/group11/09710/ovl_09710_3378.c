@@ -50,7 +50,7 @@ int func_01B03378(void)
     if (func_0014AA50(3) != 0) {
         func_01B03C30(&D_01B014F0);
         func_01B03970(D_01B04DE0, D_01B012C0);
-        func_001CDDD8(D_01B007F8);
+        MsEffectTerminate(D_01B007F8);
         return 1;
     } else {
         D_01B012C0++;

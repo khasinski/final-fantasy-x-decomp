@@ -150,9 +150,9 @@ void func_002AF4B8(u16 *src)
     pkt->sprite.restore = D_006F2CE0.tex1.quad;
     MMI_SQ_ZERO(0x0, pkt);
     pkt->header.dma.tag = 0x7000000A;
-    func_002F8660(0);
+    GetCop0(0);
     func_002DA610(0, 0);
-    func_002DBA28(D_003F395C, pkt);
+    sceDmaSend(D_003F395C, pkt);
     func_002DA610(0, 0);
 }
 

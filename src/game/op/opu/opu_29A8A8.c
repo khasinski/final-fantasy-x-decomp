@@ -1791,7 +1791,7 @@ void func_0029D9C0(ScriptThread *th, ScriptSub *sub, u16 *target)
     {
         DmaChannel *ch = D_003F395C;
         u32 mask = 0x80000000U;
-        func_002DBA28(ch, (void *)((u32)pkt - mask));
+        sceDmaSend(ch, (void *)((u32)pkt - mask));
     }
     func_002DA610(0, 0);
 }

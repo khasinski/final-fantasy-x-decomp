@@ -394,7 +394,7 @@ typedef struct {
 extern Mode1631F0 D_00595F60;
 extern s32 D_0030DE28;
 struct R7CdMode;
-int func_002E19C0(int lbn, int sectors, void *buf, struct R7CdMode *mode);
+int sceCdRead(int lbn, int sectors, void *buf, struct R7CdMode *mode);
 
 int func_001631F0(int a0, int a1, int a2, void *a3)
 {
@@ -408,8 +408,8 @@ int func_001631F0(int a0, int a1, int a2, void *a3)
     D_00595F60 = *(Mode1631F0 *)a3;
     func_0015B350();
     s0 = a1 / 2048;
-    func_002F8660(0);
-    return func_002E19C0(a0, s0, (void *)a2, a3);
+    GetCop0(0);
+    return sceCdRead(a0, s0, (void *)a2, a3);
 }
 
 int func_001632B0(void) {
@@ -430,11 +430,11 @@ int func_001632D8(void)
     int s;
     int r;
 
-    if (func_002E1F00() == 1) {
+    if (sceCdStatus() == 1) {
     next_outer:
         for (;;) {
-            if (func_002E1700(1) == 2) {
-                if (func_002E1F00() != 1) {
+            if (sceCdDiskReady(1) == 2) {
+                if (sceCdStatus() != 1) {
                 check_de25:
                     if (_mscd_D_0030DE25 == 0) {
                         return 0;
@@ -445,8 +445,8 @@ int func_001632D8(void)
                     func_0017135C(1);
                     func_0015B350();
                     s = func_00163188(1, 1);
-                    func_002F8660(0);
-                    if (func_002E19C0(s, 1, (void *)_mscd_D_00595F50, (struct R7CdMode *)&_mscd_D_0030DE18) == 0) {
+                    GetCop0(0);
+                    if (sceCdRead(s, 1, (void *)_mscd_D_00595F50, (struct R7CdMode *)&_mscd_D_0030DE18) == 0) {
                         goto next_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                     while ((r = func_0015B850()) != 0) {
@@ -455,14 +455,14 @@ int func_001632D8(void)
                         }
                         func_0017135C(1);
                     }
-                    func_002F8660(0);
+                    GetCop0(0);
                     ((char *)_mscd_D_00595F50)[0x20] = 0;
                     if (func_002EEE88((void *)_mscd_D_00595F50, (void *)dvd_hdd_copy_system_cnf_buff, 0x20) == 0) {
                         return 0;
                     }
                     for (;;) {
-                        if (func_002E1700(1) == 2) {
-                            if (func_002E1F00() == 1) {
+                        if (sceCdDiskReady(1) == 2) {
+                            if (sceCdStatus() == 1) {
                                 goto next_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
                             }
                             goto check_de25; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -522,10 +522,10 @@ int Sa_CdRead_task(int lbn, int size, void *buf, void *mode, int a4)
     wait2 = 450;
     for (;;) {
         for (i = 0; i < wait1; i++) {
-            if (func_002E1700(1) == 2) {
+            if (sceCdDiskReady(1) == 2) {
                 func_0015B350();
-                func_002F8660(0);
-                if (func_002E19C0(lbn, sectors, buf, mode) == 1) {
+                GetCop0(0);
+                if (sceCdRead(lbn, sectors, buf, mode) == 1) {
                     for (i = 0; i < wait2; i++) {
                         if (func_00163710() == 0) {
                             return 1;
@@ -540,7 +540,7 @@ int Sa_CdRead_task(int lbn, int size, void *buf, void *mode, int a4)
             D_0030DE28++;
             func_0017135C(1);
         }
-        func_002E1FB8();
+        sceCdBreak();
         D_0030DE24 = 2;
         func_0017135C(1);
         if (retry >= 3) {
@@ -553,7 +553,7 @@ int Sa_CdRead_task(int lbn, int size, void *buf, void *mode, int a4)
                 func_0017135C(1);
             }
             for (i = 0; i < 120; i++) {
-                if (func_002E11A0(1) == 0) {
+                if (sceCdSync(1) == 0) {
                     break;
                 }
                 func_0017135C(1);
@@ -575,10 +575,10 @@ int func_00163710(void)
     if (s == -1) {
         return 1;
     }
-    if (func_002E1700(1) != 2) {
+    if (sceCdDiskReady(1) != 2) {
         return -1;
     }
-    func_002E1FB8();
+    sceCdBreak();
     func_001631F0(D_00595F54, D_00595F58, D_00595F5C, D_0030DE20);
     return 1;
 }
@@ -693,21 +693,21 @@ void func_00163970(SysVt *cd, CdReadRequest *rec, int idx)
         s4 = len / 2048;
         if (s4 != 0 && len > 0) {
             Sa_CdRead_task(vrec->lsn, len, vrec->buffer.dst, &_mscd_D_0030DE18_v, vrec->file_type);
-            func_002F8660(0);
+            GetCop0(0);
             if (*(s8 *)vrec->buffer.dst == 0) {
                 aligned = s4 << 11;
 
                 func_002EEF1C(vrec->buffer.dst, vrec->buffer.dst + 5, aligned);
                 len -= aligned;
                 Sa_CdRead_task(vrec->lsn + s4, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
-                func_002F8660(0);
+                GetCop0(0);
                 func_002EEF1C(vrec->buffer.dst + aligned, (void *)D_00595F50, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             goto read_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
             Sa_CdRead_task(vrec->lsn, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
-            func_002F8660(0);
+            GetCop0(0);
             if (*(s8 *)D_00595F50 == 0) {
                 func_002EEF1C(vrec->buffer.dst, (u8 *)D_00595F50 + 5, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -722,14 +722,14 @@ void func_00163970(SysVt *cd, CdReadRequest *rec, int idx)
             Sa_CdRead_task(vrec->lsn + len / 2048, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
             goto copy_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        func_002F8660(0);
+        GetCop0(0);
     } else {
         Sa_CdRead_task(vrec->lsn, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
     copy_rem:
         {
             int rem0 = len & 0x7FF;
             int a2;
-            func_002F8660(0);
+            GetCop0(0);
             aligned = rem0;
             a2 = aligned;
             func_002EEF1C(vrec->buffer.dst + len - aligned, (void *)D_00595F50, a2);
@@ -796,7 +796,7 @@ void func_00163D40(SysVt *cd, CdReadRequest *rec, int idx)
                         }
                     }
                     if (cnt != 1) {
-                        while (func_002E1FB8() == 0) {
+                        while (sceCdBreak() == 0) {
                             func_0017135C(1);
                         }
                         break;
@@ -832,7 +832,7 @@ void func_00163EB0(void)
                 switch (rec->kind) {
                 case 0:
                     if (rec->cancel != 0) {
-                        while (func_002E1FB8() == 0) {
+                        while (sceCdBreak() == 0) {
                             func_0017135C(1);
                         }
                         rec->cancel = 0;
@@ -1220,77 +1220,77 @@ void CdEnvInit(int mode)
         int sec;
 
         if (D_0030DE44 != 0) {
-            while (func_002E11A0(1) != 0) {
+            while (sceCdSync(1) != 0) {
                 func_002D3FF0(0);
             }
             while (func_002E1C70() == 0) {
                 func_002D3FF0(0);
             }
         }
-        while (func_002E11A0(1) != 0) {
+        while (sceCdSync(1) != 0) {
             func_002D3FF0(0);
         }
-        switch (func_002E1DD0()) {
+        switch (sceCdGetDiskType()) {
         case 0x12:
         case 0x13:
             if (func_001663A0() == 0) {
                 _mscd_D_0030DDFE = 1;
-                fd = func_002FC4E0(D_0056BC38, 1);
+                fd = sceOpen(D_0056BC38, 1);
                 if (fd < 0) {
                     _mscd_yiAssert(1, D_0056BC48, D_0056BC50);
                     BREAK();
                 }
-                sz = func_002FC8E8(fd, 0, 2);
+                sz = sceLseek(fd, 0, 2);
                 func_0011C348(0x40);
                 D_0078E498.fat = user_malloc(sz, 10, (char *)D_0056BB20, 0x702);
-                func_002FC8E8(fd, 0, 0);
-                if (func_002FCB20(fd, (char *)D_0078E498.fat, sz) != sz) {
+                sceLseek(fd, 0, 0);
+                if (sceRead(fd, (char *)D_0078E498.fat, sz) != sz) {
                     BREAK();
                 }
-                func_002FC768(fd);
+                sceClose(fd);
 
-                fd = func_002FC4E0(D_0056BC78, 1);
+                fd = sceOpen(D_0056BC78, 1);
                 if (fd < 0) {
                     _mscd_yiAssert(1, D_0056BC48, D_0056BC88);
                     BREAK();
                 }
-                sz = func_002FC8E8(fd, 0, 2);
+                sz = sceLseek(fd, 0, 2);
                 func_0011C348(0x40);
                 D_0078E498.groupOffsets = user_malloc(sz, 10, (char *)D_0056BB20, 0x712);
-                func_002FC8E8(fd, 0, 0);
-                if (func_002FCB20(fd, (char *)D_0078E498.groupOffsets, sz) != sz) {
+                sceLseek(fd, 0, 0);
+                if (sceRead(fd, (char *)D_0078E498.groupOffsets, sz) != sz) {
                     BREAK();
                 }
-                func_002FC768(fd);
+                sceClose(fd);
 
-                fd = func_002FC4E0(D_0056BCB0, 1);
+                fd = sceOpen(D_0056BCB0, 1);
                 if (fd < 0) {
                     _mscd_yiAssert(1, D_0056BC48, D_0056BCC8);
                     BREAK();
                 }
-                sz = func_002FC8E8(fd, 0, 2);
+                sz = sceLseek(fd, 0, 2);
                 func_0011C348(0x40);
                 D_00595F68 = user_malloc(sz, 10, (char *)D_0056BB20, 0x722);
-                func_002FC8E8(fd, 0, 0);
-                if (func_002FCB20(fd, D_00595F68, sz) != sz) {
+                sceLseek(fd, 0, 0);
+                if (sceRead(fd, D_00595F68, sz) != sz) {
                     BREAK();
                 }
-                func_002FC768(fd);
+                sceClose(fd);
 
-                fd = func_002FC4E0(D_0056BCF0, 1);
+                fd = sceOpen(D_0056BCF0, 1);
                 if (fd < 0) {
                     _mscd_yiAssert(1, D_0056BC48, D_0056BD08);
                     BREAK();
                 }
-                sz = func_002FC8E8(fd, 0, 2);
+                sz = sceLseek(fd, 0, 2);
                 func_0011C348(0x40);
                 *(void **)((u8 *)&D_0057CB80 + 4) = user_malloc(sz, 10, (char *)D_0056BB20, 0x732);
-                func_002FC8E8(fd, 0, 0);
-                if (func_002FCB20(fd, *(void **)((u8 *)&D_0057CB80 + 4), sz) != sz) {
+                sceLseek(fd, 0, 0);
+                if (sceRead(fd, *(void **)((u8 *)&D_0057CB80 + 4), sz) != sz) {
                     BREAK();
                 }
-                func_002FC768(fd);
-                func_002F8660(0);
+                sceClose(fd);
+                GetCop0(0);
                 func_00166458();
             } else {
                 _mscd_yiAssert(1, D_0056BC48, D_0056BD30);
@@ -1314,7 +1314,7 @@ void CdEnvInit(int mode)
             while (func_001631F0(sec, sz, (int)D_0078E498.fat, &_mscd_D_0030DE18_v) == 0) {
                 do {
                     func_002D3FF0(0);
-                } while (func_002E1700(1) != 2);
+                } while (sceCdDiskReady(1) != 2);
             }
             while (func_00163710() != 0) {
                 func_002D3FF0(0);
@@ -1333,7 +1333,7 @@ void CdEnvInit(int mode)
             while (func_001631F0(sec, sz, (int)D_0078E498.groupOffsets, &_mscd_D_0030DE18_v) == 0) {
                 do {
                     func_002D3FF0(0);
-                } while (func_002E1700(1) != 2);
+                } while (sceCdDiskReady(1) != 2);
             }
             while (func_00163710() != 0) {
                 func_002D3FF0(0);
@@ -1354,7 +1354,7 @@ void CdEnvInit(int mode)
             while (func_001631F0(func_00163158(func_001626D8()), sz, (int)D_00595F68, &_mscd_D_0030DE18_v) == 0) {
                 do {
                     func_002D3FF0(0);
-                } while (func_002E1700(1) != 2);
+                } while (sceCdDiskReady(1) != 2);
             }
             while (func_00163710() != 0) {
                 func_002D3FF0(0);
@@ -1367,12 +1367,12 @@ void CdEnvInit(int mode)
             while (func_001631F0(func_00163158(func_00162618()), sz, *(int *)((u8 *)&D_0057CB80 + 4), &_mscd_D_0030DE18_v) == 0) {
                 do {
                     func_002D3FF0(0);
-                } while (func_002E1700(1) != 2);
+                } while (sceCdDiskReady(1) != 2);
             }
             while (func_00163710() != 0) {
                 func_002D3FF0(0);
             }
-            func_002F8660(0);
+            GetCop0(0);
             break;
         }
         }
@@ -1530,20 +1530,20 @@ void func_00165700(void *buf, int size)
     int fd;
 
     if (D_0030DE4C == 0) {
-        fd = func_002FC4E0(D_0056BD40, 0x602);
+        fd = sceOpen(D_0056BD40, 0x602);
         if (fd < 0) {
             return;
         }
-        func_002FC8E8(fd, 0, 0);
+        sceLseek(fd, 0, 0);
     } else {
-        fd = func_002FC4E0(D_0056BD40, 0x402);
+        fd = sceOpen(D_0056BD40, 0x402);
         if (fd < 0) {
             return;
         }
-        func_002FC8E8(fd, 0, 2);
+        sceLseek(fd, 0, 2);
     }
-    func_002FCD90(fd, buf, size);
-    func_002FC768(fd);
+    sceWrite(fd, buf, size);
+    sceClose(fd);
 }
 
 void func_001657C8(char *s, u8 v)
@@ -1658,8 +1658,8 @@ void func_00165A70(int on)
         D_0030DE4E = 0;
         D_0030DE4F = 1;
         func_00171568((void (*)(void))func_00165A38); /* DEBT(CAST): prototype of func_00171568 takes void (*)(void) */
-        func_002F8660(0);
-        func_002F8660(2);
+        GetCop0(0);
+        GetCop0(2);
     }
     D_0030DE4D = on;
 }
@@ -1669,8 +1669,8 @@ void func_00165B00(void) {
 
 void func_00165B08(void) {
     func_00171568(func_00165B00);
-    func_002F8660(0);
-    func_002F8660(2);
+    GetCop0(0);
+    GetCop0(2);
 }
 
 extern s32 _pw_D_0030DE48 __asm__("D_0030DE48.NON_MATCHING");
@@ -1693,7 +1693,7 @@ void printf_write(void)
             break;
         case 1:
             idx = _pw_D_0030DE48;
-            fd = func_002FC4E0(D_0056BD40, 0x602);
+            fd = sceOpen(D_0056BD40, 0x602);
             if (fd < 0) {
                 return;
             }
@@ -1701,12 +1701,12 @@ void printf_write(void)
                 s = _pw_D_00596070[idx];
                 len = func_002F0840(s);
                 if (len != 0) {
-                    func_002FCD90(fd, s, len);
+                    sceWrite(fd, s, len);
                 }
                 idx++;
                 idx &= 0x7F;
             }
-            func_002FC768(fd);
+            sceClose(fd);
             break;
         case 2:
             idx = _pw_D_0030DE48;
@@ -1778,16 +1778,16 @@ void func_00165DF0(int *src)
     int buf[12]; /* DEBT(PADDING): only the first two words are used */
 
     if (src != 0) {
-        while (func_002E0C98((struct CdFileInfo *)buf, (const u8 *)src[0]) == 0) {
+        while (sceCdSearchFile((struct CdFileInfo *)buf, (const u8 *)src[0]) == 0) {
             func_002D3FF0(1);
         }
         D_0030DE2C = buf[0];
-        while (func_002E0C98((struct CdFileInfo *)buf, (const u8 *)src[1]) == 0) {
+        while (sceCdSearchFile((struct CdFileInfo *)buf, (const u8 *)src[1]) == 0) {
             func_002D3FF0(1);
         }
         D_0030DE08[0] = buf[0];
         D_0030DE08[1] = buf[1];
-        while (func_002E0C98((struct CdFileInfo *)buf, (const u8 *)src[2]) == 0) {
+        while (sceCdSearchFile((struct CdFileInfo *)buf, (const u8 *)src[2]) == 0) {
             func_002D3FF0(1);
         }
         D_0030DE08[2] = buf[0];

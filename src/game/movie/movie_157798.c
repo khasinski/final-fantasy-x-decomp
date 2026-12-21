@@ -62,7 +62,7 @@ void func_00157808(void)
 void sa_cd_callback_init(int on)
 {
     func_00171648(on);
-    func_002E08F0(0x1E, D_0058FE70, sizeof(D_0058FE70));
+    sceCdInitEeCB(0x1E, D_0058FE70, sizeof(D_0058FE70));
     func_0015B830(func_0015B808);
     if (FFXIsPC() == 1) {
         if (on == 0) {
@@ -416,8 +416,8 @@ void func_00158410(void) {
             psm = (D_0058FE60->output16 == 0) ? 0 : mode;
             pkt = Sg_PacketGetPtr();
             func_00158200(pkt, D_0058FE64, D_0058FE60->wF714C, D_0058FE60->wF7150, D_0058FE60->width, D_0058FE60->height, psm);
-            func_002F8660(0);
-            func_002DBA28(ch, pkt);
+            GetCop0(0);
+            sceDmaSend(ch, pkt);
             func_002DA610(0, 0);
         }
     }

@@ -68,9 +68,9 @@ int func_001807A8(char *name) {
     n = 2;
     __builtin_memcpy(path, D_0056CD10, 7); /* strcpy(path, "host0:") with the literal kept in rodata */
     func_002F032C(path, name);
-    func_002F8660(0);
+    GetCop0(0);
     do {
-        fd = func_002FC4E0(path, 1);
+        fd = sceOpen(path, 1);
         if (fd >= 0) {
             break;
         }
@@ -82,20 +82,20 @@ int func_00180818(int fd, char *buf, int size) {
     int n;
 
     while (size > 0) {
-        n = func_002FCB20(fd, buf, size > 0x40000 ? 0x40000 : size);
+        n = sceRead(fd, buf, size > 0x40000 ? 0x40000 : size);
         if (n < 0) {
-            func_002FC768(fd);
+            sceClose(fd);
             func_002EF240(D_0056CD18);
             return -1;
         }
         size -= n;
         buf += n;
     }
-    func_002F8660(0);
+    GetCop0(0);
 }
 
 int func_001808C8(int a, int b, int c) {
-    return func_002FC8E8(a, b, c);
+    return sceLseek(a, b, c);
 }
 
 int func_001808E8(int a) {
@@ -108,7 +108,7 @@ int func_001808E8(int a) {
 
 void func_00180950(int a) {
     if (a >= 0) {
-        func_002FC768(a);
+        sceClose(a);
     }
 }
 

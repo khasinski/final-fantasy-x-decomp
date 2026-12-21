@@ -94,13 +94,13 @@ typedef struct SndReq { /* DEBT(NAME): request block built on the stack, 0x70 by
 } SndReq;
 
 extern int D_0078BC08; /* DEBT(NAME): copy of D_0078BC04/D_0078BC00 made before each sound command */
-int func_002DFEE0(int a, int b);
+int sceMcFormat(int a, int b);
 int func_002D9050(int port, u32 *type, u32 *free, u32 *format);
 
 float func_002D46B0(float a, float b, float c);
 void func_002D7430(u32 a, int *b, int *c);
 void func_002D7480(u32 a, int b, int c);
-int func_002DEEF0(void);
+int sceMcInit(void);
 void func_002D9118(void);
 int func_002EF240(char *fmt, ...);
 extern char D_00576350[];
@@ -127,8 +127,8 @@ typedef struct PadSlot {
 
 extern PadSlot D_0078BC90[2][4];
 void func_002F8C30(void *start, void *end);
-int func_002DEA08(int a, int b);
-int func_002DEAC0(int a, int b, int c);
+int scePadGetButtonMask(int a, int b);
+int scePadSetButtonInfo(int a, int b, int c);
 int func_002DC2D0(void);
 int func_002DC320(void);
 void func_002DC310(int a);
@@ -152,14 +152,14 @@ int func_002F8A20(int a);
 int func_002F8A30(int fd, long off, int whence);
 struct V7Stat;
 int func_002F8AF0(int fd, struct V7Stat *st);
-void func_002DF880(void);
-void func_002F8160(int a, void (*fn)(void), int b);
-void func_002F8300(void);
+void mcHearAlarm(void);
+void _DisableDmac(int a, void (*fn)(void), int b);
+void iReferThreadStatus(void);
 extern u32 *D_0078C028;
 extern u32 *D_0078C02C;
 extern u32 *D_0078C030;
 extern CdCallback D_0078D600;
-int func_002E11A0(int a);
+int sceCdSync(int a);
 int func_00300280(void); /* DEBT(TYPE): DI wrapper, returns the old status */
 void func_003002C8(void);
 
@@ -253,7 +253,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
 void func_002B3EA8(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
 int func_002B3ED0(OpPointFifo *fifo, const float *point, u16 parameter);
 
-/* String tables selected by func_002DE320 / func_002DE410. */
+/* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
 extern char *D_00566348[8];
 extern char *D_00566368[4];
 extern char D_00576B28;

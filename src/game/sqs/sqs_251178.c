@@ -17,7 +17,7 @@ int func_00251178(int cmd, int nowait)
 {
     int i;
 
-    while (func_002FB6B8(D_0069BF20) != 0) {
+    while (sceSifCheckStatRpc(D_0069BF20) != 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -31,7 +31,7 @@ void func_00251260(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *ef
 {
     int i;
 
-    while (func_002FB6B8(&D_0069BF48) != 0) {
+    while (sceSifCheckStatRpc(&D_0069BF48) != 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -114,7 +114,7 @@ int SqsIopCommandSend(void)
     int i;
     int size;
 
-    while (func_002FB6B8(D_0069BF20) != 0) {
+    while (sceSifCheckStatRpc(D_0069BF20) != 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -147,13 +147,13 @@ int func_00251720(int unused, const void *source, int iopAddress, int size)
 {
     int r;
 
-    func_002F8660(0);
+    GetCop0(0);
     D_0069BF00[0].eeAddress = (int)source;
     D_0069BF00[0].iopAddress = iopAddress;
     D_0069BF00[0].size = size;
     D_0069BF00[0].attributes.word = SIF_DMA_NORMAL;
     do {
-        r = func_002F87A0(D_0069BF00, 1);
+        r = isceSifDmaStat(D_0069BF00, 1);
     } while (r == 0);
     D_0069C8C0 = r;
     return r;
@@ -164,7 +164,7 @@ int func_002517A8(int a, int wait)
     int i;
     int r;
 
-    func_002F8660(0);
+    GetCop0(0);
     i = 1;
     do {
         if (i != 0) { /* no delay before the first poll */
@@ -173,7 +173,7 @@ int func_002517A8(int a, int wait)
             for (i = 0x10000; i != -1; i--) {
             }
         }
-        r = func_002F8780(D_0069C8C0);
+        r = _print(D_0069C8C0);
     } while (wait != 0 && r >= 0);
     return r;
 }
@@ -974,7 +974,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
         dst += half * (D_0069BFC8 / 2);
     }
     D_0069C8EC &= ~(1 << half);
-    func_002F8660(0);
+    GetCop0(0);
     if (a2 != 0) {
         s16 *out = D_0069CD80;
         func_00252D00((u8 *)a2, out);
@@ -1032,7 +1032,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
     if (n != 0) {
         int r;
         do {
-            r = func_002F87A0(D_0069BF00, n);
+            r = isceSifDmaStat(D_0069BF00, n);
         } while (r == 0);
         D_0069C8C0 = r;
     }
@@ -1082,7 +1082,7 @@ void func_00253628(int a, int b)
             D_0069BF78 |= 1;
             return;
         }
-        func_002F8660(0);
+        GetCop0(0);
         n = 0;
         p = D_0069BF00;
         if (a != 0) {
@@ -1103,7 +1103,7 @@ void func_00253628(int a, int b)
             p->attributes.word = SIF_DMA_NORMAL;
         }
         do {
-            r = func_002F87A0(D_0069BF00, n);
+            r = isceSifDmaStat(D_0069BF00, n);
         } while (r == 0);
         D_0069C8C0 = r;
     }
@@ -1122,7 +1122,7 @@ void func_00253788(int a, int b) {
     s32 r;
 
     if (a != 0) {
-        func_002F8660(0);
+        GetCop0(0);
         p = D_0069BF00;
         if (b > 0xA0000) {
             D_0069BF00[0].eeAddress = a;
@@ -1142,7 +1142,7 @@ void func_00253788(int a, int b) {
         }
         p->attributes.word = SIF_DMA_NORMAL;
         do {
-            r = func_002F87A0(D_0069BF00, n);
+            r = isceSifDmaStat(D_0069BF00, n);
         } while (r == 0);
         D_0069C8C0 = r;
     }
@@ -1190,7 +1190,7 @@ int func_00253988(int *out)
 {
     int i;
 
-    while (func_002FB6B8(D_0069BF20) != 0) {
+    while (sceSifCheckStatRpc(D_0069BF20) != 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -1358,10 +1358,10 @@ int func_00253E98(int a)
     SifClientData *cd = D_0069BF20;
 
 retry:
-    if (func_002FB2F8(cd, 0x1000, 0) < 0) {
+    if (sceSifBindRpc(cd, 0x1000, 0) < 0) {
         return 0;
     }
-    if (func_002FB2F8(cd + 1, 0x1001, 0) < 0) {
+    if (sceSifBindRpc(cd + 1, 0x1001, 0) < 0) {
         return 0;
     }
     if (!(cd[0].serve != 0 && cd[1].serve != 0)) {
@@ -1369,7 +1369,7 @@ retry:
         }
         goto retry; /* DEBT(GOTO): structured if/loop likely original */
     }
-    func_002F8660(0);
+    GetCop0(0);
     D_0069BF74 = D_0069BF78 = 0;
     D_0069C8CC = 0;
     D_0069C8EC = 3;

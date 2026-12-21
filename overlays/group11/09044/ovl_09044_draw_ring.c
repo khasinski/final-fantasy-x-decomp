@@ -176,7 +176,7 @@ void func_01B06D28(Ring *ring, float matrix[4][4])
     setup[2].w[1] = 0;
     setup[2].d[1] = 0x42;
     func_002DA610(0, 0);
-    func_002DBA28(D_003F395C, (void *)((u32)setup | 0x80000000));
+    sceDmaSend(D_003F395C, (void *)((u32)setup | 0x80000000));
 
     work[0].d[0] = 0x70000000;
     work[1].d[0] = 0x2024400000008000ULL;

@@ -189,7 +189,7 @@ void func_00285CF0(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
         image = &((ParticleFadePacket *)D_006A3BCC)->image;
-        func_002DA928(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
         func_00282B88(key->gradient.startColor, key->gradient.endColor, packet->colors, w->value);
@@ -243,7 +243,7 @@ void func_00285EC8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
         image = &((ParticleFadePacket *)D_006A3BCC)->image;
-        func_002DA928(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
         func_00282B88(key->gradient.startColor, key->gradient.endColor, packet->colors, w->fade.value);
@@ -285,13 +285,13 @@ void func_00286150(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
         image = &((ParticleFadePacket *)D_006A3BCC)->image;
-        func_002DA928(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
         colors = packet->colors;
         func_00282B88(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
-            func_002F8660(0);
+            GetCop0(0);
             func_002DAC50(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
@@ -328,13 +328,13 @@ void func_00286368(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
         image = &((ParticleFadePacket *)D_006A3BCC)->image;
-        func_002DA928(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
         colors = packet->colors;
         func_00282B88(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
-            func_002F8660(0);
+            GetCop0(0);
             func_002DAC50(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);

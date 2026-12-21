@@ -17,7 +17,7 @@ int ovl_09147_09d8(void)
     }
     if (g_ovl_flag == 0) {
         int one = 1;
-        func_001CDC58(g_ovl_id, one);
+        MsEffectReady(g_ovl_id, one);
         g_ovl_flag = one;
     }
     if (func_001CDAF8(g_ovl_id) <= 0) {

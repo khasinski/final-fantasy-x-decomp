@@ -103,8 +103,8 @@ void func_0019F4A0(Tim2Img *t, int bp, int bw) {
     Tim2Pic *pic = &t->pic;
     u8 li[0x60];
 
-    func_002DA928(li, bp, bw, t->texType, 0, 0, pic->width, pic->height);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(li, bp, bw, t->texType, 0, 0, pic->width, pic->height);
+    GetCop0(0);
     func_002DAC50(li, t->image);
     func_002DA610(0, 0);
 }
@@ -118,8 +118,8 @@ void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int d
 
     buf = _rcCalloc(1, bw8 * bh2, D_0056DDB8, 162);
     func_0019F658(t, buf, x, y, w, h);
-    func_002DA928(li, bp, bw, t->texType, dx, dy, bw8, bh2);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(li, bp, bw, t->texType, dx, dy, bw8, bh2);
+    GetCop0(0);
     func_002DAC50(li, buf);
     func_002DA610(0, 0);
     func_0018FC10(buf);
@@ -148,16 +148,16 @@ void func_0019F6F8(Tim2Img *t, int bp) {
     Tim2Pic *pic = &t->pic;
 
     if (pic->clutColors == 0x100) {
-        func_002DA928(li, (short)bp, 1, 0, 0, 0, 0x10, pic->clutColors / 16);
-        func_002F8660(0);
+        sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, pic->clutColors / 16);
+        GetCop0(0);
         func_002DAC50(li, t->clut);
         func_002DA610(0, 0);
     } else if (pic->clutColors == 0x10) {
         func_002EF0D0(buf, 0, 0x400);
         *(Tim2Clut8 *)&buf[0] = ((Tim2Clut8 *)t->clut)[0];
         *(Tim2Clut8 *)&buf[0x40] = ((Tim2Clut8 *)t->clut)[1];
-        func_002DA928(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
-        func_002F8660(0);
+        sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
+        GetCop0(0);
         func_002DAC50(li, buf);
         func_002DA610(0, 0);
     }

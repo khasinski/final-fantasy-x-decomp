@@ -86,9 +86,9 @@ void func_0019A2E0(W3Img *img)
     p->tag.addr = (u32)func_0019A3F0(img, img->pendingFrame);
     p->tag.pad = 0;
     ch = func_002DB6D8(2);
-    func_002F8660(0);
-    func_002DBA28(ch, D_00303550);
-    func_002DBF78(ch, 0, 0);
+    GetCop0(0);
+    sceDmaSend(ch, D_00303550);
+    sceDmaSync(ch, 0, 0);
 }
 
 void *func_0019A3F0(W3Img *img, int n)

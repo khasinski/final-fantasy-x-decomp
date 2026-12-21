@@ -573,7 +573,7 @@ void func_0018C6D8(void *dst_p, void *src_p, int n, float gamma)
         *lut = f + (sqrtf(f) - f) * (-gamma);
         lut += 4;
     }
-    func_002F8660(0);
+    GetCop0(0);
     SYNC();
     SYNC_P();
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"

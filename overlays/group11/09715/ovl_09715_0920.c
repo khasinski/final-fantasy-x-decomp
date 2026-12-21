@@ -34,7 +34,7 @@ void ovl_09715_0920(void *arg0, void *arg1)
     p++;
     p->d[0] = 0x0000008000000044ULL;
     p->d[1] = 0x42ULL;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     p = (SprQword *)0x70000000;
@@ -59,7 +59,7 @@ void ovl_09715_0920(void *arg0, void *arg1)
     p->w[1] = 0x8CF8;
     p->w[2] = 0;
     p->w[3] = 0;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     p = (SprQword *)0x70000000;
@@ -72,7 +72,7 @@ void ovl_09715_0920(void *arg0, void *arg1)
     p++;
     p->d[0] = D_006F2D40.d[0];
     p->d[1] = 0x47ULL;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     fn_ovl_3a88(g_ovl_mgr, g_ovl_ptr_6b94);

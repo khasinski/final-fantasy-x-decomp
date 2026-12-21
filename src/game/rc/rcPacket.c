@@ -62,9 +62,9 @@ int func_0018FDD0(R2Pkt *b)
 void func_0018FE28(R2Pkt *b) {
     DmaChannel *p = func_002DB6D8(2);
 
-    func_002F8660(0);
-    func_002DBA28(p, b->base);
-    func_002DBF78(p, 0, 0);
+    GetCop0(0);
+    sceDmaSend(p, b->base);
+    sceDmaSync(p, 0, 0);
 }
 
 void func_0018FE80(R2Pkt *pkt, float *col, float cx, float cy, float w, float h)

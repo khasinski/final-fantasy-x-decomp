@@ -68,7 +68,7 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
     p->d[0] = (u64)x0 | ((u64)x1 << 16) | ((u64)y0 << 32) | ((u64)y1 << 48);
     p->d[1] = 0x40ULL;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     idx = r->pos >> 16;
@@ -116,7 +116,7 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
     p->d[0] = D_006F2CE0[10];
     p->d[1] = 0x40ULL;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     func_01B03068(x, y);

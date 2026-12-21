@@ -16,9 +16,9 @@ void func_01B04490(void)
         s0->drawTask = 0;
     }
     h = func_01B053A8(-1);
-    func_0010D380(h, -1, -1);
-    func_0010D3A8(h, -1, -1);
+    Ch_TextureSetImageBase(h, -1, -1);
+    Ch_TextureSetClutBase(h, -1, -1);
     h = func_01B053A8(1);
-    func_0010D380(h, -1, -1);
-    func_0010D3A8(h, -1, -1);
+    Ch_TextureSetImageBase(h, -1, -1);
+    Ch_TextureSetClutBase(h, -1, -1);
 }

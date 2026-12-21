@@ -790,7 +790,7 @@ float func_002EC870(float arg_a, float arg_b)
     return func_002EC498(func_002EC638(&a, &b, &tmp));
 }
 
-float func_002EC8C8(float arg_a, float arg_b)
+float fpsub(float arg_a, float arg_b)
 {
     fp_number_sf a;
     fp_number_sf b;
@@ -1023,7 +1023,7 @@ int func_002ECDA0(float arg_a, float arg_b)
     return func_002ECC88(&a, &b);
 }
 
-float func_002ECDF0(int arg_a)
+float sitofp(int arg_a)
 {
     fp_number_sf in;
 
@@ -1049,7 +1049,7 @@ float func_002ECDF0(int arg_a)
     return func_002EC498(&in);
 }
 
-int func_002ECEA8(float arg_a)
+int fptosi(float arg_a)
 {
     fp_number_sf a;
     float au;

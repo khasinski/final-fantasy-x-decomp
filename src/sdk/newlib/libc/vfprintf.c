@@ -64,7 +64,7 @@ int func_002F7478(double x);
 int func_002E7E60(double x);
 char *func_002F37E0(W11Reent *data, double value, int ndigits, int flags, char *sign, int *decpt, int ch, int *length);
 int func_002F3990(char *p0, int exp, int fmtch);
-u32 *func_002F6330(void);
+u32 *localeconv(void);
 int func_002F63B8(W11Reent *r, int *pwc, const char *s, int n, int *state);
 int func_002F0840(const char *s);
 
@@ -138,7 +138,7 @@ int func_002F22C8(W11Reent *data, W11File *fp, const char *fmt0, void *ap)
     int prec;
     char sign;
     int wc;
-    char *decimal_point = *(char **)func_002F6330();
+    char *decimal_point = *(char **)localeconv();
     char softsign;
     double _double;
     int expt;

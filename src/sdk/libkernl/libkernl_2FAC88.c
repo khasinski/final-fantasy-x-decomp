@@ -1,12 +1,12 @@
 /* tu_371 0x2fac88-0x2fbbe8: medium; unk_2FAC88 (config/tu_map.tsv) */
-#define func_002FAE28 _hdr_func_002FAE28
+#define sceSifExitRpc _hdr_sceSifExitRpc
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 #include "ffx/sif_rpc.h"
-#undef func_002FAE28
+#undef sceSifExitRpc
 
 enum {
     SIF_RPC_END = 0x80000008,
@@ -20,13 +20,13 @@ extern int D_00568DF0;
 extern SifRpcPkt D_00792540[SIF_RPC_PACKET_COUNT];
 extern SifRpcPkt D_00792D40[SIF_RPC_PACKET_COUNT];
 extern SifRpcPkt D_00793540[SIF_RPC_PACKET_COUNT];
-void func_002F87E0(u32, int);
-void func_002FAF88(void *packet, void *context);
-void func_002FB040(void *packet, void *context);
-void func_002FB248(void *packet, void *context);
-void func_002FB438(void *packet, void *context);
+void isceSifSetDChain(u32, int);
+void _request_end(void *packet, void *context);
+void _request_rdata(void *packet, void *context);
+void _request_bind(void *packet, void *context);
+void _request_call(void *packet, void *context);
 
-void func_002FAC88(int unused) {
+void sceSifInitRpc(int unused) {
     func_00300280();
     if (D_00568DF0 != 0) {
         func_003002C8();
@@ -46,27 +46,27 @@ void func_002FAC88(int unused) {
     D_00793D40.client_table_len = SIF_RPC_PACKET_COUNT;
     D_00793D40.rdata_table_idx = 0;
     D_00793D40.pid = 1;
-    func_002FA8A0(SIF_RPC_END, func_002FAF88, &D_00793D40);
-    func_002FA8A0(SIF_RPC_BIND, func_002FB248, &D_00793D40);
-    func_002FA8A0(SIF_RPC_CALL, func_002FB438, &D_00793D40);
-    func_002FA8A0(SIF_RPC_OTHER_DATA, func_002FB040, &D_00793D40);
+    func_002FA8A0(SIF_RPC_END, _request_end, &D_00793D40);
+    func_002FA8A0(SIF_RPC_BIND, _request_bind, &D_00793D40);
+    func_002FA8A0(SIF_RPC_CALL, _request_call, &D_00793D40);
+    func_002FA8A0(SIF_RPC_OTHER_DATA, _request_rdata, &D_00793D40);
     func_003002C8();
-    if (func_002F87F0(0x80000002) != 0) {
+    if (sceSifSetReg(0x80000002) != 0) {
         return;
     }
     (D_00792540 + 1)->header.opt = 1;
     func_002FAA30(SIF_CMD_INIT, D_00792540 + 1, sizeof(SifCmdHeader), 0, 0, 0);
     while (func_002FA570(0) == 0)
         ;
-    func_002F87E0(0x80000002, 1);
+    isceSifSetDChain(0x80000002, 1);
 }
 
-void func_002FAE28(void) {
+void sceSifExitRpc(void) {
     func_002FA838();
     D_00568DF0 = 0;
 }
 
-SifRpcPkt *func_002FAE50(SifRpcState *rd) {
+SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd) {
     SifRpcPkt *p;
     s32 i;
     s32 id;
@@ -93,12 +93,12 @@ SifRpcPkt *func_002FAE50(SifRpcState *rd) {
     return 0;
 }
 
-void func_002FAEF8(SifRpcPkt *pkt) {
+void _sceRpcFreePacket(SifRpcPkt *pkt) {
     pkt->rpc_id = 0;
     pkt->rec_id &= 0xFFFFFFFE;
 }
 
-SifRpcPkt *func_002FAF18(SifRpcState *rd) {
+SifRpcPkt *_sceRpcGetFPacket(SifRpcState *rd) {
     s32 index = rd->rdata_table_idx % rd->rdata_table_len;
     SifRpcPkt *pkt = &rd->rdata_table[index];
 
@@ -106,15 +106,15 @@ SifRpcPkt *func_002FAF18(SifRpcState *rd) {
     return pkt;
 }
 
-SifRpcPkt *func_002FAF48(SifRpcState *rd, int idx) {
+SifRpcPkt *_sceRpcGetFPacket2(SifRpcState *rd, int idx) {
     if (idx < 0 || idx >= rd->client_table_len) {
-        return func_002FAF18(rd);
+        return _sceRpcGetFPacket(rd);
     }
     return &rd->client_table[idx];
 }
 
 s32 func_002F8410(s32);
-void func_002FAF88(void *packet, void *context) {
+void _request_end(void *packet, void *context) {
     SifRpcPkt *pkt = packet;
     SifClientData *cd;
 
@@ -138,14 +138,14 @@ void func_002FAF88(void *packet, void *context) {
     if (cd->sema >= 0) {
         func_002F8410(cd->sema);
     }
-    func_002FAEF8(cd->pkt);
+    _sceRpcFreePacket(cd->pkt);
     cd->pkt = 0;
 }
 
-void func_002FB040(void *packet, void *context) {
+void _request_rdata(void *packet, void *context) {
     SifRpcPkt *req = packet;
     SifRpcState *rd = context;
-    SifRpcPkt *reply = func_002FAF18(rd);
+    SifRpcPkt *reply = _sceRpcGetFPacket(rd);
     SifRpcPkt *pkt_addr = req->pkt_addr;
     SifClientData *client = req->client;
 
@@ -156,11 +156,11 @@ void func_002FB040(void *packet, void *context) {
                   (u32)req->data.transfer.dst, req->data.transfer.size);
 }
 
-int func_002FB0A0(SifClientData *cd, void *src, void *dst, int size, int mode) {
+int sceSifGetOtherData(SifClientData *cd, void *src, void *dst, int size, int mode) {
     SifRpcPkt *pkt;
     SemaParam sema;
 
-    pkt = func_002FAE50(&D_00793D40);
+    pkt = _sceRpcGetPacket(&D_00793D40);
     if (pkt == 0) {
         return -1;
     }
@@ -180,29 +180,29 @@ int func_002FB0A0(SifClientData *cd, void *src, void *dst, int size, int mode) {
     if (!(mode & 1)) {
         sema.maxCount = 1;
         sema.initCount = 0;
-        cd->sema = func_002F83E0(&sema);
+        cd->sema = RFU063(&sema);
         if (cd->sema < 0) {
-            func_002FAEF8(pkt);
+            _sceRpcFreePacket(pkt);
             return -3;
         }
         if (func_002FAA30(SIF_RPC_OTHER_DATA, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
-            func_002FAEF8(pkt);
-            func_002F83F0(cd->sema);
+            _sceRpcFreePacket(pkt);
+            CreateSema(cd->sema);
             return -2;
         }
         func_002F8420(cd->sema);
-        func_002F83F0(cd->sema);
+        CreateSema(cd->sema);
         return 0;
     }
     cd->sema = -1;
     if (func_002FAA30(SIF_RPC_OTHER_DATA, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
-        func_002FAEF8(pkt);
+        _sceRpcFreePacket(pkt);
         return -2;
     }
     return 0;
 }
 
-SifServeData *func_002FB1F8(u32 command, SifRpcState *rd) {
+SifServeData *_search_svdata(u32 command, SifRpcState *rd) {
     SifQueueData *q;
     SifServeData *s;
 
@@ -216,10 +216,10 @@ SifServeData *func_002FB1F8(u32 command, SifRpcState *rd) {
     return 0;
 }
 
-void func_002FB248(void *packet, void *context) {
+void _request_bind(void *packet, void *context) {
     SifRpcPkt *pkt = packet;
     SifRpcState *rd = context;
-    SifRpcPkt *reply = func_002FAF18(rd);
+    SifRpcPkt *reply = _sceRpcGetFPacket(rd);
     SifRpcPkt *pkt_addr = pkt->pkt_addr;
     SifClientData *client = pkt->client;
     SifServeData *sd;
@@ -227,7 +227,7 @@ void func_002FB248(void *packet, void *context) {
     reply->client = client;
     reply->pkt_addr = pkt_addr;
     reply->data.bind.command = SIF_RPC_BIND;
-    sd = func_002FB1F8(pkt->data.bind.command, rd);
+    sd = _search_svdata(pkt->data.bind.command, rd);
     if (sd == 0) {
         reply->data.bind.server = 0;
         reply->data.bind.buff = 0;
@@ -240,13 +240,13 @@ void func_002FB248(void *packet, void *context) {
     func_002FAA70(SIF_RPC_END, reply, sizeof(*reply), 0, 0, 0);
 }
 
-int func_002FB2F8(SifClientData *cd, u32 sid, int mode) {
+int sceSifBindRpc(SifClientData *cd, u32 sid, int mode) {
     SifRpcPkt *pkt;
     SemaParam sema;
 
     cd->command = 0;
     cd->serve = 0;
-    pkt = func_002FAE50(&D_00793D40);
+    pkt = _sceRpcGetPacket(&D_00793D40);
     if (pkt == 0) {
         return -1;
     }
@@ -258,30 +258,30 @@ int func_002FB2F8(SifClientData *cd, u32 sid, int mode) {
     if (!(mode & 1)) {
         sema.maxCount = 1;
         sema.initCount = 0;
-        cd->sema = func_002F83E0(&sema);
+        cd->sema = RFU063(&sema);
         if (cd->sema < 0) {
-            func_002FAEF8(pkt);
+            _sceRpcFreePacket(pkt);
             return -3;
         }
         if (func_002FAA30(SIF_RPC_BIND, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
-            func_002FAEF8(pkt);
-            func_002F83F0(cd->sema);
+            _sceRpcFreePacket(pkt);
+            CreateSema(cd->sema);
             return -2;
         }
         func_002F8420(cd->sema);
-        func_002F83F0(cd->sema);
+        CreateSema(cd->sema);
         return 0;
     }
     cd->sema = -1;
     if (func_002FAA30(SIF_RPC_BIND, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
-        func_002FAEF8(pkt);
+        _sceRpcFreePacket(pkt);
         return -2;
     }
     return 0;
 }
 
 int func_002F9318(s32);
-void func_002FB438(void *packet, void *context) {
+void _request_call(void *packet, void *context) {
     SifRpcPkt *pkt = packet;
     SifServeData *sd = pkt->data.call.server;
     SifQueueData *q = sd->base;
@@ -312,7 +312,7 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     s32 rpc_id;
     void *serve;
 
-    pkt = func_002FAE50(&D_00793D40);
+    pkt = _sceRpcGetPacket(&D_00793D40);
     if (pkt == 0) {
         return -1;
     }
@@ -358,29 +358,29 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
         if (func_002FAA30(SIF_RPC_CALL, pkt, sizeof(*pkt), send, (int)cd->buff, ssize) != 0) {
             return 0;
         }
-        func_002FAEF8(pkt);
+        _sceRpcFreePacket(pkt);
         return -2;
     }
     sema.maxCount = 1;
     sema.initCount = 0;
-    cd->sema = func_002F83E0(&sema);
+    cd->sema = RFU063(&sema);
     if (cd->sema < 0) {
-        func_002FAEF8(pkt);
+        _sceRpcFreePacket(pkt);
         return -3;
     }
     pkt->data.call.rmode = 1;
     /* DEBT(CAST): a word load keeps the buffer address after the reply mode store. */
     if (func_002FAA30(SIF_RPC_CALL, pkt, sizeof(*pkt), send, *(s32 *)&cd->buff, ssize) == 0) {
-        func_002F83F0(cd->sema);
-        func_002FAEF8(pkt);
+        CreateSema(cd->sema);
+        _sceRpcFreePacket(pkt);
         return -2;
     }
     func_002F8420(cd->sema);
-    func_002F83F0(cd->sema);
+    CreateSema(cd->sema);
     return 0;
 }
 
-int func_002FB6B8(SifClientData *client)
+int sceSifCheckStatRpc(SifClientData *client)
 {
     SifRpcPkt *pkt = client->pkt;
 
@@ -390,7 +390,7 @@ int func_002FB6B8(SifClientData *client)
     return 1;
 }
 
-void func_002FB6F8(SifQueueData *queue, s32 key)
+void sceSifSetRpcQueue(SifQueueData *queue, s32 key)
 {
     SifQueueData *next;
     SifQueueData *cursor;
@@ -425,7 +425,7 @@ void func_002FB6F8(SifQueueData *queue, s32 key)
     func_003002C8();
 }
 
-void func_002FB790(SifServeData *server, u32 command,
+void sceSifRegisterRpc(SifServeData *server, u32 command,
     SifRpcHandler func, void *buffer,
     SifRpcHandler cfunc, void *cbuffer, SifQueueData *queue)
 {
@@ -462,7 +462,7 @@ void func_002FB790(SifServeData *server, u32 command,
     func_003002C8();
 }
 
-SifServeData *func_002FB860(SifServeData *sd, SifQueueData *qd)
+SifServeData *sceSifRemoveRpc(SifServeData *sd, SifQueueData *qd)
 {
     SifServeData *s;
 
@@ -483,7 +483,7 @@ SifServeData *func_002FB860(SifServeData *sd, SifQueueData *qd)
     return s;
 }
 
-SifQueueData *func_002FB8F8(SifQueueData *qd)
+SifQueueData *sceSifRemoveRpcQueue(SifQueueData *qd)
 {
     SifQueueData *q;
 
@@ -504,7 +504,7 @@ SifQueueData *func_002FB8F8(SifQueueData *qd)
     return q;
 }
 
-SifServeData *func_002FB988(SifQueueData *qd)
+SifServeData *sceSifGetNextRequest(SifQueueData *qd)
 {
     SifServeData *sd;
 
@@ -520,7 +520,7 @@ SifServeData *func_002FB988(SifQueueData *qd)
     return sd;
 }
 
-void func_002FB9E0(SifServeData *sd) {
+void sceSifExecRequest(SifServeData *sd) {
     SifRpcPkt *pkt;
     int rsize;
     void *ret;
@@ -542,9 +542,9 @@ void func_002FB9E0(SifServeData *sd) {
     }
     func_00300280();
     if (sd->rid & 4) {
-        pkt = func_002FAF48(&D_00793D40, (sd->rid >> 16) & 0xFFFF);
+        pkt = _sceRpcGetFPacket2(&D_00793D40, (sd->rid >> 16) & 0xFFFF);
     } else {
-        pkt = func_002FAF18(&D_00793D40);
+        pkt = _sceRpcGetFPacket(&D_00793D40);
     }
     CALL_func_003002C8_INT();
     {
@@ -573,7 +573,7 @@ void func_002FB9E0(SifServeData *sd) {
     dmat[ndma].attributes.word = SIF_DMA_NORMAL;
     ndma++;
     do {
-        if ((id = func_002F87A0(dmat, ndma)) != 0) {
+        if ((id = isceSifDmaStat(dmat, ndma)) != 0) {
             break;
         }
         i = 0x100000;
@@ -582,14 +582,14 @@ void func_002FB9E0(SifServeData *sd) {
     } while (id == 0);
 }
 
-void func_002FBBA8(SifQueueData *qd)
+void sceSifRpcLoop(SifQueueData *qd)
 {
     SifServeData *sd;
 
     while (1) {
-        while ((sd = func_002FB988(qd)) != 0) {
-            func_002FB9E0(sd);
+        while ((sd = sceSifGetNextRequest(qd)) != 0) {
+            sceSifExecRequest(sd);
         }
-        func_002F8300();
+        iReferThreadStatus();
     }
 }

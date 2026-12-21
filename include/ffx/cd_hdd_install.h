@@ -48,9 +48,9 @@ extern int D_0030DE08[4];
 extern s8 D_0030DE68[8];
 extern s8 D_0030DE78[8];
 
-int func_002FCD90(int fd, void *buf, int size);
+int sceWrite(int fd, void *buf, int size);
 struct CdFileInfo;
-int func_002E0C98(struct CdFileInfo *fp, const u8 *name);
+int sceCdSearchFile(struct CdFileInfo *fp, const u8 *name);
 
 void func_00165828(char *fmt, va_list ap);
 void func_00165A38(char *fmt, ...);
@@ -157,7 +157,7 @@ int func_001AC0B8(int h, int which);
 void func_001608D0(void);
 void MsCameraSetSpline(int h, int which, ScriptSpline *var, float x, float y, int n);
 void func_00171648(int on);
-int func_002E08F0(int id, void *buf, int size);
+int sceCdInitEeCB(int id, void *buf, int size);
 extern u8 D_0058FE70[0x2000];
 void func_0015B808(int a);
 void CdEnvInit(int a);

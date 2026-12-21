@@ -48,7 +48,7 @@ s32 func_01B01D00(void) {
     D_01B009E0[2] = D_01B00798;
     D_01B009E0[3] = 1.0f;
     func_01B011D8(D_01B009F0);
-    func_00110830(D_01B006A8, D_01B009F0);
+    Ch_SetOrgMatrix(D_01B006A8, D_01B009F0);
     func_01B03858(D_01B00BB8);
     func_01B035D0(D_01B00A40, 5.0f);
     func_01B035D0(D_01B00A70, 5.0f);

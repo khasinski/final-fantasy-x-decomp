@@ -68,7 +68,7 @@ void func_01B01780(P8Task *task)
         r = 0;
     }
     if (r == 1 && w->ready == 1) {
-        func_001CDDD8(D_01B080D0);
+        MsEffectTerminate(D_01B080D0);
     }
 }
 

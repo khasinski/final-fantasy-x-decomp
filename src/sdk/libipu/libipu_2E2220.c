@@ -34,7 +34,7 @@ typedef struct {
     u32 ctrl;
 } IpuDmaEnv;
 
-void func_002E22F0(IpuDmaEnv *env)
+void sceIpuStopDMA(IpuDmaEnv *env)
 {
     func_002E2288(1);
     env->d9_madr = *(volatile u32 *)0x1000B410; /* volatile: DMA D4_MADR (toIPU) (HW MMIO) */
@@ -51,7 +51,7 @@ void func_002E22F0(IpuDmaEnv *env)
     env->ctrl = *(volatile u32 *)0x10002010; /* volatile: IPU_CTRL (HW MMIO) */
 }
 
-void func_002E23D8(IpuDmaEnv *env)
+void sceIpuRestartDMA(IpuDmaEnv *env)
 {
     u32 bp = env->bp;
     u32 ifc = (bp >> 8) & 0xF;
@@ -79,7 +79,7 @@ void func_002E23D8(IpuDmaEnv *env)
     }
 }
 
-u32 func_002E2528(int mode)
+u32 sceIpuSync(int mode)
 {
     u32 ret = 0;
 

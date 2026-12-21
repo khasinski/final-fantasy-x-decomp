@@ -32,5 +32,5 @@ void SHARED_FN(void *a0, u_long128 *pts, int n)
     }
     SHARED_S9();
     func_002DCE38(mtx, D_006A3A70, D_006A3970);
-    func_002B33F8(pts, a0, n, mtx, SHARED_S10);
+    op_spline_draw_path3(pts, a0, n, mtx, SHARED_S10);
 }

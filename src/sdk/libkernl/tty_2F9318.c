@@ -3,19 +3,19 @@
 #include "vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
-#define func_002F98E8 func_002F98E8_orig
+#define sceTtyWrite sceTtyWrite_orig
 #define func_002F9C00 func_002F9C00_orig
 #include "ffx/platform_libc_ext.h"
-#undef func_002F98E8
+#undef sceTtyWrite
 #undef func_002F9C00
-int func_002F98E8(const char *src, int len);
+int sceTtyWrite(const char *src, int len);
 void func_002F9C00(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
 /* Legacy syscall wrappers defined in tty.c. */
-void func_002F8320(void);
-void func_002F8360(void);
+void WakeupThread(void);
+void SuspendThread(void);
 
 int func_002F9318(int c)
 {
@@ -26,7 +26,7 @@ int func_002F9318(int c)
     __asm__ volatile("syscall 0" : "=r"(r) : "r"(c) : "$3", "memory");
     t = r;
     if (t != c) {
-        return ((int (*)(int))func_002F8320)(c);
+        return ((int (*)(int))WakeupThread)(c);
     }
     if ((u32)t >= 0x100 || D_00568DE0 == 0) {
         return -1;
@@ -63,7 +63,7 @@ int func_002F9430(int c)
     __asm__ volatile("syscall 0" : "=r"(r) : "r"(c) : "$3", "memory");
     t = r;
     if (t != c) {
-        return ((int (*)(int))func_002F8360)(c);
+        return ((int (*)(int))SuspendThread)(c);
     }
     if ((u32)t >= 0x100 || D_00568DE0 == 0) {
         return -1;
@@ -84,12 +84,12 @@ int func_002F94C8(u16 a, int b, int c)
     req.w4 = b;
     req.w8 = c;
     req.wC = (int)D_00791E40 | 0x20000000;
-    return func_002F8810(1, &req);
+    return ExecOSD(1, &req);
 }
 
 int func_002F9510(int a)
 {
-    return func_002F8810(2, &a);
+    return ExecOSD(2, &a);
 }
 
 int func_002F9538(int a, s8 b)
@@ -98,12 +98,12 @@ int func_002F9538(int a, s8 b)
 
     args.a = a;
     args.b = b;
-    return func_002F8810(3, &args);
+    return ExecOSD(3, &args);
 }
 
 int func_002F9568(int a)
 {
-    return func_002F8810(4, &a);
+    return ExecOSD(4, &a);
 }
 
 int func_002F9590(int a, int b, u16 c)
@@ -113,7 +113,7 @@ int func_002F9590(int a, int b, u16 c)
     args.a = a;
     args.b = b;
     args.c = c;
-    return func_002F8810(-5, &args);
+    return ExecOSD(-5, &args);
 }
 
 int func_002F95C8(int a, int b, u16 c)
@@ -123,7 +123,7 @@ int func_002F95C8(int a, int b, u16 c)
     args.a = a;
     args.b = b;
     args.c = c;
-    return func_002F8810(-6, &args);
+    return ExecOSD(-6, &args);
 }
 
 int func_002F9600(int a, s8 b)
@@ -132,25 +132,25 @@ int func_002F9600(int a, s8 b)
 
     args.a = a;
     args.b = b;
-    return func_002F8810(-7, &args);
+    return ExecOSD(-7, &args);
 }
 
 int func_002F9630(int a)
 {
-    return func_002F8810(-8, &a);
+    return ExecOSD(-8, &a);
 }
 
 int func_002F9658(int a)
 {
-    return func_002F8810(-9, &a);
+    return ExecOSD(-9, &a);
 }
 
 int func_002F9680(int a)
 {
-    return func_002F8810(0x10, &a);
+    return ExecOSD(0x10, &a);
 }
 
-W11Ring *func_002F96A8(int size)
+W11Ring *QueueInit(int size)
 {
     W11Ring *q = &D_00791E80;
 
@@ -161,7 +161,7 @@ W11Ring *func_002F96A8(int size)
     return q;
 }
 
-void func_002F96D0(W11Ring *q)
+void QueuePeekWriteDone(W11Ring *q)
 {
     q->count++;
     q->wr++;
@@ -170,7 +170,7 @@ void func_002F96D0(W11Ring *q)
     }
 }
 
-void func_002F9710(W11Ring *q)
+void QueuePeekReadDone(W11Ring *q)
 {
     q->count--;
     q->rd++;
@@ -180,10 +180,10 @@ void func_002F9710(W11Ring *q)
 }
 
 typedef struct TtyState {
-    volatile int sid; /* volatile: shared with SIF/TTY IRQ callback func_002F9750 */
-    volatile int tx_rem; /* volatile: updated by SIF/TTY IRQ callback func_002F9750 */
-    volatile int rx_pos; /* volatile: updated by SIF/TTY IRQ callback func_002F9750 */
-    volatile int busy; /* volatile: cleared by SIF/TTY IRQ callback func_002F9750 */
+    volatile int sid; /* volatile: shared with SIF/TTY IRQ callback sceTtyHandler */
+    volatile int tx_rem; /* volatile: updated by SIF/TTY IRQ callback sceTtyHandler */
+    volatile int rx_pos; /* volatile: updated by SIF/TTY IRQ callback sceTtyHandler */
+    volatile int busy; /* volatile: cleared by SIF/TTY IRQ callback sceTtyHandler */
     u8 *tx_ptr;
     u8 *rx_buf;
     W11Ring *ring;
@@ -196,7 +196,7 @@ extern char D_00578B78[];
 
 int func_002FA4A8(const char *fmt, ...);
 
-void func_002F9750(int type, int len, TtyState *st)
+void sceTtyHandler(int type, int len, TtyState *st)
 {
     int r;
 
@@ -216,7 +216,7 @@ void func_002F9750(int type, int len, TtyState *st)
             u8 *buf = st->rx_buf;
             for (len = 12; len < *(u16 *)buf; len++) {
                 *st->ring->wr = st->rx_buf[len];
-                func_002F96D0(st->ring);
+                QueuePeekWriteDone(st->ring);
             }
             st->rx_pos = 0;
         }
@@ -244,7 +244,7 @@ extern TtyState D_00791F90;
 extern u8 D_00791FC0[];
 extern u8 D_00792100[];
 
-int func_002F98E8(const char *src, int len)
+int sceTtyWrite(const char *src, int len)
 {
     TtyState *st = &D_00791F90;
     int out = 0;
@@ -289,7 +289,7 @@ int func_002F98E8(const char *src, int len)
     return sent;
 }
 
-int func_002F9A38(void *buf, int n)
+int sceTtyRead(void *buf, int n)
 {
     char *dst = buf;
     int i;
@@ -306,7 +306,7 @@ int func_002F9A38(void *buf, int n)
             }
         }
         dst[i] = *D_00791F90.ring->rd;
-        func_002F9710(D_00791F90.ring);
+        QueuePeekReadDone(D_00791F90.ring);
         if (dst[i] == '\n' || dst[i] == '\r') {
             return i + 1;
         }
@@ -318,12 +318,12 @@ extern int D_00568DE4;
 extern char D_00792240[];
 
 
-int func_002F9B08(void)
+int sceTtyInit(void)
 {
     u8 *pkt;
 
-    func_002F8660(0);
-    D_00791F90.sid = func_002F94C8(0x210, (int)&D_00791F90, (int)func_002F9750);
+    GetCop0(0);
+    D_00791F90.sid = func_002F94C8(0x210, (int)&D_00791F90, (int)sceTtyHandler);
     if (D_00791F90.sid < 0) {
         return 0;
     }
@@ -338,7 +338,7 @@ int func_002F9B08(void)
     pkt[7] = 'H';
     *(u16 *)(pkt + 2) = 0;
     *(u32 *)(pkt + 8) = 0;
-    D_00791F90.ring = (W11Ring *)func_002F96A8(0x100);
+    D_00791F90.ring = (W11Ring *)QueueInit(0x100);
     return 1;
 }
 
@@ -734,13 +734,13 @@ extern int D_007922C0[];        /* send buffer */
 extern int D_00792340[];        /* acknowledge buffer */
 extern SifCmdAddress D_00792380;        /* init packet */
 extern SifCmdSlot D_007923C0[]; /* system handler table */
-void func_002F87C0(void);
-int func_002F80F0(int ch, void *handler, int next);
+void isceSifSetDma(void);
+int RemoveIntcHandler(int ch, void *handler, int next);
 int func_002F8F40(int ch);
 /* DEBT(TYPE): declared here with the SDK routine's return value; other units declare it void. The return value is
  * not used, but the declaration matters: a call that returns a value sets $v0, and the compiler then keeps the next
  * temporary out of $v0. Declared void, $v0 and $v1 come out exchanged after the second call. */
-int func_002F87E0(u32 reg, u32 val);
+int isceSifSetDChain(u32 reg, u32 val);
 int func_002FAAB0(void);
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
@@ -779,26 +779,26 @@ void func_002FA5B8(void)
     D_007923C0[1].fn = func_002FA540;
     D_007923C0[1].data = &D_00792398;
     func_003002C8();
-    func_002F8660(0);
+    GetCop0(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) { /* volatile: DMA D_STAT (HW MMIO) */
         *(volatile u32 *)0x1000E010 = 0x20; /* volatile: DMA D_STAT (HW MMIO) */
     }
     if ((*(volatile u32 *)0x1000C000 & 0x100) == 0) { /* volatile: DMA D5_CHCR (SIF0) (HW MMIO) */
-        func_002F87C0();
+        isceSifSetDma();
     }
-    D_00792394 = func_002F80F0(5, func_002FAAB0, 0);
+    D_00792394 = RemoveIntcHandler(5, func_002FAAB0, 0);
     func_002F8F40(5);
-    D_00792398.iopbuf = func_002F87F0(0x80000000);
+    D_00792398.iopbuf = sceSifSetReg(0x80000000);
     if (D_00792398.iopbuf != 0) {
         D_00792380.address = (int)D_007922C0;
         func_002FAA30(SIF_CMD_CHANGE_ADDR, &D_00792380, sizeof(D_00792380), 0, 0, 0);
         return;
     }
-    while ((func_002F87F0(4) & 0x20000) == 0) {
+    while ((sceSifSetReg(4) & 0x20000) == 0) {
     }
-    D_00792398.iopbuf = func_002F87F0(2);
-    func_002F87E0(0x80000000, D_00792398.iopbuf);
-    func_002F87E0(0x80000001, (u32)&D_00792398);
+    D_00792398.iopbuf = sceSifSetReg(2);
+    isceSifSetDChain(0x80000000, D_00792398.iopbuf);
+    isceSifSetDChain(0x80000001, (u32)&D_00792398);
     D_00792380.address = (int)D_007922C0;
     D_00792380.header.opt = 0;
     func_002FAA30(SIF_CMD_INIT, &D_00792380, sizeof(D_00792380), 0, 0, 0);
@@ -807,7 +807,7 @@ void func_002FA5B8(void)
 void func_002FA838(void)
 {
     func_002F8ED8(5);
-    func_002F8110(5, D_00792394);
+    AddDmacHandler2(5, D_00792394);
     D_00568DEC = 0;
 }
 
@@ -926,9 +926,9 @@ int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *so
     count++;
     func_002FABD8(packet, packetSize);
     if (flags & 1) {
-        return func_002F87B0(dmat, count);
+        return sceSifSetDma(dmat, count);
     }
-    return func_002F87A0(dmat, count);
+    return isceSifDmaStat(dmat, count);
 }
 
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
@@ -965,7 +965,7 @@ int func_002FAAB0(void)
     for (i = 0; i < n; i++) {
         packet[i] = *p++;
     }
-    func_002F87D0();
+    sceSifSetDChain();
     header = (volatile SifCmdHeader *)packet; /* volatile: SIF DMA command packet */
     if ((int)header->cid < 0) {
         n = header->cid & 0x7FFFFFFF;

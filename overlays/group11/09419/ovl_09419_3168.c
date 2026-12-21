@@ -66,7 +66,7 @@ int func_01B03168(void)
         func_01B03F30(&D_01B01280);
         func_01B03F30(&D_01B01390);
         func_01B03408(D_01B04288, D_01B01058);
-        func_001CDDD8(D_01B007D8);
+        MsEffectTerminate(D_01B007D8);
         return 1;
     }
     D_01B01058++;

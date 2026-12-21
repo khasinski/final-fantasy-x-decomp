@@ -22,7 +22,7 @@ int ovl_09097_03f0(void)
         return 0;
     }
     if (g_53f4 == 0) {
-        func_001CDC58(g_53f0, 0);
+        MsEffectReady(g_53f0, 0);
         g_53f4 = 1;
     }
     if (func_001CDAF8(g_53f0) <= 0) {

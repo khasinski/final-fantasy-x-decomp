@@ -6,20 +6,20 @@
 #include "ffx/yi_snd_req.h"
 
 void Sg_MFIFOSync(void);
-void func_002F8660();
+void GetCop0();
 void func_00184EA0(s32 arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
     func_002DA610(0, 0);
     temp_2 = func_002DB6D8(2);
-    func_002DBF78(temp_2, 0, 0x100);
+    sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
     temp_2->chcr.bytes[0] |= 0x40;
     temp_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2);
-    func_002F8660(0);
-    func_002DBB00(temp_2, (void *)arg0, arg1);
+    GetCop0(0);
+    sceDmaSendN(temp_2, (void *)arg0, arg1);
     func_002DA610(0, 0);
 }
 

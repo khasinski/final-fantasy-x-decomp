@@ -12,10 +12,10 @@ int SHARED_FN(void)
     }
     if (SHARED_S2 == 0) {
         SHARED_S2 = 1;
-        func_001CDC58(SHARED_S3, 0);
+        MsEffectReady(SHARED_S3, 0);
     }
     if (SHARED_S4 == 0) {
-        if (func_001CDAF8(SHARED_S3) > 0) {
+        if (MsEffectMotionLevel(SHARED_S3) > 0) {
             return ++SHARED_S4;
         }
         return 1;

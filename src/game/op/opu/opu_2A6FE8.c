@@ -581,7 +581,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
         spr->setup.clamp.data = 0ULL;
         spr->setup.clamp.reg = 8ULL;
         func_002DA610(0, 0);
-        func_002DBA28(D_003F395C, DMA_SCRATCHPAD_CHAIN(&spr->setup));
+        sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(&spr->setup));
         func_002DA610(0, 0);
 
         spr->pieceTag.ul64[0] = 0xA02DC00000008001ULL;
@@ -2960,7 +2960,7 @@ void func_002AB3F8(EncRayWork *a0, float *a1)
     }
 }
 
-void func_002F8660(int);
+void GetCop0(int);
 
 void func_002AB678(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float *pos_arg, EncRayPacket *pkt)
 {
@@ -3057,8 +3057,8 @@ void func_002AB678(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float
         pkt->drawRegs = 0x412412ULL;
     }
     func_002DA610(0, 0);
-    func_002F8660(0);
-    func_002DBA28(D_003F395C, pkt);
+    GetCop0(0);
+    sceDmaSend(D_003F395C, pkt);
     func_002DA610(0, 0);
 }
 
@@ -3177,10 +3177,10 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                     ptr = Ch_TextureGetImagePtr(chr, i, &w, &h);
                     func_00120108(D_00575900, i, w * h);
                     func_002F0008(path, D_00575930, chrno, i);
-                    fd = func_002FC4E0(path, 0x602);
+                    fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
-                        func_002FCD90(fd, ptr, w * h);
-                        func_002FC768(fd);
+                        sceWrite(fd, ptr, w * h);
+                        sceClose(fd);
                     }
                 }
                 cnt = func_00117580(chr);
@@ -3193,10 +3193,10 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                     ptr = func_001175D8(chr, i, &nb);
                     func_00120108(D_005759A0, i, nb);
                     func_002F0008(path, D_005759C8, chrno, i);
-                    fd = func_002FC4E0(path, 0x602);
+                    fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
-                        func_002FCD90(fd, ptr, nb * 4);
-                        func_002FC768(fd);
+                        sceWrite(fd, ptr, nb * 4);
+                        sceClose(fd);
                     }
                 }
             }

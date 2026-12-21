@@ -89,8 +89,8 @@ int func_206C650(int a, struct S58FE54 *s); /* DEBT(NAME): target outside the ma
 int func_0015BBA8(struct S58FE54 *s);
 int func_0015B918(int n, u8 *buf, int *out, struct S58FE54 *s);
 void audioDma(s16 *buf, int n, struct S58FE54 *s);
-int func_002E1F00(void);
-int func_002E1700(int a);
+int sceCdStatus(void);
+int sceCdDiskReady(int a);
 void func_001631E0(u8 v);
 void func_0015B350(void);
 int movie_hdd_file_open(int i, u64 sector);
@@ -135,7 +135,7 @@ extern char D_0056BDC8[]; /* "hdd_unmount_in" */
 extern char D_0056BDD8[]; /* "hdd_unmount_out_ok" */
 extern char D_0056BDF0[]; /* "hdd_unmount_out_err" */
 extern s8 D_0030DE68[8];
-int func_002FE7D0(char *dev, char *path, int flag, void *arg, int len); /* mount */
+int sceMount(char *dev, char *path, int flag, void *arg, int len); /* mount */
 void func_001660C0(void);
 void func_001661A8(void);
 char *func_001672C0(void);
@@ -151,15 +151,15 @@ int func_0020D468(void);
 extern SaTaskGroup *D_0030D418;
 extern char D_0056BEA8[]; /* "hdd_format_check_in" */
 extern char D_0056BEC8[]; /* "hdd_format_check_out" */
-int func_002FEC98(char *dev, int cmd, void *arg, int arglen, void *buf, int buflen); /* devctl */
+int sceDevctl(char *dev, int cmd, void *arg, int arglen, void *buf, int buflen); /* devctl */
 void TkyiAssert(const char *msg);
 long func_002E9C38(long a, long b); /* as in s6.h: 64-bit divide */
 extern s64 D_00597978;
 extern s64 D_00597980;
 int func_002FDCC0(char *path); /* dopen */
-int func_002FDEF0(int fd, void *ent); /* dread */
-int func_002FDD88(int fd); /* dclose */
-/* DEBT(NAME): directory entry filled by func_002FDEF0 (iox_dirent_t-like) */
+int sceDread(int fd, void *ent); /* dread */
+int sceDclose(int fd); /* dclose */
+/* DEBT(NAME): directory entry filled by sceDread (iox_dirent_t-like) */
 typedef struct DirEnt {
     int w0;
     u8 pad4[4];

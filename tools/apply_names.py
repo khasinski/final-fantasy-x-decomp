@@ -9,7 +9,7 @@ usage: python3 -P tools/apply_names.py --plan                      candidates an
 A name is applied by a global, purely textual rename of the splat name (`func_XXXXXXXX`,
 `D_XXXXXXXX`) wherever it occurs, also inside longer identifiers (`CALL_func_X`, `q1_func_X`,
 `func_X_int` become `CALL_<name>`, `q1_<name>`, `<name>_int`) and strings (`__asm__("func_X")`):
-src/**/*.c, include/**, asm/**/*.s, build/ee_asm/**/*.s, the config files in CONFIG below; the
+src/**/*.{c,h,inc}, include/**, asm/**/*.s, build/ee_asm/**/*.s, the config files in CONFIG below; the
 function's .s file in asm/nonmatchings/<unit>/ and build/ee_asm/<unit>/ is renamed to <name>.s.
 `config/funcs.txt` keeps the address (`<name> <addr> <size>`), so `symbol_addrs.txt` (`tools/gen_chunks.py`)
 carries the names for a splat re-run. Every applied name is recorded in `config/names_applied.tsv`
@@ -95,7 +95,7 @@ def strip_c(text):
 
 def tree_files():
     """every file in the rename scope"""
-    fs = glob.glob(P("src/**/*.c"), recursive=True) + glob.glob(P("include/**/*"), recursive=True)
+    fs = [f for f in glob.glob(P("src/**/*"), recursive=True) if f.endswith((".c", ".h", ".inc"))] + glob.glob(P("include/**/*"), recursive=True)
     fs += glob.glob(P("asm/**/*.s"), recursive=True) + glob.glob(P("build/ee_asm/**/*.s"), recursive=True)
     fs += [P("config", c) for c in CONFIG]
     return [f for f in fs if os.path.isfile(f)]
@@ -171,7 +171,7 @@ def plan(verbose=True):
     for l in open(P("config/undefined_syms_auto.txt")):
         if " = " in l:
             data_defs.add(l.split(" = ")[0].strip())
-    csrc = "".join(open(f).read() for f in glob.glob(P("src/**/*.c"), recursive=True) + glob.glob(P("include/**/*.h"), recursive=True))
+    csrc = "".join(open(f).read() for f in [f for f in glob.glob(P("src/**/*"), recursive=True) if f.endswith((".c", ".h", ".inc"))] + glob.glob(P("include/**/*.h"), recursive=True))
 
     cands, skipped = [], []
     for r in uniq:
@@ -184,7 +184,10 @@ def plan(verbose=True):
         if sym in applied and applied[sym]["new"] == name:
             cands.append(dict(sym=sym, name=name, addr=addr, kind=kind, unit=applied[sym]["unit"], done=True))
             continue
-        if r["conf"] != "high":
+        # port matches (names_map/names_data source switch/steam) and ICO's SDK names: high only;
+        # names recovered from ffx.sym by matching FFX.exe (source ffxsym) or given from the PS2 code
+        # (source ps2): high and medium (docs/NAMES.md, "Sources")
+        if r["conf"] != "high" and not (r["source"] in ("ffxsym", "ps2") and r["conf"] == "medium"):
             skip(f"confidence-{r['conf']}"); continue
         if kind == "func":
             if sym not in funcs:
@@ -195,6 +198,8 @@ def plan(verbose=True):
                 if addr < 0x100420:
                     skip("crt0"); continue
                 unit = "asm/text"
+            elif r["source"] == "ico" and unit and unit.startswith("sdk/"):
+                pass        # Sony library names from ICO's retail link map (docs/NAMES.md)
             elif addr >= GAME_END or not unit or not unit.startswith("game/"):
                 skip("sdk-region"); continue
         if not IDENT.match(name):
@@ -205,7 +210,7 @@ def plan(verbose=True):
             skip("reserved-or-builtin"); continue
         if len(name) < 3 or SPLAT.fullmatch(name) or re.match(r"^(?:func|D|jtbl|piece|L)_[0-9A-Fa-f]+$", name):
             skip("reserved-or-builtin"); continue
-        if name.lower().startswith("sce"):
+        if name.lower().startswith("sce") and r["source"] != "ico":
             skip("sdk-name"); continue
         if re.match(r"FFX(?:Vu0|Samp0)", name):
             # Switch names of the VU0 helpers before libpad; on the PS2 they are probably Sony libvu0

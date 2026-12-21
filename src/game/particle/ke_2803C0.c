@@ -1726,8 +1726,8 @@ void func_00282358(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, 
         *d.gifTag |= 0x8000;
         prev->id = 0x70;
         func_002DA610(0, 0);
-        func_002F8660(0);
-        func_002DBA28(ch, *pbuf);
+        GetCop0(0);
+        sceDmaSend(ch, *pbuf);
         *pbuf = cur;
     }
 }

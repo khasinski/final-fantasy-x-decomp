@@ -137,19 +137,19 @@ found:
     return fp;
 }
 
-void func_002ED4E0(W11Reent *r)
+void _cleanup_r(W11Reent *r)
 {
     func_002EE058(r, func_002ED230);
 }
 
 void func_002ED4F0(void)
 {
-    func_002ED4E0(D_005681A4);
+    _cleanup_r(D_005681A4);
 }
 
 void func_002ED500(W11Reent *s)
 {
-    s->__cleanup = func_002ED4E0;
+    s->__cleanup = _cleanup_r;
     s->__sdidinit = 1;
     func_002ED338(s->__sf + 0, 4, 0, s);
     func_002ED338(s->__sf + 1, 9, 1, s);
@@ -603,7 +603,7 @@ void func_002EE288(W11File *fp)
         fp->_bf_base = fp->_p = fp->_nbuf;
         fp->_bf_size = 1;
     } else {
-        fp->_data->__cleanup = func_002ED4E0;
+        fp->_data->__cleanup = _cleanup_r;
         fp->_flags |= 0x80;
         fp->_bf_base = fp->_p = p;
         fp->_bf_size = size;

@@ -43,7 +43,7 @@ void func_00180BE8(void *unused) {
         for (j = 0; j < 4; j++) {
         }
         if ((i & 0xF) == 0) {
-            func_002DA578(0);
+            sceGsSyncV(0);
         }
     }
 }

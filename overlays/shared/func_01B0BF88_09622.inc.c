@@ -13,7 +13,7 @@ void SHARED_FN(P6FadeModel *s0, P6PairActor *s3, P6Obj150 *s2, void *s4, s32 siz
     SHARED_S3(args);
 
     {
-        void *v0 = func_002B49A0(D_01B004D8, 2, 2);
+        void *v0 = op_oef2_a_get(D_01B004D8, 2, 2);
         void **p = &args[P6_SECOND];
         args[P6_SECOND] = s1;
         *(volatile void **)&p[1] = D_01B00998;

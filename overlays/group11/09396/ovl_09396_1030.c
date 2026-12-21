@@ -43,7 +43,7 @@ void func_01B01030(u8 *a0)
     p++;
     p->d[0] = 0;
     p->d[1] = 0x3FULL;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }
 
@@ -112,6 +112,6 @@ void func_01B01110(void *a0)
     p++;
     p->d[0] = D_006F2CE0[6];
     p->d[1] = 0x4EULL;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

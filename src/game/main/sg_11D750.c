@@ -54,7 +54,7 @@ GsDmaPkt *Sg_GsEnd2(void)
 
 void func_0011D888(void)
 {
-    func_002DBF78(dmaGif, 0, 0);
+    sceDmaSync(dmaGif, 0, 0);
 }
 
 void Sg_GsEnd(void)
@@ -68,9 +68,9 @@ void Sg_GsEnd(void)
     D_00580920 = i + 1;
     D_00580928[0].data.ul128 = 0;
     D_00580928[0].data.ui32[0] = D_00580920 | 0x70000000;
-    func_002F8660(0);
-    func_002DBF78(dmaGif, 0, 0);
-    func_002DBA28(dmaGif, D_00580928);
+    GetCop0(0);
+    sceDmaSync(dmaGif, 0, 0);
+    sceDmaSend(dmaGif, D_00580928);
 }
 
 void Sg_GsPRIM(s64 v)

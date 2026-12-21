@@ -47,7 +47,7 @@ void func_01B01A40(void *arg0, void *arg1) {
     p->d[1] = 0x42ULL;
     p++;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     {
@@ -89,7 +89,7 @@ void func_01B01A40(void *arg0, void *arg1) {
         p++;
     }
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     {
@@ -208,7 +208,7 @@ void func_01B01A40(void *arg0, void *arg1) {
         p++;
     }
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     p = (Qword *)0x70000000;
@@ -225,7 +225,7 @@ void func_01B01A40(void *arg0, void *arg1) {
     p->d[1] = 0x47ULL;
     p++;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     if (D_01B0E1A8 == 1) {

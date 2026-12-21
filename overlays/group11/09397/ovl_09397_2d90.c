@@ -172,11 +172,11 @@ void func_01B03030(P8Task *a0)
     func_01B04F20(-1, m1);
     func_01B04F80(m2);
     s0 = func_01B03518(-1);
-    func_0010D380(s0, -1, 0x3C00);
-    func_0010D3A8(s0, -1, 0x2EE0);
+    Ch_TextureSetImageBase(s0, -1, 0x3C00);
+    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     func_01B01848(s0, D_01B09E04, m0, m1, m2, s4->sub1400, 1);
-    func_0010D380(s0, -1, -1);
-    func_0010D3A8(s0, -1, -1);
+    Ch_TextureSetImageBase(s0, -1, -1);
+    Ch_TextureSetClutBase(s0, -1, -1);
     if (s3 == 1) {
         func_01B05D10(a0);
         s4->p1440 = 0;

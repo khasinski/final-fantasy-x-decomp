@@ -37,7 +37,7 @@ int func_01B014D8(void)
         } else {
             func_01B01DB0(D_01B009E0);
         }
-        func_001CDDD8(D_01B00750);
+        MsEffectTerminate(D_01B00750);
         return 1;
     }
     D_01B008A0 += 1;

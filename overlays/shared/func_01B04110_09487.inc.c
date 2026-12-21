@@ -4,7 +4,7 @@ int SHARED_FN(void)
     if (!SHARED_S1) {
         return 1;
     }
-    if (func_00116068()) {
+    if (Sg_GetCurExecFrames()) {
         SHARED_S2 -= 1.0f / SHARED_S3;
     }
     SHARED_S2 = (SHARED_S2 < 0.0f) ? 0.0f : ((SHARED_S2 > 1.0f) ? 1.0f : SHARED_S2);

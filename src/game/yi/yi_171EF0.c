@@ -74,15 +74,15 @@ void *func_001720F8(char *path)
     int size;
     void *buf;
 
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         return 0;
     }
-    size = func_002FC8E8(fd, 0, 2);
-    func_002FC8E8(fd, 0, 0);
+    size = sceLseek(fd, 0, 2);
+    sceLseek(fd, 0, 0);
     buf = func_0017DBA0(size);
-    func_002FCB20(fd, buf, size);
-    func_002FC768(fd);
+    sceRead(fd, buf, size);
+    sceClose(fd);
     return buf;
 }
 
@@ -91,12 +91,12 @@ int func_00172188(char *path)
     int fd;
     int size;
 
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         return 0;
     }
-    size = func_002FC8E8(fd, 0, 2);
-    func_002FC768(fd);
+    size = sceLseek(fd, 0, 2);
+    sceClose(fd);
     return size;
 }
 
@@ -105,17 +105,17 @@ void *func_001721E8(char *path) {
     int fd;
     u32 size;
 
-    fd = func_002FC4E0(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         return 0;
     }
-    size = func_002FC8E8(fd, 0, 2);
+    size = sceLseek(fd, 0, 2);
     if (D_00597F00.wBCB1C < size >> 4) {
         BREAK();
     }
-    func_002FC8E8(fd, 0, 0);
-    func_002FCB20(fd, D_00597F00.wBCB10, size);
-    func_002FC768(fd);
+    sceLseek(fd, 0, 0);
+    sceRead(fd, D_00597F00.wBCB10, size);
+    sceClose(fd);
     return D_00597F00.wBCB10;
 }
 

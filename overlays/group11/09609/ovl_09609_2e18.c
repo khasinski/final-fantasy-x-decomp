@@ -110,6 +110,6 @@ void func_01B02E18(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 a) {
     p->w[3] = 0;
     p++;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

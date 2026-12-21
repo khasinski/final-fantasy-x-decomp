@@ -163,7 +163,7 @@ void func_01B01378(void)
     p->d[0] = D_006F2CE0[12];
     p->d[1] = 0x47ULL;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     func_002DAB10(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);

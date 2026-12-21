@@ -54,7 +54,7 @@ double func_002EA450(s64 u);
 
 /* ---- #99 c_2F8FC8 ---- */
 extern u8 D_00791E40[];
-typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for func_002F8810 */
+typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for ExecOSD */
     int w0;
     int w4;
     int w8;
@@ -66,6 +66,6 @@ int func_002F94C8(u16 a, int b, int c);
 extern u8 D_0056862C[4];
 extern void *D_00568E90;
 int func_002EEE88(); /* DEBT(TYPE): unprototyped for K&R argument evaluation order */
-int func_002FF370(void);
+int _lf_version(void);
 
 #endif

@@ -18,16 +18,16 @@ extern void func_01B04DE8(void *, void *, void *);
 void func_01B016D0(void)
 {
     void *s0 = func_01B01BA0(0);
-    func_0010D380(s0, -1, 0x3C00);
-    func_0010D3A8(s0, -1, 0x2EE0);
+    Ch_TextureSetImageBase(s0, -1, 0x3C00);
+    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     func_002A7308(D_01B05540, s0, 1, 0);
 }
 
 void func_01B01730(void)
 {
     void *s0 = func_01B01BA0(0);
-    func_0010D380(s0, -1, -1);
-    func_0010D3A8(s0, -1, -1);
+    Ch_TextureSetImageBase(s0, -1, -1);
+    Ch_TextureSetClutBase(s0, -1, -1);
 }
 
 void func_01B01778(void)

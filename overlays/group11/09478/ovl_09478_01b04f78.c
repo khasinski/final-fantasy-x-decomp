@@ -38,6 +38,6 @@ void ovl_09478_01b04f78(void)
     spad->d[0] = 5;
     spad->d[1] = 8;
 
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

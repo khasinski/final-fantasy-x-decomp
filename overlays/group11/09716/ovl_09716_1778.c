@@ -36,10 +36,10 @@ void func_01B01858(void)
 {
     int s0 = func_01B020D8(-1);
 
-    func_0010D380(s0, -1, 0x3C00);
-    func_0010D3A8(s0, -1, 0x2EE0);
+    Ch_TextureSetImageBase(s0, -1, 0x3C00);
+    Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     func_002A7308(D_01B07ED4, (struct Chr *)s0, 1, 0);
-    func_0010D380(s0, -1, -1);
-    func_0010D3A8(s0, -1, -1);
+    Ch_TextureSetImageBase(s0, -1, -1);
+    Ch_TextureSetClutBase(s0, -1, -1);
     func_01B03380(-1, 1);
 }

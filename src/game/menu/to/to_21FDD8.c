@@ -69,7 +69,7 @@ void func_0021FF88(void)
 {
     func_002DA610(0, 0);
     func_002D3FF0(0);
-    func_002F8660(0);
+    GetCop0(0);
     func_002DB640(D_00692CF0, D_00693030);
     D_00693030++;
 }

@@ -8,7 +8,7 @@
 #include "ffx/field_particle.h"
 
 /* DEBT(CAST) */
-s32 func_002DBA00(s32 arg0) {
+s32 sceDmaPutStallAddr(s32 arg0) {
     s32 p;
     s32 old;
     s32 m1;
@@ -60,7 +60,7 @@ static inline void dmaWait(DmaChannel *channel)
     }
 }
 
-void func_002DBA28(DmaChannel *channel, const void *chain) {
+void sceDmaSend(DmaChannel *channel, const void *chain) {
     DmaControl control;
 
     dmaWait(channel);
@@ -75,7 +75,7 @@ void func_002DBA28(DmaChannel *channel, const void *chain) {
     channel->chcr.word = control.word;
 }
 
-void func_002DBB00(DmaChannel *channel, const void *data, int count) {
+void sceDmaSendN(DmaChannel *channel, const void *data, int count) {
     DmaControl control;
 
     dmaWait(channel);
@@ -90,7 +90,7 @@ void func_002DBB00(DmaChannel *channel, const void *data, int count) {
     channel->chcr.word = control.word;
 }
 
-void func_002DBBE8(void *address, int memory, int count) {
+void sceDmaSendI(void *address, int memory, int count) {
     DmaChannel *channel = address;
     DmaControl control;
 
@@ -106,7 +106,7 @@ void func_002DBBE8(void *address, int memory, int count) {
     channel->chcr.word = control.word;
 }
 
-void func_002DBCD0(void *address) {
+void sceDmaRecv(void *address) {
     DmaChannel *channel = address;
     DmaControl control;
 
@@ -119,7 +119,7 @@ void func_002DBCD0(void *address) {
     channel->chcr.word = control.word;
 }
 
-void func_002DBD98(DmaChannel *channel, void *data, int count) {
+void sceDmaRecvN(DmaChannel *channel, void *data, int count) {
     DmaControl control;
 
     dmaWait(channel);
@@ -134,7 +134,7 @@ void func_002DBD98(DmaChannel *channel, void *data, int count) {
     channel->chcr.word = control.word;
 }
 
-void func_002DBE88(void *address, int memory, int count) {
+void sceDmaRecvI(void *address, int memory, int count) {
     DmaChannel *channel = address;
     DmaControl control;
 
@@ -150,7 +150,7 @@ void func_002DBE88(void *address, int memory, int count) {
     channel->chcr.word = control.word;
 }
 
-int func_002DBF78(DmaChannel *channel, int mode, int timeout) {
+int sceDmaSync(DmaChannel *channel, int mode, int timeout) {
     if (mode == 1) {
         return (channel->chcr.word >> 8) & 1;
     }
@@ -166,7 +166,7 @@ int func_002DBF78(DmaChannel *channel, int mode, int timeout) {
     return 0;
 }
 
-int func_002DC040(void *address, unsigned int end, int mode, int timeout) {
+int sceDmaWatch(void *address, unsigned int end, int mode, int timeout) {
     DmaChannel *channel = address;
 
     if (mode == 1) {

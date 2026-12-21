@@ -9,7 +9,7 @@ int func_01B007F0(void)
     }
     if (D_01B02C44 == 0) {
         int one = 1;
-        func_001CDC58(D_01B02C40, one);
+        MsEffectReady(D_01B02C40, one);
         D_01B02C44 = one;
     }
     if (func_001CDAF8(D_01B02C40) <= 0) {

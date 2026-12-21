@@ -106,20 +106,20 @@ void func_0018ABA8(u8 *dst, int count, int mode)
             addr = 0xB8000;
         }
         if ((u32)i < D_0065FD24) {
-            func_002DAB10(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
-            func_002F8660(0);
+            sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
+            GetCop0(0);
             func_002DA610(0, 0);
-            func_002DADD0(&tag, dst);
+            sceGsExecStoreImage(&tag, dst);
             if (sub >= 4) {
                 sub = 0;
                 addr += 0x800;
             }
         } else {
-            func_002DAB10(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
+            sceGsSetDefStoreImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
-            func_002F8660(0);
+            GetCop0(0);
             func_002DA610(0, 0);
-            func_002DADD0(&tag, dst);
+            sceGsExecStoreImage(&tag, dst);
         }
     }
 }
@@ -155,20 +155,20 @@ int func_0018ADB8(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end
             addr = 0xB8000;
         }
         if ((u32)i < D_0065FD24) {
-            func_002DAB10(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
-            func_002F8660(0);
+            sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
+            GetCop0(0);
             func_002DA610(0, 0);
-            func_002DADD0(&tag, o->rec[i].q);
+            sceGsExecStoreImage(&tag, o->rec[i].q);
             if (sub >= 4) {
                 sub = 0;
                 addr += 0x800;
             }
         } else {
-            func_002DAB10(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
+            sceGsSetDefStoreImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
-            func_002F8660(0);
+            GetCop0(0);
             func_002DA610(0, 0);
-            func_002DADD0(&tag, o->rec[i].q);
+            sceGsExecStoreImage(&tag, o->rec[i].q);
         }
     }
 }
@@ -204,8 +204,8 @@ void func_0018AFE8(u8 *dst, int count, int mode)
             addr = 0xB8000;
         }
         if ((u32)i < D_0065FD24) {
-            func_002DA928(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
-            func_002F8660(0);
+            sceGsSetDefLoadImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
+            GetCop0(0);
             func_002DA610(0, 0);
             func_002DAC50(&tag, dst);
             if (sub >= 4) {
@@ -213,9 +213,9 @@ void func_0018AFE8(u8 *dst, int count, int mode)
                 addr += 0x800;
             }
         } else {
-            func_002DA928(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
+            sceGsSetDefLoadImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
-            func_002F8660(0);
+            GetCop0(0);
             func_002DA610(0, 0);
             func_002DAC50(&tag, dst);
         }

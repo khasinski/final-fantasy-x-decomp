@@ -48,8 +48,8 @@ void func_00170A90(void)
     packet = Sg_PacketGetPtr();
     channel = func_002DB6D8(2);
     func_0016C688(packet, D_0030E094 + 4, D_0030E094, 0x170, 0xF6, 0x80, 0x80);
-    func_002F8660(0);
-    func_002DBA28(channel, packet);
+    GetCop0(0);
+    sceDmaSend(channel, packet);
     func_002DA610(0, 0);
 }
 
@@ -61,8 +61,8 @@ void func_00170B10(void)
     packet = Sg_PacketGetPtr();
     channel = func_002DB6D8(2);
     func_0016C688(packet, D_0030E094 + 0x48, D_0030E094 + 0x44, 0, 0, 0x200, 0x200);
-    func_002F8660(0);
-    func_002DBA28(channel, packet);
+    GetCop0(0);
+    sceDmaSend(channel, packet);
     func_002DA610(0, 0);
 }
 

@@ -28,17 +28,17 @@ void func_00242058(void) {
 
 void func_00242060(void *n, int y, int h)
 {
-    func_002DAB10(&D_0069BC00, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
-    func_002F8660(0);
+    sceGsSetDefStoreImage(&D_0069BC00, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
+    GetCop0(0);
     func_002DA610(0, 0);
-    func_002DADD0(&D_0069BC00, n);
+    sceGsExecStoreImage(&D_0069BC00, n);
     func_002DA610(0, 0);
 }
 
 void func_00242108(void *n, int y, int h)
 {
-    func_002DA928(&D_0069BC70, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
-    func_002F8660(0);
+    sceGsSetDefLoadImage(&D_0069BC70, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(&D_0069BC70, n);
     func_002DA610(0, 0);
@@ -46,17 +46,17 @@ void func_00242108(void *n, int y, int h)
 
 void func_002421B0(void *n, int y, int size)
 {
-    func_002DAB10(&D_0069BC00, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
-    func_002F8660(0);
+    sceGsSetDefStoreImage(&D_0069BC00, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
+    GetCop0(0);
     func_002DA610(0, 0);
-    func_002DADD0(&D_0069BC00, n);
+    sceGsExecStoreImage(&D_0069BC00, n);
     func_002DA610(0, 0);
 }
 
 void func_00242258(void *n, int y, int size)
 {
-    func_002DA928(&D_0069BC70, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
-    func_002F8660(0);
+    sceGsSetDefLoadImage(&D_0069BC70, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(&D_0069BC70, n);
     func_002DA610(0, 0);
@@ -64,8 +64,8 @@ void func_00242258(void *n, int y, int size)
 
 void func_00242300(void *n, int y)
 {
-    func_002DA928(&D_0069BC70, (s16)(y / 64), 4, 0x13, 0, 0, 0x100, 0x100);
-    func_002F8660(0);
+    sceGsSetDefLoadImage(&D_0069BC70, (s16)(y / 64), 4, 0x13, 0, 0, 0x100, 0x100);
+    GetCop0(0);
     func_002DA610(0, 0);
     func_002DAC50(&D_0069BC70, n);
     func_002DA610(0, 0);
@@ -1166,8 +1166,8 @@ void func_00244780(int a0, int a1, int a2, int a3)
     func_00225920();
     func_002DA610(0, 0);
     for (i = 0; i < 13; i++) {
-        func_002DA928(&D_0069BC70, (s16)(0x68000 / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
-        func_002F8660(0);
+        sceGsSetDefLoadImage(&D_0069BC70, (s16)(0x68000 / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
+        GetCop0(0);
         func_002DA610(0, 0);
         func_002DAC50(&D_0069BC70, src);
         func_002DA610(0, 0);
@@ -1220,7 +1220,7 @@ void func_002449E0(SgDBuffDc *env, int i)
     SgDispEnv *e;
     unsigned long disp;
 
-    func_002F8660(0);
+    GetCop0(0);
     func_002DB640(env, i);
     e = &env->disp[i & 1];
     disp = e->display;

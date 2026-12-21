@@ -191,7 +191,7 @@ void ovl_09717_1be8(P8Task *task)
 
     w = g_ovl_998c;
     if (func_01B05368(&g_ovl_9888, g_ovl_98cc) == 1 && w->w5EC4 == 1) {
-        func_001CDDD8(g_ovl_9880);
+        MsEffectTerminate(g_ovl_9880);
     }
 }
 
