@@ -127,15 +127,22 @@ extern void func_01B0DA28(void *msg);
 extern void func_01B0E298(void *msg);
 extern void func_01B0F2F0(void *msg);
 
-/* DEBT(FAKE): This C reconstruction manually splits overlay addresses
- * into high halves and offsets to reproduce the dispatcher schedule. */
+static __inline__ void call_f2f0(void *p)
+{
+    void *m = p;
+    func_01B0F2F0(&m);
+}
+
+/* DEBT(FAKE): Some overlay addresses in cases 20-22 are split into 0x01B00000/0x01B10000
+ * bases plus offsets to prevent ee-gcc CSE/GCSE from hoisting repeated addresses into
+ * callee-saved registers across calls. */
 void func_01B02A78(GravityTask *a0)
 {
-    register u32 r_16_1 __asm__("$16");
-    register void *r_2_1 __asm__("$2");
-    register u32 hs1 __asm__("$17");
-    register u32 hv1_1 __asm__("$3");
-    register u32 r_5_1 __asm__("$5");
+    register u32 r_16_1 __asm__("$16");   /* DEBT(REG): pin $s0 for D_01B01290 base in case 22 so addiu s0 schedules after swc1 $f0,100(v0) */
+    register void *r_2_1 __asm__("$2");   /* DEBT(REG): pin $v0 for D_01B1065C/D_01B015C0 in cases 21-22 to match ee-gcc register selection */
+    register u32 hs1 __asm__("$17");      /* DEBT(REG): pin $s1 across cases 20-22 to match callee-saved register assignment and prevent spilling */
+    register u32 hv1_1 __asm__("$3");     /* DEBT(REG): pin $v1 across cases 20/22 address setups to match ee-gcc register selection */
+    register u32 r_5_1 __asm__("$5");     /* DEBT(REG): pin $a1 across cases 20-22 call setups to match ee-gcc register selection */
     union {
         void *w[6];
         float f[6];
@@ -151,7 +158,6 @@ void func_01B02A78(GravityTask *a0)
             P6Node30 *scale;
         } bind;
     } msg;       /* sp+0x00 */
-    void *msg20; /* sp+0x20 */
     GravityEffect *fp = a0->effect;
 
 retry:
@@ -238,11 +244,11 @@ retry:
         P6Node30 *s5;
         float f1_20;
         float fm2000;
-        __asm__ volatile("" : "+r"(hs2));
+        __asm__ volatile("" : "+r"(hs2)); /* DEBT(ORDER): keep lui s2,0x1b0 at case 20 entry ahead of s0/s3 bases */
         s0 = &D_01B01200[0];
         s3 = &D_01B01010;
         s2 = (CharacterTransform *)(hs2 + 0x19B0);
-        __asm__("" :  : "r"(s2), "r"(s0), "r"(s3));
+        __asm__("" :  : "r"(s2), "r"(s0), "r"(s3)); /* DEBT(ORDER): preserve s2/s4/s5 callee-saved coloring and addiu order before D9F0 */
         s4 = &s0[1];
 
         msg.w[0] = pv0;
@@ -312,7 +318,7 @@ retry:
             s5->v.w = f1_20;
             msg.bind.parent = (P6Node *)hs1;
             msg.bind.position = s5;
-            __asm__ volatile("" : "+r"(a0p) : "r"(s4));
+            __asm__ volatile("" : "+r"(a0p) : "r"(s4)); /* DEBT(ORDER): extend s4 live range and keep move a0,sp ahead of bind.rotation/scale stores */
             msg.bind.rotation = s3;
             msg.bind.scale = s0;
             s5->v.y = 0.0f;
@@ -325,10 +331,10 @@ retry:
             CharacterTransform *p1;
             struct Chr *h;
             hv1_1 = 0x01B00000;
-            __asm__ volatile("" : "+r"(hv1_1));
+            __asm__ volatile("" : "+r"(hv1_1)); /* DEBT(ORDER): keep lui v1,0x1b0 for D_01B01B10 ahead of li a1,1 */
             r_5_1 = 1;
             p1 = (CharacterTransform *)(hv1_1 + 0x1B10);
-            __asm__("" :  : "r"(p1));
+            __asm__("" :  : "r"(p1)); /* DEBT(ORDER): prevent CSE from merging D_01B01B10 across MsGetChrHandle */
             p1->transform.order = r_5_1;
             h = MsGetChrHandle(arg1);
             {
@@ -338,14 +344,14 @@ retry:
                 s32 arg2;
                 s32 cb3;
                 r_5_1 = 0x01B00000;
-                __asm__ volatile("" : "+r"(r_5_1));
+                __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep separate lui a1,0x1b0 for D_01B01B10.w154 after MsGetChrHandle */
                 arg2 = *(s32 *)(hv1 + 0x0580);
                 p2 = (CharacterTransform *)(r_5_1 + 0x1B10);
                 p2->w154 = 0x36;
-                __asm__("" : : "m"(p2->w154));
+                __asm__("" : : "m"(p2->w154)); /* DEBT(ORDER): emit D_01B01B10.w154 store before D_01B01B10_d.character store */
                 p3 = &D_01B01B10_d;
                 cb3 = 0xB3;
-                __asm__("" :  : "r"(cb3));
+                __asm__("" :  : "r"(cb3)); /* DEBT(ORDER): keep li a1,179 ahead of addiu v1,v1,6928 and jal func_001CE050 */
                 p3->character = h;
                 func_001CE050(arg2, cb3);
             }
@@ -368,24 +374,24 @@ retry:
             {
                 void *a0p;
                 r_5_1 = 0x01B10000;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): keep lui a1,0x1b1 ahead of lui s0,0x1b0 at case 21 entry */
                 s0 = D_01B01D70;
-                __asm__ volatile("" : "+r"(s0));
+                __asm__ volatile("" : "+r"(s0)); /* DEBT(ORDER): keep D_01B01D70 in s0 before loading D_01B1065C */
                 v0_0 = *(void **)(r_5_1 + 0x065C);
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): keep lw v0,1628(a1) ahead of s1/s4/s5 materializations */
                 hs1 = (u32)&D_01B019B0[0];
                 s4 = &D_01B00978;
                 s5 = &D_01B10630;
-                __asm__ volatile("" : "+r"(hs1));
+                __asm__ volatile("" : "+r"(hs1)); /* DEBT(ORDER): preserve s1/s4/s5 addiu order ahead of s6/s2 setup */
                 s6 = &s0[2];
                 msg.part.obj = s0;
                 s2 = &D_01B01710;
                 s0 = &s0[3];
-                __asm__("" : "+r"(s0));
+                __asm__("" : "+r"(s0)); /* DEBT(ORDER): keep addiu s2,s2,5904 ahead of sw v0,12(sp) */
                 msg.part.res = v0_0;
                 msg.part.parent = s4;
                 a0p = &msg;
-                __asm__ volatile("" : "+r"(a0p));
+                __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of transform/heap/idx stores */
                 msg.part.transform = &((CharacterTransform *)hs1)->transform;
                 s7 = &((CharacterTransform *)hs1)[1];
                 msg.part.heap = s5;
@@ -419,10 +425,10 @@ retry:
                 void *a0p;
                 r_5_1 = 0x01B00000;
                 v0 = D_01B1065C;
-                __asm__ volatile("" : "+r"(r_5_1));
+                __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep lui a1,0x1b0 paired with D_01B1065C load before addiu 0x1E70 */
                 a1 = (P6PartObj *)(r_5_1 + 0x1E70);
                 a0p = &msg;
-                __asm__ volatile("" : "+r"(a0p));
+                __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and sw a1,0(sp) ahead of sw v0,12(sp) */
                 msg.part.obj = a1;
                 msg.part.res = v0;
                 msg.part.parent = s4;
@@ -436,7 +442,7 @@ retry:
                 P6Obj150 *p1860 = (P6Obj150 *)D_01B01860;
                 TransformCopy *a0p = &msg.copy;
                 msg.copy.parent = s3;
-                __asm__("" : "+r"(a0p) : "m"(msg.copy.parent));
+                __asm__("" : "+r"(a0p) : "m"(msg.copy.parent)); /* DEBT(ORDER): keep sw v0,0(sp) in jal func_01B03BA8 delay slot */
                 msg.copy.source = &s7->transform;
                 msg.copy.target = p1860;
                 func_01B03BA8(a0p);
@@ -447,12 +453,12 @@ retry:
                 void *a0p;
                 r_2_1 = D_01B1065C;
                 r_5_1 = 0x01B00000;
-                __asm__ volatile("" : "+r"(r_5_1));
+                __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across func_01B03BA8 */
                 p1860 = (P6Obj150 *)(r_5_1 + 0x1860);
                 a0p = &msg;
-                __asm__ volatile("" : "+r"(a0p));
+                __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of msg.part.obj store */
                 msg.part.obj = s0;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): keep sw s0,0(sp) ahead of sw v0,12(sp) and li v0,3 */
                 msg.part.res = r_2_1;
                 r_2_1 = (void *)3;
                 msg.part.parent = s4;
@@ -468,7 +474,7 @@ retry:
 
     case 22: {
         hv1_1 = 0x01B00000;
-        __asm__("" :  : "r"(hv1_1));
+        __asm__("" :  : "r"(hv1_1)); /* DEBT(ORDER): keep lui v1,0x1b0 for D_01B00580 before MsEffectCheckMotion */
         if (MsEffectCheckMotion(*(s32 *)(hv1_1 + 0x0580)) != 0) {
             CharacterTransform *s4;
             P6RotNode30 *s1;
@@ -482,8 +488,8 @@ retry:
             {
                 Sub09A0 *p9a0 = &D_01B009A0;
                 float f0 = 0.5f;
-                register u32 hs4 __asm__("$20");
-                register u32 hs5 __asm__("$21");
+                register u32 hs4 __asm__("$20"); /* DEBT(REG): pin $s4 for D_01B019B0 base so lui s4 precedes s1/s0/s5 while addiu s4 follows s5 */
+                register u32 hs5 __asm__("$21"); /* DEBT(REG): pin $s5 for D_01B01470 base so lui s5 follows s0 while addiu s5 precedes s4 */
                 void *a0p;
                 f21 = 0.3f;
                 p9a0->f30 = f0;
@@ -494,21 +500,21 @@ retry:
                 r_16_1 = 0x01B00000;
                 p9a0->f68 = f0;
                 hs5 = 0x01B00000;
-                __asm__ volatile("" : "+r"(hs4), "+r"(hs1), "+r"(r_16_1), "+r"(hs5));
+                __asm__ volatile("" : "+r"(hs4), "+r"(hs1), "+r"(r_16_1), "+r"(hs5)); /* DEBT(ORDER): pair lui s4/s1/s0/s5 with p9a0 float stores ahead of addiu offsets */
                 p9a0->f64 = f0;
                 s0 = (P6Node30 *)(r_16_1 + 0x1290);
                 p9a0->f60 = f0;
                 s1 = (P6RotNode30 *)(hs1 + 0x1040);
                 p9a0->f38 = f0;
                 s5 = (P6Obj150 *)(hs5 + 0x1470);
-                __asm__ volatile("" : "+r"(s0) : "r"(s1), "r"(s5));
+                __asm__ volatile("" : "+r"(s0) : "r"(s1), "r"(s5)); /* DEBT(ORDER): keep addiu s0/s1/s5 ahead of p9a0->f34 and addiu s4 */
                 p9a0->f34 = f0;
                 s4 = (CharacterTransform *)(hs4 + 0x19B0);
 
                 a0p = &msg;
-                __asm__ volatile("" : "+r"(a0p));
+                __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of msg.w[1]/msg.f[2] stores */
                 msg.w[1] = 0;
-                __asm__("");
+                __asm__(""); /* DEBT(ORDER): keep sw zero,4(sp) ahead of swc1 $f21,8(sp) */
                 msg.f[2] = f21;
                 func_01B082D8(a0p);
             }
@@ -565,15 +571,15 @@ retry:
                     void *a0p;
                     r_5_1 = 0x01B10000;
                     hs0 = 0x01B00000;
-                    __asm__ volatile("" : "+r"(hs0));
+                    __asm__ volatile("" : "+r"(hs0)); /* DEBT(ORDER): keep s0/s1 base setup ahead of D_01B1065C load and prevent GCSE hoisting of constant 1 */
                     v0 = *(void **)(r_5_1 + 0x065C);
                     s0b = (P6Node *)(hs0 + 0x0978);
                     s1b = &D_01B10630;
                     hv1_1 = (u32)D_01B02170;
                     r_5_1 = 1;
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): keep li a1,1 ahead of msg.part.obj store */
                     msg.part.obj = (P6PartObj *)hv1_1;
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): keep sw v1,0(sp) ahead of sw s5,8(sp) */
                     msg.part.transform = s5;
                     a0p = &msg;
                     msg.part.res = v0;
@@ -587,7 +593,7 @@ retry:
                     u32 hv0 = 0x01B00000;
                     void *a0p = &msg;
                     P6RotNode30 *p1070;
-                    __asm__ volatile("" : "+r"(hv0), "+r"(a0p));
+                    __asm__ volatile("" : "+r"(hv0), "+r"(a0p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01070 into s0 across func_01B09DA0 */
                     p1070 = (P6RotNode30 *)(hv0 + 0x1070);
                     msg.w[1] = s2;
                     msg.w[0] = p1070;
@@ -600,15 +606,15 @@ retry:
                     hv1_1 = (u32)&D_01B01070;
                     v0_m3000 = -0xBB8;
                     r_5_1 = 0x01B00000;
-                    __asm__("" : "+r"(r_5_1) : "r"(hv1_1), "r"(v0_m3000));
+                    __asm__("" : "+r"(r_5_1) : "r"(hv1_1), "r"(v0_m3000)); /* DEBT(ORDER): keep lui a1,0x1b0 and li v0,-3000 ahead of D_01B01070 stores */
                     ((P6RotNode30 *)hv1_1)->v.x = 0;
                     r_5_1 += 0x12C0;
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): keep addiu a1,a1,4800 between v.x and v.z stores */
                     ((P6RotNode30 *)hv1_1)->v.z = v0_m3000;
                     a0p = &msg;
                     ((P6RotNode30 *)hv1_1)->v.y = 0;
                     msg.w[0] = (P6Node30 *)r_5_1;
-                    __asm__ volatile("" : "+r"(a0p));
+                    __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep sw s2,4(sp) in jal func_01B08E60 delay slot */
                     msg.w[1] = s2;
                     func_01B08E60(a0p);
                 }
@@ -622,11 +628,11 @@ retry:
                     CharacterTransform *p1b10;
                     P6RotNode30 *p1070;
                     void *a0p;
-                    __asm__ volatile("" : "+r"(hv0) : "f"(f0));
+                    __asm__ volatile("" : "+r"(hv0) : "f"(f0)); /* DEBT(ORDER): keep 1.5f/$f1, lui v0, -1.0f/$f0 ordered ahead of D_01B012C0 addiu */
                     p12c0 = (P6Node30 *)(hv0 + 0x12C0);
                     hv1 = 0x01B00000;
                     r_5_1 = 0x01B00000;
-                    __asm__ volatile("" : "+r"(hv1), "+r"(r_5_1));
+                    __asm__ volatile("" : "+r"(hv1), "+r"(r_5_1)); /* DEBT(ORDER): prevent CSE from merging D_01B01B10/D_01B01070 bases with earlier uses */
                     p12c0->v.x = f1;
                     p1b10 = (CharacterTransform *)(hv1 + 0x1B10);
                     p12c0->v.y = f0;
@@ -635,12 +641,12 @@ retry:
                     a0p = &msg;
                     msg.w[3] = p12c0;
                     msg.w[1] = s2;
-                    __asm__ volatile("" : "+r"(a0p));
+                    __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and msg.w[3]/[1] ahead of msg.w[2]/[4]/[5] stores */
                     msg.w[2] = p1b10;
                     msg.w[4] = p1070;
                     msg.w[5] = s3;
                     p12c0->v.z = 0.0f;
-                    __asm__("");
+                    __asm__(""); /* DEBT(ORDER): keep sw zero,40(v0) ahead of D_01B015C0 materialization in v0 */
                     r_2_1 = &D_01B015C0;
                     msg.w[0] = r_2_1;
                     func_01B0B2C0(a0p);
@@ -653,14 +659,14 @@ retry:
                     s32 one;
                     void *a0p;
                     r_5_1 = 0x01B00000;
-                    __asm__ volatile("" : "+r"(r_5_1));
+                    __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep lui a1,0x1b0 for D_01B02270 paired with D_01B1065C load */
                     r_2_1 = *(void **)(hv1 + 0x065C);
                     a1 = (P6PartObj *)(r_5_1 + 0x2270);
                     msg.part.obj = a1;
                     p15c0 = &D_01B015C0_b;
                     one = 1;
                     a0p = &msg;
-                    __asm__ volatile("" : "+r"(a0p));
+                    __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and li a1,1 ahead of msg.part.parent/transform/res stores */
                     msg.part.parent = s0b;
                     msg.part.transform = p15c0;
                     msg.part.res = r_2_1;
@@ -789,8 +795,7 @@ retry:
 
     case 10000:
         MsEffectEndMotion(D_01B00580, 0);
-        msg20 = a0->task;
-        func_01B0F2F0(&msg20);
+        call_f2f0(a0->task);
         break;
     }
 
