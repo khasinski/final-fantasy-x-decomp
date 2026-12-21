@@ -1,43 +1,31 @@
-/* PAL 0x01B05698 (2344 B): effect script state machine (states 0/10/11/50/10000). */
 #include "ffx/oef2.h"
 #include "script.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void *D_01B00690_1;
-extern u8 D_01B00860_1[];
-extern u8 D_01B00A88_1[];
-extern u8 D_01B00A88_2[];
-extern u8 D_01B00A88_3[];
+
+typedef union {
+    void *p;
+    s32 i;
+    float f;
+    u8 b;
+} P6Slot;
+
+extern s32 D_01B00698[3];
 extern u8 D_01B00AA8[];
 extern u8 D_01B02C00[];
-extern u8 D_01B02C00_1[];
 extern u8 D_01B02CA0[];
 extern P6Node30 D_01B02EE0[2];
-extern P6Node30 D_01B02F70_b[];
-extern P6Node30 D_01B03000_0;
-extern P6Node30 D_01B03000_1;
-extern P6Node30 D_01B03000_2;
+extern P6Node30 D_01B02F40[2][4];
 extern P6RotNode30 D_01B03220[2];
-extern P6RotNode30 D_01B03220_10a;
-extern P6RotNode30 D_01B03250_0;
-extern P6RotNode30 D_01B03250_2;
+extern P6RotNode30 D_01B03250;
 extern P6Obj150 D_01B03520[2][4];
-extern P6Obj150 D_01B03A60_0;
-extern P6Obj150 D_01B03A60_1;
 extern P6Obj150 D_01B03FA0;
-extern P6PartObj D_01B042F0[8];
+extern P6PartObj D_01B042F0[2][4];
+extern P6PartObj D_01B046F0[4];
 extern P6PartObj D_01B04AF0;
-extern P6PartObj D_01B04AF0_b;
-extern OrbitNode D_01B04BF0_1;
-extern OrbitNode D_01B04BF0_2;
-extern OrbitNode D_01B04BF0_3;
-extern OrbitFollower D_01B04C40[8];
-extern OrbitFollower D_01B04C40_if;
-extern OrbitFollower D_01B04C40_10a;
-extern OrbitFollower D_01B04D40_0;
-extern OrbitFollower D_01B04D40_1;
+extern OrbitFollower D_01B04C40[2][4];
 extern u8 D_01B04E78[];
 
 extern void func_01B0DB08(void *);
@@ -45,662 +33,500 @@ extern void func_01B094D8(void *);
 extern void func_01B118F0(void *);
 extern void func_01B117E8(void *);
 
-/* DEBT(FAKE): This C reconstruction still reproduces split overlay addresses,
- * explicit multiply scheduling and register pressure from the original routine. */
+static __inline__ void p6_cfa0(void *a0, void *a1)
+{
+    struct {
+        void *a0;
+        void *a1;
+    } msg;
+    msg.a0 = a0;
+    msg.a1 = a1;
+    func_01B0CFA0(&msg);
+}
+
+static __inline__ void p6_cfa0_after(void *a0, void *a1, float *dep)
+{
+    struct {
+        void *a0;
+        void *a1;
+    } msg;
+    msg.a0 = a0;
+    /* DEBT(ORDER): keep msg.a1 = D_01B00A88 after *dep (e0->v.w = 1.0f) store in sched. */
+    __asm__("" : "=m"(msg.a1), "+m"(*dep));
+    msg.a1 = a1;
+    func_01B0CFA0(&msg);
+}
+
+static __inline__ void p6_db08(void *a0, void *a1)
+{
+    struct {
+        void *a0;
+        void *a1;
+    } msg;
+    msg.a0 = a0;
+    msg.a1 = a1;
+    func_01B0DB08(&msg);
+}
+
+static __inline__ void p6_94d8(void *a0, void *a1)
+{
+    struct {
+        void *a0;
+        void *a1;
+    } msg;
+    msg.a1 = a1;
+    msg.a0 = a0;
+    func_01B094D8(&msg);
+}
+
+static __inline__ void p6_7fb0_c0(OrbitFollower *a0, void *a1, OrbitNode *a2, P6RotNode30 *rot, s32 zval)
+{
+    AttachFollower msg;
+    msg.node = a0;
+    /* DEBT(ORDER): keep rot->v.z = 0x1000 after msg.node store in sched. */
+    __asm__("" : "+r"(zval), "+m"(msg.node));
+    rot->v.z = zval;
+    msg.parent = a1;
+    msg.basis = a2;
+    func_01B07FB0(&msg);
+}
+
+static __inline__ void p6_7fb0(OrbitFollower *a0, void *a1, OrbitNode *a2)
+{
+    AttachFollower msg;
+    msg.node = a0;
+    msg.parent = a1;
+    msg.basis = a2;
+    func_01B07FB0(&msg);
+}
+
+static __inline__ void p6_e7c0(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
+{
+    struct {
+        void *a0;
+        void *a1;
+        void *a2;
+        void *a3;
+        void *a4;
+        void *a5;
+    } msg;
+    msg.a0 = a0;
+    msg.a1 = a1;
+    msg.a2 = a2;
+    msg.a3 = a3;
+    msg.a4 = a4;
+    msg.a5 = a5;
+    func_01B0E7C0(&msg);
+}
+
+static __inline__ void p6_e7c0_c10(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
+{
+    struct {
+        void *a0;
+        void *a1;
+        void *a2;
+        void *a3;
+        void *a4;
+        void *a5;
+    } msg;
+    msg.a3 = a3;
+    msg.a5 = a5;
+    msg.a0 = a0;
+    /* DEBT(ORDER): split msg.a3/a5/a0 stores before msg.a4/a1/a2 around o40->multiplier write. */
+    __asm__("" : "+m"(msg.a3), "+m"(msg.a5), "+m"(msg.a0));
+    msg.a4 = a4;
+    msg.a1 = a1;
+    msg.a2 = a2;
+    func_01B0E7C0(&msg);
+}
+
+static __inline__ void p6_e7c0_c10b(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
+{
+    struct {
+        void *a0;
+        void *a1;
+        void *a2;
+        void *a3;
+        void *a4;
+        void *a5;
+    } msg;
+    void *mp = &msg;
+    msg.a0 = a0;
+    msg.a1 = a1;
+    msg.a2 = a2;
+    msg.a3 = a3;
+    msg.a4 = a4;
+    msg.a5 = a5;
+    /* DEBT(ORDER): keep a4/a5 live through msg stores so sched1 preserves a0->a4->a5 order and reload places oE7 in v1. */
+    __asm__("" : "+r"(mp) : "r"(a4), "r"(a5));
+    func_01B0E7C0(mp);
+}
+
+static __inline__ void p6_11798(void *a0, void *a1, void *a2, s32 a3, void *a4, s32 a5)
+{
+    struct {
+        void *a0;
+        void *a1;
+        void *a2;
+        s32 a3;
+        void *a4;
+        s32 a5;
+    } msg;
+    msg.a0 = a0;
+    msg.a1 = a1;
+    msg.a2 = a2;
+    msg.a3 = a3;
+    msg.a4 = a4;
+    msg.a5 = a5;
+    func_01B11798(&msg);
+}
+
+static __inline__ void p6_11798_c0a(void *a1, void *a2, s32 a3, void *a4, s32 a5)
+{
+    struct {
+        void *a0;
+        void *a1;
+        void *a2;
+        s32 a3;
+        void *a4;
+        s32 a5;
+    } msg;
+    /* DEBT(REG): keep D_01B13B5C in $2 (v0) instead of $3 (v1) during case 0 stream 0 setup. */
+    register s32 r2 __asm__("$2") = a3;
+    void *p42f0;
+    /* DEBT(REG): keep &msg in $4 (a0) so obj->order = 0 schedules after lui v0, %hi(D_01B042F0). */
+    register void *mp __asm__("$4");
+    msg.a3 = r2;
+    /* DEBT(ORDER): store msg.a3 before materializing &D_01B042F0[0][0] and keep $4 free for mp. */
+    __asm__("" : "+m"(msg.a3), "=m"(msg.a0) : "r"(a1), "r"(a4), "r"(a5) : "$4");
+    p42f0 = &D_01B042F0[0][0];
+    mp = &msg;
+    /* DEBT(ORDER): emit move a0, sp ahead of msg.a0 = p42f0 store. */
+    __asm__("" : "+r"(mp) : "r"(p42f0) : "memory");
+    msg.a0 = p42f0;
+    msg.a1 = a1;
+    msg.a2 = a2;
+    msg.a4 = a4;
+    msg.a5 = a5;
+    func_01B11798(mp);
+}
+
+static __inline__ void p6_11798_c0b(void *a0, void *a1, void *a2, s32 a3, void *a4, s32 a5)
+{
+    struct {
+        void *a0;
+        void *a1;
+        void *a2;
+        s32 a3;
+        void *a4;
+        s32 a5;
+    } msg;
+    /* DEBT(REG): keep D_01B13B5C in $2 (v0) instead of swapping $2/$3 with &D_01B046F0[0]. */
+    register s32 r2 __asm__("$2") = a3;
+    void *mp;
+    /* DEBT(ORDER): keep $4 free for &msg and hold a0/a2/a5 live across r2 load. */
+    __asm__("" : "+r"(r2) : "r"(a0), "r"(a2), "r"(a5) : "$4");
+    msg.a0 = a0;
+    msg.a1 = a1;
+    mp = &msg;
+    /* DEBT(ORDER): order move a0, sp after msg.a0 store. */
+    __asm__("" : "+r"(mp) : "m"(msg.a0));
+    msg.a2 = a2;
+    msg.a3 = r2;
+    msg.a4 = a4;
+    msg.a5 = a5;
+    func_01B11798(mp);
+}
+
+static __inline__ void p6_9270(void *a0, void *a1)
+{
+    struct {
+        void *a0;
+        void *a1;
+    } msg;
+    msg.a0 = a0;
+    msg.a1 = a1;
+    func_01B09270(&msg);
+}
+
+static __inline__ void p6_118f0(void *a0)
+{
+    void *msg = a0;
+    func_01B118F0(&msg);
+}
+
+static __inline__ void p6_117e8(void *a0)
+{
+    void *msg = a0;
+    func_01B117E8(&msg);
+}
+
+static __inline__ void p6_127f0(void *a0)
+{
+    void *msg = a0;
+    func_01B127F0(&msg);
+}
+
 void func_01B05698(OrbitTask *task)
 {
-    Word a[12];
-    void *t0;
-    void *t1;
-    void *t2;
-    OrbitWork *work;
-    /* DEBT(REG): Pass the message in $4 while its fields are still being filled. */
-    register void *a0 __asm__("$4");
-    register s32 r2_b __asm__("$2"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 *r3_b __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register void *r5_p __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register u8 *r6_b __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
-    register void *s4_p __asm__("$20"); /* DEBT(REG): pin to match ee-gcc register allocation */
-
-    work = task->work;
+    OrbitWork *work = task->work;
 
 again:
     switch (work->state) {
-    case 0:
+    case 0: /* Initialize the two lead orbit streams and fall through to state 10. */
     {
-        P6Node30 *p2f40;
-        void *pA88;
-        P6RotNode30 *p3220;
-        OrbitFollower *p4c40;
-        void *p860;
-        void *pAA8;
-        void *p3b30;
-        float f20;
-        float f21;
-        float f22;
-
-        p2f40 = (P6Node30 *)0x01B00000;
-        __asm__("" : "+r"(p2f40)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        pA88 = D_01B00A88;
-        p2f40 = (P6Node30 *)((u8 *)p2f40 + 0x2F40);
-        r2_b = 0x01B00000;
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        __asm__("" : "+r"(r2_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        p4c40 = (OrbitFollower *)(r2_b + 0x4C40);
-        s4_p = D_01B03520;
-        p3220 = D_01B03220;
-        f20 = 1.0f;
-        f21 = 0.12f;
-        a[0].p = p2f40;
-        a0 = a;
-        a[1].p = pA88;
-        func_01B0CFA0(a0);
-        f22 = 0.8f;
-        p2f40->v.x = f20;
-        p2f40->v.y = f20;
-        p2f40->v.z = f20;
-        p2f40->v.w = f21;
-        a[0].p = p3220;
-        a[1].p = pA88;
-        func_01B0DB08(a);
-        r2_b = (s32)&p3220->v;
-        a[1].p = (void *)r2_b;
-        a[0].p = D_01B02C00;
-        func_01B094D8(a);
-        a[0].p = p4c40;
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        p3220->v.z = 0x1000;
-        r5_p = &D_01B04BF0;
-        a0 = a;
-        a[1].p = pA88;
-        __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        a[2].p = r5_p;
-        func_01B07FB0((AttachFollower *)a0);
         {
-            Word *q;
-            float f065 = 0.065f;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p860 = (void *)0x01B00000;
-            a[4].p = s4_p;
-            __asm__ volatile("" : "+r"(p860)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            q = &a[4];
-            p860 = (u8 *)p860 + 0x0860;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p4c40->step = f065;
-            p4c40->multiplier = f22;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a0 = q;
-            q[1].p = pA88;
-            __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            q[2].p = p860;
-            a[7].p = p4c40;
-            a[8].p = p3220;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[9].p = p2f40;
-            func_01B0E7C0(a0);
+            P6Node30 *node = &D_01B02F40[0][0];
+            OrbitFollower *fol = &D_01B04C40[0][0];
+            P6Obj150 *obj = &D_01B03520[0][0];
+            P6RotNode30 *rot = &D_01B03220[0];
+
+            p6_cfa0(node, D_01B00A88);
+            node->v.x = 1.0f;
+            node->v.y = 1.0f;
+            node->v.z = 1.0f;
+            node->v.w = 0.12f;
+
+            p6_db08(rot, D_01B00A88);
+            p6_94d8(D_01B02C00, &rot->v);
+            {
+                /* DEBT(REG): keep &D_01B04BF0 in $5 (a1) instead of $6 (a2) in case 0 stream 0. */
+                register OrbitNode *b0 __asm__("$5") = &D_01B04BF0;
+                p6_7fb0_c0(fol, D_01B00A88, b0, rot, 0x1000);
+            }
+            fol->step = 0.065f;
+            fol->multiplier = 0.8f;
+
+            p6_e7c0(obj, D_01B00A88, D_01B00860, fol, rot, node);
+            obj->order = 0;
+            p6_11798_c0a(D_01B00AA8, obj, D_01B13B5C, D_01B13B30, 1);
         }
         {
-            s32 v3b5c;
-            s32 one;
-            void *p42f0;
-            r6_b = (u8 *)0x01B10000;
-            __asm__("" :  : "r"(r6_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            pAA8 = (void *)0x01B00000;
-            __asm__("" : "+r"(pAA8)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            v3b5c = *(s32 *)(r6_b + 0x3B5C);
-            p3b30 = (void *)0x01B10000;
-            __asm__ volatile("" : "+r"(p3b30)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            pAA8 = (u8 *)pAA8 + 0x0AA8;
-            p3b30 = (u8 *)p3b30 + 0x3B30;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[3].i = v3b5c;
-            one = 1;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p42f0 = D_01B042F0;
-            ((P6Obj150 *)s4_p)->order = 0;
-            a0 = a;
-            a[0].p = p42f0;
-            a[1].p = pAA8;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[2].p = s4_p;
-            a[4].p = p3b30;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[5].i = one;
-            func_01B11798(a0);
+            P6Node30 *node = &D_01B02F40[1][0];
+            P6RotNode30 *rot = &D_01B03220[1];
+            OrbitFollower *fol = &D_01B04C40[1][0];
+            P6Obj150 *obj = &D_01B03520[1][0];
+
+            p6_cfa0(node, D_01B00A88);
+            node->v.w = 0.12f;
+            node->v.x = -1.0f;
+            node->v.y = 1.0f;
+            node->v.z = 1.0f;
+
+            p6_db08(rot, D_01B00A88);
+            p6_94d8(D_01B02C00, &rot->v);
+            rot->v.z = -0x1000;
+
+            p6_7fb0(fol, D_01B00A88, &D_01B04BF0);
+            fol->multiplier = 0.8f;
+            fol->step = -0.065f;
+
+            p6_e7c0(obj, D_01B00A88, D_01B00860, fol, rot, node);
+            obj->order = 0;
+            p6_11798_c0b(&D_01B046F0[0], D_01B00AA8, obj, D_01B13B5C, D_01B13B30, 1);
         }
 
-        {
-            a0 = &D_01B03000_0;
-            a[1].p = pA88;
-            a[0].p = a0;
-            func_01B0CFA0(a);
-        }
-        {
-            float fm1 = -1.0f;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            r5_p = &D_01B03000_1;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            r6_b = (u8 *)&D_01B03250_0;
-            ((P6Node30 *)r5_p)->v.w = f21;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            ((P6Node30 *)r5_p)->v.x = fm1;
-            a0 = a;
-            ((P6Node30 *)r5_p)->v.z = f20;
-            ((P6Node30 *)r5_p)->v.y = f20;
-            a[0].p = r6_b;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[1].p = pA88;
-            func_01B0DB08(a0);
-        }
-        a[1].p = &p3220[1].v;
-        a[0].p = D_01B02C00_1;
-        func_01B094D8(a);
-        {
-            void *p4bf0 = &D_01B04BF0_1;
-            P6RotNode30 *p3250 = (P6RotNode30 *)0x01B00000;
-            __asm__("" : "+r"(p3250) : "r"(p4bf0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            r2_b = -0x1000;
-            a[2].p = p4bf0;
-            p3250 = (P6RotNode30 *)((u8 *)p3250 + 0x3250);
-            __asm__("" :  : "r"(p3250)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            r5_p = &D_01B04D40_0;
-            p3250->v.z = r2_b;
-            a0 = a;
-            a[0].p = r5_p;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[1].p = pA88;
-            func_01B07FB0((AttachFollower *)a0);
-        }
-        {
-            OrbitFollower *p4d40;
-            r6_b = (u8 *)&D_01B04D40_1;
-            p4d40 = (OrbitFollower *)r6_b;
-            p4d40->multiplier = f22;
-            p4d40->step = -0.065f;
-            a0 = a;
-            __asm__("" : "+r"(a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[1].p = pA88;
-            a[2].p = p860;
-            a[3].p = p4d40;
-            a[4].p = &D_01B03250_2;
-            a[5].p = &D_01B03000_2;
-            a[0].p = &D_01B03A60_0;
-            func_01B0E7C0(a0);
-        }
-        {
-            void *p46f0;
-            P6Obj150 *p3a60;
-            r6_b = (u8 *)0x01B10000;
-            p46f0 = (void *)0x01B00000;
-            r2_b = *(s32 *)(r6_b + 0x3B5C);
-            __asm__("" : "+r"(p46f0) : "r"(r6_b) : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p3a60 = &D_01B03A60_1;
-            p46f0 = (u8 *)p46f0 + 0x46F0;
-            r6_b = (u8 *)1;
-            a[0].p = p46f0;
-            a[1].p = pAA8;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a0 = a;
-            a[2].p = p3a60;
-            __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            a[3].i = r2_b;
-            a[4].p = p3b30;
-            a[5].i = (s32)r6_b;
-            p3a60->order = 0;
-            func_01B11798(a0);
-        }
-
-        work->scale = f20;
+        work->scale = 1.0f;
         work->state = 10;
         work->pairIndex = 0;
     }
         /* fall through */
-    case 10: /* Spawn three more pairs as the lead follower advances. */
-    {
-        OrbitFollower *p4c40_if = &D_01B04C40_if;
-        float f2;
-        float f3;
-        float f1;
-        float f0;
-        f2 = work->previousProgress;
-        /* DEBT(ORDER): Keep p4c40_if live during pair creation. */
-        __asm__("" :  : "r"(p4c40_if)); /* DEBT(ORDER): Preserve scheduling around f2. */
-        f3 = work->scale;
-        f1 = p4c40_if->progress;
-        f0 = 0.05f;
-        f1 = f1 - f2;
-        f0 = f3 * f0;
-        if (f0 <= f1) {
-            /* DEBT(REG): Keep pAA8 in $18 across argument setup for pair creation. */
+    case 10: /* Spawn three more follower pairs as the lead follower advances. */
+        if (D_01B04C40[0][0].progress - work->previousProgress >= work->scale * 0.05f) {
+            /* DEBT(REG): keep D_01B00AA8 in $18 (s2) across both p6_11798 calls in case 10. */
             register void *pAA8 __asm__("$18");
-            /* DEBT(REG): Keep p3b30 in $21 across argument setup for pair creation. */
-            register void *p3b30 __asm__("$21");
-            s32 c48;
-            float f20;
-            float f21;
-
+            work->scale *= 0.9f;
             {
-                OrbitFollower *p4c40_0;
-                s32 idx;
-                s32 idx48;
-                s32 idx64;
-                OrbitFollower *o40;
-                P6Node30 *o30;
-                P6Obj150 *oE7;
+                s32 idx = work->pairIndex;
+                OrbitFollower *f0 = &D_01B04C40[0][0];
+                OrbitFollower *o40 = &D_01B04C40[0][1] + idx;
+                P6Node30 *o30 = &D_01B02F40[0][1] + idx;
+                void *a88 = D_01B00A88;
+                P6Obj150 *oE7 = &D_01B03520[0][1] + idx;
                 P6PartObj *o100;
-                P6RotNode30 *p3220;
-                float f0b;
-                u8 *v1;
+                P6RotNode30 *rot;
 
-                p4c40_0 = &D_01B04C40_10a;
-                f0b = 0.9f;
-                idx = work->pairIndex;
-                __asm__("" : "+r"(idx)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                f0b = f3 * f0b;
-                c48 = 48;
-                r3_b = (u8 *)336;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                idx48 = idx * c48;
-                __asm__("" : "+r"(idx48)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                a0 = (void *)(idx * (s32)r3_b);
-                idx64 = idx << 6;
-                work->scale = f0b;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                r2_b = (s32)(p4c40_0 + 1);
-                o40 = (OrbitFollower *)(idx64 + (u32)r2_b);
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                r6_b = (u8 *)0x01B00000;
-                __asm__("" : "+r"(r6_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                f0b = p4c40_0->progress;
-                r2_b = 0x01B00000;
-                __asm__ volatile("" : "+r"(r2_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                r6_b = r6_b + 0x2F70;
-                r2_b = r2_b + 0x3670;
-                s4_p = (void *)0x01B00000;
-                v1 = (u8 *)0x01B00000;
-                __asm__ volatile("" : "+r"(s4_p), "+r"(v1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                o30 = (P6Node30 *)(idx48 + (u32)r6_b);
-                s4_p = (u8 *)s4_p + 0x0A88;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                oE7 = (P6Obj150 *)((u32)a0 + (u32)r2_b);
-                work->previousProgress = f0b;
-                idx = idx << 8;
-                v1 = v1 + 0x43F0;
-                p3220 = &D_01B03220_10a;
-                f20 = 1.0f;
-                __asm__("" : "+f"(f20)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                o100 = (P6PartObj *)(idx + (u32)v1);
-                a[0].p = o30;
-                a0 = a;
-                __asm__("" :  : "r"(a0), "r"(o100)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                a[1].p = s4_p;
-                func_01B0CFA0(a0);
-                f21 = 0.12f;
-                o30->v.x = f20;
                 {
-                    r5_p = &D_01B04BF0_2;
-                    o30->v.y = f20;
-                    o30->v.z = f20;
-                    {
-                        a[0].p = o40;
-                        f0b = work->scale;
-                        a[1].p = s4_p;
-                        f0b = f0b * f21;
-                        a[2].p = r5_p;
-                        o30->v.w = f0b;
-                        func_01B07FB0((AttachFollower *)a);
-                    }
+                    float prog = f0->progress;
+                    rot = &D_01B03220[0];
+                    /* DEBT(ORDER): delay o100 (idx << 8) until f0->progress loads so high(D_01B00A88) precedes high(D_01B042F0+256) and mult1 stays in $4. */
+                    __asm__("" : "+r"(idx) : "f"(prog));
+                    work->previousProgress = prog;
+                    o100 = &D_01B042F0[0][1] + idx;
                 }
+
+                p6_cfa0(o30, a88);
+                o30->v.x = 1.0f;
+                o30->v.y = 1.0f;
+                o30->v.z = 1.0f;
+                o30->v.w = work->scale * 0.12f;
+
                 {
-                    void *p860 = D_01B00860;
-                    r6_b = (u8 *)D_01B04C40;
-                    f0b = ((OrbitFollower *)r6_b)->step;
-                    {
-                        a0 = a;
-                        a[3].p = o40;
-                        o40->step = f0b;
-                        a[5].p = o30;
-                        f0b = ((OrbitFollower *)r6_b)->multiplier;
-                        a[0].p = oE7;
-                        o40->multiplier = f0b;
-                        a[4].p = p3220;
-                        a[1].p = s4_p;
-                        __asm__(""); /* DEBT(ORDER): Preserve scheduling around a[1].p. */
-                        a[2].p = p860;
-                        func_01B0E7C0(a0);
-                    }
+                    /* DEBT(REG): keep &D_01B04BF0 in $5 (a1) for pair 1 attach without shifting o40/oE7 regs. */
+                    register OrbitNode *b1 __asm__("$5") = &D_01B04BF0;
+                    p6_7fb0(o40, D_01B00A88, b1);
                 }
-                {
-                    u8 *a0_tab;
-                    s32 v0_i;
-                    s32 a1_v;
-                    s32 v1_v;
-                    oE7->order = 0;
-                    a0_tab = (u8 *)0x01B00000;
-                    r3_b = (u8 *)0x01B10000;
-                    __asm__ volatile("" : "+r"(a0_tab) : "r"(r3_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a0_tab = a0_tab + 0x0698;
-                    v0_i = work->pairIndex;
-                    pAA8 = (void *)0x01B00000;
-                    __asm__ volatile("" : "+r"(pAA8)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a[0].p = o100;
-                    p3b30 = (void *)0x01B10000;
-                    __asm__ volatile("" : "+r"(p3b30)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    v0_i = v0_i << 2;
-                    a1_v = *(s32 *)(r3_b + 0x3B5C);
-                    v0_i = v0_i + (u32)a0_tab;
-                    pAA8 = (u8 *)pAA8 + 0x0AA8;
-                    v1_v = *(s32 *)v0_i;
-                    p3b30 = (u8 *)p3b30 + 0x3B30;
-                    a0 = a;
-                    a[2].p = oE7;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a[3].i = a1_v;
-                    a[5].i = v1_v;
-                    a[1].p = pAA8;
-                    a[4].p = p3b30;
-                    func_01B11798(a0);
-                }
+                o40->step = D_01B04C40[0][0].step;
+                o40->multiplier = D_01B04C40[0][0].multiplier;
+
+                p6_e7c0_c10(oE7, D_01B00A88, D_01B00860, o40, rot, o30);
+                oE7->order = 0;
+                pAA8 = D_01B00AA8;
+                p6_11798(o100, pAA8, oE7, D_01B13B5C, D_01B13B30, D_01B00698[work->pairIndex]);
             }
             {
-                s32 idx;
-                OrbitFollower *o40;
-                P6Node30 *o30;
-                P6Obj150 *oE7;
-                P6PartObj *o100;
-                {
-                    s32 idx336;
-                    u8 *a1;
-                    u8 *v0;
-                    s32 c336;
-                    /* DEBT(REG): Keep the scaled index in $6 across parallel address calculations. */
-                    /* DEBT(REG): Keep the scaled index in $17 across parallel address calculations. */
-                    register s32 t64 __asm__("$17");
-                    s32 t48;
+                s32 idx = work->pairIndex;
+                OrbitFollower *f1 = &D_01B04C40[1][0];
+                OrbitFollower *o40 = &D_01B04C40[1][idx + 1];
+                P6PartObj *o100 = &D_01B042F0[1][idx + 1];
+                P6Node30 *o30 = &D_01B02F40[1][idx + 1];
+                P6Obj150 *oE7 = &D_01B03520[1][idx + 1];
 
-                    r6_b = (u8 *)D_01B02F70_b;
-                    idx = work->pairIndex;
-                    r3_b = (u8 *)0x01B00000;
-                    __asm__ volatile("" : "+r"(r3_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a1 = r6_b + 0xC0;
-                    r3_b = r3_b + 0x4C40;
-                    v0 = r3_b + 0x140;
-                    c336 = 336;
-                    __asm__("mult1 %0, %1, %2" : "=r"(r6_b) : "r"(idx), "r"(c336));
-                    __asm__("" :  : "r"(r3_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    t64 = idx << 6;
-                    a0 = (void *)0x01B00000;
-                    o40 = (OrbitFollower *)(t64 + (u32)v0);
-                    __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    t48 = idx * c48;
-                    a0 = (u8 *)a0 + 0x43F0;
-                    __asm__("" :  : "r"(a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    r3_b = (u8 *)a0 + 0x400;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    idx = idx << 8;
-                    idx336 = (s32)r6_b;
-                    __asm__ volatile("" : "+r"(a1) : "r"(t48) : "$2", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$22", "$23", "$24", "$25"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    o100 = (P6PartObj *)(idx + (u32)r3_b);
-                    r6_b = (u8 *)0x01B00000;
-                    __asm__ volatile("" : "+r"(r6_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a[1].p = s4_p;
-                    r6_b = r6_b + 0x3670;
-                    __asm__("" :  : "r"(r6_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    v0 = (u8 *)idx336;
-                    a0 = r6_b + 0x540;
-                    o30 = (P6Node30 *)(t48 + (u32)a1);
-                    a0 = v0 + (u32)a0;
-                    __asm__("" : "+r"(a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a[0].p = o30;
-                    oE7 = (P6Obj150 *)a0;
-                    __asm__("" : : : "$22", "$23"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    func_01B0CFA0(a);
-                }
-                {
-                    float f0b;
-                    r3_b = (u8 *)&D_01B04BF0_3;
-                    o30->v.y = f20;
-                    o30->v.x = -1.0f;
-                    o30->v.z = f20;
-                    a[2].p = r3_b;
-                    f0b = work->scale;
-                    a[0].p = o40;
-                    f0b = f0b * f21;
-                    a[1].p = s4_p;
-                    o30->v.w = f0b;
-                    func_01B07FB0((AttachFollower *)a);
-                }
-                {
-                    void *p3250;
-                    float f0b;
-                    a0 = &D_01B04D40_0;
-                    r5_p = D_01B00860_1;
-                    f0b = ((OrbitFollower *)a0)->step;
-                    r6_b = (u8 *)0x01B00000;
-                    __asm__ volatile("" : "+r"(r6_b) : "r"(a0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a[1].p = s4_p;
-                    r6_b = r6_b + 0x4D40;
-                    __asm__ volatile("" : "+r"(r6_b)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    o40->step = f0b;
-                    p3250 = &D_01B03250_2;
-                    a[2].p = r5_p;
-                    a0 = a;
-                    f0b = ((OrbitFollower *)r6_b)->multiplier;
-                    a[3].p = o40;
-                    o40->multiplier = f0b;
-                    a[4].p = p3250;
-                    a[5].p = o30;
-                    a[0].p = oE7;
-                    func_01B0E7C0(a0);
-                }
-                {
-                    u8 *v1_tab;
-                    s32 a1_v;
-                    s32 v0_i;
-                    s32 v1_v;
-                    a0 = oE7;
-                    r6_b = (u8 *)0x01B10000;
-                    v1_tab = (u8 *)0x01B00000;
-                    __asm__("" : "+r"(a0), "+r"(r6_b), "+r"(v1_tab)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    ((P6Obj150 *)a0)->order = 0;
-                    v1_tab = v1_tab + 0x0698;
-                    a0 = a;
-                    a1_v = *(s32 *)(r6_b + 0x3B5C);
-                    v0_i = work->pairIndex;
-                    r6_b = (u8 *)oE7;
-                    __asm__("" : "+r"(v0_i) :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    a[0].p = o100;
-                    v0_i = v0_i << 2;
-                    a[1].p = pAA8;
-                    v0_i = v0_i + (u32)v1_tab;
-                    a[2].p = r6_b;
-                    v1_v = *(s32 *)v0_i;
-                    a[3].i = a1_v;
-                    a[4].p = p3b30;
-                    a[5].i = v1_v;
-                    func_01B11798(a0);
-                }
+                p6_cfa0(o30, D_01B00A88);
+                o30->v.x = -1.0f;
+                o30->v.y = 1.0f;
+                o30->v.z = 1.0f;
+                o30->v.w = work->scale * 0.12f;
+
+                p6_7fb0(o40, D_01B00A88, &D_01B04BF0);
+                o40->step = f1->step;
+                o40->multiplier = f1->multiplier;
+
+                p6_e7c0_c10b(oE7, D_01B00A88, D_01B00860, o40, &D_01B03250, o30);
+                oE7->order = 0;
+                p6_11798(o100, pAA8, oE7, D_01B13B5C, D_01B13B30, D_01B00698[work->pairIndex]);
             }
+
             if (++work->pairIndex >= 3) {
                 work->state++;
             }
         }
-    }
         break;
-    case 11: /* Accelerate both sides once the first follower slows down. */
-    {
-        r3_b = (u8 *)0x01B00000;
-        /* DEBT(ORDER): Keep r3_b live during the speed change. */
-        __asm__("" : "+r"(r3_b));
-        r2_b = (s32)(r3_b + 0x4C40);
-        /* DEBT(ORDER): Keep r2_b live during the speed change. */
-        __asm__("" : "+r"(r2_b));
-        if (((OrbitFollower *)r2_b)->step <= 0.005f) {
+    case 11: /* Once the lead follower slows down, accelerate all followers to converge. */
+        if (D_01B04C40[0][0].step <= 0.005f) {
             s32 i;
-            a0 = (OrbitFollower *)r2_b + 4;
-            for (i = 0; i < 4; i++, r2_b += sizeof(OrbitFollower), a0 = (u8 *)a0 + sizeof(OrbitFollower)) {
-                ((OrbitFollower *)a0)->multiplier = 1.17f;
-                ((OrbitFollower *)r2_b)->multiplier = 1.17f;
+            OrbitFollower *f = &D_01B04C40[0][0];
+            OrbitFollower *g = &D_01B04C40[1][0];
+            for (i = 0; i < 4; i++, f++, g++) {
+                g->multiplier = 1.17f;
+                f->multiplier = 1.17f;
             }
             work->state = 50;
             goto again;
         }
-    }
         break;
-    case 50: /* Finish when the lead follower reaches the endpoint. */
-        if (1.0f <= D_01B04C40[0].progress) {
-            /* DEBT(REG): Keep p in $16 across argument setup for the final effect. */
-            register Word *p __asm__("$16");
+    case 50: /* Final flash/impact burst and tear-down of all eight orbit part objects. */
+        if (1.0f <= D_01B04C40[0][0].progress) {
+            float vec[4];
             P6Node30 *e0;
             P6Node30 *e1;
+            OrbitNode *orbit;
             void *p2ca0;
-            /* DEBT(REG): Keep the orbit basis in $19 while preparing the next message. */
-            register OrbitNode *p4bf0 __asm__("$19");
             P6Obj150 *p3fa0;
-            /* DEBT(REG): Preserve the particle cursor across the cleanup calls. */
-            register P6PartObj *p42f0 __asm__("$23");
+            P6PartObj *p4af0;
+            P6PartObj *p42f0;
             s32 i;
-            {
-                s32 arg1 = -5;
-                s32 arg0 = D_01B006A8;
-                s32 arg2 = 0;
-                r2_b = 7;
-                __asm__("" : "+r"(arg1), "+r"(r2_b) : "r"(arg0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                i = r2_b;
-                func_001C5E90(arg0, arg1, arg2);
-            }
-            {
-                e0 = &D_01B02EE0[0];
-                r3_b = (u8 *)0x01B00000;
-                p = &a[4];
-                a[4].p = e0;
-                __asm__ volatile("" : "+r"(r3_b), "+r"(e0), "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                r3_b = r3_b + 0x0A88;
-                p4bf0 = (OrbitNode *)0x01B00000;
-                __asm__ volatile("" : "+r"(p4bf0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                p2ca0 = D_01B02CA0;
-                p3fa0 = &D_01B03FA0;
-                p4bf0 = (OrbitNode *)((u8 *)p4bf0 + 0x4BF0);
-                __asm__ volatile("" : "+r"(a0) :  : "$22", "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                p[1].p = r3_b;
-                func_01B0CFA0(p);
-            }
-            {
-                float *e0_f20 = &e0->v.x;
-                a[5].p = e0_f20;
-                a[4].p = p2ca0;
-                e1 = e0 + 1;
-                func_01B09270(p);
-                {
-                    a0 = &D_01B04AF0;
-                    /* The relocated symbol immediately follows the eight particle objects. */
-                    p42f0 = (P6PartObj *)((u32)a0 - 8 * sizeof(P6PartObj));
-                }
-                func_002DCEC8(a, p4bf0->axisX);
-                func_002DD068(a, a, 5.0f);
-                func_002DD020(e0_f20, e0_f20, a);
-            }
+
+            func_001C5E90(D_01B006A8, -5, 0);
+            e0 = &D_01B02EE0[0];
+            orbit = &D_01B04BF0;
+            p2ca0 = D_01B02CA0;
+            p3fa0 = &D_01B03FA0;
+            p4af0 = &D_01B04AF0;
+            p42f0 = p4af0 - 8;
+
+            p6_cfa0(e0, D_01B00A88);
+            e1 = e0 + 1;
+            p6_9270(p2ca0, &e0->v.x);
+            func_002DCEC8(vec, orbit->axisX);
+            func_002DD068(vec, vec, 5.0f);
+            func_002DD020(&e0->v.x, &e0->v.x, vec);
             e0->v.w = 1.0f;
+            p6_cfa0_after(e1, D_01B00A88, &e0->v.w);
             {
-                r5_p = D_01B00A88_1;
-                __asm__("" : "+r"(r5_p) : "m"(e0->v.w)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                *(void **)&a[4].p = e1;
-                p[1].p = r5_p;
-                func_01B0CFA0(p);
-            }
-            {
-                float f01 = 0.1f;
-                void *v0;
-                void *v1;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                v0 = D_01B00860;
-                a[4].p = p3fa0;
-                e1->v.z = 1.0f;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                v1 = D_01B00830;
-                e1->v.w = f01;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                p[2].p = v0;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                r6_b = D_01B00A88_2;
-                a[7].p = e0;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                p[4].p = v1;
-                a[9].p = e1;
-                e1->v.y = 1.0f;
-                e1->v.x = 1.0f;
-                p[1].p = r6_b;
-                func_01B0E7C0(p);
-            }
-            {
-                s32 v3b5c = D_01B13B5C;
-                void *paa8 = D_01B00AA8;
-                __asm__("" : : : "$4"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                r5_p = D_01B13B30;
-                p3fa0->order = 1;
-                p[1].p = paa8;
-                r6_b = (u8 *)2;
-                a[7].i = v3b5c;
-                p[4].p = r5_p;
-                p[5].i = (s32)r6_b;
-                a[4].p = &D_01B04AF0_b;
-                a[6].p = p3fa0;
-                func_01B11798(p);
-            }
-            {
-                void *d690;
-                void *p7d0;
-                void *p4e78;
-                __asm__("" : : : "$2"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                d690 = D_01B00690;
-                a0 = D_01B00A88_3;
-                p[1].p = a0;
-                p7d0 = D_01B007D0;
-                a[6].p = p3fa0;
-                p[3].p = p7d0;
-                r3_b = (u8 *)1;
-                a[8].p = d690;
-                p4e78 = D_01B04E78;
-                p[5].i = (s32)r3_b;
-                a0 = p;
-                a[4].p = p4e78;
-                func_01B10F28(a0);
-                a[4].p = p4e78;
-                a[5].i = 0;
-                func_01B10EF0(p);
-            }
-            {
-                void *arg0 = D_01B00690_1;
-                s32 arg2 = 0;
-                __asm__("" :  : "r"(arg2) : "$2", "$3"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                func_0014D3F0(7, 1, (int)op_oef2_a_get(arg0, 5, arg2));
-            }
-            {
-                s32 cond;
-            loop50:
-                t0 = p42f0;
-                func_01B118F0(&t0);
+                void *msg[6];
+                P6Slot *p = (P6Slot *)msg;
                 {
-                    r6_b = (u8 *)i;
-                    /* DEBT(ORDER): Repeat the work operand to reproduce allocator pressure at the loop exit. */
-                    __asm__("" : "+r"(r6_b) : "r"(work));
-                    t1 = p42f0;
-                    r6_b--;
-                    p42f0++;
-                    i = (s32)r6_b;
-                    func_01B117E8(&t1);
+                    float f01 = 0.1f;
+                    void *v0;
+                    void *v1;
+                    /* DEBT(ORDER): load 0.1f literal ahead of D_01B00860 materialization. */
+                    __asm__("" : "+f"(f01));
+                    v0 = D_01B00860;
+                    /* DEBT(ORDER): keep v0 in $2 and avoid $3/$6 conflict so v1 = D_01B00830 lands in $3. */
+                    __asm__("" : "+r"(p), "+f"(f01) : "r"(v0) : "$3", "$6");
+                    msg[0] = p3fa0;
+                    e1->v.z = 1.0f;
+                    v1 = D_01B00830;
+                    /* DEBT(ORDER): keep e1->v.w = 0.1f store after lui v1, %hi(D_01B00830). */
+                    __asm__("" : "+r"(v0) : : "memory");
+                    e1->v.w = f01;
+                    p[2].p = v0;
+                    msg[3] = e0;
+                    p[4].p = v1;
+                    msg[5] = e1;
+                    /* DEBT(ORDER): keep p[1].p = D_01B00A88 store after msg[5] = e1. */
+                    __asm__("" : "=m"(p[1]));
+                    e1->v.y = 1.0f;
+                    e1->v.x = 1.0f;
+                    p[1].p = D_01B00A88;
+                    func_01B0E7C0(p);
                 }
-                if (i >= 0) {
-                    goto loop50;
+                {
+                    s32 d3b5c = D_01B13B5C;
+                    void *paa8 = D_01B00AA8;
+                    /* DEBT(REG): keep D_01B13B30 in $5 (a1) instead of $8 (t0) across 11798 setup. */
+                    register void *p3b30 __asm__("$5");
+                    /* DEBT(REG): keep immediate 2 in $6 (a2) instead of reusing $2 (v0). */
+                    register s32 two __asm__("$6");
+                    /* DEBT(REG): keep immediate 1 in $2 (v0) for p3fa0->order store. */
+                    register s32 one __asm__("$2");
+                    /* DEBT(ORDER): reserve $2/$4/$5/$6 across d3b5c/paa8 loads so d3b5c lands in $7 (a3) and paa8 in $3 (v1). */
+                    __asm__("" : "=m"(p[1]) : : "$4", "$2", "$5", "$6");
+                    p3b30 = D_01B13B30;
+                    one = 1;
+                    p3fa0->order = one;
+                    p[1].p = paa8;
+                    two = 2;
+                    msg[3] = (void *)d3b5c;
+                    p[4].p = p3b30;
+                    p[5].i = two;
+                    msg[0] = p4af0;
+                    msg[2] = p3fa0;
+                    func_01B11798(p);
                 }
+                {
+                    /* DEBT(REG): keep D_01B00690 in $5 (a1) instead of swapping $4/$5 with D_01B00A88. */
+                    register void *d690 __asm__("$5") = D_01B00690;
+                    void *p7d0;
+                    /* DEBT(REG): keep D_01B04E78 in $17 (s1) (reusing e1) so p stays in $16 (s0) and e0 in $18 (s2). */
+                    register void *p4e78 __asm__("$17");
+                    p[1].p = D_01B00A88;
+                    msg[2] = p3fa0;
+                    p7d0 = D_01B007D0;
+                    p[3].p = p7d0;
+                    msg[4] = d690;
+                    p4e78 = D_01B04E78;
+                    p[5].i = 1;
+                    msg[0] = p4e78;
+                    func_01B10F28(p);
+                    msg[0] = p4e78;
+                    msg[1] = (void *)0;
+                    func_01B10EF0(p);
+                }
+            }
+            func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00690, 5, 0));
+
+            for (i = 0; i < 8; i++, p42f0++) {
+                p6_118f0(p42f0);
+                p6_117e8(p42f0);
             }
             work->state = 10000;
             goto again;
         }
         break;
     case 10000:
-        t2 = task->self;
-        func_01B127F0(&t2);
+        p6_127f0(task->self);
         break;
     }
     work->frames++;
