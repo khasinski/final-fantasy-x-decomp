@@ -31,9 +31,14 @@ extern void func_01B09B70(void *);
 extern void func_01B032C8(void *, void *, void *);
 extern void func_01B035E8(void *, void *, void *);
 
+static __inline__ void call_f1f0(void *p) {
+    void *m = p;
+    func_01B0F1F0(&m);
+}
+
 void func_01B03760(TaskArg3760 *a0) {
-    register void *r2_2_1 __asm__("$2");
-    register void *r_3_1 __asm__("$3");
+    register void *r2_2_1 __asm__("$2"); /* DEBT(REG): pin $v0 for D_01B00800 in case 22 func_01B0D928 call setup */
+    register void *r_3_1 __asm__("$3");  /* DEBT(REG): pin $v1 across case 0 pointer setups to match ee-gcc register selection */
     u8 *r_16_1;
     float sp0[4];
     union {
@@ -62,7 +67,6 @@ void func_01B03760(TaskArg3760 *a0) {
             float f0C;
         } m8b;
     } a10;
-    void *a40[1];
     u8 *fp = a0->work;
 
 loop:
@@ -76,9 +80,9 @@ loop:
             u8 *s7 = fp + 0x670;
             u8 *s3 = fp + 0x700;
             u8 *p7a0 = fp + 0x7A0;
-            register u8 *s4 __asm__("$20") = fp + 0x6A0; /* DEBT(REG): pin to match ee-gcc register allocation */
+            register u8 *s4 __asm__("$20") = fp + 0x6A0; /* DEBT(REG): keep fp+0x6A0 in $s4 across case 0 calls */
             u8 *s6 = fp + 0x80;
-            register u8 *s5 __asm__("$21") = fp + 0x6D0; /* DEBT(REG): pin to match ee-gcc register allocation */
+            register u8 *s5 __asm__("$21") = fp + 0x6D0; /* DEBT(REG): keep fp+0x6D0 in $s5 across case 0 calls */
             u8 *p6c0;
             u8 *p730;
             u8 *p20;
@@ -119,14 +123,14 @@ loop:
             }
             {
                 r_3_1 = fp + 0x6C0;
-                __asm__("" : "+r"(r_3_1));
+                __asm__("" : "+r"(r_3_1)); /* DEBT(ORDER): keep fp+0x6C0 spill store ahead of func_01B05890 setup */
                 p6c0 = r_3_1;
             }
 
             {
                 void *v0 = p5a0;
                 void **p_arg;
-                __asm__("" : "+r"(v0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__("" : "+r"(v0)); /* DEBT(ORDER): keep p5a0 reload ahead of move a0,s1 in func_01B05890 */
                 p_arg = a10.p;
                 {
                     void *v1 = p660;
@@ -174,19 +178,19 @@ loop:
                     void **p = a10.p;
                     void **p_arg;
                     void *v0 = p7a0;
-                    __asm__("" : "+r"(v0));
+                    __asm__("" : "+r"(v0)); /* DEBT(ORDER): keep p7a0 reload ahead of D_01B00800 materialization */
                     r_16_1 = D_01B00800;
-                    __asm__("" : "+r"(r_16_1));
+                    __asm__("" : "+r"(r_16_1)); /* DEBT(ORDER): prevent CSE from hoisting D_01B00800 across earlier calls */
                     *(void *volatile *)&a10.p[5] = s7;
                     *(void *volatile *)&a10.p[0] = v0;
                     p_arg = p;
                     p[2] = r_16_1;
-                    __asm__ volatile("" : "+r"(p_arg));
+                    __asm__ volatile("" : "+r"(p_arg)); /* DEBT(ORDER): keep move a0,s1 and p[2] store ahead of p[1]/p[4]/p[3] */
                     p[1] = s2;
                     a10.p[4] = s3;
                     {
                         r_3_1 = p640;
-                        __asm__("" :  : "r"(r_3_1));
+                        __asm__("" :  : "r"(r_3_1)); /* DEBT(ORDER): keep p640 reload in $v1 for a10.p[3] */
                         a10.p[3] = r_3_1;
                     }
                     func_01B0C038(p_arg);
@@ -213,7 +217,7 @@ loop:
                     p[2] = k1;
                     {
                         void **p_arg = p;
-                        __asm__ volatile("" : "+r"(p_arg));
+                        __asm__ volatile("" : "+r"(p_arg)); /* DEBT(ORDER): keep move a0,s1 and li v0,1 ahead of p6c0 reload */
                         a10.p[1] = p6c0;
                         func_01B059A8(p_arg);
                     }
@@ -236,7 +240,7 @@ loop:
                 void **p = a10.p;
                 a10.p[3] = s4;
                 a10.p[0] = fp + 0x8F0;
-                *(volatile void **)&p[2] = r_16_1;
+                p[2] = r_16_1;
                 a10.p[4] = s3;
                 a10.p[5] = s5;
                 p[1] = s2;
@@ -256,7 +260,7 @@ loop:
                 void **p_arg;
                 *(s32 *)(fp + 0x760) = 0;
                 p_arg = a10.p;
-                __asm__ volatile("" : "+r"(p_arg)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__ volatile("" : "+r"(p_arg)); /* DEBT(ORDER): keep move a0,s1 between fp+0x760 and fp+0x764..0x768 stores */
                 *(volatile s32 *)(fp + 0x764) = 0;
                 *(volatile s32 *)(fp + 0x750) = 0;
                 *(volatile s32 *)(fp + 0x754) = 0;
@@ -288,21 +292,19 @@ loop:
 
                 {
                     float f5 = 0.5f;
-                    float f03;
-                    void **p_arg = p;
-                    f03 = 0.03f;
-                    __asm__("" : "+r"(s0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                    float f03 = 0.03f;
+                    __asm__("" : "+r"(s0)); /* DEBT(ORDER): keep 0.5f load in $f0 ahead of 0.03f load in $f1 */
                     *(float *)(s0 + 0x30) = f5;
                     a10.m8b.p00 = s0;
                     *(float *)&p[2] = f03;
-                    *(volatile float *)(s0 + 0x6C) = f5;
-                    *(volatile float *)(s0 + 0x68) = f5;
-                    *(volatile float *)(s0 + 0x64) = f5;
-                    *(volatile float *)(s0 + 0x60) = f5;
-                    *(volatile float *)(s0 + 0x38) = f5;
-                    *(volatile float *)(s0 + 0x34) = f5;
+                    *(float *)(s0 + 0x68) = f5;
+                    *(float *)(s0 + 0x64) = f5;
+                    *(float *)(s0 + 0x60) = f5;
+                    *(float *)(s0 + 0x38) = f5;
+                    *(float *)(s0 + 0x34) = f5;
+                    *(float *)(s0 + 0x6C) = f5;
                     a10.m8b.p04 = 0;
-                    func_01B08B18(p_arg);
+                    func_01B08B18(p);
                 }
             }
 
@@ -315,7 +317,7 @@ loop:
                 p_arg = p;
                 {
                     void *v1 = p7a0;
-                    __asm__ volatile("" : "+r"(p_arg), "+r"(d770), "+r"(v1) : "r"(d640)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                    __asm__("" : "+r"(p_arg), "+r"(d770), "+r"(v1) : "r"(d640)); /* DEBT(ORDER): keep D_01B00640/D_01B00770/p7a0 loads and move a0,s1 ordered before func_01B0D928 args */
                     a10.p[2] = v1;
                 }
                 p[3] = d770;
@@ -382,7 +384,7 @@ loop:
                 void *d800 = D_01B00800;
                 void *k1 = (void *)1;
                 void **p_arg;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__(""); /* DEBT(ORDER): keep D_01B00640 load ahead of p[1]/p[2] stores in case 20 func_01B0D928 */
                 p[1] = s1;
                 p_arg = p;
                 p[2] = d800;
@@ -429,12 +431,12 @@ loop:
                 float f5;
                 float f1_loc;
                 *(volatile float *)(fp + 0x754) = 0.0f;
-                __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__(""); /* DEBT(ORDER): keep fp+0x754 store ahead of D_01B00A68 materialization */
                 p00 = D_01B00A68;
                 *(float *)(fp + 0x794) = 0.0f;
                 f12 = 12.0f;
                 p_arg = p;
-                __asm__ volatile("" : "+r"(p_arg) : "f"(f12));
+                __asm__ volatile("" : "+r"(p_arg) : "f"(f12)); /* DEBT(ORDER): keep 12.0f load in $f0 and move a0,s0 ahead of m4328 field stores */
                 a10.m4328.p04 = 0;
                 s2 = fp + 0x640;
                 a10.m4328.p08 = 0;
@@ -447,7 +449,7 @@ loop:
                 *(float *)&((float *)p)[5] = f1_loc;
                 {
                     float f20 = 20.0f;
-                    __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                    __asm__(""); /* DEBT(ORDER): keep 20.0f load in $f0 ahead of m4328.p18/p00/f1C stores */
                     *(void *volatile *)&a10.m4328.p18 = 0;
                     *(void *volatile *)&a10.m4328.p00 = p00;
                     *(volatile float *)&((float *)p)[7] = f20;
@@ -471,7 +473,7 @@ loop:
                 r2_2_1 = D_01B00800;
                 p[1] = v1;
                 k2 = (void *)2;
-                *(volatile void **)&p[2] = r2_2_1;
+                p[2] = r2_2_1;
                 a10.p[3] = s2;
                 a10.p[4] = d640;
                 p[5] = k2;
@@ -517,9 +519,7 @@ loop:
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10000:
         if (*(u32 *)(fp + 0xB58) & 20000) {
-            TaskArg3760 *t = a0;
-            a40[0] = t->task;
-            func_01B0F1F0(a40);
+            call_f1f0(a0->task);
         }
         break;
     }
