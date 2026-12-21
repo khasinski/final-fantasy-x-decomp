@@ -107,7 +107,7 @@ void func_0018ABA8(u8 *dst, int count, int mode)
         }
         if ((u32)i < D_0065FD24) {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             sceGsExecStoreImage(&tag, dst);
             if (sub >= 4) {
@@ -117,7 +117,7 @@ void func_0018ABA8(u8 *dst, int count, int mode)
         } else {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             sceGsExecStoreImage(&tag, dst);
         }
@@ -156,7 +156,7 @@ int func_0018ADB8(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end
         }
         if ((u32)i < D_0065FD24) {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             sceGsExecStoreImage(&tag, o->rec[i].q);
             if (sub >= 4) {
@@ -166,7 +166,7 @@ int func_0018ADB8(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end
         } else {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             sceGsExecStoreImage(&tag, o->rec[i].q);
         }
@@ -205,7 +205,7 @@ void func_0018AFE8(u8 *dst, int count, int mode)
         }
         if ((u32)i < D_0065FD24) {
             sceGsSetDefLoadImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             func_002DAC50(&tag, dst);
             if (sub >= 4) {
@@ -215,7 +215,7 @@ void func_0018AFE8(u8 *dst, int count, int mode)
         } else {
             sceGsSetDefLoadImage(&tag, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
             addr += 0x100;
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             func_002DAC50(&tag, dst);
         }

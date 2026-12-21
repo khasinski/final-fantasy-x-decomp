@@ -2960,7 +2960,7 @@ void func_002AB3F8(EncRayWork *a0, float *a1)
     }
 }
 
-void GetCop0(int);
+void FlushCache(int);
 
 void func_002AB678(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float *pos_arg, EncRayPacket *pkt)
 {
@@ -3057,7 +3057,7 @@ void func_002AB678(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float
         pkt->drawRegs = 0x412412ULL;
     }
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(D_003F395C, pkt);
     func_002DA610(0, 0);
 }

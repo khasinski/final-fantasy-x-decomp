@@ -179,5 +179,5 @@ INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FD0);
 void func_002F7FE0(void);
 INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FE0);
 
-void func_002F7FF0(void);
-INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FF0);
+void RFU003(void);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", RFU003);

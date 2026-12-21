@@ -62,7 +62,7 @@ int func_0018FDD0(R2Pkt *b)
 void func_0018FE28(R2Pkt *b) {
     DmaChannel *p = func_002DB6D8(2);
 
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(p, b->base);
     sceDmaSync(p, 0, 0);
 }

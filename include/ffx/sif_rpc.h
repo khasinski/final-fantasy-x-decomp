@@ -175,7 +175,7 @@ extern int D_005663D4;
 extern int D_005663E0;          /* callback thread semaphore */
 extern int D_0078D60C;
 extern char D_00576BC8[];
-void ExitThread(void);
+void ExitDeleteThread(void);
 extern char D_0078C5C0[0x400];  /* dir/table name returned by the IOP (read uncached) */
 
 /* ---- cdvd client (Sony libcdvd, c_2E08F0) ---- */
@@ -194,9 +194,9 @@ extern s32 D_0078D610;
 extern ThreadParam D_0078D618;
 extern ThreadParam D_0078D648;
 extern char D_00584670[];       /* _gp */
-s32 iReleaseAlarm(ThreadParam *p);          /* CreateThread */
+s32 func_002F81E0(ThreadParam *p);          /* CreateThread */
 void func_002F8200(s32 tid, void *arg);     /* StartThread */
-void EnableDispatchThread(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
+void func_002F8270(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
 
 /* ---- event resource slots (c_298D80) ---- */
 void func_00120108(char *fmt, ...); /* debug print, also in t6.h */
@@ -238,7 +238,7 @@ extern int D_00568E94;
 extern int D_00568E98;
 int _lf_bind(void);
 int _lf_version(void);
-void GetMemorySize(void);
+void func_002F8850(void);
 
 /* ---- memory card wrappers (c_2D8340) ---- */
 extern int D_0078BA54;          /* card change mask seen last time */

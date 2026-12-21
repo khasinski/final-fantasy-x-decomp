@@ -110,7 +110,7 @@ void ovl_09064_01b0d930(PktD930 *pkt, float alpha, float u0, float v0, float u1,
 
     ch = func_002DB6D8(2);
     ch->chcr.word |= 0x40;
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(ch, pkt);
     func_002DA610(0, 0);
 }

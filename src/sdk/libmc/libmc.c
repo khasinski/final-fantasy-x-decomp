@@ -22,7 +22,7 @@ int sceMcInit(void)
         sema.option = 0;
         sema.initCount = 1;
         sema.maxCount = 1;
-        D_0056638C = RFU063(&sema);
+        D_0056638C = CreateSema(&sema);
     }
     sceMcSync(0, 0, 0);
     func_002F8420(D_0056638C);
@@ -276,7 +276,7 @@ int sceMcWrite(int fd, void *buf, int size)
     for (i = 0; i < D_0078C080.origin; i++) {
         D_0078C080.data[i] = src[i];
     }
-    GetCop0(0);
+    FlushCache(0);
     ret = func_002FB4C8(&D_0078C000, 6, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 6;
@@ -297,8 +297,8 @@ void mcHearAlarm_(s32 a, s32 b, s32 sema)
 
 void mcDelayThread(u16 id)
 {
-    _DisableDmac(id, mcHearAlarm, iReleaseWaitThread());
-    iReferThreadStatus();
+    SetAlarm(id, mcHearAlarm, func_002F82D0());
+    SleepThread();
 }
 
 int sceMcSync(int mode, int *cmd, int *result)
@@ -558,7 +558,7 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
     D_0078C0B0.table = &D_0078C040;
     func_002F0C10(D_0078C0B0.name, name, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
-    GetCop0(0);
+    FlushCache(0);
     ret = func_002FB4C8(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0xE;
@@ -591,7 +591,7 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
     func_002F0C10(D_0078C040.name, dst, 0x20);
     D_0078C040.name[0x1F] = 0;
     D_0078C0B0.table = &D_0078C040;
-    GetCop0(0);
+    FlushCache(0);
     ret = func_002FB4C8(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x13;

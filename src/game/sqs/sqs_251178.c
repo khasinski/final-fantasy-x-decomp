@@ -147,13 +147,13 @@ int func_00251720(int unused, const void *source, int iopAddress, int size)
 {
     int r;
 
-    GetCop0(0);
+    FlushCache(0);
     D_0069BF00[0].eeAddress = (int)source;
     D_0069BF00[0].iopAddress = iopAddress;
     D_0069BF00[0].size = size;
     D_0069BF00[0].attributes.word = SIF_DMA_NORMAL;
     do {
-        r = isceSifDmaStat(D_0069BF00, 1);
+        r = sceSifSetDma(D_0069BF00, 1);
     } while (r == 0);
     D_0069C8C0 = r;
     return r;
@@ -164,7 +164,7 @@ int func_002517A8(int a, int wait)
     int i;
     int r;
 
-    GetCop0(0);
+    FlushCache(0);
     i = 1;
     do {
         if (i != 0) { /* no delay before the first poll */
@@ -173,7 +173,7 @@ int func_002517A8(int a, int wait)
             for (i = 0x10000; i != -1; i--) {
             }
         }
-        r = _print(D_0069C8C0);
+        r = sceSifDmaStat(D_0069C8C0);
     } while (wait != 0 && r >= 0);
     return r;
 }
@@ -974,7 +974,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
         dst += half * (D_0069BFC8 / 2);
     }
     D_0069C8EC &= ~(1 << half);
-    GetCop0(0);
+    FlushCache(0);
     if (a2 != 0) {
         s16 *out = D_0069CD80;
         func_00252D00((u8 *)a2, out);
@@ -1032,7 +1032,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
     if (n != 0) {
         int r;
         do {
-            r = isceSifDmaStat(D_0069BF00, n);
+            r = sceSifSetDma(D_0069BF00, n);
         } while (r == 0);
         D_0069C8C0 = r;
     }
@@ -1082,7 +1082,7 @@ void func_00253628(int a, int b)
             D_0069BF78 |= 1;
             return;
         }
-        GetCop0(0);
+        FlushCache(0);
         n = 0;
         p = D_0069BF00;
         if (a != 0) {
@@ -1103,7 +1103,7 @@ void func_00253628(int a, int b)
             p->attributes.word = SIF_DMA_NORMAL;
         }
         do {
-            r = isceSifDmaStat(D_0069BF00, n);
+            r = sceSifSetDma(D_0069BF00, n);
         } while (r == 0);
         D_0069C8C0 = r;
     }
@@ -1122,7 +1122,7 @@ void func_00253788(int a, int b) {
     s32 r;
 
     if (a != 0) {
-        GetCop0(0);
+        FlushCache(0);
         p = D_0069BF00;
         if (b > 0xA0000) {
             D_0069BF00[0].eeAddress = a;
@@ -1142,7 +1142,7 @@ void func_00253788(int a, int b) {
         }
         p->attributes.word = SIF_DMA_NORMAL;
         do {
-            r = isceSifDmaStat(D_0069BF00, n);
+            r = sceSifSetDma(D_0069BF00, n);
         } while (r == 0);
         D_0069C8C0 = r;
     }
@@ -1369,7 +1369,7 @@ retry:
         }
         goto retry; /* DEBT(GOTO): structured if/loop likely original */
     }
-    GetCop0(0);
+    FlushCache(0);
     D_0069BF74 = D_0069BF78 = 0;
     D_0069C8CC = 0;
     D_0069C8EC = 3;

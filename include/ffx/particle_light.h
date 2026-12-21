@@ -665,7 +665,7 @@ extern int *D_00327020;
 extern SifClientData D_0069BF48; /* second client, also addressed directly by the command sender */
 
 /* ---- func_002517A8 ---- */
-int _print(int a);
+int sceSifDmaStat(int a);
 
 /* ---- func_002518C8 ---- */
 /* D_00327010 is advanced by the SIF RPC end callback (interrupt context); func_002518C8 busy-waits on it and the

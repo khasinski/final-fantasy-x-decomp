@@ -74,7 +74,7 @@ extern V7CharQ D_00791A38;
 extern int D_00791A30; /* semaphore */
 
 int func_002F8ED8(int irq);
-int AddDmacHandler2(int irq, int id);
+int RemoveDmacHandler(int irq, int id);
 extern int D_00792394;
 extern int D_00568DEC;
 int func_002F9EE0(const char *fmt, void *ap);

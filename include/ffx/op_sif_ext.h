@@ -54,7 +54,7 @@ double func_002EA450(s64 u);
 
 /* ---- #99 c_2F8FC8 ---- */
 extern u8 D_00791E40[];
-typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for ExecOSD */
+typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for Deci2Call */
     int w0;
     int w4;
     int w8;

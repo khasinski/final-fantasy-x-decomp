@@ -4148,141 +4148,141 @@ func_002F74C0	_strtoul_r	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/strtou
 func_002F76E0	strtoul	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdlib/strtoul size-seq run 4
 func_002F7718	__submore	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdio/ungetc size-seq run 4
 func_002F7808	ungetc	ico	ico-mainmap-sizeseq	high	ICO sce/libc/stdio/ungetc size-seq run 4
-func_002F8000	RFU003	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8010	Exit	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8020	RFU005	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8030	LoadExecPS2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8040	ExecPS2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8050	RFU008	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8060	RFU009	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8070	AddSbusIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8080	RemoveSbusIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8090	Interrupt2Iop	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F80A0	SetVTLBRefillHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F80B0	SetVCommonHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F80C0	SetVInterruptHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F80D0	AddIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F80E0	AddIntcHandler2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F80F0	RemoveIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8100	AddDmacHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8110	AddDmacHandler2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8120	RemoveDmacHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8130	_EnableIntc	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8140	_DisableIntc	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8150	_EnableDmac	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8160	_DisableDmac	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8170	SetAlarm	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8180	ReleaseAlarm	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8190	_iEnableIntc	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F81A0	_iDisableIntc	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F81B0	_iEnableDmac	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F81C0	_iDisableDmac	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F81D0	iSetAlarm	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F81E0	iReleaseAlarm	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F81F0	CreateThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8200	DeleteThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8210	StartThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8220	ExitThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8230	ExitDeleteThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8240	TerminateThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8250	iTerminateThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8260	DisableDispatchThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8270	EnableDispatchThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8280	ChangeThreadPriority	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8290	iChangeThreadPriority	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F82A0	RotateThreadReadyQueue	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F82B0	_iRotateThreadReadyQueue	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F82C0	ReleaseWaitThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F82D0	iReleaseWaitThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F82E0	GetThreadId	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F82F0	ReferThreadStatus	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8300	iReferThreadStatus	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8310	SleepThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8320	WakeupThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8330	_iWakeupThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8340	CancelWakeupThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8350	iCancelWakeupThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8360	SuspendThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8370	_iSuspendThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8380	ResumeThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8390	iResumeThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F83A0	JoinThread	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F83B0	RFU060	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F83C0	RFU061	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F83D0	EndOfHeap	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F83E0	RFU063	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F83F0	CreateSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8400	DeleteSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8410	SignalSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8420	iSignalSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8430	WaitSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8440	PollSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8450	iPollSema	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8460	ReferSemaStatus	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8470	iReferSemaStatus	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8480	RFU073	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8490	SetOsdConfigParam	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F84A0	GetOsdConfigParam	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F84B0	GetGsHParam	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F84C0	GetGsVParam	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F84D0	SetGsHParam	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F84E0	SetGsVParam	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F84F0	RFU080_CreateEventFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8500	RFU081_DeleteEventFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8510	RFU082_SetEventFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8520	RFU083_iSetEventFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8530	RFU084_ClearEventFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8540	RFU085_iClearEventFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8550	RFU086_WaitEvnetFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8560	RFU087_PollEvnetFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8570	RFU088_iPollEvnetFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8580	RFU089_ReferEventFlagStatus	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8590	RFU090_iReferEventFlagStatus	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F85A0	RFU091	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F85B0	EnableIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F85C0	iEnableIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F85D0	DisableIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F85E0	iDisableIntcHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F85F0	EnableDmacHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8600	iEnableDmacHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8610	DisableDmacHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8620	iDisableDmacHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8630	KSeg0	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8640	EnableCache	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8650	DisableCache	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8660	GetCop0	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8670	FlushCache	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8680	CpuConfig	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8690	iGetCop0	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F86A0	iFlushCache	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F86B0	iCpuConfig	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F86C0	sceSifStopDma	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F86D0	SetCPUTimerHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F86E0	SetCPUTimer	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F86F0	SetOsdConfigParam2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8700	GetOsdConfigParam2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8710	GsGetIMR	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8720	iGsGetIMR	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8730	GsPutIMR	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8740	iGsPutIMR	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8750	SetPgifHandler	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8760	SetVSyncFlag	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8770	RFU116	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8780	_print	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8790	sceSifDmaStat	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F87A0	isceSifDmaStat	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F87B0	sceSifSetDma	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F87C0	isceSifSetDma	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F87D0	sceSifSetDChain	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F87E0	isceSifSetDChain	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F87F0	sceSifSetReg	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8800	sceSifGetReg	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8810	ExecOSD	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8820	Deci2Call	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8830	PSMode	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8840	MachineType	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8850	GetMemorySize	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/klib size-seq run 135
-func_002F8860	InitSysCall	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/initsys size-seq run 135
+func_002F7FF0	RFU003	ico	syscall-number	high	syscall 3
+func_002F8000	Exit	ico	syscall-number	high	syscall 4
+func_002F8010	RFU005	ico	syscall-number	high	syscall 5
+func_002F8020	LoadExecPS2	ico	syscall-number	high	syscall 6
+func_002F8030	ExecPS2	ico	syscall-number	high	syscall 7
+func_002F8040	RFU008	ico	syscall-number	high	syscall 8
+func_002F8050	RFU009	ico	syscall-number	high	syscall 9
+func_002F8060	AddSbusIntcHandler	ico	syscall-number	high	syscall 10
+func_002F8070	RemoveSbusIntcHandler	ico	syscall-number	high	syscall 11
+func_002F8080	Interrupt2Iop	ico	syscall-number	high	syscall 12
+func_002F8090	SetVTLBRefillHandler	ico	syscall-number	high	syscall 13
+func_002F80A0	SetVCommonHandler	ico	syscall-number	high	syscall 14
+func_002F80B0	SetVInterruptHandler	ico	syscall-number	high	syscall 15
+func_002F80C0	AddIntcHandler	ico	syscall-number	high	syscall 16
+func_002F80D0	AddIntcHandler2	ico	syscall-number	high	syscall 16
+func_002F80E0	RemoveIntcHandler	ico	syscall-number	high	syscall 17
+func_002F80F0	AddDmacHandler	ico	syscall-number	high	syscall 18
+func_002F8100	AddDmacHandler2	ico	syscall-number	high	syscall 18
+func_002F8110	RemoveDmacHandler	ico	syscall-number	high	syscall 19
+func_002F8120	_EnableIntc	ico	syscall-number	high	syscall 20
+func_002F8130	_DisableIntc	ico	syscall-number	high	syscall 21
+func_002F8140	_EnableDmac	ico	syscall-number	high	syscall 22
+func_002F8150	_DisableDmac	ico	syscall-number	high	syscall 23
+func_002F8160	SetAlarm	ico	syscall-number	high	syscall 252
+func_002F8170	ReleaseAlarm	ico	syscall-number	high	syscall 253
+func_002F8180	_iEnableIntc	ico	syscall-number	high	syscall -26
+func_002F8190	_iDisableIntc	ico	syscall-number	high	syscall -27
+func_002F81A0	_iEnableDmac	ico	syscall-number	high	syscall -28
+func_002F81B0	_iDisableDmac	ico	syscall-number	high	syscall -29
+func_002F81C0	iSetAlarm	ico	syscall-number	high	syscall -254
+func_002F81D0	iReleaseAlarm	ico	syscall-number	high	syscall -255
+func_002F81E0	CreateThread	ico	syscall-number	high	syscall 32
+func_002F81F0	DeleteThread	ico	syscall-number	high	syscall 33
+func_002F8200	StartThread	ico	syscall-number	high	syscall 34
+func_002F8210	ExitThread	ico	syscall-number	high	syscall 35
+func_002F8220	ExitDeleteThread	ico	syscall-number	high	syscall 36
+func_002F8230	TerminateThread	ico	syscall-number	high	syscall 37
+func_002F8240	iTerminateThread	ico	syscall-number	high	syscall -38
+func_002F8250	DisableDispatchThread	ico	syscall-number	high	syscall 39
+func_002F8260	EnableDispatchThread	ico	syscall-number	high	syscall 40
+func_002F8270	ChangeThreadPriority	ico	syscall-number	high	syscall 41
+func_002F8280	iChangeThreadPriority	ico	syscall-number	high	syscall -42
+func_002F8290	RotateThreadReadyQueue	ico	syscall-number	high	syscall 43
+func_002F82A0	_iRotateThreadReadyQueue	ico	syscall-number	high	syscall -44
+func_002F82B0	ReleaseWaitThread	ico	syscall-number	high	syscall 45
+func_002F82C0	iReleaseWaitThread	ico	syscall-number	high	syscall -46
+func_002F82D0	GetThreadId	ico	syscall-number	high	syscall 47
+func_002F82E0	ReferThreadStatus	ico	syscall-number	high	syscall 48
+func_002F82F0	iReferThreadStatus	ico	syscall-number	high	syscall -49
+func_002F8300	SleepThread	ico	syscall-number	high	syscall 50
+func_002F8310	WakeupThread	ico	syscall-number	high	syscall 51
+func_002F8320	_iWakeupThread	ico	syscall-number	high	syscall -52
+func_002F8330	CancelWakeupThread	ico	syscall-number	high	syscall 53
+func_002F8340	iCancelWakeupThread	ico	syscall-number	high	syscall -54
+func_002F8350	SuspendThread	ico	syscall-number	high	syscall 55
+func_002F8360	_iSuspendThread	ico	syscall-number	high	syscall -56
+func_002F8370	ResumeThread	ico	syscall-number	high	syscall 57
+func_002F8380	iResumeThread	ico	syscall-number	high	syscall -58
+func_002F8390	JoinThread	ico	syscall-number	high	syscall 59
+func_002F83A0	RFU060	ico	syscall-number	high	syscall 60
+func_002F83B0	RFU061	ico	syscall-number	high	syscall 61
+func_002F83C0	EndOfHeap	ico	syscall-number	high	syscall 62
+func_002F83D0	RFU063	ico	syscall-number	high	syscall 63
+func_002F83E0	CreateSema	ico	syscall-number	high	syscall 64
+func_002F83F0	DeleteSema	ico	syscall-number	high	syscall 65
+func_002F8400	SignalSema	ico	syscall-number	high	syscall 66
+func_002F8410	iSignalSema	ico	syscall-number	high	syscall -67
+func_002F8420	WaitSema	ico	syscall-number	high	syscall 68
+func_002F8430	PollSema	ico	syscall-number	high	syscall 69
+func_002F8440	iPollSema	ico	syscall-number	high	syscall -70
+func_002F8450	ReferSemaStatus	ico	syscall-number	high	syscall 71
+func_002F8460	iReferSemaStatus	ico	syscall-number	high	syscall -72
+func_002F8470	RFU073	ico	syscall-number	high	syscall 73
+func_002F8480	SetOsdConfigParam	ico	syscall-number	high	syscall 74
+func_002F8490	GetOsdConfigParam	ico	syscall-number	high	syscall 75
+func_002F84A0	GetGsHParam	ico	syscall-number	high	syscall 76
+func_002F84B0	GetGsVParam	ico	syscall-number	high	syscall 77
+func_002F84C0	SetGsHParam	ico	syscall-number	high	syscall 78
+func_002F84D0	SetGsVParam	ico	syscall-number	high	syscall 79
+func_002F84E0	RFU080_CreateEventFlag	ico	syscall-number	high	syscall 80
+func_002F84F0	RFU081_DeleteEventFlag	ico	syscall-number	high	syscall 81
+func_002F8500	RFU082_SetEventFlag	ico	syscall-number	high	syscall 82
+func_002F8510	RFU083_iSetEventFlag	ico	syscall-number	high	syscall -83
+func_002F8520	RFU084_ClearEventFlag	ico	syscall-number	high	syscall 84
+func_002F8530	RFU085_iClearEventFlag	ico	syscall-number	high	syscall -85
+func_002F8540	RFU086_WaitEvnetFlag	ico	syscall-number	high	syscall 86
+func_002F8550	RFU087_PollEvnetFlag	ico	syscall-number	high	syscall 87
+func_002F8560	RFU088_iPollEvnetFlag	ico	syscall-number	high	syscall -88
+func_002F8570	RFU089_ReferEventFlagStatus	ico	syscall-number	high	syscall 89
+func_002F8580	RFU090_iReferEventFlagStatus	ico	syscall-number	high	syscall -90
+func_002F8590	RFU091	ico	syscall-number	high	syscall 91
+func_002F85A0	EnableIntcHandler	ico	syscall-number	high	syscall 92
+func_002F85B0	iEnableIntcHandler	ico	syscall-number	high	syscall -92
+func_002F85C0	DisableIntcHandler	ico	syscall-number	high	syscall 93
+func_002F85D0	iDisableIntcHandler	ico	syscall-number	high	syscall -93
+func_002F85E0	EnableDmacHandler	ico	syscall-number	high	syscall 94
+func_002F85F0	iEnableDmacHandler	ico	syscall-number	high	syscall -94
+func_002F8600	DisableDmacHandler	ico	syscall-number	high	syscall 95
+func_002F8610	iDisableDmacHandler	ico	syscall-number	high	syscall -95
+func_002F8620	KSeg0	ico	syscall-number	high	syscall 96
+func_002F8630	EnableCache	ico	syscall-number	high	syscall 97
+func_002F8640	DisableCache	ico	syscall-number	high	syscall 98
+func_002F8650	GetCop0	ico	syscall-number	high	syscall 99
+func_002F8660	FlushCache	ico	syscall-number	high	syscall 100
+func_002F8670	CpuConfig	ico	syscall-number	high	syscall 102
+func_002F8680	iGetCop0	ico	syscall-number	high	syscall -103
+func_002F8690	iFlushCache	ico	syscall-number	high	syscall -104
+func_002F86A0	iCpuConfig	ico	syscall-number	high	syscall -106
+func_002F86B0	sceSifStopDma	ico	syscall-number	high	syscall 107
+func_002F86C0	SetCPUTimerHandler	ico	syscall-number	high	syscall 108
+func_002F86D0	SetCPUTimer	ico	syscall-number	high	syscall 109
+func_002F86E0	SetOsdConfigParam2	ico	syscall-number	high	syscall 110
+func_002F86F0	GetOsdConfigParam2	ico	syscall-number	high	syscall 111
+func_002F8700	GsGetIMR	ico	syscall-number	high	syscall 112
+func_002F8710	iGsGetIMR	ico	syscall-number	high	syscall -112
+func_002F8720	GsPutIMR	ico	syscall-number	high	syscall 113
+func_002F8730	iGsPutIMR	ico	syscall-number	high	syscall -113
+func_002F8740	SetPgifHandler	ico	syscall-number	high	syscall 114
+func_002F8750	SetVSyncFlag	ico	syscall-number	high	syscall 115
+func_002F8760	RFU116	ico	syscall-number	high	syscall 116
+func_002F8770	_print	ico	syscall-number	high	syscall 117
+func_002F8780	sceSifDmaStat	ico	syscall-number	high	syscall 118
+func_002F8790	isceSifDmaStat	ico	syscall-number	high	syscall -118
+func_002F87A0	sceSifSetDma	ico	syscall-number	high	syscall 119
+func_002F87B0	isceSifSetDma	ico	syscall-number	high	syscall -119
+func_002F87C0	sceSifSetDChain	ico	syscall-number	high	syscall 120
+func_002F87D0	isceSifSetDChain	ico	syscall-number	high	syscall -120
+func_002F87E0	sceSifSetReg	ico	syscall-number	high	syscall 121
+func_002F87F0	sceSifGetReg	ico	syscall-number	high	syscall 122
+func_002F8800	ExecOSD	ico	syscall-number	high	syscall 123
+func_002F8810	Deci2Call	ico	syscall-number	high	syscall 124
+func_002F8820	PSMode	ico	syscall-number	high	syscall 125
+func_002F8830	MachineType	ico	syscall-number	high	syscall 126
+func_002F8840	GetMemorySize	ico	syscall-number	high	syscall 127
+func_002F8860	VSync	ico	syscall-number	high	vblank wait loop before VSync2
 func_002F88A0	VSync2	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/libkernl_25EF18 size-seq run 14
 func_002F8900	write	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/libkernl_25EF18 size-seq run 14
 func_002F8980	read	ico	ico-mainmap-sizeseq	high	ICO sce/libkernl/libkernl_25EF18 size-seq run 14

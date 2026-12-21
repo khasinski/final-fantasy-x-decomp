@@ -65,7 +65,7 @@ static inline int isinf_sf(fp_number_sf *x) { return x->class == CLASS_INFINITY;
 
 static inline int iszero_sf(fp_number_sf *x) { return x->class == CLASS_ZERO; }
 
-/* argument blocks passed to the kernel call dispatcher ExecOSD */
+/* argument blocks passed to the kernel call dispatcher Deci2Call */
 typedef struct { int a; int b; } W11Args2;
 
 typedef struct { int a; int b; int c; } W11Args3;

@@ -408,7 +408,7 @@ int func_001631F0(int a0, int a1, int a2, void *a3)
     D_00595F60 = *(Mode1631F0 *)a3;
     func_0015B350();
     s0 = a1 / 2048;
-    GetCop0(0);
+    FlushCache(0);
     return sceCdRead(a0, s0, (void *)a2, a3);
 }
 
@@ -445,7 +445,7 @@ int func_001632D8(void)
                     func_0017135C(1);
                     func_0015B350();
                     s = func_00163188(1, 1);
-                    GetCop0(0);
+                    FlushCache(0);
                     if (sceCdRead(s, 1, (void *)_mscd_D_00595F50, (struct R7CdMode *)&_mscd_D_0030DE18) == 0) {
                         goto next_outer; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
@@ -455,7 +455,7 @@ int func_001632D8(void)
                         }
                         func_0017135C(1);
                     }
-                    GetCop0(0);
+                    FlushCache(0);
                     ((char *)_mscd_D_00595F50)[0x20] = 0;
                     if (func_002EEE88((void *)_mscd_D_00595F50, (void *)dvd_hdd_copy_system_cnf_buff, 0x20) == 0) {
                         return 0;
@@ -524,7 +524,7 @@ int Sa_CdRead_task(int lbn, int size, void *buf, void *mode, int a4)
         for (i = 0; i < wait1; i++) {
             if (sceCdDiskReady(1) == 2) {
                 func_0015B350();
-                GetCop0(0);
+                FlushCache(0);
                 if (sceCdRead(lbn, sectors, buf, mode) == 1) {
                     for (i = 0; i < wait2; i++) {
                         if (func_00163710() == 0) {
@@ -693,21 +693,21 @@ void func_00163970(SysVt *cd, CdReadRequest *rec, int idx)
         s4 = len / 2048;
         if (s4 != 0 && len > 0) {
             Sa_CdRead_task(vrec->lsn, len, vrec->buffer.dst, &_mscd_D_0030DE18_v, vrec->file_type);
-            GetCop0(0);
+            FlushCache(0);
             if (*(s8 *)vrec->buffer.dst == 0) {
                 aligned = s4 << 11;
 
                 func_002EEF1C(vrec->buffer.dst, vrec->buffer.dst + 5, aligned);
                 len -= aligned;
                 Sa_CdRead_task(vrec->lsn + s4, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
-                GetCop0(0);
+                FlushCache(0);
                 func_002EEF1C(vrec->buffer.dst + aligned, (void *)D_00595F50, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             goto read_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
             Sa_CdRead_task(vrec->lsn, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
-            GetCop0(0);
+            FlushCache(0);
             if (*(s8 *)D_00595F50 == 0) {
                 func_002EEF1C(vrec->buffer.dst, (u8 *)D_00595F50 + 5, len - 5);
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -722,14 +722,14 @@ void func_00163970(SysVt *cd, CdReadRequest *rec, int idx)
             Sa_CdRead_task(vrec->lsn + len / 2048, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
             goto copy_rem; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        GetCop0(0);
+        FlushCache(0);
     } else {
         Sa_CdRead_task(vrec->lsn, 0x800, (void *)D_00595F50, &_mscd_D_0030DE18_v, vrec->file_type);
     copy_rem:
         {
             int rem0 = len & 0x7FF;
             int a2;
-            GetCop0(0);
+            FlushCache(0);
             aligned = rem0;
             a2 = aligned;
             func_002EEF1C(vrec->buffer.dst + len - aligned, (void *)D_00595F50, a2);
@@ -1290,7 +1290,7 @@ void CdEnvInit(int mode)
                     BREAK();
                 }
                 sceClose(fd);
-                GetCop0(0);
+                FlushCache(0);
                 func_00166458();
             } else {
                 _mscd_yiAssert(1, D_0056BC48, D_0056BD30);
@@ -1372,7 +1372,7 @@ void CdEnvInit(int mode)
             while (func_00163710() != 0) {
                 func_002D3FF0(0);
             }
-            GetCop0(0);
+            FlushCache(0);
             break;
         }
         }
@@ -1658,8 +1658,8 @@ void func_00165A70(int on)
         D_0030DE4E = 0;
         D_0030DE4F = 1;
         func_00171568((void (*)(void))func_00165A38); /* DEBT(CAST): prototype of func_00171568 takes void (*)(void) */
-        GetCop0(0);
-        GetCop0(2);
+        FlushCache(0);
+        FlushCache(2);
     }
     D_0030DE4D = on;
 }
@@ -1669,8 +1669,8 @@ void func_00165B00(void) {
 
 void func_00165B08(void) {
     func_00171568(func_00165B00);
-    GetCop0(0);
-    GetCop0(2);
+    FlushCache(0);
+    FlushCache(2);
 }
 
 extern s32 _pw_D_0030DE48 __asm__("D_0030DE48.NON_MATCHING");

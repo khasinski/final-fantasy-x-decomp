@@ -10,11 +10,8 @@ void func_002F9C00(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
-void RFU003(int a);
-INCLUDE_HASM("sdk/libkernl/tty", RFU003);
-
-void func_002F8010(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8010);
+void func_002F8000(int a);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8000);
 
 void RFU005(void);
 INCLUDE_HASM("sdk/libkernl/tty", RFU005);
@@ -61,10 +58,10 @@ INCLUDE_HASM("sdk/libkernl/tty", RemoveIntcHandler);
 void AddDmacHandler(void);
 INCLUDE_HASM("sdk/libkernl/tty", AddDmacHandler);
 
-int AddDmacHandler2(int irq, int id);
+void AddDmacHandler2(void);
 INCLUDE_HASM("sdk/libkernl/tty", AddDmacHandler2);
 
-void RemoveDmacHandler(void);
+int RemoveDmacHandler(int irq, int id);
 INCLUDE_HASM("sdk/libkernl/tty", RemoveDmacHandler);
 
 void _EnableIntc(void);
@@ -76,10 +73,10 @@ INCLUDE_HASM("sdk/libkernl/tty", _DisableIntc);
 void _EnableDmac(void);
 INCLUDE_HASM("sdk/libkernl/tty", _EnableDmac);
 
-void _DisableDmac(int a, void (*fn)(void), int b);
+void _DisableDmac(void);
 INCLUDE_HASM("sdk/libkernl/tty", _DisableDmac);
 
-void SetAlarm(void);
+void SetAlarm(int a, void (*fn)(void), int b);
 INCLUDE_HASM("sdk/libkernl/tty", SetAlarm);
 
 void ReleaseAlarm(void);
@@ -103,23 +100,23 @@ INCLUDE_HASM("sdk/libkernl/tty", iSetAlarm);
 void iReleaseAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReleaseAlarm);
 
+void func_002F81E0(void);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F81E0);
+
 void func_002F81F0(s32 tid);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F81F0);
 
 void func_002F8200(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8200);
 
-void func_002F8210(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8210);
-
 void ExitThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", ExitThread);
 
-void ExitDeleteThread(s32 tid);
+void ExitDeleteThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", ExitDeleteThread);
 
-void func_002F8240(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8240);
+void func_002F8230(s32 tid);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8230);
 
 void iTerminateThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", iTerminateThread);
@@ -130,8 +127,8 @@ INCLUDE_HASM("sdk/libkernl/tty", DisableDispatchThread);
 void EnableDispatchThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", EnableDispatchThread);
 
-void func_002F8280(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8280);
+void func_002F8270(void);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8270);
 
 void iChangeThreadPriority(void);
 INCLUDE_HASM("sdk/libkernl/tty", iChangeThreadPriority);
@@ -145,14 +142,14 @@ INCLUDE_HASM("sdk/libkernl/tty", _iRotateThreadReadyQueue);
 void ReleaseWaitThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", ReleaseWaitThread);
 
-s32 iReleaseWaitThread(void);
+void iReleaseWaitThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReleaseWaitThread);
+
+s32 func_002F82D0(void);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F82D0);
 
 s32 func_002F82E0(s32 tid, ThreadParam * p);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F82E0);
-
-void func_002F82F0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82F0);
 
 void iReferThreadStatus(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReferThreadStatus);
@@ -196,11 +193,14 @@ INCLUDE_HASM("sdk/libkernl/tty", RFU061);
 void EndOfHeap(void);
 INCLUDE_HASM("sdk/libkernl/tty", EndOfHeap);
 
-s32 RFU063(SemaParam * p);
+void RFU063(void);
 INCLUDE_HASM("sdk/libkernl/tty", RFU063);
 
-s32 CreateSema(s32 sema);
+s32 CreateSema(SemaParam * p);
 INCLUDE_HASM("sdk/libkernl/tty", CreateSema);
+
+s32 func_002F83F0(s32 sema);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F83F0);
 
 s32 func_002F8400(s32 sema);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8400);
@@ -214,14 +214,11 @@ INCLUDE_HASM("sdk/libkernl/tty", func_002F8420);
 void func_002F8430(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F8430);
 
-void func_002F8440(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8440);
-
-s32 iPollSema(s32 sema, SemaParam * p);
+void iPollSema(void);
 INCLUDE_HASM("sdk/libkernl/tty", iPollSema);
 
-void func_002F8460(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8460);
+s32 func_002F8450(s32 sema, SemaParam * p);
+INCLUDE_HASM("sdk/libkernl/tty", func_002F8450);
 
 void iReferSemaStatus(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReferSemaStatus);
@@ -361,10 +358,10 @@ INCLUDE_HASM("sdk/libkernl/tty", GsPutIMR);
 void iGsPutIMR(void);
 INCLUDE_HASM("sdk/libkernl/tty", iGsPutIMR);
 
-void SetPgifHandler(volatile int *flag, volatile long *value); /* volatile: IRQ completion wait variables */
+void SetPgifHandler(void);
 INCLUDE_HASM("sdk/libkernl/tty", SetPgifHandler);
 
-void SetVSyncFlag(void);
+void SetVSyncFlag(volatile int *flag, volatile long *value); /* volatile: IRQ completion wait variables */
 INCLUDE_HASM("sdk/libkernl/tty", SetVSyncFlag);
 
 void RFU116(void);
@@ -376,11 +373,11 @@ INCLUDE_HASM("sdk/libkernl/tty", _print);
 void sceSifDmaStat(void);
 INCLUDE_HASM("sdk/libkernl/tty", sceSifDmaStat);
 
+void isceSifDmaStat(void);
 INCLUDE_HASM("sdk/libkernl/tty", isceSifDmaStat);
 
 INCLUDE_HASM("sdk/libkernl/tty", sceSifSetDma);
 
-void isceSifSetDma(void);
 INCLUDE_HASM("sdk/libkernl/tty", isceSifSetDma);
 
 void sceSifSetDChain(void);
@@ -389,16 +386,16 @@ INCLUDE_HASM("sdk/libkernl/tty", sceSifSetDChain);
 void isceSifSetDChain(void);
 INCLUDE_HASM("sdk/libkernl/tty", isceSifSetDChain);
 
-u32 sceSifSetReg(u32 reg);
+void sceSifSetReg(void);
 INCLUDE_HASM("sdk/libkernl/tty", sceSifSetReg);
 
-void sceSifGetReg(void);
+u32 sceSifGetReg(u32 reg);
 INCLUDE_HASM("sdk/libkernl/tty", sceSifGetReg);
 
-int ExecOSD(int num, void * args);
+void ExecOSD(void);
 INCLUDE_HASM("sdk/libkernl/tty", ExecOSD);
 
-void Deci2Call(void);
+int Deci2Call(int num, void * args);
 INCLUDE_HASM("sdk/libkernl/tty", Deci2Call);
 
 void PSMode(void);
@@ -407,12 +404,15 @@ INCLUDE_HASM("sdk/libkernl/tty", PSMode);
 void MachineType(void);
 INCLUDE_HASM("sdk/libkernl/tty", MachineType);
 
-void GetMemorySize(void)
+void GetMemorySize(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetMemorySize);
+
+void func_002F8850(void)
 {
     D_00568630 = 0;
 }
 
-void InitSysCall(void)
+void VSync(void)
 {
     volatile u32 *p; /* volatile: INTC_STAT (HW MMIO) pointer */
 
@@ -430,7 +430,7 @@ long VSync2(void)
     volatile long val; /* volatile: IRQ completion value */
 
     flag = 0;
-    SetPgifHandler(&flag, &val);
+    SetVSyncFlag(&flag, &val);
     p = (volatile u32 *)0x1000F000; /* volatile: INTC_STAT (HW MMIO) */
     *p = 4;
     while (!(*p & 4) && flag == 0) {
@@ -494,7 +494,7 @@ u32 func_002F8A38(int a)
         } while (t & 0x10000);
     }
     end = D_00568634 + a;
-    if (((u32(*)(void))RFU061)() < end) {
+    if (((u32(*)(void))EndOfHeap)() < end) {
         func_002ED118()->_errno = 12;
         if (en) {
             EI();
@@ -529,7 +529,7 @@ int getpid(void)
 int func_002F8B10(int a, int b)
 {
     if (a == 1) {
-        RFU003(b);
+        func_002F8000(b);
     }
     return 0;
 }
@@ -653,7 +653,7 @@ int func_002F8E08(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))_EnableIntc)(a);
+    r = ((int (*)(int))_DisableIntc)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -669,7 +669,7 @@ int func_002F8E70(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))RemoveDmacHandler)(a);
+    r = ((int (*)(int))_EnableIntc)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -685,7 +685,7 @@ int func_002F8ED8(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))_EnableDmac)(a);
+    r = ((int (*)(int))_DisableDmac)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -701,7 +701,7 @@ int func_002F8F40(int a)
     if (en) {
         func_00300280();
     }
-    r = ((int (*)(int))_DisableIntc)(a);
+    r = ((int (*)(int))_EnableDmac)(a);
     SYNC();
     if (en) {
         func_003002C8();
@@ -711,7 +711,7 @@ int func_002F8F40(int a)
 
 void func_002F8FA8(void)
 {
-    ReleaseAlarm();
+    _iEnableIntc();
     SYNC();
 }
 
@@ -719,19 +719,19 @@ void func_002F8FA8(void)
 
 void func_002F8FC8(void)
 {
-    _iEnableIntc();
+    _iDisableIntc();
     SYNC();
 }
 
 void func_002F8FE8(void)
 {
-    _iDisableIntc();
+    _iEnableDmac();
     SYNC();
 }
 
 void func_002F9008(void)
 {
-    _iEnableDmac();
+    _iDisableDmac();
     SYNC();
 }
 

@@ -1059,7 +1059,7 @@ void func_00192BC0(W3Voice *v, int mode)
     }
 }
 
-void GetCop0(int a);
+void FlushCache(int a);
 
 void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
 {
@@ -1152,7 +1152,7 @@ void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
     *(u_long128 *)base = 0;
     base->w[0] = (((u32)((u8 *)q - (u8 *)base) >> 4) - 1) | 0x70000000;
     ch = func_002DB6D8(2);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(ch, pool->pktCur);
     sceDmaSync(ch, 0, 0);
     pool->pktCur = q;

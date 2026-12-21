@@ -47,7 +47,7 @@ void func_002CF040(const OpImageTransfer *v, u8 *src)
     strip = v; /* DEBT(FAKE): a second pointer keeps the size check's loads out of the strip loop */
     if (v->width * v->height <= 0x3FFFF) {
         sceGsSetDefLoadImage(&D_006F2E80, v->base, v->bufferWidth, v->format, v->x, v->y, v->width, v->height);
-        GetCop0(0);
+        FlushCache(0);
         func_002DA610(0, 0);
         func_002DAC50(&D_006F2E80, src);
         func_002DA610(0, 0);
@@ -60,7 +60,7 @@ void func_002CF040(const OpImageTransfer *v, u8 *src)
     for (i = 0; i < strip->height; i += 0x100) {
         sceGsSetDefLoadImage(&D_006F2E80, (s16)dbp, strip->bufferWidth, strip->format, strip->x, 0, strip->width,
                       (lines << 16) >> 16); /* DEBT(FAKE): the two shifts reproduce the hoisted lui/srl pair */
-        GetCop0(0);
+        FlushCache(0);
         func_002DA610(0, 0);
         func_002DAC50(&D_006F2E80, src);
         src += w << 8;
@@ -73,10 +73,10 @@ void func_002CF1D0(const OpImageTransfer *values, u_long128 *destination)
 {
     sceGsSetDefStoreImage(&D_006F2EE0, values->base, values->bufferWidth, values->format, values->x, values->y, values->width, values->height);
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceGsExecStoreImage(&D_006F2EE0, destination);
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
 }
 
 typedef struct OpTim2Pic {
@@ -129,14 +129,14 @@ void func_002CF258(OpTim2 *tim2)
                       pic->b2A << 4, pic->b2B << 4, pic->width, pic->height);
         data = tim2->data;
         func_002DA610(0, 0);
-        GetCop0(0);
+        FlushCache(0);
         func_002DAC50(&li1, data);
     }
     if (pic->clutSize != 0) {
         sceGsSetDefLoadImage(&li2, (pic->gsTex0Hi >> 5) & 0x3FFF, 1, D_004F4600[pic->clutType],
                       0, 0, 0x10, (s16)(pic->clutSize / 64));
         func_002DA610(0, 0);
-        GetCop0(0);
+        FlushCache(0);
         func_002DAC50(&li2, data + pic->imageSize);
     }
 }
@@ -342,7 +342,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
     y = t->y;
     if (w * h <= 0x3FFFF) {
         sceGsSetDefLoadImage(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
-        GetCop0(0);
+        FlushCache(0);
         func_002DA610(0, 0);
         func_002DAC50(li, t->data);
     } else {
@@ -364,7 +364,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
                 lines = 0x100;
             }
             sceGsSetDefLoadImage(li, (s16)dbp, bw / 64, t->format, (u32)(x << 20) >> 16, 0, (s16)w, (s16)lines);
-            GetCop0(0);
+            FlushCache(0);
             func_002DA610(0, 0);
             func_002DAC50(li, src);
             src += ww << 8;

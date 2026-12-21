@@ -68,7 +68,7 @@ int func_001807A8(char *name) {
     n = 2;
     __builtin_memcpy(path, D_0056CD10, 7); /* strcpy(path, "host0:") with the literal kept in rodata */
     func_002F032C(path, name);
-    GetCop0(0);
+    FlushCache(0);
     do {
         fd = sceOpen(path, 1);
         if (fd >= 0) {
@@ -91,7 +91,7 @@ int func_00180818(int fd, char *buf, int size) {
         size -= n;
         buf += n;
     }
-    GetCop0(0);
+    FlushCache(0);
 }
 
 int func_001808C8(int a, int b, int c) {

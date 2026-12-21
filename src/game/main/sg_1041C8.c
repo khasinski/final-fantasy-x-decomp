@@ -60,7 +60,7 @@ void func_00104358(void) {
         D_0057D690[1] = 0xFFU;
     }
     sceGsSetDefLoadImage(&sp, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
-    GetCop0(0);
+    FlushCache(0);
     func_002DAC50(&sp, D_0057D690);
     func_002DA610(0, 0);
 }
@@ -76,10 +76,10 @@ void Sg_LoadVramResource(void)
         off += D_00303558[i].kind;
     }
     sceGsSetDefStoreImage(&ctx, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
-    GetCop0(0);
+    FlushCache(0);
     sceGsExecStoreImage(&ctx, D_0057D690);
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     if (D_0057D690[0] != 0x29 || D_0057D690[1] != 0xFF) {
         func_00104358();
     }

@@ -192,7 +192,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     }
     MMI_SQ_ZERO(0x0, head);
     *(u32 *)pkt = i + dmaEnd;
-    GetCop0(0);
+    FlushCache(0);
     ((void (*)(int, int))func_002DA610)(0, 0);
     sceDmaSend(D_003F395C, pkt);
     ((void (*)(int, int))func_002DA610)(0, 0);
@@ -391,7 +391,7 @@ int op_file_read(const char *path, void *buffer)
         size = 0;
     }
     sceClose(fd);
-    GetCop0(0);
+    FlushCache(0);
     return size;
 }
 int func_002B3C88(int a)

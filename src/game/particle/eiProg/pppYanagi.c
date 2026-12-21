@@ -43,7 +43,7 @@ void func_00270C80(const void *chain)
 {
     DmaChannel *h = func_002DB6D8(2);
 
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(h, chain);
     sceDmaSync(h, 0, 0);
 }

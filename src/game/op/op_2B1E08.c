@@ -170,7 +170,7 @@ void op_gs1_transfer(void)
     buf[9] = s->clamp.quad;
     buf[10] = s->fogcol.quad;
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(D_003F395C, buf);
     func_002DA610(0, 0);
 }
@@ -503,13 +503,13 @@ void func_002B2810(void) {
     func_002D0940();
     func_002D09E0();
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(D_003F395C, D_006F3960);
     func_002DA610(0, 0);
     func_00266E08(&D_0036F1F0);
     func_002B2D40();
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(D_003F395C, D_00703B60);
     if (D_00703FF0.b[7] != 0) {
         func_002B29D8();
@@ -517,11 +517,11 @@ void func_002B2810(void) {
     _m2c_func_002B2810_func_002B2D48();
     if (D_00703FF0.b[7] != 0) {
         func_002DA610(0, 0);
-        GetCop0(0);
+        FlushCache(0);
         sceDmaSend(D_003F395C, D_006F3A20);
     }
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(D_003F395C, D_00703C60);
     func_002DA610(0, 0);
     _m2c_func_002B2810_func_002B2D50();

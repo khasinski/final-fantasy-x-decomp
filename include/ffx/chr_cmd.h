@@ -83,7 +83,7 @@ void Ch_DisposeAll(void);
 void func_00101DA8(void);
 void Ch_DisposeAllMGRP(void);
 s32 func_00110E38(s32 a, s32 b, s32 c); /* v0: returns -1/0/1 */
-void EnableDispatchThread(s32 tid, s32 prio);
+void func_002F8270(s32 tid, s32 prio);
 extern ChrParam chrblk[];
 ChrParam *Ch_BlkGetHandleFast(s32 id);
 extern s32 D_00580E4C;

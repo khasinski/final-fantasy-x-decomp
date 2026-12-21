@@ -24,7 +24,7 @@ extern SifCmdSlot *D_007923AC;
 int func_002EF290(W11Reent *r, const char *s);
 char *func_002F1DA0(char *s, const char *delim, char **lasts); /* strtok_r */
 u32 *_localeconv_r(W11Reent *r);
-u32 sceSifSetReg(u32 reg);
+u32 sceSifGetReg(u32 reg);
 void func_003002E0(void);
 void func_002F9090(void);
 int func_002F9240(void);

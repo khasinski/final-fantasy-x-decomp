@@ -20,7 +20,7 @@ extern int D_00568DF0;
 extern SifRpcPkt D_00792540[SIF_RPC_PACKET_COUNT];
 extern SifRpcPkt D_00792D40[SIF_RPC_PACKET_COUNT];
 extern SifRpcPkt D_00793540[SIF_RPC_PACKET_COUNT];
-void isceSifSetDChain(u32, int);
+void sceSifSetReg(u32, int);
 void _request_end(void *packet, void *context);
 void _request_rdata(void *packet, void *context);
 void _request_bind(void *packet, void *context);
@@ -51,14 +51,14 @@ void sceSifInitRpc(int unused) {
     func_002FA8A0(SIF_RPC_CALL, _request_call, &D_00793D40);
     func_002FA8A0(SIF_RPC_OTHER_DATA, _request_rdata, &D_00793D40);
     func_003002C8();
-    if (sceSifSetReg(0x80000002) != 0) {
+    if (sceSifGetReg(0x80000002) != 0) {
         return;
     }
     (D_00792540 + 1)->header.opt = 1;
     func_002FAA30(SIF_CMD_INIT, D_00792540 + 1, sizeof(SifCmdHeader), 0, 0, 0);
     while (func_002FA570(0) == 0)
         ;
-    isceSifSetDChain(0x80000002, 1);
+    sceSifSetReg(0x80000002, 1);
 }
 
 void sceSifExitRpc(void) {
@@ -180,18 +180,18 @@ int sceSifGetOtherData(SifClientData *cd, void *src, void *dst, int size, int mo
     if (!(mode & 1)) {
         sema.maxCount = 1;
         sema.initCount = 0;
-        cd->sema = RFU063(&sema);
+        cd->sema = CreateSema(&sema);
         if (cd->sema < 0) {
             _sceRpcFreePacket(pkt);
             return -3;
         }
         if (func_002FAA30(SIF_RPC_OTHER_DATA, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
             _sceRpcFreePacket(pkt);
-            CreateSema(cd->sema);
+            func_002F83F0(cd->sema);
             return -2;
         }
         func_002F8420(cd->sema);
-        CreateSema(cd->sema);
+        func_002F83F0(cd->sema);
         return 0;
     }
     cd->sema = -1;
@@ -258,18 +258,18 @@ int sceSifBindRpc(SifClientData *cd, u32 sid, int mode) {
     if (!(mode & 1)) {
         sema.maxCount = 1;
         sema.initCount = 0;
-        cd->sema = RFU063(&sema);
+        cd->sema = CreateSema(&sema);
         if (cd->sema < 0) {
             _sceRpcFreePacket(pkt);
             return -3;
         }
         if (func_002FAA30(SIF_RPC_BIND, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
             _sceRpcFreePacket(pkt);
-            CreateSema(cd->sema);
+            func_002F83F0(cd->sema);
             return -2;
         }
         func_002F8420(cd->sema);
-        CreateSema(cd->sema);
+        func_002F83F0(cd->sema);
         return 0;
     }
     cd->sema = -1;
@@ -363,7 +363,7 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     }
     sema.maxCount = 1;
     sema.initCount = 0;
-    cd->sema = RFU063(&sema);
+    cd->sema = CreateSema(&sema);
     if (cd->sema < 0) {
         _sceRpcFreePacket(pkt);
         return -3;
@@ -371,12 +371,12 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     pkt->data.call.rmode = 1;
     /* DEBT(CAST): a word load keeps the buffer address after the reply mode store. */
     if (func_002FAA30(SIF_RPC_CALL, pkt, sizeof(*pkt), send, *(s32 *)&cd->buff, ssize) == 0) {
-        CreateSema(cd->sema);
+        func_002F83F0(cd->sema);
         _sceRpcFreePacket(pkt);
         return -2;
     }
     func_002F8420(cd->sema);
-    CreateSema(cd->sema);
+    func_002F83F0(cd->sema);
     return 0;
 }
 
@@ -573,7 +573,7 @@ void sceSifExecRequest(SifServeData *sd) {
     dmat[ndma].attributes.word = SIF_DMA_NORMAL;
     ndma++;
     do {
-        if ((id = isceSifDmaStat(dmat, ndma)) != 0) {
+        if ((id = sceSifSetDma(dmat, ndma)) != 0) {
             break;
         }
         i = 0x100000;
@@ -590,6 +590,6 @@ void sceSifRpcLoop(SifQueueData *qd)
         while ((sd = sceSifGetNextRequest(qd)) != 0) {
             sceSifExecRequest(sd);
         }
-        iReferThreadStatus();
+        SleepThread();
     }
 }

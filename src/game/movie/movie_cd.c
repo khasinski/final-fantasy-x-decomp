@@ -74,7 +74,7 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
     D_00591EA8 = sectors;
     if (D_00591EB0 == 0) {
         if (lsn == D_00591EA4 + D_00591EAC - 1) {
-            GetCop0(0);
+            FlushCache(0);
             __builtin_memcpy((void *)buf, (void *)D_00591EB8, 0x800);
             buf += 0x800;
             sectors -= 1;
@@ -101,7 +101,7 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
                     D_00591EB8 = buf + ((sectors - 1) << 11);
                     D_00591EC0 = 0;
                     if (D_00591EC4 == 0) {
-                        GetCop0(0);
+                        FlushCache(0);
                         if (sceCdRead(lsn, sectors, (void *)buf, (struct R7CdMode *)mode) == 1) {
                             return;
                         }

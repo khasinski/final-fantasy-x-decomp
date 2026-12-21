@@ -29,7 +29,7 @@ void func_0015BBF8(u32 tag, u32 data, int x0, int y0, int w, int h, int bw, int 
     int cur_y;
     int pad;
 
-    GetCop0(0);
+    FlushCache(0);
     stride = 0x200;
     if (psm_mode == 0) {
         stride = 0x400;
@@ -121,7 +121,7 @@ void func_0015BBF8(u32 tag, u32 data, int x0, int y0, int w, int h, int bw, int 
         }
     }
     func_0015BF00((u64 *)p, 0, 0, 0, 7, 0, 0);
-    GetCop0(0);
+    FlushCache(0);
 }
 
 void func_0015BF00(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
@@ -194,7 +194,7 @@ void func_0015C098(u32 tag, u32 data, int stride, int w, int h, int tbp, int psm
     int x;
     int eop;
 
-    GetCop0(0);
+    FlushCache(0);
     qwc = 0x20;
     tbw = (w + 0x3F) / 64;
     p = (u8 *)(tag | 0x20000000);
@@ -269,7 +269,7 @@ void func_0015C098(u32 tag, u32 data, int stride, int w, int h, int tbp, int psm
         }
     }
     func_0015BF00((u64 *)p, 0, 0, 0, 7, 0, 0);
-    GetCop0(0);
+    FlushCache(0);
 }
 
 void func_0015C328(u32 tag_addr, u32 data_addr, int size)

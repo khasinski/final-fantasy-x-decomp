@@ -219,12 +219,12 @@ long func_002F2078(const char *s, char **end, int base); /* newlib strtol: _strt
 int func_002F2250(W11File *fp, const char *fmt, void *ap);
 int func_002F4878(void *a, int b);
 W11Bigint *_Balloc(W11Reent *r, int k);
-void RFU003(int a);
-void ReleaseAlarm(void);
+void func_002F8000(int a);
 void _iEnableIntc(void);
 void _iDisableIntc(void);
 void _iEnableDmac(void);
-int ExecOSD(int num, void *args); /* DEBT(NAME): kernel call dispatcher guess */
+void _iDisableDmac(void);
+int Deci2Call(int num, void *args); /* DEBT(NAME): kernel call dispatcher guess */
 void func_002F8B88(int a, int b);
 int func_002F9BC8(int c);
 void _sceFsSemInit(void);

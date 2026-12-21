@@ -195,10 +195,10 @@ s32 func_00255020(const char *name, s32 *size_out) {
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     buf = (s32)user_malloc((size + 3) / 4 * 4, 0xA, D_00573850, 0x165);
-    GetCop0(0);
+    FlushCache(0);
     sceRead(fd, (void *)buf, size);
     sceClose(fd);
-    GetCop0(0);
+    FlushCache(0);
     if (size_out != 0) {
         *size_out = size;
     }
@@ -218,10 +218,10 @@ void *func_00255100(const char *name, s32 *size_out) {
     } else {
         buf = func_0011D420((size + 3) / 4 * 4, 0xA, (u8 *)D_00573850, 0x18A);
     }
-    GetCop0(0);
+    FlushCache(0);
     sceRead(fd, buf, size);
     sceClose(fd);
-    GetCop0(0);
+    FlushCache(0);
     if (size_out != 0) {
         *size_out = size;
     }
@@ -296,7 +296,7 @@ void func_00255238(void)
                         break;
                     func_0017135C(1);
                 }
-                GetCop0(0);
+                FlushCache(0);
                 sceRead(fd, req->buffer.dst, entry->size);
                 while (1) {
                     sceIoctl(fd, 1, &status);
@@ -305,7 +305,7 @@ void func_00255238(void)
                     func_0017135C(1);
                 }
                 sceClose(fd);
-                GetCop0(0);
+                FlushCache(0);
                 goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else if (D_005661F4 != 0) {
                 int total;
@@ -318,16 +318,16 @@ void func_00255238(void)
                         remainder = sectors << 11;
                         Sa_CdRead_task(req->lsn, total, req->buffer.dst, read_mode, req->file_type);
                         total -= remainder;
-                        GetCop0(0);
+                        FlushCache(0);
                         func_002EEF1C(req->buffer.dst, req->buffer.dst + 5, remainder);
                         Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
                                        req->file_type);
-                        GetCop0(0);
+                        FlushCache(0);
                         func_002EEF1C(req->buffer.dst + remainder, scratch, total - 5);
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     } else {
                         Sa_CdRead_task(req->lsn, 0x800, scratch, read_mode, req->file_type);
-                        GetCop0(0);
+                        FlushCache(0);
                         func_002EEF1C(req->buffer.dst, scratch_payload, total - 5);
                         goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
@@ -342,7 +342,7 @@ void func_00255238(void)
                             Sa_CdRead_task(req->lsn + sectors, 0x800, scratch, read_mode,
                                            req->file_type);
                         } else {
-                            GetCop0(0);
+                            FlushCache(0);
                             goto after_copy; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
                     } else {
@@ -353,7 +353,7 @@ void func_00255238(void)
                         __asm__(""); /* DEBT(ORDER): keep remainder mask after Sa_CdRead_task delay slot */
                         remainder = total & 0x7FF;
                     }
-                    GetCop0(0);
+                    FlushCache(0);
                     func_002EEF1C(req->buffer.dst + total - remainder, scratch, remainder);
                 after_copy:
                     if (req->compressed == 0) {
@@ -386,17 +386,17 @@ void func_00255238(void)
                     cd->fd5C = fd;
                     func_00254FF8(fd, path);
                     sceLseek(cd->fd5C, req->lsn << 11, 0);
-                    GetCop0(0);
+                    FlushCache(0);
                     sceRead(cd->fd5C, req->buffer.dst, req->size);
                     sceClose(cd->fd5C);
-                    GetCop0(0);
+                    FlushCache(0);
                     goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                 } else {
                     char *path = D_0078F330[i];
                     int fd = sceOpen(path, 0x8001);
                     cd->fd5C = fd;
                     func_00254FF8(fd, path);
-                    GetCop0(0);
+                    FlushCache(0);
                     sceRead(cd->fd5C, req->buffer.dst, req->size);
                     while (1) {
                         sceIoctl(cd->fd5C, 1, &status);
@@ -405,7 +405,7 @@ void func_00255238(void)
                         func_0017135C(1);
                     }
                     sceClose(cd->fd5C);
-                    GetCop0(0);
+                    FlushCache(0);
                 }
             }
         }

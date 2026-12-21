@@ -77,7 +77,7 @@ void func_0020CDE0(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int r
     pkt[6].ul64[1] = 0x54;
     vt->readFile(id, &pkt[7], 0, 0);
     vt->f8(0);
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     sceDmaSend(dma, pkt);
     func_002DA610(0, 0);

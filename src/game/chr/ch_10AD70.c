@@ -666,7 +666,7 @@ Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt)
         if (chr->textureAnim != 0 && ((s32)((u64)chr->flags.raw >> 40) & 1) && D_0057EAE8 != 0) {
             pkt = chr_texanim_draw(chr->textureAnimSlot, pkt, first);
         }
-        GetCop0(0);
+        FlushCache(0);
     }
     return pkt;
 }
@@ -710,7 +710,7 @@ Pkt16 *func_0010BE38(Chr *chr, Pkt16 *pkt)
                 }
             }
         }
-        GetCop0(0);
+        FlushCache(0);
     }
     return pkt;
 }
@@ -1139,7 +1139,7 @@ void func_0010C798(s32 use_spad)
             base->q.q0 = 0x51001;
             base->q.q8 = 0x48;
             base++;
-            GetCop0(0);
+            FlushCache(0);
             sceDmaSync(dmaGif, 0, 0);
             sceDmaSend(dmaGif, base - 4);
             sceDmaSync(dmaGif, 0, 0);

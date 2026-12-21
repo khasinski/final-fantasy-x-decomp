@@ -186,7 +186,7 @@ void func_00103D08(ChrTexture *tex, ChrTimHeader *tim_addr)
 
 void func_00104158(ChrTexture *p)
 {
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     func_002DAC50(&p->img_dma, p->img_buf);
     func_002DA610(0, 0);

@@ -27,7 +27,7 @@ int func_01B046B8(void)
 
 int func_01B04760(void)
 {
-    func_00107BE8(D_01B00658, 0);
+    Ch_SetCalcNorm(D_01B00658, 0);
     func_0010D720();
     return 1;
 }

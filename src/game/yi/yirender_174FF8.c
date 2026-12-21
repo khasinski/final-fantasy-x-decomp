@@ -114,7 +114,7 @@ int func_00175270(YiRenderBCB *s)
     int n;
     int j;
 
-    GetCop0(0);
+    FlushCache(0);
     SYNC();
     SYNC_P();
     i = 0;

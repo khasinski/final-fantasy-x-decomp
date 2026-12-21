@@ -368,8 +368,8 @@ tu_364	func_002EF0D0	func_002F0278	0x2EF0D0	0x2F032C	~dbg	names:2/23 dbgPrintf..
 tu_365	func_002F032C	func_002F072C	0x2F032C	0x2F0840	unk_2F032C	start[high: sep:asm-align stab4/4 x17.0]; asm-object	high
 tu_366	func_002F0840	func_002F2130	0x2F0840	0x2F2150	unk_2F0840	str:"5 ÿÿß?5å¯5"; start[high: sep:asm-align stab4/4 x17.0]; pools rodata:5781e0-578ad0	medium
 tu_367	func_002F2150	func_002F3990	0x2F2150	0x2F3A70	newlib/vfprintf	tag:newlib/vfprintf; start[medium: stab3/4 x25.7 slack2f2110-2f2150]; pools rodata:5782b0-578350,data:568608-568608	medium
-tu_368	func_002F3A70	func_002F7FF0	0x2F3A70	0x2F8000	newlib/strtod	tag:newlib/strtod; start[high: sep:dupstr '0' stab3/4 x29.7]; pools rodata:5784c0-578ac8	low
-tu_369	RFU003	func_002FABD8	0x2F8000	0x2FAC84	libkernl/tty	tag:libkernl/tty; start[low: stab2/4 x4.0 slack2f7fc0-2f8000]; pools rodata:578af8-578bc0,data:568630-568dec,bss:791630-7924c0	low
+tu_368	func_002F3A70	RFU003	0x2F3A70	0x2F8000	newlib/strtod	tag:newlib/strtod; start[high: sep:dupstr '0' stab3/4 x29.7]; pools rodata:5784c0-578ac8	low
+tu_369	func_002F8000	func_002FABD8	0x2F8000	0x2FAC84	libkernl/tty	tag:libkernl/tty; start[low: stab2/4 x4.0 slack2f7fc0-2f8000]; pools rodata:578af8-578bc0,data:568630-568dec,bss:791630-7924c0	low
 tu_370	func_002FAC84	func_002FAC84	0x2FAC84	0x2FAC88	unk_2FAC84	start[high: sep:asm-align stab4/4 x11.1]; asm-object	high
 tu_371	sceSifInitRpc	sceSifRpcLoop	0x2FAC88	0x2FBBE8	unk_2FAC88	start[high: sep:asm-align stab4/4 x11.1]; pools data:568df0-568df0,bss:792540-793d40	medium
 tu_372	_sceFsIobSemaMK	sceReadlink	0x2FBBE8	0x2FF270	~sce	names:2/40 sceOpen..umount; start[medium: stab4/4 x1.8]; pools rodata:578cf0-578cf0,data:568df8-568e88,bss:793d80-795100	medium

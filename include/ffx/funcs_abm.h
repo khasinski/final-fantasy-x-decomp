@@ -282,8 +282,8 @@ void *func_001F50F8(void *list, int id, int x, int y, int d); /* DEBT(TYPE): was
 SysIf *func_00241FC0(void);
 int func_0024CB48(void);
 int func_00251178(int a, int b);
-int isceSifDmaStat(SifDmaTransfer *dma, int count);
 int sceSifSetDma(SifDmaTransfer *dma, int count);
+int isceSifSetDma(SifDmaTransfer *dma, int count);
 int sceSifBindRpc(SifClientData *cd, u32 sid, int mode);
 int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *efarg); /* volatile: SIF RPC end-callback argument */
 int sceSifCheckStatRpc(SifClientData *client);

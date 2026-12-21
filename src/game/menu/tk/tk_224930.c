@@ -682,7 +682,7 @@ void func_002259E8(int a0) {
     DmaChannel *p = func_002DB6D8(1);
 
     DMA_ENABLE_TAG_TRANSFER(p);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(p, (void *)a0);
 }
 

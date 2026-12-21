@@ -1538,7 +1538,7 @@ void func_002492A0(u8 *buf) /* DEBT(TYPE): argument unused, the global is reread
 
     DMA_ENABLE_TAG_TRANSFER(h);
     func_00124F08();
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(h, D_0069BCD8);
 }
 

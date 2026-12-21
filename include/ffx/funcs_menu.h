@@ -744,6 +744,6 @@ void func_002575A0(u8 *name, int x, int y);
 void func_00257630(u8 *name, int x, int y);
 void func_002659F8(void);
 int func_002D27B8(int a, int b);
-void GetCop0();
+void FlushCache();
 
 #endif /* FFX_FUNCS_MENU_H */

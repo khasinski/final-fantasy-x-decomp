@@ -40,7 +40,7 @@ void func_001EF978(void)
 void TODrawKick(void)
 {
     if ((((char *)InvokedFromSelectCursor - (char *)_to_pkt_buf) >> 4) >= 3) {
-        GetCop0(0);
+        FlushCache(0);
         func_002DA610_int(0, 0);
         sceDmaSend(D_006632B0, _to_pkt_buf);
         func_002DA610(0, 0);

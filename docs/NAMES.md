@@ -49,6 +49,8 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
 
 - `ico` / `ico-mainmap-sizeseq`: Sony library names from ICO's retail MAIN.MAP, aligned by function-size
   sequence. These are the only names applied in `sdk/` units.
+- `ico` / `syscall-number`: the kernel stubs `0x002F7FF0..0x002F8850`, named by the syscall number in the stub.
+  The size sequence cannot order them, because all the stubs have the same size.
 - `ffxsym` / `agent-pc`: names from ffx-rust's `symbols/ffx.sym` (FFX.exe). Applied so far: the script-native
   handlers `Native_<id>_<Name>`, whose id and slot were checked against the native tables in the ROM. Names that
   carry FFX.exe struct offsets (`ActorGetField412`) are left out: the PS2 offsets differ. Several handlers were

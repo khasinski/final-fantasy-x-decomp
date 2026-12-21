@@ -142,7 +142,7 @@ int func_00178800(const u8 *str, int x0, int y0, int center, const u8 *rgba)
                 }
             }
 
-            GetCop0(0);
+            FlushCache(0);
             sceDmaSync(func_002DB6D8(2), 0, 0x100);
             func_002DA610(0, 0);
             sceDmaSendN(func_002DB6D8(2), pkt, p - pkt);
@@ -259,7 +259,7 @@ void func_00178C08(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, in
                 }
             }
 
-            GetCop0(0);
+            FlushCache(0);
             sceDmaSync(func_002DB6D8(2), 0, 0x100);
             func_002DA610(0, 0);
             sceDmaSendN(func_002DB6D8(2), pkt, p - pkt);
@@ -441,7 +441,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   yi_set_gs_reg(p++, YI_GS_XYZ((u32)((cx + 0xB8) << 4), (u32)((cy + 0xB0) << 4), 0x800000), 5);
   n = p - pkt;
   pkt->w[0] |= n - 1;
-  GetCop0(0);
+  FlushCache(0);
   sceDmaSync(func_002DB6D8(2), 0, 0x100);
   func_002DA610(0, 0);
   sceDmaSendN(func_002DB6D8(2), pkt, n);
@@ -572,7 +572,7 @@ void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
 
     n = p - buf;
     buf[0].w[0] |= n - 1;
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     sceDmaSendN(func_002DB6D8(2), buf, n);
 }

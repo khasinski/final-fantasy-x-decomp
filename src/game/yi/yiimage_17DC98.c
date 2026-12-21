@@ -305,7 +305,7 @@ int func_0017E788(Sys597F00 *ctx, YiImage *d, void *clut) {
     default:
         return 0;
     }
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     func_002DAC50(buf, clut);
 }
@@ -766,10 +766,10 @@ u32 func_0017FC80(void *unused, char *name, YiImage *img)
     }
     if (hdr.cf == 1) {
         sceRead(fd, clutHdr, 0xC);
-        GetCop0(0);
+        FlushCache(0);
         clutSize = *(s32 *)clutHdr - 0xC;
         sceRead(fd, clutBuf, clutSize);
-        GetCop0(0);
+        FlushCache(0);
         for (i = 0; i < clutSize / 2; i++) {
             D_0065F810[i].r = clutBuf[i].r << 3;
             D_0065F810[i].g = clutBuf[i].g << 3;
@@ -839,7 +839,7 @@ int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
         return -1;
     }
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     func_002DAC50(buf, img->texData);
     func_0017E788(s, img, img->clutData);
@@ -859,7 +859,7 @@ int func_001801A0(Sys597F00 *s, YiImage *img)
         return -1;
     }
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     func_002DAC50(buf, img->texData);
     func_0017E788(s, img, img->clutData);

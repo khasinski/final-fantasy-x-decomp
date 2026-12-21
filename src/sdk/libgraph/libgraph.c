@@ -9,9 +9,9 @@
 #include "ffx/platform_cd.h"
 #include "ffx/platform_libc_ext.h"
 
-unsigned long iGsGetIMR(unsigned long mask);
+unsigned long GsPutIMR(unsigned long mask);
 int func_002F8E08(int irq);
-void AddIntcHandler2(int irq, int id);
+void RemoveIntcHandler(int irq, int id);
 void func_002F7FE0(int interlace, int omode, int ffmode);
 
 void func_002D98A8(int mode, int interlace, int omode, int ffmode)
@@ -29,11 +29,11 @@ void func_002D98A8(int mode, int interlace, int omode, int ffmode)
         gp->interlace = interlace;
         gp->omode = omode;
         gp->version = (s16)((*(volatile unsigned long *)0x12001000 >> 16) & 0xFF); /* volatile: GS CSR (HW MMIO) */
-        iGsGetIMR(0xFF00);
+        GsPutIMR(0xFF00);
         gp->ffmode = (ffmode != 0);
         if (gp->vimode != 0) {
             func_002F8E08(2);
-            AddIntcHandler2(2, gp->vblank_id);
+            RemoveIntcHandler(2, gp->vblank_id);
             gp->vimode = 0;
             gp->vblank_id = 0;
         }
@@ -373,7 +373,7 @@ int sceGsSwapDBuff(SgDBuff *base, int side)
     return ret;
 }
 
-void InitSysCall(void);
+void VSync(void);
 long VSync2(void);
 
 int sceGsSyncV(void)
@@ -381,7 +381,7 @@ int sceGsSyncV(void)
     GsGParam *state = sceGsGetGParam();
 
     if (state->fields.vimode == 0) {
-        InitSysCall();
+        VSync();
         if (state->fields.interlace == 1) {
             return (int)((*(volatile unsigned long *)0x12001000 >> 13) & 1); /* volatile: GS CSR (HW MMIO) */
         }
@@ -622,8 +622,8 @@ extern char D_00576818[];
 extern char D_00576848[];
 extern char D_00576888[];
 extern u_long128 D_00566240;
-unsigned long GetOsdConfigParam2(void);
-unsigned long _libgraph_iGsGetIMR(unsigned long mask) __asm__("iGsGetIMR");
+unsigned long GsGetIMR(void);
+unsigned long _libgraph_GsPutIMR(unsigned long mask) __asm__("GsPutIMR");
 
 int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
 {
@@ -757,7 +757,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
         }
     }
 
-    old_imr = _libgraph_iGsGetIMR(GetOsdConfigParam2() | 0x200);
+    old_imr = _libgraph_GsPutIMR(GsGetIMR() | 0x200);
     *(volatile unsigned long *)0x12001000 = 2; /* volatile: GS CSR (HW MMIO) */
     *(volatile u32 *)0x10009020 = 7; /* volatile: DMA D1_QWC (VIF1) (HW MMIO) */
     if (((u32)sp & 0x70000000) == 0x70000000) {
@@ -855,7 +855,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
 
     *(volatile u32 *)0x10003C00 = 0; /* volatile: VIF1_STAT (HW MMIO) */
     *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
-    _libgraph_iGsGetIMR(old_imr);
+    _libgraph_GsPutIMR(old_imr);
     {
         u_long128 flush = D_00566240;
         *(volatile unsigned long *)0x12001000 = 2; /* volatile: GS CSR (HW MMIO) */

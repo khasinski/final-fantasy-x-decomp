@@ -415,7 +415,7 @@ void func_00124D40(void)
 
 void func_00124D70(s32 prio)
 {
-    EnableDispatchThread(iReleaseWaitThread(), prio);
+    func_002F8270(func_002F82D0(), prio);
 }
 
 void func_00124DA0(void)
@@ -484,7 +484,7 @@ void func_00124F18(int a)
     DmaChannel *p;
 
     func_00124F08();
-    GetCop0(0);
+    FlushCache(0);
     SYNC();
     SYNC_P();
     p = func_002DB6D8(1);
@@ -574,7 +574,7 @@ void *func_001250E8(int a, int b)
     buffer[1] = 0;
     buffer[2] = 0;
     buffer[3] = 0;
-    GetCop0(0);
+    FlushCache(0);
     api->readFile(b, buffer, 0, 0);
     api->f8(0);
     return buffer;
@@ -595,12 +595,12 @@ void *TkCdReadWithMallocWithMessage(int a, int b)
     buffer[1] = 0;
     buffer[2] = 0;
     buffer[3] = 0;
-    GetCop0(0);
+    FlushCache(0);
     AtelPs2DebugString(D_0056A0B0);
     api->readFile(b, buffer, 0, 0);
     AtelPs2DebugString(D_0056A0C0);
     api->f8(0);
-    GetCop0(0);
+    FlushCache(0);
     return buffer;
 }
 
@@ -611,10 +611,10 @@ void func_00125268(s32 a, s32 b, void *buffer)
     api = GetCD();
     api->f10(a);
     api->f14(b);
-    GetCop0(0);
+    FlushCache(0);
     api->readFile(b, buffer, 0, 0);
     api->f8(0);
-    GetCop0(0);
+    FlushCache(0);
 }
 
 void TkCdReadNB(int group, int file, void *dest)
@@ -622,7 +622,7 @@ void TkCdReadNB(int group, int file, void *dest)
     SysVt *vt = GetCD();
 
     vt->f10(group);
-    GetCop0(0);
+    FlushCache(0);
     vt->readFile(file, dest, 0, 0);
 }
 
@@ -644,10 +644,10 @@ void *func_001253A0(int a, int b, int minimum)
     buffer[1] = 0;
     buffer[2] = 0;
     buffer[3] = 0;
-    GetCop0(0);
+    FlushCache(0);
     api->readFile(b, buffer, 0, 0);
     api->f8(0);
-    GetCop0(0);
+    FlushCache(0);
     return buffer;
 }
 

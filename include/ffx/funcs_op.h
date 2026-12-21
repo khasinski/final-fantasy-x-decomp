@@ -578,15 +578,15 @@ float func_002E89C0(float x); /* newlib libm sinf (sf_sin.c) */
 float func_002E8AB0(float x); /* newlib libm tanf (sf_tan.c) */
 float func_002E94A0(float y, float x);
 void func_002F81F0(s32 tid); /* DeleteThread */
-void ExitDeleteThread(s32 tid); /* TerminateThread */
-s32 iReleaseWaitThread(void); /* GetThreadId */
+void func_002F8230(s32 tid); /* TerminateThread */
+s32 func_002F82D0(void); /* GetThreadId */
 s32 func_002F82E0(s32 tid, ThreadParam *p); /* ReferThreadStatus */
-s32 RFU063(SemaParam *p);
-s32 CreateSema(s32 sema); /* DeleteSema */
+s32 CreateSema(SemaParam *p);
+s32 func_002F83F0(s32 sema); /* DeleteSema */
 s32 func_002F8400(s32 sema); /* SignalSema */
 s32 func_002F8410(s32 sema); /* iSignalSema (EE syscall -0x43) */
 s32 func_002F8420(s32 sema); /* WaitSema (EE syscall 0x44); PollSema is func_002F8430 (0x45) */
-s32 iPollSema(s32 sema, SemaParam *p); /* ReferSemaStatus */
+s32 func_002F8450(s32 sema, SemaParam *p); /* ReferSemaStatus */
 void func_20662E8(s32 a);
 void func_20663D0(s32 a);
 void func_2066450(s32 a);

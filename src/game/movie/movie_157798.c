@@ -416,7 +416,7 @@ void func_00158410(void) {
             psm = (D_0058FE60->output16 == 0) ? 0 : mode;
             pkt = Sg_PacketGetPtr();
             func_00158200(pkt, D_0058FE64, D_0058FE60->wF714C, D_0058FE60->wF7150, D_0058FE60->width, D_0058FE60->height, psm);
-            GetCop0(0);
+            FlushCache(0);
             sceDmaSend(ch, pkt);
             func_002DA610(0, 0);
         }

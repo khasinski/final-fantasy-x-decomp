@@ -146,7 +146,7 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
     D_0068F0D0[10] = qwc | 0x8000 | ((u64)0x8000 << 44);
     D_0068F0D0[11] = 0x54;
     tag[1].ui32[0] = qwc;
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     sceDmaSend(ch, tag);
     func_002DA610(0, 0);
@@ -157,7 +157,7 @@ void func_0020C660(void *dst, int a, int b, int c, int d, int e, int f)
     GsStoreImage ctx;
 
     sceGsSetDefStoreImage(&ctx, a, e / 64, b, c, d, e, f);
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     sceGsExecStoreImage(&ctx, dst);
     func_002DA610(0, 0);
@@ -185,7 +185,7 @@ void func_0020C700(int sbp, int spsm, int ssax, int ssay, int unused4, int unuse
     D_0068F0D0[7] = 0x52;
     D_0068F0D0[8] = 2;
     D_0068F0D0[9] = 0x53;
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     sceDmaSend(dma, &dmatag);
     func_002DA610(0, 0);

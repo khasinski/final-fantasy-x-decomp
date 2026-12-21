@@ -62,9 +62,9 @@ void func_0014D9F8(int i)
     void *buffer = *p;
 
     if (buffer != 0) {
-        GetCop0(0);
+        FlushCache(0);
         TkFree(buffer);
-        GetCop0(0);
+        FlushCache(0);
         *p = 0;
     }
 }
@@ -74,9 +74,9 @@ void *func_0014DA58(int i, int v)
     void *buffer;
 
     func_0014D9F8(i);
-    GetCop0(0);
+    FlushCache(0);
     buffer = TkMalloc(v);
-    GetCop0(0);
+    FlushCache(0);
     D_0030BDD0[i] = buffer;
     return buffer;
 }
@@ -87,10 +87,10 @@ void func_0014DAC0(int i)
     void *buffer = *p;
 
     if (buffer != 0) {
-        GetCop0(0);
+        FlushCache(0);
         TkFree(buffer);
         *p = 0;
-        GetCop0(0);
+        FlushCache(0);
     }
 }
 

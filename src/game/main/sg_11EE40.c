@@ -162,7 +162,7 @@ s8 func_0011F2A8(void)
 
 extern char D_00569E30[];
 extern u8 D_00307FA8[];
-void GetCop0(int);
+void FlushCache(int);
 void func_202CF08(char *, ...);
 void *user_malloc(int, int, const char *, int);
 
@@ -195,7 +195,7 @@ void Sg_CaptureToFile(char *name)
     out = (u8 *)func_0011D420(0x138000, 6, D_00569DE8, 0x105);
     sceGsSetDefStoreImage(&D_005809B0[0], tbp1, 8, 0, 0, 0, 0x200, 0x1A0);
     sceGsSetDefStoreImage(&D_005809B0[1], tbp2, 8, 0, 0, 0, 0x200, 0x1A0);
-    GetCop0(0);
+    FlushCache(0);
     sceGsExecStoreImage(&D_005809B0[0], buf1);
     sceGsExecStoreImage(&D_005809B0[1], buf2);
     func_002DA610(0, 0);
@@ -296,11 +296,11 @@ void func_0011F658(char *name)
     buf2 = (u8 *)user_malloc(0xD0000, 6, D_00569DE8, 0x19E);
     line = (u8 *)user_malloc(0xC00, 6, D_00569DE8, 0x19F);
     sceGsSetDefStoreImage(&D_00580A90, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
-    GetCop0(0);
+    FlushCache(0);
     sceGsExecStoreImage(&D_00580A90, buf1);
     func_002DA610(0, 0);
     sceGsSetDefStoreImage(&D_00580A90, 0x1A00, 8, 0x30, 0, 0, 0x200, 0x1A0);
-    GetCop0(0);
+    FlushCache(0);
     sceGsExecStoreImage(&D_00580A90, buf2);
     func_002DA610(0, 0);
     sceWrite(fd, D_00307FA8, 0x36);

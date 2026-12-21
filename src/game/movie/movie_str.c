@@ -119,7 +119,7 @@ void func_0015C810(void)
 
 int func_0015C888(int fd, int n, u8 *buf, int *out, S58FE54 *s)
 {
-    GetCop0(0);
+    FlushCache(0);
     if (s->b5075C != 0) {
         return func_0015B918(n, buf, out, s);
     }
@@ -439,7 +439,7 @@ void func_0015CB00(void)
                 if (_movm_D_0030DDF0->w50540 == _movm_D_0030DDF0->w5053C) {
                     _movm_D_0030DDF0->w50540 = (_movm_D_0030DDF0->w50540 + 1) % _movm_D_0030DDF0->w50754;
                 }
-                GetCop0(0);
+                FlushCache(0);
                 _movm_D_0030DDF0->p5059C = _movm_D_0030DDF0->p50560[_movm_D_0030DDF0->w5053C] + _movm_D_0030DDF0->w50574[_movm_D_0030DDF0->w5053C];
                 prev = _movm_D_0030DDF0->w5053C - 1;
                 if (prev < 0) {
@@ -1509,7 +1509,7 @@ void func_0015F3B8(void)
     func_0015FB30();
     func_0015F140(D_0030DDF0, D_00591EC8, 0);
     func_0015F140(D_0030DDF0 + 0x40, D_00591F08, 0);
-    GetCop0(0);
+    FlushCache(0);
     func_0015F198((int)D_0030DDF0, 0x40);
     *(volatile int *)0x10002000 = 0x50000000; /* volatile: IPU_CMD (HW MMIO) */
     while (((*(volatile u32 *)0x1000B000 >> 8) & 1) != 0) { /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
@@ -1577,12 +1577,12 @@ void func_0015F508(int a0, int a1)
     } else {
         func_206C550(a1, _movopen_D_0030DDF0->b10080, _movopen_D_0030DDF0);
     }
-    GetCop0(0);
+    FlushCache(0);
     for (i = 0; i < 0x40; i++) {
         D_00591EC8[i] = _movopen_D_0030DDF0->b10080[i];
         D_00591F08[i] = _movopen_D_0030DDF0->b100C0[i];
     }
-    GetCop0(0);
+    FlushCache(0);
     {
         register MovieStrOpen *p __asm__("$5") = _movopen_D_0030DDF0; /* DEBT(REG): pin to $a1 to match lw $a1 / move $a0,$a1 */
         if (p->b5075C != 0) {
@@ -1603,7 +1603,7 @@ void func_0015F508(int a0, int a1)
     _movopen_D_0030DDF0->p5059C = _movopen_D_0030DDF0->p50560[_movopen_D_0030DDF0->w5053C];
     _movopen_D_0030DDF0->w5053C = (_movopen_D_0030DDF0->w5053C + 1) % _movopen_D_0030DDF0->w50754;
     _movopen_D_0030DDF0->w50588[_movopen_D_0030DDF0->w5053C] = 1;
-    GetCop0(0);
+    FlushCache(0);
     v = func_0015FBA8(_movopen_D_0030DDF0->w5053C);
     if (_movopen_D_0030DDF0->w5054C[_movopen_D_0030DDF0->w5053C] != _movopen_D_0030DDF0->w50548) {
         func_0015C888(_movopen_D_0030DDF0->w50544, v, _movopen_D_0030DDF0->p50560[_movopen_D_0030DDF0->w5053C], &_movopen_D_0030DDF0->w50574[_movopen_D_0030DDF0->w5053C], (S58FE54 *)_movopen_D_0030DDF0);
@@ -1827,7 +1827,7 @@ void func_0015FC20(MovieWork *work)
     D_0078E498.f10(work->group);
     D_0078E498.readFile(work->source, work->buffer, 0, 0);
     D_0078E498.f8(0);
-    GetCop0(0);
+    FlushCache(0);
     func_0015FCE8(work, work->buffer);
 }
 
@@ -1883,7 +1883,7 @@ void func_0015FCE8(MovieWork *arg, MovieHeader *hdr)
     func_0015C098((u32)arg->displayTags[1], (u32)arg, psm, w, h, arg->tbp1, fmt, 0);
     func_0015F140(D_00591EC8, D_0030DCF0, 0);
     func_0015F140(D_00591F08, D_0030DD30, 0);
-    GetCop0(0);
+    FlushCache(0);
     arg->frame = 0;
     while (1) {
         u8 *data;
@@ -1893,7 +1893,7 @@ void func_0015FCE8(MovieWork *arg, MovieHeader *hdr)
             arg->frame = 0;
             arg->flags |= 0x2000;
         }
-        GetCop0(0);
+        FlushCache(0);
         data = (u8 *)(p + 1);
         func_0015C328((u32)arg->inputTags, (u32)data, p->bytes);
         *(u32 *)0x10002010 = 0x40000000;
@@ -1986,7 +1986,7 @@ void func_001600E0(ChrMovieBuf *arg)
     func_0015C098((u32)arg->state.displayTags, (u32)arg, 0x400, w, h, 0x3400, 0, 0);
     func_0015F140(D_00591EC8, D_0030DCF0, 0);
     func_0015F140(D_00591F08, D_0030DD30, 0);
-    GetCop0(0);
+    FlushCache(0);
     arg->state.frame = 0;
     arg->state.flags = 0;
     while (1) {
@@ -1997,7 +1997,7 @@ void func_001600E0(ChrMovieBuf *arg)
             arg->state.frame = 0;
             arg->state.flags |= 0x2000;
         }
-        GetCop0(0);
+        FlushCache(0);
         data = (u8 *)(p + 1);
         func_0015C328((u32)arg->state.inputTags, (u32)data, p->bytes);
         *(u32 *)0x10002010 = 0x40000000;

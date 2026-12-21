@@ -68,7 +68,7 @@ void Sg_GsEnd(void)
     D_00580920 = i + 1;
     D_00580928[0].data.ul128 = 0;
     D_00580928[0].data.ui32[0] = D_00580920 | 0x70000000;
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSync(dmaGif, 0, 0);
     sceDmaSend(dmaGif, D_00580928);
 }

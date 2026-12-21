@@ -140,7 +140,7 @@ void func_002B3120(int a, u8 b, u8 c)
     func_002B2FF0(a, b, c);
 }
 
-void GetCop0(int);
+void FlushCache(int);
 
 typedef struct {
     u64 dma_tag;      /* 0x00 */
@@ -271,7 +271,7 @@ void func_002B3168(int arg0)
     pkt.dma_tag = 0x70000016ULL;
     pkt.dma_pad = 0ULL;
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSend(D_003F395C, &pkt);
     func_002DA610(0, 0);
 }

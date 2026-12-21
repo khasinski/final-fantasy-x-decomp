@@ -457,7 +457,7 @@ s32 Sg_MainInit(void) {
     func_002D98A8(0, 1, temp_16, 0);
     Sg_SetDBuffDc(1);
     Sg_SetDBuffDc(0);
-    GetCop0(0);
+    FlushCache(0);
     func_002DB640(&D_005804F0, 0);
     Sg_DebugFill(-1);
     TkSg_IOPInit();
@@ -771,7 +771,7 @@ void Sg_MainLoop(void)
             func_0011AD00(0xB);
         }
     }
-    GetCop0(0);
+    FlushCache(0);
     func_002DA610(0, 0);
     Cache_SweepBG(1);
     Ch_MemMove();

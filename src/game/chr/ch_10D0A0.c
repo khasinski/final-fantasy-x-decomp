@@ -84,7 +84,7 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
                 pkt[3] = 0;
                 ((void **)pkt)[5] = (void *)(tbl->data - 0x10);
                 ((s32 *)pkt)[4] = (*(s32 *)(p - 0x10) & 0x7FFF) + 1;
-                GetCop0(0);
+                FlushCache(0);
                 sceDmaSend(dmaGif, pkt);
             }
         }
@@ -96,7 +96,7 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
         pkt[3] = 0xE;
         pkt[5] = 0x3F;
         pkt[1] = 0;
-        GetCop0(0);
+        FlushCache(0);
         sceDmaSend(dmaGif, pkt);
     }
     sceDmaSync(dmaGif, 0, 0);
@@ -155,7 +155,7 @@ void func_0010D3D0(Chr *chr) {
             if (temp_2 != sp) {
                 temp_2[1] = 0;
                 temp_2[0] = 0x70000000;
-                GetCop0(0);
+                FlushCache(0);
                 do {
                 } while (*(volatile s32 *)0x10009000 & 0x100); /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
                 sceDmaSend(D_00307F4C, sp);

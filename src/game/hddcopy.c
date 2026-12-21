@@ -1388,11 +1388,11 @@ void func_00168608(int idx, int tbp)
         }
     }
     sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
-    GetCop0(0);
+    FlushCache(0);
     func_002DAC50(buf, pal);
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(buf, tbp + 4, 2, 0x13, 0, 0, 0x80, 0x80);
-    GetCop0(0);
+    FlushCache(0);
     func_002DAC50(buf, D_0030E0BC);
     func_002DA610(0, 0);
 }
@@ -1425,11 +1425,11 @@ void func_00168760(int idx, int tbp)
         }
     }
     sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
-    GetCop0(0);
+    FlushCache(0);
     func_002DAC50(buf, pal);
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(buf, tbp + 4, 8, 0x13, 0, 0, 0x200, 0x200);
-    GetCop0(0);
+    FlushCache(0);
     func_002DAC50(buf, D_0030E0BC);
     func_002DA610(i, 0);
 }
@@ -1486,7 +1486,7 @@ void func_00168A60(void)
         pkt = Sg_PacketGetPtr();
         ch = func_002DB6D8(2);
         func_0016C920(pkt, 0, 0, 0x200, 0x1A0);
-        GetCop0(0);
+        FlushCache(0);
         sceDmaSend(ch, pkt);
         func_002DA610(0, 0);
         i = 0;
@@ -1596,7 +1596,7 @@ int func_00168B88(void)
                     while (D_0078E498.f8(1) != 0) {
                         func_0017135C(1);
                     }
-                    GetCop0(0);
+                    FlushCache(0);
                     if (func_002EEE88(buf_dvd, buf_hdd, chunk) != 0) {
                         D_005979E8[i].failed = 1;
                         D_005979E8[i].mismatch = 1;
@@ -1649,7 +1649,7 @@ int func_00168B88(void)
                 }) != 0) {
                     func_0017135C(1);
                 }
-                GetCop0(0);
+                FlushCache(0);
                 if (func_002EEE88(buf_dvd, buf_hdd, 0x100000) != 0) {
                     D_005979E8[i].failed = 1;
                     D_005979E8[i].mismatch = 1;

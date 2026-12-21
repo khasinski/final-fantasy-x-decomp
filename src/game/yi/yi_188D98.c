@@ -17,7 +17,7 @@ void func_00188D98(s32 arg0, s32 arg1) {
     *(u8 *)(temp_2) |= 0x40;
     temp_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSendN(temp_2, (void *)arg0, arg1);
 }
 

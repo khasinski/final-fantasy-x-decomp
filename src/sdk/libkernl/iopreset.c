@@ -26,8 +26,8 @@ int func_002FFFD0(const char *arg, int mode)
     int i;
     u32 dst;
 
-    iCpuConfig();
-    dst = sceSifSetReg(0x80000000U);
+    sceSifStopDma();
+    dst = sceSifGetReg(0x80000000U);
     D_795380.mode = mode;
     for (i = 0; arg[i] != '\0'; i++) {
         D_795380.arg[i] = arg[i];
@@ -42,12 +42,12 @@ int func_002FFFD0(const char *arg, int mode)
     dma.size = sizeof(D_795380);
     dma.attributes.word = SIF_DMA_COMMAND;
     func_002FABD8(&D_795380, sizeof(D_795380));
-    isceSifSetDChain(4, 0x40000);
-    if (isceSifDmaStat(&dma, 1) != 0) {
-        isceSifSetDChain(4, 0x10000);
-        isceSifSetDChain(4, 0x20000);
-        isceSifSetDChain(0x80000002, 0);
-        isceSifSetDChain(0x80000000, 0);
+    sceSifSetReg(4, 0x40000);
+    if (sceSifSetDma(&dma, 1) != 0) {
+        sceSifSetReg(4, 0x10000);
+        sceSifSetReg(4, 0x20000);
+        sceSifSetReg(0x80000002, 0);
+        sceSifSetReg(0x80000000, 0);
         return 1;
     }
     return 0;
@@ -55,7 +55,7 @@ int func_002FFFD0(const char *arg, int mode)
 
 int func_00300110(void)
 {
-    if (sceSifSetReg(4) & 0x10000) {
+    if (sceSifGetReg(4) & 0x10000) {
         return 1;
     }
     return 0;
@@ -63,8 +63,8 @@ int func_00300110(void)
 
 int func_00300138(void)
 {
-    if (sceSifSetReg(4) & 0x40000) {
-        GetMemorySize();
+    if (sceSifGetReg(4) & 0x40000) {
+        func_002F8850();
         return 1;
     }
     return 0;
@@ -171,8 +171,8 @@ void func_003002E0(void)
     a.initCount = 1;
     b.maxCount = 1;
     b.initCount = 1;
-    D_00568E94 = RFU063(&a);
-    D_00568E98 = RFU063(&b);
+    D_00568E94 = CreateSema(&a);
+    D_00568E98 = CreateSema(&b);
 }
 
 void func_00300328(void)

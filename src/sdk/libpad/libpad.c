@@ -41,7 +41,7 @@
 
 extern int D_00566344;
 extern char D_00576A08[];
-int _print(int id);
+int sceSifDmaStat(int id);
 
 typedef struct PadOpenReply {
     int result;
@@ -70,7 +70,7 @@ void _send_to_iop(int port, int slot)
     int cnt;
     int id;
 
-    if (_print(D_0078BC90[port][slot].dmaId) >= 0) {
+    if (sceSifDmaStat(D_0078BC90[port][slot].dmaId) >= 0) {
         if (D_00566344 != 0) {
             func_002EF240(D_00576A08);
         }
@@ -84,7 +84,7 @@ void _send_to_iop(int port, int slot)
     dma[0].eeAddress = (u32)p;
     dma[0].size = sizeof(*p);
     dma[0].attributes.word = SIF_DMA_NORMAL;
-    id = isceSifDmaStat(dma, 1);
+    id = sceSifSetDma(dma, 1);
     if (id == 0) {
         if (D_00566344 != 0) {
             func_002EF240(D_00576A08);

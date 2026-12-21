@@ -12,10 +12,10 @@ void sceCdDelayThread(u16 ms)
     sema.maxCount = 1;
     sema.initCount = 0;
     sema.option = 0;
-    id = RFU063(&sema);
-    _DisableDmac(ms, func_002E06A8, id);
+    id = CreateSema(&sema);
+    SetAlarm(ms, func_002E06A8, id);
     func_002F8420(id);
-    CreateSema(id);
+    func_002F83F0(id);
 }
 
 CdCallback func_002E0738(CdCallback cb)
@@ -61,7 +61,7 @@ void _Cdvd_cbLoop(void *arg)
             D_00566414 = 0;
             D_005663D4 = 0;
             D_0078D60C = 0;
-            ExitThread();
+            ExitDeleteThread();
         }
         if (D_005663D0 > 0) {
             func_002FA4E0(D_00576BC8, D_0078D600, *(int *)&D_00566418);
@@ -81,17 +81,17 @@ int sceCdInitEeCB(int prio, void *stack, int size)
     int ret = 1;
 
     if (D_005663D4 == 0) {
-        D_0078D610 = iReleaseWaitThread();
+        D_0078D610 = func_002F82D0();
         func_002F82E0(D_0078D610, &D_0078D618);
         D_0078D648.stackSize = size;
         D_0078D648.gpReg = D_00584670;
         D_0078D648.entry = _Cdvd_cbLoop;
         D_0078D648.stack = stack;
         D_0078D648.initPriority = prio;
-        D_005663D4 = iReleaseAlarm(&D_0078D648);
+        D_005663D4 = func_002F81E0(&D_0078D648);
         func_002F8200(D_005663D4, 0);
     } else {
-        EnableDispatchThread(D_005663D4, prio);
+        func_002F8270(D_005663D4, prio);
         ret = 0;
     }
     return ret;
@@ -126,10 +126,10 @@ void cmd_sem_init(void)
         sema.initCount = 1;
         sema.maxCount = 1;
         sema.option = 0;
-        *(volatile int *)&D_005663E8 = RFU063(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
-        D_005663EC = RFU063(&sema);
+        *(volatile int *)&D_005663E8 = CreateSema(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        D_005663EC = CreateSema(&sema);
         sema.initCount = 0;
-        *(volatile int *)&D_005663E0 = RFU063(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&D_005663E0 = CreateSema(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
     }
 }
@@ -139,9 +139,9 @@ void cdvd_exit(void) {
         D_00566414 = -1;
         func_002F8400(*(volatile int *)&D_005663E0); /* volatile: CDVD SIF RPC async semaphore/busy state */
     }
-    CreateSema(D_005663E8);
-    CreateSema(D_005663EC);
-    CreateSema(D_005663E0);
+    func_002F83F0(D_005663E8);
+    func_002F83F0(D_005663EC);
+    func_002F83F0(D_005663E0);
     func_00300280();
     func_002FA8D0(0x80000012U);
     func_003002C8();
@@ -481,7 +481,7 @@ int func_002E1420(int mode)
         return 0;
     }
     sceSifInitRpc(0);
-    D_0078D610 = iReleaseWaitThread();
+    D_0078D610 = func_002F82D0();
     *(volatile int *)&D_005663E4 = 1; /* volatile: CDVD SIF RPC async init/busy flag */
     /* DEBT(ORDER): D_005663FC is reset after D_0056640C to match the original's store schedule */
     D_00566400 = -1;

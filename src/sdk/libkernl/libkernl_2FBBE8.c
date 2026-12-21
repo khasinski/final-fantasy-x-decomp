@@ -195,8 +195,8 @@ void _sceFsIobSemaMK(void)
         sema.initCount = 1;
         sema.maxCount = 1;
         sema.option = 0;
-        D_00568E80 = RFU063(&sema);
-        D_00568E84 = RFU063(&sema);
+        D_00568E80 = CreateSema(&sema);
+        D_00568E84 = CreateSema(&sema);
     }
 }
 
@@ -330,7 +330,7 @@ void _sceFsSemInit(void)
         sema.initCount = 1;
         sema.maxCount = 1;
         sema.option = 0;
-        D_00568E7C = RFU063(&sema);
+        D_00568E7C = CreateSema(&sema);
     }
 }
 
@@ -474,23 +474,23 @@ s32 sceOpen(const char *name, s32 flags, ...) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    sema = RFU063(&sp10);
+    sema = CreateSema(&sp10);
     pkt->header.sema = sema;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(sema);
+        func_002F83F0(sema);
         _sceFsSigSema();
         return -0xB;
     }
     res2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (res2 == 0) {
-        CreateSema(sema);
+        func_002F83F0(sema);
         return -0xB;
     }
     func_002F8420(sema);
-    CreateSema(sema);
+    func_002F83F0(sema);
     if (sp30 < 0) {
         func_002F8420(D_00568E80);
         slot->flags = 0;
@@ -528,12 +528,12 @@ s32 sceClose(s32 fd) {
     pkt->slot = slot - D_00794E80;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_2 = RFU063(&sp10);
+    temp_2 = CreateSema(&sp10);
     pkt->header.sema = temp_2;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 1, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         _sceFsSigSema();
         return -0xB;
     }
@@ -541,11 +541,11 @@ s32 sceClose(s32 fd) {
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         return -0xB;
     }
     func_002F8420(temp_2);
-    CreateSema(temp_2);
+    func_002F83F0(temp_2);
     if (sp30 < 0) {
         return sp30;
     }
@@ -599,7 +599,7 @@ s32 sceLseek(s32 fd, s32 b, s32 c) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_18 = RFU063(&sp10);
+    temp_18 = CreateSema(&sp10);
     pkt->header.sema = temp_18;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
@@ -608,22 +608,22 @@ s32 sceLseek(s32 fd, s32 b, s32 c) {
         FIO_TRACK_ASYNC(pkt->header, pendingIndex);
     }
     if (func_002FB4C8(&D_00795080, 4, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return -0xB;
     }
     if (mode & FIO_ASYNC) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return 0;
     }
     func_002F8420(temp_18);
-    CreateSema(temp_18);
+    func_002F83F0(temp_18);
     return sp30;
 }
 
@@ -655,7 +655,7 @@ s32 sceRead(s32 fd, void *buf, s32 size) {
     pkt->len = size;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_18 = RFU063(&sp10);
+    temp_18 = CreateSema(&sp10);
     pkt->header.sema = temp_18;
     mode = flags;
     pkt->header.result = &sp30;
@@ -669,22 +669,22 @@ s32 sceRead(s32 fd, void *buf, s32 size) {
     func_002FABD8(&D_00794A40, 0xA4);
     func_002FABD8(pkt, 0x20);
     if (func_002FB4C8(&D_00795080, 2, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return -0xB;
     }
     if (mode & FIO_ASYNC) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return 0;
     }
     func_002F8420(temp_18);
-    CreateSema(temp_18);
+    func_002F83F0(temp_18);
     return sp30;
 }
 
@@ -718,7 +718,7 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
     pkt->buf = buf;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_20 = RFU063(&sp10);
+    temp_20 = CreateSema(&sp10);
     pkt->header.sema = temp_20;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
@@ -744,22 +744,22 @@ s32 sceWrite(s32 fd, void *buf, s32 size) {
         pkt->data[var_5] = ((u8 *)buf)[var_5];
     }
     if (func_002FB4C8(&D_00795080, 3, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_20);
+        func_002F83F0(temp_20);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16_3 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_3 == 0) {
-        CreateSema(temp_20);
+        func_002F83F0(temp_20);
         return -0xB;
     }
     if (flags & FIO_ASYNC) {
-        CreateSema(temp_20);
+        func_002F83F0(temp_20);
         return 0;
     }
     func_002F8420(temp_20);
-    CreateSema(temp_20);
+    func_002F83F0(temp_20);
     return sp30;
 }
 
@@ -828,24 +828,24 @@ s32 sceIoctl(s32 fd, s32 cmd, void *arg) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    sema = RFU063(&sp10);
+    sema = CreateSema(&sp10);
     pkt->header.sema = sema;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     func_002FABD8(&D_00793DC0, sizeof(*pkt));
     if (func_002FB4C8(&D_00795080, 5, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(sema);
+        func_002F83F0(sema);
         _sceFsSigSema();
         return -0xB;
     }
     res2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (res2 == 0) {
-        CreateSema(sema);
+        func_002F83F0(sema);
         return -0xB;
     }
     func_002F8420(sema);
-    CreateSema(sema);
+    func_002F83F0(sema);
     return sp30;
 }
 
@@ -880,7 +880,7 @@ s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_18_2 = RFU063(&sp10);
+    temp_18_2 = CreateSema(&sp10);
     pkt->buflen = arg5;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
@@ -888,18 +888,18 @@ s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5) {
     pkt->header.sema = temp_18_2;
     func_002FABD8(&D_00793DC0, sizeof(*pkt));
     if (func_002FB4C8(&D_00795080, 0x1A, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_18_2);
+        func_002F83F0(temp_18_2);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_18_2);
+        func_002F83F0(temp_18_2);
         return -0xB;
     }
     func_002F8420(temp_18_2);
-    CreateSema(temp_18_2);
+    func_002F83F0(temp_18_2);
     return sp30;
 }
 
@@ -929,23 +929,23 @@ int _sceCallCode(const char *a, int b) {
     sp10.initCount = 0;
     sp10.maxCount = 1;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.result = &sp30;
     pkt->header.sema = temp_17;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, b, 0, &D_00793DC0, var_16 + 0xD, &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -979,23 +979,23 @@ s32 sceMkdir(s8 *arg0, s32 arg1) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.result = &sp30;
     pkt->header.sema = temp_17;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 7, 0, &D_00793DC0, var_16 + 0x11, &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1047,24 +1047,24 @@ s32 sceFormat(s8 *dev, s8 *a, u8 *b, s32 c) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.sema = temp_17;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     func_002FABD8(&D_00793DC0, offsetof(PktMount, len));
     if (func_002FB4C8(&D_00795080, 0xE, 0, &D_00793DC0, offsetof(PktMount, len), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1083,23 +1083,23 @@ s32 sceAddDrv(s32 arg0) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_2 = RFU063(&sp10);
+    temp_2 = CreateSema(&sp10);
     pkt->header.sema = temp_2;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0xF, 0, &D_00793DC0, offsetof(PktClose, slot), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         _sceFsSigSema();
         return -1;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         return -1;
     }
     func_002F8420(temp_2);
-    CreateSema(temp_2);
+    func_002F83F0(temp_2);
     return sp30;
 }
 
@@ -1157,12 +1157,12 @@ s32 sceDclose(s32 fd) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_2 = RFU063(&sp10);
+    temp_2 = CreateSema(&sp10);
     pkt->header.sema = temp_2;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0xA, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         _sceFsSigSema();
         return -0xB;
     }
@@ -1170,11 +1170,11 @@ s32 sceDclose(s32 fd) {
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         return -0xB;
     }
     func_002F8420(temp_2);
-    CreateSema(temp_2);
+    func_002F83F0(temp_2);
     if (sp30 < 0) {
         return sp30;
     }
@@ -1204,7 +1204,7 @@ s32 sceDread(s32 fd, void *ent) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_2 = RFU063(&sp10);
+    temp_2 = CreateSema(&sp10);
     pkt->header.sema = temp_2;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
@@ -1216,11 +1216,11 @@ s32 sceDread(s32 fd, void *ent) {
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_2);
+        func_002F83F0(temp_2);
         return -0xB;
     }
     func_002F8420(temp_2);
-    CreateSema(temp_2);
+    func_002F83F0(temp_2);
     return sp30;
 }
 
@@ -1249,23 +1249,23 @@ s32 sceGetstat(u8 *a, void *buf) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.result = &sp30;
     pkt->header.sema = temp_17;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0xC, 0, &D_00793DC0, var_16 + 0x11, &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1295,24 +1295,24 @@ s32 sceChstat(u8 *arg0, StatBlk64 *arg1, s32 arg2) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_18 = RFU063(&sp10);
+    temp_18 = CreateSema(&sp10);
     pkt->header.sema = temp_18;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     func_002FABD8(&D_00793DC0, 0x450);
     if (func_002FB4C8(&D_00795080, 0xD, 0, &D_00793DC0, var_17 + 0x51, &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return -0xB;
     }
     func_002F8420(temp_18);
-    CreateSema(temp_18);
+    func_002F83F0(temp_18);
     return sp30;
 }
 
@@ -1347,24 +1347,24 @@ s32 sceRename(s8 *arg0, s8 *arg1) {
     sp10.initCount = 0;
     sp10.maxCount = 1;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.sema = temp_17;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     func_002FABD8(&D_00793DC0, sizeof(*pkt));
     if (func_002FB4C8(&D_00795080, 0x11, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1399,23 +1399,23 @@ s32 sceSync(s8 *arg0, s32 arg1) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.result = &sp30;
     pkt->header.sema = temp_17;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0x13, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1459,24 +1459,24 @@ s32 sceMount(s8 *dev, s8 *path, s32 flag, u8 *arg, s32 len) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.sema = temp_17;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
     func_002FABD8(&D_00793DC0, sizeof(*pkt));
     if (func_002FB4C8(&D_00795080, 0x14, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1513,7 +1513,7 @@ s64 sceLseek64(s32 fd, s64 b, s32 c) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_18 = RFU063(&sp10);
+    temp_18 = CreateSema(&sp10);
     pkt->header.sema = temp_18;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
@@ -1522,22 +1522,22 @@ s64 sceLseek64(s32 fd, s64 b, s32 c) {
         FIO_TRACK_ASYNC(pkt->header, pendingIndex);
     }
     if (func_002FB4C8(&D_00795080, 0x16, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return -0xB;
     }
     if (mode & FIO_ASYNC) {
-        CreateSema(temp_18);
+        func_002F83F0(temp_18);
         return 0;
     }
     func_002F8420(temp_18);
-    CreateSema(temp_18);
+    func_002F83F0(temp_18);
     return sp30;
 }
 
@@ -1573,7 +1573,7 @@ s32 sceDevctl(s8 *dev, s32 cmd, u8 *arg, s32 arglen, void *buf, s32 buflen) {
     sp10.maxCount = 1;
     sp10.initCount = 0;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.sema = temp_17;
     pkt->header.result = &sp30;
     pkt->header.resultSize = sizeof(sp30);
@@ -1581,18 +1581,18 @@ s32 sceDevctl(s8 *dev, s32 cmd, u8 *arg, s32 arglen, void *buf, s32 buflen) {
     pkt->buflen = buflen;
     func_002FABD8(&D_00793DC0, sizeof(*pkt));
     if (func_002FB4C8(&D_00795080, 0x17, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1627,23 +1627,23 @@ s32 sceSymlink(s8 *arg0, s8 *arg1) {
     sp10.initCount = 0;
     sp10.maxCount = 1;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.result = &sp30;
     pkt->header.sema = temp_17;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0x18, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }
 
@@ -1676,22 +1676,22 @@ s32 sceReadlink(s8 *arg0, void *arg1, u32 arg2) {
     sp10.initCount = 0;
     sp10.maxCount = 1;
     sp10.option = 0;
-    temp_17 = RFU063(&sp10);
+    temp_17 = CreateSema(&sp10);
     pkt->header.result = &sp30;
     pkt->header.sema = temp_17;
     pkt->header.resultSize = sizeof(sp30);
     if (func_002FB4C8(&D_00795080, 0x19, 0, &D_00793DC0, sizeof(*pkt), &D_00794A00, 4, NULL, NULL) < 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         _sceFsSigSema();
         return -0xB;
     }
     temp_16_2 = *(s32 *)UNCACHED(&D_00794A00);
     _sceFsSigSema();
     if (temp_16_2 == 0) {
-        CreateSema(temp_17);
+        func_002F83F0(temp_17);
         return -0xB;
     }
     func_002F8420(temp_17);
-    CreateSema(temp_17);
+    func_002F83F0(temp_17);
     return sp30;
 }

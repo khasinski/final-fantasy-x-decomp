@@ -573,7 +573,7 @@ void func_0017B390(void) {
     *(u8 *)(temp_2_2) |= 0x40;
     temp_2_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2_2);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSendN(temp_2_2, D_0065F750, 5);
     func_002DA610(0, 0);
 }
@@ -694,7 +694,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
                 func_0017BC40(ctx, tex, data);
             } else {
                 func_002DA610(0, 0);
-                GetCop0(0);
+                FlushCache(0);
                 func_002DAC50(&gs_ctx, data);
             }
             data += chunk[1] - 0x40;
@@ -1222,7 +1222,7 @@ void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    GetCop0(0);
+    FlushCache(0);
     Sg_MFIFOSync();
     func_002DA610(0, 0);
     sceDmaSync(ch, 0, 0x100);
@@ -1239,7 +1239,7 @@ void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    GetCop0(0);
+    FlushCache(0);
     Sg_MFIFOSync();
     func_002DA610(0, 0);
     sceDmaSync(ch, 0, 0x100);
@@ -1277,7 +1277,7 @@ void func_0017CA18(const GsStoreImage *packet, void *a1)
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
     sceDmaSync(ch, 0, 0x100);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSendN(ch, p, 6);
 wait_finish:
     if (((*(u8 *)0x12001000 >> 1) & 1) == 0) {
@@ -1307,7 +1307,7 @@ wait_finish:
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaRecvN(ch, a1, size);
     sceDmaSync(ch, 0, 0x100);
     ((YiOff1 *)0x1200103F)->x = *(u8 *)0x12001040 & 0xFE;
@@ -1330,11 +1330,11 @@ wait_finish:
     ch->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(ch);
     sceDmaSync(ch, 0, 0x100);
-    GetCop0(0);
+    FlushCache(0);
     sceDmaSendN(ch, p, 2);
     sceDmaSync(ch, 0, 0x100);
     func_002DA610(0, 0);
-    GetCop0(0);
+    FlushCache(0);
 }
 
 void func_0017CCF8(YiLoadCtx *ctx) {
@@ -1431,50 +1431,50 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         case 0x14:
             buf = (u8 *)func_0017DBA0(size << 1);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)(TEX(i).w08 >> 1), 0, 0, 0, (s16)(TEX(i).w >> 1), (s16)(TEX(i).h >> 2));
-            GetCop0(0);
+            FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            GetCop0(0);
+            FlushCache(0);
             break;
         case 0x2C: {
             int j;
             buf = (u8 *)func_0017DBA0(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
-            GetCop0(0);
+            FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            GetCop0(0);
+            FlushCache(0);
             for (j = 0; j < size; j++) {
                 u8 lo = buf[j * 8 + 3] >> 4;
                 u8 hi = buf[j * 8 + 7] & 0xF0;
                 u8 val = lo | hi;
                 buf[j] = val;
             }
-            GetCop0(0);
+            FlushCache(0);
             break;
         }
         case 0x24: {
             int j;
             buf = (u8 *)func_0017DBA0(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
-            GetCop0(0);
+            FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            GetCop0(0);
+            FlushCache(0);
             for (j = 0; j < size; j++) {
                 buf[j] = (buf[j * 8 + 3] & 0xF) | (buf[j * 8 + 7] << 4);
             }
-            GetCop0(0);
+            FlushCache(0);
             break;
         }
         case 0x1B:
         default:
             buf = (u8 *)func_0017DBA0(size);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, (s16)TEX(i).psm, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
-            GetCop0(0);
+            FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
             func_002DA610(0, 0);
-            GetCop0(0);
+            FlushCache(0);
             break;
         }
 
@@ -1498,12 +1498,12 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
     switch (ctx->mode67F38) {
     case 0:
         sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 4, 0, 0, 0, 0x100, 0x48);
-        GetCop0(0);
+        FlushCache(0);
         sceGsExecStoreImage(&gs_ctx, buf);
         break;
     case 1:
         sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 1, 0, 0, 0, 0x40, 0x120);
-        GetCop0(0);
+        FlushCache(0);
         sceGsExecStoreImage(&gs_ctx, buf);
         break;
     case 2:
@@ -1527,7 +1527,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         break;
     }
     }
-    GetCop0(0);
+    FlushCache(0);
     func_0017CD60(chunk);
     chunk[0] = 3;
     chunk[1] = size;

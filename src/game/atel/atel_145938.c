@@ -712,7 +712,7 @@ int func_00146E60(s32 *state)
         if (yiGetRenderStatus() & 0x40) {
             break;
         }
-        GetCop0(0);
+        FlushCache(0);
         *state = 2;
         break;
     case 2: {
@@ -729,7 +729,7 @@ int func_00146E60(s32 *state)
         break;
     case 4:
         func_00174E28();
-        GetCop0(0);
+        FlushCache(0);
         Yn_GuideMapSetMapNo(D_0058E418);
         loadFieldParticles(&D_0058E490);
         *state = 5;

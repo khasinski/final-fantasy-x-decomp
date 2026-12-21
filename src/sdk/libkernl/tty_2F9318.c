@@ -14,8 +14,8 @@ void func_002F9C00(int c);
 #include "ffx/op_sif_ext.h"
 
 /* Legacy syscall wrappers defined in tty.c. */
-void WakeupThread(void);
-void SuspendThread(void);
+void _iWakeupThread(void);
+void _iSuspendThread(void);
 
 int func_002F9318(int c)
 {
@@ -26,7 +26,7 @@ int func_002F9318(int c)
     __asm__ volatile("syscall 0" : "=r"(r) : "r"(c) : "$3", "memory");
     t = r;
     if (t != c) {
-        return ((int (*)(int))WakeupThread)(c);
+        return ((int (*)(int))_iWakeupThread)(c);
     }
     if ((u32)t >= 0x100 || D_00568DE0 == 0) {
         return -1;
@@ -63,7 +63,7 @@ int func_002F9430(int c)
     __asm__ volatile("syscall 0" : "=r"(r) : "r"(c) : "$3", "memory");
     t = r;
     if (t != c) {
-        return ((int (*)(int))SuspendThread)(c);
+        return ((int (*)(int))_iSuspendThread)(c);
     }
     if ((u32)t >= 0x100 || D_00568DE0 == 0) {
         return -1;
@@ -84,12 +84,12 @@ int func_002F94C8(u16 a, int b, int c)
     req.w4 = b;
     req.w8 = c;
     req.wC = (int)D_00791E40 | 0x20000000;
-    return ExecOSD(1, &req);
+    return Deci2Call(1, &req);
 }
 
 int func_002F9510(int a)
 {
-    return ExecOSD(2, &a);
+    return Deci2Call(2, &a);
 }
 
 int func_002F9538(int a, s8 b)
@@ -98,12 +98,12 @@ int func_002F9538(int a, s8 b)
 
     args.a = a;
     args.b = b;
-    return ExecOSD(3, &args);
+    return Deci2Call(3, &args);
 }
 
 int func_002F9568(int a)
 {
-    return ExecOSD(4, &a);
+    return Deci2Call(4, &a);
 }
 
 int func_002F9590(int a, int b, u16 c)
@@ -113,7 +113,7 @@ int func_002F9590(int a, int b, u16 c)
     args.a = a;
     args.b = b;
     args.c = c;
-    return ExecOSD(-5, &args);
+    return Deci2Call(-5, &args);
 }
 
 int func_002F95C8(int a, int b, u16 c)
@@ -123,7 +123,7 @@ int func_002F95C8(int a, int b, u16 c)
     args.a = a;
     args.b = b;
     args.c = c;
-    return ExecOSD(-6, &args);
+    return Deci2Call(-6, &args);
 }
 
 int func_002F9600(int a, s8 b)
@@ -132,22 +132,22 @@ int func_002F9600(int a, s8 b)
 
     args.a = a;
     args.b = b;
-    return ExecOSD(-7, &args);
+    return Deci2Call(-7, &args);
 }
 
 int func_002F9630(int a)
 {
-    return ExecOSD(-8, &a);
+    return Deci2Call(-8, &a);
 }
 
 int func_002F9658(int a)
 {
-    return ExecOSD(-9, &a);
+    return Deci2Call(-9, &a);
 }
 
 int func_002F9680(int a)
 {
-    return ExecOSD(0x10, &a);
+    return Deci2Call(0x10, &a);
 }
 
 W11Ring *QueueInit(int size)
@@ -322,7 +322,7 @@ int sceTtyInit(void)
 {
     u8 *pkt;
 
-    GetCop0(0);
+    FlushCache(0);
     D_00791F90.sid = func_002F94C8(0x210, (int)&D_00791F90, (int)sceTtyHandler);
     if (D_00791F90.sid < 0) {
         return 0;
@@ -734,13 +734,13 @@ extern int D_007922C0[];        /* send buffer */
 extern int D_00792340[];        /* acknowledge buffer */
 extern SifCmdAddress D_00792380;        /* init packet */
 extern SifCmdSlot D_007923C0[]; /* system handler table */
-void isceSifSetDma(void);
-int RemoveIntcHandler(int ch, void *handler, int next);
+void sceSifSetDChain(void);
+int AddDmacHandler(int ch, void *handler, int next);
 int func_002F8F40(int ch);
 /* DEBT(TYPE): declared here with the SDK routine's return value; other units declare it void. The return value is
  * not used, but the declaration matters: a call that returns a value sets $v0, and the compiler then keeps the next
  * temporary out of $v0. Declared void, $v0 and $v1 come out exchanged after the second call. */
-int isceSifSetDChain(u32 reg, u32 val);
+int sceSifSetReg(u32 reg, u32 val);
 int func_002FAAB0(void);
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
@@ -779,26 +779,26 @@ void func_002FA5B8(void)
     D_007923C0[1].fn = func_002FA540;
     D_007923C0[1].data = &D_00792398;
     func_003002C8();
-    GetCop0(0);
+    FlushCache(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) { /* volatile: DMA D_STAT (HW MMIO) */
         *(volatile u32 *)0x1000E010 = 0x20; /* volatile: DMA D_STAT (HW MMIO) */
     }
     if ((*(volatile u32 *)0x1000C000 & 0x100) == 0) { /* volatile: DMA D5_CHCR (SIF0) (HW MMIO) */
-        isceSifSetDma();
+        sceSifSetDChain();
     }
-    D_00792394 = RemoveIntcHandler(5, func_002FAAB0, 0);
+    D_00792394 = AddDmacHandler(5, func_002FAAB0, 0);
     func_002F8F40(5);
-    D_00792398.iopbuf = sceSifSetReg(0x80000000);
+    D_00792398.iopbuf = sceSifGetReg(0x80000000);
     if (D_00792398.iopbuf != 0) {
         D_00792380.address = (int)D_007922C0;
         func_002FAA30(SIF_CMD_CHANGE_ADDR, &D_00792380, sizeof(D_00792380), 0, 0, 0);
         return;
     }
-    while ((sceSifSetReg(4) & 0x20000) == 0) {
+    while ((sceSifGetReg(4) & 0x20000) == 0) {
     }
-    D_00792398.iopbuf = sceSifSetReg(2);
-    isceSifSetDChain(0x80000000, D_00792398.iopbuf);
-    isceSifSetDChain(0x80000001, (u32)&D_00792398);
+    D_00792398.iopbuf = sceSifGetReg(2);
+    sceSifSetReg(0x80000000, D_00792398.iopbuf);
+    sceSifSetReg(0x80000001, (u32)&D_00792398);
     D_00792380.address = (int)D_007922C0;
     D_00792380.header.opt = 0;
     func_002FAA30(SIF_CMD_INIT, &D_00792380, sizeof(D_00792380), 0, 0, 0);
@@ -807,7 +807,7 @@ void func_002FA5B8(void)
 void func_002FA838(void)
 {
     func_002F8ED8(5);
-    AddDmacHandler2(5, D_00792394);
+    RemoveDmacHandler(5, D_00792394);
     D_00568DEC = 0;
 }
 
@@ -926,9 +926,9 @@ int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *so
     count++;
     func_002FABD8(packet, packetSize);
     if (flags & 1) {
-        return sceSifSetDma(dmat, count);
+        return isceSifSetDma(dmat, count);
     }
-    return isceSifDmaStat(dmat, count);
+    return sceSifSetDma(dmat, count);
 }
 
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
@@ -965,7 +965,7 @@ int func_002FAAB0(void)
     for (i = 0; i < n; i++) {
         packet[i] = *p++;
     }
-    sceSifSetDChain();
+    isceSifSetDChain();
     header = (volatile SifCmdHeader *)packet; /* volatile: SIF DMA command packet */
     if ((int)header->cid < 0) {
         n = header->cid & 0x7FFFFFFF;

@@ -734,7 +734,7 @@ void func_0028EEC8(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
         colors = packet->colors;
         func_00282B88(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
-            GetCop0(0);
+            FlushCache(0);
             func_002DAC50(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
@@ -801,7 +801,7 @@ void func_0028F0F8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
         colors = packet->colors;
         func_00282B88(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
-            GetCop0(0);
+            FlushCache(0);
             func_002DAC50(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
