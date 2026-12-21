@@ -273,9 +273,8 @@ void func_01B1F7D8(void *arg)
                 r4 += sizeof(Vec);
                 olderPtr = (Vec *)r7;
                 vi = 3;
-                __asm__ volatile("" : "+r"(z0) : "r"(r4)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 r5 = (int)verts;
-                __asm__ volatile("" : "+r"(r5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                __asm__ volatile("" : "+r"(z0), "+r"(r5) : "r"(r4)); /* DEBT(ORDER): hold zeroed delta and first verts reload before verts+2/group loads */
                 r6 = verts;
                 r7 = (s32)group;
                 __asm__ volatile("" : "+r"(r6), "+r"(r7)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -505,11 +504,10 @@ last:
             r3 = (s32)&world;
             __asm__("" : "+r"(r3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             pkt = D_01B00048;
-            __asm__("" : "+r"(pkt) : "r"(r3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             r6 = verts;
             r7 = (s32)&view;
             dp = drawPtr;
-            __asm__ volatile("" : "+r"(r7), "+r"(dp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            __asm__ volatile("" : "+r"(pkt), "+r"(r7), "+r"(dp) : "r"(r3)); /* DEBT(ORDER): keep packet, light, and draw request loads before draw field stores */
             draw.vertices = r6;
             __asm__("" : : "m"(draw.vertices)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             draw.context = (u32)ctx;
