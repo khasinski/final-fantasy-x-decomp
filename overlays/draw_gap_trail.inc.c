@@ -149,8 +149,8 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
             h2->nc = 0;
             h2->pa = pa;
             g1 = group;
-            *((s8 *)&g1->ptype) = pt;
-            *((s8 *)&g1->flag) = 0;
+            g1->ptype = pt;
+            g1->flag = 0;
             {
                 register TrailEffect *e0 asm("$4");
                 float op;
@@ -162,34 +162,38 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
                 asm("");
                 e0 = e;
                 asm("" : "+r"(e0));
-                *((s16 *)&g1->pc) = 0;
+                g1->pc = 0;
                 op = e0->gapOpacity;
                 e2 = e;
                 asm("" : "+r"(e2));
                 op = op * f100;
                 c1 = q.count[1];
-                          rgb = e2->center;
+                rgb = e2->center;
                 edgeColor = e0->edge;
                 asm volatile("" : "+r"(edgeColor) : "r"(rgb)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 alpha = (u32)(s32)op;
                 asm("" : "+r"(alpha));
-                *((int *)&counts[1]) = c1;
+                counts[1] = c1;
                 g2 = group;
                 asm volatile("" : "+r"(g2)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 c0 = q.count[0];
                 asm("");
-                *((float *)&edge.w) = f1_0;
+                edge.w = f1_0;
                 alpha <<= 24;
-                *((unsigned long *)&g2->tex0) = 0;
+                g2->tex0 = 0;
                 c0 -= 1;
                 asm("" :  : "r"(c0));
                 centerColor = rgb | alpha;
-                *((int *)&counts[0]) = c0;
+                counts[0] = c0;
             }
         }
     }
     cursor = (Vec *)q.points[0];
-    { register Vec *p1 asm("$5") = prevPtr;  __asm__ volatile("lqc2 $vf31, 0(%0)\n\tsqc2 $vf31, 0(%1)" : : "r"(cursor), "r"(p1) : "memory"); }
+    {
+        /* DEBT(REG): Keep &prev in a1 for the VU0 copy instruction. */
+        register Vec *p1 asm("$5") = prevPtr;
+        VU0_COPY_VEC_VF31(p1, cursor);
+    }
     {
         int *sizes;
         Vec *out2;
@@ -289,7 +293,7 @@ main:
                     *((volatile u16 *)&faces->index[0]) = i_m3;
                     gp = group;
                     asm("" : "+r"(gp));
-                    *((u32 *)&faces->secondColors[0]) = centerColor;
+                    faces->secondColors[0] = centerColor;
                     pc = gp->pc;
                     asm("");
                     *((volatile u32 *)&faces->colors[2]) = centerColor;
@@ -299,7 +303,7 @@ main:
                     faces->secondColors[1] = edgeColor;
                     faces->colors[3] = edgeColor;
                     faces->colors[1] = edgeColor;
-                    *((s16 *)&gp->pc) = pc;
+                    gp->pc = pc;
                     faces++;
                 }
                 goto bottom; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
@@ -341,9 +345,9 @@ bottom:
                     a1_c = centerPtr;
                     asm("" : "+f"(pz), "+r"(a1_c));
                     vi += 3;
-                    *((float *)&center.x) = px;
-                    *((float *)&center.z) = pz;
-                    *((float *)&center.w) = prev.w;
+                    center.x = px;
+                    center.z = pz;
+                    center.w = prev.w;
                     center.y = py;
                     func_002DD0B0(a0_o, a1_c);
                 }
@@ -405,25 +409,25 @@ last:
             *((volatile u16 *)&faces->index[1]) = i_m2;
             *((volatile u16 *)&faces->index[3]) = i_p1;
             *((volatile u16 *)&faces->secondIndex[0]) = i_m3;
-            *((volatile u16 *)&faces->secondIndex[1]) = i_m1;
-            *((volatile u16 *)&faces->secondIndex[3]) = i_p2;
-            *((volatile u16 *)&faces->index[0]) = i_m3;
-            *((volatile u16 *)&faces->index[2]) = vi;
-            *((u16 *)&faces->secondIndex[2]) = vi;
+            faces->secondIndex[1] = i_m1;
+            faces->secondIndex[3] = i_p2;
+            faces->index[0] = i_m3;
+            faces->secondIndex[2] = vi;
+            faces->index[2] = vi;
             *((volatile u32 *)&faces->colors[0]) = centerColor;
             asm("" :  :  : "$7");
             gp = group;
-            *((u32 *)&faces->colors[1]) = edgeColor;
+            faces->colors[1] = edgeColor;
             pc = gp->pc;
             asm("" :  : "r"(gp));
             *((volatile u32 *)&faces->secondColors[2]) = centerColor;
             pc += 2;
             *((volatile u32 *)&faces->secondColors[0]) = centerColor;
             *((volatile u32 *)&faces->colors[2]) = centerColor;
-            *((volatile u32 *)&faces->secondColors[3]) = edgeColor;
-            *((volatile u32 *)&faces->secondColors[1]) = edgeColor;
-            *((volatile u32 *)&faces->colors[3]) = edgeColor;
-            *((s16 *)&gp->pc) = pc;
+            faces->secondColors[1] = edgeColor;
+            faces->colors[3] = edgeColor;
+            faces->secondColors[3] = edgeColor;
+            gp->pc = pc;
             faces++;
         }
         center.x = prev.x;
@@ -480,24 +484,22 @@ last:
             }
         }
         {
+            /* DEBT(REG): Keep projection/packet/header/light/request pointers in a2/v0/v1/a0/a1 across D_01B00048 load so lui picks a3. */
             register void *wp asm("$6");
             register void *pkt asm("$2");
-            void *vp;
+            register void *vp asm("$3");
             register OmdH *hp asm("$4");
-            TrailDraw *dp;
-            u32 d3, d4 asm("$4"), d5 asm("$5");
-            asm volatile("" : "=r"(d3), "=r"(d4), "=r"(d5)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
+            register TrailDraw *dp asm("$5");
             wp = (Matrix *)worldPtr;
             pkt = D_01B00048;
-            asm("" :  : "r"(d3), "r"(d4), "r"(d5));
             hp = h;
             vp = (Matrix *)viewPtr;
             dp = drawPtr;
-            asm volatile("" : "+r"(vp), "+r"(dp)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
+            asm volatile("" : "+r"(vp), "+r"(dp), "+r"(hp)); /* DEBT(ORDER): keep light, request, and header loads before the final draw stores */
             draw.projection[1] = wp;
             draw.projection[2] = wp;
-            draw.projection[3] = wp;
             draw.light = vp;
+            draw.projection[3] = wp;
             draw.packet = pkt;
             {
                 void *ret = op1_md_draw(hp, dp);
