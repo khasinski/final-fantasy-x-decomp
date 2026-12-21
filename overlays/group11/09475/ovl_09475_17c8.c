@@ -12,7 +12,7 @@ void func_01B017C8(void) {
     p = func_01B037F0(1);
     Ch_TextureSetImageBase(p, -1, 0x3C00);
     Ch_TextureSetClutBase(p, -1, 0x2EE0);
-    func_002A7308(D_01B0A074, p, 1, 0);
+    op_mdc_all_make_delhide(D_01B0A074, p, 1, 0);
     Ch_TextureSetImageBase(p, -1, -1);
     Ch_TextureSetClutBase(p, -1, -1);
     func_01B04A98(1, 1);
@@ -20,7 +20,7 @@ void func_01B017C8(void) {
     p = func_01B037F0(2);
     Ch_TextureSetImageBase(p, -1, 0x3C00);
     Ch_TextureSetClutBase(p, -1, 0x2EE0);
-    func_002A7308(D_01B0A078, p, 1, 0);
+    op_mdc_all_make_delhide(D_01B0A078, p, 1, 0);
     Ch_TextureSetImageBase(p, -1, -1);
     Ch_TextureSetClutBase(p, -1, -1);
 }

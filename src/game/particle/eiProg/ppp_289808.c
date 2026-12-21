@@ -72,7 +72,7 @@ void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     }
     acc = 1.0f / 524288.0f;
     w = SLOT_WORK(TailWork, base, ctx, 0);
-    buf = func_002B3888(sizeof(*buf));
+    buf = op_spr_alloc(sizeof(*buf));
     step = SLOT_WORK(s16, base, ctx, 1)[3] * (1.0f / 16384.0f);
     wk.color.x = ((s16)w->colors.start[0] * ppvMng->scale[0]) * acc;
     wk.color.y = ((s16)w->colors.start[1] * ppvMng->scale[1]) * acc;
@@ -184,7 +184,7 @@ void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
         n--;
     }
 done:
-    func_002B39C0(sizeof(*buf));
+    op_spr_free(sizeof(*buf));
     if (D_006A3BC4 == 0) {
         w->time += ev->rate;
     }
@@ -226,7 +226,7 @@ void func_0028A388(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
         w->index = TAIL_HAZE_POINTS;
     }
     w->index--;
-    func_00282798(&w->points[w->index], &base->position.vector);
+    KeVu0CopyVecXYZ(&w->points[w->index], &base->position.vector);
     tailStepColors(&w->colors, TAIL_ACCELERATION_FIRST);
     w->offset.velocity += w->offset.acceleration;
     w->offset.value += w->offset.velocity;
@@ -502,7 +502,7 @@ done:
     w->time += ev->rate;
 }
 
-void func_0028B050(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeShpTailPhtCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     TailStorage *w = SLOT_WORK(TailStorage, base, ctx, 0);
 
@@ -514,7 +514,7 @@ void func_0028B050(ScriptWork *base, T6_PrEnt *ctx)
     w->haze.offset.value = w->haze.offset.velocity = w->haze.offset.acceleration = 0.0f;
 }
 
-void func_0028B0B8(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeShpTailPhtCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     TailStorage *w = SLOT_WORK(TailStorage, base, ctx, 0);
 

@@ -38,7 +38,7 @@ void *func_0010DF00(void)
     return Sg_GetSpadPtr();
 }
 
-void func_0010DF20(void)
+void Sg_MFIFOReset(void)
 {
     while (*(volatile u32 *)0x10009000 & 0x100) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
     }
@@ -60,7 +60,7 @@ s32 func_0010DFF8(s32 a)
     return (a - (D_0057EB30 ? 0x70002000 : 0x70000000)) >> 4;
 }
 
-void *func_0010E028(void *addr)
+void *SendSpadToMFIFO(void *addr)
 {
     s32 qwc;
     u32 bytes;
@@ -131,30 +131,30 @@ void *func_0010E260(void)
 void *func_0010E280(void *addr)
 {
     if (addr) {
-        return func_0010E028(addr);
+        return SendSpadToMFIFO(addr);
     }
     return Sg_GetSpadPtr();
 }
 
-void func_0010E2B0(void)
+void Sg_DbReport(void)
 {
     if (D_0057EB38 < 4) {
         *(volatile s32 *)&D_0057EB3C; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
     }
 }
 
-void func_0010E2D0(void)
+void Sg_MFIFOEnd(void)
 {
     u64 *p = Sg_GetSpadPtr();
 
     p[0] = 0xF0000000;
     p[1] = 0;
-    func_0010E028(p + 2);
-    func_0010E2B0();
+    SendSpadToMFIFO(p + 2);
+    Sg_DbReport();
 }
 
 /* Wait until the DMA channel has cleared its transfer-in-progress bit. */
-void func_0010E308(void)
+void Sg_MFIFOSpadSync(void)
 {
     do { } while (DMA_FROM_SPR_CHCR & 0x100);
 }
@@ -185,7 +185,7 @@ void Sg_MFIFOSync(void)
     *(volatile s32 *)0x1000E000 &= ~0xC; /* volatile: DMA D_CTRL (HW MMIO) */
 }
 
-void func_0010E430(u16 *p)
+void Ch_EffectPacketStoreStrip(u16 *p)
 {
     if (p == 0) {
         D_0057EB2C = 0;
@@ -261,9 +261,9 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
                 for (k = 0; k < s->stripCount; k++) {
                     s32 m;
 
-                    func_0010E430(0);
+                    Ch_EffectPacketStoreStrip(0);
                     for (m = 0; m < cnts[k]; m++) {
-                        func_0010E430(p);
+                        Ch_EffectPacketStoreStrip(p);
                         p += 4;
                     }
                 }
@@ -291,5 +291,5 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
             }
         }
     }
-    func_00113978();
+    Ch_EffectPacketStoreEND();
 }

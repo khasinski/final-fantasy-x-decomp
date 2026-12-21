@@ -10,7 +10,7 @@
 #undef Yn_GuideMapSetMapNo
 
 void Yn_BgInit(void) {
-    func_00194530();
+    rcbgInit();
 }
 
 void Yn_BgEnd(void) {
@@ -23,8 +23,8 @@ void Yn_PreBgSetData(void *a)
 {
     if (g_pMainWork != 0) {
         if (a != 0) {
-            func_00194C80(a);
-            func_00198F88(0);
+            rcbgLoadBin(a);
+            rcbgPreSetSceneNo(0);
         }
     }
 }
@@ -61,7 +61,7 @@ void func_0019BBA0(int v)
 void func_0019BBD0(int a)
 {
     if (g_pMainWork != 0) {
-        func_00198F88(a);
+        rcbgPreSetSceneNo(a);
     }
 }
 
@@ -78,7 +78,7 @@ void func_0019BC00(void)
 {
 }
 
-int func_0019BC08(void)
+int Yn_MapPartCount(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -98,7 +98,7 @@ void func_0019BC38(int idx)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->flags &= ~1;
     }
@@ -108,30 +108,30 @@ void func_0019BCA8(int idx)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->flags |= 1;
     }
 }
 
-void func_0019BD10(int idx, int a, int b)
+void Yn_MapPartSetOffset(int idx, int a, int b)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->i0C = a;
         voice->i10 = b;
     }
 }
 
-int func_0019BD88(int idx)
+int Yn_MapPartGet0C(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -140,13 +140,13 @@ int func_0019BD88(int idx)
     return ret;
 }
 
-int func_0019BDF0(int idx)
+int Yn_MapPartGet10(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -155,23 +155,23 @@ int func_0019BDF0(int idx)
     return ret;
 }
 
-void func_0019BE58(int idx, float f)
+void Yn_MapPartSet14(int idx, float f)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->f14 = f;
     }
 }
 
-float func_0019BEC0(int idx)
+float Yn_MapPartGet14(int idx)
 {
     W3Voice *voice;
     float ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -180,24 +180,24 @@ float func_0019BEC0(int idx)
     return ret;
 }
 
-void func_0019BF20(int idx, int a, int b)
+void Yn_MapPartSet24(int idx, int a, int b)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->i24 = a;
         voice->i28 = b;
     }
 }
 
-int func_0019BF98(int idx)
+int Yn_MapPartGet24(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -206,13 +206,13 @@ int func_0019BF98(int idx)
     return ret;
 }
 
-int func_0019C000(int idx)
+int Yn_MapPartGet28(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -221,24 +221,24 @@ int func_0019C000(int idx)
     return ret;
 }
 
-void func_0019C068(int idx, int a, int b)
+void Yn_MapPartSetSize(int idx, int a, int b)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->i04 = a;
         voice->i08 = b;
     }
 }
 
-int func_0019C0E0(int idx)
+int Yn_MapPartGetWidth(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -247,13 +247,13 @@ int func_0019C0E0(int idx)
     return ret;
 }
 
-int func_0019C148(int idx)
+int Yn_MapPartGetHeight(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -262,23 +262,23 @@ int func_0019C148(int idx)
     return ret;
 }
 
-void func_0019C1B0(int idx, int v)
+void Yn_MapPartSetAlpha(int idx, int v)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->b43 = v;
     }
 }
 
-int func_0019C218(int idx)
+int Yn_MapPartGetAlpha(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -287,13 +287,13 @@ int func_0019C218(int idx)
     return ret;
 }
 
-int func_0019C280(int idx)
+int Yn_MapPartAnimeGetCount(int idx)
 {
     W3Voice *voice;
     int ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -302,67 +302,67 @@ int func_0019C280(int idx)
     return ret;
 }
 
-void func_0019C2E8(int idx, int v)
+void Yn_MapPartAnimeSetFrame(int idx, int v)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.cur = v;
     }
 }
 
-void func_0019C350(int idx)
+void Yn_MapPartAnimeFlag0On(int idx)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.flags |= 1;
     }
 }
 
-void func_0019C3B8(int idx)
+void Yn_MapPartAnimeFlag0Off(int idx)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.flags &= ~1;
     }
 }
 
-void func_0019C428(int idx)
+void Yn_MapPartAnimeOn(int idx)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.flags |= 2;
     }
 }
 
-void func_0019C490(int idx)
+void Yn_MapPartAnimeOff(int idx)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.flags &= ~2;
     }
 }
 
-void func_0019C500(int idx, u32 v)
+void Yn_MapPartAnimeSetMode(int idx, u32 v)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.flags = (voice->sub90.flags & 0xFFFFF0FF) | v;
     }
 }
 
-void func_0019C580(float a, float b) {
+void Yn_PreBgSetScrOffset(float a, float b) {
     W3Core *temp_4;
     W3Pool *var_2;
 
@@ -392,7 +392,7 @@ float func_0019C5C0(void)
     return f;
 }
 
-float func_0019C5F8(void)
+float Yn_SceneGetBC(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -432,11 +432,11 @@ void func_0019C678(void)
 
     if (g_pMainWork != 0) {
         V2_POOL(core, pool);
-        func_00199B30(pool);
+        rcbgSceneWaveC0Stop(pool);
     }
 }
 
-void func_0019C6A8(float f)
+void Yn_PreBgSetScrBank(float f)
 {
     W3Core *core;
     W3Pool *pool;
@@ -450,7 +450,7 @@ void func_0019C6A8(float f)
     }
 }
 
-float func_0019C6E0(void)
+float Yn_SceneGetAC(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -466,7 +466,7 @@ float func_0019C6E0(void)
     return f;
 }
 
-void func_0019C718(int a, float f, int b, float g)
+void Yn_SceneSetDC(int a, float f, int b, float g)
 {
     W3Core *core;
     W3Pool *pool;
@@ -489,11 +489,11 @@ void func_0019C758(void)
 
     if (g_pMainWork != 0) {
         V2_POOL(core, pool);
-        func_00199C50(pool);
+        rcbgSceneWaveDCStop(pool);
     }
 }
 
-void func_0019C788(void)
+void YnMapChain_setBit0(void)
 {
     W3Pool *pool;
 
@@ -505,7 +505,7 @@ void func_0019C788(void)
     }
 }
 
-void func_0019C7C8(void)
+void YnMapChain_clearBit0(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -521,33 +521,33 @@ void func_0019C7C8(void)
     }
 }
 
-void func_0019C810(int idx, int val)
+void Yn_MapPartAnimeSetRate(int idx, int val)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->sub90.speed = val;
     }
 }
 
-void func_0019C878(int idx)
+void Yn_MapPartAnimeSetLastFrame(int idx)
 {
     W3Voice *voice;
     R2Anim *sub;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         sub = &voice->sub90;
         sub->cur = (u16)sub->n - 1;
     }
 }
 
-void func_0019C8E0(int idx, float a, float b)
+void Yn_MapPartSet44(int idx, float a, float b)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         if (a != 0) {
             voice->f44 = a;
@@ -560,11 +560,11 @@ void func_0019C8E0(int idx, float a, float b)
     }
 }
 
-void func_0019C980(int idx, float a, float b, int n)
+void Yn_MapPartScaleTo(int idx, float a, float b, int n)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         if (a != 0) {
             voice->f58 = a;
@@ -583,12 +583,12 @@ void func_0019C980(int idx, float a, float b, int n)
     }
 }
 
-float func_0019CA58(int idx)
+float Yn_MapPartGetScaleX(int idx)
 {
     float ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         ret = W3_GetPool()->voices[idx].f44;
@@ -596,12 +596,12 @@ float func_0019CA58(int idx)
     return ret;
 }
 
-float func_0019CAB8(int idx)
+float Yn_MapPartGetScaleY(int idx)
 {
     float ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         ret = W3_GetPool()->voices[idx].f48;
@@ -609,11 +609,11 @@ float func_0019CAB8(int idx)
     return ret;
 }
 
-void func_0019CB18(int idx, float a, float b)
+void Yn_MapPartSetPos(int idx, float a, float b)
 {
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         voice = W3_GetPool()->voices + idx;
         voice->f4C = a;
         voice->f50 = b;
@@ -622,13 +622,13 @@ void func_0019CB18(int idx, float a, float b)
     }
 }
 
-void func_0019CB98(int idx, float a, float b, int n)
+void Yn_MapPartMoveTo(int idx, float a, float b, int n)
 {
     W3Core *core;
     W3Pool *pool;
     W3Voice *voice;
 
-    if (idx < func_0019BC08()) {
+    if (idx < Yn_MapPartCount()) {
         if (g_pMainWork != 0) {
             V2_POOL(core, pool);
         } else {
@@ -644,13 +644,13 @@ void func_0019CB98(int idx, float a, float b, int n)
     }
 }
 
-float func_0019CC38(int idx)
+float Yn_MapPartGetPosX(int idx)
 {
     W3Voice *voice;
     float ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -659,13 +659,13 @@ float func_0019CC38(int idx)
     return ret;
 }
 
-float func_0019CC98(int idx)
+float Yn_MapPartGetPosY(int idx)
 {
     W3Voice *voice;
     float ret;
     int count;
 
-    count = func_0019BC08();
+    count = Yn_MapPartCount();
     ret = 0;
     if (idx < count) {
         voice = W3_GetPool()->voices + idx;
@@ -684,14 +684,14 @@ void func_0019CD00(void)
 void func_0019CD08(void)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00196638(g_pMainWork->sub);
+        rcbgGuideUpdate(g_pMainWork->sub);
     }
 }
 
 void func_0019CD38(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00196640(g_pMainWork->sub, a);
+        rcbgGuideUpdateEx(g_pMainWork->sub, a);
     }
 }
 
@@ -700,31 +700,31 @@ void func_0019CD68(void *a)
     Yn_PreBgSetData(a);
 }
 
-void func_0019CD70(int a)
+void Yn_GuideMapSetMode(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197A58(g_pMainWork->sub, a);
+        rcbgGuideSetTarget(g_pMainWork->sub, a);
     }
 }
 
-void func_0019CDA0(int a)
+void Yn_GuideMapSetSize(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197B70(g_pMainWork->sub, a);
+        rcbgGuideSetSize(g_pMainWork->sub, a);
     }
 }
 
-void func_0019CDD0(int a, int b)
+void Yn_GuideMapSetPos(int a, int b)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197B80(g_pMainWork->sub, a, b);
+        rcbgGuideSetPos(g_pMainWork->sub, a, b);
     }
 }
 
-void func_0019CE00(int a)
+void Yn_GuideMapSetFlag3(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197B98(g_pMainWork->sub, a);
+        rcbgGuideSetFlag3(g_pMainWork->sub, a);
     }
 }
 
@@ -735,34 +735,34 @@ void func_0019CE30(int a)
     }
 }
 
-void func_0019CE60(int a)
+void Yn_GuideMapSetFlags(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197C40(g_pMainWork->sub, a);
+        rcbgGuideSetFlags(g_pMainWork->sub, a);
     }
 }
 
-void func_0019CE90(int a)
+void Yn_GuideMapClearFlags(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197C58(g_pMainWork->sub, a);
+        rcbgGuideClearFlags(g_pMainWork->sub, a);
     }
 }
 
-void func_0019CEC0(float f)
+void Yn_GuideMapSetLimit(float f)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197CA8(g_pMainWork->sub, f);
+        rcbgGuideSetLimit(g_pMainWork->sub, f);
     }
 }
 
-float func_0019CEF0(void)
+float Yn_GuideMapGetLimit(void)
 {
     float ret;
 
     ret = 0;
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        ret = func_00197CB0(g_pMainWork->sub);
+        ret = rcbgGuideGetLimit(g_pMainWork->sub);
     }
     return ret;
 }

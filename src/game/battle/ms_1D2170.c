@@ -13,7 +13,7 @@ s32 func_001D2170(BtlChr *c) {
 
     var_18 = 0;
     if (c->fFF == 0xFF) {
-        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->fB9 != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->f0C, (func_001D9780((s32) temp_17) != 0)) || (func_001D8CD0((s32) temp_17) != 0)))) {
+        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->fB9 != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->f0C, (func_001D9780((s32) temp_17) != 0)) || (MsCheckCommandCueExe((s32) temp_17) != 0)))) {
             var_18 = 1;
         }
         if (var_18 != 0) {
@@ -34,11 +34,11 @@ void MsMotionPosCheckAll(void)
     int i;
 
     for (i = 0; i < 31; i++) {
-        func_001D2298(i, MsGetChr(i));
+        MsMotionPosCheck(i, MsGetChr(i));
     }
 }
 
-void func_001D2298(int id, BtlChr *c)
+void MsMotionPosCheck(int id, BtlChr *c)
 {
     if (func_001D2170(c)) {
         c->f1C8 = MsCheckBtlPos(id, c, c->f34);
@@ -72,7 +72,7 @@ void MsMotionProcess(void) {
         }
         n = c->fE8;
         if (c->f1C8 != 0) {
-            if (!func_001D2420(i, c)) {
+            if (!MsCheckChrTouch(i, c)) {
                 continue;
             }
             if (n < 2) {
@@ -91,7 +91,7 @@ void MsMotionProcess(void) {
     }
 }
 
-int func_001D2420(int id, BtlChr *c) {
+int MsCheckChrTouch(int id, BtlChr *c) {
     float pos1[4];
     float pos2[4];
     int r = -1;
@@ -109,7 +109,7 @@ int func_001D2420(int id, BtlChr *c) {
             if (t->chr != 0 && t->f2D != 0 && id != i) {
                 float w = MsGetChrWidth(i) + w1;
                 func_001B6790(i, pos2);
-                if (func_001AC348(pos1, pos2) < w) {
+                if (MsPointLen2D(pos1, pos2) < w) {
                     r = 0;
                     D_003172F0.effects.bytes.actorId = i;
                     D_003172F0.effects.bytes.effectId = 0xFC;
@@ -129,7 +129,7 @@ void MsSetBtlPosReset(int id) {
     MsSetChrPosReset(id, v);
 }
 
-void func_001D25E0(void) {
+void MsMoveChr(void) {
     BtlChr *c;
     Chr *chr;
     Chr *d;
@@ -152,7 +152,7 @@ void func_001D25E0(void) {
                     Ch_NeckSetEnable(chr, 0);
                 } else {
                     d = MsGetChr(k)->chr;
-                    if (chr != 0 && d != 0 && func_001D26F8(c)) {
+                    if (chr != 0 && d != 0 && MsCheckNeckMotion(c)) {
                         Ch_NeckSetTarget(chr, d);
                     }
                 }
@@ -161,7 +161,7 @@ void func_001D25E0(void) {
     }
 }
 
-int func_001D26F8(BtlChr *c)
+int MsCheckNeckMotion(BtlChr *c)
 {
     int r = -1;
     u8 t = c->fB0;
@@ -179,9 +179,9 @@ int MsCheckBtlPos(int id, BtlChr *c, int flag) {
     func_001B6790(id, p);
     MsGetChrBtlPos(id, q);
     if (flag != 0) {
-        d = func_001AC348(p, q);
+        d = MsPointLen2D(p, q);
     } else {
-        d = func_001AC388(p, q);
+        d = MsPointLen(p, q);
     }
     if (d < c->f1B0) {
         return 0;

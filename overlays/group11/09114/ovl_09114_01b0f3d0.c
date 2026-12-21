@@ -98,6 +98,6 @@ int func_01B0F3D0(void)
     g_fn_f278(g_sym_1b1ace8);
     g_fn_d1f8(g_sym_1b1aca8);
     func_0010C790(func_001B4E58(g_word_0b84), 255);
-    g_word_1b2fbd8 = func_002B2E30(g_sym_1b1f2d8, 0, 0, 0);
+    g_word_1b2fbd8 = op_func_before_wot_set(g_sym_1b1f2d8, 0, 0, 0);
     return 0;
 }

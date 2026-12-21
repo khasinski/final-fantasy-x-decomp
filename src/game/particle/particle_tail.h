@@ -165,7 +165,7 @@ static inline void tailRecordPoint(ScriptWork *base, TailWork *work)
         work->index = TAIL_POINTS;
     }
     work->index--;
-    func_00282798(&work->points[work->index], &base->position.vector);
+    KeVu0CopyVecXYZ(&work->points[work->index], &base->position.vector);
 }
 
 /* Matrix and haze trails apply acceleration before adding velocity.

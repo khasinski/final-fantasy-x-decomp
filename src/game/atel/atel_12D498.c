@@ -91,7 +91,7 @@ int func_0012D748(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int func_0012D790(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelExtraSignalPool *v = AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx));
 
-    func_00144080(a, v);
+    Atel_SetLineTable(a, v);
     return 1;
 }
 
@@ -110,7 +110,7 @@ int func_0012D828(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int func_0012D850(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0019CD70(v);
+    Yn_GuideMapSetMode(v);
     return v;
 }
 
@@ -130,7 +130,7 @@ int func_0012D8F8(Actor *a, AtelOpState *op)
 
     if (x < 0) {
         r = 5;
-    } else if (func_001427A8(x, y) != 0) {
+    } else if (Atel_HasSignalFromLevel(x, y) != 0) {
         r = 0;
     } else {
         r = 5;
@@ -142,7 +142,7 @@ void func_0012D938(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    op->args.v0 = func_0013B008(x);
+    op->args.v0 = AtelGetPartyWorker(x);
     if (y <= 0) {
         y = 1;
     }
@@ -167,7 +167,7 @@ int func_0012D9D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int func_0012DA60(void) {
     if (TkIsDebug()) {
-        return func_00124648();
+        return TkGetEventNewGame();
     }
     return 1;
 }
@@ -175,7 +175,7 @@ int func_0012DA60(void) {
 int func_0012DA98(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00124668(v);
+    TkSetEventNewGame(v);
     return v;
 }
 
@@ -187,7 +187,7 @@ int func_0012DAD0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int func_0012DB08(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_00138C98(AtelPopStackInteger(a, ctx));
+    return Atel_SetSaveEventBit(AtelPopStackInteger(a, ctx));
 }
 
 void func_0012DB30(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

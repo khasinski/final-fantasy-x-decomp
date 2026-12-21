@@ -8,7 +8,7 @@
 #include "ffx/yi_snd_req.h"
 #undef func_00187EA0
 
-void func_00187260(float t, float *p0, float *p1, float *m0, float *m1, float *out) {
+void yiHermiteVec4(float t, float *p0, float *p1, float *m0, float *m1, float *out) {
     float t2 = t * t;
     float h00 = (t - 1.0f) * (t - 1.0f) * (2.0f * t + 1.0f);
     float h01 = t2 * (3.0f - 2.0f * t);
@@ -20,7 +20,7 @@ void func_00187260(float t, float *p0, float *p1, float *m0, float *m1, float *o
     }
 }
 
-void func_00187300(float t, float *p0, float *p1, float *m0, float *m1, float *out) {
+void yiHermiteVec2(float t, float *p0, float *p1, float *m0, float *m1, float *out) {
     float t2 = t * t;
     float h00 = (t - 1.0f) * (t - 1.0f) * (2.0f * t + 1.0f);
     float h01 = t2 * (3.0f - 2.0f * t);
@@ -36,7 +36,7 @@ float func_001873A0(float t, float a, float b) {
     return (b - a) * t + a;
 }
 
-void func_001873B0(float t, float *a, float *b, float *out) {
+void yiLerpVec4(float t, float *a, float *b, float *out) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -44,7 +44,7 @@ void func_001873B0(float t, float *a, float *b, float *out) {
     }
 }
 
-void func_001873F0(float *a, float *b, float *out, float t) {
+void yiLerpVec2(float *a, float *b, float *out, float t) {
     int i;
 
     for (i = 0; i < 2; i++) {
@@ -52,7 +52,7 @@ void func_001873F0(float *a, float *b, float *out, float t) {
     }
 }
 
-void func_00187430(float *v)
+void yiKeyFrameWrapAngles(float *v)
 {
     double current;
     const double period = 6.283185307179586;
@@ -291,7 +291,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
             s->dobj[id].h86 = s->dobj[id].h86;
             s->dobj[id].f98 = s->dobj[id].f98;
             if (key) {
-                func_001880A8(s, id, 5);
+                yiAnimDetach(s, id, 5);
                 s->anim.entries[i].flags = 1;
                 s->anim.entries[i].loop = loop;
                 s->anim.entries[i].type = 5;
@@ -303,7 +303,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
                 s->anim.entries[i].keyIndex = 0;
                 s->anim.entries[i].interpKey = 0;
             } else {
-                func_001880A8(s, id, s->anim.headers[animIdx]->h8);
+                yiAnimDetach(s, id, s->anim.headers[animIdx]->h8);
                 s->anim.entries[i].flags = one;
                 s->anim.entries[i].loop = loop;
                 s->anim.entries[i].type = s->anim.headers[animIdx]->h8;
@@ -432,7 +432,7 @@ int func_00188020(void *p, int id, int unused) { /* DEBT(TYPE): funcs.h declares
     }
 }
 
-int func_001880A8(void *p, int id, int id2) { /* DEBT(TYPE): funcs.h declares int; the body leaves v0 undefined */
+int yiAnimDetach(void *p, int id, int id2) { /* DEBT(TYPE): funcs.h declares int; the body leaves v0 undefined */
     YiAnimSysFull *t = p;
     u32 seen = 0;
     int i;
@@ -601,9 +601,9 @@ void func_00188450(void *arg0)
         }
         switch (e->type) {
         case 4:
-            func_001072F8((void *)e->w0C, e->w10, &m0);
+            Ch_ElemGetMatrix((void *)e->w0C, e->w10, &m0);
             func_002DD128(m40);
-            f = 1.0f / func_00110AF0((void *)e->w0C) * 100.0f;
+            f = 1.0f / Ch_GetDataScale((void *)e->w0C) * 100.0f;
             m40[0] = m40[5] = m40[10] = f;
             func_002DCE38(&m0, &m0, m40);
             *(YiMat64 *)&s->dobj[e->targetId].m10 = m0;
@@ -629,10 +629,10 @@ void func_00188450(void *arg0)
             if (e->targetId < s->w687B8) {
                 switch (e->interpKey->h02) {
                 case 0:
-                    func_001873B0(r, e->interpKey->f30, e->interpKey->f40, v110);
+                    yiLerpVec4(r, e->interpKey->f30, e->interpKey->f40, v110);
                     break;
                 case 1:
-                    func_00187260(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v110);
+                    yiHermiteVec4(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v110);
                     break;
                 case 2:
                     func_002DD0B0(v110, e->interpKey->f40);
@@ -651,10 +651,10 @@ void func_00188450(void *arg0)
             if (e->targetId < s->w687B8) {
                 switch (e->interpKey->h02) {
                 case 0:
-                    func_001873B0(r, e->interpKey->f30, e->interpKey->f40, v160);
+                    yiLerpVec4(r, e->interpKey->f30, e->interpKey->f40, v160);
                     break;
                 case 1:
-                    func_00187260(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v160);
+                    yiHermiteVec4(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v160);
                     break;
                 case 2:
                     func_002DD0B0(v160, e->interpKey->f40);
@@ -662,7 +662,7 @@ void func_00188450(void *arg0)
                 }
                 v160[3] = 1.0f;
                 func_002DD0B0(s->dobj[e->targetId].v50, v160);
-                func_00187430(s->dobj[e->targetId].v50);
+                yiKeyFrameWrapAngles(s->dobj[e->targetId].v50);
                 func_002DD128(&m120);
                 yiRotMatrixSeq(&m120, s->dobj[e->targetId].v50, s->dobj[e->targetId].h86);
                 func_002DD080(&m120, &m120, s->dobj[e->targetId].v60);
@@ -674,10 +674,10 @@ void func_00188450(void *arg0)
             if (e->targetId < s->w687B8) {
                 switch (e->interpKey->h02) {
                 case 0:
-                    func_001873F0(e->interpKey->f30, e->interpKey->f40, v1B0, r);
+                    yiLerpVec2(e->interpKey->f30, e->interpKey->f40, v1B0, r);
                     break;
                 case 1:
-                    func_00187300(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v1B0);
+                    yiHermiteVec2(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v1B0);
                     break;
                 case 2:
                     func_002DD0B0(v1B0, e->interpKey->f40);

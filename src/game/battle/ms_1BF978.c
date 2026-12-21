@@ -99,9 +99,9 @@ int MsSaveItemUse(int item, int delta) {
                 D_003194D0.itemCounts[i] = next;
                 if (next != cur) {
                     if (delta > 0) {
-                        MsSetItemCheck(item, func_001BFEB8());
+                        MsSetItemCheck(item, MsGetItemCheck());
                     } else if (delta < 0) {
-                        MsSetItemCheck(item, func_001BFEC8());
+                        MsSetItemCheck(item, MsGetSaveItemUse());
                     }
                 }
                 if (next == 0) {
@@ -173,16 +173,16 @@ int func_001BFE30(int id) {
     return r;
 }
 
-void func_001BFEA8(int vArg) {
+void MsSetUseItem(int vArg) {
     s16 v = vArg;
     D_00319368 = v;
 }
 
-u16 *func_001BFEB8(void) {
+u16 *MsGetItemCheck(void) {
     return D_0031D69C;
 }
 
-u16 *func_001BFEC8(void) {
+u16 *MsGetSaveItemUse(void) {
     return D_0031D6BC;
 }
 
@@ -215,7 +215,7 @@ SaveEquipment *MsGetSaveWeapon(int id, s32 *name_out) {
         break;
     }
     if (name_out != 0) {
-        *name_out = (s32)func_001C0040(raw);
+        *name_out = (s32)MsGetSaveWeaponName(raw);
     }
     return p;
 }
@@ -231,7 +231,7 @@ void MsEquipSaveWeapon(int arg, int which, int id) {
     if (which == 0) p->weapon = id; else p->armor = id;
 }
 
-u8 *func_001C0040(int a) {
+u8 *MsGetSaveWeaponName(int a) {
     int k = MsGetSaveConfigHiragana();
     SaveEquipment *p = MsGetSaveWeapon(a, 0);
     if (p != 0) {
@@ -356,7 +356,7 @@ int func_001C0318(int id) {
     return -1;
 }
 
-int func_001C03B0(int id1, int id2)
+int SwapSaveGear(int id1, int id2)
 {
     SaveEquipment tmp;
     SaveEquipment *w1;
@@ -422,7 +422,7 @@ int func_001C03B0(int id1, int id2)
     return -1;
 }
 
-int func_001C0598(SaveEquipment *src) {
+int MsAddEquipment(SaveEquipment *src) {
     SaveEquipment *p = D_0031D96C;
     int i;
     for (i = 0; i < 200; i++, p++) {

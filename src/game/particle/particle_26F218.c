@@ -11,7 +11,7 @@ s8 func_0026F218(s8 a, float s) {
     return a * s - a;
 }
 
-void func_0026F248(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
+void pppRandCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
     u8 *dst;
     float *v;
@@ -43,7 +43,7 @@ s8 func_0026F380(s8 a, float s) {
     return a * s;
 }
 
-void func_0026F3A8(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
+void pppRandUpCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
     u8 *dst;
     float *v;
@@ -73,7 +73,7 @@ s8 func_0026F4E8(s8 a, float s) {
     return a * s;
 }
 
-void func_0026F510(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
+void pppRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
     u8 *dst;
     float *v;
@@ -104,7 +104,7 @@ s16 func_0026F650(s16 a, float s) {
     return a * s - a;
 }
 
-void func_0026F680(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
+void pppRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
     u16 *dst;
     float *v;
@@ -136,7 +136,7 @@ s16 func_0026F7B8(s16 a, float s) {
     return a * s;
 }
 
-void func_0026F7E0(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
+void pppRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
     u16 *dst;
     float *v;
@@ -166,7 +166,7 @@ s16 func_0026F920(s16 a, float s) {
     return a * s;
 }
 
-void func_0026F948(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
+void pppRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
     u16 *dst;
     float *v;
@@ -212,7 +212,7 @@ float func_0026FA98(u8 range) {
 }
 
 
-void func_0026FAF0(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
+void pppSRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;

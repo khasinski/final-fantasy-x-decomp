@@ -40,7 +40,7 @@ void *pppMemAlloc(HHead *heap, HHead *sub, int size)
     return p;
 }
 
-void func_00267028(HHead *heap, HHead *sub, void *p)
+void pppMemFree(HHead *heap, HHead *sub, void *p)
 {
     HBlk *blk = p;
 
@@ -53,7 +53,7 @@ void func_00267028(HHead *heap, HHead *sub, void *p)
     }
 }
 
-void func_00267070(T6_ColMgr *grp)
+void pppPartCall10(T6_ColMgr *grp)
 {
     int i;
 
@@ -66,7 +66,7 @@ void func_00267070(T6_ColMgr *grp)
     }
 }
 
-void func_002670E0(T6_ColMgr *grp)
+void pppPartCall14(T6_ColMgr *grp)
 {
     int i;
 
@@ -79,7 +79,7 @@ void func_002670E0(T6_ColMgr *grp)
     }
 }
 
-void func_00267150(T6_ColMgr *grp)
+void pppPartCall18(T6_ColMgr *grp)
 {
     int i;
 
@@ -111,7 +111,7 @@ static inline PropertyEvent *currentEvent(ScriptWork *object, T6_PrDef *def, T6_
     return event;
 }
 
-void func_002671C0(ScriptWork *o)
+void pppPObjectCon2(ScriptWork *o)
 {
     T6_PrDef *def = o->cls->def;
     PropertyEvent **w = scriptEvents(o, def);
@@ -127,7 +127,7 @@ void func_002671C0(ScriptWork *o)
     }
 }
 
-void func_00267270(ScriptWork *o)
+void pppPObjectCon(ScriptWork *o)
 {
     T6_PrDef *def = o->cls->def;
     PropertyEvent **w = scriptEvents(o, def);
@@ -143,7 +143,7 @@ void func_00267270(ScriptWork *o)
     }
 }
 
-ScriptWork *func_00267320(T6_ColMgr *m, T6_PrCls *cls)
+ScriptWork *pppCreatePObject(T6_ColMgr *m, T6_PrCls *cls)
 {
     T6_PrDef *def = cls->def;
     ScriptWork *o;
@@ -188,7 +188,7 @@ ScriptWork *func_00267320(T6_ColMgr *m, T6_PrCls *cls)
     }
 done:
     cls->count++;
-    func_00267270(o);
+    pppPObjectCon(o);
     return o;
 }
 
@@ -210,7 +210,7 @@ void pppDeletePObject(ScriptWork *o)
     } else if (cls->first == o) {
         cls->first = o->next;
     }
-    func_00267028(&D_006A3924->main, &D_006A3924->sub, o);
+    pppMemFree(&D_006A3924->main, &D_006A3924->sub, o);
 }
 
 void _pppAllFreePObject(Slot80 *s)
@@ -224,7 +224,7 @@ void _pppAllFreePObject(Slot80 *s)
     }
     s->list = 0;
     if (s->classes != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->classes);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->classes);
         s->classes = 0;
     }
     D_006A3BC8 = 0;
@@ -330,7 +330,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
         slot++;
     } while (node != 0);
     if (a3 != 0) {
-        func_00267070(mng);
+        pppPartCall10(mng);
     }
 }
 
@@ -551,7 +551,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
 
             if (m->stopMode == PPP_STOP_NONE && obj->frameTime >= def->loopEnd) {
                 obj->frameTime = def->loopStart;
-                func_002671C0(obj);
+                pppPObjectCon2(obj);
             } else {
                 u32 lim = def->endTime;
                 mask |= lim;
@@ -579,7 +579,7 @@ void func_00267AC8(T6_ColMgr *m)
     advanceProperties(m, 0);
 }
 
-void func_00267F10(T6_ColMgr *m)
+void pppBornPObjects(T6_ColMgr *m)
 {
     T6_PrCls *e;
     int i;
@@ -593,7 +593,7 @@ void func_00267F10(T6_ColMgr *m)
             continue;
         }
         e->spawnTime = 0x7FFFFFFF;
-        if (func_00267320(m, e) == 0) {
+        if (pppCreatePObject(m, e) == 0) {
             break;
         }
     }
@@ -623,12 +623,12 @@ int _pppRunPart(Slot80 *m, int flags)
 {
     ppvMng = m;
     if (flags & PARTICLE_BEFORE_STEP) {
-        func_002670E0(m);
+        pppPartCall14(m);
     }
-    func_00267F10(m);
+    pppBornPObjects(m);
     func_00267AC8(m);
     if (flags & PARTICLE_AFTER_STEP) {
-        func_00267150(m);
+        pppPartCall18(m);
     }
     return advanceManagerTime(m);
 }
@@ -644,25 +644,25 @@ int _pppRunPartFp(void *a, int flags)
 
     ppvMng = m;
     if (flags & PARTICLE_BEFORE_STEP) {
-        func_002670E0(m);
+        pppPartCall14(m);
     }
     D_0036F204 = 0;
-    func_00267F10(m);
+    pppBornPObjects(m);
     if (D_0036F204 != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
-            func_00267150(m);
+            pppPartCall18(m);
         }
         return 1;
     }
     func_00268080(m);
     if (D_0036F204 != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
-            func_00267150(m);
+            pppPartCall18(m);
         }
         return 1;
     }
     if (flags & PARTICLE_AFTER_STEP) {
-        func_00267150(m);
+        pppPartCall18(m);
     }
     return advanceManagerTime(m);
 }

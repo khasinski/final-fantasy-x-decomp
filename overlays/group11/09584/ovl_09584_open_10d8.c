@@ -22,7 +22,7 @@ void func_01B02558(void *);
 void func_01B010D8(struct Chr **p)
 {
     func_01B023F0(D_01B02788, D_01B00D60);
-    func_00110540(*p, 0.0f, 0x14);
+    Ch_SetTransparent(*p, 0.0f, 0x14);
 }
 
 int func_01B01118(void)

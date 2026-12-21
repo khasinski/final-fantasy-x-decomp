@@ -29,7 +29,7 @@ int func_00268680(float x, float y)
     return r;
 }
 
-s32 func_002686F0(void *arg0, void *arg1, float arg2, float arg3, float arg4) {
+s32 pppCheckViewCylinder(void *arg0, void *arg1, float arg2, float arg3, float arg4) {
     float sp[4];
     float z;
     float inv;
@@ -86,7 +86,7 @@ void pppSetFpTex2(char *src, int n)
         _fp_tex_buf = user_malloc(n, 0xB, D_00573FF0, 0);
         func_002EEF1C(_fp_tex_buf, src, n);
         op_oef2_set2(_fp_tex_buf);
-        func_002D02E8((Oef2Hdr *)_fp_tex_buf, 0, 10000, 0x40000000);
+        op_oef2_tex_clut_cue_multi((Oef2Hdr *)_fp_tex_buf, 0, 10000, 0x40000000);
     }
 }
 
@@ -96,7 +96,7 @@ extern s32 D_006EA400;
 extern u8 D_006A3BD0[];
 extern char D_00574000[];
 extern char D_00574008[];
-void func_00268BC8(int);
+void pppFpInitHeapDisplay(int);
 void func_002DD128(void *);
 
 void pppSetFpPdt(FpPdtTbl *pdt)
@@ -117,7 +117,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
     }
 
     D_003708E0 = D_003708E4 = 0;
-    func_00268BC8((int)&D_006E7BD0);
+    pppFpInitHeapDisplay((int)&D_006E7BD0);
     D_006EA400 = 0;
 
     for (i = 0; i < D_006E7BFC->header.count; i++) {
@@ -164,7 +164,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
     }
 }
 
-void func_00268BC8(int a)
+void pppFpInitHeapDisplay(int a)
 {
     func_00293DC8(0x601);
     func_00293D48(a, 0x8603);
@@ -184,27 +184,27 @@ int func_00268C08(void)
     return size;
 }
 
-int func_00268C58(void)
+int pppFpGetHeapUsed(void)
 {
     return D_003708E0;
 }
 
-int func_00268C68(void)
+int pppFpGetHeapMaxUseSize(void)
 {
     return D_003708E4;
 }
 
-int func_00268C78(void)
+int pppFpGetPacketSize(void)
 {
     return D_003708D4;
 }
 
-int func_00268C88(void)
+int pppFpGetPacketUsed(void)
 {
     return D_003708D8;
 }
 
-int func_00268C98(void)
+int pppFpGetPacketPeak(void)
 {
     return D_003708DC;
 }
@@ -212,7 +212,7 @@ int func_00268C98(void)
 extern char D_006A3A40[];
 extern void func_002DCE80(void *d, void *a, void *b);
 
-void func_00268CA8(void) {
+void pppFpSetWoodMatrix(void) {
     float b[4];
     float a[4];
     float c[4];
@@ -253,19 +253,19 @@ void pppFpSetRotMatrix(Slot80 *slot, int order) {
         pppGetRotMatrixXYZ(D_006A3930, slot->pose.angles);
         break;
     case 1:
-        func_0026C068(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixXZY(D_006A3930, slot->pose.angles);
         break;
     case 2:
-        func_0026C308(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixYXZ(D_006A3930, slot->pose.angles);
         break;
     case 3:
-        func_0026C1B8(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixYZX(D_006A3930, slot->pose.angles);
         break;
     case 4:
-        func_0026C458(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixZXY(D_006A3930, slot->pose.angles);
         break;
     case 5:
-        func_0026C5A8(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixZYX(D_006A3930, slot->pose.angles);
         break;
     default:
         pppGetRotMatrixXYZ(D_006A3930, slot->pose.angles);
@@ -311,7 +311,7 @@ void pppFpSetRotMatrix(Slot80 *slot, int order) {
     }
 }
 
-void func_00268EE8(s32 arg0) {
+void pppFpSetDrawMatrix(s32 arg0) {
     s32 temp_4;
 
     temp_4 = arg0 & 0xFF;
@@ -343,10 +343,10 @@ void func_002DD0B0(void *, void *);
 void func_002B4390(s32, s32);
 void func_002B41B0(const char *fmt, ...);
 struct Blk64;
-int func_001742A0(int id, struct Blk64 *out);
+int yiGetMatrixGroup(int id, struct Blk64 *out);
 int yiGetMatrixDObj(u32 i, Blk64 *out);
 
-void func_00269050(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
+void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
 {
     float m[4][4];
     float tmp[4];
@@ -361,7 +361,7 @@ void func_00269050(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
                 s32 k;
                 float *p1;
                 float *p2;
-                func_001072F8(attachment->target.character, attachment->boneIndex, m);
+                Ch_ElemGetMatrix(attachment->target.character, attachment->boneIndex, m);
                 k = 0x447A0000;
                 VU0_SCALE_XYZ_BITS_INPLACE(m, k);
                 p1 = m[1];
@@ -369,7 +369,7 @@ void func_00269050(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
                 p2 = m[2];
                 VU0_SCALE_XYZ_BITS_INPLACE(p2, k);
             } else if (attachment->flags & FP_ATTACH_MAP) {
-                func_001742A0(attachment->target.objectId, (struct Blk64 *)m);
+                yiGetMatrixGroup(attachment->target.objectId, (struct Blk64 *)m);
             } else if (attachment->flags & FP_ATTACH_DISPLAY) {
                 yiGetMatrixDObj(attachment->target.objectId, (Blk64 *)m);
             }
@@ -441,7 +441,7 @@ void func_00269050(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *ent)
     } else {
         pppFpSetRotMatrix(s80, ent->rotationOrder);
     }
-    func_00268EE8(ent->kind);
+    pppFpSetDrawMatrix(ent->kind);
 }
 
 void pppFpInfPrint(void)
@@ -492,10 +492,10 @@ void pppFpInfPrint(void)
 }
 
 extern char D_00574060[];
-void func_001AACA0(void *);
-void func_001A9EE0(void *);
-void func_0026A450(void);
-void func_00173730(void *);
+void MsCopyScreenMatrix(void *);
+void MsCopyCameraMatrix(void *);
+void pppFpPointLightInit(void);
+void yiGetColorScale(void *);
 void func_002DD068(void *, void *, float);
 s32 _pppRunPartFp(void *, s32);
 void pppFpPointLightProc(void);
@@ -512,14 +512,14 @@ void pppFpLoop(void)
     if (D_003708B8 == 0) {
         return;
     }
-    func_001AACA0(D_006A3A70);
-    ((s32 (*)(void *))func_001A9EE0)(D_006A3970);
+    MsCopyScreenMatrix(D_006A3A70);
+    ((s32 (*)(void *))MsCopyCameraMatrix)(D_006A3970);
     if (D_006EA400 != 0) {
-        func_00268CA8();
+        pppFpSetWoodMatrix();
     }
     D_006A3BCC = D_003708E8;
     D_006A3924 = &D_006E7BD0;
-    func_0026A450();
+    pppFpPointLightInit();
     for (i = 0; i < D_006E7BFC->header.count; i++) {
         ParticleAttachment *attachment = &D_006E7C00[i];
         Slot80 *s80 = &D_006E3BD0[i];
@@ -533,14 +533,14 @@ void pppFpLoop(void)
         }
         ent = &D_006E7BFC->ents[i];
         if (ent->effectId == 0) {
-            if (func_002686F0(D_006A3970, &s80->pose.position, s80->bounds[0], s80->bounds[1], s80->bounds[2]) != 0) {
+            if (pppCheckViewCylinder(D_006A3970, &s80->pose.position, s80->bounds[0], s80->bounds[1], s80->bounds[2]) != 0) {
                 continue;
             }
         }
         if (s80->status < 0) {
         run_part:
-            func_00269050(s80, attachment, ent);
-            func_00173730(col);
+            pppFpLoopMatrix(s80, attachment, ent);
+            yiGetColorScale(col);
             if (col[0] > 1.0f) {
                 col[0] = 1.0f;
             }
@@ -606,7 +606,7 @@ void pppFpLoop(void)
 }
 
 
-void func_002697B8(void) {
+void pppFpFree(void) {
     s32 i;
 
     op_fp_effect_free();
@@ -763,7 +763,7 @@ void func_00269B08(u16 id)
     }
 }
 
-void func_00269B68(int a0)
+void pppFpSetDisp(int a0)
 {
     D_003708B8 = a0;
 }
@@ -784,7 +784,7 @@ int func_00269B78(Slot80 *s)
     return r;
 }
 
-int func_00269BA8(u16 id)
+int Fp_IdState(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -877,7 +877,7 @@ void pppFpSetStickMap(int id, int objectId)
     }
 }
 
-void func_00269D60(int id, int objectId)
+void pppFpSetStickMapDObj(int id, int objectId)
 {
     ParticleAttachment *attachment = getParticleAttachment(id);
 
@@ -888,7 +888,7 @@ void func_00269D60(int id, int objectId)
     }
 }
 
-void func_00269DA8(int id)
+void pppFpResetStick(int id)
 {
     ParticleAttachment *attachment = getParticleAttachment(id);
 
@@ -929,7 +929,7 @@ void func_00269E50(void)
     }
 }
 
-void func_00269EC0(void)
+void pppFpFreeAll(void)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -970,7 +970,7 @@ void pppFpSaveStat(FieldParticleSnapshot *snapshot)
         *out = 0;
         while (--n != -1) {
             if (entry->effectId != 0) {
-                if (func_00269BA8(entry->effectId) == FP_STATE_ACTIVE) {
+                if (Fp_IdState(entry->effectId) == FP_STATE_ACTIVE) {
                     *out |= 1 << (bit + FP_SAVE_ACTIVE_BIT);
                 }
                 if (attachment->flags & FP_HIDDEN) {
@@ -1120,13 +1120,13 @@ void func_0026A400(void)
 
     if (D_003708C0 > 0) {
         Ch_HandleRewind();
-        while ((c = func_00102A60()) != 0) {
-            func_0010DC38(c, D_003708C4);
+        while ((c = Ch_HandleGetNext()) != 0) {
+            Ch_PLightSetEnable(c, D_003708C4);
         }
     }
 }
 
-void func_0026A450(void) {
+void pppFpPointLightInit(void) {
     D_003708BC = 0;
     D_003708C4 = 0;
 }
@@ -1199,7 +1199,7 @@ void Sg_PLightDispose(void)
     }
 }
 
-void func_0026A6B8(u16 id)
+void Fp_RestartGroup(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -1221,7 +1221,7 @@ void func_0026A6B8(u16 id)
     }
 }
 
-void func_0026A710(u16 id)
+void Fp_EndGroup(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -1242,7 +1242,7 @@ void func_0026A710(u16 id)
     }
 }
 
-void func_0026A770(u16 id)
+void pppFpGrpForceOff(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -1266,7 +1266,7 @@ void func_0026A770(u16 id)
     }
 }
 
-void func_0026A838(u16 id)
+void pppFpGroupDispOn(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -1287,7 +1287,7 @@ void func_0026A838(u16 id)
     }
 }
 
-void func_0026A8A0(u16 id)
+void pppFpGroupDispOff(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;

@@ -43,5 +43,5 @@ void ovl_09468_2ac8(Msg2AC8 *m) {
     }
     o->wF8 = 0;
     o->partCallbacks = 0;
-    o->callbackId = func_002B2E30(fn_ovl_2728, o, 0, 0);
+    o->callbackId = op_func_before_wot_set(fn_ovl_2728, o, 0, 0);
 }

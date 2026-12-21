@@ -12,54 +12,54 @@ void func_0010EA50(s32 v)
     D_0057EB58 = v;
 }
 
-void func_0010EA60(int vArg)
+void Ch_PacketSetCull(int vArg)
 {
     s8 v = vArg;
     D_0057EB40 = v;
 }
 
-void func_0010EA70(int vArg)
+void Ch_PacketSetTexture(int vArg)
 {
     s8 v = vArg;
     D_0057EB44 = v;
 }
 
-void func_0010EA80(int vArg)
+void Ch_PacketSetShadow(int vArg)
 {
     s8 v = vArg;
     D_0057EB41 = v;
 }
 
-void func_0010EA90(u8 v)
+void Ch_PacketSetShadowSemi(u8 v)
 {
     D_0057EB49 = v;
 }
 
-void func_0010EAA0(int a, int b, int c)
+void Ch_PacketSetShadowColor(int a, int b, int c)
 {
     D_0057EB46 = a;
     D_0057EB47 = b;
     D_0057EB48 = c;
 }
 
-void func_0010EAC0(int vArg)
+void Ch_PacketSetShadowTexture(int vArg)
 {
     s8 v = vArg;
     D_0057EB43 = v;
 }
 
-void func_0010EAD0(int vArg)
+void Ch_PacketSetFSpecular(int vArg)
 {
     s8 v = vArg;
     D_0057EB45 = v;
 }
 
-void func_0010EAE0(s8 v)
+void Ch_PacketSetSpecular(s8 v)
 {
     D_0057EB42 = v;
 }
 
-void func_0010EAF0(float v)
+void Ch_PacketSetSpecSize(float v)
 {
     D_0057EB4C = v;
 }
@@ -69,7 +69,7 @@ void func_0010EB00(float v)
     D_0057EB50 = v;
 }
 
-void func_0010EB10(int a, int b, int c, int d)
+void Ch_PacketSetSpecColor(int a, int b, int c, int d)
 {
     D_0057EB54 = a;
     D_0057EB55 = b;
@@ -82,17 +82,17 @@ s32 func_0010EB38(void)
     return (yiGetRenderStatus() >> 14) & 1;
 }
 
-void func_0010EB60(s32 v)
+void Ch_PacketSetName(s32 v)
 {
     D_0057EB7C = v;
 }
 
-void func_0010EB70(float v)
+void Ch_EffectSetAlpha(float v)
 {
     D_0057EB8C = (s32)(v * 128.0f);
 }
 
-void func_0010EB90(float a, float b, float c)
+void Ch_EffectSetColor(float a, float b, float c)
 {
     D_0057EB80 = a;
     D_0057EB84 = b;
@@ -190,7 +190,7 @@ void *func_0010EBD8(QwPkt *pkt)
 
     pkt->d[0] = 5;
     pkt->d[1] = 0x8;
-    p = func_001176F0();
+    p = Sg_TextureGetSpecular();
     pkt++;
 
     pkt->d[0] = p->tex0.value;
@@ -335,7 +335,7 @@ void *func_0010F0A8(void *arg0) {
     return (u8 *)arg0 + 0x10;
 }
 
-void *func_0010F0D8(QwPkt *pkt, s32 idx)
+void *Ch_PacketSetMaterialColor(QwPkt *pkt, s32 idx)
 {
     u8 *p = ((u8 **)D_0057EB7C)[idx];
     QwPkt unused;
@@ -357,7 +357,7 @@ void *func_0010F0D8(QwPkt *pkt, s32 idx)
 extern s32 D_0057EB70;
 extern ChrTextureInfo *D_0057EB78;
 
-QwPkt *func_0010F1A0(QwPkt *pkt, s32 idx)
+QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
 {
     ChrTextureInfo *base = D_003036A8;
     ChrTextureInfo *ent;
@@ -641,7 +641,7 @@ typedef union QwVec4 {
 extern QwVec4 D_0057EC20[4];
 extern QwVec4 D_0057EC60;
 extern QwVec4 D_0057EC70;
-float *func_00119548(float *out);
+float *Sg_CameraGetPos(float *out);
 void func_002DCF00(void *, void *);
 
 typedef struct Dst10F818 {
@@ -667,7 +667,7 @@ void func_0010F818(Dst10F818 *dst)
     mat1[1][1] = 1000.0f;
     mat1[0][0] = 1000.0f;
     func_002DCE38(mat0, D_00303760, mat1);
-    func_00119548(D_0057EC60.f);
+    Sg_CameraGetPos(D_0057EC60.f);
     D_0057EC60.f[0] -= mat0[3][0];
     D_0057EC60.f[1] -= mat0[3][1];
     D_0057EC60.f[2] -= mat0[3][2];
@@ -805,12 +805,12 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
         if (cur[1] != part->material) {
             cur[1] = part->material;
             last = -1;
-            pkt = func_0010F0D8(pkt, part->material);
+            pkt = Ch_PacketSetMaterialColor(pkt, part->material);
         }
         if (cur[2] != part->texture && D_0057EB44 != 0) {
             cur[2] = part->texture;
             last = -1;
-            pkt = func_0010F1A0(pkt, part->texture);
+            pkt = Ch_PacketSetTex0Alpha(pkt, part->texture);
         }
         if (cur[0] != part->flags) {
             cur[0] = part->flags;
@@ -886,7 +886,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
                     wait++;
                 }
                 first = next;
-                pkt = func_0010E028(cv_func_001238C8(pkt, spad));
+                pkt = SendSpadToMFIFO(cv_func_001238C8(pkt, spad));
             }
         } else {
             u8 *p = part->data;
@@ -902,7 +902,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             pkt = cv_func_001239CC(pkt + 1, p, part->count);
             pkt->d[1] = 0;
             pkt->d[0] = 0x17000000;
-            pkt = func_0010E028(pkt + 1);
+            pkt = SendSpadToMFIFO(pkt + 1);
         }
     }
     return pkt;

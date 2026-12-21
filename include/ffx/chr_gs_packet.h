@@ -2,7 +2,7 @@
 #define FFX_V0_H
 /* declarations added by worker v0 (round 8) */
 
-void func_00113810(CdReadRequest *req);
+void Ch_RomReadEventMGRPcb(CdReadRequest *req);
 
 /* GS register images (field layout of the Sony libgraph sceGs* types) */
 typedef struct V0GifTag {
@@ -99,8 +99,8 @@ typedef struct ChrTextureUpload {
 
 void Sg_GsloadSetBase(ChrTextureUpload *t);
 void func_00116EB0(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh);
-void func_001170A8(ChrTextureImage *h, ChrTextureUpload *t);
-void func_001170E8(ChrPaletteSource *in, ChrTextureUpload *t);
+void Ch_TextureSetImage(ChrTextureImage *h, ChrTextureUpload *t);
+void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t);
 
 /* GS register numbers and value builders (Sony libgraph names/layout) for the c_11D178 writers */
 #define GS_REG_RGBAQ      0x01
@@ -116,7 +116,7 @@ void func_001170E8(ChrPaletteSource *in, ChrTextureUpload *t);
     ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 void func_0011D9E0(int r, int g, int b, int a, int q);
 void Sg_GsZBUF(int zmsk);
-void func_0011DAA8(int zmsk);
+void Sg_GsZBUF2(int zmsk);
 
 /* Clear a command with one quadword store before the cursor is read again. */
 static inline void sgClearQword(u_long128 *slot)
@@ -129,14 +129,14 @@ extern GsDmaPkt *D_0058092C; /* the open GIF tag (NLOOP patched when the list is
 
 s32 func_0012E140(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 
-s32 func_00101528(int kind);
+s32 sg_getdbtype(int kind);
 
 extern char D_00569698[], D_005696B0[]; /* message strings of Cache_Exist2 */
 
-void func_0013BCE0(Actor *a, float x, float y, float z); /* same as q1.h */
+void Atel_SetLevelVectors(Actor *a, float x, float y, float z); /* same as q1.h */
 
-void func_0014C9E8(int i, int a, int b);
-void func_0014CA20(s32 a, float x, float y);
+void Atel_SetSpritePos(int i, int a, int b);
+void Atel_SetSpriteScale(s32 a, float x, float y);
 void func_00206860(int r, int c, int v);
 void func_00206888(int r, int c, MenuMacroValue v);
 void AtelSetEncountBattleEndStatus(s32 a, s32 b, s32 c);
@@ -146,19 +146,19 @@ void func_0013B488(Actor *a, float v);
 
 void AtelSetPos3d(Actor *a, int flag, float x, float y, float z); /* same as q1.h */
 
-void func_0013D928(float *out, ScriptSpline *path, float f); /* same as q1.h */
+void Atel_CalcSpline(float *out, ScriptSpline *path, float f); /* same as q1.h */
 void func_0013D9D0(float *out, ScriptSpline *path, float f); /* same as q1.h */
 
-int func_002D4850(float w, float x, float y, float z);
-float func_002D4338(float a);
-float func_002D4690(float a, float b);
-void func_0014C928(int v, int b, int c, int d); /* DEBT(TYPE): asm (c_14C478); argument roles unknown */
+int Math_InRadius(float w, float x, float y, float z);
+float Math_WrapAngle(float a);
+float Math_MinAbs(float a, float b);
+void Atel_SetSpriteColor(int v, int b, int c, int d); /* DEBT(TYPE): asm (c_14C478); argument roles unknown */
 
-void func_002D4D58(float *out, float a, float b, float c); /* DEBT(TYPE): asm, argument roles from the caller */
+void Math_PolarToVector(float *out, float a, float b, float c); /* DEBT(TYPE): asm, argument roles from the caller */
 
 float sqrtf(float x); /* libm, linked at 0x2E9708 */
-void func_001495A8(int id, float *px, float *py, float *pz);
+void Script_GetWorkerPos(int id, float *px, float *py, float *pz);
 
-int func_002D47E8(float a, float b, float c, float d, float e, float f);
+int Math_FacingWithin(float a, float b, float c, float d, float e, float f);
 
 #endif

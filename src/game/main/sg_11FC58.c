@@ -23,7 +23,7 @@ void func_0011FC58(SgDispEnv *env)
     }
 }
 
-void func_0011FCE8(void)
+void Sg_ToggleEnableTkAnti(void)
 {
     D_00580B24 = ((u8)D_00580B24 + 1) & 1;
 }
@@ -43,7 +43,7 @@ int Sg_SetTkAntiXYB(int a, int b, int c)
     D_00580B20 = c;
 }
 
-int func_0011FD38(int *a, int *b, int *c)
+int Sg_GetTkAntiXYB(int *a, int *b, int *c)
 {
     if (a != 0) {
         *a = D_00580B18;

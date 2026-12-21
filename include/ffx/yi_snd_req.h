@@ -20,9 +20,9 @@ struct W3Sub {
     u8 pad78[8];
 };
 
-struct S2Vt *func_00197C90(struct W3Sub *sub);
+struct S2Vt *Guide_MeshObject(struct W3Sub *sub);
 int func_00197CB8(void);
-int func_00197CC8(void);
+int rcbgGuideGetTarget(void);
 
 /* ======== 0x1785xx: VIF packet builders ======== */
 typedef struct V2Blk40 { u64 d[8]; } V2Blk40; /* 64-byte block copied into a packet */
@@ -50,7 +50,7 @@ typedef struct V2SndReq {
 } V2SndReq;
 
 /* ======== 0x19Axxx-0x19Bxxx ======== */
-void func_0019B420(int id, Chr *chr, int bone);
+void rcbgFPmRestart(int id, Chr *chr, int bone);
 typedef struct V2Obj7C { /* DEBT(NAME): scripted sequence object stepped by func_0019B4F8 */
     u8 pad00[0x10];
     Chr *chr;    /* 0x10: character handle */
@@ -66,7 +66,7 @@ void func_001921C0(void);
 void func_001921C8(void);
 void func_001921D0(void);
 void func_001921D8(void);
-void func_001921E0(float *m);
+void rcbgSetUnitMatrix(float *m);
 
 /* ======== 0x1AAxxx: camera/shake state (DEBT(NAME): guesses) ======== */
 extern float D_00317128;
@@ -78,10 +78,10 @@ extern V2Vec4 D_0065FE20;
 
 struct R2Obj1A44;
 void rcfxParticleSetTime(struct R2Obj1A44 *o, float f);
-float func_00195688(void *p);
+float rcbgModelGetScale(void *p);
 struct R2ObjA8;
 void func_00198730(struct R2ObjA8 *o);
-void func_00198800(struct R2ObjA8 *o, int which, void *dst);
+void rcbgPSimGetPos(struct R2ObjA8 *o, int which, void *dst);
 
 /* ======== 0x19A8xx: matrices ======== */
 extern float D_00313890[16];
@@ -91,18 +91,18 @@ extern float D_00313950[16];
 #endif
 
 /* ======== 0x19D8xx ======== */
-int func_0019D808(W3Reader *r);
+int rcdtParseIsEmpty(W3Reader *r);
 void *func_0017DC08(int size);
 
 /* ======== 0x1807xx: host file access ======== */
 extern char D_0056CD10[] __attribute__((aligned(8))); /* "host0:" */
 
 /* ======== 0x1989xx: palette animation, dispatched by mode ======== */
-void func_00198908(RcPaletteAnimation *n);
-void func_00198978(RcPaletteAnimation *n);
-void func_00198A68(RcPaletteAnimation *n);
-void func_00198AE8(RcPaletteAnimation *n);
-void func_00198BC8(RcPaletteAnimation *n);
+void rcbgPalProc(RcPaletteAnimation *n);
+void rcbgPalCopyToLast(RcPaletteAnimation *n);
+void rcbgPalWhite(RcPaletteAnimation *n);
+void rcbgPalRotate(RcPaletteAnimation *n);
+void rcbgPalShift(RcPaletteAnimation *n);
 
 /* ======== W3 pool access ======== */
 /* Pool of the global owner (g_pMainWork must be non-null). DEBT(FAKE): the duplicated test of core
@@ -116,7 +116,7 @@ void func_00198BC8(RcPaletteAnimation *n);
         p = c ? c->pool : (W3Pool *)c; \
     }
 
-void func_00199510(W3Pool *p);
+void rcbgSceneDraw(W3Pool *p);
 void func_001994E0(W3Pool *p);
 
 void rcbgSceneFini(W3Pool *p);
@@ -124,20 +124,20 @@ void rcbgSceneFini(W3Pool *p);
 void MsSetCameraMatrix(float f, int a, int b, int c, int d, int e);
 #endif
 
-void func_001991D8(W3Pool *p, W3Item *o);
+void rcbgSceneAddObject(W3Pool *p, W3Item *o);
 
 void rcbgLayerFini(W3Voice *v);
 
 #ifdef FFX_T2_H
-R2AnimFrame *func_00190F20(R2Anim *a);
+R2AnimFrame *rcbgLayerAnimStep(R2Anim *a);
 #endif
-void func_00192AD8(W3Voice *v);
+void rcbgLayerMoveProc(W3Voice *v);
 
 void func_002DCE08(void *out, void *m, void *in);
 void func_002DD0E8(void *out, void *in);
 
-void func_00199FD8(void *o, short a, short b, short c, short d, short e, short f, short g, int x);
-void func_00198888(RcPaletteAnimation *b, int n);
+void rcbgTrxSetRegsAlloc(void *o, short a, short b, short c, short d, short e, short f, short g, int x);
+void rcbgPalAlloc(RcPaletteAnimation *b, int n);
 
 u8 *func_00193C80(W3Voice *v);
 
@@ -189,7 +189,7 @@ typedef struct V2GsObj {
 
 int Sg_MemGetSize(u8 *p);
 
-void func_0018F1F0(Vec4 *dst, Vec4 *a, Vec4 *b, float t);
+void rcVec3fLerp(Vec4 *dst, Vec4 *a, Vec4 *b, float t);
 
 /* ======== 0x17AFxx: saved copy of an Obj17A110 (DEBT(NAME): guesses) ======== */
 typedef struct V2Save17A {
@@ -215,10 +215,10 @@ extern char D_0056C408[];
 extern char D_0056C410[];
 extern char D_0056C418[];
 
-void func_00110548(Chr *chr, float f, int b);
+void Ch_SetSpecularAlpha(Chr *chr, float f, int b);
 int MsSetChrTransparent(int id, float f, int b);
 
-int func_001B6310(BtlChr *c, int i, int v);
+int msSetChrShadowReq(BtlChr *c, int i, int v);
 
 int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags);
 
@@ -230,19 +230,19 @@ float Ch_SetClipZ(Chr *chr, float v);
 extern int D_00319478[];
 
 #ifndef FFX_Q2_H
-u8 func_0014ABB0();
+u8 AtelGetAlbhedRikku();
 #endif
 
 void MsBattleFree(void);
-int func_001DBCB8(int);
-void func_001DD520(void);
+int MsMenuFreeText(int);
+void MsFieldItemFree(void);
 void MsWeaponNameFree(void);
 void MsMemCheckFree(void);
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_func_0017AB10_INT ((int (*)(void *, void *))func_0017AB10)
 
-/* DEBT(NAME): paired state/save layouts inferred from func_0017ADF8 and func_0017AE98. */
+/* DEBT(NAME): paired state/save layouts inferred from yiObjLoad and func_0017AE98. */
 typedef struct V2State17AE {
     u16 h00, h02;
     int w04, w08;

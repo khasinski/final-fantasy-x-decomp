@@ -15,17 +15,17 @@ int func_002D89D8(void)
     return D_0078BC0C;
 }
 
-void func_002D89E8(int i, int v)
+void TkMcSetLoadFilePos(int i, int v)
 {
     D_0078BC10[i] = v;
 }
 
-int func_002D8A00(int i)
+int TkMcGetLoadFilePos(int i)
 {
     return D_0078BC10[i];
 }
 
-int func_002D8A18(int mode, int a, int b)
+int TkMcSync(int mode, int a, int b)
 {
     int v0;
     int v1;
@@ -37,8 +37,8 @@ int func_002D8A18(int mode, int a, int b)
     }
     r = sceMcSync(mode, &v0, &v1);
     if (r == 1 && v0 == 1 && v1 < 0) {
-        if (func_002D8A00(D_0078BC08) >= 0) {
-            func_002D89E8(D_0078BC08, -1);
+        if (TkMcGetLoadFilePos(D_0078BC08) >= 0) {
+            TkMcSetLoadFilePos(D_0078BC08, -1);
         }
     }
     t = v0;
@@ -57,12 +57,12 @@ int func_002D8AC8(int mode, int a, int b)
 
     if (mode == 0) {
         do {
-            r = func_002D8A18(1, a, b);
+            r = TkMcSync(1, a, b);
             func_002D1D68(1000000);
         } while (r == 0);
         return r;
     }
-    return func_002D8A18(mode, a, b);
+    return TkMcSync(mode, a, b);
 }
 
 int func_002D8B40(const char *name, McTblGetDir *info, u32 flags)
@@ -82,7 +82,7 @@ int func_002D8BB8(int a, int b, int c)
     return sceMcSeek(a, b, c);
 }
 
-int func_002D8C10(const char *path, const char *newName)
+int TkMcRename(const char *path, const char *newName)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -107,7 +107,7 @@ int func_002D8CD0(int fd, void *buffer, int size)
     return sceMcRead(fd, buffer, size);
 }
 
-int func_002D8D28(const char *path, int flags)
+int TkMcOpen(const char *path, int flags)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -134,7 +134,7 @@ int func_002D8DE8(const char *path)
     return sceMcGetEntSpace(D_0078BC04, 0, path);
 }
 
-int func_002D8E40(const char *name, int flags, int maxent, McTblGetDir *table)
+int TkMcGetDir(const char *name, int flags, int maxent, McTblGetDir *table)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -143,7 +143,7 @@ int func_002D8E40(const char *name, int flags, int maxent, McTblGetDir *table)
     return sceMcGetDir(D_0078BC04, 0, name, flags, maxent, table);
 }
 
-int func_002D8EC8(void)
+int TkMcFormat(void)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -186,7 +186,7 @@ int func_002D8FD8(const char *path)
     return sceMcChdir(D_0078BC04, 0, path, 0);
 }
 
-void func_002D9030(int v)
+void TkMcSetExecPort(int v)
 {
     D_0078BC04 = v;
 }
@@ -196,7 +196,7 @@ int func_002D9040(void)
     return D_0078BC04;
 }
 
-int func_002D9050(int port, u32 *type, u32 *free, u32 *format)
+int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format)
 {
     D_0078BC08 = port;
     if (TkGetTGS() != 0) {
@@ -212,13 +212,13 @@ void func_002D90C0(void)
 {
     D_0078BC08 = D_0078BC00;
     if (TkGetTGS() == 0) {
-        func_002D9050(D_0078BC00, &_D_0078BC00, 0, 0);
+        TkMcGetInfo(D_0078BC00, &_D_0078BC00, 0, 0);
     }
 }
 
-void func_002D9118(void)
+void TkMcResetPorts(void)
 {
-    func_002D9030(0);
+    TkMcSetExecPort(0);
     D_0078BC00 = 0;
     func_002D89C8(0);
 }
@@ -227,7 +227,7 @@ void TkInitMc(void)
 {
     if (TkGetTGS() == 0) {
         sceMcInit();
-        func_002D9118();
+        TkMcResetPorts();
         func_002EF240(D_00576350);
     }
 }

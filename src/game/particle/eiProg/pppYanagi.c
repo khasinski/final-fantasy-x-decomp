@@ -48,7 +48,7 @@ void func_00270C80(const void *chain)
     sceDmaSync(h, 0, 0);
 }
 
-void func_00270CD8(struct W3Whole *arg0) {
+void ScreenProjection(struct W3Whole *arg0) {
     float temp_f20;
     float temp_f20_2;
     float temp_f21;
@@ -111,34 +111,34 @@ loop:
     return f;
 }
 
-void func_00270E40(float *v, float *d, int mode)
+void KeVecAddRandom(float *v, float *d, int mode)
 {
     int i;
 
     for (i = 0; i < 3; i++) {
         if (mode == 0) {
-            v[i] += func_002B3DB0(d[i]);
+            v[i] += op_random(d[i]);
         } else {
-            v[i] += func_002B3DB0(d[i]) * func_002B3DF8(1.0f);
+            v[i] += op_random(d[i]) * op_random_p(1.0f);
         }
     }
 }
 
-void func_00270EE8(float *v, float *d, int mode)
+void KeVecScaleRandom(float *v, float *d, int mode)
 {
-    float r = func_002B3DB0(1.0f);
+    float r = op_random(1.0f);
 
     if (mode == 0) {
         r = 2.0f * r;
     } else {
-        r = r + func_002B3DB0(1.0f);
+        r = r + op_random(1.0f);
     }
     v[0] += d[0] * r - d[0];
     v[1] += d[1] * r - d[1];
     v[2] += d[2] * r - d[2];
 }
 
-void func_00270FA8(u64 tex0)
+void prcPrintTex0(u64 tex0)
 {
     func_002EF240(D_00574270, (int)(tex0 & 0x3FFF), (int)((tex0 >> 14) & 0x3F), (int)((tex0 >> 20) & 0x3F),
                   (int)((tex0 >> 26) & 0xF), (int)((tex0 >> 30) & 0xF), (int)((tex0 >> 34) & 1), (int)((tex0 >> 35) & 3));
@@ -253,15 +253,15 @@ void func_00271528(T6_PObj *o, T6_PrEnt *ctx)
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
     if (s->parts != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->parts);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->parts);
         s->parts = 0;
     }
     if (s->aux != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->aux);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->aux);
         s->aux = 0;
     }
     if (s->colors != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->colors);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->colors);
         s->colors = 0;
     }
 }
@@ -334,18 +334,18 @@ void func_00271790(Particle *p, PtEmitter *k, T6_PSysW *s)
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
     p->vel.w = 0.0f;
-    func_00270E40(&p->vel.x, k->velocityRange, 0);
+    KeVecAddRandom(&p->vel.x, k->velocityRange, 0);
     p->scale.x = k->scale.x;
     p->scale.y = k->scale.y;
     p->scale.z = k->scale.z;
     p->scale.w = 0.0f;
-    func_00270EE8(&p->scale.x, k->scaleRange, 0);
+    KeVecScaleRandom(&p->scale.x, k->scaleRange, 0);
     p->scaleStep.x = k->scaleStep.x;
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
-    func_00270E40(&p->rotation.x, k->rotationRange, 0);
+    KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
@@ -362,7 +362,7 @@ void func_002718A0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
             Particle *p = &s->parts[s->next];
             func_00271790(p, k, s);
             VU0_STORE_UNIT_W(&p->position);
-            func_00270E40(&p->position.x, k->spread, k->spreadMode);
+            KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
             if (++s->next >= (u32)k->count) {
                 s->next = 0;
             }
@@ -568,7 +568,7 @@ typedef struct YanagiWaveWork {
     u8 deform;
 } YanagiWaveWork;
 
-int func_00272780(YanagiWaveKey *key, YanagiWaveWork *work)
+int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
 {
     u8 pad[0x20]; /* DEBT(PADDING): preserve the wave initializer stack frame. */
     OmdH *shape;
@@ -638,7 +638,7 @@ int func_00272780(YanagiWaveKey *key, YanagiWaveWork *work)
     return 1;
 }
 
-void func_00272978(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlSeaCon(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiWaveWork *w = SLOT_WORK(YanagiWaveWork, base, ctx, 2);
 
     w->vertices = 0;
@@ -646,23 +646,23 @@ void func_00272978(ScriptWork *base, T6_PrEnt *ctx) {
     w->key = 0;
 }
 
-void func_00272998(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlSeaCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     YanagiWaveWork *w = SLOT_WORK(YanagiWaveWork, base, ctx, 2);
 
     w->u.velocity = w->u.acceleration = w->v.velocity = w->v.acceleration = 0.0f;
 }
 
-void func_002729C0(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlSeaDes(ScriptWork *base, T6_PrEnt *ctx)
 {
     YanagiWaveWork *w = SLOT_WORK(YanagiWaveWork, base, ctx, 2);
 
     if (w->vertices != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->vertices);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->vertices);
         w->vertices = 0;
     }
     if (w->enabled != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->enabled);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->enabled);
         w->enabled = 0;
     }
 }
@@ -671,7 +671,7 @@ extern double func_002E8D40(double, double);
 extern float eff_sin_t[];
 
 
-void func_00272A28(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
+void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     float mat[16] __attribute__((aligned(16)));
@@ -685,7 +685,7 @@ void func_00272A28(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     }
     mdl = D_006A3924->res[k->model].shape;
     if (w->key == 0) {
-        if (func_00272780(k, w) == 0) {
+        if (pppDrawMdlSeaDrawSetup(k, w) == 0) {
             return;
         }
     }
@@ -820,7 +820,7 @@ enum {
     YANAGI_RESTORE_VERTICES = 4
 };
 
-int func_00272F80(YanagiGridKey *k, YanagiGridWork *w)
+int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
 {
     s16 minv[8];
     s16 maxv[8];
@@ -917,7 +917,7 @@ int func_00272F80(YanagiGridKey *k, YanagiGridWork *w)
     return 1;
 }
 
-void func_00273488(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlInfCon(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiGridWork *w = SLOT_WORK(YanagiGridWork, base, ctx, 2);
 
     w->vertices = 0;
@@ -925,14 +925,14 @@ void func_00273488(ScriptWork *base, T6_PrEnt *ctx) {
     w->key = 0;
 }
 
-void func_002734B0(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlInfCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     YanagiGridWork *w = SLOT_WORK(YanagiGridWork, base, ctx, 2);
 
     w->u.velocity = w->u.acceleration = w->v.velocity = w->v.acceleration = 0.0f;
 }
 
-void func_002734D8(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlInfDes(ScriptWork *base, T6_PrEnt *ctx)
 {
     YanagiGridWork *w = SLOT_WORK(YanagiGridWork, base, ctx, 2);
     OmdH *shape;
@@ -950,16 +950,16 @@ void func_002734D8(ScriptWork *base, T6_PrEnt *ctx)
             dst[i].z = src[i].z;
         }
         if (w->vertices != 0) {
-            func_00267028(&D_006A3924->main, &D_006A3924->sub, w->vertices);
+            pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->vertices);
             w->vertices = 0;
         }
     }
     if (w->xPhase != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->xPhase);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->xPhase);
         w->xPhase = 0;
     }
     if (w->zPhase != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->zPhase);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->zPhase);
         w->zPhase = 0;
     }
     D_00372FF4 = 0;
@@ -977,7 +977,7 @@ void func_002734D8(ScriptWork *base, T6_PrEnt *ctx)
 
 extern void op_rt_m_yxz(void *, void *, void *, void *);
 
-void func_002735F8(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
+void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
 {
     OpMdDrawReq draw;
     float pos[4] __attribute__((aligned(16)));
@@ -1020,7 +1020,7 @@ void func_002735F8(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         return;
     }
     if (w->key == 0) {
-        if (func_00272F80(k, w) == 0) {
+        if (pppDrawMdlInfDrawSetup(k, w) == 0) {
             return;
         }
     }
@@ -1127,7 +1127,7 @@ void func_002735F8(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
             }
         }
     }
-    func_00270CD8((void *)matA);
+    ScreenProjection((void *)matA);
     box[0][0] = w->minimum.x;
     box[0][1] = w->minimum.y;
     box[0][2] = w->minimum.z;
@@ -1290,7 +1290,7 @@ typedef struct {
     SimulationEvent *event;
 } YanagiSimulationWork;
 
-s32 func_00274350(ScriptWork *base, SimulationEvent *key, YanagiSimulationWork *w)
+s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationWork *w)
 {
     float v0[4] __attribute__((aligned(16)));
     Vec4 v1 __attribute__((aligned(16)));
@@ -1309,7 +1309,7 @@ s32 func_00274350(ScriptWork *base, SimulationEvent *key, YanagiSimulationWork *
     if (mdl == 0) {
         return;
     }
-    sim = func_00197CF8();
+    sim = rcbgPSimNew();
     w->simulation = sim;
     {
         register void *r0 __asm__("$3") = base->m10; /* DEBT(REG): feed the first basis vector to VU0 through v1 */
@@ -1359,7 +1359,7 @@ s32 func_00274350(ScriptWork *base, SimulationEvent *key, YanagiSimulationWork *
             buf[j] = grp->idx[j];
         }
         rcbgPSimAddNail(w->simulation, i, buf, grp->n);
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, buf);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, buf);
     }
     if (key->useDamping != 0) {
         rcbgPSimAddDamp(w->simulation, key->damping);
@@ -1404,26 +1404,26 @@ s32 func_00274350(ScriptWork *base, SimulationEvent *key, YanagiSimulationWork *
     return 1;
 }
 
-void func_002746A8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlPSimCon(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiSimulationWork *w = SLOT_WORK(YanagiSimulationWork, base, ctx, 2);
 
     w->simulation = 0;
     w->event = 0;
 }
 
-void func_002746C8(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlPSimCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     YanagiSimulationWork *w = SLOT_WORK(YanagiSimulationWork, base, ctx, 2);
 
     w->u.velocity = w->u.acceleration = w->v.velocity = w->v.acceleration = 0.0f;
 }
 
-void func_002746F0(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlPSimDes(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiSimulationWork *w = SLOT_WORK(YanagiSimulationWork, base, ctx, 2);
 
     if (w->simulation != 0) {
         func_00198318(w->simulation);
-        func_00197D38(w->simulation);
+        rcbgPSimDelete(w->simulation);
         w->simulation = 0;
     }
 }
@@ -1435,7 +1435,7 @@ typedef union SimulationHandle {
     u32 word;
 } SimulationHandle;
 
-void func_00274740(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
+void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
 {
     R2ObjA8 *sim;
     float mat[16] __attribute__((aligned(16)));
@@ -1455,7 +1455,7 @@ void func_00274740(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
         return;
     }
     if (w->event == 0) {
-        if (func_00274350(base, k, w) == 0) {
+        if (pppDrawMdlPSimInit(base, k, w) == 0) {
             return;
         }
     }
@@ -1514,7 +1514,7 @@ void func_00274740(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     draw->matrix = base->m50;
     draw->lightColors = D_006A3B70.vectors;
     draw->lightPositions = D_006A3B30.vectors;
-    func_00198690(sim);
+    rcbgPSimProc(sim);
     D_006A3BCC = op1_md_draw((OmdH *)mdl, draw);
 }
 
@@ -1525,9 +1525,9 @@ void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a) {
     float f;
     s32 v;
 
-    m->pos[0] = pos[0] + func_002B3DB0(key->radius);
-    m->pos[1] = pos[1] + func_002B3DB0(key->radius);
-    m->pos[2] = pos[2] + func_002B3DB0(key->radius);
+    m->pos[0] = pos[0] + op_random(key->radius);
+    m->pos[1] = pos[1] + op_random(key->radius);
+    m->pos[2] = pos[2] + op_random(key->radius);
     m->pos[3] = 1.0f;
     switch (a) {
     case 1:
@@ -1555,10 +1555,10 @@ void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a) {
     m->vel[1] = key->velocity[1];
     m->vel[2] = key->velocity[2];
     m->vel[3] = 0.0f;
-    func_00270E40(p1, key->variation, 0);
+    KeVecAddRandom(p1, key->variation, 0);
     VU0_COPY_VEC_VF31(p2, p1);
     func_002DCEC8(p2, p2);
-    f = -(key->length + func_002B3DB0(key->lengthVariation));
+    f = -(key->length + op_random(key->lengthVariation));
     __asm__ volatile("mfc1     %0, %1\n"
                      "lqc2     $vf31, 0(%2)\n"
                      "qmtc2.ni %0, $vf30\n"
@@ -1569,7 +1569,7 @@ void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a) {
                      : "memory");
 }
 
-int func_00274BC8(YanagiFieldKey *key, YanagiFieldWork *w)
+int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w)
 {
     float buf[4];
     YanagiStreak *m;
@@ -1589,34 +1589,34 @@ int func_00274BC8(YanagiFieldKey *key, YanagiFieldWork *w)
     return 1;
 }
 
-void func_00274C80(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawRainCon(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiFieldWork *w = SLOT_WORK(YanagiFieldWork, base, ctx, 1);
 
     w->key = 0;
     w->particles = 0;
 }
 
-void func_00274CA0(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawRainDes(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiFieldWork *w = SLOT_WORK(YanagiFieldWork, base, ctx, 1);
 
     if (w->particles != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->particles);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->particles);
         w->particles = 0;
     }
 }
 
-void func_00274CE8(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
+void pppDrawRainDraw(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
 {
     YanagiFieldWork *w = SLOT_WORK(YanagiFieldWork, base, ctx, 1);
 
-    if (w->key == 0 && func_00274BC8(k, w) == 0) {
+    if (w->key == 0 && pppDrawRainAlloc(k, w) == 0) {
         return;
     }
-    func_00274D80(base, k, ctx);
-    func_00274FB0(base, k, ctx);
+    pppDrawRainStep(base, k, ctx);
+    pppDrawRainLines(base, k, ctx);
 }
 
-void func_00274D80(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
+void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
 {
     float center[4];
     float minv[4];
@@ -1675,7 +1675,7 @@ void func_00274D80(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
 void func_002DCFD8(void *dst, void *src, float s);
 int func_002DD9B0(void *v);
 
-void func_00274FB0(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
+void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
 {
     float v0[4];
     float v1[4];
@@ -1695,7 +1695,7 @@ void func_00274FB0(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     p = SLOT_WORK(YanagiFieldWork, base, ctx, 1)->particles;
     c = SLOT_WORK(s16, base, ctx, 0);
     pkt.capacityBytes = 0x7FFFFFFF;
-    func_00270CD8(&m1);
+    ScreenProjection(&m1);
     func_002DCE38(&m1, &m1, D_006A3970);
     func_002DCE38(&m2, D_006A3A70, D_006A3970);
     col[0] = (c[0] * ppvMng->scale[0]) >> 19;
@@ -1911,7 +1911,7 @@ void func_002754F8(void) {
                      : "r"(src), "r"(tmp) \
                      : "memory")
 
-void func_00275500(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
+void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
 {
     register Vec4 *b20 __asm__("$3"); /* DEBT(REG): stage the second and third basis rows in v1 */
     OpMdDrawReq draw;
@@ -2092,11 +2092,11 @@ void func_00275BB8(T6_PObj *base, T6_PrEnt *ctx)
     T6_PSysB *w = SLOT_WORK(T6_PSysB, base, ctx, 0);
 
     if (w->parts != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->parts);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->parts);
         w->parts = 0;
     }
     if (w->colors != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->colors);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->colors);
         w->colors = 0;
     }
 }
@@ -2165,18 +2165,18 @@ void func_00275DF0(Particle *p, PtEmitterB *k, T6_PSysB *s)
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
     p->vel.w = 0.0f;
-    func_00270E40(&p->vel.x, k->velocityRange, 0);
+    KeVecAddRandom(&p->vel.x, k->velocityRange, 0);
     p->scale.x = k->scale.x;
     p->scale.y = k->scale.y;
     p->scale.z = k->scale.z;
     p->scale.w = 0.0f;
-    func_00270EE8(&p->scale.x, k->scaleRange, 0);
+    KeVecScaleRandom(&p->scale.x, k->scaleRange, 0);
     p->scaleStep.x = k->scaleStep.x;
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
-    func_00270E40(&p->rotation.x, k->rotationRange, 0);
+    KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
@@ -2198,7 +2198,7 @@ void func_00275F00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
         func_00275DF0(p, k, s);
         position = &p->position;
         VU0_COPY_VEC_VF31(position, mat[3]);
-        func_00270E40(&position->x, k->spread, k->spreadMode);
+        KeVecAddRandom(&position->x, k->spread, k->spreadMode);
         if (++s->next >= (u32)k->count) {
             s->next = 0;
         }

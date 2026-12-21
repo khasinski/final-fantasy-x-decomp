@@ -26,13 +26,13 @@ void func_0020E248(s8 *s, u8 *d)
     *d = 0;
 }
 
-int func_0020E2C8(u8 *s)
+int TOTextWidthGlyphs(u8 *s)
 {
     R4CharInfo info;
     int w = 0;
 
     while (*s != 0) {
-        func_0020E468(s, &info);
+        TOFontGlyphSprite(s, &info);
         w += 1 + info.h10;
         if (info.h16 != 0) {
             w += 5;
@@ -67,17 +67,17 @@ void func_0020E388(u8 *s, s16 x, s16 y, int a)
     it.col.c[2] = 0x80;
     it.col.c[3] = 0x80;
     it.f13 = a;
-    func_001F1EB8();
+    TOMkpPlainDrawRegs();
     while (*s) {
-        func_0020E468(s, &ci);
-        func_001F1F60(&it, &ci);
+        TOFontGlyphSprite(s, &ci);
+        TOGlyphAdvance(&it, &ci);
         s = TOSkipCode(s);
     }
 }
 
 extern u8 D_00324380[][4];
 
-int func_0020E468(u8 *s, R4CharInfo *out)
+int TOFontGlyphSprite(u8 *s, R4CharInfo *out)
 {
     int c;
     int w;
@@ -104,7 +104,7 @@ int func_0020E468(u8 *s, R4CharInfo *out)
     return (int)s;
 }
 
-void func_0020E508(const char *s, u8 *d)
+void TONumberFontString(const char *s, u8 *d)
 {
     V4Rgba4 rep = D_00570A60;
 
@@ -141,7 +141,7 @@ void func_0020E5F0(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < D_0068F8C0; i++) {
         func_002F0008(buf, D_00570A68, D_0068F740[i].w8);
-        func_0020E508(buf, work);
+        TONumberFontString(buf, work);
         func_001F64A0(work, D_0068F740[i].h4, D_0068F740[i].h6);
     }
     func_0020E340();
@@ -188,7 +188,7 @@ int func_0020E788(u8 *s, int *out)
     return 0;
 }
 
-int func_0020E7E0(u8 *s)
+int TOTextWidth12(u8 *s)
 {
     int w = 0;
 

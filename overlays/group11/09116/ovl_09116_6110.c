@@ -23,13 +23,13 @@ void ovl_09116_6110(P8Task *t)
     col[1] = f->end[1] * inv + f->start[1] * ratio;
     col[2] = f->end[2] * inv + f->start[2] * ratio;
     col[3] = f->end[3] * inv + f->start[3] * ratio;
-    func_00173720(col);
+    yiSetColorScale(col);
     if (f->changeBackground == 1) {
         bg[0] = (f->backgroundStart[0] * f->remaining + f->backgroundEnd[0] * (f->duration - f->remaining)) / f->duration;
         bg[1] = (f->backgroundStart[1] * f->remaining + f->backgroundEnd[1] * (f->duration - f->remaining)) / f->duration;
         bg[2] = (f->backgroundStart[2] * f->remaining + f->backgroundEnd[2] * (f->duration - f->remaining)) / f->duration;
         bg[3] = (f->backgroundStart[3] * f->remaining + f->backgroundEnd[3] * (f->duration - f->remaining)) / f->duration;
-        func_00173740(bg);
+        yiSetColorOffset(bg);
     }
     if (f->remaining <= 0) {
         fn_ovl_free(t);

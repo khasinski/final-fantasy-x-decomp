@@ -6,14 +6,14 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/chr_gs_packet.h"
 
-void func_00117D38(Chr *chr, int group, int index)
+void Ch_TextureSetAnim(Chr *chr, int group, int index)
 {
     if (chr->textureAnim != 0) {
         tex_anim_no_set(chr->textureAnimSlot, group, index);
     }
 }
 
-void func_00117D58(Chr *chr, int value)
+void Ch_TextureSetAnimTimer(Chr *chr, int value)
 {
     if (chr->textureAnim != 0) {
         tex_anim_timer(chr->textureAnimSlot, value);

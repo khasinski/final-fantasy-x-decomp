@@ -79,9 +79,9 @@ int func_01B0CEE0(MsgCEE0 *a0)
     Ch_TextureSetImageBase(s1, -1, s2->p70->w0 & 0x3FFF);
     Ch_TextureSetClutBase(s1, -1, (s2->p70->w4 >> 5) & 0x3FFF);
     if (a0->f1C != 0) {
-        func_002A7308(a0->p04, s1, a0->f14, a0->work);
+        op_mdc_all_make_delhide(a0->p04, s1, a0->f14, a0->work);
     } else {
-        func_002A72F8(a0->p04, s1, a0->f14, a0->work);
+        op_mdc_all_make(a0->p04, s1, a0->f14, a0->work);
     }
     Ch_TextureSetImageBase(s1, -1, -1);
     return Ch_TextureSetClutBase(s1, -1, -1);

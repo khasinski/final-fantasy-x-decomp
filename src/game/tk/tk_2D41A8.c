@@ -33,15 +33,15 @@ s32 TkGetSyncH(s32 i) {
 void func_002D4210(void) {
 }
 
-float func_002D4218(float x) {
+float CIsin(float x) {
     return func_002E89C0(x);
 }
 
-float func_002D4238(float x) {
+float CIcos(float x) {
     return func_002E8648(x);
 }
 
-float func_002D4258(float x) {
+float CItan(float x) {
     return func_002E8AB0(x);
 }
 
@@ -56,11 +56,11 @@ float func_002D4290(float v)
     return sqrtf(v);
 }
 
-void func_002D42C8(void *a) {
+void TkNormalFVector(void *a) {
     func_002DCEC8(a, a);
 }
 
-float func_002D42D0(float x)
+float Math_WrapAngleFloor(float x)
 {
     float t = x + 3.1415927f;
 
@@ -68,7 +68,7 @@ float func_002D42D0(float x)
     return t - 3.1415927f;
 }
 
-float func_002D4338(float a) {
+float Math_WrapAngle(float a) {
     float var_f0;
 
     var_f0 = a;
@@ -85,7 +85,7 @@ float func_002D4338(float a) {
     return var_f0;
 }
 
-float func_002D43C8(float x)
+float Math_ClampPi(float x)
 {
     if (x < -3.1415927f) {
         x = -3.1415927f;
@@ -96,16 +96,16 @@ float func_002D43C8(float x)
     return x;
 }
 
-float func_002D4410(float y, float x) {
+float CIatan2(float y, float x) {
     return func_002E94A0(y, x);
 }
 
 float func_002D4430(float value)
 {
-    return func_002D4410(value, 1.0f);
+    return CIatan2(value, 1.0f);
 }
 
-s32 func_002D4458(s32 a)
+s32 Math_SinTable(s32 a)
 {
     a &= 0x7FFF;
     if (a < 0x2000) {
@@ -121,17 +121,17 @@ s32 func_002D4458(s32 a)
     return -D_00561F28[0x3FFF - a];
 }
 
-s32 func_002D44E0(s32 a) {
-    return func_002D4458(a);
+s32 Math_SinTable2(s32 a) {
+    return Math_SinTable(a);
 }
 
-s32 func_002D4500(s32 a) {
-    return func_002D4458(a + 0x2000);
+s32 Math_CosTable(s32 a) {
+    return Math_SinTable(a + 0x2000);
 }
 
 extern float D_00576040;
 
-float func_002D4520(float a, float b, float c, float d)
+float Math_Atan2XZ(float a, float b, float c, float d)
 {
     float dx = c - a;
     float dy = d - b;
@@ -151,7 +151,7 @@ float func_002D4520(float a, float b, float c, float d)
     return func_002E94A0(dy, dx);
 }
 
-void func_002D45C0(float *out0, float *out1, float x1, float y1, float z1, float x2, float y2, float z2)
+void Math_YawPitchTo(float *out0, float *out1, float x1, float y1, float z1, float x2, float y2, float z2)
 {
     float ox2 = x2;
     float oz2 = z2;
@@ -160,13 +160,13 @@ void func_002D45C0(float *out0, float *out1, float x1, float y1, float z1, float
 
     x2 -= x1;
     z2 -= z1;
-    r0 = func_002D4520(x1, z1, ox2, oz2);
-    r1 = func_002D4520(0.0f, y1, sqrtf(x2 * x2 + z2 * z2), y2);
+    r0 = Math_Atan2XZ(x1, z1, ox2, oz2);
+    r1 = Math_Atan2XZ(0.0f, y1, sqrtf(x2 * x2 + z2 * z2), y2);
     *out0 = r0;
     *out1 = r1;
 }
 
-float func_002D4690(float a, float b)
+float Math_MinAbs(float a, float b)
 {
     float r;
 
@@ -178,7 +178,7 @@ float func_002D4690(float a, float b)
     return r;
 }
 
-float func_002D46B0(float a, float b, float c)
+float Math_AngleStep(float a, float b, float c)
 {
     register float b_tmp __asm__("$f22") = b;
     float b_save;
@@ -188,8 +188,8 @@ float func_002D46B0(float a, float b, float c)
     __asm__("" : "+f"(b_tmp));
     b_save = b_tmp;
     __asm__("" : "+f"(b_save));
-    diff = func_002D4338(b_save - a);
-    step = func_002D4690(diff, c);
+    diff = Math_WrapAngle(b_save - a);
+    step = Math_MinAbs(diff, c);
     if (step == c) {
         if (diff < 0.0f) {
             a -= step;
@@ -199,10 +199,10 @@ float func_002D46B0(float a, float b, float c)
     } else {
         a = b_save;
     }
-    return func_002D4338(a);
+    return Math_WrapAngle(a);
 }
 
-float func_002D4740(float a, float b, float c)
+float Math_AngleStepTo(float a, float b, float c)
 {
     float t = a + c;
     float p = (a - b) * (t - b);
@@ -216,39 +216,39 @@ float func_002D4740(float a, float b, float c)
     } else {
         r = b;
     }
-    return func_002D4338(r);
+    return Math_WrapAngle(r);
 }
 
-float func_002D4798(int mode, float a, float b, float c)
+float Math_AngleStepMode(int mode, float a, float b, float c)
 {
     float r;
 
     switch (mode) {
     case 1:
-        r = func_002D4740(a, b, c);
+        r = Math_AngleStepTo(a, b, c);
         break;
     case 2:
-        r = func_002D4740(a, b, -c);
+        r = Math_AngleStepTo(a, b, -c);
         break;
     default:
-        r = func_002D46B0(a, b, c);
+        r = Math_AngleStep(a, b, c);
         break;
     }
     return r;
 }
 
-int func_002D47E8(float a, float b, float c, float d, float e, float f)
+int Math_FacingWithin(float a, float b, float c, float d, float e, float f)
 {
-    float r = func_002D4520(c, d, e, f);
+    float r = Math_Atan2XZ(c, d, e, f);
 
-    r = func_002D4338(r - a);
-    if (func_002D4690(r, b) < b) {
+    r = Math_WrapAngle(r - a);
+    if (Math_MinAbs(r, b) < b) {
         return 1;
     }
     return 0;
 }
 
-int func_002D4850(float w, float x, float y, float z)
+int Math_InRadius(float w, float x, float y, float z)
 {
     if (x * x + y * y + z * z <= w * w) {
         return 1;
@@ -256,9 +256,9 @@ int func_002D4850(float w, float x, float y, float z)
     return 0;
 }
 
-int func_002D4888(float x)
+int Math_AngleTo15Bits(float x)
 {
-    float a = func_002D4338(x);
+    float a = Math_WrapAngle(x);
 
     if (a < 0.0f) {
         a += 6.2831855f;
@@ -266,9 +266,9 @@ int func_002D4888(float x)
     return (int)(a * 32768.0f / 6.2831855f) & 0x7FFF;
 }
 
-int func_002D48F8(float x)
+int Math_AngleTo12Bits(float x)
 {
-    float a = func_002D4338(x);
+    float a = Math_WrapAngle(x);
 
     if (a < 0.0f) {
         a += 6.2831855f;
@@ -276,17 +276,17 @@ int func_002D48F8(float x)
     return (int)(a * 4096.0f / 6.2831855f) & 0xFFF;
 }
 
-float func_002D4968(int a)
+float Math_AngleFrom15Bits(int a)
 {
-    return func_002D4338((float)(a & 0x7FFF) * 6.2831855f * 0.000030517578125f);
+    return Math_WrapAngle((float)(a & 0x7FFF) * 6.2831855f * 0.000030517578125f);
 }
 
-float func_002D49A8(int a)
+float Math_AngleFrom12Bits(int a)
 {
-    return func_002D4338((float)(a & 0xFFF) * 6.2831855f * 0.000244140625f);
+    return Math_WrapAngle((float)(a & 0xFFF) * 6.2831855f * 0.000244140625f);
 }
 
-void func_002D49E8(float (*m)[4])
+void Math_UnitMatrix(float (*m)[4])
 {
     int i;
     int j;
@@ -326,7 +326,7 @@ void func_002D4B10(float (*m)[4], int angle)
     float s = func_002E89C0(a);
     float c = func_002E8648(a);
 
-    func_002D49E8(m);
+    Math_UnitMatrix(m);
     m[0][0] = c;
     m[0][1] = -s;
     m[1][0] = s;
@@ -340,7 +340,7 @@ void func_002D4B80(float (*m)[4], int angle)
     float s = func_002E89C0(a);
     float c = func_002E8648(a);
 
-    func_002D49E8(m);
+    Math_UnitMatrix(m);
     m[0][0] = c;
     m[2][0] = -s;
     m[0][2] = s;
@@ -354,7 +354,7 @@ void func_002D4BF0(float (*m)[4], int angle)
     float s = func_002E89C0(a);
     float c = func_002E8648(a);
 
-    func_002D49E8(m);
+    Math_UnitMatrix(m);
     m[1][1] = c;
     m[1][2] = -s;
     m[2][1] = s;
@@ -385,14 +385,14 @@ void func_002D4CC8(void *unused, float (*a)[4], float (*b)[4])
     }
 }
 
-void func_002D4D58(float *out, float a, float b, float c)
+void Math_PolarToVector(float *out, float a, float b, float c)
 {
     float componentY;
     float angleC;
     float angleB;
 
     angleB = b;
-    angleC = func_002D4338(c);
+    angleC = Math_WrapAngle(c);
     /* DEBT(ORDER): independent angle updates retain original float scheduling. */
     if (angleC > 1.5707964f)
     {
@@ -404,16 +404,16 @@ void func_002D4D58(float *out, float a, float b, float c)
         angleB += 3.1415927f;
         angleC += 3.1415927f;
     }
-    angleB = func_002D4338(angleB);
-    componentY = func_002D4218(angleC) * a;
+    angleB = Math_WrapAngle(angleB);
+    componentY = CIsin(angleC) * a;
     out[3] = 1.0f;
     out[1] = componentY;
-    a = a * func_002D4238(angleC);
-    out[0] = func_002D4238(angleB) * a;
-    out[2] = (float) (func_002D4218(angleB) * a);
+    a = a * CIcos(angleC);
+    out[0] = CIcos(angleB) * a;
+    out[2] = (float) (CIsin(angleB) * a);
 }
 
-void func_002D4E50(float *out, Vec4 *pts, s32 n, s32 mode, float t)
+void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
 {
     float w[4] __attribute__((aligned(16)));
     float tt;
@@ -465,7 +465,7 @@ void func_002D4E50(float *out, Vec4 *pts, s32 n, s32 mode, float t)
             out[1] = pts[1].y - pts[0].y;
             out[2] = pts[1].z - pts[0].z;
             out[3] = 0.0f;
-            func_002D42C8((Vec4 *)out);
+            TkNormalFVector((Vec4 *)out);
             out[3] = 1.0f;
             return;
         }
@@ -537,14 +537,14 @@ void func_002D4E50(float *out, Vec4 *pts, s32 n, s32 mode, float t)
 }
 
 void TkMtCalcSpline(float *out, Vec4 *pts, s32 c, float f) {
-    func_002D4E50(out, pts, c, 1, f);
+    TkMtCalcSplineAt(out, pts, c, 1, f);
 }
 
-void func_002D5188(float *out, Vec4 *pts, s32 c, float f) {
-    func_002D4E50(out, pts, c, 0, f);
+void TkMtCalcSplineTangent(float *out, Vec4 *pts, s32 c, float f) {
+    TkMtCalcSplineAt(out, pts, c, 0, f);
 }
 
-void func_002D5190(float *out, Vec4 *pts, s32 n, s32 mode, float t)
+void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 n, s32 mode, float t)
 {
     float w[4] __attribute__((aligned(16)));
     float tt;
@@ -566,7 +566,7 @@ void func_002D5190(float *out, Vec4 *pts, s32 n, s32 mode, float t)
     case 1:
     case 2:
     case 3:
-        func_002D4E50(out, pts, n, mode, tt);
+        TkMtCalcSplineAt(out, pts, n, mode, tt);
         return;
     }
 
@@ -645,15 +645,15 @@ void func_002D5190(float *out, Vec4 *pts, s32 n, s32 mode, float t)
     }
 }
 
-void func_002D5448(float *out, Vec4 *pts, s32 c, float f) {
-    func_002D5190(out, pts, c, 1, f);
+void TkMtCalcSpline3(float *out, Vec4 *pts, s32 c, float f) {
+    TkMtCalcSpline3At(out, pts, c, 1, f);
 }
 
-void func_002D5450(float *out, Vec4 *pts, s32 c, float f) {
-    func_002D5190(out, pts, c, 0, f);
+void TkMtCalcSpline3Tangent(float *out, Vec4 *pts, s32 c, float f) {
+    TkMtCalcSpline3At(out, pts, c, 0, f);
 }
 
-int func_002D5458(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
+int Math_SegmentsCross(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
 {
     float x0 = p0->x;
     float z0 = p0->z;
@@ -681,7 +681,7 @@ int func_002D5458(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
     return 0;
 }
 
-float func_002D5540(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
+float Math_CrossHeightGap(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
 {
     float x0 = p0->x;
     float z0 = p0->z;
@@ -717,10 +717,10 @@ float func_002D5540(Vec4 *p0, Vec4 *p1, Vec4 *p2, Vec4 *p3)
     return ret;
 }
 
-void func_002D5628(float fparg0) {
+void Math_AngleToDegrees(float fparg0) {
     float var_f0;
 
-    var_f0 = func_002D4338(fparg0) * 57.295776f;
+    var_f0 = Math_WrapAngle(fparg0) * 57.295776f;
     if (var_f0 > 360.0f) {
         do {
             var_f0 -= 360.0f;
@@ -733,9 +733,9 @@ void func_002D5628(float fparg0) {
     }
 }
 
-float func_002D56C0(float angle)
+float TkDegtoRad(float angle)
 {
-    return func_002D4338(angle * 0.01745329238474369f);
+    return Math_WrapAngle(angle * 0.01745329238474369f);
 }
 
 /* DEBT(NAME): quaternion-to-matrix shape; the fourth component reads q[2] again in the target */
@@ -871,7 +871,7 @@ float func_002D5A40(float x0, float y0, float z0, float x1, float y1, float z1, 
     return 0.0f;
 }
 
-float func_002D5AE8(float *v0, float *v1, float *v2)
+float Math_SegmentNearestT(float *v0, float *v1, float *v2)
 {
     float res[4];
 
@@ -906,7 +906,7 @@ float func_002D5AE8(float *v0, float *v1, float *v2)
     return 0.0f;
 }
 
-float func_002D5B60(float x1, float y1, float x2, float y2, float x3, float y3)
+float Math_Det3Points(float x1, float y1, float x2, float y2, float x3, float y3)
 {
     return x1 * y2 + x2 * y3 + x3 * y1 - x1 * y3 - x2 * y1 - x3 * y2;
 }

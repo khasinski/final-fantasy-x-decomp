@@ -5,7 +5,7 @@
 
 extern float TkGetMessageSpeed(int speed);
 
-void func_00203FC0(MenuCmd *m)
+void TOTextScrollTick(MenuCmd *m)
 {
     if (m->xA4 == 0) {
         m->xA0 = (int)((float)m->xA0 + (float)m->x9C * TkGetMessageSpeed(func_001BD360()));

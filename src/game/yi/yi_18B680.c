@@ -859,11 +859,11 @@ int func_0018CEC8(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so 
             case 0x14:
             case 0x24:
             case 0x2C:
-                func_0018B5A8((struct R2Sys460 *)ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex, ctx->images[i].csa);
+                yiClutAlloc_copy16((struct R2Sys460 *)ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex, ctx->images[i].csa);
                 break;
             case 0x13:
             case 0x1B:
-                func_0018B558((struct R2Sys460 *)ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex);
+                yiClutAlloc_copy256((struct R2Sys460 *)ctx, (struct R2Quad *)buf, ctx->images[i].clutIndex);
                 break;
             }
         }

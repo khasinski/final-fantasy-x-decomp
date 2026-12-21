@@ -24,7 +24,7 @@ extern s8 D_00317342;
 extern u8 D_00317343;
 extern u8 D_0031EAC9;
 
-/* colour/alpha pairs for the four draw styles of func_001F4C58 */
+/* colour/alpha pairs for the four draw styles of TOAdpShapeByKind */
 extern int D_003241D8;
 extern int D_003241DC;
 extern int D_003241E0;
@@ -83,19 +83,19 @@ extern S4PanelA D_00692690;
 extern S4PanelB D_006926A8;
 
 void func_00201B60(int a, int b, int c);
-void func_001F3808(void *id, int x, int y, int z);
-void func_001FCC88(int a, int b, int c, u32 rgba);
-void func_001F0580(int a, int b, int c, int d, int e, int f, int g);
+void TOMkpBaseMesFont(void *id, int x, int y, int z);
+void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba);
+void TODrawBoxXYWHC2FW(int a, int b, int c, int d, int e, int f, int g);
 
 u16 *MsGetSaveWindow(int id, int mode, s32 *count);
-void func_001FC770(int a, int b, int c);
+void TOMkpPadButtonData(int a, int b, int c);
 
 extern s16 D_0069261A;
 extern s16 D_0069261C;
 extern char D_00570F10[]; /* string in rodata */
 
-void func_0020B308(int id, int x, int y, int w, int h);
-void func_0020CD30(int group, int id, void *buffer);
+void TOPlaceMessageWindow(int id, int x, int y, int w, int h);
+void TODVDFileStartRead(int group, int id, void *buffer);
 void _TOBtlDrawLibraLeft(int a, int b);
 void _TOBtlDrawLibraRight(int a, int b);
 
@@ -130,18 +130,18 @@ extern char D_00570F90[];
 extern char D_00570F98[];
 extern char D_00571028[];
 int func_001E35D8(int a, int b, float x, float y);
-void func_002D70D8(u32 a);
+void SndPlayClick(u32 a);
 
 void TOSeqCtrl(int a);
 void func_0021D6C8(void);
 void TOBtlCtrlStatusWin(void);
 void TOBtlCtrlEnemyLimit(void);
-void func_0021A128(void);
+void TOBtlCtrlLibraWindow(void);
 void TOBtlCtrlLimitTimer(void);
 void TOBtlCtrlAuronLimitWindow(void);
 void TOBtlCtrlTidusLimitWindow(void);
 void TOBtlCtrlLuluLimitWindow(void);
-void func_0021FB00(void);
+void TOBtlCtrlActiveChrCursor(void);
 void graphicGetTime(void);
 void TOBtlCtrlHelpWin(void);
 void TOBtlCtrlInfoWin(void);

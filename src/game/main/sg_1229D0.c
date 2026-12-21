@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/globals.h"
 
-u32 func_001229D0(u32 v)
+u32 Sg_IdGetShade(u32 v)
 {
     if (Sg_IdExistShade()) {
         return v >> 17;
@@ -15,7 +15,7 @@ u32 func_001229D0(u32 v)
     return 0x4210;
 }
 
-u32 func_00122A00(Chr *chr)
+u32 Ch_IdGetShade(Chr *chr)
 {
     u32 v = chr->surface;
 
@@ -30,13 +30,13 @@ s8 Sg_IdExistShade(void)
     return D_00580C50;
 }
 
-void func_00122A40(GuideSrc *m)
+void Sg_IdFixupAndSet(GuideSrc *m)
 {
     s32 diff;
     int i;
 
     if (m == 0) {
-        func_00120D18(0);
+        Sg_IdSetPtr(0);
         return;
     }
     D_00580C50 = (m->version >= 0x1203);
@@ -53,15 +53,15 @@ void func_00122A40(GuideSrc *m)
             m->grp[i].tri = (GuideTri *)((u8 *)m->grp[i].tri + diff);
         }
     }
-    func_00120D18(m);
+    Sg_IdSetPtr(m);
 }
 
 void Sg_MapSetPtr(GuideSrc *map)
 {
-    func_00122A40(map);
+    Sg_IdFixupAndSet(map);
 }
 
-s32 func_00122AD8(void)
+s32 Sg_SwitchDrawId(void)
 {
     D_0030890C++;
     if (D_0030890C >= 4) {
@@ -70,12 +70,12 @@ s32 func_00122AD8(void)
     return D_0030890C;
 }
 
-void func_00122B00(void)
+void Sg_IdInitAll(void)
 {
-    func_00120D18(0);
+    Sg_IdSetPtr(0);
 }
 
-void func_00122B08(void)
+void Sg_MapInitAll(void)
 {
     u8 *value0;
     u8 *value1;
@@ -161,12 +161,12 @@ void func_00122CC8(const char *s, int on)
     func_00122BF0();
 }
 
-void func_00122D30(s8 v)
+void Sg_MapSetEnableShade(s8 v)
 {
     D_00580DE0 = v;
 }
 
-s8 func_00122D40(void)
+s8 Sg_MapGetEnableShade(void)
 {
     return D_00580DE0;
 }
@@ -227,13 +227,13 @@ void Sg_MapInit(void)
         func_002F0008(path0, D_0056A070, base);
         p = Sg_PcRead(path0);
     }
-    func_00122A40(p);
+    Sg_IdFixupAndSet(p);
     func_00122BF0();
 }
 
 void func_002DD900(void *out, void *a, void *b, int c);
 
-int func_00122F78(Quad *out, void *a1, void *a2)
+int Sg_IdProject(Quad *out, void *a1, void *a2)
 {
     s32 tmp[4];
 
@@ -283,7 +283,7 @@ typedef struct {
     u64 regs;
 } IdGifTag;
 
-void func_00123028(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
+void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
 {
     float v[3][4];
     s32 rgba[4];
@@ -323,7 +323,7 @@ void func_00123028(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
             v[0][1] = y;
             v[0][2] = z;
         }
-        if (func_00122F78((Quad *)&D_00580DE8[D_00580DE4 + 1], v[0], a2) != 0) {
+        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 1], v[0], a2) != 0) {
             continue;
         }
         {
@@ -335,7 +335,7 @@ void func_00123028(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
             v[1][1] = y;
             v[1][2] = z;
         }
-        if (func_00122F78((Quad *)&D_00580DE8[D_00580DE4 + 3], v[1], a2) != 0) {
+        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 3], v[1], a2) != 0) {
             continue;
         }
         {
@@ -347,11 +347,11 @@ void func_00123028(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
             v[2][1] = y;
             v[2][2] = z;
         }
-        if (func_00122F78((Quad *)&D_00580DE8[D_00580DE4 + 5], v[2], a2) != 0) {
+        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 5], v[2], a2) != 0) {
             continue;
         }
         {
-            s32 col = func_001229D0(tri->surface);
+            s32 col = Sg_IdGetShade(tri->surface);
             s32 idx = D_00580DE4;
             IdRgba *q = (IdRgba *)((idx << 4) + (u32)D_00580DE8);
             IdRgba *q2 = q + 2;
@@ -371,7 +371,7 @@ void func_00123028(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
     ((PktQ *)D_00580DE8)[0].w[0] = (D_00580DE4 - 1) | 0x70000000;
 }
 
-void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
+void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
 {
     float v[3][4];
     s32 rgba[4];
@@ -390,7 +390,7 @@ void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
         break;
     case 3:
         if (Sg_IdExistShade() != 0) {
-            func_00123028(vertices, a1, a2, a3, a4);
+            Sg_IdDrawTriangles(vertices, a1, a2, a3, a4);
             return;
         }
         break;
@@ -425,7 +425,7 @@ void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
             v[0][1] = y;
             v[0][2] = z;
         }
-        if (func_00122F78((Quad *)&D_00580DE8[D_00580DE4 + 1], v[0], a2) != 0) {
+        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 1], v[0], a2) != 0) {
             continue;
         }
         {
@@ -437,7 +437,7 @@ void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
             v[1][1] = y;
             v[1][2] = z;
         }
-        if (func_00122F78((Quad *)&D_00580DE8[D_00580DE4 + 2], v[1], a2) != 0) {
+        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 2], v[1], a2) != 0) {
             continue;
         }
         {
@@ -449,7 +449,7 @@ void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
             v[2][1] = y;
             v[2][2] = z;
         }
-        if (func_00122F78((Quad *)&D_00580DE8[D_00580DE4 + 3], v[2], a2) != 0) {
+        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 3], v[2], a2) != 0) {
             continue;
         }
         {
@@ -468,7 +468,7 @@ void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, 
     ((PktQ *)D_00580DE8)[0].w[0] = (D_00580DE4 - 1) | 0x70000000;
 }
 
-void func_00123368(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4);
+void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4);
 
 void Sg_IdDrawMain(void)
 {
@@ -486,11 +486,11 @@ void Sg_IdDrawMain(void)
         b1 = func_00106430();
         func_002EF0D0(m2, 0, sizeof(m2));
         func_002DD128(m2);
-        m2[0][0] = m2[1][1] = m2[2][2] = func_002EC440(func_002EBF18(1.0, func_002ED038(func_00120CF8())));
+        m2[0][0] = m2[1][1] = m2[2][2] = func_002EC440(func_002EBF18(1.0, func_002ED038(Sg_IdGetZoom())));
         func_002DCE38(m1, b1, b2);
         func_002DCE38(m1, m1, m2);
         for (; i < m->ngrp; i++) {
-            func_00123368(m->vtx, &m->grp[i], m1, pkt, dmaGif);
+            Sg_IdDrawLines(m->vtx, &m->grp[i], m1, pkt, dmaGif);
             FlushCache(0);
             sceDmaSend(dmaGif, pkt);
             func_002DA610(0, 0);

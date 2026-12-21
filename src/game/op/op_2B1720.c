@@ -6,7 +6,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 
-int func_002B1720(int unused)
+int op_effect_init(int unused)
 {
     Slot80 *s = D_006EACB0;
     int i;
@@ -21,7 +21,7 @@ int func_002B1720(int unused)
     pppInitEnv(&D_006F2CB0, 0, D_00373820, 0x80000);
 }
 
-void func_002B17B8(void)
+void op_debug_reset(void)
 {
     D_007649A1 = 0;
 }
@@ -33,7 +33,7 @@ extern s16 D_00551C98;
 
 #define EE_T0_COUNT (*(volatile u32 *)0x10000000) /* volatile: EE T0_COUNT (HW MMIO) */
 
-void func_002B17D0(void)
+void op_effect_run_before(void)
 {
     u16 t0 = EE_T0_COUNT;
     HwRegs2008250 *v = &D_2008250;
@@ -50,7 +50,7 @@ void func_002B17D0(void)
         o->packetCursor = D_003F3944;
         D_003F3948 = D_003F3940 + 0xF0000;
     }
-    func_00294CD8(0, 0);
+    opu_main_host(0, 0);
     if (o->packetBase == 0) {
         D_003F3944 = o->packetCursor;
     }
@@ -71,8 +71,8 @@ void op_effect_run_after(void)
     HwRegs2008250 *v;
     OpusPool *o;
 
-    func_002D0408();
-    func_002D0698(0xFFFFFFFF);
+    op_oef2_tex_clut_cue_loop();
+    op_oef2_tex_clut_ovl_trans(0xFFFFFFFF);
     op_oef2_sound_cue_loop();
     v = &D_2008250;
     if (D_007649A0 != 0 && v->b2 != 0) {
@@ -83,10 +83,10 @@ void op_effect_run_after(void)
         o->packetCursor = D_003F3944;
         D_003F3948 = D_003F3940 + 0xF0000;
     }
-    func_001A9EE0(D_004F3FD0);
-    func_001AACA0(D_004F4010);
-    func_00294CD8(0, 1);
-    func_002AC750(0);
+    MsCopyCameraMatrix(D_004F3FD0);
+    MsCopyScreenMatrix(D_004F4010);
+    opu_main_host(0, 1);
+    opp_main(0);
     o = D_0054D5E8[0];
     if (o->packetBase == 0) {
         D_003F3944 = o->packetCursor;
@@ -101,7 +101,7 @@ void op_effect_run_after(void)
 void func_002B19C0(void) {
 }
 
-void func_002B19C8(void)
+void opu_run_battle_host(void)
 {
     OpusPool *o = D_0054D5E8[0];
 
@@ -109,14 +109,14 @@ void func_002B19C8(void)
         o->packetCursor = D_003F3944;
         D_003F3948 = D_003F3940 + 0xF0000;
     }
-    func_00294CD8(0, 2);
+    opu_main_host(0, 2);
     if (o->packetBase == 0) {
         D_003F3944 = o->packetCursor;
     }
     D_003F3948 = 0;
 }
 
-void func_002B1A48(ScriptSub *o)
+void op_part_fp_init(ScriptSub *o)
 {
     HeapCfg *c = o->data.particle.config;
     HeapMgr *m = &D_006F2CB0;
@@ -125,13 +125,13 @@ void func_002B1A48(ScriptSub *o)
     m->tbl = c->tbl;
     m->grp = c->grp;
     D_006A3924 = m;
-    if (func_002A5488(c) == 0) {
+    if (op_part_init_check(c) == 0) {
         _pppInitData(c, D_0036F210);
     }
 }
 
 extern char D_00575AF0[];
-int func_002B1AB8(ScriptSub *o)
+int op_part_init(ScriptSub *o)
 {
     HeapCfg *c = o->data.particle.config;
     HeapMgr *m = &D_006F2CB0;
@@ -190,7 +190,7 @@ int op_part_run(ScriptSub *o)
 void func_002B1CF0(void) {
 }
 
-int func_002B1CF8(int unused)
+int opu_free_all_pobjects(int unused)
 {
     int i;
 
@@ -204,7 +204,7 @@ int func_002B1CF8(int unused)
     }
 }
 
-void func_002B1D88(ScriptSub *sub)
+void op_part_free(ScriptSub *sub)
 {
     if (sub->drawSelector == OPUS_PARTICLE_DRAW) {
         Slot80 **particle = &sub->work.particle;

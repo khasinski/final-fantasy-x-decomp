@@ -16,7 +16,7 @@ typedef struct NumAnimEntry {
 } NumAnimEntry;
 
 extern NumAnimEntry D_0031FB90[];
-int func_001D8B98(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags);
+int MsNumberPut(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags);
 int TOBtlSetDamageValue(s16 x, s16 y, int val, u8 r, u8 g, u8 b, u8 a);
 
 void MsNumberInit(void) {
@@ -51,7 +51,7 @@ void func_001D8128(int a, int b, int *outa, int *outb)
 
 #include "vu0.h"
 
-void func_001AC188(void *dst, void *a, void *b);
+void MsMulMatrix(void *dst, void *a, void *b);
 float func_001AC458(void *screen, void *matrix, void *vertex, int mode);
 int func_001B69D0(int id, void *pos);
 struct Chr;
@@ -85,8 +85,8 @@ void MsCalcCursorPos(void)
     void *cam;
 
     scr = MsGetScreenMatrix();
-    cam = func_001A9ED0();
-    func_001AC188(mat, scr, cam);
+    cam = MsGetCameraMatrix();
+    MsMulMatrix(mat, scr, cam);
     for (i = 0; i < 0x1F; i++) {
         BtlChr *c = MsGetChr(i);
         Chr *chr;
@@ -139,7 +139,7 @@ void MsCalcCursorPos(void)
     }
 }
 
-int func_001D83C8(int v, u8 **out) {
+int MsNumberDigits(int v, u8 **out) {
     int n = 0;
     if (v >= 0) {
         do {
@@ -217,7 +217,7 @@ void MsNumberDrawProcess(void)
                 r = (u8)(s * 12.0f + 140.0f);
                 g = (u8)(s * 12.0f + 50.0f);
                 b = (u8)(s * 6.0f + 60.0f);
-                n = func_001D83C8(cnt, &digits);
+                n = MsNumberDigits(cnt, &digits);
                 xoff = n * 6;
                 for (j = 0; j < n; j++) {
                     xoff -= 12;
@@ -356,18 +356,18 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
         break;
     }
     D_003172F0.f2105 = 1;
-    n = func_001D83C8(val, &digits);
+    n = MsNumberDigits(val, &digits);
     x = (n * 12 + w) / 2;
     for (i = 0; i < n; i++) {
         x -= 12;
-        if (func_001D8B98(chr, i, digits[i], x, yoff, 12, 16, 30, color, a6) == 0) {
+        if (MsNumberPut(chr, i, digits[i], x, yoff, 12, 16, 30, color, a6) == 0) {
             return -1;
         }
     }
     if (str != 0) {
         x -= w;
         while (*str != 0) {
-            if (func_001D8B98(chr, n, *str, x, yoff + dy, w, h, 30, color, a6) == 0) {
+            if (MsNumberPut(chr, n, *str, x, yoff + dy, w, h, 30, color, a6) == 0) {
                 return -1;
             }
             str++;
@@ -376,7 +376,7 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     return 0;
 }
 
-int func_001D8B98(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags) {
+int MsNumberPut(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags) {
     BattleNumberEvent *e = D_00662D1C;
     int i;
     for (i = 0; i < 0x80; i++, e++) {

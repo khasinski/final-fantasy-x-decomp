@@ -36,12 +36,12 @@ s32 Sg_GetCurExecFrames(void);
  * `flag` passes through an empty asm statement at the head of the slot loop so that the shift is not shared between the
  * tests. The copy macro is a plain block for the same reason (a `do { } while (0)` leaves a loop note that aligns the
  * next label). */
-void func_00294CD8(int id_, int chr_)
+void opu_main_host(int id_, int chr_)
 {
     u16 id = id_;
     u8 chr = chr_;
     register u32 r2_2_1 __asm__("$2");
-    ScriptThread *th = func_002B3888(0x400);
+    ScriptThread *th = op_spr_alloc(0x400);
     OpusPool *res;
     /* DEBT(REG): Keep the pool copy base across handlers. */
     register u8 *pool __asm__("$21");
@@ -289,7 +289,7 @@ done:
     O4_M_COPY(res, 0x80, pool, 0x80);
     O4_M_COPY(res, 0xC0, pool, 0xC0);
     D_0054D5E0 = 0;
-    func_002B39C0(0x400);
+    op_spr_free(0x400);
 }
 
 
@@ -306,7 +306,7 @@ u16 *opu_end(ScriptThread *th, u16 *pc)
             th->yieldTicks = 0x78;
             return pc;
         }
-        func_00295EB8(&th->pool, th->slotIndex);
+        opus_prog_off(&th->pool, th->slotIndex);
         opus_draw_off(&th->pool.slots, th->slotIndex);
         if (D_007649A0) {
             func_2069EB8(th->slotIndex);
@@ -348,7 +348,7 @@ u16 *opu_et_end(ScriptThread *th, u16 *pc)
     return opu_end(th, pc);
 }
 
-u16 *func_00295390(ScriptThread *th, u16 *pc)
+u16 *opu_end_no(ScriptThread *th, u16 *pc)
 {
     OpusPool *o = &th->pool;
 
@@ -359,12 +359,12 @@ u16 *func_00295390(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_00295400(ScriptThread *th, u16 *pc) {
+u16 *opu_wait(ScriptThread *th, u16 *pc) {
     th->yieldTicks = th->flags >> 9;
     return pc + 1;
 }
 
-u16 *func_00295418(ScriptThread *th, u16 *pc)
+u16 *opu_wait_cond(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -407,7 +407,7 @@ u16 *func_00295418(ScriptThread *th, u16 *pc)
 }
 
 
-u16 *func_00295560(ScriptThread *th, u16 *pc)
+u16 *opu_float_move(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *tgt;
@@ -572,7 +572,7 @@ u16 *opu_gw(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_00295890(ScriptThread *th, u16 *instruction)
+u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
 {
     u8 *pc = (u8 *)instruction;
     u8 *p = pc;
@@ -683,7 +683,7 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         register float s __asm__("$f12") = 0.00390625f; /* DEBT(REG): Scale the random range in the argument register f12. */
         float v = (float)(s16)pc[2];
         pc += 3;
-        *dp += func_002B3DB0(v * s);
+        *dp += op_random(v * s);
         break;
     }
     case 0x2000:
@@ -729,7 +729,7 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void func_00295C00(u16 i, u16 n) {
+void opus_osu_init_group(u16 i, u16 n) {
     u_long128 *p = (u_long128 *)D_0054D5E8[i]->slots.subs;
     int cnt = n;
 
@@ -740,7 +740,7 @@ void func_00295C00(u16 i, u16 n) {
 }
 
 /* DEBT(ORDER): direct sq stores avoid materializing a zero quadword in v0. */
-void func_00295C50(ScriptSub *b) {
+void opus_osu_init(ScriptSub *b) {
     __asm__ volatile("sq       $0, 0(%0)\n"
                      "sq       $0, 0x10(%0)\n"
                      "sq       $0, 0x20(%0)\n"
@@ -764,7 +764,7 @@ void func_00295C50(ScriptSub *b) {
 }
 
 /* DEBT(CAST): copy each vector and its fourth component with a single quadword load and store. */
-void func_00295CA0(OpusPool *p, ScriptSub *b, ScriptSub *parent)
+void opus_osu_copy(OpusPool *p, ScriptSub *b, ScriptSub *parent)
 {
     OPUS_PARAM_QUAD(b->params[0]) = OPUS_PARAM_QUAD(parent->params[0]);
     b->parentIndex = (u32)((u8 *)parent - (u8 *)p->slots.subs) / sizeof(*parent);
@@ -795,7 +795,7 @@ void func_00295D28(u_long128 *a, u_long128 *b)
     } while (--n >= 0);
 }
 
-int func_00295D58(OpusPool *pool, int key)
+int opus_prog_on(OpusPool *pool, int key)
 {
     OpusPool *o = pool;
     u16 max = o->slots.count - 1;
@@ -864,7 +864,7 @@ static inline void *slotWorkPointer(ScriptSub *sub)
     return *ptr;
 }
 
-void func_00295EB8(OpusPool *pool, s16 id)
+void opus_prog_off(OpusPool *pool, s16 id)
 {
     OpusPool *o;
     s16 *p;
@@ -1077,7 +1077,7 @@ int opus_en_index(ScriptSub *sub) {
     return 0;
 }
 
-int func_00296390(struct Oef2Hdr *v) {
+int opus_get_monster_index(struct Oef2Hdr *v) {
     int i;
 
     if (v == 0) {
@@ -1173,8 +1173,8 @@ int func_00296538(OpusPool *pool) {
     return n;
 }
 
-/* DEBT(TYPE): func_00110910 returns float, but this TU compiled without its prototype (implicit int return converted to float) */
-extern int _func_00110910(Chr *) __asm__("func_00110910");
+/* DEBT(TYPE): Ch_GetThickness returns float, but this TU compiled without its prototype (implicit int return converted to float) */
+extern int _Ch_GetThickness(Chr *) __asm__("Ch_GetThickness");
 
 float opus_cscale_get(int id, int live)
 {
@@ -1189,7 +1189,7 @@ float opus_cscale_get(int id, int live)
         b = MsGetChrWidth(id);
     } else {
         a = T6_INTCALL(Ch_GetFixHeight, chr);
-        b = _func_00110910(chr);
+        b = _Ch_GetThickness(chr);
     }
     __asm__(".set mips3");
     m = a < b ? b : a;
@@ -1197,7 +1197,7 @@ float opus_cscale_get(int id, int live)
     return m / 18.0f;
 }
 
-float func_002965F8(int id, int live)
+float opus_cheight_get(int id, int live)
 {
     u8 unused[0x10]; /* DEBT(PADDING): the original frame has an unused 16-byte local */
 
@@ -1212,7 +1212,7 @@ float func_00296640(int id, int in_battle)
     if (in_battle) {
         return MsGetChrWidth(id);
     } else {
-        return _func_00110910(owu_chr_hd[id]);
+        return _Ch_GetThickness(owu_chr_hd[id]);
     }
 }
 
@@ -1223,13 +1223,13 @@ float opus_cwidth_scale_get(int id, int in_battle)
     if (in_battle) {
         w = MsGetChrWidth(id);
     } else {
-        w = _func_00110910(owu_chr_hd[id]);
+        w = _Ch_GetThickness(owu_chr_hd[id]);
     }
     return w / 6.0f;
 }
 
-int func_002966E8(int a, int b) {
-    if (b != 0 && (MsGetChrFly(a) || func_001ADA00())) {
+int opus_chara_center_check(int a, int b) {
+    if (b != 0 && (MsGetChrFly(a) || MsBattleWater())) {
         return 1;
     }
     return 0;

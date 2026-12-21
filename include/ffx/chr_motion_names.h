@@ -53,7 +53,7 @@ extern char D_0056AF98[];
 /* c_14C478 */
 struct AtelRumbleSlot;
 struct AtelRumbleChannel;
-int func_0014D180(struct AtelRumbleSlot *e, struct AtelRumbleChannel *r, int duration);
+int Vibrate_StepLevel(struct AtelRumbleSlot *e, struct AtelRumbleChannel *r, int duration);
 
 /* c_157938 */
 extern int D_0058FE58;

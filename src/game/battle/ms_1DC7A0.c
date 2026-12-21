@@ -13,19 +13,19 @@
 
 int func_001DC7A0(int id, int b)
 {
-    return func_001CE050(id, b);
+    return MsEffectSetMotion(id, b);
 }
 
-int func_001DC7C0(int v)
+int MsTestCheckMotion(int v)
 {
     return MsEffectCheckMotion(v);
 }
 
 void MsBtlGetInit(void) {
-    func_001DC7F0(&btlgetdata, 7);
+    MsBtlGetClear(&btlgetdata, 7);
 }
 
-void func_001DC7F0(BattleRewards *b, int n)
+void MsBtlGetClear(BattleRewards *b, int n)
 {
     int i;
 
@@ -35,7 +35,7 @@ void func_001DC7F0(BattleRewards *b, int n)
     }
 }
 
-void func_001DC850(void)
+void MsBtlStartAP(void)
 {
     int i;
 
@@ -60,7 +60,7 @@ void MsBtlGetTerm(void) {
     btlgetdata.valueC8 = 0;
 }
 
-void func_001DC968(int id, int n, BattleRewards *s) {
+void BattleRewards_AddItem(int id, int n, BattleRewards *s) {
     if (id != 0 && n > 0) {
         int cnt = s->itemCount;
         int i;
@@ -78,7 +78,7 @@ void func_001DC968(int id, int n, BattleRewards *s) {
     }
 }
 
-int func_001DCA38(BattleRewards *rewards) {
+int BattleRewards_NewGear(BattleRewards *rewards) {
     int n = rewards->equipmentCount;
     if (n < 8) {
         MsStructClear(&rewards->equipment[n], sizeof(SaveEquipment));
@@ -88,7 +88,7 @@ int func_001DCA38(BattleRewards *rewards) {
     return -1;
 }
 
-int func_001DCAA0(int id)
+int MsGetAbilityGroup(int id)
 {
     if (id != 0) {
         BattleAutoAbility *e = MsGetExcelData(id & 0xFFF, D_00317364, 0);
@@ -98,9 +98,9 @@ int func_001DCAA0(int id)
     return -1;
 }
 
-int func_001DCAD8(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
+int BattleRewards_AddGear(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
 {
-    int n = func_001DCA38(rewards);
+    int n = BattleRewards_NewGear(rewards);
 
     if (n >= 0) {
         int joined = 0;
@@ -171,10 +171,10 @@ int func_001DCAD8(int chr_id, BtlItemSlot *tbl, BattleRewards *rewards)
                 idx = (brnd(13) % 7) + 1;
                 a = abil_tbl[idx];
                 if (a != 0) {
-                    int g = func_001DCAA0(a);
+                    int g = MsGetAbilityGroup(a);
 
                     for (i = 0; i < slots; i++) {
-                        if (func_001DCAA0(r->abilities[i]) == g) {
+                        if (MsGetAbilityGroup(r->abilities[i]) == g) {
                             a = 0;
                             break;
                         }
@@ -255,7 +255,7 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
             int r1 = brnd(MsGetRndChr(a0, 0));
             int r2 = brnd(MsGetRndChr(a0, 0));
             int cnt = MsCheckRange((int)((a2->bribeQuantity * sqrtf((float)a1->params.bribeThreshold) * 0.0625f * ((r1 % 11) + 20)) / 25.0f + (r2 & 1)), 1, 99);
-            func_001DC968(a2->bribeItem, cnt, &btlgetdata);
+            BattleRewards_AddItem(a2->bribeItem, cnt, &btlgetdata);
         } else {
             BattleRewards *bg = &btlgetdata;
             bg->gil = MsCheckRange(bg->gil + gil * r, 0, 999999999);
@@ -283,24 +283,24 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
                     } else if ((a4 >> 5) & 1) {
                         id = 0x2049;
                     }
-                    func_001DC968(id, cnt, &btlgetdata);
+                    BattleRewards_AddItem(id, cnt, &btlgetdata);
                 }
             }
         }
         if (brnd(10) % 255 < a2->equipmentRate || (D_003172F0.forceHit != 0 && a2->equipmentRate != 0)) {
-            func_001DCAD8(a0, a2, &btlgetdata);
+            BattleRewards_AddGear(a0, a2, &btlgetdata);
         }
     }
 }
 
-s32 func_001DD2D0(s32 arg0, s32 arg1, s32 arg2) {
+s32 MsDebugAddWeapon(s32 arg0, s32 arg1, s32 arg2) {
     SaveEquipment *var_16;
     s32 temp_2;
     s32 var_5;
 
     var_16 = NULL;
     if (arg0 != 0) {
-        temp_2 = func_001DCA38(&btlgetdata);
+        temp_2 = BattleRewards_NewGear(&btlgetdata);
         if (temp_2 >= 0) {
             var_16 = &btlgetdata.equipment[temp_2];
         }
@@ -346,7 +346,7 @@ void MsFieldItemRead(void) {
     GetCD()->readFile(0x1A, D_00662E08, 0, 0);
 }
 
-void func_001DD520(void) {
+void MsFieldItemFree(void) {
     if (D_00662E00 != 0) {
         func_0011D590(D_00662E00, 5);
         D_00662E00 = 0;
@@ -365,7 +365,7 @@ BattleRewards *func_001DD578(int a)
 
 BattleRewards *MsFieldItemGetMes(int a)
 {
-    func_001DC7F0(&btlgetdata_mes, 0xB);
+    MsBtlGetClear(&btlgetdata_mes, 0xB);
     func_001DD5F8(a, &btlgetdata_mes);
     return &btlgetdata_mes;
 }
@@ -378,14 +378,14 @@ void func_001DD5F8(int idx, BattleRewards *buf)
     ent = MsGetExcelData(idx, D_00662E00, 0);
     switch (ent->kind) {
     case 2:
-        func_001DC968(ent->id, ent->quantity, buf);
+        BattleRewards_AddItem(ent->id, ent->quantity, buf);
         break;
     case 10:
         buf->hasKeyItem = 1;
         buf->keyItemId = ent->id;
         break;
     case 5:
-        slot = func_001DCA38(buf);
+        slot = BattleRewards_NewGear(buf);
         if (slot >= 0) {
             FieldEquipment *wrom = MsGetExcelData(ent->id, D_00662E08, 0);
             SaveEquipment *w = &buf->equipment[slot];

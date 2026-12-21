@@ -16,7 +16,7 @@ s32 func_0010D6E8(void)
     func_0011D590(D_0057EAFC, 6);
     D_0057EAFC = 0;
     D_0057EB00 = 0;
-    func_001031F8();
+    Ch_MemMoveSetTrigger();
 }
 
 void func_0010D720(void)
@@ -40,7 +40,7 @@ void Sg_PLightAllocate(s32 n)
     }
 }
 
-void func_0010D7C8(s32 idx, s32 mask, float x, float y, float z)
+void Sg_PLightSetPos(s32 idx, s32 mask, float x, float y, float z)
 {
     SgPointLight *e = &D_0057EAFC[idx];
 
@@ -57,7 +57,7 @@ void func_0010D7C8(s32 idx, s32 mask, float x, float y, float z)
     }
 }
 
-void func_0010D818(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void Sg_PLightSetColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     SgPointLight *entry;
     s32 outside;
@@ -114,7 +114,7 @@ void Sg_PLightSetEnable(s32 idx, s32 flag) {
     }
 }
 
-s32 func_0010D9C0(s32 idx)
+s32 Sg_PLightGetEnable(s32 idx)
 {
     if (D_0057EB00 < idx) {
         return 0;
@@ -122,7 +122,7 @@ s32 func_0010D9C0(s32 idx)
     return D_0057EAFC[idx].enabled;
 }
 
-void func_0010D9F8(s32 idx, float v)
+void Sg_PLightSetRadius(s32 idx, float v)
 {
     if (D_0057EB00 >= idx) {
         D_0057EAFC[idx].radius = v;
@@ -152,7 +152,7 @@ float Sg_PLightGetAttenuation(s32 idx)
     return D_0057EAFC[idx].attenuation;
 }
 
-void func_0010DAE8(s32 idx, s32 v)
+void Sg_PLightSetLight(s32 idx, s32 v)
 {
     if (D_0057EB00 >= idx) {
         D_0057EAFC[idx].light = v;
@@ -171,26 +171,26 @@ void Sg_PLightDefine(s32 idx, float x, float y, float z, float w, s32 a, s32 b, 
 {
     if (D_0057EB00 >= idx)
     {
-        func_0010D7C8(idx, 7, x, y, z);
-        func_0010D818(idx, a, b, c);
-        func_0010D9F8(idx, w);
-        func_0010DAE8(idx, d);
+        Sg_PLightSetPos(idx, 7, x, y, z);
+        Sg_PLightSetColor(idx, a, b, c);
+        Sg_PLightSetRadius(idx, w);
+        Sg_PLightSetLight(idx, d);
         Sg_PLightSetAttenuation(idx, 2.0f);
         Sg_PLightSetEnable(idx, 1);
     }
 }
 
-void func_0010DC38(Chr *chr, int v)
+void Ch_PLightSetEnable(Chr *chr, int v)
 {
     chr->b194 = v;
 }
 
-s8 func_0010DC40(Chr *chr)
+s8 Ch_PLightGetEnable(Chr *chr)
 {
     return chr->b194;
 }
 
-void func_0010DC48(Chr *chr, s32 val, s32 mask)
+void Ch_PLightSetEnableMask(Chr *chr, s32 val, s32 mask)
 {
     chr->b194 = ((u8)chr->b194 & ~mask) | val;
 }
@@ -198,7 +198,7 @@ void func_0010DC48(Chr *chr, s32 val, s32 mask)
 float sqrtf(float);
 double func_002E8E60(double, double);
 
-void func_0010DC60(Chr *chr)
+void Ch_PLightCalc(Chr *chr)
 {
     SgPointLight *pl = D_0057EAFC;
     Chr *row = chr;

@@ -91,7 +91,7 @@ int func_01B00C10(void)
     if (D_01B00A08 >= 1.0f) {
         D_01B00A08 = 1.0f;
     }
-    func_00110540(D_01B008F0, D_01B00A08, 0);
+    Ch_SetTransparent(D_01B008F0, D_01B00A08, 0);
     return 1;
 }
 
@@ -153,6 +153,6 @@ int func_01B00E48(int a0)
     if (D_01B008F0 == 0) {
         func_01B015A0(D_01B01968);
     }
-    func_00110540(D_01B008F0, 0.0f, 0);
+    Ch_SetTransparent(D_01B008F0, 0.0f, 0);
     return 1;
 }

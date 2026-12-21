@@ -69,7 +69,7 @@ static __inline__ void vu0_scale(void *dst, void *src, float s)
         : : "r"(dst), "r"(src), "f"(s) : "$8");
 }
 
-void func_00113FF8(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
 
@@ -88,7 +88,7 @@ void func_00113FF8(ClothSpring *c, int n, ClothVec4 *verts)
     }
 }
 
-void func_00114120(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMax(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
 
@@ -108,7 +108,7 @@ void func_00114120(ClothSpring *c, int n, ClothVec4 *verts)
     }
 }
 
-void func_00114270(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMinPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
 
@@ -127,7 +127,7 @@ void func_00114270(ClothSpring *c, int n, ClothVec4 *verts)
     }
 }
 
-void func_00114398(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodMin(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
 
@@ -147,7 +147,7 @@ void func_00114398(ClothSpring *c, int n, ClothVec4 *verts)
     }
 }
 
-void func_001144E8(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodFixPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
 
@@ -165,7 +165,7 @@ void func_001144E8(ClothSpring *c, int n, ClothVec4 *verts)
     }
 }
 
-void func_00114600(ClothSpring *c, int n, ClothVec4 *verts)
+void Sg_ClothRodFix(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
 
@@ -287,14 +287,14 @@ void func_001148E0(float v)
     D_0057F640 = v;
 }
 
-void func_001148F0(float x, float y, float z)
+void Sg_GlobalSetWind(float x, float y, float z)
 {
     D_0057F638 = y;
     D_0057F63C = z;
     D_0057F634 = x;
 }
 
-void func_00114910(float *x, float *y, float *z)
+void Sg_GlobalGetWind(float *x, float *y, float *z)
 {
     if (y != 0) {
         *y = D_0057F638;
@@ -307,31 +307,31 @@ void func_00114910(float *x, float *y, float *z)
     }
 }
 
-void func_00114948(void) {
+void Sg_GlobalInitWind(void) {
     D_0057F638 = 0.0f;
     D_0057F63C = 0.0f;
     D_0057F634 = 0.01f;
 }
 
-void func_00114968(Chr *chr, s32 v)
+void Ch_WindSetEnable(Chr *chr, s32 v)
 {
     FLAGS_SET(chr, 33, v);
 }
 
-s32 func_00114998(Chr *chr)
+s32 Ch_WindGetEnable(Chr *chr)
 {
     return (s32)((u64)chr->flags.raw >> 33) & 1;
 }
 
-void func_001149A8(Chr *chr, float x, float y, float z)
+void Ch_WindSet(Chr *chr, float x, float y, float z)
 {
     chr->f810 = y;
     chr->f814 = z;
     chr->f818 = x;
-    func_00114968(chr, 1);
+    Ch_WindSetEnable(chr, 1);
 }
 
-void func_001149C0(Chr *chr, float *x, float *y, float *z)
+void Ch_WindGet(Chr *chr, float *x, float *y, float *z)
 {
     if (y != 0) {
         *y = chr->f810;
@@ -344,7 +344,7 @@ void func_001149C0(Chr *chr, float *x, float *y, float *z)
     }
 }
 
-void func_001149F8(Vec4 *dst, const Vec4 *basis, const Vec4 *direction)
+void Sg_MatrixApplyVec3(Vec4 *dst, const Vec4 *basis, const Vec4 *direction)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0x10(%0)\n"
@@ -359,7 +359,7 @@ void func_001149F8(Vec4 *dst, const Vec4 *basis, const Vec4 *direction)
                      : "memory");
 }
 
-void func_00114A20(Chr *c) {
+void Ch_ClothSetFast(Chr *c) {
  c->h81C = 1;
  c->u828.s.f828 = 0;
  switch(c->h00) {
@@ -386,12 +386,12 @@ void Ch_ClothSetAtariJimenCheck(Chr *chr)
     }
 }
 
-void func_00114B30(s8 v)
+void Ch_ClothSetParaEdit(s8 v)
 {
     D_0057F644 = v;
 }
 
-s8 func_00114B40(void)
+s8 Ch_ClothGetParaEdit(void)
 {
     return D_0057F644;
 }
@@ -470,7 +470,7 @@ typedef struct ClothHdrB {
     ClothCol *cols;
 } ClothHdrB;
 
-void func_001201B0(void *out, float a, float b);
+void Sg_CreateVectorFromHV(void *out, float a, float b);
 void func_002DCF00(void *a, void *b);
 void func_002DCF48(void *a, void *b);
 void func_002DCE08(void *out, void *m, void *in);
@@ -480,7 +480,7 @@ void func_002DCE08(void *out, void *m, void *in);
 #define BONE(n) ((u8 *)CF(0x320, u8 *) + (n) * 0x140 + 0x90)
 
 /* DEBT(TYPE): non-void (no value is produced): v0 stays live at the exit, which keeps the first flag test out of the delay slot */
-s32 func_00114BA0(Chr *chr)
+s32 Sg_ClothStep(Chr *chr)
 {
     float m0[16];
     float m1[16];
@@ -523,10 +523,10 @@ s32 func_00114BA0(Chr *chr)
     has_plane = (u32)(chr->u828.flags2 >> 35) & 1;
     if ((u32)((u64)chr->flags.raw >> 33) & 1) {
         wind = chr->f818 * scale;
-        func_001201B0(&v120, chr->f810, chr->f814);
+        Sg_CreateVectorFromHV(&v120, chr->f810, chr->f814);
     } else {
         wind = D_0057F634 * scale;
-        func_001201B0(&v120, D_0057F638, D_0057F63C);
+        Sg_CreateVectorFromHV(&v120, D_0057F638, D_0057F63C);
     }
     f27 = CF(0x820, float);
     wp = &v100;
@@ -581,7 +581,7 @@ s32 func_00114BA0(Chr *chr)
         {
             ClothVec4 *p170;
 
-            func_001149F8((p170 = &v170, (Vec4 *)&v180), (Vec4 *)m3, (Vec4 *)&CF(0x80, float));
+            Sg_MatrixApplyVec3((p170 = &v170, (Vec4 *)&v180), (Vec4 *)m3, (Vec4 *)&CF(0x80, float));
             func_002DCE08(&v160, &CF(0x1F0, float), p170);
         }
     }
@@ -643,7 +643,7 @@ s32 func_00114BA0(Chr *chr)
 
                 func_002DCE38(m2, &CF(0x1F0, float), BONE(col->hA));
                 if ((u32)((u16)col->h8 - 1) < 2) {
-                    func_001149F8((Vec4 *)(cw + 1), (Vec4 *)BONE(col->hA), (Vec4 *)((u8 *)col + 0x20));
+                    Sg_MatrixApplyVec3((Vec4 *)(cw + 1), (Vec4 *)BONE(col->hA), (Vec4 *)((u8 *)col + 0x20));
                 }
                 func_002DCE08(SPR, m2, (u8 *)col + 0x10);
                 func_002DCE08(cw, m0, SPR);
@@ -685,7 +685,7 @@ s32 func_00114BA0(Chr *chr)
                 }
                 v100.y = v100.y + grp->f4 * scale;
                 k = 0;
-                func_001149F8((Vec4 *)wp, (Vec4 *)m0, (Vec4 *)wp);
+                Sg_MatrixApplyVec3((Vec4 *)wp, (Vec4 *)m0, (Vec4 *)wp);
                 for (; k < grp->b13; k++) {
                     func_002DCE38(m2, m3, BONE(grp->p20[k].h10));
                     func_002DCE08(&verts[grp->h1C + k], m2, &grp->p20[k]);
@@ -716,22 +716,22 @@ s32 func_00114BA0(Chr *chr)
 
                     switch (type) {
                     case 1:
-                        func_00113FF8((ClothSpring *)sp, n, (ClothVec4 *)verts);
+                        Sg_ClothRodMaxPin((ClothSpring *)sp, n, (ClothVec4 *)verts);
                         break;
                     case 2:
-                        func_00114120((ClothSpring *)sp, n, (ClothVec4 *)verts);
+                        Sg_ClothRodMax((ClothSpring *)sp, n, (ClothVec4 *)verts);
                         break;
                     case 3:
-                        func_00114270((ClothSpring *)sp, n, (ClothVec4 *)verts);
+                        Sg_ClothRodMinPin((ClothSpring *)sp, n, (ClothVec4 *)verts);
                         break;
                     case 4:
-                        func_00114398((ClothSpring *)sp, n, (ClothVec4 *)verts);
+                        Sg_ClothRodMin((ClothSpring *)sp, n, (ClothVec4 *)verts);
                         break;
                     case 5:
-                        func_001144E8((ClothSpring *)sp, n, (ClothVec4 *)verts);
+                        Sg_ClothRodFixPin((ClothSpring *)sp, n, (ClothVec4 *)verts);
                         break;
                     case 6:
-                        func_00114600((ClothSpring *)sp, n, (ClothVec4 *)verts);
+                        Sg_ClothRodFix((ClothSpring *)sp, n, (ClothVec4 *)verts);
                         break;
                     }
                     sp = (s16 *)((ClothSpring *)sp + n);
@@ -847,7 +847,7 @@ s32 func_00114BA0(Chr *chr)
     chr->flags.raw &= ~0x800000;
 }
 
-void func_00115DF0(Vec4 *dst, const Vec4 *a, const Vec4 *b)
+void Sg_VecAdd(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -858,7 +858,7 @@ void func_00115DF0(Vec4 *dst, const Vec4 *a, const Vec4 *b)
                      : "memory");
 }
 
-void func_00115E08(Vec4 *dst, const Vec4 *a, const Vec4 *b)
+void Sg_VecSub(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -869,7 +869,7 @@ void func_00115E08(Vec4 *dst, const Vec4 *a, const Vec4 *b)
                      : "memory");
 }
 
-float func_00115E20(const Vec4 *a, const Vec4 *b)
+float Sg_VecDot(const Vec4 *a, const Vec4 *b)
 {
     u32 bits;
     float dot;
@@ -883,12 +883,12 @@ float func_00115E20(const Vec4 *a, const Vec4 *b)
     return dot;
 }
 
-void func_00115E48(Vec4 *dst, const Vec4 *src, float scale)
+void Sg_VecScale(Vec4 *dst, const Vec4 *src, float scale)
 {
     VU0_SCALE_XYZ(dst, src, scale);
 }
 
-void func_00115E60(u_long128 *dst, u_long128 *src)
+void Sg_VecCopy4(u_long128 *dst, u_long128 *src)
 {
     register u_long128 t __asm__("$6") = *src; /* DEBT(FAKE): original quadword temp lives in a2 */
     *dst = t;

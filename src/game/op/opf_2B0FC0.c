@@ -29,7 +29,7 @@ u16 *func_002B0FC0(ScriptThread *thread, u16 *pc)
 extern float eff_sin_t[];
 void op_unit_m(void *m);
 void func_002B5348(void *dst, void *m, void *rot, void *pos);
-void func_002B5880(void *dst, void *m, void *src);
+void op_apply_m_w1(void *dst, void *m, void *src);
 void func_002B5978(float *dst, float *src, float s);
 
 static inline u32 opfAngleBits(const ScriptSub *sub)
@@ -97,17 +97,17 @@ static inline u16 *opfOrbit(ScriptThread *th, u16 *pc, int relativeHeight)
     }
 }
 
-u16 *func_002B0FE8(ScriptThread *th, u16 *pc)
+u16 *opf_cir(ScriptThread *th, u16 *pc)
 {
     return opfOrbit(th, pc, 1);
 }
 
-u16 *func_002B10B0(ScriptThread *th, u16 *pc)
+u16 *opf_cir_y(ScriptThread *th, u16 *pc)
 {
     return opfOrbit(th, pc, 0);
 }
 
-u16 *func_002B1170(ScriptThread *th, u16 *pc)
+u16 *opf_cir2(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *s1;
@@ -207,12 +207,12 @@ static inline u16 *opfCircle(ScriptThread *th, u16 *pc, int xy)
     return pc;
 }
 
-u16 *func_002B12D8(ScriptThread *th, u16 *pc)
+u16 *opf_cir_gw(ScriptThread *th, u16 *pc)
 {
     return opfCircle(th, pc, 0);
 }
 
-u16 *func_002B1390(ScriptThread *th, u16 *pc)
+u16 *opf_cirz_gw(ScriptThread *th, u16 *pc)
 {
     return opfCircle(th, pc, 1);
 }
@@ -228,7 +228,7 @@ u16 *opf_sph(ScriptThread *th, u16 *pc)
     op_unit_m(th);
     func_002B5348(th, th, sub->params[0].xyz, origin->pos);
     func_002B5978(point, sub->params[1].xyz, 0.0625f);
-    func_002B5880(point, th, point);
+    op_apply_m_w1(point, th, point);
     q = *(u_long128 *)point;
     /* EE GCC cannot truncate a quadword to u64 in C. Store XY without touching W. */
     __asm__ volatile("sd %1, %2(%0)" : : "r"(sub), "r"(q), "i"(offsetof(ScriptSub, pos)) : "memory");
@@ -262,7 +262,7 @@ static inline void opfStorePosition(float *dst, u_long128 q)
     __builtin_memcpy(&dst[2], &z, sizeof(z));
 }
 
-u16 *func_002B1500(ScriptThread *th, u16 *pc)
+u16 *opf_rel(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     OpusPool *pool = &th->pool;
@@ -295,7 +295,7 @@ u16 *func_002B1500(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_002B15B0(ScriptThread *th, u16 *pc)
+u16 *opf_rel2(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *target = opus_no_get(&th->pool, sub, sub->motion.id[0]);

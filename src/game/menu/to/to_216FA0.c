@@ -1,6 +1,6 @@
 /* tu_241 0x216fa0-0x2180a0: low; ~inputSetInputInfoToCurrentFrame (config/tu_map.tsv) */
 #define TODrawMenuPlateXYWC2_Rfix _hdr_TODrawMenuPlateXYWC2_Rfix
-#define func_00216FA0 _hdr_func_00216FA0
+#define TOBtlInitSimpleHelpMes _hdr_TOBtlInitSimpleHelpMes
 #include "common.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_caption.h"
@@ -10,13 +10,13 @@
 #include "ffx/menu_queue.h"
 #include "ffx/globals.h"
 #undef TODrawMenuPlateXYWC2_Rfix
-#undef func_00216FA0
+#undef TOBtlInitSimpleHelpMes
 
 int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
 
 
-void func_00216FA0(int i)
+void TOBtlInitSimpleHelpMes(int i)
 {
     D_00692458[i].visible = 0;
     D_00692458[i].font = 7;
@@ -28,7 +28,7 @@ void func_00216FA0(int i)
 void func_00216FD8(int a) {
 }
 
-void func_00216FE0(int i)
+void TOBtlDrawSimpleHelpMes(int i)
 {
     if (D_00692458[i].visible != 0) {
         TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, D_00324248, D_0032424A, D_0032424C, D_00324250, D_00324254);
@@ -38,9 +38,9 @@ void func_00216FE0(int i)
     }
 }
 
-int func_002170F8(int i, u8 *text)
+int TOBtlOpenSimpleHelpMes(int i, u8 *text)
 {
-    func_00216FA0(i);
+    TOBtlInitSimpleHelpMes(i);
     D_00692458[i].visible = 1;
     D_00692458[i].font = 7;
     D_00692458[i].text = text;
@@ -66,7 +66,7 @@ int TOBtlOpenSignWindow(u16 id)
     if (!((t->flags >> 2) & 1)) {
         return 0;
     }
-    func_002170F8(1, base + t->name.parts[0].offset);
+    TOBtlOpenSimpleHelpMes(1, base + t->name.parts[0].offset);
     return 1;
 }
 
@@ -75,25 +75,25 @@ void TOBtlCloseSignWindow(void)
     func_00217180(1);
 }
 
-int func_00217200(int a, int b)
+int TOBtlDrawStdChrNameMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
     TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
-    func_002170F8(0, MsGetRomBtlText(b, 0));
+    TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(b, 0));
     return 7;
 }
 
-int func_00217270(int a, int b)
+int TOBtlDrawGetLimitTypeMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
     TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
     TOBtlSetMacroCommandType(7, 1, 0);
     TOBtlSetMacroCommandValue(7, 1, MsMenuGetText(1, b + 0x1033, 0));
-    func_002170F8(0, MsGetRomBtlText(0x300F, 0));
+    TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x300F, 0));
     return 7;
 }
 
-int func_00217310(int a, int n)
+int TOBtlDrawGetItemMessageWindow(int a, int n)
 {
     u8 *text;
 
@@ -113,11 +113,11 @@ int func_00217310(int a, int n)
     if (n >= 2) {
         text = MsGetRomBtlText(0x3006, 0);
     }
-    func_002170F8(0, text);
+    TOBtlOpenSimpleHelpMes(0, text);
     return 7;
 }
 
-int func_00217400(int a)
+int TOBtlDrawGetMoneyMessageWindow(int a)
 {
     u8 *s;
 
@@ -132,27 +132,27 @@ int func_00217400(int a)
     if (a > 0) {
         s = MsGetRomBtlText(0x3018, 0);
     }
-    func_002170F8(0, s);
+    TOBtlOpenSimpleHelpMes(0, s);
     return 7;
 }
 
-int func_00217498(void)
+int TOBtlDrawFirstStrikePlayerMessageWindow(void)
 {
-    func_002170F8(0, MsGetRomBtlText(0x3002, 0));
+    TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x3002, 0));
     return 7;
 }
 
-int func_002174C8(void)
+int TOBtlDrawFirstStrikeEnemyMessageWindow(void)
 {
-    func_002170F8(0, MsGetRomBtlText(0x3003, 0));
+    TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x3003, 0));
     return 7;
 }
 
 int TOBtlDrawCaptureMonsterMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, func_001BB190(a));
-    func_002170F8(0, MsGetRomBtlText(b, 0));
+    TOBtlSetMacroCommandValue(7, 0, MsGetRamChrName(a));
+    TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(b, 0));
     return 7;
 }
 
@@ -168,7 +168,7 @@ int TOBtlDrawLearningMessageWindow(int a, int b)
     ofs = (int)base + t->name.parts[0].offset;
     TOBtlSetMacroCommandType(7, 1, 0);
     TOBtlSetMacroCommandValue(7, 1, ofs);
-    func_002170F8(0, MsGetRomBtlText(0x300D, 0));
+    TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x300D, 0));
     return 7;
 }
 
@@ -183,7 +183,7 @@ void func_00217610(int w, u8 *x, int px, int py, int align)
     TOOpenMessageWindow(w);
 }
 
-void func_002176B0(int w, u8 *x)
+void TODrawAMES_EVJIMAKU(int w, u8 *x)
 {
     TOInitMessageWindow(w);
     func_0020AEB8(w, 1, 0x2002);
@@ -205,7 +205,7 @@ void TODrawAMES_CENTERMES(int w, u8 *x)
     TOOpenMessageWindow(w);
 }
 
-void func_002177B0(int w, u8 *x)
+void TODrawAMES_EVJIMAKU_ALBHED(int w, u8 *x)
 {
     TOInitMessageWindow(w);
     func_0020AEB8(w, 1, 0x6002);
@@ -221,7 +221,7 @@ void func_00217830(int w, u8 *a, int b, int c)
     TOInitMessageWindow(w);
     func_0020AEB8(w, 10, 0x2000);
     TOSetMessageAuto(w, a, a);
-    func_00205A10(w, 0, 12, 0x200, 12);
+    TOSetMessageArea(w, 0, 12, 0x200, 12);
     TOSetMessageWindowPosition(w, 4, b, c);
     TOSetMessageWindowPriority(w, 4);
     func_0020B6A8(w);
@@ -241,19 +241,19 @@ void func_002178E0(int x, int y, int w, int h, int col)
     s16 mid = w - 0x3C;
     int x2;
 
-    func_001F25D8(&q, x, y, 0x3C, h);
-    func_001F2630(&q, 0, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
-    func_001F2630(&q, 1, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    func_001F2630(&q, 2, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
-    func_001F2630(&q, 3, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
+    TOSetPolyG4A_XYWH(&q, x, y, 0x3C, h);
+    TOSetPolyG4A_RGBA(&q, 0, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
+    TOSetPolyG4A_RGBA(&q, 1, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
+    TOSetPolyG4A_RGBA(&q, 2, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
+    TOSetPolyG4A_RGBA(&q, 3, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
     func_001F26B0(&q);
 
     x2 = x + 0x3C;
-    func_001F25D8(&q, x2, y, mid, h);
-    func_001F2630(&q, 0, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    func_001F2630(&q, 1, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
-    func_001F2630(&q, 2, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    func_001F2630(&q, 3, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
+    TOSetPolyG4A_XYWH(&q, x2, y, mid, h);
+    TOSetPolyG4A_RGBA(&q, 0, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
+    TOSetPolyG4A_RGBA(&q, 1, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
+    TOSetPolyG4A_RGBA(&q, 2, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
+    TOSetPolyG4A_RGBA(&q, 3, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
     func_001F26B0(&q);
 }
 
@@ -302,7 +302,7 @@ void func_00217D50(void)
     s16 i;
 
     func_002EF0D0(str, 0, 4);
-    func_001F1EB8();
+    TOMkpPlainDrawRegs();
     for (i = 0; i < D_00692450; i++) {
         BattleDamageGlyph *e = &D_00692050[i];
         item.f13 = 0;
@@ -335,13 +335,13 @@ void func_00217D50(void)
                 str[0] = (i[D_00692050].code - 0x61) * 2 - 0xB;
             }
         }
-        func_0020E468(str, &glyph);
-        func_001F1F60(&item, &glyph);
+        TOFontGlyphSprite(str, &glyph);
+        TOGlyphAdvance(&item, &glyph);
     }
     D_00692450 = 0;
 }
 
-void func_001F0580(int x, int y, int w, int h, u32 c0, u32 c1, int maxw);
+void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 c0, u32 c1, int maxw);
 
 void TOBtlDrawLimitGauge(int id, int x, int y)
 {
@@ -368,7 +368,7 @@ void TOBtlDrawLimitGauge(int id, int x, int y)
             int w = r1[2];
             double ratio = gcur * (double)w / gmax;
 
-            func_001F0580(r1[0], r1[1], (int)ratio, r1[3], 0x808AF8FF, 0x801777E3, w);
+            TODrawBoxXYWHC2FW(r1[0], r1[1], (int)ratio, r1[3], 0x808AF8FF, 0x801777E3, w);
         }
     }
 }

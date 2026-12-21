@@ -83,7 +83,7 @@ extern char D_0056F7D0[];
 extern u8 D_0031FF50[8][8];
 void SndStartShoutStream(int a, int b, int c);
 
-void func_001D1CE0(u16 *src, u16 *dst, int n);
+void MsSortCommandList(u16 *src, u16 *dst, int n);
 extern char D_0056E958[];
 
 extern char D_0056FBB0[];
@@ -109,10 +109,10 @@ int MsCheckWrongStatus(BattleActionData *act);
 
 int MsGetNextCTB(BtlChr *c, int a, int b, int d);
 extern char D_0056F710[];
-void func_001DBB60(CdReadRequest *req);
+void MsMenuReadTextDone(CdReadRequest *req);
 
 void func_001B96E8(int id, int a, int b);
-void func_001CDB68(BtlChr *c, int a, int b, int d);
+void MsEffectEnd(BtlChr *c, int a, int b, int d);
 void MsEffectCameraCall(int arg, int b);
 extern u8 *D_003173D8;
 

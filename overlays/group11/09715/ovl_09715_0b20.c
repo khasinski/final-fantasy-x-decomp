@@ -66,14 +66,14 @@ void ovl_09715_0bd0(void)
     fn_ovl_39a8(g_ovl_mgr, ctx, 0, 30, 0.003f, 0, 0);
     ctx->fn104 = (void *)ovl_09715_0b20;
     ctx->b126 = 2;
-    g_ovl_w6a14 = func_002B2E10(fn_ovl_0920, 0, 0, 0);
+    g_ovl_w6a14 = op_func_after_ot3d_set(fn_ovl_0920, 0, 0, 0);
 }
 
 void ovl_09715_0c60(P9Vm *scr)
 {
     if (g_ovl_w6a18 == 1) {
         fn_ovl_3e78(g_ovl_mgr);
-        func_002B2F18(g_ovl_w6a14);
+        op_func_after_ot3d_free(g_ovl_w6a14);
         g_ovl_w6a14 = -1;
         scr->state = P9_RUNNING;
     }

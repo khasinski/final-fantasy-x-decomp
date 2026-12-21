@@ -14,7 +14,7 @@
 #undef TODrawMessageWindow
 #undef TODrawMessageWindowForMenu
 
-void func_0020B520(s16 *out);
+void TOSortMessageWindowPriority(s16 *out);
 
 void func_00209460(s32 i)
 {
@@ -36,7 +36,7 @@ void TOSetExeWindowArea(int a)
     }
 }
 
-void func_00209508(MenuSlot *w)
+void TOSnapWindowRect(MenuSlot *w)
 {
     w->progress = 0x1000;
     w->cur[0] = w->target[0];
@@ -45,7 +45,7 @@ void func_00209508(MenuSlot *w)
     w->cur[3] = w->target[3];
 }
 
-MenuSlot *func_00209538(s32 idx)
+MenuSlot *TOGetWindowStructAdrs(s32 idx)
 {
     return D_0066B508[idx];
 }
@@ -107,7 +107,7 @@ int TOGetWindowStatus(int i)
     return D_0066B508[i]->state;
 }
 
-int func_002096D0(int i, int v)
+int TOSetWindowKind(int i, int v)
 {
     MenuSlot *s = D_0066B508[i];
 
@@ -115,7 +115,7 @@ int func_002096D0(int i, int v)
     TOInitWindowCallBack(s);
 }
 
-void func_002096F0(int i, int x, int y, int w, int h)
+void TOSetWindowRect(int i, int x, int y, int w, int h)
 {
     MenuSlot *m = D_0066B508[i];
 
@@ -137,7 +137,7 @@ void func_00209728(s32 i, s32 *x, s32 *y, s32 *w, s32 *h)
     *h = s->height;
 }
 
-void func_00209760(s32 i, u8 a, u8 b, u8 c, u8 d)
+void TOSetWindowRGBA(s32 i, u8 a, u8 b, u8 c, u8 d)
 {
     D_0066B508[i]->color.r = a;
     D_0066B508[i]->color.g = b;
@@ -145,7 +145,7 @@ void func_00209760(s32 i, u8 a, u8 b, u8 c, u8 d)
     D_0066B508[i]->color.a = d;
 }
 
-void func_0020B710(void);
+void TOInitLanguage(void);
 
 void TOInit(void)
 {
@@ -153,10 +153,10 @@ void TOInit(void)
     int lang;
     int i;
 
-    func_0020B710();
+    TOInitLanguage();
     TOMenuMakeSaveFileName();
     TOInitPadData();
-    func_001EF910();
+    TOInitScreen();
     D_0068EEDC = 0;
     D_0068EEE0 = 0;
     p = TODVDFileReadAuto(0x12, 0);
@@ -167,7 +167,7 @@ void TOInit(void)
         TOFTCTransfer(p);
         func_0011D590(p, 2);
     }
-    if (func_0020B850() == 0x11 || func_0020B850() == 0x12) {
+    if (TOGetFFXLang() == 0x11 || TOGetFFXLang() == 0x12) {
         lang = 4;
     } else {
         lang = 0x12;
@@ -177,21 +177,21 @@ void TOInit(void)
     D_0066B58C = TODVDFileReadAuto(lang, 0xF);
     D_0066B588 = TODVDFileReadAuto(lang, 0xE);
     D_0066B598 = TODVDFileReadAuto(lang, 8);
-    func_0020CC20(lang, 6, D_00324140);
+    TODVDFileRead(lang, 6, D_00324140);
     D_003241C0 = D_00324140;
-    func_0020CC20(lang, 5, TOGetFFXToAlbhedTblAdrs());
-    func_0020CC20(lang, 7, D_00323960);
-    func_0020CC20(lang, 0x16, D_00670DA0);
+    TODVDFileRead(lang, 5, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(lang, 7, D_00323960);
+    TODVDFileRead(lang, 0x16, D_00670DA0);
     D_0066B584 = TODVDFileReadAuto(0x12, 0x13);
-    func_0020CC20(0x12, 0x14, D_0066B5A0);
-    func_0020CC20(0x12, 0x15, D_0066BDA0);
-    func_0020DD38();
+    TODVDFileRead(0x12, 0x14, D_0066B5A0);
+    TODVDFileRead(0x12, 0x15, D_0066BDA0);
+    TOSeqClearSlots();
     TkMenuInitSeq();
     TkMenuSetSceneDataAdrs(0, D_0066B5A0);
     TkMenuSetSceneDataAdrs(1, D_0066BDA0);
     TkMenuSetSceneDataAdrs(2, D_00670DA0);
     TOSeqInitParam();
-    func_00206980();
+    MacroDic_Load();
     D_00323910[0] = 0x12;
     D_00323910[1] = 0x50;
     D_00323910[2] = 0;
@@ -211,7 +211,7 @@ void TOInit(void)
     }
     TODapsInit();
     TOMenuInit();
-    func_00214650();
+    TOBtlInit();
     D_00323958 = 0;
 }
 
@@ -237,13 +237,13 @@ void TOReset1(void)
         TOInitMacroCmd(i);
     }
     TOMenuInit();
-    func_00214650();
+    TOBtlInit();
     TODapsInit();
 }
 
-void func_00209B68(void)
+void TOReset2(void)
 {
-    func_0020DD38();
+    TOSeqClearSlots();
     TkMenuInitSeq();
     TkMenuSetSceneDataAdrs(0, D_0066B5A0);
     TkMenuSetSceneDataAdrs(1, D_0066BDA0);
@@ -532,7 +532,7 @@ s32 TOGetInternationalBaseDicType(void) {
     /* DEBT(REG): Merge both dictionary type selections in v1. */
     register s32 var_3 __asm__("$3");
 
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         var_3 = (func_001BD360() == 0) ? 0 : 4;
     } else {
         var_3 = 4;
@@ -570,7 +570,7 @@ void func_0020A818(void) {
 void TOInitMessageWindow(int i)
 {
     func_002EF0D0(D_0068F0A8[i], 0, 0x1C);
-    R4PT(i)->p10 = func_00209538(i);
+    R4PT(i)->p10 = TOGetWindowStructAdrs(i);
     R4PT(i)->p14 = func_002043D0(i);
     R4PT(i)->input = func_002043E8(i);
     func_002EF0D0(R4PT(i)->p10, 0, 0x5C);
@@ -594,7 +594,7 @@ void TOCloseMessageWindow(int i)
     TOCloseMessage(i);
 }
 
-void func_0020A948(int i)
+void TOClearMessageSlot(int i)
 {
     R4PT(i)->p10->active = 0;
     R4PT(i)->p14->w00 = 0;
@@ -604,7 +604,7 @@ void func_0020A948(int i)
     R4PT(i)->input->state = 0;
 }
 
-void func_0020A998(void)
+void TOControlMessageWindow(void)
 {
     int i;
     int r;
@@ -632,8 +632,8 @@ void TODrawMessageWindow(void)
     TOSetAddPkt();
     TOTransTexture();
     TOSetPktBuffAdrs(0x01F00000, 0x100000, 0xF0000);
-    func_001EF940();
-    func_0020B520(area);
+    TOOpenPktbuff();
+    TOSortMessageWindowPriority(area);
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     func_001EFB08();
     for (i = 0; i < 8; i++) {
@@ -652,14 +652,14 @@ void TODrawMessageWindow(void)
     if (D_00323958 != 0) {
         func_001FC3C8(0xA, 0x172);
     }
-    func_001EF978();
+    TOClosePktbuff();
     TODrawKick();
     D_003238D0.pad00[0] = 1;
     TOInitAddPkt();
     func_0020EC88();
 }
 
-void func_0020AC10(void)
+void TOControlMessageWindowForMenu(void)
 {
     int i;
     int r;
@@ -684,8 +684,8 @@ void TODrawMessageWindowForMenu(void)
     int i;
 
     TOSetPktBuffAdrs(0x01F00000, 0x100000, 0xF0000);
-    func_001EF940();
-    func_0020B520(area);
+    TOOpenPktbuff();
+    TOSortMessageWindowPriority(area);
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     func_001EFB08();
     for (i = 0; i < 8; i++) {
@@ -697,7 +697,7 @@ void TODrawMessageWindowForMenu(void)
         }
     }
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    func_001EF978();
+    TOClosePktbuff();
     TODrawKick();
     D_003238D0.pad00[0] = 1;
 }
@@ -728,7 +728,7 @@ void func_0020AE58(void)
 
 void func_0020AEB8(int i, int mode, int v)
 {
-    func_002096D0(i, mode);
+    TOSetWindowKind(i, mode);
     TOSetMessageType(i, v);
 }
 
@@ -783,7 +783,7 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
         h = R4_CLAMP(h, 4, 0x19F);
         y = R4_CLAMP(y, 4, 0x19B - h);
     }
-    func_0020B308(i, x, y, w, h);
+    TOPlaceMessageWindow(i, x, y, w, h);
 }
 
 void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h)
@@ -809,10 +809,10 @@ void TOSetMessageWindowPositionRect(int i, int align, int x, int y, int w, int h
     h = R4_CLAMP(h, 4, 0x19B);
     x = R4_CLAMP(x, 0, 0x1FF - w);
     y = R4_CLAMP(y, 4, 0x19B - h);
-    func_0020B308(i, x, y, w, h);
+    TOPlaceMessageWindow(i, x, y, w, h);
 }
 
-int func_0020B238(int font, u8 *text)
+int TOGetMessageWindowWH(int font, u8 *text)
 {
     s16 size[2];
     int k = R4PT(font)->p10->style;
@@ -825,17 +825,17 @@ int func_0020B238(int font, u8 *text)
     return (y << 16) | x;
 }
 
-void func_0020B308(int id, int x, int y, int w, int h)
+void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
 {
-    func_002096F0(id, x, y, w, h);
+    TOSetWindowRect(id, x, y, w, h);
     if (TOGetMessageWindowMode() == 1) {
-        func_00205A10(id, x, y, w, h);
+        TOSetMessageArea(id, x, y, w, h);
     } else {
         int k = R4PT(id)->p10->style;
         int dx = (s16)D_00323848[k].x;
         int dy = (s16)D_00323848[k].y;
 
-        func_00205A10(id, x + dx, y + dy, w - (dx + (s16)D_00323848[k].w), h - (dy + (s16)D_00323848[k].h));
+        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)D_00323848[k].w), h - (dy + (s16)D_00323848[k].h));
     }
 }
 
@@ -881,7 +881,7 @@ void TOSetMessageWindowPriority(int i, int v)
     D_0068F0A8[i]->w04 = v;
 }
 
-void func_0020B520(s16 *out)
+void TOSortMessageWindowPriority(s16 *out)
 {
     struct {
         s16 id;
@@ -929,7 +929,7 @@ int func_0020B6A8(int i)
     D_0068F0A8[i]->w06 = 1;
 }
 
-void func_0020B6F0(s32 v)
+void TOSetMessageWindowMode(s32 v)
 {
     D_0068EEE0 = v;
 }
@@ -939,11 +939,11 @@ s32 TOGetMessageWindowMode(void)
     return D_0068EEE0;
 }
 
-void func_0020B710(void)
+void TOInitLanguage(void)
 {
     switch (FFXGetLang()) {
     case 0:
-        switch (func_002D9880()) {
+        switch (FFXGetAsiaMode()) {
         case 0:
             D_0068F190 = 0;
             D_0068F194 = 1;
@@ -994,7 +994,7 @@ void func_0020B710(void)
     }
 }
 
-s32 func_0020B850(void)
+s32 TOGetFFXLang(void)
 {
     return D_0068F190;
 }
@@ -1024,7 +1024,7 @@ void *func_0020B8B0(void)
     return D_0066B590;
 }
 
-void *func_0020B8C0(void)
+void *TOGetBtlMenuTexAdrs(void)
 {
     return D_0066B594;
 }
@@ -1079,16 +1079,16 @@ void TOSwapInternationalEnvInit(int a)
 s32 TOSwapInternationalEnvExec(void)
 {
     D_003238B4 = 1;
-    func_0020CC20(D_003238AC, 0xB, func_0020B8B0());
-    func_0020CC20(D_003238AC, 0xA, func_0020B8C0());
-    func_0020CC20(D_003238AC, 0xF, func_0020B8D0());
-    func_0020CC20(D_003238AC, 0xE, func_0020B8E0());
-    func_0020CC20(D_003238AC, 8, func_0020B8F0());
-    func_0020CC20(D_003238AC, 6, D_00324140);
-    func_0020CC20(D_003238AC, 5, TOGetFFXToAlbhedTblAdrs());
-    func_0020CC20(D_003238AC, 7, D_00323960);
-    func_0020DC78(2);
-    func_0020CC20(D_003238AC, 0x16, D_00670DA0);
+    TODVDFileRead(D_003238AC, 0xB, func_0020B8B0());
+    TODVDFileRead(D_003238AC, 0xA, TOGetBtlMenuTexAdrs());
+    TODVDFileRead(D_003238AC, 0xF, func_0020B8D0());
+    TODVDFileRead(D_003238AC, 0xE, func_0020B8E0());
+    TODVDFileRead(D_003238AC, 8, func_0020B8F0());
+    TODVDFileRead(D_003238AC, 6, D_00324140);
+    TODVDFileRead(D_003238AC, 5, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(D_003238AC, 7, D_00323960);
+    TOSeqInitAllScene(2);
+    TODVDFileRead(D_003238AC, 0x16, D_00670DA0);
     TkMenuSetSceneDataAdrs(2, D_00670DA0);
     TOSeqInitParam();
     MsBattleReadData();
@@ -1110,7 +1110,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         *st = 2;
         break;
     case 2:
-        func_0020CD30(D_003238AC, 0xB, func_0020B8B0());
+        TODVDFileStartRead(D_003238AC, 0xB, func_0020B8B0());
         *st = 3;
         break;
     case 3:
@@ -1119,7 +1119,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 4:
-        func_0020CD30(D_003238AC, 0xA, func_0020B8C0());
+        TODVDFileStartRead(D_003238AC, 0xA, TOGetBtlMenuTexAdrs());
         *st = 5;
         break;
     case 5:
@@ -1128,7 +1128,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 6:
-        func_0020CD30(D_003238AC, 0xF, func_0020B8D0());
+        TODVDFileStartRead(D_003238AC, 0xF, func_0020B8D0());
         *st = 7;
         break;
     case 7:
@@ -1137,7 +1137,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 8:
-        func_0020CD30(D_003238AC, 0xE, func_0020B8E0());
+        TODVDFileStartRead(D_003238AC, 0xE, func_0020B8E0());
         *st = 9;
         break;
     case 9:
@@ -1146,7 +1146,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 10:
-        func_0020CD30(D_003238AC, 8, func_0020B8F0());
+        TODVDFileStartRead(D_003238AC, 8, func_0020B8F0());
         *st = 11;
         break;
     case 11:
@@ -1155,7 +1155,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 12:
-        func_0020CD30(D_003238AC, 6, D_00324140);
+        TODVDFileStartRead(D_003238AC, 6, D_00324140);
         *st = 13;
         break;
     case 13:
@@ -1164,7 +1164,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 14:
-        func_0020CD30(D_003238AC, 5, TOGetFFXToAlbhedTblAdrs());
+        TODVDFileStartRead(D_003238AC, 5, TOGetFFXToAlbhedTblAdrs());
         *st = 15;
         break;
     case 15:
@@ -1173,7 +1173,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 16:
-        func_0020CD30(D_003238AC, 7, D_00323960);
+        TODVDFileStartRead(D_003238AC, 7, D_00323960);
         *st = 17;
         break;
     case 17:
@@ -1182,11 +1182,11 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 18:
-        func_0020DC78(2);
+        TOSeqInitAllScene(2);
         *st = 19;
         /* fallthrough */
     case 19:
-        func_0020CD30(D_003238AC, 0x16, D_00670DA0);
+        TODVDFileStartRead(D_003238AC, 0x16, D_00670DA0);
         *st = 20;
         break;
     case 20:
@@ -1280,7 +1280,7 @@ int TOSwapInternationalEnvExecMenu(void)
         *st = 2;
         break;
     case 2:
-        func_0020CD30(D_003238C0, 0xD, (void *)0x1D3EB00);
+        TODVDFileStartRead(D_003238C0, 0xD, (void *)0x1D3EB00);
         *st = 3;
         break;
     case 3:

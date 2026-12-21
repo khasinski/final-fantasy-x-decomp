@@ -39,9 +39,9 @@ void ovl_09470_48e0(Arg48E0 *s0)
     Ch_TextureSetImageBase(s1, -1, s0->w0C >> 6);
     Ch_TextureSetClutBase(s1, -1, s0->w10 >> 6);
     if (s0->w1C != 0) {
-        func_002A7308(s0->w04, s1, s0->w14, 0);
+        op_mdc_all_make_delhide(s0->w04, s1, s0->w14, 0);
     } else {
-        func_002A72F8(s0->w04, s1, s0->w14, 0);
+        op_mdc_all_make(s0->w04, s1, s0->w14, 0);
     }
 }
 

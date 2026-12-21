@@ -9,7 +9,7 @@
 #include "ffx/battle_core_ext.h"
 #undef MsSetWeaponEffectAttribute
 
-s32 func_001CE8E0(void) {
+s32 MsEffectGetLastMagicNum(void) {
     return D_00319308;
 }
 
@@ -29,7 +29,7 @@ int MsGetSummonerNum(int id) {
     return MsGetChr((u8)id)->params.f391;
 }
 
-s8 func_001CE960(void) {
+s8 MsGetAnimaChainOff(void) {
     return D_00319426;
 }
 
@@ -75,9 +75,9 @@ void MsEffectSepClearAll(void) {
     op_oef2_sep_free_all(0xFFFF);
 }
 
-void func_001CEAD8(int a) {
+void MsEffectForceFree(int a) {
     if (a != 0x29F) {
-        func_00297EA0();
+        op_ovl_effect_forced_free();
     } else {
         FlushCache(0);
         ((int (*)(int))FlushCache)(2); /* DEBT(CAST): FlushCache returns int, declared void in funcs.h */
@@ -85,7 +85,7 @@ void func_001CEAD8(int a) {
     }
 }
 
-int func_001CEB28(int mask) {
+int MsEffectCheckTarget(int mask) {
     int n = 0;
     int bits = 0;
     int i;
@@ -100,7 +100,7 @@ int func_001CEB28(int mask) {
     return (n <= 1) ? mask : bits;
 }
 
-int func_001CEBC8(BattleStatusEffect *p, int n) {
+int MsEtEffectNumber(BattleStatusEffect *p, int n) {
     while (p->effectId != 0 || p->alternateId != 0 || p->slot != 0) {
         if (p->effectId != 0xFF) {
             p->slot = n;
@@ -114,10 +114,10 @@ int func_001CEBC8(BattleStatusEffect *p, int n) {
     return n;
 }
 
-void func_001CEC58(void) {
-    int r = func_001CEBC8(D_0031FA18, 0);
-    r = func_001CEBC8(D_0031FA50.timed, r);
-    func_001CEBC8(D_0031FA88, r);
+void MsEtEffectInit(void) {
+    int r = MsEtEffectNumber(D_0031FA18, 0);
+    r = MsEtEffectNumber(D_0031FA50.timed, r);
+    MsEtEffectNumber(D_0031FA88, r);
 }
 
 void MsEtEffectReadInit(void) {
@@ -271,57 +271,57 @@ s32 func_001CF278(int unused0, s32 arg1, s32 arg2)
         if (arg2 & 0x20)
         {
             state0 = 1;
-            func_001CF600(arg1, 0, 0xD);
+            MsSetChrEffectNext(arg1, 0, 0xD);
         }
         if (arg2 & 0x40)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 0xE);
+            MsSetChrEffectNext(arg1, 0, 0xE);
         }
         if (arg2 & 8)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 0x15);
+            MsSetChrEffectNext(arg1, 0, 0x15);
         }
         if (arg2 & 0x10)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 0x4B);
+            MsSetChrEffectNext(arg1, 0, 0x4B);
         }
         if (arg2 & 0x200)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 2);
+            MsSetChrEffectNext(arg1, 0, 2);
         }
         if (arg2 & 0x400)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 3);
+            MsSetChrEffectNext(arg1, 0, 3);
         }
         if (arg2 & 0x800)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 4);
+            MsSetChrEffectNext(arg1, 0, 4);
         }
         if (arg2 & 0x1000)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 5);
+            MsSetChrEffectNext(arg1, 0, 5);
         }
         if (arg2 & 0x2000)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 6);
+            MsSetChrEffectNext(arg1, 0, 6);
         }
         if (arg2 & 0x4000)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 7);
+            MsSetChrEffectNext(arg1, 0, 7);
         }
         if (arg2 & 0x8000)
         {
             state0 += 1;
-            func_001CF600(arg1, 0, 0x49);
+            MsSetChrEffectNext(arg1, 0, 0x49);
         }
     }
     return state0;
@@ -342,15 +342,15 @@ int MsStatusEffectClear(int id) {
     return n;
 }
 
-int func_001CF458(int a, int b, int c, int unused) {
-    if (func_001CF6F8(a, b, 8, c, 1) != 0) {
+int MsSetChrEffect8(int a, int b, int c, int unused) {
+    if (MsSetChrEffect(a, b, 8, c, 1) != 0) {
         MsGetChr(a)->fAD3++;
         return 1;
     }
     return 0;
 }
 
-int func_001CF4B0(int id, int a, int b) {
+int MsSetOwnerEffect7(int id, int a, int b) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->sharedEffectSerial, 7, id);
@@ -362,7 +362,7 @@ int func_001CF4B0(int id, int a, int b) {
     return r;
 }
 
-int func_001CF558(int id, int a, int b) {
+int MsSetOwnerEffect8(int id, int a, int b) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->sharedEffectSerial, 8, id);
@@ -374,7 +374,7 @@ int func_001CF558(int id, int a, int b) {
     return r;
 }
 
-int func_001CF600(int id, int a, int b) {
+int MsSetChrEffectNext(int id, int a, int b) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->fAEA, 14, id);
@@ -386,15 +386,15 @@ int func_001CF600(int id, int a, int b) {
     return r;
 }
 
-int func_001CF6A8(int a, int b) {
-    return func_001CF600(a, 0, b == 0 ? 9 : 10);
+int MsSetStealEffect(int a, int b) {
+    return MsSetChrEffectNext(a, 0, b == 0 ? 9 : 10);
 }
 
-int func_001CF6D0(int a, int b) {
-    return func_001CF600(a, 0, b == 0 ? 0x4C : 0x4D);
+int MsSetStealGillEffect(int a, int b) {
+    return MsSetChrEffectNext(a, 0, b == 0 ? 0x4C : 0x4D);
 }
 
-s32 func_001CF6F8(s32 a, s32 b, s32 c, s32 d, s32 e) {
+s32 MsSetChrEffect(s32 a, s32 b, s32 c, s32 d, s32 e) {
     BtlChr *temp_16;
     struct Oef2Hdr *var_4_2;
     u16 var_4;
@@ -423,7 +423,7 @@ s32 func_001CF6F8(s32 a, s32 b, s32 c, s32 d, s32 e) {
     return 0;
 }
 
-int func_001CF7D8(int id, int on) {
+int MsPauseChrEffect(int id, int on) {
     BtlChr *c = MsGetChr(id);
     Chr *chr = c->chr;
 
@@ -432,20 +432,20 @@ int func_001CF7D8(int id, int on) {
             return 0;
         }
         if (on) {
-            func_002994B8(chr);
+            op_et_bindeff_draw_on(chr);
         } else {
-            func_002994D8(chr);
+            op_et_bindeff_draw_off(chr);
         }
         return 1;
     }
     return 0;
 }
 
-int func_001CF840(int a) {
+int MsPauseChrEffectAll(int a) {
     int sum = 0;
     int i;
     for (i = 0; i < 31; i++) {
-        sum += func_001CF7D8(i, a);
+        sum += MsPauseChrEffect(i, a);
     }
     return sum;
 }
@@ -458,7 +458,7 @@ u8 MsCheckStat(int i) {
     return D_0031FA18[i].flags;
 }
 
-u8 func_001CF8C0(int i) {
+u8 MsCheckStatCount(int i) {
     return D_0031FA50.timed[i].flags;
 }
 
@@ -654,7 +654,7 @@ int MsSetWeaponEffectAttribute(int id, BtlChr *c) {
     return count;
 }
 
-int func_001CFDB0(int unused, BtlChr *c) {
+int MsResetWeaponEffectAttribute(int unused, BtlChr *c) {
     int n = 0;
     int i;
     s32 *p = c->fB50;
@@ -692,7 +692,7 @@ int MsGetColorStatus(int id) {
 void func_001CFE80(int id, int b) {
     void *p = MsGetChrHandle(id);
     if (p != 0) {
-        func_00299360(p, b);
+        op_et_bindeff_send_common_signal(p, b);
     }
 }
 
@@ -714,7 +714,7 @@ int func_001CFEC0(int id) {
             MsRegSEplay(id, a);
         }
         if (b >= 0) {
-            func_001CF558(id, 0, b);
+            MsSetOwnerEffect8(id, 0, b);
         }
     }
     return 0;

@@ -229,7 +229,7 @@ extern int D_00307F2C;
 
 extern u8 D_00313850[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
-void func_001A1460(RcefObj *o);
+void rcefObjClearMode(RcefObj *o);
 
 extern int D_00591EC0;
 
@@ -415,9 +415,9 @@ extern u16 D_00597A1C;
 
 extern u8 D_005661F4;
 
-void func_00175D50(Sys597F00 *s);
+void yiRender_destroy(Sys597F00 *s);
 
-void func_00175D88(Sys597F00 *s);
+void yiRender_resettex(Sys597F00 *s);
 
 void yiRender_resetobj(Sys597F00 *s);
 
@@ -434,7 +434,7 @@ typedef struct S58FE54 { /* DEBT(NAME): named after D_0058FE54; large object, on
     u8 pad_00000[0x10100];
     s32 w10100[1];
     u8 pad_10104[0x2DDC0 - 0x10104];
-    u8 buf2DDC0[0xF000]; /* handed to func_0015ACC0 by func_0015E858 */
+    u8 buf2DDC0[0xF000]; /* handed to AudioDecodeBlocks by MovieViewer_Audio */
     u8 pad_3CDC0[0x503E0 - 0x3CDC0];
     /* Camera data prepared by func_00254730. */
     float m0[16];
@@ -495,7 +495,7 @@ typedef struct S58FE54 { /* DEBT(NAME): named after D_0058FE54; large object, on
     s8 b50764;
     s8 b50765;
     s8 b50766;
-    s8 b50767; /* != 0: mix the stereo halves (func_0015AF10) */
+    s8 b50767; /* != 0: mix the stereo halves (AudioMixHalves) */
     s8 b50768;
     s8 b50769;
     s8 b5076A;
@@ -509,7 +509,7 @@ typedef struct S58FE54 { /* DEBT(NAME): named after D_0058FE54; large object, on
     s8 b50773;
 } S58FE54;
 
-void func_002545E0(S58FE54 *work);
+void set_movie_matrix_sub(S58FE54 *work);
 void func_00254730(float *data, int width, int height, S58FE54 *work);
 
 extern int D_0030D3EC;
@@ -566,8 +566,8 @@ extern char D_0056DE60[]; /* "rcfxGravity.c", source file name handed to the all
 extern int D_00313720;
 
 void func_00188E88(Sys597F00 *s);
-void func_00188E98(Sys597F00 *s);
-void func_00189040(Sys597F00 *s);
+void yiRender_initfog(Sys597F00 *s);
+void yiScreff_draw(Sys597F00 *s);
 void func_00188E40(Sys597F00 *s, int a);
 
 /* Data used by the newly recovered script/debug helpers. */

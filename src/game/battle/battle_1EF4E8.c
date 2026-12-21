@@ -10,7 +10,7 @@ int func_001EF4E8(Actor *a, int *p, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    return *p = func_001B8198(*func_00144158(a), v, 0, 1);
+    return *p = Battle_FirstSelectedActor(*func_00144158(a), v, 0, 1);
 }
 
 int Native_70bc_ChrWaitEffect7_Poll(Actor *ctx, int *p)
@@ -27,7 +27,7 @@ int Native_70d1_ChrGetEffect7Count(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    return MsGetChr(func_001B8198(*func_00144158(a), v, 0, 1))->fAD2;
+    return MsGetChr(Battle_FirstSelectedActor(*func_00144158(a), v, 0, 1))->fAD2;
 }
 
 int Native_7063_WaitEffect8(Actor *ctx)
@@ -44,7 +44,7 @@ int func_001EF618(Actor *a, int *p, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    return *p = func_001B8198(*func_00144158(a), v, 0, 1);
+    return *p = Battle_FirstSelectedActor(*func_00144158(a), v, 0, 1);
 }
 
 int Native_70bd_ChrWaitEffect8_Poll(Actor *ctx, int *p)
@@ -61,7 +61,7 @@ int Native_70d2_ChrGetEffect8Count(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    return MsGetChr(func_001B8198(*func_00144158(a), v, 0, 1))->fAD3;
+    return MsGetChr(Battle_FirstSelectedActor(*func_00144158(a), v, 0, 1))->fAD3;
 }
 
 int Native_7060_StatusEffectCheck(Actor *ctx)
@@ -89,7 +89,7 @@ int Native_70ef_EffectSendSignal(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    func_001CFE80(func_001B8198(*func_00144158(a), y, 0, 1), x);
+    func_001CFE80(Battle_FirstSelectedActor(*func_00144158(a), y, 0, 1), x);
     return 0;
 }
 
@@ -98,7 +98,7 @@ int Native_7104_ComBufAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    return func_001D1FA8(AtelPopStackInteger(a, ctx), y, x);
+    return MsComBufAdd(AtelPopStackInteger(a, ctx), y, x);
 }
 
 int func_001EF878(Actor *ctx)

@@ -7,15 +7,15 @@
 typedef void (*OpTimedHandler)(void *arg0, void *arg1);
 
 /* Registration returns a bank-local ID or -1. A zero count repeats until removal. */
-s32 func_002B2D58(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank);
-s32 func_002B2DF0(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
-s32 func_002B2E10(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
-s32 func_002B2E30(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
-s32 func_002B2E50(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
-void func_002B2E70(u32 id, s32 bank);
-void func_002B2F10(u32 id);
-void func_002B2F18(u32 id);
-void func_002B2F20(u32 id);
+s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank);
+s32 op_func_before_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
+s32 op_func_after_ot3d_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
+s32 op_func_before_wot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
+s32 op_func_final_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count);
+void op_func_ot_free(u32 id, s32 bank);
+void op_func_before_ot_free(u32 id);
+void op_func_after_ot3d_free(u32 id);
+void op_func_before_wot_free(u32 id);
 void func_002B2F28(u32 id);
 
 #endif

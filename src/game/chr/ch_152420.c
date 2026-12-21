@@ -32,7 +32,7 @@ int func_00152490(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00111B50(chr);
+    return Ch_MotionGetFrame(chr);
 }
 
 int Native_5052_ChrAttachDirectOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -48,9 +48,9 @@ int Native_5052_ChrAttachDirectOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         return 0;
     }
     if (id != -1) {
-        func_00107250(c, AtelGetCharHandle(AtelGetBasicWork(id)), v, x, y, z);
+        Ch_BindToElemDirectOfs(c, AtelGetCharHandle(AtelGetBasicWork(id)), v, x, y, z);
     } else {
-        func_00107250(c, 0, 0, x, y, z);
+        Ch_BindToElemDirectOfs(c, 0, 0, x, y, z);
     }
     return 0;
 }
@@ -65,7 +65,7 @@ int Native_5053_ChrGetElemDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00108750(chr, v1);
+    return Ch_ElemGetDirect(chr, v1);
 }
 
 int Native_5054_ChrSetPartHide(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -207,7 +207,7 @@ float func_00152A30(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0.0f;
     }
-    return func_00110280(chr);
+    return Ch_GetSp(chr);
 }
 
 int func_00152A68(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -220,7 +220,7 @@ int func_00152A68(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r1 == 0) {
         return 0;
     }
-    func_001127E0(r1, r2);
+    Ch_MotionSetLoop(r1, r2);
     return 0;
 }
 
@@ -337,7 +337,7 @@ s32 func_00152E30(int a, s32 *b)
 
 int func_00152E38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00104F50(AtelPopStackInteger(a, ctx));
+    Ch_ReadEventMgrpAsync(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -349,7 +349,7 @@ int func_00152E60(Actor *a, int *p, ScriptCtx *ctx)
 
 int func_00152E90(Actor *a, int *p, ScriptCtx *ctx)
 {
-    return func_00104F88(p[0]) == 0;
+    return Ch_ReadEventMgrp(p[0]) == 0;
 }
 
 s32 func_00152EB8(int a, s32 *b)
@@ -373,7 +373,7 @@ int func_00152EC0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int func_00152F20(void)
 {
-    return func_00113480(1) == 0;
+    return Ch_ReadSync(1) == 0;
 }
 
 int func_00152F40(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -386,7 +386,7 @@ int func_00152F40(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00112F10(chr, v1);
+    return Ch_SetKeepFps(chr, v1);
 }
 
 int func_00152FA0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -399,7 +399,7 @@ int func_00152FA0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r1 == 0) {
         return 0;
     }
-    func_0010DC38(r1, r2);
+    Ch_PLightSetEnable(r1, r2);
     return 0;
 }
 
@@ -411,7 +411,7 @@ int func_00153000(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_0010DC40(chr);
+    return Ch_PLightGetEnable(chr);
 }
 
 int func_00153038(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -426,7 +426,7 @@ int func_00153038(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_0010DC48(chr, v2, v1);
+    Ch_PLightSetEnableMask(chr, v2, v1);
     return 0;
 }
 

@@ -6,17 +6,17 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 
-void func_001A43F8(void *particles);
+void rcfxParticleDelete(void *particles);
 
-R2ObjA8 *func_00197CF8(void) {
+R2ObjA8 *rcbgPSimNew(void) {
     R2ObjA8 *p = _rcAlloc(sizeof(R2ObjA8), D_0056DA88, 0x20);
 
     rcbgPSimInit(p);
     return p;
 }
 
-void func_00197D38(R2ObjA8 *sim) {
-    rcbgPSimCreate(sim);
+void rcbgPSimDelete(R2ObjA8 *sim) {
+    rcbgPSimFini(sim);
     func_0018FC10(sim);
 }
 
@@ -25,12 +25,12 @@ void rcbgPSimInit(void *p) {
 
     func_002EF0D0(o, 0, sizeof(*o));
     o->id = 0x20004;
-    o->destroy = func_00197D38;
-    o->update = func_00198690;
+    o->destroy = rcbgPSimDelete;
+    o->update = rcbgPSimProc;
     o->draw = func_00198730;
 }
 
-void rcbgPSimCreate(void *p) {
+void rcbgPSimFini(void *p) {
     R2ObjA8 *sim = p;
     S2Vt *model = sim->model;
     R2Obj1A44 *particles;
@@ -41,7 +41,7 @@ void rcbgPSimCreate(void *p) {
     }
     particles = sim->particles;
     if (particles != 0) {
-        func_001A43F8(particles);
+        rcfxParticleDelete(particles);
         sim->particles = 0;
     }
 }
@@ -56,7 +56,7 @@ extern const PSimStrideTbl D_0056DA98;
 
 void rcbgModelDump(void *dst, void *src, int n, float scale);
 
-void func_00197E10(R2ObjA8 *o, S2Vt *model)
+void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
 {
     Vec4 *pos;
     R2Obj1A44 *part;
@@ -74,17 +74,17 @@ void func_00197E10(R2ObjA8 *o, S2Vt *model)
     Vec4 diff;
 
     o->model = model;
-    part = func_001A43B8();
+    part = rcfxParticleNew();
     o->particles = part;
     hdr = model->data;
-    func_001A4508(part, hdr->vertexCount);
+    rcfxParticleSetCnt(part, hdr->vertexCount);
     pos = o->particles->positions;
     {
-        float sc = func_00195688(model);
+        float sc = rcbgModelGetScale(model);
         RcModelHdr *h = model->data;
         rcbgModelDump(pos, (u8 *)h + h->verticesOffset, hdr->vertexCount, sc);
     }
-    spring = func_001A4A38();
+    spring = rcfxSpringNew();
     tbl = D_0056DA98;
 
     p = rcbgModelGetPrimHeader(model, 0);
@@ -156,7 +156,7 @@ void func_00197E10(R2ObjA8 *o, S2Vt *model)
         }
     }
 
-    func_001A4B60(spring, n_unique);
+    rcfxSpringSetCnt(spring, n_unique);
     pos = o->particles->positions;
     dst = spring->pairs;
     sp_len = spring->rest;
@@ -196,7 +196,7 @@ void rcbgPSimCreateFromOMD(R2ObjA8 *o, int n, float f) {
 
     rcbgModelCreateFromOMD(t, n);
     rcbgModelSetScale(t, f);
-    func_00197E10(o, t);
+    rcbgPSimCreate(o, t);
 }
 
 void func_00198318(void *a) {
@@ -227,7 +227,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     inv = 1.0f / (float)count;
     RC_VEC3_SCALE(center, center, inv);
 
-    func_001A4F20(nail, count);
+    rcfxNailSetCnt(nail, count);
     {
         Vec4 *dst = nail->local;
         for (i = 0; i < count; i++) {
@@ -285,11 +285,11 @@ void rcbgPSimAddGravity(R2ObjA8 *o, float *g)
 void rcbgPSimAddWind(R2ObjA8 *o, const Vec4 *direction, const Vec4 *variation, float windInterval) {
     RcfxWind *p = rcfxWindNew();
 
-    rcfxWindCalc(p, direction, variation, windInterval);
+    rcfxWindSet(p, direction, variation, windInterval);
     rcfxParticleAddForce(o->particles, &p->base);
 }
 
-void func_00198690(R2ObjA8 *o) {
+void rcbgPSimProc(R2ObjA8 *o) {
     S2Vt *part;
     RcModelHdr *d;
     float f;
@@ -299,7 +299,7 @@ void func_00198690(R2ObjA8 *o) {
         o->time += 0.5f;
     }
     part = o->model;
-    f = func_00195688(part);
+    f = rcbgModelGetScale(part);
     d = part->data;
     rcbgModelFToS0((u8 *)d + d->verticesOffset, o->particles->positions, d->vertexCount, f);
     if (o->model->update != 0) {
@@ -313,7 +313,7 @@ void func_00198730(R2ObjA8 *o) {
     }
 }
 
-void func_00198760(void *p, int which, float *v) {
+void rcbgPSimSetPos(void *p, int which, float *v) {
     R2ObjA8 *o = p;
     int done = 0;
 
@@ -345,7 +345,7 @@ void func_00198760(void *p, int which, float *v) {
     }
 }
 
-void func_00198800(R2ObjA8 *o, int which, void *dst) {
+void rcbgPSimGetPos(R2ObjA8 *o, int which, void *dst) {
     if (which == 0) {
         func_002DD0B0(dst, o->anchors[0][3]);
     } else {

@@ -58,7 +58,7 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
     if (e == 0) {
         *out = 0;
     } else {
-        m = func_00267320(ppvMng, e);
+        m = pppCreatePObject(ppvMng, e);
         *out = m;
         if (m == 0) {
             return;
@@ -66,7 +66,7 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
         m->user = base;
     }
     position = SCRIPT_WORK_FIELD(*out, &p->position);
-    func_00282798(position, SLOT_WORK(Vec4, base, ctx, 1));
+    KeVu0CopyVecXYZ(position, SLOT_WORK(Vec4, base, ctx, 1));
     work = SLOT_WORK(ParticleInterpolationWork, base, ctx, 0);
     if (work->previous == 0) {
         work->step = 1.0f / (float)(p->count + 1);
@@ -83,7 +83,7 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
             if (e == 0) {
                 *out = 0;
             } else {
-                m = func_00267320(ppvMng, e);
+                m = pppCreatePObject(ppvMng, e);
                 *out = m;
                 if (m == 0) {
                     return;
@@ -94,13 +94,13 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
             sample = SCRIPT_WORK_FIELD(*out, &p->position);
             remaining -= 1.0f;
             func_002DD068(&offset, &delta, t);
-            func_00282830(sample, &previous, &offset);
+            KeVu0AddVecXYZ(sample, &previous, &offset);
         }
     }
     work->previous = position;
 }
 
-void func_002859B8(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *ctx) {
+void pppKeBornPtCmpl(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *ctx) {
     ScriptWork *out;
 
     if (D_006A3BC4 == 0) {
@@ -121,7 +121,7 @@ int func_00285A18(const Vec4 *v, float *out)
     return particleDirectionAngle(v, out);
 }
 
-float func_00282A58(float x);
+float KeVu0Sqrt(float x);
 extern double D_00574408;
 extern double D_00574410;
 
@@ -147,7 +147,7 @@ void func_00285B98(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
                 __asm__ volatile(".set noat; lui $1, %%hi(D_00574408); ld %0, %%lo(D_00574408)($1); .set at" : "=r"(d));
                 angles[2] = func_002EC2A0(func_002EBF18(scaled, d));
             }
-            v.x = func_00282A58(y * y + x * x);
+            v.x = KeVu0Sqrt(y * y + x * x);
             v.y = -direction->z;
             if (func_00285A18(&v, &out) != 0) {
                 double scaled = func_002ED038(out * 32768.0f);
@@ -192,10 +192,10 @@ void func_00285CF0(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
-        func_00282B88(key->gradient.startColor, key->gradient.endColor, packet->colors, w->value);
+        KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->value);
         func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
         D_006A3BCC = (u8 *)(packet + 1);
-        func_00282E68(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, 1, 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, 1, 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -246,10 +246,10 @@ void func_00285EC8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
-        func_00282B88(key->gradient.startColor, key->gradient.endColor, packet->colors, w->fade.value);
+        KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->fade.value);
         func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
         D_006A3BCC = (u8 *)(packet + 1);
-        func_00282E68(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, 1, 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, 1, 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -289,7 +289,7 @@ void func_00286150(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
         colors = packet->colors;
-        func_00282B88(key->gradient.startColor, key->gradient.endColor, colors, w->value);
+        KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
             FlushCache(0);
             func_002DAC50(image, colors);
@@ -298,7 +298,7 @@ void func_00286150(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
             func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
             D_006A3BCC = (u8 *)(packet + 1);
         }
-        func_00282E68(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -332,7 +332,7 @@ void func_00286368(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)D_006A3BCC;
         colors = packet->colors;
-        func_00282B88(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
+        KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
             FlushCache(0);
             func_002DAC50(image, colors);
@@ -341,7 +341,7 @@ void func_00286368(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
             func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
             D_006A3BCC = (u8 *)(packet + 1);
         }
-        func_00282E68(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
+        KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
     }
 }
 
@@ -482,8 +482,8 @@ void func_00286920(char *base, T6_PrEnt *ctx) {
 
 #include "ppp_refract_vu0.h"
 
-void *func_002B3888(int size);
-void func_002B39C0(int size);
+void *op_spr_alloc(int size);
+void op_spr_free(int size);
 void func_002B2AD8(void *pkt, int qwc, int z, int mode);
 
 void func_00286940(Req6630 *req)
@@ -498,7 +498,7 @@ void func_00286940(Req6630 *req)
     u32 cachePtr;
     int refractMode;
 
-    spr = (u8 *)func_002B3888(0xE0);
+    spr = (u8 *)op_spr_alloc(0xE0);
     if (pts == 0) {
         u8 *omd2 = (u8 *)req->x1C;
         pts = omd2 + *(s32 *)(omd2 + 8);
@@ -587,7 +587,7 @@ void func_00286940(Req6630 *req)
 
     req->x18 = pkt;
     req->x38 = (int)cachePtr;
-    func_002B39C0(0xE0);
+    op_spr_free(0xE0);
 }
 
 /* Two texture-coordinate edges followed by three integer positions. */
@@ -725,7 +725,7 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
         if (arg->tri == 0xFFFF) {
             return;
         }
-        buf = func_002B3888(0x50);
+        buf = op_spr_alloc(0x50);
         q = D_006A3924->res[arg->shape].shape;
         vtx = omdVertices(q);
         q = D_006A3924->res[arg->tri].shape;
@@ -734,7 +734,7 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
             ent = (OmdGT3 *)(p + 1);
             i = p->pc;
             if (p->ptype != OMD_GT3) {
-                func_002B39C0(0x50);
+                op_spr_free(0x50);
                 return;
             }
             p = (OmdPrimH *)(ent + i);
@@ -813,7 +813,7 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
                 }
             }
         } while (p->ptype != -1);
-        func_002B39C0(0x50);
+        op_spr_free(0x50);
     }
     if (arg->shape == 0xFFFF) {
         return;
@@ -1078,7 +1078,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
     T6_LtPt *vtx = omdVertices(mdl);
     T6_LtPt *nrm = (T6_LtPt *)((u8 *)mdl + mdl->na);
     u8 *out = req->out;
-    KeBmpWork *wk = func_002B3888(0x1A0);
+    KeBmpWork *wk = op_spr_alloc(0x1A0);
     OmdGT3L *tri;
     OmdGT3 *fc;
     T6_LtPt *v;
@@ -1115,7 +1115,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
         fc = (OmdGT3 *)(fh + 1);
         n = ph->header.pc;
         if (ph->header.ptype != OMD_GT3L || fh->header.ptype != OMD_GT3) {
-            func_002B39C0(0x1A0);
+            op_spr_free(0x1A0);
             return;
         }
         tex0 = ph->texture.tex0.packed;
@@ -1212,6 +1212,6 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
         D_003730E0 = req->dbg;
     }
     req->out = out;
-    func_002B39C0(0x1A0);
+    op_spr_free(0x1A0);
 }
 

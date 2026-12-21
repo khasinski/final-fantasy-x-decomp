@@ -124,7 +124,7 @@ int func_01B008A8(int eff_id)
 
 int func_01B00918(void)
 {
-    rcefMainProcRunAfter((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&D_00313CB0);
     return 0;
 }
 

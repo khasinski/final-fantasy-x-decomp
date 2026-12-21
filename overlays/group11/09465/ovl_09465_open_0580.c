@@ -28,10 +28,10 @@ void func_01B00580(W3Task *t)
     float base_ang;
     int i;
 
-    if (func_001AF358() == 0x02380000) {
-        func_001A2698(0xB, 0, 0, 1);
+    if (MsGetBattleScene() == 0x02380000) {
+        rcefSetTargets(0xB, 0, 0, 1);
     } else {
-        func_001A2698(0xB, 0, 6, 1);
+        rcefSetTargets(0xB, 0, 6, 1);
     }
     max_ang = 0.0f;
     D_01B01AF4 = D_00313CB0.target_count;

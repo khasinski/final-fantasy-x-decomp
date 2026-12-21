@@ -66,8 +66,8 @@ typedef union ParticleScratch {
 
 extern ParticleScratch D_006EA450;
 
-void func_00297210(OpusPool *obj, struct Oef2Hdr *a);
-void func_002973B8(OpusPool *obj, int a);
+void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a);
+void opu_unit_free_by_id(OpusPool *obj, int a);
 void func_0027F2E8(ParticleFrameCursor *dst, ShapeAnimation **p);
 
 typedef struct R6Wkw0w1C {
@@ -109,7 +109,7 @@ extern char D_00573900[];
 typedef struct R6Ptr0 { void *p0; } R6Ptr0;
 
 
-void func_002607D8(int a, int b);
+void AbmapDrawGridTexture(int a, int b);
 
 typedef struct Oef2SoundRef { int id; int flags; } Oef2SoundRef;
 extern Oef2SoundRef D_006EA550[OEF2_CUE_CAPACITY];

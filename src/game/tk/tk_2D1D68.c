@@ -105,7 +105,7 @@ void (*TkRegistBGThreadFunc(void (*fn)(void)))(void) {
     return old;
 }
 
-void func_002D1FF0(void) {
+void TkWaitSemaBGThread(void) {
     func_002F8420(D_0078AC58[0]);
 }
 
@@ -136,7 +136,7 @@ void func_002D2060(ThreadParam *p) {
     }
 }
 
-void func_002D20D0(void (*handler)(void))
+void TkSetVsyncHandler(void (*handler)(void))
 {
     if (D_0078ACAC != -1) {
         func_002F8E08(2);
@@ -150,11 +150,11 @@ void func_002D20D0(void (*handler)(void))
 }
 
 void func_002D2168(void) {
-    func_002D20D0(func_002D3E78);
+    TkSetVsyncHandler(func_002D3E78);
 }
 
-void func_002D2178(void) {
-    func_002D20D0(0);
+void TkClearVsyncHandler(void) {
+    TkSetVsyncHandler(0);
 }
 
 s32 func_002D2180(void) {
@@ -215,7 +215,7 @@ void func_002D2370(void)
     s32 i;
     s32 j;
 
-    func_002D3F80();
+    TkSyncVDI();
     D_0078ACAC = -1;
     for (j = 0; j >= 0; j--) {
         D_0078AC60[j] = 0;
@@ -238,8 +238,8 @@ void func_002D2370(void)
     }
     func_002D2210();
     func_002D2330();
-    func_002D3FB0();
-    func_002D20D0(func_002D3E78);
+    TkSyncVEI();
+    TkSetVsyncHandler(func_002D3E78);
 }
 
 
@@ -249,7 +249,7 @@ void func_002D24F8(void)
     s32 j;
     s32 tid;
 
-    func_002D3F80();
+    TkSyncVDI();
     for (i = 0; i < 3; i++) {
         tid = func_002D1F18(i);
         func_002F8230(tid);
@@ -262,6 +262,6 @@ void func_002D24F8(void)
         func_002F8230(D_0078AC50[j]);
         func_002F81F0(D_0078AC50[j]);
     }
-    func_002D3FB0();
-    func_002D20D0(0);
+    TkSyncVEI();
+    TkSetVsyncHandler(0);
 }

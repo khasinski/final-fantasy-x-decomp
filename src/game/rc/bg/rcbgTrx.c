@@ -36,24 +36,24 @@ int func_00199E08(W3Pool *p, int idx, int x, int y)
     return pal[pix[dx + v->i24 + (dy + v->i28) * size[0]] * 4 + 3];
 }
 
-W3Img *func_00199ED8(void) {
+W3Img *rcbgTrxNew(void) {
     W3Img *p = _rcAlloc(sizeof(W3Img), D_0056DB60, 0x1C);
 
-    func_00199F40(p);
+    rcbgTrxInit(p);
     return p;
 }
 
-void func_00199F18(W3Item *item)
+void rcbgTrxDelete(W3Item *item)
 {
     W3Img *img = (W3Img *)item;
 
-    func_00199F90(img);
+    rcbgTrxFini(img);
     func_0018FC10(img);
 }
 
-void func_00199F40(W3Img *o) {
+void rcbgTrxInit(W3Img *o) {
     o->item.id = 0x20002;
-    o->item.dtor = func_00199F18;
+    o->item.dtor = rcbgTrxDelete;
     o->item.update = 0;
     o->item.draw = rcbgTrxDraw;
     o->flags = 0;
@@ -66,7 +66,7 @@ void func_00199F40(W3Img *o) {
     o->pendingFrame = -1;
 }
 
-void func_00199F90(W3Img *img)
+void rcbgTrxFini(W3Img *img)
 {
     if (img->flags & 1) {
         if (img->buf != 0) {
@@ -76,13 +76,13 @@ void func_00199F90(W3Img *img)
     }
 }
 
-void func_00199FD8(void *o, short a, short b, short c, short d, short e, short f, short g, int x) {
-    func_0019A078(o, a, b, c, d, e, f, g);
-    func_0019A100(o, c, f, g, x);
+void rcbgTrxSetRegsAlloc(void *o, short a, short b, short c, short d, short e, short f, short g, int x) {
+    rcbgTrxSetRegs(o, a, b, c, d, e, f, g);
+    rcbgTrxAllocEntries(o, c, f, g, x);
 }
 
 /* old-style definition: the shorts arrive promoted to int (callers use the int prototype) */
-void func_0019A078(p, a, b, c, d, e, f, g)
+void rcbgTrxSetRegs(p, a, b, c, d, e, f, g)
     void *p;
     short a, b, c, d, e, f, g;
 {
@@ -93,7 +93,7 @@ void func_0019A078(p, a, b, c, d, e, f, g)
     img->trxreg = (s64)f | (s64)g << 32;
 }
 
-void func_0019A100(void *p, short kind, short w, short h, int n)
+void rcbgTrxAllocEntries(void *p, short kind, short w, short h, int n)
 {
     W3Img *img = p;
 

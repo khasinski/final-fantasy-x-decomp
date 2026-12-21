@@ -281,6 +281,6 @@ int func_01B06A08(int eff_id)
     func_01B06278();
     func_01B05638();
     func_01B05BB8();
-    D_01B0D26C = func_002B2E10(func_01B069D0, 0, 0, 0);
+    D_01B0D26C = op_func_after_ot3d_set(func_01B069D0, 0, 0, 0);
     return 0;
 }

@@ -57,7 +57,7 @@ void func_00258228(u8 mask)
     }
 }
 
-void func_00258278(u8 mask)
+void AbmapFlagConnectedLinks(u8 mask)
 {
     WorkEnt *e = lpamng->ents;
     WorkEnt2 *p;
@@ -75,7 +75,7 @@ void func_00258278(u8 mask)
     }
 }
 
-void func_00258370(u8 mask)
+void AbmapMaskNodeFlags(u8 mask)
 {
     WorkEnt *e = lpamng->ents;
     int n = lpamng->count;
@@ -130,7 +130,7 @@ void func_00258478(u16 val)
 
 /* Relax the cost of each reachable node. A link on the recursion stack
  * cannot be reused until we backtrack. A cheaper route can revisit a node. */
-int func_002584C0(u16 id, u16 dist)
+int AbmapCalcMoveCost(u16 id, u16 dist)
 {
     u16 next_dist = (u16)(D_006A3914 + dist);
     WorkEnt2 **links;
@@ -163,7 +163,7 @@ int func_002584C0(u16 id, u16 dist)
             } else {
                 next_id = e->nodeA;
             }
-            if (func_002584C0(next_id, next_dist) != 0) {
+            if (AbmapCalcMoveCost(next_id, next_dist) != 0) {
                 e->linkFlags &= ~ABM_LINK_REACHABLE;
             }
             e->linkFlags &= ~ABM_LINK_VISITING;
@@ -172,19 +172,19 @@ int func_002584C0(u16 id, u16 dist)
     return 0;
 }
 
-void func_00258618(u16 id, u16 n, int bit)
+void AbmapCalcMoveCosts(u16 id, u16 n, int bit)
 {
     func_00258478(0xFFFF);
     func_002581D8(0xF0);
-    func_00258278(ABM_LINK_BLOCKED);
+    AbmapFlagConnectedLinks(ABM_LINK_BLOCKED);
     D_006A3910 = n * ABM_COST_PER_LEVEL;
     D_006A3918 = 1 << bit;
     D_006A3914 = 0;
-    func_002584C0(id, 0);
+    AbmapCalcMoveCost(id, 0);
 }
 
 /* Walk downhill from cur until *out is the first link from start. */
-u16 func_00258698(u16 start, u16 cur, WorkEnt2 **out)
+u16 AbmapFindNextConnectingNode(u16 start, u16 cur, WorkEnt2 **out)
 {
     u16 other;
     u16 best_id;
@@ -218,27 +218,27 @@ u16 func_00258698(u16 start, u16 cur, WorkEnt2 **out)
 
 void func_00258780(void)
 {
-    func_0025A8D0();
+    AbmapStoreSave();
     func_00258B48();
 }
 
-int func_00257F20(int ch, int idx, int id);
+int AbmapItemEffectAtNode(int ch, int idx, int id);
 int abmap_para_get_special(int action, int nodeIndex, int player);
-void func_00257960(int ch, int idx);
+void abmap_get_panel(int ch, int idx);
 
-void func_002587A0(int ch, int idx, int item)
+void AbmapTryUseItem(int ch, int idx, int item)
 {
     u8 *out;
     AbmSphereParam *p;
 
     if ((lpamng->ents[idx].selectionFlags & 3) != 0) {
-        if (func_00257F20(ch, idx, item) != 0) {
+        if (AbmapItemEffectAtNode(ch, idx, item) != 0) {
             if (MsSaveItemUse(item, -1) == 0) {
                 p = func_00257E18(item, &out);
                 if (p->special != 0) {
                     abmap_para_get_special(p->special, idx, ch);
                 } else {
-                    func_00257960(ch, idx);
+                    abmap_get_panel(ch, idx);
                 }
             }
         }
@@ -266,7 +266,7 @@ void eiAbmParaGet(int a)
     int b5 = 0;
     int b6 = 0;
     int b7 = 0;
-    SphereGridBonuses *dst = func_001E0378(tbl.v[a]);
+    SphereGridBonuses *dst = MsGetAbilityMap(tbl.v[a]);
     SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
 
     for (i = 0; i < 0x400; i++) {
@@ -284,7 +284,7 @@ void eiAbmParaGet(int a)
             if (f & 0x80) b7 += ent->amount;
             if (f & 0x100) s0 += ent->amount;
             if (f & 0x200) s1 += ent->amount;
-            func_001E03A0(tbl.v[a], ent->commandId);
+            MsAbilityMapSetCommand(tbl.v[a], ent->commandId);
         }
     }
     if (s0 > 0xFFFFFFFF) s0 = 0xFFFFFFFF;
@@ -313,14 +313,14 @@ void func_00258B48(void)
 {
     int i;
 
-    func_001E0328();
+    MsInitChrAbilityMap();
     for (i = 0; i < 7; i++) {
         eiAbmParaGet(i);
     }
-    func_001BE878();
+    MsSetSaveParamAll();
 }
 
-float func_00258B88(u16 id, float *out)
+float AbmapGetNodePosRadius(u16 id, float *out)
 {
     if (id != 0xFFFF) {
         WorkEnt *e = &lpamng->ents[id];
@@ -430,7 +430,7 @@ void func_00258C48(float *out, float *p0, float *p1, float *center, float t)
     out[3] = 1.0f;
 }
 
-AbmLinkSample *func_00258EA0(AbmLinkSample *sample, float *v0, float *v1, float r0, float r1, u8 *p)
+AbmLinkSample *AbmapCalcLinkPointsStraight(AbmLinkSample *sample, float *v0, float *v1, float r0, float r1, u8 *p)
 {
     float diff[4];
     int tmp;
@@ -501,7 +501,7 @@ AbmLinkSample *func_00258EA0(AbmLinkSample *sample, float *v0, float *v1, float 
     VU0_OP("vmulq.xyz $vf9, $vf8, Q"); \
     VU0_SQC2(9, 0, p)
 
-AbmLinkSample *func_00258FB8(AbmLinkSample *sample, float *p0, float *p1, float *center, float r0, float r1, u8 *cnt)
+AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float *p1, float *center, float r0, float r1, u8 *cnt)
 {
     float pts[10][2];
     float v0[4];
@@ -654,19 +654,19 @@ AbmLinkSample *func_00259510(WorkEnt2 *l)
     float v1[4];
     float v2[4];
     AbmLinkSample *sample = l->samples;
-    float r0 = func_00258B88(l->nodeA, v0);
-    float r1 = func_00258B88(l->nodeB, v1);
+    float r0 = AbmapGetNodePosRadius(l->nodeA, v0);
+    float r1 = AbmapGetNodePosRadius(l->nodeB, v1);
 
     if (l->centerNode == 0xFFFF) {
-        sample = func_00258EA0(sample, v0, v1, r0, r1, &l->sampleCount);
+        sample = AbmapCalcLinkPointsStraight(sample, v0, v1, r0, r1, &l->sampleCount);
     } else {
-        func_00258B88(l->centerNode, v2);
-        sample = func_00258FB8(sample, v0, v1, v2, r0, r1, &l->sampleCount);
+        AbmapGetNodePosRadius(l->centerNode, v2);
+        sample = AbmapCalcLinkPointsCurved(sample, v0, v1, v2, r0, r1, &l->sampleCount);
     }
     return sample;
 }
 
-void func_002595E8(void)
+void AbmapCalcLinkPoints(void)
 {
     WorkEnt2 *l = lpamng->ents2;
     int n = lpamng->count2;
@@ -683,7 +683,7 @@ void func_002595E8(void)
 void func_00259678(void)
 {
     lpamng->nextSample = (AbmLinkSample *)0x1E52998;
-    func_002595E8();
+    AbmapCalcLinkPoints();
 }
 
 float func_00259698(int a)
@@ -693,12 +693,12 @@ float func_00259698(int a)
     return (v >> 1) + 3.0f;
 }
 
-float func_002596D8(int i)
+float AbmapNodeRadius(int i)
 {
     return func_00259698(lpamng->ents[i].parameterId);
 }
 
-AbmGridPoint *func_00259708(int i, int idx, float f, int a2, int a3, int a4)
+AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
 {
     AbmGridPoint *p = &lpamng->points[i];
     WorkEnt *e = &lpamng->ents[idx];
@@ -710,7 +710,7 @@ AbmGridPoint *func_00259708(int i, int idx, float f, int a2, int a3, int a4)
     p->y = e->y;
     p->w8 = 0;
     p->wC = 1.0f;
-    p->radius = func_002596D8(idx);
+    p->radius = AbmapNodeRadius(idx);
     p->f40 = f;
     p->w20 = a2;
     p->w24 = a3;
@@ -723,7 +723,7 @@ AbmGridPoint *func_00259708(int i, int idx, float f, int a2, int a3, int a4)
             p->name = TOGetSaveChrName(i);
         }
         if (FFXGetLang() == 0 && func_001BD360() == 0) {
-            w = func_00205E78(p->name, 1);
+            w = TOGetTextWidth(p->name, 1);
             if (w < 0x20) {
                 w = 0x20;
             }
@@ -787,7 +787,7 @@ void func_002598C8(AbmGridPoint *h)
     h->labelPadding = w;
 }
 
-AbmGridPoint *func_002599C0(int i)
+AbmGridPoint *AbmapPositionPlyTag(int i)
 {
     AbmGridPoint *p = &lpamng->points[i];
     u32 ang = ((p->placement & 3) << 14) | 0x2000;
@@ -837,7 +837,7 @@ AbmGridPoint *func_002599C0(int i)
 
 
 
-void func_00259BA8(AbmGridPoint *obj, float *out)
+void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
 {
     float v[4];
     float x;
@@ -926,7 +926,7 @@ void func_00259BA8(AbmGridPoint *obj, float *out)
     }
 }
 
-int func_00259DB0(float a, float b, float c, float d) {
+int AbmapRangesOverlap(float a, float b, float c, float d) {
     if (a < c) {
         return c <= b;
     }
@@ -936,7 +936,7 @@ int func_00259DB0(float a, float b, float c, float d) {
     return 1;
 }
 
-int func_00259E08(float *a, float *b)
+int AbmapRectsOverlap(float *a, float *b)
 {
     if (a[0] == 99999997952.0f) {
         return 0;
@@ -944,13 +944,13 @@ int func_00259E08(float *a, float *b)
     if (b[0] == 99999997952.0f) {
         return 0;
     }
-    if (func_00259DB0(a[0], a[2], b[0], b[2]) == 0) {
+    if (AbmapRangesOverlap(a[0], a[2], b[0], b[2]) == 0) {
         return 0;
     }
-    return func_00259DB0(a[1], a[3], b[1], b[3]) != 0;
+    return AbmapRangesOverlap(a[1], a[3], b[1], b[3]) != 0;
 }
 
-void func_00259E98(void)
+void AbmapSpreadPlyTags(void)
 {
     float box[7][4];
     int i;
@@ -960,7 +960,7 @@ void func_00259E98(void)
     {
         for (i = 0; i < 7; i++) {
             lpamng->points[i].placement = 0;
-            func_002599C0(i);
+            AbmapPositionPlyTag(i);
         }
     }
 
@@ -968,13 +968,13 @@ void func_00259E98(void)
     for (i = 0; i < 7; i++) {
         AbmGridPoint *ent = &lpamng->points[idx];
         float *bi = box[i];
-        func_00259BA8(ent, bi);
+        AbmapPlyTagRect(ent, bi);
         while (1) {
             for (j = 0; j < i; j++) {
-                if (func_00259E08(bi, box[j]) != 0) {
+                if (AbmapRectsOverlap(bi, box[j]) != 0) {
                     ent->placement++;
-                    func_002599C0(idx);
-                    func_00259BA8(ent, bi);
+                    AbmapPositionPlyTag(idx);
+                    AbmapPlyTagRect(ent, bi);
                     break;
                 }
             }
@@ -994,10 +994,10 @@ void func_00259E98(void)
         float *bi = box[i];
     retry2:
         for (j = 0; j < 7; j++) {
-            if (i != j && func_00259E08(bi, box[j]) != 0) {
+            if (i != j && AbmapRectsOverlap(bi, box[j]) != 0) {
                 ent->placement++;
-                func_002599C0(idx);
-                func_00259BA8(ent, bi);
+                AbmapPositionPlyTag(idx);
+                AbmapPlyTagRect(ent, bi);
                 if (ent->placement < 7) {
                     goto retry2; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
@@ -1020,7 +1020,7 @@ AbmGridPoint *func_0025A0C8(int i)
     p->y = e->y;
     p->w8 = 0;
     p->wC = 1.0f;
-    p->radius = func_002596D8(p->nodeIndex);
+    p->radius = AbmapNodeRadius(p->nodeIndex);
     return p;
 }
 
@@ -1033,7 +1033,7 @@ void func_0025A158(int id, void *buf)
     vt->f8(0);
 }
 
-void func_0025A1C8(void)
+void AbmapCalcBounds(void)
 {
     AbmMarker *e = lpamng->markers;
     int n = lpamng->markerCount;
@@ -1070,7 +1070,7 @@ void func_0025A1C8(void)
 
 extern char D_005739A8[];
 
-void func_0025A340(void)
+void AbmapCollectNodeLinks(void)
 {
     int i;
     int j;
@@ -1112,7 +1112,7 @@ typedef struct AbmMapHeader {
     u8 pad08[8];
 } AbmMapHeader;
 
-void func_0025A4B0(void)
+void LoadAbmap(void)
 {
     AbmMapHeader *map = (AbmMapHeader *)0x01F00000;
     u8 *src = (u8 *)(map + 1);
@@ -1181,14 +1181,14 @@ void func_0025A4B0(void)
         }
         lpamng->count2 = validLinks;
     }
-    func_0025A340();
-    func_0025A1C8();
+    AbmapCollectNodeLinks();
+    AbmapCalcBounds();
 }
 
 float func_00260D50(void);
-float func_00260B68(void);
+float AbmapZoomScale(void);
 
-void func_0025A730(void)
+void LoadSaveAbmap(void)
 {
     SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
     int i;
@@ -1217,10 +1217,10 @@ void func_0025A730(void)
     lpamng->tiltPreset = save->tiltPreset;
     lpamng->zoomPreset = save->zoomPreset;
     lpamng->rotation[0] = func_00260D50();
-    lpamng->scale[0] = lpamng->scale[1] = func_00260B68();
+    lpamng->scale[0] = lpamng->scale[1] = AbmapZoomScale();
 }
 
-void func_0025A8D0(void)
+void AbmapStoreSave(void)
 {
     SaveSphereGrid *save = (SaveSphereGrid *)MsGetSaveAbilityMap();
     int i;
@@ -1243,7 +1243,7 @@ void func_0025A8D0(void)
     save->zoomPreset = lpamng->zoomPreset;
 }
 
-void func_0025AA20(int a)
+void AbmapSetKindSizes(int a)
 {
     unsigned int i;
     S6Hdr *src;
@@ -1263,7 +1263,7 @@ extern ShapeAnimation D_0033B910;
 extern ShapeAnimation D_0033B8A0;
 extern ShapeAnimation D_0033B830;
 
-void func_0025AAB8(void)
+void AbmapSetupKindShapes(void)
 {
     int i;
     int j;
@@ -1334,7 +1334,7 @@ void func_0025AAB8(void)
     }
 }
 
-void func_0025AD00(void)
+void AbmapLoadOef(void)
 {
     SaveMenu *menu;
 
@@ -1360,21 +1360,21 @@ void func_0025AD00(void)
     }
     D_006A38F8 = (int)D_003F3940;
     op_oef2_set2((char *)D_006A38F8);
-    func_002D02E8((struct Oef2Hdr *)D_006A38F8, 0, 0x23, 0x100);
+    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)D_006A38F8, 0, 0x23, 0x100);
     func_002D05F0(0x100);
-    func_002D02E8((struct Oef2Hdr *)D_006A38F8, 0x24, 1000, 0x100);
+    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)D_006A38F8, 0x24, 1000, 0x100);
     func_002D05F0(0x100);
-    func_002D0698(0x100);
+    op_oef2_tex_clut_ovl_trans(0x100);
     op_oef2_tex_clut_ovl_clear(0x100);
-    func_0025AA20(D_006A38F8);
-    func_0025AAB8();
+    AbmapSetKindSizes(D_006A38F8);
+    AbmapSetupKindShapes();
 }
 
 void func_0025AE38(void)
 {
     D_00327910 = 0;
     op_et_tex_load_triger(0);
-    func_002D09D0(0);
+    op_tex_vdisp_load_triger(0);
     if (D_00327928 == 0) {
         D_00327928 = 1;
         _pppInitData(&D_00327970, &D_003271C0);
@@ -1383,5 +1383,5 @@ void func_0025AE38(void)
 
 void eiAbmTerm(void) {
     op_et_tex_load_triger(1);
-    func_002D09D0(1);
+    op_tex_vdisp_load_triger(1);
 }

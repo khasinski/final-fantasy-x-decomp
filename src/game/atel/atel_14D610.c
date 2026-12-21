@@ -67,32 +67,32 @@ void AtelPs2DebugString(const char *a)
     func_0014D7A8((int)a, 0);
 }
 
-void func_0014D7B8(char *a)
+void AtelPs2DebugString2(char *a)
 {
     func_0014D7A8((int)a, 0x12);
 }
 
-s32 func_0014D7C0(void)
+s32 AtelGetExpandFTCAdrs(void)
 {
     return D_0058F934;
 }
 
-void func_0014D7D0(s32 v)
+void AtelRegistExpandFTCAdrs(s32 v)
 {
     D_0058F934 = v;
 }
 
-float func_0014D7E0(void)
+float AtelGetHalfTurnAngle(void)
 {
     return D_0058F938;
 }
 
-void func_0014D7F0(float v)
+void AtelSetHalfTurnAngle(float v)
 {
     D_0058F938 = v;
 }
 
-void func_0014D800(int a)
+void Atel_JumpToEntrance(int a)
 {
     D_0058F930 = 1;
     D_0058F931 = a;
@@ -103,10 +103,10 @@ void func_0014D800(int a)
 void AtelRecoverPreBgPage(void)
 {
     if (D_0058F931 >= 0) {
-        func_00174A90(D_0058F931);
+        yiSetPreBgPage(D_0058F931);
     }
     if (D_0058F932 >= 0) {
-        func_00174AF8(D_0058F932);
+        yiSetIDPage(D_0058F932);
     }
 }
 
@@ -116,7 +116,7 @@ void func_0014D890(int v)
     D_0058F932 = v;
 }
 
-void func_0014D8A8(void)
+void AtelClearPreBgPage(void)
 {
     D_0058F930 = 0;
     D_0058F931 = -1;
@@ -128,12 +128,12 @@ void func_0014D8C8(void)
     switch (D_0058F930) {
     case 1:
         if (D_0058F931 >= 0) {
-            func_00174A90(D_0058F931);
+            yiSetPreBgPage(D_0058F931);
         }
         break;
     case 2:
         if (D_0058F932 >= 0) {
-            func_00174AF8(D_0058F932);
+            yiSetIDPage(D_0058F932);
         }
         break;
     }

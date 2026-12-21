@@ -16,19 +16,19 @@ void func_00234A30(void)
         TkMn2GetCommonPlate(&D_00693F78, D_00572270, D_00572240, D_00572250, 0xCC, 0xCD);
         D_00693FBC = V5_TkMn2SeqGetNum_int(D_00572288);
     }
-    func_002273A0(D_005722A0, D_00693F90);
-    func_002273A0(D_005722B0, D_00693FA0);
-    func_002273A0(D_005722C0, D_00693FC0);
-    func_00227460(D_005722D0, D_00693F98);
-    func_00227460(D_005722E0, D_00693FB0);
-    func_00227460(D_005722F0, D_00693FA8);
+    TkMn2SeqGetRect(D_005722A0, D_00693F90);
+    TkMn2SeqGetRect(D_005722B0, D_00693FA0);
+    TkMn2SeqGetRect(D_005722C0, D_00693FC0);
+    TkMn2SeqGetPos(D_005722D0, D_00693F98);
+    TkMn2SeqGetPos(D_005722E0, D_00693FB0);
+    TkMn2SeqGetPos(D_005722F0, D_00693FA8);
     D_00693FB4 = TkMn2SeqGetColor(D_00572300);
     D_00693FB8 = TkMn2SeqGetColor(D_00572310);
     D_00693FC8 = TkMn2SeqGetColor(D_00572320);
     D_00693FCC = TkMn2SeqGetColor(D_00572330);
 }
 
-void func_00234B98(MenuConfigItem *o) {
+void MenuConfig_GetSoundMode(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     o->enabled = 1;
@@ -40,7 +40,7 @@ void func_00234B98(MenuConfigItem *o) {
     TkRefreshSoundMode();
 }
 
-void func_00234BD8(MenuConfigItem *o) {
+void MenuConfig_SetSoundMode(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     switch (o->selection) {
@@ -57,7 +57,7 @@ void func_00234BD8(MenuConfigItem *o) {
     TkRefreshSoundMode();
 }
 
-void func_00234C50(MenuConfigItem *o) {
+void MenuConfig_GetBit8(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     o->enabled = 1;
@@ -68,7 +68,7 @@ void func_00234C50(MenuConfigItem *o) {
     }
 }
 
-void func_00234C98(MenuConfigItem *o) {
+void MenuConfig_SetOption1(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
     MenuConfigItem *q = func_00235320(1);
 
@@ -81,7 +81,7 @@ void func_00234C98(MenuConfigItem *o) {
     }
 }
 
-void func_00234D10(MenuConfigItem *o) {
+void MenuConfig_GetBit9(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 8) & 1) {
@@ -96,7 +96,7 @@ void func_00234D10(MenuConfigItem *o) {
     }
 }
 
-void func_00234D78(MenuConfigItem *o) {
+void MenuConfig_SetBit9(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 8) & 1) {
@@ -111,7 +111,7 @@ void func_00234D78(MenuConfigItem *o) {
     }
 }
 
-void func_00234DF0(MenuConfigItem *o) {
+void MenuConfig_GetBit5(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 5) & 1) {
@@ -125,7 +125,7 @@ void func_00234DF0(MenuConfigItem *o) {
     }
 }
 
-void func_00234E58(MenuConfigItem *o) {
+void MenuConfig_SetBit5(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if (o->selection == 0) {
@@ -135,7 +135,7 @@ void func_00234E58(MenuConfigItem *o) {
     }
 }
 
-void func_00234EB0(MenuConfigItem *o) {
+void MenuConfig_GetBit1(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 1) & 1) {
@@ -145,7 +145,7 @@ void func_00234EB0(MenuConfigItem *o) {
     }
 }
 
-void func_00234EF8(MenuConfigItem *o) {
+void MenuConfig_SetBit1(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if (o->selection == 0) {
@@ -155,7 +155,7 @@ void func_00234EF8(MenuConfigItem *o) {
     }
 }
 
-void func_00234F50(MenuConfigItem *o) {
+void MenuConfig_GetBit10(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 10) & 1) {
@@ -165,7 +165,7 @@ void func_00234F50(MenuConfigItem *o) {
     }
 }
 
-void func_00234F98(MenuConfigItem *o) {
+void MenuConfig_SetBit10(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if (o->selection == 0) {
@@ -175,7 +175,7 @@ void func_00234F98(MenuConfigItem *o) {
     }
 }
 
-void func_00234FF0(MenuConfigItem *o) {
+void MenuConfig_GetBit11(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 11) & 1) {
@@ -185,7 +185,7 @@ void func_00234FF0(MenuConfigItem *o) {
     }
 }
 
-void func_00235038(MenuConfigItem *o) {
+void MenuConfig_SetBit11(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if (o->selection == 0) {
@@ -195,7 +195,7 @@ void func_00235038(MenuConfigItem *o) {
     }
 }
 
-void func_00235090(MenuConfigItem *o) {
+void MenuConfig_GetBit6(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 6) & 1) {
@@ -205,7 +205,7 @@ void func_00235090(MenuConfigItem *o) {
     }
 }
 
-void func_002350D8(MenuConfigItem *o) {
+void MenuConfig_SetBit6(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if (o->selection == 0) {
@@ -215,7 +215,7 @@ void func_002350D8(MenuConfigItem *o) {
     }
 }
 
-void func_00235130(MenuConfigItem *o) {
+void MenuConfig_GetVibration(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 4) & 1) {
@@ -231,7 +231,7 @@ void func_00235130(MenuConfigItem *o) {
     }
 }
 
-void func_002351A0(MenuConfigItem *o) {
+void MenuConfig_SetVibration(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if (o->selection == 0) {
@@ -242,7 +242,7 @@ void func_002351A0(MenuConfigItem *o) {
     TkSetControlerActuatorMode();
 }
 
-void func_002351F8(MenuConfigItem *o) {
+void MenuConfig_GetEnglish(MenuConfigItem *o) {
     if (func_001BD360() == 1) {
         o->selection = 0;
     } else {
@@ -250,7 +250,7 @@ void func_002351F8(MenuConfigItem *o) {
     }
 }
 
-void func_00235230(MenuConfigItem *o) {
+void MenuConfig_SetEnglish(MenuConfigItem *o) {
     if (o->selection == 0) {
         MsSetSaveConfigEnglish(1);
     } else {
@@ -258,7 +258,7 @@ void func_00235230(MenuConfigItem *o) {
     }
 }
 
-void func_00235250(MenuConfigItem *o) {
+void MenuConfig_GetHdd(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
 
     if ((p->options.flags >> 13) & 1) {
@@ -279,7 +279,7 @@ void func_00235250(MenuConfigItem *o) {
     }
 }
 
-void func_002352C8(MenuConfigItem *o)
+void MenuConfig_SetHdd(MenuConfigItem *o)
 {
     SaveMenu *p = MsGetSaveMenu();
     int f;
@@ -294,7 +294,7 @@ MenuConfigItem *func_00235320(int i) {
     return D_00693F70[i];
 }
 
-void func_00235338(void)
+void MenuParty_CursorPrev(void)
 {
     do {
         D_00693F68--;
@@ -305,7 +305,7 @@ void func_00235338(void)
     } while (D_00693F70[(s8)D_00693F68]->enabled != 1);
 }
 
-void func_00235390(void)
+void MenuParty_CursorNext(void)
 {
     s32 next;
 
@@ -333,13 +333,13 @@ void TkMenuCtrlConfig(Task *t)
     u32 rep;
     u32 trg;
 
-    func_00220318();
+    TOMenuGetControlPad();
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
     if (func_002D27B8(0, 0) == 0) {
         D_00325F1C = 0;
-        func_00235390();
-        func_00235338();
+        MenuParty_CursorNext();
+        MenuParty_CursorPrev();
     } else {
         D_00325F1C = 1;
     }
@@ -358,10 +358,10 @@ void TkMenuCtrlConfig(Task *t)
         case 3:
             if (rep & 0x1000) {
                 SndSepPlaySimple(0x80000001);
-                func_00235338();
+                MenuParty_CursorPrev();
             } else if (rep & 0x4000) {
                 SndSepPlaySimple(0x80000001);
-                func_00235390();
+                MenuParty_CursorNext();
             } else {
                 if (trg & 0x8000) {
                     MenuConfigItem *r;
@@ -399,7 +399,7 @@ void TkMenuCtrlConfig(Task *t)
             break;
         case 6: {
             Task **p = &D_00693F64;
-            *p = func_002369A0(TkMenuConfigMes(0x22), 0, 0);
+            *p = MenuSubCmd_OpenC(TkMenuConfigMes(0x22), 0, 0);
             TOSwapInternationalEnvInit(func_001BD360());
             *step = 7;
             break;
@@ -433,7 +433,7 @@ void TkMenuCtrlConfig(Task *t)
 
 void func_00235710(int a, int b, int c) { func_002270F8(a, b, c); }
 
-void func_00235718(int x, int y, int idx)
+void MenuConfig_DrawOptionRow(int x, int y, int idx)
 {
     FlagRec box;
     MenuConfigItem *cfg;
@@ -450,7 +450,7 @@ void func_00235718(int x, int y, int idx)
     func_00226F28(&box);
     sx = box.rect[0] + D_00693FB0[0];
     sy = box.rect[1] + D_00693FB0[1];
-    func_00226350(sx, sy, TkMenuConfigMes(cfg->title), 0);
+    TkMn2DrawMesL(sx, sy, TkMenuConfigMes(cfg->title), 0);
     if (idx == (s8)D_00693F68) {
         func_00235710(sx, sy, 0);
     }
@@ -474,7 +474,7 @@ void func_00235718(int x, int y, int idx)
         str = TkMenuConfigMes(msg);
         w = func_00226AD0(str);
         sx -= w / 2;
-        func_00226350(sx, sy, str, dim);
+        TkMn2DrawMesL(sx, sy, str, dim);
         if (i == cfg->selection && cfg->enabled != 0) {
             func_00225BE8(idx, sx, sy, w);
         }
@@ -484,27 +484,27 @@ void func_00235718(int x, int y, int idx)
     }
 }
 
-void func_002359F8(int unused)
+void MenuConfig_DrawRows(int unused)
 {
     int i;
 
     for (i = 0; i < D_00693F6C; i++) {
-        func_00235718(0, 0, i);
+        MenuConfig_DrawOptionRow(0, 0, i);
         ((int (*)(void))graphicUiRemapY2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
     }
 }
 
-void func_00235A60(int a0) {
-    func_002492F0();
-    func_002492F0();
-    func_00225A38();
-    func_00225920();
-    func_002359F8(a0);
+void MenuConfig_Draw(int a0) {
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkVU1SyncPath_thunk();
+    TkMn2DrawInitPacket();
+    MenuConfig_DrawRows(a0);
     func_00225B00();
 }
 
 void func_00235AA8(void) {
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         if (func_002D92C8() == 1) {
             D_00693F6C = 10;
             D_00693F70 = D_00325FB8;
@@ -524,7 +524,7 @@ void func_00235AA8(void) {
     func_00234A30();
 }
 
-void func_00235B48(Task *task) {
+void MenuConfig_Open(Task *task) {
     int i = 0;
 
     D_00693F60 = func_001BD360();
@@ -534,14 +534,14 @@ void func_00235B48(Task *task) {
         MenuConfigItem *record = D_00693F70[i];
         record->initialize(record);
     }
-    func_00227480("scene4");
-    func_00227480("scene17");
+    TkMn2SeqStartScene("scene4");
+    TkMn2SeqStartScene("scene17");
 }
 
 
 void func_00235C08(void) {
-    func_00227490(&D_00572370);
-    func_00227490(&D_00572378);
+    TkMn2SeqStopScene(&D_00572370);
+    TkMn2SeqStopScene(&D_00572378);
 }
 
 void func_00235C30(void) {

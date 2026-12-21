@@ -15,7 +15,7 @@ int Native_1015_FacingWithin(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float f2 = AtelPopStackFloat(a, ctx);
     float f1 = AtelPopStackFloat(a, ctx);
 
-    return func_002D47E8(f1, f2, f3, f4, f5, f6);
+    return Math_FacingWithin(f1, f2, f3, f4, f5, f6);
 }
 
 int Native_1016_InRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -27,7 +27,7 @@ int Native_1016_InRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float b1 = AtelPopStackFloat(a, ctx);
     float c1 = AtelPopStackFloat(a, ctx);
 
-    return func_002D4850(AtelPopStackFloat(a, ctx), c0 - c1, b0 - b1, a0 - a1);
+    return Math_InRadius(AtelPopStackFloat(a, ctx), c0 - c1, b0 - b1, a0 - a1);
 }
 
 float Native_1017_CalcSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -48,7 +48,7 @@ float Native_1018_PolarToVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
 
-    func_002D4D58(AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)), x, y, z);
+    Math_PolarToVector(AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)), x, y, z);
     return 0.0f;
 }
 

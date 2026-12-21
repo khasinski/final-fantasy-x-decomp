@@ -186,10 +186,10 @@ typedef struct OppMarker {
 void func_002B5978(void *, void *, float);
 void opus_chara_root_m_get(void *, void *);
 void opus_get_bone_matrix(void *, void *, int);
-void func_002B5880(void *, void *, void *);
-void func_002B58B0(void *, void *, void *);
+void op_apply_m_w1(void *, void *, void *);
+void op_rtp_w1(void *, void *, void *);
 void func_002B2AD8(void *, s32, s32, s32);
-void func_002B56D8(void *a, void *b, void *c);
+void op_mul_m(void *a, void *b, void *c);
 
 static inline u_long128 oppLineColor(u32 rgba)
 {
@@ -237,18 +237,18 @@ void func_002AF648(ScriptThread *o, OpusPool *b)
         __asm__("" : "+f"(f40) : "r"(chr)); /* DEBT(ORDER): load the character before converting its bone index */
         bone = (int)f40;
     }
-    sc = 10.0f / func_00110AF0(chr);
+    sc = 10.0f / Ch_GetDataScale(chr);
     func_002B5978(pC0, t->params[0].xyz, sc);
     opus_chara_root_m_get(arg0, chr);
     opus_get_bone_matrix(p40, chr, bone);
-    func_002B56D8(arg0, arg0, p40);
+    op_mul_m(arg0, arg0, p40);
     v1p = arg0->translation;
     __asm__("" : "+r"(p90), "+r"(v1p)); /* DEBT(ORDER): prepare scratch addresses before the character lookup */
     *p80 = *(u_long128 *)v1p;
     __asm__(""); /* DEBT(ORDER): copy translation before computing the second endpoint */
-    func_002B5880(p90, arg0, pC0);
+    op_apply_m_w1(p90, arg0, pC0);
     loc = opus_local_get(arg0, t);
-    func_002B56D8(arg0, arg0->m2C0, loc);
+    op_mul_m(arg0, arg0->m2C0, loc);
     line = (OppLinePacket *)s0;
     oppInitDebugLine(line);
     line->color0.packed = oppLineColor(0xF0F0F0F0);
@@ -257,10 +257,10 @@ void func_002AF648(ScriptThread *o, OpusPool *b)
         void *a0;
         __asm__("" : "+r"(a2) : : "memory"); /* DEBT(ORDER): finish the colour store before projecting the first endpoint */
         a0 = &line->position0;
-        func_002B58B0(a0, arg0, a2);
+        op_rtp_w1(a0, arg0, a2);
     }
     line->color1.packed = oppLineColor(0xF00000F0);
-    func_002B58B0(&line->position1, arg0, p90);
+    op_rtp_w1(&line->position1, arg0, p90);
     s0 = (u8 *)(line + 1);
     {
         register OpusPool *bp __asm__("$2") = b_slot; /* DEBT(REG): reload the packet source into v0 */
@@ -282,13 +282,13 @@ void func_002AF828(ScriptThread *o, OpusPool *b)
     ScriptSub *t2 = opus_no_get(b, t, idx2);
     void *loc = opus_local_get(o, t);
 
-    func_002B56D8(o, o->m2C0, loc);
+    op_mul_m(o, o->m2C0, loc);
     line = (OppLinePacket *)s0;
     oppInitDebugLine(line);
     line->color0.packed = oppLineColor(0xF0F0F0F0);
-    func_002B58B0(&line->position0, o, t1->pos);
+    op_rtp_w1(&line->position0, o, t1->pos);
     line->color1.packed = oppLineColor(0xF00000F0);
-    func_002B58B0(&line->position1, o, t2->pos);
+    op_rtp_w1(&line->position1, o, t2->pos);
     s0 = (u8 *)(line + 1);
     func_002B2AD8(b->packetCursor, (s32)(s0 - b->packetCursor) / 16, 0, 0);
     b->packetCursor = s0;
@@ -338,7 +338,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         t3 = r;
         loc = opus_local_get(o, a1);
     }
-    func_002B56D8(o, o->m2C0, loc);
+    op_mul_m(o, o->m2C0, loc);
     s0 = pool->packetCursor;
     line = (OppLinePacket *)s0;
     oppInitDebugLine(line);
@@ -347,11 +347,11 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         line->color0.packed = oppLineColor(0xF0F0F0F0);
         __asm__(""); /* DEBT(ORDER): finish the colour store before loading the endpoint */
         g = targets[0].endpoint;
-        func_002B58B0(&line->position0, o, g->pos);
+        op_rtp_w1(&line->position0, o, g->pos);
         line->color1.packed = oppLineColor(0xF00000F0);
         __asm__(""); /* DEBT(ORDER): finish the colour store before loading the endpoint */
         g = targets[1].endpoint;
-        func_002B58B0(&line->position1, o, g->pos);
+        op_rtp_w1(&line->position1, o, g->pos);
     }
     s0 = (u8 *)(line + 1);
     func_002B2AD8(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
@@ -417,7 +417,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
             marker->color.bytes[8] = col;
             marker->color.signedByte[0] = -0x80;
             marker->color.bytes[12] = col;
-            func_002B58B0(marker->low.bytes, o, pt);
+            op_rtp_w1(marker->low.bytes, o, pt);
             marker->high.packed = marker->low.packed;
             __asm__(""); /* DEBT(ORDER): copy the projected corner before expanding the marker */
             {
@@ -501,7 +501,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
                 marker->color.signedByte[4] = col;
                 marker->color.signedByte[8] = m10;
                 marker->color.signedByte[12] = m10;
-                func_002B58B0(x0, x1, x2);
+                op_rtp_w1(x0, x1, x2);
             }
             marker->high.packed = marker->low.packed;
             __asm__(""); /* DEBT(ORDER): copy the projected corner before expanding the intersection */
@@ -596,8 +596,8 @@ void func_002AFDC0(ScriptThread *o, OpusPool *b)
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
     func_002B5348(p80, p80, sub->params[0].xyz, sub->pos);
     a1 = opus_local_get(o, sub);
-    func_002B56D8(p80, a1, p80);
-    func_002B56D8(pC0, o->m2C0, p80);
+    op_mul_m(p80, a1, p80);
+    op_mul_m(pC0, o->m2C0, p80);
     work = b->slots.workBuffer;
     a1 = (u8 *)req;
     req->specular = 0;
@@ -622,9 +622,9 @@ void func_002AFDC0(ScriptThread *o, OpusPool *b)
 
 
 void func_002B5348(void *, void *, void *, void *);
-void func_002B58B0(void *, void *, void *);
+void op_rtp_w1(void *, void *, void *);
 void func_002B2AD8(void *, s32, s32, s32);
-void func_002B56D8(void *a, void *b, void *c);
+void op_mul_m(void *a, void *b, void *c);
 
 void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
 {
@@ -645,8 +645,8 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
     p100 = &o->scratch.draw;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
     func_002B5348(p80, p80, t->params[0].xyz, t->pos);
-    func_002B56D8(pC0, opus_local_get(arg0, t), p80);
-    func_002B56D8(pC0, o->m2C0, pC0);
+    op_mul_m(pC0, opus_local_get(arg0, t), p80);
+    op_mul_m(pC0, o->m2C0, pC0);
     ret = func_002B0178(p100, arg0, arg1, t, pA8[1]);
     o->scratch.draw.flags |= 0x40;
     func_002B0400(p100, arg0, arg1, t, pA8_1);
@@ -892,7 +892,7 @@ void opp_gline(ScriptThread *arg0, OpusPool *arg1)
     OppLinePacket *line;
     void *loc = opus_local_get(arg0, s1);
 
-    func_002B56D8(arg0, arg0->m2C0, loc);
+    op_mul_m(arg0, arg0->m2C0, loc);
     line = (OppLinePacket *)s0;
     line->tag = 0x5024C00000008001ULL;
     line->regs = 0x4141EULL;
@@ -903,9 +903,9 @@ void opp_gline(ScriptThread *arg0, OpusPool *arg1)
         line->color0.bytes[4] = c3;
     }
     line->color0.packed = oppLineColor(s1->data.draw.color.word);
-    func_002B58B0(&line->position0, arg0, s1->pos);
+    op_rtp_w1(&line->position0, arg0, s1->pos);
     line->color1.packed = oppLineColor(s4->data.draw.color.word);
-    func_002B58B0(&line->position1, arg0, s4->pos);
+    op_rtp_w1(&line->position1, arg0, s4->pos);
     s0 = (u8 *)(line + 1);
     func_002B2AD8(arg1->packetCursor, (s32)(s0 - arg1->packetCursor) / 16, 0, 0);
     arg1->packetCursor = s0;
@@ -929,8 +929,8 @@ void func_002B06B0(ScriptThread *thread, OpusPool *drawPool) {
     draw = &thread->scratch.draw;
     opus_rt_m_chara(actorMatrix, sub->characterId, sub->params[0].w, sub->params[0].xyz, sub->pos, thread->inBattle);
     pool = &thread->pool;
-    func_002B56D8(transform, opus_local_get(thread, sub), actorMatrix);
-    func_002B56D8(transform, cameraMatrix, transform);
+    op_mul_m(transform, opus_local_get(thread, sub), actorMatrix);
+    op_mul_m(transform, cameraMatrix, transform);
     rcefChrDraw(draw, thread, pool, sub, -1);
     model = rcefChrDraw(draw, thread, pool, sub, sub->a8.h);
     draw->baseLevel = 0x80;
@@ -954,8 +954,8 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
-    func_002B56D8(pC0, opus_local_get(arg0, t), p80);
-    func_002B56D8(pC0, o->m2C0, pC0);
+    op_mul_m(pC0, opus_local_get(arg0, t), p80);
+    op_mul_m(pC0, o->m2C0, pC0);
     ret = rcefChrDraw(p100, o, arg1, t, *pA8);
     func_002B0BF0(p100, arg0, arg1, t, pA8);
     arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
@@ -976,8 +976,8 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     __asm__(""); /* DEBT(ORDER): finish the vector copy before clearing its first word */
     o->result.words[0] = 0;
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
-    func_002B56D8(pC0, opus_local_get(arg0, t), p80);
-    func_002B56D8(pC0, o->m2C0, pC0);
+    op_mul_m(pC0, opus_local_get(arg0, t), p80);
+    op_mul_m(pC0, o->m2C0, pC0);
     ret = rcefChrDraw(p100, o, arg1, t, *pA8);
     o->scratch.draw.flags |= 0x40;
     func_002B0DC8(p100, arg0, arg1, t, pA8);

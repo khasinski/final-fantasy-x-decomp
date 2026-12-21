@@ -46,12 +46,12 @@ Cmd16 *Sg_GsGet(void)
     return &D_00580928[D_00580920].cmd;
 }
 
-void func_0011E3C8(void)
+void Sg_GsInc(void)
 {
     D_00580920++;
 }
 
-void func_0011E3E0(s32 a, s32 b, s32 c)
+void Sg_DbColor(s32 a, s32 b, s32 c)
 {
     u8 *p = D_00580934;
 
@@ -64,7 +64,7 @@ void func_0011E3E0(s32 a, s32 b, s32 c)
     }
 }
 
-void func_0011E420(void)
+void Sg_DbLine(void)
 {
     u8 *p = D_00580934;
 
@@ -75,18 +75,18 @@ void func_0011E420(void)
     }
 }
 
-void func_0011E458(void)
+void Sg_DbLineStrip(void)
 {
     u8 *p = D_00580934;
 
     if (ffx_debugmode) {
-        *(s16 *)(p + 2) = 2; /* DEBT(CAST), DEBT(ORDER): see func_0011E420 */
+        *(s16 *)(p + 2) = 2; /* DEBT(CAST), DEBT(ORDER): see Sg_DbLine */
         *(s16 *)p = 1;
         D_00580934 += 4;
     }
 }
 
-void func_0011E490(float *v)
+void Sg_DbVertex(float *v)
 {
     s32 *p = (s32 *)D_00580934;
 
@@ -99,12 +99,12 @@ void func_0011E490(float *v)
     }
 }
 
-void func_0011E4D8(s32 a, s32 b)
+void Sg_Db2DVertex(s32 a, s32 b)
 {
     u8 *p = D_00580934;
 
     if (ffx_debugmode) {
-        *(s16 *)p = 4; /* DEBT(CAST): see func_0011E420 */
+        *(s16 *)p = 4; /* DEBT(CAST): see Sg_DbLine */
         *(s16 *)(p + 2) = a;
         *(s16 *)(p + 4) = b;
         D_00580934 += 8;
@@ -116,24 +116,24 @@ void func_0011E510(s32 x, s32 y, s32 width, s32 height)
     s32 right;
     s32 bottom;
 
-    func_0011E458();
+    Sg_DbLineStrip();
     right = x + width;
-    func_0011E4D8(x, y);
+    Sg_Db2DVertex(x, y);
     bottom = y + height;
-    func_0011E4D8(right, y);
-    func_0011E4D8(right, bottom);
-    func_0011E4D8(x, bottom);
-    func_0011E4D8(x, y);
+    Sg_Db2DVertex(right, y);
+    Sg_Db2DVertex(right, bottom);
+    Sg_Db2DVertex(x, bottom);
+    Sg_Db2DVertex(x, y);
 }
 
 void func_0011E598(s32 left, s32 top, s32 right, s32 bottom)
 {
-    func_0011E458();
-    func_0011E4D8(left, top);
-    func_0011E4D8(right, top);
-    func_0011E4D8(right, bottom);
-    func_0011E4D8(left, bottom);
-    func_0011E4D8(left, top);
+    Sg_DbLineStrip();
+    Sg_Db2DVertex(left, top);
+    Sg_Db2DVertex(right, top);
+    Sg_Db2DVertex(right, bottom);
+    Sg_Db2DVertex(left, bottom);
+    Sg_Db2DVertex(left, top);
 }
 
 extern float D_00580938[];
@@ -142,13 +142,13 @@ extern char D_00569D58[];
 extern char D_00569D60[];
 extern char D_00569D70[];
 extern void *D_005809A4;
-void func_001031F8(void);
+void Ch_MemMoveSetTrigger(void);
 void func_00122CC8(char *, int);
 void Sg_MapInit(void);
 void Sg_GsXYZF2L(int arg0, int arg1, int arg2);
 
 
-void func_0011E618(void)
+void Sg_DbInitTables(void)
 {
     int i;
     float a;
@@ -160,102 +160,102 @@ void func_0011E618(void)
     }
 }
 
-void func_0011E6C0(float *v, float r)
+void Sg_DbNull(float *v, float r)
 {
     float p[4];
 
-    func_0011E420();
+    Sg_DbLine();
     p[0] = v[0] - r;
     p[1] = v[1];
     p[2] = v[2];
-    func_0011E490(p);
+    Sg_DbVertex(p);
     p[0] = v[0] + r;
-    func_0011E490(p);
+    Sg_DbVertex(p);
     p[1] = v[1] - r;
     p[0] = v[0];
-    func_0011E490(p);
+    Sg_DbVertex(p);
     p[1] = v[1] + r;
-    func_0011E490(p);
+    Sg_DbVertex(p);
     p[2] = v[2] - r;
     p[1] = v[1];
-    func_0011E490(p);
+    Sg_DbVertex(p);
     p[2] = v[2] + r;
-    func_0011E490(p);
+    Sg_DbVertex(p);
 }
 
-void func_0011E788(float *v, float r)
+void Sg_DbCircle(float *v, float r)
 {
     int i;
     float p[4];
 
-    func_0011E458();
+    Sg_DbLineStrip();
     for (i = 0; i < 13; i++) {
         p[0] = v[0] + D_00580938[i] * r;
         p[2] = v[2] + D_00580970[i] * r;
         p[1] = v[1];
-        func_0011E490(p);
+        Sg_DbVertex(p);
     }
 }
 
-void func_0011E830(float *v, float r)
+void Sg_DbCircleXY(float *v, float r)
 {
     int i;
     float p[4];
 
-    func_0011E458();
+    Sg_DbLineStrip();
     for (i = 0; i < 13; i++) {
         p[0] = v[0] + D_00580938[i] * r;
         p[1] = v[1] + D_00580970[i] * r;
         p[2] = v[2];
-        func_0011E490(p);
+        Sg_DbVertex(p);
     }
 }
 
-void func_0011E8D8(float *v, float r)
+void Sg_DbCircleYZ(float *v, float r)
 {
     int i;
     float p[4];
 
-    func_0011E458();
+    Sg_DbLineStrip();
     for (i = 0; i < 13; i++) {
         p[1] = v[1] + D_00580938[i] * r;
         p[2] = v[2] + D_00580970[i] * r;
         p[0] = v[0];
-        func_0011E490(p);
+        Sg_DbVertex(p);
     }
 }
 
-void func_0011E980(float *v, float r)
+void Sg_DbSphere(float *v, float r)
 {
     float p[4];
     float r2;
     float h;
     float nr;
 
-    func_0011E788(v, r);
-    func_0011E830(v, r);
-    func_0011E8D8(v, r);
+    Sg_DbCircle(v, r);
+    Sg_DbCircleXY(v, r);
+    Sg_DbCircleYZ(v, r);
     r2 = r * r;
     h = r * 0.5f;
     nr = sqrtf((r2 * r2 - r2 * (h * h)) / r2);
     p[0] = v[0];
     p[1] = v[1] - h;
     p[2] = v[2];
-    func_0011E788(p, nr);
+    Sg_DbCircle(p, nr);
     p[1] = v[1] + h;
-    func_0011E788(p, nr);
+    Sg_DbCircle(p, nr);
 }
 
-void func_0011EA68(s32 f)
+void Sg_DbColor8(s32 f)
 {
-    func_0011E3E0((f & 2) ? 0xFF : 0, (f & 4) ? 0xFF : 0, (f & 1) ? 0xFF : 0);
+    Sg_DbColor((f & 2) ? 0xFF : 0, (f & 4) ? 0xFF : 0, (f & 1) ? 0xFF : 0);
 }
 
-void func_0011EA98(void)
+void Sg_DbInitAll(void)
 {
     if (ffx_debugmode) {
         D_00580930 = D_00580934 = func_0011D420(0x10000, 6, D_00569D50, 0x209);
-        func_0011E618();
+        Sg_DbInitTables();
     }
 }
 
@@ -274,7 +274,7 @@ void Sg_DbDraw(void)
         *p = 0;
         Sg_GsSetPacket(Sg_PacketGetPtr());
         Sg_GsStart();
-        func_0011DF70(1, 1, 0, 0, 0, 0, 0, 0);
+        Sg_GsTEST(1, 1, 0, 0, 0, 0, 0, 0);
         p = D_00580930;
         while (*p != 0) {
             switch (*p) {
@@ -283,7 +283,7 @@ void Sg_DbDraw(void)
                 p += 4;
                 break;
             case 2:
-                func_0011D998(p[1], p[2], p[3], 0x80);
+                Sg_GsRGBAQ(p[1], p[2], p[3], 0x80);
                 p += 4;
                 break;
             case 4:
@@ -317,7 +317,7 @@ int Sg_Test(int cmd)
         break;
     case 3:
         func_0011D590(D_005809A4, 6);
-        func_001031F8();
+        Ch_MemMoveSetTrigger();
         break;
     case 0:
         func_00122CC8(D_00569D60, 0);

@@ -1,18 +1,18 @@
 /* tu_136 0x18aa10-0x18b680: low; ~yiClutAlloc (config/tu_map.tsv) */
-#define func_0018AAC8 _hdr_func_0018AAC8
+#define yiClutAlloc_get256 _hdr_yiClutAlloc_get256
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/yi_snd_req.h"
-#undef func_0018AAC8
+#undef yiClutAlloc_get256
 
 extern s32 D_0065FD1C;
 extern s32 D_0065FD20;
 extern u32 D_0065FD24;
 extern u32 D_0065FD2C;
 
-void func_0018AA10(int mode)
+void yiClutAlloc_init(int mode)
 {
     switch (mode) {
     case 2:
@@ -32,7 +32,7 @@ void func_0018AA10(int mode)
     D_0065FD2C = 0;
 }
 
-int func_0018AAB8(void) {
+int yiClutAlloc_get256idx(void) {
     return D_0065FD28;
 }
 
@@ -40,7 +40,7 @@ extern s32 D_00312EA0[4];
 extern s32 D_00312EB0[4];
 
 /* next CLUT address in VRAM words / 64; q3.h declares the slot counter D_0065FD28 as int, it is compared unsigned */
-s32 func_0018AAC8(s32 mode) {
+s32 yiClutAlloc_get256(s32 mode) {
     s32 *ofs;
     s32 addr;
 
@@ -352,7 +352,7 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
     o->copyQwc = o->packetQwc;
 }
 
-void func_0018B558(R2Sys460 *o, R2Quad *src, int idx) {
+void yiClutAlloc_copy256(R2Sys460 *o, R2Quad *src, int idx) {
     R2Quad *d = o->rec[idx].q;
     int i;
 
@@ -364,7 +364,7 @@ void func_0018B558(R2Sys460 *o, R2Quad *src, int idx) {
     }
 }
 
-void func_0018B5A8(R2Sys460 *o, R2Quad *src, int idx, int sub) {
+void yiClutAlloc_copy16(R2Sys460 *o, R2Quad *src, int idx, int sub) {
     R2Quad *d = &o->rec[idx].q[(sub / 2) * 8 + (sub % 2) * 2];
 
     d->a = src->a;

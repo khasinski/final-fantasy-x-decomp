@@ -5,8 +5,8 @@
 #include "ffx/text.h"
 
 extern s32 D_0069BCEC;
-/* DEBT(TYPE): func_00249AA8 calls it without setting $a0, so the caller sees no prototype */
-int func_0024AE38();
+/* DEBT(TYPE): TkMenuMainOpenOption calls it without setting $a0, so the caller sees no prototype */
+int TkMenuMainGetOptionMenu();
 extern s32 D_0069BCE8;
 
 extern u8 D_0069A690[99];
@@ -16,20 +16,20 @@ extern char D_00326E50[], D_00326E60[], D_00326E70[], D_00326E80[], D_00326E90[]
 extern char D_00326EB0[], D_00326EC0[], D_00326ED0[], D_00326EE0[], D_00326F58[];
 extern s32 D_003263E0;
 void TkMenuSetHelpMessage(u8 *a);
-void func_00232398(void);
-u16 func_00220318(void);
+void MenuKaizou_OpenWindow(void);
+u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadRep(void);
 u16 TOMenuGetControlPadTrg(void);
 
 extern s32 D_0069BD00[2];
 extern s32 D_0032643C;
 extern char D_00573240[], D_00573248[], D_00573250[], D_00573258[], D_00573260[], D_00573268[];
-void func_0020DC20(int a);
+void TOSeqInitScene(int a);
 
-void func_0022B598(Task *o);
+void MenuStatus_WindowDraw(Task *o);
 
 Task *TOMenuGetYesNoWindow(void);
-int func_00236228(Task *t);
+int TkMenuGetYesNoWindowHeight(Task *t);
 void TOMenuCloseYesNoWindow(void);
 extern char D_00694000[];
 extern s16 D_003260C2;
@@ -37,11 +37,11 @@ extern s16 D_003260C2;
 extern s16 D_0069BE72;
 extern s32 D_00693FF8;
 int func_0020CDB8(void);
-void func_0020CD30(int group, int id, void *buffer);
+void TODVDFileStartRead(int group, int id, void *buffer);
 Task *func_00224608(void);
-int func_00224910(void);
-void func_00224920(int a);
-void func_00224698(void);
+int TkMenuWorldMapWindowWord64(void);
+void TkMenuWorldMapWindowSetWord68(int a);
+void MenuWorldMap_CloseWindow(void);
 extern char D_005712E0[];
 
 /* 8-byte rows (4 x u16) copied by func_00227FD8 */
@@ -51,12 +51,12 @@ SaveEquipment *TkSetLegendAbility(int id);
 int TkCdReadSync(int v);
 void TkCdReadNB(int group, int file, void *dest);
 void TOMenuAtelStart(void);
-void func_002369F0(void);
+void TkMenuRefreshSubCmdHelp(void);
 int TOMenuGetFirstReadEndFlag(void);
 int TkMenuGetSummonListMax(void);
-void func_00242B18(void);
-void func_00242AE0(void);
-void func_00225500(int a, s32 *b, s32 *c, s32 *d, s32 *e);
+void TkMenuSetPrevSummon(void);
+void TkMenuSetNextSummon(void);
+void Menu_CursorEase(int a, s32 *b, s32 *c, s32 *d, s32 *e);
 
 void TkMn2CalcStatusBGRatio(void);
 void TMn2SetStatusBGDiff(int v);
@@ -66,7 +66,7 @@ Task *TkMenuOpenStatusPageWindow(int a0, int idx, int a2, int a3);
 extern s32 D_00325F1C;
 extern s32 D_00693F60;
 extern Task *D_00693F64;
-void func_00235390(void);
+void MenuParty_CursorNext(void);
 int TOSwapInternationalEnvExecNonBlock(void);
 void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
@@ -83,25 +83,25 @@ extern s16 D_0032422A;
 extern s16 D_0032422C;
 extern s16 D_0032422E;
 extern char D_00571280[];
-u16 func_00125D60(int a);
+u16 Math_SinLookup(int a);
 void TODrawMenuPlateXYWC2_Rfix(int a, int b, int c, int d, int e, int f, int g);
 void TOMkpShapeXY(int a, int b, int c);
-int func_00221128(int a);
-void func_001FE298(int a, int b, int c, int d, int e, int f, int g);
-void func_001F5E80(int a, int b, int c, int d);
-int func_00221108(int a);
+int BtlEnd_GetResult(int a);
+void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
+void TOMkpValueFontMClutRight(int a, int b, int c, int d);
+int BtlEnd_GetSP(int a);
 void func_001F64F8(char *a, int b, int c, int d);
 
 #include "ffx/menu_sound.h"
 
 #define SYS_TBL2 ((u16 *)0x1D56F00)
 
-int func_00242818(void);
+int TkMenuGetPlayerListMax(void);
 extern u8 D_0069BE6C;
 extern u16 D_0069BE68;
 extern u8 D_0069BE70[];
 
-int func_00242940(void);
+int TkMenuGetCurrentSummon(void);
 int func_002429D0(void);
 void TkMenuFlushSummonCommand(int a);
 extern char D_00571B18[];

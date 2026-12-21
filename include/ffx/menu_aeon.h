@@ -13,7 +13,7 @@ int func_002249B8(SaveEquipment *equipment);
 #define SYS_TBL ((SysEntry *)0x1D57300)
 #endif
 
-extern SgDBuffDc *D_00692CF0; /* draw environment from Sg_GetDBuffDC (func_0021FF58) */
+extern SgDBuffDc *D_00692CF0; /* draw environment from Sg_GetDBuffDC (TOInitMenuGraph) */
 extern s32 D_00693030;
 extern int D_00693AB0;
 extern ExcelTable *D_00694090;
@@ -62,10 +62,10 @@ extern int D_00693FF4;
 extern s16 D_00693A74;
 extern s16 D_00693A76;
 extern s16 D_0069BCE4;
-int func_002381F0(SaveEquipment *w);
+int MenuShop_WeaponPrice(SaveEquipment *w);
 extern int TODapsPrintf();
 void TODapsSetPos(int x, int y);
-s32 func_0014B0A0(void);
+s32 Get_g_AtelShopRatio(void);
 
 /* DEBT(NAME): two floats, the second one is an angle kept in [-pi, pi] */
 typedef struct R5Ang { float f0; float ang; } R5Ang;
@@ -133,18 +133,18 @@ extern s32 D_00693334;
 extern s32 D_0069333C;
 extern s32 D_00693328;
 extern u16 *D_003257B4;
-extern void func_0022F3A8();
-extern void func_0022F918();
+extern void MenuSummon_CmdWindowCtrl();
+extern void MenuSummon_WindowDraw();
 extern int func_0022F9E8(Task *window, int index, int action);
 extern void TOMenuDrawWorldMapWindow();
-extern void func_0022ACF8();
-extern void func_00231840();
-extern void func_00232180();
+extern void MenuStatus_DrawMainWindow();
+extern void UpdateGearCustomizationMenuState();
+extern void MenuKaizou_Draw();
 extern void func_00232350(Task *window);
-extern void func_00238440();
-extern void func_00238718();
-extern void func_0023B1C0();
-extern void func_0023B4C8();
+extern void MenuWShop_StockWindowCtrl();
+extern void MenuWShop_DrawBuyList();
+extern void MenuWShop_BuyWindowCtrl();
+extern void MenuWShop_BuyListDraw();
 extern void func_0023BD68(Task *window);
 extern void func_00243800(Task *window);
 extern void func_00243880(Task *window);
@@ -159,9 +159,9 @@ extern ShopCount D_00693FF0;
 extern ShopCount D_00694114;
 extern Task *D_0069BB88;
 
-void func_0022BBC8(void);
+void TkMenuEquip_DrawCursor(void);
 /* DEBT(TYPE): this caller retains the legacy implicit-int declaration view. */
-#define CALL_func_0022BBC8_INT ((int (*)(void))func_0022BBC8)
+#define CALL_TkMenuEquip_DrawCursor_INT ((int (*)(void))TkMenuEquip_DrawCursor)
 
 
 /* Active-character cursor vertices and colors. */
@@ -187,6 +187,6 @@ extern float D_00692AD0[4][4], D_00692B10[4][4], D_00692B50[4][4];
 extern int D_00692B90[4], D_00692BA0[4], D_00692BB0[4];
 extern void MsGetChrHeadPos(int character, float *position);
 extern float func_001AC458(void *screen, void *matrix, void *vertex, int mode);
-extern void func_001FAC60(int x0, int y0, int x1, int y1, int x2, int y2, u32 color0, u32 color1);
+extern void TOMkpActiveChrCursor(int x0, int y0, int x1, int y1, int x2, int y2, u32 color0, u32 color1);
 
 #endif

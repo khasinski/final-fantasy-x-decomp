@@ -10,7 +10,7 @@
 void func_0012CE80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     op->args.v0 = AtelPopStackInteger(a, ctx);
-    func_0014AA00();
+    AtelAllClearEffectFlag();
     func_00138BF8(1);
     AtelGetCurCtrlWork();
 }
@@ -59,7 +59,7 @@ s32 func_0012CF48(void)
 }
 
 int func_0012CFA0(Actor *a) {
-    return func_0014A498(a->id);
+    return Atel_EffectEndPoll(a->id);
 }
 
 int func_0012CFC0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -85,12 +85,12 @@ int func_0012CFF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         SndSepPlaySimple(v);
     } else {
         flag = 0;
-        b28 = func_00124828()->effectMode;
+        b28 = TkGetSaveEventAddress()->effectMode;
         i = 0;
-        n = func_00138E90(a->blob);
+        n = Atel_BinTableCount(a->blob);
         for (; i < n; i++) {
-            int x = func_00138ED8(a->blob, i);
-            int y = func_00138F30(a->blob, i);
+            int x = Atel_BinTableEntryA(a->blob, i);
+            int y = Atel_BinTableEntryB(a->blob, i);
             if (x == v) {
                 flag = y;
                 break;
@@ -107,7 +107,7 @@ int func_0012CFF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-void func_002D7B80(int a, int b, int c);
+void SndSepPanTranslate(int a, int b, int c);
 
 int func_0012D0E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
@@ -123,12 +123,12 @@ int func_0012D0E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         SndSepPlay(v, pan, vol);
     } else {
         flag = 0;
-        b28 = func_00124828()->effectMode;
+        b28 = TkGetSaveEventAddress()->effectMode;
         i = 0;
-        n = func_00138E90(a->blob);
+        n = Atel_BinTableCount(a->blob);
         for (; i < n; i++) {
-            int x = func_00138ED8(a->blob, i);
-            int y = func_00138F30(a->blob, i);
+            int x = Atel_BinTableEntryA(a->blob, i);
+            int y = Atel_BinTableEntryB(a->blob, i);
             if (x == v) {
                 flag = y;
                 break;
@@ -139,7 +139,7 @@ int func_0012D0E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         }
         if ((flag & 0x40) == 0) {
             SndSepVolumeTranslate(v, 0xC, vol);
-            func_002D7B80(v, 0xC, pan);
+            SndSepPanTranslate(v, 0xC, pan);
         }
     }
     return v;
@@ -184,7 +184,7 @@ int func_0012D3E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002D7B80(z, y, x);
+    SndSepPanTranslate(z, y, x);
     return x;
 }
 

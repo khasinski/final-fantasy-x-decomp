@@ -28,7 +28,7 @@ void func_01B07D40(register P6FadeArg *arg)
         : "memory"
     );
     func_00173650(arg->obj->originalColor);
-    func_00173720(one);
+    yiSetColorScale(one);
     func_00173A90(4);
     func_00173A70(1);
     func_00173A38(amb);

@@ -36,6 +36,6 @@ int func_00153198(void) {
 
 int func_001531A0(Actor *a, int *p, ScriptCtx *ctx)
 {
-    func_00104FC0(p[0]);
+    Chr_LoadMotionGroup(p[0]);
     return 0;
 }

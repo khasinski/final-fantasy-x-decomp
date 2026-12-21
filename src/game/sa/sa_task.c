@@ -29,7 +29,7 @@ void func_00171648(s32 on)
     }
 }
 
-SaTask *func_00171680(int n, SaTaskEntry entry, int arg, int priority)
+SaTask *task_create_in_group(int n, SaTaskEntry entry, int arg, int priority)
 {
     SaTask *ret;
     s32 savedScheduler = D_0057CB98;
@@ -40,53 +40,53 @@ SaTask *func_00171680(int n, SaTaskEntry entry, int arg, int priority)
     D_0057CB98 = ctx->scheduler.address;
     D_0057CBA8 = ctx->queues.address;
     D_0057CBA0 = ctx->capacity;
-    ret = func_00171004(entry, arg, priority);
+    ret = task_create_asm(entry, arg, priority);
     D_0057CB98 = savedScheduler;
     D_0057CBA0 = savedCapacity;
     return ret;
 }
 
-SaTask *func_00171718(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g0(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(0, entry, arg, priority);
+    return task_create_in_group(0, entry, arg, priority);
 }
 
-SaTask *func_00171748(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g1(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(1, entry, arg, priority);
+    return task_create_in_group(1, entry, arg, priority);
 }
 
-SaTask *func_00171778(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g2(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(2, entry, arg, priority);
+    return task_create_in_group(2, entry, arg, priority);
 }
 
-SaTask *func_001717A8(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g3(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(3, entry, arg, priority);
+    return task_create_in_group(3, entry, arg, priority);
 }
 
-SaTask *func_001717D8(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g4(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(4, entry, arg, priority);
+    return task_create_in_group(4, entry, arg, priority);
 }
 
-SaTask *func_00171808(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g5(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(5, entry, arg, priority);
+    return task_create_in_group(5, entry, arg, priority);
 }
 
-SaTask *func_00171838(SaTaskEntry entry, int arg, int priority)
+SaTask *sa_task_create_g6(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(6, entry, arg, priority);
+    return task_create_in_group(6, entry, arg, priority);
 }
 
-SaTask *func_00171868(SaTaskEntry entry, int arg, int priority)
+SaTask *task_create_group7(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171680(7, entry, arg, priority);
+    return task_create_in_group(7, entry, arg, priority);
 }
 
-void func_00171898(int n)
+void sa_task_run_in_group(int n)
 {
     s32 savedScheduler = D_0057CB98;
     SaTaskGroup *ctx = D_00597E38[n].group;
@@ -103,48 +103,48 @@ void func_00171898(int n)
     D_0057CBA0 = savedCapacity;
 }
 
-void func_00171938(void)
+void sa_task_run_g0(void)
 {
-    func_00171898(0);
+    sa_task_run_in_group(0);
 }
 
-void func_00171940(void)
+void sa_task_run_g1(void)
 {
-    func_00171898(1);
+    sa_task_run_in_group(1);
 }
 
-void func_00171948(void)
+void sa_task_run_g2(void)
 {
-    func_00171898(2);
+    sa_task_run_in_group(2);
 }
 
-void func_00171950(void)
+void sa_task_run_g3(void)
 {
-    func_00171898(3);
+    sa_task_run_in_group(3);
 }
 
-void func_00171958(void)
+void sa_task_run_g4(void)
 {
-    func_00171898(4);
+    sa_task_run_in_group(4);
 }
 
-void func_00171960(void)
+void sa_task_run_g5(void)
 {
-    func_00171898(5);
+    sa_task_run_in_group(5);
 }
 
-void func_00171968(void)
+void sa_task_run_g6(void)
 {
-    func_00171898(6);
+    sa_task_run_in_group(6);
 }
 
-void func_00171970(void)
+void sa_task_run_g7(void)
 {
-    func_00171898(7);
+    sa_task_run_in_group(7);
 }
 
 /* DEBT(CAST): the allocator's interface accepts an integer address. */
-void func_00171978(int n)
+void sa_task_delete_in_group(int n)
 {
     SaGroupRef *slot = &D_00597E38[n];
     SaTaskGroup *task = slot->group;
@@ -155,44 +155,44 @@ void func_00171978(int n)
     slot->group = 0;
 }
 
-void func_001719C0(void)
+void sa_task_delete_g0(void)
 {
-    func_00171978(0);
+    sa_task_delete_in_group(0);
 }
 
-void func_001719C8(void)
+void sa_task_delete_g1(void)
 {
-    func_00171978(1);
+    sa_task_delete_in_group(1);
 }
 
-void func_001719D0(void)
+void sa_task_delete_g2(void)
 {
-    func_00171978(2);
+    sa_task_delete_in_group(2);
 }
 
-void func_001719D8(void)
+void sa_task_delete_g3(void)
 {
-    func_00171978(3);
+    sa_task_delete_in_group(3);
 }
 
-void func_001719E0(void)
+void sa_task_delete_g4(void)
 {
-    func_00171978(4);
+    sa_task_delete_in_group(4);
 }
 
-void func_001719E8(void)
+void sa_task_delete_g5(void)
 {
-    func_00171978(5);
+    sa_task_delete_in_group(5);
 }
 
-void func_001719F0(void)
+void sa_task_delete_g6(void)
 {
-    func_00171978(6);
+    sa_task_delete_in_group(6);
 }
 
-void func_001719F8(void)
+void sa_task_delete_g7(void)
 {
-    func_00171978(7);
+    sa_task_delete_in_group(7);
 }
 
 SaTask *func_00171A00(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority)
@@ -205,7 +205,7 @@ SaTask *func_00171A00(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority
     D_0057CB98 = ctx->scheduler.address;
     D_0057CBA8 = ctx->queues.address;
     D_0057CBA0 = ctx->capacity;
-    ret = func_00171004(entry, arg, priority);
+    ret = task_create_asm(entry, arg, priority);
     D_0057CB98 = savedScheduler;
     D_0057CBA0 = savedCapacity;
     return ret;
@@ -213,7 +213,7 @@ SaTask *func_00171A00(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority
 
 SaTask *func_00171A88(SaTaskEntry entry, int arg, int priority)
 {
-    return func_00171004(entry, arg, priority);
+    return task_create_asm(entry, arg, priority);
 }
 
 int sa_task_buff_size_get(int n)
@@ -226,7 +226,7 @@ extern char D_0056C178[]; /* "i!=TASK_GRUPE_MAX" */
 extern SaStartSlot D_0030E8C8[8]; /* group call functions */
 extern SaHookSlot D_0030E8E8[8]; /* group enter functions */
 extern SaHookSlot D_0030E908[8]; /* group leave functions */
-void func_00170FBC(void);
+void task_init_asm(void);
 
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
 {
@@ -250,7 +250,7 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
         }
     }
     if (i == 8) {
-        func_001577A8(D_0056C178, D_0056C190, 0xFE);
+        movie_err(D_0056C178, D_0056C190, 0xFE);
     }
     D_00597E38[i].group = grp;
     grp->group = i;
@@ -267,7 +267,7 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
     grp->leave.fn = D_0030E908[i].fn;
     grp->owned = owned;
     grp->count = 0;
-    func_00170FBC();
+    task_init_asm();
     D_0057CB98 = savedScheduler;
     D_0057CBA0 = savedCapacity;
     return grp;

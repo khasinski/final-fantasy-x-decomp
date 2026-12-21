@@ -13,7 +13,7 @@
 
 int SqsIopCommandSend(void);
 
-int func_00251178(int cmd, int nowait)
+int Sqs_CallRpc(int cmd, int nowait)
 {
     int i;
 
@@ -27,7 +27,7 @@ int func_00251178(int cmd, int nowait)
     }
 }
 
-void func_00251260(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *efarg) /* volatile: SIF RPC async callback arg */
+void Sqs_CallRpc2(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *efarg) /* volatile: SIF RPC async callback arg */
 {
     int i;
 
@@ -143,7 +143,7 @@ int SqsIopCommandSend(void)
     return D_00327010[1];
 }
 
-int func_00251720(int unused, const void *source, int iopAddress, int size)
+int SqsSifDmaStart(int unused, const void *source, int iopAddress, int size)
 {
     int r;
 
@@ -159,7 +159,7 @@ int func_00251720(int unused, const void *source, int iopAddress, int size)
     return r;
 }
 
-int func_002517A8(int a, int wait)
+int SqsSifDmaState(int a, int wait)
 {
     int i;
     int r;
@@ -191,7 +191,7 @@ void func_00251828(volatile void *unused) /* volatile: SIF RPC async completion 
 
 int SqsDataSendingCompleted(int a)
 {
-    int r = func_002517A8(1, a);
+    int r = SqsSifDmaState(1, a);
 
     if (r < 0) {
         r = 0;
@@ -210,7 +210,7 @@ void (*func_002518B0(void (*a0)(int), int a1))(int)
     return old;
 }
 
-int func_002518C8(int wait)
+int SqsReportStandbyStatus(int wait)
 {
     int i;
 
@@ -228,26 +228,26 @@ int func_002518C8(int wait)
     return T6_REQ_CNT[0] - T6_REQ_CNT[1];
 }
 
-void func_002519A0(void)
+void SqsReportStandby(void)
 {
-    func_002518C8(1);
+    SqsReportStandbyStatus(1);
     D_00327010[0]++;
     D_0032701C[0] = 1;
     D_0032701C[1] = D_00327010[0];
-    func_00251260(0, 0, func_00251828, 0);
+    Sqs_CallRpc2(0, 0, func_00251828, 0);
 }
 
-int func_00251A00(void)
+int SqsIopSoundSystemStatus(void)
 {
     return D_0069BF80[0];
 }
 
-int func_00251A10(void)
+int SqsIopSoundErrorStatus(void)
 {
     return D_0069BF80[1];
 }
 
-int func_00251A20(int i)
+int SqsReportIopSoundStatus(int i)
 {
     return D_0069BF80[i];
 }
@@ -262,7 +262,7 @@ int func_00251A48(void)
     return D_0069BF78;
 }
 
-void func_00251A58(void)
+void SqsAllVoiceTerminate(void)
 {
     func_00251360(0x0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -277,7 +277,7 @@ void func_00251AA8(int a)
     func_00251360(0x2, a, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251AD0(int a)
+void SqsSetPlayMode(int a)
 {
     int v = (a > 2) ? 0 : a;
 
@@ -312,7 +312,7 @@ void func_00251BA8(int a, int b)
 
 void func_00251BD0(int a, int b, int c, int d, int e)
 {
-    func_002519A0();
+    SqsReportStandby();
     if (c > 0) {
         c++;
         c <<= 8;
@@ -337,7 +337,7 @@ void func_00251C60(int a, int b)
     func_00251360(0xB, a, (u16)b, 0, 0, 0, 0, 0);
 }
 
-void func_00251CA0(int a)
+void SqsSetReverbPlaySwitch(int a)
 {
     func_00251360(0xC, a, 0, 0, 0, 0, 0, 0);
 }
@@ -356,16 +356,16 @@ int func_00251D10(int a)
 
 int func_00251D58(int a, int b)
 {
-    func_002519A0();
+    SqsReportStandby();
     func_00251360(0xF, a, b, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
-    func_002518C8(1);
+    SqsReportStandbyStatus(1);
     return *D_00327020;
 }
 
 void func_00251DC8(void)
 {
-    func_002519A0();
+    SqsReportStandby();
     func_00251360(0x10, 0, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
@@ -383,7 +383,7 @@ void func_00251E08(SqsBankHdr *p, int unusedSize)
     int v0;
     int size;
 
-    func_002519A0();
+    SqsReportStandby();
     w8 = (p->wordCount + 3) & 0xFFFFFFFC;
     bf = D_0069BF74;
     w4 = p->dataBytes + (p->recordCount << 5);
@@ -394,31 +394,31 @@ void func_00251E08(SqsBankHdr *p, int unusedSize)
         func_002EF240(D_005736A8, D_005736D8, D_005736F0, size, D_005736F8);
         size = 0x31000;
     }
-    func_00251720(1, p, D_0069BFC4, size);
+    SqsSifDmaStart(1, p, D_0069BFC4, size);
     func_00251360(0x11, 0, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
-void func_00251EE8(void *src, int unused, int v)
+void SqsInitWaveInfo(void *src, int unused, int v)
 {
     if (D_00327000 == 0) {
         if (src != 0) {
-            func_00251720(1, src, D_0069CD40, 0x5000);
-            func_002517A8(1, 1);
+            SqsSifDmaStart(1, src, D_0069CD40, 0x5000);
+            SqsSifDmaState(1, 1);
         }
         *D_00327018 = v;
-        func_00251178(4, 0);
+        Sqs_CallRpc(4, 0);
     }
 }
 
-void func_00251F60(void *a, int b, int c) {
+void SqsInitMusicInfo(void *a, int b, int c) {
     if (D_00327000 == 0) {
         if (a != 0) {
-            func_00251720(1, a, D_0069CD44, 0x800);
-            func_002517A8(1, 1);
+            SqsSifDmaStart(1, a, D_0069CD44, 0x800);
+            SqsSifDmaState(1, 1);
         }
         D_00327018[0] = c;
-        func_00251178(5, 0);
+        Sqs_CallRpc(5, 0);
     }
 }
 
@@ -427,13 +427,13 @@ extern char *_sqs_arg_str __asm__("D_00327018");
 void SqsInitWaveInfoHdd(const char *a)
 {
     func_002F072C(_sqs_arg_str, a);
-    func_00251178(6, 0);
+    Sqs_CallRpc(6, 0);
 }
 
 void SqsInitMusicInfoHdd(const char *a)
 {
     func_002F072C(_sqs_arg_str, a);
-    func_00251178(7, 0);
+    Sqs_CallRpc(7, 0);
 }
 
 void iMusicClear(int a)
@@ -454,8 +454,8 @@ int SqsMusicDataSend(SqsMusicHeader *m)
         }
         size = -1;
     } else if (size > 0 && size <= 0x10000) {
-        func_002519A0();
-        func_00251720(1, m, D_0069BFC0, size);
+        SqsReportStandby();
+        SqsSifDmaStart(1, m, D_0069BFC0, size);
         func_00251360(0x14, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (D_00327008 & 1) {
@@ -466,7 +466,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
 
 void SqsMusicDataRead(int a)
 {
-    func_002519A0();
+    SqsReportStandby();
     func_00251360(0x15, a, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
@@ -540,17 +540,17 @@ void iMusicPitchDirect(int a, int b)
     func_00251360(0x20, ((a << 8) | b) & 0xFFFF, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00252430(int a, int b, int c)
+void iMusicPitchTranslate(int a, int b, int c)
 {
     func_00251360(0x21, a, ((b << 8) | c) & 0xFFFF, 0, 0, 0, 0, 0);
 }
 
-void func_00252460(void)
+void iMusicReplayPointSet(void)
 {
     func_00251360(0x1B, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00252488(int a)
+void iMusicReplayPointClear(int a)
 {
     func_00251360(0x1A, a > 0xFF ? -1 : a, 0, 0, 0, 0, 0, 0);
 }
@@ -561,16 +561,16 @@ int func_002524B8(int shift)
         D_0069C900.oldest = D_0069C900.older;
         D_0069C900.older = D_0069C900.previous;
         D_0069C900.previous = D_0069C900.current;
-        func_00251178(8, 1);
+        Sqs_CallRpc(8, 1);
         D_0069C900.current = *D_00327020;
     }
     return D_0069C900.oldest | D_0069C900.older | D_0069C900.previous | D_0069C900.current;
 }
 
-void func_00252548(int a0)
+void SqsSeSeparateClear(int a0)
 {
     *D_00327018 = a0;
-    func_00251178(9, 0);
+    Sqs_CallRpc(9, 0);
 }
 
 void func_00252560(int a, int b, int c, int d, int e, int f, int g, int h)
@@ -583,14 +583,14 @@ void func_00252560(int a, int b, int c, int d, int e, int f, int g, int h)
     D_00327018[5] = f;
     D_00327018[6] = g;
     D_00327018[7] = h;
-    func_00251178(0xA, 0);
+    Sqs_CallRpc(0xA, 0);
 }
 
 void func_00252598(SqsSeBlockHeader *data)
 {
     if (data->size > 0 && data->size <= 0x10000) {
-        func_002519A0();
-        func_00251720(1, data, D_0069BFC0, data->size);
+        SqsReportStandby();
+        SqsSifDmaStart(1, data, D_0069BFC0, data->size);
         func_00251360(0x26, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (D_00327008 & 1) {
@@ -601,7 +601,7 @@ void func_00252598(SqsSeBlockHeader *data)
 int func_00252650(int a)
 {
     *D_00327018 = a;
-    func_00251178(0xB, 1);
+    Sqs_CallRpc(0xB, 1);
     return *D_00327020;
 }
 
@@ -610,8 +610,8 @@ extern char D_005737A0[];
 void SqsSeSeparateDataSend(void *a, int b, int c)
 {
     if (b > 0 && b <= 0x10000) {
-        func_002519A0();
-        func_00251720(1, a, D_0069BFC0, b);
+        SqsReportStandby();
+        SqsSifDmaStart(1, a, D_0069BFC0, b);
         func_00251360(0x27, b, c, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (D_00327008 & 1) {
@@ -622,19 +622,19 @@ void SqsSeSeparateDataSend(void *a, int b, int c)
 void func_00252768(int a, int b)
 {
     if (b == 1) {
-        func_002519A0();
+        SqsReportStandby();
     }
     func_00251360(0x28, a, b, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
     if (b == 1) {
-        func_002518C8(1);
+        SqsReportStandbyStatus(1);
     }
 }
 
 int func_002527F8(int a)
 {
     *D_00327018 = a;
-    func_00251178(0xC, 1);
+    Sqs_CallRpc(0xC, 1);
     return *D_00327020;
 }
 
@@ -644,7 +644,7 @@ int func_00252830(u32 a)
 
     if ((a | 0x80000000) != 0xFFFFFFFF) {
         *D_00327018 = a;
-        func_00251178(0xD, 1);
+        Sqs_CallRpc(0xD, 1);
         r = *D_00327020;
     }
     return r;
@@ -719,7 +719,7 @@ int func_00252AE8(int shift)
         _s_C910.oldest = _s_C910.older;
         _s_C910.older = _s_C910.previous;
         _s_C910.previous = _s_C910.current;
-        func_00251178(0xE, 1);
+        Sqs_CallRpc(0xE, 1);
         _s_C910.current = *D_00327020;
     }
     return _s_C910.oldest | _s_C910.older | _s_C910.previous | _s_C910.current;
@@ -737,12 +737,12 @@ int iVoicePlayStatus(int a)
 
 void func_00252BB0(int a, int b, int c)
 {
-    func_002519A0();
+    SqsReportStandby();
     func_00251360(0x34, a, b, c, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
-void func_00252C10(int a, int b)
+void iVoiceStart(int a, int b)
 {
     func_00251360(0x35, a & 0x7F, b & 0x7F, 0, 0, 0, 0, 0);
     D_0069C92C = 1;
@@ -843,13 +843,13 @@ void func_00252D00(u8 *src, s16 *dst)
 void func_00252EF0(int a, int b) {
     D_00327018[0] = a;
     D_00327018[1] = b;
-    func_00251178(0x11, 0);
+    Sqs_CallRpc(0x11, 0);
 }
 
 void func_00252F10(int a, int b) {
     D_00327018[0] = a;
     D_00327018[1] = b;
-    func_00251178(0x13, 0);
+    Sqs_CallRpc(0x13, 0);
 }
 
 void SqsStraightStreamingStop(void)
@@ -882,10 +882,10 @@ int func_00252FA8(void)
     return D_0069BF80[4];
 }
 
-int func_00253050(int a)
+int SqsStraightStreamingDigitalModeSet(int a)
 {
     SqsIopCommandSend();
-    func_002519A0();
+    SqsReportStandby();
     func_00251360(0x39, a, 0, 0, 0, 0, 0, 0);
     SqsIopCommandSend();
     return 0;
@@ -1036,7 +1036,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
         } while (r == 0);
         D_0069C8C0 = r;
     }
-    func_002517A8(0, 1);
+    SqsSifDmaState(0, 1);
     if (a1 != 0) {
         func_00252EF0(mode, a3);
     }
@@ -1052,7 +1052,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
     D_0069C8C8++;
 }
 
-void func_00253580(void)
+void SqsStraightStreamingStart(void)
 {
     func_00251360(0x38, D_0069BF70, 0, 0, 0, 0, 0, 0);
     D_0069BF90 = 0;
@@ -1060,12 +1060,12 @@ void func_00253580(void)
     D_0069C8D0.missedHalf = 0;
 }
 
-void func_002535D8(int a)
+void SqsStraightStreamingVolumeDirect(int a)
 {
     func_00251360(0x3E, a & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00253600(int a, int b)
+void SqsStraightStreamingVolumeTranslate(int a, int b)
 {
     func_00251360(0x3F, a, b & 0x7F, 0, 0, 0, 0, 0);
 }
@@ -1116,7 +1116,7 @@ void SqsBattleStreamingStart(int a, int b, int c)
     D_0069BF98 = 1;
 }
 
-void func_00253788(int a, int b) {
+void SqsShoutStreamingDataSend(int a, int b) {
     SifDmaTransfer *p;
     s32 n;
     s32 r;
@@ -1148,14 +1148,14 @@ void func_00253788(int a, int b) {
     }
 }
 
-void func_00253860(int a)
+void SqsShoutStreamingStart(int a)
 {
     func_00251360(0x37, a, 0x40, 0x7F, 0, 0, 0, 0);
     D_0069C93C = 1;
     D_0069BF94 = 1;
 }
 
-int func_002538B0(int a)
+int SqsShoutStreamingPlayState(int a)
 {
     return D_0069BF94;
 }
@@ -1163,13 +1163,13 @@ int func_002538B0(int a)
 int SqsSetProjectBase(const char *a)
 {
     func_002F072C(_sqs_arg_str, a);
-    func_00251178(2, 1);
+    Sqs_CallRpc(2, 1);
     return *D_00327020;
 }
 
 int *func_00253900(void)
 {
-    func_00251178(3, 1);
+    Sqs_CallRpc(3, 1);
     return D_00327020;
 }
 
@@ -1204,7 +1204,7 @@ int func_00253988(int *out)
 int func_00253A60(int a)
 {
     *D_00327018 = a;
-    func_00251178(0x19, 1);
+    Sqs_CallRpc(0x19, 1);
     return *D_00327020;
 }
 
@@ -1219,7 +1219,7 @@ int func_00253A98(int a, int b, int c, int d, int e, int f, int g, int h, int i)
     D_00327018[6] = g;
     D_00327018[7] = h;
     D_00327018[8] = i;
-    func_00251178(0x1A, 1);
+    Sqs_CallRpc(0x1A, 1);
     return *D_00327020;
 }
 
@@ -1234,13 +1234,13 @@ int func_00253AF8(int a, int b, int c, int d, int e, int f, int g, int h, int i)
     D_00327018[6] = g;
     D_00327018[7] = h;
     D_00327018[8] = i;
-    func_00251178(0x1B, 1);
+    Sqs_CallRpc(0x1B, 1);
     return *D_00327020;
 }
 
 int func_00253B58(void)
 {
-    func_00251178(0x1C, 1);
+    Sqs_CallRpc(0x1C, 1);
     return *D_00327020;
 }
 
@@ -1248,33 +1248,33 @@ int func_00253B88(int a, int b)
 {
     D_00327018[0] = a;
     D_00327018[1] = b;
-    func_00251178(0x1D, 1);
+    Sqs_CallRpc(0x1D, 1);
     return *D_00327020;
 }
 
 int *func_00253BC8(int a)
 {
     *D_00327018 = a;
-    func_00251178(0x1F, 1);
+    Sqs_CallRpc(0x1F, 1);
     return D_00327020;
 }
 
 int func_00253C00(void)
 {
-    func_00251178(0x20, 1);
+    Sqs_CallRpc(0x20, 1);
     return *D_00327020;
 }
 
 int func_00253C30(void)
 {
-    func_00251178(0x21, 1);
+    Sqs_CallRpc(0x21, 1);
     return *D_00327020;
 }
 
 int func_00253C60(int a)
 {
     *D_00327018 = a;
-    func_00251178(0x22, 1);
+    Sqs_CallRpc(0x22, 1);
     return *D_00327020;
 }
 
@@ -1285,7 +1285,7 @@ int func_00253C98(void)
     long prod;
     register long a __asm__("$2"); /* DEBT(REG): load the dividend into v0 and reuse it for the remainder. */
     register int *p __asm__("$3"); /* DEBT(REG): keep the IOP reply pointer in v1 across both word loads. */
-    func_00251178(30, 1);
+    Sqs_CallRpc(30, 1);
     p = D_00327020;
     total = p[0];
     if (total != 0) {
@@ -1301,43 +1301,43 @@ int func_00253C98(void)
 
 int func_00253D58(int a)
 {
-    if (func_002517A8(1, 0) < 0) {
+    if (SqsSifDmaState(1, 0) < 0) {
         *D_00327018 = a;
-        func_00251178(0x15, 0);
+        Sqs_CallRpc(0x15, 0);
     }
     return *D_00327020;
 }
 
 int *func_00253DB0(void)
 {
-    func_00251178(0x16, 1);
+    Sqs_CallRpc(0x16, 1);
     return D_00327020;
 }
 
 int *func_00253DD8(void)
 {
-    func_00251178(0x17, 1);
+    Sqs_CallRpc(0x17, 1);
     return D_00327020;
 }
 
 void func_00253E00(void)
 {
-    func_00251178(0x23, 0);
+    Sqs_CallRpc(0x23, 0);
 }
 
 void func_00253E10(void)
 {
-    func_00251178(0x24, 0);
+    Sqs_CallRpc(0x24, 0);
 }
 
 void func_00253E20(void)
 {
-    func_00251178(0x25, 0);
+    Sqs_CallRpc(0x25, 0);
 }
 
 void func_00253E30(void)
 {
-    func_00251178(0x26, 0);
+    Sqs_CallRpc(0x26, 0);
 }
 
 void func_00253E40(int a)
@@ -1351,7 +1351,7 @@ void SqsSetStraightStreamAreaSize(int a)
     func_00251360(0x40, a, 0, 0, 0, 0, 0, 0);
 }
 
-int func_00253E98(int a)
+int SqsInitIop(int a)
 {
     int i;
     int *p;
@@ -1377,7 +1377,7 @@ retry:
     D_00327018[0] = a;
     D_0069C8F4 = 0;
     D_00327018[1] = (int)D_0069BF80;
-    func_00251178(1, 1);
+    Sqs_CallRpc(1, 1);
     D_0069BFC0 = D_00327020[0];
     D_0069CD40 = D_00327020[1];
     D_0069CD44 = D_00327020[2];

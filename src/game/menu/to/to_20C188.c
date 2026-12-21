@@ -18,9 +18,9 @@
 u8 *TOGetSaveChrName(int i)
 {
     if (i >= 20) {
-        return func_001BB190(i);
+        return MsGetRamChrName(i);
     }
-    if (func_0020B850() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
         func_0014D718((u8 *)MsGetSaveChrName(i), D_0068F1A0[i].text);
         return D_0068F1A0[i].text;
     }
@@ -152,7 +152,7 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
     func_002DA610(0, 0);
 }
 
-void func_0020C660(void *dst, int a, int b, int c, int d, int e, int f)
+void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f)
 {
     GsStoreImage ctx;
 
@@ -199,23 +199,23 @@ void TOTransTexture(void)
     TOTransImageHL(font->pixels, 0x3C00, 0x14, 0, 0, (s32) font->width, (s32) font->height);
     if (MsBattleGetStatus() != 0)
     {
-        if (func_001AF320() != 0)
+        if (MsBattleGetFontAddress() != 0)
         {
             TOTransImageHL(D_0066B530[2].pixels, 0x3D00, 0x14, 0, 0, (s32) D_0066B530[2].width, (s32) D_0066B530[2].height);
         }
-        if (func_0020B850() == 0)
+        if (TOGetFFXLang() == 0)
         {
             TOTransImageHL(D_0066B530[4].pixels, 0x3D40, 0x14, 0, 0, (s32) D_0066B530[4].width, (s32) D_0066B530[4].height);
         }
     }
-    else if (func_0014D7C0() != 0)
+    else if (AtelGetExpandFTCAdrs() != 0)
     {
         TOTransImageHL(D_0066B530[1].pixels, 0x3D00, 0x14, 0, 0, (s32) D_0066B530[1].width, (s32) D_0066B530[1].height);
     }
     TOTransImageHL(D_0066B584, 0x3D80, 0x14, 0, 0, 0x80, 0x100);
     TOTransImageHL(D_0066B588, 0x3DC0, 0x14, 0, 0, 0x100, 0x80);
     TOTransImageHL(D_0066B590, 0x3E00, 0x13, 0, 0, 0x100, 0x100);
-    TOTransImageHL(func_0020B8C0(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
+    TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
     TOTransImageHL(D_0066B598, 0x2EA0, 0, 0, 0, 0x40, 0x40);
 }
 
@@ -223,7 +223,7 @@ void func_0020CA38(void)
 {
     int type = TOGetInternationalBaseDicType();
 
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         TOTransImageHL(D_0066B530[0].pixels, 0x3C00, 0x14, 0, 0, D_0066B530[0].width, D_0066B530[0].height);
         TOTransImageHL(D_0066B530[4].pixels, 0x3D40, 0x14, 0, 0, D_0066B530[4].width, D_0066B530[4].height);
     } else {
@@ -243,10 +243,10 @@ void func_0020CA38(void)
 
 void func_0020CBE8(void)
 {
-    TOTransImageHL(func_0020B8C0(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
+    TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
 }
 
-void func_0020CC20(int group, int id, void *buf)
+void TODVDFileRead(int group, int id, void *buf)
 {
     SysVt *vt = GetCD();
 

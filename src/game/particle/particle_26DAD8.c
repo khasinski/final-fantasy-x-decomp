@@ -70,7 +70,7 @@ void func_0026DB88(ScriptWork *base, ParticleCopyPositionKey *k, T6_PrEnt *ctx)
         if (spawnClass == 0) {
             child = 0;
         } else {
-            child = func_00267320(ppvMng, spawnClass);
+            child = pppCreatePObject(ppvMng, spawnClass);
             if (child == 0) {
                 return;
             }
@@ -126,7 +126,7 @@ void func_0026DC88(ScriptWork *base, ParticleRadialSpawnKey *k, T6_PrEnt *ctx)
         if (spawnClass == 0) {
             child = 0;
         } else {
-            child = func_00267320(ppvMng, spawnClass);
+            child = pppCreatePObject(ppvMng, spawnClass);
             if (child == 0) {
                 return;
             }
@@ -161,7 +161,7 @@ typedef struct FxKey1H { s32 frameTime; s32 dst; u16 delta; u8 range; } FxKey1H;
 typedef struct FxKey1W { s32 frameTime; s32 dst; u32 delta; u8 range; } FxKey1W;
 typedef struct FxKey3I { s32 frameTime; s32 dst; u8 pad8[8]; int delta[3]; u8 pad1C[4]; u8 range; } FxKey3I;
 
-void func_0026DE80(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
+void pppRandFloat(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;
@@ -192,7 +192,7 @@ void func_0026DE80(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026DF60(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
+void pppRandUpFloat(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;
@@ -221,7 +221,7 @@ void func_0026DF60(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E048(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
+void pppRandDownFloat(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;
@@ -251,7 +251,7 @@ void func_0026E048(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E130(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
+void pppRandChar(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
 {
     float *v;
     u8 *dst;
@@ -282,7 +282,7 @@ void func_0026E130(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E220(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
+void pppRandUpChar(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
 {
     float *v;
     u8 *dst;
@@ -311,7 +311,7 @@ void func_0026E220(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E318(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
+void pppRandDownChar(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
 {
     float *v;
     u8 *dst;
@@ -341,7 +341,7 @@ void func_0026E318(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E410(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
+void pppRandShort(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
 {
     float *v;
     u16 *dst;
@@ -372,7 +372,7 @@ void func_0026E410(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E500(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
+void pppRandUpShort(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
 {
     float *v;
     u16 *dst;
@@ -401,7 +401,7 @@ void func_0026E500(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E5F8(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
+void pppRandDownShort(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
 {
     float *v;
     u16 *dst;
@@ -431,7 +431,7 @@ void func_0026E5F8(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E6F0(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
+void pppRandInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
 {
     float *v;
     u32 *dst;
@@ -462,7 +462,7 @@ void func_0026E6F0(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E838(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
+void pppRandUpInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
 {
     float *v;
     u32 *dst;
@@ -491,7 +491,7 @@ void func_0026E838(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026E958(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
+void pppRandDownInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
 {
     float *v;
     u32 *dst;
@@ -525,7 +525,7 @@ float func_0026EA78(float a, float b) {
     return a * b - a;
 }
 
-void func_0026EA88(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
+void pppRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;
@@ -562,7 +562,7 @@ float func_0026EBB8(float a, float b) {
     return a * b;
 }
 
-void func_0026EBC0(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
+void pppRandUpFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;
@@ -597,7 +597,7 @@ float func_0026ED00(float a, float b) {
     return a * b;
 }
 
-void func_0026ED08(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
+void pppRandDownFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
 {
     float *v;
     float *dst;
@@ -633,7 +633,7 @@ int func_0026EE48(int a, float s) {
     return a * s - a;
 }
 
-void func_0026EE68(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
+void pppRandIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
 {
     float *v;
     int *dst;
@@ -664,7 +664,7 @@ int func_0026EF88(int a, float s) {
     return a * s;
 }
 
-void func_0026EFA8(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
+void pppRandUpIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
 {
     float *v;
     int *dst;
@@ -693,7 +693,7 @@ int func_0026F0D0(int a, float s) {
     return a * s;
 }
 
-void func_0026F0F0(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
+void pppRandDownIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
 {
     float *v;
     int *dst;

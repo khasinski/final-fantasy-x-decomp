@@ -37,7 +37,7 @@ void func_01B03E90(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Tex
     P2Mesh *mesh;
     OpMdDrawReq *ctx;
 
-    thread = func_002B3888(0x400);
+    thread = op_spr_alloc(0x400);
     mesh = a0->mesh;
     func_01B04048(wave, ring, texture, mesh, a5, a6, a7);
 
@@ -71,5 +71,5 @@ void func_01B03E90(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Tex
     func_002B56D8(thread->mC0, a6, thread->m80);
     func_002B56D8(thread->mC0, a7, thread->mC0);
     func_002B7B20(mesh, ctx);
-    func_002B39C0(0x400);
+    op_spr_free(0x400);
 }

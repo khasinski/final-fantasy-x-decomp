@@ -38,7 +38,7 @@ void func_01B01858(void)
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    func_002A7308(D_01B07ED4, (struct Chr *)s0, 1, 0);
+    op_mdc_all_make_delhide(D_01B07ED4, (struct Chr *)s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
     func_01B03380(-1, 1);

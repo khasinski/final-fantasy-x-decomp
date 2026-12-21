@@ -25,7 +25,7 @@ float func_00270248(u8 range) {
     return a;
 }
 
-void func_002702B0(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
+void pppSRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
 {
     float *v;
     u8 *dst;
@@ -68,7 +68,7 @@ float func_002703F0(u8 range) {
     return a;
 }
 
-void func_00270448(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
+void pppSRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
     float *v;
     u16 *dst;
@@ -109,7 +109,7 @@ float func_00270580(u8 range) {
     return a;
 }
 
-void func_002705E8(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
+void pppSRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
     float *v;
     u16 *dst;
@@ -151,7 +151,7 @@ float func_00270720(u8 range) {
     return a;
 }
 
-void func_00270788(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
+void pppSRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
 {
     float *v;
     u16 *dst;
@@ -189,7 +189,7 @@ typedef struct ConeForceWork {
     float rate, acceleration;
 } ConeForceWork;
 
-void func_00270898(ScriptWork *base, T6_PrEnt *ctx)
+void pppEiWindFunCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     ConeForceWork *w = SLOT_WORK(ConeForceWork, base, ctx, 0);
 
@@ -198,7 +198,7 @@ void func_00270898(ScriptWork *base, T6_PrEnt *ctx)
     w->force.strength = w->rate = w->acceleration = w->force.radius;
 }
 
-void func_002708C8(ScriptWork *base, ConeForceKey *k, T6_PrEnt *ctx)
+void pppEiWindFun(ScriptWork *base, ConeForceKey *k, T6_PrEnt *ctx)
 {
     ConeForceWork *w = SLOT_WORK(ConeForceWork, base, ctx, 0);
 
@@ -238,7 +238,7 @@ typedef struct ConeForceEvent {
     float divisor;
 } ConeForceEvent;
 
-void func_002709B0(ScriptWork *base, ConeForceEvent *param, T6_PrEnt *ctx)
+void pppEiWfacc(ScriptWork *base, ConeForceEvent *param, T6_PrEnt *ctx)
 {
     float vec[4] __attribute__((aligned(16)));
     float *p0 = SLOT_WORK(float, base, ctx, 0);

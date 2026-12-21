@@ -128,12 +128,12 @@ extern u8 D_00703FFB;
 
 extern s16 D_0069BCE4;
 
-void func_00262B28(AbmMenuWindow *w); /* window resize callback */
+void AbmapRectTweenIn(AbmMenuWindow *w); /* window resize callback */
 
-Task *func_00243400(void);
+Task *TkMenuMainAllocWindow(void);
 int TkMn2ArmsRefreshArms(s32 *p);
-void func_00233398(Task *a);
-int func_00233520(Task *window, int a1, int action);
+void MenuItem_DrawTargetNames(Task *a);
+int MenuItem_IsUsable2(Task *window, int a1, int action);
 void func_002396F8(Task *window);
 extern char D_00572078[];
 extern u8 D_00572068[];
@@ -144,15 +144,15 @@ extern int D_00693E34;
 extern int D_00693ED4;
 extern FlagRec D_00693F18;
 extern Pt16s D_00693ED0;
-extern s32 D_00693F6C; /* Word count; func_00235338 reads its low byte. */
+extern s32 D_00693F6C; /* Word count; MenuParty_CursorPrev reads its low byte. */
 extern Pt16s D_003260C0;
 extern FlagRec D_003261E8;
 
 extern u8 D_0069A7E0[4];
 extern u8 D_0069A7E8[4];
-void func_0023D990();
-void func_0023D750(Task *window);
-void func_0023DC18();
+void TkMenuInitSaveChoice();
+void TkMenuDrawSaveChoice(Task *window);
+void MenuSave_DrawMesBox();
 
 extern u8 D_0069BBA0[];
 extern int D_0069BBB8;

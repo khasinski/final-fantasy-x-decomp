@@ -13,7 +13,7 @@
 void op_unit_m_scale2(void *m, void *n);
 void op_rt_m_6(void *m, void *n, void *a, void *b, int c);
 void func_002B5750(void *a, void *b, void *c);
-void func_002B5880(void *a, void *b, void *c);
+void op_apply_m_w1(void *a, void *b, void *c);
 
 typedef struct {
     u16 opcode;
@@ -47,9 +47,9 @@ u16 *opu_world(ScriptThread *o, u16 *p)
     op_rt_m_6(o, o, t->params[0].xyz, t->pos, idx);
     if (!(o->flags & 0x800)) {
         if (!(o->flags & 0x200)) {
-            func_002B56D8(t->data.localMatrix, o->localMatrix, o);
+            op_mul_m(t->data.localMatrix, o->localMatrix, o);
         } else {
-            func_002B5880(o->translation, o->localMatrix, o->translation);
+            op_apply_m_w1(o->translation, o->localMatrix, o->translation);
             op_m_copy(t->data.localMatrix, o);
         }
     } else {
@@ -64,11 +64,11 @@ u16 *opu_world(ScriptThread *o, u16 *p)
     return p;
 }
 
-void func_002B6278(void *dst, void *a, void *b);
+void op_vector_m(void *dst, void *a, void *b);
 void func_002DD438(s32 arg0, float *arg1, void *arg2, s32 *arg3);
 extern float D_0054B7A0[];
 
-u16 *func_002A4540(ScriptThread *s2, u16 *s4)
+u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
 {
     register void *s0 __asm__("$16") = &s2->pool; /* DEBT(REG): retain the pool across both script lookups. */
     ScriptSub *s3 = s2->sub;
@@ -94,10 +94,10 @@ u16 *func_002A4540(ScriptThread *s2, u16 *s4)
     if (flag) {
         MMI_SQ_ZERO(0x10, s2);
         s0 = (u8 *)s2 + 0x40;
-        func_002B6278(s0, (u8 *)s2 + 0x10, s2);
+        op_vector_m(s0, (u8 *)s2 + 0x10, s2);
     } else {
         s0 = (u8 *)s2 + 0x40;
-        func_002B6278(s0, s3->pos, s2);
+        op_vector_m(s0, s3->pos, s2);
         {
             u32 one = 0x3F800000;
             __asm__("" : "+r"(one), "+r"(s0)); /* DEBT(ORDER): materialize 1.0f and keep s0 base before VU0 block */
@@ -110,7 +110,7 @@ u16 *func_002A4540(ScriptThread *s2, u16 *s4)
         }
     }
     if ((s16)s2->flags & 0x8000) {
-        func_002B56D8(s3->data.localMatrix, s2->localMatrix, s0);
+        op_mul_m(s3->data.localMatrix, s2->localMatrix, s0);
     } else if (s2->flags & 0x200) {
         func_002DD438((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)D_0054B7A0);
     } else {
@@ -125,7 +125,7 @@ void opus_chara_matrix_jack(Chr *chr, float *matrix);
 void func_002B52C0(void *a, void *b, void *c);
 void func_002B5318(void *a, void *b, void *c);
 
-u16 *func_002A4680(ScriptThread *th, u16 *pc)
+u16 *opu_matrix_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     Chr *chr = owu_chr_hd[sub->characterId];
@@ -139,7 +139,7 @@ u16 *func_002A4680(ScriptThread *th, u16 *pc)
         p = opus_local_get(th, sub);
         pc += 2;
         func_002DCF48(th, p);
-        func_002B5880(sub->pos, th, sub->pos);
+        op_apply_m_w1(sub->pos, th, sub->pos);
         func_002B5978(sub->params[1].xyz, sub->pos, 16.0f);
         sub->control.local.id = savedLocalId;
         break;
@@ -152,15 +152,15 @@ u16 *func_002A4680(ScriptThread *th, u16 *pc)
         p = th->m40[0];
         opus_get_bone_matrix(p, chr, (s16)pc[1]);
         pc += 2;
-        func_002B56D8(sub->data.localMatrix, th, p);
+        op_mul_m(sub->data.localMatrix, th, p);
         break;
     case 0x2000:
-        func_002B5880(sub->data.localMatrix[3], sub->data.localMatrix, sub->pos);
+        op_apply_m_w1(sub->data.localMatrix[3], sub->data.localMatrix, sub->pos);
         pc += 1;
         break;
     case 0x3000:
         pc += 1;
-        func_002B56D8(sub->data.localMatrix, sub->data.localMatrix, th->localMatrix);
+        op_mul_m(sub->data.localMatrix, sub->data.localMatrix, th->localMatrix);
         break;
     case 0x4000:
         pc += 1;
@@ -174,12 +174,12 @@ u16 *func_002A4680(ScriptThread *th, u16 *pc)
         op_unit_m(th);
         pc += 1;
         func_002B52C0(th, th, sub->params[0].xyz);
-        func_002B56D8(sub->data.localMatrix, sub->data.localMatrix, th);
+        op_mul_m(sub->data.localMatrix, sub->data.localMatrix, th);
         break;
     case 0x8000:
         opus_chara_root_m_get(th, chr);
         pc += 1;
-        func_002B56D8(sub->data.localMatrix, th, sub->data.localMatrix);
+        op_mul_m(sub->data.localMatrix, th, sub->data.localMatrix);
         break;
     }
     return pc;
@@ -240,7 +240,7 @@ search:
     return sub->data.localMatrix;
 }
 
-void func_002A4A38(void *a)
+void opus_view_screen_matrix(void *a)
 {
     func_002DD610(a, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
@@ -288,7 +288,7 @@ static inline u64 opuReadTex0(const s16 *words)
     return value;
 }
 
-u16 *func_002A4B40(ScriptThread *th, u16 *pc)
+u16 *opu_md_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     Oef2Hdr *res = th->pool.resources[sub->resourceIndex].effect;
@@ -338,10 +338,10 @@ u16 *func_002A4B40(ScriptThread *th, u16 *pc)
         pc += 2;
         op_unit_m_scale(th, sub->params[0].w * 0.000000476837158203125f);
         loc = opus_local_get(th, sub);
-        func_002B56D8(m40, D_004F4010, D_004F3FD0);
-        func_002B56D8(mC0, loc, th);
-        func_002B56D8(mC0, D_004F4010, mC0);
-        func_002B7590(m, mC0, th, m40, th->pool.slots.workBuffer);
+        op_mul_m(m40, D_004F4010, D_004F3FD0);
+        op_mul_m(mC0, loc, th);
+        op_mul_m(mC0, D_004F4010, mC0);
+        opu_md_etc_draw(m, mC0, th, m40, th->pool.slots.workBuffer);
         break;
     }
     case 0x6000: {
@@ -437,7 +437,7 @@ u16 *opu_part_init(ScriptThread *th, u16 *pc)
         sub->data.particle.scale *= h;
         break;
     case 0x2000: {
-        void *part = func_002B7388(op_oef2_a_get(res, 8, (s16)pc[1]), (s16)pc[2]);
+        void *part = op_oef2_entry_link(op_oef2_a_get(res, 8, (s16)pc[1]), (s16)pc[2]);
         op_oef2_a_set(res, 4, (s16)pc[3], part);
         pc += 4;
         break;
@@ -566,7 +566,7 @@ u16 *opu_part_kill(ScriptThread *o, u16 *pc)
     return pc + 1;
 }
 
-u32 func_002A5488(const HeapCfg *config) {
+u32 op_part_init_check(const HeapCfg *config) {
     return (u32)config->res > 0xFFFFF;
 }
 
@@ -660,13 +660,13 @@ void opus_get_bone_matrix(void *dst, Chr *chr, int bone);
 void opus_chara_matrix_jack(Chr *chr, float *matrix);
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
 
-u16 *func_002A5750(ScriptThread *th, u16 *pc)
+u16 *opu_matrix_chara(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     Chr *chr = owu_chr_hd[sub->characterId];
     void *loc;
 
-    func_00110AF0(chr);
+    Ch_GetDataScale(chr);
     if (th->flags & 0x800) {
         loc = opus_local_get(th, sub);
     }
@@ -681,7 +681,7 @@ do_chara:
             func_002B5348(th, th, sub->params[0].xyz, sub->pos);
         }
         if (th->flags & 0x800) {
-            func_002B56D8(sub->data.localMatrix, loc, th);
+            op_mul_m(sub->data.localMatrix, loc, th);
         } else {
             op_m_copy(sub->data.localMatrix, th);
         }
@@ -706,12 +706,12 @@ do_chara:
         opus_rt_m_chara(m100, sub->characterId, sub->params[0].w, 0, 0, th->inBattle);
         func_002B5348(th, m100, sub->params[0].xyz, sub->pos);
         if (th->flags & 0x800) {
-            func_002B56D8(th, loc, th);
+            op_mul_m(th, loc, th);
         }
         opus_get_bone_matrix(th->m80[0], chr, 0x8001);
-        if (((int (*)(int))func_002966E8)(sub->characterId) == 0) {
-            func_002B5880(th->m40[1], m100, th->m80[3]);
-            func_002B5880(th->m40[0], th, th->m80[3]);
+        if (((int (*)(int))opus_chara_center_check)(sub->characterId) == 0) {
+            op_apply_m_w1(th->m40[1], m100, th->m80[3]);
+            op_apply_m_w1(th->m40[0], th, th->m80[3]);
             th->translation[1] -= (th->m40[0][1] - th->translation[1]) * 0.5f;
             th->translation[0] -= (th->m40[0][0] - th->translation[0]) * 0.5f;
             th->translation[2] -= (th->m40[0][2] - th->translation[2]) * 0.5f;
@@ -731,7 +731,7 @@ do_chara:
         func_002B5348(th, th, sub->params[0].xyz, sub->pos);
 do_jack:
         if (th->flags & 0x800) {
-            func_002B56D8(sub->data.localMatrix, loc, th);
+            op_mul_m(sub->data.localMatrix, loc, th);
         } else {
             op_m_copy(sub->data.localMatrix, th);
         }
@@ -743,7 +743,7 @@ do_jack:
     return pc;
 }
 
-float func_00110AF0(Chr *chr);
+float Ch_GetDataScale(Chr *chr);
 int func_002B3D68(int n);
 extern float eff_sin_t[];
 extern u8 D_00373688[];
@@ -756,7 +756,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
     int flag1 = th->flags & 1;
     u16 bone = pc[1];
     Chr *chr = owu_chr_hd[sub->characterId];
-    float scale = func_00110AF0(chr);
+    float scale = Ch_GetDataScale(chr);
     float f;
     float *p30;
     int max_bone;
@@ -781,16 +781,16 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             void *m80 = th->m80[0];
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(m40, chr, bone);
-            func_002B56D8(th, th, m40);
+            op_mul_m(th, th, m40);
             func_002B5978(m80, p30, 10.0f / scale);
-            func_002B5880(m40, th, m80);
+            op_apply_m_w1(m40, th, m80);
             func_002B5978(sub->params[1].xyz, m40, 16.0f);
         } else {
             void *m40 = th->m40[0];
             void *m80 = th->m80[0];
             opus_get_bone_matrix(m40, chr, bone);
             func_002B5978(m80, p30, 10.0f / scale);
-            func_002B5880(m40, th, m80);
+            op_apply_m_w1(m40, th, m80);
             func_002B5978(sub->params[1].xyz, m40, 0.016f);
         }
         pc += 2;
@@ -816,7 +816,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         if (flag1) {
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(th->m40[0], chr, bone);
-            func_002B5880(th, th, th->m40[3]);
+            op_apply_m_w1(th, th, th->m40[3]);
             func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 1;
@@ -841,12 +841,12 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         if (flag1) {
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(th->m40[0], chr, bone);
-            func_002B56D8(th, th, th->m40[0]);
-            func_002B5880(th->m40[0], th, th->mC0[0]);
+            op_mul_m(th, th, th->m40[0]);
+            op_apply_m_w1(th->m40[0], th, th->mC0[0]);
             func_002B5978(sub->params[1].xyz, th->m40[0], 16.0f);
         } else {
             opus_get_bone_matrix(th->m40[0], chr, bone);
-            func_002B5880(th->m40[0], th, th->mC0[0]);
+            op_apply_m_w1(th->m40[0], th, th->mC0[0]);
             func_002B5978(sub->params[1].xyz, th->m40[0], 0.016f);
         }
         pc += 5;
@@ -865,7 +865,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             bone = max_bone;
         }
         if (flag1) {
-            func_00107428(chr, bone, 0, &th->result.vectors[0]);
+            Ch_ElemGetPos(chr, bone, 0, &th->result.vectors[0]);
             func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 3;
@@ -881,7 +881,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         }
         bone = (u16)tbl[idx + 1];
         if (flag1) {
-            func_00107428(chr, bone, 0, &th->result.vectors[0]);
+            Ch_ElemGetPos(chr, bone, 0, &th->result.vectors[0]);
             func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 2;
@@ -945,9 +945,9 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         }
         opus_chara_root_m_get(th, chr);
         opus_get_bone_matrix(th->m40[0], chr, (s16)pc[1]);
-        func_002B56D8(th, th, th->m40[0]);
+        op_mul_m(th, th, th->m40[0]);
         func_002B5978(pC0, pC0, 10.0f / scale);
-        func_002B5880(sub->pos, th, pC0);
+        op_apply_m_w1(sub->pos, th, pC0);
         return pc + 3;
     }
     case 9:
@@ -959,8 +959,8 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(th->m40[0], chr, (s16)pc[2]);
             opus_get_bone_matrix(th->m80[0], chr, (s16)pc[3]);
-            func_002B56D8(th->mC0[0], th, th->m40[3]);
-            func_002B56D8(th->mC0[1], th, th->m80[3]);
+            op_mul_m(th->mC0[0], th, th->m40[3]);
+            op_mul_m(th->mC0[1], th, th->m80[3]);
             {
                 /* INLINE_ASM: Lerp weapon bone positions th->mC0[0..1] by f and scale by 16.0f into sub->pos.
                  * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (lqc2/qmtc2.ni/vsub/vmulx/vadd/sqc2).
@@ -1040,9 +1040,9 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             id = (s16)pc[1];
             op_oef2_a_set(resource, 4, id, mem);
             if (th->flags & 0x800) {
-                func_002A72F8(mem, chr, idx, pool->slots.workBuffer);
+                op_mdc_all_make(mem, chr, idx, pool->slots.workBuffer);
             } else {
-                func_002A7308(mem, chr, idx, pool->slots.workBuffer);
+                op_mdc_all_make_delhide(mem, chr, idx, pool->slots.workBuffer);
             }
             st = opus_get_chr_status_index(chr, 0, 0);
             {
@@ -1084,8 +1084,8 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             opus_rt_m_chara(_a0, _a1, _f12, _a2, _a3, _t0);
         }
         loc = opus_local_get(th, sub);
-        func_002B56D8(mC0, loc, slot);
-        func_002B56D8(mC0, th->m2C0[0], mC0);
+        op_mul_m(mC0, loc, slot);
+        op_mul_m(mC0, th->m2C0[0], mC0);
         mdc = rcefChrDraw(m100, th, pool, sub, (s16)pc[1]);
         m100->flags |= 0x40;
         func_002B0DC8(m100, th, pool, sub, (s16 *)pc + 1);
@@ -1126,8 +1126,8 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             }
             opus_rt_m_chara(slot, sub->characterId, sub->params[0].w, th, sub->pos, th->inBattle);
             loc = opus_local_get(th, sub);
-            func_002B56D8(mC0, loc, slot);
-            func_002B56D8(mC0, th->m2C0[0], mC0);
+            op_mul_m(mC0, loc, slot);
+            op_mul_m(mC0, th->m2C0[0], mC0);
             if ((th->flags & 0x200) == 0) {
                 mdc = rcefChrDraw(m100, th, pool, sub, (s16)pc[1]);
             } else {
@@ -1158,9 +1158,9 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
                 entryIndex = (int)fv2;
             }
             ent = &mdc->entries[entryIndex];
-            func_002B56D8(slot, slot, ent->mat);
-            func_002B56D8(mC0, loc, slot);
-            func_002B56D8(mC0, th->m2C0[0], mC0);
+            op_mul_m(slot, slot, ent->mat);
+            op_mul_m(mC0, loc, slot);
+            op_mul_m(mC0, th->m2C0[0], mC0);
             func_002C9B78(mdcModel(ent), m100);
             break;
         }
@@ -1197,7 +1197,7 @@ u16 *func_002A6758(ScriptThread *th, u16 *pc)
 }
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, assembly control flow. */
-u16 *func_002A6878(ScriptThread *s2, u16 *s3)
+u16 *opu_matrix_bone(ScriptThread *s2, u16 *s3)
 {
     ScriptSub *s4 = s2->sub;
     Chr *s5 = owu_chr_hd[s4->characterId];
@@ -1220,12 +1220,12 @@ u16 *func_002A6878(ScriptThread *s2, u16 *s3)
     m40 = (u8 *)s2 + 0x40;
     opus_get_bone_matrix(m40, s5, s0);
     m80 = (u8 *)s2 + 0x80;
-    func_002B56D8(s2, s2, m40);
+    op_mul_m(s2, s2, m40);
     mC0 = (u8 *)s2 + 0xC0;
     op_unit_m_scale(m80, 999.99993896484375f);
     func_002B5978((float *)mC0, (float *)((u8 *)s4 + 0x90), 999.99993896484375f);
     func_002B5348(m80, m80, (u8 *)s4 + 0x30, mC0);
-    func_002B56D8(s2, s2, m80);
+    op_mul_m(s2, s2, m80);
     __asm__ volatile(
         "move $2, %0\n\t"
         "addiu $3, $0, 3\n"
@@ -1249,7 +1249,7 @@ u16 *func_002A6878(ScriptThread *s2, u16 *s3)
         ".set reorder"
         : : "r"(s2) : "$2", "$3", "memory");
     s3 += 2;
-    func_002B56D8((u8 *)s4 + 0xC0, (u8 *)s2 + 0x280, s2);
+    op_mul_m((u8 *)s4 + 0xC0, (u8 *)s2 + 0x280, s2);
     return s3;
 }
 
@@ -1293,7 +1293,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
             Ch_TextureSetImageBase(chr, -1, 0x3C00);
             center = th->m40;
             Ch_TextureSetClutBase(chr, -1, 0x2EE0);
-            func_002A7308((MdcHdr *)MDC_BREAK_MODEL, chr, 0, pool->slots.workBuffer);
+            op_mdc_all_make_delhide((MdcHdr *)MDC_BREAK_MODEL, chr, 0, pool->slots.workBuffer);
             op_mdc_mem_transfer_cue_free(chr);
             params = (MdcBreakParams *)((u8 *)pc + (s16)pc[1]);
             sub->a8.breakWork = work;
@@ -1343,7 +1343,7 @@ void opus_get_bone_matrix(void *dst, Chr *chr, int bone)
 
     if (bone & 0x8000) {
         Ch_ElemGetBaseMatrix(chr, Ch_OptposGetElement(chr, bone & 0xFF, &sp), d);
-        func_002B5880(d + 0x30, d, &sp);
+        op_apply_m_w1(d + 0x30, d, &sp);
     } else {
         Ch_ElemGetBaseMatrix(chr, bone, dst);
         MMI_SQ_ZERO(0x40, d);
@@ -1360,13 +1360,13 @@ void opus_get_bone_vertex(Vec4 *v, Chr *chr, int bone)
     if (bone & 0x8000) {
         _opu_Ch_OptposGet(chr, bone & 0x7FFF, v);
     } else {
-        func_00107428(chr, bone, 0, v);
+        Ch_ElemGetPos(chr, bone, 0, v);
     }
 }
 
 void opus_chara_root_m_get(void *dst, Chr *chr)
 {
-    float *v = func_00110840(chr);
+    float *v = Ch_GetOrgMatrix(chr);
 
     if (v != 0) {
         op_m_copy(dst, v);
@@ -1406,7 +1406,7 @@ void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int liv
         v.y = Ch_GetScaleY(chr);
         v.z = Ch_GetScaleZ(chr);
     }
-    func_002B5978((float *)&v, (float *)&v, func_00110AF0(chr) * scale * 0.001f * 0.00390625f);
+    func_002B5978((float *)&v, (float *)&v, Ch_GetDataScale(chr) * scale * 0.001f * 0.00390625f);
     op_unit_m_scale2(dst, &v);
     if (a2 != 0) {
         if (a3 != 0) {

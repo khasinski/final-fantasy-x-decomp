@@ -37,7 +37,7 @@ void func_00207F70(u8 *str, int x, int y, u8 a3, u8 a4)
     p->f12 = 0;
     p->f13 = a3;
     while (*str != 0) {
-        str = func_00204CA8(str, q);
+        str = TOGetFontInfo(str, q);
         TOMakePktFont1612(p, q);
     }
 }
@@ -47,7 +47,7 @@ int func_00208060(void)
     return 20;
 }
 
-u8 *func_00208068(int id)
+u8 *TOStdGetItemName(int id)
 {
     u8 *base;
     BattleItemData *e = MsGetRomItem(id, &base);
@@ -55,12 +55,12 @@ u8 *func_00208068(int id)
     return base + e->action.name.parts[0].offset;
 }
 
-u8 *func_00208090(int id)
+u8 *TOStdGetWeaponName(int id)
 {
-    return func_001C0040(id);
+    return MsGetSaveWeaponName(id);
 }
 
-u8 *func_002080B0(int id)
+u8 *TOGetComName(int id)
 {
     u8 *base;
     BattleActionData *e = MsGetComData(id, &base);
@@ -68,7 +68,7 @@ u8 *func_002080B0(int id)
     return base + e->name.parts[0].offset;
 }
 
-u8 *func_002080D8(int a)
+u8 *TOGetAbilityName(int a)
 {
     u8 *pos;
     BattleAutoAbility *t = MsGetRomAbility(a, &pos);
@@ -96,7 +96,7 @@ void func_00208100(s32 a0, u8 *s, int x, int y, int b13)
     while (*s != 0) {
         switch (TOGetGroup(*s)) {
         case 4:
-            func_00204CA8(s, q);
+            TOGetFontInfo(s, q);
             TOMakePktFont1612(p, q);
             break;
         case 2:
@@ -104,7 +104,7 @@ void func_00208100(s32 a0, u8 *s, int x, int y, int b13)
                 func_002082B8(a0, s, p);
             } else if (*s == 0x0B) {
                 func_001FABF0(s[1], p->box.x0, p->box.y0);
-                p->box.x0 += func_002083E8(s[1]);
+                p->box.x0 += TOGetButtonIconWidth(s[1]);
             }
             break;
         case 3:
@@ -129,7 +129,7 @@ void func_002082B8(s32 arg0, u8 *arg1, TextItem *arg2) {
             } else if (TOGetGroup(*p) == 3) {
                 { u8 *_a1 = p; __asm__("" : "+r"(_a1)); func_002082B8(arg0, _a1, arg2); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             } else {
-                func_00204CA8(p, D_00323930);
+                TOGetFontInfo(p, D_00323930);
                 TOMakePktFont1612(arg2, D_00323930);
             }
             p = TOSkipCode(p);
@@ -137,7 +137,7 @@ void func_002082B8(s32 arg0, u8 *arg1, TextItem *arg2) {
     }
 }
 
-int func_002083E8(u32 id)
+int TOGetButtonIconWidth(u32 id)
 {
     int r = 0;
 

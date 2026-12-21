@@ -28,7 +28,7 @@ int func_0015B368(S58FE54 *s)
                     return 0;
                 }
             }
-            func_001631E0(1);
+            read_err_disp_set(1);
             func_0015C808();
             func_0015DDB8();
         }
@@ -36,7 +36,7 @@ int func_0015B368(S58FE54 *s)
     return 1;
 }
 
-int func_0015B418(int a)
+int CdOpenCheck_sub(int a)
 {
     if (sceCdStatus() == 1) {
         for (;;) {
@@ -45,9 +45,9 @@ int func_0015B418(int a)
                     return 0;
                 }
             }
-            func_001631E0(1);
+            read_err_disp_set(1);
             if (a == 0) {
-                func_002D3FF0(0);
+                TkSyncV(0);
             } else {
                 func_0015C808();
             }
@@ -66,7 +66,7 @@ struct R7CdMode;
 int sceCdRead(int lbn, int sectors, void *buf, struct R7CdMode *mode);
 int sceCdBreak(void);
 
-void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
+void CdReadSectors(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
 {
     D_00591EB4 = buf;
     D_00591EBC = (int)mode;
@@ -87,13 +87,13 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
     if (s->b5075D != 0) {
         D_00591EB8 = buf + ((sectors - 1) << 11);
         if (s->w50544 < 0) {
-            func_001577A8(D_0056B800, D_0056B810, 0xC2);
+            movie_err(D_0056B800, D_0056B810, 0xC2);
         }
         hd_file_read_no_wait(lsn, (char *)buf, sectors << 11, s->b50764, s->w50544);
     } else {
         int cnt;
 
-        func_001631E0(0);
+        read_err_disp_set(0);
         for (;;) {
             for (cnt = 0; cnt < 60; cnt++) {
                 if (sceCdDiskReady(1) == 2) {
@@ -106,7 +106,7 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
                             return;
                         }
                     }
-                    func_001631E0(2);
+                    read_err_disp_set(2);
                 }
                 func_0015B368(s);
                 func_0015C808();
@@ -119,7 +119,7 @@ void func_0015B4B0(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
     }
 }
 
-int func_0015B798(int a, int size, int c, S58FE54 *s)
+int MovieCdRead(int a, int size, int c, S58FE54 *s)
 {
     int n = size / 2048;
     int m;
@@ -130,8 +130,8 @@ int func_0015B798(int a, int size, int c, S58FE54 *s)
         m = n;
     }
     D_00591EB0 = 1;
-    func_0015B4B0(a, m, c, D_0030DCE0, s);
-    func_0015B9E8(0, s);
+    CdReadSectors(a, m, c, D_0030DCE0, s);
+    hdd_MovieDiscWait(0, s);
     return 1;
 }
 
@@ -168,7 +168,7 @@ int movieOpenCd(S58FE54 *s)
     return 1;
 }
 
-int func_0015B918(int n, u8 *buf, int *out, S58FE54 *s)
+int hdd_StreamRead(int n, u8 *buf, int *out, S58FE54 *s)
 {
     int sectors;
 
@@ -187,14 +187,14 @@ int func_0015B918(int n, u8 *buf, int *out, S58FE54 *s)
     } else {
         D_00591E9C = 0;
     }
-    func_0015B4B0(D_00591E78[0], sectors, (int)buf, D_0030DCE0, s);
+    CdReadSectors(D_00591E78[0], sectors, (int)buf, D_0030DCE0, s);
     D_00591E78[0] += sectors;
     return 1;
 }
 
 extern u8 D_0030DCE8[];
 
-int func_0015B9E8(int a0, S58FE54 *s)
+int hdd_MovieDiscWait(int a0, S58FE54 *s)
 {
     int st;
     int stopped;
@@ -232,7 +232,7 @@ int func_0015B9E8(int a0, S58FE54 *s)
                     func_0015B350();
                     D_00591EB0 = 1;
                     func_0015B368(s);
-                    func_0015B4B0(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
+                    CdReadSectors(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
                 }
                 func_0015C808();
                 if (a0 != 0) {
@@ -245,12 +245,12 @@ int func_0015B9E8(int a0, S58FE54 *s)
                 }
                 cnt++;
             }
-            func_0015B4B0(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
+            CdReadSectors(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
         }
     }
 }
 
-int func_0015BBA8(S58FE54 *s)
+int hdd_DiskChangedCached(S58FE54 *s)
 {
     if (s->b5075D != 0) {
         return D_00591EB0;

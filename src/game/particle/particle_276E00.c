@@ -8,7 +8,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 
-int func_00276E00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+int pppDrawShapeCameraDisPosAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
@@ -25,7 +25,7 @@ int func_00276E00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void func_00276EC8(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeCameraDisPosCon(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
@@ -39,21 +39,21 @@ void func_00276EC8(T6_PObj *o, T6_PrEnt *ctx)
     s->done = 0;
 }
 
-void func_00276F50(T6_PObj *base, T6_PrEnt *ctx)
+void pppDrawShapeCameraDisPosDes(T6_PObj *base, T6_PrEnt *ctx)
 {
     T6_PSysB *w = SLOT_WORK(T6_PSysB, base, ctx, 0);
 
     if (w->parts != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->parts);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->parts);
         w->parts = 0;
     }
     if (w->colors != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->colors);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->colors);
         w->colors = 0;
     }
 }
 
-void func_00276FB8(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
@@ -69,7 +69,7 @@ void func_00276FB8(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     if (D_006A3924->tbl[k->id] == 0) {
         return;
     }
-    if (s->parts == 0 && !func_00276E00(o, k, ctx)) {
+    if (s->parts == 0 && !pppDrawShapeCameraDisPosAlloc(o, k, ctx)) {
         return;
     }
     t = o->t;
@@ -96,10 +96,10 @@ void func_00276FB8(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     }
     if (D_006A3BC4 == 0) {
         if (ppvMng->stopMode == 0) {
-            func_00277298(o, k, ctx);
+            pppShapeCameraDisPosEmit(o, k, ctx);
         }
-        func_002773A0(o, k, ctx, s);
-        func_00278000(k, s);
+        pppDrawShapeCameraDisPosRender(o, k, ctx, s);
+        pppShapeCameraDisPosStep(k, s);
     }
 }
 
@@ -117,25 +117,25 @@ void func_00277188(Particle *p, PtEmitterB *k, T6_PSysB *s)
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
     p->vel.w = 0.0f;
-    func_00270E40(&p->vel.x, k->velocityRange, 0);
+    KeVecAddRandom(&p->vel.x, k->velocityRange, 0);
     p->scale.x = k->scale.x;
     p->scale.y = k->scale.y;
     p->scale.z = k->scale.z;
     p->scale.w = 0.0f;
-    func_00270EE8(&p->scale.x, k->scaleRange, 0);
+    KeVecScaleRandom(&p->scale.x, k->scaleRange, 0);
     p->scaleStep.x = k->scaleStep.x;
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
-    func_00270E40(&p->rotation.x, k->rotationRange, 0);
+    KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
 void func_002DCF48(void *, void *);
 
-void func_00277298(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
+void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
     float mat[4][4];
@@ -150,7 +150,7 @@ void func_00277298(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
         Particle *p = &s->parts[s->next];
         func_00277188(p, k, s);
         VU0_COPY_VEC_VF31(&p->position.x, &mat[3][0]);
-        func_00270E40(&p->position.x, k->spread, k->spreadMode);
+        KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
         s->next++;
         if ((u32)s->next >= (u32)k->count) {
             s->next = 0;
@@ -160,7 +160,7 @@ void func_00277298(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
 }
 
 
-void func_002773A0(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
+void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -284,7 +284,7 @@ void func_002773A0(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
 }
 
 
-void func_00278000(PtEmitterB *e, PtOwnerB *o)
+void pppShapeCameraDisPosStep(PtEmitterB *e, PtOwnerB *o)
 {
     ShapeAnimation *anim = D_006A3924->tbl[e->id];
     Particle *p = o->parts;

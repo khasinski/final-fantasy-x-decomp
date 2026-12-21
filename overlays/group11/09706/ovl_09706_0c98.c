@@ -19,12 +19,12 @@ int func_01B00C98(void) {
     D_006A3BCC = D_01B00408;
     if (func_0014AA50(0) && D_01B003D8 == 0) {
         D_01B00648 = 0;
-        D_01B00424 = func_002B2E30(D_01B00658, 0, 0, 0);
+        D_01B00424 = op_func_before_wot_set(D_01B00658, 0, 0, 0);
         func_002B2C50(1);
         D_01B003D8++;
     }
     if (func_0014AA50(1)) {
-        func_002B2F20(D_01B00424);
+        op_func_before_wot_free(D_01B00424);
         func_002B2C50(0);
         func_01B015A0(D_01B00538);
         MsEffectTerminate(D_01B00420);

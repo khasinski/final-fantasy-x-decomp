@@ -31,8 +31,8 @@ void func_001609A8(s32 x, s32 y, char *str); /* debug text print, stubbed out */
 
 /* c_1402F8 */
 float func_00138C88(void);
-void func_002D4D58(float *out, float a, float b, float c);
-/* DEBT(NAME): record written by the script opcode handler func_001406F0 */
+void Math_PolarToVector(float *out, float a, float b, float c);
+/* DEBT(NAME): record written by the script opcode handler Script_OpReqSw */
 typedef struct OpRes1406 {
     u8 pad0[0x1F];
     u8 valid;
@@ -50,9 +50,9 @@ extern char D_0056C298[]; /* "host0:/ffx/proj/map/f_particle/b%03d.bin" */
 extern char D_0056C2C8[]; /* "host0:/ffx/proj/map/f_particle/b%03d.pdt" */
 void func_00174870(char *bin, char *pdt);
 void func_0019BBD0(int n);
-void func_002697B8(void);
-void *func_001720F8(char *path);
-int func_00172188(char *path);
+void pppFpFree(void);
+void *yiLibReadmalloc(char *path);
+int yiLibFilesize(char *path);
 void func_002DD020(float *d, float *a, float *b);
 void func_002DD080(Blk64 *d, Blk64 *a, float *b);
 void yiRotMatrixSeq(Blk64 *m, float *v, int id);
@@ -62,11 +62,11 @@ void yiRenderEnable(int v);
 void func_00175468(struct Sys597F00 *s, int a, int b, int c);
 void yiRender_reset(struct Sys597F00 *s);
 void Yn_BgInit(void);
-void *func_0017DBA0(int size);
+void *yiMalloc(int size);
 int sa_task_buff_size_get(int n);
 SaTaskGroup *sa_task_init(int n);
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *t, int owned);
-void *func_0017DBC8(int size);
+void *yiMalloc64(int size);
 void yiTexReadCallback(CdReadRequest *req);
 extern Blk64 D_005FFFD0[2]; /* DEBT(TYPE): two matrices built by yiGetLightInfo */
 int func_00184AA8(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32 flags, void *matrix, float *min, float *max, int debug);
@@ -83,15 +83,15 @@ void func_002D76B8(int a, int b, int c, int d);
 /* c_15ACC0 */
 extern s8 D_00591EB0;
 int func_0015B850(void);
-void func_0015B4B0(int a, int n, int c, u8 *d, struct S58FE54 *s);
-int func_0015B9E8(int a, struct S58FE54 *s);
+void CdReadSectors(int a, int n, int c, u8 *d, struct S58FE54 *s);
+int hdd_MovieDiscWait(int a, struct S58FE54 *s);
 int func_206C650(int a, struct S58FE54 *s); /* DEBT(NAME): target outside the main image */
-int func_0015BBA8(struct S58FE54 *s);
-int func_0015B918(int n, u8 *buf, int *out, struct S58FE54 *s);
+int hdd_DiskChangedCached(struct S58FE54 *s);
+int hdd_StreamRead(int n, u8 *buf, int *out, struct S58FE54 *s);
 void audioDma(s16 *buf, int n, struct S58FE54 *s);
 int sceCdStatus(void);
 int sceCdDiskReady(int a);
-void func_001631E0(u8 v);
+void read_err_disp_set(u8 v);
 void func_0015B350(void);
 int movie_hdd_file_open(int i, u64 sector);
 void audioStop(struct S58FE54 *s);
@@ -101,8 +101,8 @@ extern int D_00591EA0;
 extern int D_00591EA4;
 extern int D_00591EA8;
 extern int D_00591EAC;
-void func_0015ACC0(u8 *a, u8 *b, u8 *c, struct S58FE54 *s); /* DEBT(TYPE) */
-/* IPU scratchpad layout initialized by func_0015F338. */
+void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct S58FE54 *s); /* DEBT(TYPE) */
+/* IPU scratchpad layout initialized by IpuInitBlockPointers. */
 typedef struct MovWork {
     u8 *blk[4];
     s32 motionX, motionY;
@@ -117,7 +117,7 @@ typedef struct MovWork {
 } MovWork;
 
 void func_0015C5A8(MovWork *work);
-void func_0015F338(void);
+void IpuInitBlockPointers(void);
 extern u8 D_0030DD70[64];
 extern u8 D_0030DDB0[64];
 
@@ -136,9 +136,9 @@ extern char D_0056BDD8[]; /* "hdd_unmount_out_ok" */
 extern char D_0056BDF0[]; /* "hdd_unmount_out_err" */
 extern s8 D_0030DE68[8];
 int sceMount(char *dev, char *path, int flag, void *arg, int len); /* mount */
-void func_001660C0(void);
-void func_001661A8(void);
-char *func_001672C0(void);
+void hdd_set_pass_names_x(void);
+void hdd_set_pass_names(void);
+char *GetSaveProductCode(void);
 extern char D_00597988[0x40]; /* path of the async read job */
 extern u8 *D_005979C8;
 extern int D_005979CC;
@@ -147,7 +147,7 @@ extern int D_0058FE68;
 extern int D_0058FE6C;
 extern int D_0030DE54;
 int hdd_rmode_get(int i);
-int func_0020D468(void);
+int TOMovieMessageEnd(void);
 extern SaTaskGroup *D_0030D418;
 extern char D_0056BEA8[]; /* "hdd_format_check_in" */
 extern char D_0056BEC8[]; /* "hdd_format_check_out" */

@@ -148,5 +148,5 @@ void func_01B060C0(void) {
     sub->count = 3;
     func_01B0A388(&D_01B0DEB0, p2730);
     func_01B069F0();
-    func_00110540(func_01B06880(), 0.0f, 1);
+    Ch_SetTransparent(func_01B06880(), 0.0f, 1);
 }

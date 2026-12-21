@@ -23,7 +23,7 @@ int MsMusicSync(int a)
     return r;
 }
 
-int func_001DFCB8(int a)
+int MsMusicStop(int a)
 {
     SndMusicStop(a);
     SndMusicClear(a);
@@ -40,7 +40,7 @@ void MsNowMusicStop(void)
 
 void MsMusicVolume(int a, int b)
 {
-    func_002D85F0(SndGetNowPlayMusic(), b, a);
+    SndMusicVolumeTranslate(SndGetNowPlayMusic(), b, a);
 }
 
 extern u16 D_0031FF90[];
@@ -67,7 +67,7 @@ typedef struct {
     u32 w175C[280];
 } Gs1DFD60;
 
-u32 func_001DFD60(u32 id, int idx)
+u32 MsChrSeGet(u32 id, int idx)
 {
     u32 res = 0;
     u16 *tbl;
@@ -147,11 +147,11 @@ void MsChrSEfoot(int arg, int v)
     MsGetChr(id)->fCF = v;
 }
 
-int func_001DFFA0(int id, int b) {
+int MsChrSePlay(int id, int b) {
     u32 r;
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
-        r = func_001DFD60(id, b);
+        r = MsChrSeGet(id, b);
         if (r != 0 && D_003172F0.f2010 != r) {
             MsSEP3Dregist(3, id, r, 0, 0);
             D_003172F0.f2010 = r;
@@ -161,11 +161,11 @@ int func_001DFFA0(int id, int b) {
     return 0;
 }
 
-u32 func_001E0030(int id, int b) {
+u32 MsChrSePlay2(int id, int b) {
     u32 r;
     if (MsGetChrTop() != 0) {
         id &= 0xFF;
-        r = func_001DFD60(id, b);
+        r = MsChrSeGet(id, b);
         if (r != 0) {
             MsSEP3Dregist(3, id, r, 1, 0);
             return r;
@@ -174,12 +174,12 @@ u32 func_001E0030(int id, int b) {
     return 0;
 }
 
-int func_001E00A0(u8 id, int b)
+int MsChrSePlayUnhasted(u8 id, int b)
 {
     int r = 0;
 
     if (MsGetChr(id)->params.statusTurns[BTL_HASTE] == 0) {
-        r = func_001DFFA0(id, b);
+        r = MsChrSePlay(id, b);
     }
     return r;
 }
@@ -192,14 +192,14 @@ int MsChrSEplayMotion(int id, int b) {
         id &= 0xFF;
         c = MsGetChr(id);
         if (c->f15 != 0 && c->f40 != 0.0) {
-            r = func_001DFFA0(id, b);
+            r = MsChrSePlay(id, b);
         }
     }
     return r;
 }
 
-int func_001E0188(u8 id, int unused, int v) {
-    u32 h = func_001DFD60(id, unused);
+int MsChrSeFade(u8 id, int unused, int v) {
+    u32 h = MsChrSeGet(id, unused);
     if (h != 0) {
         MsSEP3DfadeOut(h, v);
         return -1;
@@ -229,7 +229,7 @@ u32 MsRegSEplay2(int id, u32 v) {
     return 0;
 }
 
-int func_001E0290(u8 id, int key)
+int MsRegSEplay3(u8 id, int key)
 {
     int r = 0;
 
@@ -248,27 +248,27 @@ int MsRegSEfade(int a, u32 key, int c)
     return 0;
 }
 
-void func_001E0328(void) {
+void MsInitChrAbilityMap(void) {
     int i;
     for (i = 0; i < 8; i++) {
         MsStructClear(&D_00662EF0[i], sizeof(D_00662EF0[i]));
     }
 }
 
-SphereGridBonuses *func_001E0378(int i) {
+SphereGridBonuses *MsGetAbilityMap(int i) {
     if ((u32)i >= 8) {
         return 0;
     }
     return &D_00662EF0[i];
 }
 
-void func_001E03A0(int a, int v)
+void MsAbilityMapSetCommand(int a, int v)
 {
     SphereGridBonuses *b;
 
     if ((v >> 12) == 3) {
         v &= 0xFFF;
-        b = func_001E0378(a);
+        b = MsGetAbilityMap(a);
         b->commandBits[v / 16] |= 1 << (v & 0xF);
     }
 }
@@ -291,8 +291,8 @@ extern double D_0056F7E8;
 extern double D_0056F7F0;
 double func_002ED038(float);
 void MsMoveSplineSet(int v);
-void func_001AC3D0(float *dst, float *a, float *b);
-void func_001AC258(float *dst, float *a, float *b, float f);
+void MsAddPoint(float *dst, float *a, float *b);
+void MsVectorNormal2(float *dst, float *a, float *b, float f);
 void func_001AC290(float *dst, float *a, float *b, float f1, float f2);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
@@ -333,17 +333,17 @@ void MsSetBallSpline(int id) {
         if (target == owner_id && chr->fE0 == 0) {
             func_001B6790(target, pos);
             func_001B6E48(target, rot);
-            func_001AC750(tmp, 0, rot[0], 0.0f, 40.0f);
-            func_001AC3D0(pos, pos, tmp);
+            MsVectorPolar2Rect(tmp, 0, rot[0], 0.0f, 40.0f);
+            MsAddPoint(pos, pos, tmp);
             if (D_003193EE == 0) {
                 pos[1] = MsGetChrGround(target);
             }
         } else {
             float d = MsGetMoveTargetPos(id, chr, 12, pos, 0);
-            func_001AC3D0(pos, pos, D_00662FD0);
+            MsAddPoint(pos, pos, D_00662FD0);
             if (dmg == 1) {
-                func_001AC258(tmp, chr->f50, pos, d);
-                func_001AC3D0(pos, pos, tmp);
+                MsVectorNormal2(tmp, chr->f50, pos, d);
+                MsAddPoint(pos, pos, tmp);
                 if (D_003193EE == 0) {
                     pos[1] = MsGetChrGround(target);
                 }

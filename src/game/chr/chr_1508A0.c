@@ -57,7 +57,7 @@ int Native_5006_ChrSetScaleAll(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r1 == 0) {
         return 0;
     }
-    func_00110770(r1, r2);
+    Ch_SetScaleAll(r1, r2);
     return 0;
 }
 
@@ -96,7 +96,7 @@ int Native_500b_ChrSetGroundHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r1 == 0) {
         return 0;
     }
-    func_00110568(r1, r2);
+    Ch_SetJimen(r1, r2);
     return 0;
 }
 
@@ -108,7 +108,7 @@ int Native_500a_ChrSetHitHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    ((void (*)(Chr *, double))func_00110848)(c, func_002ED038(v)); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
+    ((void (*)(Chr *, double))Ch_SetHiju)(c, func_002ED038(v)); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
     return 0;
 }
 
@@ -122,7 +122,7 @@ int func_00150BA0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_00110678(chr, v1);
+    Ch_DisableID(chr, v1);
     return 0;
 }
 
@@ -147,7 +147,7 @@ int func_00150C50(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_00110698(chr, v1);
+    Ch_DisableBodyHit(chr, v1);
     return 0;
 }
 

@@ -32,7 +32,7 @@ u8 *MsGetChrTop(void) {
     return D_00662570;
 }
 
-void func_001B41A0(void) {
+void MsBtlChrFreeMem(void) {
     if (D_00662570 != 0) {
         func_0011D590(D_00662570, 5);
     }
@@ -158,7 +158,7 @@ void MsBtlChrFreeAll(void)
     }
 }
 
-int func_001B4538(BtlChr *c) {
+int MsChrCreatePacket(BtlChr *c) {
     Chr *chr = c->chr;
     int r = 0;
 
@@ -177,7 +177,7 @@ void MsBtlChrFree(s32 id, s32 v)
 
     i = 0;
     chr = MsGetChr(id);
-    func_001B57F0(id, 0);
+    MsSetChrVisibleAppear(id, 0);
     MsResetBindEffect(id);
     MsStatusEffectClear(id);
     MsAtelRequestCancel(2, 0, id + 5);
@@ -200,7 +200,7 @@ void MsBtlChrInfoFree(BtlChr *chr) {
 }
 
 extern s8 D_003193FA;
-extern void func_001B4D48(Chr *chr, BtlChr *c);
+extern void MsSetChrEngine(Chr *chr, BtlChr *c);
 
 
 Chr *MsBtlChrRegist(int a, s32 model)
@@ -213,7 +213,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
     float weight;
     int show;
 
-    func_001B4538(c);
+    MsChrCreatePacket(c);
     chr = c->chr;
     if (chr == 0) {
         created = 1;
@@ -230,7 +230,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
         Ch_GetPos(chr, &pos[0], &pos[1], &pos[2]);
     }
     if (c->f10C == 0) {
-        c->f1A4 = func_001109E0(chr);
+        c->f1A4 = Ch_GetThicknessBtl(chr);
     }
     if (c->f10D == 0) {
         c->f1A8 = (MsGetChrHeight(id) * 13.0f) / 14.0f;
@@ -246,11 +246,11 @@ Chr *MsBtlChrRegist(int a, s32 model)
     Ch_SetScale(chr, 7, c->f60, c->f64, c->f68);
     Ch_BindSetScale(chr, c->f6C);
     Ch_SetSp(chr, 0.0f);
-    func_00110540(chr, 1.0f, 0);
+    Ch_SetTransparent(chr, 1.0f, 0);
     Ch_EffectSetEffectLevel(chr, c->fAEC);
     func_001B4900(c);
     MsSetMotBinAddress(c, c->f17B);
-    func_001B4D48(chr, c);
+    MsSetChrEngine(chr, c);
     if (c->effectResource == 0) {
         c->effectResource = Ch_EffectGetResidentPtr(chr);
     }
@@ -274,14 +274,14 @@ Chr *MsBtlChrRegist(int a, s32 model)
         c->f1F = 1;
         op_et_bindeff(chr);
     }
-    func_001B57F0(id, show);
+    MsSetChrVisibleAppear(id, show);
     return chr;
 }
 
 int func_001B4900(BtlChr *p) {
     int r = p->normalCalc.flags != 0;
     if (p->chr != 0) {
-        func_00107C20(p->chr, r);
+        Ch_SetCalcNorm2(p->chr, r);
     }
     return r;
 }
@@ -346,7 +346,7 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
         }
     }
     hdl = wep->chr;
-    func_001B4538(wep);
+    MsChrCreatePacket(wep);
     if (model != 0 && hdl == 0) {
         created = 1;
         hdl = func_00102B98(model);
@@ -406,14 +406,14 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
         wep->f2E[0] = f2E;
         wep->f32 = f32;
         wep->f34 = f34;
-        func_001B4D48(hdl, wep);
+        MsSetChrEngine(hdl, wep);
         chr->f175 = f175;
         if (f175 == 0 || chr->weaponVisible == 0) {
-            func_00110738(hdl, 1);
+            Ch_SetHideBattle(hdl, 1);
             func_00110718(hdl, 1);
         } else if (created != 0) {
-            func_00110540(hdl, 0.0f, 0);
-            func_00110540(hdl, 1.0f, 8);
+            Ch_SetTransparent(hdl, 0.0f, 0);
+            Ch_SetTransparent(hdl, 1.0f, 8);
         }
         MsAttachWeapon(chr_id, slot);
         if (a1 == 0) {
@@ -423,7 +423,7 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
     return hdl;
 }
 
-void func_001B4D48(Chr *chr, BtlChr *c)
+void MsSetChrEngine(Chr *chr, BtlChr *c)
 {
     Ch_SetOffset(chr, 0, 0, 0);
     Ch_SetHideCalc(chr, c->f37);
@@ -436,7 +436,7 @@ void func_001B4D48(Chr *chr, BtlChr *c)
     Ch_EnClip(chr, 0);
     Ch_SetClipZ(chr, 5000.0f);
     msSetChrBodyHit(c, 2, 1);
-    func_001B6310(c, 2, -1);
+    msSetChrShadowReq(c, 2, -1);
 }
 
 s32 func_001B4E18(int arg) {
@@ -538,7 +538,7 @@ int MsDetachWeapon(int id, int i)
         c->f176[i] = 1;
         func_001B51A0(id, 0);
         Ch_OptposGet(t, s->fD, pos);
-        f = func_00110288(t);
+        f = Ch_GetRot(t);
         Ch_BindToElem(chr, 0, 0);
         Ch_SetPos3(chr, pos[0], pos[1], pos[2]);
         Ch_SetDirF(chr, f);

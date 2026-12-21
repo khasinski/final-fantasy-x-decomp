@@ -25,7 +25,7 @@ int Native_710e_ReelFirstSetByte(void)
     u8 *p;
 
     for (i = 0; i < 4; i++) {
-        p = func_001E4A30(i);
+        p = MsGetReelEntry(i);
         if (*p) {
             return *p;
         }
@@ -39,7 +39,7 @@ int func_001EEDA8(void)
     u8 *p;
 
     for (i = 0; i < 4; i++) {
-        p = func_001E4A30(i);
+        p = MsGetReelEntry(i);
         if (p[0] != 0) {
             return p[1];
         }
@@ -65,7 +65,7 @@ int Native_7017_ChrSetEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int id = *func_00144158(a);
 
-    if (func_001CF6F8(id, y, 7, x, 1) != 0) {
+    if (MsSetChrEffect(id, y, 7, x, 1) != 0) {
         MsGetChr(id)->fAD2++;
     }
     return 0;
@@ -76,7 +76,7 @@ int Native_7082_ChrSetEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    return func_001CF6F8(*func_00144158(a), y, 1, x, 1);
+    return MsSetChrEffect(*func_00144158(a), y, 1, x, 1);
 }
 
 int Native_7083_WeaponEffectCreate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -107,7 +107,7 @@ int Native_7062_ChrSetEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    return func_001CF458(*func_00144158(a), y, x, 1);
+    return MsSetChrEffect8(*func_00144158(a), y, x, 1);
 }
 
 int Native_7090_EtCriticalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -124,8 +124,8 @@ int Native_70d3_ChrSetEffect7(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
 
-    i = func_001B8198(*func_00144158(a), i, 0, 1);
-    if (func_001CF6F8(i, y, 7, x, 1) != 0) {
+    i = Battle_FirstSelectedActor(*func_00144158(a), i, 0, 1);
+    if (MsSetChrEffect(i, y, 7, x, 1) != 0) {
         MsGetChr(i)->fAD2++;
     }
     return 0;
@@ -137,7 +137,7 @@ int Native_70e5_SetOwnerEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_001CF4B0(func_001B8198(*func_00144158(a), z, 0, 1), y, x);
+    MsSetOwnerEffect7(Battle_FirstSelectedActor(*func_00144158(a), z, 0, 1), y, x);
     return 0;
 }
 
@@ -147,7 +147,7 @@ int Native_70e6_SetOwnerEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_001CF558(func_001B8198(*func_00144158(a), z, 0, 1), y, x);
+    MsSetOwnerEffect8(Battle_FirstSelectedActor(*func_00144158(a), z, 0, 1), y, x);
     return 0;
 }
 
@@ -157,7 +157,7 @@ int Native_70d4_ChrSetEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    return func_001CF458(func_001B8198(*func_00144158(a), z, 0, 1), y, x, 1);
+    return MsSetChrEffect8(Battle_FirstSelectedActor(*func_00144158(a), z, 0, 1), y, x, 1);
 }
 
 int func_001EF358(Actor *a, AtelOpState *op, ScriptCtx *ctx)

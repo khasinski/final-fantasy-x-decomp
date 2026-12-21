@@ -441,7 +441,7 @@ typedef struct Task {
 #define MENU_MAP(window) (&(window)->data.map)
 #define MENU_RAW(window) (&(window)->data.raw)
 
-/* DEBT(TYPE): record whose word at 0x08 is a flag (func_00235230/func_002351F8); probably the same family as Task */
+/* DEBT(TYPE): record whose word at 0x08 is a flag (MenuConfig_SetEnglish/MenuConfig_GetEnglish); probably the same family as Task */
 /* Eleven configuration records at 0x325D60, spaced 0x30 bytes apart. */
 typedef struct MenuConfigItem {
     s32 x00;

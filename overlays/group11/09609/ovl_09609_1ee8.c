@@ -26,7 +26,7 @@ void func_01B01EE8(void) {
     D_01B0E1A4 = 0;
     D_01B0E1A8 = 0;
     D_01B0E19C = 10;
-    D_01B0E198 = func_002B2E10(func_01B01A40, 0, 0, 0);
+    D_01B0E198 = op_func_after_ot3d_set(func_01B01A40, 0, 0, 0);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
 }
@@ -71,7 +71,7 @@ void func_01B01F58(P9Vm *arg0) {
 
 void func_01B02078(void) {
     func_0011ABA8(0);
-    func_002B2F18(D_01B0E198);
+    op_func_after_ot3d_free(D_01B0E198);
     D_01B0E198 = -1;
 }
 

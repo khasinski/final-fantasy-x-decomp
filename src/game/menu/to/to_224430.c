@@ -13,7 +13,7 @@ void TkMenuCtrlWorldMap(Task *o)
     s32 *state = &o->control.step;
     u16 trig;
 
-    func_00220318();
+    TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
     switch (o->control.step) {
@@ -26,7 +26,7 @@ void TkMenuCtrlWorldMap(Task *o)
         }
         break;
     case 2:
-        func_0020CD30(0x12, 0x17, (void *)0x800000);
+        TODVDFileStartRead(0x12, 0x17, (void *)0x800000);
         *state = 3;
         break;
     case 3:
@@ -40,7 +40,7 @@ void TkMenuCtrlWorldMap(Task *o)
         *state = 5;
         break;
     case 5:
-        if (func_00224910() == 0x80) {
+        if (TkMenuWorldMapWindowWord64() == 0x80) {
             *state = 6;
         }
         break;
@@ -55,16 +55,16 @@ void TkMenuCtrlWorldMap(Task *o)
         break;
     case 8:
         TOSeqStopScene(1, D_005712E0);
-        func_00224920(-6);
+        TkMenuWorldMapWindowSetWord68(-6);
         *state = 9;
         break;
     case 9:
-        if (func_00224910() == 0) {
+        if (TkMenuWorldMapWindowWord64() == 0) {
             *state = 10;
         }
         break;
     case 10:
-        func_00224698();
+        MenuWorldMap_CloseWindow();
         TkMenuMainSleepMenu(0x17);
         break;
     }
@@ -86,7 +86,7 @@ void func_00224600(void) {
 
 Task * func_00224608(void)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     D_00693360 = t;
     t->canClose = 0;
@@ -107,7 +107,7 @@ Task * func_00224608(void)
     return t;
 }
 
-void func_00224698(void)
+void MenuWorldMap_CloseWindow(void)
 {
     if (D_00693360 != 0) {
         D_00693360->closeRequested = 1;
@@ -133,7 +133,7 @@ extern s32 D_0032427C;
 extern s32 D_00324288;
 extern s32 D_0032428C;
 void func_002002D0(int, int, int, int);
-void func_0020DF10(int, void *, int, int);
+void TOSeqSetScenePosByName(int, void *, int, int);
 
 void TOMenuDrawWorldMapWindow(Task *t)
 {
@@ -156,7 +156,7 @@ void TOMenuDrawWorldMapWindow(Task *t)
             mx /= 2;
             my = my / 2 - 0x10;
             TOSeqStartScene(1, D_005712E0);
-            func_0020DF10(1, D_005712E0, mx, my);
+            TOSeqSetScenePosByName(1, D_005712E0, mx, my);
         }
         if (D_00324270 < D_00324280) {
             minx = D_00324270;
@@ -175,12 +175,12 @@ void TOMenuDrawWorldMapWindow(Task *t)
     TOMenuDrawKickTmp();
 }
 
-s32 func_00224910(void)
+s32 TkMenuWorldMapWindowWord64(void)
 {
     return MENU_MAP(D_00693360)->alpha;
 }
 
-void func_00224920(s32 v)
+void TkMenuWorldMapWindowSetWord68(s32 v)
 {
     MENU_MAP(D_00693360)->alphaStep = v;
 }

@@ -10,7 +10,7 @@ int MsVoiceStatus(void);
 extern u8 *D_003257A4;
 extern u8 D_00693B88[];
 
-/* 24-byte layout record copied by func_00229CE8 (2-byte aligned: copied with ldl/ldr). DEBT(NAME): guessed */
+/* 24-byte layout record copied by MenuStatus_OffsetRect (2-byte aligned: copied with ldl/ldr). DEBT(NAME): guessed */
 typedef struct U3Box {
     s16 x;
     s16 y;
@@ -19,18 +19,18 @@ typedef struct U3Box {
     u8 pad08[0x10];
 } U3Box;
 extern U3Box D_00693900;
-void func_00223E98(void);
+void BtlEnd_BuildList(void);
 
 /* DEBT(TYPE): funcs.h declares func_002DA610 void; TODrawKick was compiled against an int-returning prototype */
 #define func_002DA610_int(a, b) (((int (*)(int, int))func_002DA610)(a, b))
 
-void func_001FA548(int x, int y, int w, int h);
+void TOMkpWindowPlain(int x, int y, int w, int h);
 
 /* DEBT(TYPE): MsSetSaveConfigEnglish returns int, but the callers in c_20B6A8 were compiled against a void prototype */
 #define MsSetSaveConfigEnglish_void(a) (((void (*)(int))MsSetSaveConfigEnglish)(a))
 
-void func_00237818(void);
-void func_0022FB10(void);
+void TkMenuCloseSubCmdWindow(void);
+void TkMenuSummonCloseWindow(void);
 void TOMenuExecLayerHandle(int a, int b, int c);
 
 /* ASCII 0x20..0x7A -> 2-byte game charset table at 0x003248C0 ({prefix, code}; prefix 0 = one byte).
@@ -41,25 +41,25 @@ extern u8 D_003248C1[];
 extern BattleCommand D_003252A8;
 extern s16 D_003252A4;
 extern s32 D_00325670;
-void func_0021ECC0(void);
-void func_002184B8(void);
+void TOBtlMemoryCursorPos(void);
+void TOBtlCloseHelpWin(void);
 extern char D_0056FD30[];
 
 void func_001FE7F8(int kind, int x, int y);
 
 /* DEBT(TYPE): defined with a u8 id in c_1DF4E8.c, but the script callers in c_1ED130 pass the id unmasked */
-#define func_001E00A0_i(id, b) (((int (*)(int, int))func_001E00A0)(id, b))
-#define func_001E0290_i(id, b) (((int (*)(int, int))func_001E0290)(id, b))
+#define MsChrSePlayUnhasted_i(id, b) (((int (*)(int, int))MsChrSePlayUnhasted)(id, b))
+#define MsRegSEplay3_i(id, b) (((int (*)(int, int))MsRegSEplay3)(id, b))
 
-void func_00201D48(int i, int x, int y, int v);
-void func_00201DE8(int i, int x, int y, int v);
+void TOMoveEntry(int i, int x, int y, int v);
+void TOMoveWindowEntry(int i, int x, int y, int v);
 CmdRec *func_00201F50(int a, CmdRec *p);
 typedef struct MenuCharacterName {
     u8 text[0x20];
 } MenuCharacterName;
 extern MenuCharacterName D_0068F1A0[20];
 
-/* 0x18-byte selection block D_00690640 (cleared by func_00214210). DEBT(NAME) */
+/* 0x18-byte selection block D_00690640 (cleared by TOInitBtlWinChange). DEBT(NAME) */
 typedef struct U3Sel {
     s16 h0;
     s16 h2;
@@ -76,19 +76,19 @@ extern CmdRec *D_00693850;
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
 void TOMkpEasyMesFontLCenter(void *a, int b, int c);
 void TOBtlDrawParamPlate(int a, int b, int c);
-u8 *func_0021F940(int a);
+u8 *TOBtlGetChrName(int a);
 int MsGetCommandTarget(int id, int v, int flag, int d);
 
 
 extern u16 D_00693A98;
 extern u16 D_00693A9A;
 extern s32 D_00693A44;
-void func_0022A3F8(int a, int y, int i);
+void MenuSummon_DrawCommandRow(int a, int y, int i);
 extern s16 D_00693BD0[];
 struct Task;
-void func_0022BC18(struct Task *t, int x, int y, int i, int b);
+void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
 void func_0022D5E0(int a, int x, int y, int i, int b);
-void func_0022DFD0(struct Task *t, int x, int y, int i, int b);
+void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
 /* DEBT(TYPE): graphicUiRemapY2 is void (c_225920.c); the list drawers call it through an int prototype */
 #define graphicUiRemapY2_int() (((int (*)(void))graphicUiRemapY2)())
@@ -145,10 +145,10 @@ typedef struct U3NumBox {
 extern U3NumBox D_006902A0;
 extern char D_00570C90[];
 
-void func_0022A768(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
-void func_0022A9A0(int a, int b, int c, int d);
-s16 func_00228B80(void);
-void func_002297A0(int a, int b);
+void MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
+void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
+s16 TkMn2GetStatusBG(void);
+void TkMn2DrawStatusBG(int a, int b);
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int a, int b, int c, int d);
 void func_001FF398(int x, int y, int w, int h, int c0, int c1);
 extern s16 D_00324234;
@@ -158,8 +158,8 @@ extern s32 D_00324240;
 void func_002259B8(void);
 extern char D_00571378[];
 
-/* DEBT(TYPE): func_00225920 returns int, but func_0022ACF8 was compiled against a void prototype */
-#define func_00225920_void() (((void (*)(void))func_00225920)())
+/* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
+#define TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)())
 
 int func_00242040(void);
 CmdRec *func_001FE578(CmdRec *p, int a, int b, int c);
@@ -175,18 +175,18 @@ extern char D_00571D60[];
 extern FlagRec D_00693C18;
 extern s16 D_00693C40[];
 extern s16 D_00693C48[];
-int func_001CCA60(int a, int b, int c, int d);
-struct MenuSlot *func_00209538(s32 idx);
+int MsGetSameTarget(int a, int b, int c, int d);
+struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
 struct MenuCmd *func_002043D0(s32 idx);
 struct MessageInput *func_002043E8(s32 idx);
 
-/* DEBT(TYPE): funcs.h declares MsActTargetSearch void, func_001EB048 uses its result */
+/* DEBT(TYPE): funcs.h declares MsActTargetSearch void, MsSearchScriptTarget uses its result */
 typedef int (*U3D5590Fn)(int a, int b, int c, int d, int e, int f, int g, int *out);
 #define MsActTargetSearch_int ((U3D5590Fn)MsActTargetSearch)
 
 void func_00204168(int i);
 
-void func_00221238(int id, int pos, int c);
+void BtlEnd_AddAP(int id, int pos, int c);
 extern char D_005713D0[];
 void func_00226E10(int p, int x, int id);
 void func_00226D00(int p, int x, int y, int id);
@@ -199,12 +199,12 @@ void *func_00201AE0(void *list, int a, int x, int y, u32 c0, u32 c1);
 
 extern char D_00570088[];
 extern s16 D_003258B0[2];
-void func_00229AC8(int x, int y, int a, int b, int c);
-void func_0022F810(int v, int a, int b);
+void MenuSummon_DrawFaceSlide(int x, int y, int a, int b, int c);
+void MenuSummon_DrawList(int v, int a, int b);
 
 extern char D_00570340[];
 extern char D_00667620[];
-/* Number item formatted by func_00207538. DEBT(NAME) */
+/* Number item formatted by TOFuncMacroCmdValue. DEBT(NAME) */
 typedef struct U3NumFmt {
     s8 b0;
     s8 b1; /* 2: insert separators */
@@ -213,10 +213,10 @@ typedef struct U3NumFmt {
 } U3NumFmt;
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_func_0022A768_INT ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int))func_0022A768)
+#define CALL_MenuStatus_DrawPage_INT ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *, int))MenuStatus_DrawPage)
 
 /* Menu entry points with no other declaration (to_214650.c, to_21F9A8.c, to_212EA8.c, to_21D048.c, tk_224930.c). */
-void func_00214650(void);
+void TOBtlInit(void);
 void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);
 void QuickConfigMenuDraw(void);

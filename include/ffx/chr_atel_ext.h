@@ -4,7 +4,7 @@
 #include "ffx/types.h"
 
 int MsEventEffectStart(int v);
-int func_0014A500(int id); /* id is unused, like func_0014A498 it takes an effect id */
+int Atel_EffectIdlePoll(int id); /* id is unused, like Atel_EffectEndPoll it takes an effect id */
 
 void func_0014DD38(int v);
 
@@ -26,19 +26,19 @@ extern char D_0056BF90[];
 
 
 
-void func_00148320(void);
-void func_00138408(void);
+void Atel_SetPartyMask(void);
+void Atel_RestoreLights(void);
 void func_0014CED0(int a, int b);
 void func_00147FA8(void);
 void func_001481F0(void);
-void func_001460E0(void);
+void Atel_SetRunInBattle(void);
 void AtelEventRegistFootInfo(ScrBlobQ *p);
 void func_00147C38(s32 a, s32 b);
-void func_00146FB8(int a);
+void Atel_BattleEndMapStart(int a);
 void func_00147988(int a);
 void func_00135E28(int a);
 
-void func_001148F0(float, float, float);
+void Sg_GlobalSetWind(float, float, float);
 
 extern char D_0056B0D0[];
 extern char D_0056B0E8[];
@@ -57,7 +57,7 @@ int TkGetNowEventJumpMapIdNo();
 
 int yiFieldObjReadNB();
 
-int func_00174E28();
+int yiPopRenderState();
 
 int Yn_GuideMapSetMapNo();
 

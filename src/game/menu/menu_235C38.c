@@ -14,7 +14,7 @@ void func_00235C38(Task *o)
     u16 held;
     int st;
 
-    func_00220318();
+    TOMenuGetControlPad();
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
     st = o->state;
@@ -80,9 +80,9 @@ again:
 }
 
 void func_00246238(u8 *text, int x, int y);
-void func_002462C0(u8 *text, int macro, int x, int y);
+void TkMenuDrawEasyMes1612WithMacro(u8 *text, int macro, int x, int y);
 
-void func_00235DC8(Task *o)
+void TkMenuDrawAskYesNoWindow(Task *o)
 {
     s32 w;
     s32 h2;
@@ -93,7 +93,7 @@ void func_00235DC8(Task *o)
     s32 tmp;
 
     w2 = 0;
-    w = func_00245520(o->message, 0);
+    w = TkMenuDraw1612WidthHeight(o->message, 0);
     h2 = (u32)w >> 16;
     w &= 0xFFFF;
     h = h2;
@@ -102,8 +102,8 @@ void func_00235DC8(Task *o)
         s32 a;
         s32 b;
         h2 = h + 0x26;
-        a = func_00245520(o->data.prompt.first, 0) & 0xFFFF;
-        b = func_00245520(o->data.prompt.second, 0) & 0xFFFF;
+        a = TkMenuDraw1612WidthHeight(o->data.prompt.first, 0) & 0xFFFF;
+        b = TkMenuDraw1612WidthHeight(o->data.prompt.second, 0) & 0xFFFF;
         w2 = b;
         if (b < a) {
             w2 = a;
@@ -112,9 +112,9 @@ void func_00235DC8(Task *o)
     tmp = (0xC6 - h2) / 2;
     x = (0x1DC - w) / 2;
     y = tmp + o->data.prompt.offsetY;
-    if (func_00247050(x, y, w + 0x24, h2 + 0xA) != 0) {
+    if (TkMenuDrawWindow1612(x, y, w + 0x24, h2 + 0xA) != 0) {
         y += 5;
-        func_002462C0(o->message, 0, x + 0x12, y);
+        TkMenuDrawEasyMes1612WithMacro(o->message, 0, x + 0x12, y);
         if (o->data.prompt.first != 0) {
             s32 x2 = (0x1DC - w2) / 2;
             s32 y0 = y + h;
@@ -122,12 +122,12 @@ void func_00235DC8(Task *o)
 
             func_00246238(o->data.prompt.first, x2, y2);
             if (o->selection == 0) {
-                func_00246220(x2, y2, w2);
+                TkMenuDrawSp30(x2, y2, w2);
             }
             y2 = y0 + 0x17;
             func_00246238(o->data.prompt.second, x2, y2);
             if (o->selection != 0) {
-                func_00246220(x2, y2, w2);
+                TkMenuDrawSp30(x2, y2, w2);
             }
         }
     }
@@ -136,14 +136,14 @@ void func_00235DC8(Task *o)
 
 int func_00235F48(Task *window) { return 1; }
 
-void func_00235DC8();
+void TkMenuDrawAskYesNoWindow();
 Task *func_00235F50(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     Task *temp_2;
 
-    temp_2 = func_00243400();
+    temp_2 = TkMenuMainAllocWindow();
     D_0032602C = temp_2;
     temp_2->update = func_00235C38;
-    temp_2->draw = func_00235DC8;
+    temp_2->draw = TkMenuDrawAskYesNoWindow;
     temp_2->canClose = func_00235F48;
     temp_2->onRegister = 0;
     temp_2->control.step = 0;
@@ -186,7 +186,7 @@ void func_00236090(Task *o)
     u16 held;
     int st;
 
-    func_00220318();
+    TOMenuGetControlPad();
     held = TOMenuGetControlPadRep();
     trig = TOMenuGetControlPadTrg();
     st = o->state;
@@ -254,7 +254,7 @@ again:
     }
 }
 
-int func_00236228(Task *t)
+int TkMenuGetYesNoWindowHeight(Task *t)
 {
     int w;
     int h;

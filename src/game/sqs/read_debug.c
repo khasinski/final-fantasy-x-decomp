@@ -1,5 +1,5 @@
 /* tu_278 0x254a38-0x255a08: low; read_debug (config/tu_map.tsv) */
-#define func_00255020 _hdr_func_00255020
+#define pc_ReadWholeFile _hdr_pc_ReadWholeFile
 #define func_00255100 _hdr_func_00255100
 #define set_read_chgname _hdr_set_read_chgname
 #define CDfileSize_PC _hdr_CDfileSize_PC
@@ -10,7 +10,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
-#undef func_00255020
+#undef pc_ReadWholeFile
 #undef func_00255100
 #undef set_read_chgname
 #undef CDfileSize_PC
@@ -20,7 +20,7 @@
 #endif
 
 
-void func_00254A38(void)
+void read_chgname_init(void)
 {
     int i;
 
@@ -43,14 +43,14 @@ s32 set_read_chgname(s32 arg0, s32 arg1) {
         }
     }
     if (i == 16) {
-        func_001577A8(D_00573830, D_00573850, 0x50);
+        movie_err(D_00573830, D_00573850, 0x50);
     }
     D_006A3190[i] = arg0;
     D_006A31D0[i] = arg1;
     return i;
 }
 
-void func_00254B68(int i)
+void clear_read_chgname(int i)
 {
     D_006A3190[i] = 0;
     D_006A31D0[i] = 0;
@@ -62,9 +62,9 @@ s32 *func_00254B90(void)
 }
 
 extern char D_006A3210[];
-extern char *func_0011A480(void);
+extern char *Sg_GetUserName2(void);
 
-int func_00254BB0(int idx)
+int PcFileName(int idx)
 {
     s32 *tbl = func_00254B90();
     char *src = 0;
@@ -77,7 +77,7 @@ int func_00254BB0(int idx)
         }
     }
     if (src != 0) {
-        char *user = func_0011A480();
+        char *user = Sg_GetUserName2();
         s32 k;
         s32 dst_i = 0;
         s32 src_i = 0;
@@ -127,16 +127,16 @@ int CDfileName_PC(int a)
 {
     SysVt *vt = GetCD();
 
-    return func_00254BB0(vt->groupBase + a);
+    return PcFileName(vt->groupBase + a);
 }
 
 int func_00254EB8(int i, int a)
 {
-    return func_00254BB0(D_0078E4C4[i] + a);
+    return PcFileName(D_0078E4C4[i] + a);
 }
 
 /* libmscd / sce file I/O */
-int func_00162ED8(int i);
+int CDfileSize_CD(int i);
 int func_00165D90(int type, int id);
 extern int sceOpen(const char *, int, ...);
 extern int sceRead(int, void *, int);
@@ -154,11 +154,11 @@ s32 CDfileSize_PC(s32 id) {
         return size;
     }
     if (D_005661F4 != 0) {
-        size = func_00162ED8(id);
+        size = CDfileSize_CD(id);
     } else {
         idx = cd->groupBase + id;
         if (func_00254B90() != 0) {
-            name = func_00254BB0(idx);
+            name = PcFileName(idx);
             if (name != 0) {
                 fd = sceOpen((const char *)name, 1);
                 if (fd < 0) {
@@ -175,18 +175,18 @@ s32 CDfileSize_PC(s32 id) {
 
 int func_00254FD0(int a)
 {
-    return func_00163158(D_0078E4B8 + a);
+    return cd_file_sector(D_0078E4B8 + a);
 }
 
 void func_00254FF8(int fd, const char *name)
 {
     if (fd < 0) {
-        func_001577A8(D_00573860, D_00573850, 0x14D);
+        movie_err(D_00573860, D_00573850, 0x14D);
     }
 }
 
 /* load a whole host file into a new buffer; returns the buffer as an int handle (DEBT(TYPE), see funcs.h) */
-s32 func_00255020(const char *name, s32 *size_out) {
+s32 pc_ReadWholeFile(const char *name, s32 *size_out) {
     s32 fd = sceOpen(name, 1);
     s32 size;
     s32 buf;
@@ -242,9 +242,9 @@ extern char D_006A3410[];
 extern char D_00573868[];
 extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
 
-extern s32 func_00162D68(void);
-extern void func_00162E00(int);
-extern PcFileEntry *func_00165D20(int, int);
+extern s32 get_read_buffer(void);
+extern void cd_channel_clear(int);
+extern PcFileEntry *hdd_install_find(int, int);
 extern int Sa_CdRead_task(int, int, void *, void *, int);
 
 void func_00255238(void)
@@ -258,7 +258,7 @@ void func_00255238(void)
     CdCompletion callback;
 
     cd = GetCD();
-    scratch = (u8 *)func_00162D68();
+    scratch = (u8 *)get_read_buffer();
     scratch_payload = scratch + 5;
     for (i = 0; i < 64; i++) {
         CdReadRequest *req = &D_0078E530[i];
@@ -266,7 +266,7 @@ void func_00255238(void)
             continue;
         }
         if (req->cancel != 0) {
-            func_00162E00(i);
+            cd_channel_clear(i);
             continue;
         }
         {
@@ -275,7 +275,7 @@ void func_00255238(void)
             cd->reading = one;
         }
         {
-            PcFileEntry *entry = func_00165D20(req->file_type, req->file_id);
+            PcFileEntry *entry = hdd_install_find(req->file_type, req->file_id);
             if (entry != 0) {
                 int fd;
                 func_002F0008(D_006A3410, D_00573868, entry->name);
@@ -287,14 +287,14 @@ void func_00255238(void)
                     sceIoctl(fd, 1, &status);
                     if (status == 0)
                         break;
-                    func_0017135C(1);
+                    task_wait(1);
                 }
                 sceLseek(fd, entry->offset, 0);
                 while (1) {
                     sceIoctl(fd, 1, &status);
                     if (status == 0)
                         break;
-                    func_0017135C(1);
+                    task_wait(1);
                 }
                 FlushCache(0);
                 sceRead(fd, req->buffer.dst, entry->size);
@@ -302,7 +302,7 @@ void func_00255238(void)
                     sceIoctl(fd, 1, &status);
                     if (status == 0)
                         break;
-                    func_0017135C(1);
+                    task_wait(1);
                 }
                 sceClose(fd);
                 FlushCache(0);
@@ -361,7 +361,7 @@ void func_00255238(void)
                     }
                     if (*((s8 *)TkGetFFXCofingAdrs() + 0x10) != 0) {
                         while (D_0030DE34 != 0) {
-                            func_0017135C(1);
+                            task_wait(1);
                         }
                         {
                             D_0030DE34 = 1;
@@ -369,7 +369,7 @@ void func_00255238(void)
                             ((int (*)(void))TkSignalSemaBGThread)();
                             if (D_0030DE34) {
                                 do {
-                                    func_0017135C(1);
+                                    task_wait(1);
                                 } while (D_0030DE34);
                                 goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                             }
@@ -402,7 +402,7 @@ void func_00255238(void)
                         sceIoctl(cd->fd5C, 1, &status);
                         if (status == 0)
                             break;
-                        func_0017135C(1);
+                        task_wait(1);
                     }
                     sceClose(cd->fd5C);
                     FlushCache(0);
@@ -445,8 +445,8 @@ void pc_fat_index_filename_set(void)
         D_003270B0[BATTLE_LANG_OFFSET + 1] = language[1];
         D_003270E0[BATTLE_LANG_OFFSET] = language[0];
         D_003270E0[BATTLE_LANG_OFFSET + 1] = language[1];
-        D_0078E498.fat = (u32 *)func_00255020(D_00327080, 0);
-        D_0078E498.groupOffsets = (s16 *)func_00255020(D_003270B0, 0);
+        D_0078E498.fat = (u32 *)pc_ReadWholeFile(D_00327080, 0);
+        D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(D_003270B0, 0);
         D_0078E498.fileNames = func_00255100(D_003270E0, 0);
         return;
     }
@@ -454,8 +454,8 @@ void pc_fat_index_filename_set(void)
     D_00327110[CDIDX_LANG_OFFSET + 1] = language[1];
     D_00327138[CDIDX_LANG_OFFSET] = language[0];
     D_00327138[CDIDX_LANG_OFFSET + 1] = language[1];
-    D_0078E498.fat = (u32 *)func_00255020(D_00327110, 0);
-    D_0078E498.groupOffsets = (s16 *)func_00255020(D_00327138, 0);
+    D_0078E498.fat = (u32 *)pc_ReadWholeFile(D_00327110, 0);
+    D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(D_00327138, 0);
     D_0078E498.fileNames = 0;
 }
 
@@ -469,7 +469,7 @@ u8 *func_002558E0(void)
         D_00327160[CDIDX_LANG_OFFSET] = first;
     }
     D_00327160[CDIDX_LANG_OFFSET + 1] = buf[1];
-    return (u8 *)func_00255020(D_00327160, 0);
+    return (u8 *)pc_ReadWholeFile(D_00327160, 0);
 }
 
 s32 func_00255920(void)
@@ -482,12 +482,12 @@ s32 func_00255920(void)
         D_00327190[CDIDX_LANG_OFFSET] = first;
     }
     D_00327190[CDIDX_LANG_OFFSET + 1] = buf[1];
-    return func_00255020(D_00327190, 0);
+    return pc_ReadWholeFile(D_00327190, 0);
 }
 
 int func_00255960(int sector, u8 *dst, int size, CdCompletion callback, const CdReadArgs *args)
 {
-    return func_00164648(sector, dst, size, callback, args);
+    return CDfileReadSector_CD(sector, dst, size, callback, args);
 }
 
 int func_00255980(int group, int index)
@@ -504,7 +504,7 @@ void PcReadFunc_set(void)
 {
     T6_VT->f14 = CDfileSize_PC;
     T6_VT->fileName.pc = CDfileName_PC;
-    T6_VT->loadFile.pc = func_00255020;
+    T6_VT->loadFile.pc = pc_ReadWholeFile;
     T6_VT->f68 = func_00255238;
     T6_VT->setFileTable.pc = PcFileTblSet;
     T6_VT->readSectors = func_00255960;

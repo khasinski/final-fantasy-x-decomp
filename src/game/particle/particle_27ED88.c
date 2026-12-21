@@ -28,7 +28,7 @@ void func_0027EDB0(void) {
 void func_0027EDB8(void) {
 }
 
-void func_0027EDC0(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
+void pppDrawFilterDraw(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
 {
     U4WrapPos *w = SLOT_WORK(U4WrapPos, base, ctx, 1);
 
@@ -156,7 +156,7 @@ void func_0027EED0(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     pkt.ptr = q;
     prcPacketDataClose(&pkt);
     D_006A3BCC = (u8 *)(++pkt.ptr);
-    func_002B2E50(func_0027F178, pkt.base, 0, 1);
+    op_func_final_set(func_0027F178, pkt.base, 0, 1);
 }
 
 

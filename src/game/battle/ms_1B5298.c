@@ -87,7 +87,7 @@ u8 func_001B5510(u8 id) {
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);
         if (c->chr != 0) {
-            return func_00110B78(c->chr);
+            return Ch_EffectGetEffectLevel(c->chr);
         }
     }
     return 0;
@@ -132,11 +132,11 @@ int MsGetChrLimitGaugeMax(int arg) {
     return 0;
 }
 
-int func_001B56A0(int id) {
-    return func_001B56E0(id) + func_001B5730(id);
+int MsSetAllVisible(int id) {
+    return MsSetPlayersVisible(id) + MsSetMonsVisible(id);
 }
 
-int func_001B56E0(int a) {
+int MsSetPlayersVisible(int a) {
     int i;
     for (i = 0; i < 18; i++) {
         MsGetChr(i);
@@ -145,7 +145,7 @@ int func_001B56E0(int a) {
     return 18;
 }
 
-int func_001B5730(int a) {
+int MsSetMonsVisible(int a) {
     int i;
     for (i = 0x14; i < 0x1C; i++) {
         MsGetChr(i);
@@ -161,25 +161,25 @@ void MsSetChrVisibleCameraAll(int a) {
     }
 }
 
-int func_001B57D0(int a, int b) {
-    return func_001B5860(a, 0, b);
+int MsSetChrVisibleMain(int a, int b) {
+    return msSetChrVisibleReq(a, 0, b);
 }
 
-int func_001B57F0(int a, int b) {
-    return func_001B5860(a, 1, b);
+int MsSetChrVisibleAppear(int a, int b) {
+    return msSetChrVisibleReq(a, 1, b);
 }
 
 int MsSetChrVisible(int a, int b) {
-    return func_001B5860(a, 2, b);
+    return msSetChrVisibleReq(a, 2, b);
 }
 
 int MsSetChrVisibleCamera(int a, int b) {
     D_0031941E = 1;
-    return func_001B5860(a, 3, b);
+    return msSetChrVisibleReq(a, 3, b);
 }
 
 
-int func_001B5860(int id, int idx, int v) {
+int msSetChrVisibleReq(int id, int idx, int v) {
     int r = 0;
     int vis = 1;
     int i;
@@ -209,29 +209,29 @@ int func_001B5860(int id, int idx, int v) {
     }
     if (chr != 0) {
         if (vis != 0) {
-            func_00110738(chr, 0);
+            Ch_SetHideBattle(chr, 0);
             func_00110718(chr, 0);
             Ch_EnMapID(chr, c->f32);
             Ch_SetCalcNorm(chr, c->f33);
-            func_001B6310(c, 1, -1);
+            msSetChrShadowReq(c, 1, -1);
         } else {
-            func_00110738(chr, 1);
+            Ch_SetHideBattle(chr, 1);
             func_00110718(chr, 1);
             Ch_EnMapID(chr, 0);
             Ch_SetCalcNorm(chr, 0);
-            func_001B6310(c, 1, 0);
+            msSetChrShadowReq(c, 1, 0);
         }
         msSetChrBodyHit(c, 1, vis);
         r = 1;
     }
 after_chr:
     if (c->specialWeaponId != 0xFF) {
-        func_001B5860(c->specialWeaponId, idx, v);
+        msSetChrVisibleReq(c->specialWeaponId, idx, v);
     }
     if (c->f100 != 0) {
         for (i = 0; i < 0x1F; i++) {
             if (MsGetChr(i)->fFF == id) {
-                func_001B5860(i, idx, v);
+                msSetChrVisibleReq(i, idx, v);
             }
         }
     }
@@ -244,17 +244,17 @@ after_chr:
             wchr = s->chr;
             if (wchr != 0) {
                 if (vis != 0) {
-                    func_00110738(wchr, 0);
+                    Ch_SetHideBattle(wchr, 0);
                     func_00110718(wchr, 0);
                     Ch_EnMapID(wchr, s->f32);
                     Ch_SetCalcNorm(wchr, s->f33);
-                    func_001B6310(s, 1, -1);
+                    msSetChrShadowReq(s, 1, -1);
                 } else {
-                    func_00110738(wchr, 1);
+                    Ch_SetHideBattle(wchr, 1);
                     func_00110718(wchr, 1);
                     Ch_EnMapID(wchr, 0);
                     Ch_SetCalcNorm(wchr, 0);
-                    func_001B6310(s, 1, 0);
+                    msSetChrShadowReq(s, 1, 0);
                 }
                 msSetChrBodyHit(s, 1, vis);
             }
@@ -278,7 +278,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
     }
     chr = c->chr;
     if (chr != 0) {
-        func_00110738(chr, 0);
+        Ch_SetHideBattle(chr, 0);
         func_00110718(chr, 0);
         if (vis == 0) {
             c->f1B = 0;
@@ -291,7 +291,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
         if (s != 0) {
             chr = s->chr;
             if (chr != 0) {
-                func_00110738(chr, 0);
+                Ch_SetHideBattle(chr, 0);
                 func_00110718(chr, 0);
                 if (vis == 0) {
                     graphicLevelGetNameHash(chr, 1);
@@ -341,7 +341,7 @@ int MsSetChrTransparent(int id, float f, int b)
     c = MsGetChr(id);
     c->f40 = f;
     if (c->chr != 0) {
-        func_00110540(c->chr, f, b);
+        Ch_SetTransparent(c->chr, f, b);
         r = 1;
     }
     for (i = 0; i < 2; i++) {
@@ -349,7 +349,7 @@ int MsSetChrTransparent(int id, float f, int b)
         if (s != 0) {
             s->f40 = f;
             if (s->chr != 0) {
-                func_00110540(s->chr, f, b);
+                Ch_SetTransparent(s->chr, f, b);
             }
         }
     }
@@ -379,17 +379,17 @@ int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags)
         c->f40 = f2;
         c->fE3 = 0;
         r = 1;
-        func_001B57F0(id, 1);
-        func_00110540(chr, f1, 0);
-        func_00110540(chr, f2, a);
+        MsSetChrVisibleAppear(id, 1);
+        Ch_SetTransparent(chr, f1, 0);
+        Ch_SetTransparent(chr, f2, a);
         for (i = 0; i < 2; i++) {
             s = MsGetWeapon(id, i);
             if (s != 0) {
                 chr = s->chr;
                 s->f40 = f2;
                 if (chr != 0) {
-                    func_00110540(chr, f1, 0);
-                    func_00110540(chr, f2, a);
+                    Ch_SetTransparent(chr, f1, 0);
+                    Ch_SetTransparent(chr, f2, a);
                 }
             }
         }
@@ -415,13 +415,13 @@ int MsSetChrSpecular(int id, float f, int b)
     r = 0;
     c = MsGetChr(id);
     if (c->chr != 0) {
-        func_00110548(c->chr, f, b);
+        Ch_SetSpecularAlpha(c->chr, f, b);
         r = 1;
     }
     for (i = 0; i < 2; i++) {
         s = MsGetWeapon(id, i);
         if (s != 0 && s->chr != 0) {
-            func_00110548(s->chr, f, b);
+            Ch_SetSpecularAlpha(s->chr, f, b);
         }
     }
     if (c->f100 != 0) {
@@ -434,14 +434,14 @@ int MsSetChrSpecular(int id, float f, int b)
     return r;
 }
 
-void func_001B60A8(int a) {
+void MsSetAllBodyHit(int a) {
     int i;
     for (i = 0; i < 0x1F; i++) {
         msSetChrBodyHit(MsGetChr(i), 2, a);
     }
 }
 
-void func_001B60F8(int mask) {
+void MsClearBodyHitBits(int mask) {
     int i;
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
@@ -489,11 +489,11 @@ int MsSetChrShadowMode(int id, int i, int v)
 
     id &= 0xFF;
     c = MsGetChr(id);
-    func_001B6310(c, i, v);
+    msSetChrShadowReq(c, i, v);
     for (k = 0; k < 2; k++) {
         s = MsGetWeapon(id, k);
         if (s != 0) {
-            func_001B6310(s, i, v);
+            msSetChrShadowReq(s, i, v);
         }
     }
     if (c->f100 != 0) {
@@ -506,7 +506,7 @@ int MsSetChrShadowMode(int id, int i, int v)
     return 0;
 }
 
-int func_001B6310(BtlChr *c, int i, int v)
+int msSetChrShadowReq(BtlChr *c, int i, int v)
 {
     Chr *chr = c->chr;
     int k;
@@ -529,7 +529,7 @@ int func_001B6310(BtlChr *c, int i, int v)
     mode = c->f2A[sel];
     c->f29 = mode;
     if (chr != 0) {
-        func_001108B8(chr, mode);
+        Ch_SetShadowMode(chr, mode);
     }
     return (int)chr;
 }

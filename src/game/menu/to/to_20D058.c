@@ -1,5 +1,5 @@
 /* tu_233 0x20d058-0x20dfc8: low; ~TOSetEnvMovieMessage (config/tu_map.tsv) */
-#define func_001EF940 _hdr_func_001EF940
+#define TOOpenPktbuff _hdr_TOOpenPktbuff
 #include "common.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
@@ -8,8 +8,8 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_popup.h"
-#undef func_001EF940
-void func_001EF940(void);
+#undef TOOpenPktbuff
+void TOOpenPktbuff(void);
 
 void TOSetEnvMovieMessage(void)
 {
@@ -35,9 +35,9 @@ void TOInitMovieMessage(int x, int y)
             D_0068F434 = D_0068F424 + 0x20000;
             if (Sg_GetDispMode() != 6) {
                 D_003238C9 = 1;
-                func_0020C660(D_0068F42C, 0x2100, 0x1B, 0, 0, 0x200, 0x80);
+                TOTransImageLH(D_0068F42C, 0x2100, 0x1B, 0, 0, 0x200, 0x80);
                 D_003238CA = 1;
-                func_0020B6F0(1);
+                TOSetMessageWindowMode(1);
                 D_003238CC = x;
                 D_003238CE = y;
             }
@@ -45,7 +45,7 @@ void TOInitMovieMessage(int x, int y)
     }
 }
 
-void _to_func_002004D0(s32, s32, s32, s32, s32) __asm__("func_002004D0");
+void _to_TOMkpMovieMessageImage(s32, s32, s32, s32, s32) __asm__("TOMkpMovieMessageImage");
 
 void TODrawMovieMessage(void)
 {
@@ -61,7 +61,7 @@ void TODrawMovieMessage(void)
         TOTransTexture();
         db = Sg_GetDBuffDC(&dc);
         TOSetPktBuffAdrs(D_0068F434, D_0068F438, (D_0068F438 / 4) * 3);
-        func_001EF940();
+        TOOpenPktbuff();
         if (Sg_GetDispMode() == 6) {
             TOMakePktScissor(0, 0, 0x1FF, 0x19F);
         } else {
@@ -73,10 +73,10 @@ void TODrawMovieMessage(void)
         func_001EFB08();
         TODrawWindow(0);
         TODrawMessage(0);
-        func_001EF978();
+        TOClosePktbuff();
         TODrawKick();
         if (Sg_GetDispMode() != 0 && Sg_GetDispMode() != 6) {
-            func_001EF940();
+            TOOpenPktbuff();
             if ((dc & 1) == 0) {
                 func_001F1E18(db->page[0].draw[0].bits.frame.FBP, db->page[0].draw[0].bits.frame.FBW, db->page[0].draw[0].bits.frame.PSM, (s32)db->page[0].draw[0].bits.frame.FBMSK);
             } else {
@@ -84,13 +84,13 @@ void TODrawMovieMessage(void)
             }
             func_001F1E70(0x7000, 0x7300);
             TOMakePktScissor(0, 0, 0x27F, 0x19F);
-            _to_func_002004D0(0x2100, 0, 0x120, 0x280, 0x80);
+            _to_TOMkpMovieMessageImage(0x2100, 0, 0x120, 0x280, 0x80);
             if ((dc & 1) == 0) {
                 func_001F1E70(db->page[0].draw[0].bits.xyoffset.OFX, db->page[0].draw[0].bits.xyoffset.OFY);
             } else {
                 func_001F1E70(db->page[1].draw[0].bits.xyoffset.OFX, db->page[1].draw[0].bits.xyoffset.OFY);
             }
-            func_001EF978();
+            TOClosePktbuff();
             TODrawKick();
         }
         *(s8 *)&D_003238D0 = 1;
@@ -113,11 +113,11 @@ extern s8 _to_D_003238C8 __asm__("D_003238C8");
 extern s8 _to_D_003238C9 __asm__("D_003238C9");
 extern s8 _to_D_003238CA __asm__("D_003238CA");
 
-int func_0020D468(void)
+int TOMovieMessageEnd(void)
 {
     ToGsPmode pmode;
 
-    func_0020A948(0);
+    TOClearMessageSlot(0);
     _to_D_003238C8 = 0;
     if (_to_D_003238C9 != 0) {
         pmode.EN1 = 0;
@@ -130,7 +130,7 @@ int func_0020D468(void)
         if (_to_D_003238CA == 1) {
             TOTransImageHL(D_0068F42C, 0x2100, 0x1B, 0, 0, 0x200, 0x80);
         }
-        func_0020B6F0(0);
+        TOSetMessageWindowMode(0);
         _to_D_003238C9 = 0;
         _to_D_003238CA = 0;
     }
@@ -155,7 +155,7 @@ void TOSeqCtrl(int i)
     for (j = 0; j < 8; j++) {
         switch (D_0068F440[i][j].h0) {
         case 1:
-            func_0020EDC8(i, D_0068F440[i][j].w1C);
+            TkMenuStartScene(i, D_0068F440[i][j].w1C);
             D_0068F440[i][j].h0 = 2;
         case 2:
             if (D_0068F440[i][j].h4 == 1) {
@@ -167,7 +167,7 @@ void TOSeqCtrl(int i)
         case 3:
             break;
         case 4:
-            func_0020EE00(i, D_0068F440[i][j].w1C);
+            TkMenuStopScene(i, D_0068F440[i][j].w1C);
             D_0068F440[i][j].h0 = 0;
             break;
         }
@@ -193,7 +193,7 @@ void TOSeqDraw(int i, int b)
     }
 }
 
-void func_0020D830(int i, int b)
+void TOSeqDrawLayer(int i, int b)
 {
     TOSeqDraw(i, b);
 }
@@ -280,7 +280,7 @@ int TOSeqStopScene(int i, const char *name)
     return j != 8;
 }
 
-void func_0020DBC8(int i)
+void TOSeqStopExecScene(int i)
 {
     Ent32 *p = D_0068F440[i];
     int j;
@@ -294,7 +294,7 @@ void func_0020DBC8(int i)
     }
 }
 
-void func_0020DC20(int i)
+void TOSeqInitScene(int i)
 {
     Ent32 *p = D_0068F440[i];
     int j;
@@ -308,7 +308,7 @@ void func_0020DC20(int i)
     }
 }
 
-void func_0020DC78(int i)
+void TOSeqInitAllScene(int i)
 {
     Ent32 *p = D_0068F440[i];
     int j;
@@ -322,7 +322,7 @@ void func_0020DC78(int i)
     }
 }
 
-int func_0020DCC0(int i, const char *name)
+int TOSeqHasScene(int i, const char *name)
 {
     int j;
 
@@ -334,7 +334,7 @@ int func_0020DCC0(int i, const char *name)
     return 0;
 }
 
-void func_0020DD38(void)
+void TOSeqClearSlots(void)
 {
     Ent32 *p;
     int i;
@@ -390,13 +390,13 @@ int TOSeqCheckTermScene(int i, const char *name)
     return 0;
 }
 
-void func_0020DF10(int i, const char *name, int c, int d)
+void TOSeqSetScenePosByName(int i, const char *name, int c, int d)
 {
     int j;
 
     for (j = 0; j < 8; j++) {
         if (func_002F05E8(name, &D_0068F440[i][j].b8) == 0) {
-            func_00210010(i, D_0068F440[i][j].w1C, c, d);
+            TkMenuSetSceneOffset(i, D_0068F440[i][j].w1C, c, d);
         }
     }
 }

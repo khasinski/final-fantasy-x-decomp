@@ -7,7 +7,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/atel_actor_table.h"
 
-void func_0014C3A8(void) {
+void Atel_StepSprites(void) {
     AtelShapeSlot *e = IsAtelTextureLoaded;
     ShapeAnimation *anim;
     ShapeFrame *f;
@@ -192,7 +192,7 @@ void func_0014C8D8(int i, int v)
     IsAtelTextureLoaded[i].brightness = v;
 }
 
-void func_0014C928(int i, int r, int g, int b)
+void Atel_SetSpriteColor(int i, int r, int g, int b)
 {
     int max;
     int b0;
@@ -230,12 +230,12 @@ void func_0014C928(int i, int r, int g, int b)
     e->blue = b0;
 }
 
-void func_0014C9B0(int i, int v)
+void Atel_SetSpriteAlpha(int i, int v)
 {
     ATEL_SHAPE(i)->alpha = v;
 }
 
-void func_0014C9E8(int i, int a, int b)
+void Atel_SetSpritePos(int i, int a, int b)
 {
     AtelShapeSlot *e = ATEL_SHAPE(i);
 
@@ -243,7 +243,7 @@ void func_0014C9E8(int i, int a, int b)
     e->y = b;
 }
 
-void func_0014CA20(s32 a, float x, float y)
+void Atel_SetSpriteScale(s32 a, float x, float y)
 {
     s32 n;
 
@@ -260,7 +260,7 @@ void func_0014CA20(s32 a, float x, float y)
     IsAtelTextureLoaded[n].scaleY = y * 256.0f;
 }
 
-void func_0014CA78(s32 a, s32 b)
+void Atel_SetSpriteFlag(s32 a, s32 b)
 {
     s32 n;
 
@@ -279,12 +279,12 @@ void func_0014CA78(s32 a, s32 b)
     IsAtelTextureLoaded[n].drawMode = b;
 }
 
-void func_0014CAB8(int i)
+void Atel_ClearSprite(int i)
 {
     ATEL_SHAPE(i)->active = 0;
 }
 
-AtelShapeSlot *func_0014CAF0(int i)
+AtelShapeSlot *Atel_GetSprite(int i)
 {
     return ATEL_SHAPE(i);
 }
@@ -318,7 +318,7 @@ void func_0014CB88(void)
 
 extern u32 D_0030BA90[];
 
-void func_0014CB90(u32 val, char *dst, int base_char)
+void Atel_PutDigits(u32 val, char *dst, int base_char)
 {
     u32 *tbl = D_0030BA90;
     u32 d = *tbl++;
@@ -373,7 +373,7 @@ void func_0014CC98(char *p, int n, int from, int to)
     }
 }
 
-void func_0014CCC8(char *str, int max, int ch)
+void Atel_StrTrimLeading(char *str, int max, int ch)
 {
     char *p = str;
     char *q = str;
@@ -391,7 +391,7 @@ void func_0014CCC8(char *str, int max, int ch)
     *str = 0;
 }
 
-int func_0014CD50(char *s)
+int Atel_ParseHex(char *s)
 {
     int v = 0;
     int more;

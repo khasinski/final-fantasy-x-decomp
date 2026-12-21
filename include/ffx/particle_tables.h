@@ -8,7 +8,7 @@
 #include "ffx/funcs.h"
 #include "ffx/particle_prog_ext.h"
 
-/* assert strings (file name / expression) passed to func_001577A8 */
+/* assert strings (file name / expression) passed to movie_err */
 extern char D_00573850[];
 extern char D_00573860[];
 
@@ -29,7 +29,7 @@ typedef struct WkfCw1C {
 extern char D_005745E0[]; /* printf format of func_00293FD8/op_dvd_debug_print2 */
 
 
-void func_00245548(void);
+void TkMenuDrawInitString(void);
 void func_00245598(void);
 void func_002492A0(u8 *buf);
 
@@ -46,7 +46,7 @@ typedef struct IntTab4 { int v[4]; } IntTab4;
 extern IntTab4 D_00573AA8;
 extern IntTab4 D_00573AB8;
 
-Chr *func_00102A60(void);
+Chr *Ch_HandleGetNext(void);
 
 double func_002E9290(double a); /* newlib libm sqrt wrapper (w_sqrt.c, name "sqrt") */
 double func_002EBC70(double a, double b); /* libgcc fp-bit.c __muldf3 */
@@ -81,7 +81,7 @@ extern char D_00574C88[];
 typedef struct U4Id4 { u16 id; u8 pad2[2]; } U4Id4;
 extern U4Id4 D_00325B18[];
 extern U4Id4 D_00325B60[];
-void func_00233060(u8 *s);
+void Menu_ParseItemKeys(u8 *s);
 
 /* layout names looked up by TkMn2GetMainPos */
 extern char D_00573090[], D_005730A0[], D_005730B0[], D_005730C0[], D_005730D0[], D_005730E0[];
@@ -92,17 +92,17 @@ extern s16 D_0069BE38[4];
 extern int D_0069A7CC;
 extern Task *D_0069A640;
 extern u8 D_0069A660[2];
-void func_0023ED40(void);
+void MenuSaveLoad_ResetToggles(void);
 
 extern SaveData *D_0069A60C; /* backup copy of the save block taken before a menu edits it */
 
 extern s16 D_00325878[2];
 void func_00226D88(int x, int y, int a);
 void func_00226E10(int x, int y, int a);
-void func_00226350(int x, int y, u8 *text, int style);
+void TkMn2DrawMesL(int x, int y, u8 *text, int style);
 void func_00226400(int x, int y, u8 *text, int style);
 
-void func_00264B20(void);
+void eiAbmStart(void);
 void eiAbmCalc(void);
 
 /* also declared in s0.h / r0.h / q5.h (headers these chunks do not include) */
@@ -113,9 +113,9 @@ void *func_001F6F88(void *list, int a, int b, int c, int d);
 extern s16 D_0032628C;
 extern ExcelTable *D_00694088;
 extern ExcelTable *D_0069408C;
-Task *func_002397D8(void);
-Task *func_0023BDD0(void);
-void func_002421B0(void *dst, int src, int size);
+Task *MenuWShop_OpenSubWindow4(void);
+Task *MenuWShop_OpenWindow3(void);
+void MenuMain_StoreFrameBlock(void *dst, int src, int size);
 
 /* PAL group 47. Item and equipment shops use parallel stock tables. */
 typedef struct ShopStock {
@@ -130,7 +130,7 @@ typedef struct ShopPrice {
 extern char D_00574D28[];
 void opus_check_forced_draw(void);
 void opus_map_rgba_free(void);
-void func_0014D468(int v);
+void TkStopVibrate(int v);
 typedef struct YanagiFieldKey {
     u32 frame;
     float radius;
@@ -153,11 +153,11 @@ typedef struct YanagiFieldWork {
     YanagiStreak *particles;
 } YanagiFieldWork;
 
-int func_00274BC8(YanagiFieldKey *key, YanagiFieldWork *w);
+int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w);
 void func_00275320(void *buf);
 void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a);
-void func_00274D80(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
-void func_00274FB0(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
+void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
+void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
 
 /* script key with two wrap sizes (in 1/256 units) and a step */
 typedef struct U4WrapKey {
@@ -173,9 +173,9 @@ typedef struct U4WrapPos {
     int y;
 } U4WrapPos;
 
-void func_002331A8(Task *window);
+void MenuItem_DrawTargetFace(Task *window);
 extern u16 D_0069BEA8[7][2]; /* sizes of the two halves of 7 blocks */
-void func_0024B900(int base, int ofs, int size);
+void MenuItem_SortGear(int base, int ofs, int size);
 
 /* script work area that follows a vector source (func_0026DAD8) */
 typedef struct U4VecSrc {
@@ -192,28 +192,28 @@ extern MenuConfigItem *D_00325FE0[];
 void func_00234A30(void);
 
 extern struct Pt16s D_00693D88; /* list origin x, y (Pt16s, q6.h) */
-void func_00231E68(int a, int x, int y, int i, int b);
+void MenuKaizou_DrawRow(int a, int x, int y, int i, int b);
 void func_00232560(Task *task, int x, int y, int index, int page);
-void func_00238440(Task *t);
+void MenuWShop_StockWindowCtrl(Task *t);
 
 
 extern FlagRec D_00693F30;
 void func_00226FE0(FlagRec *a);
-void func_002341E8(Task *a);
-void func_00234428(Task *a);
-void func_00234100(Task *a, int b, int c);
+void MenuItem_DrawKeyUseCells(Task *a);
+void MenuNameEntry_DrawKeys(Task *a);
+void MenuItem_DrawKeyCursor(Task *a, int b, int c);
 
-int func_00241FE0(void);
+int TkMenuMainGetIgnoreJoinFlag(void);
 extern int D_003708C8;
 extern char D_00573FF0[];
 
-void func_002384D8(Task *list, int x, int y, int index, int fixed, ShopStock *stock);
-void func_00238A08(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
+void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock);
+void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
 
 extern struct Pt16s D_00326110;
 int func_00226018(int x, int y, int n);
-void func_00237F28(Task *t, int a);
-Task *func_002346D8(int a0, int a1);
+void MenuWShop_DrawCompare(Task *t, int a);
+Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 
 void func_0014D610(u8 *src, u8 *dst); /* as in q1.h */
 
@@ -221,11 +221,11 @@ void *func_001F7FC0(void *list, void *p, int a, int b, int c); /* as in r4.h */
 
 void *func_001F78C8(void *list, void *a, int b, int c, int d); /* as in r4.h */
 
-void *func_001F41C0(void *list, void *a, int b, int c, int d); /* as in q5.h */
+void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d); /* as in q5.h */
 WorkEnt2 *func_00257BE8(WorkEnt2 *p, int id, u16 *out);
 
 void op_fp_effect_init(void);
-void func_00235718(int a, int b, int i);
+void MenuConfig_DrawOptionRow(int a, int b, int i);
 
 
 #endif

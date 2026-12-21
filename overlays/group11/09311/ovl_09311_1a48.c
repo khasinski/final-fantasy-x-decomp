@@ -131,7 +131,7 @@ int func_01B01A48(void)
     D_01B06714 = 0;
     D_01B06718 = 0;
     D_01B0671C = 0;
-    D_01B06720 = func_002B2E10(func_01B020A0, 0, 0, 0);
+    D_01B06720 = op_func_after_ot3d_set(func_01B020A0, 0, 0, 0);
     func_01B04818(D_01B066D0, res, D_01B00770);
     func_01B04158(-1, &D_01B06598, D_01B007A0);
 

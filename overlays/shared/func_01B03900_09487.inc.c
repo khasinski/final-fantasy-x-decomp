@@ -13,7 +13,7 @@ int SHARED_FN(Elem3900 *p)
             int id = D_01B00A7C[i];
             int a = D_01B007A0;
             p->f00 = id;
-            func_001BB930(a, id, &flag, 0, 0, 0, 0, 0);
+            MsGetDamageStatus(a, id, &flag, 0, 0, 0, 0, 0);
             p->f08 = 0x23;
             p->f04 = flag & 1;
             Ch_OptposGet(MsGetChrHandle(p->f00), 0x10, p->f10);

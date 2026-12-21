@@ -45,7 +45,7 @@ void func_01B00600(W3Task *t)
 
 void func_01B00650(W3Task *t)
 {
-    func_001C5E90(D_00313CB0.eff_id, D_00313CB0.targets[0], 0);
+    MsSetDamage(D_00313CB0.eff_id, D_00313CB0.targets[0], 0);
     func_001A1D08(t, func_01B006A8);
     func_001A1D50(t, func_001A21E0);
 }
@@ -95,7 +95,7 @@ int func_01B00800(int eff_id)
 
 int func_01B00870(void)
 {
-    rcefMainProcRunAfter((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&D_00313CB0);
     return 0;
 }
 

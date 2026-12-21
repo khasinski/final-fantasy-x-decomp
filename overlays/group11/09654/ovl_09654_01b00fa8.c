@@ -210,7 +210,7 @@ void *ovl_09654_01b00fa8(
     in0 = 1;
     Ch_TextureSetClutBase(a0, -1, 0x2EE0);
     in1 = 1;
-    func_002A7308(pkt, a0, 1, 0);
+    op_mdc_all_make_delhide(pkt, a0, 1, 0);
     in2 = 1;
 
     vtx_base = *p_vtx_io;

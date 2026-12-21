@@ -65,9 +65,9 @@ void ovl_09194_01b0a078(ArgA078 *a0) {
             n->gapOpacity = f0;
             n->model = model;
         }
-        n->gradedCallbackId = func_002B2E10(fn0, a1, a2, a3);
+        n->gradedCallbackId = op_func_after_ot3d_set(fn0, a1, a2, a3);
     }
-    n->stripCallbackId = func_002B2E10(fn_01b09360, n, 0, 0);
+    n->stripCallbackId = op_func_after_ot3d_set(fn_01b09360, n, 0, 0);
     if ((n->projected = a0->projected) != 0) {
         n->center = 0x008080F0;
         n->edge = 0x00202020;

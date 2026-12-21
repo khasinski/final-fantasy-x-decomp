@@ -73,7 +73,7 @@ int func_00143AF8(void) {
     return -1;
 }
 
-int func_00143B30(int id, int off) {
+int AtelClearBreakPointerFromPC(int id, int off) {
     int i = 0;
     char *p = func_0013CC00(AtelGetBasicWork(id), off);
     AtelBreakpoint *e;

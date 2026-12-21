@@ -43,7 +43,7 @@ typedef union Oef2TextureCopy {
     Oef2TextureHeader packed;
 } Oef2TextureCopy;
 
-void func_002D07A0(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
+void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
 void func_002A4318(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
 
 typedef struct Oef2Clut {
@@ -58,8 +58,8 @@ typedef struct Oef2Clut {
 
 void op_oef2_texture_load(Oef2Texture *tex, int flag);
 void op_oef2_clut_load(Oef2Clut *clut, int flag);
-int func_002CF880(Oef2Texture *tex, int value);
-int func_002CF8D0(Oef2Clut *clut, int value);
+int op_oef2_tex_pos_set(Oef2Texture *tex, int value);
+int op_oef2_clut_change_monster(Oef2Clut *clut, int value);
 void *op_oef2_a_get(Oef2Hdr *base, int kind, int index);
 
 /* Each entry in a table-1 object directory is relative to its own word. */

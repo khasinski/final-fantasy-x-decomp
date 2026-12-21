@@ -15,7 +15,7 @@ int Native_c008_VarAddressDropOne(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_c000_SaveEventToHost(void) {
     if (TkIsDebug()) {
-        void *rec = func_00124828();
+        void *rec = TkGetSaveEventAddress();
         int h = func_2058538(D_0030B2C0);
 
         if (h >= 0) {
@@ -29,7 +29,7 @@ int Native_c000_SaveEventToHost(void) {
 
 int Native_c001_SaveEventFromHost(void) {
     if (TkIsDebug()) {
-        void *rec = func_00124828();
+        void *rec = TkGetSaveEventAddress();
         int h = func_2058460(D_0030B2C0);
 
         if (h >= 0) {
@@ -42,7 +42,7 @@ int Native_c001_SaveEventFromHost(void) {
 }
 
 int Native_c002_SetConfigHiragana(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_001BD2B0(AtelPopStackInteger(a, ctx) != 0);
+    MsSetSaveConfigHiragana(AtelPopStackInteger(a, ctx) != 0);
     return 0;
 }
 
@@ -66,7 +66,7 @@ int Native_c004_CaptureEnableKari(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug()) {
-        func_0011F990(y, x);
+        Sg_CaptureEnable_Kari(y, x);
     }
     return 1;
 }
@@ -75,7 +75,7 @@ int Native_c005_CaptureEnableKariOn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug()) {
-        func_0011FA30(v);
+        Sg_CaptureEnable_KariOn(v);
     }
     return 1;
 }
@@ -91,14 +91,14 @@ int Native_c007_SetStartMapIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    func_00124858(y, x);
+    TkSetStartMapIndex(y, x);
     return y;
 }
 
 int Native_c009_SetEventMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0014D9A0(v);
+    AtelSetEventMode(v);
     return v;
 }
 
@@ -125,7 +125,7 @@ int Native_c00b_LoadBtlFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
 int Native_c00d_SetConfigCreditName(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    func_001BD488(on);
+    MsSetSaveConfigCreditName(on);
     return on;
 }
 
@@ -183,11 +183,11 @@ s32 Native_c015_SepTransFromHost(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         if (handle >= 0) {
             int size = func_2058630(handle);
             void *buffer = TkMalloc(size + 0x40);
-            void *data = func_00124DE0(buffer, 0x40);
+            void *data = Math_RoundUp(buffer, 0x40);
 
             func_20585B8(handle, data, size);
             func_2058698(handle);
-            func_002D7D08(data, size);
+            SndSepTrans(data, size);
             TkFree(buffer);
         }
     }
@@ -318,7 +318,7 @@ int Native_c023_ChrGetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         *vy.real = 0;
         *vx.real = 0;
     } else {
-        func_001072F8(chr, joint, m);
+        Ch_ElemGetMatrix(chr, joint, m);
         *vz.real = m[12];
         *vy.real = m[13];
         *vx.real = m[14];
@@ -333,7 +333,7 @@ void Native_c024_BtlEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     v = AtelPopStackInteger(a, ctx);
     func_001463F0(func_0013A278());
     AtelEventRemoveForBattle(func_0013A278());
-    func_00148390(1, v, func_0013A278(), 0);
+    AtelBattleEndCallback(1, v, func_0013A278(), 0);
 }
 
 int Native_c024_BtlEnd_Poll(void) {

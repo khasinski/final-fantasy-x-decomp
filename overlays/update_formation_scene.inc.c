@@ -1373,7 +1373,7 @@ int UPDATE_FORMATION_SCENE(void)
         break;
     }
     case 100:
-        func_002B2F18(SCENE_SOUND_HANDLE);
+        op_func_after_ot3d_free(SCENE_SOUND_HANDLE);
         yiRenderEnable(1);
         yiRenderEnable(4);
         yiRenderEnable(16);

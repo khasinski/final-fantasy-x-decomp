@@ -1,5 +1,5 @@
 /* tu_160 0x19a708-0x19bad8: low; rcbgFP (config/tu_map.tsv) */
-#define func_0019B810 _hdr_func_0019B810
+#define rcbgFPm173Start _hdr_rcbgFPm173Start
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
@@ -8,13 +8,13 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
 #include "vu0.h"
-#undef func_0019B810
+#undef rcbgFPm173Start
 
 void rcbgSetWorldMatrix(void *dst) {
     func_002DD0C0(D_00313850, dst);
 }
 
-void func_0019A718(float a, float b, float c, float d, float e) {
+void rcbgSetClipMatrix(float a, float b, float c, float d, float e) {
     func_002DD128(D_00313910);
     D_00313910[15] = 0;
     D_00313910[11] = 1.0f;
@@ -25,7 +25,7 @@ void func_0019A718(float a, float b, float c, float d, float e) {
 }
 
 void func_0019A7F8(void) {
-    func_0019A718(512.0f / ms_screen[0].f10, 416.0f / ms_screen[0].f14, ms_screen[0].f1C, ms_screen[0].f08, ms_screen[0].f0C);
+    rcbgSetClipMatrix(512.0f / ms_screen[0].f10, 416.0f / ms_screen[0].f14, ms_screen[0].f1C, ms_screen[0].f08, ms_screen[0].f0C);
 }
 
 void func_0019A840(void) {
@@ -34,7 +34,7 @@ void func_0019A840(void) {
     func_002DCE38(D_003138D0, D_00314260, D_00313890);
 }
 
-int func_0019A8A8(char *m, char *v, int n) {
+int rcbgClipVertex(char *m, char *v, int n) {
     register int f __asm__("$2");
     int c;
 
@@ -73,7 +73,7 @@ loop:
     return f;
 }
 
-void func_0019A910(FieldParticleEntry *e, void *sub)
+void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub)
 {
     float v[4];
     float k = 11.3777781f; /* 0x41360B61 */
@@ -93,11 +93,11 @@ void func_0019A910(FieldParticleEntry *e, void *sub)
     op_rt_m_yxz(sub, sub, v, &e->position);
 }
 
-void func_0019A988(float *v, Chr *chr, int i)
+void rcbgFPmGetElemMatrix(float *v, Chr *chr, int i)
 {
     int k;
 
-    func_001072F8(chr, i, v);
+    Ch_ElemGetMatrix(chr, i, v);
     k = 0x41200000; /* 10.0f */
     __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(v) : "memory");
     __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(k));
@@ -113,7 +113,7 @@ void func_0019A988(float *v, Chr *chr, int i)
     __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(v + 8) : "memory");
 }
 
-int func_0019A9F8(FieldParticleEntry *e, int n) {
+int rcbgFPmStartList(FieldParticleEntry *e, int n) {
     ParticleAttachment *obj;
     int i;
     int ok = 0;
@@ -123,7 +123,7 @@ int func_0019A9F8(FieldParticleEntry *e, int n) {
         if (obj == 0) {
             return ok;
         }
-        func_00269DA8(e->id);
+        pppFpResetStick(e->id);
         switch (e->type) {
         case 1:
             pppFpSetStickChr(e->id, rcefGetChrHandle(e->arg), e->arg2);
@@ -140,7 +140,7 @@ int func_0019A9F8(FieldParticleEntry *e, int n) {
             break;
         }
         obj->flags |= FP_NORMALIZE_BASIS | FP_EXTRACT_SCALE;
-        func_0019A910(e, obj->mtx);
+        rcbgFPmGetMatrix(e, obj->mtx);
         if (e->active) {
             pppFpIDon((u16)e->id);
         } else {
@@ -151,7 +151,7 @@ int func_0019A9F8(FieldParticleEntry *e, int n) {
     return ok;
 }
 
-W3Obj *func_0019AB50(int id, int i, int j)
+W3Obj *rcbgFpGetWork(int id, int i, int j)
 {
     Slot80 *s;
     ScriptWork *m;
@@ -205,10 +205,10 @@ W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
     return (W3Obj *)r;
 }
 
-void *func_0019ACB8(void) {
+void *rcbgFPm097New(void) {
     void *p = _rcAlloc(0x40, D_0056DB98, 0x14C);
 
-    func_0019AD20(p);
+    rcbgFPm097Init(p);
     return p;
 }
 
@@ -217,10 +217,10 @@ void func_0019ACF8(void *p) {
     func_0018FC10(p);
 }
 
-void func_0019AD20(R2Vt2 *o) {
+void rcbgFPm097Init(R2Vt2 *o) {
     func_002EF0D0(o, 0, 0x40);
     o->id = 0x20008;
-    o->p4 = (u8 *)func_0019ACB8 + 0x40; /* DEBT(CAST) */
+    o->p4 = (u8 *)rcbgFPm097New + 0x40; /* DEBT(CAST) */
     o->p8 = (u8 *)rcbgFPm097Proc010 + 8; /* DEBT(CAST) */
     o->pC = 0;
 }
@@ -231,10 +231,10 @@ void rcbgFPm097Proc010(void *p)
 
 extern FieldParticleEntry D_00313990[9];
 struct FPm097;
-void func_0019ADC0(struct FPm097 *o);
-void func_0019AD80(R2Vt2 *arg0) {
-    if (func_0019A9F8(D_00313990, 9) != 0) {
-        arg0->p8 = func_0019ADC0;
+void rcbgFPm097Proc001(struct FPm097 *o);
+void rcbgFPm097Proc000(R2Vt2 *arg0) {
+    if (rcbgFPmStartList(D_00313990, 9) != 0) {
+        arg0->p8 = rcbgFPm097Proc001;
     }
 }
 
@@ -250,10 +250,10 @@ typedef struct FPm097 {
 } FPm097;
 
 Chr *rcuiMotionProc(int a0);
-void func_0019B168(R2Obj19B1 *o, int a, int b, float f);
+void rcbgFpFadeInit(R2Obj19B1 *o, int a, int b, float f);
 void rcbgFPm097shibukiProc(R2Obj19B1 *o);
 
-void func_0019ADC0(FPm097 *o)
+void rcbgFPm097Proc001(FPm097 *o)
 {
     float m0[16];
     float m1[16];
@@ -285,7 +285,7 @@ void func_0019ADC0(FPm097 *o)
                 if (chr != 0) {
                     pppFpIDon((u16)e->id);
                     if (o->w10 == 0) {
-                        func_0019A988(ma, chr, e->arg2);
+                        rcbgFPmGetElemMatrix(ma, chr, e->arg2);
                         o->f14 = 0.0f;
                         o->w10 = 1;
                     }
@@ -293,8 +293,8 @@ void func_0019ADC0(FPm097 *o)
             }
         }
         if (o->w10 != 0) {
-            func_0019B168(&o->a, 1, 0x1E, -0.15f);
-            func_0019B168(&o->b, 4, 0x1E, 0.15f);
+            rcbgFpFadeInit(&o->a, 1, 0x1E, -0.15f);
+            rcbgFpFadeInit(&o->b, 4, 0x1E, 0.15f);
         }
     }
     ang = Yn_SeaGetAng();
@@ -340,7 +340,7 @@ void func_0019ADC0(FPm097 *o)
                             __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
                             __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(dst) : "memory");
                         }
-                        f = func_00110288(chr) * 651.8986f + 1024.0f;
+                        f = Ch_GetRot(chr) * 651.8986f + 1024.0f;
                         rot[1] = rot[1] - f;
                         {
                             float z = 0.0f; /* a second zero ($f21), loaded inside the loop */
@@ -348,7 +348,7 @@ void func_0019ADC0(FPm097 *o)
                         }
                         rcMat4fSetScaleVec3f(me, &e->scale);
                         op_rt_m_yxz(me, me, rot, zero3);
-                        func_0019A988(m160, chr, e->arg2);
+                        rcbgFPmGetElemMatrix(m160, chr, e->arg2);
                         m160[13] = o->f14;
                         func_002DD128(m120);
                         VU0_RELOAD_FIRST_A0(m120_row3); /* DEBT(REG) */
@@ -363,7 +363,7 @@ void func_0019ADC0(FPm097 *o)
             case 3:
                 pppFpGetMngPtr(e->id, 0, &mng);
                 if (mng != 0) {
-                    func_0019A910(e, m1);
+                    rcbgFPmGetMatrix(e, m1);
                     func_002DCE38(mng->mtx, m0, m1);
                 }
                 break;
@@ -375,7 +375,7 @@ void func_0019ADC0(FPm097 *o)
     }
 }
 
-void func_0019B168(R2Obj19B1 *o, int a, int b, float f) {
+void rcbgFpFadeInit(R2Obj19B1 *o, int a, int b, float f) {
     pppFpIDdispOff(a & 0xFFFF);
     o->w4 = a;
     o->f8 = f;
@@ -426,7 +426,7 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
     /* DEBT(CAST): one-based table addressing relocates against the preceding matrix. */
     ent = (FieldParticleEntry *)((u8 *)D_00313950 + o->w4 * sizeof(*ent));
     ent->scale.y = ratio;
-    func_0019A910(ent, mtx);
+    rcbgFPmGetMatrix(ent, mtx);
     pppFpGetMngPtr(ent->id, 0, &mng);
     if (mng != 0) {
         func_002DD0C0(mng->mtx, mtx);
@@ -436,7 +436,7 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
 void *rcbgFPm173New(void) {
     void *p = _rcAlloc(0x28, D_0056DB98, 0x25A);
 
-    func_0019B498(p);
+    rcbgFPm173Init(p);
     return p;
 }
 
@@ -445,7 +445,7 @@ void func_0019B3F8(void *p) {
     func_0018FC10(p);
 }
 
-void func_0019B420(int id, Chr *chr, int bone)
+void rcbgFPmRestart(int id, Chr *chr, int bone)
 {
     ParticleAttachment *obj;
 
@@ -453,11 +453,11 @@ void func_0019B420(int id, Chr *chr, int bone)
     if (obj != 0) {
         obj->flags |= FP_USE_MATRIX;
         pppFpIDon((u16)id);
-        func_001072F8(chr, bone, obj->mtx);
+        Ch_ElemGetMatrix(chr, bone, obj->mtx);
     }
 }
 
-void func_0019B498(R2Vt2 *o) {
+void rcbgFPm173Init(R2Vt2 *o) {
     func_002EF0D0(o, 0, 0x28);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm173New + 0x40; /* DEBT(CAST) */
@@ -494,7 +494,7 @@ void rcbgFPm173ProcJect(V2Obj7C *o)
 {
     switch (o->time) {
     case 0x25:
-        func_0019B420(0x53, o->chr, 0x2F);
+        rcbgFPmRestart(0x53, o->chr, 0x2F);
         break;
     case 0x82:
         pppFpSetStickChr(0x54, o->chr, 2);
@@ -504,7 +504,7 @@ void rcbgFPm173ProcJect(V2Obj7C *o)
         pppFpIDoff(0x54);
         break;
     case 0x100:
-        func_0019B420(0x55, o->chr, 0x5D);
+        rcbgFPmRestart(0x55, o->chr, 0x5D);
         o->active = 0;
         break;
     }
@@ -527,7 +527,7 @@ void rcbgFPm173ProcKonjyo(V2Obj7C *o)
 
 void func_0019B6F0(V2Obj7C *o) {
     if (o->time == 0x7C) {
-        func_0019B420(0x4E, o->chr, Ch_OptposGetElement(o->chr, 8, 0));
+        rcbgFPmRestart(0x4E, o->chr, Ch_OptposGetElement(o->chr, 8, 0));
         o->active = 0;
     }
 }
@@ -542,7 +542,7 @@ void rcbgFPm173ProcKieru(V2Obj7C *o)
 
     if (o->time >= t0) {
         if (o->time == t0) {
-            func_00107428(o->chr, 0, 0, v0);
+            Ch_ElemGetPos(o->chr, 0, 0, v0);
             Ch_OptposGet((Chr *)o->chr, 6, v1);
             pppFpSetStickChr(0x61, o->chr, 0);
             pppFpIDon(0x61);
@@ -557,7 +557,7 @@ void rcbgFPm173ProcKieru(V2Obj7C *o)
 }
 
 Chr *AtelGetEventCharHandleFromID(int id);
-void func_0019B810(void *p, s32 arg1, s32 arg2, s32 arg3) {
+void rcbgFPm173Start(void *p, s32 arg1, s32 arg2, s32 arg3) {
     V2Obj7C *arg0 = p;
     Chr *temp_2;
 
@@ -576,10 +576,10 @@ void func_0019B878(void *p) {
     o->done = 1;
 }
 
-void *func_0019B888(void) {
+void *rcbgFPm565New(void) {
     void *p = _rcAlloc(0x10, D_0056DB98, 0x3A3);
 
-    func_0019B8F0(p);
+    rcbgFPm565Init(p);
     return p;
 }
 
@@ -588,10 +588,10 @@ void func_0019B8C8(void *p) {
     func_0018FC10(p);
 }
 
-void func_0019B8F0(R2Vt2 *o) {
+void rcbgFPm565Init(R2Vt2 *o) {
     func_002EF0D0(o, 0, 0x10);
     o->id = 0x20008;
-    o->p4 = (u8 *)func_0019B888 + 0x40; /* DEBT(CAST) */
+    o->p4 = (u8 *)rcbgFPm565New + 0x40; /* DEBT(CAST) */
     o->p8 = (u8 *)rcbgFPm565Proc010 + 8; /* DEBT(CAST) */
     o->pC = 0;
 }
@@ -601,10 +601,10 @@ void rcbgFPm565Proc010(void *p)
 }
 
 extern FieldParticleEntry D_00313BD0[3];
-void func_0019B990(void);
-void func_0019B950(R2Vt2 *arg0) {
-    if (func_0019A9F8(D_00313BD0, 3) != 0) {
-        arg0->p8 = func_0019B990;
+void rcbgFPm565Proc001(void);
+void rcbgFPm565Proc000(R2Vt2 *arg0) {
+    if (rcbgFPmStartList(D_00313BD0, 3) != 0) {
+        arg0->p8 = rcbgFPm565Proc001;
     }
 }
 
@@ -623,7 +623,7 @@ typedef struct {
 } FpWork565;
 
 
-void func_0019B990(void) {
+void rcbgFPm565Proc001(void) {
     float sp00[16];
     Slot80 *mng;
     ParticleAttachment *obj;
@@ -635,7 +635,7 @@ void func_0019B990(void) {
 
     m = (void *)Yn_SeaGetMatrix();
     if (m != 0) {
-        p1 = (FpWork565 *)func_0019AB50(0x5A, 6, 2);
+        p1 = (FpWork565 *)rcbgFpGetWork(0x5A, 6, 2);
         p2 = (FpWork565 *)rcbgFpGetWork2(0x5A, 1, 6, 2);
         if (p1 != 0 && p2 != 0) {
             func_002DD0C0(p1, m);
@@ -654,7 +654,7 @@ void func_0019B990(void) {
                     }
                 }
             }
-            func_00174348(10, sp00);
+            yiSetMatrixDObj(10, sp00);
         }
     }
 }

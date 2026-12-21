@@ -11,7 +11,7 @@ void func_001382E0(const char *s, float *v) {
 void func_001382E8(const char *s, float *v) {
 }
 
-void func_001382F0(void) {
+void Atel_SaveLights(void) {
     Sg_LightGetColor(0, D_0058E5C0);
     func_001382E0(D_0056A650, D_0058E5C0);
     Sg_LightGetColor(1, D_0058E5D0);
@@ -28,7 +28,7 @@ void func_001382F0(void) {
     func_001382E8(D_0056A680, D_0058E620);
 }
 
-void func_00138408(void) {
+void Atel_RestoreLights(void) {
     Sg_LightSetColor(0, D_0058E5C0);
     func_001382E0(D_0056A650, D_0058E5C0);
     Sg_LightSetColor(1, D_0058E5D0);
@@ -48,7 +48,7 @@ void func_00138408(void) {
 int func_00138520(void) {
     int best = 0;
     int max = -1;
-    int *p = func_00124828()->loveParams;
+    int *p = TkGetSaveEventAddress()->loveParams;
     int i;
 
     for (i = 0; i < 8; i++, p++) {

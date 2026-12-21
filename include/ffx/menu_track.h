@@ -27,8 +27,8 @@ extern char D_005710C0[];
 extern char D_005710C8[];
 extern char D_005710D0[];
 
-float func_00265F30(int i);
-float func_00265F60(int i);
+float NkzGetAuronLimitTime(int i);
+float NkzGetTidusLimitTime(int i);
 float func_00265FF8(int i);
 void NkzSetLuluLimitTbl(int kind);
 int func_00265F78(int i);
@@ -60,7 +60,7 @@ extern u8 D_00323960[];
 extern char D_005708A0[];
 extern char D_005708B0[];
 void *TOGetFFXToAlbhedTblAdrs(void);
-void func_0020DC78(int i);
+void TOSeqInitAllScene(int i);
 void TODapsSetPos(int x, int y);
 
 void TODapsPrintf(char *fmt, ...);
@@ -88,7 +88,7 @@ typedef struct UiPrim {
 } UiPrim;
 
 #define UI_PRIM_KIND 0x7FF
-#define UI_PRIM_EASE 0x7000 /* easing of the blend, see func_0020F750 */
+#define UI_PRIM_EASE 0x7000 /* easing of the blend, see MenuScene_KeyEase */
 #define UI_PRIM_SCREEN 0x8000 /* add the screen offset D_00690288/D_0069028C */
 
 /* blend between key values v and w: t == 1 gives v */
@@ -109,9 +109,9 @@ typedef struct MenuTrackGroup {
     MenuTrack tracks[0];
 } MenuTrackGroup;
 
-void func_0020EEB8(u16 flags, UiPrim *a, UiPrim *b, float t);
+void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t);
 float func_002E8648(float x);
-float func_0020F750(u16 flags, int t, int dur);
+float MenuScene_KeyEase(u16 flags, int t, int dur);
 
 /* window frame metrics, indexed by R4Hdr.h4 */
 typedef struct R4Frame {
@@ -128,42 +128,42 @@ s32 TOGetMessageWindowMode(void);
 
 /* task handlers installed by TOBtlSetCallback */
 int MsCheckLeftWindow(int id);
-void func_00212888(int t);
+void TOInitGilInput(int t);
 int func_00210898(BattleMenuWindow *window);
 int func_00210A38(BattleMenuWindow *window);
 int func_002114A0(BattleMenuWindow *window);
-int func_002114D8(BattleMenuWindow *window);
+int TOWaitBtlWinRight(BattleMenuWindow *window);
 int func_002114F8(BattleMenuWindow *window);
 int func_00211520(BattleMenuWindow *window);
 int func_00210D18(BattleMenuWindow *window);
-int func_00210D50(BattleMenuWindow *window);
+int TOWaitBtlWinLeft(BattleMenuWindow *window);
 int func_00210D70(BattleMenuWindow *window);
 int func_00210D98(BattleMenuWindow *window);
 int func_00211C38(BattleMenuWindow *window);
-int func_00211C70(BattleMenuWindow *window);
+int TOWaitBtlWinStd(BattleMenuWindow *window);
 int func_00211C90(BattleMenuWindow *window);
 int func_00211CB8(BattleMenuWindow *window);
 int func_002124F8(BattleMenuWindow *window);
 int func_00212530(BattleMenuWindow *window);
 int func_00212550(BattleMenuWindow *window);
-int func_00212578(BattleMenuWindow *window);
+int TODrawWaitBtlWinWeapon(BattleMenuWindow *window);
 int func_00212338(BattleMenuWindow *window);
 int func_00212370(BattleMenuWindow *window);
 int func_00212390(BattleMenuWindow *window);
-int func_002123B8(BattleMenuWindow *window);
-int func_00214210(BattleMenuWindow *window);
+int TODrawWaitBtlWinSummon(BattleMenuWindow *window);
+int TOInitBtlWinChange(BattleMenuWindow *window);
 int func_002142E8(BattleMenuWindow *window);
-int func_002142F0(BattleMenuWindow *window);
+int TOWaitBtlWinChange(BattleMenuWindow *window);
 int func_00214310(BattleMenuWindow *window);
 int func_00214320(BattleMenuWindow *window);
 int func_00212640(BattleMenuWindow *window);
-int func_00212678(BattleMenuWindow *window);
+int TOWaitBtlWinPrepare(BattleMenuWindow *window);
 int func_00212698(BattleMenuWindow *window);
 int func_002126C0(BattleMenuWindow *window);
 int func_00212938(BattleMenuWindow *window);
-int func_00212970(BattleMenuWindow *window);
-int func_00212BF8(BattleMenuWindow *window);
-int func_00212F30(BattleMenuWindow *window);
+int TOWaitBtlWinInputGil(BattleMenuWindow *window);
+int TODrawWaitBtlWinInputGil(BattleMenuWindow *window);
+int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 
 
 void func_00207F60(int text, int x, int y, u8 dim);
@@ -177,26 +177,26 @@ extern u64 D_0068F0D0[24];
 void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
 extern char D_00570A38[];
-void func_0020CC20(int group, int id, void *buf);
+void TODVDFileRead(int group, int id, void *buf);
 
 extern s8 D_003238C8;
 extern s8 D_003238C9;
 extern s8 D_003238CA;
 extern void *D_0068F42C;
-void func_0020A948(int i);
-void func_0020B6F0(s32 v);
+void TOClearMessageSlot(int i);
+void TOSetMessageWindowMode(s32 v);
 
 extern char D_00570A68[];
 
-int func_001F1EB8(void); /* DEBT(TYPE): defined void in c_1F1408, hands back func_001EFA30()'s result by tail call */
+int TOMkpPlainDrawRegs(void); /* DEBT(TYPE): defined void in c_1F1408, hands back TOCtrlPkt()'s result by tail call */
 
 void MsGetChrTargetPos(int id, s32 *a, s32 *b); /* DEBT(TYPE): defined with a u8 id in c_1B6B40 */
 void func_001F23E8(void);
 void func_001FE7F8(int kind, int x, int y);
 
-void func_001F56E8(void);
+void TOMkpSetEnvSubFont(void);
 
-int func_0020FA50(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs);
+int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs);
 int TkMenuExecScene(int a, int idx);
 int TkMenuGetSceneHandle(int a, const char *name);
 int func_002F05E8(const void *a, const void *b);
@@ -213,7 +213,7 @@ typedef struct UiFrame {
     UiBox box;
     u8 pad0C[8]; /* DEBT(PADDING): size taken from the stack frame of the users */
 } UiFrame;
-void func_001FA548(int x, int y, int w, int h);
+void TOMkpWindowPlain(int x, int y, int w, int h);
 void func_001F1D60(int x0, int y0, int x1, int y1);
 
 #endif

@@ -8,9 +8,9 @@
 
 /* r0 range (0x1008D8..0x1402F8): callees not declared elsewhere.
    DEBT(TYPE): argument lists and void returns read from the disassembly only. */
-void func_0010DF20(void);
-void func_0010CA88(void);
-void func_0010E2B0(void);
+void Sg_MFIFOReset(void);
+void Ch_DrawMain(void);
+void Sg_DbReport(void);
 void func_002D0AD0(void);
 int func_002DAC50(void *packet, void *src);
 void func_002DCE38(void *a, const void *b, const void *c);
@@ -24,9 +24,9 @@ void func_002DD5A8(void *a, void *b, void *c, void *d, void *e);
 void func_002DD4E8(void *a, void *b, void *c, void *d);
 
 int Ch_RomReadEventMGRP(int a, int b);
-int func_00113820(int a);
-void func_0010D3D0(Chr *chr);
-void func_00118150(void);
+int Ch_RomReadEventMGRPsync(int a);
+void Ch_TextureLoadAnim(Chr *chr);
+void Sg_FocusReset(void);
 typedef struct R0Cmd8 { u8 b0, b1, b2, b3; u16 h4, h6; } R0Cmd8; /* DEBT(NAME): same layout as Cmd8 */
 extern R0Cmd8 D_005803E8;
 extern char D_00569AD0[];
@@ -38,7 +38,7 @@ void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 
 void func_00138BF8(int v);
 typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by func_0010B978 */
 
-int func_00104A88(int a, int b, int c, int d);
+int SG_AddMotionGroup(int a, int b, int c, int d);
 void Cache_Entry_NotYet(int a, int b, int c);
 void func_00111AA0(void);
 int Sg_GetFocus(int a);
@@ -52,7 +52,7 @@ typedef struct R0Blk {
     u32 flags;
 } R0Blk;
 
-void func_0011C950(int idx, R0Blk *block, R0Blk *prev, R0Blk *next);
+void Sg_MemCreateFree(int idx, R0Blk *block, R0Blk *prev, R0Blk *next);
 void Sg_MemSetMoveHeapStartAddr(void *payload);
 
 /* Bitfield view of R0Blk used when editing individual header fields. */
@@ -79,7 +79,7 @@ typedef struct R0Heap {
     MemBlk *free_min;
 } R0Heap;
 extern R0Heap D_005808C8[3];
-int func_0011C000(R0Blk *b);
+int Sg_MemCheckMCB(R0Blk *b);
 void _Sg_MemCheckMCBerr(R0Blk *b);
 extern R0Blk *D_005808D8;
 extern u8 D_00569C70[];
@@ -90,7 +90,7 @@ typedef struct R0Blk32 { V128 a, b; } R0Blk32;
 typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* DEBT(NAME): record compared by func_00119F30 */
 
 void func_002E9C18(void);
-void func_0011BE48(void);
+void Sg_MemSetup(void);
 void SgStrdupD(int argc, char **argv);
 s32 Sg_MainInit(void);
 void Sg_MainLoop(void);
@@ -99,7 +99,7 @@ void func_0011CB08(R0Blk *block, s32 index);
 
 void func_001385F8(void);
 void func_001458A8(void);
-void func_002D3AA8(int a, int b);
+void Pad_PortClose(int a, int b);
 void func_002D24F8(void);
 void func_2064640(void);
 s32 scePadEnd(void);
@@ -111,6 +111,6 @@ void func_00124D70(int a);
 #define CALL_func_002ED0E0_INT ((int (*)(void *, u32))func_002ED0E0)
 
 /* DEBT(TYPE): Sg_MainInit uses an int-returning view of the PAL check. */
-#define CALL_func_002D9868_INT ((s32 (*)(void))func_002D9868)
+#define CALL_FFXGetVideoMode_INT ((s32 (*)(void))FFXGetVideoMode)
 
 #endif /* FFX_R0_H */

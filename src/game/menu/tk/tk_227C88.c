@@ -36,7 +36,7 @@ void TkMsSetSaveParam(int idx) {
     }
 }
 
-void TkMsSetSaveParamAll(void) { func_001BE878(); }
+void TkMsSetSaveParamAll(void) { MsSetSaveParamAll(); }
 
 void func_00227DE8(void)
 {
@@ -67,19 +67,19 @@ BattleUpgrade *TkMn2GetSummonGrow(void) {
     return MsGetRomSummonGrow(&buf);
 }
 
-int func_00227EA8(void)
+int TkMn2GetSummonGrowMax(void)
 {
     func_00227DE8();
     return D_003257E0;
 }
 
-BattleUpgrade *func_00227ED0(void) {
+BattleUpgrade *TkMn2GetKaizou(void) {
     s32 buf;
 
     return MsGetRomKaizou(&buf);
 }
 
-int func_00227EF0(void) {
+int TkMn2GetKaizouMax(void) {
     int v;
 
     MsGetRomKaizou(&v);
@@ -191,11 +191,11 @@ int func_00227FD8(int id, int sel)
     return ok;
 }
 
-void *func_002281E0(void) { return (void *)func_00220820(); }
+void *TOMenuGetAbilitymapWorkAdrs_thunk(void) { return (void *)TOMenuGetAbilitymapWorkAdrs(); }
 
 int func_00228200(void) { return func_00220828(); }
 
-void *func_00228220(int id, ExcelTable *table) {
+void *TkMn2GetExcelData(int id, ExcelTable *table) {
     u8 *text;
 
     return MsGetExcelData(id, table, &text);
@@ -287,7 +287,7 @@ void TkMn2WeaponBuySellWindow(int x, int y, int item, int price, int gil)
     py = y + D_00326130.rect[1] - D_00326118.rect[1] + D_00326100[1];
     func_00226D88(px, py, 8);
     func_00226E10(px + D_00325878[0] + 0x58, py + D_00325878[1], 0xD7);
-    func_00226A40(item, px, py, 0);
+    TkMn2DrawMenuWeapon2(item, px, py, 0);
 
     px = x + D_003260E8[0] - D_00326118.rect[0];
     py = y + D_003260E8[1] - D_00326118.rect[1];

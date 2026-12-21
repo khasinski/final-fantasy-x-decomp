@@ -58,7 +58,7 @@ int MsAtelGetCameraID(int a, int kind, u32 i)
     return h;
 }
 
-void func_00154010(int kind, u32 i)
+void MsAtelFreeCameraID(int kind, u32 i)
 {
     if (i < 3) {
         switch (kind) {
@@ -82,7 +82,7 @@ void func_00154010(int kind, u32 i)
     }
 }
 
-void func_001540C0(int kind)
+void MsAtelResetMoveCameraID(int kind)
 {
     int i;
 
@@ -114,9 +114,9 @@ void func_001540C0(int kind)
     }
 }
 
-int func_00154218(Actor *a, int kind, int i)
+int MsAtelGetCamera(Actor *a, int kind, int i)
 {
-    int *h = func_0013A468(a);
+    int *h = AtelGetCameraWorkAdrs(a);
 
     if (*h == 0) {
         if (kind == 0) {
@@ -136,7 +136,7 @@ int MsBindCamera(Actor *a, int kind, int i)
     case 1:
     case 2:
     case 3:
-        r = func_00154218(a, kind, i);
+        r = MsAtelGetCamera(a, kind, i);
         break;
     }
     return r;
@@ -144,7 +144,7 @@ int MsBindCamera(Actor *a, int kind, int i)
 
 void MsBindOffCamera(Actor *a)
 {
-    int *w = func_0013A468(a);
+    int *w = AtelGetCameraWorkAdrs(a);
     int h = *w;
     int i;
 
@@ -173,8 +173,8 @@ void func_00154390(void)
     int i;
 
     for (i = 0; i < 3; i++) {
-        func_00154010(2, i);
-        func_00154010(3, i);
+        MsAtelFreeCameraID(2, i);
+        MsAtelFreeCameraID(3, i);
     }
-    func_001AAD78();
+    MsScreenFocusReset();
 }

@@ -15,7 +15,7 @@
 #undef func_00191A70
 #undef rcbgFpSaveSub
 
-R2AnimFrame *func_00190F20(R2Anim *a) {
+R2AnimFrame *rcbgLayerAnimStep(R2Anim *a) {
     u32 flags = a->flags;
     R2AnimFrame *frame;
 
@@ -61,14 +61,14 @@ R2AnimFrame *func_00190F20(R2Anim *a) {
     return frame;
 }
 
-R2AnimFrame *func_00191060(R2Anim *a, int i) {
+R2AnimFrame *rcbgAnimeGetFrame(R2Anim *a, int i) {
     if (i < a->n) {
         return &a->frames[i];
     }
     return 0;
 }
 
-int *func_00191088(Q3Tab *t) {
+int *rcbgAnimeGetCurrent(Q3Tab *t) {
     return &t->tab[t->idx];
 }
 
@@ -84,7 +84,7 @@ void rcbgFpSaveSub(void)
 {
 }
 
-void func_00194C18(int id);
+void rcbgDelObjects(int id);
 extern char D_0056D640[];
 extern char D_0056D660[];
 extern char D_0056D688[];
@@ -104,9 +104,9 @@ void func_001910B8(void) {
     temp_2 = rcdtChunkNew();
     if (rcdtChunkLoadFromFile(temp_2, sp) != 0) {
         func_0018F5E8(D_0056D688, sp);
-        func_00194C18(0x20006);
-        func_00194C18(0x20005);
-        func_00194C80(temp_2->ptr);
+        rcbgDelObjects(0x20006);
+        rcbgDelObjects(0x20005);
+        rcbgLoadBin(temp_2->ptr);
         g_pMainWork->buf10 = temp_2;
     } else if (temp_2 != 0) {
         rcdtChunkDelete(temp_2);
@@ -157,18 +157,18 @@ extern char D_0056D740[];
 extern char D_0056D760[];
 int func_2025BF0(int a, char *b);
 void func_20233D0(void);
-void func_00191388(void *unused0, void *unused1);
-void func_001914C0(R2Pkt *pkt, void *item);
-void func_001916D0(R2Pkt *pkt, void *item);
-void func_00191920(R2Pkt *pkt, void *item);
+void rcbgDrawGuidePackets(void *unused0, void *unused1);
+void rcbgGuideMarker(R2Pkt *pkt, void *item);
+void rcbgGuideSkeleton(R2Pkt *pkt, void *item);
+void rcbgDrawGuidePoints(R2Pkt *pkt, void *item);
 void func_00191BF0(void *unused0, void *unused1);
-void func_00191BF8(int a);
-void func_00191ED0(void *unused0, void *unused1);
+void rcbgDebugDrawLayerTex(int a);
+void RcuiDrawScreenRect(void *unused0, void *unused1);
 void func_001921B8(void);
-void func_00192708(u64 *regs);
-void func_001927F8(void);
+void rcbgSetReg(u64 *regs);
+void rcbgRestoreReg(void);
 
-void func_001911A0(void)
+void rcReloadMapObjects(void)
 {
     char sp[0x100];
     char buf[0x10];
@@ -183,7 +183,7 @@ void func_001911A0(void)
         chunk = rcdtChunkNew();
         if (rcdtChunkLoadFromFile(chunk, sp) != 0) {
             func_0018F5E8(D_0056D688, sp);
-            func_00194C80(chunk->ptr);
+            rcbgLoadBin(chunk->ptr);
             g_pMainWork->buf14 = chunk;
             rcbgGuideSetModelFromIdMap(g_pMainWork->sub, W3_CORE()->pool->items[0]);
         } else if (chunk != 0) {
@@ -203,23 +203,23 @@ void func_001912B8(void)
     }
     func_001921B8();
     if (R2_DBGWORK_FULL->w3C != 0) {
-        func_002B2DF0(func_00191388, 0, 0, 1);
+        op_func_before_ot_set(rcbgDrawGuidePackets, 0, 0, 1);
     }
     if (R2_DBGWORK_FULL->w34 != 0) {
-        func_002B2DF0(func_00191BF0, 0, 0, 1);
+        op_func_before_ot_set(func_00191BF0, 0, 0, 1);
     }
     if (R2_DBGWORK_FULL->w48 != 0) {
-        func_00191BF8(R2_DBGWORK_FULL->wAEC);
+        rcbgDebugDrawLayerTex(R2_DBGWORK_FULL->wAEC);
     }
     if (R2_DBGWORK_FULL->w4C != 0) {
-        func_002B2DF0(func_00191ED0, 0, 0, 1);
+        op_func_before_ot_set(RcuiDrawScreenRect, 0, 0, 1);
     }
     if (R2_DBGWORK_FULL->wB14 != 0) {
         func_20233D0();
     }
 }
 
-void func_00191388(void *unused0, void *unused1)
+void rcbgDrawGuidePackets(void *unused0, void *unused1)
 {
     DbgRegs6 regs;
     R2Pkt pkt;
@@ -231,33 +231,33 @@ void func_00191388(void *unused0, void *unused1)
     regs = D_0056D780;
     regs.r[0] = 0x3000F;
     regs.r[2] = 0x44;
-    func_00192708(regs.r);
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    rcbgSetReg(regs.r);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     for (i = 0; i < dbg->w828; i++) {
         item = dbg->arr874[i];
-        func_001914C0(&pkt, item);
+        rcbgGuideMarker(&pkt, item);
         if (i == dbg->w8B4) {
             if (dbg->w8B8 == 0) {
-                func_001916D0(&pkt, item);
+                rcbgGuideSkeleton(&pkt, item);
             } else {
-                func_00191920(&pkt, item);
+                rcbgDrawGuidePoints(&pkt, item);
             }
         }
     }
-    func_0018FDD0(&pkt);
-    func_0018FE28(&pkt);
-    func_001927F8();
+    rcPacketDataCloseAdr(&pkt);
+    rcPacketDataDraw(&pkt);
+    rcbgRestoreReg();
 }
 
 extern u8 D_003135C0[][0x10];
-void func_00192618(float *matrix);
-void func_001925D8(void *, void *);
+void rcbgScaleMatrix100(float *matrix);
+void rcCalcPersMatrix(void *, void *);
 void func_002DCE08(void *, void *, void *);
 void func_002DCFD8(void *, void *, float);
-void func_0018FE80(void *, void *, float, float, float, float);
-void func_00190120(void *, void *, float, float, float, float);
-void func_00190230(void *, void *, int, void *, void *);
+void rcPacketRect(void *, void *, float, float, float, float);
+void rcPacketLine(void *, void *, float, float, float, float);
+void rcbgGuidePackPoints(void *, void *, int, void *, void *);
 void func_00191A70(R2Pkt *a0, void *a1);
 
 typedef struct DbgAng4 {
@@ -271,7 +271,7 @@ typedef struct DbgVec4 {
 } DbgVec4;
 extern DbgAng4 D_0056D7B0;
 
-void func_001914C0(R2Pkt *pkt, void *item)
+void rcbgGuideMarker(R2Pkt *pkt, void *item)
 {
     DbgAng4 angs = D_0056D7B0;
     float mtx[16];
@@ -282,8 +282,8 @@ void func_001914C0(R2Pkt *pkt, void *item)
     int col;
 
     Ch_GetRootGlobalMatrix(item, mtx);
-    func_00192618((float *)mtx);
-    r = func_001109E0(item) * 10.0f;
+    rcbgScaleMatrix100((float *)mtx);
+    r = Ch_GetThicknessBtl(item) * 10.0f;
     func_002EF0D0(verts, 0, sizeof(verts));
     {
         u32 *ap = angs.a;
@@ -297,7 +297,7 @@ void func_001914C0(R2Pkt *pkt, void *item)
     VU0_COPY_VEC_VF31(&verts[4], &verts[0]);
     verts[2].x = verts[2].y = verts[2].z = verts[2].w = 0.0f;
     col = (dbg->arr874[dbg->w8B4] == item) ? 1 : 6;
-    func_00190230(pkt, verts, 5, D_003135C0[col], mtx);
+    rcbgGuidePackPoints(pkt, verts, 5, D_003135C0[col], mtx);
     {
         DbgVec4 *v;
         u32 ang2;
@@ -307,10 +307,10 @@ void func_001914C0(R2Pkt *pkt, void *item)
             v->z = -eff_sin_t[(ang2 >> 4) & 0xFFF] * r;
         }
     }
-    func_00190230(pkt, verts, 33, D_003135C0[col], mtx);
+    rcbgGuidePackPoints(pkt, verts, 33, D_003135C0[col], mtx);
 }
 
-void func_001916D0(R2Pkt *pkt, void *item)
+void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
 {
     float sp00[16];
     float sp40[16];
@@ -335,9 +335,9 @@ void func_001916D0(R2Pkt *pkt, void *item)
     s6 = *(u8 **)(s3 + 0x8CC);
     for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
         float *v;
-        func_001072F8(item, i, sp40);
-        func_00192618((float *)sp40);
-        func_001925D8(sp00, sp40);
+        Ch_ElemGetMatrix(item, i, sp40);
+        rcbgScaleMatrix100((float *)sp40);
+        rcCalcPersMatrix(sp00, sp40);
         v = (float *)((u32)(i << 4) + (u32)s6);
         VU0_STORE_UNIT_W(v);
         func_002DCE08(v, sp00, v);
@@ -351,7 +351,7 @@ void func_001916D0(R2Pkt *pkt, void *item)
             } else {
                 col = 6;
             }
-            func_00190120(pkt, D_003135C0[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], ((float (*)[4])s6)[par][0], ((float (*)[4])s6)[par][1]);
+            rcPacketLine(pkt, D_003135C0[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], ((float (*)[4])s6)[par][0], ((float (*)[4])s6)[par][1]);
         }
     }
     for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
@@ -360,16 +360,16 @@ void func_001916D0(R2Pkt *pkt, void *item)
         } else {
             col = 6;
         }
-        func_0018FE80(pkt, D_003135C0[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], 4.0f, 14.0f / 3.0f);
+        rcPacketRect(pkt, D_003135C0[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], 4.0f, 14.0f / 3.0f);
     }
     if (*(s32 *)(s3 + 0x8C0) != 0) {
-        func_001072F8(item, *(s32 *)(s3 + 0x8C8), sp40);
-        func_00192618((float *)sp40);
+        Ch_ElemGetMatrix(item, *(s32 *)(s3 + 0x8C8), sp40);
+        rcbgScaleMatrix100((float *)sp40);
         func_00191A70(pkt, sp40);
     }
 }
 
-void func_00191920(R2Pkt *a0, void *a1)
+void rcbgDrawGuidePoints(R2Pkt *a0, void *a1)
 {
     float sp00[16];
     float sp40[16];
@@ -379,33 +379,33 @@ void func_00191920(R2Pkt *a0, void *a1)
 
     for (i = 0; i < *(s32 *)(s3 + 0x8D0); i++) {
         int col;
-        func_001089E0(a1, i, 0, sp40);
-        func_00192618((float *)sp40);
-        func_001925D8(sp00, sp40);
+        Ch_OptposGetMatrix(a1, i, 0, sp40);
+        rcbgScaleMatrix100((float *)sp40);
+        rcCalcPersMatrix(sp00, sp40);
         VU0_STORE_UNIT_W(sp80);
         func_002DCE08(sp80, sp00, sp80);
         func_002DCFD8(sp80, sp80, sp80[3]);
         col = (i == *(s32 *)(s3 + 0x8D4)) ? 1 : 6;
-        func_0018FE80(a0, D_003135C0[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
+        rcPacketRect(a0, D_003135C0[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
     }
-    func_001089E0(a1, *(s32 *)(s3 + 0x8D4), 0, sp40);
-    func_00192618((float *)sp40);
+    Ch_OptposGetMatrix(a1, *(s32 *)(s3 + 0x8D4), 0, sp40);
+    rcbgScaleMatrix100((float *)sp40);
     func_00191A70(a0, sp40);
 }
 
-void func_00191A78(R2Pkt *a0, void *a1, int a2);
+void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2);
 void func_00191A70(R2Pkt *a0, void *a1)
 {
-    func_00191A78(a0, a1, 1);
+    rcbgGuideAxisMarker(a0, a1, 1);
 }
 
 extern u8 D_003135D0[];
 extern u8 D_00313640[];
 extern u8 D_00313670[];
 extern u8 D_003136A0[];
-void func_0018FFD8(R2Pkt *a0, float *a1, float x, float y, float z);
+void rcPacketCircle(R2Pkt *a0, float *a1, float x, float y, float z);
 
-void func_00191A78(R2Pkt *a0, void *a1, int a2)
+void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
 {
     float v0[4];
     float v1[4];
@@ -420,7 +420,7 @@ void func_00191A78(R2Pkt *a0, void *a1, int a2)
                      :
                      : "r"(D_003135D0), "r"(v1), "r"(s)
                      : "memory");
-    func_00190230(a0, D_00313640, 3, v1, a1);
+    rcbgGuidePackPoints(a0, D_00313640, 3, v1, a1);
 
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "qmtc2.ni %1, $vf30\n"
@@ -429,7 +429,7 @@ void func_00191A78(R2Pkt *a0, void *a1, int a2)
                      :
                      : "r"(D_003135D0 + 0x10), "r"(s), "r"(v1)
                      : "memory");
-    func_00190230(a0, D_00313670, 3, v1, a1);
+    rcbgGuidePackPoints(a0, D_00313670, 3, v1, a1);
 
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "qmtc2.ni %1, $vf30\n"
@@ -438,9 +438,9 @@ void func_00191A78(R2Pkt *a0, void *a1, int a2)
                      :
                      : "r"(D_003135D0 + 0x30), "r"(s), "r"(v1)
                      : "memory");
-    func_00190230(a0, D_003136A0, 3, v1, a1);
+    rcbgGuidePackPoints(a0, D_003136A0, 3, v1, a1);
 
-    func_001925D8(a1, a1);
+    rcCalcPersMatrix(a1, a1);
     VU0_STORE_UNIT_W(v0);
     func_002DCE08(v0, a1, v0);
     func_002DCFD8(v0, v0, v0[3]);
@@ -453,14 +453,14 @@ void func_00191A78(R2Pkt *a0, void *a1, int a2)
                      :
                      : "r"(D_003135D0 + 0x60), "r"(s), "r"(v1)
                      : "memory");
-    func_0018FFD8(a0, v1, v0[0], v0[1], fmod);
+    rcPacketCircle(a0, v1, v0[0], v0[1], fmod);
 }
 
 void func_00191BF0(void *unused0, void *unused1)
 {
 }
 
-u32 func_00192458(float z);
+u32 Yn_DepthToScreen(float z);
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
 R2Qw *func_0019A1F8(W3Img *img, R2Qw *p);
 void func_002B2AD8(void *p, int qwc, int a, int b);
@@ -473,7 +473,7 @@ typedef struct DbgPsm13 {
 
 extern DbgPsm13 D_0056D7C0;
 
-void func_00191BF8(int idx)
+void rcbgDebugDrawLayerTex(int idx)
 {
     W3Core *core;
     W3Pool *pool;
@@ -486,7 +486,7 @@ void func_00191BF8(int idx)
     R2Qw *q;
 
     core = (g_pMainWork != 0) ? g_pMainWork->core : 0;
-    z = func_00192458(0.1f);
+    z = Yn_DepthToScreen(0.1f);
     if (core == 0) {
         return;
     }
@@ -496,10 +496,10 @@ void func_00191BF8(int idx)
     }
     v = &pool->voices[idx];
     rcCalcTex0Prm(v->i04, v->i08, &tw, &th, &tbw);
-    func_0019A1A0(v->sub90.img, 0);
-    func_00198CA8(&v->palette, 0);
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    rcbgTrxSetNo(v->sub90.img, 0);
+    rcbgPalSetNo(&v->palette, 0);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     q = pkt.cur;
     q->d.lo = 7 | ((u64)1 << 60);
     q->d.hi = 0xE;
@@ -549,11 +549,11 @@ void func_00191BF8(int idx)
         q++;
     }
     pkt.cur = q;
-    func_0018FDD0(&pkt);
-    func_0018FE28(&pkt);
+    rcPacketDataCloseAdr(&pkt);
+    rcPacketDataDraw(&pkt);
 }
 
-void func_00191ED0(void *unused0, void *unused1)
+void RcuiDrawScreenRect(void *unused0, void *unused1)
 {
     R2DbgWorkFull *dbg;
     DbgPsm13 psm;
@@ -570,9 +570,9 @@ void func_00191ED0(void *unused0, void *unused1)
 
     dbg = R2_DBGWORK_FULL;
     psm = D_0056D7C0;
-    z = func_00192458(0.1f);
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    z = Yn_DepthToScreen(0.1f);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     q = pkt.cur;
     q->d.lo = 5 | ((u64)1 << 60);
     q->d.hi = 0xE;
@@ -653,11 +653,11 @@ void func_00191ED0(void *unused0, void *unused1)
                 q->w[3] = 0;
                 q++;
                 pkt.cur = q;
-                func_0018FDD0(pktp);
+                rcPacketDataCloseAdr(pktp);
             }
         }
     }
-    func_0018FE28(&pkt);
+    rcPacketDataDraw(&pkt);
 }
 
 void func_001921A8(void)
@@ -683,7 +683,7 @@ void func_001921D0(void) {
 void func_001921D8(void) {
 }
 
-void func_001921E0(float *m) {
+void rcbgSetUnitMatrix(float *m) {
     W3Core *core;
     W3Pool *pool;
 
@@ -692,10 +692,10 @@ void func_001921E0(float *m) {
     } else {
         pool = 0;
     }
-    func_0018F260(m, pool->fFC, pool->fFC, pool->fFC);
+    rcMat4fSetScale(m, pool->fFC, pool->fFC, pool->fFC);
 }
 
-void func_001ACB48(float *dst, float *eye, float *at, float *up, float roll);
+void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll);
 
 void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
 {
@@ -715,11 +715,11 @@ void rcbgSetViewMatrix(void *out, float *eye, float *tgt, void *up, float ang)
     VU0_SCALE_XYZ_VF31(e, eye, s);
     tp = t;
     VU0_SCALE_XYZ_VF31(tp, tgt, s);
-    func_001ACB48(out, e, tp, up, ang);
+    MsCameraMatrix(out, e, tp, up, ang);
 }
 
 float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy);
-float func_00192280(void *out, float fov) {
+float rcbgSetProjectionMatrix(void *out, float fov) {
     return rcbgSetProjectionMatrixSub(out, 1, fov, 0, 0.0f, 0.0f);
 }
 
@@ -763,7 +763,7 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
     return d;
 }
 
-u32 func_00192458(float z)
+u32 Yn_DepthToScreen(float z)
 {
     W3Core *core;
     W3Pool *pool;
@@ -818,7 +818,7 @@ int func_00192508(float z)
     return out[2] / 0x3000;
 }
 
-void func_001925D8(void *a, void *b) {
+void rcCalcPersMatrix(void *a, void *b) {
     func_002DCE38(a, D_003142A0, b);
     func_002DCE38(a, D_00314260, a);
 }
@@ -833,7 +833,7 @@ void func_001925D8(void *a, void *b) {
                      : "r"(row), "r"(s)                 \
                      : "memory")
 
-void func_00192618(float *matrix)
+void rcbgScaleMatrix100(float *matrix)
 {
     u32 scale = 0x42C80000; /* 100.0f */
 
@@ -858,7 +858,7 @@ void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw) {
     }
 }
 
-void func_00192708(u64 *regs) {
+void rcbgSetReg(u64 *regs) {
     int n;
     int i;
     R2Qw *q;
@@ -869,8 +869,8 @@ void func_00192708(u64 *regs) {
     for (i = 1; regs[i] != -1; i += 2) {
         n++;
     }
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     q = pkt.cur;
     q->d.lo = n | (u64)1 << 60;
     q->d.hi = 0xE;
@@ -881,21 +881,21 @@ void func_00192708(u64 *regs) {
         q++;
     }
     pkt.cur = q;
-    func_0018FDD0(&pkt);
-    func_0018FE28(&pkt);
+    rcPacketDataCloseAdr(&pkt);
+    rcPacketDataDraw(&pkt);
 }
 
-void func_001927F8(void) {
+void rcbgRestoreReg(void) {
     R2Pkt pkt;
     R2Qw *q;
 
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     q = pkt.cur;
     q = func_00192848(q);
     pkt.cur = q;
-    func_0018FDD0(&pkt);
-    func_0018FE28(&pkt);
+    rcPacketDataCloseAdr(&pkt);
+    rcPacketDataDraw(&pkt);
 }
 
 R2Qw *func_00192848(R2Qw *p) {
@@ -942,11 +942,11 @@ struct GuideSrc *rcbgIDLoad(void)
     return ptr;
 }
 
-void func_00192990(W3Voice *v)
+void rcbgLayerInit(W3Voice *v)
 {
     func_002EF0D0(v, 0, 0xC0);
-    func_00190E38(&v->sub90);
-    func_00198870(&v->palette);
+    rcbgAnimeInit(&v->sub90);
+    rcbgPalInit(&v->palette);
     v->i2C = v->i30 = 0x100;
     v->d38 = 0x44;
     v->rgba[0] = v->rgba[1] = v->rgba[2] = v->b43 = 0x80;
@@ -955,32 +955,32 @@ void func_00192990(W3Voice *v)
 
 void rcbgLayerFini(W3Voice *v) {
     if (v->sub90.img != 0) {
-        func_00199F18(&v->sub90.img->item);
+        rcbgTrxDelete(&v->sub90.img->item);
         v->sub90.img = 0;
     }
     if (v->palette.img != 0) {
-        func_00199F18(&v->palette.img->item);
+        rcbgTrxDelete(&v->palette.img->item);
         v->palette.img = 0;
     }
-    func_00190E70(&v->sub90);
+    rcbgLayerAnimeFini(&v->sub90);
     func_00198880(&v->palette);
 }
 
-void func_00192A68(W3Voice *v)
+void rcbgLayerProc(W3Voice *v)
 {
     R2Anim *anim = &v->sub90;
     R2AnimFrame *fr;
 
-    fr = func_00190F20(anim);
+    fr = rcbgLayerAnimStep(anim);
     if (fr != 0) {
-        func_0019A1A0(anim->img, fr->cell);
-        func_00198CA8(&v->palette, fr->cell);
+        rcbgTrxSetNo(anim->img, fr->cell);
+        rcbgPalSetNo(&v->palette, fr->cell);
     }
-    func_00198908(&v->palette);
-    func_00192AD8(v);
+    rcbgPalProc(&v->palette);
+    rcbgLayerMoveProc(v);
 }
 
-void func_00192AD8(W3Voice *v)
+void rcbgLayerMoveProc(W3Voice *v)
 {
     float t;
 
@@ -1021,7 +1021,7 @@ void func_00192BC0(W3Voice *v, int mode)
     } else {
         pool = 0;
     }
-    off = (s8 *)func_00191088((Q3Tab *)&v->sub90);
+    off = (s8 *)rcbgAnimeGetCurrent((Q3Tab *)&v->sub90);
     rect[0] = (float)v->i0C - (float)pool->i5C * (float)v->i2C * (1.0f / 256.0f);
     rect[1] = (float)v->i10 - (float)pool->i60 * (float)v->i30 * (1.0f / 256.0f);
     rect[2] = (float)v->i04;
@@ -1283,7 +1283,7 @@ R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
     v0 = rect[5];
     u1 = u0 + rect[6];
     v1 = v0 + rect[7];
-    z = func_00192458(*zp);
+    z = Yn_DepthToScreen(*zp);
     q->d.lo = 0x80AA400000000001ULL;
     q->d.hi = 0x53535353ULL;
     q++;
@@ -1464,7 +1464,7 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
         xc0 = x * c;
         xs0 = x * s_yx;
 
-        z = func_00192458(zt);
+        z = Yn_DepthToScreen(zt);
         fv[0] = u;
         fv[1] = vt;
         func_002DD0E8(iv, fv);
@@ -1484,7 +1484,7 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
         q->w[3] = 0;
         q++;
 
-        z = func_00192458(zu);
+        z = Yn_DepthToScreen(zu);
         fv[0] = u;
         fv[1] = v;
         func_002DD0E8(iv, fv);
@@ -1508,7 +1508,7 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
             u += du;
             zu += dzu;
 
-            z = func_00192458(zt);
+            z = Yn_DepthToScreen(zt);
             xc = x * c;
             xs = x * s_yx;
             fv[0] = u;
@@ -1528,7 +1528,7 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
             q->w[3] = 0;
             q++;
 
-            z = func_00192458(zu);
+            z = Yn_DepthToScreen(zu);
             fv[0] = u;
             fv[1] = v;
             func_002DD0E8(iv, fv);

@@ -1,32 +1,32 @@
 /* tu_198 0x1d00d8-0x1d2170: low; ~Ms (config/tu_map.tsv) */
-#define func_001D1DF8 _hdr_func_001D1DF8
+#define MsCheckTargetsNear _hdr_MsCheckTargetsNear
 #include "common.h"
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
-#undef func_001D1DF8
+#undef MsCheckTargetsNear
 
 int MsInsertChrCommand(int id, int target, int mode);
 void MsExchangeParty(void);
-float func_001AC348(float *a, float *b);
+float MsPointLen2D(float *a, float *b);
 extern u64 _u64_D_00317320 __asm__("D_00317320");
 
-extern int func_001D0D48(u16 *);
+extern int MsCheckCommand3029(u16 *);
 extern void func_001B7498(int, int);
 extern int MsSetSaveCommandUse(int, int, int);
 extern int MsLimitCommandProcess(int, BtlChr *, BattleCommand *, int);
-extern void func_001D0D98(int, BtlChr *);
+extern void MsCheckChrNear(int, BtlChr *);
 extern void MsSetMotionAttackWait(int);
 extern int MsEffectRead(int, int);
 extern void MsSetMotionReturn(int);
-extern void func_001E0A18(BtlChr *, int, int);
+extern void MsWeaponReadSet(BtlChr *, int, int);
 extern int MsCalcEscape(int, BtlChr *);
 extern float MsGetEscapeDir(int);
 extern void MsEscapeAll(void);
 extern void MsExchangeSummon(int, int);
-extern s32 func_001D1458(int, int, int);
+extern s32 MsInsertScriptCommand(int, int, int);
 
 int MsParseCommand(BattleCommand *ent)
 {
@@ -89,10 +89,10 @@ int MsParseCommand(BattleCommand *ent)
     c->params.actionsTaken = MsCheckRange(c->params.actionsTaken + 1, 1, 0xFF);
     c->f10A = 0;
     c->deferEffectCamera = (cmd->targeting >> 14) & 1;
-    c->f111 = func_001D1BF0(id, cmd);
+    c->f111 = MsCommandKindMode(id, cmd);
 
     if (idx == 0) {
-        c->params.doublecast = func_001D0D48(ent->actions[0].commandIds);
+        c->params.doublecast = MsCheckCommand3029(ent->actions[0].commandIds);
     }
     if (c->params.doublecast != 0) {
         D_003172F0.doublecastActions++;
@@ -169,7 +169,7 @@ int MsParseCommand(BattleCommand *ent)
         mot_atk = 0x50;
         /* fallthrough */
     case 1:
-        func_001D0D98(id, c);
+        MsCheckChrNear(id, c);
         f106 = 1;
         if (MsGetRamChrMonster(id) == 0) {
             mcam_a3 = id + 0x7B;
@@ -194,7 +194,7 @@ int MsParseCommand(BattleCommand *ent)
         }
         break;
     case 23:
-        func_001D0D98(id, c);
+        MsCheckChrNear(id, c);
         do_act = 0;
         c->presentation.camera[0] = m3C;
         c->presentation.motion[0] = 0xA;
@@ -207,7 +207,7 @@ int MsParseCommand(BattleCommand *ent)
         MsEffectRead(id, eff_num);
         break;
     case 24:
-        func_001D0D98(id, c);
+        MsCheckChrNear(id, c);
         do_act = 0;
         c->presentation.camera[0] = m3C;
         c->presentation.motion[0] = 0xA;
@@ -431,7 +431,7 @@ int MsParseCommand(BattleCommand *ent)
             c->presentation.motion[1] = 0x2F;
             do_act = 0;
             show_title = 0;
-            func_001E0A18(c, 0, ent->actions[idx].commandIds[1]);
+            MsWeaponReadSet(c, 0, ent->actions[idx].commandIds[1]);
             break;
         case 0x3005:
             c->presentation.motion[0] = 0x2E;
@@ -439,7 +439,7 @@ int MsParseCommand(BattleCommand *ent)
             c->presentation.motion[1] = 0x2F;
             do_act = 0;
             show_title = 0;
-            func_001E0A18(c, 1, ent->actions[idx].commandIds[1]);
+            MsWeaponReadSet(c, 1, ent->actions[idx].commandIds[1]);
             break;
         case 0x3003:
             if (MsCalcEscape(id, c) != 0) {
@@ -506,7 +506,7 @@ int MsParseCommand(BattleCommand *ent)
             MsInsertChrCommand(MsCheckMegas(id), id, 1);
             break;
         case 0x3129:
-            func_001D1458(0xF, id, 0x30EA);
+            MsInsertScriptCommand(0xF, id, 0x30EA);
             break;
         }
         break;
@@ -545,7 +545,7 @@ int MsParseCommand(BattleCommand *ent)
     return (s8)c->fAB2;
 }
 
-int func_001D0D48(u16 *p) {
+int MsCheckCommand3029(u16 *p) {
     int r = 0;
     int i;
     u16 *q;
@@ -561,11 +561,11 @@ int func_001D0D48(u16 *p) {
     return r;
 }
 
-void func_001D0D98(int a, BtlChr *c) {
+void MsCheckChrNear(int a, BtlChr *c) {
     if (c->f10B != 0) {
         c->f10A = c->f10B;
     } else {
-        c->f10A = func_001D1DF8(a, c, c->fA80);
+        c->f10A = MsCheckTargetsNear(a, c, c->fA80);
     }
 }
 
@@ -743,7 +743,7 @@ void MsEscapeAll(void) {
     }
 }
 
-s32 func_001D1458(int id, int a, int h) {
+s32 MsInsertScriptCommand(int id, int a, int h) {
     BattleCommand e;
     MsGetChr(id)->fAB2 = 0;
     MsStructClear(&e, 0x48);
@@ -983,7 +983,7 @@ void MsExchangePlayer(int summonId) {
     }
 }
 
-int func_001D1BF0(int a, BattleActionData *p) {
+int MsCommandKindMode(int a, BattleActionData *p) {
     int r = 1;
     if (a == 1 || a == 5) {
         u32 f = p->flags;
@@ -1000,17 +1000,17 @@ void MsSortCommand(BtlPlyWin *window) {
     /* Row 18 follows the party windows and holds the parallel sort keys. */
     BtlPlyWin *keys = &btl_ply_win[18];
 
-    func_001D1CE0(window->commands, keys->commands, sizeof(window->commands) / sizeof(u16));
-    func_001D1CE0(window->left, keys->left, sizeof(window->left) / sizeof(u16));
-    func_001D1CE0(window->f38, keys->f38, sizeof(window->f38) / sizeof(u16));
-    func_001D1CE0(window->f48, keys->f48, sizeof(window->f48) / sizeof(u16));
-    func_001D1CE0(window->f78, keys->f78, sizeof(window->f78) / sizeof(u16));
-    func_001D1CE0(window->fA8, keys->fA8, sizeof(window->fA8) / sizeof(u16));
-    func_001D1CE0(window->fE8, keys->fE8, sizeof(window->fE8) / sizeof(u16));
-    func_001D1CE0(window->f128, keys->f128, sizeof(window->f128) / sizeof(u16));
+    MsSortCommandList(window->commands, keys->commands, sizeof(window->commands) / sizeof(u16));
+    MsSortCommandList(window->left, keys->left, sizeof(window->left) / sizeof(u16));
+    MsSortCommandList(window->f38, keys->f38, sizeof(window->f38) / sizeof(u16));
+    MsSortCommandList(window->f48, keys->f48, sizeof(window->f48) / sizeof(u16));
+    MsSortCommandList(window->f78, keys->f78, sizeof(window->f78) / sizeof(u16));
+    MsSortCommandList(window->fA8, keys->fA8, sizeof(window->fA8) / sizeof(u16));
+    MsSortCommandList(window->fE8, keys->fE8, sizeof(window->fE8) / sizeof(u16));
+    MsSortCommandList(window->f128, keys->f128, sizeof(window->f128) / sizeof(u16));
 }
 
-void func_001D1CE0(u16 *src, u16 *dst, int n) {
+void MsSortCommandList(u16 *src, u16 *dst, int n) {
     int i;
     int k;
     int v;
@@ -1043,9 +1043,9 @@ void func_001D1CE0(u16 *src, u16 *dst, int n) {
 
 float MsGetChrWidth(int id);
 s32 MsGetChrBtlPos(int id, float *pos);
-float func_001AC348(float *a, float *b);
+float MsPointLen2D(float *a, float *b);
 
-int func_001D1DF8(int id, BtlChr *c, int mask) {
+int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
     float pos0[4];
     float pos1[4];
     int ret = 0;
@@ -1066,14 +1066,14 @@ int func_001D1DF8(int id, BtlChr *c, int mask) {
                 continue;
             }
             MsGetChrBtlPos(i, pos1);
-            if ((double)(func_001AC348(pos0, pos1) - w0 - MsGetChrWidth(i)) < 12.0) {
+            if ((double)(MsPointLen2D(pos0, pos1) - w0 - MsGetChrWidth(i)) < 12.0) {
                 u8 saved;
                 MsGetChrBtlPos(i, pos0);
                 saved = c->moveCount;
                 c->moveCount = c->savedMoveCount;
                 MsGetMoveTargetPos(id, c, 0xC, pos1, 0);
                 c->moveCount = saved;
-                if ((double)func_001AC348(pos0, pos1) < 0.2) {
+                if ((double)MsPointLen2D(pos0, pos1) < 0.2) {
                     ret = 1;
                 }
             }
@@ -1089,7 +1089,7 @@ void MsComBufInit(void) {
     D_00662628 = 0;
 }
 
-int func_001D1FA8(int commandId, int effect0, int effect1) {
+int MsComBufAdd(int commandId, int effect0, int effect1) {
     int r = 0;
     int n = D_00662628;
     if (n < 8) {

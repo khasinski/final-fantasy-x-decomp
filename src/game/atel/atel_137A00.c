@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 
 int Native_c042_GetSoundType(void) {
-    return func_002D6020();
+    return SndGetSoundType();
 }
 
 int Native_c043_SepClearAll(void) {
@@ -140,7 +140,7 @@ int Native_c056_CdRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int z = AtelPopStackInteger(a, ctx);
 
     func_002EF240(D_0056A5F8, z, y, x);
-    func_00125268(z, y, (void *)x);
+    TkCdRead(z, y, (void *)x);
     return 1;
 }
 
@@ -159,7 +159,7 @@ int Native_c059_SetCmdMenuPanel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         x = 1;
     }
     r = MsGetSaveCommandMenuPanel(y);
-    func_001BF888(y, x);
+    MsSetSaveCommandMenuPanel(y, x);
     return r;
 }
 
@@ -176,7 +176,7 @@ int Native_c05b_DebugPs2String(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     func_002F0008(buf, D_0056A628, a->id, v);
-    func_0014D7B8(buf);
+    AtelPs2DebugString2(buf);
     return v;
 }
 
@@ -185,7 +185,7 @@ int Native_c05c_DebugPs2String(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     func_002F0008(buf, D_0056A638, a->id, v);
-    func_0014D7B8(buf);
+    AtelPs2DebugString2(buf);
     return v;
 }
 

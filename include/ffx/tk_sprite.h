@@ -23,53 +23,53 @@ typedef struct TkSpriteTable {
 } TkSpriteTable;
 
 
-void func_0022F720(int x, int y, int id);
+void TkMn2DrawSummonPlateCheckHP(int x, int y, int id);
 int TkMenuGetCurrentPlayer(void);
 int func_00249A08(void);
 int abs(int x);
-void func_00238C48();
-void func_00237BE0(Task *t);
+void MenuWShop_DrawSellList();
+void MenuWShop_InitCursor(Task *t);
 s32 func_002249A8(void);
 s32 func_00224998(void);
-void func_0023BAA0();
+void MenuWShop_DrawSellWindow();
 void func_0022D3D8();
-void func_0022D790();
-void func_0022DB10();
-void func_0024C670();
-SaveEquipment *func_00237E00(int a);
+void MenuSummon_GrowWindowDraw();
+void MenuSummon_GrowWindowCtrl();
+void MenuItem_DrawGearList();
+SaveEquipment *MenuWShop_GetRecord(int a);
 void func_00231780(int a0);
-void func_00232728();
+void DrawGearCustomizationMenu();
 void func_00226210(int x, int y, int k);
 void func_00226C78(int a, int b, int c, int d);
-int func_0023A9C0(int a);
+int MenuShop_SellPrice(int a);
 extern char D_005712C8[];
 int func_002211B8(void);
-void func_0022BA70(int a, int b);
-Task *func_00243400(void);
+void MenuWeapon_BuildKindList(int a, int b);
+Task *TkMenuMainAllocWindow(void);
 void TkMenuMainRegistWindow(Task *o);
-int func_002382D0(SaveEquipment *w);
+int MenuShop_WeaponSellPrice(SaveEquipment *w);
 void func_0022A728(int a, int b, int c, int mode);
 void TkMenuDrawRect(int x, int y, int w, int h, u32 c0, u32 c1);
 extern int D_0069BED4, D_0069BED8;
 extern char D_00573608[];
-Task *func_002500A0(int a);
+Task *MenuItem_OpenListWindow(int a);
 void TkMenuItemImportantRefresh(void);
 extern FlagRec D_00325AD0;
 extern TkSpriteTable D_003264A0;
-void func_002476C8(TkSpr *a, int b, int c, int d);
-void func_00247640(TkSpr *a, int b, int c, int d);
-void func_00247750(TkSpr *a, int b, int c, int d, int e);
-TkSpr *func_00247F48(u32 i, TkSpriteTable *tbl);
-void func_00247408(int a, int b, int c);
+void TkMenuDrawSp3StretchR(TkSpr *a, int b, int c, int d);
+void TkMenuDrawSp3StretchD(TkSpr *a, int b, int c, int d);
+void TkMenuDrawSp3StretchRD(TkSpr *a, int b, int c, int d, int e);
+TkSpr *TkMenuGetTableEntry(u32 i, TkSpriteTable *tbl);
+void TkMenuDrawSp3(int a, int b, int c);
 extern struct S6Pt D_00326DA0; /* s16 x, y (S6Pt, s6.h) */
 extern int D_00326D98, D_00326DA4;
 extern s16 D_00326DAE;
-void func_002362B8();
-void func_00230320(Task *a, int x, int y, int n, int b);
-void func_0023B838(Task *t, int x, int y, int n, int b);
-void func_00237180();
+void TOMenuDrawYesNoWindow();
+void MenuSelList_DrawRow(Task *a, int x, int y, int n, int b);
+void MenuItem_DrawRow(Task *t, int x, int y, int n, int b);
+void MenuSubCmd_DrawItems();
 void func_00236090(Task *o);
-void *func_001F9138(void *list, int id, int x, int y, int z);
+void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int z);
 extern s16 D_00324248, D_0032424A, D_0032424C, D_0032425C, D_0032425E, D_00324260, D_0032426C, D_0032426E; /* DEBT(NAME): two frame records {x, y, w, c0, c1} and an offset */
 extern int D_00324250, D_00324254, D_00324264, D_00324268;
 void *func_00200C58(void *list, int k, int x, int y);
@@ -94,10 +94,10 @@ extern char D_00573398[], D_005733A0[];
 void func_00246670(int value, int x, int y, int flag);
 extern char D_00571390[], D_00571398[], D_005713A0[], D_005713A8[], D_005713B0[], D_005713C0[]; /* "x = %d\n" .. "c1 = 0x%x\n" */
 void func_00225F30(int x, int y, int k);
-void func_00229D58(int x, int y, int k);
+void DrawLimitPageOverDrive(int x, int y, int k);
 
-/* entries of the D_0069A808 process table (func_00243D58 registers, TkMenuMainActiveMenu / TkMenuMainSleepMenu /
- * TkMenuMainRemoveMenu switch state, func_00243EA8 / func_00243F90 run the update / draw passes) */
+/* entries of the D_0069A808 process table (TkMenuMainRegistMenu registers, TkMenuMainActiveMenu / TkMenuMainSleepMenu /
+ * TkMenuMainRemoveMenu switch state, TkMenuCloseAll / TkMenuDrawAll run the update / draw passes) */
 typedef struct V5Proc {
     /* 0x00 */ int (*update)();
     /* 0x04 */ int (*draw)();
@@ -115,7 +115,7 @@ extern V5Proc D_00326040, D_00326148;
 /* call a void(void) function through an int-returning type (caller compiled against an int prototype) */
 #define V5_INT0(f) ((int (*)(void))(f)) /* DEBT(TYPE) */
 #define V5_TkMn2SeqGetNum_int(n) (((int (*)(const void *))TkMn2SeqGetNum)(n)) /* DEBT(TYPE): defined returning s16, these callers were compiled against int */
-#define V5_func_00225920_void() (((void (*)(void))func_00225920)()) /* DEBT(TYPE): funcs.h declares int, this caller uses it as void */
+#define V5_TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)()) /* DEBT(TYPE): funcs.h declares int, this caller uses it as void */
 
 /* resource tables filled by the loaders (TkMn2GetStatusPos, TkMn2GetWShopPos, TkMn2GetIShopPos, ...) */
 extern char D_00572420[], D_00572430[], D_00572440[], D_00572450[], D_00572460[], D_00572470[], D_00572480[], D_00572490[], D_005724A0[], D_005724B0[], D_005724C0[], D_005724D0[], D_005724E0[], D_005724F0[], D_00572500[], D_00572510[], D_00572520[], D_00572530[], D_00572540[], D_00572550[], D_00572560[], D_00572570[], D_00572580[], D_00572590[], D_005725A0[], D_005725B0[];
@@ -139,6 +139,6 @@ extern s16 D_00693F90[4], D_00693FA0[4], D_00693FC0[4], D_00693F98[2], D_00693FB
 extern int D_00693FBC, D_00693FB4, D_00693FB8, D_00693FC8, D_00693FCC;
 extern FlagRec D_006938E8, D_00693918, D_00693930, D_00693948, D_006939D8, D_00325888;
 
-void func_00243548(int);
+void TOMenuCloseMainWindows(int);
 
 #endif

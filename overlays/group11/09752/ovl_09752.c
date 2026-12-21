@@ -484,7 +484,7 @@ int func_01B010C8(void)
         func_0010D3A8(D_01E023E0.hnd, -1, 0x2EE0);
         sz = func_002A7120_v((int)D_01E023E0.hnd, 1, 1);
         D_01E023E0.p80 = func_00266FA0(&D_01B01B10.main, &D_01B01B10.sub, sz + 0x400);
-        func_002A7308(D_01E023E0.p80, D_01E023E0.hnd, 1, 0);
+        op_mdc_all_make_delhide(D_01E023E0.p80, D_01E023E0.hnd, 1, 0);
         D_01E023E0.cntA4 = func_01B00E30(D_01E023E0.p80);
         D_01E023E0.p84 = func_00266FA0(&D_01B01B10.main, &D_01B01B10.sub, (D_01E023E0.cntA4 << 4) + 0x400);
         func_01B00950(&D_01E023E0, 0);

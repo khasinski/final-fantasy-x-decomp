@@ -92,18 +92,18 @@ void func_00170EE8(u64 dst, u64 first, u64 groups, u64 second)
     saExpandFields(dst, first, groups, second, 1);
 }
 
-void func_00170FBC(void);
-INCLUDE_HASM("game/sa/sa_170BC4", func_00170FBC);
+void task_init_asm(void);
+INCLUDE_HASM("game/sa/sa_170BC4", task_init_asm);
 
 void func_00170FF8(void *task)
 {
     MMI_SQ_ZERO(0xB0, task);
 }
 
-INCLUDE_HASM("game/sa/sa_170BC4", func_00171004);
+INCLUDE_HASM("game/sa/sa_170BC4", task_create_asm);
 
 INCLUDE_HASM("game/sa/sa_170BC4", func_00171090);
 
 INCLUDE_HASM("game/sa/sa_170BC4", func_001710D4);
 
-INCLUDE_HASM("game/sa/sa_170BC4", func_0017135C);
+INCLUDE_HASM("game/sa/sa_170BC4", task_wait);

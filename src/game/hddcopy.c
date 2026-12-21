@@ -1,5 +1,5 @@
 /* tu_109 0x165eb8-0x1691c8: medium; hddcopy (config/tu_map.tsv) */
-#define func_00168B88 _hdr_func_00168B88
+#define hdd_ReadModuleFiles _hdr_hdd_ReadModuleFiles
 #define D_005661F4 _hdr_D_005661F4
 #define D_0030E0BC _hdr_D_0030E0BC
 #include "common.h"
@@ -14,10 +14,10 @@
 #include "ffx/globals.h"
 #undef D_0030E0BC
 #undef D_005661F4
-#undef func_00168B88
+#undef hdd_ReadModuleFiles
 
 extern s8 D_0030DE34; /* DEBT(TYPE): HDD polling uses a signed, nonvolatile view of the decode flag. */
-int func_00168B88(void);
+int hdd_ReadModuleFiles(void);
 
 extern s8 D_005661F4;
 extern s8 D_0030DDFE;
@@ -48,11 +48,11 @@ extern s32 D_0057CB8C __asm__("D_0057CB80+12");
 extern int D_0057CB94;
 s32 sceIoctl2(s32 fd, s32 arg1, void *arg2, u32 arg3, s32 arg4, u32 arg5);
 int hdd_ins_check(HddInstallEntry *out);
-void func_00168608(int a, int b);
-void func_00168760(int a, int b);
-void func_0016C920(u32 *pkt, int x, int y, int w, int h);
-void func_00170A90(void);
-void func_00170B10(void);
+void hdd_HelpPicture(int a, int b);
+void hdd_WallFrame(int a, int b);
+void HddKabe_FramePacket(u32 *pkt, int x, int y, int w, int h);
+void hdd_DrawBarSprite(void);
+void hdd_DrawWallSprite(void);
 int sceGsSetDefLoadImage(void *buf, short tbp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h);
 int func_002DAC50(void *buf, void *src);
 
@@ -67,11 +67,11 @@ int get_hdd_err(void) {
     return D_0030DE50;
 }
 
-void func_00165EE8(s8 v) {
+void set_hdd_err(s8 v) {
     D_0030DE50 = v;
 }
 
-void func_00165EF8(void) {
+void hdd_head_reset(void) {
     int i;
 
     for (i = 0; i < 51; i++) {
@@ -93,7 +93,7 @@ int hdd_rmode_get(int i) {
     return r->b10;
 }
 
-s64 func_00165F70(s32 arg0) {
+s64 hdd_head_sectors(s32 arg0) {
     s64 m1 = -1;
     s64 v = D_00597490[arg0].q08;
     s64 v2 = v + 0x7FF;
@@ -120,14 +120,14 @@ int func_00165FA8(void)
     return 0;
 }
 
-void func_001660B0(void) {
-    func_00168B88();
+void Thunk_hdd_ReadModuleFiles(void) {
+    hdd_ReadModuleFiles();
 }
 
 void func_001660B8(void) {
 }
 
-void func_001660C0(void)
+void hdd_set_pass_names_x(void)
 {
     int i;
     int k;
@@ -155,7 +155,7 @@ void func_001660C0(void)
     }
 }
 
-void func_001661A8(void)
+void hdd_set_pass_names(void)
 {
     D_0030DE68[0] = 'f';
     D_0030DE68[1] = 'f';
@@ -182,7 +182,7 @@ char *get_hdd_name(int a) {
 
 int func_00166258(int i, int unused)
 {
-    return func_00163188(i) - (int)D_00597490[i].q00;
+    return cd_module_file_sector(i) - (int)D_00597490[i].q00;
 }
 
 void func_00166298(int v)
@@ -222,7 +222,7 @@ void func_00166360(int a) {
     }
 }
 
-int func_00166390(void) {
+int hdd_mount_flg_get(void) {
     return D_0030DE81;
 }
 
@@ -231,9 +231,9 @@ int func_001663A0(void)
     char path[0x80];
 
     if (D_0030DE81 == 0) {
-        func_001660C0();
-        func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
-        func_001661A8();
+        hdd_set_pass_names_x();
+        func_002F0008(path, D_0056BD70, GetSaveProductCode(), D_0030DE68);
+        hdd_set_pass_names();
         TkyiAssert(D_0056BD80);
         if (sceMount(D_0056BD90, path, 0, 0, 0) < 0) {
             TkyiAssert(D_0056BD98);
@@ -292,13 +292,13 @@ int func_001664D8(u32 sector, u8 *buf, int size, int i)
         BREAK();
     }
     while (sceIoctl(D_0078E498.fd5C, 1, &busy), busy != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     if (sceRead(D_0078E498.fd5C, (char *)buf, size) < 0) {
         D_0030DE50 = 1;
     }
     while (sceIoctl(D_0078E498.fd5C, 1, &busy), busy != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     sceClose(D_0078E498.fd5C);
     D_0078E498.fd5C = -1;
@@ -324,12 +324,12 @@ int hd_file_read_th(u32 sector, u8 *buf, int size, int i)
     D_005979C8 = buf;
     D_005979CC = size;
     while (D_0030DE34 != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     D_0030DE34 = 3;
     TkSignalSemaBGThread();
     while (D_0030DE34 != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     return 0;
 }
@@ -347,12 +347,12 @@ void func_001667B8(char *path, u8 *buf, int size, s64 offset)
     D_005979CC = size;
     D_005979D0 = offset;
     while (D_0030DE34 != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     D_0030DE34 = 3;
     TkSignalSemaBGThread();
     while (D_0030DE34 != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
 }
 
@@ -415,7 +415,7 @@ int movie_hdd_file_open(int i, u64 sector) {
         return -1;
     }
     while (sceIoctl(fd, 1, &busy), busy != 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     return fd;
 }
@@ -436,7 +436,7 @@ typedef struct {
     char name[0x110];
 } HddDent;
 
-int func_00166AB0(char *path, int *cnt, HddInstallEntry *out)
+int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
 {
     HddDent dent;
     int fd;
@@ -481,7 +481,7 @@ int func_00166AB0(char *path, int *cnt, HddInstallEntry *out)
             if (list[i].name[0] != '.') {
                 func_002EF0D0(tmp, 0, 0x100);
                 func_002F0008(tmp, D_0056BE18, path, list[i].name);
-                ret = func_00166AB0(tmp, cnt, out);
+                ret = hdd_WalkInstallDir(tmp, cnt, out);
                 if (ret != 0) {
                     break;
                 }
@@ -528,7 +528,7 @@ int hdd_ins_check(HddInstallEntry *out)
     TkyiAssert(D_0056BE28);
     count = 0;
     TkyiAssert(D_0056BE40);
-    func_00166AB0(D_0056BE58, &count, out);
+    hdd_WalkInstallDir(D_0056BE58, &count, out);
     TkyiAssert(D_0056BE68);
     if (count == 0) {
         return 0;
@@ -574,7 +574,7 @@ extern char D_0056BEF8[];
 extern char D_0030DE60[];
 int sceSync(const char *path, int arg);
 
-int func_00167020(void)
+int hdd_init_sub(void)
 {
     char path[0x80];
     int arg = 0x2000;
@@ -584,9 +584,9 @@ int func_00167020(void)
     int i;
     int n;
 
-    func_001660C0();
+    hdd_set_pass_names_x();
     func_00166458();
-    func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
+    func_002F0008(path, D_0056BD70, GetSaveProductCode(), D_0030DE68);
     fd = sceOpen(path, 2);
     if (fd >= 0) {
         sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
@@ -596,7 +596,7 @@ int func_00167020(void)
     retry_busy = 0;
     retry_io = 0;
 retry: /* DEBT(GOTO): original retries partition open/create via backward goto (no loop hoisting) */
-    func_002F0008(path, D_0056BEE0, func_001672C0(), D_0030DE68, D_0030DE78);
+    func_002F0008(path, D_0056BEE0, GetSaveProductCode(), D_0030DE68, D_0030DE78);
     fd = sceOpen(path, 0x203);
     if (fd < 0) {
         switch (fd) {
@@ -613,11 +613,11 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
         case -0xD:
             return 1;
         default:
-            func_001661A8();
+            hdd_set_pass_names();
             return 1;
         }
     }
-    n = func_00167920(0) / 128;
+    n = hdd_InstalledMb(0) / 128;
     for (i = 0; i < n; i++) {
         if (sceIoctl2(fd, 0x6801, D_0030DE60, func_002F0840(D_0030DE60) + 1, 0, 0) < 0) {
             sceIoctl2(fd, 0x6802, 0, 0, 0, 0);
@@ -631,17 +631,17 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
         }
     }
     sceClose(fd);
-    func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
+    func_002F0008(path, D_0056BD70, GetSaveProductCode(), D_0030DE68);
     if (sceFormat(D_0056BEF8, path, (u8 *)&arg, 4) < 0) {
-        func_001661A8();
+        hdd_set_pass_names();
         return 1;
     }
     sceSync(path, 0);
-    func_001661A8();
+    hdd_set_pass_names();
     return 0;
 }
 
-char *func_001672C0(void)
+char *GetSaveProductCode(void)
 {
     switch (FFXGetLang()) {
     case 1:
@@ -668,19 +668,19 @@ void func_00167358(void)
 
     while (1) {
         while (D_005979D8 == 0) {
-            func_0017135C(1);
+            task_wait(1);
         }
         switch (D_005979D8) {
         case 1:
             ops->readSectors(D_005979DC, D_0030DE84, D_005979E0, 0, 0);
             while (D_0078E498.f8(1) != 0) {
-                func_0017135C(1);
+                task_wait(1);
             }
             break;
         case 2:
             ops->readSectors(ops->groupSectorOf(1, 1), D_0030DE84, 0x800, 0, 0);
             while (D_0078E498.f8(1) != 0) {
-                func_0017135C(1);
+                task_wait(1);
             }
             break;
         }
@@ -693,7 +693,7 @@ extern u8 *D_0030DE88;
 extern void *dvd_hdd_copy_system_cnf_buff;
 extern Rec597490 _D_00597498[] __asm__("D_00597490+8");
 
-int func_00167488(void)
+int hdd_CopyDvdFiles(void)
 {
     char path[0x40];
     char *fname;
@@ -717,7 +717,7 @@ int func_00167488(void)
     register int off __asm__("$17");
     s32 stride = 24;
 
-    func_002F0008(path, D_0056BD70, func_001672C0(), D_0030DE68);
+    func_002F0008(path, D_0056BD70, GetSaveProductCode(), D_0030DE68);
     n = D_0030DE54;
     for (i = 0; i < n; i++) {
         if (hdd_rmode_get(i) != 0) {
@@ -817,7 +817,7 @@ int func_00167488(void)
                 one = 1;
                 D_005979D8 = one;
             }
-            func_002D1FF0();
+            TkWaitSemaBGThread();
         big_chunk_write:
             ret = sceWrite(fd, buf1, 0x100000);
             if (ret < 0) {
@@ -873,7 +873,7 @@ int func_00167488(void)
                 D_005979E0 = chunk;
                 __asm__("" : "+r"(fd) : "r"(d2));
             }
-            func_002D1FF0();
+            TkWaitSemaBGThread();
         small_chunk_write:
             ret = sceWrite(fd, buf1, chunk);
         } while (ret >= 0);
@@ -926,14 +926,14 @@ int func_00167488(void)
             goto next_file; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         D_005979D8 = 2;
-        func_002D1FF0();
+        TkWaitSemaBGThread();
     } while (dvd_hdd_copy_system_cnf_buff != 0);
     BREAK();
     return 0;
 }
 
 
-int func_00167920(void)
+int hdd_InstalledMb(void)
 {
     u32 total = 0;
     int n = D_0030DE54;
@@ -947,7 +947,7 @@ int func_00167920(void)
     return ((total >> 20) + 0xFF & 0x1F80) + 0x80;
 }
 
-int func_001679A8(void)
+int hdd_InstalledMb2(void)
 {
     u32 total = 0;
     int n = D_0030DE54;
@@ -997,7 +997,7 @@ int func_00167AB8(char *path)
     return total;
 }
 
-int func_00167B20(char *dev, u32 need)
+int hdd_FreeSpaceOk(char *dev, u32 need)
 {
     u32 st[4];
 
@@ -1019,8 +1019,8 @@ void hdd_ins_size_check(void)
     if (old_mounted != 0) {
         func_00166458();
     }
-    func_001660C0();
-    func_002F0008(path, D_0056BFD0, func_001672C0(), D_0030DE78);
+    hdd_set_pass_names_x();
+    func_002F0008(path, D_0056BFD0, GetSaveProductCode(), D_0030DE78);
     fd = sceOpen(path, 1);
     if (fd >= 0) {
         cur_size = sceIoctl2(fd, 0x6803, 0, 0, 0, 0);
@@ -1030,9 +1030,9 @@ void hdd_ins_size_check(void)
         sceDclose(fd);
         cur_size++;
     }
-    func_001661A8();
-    need = ((u32)((int (*)())func_001679A8)(0) >> 7) - cur_size;
-    if (!func_00167B20(D_0056BEC0, need)) {
+    hdd_set_pass_names();
+    need = ((u32)((int (*)())hdd_InstalledMb2)(0) >> 7) - cur_size;
+    if (!hdd_FreeSpaceOk(D_0056BEC0, need)) {
         D_0030DE8C = -1;
     }
     if (old_mounted != 0) {
@@ -1077,14 +1077,14 @@ int func_00167D50(void) {
 void hdd_install_end(void) {
     func_00162CD8(0);
     func_0016BC80(0);
-    func_00162DE0();
+    read_thread_init();
 }
 
 int func_00167D88(void) {
     return D_0030DE90;
 }
 
-int func_00167D98(void)
+int hdd_InstallPercent(void)
 {
     int pct;
 
@@ -1104,7 +1104,7 @@ void hdd_format_sub(void) {
     }
 }
 
-int func_00167E30(void)
+int hdd_VerifyFiles(void)
 {
     int err = 0;
     int i;
@@ -1153,7 +1153,7 @@ int hdd_install_check(HddInstallEntry *a)
     case 0:
         if (func_001663A0() != 0) {
             D_005661F4 = 0;
-        } else if (func_00167E30() != 0) {
+        } else if (hdd_VerifyFiles() != 0) {
             D_0030DE94 = 2;
             D_005661F4 = 0;
             func_00166458();
@@ -1203,7 +1203,7 @@ extern void *D_0030E0D8;
 int sceWrite(int, void *, int);
 int sceLseek(int, int, int);
 
-int func_00168090(int fd)
+int HddResourceWrite(int fd)
 {
     HddMetaHdr hdr;
     u8 *buf = D_0030DE84;
@@ -1283,30 +1283,30 @@ int func_00168090(int fd)
 }
 
 
-void func_00168328(void)
+void hdd_thread_main(void)
 {
     char path[0x40];
     int ret;
 
     D_0030DE51 = 1;
     D_0030DE58 = 1;
-    ret = func_00167020();
+    ret = hdd_init_sub();
     if (ret == 0) {
         int saved = D_0078E498.mode;
 
         D_0078E498.setMode(1);
         func_001663A0();
-        ret = func_00167488();
+        ret = hdd_CopyDvdFiles();
         if (ret == 0) {
             int fd;
 
             func_00166458();
-            func_001660C0();
-            func_002F0008(path, D_0056BEE0, func_001672C0(), D_0030DE68, D_0030DE78);
-            func_001661A8();
+            hdd_set_pass_names_x();
+            func_002F0008(path, D_0056BEE0, GetSaveProductCode(), D_0030DE68, D_0030DE78);
+            hdd_set_pass_names();
             fd = sceOpen(path, 3);
             if (fd >= 0) {
-                func_00168090(fd);
+                HddResourceWrite(fd);
                 sceClose(fd);
             }
             func_001663A0();
@@ -1339,7 +1339,7 @@ void func_00168328(void)
 }
 
 extern void func_00167358(void);
-extern void func_00168328(void);
+extern void hdd_thread_main(void);
 
 void hdd_inst_start_sub(void)
 {
@@ -1355,11 +1355,11 @@ void hdd_inst_start_sub(void)
     func_0011C348(0x40);
     D_0030DE88 = user_malloc(0x100800, 10, D_0056BE08, 0x9B4);
     func_0016BC80(func_00167358);
-    TkRegistBGThreadFunc(func_00168328);
+    TkRegistBGThreadFunc(hdd_thread_main);
     TkSignalSemaBGThread();
 }
 
-int func_001685C8(void) {
+int hdd_InstallResult(void) {
     int v = D_0030DE51;
 
     if (v == 2) {
@@ -1371,7 +1371,7 @@ int func_001685C8(void) {
     return v == -2 ? 3 : 0;
 }
 
-void func_00168608(int idx, int tbp)
+void hdd_HelpPicture(int idx, int tbp)
 {
     u8 buf[0x60];
     u8 *pal;
@@ -1401,7 +1401,7 @@ extern s16 D_0030E038[];
 extern s16 D_0030E048[];
 extern u8 *D_0030E0D4;
 
-void func_00168760(int idx, int tbp)
+void hdd_WallFrame(int idx, int tbp)
 {
     u8 buf[0x60];
     int sum = 0;
@@ -1434,7 +1434,7 @@ void func_00168760(int idx, int tbp)
     func_002DA610(i, 0);
 }
 
-void func_00168968(void)
+void hdd_DrawProgress(void)
 {
     int pct;
 
@@ -1445,12 +1445,12 @@ void func_00168968(void)
     }
     if (pct != D_0057CB94) {
         D_0057CB94 = pct;
-        func_00168608(pct, D_0030E094);
+        hdd_HelpPicture(pct, D_0030E094);
     }
-    func_00170A90();
+    hdd_DrawBarSprite();
 }
 
-void func_001689C8(void)
+void hdd_kabe_disp(void)
 {
     int pct;
 
@@ -1461,13 +1461,13 @@ void func_001689C8(void)
     }
     if (D_0057CB88 == pct) {
         D_0057CB88 += 14;
-        func_00168760(D_0057CB8C, D_0030E094 + 0x44);
+        hdd_WallFrame(D_0057CB8C, D_0030E094 + 0x44);
         D_0057CB8C++;
         if (D_0057CB8C >= 5) {
             D_0057CB88 = 9999;
         }
     }
-    func_00170B10();
+    hdd_DrawWallSprite();
 }
 
 /* DEBT(FAKE): reproduce the discarded status reads and four explicit nops per display row. */
@@ -1485,7 +1485,7 @@ void func_00168A60(void)
         }
         pkt = Sg_PacketGetPtr();
         ch = func_002DB6D8(2);
-        func_0016C920(pkt, 0, 0, 0x200, 0x1A0);
+        HddKabe_FramePacket(pkt, 0, 0, 0x200, 0x1A0);
         FlushCache(0);
         sceDmaSend(ch, pkt);
         func_002DA610(0, 0);
@@ -1517,11 +1517,11 @@ void func_00168A60(void)
                 } while (i != 0);
             }
         }
-        func_0017135C(1);
+        task_wait(1);
     }
 }
 
-int func_00168B88(void)
+int hdd_ReadModuleFiles(void)
 {
     int n;
     s64 lba;
@@ -1594,7 +1594,7 @@ int func_00168B88(void)
                         D_0078E498.readSectors(lba_cur_s, buf_dvd, chunk, 0, 0);
                     }
                     while (D_0078E498.f8(1) != 0) {
-                        func_0017135C(1);
+                        task_wait(1);
                     }
                     FlushCache(0);
                     if (func_002EEE88(buf_dvd, buf_hdd, chunk) != 0) {
@@ -1647,7 +1647,7 @@ int func_00168B88(void)
                     __asm__ volatile("" : "+r"(ops2)); /* DEBT(ORDER): materialize the callback table on each busy poll */
                     ops2->f8(1);
                 }) != 0) {
-                    func_0017135C(1);
+                    task_wait(1);
                 }
                 FlushCache(0);
                 if (func_002EEE88(buf_dvd, buf_hdd, 0x100000) != 0) {
@@ -1694,12 +1694,12 @@ int func_00168B88(void)
         }
         sceClose(fd);
         D_005979E8[i].complete = 1;
-        func_0017135C(1);
+        task_wait(1);
     }
 
     *D_005979EC = 0;
     while ((TkGetControlerTrigHist(0, 0, 0) & 0x40) == 0) {
-        func_0017135C(1);
+        task_wait(1);
     }
     func_0011D590(D_005979EC, 10);
     func_0011D590(buf_hdd, 10);

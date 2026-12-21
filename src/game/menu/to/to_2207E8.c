@@ -37,12 +37,12 @@ u32 func_002207F8(void)
     return TO_BUF_MAIN_SIZE;
 }
 
-u32 func_00220800(void)
+u32 TOMenuGetHelpWorkAdrs(void)
 {
     return TO_BUF_WORK_ADDR;
 }
 
-u32 func_00220808(void)
+u32 TOMenuGetHelpWorkSize(void)
 {
     return TO_BUF_WORK_SIZE;
 }
@@ -57,7 +57,7 @@ u32 func_00220818(void)
     return TO_BUF_PKT_TMP_SIZE;
 }
 
-u32 func_00220820(void)
+u32 TOMenuGetAbilitymapWorkAdrs(void)
 {
     return TO_BUF_TK_MENU_ADDR;
 }
@@ -67,12 +67,12 @@ u32 func_00220828(void)
     return TO_BUF_TK_MENU_SIZE;
 }
 
-u32 func_00220830(void)
+u32 TOMenuGetPacketBuffAdrs(void)
 {
     return TO_BUF_CMD_REC_ADDR;
 }
 
-u32 func_00220838(void)
+u32 TOMenuGetPacketBuffSize(void)
 {
     return TO_BUF_CMD_REC_SIZE;
 }
@@ -110,46 +110,46 @@ u32 func_00220868(void)
 void TOMenuOpenPktBuffTmp(void)
 {
     TOSetPktBuffAdrs(0x1D80000, 0x80000, 0x75300);
-    func_001EF940();
+    TOOpenPktbuff();
 }
 
 void TOMenuDrawKickTmp(void)
 {
-    func_001EF978();
+    TOClosePktbuff();
     TODrawKick();
 }
 
-u8 *func_002208B8(int id)
+u8 *TOMenuGetMainMes(int id)
 {
     return MsMenuGetText(9, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_002208F0(int id)
+u8 *TOMenuGetMenu1Mes(int id)
 {
     return MsMenuGetText(1, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220928(int id)
+u8 *TOMenuGetMenu2Mes(int id)
 {
     return MsMenuGetText(2, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220960(int id)
+u8 *TOMenuGetSaveMes(int id)
 {
     return MsMenuGetText(3, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220998(int id)
+u8 *TOMenuGetBuildMes(int id)
 {
     return MsMenuGetText(6, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_002209D0(int id)
+u8 *TOMenuGetConfigMes(int id)
 {
     return MsMenuGetText(7, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220A08(int id)
+u8 *TOMenuGetItemMes(int id)
 {
     return MsMenuGetText(8, id, MsGetSaveConfigHiragana());
 }
@@ -159,7 +159,7 @@ u8 *TOMenuGetNameMes(int id)
     return MsMenuGetText(10, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220A78(int id)
+u8 *TOMenuGetStatusMes(int id)
 {
     return MsMenuGetText(11, id, MsGetSaveConfigHiragana());
 }
@@ -169,67 +169,67 @@ u8 *TOMenuGetSummonMes(int id)
     return MsMenuGetText(12, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220AE8(int id)
+u8 *TOMenuGetArmsMes(int id)
 {
     return MsMenuGetText(5, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220B20(int id)
+u8 *TOMenuGetMainHelp(int id)
 {
     return MsMenuGetHelp(9, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220B58(int id)
+u8 *TOMenuGetMenu1Help(int id)
 {
     return MsMenuGetHelp(1, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220B90(int id)
+u8 *TOMenuGetMenu2Help(int id)
 {
     return MsMenuGetHelp(2, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220BC8(int id)
+u8 *TOMenuGetSaveHelp(int id)
 {
     return MsMenuGetHelp(3, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220C00(int id)
+u8 *TOMenuGetBuildHelp(int id)
 {
     return MsMenuGetHelp(6, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220C38(int id)
+u8 *TOMenuGetConfigHelp(int id)
 {
     return MsMenuGetHelp(7, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220C70(int id)
+u8 *TOMenuGetItemHelp(int id)
 {
     return MsMenuGetHelp(8, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220CA8(int id)
+u8 *TOMenuGetNameHelp(int id)
 {
     return MsMenuGetHelp(10, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220CE0(int id)
+u8 *TOMenuGetStatusHelp(int id)
 {
     return MsMenuGetHelp(11, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220D18(int id)
+u8 *TOMenuGetSummonHelp(int id)
 {
     return MsMenuGetHelp(12, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220D50(int id)
+u8 *TOMenuGetArmsHelp(int id)
 {
     return MsMenuGetHelp(5, id, MsGetSaveConfigHiragana());
 }
 
-u8 *func_00220D88(int id)
+u8 *TOMenuGetGetImportantHelp(int id)
 {
     u8 *pos;
     int sel = func_0013A398() != 0;
@@ -239,7 +239,7 @@ u8 *func_00220D88(int id)
     return pos;
 }
 
-u8 *func_00220DE8(int id)
+u8 *TOMenuGetGetImportantName(int id)
 {
     u8 *pos;
     int sel = func_0013A398() != 0;
@@ -249,7 +249,7 @@ u8 *func_00220DE8(int id)
     return pos;
 }
 
-u8 *func_00220E40(int id)
+u8 *TOMenuGetGetCommandName(int id)
 {
     u8 *pos;
     int sel = func_0013A398() != 0;
@@ -259,7 +259,7 @@ u8 *func_00220E40(int id)
     return pos;
 }
 
-u8 *func_00220E98(int id)
+u8 *TOMenuGetGetCommandHelp(int id)
 {
     u8 *pos;
     int sel = func_0013A398() != 0;

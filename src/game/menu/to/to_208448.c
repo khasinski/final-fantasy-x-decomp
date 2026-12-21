@@ -15,7 +15,7 @@ void *func_00208448(void)
 void func_00208458(u8 *src, u8 *dst)
 {
     int index;
-    if (func_0020B850() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
         while (*src != 0) {
             if (*src >= 0x30) {
                 index = (*src - 0x30) * 2;
@@ -110,7 +110,7 @@ s32 func_00208730(MenuSlot *s)
 int func_00208750(MenuSlot *w)
 {
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FA548(w->cur[0], w->cur[1], w->cur[2] - w->cur[0], w->cur[3] - w->cur[1]);
+    TOMkpWindowPlain(w->cur[0], w->cur[1], w->cur[2] - w->cur[0], w->cur[3] - w->cur[1]);
     func_001F1D60(w->cur[0] + 12, w->cur[1] + 4, w->cur[2] - 12, w->cur[3] - 4);
     return 0;
 }
@@ -246,7 +246,7 @@ int func_00208A60(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FA548(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
+    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
     func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
@@ -329,7 +329,7 @@ int func_00208CE0(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FA548(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
+    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
     func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
@@ -412,7 +412,7 @@ int func_00208F58(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FA548(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
+    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
     func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
@@ -495,7 +495,7 @@ int func_002091D8(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FA548(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
+    TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
     func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }

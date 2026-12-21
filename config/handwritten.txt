@@ -15,11 +15,11 @@ func_00170BC4 mmi,sdk
 func_00170D4C mmi
 func_00170DC4 convention handwritten clear loops (t-regs only, nop padding inside loop bodies)
 func_00170E14 mmi sq clear loop with nop padding
-func_00170FBC mmi sq clear loop with nop padding, t-regs only
-func_00171004 mmi
+task_init_asm mmi sq clear loop with nop padding, t-regs only
+task_create_asm mmi
 func_00171090 mmi
 func_001710D4 mmi,sdk
-func_0017135C mmi,sdk
+task_wait mmi,sdk
 func_00171530 convention handwritten stack-switching call (sets $sp with lw/addu, uses $s0 without saving it, $at as live var)
 func_00171568 convention handwritten (uses $at as live var)
 func_001715C0 convention handwritten (4 leading nops + tail jump)
@@ -36,7 +36,7 @@ func_0029E6F0 cop2,mmi,sdk
 func_002AE3E0 cop2,mmi
 func_002B3E38 cop2
 func_002B4FF8 cop2,mmi,sdk
-func_002B50E0 cop2,mmi,sdk
+op_rot_m_y cop2,mmi,sdk
 func_002B52C0 convention assembler delay-slot control, hand-managed return address
 func_002B5348 cop2,mmi
 func_002B53D0 cop2,mmi

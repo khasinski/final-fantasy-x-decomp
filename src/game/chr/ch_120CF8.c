@@ -6,7 +6,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-float func_00120CF8(void)
+float Sg_IdGetZoom(void)
 {
     return D_00580B30;
 }
@@ -17,7 +17,7 @@ GuideSrc *Sg_IdGetPtr(void)
 }
 
 extern s32 D_00580B28;
-void func_00120D18(GuideSrc *map) {
+void Sg_IdSetPtr(GuideSrc *map) {
     Chr *chr;
 
     D_00580B34 = map;
@@ -42,7 +42,7 @@ void func_00120D18(GuideSrc *map) {
 
 void func_002DCE80(void *a, void *b, void *c);
 
-void func_00120DE8(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *normal)
+void Sg_CalcTriangleNormal(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *normal)
 {
     float d1[4];
     float d2[4];
@@ -58,7 +58,7 @@ void func_00120DE8(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *normal)
     func_002DCEC8(normal, n);
 }
 
-int func_00120EB8(float *a, int i)
+int Sg_IdGetNormal(float *a, int i)
 {
     GuideTri *t = D_00308900;
     GuideTri *e;
@@ -71,11 +71,11 @@ int func_00120EB8(float *a, int i)
         return -1;
     }
     e = &t[i];
-    func_00120DE8(&D_00580B2C[e->v[0]], &D_00580B2C[e->v[1]], &D_00580B2C[e->v[2]], a);
+    Sg_CalcTriangleNormal(&D_00580B2C[e->v[0]], &D_00580B2C[e->v[1]], &D_00580B2C[e->v[2]], a);
     return 0;
 }
 
-float func_00120F28(float *a, int i)
+float Sg_IdGetHeight(float *a, int i)
 {
     GuideTri *t = D_00308900;
     GuideTri *e;
@@ -90,7 +90,7 @@ float func_00120F28(float *a, int i)
         return 0.0f;
     }
     e = &t[i];
-    func_00120DE8(&D_00580B2C[e->v[0]], &D_00580B2C[e->v[1]], &D_00580B2C[e->v[2]], n);
+    Sg_CalcTriangleNormal(&D_00580B2C[e->v[0]], &D_00580B2C[e->v[1]], &D_00580B2C[e->v[2]], n);
     p = (GuideVtx *)(e->v[0] * sizeof(*p) + (u32)D_00580B2C);
     v[0] = p->x;
     v[1] = p->y;
@@ -98,7 +98,7 @@ float func_00120F28(float *a, int i)
     return ((v[0] * n[0] + v[1] * n[1] + v[2] * n[2]) - (a[0] * n[0] + a[2] * n[2])) / n[1];
 }
 
-s32 func_00121038(float *pos)
+s32 Sg_IdFindTriangle(float *pos)
 {
     GuideTri *poly;
     GuideVtx *verts;
@@ -131,7 +131,7 @@ s32 func_00121038(float *pos)
         }
         last = i;
         {
-            s32 y = (s32)func_00120F28(pos, last);
+            s32 y = (s32)Sg_IdGetHeight(pos, last);
             if ((float)y < pos[1]) {
                 continue;
             }
@@ -161,10 +161,10 @@ float func_001212E0(float x, float y, float z)
     v[0] = x;
     v[1] = y;
     v[2] = z;
-    return func_00121038(v) / D_00580B30;
+    return Sg_IdFindTriangle(v) / D_00580B30;
 }
 
-int func_00121328(Chr *chr, int i)
+int Sg_IdMatchChr(Chr *chr, int i)
 {
     u32 v = D_00308900[i].surface & 0x7F;
 
@@ -202,7 +202,7 @@ extern GuideVtx *D_00580B8C;
 extern GuideVtx *D_00580B90;
 extern float D_00580B94;
 
-s32 func_00121428(Chr *chr, float *pos, s32 idx)
+s32 Sg_IdWalk(Chr *chr, float *pos, s32 idx)
 {
     GuideVtx *v[3];
     float nrm[4];
@@ -271,7 +271,7 @@ s32 func_00121428(Chr *chr, float *pos, s32 idx)
         return 0;
     }
 check_next:
-    if (next_idx != -1 && func_00121328(chr, next_idx) != 0) {
+    if (next_idx != -1 && Sg_IdMatchChr(chr, next_idx) != 0) {
         D_00580B8C = e0;
         D_00580B90 = e1;
         return 1;
@@ -286,20 +286,20 @@ check_next:
         D_00580B90 = e1;
         return 1;
     }
-    func_00120EB8(nrm, next_idx);
-    if (nrm[1] != 0.0f && func_00120F28(pos, next_idx) < chr->mapPosition[1] - D_00580B94) {
+    Sg_IdGetNormal(nrm, next_idx);
+    if (nrm[1] != 0.0f && Sg_IdGetHeight(pos, next_idx) < chr->mapPosition[1] - D_00580B94) {
         D_00580B8C = e0;
         D_00580B90 = e1;
         return 1;
     }
     D_00580B88++;
-    return func_00121428(chr, pos, next_idx);
+    return Sg_IdWalk(chr, pos, next_idx);
 }
 
 void func_002DCE08(void *out, void *m, void *in);
 void func_002DCF48(void *dst, void *src);
 
-void func_001218B0(float *pos, float *out)
+void Sg_IdSlideEdge(float *pos, float *out)
 {
     float pad00[8]; /* DEBT(PADDING): unused 32-byte frame area in the original */
     float dir[4];
@@ -346,7 +346,7 @@ next:
     out[2] = pos[2] + w[2];
 }
 
-s32 func_00121A58(Chr *chr)
+s32 Ch_IdGetMapB(Chr *chr)
 {
     return chr->surface & 0x7F;
 }
@@ -361,12 +361,12 @@ s32 Ch_IdGetMap(Chr *chr)
     return v;
 }
 
-s32 func_00121AA0(Chr *chr)
+s32 Ch_IdGetSound(Chr *chr)
 {
     return (chr->surface >> 15) & 0x3;
 }
 
-s32 func_00121AB0(Chr *chr)
+s32 Ch_IdGetDictionary(Chr *chr)
 {
     return (chr->surface >> 11) & 0x3;
 }
@@ -376,7 +376,7 @@ s32 Ch_IdGetEncount(Chr *chr)
     return (chr->surface >> 7) & 0x3;
 }
 
-s32 func_00121AD0(Chr *chr)
+s32 Ch_IdGetWater(Chr *chr)
 {
     return (chr->surface >> 13) & 0x3;
 }
@@ -420,12 +420,12 @@ u32 Ch_IdGetShade2(Chr *chr)
     return c >> 10;
 }
 
-void func_00121B88(s32 i, s32 v)
+void Sg_IdSetMapTable(s32 i, s32 v)
 {
     D_00580B38[i - 0x30] = v;
 }
 
-s32 func_00121BA8(s32 i)
+s32 Sg_IdGetMapTable(s32 i)
 {
     return D_00580B38[i - 0x30];
 }
@@ -441,12 +441,12 @@ void func_00121BC8(void)
     } while (remaining >= 0);
 }
 
-void func_00121BF8(Chr *chr)
+void Ch_IdSetDefPid(Chr *chr)
 {
     chr->surface = 0xFFFE0000;
 }
 
-s32 func_00121C08(Chr *chr)
+s32 Ch_IdGetEffect(Chr *chr)
 {
     return (chr->surface >> 9) & 0x3;
 }
@@ -456,7 +456,7 @@ void Sg_IdSetEffectTableIndex(s8 v)
     D_00580BA0 = v;
 }
 
-void func_00121C28(s32 i, int vArg)
+void Sg_IdSetEffectTable(s32 i, int vArg)
 {
     u8 v = vArg;
     D_00580B98[i + D_00580BA0 * 4] = v;
@@ -467,10 +467,10 @@ int Ch_IdGetEffectTable(Chr *chr)
     if (chr->b192 == 2) {
         return (((int)(chr->flags.raw >> 29) & 1) == 0) ? 9 : 8;
     }
-    return D_00580B98[func_00121C08(chr) + D_00580BA0 * 4];
+    return D_00580B98[Ch_IdGetEffect(chr) + D_00580BA0 * 4];
 }
 
-void func_00121CC0(void)
+void Sg_IdEventInitAll(void)
 {
     int i;
 
@@ -484,7 +484,7 @@ void func_00121CC0(void)
     Sg_IdSetEffectTableIndex(0);
 }
 
-void func_00121D20(Chr *chr)
+void Sg_IdChrMove(Chr *chr)
 {
     float pos[4];
     float scale;
@@ -522,7 +522,7 @@ void func_00121D20(Chr *chr)
         chr->u828.s.h82E = -1;
     }
     if (chr->u828.s.h82E == -1) {
-        chr->u828.s.h82E = func_00121038(pos);
+        chr->u828.s.h82E = Sg_IdFindTriangle(pos);
     }
     saved_idx = chr->u828.s.h82E;
     pos[0] += chr->displacement[0] * scale;
@@ -544,14 +544,14 @@ void func_00121D20(Chr *chr)
                 return;
             }
             D_00580B88 = 0;
-            if (func_00121428(chr, pos, chr->u828.s.h82E) == 0) {
+            if (Sg_IdWalk(chr, pos, chr->u828.s.h82E) == 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             if (func_001160B0() != 0 && chr->flags.collision.b9 != 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             if (chr->u828.s.h82E != -1) {
-                func_001218B0(chr->mapPosition, pos);
+                Sg_IdSlideEdge(chr->mapPosition, pos);
             }
             chr->u828.s.h82E = saved_idx;
         }
@@ -562,13 +562,13 @@ done:
     } else {
         chr->surface = 0xFFFE0000;
     }
-    func_00120EB8(chr->normal, chr->u828.s.h82E);
-    chr->f178 = func_00120F28(pos, chr->u828.s.h82E) / scale;
+    Sg_IdGetNormal(chr->normal, chr->u828.s.h82E);
+    chr->f178 = Sg_IdGetHeight(pos, chr->u828.s.h82E) / scale;
     chr->position.value.x = pos[0] / scale;
     chr->position.value.z = pos[2] / scale;
 }
 
-float func_00121FE8(float *a, float *b)
+float Sg_VectorGetLengthXZ(float *a, float *b)
 {
     float d[3];
 
@@ -577,7 +577,7 @@ float func_00121FE8(float *a, float *b)
     return sqrtf(d[0] * d[0] + d[2] * d[2]);
 }
 
-s32 func_00122050(Chr *a, Chr *b, float r, float d)
+s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
 {
     s32 mode = 0;
     float w1 = 1.0f;
@@ -589,9 +589,9 @@ s32 func_00122050(Chr *a, Chr *b, float r, float d)
     if (b->f50C < 0.0f) {
         w0 = 0.0f;
         if (a->f50C < 0.0f) {
-            w0 = func_00121FE8(&a->previousPosition.value.x, &a->position.value.x);
+            w0 = Sg_VectorGetLengthXZ(&a->previousPosition.value.x, &a->position.value.x);
             mode = 1;
-            w1 = func_00121FE8(&b->previousPosition.value.x, &b->position.value.x);
+            w1 = Sg_VectorGetLengthXZ(&b->previousPosition.value.x, &b->position.value.x);
             if (w0 == w1) {
                 return 0;
             }
@@ -657,7 +657,7 @@ s32 func_00122050(Chr *a, Chr *b, float r, float d)
 
 extern Chr *D_00580BA8[];
 
-void func_00122380(s32 n)
+void Sg_ChrSortByZ(s32 n)
 {
     s32 i, j, k;
     Chr *tmp;
@@ -686,7 +686,7 @@ void func_00122430(s32 a, s32 b)
 
 extern s32 D_00580C48;
 
-void func_00122450(void)
+void Sg_ChrMovePushApart(void)
 {
     Chr *c;
     s32 iter;
@@ -712,7 +712,7 @@ void func_00122450(void)
                     c->position.value.y += c->displacement[1];
                     c->position.value.z += c->displacement[2];
                 } else {
-                    func_00121D20(c);
+                    Sg_IdChrMove(c);
                     c->position.value.y += c->displacement[1];
                 }
                 {
@@ -727,7 +727,7 @@ void func_00122450(void)
                 }
             }
         }
-        func_00122380(D_00580C48);
+        Sg_ChrSortByZ(D_00580C48);
         moved = 0;
         for (i = 0; i < D_00580C48; i++) {
             Chr *b;
@@ -747,11 +747,11 @@ void func_00122450(void)
                     }
                 }
                 rsum = c->collisionRadius + b->collisionRadius;
-                dist = func_00121FE8(&c->position.value.x, &b->position.value.x);
+                dist = Sg_VectorGetLengthXZ(&c->position.value.x, &b->position.value.x);
                 if (rsum <= dist) {
                     continue;
                 }
-                moved += func_00122050(c, b, rsum, dist);
+                moved += Sg_ChrPushApart(c, b, rsum, dist);
                 if (c->flags.collision.b9 != 0 && c->f160 != 0.0f) {
                     b->flags.raw |= 0x4000;
                 }

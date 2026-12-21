@@ -44,7 +44,7 @@ s32 ovl_09064_01b0bcf0(void)
         func_01B0CBB8(D_01B0A8D0);
         func_01B0CBB8(D_01B0A9E0);
         func_01B0CBB8(D_01B0AAF0);
-        func_002B2F20((u32)D_01B00460);
+        op_func_before_wot_free((u32)D_01B00460);
         func_002B2C50(0);
 
         for (i = 0; i < D_01B00468; i++) {

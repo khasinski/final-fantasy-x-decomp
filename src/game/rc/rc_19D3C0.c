@@ -22,15 +22,15 @@ void func_0019D3C8(void)
 
     rcdtTm2Init(&a);
     rcdtTm2Fini(&a);
-    func_0019E150(&b);
-    func_0019E160(&b);
+    rcdtRsd2Init(&b);
+    rcdtRsd2Load(&b);
     rcbgIDLoad();
     rcVec3fNormalize(&c);
     rcVec3fLength(&c);
-    func_0018F310(&d);
+    rcBBoxInit(&d);
     rcbgPSimInit(0);
-    rcefMainProcRunAfter(&e);
-    func_001A2698(0, 0, 0, 0);
+    rcefMainFini(&e);
+    rcefSetTargets(0, 0, 0, 0);
 }
 
 void func_0019D450(void)

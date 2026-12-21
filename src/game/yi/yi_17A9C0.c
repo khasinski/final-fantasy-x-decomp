@@ -34,7 +34,7 @@ typedef struct YiObj17A9C0 {
 
 void func_002DD128(void *m);
 
-void func_0017A9C0(YiObj17A9C0 *o)
+void yiObjInit(YiObj17A9C0 *o)
 {
     YiMat17A9C0 m;
     float v[4];
@@ -244,7 +244,7 @@ void func_0017ADB8(void *arg0, void *arg1) {
     dst->w14 = src->w14;
 }
 
-void func_0017ADF8(V2Save17AE *save, V2State17AE *state) {
+void yiObjLoad(V2Save17AE *save, V2State17AE *state) {
     s32 remaining;
     u16 *src;
     u16 *dst;
@@ -299,7 +299,7 @@ void func_0017AE98(V2State17AE *state, V2Save17AE *save)
     } while (remaining >= 0);
 }
 
-void func_0017AF38(Obj17A110 *o, V2Save17A *s)
+void yiCameraLoad(Obj17A110 *o, V2Save17A *s)
 {
     o->h30 = s->h00;
     o->w48 = s->w0C;
@@ -512,7 +512,7 @@ void func_0017B1F8(R2Cpy10 *d, R2Cpy10 *s) {
     func_0017AB10(d->sub[3], s->sub[3]);
 }
 
-void func_0017B270(R2Big68 *a, R2Mat40 *b) {
+void yiLoadMatrixChunk(R2Big68 *a, R2Mat40 *b) {
     int i;
     int j;
     a->w68260 = b->w4;
@@ -534,13 +534,13 @@ void func_0017B2E8(R2Big68 *a, R2Mat40 *b) {
     }
 }
 
-int func_0017B480(YiLoadCtx *ctx, u8 *data);
+int yiMapFileRead(YiLoadCtx *ctx, u8 *data);
 void func_0017B360(void *a, R2Mat40 *b) {
     if (b->w4 != 0x100) {
         /* DEBT(ORDER): separate the two format comparisons. */
         __asm__ volatile("");
         if (b->w4 == 0x110) {
-            func_0017B480(a, (u8 *)b);
+            yiMapFileRead(a, (u8 *)b);
         } else {
             BREAK();
         }
@@ -580,12 +580,12 @@ void func_0017B390(void) {
 
 int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
 int func_002DAC50(void *ctx, void *buf);
-void func_0017BC40(YiLoadCtx *ctx, void *tex, void *p);
+void yiLoadVramImage(YiLoadCtx *ctx, void *tex, void *p);
 void func_002DD270(void *dst, void *src, float a);
 void func_002DD318(void *dst, void *src, float a);
 void Sg_MFIFOSync(void);
 
-int func_0017B480(YiLoadCtx *ctx, u8 *data)
+int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
 {
     GsLoadImage gs_ctx;
     u32 info[5];
@@ -620,8 +620,8 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
             ctx->w687B8 = curIdx + 1;
             prev = 0;
             curEnt = &ctx->ent[curIdx];
-            func_0017A9C0((YiObj17A9C0 *)curEnt);
-            func_0017ADF8((V2Save17AE *)curEnt, (V2State17AE *)data);
+            yiObjInit((YiObj17A9C0 *)curEnt);
+            yiObjLoad((V2Save17AE *)curEnt, (V2State17AE *)data);
             data += chunk[1];
             curEnt->wAC = 0;
             break;
@@ -637,7 +637,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
             node = &ctx->nodes[idx];
             func_0017AAE8((Obj17A110 *)node);
             curEnt->wAC++;
-            func_0017AF38((Obj17A110 *)node, (V2Save17A *)data);
+            yiCameraLoad((Obj17A110 *)node, (V2Save17A *)data);
             data += 0x40;
             node->p44 = data;
             if (prev == 0) {
@@ -691,7 +691,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
                 info[0] = w04;
             }
             if (tex->w04 >= 0x3C00) {
-                func_0017BC40(ctx, tex, data);
+                yiLoadVramImage(ctx, tex, data);
             } else {
                 func_002DA610(0, 0);
                 FlushCache(0);
@@ -804,7 +804,7 @@ int func_0017B480(YiLoadCtx *ctx, u8 *data)
             break;
         }
         case 7:
-            func_0017B270((R2Big68 *)ctx, (R2Mat40 *)data);
+            yiLoadMatrixChunk((R2Big68 *)ctx, (R2Mat40 *)data);
             data += chunk[1];
             break;
         default:
@@ -824,9 +824,9 @@ typedef struct {
     u8 b[32];
 } YiBlk32;
 
-int func_0017C470(int width, int height, u8 *src, u8 *dst);
+int yiSwizzleImage(int width, int height, u8 *src, u8 *dst);
 
-void func_0017BC40(YiLoadCtx *ctx, void *texture, void *pixels)
+void yiLoadVramImage(YiLoadCtx *ctx, void *texture, void *pixels)
 {
     register int nextBlock __asm__("$4");
     register int block __asm__("$8");
@@ -862,7 +862,7 @@ void func_0017BC40(YiLoadCtx *ctx, void *texture, void *pixels)
         break;
     }
     case 0x13: { /* PSMT8 */
-        func_0017C470(tex->w, tex->h, (u8 *)src, (u8 *)dst);
+        yiSwizzleImage(tex->w, tex->h, (u8 *)src, (u8 *)dst);
         break;
     }
     case 0: { /* PSMCT32 */
@@ -944,10 +944,10 @@ extern u8 D_0030EB68[];
 extern u8 D_0030EB88[];
 extern u8 D_0030EBA8[];
 extern u8 D_0030EBC8[];
-void *func_0017DBA0(int size);
-void func_0017DC70(void *h);
+void *yiMalloc(int size);
+void yiFree(void *h);
 
-int func_0017BE90(u8 *src, u8 *dst)
+int yiSwizzleColumns(u8 *src, u8 *dst)
 {
     unsigned int i, j, k;
     int idx;
@@ -980,8 +980,8 @@ int func_0017BF20(int w, int h, u8 *src, u8 *dst)
     int sw = 0x40;
     int dw = 0x100;
 
-    tblX = (int *)func_0017DBA0(0x800);
-    tblY = (int *)func_0017DBA0(0x800);
+    tblX = (int *)yiMalloc(0x800);
+    tblY = (int *)yiMalloc(0x800);
     n = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
@@ -1017,12 +1017,12 @@ int func_0017BF20(int w, int h, u8 *src, u8 *dst)
             }
         }
     }
-    func_0017DC70(tblX);
-    func_0017DC70(tblY);
+    yiFree(tblX);
+    yiFree(tblY);
     return 0;
 }
 
-int func_0017C1C8(int w, int h, u8 *src, u8 *dst)
+int yiSwizzlePage(int w, int h, u8 *src, u8 *dst)
 {
     u8 buf1[0x100];
     u8 buf2[0x100];
@@ -1033,8 +1033,8 @@ int func_0017C1C8(int w, int h, u8 *src, u8 *dst)
     int sw = 0x80;
     int dw = 0x100;
 
-    tblX = (int *)func_0017DBA0(0x800);
-    tblY = (int *)func_0017DBA0(0x800);
+    tblX = (int *)yiMalloc(0x800);
+    tblY = (int *)yiMalloc(0x800);
     n = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
@@ -1060,7 +1060,7 @@ int func_0017C1C8(int w, int h, u8 *src, u8 *dst)
                 b1 += 16;
                 p1 += sw;
             }
-            func_0017BE90(buf1, buf2);
+            yiSwizzleColumns(buf1, buf2);
             p2 = dst + tblY[blk] * (dw << 3) + tblX[blk] * 32;
             b2 = buf2;
             for (k = 0; k < 8; k++) {
@@ -1070,17 +1070,17 @@ int func_0017C1C8(int w, int h, u8 *src, u8 *dst)
             }
         }
     }
-    func_0017DC70(tblX);
-    func_0017DC70(tblY);
+    yiFree(tblX);
+    yiFree(tblY);
     return 0;
 }
 
 extern char D_0056C450[];
-void *func_0017DBA0(int size);
-int func_0017C1C8(int w, int h, u8 *src, u8 *dst);
+void *yiMalloc(int size);
+int yiSwizzlePage(int w, int h, u8 *src, u8 *dst);
 int func_002ED6A0(void *f, const char *fmt, ...);
 
-int func_0017C470(int w, int h, u8 *src, u8 *dst)
+int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
 {
     int i, j, k;
     int nx, ny;
@@ -1108,8 +1108,8 @@ int func_0017C470(int w, int h, u8 *src, u8 *dst)
         return -1;
     }
 
-    buf1 = (u8 *)func_0017DBA0(0x20000);
-    buf2 = (u8 *)func_0017DBA0(0x10000);
+    buf1 = (u8 *)yiMalloc(0x20000);
+    buf2 = (u8 *)yiMalloc(0x10000);
     func_002EF0D0(buf1, 0, 0x2000);
     func_002EF0D0(buf2, 0, 0x2000);
 
@@ -1139,7 +1139,7 @@ int func_0017C470(int w, int h, u8 *src, u8 *dst)
                 d += 0x80;
                 s += bw * nx;
             }
-            func_0017C1C8(0x80, 0x40, buf1, buf2);
+            yiSwizzlePage(0x80, 0x40, buf1, buf2);
             {
                 int nxbh2 = nx * bh2;
                 s = dst + (bw2 * i) * nxbh2 + (bw2 * j);
@@ -1153,8 +1153,8 @@ int func_0017C470(int w, int h, u8 *src, u8 *dst)
         }
     }
 
-    func_0017DC70(buf1);
-    func_0017DC70(buf2);
+    yiFree(buf1);
+    yiFree(buf2);
     return 0;
 }
 
@@ -1429,7 +1429,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
 
         switch (TEX(i).psm) {
         case 0x14:
-            buf = (u8 *)func_0017DBA0(size << 1);
+            buf = (u8 *)yiMalloc(size << 1);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)(TEX(i).w08 >> 1), 0, 0, 0, (s16)(TEX(i).w >> 1), (s16)(TEX(i).h >> 2));
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
@@ -1438,7 +1438,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
             break;
         case 0x2C: {
             int j;
-            buf = (u8 *)func_0017DBA0(size << 3);
+            buf = (u8 *)yiMalloc(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
@@ -1455,7 +1455,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         }
         case 0x24: {
             int j;
-            buf = (u8 *)func_0017DBA0(size << 3);
+            buf = (u8 *)yiMalloc(size << 3);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, 0, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
@@ -1469,7 +1469,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         }
         case 0x1B:
         default:
-            buf = (u8 *)func_0017DBA0(size);
+            buf = (u8 *)yiMalloc(size);
             sceGsSetDefStoreImage(&gs_ctx, (s16)TEX(i).w04, (s16)TEX(i).w08, (s16)TEX(i).psm, 0, 0, (s16)TEX(i).w, (s16)TEX(i).h);
             FlushCache(0);
             sceGsExecStoreImage(&gs_ctx, buf);
@@ -1486,7 +1486,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
         sceWrite(fd, &cpy38, 0x40);
         sceWrite(fd, buf, size);
         if (buf != 0) {
-            func_0017DC70(buf);
+            yiFree(buf);
         }
         hdr[2] += size + 0x80;
         hdr[3]++;
@@ -1494,7 +1494,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
     }
 
     size = 0x12000;
-    buf = (u8 *)func_0017DBA0(size);
+    buf = (u8 *)yiMalloc(size);
     switch (ctx->mode67F38) {
     case 0:
         sceGsSetDefStoreImage(&gs_ctx, 0x2D80, 4, 0, 0, 0, 0x100, 0x48);
@@ -1539,7 +1539,7 @@ int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
     sceWrite(fd, buf, 0x12000);
     hdr[2] += size + 0x40;
     hdr[3]++;
-    func_0017DC70(buf);
+    yiFree(buf);
     sceLseek(fd, 0, 0);
     sceWrite(fd, hdr, 0x40);
     sceClose(fd);

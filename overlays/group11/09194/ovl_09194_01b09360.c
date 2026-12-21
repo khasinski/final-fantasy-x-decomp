@@ -65,7 +65,7 @@ void func_01B09360(void *node, void *unused)
     alpha = effect->stripOpacity;
     if (alpha <= 0.0f)
     {
-      func_002B2F18(effect->stripCallbackId);
+      op_func_after_ot3d_free(effect->stripCallbackId);
       return;
     }
     {

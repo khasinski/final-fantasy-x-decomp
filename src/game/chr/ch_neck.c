@@ -71,7 +71,7 @@ void func_0010A220(Chr *chr)
     Ch_NeckSetEnable(chr, 1);
 }
 
-void func_0010A230(Chr *chr, float a, float b)
+void Ch_NeckSetRot(Chr *chr, float a, float b)
 {
     chr->neckMode = 4;
     chr->neck.f.f4D0 = a;
@@ -79,7 +79,7 @@ void func_0010A230(Chr *chr, float a, float b)
     Ch_NeckSetEnable(chr, 1);
 }
 
-void func_0010A250(Chr *chr, float v)
+void Ch_NeckSetSpeed(Chr *chr, float v)
 {
     if (v == 0.0f) {
         v = 6.0f;
@@ -87,7 +87,7 @@ void func_0010A250(Chr *chr, float v)
     chr->f424 = v;
 }
 
-void func_0010A270(Chr *chr, float x, float y)
+void Ch_NeckSetLimit(Chr *chr, float x, float y)
 {
     chr->f428 = x;
     chr->f42C = y;
@@ -98,7 +98,7 @@ void Ch_NeckInit(Chr *chr)
     ChrNeck *neck = (ChrNeck *)((u8 *)chr + 0x410);
     float rotation[4][4];
     int index;
-    func_0010A270(chr, 20.0f, 160.0f);
+    Ch_NeckSetLimit(chr, 20.0f, 160.0f);
     index = Ch_OptposGetElement(chr, 9, 0);
     if (index != 0) {
         ChrSlot *slot = &chr->slots[index];
@@ -119,15 +119,15 @@ void Ch_NeckInit(Chr *chr)
 int Ch_CheckHandle(Chr *chr);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
-float *func_00119548(float *out);
-int func_001088E0(Chr *chr, int idx);
+float *Sg_CameraGetPos(float *out);
+int Ch_OptposGetExist(Chr *chr, int idx);
 double func_002E8C28(double y, double x);
 float func_002E89C0(float x);
 float func_002E8648(float x);
 float sqrtf(float x);
 void Sg_VectorToMatrix2(float (*m)[4], float *v);
 void Sg_QuaternionSlerp(float *dst, float *q0, float *q1, float t);
-void func_00120958(float *q, float (*m)[4]);
+void Sg_QuaternionToMatrix(float *q, float (*m)[4]);
 
 void Ch_Neck(Chr *chr)
 {
@@ -161,7 +161,7 @@ void Ch_Neck(Chr *chr)
         neck->f0C = 0.0f;
     }
     if (neck->f0C == 0.0f) {
-        func_00108DB8(chr, elem, 0.0f, 0);
+        Ch_ElemSetQuatMatrix(chr, elem, 0.0f, 0);
         return;
     }
 
@@ -169,7 +169,7 @@ void Ch_Neck(Chr *chr)
     switch (neck->b01) {
     case 2:
         if (Ch_CheckHandle((Chr *)neck->uC0.w0) != 0) {
-            func_00108DB8(chr, elem, 0.0f, 0);
+            Ch_ElemSetQuatMatrix(chr, elem, 0.0f, 0);
             return;
         }
         Ch_OptposGet((void *)neck->uC0.w0, 9, target);
@@ -178,7 +178,7 @@ void Ch_Neck(Chr *chr)
         *(Cmd16 *)target = neck->uC0.cmd;
         break;
     case 1:
-        func_00119548(target);
+        Sg_CameraGetPos(target);
         break;
     case 4:
         is_angle_mode = 1;
@@ -190,7 +190,7 @@ void Ch_Neck(Chr *chr)
 
     if (!is_angle_mode) {
         base_deg = 0.0f;
-        if (func_001088E0(chr, 0x13) != 0 && func_001088E0(chr, 0x14) != 0) {
+        if (Ch_OptposGetExist(chr, 0x13) != 0 && Ch_OptposGetExist(chr, 0x14) != 0) {
             float ang;
             Ch_OptposGet(chr, 0x13, p13);
             Ch_OptposGet(chr, 0x14, p14);
@@ -290,10 +290,10 @@ void Ch_Neck(Chr *chr)
     if (neck->fB0 != 0.0f) {
         Sg_MatrixToQuaternion(neck->m60, quat);
         Sg_QuaternionSlerp(quat, neck->qA0, quat, neck->fB0);
-        func_00120958(quat, neck->m60);
+        Sg_QuaternionToMatrix(quat, neck->m60);
         neck->fB0 -= 0.25f;
     }
-    func_00108DB8(chr, elem, chr->f41C, (s32)neck->m60);
+    Ch_ElemSetQuatMatrix(chr, elem, chr->f41C, (s32)neck->m60);
 }
 
 Chr *Ch_TextureAnimGetHandle(s32 v)
@@ -333,7 +333,7 @@ void Ch_CalcMiddle_Batch(void)
                     }
                 }
                 if ((s32)((u64)p->flags.raw >> 32) & 1) {
-                    func_002984F8(p);
+                    op_et_chr_draw_off(p);
                     p->flags.raw &= ~(1LL << 32);
                 }
                 if (p->b18C == 0 || p->b18D != 0) {
@@ -363,6 +363,6 @@ void Ch_CalcMiddle_Batch(void)
             }
         }
     }
-    func_00107D60();
+    Ch_RequestCalcNormal();
     D_0057E9B0[2] = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT (HW MMIO) */
 }

@@ -501,7 +501,7 @@ typedef struct BattleScreenPoint {
 } BattleScreenPoint;
 
 typedef struct BtlChr {
-    Chr *chr; /* 3D model character (Ch_GetWaitMotion/func_00110B78 take it) */
+    Chr *chr; /* 3D model character (Ch_GetWaitMotion/Ch_EffectGetEffectLevel take it) */
     s32 f04;
     s32 f08;
     u8 f0C;
@@ -525,7 +525,7 @@ typedef struct BtlChr {
     s8 f22;
     u8 f23;
     s8 f24;
-    s8 f25;         /* selected entry of f26 (func_001B6310) */
+    s8 f25;         /* selected entry of f26 (msSetChrShadowReq) */
     s8 f26[3];
     s8 f29;
     s8 f2A[3];

@@ -13,9 +13,9 @@ int Native_8035_FpRunGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
 
     if (on) {
-        func_0026A6B8(id);
+        Fp_RestartGroup(id);
     } else {
-        func_0026A710(id);
+        Fp_EndGroup(id);
     }
     return on;
 }
@@ -25,9 +25,9 @@ int Native_8036_FpShowGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
 
     if (on) {
-        func_0026A838(id);
+        pppFpGroupDispOn(id);
     } else {
-        func_0026A8A0(id);
+        pppFpGroupDispOff(id);
     }
     return on;
 }
@@ -38,7 +38,7 @@ int func_0018E018(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     f2 = AtelPopStackFloat(a, ctx);
     f1 = AtelPopStackFloat(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
-    func_001739D0(f0, f1, f2);
+    yiSetFogParam(f0, f1, f2);
     return 1;
 }
 
@@ -47,7 +47,7 @@ int func_0018E090(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     func_00173828(&x, &y, &z);
     x = AtelPopStackFloat(a, ctx);
-    func_001739D0(x, y, z);
+    yiSetFogParam(x, y, z);
     return 1;
 }
 
@@ -63,7 +63,7 @@ int func_0018E118(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     func_00173828(&x, &y, &z);
     y = AtelPopStackFloat(a, ctx);
-    func_001739D0(x, y, z);
+    yiSetFogParam(x, y, z);
     return 1;
 }
 
@@ -79,7 +79,7 @@ int func_0018E1A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     func_00173828(&x, &y, &z);
     z = AtelPopStackFloat(a, ctx);
-    func_001739D0(x, y, z);
+    yiSetFogParam(x, y, z);
     return 1;
 }
 

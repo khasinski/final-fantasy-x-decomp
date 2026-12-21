@@ -20,7 +20,7 @@ void func_00127970(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 float func_001279E0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
-    ActorRotation *info = func_0013C9C8(a, a->slotIdx)->rotation;
+    ActorRotation *info = get_ptr32_func(a, a->slotIdx)->rotation;
     float scale = AtelPopStackFloat(a, ctx);
     float offset = AtelPopStackFloat(a, ctx);
 
@@ -109,7 +109,7 @@ int func_00127B78(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if (w->arrivalRadius == 0.0f) {
         p2 |= ATEL_MOVE_SNAP_POSITION;
     }
-    func_0013C0E0(a, p1, p2, p3);
+    Atel_StartMoveBlock(a, p1, p2, p3);
     return 0;
 }
 
@@ -117,7 +117,7 @@ int func_00127D40(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p3 = AtelPopStackInteger(a, ctx);
     int p2 = AtelPopStackInteger(a, ctx);
     int p1 = AtelPopStackInteger(a, ctx);
-    ActorRotation *info = func_0013C9C8(a, a->slotIdx)->rotation;
+    ActorRotation *info = get_ptr32_func(a, a->slotIdx)->rotation;
 
     AtelSetMoveHokanMode(a, 0);
     switch (p2 & ~ATEL_ROT_OPTIONS) {
@@ -151,7 +151,7 @@ int func_00127F08(Actor *a) {
 }
 
 int func_00127F30(Actor *a) {
-    return (func_0013C9C8(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : 5;
+    return (get_ptr32_func(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : 5;
 }
 
 float func_00127F60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -211,7 +211,7 @@ float func_001281B8(Actor *a) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    return func_002D4520(st->x, st->z, s->target.x, s->target.z);
+    return Math_Atan2XZ(st->x, st->z, s->target.x, s->target.z);
 }
 
 float func_00128208(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -221,7 +221,7 @@ float func_00128208(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     AtelPopStackFloat(a, ctx); /* skipped operand */
     z = AtelPopStackFloat(a, ctx);
-    return func_002D4520(st->x, st->z, z, x);
+    return Math_Atan2XZ(st->x, st->z, z, x);
 }
 
 float func_00128288(Actor *a) {
@@ -229,7 +229,7 @@ float func_00128288(Actor *a) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    func_002D45C0(&outA, &outB, st->x, st->y, st->z, s->target.x, s->target.y, s->target.z);
+    Math_YawPitchTo(&outA, &outB, st->x, st->y, st->z, s->target.x, s->target.y, s->target.z);
     return outB;
 }
 
@@ -240,7 +240,7 @@ float func_001282E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float q = AtelPopStackFloat(a, ctx);
     float r = AtelPopStackFloat(a, ctx);
 
-    func_002D45C0(&outA, &outB, st->x, st->y, st->z, r, q, p);
+    Math_YawPitchTo(&outA, &outB, st->x, st->y, st->z, r, q, p);
     return outB;
 }
 
@@ -259,61 +259,61 @@ float func_001283D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 void Native_0021_MoveSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    s->f44 = func_002D4338(AtelPopStackFloat(a, ctx));
+    s->f44 = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 void Native_0022_TurnSetAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
-    s->f48 = func_002D4338(AtelPopStackFloat(a, ctx));
+    s->f48 = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 float func_001284B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    float v = func_002D4338(AtelPopStackFloat(a, ctx));
+    float v = Math_WrapAngle(AtelPopStackFloat(a, ctx));
     ActorRotation *s = &a->rotations[a->slotIdx];
 
     s->target.yaw = v;
-    s->delta.yaw = func_002D4338(st->pose.rotation.yaw - v);
+    s->delta.yaw = Math_WrapAngle(st->pose.rotation.yaw - v);
     return v;
 }
 
 float func_00128540(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    float v = func_002D4338(AtelPopStackFloat(a, ctx));
+    float v = Math_WrapAngle(AtelPopStackFloat(a, ctx));
     ActorRotation *s = &a->rotations[a->slotIdx];
 
     s->target.pitch = v;
-    s->delta.pitch = func_002D4338(st->pose.rotation.pitch - v);
+    s->delta.pitch = Math_WrapAngle(st->pose.rotation.pitch - v);
     return v;
 }
 
 float Native_002a_TurnSetPitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    float v = func_002D4338(AtelPopStackFloat(a, ctx));
+    float v = Math_WrapAngle(AtelPopStackFloat(a, ctx));
     ActorRotation *s = &a->rotations[a->slotIdx];
 
     s->target.roll = v;
-    s->delta.roll = func_002D4338(st->pose.rotation.roll - v);
+    s->delta.roll = Math_WrapAngle(st->pose.rotation.roll - v);
     return v;
 }
 
 float Native_0025_PosSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return st->pose.rotation.yaw = func_002D4338(AtelPopStackFloat(a, ctx));
+    return st->pose.rotation.yaw = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 float func_001286A8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return st->pose.rotation.pitch = func_002D4338(AtelPopStackFloat(a, ctx));
+    return st->pose.rotation.pitch = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 float func_00128700(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return st->pose.rotation.roll = func_002D4338(AtelPopStackFloat(a, ctx));
+    return st->pose.rotation.roll = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
 float func_00128758(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

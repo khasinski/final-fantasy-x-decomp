@@ -23,11 +23,11 @@ void *func_00201760(void *list, int idx, int x, int y, u32 col)
     p[3].ul64[1] = 6;
     p[4].ul64[0] = 0x0705D985E5423F00UL;
     p[4].ul64[1] = 6;
-    q = func_001FBB30((Quad32 *)&p[5], 0x80, 0x80, 0x80, col >> 24);
-    q = func_001FBAF0(q, (idx / 9) * 0xAA, (idx % 9) * 0xE);
-    q = func_001FBBB0(q, x, y);
-    q = func_001FBAF0(q, (idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
-    return func_001FBBB0(q, x + 0xAA, y + 0xE);
+    q = TOAdpWords4((Quad32 *)&p[5], 0x80, 0x80, 0x80, col >> 24);
+    q = TOAdpXY2(q, (idx / 9) * 0xAA, (idx % 9) * 0xE);
+    q = TOAdpXYZ2Offset(q, x, y);
+    q = TOAdpXY2(q, (idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
+    return TOAdpXYZ2Offset(q, x + 0xAA, y + 0xE);
 }
 
 void func_002018D8(int idx, int x, int y)
@@ -52,7 +52,7 @@ void func_002018D8(int idx, int x, int y)
     func_001FB678(x, y);
     func_001FB550((idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
     func_001FB678(x + 0xAA, y + 0xE);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void *func_00201A68(void *list, int a, int x, int y)
@@ -73,7 +73,7 @@ void func_00201B60(int x, int y, int w)
 
     TOMkpShapeXY(0x1F4, x - 7, y1);
     TOMkpShapeXY(0x1F6, x + w - 8, y1);
-    func_001FE298(0x1F5, x, y1, w, 0, 0x80808080, 0x80808080);
+    TOMkpShapeXYWHC2(0x1F5, x, y1, w, 0, 0x80808080, 0x80808080);
 }
 
 float func_00201BE0(int a, int b)
@@ -83,7 +83,7 @@ float func_00201BE0(int a, int b)
     return 1.0f - r * r;
 }
 
-float func_00201C18(s32 a, s32 b)
+float RatioSquared(s32 a, s32 b)
 {
     float r = (float)a / (float)b;
     return r * r;
@@ -118,14 +118,14 @@ void func_00201CD0(void)
     }
 }
 
-void func_00201D20(int i, int v)
+void TOMenuSet(int i, int v)
 {
     if (i < 0x10) {
         D_006672D8[i].hE = v;
     }
 }
 
-void func_00201D48(int i, int x, int y, int v)
+void TOMoveEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
         if (x == D_006672D8[i].h2 && y == D_006672D8[i].h4) {
@@ -143,7 +143,7 @@ void func_00201D48(int i, int x, int y, int v)
     }
 }
 
-void func_00201DE8(int i, int x, int y, int v)
+void TOMoveWindowEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
         if (x == D_006672D8[i].h2 && y == D_006672D8[i].h4) {
@@ -161,7 +161,7 @@ void func_00201DE8(int i, int x, int y, int v)
     }
 }
 
-void func_00201E78(int i, int x, int y, int v)
+void TOStartWindowEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
         if (x == D_006672D8[i].h2 && y == D_006672D8[i].h4) {
@@ -180,7 +180,7 @@ void func_00201E78(int i, int x, int y, int v)
     }
 }
 
-void func_00201F20(int i)
+void TOClearEntry(int i)
 {
     if (i < 16) {
         func_002EF0D0(&D_006672D8[i], 0, 0x10);
@@ -194,7 +194,7 @@ CmdRec *func_00201F50(int i, CmdRec *list)
         if (D_006672D8[i].hA < D_006672D8[i].hC) {
             D_006672D8[i].hA++;
         }
-        D_006672D8[i].h8 = D_006672D8[i].h6 * func_00201C18(D_006672D8[i].hA, D_006672D8[i].hC);
+        D_006672D8[i].h8 = D_006672D8[i].h6 * RatioSquared(D_006672D8[i].hA, D_006672D8[i].hC);
         list = func_001FE170(list, 0xE2, D_006672D8[i].h2 - 5, D_006672D8[i].h4);
         list = func_001FE1C8(list, 0xE3, D_006672D8[i].h2 + 11, D_006672D8[i].h4, D_006672D8[i].h8 - 11, 0, 0x80808080, 0x80808080);
         list = func_001FE170(list, 0xE4, D_006672D8[i].h2 + D_006672D8[i].h8, D_006672D8[i].h4);
@@ -210,9 +210,9 @@ void func_002020A0(int i)
         if (D_006672D8[i].hA < D_006672D8[i].hC) {
             D_006672D8[i].hA++;
         }
-        D_006672D8[i].h8 = D_006672D8[i].h6 * func_00201C18(D_006672D8[i].hA, D_006672D8[i].hC);
+        D_006672D8[i].h8 = D_006672D8[i].h6 * RatioSquared(D_006672D8[i].hA, D_006672D8[i].hC);
         TOMkpShapeXY(0xE2, D_006672D8[i].h2 - 5, D_006672D8[i].h4);
-        func_001FE298(0xE3, D_006672D8[i].h2 + 11, D_006672D8[i].h4, D_006672D8[i].h8 - 11, 0, 0x80808080, 0x80808080);
+        TOMkpShapeXYWHC2(0xE3, D_006672D8[i].h2 + 11, D_006672D8[i].h4, D_006672D8[i].h8 - 11, 0, 0x80808080, 0x80808080);
         TOMkpShapeXY(0xE4, D_006672D8[i].h2 + D_006672D8[i].h8, D_006672D8[i].h4);
     }
 }

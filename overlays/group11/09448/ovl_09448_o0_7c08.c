@@ -34,7 +34,7 @@ void func_01B07C08(register ModelLightInit *arg)
           "r"(obj->currentColor), "r"(obj->color), "r"(obj->colorDelta)
         : "memory"
     );
-    func_00173720(obj->currentColor);
+    yiSetColorScale(obj->currentColor);
     func_00173A70(4);
     obj->flags = 1;
     obj->endThreshold = 1.0f;

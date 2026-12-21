@@ -8,12 +8,12 @@
 #include "ffx/yi_snd_req.h"
 #include "vu0.h"
 
-void func_0018FCE0(R2Pkt *b) {
+void rcPacketDataInit(R2Pkt *b) {
     b->cur = 0;
     b->base = 0;
 }
 
-void func_0018FCF0(int *p, int v) {
+void rcPacketDataSetAdr(int *p, int v) {
     p[1] = v;
     p[0] = v;
 }
@@ -29,24 +29,24 @@ void func_0018FD38(void **p, int size) {
     *p = _rcAlloc(size, D_0056D5F0, 0x39);
 }
 
-void func_0018FD70(R2Pkt *a, R2Pkt *b) {
+void rcPacketDataOpen(R2Pkt *a, R2Pkt *b) {
     R2Qw *q = b->cur;
 
     a->base = q;
     a->cur = q + 1;
 }
 
-void func_0018FD88(R2Pkt *b, void *p) {
+void rcPacketDataOpenAdr(R2Pkt *b, void *p) {
     b->base = p;
     b->cur = (R2Qw *)p + 1;
 }
 
 void func_0018FD98(R2Pkt *a, R2Pkt *b) {
-    func_0018FDD0(a);
+    rcPacketDataCloseAdr(a);
     b->cur = a->cur;
 }
 
-int func_0018FDD0(R2Pkt *b)
+int rcPacketDataCloseAdr(R2Pkt *b)
 {
     u32 qwc;
 
@@ -59,7 +59,7 @@ int func_0018FDD0(R2Pkt *b)
     return qwc;
 }
 
-void func_0018FE28(R2Pkt *b) {
+void rcPacketDataDraw(R2Pkt *b) {
     DmaChannel *p = func_002DB6D8(2);
 
     FlushCache(0);
@@ -67,7 +67,7 @@ void func_0018FE28(R2Pkt *b) {
     sceDmaSync(p, 0, 0);
 }
 
-void func_0018FE80(R2Pkt *pkt, float *col, float cx, float cy, float w, float h)
+void rcPacketRect(R2Pkt *pkt, float *col, float cx, float cy, float w, float h)
 {
     R2Qw *cur = pkt->cur;
     float ftmp[4];
@@ -126,7 +126,7 @@ void func_0018FE80(R2Pkt *pkt, float *col, float cx, float cy, float w, float h)
     pkt->cur = cur;
 }
 
-void func_0018FFD8(R2Pkt *pkt, float *col, float cx, float cy, float r)
+void rcPacketCircle(R2Pkt *pkt, float *col, float cx, float cy, float r)
 {
     R2Qw *cur = pkt->cur;
     float ftmp[4];
@@ -169,7 +169,7 @@ void func_0018FFD8(R2Pkt *pkt, float *col, float cx, float cy, float r)
     pkt->cur = cur;
 }
 
-void func_00190120(R2Pkt *pkt, float *col, float x0, float y0, float x1, float y1)
+void rcPacketLine(R2Pkt *pkt, float *col, float x0, float y0, float x1, float y1)
 {
     R2Qw *cur = pkt->cur;
     float ftmp[4];
@@ -215,7 +215,7 @@ void func_00190120(R2Pkt *pkt, float *col, float x0, float y0, float x1, float y
 extern void func_002DCFD8(float *, float *, float);
 extern int func_002DD9B0(float *);
 
-void func_00190230(R2Pkt *pkt, float *verts, int n, float *col, float *mat)
+void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat)
 {
     float m[16];
     float v[4];
@@ -265,7 +265,7 @@ void func_00190230(R2Pkt *pkt, float *verts, int n, float *col, float *mat)
     pkt->cur = cur;
 }
 
-void func_00190408(int prim, float *verts, int n, int col_arg)
+void rcPrimDraw2D(int prim, float *verts, int n, int col_arg)
 {
     float *col = (float *)col_arg;
     R2Pkt pkt;
@@ -276,8 +276,8 @@ void func_00190408(int prim, float *verts, int n, int col_arg)
     if ((s32)col[3] == 0x80) {
         prim |= 0x80;
     }
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     cur = pkt.cur;
     cur->d.hi = 0x51;
     cur->d.lo = (u64)n | 0x0000400000000000UL | ((u64)prim << 47) | 0x2000000000000000UL;
@@ -301,11 +301,11 @@ void func_00190408(int prim, float *verts, int n, int col_arg)
         cur++;
     }
     pkt.cur = cur;
-    func_0018FDD0(&pkt);
-    func_0018FE28(&pkt);
+    rcPacketDataCloseAdr(&pkt);
+    rcPacketDataDraw(&pkt);
 }
 
-void func_00190588(float cx, float cy, float w, float h, int a)
+void rcPrimBox(float cx, float cy, float w, float h, int a)
 {
     float v[16];
     float hw = w * 0.5f;
@@ -323,10 +323,10 @@ void func_00190588(float cx, float cy, float w, float h, int a)
     v[12] = cx + hw;
     v[13] = cy + hh;
     v[14] = 256.0f;
-    func_00190408(0x44, v, 4, a);
+    rcPrimDraw2D(0x44, v, 4, a);
 }
 
-void func_00190608(int a, float cx, float cy, float w, float h)
+void rcPrimBoxLine(int a, float cx, float cy, float w, float h)
 {
     float v[16];
     float t[4];
@@ -347,7 +347,7 @@ void func_00190608(int a, float cx, float cy, float w, float h)
     v[13] = cy + hh;
     v[14] = 256.0f;
     VU0_COPY_VEC_VF31(tp, v);
-    func_00190408(0x42, v, 5, a);
+    rcPrimDraw2D(0x42, v, 5, a);
 }
 
 typedef struct RcAng3 {
@@ -355,7 +355,7 @@ typedef struct RcAng3 {
 } RcAng3;
 extern RcAng3 D_0056D600;
 
-void func_00190698(int a, float cx, float cy, float r, float rot)
+void rcPrimTri(int a, float cx, float cy, float r, float rot)
 {
     RcAng3 ang = D_0056D600;
     float v[3][4];
@@ -374,10 +374,10 @@ void func_00190698(int a, float cx, float cy, float r, float rot)
             p[2] = 176.0f;
         }
     }
-    func_00190408(0x4C, &v[0][0], 3, a);
+    rcPrimDraw2D(0x4C, &v[0][0], 3, a);
 }
 
-void func_001907A8(int a, float cx, float cy, float r, float rot)
+void rcPrimTriLine(int a, float cx, float cy, float r, float rot)
 {
     RcAng3 ang = D_0056D600;
     float v[4][4];
@@ -394,7 +394,7 @@ void func_001907A8(int a, float cx, float cy, float r, float rot)
         p[2] = 256.0f;
     }
     VU0_COPY_VEC_VF31(tp, &v[0][0]);
-    func_00190408(0x42, &v[0][0], 4, a);
+    rcPrimDraw2D(0x42, &v[0][0], 4, a);
 }
 
 typedef struct {
@@ -427,7 +427,7 @@ void func_001908B0(float cx, float cy, float r, float rot, int color)
         p[0] += cx;
         p[1] += cy;
     }
-    func_00190408(0x4C, &v[0][0], 4, color);
+    rcPrimDraw2D(0x4C, &v[0][0], 4, color);
 }
 
 void func_00190A00(float cx, float cy, float r, float rot, int color)
@@ -453,10 +453,10 @@ void func_00190A00(float cx, float cy, float r, float rot, int color)
         p[1] += cy;
     }
     VU0_COPY_VEC_VF31(closing_vertex, &v[0][0]);
-    func_00190408(0x42, &v[0][0], 5, color);
+    rcPrimDraw2D(0x42, &v[0][0], 5, color);
 }
 
-void func_00190B40(int a, float cx, float cy, float r) {
+void rcPrimCircle(int a, float cx, float cy, float r) {
     float v[18][4];
     unsigned int ang = 0;
     float *p = &v[1][0];
@@ -471,10 +471,10 @@ void func_00190B40(int a, float cx, float cy, float r) {
         ang += 0x1000;
         p += 4;
     }
-    func_00190408(0x45, &v[0][0], 0x12, a);
+    rcPrimDraw2D(0x45, &v[0][0], 0x12, a);
 }
 
-void func_00190BF0(int a3, float cx, float cy, float r) {
+void rcPrimCircleLine(int a3, float cx, float cy, float r) {
     float v[17][4];
     unsigned int ang = 0;
     float *p = &v[0][0];
@@ -487,10 +487,10 @@ void func_00190BF0(int a3, float cx, float cy, float r) {
         ang += 0x1000;
         p += 4;
     }
-    func_00190408(0x42, &v[0][0], 0x11, a3);
+    rcPrimDraw2D(0x42, &v[0][0], 0x11, a3);
 }
 
-void func_00190C98(int a, float cx, float cy, float r)
+void rcPrimBatu(int a, float cx, float cy, float r)
 {
     float v[16];
     float hw = r * 0.5f;
@@ -510,7 +510,7 @@ void func_00190C98(int a, float cx, float cy, float r)
     v[12] = cx + hw;
     v[13] = cy + y_in;
     v[14] = 256.0f;
-    func_00190408(0x44, v, 4, a);
+    rcPrimDraw2D(0x44, v, 4, a);
     v[0] = cx + x_in;
     v[1] = cy - y_out;
     v[2] = 256.0f;
@@ -523,10 +523,10 @@ void func_00190C98(int a, float cx, float cy, float r)
     v[12] = cx - x_in;
     v[13] = cy + y_out;
     v[14] = 256.0f;
-    func_00190408(0x44, v, 4, a);
+    rcPrimDraw2D(0x44, v, 4, a);
 }
 
-void func_00190DE8(float x0, float y0, float x1, float y1, int a) {
+void rcPrimLine(float x0, float y0, float x1, float y1, int a) {
     float v[8];
 
     v[0] = x0;
@@ -537,5 +537,5 @@ void func_00190DE8(float x0, float y0, float x1, float y1, int a) {
     v[5] = y1;
     v[6] = 256.0f;
     v[7] = 0;
-    func_00190408(0x41, v, 2, a);
+    rcPrimDraw2D(0x41, v, 2, a);
 }

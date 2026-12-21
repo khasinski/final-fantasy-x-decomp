@@ -10,7 +10,7 @@
 
 char *func_0011A330(u32 a);
 
-void func_0011BFE0(s32 a);
+void Sg_MemSetRtAddr(s32 a);
 
 #define MEM_DEBUG_NAME_TABLE ((char (*)[0x20])0x05FB0000)
 
@@ -28,7 +28,7 @@ void func_0011BA20(void)
     }
 }
 
-void func_0011BA60(void *p) {
+void Sg_MemClearStr(void *p) {
     R0Blk *hdr = (R0Blk *)p - 1;
     u32 w8;
 
@@ -41,7 +41,7 @@ void func_0011BA60(void *p) {
     }
 }
 
-char *func_0011BAB8(void *p)
+char *Sg_MemGetStr(void *p)
 {
     R0Blk *b = (R0Blk *)p - 1;
     u32 v;
@@ -68,7 +68,7 @@ extern char D_00569B70[];
 extern char D_00569BE8[];
 extern char D_00569C28[];
 
-void func_0011BB08(void *p, u8 *name, s32 line)
+void Sg_MemSetStr(void *p, u8 *name, s32 line)
 {
     char buf[0x30];
     char linebuf[0x10];
@@ -148,24 +148,24 @@ void Sg_MemSetCurrentAddr(void *a)
 
     if (a != 0) {
         __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
-        func_0011BFE0(ra_save);
+        Sg_MemSetRtAddr(ra_save);
         hdr->pc = D_00580910;
     }
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void func_0011BD70(u8 v)
+void Sg_MemSetCheck(u8 v)
 {
     D_00580914 = v;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void func_0011BD80(u8 v)
+void Sg_MemSetFast(u8 v)
 {
     D_00580915 = v;
 }
 
-void func_0011BD90(int id, u32 start, u32 end)
+void Sg_MemInit(int id, u32 start, u32 end)
 {
     R0Heap *h = &D_005808C8[id];
     MemBlk *first;
@@ -196,22 +196,22 @@ void func_0011BD90(int id, u32 start, u32 end)
 }
 
 /* DEBT(ORDER): heap flag clears retain the original scheduling order. */
-void func_0011BE48(void)
+void Sg_MemSetup(void)
 {
     D_005808C0 = 0;
     D_005808C8->flag01 = 0;
     D_005808C8[1].flag01 = 0;
-    func_0011BD70(1U);
-    func_0011BD80(0);
+    Sg_MemSetCheck(1U);
+    Sg_MemSetFast(0);
     if (ffx_debugmode != 0)
     {
-        func_0011BD90(0, 0xA00000, 0x01B00000);
-        func_0011BD90(1, 0x03000000, 0x05D00000);
+        Sg_MemInit(0, 0xA00000, 0x01B00000);
+        Sg_MemInit(1, 0x03000000, 0x05D00000);
         func_0011BA20();
     }
     else
     {
-        func_0011BD90(0, 0xA00000, 0x01B00000);
+        Sg_MemInit(0, 0xA00000, 0x01B00000);
     }
     Sg_MemSetMoveHeapStartAddr(D_005808C8->first);
 }
@@ -243,7 +243,7 @@ void func_0011BF40(s32 v)
     D_00307F58 = v;
 }
 
-void func_0011BF50(R0Heap *h)
+void Ch_MemRelinkBack(R0Heap *h)
 {
     R0Blk *b = (R0Blk *)h->first;
 
@@ -259,15 +259,15 @@ void func_0011BF50(R0Heap *h)
 
 void func_0011BFD0(void)
 {
-    func_0011BF50(&D_005808C8[0]);
+    Ch_MemRelinkBack(&D_005808C8[0]);
 }
 
-void func_0011BFE0(s32 a)
+void Sg_MemSetRtAddr(s32 a)
 {
     D_00580910 = ((a - 8) >> 2) & 0x7FFFFF;
 }
 
-int func_0011C000(R0Blk *b)
+int Sg_MemCheckMCB(R0Blk *b)
 {
     u32 flags = b->flags;
     R0Heap *h = &D_005808C8[(flags >> 27) & 3];
@@ -306,12 +306,12 @@ int Sg_MemCheckPtr(u8 *p)
     if ((s32)h->last < (s32)p) {
         return -20;
     }
-    return func_0011C000((R0Blk *)p - 1);
+    return Sg_MemCheckMCB((R0Blk *)p - 1);
 }
 
 void _Sg_MemCheckMCBerr(R0Blk *b)
 {
-    int v = func_0011C000(b);
+    int v = Sg_MemCheckMCB(b);
 
     if (v) {
         yiAssert(0, D_00569B78, D_00569B90, v);
@@ -324,7 +324,7 @@ void func_0011C140(R0Blk *blk, char *msg, int c) /* DEBT(TYPE): msg and c are pa
     _Sg_MemDump(&D_005808C8[(blk->flags >> 27) & 3]);
 }
 
-u16 func_0011C188(R0Blk *b)
+u16 Sg_MemGetSum(R0Blk *b)
 {
     int n = ((u32)b->end - (u32)b - sizeof(R0Blk)) >> 1;
     u16 *q = (u16 *)(b + 1);
@@ -344,7 +344,7 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
     if (heap->flag01 != 0 && blk != 0) {
         do {
             if (blk->chk) {
-                if (blk->sum != func_0011C188((R0Blk *)blk)) {
+                if (blk->sum != Sg_MemGetSum((R0Blk *)blk)) {
                     func_0011CB08((R0Blk *)blk, 0);
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&D_005808C8[blk->heap_id]);
@@ -353,7 +353,7 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
                 }
             }
             if (blk->end != 0) {
-                if (func_0011C000((R0Blk *)blk->end) != 0) {
+                if (Sg_MemCheckMCB((R0Blk *)blk->end) != 0) {
                     func_0011CB08((R0Blk *)blk, 0);
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&D_005808C8[blk->heap_id]);
@@ -366,7 +366,7 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
     }
 }
 
-void func_0011C328(s32 a, void *b, s32 c)
+void Sg_MemCheck(s32 a, void *b, s32 c)
 {
     Sg_MemCheckHeap(&D_005808C8[a], b, c);
 }
@@ -397,7 +397,7 @@ retry:
         name = D_00569B58;
     }
     if (h->b00 != 0) {
-        func_0011BF50(h);
+        Ch_MemRelinkBack(h);
     }
     aligned_sz = (size + 0xF) & 0xFFFFFFF0;
     if (from_tail != 0) {
@@ -591,7 +591,7 @@ s32 func_0011C6E0(s32 a, s32 b, s32 c, s32 d) {
         return c;
     }
     if (aligned_sz < cur_sz) {
-        func_0011C950((hdr->flags >> 27) & 3, (R0Blk *)((u8 *)hdr + (aligned_sz + 0x10)), hdr, end);
+        Sg_MemCreateFree((hdr->flags >> 27) & 3, (R0Blk *)((u8 *)hdr + (aligned_sz + 0x10)), hdr, end);
         return c;
     }
     new_ptr = Sg_MemGet(0, a, hdr->flags & 0xF, (s32)aligned_sz, 0);
@@ -607,11 +607,11 @@ void func_0011C7E8(u8 *p, int f)
 
     b->flags = (b->flags & ~0x4000000) | bit;
     if (f) {
-        ((MemBlk *)b)->sum = func_0011C188(b);
+        ((MemBlk *)b)->sum = Sg_MemGetSum(b);
     }
 }
 
-void func_0011C838(R0Blk *arg0)
+void Sg_MemSetFree(R0Blk *arg0)
 {
     MemBlk *b = (MemBlk *)arg0;
     R0Heap *h = &D_005808C8[b->heap_id];
@@ -629,7 +629,7 @@ void func_0011C838(R0Blk *arg0)
     h->b00 = 1;
 }
 
-R0Blk *func_0011C8B8(R0Blk *b)
+R0Blk *Sg_MemMergeFree(R0Blk *b)
 {
     if ((b->flags & 0xF) != 0) {
         return b;
@@ -644,7 +644,7 @@ R0Blk *func_0011C8B8(R0Blk *b)
     return b;
 }
 
-void func_0011C950(int idx, R0Blk *arg1, R0Blk *arg2, R0Blk *arg3)
+void Sg_MemCreateFree(int idx, R0Blk *arg1, R0Blk *arg2, R0Blk *arg3)
 {
     MemBlk *b = (MemBlk *)arg1;
     MemBlk *prev = (MemBlk *)arg2;
@@ -657,12 +657,12 @@ void func_0011C950(int idx, R0Blk *arg1, R0Blk *arg2, R0Blk *arg3)
     b->next = prev;
     prev->end = b;
     b->end->next = b;
-    func_0011C838(arg1);
-    func_0011C8B8(arg1);
+    Sg_MemSetFree(arg1);
+    Sg_MemMergeFree(arg1);
     h->b00 = 0;
 }
 
-s32 func_0011CA08(void *p)
+s32 Sg_MemIsFree(void *p)
 {
     R0Blk *h = (R0Blk *)p - 1;
 
@@ -683,12 +683,12 @@ void func_0011CA28(void *a, s32 kind)
         if ((blk->flags & 0xF) != kind && (blk->flags & 0xF) != 0xE && kind != -1) {
             func_0011C140(blk, D_00569C50, 0);
         }
-        func_0011BA60(a);
-        func_0011C838(blk);
+        Sg_MemClearStr(a);
+        Sg_MemSetFree(blk);
     }
 }
 
-void func_0011CAE0(s32 *p, s32 a)
+void Sg_MemDumpFile(s32 *p, s32 a)
 {
     if (ffx_debugmode != 0) {
         Sg_PcWrite(p, p[-4] - (s32)p, a);
@@ -700,7 +700,7 @@ void func_0011CB08(R0Blk *h, s32 idx) /* DEBT(TYPE): second argument is passed b
     s32 k = h->flags & 0xF;
 
     if (k != 0 && k != 0xF) {
-        func_0011BAB8(h + 1);
+        Sg_MemGetStr(h + 1);
     }
 }
 
@@ -711,7 +711,7 @@ void _Sg_MemDump(void *heap)
     int index;
 
     if (h->b00 != 0) {
-        func_0011BF50(h);
+        Ch_MemRelinkBack(h);
     }
     index = 0;
     if (block != 0) {
@@ -784,7 +784,7 @@ void *func_0011CC78(void *mem)
     if ((prev->flags & 0xF) == 0) {
         prev->end = hdr->end;
     } else {
-        func_0011C838(hdr);
+        Sg_MemSetFree(hdr);
     }
     return dst + 1;
 }
@@ -797,7 +797,7 @@ void *func_0011CD30(void *a, void *b)
 
     a = (u8 *)a + (((u8 *)ha->end - (u8 *)ha) - nb - 0x10);
     func_002EEFCC(a, hb, nb);
-    func_0011C838(hb);
+    Sg_MemSetFree(hb);
     ((R0Blk *)a)->end = ha->end;
     ha->end->next = (R0Blk *)a;
     ha->end = (R0Blk *)a;
@@ -815,7 +815,7 @@ void Sg_MemSetMoveHeapStartAddr(void *p)
 }
 
 /* Move into an earlier free block or grow into the preceding free space. */
-s32 func_0011CDE8(void **ptr, s32 *moved_bytes)
+s32 Sg_MemMoveWork(void **ptr, s32 *moved_bytes)
 {
     R0Blk *ne;
     void *orig = *ptr;
@@ -846,15 +846,15 @@ s32 func_0011CDE8(void **ptr, s32 *moved_bytes)
                     R0Blk *p1 = cur + 1;
                     *ptr = p1;
                 }
-                func_0011C838(blk);
+                Sg_MemSetFree(blk);
                 cur->next = prev_blk;
                 {
                     ne = (R0Blk *)((u8 *)cur + (data_sz + 0x10));
                     new_end = ne;
                 }
                 cur->end = new_end;
-                func_0011C950(0, new_end, cur, end_blk);
-                func_0011C8B8(blk);
+                Sg_MemCreateFree(0, new_end, cur, end_blk);
+                Sg_MemMergeFree(blk);
                 ret = (u8 *)*ptr - (u8 *)orig;
                 if (moved_bytes != 0) {
                     *moved_bytes += data_sz;
@@ -868,7 +868,7 @@ s32 func_0011CDE8(void **ptr, s32 *moved_bytes)
         return 0;
     }
     blk_sz = data_sz + 0x10;
-    cur = func_0011C8B8(blk->next);
+    cur = Sg_MemMergeFree(blk->next);
     end_blk = blk->end;
     prev_blk = cur->next;
     func_002EEFCC(cur, blk, blk_sz);
@@ -877,7 +877,7 @@ s32 func_0011CDE8(void **ptr, s32 *moved_bytes)
         *ptr = cur + 1;
         cur->next = prev_blk;
         cur->end = ne;
-        func_0011C950(0, ne, cur, end_blk);
+        Sg_MemCreateFree(0, ne, cur, end_blk);
     }
     ret = (u8 *)*ptr - (u8 *)orig;
     if (moved_bytes != 0) {
@@ -887,7 +887,7 @@ s32 func_0011CDE8(void **ptr, s32 *moved_bytes)
 }
 
 
-void func_0011CFB8(void *payload, int subKind)
+void Sg_MemSetType(void *payload, int subKind)
 {
     R0Blk *h = (R0Blk *)payload - 1;
 
@@ -901,13 +901,13 @@ void func_0011CFE0(void *p, s32 v)
     h->flags = ((s32)h->flags & ~0xF) | ((v + 1) & 0xF);
 }
 
-void *func_0011D008(s32 *tab)
+void *Sg_MemUsage(s32 *tab)
 {
     R0Blk *b = (R0Blk *)D_005808C8[0].first;
     s32 kind = 0;
     s32 i;
 
-    func_0011C328(0, D_00569C80, 0x42F);
+    Sg_MemCheck(0, D_00569C80, 0x42F);
     for (i = 8; i >= 0; i--) {
         tab[i] = 0;
     }
@@ -995,7 +995,7 @@ s32 Sg_MemGetMaxFree(s32 mode)
 void func_0011D228(void) {
 }
 
-void func_0011BB08(void *h, u8 *s, s32 v);
+void Sg_MemSetStr(void *h, u8 *s, s32 v);
 
 void *func_0011D230(s32 size, u32 align, s32 heap, u8 *name, s32 line)
 {
@@ -1006,7 +1006,7 @@ void *func_0011D230(s32 size, u32 align, s32 heap, u8 *name, s32 line)
     u32 rem;
 
     __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
-    func_0011BFE0(ra_save);
+    Sg_MemSetRtAddr(ra_save);
     heap1 = heap + 1;
     p = Sg_MemGet(0, 0, heap1, size, (char *)name);
     rem = (u32)p & mask;
@@ -1023,7 +1023,7 @@ void *func_0011D230(s32 size, u32 align, s32 heap, u8 *name, s32 line)
         func_002EF240(D_00569D18, p);
         func_002EF240(D_00569D28);
     }
-    func_0011BB08(p, name, line);
+    Sg_MemSetStr(p, name, line);
     return p;
 }
 
@@ -1034,10 +1034,10 @@ void *user_malloc(int size, int heap, const char *name, int line)
     void *p;
 
     __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
-    ((int (*)(s32))func_0011BFE0)(ra_save); /* implicit-int cross-TU call in original file */
+    ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, D_00569D30, name != 0 ? (char *)name : D_00569D38, line);
     p = Sg_MemGet(0, 0, heap + 1, size, buf);
-    func_0011BB08(p, (u8 *)name, line);
+    Sg_MemSetStr(p, (u8 *)name, line);
     return p;
 }
 
@@ -1050,9 +1050,9 @@ void *func_0011D420(s32 size, s32 align, u8 *name, s32 line)
         return 0;
     }
     __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
-    func_0011BFE0(ra_save);
+    Sg_MemSetRtAddr(ra_save);
     p = Sg_MemGet(0, 1, align + 1, size, 0);
-    func_0011BB08(p, name, line);
+    Sg_MemSetStr(p, name, line);
     return p;
 }
 
@@ -1063,10 +1063,10 @@ void *func_0011D4B8(s32 size, s32 heap, u8 *name, s32 line)
     void *p;
 
     __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
-    ((int (*)(s32))func_0011BFE0)(ra_save); /* implicit-int cross-TU call in original file */
+    ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, D_00569D30, name != 0 ? (char *)name : D_00569D38, line);
     p = Sg_MemGet(1, 0, heap + 1, size, buf);
-    func_0011BB08(p, name, line);
+    Sg_MemSetStr(p, name, line);
     return p;
 }
 

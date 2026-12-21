@@ -200,7 +200,7 @@ void func_002F8270(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.
 
 /* ---- event resource slots (c_298D80) ---- */
 void func_00120108(char *fmt, ...); /* debug print, also in t6.h */
-void func_00297520(int id);
+void opu_et_unit_free_by_id(int id);
 int func_001730F0(void);
 int func_00298330(int id, int v);
 extern int D_00373568[0x12];
@@ -212,7 +212,7 @@ extern char D_005752B0[];
 extern char D_005752C8[];
 
 /* ---- matrix helpers (c_2D3F30) ---- */
-void func_002D49E8(float (*m)[4]);  /* unit matrix */
+void Math_UnitMatrix(float (*m)[4]);  /* unit matrix */
 void func_002D4A68(float (*m)[4]);
 extern u16 D_00561F28[0x2000];      /* quarter sine table */
 
@@ -242,7 +242,7 @@ void func_002F8850(void);
 
 /* ---- memory card wrappers (c_2D8340) ---- */
 extern int D_0078BA54;          /* card change mask seen last time */
-int func_002D8A18(int a, int b, int c);
+int TkMcSync(int a, int b, int c);
 int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format);
 int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table);
 int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u32 flags);

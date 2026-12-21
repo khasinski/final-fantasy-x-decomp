@@ -94,7 +94,7 @@ typedef struct RcefBlur {
     s32 active;
 } RcefBlur;
 
-/* Resident rcef effect-runtime context at 0x00313CB0 (0x240 bytes, see func_0019FC00). */
+/* Resident rcef effect-runtime context at 0x00313CB0 (0x240 bytes, see rcefMainInit). */
 typedef struct RcefMainCtx {
     s32 state;              /* 0x000 */
     s32 eff_id;             /* 0x004 (D_00313CB4) */
@@ -116,9 +116,9 @@ typedef struct RcefMainCtx {
 
 extern RcefMainCtx D_00313CB0;
 
-void func_001A01B0(RcefMainCtx *ctx, const Vec4 *target, s32 duration);
-void func_001A01E0(RcefMainCtx *ctx, const Vec4 *from, const Vec4 *to, s32 duration);
-void func_001A0210(RcefMainCtx *ctx);
-void func_001A0308(RcefMainCtx *ctx);
+void rcefWorkSetFromVf00(RcefMainCtx *ctx, const Vec4 *target, s32 duration);
+void rcefWorkSet(RcefMainCtx *ctx, const Vec4 *from, const Vec4 *to, s32 duration);
+void rcefWorkSwap(RcefMainCtx *ctx);
+void rcefColorUpdate(RcefMainCtx *ctx);
 
 #endif

@@ -6,12 +6,12 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-void func_00190E38(R2Anim *a) {
+void rcbgAnimeInit(R2Anim *a) {
     func_002EF0D0(a, 0, sizeof(R2Anim));
     a->speed = 0x100;
 }
 
-void func_00190E70(R2Anim *a) {
+void rcbgLayerAnimeFini(R2Anim *a) {
     if (a->frames != 0) {
         func_0018FC10(a->frames);
         a->frames = 0;

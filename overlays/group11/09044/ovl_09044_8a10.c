@@ -45,7 +45,7 @@ void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
     u32 p2;
     u8 *buf;
 
-    buf = (u8 *)func_002B3888(0x100);
+    buf = (u8 *)op_spr_alloc(0x100);
     __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     dst = out->data;
     ent = list->ents;
@@ -56,7 +56,7 @@ void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
         verts = mesh + *(u32 *)(mesh + 8);
         cur = mesh + 0x20;
 
-        func_002B56D8(buf + 0x40, mtx_arg, ent->mtx);
+        op_mul_m(buf + 0x40, mtx_arg, ent->mtx);
         __asm__ volatile("lqc2 $vf8, 0x40(%0)\n"
                          "lqc2 $vf9, 0x50(%0)"
                          :
@@ -231,5 +231,5 @@ void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
     }
     out->count = total;
     func_002B7EA0(list, mtx_arg, out->v20, out->v30);
-    func_002B39C0(0x100);
+    op_spr_free(0x100);
 }

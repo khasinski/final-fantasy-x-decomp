@@ -30,7 +30,7 @@ int Native_5014_ChrSetShade(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    func_001103A8(c, v, n);
+    Ch_SetShade(c, v, n);
     return 0;
 }
 
@@ -215,7 +215,7 @@ int func_00151300(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_00110850(chr, v2, v1);
+    Ch_MotionSetMoves(chr, v2, v1);
     return 0;
 }
 
@@ -241,7 +241,7 @@ int Native_5026_ChrGetElemPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    func_00107428(c, bone, 0, &out);
+    Ch_ElemGetPos(c, bone, 0, &out);
     if (x.real != 0) {
         *x.real = out.x;
     }
@@ -287,7 +287,7 @@ int Native_5027_ChrElemPosOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     in.y = fy;
     in.z = fz;
     in.w = 1.0f;
-    func_00107428(c, bone, &in, &out);
+    Ch_ElemGetPos(c, bone, &in, &out);
     if (x.real != 0) {
         *x.real = out.x;
     }
@@ -308,7 +308,7 @@ float Native_5028_ChrSetChgRun(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0.0f;
     }
-    return func_00110888(c, v);
+    return Ch_MoveSetChgRun(c, v);
 }
 
 int func_00151670(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -319,7 +319,7 @@ int func_00151670(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    return func_001108B8(c, v);
+    return Ch_SetShadowMode(c, v);
 }
 
 int func_001516D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -350,9 +350,9 @@ int Native_502c_ChrAttachDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         return 0;
     }
     if (id != -1) {
-        func_00107210(c, AtelGetCharHandle(AtelGetBasicWork(id)), v);
+        Ch_BindToElemDirect(c, AtelGetCharHandle(AtelGetBasicWork(id)), v);
     } else {
-        func_00107210(c, 0, 0);
+        Ch_BindToElemDirect(c, 0, 0);
     }
     return 0;
 }
@@ -404,7 +404,7 @@ int Native_5030_ChrGetSoundId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00121AA0(chr);
+    return Ch_IdGetSound(chr);
 }
 
 int Native_5031_ChrSoundIdOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -415,7 +415,7 @@ int Native_5031_ChrSoundIdOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00121AA0(chr);
+    return Ch_IdGetSound(chr);
 }
 
 int func_001519B0(Actor *a)
@@ -425,7 +425,7 @@ int func_001519B0(Actor *a)
     if (!c) {
         return 0;
     }
-    func_00105320(c);
+    Ch_MotionCancel(c);
     return 0;
 }
 
@@ -438,7 +438,7 @@ int func_001519E0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    func_00110540(c, v, n);
+    Ch_SetTransparent(c, v, n);
     return 0;
 }
 
@@ -572,7 +572,7 @@ int Native_503b_ChrDisposeSystemMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_503c_ChrDisposeMgrp(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00104EE0(AtelPopStackInteger(a, ctx));
+    Ch_DisposeMGRP(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -643,13 +643,13 @@ int func_00151F68(Actor *actor, ScriptCtx *sc, int mode, int other)
     }
     switch (mode) {
     case 0:
-        func_00105670(c, v5, v4, v3, v2, v1);
+        Chr_PlayMotionMarks(c, v5, v4, v3, v2, v1);
         break;
     case 1:
-        func_00105500(c, v5, v4, v3, v2, v1);
+        Ch_MotionSetLow2(c, v5, v4, v3, v2, v1);
         break;
     case 2:
-        func_001055B0(c, v5, v4, v3, v2, v1);
+        Chr_PlayMotionInclEnd(c, v5, v4, v3, v2, v1);
         break;
     }
     return 0;

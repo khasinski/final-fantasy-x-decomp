@@ -80,7 +80,7 @@ s8 Sg_GetLRButtonMode(void)
     return D_0057F680;
 }
 
-void func_00116000(s32 v)
+void Sg_SetLRButtonMode(s32 v)
 {
     D_0057F680 = v & 0x1;
 }
@@ -90,12 +90,12 @@ void func_00116010(s8 v)
     D_0057F682 = v;
 }
 
-s8 func_00116020(void)
+s8 Sg_GetExecFrames(void)
 {
     return D_003038EC;
 }
 
-void func_00116030(s32 v)
+void Sg_SetExecFrames(s32 v)
 {
     if (v >= 100) {
         v = 99;
@@ -106,14 +106,14 @@ void func_00116030(s32 v)
     D_003038EC = v;
 }
 
-s8 func_00116058(void)
+s8 Sg_GetExecStep(void)
 {
     return D_0057F683;
 }
 
 s32 Sg_GetCurExecFrames(void)
 {
-    int a = func_00116058();
+    int a = Sg_GetExecStep();
 
     return (D_0057F681 ? D_0057F682 : D_003038EC) | a;
 }
@@ -179,7 +179,7 @@ check_neg:
     }
 }
 
-void func_00116280(s32 a, float v)
+void Sg_PlayerSetSpeed(s32 a, float v)
 {
     switch (a) {
     case 1:
@@ -221,21 +221,21 @@ void Sg_PlayerSetDirFix(int enabled, float degrees)
 
 void func_00116388(void)
 {
-    D_0057F664 = func_00119810();
+    D_0057F664 = Sg_CameraGetYaw();
     D_003038F0 = 0;
 }
 
-void func_001163B8(s8 v)
+void Sg_PlayerSetDiving(s8 v)
 {
     D_0057F6A0 = v;
 }
 
-void func_001163C8(float degrees)
+void Sg_PlayerSetControlAngle(float degrees)
 {
     float *out;
     float radians;
 
-    D_0057F664 = func_00119810();
+    D_0057F664 = Sg_CameraGetYaw();
     out = &D_003038F0;
     radians = player_direction_radians(degrees);
     *out = D_0057F670 + radians;
@@ -244,15 +244,15 @@ void func_001163C8(float degrees)
 void Sg_PlayerInitAll(void)
 {
     Sg_SetPlayer(0);
-    func_001163B8(1);
+    Sg_PlayerSetDiving(1);
 }
 
-void func_001164B0(void)
+void Sg_PlayerInitDefault(void)
 {
     Sg_PlayerInitAll();
-    func_00116280(1, 16.0f);
-    func_00116280(2, 34.0f);
-    func_00116280(0x12, 20.0f);
+    Sg_PlayerSetSpeed(1, 16.0f);
+    Sg_PlayerSetSpeed(2, 34.0f);
+    Sg_PlayerSetSpeed(0x12, 20.0f);
 }
 
 extern s32 D_0057F668;
@@ -408,7 +408,7 @@ void Sg_ControlPlayer(void)
             len = 0.0f;
         }
     }
-    if (func_00107B18(player) == 2 && (pad & 0x40) && D_0057F6A0 != 0) {
+    if (Ch_GetMotionType(player) == 2 && (pad & 0x40) && D_0057F6A0 != 0) {
         if (func_00110158(player) < 2.0) {
             func_00110160(player, 0.2f);
         }
@@ -430,7 +430,7 @@ void Sg_ControlPlayer(void)
             D_0057F668 = pad & 0xF000;
             if (D_0057F668 != 0) {
                 if (D_0057F668 != D_0057F66C) {
-                    D_0057F664 = func_00119810();
+                    D_0057F664 = Sg_CameraGetYaw();
                     D_0057F66C = D_0057F668;
                 }
             } else {
@@ -455,7 +455,7 @@ void Sg_ControlPlayer(void)
                 } else {
                     __asm__("" : : "m"(D_0057F674));
                 update_cam:
-                    D_0057F664 = func_00119810();
+                    D_0057F664 = Sg_CameraGetYaw();
                     D_0057F674 = D_0057F670;
                     if (moving) {
                         D_003038F0 = 0;
@@ -463,7 +463,7 @@ void Sg_ControlPlayer(void)
                 }
             }
         } else {
-            D_0057F664 = func_00119810();
+            D_0057F664 = Sg_CameraGetYaw();
             if (moving) {
                 D_003038F0 = fzero;
             }
@@ -472,7 +472,7 @@ void Sg_ControlPlayer(void)
     }
 after_cam:
     if (moving) {
-        if (func_00107B18(player) == 2) {
+        if (Ch_GetMotionType(player) == 2) {
             Ch_SetSp(player, (D_0057F690 * len) / 256.0);
         } else {
             u8 *base = (u8 *)&D_0057F688;
@@ -485,7 +485,7 @@ after_cam:
         {
             float ang = D_0057F670 - D_003038F0;
             ang -= (D_0057F698 ? D_0057F69C : D_0057F664);
-            func_00110308(player, -ang);
+            Ch_SetDir(player, -ang);
         }
     } else {
         D_003038F0 = 0.0f;

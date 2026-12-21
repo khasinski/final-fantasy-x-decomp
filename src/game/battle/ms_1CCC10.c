@@ -1,5 +1,5 @@
 /* tu_196 0x1ccc10-0x1ce8e0: low; ~Ms (config/tu_map.tsv) */
-#define func_001CE050 _hdr_func_001CE050
+#define MsEffectSetMotion _hdr_MsEffectSetMotion
 #include "common.h"
 #include "ffx/battle_excel.h"
 #include "ffx/battle_tables.h"
@@ -7,7 +7,7 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_core_ext.h"
-#undef func_001CE050
+#undef MsEffectSetMotion
 
 u32 MsGetEffID(int serial, int kind, int actorId) {
     BattleEffectKey effect;
@@ -19,18 +19,18 @@ u32 MsGetEffID(int serial, int kind, int actorId) {
     return value;
 }
 
-void func_001CCC30(void) {
+void MsEffectEnvInit(void) {
     D_0066261C = 0;
 }
 
-void func_001CCC40(void) {
+void MsEffectEnvFree(void) {
     if (D_0066261C != 0) {
         func_0011D590(D_0066261C, 5);
         D_0066261C = 0;
     }
 }
 
-void func_001CCC78(struct Oef2Hdr *a, int b) {
+void MsEffectWeaponInit(struct Oef2Hdr *a, int b) {
     MsGetChr(b)->f35 = 1;
     op_et_weapon_init(a, b);
 }
@@ -51,7 +51,7 @@ void func_001CCD10(CdReadRequest *req) {
     D_003193F8 = 0;
 }
 
-s32 func_001CCD38(s32 a, s32 b) {
+s32 MsEffectFileNumber(s32 a, s32 b) {
     s32 result = -1;
 
     if (a < 0x400) {
@@ -102,7 +102,7 @@ int MsEffectRead(int chr_id, int eff_id)
             }
             GetCD()->f10(0x11);
             chr->effectState = 1;
-            idx = func_001CCD38(eff_id, -1);
+            idx = MsEffectFileNumber(eff_id, -1);
             sz = GetCD()->f14(idx);
             if (D_003172F0.f30 != 0 || sz <= 0) {
                 chr->readPending = 0;
@@ -132,17 +132,17 @@ int MsCheckStartEffect(int id, int mask);
 int func_002D6730(void);
 int SndGetStreamState(void);
 int MsSystemMessageCheck(void);
-int func_001E3518(int id, BtlChr *c);
+int MsEffectLimitCheck(int id, BtlChr *c);
 int func_001CFBC8(int id);
 void Sg_FilterSub(int a, int b, int c, int d);
 void Sg_FilterReset(void);
-void func_001E0A40(int id, int a, int b);
+void MsWeaponRead(int id, int a, int b);
 void MsSetChrMoveFlagAll(int flag);
-int func_001CD480(int unused, BtlChr *c);
-void func_001CD538(int a, BtlChr *c);
-void func_001CD860(BtlChr *o);
-void func_001CD900(int id, BtlChr *c);
-void func_001CDB68(BtlChr *c, s32 target, s32 mode, s32 flag);
+int MsEffectMotionDone(int unused, BtlChr *c);
+void MsEffectBackToIdle(int a, BtlChr *c);
+void MsEffectCamRegist(BtlChr *o);
+void MsEffectReflect(int id, BtlChr *c);
+void MsEffectEnd(BtlChr *c, s32 target, s32 mode, s32 flag);
 
 void MsEffectStart(void)
 {
@@ -217,8 +217,8 @@ void MsEffectStart(void)
                     if (D_003172F0.f14 != 0 && D_003172F0.f15 == 1) {
                         break;
                     }
-                    c->effectState = func_001E3518(i, c);
-                    func_001CD860(c);
+                    c->effectState = MsEffectLimitCheck(i, c);
+                    MsEffectCamRegist(c);
                 }
             }
             if (c->effectState != 11) {
@@ -226,7 +226,7 @@ void MsEffectStart(void)
             }
         case 11:
             if (c->effectOverlay == 0) {
-                func_001CDB68(c, 0, c->fD3 != 0, 0);
+                MsEffectEnd(c, 0, c->fD3 != 0, 0);
                 c->effectState = 6;
             } else {
                 int eff_id;
@@ -243,7 +243,7 @@ void MsEffectStart(void)
                 FlushCache(0);
                 FlushCache(2);
                 fx->start(eff_id);
-                func_0011AB80(1);
+                Sg_EffectRoutineEnable(1);
             }
             break;
         case 12:
@@ -266,40 +266,40 @@ void MsEffectStart(void)
             }
             break;
         case 5:
-            func_001CD900(i, c);
+            MsEffectReflect(i, c);
             break;
         case 14:
             c->effectState = 0;
             MsEffectRead(i, D_003172F0.f201C);
             break;
         case 15:
-            if (func_001CD480(i, c) != 0) {
+            if (MsEffectMotionDone(i, c) != 0) {
                 c->effectState = 0;
-                func_001CD538(i, c);
+                MsEffectBackToIdle(i, c);
             }
             break;
         case 7:
         case 8:
-            if (func_001CD480(i, c) != 0) {
+            if (MsEffectMotionDone(i, c) != 0) {
                 if (c->effectState == 7) {
                     c->effectState = 0;
                     c->fC5 = 1;
                 } else {
                     c->effectState = 9;
                 }
-                func_001CD538(i, c);
+                MsEffectBackToIdle(i, c);
             }
             break;
         case 9:
             if (c->fC25 != 0) {
                 c->fC25--;
             } else if (c->fF2 == 0) {
-                func_001E0A40(i, c->fC24, (u16)c->fC26);
+                MsWeaponRead(i, c->fC24, (u16)c->fC26);
             }
             break;
         case 10:
             if (c->readPending == 0) {
-                func_001CDB68(c, 1, 1, 0);
+                MsEffectEnd(c, 1, 1, 0);
                 c->effectState = 6;
             }
             break;
@@ -307,7 +307,7 @@ void MsEffectStart(void)
     }
 }
 
-int func_001CD480(int unused, BtlChr *c) {
+int MsEffectMotionDone(int unused, BtlChr *c) {
     int r = 1;
     int id = c->fB0;
     if (c->f1C8 != 0 || c->fF6 != 0) {
@@ -319,7 +319,7 @@ int func_001CD480(int unused, BtlChr *c) {
     return r;
 }
 
-void func_001CD538(int a, BtlChr *c) {
+void MsEffectBackToIdle(int a, BtlChr *c) {
     u8 k;
     MsActionRequest(a, 0xFF, 7, 0, 2, 0);
     MsPopBtlPos(c);
@@ -420,16 +420,16 @@ void MsEffectFree(int id) {
     }
 }
 
-void func_001CD860(BtlChr *o) {
+void MsEffectCamRegist(BtlChr *o) {
     BattleEffectOverlay *p = o->effectOverlay;
     if (D_0066261C != 0) {
-        func_001B3278(D_0066261C);
+        MsAtelCamRegist(D_0066261C);
     } else if (p != 0 && p->script != 0) {
-        func_001B3278(p->script);
+        MsAtelCamRegist(p->script);
     }
 }
 
-void func_001CD8A0(int a, BtlChr *c) {
+void MsEffectCameraEnd2(int a, BtlChr *c) {
     if (c->effectOverlay != 0) {
         c->fABE = MsAtelRequestMagicCamera(0, a, c->currentCommandId, c->presentation.camera[1], c->presentation.cameraArg[1], 1, 1, 0, 0);
     }
@@ -439,7 +439,7 @@ void func_001CD8A0(int a, BtlChr *c) {
 int MsLimitTypeStatusCheck(int id, BtlChr *c, int tid, BtlChr *t, int a, int b);
 int MsStatusEffectReflect(int tid);
 
-void func_001CD900(int id, BtlChr *c) {
+void MsEffectReflect(int id, BtlChr *c) {
     if (c->fACD == 0) {
         BattleCommand *cmd = MsGetChrCommand(id);
         s32 mask = cmd->actions[cmd->actionIndex].result;
@@ -477,7 +477,7 @@ void func_001CD900(int id, BtlChr *c) {
                         cmd->reflectStep = 2;
                         c->fACD = 1;
                         if (c->deferEffectCamera == 0) {
-                            func_001CD8A0(id, c);
+                            MsEffectCameraEnd2(id, c);
                         }
                     }
                     break;
@@ -486,7 +486,7 @@ void func_001CD900(int id, BtlChr *c) {
             } else {
                 c->fACD = 1;
                 if (c->deferEffectCamera == 0) {
-                    func_001CD8A0(id, c);
+                    MsEffectCameraEnd2(id, c);
                 }
             }
         }
@@ -513,7 +513,7 @@ int MsEffectMotionLevel(int arg) {
     return r;
 }
 
-void func_001CDB68(BtlChr *c, s32 target, s32 mode, s32 flag)
+void MsEffectEnd(BtlChr *c, s32 target, s32 mode, s32 flag)
 {
     u8 id;
     u8 command;
@@ -533,14 +533,14 @@ void func_001CDB68(BtlChr *c, s32 target, s32 mode, s32 flag)
     {
         MsSetMotion((s32) id, 0x33, 1, target, 1, 0, 0);
     }
-    func_001CD900(id, c);
+    MsEffectReflect(id, c);
     if (c->fD3 == 0)
     {
         c->fD4 = 1;
     }
     if (c->deferEffectCamera != 0)
     {
-        func_001CD8A0(id, c);
+        MsEffectCameraEnd2(id, c);
     }
     MsRegSEfade((s32) id, (u32) c->fC36, 0x14);
 }
@@ -554,7 +554,7 @@ void MsEffectReady(int arg, int v) {
     case 2: {
         BtlChr *c = MsGetChr(id);
         if (c->effectState == 4) {
-            func_001CDB68(c, c->fD3 == 0, v, 0);
+            MsEffectEnd(c, c->fD3 == 0, v, 0);
             MsEffectCameraCall(effect.value, 0);
             c->effectState = 5;
         }
@@ -675,11 +675,11 @@ int MsGetEff2Chr(int xArg) {
     return x;
 }
 
-int func_001E1C70(int id, BtlChr *c, int b, int b0);
+int MsMotBinFrame(int id, BtlChr *c, int b, int b0);
 void Ch_MotionSetHokan(Chr *chr, int v);
 int Ch_GetSeqFrame(Chr *chr);
 
-int func_001CE050(int id, int b) {
+int MsEffectSetMotion(int id, int b) {
     int res = 0;
     BtlChr *c;
     Chr *chr;
@@ -709,7 +709,7 @@ int func_001CE050(int id, int b) {
             if ((c->flags & 0x80) == 0) {
                 Ch_MotionSetNextHokan(chr, 0);
             }
-            Ch_MotionSetHokan(chr, func_001E1C70(id, c, b, c->fB0));
+            Ch_MotionSetHokan(chr, MsMotBinFrame(id, c, b, c->fB0));
         }
         c->fB0 = b;
         res = Ch_GetSeqFrame(chr);
@@ -828,7 +828,7 @@ void MsResetAfterImage(BtlChr *p) {
     }
 }
 
-void func_001CE4F8(int arg) {
+void MsEffectSetMotionFlag(int arg) {
     u8 id = arg;
     BtlChr *c;
     if (MsBtlChrNumCheck(id)) {
@@ -874,7 +874,7 @@ int MsEventEffectRead(int a) {
             a = 0;
         }
         GetCD()->f10(0x11);
-        a = func_001CCD38(a, -1);
+        a = MsEffectFileNumber(a, -1);
         if (GetCD()->f14(a) > 0) {
             BattleEffectOverlay *addr = (BattleEffectOverlay *)0x01B00000;
             D_00662618 = 1;

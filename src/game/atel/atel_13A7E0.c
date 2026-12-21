@@ -22,7 +22,7 @@ int func_0013A810(AtelTextEntry *p, int i) {
     return entry->options;
 }
 
-char *func_0013A820(int idx, int mode, int which) {
+char *Msg_Get(int idx, int mode, int which) {
     EvGameState *g = AtelGetCurCtrlWork();
     void *t = which ? g->alternateMessages : g->messages;
 
@@ -34,16 +34,16 @@ char *func_0013A820(int idx, int mode, int which) {
     return t;
 }
 
-char *func_0013A8A0(int a) {
-    return func_0013A820(a, 0, 0);
+char *Msg_Text(int a) {
+    return Msg_Get(a, 0, 0);
 }
 
-char *func_0013A8C0(int a) {
-    return func_0013A820(a, 1, 0);
+char *Msg_TextAlt(int a) {
+    return Msg_Get(a, 1, 0);
 }
 
-char *func_0013A8E0(int a) {
-    return func_0013A820(a, 0, 1);
+char *Msg_Text1(int a) {
+    return Msg_Get(a, 0, 1);
 }
 
 int func_0013A900(int i, int unused) {

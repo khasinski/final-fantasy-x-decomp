@@ -10,16 +10,16 @@
 
 void TkMenuExecHddCopyTask(void)
 {
-    func_001660B0();
+    Thunk_hdd_ReadModuleFiles();
     D_00326FFC = 1;
 }
 
-void func_00250F90(void)
+void MenuHdd_Close(void)
 {
     SysIf *sys;
 
     D_00326FFC = 0;
-    sys = func_00241FC0();
+    sys = MenuMain_GetTask();
     if (sys != 0) {
         sys->fn(TkMenuExecHddCopyTask, 0, 0);
     }
@@ -27,12 +27,12 @@ void func_00250F90(void)
 
 void TkMenuCtrlHdd(Task *t)
 {
-    func_00220318();
+    TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
     switch (t->control.step) {
     case 0:
-        func_00250F90();
+        MenuHdd_Close();
         t->control.step = 1;
         break;
     case 1:
@@ -44,7 +44,7 @@ void TkMenuCtrlHdd(Task *t)
     }
 }
 
-/* DEBT(NAME): module guessed: event/command queue (func_00251360 posts a request, func_00251178 waits for the reply);
+/* DEBT(NAME): module guessed: event/command queue (func_00251360 posts a request, Sqs_CallRpc waits for the reply);
  * many tiny wrappers below only differ in the command id. No source file name found in the ELF strings. */
 
 void func_00251068(void) {
@@ -63,7 +63,7 @@ int func_00251080(void)
     return 1;
 }
 
-void func_00251088(int *p)
+void MenuHdd_WindowReset(int *p)
 {
     p[7] = 0;
 }

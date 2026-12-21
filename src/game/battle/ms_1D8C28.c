@@ -14,13 +14,13 @@ extern char D_0056F6B0[];
 extern s8 D_00317306;
 int yiDisposeAnimDObj(int a, int b);
 void yiSetRotTransDObj(int id, float *rot, float *tr);
-void func_0019D1E8(float x, float z);
+void Yn_SeaSetUvSpd(float x, float z);
 float MsNearRag(float a, float b);
-void func_001AC528(void *dst, void *src, float a);
-void func_001AC5E0(void *dst, void *src, float a);
-void func_001AC698(void *dst, void *src, float a);
-void func_001AC200(void *dst, void *mat, void *src);
-void func_001AC3D0(float *dst, float *a, float *b);
+void MsRotMatrixX(void *dst, void *src, float a);
+void MsRotMatrixY(void *dst, void *src, float a);
+void MsRotMatrixZ(void *dst, void *src, float a);
+void MsApplyMatrix(void *dst, void *mat, void *src);
+void MsAddPoint(float *dst, float *a, float *b);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 int MsGetNextCTB(BtlChr *c, int a, int b, int d);
@@ -29,7 +29,7 @@ void MsCheckLimitUp(int id, BtlChr *c);
 int MsCheckStatusAfterInput(void);
 int MsCheckStatusAfterAction(int id, BtlChr *c);
 void MsDefenseEndProcess(void);
-void func_001DAB90(float *rot, float unused);
+void MsSpecialChrMatrix(float *rot, float unused);
 
 
 int MsCheckCommandCue(int id, int sub)
@@ -46,7 +46,7 @@ int MsCheckCommandCue(int id, int sub)
     return 1;
 }
 
-int func_001D8C78(int id, int hi)
+int MsCheckCommandCue2(int id, int hi)
 {
     int n = D_003172F0.commandQueue.count;
     BattleCommand *p = D_003172F0.commandQueue.entries;
@@ -61,7 +61,7 @@ int func_001D8C78(int id, int hi)
     return 1;
 }
 
-int func_001D8CD0(int id) {
+int MsCheckCommandCueExe(int id) {
     BtlChr *c = MsGetChr(id);
     int i;
     GameState *g = &D_003172F0;
@@ -164,7 +164,7 @@ int MsInsertCommandCue(int id, u8 *p, int a, int b, int c, int d, int e)
     return 0;
 }
 
-BattleCommand *func_001D92A0(void)
+BattleCommand *MsGetCommandCue(void)
 {
     if (D_003172F0.commandQueue.count > 0) {
         return D_003172F0.commandQueue.entries;
@@ -242,7 +242,7 @@ BattleCommand *MsGetChrCommand2(int id)
     return 0;
 }
 
-int func_001D95C0(int id, int v) {
+int MsExeComandCue(int id, int v) {
     BattleCommandQueue *t = &D_00317690;
     int r = 0;
     if (t->count > 0) {
@@ -455,7 +455,7 @@ int MsCleanInputCue(int a, int b) {
     return sum;
 }
 
-int func_001D9D68(int id, int v) {
+int MsExeInputCue(int id, int v) {
     int r = 0;
     if (D_003174A0.id > 0) {
         BtlChr *c = MsGetChr(id);
@@ -470,7 +470,7 @@ int func_001D9D68(int id, int v) {
     return r;
 }
 
-int func_001D9DF0(int id) {
+int MsCheckTurnInputCue(int id) {
     int r = 0;
     if (D_003174A0.id > 0) {
         BtlChr *c = MsGetChr(id);
@@ -484,7 +484,7 @@ int func_001D9DF0(int id) {
     return r;
 }
 
-void func_001D9E70(int id) {
+void MsCheckInputCuePos(int id) {
     GameState *g = &D_003172F0;
     GsEnt8 *e = g->ent8;
     if (g->commandQueue.inputCount > 0) {
@@ -497,7 +497,7 @@ void func_001D9E70(int id) {
     }
 }
 
-s8 func_001D9ED0(void) {
+s8 MsBattleSpecialCameraKind(void) {
     if (D_003172F0.f1752 == 1 && (s8)D_003172F0.f17 == 0) {
         return D_003172F0.f16;
     }
@@ -521,7 +521,7 @@ void MsBattleSpecialCameraFree(void)
     }
 }
 
-void func_001D9F58(int mode)
+void MsBattleSpecialInit(int mode)
 {
     Blk662D28 *p;
     int i;
@@ -626,7 +626,7 @@ void MsBattleSpecial(void)
             pos0[1] = -60.0f;
             pos0[2] = 267.0f;
             Ch_OptposGet(ch, 0xE, v1);
-            func_0019D090((void *)handle, 1, v1);
+            Yn_PSimSetPos((void *)handle, 1, v1);
             Ch_GetPos(ch, &v1[0], &v1[1], &v1[2]);
             MsVectorRect2Polar(v1, 0, &ang, 0, 0);
             ang = MsNearRag(0.0f, ang);
@@ -712,9 +712,9 @@ void MsBattleSpecial(void)
         tr[1] = 0.0f;
         tr[2] = 0.0f;
         tr[3] = 1.0f;
-        func_0019D150(tr);
-        func_0019D0E8(&SP->f800);
-        func_0019D1E8(-func_002E89C0(SP->f804) * f23, -func_002E8648(SP->f804) * f23);
+        Yn_SeaSetPos(tr);
+        Yn_SeaSetAng(&SP->f800);
+        Yn_SeaSetUvSpd(-func_002E89C0(SP->f804) * f23, -func_002E8648(SP->f804) * f23);
         SP->f864 = (float)(SP->f864 - f23 * 0.03);
         rot[0] = MsNearRag(0.0f, SP->f864);
         rot[1] = 0.0f;
@@ -742,12 +742,12 @@ void MsBattleSpecial(void)
         tr[2] = -12.0f;
         tr[3] = 1.0f;
         func_002DD128(mat);
-        func_001AC5E0(mat, mat, -rot[1]);
-        func_001AC698(mat, mat, -rot[2]);
-        func_001AC528(mat, mat, -rot[0]);
-        func_001AC200(tr, mat, tr);
-        func_001AC3D0(tr, tr, pos0);
-        func_0019D090((void *)handle, 0, tr);
+        MsRotMatrixY(mat, mat, -rot[1]);
+        MsRotMatrixZ(mat, mat, -rot[2]);
+        MsRotMatrixX(mat, mat, -rot[0]);
+        MsApplyMatrix(tr, mat, tr);
+        MsAddPoint(tr, tr, pos0);
+        Yn_PSimSetPos((void *)handle, 0, tr);
         rot[0] = 0.0f;
         rot[1] = 3.1415927f;
         rot[2] = 0.0f;
@@ -759,38 +759,38 @@ void MsBattleSpecial(void)
         yiSetRotTransDObj(0x18, rot, tr);
         yiSetRotTransDObj(0x19, rot, tr);
         yiSetRotTransDObj(0x1A, rot, tr);
-        func_001DAB90(&SP->f800, 0.0f);
+        MsSpecialChrMatrix(&SP->f800, 0.0f);
         break;
     case 2:
         MsGetChr(0x14);
         ch = MsGetChrHandle(0x14);
         if (ch != 0) {
-            func_001DAB28(ch, 0xE, D_00662D28);
+            MsSpecialSeaMatrix(ch, 0xE, D_00662D28);
         }
-        func_0019D1E8(0.0f, 6.0f);
+        Yn_SeaSetUvSpd(0.0f, 6.0f);
         break;
     case 3:
         MsGetChr(0x14);
         ch = MsGetChrHandle(0x14);
         if (ch != 0) {
-            func_001DAB28(ch, 5, D_00662D28);
+            MsSpecialSeaMatrix(ch, 5, D_00662D28);
         }
-        func_0019D1E8(0.0f, 6.0f);
+        Yn_SeaSetUvSpd(0.0f, 6.0f);
         break;
     }
 }
 #undef SP
 
-void func_001DAB28(Chr *a, int b, Blk662D28 *work)
+void MsSpecialSeaMatrix(Chr *a, int b, Blk662D28 *work)
 {
-    func_001089E0(a, b, 0, work->mat7C0);
+    Ch_OptposGetMatrix(a, b, 0, work->mat7C0);
     func_001AC230(work->mat7C0, work->mat7C0);
     func_001AC230(work->mat7C0 + 4, work->mat7C0 + 4);
     func_001AC230(work->mat7C0 + 8, work->mat7C0 + 8);
-    func_0019D1B8(work->mat7C0);
+    Yn_SeaSetMatrix(work->mat7C0);
 }
 
-void func_001DAB90(float *rot, float unused)
+void MsSpecialChrMatrix(float *rot, float unused)
 {
     float pos[4];
     float tmp[16];
@@ -809,18 +809,18 @@ void func_001DAB90(float *rot, float unused)
             Ch_GetPos(ch, &pos[0], &pos[1], &pos[2]);
             m = D_00662D28->chrMatrix[i];
             func_002DD128(tmp);
-            func_001AC698(tmp, tmp, rot[2]);
-            func_001AC528(tmp, tmp, rot[0]);
-            func_001AC200(pos, tmp, pos);
+            MsRotMatrixZ(tmp, tmp, rot[2]);
+            MsRotMatrixX(tmp, tmp, rot[0]);
+            MsApplyMatrix(pos, tmp, pos);
             func_002DD128(m);
             m[0] = (float)(c->f60 * 0.01);
             m[5] = (float)(c->f64 * 0.01);
             m[10] = (float)(c->f68 * 0.01);
             func_001B6E48(i, &ang);
             ang += 1.5707964f;
-            func_001AC5E0(m, m, ang);
-            func_001AC698(m, m, rot[2]);
-            func_001AC528(m, m, rot[0]);
+            MsRotMatrixY(m, m, ang);
+            MsRotMatrixZ(m, m, rot[2]);
+            MsRotMatrixX(m, m, rot[0]);
             m[12] = pos[0];
             m[13] = pos[1];
             m[14] = pos[2];
@@ -837,20 +837,20 @@ void MsTransSpPos(int a, float *pos) {
         func_002DD128(mat);
         pos[1] -= D_00662D28->f844;
         if (a != 0) {
-            func_001AC528(mat, mat, -D_00662D28->f800);
-            func_001AC698(mat, mat, -D_00662D28->f808);
+            MsRotMatrixX(mat, mat, -D_00662D28->f800);
+            MsRotMatrixZ(mat, mat, -D_00662D28->f808);
         } else {
-            func_001AC698(mat, mat, D_00662D28->f808);
-            func_001AC528(mat, mat, D_00662D28->f800);
+            MsRotMatrixZ(mat, mat, D_00662D28->f808);
+            MsRotMatrixX(mat, mat, D_00662D28->f800);
         }
-        func_001AC200(pos, mat, pos);
+        MsApplyMatrix(pos, mat, pos);
         break;
     case 2:
     case 3:
         D_00662D28->mat7C0[12] = 0.0f;
         D_00662D28->mat7C0[13] = 0.0f;
         D_00662D28->mat7C0[14] = 0.0f;
-        func_001AC200(pos, D_00662D28->mat7C0, pos);
+        MsApplyMatrix(pos, D_00662D28->mat7C0, pos);
         break;
     }
 }
@@ -887,7 +887,7 @@ int MsCheckChrHitMotionAll(void)
     return 0;
 }
 
-int func_001DAF88(BtlChr *c, int mode) {
+int MsCheckSetMotion(BtlChr *c, int mode) {
     int r = 0;
     if (c->f1C8 == 0 && c->params.statusTurns[BTL_SLEEP] == 0) {
         s8 f;
@@ -909,9 +909,9 @@ int func_001DAF88(BtlChr *c, int mode) {
     return r;
 }
 
-void func_001DB008(int a, BtlChr *c)
+void MsStatusEndMotion(int a, BtlChr *c)
 {
-    if (func_001DAF88(c, 1)) {
+    if (MsCheckSetMotion(c, 1)) {
         c->fF3 = 1;
         MsSetMotion(a, 0x36, 1, 0, 1, 0, 0);
     }
@@ -933,7 +933,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
                     d->captureOnDeath = 0;
                     if ((d->params.statusFlags >> 1) & 1) {
                         d->actionSourceId = i;
-                        func_001C7DC0(i, d, val, val, 0, 1, d->fA9B != 0 ? 0x81 : 1);
+                        MsSubHP(i, d, val, val, 0, 1, d->fA9B != 0 ? 0x81 : 1);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
                         if (MsDamageCheckDeath(i, i, 0, 1) == 0) {
@@ -941,10 +941,10 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
                         }
                     } else {
                         val = -val;
-                        func_001C7DC0(i, d, val, val, 0, 1, 3);
+                        MsSubHP(i, d, val, val, 0, 1, 3);
                         MsSetChrWeak(i, -1);
                         MsCheckAutoStatus(i, d);
-                        if (func_001DAF88(d, 2) != 0) {
+                        if (MsCheckSetMotion(d, 2) != 0) {
                             MsDamageSetMotion(i, 2, 1);
                         }
                     }
@@ -967,18 +967,18 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
 
     if (((c->params.statusFlags2 >> 11) & 1) && !((c->params.autoStatus.flags2 >> 11) & 1)) {
         c->params.statusFlags2 &= ~0x800;
-        func_001DB008(id, c);
+        MsStatusEndMotion(id, c);
     }
     if (((c->params.statusFlags2 >> 12) & 1) && !((c->params.autoStatus.flags2 >> 12) & 1)) {
         c->params.statusFlags2 &= ~0x1000;
     }
     if (((c->params.statusFlags2 >> 13) & 1) && !((c->params.autoStatus.flags2 >> 13) & 1)) {
         c->params.statusFlags2 &= ~0x2000;
-        func_001DB008(id, c);
+        MsStatusEndMotion(id, c);
     }
     if (((c->params.statusFlags2 >> 6) & 1) && !((c->params.autoStatus.flags2 >> 6) & 1)) {
         c->params.statusFlags2 &= ~0x40;
-        func_001DB008(id, c);
+        MsStatusEndMotion(id, c);
     }
     if (((c->params.statusFlags2 >> 7) & 1) && !((c->params.autoStatus.flags2 >> 7) & 1)) {
         c->params.statusFlags2 &= ~0x80;
@@ -1037,7 +1037,7 @@ int MsCheckStatusAfterAction(int id, BtlChr *c)
             c->fF3 = 1;
             MsSetMotion(id, 0x1B, 1, 0, 1, 0, 0);
         } else if ((b1 != 0 && c->params.statusTurns[BTL_SILENCE] == 0) || (b2 != 0 && c->params.statusTurns[BTL_DARKNESS] == 0)) {
-            if (func_001DAF88(c, 0) != 0) {
+            if (MsCheckSetMotion(c, 0) != 0) {
                 MsDamageSetMotion(id, 2, 1);
             }
         }
@@ -1080,7 +1080,7 @@ void MsPoisonProcess(int id, BtlChr *c) {
         MsResetDirMove(c);
         c->fDC = 1;
         v = (u32)(c->params.maxHp * c->params.f27A) / 100;
-        func_001C7DC0(id, c, v, v, 0, 1, 0x82);
+        MsSubHP(id, c, v, v, 0, 1, 0x82);
         MsActionRequest(id, id, 8, 0, 1, 0);
         MsSetChrWeak(id, -1);
         MsCheckAutoStatus(id, c);
@@ -1092,7 +1092,7 @@ void MsPoisonProcess(int id, BtlChr *c) {
     D_003172F0.f2114 = -1;
 }
 
-void func_001AC258(float *dst, float *a, float *b, float t);
+void MsVectorNormal2(float *dst, float *a, float *b, float t);
 
 void MsDefenseStartProcess(void)
 {
@@ -1111,12 +1111,12 @@ void MsDefenseStartProcess(void)
                 MsGetChr(s0);
                 MsGetChrBtlPos(s2, pos2);
                 MsGetChrBtlPos(s0, pos0);
-                func_001AC258(posMid, pos2, pos0, (MsGetChrWidth(i) + MsGetChrWidth(s0)) + 5.0);
-                func_001AC3D0(c->positionOverride, pos0, posMid);
+                MsVectorNormal2(posMid, pos2, pos0, (MsGetChrWidth(i) + MsGetChrWidth(s0)) + 5.0);
+                MsAddPoint(c->positionOverride, pos0, posMid);
                 MsVectorRect2Polar(pos2, c->positionOverride, &c->f1D4[3], 0, 0);
                 MsSetDirThetaMode(c);
                 MsSetMotion(i, ((c->params.statusFlags2 >> 13) & 1) ? 0x3D : 0x3C, 0, 0, 1, 0, 0);
-                if (func_001DAF88(MsGetChr(s2), 0)) {
+                if (MsCheckSetMotion(MsGetChr(s2), 0)) {
                     MsSetMotion(s2, 0x34, 0, 0, 1, 0, 0);
                 }
             }
@@ -1165,7 +1165,7 @@ void MsDefensePosOff(BtlChr *c)
     MsSetDirThetaMode(c);
 }
 
-int func_001DBAF0(BtlChr *c)
+int MsCheckDefenseMotion(BtlChr *c)
 {
     if ((c->params.statusFlags2 >> 11 & 1) || (c->params.statusFlags2 >> 13 & 1) || (c->params.statusFlags2 >> 6 & 1)) {
         return 1;
@@ -1173,7 +1173,7 @@ int func_001DBAF0(BtlChr *c)
     return 0;
 }
 
-void func_001DBB30(BtlChr *c)
+void MsPaymentProcessStart(BtlChr *c)
 {
     MsSetMotion(c->params.f391, 0x4E, 1, 0, 1, 0, 0);
 }

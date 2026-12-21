@@ -12,33 +12,33 @@ u8 *TkMenuMainMes(int a0) { return MsMenuGetText(9, a0, MsGetSaveConfigHiragana(
 
 u8 *TkMenuMenu1Mes(int a0) { return MsMenuGetText(1, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249398(int a0) { return MsMenuGetText(2, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMenu2Mes(int a0) { return MsMenuGetText(2, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_002493D0(int a0) { return MsMenuGetText(3, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSaveMes(int a0) { return MsMenuGetText(3, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249408(int a0) { return MsMenuGetText(6, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuBuildMes(int a0) { return MsMenuGetText(6, a0, MsGetSaveConfigHiragana()); }
 
 u8 *TkMenuConfigMes(int a0) { return MsMenuGetText(7, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249478(int a0) { return MsMenuGetText(8, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuItemMes(int a0) { return MsMenuGetText(8, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_002494B0(int a0) { return MsMenuGetText(10, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuNameMes(int a0) { return MsMenuGetText(10, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_002494E8(int a0) { return MsMenuGetText(11, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuStatusMes(int a0) { return MsMenuGetText(11, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249520(int a0) { return MsMenuGetText(12, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSummonMes(int a0) { return MsMenuGetText(12, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249558(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuArmsMes(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()); }
 
 u8 *TkMenuMainHelp(int a0) { return MsMenuGetHelp(9, a0, MsGetSaveConfigHiragana()); }
 
 u8 *TkMenuMenu1Help(int a0) { return MsMenuGetHelp(1, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249600(int a0) { return MsMenuGetHelp(2, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuMenu2Help(int a0) { return MsMenuGetHelp(2, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249638(int a0) { return MsMenuGetHelp(3, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSaveHelp(int a0) { return MsMenuGetHelp(3, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249670(int a0) { return MsMenuGetHelp(6, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuBuildHelp(int a0) { return MsMenuGetHelp(6, a0, MsGetSaveConfigHiragana()); }
 
 u8 *TkMenuConfigHelp(int a0) {
     int v = MsGetSaveConfigHiragana();
@@ -49,17 +49,17 @@ u8 *TkMenuConfigHelp(int a0) {
     return MsMenuGetHelp(0xE, a0, v);
 }
 
-u8 *func_00249700(int a0) { return MsMenuGetHelp(8, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuItemHelp(int a0) { return MsMenuGetHelp(8, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249738(int a0) { return MsMenuGetHelp(10, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuNameHelp(int a0) { return MsMenuGetHelp(10, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_00249770(int a0) { return MsMenuGetHelp(11, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuStatusHelp(int a0) { return MsMenuGetHelp(11, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_002497A8(int a0) { return MsMenuGetHelp(12, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuSummonHelp(int a0) { return MsMenuGetHelp(12, a0, MsGetSaveConfigHiragana()); }
 
-u8 *func_002497E0(int a0) { return MsMenuGetHelp(5, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMenuArmsHelp(int a0) { return MsMenuGetHelp(5, a0, MsGetSaveConfigHiragana()); }
 
-u8 *TOMenuGetGetImportantHelp(int id) {
+u8 *TkMenuGetImportantHelp(int id) {
     u8 *pos;
     int sel = func_0013A398() != 0;
     KeyItemData *t = MsImportantPtr(id, &pos);
@@ -68,7 +68,7 @@ u8 *TOMenuGetGetImportantHelp(int id) {
     return pos;
 }
 
-u8 *func_00249878(int id) {
+u8 *TkMenuGetImportantName(int id) {
     u8 *pos;
     int sel = func_0013A398() != 0;
     KeyItemData *t = MsImportantPtr(id, &pos);
@@ -77,7 +77,7 @@ u8 *func_00249878(int id) {
     return pos;
 }
 
-u8 *func_002498D0(int id) {
+u8 *TkMenuGetCommandName(int id) {
     u8 *pos;
     int sel = func_0013A398() != 0;
     PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);

@@ -8,10 +8,10 @@
 
 /* Declarations for Gemini batch slice 1 (#26..#43). */
 
-/* ---- c_15E858 (func_0015F198, func_0015F1F8, func_0015F258, func_0015F2C8) ---- */
+/* ---- c_15E858 (TexAnim_LoadImage101, loadImage, GsSetFrameRegs, TexAnim_LoadImageRegs) ---- */
 #define G1_HW32_P(addr) ((u32 *volatile)(addr)) /* DEBT(FAKE): volatile pointer so gcc materializes the address and fills the jr delay slot */
 
-/* ---- c_160BA8 (func_00160C38, func_00161A20) ---- */
+/* ---- c_160BA8 (TexAnim_StartNew, tex_anim_no_set_new) ---- */
 typedef struct TexAnimKey {
     s16 duration;
     u8 imageIndex;
@@ -75,22 +75,22 @@ extern int D_0030DE30;
 extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
 void hd_file_read_th_main(void);
 
-/* ---- c_162DE0 (func_00162E00, func_001630B0, func_00163110, func_00163710) ---- */
+/* ---- c_162DE0 (cd_channel_clear, cd_file_size_bytes, cd_size_from_table, cd_CheckDisk) ---- */
 extern s32 D_0078E4B0;
 extern u8 D_0078F330[][0x80];
 extern u8 D_0030DE20[];
 int func_0015B850(void);
 int sceCdDiskReady(int a);
 s32 sceCdBreak(void);
-int func_001631F0(s32 a, s32 b, s32 c, void *d);
+int CdReadDirect(s32 a, s32 b, s32 c, void *d);
 
-/* ---- c_16BB88 (func_0016BC30) ---- */
+/* ---- c_16BB88 (HelpMem_Free) ---- */
 extern s32 D_00597A24;
 extern char D_0056C020[];
 extern char D_0056C140[];
 void yiAssert(int cont, char *file, char *fmt, ...);
 
-/* ---- c_171718 (func_00171898) ---- */
+/* ---- c_171718 (sa_task_run_in_group) ---- */
 extern s32 D_0057CB98;
 extern s32 D_0057CB9C; /* DEBT(TYPE): active SaTaskGroup address stored as a word alongside the scheduler state. */
 extern s32 D_0057CBA0;

@@ -8,7 +8,7 @@
 
 #include "vu0.h"
 
-void func_001A4FC8(RcfxForce *force, R2Obj1A44 *particles)
+void rcfxNailUpdate(RcfxForce *force, R2Obj1A44 *particles)
 {
     RcfxNail *nail = (RcfxNail *)force;
     s32 i;
@@ -34,7 +34,7 @@ void func_001A4FC8(RcfxForce *force, R2Obj1A44 *particles)
     nail->lastTime = particles->time;
 }
 
-void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles)
+void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
 {
     RcfxNail *nail = (RcfxNail *)force;
     Vec4 tmp0;
@@ -121,7 +121,7 @@ void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles)
 RcfxWind *rcfxWindNew(void) {
     RcfxWind *p = _rcAlloc(sizeof(*p), D_0056DE50, 0x15);
 
-    func_001A52B0(p);
+    rcfxWindInit(p);
     return p;
 }
 
@@ -129,13 +129,13 @@ void func_001A52A8(RcfxForce *p) {
     func_0018FC10(p);
 }
 
-void func_001A52B0(RcfxWind *o) {
+void rcfxWindInit(RcfxWind *o) {
     o->base.id = 0x30006;
     o->base.destroy = func_001A52A8;
     o->base.w8 = 0;
     o->base.wC = 0;
     o->base.reset = 0;
-    o->base.apply = func_001A5358;
+    o->base.apply = rcfxWindCalc;
     o->base.priority = 0;
     o->direction.x = 1.0f;
     o->direction.y = 0.0f;
@@ -152,7 +152,7 @@ void func_001A52B0(RcfxWind *o) {
     o->startValue = o->direction.y;
 }
 
-void rcfxWindCalc(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, float windInterval)
+void rcfxWindSet(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, float windInterval)
 {
     Vec4 *dst = &wind->direction;
     Vec4 *spread;

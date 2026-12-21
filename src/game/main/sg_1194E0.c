@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
 
-U0Vec *func_001194E0(U0Vec *out)
+U0Vec *Sg_GetLookVector(U0Vec *out)
 {
     D_00580480.x = D_00307ED0[0] - D_00307EC0[0];
     D_00580480.y = D_00307ED0[1] - D_00307EC0[1];
@@ -17,7 +17,7 @@ U0Vec *func_001194E0(U0Vec *out)
     return &D_00580480;
 }
 
-float *func_00119548(float *out)
+float *Sg_CameraGetPos(float *out)
 {
     if (out) {
         MsCameraGetPosNow(1, D_00307EC0);
@@ -28,7 +28,7 @@ float *func_00119548(float *out)
     return D_00307EC0;
 }
 
-float *func_001195B8(float *dst)
+float *Sg_CameraGetRef(float *dst)
 {
     if (dst) {
         dst[0] = D_00307ED0[0];
@@ -38,7 +38,7 @@ float *func_001195B8(float *dst)
     return D_00307ED0;
 }
 
-void func_001195E8(s32 x, s32 y)
+void Sg_SetScreenCenter(s32 x, s32 y)
 {
     D_0058046C = (float)(x - 0x100) + 2048.0f;
     D_00580470 = (float)(y - 0xD0) + 2048.0f;
@@ -110,9 +110,9 @@ void Sg_InitCamera(void)
     D_00580468 = D_00580464 = 50.0f;
 }
 
-float func_00119810(void)
+float Sg_CameraGetYaw(void)
 {
-    return func_001A9FB0();
+    return MsCameraGetYaw();
 }
 
 void func_00119830(s32 v)
@@ -257,7 +257,7 @@ void Sg_CameraSetPlayer(void)
     }
     p = Sg_GetPlayer();
     if (p != 0) {
-        func_00110560(p);
+        Ch_GetFieldMode(p);
     }
     D_00307ED0[1] -= 10.0f;
     D_00307ED0[0] += D_00307EE0[0];

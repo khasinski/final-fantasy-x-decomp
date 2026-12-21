@@ -9,7 +9,7 @@
 W3Pair *rcdtChunkNew(void) {
     W3Pair *p = _rcAlloc(8, D_0056DBA8, 0x11);
 
-    func_0019D4C0(p);
+    rcdtChunkInit(p);
     return p;
 }
 
@@ -19,7 +19,7 @@ void rcdtChunkDelete(W3Pair *p)
     func_0018FC10(p);
 }
 
-void func_0019D4C0(W3Pair *p)
+void rcdtChunkInit(W3Pair *p)
 {
     p->ptr = 0;
     p->size = 0;
@@ -33,7 +33,7 @@ void rcdtChunkFini(W3Pair *p)
     }
 }
 
-void func_0019D508(W3Pair *p, void *ptr, int size)
+void rcdtChunkSet(W3Pair *p, void *ptr, int size)
 {
     p->ptr = ptr;
     p->size = size;
@@ -62,14 +62,14 @@ int rcdtChunkLoadFromFile(W3Pair *p, char *file)
         if (buf != 0) {
             ok = 1;
             sceRead(fd, buf, size);
-            func_0019D508(p, buf, size);
+            rcdtChunkSet(p, buf, size);
         }
         sceClose(fd);
     }
     return ok;
 }
 
-u8 *func_0019D600(W3Pair *p)
+u8 *rcdtChunkGetBegin(W3Pair *p)
 {
     return p->ptr;
 }

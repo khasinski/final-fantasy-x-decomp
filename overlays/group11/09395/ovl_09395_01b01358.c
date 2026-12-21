@@ -19,7 +19,7 @@ void func_01B01358(void)
         D_01B00978 = D_01B009AC;
     }
     func_002DA610(0, 0);
-    func_002A7308((void *)D_01B00978, (struct Chr *)D_01B00788, 2, D_00303550);
+    op_mdc_all_make_delhide((void *)D_01B00978, (struct Chr *)D_01B00788, 2, D_00303550);
     D_01B0131C = D_01B01318 = 0;
     D_01B01324 = D_01B01320 = 0x1CCC8;
 }

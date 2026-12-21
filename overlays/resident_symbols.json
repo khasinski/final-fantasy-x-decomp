@@ -143,5 +143,5 @@
   "pppSetMatrix": "0x002675B0",
   "rcefGetChrHandle": "0x001A2AB0",
   "rcefMainKickPar": "0x0019FFD0",
-  "rcefMainProcRunAfter": "0x0019FDF0"
+  "rcefMainFini": "0x0019FDF0"
 }

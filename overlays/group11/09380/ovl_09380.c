@@ -92,7 +92,7 @@ int func_01B00680(int eff_id)
 
 int func_01B006F0(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainFini(&D_00313CB0);
     return 0;
 }
 

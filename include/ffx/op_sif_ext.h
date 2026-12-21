@@ -7,7 +7,7 @@
 #include "ffx/funcs.h"
 
 /* ---- #82 c_257810 ---- */
-int func_00257A08(int ch);
+int abmap_chr_node(int ch);
 
 /* ---- #83 c_25A8D0 ---- */
 u8 *func_001FE2F8(void *a, int b, int c, int d);
@@ -32,11 +32,11 @@ void op_et_encount_effect_on(int a, int b);
 /* ---- #91, #92 c_2D1D68 ---- */
 extern s8 D_00561F10[];
 extern char D_00575FF0[];
-int func_002D25F0(int a, int b, int c);
+int TkFindPadButton(int a, int b, int c);
 int TkGetControlerBindAnalogIndex(int a, int b, int c);
 
 /* ---- #93, #94, #95 c_2D6260 ---- */
-s32 *func_002D6818(s32 a, s32 b, s32 c);
+s32 *SndGetFootSepWork(s32 a, s32 b, s32 c);
 s32 func_002D64E0(int unused);
 void SndSetFootSep(s32 a, s32 b, s32 c, s32 d);
 

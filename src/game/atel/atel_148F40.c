@@ -6,11 +6,11 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/actor_resources.h"
 
-void func_00148F40(ScrBlobQ *p);
+void Atel_QueueSepLoads(ScrBlobQ *p);
 void func_001387F0(void);
 void func_00138800(int a, int b);
-int func_00138E90(ScrBlobQ *p);
-int func_00138ED8(ScrBlobQ *p, int i);
+int Atel_BinTableCount(ScrBlobQ *p);
+int Atel_BinTableEntryA(ScrBlobQ *p, int i);
 int func_001390C8(ScrBlobQ *p, int i);
 int func_00139120(ScrBlobQ *p, int i);
 int func_00145558(void);
@@ -19,9 +19,9 @@ int func_00139B30(int v);
 
 extern struct { int id; int flags; } D_0058E8F0[];
 
-void func_00148F40(ScrBlobQ *p)
+void Atel_QueueSepLoads(ScrBlobQ *p)
 {
-    int n = func_00138E90(p);
+    int n = Atel_BinTableCount(p);
     int i;
 
     func_001387F0();
@@ -34,7 +34,7 @@ void func_00148F40(ScrBlobQ *p)
             int j;
 
             for (j = 0; j < n; j++) {
-                if (func_00138ED8(p, j) == id) {
+                if (Atel_BinTableEntryA(p, j) == id) {
                     found = 1;
                     break;
                 }
@@ -56,11 +56,11 @@ int func_00149080(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int fl
     int *q;
 
     while (SndSyncTrans(0) != 0) {
-        func_002D3FF0(0);
+        TkSyncV(0);
         TkSndUpdate2();
     }
     if (idx < 0) {
-        func_00148F40(p);
+        Atel_QueueSepLoads(p);
     } else {
         flag = 1;
     }
@@ -109,7 +109,7 @@ void func_00149200(void)
     D_0030B8C4 = 0;
 }
 
-int func_00149210(int id, int flags)
+int Atel_AddSepLoad(int id, int flags)
 {
     int res = 1;
 
@@ -155,7 +155,7 @@ int AtelGetHyoukaMenuEnable(void) {
     if (func_002D6730() != 0 || func_0015A550() != 0) {
         enable = 0;
     }
-    if (func_0014AD18() == 1) {
+    if (AtelGetOverlayStatus() == 1) {
         enable = 0;
     }
     AtelSetCurrentCtrl(old);
@@ -222,7 +222,7 @@ void AtelGetActorEndPos(int id, float *px, float *py, float *pz)
     }
 }
 
-void func_001495A8(int id, float *px, float *py, float *pz)
+void Script_GetWorkerPos(int id, float *px, float *py, float *pz)
 {
     Actor *a = AtelGetBasicWork(id);
     ActorState *st = AtelGetPosWorkAdrs(a);
@@ -255,12 +255,12 @@ float func_00149678(void) {
     return v;
 }
 
-float func_001496F0(int i) {
+float AtelGetGuideMapAngEx(int i) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     float v;
 
     if ((D_0058E3D8->flags.u & 1) && D_0058E3D8->script != 0) {
-        v = func_00138FF0(D_0058E3D8->script, i);
+        v = Atel_GetBinHdrFloat(D_0058E3D8->script, i);
     } else {
         v = 0.0f;
     }
@@ -316,7 +316,7 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
                 }
             }
             out->flags = flags;
-            func_001495A8(a->id, &out->x, &out->y, &out->z);
+            Script_GetWorkerPos(a->id, &out->x, &out->y, &out->z);
             switch (a->hdr->type) {
             case 2:
             case 3:
@@ -341,7 +341,7 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
     return res;
 }
 
-int func_001499A8(int idx, GuideMapActorInfo *out)
+int AtelGetGideMapActorInfo(int idx, GuideMapActorInfo *out)
 {
     return AtelGetGuideMapActorInfo(idx, out);
 }
@@ -417,7 +417,7 @@ void AtelEventRegistFootInfo(ScrBlobQ *p) {
     registerFootBank(p, 3, 10, 11, 14, 15);
 }
 
-void func_00149E00(int on)
+void Atel_ShowWaterFps(int on)
 {
     int *p = D_0058E5A8;
     int i;
@@ -436,14 +436,14 @@ void func_00149E00(int on)
     }
 }
 
-void func_00149E88(ScrBlobQ *p, int on)
+void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
 {
     int i = 0;
-    int n = func_00138E90(p);
+    int n = Atel_BinTableCount(p);
 
     for (; i < n; i++) {
-        int id = func_00138ED8(p, i);
-        int flags = func_00138F30(p, i);
+        int id = Atel_BinTableEntryA(p, i);
+        int flags = Atel_BinTableEntryB(p, i);
 
         if (flags & 2) {
             int play = 0;
@@ -479,16 +479,16 @@ void func_00149E88(ScrBlobQ *p, int on)
     }
 }
 
-void func_0014A000(int v)
+void Atel_SetEventWaterFlag(int v)
 {
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
 
     if (v != r->effectMode) {
         r->effectMode = v;
         if (D_0058E3D8->script) {
-            func_00149E88(D_0058E3D8->script, v);
+            Atel_KickBGSepsOnFlag(D_0058E3D8->script, v);
         }
-        func_00149E00(v);
+        Atel_ShowWaterFps(v);
     }
 }
 
@@ -504,7 +504,7 @@ void AtelExecEventSound(void)
     u32 flags;
 
     table1 = AtelChangeCurrentCtrl(0);
-    func_00135F50();
+    AtelClearCameraMatrixFlag();
     flags = D_0058E3D8->flags.u;
     if ((flags & 1) && (D_0058E3D8->script != 0))
     {
@@ -518,7 +518,7 @@ void AtelExecEventSound(void)
                 {
                     record = &table->records[i];
                     record->work.param = &record->params;
-                    func_00135F60(&record->work, 0, context);
+                    Snd3dFootRequest(&record->work, 0, context);
                 }
             }
             flagsAfter = D_0058E3D8->flags.u;
@@ -530,17 +530,17 @@ void AtelExecEventSound(void)
             {
                 mode = func_00138BC8();
             }
-            func_0014A000(mode);
+            Atel_SetEventWaterFlag(mode);
         }
     }
     AtelSetCurrentCtrl(table1);
 }
 
-s32 func_0014A190(void)
+s32 AtelPushMember(void)
 {
     int member[3];
     int i;
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
     u8 prev = r->partyBackup.valid;
     u8 *dst;
     int *src;
@@ -574,7 +574,7 @@ s32 AtelPopMember(void)
     int member[3];
     int i;
     int sentinel;
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
     int prev = r->partyBackup.valid;
     u8 *src;
     int *dst;
@@ -612,7 +612,7 @@ s32 AtelPopMember(void)
 
 u8 func_0014A330(void)
 {
-    return func_00124828()->partyBackup.valid;
+    return TkGetSaveEventAddress()->partyBackup.valid;
 }
 
 s32 func_0014A350(s32 a, s32 b)
@@ -662,7 +662,7 @@ s32 AtelCheckEventEffectStart(s32 id)
     return r;
 }
 
-int func_0014A498(int id)
+int Atel_EffectEndPoll(int id)
 {
     int r = 0;
 
@@ -670,7 +670,7 @@ int func_0014A498(int id)
     case 0:
     case 6:
         r = 5;
-        func_0014AD08(4);
+        AtelSetOverlayStatus(4);
         break;
     case 1:
     case 3:
@@ -681,7 +681,7 @@ int func_0014A498(int id)
     return r;
 }
 
-int func_0014A500(int id)
+int Atel_EffectIdlePoll(int id)
 {
     int r = 0;
 
@@ -717,7 +717,7 @@ void AtelBindFp(Actor *a, int id, int target)
                     }
                     return;
                 case ATEL_BIND_DOBJ:
-                    func_00269D60(id, target);
+                    pppFpSetStickMapDObj(id, target);
                     return;
                 case ATEL_BIND_GROUP:
                     pppFpSetStickMap(id, target);
@@ -729,7 +729,7 @@ void AtelBindFp(Actor *a, int id, int target)
     }
 }
 
-void func_0014A650(Actor *a, int id, float x, float y, float z)
+void AtelBindFpPos(Actor *a, int id, float x, float y, float z)
 {
     float vec[4];
 
@@ -757,7 +757,7 @@ void func_0014A650(Actor *a, int id, float x, float y, float z)
     }
 }
 
-void func_0014A730(Actor *a, s32 id) {
+void AtelBindFpOff(Actor *a, s32 id) {
     s32 i;
 
     if (a->hdr->type == 1) {
@@ -765,7 +765,7 @@ void func_0014A730(Actor *a, s32 id) {
             for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
                 if (a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION) {
                     a->particles[i].idAndFlags = 0U;
-                    func_00269DA8(id);
+                    pppFpResetStick(id);
                 }
             }
             return;
@@ -773,7 +773,7 @@ void func_0014A730(Actor *a, s32 id) {
         for (i = 0; i < ATEL_PARTICLE_SLOTS; i++) {
             if ((a->particles[i].idAndFlags & ~ATEL_PARTICLE_HAS_POSITION) == id) {
                 a->particles[i].idAndFlags = 0U;
-                func_00269DA8(id);
+                pppFpResetStick(id);
             }
         }
     }
@@ -845,10 +845,10 @@ void func_0014A9D8(int id)
 {
     Actor *a = AtelGetBasicWork(id);
 
-    func_0013C9C8(a, a->slotIdx);
+    get_ptr32_func(a, a->slotIdx);
 }
 
-void func_0014AA00(void)
+void AtelAllClearEffectFlag(void)
 {
     D_0058E420 = 0;
 }
@@ -858,12 +858,12 @@ void AtelSetEffectFlag(int bit)
     D_0058E420 |= 1 << bit;
 }
 
-void func_0014AA30(int bit)
+void AtelClearEffectFlag(int bit)
 {
     D_0058E420 &= ~(1 << bit);
 }
 
-int func_0014AA50(int bit)
+int AtelGetEffectFlag(int bit)
 {
     return (D_0058E420 >> bit) & 1;
 }
@@ -912,16 +912,16 @@ void AtelEventPlayMusic(ScrBlobQ *script)
     }
 }
 
-u8 func_0014ABB0(void)
+u8 AtelGetAlbhedRikku(void)
 {
-    return func_00124828()->alternatePortrait;
+    return TkGetSaveEventAddress()->alternatePortrait;
 }
 
 void func_0014ABD0(int v)
 {
     SaveData *r;
 
-    r = func_00124828();
+    r = TkGetSaveEventAddress();
     if (v != 0) {
         v = 1;
     }
@@ -930,7 +930,7 @@ void func_0014ABD0(int v)
 
 u16 func_0014AC00(void)
 {
-    return func_00124828()->eventVars.fields.storyProgress;
+    return TkGetSaveEventAddress()->eventVars.fields.storyProgress;
 }
 
 int func_0014AC20(void)
@@ -961,7 +961,7 @@ void TkRefreshSoundMode(void)
     TkSetControlerActuatorMode();
 }
 
-int func_0014ACC0(int strict) {
+int Atel_CtrlRunning(int strict) {
     s32 flags = AtelGetCurCtrlWork()->flags.w;
     int r = (flags & 0x22) != 0;
 
@@ -971,19 +971,19 @@ int func_0014ACC0(int strict) {
     return r != 0;
 }
 
-void func_0014AD08(u8 v)
+void AtelSetOverlayStatus(u8 v)
 {
     D_0058E430 = v;
 }
 
-u8 func_0014AD18(void)
+u8 AtelGetOverlayStatus(void)
 {
     return D_0058E430;
 }
 
 int func_0014AD28(int a)
 {
-    func_0014AD08(1);
+    AtelSetOverlayStatus(1);
     return MsEventEffectRead(a);
 }
 
@@ -991,7 +991,7 @@ void func_0014AD58(int v)
 {
     SaveData *r;
 
-    r = func_00124828();
+    r = TkGetSaveEventAddress();
     if (v != 0) {
         v = 1;
     }
@@ -1000,10 +1000,10 @@ void func_0014AD58(int v)
 
 int func_0014AD88(void)
 {
-    return func_00124828()->waterBattleEffect;
+    return TkGetSaveEventAddress()->waterBattleEffect;
 }
 
-void func_0014ADA8(void)
+void AtelClearNotAuronPatchFlag(void)
 {
     D_0058E431 = 0;
 }
@@ -1013,7 +1013,7 @@ void func_0014ADB8(void)
     D_0058E431 = 1;
 }
 
-void func_0014ADC8(void)
+void AtelClearEffectParam(void)
 {
     int i;
 
@@ -1022,17 +1022,17 @@ void func_0014ADC8(void)
     }
 }
 
-void func_0014AE00(int idx, s32 v)
+void AtelSetEffectParam(int idx, s32 v)
 {
     D_0058E598[idx] = v;
 }
 
-s32 func_0014AE18(int idx)
+s32 AtelGetEffectParam(int idx)
 {
     return D_0058E598[idx];
 }
 
-void func_0014AE30(void)
+void AtelForceMusicAllStop(void)
 {
     int v1;
     s32 v2;
@@ -1052,7 +1052,7 @@ void func_0014AE98(void)
     opd_exit_from_ovl();
 }
 
-void func_0014AEA0(void)
+void AtelInitMotionRequest(void)
 {
     D_0058E414 = 0;
     D_0058E40C = -1;
@@ -1068,15 +1068,15 @@ void TkCh_Dispose(Chr *v)
 
 void func_0014AEF8(u16 v)
 {
-    func_00124828()->sphereMonitor = v;
+    TkGetSaveEventAddress()->sphereMonitor = v;
 }
 
 u16 func_0014AF20(void)
 {
-    return func_00124828()->sphereMonitor;
+    return TkGetSaveEventAddress()->sphereMonitor;
 }
 
-s32 func_0014AF40(s32 def)
+s32 Atel_GetBattleMapId(s32 def)
 {
     if (D_0030B8B8 >= 1) {
         def = D_0030B8B8;
@@ -1084,12 +1084,12 @@ s32 func_0014AF40(s32 def)
     return def;
 }
 
-s32 func_0014AF58(void)
+s32 Get_g_AtelForceBattleMapId(void)
 {
     return D_0030B8B8;
 }
 
-void func_0014AF68(s32 v)
+void AtelSetForceBattleMapId(s32 v)
 {
     D_0030B8B8 = v;
 }
@@ -1128,12 +1128,12 @@ void AtelSetShopRatio(s32 v)
     D_0058E41C = v;
 }
 
-s32 func_0014B0A0(void)
+s32 Get_g_AtelShopRatio(void)
 {
     return D_0058E41C;
 }
 
-void func_0014B0B0(Actor *actor, s32 index)
+void AtelBindElemOff(Actor *actor, s32 index)
 {
     int offset;
     Chr **base;
@@ -1160,7 +1160,7 @@ void func_0014B0B0(Actor *actor, s32 index)
     actor->attachmentMask &= ~(1 << index);
 }
 
-void func_0014B150(s32 a, s32 b, s32 c, s32 d)
+void AtelSetMCFPInWater(s32 a, s32 b, s32 c, s32 d)
 {
     D_0058E5A8[0] = a;
     D_0058E5A8[1] = b;
@@ -1174,7 +1174,7 @@ void AtelRegistAlbhedDic(s32 a, s32 b)
     D_0058D440 = b;
 }
 
-void func_0014B188(void)
+void AtelFlushAlbhedDic(void)
 {
     int mask, pending, i;
 

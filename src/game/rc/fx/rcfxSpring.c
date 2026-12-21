@@ -7,24 +7,24 @@
 #include "ffx/battle_fx_ext.h"
 #include "vu0.h"
 
-RcfxSpring *func_001A4A38(void) {
+RcfxSpring *rcfxSpringNew(void) {
     RcfxSpring *p = _rcAlloc(sizeof(*p), D_0056DE30, 0x13);
 
-    func_001A4AA0(p);
+    rcfxSpringInit(p);
     return p;
 }
 
-void func_001A4A78(RcfxForce *p) {
-    func_001A4B10((RcfxSpring *)p);
+void rcfxSpringDelete(RcfxForce *p) {
+    rcfxSpringFini((RcfxSpring *)p);
     func_0018FC10(p);
 }
 
-void func_001A4AA0(RcfxSpring *o) {
+void rcfxSpringInit(RcfxSpring *o) {
     o->base.w8 = 0;
     o->base.id = 0x30005;
-    o->base.destroy = func_001A4A78;
+    o->base.destroy = rcfxSpringDelete;
     o->base.reset = func_001A4BD0;
-    o->base.apply = func_001A4BD8;
+    o->base.apply = rcfxSpringCalc;
     o->base.wC = 0;
     o->base.priority = 0;
     o->count = 0;
@@ -34,7 +34,7 @@ void func_001A4AA0(RcfxSpring *o) {
     o->damp = 0.4f;
 }
 
-void func_001A4B10(RcfxSpring *o) {
+void rcfxSpringFini(RcfxSpring *o) {
     if (o->pairs != 0) {
         func_0018FC10(o->pairs);
         o->pairs = 0;
@@ -45,7 +45,7 @@ void func_001A4B10(RcfxSpring *o) {
     }
 }
 
-void func_001A4B60(RcfxSpring *o, s32 n) {
+void rcfxSpringSetCnt(RcfxSpring *o, s32 n) {
     o->count = n;
     o->pairs = _rcRealloc(o->pairs, n * sizeof(*o->pairs), D_0056DE30, 0x37);
     o->rest = _rcRealloc(o->rest, n * sizeof(*o->rest), D_0056DE30, 0x38);
@@ -55,7 +55,7 @@ void func_001A4BD0(RcfxForce *base, R2Obj1A44 *particles)
 {
 }
 
-void func_001A4BD8(RcfxForce *base, R2Obj1A44 *particles)
+void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
 {
     RcfxSpring *spring = (RcfxSpring *)base;
     Vec4 t0, t1, t2;

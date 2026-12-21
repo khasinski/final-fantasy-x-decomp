@@ -12,7 +12,7 @@ int SHARED_FN(void)
         void *p = D_01B00658;
         float v = SHARED_S2;
         __asm__("" :  :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        func_00110540(p, v, 0);
+        Ch_SetTransparent(p, v, 0);
     }
     SHARED_S4(SHARED_S2);
     if (SHARED_S2 == 0.0f) {

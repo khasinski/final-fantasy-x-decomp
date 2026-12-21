@@ -81,10 +81,10 @@ typedef struct V6Env {
 extern V6Env D_00703FA0;
 
 void func_00173828(float *x, float *y, float *z); /* as in t2.h */
-void func_00173888(int *v); /* as in t2.h */
+void yiGetFogColor(int *v); /* as in t2.h */
 
 void func_00262740(void);
-void func_00262360(void);
+void AbmapState_MovingToTarget(void);
 
 struct Chr;
 int Ch_CheckHandle(struct Chr *chr); /* as in r1.h */
@@ -94,16 +94,16 @@ void func_0027EE38(ScriptWork *base, struct U4WrapKey *k, T6_PrEnt *ctx);
 void func_0027EED0(void *base, struct U4WrapKey *k, T6_PrEnt *ctx);
 
 extern char D_00574CD8[]; /* "(op)\top_et_battle_effect_free( battle end )\n" */
-void func_00298D80(void);
+void opus_change_chrhd_battle_to_ffx(void);
 void op_et_battle_init(struct Oef2Hdr *h);
 
 extern T6_PrOps D_0036F210[];
 
-/* DEBT(NAME): words saved/restored around func_00294CD8 by func_002B19C8 */
+/* DEBT(NAME): words saved/restored around opu_main_host by opu_run_battle_host */
 extern u8 *D_003F3940;
 extern u8 *D_003F3944;
 extern u8 *D_003F3948;
-void func_00294CD8(int a, int b);
+void opu_main_host(int a, int b);
 
 int Ch_IdGetEffectTable(Chr *c);
 extern char D_005757F0[]; /* "(op)\topu_bind2\t\tno ground id(%d)\n" */
@@ -137,16 +137,16 @@ void op_unit_m_scale(void *m, float a);
 void *opus_local_get(ScriptThread *th, ScriptSub *sub);
 u16 *func_002A4AA0(ScriptThread *thread, u16 *op);
 
-void func_00270E40(float *v, float *d, int mode);
-void func_00270EE8(float *v, float *d, int mode);
+void KeVecAddRandom(float *v, float *d, int mode);
+void KeVecScaleRandom(float *v, float *d, int mode);
 struct T6_PObj;
 struct T6_PSysB;
 void func_00275F00(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
 void func_00276008(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, struct T6_PSysB *s);
 
-void func_00277298(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
-void func_002773A0(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, struct T6_PSysB *s);
-void func_00278000(PtEmitterB *e, PtOwnerB *o);
+void pppShapeCameraDisPosEmit(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
+void pppDrawShapeCameraDisPosRender(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, struct T6_PSysB *s);
+void pppShapeCameraDisPosStep(PtEmitterB *e, PtOwnerB *o);
 
 struct T6_PSysW;
 void func_002718A0(struct T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx);
@@ -157,7 +157,7 @@ void func_0027BA78(PtEmitter *e, PtOwner *o);
 void func_002725B8(PtEmitter *e, PtOwner *o);
 
 /* Resource color/visibility helpers used by op_et_astatus_effect_off. */
-void func_002A2558(Chr *, int, s32);
+void opus_chara_rgba_set(Chr *, int, s32);
 void opus_chara_status_rgb_set(Chr *, s32);
 extern s8 D_00575378;
 

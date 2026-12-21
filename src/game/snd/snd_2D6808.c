@@ -5,9 +5,9 @@
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 
-s32 *func_002D6818(s32 a, s32 b, s32 c);
+s32 *SndGetFootSepWork(s32 a, s32 b, s32 c);
 
-void func_002D6808(s32 v) {
+void TkSndSetFootKickStay(s32 v) {
     D_0078BA48 = v;
 }
 
@@ -28,7 +28,7 @@ extern s32 D_0078B948[16];
 extern s32 D_0078B988[16];
 extern s32 D_0078B9C8[16];
 
-s32 *func_002D6818(s32 a, s32 b, s32 c)
+s32 *SndGetFootSepWork(s32 a, s32 b, s32 c)
 {
     register s32 *base __asm__("$2");
 
@@ -83,7 +83,7 @@ s32 *func_002D6818(s32 a, s32 b, s32 c)
     }
 }
 
-void func_002D6A28(s32 unused)
+void SndClearFootSepWork(s32 unused)
 {
     int i, j, k;
     int limit;
@@ -102,7 +102,7 @@ void func_002D6A28(s32 unused)
         }
         for (j = 0; j < 16; j++) {
             for (k = 0; k <= limit; k++) {
-                s32 *p = func_002D6818(i, j, k);
+                s32 *p = SndGetFootSepWork(i, j, k);
 
                 if (*p) {
                     *p = 0;
@@ -113,7 +113,7 @@ void func_002D6A28(s32 unused)
 }
 
 void SndRemoveFootSepWork(void) {
-    func_002D6A28(1);
+    SndClearFootSepWork(1);
     D_0078BA28.cur = 0;
     D_0078BA30.cur = 0xFFFFFFFF;
     D_0078BA38.cur = 0xFFFFFFFF;
@@ -123,8 +123,8 @@ void SndRemoveFootSepWork(void) {
     D_0078BA50 = 0;
 }
 
-void func_002D6B88(void) {
-    func_002D6A28(0);
+void SndInitFootSepWork(void) {
+    SndClearFootSepWork(0);
     D_0078BA28.cur = 0;
     D_0078BA30.cur = 0xFFFFFFFF;
     D_0078BA38.cur = 0xFFFFFFFF;
@@ -147,21 +147,21 @@ void func_002D6C08(void) {
     D_0078BA40.cur = 0xFFFFFFFF;
 }
 
-void func_002D6C38(void) {
+void SndPushFootStatus(void) {
     D_0078BA28.pend = D_0078BA28.cur;
     D_0078BA30.pend = D_0078BA30.cur;
     D_0078BA38.pend = D_0078BA38.cur;
     D_0078BA40.pend = D_0078BA40.cur;
 }
 
-void func_002D6C80(void) {
+void SndPopFootStatus(void) {
     D_0078BA28.cur = D_0078BA28.pend;
     D_0078BA30.cur = D_0078BA30.pend;
     D_0078BA38.cur = D_0078BA38.pend;
     D_0078BA40.cur = D_0078BA40.pend;
 }
 
-void func_002D6CC8(s32 bit, s32 on) {
+void SndSetFoot3dStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
@@ -171,7 +171,7 @@ void func_002D6CC8(s32 bit, s32 on) {
     }
 }
 
-void func_002D6D00(s32 bit, s32 on) {
+void SndSetFootStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
@@ -181,23 +181,23 @@ void func_002D6D00(s32 bit, s32 on) {
     }
 }
 
-s32 func_002D6D38(void) {
+s32 SndGetFootMask(void) {
     return D_0078BA30.cur;
 }
 
-s32 func_002D6D48(void) {
+s32 SndGetFoot3dMask(void) {
     return D_0078BA28.cur;
 }
 
-s32 func_002D6D58(void) {
+s32 SndGetKinuMask(void) {
     return D_0078BA38.cur;
 }
 
-s32 func_002D6D68(void) {
+s32 SndGetEventMask(void) {
     return D_0078BA40.cur;
 }
 
-void func_002D6D78(s32 bit, s32 on) {
+void SndSetKinuStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
@@ -207,7 +207,7 @@ void func_002D6D78(s32 bit, s32 on) {
     }
 }
 
-void func_002D6DB0(s32 bit, s32 on) {
+void SndSetEventStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
@@ -218,10 +218,10 @@ void func_002D6DB0(s32 bit, s32 on) {
 }
 
 void SndSetFootSep(s32 a, s32 b, s32 c, s32 d) {
-    *func_002D6818(a, b, c) = d;
+    *SndGetFootSepWork(a, b, c) = d;
 }
 
-s32 func_002D6E10(u32 idx) {
+s32 SndKickFootEvent(u32 idx) {
     u32 *tbl = D_0078BA50;
 
     if (tbl == 0) {
@@ -233,8 +233,8 @@ s32 func_002D6E10(u32 idx) {
     return tbl[idx + 1];
 }
 
-extern int func_00135F50(void);
-extern void func_00135F60(Snd3dWork *a, int b, int c);
+extern int AtelClearCameraMatrixFlag(void);
+extern void Snd3dFootRequest(Snd3dWork *a, int b, int c);
 
 void func_002D6E48(s32 kind, s32 ch, s32 pan, s32 var)
 {
@@ -245,9 +245,9 @@ void func_002D6E48(s32 kind, s32 ch, s32 pan, s32 var)
     AtelSoundRecord *wk;
 
     if (kind == 0xFF) {
-        func_00135F50();
+        AtelClearCameraMatrixFlag();
         mask = D_0078BA40.cur;
-        sep = func_002D6E10(var);
+        sep = SndKickFootEvent(var);
     } else {
         if (ch >= 16) {
             return;
@@ -255,7 +255,7 @@ void func_002D6E48(s32 kind, s32 ch, s32 pan, s32 var)
         if (ch < 0) {
             return;
         }
-        func_00135F50();
+        AtelClearCameraMatrixFlag();
         switch (kind) {
         case 4:
             mask = D_0078BA38.cur;
@@ -311,7 +311,7 @@ void func_002D6E48(s32 kind, s32 ch, s32 pan, s32 var)
         if (D_0078BA48) {
             kind += 8;
         }
-        sep = *func_002D6818(kind, ch, pan);
+        sep = *SndGetFootSepWork(kind, ch, pan);
     }
 
     if (sep == 0) {
@@ -335,6 +335,6 @@ void func_002D6E48(s32 kind, s32 ch, s32 pan, s32 var)
         wk->params.flags = (wk->params.flags | 2) & ~1;
         D_0078BBA0 = 1;
         D_0078BBA1 = pan;
-        func_00135F60(&wk->work, 1, 0x100);
+        Snd3dFootRequest(&wk->work, 1, 0x100);
     }
 }

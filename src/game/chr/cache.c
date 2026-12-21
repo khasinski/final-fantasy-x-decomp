@@ -70,7 +70,7 @@ s32 Cache_OverFlow(void)
     return 1;
 }
 
-s32 func_00110E38(s32 kind, s32 id, s32 force)
+s32 Cache_Dispose(s32 kind, s32 id, s32 force)
 {
     int i;
     Handle *h;
@@ -101,7 +101,7 @@ void func_00110EB8(s32 kind, s32 force)
     }
 }
 
-void func_00110F48(void)
+void Cache_Clear(void)
 {
     s32 i;
 
@@ -115,7 +115,7 @@ void func_00110F48(void)
     func_00111AA0();
 }
 
-void func_00110FA8(void)
+void Cache_ClearFast(void)
 {
     s32 i;
     Handle *h;
@@ -129,7 +129,7 @@ void func_00110FA8(void)
     func_00111AA0();
 }
 
-int func_00111038(int a, int b)
+int Cache_ToTop(int a, int b)
 {
     s32 i, j;
     Handle *h;
@@ -150,7 +150,7 @@ int func_00111038(int a, int b)
     return 1;
 }
 
-void func_001110F0(void)
+void Cache_DisposeCheck(void)
 {
     s32 i;
     Handle *h;
@@ -163,7 +163,7 @@ void func_001110F0(void)
     }
 }
 
-void func_00111158(void)
+void Cache_ClearCheck(void)
 {
     s32 i;
     Handle *h;
@@ -195,7 +195,7 @@ s32 Cache_Exist(s32 a, s32 b)
     return 0;
 }
 
-void func_00111250(s32 a, s32 b, s32 v)
+void Cache_SetLock(s32 a, s32 b, s32 v)
 {
     s32 i;
     Handle *h;
@@ -273,18 +273,18 @@ s32 Cache_Use(int a, int b)
         h = D_0057F2C0[i];
         if (h->payload != 0 && h->w0 == b && h->b4 == a) {
             h->b5 = 1;
-            func_00111038(a, b);
+            Cache_ToTop(a, b);
             if (h->b4 == 1) {
-                func_0011CFB8(h->payload, 2);
+                Sg_MemSetType(h->payload, 2);
             } else if (h->b4 == 2) {
-                func_0011CFB8(h->payload, 3);
+                Sg_MemSetType(h->payload, 3);
             }
             return;
         }
     }
 }
 
-void func_00111500(s32 a, s32 b)
+void Cache_Unuse(s32 a, s32 b)
 {
     s32 i;
     Handle *h;
@@ -294,7 +294,7 @@ void func_00111500(s32 a, s32 b)
         if (h->payload != 0 && h->w0 == b && h->b4 == a) {
             h->b5 = 0;
             h->u8.w = (h->u8.w & ~0xF8) | 0x40;
-            func_0011CFB8(h->payload, 4);
+            Sg_MemSetType(h->payload, 4);
             return;
         }
     }
@@ -334,7 +334,7 @@ retry:
             h->b5 = 0;
             h->b6 = 0;
             h->b7 = 0;
-            func_0011CFB8(c, 4);
+            Sg_MemSetType(c, 4);
             return;
         }
     }
@@ -343,7 +343,7 @@ retry:
     }
 }
 
-void func_00111758(void)
+void Cache_Init(void)
 {
     s32 i;
     Handle *h;
@@ -424,7 +424,7 @@ s32 Cache_SweepBG(s32 flag)
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);
             } else if (h->b4 == 2) {
-                func_00106198(h->payload, old);
+                Ch_MgrpMove(h->payload, old);
             }
             return 1;
         }
@@ -440,7 +440,7 @@ s32 Cache_SweepBG(s32 flag)
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);
             } else if (h->b4 == 2) {
-                func_00106198(h->payload, old);
+                Ch_MgrpMove(h->payload, old);
             }
             return 1;
         }
@@ -457,19 +457,19 @@ void func_00111AA0(void)
 
 void func_00111AC0(void)
 {
-    func_00110F48();
+    Cache_Clear();
 }
 
 void func_00111AC8(void)
 {
-    func_00110FA8();
+    Cache_ClearFast();
 }
 
 int Sg_CacheDisposeChr(int v)
 {
-    func_00110E38(2, v, 1);
-    func_00110E38(2, v | 0x10000, 1);
-    func_00110E38(2, v | 0x20000, 1);
-    func_00110E38(2, v | 0x30000, 1);
-    return func_00110E38(1, v, 1);
+    Cache_Dispose(2, v, 1);
+    Cache_Dispose(2, v | 0x10000, 1);
+    Cache_Dispose(2, v | 0x20000, 1);
+    Cache_Dispose(2, v | 0x30000, 1);
+    return Cache_Dispose(1, v, 1);
 }

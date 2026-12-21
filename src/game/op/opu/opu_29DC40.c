@@ -233,7 +233,7 @@ u16 *opu_level(ScriptThread *th, u16 *pc)
     u16 val;
 
     if (!((s16)th->flags & 0x8000)) {
-        level = (u8)func_00110B78(owu_chr_hd[sub->characterId]);
+        level = (u8)Ch_EffectGetEffectLevel(owu_chr_hd[sub->characterId]);
     } else {
         func_002967E8(th, pc);
         sig = MsGetChrMotionSignal(sub->characterId);
@@ -337,7 +337,7 @@ static inline void opusClearXYZ(float *xyz)
 }
 
 
-u16 *func_0029E8F0(ScriptThread *th, u16 *pc)
+u16 *opu_vzero(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -420,10 +420,10 @@ u16 *opu_v_get(ScriptThread *th, u16 *pc)
     return pc + 3;
 }
 
-s32 func_002A06A0(int id, float *out);
+s32 opus_get_chr_pos(int id, float *out);
 s32 MsGetChrBtlPos(int id, float *out);
-/* DEBT(TYPE): the original call does not reload the live flag in a1 after func_002965F8. */
-int _opu_func_002966E8(int id) __asm__("func_002966E8");
+/* DEBT(TYPE): the original call does not reload the live flag in a1 after opus_cheight_get. */
+int _opu_opus_chara_center_check(int id) __asm__("opus_chara_center_check");
 
 u16 *opu_v_en(ScriptThread *th, u16 *pc)
 {
@@ -433,13 +433,13 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        func_002A06A0(sub->characterId, th->result.values[0]);
+        opus_get_chr_pos(sub->characterId, th->result.values[0]);
         func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x1000:
-        h = func_002965F8(sub->characterId, th->inBattle) * 0.5f;
-        func_002A06A0(sub->characterId, th->result.values[0]);
-        if (th->inBattle != 0 && MsGetChrFly(sub->characterId) == 0 && func_001ADA00() == 0) {
+        h = opus_cheight_get(sub->characterId, th->inBattle) * 0.5f;
+        opus_get_chr_pos(sub->characterId, th->result.values[0]);
+        if (th->inBattle != 0 && MsGetChrFly(sub->characterId) == 0 && MsBattleWater() == 0) {
             th->result.vectors[0].y -= h;
         }
         opus_get_bone_vertex(&th->result.vectors[1], owu_chr_hd[sub->characterId], 0x8003);
@@ -458,9 +458,9 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x4000:
-        func_002A06A0(sub->characterId, th->result.values[0]);
-        h = func_002965F8(sub->characterId, th->inBattle) * 0.5f;
-        if (_opu_func_002966E8(sub->characterId) != 0) {
+        opus_get_chr_pos(sub->characterId, th->result.values[0]);
+        h = opus_cheight_get(sub->characterId, th->inBattle) * 0.5f;
+        if (_opu_opus_chara_center_check(sub->characterId) != 0) {
             th->result.vectors[0].y += h;
         }
         func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
@@ -491,7 +491,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
 void _opu_opus_set_chr_dirf(int id, double dir) __asm__("opus_set_chr_dirf");
 void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
                float f13, float f14, float f15, float f16);
-int func_001B6C30(u8 id, float *pos);
+int MsSetChrPos2D(u8 id, float *pos);
 float MsGetChrBtlDir(int id);
 
 u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
@@ -510,7 +510,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x2000:
-        dir = func_002A0660(sub->params[0].xyz[1]);
+        dir = opus_normaldeg_to_ffxdeg(sub->params[0].xyz[1]);
         _opu_opus_set_chr_dirf(sub->characterId, func_002ED038(dir));
         pc += 1;
         break;
@@ -590,18 +590,18 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
     case 0xA000:
         func_002967E8(th, pc);
         pc += 1;
-        func_001B6C30(sub->characterId, sub->pos);
+        MsSetChrPos2D(sub->characterId, sub->pos);
         break;
     case 0xB000:
         func_002967E8(th, pc);
         pc += 1;
-        func_001D3480(e->key);
+        MsMotionSpeedResetChr(e->key);
         break;
     }
     return pc;
 }
 
-u16 *func_0029F208(ScriptThread *th, u16 *pc)
+u16 *opu_v_lerp(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     OpusPool *pool = &th->pool;
@@ -614,7 +614,7 @@ u16 *func_0029F208(ScriptThread *th, u16 *pc)
 }
 
 
-u16 *func_0029F2B8(ScriptThread *th, u16 *pc)
+u16 *opu_v_u2(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *s1;
@@ -700,7 +700,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
     u8 ofs2;
 
     func_002A06D0(sub->characterId, th->result.values[0]);
-    dir = func_002A0618(th->result.vectors[0].x);
+    dir = opus_ffxdeg_to_normaldeg(th->result.vectors[0].x);
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
         sub->params[0].xyz[1] = dir;
@@ -739,7 +739,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
         break;
     case 0x6000:
         func_002967E8(th, pc);
-        dir = func_002A0618(MsGetChrBtlDir(sub->characterId));
+        dir = opus_ffxdeg_to_normaldeg(MsGetChrBtlDir(sub->characterId));
         *OPUS_FLOAT_AT(sub, pc[1]) = dir;
         pc += 2;
         break;
@@ -748,7 +748,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
 }
 
 
-u16 *func_0029F5F8(ScriptThread *th, u16 *pc)
+u16 *opu_r_u(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
@@ -776,11 +776,11 @@ u16 *func_0029F5F8(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-extern void func_001AF2E8(void *);
+extern void MsGetMapCenter(void *);
 float func_00296640(int id, int in_battle);
 void op_unit_m(float *m);
 extern void op_rt_m_6(void *, void *, void *, void *, s32);
-void func_002B5880(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
+void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
 
 /* opu_v_etc mode 3 rotates an immediate displacement and adds it to
  * three destination fields. Both triples use signed byte offsets. */
@@ -801,7 +801,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
     case 0x0000:
         func_002967E8(th, pc);
         pc += 1;
-        func_001AF2E8(th);
+        MsGetMapCenter(th);
         sub->params[1].xyz[1] = th->result.vectors[0].y * 16.0f;
         sub->pos[1] = th->result.vectors[0].y;
         break;
@@ -810,7 +810,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             u8 *base = (u8 *)sub->params[0].xyz;
             float *dst;
             dst = (float *)(base + ((s16)pc[1] << 2));
-            y = func_002965F8(sub->characterId, th->inBattle);
+            y = opus_cheight_get(sub->characterId, th->inBattle);
             func_00296640(sub->characterId, th->inBattle);
             y *= (float)pc[2];
             y *= 0.0625f;
@@ -844,7 +844,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             th->result.vectors[2].x = (float)s0;
             th->result.vectors[2].y = (float)s1;
             th->result.vectors[2].z = (float)s2;
-            func_002B5880((Vec4 *)th->translation, (const Vec4 *)m40, &th->result.vectors[2]);
+            op_apply_m_w1((Vec4 *)th->translation, (const Vec4 *)m40, &th->result.vectors[2]);
             q0 = OPUS_FLOAT_AT(sub, cmd->destination[0]);
             q1 = OPUS_FLOAT_AT(sub, cmd->destination[1]);
             q2 = OPUS_FLOAT_AT(sub, cmd->destination[2]);
@@ -893,7 +893,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             u64 v;
             u32 w;
             func_002967E8(th, pc);
-            func_001AF2E8(th);
+            MsGetMapCenter(th);
             __asm__ volatile("lqc2     $vf31, 0(%1)\n"
                              "qmfc2.ni %0, $vf31"
                              : "=r"(v)
@@ -917,7 +917,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         {
             OpEffectStatus *eff = &owu_eff_status[sub->effectIndex];
             s32 n;
-            func_002A06A0(eff->targets[0], th->result.values[0]);
+            opus_get_chr_pos(eff->targets[0], th->result.values[0]);
             n = (s16)pc[1];
             y = (float)n;
             y *= 0.0625f;
@@ -932,7 +932,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_0029FAC0(ScriptThread *th, u16 *pc)
+u16 *opu_r_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u8 ofs;
@@ -1138,24 +1138,24 @@ u16 *func_002A0010(ScriptThread *th, u16 *pc)
         int idx;
         float *operands;
         op_unit_m(th->result.values[0]);
-        th->m80[0][0] = func_002B3DB0(4096.0f);
-        th->m80[0][1] = func_002B3DB0(4096.0f);
-        th->m80[0][2] = func_002B3DB0(4096.0f);
+        th->m80[0][0] = op_random(4096.0f);
+        th->m80[0][1] = op_random(4096.0f);
+        th->m80[0][2] = op_random(4096.0f);
         func_002B5348(th->result.values[0], th->result.values[0], th->m80, sub->params[1].xyz);
         idx = pc[1] & 0xF;
         operands = OPUS_FLOAT_AT(sub, offsetof(ScriptSub, params));
         MMI_SQ_ZERO(0x90, th);
         th->m80[1][2] = operands[idx];
         pc += 2;
-        func_002B5880((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->m80[1]);
+        op_apply_m_w1((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->m80[1]);
         func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
         break;
     }
     case 0x1000:
-        th->result.vectors[0].x = func_002B3DB0(sub->params[0].xyz[0]) + sub->params[1].xyz[0];
+        th->result.vectors[0].x = op_random(sub->params[0].xyz[0]) + sub->params[1].xyz[0];
         pc += 1;
-        th->result.vectors[0].y = func_002B3DB0(sub->params[0].xyz[1]) + sub->params[1].xyz[1];
-        th->result.vectors[0].z = func_002B3DB0(sub->params[0].xyz[2]) + sub->params[1].xyz[2];
+        th->result.vectors[0].y = op_random(sub->params[0].xyz[1]) + sub->params[1].xyz[1];
+        th->result.vectors[0].z = op_random(sub->params[0].xyz[2]) + sub->params[1].xyz[2];
         func_002B5978(sub->pos, th->result.values[0], 0.0625f);
         break;
     case 0x2000: {
@@ -1174,7 +1174,7 @@ u16 *func_002A0010(ScriptThread *th, u16 *pc)
             void *a1;
             a1 = th->result.values[0];
             ofs = pc[7];
-            func_002B6440(a0, a1, *OPUS_FLOAT_AT(sub, ofs));
+            op_rot_m_y_apply(a0, a1, *OPUS_FLOAT_AT(sub, ofs));
         }
         __asm__ volatile("lqc2     $vf31, 0x40(%1)\n"
                          "lqc2     $vf30, 0(%2)\n"
@@ -1212,7 +1212,7 @@ u16 *opu_length(ScriptThread *th, u16 *pc)
 
 void func_002B5318(Vec4 *dst, const Vec4 *src, const Vec4 *translation);
 void *opus_local_get(ScriptThread *th, ScriptSub *sub);
-void func_002B58B0(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
+void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 
 u16 *opu_v_2d(ScriptThread *th, u16 *pc)
 {
@@ -1224,11 +1224,11 @@ u16 *opu_v_2d(ScriptThread *th, u16 *pc)
         tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
         op_unit_m(th->m80[0]);
         func_002B5318((Vec4 *)th->m80, (const Vec4 *)th->m80, (const Vec4 *)tgt->pos);
-        func_002B56D8(th->m80, opus_local_get(th, tgt), th->m80);
-        func_002B56D8(th->mC0, th->m2C0, th->m80);
+        op_mul_m(th->m80, opus_local_get(th, tgt), th->m80);
+        op_mul_m(th->mC0, th->m2C0, th->m80);
         MMI_SQ_ZERO(0x0, th);
         pc += 2;
-        func_002B58B0((u_long128 *)th->result.words, (const Vec4 *)th->mC0, &th->result.vectors[0]);
+        op_rtp_w1((u_long128 *)th->result.words, (const Vec4 *)th->mC0, &th->result.vectors[0]);
         sub->pos[0] = (float)((projected[0] - 0x8000) >> 4) * sub->params[1].xyz[0] * 0.00390625f;
         sub->pos[1] = (float)((projected[1] - 0x8000) >> 4) * sub->params[1].xyz[0] * 0.00390625f;
     }
@@ -1248,7 +1248,7 @@ void opus_v_en_all(OpEffectStatus *e, float *out, int check_flag)
     x = y = z = 0.0f;
     for (i = 0; i < e->targetCount; i++) {
         if (check_flag == 0 || MsEffectGetTargetFlag(e->targets[i]) != 0) {
-            func_002A06A0(e->targets[i], out);
+            opus_get_chr_pos(e->targets[i], out);
             n++;
             x += out[0];
             y += out[1];
@@ -1273,7 +1273,7 @@ void opus_v_chara_all(float *out)
     x = y = z = 0.0f;
     list = MsGetBattleList(0x10, &cnt);
     for (i = 0; i < cnt; i++) {
-        func_002A06A0((s8)*list++, out);
+        opus_get_chr_pos((s8)*list++, out);
         n++;
         x += out[0];
         y += out[1];

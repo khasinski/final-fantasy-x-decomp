@@ -193,13 +193,13 @@ int func_01B00BF0(void)
     D_006A3BCC = D_01B003E0;
     if (func_0014AA50(0) != 0) {
         if (D_01B003B0 == 0) {
-            D_01B003FC = func_002B2E30(func_01B00630, 0, 0, 0);
+            D_01B003FC = op_func_before_wot_set(func_01B00630, 0, 0, 0);
             func_002B2C50(1);
             D_01B003B0++;
         }
     }
     if (func_0014AA50(1) != 0) {
-        func_002B2F20(D_01B003FC);
+        op_func_before_wot_free(D_01B003FC);
         func_002B2C50(0);
         func_01B01460(&D_01B00518);
         func_001CDDD8(D_01B003F8);

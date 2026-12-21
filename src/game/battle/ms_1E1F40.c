@@ -12,7 +12,7 @@ void MsSEP3Dinit(void) {
     MsStructClear(D_00663000, 0x200);
 }
 
-void func_001E1F58(int mode, int a, float *pos)
+void MsSEP3DPos(int mode, int a, float *pos)
 {
     int kind = mode & 0xFFFFFEFF;
 
@@ -32,7 +32,7 @@ void func_001E1F58(int mode, int a, float *pos)
     }
 }
 
-Q4Node *func_001E1FD0(int key) {
+Q4Node *MsSEP3DFind(int key) {
     Q4Node *r = 0;
     Q4Node *n;
     for (n = D_00662FF0; n != 0; n = n->next) {
@@ -91,7 +91,7 @@ int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
             if (mode == 0 && pos != 0) {
                 MMI_COPY_VEC_T0(found->pos, pos);
             } else {
-                func_001E1F58(mode, id, found->pos);
+                MsSEP3DPos(mode, id, found->pos);
             }
             if (mode & 0x100) {
                 found->b1 = mode;
@@ -136,7 +136,7 @@ int MsSEP3Dprocess(void) {
                         SndSepStop(h);
                     }
                 }
-                func_001E1F58(node->b1, node->b2, node->pos);
+                MsSEP3DPos(node->b1, node->b2, node->pos);
                 prev = &node->next;
                 r = op_3d_vol_pan_get(node->pos, scale, &out);
                 SndSepVolumeDirect(h, out);
@@ -152,7 +152,7 @@ int MsSEP3Dprocess(void) {
 int MsSEP3DfadeOut(u32 a, int val)
 {
     int r = 0;
-    Q4Node *m = func_001E1FD0(a);
+    Q4Node *m = MsSEP3DFind(a);
 
     if (m != 0 && m->h4 == 0) {
         m->h4 = val;

@@ -40,18 +40,18 @@ int Native_00aa_SetBattleStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int func_0012BD60(void) {
-    return func_001431C0();
+    return AtelGetBattleStatus();
 }
 
 int func_0012BD80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00143200(v);
+    Atel_SetSaveEvent13Bit1(v);
     return v;
 }
 
 int func_0012BDB8(void) {
-    return func_00143248();
+    return AtelGetBattleStatusSys();
 }
 
 int Native_00ac_SetSaveDicValue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -80,5 +80,5 @@ int Native_00af_SetBattleSceneGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_00b0_GetBattleSceneGroup(void) {
-    return func_00148870();
+    return AtelGetBattleSceneGroup();
 }

@@ -33,7 +33,7 @@ u8 *func_00157798(void)
     return D_0056B590;
 }
 
-void func_001577A8(void *a, void *b, int line)
+void movie_err(void *a, void *b, int line)
 {
     func_00157798();
     printf_write();
@@ -42,11 +42,11 @@ void func_001577A8(void *a, void *b, int line)
 
 void *func_001577D0(void)
 {
-    return func_002B3888(sizeof(MovWork));
+    return op_spr_alloc(sizeof(MovWork));
 }
 
 void func_001577F0(void) {
-    func_002B39C0(sizeof(MovWork));
+    op_spr_free(sizeof(MovWork));
 }
 
 s8 func_001577F8(void)
@@ -94,7 +94,7 @@ void func_001578B8(void)
     if (FFXIsDebug()) {
         func_206DC28();
     }
-    func_001608D0();
+    chr_texanim_init();
 }
 
 void func_00157938(void) {
@@ -159,7 +159,7 @@ void func_00157968(void)
             D_0030D418->enter.fn();
             func_001577F0();
             if (D_0058FE54->b5076D != 0) {
-                func_002545E0(D_0058FE54);
+                set_movie_matrix_sub(D_0058FE54);
                 D_0030D405 = 1;
             }
             func_0011A5A0(D_0030D400, 0);
@@ -430,7 +430,7 @@ void func_00158500(void) {
 void func_00158508(int bits)
 {
     if (D_0058FE50 == 0) {
-        func_001577A8(D_0056B5A8, D_0056B5C0, 0x31F);
+        movie_err(D_0056B5A8, D_0056B5C0, 0x31F);
     }
     D_0058FE54->w505C0 |= bits;
 }
@@ -438,7 +438,7 @@ void func_00158508(int bits)
 void func_00158568(int bits)
 {
     if (D_0058FE50 == 0) {
-        func_001577A8(D_0056B5A8, D_0056B5C0, 0x324);
+        movie_err(D_0056B5A8, D_0056B5C0, 0x324);
     }
     D_0058FE54->w505C0 &= ~bits;
 }
@@ -446,7 +446,7 @@ void func_00158568(int bits)
 void func_001585D0(void)
 {
     if (D_0058FE50 == 0) {
-        func_001577A8(D_0056B5A8, D_0056B5C0, 0x329);
+        movie_err(D_0056B5A8, D_0056B5C0, 0x329);
     }
     D_0058FE50 = 0;
     if (D_0058FE68 != 0) {
@@ -464,7 +464,7 @@ void func_00158660(void)
 {
     if (D_0030D404 != 0) {
         D_0030D404 = 0;
-        func_0020D468();
+        TOMovieMessageEnd();
     }
     if (D_0058FE54 != 0) {
         D_0058FE54->b5076D = 0;
@@ -544,7 +544,7 @@ int Native_b002_DebugPrint(void)
 
 int Native_b003_MovieGetFrame(void)
 {
-    if (!func_002D9868()) {
+    if (!FFXGetVideoMode()) {
         return D_0030D40C;
     }
     return D_0030D40C * 30 / 25;
@@ -556,7 +556,7 @@ int Native_b00f_DebugPrint(void) {
 
 int func_00158958(void)
 {
-    if (!func_002D9868()) {
+    if (!FFXGetVideoMode()) {
         return D_0030D40C;
     }
     return D_0030D40C * 30 / 25;
@@ -597,8 +597,8 @@ void Native_b004_MovieClose(void) {
 
 extern s8 D_0030D407;
 extern char D_0056B5D0[];
-int func_0015C9B0(void *p);
-int func_0015C968(void *p);
+int syncStrCheck(void *p);
+int syncStrCheckPC_HDD(void *p);
 void func_206C630(int a);
 int func_002E1D20(void);
 int func_002D64E0(int a);
@@ -610,10 +610,10 @@ int Native_b004_MovieClose_Poll(void)
     switch (D_0030D410) {
     case 1:
         if (D_0058FE50 == 0) {
-            func_001577A8(D_0056B5A8, D_0056B5C0, 0x448);
+            movie_err(D_0056B5A8, D_0056B5C0, 0x448);
         }
         if (D_0030D3EC == 0) {
-            func_001577A8(D_0056B5D0, D_0056B5C0, 0x449);
+            movie_err(D_0056B5D0, D_0056B5C0, 0x449);
         }
         D_0058FE54->b50772 = 0;
         switch (D_0030D407) {
@@ -638,7 +638,7 @@ int Native_b004_MovieClose_Poll(void)
                 D_0030D407 = 3;
                 /* fallthrough */
             case 3:
-                if (func_0015C9B0(D_0058FE54) != 0) {
+                if (syncStrCheck(D_0058FE54) != 0) {
                     break;
                 }
                 ((int (*)(int))func_206C630)(D_0058FE54->w50544);
@@ -646,7 +646,7 @@ int Native_b004_MovieClose_Poll(void)
                 goto step40; /* DEBT(GOTO): structured if/loop likely original */
             case 10:
             }
-            if (func_0015C968(D_0058FE54) != 0) {
+            if (syncStrCheckPC_HDD(D_0058FE54) != 0) {
                 break;
             }
             ((int (*)(int))func_206C630)(D_0058FE54->w50544);
@@ -660,7 +660,7 @@ int Native_b004_MovieClose_Poll(void)
             D_0030D407 = 35;
             /* fallthrough */
         case 35:
-            if (func_0015C9B0(D_0058FE54) != 0) {
+            if (syncStrCheck(D_0058FE54) != 0) {
                 break;
             }
         set40:
@@ -831,15 +831,15 @@ void func_00159148(char *a0, char *a1, int arg2)
     {
         register int d50 __asm__("$2") = D_0058FE50; /* DEBT(REG): test the existing playback allocation in v0 before initialization. */
         if (d50 != 0) {
-            func_001577A8(D_0056B778, D_0056B5C0, 0x564);
+            movie_err(D_0056B778, D_0056B5C0, 0x564);
         }
     }
     new_var2 = 0x15;
     if (D_0078E498.mode != 0) {
-        func_001577A8(D_0056B790, D_0056B5C0, 0x565);
+        movie_err(D_0056B790, D_0056B5C0, 0x565);
     }
     if (_mov_D_0030D3E8 != 0) {
-        func_001577A8(D_0056B7B0, D_0056B5C0, 0x566);
+        movie_err(D_0056B7B0, D_0056B5C0, 0x566);
     }
     D_0030D405 = 0;
     D_0030D407 = 0;
@@ -908,13 +908,13 @@ int Native_b008_DebugPrint_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     cd = GetCD();
     __asm__("" : "+r"(p), "+r"(cd)); /* DEBT(ORDER): separate the flags base from the path base before GetCD. */
     if (D_0058FE50 != 0) {
-        func_001577A8(D_0056B778, D_0056B5C0, 0x5A0);
+        movie_err(D_0056B778, D_0056B5C0, 0x5A0);
     }
     if (cd->mode != 0) {
-        func_001577A8(D_0056B7C0, D_0056B5C0, 0x5A1);
+        movie_err(D_0056B7C0, D_0056B5C0, 0x5A1);
     }
     if (_mov_D_0030D3E8 != 0) {
-        func_001577A8(D_0056B7B0, D_0056B5C0, 0x5A2);
+        movie_err(D_0056B7B0, D_0056B5C0, 0x5A2);
     }
     D_0030D405 = 0;
     D_0030D407 = 0;
@@ -932,12 +932,12 @@ int Native_b008_DebugPrint_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     str = op->movie.path;
     flags = p->movie.flags;
     if (str == 0) {
-        func_001577A8(D_0056B7E0, D_0056B5C0, 0x5BC);
+        movie_err(D_0056B7E0, D_0056B5C0, 0x5BC);
     }
     {
         register s16 (*f10)(int) __asm__("$2"); /* DEBT(REG): keep the indirect CD call target in v0. */
         if (str[0] == 0) {
-            func_001577A8(D_0056B7F0, D_0056B5C0, 0x5BD);
+            movie_err(D_0056B7F0, D_0056B5C0, 0x5BD);
             f10 = cd->f10;
         } else {
             f10 = cd->f10;
@@ -1020,10 +1020,10 @@ void func_001596C8(int a0, int a1)
     SysVt *cd;
 
     if (D_0058FE50 != 0) {
-        func_001577A8(D_0056B778, D_0056B5C0, 0x5FF);
+        movie_err(D_0056B778, D_0056B5C0, 0x5FF);
     }
     if (_mov_D_0030D3E8 != 0) {
-        func_001577A8(D_0056B7B0, D_0056B5C0, 0x601);
+        movie_err(D_0056B7B0, D_0056B5C0, 0x601);
     }
     D_0030D405 = 0;
     D_0030D407 = 0;
@@ -1170,7 +1170,7 @@ void func_00159CE8(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaTaskGrou
     MovieWork *p;
 
     if (_mov_D_0030D3E8 != 0) {
-        func_001577A8(D_0056B7B0, D_0056B5C0, 0x6CC);
+        movie_err(D_0056B7B0, D_0056B5C0, 0x6CC);
     }
     _mov_D_0030D3E8 = 1;
     D_0030D418 = sa_task_init2(1, group, 0);
@@ -1235,7 +1235,7 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     flags = AtelPopStackInteger(a0, a2);
     id = AtelPopStackInteger(a0, a2);
     if (_mov_D_0030D3E8 != 0) {
-        func_001577A8(D_0056B7B0, D_0056B5C0, 0x773);
+        movie_err(D_0056B7B0, D_0056B5C0, 0x773);
     }
     one = 1;
     _mov_D_0030D3E8 = one;

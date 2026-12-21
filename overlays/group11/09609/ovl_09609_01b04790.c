@@ -48,5 +48,5 @@ void func_01B04790(void) {
     blk->count = n;
     blk->completed = 0;
     func_01B069F0();
-    func_00110540(func_01B06880(), 0.0f, 1);
+    Ch_SetTransparent(func_01B06880(), 0.0f, 1);
 }

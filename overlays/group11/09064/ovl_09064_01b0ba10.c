@@ -64,7 +64,7 @@ s32 ovl_09064_01b0ba10(void)
     }
 
     if (D_01B00344 == 0) {
-        D_01B00460 = func_002B2E30(D_01B0AFF8, 0, 0, 0);
+        D_01B00460 = op_func_before_wot_set(D_01B0AFF8, 0, 0, 0);
         func_002B2C50(1);
 
         for (i = 0; i < D_01B00468; i++) {

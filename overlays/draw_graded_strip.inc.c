@@ -239,7 +239,7 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     float opacity, width;
 
     if (e->stripOpacity <= 0.0f) {
-        func_002B2F18(e->gradedCallbackId);
+        op_func_after_ot3d_free(e->gradedCallbackId);
         return;
     }
     q.ring = &e->trail->ring;

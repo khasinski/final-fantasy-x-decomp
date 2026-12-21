@@ -7,7 +7,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/battle_menu_ext.h"
 
-MenuSceneBank *func_0020EC90(int a)
+MenuSceneBank *TkMenuGetSceneDataAdrs(int a)
 {
     return D_00690268[a];
 }
@@ -17,12 +17,12 @@ void TkMenuSetSceneDataAdrs(int i, void *e)
     D_00690268[i] = e;
 }
 
-MenuScene *func_0020ECC0(int a, int idx)
+MenuScene *TkMenuGetSceneRecord(int a, int idx)
 {
     MenuSceneBank *base;
 
     if (idx != 0) {
-        base = func_0020EC90(a);
+        base = TkMenuGetSceneDataAdrs(a);
         if (base != 0) {
             return MENU_SCENE(base, idx);
         }
@@ -32,14 +32,14 @@ MenuScene *func_0020ECC0(int a, int idx)
 
 MenuScene *func_0020ECF8(int a, int idx, int start)
 {
-    MenuScene *e = func_0020ECC0(a, idx);
+    MenuScene *e = TkMenuGetSceneRecord(a, idx);
     MenuTrackGroup *grp;
     MenuTrack *an;
     int n;
 
     if (e != 0) {
         e->groupAndFlags &= 0x3FFFFFFF;
-        grp = (MenuTrackGroup *)((u8 *)func_0020EC90(a) + (e->groupAndFlags & 0x3FFFFFFF));
+        grp = (MenuTrackGroup *)((u8 *)TkMenuGetSceneDataAdrs(a) + (e->groupAndFlags & 0x3FFFFFFF));
         for (n = grp->count, an = grp->tracks; n > 0; n--, an++) {
             if (!start) {
                 an->idAndFlags &= 0x3FFFFFFF;
@@ -57,7 +57,7 @@ MenuScene *func_0020ECF8(int a, int idx, int start)
     return e;
 }
 
-void func_0020EDC8(int a, int idx)
+void TkMenuStartScene(int a, int idx)
 {
     MenuScene *e = func_0020ECF8(a, idx, 1);
 
@@ -66,7 +66,7 @@ void func_0020EDC8(int a, int idx)
     }
 }
 
-void func_0020EE00(int a, int idx)
+void TkMenuStopScene(int a, int idx)
 {
     MenuScene *e = func_0020ECF8(a, idx, 0);
 
@@ -75,9 +75,9 @@ void func_0020EE00(int a, int idx)
     }
 }
 
-MenuScene *func_0020EE38(int a, int idx)
+MenuScene *TkMenuIsStartScene(int a, int idx)
 {
-    MenuScene *e = func_0020ECC0(a, idx);
+    MenuScene *e = TkMenuGetSceneRecord(a, idx);
 
     if (e && (e->groupAndFlags & 0x80000000)) {
         return e;
@@ -87,7 +87,7 @@ MenuScene *func_0020EE38(int a, int idx)
 
 MenuScene *TkMenuIsTermScene(int a, int idx)
 {
-    MenuScene *e = func_0020ECC0(a, idx);
+    MenuScene *e = TkMenuGetSceneRecord(a, idx);
 
     if (e && !(e->groupAndFlags & 0x40000000)) {
         return e;
@@ -95,7 +95,7 @@ MenuScene *TkMenuIsTermScene(int a, int idx)
     return 0;
 }
 
-void func_0020EEB8(u16 flags, UiPrim *a, UiPrim *b, float t)
+void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
 {
     int kind;
     u32 col0;
@@ -275,7 +275,7 @@ void func_0020EEB8(u16 flags, UiPrim *a, UiPrim *b, float t)
     }
 }
 
-float func_0020F750(u16 mode, int elapsed, int duration)
+float MenuScene_KeyEase(u16 mode, int elapsed, int duration)
 {
     float t = (float)elapsed / (float)duration;
 
@@ -310,7 +310,7 @@ float func_0020F750(u16 mode, int elapsed, int duration)
     return t;
 }
 
-void func_0020F850(u16 *code, MenuTrack *an, int t, int dur)
+void MenuScene_KeyPick(u16 *code, MenuTrack *an, int t, int dur)
 {
     UiPrim *cur = (UiPrim *)&code[an->position]; /* DEBT(CAST): primitives are stored inline in the command stream */
     UiPrim *prev = (UiPrim *)&code[an->previousPosition];
@@ -319,27 +319,27 @@ void func_0020F850(u16 *code, MenuTrack *an, int t, int dur)
     float f;
 
     if (an->duration < 0) {
-        func_0020EEB8(fp, prev, prev, 0.0f);
+        MenuScene_KeyLerp(fp, prev, prev, 0.0f);
         return;
     }
     if (t == 0) {
-        func_0020EEB8(fc, cur, cur, 0.0f);
+        MenuScene_KeyLerp(fc, cur, cur, 0.0f);
         return;
     }
     if (t == dur) {
-        func_0020EEB8(fp, prev, prev, 0.0f);
+        MenuScene_KeyLerp(fp, prev, prev, 0.0f);
         return;
     }
-    f = func_0020F750(fp, t, dur);
+    f = MenuScene_KeyEase(fp, t, dur);
     if ((fc & UI_PRIM_KIND) == (fp & UI_PRIM_KIND)) {
-        func_0020EEB8(fc, prev, cur, f);
+        MenuScene_KeyLerp(fc, prev, cur, f);
         return;
     }
     if (f >= 0.5f) {
-        func_0020EEB8(fp, prev, prev, 0.0f);
+        MenuScene_KeyLerp(fp, prev, prev, 0.0f);
         return;
     }
-    func_0020EEB8(fc, cur, cur, 0.0f);
+    MenuScene_KeyLerp(fc, cur, cur, 0.0f);
 }
 
 u16 *func_0020F9D8(u16 *pc, MenuTrack *a, int op, int flag)
@@ -363,7 +363,7 @@ u16 *func_0020FA18(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag)
     return (u16 *)(root + ofs[a->idAndFlags]) + pos;
 }
 
-int func_0020FA50(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
+int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
 {
     int ret = 1;
     int loop = 1;
@@ -372,7 +372,7 @@ int func_0020FA50(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
 
     if (an->remainingFrames != 0) {
         an->remainingFrames--;
-        func_0020F850(code, an, an->remainingFrames, an->duration);
+        MenuScene_KeyPick(code, an, an->remainingFrames, an->duration);
     } else {
         do {
             u16 op = *pc;
@@ -462,14 +462,14 @@ int func_0020FA50(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
                 break;
             }
         } while (loop != 0);
-        func_0020F850(code, an, an->remainingFrames, an->duration);
+        MenuScene_KeyPick(code, an, an->remainingFrames, an->duration);
     }
     return ret;
 }
 
 int TkMenuExecScene(int a, int idx)
 {
-    MenuScene *e = func_0020EE38(a, idx);
+    MenuScene *e = TkMenuIsStartScene(a, idx);
     MenuSceneBank *root;
     s32 *ofs;
     MenuTrackGroup *grp;
@@ -483,11 +483,11 @@ int TkMenuExecScene(int a, int idx)
     res = 0;
     D_00690288 = e->x;
     D_0069028C = e->y;
-    root = func_0020EC90(a);
+    root = TkMenuGetSceneDataAdrs(a);
     ofs = (s32 *)((u8 *)root + root->commandTable);
     grp = (MenuTrackGroup *)((u8 *)root + (e->groupAndFlags & 0x3FFFFFFF));
     for (n = grp->count, an = grp->tracks; n > 0; n--, an++) {
-        res |= func_0020FA50((u8 *)root, grp, an, ofs);
+        res |= MenuScene_TrackStep((u8 *)root, grp, an, ofs);
     }
     if (res == 0) {
         e->groupAndFlags &= 0xBFFFFFFF;
@@ -502,7 +502,7 @@ void func_0020FE48(int a, int g)
     s32 n;
 
     g = g < 0 ? 0 : (g < 16 ? g : 15);
-    root = func_0020EC90(a);
+    root = TkMenuGetSceneDataAdrs(a);
     if (root == 0 || root->layers[g] == 0) {
         return;
     }
@@ -519,7 +519,7 @@ void TOMenuExecLayerHandle(int a, int g, int idx)
     s32 n;
 
     g = g < 0 ? 0 : (g < 16 ? g : 15);
-    root = func_0020EC90(a);
+    root = TkMenuGetSceneDataAdrs(a);
     if (root == 0 || root->layers[g] == 0) {
         return;
     }
@@ -531,41 +531,41 @@ void TOMenuExecLayerHandle(int a, int g, int idx)
     }
 }
 
-int func_0020FF90(int a, int idx)
+int TkMenuGetSceneOffsetX(int a, int idx)
 {
     MenuSceneBank *base;
 
     if (idx == 0) {
         return 0;
     }
-    base = func_0020EC90(a);
+    base = TkMenuGetSceneDataAdrs(a);
     if (base == 0) {
         return 0;
     }
     return MENU_SCENE(base, idx)->x;
 }
 
-int func_0020FFD0(int a, int idx)
+int TkMenuGetSceneOffsetY(int a, int idx)
 {
     MenuSceneBank *base;
 
     if (idx == 0) {
         return 0;
     }
-    base = func_0020EC90(a);
+    base = TkMenuGetSceneDataAdrs(a);
     if (base == 0) {
         return 0;
     }
     return MENU_SCENE(base, idx)->y;
 }
 
-void func_00210010(int a, int idx, int v0, int v1)
+void TkMenuSetSceneOffset(int a, int idx, int v0, int v1)
 {
     MenuSceneBank *base;
     MenuScene *e;
 
     if (idx != 0) {
-        base = func_0020EC90(a);
+        base = TkMenuGetSceneDataAdrs(a);
         if (base != 0) {
             e = MENU_SCENE(base, idx);
             e->x = v0;
@@ -584,7 +584,7 @@ int TkMenuGetSceneHandle(int a, const char *name)
     int n;
 
     a = a < 0 ? 0 : (a < 8 ? a : 7);
-    root = func_0020EC90(a);
+    root = TkMenuGetSceneDataAdrs(a);
     if (root == 0) {
         return 0;
     }
@@ -613,7 +613,7 @@ u32 func_00210158(int a, int idx)
     if (idx < 0) {
         return 0;
     }
-    scene = (MenuScene *)func_0020EC90(a);
+    scene = (MenuScene *)TkMenuGetSceneDataAdrs(a);
     if (scene == 0) {
         return 0;
     }
@@ -629,7 +629,7 @@ int TkMenuGetParamOffset(int a, int idx, int i)
     if (idx < 0) {
         return 0;
     }
-    param = (MenuParameter *)func_0020EC90(a);
+    param = (MenuParameter *)TkMenuGetSceneDataAdrs(a);
     if (param == 0) {
         ret = 0;
     } else {
@@ -651,7 +651,7 @@ int TkMenuGetParamHandle(int a, const char *name)
     int step;
 
     a = a < 0 ? 0 : (a < 8 ? a : 7);
-    root = func_0020EC90(a);
+    root = TkMenuGetSceneDataAdrs(a);
     if (root == 0) {
         return 0;
     }

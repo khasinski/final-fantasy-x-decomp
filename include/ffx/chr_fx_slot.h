@@ -12,27 +12,27 @@ extern char D_00568F80[];
 extern char D_00568F88[];
 extern char D_00568F90[];
 
-s32 func_00112A70(Chr *chr, void *arg, s32 id, s32 x, s32 y);
+s32 Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y);
 
 /* c_126830 */
 extern char D_0056A420[];
 u32 func_00138638(void);
-void func_00138648(int id); /* v0: was u16; the asm compares and divides it signed */
+void Atel_SetBindMask(int id); /* v0: was u16; the asm compares and divides it signed */
 int Ch_DataReadSync(int chr);
 int func_002EF240(const char *fmt, ...);
 void MsBindOffCamera(Actor *a);
 
 /* c_1402F8 */
 void func_0013F288(Actor *a, ActorBind *op, Actor *t);
-void func_0013F1D8(Actor *a, ActorBind *op);
+void Atel_CheckLineCrosses(Actor *a, ActorBind *op);
 void func_0013FB40(Actor *a, ActorBind *op, Actor *t);
 int func_0013F6D8(Actor *a, ActorBind *op);
-void func_0013DB38(Actor *a, ActorBind *op);
-void func_0013E150(Actor *a, void *op);
+void Atel_MoveUpdate(Actor *a, ActorBind *op);
+void Atel_TurnUpdate(Actor *a, void *op);
 void func_0013EC80(Actor *a, ActorBind *op);
 void func_0013E9B8(Actor *a, ActorBind *op);
-void func_001402F8(Actor *a, ActorBind *op);
-int func_00140038(Actor *a, ActorBind *op, Actor *t);
+void Atel_ApplyPolarMove(Actor *a, ActorBind *op);
+int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *t);
 
 /* DEBT(NAME): result block written by the 0x1406F0/0x140878 opcode handlers */
 typedef struct OpVec3 {
@@ -59,15 +59,15 @@ typedef struct FxSlot {
 extern GsDmaPkt D_0057F7D0[];
 void Sg_GsStart(void);
 void Sg_GsEnd(void);
-void func_0011DF70(int a, int b, int c, int d, int e, int f, int g, int h);
-void func_0011E040(int a, int b, int c, int d, int e);
+void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
+void Sg_GsALPHA(int a, int b, int c, int d, int e);
 void graphicAddScreenFadeTask(FxSlot *s, int v);
 void func_001181B8(int v);
-void func_00118A80(int v);
-void func_00118308(int v);
-void func_00118470(void);
+void Sg_AccDrawAlphaQuad(int v);
+void Sg_DrawFilterQuad(int v);
+void Sg_DrawFilter(void);
 
-/* c_103C28: 100 records of 0x14 bytes; func_00104718 chains records with equal h4 into lists. DEBT(NAME) */
+/* c_103C28: 100 records of 0x14 bytes; Ch_SeqLink chains records with equal h4 into lists. DEBT(NAME) */
 typedef struct HdlRec {
     struct RelObj *w0;
     s16 h4;
@@ -82,14 +82,14 @@ typedef struct RelObj { s32 w0; u16 h4; u16 h6; u16 h8; u16 hA; s32 wC; s32 w10;
 typedef struct RelTop { struct RelTop *self; s32 count; s32 w8; RelObj *objs; } RelTop;
 extern HdlRec D_0057DAD8[100];
 extern char D_005693F0[], D_00569400[], D_00569410[], D_00569420[];
-void func_00104838(RelObj *src, s32 arg);
+void SG_AddSequence(RelObj *src, s32 arg);
 void func_00104528(RelObj *o, s32 d);
-void func_001049F8(int top);
-void func_001048D8(RelObj *src);
-s32 func_00104948(int a, int b, int c);
-void func_001049A0(s32 w);
+void SG_RelocateGroup(int top);
+void SG_RemoveSequence(RelObj *src);
+s32 SG_FindMotionGroup(int a, int b, int c);
+void SG_RemoveMotionGroup(s32 w);
 extern HdlRec *D_0057E2A8;
-void func_00104718(void);
+void Ch_SeqLink(void);
 
 /* GS upload and save-block helpers */
 int sceGsSetDefLoadImage(void *packet, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h);
@@ -138,12 +138,12 @@ void Sg_GsXYZF2(int x, int y);
 
 /* c_11C0B0: heap block helpers (DEBT(TYPE): prototypes inferred from the asm) */
 void *func_002EEFCC(void *dst, const void *source, int count);
-void func_0011C838(R0Blk *blk);
+void Sg_MemSetFree(R0Blk *blk);
 void *func_0011CC78(void *mem);
-R0Blk *func_0011C8B8(R0Blk *blk);
+R0Blk *Sg_MemMergeFree(R0Blk *blk);
 void *func_0011CD30(void *a, void *b);
 extern char D_00569C30[], D_00569C50[];
-void func_0011BA60(void *p);
+void Sg_MemClearStr(void *p);
 void func_0011C140(R0Blk *blk, char *msg, int c);
 
 /* c_101B70: character pool setup */
@@ -159,9 +159,9 @@ int ChN_DataDispose(int id, int quiet);
 /* c_102B98 */
 void func_2026AC0(void);
 void Sg_InitFilter(void);
-void func_0011EA98(void);
+void Sg_DbInitAll(void);
 void func_00112F08(int v);
-void func_00117608(void);
+void Ch_TextureSpecInitAll(void);
 void Sg_InitAll(void);
 
 /* c_10D380 */

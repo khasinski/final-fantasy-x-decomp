@@ -14,26 +14,26 @@ typedef struct Ctx171 {
     u_long128 entry; /* 0 = slot free */
 } Ctx171;
 
-void func_00105320(Chr *c);
-void func_00104FC0(int v);
+void Ch_MotionCancel(Chr *c);
+void Chr_LoadMotionGroup(int v);
 void ChN_ReadSystemMGRP(int a, int b);
-int func_00104F88(int v);
+int Ch_ReadEventMgrp(int v);
 
 /* DEBT(TYPE): the originals pass the full int to these narrow-parameter setters (no sign/zero extension at the call),
    so the callers see them unprototyped. */
-void func_00118A50();
-void func_00118A60();
-void func_00118A70();
-void func_001163B8();
+void Sg_AccSetDrawMap();
+void Sg_AccSetDrawChr();
+void Sg_AccEnableBG();
+void Sg_PlayerSetDiving();
 void Sg_SetMovieGomiAvoid();
-void func_0011BD80();
+void Sg_MemSetFast();
 void Sg_SetMapAlphaFast();
 
 extern AtelBattleEndStatus D_0058E3F8;
 extern u8 D_0058F918;
 extern u8 D_0058F919;
 void func_0010A220(Chr *c);
-int func_001AC128(int v);
+int MsScreenCheckShake(int v);
 int Ch_CheckHandle(Chr *chr);
 
 #ifdef FFX_Q2_H
@@ -62,13 +62,13 @@ static inline int RumbleSlotIndex(int i)
 
 #define ATEL_SHAPE(i) (&IsAtelTextureLoaded[AtelShapeIndex(i)])
 #define RUMBLE_SLOT(i) (&D_0058F7F8[RumbleSlotIndex(i)])
-void func_0014D078(AtelRumbleChannel *r, AtelRumbleKey *p);
+void Vibrate_SetStream(AtelRumbleChannel *r, AtelRumbleKey *p);
 #endif /* FFX_Q2_H */
 
 extern AtelOperation D_0030B9C0[];
 
 
-void func_00102288(Chr *dst, Chr *src);
+void Ch_WorkRestore(Chr *dst, Chr *src);
 void func_00138C08(void);
 void *func_00265F18(void);
 extern char D_0056AD50[];
@@ -80,7 +80,7 @@ void AtelUpdateWindowStatus(void);
 void func_0014E800(void);
 void func_0013AC00(void);
 
-SaTask *func_00171680(int group, SaTaskEntry entry, int arg, int priority);
+SaTask *task_create_in_group(int group, SaTaskEntry entry, int arg, int priority);
 
 extern MovieHeader *D_0058F924;
 typedef union { void *allocation; SaTaskGroup *group; } AtelMovieTasks;

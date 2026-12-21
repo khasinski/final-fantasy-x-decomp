@@ -209,7 +209,7 @@ void TODrawSelectCursor(int i)
         p->box.x1 = p->box.x0 + D_00669AE0[i]->entries[D_00669AE0[i]->cursor].width;
         p->box.y1 = p->box.y0 + 2;
         if (D_00668740[i]->inputMode == MESSAGE_INPUT_NUMBER) {
-            if (func_0020B850() == 0 && func_001BD360() == 0) {
+            if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
                 func_001F0328(p->box.x0, p->box.y0 - 0x12, 0xC, 0x16, 0x80008080, 0x80008080);
             } else {
                 func_001F0328(p->box.x0, p->box.y0 - 0x12, 8, 0x14, 0x80008080, 0x80008080);
@@ -337,14 +337,14 @@ void func_00204C60(int i)
     }
 }
 
-u8 *func_00204CA8(u8 *s, void *out)
+u8 *TOGetFontInfo(u8 *s, void *out)
 {
     s16 *ci = (s16 *)out;
     int idx = 0;
     s16 base;
 
     if (D_00323950 == 1) {
-        if (func_0020B850() == 0) {
+        if (TOGetFFXLang() == 0) {
             base = func_001BD360() != 0 ? 0x3D40 : 0x3C00;
         } else {
             base = 0x3C00;
@@ -352,7 +352,7 @@ u8 *func_00204CA8(u8 *s, void *out)
     } else {
         base = 0x3C00;
     }
-    if (func_0020B850() == 0 && func_001BD360() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
+    if (TOGetFFXLang() == 0 && func_001BD360() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
         idx = 0xA;
         ci[1] = 0x14;
         ci[0] = base;
@@ -440,8 +440,8 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode)
     s16 *ci = (s16 *)out;
     int idx = 0;
 
-    if (func_0020B850() == 0 && mode == 0) {
-        if (func_0020B850() == 0 && func_001BD360() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
+    if (TOGetFFXLang() == 0 && mode == 0) {
+        if (TOGetFFXLang() == 0 && func_001BD360() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
             idx = 0xA;
             ci[0] = 0x3C00;
             ci[1] = 0x14;
@@ -493,20 +493,20 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode)
     return s;
 }
 
-u8 *func_00205228(u8 *s, int flags, int *width)
+u8 *TOGetFontWidthInterMode(u8 *s, int flags, int *width)
 {
-    return func_002052F8(s, flags, width, TOGetInternationalBaseDicType());
+    return TOGetFontWidth(s, flags, width, TOGetInternationalBaseDicType());
 }
 
-u8 *func_00205278(u8 *s, int flags, int *width, int d)
+u8 *TOGetFontWidthForLang(u8 *s, int flags, int *width, int d)
 {
-    if (func_0020B850() == 0 && d == 0) {
-        return func_002052F8(s, flags, width, 0);
+    if (TOGetFFXLang() == 0 && d == 0) {
+        return TOGetFontWidth(s, flags, width, 0);
     }
-    return func_002052F8(s, flags, width, 4);
+    return TOGetFontWidth(s, flags, width, 4);
 }
 
-u8 *func_002052F8(u8 *s, int flags, int *width, int dict)
+u8 *TOGetFontWidth(u8 *s, int flags, int *width, int dict)
 {
     int w;
 
@@ -552,7 +552,7 @@ u8 *func_002052F8(u8 *s, int flags, int *width, int dict)
     return s;
 }
 
-int func_00205480(u8 *s)
+int TOCountLineBreaks(u8 *s)
 {
     int n = 0;
 
@@ -690,7 +690,7 @@ void func_002059C8(int i, u8 *text)
     D_00668740[i]->text = TOGetPageEndAddress(text);
 }
 
-void func_00205A10(int i, int x, int y, int w, int h)
+void TOSetMessageArea(int i, int x, int y, int w, int h)
 {
     MenuCmd *m = D_00668740[i];
 
@@ -710,7 +710,7 @@ void graphicFontGetScreenWH(s16 *rect, int x, int y, int w, int h)
     rect[3] = y + h;
 }
 
-int func_00205A68(int i)
+int TOGetTableKind2Byte7(int i)
 {
     MessageInput *z = D_00669AE0[i];
 
@@ -720,7 +720,7 @@ int func_00205A68(int i)
     return z->choiceCount;
 }
 
-u8 *func_00205AA0(int i)
+u8 *TOGetTableKind2Data(int i)
 {
     MessageInput *z = D_00669AE0[i];
 
@@ -826,7 +826,7 @@ void func_00205D98(s32 i, s16 v)
     D_00668740[i]->sub = v;
 }
 
-int func_00205DB8(int i)
+int TOGetTableKind(int i)
 {
     return D_00669AE0[i]->state;
 }
@@ -845,7 +845,7 @@ int func_00205DF0(u8 *s)
     int w;
 
     while (*s) {
-        s = func_00205228(s, 0, &w);
+        s = TOGetFontWidthInterMode(s, 0, &w);
         total += w;
     }
     return total;
@@ -859,13 +859,13 @@ int func_00205E40(int font, u8 *text)
     return (size[1] << 16) | size[0];
 }
 
-int func_00205E78(u8 *s, int d)
+int TOGetTextWidth(u8 *s, int d)
 {
     int total = 0;
     int w;
 
     while (*s) {
-        s = func_00205278(s, 0, &w, d);
+        s = TOGetFontWidthForLang(s, 0, &w, d);
         total += w;
     }
     return total;
@@ -897,8 +897,8 @@ int TOGetEasyMesWHFontL(u8 *text, int *w, int *h)
     return 0;
 }
 
-s32 func_002021F8(u8 *s, u8 *buf);
-void func_00207988(int a, int b, int c, int d, int e);
+s32 TOConvAlbhedWord(u8 *s, u8 *buf);
+void TOSetMessageChoice(int a, int b, int c, int d, int e);
 s32 _TOIntToMes(int a, u8 *b, int c, int d) __asm__("TOIntToMes");
 
 int _TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
@@ -929,10 +929,10 @@ int _TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
         switch (TOGetGroup(*s)) {
         case 4:
             if (id >= 0 && D_00668740[id]->h10 == 0x4000) {
-                func_002021F8(s, buf);
-                func_00205228(buf, a4, &charW);
+                TOConvAlbhedWord(s, buf);
+                TOGetFontWidthInterMode(buf, a4, &charW);
             } else {
-                func_00205228(s, a4, &charW);
+                TOGetFontWidthInterMode(s, a4, &charW);
             }
             curW += charW;
             break;
@@ -994,7 +994,7 @@ int _TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
                     }
                 }
                 if (*s == 0xB) {
-                    curW += func_002083E8(s[1]);
+                    curW += TOGetButtonIconWidth(s[1]);
                 }
                 if (*s == 0x10 && id >= 0) {
                     if (s[1] >= 0x50 && s[1] < 0x60) {
@@ -1048,10 +1048,10 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
         switch (TOGetGroup(*s)) {
         case 4:
             if (D_00668740[id]->h10 == 0x4000) {
-                func_002021F8(s, buf);
-                func_00205228(buf, a2, &charW);
+                TOConvAlbhedWord(s, buf);
+                TOGetFontWidthInterMode(buf, a2, &charW);
             } else {
-                func_00205228(s, a2, &charW);
+                TOGetFontWidthInterMode(s, a2, &charW);
             }
             curW += charW;
             break;
@@ -1105,13 +1105,13 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
                 }
             } else {
                 if (*s == 0xB) {
-                    curW += func_002083E8(s[1]);
+                    curW += TOGetButtonIconWidth(s[1]);
                 }
                 if (*s == 0x10) {
                     if (s[1] >= 0x50 && s[1] < 0x60) {
                         _TOIntToMes(D_00669AE0[id]->value, numBuf, s[1] - 0x4F, 1);
                         _TOGetMessageWH(id, numBuf, &subW, &subH, a2, 0);
-                        func_00207988(id, s[1] - 0x4F, curW, curH, subW);
+                        TOSetMessageChoice(id, s[1] - 0x4F, curW, curH, subW);
                         curW += subW;
                     } else {
                         if (curEnt != 0) {
@@ -1181,7 +1181,7 @@ int func_00206958(int r, int c)
 }
 
 
-void func_00206980(void)
+void MacroDic_Load(void)
 {
     int i;
 
@@ -1210,7 +1210,7 @@ void func_00206980(void)
 
 extern u8 D_00323708[];
 extern u8 D_00667600[];
-char *func_00207538(U3NumFmt *f);
+char *TOFuncMacroCmdValue(U3NumFmt *f);
 
 u8 *TOGetChangeMacroAddress(int id, u8 *s)
 {
@@ -1231,25 +1231,25 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                 ret = (u8 *)D_0066AB00[id][idx]->value;
             }
             if (D_0066AB00[id][idx]->type == 1) {
-                ret = (u8 *)func_00207538((U3NumFmt *)D_0066AB00[id][idx]);
+                ret = (u8 *)TOFuncMacroCmdValue((U3NumFmt *)D_0066AB00[id][idx]);
             }
             if (D_0066AB00[id][idx]->type == 2) {
-                ret = (u8 *)func_00207538((U3NumFmt *)D_0066AB00[id][idx]);
+                ret = (u8 *)TOFuncMacroCmdValue((U3NumFmt *)D_0066AB00[id][idx]);
             }
             if (D_0066AB00[id][idx]->type == 0x33) {
-                ret = func_00208068(D_0066AB00[id][idx]->value);
+                ret = TOStdGetItemName(D_0066AB00[id][idx]->value);
                 break;
             }
             if (D_0066AB00[id][idx]->type == 0x34) {
-                ret = func_00208090(D_0066AB00[id][idx]->value);
+                ret = TOStdGetWeaponName(D_0066AB00[id][idx]->value);
                 break;
             }
             if (D_0066AB00[id][idx]->type == 0x35) {
-                ret = func_002080B0(D_0066AB00[id][idx]->value);
+                ret = TOGetComName(D_0066AB00[id][idx]->value);
                 break;
             }
             if (D_0066AB00[id][idx]->type == 0x36) {
-                ret = func_002080D8(D_0066AB00[id][idx]->value);
+                ret = TOGetAbilityName(D_0066AB00[id][idx]->value);
                 break;
             }
             if (D_0066AB00[id][idx]->type == 0x37) {
@@ -1274,7 +1274,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                     break;
                 }
                 if (b->itemCount > 0) {
-                    ret = func_00208068(b->itemIds[0]);
+                    ret = TOStdGetItemName(b->itemIds[0]);
                     break;
                 }
                 if (b->hasKeyItem > 0) {
@@ -1282,7 +1282,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                     break;
                 }
                 if (b->equipmentCount > 0) {
-                    ret = func_00208090(b->equipmentIds[0]);
+                    ret = TOStdGetWeaponName(b->equipmentIds[0]);
                     break;
                 }
             }
@@ -1349,7 +1349,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     return ret;
 }
 
-s32 func_00206EB0(int a, int b)
+s32 MacroDic_Section(int a, int b)
 {
     /* ids start at 19 */
     return (D_0066AF00[b]->w - 19)[a];
@@ -1397,7 +1397,7 @@ int TOGetChangeMacroWidth(int a, u8 *b, int flags)
             n += s[1] - 0xE0;
             s = TOSkipCode(s);
         } else {
-            s = func_00205228(s, flags, &w);
+            s = TOGetFontWidthInterMode(s, flags, &w);
             n += w;
         }
     }
@@ -1423,7 +1423,7 @@ int func_002070A8(int id, u8 *s, TextItem *item, int count, int limit)
             count = func_002070A8(id, s, item, count, limit);
             s = TOSkipCode(s);
         } else {
-            func_00204CA8(s, D_00323930);
+            TOGetFontInfo(s, D_00323930);
             count++;
             TOMakePktFont1612(item, D_00323930);
             s = TOSkipCode(s);
@@ -1451,7 +1451,7 @@ void TODrawChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
             TODrawChangeMacro2(m, s, item);
             s = TOSkipCode(s);
         } else {
-            func_00204CA8(s, D_00323930);
+            TOGetFontInfo(s, D_00323930);
             TOMakePktFont1612(item, D_00323930);
             s = TOSkipCode(s);
             m->x8C++;
@@ -1479,7 +1479,7 @@ void TODrawMovieChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
             TODrawChangeMacro2(m, s, item);
             s = TOSkipCode(s);
         } else {
-            func_00204CA8(s, D_00323930);
+            TOGetFontInfo(s, D_00323930);
             TOMakePktMovieFont1612(item, D_00323930);
             s = TOSkipCode(s);
             m->x8C++;
@@ -1490,7 +1490,7 @@ void TODrawMovieChangeMacro2(MenuCmd *m, u8 *s, TextItem *item)
     }
 }
 
-char *func_00207538(U3NumFmt *f)
+char *TOFuncMacroCmdValue(U3NumFmt *f)
 {
     char buf[0x20];
     char *s;

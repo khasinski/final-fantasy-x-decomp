@@ -10,7 +10,7 @@
 #include "ffx/field_particle.h"
 #include "vu0.h"
 
-Chr *func_00102A60(void);
+Chr *Ch_HandleGetNext(void);
 
 /* character, battle and oef2 entry points used by the effect script commands below */
 void Ch_TextureLoadImage(Chr *chr, int v);
@@ -26,28 +26,28 @@ extern s32 D_00313E48;
 void func_001A21E0(W3Task *t)
 {
     if (D_00313CCC.head.next == t && D_00313CCC.tail.prev == D_00313CCC.head.next) {
-        func_001A1DC0(t);
+        rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2210(W3Task *t)
 {
     if (D_00313EAC == 0) {
-        func_001A1DC0(t);
+        rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2230(W3Task *t)
 {
     if (D_00313ED0 == 0) {
-        func_001A1DC0(t);
+        rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2250(W3Task *t)
 {
     if (D_00313EE4 == 0) {
-        func_001A1DC0(t);
+        rcefTaskRetSeqCont(t);
     }
 }
 
@@ -60,27 +60,27 @@ void func_001A2270(W3Task *t)
     id = t->frame[t->sp].count;
     obj = rcefGetChrHandle(id);
     want = t->frame[t->sp].arg1;
-    if ((func_00111B50(obj) >> 8) == want) {
+    if ((Ch_MotionGetFrame(obj) >> 8) == want) {
         MsEffectSetSpeed(id, 0);
-        func_001A1DC0(t);
+        rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2300(W3Task *t)
 {
-    if (func_0014AA50(t->frame[t->sp].count) != 0) {
-        func_001A1DC0(t);
+    if (AtelGetEffectFlag(t->frame[t->sp].count) != 0) {
+        rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2348(W3Task *t)
 {
     if (op_oef2_sound_cue_check(0x800) == 0) {
-        func_001A1DC0(t);
+        rcefTaskRetSeqCont(t);
     }
 }
 
-void *func_001A2388(void)
+void *rcefChrAlloc(void)
 {
     void *obj;
 
@@ -89,10 +89,10 @@ void *func_001A2388(void)
     return obj;
 }
 
-void func_001A23C8(void *obj)
+void rcefChrDelete(void *obj)
 {
-    func_001A24C8(obj);
-    func_00267028(&D_006A3924->main, &D_006A3924->sub, obj);
+    rcefChrFini(obj);
+    pppMemFree(&D_006A3924->main, &D_006A3924->sub, obj);
 }
 
 typedef struct RcefObj100 {
@@ -131,7 +131,7 @@ void func_001A2400(void *arg0)
     func_002DD128(obj->mC0);
 }
 
-void func_001A24C8(void *arg0) {
+void rcefChrFini(void *arg0) {
     RcefObj100 *obj = arg0;
     void *buf;
 
@@ -140,14 +140,14 @@ void func_001A24C8(void *arg0) {
     Ch_DrawEnEffect(obj->chr, 0);
     buf = obj->buf;
     if (buf != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, buf);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, buf);
         obj->buf = 0;
     }
 }
 
 int func_002A7120(int a, int b, int c);
 
-void func_001A2530(RcefObj100 *o, int id, int a2, int a3)
+void rcefChrNew(RcefObj100 *o, int id, int a2, int a3)
 {
     int size;
 
@@ -157,9 +157,9 @@ void func_001A2530(RcefObj100 *o, int id, int a2, int a3)
     Ch_TextureSetImageBase(o->chr, -1, 0x3C00);
     Ch_TextureSetClutBase(o->chr, -1, 0x2EE0);
     if (a3 == 0) {
-        func_002A72F8(o->buf, o->chr, a2, D_00303550);
+        op_mdc_all_make(o->buf, o->chr, a2, D_00303550);
     } else {
-        func_002A7308(o->buf, o->chr, a2, D_00303550);
+        op_mdc_all_make_delhide(o->buf, o->chr, a2, D_00303550);
     }
     Ch_GetRootGlobalMatrix(o->chr, o->mC0);
     Ch_DrawEnEffect(o->chr, 1);
@@ -202,12 +202,12 @@ extern s16 D_00314232;
 extern float D_00314234;
 extern float D_00314240[4];
 
-extern float func_001A31D0(int id);
-extern float func_001A3348(float a);
-extern void func_001A3000(int a, int b, float *c);
-extern float func_001A32A0(Vec4 *v);
+extern float rcefGetChrDir(int id);
+extern float rcefDirToAngle(float a);
+extern void rcefGetChrPosOpt(int a, int b, float *c);
+extern float rcefVecToAngle(Vec4 *v);
 
-void func_001A2698(int a, int b, int c, int d)
+void rcefSetTargets(int a, int b, int c, int d)
 {
     float v0[4];
     float v1[4];
@@ -221,13 +221,13 @@ void func_001A2698(int a, int b, int c, int d)
     if (D_00313F30.count > 16) {
         D_00313F30.count = 16;
     }
-    D_00313F30.originAngle = func_001A3348(func_001A31D0(cb->caster));
+    D_00313F30.originAngle = rcefDirToAngle(rcefGetChrDir(cb->caster));
     {
         s32 main_id = cb->caster;
         if (b != 0) {
-            func_001A3000(main_id, a, v0);
+            rcefGetChrPosOpt(main_id, a, v0);
         } else {
-            func_001A2F00(main_id, a, v0);
+            rcefGetChrPos(main_id, a, v0);
         }
     }
 
@@ -237,9 +237,9 @@ void func_001A2698(int a, int b, int c, int d)
         Vec4 *horizontal;
         slot->id = id;
         if (d != 0) {
-            func_001A3000(id, c, v1);
+            rcefGetChrPosOpt(id, c, v1);
         } else {
-            func_001A2F00(id, c, v1);
+            rcefGetChrPos(id, c, v1);
         }
         VU0_ADD_XYZ_VF31_INPLACE(D_00313F30.center, v1);
 
@@ -256,7 +256,7 @@ void func_001A2698(int a, int b, int c, int d)
         slot->direction.y = slot->direction.w = 0.0f;
         slot->distance = rcVec3fLength(horizontal);
         rcVec3fNormalize(horizontal);
-        slot->angle = func_001A32A0(horizontal);
+        slot->angle = rcefVecToAngle(horizontal);
     }
 
     {
@@ -277,18 +277,18 @@ void func_001A2698(int a, int b, int c, int d)
                          : "memory");
     }
 }
-void func_001A32F8(Vec4 *out, float a);
+void rcefAngleToDir(Vec4 *out, float a);
 
 void func_001A2880(float angle)
 {
     Vec4 direction;
     int i = 0;
     RcefTarget *slot;
-    func_001A32F8(&direction, angle);
+    rcefAngleToDir(&direction, angle);
     slot = D_00313F30.slots;
     for (; i < D_00313F30.count; i++, slot++) {
         if (!(slot->flags & 1)) {
-            double delta = func_002E93A0(func_0018F0E8(&direction, &slot->direction));
+            double delta = func_002E93A0(rcVec3fDot(&direction, &slot->direction));
             if (delta < 0.0) {
                 delta = 0.0 - delta;
             }
@@ -305,12 +305,12 @@ void func_001A2880(float angle)
     }
 }
 
-s32 func_001A29A0(s32 index) {
+s32 rcefTargetIsDone(s32 index) {
     int ready = D_00313F30.slots[index].flags & 2;
     return ready != 0;
 }
 
-void func_001A29C8(int i)
+void rcefTargetClear(int i)
 {
     D_00313F30.slots[i].flags = 0;
 }
@@ -320,12 +320,12 @@ int func_001A29E8(void)
     return D_00314230;
 }
 
-void func_001A29F8(int v)
+void rcefTargetSetDelay(int v)
 {
     D_00314232 = v;
 }
 
-float func_001A2A08(s32 arg0) {
+float rcefTargetGetDist(s32 arg0) {
     RcefTarget *base = D_00313F30.slots;
     return base[arg0].distance;
 }
@@ -335,17 +335,17 @@ float func_001A2A28(void)
     return D_00314234;
 }
 
-float func_001A2A38(s32 arg0) {
+float rcefTargetGetAngle(s32 arg0) {
     RcefTarget *base = D_00313F30.slots;
     return base[arg0].angle;
 }
 
-float func_001A2A58(s32 arg0) {
+float rcefTargetGetHeight(s32 arg0) {
     RcefTarget *base = D_00313F30.slots;
     return base[arg0].height;
 }
 
-void func_001A2A78(float *dst)
+void rcefGetVf00(float *dst)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
@@ -366,7 +366,7 @@ Chr *rcefGetChrHandle(int a)
     if (rcefIsBattle() != 0) {
         return MsGetChrHandle(a);
     }
-    return func_0013B0F8(a);
+    return AtelGetCharHandleFromBindPC(a);
 }
 
 Chr *rcuiMotionProc(int a0)
@@ -375,8 +375,8 @@ Chr *rcuiMotionProc(int a0)
     Chr *c;
 
     Ch_HandleRewind();
-    while ((c = func_00102A60()) != 0) {
-        if (func_00102A48(c) == a0) {
+    while ((c = Ch_HandleGetNext()) != 0) {
+        if (Ch_GetId(c) == a0) {
             ret = c;
             break;
         }
@@ -398,10 +398,10 @@ void func_001A2B78(int id, int mode, int target, int frames, int d0, int d1,
 }
 
 void func_001A2B80(int id, int b) {
-    func_001CE050(id, b);
+    MsEffectSetMotion(id, b);
 }
 
-void func_001A2B88(s32 arg0) {
+void rcefResetMotion(s32 arg0) {
     MsEffectEndMotion(arg0, 0);
 }
 
@@ -418,7 +418,7 @@ void func_001A2B90(void) {
     }
 }
 
-void func_001A2C20(void)
+void rcefReverseList(void)
 {
     RcefMainCtx *ctx = &D_00313CB0;
     int n = ctx->target_count;
@@ -441,20 +441,20 @@ void func_001A2C80(s32 arg0, float *arg1) {
     MsSetChrPos(arg0, arg1);
 }
 
-void func_001A2C88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void rcefSetChrDirTarget2(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     MsSetChrDirTarget(arg0, 2, 0, arg1, arg2, arg3);
 }
 
-void func_001A2CA0(s32 arg0, s32 arg1, s32 arg2) {
+void rcefSetChrDirTarget(s32 arg0, s32 arg1, s32 arg2) {
     MsSetChrDirTarget(arg0, 1, 0, 0, arg1, arg2);
 }
 
 void func_001A2CB8(Chr *arg0) {
-    func_002994B8(arg0);
+    op_et_bindeff_draw_on(arg0);
 }
 
 void func_001A2CC0(Chr *arg0) {
-    func_002994D8(arg0);
+    op_et_bindeff_draw_off(arg0);
 }
 
 /* scale the xyz of one 16-byte matrix row by the x of $vf30 */
@@ -467,7 +467,7 @@ void func_001A2CC0(Chr *arg0) {
                      : "r"(row), "r"(s)                 \
                      : "memory")
 
-void func_001A2CC8(float *matrix)
+void rcefScaleMatrix100(float *matrix)
 {
     u32 scale = 0x42C80000; /* 100.0f */
 
@@ -505,21 +505,21 @@ void func_001A2D10(float *matrix)
     __asm__ volatile("nop"); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
-void func_001A2D58(float *p) {
+void rcMat4fSetScale001(float *p) {
     func_002DD128(p);
     p[10] = 0.01f;
     p[5] = 0.01f;
     p[0] = 0.01f;
 }
 
-void func_001A2D98(float *p) {
+void rcMat4fSetScale0001(float *p) {
     func_002DD128(p);
     p[10] = 0.001f;
     p[5] = 0.001f;
     p[0] = 0.001f;
 }
 
-void func_001A2DD8(float *v)
+void rcefVecToField(float *v)
 {
     float k = -651.89862f; /* 0xC422F983 */
     int ki;
@@ -536,39 +536,39 @@ void func_001A2DD8(float *v)
     v[1] -= k;
 }
 
-void func_001A2E10(int a, int b, float *c) {
-    func_001072F8(rcefGetChrHandle(a), b, c);
-    func_001A2CC8(c);
+void rcefGetChrMatrix(int a, int b, float *c) {
+    Ch_ElemGetMatrix(rcefGetChrHandle(a), b, c);
+    rcefScaleMatrix100(c);
 }
 
 void func_001A2E58(int a, int b, float *c) {
-    func_001A2E10(a, b, c);
+    rcefGetChrMatrix(a, b, c);
     c[13] = 0;
 }
 
-void func_001A2E80(int a, int b, float *c) {
-    func_001A2E10(a, func_001A3080(a, b), c);
+void rcefGetChrMatrixOpt(int a, int b, float *c) {
+    rcefGetChrMatrix(a, rcefGetChrElemNo(a, b), c);
 }
 
 void func_001A2EC0(int a, int b, float *c) {
-    func_001A2E58(a, func_001A3080(a, b), c);
+    func_001A2E58(a, rcefGetChrElemNo(a, b), c);
 }
 
-void func_001A2F00(int a, int b, float *c)
+void rcefGetChrPos(int a, int b, float *c)
 {
     float m[16];
 
-    func_001072F8(rcefGetChrHandle(a), b, m);
+    Ch_ElemGetMatrix(rcefGetChrHandle(a), b, m);
     VU0_COPY_VEC_VF31(c, m + 12);
 }
 
-void func_001A2F50(int a, int b, float *c, float *d)
+void rcefGetChrElemPos(int a, int b, float *c, float *d)
 {
     float m[16];
     float k;
     int ki;
 
-    func_001072F8(rcefGetChrHandle(a), b, m);
+    Ch_ElemGetMatrix(rcefGetChrHandle(a), b, m);
     k = 1000.0f;
     __asm__ volatile("mfc1     %0, %1\n"
                      "lqc2     $vf31, 0(%2)\n"
@@ -582,21 +582,21 @@ void func_001A2F50(int a, int b, float *c, float *d)
     func_002DCE08(d, m, c);
 }
 
-void func_001A2FD8(int a, int b, float *c)
+void rcefGetChrPosY0(int a, int b, float *c)
 {
-    func_001A2F00(a, b, c);
+    rcefGetChrPos(a, b, c);
     c[1] = 0;
 }
 
-void func_001A3000(int a, int b, float *c) {
-    func_001A2F00(a, func_001A3080(a, b), c);
+void rcefGetChrPosOpt(int a, int b, float *c) {
+    rcefGetChrPos(a, rcefGetChrElemNo(a, b), c);
 }
 
-void func_001A3040(int a, int b, float *c) {
-    func_001A2FD8(a, func_001A3080(a, b), c);
+void rcefGetChrPosOptY0(int a, int b, float *c) {
+    rcefGetChrPosY0(a, rcefGetChrElemNo(a, b), c);
 }
 
-int func_001A3080(int a, int b)
+int rcefGetChrElemNo(int a, int b)
 {
     return Ch_OptposGetElement(rcefGetChrHandle(a), b, 0);
 }
@@ -606,7 +606,7 @@ float func_001A30B8(int a)
     return Ch_GetFixHeight(rcefGetChrHandle(a));
 }
 
-float func_001A30E0(int a)
+float rcefGetChrEyeHeight(int a)
 {
     float v0[4];
     float v1[4];
@@ -618,32 +618,32 @@ float func_001A30E0(int a)
     return (v0[1] - v1[1]) * 10.0f;
 }
 
-float func_001A3140(int a)
+float rcefGetChrWidth(int a)
 {
-    return func_00110910(rcefGetChrHandle(a)) * 10.0f;
+    return Ch_GetThickness(rcefGetChrHandle(a)) * 10.0f;
 }
 
 float func_001A3170(int a)
 {
-    return func_001109E0(rcefGetChrHandle(a)) * 10.0f;
+    return Ch_GetThicknessBtl(rcefGetChrHandle(a)) * 10.0f;
 }
 
 int MsSetChrDirF(int id, float v);
 void func_001A31A0(s32 arg0, float fparg0) {
-    MsSetChrDirF(arg0, func_001A3200(fparg0));
+    MsSetChrDirF(arg0, rcefAngleWrap(fparg0));
 }
 
-float func_001A31D0(int id) {
+float rcefGetChrDir(int id) {
     float v = 0.0f;
 
     func_001B6E48(id, &v);
-    v = func_001A3200(v);
+    v = rcefAngleWrap(v);
     return v;
 }
 
 double func_002E8D40(double, double);
 
-float func_001A3200(float angle) {
+float rcefAngleWrap(float angle) {
     if (angle < 0.0f) {
         angle = (float)((double)6.2831855f - func_002E8D40((double)(-angle), (double)6.2831855f));
     } else if (angle > 6.2831855f) {
@@ -652,7 +652,7 @@ float func_001A3200(float angle) {
     return angle;
 }
 
-float func_001A32A0(Vec4 *v) {
+float rcefVecToAngle(Vec4 *v) {
     float r = func_002E93A0(-v->z);
 
     if (v->x > 0.0f) {
@@ -661,20 +661,20 @@ float func_001A32A0(Vec4 *v) {
     return r;
 }
 
-void func_001A32F8(Vec4 *out, float a) {
+void rcefAngleToDir(Vec4 *out, float a) {
     out->x = -func_002E89C0(a);
     out->y = 0.0f;
     out->z = -func_002E8648(a);
     out->w = 0.0f;
 }
 
-float func_001A3348(float a)
+float rcefDirToAngle(float a)
 {
     return 4.712389f - a;
 }
 
 
-float func_001A3360(float a, float b)
+float rcAngleDiff(float a, float b)
 {
     double d = func_002ED038(a - b);
     float r;
@@ -693,7 +693,7 @@ void func_001A33F0(s32 arg0, s32 arg1) {
     MsSetChrVisible(arg0, arg1);
 }
 
-void func_001A33F8(s32 arg0, s32 arg1) {
+void rcefWeaponSetHide(s32 arg0, s32 arg1) {
     Chr *temp_2;
 
     temp_2 = MsGetWeaponHandle(arg0, 0);
@@ -732,7 +732,7 @@ void func_001A3568(Vec4 *v)
     } while (v->x == 0.0f && v->z == 0.0f);
 }
 
-float func_001A3620(int mode, float start, float end, float t)
+float rcefLerp(int mode, float start, float end, float t)
 {
     end -= start;
     switch (mode) {
@@ -747,7 +747,7 @@ float func_001A3620(int mode, float start, float end, float t)
 }
 
 
-void func_001A36D8(u8 r, u8 g, u8 b, u8 a, int frames)
+void rcefColorSet(u8 r, u8 g, u8 b, u8 a, int frames)
 {
     Vec4 c;
 
@@ -755,10 +755,10 @@ void func_001A36D8(u8 r, u8 g, u8 b, u8 a, int frames)
     c.y = g;
     c.z = b;
     c.w = a;
-    func_001A01B0(&D_00313CB0, &c, frames);
+    rcefWorkSetFromVf00(&D_00313CB0, &c, frames);
 }
 
-void func_001A3740(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int frames)
+void rcefColorFade(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int frames)
 {
     Vec4 c0;
     Vec4 c1;
@@ -771,15 +771,15 @@ void func_001A3740(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int f
     c1.y = g1;
     c1.z = b1;
     c1.w = a1;
-    func_001A01E0(&D_00313CB0, &c0, &c1, frames);
+    rcefWorkSet(&D_00313CB0, &c0, &c1, frames);
 }
 
 void func_001A37F0(void) {
-    func_001A0210(&D_00313CB0);
+    rcefWorkSwap(&D_00313CB0);
 }
 
 void func_001A3800(s32 arg0, s32 arg1) {
-    func_001C5E90(D_00313CB0.eff_id, arg0, arg1);
+    MsSetDamage(D_00313CB0.eff_id, arg0, arg1);
 }
 
 void func_001A3818(int a0, int a1, int a2, int a3, float f12)
@@ -802,7 +802,7 @@ void func_001A3848(int a0, int a1, int a2)
     D_00313CB0.blur.elapsed = 0;
 }
 
-void func_001A3870(s32 arg0) {
+void rcefCreateChrClut(s32 arg0) {
     Ch_ClutCreate(rcefGetChrHandle(arg0));
 }
 
@@ -820,10 +820,10 @@ void func_001A3890(int id, float *add, float *mul)
     int v;
 
     chr = rcefGetChrHandle(id);
-    count = func_00117BB8(chr);
+    count = Ch_ClutGetNb(chr);
     for (i = 0; i < count; i++) {
         size = Ch_ClutGetSize(chr, i);
-        src = func_00117C18(chr, i);
+        src = Ch_ClutGetOrgPtr(chr, i);
         dst = Ch_ClutGetPtr(chr, i);
         for (j = 0; j < size; j++, src += 4, dst += 4) {
             for (k = 0; k < 4; k++) {
@@ -838,7 +838,7 @@ void func_001A3890(int id, float *add, float *mul)
     }
 }
 
-void func_001A39F0(s32 arg0) {
+void rcefDisposeChrClut(s32 arg0) {
     Ch_ClutDispose(rcefGetChrHandle(arg0));
 }
 
@@ -847,18 +847,18 @@ void func_001A3A10(s32 arg0, float *matrix) {
 }
 
 extern float D_0065FD80[16];
-float func_00110AF0(Chr *);
-void func_001107D8(Chr *, float *, float *, float *);
+float Ch_GetDataScale(Chr *);
+void Ch_GetScale(Chr *, float *, float *, float *);
 
-void func_001A3A40(s32 id, float *src, float *dst)
+void rcefSetChrBaseMatrix(s32 id, float *src, float *dst)
 {
     float s[3];
     Chr *c;
     float sc;
 
     c = rcefGetChrHandle(id);
-    sc = func_00110AF0(c);
-    func_001107D8(c, &s[0], &s[1], &s[2]);
+    sc = Ch_GetDataScale(c);
+    Ch_GetScale(c, &s[0], &s[1], &s[2]);
     s[0] *= sc;
     s[1] *= sc;
     s[2] *= sc;
@@ -914,12 +914,12 @@ void func_001A3A40(s32 id, float *src, float *dst)
     }
 }
 
-void func_001A3BB0(s32 arg0) {
+void rcefResetChrBaseMatrix(s32 arg0) {
     Ch_SetOrgMatrix(rcefGetChrHandle(arg0), 0);
 }
 
-extern void func_001A2DD8(float *v);
-extern void func_001A2D58(float *m);
+extern void rcefVecToField(float *v);
+extern void rcMat4fSetScale001(float *m);
 
 void func_001A3BD8(int id, void *dst, float *in)
 {
@@ -928,13 +928,13 @@ void func_001A3BD8(int id, void *dst, float *in)
     float m[16];
 
     VU0_COPY_VEC_VF31(a, in);
-    func_001A2DD8(a);
+    rcefVecToField(a);
     func_001B6790(id, b);
-    func_001A2D58(m);
+    rcMat4fSetScale001(m);
     op_rt_m_yxz(dst, m, a, b);
 }
 
-extern void func_001A2D98(float *m);
+extern void rcMat4fSetScale0001(float *m);
 
 void func_001A3C50(int id, int elem, float *dst, float *in)
 {
@@ -953,7 +953,7 @@ void func_001A3C50(int id, int elem, float *dst, float *in)
     c = rcefGetChrHandle(id);
     func_002DD128(m3);
     VU0_COPY_VEC_VF31(v0, in);
-    func_001A2DD8(v0);
+    rcefVecToField(v0);
     v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
     op_rt_m_yxz(m0, m3, v0, v1);
     func_002DD128(m1);
@@ -971,7 +971,7 @@ void func_001A3C50(int id, int elem, float *dst, float *in)
                      : "memory");
     func_002DD128(m2);
     func_001B6790(id, m2 + 12);
-    func_001A2D98(dst);
+    rcMat4fSetScale0001(dst);
     func_002DCE38(dst, m1, dst);
     func_002DCE38(dst, m0, dst);
     m1[12] = -m1[12];
@@ -996,7 +996,7 @@ void func_001A3DC8(int id, int elem, float *dst, float *in)
 
     func_002DD128(m3);
     VU0_COPY_VEC_VF31(v0, in);
-    func_001A2DD8(v0);
+    rcefVecToField(v0);
     v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
     op_rt_m_yxz(m0, m3, v0, v1);
     func_002DD128(m1);
@@ -1012,7 +1012,7 @@ void func_001A3DC8(int id, int elem, float *dst, float *in)
                      : "=&r"(ki)
                      : "f"(k), "r"(p), "r"(q)
                      : "memory");
-    func_001A2D98(dst);
+    rcMat4fSetScale0001(dst);
     func_002DCE38(dst, m1, dst);
     func_002DCE38(dst, m0, dst);
 }
@@ -1038,13 +1038,13 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
     c = rcefGetChrHandle(id);
     func_002DD128(m4);
     VU0_COPY_VEC_VF31(v0, in_r);
-    func_001A2DD8(v0);
+    rcefVecToField(v0);
     v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
     m0_r = m0;
     op_rt_m_yxz(m0_r, m4, v0, v2);
     v0[0] = v0[2] = v0[3] = 0.0f;
     v0[1] = ang;
-    func_001A2DD8(v0);
+    rcefVecToField(v0);
     op_rt_m_yxz(m1, m4, v0, v2);
     func_002DD128(m2);
     Ch_ElemGetBaseMatrix(c, elem, m4);
@@ -1065,7 +1065,7 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
     q = m3 + 12;
     func_001B6790(id, q);
     VU0_SUB_XYZ_VF31_INPLACE(q, v1);
-    func_001A2D58(dst);
+    rcMat4fSetScale001(dst);
     func_002DCE38(dst, m2, dst);
     func_002DCE38(dst, m0_r, dst);
     m2[12] = -m2[12];
@@ -1075,7 +1075,7 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
     func_002DCE38(dst, m3, dst);
 }
 
-void func_001A40E0(int a, int b, float *out)
+void rcefGetChrElemOff(int a, int b, float *out)
 {
     float m0[16];
     float m1[16];
@@ -1085,9 +1085,9 @@ void func_001A40E0(int a, int b, float *out)
     float k;
     int ki;
 
-    i = func_001A3080(a, 0);
-    func_001072F8(c, b, m0);
-    func_001072F8(c, i, m1);
+    i = rcefGetChrElemNo(a, 0);
+    Ch_ElemGetMatrix(c, b, m0);
+    Ch_ElemGetMatrix(c, i, m1);
     p = m0 + 12;
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "lqc2     $vf30, 0(%1)\n"
@@ -1101,14 +1101,14 @@ void func_001A40E0(int a, int b, float *out)
 }
 
 void func_001A4190(s32 arg0, s32 arg1, float *out) {
-    func_001A40E0(arg0, func_001A3080(arg0, arg1), out);
+    rcefGetChrElemOff(arg0, rcefGetChrElemNo(arg0, arg1), out);
 }
 
-void func_001A41D0(int a, Vec4 *out)
+void rcefGetChrFrontVec(int a, Vec4 *out)
 {
     float m[16];
 
-    func_001A2E80(a, 0, m);
+    rcefGetChrMatrixOpt(a, 0, m);
     VU0_COPY_VEC_VF31(out, m + 8);
     rcVec3fNormalize(out);
 }
@@ -1139,11 +1139,11 @@ void func_001A4210(float *m, float *rot)
 void func_001A4288(s32 id) {
     Oef2SoundCue *se = op_oef2_a_get(D_00313CB0.res, 6, id);
 
-    func_002943B8(se);
+    op_oef2_sep_number_get(se);
     op_oef2_se_on(se, 0x40, 0x100);
 }
 
-void func_001A42D0(s32 id, s32 cue) {
+void rcefPlayStream(s32 id, s32 cue) {
     op_oef2_stream_cue(op_oef2_a_get(D_00313CB0.res, 6, id), cue, 0x800);
 }
 
@@ -1153,6 +1153,6 @@ void func_001A4310(s32 id) {
     }
 }
 
-void func_001A4370(s32 id, s32 b) {
-    func_0014D3F0(7, b, op_oef2_a_get(D_00313CB0.res, 5, id));
+void rcefSetVibrate(s32 id, s32 b) {
+    TkSetVibrateStream(7, b, op_oef2_a_get(D_00313CB0.res, 5, id));
 }

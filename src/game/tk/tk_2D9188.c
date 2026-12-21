@@ -40,7 +40,7 @@ void func_002D9208(char *arg0, char *arg1) {
 }
 
 /* two trailing ASCII digits of the string -> number */
-int func_002D9270(const char *s)
+int TkParseLast2Digits(const char *s)
 {
     const char *end;
     int tens, ones;
@@ -67,7 +67,7 @@ int func_002D92D8(void)
     int ret;
 
     if (FFXGetLang() == 0) {
-        if (func_002D9880() != 0) {
+        if (FFXGetAsiaMode() != 0) {
             ok = 0;
         }
     } else {

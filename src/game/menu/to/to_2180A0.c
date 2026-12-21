@@ -1,5 +1,5 @@
 /* tu_242 0x2180a0-0x218a78: low; ~TOBtlCtrlHelpWin (config/tu_map.tsv) */
-#define func_00218330 _hdr_func_00218330
+#define TOBtlDrawHelpWin _hdr_TOBtlDrawHelpWin
 #define MsMenuCheckChrLive _hdr_MsMenuCheckChrLive
 #include "common.h"
 #include "ffx/menu_queue.h"
@@ -9,7 +9,7 @@
 #include "ffx/battle_menu_ext.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_tk_ui_ext.h"
-#undef func_00218330
+#undef TOBtlDrawHelpWin
 #undef MsMenuCheckChrLive
 
 void *MsGetMenuChrInfo(int id, int kind);
@@ -25,16 +25,16 @@ void func_002180A0(void)
 }
 
 void func_00218470(void);
-void func_002184B8(void);
-void func_00218500(u16 id);
+void TOBtlCloseHelpWin(void);
+void TOBtlSetCommandHelpMes(u16 id);
 void TOBtlSetTargetHelpMes(int id);
 void TOBtlSetChangeHelpMes(unsigned int id);
-void func_002188A0(char *s);
+void TOBtlSetDirectHelpMes(char *s);
 
 void TOBtlCtrlHelpWin(void)
 {
     if (D_003252A4 == 0xFF) {
-        func_002184B8();
+        TOBtlCloseHelpWin();
         return;
     }
     if (D_003238E4 & 0x100) {
@@ -51,7 +51,7 @@ void TOBtlCtrlHelpWin(void)
         case 0x3118: {
             s16 id = (D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor];
             if (id == 0xFF) {
-                func_002184B8();
+                TOBtlCloseHelpWin();
                 return;
             }
             TOBtlSetChangeHelpMes(id);
@@ -60,14 +60,14 @@ void TOBtlCtrlHelpWin(void)
         case 0x3024:
         case 0x302A:
         case 0x3123:
-            func_002188A0(MsGetRomBtlText(0x3014, 0));
+            TOBtlSetDirectHelpMes(MsGetRomBtlText(0x3014, 0));
             break;
         default: {
             if ((D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor] == 0xFF) {
-                func_002184B8();
+                TOBtlCloseHelpWin();
                 return;
             }
-            func_00218500((u16)(D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor]);
+            TOBtlSetCommandHelpMes((u16)(D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor]);
             break;
         }
         }
@@ -79,7 +79,7 @@ void TOBtlCtrlHelpWin(void)
             if (toTarget.selectedMask & 0x38000) {
                 u8 *base;
                 BattleText *com = MsGetComData(0x30FF, &base);
-                func_002188A0((char *)base + com->name.parts[0].offset);
+                TOBtlSetDirectHelpMes((char *)base + com->name.parts[0].offset);
             } else {
                 TOBtlSetTargetHelpMes((u16)toTarget.selectedId);
             }
@@ -92,12 +92,12 @@ void TOBtlCtrlHelpWin(void)
             return;
         }
     }
-    func_002184B8();
+    TOBtlCloseHelpWin();
 }
 
 void func_001F3958(int a, void *text, int x, int y, int e);
 
-void func_00218330(void)
+void TOBtlDrawHelpWin(void)
 {
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
         TOSeqStartSceneNoErase(2, D_00570E28);
@@ -123,7 +123,7 @@ void func_00218470(void)
     }
 }
 
-void func_002184B8(void)
+void TOBtlCloseHelpWin(void)
 {
     D_003249AB = 0;
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
@@ -131,7 +131,7 @@ void func_002184B8(void)
     }
 }
 
-void func_00218500(u16 id)
+void TOBtlSetCommandHelpMes(u16 id)
 {
     u8 *base;
     char *s;
@@ -158,14 +158,14 @@ void TOBtlSetTargetHelpMes(int id)
     func_002F072C(b1, (char *)MsMenuGetText(1, 0x1048, 0));
     func_002F072C(b2, (char *)MsMenuGetText(1, 0x1049, 0));
     func_002EF0D0(D_00692480, 0, 0x80);
-    name = (char *)func_001BB190(id);
+    name = (char *)MsGetRamChrName(id);
     if (id >= 0x14) {
-        int kind = func_001BC190(id);
+        int kind = MsGetRamChrIconType(id);
 
         if (kind == 0x14) {
-            int sub = func_001BC1B0(id);
+            int sub = MsGetRamChrIconNumber(id);
 
-            if (func_0020B850() == 0 && func_001BD360() == 0) {
+            if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
                 D_00692480[0] = 0x2C;
                 D_00692480[1] = sub + 0x30;
                 D_00692480[2] = 0;
@@ -180,7 +180,7 @@ void TOBtlSetTargetHelpMes(int id)
             func_002F032C(D_00692480, b2);
         }
         if (kind == 0x16) {
-            b1[1] += func_001BC1B0(id);
+            b1[1] += MsGetRamChrIconNumber(id);
             func_002F072C(D_00692480, b0);
             func_002F032C(D_00692480, b1);
             func_002F032C(D_00692480, b2);
@@ -213,7 +213,7 @@ void TOBtlSetChangeHelpMes(unsigned int id)
     }
 }
 
-void func_002188A0(char *s)
+void TOBtlSetDirectHelpMes(char *s)
 {
     if (s != 0) {
         func_002EF0D0(D_00692480, 0, 0x80);

@@ -8,7 +8,7 @@
 
 int func_0019D040(int a)
 {
-    return func_0019AB50(a + 0x5B, 6, 2)->w00;
+    return rcbgFpGetWork(a + 0x5B, 6, 2)->w00;
 }
 
 int func_0019D068(void)
@@ -21,10 +21,10 @@ int func_0019D070(int a)
     return func_0019D040(a);
 }
 
-void func_0019D090(void *p, int a, float *v)
+void Yn_PSimSetPos(void *p, int a, float *v)
 {
     if (p != 0 && a < 2) {
-        func_00198760(p, a, v);
+        rcbgPSimSetPos(p, a, v);
     }
 }
 
@@ -34,16 +34,16 @@ void func_0019D0B0(void) {
 void func_0019D0B8(void) {
 }
 
-W3Obj *func_0019D0C0(void)
+W3Obj *Yn_SeaGetWork(void)
 {
-    return func_0019AB50(0x5A, 6, 2);
+    return rcbgFpGetWork(0x5A, 6, 2);
 }
 
-void func_0019D0E8(float *a)
+void Yn_SeaSetAng(float *a)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         func_002DD948(obj->angles, a);
     }
@@ -53,18 +53,18 @@ float *Yn_SeaGetAng(void)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         return obj->angles;
     }
     return 0;
 }
 
-void func_0019D150(float *a)
+void Yn_SeaSetPos(float *a)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         func_002DD948(obj->position, a);
     }
@@ -74,14 +74,14 @@ float *Yn_SeaGetPos(void)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         return obj->position;
     }
     return 0;
 }
 
-void func_0019D1B8(void *a)
+void Yn_SeaSetMatrix(void *a)
 {
     func_002DD0C0(&D_0065FD40, a);
 }
@@ -96,11 +96,11 @@ struct W3Whole *Yn_SeaGetMatrix(void)
     return &D_0065FD40;
 }
 
-void func_0019D1E8(float x, float y)
+void Yn_SeaSetUvSpd(float x, float y)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         obj->f60 = x;
         obj->f64 = y;
@@ -112,7 +112,7 @@ float *func_0019D230(void)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         return &obj->f60;
     }
@@ -123,7 +123,7 @@ void func_0019D258(void)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         obj->flagsE3 &= ~4;
     }
@@ -133,7 +133,7 @@ void func_0019D288(void)
 {
     W3Obj *obj;
 
-    obj = func_0019D0C0();
+    obj = Yn_SeaGetWork();
     if (obj != 0) {
         obj->flagsE3 |= 4;
     }
@@ -155,17 +155,17 @@ void func_0019D2D0(void)
 {
 }
 
-void func_0019D2D8(int a, int b, int c, int unused)
+void Yn_FPm173Start(int a, int b, int c, int unused)
 {
     void *p;
 
     p = func_00194AB0(0x20008, 0);
     if (p != 0) {
-        func_0019B810(p, a, b, c);
+        rcbgFPm173Start(p, a, b, c);
     }
 }
 
-void func_0019D348(void)
+void Yn_FPm173End(void)
 {
     void *p;
 

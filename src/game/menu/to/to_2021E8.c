@@ -27,12 +27,12 @@ typedef struct AlbhedTbl {
 
 extern AlbhedTbl _albhed_D_006673D8[] __asm__("D_006673D8");
 
-s32 func_002021F8(u8 *src, u8 *dst)
+s32 TOConvAlbhedWord(u8 *src, u8 *dst)
 {
     s32 ret;
     int c;
 
-    if (func_0020B850() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
         c = *src;
         __asm__("" : : : "memory");
         if ((u8)c >= 0xAF) {
@@ -197,7 +197,7 @@ u8 *TOSkipCode(u8 *s)
     return s;
 }
 
-void func_00202468(u8 *text, MenuCmd *win, TextItem *out)
+void TOScanDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
 {
     s16 size[2];
 
@@ -223,7 +223,7 @@ void func_00202468(u8 *text, MenuCmd *win, TextItem *out)
     case 10:
         break;
     case 11:
-        out->box.x0 += func_002083E8(text[1]);
+        out->box.x0 += TOGetButtonIconWidth(text[1]);
         break;
     case 12:
     case 13:
@@ -234,7 +234,7 @@ void func_00202468(u8 *text, MenuCmd *win, TextItem *out)
     }
 }
 
-void func_002025A8(u8 *text, MenuCmd *win, TextItem *out)
+void TOSetDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
 {
     s16 size[2];
 
@@ -285,7 +285,7 @@ void func_002025A8(u8 *text, MenuCmd *win, TextItem *out)
         if (win->x9C == 0 && win->x90 < win->x98) {
             win->x90++;
         }
-        out->box.x0 += func_002083E8(text[1]);
+        out->box.x0 += TOGetButtonIconWidth(text[1]);
         break;
     case 14:
         if ((u8)(text[1] - 0x30) < 4) {
@@ -355,7 +355,7 @@ int _TOInitMessageWaitNormal(MenuCmd *win)
 {
     win->x90 = 0;
     win->xA4 = 0;
-    switch (func_0020B850()) {
+    switch (TOGetFFXLang()) {
     case 0:
     case 1:
     case 16:
@@ -391,7 +391,7 @@ static inline s32 clamp_0(s32 x, s32 hi) {
     return x;
 }
 
-s32 func_00202A10(MenuCmd *arg0) {
+s32 TOTextScrollStepLang(MenuCmd *arg0) {
     arg0->x90 = clamp_0(arg0->x90, arg0->x98);
     if (arg0->x90 >= arg0->x98) {
         arg0->sub = arg0->state = 2;
@@ -399,9 +399,9 @@ s32 func_00202A10(MenuCmd *arg0) {
             arg0->sub = 3;
         }
         arg0->fn[5] = func_00202AD8;
-        arg0->fn[7] = func_00202A10;
+        arg0->fn[7] = TOTextScrollStepLang;
     }
-    func_00203FC0(arg0);
+    TOTextScrollTick(arg0);
     arg0->x90 = clamp_0(arg0->x90, arg0->x98);
     return 0;
 }
@@ -450,7 +450,7 @@ int _TODrawMessageWaitNormal(MenuCmd *win)
                 win->x90++;
             }
             if (win->h10 == 0x4000) {
-                switch (func_002021F8(win->cursor, albhed_buf)) {
+                switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
                     item.f13 = 0x60;
                     break;
@@ -461,9 +461,9 @@ int _TODrawMessageWaitNormal(MenuCmd *win)
                     item.f13 = 0x56;
                     break;
                 }
-                func_00204CA8(albhed_buf, font_buf);
+                TOGetFontInfo(albhed_buf, font_buf);
             } else {
-                func_00204CA8(win->cursor, font_buf);
+                TOGetFontInfo(win->cursor, font_buf);
             }
             TOMakePktFont1612(&item, font_buf);
             break;
@@ -485,15 +485,15 @@ int _TODrawMessageWaitNormal(MenuCmd *win)
                 if (win->cursor[1] >= 0xC0) {
                     if (win->x90 != win->x94) {
                         if (win->x8C + 1 == win->x90) {
-                            func_002025A8(win->cursor, win, &item);
+                            TOSetDrawInfo(win->cursor, win, &item);
                         }
                     }
                     win->x8C++;
                 } else if (win->x8C >= win->x94) {
-                    func_002025A8(win->cursor, win, &item);
+                    TOSetDrawInfo(win->cursor, win, &item);
                 }
             } else {
-                func_002025A8(win->cursor, win, &item);
+                TOSetDrawInfo(win->cursor, win, &item);
             }
             break;
         case 3:
@@ -510,7 +510,7 @@ int _TODrawMessageWaitNormal(MenuCmd *win)
     return 0;
 }
 
-int func_00202E98(MenuCmd *win)
+int TOFirstInitMessageNormal(MenuCmd *win)
 {
     _TOGetMessageWH(win->id, win->messageStart, &win->w, &win->h, win->h1A, 0x100);
     return 0;
@@ -576,7 +576,7 @@ int func_00203108(MenuCmd *m)
     m->state = 2;
     m->x90 = m->x98;
     m->fn[5] = func_00202940;
-    m->fn[7] = func_00202A10;
+    m->fn[7] = TOTextScrollStepLang;
     return 0;
 }
 
@@ -663,7 +663,7 @@ int _TOInitMessageWaitNamesp(MenuCmd *o)
     return 0;
 }
 
-s32 func_00203358(MenuCmd *m)
+s32 TOTextScrollStep(MenuCmd *m)
 {
     m->x90 = (m->x90 > m->x98) ? m->x98 : (m->x90 < 0) ? 0 : m->x90;
     if (m->x90 >= m->x98 && m->xA4 == 0) {
@@ -672,9 +672,9 @@ s32 func_00203358(MenuCmd *m)
             m->sub = 3;
         }
         m->fn[5] = func_00202AD8;
-        m->fn[7] = func_00203358;
+        m->fn[7] = TOTextScrollStep;
     }
-    func_00203FC0(m);
+    TOTextScrollTick(m);
     m->x90 = (m->x90 > m->x98) ? m->x98 : (m->x90 < 0) ? 0 : m->x90;
     return 0;
 }
@@ -711,9 +711,9 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
                 if (win->h10 == 0x4000) {
                     p->f13 = 0;
                 }
-                func_00204CA8(win->cursor, buf);
+                TOGetFontInfo(win->cursor, buf);
             } else if (win->h10 == 0x4000) {
-                switch (func_002021F8(win->cursor, albhed_buf)) {
+                switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
                     p->f13 = 0x60;
                     break;
@@ -724,9 +724,9 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
                     p->f13 = 0x56;
                     break;
                 }
-                func_00204CA8(albhed_buf, buf);
+                TOGetFontInfo(albhed_buf, buf);
             } else {
-                func_00204CA8(win->cursor, buf);
+                TOGetFontInfo(win->cursor, buf);
             }
             TOMakePktFont1612(p, buf);
             break;
@@ -755,16 +755,16 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
             if (win->cursor[0] == 9) {
                 if (win->cursor[1] >= 0xC0) {
                     if (win->x8C >= win->x94) {
-                        func_002025A8(win->cursor, win, p);
+                        TOSetDrawInfo(win->cursor, win, p);
                         win->x90 = ++win->x8C;
                     } else {
                         win->x8C++;
                     }
                 } else if (win->x8C >= win->x94) {
-                    func_002025A8(win->cursor, win, p);
+                    TOSetDrawInfo(win->cursor, win, p);
                 }
             } else {
-                func_002025A8(win->cursor, win, p);
+                TOSetDrawInfo(win->cursor, win, p);
             }
             break;
         case 3:
@@ -825,9 +825,9 @@ int _TODrawMovieMessageWaitNamesp(MenuCmd *win)
                 if (win->h10 == 0x4000) {
                     p->f13 = 0;
                 }
-                func_00204CA8(win->cursor, buf);
+                TOGetFontInfo(win->cursor, buf);
             } else if (win->h10 == 0x4000) {
-                switch (func_002021F8(win->cursor, albhed_buf)) {
+                switch (TOConvAlbhedWord(win->cursor, albhed_buf)) {
                 case 0:
                     p->f13 = 0x60;
                     break;
@@ -838,9 +838,9 @@ int _TODrawMovieMessageWaitNamesp(MenuCmd *win)
                     p->f13 = 0x56;
                     break;
                 }
-                func_00204CA8(albhed_buf, buf);
+                TOGetFontInfo(albhed_buf, buf);
             } else {
-                func_00204CA8(win->cursor, buf);
+                TOGetFontInfo(win->cursor, buf);
             }
             TOMakePktMovieFont1612(p, buf);
             break;
@@ -867,16 +867,16 @@ int _TODrawMovieMessageWaitNamesp(MenuCmd *win)
             if (win->cursor[0] == 9) {
                 if (win->cursor[1] >= 0xC0) {
                     if (win->x8C >= win->x94) {
-                        func_002025A8(win->cursor, win, p);
+                        TOSetDrawInfo(win->cursor, win, p);
                         win->x90 = ++win->x8C;
                     } else {
                         win->x8C++;
                     }
                 } else if (win->x8C >= win->x94) {
-                    func_002025A8(win->cursor, win, p);
+                    TOSetDrawInfo(win->cursor, win, p);
                 }
             } else {
-                func_002025A8(win->cursor, win, p);
+                TOSetDrawInfo(win->cursor, win, p);
             }
             break;
         case 3:

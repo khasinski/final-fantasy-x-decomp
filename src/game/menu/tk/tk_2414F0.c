@@ -40,7 +40,7 @@ int TOMenuGetDummyAnalogControler(int i) {
     return 0x80;
 }
 
-void func_002415B8(int v) {
+void TkMenuSetDummyControlerPending(int v) {
     D_0069A7DC = v;
 }
 

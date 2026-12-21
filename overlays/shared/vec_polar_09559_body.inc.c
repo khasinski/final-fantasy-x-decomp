@@ -2,7 +2,7 @@
     float z;
     float one;
 
-    func_0026BE48(m, -angle);
+    pppGetRotMatrixY(m, -angle);
     one = 1.0f;
     z = 0.0f;
     out[0] = len;

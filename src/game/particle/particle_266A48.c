@@ -403,8 +403,8 @@ void func_00266E08(ObjTable *tbl)
     u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 more bytes */
     int i;
 
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
+    MsCopyScreenMatrix(D_006A3A70);
+    MsCopyCameraMatrix(D_006A3970);
     frame = tbl->u.head.frame;
     n = tbl->prev;
     for (i = 0; i < tbl->u.head.count; i++) {

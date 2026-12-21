@@ -1,21 +1,21 @@
 /* tu_341 0x2d7090-0x2d7c20: low; ~Snd (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: pad/event glue (see w10.h). */
 #define SndStartShoutStream _hdr_SndStartShoutStream
-#define func_002D72F8 _hdr_func_002D72F8
+#define Atel_StreamSeek _hdr_Atel_StreamSeek
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_sound_ext.h"
 #undef SndStartShoutStream
-#undef func_002D72F8
+#undef Atel_StreamSeek
 
-s32 func_002D7090(s32 a) {
+s32 SndSep_IsValidHandle(s32 a) {
     u32 m = a & 0x80000000;
     return m == 0;
 }
 
-u32 func_002D70A0(u32 v) {
+u32 SndSep_HandleIndex(u32 v) {
     return v & 0x7FFFFFFF;
 }
 
@@ -29,7 +29,7 @@ void func_002D70D0(int a, int b) {
     func_00252988(a, b);
 }
 
-void func_002D70D8(u32 a) {
+void SndPlayClick(u32 a) {
     func_00252888(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
 }
 
@@ -37,7 +37,7 @@ extern char D_00576180[];
 extern char D_00576188[];
 extern char D_00576190[];
 
-void func_002D70F8(u32 a, char *buf)
+void SndStreamPCName(u32 a, char *buf)
 {
     int c1 = (a >> 6) & 0x1F;
     int c2 = a & 0x1F;
@@ -73,7 +73,7 @@ void func_002D70F8(u32 a, char *buf)
 
 extern u16 *D_00308938;
 
-u32 func_002D71C0(u32 a0)
+u32 SndStreamDVDPos(u32 a0)
 {
     u32 x = a0 >> 12;
     u32 mid = (x / 100) % 100;
@@ -125,7 +125,7 @@ u32 func_002D71C0(u32 a0)
 
 /* Module: sound driver wrappers (calls into the 0x25xxxx sound library; handle = bit31 flag + 31 bit id) */
 
-s32 func_002D72F8(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
+s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
     char name[0x10];
     char name2[0x10];
     s32 base;
@@ -139,15 +139,15 @@ s32 func_002D72F8(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
     }
     if (pos == 0xFFFFFFFF) {
         n = 1;
-        func_002D70F8(id, name);
+        SndStreamPCName(id, name);
         D_0078BBA4 = 0x78;
         func_002F072C(D_0078BBB0, name);
         func_002F072C(D_0078BBD0, name);
-        func_002D5CB0(D_0078BBB0);
-        pos = func_002D71C0(0x504);
+        SndToUpper(D_0078BBB0);
+        pos = SndStreamDVDPos(0x504);
         *mode = 0x19;
     } else {
-        func_002D70F8(id, name2);
+        SndStreamPCName(id, name2);
         func_002F072C(D_0078BBD0, name2);
     }
     cd = GetCD();
@@ -164,7 +164,7 @@ s32 func_002D72F8(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
     return ret;
 }
 
-void func_002D7430(u32 a, int *b, int *c)
+void Atel_GetVoiceStreamParams(u32 a, int *b, int *c)
 {
     u32 v = a >> 12;
 
@@ -193,22 +193,22 @@ void func_002D7480(u32 id, int a1, int a2) {
     Cfg2D7480 *cfg = (Cfg2D7480 *)TkGetFFXCofingAdrs();
 
     if (D_00576479 != 0 && D_005661F4 == 0) {
-        if (func_002D71C0(id) == 0xFFFFFFFF) {
-            func_002D70F8(id, buf);
+        if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
+            SndStreamPCName(id, buf);
             D_0078BBA4 = 0x78;
             func_002F072C(D_0078BBB0, buf);
             id = 0x504;
             func_002F072C(D_0078BBD0, buf);
-            func_002D5CB0(D_0078BBB0);
+            SndToUpper(D_0078BBB0);
             a1 = 0x19;
             a2 = 1;
         }
-        func_002D70F8(id, buf);
+        SndStreamPCName(id, buf);
         func_002F072C(D_0078BBD0, buf);
         func_00252BB0((int)buf, 0, 0);
     } else {
-        u32 v = func_002D71C0(id);
-        int r = func_002D72F8(&sp10, &a2, &a1, id, v);
+        u32 v = SndStreamDVDPos(id);
+        int r = Atel_StreamSeek(&sp10, &a2, &a1, id, v);
         int bit = cfg->b11[a1 / 8] & (1 << (a1 % 8));
         int flag;
         char *name = D_00576198;
@@ -224,7 +224,7 @@ void func_002D7480(u32 id, int a1, int a2) {
         }
         func_00252BB0((int)name, r, off);
     }
-    func_002D5DB8();
+    SndSqsIopFrame();
     D_0078BB70.pend |= 1;
     D_0078BA1C |= D_0078BB70.pend;
 }
@@ -234,14 +234,14 @@ void SndStandbyStream(s32 v)
     int first;
     s32 second;
 
-    func_002D7430((u32) v, &first, &second);
+    Atel_GetVoiceStreamParams((u32) v, &first, &second);
     func_002D7480((u32) v, first, second);
     D_0078BA14 = 1;
 }
 
 void func_002D76A8(void)
 {
-    func_00253580();
+    SqsStraightStreamingStart();
 }
 
 void func_002D76B0(void)
@@ -261,12 +261,12 @@ int func_002D76C0(void)
 
 void SndSetStraightStreamVolumeDirect(int a)
 {
-    func_002535D8(a);
+    SqsStraightStreamingVolumeDirect(a);
 }
 
 void func_002D76E8(int a, int b)
 {
-    func_00253600(a, b);
+    SqsStraightStreamingVolumeTranslate(a, b);
 }
 
 void func_002D76F0(int a, int b)
@@ -283,13 +283,13 @@ void SndStartBattleStream(int a, int b, int c)
 
 void func_002D7738(void *buffer, int size)
 {
-    func_00253788((int)buffer, size);
+    SqsShoutStreamingDataSend((int)buffer, size);
 }
 
 void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {
     u32 temp_2;
 
-    ((void (*)(s32, s32, s32))func_00253860)(arg0, arg1, (func_0014AC20() != 0) ? arg2 : 0); /* DEBT(TYPE): func_00253860 reads only the first argument */
+    ((void (*)(s32, s32, s32))SqsShoutStreamingStart)(arg0, arg1, (func_0014AC20() != 0) ? arg2 : 0); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
     temp_2 = D_0078BB80.pend | 1;
     D_0078BB80.pend = temp_2;
     D_0078BA0C |= temp_2;
@@ -302,7 +302,7 @@ void SndStartStream(void) {
     D_0078BA08 |= 1;
     D_0078BA10 |= 1;
     D_0078BA14 = 0;
-    func_00252C10(0x3F, (func_0014AC20() == 0) ? 0 : 0x7F);
+    iVoiceStart(0x3F, (func_0014AC20() == 0) ? 0 : 0x7F);
     temp_3 = D_0078BB70.pend | 1;
     temp_5 = D_0078BB90.pend | 1;
     D_0078BB90.pend = temp_5;
@@ -318,7 +318,7 @@ void SndStartStream2(s32 a, s32 b) {
     D_0078BA10 |= 1;
     D_0078BA08 = 1;
     D_0078BA14 = 0;
-    func_00252C10(a, (func_0014AC20() != 0) ? b : 0);
+    iVoiceStart(a, (func_0014AC20() != 0) ? b : 0);
     temp_3 = D_0078BB70.pend | 1;
     temp_5 = D_0078BB90.pend | 1;
     D_0078BB90.pend = temp_5;
@@ -329,13 +329,13 @@ void SndStartStream2(s32 a, s32 b) {
 
 void SndStopStream(void)
 {
-    func_002D67F8(0);
+    TkSndSetStandbyVoice(0);
     func_00252B78();
 }
 
 void SndStopBattleStream(void)
 {
-    func_002D67F8(0);
+    TkSndSetStandbyVoice(0);
     func_00252B78();
 }
 
@@ -356,40 +356,40 @@ u32 func_002D7970(void)
 
 void SndSepPlaySimple(int handle)
 {
-    SndPlay(func_002D7090(handle), func_002D70A0(handle), 0x3F, 0x7F);
+    SndPlay(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), 0x3F, 0x7F);
 }
 
 void SndSepPlay(int handle, int a, int b)
 {
-    SndPlay(func_002D7090(handle), func_002D70A0(handle), a, b);
+    SndPlay(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
 }
 
 void SndSepVolumeDirect(int handle, int a)
 {
-    SqsSeVolumeDirect(func_002D7090(handle), func_002D70A0(handle), a);
+    SqsSeVolumeDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a);
 }
 
 void SndSepPanDirect(int handle, int a)
 {
-    SqsSePanDirect(func_002D7090(handle), func_002D70A0(handle), a);
+    SqsSePanDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a);
 }
 
 void SndSepVolumeTranslate(int handle, int a, int b)
 {
-    SqsSeVolumeTranslate(func_002D7090(handle), func_002D70A0(handle), a, b);
+    SqsSeVolumeTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
 }
 
-void func_002D7B28(int handle, int a)
+void SndSepVolumeFadeOut2(int handle, int a)
 {
-    SqsSeVolumeTranslate(func_002D7090(handle), func_002D70A0(handle), a, 0);
+    SqsSeVolumeTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, 0);
 }
 
-void func_002D7B80(int handle, int a, int b)
+void SndSepPanTranslate(int handle, int a, int b)
 {
-    func_00252A58(func_002D7090(handle), func_002D70A0(handle), a, b);
+    func_00252A58(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
 }
 
 void SndSepStop(int handle)
 {
-    func_002D70D0(func_002D7090(handle), func_002D70A0(handle));
+    func_002D70D0(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle));
 }

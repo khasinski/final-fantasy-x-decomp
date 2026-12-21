@@ -178,7 +178,7 @@ int func_00171E38(void) {
     return 130;
 }
 
-int func_00171E40(void) {
+int dvd_cd_fat_data_size_english(void) {
     return 2;
 }
 
@@ -190,31 +190,31 @@ int func_00171E50(void) {
     return 15;
 }
 
-int func_00171E58(void) {
+int dvd_cd_id_sector_lang2(void) {
     return 279;
 }
 
-int func_00171E60(void) {
+int dvd_cd_fat_sector_lang2(void) {
     return 280;
 }
 
-int func_00171E68(void) {
+int dvd_cd_fid_sector_lang2(void) {
     return 344;
 }
 
-int func_00171E70(void) {
+int dvd_cd_fat_size_lang2(void) {
     return 0x20000;
 }
 
-int func_00171E78(void) {
+int dvd_cd_id_size_lang2(void) {
     return 48;
 }
 
-int func_00171E80(void) {
+int dvd_cd_fid_size_lang2(void) {
     return 130;
 }
 
-int func_00171E88(void) {
+int dvd_cd_fat_data_size_lang2(void) {
     return 2;
 }
 
@@ -226,31 +226,31 @@ int func_00171E98(void) {
     return 15;
 }
 
-int func_00171EA0(void) {
+int dvd_cd_id_sector_lang5(void) {
     return 279;
 }
 
-int func_00171EA8(void) {
+int dvd_cd_fat_sector_lang5(void) {
     return 280;
 }
 
-int func_00171EB0(void) {
+int dvd_cd_fid_sector_lang5(void) {
     return 344;
 }
 
-int func_00171EB8(void) {
+int dvd_cd_fat_size_lang5(void) {
     return 0x20000;
 }
 
-int func_00171EC0(void) {
+int dvd_cd_id_size_lang5(void) {
     return 48;
 }
 
-int func_00171EC8(void) {
+int dvd_cd_fid_size_lang5(void) {
     return 130;
 }
 
-int func_00171ED0(void) {
+int dvd_cd_fat_data_size_lang5(void) {
     return 2;
 }
 

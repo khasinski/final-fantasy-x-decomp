@@ -19,7 +19,7 @@ extern char D_00568F40[];
 void func_00100108(void *);
 s32 SgRealloc(s32 a, s32 b);
 
-void func_001008D8(Chr *chr)
+void SG_InitBones(Chr *chr)
 {
     char buf[0x20];
     ChrHdr *hdr = chr->hdr;
@@ -27,27 +27,27 @@ void func_001008D8(Chr *chr)
 
     chr->slots = user_malloc(hdr->h0A * sizeof(ChrSlot), 6, D_00568F00, 0xE1);
     func_002F0008(buf, D_00568F28, chr->w04);
-    func_0011BB08(chr->slots, buf, -1);
-    func_0011CFB8(chr->slots, 1);
+    Sg_MemSetStr(chr->slots, buf, -1);
+    Sg_MemSetType(chr->slots, 1);
     CALL_func_002ED0E0_INT(chr->slots, hdr->h0A * sizeof(ChrSlot));
 
     chr->p754 = user_malloc(hdr->h0A * 9 * sizeof(ChrUpdateLink), 6, D_00568F00, 0xE7);
     func_002F0008(buf, D_00568F30, chr->w04);
-    func_0011BB08(chr->p754, buf, -1);
-    func_0011CFB8(chr->p754, 1);
+    Sg_MemSetStr(chr->p754, buf, -1);
+    Sg_MemSetType(chr->p754, 1);
     func_002ED0E0((u8 *)chr->p754, hdr->h0A * 9 * sizeof(ChrUpdateLink));
 
     chr->ents = user_malloc(hdr->h06 * sizeof(ChrEnt), 6, D_00568F00, 0xED);
     func_002F0008(buf, D_00568F38, chr->w04);
-    func_0011BB08(chr->ents, buf, -1);
-    func_0011CFB8(chr->ents, 1);
+    Sg_MemSetStr(chr->ents, buf, -1);
+    Sg_MemSetType(chr->ents, 1);
     CALL_func_002ED0E0_INT(chr->ents, hdr->h06 * sizeof(ChrEnt));
 
     if (hdr->h2C != 0) {
         chr->p324 = user_malloc(hdr->h2C * 0x60, 6, D_00568F00, 0xF4);
         func_002F0008(buf, D_00568F40, chr->w04);
-        func_0011BB08(chr->p324, buf, -1);
-        func_0011CFB8(chr->p324, 1);
+        Sg_MemSetStr(chr->p324, buf, -1);
+        Sg_MemSetType(chr->p324, 1);
         CALL_func_002ED0E0_INT(chr->p324, hdr->h2C * 0x30);
     }
 
@@ -121,7 +121,7 @@ void func_001008D8(Chr *chr)
 }
 
 void func_001001B8(ChrHdr *hdr);
-void func_001053C0(ParamTblEntry *, u32);
+void Ch_RelElemMapping(ParamTblEntry *, u32);
 
 void Ch_ArcMapping(ParamTbl *arc)
 {
@@ -138,7 +138,7 @@ void Ch_ArcMapping(ParamTbl *arc)
                     func_001001B8(arc->entries[0].payload.data);
                     break;
                 case 4:
-                    func_001053C0(&arc->entries[4], diff);
+                    Ch_RelElemMapping(&arc->entries[4], diff);
                     break;
                 case 1:
                     Ch_TexDataMapping(arc->entries[1].payload.data);
@@ -316,7 +316,7 @@ void Ch_CbArcMapping(ChrParam *r_in, ParamTbl *arc_in)
 extern char D_00568F50[];
 int Sg_MemGetSize(u8 *p);
 
-ChrParam *func_00101210(s32 id, ParamTbl *arc)
+ChrParam *Ch_BlkAllocate(s32 id, ParamTbl *arc)
 {
     ChrParam *r = 0;
     s32 i;
@@ -337,14 +337,14 @@ ChrParam *func_00101210(s32 id, ParamTbl *arc)
         r->effectSize = size;
         r->residentEffect = user_malloc(size, 6, D_00568F00, 0x19E);
         func_002F0008(D_00308100, D_00568F50, ch_create_chrname(id));
-        func_0011BB08(r->residentEffect, D_00308100, -1);
-        func_0011CFB8(r->residentEffect, 5);
+        Sg_MemSetStr(r->residentEffect, D_00308100, -1);
+        Sg_MemSetType(r->residentEffect, 5);
         func_002EEF1C(r->residentEffect, r->effectSource, r->effectSize);
     }
     return r;
 }
 
-ChrParam *func_00101368(s32 id, ChrHdr *hdr, ChrParamSub *tex)
+ChrParam *Ch_BlkNew(s32 id, ChrHdr *hdr, ChrParamSub *tex)
 {
     ChrParam *r = 0;
     s32 i;
@@ -394,7 +394,7 @@ char *sg_getdbname(int a)
     return D_00568F00;
 }
 
-s32 func_001014C0(int c)
+s32 sg_getdbnum(int c)
 {
     switch (c) {
     case 'k':
@@ -415,7 +415,7 @@ s32 func_001014C0(int c)
     return -1;
 }
 
-s32 func_00101528(int i)
+s32 sg_getdbtype(int i)
 {
     switch (i) {
     case 6:
@@ -442,7 +442,7 @@ enum { CHR_NAME, CHR_CAPITALIZED_NAME, CHR_SECTION, CHR_NAME_STRIDE };
 extern char *D_0057CD90[];
 char *func_0011D6D0(char *s);
 
-s32 func_00101590(char *s4, char *s2)
+s32 Ch_IdGetFromName(char *s4, char *s2)
 {
     s32 i;
     char *p;
@@ -497,7 +497,7 @@ void Chb_AttachMotionTBL_OLD(ChrParam *r);
 char *ch_create_name(s32 id);
 char *ch_create_section(s32 id);
 s32 Ch_DataRead(s32 id);
-s32 func_00113480(s32 a);
+s32 Ch_ReadSync(s32 a);
 s32 Cache_CheckYet(s32 a, s32 id);
 
 ChrParam *Ch_BlkGetHandle(s32 id)
@@ -530,7 +530,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
         func_002F0008(buf0, D_00569228, buf1, name);
         p = Sg_PcRead(buf0);
         if (p != 0) {
-            r = func_00101210(id, p);
+            r = Ch_BlkAllocate(id, p);
             r->tag = tag;
             r->identity.flagsWord |= 2;
             func_002F0008(buf0, D_00569238, buf1, name);
@@ -538,7 +538,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             tex = Sg_PcRead(buf0);
             if (tex != 0) {
                 register s32 f __asm__("$3"); /* DEBT(REG): Load the flag word in v1 before assigning the texture pointer. */
-                func_0011BB08(tex, buf0, -1);
+                Sg_MemSetStr(tex, buf0, -1);
                 Ch_TexDataMapping(tex);
                 f = r->identity.flagsWord;
                 r->sub14 = tex;
@@ -556,13 +556,13 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             if (p == 0) {
                 return 0;
             }
-            func_0011BB08(p, buf0, -1);
+            Sg_MemSetStr(p, buf0, -1);
             func_002F0008(buf0, D_00569238, buf1, name);
             func_0011C348(0x80);
             tex = Sg_PcRead(buf0);
-            func_0011BB08(tex, buf0, -1);
+            Sg_MemSetStr(tex, buf0, -1);
             Ch_TexDataMapping(tex);
-            r = func_00101368(id, p, tex);
+            r = Ch_BlkNew(id, p, tex);
             r->tag = tag;
             func_002F072C((char *)r->motionName, buf1);
             func_002F072C(r->identity.text.name, name);
@@ -573,7 +573,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             arg3 = name;
         }
         func_002F0008(buf0, fmt, arg2, arg3);
-        func_0011BB08(p, buf0, -1);
+        Sg_MemSetStr(p, buf0, -1);
         return r;
     } else {
         if (ffx_debugmode != 0) {
@@ -597,17 +597,17 @@ ChrParam *Ch_BlkGetHandle(s32 id)
         p = Cache_Exist3(1, id);
         if (p == 0) {
             Ch_DataRead(id);
-            func_00113480(0);
+            Ch_ReadSync(0);
             p = Cache_Exist3(1, id);
             if (p == 0) {
                 return 0;
             }
         }
         if (Cache_CheckYet(1, id) == 1) {
-            func_00113480(0);
+            Ch_ReadSync(0);
         }
         Cache_Use(1, id);
-        r = func_00101210(id, p);
+        r = Ch_BlkAllocate(id, p);
         r->tag = tag;
         if (ffx_debugmode != 0) {
             func_002F0008(buf1, D_00569280, sec, name);
@@ -635,7 +635,7 @@ void Ch_BlkDispose(ChrParam *r)
             ChN_DisposeSystemMGRP(r->w0, 1);
             ChN_DisposeSystemMGRP(r->w0, 2);
             ChN_DisposeSystemMGRP(r->w0, 3);
-            func_00111500(1, r->w0);
+            Cache_Unuse(1, r->w0);
             if (r->residentEffect != 0) {
                 func_0011D590(r->residentEffect, 6);
                 r->residentEffect = 0;
@@ -660,7 +660,7 @@ void Ch_BlkDispose(ChrParam *r)
     }
 }
 
-Chr *func_00101CB0(s32 id)
+Chr *Ch_HandleFromId(s32 id)
 {
     Chr *p;
 
@@ -677,7 +677,7 @@ int ChN_DataDispose(int id, int quiet)
     ChrParam *r;
     s32 w;
 
-    if (func_00101CB0(id) != 0) {
+    if (Ch_HandleFromId(id) != 0) {
         if (quiet != 0) {
             yiAssert(0, D_005692A0, D_005692B8, ch_create_chrname(id));
         }
@@ -693,7 +693,7 @@ int ChN_DataDispose(int id, int quiet)
     return 0;
 }
 
-void func_00101DA8(void)
+void Ch_BlkDisposeAll(void)
 {
     s32 i;
 
@@ -764,9 +764,9 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         chr->h760 = c256;
         chr->flags.raw |= bit31;
     } else {
-        func_00112A70(chr, slot->clip.samples, 0, 0, -1);
+        Ch_SetMotionSeq(chr, slot->clip.samples, 0, 0, -1);
     }
-    id = (func_001014C0(a2_r[0]) << 12) | func_002ED098(a2_r + 1);
+    id = (sg_getdbnum(a2_r[0]) << 12) | func_002ED098(a2_r + 1);
     chr->boneRemap = 0;
     tbl = blk->p114;
     if (tbl != 0) {
@@ -791,7 +791,7 @@ void Ch_ChrMemHeapSet(void)
     void *h = user_malloc(0x1000, 6, D_00568F00, 0x31A);
 
     SgRealloc((s32)h, 0);
-    func_0011BB08(h, D_00569320, -1);
+    Sg_MemSetStr(h, D_00569320, -1);
     Sg_MemSetMoveHeapStartAddr(h);
 }
 
@@ -821,7 +821,7 @@ void Ch_Allocate_InitAll(int n)
     for (i = 0; i < D_00300668; i++) {
         D_00300664[i].active = 0;
     }
-    func_0011BB08(D_00300664, D_00569338, -1);
+    Sg_MemSetStr(D_00300664, D_00569338, -1);
     Ch_CalcNormalAutoInit();
 }
 
@@ -905,7 +905,7 @@ Chr *AtelGetEventCharHandleFromID(int id);
 #define COPY_FLAG_HI(dst, src, n) \
     ((dst)->flags.raw = ((dst)->flags.raw & ~(1ULL << (n))) | ((s64)(((s32)((u64)(src)->flags.raw >> (n))) & 1) << (n)))
 
-void func_00102288(Chr *dst, Chr *src)
+void Ch_WorkRestore(Chr *dst, Chr *src)
 {
     dst->position = src->position;
     dst->previousPosition = src->previousPosition;
@@ -988,7 +988,7 @@ void func_00102288(Chr *dst, Chr *src)
     }
 }
 
-s32 func_001029F0(void)
+s32 Ch_SysGetNbUse(void)
 {
     Chr *p;
     s32 n = 0;
@@ -1006,7 +1006,7 @@ s32 Ch_GetName(Chr *chr)
     return chr->w04;
 }
 
-u16 func_00102A48(Chr *chr)
+u16 Ch_GetId(Chr *chr)
 {
     return chr->h00;
 }
@@ -1016,7 +1016,7 @@ void Ch_HandleRewind(void)
     D_0057CE84 = 0;
 }
 
-Chr *func_00102A60(void)
+Chr *Ch_HandleGetNext(void)
 {
     Chr *c;
 
@@ -1029,7 +1029,7 @@ Chr *func_00102A60(void)
     return 0;
 }
 
-void func_00102AC0(void)
+void Ch_SetAllocateErr(void)
 {
     D_0057CE80 = 0x1;
 }
@@ -1043,7 +1043,7 @@ Chr *Ch_Allocate2(s32 id, s32 v)
 }
 
 /* DEBT(CAST) */
-void func_00102AF8(Chr *chr, ChrParam *blk)
+void Ch_CbMapping(Chr *chr, ChrParam *blk)
 {
     s32 i;
     ChrHdr *hdr;
@@ -1069,15 +1069,15 @@ typedef struct {
 extern s16 D_00300500[0x62];
 extern RecC_3005C8 D_003005C8[13];
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
-void func_001103A8(Chr *chr, float v, s32 frames);
-void func_00110478(Chr *chr, float v, s32 frames);
-void func_00110548(Chr *chr, float v, s32 frames);
+void Ch_SetShade(Chr *chr, float v, s32 frames);
+void Ch_SetShadeID(Chr *chr, float v, s32 frames);
+void Ch_SetSpecularAlpha(Chr *chr, float v, s32 frames);
 float Ch_SetClipZ(Chr *chr, float v);
-void func_00110988(Chr *chr, float v);
-void func_001109B8(Chr *chr, float v);
-void func_00110958(Chr *chr, float v);
-float func_00110888(Chr *chr, float v);
-void func_0010A250(Chr *chr, float v);
+void Ch_SetCamHeight(Chr *chr, float v);
+void Ch_SetFixHeight(Chr *chr, float v);
+void Ch_SetThicknessBtlCam(Chr *chr, float v);
+float Ch_MoveSetChgRun(Chr *chr, float v);
+void Ch_NeckSetSpeed(Chr *chr, float v);
 
 Chr *func_00102B98(s32 id)
 {
@@ -1086,7 +1086,7 @@ Chr *func_00102B98(s32 id)
     ChrParam *blk;
     s32 i;
 
-    func_0011BD70(0);
+    Sg_MemSetCheck(0);
     for (i = 0; i < D_00300668; i++) {
         if (D_00300664[i].active == 0) {
             chr = &D_00300664[i];
@@ -1106,87 +1106,87 @@ Chr *func_00102B98(s32 id)
     func_002EF0D0(chr, 0, sizeof(Chr));
     chr->param = blk;
     chr->active = 1;
-    func_00102AF8(chr, blk);
+    Ch_CbMapping(chr, blk);
     *(volatile s32 *)&chr->w1C4 = -1;
     *(volatile s32 *)&chr->w7F0 = -1;
     *(volatile s32 *)&chr->w19C = -1;
     Ch_SetPos3(chr, 0.0f, 0.0f, 0.0f);
     Ch_SetGravMode(chr, 1);
-    func_001103A8(chr, 1.0f, 0);
+    Ch_SetShade(chr, 1.0f, 0);
     Ch_SetShadeCol(chr, 1.0f, 1.0f, 1.0f, 0);
     func_00110530(chr, 1.0f, 1.0f, 1.0f);
-    func_00110478(chr, 1.0f, 0);
-    func_00110540(chr, 1.0f, 0);
-    func_00110548(chr, 1.0f, 0);
+    Ch_SetShadeID(chr, 1.0f, 0);
+    Ch_SetTransparent(chr, 1.0f, 0);
+    Ch_SetSpecularAlpha(chr, 1.0f, 0);
     Ch_SetMotionSpeed(chr, 0x100);
     Ch_SetClipZ(chr, 50.0f);
     Ch_SetWeight(chr, 1.0f);
-    func_00110770(chr, blk->f34);
-    func_00110988(chr, -1.0f);
-    func_001109B8(chr, -1.0f);
+    Ch_SetScaleAll(chr, blk->f34);
+    Ch_SetCamHeight(chr, -1.0f);
+    Ch_SetFixHeight(chr, -1.0f);
     Ch_SetThickness(chr, -1.0f);
-    func_00110958(chr, -1.0f);
-    func_0010AF88(chr, 0.6f);
-    func_00112F10(chr, 1);
-    func_00110850(chr, 0, 0);
-    func_00110850(chr, 1, 1);
-    func_00110850(chr, 2, 2);
-    func_00110850(chr, 0x10, -1);
-    func_00110850(chr, 0x11, -1);
-    func_00110850(chr, 0x12, -1);
-    func_00110850(chr, 0x13, -1);
+    Ch_SetThicknessBtlCam(chr, -1.0f);
+    Ch_ShadowSetHeight(chr, 0.6f);
+    Ch_SetKeepFps(chr, 1);
+    Ch_MotionSetMoves(chr, 0, 0);
+    Ch_MotionSetMoves(chr, 1, 1);
+    Ch_MotionSetMoves(chr, 2, 2);
+    Ch_MotionSetMoves(chr, 0x10, -1);
+    Ch_MotionSetMoves(chr, 0x11, -1);
+    Ch_MotionSetMoves(chr, 0x12, -1);
+    Ch_MotionSetMoves(chr, 0x13, -1);
     Ch_MotionSetNextHokan(chr, 1);
     Ch_EnClip(chr, 1);
-    func_00110888(chr, -1.0f);
+    Ch_MoveSetChgRun(chr, -1.0f);
     Ch_EnRotHokan(chr, 1);
     Ch_IdEnableShade(chr, 1);
-    func_00121BF8(chr);
+    Ch_IdSetDefPid(chr);
     Ch_DrawSetCull(chr, 1);
     Ch_BindSetScale(chr, 1.0f);
     Ch_SetOverlapHit(chr, 1);
     Ch_ClothSetEnable(chr, 1);
     Ch_ClothEnableGrav(chr, 1);
     Ch_Vu1SetClipmode(chr, 0);
-    func_0010A250(chr, 0.0f);
-    func_0010B9B8(chr, 1);
-    func_00110838(chr, 1.0f);
-    func_00111250(1, id, 1);
+    Ch_NeckSetSpeed(chr, 0.0f);
+    Ch_TextureAnimSetEnable(chr, 1);
+    Ch_SetOrgMatrixScale(chr, 1.0f);
+    Cache_SetLock(1, id, 1);
     {
         register u64 f __asm__("$3") = chr->flags.raw; /* DEBT(REG): update bit 42 in v1 across character initialization */
         f |= (1ULL << 42);
         chr->flags.raw = f;
     }
-    func_001008D8(chr);
+    SG_InitBones(chr);
     Ch_TextureSetup(chr);
     Ch_TextureSetImageBase(chr, -1, -1);
     Ch_TextureSetClutBase(chr, -1, -1);
     op_et_monster_init(chr, id);
     Ch_EffectSetEffectLevel(chr, 1);
-    func_00111250(1, id, 0);
+    Cache_SetLock(1, id, 0);
     chr->flags.raw &= ~(1ULL << 42);
     switch (chr->h00 >> 12) {
     case 0:
     case 1:
     case 2:
     case 3:
-        func_001108B8(chr, 1);
+        Ch_SetShadowMode(chr, 1);
         break;
     case 4:
     case 5:
     case 6:
-        func_001108B8(chr, 0);
+        Ch_SetShadowMode(chr, 0);
         break;
     case 15:
-        func_001108B8(chr, 3);
+        Ch_SetShadowMode(chr, 3);
         chr->flags.raw |= 0x40;
         break;
     }
-    func_00109BF8(chr);
+    Ch_MouthInit(chr);
     Ch_CalcElement(chr);
     Ch_OptposCalc(chr);
     Ch_NeckInit(chr);
     Ch_ClothReset(chr);
-    func_00114A20(chr);
+    Ch_ClothSetFast(chr);
     {
         s16 *p = D_00300500;
         u32 k;
@@ -1247,7 +1247,7 @@ int Ch_CheckHandle(Chr *chr)
     return -1;
 }
 
-void func_001031F8(void)
+void Ch_MemMoveSetTrigger(void)
 {
     D_0057CE88 = 0x1;
 }
@@ -1281,11 +1281,11 @@ void Ch_Dispose(Chr *chr)
         func_0011D590(chr->p754, 6);
         func_0011D590(chr->work6E8, 6);
         func_0011D590(chr->p324, 6);
-        func_001031F8();
+        Ch_MemMoveSetTrigger();
     }
 }
 
-void func_00103358(Chr *chr, int d)
+void Ch_ElemRemapping(Chr *chr, int d)
 {
     ChrSlot *s = chr->slots;
     int i;
@@ -1299,7 +1299,7 @@ void func_00103358(Chr *chr, int d)
 
 extern char D_00569390[];
 extern void Ch_Check(s32 a, s32 b);
-extern int func_0011CDE8(void *, int *);
+extern int Sg_MemMoveWork(void *, int *);
 extern void Ch_MotionRemappingFcurve(Chr *, int);
 extern int texanim_malloc_memory_get(int i);
 extern void texanim_malloc_memory_set(int i, int v);
@@ -1327,40 +1327,40 @@ s32 Ch_MemMove(void)
             }
         }
         {
-            int d = func_0011CDE8(&c->slots, &moved);
+            int d = Sg_MemMoveWork(&c->slots, &moved);
             if (d != 0) {
-                func_00103358(c, d);
+                Ch_ElemRemapping(c, d);
             }
         }
         {
-            int d = func_0011CDE8(&c->p754, &moved);
+            int d = Sg_MemMoveWork(&c->p754, &moved);
             if (d != 0) {
                 Ch_MotionRemappingFcurve(c, d);
             }
         }
-        func_0011CDE8(&c->ents, &moved);
-        func_0011CDE8(&c->p324, &moved);
+        Sg_MemMoveWork(&c->ents, &moved);
+        Sg_MemMoveWork(&c->p324, &moved);
         if (c->ents != 0) {
             int i;
             for (i = 0; i < c->hdr->h06; i++) {
                 ChrEnt *e = &c->ents[i];
-                func_0011CDE8(&e->positions, &moved);
-                func_0011CDE8(&e->normals, &moved);
-                func_0011CDE8(&e->work0C, &moved);
+                Sg_MemMoveWork(&e->positions, &moved);
+                Sg_MemMoveWork(&e->normals, &moved);
+                Sg_MemMoveWork(&e->work0C, &moved);
             }
         }
-        if (func_0011CDE8(&c->work6E8, &moved) != 0) {
+        if (Sg_MemMoveWork(&c->work6E8, &moved) != 0) {
             Ch_TextureReMapping(c);
         }
         if (c->textureAnim != 0) {
             void *p = (void *)texanim_malloc_memory_get(c->textureAnimSlot);
-            int d = func_0011CDE8(&p, &moved);
+            int d = Sg_MemMoveWork(&p, &moved);
             if (d != 0) {
                 texanim_malloc_memory_set(c->textureAnimSlot, d);
             }
         }
         if (c->cluts != 0) {
-            func_0011CDE8(&c->cluts, &moved);
+            Sg_MemMoveWork(&c->cluts, &moved);
             Ch_ClutMapping(c, 0);
             Ch_ClutEnable(c, c->clutEnabled);
         }
@@ -1374,7 +1374,7 @@ s32 Ch_MemMove(void)
     if (Ch_MemMoveEventMgrp() != 0) {
         return 1;
     }
-    if (func_0011CDE8(Sg_PLightGetPtr(), &moved) != 0) {
+    if (Sg_MemMoveWork(Sg_PLightGetPtr(), &moved) != 0) {
         return 1;
     }
     D_0057CE88 = 0;
@@ -1429,9 +1429,9 @@ void Ch_InitAll(void)
 void func_00103788(int mode)
 {
     func_0010C780(mode);
-    func_0010DF20();
-    func_0010CA88();
-    func_0010E2D0();
+    Sg_MFIFOReset();
+    Ch_DrawMain();
+    Sg_MFIFOEnd();
     Sg_MFIFOSync();
     func_0010C780(0);
     op_gs1_transfer();
@@ -1440,7 +1440,7 @@ void func_00103788(int mode)
     }
 }
 
-void func_001037E8(void)
+void Ch_FunctionHistoryInit(void)
 {
     s32 i;
 
@@ -1499,88 +1499,88 @@ void Sg_InitAll(void)
         func_2026AC0();
     }
     Sg_InitFilter();
-    func_0011EA98();
+    Sg_DbInitAll();
     func_0011ECC8();
     func_00112F08(1);
-    func_001037E8();
-    func_00117608();
+    Ch_FunctionHistoryInit();
+    Ch_TextureSpecInitAll();
     Ch_DrawSetShadowMode(0);
 }
 
 u16 *func_00139440(s32);
-void func_00111158(void);
-s32 func_00111038(s32, s32);
-void func_00104D48(void);
+void Cache_ClearCheck(void);
+s32 Cache_ToTop(s32, s32);
+void Ch_RegMotionToTop(void);
 void func_00111AA0(void);
-void func_00104D58(void);
+void Ch_RegMotionUse(void);
 
-void func_001039A0(void)
+void Sg_EventjumpCacheChrs(void)
 {
     u16 *list = func_00139440(0);
     s32 i;
 
-    func_00111158();
+    Cache_ClearCheck();
     for (i = list[0]; i != 0; i--) {
-        func_00111038(1, list[i]);
-        func_00111038(2, list[i]);
+        Cache_ToTop(1, list[i]);
+        Cache_ToTop(2, list[i]);
     }
-    func_00104D48();
-    func_001110F0();
+    Ch_RegMotionToTop();
+    Cache_DisposeCheck();
     func_00111AA0();
-    func_00104D58();
+    Ch_RegMotionUse();
     for (i = list[0]; i != 0; i--) {
         Ch_DataRead(list[i]);
         ChN_ReadSystemMGRPstart(list[i], 0);
     }
-    func_00113480(0);
+    Ch_ReadSync(0);
 }
 
 void Sg_EventjumpDispose(void)
 {
-    func_0011BD80(0);
+    Sg_MemSetFast(0);
     Ch_DisposeAll();
-    func_00101DA8();
+    Ch_BlkDisposeAll();
     Ch_DisposeAllMGRP();
     func_0010D720();
 }
 
 /* DEBT(TYPE): The original call passes 1000000 in a0. The callee reads f12. */
-void _chr_func_00107888(s32) __asm__("func_00107888");
-void _chr_func_00106A08(s32, s32, s32, s32, s32, s32) __asm__("func_00106A08");
+void _chr_Sg_SetSuimen(s32) __asm__("Sg_SetSuimen");
+void _chr_Light_Set(s32, s32, s32, s32, s32, s32) __asm__("Light_Set");
 
-void func_00103AA8(s32 n)
+void Sg_EventjumpInit(s32 n)
 {
     if (n < 10) {
         n = 10;
     }
-    func_0011BD80(0);
+    Sg_MemSetFast(0);
     Sg_FilterReset();
-    func_00117FC8();
-    func_00118150();
+    Sg_FlashReset();
+    Sg_FocusReset();
     func_00118F98();
-    func_0011A9E0(1);
-    func_0011AA08(1);
+    Sg_EnableDrawMap(1);
+    Sg_EnableDrawChr(1);
     Sg_EnableDrawMenu(1);
-    func_0011A968(1);
-    func_0011A990(1);
+    Sg_EnableCalcMap(1);
+    Sg_EnableCalcChr(1);
     Sg_SetMapAlphaFast(1);
     Sg_SetMovieGomiAvoid(0);
     Sg_PlayerSetDirFix(0, 0);
     func_0010C780(0);
-    _chr_func_00107888(1000000);
-    func_001078B0(1000000.0f);
-    _chr_func_00106A08(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
-    _chr_func_00106A08(1, 0x37, 0x37, 0x37, 0x136, 0xE);
-    _chr_func_00106A08(2, 0x12, 0x12, 0xD, 0x82, 0x11C);
-    _chr_func_00106A08(3, 0x50, 0x5A, 0x69, 0, 0);
+    _chr_Sg_SetSuimen(1000000);
+    Sg_SetWaterLimit(1000000.0f);
+    _chr_Light_Set(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
+    _chr_Light_Set(1, 0x37, 0x37, 0x37, 0x136, 0xE);
+    _chr_Light_Set(2, 0x12, 0x12, 0xD, 0x82, 0x11C);
+    _chr_Light_Set(3, 0x50, 0x5A, 0x69, 0, 0);
     func_00115F70(1);
-    func_00114948();
+    Sg_GlobalInitWind();
     func_0010C130(1);
-    func_0010C140(0, 0, 0);
-    func_0010C198(0xE1, 0x2D);
-    func_00121CC0();
-    func_001164B0();
+    Ch_DrawSetShadowColor(0, 0, 0);
+    Ch_DrawSetShadowDir(0xE1, 0x2D);
+    Sg_IdEventInitAll();
+    Sg_PlayerInitDefault();
     Sg_SetKeepFps(1);
-    func_001039A0();
+    Sg_EventjumpCacheChrs();
     Ch_Allocate_InitAll(n);
 }

@@ -931,7 +931,7 @@ typedef char OmdDrawRecordCheck[
         : : \
         : "$2", "$3", "memory")
 
-/* --- func_002CA930 (env-mapped model renderer) --- */
+/* --- op_md_ref_nolight (env-mapped model renderer) --- */
 
 /* INLINE_ASM: Unpack the specular colour into a VU0 float vector. Evidence: COP2 macro-mode instructions, which
  * ee-gcc never emits; MMI/128-bit instructions. */

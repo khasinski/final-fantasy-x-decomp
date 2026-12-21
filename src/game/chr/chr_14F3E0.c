@@ -29,25 +29,25 @@ int func_0014F3F0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int func_0014F488(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00117DB0(AtelPopStackInteger(a, ctx), 1, 0);
+    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 1, 0);
     return 0;
 }
 
 int func_0014F4B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00117DB0(AtelPopStackInteger(a, ctx), 0, 0);
+    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 0, 0);
     return 0;
 }
 
 int Native_4006_FadeInWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00117DB0(AtelPopStackInteger(a, ctx), 1, 1);
+    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 1, 1);
     return 0;
 }
 
 int Native_4007_FadeOutWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00117DB0(AtelPopStackInteger(a, ctx), 0, 1);
+    Sg_Fade_Common(AtelPopStackInteger(a, ctx), 0, 1);
     return 0;
 }
 

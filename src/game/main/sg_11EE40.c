@@ -130,7 +130,7 @@ void func_0011F248(s8 v)
     D_00307FDE = v;
 }
 
-void func_0011F258(s8 v)
+void Sg_CaptureSetSelect(s8 v)
 {
     D_00580B04 = v;
 }
@@ -140,7 +140,7 @@ s8 Sg_CaptureGetSelect(void)
     return D_00580B04;
 }
 
-void func_0011F278(s8 v)
+void Sg_CaptureSetGui(s8 v)
 {
     D_00580B05 = v;
 }
@@ -278,7 +278,7 @@ void Sg_CaptureToFile(char *name)
     func_0011D590(out, 6);
 }
 
-void func_0011F658(char *name)
+void Sg_CaptureToFileZ(char *name)
 {
     char path[0x100];
     int fd;

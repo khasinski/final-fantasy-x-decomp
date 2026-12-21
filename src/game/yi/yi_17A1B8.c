@@ -46,7 +46,7 @@ void func_0017A2A8(void)
     }
 }
 
-int func_0017A368(int a) {
+int yiHighestBit(int a) {
     int r = -1;
     int i;
 

@@ -1,12 +1,12 @@
 /* tu_246 0x21fdd8-0x2207e8: low; ~TOMenuInit (config/tu_map.tsv) */
-#define func_0021FF58 _hdr_func_0021FF58
+#define TOInitMenuGraph _hdr_TOInitMenuGraph
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_queue.h"
 #include "ffx/menu_to_ext.h"
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
-#undef func_0021FF58
+#undef TOInitMenuGraph
 
 void TOMenuInit(void)
 {
@@ -15,7 +15,7 @@ void TOMenuInit(void)
     D_00693088 = 0;
     D_00692C00.n = 0;
     D_00692C20.n = 0;
-    func_002202D0();
+    TOMenuClearControlPadBuff();
 }
 
 int TOMenuOpen(int a)
@@ -30,13 +30,13 @@ int TOMenuOpen(int a)
     }
     D_00325798 = func_001BD360();
     D_00323950 = 1;
-    func_002202D0();
+    TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
     D_00693088 = a;
     func_0020CA38();
     TOSeqBuffFlashScene(1);
     TkMenuStart(a);
-    func_002202D0();
+    TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(0);
     if (D_00325798 != func_001BD360()) {
         TOSwapInternationalMessageWindow();
@@ -51,16 +51,16 @@ void func_0021FED8(void) {
 void TODrawMenu(void)
 {
     TOSetAddPkt();
-    func_001EF940();
+    TOOpenPktbuff();
     D_00325678[D_00325694]();
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    func_001EF978();
+    TOClosePktbuff();
     TODrawKick();
     func_002DA610(0, 0);
     TOInitAddPkt();
 }
 
-void func_0021FF58(void) {
+void TOInitMenuGraph(void) {
     SgDBuffDc **out = &D_00692CF0;
     *out = Sg_GetDBuffDC(&D_00693030);
 }
@@ -68,7 +68,7 @@ void func_0021FF58(void) {
 void func_0021FF88(void)
 {
     func_002DA610(0, 0);
-    func_002D3FF0(0);
+    TkSyncV(0);
     FlushCache(0);
     func_002DB640(D_00692CF0, D_00693030);
     D_00693030++;
@@ -168,7 +168,7 @@ void TOMenuGetPadStatus(void)
     }
 }
 
-void func_002202D0(void)
+void TOMenuClearControlPadBuff(void)
 {
     func_002EF0D0(&D_003238D0, 0, 0x40);
     D_003238D0.b1E = 0x80;
@@ -177,7 +177,7 @@ void func_002202D0(void)
     D_003238D0.b21 = 0x80;
 }
 
-u16 func_00220318(void)
+u16 TOMenuGetControlPad(void)
 {
     if (TkMenuGetDummyControlerFlag() == 1) {
         return D_003238E2;
@@ -240,7 +240,7 @@ u16 func_00220458(void)
     return D_003238EC;
 }
 
-int func_00220468(int a, int b, int c, int d)
+int TOMenuGetControlPadAnalogHist(int a, int b, int c, int d)
 {
     if (TkMenuGetDummyControlerFlag() == 1) {
         return TOMenuGetDummyAnalogControler(c) & 0xFF;
@@ -259,28 +259,28 @@ void TOGetMainMenuDataP(void)
 {
     if (D_003238D0.h14 & 0x40) {
         D_00693088 = 0;
-        func_002D70D8(4);
+        SndPlayClick(4);
     }
     if (D_003238D0.h14 & 1) {
-        func_002D70D8(1);
+        SndPlayClick(1);
         D_00692C3C = 1;
         TOInitMessageWindow(7);
         D_00325694 = 2;
     } else {
         if (TOMenuGetControlPadRep() & 0x1000) {
-            func_002D70D8(1);
+            SndPlayClick(1);
         }
         if (TOMenuGetControlPadRep() & 0x4000) {
-            func_002D70D8(1);
+            SndPlayClick(1);
         }
     }
 }
 
 void TODrawMenuBack(void)
 {
-    func_001EF940();
+    TOOpenPktbuff();
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    func_001EF978();
+    TOClosePktbuff();
     TODrawKick();
     func_002DA610(0, 0);
 }
@@ -317,7 +317,7 @@ void TOMenuAtelReq(int a, int b, int c)
 {
     EvGameState *h = AtelChangeCurrentCtrl(6);
 
-    func_00142688(0xFFFF, b, 0, a, c);
+    AtelRegistSignalWithoutSameTag(0xFFFF, b, 0, a, c);
     AtelSetCurrentCtrl(h);
 }
 

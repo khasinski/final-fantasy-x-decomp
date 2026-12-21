@@ -132,7 +132,7 @@ s32 func_0016E858(int i) {
     return D_0030E0C0[i].w194;
 }
 
-s32 func_0016E878(int i) {
+s32 KernelGilAfter(int i) {
     s32 v = MsGetGIL() - D_0030E0C0[i].w194;
 
     if (v < 0) {

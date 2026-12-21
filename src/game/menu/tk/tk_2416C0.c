@@ -8,7 +8,7 @@
 
 float func_002E93A0(float a);
 
-void func_002416C0(s16 *arr, int n, int scale)
+void Math_SemicircleTable(s16 *arr, int n, int scale)
 {
     int i;
     s16 *base = arr;
@@ -170,7 +170,7 @@ u8 *func_002417D8(u8 *p_in, int flags, TkBoxParam *s)
     return (u8 *)p;
 }
 
-u64 *func_00241EE8(u64 *p, int x, int y, int w, u32 c0, u32 c1)
+u64 *MenuDraw_Line(u64 *p, int x, int y, int w, u32 c0, u32 c1)
 {
     int x1;
 
@@ -212,15 +212,15 @@ void func_00241FB0(int v) {
     D_0069A800 = v;
 }
 
-SysIf * func_00241FC0(void) {
+SysIf * MenuMain_GetTask(void) {
     return D_0069A7F4;
 }
 
-void func_00241FD0(int v) {
+void TkMenuMainSetIgnoreJoinFlag(int v) {
     D_0069A7F0 = v;
 }
 
-int func_00241FE0(void) {
+int TkMenuMainGetIgnoreJoinFlag(void) {
     return D_0069A7F0;
 }
 

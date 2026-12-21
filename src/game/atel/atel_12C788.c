@@ -146,8 +146,8 @@ void func_0012CCA0(Actor *a, AtelOpState *op)
 
     op->args.v1 = 0;
     if (g->w214 < 0) {
-        v = func_002D5BA0();
-    } else if (func_002D9868()) {
+        v = SndCalcVoiceWait();
+    } else if (FFXGetVideoMode()) {
         v = g->w214;
     } else {
         v = 0;
@@ -180,9 +180,9 @@ int func_0012CD10(Actor *a, AtelOpState *op)
 
 s32 func_0012CDD8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    s32 v = func_0014D990();
+    s32 v = AtelGetVagStreamVolume();
 
-    SndStartStream2(v, func_0014D980());
+    SndStartStream2(v, AtelGetVoicePan());
     return 0;
 }
 

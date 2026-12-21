@@ -1,7 +1,7 @@
 /* tu_328 0x2b33f8-0x2b4630: low; ~op (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: EE kernel thread/semaphore wrappers (SDK) (see w10.h). */
 #define func_002B3938 _hdr_func_002B3938
-#define func_002B39C0 _hdr_func_002B39C0
+#define op_spr_free _hdr_op_spr_free
 #define func_002B3A48 _hdr_func_002B3A48
 #define func_002B3C88 _hdr_func_002B3C88
 #define func_002B40E8 _hdr_func_002B40E8
@@ -13,7 +13,7 @@
 #include "ffx/op_sif_ext.h"
 #include "ffx/platform_cd.h"
 #undef func_002B3938
-#undef func_002B39C0
+#undef op_spr_free
 #undef func_002B3A48
 #undef func_002B3C88
 #undef func_002B40E8
@@ -199,7 +199,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
 }
 
 
-void func_002B3708(void)
+void op_view_screen_set(void)
 {
     func_002DD610(D_004F4050, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
@@ -223,7 +223,7 @@ void func_002B37B0(void) {
 void func_002B37B8(void) {
 }
 
-void func_002B37C0(void)
+void ops_init_spr(void)
 {
     D_00703F20.address[0] = 0x70000000;
     D_00764130.address[0] = 0x70004000;
@@ -273,7 +273,7 @@ void op_pad_set(int pad, int unused_arg, u16 in)
 
 void func_002EA328(int) __attribute__((noreturn));
 
-void *func_002B3888(s32 a) {
+void *op_spr_alloc(s32 a) {
     s32 idx = D_004F3F80;
     s32 v6;
     s32 v7;
@@ -311,7 +311,7 @@ s32 func_002B3938(s32 arg0) {
     *(s32 *)0 = 0;
 }
 
-void func_002B39C0(s32 n) {
+void op_spr_free(s32 n) {
     s32 idx = D_004F3F80;
     s32 prev;
     if (idx > 0) {
@@ -530,12 +530,12 @@ static inline float scaledOpRandom(float range, int signedRange)
     return result;
 }
 
-float func_002B3DB0(float range)
+float op_random(float range)
 {
     return scaledOpRandom(range, 1);
 }
 
-float func_002B3DF8(float range)
+float op_random_p(float range)
 {
     return scaledOpRandom(range, 0);
 }

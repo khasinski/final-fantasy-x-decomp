@@ -7,7 +7,7 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/yi_snd_req.h"
 
-void func_001B3110(int unused, int a, int b, int c);
+void MsAtelBindCamera(int unused, int a, int b, int c);
 
 void MsAtelRegistInit(void) {
     int i;
@@ -53,7 +53,7 @@ int MsAtelRegist(int a, const void *name, ScrBlobQ *script) {
     return -1;
 }
 
-void func_001B1700(int n) {
+void MsAtelSetUp(int n) {
     int i;
     int kind;
     AtelCtrlHook cb;
@@ -62,7 +62,7 @@ void func_001B1700(int n) {
 
     for (i = 0; i < D_0065FF88[n].count; i++) {
         D_0065FF88[n].actorBytes += AtelGetActorBufferSize(D_0065FF88[n].scripts[i]);
-        D_0065FF88[n].localBytes += func_00144810(D_0065FF88[n].scripts[i]);
+        D_0065FF88[n].localBytes += AtelGetMyBufferSize(D_0065FF88[n].scripts[i]);
     }
     if (n != 2) {
         D_0065FF88[n].actorWork = user_malloc(D_0065FF88[n].actorBytes, 5, D_0056E2A0, -1);
@@ -81,15 +81,15 @@ void func_001B1700(int n) {
     switch (n) {
     case 0:
         kind = 2;
-        cb = func_001B1960;
+        cb = MsAtelUpdate0;
         break;
     case 1:
         kind = 3;
-        cb = func_001B1A18;
+        cb = MsAtelUpdate1;
         break;
     case 2:
         kind = 4;
-        cb = func_001B1AC0;
+        cb = MsAtelUpdate2;
         break;
     }
     if (cb) {
@@ -97,7 +97,7 @@ void func_001B1700(int n) {
     }
 }
 
-void func_001B1960(EvGameState *ctrl) {
+void MsAtelUpdate0(EvGameState *ctrl) {
     int i;
     int n = AtelGetCtrlworkActorTotal(ctrl);
     for (i = 0; i < n; i++) {
@@ -113,7 +113,7 @@ void func_001B1960(EvGameState *ctrl) {
     }
 }
 
-void func_001B1A18(EvGameState *ctrl) {
+void MsAtelUpdate1(EvGameState *ctrl) {
     int i;
     int n = AtelGetCtrlworkActorTotal(ctrl);
     for (i = 0; i < n; i++) {
@@ -127,7 +127,7 @@ void func_001B1A18(EvGameState *ctrl) {
     }
 }
 
-void func_001B1AC0(EvGameState *ctrl) {
+void MsAtelUpdate2(EvGameState *ctrl) {
     int i;
     int n = AtelGetCtrlworkActorTotal(ctrl);
     for (i = 0; i < n; i++) {
@@ -218,7 +218,7 @@ set_neg1:
 
 extern u8 D_003193FB;
 
-MsAtelTarget *func_001B1C70(int a, int b, int c, int *out) {
+MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
     MsAtelTarget *res = 0;
     int off = 0;
     int sp0 = 0;
@@ -263,7 +263,7 @@ MsAtelTarget *func_001B1C70(int a, int b, int c, int *out) {
     return res;
 }
 
-void func_001B2940(void);
+void MsAtelBlur(void);
 
 int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *caller, int *out_same)
 {
@@ -280,7 +280,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
     int bin = 0;
 
     save = AtelChangeCurrentCtrl(controller);
-    ent = func_001B1C70(controller, source, tag, &off);
+    ent = MsAtelGetHandler(controller, source, tag, &off);
     res = -1;
     if (ent != 0) {
         found = 0;
@@ -346,7 +346,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
             sig.index = found->actor;
             AtelRegistSignal2(&sig.request);
             if (flags & 4) {
-                func_001B2940();
+                MsAtelBlur();
             }
             if (mode == 1) {
                 AtelDecodeSignal(ent->actor + off, -1);
@@ -366,7 +366,7 @@ int MsAtelParseSysTag(int a, int b, int c) {
     int r = -1;
     EvGameState *save = AtelChangeCurrentCtrl(a);
     int off;
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
 
     if (p) {
         int id = p->actor + off;
@@ -384,7 +384,7 @@ int MsAtelGetSysReq(int a, int b, int c) {
     int r = -1;
     EvGameState *save = AtelChangeCurrentCtrl(a);
     int off;
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
 
     if (p) {
         if (AtelGetRequestLevel(p->actor + off) == 7) {
@@ -399,7 +399,7 @@ u8 *MsAtelGetID(int a, int b, int c) {
     u8 *r = 0;
     EvGameState *save = AtelChangeCurrentCtrl(a);
     int off;
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
 
     if (p) {
         r = AtelGetBattleIdAdrs(p->actor + off);
@@ -408,9 +408,9 @@ u8 *MsAtelGetID(int a, int b, int c) {
     return r;
 }
 
-int func_001B2330(int a, int b, int c, int v) {
+int MsAtelSetHandlerByte(int a, int b, int c, int v) {
     int off;
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
 
     if (p) {
         *AtelGetBattleIdAdrs(p->actor + off) = v;
@@ -434,55 +434,55 @@ int MsAtelChrInit(int ctrl)
     switch (ctrl) {
     case 2:
         MsSetCameraMatrix(0, 0, 0, 0, 0, 0.0f);
-        func_001B3110(0, 2, 1, 0x3E);
-        func_001B3110(0, 2, 0, 0);
+        MsAtelBindCamera(0, 2, 1, 0x3E);
+        MsAtelBindCamera(0, 2, 0, 0);
         for (i = 0x29, j = 0; i < 0x38; i++, j++) {
-            p = func_001B1C70(ctrl, 1, i, &off);
+            p = MsAtelGetHandler(ctrl, 1, i, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = j;
             }
         }
         for (i = 5, j = 0; i < 0x21; i++, j++) {
-            p = func_001B1C70(ctrl, 0, i, &off);
+            p = MsAtelGetHandler(ctrl, 0, i, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = j;
             }
         }
         for (i = 0x4F, j = 0; i < 0x6B; i++, j++) {
-            p = func_001B1C70(ctrl, 0, i, &off);
+            p = MsAtelGetHandler(ctrl, 0, i, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = j;
             }
         }
         for (i = 0x6D, j = 0; i < 0x89; i++, j++) {
-            p = func_001B1C70(ctrl, 0, i, &off);
+            p = MsAtelGetHandler(ctrl, 0, i, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = j;
             }
         }
-        func_001B2330(ctrl, 0, 0x21, 0x1C);
-        func_001B2330(ctrl, 0, 0x22, 0x1D);
-        func_001B2330(ctrl, 0, 0x23, 0x1E);
-        func_001B2330(ctrl, 0, 0x25, 0x0E);
-        func_001B2330(ctrl, 0, 0x26, 0x0F);
-        func_001B2330(ctrl, 0, 0x27, 0x10);
-        func_001B2330(ctrl, 0, 0x28, 0x11);
+        MsAtelSetHandlerByte(ctrl, 0, 0x21, 0x1C);
+        MsAtelSetHandlerByte(ctrl, 0, 0x22, 0x1D);
+        MsAtelSetHandlerByte(ctrl, 0, 0x23, 0x1E);
+        MsAtelSetHandlerByte(ctrl, 0, 0x25, 0x0E);
+        MsAtelSetHandlerByte(ctrl, 0, 0x26, 0x0F);
+        MsAtelSetHandlerByte(ctrl, 0, 0x27, 0x10);
+        MsAtelSetHandlerByte(ctrl, 0, 0x28, 0x11);
         break;
     case 3:
         for (i = 0; i < 8; i++) {
-            p = func_001B1C70(ctrl, i + 0x14, 0x3D, &off);
+            p = MsAtelGetHandler(ctrl, i + 0x14, 0x3D, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = i + 0x14;
             }
         }
         for (i = 0; i < 8; i++) {
-            p = func_001B1C70(ctrl, i + 0x14, 4, &off);
+            p = MsAtelGetHandler(ctrl, i + 0x14, 4, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = i + 0x14;
             }
         }
         for (i = 0; i < 8; i++) {
-            p = func_001B1C70(ctrl, i + 0x14, 0x40, &off);
+            p = MsAtelGetHandler(ctrl, i + 0x14, 0x40, &off);
             if (p != 0) {
                 *AtelGetBattleIdAdrs(p->actor + off) = i + 0x14;
             }
@@ -568,15 +568,15 @@ int MsAtelChrInfo(int id, int kind, float *out) {
     return res;
 }
 
-void func_001B2940(void) {
+void MsAtelBlur(void) {
     EvGameState *h;
 
     Sg_Blur(0);
     h = AtelChangeCurrentCtrl(2);
-    func_001B3160(2, 1, 0x3E, 0);
-    func_001B3160(2, 0, 0, 0);
-    func_001B3160(2, 0, 1, 0);
-    func_001B3160(2, 0, 2, 0);
+    MsAtelCameraPriority(2, 1, 0x3E, 0);
+    MsAtelCameraPriority(2, 0, 0, 0);
+    MsAtelCameraPriority(2, 0, 1, 0);
+    MsAtelCameraPriority(2, 0, 2, 0);
     AtelSetCurrentCtrl(h);
 }
 
@@ -689,7 +689,7 @@ s32 MsGetVoiceEventFlag(void) {
 
 extern u8 D_00317305;
 
-int func_001B2DF0(int a, int b, Actor *c, int *d) {
+int MsAtelRequestSystem(int a, int b, Actor *c, int *d) {
     int res = -1;
 
     if ((u32)a < 8) {
@@ -750,7 +750,7 @@ s32 MsAtelRequestSystemCheckExe(s32 arg0, s32 arg1, Actor *arg2, int *arg3)
 void MsAtelActorWorkInit(int a, int b, int c) {
     int off;
     EvGameState *save = AtelChangeCurrentCtrl(a);
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
 
     if (p) {
         AtelInitInternalActorWork(p->actor + off);
@@ -758,22 +758,22 @@ void MsAtelActorWorkInit(int a, int b, int c) {
     AtelSetCurrentCtrl(save);
 }
 
-void func_001B3110(int unused, int a, int b, int c) {
+void MsAtelBindCamera(int unused, int a, int b, int c) {
     int off;
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
 
     if (p) {
         MsBindCamera(AtelGetBasicWork(p->actor + off), 2, 0);
     }
 }
 
-void func_001B3160(int a, int b, int c, int v) {
+void MsAtelCameraPriority(int a, int b, int c, int v) {
     int off;
-    MsAtelTarget *p = func_001B1C70(a, b, c, &off);
+    MsAtelTarget *p = MsAtelGetHandler(a, b, c, &off);
     int *q;
 
     if (p) {
-        q = func_0013A468(AtelGetBasicWork(p->actor + off));
+        q = AtelGetCameraWorkAdrs(AtelGetBasicWork(p->actor + off));
         if (*q) {
             MsCameraPriority(*q, v);
         }
@@ -789,7 +789,7 @@ int MsAtelRequestCancel(s32 a, s32 b, s32 c)
 
     result = -1;
     saved = AtelChangeCurrentCtrl(a);
-    entry = func_001B1C70(a, b, c, &base);
+    entry = MsAtelGetHandler(a, b, c, &base);
     if (entry != 0)
     {
         result = 0;
@@ -801,7 +801,7 @@ int MsAtelRequestCancel(s32 a, s32 b, s32 c)
     return result;
 }
 
-int func_001B3278(BattleEffectScript *o) {
+int MsAtelCamRegist(BattleEffectScript *o) {
     if (o != 0) {
         MsAtelActorWorkInit(2, 0, 0);
         MsAtelActorWorkInit(2, 0, 1);
@@ -809,7 +809,7 @@ int func_001B3278(BattleEffectScript *o) {
         D_00661914 = (ScrBlobQ *)((u8 *)o + o->scriptOffset);
         D_00661918 = (MsAtelRequestTable *)((u8 *)o + o->requestTableOffset);
         MsAtelRegist(2, 0, D_00661914);
-        func_001B1700(2);
+        MsAtelSetUp(2);
         D_00661910 = -1;
         return -1;
     }

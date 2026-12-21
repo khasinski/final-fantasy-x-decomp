@@ -389,7 +389,7 @@ typedef struct GlobalWork {
     u8 visibleCells[ABM_GRID_ROWS * ABM_GRID_COLS];
 } GlobalWork;
 
-/* DEBT(NAME): guess, system interface table returned by func_00241FC0 */
+/* DEBT(NAME): guess, system interface table returned by MenuMain_GetTask */
 typedef struct SysIf {
     u8 pad[8];
     void (*fn)(void (*cb)(void), int a, int b);

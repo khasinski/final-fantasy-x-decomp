@@ -82,7 +82,7 @@ void func_01B07DF0(register P6Iter *it)
             );
         }
     }
-    func_00173720(obj->currentColor);
+    yiSetColorScale(obj->currentColor);
     col[0] = (int)((float)obj->originalColor[0] * obj->currentColor[0]);
     col[1] = (int)((float)obj->originalColor[1] * obj->currentColor[1]);
     col[2] = (int)((float)obj->originalColor[2] * obj->currentColor[2]);

@@ -56,10 +56,10 @@ void ovl_09341_28b0(Arg28B0 *s0)
     Ch_TextureSetImageBase(s1, -1, s0->w08 >> 6);
     Ch_TextureSetClutBase(s1, -1, s0->w0C >> 6);
     if (s0->w18 != 0) {
-        func_002A7308(s0->w04, s1, s0->w10, 0);
+        op_mdc_all_make_delhide(s0->w04, s1, s0->w10, 0);
         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     } else {
-        func_002A72F8(s0->w04, s1, s0->w10, 0);
+        op_mdc_all_make(s0->w04, s1, s0->w10, 0);
         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 }

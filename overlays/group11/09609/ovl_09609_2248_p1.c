@@ -270,7 +270,7 @@ s32 func_01B02818(void) {
     case 2:
         func_01B02900();
         if (D_01B0E194 != -1) {
-            func_002B2F18(D_01B0E194);
+            op_func_after_ot3d_free(D_01B0E194);
             D_01B0E194 = -1;
         }
         return 1;

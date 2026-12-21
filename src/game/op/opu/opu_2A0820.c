@@ -8,17 +8,17 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_packed_resource.h"
 
-ScriptSub *func_002A0820(OpusPool *p, ScriptSub *arg, u16 *pc, int key)
+ScriptSub *opus_osu_set(OpusPool *p, ScriptSub *arg, u16 *pc, int key)
 {
-    int i = func_00295D58(p, key);
+    int i = opus_prog_on(p, key);
     ScriptSub *b;
 
     if (i < 0) {
         return 0;
     }
     b = &p->slots.subs[i];
-    func_00295C50(b);
-    func_00295CA0(p, b, arg);
+    opus_osu_init(b);
+    opus_osu_copy(p, b, arg);
     b->serial = p->slots.serial;
     if ((u16)++p->slots.serial > 0xFFEF) {
         p->slots.serial = -0x8000;
@@ -43,9 +43,9 @@ u16 *opu_unit(ScriptThread *th, u16 *pc)
     }
     pool = &th->pool;
     parent = th->sub;
-    unit = &th->pool.slots.subs[func_00295D58(pool, (th->flags & 0x3000) >> 12)];
-    func_00295C50(unit);
-    func_00295CA0(pool, unit, parent);
+    unit = &th->pool.slots.subs[opus_prog_on(pool, (th->flags & 0x3000) >> 12)];
+    opus_osu_init(unit);
+    opus_osu_copy(pool, unit, parent);
     unit->serial = (u16)th->pool.slots.serial;
     serial = (u16)th->pool.slots.serial + 1;
     th->pool.slots.serial = serial;
@@ -263,7 +263,7 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case1_found:
-        func_00295EB8(pool, v);
+        opus_prog_off(pool, v);
         func_00295E28(pool, v, 1);
         th->yieldTicks = 1;
         th->taskIndex = 0;
@@ -315,16 +315,16 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
         s = (s16)pc[1];
 
         if (s == 0) {
-            func_002B2DF0(fn, 0, 0, 1);
+            op_func_before_ot_set(fn, 0, 0, 1);
         }
         if (s == 1) {
-            func_002B2E10(fn, 0, 0, 1);
+            op_func_after_ot3d_set(fn, 0, 0, 1);
         }
         if (s == 2) {
-            func_002B2E30(fn, 0, 0, 1);
+            op_func_before_wot_set(fn, 0, 0, 1);
         }
         if (s == 3) {
-            func_002B2E50(fn, 0, 0, 1);
+            op_func_final_set(fn, 0, 0, 1);
         }
         pc += 2;
         break;
@@ -368,7 +368,7 @@ u16 *func_002A0FF0(ScriptThread *th, u16 *pc)
 }
 
 extern void op_free(void *, void *);
-extern int func_002B6358(void *, void *, void *);
+extern int op_vector_m_to(void *, void *, void *);
 
 typedef struct {
     u16 opcode;
@@ -478,8 +478,8 @@ u16 *opu_spl(ScriptThread *th, u16 *pc)
         }
         func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
         func_002B5978(th->result.values[1], th->result.values[1], 0.0625f);
-        func_002B6358(th->m40, sub->pos, th->result.values[1]);
-        func_002B56D8(sub->data.localMatrix, th->localMatrix, th->m40);
+        op_vector_m_to(th->m40, sub->pos, th->result.values[1]);
+        op_mul_m(sub->data.localMatrix, th->localMatrix, th->m40);
         pc += 3;
         break;
     }
@@ -613,11 +613,11 @@ u16 *func_002A1698(ScriptThread *th, u16 *pc)
         OPU_PACK_COLOR(rgba, sub);
         arg = ((u8 *)pc)[2];
         __asm__ volatile("move %0, %1" : "=&r"(color) : "r"(rgba));
-        func_002B2FF0(color, arg, ((u8 *)pc)[3]);
+        op_flash_path3(color, arg, ((u8 *)pc)[3]);
         break;
     }
     case 0x2000:
-        func_002B2E50(func_002A1778, sub, pc, 1);
+        op_func_final_set(func_002A1778, sub, pc, 1);
         break;
     }
     return pc + 2;
@@ -633,7 +633,7 @@ void func_002A1778(void *slot, void *command)
     OPU_PACK_COLOR(rgba, sub);
     arg = params[3];
     __asm__ volatile("move %0, %1" : "=&r"(color) : "r"(rgba));
-    func_002B2FF0(color, params[2], arg);
+    op_flash_path3(color, params[2], arg);
 }
 
 
@@ -893,14 +893,14 @@ u16 *func_002A1C90(ScriptThread *th, u16 *instruction)
     return (u16 *)s0;
 }
 
-void func_001750A8(s32);
+void yiSetRenderParam(s32);
 void func_001750E8(float, float, float, float);
 void func_00175110(float, float, float, float, float, float);
-void func_00175140(void);
+void YiRenderStatus_clearBit8(void);
 void func_00175148(const float *mul, const float *add);
 void opus_map_rgba_free(void);
-void func_002A2168(void);
-void func_002A21A8(const float *rgba);
+void opus_map_back_color_restore(void);
+void opus_map_back_color_set(const float *rgba);
 
 u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
 {
@@ -918,18 +918,18 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         yiRenderDisable(4);
         yiRenderEnable(1);
         th->result.vectors[0].x = th->result.vectors[0].y = th->result.vectors[0].z = th->result.vectors[0].w = 1.0f;
-        func_00173720(th->result.values[0]);
-        ((void (*)(void *))func_002A2168)(sub->params[1].xyz);
+        yiSetColorScale(th->result.values[0]);
+        ((void (*)(void *))opus_map_back_color_restore)(sub->params[1].xyz);
         return pc + 1;
     case 0x3000:
         yiRenderEnable(4);
         yiRenderDisable(1);
         MMI_SQ_ZERO(0, th);
-        func_00173720(th->result.values[0]);
-        func_002A21A8(th->result.values[0]);
+        yiSetColorScale(th->result.values[0]);
+        opus_map_back_color_set(th->result.values[0]);
         return pc + 1;
     case 0x4000:
-        func_001750A8(4);
+        yiSetRenderParam(4);
         func_001750E8(
             sub->params[1].xyz[0] * (1.0f / 4096.0f),
             sub->params[1].xyz[1] * (1.0f / 4096.0f),
@@ -938,10 +938,10 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         return pc + 1;
     case 0x5000:
     case 0xA000:
-        func_00175140();
+        YiRenderStatus_clearBit8();
         return pc + 1;
     case 0x6000:
-        func_002A21A8(sub->params[1].xyz);
+        opus_map_back_color_set(sub->params[1].xyz);
         return pc + 1;
     case 0x7000:
         yiSetDrawMask(yiGetDrawMask() | 4);
@@ -950,7 +950,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         yiSetDrawMask(yiGetDrawMask() & 0xFFFFFFFBu);
         return pc + 1;
     case 0x9000:
-        func_001750A8(8);
+        yiSetRenderParam(8);
         func_00175110(
             sub->params[1].xyz[0] * (1.0f / 256.0f),
             sub->params[1].xyz[1] * (1.0f / 256.0f),
@@ -971,7 +971,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         p[2] = sub->params[0].xyz[2] * (1.0f / 16.0f);
         p[3] = 1.0f;
         func_00175148(c, p);
-        func_00175140();
+        YiRenderStatus_clearBit8();
         return pc + 1;
     }
     }
@@ -988,7 +988,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
                      : "r"(th)
                      : "$2", "$3", "memory");
     yiRenderEnable(4);
-    func_00173720(th->result.values[0]);
+    yiSetColorScale(th->result.values[0]);
     return pc;
 }
 
@@ -998,18 +998,18 @@ void opus_map_rgba_free(void)
 
     v[0] = v[1] = v[2] = v[3] = 1.0f;
     yiRenderDisable(4);
-    func_00173720(v);
-    func_002A2168();
+    yiSetColorScale(v);
+    opus_map_back_color_restore();
 }
 
-void func_002A2168(void) {
+void opus_map_back_color_restore(void) {
     if (D_00703FF0.hasSavedBackColor) {
         func_00173650(D_00703FF0.savedBackColor);
         D_00703FF0.hasSavedBackColor = 0;
     }
 }
 
-void func_002A21A8(const float *rgba) {
+void opus_map_back_color_set(const float *rgba) {
     s32 sp[4];
     if (D_00703FF0.hasSavedBackColor == 0) {
         D_00703FF0.hasSavedBackColor = 1;

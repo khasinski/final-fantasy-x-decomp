@@ -86,8 +86,8 @@ s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
         pc++;
         op_unit_m_scale(th->m80, prm->scale * (1.0f / 1024.0f));
         func_002B5348(th->m80, th->m80, prm->v30, prm->v90);
-        func_002B56D8(th->m80, opus_local_get(th, prm), th->m80);
-        func_002B56D8(th->mC0, th->m2C0, th->m80);
+        op_mul_m(th->m80, opus_local_get(th, prm), th->m80);
+        op_mul_m(th->mC0, th->m2C0, th->m80);
         op_md_draw_map_test(0x06800000, th->mC0, 0x01F00000);
         break;
     case 0x2000:

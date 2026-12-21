@@ -126,7 +126,7 @@ int func_01B01DE8(void)
     D_006A3BCC = D_01B00910;
     if (func_0014AA50(3) != 0) {
         if (D_01B007C0 == 0) {
-            D_01B00918 = func_002B2DF0(func_01B01190, 0, 0, 0);
+            D_01B00918 = op_func_before_ot_set(func_01B01190, 0, 0, 0);
             D_01B007C0++;
         }
     }
@@ -137,7 +137,7 @@ int func_01B01DE8(void)
         func_01B02558(D_01B00FC0);
     }
     if (func_0014AA50(1) != 0) {
-        func_002B2F10(D_01B00918);
+        op_func_before_ot_free(D_01B00918);
         func_01B026B0(D_01B00DA0);
         func_01B026B0(D_01B00EB0);
         func_01B026B0(D_01B00FC0);

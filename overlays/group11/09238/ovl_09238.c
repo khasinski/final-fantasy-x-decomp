@@ -175,7 +175,7 @@ void func_01B009C8(W3Task *t)
 
 void func_01B00A68(W3Task *t)
 {
-    D_01B00C78 = func_001A2388();
+    D_01B00C78 = rcefChrAlloc();
     func_001A2530(D_01B00C78, D_00313E50, 1, 1);
     func_001A1D08(t, func_01B00AB8);
 }
@@ -184,7 +184,7 @@ void func_01B00AB8(W3Task *t)
 {
     func_001A2608(D_01B00C78);
     if (++D_01B00C7C >= 60) {
-        func_001A23C8(D_01B00C78);
+        rcefChrDelete(D_01B00C78);
         func_001A1D08(t, func_01B006E0);
     }
 }
@@ -203,7 +203,7 @@ int func_01B00B40(int eff_id)
 
 int func_01B00BB0(void)
 {
-    rcefMainProcRunAfter((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&D_00313CB0);
     return 0;
 }
 

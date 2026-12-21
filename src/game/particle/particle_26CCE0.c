@@ -68,7 +68,7 @@ typedef struct ParticleScaleKey {
     float factor, limit;
 } ParticleScaleKey;
 
-void func_0026CE18(ScriptWork *o, ParticleScaleKey *k)
+void pppChrSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
@@ -85,7 +85,7 @@ void func_0026CE18(ScriptWork *o, ParticleScaleKey *k)
     func_002DCE38(o->m10, m, o->m10);
 }
 
-void func_0026CEB8(ScriptWork *o, ParticleScaleKey *k)
+void pppChrSclXZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
@@ -100,7 +100,7 @@ void func_0026CEB8(ScriptWork *o, ParticleScaleKey *k)
 
 extern float D_006A3BB4;
 
-void func_0026CF30(ScriptWork *o, ParticleScaleKey *k)
+void pppChrSclYMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
@@ -112,7 +112,7 @@ void func_0026CF30(ScriptWork *o, ParticleScaleKey *k)
     func_002DCE38(o->m10, m, o->m10);
 }
 
-void func_0026CFA0(ScriptWork *o, ParticleScaleKey *k)
+void pppChrYSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
@@ -125,7 +125,7 @@ void func_0026CFA0(ScriptWork *o, ParticleScaleKey *k)
     func_002DCE38(o->m10, m, o->m10);
 }
 
-void func_0026D020(ScriptWork *o, ParticleScaleKey *k)
+void pppChrXSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
@@ -155,7 +155,7 @@ void func_0026D0B8(ScriptWork *o)
 
 extern void func_002DD050(void *dst, void *a, void *b);
 
-void func_0026D148(ScriptWork *o)
+void pppDrawMatrixNoRot(ScriptWork *o)
 {
     T6_ColMgr *mgr = ppvMng;
 
@@ -172,7 +172,7 @@ void func_0026D148(ScriptWork *o)
 extern char D_006A3A00[];
 extern void func_002DCE80(void *d, void *a, void *b);
 
-void func_0026D210(void) {
+void pppDrawMatrixWoodSta(void) {
     float b[4];
     float a[4];
     float c[4];
@@ -206,7 +206,7 @@ typedef union {
     u_long128 rows[sizeof(ScriptWork) / sizeof(u_long128)];
 } ScriptWorkRows;
 
-void func_0026D310(ScriptWorkRows *storage)
+void pppDrawMatrixWood(ScriptWorkRows *storage)
 {
     ScriptWork *work = &storage->script;
     T6_ColMgr *manager = ppvMng;
@@ -356,7 +356,7 @@ typedef struct {
     /* 0x02 */ u16 h2;
 } Work26D8B0;
 
-void func_0026D8B0(u8 *base, u8 *k, T6_PrEnt *ctx)
+void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
 {
     ShapeDrawWork shapeWork;
     u8 *col_src;
@@ -429,7 +429,7 @@ typedef struct P26Arg2 {
 } P26Arg2;
 
 
-void func_0026DA30(P26List *a0, P26Arg1 *a1, P26Arg2 *a2, int a3)
+void pppDrawShape(P26List *a0, P26Arg1 *a1, P26Arg2 *a2, int a3)
 {
     P26Node *s0;
     int s1;
@@ -449,7 +449,7 @@ void func_0026DA30(P26List *a0, P26Arg1 *a1, P26Arg2 *a2, int a3)
                 p = next;
                 *slot = p;
             }
-            func_0026D8B0((u8 *)s0, (u8 *)p, (T6_PrEnt *)a2);
+            pppDrawShape0((u8 *)s0, (u8 *)p, (T6_PrEnt *)a2);
             s1--;
             s0 = s0->next;
         } while (s1 != 0);

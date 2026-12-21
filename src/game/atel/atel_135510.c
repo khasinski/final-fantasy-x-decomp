@@ -3,7 +3,7 @@
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 
-int func_00135510(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_023a_SetDolby(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelSetDolby(AtelPopStackInteger(a, ctx));
     return 1;
 }
@@ -15,7 +15,7 @@ int func_00135538(void) {
     return 1;
 }
 
-int func_00135568(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_023e_SepLock(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     SndSepLock(v);
@@ -29,7 +29,7 @@ int func_001355A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_001355D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0240_SetWeaponInvisible(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -48,7 +48,7 @@ int func_00135640(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_00135690(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_024d_CtrlSetField210Bit6(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *g = AtelGetCurCtrlWork();
 
@@ -65,36 +65,36 @@ int func_00135700(void) {
 }
 
 int func_00135720(void) {
-    func_00299B30();
+    op_et_chr_field_mode_update();
     return 1;
 }
 
 int func_00135740(void) {
-    func_00299B48();
+    EtBindDefault_setBit11();
     return 1;
 }
 
 int func_00135760(void) {
-    func_00299B90();
+    EtBindDefault_clearBit13();
     return 1;
 }
 
 int func_00135780(void) {
-    func_00299BA8();
+    EtBindDefault_setBit13();
     return 1;
 }
 
 int func_001357A0(void) {
-    func_00299B60();
+    EtBindDefault_clearBit12();
     return 1;
 }
 
 int func_001357C0(void) {
-    func_00299B78();
+    EtBindDefault_setBit12();
     return 1;
 }
 
-int func_001357E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_024a_SetHddConfig(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     u32 *flags = &MsGetSaveMenu()->options.mask;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -103,7 +103,7 @@ int func_001357E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_00135850(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_024b_ChrSetHideEvent(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
 
@@ -129,13 +129,13 @@ int func_00135908(void) {
     return FFXGetLang();
 }
 
-int func_00135928(void) {
+int Native_0255_SaveMenuGetBits1415(void) {
     SaveMenu *menu = MsGetSaveMenu();
 
     return (menu->options.flags >> 14) & 3;
 }
 
-int func_00135950(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0254_SaveMenuSetBits1415(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     u32 *flags = &MsGetSaveMenu()->options.mask;
     int v = AtelPopStackInteger(a, ctx);
 
@@ -144,21 +144,21 @@ int func_00135950(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_001359D0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0256_MsgWinSetFlag28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelGetMesWinWork(v)->extraTypeFlags = 0x8000;
     return v;
 }
 
-int func_00135A10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0257_MsgWinClearField28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelGetMesWinWork(v)->extraTypeFlags = 0;
     return v;
 }
 
-void func_00135A48(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_0258_SetEnglishMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
     if (on != func_00138240()) {
@@ -170,7 +170,7 @@ void func_00135A48(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     }
 }
 
-int func_00135AB8(Actor *a, AtelOpState *op) {
+int Native_0258_SetEnglishMode_Poll(Actor *a, AtelOpState *op) {
     int r = 0;
 
     if (op->args.v0 == 0) {
@@ -184,7 +184,7 @@ int func_00135AB8(Actor *a, AtelOpState *op) {
     return r;
 }
 
-float func_00135B10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0259_SetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
 
     func_001382C0(AtelPopStackInteger(a, ctx), f);

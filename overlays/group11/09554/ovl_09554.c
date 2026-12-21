@@ -73,9 +73,9 @@ void func_01B005F8(W3Task *t)
     D_01B014A0 = f;
     func_001E4C80(0, f);
     D_01B014C0 = rcefGetChrHandle(c);
-    func_001107D8(D_01B014C0, &D_01B014B0[0], &D_01B014B0[1], &D_01B014B0[2]);
+    Ch_GetScale(D_01B014C0, &D_01B014B0[0], &D_01B014B0[1], &D_01B014B0[2]);
     func_001A42D0(1, 0);
-    D_01B014C4 = func_001AF358() == 0x02050000;
+    D_01B014C4 = MsGetBattleScene() == 0x02050000;
     func_001A1D08(t, func_01B00738);
     func_001A1D50(t, func_001A2058);
 }
@@ -324,7 +324,7 @@ int func_01B012E0(int eff_id)
 
 int func_01B01350(void)
 {
-    rcefMainProcRunAfter((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&D_00313CB0);
     return 0;
 }
 

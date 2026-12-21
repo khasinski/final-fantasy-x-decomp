@@ -79,7 +79,7 @@ s32 func_0012F5B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return func_0012A6B0(a, op, ctx);
 }
 
-void func_0012F5D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_013d_SndTransSepGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     op->sound.group = AtelPopStackInteger(a, ctx);
     op->sound.delay = 2;
@@ -90,7 +90,7 @@ int func_002D6768(void);
 int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c);
 void SndStandbySepWave(void);
 
-int func_0012F608(Actor *a, AtelOpState *op)
+int Native_013d_SndTransSepGroup_Poll(Actor *a, AtelOpState *op)
 {
     int ret = 0;
     EvGameState *ctrl = AtelGetCurCtrlWork();

@@ -21,23 +21,23 @@ extern u8 D_0069BE6D;
 extern s16 D_0069BE78[];
 extern s16 D_0069BE88[];
 extern s16 D_0069BE98[];
-int func_00242818(void);
+int TkMenuGetPlayerListMax(void);
 int func_002429D0(void);
 void func_002429F0(void);
 void func_00242980(void);
-int func_0024CD78(int idx);
-int func_0024CD68(void);
-void func_0024E378(Task *t);
-int func_0024D888();
+int MenuAbility_RefreshList(int idx);
+int MenuItem_GetRows(void);
+void MenuItem_RefreshHelp(Task *t);
+int MenuAbility_CommandTargetMask();
 void TkMenuMainFreeWindowGroup(int a0);
-void func_0024E1C0(int a, int b, int c);
+void MenuItem_OpenTargetWindow(int a, int b, int c);
 u8 TkMenuGetPlayerFromIndex(int i);
-u8 func_00242798(int i);
-void func_0024D2B0(int a, int idx);
-void func_0024E358(void);
-void func_0024C8C0(void);
+u8 TkMenuGetSummonFromIndex(int i);
+void MenuAbility_ApplyHeal(int a, int idx);
+void TkMenuItemCloseWindow2(void);
+void TkMenuItemCloseWindow(void);
 
-/* ---- func_0025B6E8 (list window draw) ---- */
+/* ---- AbmapPadDrawList (list window draw) ---- */
 #ifndef SCE_GS_SET_SCISSOR
 #define SCE_GS_SET_SCISSOR(x0, x1, y0, y1) \
     ((u64)(x0) | ((u64)(x1) << 16) | ((u64)(y0) << 32) | ((u64)(y1) << 48))
@@ -47,7 +47,7 @@ void func_0024C8C0(void);
 #endif
 void func_00256B78(int x0, int y0, int x1, int y1);
 void func_00257048(s64 val, s64 reg);
-void func_0025B558(s16 x, s16 y, s16 h, int pos, int count, int view);
+void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view);
 void func_0025B4E0(AbmMenuWindow *w, int top, int ofs);
 
 /* ---- NkzSetLuluLimitTbl: per-level growth digit tables ("1122333344444444") ---- */
@@ -70,7 +70,7 @@ extern u8 D_00573C70[];
 extern u8 D_00573C88[];
 extern u8 D_00573CA0[];
 
-/* ---- func_0029CBD0 (script opcode: camera/actor link) ---- */
+/* ---- opu_camera (script opcode: camera/actor link) ---- */
 extern s16 D_00703FFC;
 void func_002B5978(float *dst, float *src, float s);
 void MsCameraSetRoll(int h, float a);
@@ -78,37 +78,37 @@ void MsCameraSetScrDpt(int h, float a);
 int MsCameraResetMove(int h, int i);
 int MsEffectCameraGet(int a, int b, int c);
 void MsEffectCameraEnd(int flag);
-void func_001AAC18(float a, float b);
+void MsScreenOffset(float a, float b);
 void MsCameraGetPosNow(int i, float *out);
-void func_001AA360(float *a, float *b, float x, float y);
-void func_001AA3A8(void);
+void MsEffectCameraSet(float *a, float *b, float x, float y);
+void MsEffectCameraReset(void);
 void opus_camera_limit(OpusPool *pool);
 int func_001A6828(int h);
 
 /* ---- func_00263DE8 ---- */
 typedef int (*EntFilterFn)(WorkEnt *);
-void func_002632D8(EntFilterFn cb);
-void func_00263580(void);
-void func_00263CE8(int id, float f);
-void func_00263D68(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok);
+void AbmapFreeCursorStep(EntFilterFn cb);
+void AbmapTryChangePlayer(void);
+void AbmapSelectNode(int id, float f);
+void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok);
 
 /* ---- opu_et_etc (script opcode: conditional jumps) ---- */
 extern u8 D_00703FFE;
 extern u16 D_00704010;
-void func_002992B8(Chr *key, u16 v);
+void op_et_bindeff_send_signal(Chr *key, u16 v);
 
 /* ---- func_0025B050 ---- */
 extern char D_005739D0[]; /* "addMenuPrim error!!!  menu->mprimn >= MAXMENUPRIM\n" */
 
-/* ---- func_0026FAF0 ---- */
+/* ---- pppSRandFV ---- */
 float func_0026FA98(u8 range);
 float func_0026FA88(float a, float b);
 
-/* ---- func_00270E40 ---- */
-float func_002B3DB0(float range);
-float func_002B3DF8(float range);
+/* ---- KeVecAddRandom ---- */
+float op_random(float range);
+float op_random_p(float range);
 
-/* ---- func_00270FA8 ---- */
+/* ---- prcPrintTex0 ---- */
 extern char D_00574270[]; /* "TBP0:%04xh TBW:%d PSM:%xh TW:%d TH:%d TCC:%d TFX:%d\n" */
 extern char D_005742A8[]; /* "CBP:%04xh CPSM:%xh CSM:%d CSA:%d CLD:%d\n" */
 int func_002EF240(char *fmt, ...);
@@ -118,7 +118,7 @@ int func_002EF240(char *fmt, ...);
 typedef struct T6_PLife { u8 pad0[0x10]; int start; int len; int start2; int len2; } T6_PLife;
 typedef struct T6_PObj { u8 pad0[8]; T6_PLife **life; int t; } T6_PObj;
 
-/* ---- func_002781D8 ---- */
+/* ---- pppFpPointLight ---- */
 /* DEBT(NAME): views used by the 0x278000 point-light emitters */
 typedef struct T6_LtKey { u8 pad0[4]; float f4; u8 b8; u8 pad9[3]; float size; u32 id; } T6_LtKey;
 typedef struct T6_LtRot { s16 x; s16 y; s16 z; u16 s; } T6_LtRot;
@@ -126,7 +126,7 @@ typedef struct T6_LtGrp { s16 res; s16 n; u16 *idx; } T6_LtGrp;
 typedef struct T6_LtKeyG { u8 pad0[4]; float f4; u8 b8; u8 pad9[3]; float size; s16 grp; } T6_LtKeyG;
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
 
-/* ---- func_00279080 ---- */
+/* ---- pppPointLoop ---- */
 void func_00279008(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v);
 
 /* ---- pppFpDispDebug ---- */
@@ -142,41 +142,41 @@ extern char D_00574198[];   /* "\n---- FP Disp Status End\n" */
 extern char *D_003708F0[];  /* "END ", "RUN ", "STOP" */
 extern char *D_00370900[];  /* "-----", "MAP-D", ... */
 
-/* ---- func_002791A0 ---- */
+/* ---- pppAngleLoop ---- */
 void func_00279128(ParticleIntVectorKey *key, ParticleIntVectorWork *w);
 
-/* ---- func_002792C0 ---- */
+/* ---- pppScaleLoop ---- */
 void func_00279248(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v);
 
-/* ---- func_0026FC68 ---- */
+/* ---- pppSRandUpFV ---- */
 float func_0026FC00(u8 range);
 float func_0026FBF8(float a, float b);
 
-/* ---- func_0026FDE0 ---- */
+/* ---- pppSRandDownFV ---- */
 float func_0026FD78(u8 range);
 float func_0026FD70(float a, float b);
 
-/* ---- func_0026FF70 ---- */
+/* ---- pppSRandCV ---- */
 float func_0026FF18(u8 range);
 s8 func_0026FEE8(s8 a, float s);
 
-/* ---- func_002702B0 ---- */
+/* ---- pppSRandDownCV ---- */
 float func_00270248(u8 range);
 s8 func_00270220(s8 a, float s);
 
-/* ---- func_00270448 ---- */
+/* ---- pppSRandHCV ---- */
 float func_002703F0(u8 range);
 s8 func_002703C0(s16 a, float s);
 
-/* ---- func_002705E8 ---- */
+/* ---- pppSRandUpHCV ---- */
 float func_00270580(u8 range);
 s8 func_00270558(s16 a, float s);
 
-/* ---- func_00270788 ---- */
+/* ---- pppSRandDownHCV ---- */
 float func_00270720(u8 range);
 s8 func_002706F8(s16 a, float s);
 
-/* ---- func_0027A078 ---- */
+/* ---- ppp_mdl_rev_random_flags ---- */
 /* DEBT(ORDER): an explicit five-bit shift preserves the table load
  * order in the particle callbacks that use 32-byte resource records. */
 #define PARTICLE_RESOURCE(index) \
@@ -277,7 +277,7 @@ typedef struct ParticleFadePacket {
     (*(u64 *)((u8 *)(image) + offsetof(GsLoadImage, giftag2)) = (0x08000000ULL << 32) | 0x8100)
 
 enum { PARTICLE_FADE_QWC = sizeof(ParticleFadePacket) / 16 };
-void func_00282B88(u32 startColor, u32 endColor, u32 *colors, float value);
+void KeMdl_MkTkClut(u32 startColor, u32 endColor, u32 *colors, float value);
 
 /* The direct palette callback consumes only this prefix. */
 typedef struct ParticleClutKey {
@@ -337,13 +337,13 @@ typedef struct ParticleShapeKey {
     u8 randomMask;
 } ParticleShapeKey;
 
-/* ---- func_00270110 ---- */
+/* ---- pppSRandUpCV ---- */
 float func_002700A8(u8 range);
 s8 func_00270080(s8 a, float s);
 
-void func_00267070(T6_ColMgr *grp);
-void func_002670E0(T6_ColMgr *grp);
-void func_00267150(T6_ColMgr *grp);
+void pppPartCall10(T6_ColMgr *grp);
+void pppPartCall14(T6_ColMgr *grp);
+void pppPartCall18(T6_ColMgr *grp);
 extern T6_ColMgr *ppvMng;
 
 #define SCRIPT_CLASS_NONE 0xFFFFFFFFU
@@ -360,10 +360,10 @@ static inline void *scriptWorkRef(const ScriptWorkRef *ref)
     return SCRIPT_WORK_FIELD(SCRIPT_WORK_CLASS(ref)->first, ref);
 }
 
-ScriptWork *func_00267320(T6_ColMgr *mgr, T6_PrCls *cls);
-void func_00282798(void *dst, void *src);
-void func_00282810(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-void func_00282830(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+ScriptWork *pppCreatePObject(T6_ColMgr *mgr, T6_PrCls *cls);
+void KeVu0CopyVecXYZ(void *dst, void *src);
+void KeVu0SubVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+void KeVu0AddVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
 void func_002DCE08(void *out, void *m, void *in);
 void func_002DD068(void *dst, void *v, float s);
 /* ---- func_002853C0 ---- */
@@ -483,7 +483,7 @@ typedef struct ParticlePullField {
 } ParticlePullField;
 
 /* ---- func_0028D7D0 ---- */
-/* ---- func_0028DA50 ---- */
+/* ---- pppKeDMatPhtFrDraw ---- */
 typedef float T6_Row[4]; /* one matrix row / vector */
 
 /* ---- op_et_tex_load_triger ---- */
@@ -496,7 +496,7 @@ int func_00294130(Oef2SoundCue *o);
 int func_00294188(Oef2SoundCue *o, int flags);
 
 /* ---- op_oef2_sound_cue_multi ---- */
-int func_00294408(Oef2SoundCue *ent, int arg);
+int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
 
 /* ---- op_oef2_sound_cue_check ---- */
 /* DEBT(CAST): SndDataSendSync is void but this caller tests the value left in v0 (SqsDataSendingCompleted's result) */
@@ -509,11 +509,11 @@ extern Oef2SoundCue *D_006EA8A0[2]; /* DEBT(NAME): the two entries currently on 
 extern char D_005745F0[];
 
 /* ---- op_oef2_se_3d_move ---- */
-void func_002D8508(int v);
+void SndVagStreamPanDirect(int v);
 
 /* ---- opu_end ---- */
 int func_00295E28(OpusPool *pool, s16 id, int key);
-void func_00295EB8(OpusPool *pool, s16 id);
+void opus_prog_off(OpusPool *pool, s16 id);
 void func_2069EB8(int id); /* DEBT(NAME): jal target outside the image (address 0x2069EB8) */
 
 /* ---- opu_et_end ---- */
@@ -524,7 +524,7 @@ extern char D_00574688[];
 u16 *opu_end(ScriptThread *th, u16 *pc);
 void MsEffectTerminate(int key);
 
-/* ---- func_00295418 ---- */
+/* ---- opu_wait_cond ---- */
 int func_002B3D68(int n);
 /* ---- opus_cscale_get ---- */
 float MsGetChrHeight(int id); /* same as q4.h */
@@ -541,12 +541,12 @@ int MsMergeDamage(int key, int id);
 float opus_cscale_get(int id, int live);
 void opus_set_chr_pos(int id, float *pos);
 void opus_get_bone_vertex(Vec4 *out, Chr *chr, int bone);
-float func_002965F8(int id, int live);
-float func_002A0618(float angle);
-float func_002A0660(float angle);
+float opus_cheight_get(int id, int live);
+float opus_ffxdeg_to_normaldeg(float angle);
+float opus_normaldeg_to_ffxdeg(float angle);
 void func_002A06D0(int id, float *out);
 float func_002B3E38(float range, float minimum);
-void func_002B6440(void *dst, void *src, float angle);
+void op_rot_m_y_apply(void *dst, void *src, float angle);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
 /* ---- func_0029FD20 ---- */
@@ -564,15 +564,15 @@ void Ch_SetPos3(Chr *chr, float x, float y, float z);
 int MsSetChrDirF(int id, float v);
 int MsSetChrPos(int id, float *pos);
 
-/* ---- func_002A0820 ---- */
-int func_00295D58(OpusPool *pool, int key);
-void func_00295C50(ScriptSub *sub);
-void func_00295CA0(OpusPool *pool, ScriptSub *sub, ScriptSub *parent);
-ScriptSub *func_002A0820(OpusPool *pool, ScriptSub *parent, u16 *pc, int key);
+/* ---- opus_osu_set ---- */
+int opus_prog_on(OpusPool *pool, int key);
+void opus_osu_init(ScriptSub *sub);
+void opus_osu_copy(OpusPool *pool, ScriptSub *sub, ScriptSub *parent);
+ScriptSub *opus_osu_set(OpusPool *pool, ScriptSub *parent, u16 *pc, int key);
 
 float opus_cwidth_scale_get(int id, int v);
 
-void func_002A3BD8(Chr *chr, OpPaletteSnapshot *snapshot);
+void op_chara_hsv_make(Chr *chr, OpPaletteSnapshot *snapshot);
 void op_chara_hsv(Chr *chr, OpPaletteSnapshot *snapshot, int hue, int saturation, int value, int blend);
 OpHsv *op_hsv_to_rgba(void *dst, OpHsv *src, long count, int hue, int saturation, int value, int blend);
 
@@ -582,7 +582,7 @@ void func_002EA328(int a) __attribute__((noreturn)); /* exit(): never returns */
 /* ---- opu_unit_ex ---- */
 u16 *opu_unit(ScriptThread *th, u16 *pc);
 
-/* ---- func_00251EE8 ---- */
+/* ---- SqsInitWaveInfo ---- */
 extern int D_0069CD40;
 
 /* ---- PcReadFunc_set ---- */
@@ -598,77 +598,77 @@ void func_00255238(void);
 /* ---- func_00257090 ---- */
 void func_00256970(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z);
 
-/* ---- func_00257F20 ---- */
+/* ---- AbmapItemEffectAtNode ---- */
 typedef int (*AbmSphereVisitor)(WorkEnt *entry, AbmSphereRequest *req);
-void func_00257C68(AbmSphereVisitor fn, AbmSphereRequest *req);
-void func_00257D00(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req);
-int func_00258060(WorkEnt *e, AbmSphereRequest *req);
+void AbmapForEachNode(AbmSphereVisitor fn, AbmSphereRequest *req);
+void AbmapForNodeAndLinked(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req);
+int AbmapItemApplyNode(WorkEnt *e, AbmSphereRequest *req);
 
 /* ---- func_00258140 ---- */
 WorkEnt2 *func_00258140(u16 id, WorkEnt2 *from, u16 *other, u8 mask, u8 val);
 
-/* ---- func_00258618 ---- */
-void func_00258278(u8 mask);
-int func_002584C0(u16 id, u16 dist);
+/* ---- AbmapCalcMoveCosts ---- */
+void AbmapFlagConnectedLinks(u8 mask);
+int AbmapCalcMoveCost(u16 id, u16 dist);
 
-/* ---- func_002595E8 ---- */
-AbmGridPoint *func_00259708(int i, int idx, float f, int a2, int a3, int a4);
-AbmGridPoint *func_002599C0(int i);
-u16 func_00258698(u16 start, u16 cur, WorkEnt2 **out);
+/* ---- AbmapCalcLinkPoints ---- */
+AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4);
+AbmGridPoint *AbmapPositionPlyTag(int i);
+u16 AbmapFindNextConnectingNode(u16 start, u16 cur, WorkEnt2 **out);
 AbmLinkSample *func_00259510(WorkEnt2 *l);
 
-/* ---- func_00260980 ---- */
+/* ---- eiAbmDrawImmediate ---- */
 extern int D_006A38F8;
 void func_00260600(void);
 void func_00260670(void);
-void func_0025EDA0(void);
-void func_0025EFC0(void);
+void AbmapProjectGrid(void);
+void AbmapDrawGridCells(void);
 void func_0025C350(void);
 void func_0025CD18(void);
-void func_0025F770(void);
-void func_0025E950(void);
+void AbmapDrawBoard(void);
+void AbmapDrawLinks(void);
 void func_0025F2A0(void);
 void func_0025D050(void);
 void func_0025CB68(void);
 void func_00260930(void);
-void func_00260370(void);
+void AbmapDrawChrPanel(void);
 void func_0025F898(void);
-void func_0025BE90(void);
+void AbmapDrawPanels(void);
 
-/* ---- func_00262ED8 ---- */
+/* ---- AbmapPadCommandHandler ---- */
 extern int D_006A3600;
-void func_00262A40(void);
-void func_00264248(void);
+void AbmapInitChoosingMoveTarget(void);
+void AbmapEnterItemMenu(void);
 void func_00262C40(int i, int a, int b, int c, int d);
 
-/* ---- func_00263CE8 ---- */
-void func_00264210(void);
+/* ---- AbmapSelectNode ---- */
+void AbmapEnterCommandMenu(void);
 void func_00263C98(void);
 
-/* ---- func_002644C0 ---- */
+/* ---- AbmapMarkLockedEntries ---- */
 /* ---- func_002659F8 ---- */
 extern int D_006A36BC;
 extern SgDBuff D_006A36C0;
 void func_00293570(void);
 void op_loop_ffx_after(void);
-void func_002D0408(void);
-void func_002D0698(u32 mask);
-void func_00260980(void);
-void func_002B2810(void);
+void op_oef2_tex_clut_cue_loop(void);
+void op_oef2_tex_clut_ovl_trans(u32 mask);
+void eiAbmDrawImmediate(void);
+void op_ot_draw(void);
 void func_00293740(void);
 
-/* ---- func_00251178 ---- */
+/* ---- Sqs_CallRpc ---- */
 extern SifClientData D_0069BF20[2];
 extern int *D_00327020;
 
-/* ---- func_00251260 ---- */
+/* ---- Sqs_CallRpc2 ---- */
 extern SifClientData D_0069BF48; /* second client, also addressed directly by the command sender */
 
-/* ---- func_002517A8 ---- */
+/* ---- SqsSifDmaState ---- */
 int sceSifDmaStat(int a);
 
-/* ---- func_002518C8 ---- */
-/* D_00327010 is advanced by the SIF RPC end callback (interrupt context); func_002518C8 busy-waits on it and the
+/* ---- SqsReportStandbyStatus ---- */
+/* D_00327010 is advanced by the SIF RPC end callback (interrupt context); SqsReportStandbyStatus busy-waits on it and the
    original reloads it every pass, hence the volatile view. */
 #define T6_REQ_CNT ((volatile int *)D_00327010) /* DEBT(CAST): globals.h declares it non-volatile */
 extern int *D_00327028;

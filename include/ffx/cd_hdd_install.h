@@ -52,8 +52,8 @@ int sceWrite(int fd, void *buf, int size);
 struct CdFileInfo;
 int sceCdSearchFile(struct CdFileInfo *fp, const u8 *name);
 
-void func_00165828(char *fmt, va_list ap);
-void func_00165A38(char *fmt, ...);
+void printf2(char *fmt, va_list ap);
+void sa_printf(char *fmt, ...);
 
 
 extern s8 D_0030DE4D;
@@ -65,8 +65,8 @@ extern int D_0030DE54;
 extern u16 D_0030BBB0[256]; /* character code conversion table */
 extern void *D_0030BDD0[2]; /* Actor work buffers. */
 extern void *D_0030BDD8[2]; /* Loaded event files. */
-void func_00174A90(int a);
-void func_00174AF8(int a);
+void yiSetPreBgPage(int a);
+void yiSetIDPage(int a);
 void func_00159CE8(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaTaskGroup *group);
 void func_00158D60(void);
 void TkSetEventJumpMapNo(int a, int b);
@@ -80,31 +80,31 @@ extern int D_0030BDCC;
 extern int D_0030BDE0[2]; /* DEBT(TYPE): reset with the buffer slots, payload still unknown. */
 extern char D_0058F950[];
 EvGameState *AtelGetCtrlWork(int i); /* same as q1.h */
-void func_0014D4F8(void);
-void func_0014D5D8(int *a, int *b);
+void Vibrate_UpdateVolume(void);
+void TkGetVibrateVolume(int *a, int *b);
 void func_0014D8C8(void);
 void func_0014D9F8(int i);
 void func_0014D718(u8 *src, u8 *dst);
-void func_0014E1D8(void);
+void Atel_CheckPause(void);
 void AtelExecSoftWareReset(void);
 void func_0014E5E0(int a);
-void func_00145858(void);
+void AtelExec(void);
 void AtelUpdateBattleStatus(void);
-void func_0014C3A8(void);
-void func_00136450(void);
+void Atel_StepSprites(void);
+void AtelExecSound(void);
 void AtelExecEventSound(void);
 
 extern MonsterCaptureEntry D_0036E230[CAPTURE_GROUP_ENTRY_COUNT];
 
 /* ---- c_14F628 / c_150630: script opcode handlers ---- */
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
-void func_00107428(Chr *chr, int bone, Vec4 *in, Vec4 *out); /* same as q7.h */
-void func_00107210(Chr *chr, Chr *target, int v);
-void func_00107250(Chr *chr, Chr *target, int v, float x, float y, float z);
+void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out); /* same as q7.h */
+void Ch_BindToElemDirect(Chr *chr, Chr *target, int v);
+void Ch_BindToElemDirectOfs(Chr *chr, Chr *target, int v, float x, float y, float z);
 void Ch_OptposGet(Chr *chr, int index, void *dst);
-s32 func_00105500(Chr *chr, int a, int b, int c, int d, int e);
-s32 func_001055B0(Chr *chr, int a, int b, int c, int d, int e);
-s32 func_00105670(Chr *chr, int a, int b, int c, int d, int e);
+s32 Ch_MotionSetLow2(Chr *chr, int a, int b, int c, int d, int e);
+s32 Chr_PlayMotionInclEnd(Chr *chr, int a, int b, int c, int d, int e);
+s32 Chr_PlayMotionMarks(Chr *chr, int a, int b, int c, int d, int e);
 void func_00108178(Chr *chr, float angle, float v);
 int Ch_DataReadSync(int h);
 
@@ -116,32 +116,32 @@ extern int D_0058FE40[3]; /* kind 3 */
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 int MsCameraFree(int h);
 int func_00145628(Actor *a);
-void func_001A9EF0(u32 id, int which, float *x, float *y, float *z);
-void func_001A9F50(u32 id, int which, float *x, float *y, float *z);
-void func_0010A230(Chr *chr, float a, float b); /* same as r3.h */
+void Cam_GetPos(u32 id, int which, float *x, float *y, float *z);
+void Cam_GetRefPos(u32 id, int which, float *x, float *y, float *z);
+void Ch_NeckSetRot(Chr *chr, float a, float b); /* same as r3.h */
 void func_001A6E90(int h, int which, float x, float y, float z);
-void func_001A76E0(int h, int which, float x, float y, float z);
-void func_001A7BC0(int h, int which, float a, float b, float c, float d, float e, float f);
-void func_001A7E00(int h, int which, int mode, float a, float b, float c, float d, float e, float f);
+void Cam_AddPolar(int h, int which, float x, float y, float z);
+void MsCameraSetAimPolar(int h, int which, float a, float b, float c, float d, float e, float f);
+void MsCameraSetAimPolar2(int h, int which, int mode, float a, float b, float c, float d, float e, float f);
 
 /* ---- c_154880 ---- */
-float func_001AA028(void);
+float MsCameraGetRollNow(void);
 float MsNearRag(float a, float b);
 void func_001A8DA0(int h, int which, int on);
 void MsCameraSetRoll(int h, float a);
-void func_001A6FA0(int h, int which, float a, float b, float c, float d);
+void MsCameraSetAtelYaw(int h, int which, float a, float b, float c, float d);
 void MsCameraSetAct(int h, int which, int a, int b, float *v);
-void func_001A89F8(int h, int which, int mode, float a, float b, float c, float d, float e);
+void MsCameraAddLineFilter(int h, int which, int mode, float a, float b, float c, float d, float e);
 void func_001A8B38(int a, int b, int ceil, float lo, float hi, float k);
 void func_001A9550(int id, int which, int c, int total, int mode);
 void func_001A96A8(int id, int which, int c, int t0, int t1, int t2, int h4);
 void func_001A9860(int id, int which, float a, float b, float c, float d);
-void func_001A99D0(int id, int k, float a, float b, float c);
+void MsCameraSetDirVector(int id, int k, float a, float b, float c);
 
 /* ---- c_1558A0 ---- */
 void func_001A6E10(int h, int which, int v);
-void func_001A83F0(int id, int which, int flags, ScriptSpline *obj, float r);
-void func_001A8850(int id, int which, int flags, ScriptSpline *obj, float y, float x, float z);
+void MsCameraSetFocusList(int id, int which, int flags, ScriptSpline *obj, float r);
+void MsCameraSetTargetPolar(int id, int which, int flags, ScriptSpline *obj, float y, float x, float z);
 void MsCameraSetBtl(int h, int which, int id, int a, int b, int c, float x, float y, float z, float w);
 
 /* ---- c_156900 ---- */
@@ -152,9 +152,9 @@ extern int D_0058FE5C;
 extern int D_0058FE68;
 extern int D_0058FE6C;
 extern u8 D_0030D3E8;
-int func_001AAAB0(int h, int which);
-int func_001AC0B8(int h, int which);
-void func_001608D0(void);
+int MsScreenMoveCheck(int h, int which);
+int MsCameraCheckShake(int h, int which);
+void chr_texanim_init(void);
 void MsCameraSetSpline(int h, int which, ScriptSpline *var, float x, float y, int n);
 void func_00171648(int on);
 int sceCdInitEeCB(int id, void *buf, int size);
@@ -162,7 +162,7 @@ extern u8 D_0058FE70[0x2000];
 void func_0015B808(int a);
 void CdEnvInit(int a);
 void MsEnvInit(void);
-void func_001AB568(int h, int a, int b, int c, float f, int d, int e, int g);
-void func_001AB6D8(int a, int b, int c, int d, int e, float f, int g, float f2, int h);
+void MsCameraShake(int h, int a, int b, int c, float f, int d, int e, int g);
+void MsScreenShake2(int a, int b, int c, int d, int e, float f, int g, float f2, int h);
 
 #endif

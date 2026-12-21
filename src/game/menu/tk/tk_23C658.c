@@ -10,9 +10,9 @@
 
 void TkMenuSetDummyControlerFlag(int a);
 
-void func_0023C658(void)
+void MenuTuto_RestoreNames(void)
 {
-    SaveData *rec = func_00124828();
+    SaveData *rec = TkGetSaveEventAddress();
     SaveData *bak = D_0069A60C;
     char *name;
     int ofs;
@@ -57,7 +57,7 @@ void func_00242668(void);
 void TkMsSetSaveParamAll(void);
 void TOMenuAtelReq(int a, int b, int c);
 int TkMn2SetMainFrameRatioDiff(int a);
-int func_00242818(void);
+int TkMenuGetPlayerListMax(void);
 int TkMenuGetSummonListMax(void);
 int TkMenuMainGetMenuActiveMask(void);
 void SndSepLock(int a);
@@ -86,7 +86,7 @@ void TkMenuCtrlTuto(Task *o)
         }
         break;
     case 3:
-        D_0069A608 = func_002281E0();
+        D_0069A608 = TOMenuGetAbilitymapWorkAdrs_thunk();
         D_0069A60C = &D_00694150.data;
         D_00694150 = *(AlignedSaveData *)&D_003194D0; /* DEBT(CAST): preserve aligned doubleword backup transfers. */
         MENU_READ_AND_SET_STATE(D_00326290[D_0069A610].w8, D_00326290[D_0069A610].wC, D_0069A608, st, 4);
@@ -100,7 +100,7 @@ void TkMenuCtrlTuto(Task *o)
             func_002EF240(D_00572BD0);
             __builtin_memcpy(&D_003194D0, &D_0069A608->body, sizeof(SaveData));
             MsSetSaveConfigEnglish(cfg);
-            func_0023C658();
+            MenuTuto_RestoreNames();
             TkMenuRefreshPartyList();
             func_00242668();
             TkMsSetSaveParamAll();
@@ -113,7 +113,7 @@ void TkMenuCtrlTuto(Task *o)
         TkMn2SetMainFrameRatioDiff(-16);
         ((void (*)(int, int))TkMenuMainActiveMenu)(D_00326290[D_0069A610].w0, 0);
         func_002EF240(D_00572C10, D_00326290[D_0069A610].w0);
-        func_002EF240(D_00572C28, func_00242818());
+        func_002EF240(D_00572C28, TkMenuGetPlayerListMax());
         func_002EF240(D_00572C40, TkMenuGetSummonListMax());
         *st = 6;
         break;
@@ -152,7 +152,7 @@ void func_0023CB90(void) {
 
 void func_0023CB98(Task *o) { o->control.step = 0; }
 
-void func_0023CBA0(int a, int b) {
+void MenuTuto_SetChoice(int a, int b) {
     D_00323954 = 1;
     D_0069A610 = b;
 }

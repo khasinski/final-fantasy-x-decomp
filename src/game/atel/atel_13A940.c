@@ -1,10 +1,10 @@
 /* tu_072 0x13a940-0x13ca30: low; ~Atel (config/tu_map.tsv) */
-#define func_0013BD70 _hdr_func_0013BD70
+#define Script_StopMove _hdr_Script_StopMove
 #include "common.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
-#undef func_0013BD70
+#undef Script_StopMove
 
 void func_0013A940(void)
 {
@@ -42,7 +42,7 @@ int func_0013AAE8(void) {
     return D_0058E98A;
 }
 
-int func_0013AAF8(void) {
+int AtelGetControlerRept(void) {
     return D_0058E98C;
 }
 
@@ -202,15 +202,15 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         res = (char *)a + (uvar + offsetof(Actor, intRegs));
         break;
     default:
-        func_0013C9C8(a, a->slotIdx);
+        get_ptr32_func(a, a->slotIdx);
         break;
     }
     if (D_0058E3D8->controllerId == 0) {
-        char *base = (char *)func_00124828();
+        char *base = (char *)TkGetSaveEventAddress();
         char *blob = (char *)a->blob;
         if (!(res < blob + a->blob->byteSize && res >= blob)) {
             if (!(res >= base && res < base + 0x2000)) {
-                func_0013C9C8(a, a->slotIdx);
+                get_ptr32_func(a, a->slotIdx);
             }
         }
     }
@@ -229,7 +229,7 @@ int func_0013AF90(int id) {
     return -1;
 }
 
-int func_0013B008(int v) {
+int AtelGetPartyWorker(int v) {
     int id[3];
     int r;
 
@@ -271,7 +271,7 @@ int AtelGetKeepBattlePartyFromID(int id) {
     return ((u32)AtelGetBasicWork(id)->flags38.raw >> 8) & 1;
 }
 
-Chr *func_0013B0F8(int id) {
+Chr *AtelGetCharHandleFromBindPC(int id) {
     int i = func_0013AF90(id);
     Actor *a;
 
@@ -305,7 +305,7 @@ int func_0013B1A8(int id, int idx) {
     if (i < 0) {
         return 0;
     }
-    if (func_0013B8C0(i, idx)) {
+    if (AtelIsElemBind(i, idx)) {
         return func_0013B318(AtelGetBasicWork(i), idx);
     }
     return 0;
@@ -317,7 +317,7 @@ int func_0013B210(int id, int idx) {
     if (i < 0) {
         return 0;
     }
-    if (func_0013B8C0(i, idx)) {
+    if (AtelIsElemBind(i, idx)) {
         return func_0013B318(AtelGetBasicWork(i), idx);
     }
     return 0;
@@ -538,7 +538,7 @@ int AtelIsBind(int id) {
     return 0;
 }
 
-int func_0013B8C0(int id, int idx) {
+int AtelIsElemBind(int id, int idx) {
     Actor *a = AtelGetBasicWork(id);
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character && a->attachments.bindings.entries[idx].value) {
@@ -578,7 +578,7 @@ void AtelSetPos(Actor *a, int flag, float x, float z) {
         }
         if (a->character != 0) {
             AtelSetBattleSceneGroup(Ch_IdGetEncount(a->character));
-            AtelSetSaveDicIndex(func_00121AB0(a->character));
+            AtelSetSaveDicIndex(Ch_IdGetDictionary(a->character));
         } else {
             AtelSetBattleSceneGroup(0);
             AtelSetSaveDicIndex(0);
@@ -638,7 +638,7 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
         }
         if (a->character != 0) {
             AtelSetBattleSceneGroup(Ch_IdGetEncount(a->character));
-            AtelSetSaveDicIndex(func_00121AB0(a->character));
+            AtelSetSaveDicIndex(Ch_IdGetDictionary(a->character));
         } else {
             AtelSetBattleSceneGroup(0);
             AtelSetSaveDicIndex(0);
@@ -656,7 +656,7 @@ ActorMovement *func_0013BCC8(Actor *a) {
     return &a->movements[a->slotIdx];
 }
 
-void func_0013BCE0(Actor *a, float x, float y, float z) {
+void Atel_SetLevelVectors(Actor *a, float x, float y, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *s = &a->movements[a->slotIdx];
 
@@ -668,11 +668,11 @@ void func_0013BCE0(Actor *a, float x, float y, float z) {
     s->start.z = st->z;
 }
 
-void func_0013BD60(Actor *a, float x, float z) {
-    func_0013BCE0(a, x, 0.0f, z);
+void Atel_SetLevelVectorsXZ(Actor *a, float x, float z) {
+    Atel_SetLevelVectors(a, x, 0.0f, z);
 }
 
-s32 func_0013BD70(Actor *actor, s32 slotIndex)
+s32 Script_StopMove(Actor *actor, s32 slotIndex)
 {
     ActorBind *bind;
     ActorMovement *destination;
@@ -686,17 +686,17 @@ s32 func_0013BD70(Actor *actor, s32 slotIndex)
     {
         selected = (s32) actor->slotIdx;
     }
-    source = func_0013C9C8(actor, selected)->movement;
+    source = get_ptr32_func(actor, selected)->movement;
     if (source->flags & 0x4000)
     {
-        func_0013BE58(actor, selected);
+        Script_StopTurn(actor, selected);
     }
     i = 0;
     destination = actor->movements;
     /* DEBT(ORDER): retain the loop condition as the returned completion status. */
     for (; (more = i < ATEL_ACTOR_SLOTS); i++)
     {
-        bind = func_0013C9C8(actor, i);
+        bind = get_ptr32_func(actor, i);
         if (bind->movement == source)
         {
             bind->movement = destination;
@@ -715,7 +715,7 @@ s32 func_0013BD70(Actor *actor, s32 slotIndex)
     return more;
 }
 
-s32 func_0013BE58(Actor *actor, s32 slotIndex)
+s32 Script_StopTurn(Actor *actor, s32 slotIndex)
 {
     ActorBind *bind;
     ActorRotation *destination;
@@ -731,11 +731,11 @@ s32 func_0013BE58(Actor *actor, s32 slotIndex)
     }
     i = 0;
     destination = actor->rotations;
-    source = func_0013C9C8(actor, selected)->rotation;
+    source = get_ptr32_func(actor, selected)->rotation;
     /* DEBT(ORDER): retain the loop condition as the returned completion status. */
     for (; (more = i < ATEL_ACTOR_SLOTS); i++)
     {
-        bind = func_0013C9C8(actor, i);
+        bind = get_ptr32_func(actor, i);
         if (bind->rotation == source)
         {
             bind->rotation = destination;
@@ -754,18 +754,18 @@ s32 func_0013BE58(Actor *actor, s32 slotIndex)
     return more;
 }
 
-void func_0013BF20(Actor *a, int n, int mask, int flags) {
+void Atel_ShareMoveBlock(Actor *a, int n, int mask, int flags) {
     ActorMovement *slot;
     int i = 0;
 
-    func_0013C9C8(a, n)->movement = slot = &a->movements[n];
+    get_ptr32_func(a, n)->movement = slot = &a->movements[n];
     mask |= 1 << n;
     if (flags & 0x20) {
         n = 7;
     }
     if (n >= 0) {
         do {
-            ActorBind *b = func_0013C9C8(a, i);
+            ActorBind *b = get_ptr32_func(a, i);
 
             if ((mask >> i) & 1) {
                 if (!(flags & 0x100) || !(b->movement->flags & ATEL_MOVE_OPTIONS)) {
@@ -781,14 +781,14 @@ void func_0013C000(Actor *a, int n, int mask, int flags) {
     ActorRotation *slot;
     int i = 0;
 
-    func_0013C9C8(a, n)->rotation = slot = &a->rotations[n];
+    get_ptr32_func(a, n)->rotation = slot = &a->rotations[n];
     mask |= 1 << n;
     if (flags & 0x20) {
         n = 7;
     }
     if (n >= 0) {
         do {
-            ActorBind *b = func_0013C9C8(a, i);
+            ActorBind *b = get_ptr32_func(a, i);
 
             if ((mask >> i) & 1) {
                 if (!(flags & 0x100) || !(b->rotation->flags & ATEL_ROT_OPTIONS)) {
@@ -800,12 +800,12 @@ void func_0013C000(Actor *a, int n, int mask, int flags) {
     }
 }
 
-void func_0013C0E0(Actor *a, int p, int q, int h) {
-    func_0013C9C8(a, a->slotIdx);
+void Atel_StartMoveBlock(Actor *a, int p, int q, int h) {
+    get_ptr32_func(a, a->slotIdx);
     a->movements[a->slotIdx].targetActor = h;
     a->movements[a->slotIdx].flags = q;
     a->movements[a->slotIdx].elapsedFrames = 0;
-    func_0013BF20(a, a->slotIdx, p, q);
+    Atel_ShareMoveBlock(a, a->slotIdx, p, q);
 }
 
 void func_0013C170(Actor *a, int p, int q, int h) {
@@ -815,9 +815,9 @@ void func_0013C170(Actor *a, int p, int q, int h) {
     func_0013C000(a, a->slotIdx, p, q);
 }
 
-int func_0013C1C0(Actor *a, int mask) {
+int Atel_CopyTurnAngles(Actor *a, int mask) {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    ActorRotation *b = func_0013C9C8(a, a->slotIdx)->rotation;
+    ActorRotation *b = get_ptr32_func(a, a->slotIdx)->rotation;
 
     if (mask & 1) {
         b->saved.yaw = st->pose.rotation.yaw;
@@ -841,7 +841,7 @@ void AtelExecInitFunc(EvGameState *p) {
     for (var_16 = 0; var_16 < temp_2; var_16++) {
         temp_16 = AtelGetBasicWork(var_16);
         do {
-            func_00140B48(temp_16, temp_19, 1);
+            Script_Run(temp_16, temp_19, 1);
         } while (!((temp_16->flags34.w) & 0x10));
     }
     for (var_16 = 0; var_16 < temp_2; var_16++) {
@@ -861,11 +861,11 @@ void func_0013C330(void) {
 }
 
 extern int func_0013AAE8(void);
-extern int func_00144CD0(void);
-extern void func_001395A8(int, int);
+extern int Atel_WindowsBusy(void);
+extern void Atel_AddLoveParam(int, int);
 extern int D_0058E3E0;
 
-void func_0013C340(EvGameState *w, int flag, int clear_flag)
+void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
 {
     int b8;
     SaveData *save;
@@ -874,7 +874,7 @@ void func_0013C340(EvGameState *w, int flag, int clear_flag)
     int i;
     u16 trig;
 
-    save = func_00124828();
+    save = TkGetSaveEventAddress();
     total = AtelGetCtrlworkActorTotal(w);
     b8 = w->b08;
 
@@ -890,11 +890,11 @@ void func_0013C340(EvGameState *w, int flag, int clear_flag)
             } else {
                 trig = 0;
             }
-            func_001AEC30(0);
+            MsBattleEncountFlag(0);
             save->control10.flags = (save->control10.flags | 0x02000000) & ~0x04000000;
             D_0058E3D8->flags.w &= ~0x10;
             if (trig & 0xA0) {
-                switch (func_00144CD0()) {
+                switch (Atel_WindowsBusy()) {
                     case 0:
                         if (D_0058E3D8->flags.w & 0x22) {
                             int arg = 1;
@@ -921,9 +921,9 @@ void func_0013C340(EvGameState *w, int flag, int clear_flag)
             D_0058E3DC = i;
             a = AtelGetBasicWork(i);
             if (flag != 0) {
-                r = func_00140B48(a, b8, 1);
+                r = Script_Run(a, b8, 1);
             } else if (a->flags34.w & ATEL_ACTIVE_CYCLES) {
-                r = func_00140B48(a, b8, 0);
+                r = Script_Run(a, b8, 0);
             } else {
                 r = 0;
             }
@@ -932,7 +932,7 @@ void func_0013C340(EvGameState *w, int flag, int clear_flag)
 
         D_0058E3D8->flags.w &= ~0x00100000;
         if (D_0058E3D8->interactionActive == 1 && D_0058E3D8->interactionActorId != 0xFFFF && (D_0058E3D8->flags.w & 0x22) && flag != 0) {
-            func_001395A8(D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
+            Atel_AddLoveParam(D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
             func_0014B720(0xFFFF, D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
         }
 
@@ -972,7 +972,7 @@ extern char D_0056A848[];
 void op_event_effect_init(void);
 void AtelClearPauseFlag(void);
 
-void func_0013C710(EvGameState *w, int flag)
+void AtelExecCtrlEventInit(EvGameState *w, int flag)
 {
     char buf[0x80];
     int total;
@@ -992,12 +992,12 @@ void func_0013C710(EvGameState *w, int flag)
         trig = 0;
     }
     if (trig & 0x20) {
-        if (func_00144CD0() == 1) {
+        if (Atel_WindowsBusy() == 1) {
             w->flags.init.b2 = 1;
         }
     }
     if (w->script->initOffset != 0) {
-        func_0014D7B8((char *)w->script + w->script->initOffset);
+        AtelPs2DebugString2((char *)w->script + w->script->initOffset);
     }
     for (i = 0; i < total; i++) {
         Actor *a;
@@ -1007,7 +1007,7 @@ void func_0013C710(EvGameState *w, int flag)
         AtelPs2DebugString(buf);
         a = AtelGetBasicWork(D_0058E3DC);
         if (!(a->flags34.w & 0x10)) {
-            func_00140B48(a, 0, 1);
+            Script_Run(a, 0, 1);
         }
         if (!(a->flags34.w & 0x10)) {
             done = 0;
@@ -1031,28 +1031,28 @@ void func_0013C710(EvGameState *w, int flag)
     }
 }
 
-void func_0013C920(EvGameState *w) {
+void Atel_CtrlExec(EvGameState *w) {
     if (w->flags.w & 8) {
-        func_0013C340(w, 1, 1);
+        Atel_RunCtrlWorkers(w, 1, 1);
     } else {
-        func_0013C710(w, 0);
+        AtelExecCtrlEventInit(w, 0);
     }
 }
 
 void AtelExecCtrlEvent(EvGameState *w) {
     if (w->flags.w & 8) {
-        func_0013C340(w, 1, 0);
-        func_0013C340(w, 0, 0);
-        func_0013C340(w, 0, 1);
+        Atel_RunCtrlWorkers(w, 1, 0);
+        Atel_RunCtrlWorkers(w, 0, 0);
+        Atel_RunCtrlWorkers(w, 0, 1);
     } else {
-        func_0013C710(w, 1);
+        AtelExecCtrlEventInit(w, 1);
     }
     if (AtelCheckCallbackQue(0)) {
         AtelExecCallbackQue(0);
     }
 }
 
-ActorBind *func_0013C9C8(Actor *a, int slot) {
+ActorBind *get_ptr32_func(Actor *a, int slot) {
     int t;
 
     slot = slot > -1 ? slot : 0;

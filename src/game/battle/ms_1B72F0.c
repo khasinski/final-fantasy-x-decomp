@@ -12,9 +12,9 @@
 #undef MsGetChrInfo
 #undef MsGetChrBtlPos
 
-void func_001ACB28(float *v, float f);
+void MsDivVector(float *v, float f);
 int MsAtelChrInfo(int a, int b, float *out);
-int func_001B78B0(int id, int kind, int arg2, float f, float *out);
+int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out);
 
 s32 MsGetChrBtlPos(s32 id, float *pos) {
     id &= 0xFF;
@@ -133,11 +133,11 @@ void MsGetChrCenter(int id, int count, float *out) {
         if (MsGetChr(id)->participation.bytes.active != 0) {
             MsGetChrBtlPos(id, pos);
             n++;
-            func_001AC3D0(out, out, pos);
+            MsAddPoint(out, out, pos);
         }
     }
     if (n > 0) {
-        func_001ACB28(out, n);
+        MsDivVector(out, n);
     }
 }
 
@@ -161,15 +161,15 @@ float MsCalcChrDir(int id, BtlChr *c) {
     MsGetChrCenter(0, 18, v0);
     MsGetChrCenter(20, 8, v1);
     if (MsGetRamChrMonster(id) != 0) {
-        func_001AC3E8(v2, v0, v1);
-        func_001ACB10(v2, D_00318804);
-        func_001AC3D0(v0, v0, v2);
+        MsSubPoint(v2, v0, v1);
+        MsMulVector(v2, D_00318804);
+        MsAddPoint(v0, v0, v2);
         MsGetChrBtlPos(id, v1);
         MsVectorRect2Polar(v0, v1, polar, 0, 0);
     } else {
-        func_001AC3E8(v2, v1, v0);
-        func_001ACB10(v2, D_00318804);
-        func_001AC3D0(v1, v1, v2);
+        MsSubPoint(v2, v1, v0);
+        MsMulVector(v2, D_00318804);
+        MsAddPoint(v1, v1, v2);
         MsGetChrBtlPos(id, v0);
         MsVectorRect2Polar(v1, v0, polar, 0, 0);
     }
@@ -185,7 +185,7 @@ typedef struct {
     float f1E4[4];
 } BtlChrDirView;
 
-int func_001B78B0(int id, int kind, int arg2, float f, float *out) {
+int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out) {
     float sp0[4];
     float sp10[4];
     int ret = 1;
@@ -223,7 +223,7 @@ int func_001B78B0(int id, int kind, int arg2, float f, float *out) {
         sp0[1] = ((BtlChrDirView *)c)->f1E4[c->f1D1];
         break;
     case 7:
-        sp0[0] = func_001B6AD0(id, f);
+        sp0[0] = MsGetChrTargetDir(id, f);
         break;
     case 10:
         sp0[0] = MsGetChrCamHeight(id);
@@ -238,7 +238,7 @@ int func_001B78B0(int id, int kind, int arg2, float f, float *out) {
         if (chr != 0) {
             func_001B6790(id, sp10);
             Ch_OptposGet(chr, arg2, sp0);
-            func_001AC3E8(sp0, sp0, sp10);
+            MsSubPoint(sp0, sp0, sp10);
         }
         break;
     default:
@@ -246,7 +246,7 @@ int func_001B78B0(int id, int kind, int arg2, float f, float *out) {
         break;
     }
     if (out != 0) {
-        func_001AC3D0(out, out, sp0);
+        MsAddPoint(out, out, sp0);
     }
     return ret;
 }
@@ -270,7 +270,7 @@ int MsGetChrInfo(int kind, int mask, int arg2, float *out) {
             first = 1;
             for (i = 0; i < 31; i++) {
                 if ((mask >> i) & 1) {
-                    count += func_001B78B0(i, kind, arg2, f, out);
+                    count += MsGetChrInfoOne(i, kind, arg2, f, out);
                     if (first != 0) {
                         f = out[0];
                         first = 0;
@@ -278,7 +278,7 @@ int MsGetChrInfo(int kind, int mask, int arg2, float *out) {
                 }
             }
             if (count > 0) {
-                func_001ACB28(out, count);
+                MsDivVector(out, count);
             }
         }
     }
@@ -447,7 +447,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
     return mask;
 }
 
-int func_001B8198(int a, int b, int c, int d) {
+int Battle_FirstSelectedActor(int a, int b, int c, int d) {
     int bits = MsGetChrBit(a, b, c, d);
     int i;
     for (i = 0; i < 31; i++) {
@@ -475,7 +475,7 @@ int func_001B81E8(int id, int mask) {
 
 float MsGetChrBtlDir(int id);
 int msCheckSameTarget(int id, BtlChr *c, int mask);
-int func_001CEB28(int mask);
+int MsEffectCheckTarget(int mask);
 float MsNearRag(float a, float b);
 
 void MsSetTargetDir(int id, int mask)
@@ -491,7 +491,7 @@ void MsSetTargetDir(int id, int mask)
     MsGetChrBtlPos(id, pos);
     dir = MsGetChrBtlDir(id);
     if (msCheckSameTarget(id, chr, mask) != 0) {
-        MsGetChrInfo(5, func_001CEB28(mask), 0, tgt);
+        MsGetChrInfo(5, MsEffectCheckTarget(mask), 0, tgt);
         MsVectorRect2Polar(tgt, pos, &dir, 0, 0);
     }
     dir = MsNearRag(0.0f, dir + 3.1415927f);
@@ -660,7 +660,7 @@ void MsCommandReturnChrStatusAll(s32 reset)
                 chr->fC4 = 0;
                 chr->fC5 = 0;
                 MsSetChrSpecular(id, chr->f44, 0x1E);
-                func_001B5860(id, 2, 1);
+                msSetChrVisibleReq(id, 2, 1);
             }
             if ((chr->condition.bytes.stone != 0) && (chr->condition.bytes.fA8F == 0) && (D_003172F0.f2117 == 0) && (MsCheckBtlPos(id, chr, chr->f34) != 0))
             {

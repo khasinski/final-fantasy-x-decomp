@@ -21,13 +21,13 @@ extern s16 D_00326DAE;
 extern SifDmaTransfer D_0069BF00[2];
 extern int D_0069C8C0;
 void func_002014E0(int a, int b, int c);
-u16 func_00220318(void);
+u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadRep(void);
 u16 TOMenuGetControlPadTrg(void);
 int func_00242900(void);
 int TkMenuGetCurrentPlayer(void);
 
-int func_00251720(int unused, const void *source, int iopAddress, int size);
+int SqsSifDmaStart(int unused, const void *source, int iopAddress, int size);
 /* Four successive IOP replies, oldest first. */
 typedef struct SqsStatusHistory {
     int oldest, older, previous, current;
@@ -51,18 +51,18 @@ void *op_malloc(void *a, int b);
 struct OpWeaponTrail;
 void op_2point_shadow(struct OpWeaponTrail *list, void *a, void *b);
 void opus_get_bone_matrix(void *dst, Chr *chr, int id);
-void func_002B56D8(void *a, void *b, void *c);
+void op_mul_m(void *a, void *b, void *c);
 
 extern int D_0069C8C4;
 extern SqsStreamStatus D_0069C8D0;
 extern char D_005737C8[];
 long func_002E9C38(long a, long b); /* DEBT(TYPE): guessed 64-bit divide */
 
-void *func_001F4260(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
+void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
 void *func_001F5918(void *a, u8 *s, int c, int d, int e, int f, int g, int h, int i);
 u8 *func_001F3D30(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
 
-void *func_001F4178(void *list, void *a, int b, int c);
+void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 void *func_001F4350(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 extern char D_005738C8[];
 extern char D_005738E0[];
@@ -79,7 +79,7 @@ u8 *func_001F3B60(void *a, int b, int c, int d, int e, int f, int g, int h, int 
 
 typedef struct S6Hdr { u8 pad0[0xC]; s16 x; s16 y; } S6Hdr; /* DEBT(NAME) */
 extern u8 D_00327920[];
-int func_00259DB0(float a, float b, float c, float d);
+int AbmapRangesOverlap(float a, float b, float c, float d);
 
 void func_00262C40(int a, int b, int c, int d, int e);
 void func_00262930(int a, int b, int c);

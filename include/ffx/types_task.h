@@ -6,7 +6,7 @@
 /* Character record, 0x1D8 bytes per entry, D_0030E0C0 points at the array.
  * DEBT(NAME): member names are placeholders (<type letter><hex offset>); only the
  * offsets/widths that the accessors in c_16CB98..c_16EBA8 use are known. The u16 table
- * h_B2[] holds text ids (it is passed to the string lookup func_0016F368). */
+ * h_B2[] holds text ids (it is passed to the string lookup Kernel_GetAbilityName). */
 typedef struct ChrRec1D8 {
     u8  pad_00[0x14];
     s32 w14;
@@ -45,7 +45,7 @@ typedef struct W3Pair { /* memory buffer (8 bytes), allocated by rcdtChunkNew */
     int size;
 } W3Pair;
 
-/* Text/binary stream reader (tokenizer); 0x8C bytes, allocated by func_0019D648. DEBT(NAME): guess. */
+/* Text/binary stream reader (tokenizer); 0x8C bytes, allocated by rcdtParseNew. DEBT(NAME): guess. */
 typedef struct W3Reader {
     W3Pair *buf;
     u8 *cur;
@@ -55,7 +55,7 @@ typedef struct W3Reader {
 
 /* Opaque objects living on the stack of func_0019D3C8; only their sizes are known */
 
-typedef struct W3Obj20 { float v[8]; } W3Obj20; /* two (x, y, z, 1) vectors, see func_0018F310 */
+typedef struct W3Obj20 { float v[8]; } W3Obj20; /* two (x, y, z, 1) vectors, see rcBBoxInit */
 
 typedef struct W3ObjBig { u8 pad[0x240]; } W3ObjBig;
 
@@ -203,7 +203,7 @@ typedef struct RcPaletteAnimation {
     W3Img *img;
 } RcPaletteAnimation;
 
-typedef struct W3Obj { /* returned by func_0019D0C0; 0xE8+ bytes */
+typedef struct W3Obj { /* returned by Yn_SeaGetWork; 0xE8+ bytes */
     int w00;
     u8 pad04[0x3C];
     float position[4];
@@ -331,11 +331,11 @@ typedef struct W3Owner {
     W3Core *core;
     struct W3Sub *sub; /* helper object most wrappers forward to */
     int w08;
-    int w0C; /* DEBT(NAME): lazily created object, see func_001947E0 */
+    int w0C; /* DEBT(NAME): lazily created object, see Yn_BattleCaptureNum */
     W3Pair *buf10; /* DEBT(NAME): buffers released by rcbgFini */
     W3Pair *buf14;
     W3Pair *buf18;
-} W3Owner; /* 0x1C bytes, allocated by func_00194530 */
+} W3Owner; /* 0x1C bytes, allocated by rcbgInit */
 
 /* Cooperative task (script-thread like) with a small stack of handler functions. DEBT(NAME): guess. */
 struct W3Task;

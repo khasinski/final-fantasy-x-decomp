@@ -31,7 +31,7 @@ void Sg_CaptureEnable(void)
     D_00580B10[4] = D_02004A24;
 }
 
-void func_0011F990(int a, int b)
+void Sg_CaptureEnable_Kari(int a, int b)
 {
     if (b != 0) {
         D_00307FE8 = a;
@@ -48,7 +48,7 @@ void func_0011F990(int a, int b)
     }
 }
 
-void func_0011FA30(int v)
+void Sg_CaptureEnable_KariOn(int v)
 {
     D_00307FE8 = v;
     D_00307FE0 = 1;

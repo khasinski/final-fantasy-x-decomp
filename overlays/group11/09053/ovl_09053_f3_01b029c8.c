@@ -13,7 +13,7 @@ void func_01B029C8(int idx, float f, int a1)
             return;
         }
     }
-    func_00110540(func_01B01630(idx), f, a1);
+    Ch_SetTransparent(func_01B01630(idx), f, a1);
 }
 
 void func_01B02A58(int idx, void *m)

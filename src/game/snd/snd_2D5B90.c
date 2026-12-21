@@ -1,23 +1,23 @@
 /* tu_339 0x2d5b90-0x2d6808: low; ~Snd (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: event flag pairs (cur,pend) (see w10.h). */
 #define SndSeqIopCommandSendMain _hdr_SndSeqIopCommandSendMain
-#define func_002D6030 _hdr_func_002D6030
+#define SndSetMusicMute _hdr_SndSetMusicMute
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
-#undef func_002D6030
+#undef SndSetMusicMute
 #undef SndSeqIopCommandSendMain
 
 s32 func_002D5B90(void) {
     return D_0078BA20;
 }
 
-s32 func_002D5BA0(void)
+s32 SndCalcVoiceWait(void)
 {
     float v = (float)D_0078BA20;
 
-    if (func_002D9868() == 0) {
+    if (FFXGetVideoMode() == 0) {
         return 0;
     }
     if (v < 0.0f) {
@@ -46,7 +46,7 @@ char *func_002D5CA0(void) {
     return D_0078BBD0;
 }
 
-void func_002D5CB0(char *s) {
+void SndToUpper(char *s) {
     s32 c;
 
     for (; (c = *s) != 0; s++) {
@@ -57,15 +57,15 @@ void func_002D5CB0(char *s) {
     }
 }
 
-void func_002D5CE8(void) {
+void TkSndClearKickFlag(void) {
     D_0078BBA0 = 0;
 }
 
-u8 func_002D5CF8(void) {
+u8 TkSndGetKickFlag(void) {
     return D_0078BBA0;
 }
 
-u8 func_002D5D08(void) {
+u8 TkSndGetLastKickId(void) {
     return D_0078BBA1;
 }
 
@@ -76,19 +76,19 @@ void SndSepLock(s32 on) {
 extern s8 D_005661F4;
 extern u8 D_0078BBA3;
 int TkCdReadSync(int v);
-void func_00165EE8(s8 v);
-int func_002D88B8(void);
+void set_hdd_err(s8 v);
+int SndIopEioErrorStatus(void);
 void SndSeqIopCommandSendMain(void) {
     SqsIopCommandSend();
-    if (D_0078BBA3 == 0 && D_005661F4 != 0 && func_002D88B8() != 0 && TkCdReadSync(1) == 0) {
+    if (D_0078BBA3 == 0 && D_005661F4 != 0 && SndIopEioErrorStatus() != 0 && TkCdReadSync(1) == 0) {
         D_005661F4 = 0;
         D_0078BBA3 = 1;
         TkRefreshHDDMode();
-        func_00165EE8(1);
+        set_hdd_err(1);
     }
 }
 
-void func_002D5DB8(void) {
+void SndSqsIopFrame(void) {
     SndSeqIopCommandSendMain();
     D_0078BB90.cur = D_0078BB90.pend;
     D_0078BB80.cur = D_0078BB80.pend;
@@ -99,7 +99,7 @@ void func_002D5DB8(void) {
 }
 
 s32 func_002D5E10(void) {
-    D_0078BB80.pend |= func_002538B0(0);
+    D_0078BB80.pend |= SqsShoutStreamingPlayState(0);
     return D_0078BB80.cur | D_0078BB80.pend;
 }
 
@@ -123,13 +123,13 @@ s32 func_002D5EA8(s32 wait) {
     s32 v;
 
     for (;;) {
-        D_0078BB70.pend |= func_002518C8(0);
+        D_0078BB70.pend |= SqsReportStandbyStatus(0);
         v = D_0078BB70.cur | D_0078BB70.pend;
         if (!(wait && v)) {
             break;
         }
-        func_002D3FF0(0);
-        func_002D5DB8();
+        TkSyncV(0);
+        SndSqsIopFrame();
     }
     return v;
 }
@@ -143,14 +143,14 @@ s32 func_002D5F20(void) {
 }
 
 void func_002D5F58(int a) {
-    func_00253050(a);
+    SqsStraightStreamingDigitalModeSet(a);
     D_0078BB70.pend |= 1;
     D_0078BA1C |= D_0078BB70.pend;
 }
 
 void SndSetSoundMode(s32 mode) {
     mode = (mode < 0) ? 0 : (mode < 3 ? mode : 2);
-    func_00251AD0(mode);
+    SqsSetPlayMode(mode);
     D_0078BB9E = mode;
 }
 
@@ -158,20 +158,20 @@ u8 func_002D5FE8(void) {
     return D_0078BB9E;
 }
 
-void func_002D5FF8(s32 mode) {
+void SndSetSoundType(s32 mode) {
     mode = (mode < 0) ? 0 : (mode < 2 ? mode : 1);
     D_0078BB9F = mode;
 }
 
-u8 func_002D6020(void) {
+u8 SndGetSoundType(void) {
     return D_0078BB9F;
 }
 
-void func_002D6030() {
+void SndSetMusicMute() {
     D_0078BB9C = 0;
 }
 
-void func_002D6040(void) {
+void SndClearMusicClearQue(void) {
     s32 i;
 
     D_0078BB68 = 0;
@@ -202,7 +202,7 @@ void func_002D60B0(int arg, int value)
     D_0078BB68 = index + 1;
 }
 
-void func_002D60F0(s32 a, s32 b) {
+void SndExecMusicClearQue(s32 a, s32 b) {
     W10Cmd *e;
     s32 i;
     s32 n;
@@ -248,15 +248,15 @@ void func_002D60F0(s32 a, s32 b) {
     }
 }
 
-void func_002D6260(s32 a) {
-    func_002D60F0(0, a);
+void SndCancelMusicClear(s32 a) {
+    SndExecMusicClearQue(0, a);
 }
 
 void func_002D6270(s32 a) {
-    func_002D60F0(-1, a);
+    SndExecMusicClearQue(-1, a);
 }
 
-void func_002D6280(void) {
+void SndInitNowPlayMusic(void) {
     s32 i;
 
     for (i = 0; i < 1; i++) {
@@ -264,7 +264,7 @@ void func_002D6280(void) {
     }
 }
 
-void func_002D62B8(s32 a) {
+void SndClearNowPlayMusic(s32 a) {
     s32 i;
 
     for (i = 0; i < 1; i++) {
@@ -278,7 +278,7 @@ s32 SndGetNowPlayMusic(void) {
     return D_0078BAD8[0];
 }
 
-void func_002D62F8(s32 a) {
+void SndRegistNowPlayMusic(s32 a) {
     s32 slot = -1;
     s32 i;
 
@@ -323,12 +323,12 @@ extern int D_0078BA54;
 
 s32 SsInitIopSound(int unused)
 {
-    s32 r = func_00253E98(D_00576479);
+    s32 r = SqsInitIop(D_00576479);
     s32 i;
 
-    func_002D6030(0);
+    SndSetMusicMute(0);
     SndSetSoundMode(0);
-    func_002D5FF8(1);
+    SndSetSoundType(1);
     D_0078BA20 = 0;
     SsSetProjectBase(D_00576050);
     func_00253E40(0);
@@ -360,14 +360,14 @@ s32 SndIsReadShoutVoiceStatus(void) {
 }
 
 s32 func_002D64E0(int unused) {
-    s32 v = ((int (*)(void))func_002518C8)(); /* DEBT(TYPE): called without the wait argument */
+    s32 v = ((int (*)(void))SqsReportStandbyStatus)(); /* DEBT(TYPE): called without the wait argument */
 
     D_0078BA1C |= v;
     D_0078BB70.pend |= v;
     return v;
 }
 
-void func_002D6528(void)
+void SndStatusUpdate(void)
 {
     s32 s2 = func_002D5F20();
     s32 s0 = func_002D5E10();
@@ -381,31 +381,31 @@ void func_002D6528(void)
 
 void TkSndUpdateMain(void) {
     if (TkGetSoundSyncVFlag()) {
-        func_002D5DB8();
+        SndSqsIopFrame();
         D_0078BA1C = 0;
         D_0078BA0C = 0;
         D_0078BA10 = 0;
         D_0078BA08 = 0;
         D_0078BA18 = 0;
-        func_002D6528();
+        SndStatusUpdate();
         TkClearSoundSyncVFlag();
     }
 }
 
 void func_002D6630(void) {
-    func_002D60F0(1, 0);
+    SndExecMusicClearQue(1, 0);
     TkSndUpdateMain();
 }
 
 void TkSndUpdate2(void) {
     if (TkGetSoundSyncVFlag()) {
-        func_002D60F0(1, 0);
+        SndExecMusicClearQue(1, 0);
         func_002D6630();
     }
 }
 
 s32 func_002D6688(s32 a) {
-    s32 cur = func_002D3E30();
+    s32 cur = TkGetSyncVCounter();
 
     if (a == 0) {
         return cur;
@@ -460,6 +460,6 @@ s32 TkSndIsStandbyVoice(void) {
     return D_0078BA14 != 0;
 }
 
-void func_002D67F8(s32 v) {
+void TkSndSetStandbyVoice(s32 v) {
     D_0078BA14 = v;
 }

@@ -36,7 +36,7 @@ void func_002CEFF0(void)
 int sceGsSetDefLoadImage(void *buf, int tbp, int bw, int psm, int x, int y, int w, int h);
 int func_002DAC50(void *packet, void *src);
 
-void func_002CF040(const OpImageTransfer *v, u8 *src)
+void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
 {
     u16 dbp;
     u16 w;
@@ -69,7 +69,7 @@ void func_002CF040(const OpImageTransfer *v, u8 *src)
     }
 }
 
-void func_002CF1D0(const OpImageTransfer *values, u_long128 *destination)
+void op_gs_store(const OpImageTransfer *values, u_long128 *destination)
 {
     sceGsSetDefStoreImage(&D_006F2EE0, values->base, values->bufferWidth, values->format, values->x, values->y, values->width, values->height);
     func_002DA610(0, 0);
@@ -141,9 +141,9 @@ void func_002CF258(OpTim2 *tim2)
     }
 }
 
-void *func_002B3888(int a);
-void func_002B39C0(int n);
-void func_002B2788(void);
+void *op_spr_alloc(int a);
+void op_spr_free(int n);
+void op_texflush(void);
 
 /* DEBT(ORDER): empty asm statement that keeps the original statement order */
 #define ORD(x) __asm__("" : : "r"(x))
@@ -195,7 +195,7 @@ void func_002CF388(u8 *addr, int n_, int tbp_, int flag)
     u32 k;
 
     if (n < 0x11) {
-        buf = func_002B3888(0x800);
+        buf = op_spr_alloc(0x800);
         {
             int a1 = (s16)tbp;
             sceGsSetDefLoadImage(buf, a1, 1, 0, 0, 0, 0x10, 0x10);
@@ -258,9 +258,9 @@ void func_002CF388(u8 *addr, int n_, int tbp_, int flag)
         OP_GIF_DMA_KICK(buf);
         if (flag != 0) {
             func_002DA610(0, 0);
-            func_002B2788();
+            op_texflush();
         }
-        func_002B39C0(0x800);
+        op_spr_free(0x800);
     }
 }
 #undef ORD
@@ -272,7 +272,7 @@ extern char D_00575F78[];
 extern char D_00575F88[];
 extern char D_00575F98[];
 extern char D_00575FA8[];
-void func_002B2788(void);
+void op_texflush(void);
 void func_002EA328(int) __attribute__((noreturn));
 
 void op_oef2_texture_load(Oef2Texture *t, int flag)
@@ -374,7 +374,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
     }
     if (flag != 0) {
         func_002DA610(0, 0);
-        func_002B2788();
+        op_texflush();
     }
 }
 
@@ -389,7 +389,7 @@ void op_oef2_clut_load(Oef2Clut *p, int a)
     func_002CF388(p->data, p->paletteCount, p->address, a);
 }
 
-int func_002CF850(Oef2Texture *tex, int value)
+int op_oef2_tex_pos_replace(Oef2Texture *tex, int value)
 {
     u32 word;
     int previous;
@@ -400,7 +400,7 @@ int func_002CF850(Oef2Texture *tex, int value)
     return previous;
 }
 
-int func_002CF880(Oef2Texture *tex, int value)
+int op_oef2_tex_pos_set(Oef2Texture *tex, int value)
 {
     int v = (value & 0x3FFF) + (tex->header.halfwords[0] & 0xFC);
 
@@ -409,7 +409,7 @@ int func_002CF880(Oef2Texture *tex, int value)
     return v;
 }
 
-u16 func_002CF8B8(Oef2Clut *clut, s32 value)
+u16 op_oef2_clut_change(Oef2Clut *clut, s32 value)
 {
     u16 previous = clut->address;
     clut->address = value & 0x3FFF;
@@ -417,7 +417,7 @@ u16 func_002CF8B8(Oef2Clut *clut, s32 value)
     return previous;
 }
 
-s32 func_002CF8D0(Oef2Clut *clut, s32 arg1)
+s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 arg1)
 {
     s32 result;
     u16 address;
@@ -753,7 +753,7 @@ int func_002CFE38(void *arg0, int mask, int kind)
     return dst;
 }
 
-int func_002D0180(Oef2Texture *p, int mask)
+int op_oef2_tex_cue(Oef2Texture *p, int mask)
 {
     Oef2UploadQueue *q;
     u16 cnt;
@@ -789,7 +789,7 @@ ok:
     return 0;
 }
 
-int func_002D0238(Oef2Clut *p, int mask)
+int op_oef2_clut_cue(Oef2Clut *p, int mask)
 {
     Oef2UploadQueue *q;
     u16 cnt;
@@ -823,7 +823,7 @@ ok:
     return 0;
 }
 
-int func_002D02E8(Oef2Hdr *p, u16 start, u16 end, int mask)
+int op_oef2_tex_clut_cue_multi(Oef2Hdr *p, u16 start, u16 end, int mask)
 {
     u16 end1;
     u16 end2;
@@ -841,14 +841,14 @@ int func_002D02E8(Oef2Hdr *p, u16 start, u16 end, int mask)
         end2 = p->cnt[3];
     }
     for (i = start; i < end1; i++) {
-        func_002D0180(op_oef2_a_get(p, 2, i), mask);
+        op_oef2_tex_cue(op_oef2_a_get(p, 2, i), mask);
     }
     for (i = start; i < end2; i++) {
-        func_002D0238(op_oef2_a_get(p, 3, i), mask);
+        op_oef2_clut_cue(op_oef2_a_get(p, 3, i), mask);
     }
 }
 
-void func_002D0408(void)
+void op_oef2_tex_clut_cue_loop(void)
 {
     Oef2UploadQueue *q = &D_00764430;
     u16 base;
@@ -886,7 +886,7 @@ void func_002D0408(void)
     }
 }
 
-int func_002D0570(int mask)
+int op_oef2_tex_clut_cue_check(int mask)
 {
     Oef2UploadQueue *q = &D_00764430;
     u16 cnt = q->count;
@@ -927,7 +927,7 @@ void func_002D05F0(int a)
     q->count = 0;
 }
 
-void func_002D0698(u32 mask)
+void op_oef2_tex_clut_ovl_trans(u32 mask)
 {
     if (D_00703FF6 != 0) {
         Oef2ResidentSet *d = &D_00764740;
@@ -970,7 +970,7 @@ extern u8 D_00703FF4;
 
 
 
-void func_002D07A0(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
+void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
 {
     int v;
 
@@ -1055,7 +1055,7 @@ void func_002D0940(void) {
     }
 }
 
-void func_002D09D0(u8 a) {
+void op_tex_vdisp_load_triger(u8 a) {
     D_00703FF6 = a;
 }
 

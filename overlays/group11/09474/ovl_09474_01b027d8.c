@@ -50,7 +50,7 @@ extern void func_01B09780(void *, int);
 
 void func_01B027D8(void) {
     Ovl09474State_01b027d8 *s = D_01B0A480;
-    D_01B0A48C = func_002B2E10(func_01B02598, 0, 0, 0);
+    D_01B0A48C = op_func_after_ot3d_set(func_01B02598, 0, 0, 0);
     s->fECC = 50;
     s->fED0 = 0;
 }

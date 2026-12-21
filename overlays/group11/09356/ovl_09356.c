@@ -65,7 +65,7 @@ void func_01B005F8(W3Task *t)
     D_01B01430[0] = D_01B01430[1] = D_01B01430[2] = D_01B01430[3] = z;
     D_01B01440[0] = D_01B01440[1] = D_01B01440[2] = D_01B01440[3] = z;
     D_01B01460 = rcefGetChrHandle(c);
-    func_001107D8(D_01B01460, &D_01B01450[0], &D_01B01450[1], &D_01B01450[2]);
+    Ch_GetScale(D_01B01460, &D_01B01450[0], &D_01B01450[1], &D_01B01450[2]);
     func_001A42D0(1, 0);
     func_001A1D08(t, func_01B006C8);
     func_001A1D50(t, func_001A2058);
@@ -315,7 +315,7 @@ int func_01B01290(int eff_id)
 
 int func_01B01300(void)
 {
-    rcefMainProcRunAfter((void *)&D_00313CB0);
+    rcefMainFini((void *)&D_00313CB0);
     return 0;
 }
 

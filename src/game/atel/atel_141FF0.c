@@ -21,7 +21,7 @@ void func_00141FF0(Actor *a, ActorBind *s) {
     }
 }
 
-void func_00142070(Actor *a, AtelSignal *n) {
+void AtelStartSignal(Actor *a, AtelSignal *n) {
     ActorBind *s;
     int slot;
     int w;
@@ -29,24 +29,24 @@ void func_00142070(Actor *a, AtelSignal *n) {
     if (n) {
         slot = n->meta.half.flags & 0xF;
         w = n->entry;
-        s = func_0013C9C8(a, slot);
+        s = get_ptr32_func(a, slot);
         a->slotIdx = slot;
         a->signalEntry = w;
-        func_0013C9C8(a, slot)->callDepth = 0;
+        get_ptr32_func(a, slot)->callDepth = 0;
         s->bin = n->bin;
         s->index = n->index;
         s->controller = n->controller;
-        func_00142B50(a, s, slot);
+        AtelInitLevelMove(a, s, slot);
         func_00141FF0(a, s);
         func_0013CAD0(a, s, func_0013CA30(a, w));
     }
 }
 
 int AtelDecodeCommand(int id, int c) {
-    return func_00140B48(AtelGetBasicWork(id), c, 1);
+    return Script_Run(AtelGetBasicWork(id), c, 1);
 }
 
-void func_00142190(AtelSignalLink *p, AtelSignalLink *n) {
+void AtelLinkSigWorkPrev(AtelSignalLink *p, AtelSignalLink *n) {
     AtelSignalLink *prev = p->prev;
 
     if (prev) {
@@ -57,7 +57,7 @@ void func_00142190(AtelSignalLink *p, AtelSignalLink *n) {
     n->next = p;
 }
 
-void func_001421B0(AtelSignalLink *tail, AtelSignalLink *node)
+void AtelLinkSigWorkButtom(AtelSignalLink *tail, AtelSignalLink *node)
 {
     AtelSignalLink *next;
 
@@ -109,7 +109,7 @@ void AtelDeleteSignal(int id, AtelSignalLink *n) {
     func_00142218(AtelGetBasicWork(id), n);
 }
 
-int func_001422A0(AtelSignalRequest *r, int x)
+int AtelRegistSignalMain(AtelSignalRequest *r, int x)
 {
     int receiver = r->receiver;
     int sender = r->sender;
@@ -149,7 +149,7 @@ int func_001422A0(AtelSignalRequest *r, int x)
         bin = script->bin;
         index = script->index;
     } else {
-        ActorBind *s = func_0013C9C8(a, 0);
+        ActorBind *s = get_ptr32_func(a, 0);
 
         controller = s->controller;
         bin = s->bin;
@@ -166,7 +166,7 @@ int func_001422A0(AtelSignalRequest *r, int x)
     n->meta.bits.state = 1;
     n->meta.bits.fresh = 1;
     if (kind == 3) {
-        func_001421B0((AtelSignalLink *)&a->signals, (AtelSignalLink *)n);
+        AtelLinkSigWorkButtom((AtelSignalLink *)&a->signals, (AtelSignalLink *)n);
     } else {
         int lv = (n->meta.raw >> 16) & 0xF;
         AtelSignal *cur = a->signals.first;
@@ -182,11 +182,11 @@ int func_001422A0(AtelSignalRequest *r, int x)
                 AtelSignal *next = cur->next;
 
                 if (cur->meta.bits.kind == 3) {
-                    func_00142190((AtelSignalLink *)cur, (AtelSignalLink *)n);
+                    AtelLinkSigWorkPrev((AtelSignalLink *)cur, (AtelSignalLink *)n);
                     break;
                 }
                 if (cur->meta.bits.level < lv) {
-                    func_00142190((AtelSignalLink *)cur, (AtelSignalLink *)n);
+                    AtelLinkSigWorkPrev((AtelSignalLink *)cur, (AtelSignalLink *)n);
                     break;
                 }
                 if (next == 0) {
@@ -213,10 +213,10 @@ int AtelRegistSignal2(AtelSignalRequest *r) {
     if (r->receiver == 0xFFFF) {
         return 0;
     }
-    return func_001422A0(r, -1);
+    return AtelRegistSignalMain(r, -1);
 }
 
-int func_00142530(int a, int b, int c, int d, int e) {
+int AtelRegistSignal(int a, int b, int c, int d, int e) {
     AtelSignalRequest r;
 
     r.sender = a;
@@ -238,7 +238,7 @@ int func_00142560(AtelSignalRequest *r) {
             return 0;
         }
     }
-    return func_001422A0(r, -1);
+    return AtelRegistSignalMain(r, -1);
 }
 
 int func_001425E0(int a, int b, int c, int d, int e) {
@@ -263,10 +263,10 @@ int func_00142610(AtelSignalRequest *r) {
             return 0;
         }
     }
-    return func_001422A0(r, -1);
+    return AtelRegistSignalMain(r, -1);
 }
 
-int func_00142688(int a, int b, int c, int d, int e) {
+int AtelRegistSignalWithoutSameTag(int a, int b, int c, int d, int e) {
     AtelSignalRequest r;
 
     r.sender = a;
@@ -279,13 +279,13 @@ int func_00142688(int a, int b, int c, int d, int e) {
 
 void func_001426B8(Actor *a, AtelSignal *n) {
     if (n && n->meta.bytes.kind == 1) {
-        func_00142530(a->id, n->sender, 3, n->meta.half.flags & 0xF, n->entry);
+        AtelRegistSignal(a->id, n->sender, 3, n->meta.half.flags & 0xF, n->entry);
     }
 }
 
 void func_001426F0(Actor *a, AtelSignal *n) {
     if (n && n->meta.bytes.kind == 2) {
-        func_00142530(a->id, n->sender, 3, n->meta.half.flags & 0xF, n->entry);
+        AtelRegistSignal(a->id, n->sender, 3, n->meta.half.flags & 0xF, n->entry);
     }
 }
 
@@ -293,7 +293,7 @@ int AtelGetRequestLevel(int id) {
     return AtelGetBasicWork(id)->slotIdx;
 }
 
-int func_00142748(int id, int x) {
+int AtelIsSignalQueued(int id, int x) {
     AtelSignal *n = AtelGetBasicWork(id)->signals.first;
     AtelSignal *next;
     int r = 0;
@@ -309,7 +309,7 @@ int func_00142748(int id, int x) {
     return r;
 }
 
-int func_001427A8(int id, int x) {
+int Atel_HasSignalFromLevel(int id, int x) {
     AtelSignal *n = AtelGetBasicWork(id)->signals.first;
     AtelSignal *next;
     int r = 0;
@@ -363,12 +363,12 @@ check_b3:
     }
     if (pick != 0) {
         if ((pick->meta.raw & 0x700000) == 0x100000) {
-            func_00142070(a, pick);
+            AtelStartSignal(a, pick);
             func_001426B8(a, pick);
             pick->meta.bits.state = 2;
         } else {
             a->slotIdx = pick->meta.bits.level;
-            func_00141FF0(a, func_0013C9C8(a, a->slotIdx));
+            func_00141FF0(a, get_ptr32_func(a, a->slotIdx));
         }
         a->activeSignal = pick;
     }
@@ -434,7 +434,7 @@ int AtelGetActorType(int id) {
     return AtelGetBasicWork(id)->hdr->type;
 }
 
-void func_00142B50(Actor *a, ActorBind *s, int n) {
+void AtelInitLevelMove(Actor *a, ActorBind *s, int n) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *temp_v0;
     ActorRotation *temp_v1;
@@ -492,17 +492,17 @@ void func_00142C40(Actor *a, ActorBind *b, s32 n) {
     b->rotation = temp_4;
 }
 
-void func_00142CC0(Actor *a, int n)
+void AtelResetLevel(Actor *a, int n)
 {
     ActorBind *slot;
 
-    func_0013C9C8(a, n)->callDepth = 0;
-    slot = func_0013C9C8(a, n);
+    get_ptr32_func(a, n)->callDepth = 0;
+    slot = get_ptr32_func(a, n);
     func_00141FF0(a, slot);
     func_0013CAD0(a, slot, func_0013CA30(a, 0));
     slot->waitKind = 0;
     if (a->hdr->type == 1) {
-        func_00142B50(a, slot, n);
+        AtelInitLevelMove(a, slot, n);
     }
     slot->floatReg = 0.0f;
 }
@@ -523,8 +523,8 @@ void AtelExecReturn(s32 id, s32 b, s32 c)
     AtelDecodeSignal(id, 0xA);
     if (c != 0)
     {
-        binding = func_0013C9C8(actor, (s32) actor->slotIdx);
-        func_00142CC0(actor, (s32) actor->slotIdx);
+        binding = get_ptr32_func(actor, (s32) actor->slotIdx);
+        AtelResetLevel(actor, (s32) actor->slotIdx);
         func_00141FF0(actor, binding);
         func_0013CAD0(actor, binding, func_0013CA30(actor, 1));
     }
@@ -553,15 +553,15 @@ void func_00142EA8(s32 arg0, s32 arg1, s32 arg2)
     AtelDecodeSignal(arg0, 0xA);
     if (arg2 != 0)
     {
-        binding = func_0013C9C8(actor, (s32) actor->slotIdx);
-        func_00142CC0(actor, (s32) actor->slotIdx);
+        binding = get_ptr32_func(actor, (s32) actor->slotIdx);
+        AtelResetLevel(actor, (s32) actor->slotIdx);
         func_00141FF0(actor, binding);
         func_0013CAD0(actor, binding, func_0013CA30(actor, 1));
     }
     actor->flags34.w |= 0x10;
 }
 
-void func_00142F88(int id, int b, int c) {
+void AtelExecReturnForce2(int id, int b, int c) {
     if (AtelGetBasicWork(id)->slotIdx != 0) {
         AtelExecReturn(id, b, c);
     }
@@ -587,7 +587,7 @@ void func_00142FF0(int id, float *px, float *py, float *pz) {
     AtelSetCurrentCtrl(old);
 }
 
-void func_001430B0(int id, float *a, float *b, float *c) {
+void Atel_GetEventActorRot(int id, float *a, float *b, float *c) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
@@ -614,7 +614,7 @@ int func_00143170(int v) {
     AtelSetCurrentCtrl(old);
 }
 
-int func_001431C0(void) {
+int AtelGetBattleStatus(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     int r = D_0058E3D8->f210.b.b0;
 
@@ -622,24 +622,24 @@ int func_001431C0(void) {
     return r;
 }
 
-int func_00143200(int v) {
-    func_00124828()->control10.b.b25 = (v != 0);
+int Atel_SetSaveEvent13Bit1(int v) {
+    TkGetSaveEventAddress()->control10.b.b25 = (v != 0);
 }
 
-int func_00143248(void) {
-    return func_00124828()->control10.b.b25;
+int AtelGetBattleStatusSys(void) {
+    return TkGetSaveEventAddress()->control10.b.b25;
 }
 
 void func_00143270(int v) {
-    func_00124828()->control10.b.b26 = (v != 0);
+    TkGetSaveEventAddress()->control10.b.b26 = (v != 0);
 }
 
-int func_001432B8(void) {
-    return func_00124828()->control10.b.b26;
+int AtelGetBattleStatusDummyEnc(void) {
+    return TkGetSaveEventAddress()->control10.b.b26;
 }
 
 int func_001432E0(void) {
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
     int v;
 
     if (MsBattleCheck() != 0) {
@@ -686,7 +686,7 @@ void AtelUpdateBattleStatus(void)
 
     AtelChangeCurrentCtrl(0);
     if (func_00145188(0) != 0) {
-        SaveData *rec = func_00124828();
+        SaveData *rec = TkGetSaveEventAddress();
         float dist;
         if (((u32)D_0058E3D8->f210.w >> 1) & 1) {
             MsBattleExeClear();
@@ -709,8 +709,8 @@ void AtelUpdateBattleStatus(void)
             MsWalkAbilityProcess(dist);
         }
         if (MsBattleCheck() == 0 && !(D_0058E3D8->flags.w & 0x3000000) && func_002D6768() == 0 && cd->f8(1) == 0 && enc != 0) {
-            int a = func_0014AF40(func_0013A278());
-            int b = func_00148870();
+            int a = Atel_GetBattleMapId(func_0013A278());
+            int b = AtelGetBattleSceneGroup();
             MsBattleEncountExe(a, b, enc_dist);
         }
     }

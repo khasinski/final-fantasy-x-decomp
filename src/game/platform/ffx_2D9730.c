@@ -41,7 +41,7 @@ void func_002D97A0(int v)
     D_00567EB0 = v;
 }
 
-s8 func_002D97B0(void)
+s8 TkGetLang(void)
 {
     return D_00567EB0;
 }
@@ -53,7 +53,7 @@ void func_002D97C8(int v)
 
 int FFXGetLang(void)
 {
-    return func_002D97B0();
+    return TkGetLang();
 }
 
 
@@ -74,17 +74,17 @@ void FFXSetVideoMode(int a)
     func_002EF240(D_00576468, (s8)D_00567EB1);
 }
 
-int func_002D9868(void)
+int FFXGetVideoMode(void)
 {
     return (s8)D_00567EB1;
 }
 
-u8 func_002D9880(void)
+u8 FFXGetAsiaMode(void)
 {
     return D_00567EB3;
 }
 
-void func_002D9890(int v)
+void FFXSetAsiaMode(int v)
 {
     D_00567EB3 = v;
 }

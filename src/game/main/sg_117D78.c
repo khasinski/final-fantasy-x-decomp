@@ -45,14 +45,14 @@ typedef union {
 } GsTex0Pkt;
 
 Cmd16 *Sg_GsGet(void);
-void func_0011E3C8(void);
+void Sg_GsInc(void);
 void Sg_GsTexHokan(int a);
-void func_0011E040(int a, int b, int c, int d, int e);
+void Sg_GsALPHA(int a, int b, int c, int d, int e);
 void Sg_GsUV(int x, int y);
 void Sg_GsUV2(int x, int y);
 void Sg_GsTEXFLUSH(void);
 void Sg_GsXYZF2V(int x, int y, int z);
-void func_0011DF70(int a, int b, int c, int d, int e, int f, int g, int h);
+void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
 void func_001181B8(int a);
 void yiGetBackColor(int *v);
 extern s32 D_00307EB0;
@@ -76,7 +76,7 @@ void Sg_Flash(int a, int b, int c, int d)
 extern FxSlot _sg_fx_slots[] __asm__("D_005803D8");
 extern FxSlotSigned _sg_fx_signed[] __asm__("D_005803D8");
 
-void func_00117DB0(int a, int b, int c)
+void Sg_Fade_Common(int a, int b, int c)
 {
     FxSlot *s = &_sg_fx_slots[4];
 
@@ -93,27 +93,27 @@ void func_00117DB0(int a, int b, int c)
     s->b1 = 0xFF;
 }
 
-void func_00117E08(int v)
+void Sg_FadeOutW(int v)
 {
-    func_00117DB0(v, 0, 1);
+    Sg_Fade_Common(v, 0, 1);
 }
 
-void func_00117E18(int v)
+void Sg_FadeOut(int v)
 {
-    func_00117DB0(v, 0, 0);
+    Sg_Fade_Common(v, 0, 0);
 }
 
-void func_00117E28(int v)
+void Sg_FadeInW(int v)
 {
-    func_00117DB0(v, 1, 1);
+    Sg_Fade_Common(v, 1, 1);
 }
 
-void func_00117E38(int v)
+void Sg_FadeIn(int v)
 {
-    func_00117DB0(v, 1, 0);
+    Sg_Fade_Common(v, 1, 0);
 }
 
-s16 func_00117E48(void)
+s16 Sg_GetBlur(void)
 {
     return D_005803EE;
 }
@@ -131,7 +131,7 @@ int Sg_Blur(int a)
     }
 }
 
-s16 func_00117E98(void)
+s16 Sg_AccGetAlpha(void)
 {
     return D_005803DE;
 }
@@ -194,7 +194,7 @@ void Sg_FilterSub(int a, int b, int c, int d)
     D_00580408 = 8;
 }
 
-void func_00117FC8(void)
+void Sg_FlashReset(void)
 {
     D_005803FC = 0;
 }
@@ -216,7 +216,7 @@ s16 func_00117FF8(void)
 
 void graphicAddScreenFadeTask(FxSlot *s, int v)
 {
-    func_0011D998(s->b1, s->b2, s->b3, v);
+    Sg_GsRGBAQ(s->b1, s->b2, s->b3, v);
     Sg_GsPRIM(0x46);
     Sg_GsXYZF2(0, 0);
     Sg_GsXYZF2(D_00307F40, D_00307F44);
@@ -230,7 +230,7 @@ s32 Sg_EnFocus(s32 v)
     return old;
 }
 
-s32 func_00118070(void)
+s32 Sg_GetFocusEnable(void)
 {
     return D_00580444 & 0x1;
 }
@@ -260,7 +260,7 @@ void func_001180F0(void)
     }
 }
 
-void func_00118150(void)
+void Sg_FocusReset(void)
 {
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
@@ -272,7 +272,7 @@ void Sg_InitFilter(void)
     CALL_func_002ED0E0_INT(D_005803D8, 0x50U);
     D_00580428 = 0;
     D_00580440 = 0;
-    func_00118150();
+    Sg_FocusReset();
 }
 
 void func_001181B8(int a)
@@ -288,9 +288,9 @@ void func_001181B8(int a)
     p->s.u.tex0.tcc = 0;
     p->s.u.tex0.tfx = 1;
     p->s.addr = 6;
-    func_0011E3C8();
+    Sg_GsInc();
     Sg_GsTexHokan(0);
-    func_0011E040(0, 1, 2, 1, a);
+    Sg_GsALPHA(0, 1, 2, 1, a);
     Sg_GsPRIM(0x156);
     Sg_GsUV(0, 0);
     Sg_GsXYZF2(0, 0);
@@ -298,7 +298,7 @@ void func_001181B8(int a)
     Sg_GsXYZF2(0x200, 0x1A0);
 }
 
-void func_00118308(int a)
+void Sg_DrawFilterQuad(int a)
 {
     GsTex0Pkt *p;
 
@@ -312,10 +312,10 @@ void func_00118308(int a)
     p->s.u.tex0.tcc = 0;
     p->s.u.tex0.tfx = 1;
     p->s.addr = 6;
-    func_0011E3C8();
+    Sg_GsInc();
     Sg_GsTexHokan(1);
-    func_0011E040(0, 1, 2, 1, 0x40);
-    func_0011D998(0xFF, 0, 0, 0);
+    Sg_GsALPHA(0, 1, 2, 1, 0x40);
+    Sg_GsRGBAQ(0xFF, 0, 0, 0);
     Sg_GsPRIM(0x156);
     Sg_GsUV(2, 2);
     Sg_GsXYZF2V(0, 0, a);
@@ -323,7 +323,7 @@ void func_00118308(int a)
     Sg_GsXYZF2V(0x1FE, 0x19E, a);
 }
 
-void func_00118470(void)
+void Sg_DrawFilter(void)
 {
     s32 i;
 
@@ -333,15 +333,15 @@ void func_00118470(void)
     Sg_GsSetPacket(D_0057F7D0);
     Sg_GsStart();
     if (D_00580444 != 0 && D_00580440 != 0) {
-        func_0011DF70(1, 1, 0, 0, 0, 0, 1, 2);
+        Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 2);
         if (D_00580430[0] != 0) {
-            func_00118308(D_00580430[0]);
+            Sg_DrawFilterQuad(D_00580430[0]);
         }
         if (D_00580430[1] != 0) {
-            func_00118308(D_00580430[1]);
+            Sg_DrawFilterQuad(D_00580430[1]);
         }
     }
-    func_0011DF70(1, 1, 0, 0, 0, 0, 1, 1);
+    Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 1);
     for (i = 0; i < 5; i++) {
         FxSlotSigned *s = &((FxSlotSigned *)D_005803D8)[i];
         s32 v;
@@ -353,13 +353,13 @@ void func_00118470(void)
         switch (s->kind) {
         case 6:
             v = (s->h4 * 127) / s->h6;
-            func_0011E040(0, 1, 2, 1, v);
+            Sg_GsALPHA(0, 1, 2, 1, v);
             graphicAddScreenFadeTask((FxSlot *)s, v);
             s->h4--;
             break;
         case 4:
             v = (s->h4 * 255) / s->h6;
-            func_0011E040(0, 1, 2, 1, v);
+            Sg_GsALPHA(0, 1, 2, 1, v);
             graphicAddScreenFadeTask((FxSlot *)s, v);
             s->h4--;
             break;
@@ -371,13 +371,13 @@ void func_00118470(void)
             } else {
                 v = 0xFF - (s->h4 * 255) / s->h6;
             }
-            func_0011E040(0, 1, 2, 1, v);
+            Sg_GsALPHA(0, 1, 2, 1, v);
             graphicAddScreenFadeTask((FxSlot *)s, v);
             break;
         case 2:
             s->h4--;
             v = 0x7F - (s->h4 * 127) / s->h6;
-            func_0011E040(1, 2, 2, 2, v);
+            Sg_GsALPHA(1, 2, 2, 2, v);
             graphicAddScreenFadeTask((FxSlot *)s, v);
             break;
         case 3:
@@ -388,7 +388,7 @@ void func_00118470(void)
             } else {
                 v = (s->h4 * 127) / s->h6;
             }
-            func_0011E040(1, 2, 2, 2, v);
+            Sg_GsALPHA(1, 2, 2, 2, v);
             graphicAddScreenFadeTask((FxSlot *)s, v);
             break;
         case 1:
@@ -415,15 +415,15 @@ void func_00118470(void)
                 s->h4 = 1;
             }
             if (D_00307EAC == 0 && D_00307F40 == 0x200) {
-                func_00118A80(s->h6);
+                Sg_AccDrawAlphaQuad(s->h6);
             }
             break;
         case 7:
-            func_0011E040(0, 1, 2, 1, s->h6);
+            Sg_GsALPHA(0, 1, 2, 1, s->h6);
             graphicAddScreenFadeTask((FxSlot *)s, 0);
             break;
         case 8:
-            func_0011E040(1, 0, 2, 2, s->h6);
+            Sg_GsALPHA(1, 0, 2, 2, s->h6);
             graphicAddScreenFadeTask((FxSlot *)s, 0);
             break;
         }
@@ -439,19 +439,19 @@ void Sg_DebugFill(s32 a)
     Sg_GsStart();
     Sg_GsFRAME(0, 0);
     Sg_GsSCISSOR(0, 0x200, 0, 0x340);
-    func_0011DF70(1, 1, 0, 0, 0, 0, 1, 1);
+    Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 1);
     Sg_GsPRIM(6);
     if (a == -1) {
-        func_0011D998(0, 0, 0, 0);
+        Sg_GsRGBAQ(0, 0, 0, 0);
         Sg_GsXYZF2(0, 0);
         Sg_GsXYZF2(0x200, 0x340);
     } else {
-        func_0011D998((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
+        Sg_GsRGBAQ((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
         Sg_GsXYZF2(0, D_00307EB0);
         Sg_GsXYZF2(0x200, D_00307EB0 + 4);
         if (a & 0xF0) {
             a >>= 4;
-            func_0011D998((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
+            Sg_GsRGBAQ((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
             Sg_GsXYZF2(0, D_00307EB0);
             Sg_GsXYZF2(0x100, D_00307EB0 + 4);
         }
@@ -464,27 +464,27 @@ void Sg_DebugFill(s32 a)
     Sg_GsEnd();
 }
 
-void func_00118A40(int unused)
+void Sg_AccRequestCurrent(int unused)
 {
     D_00307EAC = 0x1;
 }
 
-void func_00118A50(s8 v)
+void Sg_AccSetDrawMap(s8 v)
 {
     D_0058044E = v;
 }
 
-void func_00118A60(s8 v)
+void Sg_AccSetDrawChr(s8 v)
 {
     D_0058044F = v;
 }
 
-void func_00118A70(s8 v)
+void Sg_AccEnableBG(s8 v)
 {
     D_00580450 = v;
 }
 
-void func_00118A80(int a)
+void Sg_AccDrawAlphaQuad(int a)
 {
     GsTex0Pkt *p;
 
@@ -498,9 +498,9 @@ void func_00118A80(int a)
     p->s.u.tex0.tcc = 0;
     p->s.u.tex0.tfx = 1;
     p->s.addr = 6;
-    func_0011E3C8();
+    Sg_GsInc();
     Sg_GsTexHokan(0);
-    func_0011E040(0, 1, 2, 1, a);
+    Sg_GsALPHA(0, 1, 2, 1, a);
     Sg_GsPRIM(0x156);
     Sg_GsUV(0, 0);
     Sg_GsXYZF2(0, 0);
@@ -527,7 +527,7 @@ void sg_AccSetCurrent(void)
         p->s.u.tex0.tcc = 0;
         p->s.u.tex0.tfx = 1;
         p->s.addr = 6;
-        func_0011E3C8();
+        Sg_GsInc();
         Sg_GsTexHokan(0);
         Sg_GsPRIM(0x116);
         Sg_GsUV(0, 0);
@@ -540,7 +540,7 @@ void sg_AccSetCurrent(void)
     }
 }
 
-void func_00118CD8(void)
+void Sg_DrawSetFrame(void)
 {
     switch (D_0058044D) {
     case 0:
@@ -559,7 +559,7 @@ void func_00118CD8(void)
 }
 
 
-void func_00118DE0(void)
+void Sg_AccSetFrameChr(void)
 {
     GsDmaPkt *buffer;
 
@@ -567,7 +567,7 @@ void func_00118DE0(void)
     if (D_0058044F != 0)
     {
         Sg_GsSetPacket(buffer);
-        func_0011D800();
+        Sg_GsStartVIF();
         if (D_0058044F != 0)
         {
             Sg_GsFRAME_16(0xD0, 0);
@@ -575,26 +575,26 @@ void func_00118DE0(void)
         }
         else
         {
-            func_00118CD8();
+            Sg_DrawSetFrame();
         }
-        func_0010E028(Sg_GsEnd2());
+        SendSpadToMFIFO(Sg_GsEnd2());
     }
 }
 
-void func_00118E70(void)
+void Sg_AccDrawBG(void)
 {
     Sg_GsSetPacket(Sg_GetSpadPtr());
-    func_0011D800();
+    Sg_GsStartVIF();
     if (D_00580450) {
         Sg_GsFRAME_16(0xD0, 0);
         Sg_GsFRAME2_16(0xD0, 0);
     } else {
-        func_00118CD8();
+        Sg_DrawSetFrame();
     }
-    func_0010E028(Sg_GsEnd2());
+    SendSpadToMFIFO(Sg_GsEnd2());
 }
 
-void func_00118EE0(void)
+void Sg_AccSetFrameMap(void)
 {
     GsDmaPkt *buffer;
 
@@ -602,12 +602,12 @@ void func_00118EE0(void)
     if (D_0058044E != 0)
     {
         Sg_GsSetPacket(buffer);
-        func_0011D800();
-        func_0011DF70(0, 0, 0, 0, 0, 0, 1, 1);
+        Sg_GsStartVIF();
+        Sg_GsTEST(0, 0, 0, 0, 0, 0, 1, 1);
         Sg_GsZBUF(1);
-        func_00118A80(0x80);
+        Sg_AccDrawAlphaQuad(0x80);
         Sg_GsZBUF(0);
-        func_0010E028(Sg_GsEnd2());
+        SendSpadToMFIFO(Sg_GsEnd2());
     }
 }
 
@@ -622,10 +622,10 @@ void Sg_AccSetClear(int a, int b, int c, int d)
 void func_00118F98(void)
 {
     Sg_AccSetAlpha(0, 0);
-    func_00118A50(0);
-    func_00118A40(0);
-    func_00118A60(0);
-    func_00118A70(0);
+    Sg_AccSetDrawMap(0);
+    Sg_AccRequestCurrent(0);
+    Sg_AccSetDrawChr(0);
+    Sg_AccEnableBG(0);
     Sg_AccSetClear(0, 0, 0, 0);
 }
 
@@ -674,8 +674,8 @@ void Sg_DrawSetEnvironmentInit(void)
     yiGetBackColor(col);
     Sg_GsSetPacket(D_0057F7D0);
     Sg_GsStart();
-    func_0011DF38();
-    func_0011DF08(0);
+    Sg_GsDIMX();
+    Sg_GsDTHE(0);
     Sg_GsFRAME((s32)((u32)D_005803D0 >> 0xB), 0);
     Sg_GsXYOFFSET(0, 0);
     Sg_GsSCISSOR(0, D_00307F40, 0, D_00307F44);
@@ -683,16 +683,16 @@ void Sg_DrawSetEnvironmentInit(void)
     Sg_GsFRAME2((s32)((u32)D_005803D0 >> 0xB), 0);
     Sg_GsXYOFFSET2(0, 0);
     Sg_GsSCISSOR2(0, D_00307F40, 0, D_00307F44);
-    func_0011DAA8(0);
+    Sg_GsZBUF2(0);
     if (D_00307EB4 == 0) {
-        func_0011DFD8(0, 0, 0, 0, 0, 0, 1, 1);
+        Sg_GsTEST2(0, 0, 0, 0, 0, 0, 1, 1);
         Sg_GsPRIM(0x206);
-        func_0011D998(col[0], col[1], col[2], 0);
+        Sg_GsRGBAQ(col[0], col[1], col[2], 0);
         Sg_GsXYZF2(0, 0);
         Sg_GsXYZF2(D_00307F40, D_00307F44);
         if (D_00580449 != 0) {
             if (D_00580449 == 2) {
-                func_0011D998(D_0058044A, D_0058044B, D_0058044C, 0);
+                Sg_GsRGBAQ(D_0058044A, D_0058044B, D_0058044C, 0);
             }
             Sg_GsFRAME2_16(0xD0, 0);
             Sg_GsXYZF2(0, 0);
@@ -702,7 +702,7 @@ void Sg_DrawSetEnvironmentInit(void)
         D_00307EB4 = D_00307EB4 - 1;
     }
     Sg_GsEnd();
-    func_0011D888();
+    Sg_GsSync();
     func_002DA610(0, 0);
 }
 
@@ -720,9 +720,9 @@ s32 Sg_DrawSetEnvironmentInitMovie(void)
     Sg_GsFRAME2((u32)D_005803D0 >> 0xB, 0);
     Sg_GsXYOFFSET2(0, 0);
     Sg_GsSCISSOR2(0, D_00307F40, 0, D_00307F44);
-    func_0011DAA8(1);
+    Sg_GsZBUF2(1);
     Sg_GsEnd();
-    func_0011D888();
+    Sg_GsSync();
     return func_002DA610(0, 0);
 }
 
@@ -741,13 +741,13 @@ void Sg_DrawSetEnvironment(void)
     sp18 += 1;
     sp1C += 1;
     Sg_GsSetPacket(temp_16);
-    func_0011D800();
+    Sg_GsStartVIF();
     temp_16_2 = D_0058044D;
-    func_00118CD8();
+    Sg_DrawSetFrame();
     if (temp_16_2 != D_00580448) {
         Sg_GsXYOFFSET2(0, 0);
         Sg_GsSCISSOR2(0, 0x200, 0, 0x1A1);
-        func_0011DFD8(1, 0, 0, 2, 0, 0, 1, 1);
+        Sg_GsTEST2(1, 0, 0, 2, 0, 0, 1, 1);
         Sg_GsPRIM(0x206);
         Sg_GsXYZF2(sp10, sp14);
         Sg_GsXYZF2(sp10 + sp18, sp14 + sp1C);
@@ -757,5 +757,5 @@ void Sg_DrawSetEnvironment(void)
     Sg_GsSCISSOR2(sp10, sp10 + sp18, sp14, sp14 + sp1C);
     Sg_GsXYOFFSET(sp10, sp14);
     Sg_GsSCISSOR(sp10, sp10 + sp18, sp14, sp14 + sp1C);
-    func_0010E028(Sg_GsEnd2());
+    SendSpadToMFIFO(Sg_GsEnd2());
 }

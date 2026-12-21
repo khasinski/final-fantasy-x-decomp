@@ -7,9 +7,9 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_motion_names.h"
 
-ChrVmRec *func_00105A88(Chr *chr);
+ChrVmRec *Ch_SeqGetFastMotion(Chr *chr);
 
-void func_00104718(void)
+void Ch_SeqLink(void)
 {
     HdlRec *prev = 0;
     HdlRec *rec;
@@ -47,7 +47,7 @@ void func_00104718(void)
     }
 }
 
-void func_00104838(RelObj *src, s32 arg)
+void SG_AddSequence(RelObj *src, s32 arg)
 {
     HdlRec *slot = 0;
     s32 i;
@@ -64,10 +64,10 @@ void func_00104838(RelObj *src, s32 arg)
     if (slot == 0) {
         yiAssert(0, D_005693F0, D_00569400);
     }
-    func_00104718();
+    Ch_SeqLink();
 }
 
-void func_001048D8(RelObj *src)
+void SG_RemoveSequence(RelObj *src)
 {
     HdlRec *slot = 0;
     s32 i;
@@ -80,11 +80,11 @@ void func_001048D8(RelObj *src)
     }
     if (slot != 0) {
         slot->w0 = 0;
-        func_00104718();
+        Ch_SeqLink();
     }
 }
 
-s32 func_00104948(int a, int b, int c)
+s32 SG_FindMotionGroup(int a, int b, int c)
 {
     s32 i;
 
@@ -96,7 +96,7 @@ s32 func_00104948(int a, int b, int c)
     return 0;
 }
 
-void func_001049A0(s32 w)
+void SG_RemoveMotionGroup(s32 w)
 {
     s32 i;
 
@@ -110,7 +110,7 @@ void func_001049A0(s32 w)
     }
 }
 
-void func_001049F8(int top) /* DEBT(CAST): prototype in funcs.h/r0.h takes an int */
+void SG_RelocateGroup(int top) /* DEBT(CAST): prototype in funcs.h/r0.h takes an int */
 {
     RelTop *p = (RelTop *)top;
     s32 d;
@@ -128,7 +128,7 @@ void func_001049F8(int top) /* DEBT(CAST): prototype in funcs.h/r0.h takes an in
     }
 }
 
-int func_00104A88(int top, int h4, int h6, int w8) /* DEBT(CAST): prototype in r0.h takes the pointer as int */
+int SG_AddMotionGroup(int top, int h4, int h6, int w8) /* DEBT(CAST): prototype in r0.h takes the pointer as int */
 {
     RelTop *p = (RelTop *)top;
     s32 i;
@@ -147,67 +147,67 @@ int func_00104A88(int top, int h4, int h6, int w8) /* DEBT(CAST): prototype in r
         if (i == 50) {
             yiAssert(0, D_00569410, D_00569420);
         }
-        func_001049F8((int)p);
+        SG_RelocateGroup((int)p);
         for (j = 0; j < p->count; j++) {
-            func_00104838(p->objs + j, (s32)p);
+            SG_AddSequence(p->objs + j, (s32)p);
         }
     }
 }
 
-s32 func_00104B58(int mode, int b, int c)
+s32 SG_DisposeMotionGroup(int mode, int b, int c)
 {
-    RelTop *p = (RelTop *)func_00104948(mode, b, c);
+    RelTop *p = (RelTop *)SG_FindMotionGroup(mode, b, c);
     Chr *chr;
     s32 i;
     char buf[256]; /* DEBT(PADDING): unused 256-byte frame slot kept for the original stack layout */
 
     if (p != 0) {
         for (i = 0; i < p->count; i++) {
-            func_001048D8(p->objs + i);
+            SG_RemoveSequence(p->objs + i);
         }
-        func_001049A0((s32)p);
+        SG_RemoveMotionGroup((s32)p);
         switch (mode) {
         default:
             func_0011D590(p, 6);
-            func_001031F8();
+            Ch_MemMoveSetTrigger();
             break;
         case 0:
-            func_00111500(2, (b << 16) | c);
+            Cache_Unuse(2, (b << 16) | c);
             break;
         case 2:
-            func_00111500(2, 0x903E7);
+            Cache_Unuse(2, 0x903E7);
             break;
         }
         for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
             if (chr->active != 0 && chr->w7F4 == (s32)p) {
-                func_00105E08(chr);
+                Ch_MotionSetNull(chr);
             }
         }
     }
 }
 
-char *func_00104CC0(int id)
+char *ch_create_chrpath(int id)
 {
     int kind = (id >> 12) & 0xF;
 
-    func_002F0008(D_0057DAB8, D_00569460, sg_getdbname(kind), func_00101528(kind), id & 0xFFF);
+    func_002F0008(D_0057DAB8, D_00569460, sg_getdbname(kind), sg_getdbtype(kind), id & 0xFFF);
     return D_0057DAB8;
 }
 
-void func_00104D48(void)
+void Ch_RegMotionToTop(void)
 {
-    func_00111038(2, 0x903E7);
+    Cache_ToTop(2, 0x903E7);
 }
 
-void func_00104D58(void)
+void Ch_RegMotionUse(void)
 {
     Cache_Use(2, 0x903E7);
 }
 
 void Ch_RegMotionEntryCache(void *h)
 {
-    func_0011BB08(h, D_00569480, -1);
-    func_0011CFB8(h, 3);
+    Sg_MemSetStr(h, D_00569480, -1);
+    Sg_MemSetType(h, 3);
     func_0011CFE0(h, 6);
     Cache_Entry(2, 0x903E7, h);
     Cache_Use(2, 0x903E7);
@@ -220,68 +220,68 @@ s32 Ch_RegMotionGetExistMem(void)
     return Cache_Exist3(2, 0x903E7) != 0;
 }
 
-s32 func_00104E20(void)
+s32 ChN_SystemMgrpLoaded(void)
 {
-    return func_00104948(2, 0, 0) != 0;
+    return SG_FindMotionGroup(2, 0, 0) != 0;
 }
 
 void Ch_RegMotionSetup(void *a)
 {
-    if (func_00104E20() == 0) {
-        func_00104A88((s32)a, 2, 0, 0);
+    if (ChN_SystemMgrpLoaded() == 0) {
+        SG_AddMotionGroup((s32)a, 2, 0, 0);
         Cache_Entry_NotYet(2, 0x903E7, 0);
     }
 }
 
 void func_00104EA8(void)
 {
-    func_00104B58(2, 0, 0);
-    func_00110E38(2, 0x903E7, 1);
+    SG_DisposeMotionGroup(2, 0, 0);
+    Cache_Dispose(2, 0x903E7, 1);
 }
 
-void func_00104EE0(int a)
+void Ch_DisposeMGRP(int a)
 {
-    func_00104B58(1, a, 0);
+    SG_DisposeMotionGroup(1, a, 0);
 }
 
 void ChN_DisposeSystemMGRP(int a, int b)
 {
-    func_00104B58(0, b, a);
+    SG_DisposeMotionGroup(0, b, a);
 }
 
 s32 ChN_ExistSystemMGRP(s32 a, s32 b)
 {
-    return func_00104948(0, b, a) != 0;
+    return SG_FindMotionGroup(0, b, a) != 0;
 }
 
-void func_00104F28(int a, int b)
+void ChN_AddEventMgrp(int a, int b)
 {
     char buf[0x100]; /* DEBT(PADDING): unused 0x100-byte frame in the original */
 
     if (a) {
-        func_00104A88(a, 1, b, 0);
+        SG_AddMotionGroup(a, 1, b, 0);
     }
 }
 
-void func_00104F50(int a)
+void Ch_ReadEventMgrpAsync(int a)
 {
     Ch_RomReadEventMGRP(func_0014A350(func_0013A238(), a), a);
 }
 
-int func_00104F88(int a)
+int Ch_ReadEventMgrp(int a)
 {
-    return func_00113820(func_0014A350(func_0013A238(), a));
+    return Ch_RomReadEventMGRPsync(func_0014A350(func_0013A238(), a));
 }
 
-void func_00104FC0(int v)
+void Chr_LoadMotionGroup(int v)
 {
     char buf[0x100]; /* DEBT(PADDING): unused 0x100-byte frame in the original */
 
-    if (func_00104948(1, v, 0) == 0) {
-        if (func_00104F88(v) == 0) {
-            func_00104F50(v);
+    if (SG_FindMotionGroup(1, v, 0) == 0) {
+        if (Ch_ReadEventMgrp(v) == 0) {
+            Ch_ReadEventMgrpAsync(v);
         }
-        func_00113480(0);
+        Ch_ReadSync(0);
     }
 }
 
@@ -301,7 +301,7 @@ void ChN_ReadSystemMGRP(int a, int b)
 {
     char buf[0x100];
 
-    if (func_00104948(0, b, a) == 0) {
+    if (SG_FindMotionGroup(0, b, a) == 0) {
         s32 id = (b << 16) | a;
         s32 r = Cache_CheckYet(2, id);
         s32 mem;
@@ -313,11 +313,11 @@ void ChN_ReadSystemMGRP(int a, int b)
             r = 1;
         }
         if (r == 1) {
-            func_00113480(0);
+            Ch_ReadSync(0);
         }
         mem = Cache_Exist(2, id);
         Cache_Use(2, id);
-        func_00104A88(mem, 0, b, a);
+        SG_AddMotionGroup(mem, 0, b, a);
     }
 }
 
@@ -330,13 +330,13 @@ again: /* DEBT(GOTO): restart the scan after each call */
     for (i = 0; i < 50; i++) {
         p = &D_0057E2B0[i];
         if (p->w0 != 0 && p->h4 != 2) {
-            func_00104B58(p->h4, p->h6, p->w8);
+            SG_DisposeMotionGroup(p->h4, p->h6, p->w8);
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
 }
 
-s32 func_00105180(s8 *p)
+s32 ReadU16Unaligned(s8 *p)
 {
     return (s16)((p[1] << 8) | p[0]);
 }
@@ -366,7 +366,7 @@ struct MotionTblOld2 {
 };
 
 extern s8 D_003035A8[];
-void func_00117D38(Chr *chr, int group, int index);
+void Ch_TextureSetAnim(Chr *chr, int group, int index);
 
 void Ch_SetSysMotion(Chr *chr, int grp, int idx)
 {
@@ -386,7 +386,7 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
                 return;
             }
             if (((int)((u64)chr->flags.raw >> 41) & 1) && grp == 1 && idx == 0x10) {
-                func_00117D38(chr, 4, 1);
+                Ch_TextureSetAnim(chr, 4, 1);
             }
             seq = seqs[idx];
             if (seq != 0) {
@@ -423,7 +423,7 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
     }
 }
 
-void func_00105320(Chr *c)
+void Ch_MotionCancel(Chr *c)
 {
     Ch_SetSysMotion(c, c->fieldMode, 0);
 }
@@ -447,7 +447,7 @@ void func_00105330(void)
     }
 }
 
-void func_001053C0(ParamTblEntry *l, u32 base)
+void Ch_RelElemMapping(ParamTblEntry *l, u32 base)
 {
     u32 *p = l->payload.data;
     u32 i;
@@ -496,7 +496,7 @@ void Chb_AttachMotionTBL_OLD(ChrParam *blk)
 
 extern s8 D_003035B1;
 
-s32 func_00105500(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
+s32 Ch_MotionSetLow2(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
 {
     ChrVmRec *rec;
 
@@ -504,18 +504,18 @@ s32 func_00105500(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
     if (Ch_SetSequence(chr, seq) != 0) {
         return -1;
     }
-    rec = func_00105A88(chr);
+    rec = Ch_SeqGetFastMotion(chr);
     if (rec == 0) {
         return -1;
     }
-    func_00112A70(chr, rec->arg, id, x << 8, y << 8);
+    Ch_SetMotionSeq(chr, rec->arg, id, x << 8, y << 8);
     chr->vm.b2A = 1;
     chr->vm.pc = &D_003035B1;
     chr->vm.b2C = 1;
     return 0;
 }
 
-s32 func_001055B0(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
+s32 Chr_PlayMotionInclEnd(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
 {
     ChrVmRec *rec;
 
@@ -523,7 +523,7 @@ s32 func_001055B0(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
     if (Ch_SetSequence(chr, seq) != 0) {
         return -1;
     }
-    rec = func_00105A88(chr);
+    rec = Ch_SeqGetFastMotion(chr);
     if (rec == 0) {
         return -1;
     }
@@ -532,14 +532,14 @@ s32 func_001055B0(Chr *chr, s32 seq, s32 unused, s32 id, s32 x, s32 y)
             y++;
         }
     }
-    func_00112A70(chr, rec->arg, id, x << 8, y << 8);
+    Ch_SetMotionSeq(chr, rec->arg, id, x << 8, y << 8);
     chr->vm.b2A = 1;
     chr->vm.pc = &D_003035B1;
     chr->vm.b2C = 1;
     return 0;
 }
 
-s32 func_00105670(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx2)
+s32 Chr_PlayMotionMarks(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx2)
 {
     ChrVmRec *rec;
     s32 x, y;
@@ -548,7 +548,7 @@ s32 func_00105670(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx2)
     if (Ch_SetSequence(chr, seq) != 0) {
         return -1;
     }
-    rec = func_00105A88(chr);
+    rec = Ch_SeqGetFastMotion(chr);
     if (rec == 0) {
         return -1;
     }
@@ -559,7 +559,7 @@ s32 func_00105670(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx2)
             y++;
         }
     }
-    func_00112A70(chr, rec->arg, id, x << 8, y << 8);
+    Ch_SetMotionSeq(chr, rec->arg, id, x << 8, y << 8);
     chr->vm.b2A = 1;
     chr->vm.pc = &D_003035B1;
     chr->vm.b2C = 1;
@@ -572,7 +572,7 @@ s32 func_00105750(Chr *chr, int v)
     return 0;
 }
 
-s32 func_00105760(Chr *chr)
+s32 SG_SeqStep(Chr *chr)
 {
     ChrVm *vm = &chr->vm;
     s8 *pc = vm->pc;
@@ -592,14 +592,14 @@ s32 func_00105760(Chr *chr)
         s32 id;
 
         pc++;
-        rec = &vm->res->recs[func_00105180(pc)];
-        x = rec->tab[func_00105180(pc + 4)];
-        y = rec->tab[func_00105180(pc + 6)];
-        id = func_00105180(pc + 2);
-        if (func_00105180(pc + 6) != 1 && id != 1) {
+        rec = &vm->res->recs[ReadU16Unaligned(pc)];
+        x = rec->tab[ReadU16Unaligned(pc + 4)];
+        y = rec->tab[ReadU16Unaligned(pc + 6)];
+        id = ReadU16Unaligned(pc + 2);
+        if (ReadU16Unaligned(pc + 6) != 1 && id != 1) {
             y++;
         }
-        func_00112A70(chr, rec->arg, id, x << 8, y << 8);
+        Ch_SetMotionSeq(chr, rec->arg, id, x << 8, y << 8);
         pc += 8;
         vm->b32 = 0;
         break;
@@ -612,7 +612,7 @@ s32 func_00105760(Chr *chr)
         }
         break;
     case 6:
-        if (func_00105180(pc + 1) > vm->b2B) {
+        if (ReadU16Unaligned(pc + 1) > vm->b2B) {
             r = 1;
         } else {
             pc += 3;
@@ -620,7 +620,7 @@ s32 func_00105760(Chr *chr)
         break;
     case 3:
         if (vm->h1E == 0) {
-            vm->h1E = func_00105180(pc + 1);
+            vm->h1E = ReadU16Unaligned(pc + 1);
         }
         if (--vm->h1E == 0) {
             pc += 3;
@@ -629,7 +629,7 @@ s32 func_00105760(Chr *chr)
         }
         break;
     case 4:
-        pc = vm->hdr->base + vm->hdr->ofs[func_00105180(pc + 1)];
+        pc = vm->hdr->base + vm->hdr->ofs[ReadU16Unaligned(pc + 1)];
         break;
     default:
         r = -1;
@@ -658,13 +658,13 @@ int Ch_GetSeqFrame(Chr *chr)
                 s32 b;
 
                 pc++;
-                rec = &vm->res->recs[func_00105180(pc)];
+                rec = &vm->res->recs[ReadU16Unaligned(pc)];
                 if (rec == 0) {
                     return -1;
                 }
-                n = func_00105180(pc + 2);
-                a = rec->tab[func_00105180(pc + 4)];
-                b = rec->tab[func_00105180(pc + 6)];
+                n = ReadU16Unaligned(pc + 2);
+                a = rec->tab[ReadU16Unaligned(pc + 4)];
+                b = rec->tab[ReadU16Unaligned(pc + 6)];
                 if (n == 0) {
                     return -1;
                 }
@@ -676,14 +676,14 @@ int Ch_GetSeqFrame(Chr *chr)
                 pc++;
                 break;
             case 3:
-                sum += func_00105180(pc + 1);
+                sum += ReadU16Unaligned(pc + 1);
                 pc += 3;
                 break;
             case 6:
                 pc += 3;
                 break;
             case 4:
-                pc = vm->hdr->base + vm->hdr->ofs[func_00105180(pc + 1)];
+                pc = vm->hdr->base + vm->hdr->ofs[ReadU16Unaligned(pc + 1)];
                 break;
             default:
                 return -1;
@@ -693,7 +693,7 @@ int Ch_GetSeqFrame(Chr *chr)
     return -1;
 }
 
-ChrVmRec *func_00105A88(Chr *chr)
+ChrVmRec *Ch_SeqGetFastMotion(Chr *chr)
 {
     ChrVm *vm = &chr->vm;
     s8 *pc = vm->pc;
@@ -705,17 +705,17 @@ ChrVmRec *func_00105A88(Chr *chr)
             case 5:
                 return 0;
             case 1:
-                return &vm->res->recs[func_00105180(pc + 1)];
+                return &vm->res->recs[ReadU16Unaligned(pc + 1)];
             case 2:
                 pc++;
                 break;
             case 3:
-                func_00105180(pc + 1);
+                ReadU16Unaligned(pc + 1);
             case 6:
                 pc += 3;
                 break;
             case 4:
-                pc = vm->hdr->base + vm->hdr->ofs[func_00105180(pc + 1)];
+                pc = vm->hdr->base + vm->hdr->ofs[ReadU16Unaligned(pc + 1)];
                 break;
             default:
                 return 0;
@@ -733,7 +733,7 @@ void Ch_SeqFrame(Chr *chr)
     s32 r;
 
     for (;;) {
-        r = func_00105760(chr);
+        r = SG_SeqStep(chr);
         if (r == 0) {
             continue;
         }
@@ -773,7 +773,7 @@ extern char D_00569550[];
 extern char D_00569568[];
 extern char D_0057E828[];
 extern char D_0057E868[];
-char *func_00104CC0(int id);
+char *ch_create_chrpath(int id);
 
 char *Ch_MotionGetName(int id)
 {
@@ -807,7 +807,7 @@ char *Ch_MotionGetName(int id)
         return D_0057E868;
     }
     if (found == 0) {
-        func_002F0008(buf, D_00569550, func_00104CC0(cid));
+        func_002F0008(buf, D_00569550, ch_create_chrpath(cid));
         empty->file = Sg_PcReadD(buf);
         empty->characterId = cid;
         if (empty->file != 0) {
@@ -831,14 +831,14 @@ char *Ch_MotionGetName(int id)
     return D_0057E868;
 }
 
-void func_00105E08(Chr *chr)
+void Ch_MotionSetNull(Chr *chr)
 {
     chr->vm.pc = 0;
     chr->vm.sequence = 0;
     chr->w7F4 = 0;
 }
 
-int func_00105E18(Chr *chr)
+int Ch_MotionIsEnd(Chr *chr)
 {
     return ((chr->vm.b32 != 0) ? ~Ch_GetSeqFrame(chr) : chr->vm.h18) == 0;
 }
@@ -980,7 +980,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
     return 1;
 }
 
-void func_00106108(Chr *chr, s32 d)
+void Ch_MoveMgrp(Chr *chr, s32 d)
 {
     ChrUpdateLink *p;
 
@@ -999,13 +999,13 @@ void func_00106108(Chr *chr, s32 d)
     }
 }
 
-void func_00106198(s32 a, s32 b)
+void Ch_MgrpMove(s32 a, s32 b)
 {
     s32 diff = a - b;
     s32 i;
     Chr *chr;
 
-    func_001049F8(a);
+    SG_RelocateGroup(a);
     for (i = 0; i < 50; i++) {
         if (D_0057E2B0[i].w0 == b) {
             D_0057E2B0[i].w0 = a;
@@ -1021,7 +1021,7 @@ void func_00106198(s32 a, s32 b)
     if (D_00300664 != 0) {
         for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
             if (chr->active != 0 && chr->w7F4 == b) {
-                func_00106108(chr, diff);
+                Ch_MoveMgrp(chr, diff);
             }
         }
     }
@@ -1035,8 +1035,8 @@ s32 Ch_MemMoveEventMgrp(void)
     for (i = 0; i < 50; i++) {
         if (D_0057E2B0[i].w0 != 0 && D_0057E2B0[i].h4 == 1) {
             p = D_0057E2B0[i].w0;
-            if (func_0011CDE8(&p, 0) != 0) {
-                func_00106198(p, D_0057E2B0[i].w0);
+            if (Sg_MemMoveWork(&p, 0) != 0) {
+                Ch_MgrpMove(p, D_0057E2B0[i].w0);
                 return 1;
             }
         }

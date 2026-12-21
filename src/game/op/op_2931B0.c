@@ -33,9 +33,9 @@ void func_002B2298(void);
 void opu_debug_check(void);
 void func_2058390(void);
 
-void func_002B3708(void);
+void op_view_screen_set(void);
 void func_002CEFF0(void);
-void func_00294038(void);
+void op_oef2_sound_init(void);
 void func_00293E08(void);
 void SndStandbySepWave(void);
 int func_00294188(Oef2SoundCue *o, int flags);
@@ -46,15 +46,15 @@ extern char D_005744B0[];
 void ops_init_work(void);
 void func_206B608(void);
 void func_206A6B0(void);
-void func_002B1E08(void);
+void op_init_draw(void);
 void func_002B22F8(s32, s32);
-void func_00124690(s32);
+void TkSetDebugMenuStatus(s32);
 void func_002B4220(s32);
 void func_2069D88(void);
 void opu_et_init(void);
 s32 opu_test_data_read(s32);
 void op_et_battle_init(struct Oef2Hdr *);
-void func_00297578(struct Oef2Hdr *);
+void op_et_ffx_init(struct Oef2Hdr *);
 void func_002B4340(void);
 void func_002B41B0(const char *fmt, ...);
 void func_002B4390(s32, s32);
@@ -85,7 +85,7 @@ void op_init_ffx(void)
     } else {
         D_00764990.mirror = 0;
     }
-    func_002B1E08();
+    op_init_draw();
     if (D_00764990.primary != 0) {
         D_00764990.mirror = 0;
     }
@@ -102,7 +102,7 @@ void op_init_ffx(void)
         if (D_00764990.mirror != 0) {
             if (d2->b8 != 0) {
                 D_00764990.b3F = 1;
-                func_00124690(0);
+                TkSetDebugMenuStatus(0);
             }
             if (d2->b2 != 0) {
                 func_002B4220(d2->h42 << 8);
@@ -131,7 +131,7 @@ void op_init_ffx(void)
                 }
             }
         }
-        func_00297578(D_00703E20.encounter);
+        op_et_ffx_init(D_00703E20.encounter);
     }
     if (D_00764990.w1C != 0) {
         func_002B4220(0x3000);
@@ -150,7 +150,7 @@ void op_init_ffx(void)
         d2->h42 = 0x2C00;
         func_002B4220(0x2C0000);
         op_et_tex_load_triger(0);
-        func_002D09D0(0);
+        op_tex_vdisp_load_triger(0);
     }
 }
 
@@ -169,23 +169,23 @@ void ops_init_work(void)
     func_002EF0D0(&D_00764990, 0, sizeof(D_00764990));
     D_00764990.primary = primary;
     D_00764990.mode15 = 1;
-    func_002B37C0();
+    ops_init_spr();
     func_002EF0D0(&D_00703E20, 0, sizeof(D_00703E20));
     p = &D_00703E20.flags[3];
     for (i = 3; i >= 0; i--, p--) {
         *p = 0xFF;
     }
-    func_0029A1A8();
-    func_0029A3A0();
-    func_00298708();
+    op_et_eff_init_all();
+    opus_chr_handles_clear();
+    op_et_chr_reset_all();
     func_002EF0D0(&D_00703FF0, 0, 0x40);
     D_00703FF0.b[3] = 1;
     D_00703FF0.b[6] = 1;
     D_00703FF0.b[4] = 1;
-    func_00299AD8();
-    func_002B3708();
+    op_et_bind_default_water();
+    op_view_screen_set();
     func_002CEFF0();
-    func_00294038();
+    op_oef2_sound_init();
     func_00293E08();
     name = (char *)Sg_GetUserName();
     D_00764990.userNameMatch = 0;
@@ -223,7 +223,7 @@ void op_loop_ffx_after(void)
     blk = Sg_GetDBuffDC(&dc);
     local.page[0].draw = blk->page[0].draw[0];
     local.page[1].draw = blk->page[1].draw[0];
-    func_002B21E0(&local, dc & 1);
+    op_gs1_init_thunk(&local, dc & 1);
     op_pad_set(0, 0, TkGetControlerHist(0, 0, 0) & 0xFFFF);
     op_pad_set(1, 0, TkGetControlerHist(1, 0, 0) & 0xFFFF);
     func_002B2298();
@@ -259,7 +259,7 @@ void func_206C488(void);
 void func_20694D0(void);
 int func_0020D540(void);
 int op_oef2_sound_cue_check(int);
-int func_002D0570(int);
+int op_oef2_tex_clut_cue_check(int);
 void TODapsSetPos(int, int);
 void TODapsString(char *);
 void func_2058398(void);
@@ -334,7 +334,7 @@ void func_00293740(void)
                 }
             }
         }
-        if (func_002D0570(0xFFFF) != 0) {
+        if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
             p += func_002F0008(p, D_00574568);
         }
         if (D_00703FF0.b[1] != 0) {
@@ -565,7 +565,7 @@ void func_00293E70(void)
     V6Env *e = &D_00703FA0;
     int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
 
-    func_00173888(rgb);
+    yiGetFogColor(rgb);
     e->col[0] = rgb[0];
     e->col[1] = rgb[1];
     e->col[2] = rgb[2];
@@ -616,7 +616,7 @@ void op_dvd_debug_print2(int a)
     char buf[1024];
 
     func_002F0008(buf, D_005745E0, a);
-    func_0014D7B8(buf);
+    AtelPs2DebugString2(buf);
 }
 
 typedef struct {
@@ -647,7 +647,7 @@ enum {
 
 extern Oef2SoundRef D_006EA650[OEF2_CUE_CAPACITY];
 
-void func_00294038(void)
+void op_oef2_sound_init(void)
 {
     Oef2SoundQueue *q = &D_006EA790;
     Op3dSoundParam *s;
@@ -789,7 +789,7 @@ void op_oef2_sep_free_all(int flags)
 }
 
 /* Only relocated SEP pointers carry a readable sound ID. */
-int func_002943B8(Oef2SoundCue *h) {
+int op_oef2_sep_number_get(Oef2SoundCue *h) {
     if ((u32)h->data.sep <= 0x100000) {
         return -1;
     }
@@ -803,7 +803,7 @@ int func_002943E0(PtrHolderC *h) {
     return h->pC->v2;
 }
 
-int func_00294408(Oef2SoundCue *ent, int arg)
+int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg)
 {
     Oef2SoundQueue *q = &D_006EA790;
     u16 count = q->count;
@@ -849,7 +849,7 @@ int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int arg)
     for (i = from; i < end; i++) {
         p = op_oef2_a_get(res, 6, i);
         if (p != 0 && p->type == OEF2_CUE_SEP) {
-            func_00294408(p, arg);
+            op_oef2_sound_cue_push(p, arg);
         }
     }
 }
@@ -955,7 +955,7 @@ check_slots:
 
 extern float D_004F3FD0[];
 struct Vec4;
-void func_002B5880(struct Vec4 *dst, const struct Vec4 *matrix, const struct Vec4 *src);
+void op_apply_m_w1(struct Vec4 *dst, const struct Vec4 *matrix, const struct Vec4 *src);
 float op_length_get(float *, float *);
 float op_deg_get(int, float, float, float, float);
 
@@ -971,7 +971,7 @@ int op_3d_vol_pan_get(const float *pos, int vol, int *out_vol)
     int v;
     float deg;
 
-    func_002B5880((struct Vec4 *)v0, (const struct Vec4 *)D_004F3FD0, (const struct Vec4 *)pos);
+    op_apply_m_w1((struct Vec4 *)v0, (const struct Vec4 *)D_004F3FD0, (const struct Vec4 *)pos);
     MMI_SQ_ZERO(0x10, vp);
     f = op_length_get(v0, v1) * s->volumeSlope + s->volumeIntercept;
     if (f > s->maxVolume) {
@@ -1024,7 +1024,7 @@ int op_oef2_se_3d_on(Oef2SoundCue *ent, const float *position, int volumeScale)
         pan = 64;
     }
     if (ent->type == OEF2_CUE_SEP) {
-        h = func_002943B8(ent);
+        h = op_oef2_sep_number_get(ent);
         if (h >= 0) {
             SndSepPlay(h, pan, vol);
         }
@@ -1063,7 +1063,7 @@ int op_oef2_se_3d_move(Oef2SoundCue *ent, const float *position, int volumeScale
         pan = 64;
     }
     if (ent->type == OEF2_CUE_SEP) {
-        h = func_002943B8(ent);
+        h = op_oef2_sep_number_get(ent);
         if (h >= 0) {
             if (SndIsSepPlay(h) == 0) {
                 return 0;
@@ -1075,7 +1075,7 @@ int op_oef2_se_3d_move(Oef2SoundCue *ent, const float *position, int volumeScale
     }
     if (ent->type == OEF2_CUE_STREAM) {
         SndVagStreamVolumeDirect(vol);
-        func_002D8508(pan);
+        SndVagStreamPanDirect(pan);
         return 1;
     }
     return 0;
@@ -1088,7 +1088,7 @@ int op_oef2_se_on(Oef2SoundCue *ent, int pan, int volumeScale)
     int n;
 
     if (ent->type == OEF2_CUE_SEP) {
-        h = func_002943B8(ent);
+        h = op_oef2_sep_number_get(ent);
         if (h >= 0) {
             SndSepPlay(h, pan, vol);
         }
@@ -1117,7 +1117,7 @@ int op_oef2_se_on(Oef2SoundCue *ent, int pan, int volumeScale)
 void op_oef2_se_fade_out(Oef2SoundCue *h, int a)
 {
     if (h->type == OEF2_CUE_SEP) {
-        SndSepVolumeTranslate(func_002943B8(h), a, 0);
+        SndSepVolumeTranslate(op_oef2_sep_number_get(h), a, 0);
     }
 }
 

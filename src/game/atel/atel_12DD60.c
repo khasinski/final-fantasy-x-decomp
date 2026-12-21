@@ -86,7 +86,7 @@ int func_0012DFB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     if (e->sep) {
         SndSepStop(e->sep);
-        func_00136520(n);
+        AtelClearSnd3dWork(n);
     }
     return 1;
 }
@@ -96,7 +96,7 @@ s32 func_0012E000(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Snd3dWork *p = AtelGetSnd3dWork(AtelPopStackInteger(a, ctx));
 
     if (p->sep != 0) {
-        func_00136428(p, 1);
+        AtelCalcSound(p, 1);
     }
     return 1;
 }
@@ -138,7 +138,7 @@ s32 func_0012E140(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 s32 func_0012E168(void)
 {
-    return func_0014A190();
+    return AtelPushMember();
 }
 
 s32 func_0012E188(void)
@@ -268,7 +268,7 @@ s32 func_0012E5D8(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     s32 v = AtelPopStackInteger(a, ctx);
 
-    func_0014CAB8(v);
+    Atel_ClearSprite(v);
     return v;
 }
 
@@ -277,7 +277,7 @@ s32 func_0012E610(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     s32 first = AtelPopStackInteger(a, ctx);
     s32 second = AtelPopStackInteger(a, ctx);
 
-    func_0014C9B0(second, first);
+    Atel_SetSpriteAlpha(second, first);
     return second;
 }
 
@@ -288,7 +288,7 @@ int func_0012E670(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0014C928(v, b, d, c);
+    Atel_SetSpriteColor(v, b, d, c);
     return v;
 }
 
@@ -297,7 +297,7 @@ s32 func_0012E708(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     s32 first = AtelPopStackInteger(a, ctx);
     s32 second = AtelPopStackInteger(a, ctx);
 
-    func_0014CA78(second, first);
+    Atel_SetSpriteFlag(second, first);
     return second;
 }
 
@@ -316,7 +316,7 @@ int func_0012E7C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0014C9E8(v, b, c);
+    Atel_SetSpritePos(v, b, c);
     return v;
 }
 
@@ -326,7 +326,7 @@ int func_0012E848(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float x = AtelPopStackFloat(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0014CA20(v, x, y);
+    Atel_SetSpriteScale(v, x, y);
     return v;
 }
 
@@ -369,11 +369,11 @@ int func_0012E998(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     ActorState *s = AtelGetPosWorkAdrs(a);
     ActorState *t = AtelGetPosWorkAdrs(o);
 
-    return func_002D4850(f, s->x - t->x, s->y - t->y, s->z - t->z);
+    return Math_InRadius(f, s->x - t->x, s->y - t->y, s->z - t->z);
 }
 
 int func_0012EA30(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0013CE10(a, ctx, AtelGetPosWorkAdrs(a)->contactRadius);
+    AtelPushStackFloat(a, ctx, AtelGetPosWorkAdrs(a)->contactRadius);
     return func_0012E998(a, op, ctx);
 }
 
@@ -396,7 +396,7 @@ int func_0012EAF8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int func_0012EB68(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n = AtelPopStackInteger(a, ctx);
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
     int k;
 
     if (n >= 0) {
@@ -415,7 +415,7 @@ int func_0012EBC0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int n = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
-    SaveData *p = func_00124828();
+    SaveData *p = TkGetSaveEventAddress();
     int k;
 
     if (i >= 0) {
@@ -436,7 +436,7 @@ int func_0012EC50(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int n = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
-    SaveData *p = func_00124828();
+    SaveData *p = TkGetSaveEventAddress();
     int k;
 
     if (i >= 0) {
@@ -479,7 +479,7 @@ int func_0012ECE8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     SaveData *p;
 
     i = Clamp8(i);
-    p = func_00124828();
+    p = TkGetSaveEventAddress();
 
     if (v < 0) {
         v = 0;
@@ -490,7 +490,7 @@ int func_0012ECE8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int func_0012ED78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    SaveData *p = func_00124828();
+    SaveData *p = TkGetSaveEventAddress();
     u32 v = AtelPopStackInteger(a, ctx);
     int bit = v & 0x1F;
     u32 i = v >> 5;
@@ -503,7 +503,7 @@ int func_0012ED78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int func_0012EDF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    SaveData *p = func_00124828();
+    SaveData *p = TkGetSaveEventAddress();
     u32 v = AtelPopStackInteger(a, ctx);
     int bit = v & 0x1F;
     u32 i = v >> 5;
@@ -516,7 +516,7 @@ int func_0012EDF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int func_0012EE78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    SaveData *p = func_00124828();
+    SaveData *p = TkGetSaveEventAddress();
     u32 v = AtelPopStackInteger(a, ctx);
     int bit = v & 0x1F;
     u32 i = v >> 5;

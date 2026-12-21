@@ -35,7 +35,7 @@ void Sg_GsStart(void)
     D_00580920 = i + 1;
 }
 
-void func_0011D800(void)
+void Sg_GsStartVIF(void)
 {
     D_00580920 = 0x3;
 }
@@ -52,7 +52,7 @@ GsDmaPkt *Sg_GsEnd2(void)
     return &D_00580928[D_00580920];
 }
 
-void func_0011D888(void)
+void Sg_GsSync(void)
 {
     sceDmaSync(dmaGif, 0, 0);
 }
@@ -82,7 +82,7 @@ void Sg_GsPRIM(s64 v)
     D_00580920 = i + 1;
 }
 
-void func_0011D998(int r, int g, int b, int a)
+void Sg_GsRGBAQ(int r, int g, int b, int a)
 {
     s32 i = D_00580920;
     D_00580928[i].cmd.q.raw = SCE_GS_SET_RGBAQ(r, g, b, a, 0);
@@ -107,7 +107,7 @@ void Sg_GsZBUF(int zmsk)
     D_00580920 = i + 1;
 }
 
-void func_0011DAA8(int zmsk)
+void Sg_GsZBUF2(int zmsk)
 {
     int zbp = Sg_VramGetAddrZ() / 2048;
     s32 i = D_00580920;
@@ -244,7 +244,7 @@ void func_0011DEB0(int x, int y, int w)
     D_00580920 = i + 1;
 }
 
-void func_0011DF08(s64 v)
+void Sg_GsDTHE(s64 v)
 {
     s32 i = D_00580920;
 
@@ -253,7 +253,7 @@ void func_0011DF08(s64 v)
     D_00580920 = i + 1;
 }
 
-void func_0011DF38(void)
+void Sg_GsDIMX(void)
 {
     s32 i = D_00580920;
 
@@ -262,7 +262,7 @@ void func_0011DF38(void)
     D_00580920 = i + 1;
 }
 
-void func_0011DF70(int ate, int atst, int aref, int afail, int date, int datm, int zte, int ztst)
+void Sg_GsTEST(int ate, int atst, int aref, int afail, int date, int datm, int zte, int ztst)
 {
     s32 i = D_00580920;
     D_00580928[i].cmd.q.raw =
@@ -271,7 +271,7 @@ void func_0011DF70(int ate, int atst, int aref, int afail, int date, int datm, i
     D_00580920 = i + 1;
 }
 
-void func_0011DFD8(int ate, int atst, int aref, int afail, int date, int datm, int zte, int ztst)
+void Sg_GsTEST2(int ate, int atst, int aref, int afail, int date, int datm, int zte, int ztst)
 {
     s32 i = D_00580920;
     D_00580928[i].cmd.q.raw =
@@ -280,7 +280,7 @@ void func_0011DFD8(int ate, int atst, int aref, int afail, int date, int datm, i
     D_00580920 = i + 1;
 }
 
-void func_0011E040(int a, int b, int c, int d, int fix)
+void Sg_GsALPHA(int a, int b, int c, int d, int fix)
 {
     s32 i;
 

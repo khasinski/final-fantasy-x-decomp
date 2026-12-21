@@ -174,7 +174,7 @@ extern union {
     u_long128 quad;
 } D_006F2D40;
 
-/* Strip state shared by func_00281010 and its stages (0x40 bytes of scratch from func_002B3888) */
+/* Strip state shared by func_00281010 and its stages (0x40 bytes of scratch from op_spr_alloc) */
 typedef struct KeStrip {
     KeQw *pkt;      /* 0x00: packet write pointer */
     u8 *cur;        /* 0x04: current segment (0x30 bytes each) */
@@ -979,7 +979,7 @@ int func_00281010(KeThDrawArg *a)
     if (a->bp->activeTail + a->bp->activeHead < 3) {
         return 0;
     }
-    st = func_002B3888(0x40);
+    st = op_spr_alloc(0x40);
     s = st;
     start = a->pktPtr;
     s->start = start;
@@ -1131,7 +1131,7 @@ done:
     a->pktPtr = (u8 *)(end + 1);
     a->gifTag = (u64 *)&end->gifTag;
     end->test = D_006F2D40.quad;
-    func_002B39C0(0x40);
+    op_spr_free(0x40);
     return 1;
 }
 
@@ -1169,7 +1169,7 @@ done:
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-void func_00281ED0(KeThBPInitArg *a);
+void KeThBP_Init(KeThBPInitArg *a);
 void func_002DCFF8(Vec4 *dst, Vec4 *a, Vec4 *b, float t); /* DEBT(NAME): sceVu0InterVector in kh1 */
 /* DEBT(NAME): {sceVu0RotMatrixX, sceVu0RotMatrixY, sceVu0RotMatrixZ, 0} in kh1; the layout fits, the identities
  * are not confirmed here */
@@ -1324,7 +1324,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     q.dw = p->dw;
     q.k = p->k;
     func_002DD0B0(&tgt, p->pos);
-    func_00282798(&dir, &v->dir);
+    KeVu0CopyVecXYZ(&dir, &v->dir);
     dir.w = 0.0f;
     func_002DD0B0(&cur, v->pos);
     /* DEBT(ORDER): after the three vector copies; this order fixes reload's round-robin choice of spill regs */
@@ -1398,10 +1398,10 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             v++;
         }
         func_002DD0B0(&sB0, &cur);
-        func_00282798(&sA0, &dir);
+        KeVu0CopyVecXYZ(&sA0, &dir);
         func_002DD068(&sC0, &dir, q.scl);
         func_002DD020(&cur, &cur, &sC0);
-        func_00282798(v->pos, &cur);
+        KeVu0CopyVecXYZ(v->pos, &cur);
         q.w = q.w0;
         if (q.dist < q.r1) {
             q.w = q.w0 + (q.dw - q.dw * (q.dist - q.r0) / (q.r1 - q.r0));
@@ -1432,8 +1432,8 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             v->f1c += (f - v->f1c) * a->cfg->lerp;
             for (ch = v->chain; ch; ch = ch->link.next) {
                 cv = &ch->v[ch->headIdx];
-                func_00282798(cv->pos, &sB0);
-                func_00282798(&cv->dir, &sA0);
+                KeVu0CopyVecXYZ(cv->pos, &sB0);
+                KeVu0CopyVecXYZ(&cv->dir, &sA0);
                 cv->f1c = v->f1c;
                 ch->path = p;
             }
@@ -1454,13 +1454,13 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                     o->depth++;
                     msg.bp = no;
                     msg.maxSegs = a->pool->size;
-                    func_00281ED0(&msg);
+                    KeThBP_Init(&msg);
                     no->flags |= o->flags & 0x1400;
                     no->path = p;
                     no->depth = o->depth;
                     no->f30 = o->f30 + (float)ti + (float)i - (float)rem;
-                    func_00282798(no->v[0].pos, &sB0);
-                    func_00282798(&no->v[0].dir, &sA0);
+                    KeVu0CopyVecXYZ(no->v[0].pos, &sB0);
+                    KeVu0CopyVecXYZ(&no->v[0].dir, &sA0);
                     no->v[0].f1c = prev->f1c;
                     if (o->next) {
                         o->next->pprev = &no->next;
@@ -1485,7 +1485,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                 }
             }
         }
-        func_00282798(&v->dir, &dir);
+        KeVu0CopyVecXYZ(&v->dir, &dir);
     }
 done:
     i = o->headIdx;
@@ -1518,7 +1518,7 @@ typedef union {
     u8 b[16];
 } KeThTailTag;
 
-void func_00281ED0(KeThBPInitArg *a)
+void KeThBP_Init(KeThBPInitArg *a)
 {
     KeThBP *o = a->bp;
     KeThTailTag *tail;
@@ -1581,7 +1581,7 @@ KeThBP *func_00282040(Pool *pool) {
     return node;
 }
 
-void func_00282060(Pool *pool, u8 count, u8 size) {
+void KeThResHd_Init(Pool *pool, u8 count, u8 size) {
     KeThBP *node;
     int stride;
     int i;
@@ -1615,7 +1615,7 @@ void func_002820C0(KeThBP **list, Pool *pool)
     *list = 0;
 }
 
-void func_00282128(KeThCp *cp, Pool *pool, void *a2, void *a3)
+void KeThCp_AddBp(KeThCp *cp, Pool *pool, void *a2, void *a3)
 {
     KeThBPInitArg init;
     KeThBP *o = func_00282040(pool);
@@ -1627,7 +1627,7 @@ void func_00282128(KeThCp *cp, Pool *pool, void *a2, void *a3)
     init.bp = o;
     init.maxSegs = pool->size;
     flg = 0x100;
-    func_00281ED0(&init);
+    KeThBP_Init(&init);
     o->v[0].f1c = 0.0f;
     o->f30 = 0.0f;
     if (cp->flags & 4) {
@@ -1643,8 +1643,8 @@ void func_00282128(KeThCp *cp, Pool *pool, void *a2, void *a3)
         flg |= 0x1000;
     }
     o->flags |= flg;
-    func_00282798(o->v[0].pos, a2);
-    func_00282798(&o->v[0].dir, a3);
+    KeVu0CopyVecXYZ(o->v[0].pos, a2);
+    KeVu0CopyVecXYZ(&o->v[0].dir, a3);
     if (cp->head != 0) {
         cp->head->pprev = &o->next;
     }
@@ -1671,8 +1671,8 @@ void KeThCp_Update(KeThCpUpdateArg *a)
     o = cp->head;
     while (o != 0) {
         if (o->flags & 0x200) {
-            func_00282798(o->v[o->headIdx].pos, a->pos);
-            func_00282798(&o->v[o->headIdx].dir, a->dir);
+            KeVu0CopyVecXYZ(o->v[o->headIdx].pos, a->pos);
+            KeVu0CopyVecXYZ(&o->v[o->headIdx].dir, a->dir);
         }
         if (o->flags & 0x100) {
             o->flags |= f;
@@ -1695,7 +1695,7 @@ void KeThCp_Update(KeThCpUpdateArg *a)
     }
 }
 
-void func_00282358(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u64 a6, void *a7)
+void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u64 a6, void *a7)
 {
     KeThDrawArg d;
     u8 *cur = *pbuf;
@@ -1785,7 +1785,7 @@ int func_00282628(void) {
     return (int)(particleKeyRandom() * 32768.0f);
 }
 
-float func_00282A58(float x);
+float KeVu0Sqrt(float x);
 
 int KeVu0ItrsBallLine(BallLine *bl) {
     float a;
@@ -1810,7 +1810,7 @@ int KeVu0ItrsBallLine(BallLine *bl) {
     if (d < 0.0f) {
         return 0;
     }
-    bl->t = (c - func_00282A58(d)) / b;
+    bl->t = (c - KeVu0Sqrt(d)) / b;
     return 1;
 }
 
@@ -1851,7 +1851,7 @@ void func_00282780(Vec4 *dst, const Vec4 *src)
                      : "memory");
 }
 
-void func_00282798(void *dst, void *src)
+void KeVu0CopyVecXYZ(void *dst, void *src)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
     __asm__ volatile("lqc2     $vf1, 0(%0)\n"
@@ -1864,7 +1864,7 @@ void func_00282798(void *dst, void *src)
                      : "memory");
 }
 
-void func_002827B0(Vec4 *dst, const Vec4 *src, float scale)
+void KeVu0ScaleVecXYZ(Vec4 *dst, const Vec4 *src, float scale)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
     __asm__ volatile("swc1     %0, 0(%1)\n"
@@ -1878,7 +1878,7 @@ void func_002827B0(Vec4 *dst, const Vec4 *src, float scale)
                      : "memory");
 }
 
-void func_002827D0(Vec4 *dst, const Vec4 *src, float scale)
+void KeVu0ScaleVecXY(Vec4 *dst, const Vec4 *src, float scale)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
     __asm__ volatile("swc1     %0, 0(%1)\n"
@@ -1906,17 +1906,17 @@ void func_002827F0(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
     KE_VEC_OP3("vadd.xy");
 }
 
-void func_00282810(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+void KeVu0SubVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
     KE_VEC_OP3("vsub.xyz");
 }
 
-void func_00282830(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+void KeVu0AddVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
     KE_VEC_OP3("vadd.xyz");
 }
 
-void func_00282850(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+void KeVu0SubVecXY(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
     KE_VEC_OP3("vsub.xy");
 }
@@ -2087,7 +2087,7 @@ float func_00282A20(int n, float x)
     return r;
 }
 
-float func_00282A58(float x) {
+float KeVu0Sqrt(float x) {
     union {
         u_long128 q;
         float f[4];
@@ -2142,7 +2142,7 @@ float KeVu0VecLenXY(Vec4 *v) {
 }
 
 /* NAME guess: length of difference vector (result discarded by this wrapper) */
-void func_00282AE0(Vec4 *a, Vec4 *b) {
+void KeVu0GetDist(Vec4 *a, Vec4 *b) {
     Vec4 d;
 
     func_002DD038(&d, a, b);
@@ -2173,7 +2173,7 @@ void func_00282B40(IdPool *pool, u16 *next, u16 count) {
 }
 
 
-void func_00282B88(u32 c0, u32 c1, u32 *dst, float f)
+void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
 {
     Vec4 step_col;
     Vec4 cur_col;
@@ -2192,7 +2192,7 @@ void func_00282B88(u32 c0, u32 c1, u32 *dst, float f)
     n = (s32)f;
     {
         register ParticleClutSteps *s __asm__("$4"); /* DEBT(REG): load the palette step table in a0 before saving the scratch address. */
-        steps = func_002B3888(sizeof(*steps));
+        steps = op_spr_alloc(sizeof(*steps));
         s = &D_00373060;
         steps->quad[0] = s->quad[0];
         steps->quad[1] = s->quad[1];
@@ -2241,12 +2241,12 @@ void func_00282B88(u32 c0, u32 c1, u32 *dst, float f)
         func_002DD020(&cur_col, &cur_col, &step_col);
         p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
     }
-    func_002B39C0(sizeof(*steps));
+    op_spr_free(sizeof(*steps));
 }
 
 
 
-void func_00282E68(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 paletteOffset, s32 u_off, s32 v_off, u8 flags_in, ParticleModelMatrix *secondMatrix, u16 *colorScale, u32 specular)
+void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 paletteOffset, s32 u_off, s32 v_off, u8 flags_in, ParticleModelMatrix *secondMatrix, u16 *colorScale, u32 specular)
 {
     float mat[4][4];
     OpMdDrawReq draw;
@@ -2328,7 +2328,7 @@ typedef struct HazeSetup {
  * func_002832F0, into VU0 registers. */
 void func_002830A0(KeHazeArg *a)
 {
-    HazeSetup *buf = func_002B3888(sizeof(*buf));
+    HazeSetup *buf = op_spr_alloc(sizeof(*buf));
     u64 sc;
     u64 ofs;
     s32 x, y;
@@ -2417,7 +2417,7 @@ void func_002830A0(KeHazeArg *a)
                          : "r"(buf), "r"(tbl), "r"(mtx), "r"(a)
                          : "$2", "memory");
     }
-    func_002B39C0(sizeof(*buf));
+    op_spr_free(sizeof(*buf));
 }
 
 
@@ -2651,7 +2651,7 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
             if (ev->b5B != 0) {
                 w->cp.flags |= 0x20;
             }
-            func_00282128(&w->cp, w->p60, &pos, &dir);
+            KeThCp_AddBp(&w->cp, w->p60, &pos, &dir);
         }
         w->h70[0] += ev->h10[0];
         w->h70[1] += ev->h10[1];
@@ -2720,7 +2720,7 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
 }
 
 
-void func_002839F8(char *base, u8 *ev, T6_PrEnt *ctx)
+void pppKeThDraw(char *base, u8 *ev, T6_PrEnt *ctx)
 {
     KeThCp *cp = SLOT_WORK(KeThCp, base, ctx, 0);
     float col[4];
@@ -2749,7 +2749,7 @@ void func_002839F8(char *base, u8 *ev, T6_PrEnt *ctx)
     col[1] = ppvMng->scale[1] * inv;
     col[2] = ppvMng->scale[2] * inv;
     col[3] = ppvMng->scale[3] * inv;
-    func_00282358(cp, D_006A3AB0, sc, (u8 *)cp + 0x10, &D_006A3BCC, a5, a6, col);
+    KeThCp_Draw(cp, D_006A3AB0, sc, (u8 *)cp + 0x10, &D_006A3BCC, a5, a6, col);
 }
 
 void func_00283B00(ScriptWork *base, T6_PrEnt *ctx)
@@ -2816,11 +2816,11 @@ void func_00283BA0(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
         }
     }
     if (D_006A3BC4 == 0) {
-        func_00282798(w, &base->position.vector);
+        KeVu0CopyVecXYZ(w, &base->position.vector);
     }
 }
 
-void func_00283C50(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeThResCon(ScriptWork *base, T6_PrEnt *ctx) {
     WkwCw1C *w = SLOT_WORK(WkwCw1C, base, ctx, 0);
 
     w->w1C = 0;
@@ -2836,151 +2836,151 @@ void func_00283C70(ScriptWork *base, T6_PrEnt *ctx)
 }
 
 void func_00283C98(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 3);
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 3);
 }
 
-void func_00283CB8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 8);
+void pppKeThRes8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 8);
 }
 
-void func_00283CD8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 8);
+void pppKeThRes8x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 8);
 }
 
-void func_00283CF8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 128, 8);
+void pppKeThRes8x128Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 128, 8);
 }
 
-void func_00283D18(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 16);
+void pppKeThRes16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 16);
 }
 
-void func_00283D38(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 16);
+void pppKeThRes16x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 16);
 }
 
-void func_00283D58(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 64, 16);
+void pppKeThRes16x64Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 64, 16);
 }
 
-void func_00283D78(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 24);
+void pppKeThRes24Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 24);
 }
 
-void func_00283D98(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 24);
+void pppKeThRes24x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 24);
 }
 
-void func_00283DB8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 32);
+void pppKeThRes32Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 32);
 }
 
-void func_00283DD8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 32);
+void pppKeThRes32x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 32);
 }
 
-void func_00283DF8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 32, 32);
+void pppKeThRes32x32Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 32, 32);
 }
 
-void func_00283E18(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 40);
+void pppKeThRes40Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 40);
 }
 
-void func_00283E38(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 40);
+void pppKeThRes40x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 40);
 }
 
-void func_00283E58(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 48);
+void pppKeThRes48Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 48);
 }
 
-void func_00283E78(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 48);
+void pppKeThRes48x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 48);
 }
 
-void func_00283E98(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 64);
+void pppKeThRes64Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 64);
 }
 
-void func_00283EB8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 64);
+void pppKeThRes64x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 64);
 }
 
-void func_00283ED8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 16, 64);
+void pppKeThRes64x16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 16, 64);
 }
 
-void func_00283EF8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 128);
+void pppKeThRes128Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 128);
 }
 
-void func_00283F18(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 128);
+void pppKeThRes128x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 128);
 }
 
-void func_00283F38(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 128);
+void pppKeThRes128x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 128);
 }
 
-void func_00283F58(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 1, 255);
+void pppKeThRes255Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 255);
 }
 
-void func_00283F78(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 4, 255);
+void pppKeThRes255x4Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 4, 255);
 }
 
-void func_00283F98(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 16);
+void pppKeThRes16x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 16);
 }
 
-void func_00283FB8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 16, 16);
+void pppKeThRes16x16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 16, 16);
 }
 
-void func_00283FD8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 24, 16);
+void pppKeThRes16x24Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 24, 16);
 }
 
-void func_00283FF8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 24);
+void pppKeThRes24x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 24);
 }
 
-void func_00284018(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 16, 24);
+void pppKeThRes24x16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 16, 24);
 }
 
-void func_00284038(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 32);
+void pppKeThRes32x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 32);
 }
 
-void func_00284058(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 16, 32);
+void pppKeThRes32x16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 16, 32);
 }
 
-void func_00284078(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 24, 32);
+void pppKeThRes32x24Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 24, 32);
 }
 
-void func_00284098(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 40);
+void pppKeThRes40x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 40);
 }
 
-void func_002840B8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 16, 40);
+void pppKeThRes40x16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 16, 40);
 }
 
-void func_002840D8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 48);
+void pppKeThRes48x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 48);
 }
 
-void func_002840F8(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 16, 48);
+void pppKeThRes48x16Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 16, 48);
 }
 
-void func_00284118(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00282060(SLOT_WORK(Pool, base, ctx, 0), 8, 64);
+void pppKeThRes64x8Con(ScriptWork *base, T6_PrEnt *ctx) {
+    KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 64);
 }
 
 void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
@@ -3008,7 +3008,7 @@ void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
                 T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->tailPosition);
                 ScriptWork *m;
                 if (e != 0) {
-                    m = func_00267320(ppvMng, e);
+                    m = pppCreatePObject(ppvMng, e);
                     if (m == 0) {
                         return;
                     }
@@ -3016,7 +3016,7 @@ void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
                 } else {
                     m = 0;
                 }
-                func_00282798(SCRIPT_WORK_FIELD(m, &ev->tailPosition), o->v[o->tailIdx].pos);
+                KeVu0CopyVecXYZ(SCRIPT_WORK_FIELD(m, &ev->tailPosition), o->v[o->tailIdx].pos);
             }
             o = o->next;
         }
@@ -3026,7 +3026,7 @@ void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
                 T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->tailPosition);
                 ScriptWork *m;
                 if (e != 0) {
-                    m = func_00267320(ppvMng, e);
+                    m = pppCreatePObject(ppvMng, e);
                     if (m == 0) {
                         return;
                     }
@@ -3034,7 +3034,7 @@ void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
                 } else {
                     m = 0;
                 }
-                func_00282798(SCRIPT_WORK_FIELD(m, &ev->tailPosition), o->v[o->tailIdx].pos);
+                KeVu0CopyVecXYZ(SCRIPT_WORK_FIELD(m, &ev->tailPosition), o->v[o->tailIdx].pos);
             }
             o = o->next;
         }
@@ -3179,7 +3179,7 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
         if (e == 0) {
             m = 0;
         } else {
-            m = func_00267320(ppvMng, e);
+            m = pppCreatePObject(ppvMng, e);
             if (m == 0) {
                 return;
             }
@@ -3199,7 +3199,7 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
             v.z = vp->z;
         }
         func_002DCE08(&v, mat, &v);
-        func_00282810(direction, &v, &base->position.vector);
+        KeVu0SubVecXYZ(direction, &v, &base->position.vector);
         if (randomOrder != 0) {
             idx = func_00282628() % positionGroup->n;
         } else {
@@ -3227,7 +3227,7 @@ static inline void spawnPointDirection(ScriptWork *base, const ParticleDirection
     if (e == 0) {
         *out = 0;
     } else {
-        m = func_00267320(ppvMng, e);
+        m = pppCreatePObject(ppvMng, e);
         *out = m;
         if (m == 0) {
             return;
@@ -3241,11 +3241,11 @@ static inline void spawnPointDirection(ScriptWork *base, const ParticleDirection
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->direction);
     func_002DCE08(&v, base->m10, &v);
-    func_00282798(at, &v);
+    KeVu0CopyVecXYZ(at, &v);
     func_002DD038(&v, &v, &base->position.vector);
     func_002DCEC8(&v, &v);
     func_002DD068(&v, &v, ev->scale);
-    func_00282798(dir, &v);
+    KeVu0CopyVecXYZ(dir, &v);
 }
 
 void func_00284938(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
@@ -3283,7 +3283,7 @@ void func_00284B38(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     if (e == 0) {
         *out = 0;
     } else {
-        m = func_00267320(ppvMng, e);
+        m = pppCreatePObject(ppvMng, e);
         *out = m;
         if (m == 0) {
             return;
@@ -3297,10 +3297,10 @@ void func_00284B38(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->orientation);
     func_002DCE08(&v, base->m10, &v);
-    func_00282798(at, &v);
+    KeVu0CopyVecXYZ(at, &v);
     func_002DD038(&v, &v, &base->position.vector);
     func_002DCEC8(&v, &v);
-    func_00282798(dir, &v);
+    KeVu0CopyVecXYZ(dir, &v);
 }
 
 int func_00284C50(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
@@ -3334,7 +3334,7 @@ void func_00284D28(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     if (e == 0) {
         *out = 0;
     } else {
-        m = func_00267320(ppvMng, e);
+        m = pppCreatePObject(ppvMng, e);
         *out = m;
         if (m == 0) {
             return;
@@ -3349,12 +3349,12 @@ void func_00284D28(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     dir = SCRIPT_WORK_FIELD(*out, &ev->direction);
     norm = SCRIPT_WORK_FIELD(*out, &ev->normal);
     func_002DCE08(&v, base->m10, &v);
-    func_00282798(at, &v);
+    KeVu0CopyVecXYZ(at, &v);
     func_002DD038(&v, &v, &base->position.vector);
     func_002DCEC8(&v, &v);
-    func_00282798(norm, &v);
+    KeVu0CopyVecXYZ(norm, &v);
     func_002DD068(&v, &v, ev->scale);
-    func_00282798(dir, &v);
+    KeVu0CopyVecXYZ(dir, &v);
 }
 
 void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx)
@@ -3421,7 +3421,7 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
             if (e == 0) {
                 m = 0;
             } else {
-                m = func_00267320(ppvMng, e);
+                m = pppCreatePObject(ppvMng, e);
                 if (m == 0) {
                     return;
                 }
@@ -3437,12 +3437,12 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
             v.z = vp->z;
             v.w = 1.0f;
             func_002DCE08(&v, base->m10, &v);
-            func_00282798(at, &v);
+            KeVu0CopyVecXYZ(at, &v);
             func_002DD038(&v, &v, &base->position.vector);
             func_002DCEC8(&v, &v);
-            func_00282798(norm, &v);
+            KeVu0CopyVecXYZ(norm, &v);
             func_002DD068(&v, &v, ev->scale);
-            func_00282798(dir, &v);
+            KeVu0CopyVecXYZ(dir, &v);
             if (mode != 0) {
                 idx = func_00282628() % ent->n;
             } else {
@@ -3524,7 +3524,7 @@ void func_00285540(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     if (e == 0) {
         *out = 0;
     } else {
-        m = func_00267320(ppvMng, e);
+        m = pppCreatePObject(ppvMng, e);
         *out = m;
         if (m == 0) {
             return;
@@ -3536,7 +3536,7 @@ void func_00285540(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     v.z = point->z;
     v.w = 1.0f;
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
-    func_00282798(at, &v);
+    KeVu0CopyVecXYZ(at, &v);
     vy = v.y;
     rot = SCRIPT_WORK_FIELD(*out, &ev->orientation);
     vx = v.x;
@@ -3548,7 +3548,7 @@ void func_00285540(ScriptWork *base, const ParticlePointEvent *event, const T6_L
         __asm__ volatile(".set noat; lui $1, %%hi(D_005743F8); ld %0, %%lo(D_005743F8)($1); .set at" : "=r"(d));
         rot[2] = func_002EC2A0(func_002EBF18(x, d));
     }
-    v.x = func_00282A58(vy * vy + vx * vx);
+    v.x = KeVu0Sqrt(vy * vy + vx * vx);
     v.y = -v.z;
     if (func_002853C0(&v, &ang) != 0) {
         double x = func_002ED038(ang * 32768.0f);

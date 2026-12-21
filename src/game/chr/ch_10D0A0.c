@@ -35,7 +35,7 @@ int func_0010D048(void)
     return 0;
 }
 
-s32 func_0010D0A0(ChrTextureUpload *tbl, int cnt, int base, int idx)
+s32 Ch_TextureSetBase(ChrTextureUpload *tbl, int cnt, int base, int idx)
 {
     int i;
 
@@ -110,7 +110,7 @@ u16 Ch_TextureGetImageBase(Chr *o, s32 i) {
     return e[i].tbp;
 }
 
-u16 func_0010D2F0(Chr *o, s32 i) {
+u16 Ch_TextureGetClutBase(Chr *o, s32 i) {
     ChrTextureUpload *e = o->clutUploads;
     if (o->clutCount < i) {
         return 0;
@@ -118,7 +118,7 @@ u16 func_0010D2F0(Chr *o, s32 i) {
     return e[i].tbp;
 }
 
-s32 func_0010D320(Chr *o, s32 i) {
+s32 Ch_TextureGetImageAddr(Chr *o, s32 i) {
     ChrTextureUpload *e = o->imageUploads;
     if (o->imageCount < i) {
         return 0;
@@ -126,7 +126,7 @@ s32 func_0010D320(Chr *o, s32 i) {
     return e[i].data;
 }
 
-s32 func_0010D350(Chr *o, s32 i) {
+s32 Ch_TextureGetClutAddr(Chr *o, s32 i) {
     ChrTextureUpload *e = o->clutUploads;
     if (o->clutCount < i) {
         return 0;
@@ -136,22 +136,22 @@ s32 func_0010D350(Chr *o, s32 i) {
 
 s32 Ch_TextureSetImageBase(Chr *chr, s32 v, s32 w)
 {
-    return func_0010D0A0(chr->imageUploads, chr->imageCount, w, v);
+    return Ch_TextureSetBase(chr->imageUploads, chr->imageCount, w, v);
 }
 
 s32 Ch_TextureSetClutBase(Chr *chr, s32 v, s32 w)
 {
-    return func_0010D0A0(chr->clutUploads, chr->clutCount, w, v);
+    return Ch_TextureSetBase(chr->clutUploads, chr->clutCount, w, v);
 }
 
 extern DmaChannel *D_00307F4C; /* DMA channel handle passed to sceDmaSend */
-void func_0010D3D0(Chr *chr) {
+void Ch_TextureLoadAnim(Chr *chr) {
     u64 sp[0xA00 / 8];
     u64 *temp_2;
 
     if (chr->textureAnim != 0) {
         if (D_0057EAE8 != 0) {
-            temp_2 = chr_texanim_draw(chr->textureAnimSlot, sp, func_0010D320(chr, 0));
+            temp_2 = chr_texanim_draw(chr->textureAnimSlot, sp, Ch_TextureGetImageAddr(chr, 0));
             if (temp_2 != sp) {
                 temp_2[1] = 0;
                 temp_2[0] = 0x70000000;
@@ -170,7 +170,7 @@ void func_0010D3D0(Chr *chr) {
 void Ch_TextureLoadImage(Chr *chr, int v)
 {
     ch_TextureLoad(chr->imageUploads, chr->imageCount, v);
-    func_0010D3D0(chr);
+    Ch_TextureLoadAnim(chr);
 }
 
 void func_0010D4D8(Chr *chr, int v)
@@ -179,7 +179,7 @@ void func_0010D4D8(Chr *chr, int v)
 }
 
 Cmd16 *Sg_GsGet(void);
-void func_0011E3C8(void);
+void Sg_GsInc(void);
 void Sg_GsZBUF(int zmsk);
 void Sg_GsXYZF2L(int x, int y, int z);
 
@@ -199,13 +199,13 @@ void Sg_GsClear(int fbp, int fbw, int h, int rgba)
     p++;
     p->q.raw = ((s64)(fbw - 1) << 16) | ((s64)(h - 1) << 48);
     p->id.d = 0x40;
-    func_0011E3C8();
-    func_0011E3C8();
-    func_0011E3C8();
-    func_0011DF70(0, 0, 0, 0, 0, 0, 0, 0);
+    Sg_GsInc();
+    Sg_GsInc();
+    Sg_GsInc();
+    Sg_GsTEST(0, 0, 0, 0, 0, 0, 0, 0);
     Sg_GsZBUF(1);
     Sg_GsPRIM(6);
-    func_0011D998(rgba & 0xFF, (rgba >> 8) & 0xFF, (rgba >> 16) & 0xFF, (rgba >> 24) & 0xFF);
+    Sg_GsRGBAQ(rgba & 0xFF, (rgba >> 8) & 0xFF, (rgba >> 16) & 0xFF, (rgba >> 24) & 0xFF);
     Sg_GsXYZF2L(0, 0, 0);
     Sg_GsXYZF2L(fbw << 4, h << 4, 0);
     Sg_GsZBUF(0);
@@ -214,13 +214,13 @@ void Sg_GsClear(int fbp, int fbw, int h, int rgba)
 
 extern void *D_00303704;
 /* DEBT(CAST) */ /* DEBT(GOTO) */
-int func_0010D648(u8 *chr)
+int Ch_IsShadowHidden(u8 *chr)
 {
     u8 *p;
     void *ptr;
     s8 c;
 
-    p = (u8 *)func_00124828();
+    p = (u8 *)TkGetSaveEventAddress();
     ptr = p + 0xD2;
     D_00303704 = ptr;
     *(void **)0x00100000 = ptr;

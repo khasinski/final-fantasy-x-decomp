@@ -27,7 +27,7 @@ int Native_0099_SetPosOnSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float v[4];
     float f = AtelPopStackInteger(a, ctx);
 
-    func_0013D928(v, AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)), f);
+    Atel_CalcSpline(v, AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)), f);
     AtelSetPos3d(a, 0, v[0], v[1], v[2]);
     return 1;
 }
@@ -149,6 +149,6 @@ int func_0012BB78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     /* DEBT(CAST): keep each resolved address in its original operand register. */
     r = (int)AtelGetRealVarAdrs(a, r);
     q = (int)AtelGetRealVarAdrs(a, q);
-    func_001495A8(v, (float *)r, (float *)q, AtelGetRealVarAdrs(a, p));
+    Script_GetWorkerPos(v, (float *)r, (float *)q, AtelGetRealVarAdrs(a, p));
     return 0;
 }

@@ -1,12 +1,12 @@
 /* tu_023 0x116cb8-0x117d38: medium; ~Ch (config/tu_map.tsv) */
-#define func_00117700 _hdr_func_00117700
+#define Ch_TextureSendSpecular _hdr_Ch_TextureSendSpecular
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_fx_slot.h"
 #include "ffx/chr_gs_packet.h"
-#undef func_00117700
+#undef Ch_TextureSendSpecular
 
 
 void Ch_TexDataMapping(ChrParamSub *s)
@@ -85,7 +85,7 @@ void func_00116EB0(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw
     p->trxdiraddr = 0x53;
 }
 
-void func_001170A8(ChrTextureImage *h, ChrTextureUpload *t)
+void Ch_TextureSetImage(ChrTextureImage *h, ChrTextureUpload *t)
 {
     t->tbw = h->w >> 6;
     t->data = h->data;
@@ -93,7 +93,7 @@ void func_001170A8(ChrTextureImage *h, ChrTextureUpload *t)
     func_00116EB0(&t->pk, t->tbw, h->psm, h->x, h->y, h->w, h->h);
 }
 
-void func_001170E8(ChrPaletteSource *in, ChrTextureUpload *t)
+void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t)
 {
     int rrh;
 
@@ -109,7 +109,7 @@ void func_001170E8(ChrPaletteSource *in, ChrTextureUpload *t)
     func_00116EB0(&t->pk, 1, 0, 0, 0, 16, rrh);
 }
 
-void func_00117140(const ChrTextureLink *src, ChrTextureInfo *dst)
+void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
 {
     s32 th = 0;
     s32 tw = 0;
@@ -195,18 +195,18 @@ void Ch_TextureReMapping(Chr *chr)
     chr->textureLinkCount = ntex;
     n = 0;
     for (i = 0; i < s->paletteCount; i++) {
-        func_001170E8(&s->palettes[i], D_0057F6B4 + i);
+        Ch_TextureSetClut(&s->palettes[i], D_0057F6B4 + i);
         n += D_0057F6B4[i].blocks;
     }
     chr->clutBlocks = n;
     n = 0;
     for (i = 0; i < s->imageCount; i++) {
-        func_001170A8(&s->images[i], (ChrTextureUpload *)D_0057F6B0 + i);
+        Ch_TextureSetImage(&s->images[i], (ChrTextureUpload *)D_0057F6B0 + i);
         n += ((ChrTextureUpload *)D_0057F6B0)[i].blocks;
     }
     chr->imageBlocks = n;
     for (i = 0; i < s->linkCount; i++) {
-        func_00117140(&s->links[i], (ChrTextureInfo *)work + i);
+        Ch_TextureSetRegs(&s->links[i], (ChrTextureInfo *)work + i);
     }
     if (chr->clutEnabled) {
         Ch_ClutEnable(chr, 1);
@@ -269,14 +269,14 @@ extern ChrParamSub *D_00307EA8;
 extern ChrTextureUpload D_0057F6D0;
 extern ChrTextureUpload D_0057F740;
 
-void func_00117608(void)
+void Ch_TextureSpecInitAll(void)
 {
     ChrParamSub *s = D_00307EA8;
 
     Ch_TexDataMapping(s);
-    func_001170E8(s->palettes, &D_0057F740);
-    func_001170A8(s->images, &D_0057F6D0);
-    func_00117140(s->links, &D_0057F7B0);
+    Ch_TextureSetClut(s->palettes, &D_0057F740);
+    Ch_TextureSetImage(s->images, &D_0057F6D0);
+    Ch_TextureSetRegs(s->links, &D_0057F7B0);
     D_0057F6D0.tbp = 0x2EA0;
     D_0057F740.tbp = 0x2EF8;
     Sg_GsloadSetBase(&D_0057F6D0);
@@ -285,7 +285,7 @@ void func_00117608(void)
     D_0057F7B0.tex0.bits.CBP = D_0057F740.tbp;
 }
 
-ChrTextureInfo *func_001176F0(void)
+ChrTextureInfo *Sg_TextureGetSpecular(void)
 {
     return &D_0057F7B0;
 }
@@ -305,7 +305,7 @@ typedef union {
     s16 h[8];
 } Pkt16;
 
-Pkt16 *func_00117700(Pkt16 *pkt)
+Pkt16 *Ch_TextureSendSpecular(Pkt16 *pkt)
 {
     ChrTextureUpload *t;
     s32 d;
@@ -353,7 +353,7 @@ void Ch_TextureSetup(Chr *chr)
     {
         work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), 6, D_005699E8, 0x170);
         func_002EF0D0(work, 0, Sg_MemGetSize(work));
-        func_0011BB08(work, D_005699F0, -1);
+        Sg_MemSetStr(work, D_005699F0, -1);
         chr->work6E8 = work;
         Ch_TextureReMapping(chr);
         if (chr->textureAnim != 0)
@@ -445,13 +445,13 @@ void Ch_ClutCreate(Chr *chr)
         func_0011C348(0x40);
         chr->cluts = user_malloc(off, 6, D_005699E8, 0x1CA);
         func_002F0008(name, D_005699F8, (char *)chr->w04);
-        func_0011BB08(chr->cluts, (u8 *)name, -1);
+        Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);
         Ch_ClutEnable(chr, 1);
     }
 }
 
-s16 func_00117BB8(Chr *chr)
+s16 Ch_ClutGetNb(Chr *chr)
 {
     return chr->clutCount;
 }
@@ -474,7 +474,7 @@ u8 *Ch_ClutGetPtr(Chr *chr, s32 i)
     return tbl[i].copy;
 }
 
-void *func_00117C18(Chr *chr, s32 i)
+void *Ch_ClutGetOrgPtr(Chr *chr, s32 i)
 {
     ChrClut *tbl = chr->cluts;
 
@@ -487,12 +487,12 @@ void *func_00117C18(Chr *chr, s32 i)
 void rcefChgChrClut(Chr *chr)
 {
     int i, j;
-    int n = func_00117BB8(chr);
+    int n = Ch_ClutGetNb(chr);
 
     for (i = 0; i < n; i++) {
         int size = Ch_ClutGetSize(chr, i);
         u8 *dst = Ch_ClutGetPtr(chr, i);
-        u8 *src = func_00117C18(chr, i);
+        u8 *src = Ch_ClutGetOrgPtr(chr, i);
 
         for (j = 0; j < size; j++) {
             int v = (src[0] + src[1] + src[2]) / 3;

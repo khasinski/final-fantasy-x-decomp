@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-u8 *func_00205AA0(int i);
+u8 *TOGetTableKind2Data(int i);
 
 int func_0012A0B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p = AtelPopStackInteger(a, ctx);
@@ -40,7 +40,7 @@ int func_0012A1B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 extern int AtelSetUpMesWin(AtelMessageWindow *, int);
 extern void _w238_TOInitMessageWindow(int) __asm__("TOInitMessageWindow");
-extern void func_00209760(int, u8, u8, u8, u8);
+extern void TOSetWindowRGBA(int, u8, u8, u8, u8);
 extern void _w238_func_0020AEB8(int, int, u32) __asm__("func_0020AEB8");
 extern void func_0020B478(int, int, int, int);
 extern void TOSetMessageWindowPositionRect(int, int, int, int, int, int);
@@ -74,7 +74,7 @@ int func_0012A238(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     al = w >> 24;
     has40 = flags & 0x40;
     _w238_TOInitMessageWindow(id);
-    func_00209760(id, b, g, r, al);
+    TOSetWindowRGBA(id, b, g, r, al);
     _w238_func_0020AEB8(id, e->mode, e->messageType | e->extraTypeFlags);
     if (has40) {
         func_0020B478(id, e->initialDigit, e->cancelDigit, e->initialValue);
@@ -165,10 +165,10 @@ int func_0012A5D8(Actor *a, AtelOpState *op)
 
     switch (kind) {
     case 2:
-        if (TOGetMessageStatus(id) == 3 && func_00205DB8(id) == kind) {
-            u8 *p = func_00205AA0(id);
+        if (TOGetMessageStatus(id) == 3 && TOGetTableKind(id) == kind) {
+            u8 *p = TOGetTableKind2Data(id);
 
-            if (func_00205A68(id) > 0) {
+            if (TOGetTableKind2Byte7(id) > 0) {
                 h = *p;
             }
             op->message.selection = h;
@@ -384,7 +384,7 @@ int Native_008a_GetMapCameraId(void) {
 
 int func_0012AE38(Actor *a)
 {
-    int v = func_00143ED8(a, -1);
+    int v = Script_LineActorSide(a, -1);
     int r;
 
     if (v >= 0) {
@@ -397,7 +397,7 @@ int func_0012AE38(Actor *a)
 int func_0012AE80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int id = AtelPopStackInteger(a, ctx);
-    int r = func_00143ED8(a, id);
+    int r = Script_LineActorSide(a, id);
 
     if (r < 0) {
         ActorState *st = AtelGetPosWorkAdrs(a);

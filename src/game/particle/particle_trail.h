@@ -48,7 +48,7 @@ static inline void particleTrailRecord(ScriptWork *base, T6_PrEnt *ctx)
             w->cur = w->count;
         }
         w->cur--;
-        func_00282798(&w->points[w->cur], &base->position.vector);
+        KeVu0CopyVecXYZ(&w->points[w->cur], &base->position.vector);
     }
 }
 

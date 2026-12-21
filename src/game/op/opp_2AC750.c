@@ -28,9 +28,9 @@ s32 Sg_GetCurExecFrames(void);
                      : "r"(d_), "r"(s_) \
                      : "$2", "$3", "$4", "$5", "memory")
 
-void func_002AC750(u16 id)
+void opp_main(u16 id)
 {
-    ScriptThread *th = func_002B3888(0x400);
+    ScriptThread *th = op_spr_alloc(0x400);
     OpusPool *r;
     /* DEBT(REG): Keep the slot base live across callbacks. */
     register ScriptSub *base __asm__("$21");
@@ -102,15 +102,15 @@ void func_002AC750(u16 id)
             i = seq[(s16)n];
         } while (i >= 0);
     }
-    func_002B39C0(0x400);
+    op_spr_free(0x400);
 }
 
 
 void func_002B52C0(void *a, void *b, void *c);
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
 float MsGetChrGround(int id);
-void func_002B5880(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
-void func_002B56D8(void *a, void *b, void *c);
+void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
+void op_mul_m(void *a, void *b, void *c);
 void func_002B5978(float *dst, const Vec4 *src, float scale);
 
 /* one float of the sub, clamped to 0..255 and stored as a byte (alpha); a plain block, not do/while(0): a loop end
@@ -191,7 +191,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
     {
         void *l = opus_local_get(thread, sub);
         __asm__("" :  : "r"(l)); /* DEBT(ORDER): Prepare the local transform before the destination vector. */
-        func_002B5880((Vec4 *)thread->m80[3], l, (Vec4 *)thread->m40);
+        op_apply_m_w1((Vec4 *)thread->m80[3], l, (Vec4 *)thread->m40);
     }
     __asm__(""); /* DEBT(ORDER): Finish the transform before preparing the projection matrix. */
     p = (u8 *)thread->mC0;
@@ -208,7 +208,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
     {
         u8 *a2 = m80b;
         __asm__("" : "+r"(a2)); /* DEBT(ORDER): Set the third matrix argument before the other two. */
-        func_002B56D8(p, m2C0, a2);
+        op_mul_m(p, m2C0, a2);
     }
     {
         r3 = (u32)b->packetCursor;
@@ -224,7 +224,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
             op_m_copy(p, a1);
         }
         thread->scratch.matrix[3][2] += (float)sub->data.draw.params.half[1] * 0.0625f;
-        func_002B56D8(p, m2C0, p);
+        op_mul_m(p, m2C0, p);
     } else {
         dst->secondMatrix = 0;
     }
@@ -359,7 +359,7 @@ typedef struct {
 /* DEBT(ORDER): empty asm statement, a scheduling barrier */
 #define ACD_SEQ() __asm__("")
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, explicit nop padding. */
-void func_002ACD20(ScriptThread *th_, OpusPool *b_)
+void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
 {
     AcdSpill sp;
     register ScriptThread *th __asm__("$17") = th_; /* DEBT(REG): Keep the thread in s1 across matrix and draw calls. */
@@ -567,11 +567,11 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
         n0 = (s32)th->scratch.bytes;
         m2C0 = (u8 *)th->m2C0;
         op_unit_m_scale((u8 *)n0, w->scale * 0.000244140625f);
-        func_002B5880((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
+        op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
         {
             u8 *m80a = (u8 *)th;
             m80a += 0x80;
-            func_002B56D8(m80a, m2C0, (u8 *)n0); /* keep th->m80 un-CSE'd; direct th->m80 spills to 32(sp) (208B -> 224B frame) */
+            op_mul_m(m80a, m2C0, (u8 *)n0); /* keep th->m80 un-CSE'd; direct th->m80 spills to 32(sp) (208B -> 224B frame) */
         }
         {
             a0 = (u32)n0;
@@ -590,7 +590,7 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
                     f1v = th->scratch.matrix[3][2];
                     f2 = (float)h;
                     th->scratch.matrix[3][2] = f1v + f2 * f0;
-                    func_002B56D8((u8 *)a0, (u8 *)a1, a2m);
+                    op_mul_m((u8 *)a0, (u8 *)a1, a2m);
                 }
             } else {
                 th->result.shape.secondMatrix = 0;
@@ -1011,17 +1011,17 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
             m100 = th->scratch.bytes;
             n0 = (s32)th->m2C0;
             op_unit_m_scale(m100, w->scale * 0.000244140625f);
-            func_002B5880((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
+            op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
             {
                 u8 *m80a = (u8 *)th;
                 m80a += 0x80;
-                func_002B56D8(m80a, (u8 *)n0, m100);
+                op_mul_m(m80a, (u8 *)n0, m100);
             }
             if (sub->data.draw.params.half[1] != 0) {
                 th->result.shape.secondMatrix = m100;
                 lim = (float)sub->data.draw.params.half[1];
                 th->scratch.matrix[3][2] += lim * 0.0625f;
-                func_002B56D8(m100, (u8 *)n0, m100);
+                op_mul_m(m100, (u8 *)n0, m100);
             } else {
                 th->result.shape.secondMatrix = 0;
             }
@@ -1166,7 +1166,7 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     {
         void *l = opus_local_get(th, sub);
         m40 = (Vec4 *)th->m40;
-        func_002B5880((Vec4 *)th->m80[3], l, m40);
+        op_apply_m_w1((Vec4 *)th->m80[3], l, m40);
     }
     q = *(u_long128 *)th->m80[3];
     w->pos[3] = one;
@@ -1175,9 +1175,9 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     func_002B52C0(th, th, sub->params[0].xyz);
     MMI_SQ_ZERO(0x40, th);
     th->m40[0][2] = sub->params[1].w * k;
-    func_002B5880(m40, &th->result.vectors[0], m40);
+    op_apply_m_w1(m40, &th->result.vectors[0], m40);
     MMI_SQ_ZERO(0xB0, th);
-    func_002B5880(&th->result.vectors[0], m80, m40);
+    op_apply_m_w1(&th->result.vectors[0], m80, m40);
     {
         u8 *v0p;
         u64 v0q;
@@ -1500,8 +1500,8 @@ dispatch:
         break;
     case 4:
         chr = owu_chr_hd[r->characterId];
-        func_00107428(chr, (s32)e->finishArgs[0], 0, (Vec4 *)th->mC0[0]);
-        func_00107428(chr, (s32)e->finishArgs[1], 0, (Vec4 *)th->mC0[1]);
+        Ch_ElemGetPos(chr, (s32)e->finishArgs[0], 0, (Vec4 *)th->mC0[0]);
+        Ch_ElemGetPos(chr, (s32)e->finishArgs[1], 0, (Vec4 *)th->mC0[1]);
         {
             t0 = 0x70000000;
             __asm__("" :  : "r"(t0)); /* DEBT(FAKE): Preserve the unused constant load before the VU interpolation. */
@@ -1530,12 +1530,12 @@ dispatch:
             m140 = (Vec4 *)(th->scratch.bytes + 0x40);
             mC0 = (Vec4 *)th->mC0[0];
             chr = owu_chr_hd[t0];
-            len = func_00110AF0(chr);
+            len = Ch_GetDataScale(chr);
             opus_chara_root_m_get(m100, chr);
             opus_get_bone_matrix(m140, chr, (s32)e->finishArgs[0]);
-            func_002B56D8(m100, m100, m140);
+            op_mul_m(m100, m100, m140);
             func_002B5978((float *)mC0, mC0, 10.0f / len);
-            func_002B5880(mC0, m100, mC0);
+            op_apply_m_w1(mC0, m100, mC0);
             __asm__ volatile("lqc2 $vf16, 0xC0(%0)" : : "r"(th) : "memory");
         }
         break;
@@ -1714,7 +1714,7 @@ u8 *func_002AE228(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return pc + p->arg;
 }
 
-u8 *func_002AE238(ScriptThread *o, OpusPool *b, u8 *p, AnimWork *w)
+u8 *opp_anmm_wait_random(ScriptThread *o, OpusPool *b, u8 *p, AnimWork *w)
 {
     register int v __asm__("$8") = o->flags >> 8; /* DEBT(REG): pass the opcode parameter to vf30 through t0. */
     register int out __asm__("$9"); /* DEBT(REG): receive the converted result in t1. */

@@ -1,13 +1,13 @@
 /* tu_016 0x110910-0x110cd8: low; ~Ch (config/tu_map.tsv) */
-#define func_001109F0 _hdr_func_001109F0
+#define Ch_AllSetThicknessEvent _hdr_Ch_AllSetThicknessEvent
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
-#undef func_001109F0
+#undef Ch_AllSetThicknessEvent
 
-float func_00110910(Chr *chr)
+float Ch_GetThickness(Chr *chr)
 {
     return chr->param->f1C;
 }
@@ -24,12 +24,12 @@ float Ch_SetThickness(Chr *chr, float v)
     return old;
 }
 
-float func_00110950(Chr *chr)
+float Ch_GetThicknessBtlCam(Chr *chr)
 {
     return chr->f4F8;
 }
 
-void func_00110958(Chr *chr, float v)
+void Ch_SetThicknessBtlCam(Chr *chr, float v)
 {
     if (v < 0.0f) {
         chr->f4F8 = chr->param->f24;
@@ -38,12 +38,12 @@ void func_00110958(Chr *chr, float v)
     }
 }
 
-float func_00110980(Chr *chr)
+float Ch_GetCamHeight(Chr *chr)
 {
     return chr->f500;
 }
 
-void func_00110988(Chr *chr, float v)
+void Ch_SetCamHeight(Chr *chr, float v)
 {
     if (v < 0.0f) {
         chr->f500 = chr->param->f2C;
@@ -57,7 +57,7 @@ float Ch_GetFixHeight(Chr *chr)
     return chr->f4FC;
 }
 
-void func_001109B8(Chr *chr, float v)
+void Ch_SetFixHeight(Chr *chr, float v)
 {
     if (v < 0.0f) {
         chr->f4FC = chr->param->f28;
@@ -66,12 +66,12 @@ void func_001109B8(Chr *chr, float v)
     }
 }
 
-float func_001109E0(Chr *chr)
+float Ch_GetThicknessBtl(Chr *chr)
 {
     return chr->param->f20;
 }
 
-void func_001109F0(float fparg0) {
+void Ch_AllSetThicknessEvent(float fparg0) {
     Chr *var_16;
 
     var_16 = D_00300664;
@@ -105,7 +105,7 @@ void Ch_MotionSetNextHokan(Chr *chr, s32 v)
     }
 }
 
-float func_00110AF0(Chr *chr)
+float Ch_GetDataScale(Chr *chr)
 {
     return chr->param->f30;
 }
@@ -115,7 +115,7 @@ void Ch_SetHideCalc(Chr *chr, int v)
     chr->b18D = v;
 }
 
-s32 func_00110B08(Chr *chr)
+s32 Ch_GetHideCalc(Chr *chr)
 {
     s32 r = 0;
 
@@ -130,7 +130,7 @@ void Ch_SetBattleChrNum(Chr *chr, s32 v)
     chr->w198 = v;
 }
 
-s16 func_00110B58(Chr *chr)
+s16 Ch_IdGetPNum(Chr *chr)
 {
     return chr->u828.s.h82E;
 }
@@ -145,7 +145,7 @@ s32 func_00110B70(Chr *chr)
     return chr->textureAnimSlot;
 }
 
-s32 func_00110B78(Chr *chr)
+s32 Ch_EffectGetEffectLevel(Chr *chr)
 {
     return chr->w404;
 }
@@ -155,7 +155,7 @@ void Ch_EffectSetEffectLevel(Chr *chr, s32 v)
     chr->w404 = v;
 }
 
-s32 func_00110B88(Chr *chr)
+s32 Ch_GetOverlapHit(Chr *chr)
 {
     return FLAGS_BIT(chr, 30);
 }
@@ -177,12 +177,12 @@ s8 Ch_ModelGetHide(Chr *chr, s32 i)
     return chr->ents[i].b18;
 }
 
-s32 func_00110C00(Chr *chr, s32 i)
+s32 Ch_ModelGetNromPtr(Chr *chr, s32 i)
 {
     return (s32)chr->ents[i].normals;
 }
 
-s32 func_00110C18(Chr *chr, s32 i)
+s32 Ch_ModelGetVtexPtr(Chr *chr, s32 i)
 {
     return (s32)chr->ents[i].positions;
 }
@@ -197,7 +197,7 @@ void func_00110C48(Chr *chr, float v)
     chr->f528 = v;
 }
 
-void func_00110C50(Chr *chr, s32 v)
+void Ch_SetChocobo(Chr *chr, s32 v)
 {
     FLAGS_SET(chr, 34, v);
 }

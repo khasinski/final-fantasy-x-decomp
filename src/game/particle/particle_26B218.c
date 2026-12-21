@@ -59,7 +59,7 @@ void func_0026B338(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
         if (e == 0) {
             m = 0;
         } else {
-            m = func_00267320(ppvMng, e);
+            m = pppCreatePObject(ppvMng, e);
             if (m == 0) {
                 return;
             }
@@ -143,7 +143,7 @@ void func_0026B678(ScriptWork *base, EvPointSpawn *ev, const T6_LtPt *point)
         if (entry == 0) {
             child = 0;
         } else {
-            child = func_00267320(ppvMng, entry);
+            child = pppCreatePObject(ppvMng, entry);
             if (child == 0) {
                 return;
             }
@@ -216,7 +216,7 @@ void func_0026B968(ScriptWork *base, EvPointSpawn *ev, u16 pointIndex)
         if (e == 0) {
             m = 0;
         } else {
-            m = func_00267320(ppvMng, e);
+            m = pppCreatePObject(ppvMng, e);
             if (m == 0) {
                 return;
             }
@@ -338,7 +338,7 @@ void func_0026BD98(ScriptWork *base, T6_PrEnt *ctx) {
     PointMorphWork *w = SLOT_WORK(PointMorphWork, base, ctx, 0);
 
     if (w->points != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->points);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->points);
         w->points = 0;
     }
 }

@@ -14,7 +14,7 @@ void TkMenuCtrlHelp(Task *o)
 {
     s32 *state = &o->control.step;
 
-    func_00220318();
+    TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
     switch (o->control.step) {
@@ -52,7 +52,7 @@ void func_00250DF8(void) {
     func_0020EC88();
 }
 
-void func_00250E78(void)
+void HddMenuEnter(void)
 {
     D_0069BEF0 = 0;
     D_0069BEF4 = 0;
@@ -65,7 +65,7 @@ void func_00250EA8(Task *t, int v) {
     t->control.step = 0;
 }
 
-void func_00250EC8(void)
+void HddMenuFunc(void)
 {
     D_0030E07C();
 }

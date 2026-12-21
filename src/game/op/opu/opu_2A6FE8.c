@@ -65,7 +65,7 @@ void *Ch_ModelGetBaseMatrix(Chr *chr, s32 i, void *dst);
 void func_002A7420(Chr *chr, MdcHdr *model);
 void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work);
 
-void func_002A7140(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_mimic, void *work)
+void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_mimic, void *work)
 {
     MdcHdr *hdr = buffer;
     MdcModelEntry *e;
@@ -113,12 +113,12 @@ void func_002A7140(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_mimic, 
     }
 }
 
-void func_002A72F8(void *buffer, Chr *chr, s32 mode, void *work) {
-    func_002A7140(buffer, chr, mode, 0, 1, work);
+void op_mdc_all_make(void *buffer, Chr *chr, s32 mode, void *work) {
+    op_mdc_all_make_main(buffer, chr, mode, 0, 1, work);
 }
 
-void func_002A7308(void *buffer, Chr *chr, s32 mode, void *work) {
-    func_002A7140(buffer, chr, mode, 1, 1, work);
+void op_mdc_all_make_delhide(void *buffer, Chr *chr, s32 mode, void *work) {
+    op_mdc_all_make_main(buffer, chr, mode, 1, 1, work);
 }
 
 u8 *func_002A7318(const MdcHdr *model, s32 index) {
@@ -204,8 +204,8 @@ void func_002A74A8(void)
             int j;
             for (j = 0; j < model->count; j++, entry++) {
                 OmdH *packet = mdcModel(entry);
-                packet->va = func_00110C18(chr, entry->model_idx) - (s32)packet;
-                packet->na = func_00110C00(chr, entry->model_idx) - (s32)packet;
+                packet->va = Ch_ModelGetVtexPtr(chr, entry->model_idx) - (s32)packet;
+                packet->na = Ch_ModelGetNromPtr(chr, entry->model_idx) - (s32)packet;
                 entry->mat = Ch_ModelGetBaseMatrix(chr, entry->model_idx, 0);
             }
         }
@@ -252,7 +252,7 @@ int func_002A7620(int id, int seq, int flag)
         }
         if (id < 0x20) {
             func_00120108(D_005756C0, id, seq);
-            ret = ((int (*)(int, int))func_001CE050)(id, seq);
+            ret = ((int (*)(int, int))MsEffectSetMotion)(id, seq);
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else if (chr != 0) {
             func_00120108(D_005756F0, chr, seq);
@@ -305,7 +305,7 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
         MdcTriangleGroup *h;
         MdcTriangle *t;
 
-        func_002B56D8(mtx, m, ent->mat);
+        op_mul_m(mtx, m, ent->mat);
         __asm__ volatile("lqc2     $vf16, 0x0(%0)\n"
                          "lqc2     $vf17, 0x10(%0)\n"
                          "lqc2     $vf18, 0x20(%0)\n"
@@ -439,16 +439,16 @@ void opus_mdc_break_make_VitaSafe(MdcHdr *mdc, MdcBreakWork *out, MdcBreakParams
                     j++;
                     t++;
                     a = prm->radialSpeed;
-                    e->radialSpeed = (a + func_002B3DB0(prm->radialSpeedRange)) * 0.00390625f;
+                    e->radialSpeed = (a + op_random(prm->radialSpeedRange)) * 0.00390625f;
                     a = prm->radialAccel;
-                    e->radialAccel = (a + func_002B3DB0(prm->radialAccelRange)) * 0.00390625f;
+                    e->radialAccel = (a + op_random(prm->radialAccelRange)) * 0.00390625f;
                     a = prm->verticalSpeed;
-                    e->verticalSpeed = (a + func_002B3DB0(prm->verticalSpeedRange)) * 0.00390625f;
+                    e->verticalSpeed = (a + op_random(prm->verticalSpeedRange)) * 0.00390625f;
                     a = prm->verticalAccel;
-                    e->verticalAccel = (a + func_002B3DB0(prm->verticalAccelRange)) * 0.00390625f;
-                    e->spin[0] = func_002B3DB0(prm->spinRange[0]);
-                    e->spin[1] = func_002B3DB0(prm->spinRange[1]);
-                    e->spin[2] = func_002B3DB0(prm->spinRange[2]);
+                    e->verticalAccel = (a + op_random(prm->verticalAccelRange)) * 0.00390625f;
+                    e->spin[0] = op_random(prm->spinRange[0]);
+                    e->spin[1] = op_random(prm->spinRange[1]);
+                    e->spin[2] = op_random(prm->spinRange[2]);
                     e->framesLeft = prm->lifetime + func_002B3D68(prm->lifetimeRange) + 0x10;
                     e->tex0[0] = h->tex0[0];
                     e->tex0[1] = h->tex0[1];
@@ -509,8 +509,8 @@ typedef struct {
 
 #include "opu_mdc_break_vu0.h"
 
-void *func_002B3888(int size);
-void func_002B39C0(int size);
+void *op_spr_alloc(int size);
+void op_spr_free(int size);
 void op_unit_m(void *m);
 void func_002B5348(void *dst, void *src, void *rot, void *pos);
 
@@ -522,7 +522,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
     int i;
     MdcBreakPiece *e;
 
-    spr = func_002B3888(sizeof(*spr));
+    spr = op_spr_alloc(sizeof(*spr));
     ctx = &spr->context;
     if (paused == 0) {
         alive = 0;
@@ -586,7 +586,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
 
         spr->pieceTag.ul64[0] = 0xA02DC00000008001ULL;
         spr->pieceTag.ul64[1] = 0x0000412412412EULL;
-        func_002B56D8(ctx->viewLocal, camera, local);
+        op_mul_m(ctx->viewLocal, camera, local);
         op_unit_m(unitMtx);
 
         OP_MDC_BREAK_INIT_VU0(&D_004F43A0, ctx);
@@ -614,7 +614,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
                 e->verticalSpeed = -e->verticalSpeed;
             }
             func_002B5348(ctx->viewPiece, unitMtx, e->rotation, e->centroid);
-            func_002B56D8(ctx->viewPiece, ctx->viewLocal, ctx->viewPiece);
+            op_mul_m(ctx->viewPiece, ctx->viewLocal, ctx->viewPiece);
             OP_MDC_BREAK_DRAW_PIECE(e, ctx, spr);
         }
         D_006F2E60.submittedTriangles += ctx->processed;
@@ -622,10 +622,10 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
     }
 
     func_002DA610(0, 0);
-    func_002B39C0(sizeof(*spr));
+    op_spr_free(sizeof(*spr));
 }
 
-void func_002A8460(OpWeaponTrail *l, int history, int subdivisions, int segments);
+void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segments);
 int MsDetachWeapon(int a, int b);
 
 /* The second bone matrix spans the regular m80 and mC0 scratch slots. */
@@ -636,7 +636,7 @@ typedef struct {
     float second[4][4];
 } OpTrailTransforms;
 
-u16 *func_002A81D0(ScriptThread *th, u16 *pc)
+u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -654,7 +654,7 @@ u16 *func_002A81D0(ScriptThread *th, u16 *pc)
         pc += 4;
         p = op_malloc(th->pool.heap, sz);
         sub->work.trail = p;
-        func_002A8460(p, 8, 16, sub->data.shadow.count);
+        opus_mdc_rec_init(p, 8, 16, sub->data.shadow.count);
         opus_draw_on(&th->pool.slots, th->slotIndex);
         break;
     }
@@ -671,8 +671,8 @@ u16 *func_002A81D0(ScriptThread *th, u16 *pc)
                 Ch_GetRootGlobalMatrix(c, matrices->root);
                 opus_get_bone_matrix(matrices->first, c, sub->data.shadow.firstBone);
                 opus_get_bone_matrix(matrices->second, c, sub->data.shadow.secondBone);
-                func_002B56D8(matrices->first, matrices->root, matrices->first);
-                func_002B56D8(matrices->second, matrices->root, matrices->second);
+                op_mul_m(matrices->first, matrices->root, matrices->first);
+                op_mul_m(matrices->second, matrices->root, matrices->second);
                 op_2point_shadow(sub->work.trail, matrices->first[3], matrices->second[3]);
             }
         }
@@ -727,7 +727,7 @@ u16 *func_002A81D0(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void func_002A8460(OpWeaponTrail *l, int history, int subdivisions, int segments)
+void opus_mdc_rec_init(OpWeaponTrail *l, int history, int subdivisions, int segments)
 {
     l->sampleCount = 0;
     l->historyCapacity = history;
@@ -785,7 +785,7 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
     e->first[3] = 1.0f;
     if (n0 != 0) {
         int size = n2 * sizeof(OpTrailPair);
-        u_long128 *buf = (u_long128 *)func_002B3888(size);
+        u_long128 *buf = (u_long128 *)op_spr_alloc(size);
         int n;
         float *tbl;
         int k;
@@ -979,7 +979,7 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
                 }
             }
         }
-        func_002B39C0(size);
+        op_spr_free(size);
     }
     s->sampleCount++;
     if (((s16)s->sampleCount) >= 0x1000) {
@@ -990,7 +990,7 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
 #undef OP_COPY_TRAIL_EDGE
 
 void op_unit_m(void *m);
-void func_002B58B0(void *dst, void *mat, void *src);
+void op_rtp_w1(void *dst, void *mat, void *src);
 void func_002B2AD8(void *pkt, s32 qwc, s32 pri, s32 flag);
 extern float D_004F3FD0[4][4];
 extern float D_004F4010[4][4];
@@ -1112,7 +1112,7 @@ u8 *func_002A88F8(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1, s
         a -= da;
 
         xyz = pair->xyz0;
-        func_002B58B0(xyz, mat, vsrc);
+        op_rtp_w1(xyz, mat, vsrc);
         {
             register u32 *p0 __asm__("$4") = xyz; /* DEBT(REG): keep the projected position in a0 for clipping. */
             __asm__("" : "+r"(p0)); /* DEBT(ORDER): use the projected position after matrix conversion. */
@@ -1137,7 +1137,7 @@ u8 *func_002A88F8(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1, s
         }
 
         xyz = pair->xyz1;
-        func_002B58B0(xyz, mat, vsrc + 0x10);
+        op_rtp_w1(xyz, mat, vsrc + 0x10);
         if ((s32)xyz[3] >= 2) {
             u32 x = xyz[0];
             u32 y = xyz[1];
@@ -1186,7 +1186,7 @@ typedef struct {
     s16 effect;
 } OpuVibrationCommand;
 
-u16 *func_002A8D08(ScriptThread *th, u16 *pc)
+u16 *opu_se(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u8 resourceIndex = sub->resourceIndex;
@@ -1270,7 +1270,7 @@ u16 *func_002A8D08(ScriptThread *th, u16 *pc)
         case 0xC000:
             i = SndGetNowPlayMusic();
             if (i >= 0) {
-                func_002D85F0(i, cmd->first.musicVolume, 0);
+                SndMusicVolumeTranslate(i, cmd->first.musicVolume, 0);
             }
             pc += 2;
             break;
@@ -1286,8 +1286,8 @@ u16 *opu_vibration(ScriptThread *th, u16 *pc)
 
     if (((s16)th->flags & 0xF000) == 0) {
         bank = op_oef2_a_get(th->pool.resources[sub->resourceIndex].effect, 5, cmd->bankIndex);
-        func_0014D468(7);
-        func_0014D3F0(7, cmd->effect, bank);
+        TkStopVibrate(7);
+        TkSetVibrateStream(7, cmd->effect, bank);
         pc = (u16 *)(cmd + 1);
     }
     return pc;
@@ -1349,15 +1349,15 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         op_et_weapon_effect_on(sub->characterId, sub->pos, th);
         break;
     case 4:
-        func_002992B8(chr, pc[2]);
+        op_et_bindeff_send_signal(chr, pc[2]);
         pc += 3;
         break;
     case 5:
-        func_002994B8(chr);
+        op_et_bindeff_draw_on(chr);
         pc += 2;
         break;
     case 6:
-        func_002994D8(chr);
+        op_et_bindeff_draw_off(chr);
         pc += 2;
         break;
     case 7:
@@ -1369,11 +1369,11 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 9:
-        func_002985C0(chr);
+        op_et_draw_flags_save(chr);
         pc += 2;
         break;
     case 10:
-        func_002985E0(chr);
+        op_et_draw_flags_restore(chr);
         pc += 2;
         break;
     case 11:
@@ -1414,7 +1414,7 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
     case 17:
         mask = 0x800;
 check_status:
-        if (func_00110758(chr) != 0) {
+        if (Ch_GetHide(chr) != 0) {
             pc = opusJumpAt(pc, 2);
         } else {
             a1 = opus_get_chr_status_index(chr, 0, 0);
@@ -1498,8 +1498,8 @@ u16 *opu_mdmap(ScriptThread *th, u16 *pc)
         pc += 1;
         op_unit_m_scale(th->m80, sub->params[0].w * (1.0f / 1024));
         func_002B5348(th->m80, th->m80, sub->params[0].xyz, sub->pos);
-        func_002B56D8(th->m80, opus_local_get(th, sub), th->m80);
-        func_002B56D8(th->mC0, th->m2C0, th->m80);
+        op_mul_m(th->m80, opus_local_get(th, sub), th->m80);
+        op_mul_m(th->mC0, th->m2C0, th->m80);
         op_md_draw_map_test((OmdH *)0x6800000, th->mC0, (void *)0x1F00000);
         break;
     case 0x2000:
@@ -1525,9 +1525,9 @@ typedef struct EncGrid {
 } EncGrid;
 
 void func_002A9960(EncGrid *grid);
-void func_002A9A70(ScriptThread *th, ScriptSub *sub, EncGrid *grid);
+void opus_encount0_draw(ScriptThread *th, ScriptSub *sub, EncGrid *grid);
 void op_ota_encount1_draw(void *work, void *slot);
-int func_001AE5D8(void);
+int MsBattleStartReady(void);
 /* Commands 8 and 10/11 each occupy five halfwords. The lighting
  * argument displacement is in bytes from the start of the command. */
 typedef struct EncModelInitCommand {
@@ -1574,7 +1574,7 @@ typedef struct EncModels {
     EncModel entries[0];
 } EncModels;
 
-int func_002AA6C8(Oef2Hdr *res, int start, int n);
+int opus_encount4_size_get(Oef2Hdr *res, int start, int n);
 void opus_encount4_init(EncModels *p, Oef2Hdr *res, OpusPool *p324, ScriptSub *sub, EncModelInitCommand *pc);
 int opus_encount4_calc(EncModels *p, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no, s16 *pc);
 void func_002AAF30(void *models, void *command);
@@ -1623,8 +1623,8 @@ typedef struct EncRayPacket {
     EncRayPair rays[ENC_RAYS];
 } EncRayPacket;
 
-void func_002AB3F8(EncRayWork *a0, float *a1);
-void func_002AB678(ScriptThread *th, ScriptSub *sub, EncRayWork *work, float *pos, EncRayPacket *pkt);
+void opus_encount5_make(EncRayWork *a0, float *a1);
+void opus_encount5_draw(ScriptThread *th, ScriptSub *sub, EncRayWork *work, float *pos, EncRayPacket *pkt);
 
 typedef struct EncSurfaceCommand {
     s16 opcode, operation;
@@ -1672,7 +1672,7 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         break;
     }
     case 1:
-        func_002A9A70(th, sub, sub->work.grid);
+        opus_encount0_draw(th, sub, sub->work.grid);
         pc += 2;
         break;
     case 2: {
@@ -1696,18 +1696,18 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
                       sub->params[1].xyz[0] + 2048.0f,
                       sub->params[1].xyz[1] + 2048.0f,
                       1.0f, 16777215.0f, 1.0f, 65536.0f);
-        func_002B2E10(op_ota_encount1_draw, p, (void *)(s32)th->slotIndex, 1);
+        op_func_after_ot3d_set(op_ota_encount1_draw, p, (void *)(s32)th->slotIndex, 1);
         break;
     }
     case 4:
-        if (func_001AE5D8() != 0) {
+        if (MsBattleStartReady() != 0) {
             pc += 2;
         } else {
             th->yieldTicks = 1;
         }
         break;
     case 8: {
-        EncModels *p = op_malloc(th->pool.heap, func_002AA6C8(res, pc[2], pc[3]));
+        EncModels *p = op_malloc(th->pool.heap, opus_encount4_size_get(res, pc[2], pc[3]));
         EncModelInitCommand *old_pc = (EncModelInitCommand *)pc;
         OpusPool *p324;
         __asm__(""); /* DEBT(ORDER): preserve the command start before advancing past the operands */
@@ -1732,9 +1732,9 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         void *m = opus_local_get(th, sub);
         op_m_copy(p->local, m);
         if (mode == 10) {
-            func_002B2E50(func_002AAF30, p, pc, 1);
+            op_func_final_set(func_002AAF30, p, pc, 1);
         } else {
-            func_002B2E50(func_002AB178, p, pc, 1);
+            op_func_final_set(func_002AB178, p, pc, 1);
         }
         pc += 5;
         break;
@@ -1743,14 +1743,14 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         MMI_SQ_ZERO(0, th);
         th->result.words[0] = 0;
         th->result.words[1] = 0;
-        func_002AB3F8((EncRayWork *)ENC_RAY_ADDRESS, th->result.values[0]);
+        opus_encount5_make((EncRayWork *)ENC_RAY_ADDRESS, th->result.values[0]);
         pc += 1;
         break;
     case 13:
         MMI_SQ_ZERO(0, th);
         th->result.vectors[0].x = 2048.0f;
         th->result.vectors[0].y = 2048.0f;
-        func_002AB678(th, sub, (EncRayWork *)ENC_RAY_ADDRESS, sub->pos, th->pool.slots.workBuffer);
+        opus_encount5_draw(th, sub, (EncRayWork *)ENC_RAY_ADDRESS, sub->pos, th->pool.slots.workBuffer);
         pc += 1;
         break;
     }
@@ -1805,7 +1805,7 @@ void func_002A9960(EncGrid *grid)
     }
 }
 
-void func_002A9A70(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg)
+void opus_encount0_draw(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg)
 {
     ScriptThread *th = th_arg;
     ScriptSub *sub = sub_arg;
@@ -1892,8 +1892,8 @@ void func_002A9A70(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg)
         }
 
         func_002B5348(th->m80, m40, p->rotation, th);
-        func_002B56D8(th->m80, opus_local_get(th_arg, sub_arg), th->m80);
-        func_002B56D8(mC0, th->m2C0, th->m80);
+        op_mul_m(th->m80, opus_local_get(th_arg, sub_arg), th->m80);
+        op_mul_m(mC0, th->m2C0, th->m80);
         {
             u8 *packet;
             OmdH *mdl;
@@ -1906,8 +1906,8 @@ void func_002A9A70(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg)
     }
 }
 
-void *func_002B3888(int);
-void func_002B39C0(int);
+void *op_spr_alloc(int);
+void op_spr_free(int);
 enum {
     ENC_SECTORS = 16,
     ENC_SEGMENTS = 24,
@@ -1932,7 +1932,7 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
     EncWork *w = (EncWork *)arg0;
     Oef2TextureCopy buf;
     EncSurface *surface;
-    register ScriptThread *mem __asm__("$19") = func_002B3888(0x400); /* DEBT(REG): retain the temporary thread in s3 across setup calls */
+    register ScriptThread *mem __asm__("$19") = op_spr_alloc(0x400); /* DEBT(REG): retain the temporary thread in s3 across setup calls */
     register EncSurfaceCommand *command __asm__("$22") = w->command; /* DEBT(REG): keep the command stream in s6 across resource lookup */
     OpMdDrawReq *request = &mem->scratch.draw;
     ScriptSub *source = w->sub;
@@ -1941,7 +1941,7 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
     void *projected = mem->mC0;
     register ScriptSub *target __asm__("$16") = w->target; /* DEBT(REG): preserve the target script in s0 across resource lookup */
 
-    func_002D07A0(w->resource, command->texture, &buf);
+    op_oef2_tex0_get(w->resource, command->texture, &buf);
     surface = pool->slots.workBuffer;
     {
         ScriptSub *_a1 = target;
@@ -1981,11 +1981,11 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
         request->lightLevel = (s32)f4C;
     }
     op_m_copy(scaleMatrix, w->scale);
-    func_002B56D8(projected, w->local, scaleMatrix);
-    func_002B56D8(projected, w->projection, projected);
+    op_mul_m(projected, w->local, scaleMatrix);
+    op_mul_m(projected, w->projection, projected);
     func_002B2730(0);
     op1_md_draw(&surface->model, request);
-    func_002B39C0(0x400);
+    op_spr_free(0x400);
 }
 
 /* func_002A9F10 (tier-1 VU0: one vsqrt sequence).
@@ -2210,8 +2210,8 @@ void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurfa
             acc += f8;
         }
     }
-    func_002B56D8(mtx, local, scale);
-    func_002B56D8(mtx, projection, mtx);
+    op_mul_m(mtx, local, scale);
+    op_mul_m(mtx, projection, mtx);
     {
         float k;
         float nacc;
@@ -2219,23 +2219,23 @@ void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurfa
         float sy, sx;
         MMI_SQ_ZERO(0, vec);
         k = 0.0001220703125f;
-        func_002B58B0(scr, mtx, vec);
+        op_rtp_w1(scr, mtx, vec);
         nacc = -acc;
         vec[0] = acc;
         cx = (float)(scr[0] - 0x7000) * k;
         cy = (float)(scr[1] - 0x7300) * k;
-        func_002B58B0(scr, mtx, vec);
+        op_rtp_w1(scr, mtx, vec);
         vec[0] = nacc;
         x2 = (float)(scr[0] - 0x7000) * k;
-        func_002B58B0(scr, mtx, vec);
+        op_rtp_w1(scr, mtx, vec);
         x1 = (float)(scr[0] - 0x7000) * k;
         MMI_SQ_ZERO(0, vec);
         vec[1] = acc;
-        func_002B58B0(scr, mtx, vec);
+        op_rtp_w1(scr, mtx, vec);
         x2 = x2 - cx;
         vec[1] = nacc;
         y1 = (float)(scr[1] - 0x7300) * k;
-        func_002B58B0(scr, mtx, vec);
+        op_rtp_w1(scr, mtx, vec);
         y2 = (float)(scr[1] - 0x7300) * k;
         if (x2 < 0.0f) {
             x2 = 0.0f - x2;
@@ -2381,7 +2381,7 @@ void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurfa
 
 
 
-int func_002AA6C8(Oef2Hdr *res, int start, int n)
+int opus_encount4_size_get(Oef2Hdr *res, int start, int n)
 {
     int total = 0;
     int i;
@@ -2661,19 +2661,19 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
                         case 2:
                             p->flags |= ENC_MODEL_MOVING;
                             p->acceleration.x = -48.0f;
-                            p->acceleration.x += func_002B3DB0(16.0f);
+                            p->acceleration.x += op_random(16.0f);
                             p->velocity.y = -512.0f;
-                            p->velocity.y += func_002B3DB0(128.0f);
-                            p->velocity.z = func_002B3DB0(64.0f);
+                            p->velocity.y += op_random(128.0f);
+                            p->velocity.z = op_random(64.0f);
                             break;
                         case 1:
                         case 3:
                             p->flags |= ENC_MODEL_MOVING;
                             p->acceleration.x = 48.0f;
-                            p->acceleration.x += func_002B3DB0(16.0f);
+                            p->acceleration.x += op_random(16.0f);
                             p->velocity.y = -512.0f;
-                            p->velocity.y += func_002B3DB0(128.0f);
-                            p->velocity.z = func_002B3DB0(64.0f);
+                            p->velocity.y += op_random(128.0f);
+                            p->velocity.z = op_random(64.0f);
                             break;
                         }
                     }
@@ -2737,7 +2737,7 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
     return ret;
 }
 
-void func_002A4A38(void *);
+void opus_view_screen_matrix(void *);
 void op_unit_m_scale2(void *, void *);
 
 void func_002AAF30(void *models, void *command)
@@ -2768,7 +2768,7 @@ void func_002AAF30(void *models, void *command)
 
     __asm__("" : "+r"(i)); /* DEBT(ORDER): initialize the loop index before resolving the script slot */
     no = opus_no_get(pool, source, pc->slot);
-    func_002A4A38(camera);
+    opus_view_screen_matrix(camera);
 
     workBuffer = pool->slots.workBuffer;
     drawId = &no->data.draw.mode.drawId;
@@ -2803,8 +2803,8 @@ void func_002AAF30(void *models, void *command)
                     scale[2] = sc;
                     op_unit_m_scale2(localMatrix, scale);
                     func_002B5348(localMatrix, localMatrix, vec_rot, vec_pos);
-                    func_002B56D8(projectedMatrix, camera, group->local);
-                    func_002B56D8(projectedMatrix, projectedMatrix, localMatrix);
+                    op_mul_m(projectedMatrix, camera, group->local);
+                    op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                     ctx->geometry.vectors.points = p->vertices;
                     ctx->geometry.vectors.normals = p->normals;
                     op1_md_draw(p->model, ctx);
@@ -2845,7 +2845,7 @@ void func_002AB178(void *models, void *command)
     s16 *lightArgs;
 
     no = opus_no_get(pool, source, pc->slot);
-    func_002A4A38(camera);
+    opus_view_screen_matrix(camera);
 
     {
         drawId = &no->data.draw.mode.drawId;
@@ -2885,13 +2885,13 @@ void func_002AB178(void *models, void *command)
                     scale[2] = sc;
                     op_unit_m_scale2(localMatrix, scale);
                     func_002B5348(localMatrix, localMatrix, vec_rot, vec_pos);
-                    func_002B56D8(projectedMatrix, camera, group->local);
-                    func_002B56D8(projectedMatrix, projectedMatrix, localMatrix);
+                    op_mul_m(projectedMatrix, camera, group->local);
+                    op_mul_m(projectedMatrix, projectedMatrix, localMatrix);
                     {
                         float f = no->params[1].w * 16.0f;
                         ctx->geometry.vectors.points = p->vertices;
                         ctx->geometry.vectors.normals = p->normals;
-                        func_002CA930(p->model, ctx, tex, f);
+                        op_md_ref_nolight(p->model, ctx, tex, f);
                     }
                     n = group->count;
                 }
@@ -2902,9 +2902,9 @@ void func_002AB178(void *models, void *command)
     }
 }
 
-float func_002B3DF8(float a);
+float op_random_p(float a);
 
-void func_002AB3F8(EncRayWork *a0, float *a1)
+void opus_encount5_make(EncRayWork *a0, float *a1)
 {
     EncRay *v1 = a0->rays;
     EncRay *s0 = v1;
@@ -2956,13 +2956,13 @@ void func_002AB3F8(EncRayWork *a0, float *a1)
         s0->centerPhase = 0.0f;
         s0->centerStep = 0.0f;
         s0->edgePhase = 0.0f;
-        s0->edgeStep = func_002B3DF8(0.001f) + 0.002f;
+        s0->edgeStep = op_random_p(0.001f) + 0.002f;
     }
 }
 
 void FlushCache(int);
 
-void func_002AB678(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float *pos_arg, EncRayPacket *pkt)
+void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, float *pos_arg, EncRayPacket *pkt)
 {
     ScriptThread *th = th_arg;
     EncRay *p = work->rays;
@@ -3295,12 +3295,12 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
             buf = (void *)0x01E80000;
         }
         m->mdcBuf = buf;
-        func_002A7140(buf, chr, 2, 0, 0, th->pool.slots.workBuffer);
+        op_mdc_all_make_main(buf, chr, 2, 0, 0, th->pool.slots.workBuffer);
         op_mdc_mem_transfer_cue_free(chr);
         nb = Ch_GetNbModel(chr);
         for (i = 0; i < nb; i++) {
-            m->positionBases[i] = func_00110C18(chr, i);
-            m->normalBases[i] = func_00110C00(chr, i);
+            m->positionBases[i] = Ch_ModelGetVtexPtr(chr, i);
+            m->normalBases[i] = Ch_ModelGetNromPtr(chr, i);
         }
         p += 1;
         break;
@@ -3420,11 +3420,11 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
                 op_unit_m_scale(thread, partSub->params[0].w * c256);
             }
             func_002B5348(mC0, thread, m40, v50);
-            func_002B56D8(p->mat, m80, mC0);
+            op_mul_m(p->mat, m80, mC0);
             p++;
         } while (i < w->numParts);
     }
-    if (func_00110758(w->srcEntry->chr) != 0) {
+    if (Ch_GetHide(w->srcEntry->chr) != 0) {
         return;
     }
     if (Ch_DrawGetModelAlpha(chr, -1) <= 0.0f) {
@@ -3480,14 +3480,14 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
         OmdH *e = mdcModel(slot);
         slot++;
         {
-            s32 d = func_00110C18(chr2, k) - (s32)e;
+            s32 d = Ch_ModelGetVtexPtr(chr2, k) - (s32)e;
             int kk;
             __asm__(""); /* DEBT(ORDER): keep subu v0,v0,s0 ahead of move a1,s1 (scheduler otherwise hides v0 latency) */
             kk = k;
             e->va = d;
             k++;
             __asm__(""); /* DEBT(ORDER): store e->va before requesting normals */
-            e->na = func_00110C00(chr2, kk) - (s32)e;
+            e->na = Ch_ModelGetNromPtr(chr2, kk) - (s32)e;
         }
     }
     {
@@ -3540,9 +3540,9 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
                             __asm__("" : "+r"(sl)); /* DEBT(ORDER): keep sl in $s2 and prevent n coalescing into sl across matrix calls */
                         }
                     }
-                    func_002B56D8(a0v, rp, q);
-                    func_002B56D8(mC0, t280, mC0);
-                    func_002B56D8(mC0, t2C0, mC0);
+                    op_mul_m(a0v, rp, q);
+                    op_mul_m(mC0, t280, mC0);
+                    op_mul_m(mC0, t2C0, mC0);
                     func_002C9B78(mdcModel(sl), req);
                 }
             }

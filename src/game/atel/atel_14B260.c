@@ -52,30 +52,30 @@ void AtelStopSoundAll(void)
     for (i = 1; i < 0x78; i++) {
         SndSepStop(i | 0x80000000);
         if ((i & 0xF) == 0) {
-            func_002D3FF0(0);
+            TkSyncV(0);
             func_002D6630();
         }
     }
     SndMusicStop(-1);
     SndMusicClear(-1);
-    func_002D3FF0(0);
+    TkSyncV(0);
     func_002D6630();
     for (i = 0; i < 0x100; i++) {
         SndMusicStop(i);
         SndMusicClear(i);
         if ((i & 7) == 0) {
-            func_002D3FF0(0);
+            TkSyncV(0);
             func_002D6630();
         }
     }
-    func_002D3FF0(0);
+    TkSyncV(0);
     func_002D6630();
     SndMusicStop(-1);
     SndMusicClear(-1);
-    func_002D3FF0(0);
+    TkSyncV(0);
     func_002D6630();
     func_002D88D8();
-    func_002D3FF0(0);
+    TkSyncV(0);
     func_002D6630();
 }
 
@@ -172,10 +172,10 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
             result = func_001425E0(sender, receiver, 0, level, entry);
             break;
         case ATEL_REQUIRE_FREE_ENTRY:
-            result = func_00142688(sender, receiver, 0, level, entry);
+            result = AtelRegistSignalWithoutSameTag(sender, receiver, 0, level, entry);
             break;
         case ATEL_QUEUE_SIGNAL:
-            result = func_00142530(sender, receiver, 0, level, entry);
+            result = AtelRegistSignal(sender, receiver, 0, level, entry);
             break;
         }
     }
@@ -263,7 +263,7 @@ void func_0014B920(u32 opcode, Actor *a, AtelOpState *operand, ScriptCtx *ctx)
 
     floatResult = func_0014B8C0(opcode)->floatResult;
     if (floatResult != 0) {
-        func_0013CE10(a, ctx, floatResult(a, operand, ctx));
+        AtelPushStackFloat(a, ctx, floatResult(a, operand, ctx));
         return;
     }
     intResult = func_0014B8C0(opcode)->intResult;
@@ -307,7 +307,7 @@ void AtelSetUpCtrlWork(int id);
 void AtelInitSourceCodeDebugWork(int i, AtelDbgWork *dbg);
 void AtelInitActor(void);
 void AtelExecCtrlEvent(EvGameState *w);
-int func_00143DB8(ScrBlobQ *bin);
+int AtelRequestMapCamera(ScrBlobQ *bin);
 void AtelSetBattleSceneGroup(int i);
 extern char D_0056AFA8[];
 extern char D_0056AFB8[];
@@ -376,7 +376,7 @@ void AtelCharSetUp(ScrBlobQ *p)
         n = 0x24;
     }
     AtelPs2DebugString(D_0056AF98);
-    func_00103AA8(n);
+    Sg_EventjumpInit(n);
 }
 
 void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTextEntry *secondary, int e, AtelDbgWork *dbg, int g)
@@ -432,7 +432,7 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
     AtelPs2DebugString(D_0056AFA8);
     AtelCharSetUp(bin);
     AtelPs2DebugString(D_0056AFB8);
-    func_00143DB8(bin);
+    AtelRequestMapCamera(bin);
     AtelSetSaveDicIndex(0);
     AtelSetBattleSceneGroup(0);
     AtelInitActor();
@@ -458,7 +458,7 @@ char *func_0014BF70(Actor *actor, u32 off)
     return actor->localVars + off;
 }
 
-void func_00143CD8(int idx, char *work_ptr);
+void AtelSetMyWorkAdrs(int idx, char *work_ptr);
 int AtelGetMyWorkSize(int idx);
 int MsAtelChrInit(int ctrl_id);
 
@@ -522,7 +522,7 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
             info.index = j;
             info.hdr = idx_work;
             AtelInitBasicWork(&info, 0);
-            func_00143CD8(actorId, localVars);
+            AtelSetMyWorkAdrs(actorId, localVars);
             localVars += AtelGetMyWorkSize(actorId);
             actorId++;
         }

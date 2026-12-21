@@ -442,7 +442,7 @@ void func_01B05F78(register P5Args *a)
 {
     if (a->c->flags & 1) {
         func_00110718((s32)a->c->chr, 0);
-        func_00110540(a->c->chr, a->a[0].f, a->a[1].i);
+        Ch_SetTransparent(a->c->chr, a->a[0].f, a->a[1].i);
     } else {
         MsSetChrVisible(a->c->id, 1);
         MsSetChrTransparent(a->c->id, a->a[0].f, a->a[1].i);

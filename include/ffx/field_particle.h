@@ -34,13 +34,13 @@ typedef struct FieldParticleEntry {
 float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, int flag);
 float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *ox, float *oy, float *oz, int flag);
 
-extern void func_0019A910(FieldParticleEntry *e, void *sub);
+extern void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub);
 
 extern int D_0065FF44, D_0065FF68, D_0065FF6C;
 extern void MsBattleExe(int a, int b, int c, int d);
 extern int MsBtlReadSetScene(void);
-extern void func_001AF990(void);
-extern int func_001AF648(int a);
+extern void MsBtlScriptRecordShift(void);
+extern int Kernel_LoadTables(int a);
 extern int MsImportantRead(void);
 extern void MsWeaponNameRead(void);
 extern void eiAbmSetLang(void);
@@ -49,10 +49,10 @@ extern char D_0056E170[], D_0056E178[], D_0056E180[], D_0056E190[], D_0056E198[]
 extern int MsGetFileSize(int a, int b, int c);
 
 extern int func_001B69D0(int id, float *pos);
-extern float func_001B6AD0(int id, float f);
+extern float MsGetChrTargetDir(int id, float f);
 extern void MsGetChrPredictPos(int id, float *pos);
-extern void func_001AC3E8(float *dst, float *a, float *b);
-extern void func_001AC3D0(float *dst, float *a, float *b);
+extern void MsSubPoint(float *dst, float *a, float *b);
+extern void MsAddPoint(float *dst, float *a, float *b);
 
 typedef struct S2Ctx {
     u8 pad0[0x67F38];
@@ -62,19 +62,19 @@ typedef struct S2Ctx {
 
 extern u32 D_0030ECAC, D_0030ECB0, D_0030ECB4;
 extern int yiImage_GSmallocclut(int n);
-extern int func_0018AAC8(int mode);
+extern int yiClutAlloc_get256(int mode);
 struct R2Sys460;
 struct R2Quad;
-extern void func_0018B558(struct R2Sys460 *o, struct R2Quad *src, int idx);
-extern void func_0018B5A8(struct R2Sys460 *o, struct R2Quad *src, int idx, int sub);
+extern void yiClutAlloc_copy256(struct R2Sys460 *o, struct R2Quad *src, int idx);
+extern void yiClutAlloc_copy16(struct R2Sys460 *o, struct R2Quad *src, int idx, int sub);
 extern int sceGsSetDefLoadImage(void *buf, short h, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f);
 
-extern void func_001A2CC8(float *v);
-extern int func_001A3080(int a, int b);
-extern void func_001A2F00(int a, int b, float *c);
-extern void func_001A2FD8(int a, int b, float *c);
+extern void rcefScaleMatrix100(float *v);
+extern int rcefGetChrElemNo(int a, int b);
+extern void rcefGetChrPos(int a, int b, float *c);
+extern void rcefGetChrPosY0(int a, int b, float *c);
 
-extern float func_001AC348(float *a, float *b);
+extern float MsPointLen2D(float *a, float *b);
 extern void MsAtelRegistInit(void);extern char D_0056CDC8[], D_0056D820[];
 extern int func_001808E8(int h);
 extern int func_00180818(int h, char *buf, int size);
@@ -82,23 +82,23 @@ void rcbgSceneChkLayer(W3Pool *t);
 void rcbgSceneChkSortLayer(W3Pool *t);
 extern void func_0018F5E8(char *fmt, ...);extern void rcbgPreDummyInit(void);
 extern void rcbgFpSaveSub(void);
-extern void func_00194948(int a);
-extern int func_001AEBD8(void);
+extern void rcbgPreAddFp(int a);
+extern int MsBattleGetNum(void);
 extern void *rcefObjNew(void);
 extern void rcefObjInit(void *p);
-extern void func_001A1FF0(W3Task *t, W3Task *n);/* DEBT(CAST): the 32 twelve-byte command records at D_003172F0 + 0x15D0 (GameState.ent starts 8 bytes earlier) */
+extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);/* DEBT(CAST): the 32 twelve-byte command records at D_003172F0 + 0x15D0 (GameState.ent starts 8 bytes earlier) */
 typedef struct S2Cmd { u8 b0, b1, b2, b3, b4, pad5; u16 h6; int w8; } S2Cmd;
 #define S2_CMDQ ((S2Cmd *)((u8 *)&D_003172F0 + 0x15D0))
 extern void MsBtlReadCueManage(void);typedef struct S2RecTail { u8 pad0[0x5B0]; struct { u8 b0; u8 pad1[0x23]; } e[3]; } S2RecTail;
-extern void func_001B3160(int a, int b, int c, int d);extern char D_0056D810[], D_0056DB00[];
+extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char D_0056D810[], D_0056DB00[];
 extern float eff_sin_t[];
 extern void rcbgSceneInit(W3Pool *p);
 extern float D_00313910[16];
 
 extern void rcefObjCalcLocalMatrix(RcefObj *o);
-extern void func_001A0F58(RcefObj *o);
+extern void rcefObjCalcWorldMatrix(RcefObj *o);
 extern void rcefParProc(void *b);
-extern void func_001A17A0(void *b);
+extern void rcefAnimeProc(void *b);
 void rcefParInit(RcefPar *o);
 void rcefAnimeInit(RcefAnimation *o);
 void func_001A19F0(RcefDrawObj *o);
@@ -107,8 +107,8 @@ extern void func_001A1A00(void *b);
 extern void func_001A14C8(void *b);
 extern void func_001A1778(void *b);
 
-extern void func_0019A078(void *o, int a, int b, int c, int d, int e, int f, int g);
-extern void func_0019A100(void *o, short a, short b, short c, int d);
+extern void rcbgTrxSetRegs(void *o, int a, int b, int c, int d, int e, int f, int g);
+extern void rcbgTrxAllocEntries(void *o, short a, short b, short c, int d);
 typedef struct RcModelPartDesc {
     s32 type;
     s32 count;
@@ -196,30 +196,30 @@ typedef struct S2Vt {
 } S2Vt;
 extern void rcbgModelDelete(void *p);
 void func_001950B0(S2Vt *o, RcModelDesc *desc);
-void func_001956B0(S2Vt *model, s32 alpha);
+void rcbgModelSetAlpha(S2Vt *model, s32 alpha);
 void func_00195750(S2Vt *model);
 RcModelPartHdr *rcbgModelGetPrimHeader(S2Vt *model, int n);
-u8 *func_001958F0(S2Vt *model, int n);
+u8 *rcbgModelGetPrim(S2Vt *model, int n);
 void rcbgModelDraw(S2Vt *model);
 extern void rcbgModelInit(void *p);
 extern char D_0056E258[];
-extern float func_001AC2D0(float *v);
-extern void func_001ACB10(float *v, float f);
+extern float MsVectorLen(float *v);
+extern void MsMulVector(float *v, float f);
 extern char D_0056E430[], D_0056E440[];
 extern char D_0056D5F0[];
 extern s8 D_00317316;
 extern char D_00319438[], D_0056E048[], D_0056E078[];
 #define S2_PcFileTblSet(s, n) (((void (*)(char *, int))PcFileTblSet)((s), (n))) /* DEBT(CAST): C definition takes one int, the original callers pass a string and a count */
-extern void func_001A46E8(void *o);
+extern void rcfxParticleFiniForces(void *o);
 extern char D_0056DB70[], D_0056DE30[], D_0056DE40[];
-extern void func_0019A4E8(W3ImgPair *p);
-extern void func_0019A510(W3ImgPair *p);
-extern void func_0019A578(W3ImgPair *p);
+extern void rcbgTrxTexDelete(W3ImgPair *p);
+extern void rcbgTrxTexInit(W3ImgPair *p);
+extern void rcbgTrxTexFini(W3ImgPair *p);
 extern char D_0056DB98[], D_0056DBD0[];
 struct R2Vt2;
-extern void func_0019AD20(struct R2Vt2 *p);
-extern void func_0019B498(struct R2Vt2 *p);
-extern void func_0019B8F0(struct R2Vt2 *p);
+extern void rcbgFPm097Init(struct R2Vt2 *p);
+extern void rcbgFPm173Init(struct R2Vt2 *p);
+extern void rcbgFPm565Init(struct R2Vt2 *p);
 extern void func_0019ACF8(void *p);
 extern void func_0019B3F8(void *p);
 extern void func_0019B8C8(void *p);
@@ -231,12 +231,12 @@ extern char D_0056E370[], D_0056E378[];
 extern void MsBtlChrGetMem(void);
 extern void func_001B51A0(int id, int a);
 extern s8 graphicCharacterInstanceSetMeshSegmentAlpha(Chr *chr, s32 i, s32 v);
-extern int func_001B2330(int a, int b, int c, int v);
+extern int MsAtelSetHandlerByte(int a, int b, int c, int v);
 extern int MsAtelRegist(int a, const void *name, ScrBlobQ *script);
-extern void func_001B3388(void);
+extern void MsBtlListInit(void);
 extern u8 *AtelGetBattleIdAdrs(int id);
 extern int MsBindCamera(Actor *a, int kind, int i);
-extern void func_001B1700(int a);
+extern void MsAtelSetUp(int a);
 extern void MsAtelActorWorkInit(int a, int b, int c);
 extern int func_001B4350(int id, BtlChr *c, int flags);
 extern int Ch_DataReadSync(int h);

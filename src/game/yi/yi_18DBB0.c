@@ -22,12 +22,12 @@ int func_0018DC60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8028_BgSetScrBank(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C6A8(AtelPopStackFloat(a, ctx));
+    Yn_PreBgSetScrBank(AtelPopStackFloat(a, ctx));
     return 1;
 }
 
 float func_0018DCA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C6E0();
+    return Yn_SceneGetAC();
 }
 
 int func_0018DCC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -38,7 +38,7 @@ int func_0018DCC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n1 = AtelPopStackInteger(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C718(n0, f0, n1, f1);
+    Yn_SceneSetDC(n0, f0, n1, f1);
     return 1;
 }
 
@@ -48,12 +48,12 @@ int func_0018DD60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int func_0018DD80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C788();
+    YnMapChain_setBit0();
     return 1;
 }
 
 int func_0018DDA0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C7C8();
+    YnMapChain_clearBit0();
     return 1;
 }
 
@@ -62,12 +62,12 @@ int Native_802e_MapPartAnimRate(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C810(n0, n1);
+    Yn_MapPartAnimeSetRate(n0, n1);
     return 1;
 }
 
 int Native_802f_MapPartLastFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C878(AtelPopStackInteger(a, ctx));
+    Yn_MapPartAnimeSetLastFrame(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
@@ -76,19 +76,19 @@ int Native_8030_MapPartSetAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C1B0(n0, n1);
+    Yn_MapPartSetAlpha(n0, n1);
     return 1;
 }
 
 int Native_8031_MapPartGetAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C218(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGetAlpha(AtelPopStackInteger(a, ctx));
 }
 
 int Native_8032_GuideMapSetLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019CEC0(AtelPopStackFloat(a, ctx));
+    Yn_GuideMapSetLimit(AtelPopStackFloat(a, ctx));
     return 1;
 }
 
 float Native_8033_GuideMapGetLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019CEF0();
+    return Yn_GuideMapGetLimit();
 }

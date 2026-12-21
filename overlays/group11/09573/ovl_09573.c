@@ -92,7 +92,7 @@ void func_01B008A0(W3Task *t)
 {
     int caster = D_00313E48;
 
-    func_001B57F0(caster, 0);
+    MsSetChrVisibleAppear(caster, 0);
     func_001CE2F0(caster, 1);
     func_001A1D08(t, func_01B008F8);
 }

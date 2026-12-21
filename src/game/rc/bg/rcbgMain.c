@@ -7,15 +7,15 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 
-void func_001944C0(W3ImgPair *o, W3Reader *r) {
+void rcbgTrxTexLoad(W3ImgPair *o, W3Reader *r) {
     func_0019DE78(r, &o->width, 2);
     func_0019DE78(r, &o->height, 2);
-    func_0019D878(r, 12);
-    func_00194420(&o->image, r);
-    func_00194420(&o->palette, r);
+    rcdtParseAdvance(r, 12);
+    rcbgTrxLoad(&o->image, r);
+    rcbgTrxLoad(&o->palette, r);
 }
 
-void func_00194530(void) {
+void rcbgInit(void) {
     if (g_pMainWork != 0) {
         rcbgFini();
     }
@@ -39,7 +39,7 @@ void rcbgFini(void) {
             func_001910A8();
         }
         if (g_pMainWork->sub != 0) {
-            func_00195B40(g_pMainWork->sub);
+            rcbgGuideDelete(g_pMainWork->sub);
             g_pMainWork->sub = 0;
         }
         if (g_pMainWork->buf10 != 0) {
@@ -63,10 +63,10 @@ void rcbgFini(void) {
 
 void func_001946E0(void) {
     if (FFXIsDebug() && FFXIsPC()) {
-        func_001947E0();
+        Yn_BattleCaptureNum();
     }
     if (g_pMainWork->w08 == 0) {
-        func_00194830();
+        rcbgPreAddFpObjects();
     }
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
         func_00198F10();
@@ -88,11 +88,11 @@ void func_001947B0(void) {
     }
 }
 
-void func_001947E0(void) {
+void Yn_BattleCaptureNum(void) {
     int v;
 
     if (g_pMainWork->w0C == 0) {
-        v = func_001AEBD8();
+        v = MsBattleGetNum();
         if (v != 0) {
             g_pMainWork->w0C = v;
             g_pMainWork->w08 = 0;
@@ -100,19 +100,19 @@ void func_001947E0(void) {
     }
 }
 
-void func_00194830(void) {
+void rcbgPreAddFpObjects(void) {
     if (g_pMainWork == 0 || g_pMainWork->core == 0) {
         rcbgPreDummyInit();
     }
     if (FFXIsDebug() && FFXIsPC() && g_pMainWork->w08 == 0) {
         rcbgFpSaveSub();
     }
-    func_00194948(func_001948C0());
+    rcbgPreAddFp(rcbgPreGetMapNo());
     g_pMainWork->w08 = 1;
 }
 
-int func_001948C0(void) {
-    int v = func_001AEBD8();
+int rcbgPreGetMapNo(void) {
+    int v = MsBattleGetNum();
 
     if (v != 0) {
         switch (v) {
@@ -135,31 +135,31 @@ int func_001948C0(void) {
     return v;
 }
 
-void func_00194948(int id) {
+void rcbgPreAddFp(int id) {
     switch (id) {
     case 0x235:
     case 0x236:
-        func_001949E0(func_0019B888());
+        rcbgPreAddObject(rcbgFPm565New());
         break;
     case 0x61:
-        func_001949E0(func_0019ACB8());
+        rcbgPreAddObject(rcbgFPm097New());
         break;
     case 0xAD:
-        func_001949E0(rcbgFPm173New());
+        rcbgPreAddObject(rcbgFPm173New());
         break;
     }
 }
 
-void func_001949E0(void *a) {
+void rcbgPreAddObject(void *a) {
     if (G2_GetCore() == 0) {
         rcbgPreDummyInit();
     }
-    func_001991D8(G2_GetPool(), a);
+    rcbgSceneAddObject(G2_GetPool(), a);
 }
 
-extern int rcbgSceneAddObject(W3Pool *p, int a);
+extern int rcbgSceneCountObjects(W3Pool *p, int a);
 
-int func_00194A50(int a) {
+int Yn_SceneCountObjects(int a) {
     W3Core *c;
     int ret;
     W3Pool *p;
@@ -169,7 +169,7 @@ int func_00194A50(int a) {
     if (c != 0) {
         p = G2_GetPool();
         if (p != 0) {
-            ret = rcbgSceneAddObject(p, a);
+            ret = rcbgSceneCountObjects(p, a);
         }
     }
     return ret;
@@ -185,13 +185,13 @@ void *func_00194AB0(int a, int b) {
     if (c != 0) {
         p = G2_GetPool();
         if (p != 0) {
-            ret = func_00199288(p, a, b);
+            ret = rcbgSceneGetObject(p, a, b);
         }
     }
     return ret;
 }
 
-W3Item *func_00194B10(int a, int b) {
+W3Item *Yn_SceneFindObject(int a, int b) {
     W3Core *c;
     W3Item *ret;
     W3Pool *p;
@@ -202,10 +202,10 @@ W3Item *func_00194B10(int a, int b) {
     if (c != 0) {
         p = G2_GetPool();
         if (p != 0) {
-            ret = func_00199288(p, a, b);
+            ret = rcbgSceneGetObject(p, a, b);
             if (ret == 0) {
                 for (i = 0; i < c->npool; i++) {
-                    ret = func_00199288(&c->pools[i], a, b);
+                    ret = rcbgSceneGetObject(&c->pools[i], a, b);
                     if (ret != 0) {
                         break;
                     }
@@ -217,16 +217,16 @@ W3Item *func_00194B10(int a, int b) {
 }
 
 void func_00194BE8(void *a) {
-    func_001992F8(G2_GetPool(), a);
+    rcbgSceneDelObject(G2_GetPool(), a);
 }
 
-void func_00194C18(int id) {
+void rcbgDelObjects(int id) {
     if (G2_GetCore() != 0 && G2_GetPool() != 0) {
-        func_001993E0(G2_GetPool(), id);
+        rcbgSceneDelObjects(G2_GetPool(), id);
     }
 }
 
-void func_00194C80(YnChunk *c) {
+void rcbgLoadBin(YnChunk *c) {
     W3Pair blk;
     W3Reader rd;
     W3Pool *pool;
@@ -239,14 +239,14 @@ void func_00194C80(YnChunk *c) {
     int size;
 
     pool = 0;
-    if (func_00194F08(c->tag) != 0) {
+    if (rcbgChkId(c->tag) != 0) {
         return;
     }
     c++;
     npool = 0;
     for (;;) {
         h = c;
-        id = func_00194F08(c->tag);
+        id = rcbgChkId(c->tag);
         size = c->size * 16;
         c++;
         func_0019D518(&blk, c);
@@ -268,14 +268,14 @@ void func_00194C80(YnChunk *c) {
             func_001941A0(pool, &rd);
             break;
         case 8:
-            o = func_0019A4A8();
-            func_001944C0(o, &rd);
-            func_001949E0(o);
+            o = rcbgTrxTexNew();
+            rcbgTrxTexLoad(o, &rd);
+            rcbgPreAddObject(o);
             break;
         case 10:
-            o = func_0019A6D8();
-            func_001944C0(o, &rd);
-            func_001949E0(o);
+            o = rcbgFpTrxTexNew();
+            rcbgTrxTexLoad(o, &rd);
+            rcbgPreAddObject(o);
             break;
         case 11:
             core = W3_CORE();
@@ -306,11 +306,11 @@ void func_00194C80(YnChunk *c) {
     }
 }
 
-char *func_00194EF0(int id) {
+char *rcbgChunkTag(int id) {
     return D_003136D8[id];
 }
 
-int func_00194F08(char *tag) {
+int rcbgChkId(char *tag) {
     int i;
     int r = -1;
 

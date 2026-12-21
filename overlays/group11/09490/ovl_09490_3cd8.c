@@ -13,7 +13,7 @@ void func_01B03CF8(void) {
 
     Ch_TextureSetImageBase(ch, -1, 0x3C00);
     Ch_TextureSetClutBase(ch, -1, 0x2EE0);
-    func_002A7308(D_01B0B39C, ch, 1, 0);
+    op_mdc_all_make_delhide(D_01B0B39C, ch, 1, 0);
     Ch_TextureSetImageBase(ch, -1, -1);
     Ch_TextureSetClutBase(ch, -1, -1);
 }

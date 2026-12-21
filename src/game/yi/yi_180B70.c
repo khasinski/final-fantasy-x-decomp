@@ -12,7 +12,7 @@
 #undef func_001812C0
 #undef yiPacketConvToOMD
 
-void *func_0017DBA0(int size);
+void *yiMalloc(int size);
 
 void func_00180B70(R2Big4000 *o) {
     int i;
@@ -511,7 +511,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
     ent = (YiConvOff *)((arg0 + idx * 0xC0) + 0x68000);
     if (ent->head == 0) return 0;
 
-    ctx = func_0017DBA0(0x4090);
+    ctx = yiMalloc(0x4090);
     func_00180B70((R2Big4000 *)ctx);
 
     total_qwc = 0;
@@ -613,7 +613,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
         ((u32 *)vout)[0] = ((u32 *)vbuf)[0]; ((u32 *)vout)[1] = ((u32 *)vbuf)[1]; ((u32 *)vout)[2] = ((u32 *)vbuf)[2]; ((u32 *)vout)[3] = 0x3F800000;
         vbuf += 0x10; vout += 0x10;
     }
-    rem = (u32)(vout - (u8 *)dst); func_0017DC70(ctx); return rem;
+    rem = (u32)(vout - (u8 *)dst); yiFree(ctx); return rem;
 }
 
 void func_00181B48(float *p, int n)
@@ -683,8 +683,8 @@ extern YiVifCtx yiSplit_ctx __asm__("D_0030EE10");
  * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
  * the file) before the function avoids that; it emits no code or data. */
 __asm__(".extern D_0030EE10, 0x4090");
-void *yiSplit_alloc(int) __asm__("func_0017DC30");
-void yiSplit_free(s32 h) __asm__("func_0017DC70");
+void *yiSplit_alloc(int) __asm__("yiMallocQuiet");
+void yiSplit_free(s32 h) __asm__("yiFree");
 void yiSplit_func_002DCE08(void *, void *, void *) __asm__("func_002DCE08");
 
 static inline int yiSplit_in_tri(float *a, float *b, float *c, float *p)

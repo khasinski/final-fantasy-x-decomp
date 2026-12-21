@@ -11,7 +11,7 @@
 
 extern MsScreen *ms_screen_now;
 
-void func_0018F260(float *m, float x, float y, float z);
+void rcMat4fSetScale(float *m, float x, float y, float z);
 void func_2038588(void);
 
 
@@ -38,26 +38,26 @@ typedef struct Out1A89B0 { u8 pad0[0x30]; float v30[4]; float v40[4]; float v50[
 /* ---- batch 6 ---- */
 typedef struct R2Quad { int a, b, c, d; } R2Quad;
 void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode);
-typedef struct R2Rec460 { u8 pad0[0x60]; R2Quad q[64]; } R2Rec460; /* DEBT(NAME): guess, from func_0018B558 */
+typedef struct R2Rec460 { u8 pad0[0x60]; R2Quad q[64]; } R2Rec460; /* DEBT(NAME): guess, from yiClutAlloc_copy256 */
 typedef struct R2Sys460 { u8 pad0[0x10]; R2Rec460 rec[1]; } R2Sys460;
 typedef struct R2Buf { void *base; void *cur; u8 pad8[8]; } R2Buf;
-void func_00190408(int a, float *v, int n, int b);
+void rcPrimDraw2D(int a, float *v, int n, int b);
 
 
 /* ---- batch 7 ---- */
 typedef struct R2Mark { u8 pad0[0x3A]; s8 b3A; } R2Mark;
 typedef struct R2Obj3A { void *p0; u8 pad4[0x36]; s8 b3A; } R2Obj3A;
 int MsRegistSEdata(BtlChr *chr, u8 *data);
-int func_001B0940(void);
+int MsBtlReadWeapon(void);
 MsAtelTarget *func_001B1BD8(MsAtelRequestTable *table, int idx, int *out);
-MsAtelTarget *func_001B1C70(int a, int b, int c, int *out);
+MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out);
 
 
 /* ---- batch 8 ---- */
 extern u8 D_00313710[];
 extern const u64 D_0056D948[];
 extern char D_0056D3A0[];
-void func_00192708(u64 *pkt);
+void rcbgSetReg(u64 *pkt);
 typedef union R2Qw { struct { u64 lo, hi; } d; u_long128 q; u32 w[4]; struct { u16 qwc; u16 id; u32 addr; u64 pad; } tag; } R2Qw; /* one quadword of a DMA packet */
 typedef struct R2Pkt { R2Qw *base; R2Qw *cur; } R2Pkt; /* DMA packet being built: base is the tag quadword */
 typedef struct R2Vt { u32 id; void *fn4; void *fn8; int wC; } R2Vt;
@@ -115,14 +115,14 @@ int MsBattleReadDataNB(int i);
 void func_0011BFD0(void);
 void Sg_DebugFill(int a);
 
-float func_00110288(Chr *chr);
+float Ch_GetRot(Chr *chr);
 
 void func_0019DE78(W3Reader *r, void *dst, int n);
 void func_0019A420(W3Img *o);
-void func_001A47F0(struct R2Obj1A44 *o);
-void func_001B6660(BtlChr *c, float *v);
-void func_001BF470(int i, int v);
-void func_001BF4C0(int i, int v);
+void rcfxParticleClearForces(struct R2Obj1A44 *o);
+void MsGetTransChrPos(BtlChr *c, float *v);
+void MsSaveAddHP(int i, int v);
+void MsSaveAddMP(int i, int v);
 s32 MsGetChrBtlPos(int id, float *v);
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
 int MsCameraIDcheck(u32 a);
@@ -138,7 +138,7 @@ void MsBattleSpecial(void);
 
 int MsLimitStatusProcess(int a, BtlChr *c, int b);
 
-void func_001AC258(float *dst, float *src, float *origin, float scale);
+void MsVectorNormal2(float *dst, float *src, float *origin, float scale);
 
 void Ch_BindToElem(Chr *a, Chr *b, int c);
 void Ch_OptposGet(Chr *chr, int index, void *dst);
@@ -189,18 +189,18 @@ typedef struct RcfxDamp {
     float damping;
 } RcfxDamp;
 
-RcfxSpring *func_001A4A38(void);
-void func_001A4AA0(RcfxSpring *o);
-void func_001A4B10(RcfxSpring *o);
-void func_001A4B60(RcfxSpring *o, s32 n);
+RcfxSpring *rcfxSpringNew(void);
+void rcfxSpringInit(RcfxSpring *o);
+void rcfxSpringFini(RcfxSpring *o);
+void rcfxSpringSetCnt(RcfxSpring *o, s32 n);
 void func_001A4BD0(RcfxForce *base, R2Obj1A44 *particles);
-void func_001A4BD8(RcfxForce *base, R2Obj1A44 *particles);
+void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles);
 RcfxGravity *rcfxGravityNew(void);
-void func_001A5558(RcfxGravity *o);
-void func_001A55A8(RcfxForce *base, R2Obj1A44 *particles);
+void rcfxGravityInit(RcfxGravity *o);
+void rcfxGravityCalc(RcfxForce *base, R2Obj1A44 *particles);
 RcfxDamp *rcfxDampNew(void);
-void func_001A5650(RcfxDamp *o);
-void func_001A5698(RcfxForce *base, R2Obj1A44 *particles);
+void rcfxDampInit(RcfxDamp *o);
+void rcfxDampCalc(RcfxForce *base, R2Obj1A44 *particles);
 
 typedef struct RcfxWind {
     RcfxForce base;
@@ -213,16 +213,16 @@ typedef struct RcfxWind {
 } RcfxWind;
 
 RcfxWind *rcfxWindNew(void);
-void func_001A52B0(RcfxWind *o);
-void rcfxWindCalc(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, float windInterval);
-void func_001A5358(RcfxForce *force, R2Obj1A44 *particles);
+void rcfxWindInit(RcfxWind *o);
+void rcfxWindSet(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, float windInterval);
+void rcfxWindCalc(RcfxForce *force, R2Obj1A44 *particles);
 
 typedef struct R2Vt2 { u32 id; void *p4; void *p8; void *pC; } R2Vt2; /* DEBT(NAME): guess, object head: id and two code pointers */
-void *func_0019ACB8(void);
+void *rcbgFPm097New(void);
 void rcbgFPm097Proc010(void *p);
 void *rcbgFPm173New(void);
 void func_0019B4F0(void *p);
-void *func_0019B888(void);
+void *rcbgFPm565New(void);
 void rcbgFPm565Proc010(void *p);
 typedef struct RcfxNail {
     RcfxForce base;
@@ -234,12 +234,12 @@ typedef struct RcfxNail {
 } RcfxNail;
 
 RcfxNail *rcfxNailNew(void);
-void func_001A4E18(RcfxForce *force);
-void func_001A4E40(RcfxNail *o);
-void func_001A4EA0(RcfxNail *p);
-void func_001A4FC8(RcfxForce *force, R2Obj1A44 *particles);
-void func_001A50B8(RcfxForce *force, R2Obj1A44 *particles);
-void func_001A4F20(RcfxNail *o, s32 n);
+void rcfxNailDelete(RcfxForce *force);
+void rcfxNailInit(RcfxNail *o);
+void rcfxNailFini(RcfxNail *p);
+void rcfxNailUpdate(RcfxForce *force, R2Obj1A44 *particles);
+void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles);
+void rcfxNailSetCnt(RcfxNail *o, s32 n);
 
 
 extern u32 D_0030ECB8;
@@ -262,11 +262,11 @@ extern u32 D_0030ECF4;
 extern int D_00313728;
 extern int D_0031372C;
 extern int D_00313730;
-void func_00197C08(struct W3Sub *sub, int a);
+void rcbgGuideSetFlag8(struct W3Sub *sub, int a);
 int func_00197C70(struct W3Sub *sub);
 
-R2Obj1A44 *func_001A43B8(void);
-void func_001A4508(R2Obj1A44 *o, int n);
+R2Obj1A44 *rcfxParticleNew(void);
+void rcfxParticleSetCnt(R2Obj1A44 *o, int n);
 void rcfxParticleAddForce(R2Obj1A44 *particles, RcfxForce *force);
 void rcfxParticleResetForce(struct R2Obj1A44 *o);
 

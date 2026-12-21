@@ -332,7 +332,7 @@ u8 *opp_anmm_fin_en_bone5(ScriptThread *arg0, OpusPool *r, u8 *pc, AnimWork *w)
     w->finishArgs[0] = (float)count;
     w->finishArgs[1] = parent_f;
     func_002B2298();
-    w->finishArgs[2] = func_002B3DF8(1.0f);
+    w->finishArgs[2] = op_random_p(1.0f);
     w->finishMode = 4;
     return pc + sizeof(*p);
 }
@@ -607,14 +607,14 @@ void func_002AEDC0(ScriptThread *o, OpusPool *b)
 }
 
 
-void *func_002B3888(int n);
+void *op_spr_alloc(int n);
 int func_002DA610(int a, int b);
-void func_002B39C0(int n);
+void op_spr_free(int n);
 
 void func_002AEFB8(ScriptSub *a)
 {
     ScriptSub *t = a;
-    OppSpritePacket *p = (OppSpritePacket *)func_002B3888(sizeof(OppSpritePacket));
+    OppSpritePacket *p = (OppSpritePacket *)op_spr_alloc(sizeof(OppSpritePacket));
     GsEnvPacket *g;
     u64 fl;
     u64 v0;
@@ -759,5 +759,5 @@ void func_002AEFB8(ScriptSub *a)
     }
     sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
-    func_002B39C0(sizeof(*p));
+    op_spr_free(sizeof(*p));
 }

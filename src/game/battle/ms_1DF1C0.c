@@ -5,7 +5,7 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
-void func_001DF1C0(void) {
+void MsSEPtransInit(void) {
     int i;
     D_00662EE0 = 0;
     D_00662EE4 = 0;
@@ -116,11 +116,11 @@ int MsRegistSEdata(BtlChr *chr, u8 *data) {
                             found++;
                             if (chr != 0) {
                                 if (j < 0x20) {
-                                    chr->sepIds[j] = func_002D8030(p);
+                                    chr->sepIds[j] = SndGetSepNumber(p);
                                 }
                             } else {
                                 if (j < 0x80) {
-                                    D_003172F0.w175C[j] = func_002D8030(p);
+                                    D_003172F0.w175C[j] = SndGetSepNumber(p);
                                 }
                             }
                         }
@@ -241,7 +241,7 @@ void func_001DF928(void)
     }
 }
 
-int func_001DF970(int a, int b) {
+int MsSoundStreamPlay(int a, int b) {
     if (SndIsReadShoutVoiceStatus() != 0) return -1;
     if ((u32)a < 8 && (u32)b < 8) {
         u8 v = *(D_0031FF50[a] + b);

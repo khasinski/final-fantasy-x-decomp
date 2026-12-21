@@ -37,7 +37,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         if (flag == 0) {
             TkMtCalcSpline(pp1, pts, count, D_00327068 - dt);
         } else {
-            func_002D5448(pp1, pts, count, D_00327068 - dt);
+            TkMtCalcSpline3(pp1, pts, count, D_00327068 - dt);
         }
         dx = p1[0] - x;
         dy = p1[1] - y;
@@ -47,7 +47,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         if (flag == 0) {
             TkMtCalcSpline(pp2, pts, count, D_00327068 + dt);
         } else {
-            func_002D5448(pp2, pts, count, D_00327068 + dt);
+            TkMtCalcSpline3(pp2, pts, count, D_00327068 + dt);
         }
         dx = p2[0] - x;
         dy = p2[1] - y;
@@ -57,7 +57,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         if (flag == 0) {
             TkMtCalcSpline(p0, pts, count, D_00327068);
         } else {
-            func_002D5448(p0, pts, count, D_00327068);
+            TkMtCalcSpline3(p0, pts, count, D_00327068);
         }
         dx = p0[0] - x;
         dy = p0[1] - y;
@@ -135,14 +135,14 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
     if (flag == 0) {
         TkMtCalcSpline(prev, pts, count, t);
     } else {
-        func_002D5448(prev, pts, count, t);
+        TkMtCalcSpline3(prev, pts, count, t);
     }
     for (;;) {
         float d2;
         if (flag == 0) {
             TkMtCalcSpline(p, pts, count, t);
         } else {
-            func_002D5448(p, pts, count, t);
+            TkMtCalcSpline3(p, pts, count, t);
         }
         diff[0] = p[0] - prev[0];
         diff[1] = p[1] - prev[1];
@@ -168,17 +168,17 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
 }
 
 extern float D_0031430C;
-void func_001ACB48(void *a, void *b, void *c, void *d, float f);
+void MsCameraMatrix(void *a, void *b, void *c, void *d, float f);
 void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e);
 void yiRenderEnable(int a);
 void func_00173450(void *a, void *b);
 
-void func_002545E0(S58FE54 *a)
+void set_movie_matrix_sub(S58FE54 *a)
 {
     int i;
 
     D_0031430C = a->f50510;
-    func_001ACB48(a->m0, a->v0, a->v1, a->v2, 0.0f);
+    MsCameraMatrix(a->m0, a->v0, a->v1, a->v2, 0.0f);
     MsSetCameraMatrix(a->f50510, 1, (s32)a->m1, (s32)a->m0, (s32)a->v1, (s32)a->v0);
     switch (a->b50773) {
     case 1:
@@ -246,7 +246,7 @@ void func_00254730(float *a0, int a1, int a2, S58FE54 *a3)
     a3->v2[3] = 1.0f;
 }
 
-int func_00254910(u8 *p, void *dst, int *out)
+int sa_meth00dec(u8 *p, void *dst, int *out)
 {
     int len = p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 
@@ -263,10 +263,10 @@ int sa_decode(int a, u8 *p)
     return out;
 }
 
-int func_002549C8(u8 *p)
+int sa_get_decode_size(u8 *p)
 {
     if (p[0] != 1) {
-        func_001577A8(D_00573818, D_00573820, 0x40);
+        movie_err(D_00573818, D_00573820, 0x40);
     }
     return p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 }

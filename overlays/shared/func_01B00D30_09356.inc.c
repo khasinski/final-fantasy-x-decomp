@@ -7,7 +7,7 @@ void SHARED_FN(W3Task *t)
     float p[4];
     float m[16];
 
-    hnd = func_001A3080(tgt, 6);
+    hnd = rcefGetChrElemNo(tgt, 6);
     if (SHARED_S1 < 20) {
         ang = func_001A3620(2, 0.0f, 3.1415927f, (float)SHARED_S1 / 20.0f);
     } else {

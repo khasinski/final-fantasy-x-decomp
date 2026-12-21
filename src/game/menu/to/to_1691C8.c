@@ -11,7 +11,7 @@ int func_001691C8(void) {
     return get_hdd_inst_info();
 }
 
-void func_001691E8(void)
+void movie_reset(void)
 {
     /* DEBT(ORDER): independent resets preserve original address/store scheduling. */
     D_0030E0C8 = 0;
@@ -109,14 +109,14 @@ extern To30E070 _to_D_0030E070 __asm__("D_0030E070");
 extern int (**D_0030E098)(int);
 void TOMenuHelpSetExtMode(int, int);
 void TOMenuTermHelp(void);
-void func_0016B838(void);
-u8 *func_0016A268(u8 *, u8 *, int, int *, int *);
-u16 func_00220318(void);
+void ResetRecords(void);
+u8 *MsgExpandCodes(u8 *, u8 *, int, int *, int *);
+u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadTrg(void);
 u16 TOMenuGetControlPadRep(void);
-int func_0016B5B0(s32);
+int SaMenu_loadSbinTextures(s32);
 
-void func_00169278(void)
+void MenuCursorBlocked(void)
 {
     u16 pad;
     int dir;
@@ -196,7 +196,7 @@ void func_00169278(void)
     }
 }
 
-void func_001694E8(ToRegVal *arg0)
+void MenuCursorStep(ToRegVal *arg0)
 {
     s32 oldIdx = D_00597A14;
     u16 pad;
@@ -287,7 +287,7 @@ void func_001694E8(ToRegVal *arg0)
                                 D_00597A10 = target;
                                 D_00597A14 = i;
                                 if (i != oldIdx) {
-                                    func_0016B838();
+                                    ResetRecords();
                                 }
                                 D_00597A28 = D_00597A14 - D_0030E0C8;
                                 if (p->h1C != 0) {
@@ -393,7 +393,7 @@ void func_001694E8(ToRegVal *arg0)
     }
 }
 
-void func_00169B10(void)
+void menu_list_step(void)
 {
     int flag0;
     ToRegVal retry;
@@ -406,7 +406,7 @@ void func_00169B10(void)
         D_0030E064->enter.fn();
     }
     func_0020D540();
-    D_00597A1A = func_00220318();
+    D_00597A1A = TOMenuGetControlPad();
     D_00597A18 = TOMenuGetControlPadTrg();
     D_00597A1C = (TOMenuGetControlPadRep() & 0xFF0F) | (D_00597A18 & 0xF0);
 
@@ -434,7 +434,7 @@ retry_top:
             }
         }
     }
-    func_00169278();
+    MenuCursorBlocked();
     if (D_0030E0C4 == 0 && D_0030E0A8 != 0) {
         int changed;
         int curIdx;
@@ -478,7 +478,7 @@ retry_top:
                     }
                 }
             } else {
-                func_0016A268((u8 *)D_0030E0B8, (u8 *)D_0030E0C8 + *(s32 *)((argA * 4) + ((p->h16 * 4) + (s32)D_0030E0B0)), argB, &flag0, 0);
+                MsgExpandCodes((u8 *)D_0030E0B8, (u8 *)D_0030E0C8 + *(s32 *)((argA * 4) + ((p->h16 * 4) + (s32)D_0030E0B0)), argB, &flag0, 0);
                 if (flag0 != 0) {
                     for (idx = 0; idx < D_00597A0C; idx++) {
                         s32 *hdr2 = (s32 *)((idx * 8) + (s32)D_0030E0A8);
@@ -497,7 +497,7 @@ retry_top:
                                     }
                                 }
                                 if (curIdx != D_00597A14) {
-                                    func_0016B838();
+                                    ResetRecords();
                                 }
                                 D_00597A1A = 0;
                                 D_00597A18 = 0;
@@ -570,7 +570,7 @@ retry_top:
             }
         }
     }
-    func_001694E8(&retry);
+    MenuCursorStep(&retry);
     if (retry.w == 1) {
         goto retry_top; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
@@ -588,7 +588,7 @@ typedef struct {
 extern s32 D_005979F8;
 extern s32 D_005979FC;
 
-void func_0016A048(u8 **a0, u8 **a1, int a2)
+void MenuTextCode(u8 **a0, u8 **a1, int a2)
 {
     u32 maxDigit;
     u8 *dst = *a0;
@@ -692,7 +692,7 @@ extern void (**D_0030E09C)(int, int);
 extern void (**D_0030E0A4)(int);
 extern char D_0056C028[];
 
-u8 *func_0016A268(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
+u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
 {
     To16A268Cond cond;
     To16A268Set setCmd;
@@ -864,7 +864,7 @@ u8 *func_0016A268(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                     }
                 }
             } else if (code == 0xF40B) {
-                func_0016A048(&dst, &src, arg2);
+                MenuTextCode(&dst, &src, arg2);
             } else if (code == 0xF60B) {
                 if (arg3 != 0) {
                     memcpy(&setCmd, src, 12);
@@ -938,7 +938,7 @@ done:
 int sceGsSetDefLoadImage(void *, s16, s16, s16, s16, s16, s16, s16);
 int func_002DAC50(void *, void *);
 
-void func_0016AA88(s32 *a0, s32 *a1, s32 *a2)
+void HddKabe_LoadImage(s32 *a0, s32 *a1, s32 *a2)
 {
     u8 sp[0x60];
     int v = D_0030E094;
@@ -966,7 +966,7 @@ typedef struct {
 
 extern int (**D_0030E098)(int);
 
-int func_0016AB78(To16AB78Arg *p)
+int MenuRecordCondition(To16AB78Arg *p)
 {
     int r;
 
@@ -1040,23 +1040,23 @@ typedef struct {
 
 extern To78E498 _to_D_0078E498 __asm__("D_0078E498");
 extern s32 D_0030E0D0, D_0030E0D4, D_0030E0DC, D_0030E0E0;
-extern void func_00168968(void);
-extern void func_001689C8(void);
+extern void hdd_DrawProgress(void);
+extern void hdd_kabe_disp(void);
 extern void func_0016C328(u8 *, To16AC00Ent *, int, int);
-extern void func_0016C688(u8 *, s32, s32, int, int, int, int);
-extern void func_0016C920();
+extern void GsPkt_TexturedSprite(u8 *, s32, s32, int, int, int, int);
+extern void HddKabe_FramePacket();
 extern u8 *func_001F3C58(u8 *, int, int, int, int);
 extern u8 *func_001F3DE8(u8 *, int, int, int, int);
 extern u8 *func_001F4350(u8 *, int, u8 *, int, int, int, int, int, int, int);
-extern u8 *func_001F5F50(u8 *, int, int, int, int);
-extern u8 *func_001F6400(u8 *, int, int, int, int);
+extern u8 *TOAdpValueFontMClutRight(u8 *, int, int, int, int);
+extern u8 *TOAdpValueFont3d80(u8 *, int, int, int, int);
 
 typedef union {
     u_long128 q;
     u32 w[4];
 } ToDmaQword;
 
-void func_0016AC00(void)
+void menu_list_draw(void)
 {
     register u32 tag __asm__("$4");
     register u32 etag __asm__("$6");
@@ -1073,7 +1073,7 @@ void func_0016AC00(void)
 
     pkt = Sg_PacketGetPtr();
     if (D_0030E0D4 != 0) {
-        func_001689C8();
+        hdd_kabe_disp();
     }
     if (D_0030E0A8 != 0) {
         u8 *hdr = (u8 *)((D_00597A14 * 8) + (s32)D_0030E0A8);
@@ -1172,15 +1172,15 @@ void func_0016AC00(void)
             ent->h12 = y;
             switch (ent->b00) {
             case 0:
-                if (func_0016AB78((To16AB78Arg *)ent) == 0) {
+                if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     u8 *src = (u8 *)D_0030E0C8 + *(s32 *)((r18 * 4) + ((ent->h16 * 4) + (s32)D_0030E0B0));
                     D_00597A00 = 0;
                     D_005979F8 = 0;
-                    func_0016A268((u8 *)D_0030E0B8, src, r24, 0, &flag);
+                    MsgExpandCodes((u8 *)D_0030E0B8, src, r24, 0, &flag);
                     if (*(u8 *)D_0030E0B8 != 0) {
                         if (flag != 0) {
                             TOGetEasyMesWHFontL((u8 *)D_0030E0B8, &mw, &mh);
-                            func_0016C920(pkt, x, y, mw, mh);
+                            HddKabe_FramePacket(pkt, x, y, mw, mh);
                             FlushCache(0);
                             sceDmaSend(ch, pkt);
                             func_002DA610(0, 0);
@@ -1213,17 +1213,17 @@ void func_0016AC00(void)
                         case 0:
                             break;
                         case 1:
-                            end = func_001F5F50(pkt + 0x10, D_005979FC, x + 0x3C, y, flg);
+                            end = TOAdpValueFontMClutRight(pkt + 0x10, D_005979FC, x + 0x3C, y, flg);
                             goto send_dma_tag; /* DEBT(GOTO): preserve ee-gcc CFG */
                         case 2:
-                            end = func_001F6400(pkt + 0x10, D_005979FC, x + 0x3C, y, flg);
+                            end = TOAdpValueFont3d80(pkt + 0x10, D_005979FC, x + 0x3C, y, flg);
                             goto send_dma_tag; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
                     }
                 }
                 break;
             case 2:
-                if (D_00597A10 != 0 && func_0016AB78((To16AB78Arg *)ent) == 0) {
+                if (D_00597A10 != 0 && MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     func_0016C328(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
@@ -1231,7 +1231,7 @@ void func_0016AC00(void)
                 }
                 break;
             case 1:
-                if (func_0016AB78((To16AB78Arg *)ent) == 0) {
+                if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     func_0016C328(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
@@ -1239,7 +1239,7 @@ void func_0016AC00(void)
                 }
                 break;
             case 3:
-                if (func_0016AB78((To16AB78Arg *)ent) == 0) {
+                if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     int val = D_0030E098[ent->h16](r18);
                     switch (ent->b2A) {
                     case 0:
@@ -1290,7 +1290,7 @@ void func_0016AC00(void)
                     ent->h1A = r18;
                     ent->b2A = 0;
                 }
-                if (func_0016AB78((To16AB78Arg *)ent) == 0) {
+                if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     switch (ent->b2A) {
                     case 0:
                         if (_to_D_0078E498.fn8(1) != 0) {
@@ -1303,12 +1303,12 @@ void func_0016AC00(void)
                         if (_to_D_0078E498.fn8(1) != 0) {
                             break;
                         }
-                        func_0016AA88((s32 *)D_0030E0BC, &w, &h);
+                        HddKabe_LoadImage((s32 *)D_0030E0BC, &w, &h);
                         ent->h08 = w;
                         ent->h0A = h;
                         ent->b2A = 2;
                     case 2:
-                        func_0016C688(pkt, D_0030E094 + 4, D_0030E094, x, y, ent->h08, ent->h0A);
+                        GsPkt_TexturedSprite(pkt, D_0030E094 + 4, D_0030E094, x, y, ent->h08, ent->h0A);
                         FlushCache(0);
                         sceDmaSend(ch, pkt);
                         func_002DA610(0, 0);
@@ -1328,11 +1328,11 @@ void func_0016AC00(void)
         }
     }
     if (D_0030E0D0 != 0) {
-        func_00168968();
+        hdd_DrawProgress();
     }
 }
 
-void func_0016B4E0(void)
+void movie_end(void)
 {
     extern s32 D_0030E05C, D_0030E0D0, D_0030E0D4, D_0030E0D8;
     extern s32 dvd_hdd_copy_system_cnf_buff;
@@ -1386,7 +1386,7 @@ typedef union {
 extern s32 D_0030E090;
 extern To16B5B0Tex _to_D_00597A30[] __asm__("D_00597A30");
 
-int func_0016B5B0(s32 arg0)
+int SaMenu_loadSbinTextures(s32 arg0)
 {
     u8 sp[0x60];
     u8 *base = (u8 *)arg0;
@@ -1443,7 +1443,7 @@ int func_0016B5B0(s32 arg0)
     return vram;
 }
 
-void func_0016B7D8(void)
+void SetFileTables(void)
 {
     s32 *hdr = (s32 *)D_0030E0C8;
 
@@ -1478,9 +1478,9 @@ typedef struct {
     u8 pad124[0x14];
 } To16B838Ent;
 
-void func_0016B838(void)
+void ResetRecords(void)
 {
-    To16B838Hdr *hdr = (To16B838Hdr *)((D_00597A14 * 8) + (s32)D_0030E0A8); /* DEBT(CAST): index-first address sum, as in func_00169278 */
+    To16B838Hdr *hdr = (To16B838Hdr *)((D_00597A14 * 8) + (s32)D_0030E0A8); /* DEBT(CAST): index-first address sum, as in MenuCursorBlocked */
     int j;
     int n = hdr->cnt;
     To16B838Ent *p = (To16B838Ent *)((u8 *)D_0030E0C8 + hdr->off);
@@ -1493,7 +1493,7 @@ void func_0016B838(void)
     }
 }
 
-void func_0016B898(void)
+void FindRecordFlagged(void)
 {
     int i;
 
@@ -1510,7 +1510,7 @@ void func_0016B898(void)
         int n = *(s16 *)(hdr + 1);
         int j;
 
-        func_0016B838();
+        ResetRecords();
         for (j = 0; j < n; j++, p++) {
             if (p->b01 & 1) {
                 D_00597A10 = p;
@@ -1530,7 +1530,7 @@ void func_0016B898(void)
     }
 }
 
-void func_0016BA00(void)
+void FindRecordAt(void)
 {
     To169278Ent *target = (To169278Ent *)(D_0030E0C8 + D_00597A28);
     int i;
@@ -1548,7 +1548,7 @@ void func_0016BA00(void)
         int n = *(s16 *)(hdr + 1);
         int j;
 
-        func_0016B838();
+        ResetRecords();
         for (j = 0; j < n; j++, p++) {
             if (p == target) {
                 D_00597A10 = p;
@@ -1570,16 +1570,16 @@ void func_0016BA00(void)
 
 extern char D_0056C118[];
 
-int func_0016BB88(int a0, int a1)
+int HelpMem_Get(int a0, int a1)
 {
-    int max = func_00220808();
+    int max = TOMenuGetHelpWorkSize();
     int ret;
 
     if (a0 == 0) {
         D_00597A24 = 0;
     }
     a1 = ((a1 + 0x3F) / 64) * 64;
-    ret = func_00220800() + D_00597A24;
+    ret = TOMenuGetHelpWorkAdrs() + D_00597A24;
     D_00597A24 += a1;
     if (D_00597A24 >= max) {
         ((void (*)(int, char *, char *, int, int))yiAssert)(0, D_0056C020, D_0056C118, D_00597A24, max); /* DEBT(CAST) */
@@ -1587,7 +1587,7 @@ int func_0016BB88(int a0, int a1)
     return ret;
 }
 
-void func_0016BC30(int a) {
+void HelpMem_Free(int a) {
     D_00597A24 -= ((a + 0x3F) / 64) * 64;
     if (D_00597A24 < 0) {
         yiAssert(0, D_0056C020, D_0056C140);
@@ -1609,7 +1609,7 @@ void func_0016BCA0(void)
             D_0030E068();
             D_0030E068 = 0;
         }
-        func_0017135C(1);
+        task_wait(1);
     }
 }
 
@@ -1625,23 +1625,23 @@ extern u8 *dvd_hdd_copy_system_cnf_buff;
 extern s32 D_0057CB88;
 extern s32 D_0057CB8C;
 extern s32 D_0057CB94;
-void func_002202D0(void);
+void TOMenuClearControlPadBuff(void);
 struct FtcHdr;
 int TOFTCTransfer(struct FtcHdr *p);
 int sa_task_buff_size_get(int);
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned);
-void func_0016B7D8(void);
+void SetFileTables(void);
 void func_00162CD8(u8);
 void hdd_ins_size_check(void);
 
-void func_0016BCE0(u32 arg0)
+void sa_menu_start(u32 arg0)
 {
     u32 flag;
     int size;
 
     flag = arg0 & 0x8000;
     arg0 &= 0xFF;
-    func_002202D0();
+    TOMenuClearControlPadBuff();
     D_00597A18 = 0;
     D_00597A1A = 0;
     D_00597A1C = 0;
@@ -1703,27 +1703,27 @@ void func_0016BCE0(u32 arg0)
     }
     D_0078E498.f10(_to_D_0030E070.w1C);
     size = D_0078E498.f14(_to_D_0030E070.w18);
-    D_0030E0CC = func_0016BB88(0, size);
+    D_0030E0CC = HelpMem_Get(0, size);
     D_0078E498.readFile(_to_D_0030E070.w18, (void *)D_0030E0CC, 0, 0);
     D_0078E498.f8(0);
-    _to_D_0030E070.w24 = D_00597E34 = func_0016B5B0(D_0030E0CC);
-    func_0016BC30(size);
+    _to_D_0030E070.w24 = D_00597E34 = SaMenu_loadSbinTextures(D_0030E0CC);
+    HelpMem_Free(size);
     D_0030E0CC = 0;
 
-    D_0030E060 = func_0016BB88(1, D_0078E498.f14(0x12));
+    D_0030E060 = HelpMem_Get(1, D_0078E498.f14(0x12));
     D_0078E498.readFile(0x12, (void *)D_0030E060, 0, 0);
     D_0078E498.f8(0);
     TOFTCTransfer((struct FtcHdr *)D_0030E060);
 
     {
-        SaTaskGroup *tsk = sa_task_init2(1, (SaTaskGroup *)func_0016BB88(1, sa_task_buff_size_get(1)), 0);
+        SaTaskGroup *tsk = sa_task_init2(1, (SaTaskGroup *)HelpMem_Get(1, sa_task_buff_size_get(1)), 0);
         D_0030E064 = tsk;
         tsk->call.start(func_0016BCA0, 1, 0);
     }
 
-    _to_D_00597E30 = (ToRegVal *)func_0016BB88(1, 0x400);
+    _to_D_00597E30 = (ToRegVal *)HelpMem_Get(1, 0x400);
     func_002EF0D0(_to_D_00597E30, 0, 0x400);
-    _bce0_B8 = (void *)func_0016BB88(1, 0x4000);
+    _bce0_B8 = (void *)HelpMem_Get(1, 0x4000);
     func_002EF0D0(_bce0_B8, 0, 0x4000);
 
     D_0030E0C0 = (ChrRec1D8 *)0;
@@ -1739,21 +1739,21 @@ void func_0016BCE0(u32 arg0)
         D_0057CB8C = 0;
         size = ((int (*)(int))((s32 *)&D_0078E498)[5])(0xF);
         D_0057CB90 = size;
-        _bce0_D8 = (void *)func_0016BB88(1, size);
+        _bce0_D8 = (void *)HelpMem_Get(1, size);
         D_0078E498.readFile(0xF, _bce0_D8, 0, 0);
         D_0078E498.f8(0);
 
-        _bce0_D0 = (void *)func_0016BB88(1, D_0078E498.f14(0x10));
+        _bce0_D0 = (void *)HelpMem_Get(1, D_0078E498.f14(0x10));
         D_0078E498.readFile(0x10, _bce0_D0, 0, 0);
         D_0078E498.f8(0);
 
-        _bce0_D4 = (void *)func_0016BB88(1, D_0078E498.f14(0x11));
+        _bce0_D4 = (void *)HelpMem_Get(1, D_0078E498.f14(0x11));
         D_0078E498.readFile(0x11, _bce0_D4, 0, 0);
         D_0078E498.f8(0);
 
         D_0078E498.f10(1);
         size = D_0078E498.f14(0xD);
-        dvd_hdd_copy_system_cnf_buff = (u8 *)func_0016BB88(1, size + 4);
+        dvd_hdd_copy_system_cnf_buff = (u8 *)HelpMem_Get(1, size + 4);
         D_0030E05C = size;
         dvd_hdd_copy_system_cnf_buff[0] = 0;
         D_0078E498.readFile(0xD, dvd_hdd_copy_system_cnf_buff, 0, 0);
@@ -1761,27 +1761,27 @@ void func_0016BCE0(u32 arg0)
         dvd_hdd_copy_system_cnf_buff[D_0030E05C] = 0;
         D_0078E498.f10(_to_D_0030E070.w1C);
     } else {
-        D_0030E0C0 = (ChrRec1D8 *)func_0016BB88(1, D_0078E498.f14(0));
+        D_0030E0C0 = (ChrRec1D8 *)HelpMem_Get(1, D_0078E498.f14(0));
         D_0078E498.readFile(0, D_0030E0C0, 0, 0);
         D_0078E498.f8(0);
     }
     {
-        int p = func_0016BB88(1, D_0078E498.f14(_to_D_0030E070.w14));
+        int p = HelpMem_Get(1, D_0078E498.f14(_to_D_0030E070.w14));
         int id = _to_D_0030E070.w14;
         D_0030E0C8 = p;
         D_0078E498.readFile(id, (void *)p, 0, 0);
     }
     D_0078E498.f8(0);
-    D_0030E0BC = (s32)(void *)func_0016BB88(1, 0x42000);
-    func_0016B7D8();
+    D_0030E0BC = (s32)(void *)HelpMem_Get(1, 0x42000);
+    SetFileTables();
     if (arg0 == 4) {
         func_00162CD8(1);
         hdd_ins_size_check();
     }
     if (flag == 0) {
-        func_0016B898();
+        FindRecordFlagged();
     } else {
-        func_0016BA00();
+        FindRecordAt();
     }
 }
 
@@ -1923,7 +1923,7 @@ void func_0016C328(u8 *pkt, To16AC00Ent *ent, int x, int y)
     p[15].w.w0 = 0x70000000;
 }
 
-void func_0016C688(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
+void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
 {
     ToGifQword *p = (ToGifQword *)pkt;
     int tw;
@@ -1998,7 +1998,7 @@ void func_0016C688(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h)
     p[15].w.w0 = 0x70000000;
 }
 
-void func_0016C920(ToGifQword *p, int x, int y, int w, int h)
+void HddKabe_FramePacket(ToGifQword *p, int x, int y, int w, int h)
 {
     p[0].q = 0;
     SET_AD(&p[1], 0x1000000000000004UL, 0xE);
@@ -2025,30 +2025,30 @@ void func_0016C920(ToGifQword *p, int x, int y, int w, int h)
     p[0].w.w0 = 0x1000000E;
 }
 
-PartySlot *func_0016CAC8(int id) {
+PartySlot *MsGetSavePlayerPtr_thunk(int id) {
     return MsGetSavePlayerPtr(id);
 }
 
-int func_0016CAE8(void) {
+int Ms_BattlesSinceEvent(void) {
     int a = MsGetSaveBattleCount();
 
     return a - TkGetEncountCounterEventStart();
 }
 
-int func_0016CB18(void) {
+int MsGetSaveBattleCount_thunk(void) {
     return MsGetSaveBattleCount();
 }
 
 int func_0016CB38(int id) {
-    return func_0016CAC8(id)->battles;
+    return MsGetSavePlayerPtr_thunk(id)->battles;
 }
 
 int func_0016CB58(int id) {
-    return func_0016CAC8(id)->knockouts;
+    return MsGetSavePlayerPtr_thunk(id)->knockouts;
 }
 
 int func_0016CB78(int id) {
-    return func_0016CAC8(id)->kills;
+    return MsGetSavePlayerPtr_thunk(id)->kills;
 }
 
 /* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (D_0030E0C0[i]). */
@@ -2061,15 +2061,15 @@ int func_0016CBB8(int i) {
     return MsImportantGet(i);
 }
 
-int func_0016CBD8(void) {
+int MsGetGIL_thunk(void) {
     return MsGetGIL();
 }
 
-s8 func_0016CBF8(int i) {
+s8 KernelEventByte(int i) {
     return ((s8 *)MsGetSaveEventFlag())[i];
 }
 
-s32 func_0016CC28(s32 arg0) {
+s32 KernelEventBit(s32 arg0) {
     return ((s8) *(s8 *)(MsGetSaveEventFlag() + (((s32)arg0 / 8))) >> (arg0 & 7)) & 1;
 }
 
@@ -2085,18 +2085,18 @@ int func_0016CCB8(int i) {
     return MsGetMonsterCapture(i);
 }
 
-int func_0016CCD8(int i) {
+int Thunk_hdd_rmode_get(int i) {
     return hdd_rmode_get(i);
 }
 
-int func_0016CCF8(void) {
+int PadButtonBit5(void) {
     if (D_00597A18 & 0x20) {
         return 1;
     }
     return 0;
 }
 
-s32 func_0016CD10(void) {
+s32 PadShoulderHeld(void) {
     /* DEBT(REG): Keep the default and conditional button test result in v0. */
     register s32 var_2 __asm__("$2");
 
@@ -2107,11 +2107,11 @@ s32 func_0016CD10(void) {
     return var_2;
 }
 
-int func_0016CD48(int id) {
+int KernelJoined(int id) {
     return MsGetSavePlyJoin(id) == 1;
 }
 
-int func_0016CD70(void) {
+int PadButtonBit6(void) {
     if (D_00597A18 & 0x40) {
         return 1;
     }

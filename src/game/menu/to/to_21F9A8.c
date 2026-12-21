@@ -38,7 +38,7 @@ void TOBtlInitActiveChrCursor(void)
     TOSeqGetColor(2, D_00571190, &D_00692BFC);
 }
 
-void func_0021FB00(void)
+void TOBtlCtrlActiveChrCursor(void)
 {
     D_006929C0.ang += 0.10471976f;
     if (D_006929C0.ang > 3.1415927f) {
@@ -52,8 +52,8 @@ void TOBtlDrawActiveChrCursor(int character)
     int i;
 
     MsGetChrHeadPos(character, D_006929B0);
-    func_001AACA0(D_00692B10);
-    func_001A9EE0(D_00692B50);
+    MsCopyScreenMatrix(D_00692B10);
+    MsCopyCameraMatrix(D_00692B50);
     func_002DD128(D_006929D0);
     func_002DD3C0(D_00692A10, D_006929D0, &D_006929C0);
     func_002DD080(D_00692A10, D_00692A10, D_006929B0);
@@ -62,7 +62,7 @@ void TOBtlDrawActiveChrCursor(int character)
     if (func_001AC458(D_00692B90, D_00692AD0, D_00692950, 1) <= 0.0f) return;
     if (func_001AC458(D_00692BA0, D_00692AD0, D_00692960, 1) <= 0.0f) return;
     if (func_001AC458(D_00692BB0, D_00692AD0, D_00692970, 1) <= 0.0f) return;
-    if (func_001CB7A0(D_003252A4) == 1) return;
+    if (MsGetActiveCursorFlag(D_003252A4) == 1) return;
 
     x[0] = (D_00692B90[0] >> 4) - 0x700;
     x[1] = (D_00692BA0[0] >> 4) - 0x700;
@@ -75,5 +75,5 @@ void TOBtlDrawActiveChrCursor(int character)
         if ((unsigned)(y[i] - 1) >= 0x19F) return;
     }
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FAC60(x[0], y[0], x[1], y[1], x[2], y[2], D_00692BF0, D_00692BF4);
+    TOMkpActiveChrCursor(x[0], y[0], x[1], y[1], x[2], y[2], D_00692BF0, D_00692BF4);
 }

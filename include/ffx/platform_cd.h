@@ -11,7 +11,7 @@
 
 void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3);
 void func_00253628(int a, int b);
-void func_00253788(int a, int b);
+void SqsShoutStreamingDataSend(int a, int b);
 extern s32 D_00791600;
 void func_002E9B68(void);
 

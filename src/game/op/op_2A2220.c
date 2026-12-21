@@ -12,7 +12,7 @@
 #include "ffx/particle_light.h"
 #include "ffx/particle_work_ext.h"
 
-void func_002A2558(Chr *a0, int a1, s32 a2);
+void opus_chara_rgba_set(Chr *a0, int a1, s32 a2);
 void func_002A26B0(Chr *a0, int a1, s32 a2);
 void opus_chara_status_rgb_set(Chr *, s32);
 void func_00110C30(Chr *, s32, float);
@@ -37,7 +37,7 @@ void func_00110C30(Chr *, s32, float);
             : "r"(tmp)); \
     }
 
-u16 *func_002A2220(ScriptThread *th, u16 *instruction)
+u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
@@ -62,7 +62,7 @@ u16 *func_002A2220(ScriptThread *th, u16 *instruction)
         }
         OP_CLAMP_RGBA(rgba7, sub, 0x40, r2);
         pc += 1;
-        func_002A2558(chr, rgba7, th->inBattle);
+        opus_chara_rgba_set(chr, rgba7, th->inBattle);
         break;
     case 0x3000:
         {
@@ -155,7 +155,7 @@ u16 *func_002A2220(ScriptThread *th, u16 *instruction)
 }
 
 
-void func_002A2558(Chr *a0, int a1, s32 a2)
+void opus_chara_rgba_set(Chr *a0, int a1, s32 a2)
 {
     float vec[0x100];
     float *vp = vec;
@@ -185,17 +185,17 @@ void func_002A2558(Chr *a0, int a1, s32 a2)
                      : "r"(vp), "r"(a1)
                      : "$2", "$3", "memory");
     Ch_SetShadeCol(a0, vec[0], vec[1], vec[2], 0);
-    func_00110540(a0, vec[3], 0);
+    Ch_SetTransparent(a0, vec[3], 0);
     if (a2 != 0 && h0e < 0x20) {
         a0 = MsGetWeaponHandle(h0e, 0);
         if (a0 != 0) {
             Ch_SetShadeCol(a0, vec[0], vec[1], vec[2], 0);
-            func_00110540(a0, vec[3], 0);
+            Ch_SetTransparent(a0, vec[3], 0);
         }
         a0 = MsGetWeaponHandle(h0e, 1);
         if (a0 != 0) {
             Ch_SetShadeCol(a0, vec[0], vec[1], vec[2], 0);
-            func_00110540(a0, vec[3], 0);
+            Ch_SetTransparent(a0, vec[3], 0);
         }
     }
 }
@@ -234,12 +234,12 @@ void func_002A26B0(Chr *a0, int a1, s32 a2)
         h = MsGetWeaponHandle(h0e, 0);
         if (h != 0) {
             Ch_SetShadeCol(h, vec[0], vec[1], vec[2], 0);
-            func_00110540(h, vec[3], 0);
+            Ch_SetTransparent(h, vec[3], 0);
         }
         h = MsGetWeaponHandle(h0e, 1);
         if (h != 0) {
             Ch_SetShadeCol(h, vec[0], vec[1], vec[2], 0);
-            func_00110540(h, vec[3], 0);
+            Ch_SetTransparent(h, vec[3], 0);
         }
     }
 }
@@ -427,7 +427,7 @@ u16 *opu_ffxlight(ScriptThread *o, u16 *instruction)
         p += 5;
         break;
     case 0x3000:
-        func_002A2C68();
+        opus_ffxfocus_off();
         p += 1;
         break;
     case 0x4000:
@@ -445,7 +445,7 @@ void opus_ffxfocus_free(void) {
     }
 }
 
-void func_002A2C68(void) {
+void opus_ffxfocus_off(void) {
     s32 v = Sg_EnFocus(0);
 
     if (!D_00703FF0.flag8) {
@@ -487,7 +487,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
         {
             u32 a1_ = (u16)arg;
             u32 a2_ = a1_;
-            func_002D02E8(src, a1_, a2_, mask);
+            op_oef2_tex_clut_cue_multi(src, a1_, a2_, mask);
         }
         p += 2;
         break;
@@ -496,7 +496,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             p += 2;
             break;
         }
-        idx = func_00296390(src);
+        idx = opus_get_monster_index(src);
         if (idx < 0) {
             goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -573,7 +573,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 p_next = p + 2;
                 goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            idx = func_00296390(src);
+            idx = opus_get_monster_index(src);
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -594,9 +594,9 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 clut = op_oef2_a_get(src, 3, arg);
                 if (tex->relocated == 0) {
                     u32 tex_id = tex->header.halfwords[0] & 0x3FFF;
-                    int a = func_002CF880(tex, t0);
+                    int a = op_oef2_tex_pos_set(tex, t0);
                     u32 clut_id = clut->address;
-                    int b = func_002CF8D0(clut, t1);
+                    int b = op_oef2_clut_change_monster(clut, t1);
                     func_002B4BA8(src, tex_id, clut_id, a, b);
                 }
                 {
@@ -650,14 +650,14 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             }
         }
     case 0x3000:
-        if (func_002D0570(mask) != 0) {
+        if (op_oef2_tex_clut_cue_check(mask) != 0) {
             o->yieldTicks = 1;
         } else {
             p += 1;
         }
         break;
     case 0x4000:
-        func_002D02E8(src, (u16)arg, (u16)p[2], mask);
+        op_oef2_tex_clut_cue_multi(src, (u16)arg, (u16)p[2], mask);
         p += 3;
         break;
     case 0x5000:
@@ -708,7 +708,7 @@ u16 *opu_clut_load(ScriptThread *o, u16 *instruction)
         if (n != 0) {
             op_free(o->pool.heap, t->work.ptr);
             t->work.palette = op_malloc(o->pool.heap, n);
-            func_002A3BD8(chr, t->work.palette);
+            op_chara_hsv_make(chr, t->work.palette);
         } else {
             t->work.palette = 0;
         }
@@ -766,7 +766,7 @@ u16 *opu_clut_load(ScriptThread *o, u16 *instruction)
         cursor = &big[v & 7];
         slot = cursor;
         *(u_long128 *)((u8 *)cursor + offsetof(OpPaletteScratch, descriptor)) = *(u_long128 *)s;
-        func_002A3EC8(slot->hsv, s->data, opClutColorCount(s));
+        op_rgb_to_hsv(slot->hsv, s->data, opClutColorCount(s));
         x = slot->rgba;
         op_hsv_to_rgba(x, slot->hsv, opClutColorCount(s), (int)t->params[1].xyz[0], (int)t->params[1].xyz[1],
                        (int)t->params[1].xyz[2], (int)t->params[0].w);
@@ -817,7 +817,7 @@ u16 *opu_texture_load(ScriptThread *o, u16 *instruction)
         p += 3;
         break;
     case 0x5000:
-        func_0010B9B8(chr, 0);
+        Ch_TextureAnimSetEnable(chr, 0);
         p += 1;
         break;
     }
@@ -846,7 +846,7 @@ u16 *func_002A3600(ScriptThread *c, u16 *pc) {
 extern u8 *func_002CFA20(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_);
 extern void func_002A38A0(ScriptThread *, u8 *, int);
 
-u16 *func_002A3678(ScriptThread *o, u16 *instruction)
+u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 {
     s16 *p = (s16 *)instruction;
     ScriptSub *t = o->sub;
@@ -882,12 +882,12 @@ u16 *func_002A3678(ScriptThread *o, u16 *instruction)
         break;
     case 0x3000:
         func_002B2730(0);
-        func_002A2C68();
+        opus_ffxfocus_off();
         p += 1;
         break;
     case 0x6000:
         /* DEBT(CAST): The direct entry takes only arg0 and ignores the extra EE argument register. */
-        func_002B2E50((OpTimedHandler)func_002B2730, 0, 0, 1);
+        op_func_final_set((OpTimedHandler)func_002B2730, 0, 0, 1);
         p += 1;
         break;
     case 0x7000:
@@ -895,11 +895,11 @@ u16 *func_002A3678(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x4000:
-        func_002CF040((const OpImageTransfer *)&p[2], (u8 *)((u32)p[1] << 16));
+        op_gs_loadImage((const OpImageTransfer *)&p[2], (u8 *)((u32)p[1] << 16));
         p += 9;
         break;
     case 0x5000:
-        func_002CF1D0((const OpImageTransfer *)&p[2], (u_long128 *)((u32)p[1] << 16));
+        op_gs_store((const OpImageTransfer *)&p[2], (u_long128 *)((u32)p[1] << 16));
         p += 9;
         break;
     }
@@ -1127,7 +1127,7 @@ void func_002A3B38(void) {
 
 s32 op_chara_hsv_size_get(Chr *a) {
     s32 total = 0;
-    s32 n = func_00117BB8(a);
+    s32 n = Ch_ClutGetNb(a);
     s32 i;
 
     if (n == 0) {
@@ -1143,7 +1143,7 @@ s32 op_chara_hsv_size_get(Chr *a) {
     return 0;
 }
 
-void func_002A3BD8(Chr *chr, OpPaletteSnapshot *buf)
+void op_chara_hsv_make(Chr *chr, OpPaletteSnapshot *buf)
 {
     int n;
     OpHsv *dst;
@@ -1152,11 +1152,11 @@ void func_002A3BD8(Chr *chr, OpPaletteSnapshot *buf)
 
     if (op_get_chr_status_stone(chr) == 0) {
         dst = buf->colors;
-        buf->paletteCount = n = func_00117BB8(chr);
+        buf->paletteCount = n = Ch_ClutGetNb(chr);
         for (i = 0; i < n; i++) {
             buf->colorCount[i] = len = Ch_ClutGetSize(chr, i);
             if (len != 0) {
-                dst = func_002A3EC8(dst, func_00117C18(chr, i), len);
+                dst = op_rgb_to_hsv(dst, Ch_ClutGetOrgPtr(chr, i), len);
             }
         }
     }
@@ -1189,12 +1189,12 @@ void func_002A3D88(u32 *dst, const u32 *src, int count, int hue, int saturation,
     OpHsv *buf;
     int n;
 
-    buf = func_002B3888(blockColors * sizeof(*buf));
+    buf = op_spr_alloc(blockColors * sizeof(*buf));
     d = dst;
     s = src;
     n = count / blockColors;
     while (n > 0) {
-        func_002A3EC8(buf, s, blockColors);
+        op_rgb_to_hsv(buf, s, blockColors);
         s += blockColors;
         op_hsv_to_rgba(d, buf, blockColors, hue, saturation, value, blend);
         d += blockColors;
@@ -1202,13 +1202,13 @@ void func_002A3D88(u32 *dst, const u32 *src, int count, int hue, int saturation,
     }
     n = count / blockColors;
     if (count == n * blockColors) {
-        func_002A3EC8(buf, s, 0);
+        op_rgb_to_hsv(buf, s, 0);
         op_hsv_to_rgba(d, buf, 0, hue, saturation, value, blend);
     }
-    func_002B39C0(blockColors * sizeof(*buf));
+    op_spr_free(blockColors * sizeof(*buf));
 }
 
-OpHsv *func_002A3EC8(OpHsv *out, const void *src, long n)
+OpHsv *op_rgb_to_hsv(OpHsv *out, const void *src, long n)
 {
     const u8 *in = src;
     int r, g, b;
@@ -1370,7 +1370,7 @@ OpHsv *op_hsv_to_rgba(void *rgba, OpHsv *src, long n, int hue_deg, int saturatio
 }
 
 void func_002A4318(Oef2Hdr *a, s16 b, Oef2TextureCopy *out) {
-    func_002D07A0(a, b, out);
+    op_oef2_tex0_get(a, b, out);
 }
 
 void opus_all_clut_dispose(void) {
@@ -1383,7 +1383,7 @@ void opus_all_clut_dispose(void) {
     }
 }
 
-u16 *func_002A4380(ScriptThread *o, u16 *p)
+u16 *opu_local_link(ScriptThread *o, u16 *p)
 {
     ScriptSub *t = o->sub;
 

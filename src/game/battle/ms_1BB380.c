@@ -10,7 +10,7 @@
 
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
 
-int func_001BB380(int a, int b) {
+int MsGetDamagePoint(int a, int b) {
     int v[3];
     int m;
     MsGetDamageInfo(a, b, &v[0], &v[1], &v[2]);
@@ -153,7 +153,7 @@ int func_001BB7F8(int a, int b, int *outA, int *outB, int *outC) {
     return n;
 }
 
-int func_001BB930(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) {
+int MsGetDamageStatus(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) {
     u8 id = a;
     u32 v16 = 0;
     u32 v17 = 0;
@@ -300,7 +300,7 @@ int MsGetDamageLimit(int arg, int other) {
     return r;
 }
 
-void func_001BBDC0(int *a, int *b, int *c) {
+void MsGetRamPartyMember(int *a, int *b, int *c) {
     if (a != 0) {
         *a = D_003192B5[0];
     }
@@ -321,7 +321,7 @@ void *MsGetComData(int id, u8 **base) {
     switch (type) {
     case 0:
         if (base != 0) {
-            *base = func_001BB190(id);
+            *base = MsGetRamChrName(id);
         }
         break;
     case 2:
@@ -340,7 +340,7 @@ void *MsGetComData(int id, u8 **base) {
     case 7:
     case 11:
         if (base != 0) {
-            *base = func_001C0040(full);
+            *base = MsGetSaveWeaponName(full);
         }
         break;
     case 8:
@@ -445,15 +445,15 @@ void func_001BC158(BtlChr *p) {
     p->params.savedStatusFlags2 = 0;
 }
 
-u8 func_001BC190(int id) {
+u8 MsGetRamChrIconType(int id) {
     return MsGetChr(id)->params.f282;
 }
 
-u8 func_001BC1B0(int id) {
+u8 MsGetRamChrIconNumber(int id) {
     return MsGetChr(id)->params.f283;
 }
 
-int func_001BC1D0(int arg) {
+int MsGetRamChrDisableZan(int arg) {
     u8 id = arg;
     return (MsGetChr(id)->params.flags278 >> 9) & 1;
 }

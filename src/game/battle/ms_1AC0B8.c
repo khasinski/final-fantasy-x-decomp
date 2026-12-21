@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 #include "vu0.h"
 
-int func_001AC0B8(int id, int which) {
+int MsCameraCheckShake(int id, int which) {
     int r = 0;
     int i;
     MsCameraState *u;
@@ -25,7 +25,7 @@ int func_001AC0B8(int id, int which) {
     return r;
 }
 
-int func_001AC128(u32 i) {
+int MsScreenCheckShake(u32 i) {
     int r = 0;
     int j;
     MsScreen *p;
@@ -69,7 +69,7 @@ static inline void msNormalizeVector(void)
                      "vmulq.xyz $vf4, $vf4, Q");
 }
 
-void func_001AC188(Vec4 *dst, const Vec4 *matrix, const Vec4 *rhs)
+void MsMulMatrix(Vec4 *dst, const Vec4 *matrix, const Vec4 *rhs)
 {
     msLoadBasis(matrix);
     __asm__ volatile("lqc2     $vf8, 0(%0)\n"
@@ -95,7 +95,7 @@ void func_001AC188(Vec4 *dst, const Vec4 *matrix, const Vec4 *rhs)
                      : "memory");
 }
 
-void func_001AC200(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
+void MsApplyMatrix(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
     msLoadBasis(matrix);
     __asm__ volatile("lqc2 $vf8, 0(%0)" : : "r"(src) : "memory");
@@ -110,7 +110,7 @@ void func_001AC230(float *dst, const float *src)
     __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(dst) : "memory");
 }
 
-void func_001AC258(float *dst, float *src, float *origin, float scale)
+void MsVectorNormal2(float *dst, float *src, float *origin, float scale)
 {
     u32 scaleBits;
     __asm__ volatile("mfc1     %0, %1\n"
@@ -156,19 +156,19 @@ static __inline__ float vectorLength(int includeY)
     return saved;
 }
 
-float func_001AC2D0(float *v)
+float MsVectorLen(float *v)
 {
     VU0_LQC2(4, 0, v);
     return vectorLength(1);
 }
 
-float func_001AC310(float *v)
+float MsVectorLen2D(float *v)
 {
     VU0_LQC2(4, 0, v);
     return vectorLength(0);
 }
 
-float func_001AC348(float *a, float *b)
+float MsPointLen2D(float *a, float *b)
 {
     VU0_LQC2(4, 0, a);
     VU0_LQC2(6, 0, b);
@@ -176,7 +176,7 @@ float func_001AC348(float *a, float *b)
     return vectorLength(0);
 }
 
-float func_001AC388(float *a, float *b)
+float MsPointLen(float *a, float *b)
 {
     VU0_LQC2(4, 0, a);
     VU0_LQC2(6, 0, b);
@@ -184,7 +184,7 @@ float func_001AC388(float *a, float *b)
     return vectorLength(1);
 }
 
-void func_001AC3D0(float *dst, float *a, float *b)
+void MsAddPoint(float *dst, float *a, float *b)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -195,7 +195,7 @@ void func_001AC3D0(float *dst, float *a, float *b)
                      : "memory");
 }
 
-void func_001AC3E8(float *dst, float *a, float *b)
+void MsSubPoint(float *dst, float *a, float *b)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -260,7 +260,7 @@ float func_001AC458(s32 *dst, float *m, float *v, int unusedMode)
     return 1.0f / out[3];
 }
 
-void func_001AC528(float *dst, float *src, float a)
+void MsRotMatrixX(float *dst, float *src, float a)
 {
     float v0[4];
     float v1[4];
@@ -302,7 +302,7 @@ void func_001AC528(float *dst, float *src, float a)
                      : "memory");
 }
 
-void func_001AC5E0(float *dst, float *src, float a)
+void MsRotMatrixY(float *dst, float *src, float a)
 {
     float v0[4];
     float v1[4];
@@ -344,7 +344,7 @@ void func_001AC5E0(float *dst, float *src, float a)
                      : "memory");
 }
 
-void func_001AC698(float *dst, float *src, float a)
+void MsRotMatrixZ(float *dst, float *src, float a)
 {
     float v0[4];
     float v1[4];
@@ -386,7 +386,7 @@ void func_001AC698(float *dst, float *src, float a)
                      : "memory");
 }
 
-void func_001AC750(float *dst, const float *org, float a, float b, float r)
+void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
 {
     float v0[4];
     float v1[4];
@@ -523,7 +523,7 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     }
 }
 
-void func_001ACAE8(float *a, float *b, float *c)
+void MsScaleAboutPoint(float *a, float *b, float *c)
 {
     __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                      "vmove.xyzw $vf0, $vf2\n"
@@ -546,7 +546,7 @@ void func_001ACAE8(float *a, float *b, float *c)
                      : "memory");
 }
 
-void func_001ACB10(float *v, float scale)
+void MsMulVector(float *v, float scale)
 {
     u32 scaleBits;
     __asm__ volatile("mfc1     %0, %1\n"
@@ -559,7 +559,7 @@ void func_001ACB10(float *v, float scale)
                      : "memory");
 }
 
-void func_001ACB28(float *v, float scale)
+void MsDivVector(float *v, float scale)
 {
     u32 scaleBits;
     __asm__ volatile("mfc1     %0, %1\n"
@@ -574,7 +574,7 @@ void func_001ACB28(float *v, float scale)
                      : "memory");
 }
 
-void func_001ACB48(float *dst, float *eye, float *at, float *up, float roll)
+void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll)
 {
     float *p_dst = dst;
     float *p1;
@@ -658,7 +658,7 @@ void func_001ACB48(float *dst, float *eye, float *at, float *up, float roll)
                      : "memory");
 }
 
-void func_001ACCB0(Vec4 *dst, const Vec4 *screen)
+void MsScreenMatrix(Vec4 *dst, const Vec4 *screen)
 {
     const Vec4 *offset = screen + 7;
     const Vec4 *scale = screen + 1;
@@ -727,20 +727,20 @@ int func_001ACD48(float x, float z, float x2, float z2)
 }
 
 
-int func_001ACDB8(void) {
+int Rng_ClockSeed(void) {
     u8 b[8];
     func_002E2128(b);
     return (b[0] ^ b[1] ^ b[2] ^ b[3] ^ b[4] ^ b[5] ^ b[6] ^ b[7]) + 1;
 }
 
-void func_001ACE18(s32 arg0)
+void MsRandMize(s32 arg0)
 {
     s32 *output;
     s32 seed;
     s32 remaining;
 
     remaining = 0x43;
-    seed = func_001ACDB8();
+    seed = Rng_ClockSeed();
     seed *= arg0 + 1;
     /* DEBT(ORDER): independent seed updates retain original scheduling. */
     D_00317130 = (seed * 0x420C56D7) + 0x2E0A;
@@ -762,7 +762,7 @@ int func_001ACEA0(void) {
     return D_00317130 & 0x7FFFFFFF;
 }
 
-float func_001ACED8(void) {
+float frnd(void) {
     union { u32 u; float f; } v;
 
     v.u = (func_001ACEA0() & 0x7FFFFF) | 0x3F800000;
@@ -772,8 +772,8 @@ float func_001ACED8(void) {
 int func_001ACF10(void) {
     int v;
 
-    /* DEBT(TYPE): func_002D4138 returns s64; this caller was compiled against an int prototype */
-    v = D_00317134 * 0x6C078965 + ((int (*)(void))func_002D4138)() + 0x4F07;
+    /* DEBT(TYPE): TkGetTotalSyncVCounter returns s64; this caller was compiled against an int prototype */
+    v = D_00317134 * 0x6C078965 + ((int (*)(void))TkGetTotalSyncVCounter)() + 0x4F07;
     D_00317134 = (v >> 16) + (v << 16);
     return D_00317134 & 0x7FFFFFFF;
 }

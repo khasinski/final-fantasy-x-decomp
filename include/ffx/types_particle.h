@@ -205,7 +205,7 @@ typedef struct ParticleLensWork {
     u8 intervalMinusOne;
     u8 rangeBias;
     u8 directional;
-    /* func_00282798 replaces xyz and preserves the angular limit in W. */
+    /* KeVu0CopyVecXYZ replaces xyz and preserves the angular limit in W. */
     struct {
         float xyz[3];
         float angularLimit;

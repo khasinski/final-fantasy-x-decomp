@@ -5,7 +5,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-s32 func_001106A8(Chr *chr, int on, int mask)
+s32 Chr_SetHideFlags(Chr *chr, int on, int mask)
 {
     s32 old = (chr->b18C & mask) != 0;
 
@@ -20,20 +20,20 @@ s32 func_001106A8(Chr *chr, int on, int mask)
 
 s32 graphicLevelGetNameHash(Chr *a, s32 b)
 {
-    return func_001106A8(a, b, 1);
+    return Chr_SetHideFlags(a, b, 1);
 }
 
 s32 func_00110718(Chr *a, s32 b)
 {
-    return func_001106A8(a, b, 2);
+    return Chr_SetHideFlags(a, b, 2);
 }
 
-s32 func_00110738(Chr *a, s32 b)
+s32 Ch_SetHideBattle(Chr *a, s32 b)
 {
-    return func_001106A8(a, b, 0x10);
+    return Chr_SetHideFlags(a, b, 0x10);
 }
 
-s8 func_00110758(Chr *chr)
+s8 Ch_GetHide(Chr *chr)
 {
     return chr->b18C;
 }
@@ -43,7 +43,7 @@ s32 Ch_GetHideEvent(Chr *chr)
     return (u8)chr->b18C & 1;
 }
 
-void func_00110770(Chr *chr, float v)
+void Ch_SetScaleAll(Chr *chr, float v)
 {
     chr->f60 = chr->f64 = chr->f68 = v;
 }
@@ -83,7 +83,7 @@ float Ch_GetScaleZ(Chr *chr)
     return chr->f68;
 }
 
-void func_001107D8(Chr *chr, float *x, float *y, float *z)
+void Ch_GetScale(Chr *chr, float *x, float *y, float *z)
 {
     if (x) {
         *x = chr->f60;
@@ -101,7 +101,7 @@ void Ch_SetGravMode(Chr *chr, int v)
     chr->gravityMode = v;
 }
 
-s8 func_00110818(Chr *chr)
+s8 Ch_GetGravMode(Chr *chr)
 {
     return chr->gravityMode;
 }
@@ -121,22 +121,22 @@ void Ch_SetOrgMatrix(Chr *chr, float *matrix)
     chr->orgMatrix = matrix;
 }
 
-void func_00110838(Chr *chr, float v)
+void Ch_SetOrgMatrixScale(Chr *chr, float v)
 {
     chr->f114 = v;
 }
 
-float *func_00110840(Chr *chr)
+float *Ch_GetOrgMatrix(Chr *chr)
 {
     return chr->orgMatrix;
 }
 
-void func_00110848(Chr *chr, float v)
+void Ch_SetHiju(Chr *chr, float v)
 {
     chr->f504 = v;
 }
 
-void func_00110850(Chr *chr, s32 i, s32 v)
+void Ch_MotionSetMoves(Chr *chr, s32 i, s32 v)
 {
     if (v == -1) {
         chr->w768[i] = D_00303868[i];
@@ -145,7 +145,7 @@ void func_00110850(Chr *chr, s32 i, s32 v)
     }
 }
 
-float func_00110888(Chr *chr, float v)
+float Ch_MoveSetChgRun(Chr *chr, float v)
 {
     float old = chr->f17C;
 
@@ -157,7 +157,7 @@ float func_00110888(Chr *chr, float v)
     return old;
 }
 
-s8 func_001108B8(Chr *chr, int v)
+s8 Ch_SetShadowMode(Chr *chr, int v)
 {
     s8 old = chr->b18F;
 

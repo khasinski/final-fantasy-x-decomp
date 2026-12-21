@@ -183,7 +183,7 @@ void func_01B021C0(void)
     void *s0 = func_01B02608(-1);
 
     func_01B04150(-1, 0x3C00, 0x2EE0);
-    func_002A7308((void *)D_01B08180, s0, 1, 0);
+    op_mdc_all_make_delhide((void *)D_01B08180, s0, 1, 0);
 }
 
 int func_01B02210(void)

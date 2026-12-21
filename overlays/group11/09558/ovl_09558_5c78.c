@@ -20,8 +20,8 @@ void func_01B05C78(ModelBuild *arg)
     func_0010D3A8(character, -1, 0x2EE0);
     flag = arg->flags;
     if (flag != 0) {
-        func_002A7308(arg->buffer, character, arg->mode, arg->work);
+        op_mdc_all_make_delhide(arg->buffer, character, arg->mode, arg->work);
     } else {
-        func_002A72F8(arg->buffer, character, arg->mode, arg->work);
+        op_mdc_all_make(arg->buffer, character, arg->mode, arg->work);
     }
 }

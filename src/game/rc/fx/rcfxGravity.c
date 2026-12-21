@@ -8,7 +8,7 @@
 #include "vu0.h"
 
 
-void func_001A5358(RcfxForce *force, R2Obj1A44 *particles)
+void rcfxWindCalc(RcfxForce *force, R2Obj1A44 *particles)
 {
     RcfxWind *wind = (RcfxWind *)force;
     Vec4 t0;
@@ -45,7 +45,7 @@ void func_001A5358(RcfxForce *force, R2Obj1A44 *particles)
 
     if (nrm != 0) {
         for (i = 0; i < cnt; i++) {
-            float f = func_0018F0E8(&t0, &nrm[i]);
+            float f = rcVec3fDot(&t0, &nrm[i]);
             VU0_SCALE_XYZ_VF31(&t1, &nrm[i], f);
 
             __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(&dst[i]) : "memory");
@@ -71,7 +71,7 @@ void func_001A5358(RcfxForce *force, R2Obj1A44 *particles)
 RcfxGravity *rcfxGravityNew(void) {
     RcfxGravity *p = _rcAlloc(sizeof(*p), D_0056DE60, 0x12);
 
-    func_001A5558(p);
+    rcfxGravityInit(p);
     return p;
 }
 
@@ -79,10 +79,10 @@ void func_001A5550(RcfxForce *p) {
     func_0018FC10(p);
 }
 
-void func_001A5558(RcfxGravity *o) {
+void rcfxGravityInit(RcfxGravity *o) {
     o->base.id = 0x30002;
     o->base.destroy = func_001A5550;
-    o->base.apply = func_001A55A8;
+    o->base.apply = rcfxGravityCalc;
     o->base.w8 = 0;
     o->base.wC = 0;
     o->base.reset = 0;

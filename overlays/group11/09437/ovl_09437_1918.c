@@ -18,7 +18,7 @@ void func_01B01918(void) {
     D_01B0A600 = 10;
     D_01B0A604 = 0;
     D_01B0A60C = 0;
-    D_01B0A5FC = func_002B2E10(func_01B014C0, 0, 0, 0);
+    D_01B0A5FC = op_func_after_ot3d_set(func_01B014C0, 0, 0, 0);
 }
 
 void func_01B01968(P9Vm *arg0) {
@@ -50,7 +50,7 @@ void func_01B01968(P9Vm *arg0) {
 
 void func_01B01A50(void) {
     func_0011ABA8(0);
-    func_002B2F18(D_01B0A5FC);
+    op_func_after_ot3d_free(D_01B0A5FC);
     D_01B0A5FC = -1;
     D_01B0A608 = func_001BBCF8(D_01B0A500, func_01B03878(0));
 }

@@ -31,7 +31,7 @@ int func_01B01978(void)
             void *p = D_01B00788;
             float v = D_01B01000;
             __asm__("" :  :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            func_00110540(p, v, 0);
+            Ch_SetTransparent(p, v, 0);
         }
         func_01B01410(D_01B01000);
         if (D_01B01000 == 0.0f) {

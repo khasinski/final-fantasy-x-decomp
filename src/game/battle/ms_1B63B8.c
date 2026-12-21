@@ -34,7 +34,7 @@ float MsGetChrCamWidth(int id) {
     float r = 0.0f;
     BtlChr *c = MsGetChr(i);
     if (c->chr != 0) {
-        r = func_00110950(c->chr) * c->f68;
+        r = Ch_GetThicknessBtlCam(c->chr) * c->f68;
     }
     return r;
 }
@@ -44,7 +44,7 @@ float MsGetChrCamHeight(int id) {
     float r = 0.0f;
     BtlChr *c = MsGetChr(i);
     if (c->chr != 0) {
-        r = func_00110980(c->chr) * c->f64;
+        r = Ch_GetCamHeight(c->chr) * c->f64;
     }
     return r;
 }
@@ -73,7 +73,7 @@ s8 MsGetChrStatStone(int id) {
     return 0;
 }
 
-int func_001B65D8(int arg) {
+int MsGetChrStatZombie(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         return (MsGetChr(id)->params.statusFlags >> 1) & 1;
@@ -89,7 +89,7 @@ int func_001B6620(int arg) {
     return 0;
 }
 
-void func_001B6660(BtlChr *c, float *out) {
+void MsGetTransChrPos(BtlChr *c, float *out) {
     if (c->fFF != 0xFF) {
         Chr *t = MsGetChrHandle(c->fFF);
         if (t) {
@@ -114,7 +114,7 @@ void func_001B66E0(BtlChr *c, float *v) {
         if (chr != 0) {
             Ch_GetPos(chr, &v[0], &v[1], &v[2]);
         } else {
-            func_001B6660(c, v);
+            MsGetTransChrPos(c, v);
         }
     }
     v[3] = 1.0f;
@@ -178,7 +178,7 @@ int func_001B69D0(int id, float *pos) {
         BtlChr *c = MsGetChr(id);
         float *p;
         if (c->chr != 0) {
-            p = func_00110840(c->chr);
+            p = Ch_GetOrgMatrix(c->chr);
         } else {
             p = 0;
         }
@@ -201,7 +201,7 @@ int func_001B69D0(int id, float *pos) {
     return 0;
 }
 
-float func_001B6AD0(int id, float a) {
+float MsGetChrTargetDir(int id, float a) {
     float b = 0.0f;
     BtlChr *c;
 
@@ -245,7 +245,7 @@ int MsSetChrPos(int arg, float *v) {
     return 0;
 }
 
-int func_001B6C30(u8 id, float *v) {
+int MsSetChrPos2D(u8 id, float *v) {
     if (MsBtlChrNumCheck(id) != 0) {
         Chr *c = MsGetChr(id)->chr;
         if (c != 0) {
@@ -321,7 +321,7 @@ int func_001B6E48(int arg, float *out) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
         if (c->chr != 0) {
-            *out = func_00110288(c->chr);
+            *out = Ch_GetRot(c->chr);
             return -1;
         }
     }
@@ -339,12 +339,12 @@ float MsGetChrBtlDir(int arg) {
     return 0;
 }
 
-int func_001B6EF8(int arg, float v) {
+int MsSetChrRot(int arg, float v) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id) != 0) {
         Chr *c = MsGetChr(id)->chr;
         if (c != 0) {
-            func_00110300(c, v);
+            Ch_SetRot(c, v);
             return -1;
         }
     }
@@ -378,11 +378,11 @@ int func_001B6FD8(int arg, int v) {
 }
 
 void *MsGetScreenMatrix(void);
-void func_001AC188(void *dst, void *a, void *b);
+void MsMulMatrix(void *dst, void *a, void *b);
 float func_001AC458(void *dst, void *mat, void *src, int flag);
 float MsGetChrGround(int id);
 
-int func_001B7028(int id) {
+int MsGetChrLimitBarFlag(int id) {
     float m[16];
     float pos[4];
     int v50[4];
@@ -398,7 +398,7 @@ int func_001B7028(int id) {
         r = 1;
         func_001B6790(id, pos);
         pos[1] = MsGetChrGround(id) - c->f1AC;
-        func_001AC188(m, MsGetScreenMatrix(), func_001A9ED0());
+        MsMulMatrix(m, MsGetScreenMatrix(), MsGetCameraMatrix());
         w = func_001AC458(v50, m, pos, 1);
         func_001D8128(v50[0], v50[1], &x, &y);
         if (w <= 0.0f) {
@@ -446,7 +446,7 @@ int MsSetChrDirTarget(int id, int a, int b, int c, int d, int e) {
     return 0;
 }
 
-void func_001B72A0(u8 id) {
+void MsSetChrDirLeave(u8 id) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
         if (c->directionFramesLeft != 0) {

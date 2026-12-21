@@ -42,7 +42,7 @@ void func_01B01DE8(void *arg0, void *arg1)
         t = (float)c / 50.0f;
         f = (1.0f - t) * f + t * 1.5707963705062866f;
         if (c == 0) {
-            func_002B2F18(D_01B096A8);
+            op_func_after_ot3d_free(D_01B096A8);
             D_01B096A8 = -1;
             s->wE10++;
         }

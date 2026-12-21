@@ -53,7 +53,7 @@ void func_01B04620(void *a0)
     subA->count = count;
     subA->completed = 0;
     func_01B066E8();
-    func_00110540(func_01B06578(), 0.0f, 1);
+    Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }
 
 void func_01B047C0(P9Vm *a0)

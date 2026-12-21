@@ -30,7 +30,7 @@ void func_00226C78(int a, int b, int c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_001F5F50(p + 1, c, a, b, d);
+    D_0069384C = (CmdRec *)TOAdpValueFontMClutRight(p + 1, c, a, b, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -46,7 +46,7 @@ void func_00226D00(int a, int b, int c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_001F6400(p + 1, c, a, b, d);
+    D_0069384C = (CmdRec *)TOAdpValueFont3d80(p + 1, c, a, b, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -62,7 +62,7 @@ void func_00226D88(int a, int b, int c)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_001F4C58(p + 1, a, b, c);
+    D_0069384C = TOAdpShapeByKind(p + 1, a, b, c);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -120,7 +120,7 @@ void func_00226F28(FlagRec *a)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226FC0(FlagRec *r) { func_00225718(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->x08, r->x0C); }
+void func_00226FC0(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->x08, r->x0C); }
 
 void func_00226FE0(FlagRec *a)
 {
@@ -173,41 +173,41 @@ void func_002270F8(int a, int b, int c)
     }
 }
 
-void func_002271B0(int x, int y, int w, int h, int id, int e, int k)
+void TkMn2DrawStatusPlate(int x, int y, int w, int h, int id, int e, int k)
 {
     u8 *s = (u8 *)MsGetSavePlayerPtr(id); /* DEBT(CAST): byte table view of the party slot */
 
     func_00226D88(x, y, 0x10);
     func_00226E10(x + w + 0x58, y + h, 0x10A);
-    func_00226350(x + 0x1D, y + 1, func_00220A78(e), 0);
+    TkMn2DrawMesL(x + 0x1D, y + 1, TOMenuGetStatusMes(e), 0);
     func_00226C78(x + 0xD3, y + 6, s[k], 0);
 }
 
 void TkMn2GetCommonPlate(void *o_, const void *a1, const void *a2, const void *a3, int t0, int t1) {
     FlagRec *o = o_;
 
-    func_002273A0(a1, o->rect);
+    TkMn2SeqGetRect(a1, o->rect);
     o->x08 = TkMn2SeqGetColor(a2);
     o->x0C = TkMn2SeqGetColor(a3);
     o->x10 = t0;
     o->x14 = t1;
 }
 
-void func_00227310(int a0, FlagRec *o, const void *a2, const void *a3, const void *t0, int t1, int t2) {
-    func_002273C0(a0, a2, o->rect);
-    o->x08 = func_002273F8(a0, a3);
-    o->x0C = func_002273F8(a0, t0);
+void TkMn2GetCommonPlateCustom(int a0, FlagRec *o, const void *a2, const void *a3, const void *t0, int t1, int t2) {
+    TkMn2SeqGetRectCustom(a0, a2, o->rect);
+    o->x08 = TkMn2SeqGetColorCustom(a0, a3);
+    o->x0C = TkMn2SeqGetColorCustom(a0, t0);
     o->x10 = t1;
     o->x14 = t2;
 }
 
-void func_002273A0(const void *name, void *rect_) {
+void TkMn2SeqGetRect(const void *name, void *rect_) {
     s16 *rect = rect_;
 
     TOSeqGetRect(1, name, rect, rect + 1, rect + 2, rect + 3);
 }
 
-void func_002273C0(int a0, const void *a1, s16 *rect) { TOSeqGetRect(a0, a1, rect, rect + 1, rect + 2, rect + 3); }
+void TkMn2SeqGetRectCustom(int a0, const void *a1, s16 *rect) { TOSeqGetRect(a0, a1, rect, rect + 1, rect + 2, rect + 3); }
 
 int TkMn2SeqGetColor(const void *id) {
     int v;
@@ -216,7 +216,7 @@ int TkMn2SeqGetColor(const void *id) {
     return v;
 }
 
-int func_002273F8(int a0, const void *a1) {
+int TkMn2SeqGetColorCustom(int a0, const void *a1) {
     int v;
 
     TOSeqGetColor(a0, a1, &v);
@@ -237,17 +237,17 @@ s16 TkMn2SeqGetNumCustom(int a0, const void *a1) {
     return v;
 }
 
-void func_00227460(const void *name, void *out_) {
+void TkMn2SeqGetPos(const void *name, void *out_) {
     s16 *out = out_;
 
     TOSeqGetPoint(1, name, out, out + 1);
 }
 
-void func_00227478(int a0, const void *a1, s16 *out) { TOSeqGetPoint(a0, a1, out, out + 1); }
+void TkMn2SeqGetPosCustom(int a0, const void *a1, s16 *out) { TOSeqGetPoint(a0, a1, out, out + 1); }
 
-void func_00227480(const void *name) { TOSeqStartScene(1, name); }
+void TkMn2SeqStartScene(const void *name) { TOSeqStartScene(1, name); }
 
-void func_00227490(const void *name) { TOSeqStopScene(1, name); }
+void TkMn2SeqStopScene(const void *name) { TOSeqStopScene(1, name); }
 
 void func_002274A0(int y, int h, int mode, int ratio)
 {
@@ -338,7 +338,7 @@ u8 *TkMn2GetAbilityHelp(int id) {
     return pos;
 }
 
-u8 *func_00227768(int id) {
+u8 *TkMn2GetAbilityMes(int id) {
     u8 *pos;
     int sel = func_0013A398() != 0;
     BattleAutoAbility *t = MsGetRomAbility(id, &pos);
@@ -347,7 +347,7 @@ u8 *func_00227768(int id) {
     return pos;
 }
 
-u8 *func_002277C0(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()); }
+u8 *TkMn2ArmsMes(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()); }
 
 extern s16 D_00325878[2];
 

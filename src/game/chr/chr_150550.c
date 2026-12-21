@@ -8,7 +8,7 @@
 
 int Native_403a_AccSetDrawChr(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00118A70(AtelPopStackInteger(a, ctx));
+    Sg_AccEnableBG(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -17,25 +17,25 @@ int func_00150578(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = AtelPopStackInteger(a, ctx);
-    func_00121C28(AtelPopStackInteger(a, ctx), v1);
+    Sg_IdSetEffectTable(AtelPopStackInteger(a, ctx), v1);
     return 0;
 }
 
 int Native_403c_SetWaterLimit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001078B0(AtelPopStackFloat(a, ctx));
+    Sg_SetWaterLimit(AtelPopStackFloat(a, ctx));
     return 0;
 }
 
 int Native_4001_SetSuimen(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    ((void (*)(double))func_00107888)(func_002ED038(AtelPopStackFloat(a, ctx))); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
+    ((void (*)(double))Sg_SetSuimen)(func_002ED038(AtelPopStackFloat(a, ctx))); /* DEBT(CAST): called unprototyped in the original (float promoted to double) */
     return 0;
 }
 
 int Native_403d_SgMemSetFast(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_0011BD80(AtelPopStackInteger(a, ctx));
+    Sg_MemSetFast(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -55,7 +55,7 @@ int Native_403f_CameraGetYaw(void) {
 
 int func_001506D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001163C8(AtelPopStackFloat(a, ctx));
+    Sg_PlayerSetControlAngle(AtelPopStackFloat(a, ctx));
     return 0;
 }
 
@@ -72,7 +72,7 @@ int Native_4043_SetShadowDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = AtelPopStackInteger(a, ctx);
-    func_0010C198(AtelPopStackInteger(a, ctx), v1);
+    Ch_DrawSetShadowDir(AtelPopStackInteger(a, ctx), v1);
     return 0;
 }
 
@@ -86,7 +86,7 @@ int Native_4044_DropThree(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_4045_PlayerSetDiving(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001163B8(AtelPopStackInteger(a, ctx));
+    Sg_PlayerSetDiving(AtelPopStackInteger(a, ctx));
     return 0;
 }
 

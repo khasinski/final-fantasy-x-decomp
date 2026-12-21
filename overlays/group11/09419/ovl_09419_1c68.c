@@ -37,7 +37,7 @@ int func_01B01C68(PtPool_09419_1c68 *pool)
     int i;
     PtObj_09419_1c68 *obj;
 
-    func_00107428((struct Chr *)D_01B01054, 1, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos((struct Chr *)D_01B01054, 1, 0, (struct Vec4 *)pos);
     if (D_01B01060 < 0x50) {
         for (i = 0; i < 12; i++) {
             func_01B01658(pool, D_01B00FD0, pos);

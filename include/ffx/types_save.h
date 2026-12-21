@@ -190,7 +190,7 @@ typedef struct MonsterCaptureEntry {
 typedef struct SaveBattleHistory {
     u16 itemsGained[16]; /* D_0031D69C */
     u16 itemsSpent[16]; /* D_0031D6BC */
-    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (func_001E19A8); a late save fills 139 entries.
+    u8 monsterCaptures[512]; /* capture count per monster, 0..10 (AddMonsterCapture); a late save fills 139 entries.
                                 DEBT(TYPE): ATEL can pass unchecked 12-bit indices. */
     u16 monstersMet[32]; /* D_0031D8DC */
     u16 monstersDefeated[32]; /* D_0031D91C */
@@ -255,7 +255,7 @@ typedef struct SaveData {
     /* 0x1EC */ AtelSaveVars eventVars;
     /* 0x11EC */ u8 x11EC[0x1000];
     /* 0x21EC */ SaveSphereGrid sphereGrid;
-    /* 0x350C */ u8 guideExplored[4][0x200]; /* func_001BE510: 64x64 explored-cell bitmap for each guide map (rcbgGuide) */
+    /* 0x350C */ u8 guideExplored[4][0x200]; /* MsGetSaveWalkMap: 64x64 explored-cell bitmap for each guide map (rcbgGuide) */
     SaveMenu menu;
     SaveCommandPanel commandPanel;
     SaveParty party;

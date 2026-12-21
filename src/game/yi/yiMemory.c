@@ -19,11 +19,11 @@ void func_0017DB20(void) {
     func_002EF240(D_0056C6A8, 0x40);
 }
 
-void *func_0017DBA0(int size) {
+void *yiMalloc(int size) {
     return user_malloc(size, 0xC, D_0056C6B0, -1);
 }
 
-void *func_0017DBC8(int size) {
+void *yiMalloc64(int size) {
     func_0011C348(0x40);
     return user_malloc(size, 0xC, D_0056C6B0, -1);
 }
@@ -32,12 +32,12 @@ void *func_0017DC08(int size) {
     return func_0011D420(size, 0xC, D_0056C6B0, -1);
 }
 
-void *func_0017DC30(int size) {
+void *yiMallocQuiet(int size) {
     func_0011BF40(1);
     return user_malloc(size, 0xC, D_0056C6B0, -1);
 }
 
-void func_0017DC70(void *h) {
+void yiFree(void *h) {
     func_0011D590(h, 0xC);
 }
 

@@ -5,7 +5,7 @@
 #include "ffx/movie_work.h"
 #include "ffx/tex_anim.h"
 
-void func_00161AA0(int a0, int a1, int a2)
+void TexAnim_StartOld(int a0, int a1, int a2)
 {
     TexAnimSlot *r = &D_0078D898[a0];
 
@@ -26,7 +26,7 @@ void func_00161AA0(int a0, int a1, int a2)
 }
 
 extern char D_0056B9B0[];
-void func_00162500(int a0, int a1, int a2);
+void tex_anim_pos_set_old(int a0, int a1, int a2);
 
 typedef struct {
     u8 b00;
@@ -42,7 +42,7 @@ typedef struct {
     u8 pad08[0x90 - 8];
 } TaDataEntOld;
 
-void func_00161B00(int idx, Chr *owner, ChrParamSub *sub)
+void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
 {
     TaFileHdrOld *hdr = (TaFileHdrOld *)D_0078D898[idx].header;
     TexAnimWorkOld *w;
@@ -75,21 +75,21 @@ void func_00161B00(int idx, Chr *owner, ChrParamSub *sub)
         if (w->map.b[i] != -1) {
             switch (w->map.b[i]) {
             case 0:
-                func_00161AA0(idx, i, 2);
-                func_00162500(idx, i, 0);
+                TexAnim_StartOld(idx, i, 2);
+                tex_anim_pos_set_old(idx, i, 0);
                 break;
             case 4:
-                func_00161AA0(idx, i, 0);
-                func_00162500(idx, i, 0);
+                TexAnim_StartOld(idx, i, 0);
+                tex_anim_pos_set_old(idx, i, 0);
                 break;
             case 1:
             case 3:
-                func_00161AA0(idx, i, 1);
-                func_00162500(idx, i, 0);
+                TexAnim_StartOld(idx, i, 1);
+                tex_anim_pos_set_old(idx, i, 0);
                 break;
             case 2:
-                func_00161AA0(idx, i, 3);
-                func_00162500(idx, i, 0);
+                TexAnim_StartOld(idx, i, 3);
+                tex_anim_pos_set_old(idx, i, 0);
                 {
                     register int mv __asm__("$8") = w->map.b[i]; /* DEBT(REG): test the reloaded map entry in t0 after channel setup. */
                     if (mv != -1) {
@@ -331,7 +331,7 @@ int chr_texanim_draw_sub_old(int index, int value)
     return value;
 }
 
-void func_00162488(ChrParamSub *sub, int idx)
+void chr_texanim_memory_move_old(ChrParamSub *sub, int idx)
 {
     TexAnimWorkOld *w;
     int i = 0;
@@ -346,7 +346,7 @@ void func_00162488(ChrParamSub *sub, int idx)
     }
 }
 
-void func_00162500(int a0, int a1, int a2)
+void tex_anim_pos_set_old(int a0, int a1, int a2)
 {
     TexAnimSlot *r = &D_0078D898[a0];
 
@@ -387,7 +387,7 @@ void func_00162500(int a0, int a1, int a2)
     }
 }
 
-void func_001625B0(int i, int mode, int v)
+void tex_anim_no_set_old(int i, int mode, int v)
 {
     TexAnimSlot *r;
     TexAnimChannel *s;

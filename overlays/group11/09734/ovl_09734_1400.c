@@ -28,7 +28,7 @@ int func_01B01430(void)
         D_01B00AA0 -= 1.0f / D_01B007B0;
     }
     D_01B00AA0 = (D_01B00AA0 < 0.0f) ? 0.0f : ((D_01B00AA0 > 1.0f) ? 1.0f : D_01B00AA0);
-    func_00110540(D_01B006A8, D_01B00AA0, 0);
+    Ch_SetTransparent(D_01B006A8, D_01B00AA0, 0);
     func_01B00C98(D_01B00AA0);
     if (D_01B00AA0 == 0.0f) {
         D_01B00AA4 = 1;

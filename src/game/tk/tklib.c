@@ -29,7 +29,7 @@ u8 func_00124488(void)
     return D_00580E67;
 }
 
-AtelRumbleBank *func_00124498(void)
+AtelRumbleBank *TkGetCommonVibrate(void)
 {
     return &D_00588EC0;
 }
@@ -41,7 +41,7 @@ void func_001244A8(u8 v)
 
 void func_001244B8(void)
 {
-    func_002D9880();
+    FFXGetAsiaMode();
 }
 
 u8 TkGetTGS(void)
@@ -64,7 +64,7 @@ void TkMsImportantSet(int a)
 
 void func_00124528(int i)
 {
-    func_001DD998(i);
+    MsImportantReset(i);
 }
 
 int func_00124530(void)
@@ -79,7 +79,7 @@ u8 func_00124540(void)
     return D_00308935;
 }
 
-void func_00124550(SaveData *r)
+void TkBackupEventJump(SaveData *r)
 {
     r->snapshot.eventId = r->location.eventId;
     r->snapshot.previousEventId = r->location.previousEventId;
@@ -96,13 +96,13 @@ void TkSetEvSaveStatus(SaveData *r)
     r->restoreEvent = 1;
 }
 
-void func_001245A8(SaveData *r)
+void TkRestoreEventJumpMapIndex(SaveData *r)
 {
     r->location.previousEventId = r->snapshot.previousEventId;
     r->location.previousEntry = r->snapshot.previousEntry.byte;
 }
 
-void func_001245C0(SaveData *r)
+void TkRestoreEventJumpPrev(SaveData *r)
 {
     r->location.previousMap = r->snapshot.previousMap;
     r->location.previousMapParam = r->snapshot.previousMapParam;
@@ -143,22 +143,22 @@ s32 TkGetEncountCounterEventStart(void)
     return D_00580E60;
 }
 
-int func_00124648(void)
+int TkGetEventNewGame(void)
 {
-    return func_00124828()->x2B;
+    return TkGetSaveEventAddress()->x2B;
 }
 
-int func_00124668(int v)
+int TkSetEventNewGame(int v)
 {
-    func_00124828()->x2B = v;
+    TkGetSaveEventAddress()->x2B = v;
 }
 
-void func_00124690(s32 v)
+void TkSetDebugMenuStatus(s32 v)
 {
     D_00580E64 = (v != 0);
 }
 
-u8 func_001246A0(void)
+u8 TkGetDebugMenuStatus(void)
 {
     return D_00580E64;
 }
@@ -171,23 +171,23 @@ void *TkMalloc(s32 size)
     return user_malloc(n, 4, 0, -1);
 }
 
-void func_00124708(int unused)
+void TkMemLock(int unused)
 {
-    func_0011C328(0, D_0056A080, 0x173);
-    func_0011C328(1, D_0056A080, 0x174);
+    Sg_MemCheck(0, D_0056A080, 0x173);
+    Sg_MemCheck(1, D_0056A080, 0x174);
 }
 
-void func_00124748(int unused)
+void TkMemUnlock(int unused)
 {
-    func_0011C328(0, D_0056A080, 0x17E);
-    func_0011C328(1, D_0056A080, 0x17F);
+    Sg_MemCheck(0, D_0056A080, 0x17E);
+    Sg_MemCheck(1, D_0056A080, 0x17F);
 }
 
 void TkFree(void *buffer)
 {
     func_0011D590(buffer, 4);
-    func_0011C328(0, D_0056A080, 0x18E);
-    func_0011C328(1, D_0056A080, 0x18F);
+    Sg_MemCheck(0, D_0056A080, 0x18E);
+    Sg_MemCheck(1, D_0056A080, 0x18F);
 }
 
 void TkSetMapGroupDrawStatus(s32 bit, s32 on)
@@ -202,9 +202,9 @@ void TkSetMapGroupDrawStatus(s32 bit, s32 on)
     yiSetDrawMask(m);
 }
 
-SaveData *func_00124828(void)
+SaveData *TkGetSaveEventAddress(void)
 {
-    return func_001BE338();
+    return MsGetSaveEventAddress();
 }
 
 void func_00124848(s32 v)
@@ -212,29 +212,29 @@ void func_00124848(s32 v)
     D_00580E48 = v;
 }
 
-void func_00124858(s32 a, s32 b)
+void TkSetStartMapIndex(s32 a, s32 b)
 {
     D_00580E50 = a;
     D_00580E54 = b;
 }
 
-void func_00124870(s32 a, s32 b)
+void TkSetLocalStartMapIndex(s32 a, s32 b)
 {
     D_00580E58 = a;
     D_00580E5C = b;
 }
 
-s32 func_00124888(void)
+s32 TkGetStartMapEventId(void)
 {
     return D_00580E50;
 }
 
-s32 func_00124898(void)
+s32 TkGetStartMapEventIndex(void)
 {
     return D_00580E54;
 }
 
-s32 func_001248A8(void)
+s32 TkGetLocalStartMapEventId(void)
 {
     return D_00580E58;
 }
@@ -283,7 +283,7 @@ void func_001248C8(u8 *s)
                 if (active) {
                     if (func_002F05E8(name, (const void *)Sg_GetUserName()) == 0) {
                         if (val1 >= 0) {
-                            func_00124870(val1, val2);
+                            TkSetLocalStartMapIndex(val1, val2);
                         }
                     }
                 }
@@ -334,61 +334,61 @@ s32 func_00124B50(void)
 
 void TkSetEventJumpMapNo(int a, int b)
 {
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
 
     r->location.previousMap = r->location.map;
     r->location.previousMapParam = r->location.mapParam;
     if (r->restoreEvent) {
-        func_001245C0(r);
+        TkRestoreEventJumpPrev(r);
     }
     r->location.mapParam = b;
     r->location.map = a;
     r->restoreEvent = 0;
 }
 
-int func_00124BC8(void)
+int TkGetLastEventJumpId(void)
 {
-    return func_00124828()->location.previousEventId;
+    return TkGetSaveEventAddress()->location.previousEventId;
 }
 
-int func_00124BE8(void)
+int TkGetLastEventJumpMapNo(void)
 {
-    return func_00124828()->location.previousMap;
+    return TkGetSaveEventAddress()->location.previousMap;
 }
 
-int func_00124C08(void)
+int TkGetLastEventJumpMapIdNo(void)
 {
-    return func_00124828()->location.previousMapParam;
+    return TkGetSaveEventAddress()->location.previousMapParam;
 }
 
-int func_00124C28(void)
+int TkGetLastEventJumpIndex(void)
 {
-    return func_00124828()->location.previousEntry;
+    return TkGetSaveEventAddress()->location.previousEntry;
 }
 
-int func_00124C48(void)
+int TkGetNowEventJumpId(void)
 {
-    return func_00124828()->location.eventId;
+    return TkGetSaveEventAddress()->location.eventId;
 }
 
 int TkGetNowEventJumpMapNo(void)
 {
-    return func_00124828()->location.map;
+    return TkGetSaveEventAddress()->location.map;
 }
 
 int func_00124C88(void)
 {
-    return func_00124828()->location.mapParam;
+    return TkGetSaveEventAddress()->location.mapParam;
 }
 
-int func_00124CA8(void)
+int TkGetNowEventJumpIndex(void)
 {
-    return func_00124828()->location.entry;
+    return TkGetSaveEventAddress()->location.entry;
 }
 
-void func_00124CC8(int a, int b)
+void TkSetEventJump(int a, int b)
 {
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
     int old_a = a;
 
     if (old_a < 0) {
@@ -401,7 +401,7 @@ void func_00124CC8(int a, int b)
     r->location.eventId = a;
     r->location.entry = b;
     if (old_a < 0) {
-        func_001245A8(r);
+        TkRestoreEventJumpMapIndex(r);
     }
     D_00580E44 = 1;
 }
@@ -409,7 +409,7 @@ void func_00124CC8(int a, int b)
 void func_00124D40(void)
 {
     D_00580E48 = 0;
-    func_00124CC8(-1, 0);
+    TkSetEventJump(-1, 0);
     D_00580E4C = 0;
 }
 
@@ -427,7 +427,7 @@ void func_00124DA0(void)
     }
 }
 
-void *func_00124DE0(void *buffer, u32 alignment)
+void *Math_RoundUp(void *buffer, u32 alignment)
 {
     u32 addr = (u32)buffer;
 
@@ -462,12 +462,12 @@ void TkCtrl(void)
 {
     if (D_00580E44) {
         if (D_00580E48 <= 0) {
-            func_00124E00(func_00124828()->location.eventId);
+            func_00124E00(TkGetSaveEventAddress()->location.eventId);
         } else {
             D_00580E48--;
         }
     }
-    func_0014E638();
+    Atel_EventFrame();
     D_00580E40 = 0;
     func_00124E70();
     func_0013ABD0(1);
@@ -519,7 +519,7 @@ int func_00124FE8(int a, u16 b)
 void func_00125008(void) {
 }
 
-void func_00125010(void)
+void AtelDrawSemiTrans_thunk(void)
 {
     AtelDrawSemiTrans();
 }
@@ -533,14 +533,14 @@ void func_00125020(void) {
 void func_00125028(void)
 {
     func_002D41D8();
-    func_002D3D00();
+    Pad_InitWorks();
     func_00124D40();
     D_00580E40 = 1;
 }
 
 void func_00125060(void)
 {
-    func_002D3D00();
+    Pad_InitWorks();
 }
 
 void func_00125068(void)
@@ -553,7 +553,7 @@ void TkRemove(void)
 {
     func_001458A8();
     func_002D9188();
-    func_002D3AA8(-1, 0);
+    Pad_PortClose(-1, 0);
     func_002D24F8();
     if (TkIsDebug()) {
         func_2064640();
@@ -604,7 +604,7 @@ void *TkCdReadWithMallocWithMessage(int a, int b)
     return buffer;
 }
 
-void func_00125268(s32 a, s32 b, void *buffer)
+void TkCdRead(s32 a, s32 b, void *buffer)
 {
     SysVt *api;
 
@@ -667,7 +667,7 @@ void func_001254B8(void)
 void func_001254E0(void) {
 }
 
-void func_001254E8(s32 v)
+void TkConfig_SetByteC(s32 v)
 {
     TkGetFFXCofingAdrs()[0xC] = v;
 }
@@ -698,22 +698,22 @@ void func_00125560(void)
     D_00308938 = func_001253A0(0x19, 0, 0x8000);
 }
 
-void func_001255A8(void)
+void TkInitWork(void)
 {
     SaveData *save;
 
     func_00125510();
     D_00580E70 = 0;
     func_002D4210();
-    func_002D3B88();
-    func_002D4148();
+    TkInitControlerWork();
+    TkInitSyncV();
     D_00580E64 = 1;
     D_00580E65 = 0;
     D_00308938 = 0;
     func_00124478(0);
-    func_00124668(0);
+    TkSetEventNewGame(0);
     func_001245F8(0);
-    save = func_00124828();
+    save = TkGetSaveEventAddress();
     save->control10.flags = (save->control10.flags | 0x2000000) & ~0x4000000;
 }
 
@@ -729,7 +729,7 @@ void func_00165DF0(int *src);
 void func_00164A80(int a);
 void sa_cd_callback_init(int a);
 
-void func_00125638(void)
+void TkInitStartMap(void)
 {
     if (TkGetTGS() != 0) {
         DiscInfo125638 info = D_0056A118;
@@ -743,12 +743,12 @@ void func_00125638(void)
     }
     func_00164A80(0);
     sa_cd_callback_init(0);
-    func_00124858(0x17, 0);
-    func_00124870(0x17, 0);
+    TkSetStartMapIndex(0x17, 0);
+    TkSetLocalStartMapIndex(0x17, 0);
     D_0030893C = 0;
 }
 
-void func_001256F0(void)
+void TkInitScene_SendShoutStream(void)
 {
     int size;
     void *buffer;
@@ -774,11 +774,11 @@ void func_00125788(void)
     func_00125558(D_0056A178);
     r = TkCdSize(0x26, 0x10);
     func_00125558(D_0056A188);
-    func_00125268(0x26, 0x10, func_001245D8());
+    TkCdRead(0x26, 0x10, func_001245D8());
     D_0058CEC0 = r;
 }
 
-void func_001257F0(void)
+void TkInitScene_LoadShoutStream(void)
 {
     SqsSeBlockHeader *buffer;
 
@@ -789,7 +789,7 @@ void func_001257F0(void)
     func_00252598(buffer);
     func_00125558(D_0056A1B8);
     SndDataSendSync(1);
-    func_002518C8(1);
+    SqsReportStandbyStatus(1);
     func_00125558(D_0056A1C8);
     TkFree(buffer);
 }
@@ -801,7 +801,7 @@ void func_00125878(void)
     func_00125558(D_0056A1D8);
     for (i = 0; i < 0x62; i++) {
         func_00252768(i, 1);
-        func_002518C8(1);
+        SqsReportStandbyStatus(1);
     }
     func_00125558(D_0056A1E8);
 }
@@ -840,7 +840,7 @@ void func_001258D0(int load)
         cd->f10(0x2C);
         addr = cd->f04(0);
         func_00125558(D_0056A238);
-        func_00251EE8(buf, size, addr);
+        SqsInitWaveInfo(buf, size, addr);
         func_00125558(D_0056A250);
         if (buf != 0) {
             TkFree(buf);
@@ -862,7 +862,7 @@ void func_001259B8(int load)
         cd->f10(0x2D);
         addr = cd->f04(0);
         func_00125558(D_0056A280);
-        func_00251F60(buf, size, addr);
+        SqsInitMusicInfo(buf, size, addr);
         func_00125558(D_0056A298);
         if (buf != 0) {
             TkFree(buf);
@@ -877,15 +877,15 @@ void WMainProc(void)
     func_00125558(D_0056A2C0);
     func_001258D0(1);
     func_00125558(D_0056A2D0);
-    func_002D8008(0);
+    SndSortCommonWaveWithSet(0);
     func_00125558(D_0056A2E0);
-    func_001257F0();
+    TkInitScene_LoadShoutStream();
     func_00125558(D_0056A2F0);
     func_00125878();
     func_00125558(D_0056A300);
     func_001259B8(1);
     func_00125558(D_0056A310);
-    func_001256F0();
+    TkInitScene_SendShoutStream();
     func_00125558(D_0056A318);
     func_00125788();
 }
@@ -920,7 +920,7 @@ int func_00138220(void);
 
 void TkInitSaveWork(void)
 {
-    SaveData *s = func_00124828();
+    SaveData *s = TkGetSaveEventAddress();
     int i;
 
     s->location.eventId = 0;
@@ -978,12 +978,12 @@ void TkInitSaveWork(void)
     }
 }
 
-u16 func_00125D60(s32 i)
+u16 Math_SinLookup(s32 i)
 {
     return D_00308940[i / 64];
 }
 
-int func_00125D90(int a)
+int Math_CosLookup(int a)
 {
     return D_00308940[(0x1000 - a) / 64];
 }
@@ -1008,7 +1008,7 @@ void func_00125DC8(void)
 
 void func_00125E20(void)
 {
-    func_00125268(0x18, 8, &D_00588EC0);
+    TkCdRead(0x18, 8, &D_00588EC0);
 }
 
 void func_00125E38(void)
@@ -1022,11 +1022,11 @@ void func_20645E0(void);
 void func_002D8978(void);
 void func_002D2370(void);
 void TkInitMc(void);
-s32 func_00162DE0(void);
-void func_00165B08(void);
+s32 read_thread_init(void);
+void printf_cut(void);
 void TOInit(void);
-void func_00145950(void);
-void func_00265E00(void);
+void AtelInitTotal(void);
+void eiAbmLoad(void);
 
 void func_00125E40(void)
 {
@@ -1036,17 +1036,17 @@ void func_00125E40(void)
     int lang;
 
     func_00124D70(0x20);
-    func_001255A8();
+    TkInitWork();
     if (TkIsDebug() != 0) {
         func_20645E0();
         func_002D8978();
     }
     func_002D2370();
     func_00125028();
-    func_002D39D8(0, 0);
-    func_002D39D8(1, 0);
+    TkOpenControler(0, 0);
+    TkOpenControler(1, 0);
     TkInitMc();
-    func_002D3FF0(2);
+    TkSyncV(2);
     func_002EF0D0(TkGetFFXCofingAdrs(), 0, 0x40);
     {
         u8 *c = TkGetFFXCofingAdrs();
@@ -1065,13 +1065,13 @@ void func_00125E40(void)
     }
     {
         u8 *c = TkGetFFXCofingAdrs();
-        ((void (*)(int))func_002D6030)((s8)c[0xD]);
+        ((void (*)(int))SndSetMusicMute)((s8)c[0xD]);
         D_005661F4 = c[0xE];
     }
-    func_00125638();
-    func_00162DE0();
+    TkInitStartMap();
+    read_thread_init();
     if (D_00576479 == 0) {
-        func_00165B08();
+        printf_cut();
     }
     cd = GetCD();
     cfg = TkGetFFXCofingAdrs();
@@ -1083,7 +1083,7 @@ void func_00125E40(void)
     TOInit();
     func_001254E0();
     func_00125558(D_0056A340);
-    func_00145950();
+    AtelInitTotal();
     func_00125558(D_0056A350);
     func_00125DC8();
     lang = FFXGetLang();
@@ -1092,7 +1092,7 @@ void func_00125E40(void)
             SsSetProjectBase(D_0056A358);
         }
     }
-    switch (func_002D9868()) {
+    switch (FFXGetVideoMode()) {
     case 0:
         func_002D63D8(0);
         break;
@@ -1109,7 +1109,7 @@ void func_00125E40(void)
     func_00125558(D_0056A398);
     func_00125E38();
     func_00125558(D_0056A3A0);
-    func_00265E00();
+    eiAbmLoad();
     func_00125558(D_0056A3A8);
     func_00242050();
     func_00124440();

@@ -6,7 +6,7 @@
 #include "ffx/yi_snd_req.h"
 #include "vu0.h"
 
-void func_001A55A8(RcfxForce *base, R2Obj1A44 *particles)
+void rcfxGravityCalc(RcfxForce *base, R2Obj1A44 *particles)
 {
     RcfxGravity *gravity = (RcfxGravity *)base;
     Vec4 *dst = particles->force;
@@ -30,7 +30,7 @@ void func_001A55A8(RcfxForce *base, R2Obj1A44 *particles)
 RcfxDamp *rcfxDampNew(void) {
     RcfxDamp *p = _rcAlloc(sizeof(*p), D_0056DE70, 0x12);
 
-    func_001A5650(p);
+    rcfxDampInit(p);
     return p;
 }
 
@@ -38,18 +38,18 @@ void func_001A5648(RcfxForce *p) {
     func_0018FC10(p);
 }
 
-void func_001A5650(RcfxDamp *o) {
+void rcfxDampInit(RcfxDamp *o) {
     o->base.id = 0x30003;
     o->base.destroy = func_001A5648;
     o->base.w8 = 0;
     o->base.wC = 0;
     o->base.reset = 0;
-    o->base.apply = func_001A5698;
+    o->base.apply = rcfxDampCalc;
     o->base.priority = 0;
     o->damping = 0.0001f;
 }
 
-void func_001A5698(RcfxForce *base, R2Obj1A44 *particles)
+void rcfxDampCalc(RcfxForce *base, R2Obj1A44 *particles)
 {
     RcfxDamp *damp = (RcfxDamp *)base;
     Vec4 *dst = particles->force;

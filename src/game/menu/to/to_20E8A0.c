@@ -61,7 +61,7 @@ void TODapsMakePkt(void)
     s16 col = 0;
     char *p;
 
-    func_001F56E8();
+    TOMkpSetEnvSubFont();
     if (Sg_GetDispMode() != 4) {
         TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     } else {

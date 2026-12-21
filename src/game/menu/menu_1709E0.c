@@ -7,9 +7,9 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-void func_0016C688(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h);
+void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h);
 
-void func_001709E0(int a) {
+void KernelPostRequest1(int a) {
     if (D_0030E0C4 == 0) {
         D_0030E0E0 = 1;
         D_0030E0C4 = 1;
@@ -17,7 +17,7 @@ void func_001709E0(int a) {
     }
 }
 
-void func_00170A10(int a) {
+void KernelPostRequest0(int a) {
     if (D_0030E0C4 == 0) {
         D_0030E0E0 = 0;
         D_0030E0DC = a;
@@ -25,7 +25,7 @@ void func_00170A10(int a) {
     }
 }
 
-void func_00170A40(int a) {
+void KernelPostRequest3(int a) {
     if (D_0030E0C4 == 0) {
         D_0030E0E0 = 3;
         D_0030E0DC = a;
@@ -33,40 +33,40 @@ void func_00170A40(int a) {
     }
 }
 
-void func_00170A78(int h) {
+void KernelPlaySfx(int h) {
     SndSepPlaySimple(h | 0x80000000);
 }
 
 void func_00170A88(void) {
 }
 
-void func_00170A90(void)
+void hdd_DrawBarSprite(void)
 {
     u8 *packet;
     DmaChannel *channel;
 
     packet = Sg_PacketGetPtr();
     channel = func_002DB6D8(2);
-    func_0016C688(packet, D_0030E094 + 4, D_0030E094, 0x170, 0xF6, 0x80, 0x80);
+    GsPkt_TexturedSprite(packet, D_0030E094 + 4, D_0030E094, 0x170, 0xF6, 0x80, 0x80);
     FlushCache(0);
     sceDmaSend(channel, packet);
     func_002DA610(0, 0);
 }
 
-void func_00170B10(void)
+void hdd_DrawWallSprite(void)
 {
     u8 *packet;
     DmaChannel *channel;
 
     packet = Sg_PacketGetPtr();
     channel = func_002DB6D8(2);
-    func_0016C688(packet, D_0030E094 + 0x48, D_0030E094 + 0x44, 0, 0, 0x200, 0x200);
+    GsPkt_TexturedSprite(packet, D_0030E094 + 0x48, D_0030E094 + 0x44, 0, 0, 0x200, 0x200);
     FlushCache(0);
     sceDmaSend(channel, packet);
     func_002DA610(0, 0);
 }
 
-void func_00170B90(int a) {
+void hdd_SetMode(int a) {
     if (a == 0) {
         D_005661F4 = 0;
     } else {

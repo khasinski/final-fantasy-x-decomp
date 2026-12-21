@@ -5,19 +5,19 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_core_ext.h"
 
-void func_001D48D0(BtlChr *c)
+void msMoveReset(BtlChr *c)
 {
     c->fC4 = 1;
     c->fC2 = 0x100;
 }
 
-void func_001D48E8(BtlChr *c)
+void MsMotionSpeedSetNormal(BtlChr *c)
 {
     c->fC4 = 0;
     c->fC2 = 0x100;
 }
 
-void func_001D48F8(int id, BtlChr *c, float *pos, float angle) {
+void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
     float sp0[4];
     float sp10[4];
     float a1;
@@ -63,7 +63,7 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
         c->actionSourceId = a1;
     }
     ZanmatoSep = a4;
-    func_001D4EC0(id);
+    MsActionRequestSet(id);
 
     if (MsGetRamChrMonster(id) != 0) {
         MsAtelRequestInit();
@@ -151,7 +151,7 @@ int MsActionTarget(int mask, int v, int unused2, int unused3, int w, int mode) {
     return n;
 }
 
-int func_001D4EC0(int a) {
+int MsActionRequestSet(int a) {
     if (ZanmatoSep != -1) {
         MsStructClear(&D_00662CC8, sizeof(D_00662CC8));
         D_00662CC8.id = a;
@@ -163,7 +163,7 @@ int func_001D4EC0(int a) {
 }
 
 int func_001B81E8(int id, int mask);
-void *func_001E4A30(u32 i);
+void *MsGetReelEntry(u32 i);
 
 int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
     int res = -1;
@@ -232,7 +232,7 @@ int MsActReCommand(int id) {
             break;
         }
         if (idx >= 0) {
-            Ev3074 *ev = func_001E4A30(idx);
+            Ev3074 *ev = MsGetReelEntry(idx);
             if (ev != 0 && ev->h2 != 0) {
                 sp0 = ev->h2;
             }
@@ -256,7 +256,7 @@ int MsActChangeCommand(int id, int h, int targets) {
     return 0;
 }
 
-int func_001D5260(int id, int a, int b, int c) {
+int MsChrAddExtraCommand(int id, int a, int b, int c) {
     int count = 0;
     int i, j;
     int mask = MsGetChrBit(id, b, 0, 1);
@@ -286,7 +286,7 @@ int func_001D5260(int id, int a, int b, int c) {
     return count;
 }
 
-int func_001D53E0(int id, int a, int b) {
+int MsChrDelExtraCommand(int id, int a, int b) {
     int count = 0;
     int i, j, k, m;
     int mask = MsGetChrBit(id, b, 0, 1);
@@ -388,7 +388,7 @@ int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out)
     return res_mask;
 }
 
-u32 func_001D5790(BtlChr *c)
+u32 Battle_ChrMoveFlags(BtlChr *c)
 {
     u32 flags = c->flags;
 
@@ -443,7 +443,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (MsGetChrStatStone(i) == 1) sum++;
                 break;
             case 7:
-                if (func_001B65D8(i) == 1) sum++;
+                if (MsGetChrStatZombie(i) == 1) sum++;
                 break;
             case 8:
                 sum += func_001B6620(i); cnt++;
@@ -668,7 +668,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->savedPosition.index;
                 break;
             case 87:
-                if (c->chr != 0) sum += func_00110B78(c->chr);
+                if (c->chr != 0) sum += Ch_EffectGetEffectLevel(c->chr);
                 break;
             case 88:
                 sum += c->f24;
@@ -878,7 +878,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.statusFlags2 >> 14) & 1;
                 break;
             case 158:
-                sum += func_001D5790(c);
+                sum += Battle_ChrMoveFlags(c);
                 break;
             case 159:
                 sum += c->params.doomDuration;
@@ -1283,10 +1283,10 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->moveCount2;
                 break;
             case 292:
-                sum += func_001D5790(c);
+                sum += Battle_ChrMoveFlags(c);
                 break;
             case 293:
-                sum += func_001D5790(c);
+                sum += Battle_ChrMoveFlags(c);
                 break;
             case 294:
                 sum += c->params.f3C0;
@@ -1455,11 +1455,11 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
     return cnt;
 }
 
-extern int func_001C7718(int, BtlChr *, int);
+extern int MsAliveProcess(int, BtlChr *, int);
 extern int MsBlowProcess(int, BtlChr *);
-extern void func_00110958(Chr *, float);
-extern void func_00110988(Chr *, float);
-extern void func_001109B8(Chr *, float);
+extern void Ch_SetThicknessBtlCam(Chr *, float);
+extern void Ch_SetCamHeight(Chr *, float);
+extern void Ch_SetFixHeight(Chr *, float);
 extern int MsSetChrImageDamageAttack(BtlChr *);
 extern int MsDamageCheckDeath(int, int, int, int);
 
@@ -1498,7 +1498,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.maxMp = val;
                 break;
             case 4:
-                ((Bf2C6 *)&c->params.statusFlags)->b0 = val; weak = 1; eff = 1; func_001C7718(i, c, i);
+                ((Bf2C6 *)&c->params.statusFlags)->b0 = val; weak = 1; eff = 1; MsAliveProcess(i, c, i);
                 break;
             case 5:
                 ((Bf2C6 *)&c->params.statusFlags)->b3 = val; eff = 1;
@@ -1720,7 +1720,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->fA97 = bit;
                 break;
             case 84:
-                func_001B57D0(i, bit);
+                MsSetChrVisibleMain(i, bit);
                 break;
             case 85:
                 c->savedPosition.formation = val; c->returnPosition.formation = val;
@@ -1735,10 +1735,10 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->f24 = bit;
                 break;
             case 89:
-                c->fE2 = func_001B8198(i, val, 0, 1);
+                c->fE2 = Battle_FirstSelectedActor(i, val, 0, 1);
                 break;
             case 90:
-                c->moveTargetId = func_001B8198(i, val, 0, 1);
+                c->moveTargetId = Battle_FirstSelectedActor(i, val, 0, 1);
                 break;
             case 91:
                 c->fE0 = val;
@@ -1987,7 +1987,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->condition.bytes.escaped = bit;
                 break;
             case 174:
-                func_001B57F0(i, bit ^ 1);
+                MsSetChrVisibleAppear(i, bit ^ 1);
                 break;
             case 175:
                 c->params.statusResist[0] = val;
@@ -2200,7 +2200,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->f10B = val;
                 break;
             case 251:
-                if (bit != 0) func_001D48D0(c); else func_001D48E8(c);
+                if (bit != 0) msMoveReset(c); else MsMotionSpeedSetNormal(c);
                 break;
             case 252:
                 c->fC5 = bit;
@@ -2251,13 +2251,13 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->fC9 = val;
                 break;
             case 270:
-                if (chr != 0) func_00110958(chr, ((float)val / 100.0f) / c->f68);
+                if (chr != 0) Ch_SetThicknessBtlCam(chr, ((float)val / 100.0f) / c->f68);
                 break;
             case 271:
-                if (chr != 0) func_00110988(chr, ((float)val / 100.0f) / c->f64);
+                if (chr != 0) Ch_SetCamHeight(chr, ((float)val / 100.0f) / c->f64);
                 break;
             case 272:
-                if (chr != 0) func_001109B8(chr, ((float)val / 100.0f) / c->f64);
+                if (chr != 0) Ch_SetFixHeight(chr, ((float)val / 100.0f) / c->f64);
                 break;
             case 273:
                 MsAddYoujinbouCom(val);
@@ -2407,7 +2407,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->fB9 = bit;
                 break;
             case 331:
-                if (bit != 0) { u8 v = c->fD5; val = v & 0x7F; if (val != 7 && val != 0x10 && !(v & 0x80)) func_001D34A0(c); }
+                if (bit != 0) { u8 v = c->fD5; val = v & 0x7F; if (val != 7 && val != 0x10 && !(v & 0x80)) MsMotionSpeedReset(c); }
                 break;
             case 332:
                 if (bit == 0) bit = (c->condition.bytes.death == 0); msSetChrBodyHit(c, 3, bit);
@@ -2467,7 +2467,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
     return count;
 }
 
-float func_001D7E80(int id, int a) {
+float MsGetChrMotionInfo(int id, int a) {
     int scaled = 0;
     float v = 0.0f;
     BtlChr *c = MsGetChr(id);
@@ -2507,7 +2507,7 @@ float func_001D7E80(int id, int a) {
         break;
     }
     if (scaled) {
-        if (MsGetDamageResult(id, func_001B8198(id, -16, 0, 1), 0, 0, 0) == 1) {
+        if (MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), 0, 0, 0) == 1) {
             v += 10.0;
         }
     }

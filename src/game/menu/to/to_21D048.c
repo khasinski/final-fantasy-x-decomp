@@ -1,5 +1,5 @@
 /* tu_244 0x21d048-0x21f9a8: low; ~TOBtlMakeStatusBuff (config/tu_map.tsv) */
-#define func_0021D820 _hdr_func_0021D820
+#define TOBtlMakeTargetListBit _hdr_TOBtlMakeTargetListBit
 #define MsMenuBitStatus _hdr_MsMenuBitStatus
 #define MsMenuCountStatus _hdr_MsMenuCountStatus
 #define MsMenuBitStatus2 _hdr_MsMenuBitStatus2
@@ -17,7 +17,7 @@
 #include "ffx/menu_panel.h"
 #include "ffx/battle_fx_ext.h"
 #include "ffx/globals.h"
-#undef func_0021D820
+#undef TOBtlMakeTargetListBit
 #undef MsMenuBitStatus
 #undef MsMenuCountStatus
 #undef MsMenuBitStatus2
@@ -36,7 +36,7 @@ int MsGetChrLimitGaugeMax(int id);
 void MsGetChrGroundPos(int id, int *x, int *y);
 int MsGetChrDist(int id);
 int MsGetChrCursorFlag(int id);
-void func_001F56E8(void);
+void TOMkpSetEnvSubFont(void);
 void func_001F3140(int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 void func_001F30E8(int a, int b, int c, u8 d);
 
@@ -75,7 +75,7 @@ int TOBtlMakeStatusBuff(int id, s16 *out)
     return count;
 }
 
-void func_0021D1B0(int val, int x, int y)
+void TOBtlDrawStatusLimitGauge(int val, int x, int y)
 {
     V4Rect4 r1;
     V4Rect4 r2;
@@ -93,7 +93,7 @@ void func_0021D1B0(int val, int x, int y)
         if (val >= D_00324354) {
             TOMakePktBoxXYWHRGBA(r2.v[0], r2.v[1], r2.v[2], r2.v[3], 0xF7, 0x79, 0x2E, 0x80);
         } else {
-            func_001F0580(r2.v[0], r2.v[1], val, r2.v[3], 0x808AF8FF, 0x801777E3, r2.v[2]);
+            TODrawBoxXYWHC2FW(r2.v[0], r2.v[1], val, r2.v[3], 0x808AF8FF, 0x801777E3, r2.v[2]);
         }
     }
 }
@@ -104,7 +104,7 @@ void TOBtlInitEnemyLimit(void)
 
     func_002EF0D0(D_006928A8, 0, 0x80);
     for (i = 0; i < D_00692020; i++) {
-        if (D_00692028[i] != 0xFF && func_001B7028(D_00692028[i]) == 1) {
+        if (D_00692028[i] != 0xFF && MsGetChrLimitBarFlag(D_00692028[i]) == 1) {
             int cur = MsGetChrLimitGauge(D_00692028[i]);
             int max = MsGetChrLimitGaugeMax(D_00692028[i]);
             int val = (cur * D_00324354) / max;
@@ -120,7 +120,7 @@ void TOBtlCtrlEnemyLimit(void)
     int i;
 
     for (i = 0; i < D_00692020; i++) {
-        if (D_00692028[i] != 0xFF && func_001B7028(D_00692028[i]) == 1) {
+        if (D_00692028[i] != 0xFF && MsGetChrLimitBarFlag(D_00692028[i]) == 1) {
             if (MsGetChrLimitGaugeMax(D_00692028[i]) > 0) {
                 int cur = MsGetChrLimitGauge(D_00692028[i]);
                 int max = MsGetChrLimitGaugeMax(D_00692028[i]);
@@ -147,9 +147,9 @@ void TOBtlDrawEnemyLimit(void)
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < D_00692020; i++) {
-        if (D_00692028[i] != 0xFF && func_001B7028(D_00692028[i]) == 1) {
+        if (D_00692028[i] != 0xFF && MsGetChrLimitBarFlag(D_00692028[i]) == 1) {
             MsGetChrGroundPos(D_00692028[i], &x, &y);
-            func_0021D1B0(D_006928A8[i].w4, x - D_00324354 / 2, y);
+            TOBtlDrawStatusLimitGauge(D_006928A8[i].w4, x - D_00324354 / 2, y);
         }
     }
 }
@@ -196,7 +196,7 @@ void func_0021D7A0(int a, int b)
     r->targetMask = 0;
 }
 
-int func_0021D820(void)
+int TOBtlMakeTargetListBit(void)
 {
     int i;
 
@@ -287,7 +287,7 @@ void TOBtlMakeTargetChrStatusBit(void)
     }
 }
 
-void func_0021DBF0(void)
+void TOBtlMakeTargetCommandBit(void)
 {
     u8 *buf;
     BattleActionData *com = MsGetComData(toTarget.commandId, &buf);
@@ -483,7 +483,7 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
         }
     }
     if (toTarget.cursor != prev_idx || toTarget.side != prev_side) {
-        func_002D70D8(1);
+        SndPlayClick(1);
     }
     toTarget.selectedMask = toTarget.activeGroups[toTarget.cursor];
     if (toTarget.groupMode == 0 || toTarget.groupMode == 3) {
@@ -503,12 +503,12 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     if (D_003238D0.h14 & 0x40) {
         MsResetBtlTarget(arg->owner);
         TOBtlSetPrevAction();
-        func_002D70D8(4);
+        SndPlayClick(4);
     } else if (D_003238D0.h14 & 0x20) {
         if (TOBtlSetNextAction(arg->owner, 0x3115) >= 0) {
-            func_002D70D8(1);
+            SndPlayClick(1);
         } else {
-            func_002D70D8(3);
+            SndPlayClick(3);
         }
     }
 }
@@ -672,7 +672,7 @@ int TOBtlSearchRevNearTarget(void)
 }
 
 
-void func_0021ECC0(void)
+void TOBtlMemoryCursorPos(void)
 {
     u16 cmd = D_003249C0[1].commandId;
     int i, j;
@@ -866,7 +866,7 @@ void TOBtlDrawDamageValue2(void)
     int i;
 
     func_002EF0D0(&sp, 0, 4);
-    func_001F56E8();
+    TOMkpSetEnvSubFont();
     for (i = 0; i < D_00692450; i++) {
         BattleDamageGlyph *base = D_00692050;
         BattleDamageGlyph *e = &base[i];
@@ -890,7 +890,7 @@ void TOBtlDrawChangeSeqAnm0(int p, int x, int y)
 {
     TOMakePktSampleBlueWindowXY2(x, y, x + 0xA2, y + 0x2C);
     TOMkpShapeXY(p + 0x1B8, x + 2, y + 2);
-    TOMkpEasyMesFontLCenter(func_0021F940(p), x + 0x61, y + 2);
+    TOMkpEasyMesFontLCenter(TOBtlGetChrName(p), x + 0x61, y + 2);
     TOBtlDrawParamPlate(p, x + 2, y + 0x17);
 }
 
@@ -933,9 +933,9 @@ void TOBtlDrawParamPlate(int id, int x, int y)
 
     TOMakePktBoxXYWHRGBA(r0[0], r0[1], r0[2], r0[3], col[0], col[1], col[2], col[3]);
     TOMkpShapeXY(0xE9, p20[0], p20[1]);
-    func_001F5E80(func_0021F8C0(id), p30[0], p30[1], func_0021F960(func_0021F8C0(id), func_0021F900(id)));
+    TOMkpValueFontMClutRight(func_0021F8C0(id), p30[0], p30[1], TOBtlGetChrParamFontColor(func_0021F8C0(id), func_0021F900(id)));
     TOMkpShapeXY(0xEA, p40[0], p40[1]);
-    func_001F5E80(func_0021F8E0(id), p50[0], p50[1], 0);
+    TOMkpValueFontMClutRight(func_0021F8E0(id), p50[0], p50[1], 0);
     TOBtlDrawLimitGauge(id, p60[0], p60[1]);
 }
 
@@ -959,12 +959,12 @@ s32 func_0021F920(int id)
     return MsGetRamChrMPmax(id);
 }
 
-u8 *func_0021F940(int a)
+u8 *TOBtlGetChrName(int a)
 {
     return TOGetSaveChrName(a);
 }
 
-s32 func_0021F960(int hp, int maxHp) {
+s32 TOBtlGetChrParamFontColor(int hp, int maxHp) {
     switch (MsCalcWeakLevel(hp, maxHp)) {
     case 0:
         return 0;

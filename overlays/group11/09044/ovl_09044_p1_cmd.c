@@ -43,7 +43,7 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         Ch_TextureSetImageBase(chr, -1, 0x3C00);
         Ch_TextureSetClutBase(chr, -1, 12000);
         pc += 1;
-        func_002A72F8(model, (struct Chr *)chr, 0, obj->model + 0x80000);
+        op_mdc_all_make(model, (struct Chr *)chr, 0, obj->model + 0x80000);
         work = sub->work = op_malloc(th->heap, func_01B08988((struct P1Model *)model)); /* DEBT(CAST): model data typed as bytes for the texture upload */
         self = th;
         opus_rt_m_chara(self, sub->chr, 256.0f, sub->pos, sub->rot, self->b21E);

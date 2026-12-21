@@ -16,13 +16,13 @@ void TkSetVibrateMask(int v)
     func_0014CED0(7, v);
 }
 
-void func_001486D0(void)
+void AtelRecoverFromMenuCallback(void)
 {
-    func_00138C78(0);
+    AtelSetMenuExecStatus(0);
     func_0019CE30(1);
-    func_001487B0();
+    AtelClearForcePlaceId();
     TkSetVibrateMask(1);
-    func_0014AD08(6);
+    AtelSetOverlayStatus(6);
 }
 
 int AtelEnterMenuCallback(int unusedMode)
@@ -30,33 +30,33 @@ int AtelEnterMenuCallback(int unusedMode)
     func_0019CE30(0);
     TkSetVibrateMask(0);
     MsEventEffectFree();
-    func_00138C78(1);
-    func_001449D0(1);
+    AtelSetMenuExecStatus(1);
+    Atel_ResetMsgWindowBank(1);
     TkMenuInitDummyControler();
-    return ((int (*)(int))func_0014AD08)(3); /* DEBT(CAST): the original returns the value of func_0014AD08 (void here) */
+    return ((int (*)(int))AtelSetOverlayStatus)(3); /* DEBT(CAST): the original returns the value of AtelSetOverlayStatus (void here) */
 }
 
 void func_00148758(int v)
 {
-    func_00124828()->location.area = v;
+    TkGetSaveEventAddress()->location.area = v;
 }
 
-void func_00148780(u16 v)
+void AtelSetForcePlaceId(u16 v)
 {
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
 
     r->areaOverride = v;
     r->hasAreaOverride = 1;
 }
 
-void func_001487B0(void)
+void AtelClearForcePlaceId(void)
 {
-    func_00124828()->hasAreaOverride = 0;
+    TkGetSaveEventAddress()->hasAreaOverride = 0;
 }
 
 u16 func_001487D0(void)
 {
-    SaveData *r = func_00124828();
+    SaveData *r = TkGetSaveEventAddress();
 
     if (r->hasAreaOverride) {
         return r->areaOverride;
@@ -79,14 +79,14 @@ u8 *AtelGetSaveDicName(int idx, int b)
     return tbl + *p;
 }
 
-u8 func_00148870(void)
+u8 AtelGetBattleSceneGroup(void)
 {
-    return func_00124828()->control10.bytes[0];
+    return TkGetSaveEventAddress()->control10.bytes[0];
 }
 
 void AtelSetBattleSceneGroup(int v)
 {
-    func_00124828()->control10.bytes[0] = v;
+    TkGetSaveEventAddress()->control10.bytes[0] = v;
 }
 
 int AtelSetSaveDicIndex(int idx)
@@ -128,7 +128,7 @@ void AtelSetEventActorLinkWork(int id, u8 v)
     AtelSetCurrentCtrl(old);
 }
 
-int func_001489F0(void)
+int AtelGetEventActorTotal(void)
 {
     EvGameState *v1;
     int v2;
@@ -139,7 +139,7 @@ int func_001489F0(void)
     return v2;
 }
 
-int func_00148A38(int a)
+int AtelGetEventActorType(int a)
 {
     EvGameState *v1;
     int v2;
@@ -208,7 +208,7 @@ void AtelSetEventElemHandleFromID(int a, int b, int c)
     AtelSetCurrentCtrl(v1);
 }
 
-s32 func_00148CB0(s32 arg0, s32 arg1) {
+s32 AtelGetEventElemPosFromID(s32 arg0, s32 arg1) {
     s32 temp_17;
     EvGameState *temp_17_2;
 
@@ -228,7 +228,7 @@ void AtelSetEventElemPosFromID(int id, int index, int value)
     AtelSetCurrentCtrl(saved);
 }
 
-u16 func_00148D78(s32 arg0, s32 arg1) {
+u16 AtelGetEventElemCharIDFromID(s32 arg0, s32 arg1) {
     EvGameState *temp_17_2;
     u16 temp_17;
 

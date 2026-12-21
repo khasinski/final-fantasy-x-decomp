@@ -16,7 +16,7 @@ struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 void func_00299860(Chr *chr, void *pos, int a, int b);
 
-void func_00106DD0(Chr *chr)
+void Ch_SoundFootEffect(Chr *chr)
 {
     float a[4];
     float b[4];
@@ -52,7 +52,7 @@ typedef struct ChrSeView {
 void func_002D6E48(int a, int b, int c, int d);
 int MsChrSEplayMotion(s32 a, s32 b);
 
-void func_00106E58(Chr *chr, s32 arg1)
+void Ch_Sound(Chr *chr, s32 arg1)
 {
     ChrSeView *v = (ChrSeView *)chr;
     s32 lo = arg1 & 0xFF;
@@ -62,30 +62,30 @@ void func_00106E58(Chr *chr, s32 arg1)
     if (hi == 0) {
         switch (lo) {
         case 1:
-            func_002D6E48(1, v->b190, func_00121AA0(chr), v->f830.bf32++);
-            func_00106DD0(chr);
+            func_002D6E48(1, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            Ch_SoundFootEffect(chr);
             break;
         case 2:
-            func_002D6E48(0, v->b190, func_00121AA0(chr), v->f830.bf32++);
-            func_00106DD0(chr);
+            func_002D6E48(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            Ch_SoundFootEffect(chr);
             break;
         case 10:
         case 11:
-            func_002D6E48(0, v->b190, func_00121AA0(chr), v->f830.bf32++);
+            func_002D6E48(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
             break;
         case 3:
-            func_002D6E48(4, v->b190, func_00121AA0(chr), v->f830.bf34++);
+            func_002D6E48(4, v->b190, Ch_IdGetSound(chr), v->f830.bf34++);
             break;
         case 4:
             Ch_GetDumpMotEv();
             if (v->f1A0.bit29 != 0) {
-                func_002D6E48(3, v->b190, func_00121AA0(chr), v->f830.bf35++);
+                func_002D6E48(3, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
             } else {
-                func_002D6E48(2, v->b190, func_00121AA0(chr), v->f830.bf35++);
+                func_002D6E48(2, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
             }
             break;
         case 5:
-            func_002D6E48(5, v->b190, func_00121AA0(chr), 0);
+            func_002D6E48(5, v->b190, Ch_IdGetSound(chr), 0);
             break;
         case 17:
             cnt++;
@@ -106,12 +106,12 @@ void func_00106E58(Chr *chr, s32 arg1)
     } else if (hi == 1) {
         MsChrSEplayMotion(v->w198, lo);
         if (lo == 6) {
-            func_00106DD0(chr);
+            Ch_SoundFootEffect(chr);
         }
     }
 }
 
-void func_00107210(Chr *chr, Chr *other, s32 v)
+void Ch_BindToElemDirect(Chr *chr, Chr *other, s32 v)
 {
     float *p;
 
@@ -127,7 +127,7 @@ void func_00107210(Chr *chr, Chr *other, s32 v)
     chr->v1B0[3] = 1.0f;
 }
 
-void func_00107250(Chr *chr, Chr *other, s32 v, float x, float y, float z)
+void Ch_BindToElemDirectOfs(Chr *chr, Chr *other, s32 v, float x, float y, float z)
 {
     chr->p1A8 = other;
     if (other) {
@@ -158,7 +158,7 @@ void Ch_BindToElem(Chr *chr, Chr *target, s32 v)
     }
 }
 
-void func_001072F8(Chr *chr, int i, void *dst)
+void Ch_ElemGetMatrix(Chr *chr, int i, void *dst)
 {
     ChrSlot *s = &chr->slots[i];
 
@@ -194,7 +194,7 @@ void *Ch_GetRootGlobalMatrix(Chr *chr, void *src)
     return dst;
 }
 
-void *func_001073C0(Chr *chr, void *src)
+void *Ch_GetRootLightMatrix(Chr *chr, void *src)
 {
     void *dst;
 
@@ -213,7 +213,7 @@ s32 Ch_ElemGetParent(Chr *chr, s32 i)
 }
 
 /* DEBT(TYPE): legacy callers declare an integer result; no return value is consumed here. */
-void func_00107428(Chr *chr, int bone, Vec4 *in, Vec4 *out)
+void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out)
 {
     float matrix[4][4];
     func_002DCE38(matrix, chr->rootBone.matrix10, chr->slots[bone].u90);

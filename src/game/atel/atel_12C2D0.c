@@ -8,7 +8,7 @@
 #include "ffx/chr_gs_packet.h"
 
 int Native_00c3_TurnIsActive(Actor *a) {
-    return (func_0013C9C8(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) != 0;
+    return (get_ptr32_func(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) != 0;
 }
 
 int Native_00c4_MoveIsActive(Actor *a) {
@@ -28,7 +28,7 @@ int func_0012C320(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-float func_0014D7E0(void);
+float AtelGetHalfTurnAngle(void);
 
 s32 func_0012C3B0(Actor *a) {
     float f = a->rotations[a->slotIdx].delta.yaw;
@@ -40,7 +40,7 @@ s32 func_0012C3B0(Actor *a) {
     if (f < 0.0f) {
         f = -f;
     }
-    if ((func_0014D7E0() * 3.1415927f) / 180.0f <= f) {
+    if ((AtelGetHalfTurnAngle() * 3.1415927f) / 180.0f <= f) {
         r |= 2;
     }
     return r;
@@ -58,7 +58,7 @@ int func_0012C488(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p1 = AtelPopStackInteger(a, ctx);
     int p2 = AtelPopStackInteger(a, ctx);
     int flags = AtelPopStackInteger(a, ctx);
-    float ang = func_002D4338(slot->target.yaw - s->pose.rotation.yaw);
+    float ang = Math_WrapAngle(slot->target.yaw - s->pose.rotation.yaw);
     float f;
     float t;
 
@@ -92,7 +92,7 @@ int func_0012C610(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v1 = AtelPopStackInteger(a, ctx);
     int v2 = AtelPopStackInteger(a, ctx);
     int v3 = AtelPopStackInteger(a, ctx);
-    float diff = __builtin_fabsf(func_002D4338(s->target.yaw - st->pose.rotation.yaw));
+    float diff = __builtin_fabsf(Math_WrapAngle(s->target.yaw - st->pose.rotation.yaw));
     float res;
 
     if (v3 & 2) {

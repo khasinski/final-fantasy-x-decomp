@@ -6,17 +6,17 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-u8 *func_0019D608(W3Pair *p)
+u8 *rcdtChunkGetEnd(W3Pair *p)
 {
     return p->ptr + p->size;
 }
 
-int func_0019D618(W3Pair *p)
+int rcdtChunkGetSize(W3Pair *p)
 {
     return p->size;
 }
 
-int func_0019D620(W3Pair *p)
+int rcdtChunkIsEmpty(W3Pair *p)
 {
     int r;
 
@@ -27,7 +27,7 @@ int func_0019D620(W3Pair *p)
     return r;
 }
 
-W3Reader *func_0019D648(void) {
+W3Reader *rcdtParseNew(void) {
     W3Reader *p = _rcAlloc(0x8C, D_0056DBB8, 0x17);
 
     rcdtParseInit(p);

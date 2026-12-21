@@ -156,7 +156,7 @@ int func_00178800(const u8 *str, int x0, int y0, int center, const u8 *rgba)
 
 extern const u8 func_00186C00[];
 
-void func_00178C08(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int center, const u8 *rgba)
+void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int center, const u8 *rgba)
 {
     s32 dbuf_idx;
     u32 bg_color;
@@ -447,7 +447,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   sceDmaSendN(func_002DB6D8(2), pkt, n);
   func_002DA610(0, 0);
   sceDmaSync(func_002DB6D8(2), 0, 0x100);
-  func_00178C08(D_0056C3B0, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
+  yiPrintGs(D_0056C3B0, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
   clear.r = 0;
   clear.g = 0;
   clear.b = 0;
@@ -458,12 +458,12 @@ void yiAssert(int cont, char *file, char *fmt, ...)
     {
       file[0x2E] = 0;
     }
-    func_00178C08(file, cx - 0xB8, cy - 0xA0, 0x2E, 1, 0, (u8 *) &black);
+    yiPrintGs(file, cx - 0xB8, cy - 0xA0, 0x2E, 1, 0, (u8 *) &black);
   }
   if (fmt != 0)
   {
     func_002F46B0(buf, fmt, ap);
-    func_00178C08(buf, x0 + 8, y0 + 0x40, 0x2E, 0x13, 0, (u8 *) &black);
+    yiPrintGs(buf, x0 + 8, y0 + 0x40, 0x2E, 0x13, 0, (u8 *) &black);
   }
   if (cont != 0)
   {
@@ -578,7 +578,7 @@ void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
 }
 
 
-void func_0017A110(float (*m)[4])
+void yiDumpMatrix(float (*m)[4])
 {
     int i;
     int j;

@@ -207,7 +207,7 @@ typedef struct {
 
 extern FloatTab5 D_00573D10;
 
-int func_002664D8(int a0, int a1, int a2)
+int AbmapScaledLevelValue(int a0, int a1, int a2)
 {
     FloatTab5 t1 = D_00573D10;
     int x = a0 + 50;
@@ -265,26 +265,26 @@ int abmap_special_sphere_select_check(int a, int b, AbmNodeParam *o, int ch)
         }
         break;
     case 12:
-        if (func_00257A08(ch) != b && abmap_check_getpanel(ch, b) != 0) {
+        if (abmap_chr_node(ch) != b && abmap_check_getpanel(ch, b) != 0) {
             return 1;
         }
         break;
     case 13:
-        if (func_00257A08(ch) != b && abmap_check_getpanel_other(ch, b) != 0) {
+        if (abmap_chr_node(ch) != b && abmap_check_getpanel_other(ch, b) != 0) {
             return 1;
         }
         break;
     case 14:
-        if (func_00257A08(ch) != b) {
+        if (abmap_chr_node(ch) != b) {
             for (i = 0; i < 7; i++) {
-                if (ch != i && MsGetSavePlyJoined(i) != 0 && func_00257A08(i) == b) {
+                if (ch != i && MsGetSavePlyJoined(i) != 0 && abmap_chr_node(i) == b) {
                     return 1;
                 }
             }
         }
         break;
     case 15:
-        if (func_00257A08(ch) != b && !(o->flags & 0x8000)) {
+        if (abmap_chr_node(ch) != b && !(o->flags & 0x8000)) {
             return 1;
         }
         break;
@@ -344,7 +344,7 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
     case 13:
     case 14:
     case 15:
-        func_002579D0(player, nodeIndex);
+        abmap_set_chr_pos(player, nodeIndex);
         return 1;
     case 16:
         func_00257958(5, nodeIndex);
@@ -377,7 +377,7 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
     case 23:
         func_00257958(1, nodeIndex);
         for (i = 0; i < 7; i++) {
-            func_002579A0(i, nodeIndex);
+            abmap_lost_panel(i, nodeIndex);
         }
         abmap_snd_chg_panel1();
         return 1;
@@ -386,13 +386,13 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
     case 10:
     case 11:
     case 24:
-        func_00257960(player, nodeIndex);
+        abmap_get_panel(player, nodeIndex);
         return 1;
     }
     return 0;
 }
 
-int func_00266990(int a, int n)
+int NkzAeonGainHp(int a, int n)
 {
     int r = func_002EC2A0(func_002EBBB0(func_002EBC70(func_002E9290(func_002EC1E8(n)), 0.25), 16.0));
 
@@ -402,7 +402,7 @@ int func_00266990(int a, int n)
     return r;
 }
 
-int func_002669E8(int a, int n)
+int NkzAeonGainMp(int a, int n)
 {
     double d = func_002E9290(func_002EC1E8(n));
     int r = func_002EC2A0(func_002EBBB0(func_002EBF18(func_002EBBB0(d, d), 3.0), 10.0));

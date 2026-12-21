@@ -1,6 +1,6 @@
 /* tu_211 0x1e2360-0x1e4c30: medium; ~Ms (config/tu_map.tsv) */
 #define msResetHeadTarget _hdr_msResetHeadTarget
-#define func_001E2560 _hdr_func_001E2560
+#define MsLimitTidusLearn _hdr_MsLimitTidusLearn
 #define MsLimitUp _hdr_MsLimitUp
 #include "common.h"
 #include "ffx/battle_menu_ext.h"
@@ -10,12 +10,12 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_ui_ext.h"
 #undef msResetHeadTarget
-#undef func_001E2560
+#undef MsLimitTidusLearn
 #undef MsLimitUp
 
 int MsSetSaveCommand(int a, int b, int c);
 
-int func_001E2360(void) {
+int MsCountChrActing(void) {
     int i;
     int n = 0;
     for (i = 0; i < 0x1F; i++) {
@@ -37,7 +37,7 @@ void MsLimitTypeProcess(void) {
     u16 *h;
     u16 cmd;
 
-    if (g->f14 == 0 && g->f1752 == 1 && g->pendingOverdriveUnlocks != 0 && func_001E2360() == 0) {
+    if (g->f14 == 0 && g->f1752 == 1 && g->pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
         flag = 0;
         for (i = 0; i < 7; i++) {
             id = D_003192B5[i];
@@ -74,7 +74,7 @@ void MsLimitTypeProcess(void) {
 extern u16 D_00320068[];
 extern s32 D_00320070[];
 
-int func_001E2560(int id) {
+int MsLimitTidusLearn(int id) {
     int r = 0;
     int i;
 
@@ -93,7 +93,7 @@ int func_001E2560(int id) {
     return r;
 }
 
-int func_001E2658(int i, int k, int force) {
+int MsLimitTypeExpGet(int i, int k, int force) {
     GameState *g = &D_003172F0;
     int r = 0;
     BtlChr *c;
@@ -176,7 +176,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
     if (dmg > 0) {
         if (src_mon == 1 && dst_mon == 0) {
             count++;
-            func_001E2658(dst_id, 2, 0);
+            MsLimitTypeExpGet(dst_id, 2, 0);
             if (dst->params.f27B == 2) {
                 MsLimitUp(dst_id, dst, (u32)(dmg * 30) / dst->params.maxHp + 1);
             }
@@ -184,7 +184,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
                 BtlChr *c = MsGetChr(i);
                 if (c->participation.bytes.active != 0 && i != dst_id) {
                     count++;
-                    func_001E2658(i, 1, 0);
+                    MsLimitTypeExpGet(i, 1, 0);
                     if (c->params.f27B == 1) {
                         MsLimitUp(i, c, (u32)(dmg * 20) / dst->params.maxHp + 1);
                     }
@@ -193,7 +193,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
         } else if (src_mon == 0 && dst_mon == 1) {
             count++;
             if (flag != 0) {
-                func_001E2658(src_id, 0, 0);
+                MsLimitTypeExpGet(src_id, 0, 0);
                 if (src->params.f27B == 0) {
                     int v = (dmg * 10) / src->params.f3B4 + 1;
                     if (v > 16) {
@@ -209,7 +209,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
     } else if (dmg < 0) {
         if (src_mon == 0 && dst_mon == 0 && src_id != dst_id) {
             count++;
-            func_001E2658(src_id, 3, 0);
+            MsLimitTypeExpGet(src_id, 3, 0);
             if (src->params.f27B == 3) {
                 dmg = -dmg;
                 if (dmg > dst->params.maxHp - dst->params.currentHp) {
@@ -230,21 +230,21 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
     if (source_kind == 1 && target_kind == 0) {
         if (a > 0) {
             count++;
-            func_001E2658(target_id, 5, 1);
+            MsLimitTypeExpGet(target_id, 5, 1);
             if (target->params.f27B == 5) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
         if (b & 1) {
             count++;
-            func_001E2658(target_id, 6, 1);
+            MsLimitTypeExpGet(target_id, 6, 1);
             if (target->params.f27B == 6) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
         if (b & 2) {
             count++;
-            func_001E2658(target_id, 10, 1);
+            MsLimitTypeExpGet(target_id, 10, 1);
             if (target->params.f27B == 10) {
                 MsLimitUp(target_id, target, 10);
             }
@@ -252,7 +252,7 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
     } else if (source_kind == 0 && target_kind == 1) {
         if (a > 0) {
             count++;
-            func_001E2658(source_id, 4, 0);
+            MsLimitTypeExpGet(source_id, 4, 0);
             if (source->params.f27B == 4) {
                 MsLimitUp(source_id, source, 0x10);
             }
@@ -283,7 +283,7 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
             if ((chr->participation.bytes.active != 0) && (id != target_id))
             {
                 count += 1;
-                func_001E2658(id, 7, 0);
+                MsLimitTypeExpGet(id, 7, 0);
                 if (chr->params.f27B == 7)
                 {
                     MsLimitUp(id, chr, 0x1E);
@@ -294,7 +294,7 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
     }
     else if ((source_kind == 0) && (target_kind == 1))
     {
-        func_001E2658(source_id, 8, 0);
+        MsLimitTypeExpGet(source_id, 8, 0);
         if (source->params.f27B == 8)
         {
             MsLimitUp(source_id, source, 0x14);
@@ -302,7 +302,7 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
         value = target->params.maxHp;
         if (((source->params.f3B4 * 0x14) < value) || (value >= 0x2710))
         {
-            func_001E2658(source_id, 9, 0);
+            MsLimitTypeExpGet(source_id, 9, 0);
         }
         if (source->params.f27B == 9)
         {
@@ -323,13 +323,13 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
 
     if (id >= 0 && id < 7) {
         count = 1;
-        func_001E2658(id, 0xD, 0);
+        MsLimitTypeExpGet(id, 0xD, 0);
         if (c->params.f27B == 0xD) {
             MsLimitUp(id, c, 3);
         }
         if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0) {
             count = 2;
-            func_001E2658(id, 0xF, 0);
+            MsLimitTypeExpGet(id, 0xF, 0);
             if (c->params.f27B == 0xF) {
                 MsLimitUp(id, c, 5);
             }
@@ -345,7 +345,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
         }
         if (n == 0) {
             count++;
-            func_001E2658(id, 0x10, 0);
+            MsLimitTypeExpGet(id, 0x10, 0);
             if (c->params.f27B == 0x10) {
                 MsLimitUp(id, c, 0x10);
             }
@@ -353,7 +353,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
         if (((c->params.statusFlags >> 1) & 1) || ((c->params.statusFlags >> 3) & 1) || ((c->params.statusFlags >> 8) & 1) ||
             c->params.statusTurns[BTL_SLEEP] != 0 || c->params.statusTurns[BTL_SILENCE] != 0 || c->params.statusTurns[BTL_DARKNESS] != 0 || c->params.statusTurns[BTL_SLOW] != 0 || ((c->params.statusFlags2 >> 14) & 1)) {
             count++;
-            func_001E2658(id, 0xE, 0);
+            MsLimitTypeExpGet(id, 0xE, 0);
             if (c->params.f27B == 0xE) {
                 MsLimitUp(id, c, 0x10);
             }
@@ -364,7 +364,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
 
 int MsLimitTypeEscapeCheck(int a, BtlChr *c)
 {
-    func_001E2658(a, 0xC, 0);
+    MsLimitTypeExpGet(a, 0xC, 0);
     if (c->params.f27B == 0xC) {
         MsLimitUp(a, c, 0xA);
     }
@@ -385,7 +385,7 @@ s32 MsLimitTypeWinCheck(void)
         if (chr->participation.bytes.active != 0)
         {
             count += 1;
-            func_001E2658(i, 0xB, 0);
+            MsLimitTypeExpGet(i, 0xB, 0);
             if (chr->params.f27B == 0xB)
             {
                 MsLimitUp(i, chr, 0x14);
@@ -454,11 +454,11 @@ int MsEffectLimitStart(int a, int b) { /* b: unused; callers pass 0 */
         break;
     case 2:
         TOBtlInitAuronLimitWindow();
-        func_0021AEB0(t->b58);
+        TOBtlOpenAuronLimitWindow(t->b58);
         break;
     case 5:
         TOBtlInitLuluLimitWindow();
-        func_0021BAB8(k);
+        TOBtlOpenLuluLimitWindow(k);
         break;
     }
     MsAtelRequestMagicCamera(0, id, 0, 0x87, 0xFFFF, 0, 1, 0, 0);
@@ -475,7 +475,7 @@ int MsEffectLimitSync(u8 id)
     return r;
 }
 
-int func_001E3518(int arg, BtlChr *c) {
+int MsEffectLimitCheck(int arg, BtlChr *c) {
     u8 id = arg;
     int r = 0xB;
     int sel = 0;
@@ -500,7 +500,7 @@ int func_001E3518(int arg, BtlChr *c) {
     return r;
 }
 
-int func_001E3698(int id, BtlChr *chr, int flag, int unused);
+int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused);
 
 s32 func_001E35D8(s32 a, s32 b, float x, float y) {
     s32 id = a & 0xFF;
@@ -513,7 +513,7 @@ s32 func_001E35D8(s32 a, s32 b, float x, float y) {
         c->f9E8 = b;
         r = 1;
         c->f9EC = x;
-        func_001E3698(id, c, b, x);
+        MsMenuLimitSet(id, c, b, x);
         MsAtelRequestMagicCamera(0, id, 0, 0x88, 0xFFFF, 0, 1, 0, 0);
     }
     return r;
@@ -521,7 +521,7 @@ s32 func_001E35D8(s32 a, s32 b, float x, float y) {
 
 extern u8 *MsGetTargetRandomList(int, int *, int);
 
-int func_001E3698(int id, BtlChr *chr, int flag, int unused)
+int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
 {
     s8 hits[31];
     s32 drain[4];
@@ -935,8 +935,8 @@ void MsSetLimitParty(int id, BtlChr *c) {
 }
 
 extern u16 D_00320080[];
-int func_001E47B8(u8 *symbols, s32 *out_value);
-void *func_001E4A30(u32 i);
+int MsGetReelResultKind(u8 *symbols, s32 *out_value);
+void *MsGetReelEntry(u32 i);
 
 void MsSetReelResult(int id, u8 *reels, float f0, float f1)
 {
@@ -983,8 +983,8 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
     hit_list = chr->hitTargets;
     hit_idx = 0;
     for (i = 0; i < 4; i++) {
-        rec = (u8 *)func_001E4A30(i);
-        res = func_001E47B8(reels + i * 3, &cnt);
+        rec = (u8 *)MsGetReelEntry(i);
+        res = MsGetReelResultKind(reels + i * 3, &cnt);
 
         cmd_id = 0;
         if (res != 0 && n != 0) {
@@ -1036,7 +1036,7 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
     chr->f9E6 = 0;
 }
 
-int func_001E4640(int arg)
+int MsRestartMagicCamera(int arg)
 {
     u8 id = arg;
     return MsAtelRequestMagicCamera(0, id, 0, 0x88, 0xFFFF, 0, 1, 0, 0);
@@ -1057,10 +1057,10 @@ u8 *MsGetTargetListWakka(int a, int *out1, int n, int *out2) {
         src = c->hitTargets;
         r = c->fA00;
         for (; i < n; i++) {
-            e = func_001E4A30(i);
+            e = MsGetReelEntry(i);
             off += e[1];
         }
-        e = func_001E4A30(i);
+        e = MsGetReelEntry(i);
         if (out1 != 0) {
             *out1 = e[1];
         }
@@ -1077,7 +1077,7 @@ u8 *MsGetTargetListWakka(int a, int *out1, int n, int *out2) {
     return r;
 }
 
-s32 func_001E47B8(u8 *symbols, s32 *out_value)
+s32 MsGetReelResultKind(u8 *symbols, s32 *out_value)
 {
     s32 count2;
     s32 count8;
@@ -1092,15 +1092,15 @@ s32 func_001E47B8(u8 *symbols, s32 *out_value)
 
     *out_value = 0;
     result = 0;
-    if (func_001E49F8(symbols, 0xFF) == 0) {
+    if (MsCountSlotsOf(symbols, 0xFF) == 0) {
         *out_value = 1;
-        if (func_001E49F8(symbols, 0xA) >= 3) {
+        if (MsCountSlotsOf(symbols, 0xA) >= 3) {
             return 0xF;
         }
-        count0 = func_001E49F8(symbols, 0);
-        count1 = func_001E49F8(symbols, 1);
-        count2 = func_001E49F8(symbols, 2);
-        count3 = func_001E49F8(symbols, 3);
+        count0 = MsCountSlotsOf(symbols, 0);
+        count1 = MsCountSlotsOf(symbols, 1);
+        count2 = MsCountSlotsOf(symbols, 2);
+        count3 = MsCountSlotsOf(symbols, 3);
         if (count0 >= 3) {
             return 2;
         }
@@ -1125,9 +1125,9 @@ s32 func_001E47B8(u8 *symbols, s32 *out_value)
         if (count3 >= 2) {
             return 7;
         }
-        count7 = func_001E49F8(symbols, 7);
-        count8 = func_001E49F8(symbols, 8);
-        count9 = func_001E49F8(symbols, 9);
+        count7 = MsCountSlotsOf(symbols, 7);
+        count8 = MsCountSlotsOf(symbols, 8);
+        count9 = MsCountSlotsOf(symbols, 9);
         if (count7 >= 3) {
             return 0xA;
         }
@@ -1146,8 +1146,8 @@ s32 func_001E47B8(u8 *symbols, s32 *out_value)
         if (count9 >= 2) {
             return 0xD;
         }
-        count5 = func_001E49F8(symbols, 5);
-        count6 = func_001E49F8(symbols, 6);
+        count5 = MsCountSlotsOf(symbols, 5);
+        count6 = MsCountSlotsOf(symbols, 6);
         if (count6 >= 3) {
             *out_value = 12;
             return 17;
@@ -1165,7 +1165,7 @@ s32 func_001E47B8(u8 *symbols, s32 *out_value)
     return result;
 }
 
-int func_001E49F8(u8 *p, int v)
+int MsCountSlotsOf(u8 *p, int v)
 {
     int n = 0;
     int i;
@@ -1178,14 +1178,14 @@ int func_001E49F8(u8 *p, int v)
     return n;
 }
 
-void *func_001E4A30(u32 i) {
+void *MsGetReelEntry(u32 i) {
     if (i < 4) {
         return &D_003188A0[i];
     }
     return 0;
 }
 
-int func_001E4A58(int arg)
+int MsGetChrReelKind(int arg)
 {
     u8 id = arg;
     int r = 0;
@@ -1245,7 +1245,7 @@ s32 msResetHeadTarget(BtlChr *c) {
 
             c->fF9 = 0;
             if (chr != 0) {
-                func_0010A230(chr, 0, 0);
+                Ch_NeckSetRot(chr, 0, 0);
                 Ch_NeckSetEnable(chr, 0);
             }
         } else {

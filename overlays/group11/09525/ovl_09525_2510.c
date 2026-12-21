@@ -13,12 +13,12 @@ void func_01B02510(void *p)
 
 void func_01B02570(void)
 {
-    D_01B06330[0] = func_002B3888(0x90);
-    D_01B06330[1] = func_002B3888(0x90);
+    D_01B06330[0] = op_spr_alloc(0x90);
+    D_01B06330[1] = op_spr_alloc(0x90);
 }
 
 void func_01B025B0(void)
 {
-    func_002B39C0(0x90);
-    func_002B39C0(0x90);
+    op_spr_free(0x90);
+    op_spr_free(0x90);
 }

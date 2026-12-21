@@ -39,7 +39,7 @@ void BUILD_MODEL(void)
     struct Chr *character = GET_CHARACTER(-1);
 
     SET_RANGE(-1, 0x3C00, 0x2EE0);
-    func_002A7308(MODEL, character, 2, func_001038F8());
+    op_mdc_all_make_delhide(MODEL, character, 2, func_001038F8());
     SET_RANGE(-1, -1, -1);
 }
 

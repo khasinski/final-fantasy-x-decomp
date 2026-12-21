@@ -9,12 +9,12 @@
 
 void func_001B39A8(u8 *src_base, u8 *dst_base, int idx);
 void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out);
-void func_001AC3D0(float *dst, float *a, float *b);
-void func_001ACB28(float *v, float s);
+void MsAddPoint(float *dst, float *a, float *b);
+void MsDivVector(float *v, float s);
 float func_002E8648(float x);
 float func_002E89C0(float x);
 
-void func_001B3388(void) {
+void MsBtlListInit(void) {
     GsTbl *t = D_003172F0.pF4;
 
     D_003172F0.h100 = (u32)(t->off8 - t->off4) / sizeof(BattleFieldEntry);
@@ -33,7 +33,7 @@ BattleEncounterTable *MsBtlListEncount(int id) {
     return (BattleEncounterTable *)(D_003173EC + MsBtlListField(id)->encounterOffset);
 }
 
-BattleEncounterGroup *func_001B3448(int a, int n) {
+BattleEncounterGroup *MsBtlListGroup(int a, int n) {
     BattleEncounterTable *table = MsBtlListEncount(a);
     BattleEncounterGroup *p;
     int i;
@@ -52,7 +52,7 @@ BattleEncounterGroup *func_001B3448(int a, int n) {
     return p;
 }
 
-int func_001B34B8(int id, int *group, int *member) {
+int MsBtlListCDpos(int id, int *group, int *member) {
     register int base __asm__("$17"); /* DEBT(REG): the running group offset stays in s1 */
     BattleFieldEntry *field = MsBtlListField(id);
     BattleEncounterTable *enc = MsBtlListEncount(id);
@@ -69,11 +69,11 @@ int func_001B34B8(int id, int *group, int *member) {
     base = 0;
     if (g > 0) {
         do {
-            base += func_001B3448(id, i)->memberCount;
+            base += MsBtlListGroup(id, i)->memberCount;
             i++;
         } while (i < *group);
     }
-    grp = func_001B3448(id, *group);
+    grp = MsBtlListGroup(id, *group);
     m = *member;
     if (m < 0 || m >= grp->memberCount) {
         *member = 0;
@@ -403,7 +403,7 @@ void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out)
                 float d;
                 c = MsGetChr(i + 15);
                 MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos);
-                func_001AC3D0(out, out, pos);
+                MsAddPoint(out, out, pos);
                 d = c->f1D4[c->f1D1];
                 if (first != 0) {
                     first = 0;
@@ -414,7 +414,7 @@ void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out)
                 }
             }
             dir /= 3.0f;
-            func_001ACB28(out, 3.0f);
+            MsDivVector(out, 3.0f);
             chr->f1D4[1] = dir;
             dir -= 3.9269909858703613f;
             if (mode != 0) {
@@ -467,7 +467,7 @@ void MsSetChrPosAfterSummon(int summoner, int unusedId, int unusedFlag)
         MsGetChrBtlPos(id, pos);
         MsSetChrPosReset(id, pos);
         MsSetChrDirF(id, chr->f1D4[chr->f1D1]);
-        func_001B57F0(id, 1);
+        MsSetChrVisibleAppear(id, 1);
         MsStatusEffectCheck(id);
     }
     chr = MsGetChr(summoner);

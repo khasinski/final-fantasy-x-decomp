@@ -10,7 +10,7 @@
 #include "ffx/battle_fx_ext.h"
 #include "vu0.h"
 
-void func_00195948(int a);
+void rcbgModelSetTexReg(int a);
 
 void func_00195378(S2Vt *model, int type, int count, int vertices, int normals) {
     RcModelPartDesc part;
@@ -42,7 +42,7 @@ void func_001953B8(S2Vt *o, s32 n, float size)
 
     half = size * 0.5f;
     func_00195378(o, 6, n * n, (n + 1) * (n + 1), 0);
-    p = (RcQuad *)func_001958F0(o, 0);
+    p = (RcQuad *)rcbgModelGetPrim(o, 0);
     for (y = 0; y < n; y++) {
         for (x = 0; x < n; x++) {
             s32 v0 = y * (n + 1) + x;
@@ -84,7 +84,7 @@ void func_001953B8(S2Vt *o, s32 n, float size)
     bbox[0] = bbox[2] = -half;
     bbox[4] = bbox[6] = half;
     bbox[1] = bbox[5] = 0.0f;
-    sc = func_0018F458(&o->v90);
+    sc = rcBBoxGetShortConvertScale(&o->v90);
 
     inv = 1.0f / sc;
     omd = o->data;
@@ -118,10 +118,10 @@ void rcbgModelSetScale(void *p, float v) {
     S2Vt *o = p;
 
     v = v * 10.0f;
-    func_0018F260(o->matC0, v, v, v);
+    rcMat4fSetScale(o->matC0, v, v, v);
 }
 
-float func_00195688(void *p) {
+float rcbgModelGetScale(void *p) {
     S2Vt *o = p;
 
     return o->matC0[0] / 10.0f;
@@ -133,7 +133,7 @@ void func_001956A8(void *p, u64 v) {
     op_md_tex0_reset(o->data, v);
 }
 
-void func_001956B0(S2Vt *model, s32 alpha) {
+void rcbgModelSetAlpha(S2Vt *model, s32 alpha) {
     RcModelHdr *hdr = model->data;
     int value = alpha & 0xFF;
     int remaining = hdr->primitiveCount;
@@ -180,7 +180,7 @@ void rcbgModelDraw(S2Vt *o)
         float *v0p;
         float *v1p;
         float *pA0;
-        float sc = func_00195688(o);
+        float sc = rcbgModelGetScale(o);
         v0p = v[0];
         inv = 1.0f / sc;
         __asm__ volatile("mfc1     %0, %1\n"
@@ -201,13 +201,13 @@ void rcbgModelDraw(S2Vt *o)
         v[3][1] = v[1][1];
         v[3][2] = v[0][2];
         v[3][3] = v[2][3] = v[0][3] = v[1][3] = 1.0f;
-        if (func_0019A8A8(D_00313950, v0p, 4) != 0) {
+        if (rcbgClipVertex(D_00313950, v0p, 4) != 0) {
             return;
         }
     }
-    func_00195948((o->flags & 2) ? 1 : 2);
+    rcbgModelSetTexReg((o->flags & 2) ? 1 : 2);
     op1_md_draw((OmdH *)o->data, &o->drawState.request);
-    func_001927F8();
+    rcbgRestoreReg();
 }
 
 RcModelPartHdr *rcbgModelGetPrimHeader(S2Vt *o, int n) {
@@ -221,7 +221,7 @@ RcModelPartHdr *rcbgModelGetPrimHeader(S2Vt *o, int n) {
     return p;
 }
 
-u8 *func_001958F0(S2Vt *o, int n) {
+u8 *rcbgModelGetPrim(S2Vt *o, int n) {
     return (u8 *)(rcbgModelGetPrimHeader(o, n) + 1);
 }
 
@@ -235,14 +235,14 @@ u8 *func_00195910(S2Vt *o) {
     return (u8 *)s->normalsOffset + size;
 }
 
-void func_00195948(int a) {
+void rcbgModelSetTexReg(int a) {
     u64 regs[4];
 
     regs[1] = D_0056D948[1];
     regs[2] = D_0056D948[2];
     regs[3] = D_0056D948[3];
     regs[0] = (u64)a << 17 | 0x1000F;
-    func_00192708(regs);
+    rcbgSetReg(regs);
 }
 
 void rcbgModelFToS0(void *dst, Vec4 *src, int n, float scale)
@@ -314,8 +314,8 @@ void *rcbgGuideNew(void) {
     return p;
 }
 
-void func_00195B40(void *p) {
-    func_00195BB0(p);
+void rcbgGuideDelete(void *p) {
+    rcbgGuideFini(p);
     func_0018FC10(p);
 }
 
@@ -325,10 +325,10 @@ void func_00195B68(void *p) {
     func_002EF0D0(o, 0, sizeof(*o));
     o->f6C = 350.0f;
     D_00313720 |= 0x100;
-    rcbgGuideUpdateEx();
+    Guide_FadeOff();
 }
 
-void func_00195BB0(void *p) {
+void rcbgGuideFini(void *p) {
     GuideMap *o = p;
 
     if (o->model != 0) {
@@ -396,10 +396,10 @@ void func_00195C58(GuideMap *g) {
         }
         rcBBoxSet(&m->v90, v, nv);
         data = (u8 *)m->data + m->data->verticesOffset;
-        f = func_0018F458(&m->v90);
+        f = rcBBoxGetShortConvertScale(&m->v90);
         rcbgModelFToS0(data, v, nv, f);
         rcbgModelSetScale(m, f);
-        q = (GuidePoly *)func_001958F0(m, 0);
+        q = (GuidePoly *)rcbgModelGetPrim(m, 0);
         for (i = 0; i < src->ngrp; i++) {
             tri = src->grp[i].tri;
             for (j = 0; j < src->grp[i].ntri; j++) {
@@ -425,23 +425,23 @@ void func_00195C58(GuideMap *g) {
     }
 }
 
-void func_0018F410(float *a, float *out);
-void func_00195FF8(GuideMap *g);
+void rcBBoxGetCenter(float *a, float *out);
+void rcbgGuideSetWalkFog(GuideMap *g);
 void rcbgGuideSetModelSub(GuideMap *g) {
-    S2Vt *model = func_00197C90(g);
+    S2Vt *model = Guide_MeshObject(g);
     float *bounds = model->v90.v;
     float width, depth, extent;
 
     model->drawState.request.matrix = g->matrix;
-    func_001956B0(model, 0x80);
-    func_0018F410(bounds, g->center);
+    rcbgModelSetAlpha(model, 0x80);
+    rcBBoxGetCenter(bounds, g->center);
     width = bounds[4] - bounds[0];
     g->width = width;
     depth = bounds[6] - bounds[2];
     g->depth = depth;
     extent = depth < width ? width : depth;
     g->extent = extent;
-    func_00195FF8(g);
+    rcbgGuideSetWalkFog(g);
 }
 
 typedef struct {
@@ -450,7 +450,7 @@ typedef struct {
 
 extern GuideTbl5 D_0056D9D0;
 
-void func_00195FF8(GuideMap *g) {
+void rcbgGuideSetWalkFog(GuideMap *g) {
     GuideTbl5 tbl = D_0056D9D0;
     int idx = -1;
     int id = func_0013A278();
@@ -464,15 +464,15 @@ void func_00195FF8(GuideMap *g) {
         }
     }
     if (idx >= 0) {
-        m = func_00197C90(g);
+        m = Guide_MeshObject(g);
         if (m != 0) {
             m->flags &= 0xFFFFFFFDL;
         }
-        g->walkBits = (u8 *)func_001BE510() + (idx << 9);
+        g->walkBits = (u8 *)MsGetSaveWalkMap() + (idx << 9);
     }
 }
 
-int func_001960D0(float *p0, float *p1, float *q0, float *q1, float *out)
+int yiSegIntersect2(float *p0, float *p1, float *q0, float *q1, float *out)
 {
     int ret = 0;
     float dx1 = p1[0] - p0[0];
@@ -502,10 +502,10 @@ int func_001960D0(float *p0, float *p1, float *q0, float *q1, float *out)
 
 extern float D_00313750[];
 extern float func_002E93A0(float a);
-extern void func_00190698(int a, float cx, float cy, float r, float rot);
-void func_00190BF0(int a3, float cx, float cy, float r);
+extern void rcPrimTri(int a, float cx, float cy, float r, float rot);
+void rcPrimCircleLine(int a3, float cx, float cy, float r);
 
-void func_001961F8(GuideMap *obj, float *p0, float *p1, float *rect, float f12_unused, float alpha)
+void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float f12_unused, float alpha)
 {
     float c0[4];
     float c1[4];
@@ -537,14 +537,14 @@ void func_001961F8(GuideMap *obj, float *p0, float *p1, float *rect, float f12_u
 
     {
         int r;
-        if (func_001960D0(p0, p1, c0, c1, hit)) {
+        if (yiSegIntersect2(p0, p1, c0, c1, hit)) {
             r = 1;
-        } else if (func_001960D0(p0, p1, c2, c3, hit)) {
+        } else if (yiSegIntersect2(p0, p1, c2, c3, hit)) {
             r = 1;
-        } else if (func_001960D0(p0, p1, c0, c2, hit)) {
+        } else if (yiSegIntersect2(p0, p1, c0, c2, hit)) {
             r = 1;
         } else {
-            r = (func_001960D0(p0, p1, c1, c3, hit) != 0);
+            r = (yiSegIntersect2(p0, p1, c1, c3, hit) != 0);
         }
         if (!r) {
             VU0_COPY_VEC_VF31(hit, p1);
@@ -566,12 +566,12 @@ void func_001961F8(GuideMap *obj, float *p0, float *p1, float *rect, float f12_u
     col[1] = (base[5] - 96.0f) * t + 96.0f;
     col[2] = (base[6] - 32.0f) * t + 32.0f;
     col[3] = alpha * 128.0f;
-    func_00190698((int)col, hit[0], hit[1], 6.0f, ang);
+    rcPrimTri((int)col, hit[0], hit[1], 6.0f, ang);
 
     t *= 10.0f;
     VU0_COPY_VEC_VF31(col, (u8 *)base + 0x50);
     col[3] *= alpha;
-    func_00190BF0((int)col, hit[0], hit[1], t);
+    rcPrimCircleLine((int)col, hit[0], hit[1], t);
 }
 
 extern s32 D_00313734;
@@ -581,7 +581,7 @@ extern s32 D_00313740;
 extern s32 D_00313744;
 extern s32 D_00313748;
 
-void func_00196498(int a0)
+void Guide_FadeStep(int a0)
 {
     if (a0 != 0) {
         switch (D_00313734) {
@@ -635,32 +635,32 @@ void func_00196498(int a0)
     D_00313748 = (D_00313744 << 7) / D_00313740;
 }
 
-void rcbgGuideUpdateEx(void) {
+void Guide_FadeOff(void) {
     D_00313734 = 0;
     D_0031373C = 0;
     D_00313744 = 0;
     D_00313748 = 0;
 }
 
-void func_00196638(struct W3Sub *sub) {
-    func_00196640(sub, 1);
+void rcbgGuideUpdate(struct W3Sub *sub) {
+    rcbgGuideUpdateEx(sub, 1);
 }
 
 extern float D_00313780[];
-void func_001AC5E0(float *dst, float *src, float angle);
+void MsRotMatrixY(float *dst, float *src, float angle);
 void func_002DCFD8(void *dst, const void *src, float divisor);
-void func_00190C98(int color, float cx, float cy, float radius);
+void rcPrimBatu(int color, float cx, float cy, float radius);
 void rcbgSetViewMatrix(void *out, float *eye, float *target, void *up, float angle);
-void func_00197A00(void *, float *, float *);
+void rcbgGuideGetScreen(void *, float *, float *);
 float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy);
-void func_00190588(float cx, float cy, float w, float h, int a);
-void func_00190DE8(float x0, float y0, float x1, float y1, int a);
+void rcPrimBox(float cx, float cy, float w, float h, int a);
+void rcPrimLine(float x0, float y0, float x1, float y1, int a);
 void rcbgGuideUpdateWalk(GuideMap *, void *, float *);
-void func_00197868(GuideMap *, float, float);
+void Guide_RevealFog(GuideMap *, float, float);
 /* GS SCISSOR_1 register value (the libgraph SCE_GS_SET_SCISSOR form). */
 #define G640_SCISSOR(a, b, c, d) ((u64)(a) | ((u64)(b) << 16) | ((u64)(c) << 32) | ((u64)(d) << 48))
 
-void func_00196640(struct W3Sub *sub, int a)
+void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
 {
     /* GS register lists (value, register); the compiler emits both initialisers and the pooled
      * constant for (float)gh into this unit's .rodata (config/c_rodata.json). */
@@ -706,15 +706,15 @@ void func_00196640(struct W3Sub *sub, int a)
     W3Pool *pool;
     RcDrawSetup *setup;
 
-    m = func_00197C90(sub);
+    m = Guide_MeshObject(sub);
     if (m == 0) {
         return;
     }
     if (!(D_00313720 & 1)) {
-        rcbgGuideUpdateEx();
+        Guide_FadeOff();
         return;
     }
-    func_00196498(a);
+    Guide_FadeStep(a);
     if (D_00313748 == 0) {
         return;
     }
@@ -728,8 +728,8 @@ void func_00196640(struct W3Sub *sub, int a)
     m->drawState.request.flags &= ~8;
     pool = (W3_CORE() != 0) ? W3_CORE()->pool : 0;
     zoom = pool->fFC;
-    rot = func_001496F0(pool->curItem);
-    func_00197A00(sub, &scale, pos);
+    rot = AtelGetGuideMapAngEx(pool->curItem);
+    rcbgGuideGetScreen(sub, &scale, pos);
     up[0] = 0.0f;
     up[2] = 1.0f;
     up[1] = 0.0f;
@@ -741,7 +741,7 @@ void func_00196640(struct W3Sub *sub, int a)
         v[1] = -sub->f6C;
         n = func_001497E0();
         for (i = 0; i < n; i++) {
-            if (func_001499A8(i, &info) && (info.flags & 0x800)) {
+            if (AtelGetGideMapActorInfo(i, &info) && (info.flags & 0x800)) {
                 tgt[0] = info.x;
                 tgt[2] = info.z;
                 tgt[1] = 0.0f;
@@ -760,9 +760,9 @@ void func_00196640(struct W3Sub *sub, int a)
     func_002DD128(mt);
     rcMat4fSetTranslate(mt, -sv[0], -sv[1], -sv[2]);
     func_002DD128(ms);
-    func_0018F250(ms, sv);
+    rcMat4fSetTranslateVec3f(ms, sv);
     func_002DD128(mr);
-    func_001AC5E0(mr, mr, rot);
+    MsRotMatrixY(mr, mr, rot);
     func_002DCE38(m->mat100, mr, mt);
     func_002DCE38(m->mat100, ms, m->mat100);
     func_002DCE38(sub->matrix, m->mat100, m->matC0);
@@ -773,7 +773,7 @@ void func_00196640(struct W3Sub *sub, int a)
     gs0[0] = 0x30000;
     gs0[2] = 0x131000108;
     gs0[4] = 0x44;
-    func_00192708(gs0);
+    rcbgSetReg(gs0);
 
     w = scale * 256.0f;
     cx = pos[0];
@@ -793,13 +793,13 @@ void func_00196640(struct W3Sub *sub, int a)
     rect[2] = (float)(xe + 0x700);
     rect[3] = (float)(ye + 0x730);
     gs1[0] = G640_SCISSOR(x0, xe, y0, ye);
-    func_00192708(gs1);
+    rcbgSetReg(gs1);
     col[0] = 0.0f;
     col[1] = 30.0f;
     col[2] = 20.0f;
     ca = alpha * 80.0f;
     col[3] = ca;
-    func_00190588(bx, cy, w, h, (int)col);
+    rcPrimBox(bx, cy, w, h, (int)col);
     {
         /* The result is unused; the compiler deleted the division and kept its divide-by-zero trap. */
         int dead = x0 / 0x600;
@@ -823,7 +823,7 @@ void func_00196640(struct W3Sub *sub, int a)
     n = (int)(w / (float)gw + 1.0f);
     fx = (float)(x0 + gx + 0x700);
     for (i = 0; i < n; i++) {
-        func_00190DE8(fx, fy0, fx, fy1, (int)col);
+        rcPrimLine(fx, fy0, fx, fy1, (int)col);
         fx += (float)gw;
     }
     n = (int)(h / (float)gh + 1.0f);
@@ -831,12 +831,12 @@ void func_00196640(struct W3Sub *sub, int a)
     fy = (float)(y0 + gy + 0x730);
     fx1 = (float)(x1 + 0x700);
     for (i = 0; i < n; i++) {
-        func_00190DE8(fx, fy, fx1, fy, (int)col);
+        rcPrimLine(fx, fy, fx1, fy, (int)col);
         fy += (float)gh;
     }
     if (sub->walkBits != 0) {
         gs0[4] = 0x48;
-        func_00192708(&gs0[4]);
+        rcbgSetReg(&gs0[4]);
         rcbgGuideUpdateWalk(sub, mvp, rect);
         gs0[4] = 0x44;
     }
@@ -844,7 +844,7 @@ void func_00196640(struct W3Sub *sub, int a)
         rcbgModelDraw(m);
     }
     idx = -1;
-    func_00192708(gs0);
+    rcbgSetReg(gs0);
     flag = 0;
     n = sub->frame % 30;
     if (n >= 16) {
@@ -855,7 +855,7 @@ void func_00196640(struct W3Sub *sub, int a)
     for (i = 0; i < n; i++) {
         int kind;
         int k2;
-        if (!func_001499A8(i, &info)) {
+        if (!AtelGetGideMapActorInfo(i, &info)) {
             continue;
         }
         flags = info.flags;
@@ -888,10 +888,10 @@ void func_00196640(struct W3Sub *sub, int a)
         }
         switch (flags & 0xF0300) {
         case 0x100:
-            func_00190588(v[0], v[1], 6.0f, 7.0f, (int)col);
+            rcPrimBox(v[0], v[1], 6.0f, 7.0f, (int)col);
             break;
         case 0x200:
-            func_00190698((int)col, v[0], v[1], 6.0f, dir);
+            rcPrimTri((int)col, v[0], v[1], 6.0f, dir);
             break;
         case 0x10000: {
             int type = AtelGetActorType(info.id);
@@ -904,51 +904,51 @@ void func_00196640(struct W3Sub *sub, int a)
                 func_002DCFD8(ps, ps, ps[3]);
                 func_002DCE08(pe, mvp, pe);
                 func_002DCFD8(pe, pe, pe[3]);
-                func_00190DE8(ps[0], ps[1], pe[0], pe[1], (int)col);
+                rcPrimLine(ps[0], ps[1], pe[0], pe[1], (int)col);
             }
             break;
         }
         case 0x20000:
-            func_00190C98((int)col, v[0], v[1], 8.0f);
+            rcPrimBatu((int)col, v[0], v[1], 8.0f);
             break;
         }
         if (flags & 0x400) {
-            func_00190BF0((int)&D_00313750[k2 * 4], v[0], v[1], 10.0f);
+            rcPrimCircleLine((int)&D_00313750[k2 * 4], v[0], v[1], 10.0f);
         }
     }
     if (flag) {
         gs1[0] = G640_SCISSOR(0, 511, 0, 415);
-        func_00192708(gs1);
+        rcbgSetReg(gs1);
         for (i = 0; i < n; i++) {
-            if (func_001499A8(i, &info) && (info.flags & 0x2000)) {
+            if (AtelGetGideMapActorInfo(i, &info) && (info.flags & 0x2000)) {
                 v[0] = info.x;
                 v[2] = info.z;
                 v[3] = 1.0f;
                 v[1] = 0.0f;
                 func_002DCE08(v, mvp, v);
                 func_002DCFD8(v, v, v[3]);
-                func_001961F8(sub, cur, v, rect, rot, alpha);
+                rcbgGuideDrawPlayer(sub, cur, v, rect, rot, alpha);
             }
         }
         gs1[0] = G640_SCISSOR(x0, xe, y0, ye);
-        func_00192708(gs1);
+        rcbgSetReg(gs1);
     }
-    if (idx != -1 && func_001499A8(idx, &info)) {
+    if (idx != -1 && AtelGetGideMapActorInfo(idx, &info)) {
         float *c = D_00313780;
         dir = info.dir + rot;
         RC_VEC4_COPY(col, c);
         col[3] *= alpha;
-        func_00190698((int)col, cur[0], cur[1], 6.0f, dir);
+        rcPrimTri((int)col, cur[0], cur[1], 6.0f, dir);
         RC_VEC4_COPY(col, c + 8);
         col[3] *= alpha;
-        func_00190BF0((int)col, cur[0], cur[1], 10.0f);
+        rcPrimCircleLine((int)col, cur[0], cur[1], 10.0f);
         if (sub->walkBits != 0) {
-            func_00197868(sub, info.x, info.z);
+            Guide_RevealFog(sub, info.x, info.z);
         }
     }
     gs1[0] = G640_SCISSOR(0, 511, 0, 415);
-    func_00192708(gs1);
-    func_001927F8();
+    rcbgSetReg(gs1);
+    rcbgRestoreReg();
     sub->frame++;
 }
 
@@ -976,13 +976,13 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
     float neg = -40.0f;
     float step = 40.0f;
 
-    m = func_00197C90(arg0);
+    m = Guide_MeshObject(arg0);
     va[0] = (m->v90.v[0] - 2.0f) * 10.0f;
     va[1] = 0.0f;
     va[2] = (m->v90.v[6] + 2.0f) * 10.0f;
     va[3] = 1.0f;
-    func_0018FCE0(&pkt);
-    func_0018FD88(&pkt, D_00303550);
+    rcPacketDataInit(&pkt);
+    rcPacketDataOpenAdr(&pkt, D_00303550);
     q = pkt.cur;
     q->d.lo = 3 | ((u64)1 << 60);
     q->d.hi = 0xE;
@@ -1074,8 +1074,8 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
     q->d.hi = 0x4E;
     q++;
     pkt.cur = q;
-    func_0018FDD0(&pkt);
-    func_0018FE28(&pkt);
+    rcPacketDataCloseAdr(&pkt);
+    rcPacketDataDraw(&pkt);
 }
 
 typedef struct GuideOff13 {
@@ -1085,11 +1085,11 @@ typedef struct GuideOff13 {
 extern GuideOff13 D_0056DA48;
 extern GuideOff13 D_0056DA58;
 
-void func_00197868(GuideMap *arg0, float fx, float fz) {
+void Guide_RevealFog(GuideMap *arg0, float fx, float fz) {
     GuideOff13 ox = D_0056DA48;
     GuideOff13 oz = D_0056DA58;
     float v[4];
-    S2Vt *m = func_00197C90(arg0);
+    S2Vt *m = Guide_MeshObject(arg0);
     int gx, gz, i;
 
     v[0] = m->v90.v[0] * 10.0f;
@@ -1110,48 +1110,48 @@ void func_00197868(GuideMap *arg0, float fx, float fz) {
     }
 }
 
-void func_00197A00(void *unused, float *scale, float *pos) {
+void rcbgGuideGetScreen(void *unused, float *scale, float *pos) {
     *scale = D_00313728 * (1.0f / 256.0f);
     pos[0] = D_0031372C - 256.0f;
     pos[1] = D_00313730 - 208.0f;
 }
 
-void func_00197A58(struct W3Sub *sub, int a) {
+void rcbgGuideSetTarget(struct W3Sub *sub, int a) {
     D_00313724 = a;
     switch (a) {
     case 0:
-        func_00197B70(sub, 0x80);
-        func_00197B80(sub, 0x50, 0x40);
+        rcbgGuideSetSize(sub, 0x80);
+        rcbgGuideSetPos(sub, 0x50, 0x40);
         break;
     case 1:
-        func_00197B70(sub, 0x80);
-        func_00197B80(sub, 0x1B0, 0x40);
+        rcbgGuideSetSize(sub, 0x80);
+        rcbgGuideSetPos(sub, 0x1B0, 0x40);
         break;
     case 2:
-        func_00197B70(sub, 0x80);
-        func_00197B80(sub, 0x50, 0x160);
+        rcbgGuideSetSize(sub, 0x80);
+        rcbgGuideSetPos(sub, 0x50, 0x160);
         break;
     case 3:
-        func_00197B70(sub, 0x80);
-        func_00197B80(sub, 0x1B0, 0x160);
+        rcbgGuideSetSize(sub, 0x80);
+        rcbgGuideSetPos(sub, 0x1B0, 0x160);
         break;
     case 4:
-        func_00197B70(sub, 0x100);
-        func_00197B80(sub, 0x100, 0xD0);
+        rcbgGuideSetSize(sub, 0x100);
+        rcbgGuideSetPos(sub, 0x100, 0xD0);
         break;
     }
 }
 
-void func_00197B70(struct W3Sub *sub, int a) {
+void rcbgGuideSetSize(struct W3Sub *sub, int a) {
     D_00313728 = a;
 }
 
-void func_00197B80(struct W3Sub *sub, int a, int b) {
+void rcbgGuideSetPos(struct W3Sub *sub, int a, int b) {
     D_0031372C = a;
     D_00313730 = b;
 }
 
-void func_00197B98(struct W3Sub *sub, int a) {
+void rcbgGuideSetFlag3(struct W3Sub *sub, int a) {
     if (a != 0) {
         D_00313720 |= 8;
     } else {
@@ -1167,7 +1167,7 @@ void func_00197BD0(struct W3Sub *sub, int a) {
     }
 }
 
-void func_00197C08(struct W3Sub *sub, int a) {
+void rcbgGuideSetFlag8(struct W3Sub *sub, int a) {
     if (a != 0) {
         D_00313720 |= 0x100;
     } else {
@@ -1175,19 +1175,19 @@ void func_00197C08(struct W3Sub *sub, int a) {
     }
 }
 
-void func_00197C40(struct W3Sub *sub, int a) {
+void rcbgGuideSetFlags(struct W3Sub *sub, int a) {
     D_00313720 |= a;
 }
 
-void func_00197C58(struct W3Sub *sub, int a) {
+void rcbgGuideClearFlags(struct W3Sub *sub, int a) {
     D_00313720 &= ~a;
 }
 
 int func_00197C70(struct W3Sub *sub) {
-    return func_00197C90(sub) != 0;
+    return Guide_MeshObject(sub) != 0;
 }
 
-S2Vt *func_00197C90(struct W3Sub *sub) {
+S2Vt *Guide_MeshObject(struct W3Sub *sub) {
     S2Vt *model = sub->borrowedModel;
 
     if (model == 0) {
@@ -1196,11 +1196,11 @@ S2Vt *func_00197C90(struct W3Sub *sub) {
     return model;
 }
 
-void func_00197CA8(struct W3Sub *sub, float f) {
+void rcbgGuideSetLimit(struct W3Sub *sub, float f) {
     sub->f6C = f;
 }
 
-float func_00197CB0(struct W3Sub *sub) {
+float rcbgGuideGetLimit(struct W3Sub *sub) {
     return sub->f6C;
 }
 
@@ -1208,6 +1208,6 @@ int func_00197CB8(void) {
     return D_00313720;
 }
 
-int func_00197CC8(void) {
+int rcbgGuideGetTarget(void) {
     return D_00313724;
 }

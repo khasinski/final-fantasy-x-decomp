@@ -8,13 +8,13 @@
 
 int Native_400e_EnableCalcMap(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_0011A9E0(AtelPopStackInteger(a, ctx));
+    Sg_EnableDrawMap(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
 int Native_400f_EnableDrawMap(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_0011AA08(AtelPopStackInteger(a, ctx));
+    Sg_EnableDrawChr(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -52,7 +52,7 @@ int Native_4012_LightSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     r2 = AtelPopStackFloat(a, ctx);
     r3 = AtelPopStackFloat(a, ctx);
     r4 = AtelPopStackInteger(a, ctx);
-    func_00106780(r4, r3, r2, r1);
+    Sg_LightSetColorRGB(r4, r3, r2, r1);
     return 0;
 }
 
@@ -69,7 +69,7 @@ int func_0014F8D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     v3 = AtelPopStackInteger(a, ctx);
     v4 = AtelPopStackInteger(a, ctx);
     v5 = AtelPopStackInteger(a, ctx);
-    func_00106A08(AtelPopStackInteger(a, ctx), v5, v4, v3, v2, v1);
+    Light_Set(AtelPopStackInteger(a, ctx), v5, v4, v3, v2, v1);
     return 0;
 }
 
@@ -92,7 +92,7 @@ int Native_4016_PlayerSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float v1;
 
     v1 = AtelPopStackFloat(a, ctx);
-    func_00116280(AtelPopStackInteger(a, ctx), v1);
+    Sg_PlayerSetSpeed(AtelPopStackInteger(a, ctx), v1);
     return 0;
 }
 
@@ -101,18 +101,18 @@ int Native_4017_IdSetMapTable(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = AtelPopStackInteger(a, ctx);
-    func_00121B88(AtelPopStackInteger(a, ctx), v1);
+    Sg_IdSetMapTable(AtelPopStackInteger(a, ctx), v1);
     return 0;
 }
 
 int Native_4018_IdGetMapTable(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_00121BA8(AtelPopStackInteger(a, ctx));
+    return Sg_IdGetMapTable(AtelPopStackInteger(a, ctx));
 }
 
 int Native_4019_AccRequestCurrent(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00118A40(AtelPopStackInteger(a, ctx));
+    Sg_AccRequestCurrent(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -127,13 +127,13 @@ int Native_401a_AccSetAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_401b_AccSetDrawMap(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00118A50(AtelPopStackInteger(a, ctx));
+    Sg_AccSetDrawMap(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
 int Native_401c_AccEnableBG(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00118A60(AtelPopStackInteger(a, ctx));
+    Sg_AccSetDrawChr(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -225,7 +225,7 @@ int Native_4026_PLightSetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     r3 = AtelPopStackFloat(a, ctx);
     r4 = AtelPopStackInteger(a, ctx);
     r5 = AtelPopStackInteger(a, ctx);
-    func_0010D7C8(r5, r4, r3, r2, r1);
+    Sg_PLightSetPos(r5, r4, r3, r2, r1);
     return 0;
 }
 
@@ -251,7 +251,7 @@ int Native_4028_PLightSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     v1 = AtelPopStackInteger(a, ctx);
     v2 = AtelPopStackInteger(a, ctx);
     v3 = AtelPopStackInteger(a, ctx);
-    func_0010D818(AtelPopStackInteger(a, ctx), v3, v2, v1);
+    Sg_PLightSetColor(AtelPopStackInteger(a, ctx), v3, v2, v1);
     return 0;
 }
 
@@ -279,7 +279,7 @@ int Native_402a_PLightSetEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_402b_PLightGetEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_0010D9C0(AtelPopStackInteger(a, ctx));
+    return Sg_PLightGetEnable(AtelPopStackInteger(a, ctx));
 }
 
 int Native_402c_PLightSetRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -289,7 +289,7 @@ int Native_402c_PLightSetRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     r1 = AtelPopStackFloat(a, ctx);
     r2 = AtelPopStackInteger(a, ctx);
-    func_0010D9F8(r2, r1);
+    Sg_PLightSetRadius(r2, r1);
     return 0;
 }
 

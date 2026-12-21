@@ -9,21 +9,21 @@
 RcfxNail *rcfxNailNew(void) {
     RcfxNail *p = _rcAlloc(sizeof(*p), D_0056DE40, 0x12);
 
-    func_001A4E40(p);
+    rcfxNailInit(p);
     return p;
 }
 
-void func_001A4E18(RcfxForce *force) {
+void rcfxNailDelete(RcfxForce *force) {
     RcfxNail *p = (RcfxNail *)force;
-    func_001A4EA0(p);
+    rcfxNailFini(p);
     func_0018FC10(p);
 }
 
-void func_001A4E40(RcfxNail *o) {
+void rcfxNailInit(RcfxNail *o) {
     o->base.id = 0x30004;
-    o->base.destroy = func_001A4E18;
-    o->base.reset = func_001A4FC8;
-    o->base.apply = func_001A50B8;
+    o->base.destroy = rcfxNailDelete;
+    o->base.reset = rcfxNailUpdate;
+    o->base.apply = rcfxNailCalc;
     o->base.priority = 2;
     o->base.w8 = 0;
     o->base.wC = 0;
@@ -36,7 +36,7 @@ void func_001A4E40(RcfxNail *o) {
     o->anchor = 0;
 }
 
-void func_001A4EA0(RcfxNail *p) {
+void rcfxNailFini(RcfxNail *p) {
     if (p->indices) {
         func_0018FC10(p->indices);
         p->indices = 0;
@@ -55,7 +55,7 @@ void func_001A4EA0(RcfxNail *p) {
     }
 }
 
-void func_001A4F20(RcfxNail *o, s32 n) {
+void rcfxNailSetCnt(RcfxNail *o, s32 n) {
     o->count = n;
     o->indices = _rcRealloc(o->indices, n * 4, D_0056DE40, 0x3D);
     o->local = _rcRealloc(o->local, n * 16, D_0056DE40, 0x3E);

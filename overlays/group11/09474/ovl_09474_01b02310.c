@@ -140,7 +140,7 @@ void func_01B02598(void *arg0, void *arg1) {
         a = ((n - v) * 128) / n;
         f = (1.0f - t) * f + t * 1.57079637f;
         if (v == 0) {
-            func_002B2F18(D_01B0A48C);
+            op_func_after_ot3d_free(D_01B0A48C);
             D_01B0A48C = -1;
             s->fED0++;
         }

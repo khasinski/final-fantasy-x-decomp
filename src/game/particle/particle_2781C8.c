@@ -17,7 +17,7 @@ void func_002781C8(void) {
 void func_002781D0(void) {
 }
 
-void func_002781D8(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
+void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
@@ -56,7 +56,7 @@ void func_002782F8(void) {
 void func_00278300(void) {
 }
 
-void func_00278308(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
+void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
@@ -111,7 +111,7 @@ void func_00278528(void) {
 void func_00278530(void) {
 }
 
-void func_00278538(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
+void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
@@ -167,7 +167,7 @@ void func_00278778(void) {
 void func_00278780(void) {
 }
 
-void func_00278788(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
+void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
@@ -226,7 +226,7 @@ void func_002789D0(void) {
 void func_002789D8(void) {
 }
 
-void func_002789E0(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
+void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);

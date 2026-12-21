@@ -1,11 +1,11 @@
 /* tu_038 0x1201b0-0x120cf8: low; ~Sg (config/tu_map.tsv) */
-#define func_00120958 _hdr_func_00120958
+#define Sg_QuaternionToMatrix _hdr_Sg_QuaternionToMatrix
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
-#undef func_00120958
+#undef Sg_QuaternionToMatrix
 
 
 static inline float sg_1201B0_deg2rad(float deg)
@@ -20,7 +20,7 @@ static inline float sg_1201B0_deg2rad(float deg)
     return rad;
 }
 
-void func_001201B0(float *v, float a, float b)
+void Sg_CreateVectorFromHV(float *v, float a, float b)
 {
     v[1] = func_002E89C0(sg_1201B0_deg2rad(b));
     v[0] = func_002E89C0(sg_1201B0_deg2rad(a)) * func_002E8648(sg_1201B0_deg2rad(b));
@@ -109,7 +109,7 @@ void Sg_MatrixToQuaternion(float (*m)[4], float *q)
     }
 }
 
-void func_00120958(float *q, float (*m)[4]) {
+void Sg_QuaternionToMatrix(float *q, float (*m)[4]) {
     float qx = q[0];
     float qy = q[1];
     float qz = q[2];

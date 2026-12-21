@@ -15,7 +15,7 @@ typedef struct ChrSlot ChrSlot;
 typedef struct ChrEnt ChrEnt;
 
 /* Nine links per bone. Remapping adjusts the stored addresses before use.
- * DEBT(NAME): snapshot field names inferred from func_001121C8. */
+ * DEBT(NAME): snapshot field names inferred from SG_RewindChannels. */
 typedef struct ChrUpdateLink {
     struct ChrUpdateLink *next;
     s8 b04;

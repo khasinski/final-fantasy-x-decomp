@@ -23,7 +23,7 @@ void func_00188D98(s32 arg0, s32 arg1) {
 
 void func_00188E40(Sys597F00 *s, int a) {
     if (Sg_GetDispMode() == 0) {
-        func_00189040(s);
+        yiScreff_draw(s);
     } else {
         s->wC0E10 = 0;
     }
@@ -33,7 +33,7 @@ void func_00188E88(Sys597F00 *s) {
     s->wC0DE0 = 0;
 }
 
-void func_00188E98(Sys597F00 *s) {
+void yiRender_initfog(Sys597F00 *s) {
     s->fC0DE8 = 0;
     s->fC0DEC = 0;
     s->wC0DF0 = 0;
@@ -155,7 +155,7 @@ float func_002E95C8(float x, float y); /* fmodf */
 #define YI_TEX0_HI 0x6000000640000000LL
 #define YI_TEX0(tbp) ((s64)(int)((tbp) | 0x24120000) | YI_TEX0_HI)
 
-void func_00189040(Sys597F00 *s)
+void yiScreff_draw(Sys597F00 *s)
 {
     s32 dbuf;
     R2Qw *tag;

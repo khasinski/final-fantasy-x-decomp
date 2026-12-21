@@ -35,7 +35,7 @@ typedef struct BattleSceneConfig {
     u16 monsterIds[8];
 } BattleSceneConfig;
 
-typedef struct BattleSceneBank { /* 32-byte record, copied as a whole by func_001AF990 */
+typedef struct BattleSceneBank { /* 32-byte record, copied as a whole by MsBtlScriptRecordShift */
     s8 actorCount;
     u8 pad1;
     u16 bufferSize;
@@ -236,7 +236,7 @@ typedef struct GameState {
     u8 f59;
     u8 f5A;
     s8 f5B;
-    void *p5C; /* memory handles of the resident tables loaded by func_001AF648 */
+    void *p5C; /* memory handles of the resident tables loaded by Kernel_LoadTables */
     void *p60;
     void *p64;
     ExcelTable *playerTable;
@@ -265,7 +265,7 @@ typedef struct GameState {
     u16 hAE;
     u16 hB0;
     u8 padB2[0xB4 - 0xB2];
-    BattleSceneBank sceneBanks[2]; /* 0xB4..0xF3, bank indices checked in func_001B1C70 */
+    BattleSceneBank sceneBanks[2]; /* 0xB4..0xF3, bank indices checked in MsAtelGetHandler */
     GsTbl *pF4;
     BattleFieldEntry *pF8;
     u8 *encounterData;
@@ -366,7 +366,7 @@ typedef struct GameState {
     s8 f2108;
     s8 f2109;
     s8 f210A;
-    s8 f210B; /* set by func_001B0528 when monsters were registered */
+    s8 f210B; /* set by Mon_LoadAll when monsters were registered */
     s8 firstAttackMode; /* passed to MsSetFirstCTB */
     s8 f210D;
     s8 f210E;

@@ -21,7 +21,7 @@ void func_01B03F40(void *ctxArg)
     {
         ChrDrawCtx *ctx;
 
-        spr = func_002B3888(sizeof(ChrSpr));
+        spr = op_spr_alloc(sizeof(ChrSpr));
 
         {
             ctx = ctxArg;
@@ -231,6 +231,6 @@ flush_cur_live:
             }
         }
     }
-    func_002B39C0(sizeof(ChrSpr));
+    op_spr_free(sizeof(ChrSpr));
     __asm__(""); /* DEBT(ORDER): prevent tail-call optimization */
 }

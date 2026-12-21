@@ -54,7 +54,7 @@ int func_01B02080(void *arg)
     BindParticleResources(&D_01B00478, c);
     func_01B03248(D_01B00F98, D_01B00338, 2);
     func_01B03248(D_01B010A8, D_01B00368, 1);
-    D_01B00E74 = func_002B2E30(func_01B01628, 0, 0, 0);
+    D_01B00E74 = op_func_before_wot_set(func_01B01628, 0, 0, 0);
     func_002B2C50(1);
     return 1;
 }

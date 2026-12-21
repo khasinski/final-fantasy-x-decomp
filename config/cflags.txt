@@ -97,7 +97,7 @@ game/main/mem -Btools/cc/ee-as-delay/ -Wa,-mips4
 game/yi/yi_187260 -Btools/cc/ee-as-delay-r5900/
 # Period assembler: fills empty jal delay slots (mtc1; jal; cvt.s.w) in opus_mdc_break_make_VitaSafe / opp_mimic.
 game/op/opu/opu_2A6FE8 -Btools/cc/ee-as-delay-r5900/
-# Period assembler: bnez; dsra32 delay slot in func_002D07A0.
+# Period assembler: bnez; dsra32 delay slot in op_oef2_tex0_get.
 game/op/op_2CEFF0 -Btools/cc/ee-as-delay/
 # Period assembler: delay-slot fills of the asm-internal branches in opp_dbg_draw_line_circle.
 game/op/opp_2AF1D0 -Btools/cc/ee-as-delay-r5900/

@@ -7,12 +7,12 @@
 
 Quad32 *func_001EFCE0(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int g, int b, int a);
 
-void func_002004D0(int a, int b, int c, int d, int e)
+void TOMkpMovieMessageImage(int a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = func_00200520(InvokedFromSelectCursor, a, b, c, d, e);
+    InvokedFromSelectCursor = TOAdpMovieImage(InvokedFromSelectCursor, a, b, c, d, e);
 }
 
-void *func_00200520(void *list, int tex, int x, int y, int w, int h)
+void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)
 {
     GsAdPacket *p = list;
     void *cur;
@@ -23,37 +23,37 @@ void *func_00200520(void *list, int tex, int x, int y, int w, int h)
     p[1].reg = 0x42;
     p[2].data = 0xF;
     p[2].reg = 0x47;
-    cur = func_001FB9D0(p + 3, tex, 8, 0, 9, 7, 1, 0, 0, 0, 0, 0, 2);
-    cur = func_001FBB30(cur, 0x80, 0x80, 0x80, 0x80);
-    cur = func_001FBAF0(cur, 0, 0);
-    cur = func_001FBBB0(cur, x, y);
-    cur = func_001FBB30(cur, 0x80, 0x80, 0x80, 0x80);
-    cur = func_001FBAF0(cur, 0x200, 0);
-    cur = func_001FBBB0(cur, x + w, y);
-    cur = func_001FBB30(cur, 0x80, 0x80, 0x80, 0x80);
-    cur = func_001FBAF0(cur, 0, 0x80);
-    cur = func_001FBBB0(cur, x, y + h);
-    cur = func_001FBB30(cur, 0x80, 0x80, 0x80, 0x80);
-    cur = func_001FBAF0(cur, 0x200, 0x80);
-    cur = func_001FBBB0(cur, x + w, y + h);
+    cur = TOAdpTEX0(p + 3, tex, 8, 0, 9, 7, 1, 0, 0, 0, 0, 0, 2);
+    cur = TOAdpWords4(cur, 0x80, 0x80, 0x80, 0x80);
+    cur = TOAdpXY2(cur, 0, 0);
+    cur = TOAdpXYZ2Offset(cur, x, y);
+    cur = TOAdpWords4(cur, 0x80, 0x80, 0x80, 0x80);
+    cur = TOAdpXY2(cur, 0x200, 0);
+    cur = TOAdpXYZ2Offset(cur, x + w, y);
+    cur = TOAdpWords4(cur, 0x80, 0x80, 0x80, 0x80);
+    cur = TOAdpXY2(cur, 0, 0x80);
+    cur = TOAdpXYZ2Offset(cur, x, y + h);
+    cur = TOAdpWords4(cur, 0x80, 0x80, 0x80, 0x80);
+    cur = TOAdpXY2(cur, 0x200, 0x80);
+    cur = TOAdpXYZ2Offset(cur, x + w, y + h);
     return cur;
 }
 
-void func_002006E0(u8 *id, int x, int y, int z)
+void TODrawMesBox(u8 *id, int x, int y, int z)
 {
     TOMakePktBoxXYWHRGBA(x + 4, y + 4, D_00324234, D_00324236, 0, 0, 0, 0x80);
     func_001FF398(x, y, D_00324234, D_00324236, D_0032423C, D_00324240);
-    func_001F3808(id, x + 15, y + 2, z);
+    TOMkpBaseMesFont(id, x + 15, y + 2, z);
 }
 
-void func_00200798(u8 *text, int x, int y, int z)
+void TODrawMesBoxFit(u8 *text, int x, int y, int z)
 {
     s16 size[2];
 
     _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
     TOMakePktBoxXYWHRGBA(x + 4, y + 4, 0x1DE - size[0], D_00324236, 0, 0, 0, 0x80);
     func_001FF398(x, y, 0x1E2 - size[0], D_00324236, D_0032423C, D_00324240);
-    func_001F3808(text, x + 0xF, y + 2, z);
+    TOMkpBaseMesFont(text, x + 0xF, y + 2, z);
 }
 
 void *func_00200870(void *pkt, int x, int y, int w, int h, int pos, int page, int total)
@@ -90,7 +90,7 @@ void *func_00200870(void *pkt, int x, int y, int w, int h, int pos, int page, in
     return func_001EFCE0(pkt, (int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
 }
 
-void func_00200A58(int x, int y, int w, int h, int pos, int page, int total)
+void TODrawScrollBar(int x, int y, int w, int h, int pos, int page, int total)
 {
     int y2;
     double dx1;
@@ -122,5 +122,5 @@ void func_00200A58(int x, int y, int w, int h, int pos, int page, int total)
     }
     func_001EFDF8(x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
     func_001EFDF8((int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
-    func_001EFA30();
+    TOCtrlPkt();
 }

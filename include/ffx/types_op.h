@@ -9,7 +9,7 @@ typedef struct KeThVtx KeThVtx;
 
 typedef struct Pool {
     u8 count;                   /* number of nodes */
-    u8 size;                    /* node size selector, see func_00282060 */
+    u8 size;                    /* node size selector, see KeThResHd_Init */
     u16 stride;                 /* bytes per node */
     KeThBP *free;               /* head of the free list */
     int pad[2];

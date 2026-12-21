@@ -118,7 +118,7 @@ void ovl_09194_01b0ad28(ArgAd28 *a0) {
     case 0x1088:
     case 0x1089:
     case 0x108C:
-        func_002A7308(n->f100, (struct Chr *)n->fF4->f58, 0, 0);
+        op_mdc_all_make_delhide(n->f100, (struct Chr *)n->fF4->f58, 0, 0);
         break;
     default:
         n->f100 = 0;

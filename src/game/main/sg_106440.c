@@ -25,7 +25,7 @@ s32 *func_00106470(void)
     return &D_0057E970;
 }
 
-V128 *func_00106480(s32 unused, V128 *dst)
+V128 *Sg_GetLightPos(s32 unused, V128 *dst)
 {
     if (dst != 0) {
         *dst = D_003035C0;
@@ -105,7 +105,7 @@ void Sg_LightGetColor(int i, void *v)
     }
 }
 
-s32 func_00106780(s32 a, float x, float y, float z)
+s32 Sg_LightSetColorRGB(s32 a, float x, float y, float z)
 {
     float v[4];
 
@@ -151,7 +151,7 @@ typedef struct {
     V128 v3E0;
 } SgLight106810;
 
-void func_00106810(SgLight106810 *p)
+void Sg_LightSetChr(SgLight106810 *p)
 {
     V128 v0;
     V128 v1;
@@ -188,7 +188,7 @@ static inline float sg_106440_deg2rad(float deg)
     return rad;
 }
 
-void func_00106A08(s32 idx, s32 r, s32 g, s32 b, s32 a, s32 e)
+void Light_Set(s32 idx, s32 r, s32 g, s32 b, s32 a, s32 e)
 {
     float v[4];
     float fa;

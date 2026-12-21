@@ -10,7 +10,7 @@
 #include "ffx/op_sif_ext.h"
 
 
-void func_002B2E70(u32 id, s32 bank)
+void op_func_ot_free(u32 id, s32 bank)
 {
     s8 *list;
     int i;
@@ -35,20 +35,20 @@ void func_002B2E70(u32 id, s32 bank)
     }
 }
 
-void func_002B2F10(u32 id) {
-    func_002B2E70(id, OP_TIMED_BANK_0);
+void op_func_before_ot_free(u32 id) {
+    op_func_ot_free(id, OP_TIMED_BANK_0);
 }
 
-void func_002B2F18(u32 id) {
-    func_002B2E70(id, OP_TIMED_BANK_1);
+void op_func_after_ot3d_free(u32 id) {
+    op_func_ot_free(id, OP_TIMED_BANK_1);
 }
 
-void func_002B2F20(u32 id) {
-    func_002B2E70(id, OP_TIMED_BANK_2);
+void op_func_before_wot_free(u32 id) {
+    op_func_ot_free(id, OP_TIMED_BANK_2);
 }
 
 void func_002B2F28(u32 id) {
-    func_002B2E70(id, OP_TIMED_BANK_3);
+    op_func_ot_free(id, OP_TIMED_BANK_3);
 }
 
 #define MAKE_XYZ2_7000(dst) do { \
@@ -101,7 +101,7 @@ void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3)
     return p + 0x60;
 }
 
-void func_002B2FF0(s32 col, s32 a1, s32 a2)
+void op_flash_path3(s32 col, s32 a1, s32 a2)
 {
     register u32 b2 __asm__("$18") = a2 & 0xFF;
     register u32 b1 __asm__("$17") = a1 & 0xFF;
@@ -109,7 +109,7 @@ void func_002B2FF0(s32 col, s32 a1, s32 a2)
     u_long128 v0, v1;
     GsEnvPacket *gs;
 
-    p = (u8 *)func_002B3888(0x100);
+    p = (u8 *)op_spr_alloc(0x100);
     gs = &D_006F2CE0;
     *(u64 *)(p + 0x00) = 0x70000007ULL;
     *(u64 *)(p + 0x10) = 0x60A3400000008001ULL;
@@ -131,13 +131,13 @@ void func_002B2FF0(s32 col, s32 a1, s32 a2)
     func_002DA610(0, 0);
     sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
-    func_002B39C0(0x100);
+    op_spr_free(0x100);
 }
 
 void func_002B3120(int a, u8 b, u8 c)
 {
     op_gs1_transfer();
-    func_002B2FF0(a, b, c);
+    op_flash_path3(a, b, c);
 }
 
 void FlushCache(int);

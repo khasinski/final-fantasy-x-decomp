@@ -5,7 +5,7 @@
 
 int Native_c025_SetChrName(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int ok = 0;
-    const char *s = func_0013A8A0(AtelPopStackInteger(a, ctx));
+    const char *s = Msg_Text(AtelPopStackInteger(a, ctx));
     int room = func_001BDDC8(0);
 
     if ((u32)func_002F0840(s) < (u32)room) {
@@ -57,7 +57,7 @@ int Native_c029_TurnSelectAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int flags = AtelPopStackInteger(a, ctx);
 
-    func_002D4338(s->target.yaw - st->pose.rotation.yaw);
+    Math_WrapAngle(s->target.yaw - st->pose.rotation.yaw);
     if (flags & 2) {
         return x;
     }
@@ -105,30 +105,30 @@ int Native_c030_CtrlGetRemoveClearsDebug(void) {
 }
 
 int Native_c032_AlwaysTrue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0013C9C8(a, a->slotIdx);
+    get_ptr32_func(a, a->slotIdx);
     return 1;
 }
 
 int Native_c033_EnableGetTexture(void) {
-    return func_0010AEA0();
+    return Ch_EnableGetTexture();
 }
 
 int Native_c034_EnableSetTexture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPopStackInteger(a, ctx);
     if (TkIsDebug() != 0) {
-        func_0010AE50(1);
+        Ch_EnableSetTexture(1);
     }
     return 1;
 }
 
 int Native_c035_GetBindPcChr(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return (int)func_0013B0F8(AtelPopStackInteger(a, ctx)); /* DEBT(CAST): returns Chr * as the opcode result */
+    return (int)AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)); /* DEBT(CAST): returns Chr * as the opcode result */
 }
 
 int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    func_00269B68(on);
+    pppFpSetDisp(on);
     return on;
 }
 
@@ -172,7 +172,7 @@ int Native_c03a_ShoutStreamStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_c03b_FullItem(void) {
-    func_001BCE30();
+    MsDebugFullItem();
     return 1;
 }
 
@@ -188,7 +188,7 @@ int Native_c03d_SetEffectFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if (flag != 0) {
         AtelSetEffectFlag(v);
     } else {
-        func_0014AA30(v);
+        AtelClearEffectFlag(v);
     }
     return flag;
 }
@@ -211,6 +211,6 @@ int func_001379A8(void) {
 int Native_c041_SetSoundType(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int m = AtelPopStackInteger(a, ctx);
 
-    func_002D5FF8(m);
+    SndSetSoundType(m);
     return m;
 }

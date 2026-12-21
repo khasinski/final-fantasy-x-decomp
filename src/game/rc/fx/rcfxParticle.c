@@ -11,19 +11,19 @@ void func_001A43B0(void)
 {
 }
 
-R2Obj1A44 *func_001A43B8(void) {
+R2Obj1A44 *rcfxParticleNew(void) {
     R2Obj1A44 *p = _rcAlloc(sizeof(*p), D_0056DE20, 0x14);
 
-    func_001A4420(p);
+    rcfxParticleInit(p);
     return p;
 }
 
-void func_001A43F8(void *p) {
-    func_001A4480(p);
+void rcfxParticleDelete(void *p) {
+    rcfxParticleFini(p);
     func_0018FC10(p);
 }
 
-void func_001A4420(R2Obj1A44 *o) {
+void rcfxParticleInit(R2Obj1A44 *o) {
     o->step = 0.03f;
     o->fC = 0.001f;
     o->mass = 0.1f;
@@ -39,7 +39,7 @@ void func_001A4420(R2Obj1A44 *o) {
     o->w30 = 0;
 }
 
-void func_001A4480(void *p) {
+void rcfxParticleFini(void *p) {
     R2Obj1A44 *o = p;
 
     if (o->positions) {
@@ -58,10 +58,10 @@ void func_001A4480(void *p) {
         func_0018FC10(o->force);
         o->force = 0;
     }
-    func_001A46E8(o);
+    rcfxParticleFiniForces(o);
 }
 
-void func_001A4508(R2Obj1A44 *o, int n) {
+void rcfxParticleSetCnt(R2Obj1A44 *o, int n) {
     o->count = n;
     o->positions = _rcRealloc(o->positions, n * 16, D_0056DE20, 0x46);
     o->normals = _rcRealloc(o->normals, n * 16, D_0056DE20, 0x47);
@@ -95,7 +95,7 @@ void rcfxParticleAddForce(R2Obj1A44 *o, RcfxForce *f)
     }
 }
 
-void func_001A46E8(void *p) {
+void rcfxParticleFiniForces(void *p) {
     R2Obj1A44 *o = p;
     int i;
 
@@ -118,10 +118,10 @@ void rcfxParticleResetForce(R2Obj1A44 *o) {
             o->forces[i]->reset(o->forces[i], o);
         }
     }
-    func_001A47F0(o);
+    rcfxParticleClearForces(o);
 }
 
-void func_001A47F0(R2Obj1A44 *o) {
+void rcfxParticleClearForces(R2Obj1A44 *o) {
     int i;
     for (i = 0; i < o->count; i++) {
         o->velocity[i].x = o->velocity[i].y = o->velocity[i].z = o->velocity[i].w = 0.0f;

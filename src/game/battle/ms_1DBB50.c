@@ -7,26 +7,26 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/menu_aeon.h"
 
-int func_001DBB50(BtlChr *c)
+int MsPaymentProcess(BtlChr *c)
 {
     return c->fF2 == 0;
 }
 
-void func_001DBB60(CdReadRequest *req) {
+void MsMenuReadTextDone(CdReadRequest *req) {
     u32 i = req->user.battle.id;
     if (i < 0x11) {
         D_00662D30[i].loading = 0;
     }
 }
 
-void func_001DBB90(void) {
+void MsMenuInitText(void) {
     int i;
     for (i = 0; i < 17; i++) {
         MsStructClear(&D_00662D30[i], 0xC);
     }
 }
 
-int func_001DBBE0(int i, int flag) {
+int MsMenuReadText(int i, int flag) {
     if ((u32)i < 0x11) {
         CdReadArgs arg;
         BattleExcelFile *r = &D_00662D30[i];
@@ -38,13 +38,13 @@ int func_001DBBE0(int i, int flag) {
             r->data = user_malloc(r->size, 5, D_0056F710, i);
             MsMemCheckRegist(r->data, r->size);
         }
-        GetCD()->readFile(i, r->data, func_001DBB60, &arg);
+        GetCD()->readFile(i, r->data, MsMenuReadTextDone, &arg);
         return 0;
     }
     return -1;
 }
 
-int func_001DBCB8(u32 i) {
+int MsMenuFreeText(u32 i) {
     BattleExcelFile *r;
     if (i <= 16) {
         r = &D_00662D30[i];
@@ -60,7 +60,7 @@ int func_001DBCB8(u32 i) {
     return -1;
 }
 
-int func_001DBD20(u32 i) {
+int MsMenuGetTextStatus(u32 i) {
     if (i < 0x11) {
         BattleExcelFile *r = &D_00662D30[i];
         if (r->data != 0) {
@@ -233,7 +233,7 @@ MenuCommandEntry *MsMenuStatusNum(int a, u8 **b)
     return MsGetExcelData(a, D_00317378, b);
 }
 
-int func_001DC0D8(void)
+int MsMenuStatusNumSize(void)
 {
     return MsGetExcelDataNum(D_00317378, 0);
 }
@@ -272,22 +272,22 @@ int MsMenuCheckChrLive(int arg)
     return MsGetChr(id)->params.statusFlags2 & 1;
 }
 
-u8 func_001DC220(u8 id)
+u8 MsMenuAbsElement(u8 id)
 {
     return MsGetChr(id)->params.f29A;
 }
 
-u8 func_001DC240(u8 id)
+u8 MsMenuInvElement(u8 id)
 {
     return MsGetChr(id)->params.f29B;
 }
 
-u8 func_001DC260(u8 id)
+u8 MsMenuHalfElement(u8 id)
 {
     return MsGetChr(id)->params.f29C;
 }
 
-u8 func_001DC280(u8 id)
+u8 MsMenuWeakElement(u8 id)
 {
     return MsGetChr(id)->params.f29D;
 }
@@ -315,7 +315,7 @@ u8 *func_001DC300(int id)
     return &MsGetChr((u8)id)->params.statusResist[0];
 }
 
-u8 *func_001DC320(int id)
+u8 *MsMenuDefCountStatus(int id)
 {
     return &MsGetChr((u8)id)->params.statusResist[12];
 }

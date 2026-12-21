@@ -169,7 +169,7 @@ void pppKeOfsPt(ScriptWork *base, KeOfsPtKey *key, T6_PrEnt *ctx)
     w->pivotOffset.z = key->pivotOffset[2];
 }
 
-void func_002918F0(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeOfsPtCon(ScriptWork *base, T6_PrEnt *ctx) {
     KeOfsPtWork *w = SLOT_WORK(KeOfsPtWork, base, ctx, 0);
 
     w->pivotOffset.w = w->translation.x = w->translation.y = w->translation.z = 0.0f;
@@ -258,7 +258,7 @@ typedef struct LightLevelsEvent {
     LightLevels delta;
 } LightLevelsEvent;
 
-void func_00291A70(ScriptWork *base, const PointLightEvent *event, T6_PrEnt *ctx)
+void pppNeiPointLight(ScriptWork *base, const PointLightEvent *event, T6_PrEnt *ctx)
 {
     PointLightWork *work = SLOT_WORK(PointLightWork, base, ctx, 0);
     float velocity;
@@ -277,13 +277,13 @@ void func_00291A70(ScriptWork *base, const PointLightEvent *event, T6_PrEnt *ctx
     }
 }
 
-void func_00291B18(ScriptWork *base, T6_PrEnt *ctx) {
+void pppNeiPointLightCon(ScriptWork *base, T6_PrEnt *ctx) {
     PointLightWork *w = SLOT_WORK(PointLightWork, base, ctx, 0);
 
     w->radius.acceleration = w->radius.velocity = w->radius.value = 0.0f;
 }
 
-void func_00291B40(ScriptWork *base, const LightLevelsEvent *event, T6_PrEnt *ctx)
+void pppNeiLightEikyo(ScriptWork *base, const LightLevelsEvent *event, T6_PrEnt *ctx)
 {
     LightLevels *work = SLOT_WORK(LightLevels, base, ctx, 0);
     float first;
@@ -307,7 +307,7 @@ void func_00291B40(ScriptWork *base, const LightLevelsEvent *event, T6_PrEnt *ct
     }
 }
 
-void func_00291C10(ScriptWork *base, T6_PrEnt *ctx)
+void pppNeiLightEikyoCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     LightLevels *w = SLOT_WORK(LightLevels, base, ctx, 0);
 
@@ -368,7 +368,7 @@ void name(V2Vec4 *pos, V2Vec4 *color, const ScriptWorkRef *ref) \
 
 DEFINE_MODEL_LIGHT(func_00291C40)
 
-void func_00291DA8(ScriptWork *base, const ModelEvent *param, T6_PrEnt *ctx)
+void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     OmdH *mdl;
@@ -423,7 +423,7 @@ void func_00291DA8(ScriptWork *base, const ModelEvent *param, T6_PrEnt *ctx)
 
 DEFINE_MODEL_LIGHT(func_00292008)
 
-void func_00292170(ScriptWork *base, const ModelDrawEvent *param, T6_PrEnt *ctx)
+void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     OmdH *mdl;
@@ -472,7 +472,7 @@ void func_00292170(ScriptWork *base, const ModelDrawEvent *param, T6_PrEnt *ctx)
     D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
 }
 
-void func_002923C0(ScriptWork *base, T6_PrEnt *ctx)
+void pppNeiDrawMdlTsPointLightCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleUvMotion *w = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
 
@@ -482,7 +482,7 @@ void func_002923C0(ScriptWork *base, T6_PrEnt *ctx)
 DEFINE_MODEL_LIGHT(func_002923F0)
 #undef DEFINE_MODEL_LIGHT
 
-void func_00292558(ScriptWork *base, const ModelScrollEvent *param, T6_PrEnt *ctx)
+void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     ParticleUvMotion *work = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
@@ -540,14 +540,14 @@ void func_00292558(ScriptWork *base, const ModelScrollEvent *param, T6_PrEnt *ct
     D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
 }
 
-void func_00292880(ScriptWork *base, T6_PrEnt *ctx) {
+void pppNeiDrawShapePointLightCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleFrameCursor *w = SLOT_WORK(ParticleFrameCursor, base, ctx, 0);
 
     w->frame.word = 0;
     w->elapsed = 0;
 }
 
-void func_002928A0(ScriptWork *base, const ScriptWorkRef *param, float *out)
+void pppNeiPointLightAdd(ScriptWork *base, const ScriptWorkRef *param, float *out)
 {
     V2Vec4 pos;
     Vec4 *objectPosition;
@@ -606,7 +606,7 @@ typedef struct ShapeLightEvent {
     ModelLights lights;
 } ShapeLightEvent;
 
-void func_00292B20(ScriptWork *base, const ShapeLightEvent *param, T6_PrEnt *ctx)
+void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *param, T6_PrEnt *ctx)
 {
     ShapeDrawWork shapeWork;
     V2Vec4 col;
@@ -629,10 +629,10 @@ void func_00292B20(ScriptWork *base, const ShapeLightEvent *param, T6_PrEnt *ctx
             T6_ColMgr *mng;
 
             col.q = 0;
-            func_002928A0(base, &param->lights.light[0], col.f);
-            func_002928A0(base, &param->lights.light[1], col.f);
-            func_002928A0(base, &param->lights.light[2], col.f);
-            func_002928A0(base, &param->lights.light[3], col.f);
+            pppNeiPointLightAdd(base, &param->lights.light[0], col.f);
+            pppNeiPointLightAdd(base, &param->lights.light[1], col.f);
+            pppNeiPointLightAdd(base, &param->lights.light[2], col.f);
+            pppNeiPointLightAdd(base, &param->lights.light[3], col.f);
 
             mng = ppvMng;
             c = ((colSrc->channel[0] * (s32)baseLevel) >> 7) + (s32)col.f[0] * (s32)lightLevel;
@@ -685,7 +685,7 @@ void func_00292B20(ScriptWork *base, const ShapeLightEvent *param, T6_PrEnt *ctx
     }
 }
 
-void func_00292E70(V2Vec4 *position, V2Vec4 *color, const ScriptWorkRef *ref) {
+void pppPObjPosRot(V2Vec4 *position, V2Vec4 *color, const ScriptWorkRef *ref) {
     u32 idx = ref->classIndex;
     if (idx != SCRIPT_CLASS_NONE) {
         float sp00[4];
@@ -719,7 +719,7 @@ typedef struct {
     u8 baseLevel;
 } ModelLightWork;
 
-void func_00293010(ScriptWork *base, const ModelEvent *event, T6_PrEnt *ctx) {
+void pppNeiChrPointLightDraw(ScriptWork *base, const ModelEvent *event, T6_PrEnt *ctx) {
     LightLevels *levels;
     ModelLightWork *work;
     s32 idx;
@@ -731,10 +731,10 @@ void func_00293010(ScriptWork *base, const ModelEvent *event, T6_PrEnt *ctx) {
             levels = scriptWorkRef(&event->lights.levels);
             work->lightLevel = func_002EC338(func_002EBC70(func_002ED038(levels->light.value), 128.0));
             work->baseLevel = func_002EC338(func_002EBC70(func_002ED038(levels->base.value), 128.0));
-            func_00292E70(&work->pos[0], &work->color[0], &event->lights.light[0]);
-            func_00292E70(&work->pos[1], &work->color[1], &event->lights.light[1]);
-            func_00292E70(&work->pos[2], &work->color[2], &event->lights.light[2]);
-            func_00292E70(&work->pos[3], &work->color[3], &event->lights.light[3]);
+            pppPObjPosRot(&work->pos[0], &work->color[0], &event->lights.light[0]);
+            pppPObjPosRot(&work->pos[1], &work->color[1], &event->lights.light[1]);
+            pppPObjPosRot(&work->pos[2], &work->color[2], &event->lights.light[2]);
+            pppPObjPosRot(&work->pos[3], &work->color[3], &event->lights.light[3]);
         }
     }
 }

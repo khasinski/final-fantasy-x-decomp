@@ -38,12 +38,12 @@ char *func_0011D640(const char *s)
     return func_002F072C(func_0011D5C0(func_002F0840(s) + 1), s);
 }
 
-void func_0011BFE0(s32 a);
+void Sg_MemSetRtAddr(s32 a);
 
 void *func_0011D678(s32 size)
 {
     __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&D_0058091C) : "$15", "memory");
-    func_0011BFE0(D_0058091C);
+    Sg_MemSetRtAddr(D_0058091C);
     return Sg_MemGet(0, 0, 0xE, size, 0);
 }
 

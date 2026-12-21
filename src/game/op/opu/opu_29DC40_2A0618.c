@@ -7,7 +7,7 @@
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_work_ext.h"
 
-float func_002A0618(float angle)
+float opus_ffxdeg_to_normaldeg(float angle)
 {
     int value;
 
@@ -21,14 +21,14 @@ float func_002A0618(float angle)
     return (float)value;
 }
 
-float func_002A0660(float x)
+float opus_normaldeg_to_ffxdeg(float x)
 {
     int i = (int)x;
 
     return (float)((-(i & 0xFFF) + 0x400) & 0xFFF) * 3.141592f * 0.00048828125f;
 }
 
-void func_002A06A0(int id, float *out)
+void opus_get_chr_pos(int id, float *out)
 {
     Chr *chr;
 
@@ -44,7 +44,7 @@ void func_002A06D0(int id, float *out)
     Chr *chr = owu_chr_hd[id];
 
     if (chr != 0) {
-        *out = func_00110288(chr);
+        *out = Ch_GetRot(chr);
     }
 }
 

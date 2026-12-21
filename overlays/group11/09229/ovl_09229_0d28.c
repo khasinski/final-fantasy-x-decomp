@@ -5,7 +5,7 @@ void ovl_09229_0d28(float *out, s32 angle)
 {
     float mat[16];
 
-    func_0026BE48(mat, -angle);
+    pppGetRotMatrixY(mat, -angle);
     out[0] = 1.0f;
     out[3] = 1.0f;
     out[1] = out[2] = 0.0f;

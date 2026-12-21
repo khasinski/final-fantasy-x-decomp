@@ -30,7 +30,7 @@ void Ch_RomDataReadInit(void)
         size = D_0078E498.f14(i);
         buf = user_malloc(size, 6, D_00569748, 0x19);
         *p = buf;
-        func_0011BB08(buf, D_00569750, i);
+        Sg_MemSetStr(buf, D_00569750, i);
         D_0078E498.readFile(i, *p, 0, 0);
         i++;
         p++;
@@ -77,7 +77,7 @@ void Ch_RomReadChrCB(CdReadRequest *req)
     Cache_Entry_NotYet(req->user.cache.kind, req->user.cache.key, 0);
 }
 
-s32 func_00113480(int unused)
+s32 Ch_ReadSync(int unused)
 {
     return D_0078E4A0();
 }
@@ -106,7 +106,7 @@ s32 Ch_DataRead(s32 id)
     }
     mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, D_00569748, 0x60);
     func_002F0008(buf, D_00569760, ch_create_section(id), ch_create_name(id));
-    func_0011BB08(mem, (u8 *)buf, -1);
+    Sg_MemSetStr(mem, (u8 *)buf, -1);
     req.kind = 1;
     req.key = id;
     req.value = (int)mem;
@@ -154,8 +154,8 @@ s32 Ch_MgrpRead(int id, int grp)
     }
     mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, D_00569748, 0x8B);
     func_002F0008(buf, D_005697A8, ch_create_chrname(id), grp);
-    func_0011BB08(mem, (u8 *)buf, -1);
-    func_0011CFB8(mem, 3);
+    Sg_MemSetStr(mem, (u8 *)buf, -1);
+    Sg_MemSetType(mem, 3);
     req.kind = 2;
     req.key = key;
     req.value = (int)mem;
@@ -165,12 +165,12 @@ s32 Ch_MgrpRead(int id, int grp)
     return 0;
 }
 
-void func_00113810(CdReadRequest *req)
+void Ch_RomReadEventMGRPcb(CdReadRequest *req)
 {
-    func_00104F28(req->user.event.address, req->user.event.id);
+    ChN_AddEventMgrp(req->user.event.address, req->user.event.id);
 }
 
-s32 func_00113820(s32 a)
+s32 Ch_RomReadEventMGRPsync(s32 a)
 {
     return D_0078E518(0xC, a);
 }
@@ -193,10 +193,10 @@ int Ch_RomReadEventMGRP(int file, int x)
     func_0011C348(0x40);
     mem = user_malloc(size, 6, D_00569748, 0xB0);
     func_002F0008(buf, D_005697C0, x);
-    func_0011BB08(mem, (u8 *)buf, -1);
-    func_0011CFB8(mem, 3);
+    Sg_MemSetStr(mem, (u8 *)buf, -1);
+    Sg_MemSetType(mem, 3);
     req.key = x;
     req.value = (int)mem;
-    D_0078E498.readFile(file, mem, func_00113810, &req);
+    D_0078E498.readFile(file, mem, Ch_RomReadEventMGRPcb, &req);
     return (int)mem;
 }

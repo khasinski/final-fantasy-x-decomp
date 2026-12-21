@@ -16,24 +16,24 @@ void func_0022CE70(void)
 {
     TkMn2GetCommonPlate(&D_00693B90, D_005719D0, D_005719E0, D_005719F0, 0, 0);
     TkMn2GetCommonPlate(&D_00325A40, D_00571A00, D_00571A10, D_00571A20, 0, 0);
-    func_00227460(D_00571A30, D_00325A58);
-    func_00227460(D_00571A40, D_00325A60);
-    func_00227460(D_00571A50, D_00325A68);
-    func_00227460(D_00571A60, D_00325A70);
-    func_002273A0(D_00571A70, D_00693BF8);
-    func_002273A0(D_00571A80, D_00693BD8);
-    func_002273A0(D_00571A90, D_00693BE0);
-    func_00227460(D_00571AA0, D_00693BE8);
-    func_00227460(D_00571AA8, D_00693BA8);
-    func_00227460(D_00571AB8, D_00693BB0);
-    func_00227460(D_00571AC8, D_00693BB8);
-    func_00227460(D_00571AD8, D_00693BC0);
-    func_00227460(D_00571AE8, D_00693BC8);
-    func_00227460(D_00571AF8, D_00693BD0);
+    TkMn2SeqGetPos(D_00571A30, D_00325A58);
+    TkMn2SeqGetPos(D_00571A40, D_00325A60);
+    TkMn2SeqGetPos(D_00571A50, D_00325A68);
+    TkMn2SeqGetPos(D_00571A60, D_00325A70);
+    TkMn2SeqGetRect(D_00571A70, D_00693BF8);
+    TkMn2SeqGetRect(D_00571A80, D_00693BD8);
+    TkMn2SeqGetRect(D_00571A90, D_00693BE0);
+    TkMn2SeqGetPos(D_00571AA0, D_00693BE8);
+    TkMn2SeqGetPos(D_00571AA8, D_00693BA8);
+    TkMn2SeqGetPos(D_00571AB8, D_00693BB0);
+    TkMn2SeqGetPos(D_00571AC8, D_00693BB8);
+    TkMn2SeqGetPos(D_00571AD8, D_00693BC0);
+    TkMn2SeqGetPos(D_00571AE8, D_00693BC8);
+    TkMn2SeqGetPos(D_00571AF8, D_00693BD0);
     D_00693BC4 = V5_TkMn2SeqGetNum_int(D_00571B08);
 }
 
-void func_0022D008(Task *o)
+void MenuSummon_StatusWindowCtrl(Task *o)
 {
     s32 *state = &o->state;
     u16 a;
@@ -42,12 +42,12 @@ void func_0022D008(Task *o)
     int n;
     int se;
 
-    a = func_00220318();
+    a = TOMenuGetControlPad();
     b = TOMenuGetControlPadRep();
     c = TOMenuGetControlPadTrg();
-    func_00225500(1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
+    Menu_CursorEase(1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
     TkMn2CalcStatusBGRatio();
-    n = func_00242940();
+    n = TkMenuGetCurrentSummon();
     switch (o->state) {
     case 0:
         *state = 1;
@@ -58,7 +58,7 @@ void func_0022D008(Task *o)
         break;
     case 3:
         SET_ANGLE_I(-0x155);
-        func_00227490(D_00571B18);
+        TkMn2SeqStopScene(D_00571B18);
         *state = 4;
         break;
     case 4:
@@ -81,13 +81,13 @@ void func_0022D008(Task *o)
             if (func_002429D0() != 0) {
                 if ((b & 4) && a == 4) {
                     PLAY_SE(0x80000004);
-                    func_00242B18();
-                    TkMenuFlushSummonCommand(func_00242940());
+                    TkMenuSetPrevSummon();
+                    TkMenuFlushSummonCommand(TkMenuGetCurrentSummon());
                     return;
                 } else if ((b & 8) && a == 8) {
                     PLAY_SE(0x80000004);
-                    func_00242AE0();
-                    TkMenuFlushSummonCommand(func_00242940());
+                    TkMenuSetNextSummon();
+                    TkMenuFlushSummonCommand(TkMenuGetCurrentSummon());
                     return;
                 }
             }
@@ -98,7 +98,7 @@ void func_0022D008(Task *o)
         break;
     case 7:
         SET_ANGLE_I(0x155);
-        func_00227480(D_00571B18);
+        TkMn2SeqStartScene(D_00571B18);
         TkMenuOpenStatusPageWindow(1, 1, 0x42, 0);
         *state = 8;
         break;
@@ -171,15 +171,15 @@ void func_0022D008(Task *o)
 
 void func_0022D3D8(void)
 {
-    int k = func_00242940();
+    int k = TkMenuGetCurrentSummon();
 
-    func_002492F0();
-    func_002492F0();
-    func_00225920();
-    func_0022A768(0, 0, k, 1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, 0x1000);
-    func_0022A9A0(0, 0, k, 0x1000);
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkMn2DrawInitPacket();
+    MenuStatus_DrawPage(0, 0, k, 1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, 0x1000);
+    TkMn2MainStatusPlayerStatus(0, 0, k, 0x1000);
     ((void (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *))func_0022A728)(0, 0, k, 1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4); /* DEBT(TYPE): callee reads only the first four arguments */
-    func_002297A0(func_00228B80(), 1);
+    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 1);
     func_00225B00();
 }
 
@@ -187,25 +187,25 @@ int func_0022D4C0(void) { return 1; }
 
 void TkMenuFlushSummonCommand(int);
 
-void func_0022D4C8(void)
+void MenuSummon_OpenStatusWindow(void)
 {
-    Task *t = (Task *)func_00243400();
+    Task *t = (Task *)TkMenuMainAllocWindow();
 
     D_00693B7C = t;
-    *(void **)((u8 *)t + 0x0C) = func_0022D008;
+    *(void **)((u8 *)t + 0x0C) = MenuSummon_StatusWindowCtrl;
     *(void **)((u8 *)t + 0x10) = func_0022D3D8;
     *(void **)((u8 *)t + 0x14) = func_0022D4C0;
     ((u8 *)t)[0x36] = 3;
     ((u8 *)t)[0x45] = 0;
     D_003258C8 = 0;
-    D_003258CC = func_00242970();
-    D_003258D0 = func_00242970();
-    D_003258D4 = func_00242970();
+    D_003258CC = TkMenuGetCurrentSummonPos();
+    D_003258D0 = TkMenuGetCurrentSummonPos();
+    D_003258D4 = TkMenuGetCurrentSummonPos();
     TkMenuMainRegistWindow(t);
-    TkMenuFlushSummonCommand(func_00242940());
+    TkMenuFlushSummonCommand(TkMenuGetCurrentSummon());
     TkMn2InitStatusBG();
-    func_00227490(D_00571B68);
-    func_00227480(D_00571B70);
+    TkMn2SeqStopScene(D_00571B68);
+    TkMn2SeqStartScene(D_00571B70);
 }
 
 void func_0022D588(void)
@@ -214,7 +214,7 @@ void func_0022D588(void)
         TkMn2InitStatusBG();
         D_00693B7C->closeRequested = 1;
         D_00693B7C = 0;
-        func_00227490(D_00571B70);
+        TkMn2SeqStopScene(D_00571B70);
     }
 }
 
@@ -267,7 +267,7 @@ void func_002277F8(int x, int y, int id, int a3, int a4);
 void func_002274A0(int y, int h, int mode, int a3);
 void func_00225E88(int a, int b, int c, int d, int e, int f, int g);
 
-void func_0022D790(Task *t)
+void MenuSummon_GrowWindowDraw(Task *t)
 {
     FlagRec box;
     s32 chr;
@@ -277,8 +277,8 @@ void func_0022D790(Task *t)
     int x;
     s16 y;
 
-    func_00225A38();
-    chr = func_00242940();
+    TkVU1SyncPath_thunk();
+    chr = TkMenuGetCurrentSummon();
     e = SYS_TBL;
     e += t->selection;
     if (e->b2 != 0) {
@@ -292,7 +292,7 @@ void func_0022D790(Task *t)
     if (item >= 0) {
         func_002277F8(D_00325A40.rect[0], D_00325A40.rect[1], item, cnt, 0);
     }
-    func_0022A768(0, 0, chr, 3, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, 0x1000);
+    MenuStatus_DrawPage(0, 0, chr, 3, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, 0x1000);
     /* DEBT(CAST): header declares fewer args for func_0022A728 */
     ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *))func_0022A728)(0, 0, chr, 3, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
     func_00226210(D_00693BD8[0], D_00693BD8[1], 0xF);
@@ -309,7 +309,7 @@ void func_0022D790(Task *t)
         func_002274A0(y, 0x120, 2, t->transition);
         func_0022D6C8((int)t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
-    func_00225908();
+    TkMn2DrawScissorClear();
     func_0022D768(t, D_00693BD0[0] + 0xC, D_00693BD0[1] + 1);
     func_00225E88(D_00693BF8[0], D_00693BF8[1], D_00693BF8[2], D_00693BF8[3], t->firstRow, t->extent, (u16)t->itemCount);
     x = 0x1E0 - func_00226AD0(TOMenuGetSummonMes(5));
@@ -322,8 +322,8 @@ void func_0022D790(Task *t)
     box.rect[0] = x;
     func_00226FE0(&box);
     ((int (*)(int, int, int))func_00226E10)(box.rect[0] + D_003258A0[0], box.rect[1] + D_003258A0[1], 0xF3);
-    func_00226350(box.rect[0] + D_003258A8[0], box.rect[1] + D_003258A8[1], TOMenuGetSummonMes(5), 0);
-    func_002297A0(func_00228B80(), 1);
+    TkMn2DrawMesL(box.rect[0] + D_003258A8[0], box.rect[1] + D_003258A8[1], TOMenuGetSummonMes(5), 0);
+    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 1);
     func_00225B00();
 }
 
@@ -336,9 +336,9 @@ int func_0022DAE8(Task *t)
 }
 int func_0022DB08(Task *window) { return 1; }
 
-void func_0022DB10(Task *t)
+void MenuSummon_GrowWindowCtrl(Task *t)
 {
-    int hold = func_00220318();
+    int hold = TOMenuGetControlPad();
     int trg;
     s32 *st;
     s32 s;
@@ -434,9 +434,9 @@ again:
     }
 }
 
-void func_0022DDC8(Task *t)
+void MenuSummon_GrowWindowInit(Task *t)
 {
-    func_002253E8(3);
+    TkMn2RefreshList(3);
     D_00693C00 = 0;
     t->itemCount = func_002249A8();
 }
@@ -447,20 +447,20 @@ Task *TkMn2OpenSummonGrowWindow(void)
     int one;
     int three;
     int nine;
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     two = 2; /* DEBT(FAKE): early constant loads */
     t->selection = 0;
     one = 1;
     t->firstRow = 0;
     t->targetRow = 0;
-    t->onRegister = func_0022DDC8;
-    t->update = func_0022DB10;
-    t->draw = func_0022D790;
+    t->onRegister = MenuSummon_GrowWindowInit;
+    t->update = MenuSummon_GrowWindowCtrl;
+    t->draw = MenuSummon_GrowWindowDraw;
     t->canClose = func_0022DB08;
     t->layer = two;
     t->requiredSelections = one;
-    t->itemCount = func_00227EA8();
+    t->itemCount = TkMn2GetSummonGrowMax();
     three = 3;
     nine = 9;
     t->playSound = 0;
@@ -470,8 +470,8 @@ Task *TkMn2OpenSummonGrowWindow(void)
     TkMenuMainRegistWindow(t);
     D_00693B80 = t;
     TkMn2InitStatusBG();
-    func_00227490(D_00571B68);
-    func_00227480(D_00571BB0);
+    TkMn2SeqStopScene(D_00571B68);
+    TkMn2SeqStartScene(D_00571BB0);
     return t;
 }
 
@@ -482,28 +482,28 @@ void func_0022DEC8(void)
     }
 }
 
-void func_0022DEE8(void)
+void TkMn2CloseSummonGrowWindow(void)
 {
     Task *t = D_00693B80;
 
     if (t != 0) {
         t->closeRequested = 1;
-        func_00227490(D_00571BB0);
+        TkMn2SeqStopScene(D_00571BB0);
     }
 }
 
-void func_0022DF10(Task *t)
+void MenuSummon_WindowCtrl(Task *t)
 {
     TkMn2CalcStatusBGRatio();
     TkMenuCtrlSelFileWindow(t);
     if (t->selection < (u16)t->itemCount) {
         if (t->selectionStep == 0) {
-            TkMenuSetHelpMessage(func_00220D18(D_00325900[t->selection].helpId));
+            TkMenuSetHelpMessage(TOMenuGetSummonHelp(D_00325900[t->selection].helpId));
         }
     }
 }
 
-int func_0022DF88(PartySlot *player, AeonStat *d, int current)
+int MenuSummon_GetStat(PartySlot *player, AeonStat *d, int current)
 {
     u8 *base = (u8 *)player;
     switch (d->width) {
@@ -517,7 +517,7 @@ int func_0022DF88(PartySlot *player, AeonStat *d, int current)
 
 extern s32 D_00693BF0;
 
-void func_0022DFD0(Task *t, int x, int y, int idx, int flg)
+void MenuSummon_DrawGrowRow(Task *t, int x, int y, int idx, int flg)
 {
     int dis;
     int val;
@@ -531,25 +531,25 @@ void func_0022DFD0(Task *t, int x, int y, int idx, int flg)
     func_00226D88(x, y, 0x10);
     func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
     dis = ((D_00693BF0 >> idx) & 1) ^ 1;
-    func_00226350(x + 0x1D, y + 1, TOMenuGetSummonMes(D_00325900[idx].helpId), dis);
-    val = func_0022DF88(MsGetSavePlayerPtr(func_00242940()), &D_00325900[idx], 1);
+    TkMn2DrawMesL(x + 0x1D, y + 1, TOMenuGetSummonMes(D_00325900[idx].helpId), dis);
+    val = MenuSummon_GetStat(MsGetSavePlayerPtr(TkMenuGetCurrentSummon()), &D_00325900[idx], 1);
     func_00226C78(x + D_00693BE8[0], y + D_00693BE8[1], val, dis);
 }
 
-void func_0022E158(Task *t, int b, int c, int x, int y)
+void MenuSummon_DrawGrowRows(Task *t, int b, int c, int x, int y)
 {
     int i;
 
     x += D_00693BD0[0];
     y += D_00693BD0[1];
     for (i = -1; i < 10; i++) {
-        func_0022DFD0(t, x, y, i + c, b);
+        MenuSummon_DrawGrowRow(t, x, y, i + c, b);
         graphicUiRemapY2_int();
         y += 0x20;
     }
 }
 
-void func_0022E1F8(PartySlot *player, AeonStat *d, int current, int v)
+void MenuSummon_SetStat(PartySlot *player, AeonStat *d, int current, int v)
 {
     u8 *base = (u8 *)player;
     switch (d->width) {
@@ -563,13 +563,13 @@ void func_0022E1F8(PartySlot *player, AeonStat *d, int current, int v)
     }
 }
 
-BattleUpgrade *func_0022E240(int a0) {
+BattleUpgrade *MenuSummon_GrowEntry(int a0) {
     BattleUpgrade *base = TkMn2GetSummonGrow() + a0;
 
-    return base + func_00227EA8();
+    return base + TkMn2GetSummonGrowMax();
 }
 
-int func_0022E280(int x) {
+int Math_Clamp1To99(int x) {
     if (x < 1) {
         x = 1;
     }
@@ -579,7 +579,7 @@ int func_0022E280(int x) {
     return x;
 }
 
-void func_0022E2A0(int statIndex, int aeonId)
+void MenuSummon_GrowStat(int statIndex, int aeonId)
 {
     PartySlot *chr = MsGetSavePlayerPtr(aeonId);
     BattleUpgrade *upgrade;
@@ -588,20 +588,20 @@ void func_0022E2A0(int statIndex, int aeonId)
     u32 val;
 
     if (statIndex < 10) {
-        upgrade = func_0022E240(statIndex);
+        upgrade = MenuSummon_GrowEntry(statIndex);
         stat = &D_00325900[statIndex];
-        cost = func_0022E280(stat->materialCost(aeonId, func_0022DF88(chr, stat, 1)));
+        cost = Math_Clamp1To99(stat->materialCost(aeonId, MenuSummon_GetStat(chr, stat, 1)));
         MsSaveItemUse(upgrade->materialId, -cost);
-        val = func_0022DF88(chr, stat, 0) + upgrade->amount;
+        val = MenuSummon_GetStat(chr, stat, 0) + upgrade->amount;
         if (val > (u32)stat->limit) {
             val = (u32)stat->limit;
         }
-        func_0022E1F8(chr, stat, 0, val);
+        MenuSummon_SetStat(chr, stat, 0, val);
     }
     TkMsSetSaveParam(aeonId);
 }
 
-s32 func_0022E380(s32 statIndex, s32 aeonId, s32 *materialId, s32 *cost) {
+s32 MenuSummon_GrowInfo(s32 statIndex, s32 aeonId, s32 *materialId, s32 *cost) {
     PartySlot *player;
     AeonStat *stat;
     s32 value;
@@ -614,14 +614,14 @@ s32 func_0022E380(s32 statIndex, s32 aeonId, s32 *materialId, s32 *cost) {
     *cost = 0;
     player = MsGetSavePlayerPtr(aeonId);
     if (statIndex < 0xA) {
-        upgrade = func_0022E240(statIndex);
+        upgrade = MenuSummon_GrowEntry(statIndex);
         stat = &D_00325900[statIndex];
         item = upgrade->materialId;
         *materialId = item;
-        value = func_0022DF88(player, stat, 1);
+        value = MenuSummon_GetStat(player, stat, 1);
         if (value < stat->limit) {
             canRaise = 1;
-            *cost = func_0022E280(stat->materialCost(aeonId, value));
+            *cost = Math_Clamp1To99(stat->materialCost(aeonId, value));
         } else {
             *cost = 0;
         }
@@ -629,7 +629,7 @@ s32 func_0022E380(s32 statIndex, s32 aeonId, s32 *materialId, s32 *cost) {
     return canRaise;
 }
 
-void func_0022E468(int a0)
+void MenuSummon_RefreshGrowMasks(int a0)
 {
     extern s32 D_00693BF0, D_00693BF4;
     int sp0;
@@ -640,7 +640,7 @@ void func_0022E468(int a0)
     D_00693BF0 = 0;
     D_00693BF4 = 0;
     for (i = 0; i < 10; i++) {
-        ok = func_0022E380(i, a0, &sp0, &sp4);
+        ok = MenuSummon_GrowInfo(i, a0, &sp0, &sp4);
         if (func_001BFE30(sp0) >= sp4) {
             D_00693BF4 |= 1 << i;
             if (ok != 0) {
@@ -650,7 +650,7 @@ void func_0022E468(int a0)
     }
 }
 
-void func_0022E538(Task *t)
+void MenuSummon_Window2Draw(Task *t)
 {
     FlagRec box; /* DEBT(PADDING): unused local matching original stack frame size */
     s32 item;
@@ -658,13 +658,13 @@ void func_0022E538(Task *t)
     s32 chr;
     s16 y;
 
-    func_00225A38();
-    chr = func_00242940();
-    func_0022E380(t->selection, chr, &item, &cnt);
+    TkVU1SyncPath_thunk();
+    chr = TkMenuGetCurrentSummon();
+    MenuSummon_GrowInfo(t->selection, chr, &item, &cnt);
     if (item >= 0) {
         func_002277F8(D_00325A40.rect[0], D_00325A40.rect[1], item, cnt, 0);
     }
-    func_0022A768(0, 0, chr, 3, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, 0x1000);
+    MenuStatus_DrawPage(0, 0, chr, 3, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, 0x1000);
     /* DEBT(CAST): header declares fewer args for func_0022A728 */
     ((int (*)(int, int, int, int, s32 *, s32 *, s32 *, s32 *))func_0022A728)(0, 0, chr, 3, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
     func_00226210(D_00693BD8[0], D_00693BD8[1], 0x11);
@@ -674,17 +674,17 @@ void func_0022E538(Task *t)
     y = D_00693BD0[1];
     if (t->firstRow == t->targetRow) {
         func_002274A0(y, 0x120, 0, t->transition);
-        func_0022E158(t, 0, t->firstRow, 0, -0x20);
+        MenuSummon_DrawGrowRows(t, 0, t->firstRow, 0, -0x20);
     } else {
         func_002274A0(y, 0x120, 1, t->transition);
-        func_0022E158(t, 1, t->firstRow, 0, -0x20);
+        MenuSummon_DrawGrowRows(t, 1, t->firstRow, 0, -0x20);
         func_002274A0(y, 0x120, 2, t->transition);
-        func_0022E158(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
+        MenuSummon_DrawGrowRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
-    func_00225908();
+    TkMn2DrawScissorClear();
     func_0022D768(t, D_00693BD0[0] + 0xC, D_00693BD0[1] + 1);
     func_00225E88(D_00693BF8[0], D_00693BF8[1], D_00693BF8[2], D_00693BF8[3], t->firstRow, t->extent, (u16)t->itemCount);
-    func_002297A0(func_00228B80(), 1);
+    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 1);
     func_00225B00();
 }
 
@@ -695,12 +695,12 @@ int func_0022E7A8(Task *window) { return 1; }
 
 int func_0022E7B0(Task *window, int index, int action) { return 1; }
 
-Task *func_0022E7B8(void)
+Task *MenuSummon_OpenWindow2(void)
 {
     int two;
     int one;
-    int k = func_00242940();
-    Task *t = func_00243400();
+    int k = TkMenuGetCurrentSummon();
+    Task *t = TkMenuMainAllocWindow();
 
     two = 2;
     t->selection = 0;
@@ -708,8 +708,8 @@ Task *func_0022E7B8(void)
     t->firstRow = 0;
     t->targetRow = 0;
     t->onRegister = func_0022E7A0;
-    t->update = func_0022DF10;
-    t->draw = func_0022E538;
+    t->update = MenuSummon_WindowCtrl;
+    t->draw = MenuSummon_Window2Draw;
     t->canClose = func_0022E7A8;
     t->layer = two;
     t->control.check = func_0022E7B0;
@@ -723,24 +723,24 @@ Task *func_0022E7B8(void)
     TkMenuMainRegistWindow(t);
     D_00693B84 = t;
     TkMn2InitStatusBG();
-    func_0022E468(k);
-    func_00227490(D_00571B68);
-    func_00227480(D_00571BB0);
+    MenuSummon_RefreshGrowMasks(k);
+    TkMn2SeqStopScene(D_00571B68);
+    TkMn2SeqStartScene(D_00571BB0);
     return t;
 }
 
-void func_0022E8A8(void)
+void TkMenuSummonCloseWindow2(void)
 {
     Task *t = D_00693B84;
 
     if (t != 0) {
         t->closeRequested = 1;
         D_00693B84 = 0;
-        func_00227490(D_00571BB0);
+        TkMn2SeqStopScene(D_00571BB0);
     }
 }
 
-void func_0022E8D8(void)
+void MenuSummon_RestartWindow2(void)
 {
     if (D_00693B84 != 0) {
         TkMenuRestartSelFileWindow(D_00693B84);
@@ -752,10 +752,10 @@ extern char D_00571BF8[];
 extern char D_00571C08[];
 extern s32 D_00693BF4;
 int MsSetSaveCommand(int, int, int);
-void func_002377C8(void);
-void func_0022FA48(void);
-void func_0022FAD0(void);
-u8 *func_00220A78(int);
+void TkMenuRestartSubCmdWindow2(void);
+void MenuSummon_OpenWindow(void);
+void MenuSummon_RestartWindow(void);
+u8 *TOMenuGetStatusMes(int);
 int func_002EF240(const char *, ...);
 int _ret_TOMenuCloseYesNoWindow(void) __asm__("TOMenuCloseYesNoWindow");
 
@@ -764,7 +764,7 @@ void TkMenuCtrlSummon(Task *t)
     s32 *st = &t->control.step;
     s32 s;
 
-    func_00220318();
+    TOMenuGetControlPad();
     TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
     s = t->control.step;
@@ -778,7 +778,7 @@ again:
         break;
     case 2:
     case 3:
-        func_002377C8();
+        TkMenuRestartSubCmdWindow2();
         *st = 4;
         break;
     case 4:
@@ -799,11 +799,11 @@ again:
         *st = 8;
         break;
     case 9:
-        func_0022FA48();
+        MenuSummon_OpenWindow();
         *st = 0xB;
         break;
     case 10:
-        func_0022FAD0();
+        MenuSummon_RestartWindow();
         *st = 0xB;
         break;
     case 11:
@@ -821,7 +821,7 @@ again:
                 *st = 0x22;
             }
         } else if (D_00693B78->selectionStep > 0) {
-            int chr = func_00242940();
+            int chr = TkMenuGetCurrentSummon();
             int sel = 0;
             if (D_00326030 != 0) {
                 sel = D_00693B88[D_00326030->selection];
@@ -829,13 +829,13 @@ again:
             switch (sel) {
             case 0:
                 SndSepPlaySimple(0x80000001);
-                func_0022FB10();
+                TkMenuSummonCloseWindow();
                 s = 0xE;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             case 1:
                 if (chr < 0xE) {
                     SndSepPlaySimple(0x80000001);
-                    func_0022FB10();
+                    TkMenuSummonCloseWindow();
                     s = 0x10;
                     goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
@@ -843,14 +843,14 @@ again:
                 break;
             case 2:
                 SndSepPlaySimple(0x80000001);
-                func_0022FB10();
+                TkMenuSummonCloseWindow();
                 s = 0x18;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         }
         break;
     case 14:
-        func_0022D4C8();
+        MenuSummon_OpenStatusWindow();
         *st = 0xF;
         break;
     case 15:
@@ -872,7 +872,7 @@ again:
     case 18:
         if (D_00693B80 != 0) {
             if (D_00693B80->selectionStep < 0) {
-                func_0022DEE8();
+                TkMn2CloseSummonGrowWindow();
                 *st = 9;
                 s = 9;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -892,30 +892,30 @@ again:
             u8 *m2;
             Task *yn;
             e += D_00693B80->selection;
-            TkMn2SetMacroParam(0, 0x13, func_00242940());
+            TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
             TkMn2SetMacroParam(1, 0x35, (int)e->h0);
             switch (e->b2) {
             case 4:
-                m0 = func_00249520(0xA);
-                m1 = func_00249520(0xB);
-                m2 = func_00249520(0xC);
-                func_00236940(m0, m1, m2);
+                m0 = TkMenuSummonMes(0xA);
+                m1 = TkMenuSummonMes(0xB);
+                m2 = TkMenuSummonMes(0xC);
+                TkMenuOpenSubCmdWindow(m0, m1, m2);
                     yn = TOMenuGetYesNoWindow();
                     yn->layer = 3;
                     yn->playSound = 0;
                     MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x15);
                     break;
             case 5:
-                m0 = func_00249520(8);
+                m0 = TkMenuSummonMes(8);
                 goto show_err; /* DEBT(GOTO): preserve ee-gcc CFG */
             case 7:
-                m0 = func_00249520(6);
+                m0 = TkMenuSummonMes(6);
                 goto show_err; /* DEBT(GOTO): preserve ee-gcc CFG */
             case 6:
             default:
-                m0 = func_00249520(7);
+                m0 = TkMenuSummonMes(7);
             show_err:
-                func_00236940(m0, 0, 0);
+                TkMenuOpenSubCmdWindow(m0, 0, 0);
                 yn = TOMenuGetYesNoWindow();
                 yn->layer = 3;
                 MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000003), st, 0x14);
@@ -940,14 +940,14 @@ again:
                         BattleUpgrade *g;
                         int r;
                         e += D_00693B80->selection;
-                        chr = func_00242940();
+                        chr = TkMenuGetCurrentSummon();
                         g = &TkMn2GetSummonGrow()[e->b3];
                         r = MsSetSaveCommand(chr, e->h0, 1);
                         MsSaveItemUse(g->materialId, -g->amount);
                         func_002EF240(D_00571BB8, chr, e->h0, e->h0, r);
                         func_002EF240(D_00571BF8);
                         SndSepPlaySimple(0x80000066);
-                        func_002253E8(3);
+                        TkMn2RefreshList(3);
                         s = 0x16;
                         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
@@ -959,7 +959,7 @@ again:
         }
         break;
     case 22:
-        func_00236940(func_00249520(0xD), 0, 0);
+        TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xD), 0, 0);
         *st = 0x17;
         break;
     case 20:
@@ -973,16 +973,16 @@ again:
         }
         break;
     case 24:
-        func_0022E7B8();
+        MenuSummon_OpenWindow2();
         *st = 0x1A;
         break;
     case 25:
-        func_0022E8D8();
+        MenuSummon_RestartWindow2();
         *st = 0x1A;
         break;
     case 26:
         if (D_00693B84->selectionStep < 0) {
-            func_0022E8A8();
+            TkMenuSummonCloseWindow2();
             *st = 9;
             s = 9;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -994,30 +994,30 @@ again:
     case 27:
         {
             int idx = D_00693B84->selection;
-            BattleUpgrade *p = func_0022E240(idx);
+            BattleUpgrade *p = MenuSummon_GrowEntry(idx);
             u8 *m0;
             u8 *m1;
             u8 *m2;
             Task *yn;
-            TkMn2SetMacroParam(0, 0x13, func_00242940());
-            TkMn2SetMacroParam(1, 0, func_00220A78(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
+            TkMn2SetMacroParam(1, 0, TOMenuGetStatusMes(D_00325900[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             if ((D_00693BF0 >> idx) & 1) {
-                m0 = func_00249520(0xE);
-                m1 = func_00249520(0xB);
-                m2 = func_00249520(0xC);
-                func_00236940(m0, m1, m2);
+                m0 = TkMenuSummonMes(0xE);
+                m1 = TkMenuSummonMes(0xB);
+                m2 = TkMenuSummonMes(0xC);
+                TkMenuOpenSubCmdWindow(m0, m1, m2);
                 yn = TOMenuGetYesNoWindow();
                 yn->layer = 3;
                 yn->playSound = 0;
                 MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x1D);
             } else {
                 if ((D_00693BF4 >> idx) & 1) {
-                    m0 = func_00249520(9);
+                    m0 = TkMenuSummonMes(9);
                 } else {
-                    m0 = func_00249520(6);
+                    m0 = TkMenuSummonMes(6);
                 }
-                func_00236940(m0, 0, 0);
+                TkMenuOpenSubCmdWindow(m0, 0, 0);
                 yn = TOMenuGetYesNoWindow();
                 yn->layer = 3;
                 MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000003), st, 0x1C);
@@ -1035,10 +1035,10 @@ again:
                 _ret_TOMenuCloseYesNoWindow();
                 if (sel == 0) {
                     int idx = D_00693B84->selection;
-                    func_0022E2A0(idx, func_00242940());
+                    MenuSummon_GrowStat(idx, TkMenuGetCurrentSummon());
                     func_002EF240(D_00571C08);
                     SndSepPlaySimple(0x80000067);
-                    func_0022E468(func_00242940());
+                    MenuSummon_RefreshGrowMasks(TkMenuGetCurrentSummon());
                     *st = 0x1E;
                 } else {
                     MENU_CALL_AND_SET_STATE(SndSepPlaySimple(0x80000001), st, 0x19);
@@ -1049,12 +1049,12 @@ again:
     case 30:
         {
             int idx = D_00693B84->selection;
-            BattleUpgrade *p = func_0022E240(idx);
+            BattleUpgrade *p = MenuSummon_GrowEntry(idx);
             Task *yn;
-            TkMn2SetMacroParam(0, 0x13, func_00242940());
-            TkMn2SetMacroParam(1, 0, func_00220A78(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
+            TkMn2SetMacroParam(1, 0, TOMenuGetStatusMes(D_00325900[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
-            func_00236940(func_00249520(0xF), 0, 0);
+            TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xF), 0, 0);
             yn = TOMenuGetYesNoWindow();
             yn->layer = 4;
             *st = 0x1F;
@@ -1096,73 +1096,73 @@ void func_0022F1E8(void) { func_0022CE70(); }
 
 int func_0022F1F0(Task *window, int index, int action) { return 1; }
 
-void func_00237690(void);
-void func_00237790(int a);
+void MenuSubCmd_CenterOpen(void);
+void TkMenuSetSubCmdWindowCursor(int a);
 
-void func_0022F1F8(Task *t)
+void MenuSummon_Open(Task *t)
 {
     u8 *labels[4];
     u8 *help[4];
     int n = 1;
 
     t->control.step = 0;
-    labels[0] = func_00249520(0);
-    help[0] = func_002497A8(0);
+    labels[0] = TkMenuSummonMes(0);
+    help[0] = TkMenuSummonHelp(0);
     D_00693B88[0] = 0;
     if (MsImportantGet(0xA01E) != 0 || MsImportantGet(0xA022) != 0) {
-        labels[n] = func_00249520(1);
-        help[n] = func_002497A8(1);
+        labels[n] = TkMenuSummonMes(1);
+        help[n] = TkMenuSummonHelp(1);
         D_00693B88[n] = 1;
         n++;
     }
     if (MsImportantGet(0xA01F) != 0) {
-        labels[n] = func_00249520(2);
-        help[n] = func_002497A8(2);
+        labels[n] = TkMenuSummonMes(2);
+        help[n] = TkMenuSummonHelp(2);
         D_00693B88[n] = 2;
         n++;
     }
     D_00693BEC = n;
     if (n >= 2) {
         func_002375F8(func_0022F1F0, labels, help, n, 1);
-        func_00237690();
-        func_00237790(0);
+        MenuSubCmd_CenterOpen();
+        TkMenuSetSubCmdWindowCursor(0);
     }
     D_003258C8 = 0;
-    D_003258CC = func_00242970();
-    D_003258D0 = func_00242970();
-    D_003258D4 = func_00242970();
+    D_003258CC = TkMenuGetCurrentSummonPos();
+    D_003258D0 = TkMenuGetCurrentSummonPos();
+    D_003258D4 = TkMenuGetCurrentSummonPos();
 }
 
 void func_0022F340(void)
 {
     if (D_00693BEC >= 2) {
-        func_00237818();
+        TkMenuCloseSubCmdWindow();
     }
-    func_0022FB10();
-    func_00227490(D_00571CB8);
-    func_00227490(D_00571B70);
-    func_00227490(D_00571B68);
-    func_00227490(D_00571BB0);
+    TkMenuSummonCloseWindow();
+    TkMn2SeqStopScene(D_00571CB8);
+    TkMn2SeqStopScene(D_00571B70);
+    TkMn2SeqStopScene(D_00571B68);
+    TkMn2SeqStopScene(D_00571BB0);
 }
 
 void func_0022F3A0(void) {
 }
 
-void func_0022F3A8(Task *o)
+void MenuSummon_CmdWindowCtrl(Task *o)
 {
     s32 *state = &o->state;
     u16 a;
     u16 b;
     u16 c;
 
-    a = func_00220318();
+    a = TOMenuGetControlPad();
     b = TOMenuGetControlPadRep();
     c = TOMenuGetControlPadTrg();
-    func_00243508(o);
-    func_00225500(1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
+    TkMenuWindowStepFade(o);
+    Menu_CursorEase(1, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
     switch (o->state) {
     case 0:
-        ((int (*)(void))func_002369F0)(); /* DEBT(TYPE): int view of a void function */
+        ((int (*)(void))TkMenuRefreshSubCmdHelp)(); /* DEBT(TYPE): int view of a void function */
         o->openStep = 0x155;
         *state = 1;
     case 1:
@@ -1188,11 +1188,11 @@ void func_0022F3A8(Task *o)
         } else if (TkMenuGetSummonListMax() >= 2) {
             if ((b & 0x1000) || ((b & 4) && a == 4)) {
                 PLAY_SE(0x80000001);
-                func_00242B18();
+                TkMenuSetPrevSummon();
                 return;
             } else if ((b & 0x4000) || ((b & 8) && a == 8)) {
                 PLAY_SE(0x80000001);
-                func_00242AE0();
+                TkMenuSetNextSummon();
                 return;
             }
         }
@@ -1214,9 +1214,9 @@ void func_0022F3A8(Task *o)
 }
 
 void func_00226FE0(FlagRec *a);
-u8 func_00242798(int i);
+u8 TkMenuGetSummonFromIndex(int i);
 
-void func_0022F5E8(int x, int y, int id)
+void TkMn2DrawCrossSummonBattleCountPlate(int x, int y, int id)
 {
     FlagRec box;
     PartySlot *p = MsGetSavePlayerPtr(id);
@@ -1228,17 +1228,17 @@ void func_0022F5E8(int x, int y, int id)
     func_00226FE0(&box);
     dx = D_00693BB0[0] + box.rect[0];
     dy = D_00693BB0[1] + box.rect[1];
-    func_00226350(dx, dy, func_002494E8(0x18), 0x53);
+    TkMn2DrawMesL(dx, dy, TkMenuStatusMes(0x18), 0x53);
     dx = D_00693BB8[0] + box.rect[0];
     dy = D_00693BB8[1] + box.rect[1];
     TkMn2SetMacroParam(4, 1, (int)((u8 *)p)[0x3D]);
-    func_00226400(dx, dy, func_002494E8(0x19), 0);
+    func_00226400(dx, dy, TkMenuStatusMes(0x19), 0);
 }
 
-void func_0022F720(int x, int y, int id)
+void TkMn2DrawSummonPlateCheckHP(int x, int y, int id)
 {
     int hp = TkMenuGetHP(id);
-    int st = func_00242C58(id);
+    int st = MenuPlayer_DamageClass(id);
     int flag = 0;
 
     if (D_00326030 != 0) {
@@ -1251,11 +1251,11 @@ void func_0022F720(int x, int y, int id)
         func_00226100(x, y, id, st);
     } else {
         func_00226188(x, y, id, flag ? st : 0x53);
-        func_0022F5E8(x, y, id);
+        TkMn2DrawCrossSummonBattleCountPlate(x, y, id);
     }
 }
 
-void func_0022F810(int v, int a, int b)
+void MenuSummon_DrawList(int v, int a, int b)
 {
     int i = 0;
     int max = TkMenuGetSummonListMax();
@@ -1263,8 +1263,8 @@ void func_0022F810(int v, int a, int b)
     int y = D_00693BC0[1];
 
     for (; i < max; i++) {
-        func_0022F720(x, y, func_00242798(i));
-        if (i == func_00242970()) {
+        TkMn2DrawSummonPlateCheckHP(x, y, TkMenuGetSummonFromIndex(i));
+        if (i == TkMenuGetCurrentSummonPos()) {
             if (b >= 0) {
                 func_002270F8(x + D_00693BC8[0], y + D_00693BC8[1], 0);
             } else if (b == -1) {
@@ -1275,22 +1275,22 @@ void func_0022F810(int v, int a, int b)
     }
 }
 
-void func_0022F918(Task *t)
+void MenuSummon_WindowDraw(Task *t)
 {
     int v;
 
-    func_00242940();
-    v = func_002292B8(t->openRatio, t->openStep) * 0x180 / 4096;
+    TkMenuGetCurrentSummon();
+    v = MenuMn2_Ease(t->openRatio, t->openStep) * 0x180 / 4096;
     if (t->openStep < 0) {
         v = 0;
     }
-    func_002492F0();
-    func_002492F0();
-    func_00225A38();
-    func_00225920();
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkVU1SyncPath_thunk();
+    TkMn2DrawInitPacket();
     func_00225E70(1);
-    func_00229AC8(D_003258B0[0], D_003258B0[1], D_003258C8, D_003258CC, D_003258D0);
-    func_0022F810(v, 0, t->selectionStep);
+    MenuSummon_DrawFaceSlide(D_003258B0[0], D_003258B0[1], D_003258C8, D_003258CC, D_003258D0);
+    MenuSummon_DrawList(v, 0, t->selectionStep);
     func_00225B00();
 }
 
@@ -1308,7 +1308,7 @@ int func_0022F9E8(Task *window, int index, int action)
     if (D_00326030 != 0) {
         k = D_00693B88[D_00326030->selection];
     }
-    r = func_00242940();
+    r = TkMenuGetCurrentSummon();
     ret = 1;
     if (k == 1) {
         if (r >= 14) {
@@ -1318,14 +1318,14 @@ int func_0022F9E8(Task *window, int index, int action)
     return ret;
 }
 
-void func_0022FA48(void)
+void MenuSummon_OpenWindow(void)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     t->onRegister = func_0022F9D8;
     D_00693B78 = t;
-    t->update = func_0022F3A8;
-    t->draw = func_0022F918;
+    t->update = MenuSummon_CmdWindowCtrl;
+    t->draw = MenuSummon_WindowDraw;
     t->canClose = func_0022F9E0;
     {
         MenuSelectionCheck *check = &t->control.check;
@@ -1333,11 +1333,11 @@ void func_0022FA48(void)
     }
     t->openStep = 0x155;
     TkMenuMainRegistWindow(t);
-    func_00227480(D_00571CB8);
-    func_00227480(D_00571B68);
+    TkMn2SeqStartScene(D_00571CB8);
+    TkMn2SeqStartScene(D_00571B68);
 }
 
-void func_0022FAD0(void)
+void MenuSummon_RestartWindow(void)
 {
     if (D_00693B78) {
         if (D_00693BEC >= 2) {
@@ -1350,7 +1350,7 @@ void func_0022FAD0(void)
     }
 }
 
-void func_0022FB10(void)
+void TkMenuSummonCloseWindow(void)
 {
     if (D_00693B78 != 0) {
         D_00693B78->closeRequested = 1;

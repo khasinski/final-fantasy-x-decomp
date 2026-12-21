@@ -4,7 +4,7 @@
 struct Vec4;
 
 void func_01B03E00(float *arg0) {
-    func_00107428(func_01B03CD8(), 0, 0, (struct Vec4 *)arg0);
+    Ch_ElemGetPos(func_01B03CD8(), 0, 0, (struct Vec4 *)arg0);
     arg0[3] = 1.0f;
 }
 

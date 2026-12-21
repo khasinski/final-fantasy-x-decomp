@@ -8,7 +8,7 @@
 extern char D_00570348[];
 extern char D_00570350[];
 
-void func_00207648(int val, void *out, int width)
+void TOValueToMesFontL(int val, void *out, int width)
 {
     char fmt[16];
     char buf[32];
@@ -25,7 +25,7 @@ void func_00207648(int val, void *out, int width)
         if (buf[i] >= '0' && buf[i] <= '9') {
             *dst++ = buf[i];
         } else if (buf[i] == ' ') {
-            if (func_0020B850() == 0) {
+            if (TOGetFFXLang() == 0) {
                 if (func_001BD360() == 0) {
                     *dst = 0x5E;
                 } else {
@@ -71,7 +71,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
             register int cfe __asm__("$20") = 0xFE; /* DEBT(REG): pin to match ee-gcc allocation */
             len = width - len;
             do {
-                if (func_0020B850() == 0) {
+                if (TOGetFFXLang() == 0) {
                     if (func_001BD360() == 0) {
                         *dst = c5d;
                     } else {
@@ -112,7 +112,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
     return val;
 }
 
-void func_00207988(int id, int count, int x, int y, int width)
+void TOSetMessageChoice(int id, int count, int x, int y, int width)
 {
     int i;
     D_00668740[id]->inputMode = MESSAGE_INPUT_NUMBER;
@@ -149,7 +149,7 @@ void TOFuncPadMessageSelect(int id)
     if (D_003238D0.h14 & 0x40) {
         if (D_00669AE0[id]->cursor != D_00669AE0[id]->cancelCursor) {
             D_00669AE0[id]->cursor = D_00669AE0[id]->cancelCursor;
-            func_002D70D8(4);
+            SndPlayClick(4);
         }
         return;
     }
@@ -157,7 +157,7 @@ void TOFuncPadMessageSelect(int id)
         D_00669AE0[id]->choices[D_00669AE0[id]->choiceCount++] = D_00669AE0[id]->cursor;
         if (D_00669AE0[id]->choiceCount == D_00669AE0[id]->requiredChoices)
             D_00669AE0[id]->state = 2;
-        func_002D70D8(1);
+        SndPlayClick(1);
         return;
     }
     {
@@ -167,7 +167,7 @@ void TOFuncPadMessageSelect(int id)
             D_00669AE0[id]->cursor = D_00669AE0[id]->first;
         if (D_00669AE0[id]->cursor < D_00669AE0[id]->first)
             D_00669AE0[id]->cursor = D_00669AE0[id]->limit - 1;
-        if (D_00669AE0[id]->cursor != previous) func_002D70D8(1);
+        if (D_00669AE0[id]->cursor != previous) SndPlayClick(1);
     }
 }
 
@@ -185,11 +185,11 @@ void TOFuncPadMessageInputValue(int id)
     }
     if (D_003238D0.h16 & 0x2000) {
         D_00669AE0[id]->cursor++;
-        func_002D70D8(1);
+        SndPlayClick(1);
     }
     if (D_003238D0.h16 & 0x8000) {
         D_00669AE0[id]->cursor--;
-        func_002D70D8(1);
+        SndPlayClick(1);
     }
     if (D_003238D0.h16 & 0x1000) {
         int pos = D_00669AE0[id]->cursor + 1;
@@ -200,7 +200,7 @@ void TOFuncPadMessageInputValue(int id)
         } else {
             D_00669AE0[id]->value += D_003236E0[idx];
         }
-        func_002D70D8(1);
+        SndPlayClick(1);
     }
     if (D_003238D0.h16 & 0x4000) {
         int pos = D_00669AE0[id]->cursor + 1;
@@ -211,7 +211,7 @@ void TOFuncPadMessageInputValue(int id)
         } else {
             D_00669AE0[id]->value -= D_003236E0[idx];
         }
-        func_002D70D8(1);
+        SndPlayClick(1);
     }
     D_00669AE0[id]->cursor = D_00669AE0[id]->cursor > D_00669AE0[id]->limit - 1
         ? (s8)(D_00669AE0[id]->cursor - (D_00669AE0[id]->limit - D_00669AE0[id]->first))
@@ -221,15 +221,15 @@ void TOFuncPadMessageInputValue(int id)
     if (D_003238D0.h14 & 0x40) {
         D_00669AE0[id]->cursor = D_00669AE0[id]->cancelCursor;
         D_00669AE0[id]->value = D_00669AE0[id]->initialValue;
-        func_002D70D8(4);
+        SndPlayClick(4);
     }
     if (D_003238D0.h14 & 0x20) {
         D_00669AE0[id]->state = 2;
-        func_002D70D8(1);
+        SndPlayClick(1);
     }
 }
 
-int func_00207EE0(int a)
+int TOIsMessageStatus3Pressed(int a)
 {
     a = TOGetMessageStatus(a);
     if (a == 3) {
@@ -242,7 +242,7 @@ int func_00207EE0(int a)
 
 int func_00207F20(void)
 {
-    if (func_00205DB8(7) == 2) {
+    if (TOGetTableKind(7) == 2) {
         return D_00668FEA;
     }
     return -1;

@@ -31,7 +31,7 @@ void func_0018F038(float *out, float *in, float *m) {
     out[2] = in[0] * m[2] + in[1] * m[6] + in[2] * m[10] + m[14];
 }
 
-float func_0018F0E8(Vec4 *a, Vec4 *b) {
+float rcVec3fDot(Vec4 *a, Vec4 *b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
@@ -55,7 +55,7 @@ void rcVec3fNormalize(Vec4 *v)
     }
 }
 
-void func_0018F1F0(Vec4 *dst, Vec4 *a, Vec4 *b, float t)
+void rcVec3fLerp(Vec4 *dst, Vec4 *a, Vec4 *b, float t)
 {
     dst->x = a->x + (b->x - a->x) * t;
     dst->y = a->y + (b->y - a->y) * t;
@@ -68,11 +68,11 @@ void rcMat4fSetTranslate(float *matrix, float x, float y, float z) {
     matrix[14] = z;
 }
 
-void func_0018F250(void *o, float *v) {
+void rcMat4fSetTranslateVec3f(void *o, float *v) {
     rcMat4fSetTranslate(o, v[0], v[1], v[2]);
 }
 
-void func_0018F260(float *m, float x, float y, float z) {
+void rcMat4fSetScale(float *m, float x, float y, float z) {
     func_002DD128(m);
     m[0] = x;
     m[5] = y;
@@ -80,13 +80,13 @@ void func_0018F260(float *m, float x, float y, float z) {
 }
 
 void rcMat4fSetScaleVec3f(void *o, float *v) {
-    func_0018F260(o, v[0], v[1], v[2]);
+    rcMat4fSetScale(o, v[0], v[1], v[2]);
 }
 
 void *func_0018F2C8(void) {
     void *p = _rcAlloc(0x20, D_0056D3A0, 0x15);
 
-    func_0018F310(p);
+    rcBBoxInit(p);
     return p;
 }
 
@@ -94,7 +94,7 @@ void func_0018F308(void *p) {
     func_0018FC10(p);
 }
 
-void func_0018F310(W3Obj20 *o) {
+void rcBBoxInit(W3Obj20 *o) {
     float a = D_0056D3AC;
     float b = D_0056D3B0;
     float *v = o->v;
@@ -119,7 +119,7 @@ void rcBBoxSet(RcBBox *box, float (*v)[4], int n)
     int i;
     int j;
 
-    func_0018F310((W3Obj20 *)box);
+    rcBBoxInit((W3Obj20 *)box);
     for (i = 0; i < n; i++) {
         for (j = 0; j < 3; j++) {
             if (box->min[j] > v[i][j]) {
@@ -132,7 +132,7 @@ void rcBBoxSet(RcBBox *box, float (*v)[4], int n)
     }
 }
 
-void func_0018F410(float *a, float *out) {
+void rcBBoxGetCenter(float *a, float *out) {
     float *b = a + 4;
     int i;
 
@@ -145,7 +145,7 @@ static __inline__ double rcbbox_fabs(double x) {
     return x < 0.0 ? -x : x;
 }
 
-float func_0018F458(W3Obj20 *box) {
+float rcBBoxGetShortConvertScale(W3Obj20 *box) {
     float *minp = (float *)box;
     float *maxp = minp + 4;
     float maxv = 0.0f;

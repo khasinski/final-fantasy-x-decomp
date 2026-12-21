@@ -56,7 +56,7 @@ void ovl_09319_1200(void)
     if (s0 == 13) {
         func_00110BC8(s1, 1, 1);
     }
-    func_002A7308(D_01B056E8, s1, 1, 0);
+    op_mdc_all_make_delhide(D_01B056E8, s1, 1, 0);
     func_00110AC0(s1, 0);
     if (s0 == 8) {
         func_001051A0(s1, 1, 18);

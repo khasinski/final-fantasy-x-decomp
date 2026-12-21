@@ -45,7 +45,7 @@ int func_0016EB88(int chr) {
     return MsGetSaveCommand(chr, 0x311C);
 }
 
-/* Character-record accessors: ChrRec1D8 byte getters and text-name getters (func_0016F368(ChrRec1D8.hB2[k])). */
+/* Character-record accessors: ChrRec1D8 byte getters and text-name getters (Kernel_GetAbilityName(ChrRec1D8.hB2[k])). */
 
 int func_0016EBA8(int chr) {
     return MsGetSaveCommand(chr, 0x311D);

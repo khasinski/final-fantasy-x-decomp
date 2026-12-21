@@ -14,7 +14,7 @@ int Native_00b2_SgEnableTkAnti(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_00b3_SetTkAntiX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[3];
 
-    func_0011FD38(&v[0], &v[1], &v[2]);
+    Sg_GetTkAntiXYB(&v[0], &v[1], &v[2]);
     v[0] = AtelPopStackInteger(a, ctx);
     Sg_SetTkAntiXYB(v[0], v[1], v[2]);
     return v[0];
@@ -23,7 +23,7 @@ int Native_00b3_SetTkAntiX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_00b4_SetTkAntiY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x, y, z;
 
-    func_0011FD38(&x, &y, &z);
+    Sg_GetTkAntiXYB(&x, &y, &z);
     y = AtelPopStackInteger(a, ctx);
     Sg_SetTkAntiXYB(x, y, z);
     return y;
@@ -32,7 +32,7 @@ int Native_00b4_SetTkAntiY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_00b5_SetTkAntiB(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x, y, z;
 
-    func_0011FD38(&x, &y, &z);
+    Sg_GetTkAntiXYB(&x, &y, &z);
     z = AtelPopStackInteger(a, ctx);
     Sg_SetTkAntiXYB(x, y, z);
     return z;
@@ -41,21 +41,21 @@ int Native_00b5_SetTkAntiB(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_00b6_GetTkAntiX(void) {
     int v;
 
-    func_0011FD38(&v, 0, 0);
+    Sg_GetTkAntiXYB(&v, 0, 0);
     return v;
 }
 
 int Native_00b7_GetTkAntiY(void) {
     int v;
 
-    func_0011FD38(0, &v, 0);
+    Sg_GetTkAntiXYB(0, &v, 0);
     return v;
 }
 
 int Native_00b8_GetTkAntiB(void) {
     int v;
 
-    func_0011FD38(0, 0, &v);
+    Sg_GetTkAntiXYB(0, 0, &v);
     return v;
 }
 
@@ -74,14 +74,14 @@ int func_0012C0B8(Actor *a) {
 int func_0012C0C8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0013A008(v);
+    AtelSetMapFadeType(v);
     return v;
 }
 
 int func_0012C100(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00139FE0(v);
+    AtelSetMapFadeFrames(v);
     return v;
 }
 

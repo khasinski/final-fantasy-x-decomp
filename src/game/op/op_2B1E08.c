@@ -13,11 +13,11 @@
 #include "ffx/globals.h"
 extern u64 D_006F2D00;
 
-void func_002B1E08(void)
+void op_init_draw(void)
 {
-    func_002B1E30();
+    ops_init_draw_work();
     func_002B1F88();
-    func_002B37C0();
+    ops_init_spr();
 }
 
 extern u64 D_006F2F58;
@@ -49,7 +49,7 @@ extern DmaChannel *D_003F3964;
 extern u32 D_006F2E40;
 extern float D_006F2E50[4];
 
-void func_002B1E30(void)
+void ops_init_draw_work(void)
 {
     int i;
 
@@ -107,7 +107,7 @@ static inline void initGsEnvRegisters(GsEnvPacket *dst, const SgDrawEnv *src)
     dst->fogcol.ad.reg = 0x3D;
 }
 
-void func_002B1F90(SgDBuff *base, int page)
+void op_gs1_init(SgDBuff *base, int page)
 {
     SgDrawEnv *src = (page & 1) ? &base->page[1].draw : &base->page[0].draw;
     GsEnvPacket *dst;
@@ -148,8 +148,8 @@ void func_002B1F90(SgDBuff *base, int page)
     D_006F2E60.drawnShapes = 0;
 }
 
-void func_002B21E0(SgDBuff *base, int page) {
-    func_002B1F90(base, page);
+void op_gs1_init_thunk(SgDBuff *base, int page) {
+    op_gs1_init(base, page);
 }
 
 
@@ -185,7 +185,7 @@ void func_002B2298(void)
                      : "r"(seed));
 }
 
-int func_002B22C0(int n)
+int op_log2_ceil(int n)
 {
     int i = 0;
     int v;
@@ -235,7 +235,7 @@ void func_002B22F8(s32 x0, s32 n)
     s32 lim;
     s32 next;
 
-    buf = (u8 *)func_002B3888(0xC00);
+    buf = (u8 *)op_spr_alloc(0xC00);
     x = xr;
     sceGsSetDefLoadImage(buf, (s16)x, 1, 0, 0, 0, 0x10, 0x10);
     {
@@ -336,14 +336,14 @@ void func_002B22F8(s32 x0, s32 n)
         } while (i < lim);
     }
     func_002DA610(0, 0);
-    func_002B39C0(0xC00);
+    op_spr_free(0xC00);
 }
 
 
 void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
-    u8 *buf = (u8 *)func_002B3888(0xC00);
+    u8 *buf = (u8 *)op_spr_alloc(0xC00);
     u32 *p;
     u8 *tex;
     s32 c;
@@ -445,7 +445,7 @@ void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
         } while (i < lim);
     }
     func_002DA610(0, 0);
-    func_002B39C0(0xC00);
+    op_spr_free(0xC00);
 }
 
 
@@ -472,12 +472,12 @@ void func_002B2748(s32 a, s32 b)
     func_002B24F8(v, 0xD00, a, 1);
 }
 
-void *func_002B3888(s32);
-void func_002B39C0(s32);
+void *op_spr_alloc(s32);
+void op_spr_free(s32);
 
-void func_002B2788(void)
+void op_texflush(void)
 {
-    u64 *p = (u64 *)func_002B3888(0x100);
+    u64 *p = (u64 *)op_spr_alloc(0x100);
 
     p[0] = 0x70000002UL;
     p[2] = 0x1000000000008001UL;
@@ -487,13 +487,13 @@ void func_002B2788(void)
     func_002DA610(0, 0);
     sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
-    func_002B39C0(0x100);
+    op_spr_free(0x100);
 }
 
 /* DEBT(TYPE): called as int functions (no prototype in the original), their prototypes return void */
-int _m2c_func_002B2810_func_002B2D50() __asm__("func_002B2D50");
-int _m2c_func_002B2810_func_002B2D48() __asm__("func_002B2D48");
-void func_002B2810(void) {
+int _m2c_op_ot_draw_func_002B2D50() __asm__("func_002B2D50");
+int _m2c_op_ot_draw_func_002B2D48() __asm__("func_002B2D48");
+void op_ot_draw(void) {
     s32 temp_18;
 
     D_003F3828 = 0;
@@ -514,7 +514,7 @@ void func_002B2810(void) {
     if (D_00703FF0.b[7] != 0) {
         func_002B29D8();
     }
-    _m2c_func_002B2810_func_002B2D48();
+    _m2c_op_ot_draw_func_002B2D48();
     if (D_00703FF0.b[7] != 0) {
         func_002DA610(0, 0);
         FlushCache(0);
@@ -524,7 +524,7 @@ void func_002B2810(void) {
     FlushCache(0);
     sceDmaSend(D_003F395C, D_00703C60);
     func_002DA610(0, 0);
-    _m2c_func_002B2810_func_002B2D50();
+    _m2c_op_ot_draw_func_002B2D50();
     D_00551C88 = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
@@ -700,7 +700,7 @@ void op_wot_triger(s32 on) {
     }
 }
 
-void func_002B2C70(s32 bank) {
+void op_func_ot(s32 bank) {
     OpTimedCallback *e;
     OpTimedHandler fn;
     s8 *list = &D_006F2F60[bank];
@@ -717,7 +717,7 @@ void func_002B2C70(s32 bank) {
         fn(e->arg0, e->arg1);
         if (e->count != 0) {
             if (--e->count == 0) {
-                func_002B2E70(id, bank);
+                op_func_ot_free(id, bank);
                 i--;
             }
         }
@@ -726,22 +726,22 @@ void func_002B2C70(s32 bank) {
 }
 
 void func_002B2D38(void) {
-    func_002B2C70(OP_TIMED_BANK_0);
+    op_func_ot(OP_TIMED_BANK_0);
 }
 
 void func_002B2D40(void) {
-    func_002B2C70(OP_TIMED_BANK_1);
+    op_func_ot(OP_TIMED_BANK_1);
 }
 
 void func_002B2D48(void) {
-    func_002B2C70(OP_TIMED_BANK_2);
+    op_func_ot(OP_TIMED_BANK_2);
 }
 
 void func_002B2D50(void) {
-    func_002B2C70(OP_TIMED_BANK_3);
+    op_func_ot(OP_TIMED_BANK_3);
 }
 
-s32 func_002B2D58(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank)
+s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank)
 {
     s8 *p = &D_006F2F60[bank];
     s8 *end = p + OP_TIMED_BANK_SIZE;
@@ -772,18 +772,18 @@ search:
     return -1;
 }
 
-s32 func_002B2DF0(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return func_002B2D58(fn, arg0, arg1, count, OP_TIMED_BANK_0);
+s32 op_func_before_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
+    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_0);
 }
 
-s32 func_002B2E10(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return func_002B2D58(fn, arg0, arg1, count, OP_TIMED_BANK_1);
+s32 op_func_after_ot3d_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
+    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_1);
 }
 
-s32 func_002B2E30(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return func_002B2D58(fn, arg0, arg1, count, OP_TIMED_BANK_2);
+s32 op_func_before_wot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
+    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_2);
 }
 
-s32 func_002B2E50(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
-    return func_002B2D58(fn, arg0, arg1, count, OP_TIMED_BANK_3);
+s32 op_func_final_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count) {
+    return op_func_ot_set(fn, arg0, arg1, count, OP_TIMED_BANK_3);
 }

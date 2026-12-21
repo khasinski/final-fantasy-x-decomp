@@ -15,7 +15,7 @@ typedef struct ParticleModelFlip {
     u8 x, y, z;
 } ParticleModelFlip;
 
-void func_00279F40(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
+void ppp_mdl_rev_matrix(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
 {
     float s[4];
     Vec4 *mat = base->m10;
@@ -63,16 +63,16 @@ void func_00279F40(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
     func_002DCE38(base->m50, D_006A3AB0, mat);
 }
 
-void func_0027A078(ParticleModelKey *k, ParticleModelFlip *w)
+void ppp_mdl_rev_random_flags(ParticleModelKey *k, ParticleModelFlip *w)
 {
     w->initialized = 1;
-    if (k->randomize[0] != 0 && func_002B3DB0(1.0f) > 0.0f) {
+    if (k->randomize[0] != 0 && op_random(1.0f) > 0.0f) {
         w->x = 1;
     }
-    if (k->randomize[1] != 0 && func_002B3DB0(1.0f) > 0.0f) {
+    if (k->randomize[1] != 0 && op_random(1.0f) > 0.0f) {
         w->y = 1;
     }
-    if (k->randomize[2] != 0 && func_002B3DB0(1.0f) > 0.0f) {
+    if (k->randomize[2] != 0 && op_random(1.0f) > 0.0f) {
         w->z = 1;
     }
 }
@@ -88,7 +88,7 @@ void func_0027A150(ScriptWork *base, T6_PrEnt *ctx) {
 
 
 
-void func_0027A178(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
+void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     float mat[16] __attribute__((aligned(16)));
@@ -100,14 +100,14 @@ void func_0027A178(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
         return;
     }
     if (w->initialized == 0) {
-        func_0027A078(k, w);
+        ppp_mdl_rev_random_flags(k, w);
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 3), ppvMng->scale);
     if (draw.color.channel[3] == 0) {
         return;
     }
     mdl = PARTICLE_RESOURCE(k->resIdx)->shape;
-    func_00279F40(base, k, ctx);
+    ppp_mdl_rev_matrix(base, k, ctx);
     draw.flags = 0;
     if (k->options.flags & 2) {
         draw.flags = 4;
@@ -167,7 +167,7 @@ typedef struct ParticleShapeWork {
 
 enum { SHAPE_FLIP_Y = 1, SHAPE_FLIP_X = 2 };
 
-void func_0027A3F0(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
+void pppShapeRevMatrix(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
 {
     T6_ColMgr *manager;
     float scaleX;
@@ -200,14 +200,14 @@ void func_0027A3F0(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
     func_002DCE38(frame->m50, D_006A3A70, frame->m50);
 }
 
-void func_0027A520(ParticleShapeKey *k, ParticleShapeWork *w)
+void pppShapeRandFlip(ParticleShapeKey *k, ParticleShapeWork *w)
 {
     w->initialized = 1;
     w->flip = 0;
-    if ((k->randomMask & SHAPE_FLIP_Y) && func_002B3DB0(1.0f) > 0.0f) {
+    if ((k->randomMask & SHAPE_FLIP_Y) && op_random(1.0f) > 0.0f) {
         w->flip |= SHAPE_FLIP_Y;
     }
-    if ((k->randomMask & SHAPE_FLIP_X) && func_002B3DB0(1.0f) > 0.0f) {
+    if ((k->randomMask & SHAPE_FLIP_X) && op_random(1.0f) > 0.0f) {
         w->flip |= SHAPE_FLIP_X;
     }
 }
@@ -223,7 +223,7 @@ void func_0027A5D8(ScriptWork *base, T6_PrEnt *ctx) {
 
 
 
-void func_0027A600(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
+void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
 {
     ShapeDrawWork shapeWork;
     ParticleColor16 *col_src;
@@ -239,9 +239,9 @@ void func_0027A600(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
         return;
     }
     if (w->initialized == 0) {
-        func_0027A520(k, w);
+        pppShapeRandFlip(k, w);
     }
-    func_0027A3F0(base, k, ctx);
+    pppShapeRevMatrix(base, k, ctx);
     entry = D_006A3924->tbl + k->animation;
     shapeWork.draw.flags = 0x80;
     if (k->enable800 != 0) {
@@ -324,12 +324,12 @@ void func_0027A958(T6_PObj *o, T6_PrEnt *ctx)
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
     if (s->parts != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->parts);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->parts);
         s->parts = 0;
     }
-    func_00267028(&D_006A3924->main, &D_006A3924->sub, s->aux);
+    pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->aux);
     if (s->colors != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->colors);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->colors);
         s->colors = 0;
     }
 }
@@ -397,25 +397,25 @@ void func_0027ABB0(Particle *p, PtEmitter *k, T6_PSysW *s)
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
     p->vel.w = 0.0f;
-    func_00270E40(&p->vel.x, k->velocityRange, 0);
+    KeVecAddRandom(&p->vel.x, k->velocityRange, 0);
     p->scale.x = k->scale.x;
     p->scale.y = k->scale.y;
     p->scale.z = k->scale.z;
     p->scale.w = 0.0f;
-    func_00270EE8(&p->scale.x, k->scaleRange, 0);
+    KeVecScaleRandom(&p->scale.x, k->scaleRange, 0);
     p->scaleStep.x = k->scaleStep.x;
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
-    func_00270E40(&p->rotation.x, k->rotationRange, 0);
+    KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
-    if ((k->draw.local.flipMask & 2) && func_002B3DB0(1.0f) > 0.0f) {
+    if ((k->draw.local.flipMask & 2) && op_random(1.0f) > 0.0f) {
         p->scale.x = -p->scale.x;
         p->scaleStep.x = -p->scaleStep.x;
     }
-    if ((k->draw.local.flipMask & 1) && func_002B3DB0(1.0f) > 0.0f) {
+    if ((k->draw.local.flipMask & 1) && op_random(1.0f) > 0.0f) {
         p->scale.y = -p->scale.y;
         p->scaleStep.y = -p->scaleStep.y;
     }
@@ -435,7 +435,7 @@ void func_0027AD60(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
         u32 idx;
         func_0027ABB0(p, k, s);
         VU0_STORE_UNIT_W(&p->position.x);
-        func_00270E40(&p->position.x, k->spread, k->spreadMode);
+        KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
         idx = s->next + 1;
         s->next = idx;
         if (idx >= (u32)k->count) {

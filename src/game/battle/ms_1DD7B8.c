@@ -52,7 +52,7 @@ void MsImportantSet(int i)
     }
 }
 
-void func_001DD998(int i)
+void MsImportantReset(int i)
 {
     i &= 0xFFF;
     if (i < 0x80) {
@@ -95,7 +95,7 @@ void MsWeaponNameFree(void) {
     }
 }
 
-int func_001DDB18(SaveEquipment *r, u16 key)
+int MsGearHasAbility(SaveEquipment *r, u16 key)
 {
     int i;
 
@@ -110,9 +110,9 @@ int func_001DDB18(SaveEquipment *r, u16 key)
 int MsWeaponNameNum(SaveEquipment *r)
 {
     if (r->kind == 0) {
-        return func_001DDC18(r);
+        return MsWeaponNameNum_Weapon(r);
     }
-    return func_001DE468(r);
+    return MsWeaponNameNum_Armor(r);
 }
 
 u8 *MsWeaponName(int index, int owner, int alt, u16 *nameId) {
@@ -128,32 +128,32 @@ u8 *MsWeaponName(int index, int owner, int alt, u16 *nameId) {
     return pos + entry->primary[slot].offset;
 }
 
-int func_001DDC18(SaveEquipment *r)
+int MsWeaponNameNum_Weapon(SaveEquipment *r)
 {
     int atk;
     int mag;
     int elem;
     int stat;
 
-    atk = func_001DDB18(r, 0x8062);
-    atk += func_001DDB18(r, 0x8063);
-    atk += func_001DDB18(r, 0x8064);
-    atk += func_001DDB18(r, 0x8065);
-    mag = func_001DDB18(r, 0x8066);
-    mag += func_001DDB18(r, 0x8067);
-    mag += func_001DDB18(r, 0x8068);
-    mag += func_001DDB18(r, 0x8069);
-    elem = func_001DDB18(r, 0x801E);
-    elem += func_001DDB18(r, 0x8022);
-    elem += func_001DDB18(r, 0x8026);
-    elem += func_001DDB18(r, 0x802A);
-    stat = func_001DDB18(r, 0x802E);
-    stat += func_001DDB18(r, 0x8036);
-    stat += func_001DDB18(r, 0x803A);
-    stat += func_001DDB18(r, 0x803E);
-    stat += func_001DDB18(r, 0x8042);
-    stat += func_001DDB18(r, 0x8046);
-    stat += func_001DDB18(r, 0x804A);
+    atk = MsGearHasAbility(r, 0x8062);
+    atk += MsGearHasAbility(r, 0x8063);
+    atk += MsGearHasAbility(r, 0x8064);
+    atk += MsGearHasAbility(r, 0x8065);
+    mag = MsGearHasAbility(r, 0x8066);
+    mag += MsGearHasAbility(r, 0x8067);
+    mag += MsGearHasAbility(r, 0x8068);
+    mag += MsGearHasAbility(r, 0x8069);
+    elem = MsGearHasAbility(r, 0x801E);
+    elem += MsGearHasAbility(r, 0x8022);
+    elem += MsGearHasAbility(r, 0x8026);
+    elem += MsGearHasAbility(r, 0x802A);
+    stat = MsGearHasAbility(r, 0x802E);
+    stat += MsGearHasAbility(r, 0x8036);
+    stat += MsGearHasAbility(r, 0x803A);
+    stat += MsGearHasAbility(r, 0x803E);
+    stat += MsGearHasAbility(r, 0x8042);
+    stat += MsGearHasAbility(r, 0x8046);
+    stat += MsGearHasAbility(r, 0x804A);
 
     if ((((u8 *)r)[3] >> 2) & 1) {
         return 0x5000;
@@ -161,43 +161,43 @@ int func_001DDC18(SaveEquipment *r)
     if ((((u8 *)r)[3] >> 3) & 1) {
         return 0x5001;
     }
-    if (func_001DDB18(r, 0x807A)) {
+    if (MsGearHasAbility(r, 0x807A)) {
         return 0x5002;
     }
     if (elem >= 4) {
         return 0x5003;
     }
-    if (func_001DDB18(r, 0x8019)) {
+    if (MsGearHasAbility(r, 0x8019)) {
         return 0x5004;
     }
-    if (func_001DDB18(r, 0x800F) && func_001DDB18(r, 0x8013) && func_001DDB18(r, 0x8011)) {
+    if (MsGearHasAbility(r, 0x800F) && MsGearHasAbility(r, 0x8013) && MsGearHasAbility(r, 0x8011)) {
         return 0x5005;
     }
-    if (func_001DDB18(r, 0x800F) && func_001DDB18(r, 0x8011)) {
+    if (MsGearHasAbility(r, 0x800F) && MsGearHasAbility(r, 0x8011)) {
         return 0x5006;
     }
-    if (func_001DDB18(r, 0x800E) && func_001DDB18(r, 0x8012)) {
+    if (MsGearHasAbility(r, 0x800E) && MsGearHasAbility(r, 0x8012)) {
         return 0x5007;
     }
-    if (func_001DDB18(r, 0x800F)) {
+    if (MsGearHasAbility(r, 0x800F)) {
         return 0x5008;
     }
-    if (func_001DDB18(r, 0x800E)) {
+    if (MsGearHasAbility(r, 0x800E)) {
         return 0x5009;
     }
-    if (func_001DDB18(r, 0x8013)) {
+    if (MsGearHasAbility(r, 0x8013)) {
         return 0x500A;
     }
-    if (func_001DDB18(r, 0x8012)) {
+    if (MsGearHasAbility(r, 0x8012)) {
         return 0x500B;
     }
-    if (func_001DDB18(r, 0x8011)) {
+    if (MsGearHasAbility(r, 0x8011)) {
         return 0x500C;
     }
-    if (func_001DDB18(r, 0x8010)) {
+    if (MsGearHasAbility(r, 0x8010)) {
         return 0x500D;
     }
-    if (func_001DDB18(r, 0x800D)) {
+    if (MsGearHasAbility(r, 0x800D)) {
         return 0x500F;
     }
     if (stat >= 4) {
@@ -209,13 +209,13 @@ int func_001DDC18(SaveEquipment *r)
     if (mag >= 4) {
         return 0x5014;
     }
-    if (mag >= 3 && func_001DDB18(r, 0x8006)) {
+    if (mag >= 3 && MsGearHasAbility(r, 0x8006)) {
         return 0x5015;
     }
-    if (func_001DDB18(r, 0x800C)) {
+    if (MsGearHasAbility(r, 0x800C)) {
         return 0x5016;
     }
-    if (func_001DDB18(r, 0x801A)) {
+    if (MsGearHasAbility(r, 0x801A)) {
         return 0x5017;
     }
     if (elem >= 3) {
@@ -224,46 +224,46 @@ int func_001DDC18(SaveEquipment *r)
     if (stat >= 3) {
         return 0x5019;
     }
-    if ((func_001DDB18(r, 0x8003) || func_001DDB18(r, 0x8004)) && func_001DDB18(r, 0x8005)) {
+    if ((MsGearHasAbility(r, 0x8003) || MsGearHasAbility(r, 0x8004)) && MsGearHasAbility(r, 0x8005)) {
         return 0x501A;
     }
-    if (func_001DDB18(r, 0x8003) || func_001DDB18(r, 0x8004)) {
+    if (MsGearHasAbility(r, 0x8003) || MsGearHasAbility(r, 0x8004)) {
         return 0x501B;
     }
-    if (func_001DDB18(r, 0x8005)) {
+    if (MsGearHasAbility(r, 0x8005)) {
         return 0x5020;
     }
-    if (func_001DDB18(r, 0x8006)) {
+    if (MsGearHasAbility(r, 0x8006)) {
         return 0x5021;
     }
-    if (func_001DDB18(r, 0x8007)) {
+    if (MsGearHasAbility(r, 0x8007)) {
         return 0x5022;
     }
-    if (func_001DDB18(r, 0x8001)) {
+    if (MsGearHasAbility(r, 0x8001)) {
         return 0x5023;
     }
-    if (func_001DDB18(r, 0x8002)) {
+    if (MsGearHasAbility(r, 0x8002)) {
         return 0x5024;
     }
-    if (func_001DDB18(r, 0x802E)) {
+    if (MsGearHasAbility(r, 0x802E)) {
         return 0x5025;
     }
-    if (func_001DDB18(r, 0x804A)) {
+    if (MsGearHasAbility(r, 0x804A)) {
         return 0x5026;
     }
-    if (func_001DDB18(r, 0x8036)) {
+    if (MsGearHasAbility(r, 0x8036)) {
         return 0x5027;
     }
-    if (func_001DDB18(r, 0x803A)) {
+    if (MsGearHasAbility(r, 0x803A)) {
         return 0x5028;
     }
-    if (func_001DDB18(r, 0x803E)) {
+    if (MsGearHasAbility(r, 0x803E)) {
         return 0x5029;
     }
-    if (func_001DDB18(r, 0x8042)) {
+    if (MsGearHasAbility(r, 0x8042)) {
         return 0x502A;
     }
-    if (func_001DDB18(r, 0x8046)) {
+    if (MsGearHasAbility(r, 0x8046)) {
         return 0x502B;
     }
     if (atk >= 3) {
@@ -276,76 +276,76 @@ int func_001DDC18(SaveEquipment *r)
         return 0x502E;
     }
     stat = 0;
-    if (func_001DDB18(r, 0x802E) || func_001DDB18(r, 0x802F)) {
+    if (MsGearHasAbility(r, 0x802E) || MsGearHasAbility(r, 0x802F)) {
         stat++;
     }
-    if (func_001DDB18(r, 0x8036) || func_001DDB18(r, 0x8037)) {
+    if (MsGearHasAbility(r, 0x8036) || MsGearHasAbility(r, 0x8037)) {
         stat++;
     }
-    if (func_001DDB18(r, 0x803A) || func_001DDB18(r, 0x803B)) {
+    if (MsGearHasAbility(r, 0x803A) || MsGearHasAbility(r, 0x803B)) {
         stat++;
     }
-    if (func_001DDB18(r, 0x803E) || func_001DDB18(r, 0x803F)) {
+    if (MsGearHasAbility(r, 0x803E) || MsGearHasAbility(r, 0x803F)) {
         stat++;
     }
-    if (func_001DDB18(r, 0x8042) || func_001DDB18(r, 0x8043)) {
+    if (MsGearHasAbility(r, 0x8042) || MsGearHasAbility(r, 0x8043)) {
         stat++;
     }
-    if (func_001DDB18(r, 0x8046) || func_001DDB18(r, 0x8047)) {
+    if (MsGearHasAbility(r, 0x8046) || MsGearHasAbility(r, 0x8047)) {
         stat++;
     }
-    if (func_001DDB18(r, 0x804A) || func_001DDB18(r, 0x804B)) {
+    if (MsGearHasAbility(r, 0x804A) || MsGearHasAbility(r, 0x804B)) {
         stat++;
     }
     if (stat >= 2) {
         return 0x502F;
     }
-    if (func_001DDB18(r, 0x802F)) {
+    if (MsGearHasAbility(r, 0x802F)) {
         return 0x5030;
     }
-    if (func_001DDB18(r, 0x804B)) {
+    if (MsGearHasAbility(r, 0x804B)) {
         return 0x5031;
     }
-    if (func_001DDB18(r, 0x8037)) {
+    if (MsGearHasAbility(r, 0x8037)) {
         return 0x5032;
     }
-    if (func_001DDB18(r, 0x803B)) {
+    if (MsGearHasAbility(r, 0x803B)) {
         return 0x5033;
     }
-    if (func_001DDB18(r, 0x803F)) {
+    if (MsGearHasAbility(r, 0x803F)) {
         return 0x5034;
     }
-    if (func_001DDB18(r, 0x8043)) {
+    if (MsGearHasAbility(r, 0x8043)) {
         return 0x5035;
     }
-    if (func_001DDB18(r, 0x8047)) {
+    if (MsGearHasAbility(r, 0x8047)) {
         return 0x5036;
     }
-    if (func_001DDB18(r, 0x8000)) {
+    if (MsGearHasAbility(r, 0x8000)) {
         return 0x5037;
     }
-    if (func_001DDB18(r, 0x801E)) {
+    if (MsGearHasAbility(r, 0x801E)) {
         return 0x5038;
     }
-    if (func_001DDB18(r, 0x8022)) {
+    if (MsGearHasAbility(r, 0x8022)) {
         return 0x5039;
     }
-    if (func_001DDB18(r, 0x8026)) {
+    if (MsGearHasAbility(r, 0x8026)) {
         return 0x503A;
     }
-    if (func_001DDB18(r, 0x802A)) {
+    if (MsGearHasAbility(r, 0x802A)) {
         return 0x503B;
     }
-    if (func_001DDB18(r, 0x807C)) {
+    if (MsGearHasAbility(r, 0x807C)) {
         return 0x501C;
     }
-    if (func_001DDB18(r, 0x807D)) {
+    if (MsGearHasAbility(r, 0x807D)) {
         return 0x501D;
     }
-    if (func_001DDB18(r, 0x807E)) {
+    if (MsGearHasAbility(r, 0x807E)) {
         return 0x501E;
     }
-    if (func_001DDB18(r, 0x807F)) {
+    if (MsGearHasAbility(r, 0x807F)) {
         return 0x501F;
     }
     if (((u8 *)r)[0xB] >= 4) {
@@ -357,31 +357,31 @@ int func_001DDC18(SaveEquipment *r)
     if (((u8 *)r)[0xB] >= 2) {
         return 0x503E;
     }
-    if (func_001DDB18(r, 0x8068) || func_001DDB18(r, 0x8069)) {
+    if (MsGearHasAbility(r, 0x8068) || MsGearHasAbility(r, 0x8069)) {
         return 0x503F;
     }
-    if (func_001DDB18(r, 0x8064) || func_001DDB18(r, 0x8065)) {
+    if (MsGearHasAbility(r, 0x8064) || MsGearHasAbility(r, 0x8065)) {
         return 0x5040;
     }
-    if (func_001DDB18(r, 0x8067)) {
+    if (MsGearHasAbility(r, 0x8067)) {
         return 0x5041;
     }
-    if (func_001DDB18(r, 0x8066)) {
+    if (MsGearHasAbility(r, 0x8066)) {
         return 0x5042;
     }
-    if (func_001DDB18(r, 0x8063)) {
+    if (MsGearHasAbility(r, 0x8063)) {
         return 0x5043;
     }
-    if (func_001DDB18(r, 0x8062)) {
+    if (MsGearHasAbility(r, 0x8062)) {
         return 0x5044;
     }
-    if (func_001DDB18(r, 0x800B)) {
+    if (MsGearHasAbility(r, 0x800B)) {
         return 0x5045;
     }
     return 0x5046;
 }
 
-int func_001DE468(SaveEquipment *r)
+int MsWeaponNameNum_Armor(SaveEquipment *r)
 {
     int v_8008;
     int elem_eat;
@@ -395,68 +395,68 @@ int func_001DE468(SaveEquipment *r)
     int sos_buf;
     register int auto_buf2 __asm__("$18"); /* DEBT(REG): pin to match ee-gcc allocation */
 
-    v_8008 = func_001DDB18(r, 0x8008);
-    v_8008 += func_001DDB18(r, 0x8009);
-    v_8008 += func_001DDB18(r, 0x800A);
-    elem_eat = func_001DDB18(r, 0x8021);
-    elem_eat += func_001DDB18(r, 0x8025);
-    elem_eat += func_001DDB18(r, 0x8029);
-    elem_eat += func_001DDB18(r, 0x802D);
-    elem_proof = func_001DDB18(r, 0x8020);
-    elem_proof += func_001DDB18(r, 0x8024);
-    elem_proof += func_001DDB18(r, 0x8028);
-    elem_proof += func_001DDB18(r, 0x802C);
-    auto_buf = func_001DDB18(r, 0x8054);
-    auto_buf += func_001DDB18(r, 0x8055);
-    auto_buf += func_001DDB18(r, 0x8057);
-    auto_buf += func_001DDB18(r, 0x8058);
-    stat_proof = func_001DDB18(r, 0x8030);
-    stat_proof += func_001DDB18(r, 0x8034);
-    stat_proof += func_001DDB18(r, 0x8038);
-    stat_proof += func_001DDB18(r, 0x803C);
-    stat_proof += func_001DDB18(r, 0x8040);
-    stat_proof += func_001DDB18(r, 0x8044);
-    stat_proof += func_001DDB18(r, 0x8048);
-    stat_proof += func_001DDB18(r, 0x804C);
-    stat_proof += func_001DDB18(r, 0x804E);
-    stat_proof += func_001DDB18(r, 0x8050);
-    stat_proof += func_001DDB18(r, 0x8052);
-    def_up = func_001DDB18(r, 0x806A);
-    def_up += func_001DDB18(r, 0x806B);
-    def_up += func_001DDB18(r, 0x806C);
-    def_up += func_001DDB18(r, 0x806D);
-    mdef_up = func_001DDB18(r, 0x806E);
-    mdef_up += func_001DDB18(r, 0x806F);
-    mdef_up += func_001DDB18(r, 0x8070);
-    mdef_up += func_001DDB18(r, 0x8071);
-    hp_up = func_001DDB18(r, 0x8072);
-    hp_up += func_001DDB18(r, 0x8073);
-    hp_up += func_001DDB18(r, 0x8074);
-    hp_up += func_001DDB18(r, 0x8075);
-    mp_up = func_001DDB18(r, 0x8076);
-    mp_up += func_001DDB18(r, 0x8077);
-    mp_up += func_001DDB18(r, 0x8078);
-    mp_up += func_001DDB18(r, 0x8079);
-    sos_buf = func_001DDB18(r, 0x805E);
-    sos_buf += func_001DDB18(r, 0x805F);
-    sos_buf += func_001DDB18(r, 0x8060);
-    sos_buf += func_001DDB18(r, 0x8061);
-    auto_buf2 = func_001DDB18(r, 0x8059);
-    auto_buf2 += func_001DDB18(r, 0x805A);
-    auto_buf2 += func_001DDB18(r, 0x805B);
-    auto_buf2 += func_001DDB18(r, 0x805C);
-    auto_buf2 += func_001DDB18(r, 0x805D);
+    v_8008 = MsGearHasAbility(r, 0x8008);
+    v_8008 += MsGearHasAbility(r, 0x8009);
+    v_8008 += MsGearHasAbility(r, 0x800A);
+    elem_eat = MsGearHasAbility(r, 0x8021);
+    elem_eat += MsGearHasAbility(r, 0x8025);
+    elem_eat += MsGearHasAbility(r, 0x8029);
+    elem_eat += MsGearHasAbility(r, 0x802D);
+    elem_proof = MsGearHasAbility(r, 0x8020);
+    elem_proof += MsGearHasAbility(r, 0x8024);
+    elem_proof += MsGearHasAbility(r, 0x8028);
+    elem_proof += MsGearHasAbility(r, 0x802C);
+    auto_buf = MsGearHasAbility(r, 0x8054);
+    auto_buf += MsGearHasAbility(r, 0x8055);
+    auto_buf += MsGearHasAbility(r, 0x8057);
+    auto_buf += MsGearHasAbility(r, 0x8058);
+    stat_proof = MsGearHasAbility(r, 0x8030);
+    stat_proof += MsGearHasAbility(r, 0x8034);
+    stat_proof += MsGearHasAbility(r, 0x8038);
+    stat_proof += MsGearHasAbility(r, 0x803C);
+    stat_proof += MsGearHasAbility(r, 0x8040);
+    stat_proof += MsGearHasAbility(r, 0x8044);
+    stat_proof += MsGearHasAbility(r, 0x8048);
+    stat_proof += MsGearHasAbility(r, 0x804C);
+    stat_proof += MsGearHasAbility(r, 0x804E);
+    stat_proof += MsGearHasAbility(r, 0x8050);
+    stat_proof += MsGearHasAbility(r, 0x8052);
+    def_up = MsGearHasAbility(r, 0x806A);
+    def_up += MsGearHasAbility(r, 0x806B);
+    def_up += MsGearHasAbility(r, 0x806C);
+    def_up += MsGearHasAbility(r, 0x806D);
+    mdef_up = MsGearHasAbility(r, 0x806E);
+    mdef_up += MsGearHasAbility(r, 0x806F);
+    mdef_up += MsGearHasAbility(r, 0x8070);
+    mdef_up += MsGearHasAbility(r, 0x8071);
+    hp_up = MsGearHasAbility(r, 0x8072);
+    hp_up += MsGearHasAbility(r, 0x8073);
+    hp_up += MsGearHasAbility(r, 0x8074);
+    hp_up += MsGearHasAbility(r, 0x8075);
+    mp_up = MsGearHasAbility(r, 0x8076);
+    mp_up += MsGearHasAbility(r, 0x8077);
+    mp_up += MsGearHasAbility(r, 0x8078);
+    mp_up += MsGearHasAbility(r, 0x8079);
+    sos_buf = MsGearHasAbility(r, 0x805E);
+    sos_buf += MsGearHasAbility(r, 0x805F);
+    sos_buf += MsGearHasAbility(r, 0x8060);
+    sos_buf += MsGearHasAbility(r, 0x8061);
+    auto_buf2 = MsGearHasAbility(r, 0x8059);
+    auto_buf2 += MsGearHasAbility(r, 0x805A);
+    auto_buf2 += MsGearHasAbility(r, 0x805B);
+    auto_buf2 += MsGearHasAbility(r, 0x805C);
+    auto_buf2 += MsGearHasAbility(r, 0x805D);
 
-    if (func_001DDB18(r, 0x8017) && func_001DDB18(r, 0x8018)) {
+    if (MsGearHasAbility(r, 0x8017) && MsGearHasAbility(r, 0x8018)) {
         return 0x504A;
     }
-    if (func_001DDB18(r, 0x8080)) {
+    if (MsGearHasAbility(r, 0x8080)) {
         return 0x509E;
     }
-    if (func_001DDB18(r, 0x8017)) {
+    if (MsGearHasAbility(r, 0x8017)) {
         return 0x504B;
     }
-    if (func_001DDB18(r, 0x8018)) {
+    if (MsGearHasAbility(r, 0x8018)) {
         return 0x504C;
     }
     if (elem_eat >= 4) {
@@ -471,7 +471,7 @@ int func_001DE468(SaveEquipment *r)
     if (v_8008 >= 3) {
         return 0x5050;
     }
-    if (func_001DDB18(r, 0x8008) && func_001DDB18(r, 0x8009)) {
+    if (MsGearHasAbility(r, 0x8008) && MsGearHasAbility(r, 0x8009)) {
         return 0x5051;
     }
     if (stat_proof >= 4) {
@@ -489,32 +489,32 @@ int func_001DE468(SaveEquipment *r)
     if (mp_up >= 4) {
         return 0x5056;
     }
-    if (func_001DDB18(r, 0x8016)) {
+    if (MsGearHasAbility(r, 0x8016)) {
         return 0x5057;
     }
-    if (func_001DDB18(r, 0x8015)) {
+    if (MsGearHasAbility(r, 0x8015)) {
         return 0x5058;
     }
-    if (func_001DDB18(r, 0x801B) && func_001DDB18(r, 0x801C)) {
+    if (MsGearHasAbility(r, 0x801B) && MsGearHasAbility(r, 0x801C)) {
         return 0x5059;
     }
-    v_8008 = auto_buf + func_001DDB18(r, 0x8056);
+    v_8008 = auto_buf + MsGearHasAbility(r, 0x8056);
     if (v_8008 >= 3) {
         return 0x505A;
     }
     if (elem_eat >= 3) {
         return 0x505B;
     }
-    if (func_001DDB18(r, 0x801B)) {
+    if (MsGearHasAbility(r, 0x801B)) {
         return 0x505C;
     }
-    if (func_001DDB18(r, 0x801C)) {
+    if (MsGearHasAbility(r, 0x801C)) {
         return 0x505D;
     }
-    if (func_001DDB18(r, 0x800A)) {
+    if (MsGearHasAbility(r, 0x800A)) {
         return 0x505E;
     }
-    if (func_001DDB18(r, 0x8009)) {
+    if (MsGearHasAbility(r, 0x8009)) {
         return 0x505F;
     }
     if (sos_buf >= 4) {
@@ -527,10 +527,10 @@ int func_001DE468(SaveEquipment *r)
     if (stat_proof >= 3) {
         return 0x5062;
     }
-    if (func_001DDB18(r, 0x801D)) {
+    if (MsGearHasAbility(r, 0x801D)) {
         return 0x5063;
     }
-    if (func_001DDB18(r, 0x8008)) {
+    if (MsGearHasAbility(r, 0x8008)) {
         return 0x5064;
     }
     if (elem_proof >= 3) {
@@ -539,29 +539,29 @@ int func_001DE468(SaveEquipment *r)
     if (auto_buf2 >= 3) {
         return 0x5066;
     }
-    v_8008 = auto_buf + func_001DDB18(r, 0x8056);
+    v_8008 = auto_buf + MsGearHasAbility(r, 0x8056);
     if (v_8008 >= 2) {
         return 0x5067;
     }
     if (auto_buf2 >= 2) {
         return 0x5068;
     }
-    if (func_001DDB18(r, 0x8057) || func_001DDB18(r, 0x805C)) {
+    if (MsGearHasAbility(r, 0x8057) || MsGearHasAbility(r, 0x805C)) {
         return 0x5069;
     }
-    if (func_001DDB18(r, 0x8056) || func_001DDB18(r, 0x805B)) {
+    if (MsGearHasAbility(r, 0x8056) || MsGearHasAbility(r, 0x805B)) {
         return 0x506A;
     }
-    if (func_001DDB18(r, 0x8058) || func_001DDB18(r, 0x805D)) {
+    if (MsGearHasAbility(r, 0x8058) || MsGearHasAbility(r, 0x805D)) {
         return 0x506B;
     }
-    if (func_001DDB18(r, 0x8054) || func_001DDB18(r, 0x8059)) {
+    if (MsGearHasAbility(r, 0x8054) || MsGearHasAbility(r, 0x8059)) {
         return 0x506C;
     }
-    if (func_001DDB18(r, 0x8055) || func_001DDB18(r, 0x805A)) {
+    if (MsGearHasAbility(r, 0x8055) || MsGearHasAbility(r, 0x805A)) {
         return 0x506D;
     }
-    if (func_001DDB18(r, 0x8007)) {
+    if (MsGearHasAbility(r, 0x8007)) {
         return 0x506E;
     }
     if (def_up >= 3) {
@@ -577,16 +577,16 @@ int func_001DE468(SaveEquipment *r)
         return 0x5072;
     }
     v_8008 = 0;
-    if (func_001DDB18(r, 0x8021) || func_001DDB18(r, 0x8020)) {
+    if (MsGearHasAbility(r, 0x8021) || MsGearHasAbility(r, 0x8020)) {
         v_8008++;
     }
-    if (func_001DDB18(r, 0x8025) || func_001DDB18(r, 0x8024)) {
+    if (MsGearHasAbility(r, 0x8025) || MsGearHasAbility(r, 0x8024)) {
         v_8008++;
     }
-    if (func_001DDB18(r, 0x8029) || func_001DDB18(r, 0x8028)) {
+    if (MsGearHasAbility(r, 0x8029) || MsGearHasAbility(r, 0x8028)) {
         v_8008++;
     }
-    if (func_001DDB18(r, 0x802D) || func_001DDB18(r, 0x802C)) {
+    if (MsGearHasAbility(r, 0x802D) || MsGearHasAbility(r, 0x802C)) {
         v_8008++;
     }
     if (v_8008 >= 2) {
@@ -595,73 +595,73 @@ int func_001DE468(SaveEquipment *r)
     if (stat_proof >= 2) {
         return 0x5074;
     }
-    if (func_001DDB18(r, 0x8021)) {
+    if (MsGearHasAbility(r, 0x8021)) {
         return 0x5075;
     }
-    if (func_001DDB18(r, 0x8025)) {
+    if (MsGearHasAbility(r, 0x8025)) {
         return 0x5076;
     }
-    if (func_001DDB18(r, 0x8029)) {
+    if (MsGearHasAbility(r, 0x8029)) {
         return 0x5077;
     }
-    if (func_001DDB18(r, 0x802D)) {
+    if (MsGearHasAbility(r, 0x802D)) {
         return 0x5078;
     }
-    if (func_001DDB18(r, 0x8052) || func_001DDB18(r, 0x8053)) {
+    if (MsGearHasAbility(r, 0x8052) || MsGearHasAbility(r, 0x8053)) {
         return 0x5079;
     }
-    if (func_001DDB18(r, 0x804E) || func_001DDB18(r, 0x804F)) {
+    if (MsGearHasAbility(r, 0x804E) || MsGearHasAbility(r, 0x804F)) {
         return 0x507A;
     }
-    if (func_001DDB18(r, 0x8050) || func_001DDB18(r, 0x8051)) {
+    if (MsGearHasAbility(r, 0x8050) || MsGearHasAbility(r, 0x8051)) {
         return 0x507B;
     }
-    if (func_001DDB18(r, 0x804C) || func_001DDB18(r, 0x804D)) {
+    if (MsGearHasAbility(r, 0x804C) || MsGearHasAbility(r, 0x804D)) {
         return 0x507C;
     }
-    if (func_001DDB18(r, 0x8030) || func_001DDB18(r, 0x8031)) {
+    if (MsGearHasAbility(r, 0x8030) || MsGearHasAbility(r, 0x8031)) {
         return 0x507D;
     }
-    if (func_001DDB18(r, 0x8034) || func_001DDB18(r, 0x8035)) {
+    if (MsGearHasAbility(r, 0x8034) || MsGearHasAbility(r, 0x8035)) {
         return 0x507E;
     }
-    if (func_001DDB18(r, 0x8038) || func_001DDB18(r, 0x8039)) {
+    if (MsGearHasAbility(r, 0x8038) || MsGearHasAbility(r, 0x8039)) {
         return 0x507F;
     }
-    if (func_001DDB18(r, 0x803C) || func_001DDB18(r, 0x803D)) {
+    if (MsGearHasAbility(r, 0x803C) || MsGearHasAbility(r, 0x803D)) {
         return 0x5080;
     }
-    if (func_001DDB18(r, 0x8040) || func_001DDB18(r, 0x8041)) {
+    if (MsGearHasAbility(r, 0x8040) || MsGearHasAbility(r, 0x8041)) {
         return 0x5081;
     }
-    if (func_001DDB18(r, 0x8044) || func_001DDB18(r, 0x8045)) {
+    if (MsGearHasAbility(r, 0x8044) || MsGearHasAbility(r, 0x8045)) {
         return 0x5082;
     }
-    if (func_001DDB18(r, 0x8048) || func_001DDB18(r, 0x8049)) {
+    if (MsGearHasAbility(r, 0x8048) || MsGearHasAbility(r, 0x8049)) {
         return 0x5083;
     }
-    if (func_001DDB18(r, 0x8020) || func_001DDB18(r, 0x801F)) {
+    if (MsGearHasAbility(r, 0x8020) || MsGearHasAbility(r, 0x801F)) {
         return 0x5084;
     }
-    if (func_001DDB18(r, 0x8024) || func_001DDB18(r, 0x8023)) {
+    if (MsGearHasAbility(r, 0x8024) || MsGearHasAbility(r, 0x8023)) {
         return 0x5085;
     }
-    if (func_001DDB18(r, 0x8028) || func_001DDB18(r, 0x8027)) {
+    if (MsGearHasAbility(r, 0x8028) || MsGearHasAbility(r, 0x8027)) {
         return 0x5086;
     }
-    if (func_001DDB18(r, 0x802C) || func_001DDB18(r, 0x802B)) {
+    if (MsGearHasAbility(r, 0x802C) || MsGearHasAbility(r, 0x802B)) {
         return 0x5087;
     }
-    if (func_001DDB18(r, 0x805E)) {
+    if (MsGearHasAbility(r, 0x805E)) {
         return 0x5088;
     }
-    if (func_001DDB18(r, 0x8061)) {
+    if (MsGearHasAbility(r, 0x8061)) {
         return 0x5089;
     }
-    if (func_001DDB18(r, 0x8060)) {
+    if (MsGearHasAbility(r, 0x8060)) {
         return 0x508A;
     }
-    if (func_001DDB18(r, 0x805F)) {
+    if (MsGearHasAbility(r, 0x805F)) {
         return 0x508B;
     }
     if (hp_up + mp_up >= 4) {
@@ -685,31 +685,31 @@ int func_001DE468(SaveEquipment *r)
     if (mp_up >= 2) {
         return 0x5092;
     }
-    if (func_001DDB18(r, 0x806C) || func_001DDB18(r, 0x806D)) {
+    if (MsGearHasAbility(r, 0x806C) || MsGearHasAbility(r, 0x806D)) {
         return 0x5093;
     }
-    if (func_001DDB18(r, 0x8070) || func_001DDB18(r, 0x8071)) {
+    if (MsGearHasAbility(r, 0x8070) || MsGearHasAbility(r, 0x8071)) {
         return 0x5094;
     }
-    if (func_001DDB18(r, 0x8078) || func_001DDB18(r, 0x8079)) {
+    if (MsGearHasAbility(r, 0x8078) || MsGearHasAbility(r, 0x8079)) {
         return 0x5095;
     }
-    if (func_001DDB18(r, 0x8074) || func_001DDB18(r, 0x8075)) {
+    if (MsGearHasAbility(r, 0x8074) || MsGearHasAbility(r, 0x8075)) {
         return 0x5096;
     }
     if (((u8 *)r)[0xB] >= 3) {
         return 0x5097;
     }
-    if (func_001DDB18(r, 0x806A) || func_001DDB18(r, 0x806B)) {
+    if (MsGearHasAbility(r, 0x806A) || MsGearHasAbility(r, 0x806B)) {
         return 0x5098;
     }
-    if (func_001DDB18(r, 0x806E) || func_001DDB18(r, 0x806F)) {
+    if (MsGearHasAbility(r, 0x806E) || MsGearHasAbility(r, 0x806F)) {
         return 0x5099;
     }
-    if (func_001DDB18(r, 0x8076) || func_001DDB18(r, 0x8077)) {
+    if (MsGearHasAbility(r, 0x8076) || MsGearHasAbility(r, 0x8077)) {
         return 0x509A;
     }
-    if (func_001DDB18(r, 0x8072) || func_001DDB18(r, 0x8073)) {
+    if (MsGearHasAbility(r, 0x8072) || MsGearHasAbility(r, 0x8073)) {
         return 0x509B;
     }
     __asm__("" : : "r"(auto_buf2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */

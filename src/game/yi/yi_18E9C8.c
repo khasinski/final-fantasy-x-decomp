@@ -7,7 +7,7 @@ int Native_8058_FpSetStickChr(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    pppFpSetStickChr(x, func_0013B0F8(AtelPopStackInteger(a, ctx)), y);
+    pppFpSetStickChr(x, AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)), y);
     return 1;
 }
 
@@ -19,7 +19,7 @@ int Native_8059_FpSetStickMap(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_805a_FpResetStick(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_00269DA8(AtelPopStackInteger(a, ctx));
+    pppFpResetStick(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
@@ -46,8 +46,8 @@ int Native_805d_MapPartAnimeResetAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     int i;
 
     func_0026A958();
-    for (i = 0; i < func_0019BC08(); i++) {
-        func_0019C2E8(i, 0);
+    for (i = 0; i < Yn_MapPartCount(); i++) {
+        Yn_MapPartAnimeSetFrame(i, 0);
     }
     return 1;
 }
@@ -63,17 +63,17 @@ int Native_805f_FpFree(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8060_FpGroupForceOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0026A770(AtelPopStackInteger(a, ctx));
+    pppFpGrpForceOff(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
 int Native_8061_RenderSetParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_001750A8(AtelPopStackInteger(a, ctx));
+    yiSetRenderParam(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
 int func_0018EC80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_00175140();
+    YiRenderStatus_clearBit8();
     return 1;
 }
 
@@ -102,7 +102,7 @@ int Native_8064_SetFieldVec6(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8065_CheckDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_00173B30(AtelPopStackInteger(a, ctx));
+    return yiCheckDObj(AtelPopStackInteger(a, ctx));
 }
 
 int Native_8066_FpStopStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -117,19 +117,19 @@ int func_0018EE58(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n2 = AtelPopStackInteger(a, ctx);
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019D2D8(n0, n1, n2, n3);
+    Yn_FPm173Start(n0, n1, n2, n3);
     return 1;
 }
 
 int Native_8068_FpM173End(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019D348();
+    Yn_FPm173End();
     return 1;
 }
 
 int Native_8069_FpSetStickDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
 
-    func_00269D60(x, AtelPopStackInteger(a, ctx));
+    pppFpSetStickMapDObj(x, AtelPopStackInteger(a, ctx));
     return 1;
 }
 

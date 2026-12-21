@@ -12,10 +12,10 @@
 extern U4Id4 D_00325BA8;
 extern U4Id4 D_00325BB0;
 
-U4Id4 *func_00232C88(void)
+U4Id4 *MenuItem_CellTable(void)
 {
     if (D_00693E20 < 0) {
-        if (func_0020B850() == 0) {
+        if (TOGetFFXLang() == 0) {
             if (func_001BD360() == 0) {
                 return &D_00325BA8;
             }
@@ -23,7 +23,7 @@ U4Id4 *func_00232C88(void)
         }
         return &D_00325BB0;
     }
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         if (func_001BD360() == 0) {
             return &D_00325B18[D_00693E20];
         }
@@ -32,9 +32,9 @@ U4Id4 *func_00232C88(void)
     return &D_00325B60[D_00693E20];
 }
 
-Pt16 *func_00232D30(void)
+Pt16 *MenuItem_CursorTable(void)
 {
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         if (func_001BD360() == 0) {
             if (D_00693E20 < 0) {
                 return D_00325C20;
@@ -52,7 +52,7 @@ Pt16 *func_00232D30(void)
     return D_00325BD8;
 }
 
-void func_00232DB8(void)
+void MenuNameEntry_LoadLayout(void)
 {
     TkMn2GetCommonPlate(&D_00693F18, D_00572080, D_00572090, D_00572090, 0xDA, 0xDB);
     TkMn2GetCommonPlate(&D_00693F30, D_005720A0, D_005720B0, D_005720C0, 0, 0);
@@ -61,18 +61,18 @@ void func_00232DB8(void)
     D_00693EEC = V5_TkMn2SeqGetNum_int(D_00572100);
     D_00693EF0 = V5_TkMn2SeqGetNum_int(D_00572110);
     D_00693EE4 = TkMn2SeqGetColor(D_00572120);
-    func_00227460(D_00572130, D_00693EC8);
-    func_00227460(D_00572140, &D_00693ED0);
-    func_00227460(D_00572150, D_00693EE0);
-    func_00227460(D_00572160, D_00693EE8);
-    func_00227460(D_00572170, D_00693EF8);
-    func_00227460(D_00572180, D_00693F00);
-    func_00227460(D_00572190, D_00693F08);
-    func_00227460(D_005721A0, D_00693F10);
-    func_002273A0(D_005721A8, D_00693ED8);
+    TkMn2SeqGetPos(D_00572130, D_00693EC8);
+    TkMn2SeqGetPos(D_00572140, &D_00693ED0);
+    TkMn2SeqGetPos(D_00572150, D_00693EE0);
+    TkMn2SeqGetPos(D_00572160, D_00693EE8);
+    TkMn2SeqGetPos(D_00572170, D_00693EF8);
+    TkMn2SeqGetPos(D_00572180, D_00693F00);
+    TkMn2SeqGetPos(D_00572190, D_00693F08);
+    TkMn2SeqGetPos(D_005721A0, D_00693F10);
+    TkMn2SeqGetRect(D_005721A8, D_00693ED8);
 }
 
-void func_00232F48(void)
+void MenuNameEntry_Commit(void)
 {
     u8 buf[4];
     u8 *p;
@@ -82,11 +82,11 @@ void func_00232F48(void)
     if (D_00693E20 >= 0) {
         p = (u8 *)MsGetSaveChrName(D_00693E20);
     } else {
-        p = (u8 *)func_00124828() + 0xEC;
+        p = (u8 *)TkGetSaveEventAddress() + 0xEC;
     }
     i = 0;
     for (c = D_00693E48[0].on; c != 0; c = D_00693E48[i].on) {
-        if (D_00693E20 >= 0 && func_0020B850() == 0 && func_001BD360() == 0) {
+        if (D_00693E20 >= 0 && TOGetFFXLang() == 0 && func_001BD360() == 0) {
             *(s32 *)buf = 0;
             func_0014D610((u8 *)&D_00693E48[i], buf);
             i++;
@@ -102,7 +102,7 @@ void func_00232F48(void)
     *p = 0;
 }
 
-void func_00233060(u8 *s)
+void Menu_ParseItemKeys(u8 *s)
 {
     int i = 0;
     int c;
@@ -122,13 +122,13 @@ void func_00233060(u8 *s)
     }
 }
 
-void func_00233110(int i)
+void MenuItem_LoadTargetKeys(int i)
 {
     if (i >= 0) {
-        if (func_0020B850() == 0) {
-            func_00233060(TOMenuGetNameMes(D_00325B18[i].id));
+        if (TOGetFFXLang() == 0) {
+            Menu_ParseItemKeys(TOMenuGetNameMes(D_00325B18[i].id));
         } else {
-            func_00233060(TOMenuGetNameMes(D_00325B60[i].id));
+            Menu_ParseItemKeys(TOMenuGetNameMes(D_00325B60[i].id));
         }
     }
 }
@@ -139,17 +139,17 @@ void func_00233198(Task *window) {
 void func_002331A0(Task *window) {
 }
 
-void func_002331A8(Task *window)
+void MenuItem_DrawTargetFace(Task *window)
 {
-    func_002492F0();
-    func_002492F0();
-    func_00225A38();
-    ((void (*)(void))func_00225920)();
-    func_002297A0(func_00228B80(), 4);
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkVU1SyncPath_thunk();
+    ((void (*)(void))TkMn2DrawInitPacket)();
+    TkMn2DrawStatusBG(TkMn2GetStatusBG(), 4);
     if (D_00693E20 >= 0) {
         if (D_00693E20 < 8) {
             func_00225E70(0);
-            func_002299A8(D_00693EC8[0], D_00693EC8[1], D_003258C8, D_003258CC, D_003258D0);
+            MenuPlayer_DrawFaceSlide(D_00693EC8[0], D_00693EC8[1], D_003258C8, D_003258CC, D_003258D0);
         } else {
             func_00225E70(1);
             func_00229BE8(D_00693EC8[0], D_00693EC8[1], D_003258C8, D_003258CC, D_003258D0);
@@ -162,11 +162,11 @@ int func_00233278(Task *window) { return 1; }
 
 Task *func_00233280(int a)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     t->onRegister = func_00233198;
     t->update = func_002331A0;
-    t->draw = func_002331A8;
+    t->draw = MenuItem_DrawTargetFace;
     t->canClose = func_00233278;
     t->layer = 3;
     MENU_RAW(t)->words[0] = a;
@@ -184,7 +184,7 @@ void func_00233318(Task *window) {
 void func_00233320(Task *window) {
 }
 
-void func_00233328(Task *a, int x, int y) {
+void MenuItem_DrawCellCursor(Task *a, int x, int y) {
     if (D_00693E38 == 1) {
         x += D_00693F18.rect[0];
         y += D_00693F18.rect[1];
@@ -199,21 +199,21 @@ extern u8 *D_00693E3C;
 
 void func_00226E90(void *);
 
-void func_00233398(Task *a)
+void MenuItem_DrawTargetNames(Task *a)
 {
     FlagRec box;
     int x;
     int y;
     Pt16 *p;
 
-    func_002492F0();
-    func_002492F0();
-    func_00225A38();
-    ((void (*)(void))func_00225920)();
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkVU1SyncPath_thunk();
+    ((void (*)(void))TkMn2DrawInitPacket)();
     x = D_00693F18.rect[0];
     y = D_00693F18.rect[1];
     box = D_00693F18;
-    p = func_00232D30();
+    p = MenuItem_CursorTable();
     while ((u16)p->x != 0) {
         int tx;
         int ty;
@@ -232,20 +232,20 @@ void func_00233398(Task *a)
             msg = TOMenuGetNameMes((u16)p->x);
         }
         w = func_00226AD0(msg);
-        func_00226350(tx, ty, msg, 0);
+        TkMn2DrawMesL(tx, ty, msg, 0);
         if ((u16)p->y == D_00693E28) {
             func_00225BE8(0, tx, ty, w);
         }
         y += D_00693ED4;
         p++;
     }
-    func_00233328(a, 0, 0);
+    MenuItem_DrawCellCursor(a, 0, 0);
     func_00225B00();
 }
 
 int func_00233518(Task *window) { return 1; }
 
-int func_00233520(Task *window, int a1, int action)
+int MenuItem_IsUsable2(Task *window, int a1, int action)
 {
     if (a1 == 4) {
         return D_00693E48[0].on != 0;
@@ -258,14 +258,14 @@ int func_00233520(Task *window, int a1, int action)
     return 1;
 }
 
-Task *func_00233560(void) {
-    Task *t = func_00243400();
+Task *MenuNameEntry_RegistWindow(void) {
+    Task *t = TkMenuMainAllocWindow();
 
     t->onRegister = func_00233318;
     t->update = func_00233320;
-    t->draw = func_00233398;
+    t->draw = MenuItem_DrawTargetNames;
     t->canClose = func_00233518;
-    t->control.check = func_00233520;
+    t->control.check = MenuItem_IsUsable2;
     t->layer = 3;
     TkMenuMainRegistWindow(t);
     return t;
@@ -278,12 +278,12 @@ void func_002335D8(Task *window) {
 extern u16 D_00325C98[], D_00325CC0[], D_00325D00[];
 extern u16 *D_00325D28[];
 
-s32 func_002335E0(void)
+s32 MenuItem_KeyRowCount(void)
 {
     u16 *p;
     s32 n;
 
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         if (func_001BD360() == 0) {
             if (D_00693E20 < 0) {
                 p = D_00325D28[D_00693E24];
@@ -302,8 +302,8 @@ s32 func_002335E0(void)
     return n / 3;
 }
 
-int func_00233698(void) {
-    Pt16 *p = func_00232D30();
+int MenuItem_CursorCount(void) {
+    Pt16 *p = MenuItem_CursorTable();
     int n;
 
     for (n = 0; p->x != 0; p++) {
@@ -312,20 +312,20 @@ int func_00233698(void) {
     return n;
 }
 
-void func_002336E8(int a, int b) {
+void MenuItem_SetCell(int a, int b) {
     D_00693E30 = a + b * 15;
 }
 
-void func_00233700(void)
+void MenuItem_TypeKey(void)
 {
-    U4Id4 *info = func_00232C88();
+    U4Id4 *info = MenuItem_CellTable();
     u16 *tbl;
     u8 *s;
     int col;
     int len;
     int c;
 
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         if (func_001BD360() == 0) {
             if (D_00693E20 < 0) {
                 tbl = D_00325D28[D_00693E24];
@@ -368,7 +368,7 @@ void func_00233700(void)
     D_00693E48[len + 1].on = 0;
 }
 
-void func_00233890(void)
+void MenuNameEntry_DeleteKey(void)
 {
     int i = 0;
 
@@ -384,7 +384,7 @@ void func_00233890(void)
     }
 }
 
-void func_002338D0(Task *t)
+void MenuNameEntry_WindowCtrl(Task *t)
 {
     u32 rep;
     u32 trg;
@@ -392,12 +392,12 @@ void func_002338D0(Task *t)
     int menuCnt;
     s32 *state;
 
-    func_00220318();
+    TOMenuGetControlPad();
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
     TkMn2CalcStatusBGRatio();
-    rows = func_002335E0();
-    menuCnt = func_00233698();
+    rows = MenuItem_KeyRowCount();
+    menuCnt = MenuItem_CursorCount();
     while (D_00693E30 >= rows * 15) {
         D_00693E30 -= 15;
     }
@@ -418,7 +418,7 @@ void func_002338D0(Task *t)
     case 3:
         *state = 4;
     case 4:
-        if (func_0020B850() == 0 && func_001BD360() == 0 && D_00693E20 < 0) {
+        if (TOGetFFXLang() == 0 && func_001BD360() == 0 && D_00693E20 < 0) {
             if (trg & 4) {
                 goto dec_tab; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -431,7 +431,7 @@ void func_002338D0(Task *t)
                 }
                 D_00693E34 = D_00693E24;
                 D_00693E28 = D_00693E24;
-                rows = func_002335E0();
+                rows = MenuItem_KeyRowCount();
                 break;
             } else if (trg & 0xA) {
                 PLAY_SE(0x80000004);
@@ -441,17 +441,17 @@ void func_002338D0(Task *t)
                 }
                 D_00693E34 = D_00693E24;
                 D_00693E28 = D_00693E24;
-                rows = func_002335E0();
+                rows = MenuItem_KeyRowCount();
                 break;
             }
         }
         if (trg & 0x800) {
-            func_00232D30();
+            MenuItem_CursorTable();
             PLAY_SE(0x80000001);
             if (D_00693E38 != 1) {
                 D_00693E38 = 1;
                 D_00693E2C = 1;
-                if (func_0020B850() == 0) {
+                if (TOGetFFXLang() == 0) {
                     if (func_001BD360() == 0) {
                         if (D_00693E20 < 0) {
                             D_00693E34 = 3;
@@ -475,7 +475,7 @@ void func_002338D0(Task *t)
             break;
         }
         if (trg & 0x100) {
-            func_00232D30();
+            MenuItem_CursorTable();
             PLAY_SE(0x80000001);
             if (D_00693E38 != 1) {
                 D_00693E38 = 1;
@@ -488,13 +488,13 @@ void func_002338D0(Task *t)
         }
         if (D_00693E38 != 0) {
             if (trg & 0x20) {
-                u16 id = func_00232D30()[D_00693E34].y;
+                u16 id = MenuItem_CursorTable()[D_00693E34].y;
 
                 switch (id) {
                 case 0:
                 case 1:
                 case 2:
-                    func_002336E8(0, D_00693E30 / 15);
+                    MenuItem_SetCell(0, D_00693E30 / 15);
                     D_00693E38 = 0;
                     PLAY_SE(0x80000001);
                     D_00693E24 = id;
@@ -516,13 +516,13 @@ void func_002338D0(Task *t)
                 case 5:
                     D_00693E28 = id;
                     PLAY_SE(0x80000001);
-                    func_00233110(D_00693E20);
+                    MenuItem_LoadTargetKeys(D_00693E20);
                     break;
                 case 4:
                     D_00693E28 = id;
                     if (D_00693E48[0].on != 0) {
                         PLAY_SE(0x80000004);
-                        func_00233890();
+                        MenuNameEntry_DeleteKey();
                     } else {
                         PLAY_SE(0x80000003);
                     }
@@ -547,7 +547,7 @@ void func_002338D0(Task *t)
                 D_00693E34 = D_00693E24;
                 D_00693E28 = D_00693E24;
                 if (D_00693E2C == 0) {
-                    func_002336E8(0, D_00693E30 / 15);
+                    MenuItem_SetCell(0, D_00693E30 / 15);
                 }
                 D_00693E38 = 0;
                 SndSepPlaySimple(0x80000001);
@@ -555,7 +555,7 @@ void func_002338D0(Task *t)
                 D_00693E34 = D_00693E24;
                 D_00693E28 = D_00693E24;
                 if (D_00693E2C == 0) {
-                    func_002336E8(14, D_00693E30 / 15);
+                    MenuItem_SetCell(14, D_00693E30 / 15);
                 }
                 D_00693E38 = 0;
                 SndSepPlaySimple(0x80000001);
@@ -566,11 +566,11 @@ void func_002338D0(Task *t)
 
             if (trg & 0x20) {
                 PLAY_SE(0x80000001);
-                func_00233700();
+                MenuItem_TypeKey();
             } else if (trg & 0x40) {
                 if (D_00693E48[0].on != 0) {
                     PLAY_SE(0x80000004);
-                    func_00233890();
+                    MenuNameEntry_DeleteKey();
                 } else {
                     PLAY_SE(0x80000003);
                 }
@@ -581,7 +581,7 @@ void func_002338D0(Task *t)
                     r = rows - 1;
                 }
                 PLAY_SE(0x80000001);
-                func_002336E8(col, r);
+                MenuItem_SetCell(col, r);
             } else if (rep & 0x4000) {
                 int r = row + 1;
 
@@ -589,7 +589,7 @@ void func_002338D0(Task *t)
                     r = 0;
                 }
                 PLAY_SE(0x80000001);
-                func_002336E8(col, r);
+                MenuItem_SetCell(col, r);
             } else if (rep & 0x8000) {
                 if (col == 0) {
                     D_00693E2C = 0;
@@ -598,7 +598,7 @@ void func_002338D0(Task *t)
                     col--;
                 }
                 PLAY_SE(0x80000001);
-                func_002336E8(col, row);
+                MenuItem_SetCell(col, row);
             } else if (rep & 0x2000) {
                 if (col < 14) {
                     col++;
@@ -607,7 +607,7 @@ void func_002338D0(Task *t)
                     D_00693E38 = 1;
                 }
                 PLAY_SE(0x80000001);
-                func_002336E8(col, row);
+                MenuItem_SetCell(col, row);
             }
         }
         break;
@@ -616,7 +616,7 @@ void func_002338D0(Task *t)
         u8 *m1 = TOMenuGetNameMes(0x2009);
         u8 *m2 = TOMenuGetNameMes(0x200A);
 
-        func_00236940(m0, m1, m2);
+        TkMenuOpenSubCmdWindow(m0, m1, m2);
         TOMenuGetYesNoWindow()->layer = 5;
         *state = 8;
         break;
@@ -645,7 +645,7 @@ void func_002338D0(Task *t)
         break;
     }
     case 5:
-        func_00232F48();
+        MenuNameEntry_Commit();
         *state = 6;
         break;
     case 6:
@@ -681,7 +681,7 @@ extern s16 D_00693EF8[];
 extern s16 D_00693F00[];
 extern s16 D_00693F08[];
 
-void func_00234100(Task *unused, int a1, int a2)
+void MenuItem_DrawKeyCursor(Task *unused, int a1, int a2)
 {
     int idx = D_00693E30;
     int col = idx % 15;
@@ -709,7 +709,7 @@ void func_00234100(Task *unused, int a1, int a2)
     }
 }
 
-void func_002341E8(Task *unused)
+void MenuItem_DrawKeyUseCells(Task *unused)
 {
     FlagRec box;
     u16 *info;
@@ -719,7 +719,7 @@ void func_002341E8(Task *unused)
     int y2;
     int i;
 
-    info = (u16 *)func_00232C88();
+    info = (u16 *)MenuItem_CellTable();
     box = D_00693F48;
     __asm__("" : "+m"(box) : "r"(off));
     func_00226FE0(&box);
@@ -731,14 +731,14 @@ void func_002341E8(Task *unused)
         if (*s == 0) {
             break;
         }
-        func_00226350(x, y, s, 0);
+        TkMn2DrawMesL(x, y, s, 0);
         x += D_00693EEC;
     }
     x = off + (D_00693EE0[0] + box.rect[0]);
     y = box.rect[1] + D_00693EE0[1];
     y2 = box.rect[1] + D_00693EE8[1];
     for (i = 0; i < info[1]; i++) {
-        func_00225718(x, y, D_00693ED8[2], D_00693ED8[3], D_00693EE4, D_00693EE4);
+        TkMn2DrawRect(x, y, D_00693ED8[2], D_00693ED8[3], D_00693EE4, D_00693EE4);
         if (D_00693E48[i].on != 0 && D_00693E48[i + 1].on == 0) {
             func_00225C70(1, x, y2, D_00693ED8[2]);
         }
@@ -746,7 +746,7 @@ void func_002341E8(Task *unused)
     }
 }
 
-void func_00234428(Task *unused)
+void MenuNameEntry_DrawKeys(Task *unused)
 {
     u8 ch[4];
     u16 *tbl;
@@ -754,7 +754,7 @@ void func_00234428(Task *unused)
     int y = 0;
     int idx;
 
-    if (func_0020B850() == 0) {
+    if (TOGetFFXLang() == 0) {
         if (func_001BD360() == 0) {
             if (D_00693E20 < 0) {
                 tbl = D_00325D28[D_00693E24];
@@ -804,26 +804,26 @@ void func_00234428(Task *unused)
                 ch[0] = c;
                 ch[1] = 0;
             }
-            func_00226350(sx, y, ch, 0);
+            TkMn2DrawMesL(sx, y, ch, 0);
             sx += D_00693EEC;
         }
         idx++;
     }
 }
 
-void func_00234628(Task *a)
+void MenuNameEntry_Draw(Task *a)
 {
     FlagRec box;
 
-    func_002492F0();
-    func_002492F0();
-    func_00225A38();
-    ((void (*)(void))func_00225920)(); /* DEBT(CAST): the original call site sees a void declaration */
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkVU1SyncPath_thunk();
+    ((void (*)(void))TkMn2DrawInitPacket)(); /* DEBT(CAST): the original call site sees a void declaration */
     box = D_00693F30;
     func_00226FE0(&box);
-    func_002341E8(a);
-    func_00234428(a);
-    func_00234100(a, 0, 0);
+    MenuItem_DrawKeyUseCells(a);
+    MenuNameEntry_DrawKeys(a);
+    MenuItem_DrawKeyCursor(a, 0, 0);
     func_00225B00();
 }
 
@@ -833,7 +833,7 @@ extern char D_00572210[];
 int TkMn2GetMenuMode(void);
 void TkMn2InitStatusBG(void);
 
-Task *func_002346D8(int a0, int a1)
+Task *TkMenuOpenNameEntryWindow(int a0, int a1)
 {
     Task *t;
 
@@ -851,17 +851,17 @@ Task *func_002346D8(int a0, int a1)
     }
     TkMn2InitStatusBG();
     SET_ANGLE_I(0x155);
-    t = func_00243400();
+    t = TkMenuMainAllocWindow();
     t->data.status.mode = a0;
     t->data.status.color = a1;
     t->onRegister = func_002335D8;
-    t->update = func_002338D0;
-    t->draw = func_00234628;
+    t->update = MenuNameEntry_WindowCtrl;
+    t->draw = MenuNameEntry_Draw;
     t->canClose = func_002346D0;
     t->layer = 4;
     TkMenuMainRegistWindow(t);
     D_00693E20 = a1;
-    if (func_0020B850() == 0 && func_001BD360() == 0 && D_00693E20 >= 0) {
+    if (TOGetFFXLang() == 0 && func_001BD360() == 0 && D_00693E20 >= 0) {
         D_00693E24 = 2;
     } else {
         D_00693E24 = 0;
@@ -871,7 +871,7 @@ Task *func_002346D8(int a0, int a1)
     if (a0 == 0) {
         t->data.status.background = func_00233280(a1);
         D_00693E38 = 1;
-        if (func_0020B850() == 0) {
+        if (TOGetFFXLang() == 0) {
             if (func_001BD360() == 0) {
                 if (D_00693E20 < 0) {
                     D_00693E34 = 0;
@@ -889,14 +889,14 @@ Task *func_002346D8(int a0, int a1)
         D_00693E38 = 0;
         D_00693E34 = 0;
     }
-    func_00232DB8();
+    MenuNameEntry_LoadLayout();
     TkMn2GetStatusPos();
-    t->data.status.panel = func_00233560();
+    t->data.status.panel = MenuNameEntry_RegistWindow();
     if (a1 >= 0) {
-        func_00233060(TOGetSaveChrName(a1));
+        Menu_ParseItemKeys(TOGetSaveChrName(a1));
     } else {
-        func_00124828();
-        func_00233060((u8 *)D_00572210);
+        TkGetSaveEventAddress();
+        Menu_ParseItemKeys((u8 *)D_00572210);
     }
     D_00693E40 = (R5A *)t;
     return t;

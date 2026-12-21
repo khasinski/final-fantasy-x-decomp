@@ -14,7 +14,7 @@ enum {
     RUMBLE_RAMP_END = -2
 };
 
-AtelRumbleSlot *func_0014CE18(int i)
+AtelRumbleSlot *TkGetVibratePad(int i)
 {
     return RUMBLE_SLOT(i);
 }
@@ -29,7 +29,7 @@ void func_0014CE48(AtelRumbleChannel *r)
     r->current = 0;
 }
 
-void func_0014CE68(AtelRumbleSlot *e)
+void Vibrate_ResetPad(AtelRumbleSlot *e)
 {
     int i;
 
@@ -40,9 +40,9 @@ void func_0014CE68(AtelRumbleSlot *e)
     }
 }
 
-int func_0014CEB0(int i)
+int TkGetVibrateOn(int i)
 {
-    return func_0014CE18(i)->mode;
+    return TkGetVibratePad(i)->mode;
 }
 
 void func_0014CED0(int bit, int on)
@@ -60,27 +60,27 @@ void func_0014CED0(int bit, int on)
     }
 }
 
-void func_0014CF38(void)
+void Vibrate_ResetAll(void)
 {
     int i;
 
     for (i = 0; i < 8; i++) {
-        func_0014CE68(func_0014CE18(i));
+        Vibrate_ResetPad(TkGetVibratePad(i));
     }
     func_0014CED0(-1, 1);
-    func_0014D4E8(0);
+    TkSetVibrateOff(0);
 }
 
-AtelRumbleSlot *func_0014CF88(int i)
+AtelRumbleSlot *Vibrate_BumpStream(int i)
 {
-    AtelRumbleSlot *e = func_0014CE18(i);
+    AtelRumbleSlot *e = TkGetVibratePad(i);
 
     e->mode = 0;
     e->starts++;
     return e;
 }
 
-AtelRumbleKey *func_0014CFB8(u32 effect, int channel, AtelRumbleBank *bank)
+AtelRumbleKey *Vibrate_CurveData(u32 effect, int channel, AtelRumbleBank *bank)
 {
     int off;
     AtelRumbleEffect *entry;
@@ -110,7 +110,7 @@ AtelRumbleKey *func_0014CFB8(u32 effect, int channel, AtelRumbleBank *bank)
     return (AtelRumbleKey *)(p + sizeof(*entry));
 }
 
-void func_0014D028(AtelRumbleChannel *r)
+void Vibrate_HoldStream(AtelRumbleChannel *r)
 {
     r->next = 0;
     r->elapsed = 0;
@@ -129,7 +129,7 @@ void func_0014D048(AtelRumbleChannel *r, AtelRumbleKey *p)
     r->next = p;
 }
 
-void func_0014D078(AtelRumbleChannel *r, AtelRumbleKey *p)
+void Vibrate_SetStream(AtelRumbleChannel *r, AtelRumbleKey *p)
 {
     if (p) {
         func_0014D048(r, p);
@@ -142,23 +142,23 @@ void func_0014D078(AtelRumbleChannel *r, AtelRumbleKey *p)
     }
 }
 
-void func_0014D0A0(AtelRumbleChannel *r, AtelRumbleKey *p, AtelRumbleKey *q)
+void Vibrate_SetStreams(AtelRumbleChannel *r, AtelRumbleKey *p, AtelRumbleKey *q)
 {
-    func_0014D078(r, p);
-    func_0014D078(r + 1, q);
+    Vibrate_SetStream(r, p);
+    Vibrate_SetStream(r + 1, q);
 }
 
-void func_0014D0D8(AtelRumbleSlot *e, int on, AtelRumbleKey *b, AtelRumbleKey *c)
+void Vibrate_SetStreamsMode(AtelRumbleSlot *e, int on, AtelRumbleKey *b, AtelRumbleKey *c)
 {
     if (on == RUMBLE_SEQUENCE) {
-        func_0014D0A0(e->channels, b, c);
+        Vibrate_SetStreams(e->channels, b, c);
     } else {
         on = 0;
     }
     e->mode = on;
 }
 
-void func_0014D130(AtelRumbleSlot *e)
+void Vibrate_CheckDone(AtelRumbleSlot *e)
 {
     AtelRumbleChannel *r0 = &e->channels[0];
     AtelRumbleChannel *r1 = &e->channels[1];
@@ -177,7 +177,7 @@ void func_0014D130(AtelRumbleSlot *e)
     }
 }
 
-int func_0014D180(AtelRumbleSlot *e, AtelRumbleChannel *r, int duration)
+int Vibrate_StepLevel(AtelRumbleSlot *e, AtelRumbleChannel *r, int duration)
 {
     if (duration >= 0) {
         r->elapsed++;
@@ -201,7 +201,7 @@ int func_0014D180(AtelRumbleSlot *e, AtelRumbleChannel *r, int duration)
     return r->start;
 }
 
-int func_0014D260(AtelRumbleSlot *e, int idx)
+int Vibrate_EntryLevel(AtelRumbleSlot *e, int idx)
 {
     AtelRumbleChannel *r = &e->channels[idx];
     int v = 0;
@@ -219,7 +219,7 @@ int func_0014D260(AtelRumbleSlot *e, int idx)
                 break;
             }
         case RUMBLE_RAMP:
-            v = func_0014D180(e, r, duration);
+            v = Vibrate_StepLevel(e, r, duration);
             break;
         }
         r->current = v;
@@ -231,9 +231,9 @@ int func_0014D260(AtelRumbleSlot *e, int idx)
     }
 }
 
-void func_0014D2F8(int a, int idx, int v0, int v1, int dur)
+void Vibrate_StartLevel(int a, int idx, int v0, int v1, int dur)
 {
-    AtelRumbleSlot *e = func_0014CF88(a);
+    AtelRumbleSlot *e = Vibrate_BumpStream(a);
     AtelRumbleChannel *r;
     int c0;
     int c1;
@@ -242,7 +242,7 @@ void func_0014D2F8(int a, int idx, int v0, int v1, int dur)
     r = &e->channels[idx];
     r->next = 0;
     e->mode = RUMBLE_RAMP;
-    func_0014D028(r);
+    Vibrate_HoldStream(r);
     if (v0 < 0) {
         v0 = r->current;
     }
@@ -264,19 +264,19 @@ void func_0014D2F8(int a, int idx, int v0, int v1, int dur)
     r->start = c0;
 }
 
-void func_0014D3F0(int slot, int effect, AtelRumbleBank *bank)
+void TkSetVibrateStream(int slot, int effect, AtelRumbleBank *bank)
 {
     AtelRumbleSlot *e;
     AtelRumbleKey *first;
 
-    e = func_0014CF88(slot);
-    first = func_0014CFB8(effect, 0, bank);
-    func_0014D0D8(e, RUMBLE_SEQUENCE, func_0014CFB8(effect, 1, bank), first);
+    e = Vibrate_BumpStream(slot);
+    first = Vibrate_CurveData(effect, 0, bank);
+    Vibrate_SetStreamsMode(e, RUMBLE_SEQUENCE, Vibrate_CurveData(effect, 1, bank), first);
 }
 
-void func_0014D468(int v)
+void TkStopVibrate(int v)
 {
-    AtelRumbleSlot *e = func_0014CE18(v);
+    AtelRumbleSlot *e = TkGetVibratePad(v);
     int i;
 
     e->mode = 0;
@@ -285,21 +285,21 @@ void func_0014D468(int v)
     }
 }
 
-void func_0014D4B0(void)
+void TkStopVibrateAll(void)
 {
     int i;
 
     for (i = 0; i < 8; i++) {
-        func_0014D468(i);
+        TkStopVibrate(i);
     }
 }
 
-void func_0014D4E8(u8 v)
+void TkSetVibrateOff(u8 v)
 {
     D_0058F91A = v;
 }
 
-void func_0014D4F8(void)
+void Vibrate_UpdateVolume(void)
 {
     u32 m0 = 0;
     u32 m1 = 0;
@@ -311,11 +311,11 @@ void func_0014D4F8(void)
             u32 v1;
 
             if ((D_0058F91C >> i) & 1) {
-                AtelRumbleSlot *e = func_0014CE18(i);
+                AtelRumbleSlot *e = TkGetVibratePad(i);
 
-                func_0014D130(e);
-                v0 = func_0014D260(e, 0);
-                v1 = func_0014D260(e, 1);
+                Vibrate_CheckDone(e);
+                v0 = Vibrate_EntryLevel(e, 0);
+                v1 = Vibrate_EntryLevel(e, 1);
             } else {
                 v1 = 0;
             }
@@ -331,7 +331,7 @@ void func_0014D4F8(void)
     }
 }
 
-void func_0014D5D8(int *a, int *b)
+void TkGetVibrateVolume(int *a, int *b)
 {
     if (D_0058F91A) {
         *a = 0;

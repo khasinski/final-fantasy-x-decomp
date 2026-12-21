@@ -70,7 +70,7 @@ void ovl_09311_1dd0(void)
         func_01B039E0(-1, 0);
         func_01B03438(-1, 0);
         D_01B06710 = 0.0f;
-        func_002B2F18(D_01B06720);
+        op_func_after_ot3d_free(D_01B06720);
         D_01B06720 = -1;
     }
     s1->pos.y += 0.4f;

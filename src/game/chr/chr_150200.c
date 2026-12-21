@@ -11,7 +11,7 @@ int Native_402e_PLightSetLight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = AtelPopStackInteger(a, ctx);
-    func_0010DAE8(AtelPopStackInteger(a, ctx), v1);
+    Sg_PLightSetLight(AtelPopStackInteger(a, ctx), v1);
     return 0;
 }
 
@@ -54,7 +54,7 @@ float Native_4034_SetMapAlphaFast(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 float Native_4035_GetMapAlphaDropped(void)
 {
-    return func_0011AAA8();
+    return Sg_GetMapAlphaFast();
 }
 
 int func_001503A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -66,7 +66,7 @@ int func_001503A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     r1 = AtelPopStackFloat(a, ctx);
     r2 = AtelPopStackFloat(a, ctx);
     r3 = AtelPopStackFloat(a, ctx);
-    func_001148F0(r3, r2, r1);
+    Sg_GlobalSetWind(r3, r2, r1);
     return 0;
 }
 
@@ -77,7 +77,7 @@ int func_00150420(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     v1 = AtelPopStackInteger(a, ctx);
     v2 = AtelPopStackInteger(a, ctx);
-    func_00114910((float *)AtelPopStackInteger(a, ctx), (float *)v2, (float *)v1);
+    Sg_GlobalGetWind((float *)AtelPopStackInteger(a, ctx), (float *)v2, (float *)v1);
     return 0;
 }
 

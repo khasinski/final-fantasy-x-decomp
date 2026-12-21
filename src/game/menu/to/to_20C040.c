@@ -10,7 +10,7 @@ extern SwapWindow *D_0068F0A8[];
 int func_001BD360(void);
 int TOSwapRenewMessage(SwapMessage *);
 void TOSetMessageWindowPosition(int,int,int,int);
-void func_00209508(void *);
+void TOSnapWindowRect(void *);
 void graphicFontGetScreenWH(s16 *,int,int,int,int);
 void TOSwapInternationalMessageWindow(void)
 {
@@ -36,7 +36,7 @@ void TOSwapInternationalMessageWindow(void)
             m->active[0]=a;
             TOSwapRenewMessage((*window)->message);
             TOSetMessageWindowPosition(i,(*window)->z,(*window)->x,(*window)->y);
-            func_00209508((*window)->widget);
+            TOSnapWindowRect((*window)->widget);
             {
                 SwapMessage *layout=(*window)->message;
                 graphicFontGetScreenWH(layout->rect,(s16)(layout->x+(layout->w-layout->cw)/2),(s16)(layout->y+(layout->h-layout->ch)/2),layout->cw,layout->ch);

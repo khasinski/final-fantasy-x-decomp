@@ -17,20 +17,20 @@ extern s32 D_00693AA4;
 
 void func_0022B9F8(void)
 {
-    func_002273A0(D_00571860, D_00693AC8);
-    func_00227460(D_00571870, D_00693AD0);
-    func_002273A0(D_00571880, D_00693AD8);
-    func_00227460(D_00571890, D_00693AE0);
-    func_002273A0(D_005718A0, D_00693AE8);
+    TkMn2SeqGetRect(D_00571860, D_00693AC8);
+    TkMn2SeqGetPos(D_00571870, D_00693AD0);
+    TkMn2SeqGetRect(D_00571880, D_00693AD8);
+    TkMn2SeqGetPos(D_00571890, D_00693AE0);
+    TkMn2SeqGetRect(D_005718A0, D_00693AE8);
 }
 
-void func_0022BA70(int a, int b)
+void MenuWeapon_BuildKindList(int a, int b)
 {
-    func_002253F0(0x14);
+    TkMn2BuildItemList_thunk(0x14);
     D_00693AB0 = func_00224998();
 }
 
-void func_0022BAA0(void)
+void MenuEquip_DrawWeaponAbilities(void)
 {
     s32 buf;
     int i;
@@ -59,7 +59,7 @@ void func_0022BAA0(void)
     }
 }
 
-void func_0022BBC8(void)
+void TkMenuEquip_DrawCursor(void)
 {
     s16 v[2];
 
@@ -69,7 +69,7 @@ void func_0022BBC8(void)
     }
 }
 
-void func_0022BC18(Task *t, int x, int y, int i, int b)
+void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
 {
     s32 buf;
 
@@ -89,59 +89,59 @@ void func_0022BC18(Task *t, int x, int y, int i, int b)
     }
 }
 
-void func_0022BCF0(Task *o, int a1, int a2) { func_002270F8(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuWeapon_DrawListCursor(Task *o, int a1, int a2) { func_002270F8(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
 
-void func_0022BD18(int a, int b, int c, int x, int y)
+void MenuWeapon_DrawRows(int a, int b, int c, int x, int y)
 {
     int i;
 
     x += D_00693AD0[0];
     y += D_00693AD0[1];
     for (i = -1; i < 6; i++) {
-        func_0022BC18((Task *)a, x, y, i + c, b);
+        MenuWeapon_DrawRow((Task *)a, x, y, i + c, b);
         graphicUiRemapY2_int();
         y += 0x20;
     }
 }
 
-void func_0022BDB8(Task *t)
+void MenuWeapon_DrawList(Task *t)
 {
-    func_00225A38();
-    func_00225920();
+    TkVU1SyncPath_thunk();
+    TkMn2DrawInitPacket();
     if (t->firstRow == t->targetRow) {
         func_002274A0(D_00693AD0[1], 0xA0, 0, t->transition);
-        func_0022BD18((int)t, 0, t->firstRow, 0, -0x20);
+        MenuWeapon_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
     } else {
         func_002274A0(D_00693AD0[1], 0xA0, 1, t->transition);
-        func_0022BD18((int)t, 1, t->firstRow, 0, -0x20);
+        MenuWeapon_DrawRows((int)t, 1, t->firstRow, 0, -0x20);
         func_002274A0(D_00693AD0[1], 0xA0, 2, t->transition);
-        func_0022BD18((int)t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
+        MenuWeapon_DrawRows((int)t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
     }
-    func_00225908();
-    func_0022BCF0(t, D_00693AD0[0] + 0xC, D_00693AD0[1] + 1);
+    TkMn2DrawScissorClear();
+    MenuWeapon_DrawListCursor(t, D_00693AD0[0] + 0xC, D_00693AD0[1] + 1);
     func_00225E88(D_00693AE8[0], D_00693AE8[1], D_00693AE8[2], D_00693AE8[3], t->firstRow, t->extent, (u16)t->itemCount);
     func_00225B00();
 }
 
 int func_0022BF08(Task *window) { return 1; }
 
-void func_0022BF10(Task *o) { o->state = 0; }
+void MenuEquip_WindowIdle(Task *o) { o->state = 0; }
 
 int func_0022BF18(Task *window, int index, int action) { return 1; }
 
-void func_0022BF20(int a, int b)
+void MenuEquip_OpenWeaponWindow(int a, int b)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
-    func_0022BA70(a, b);
+    MenuWeapon_BuildKindList(a, b);
     t->owner = 2;
     t->layer = 1;
     t->requiredSelections = 1;
     t->update = TkMenuCtrlSelFileWindow;
-    t->draw = func_0022BDB8;
+    t->draw = MenuWeapon_DrawList;
     t->canClose = func_0022BF08;
     t->control.check = func_0022BF18;
-    t->onRegister = func_0022BF10;
+    t->onRegister = MenuEquip_WindowIdle;
     t->itemCount = D_00693AB0;
     t->selection = 0;
     t->firstRow = 0;
@@ -155,7 +155,7 @@ void func_0022BF20(int a, int b)
     D_00693AA8 = t;
 }
 
-void func_0022C008(void)
+void TkMenuEquipClearWindow(void)
 {
     if (D_00693AA8 != 0) {
         D_00693AA8->selectionStep = 0;
@@ -163,7 +163,7 @@ void func_0022C008(void)
     }
 }
 
-void func_0022C030(void)
+void TkMenuEquipCloseWindow(void)
 {
     if (D_00693AA8 != 0) {
         D_00693AA8->closeRequested = 1;
@@ -171,12 +171,12 @@ void func_0022C030(void)
     }
 }
 
-s32 func_0022C050(void)
+s32 MenuEquip_IsAltMode(void)
 {
     return D_00693AB4 != 0;
 }
 
-void func_0022C060(void)
+void MenuEquip_PickItem(void)
 {
     SysEntry *e = SYS_TBL;
 
@@ -334,10 +334,10 @@ extern char D_00571900[];
 extern char D_00571910[];
 extern char D_00571920[];
 int AtelCheckCallbackQue(int);
-void func_002377C8(void);
+void TkMenuRestartSubCmdWindow2(void);
 u8 *TkMenuMainHelp(int);
 void TkMenuSetHelpMessage(u8 *);
-int func_00242818(void);
+int TkMenuGetPlayerListMax(void);
 int func_002429D0(void);
 void func_002429F0(void);
 void func_00242980(void);
@@ -356,10 +356,10 @@ void TkMenuCtrlEquip(Task *t)
     int *stp;
     int st;
 
-    pad0 = func_00220318();
+    pad0 = TOMenuGetControlPad();
     padRep = TOMenuGetControlPadRep();
     padTrg = TOMenuGetControlPadTrg();
-    func_00225500(0, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
+    Menu_CursorEase(0, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
     D_00693AA0 += D_00693AA4;
     if (D_00693AA0 > 0x1000) {
         D_00693AA0 = 0x1000;
@@ -393,7 +393,7 @@ again:
         st = 3;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 4:
-        func_002377C8();
+        TkMenuRestartSubCmdWindow2();
         *stp = 5;
         break;
     case 3:
@@ -436,7 +436,7 @@ again:
             D_00693AB4 = (D_00693AB4 == 0);
             break;
         }
-        if (func_00242818() < 2) {
+        if (TkMenuGetPlayerListMax() < 2) {
             break;
         }
         if (func_002429D0() == 0) {
@@ -466,14 +466,14 @@ again:
         *stp = 28;
         break;
     case 15: {
-        int type = func_0022C050();
-        func_0022BF20(TkMenuGetCurrentPlayer(), type);
+        int type = MenuEquip_IsAltMode();
+        MenuEquip_OpenWeaponWindow(TkMenuGetCurrentPlayer(), type);
         D_00693ABC = 1;
         *stp = 17;
         break;
     }
     case 16:
-        func_0022C008();
+        TkMenuEquipClearWindow();
         *stp = 17;
         break;
     case 17:
@@ -483,7 +483,7 @@ again:
         *stp = 19;
         break;
     case 19:
-        func_0022C060();
+        MenuEquip_PickItem();
         if (D_00693AA8->selectionStep > 0) {
             *stp = 20;
             break;
@@ -510,7 +510,7 @@ again:
             D_00693AB8 = TkMenuGetArmor(chr);
             break;
         }
-        type = func_0022C050();
+        type = MenuEquip_IsAltMode();
         e = SYS_TBL;
         e += D_00693AA8->results[0];
         item = (e->h0 != 0) ? e->h0 : 0xFF;
@@ -526,17 +526,17 @@ again:
             flag |= 2;
         }
         func_002EF240(D_00571900, flag);
-        s_yes = func_002277C0(0x11);
-        s_no = func_002277C0(0x12);
+        s_yes = TkMn2ArmsMes(0x11);
+        s_no = TkMn2ArmsMes(0x12);
         switch (flag) {
         case 1:
-            s_msg = func_002277C0(0xE);
+            s_msg = TkMn2ArmsMes(0xE);
             break;
         case 2:
-            s_msg = func_002277C0(0xF);
+            s_msg = TkMn2ArmsMes(0xF);
             break;
         case 3:
-            s_msg = func_002277C0(0x10);
+            s_msg = TkMn2ArmsMes(0x10);
             break;
         default:
             st = 23;
@@ -546,7 +546,7 @@ again:
         TkMsSetSaveParam(chr);
         TkMenuSetHP(chr, D_00693B30[chr]);
         TkMenuSetMP(chr, D_00693B50[chr]);
-        func_00236940(s_msg, s_yes, s_no);
+        TkMenuOpenSubCmdWindow(s_msg, s_yes, s_no);
         st = 21;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
@@ -580,7 +580,7 @@ again:
     }
     case 23: {
         int chr = TkMenuGetCurrentPlayer();
-        int type = func_0022C050();
+        int type = MenuEquip_IsAltMode();
         SysEntry *e = SYS_TBL;
         int item;
         e += D_00693AA8->results[0];
@@ -594,11 +594,11 @@ again:
     }
     case 24:
         SndSepPlaySimple(0x80000038);
-        func_0022C030();
+        TkMenuEquipCloseWindow();
         *stp = 25;
         break;
     case 26:
-        func_0022C030();
+        TkMenuEquipCloseWindow();
         *stp = 27;
         break;
     case 25:
@@ -624,23 +624,23 @@ again:
     }
 }
 
-void func_0022CC20(void)
+void MenuEquip_Draw(void)
 {
-    func_002492F0();
-    func_002492F0();
-    func_00225A38();
-    func_00225920();
-    CALL_func_0022A768_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, D_00693AA0);
+    TkMenuDrawKick();
+    TkMenuDrawKick();
+    TkVU1SyncPath_thunk();
+    TkMn2DrawInitPacket();
+    CALL_MenuStatus_DrawPage_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, D_00693AA0);
     func_00226210(D_00693AC8[0], D_00693AC8[1], 6);
     func_00226210(D_00693AD8[0], D_00693AD8[1], 7);
-    CALL_func_0022BBC8_INT();
-    func_0022BAA0();
+    CALL_TkMenuEquip_DrawCursor_INT();
+    MenuEquip_DrawWeaponAbilities();
     func_00225B00();
 }
 
 void func_0022CCE0(void) { func_0022B9F8(); }
 
-void func_0022CCE8(Task *t)
+void MenuEquip_Open(Task *t)
 {
     int i;
     int p;
@@ -660,19 +660,19 @@ void func_0022CCE8(Task *t)
     }
     D_00693AB4 = 0;
     p = TkMenuGetCurrentPlayer();
-    func_0022BA70(p, func_0022C050());
+    MenuWeapon_BuildKindList(p, MenuEquip_IsAltMode());
     D_00693AA4 = 0x155;
     D_00693AA0 = 0;
-    func_00227480(D_005719B0);
-    func_00227480(D_005719B8);
-    func_00227480(D_005719C0);
+    TkMn2SeqStartScene(D_005719B0);
+    TkMn2SeqStartScene(D_005719B8);
+    TkMn2SeqStartScene(D_005719C0);
 }
 
 void func_0022CE30(void)
 {
-    func_00227490(D_005719B0);
-    func_00227490(D_005719B8);
-    func_00227490(D_005719C0);
+    TkMn2SeqStopScene(D_005719B0);
+    TkMn2SeqStopScene(D_005719B8);
+    TkMn2SeqStopScene(D_005719C0);
 }
 
 void func_0022CE68(void) {

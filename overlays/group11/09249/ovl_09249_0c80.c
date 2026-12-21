@@ -108,7 +108,7 @@ void ovl_09249_0c80(void)
         break;
     case 2:
         if (--s4->w54C <= 0) {
-            func_00110540(func_01B01540(1), 0.0f, 24);
+            Ch_SetTransparent(func_01B01540(1), 0.0f, 24);
             s4->w550 = 25;
             s4->state = 3;
         }

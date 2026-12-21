@@ -89,7 +89,7 @@ extern SysVt *D_0068F420;
 extern DmaChannel *D_006632B0;
 
 s8 Native_70cf_BtlGetVoiceEvent(void);
-float func_001EED50(void);
+float Atel_GetBattleCountF(void);
 u8 *func_0020B880(int i);
 u8 *TOGetFontWidthTblAdrs(int i);
 void func_0020E388(u8 *s, s16 x, s16 y, int a);
@@ -98,13 +98,13 @@ void func_00217180(int i);
 void TOBtlCloseSimpleHelpMes(void);
 void TOBtlCloseSignWindow(void);
 s32 func_00206ED8(int i);
-s32 func_00206EB0(int a, int b);
+s32 MacroDic_Section(int a, int b);
 void func_00207AA0(int id);
-u8 *func_002080D8(int a);
+u8 *TOGetAbilityName(int a);
 int func_0020CDB8(void);
-void func_001EFAD0(s16 a, s16 b);
-void func_001EF910(void);
-void func_001F25D8(R4Quad *q, int x, int y, int w, int h);
+void TOSetScreenWH(s16 a, s16 b);
+void TOInitScreen(void);
+void TOSetPolyG4A_XYWH(R4Quad *q, int x, int y, int w, int h);
 void func_001F2608(R4Quad *q, int x0, int y0, int x1, int y1);
 /* display-list builders: first argument is the write cursor (InvokedFromSelectCursor), returned advanced */
 void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i, int j);
@@ -127,24 +127,24 @@ void *func_001F7B98(void *list, int a, u8 *b, int c, int d, int e, int f);
 void *func_001F4350(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 void *func_001F4388(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 int func_00203108(MenuCmd *m);
-int func_00205DB8(int a);
+int TOGetTableKind(int a);
 void TODapsString(char *s);
 void func_0021A7C0(float f);
 
 float func_00201BE0(int a, int b);
-void func_00205A10(int i, int x, int y, int w, int h);
-void func_002096F0(int i, int x, int y, int w, int h);
+void TOSetMessageArea(int i, int x, int y, int w, int h);
+void TOSetWindowRect(int i, int x, int y, int w, int h);
 int TOGetInternationalBaseDicType(void);
 void TOSetEnvMovieMessage(void);
 u16 *func_0020FA18(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag);
-void func_00210358(BattleMenuWindow *o);
-int func_002130C0(BattleMenuWindow *o);
-void func_00216FA0(int i);
+void TOBtlSetTargetCallback(BattleMenuWindow *o);
+int TOWaitBtlWinStart(BattleMenuWindow *o);
+void TOBtlInitSimpleHelpMes(int i);
 void func_001F3028(u8 *s, int b, int c);
-int func_00207EE0(int a);
+int TOIsMessageStatus3Pressed(int a);
 
 int func_00212EB0(BattleMenuWindow *window);
-int func_002109C0(BattleMenuWindow *o);
+int TOWaitBtlWinMain(BattleMenuWindow *o);
 
 extern int D_006672D0;
 
@@ -178,27 +178,27 @@ extern int D_006672D0;
 
 u8 *TOSkipCode(u8 *s);
 int TOGetGroup(u8 c);
-int func_001EF940(void);
+int TOOpenPktbuff(void);
 void func_0020E5B0(int a, int b, int c);
-MenuScene *func_0020EE38(int a, int idx);
+MenuScene *TkMenuIsStartScene(int a, int idx);
 MenuScene *TkMenuIsTermScene(int a, int idx);
 u16 *func_0020F9D8(u16 *pc, MenuTrack *a, int op, int flag);
 int Native_710e_ReelFirstSetByte(void);
-void *func_001F4178(void *list, void *a, int b, int c);
+void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 void func_001F5538(int a, int b, int c, int d);
 void func_001F5580(int a, int b, int c, int d);
 int TOControlWindow(int i);
 extern u8 D_00324978[];
 
 void *TOAddPktMenuIconRGBA(void *list, int a, int b, u8 c, u8 d, u8 e, u8 f, u8 g);
-void *func_001F4260(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
+void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
 void *func_001F5918(void *list, u8 *s, int b, int c, int d, int e, int f, int g, int h);
 void func_001F5790(u8 *a, int b, int c);
-void *func_001F5FF0(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
+void *TOAdpStrFontM(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 void TOMkpEasyStrFontM(char *a, int b, int c);
 void *TOAdpFontM_ASCII(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 void func_001F60B0(char *a, int b, int c);
-void *func_001F6628(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
+void *TODrawFont3d80String(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 void func_001F64A0(char *a, int b, int c);
 void *func_001F6B18(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 void func_001F6990(char *a, int b, int c);
@@ -211,7 +211,7 @@ void func_001F64F8(char *a, int b, int c, int d);
 void func_001F6558(char *a, int b, int c, int d, int e);
 void func_001F69E8(char *a, int b, int c, int d);
 void func_001F6A48(char *a, int b, int c, int d, int e);
-void func_001FE298(int a, int b, int c, int d, int e, int f, int g);
+void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
 void func_001F38A0(void *a, int b, int c, int d, int e, int f, int g, int h);
 void func_001F58A8(u8 *a, int b, int c, int d, int e, int f, int g, int h);
 void func_001F5DC8(char *a, int b, int c, int d, int e, int f, int g, int h);
@@ -220,12 +220,12 @@ void func_001F6AA8(char *a, int b, int c, int d, int e, int f, int g, int h);
 void func_001F3A00(int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 
 extern u8 *D_0066B584;
-u8 *func_001AF320(void);
+u8 *MsBattleGetFontAddress(void);
 
 #endif
 
-int func_001CF458(int a, int b, int c, int d);
-int func_001D1FA8(int a, int b, int c);
+int MsSetChrEffect8(int a, int b, int c, int d);
+int MsComBufAdd(int a, int b, int c);
 int func_001CFA38(int id, int v);
 int MsCheckStartEffect(int id, int v);
 extern char D_0056FE48[];
@@ -233,12 +233,12 @@ int func_002EF240(char *fmt, ...);
 float MsGetChrCamWidth(int id);
 extern const WindowCallbacks D_00323710[13];
 extern u8 D_006926D8[];
-void func_0020DD38(void);
+void TOSeqClearSlots(void);
 void TOSeqInitParam(void);
 int TOControlMessage(int i);
 
 u16 *TOGetSaveWindow(int a, int b, s32 *out);
-void func_0020DC20(int a);
+void TOSeqInitScene(int a);
 
 /* No stdarg.h with this compiler: the register save area of a0..t3 ends where the stack arguments begin, so the
    first variadic argument lives 7 slots below __builtin_next_arg(). */
@@ -246,7 +246,7 @@ void func_0020DC20(int a);
 int func_002F46B0(char *buf, char *fmt, char *ap);
 
 int TOSeqGetSceneStatus(int i, const char *name);
-int func_0020DCC0(int i, const char *name);
+int TOSeqHasScene(int i, const char *name);
 
 /* Same packet writers on an explicit list pointer (builders that take and return the cursor). */
 #define GIFP_AD(p, data, reg) \
@@ -258,12 +258,12 @@ int func_0020DCC0(int i, const char *name);
 #define GIFP_AD_TAG(p, nloop) GIFP_AD(p, 0x1000000000008000UL | (nloop), 0xE)
 extern char D_0056FF90[];
 void *func_001F59F0(void *list, u8 *s, int x, int y, int a, int b, int c, int d, int e);
-void *func_001F66E8(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
+void *TODrawFont3d80Glyph(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 
-void func_00219DA0(int v);
+void TOBtlSetLibraWindowParam(int v);
 void TOBtlDrawChangeSeqAnm0(int a, int b, int c);
 void *func_001F7FC0(void *list, void *p, int a, int b, int c);
-void func_0020E508(const char *s, u8 *d);
+void TONumberFontString(const char *s, u8 *d);
 extern char D_00570090[];
 typedef struct R4Rgb3 {
     s8 c[3];
@@ -352,7 +352,7 @@ s32 _TOInitMessageWaitNormal(MenuCmd *win);
 extern s32 D_003249B4;
 extern s32 D_00690674;
 
-/* Glyph metrics filled by func_0020E468. DEBT(NAME): guessed from use */
+/* Glyph metrics filled by TOFontGlyphSprite. DEBT(NAME): guessed from use */
 typedef struct R4CharInfo {
     s16 h0;
     s16 h2;
@@ -373,7 +373,7 @@ void func_001F0EC0(TextItem *it, R4CharInfo *glyph);
 void func_001F11E0(TextItem *it, R4CharInfo *glyph);
 void func_001F1630(TextItem *it, R4CharInfo *glyph);
 
-int func_0020E468(u8 *s, R4CharInfo *out);
+int TOFontGlyphSprite(u8 *s, R4CharInfo *out);
 
 extern CtbSlideSteps D_00570D08, D_00570D10;
 
@@ -400,10 +400,10 @@ typedef struct BattleDamageGlyph {
 
 extern BattleDamageGlyph D_00692050[64];
 extern s16 D_00692450;
-void func_00207648(int a, void *out, int c);
+void TOValueToMesFontL(int a, void *out, int c);
 
-int func_001CF4B0(int id, int b, int c);
-int func_001CF558(int id, int b, int c);
-float func_001B6AD0(int id, float a);
+int MsSetOwnerEffect7(int id, int b, int c);
+int MsSetOwnerEffect8(int id, int b, int c);
+float MsGetChrTargetDir(int id, float a);
 float MsNearRag(float a, float b);
 int func_001B6E48(int id, float *out);

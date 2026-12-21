@@ -140,16 +140,16 @@ void func_00256558(WorkEnt2 *r)
 
 void func_002565C8(void)
 {
-    D_006A3900[0] = func_002B3888(0x200);
-    D_006A3900[1] = func_002B3888(0x200);
+    D_006A3900[0] = op_spr_alloc(0x200);
+    D_006A3900[1] = op_spr_alloc(0x200);
 }
 
 void func_00256608(void)
 {
     while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
     }
-    func_002B39C0(0x200);
-    func_002B39C0(0x200);
+    op_spr_free(0x200);
+    op_spr_free(0x200);
 }
 
 void func_00256650(s64 a, s64 b)
@@ -447,7 +447,7 @@ void func_00257108(u8 *text, int b, int c)
     if (lpamng->f11569 != 0x80) {
         D_006A3BCC = func_001F4350(start + 0x10, 7, text, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
     } else {
-        D_006A3BCC = func_001F4178(start + 0x10, text, b, c);
+        D_006A3BCC = TOAddPktBaseMesFontPlain(start + 0x10, text, b, c);
     }
     func_002B2A80(start, (D_006A3BCC - start) >> 4, 1, 0);
 }
@@ -503,7 +503,7 @@ void func_00257288(u8 *fallback) {
 void func_00257490(u8 *text, int b, int c, int d)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F4260(start + 0x10, text, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
+    u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, text, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
 
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
@@ -530,7 +530,7 @@ void func_002575A0(u8 *a, int b, int c)
 void func_00257630(u8 *a, int b, int c)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F4260(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+    u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 
     D_006A3BCC = end;
     func_002B2A28((OpChain10 *)start, (end - start) >> 4, 1, 0);
@@ -539,7 +539,7 @@ void func_00257630(u8 *a, int b, int c)
 void func_002576B8(int a, int b, int c, int d)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F50F8(start + 0x10, a, b, c, d);
+    u8 *end = TOAdpMenuIconItemAbmap(start + 0x10, a, b, c, d);
 
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
@@ -601,24 +601,24 @@ void func_00257958(int parameterId, int nodeIndex)
     abmap_cheng_panel(parameterId, nodeIndex);
 }
 
-void func_00257960(int a, int b)
+void abmap_get_panel(int a, int b)
 {
     SndSepPlaySimple(0x80000050);
-    func_00261728(a, b);
+    AbmapGetNodePanel(a, b);
 }
 
-void func_002579A0(int ch, int i)
+void abmap_lost_panel(int ch, int i)
 {
     lpamng->ents[i].flags &= ~(1 << ch);
 }
 
-void func_002579D0(int player, int nodeIndex)
+void abmap_set_chr_pos(int player, int nodeIndex)
 {
-    func_00261C40(player, nodeIndex);
+    AbmapStartWarp(player, nodeIndex);
     lpamng->labelLayoutDirty = 1;
 }
 
-int func_00257A08(int ch)
+int abmap_chr_node(int ch)
 {
     if (MsGetSavePlyJoined(ch) == 0) {
         return -1;
@@ -636,7 +636,7 @@ void abmap_snd_chg_panel1(void) {
 
 u16 TOMenuGetControlPad2(void);
 
-void func_00257A78(int a, AbmPad *p)
+void AbmapReadPad(int a, AbmPad *p)
 {
     int i;
     u16 bit;
@@ -645,7 +645,7 @@ void func_00257A78(int a, AbmPad *p)
 
     p->held = TOMenuGetControlPad2();
     if (a == 0) {
-        int raw = func_00220468(0, 0, 3, -1) + 0x80;
+        int raw = TOMenuGetControlPadAnalogHist(0, 0, 3, -1) + 0x80;
         s8 v = raw;
         if (v < -0x40) {
             p->held |= 0x1000;
@@ -698,7 +698,7 @@ WorkEnt2 *func_00257BE8(WorkEnt2 *p, int id, u16 *out)
     return 0;
 }
 
-void func_00257C68(AbmSphereVisitor fn, AbmSphereRequest *req)
+void AbmapForEachNode(AbmSphereVisitor fn, AbmSphereRequest *req)
 {
     WorkEnt *e;
     int n;
@@ -713,7 +713,7 @@ void func_00257C68(AbmSphereVisitor fn, AbmSphereRequest *req)
     }
 }
 
-void func_00257D00(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req)
+void AbmapForNodeAndLinked(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req)
 {
     u16 e;
     WorkEnt2 *h;
@@ -766,7 +766,7 @@ int func_00257E60(WorkEnt *e, AbmSphereRequest *req)
     return req->result;
 }
 
-int func_00257F20(int ch, int idx, int id)
+int AbmapItemEffectAtNode(int ch, int idx, int id)
 {
     AbmSphereRequest req;
     u8 *out;
@@ -781,7 +781,7 @@ int func_00257F20(int ch, int idx, int id)
     return func_00257E60(&lpamng->ents[idx], &req);
 }
 
-int func_00257FB0(int ch, int idx, int id)
+int AbmapItemUsableAt(int ch, int idx, int id)
 {
     AbmSphereRequest req;
     u8 *out;
@@ -795,15 +795,15 @@ int func_00257FB0(int ch, int idx, int id)
     req.tbl = func_00257E18(id, &out);
     if (req.tbl != 0) {
         if (req.tbl->range == 0x20) {
-            func_00257C68(func_00257E60, &req);
+            AbmapForEachNode(func_00257E60, &req);
         } else {
-            func_00257D00(idx, func_00257E60, &req);
+            AbmapForNodeAndLinked(idx, func_00257E60, &req);
         }
     }
     return req.result;
 }
 
-int func_00258060(WorkEnt *e, AbmSphereRequest *req)
+int AbmapItemApplyNode(WorkEnt *e, AbmSphereRequest *req)
 {
     if (func_00257E60(e, req) != 0) {
         e->selectionFlags |= req->mask;
@@ -812,7 +812,7 @@ int func_00258060(WorkEnt *e, AbmSphereRequest *req)
     return 0;
 }
 
-int func_002580B0(int ch, int idx, int id, u8 mask)
+int AbmapItemApplyAt(int ch, int idx, int id, u8 mask)
 {
     AbmSphereRequest req;
     u8 *out;
@@ -824,9 +824,9 @@ int func_002580B0(int ch, int idx, int id, u8 mask)
     req.tbl = func_00257E18(id, &out);
     if (req.tbl != 0) {
         if (req.tbl->range == 0x20) {
-            func_00257C68(func_00258060, &req);
+            AbmapForEachNode(AbmapItemApplyNode, &req);
         } else {
-            func_00257D00(idx, func_00258060, &req);
+            AbmapForNodeAndLinked(idx, AbmapItemApplyNode, &req);
         }
     }
     return req.result;

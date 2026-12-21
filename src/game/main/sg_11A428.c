@@ -16,7 +16,7 @@ void func_0011A438(const char *s)
     D_00307F08 = (s32)func_0011D640(s); /* DEBT(TYPE): D_00307F08 holds a char * */
 }
 
-s8 func_0011A460(void)
+s8 Sg_GetViewerMode(void)
 {
     return D_00580820;
 }
@@ -26,14 +26,14 @@ s32 Sg_GetUserName(void)
     return D_00307F08;
 }
 
-char *func_0011A480(void)
+char *Sg_GetUserName2(void)
 {
-    return func_0011A460() ? D_00569AD0 : (char *)D_00307F08; /* DEBT(TYPE): D_00307F08 is declared s32 but holds a string pointer */
+    return Sg_GetViewerMode() ? D_00569AD0 : (char *)D_00307F08; /* DEBT(TYPE): D_00307F08 is declared s32 but holds a string pointer */
 }
 
 void SgStrdupD(int argc, char **argv)
 {
-    ((int (*)(s32))func_00116000)(0); /* DEBT(CAST): caller expects int return */
+    ((int (*)(s32))Sg_SetLRButtonMode)(0); /* DEBT(CAST): caller expects int return */
     D_00580822 = -1;
     D_00580821 = 0;
     D_00580820 = 0;

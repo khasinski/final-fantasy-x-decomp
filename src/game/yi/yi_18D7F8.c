@@ -9,16 +9,16 @@ int func_0018D7F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n2 = AtelPopStackInteger(a, ctx);
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019BF20(n0, n1, n2);
+    Yn_MapPartSet24(n0, n1, n2);
     return 1;
 }
 
 int func_0018D870(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019BF98(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGet24(AtelPopStackInteger(a, ctx));
 }
 
 int func_0018D898(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C000(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGet28(AtelPopStackInteger(a, ctx));
 }
 
 int Native_8019_MapPartSetSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -27,20 +27,20 @@ int Native_8019_MapPartSetSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n2 = AtelPopStackInteger(a, ctx);
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C068(n0, n1, n2);
+    Yn_MapPartSetSize(n0, n1, n2);
     return 1;
 }
 
 int Native_801a_MapPartGetWidth(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C0E0(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGetWidth(AtelPopStackInteger(a, ctx));
 }
 
 int Native_801b_MapPartGetHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C148(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartGetHeight(AtelPopStackInteger(a, ctx));
 }
 
 int Native_801c_MapPartAnimCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C280(AtelPopStackInteger(a, ctx));
+    return Yn_MapPartAnimeGetCount(AtelPopStackInteger(a, ctx));
 }
 
 int Native_801d_MapPartSetFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -48,27 +48,27 @@ int Native_801d_MapPartSetFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C2E8(n0, n1);
+    Yn_MapPartAnimeSetFrame(n0, n1);
     return 1;
 }
 
 int func_0018DA10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C350(AtelPopStackInteger(a, ctx));
+    Yn_MapPartAnimeFlag0On(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
 int func_0018DA38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C3B8(AtelPopStackInteger(a, ctx));
+    Yn_MapPartAnimeFlag0Off(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
 int Native_8020_MapPartAnimOn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C428(AtelPopStackInteger(a, ctx));
+    Yn_MapPartAnimeOn(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
 int Native_8021_MapPartAnimOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C490(AtelPopStackInteger(a, ctx));
+    Yn_MapPartAnimeOff(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
@@ -77,7 +77,7 @@ int Native_8022_MapPartAnimMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     n1 = AtelPopStackInteger(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C500(n0, n1);
+    Yn_MapPartAnimeSetMode(n0, n1);
     return 1;
 }
 
@@ -86,7 +86,7 @@ int Native_8023_BgSetScrOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     f1 = AtelPopStackFloat(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
-    func_0019C580(f0, f1);
+    Yn_PreBgSetScrOffset(f0, f1);
     return 1;
 }
 
@@ -95,5 +95,5 @@ float func_0018DB70(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float func_0018DB90(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C5F8();
+    return Yn_SceneGetBC();
 }

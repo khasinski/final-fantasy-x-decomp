@@ -5,15 +5,15 @@
 #include "ffx/movie_work.h"
 #include "ffx/tex_anim.h"
 
-void func_00161A20(int a0, int a1, int a2, int a3);
+void tex_anim_no_set_new(int a0, int a1, int a2, int a3);
 
 void tex_anim_pos_set(int a, int channel, int value) {
     switch (D_0078D898[a].version) {
     case 0:
-        func_00162500(a, channel, value);
+        tex_anim_pos_set_old(a, channel, value);
         break;
     case 1:
-        func_00161968(a, channel, value);
+        TexAnim_ResetPos(a, channel, value);
         break;
     }
 }
@@ -21,10 +21,10 @@ void tex_anim_pos_set(int a, int channel, int value) {
 void tex_anim_no_set(int a, int b, int c) {
     switch (D_0078D898[a].version) {
     case 0:
-        func_001625B0(a, b, c & 0xFF);
+        tex_anim_no_set_old(a, b, c & 0xFF);
         break;
     case 1:
-        func_00161A20(a, b, c & 0xFF, (c >> 8) & 0xFF);
+        tex_anim_no_set_new(a, b, c & 0xFF, (c >> 8) & 0xFF);
         break;
     }
 }
@@ -66,7 +66,7 @@ void *chr_texanim_draw(int index, void *packet, int unused)
 }
 
 /* Keep -fno-strict-aliasing for the original ordering of pointer/word stores. */
-void func_001608D0(void) {
+void chr_texanim_init(void) {
     int i, j;
 
     for (i = 0; i < 64; i++) {
@@ -95,7 +95,7 @@ void func_001609A8(s32 x, s32 y, char *str) {
 }
 
 void func_0015A568(u8 *out, int ch);
-void func_0015BBF8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
+void IpuBuildUploadChain(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
 void func_0015C068(s32 a0);
 
 void func_001609B0(s32 x, s32 y, s32 c, s32 a3, s32 a4)
@@ -110,13 +110,13 @@ void func_001609B0(s32 x, s32 y, s32 c, s32 a3, s32 a4)
         ((void (*)(s32 *))Sg_GetDBuffDC)(&idx);
         idx &= 1;
         func_0015A568((u8 *)a3, c);
-        func_0015BBF8(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);
+        IpuBuildUploadChain(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);
         func_0015C068(p2);
         func_002DA610(0, 0);
     } else {
         for (idx = 0; idx < 2; idx++) {
             func_0015A568((u8 *)a3, c);
-            func_0015BBF8(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);
+            IpuBuildUploadChain(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);
             func_0015C068(p2);
             func_002DA610(0, 0);
         }
@@ -158,7 +158,7 @@ int func_00160C30(void) {
     return 0x60000;
 }
 
-void func_00160C38(int a0, int a1, int a2) {
+void TexAnim_StartNew(int a0, int a1, int a2) {
     TexAnimSlot *r = &D_0078D898[a0];
 
     if (r->header != 0) {
@@ -181,7 +181,7 @@ void tex_anim_timer(int i, int v) {
     D_0078D898[i].speed = v;
 }
 
-void func_00160CB8(ChrParamSub *sub, int idx)
+void chr_texanim_memory_move_new(ChrParamSub *sub, int idx)
 {
     TexAnimBindings *w;
     int i = 0;
@@ -197,7 +197,7 @@ void func_00160CB8(ChrParamSub *sub, int idx)
 }
 
 extern char D_0056B960[];
-void func_00161968(int a0, int a1, int a2);
+void TexAnim_ResetPos(int a0, int a1, int a2);
 
 typedef struct {
     u8 b00;
@@ -213,7 +213,7 @@ typedef struct {
     u8 pad08[0x110 - 8];
 } TaDataEntNew;
 
-void func_00160D30(int idx, Chr *owner, ChrParamSub *sub)
+void chr_texanim_set_new(int idx, Chr *owner, ChrParamSub *sub)
 {
     TaFileHdrNew *hdr = (TaFileHdrNew *)D_0078D898[idx].header;
     TexAnimWorkNew *w;
@@ -251,21 +251,21 @@ void func_00160D30(int idx, Chr *owner, ChrParamSub *sub)
         if (w->map.b[i] != -1) {
             switch (w->map.b[i]) {
             case 0:
-                func_00160C38(idx, i, 2);
-                func_00161968(idx, i, 0);
+                TexAnim_StartNew(idx, i, 2);
+                TexAnim_ResetPos(idx, i, 0);
                 break;
             case 4:
-                func_00160C38(idx, i, 0);
-                func_00161968(idx, i, 0);
+                TexAnim_StartNew(idx, i, 0);
+                TexAnim_ResetPos(idx, i, 0);
                 break;
             case 1:
             case 3:
-                func_00160C38(idx, i, 1);
-                func_00161968(idx, i, 1);
+                TexAnim_StartNew(idx, i, 1);
+                TexAnim_ResetPos(idx, i, 1);
                 break;
             case 2:
-                func_00160C38(idx, i, 3);
-                func_00161968(idx, i, 0);
+                TexAnim_StartNew(idx, i, 3);
+                TexAnim_ResetPos(idx, i, 0);
                 {
                     register int mv __asm__("$8") = w->map.b[i]; /* DEBT(REG): test the reloaded map entry in t0 after channel setup. */
                     if (mv != -1) {

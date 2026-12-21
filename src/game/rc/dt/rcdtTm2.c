@@ -6,14 +6,14 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-Tim2Img *func_0019F190(void) {
+Tim2Img *rcdtTm2New(void) {
     Tim2Img *p = _rcAlloc(sizeof(Tim2Img), D_0056DDB8, 27);
 
     rcdtTm2Init(p);
     return p;
 }
 
-void func_0019F1D0(Tim2Img *p) {
+void rcdtTm2Delete(Tim2Img *p) {
     rcdtTm2Fini(p);
     func_0018FC10(p);
 }
@@ -33,7 +33,7 @@ void rcdtTm2Fini(Tim2Img *o) {
     }
 }
 
-int func_0019F258(Tim2Img *t, char *file, int swizzle) {
+int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
     W3Pair *blk;
     W3Reader *rd;
     Tim2Pic *pic = &t->pic;
@@ -52,11 +52,11 @@ int func_0019F258(Tim2Img *t, char *file, int swizzle) {
         return 0;
     }
     rcdtTm2Fini(t);
-    rd = func_0019D648();
+    rd = rcdtParseNew();
     rcdtParseSet(rd, blk);
     func_0019DE78(rd, &t->fileHdr, sizeof(t->fileHdr));
     func_0019DE78(rd, pic, sizeof(*pic));
-    t->texType = func_0019FB60(pic);
+    t->texType = rcdtTm2GetPsm(pic);
     w = pic->width;
     h = pic->height;
     switch (pic->imageType) {
@@ -79,7 +79,7 @@ int func_0019F258(Tim2Img *t, char *file, int swizzle) {
     t->clut = _rcAlloc(pic->clutSize, D_0056DDB8, 99);
     func_0019DE78(rd, t->clut, pic->clutSize);
     if (swizzle != 0) {
-        rcefMainInit(t->clut);
+        rcdtTm2ClutAlphaToPs2(t->clut);
     }
     if (rd != 0) {
         func_0019D688(rd);
@@ -90,12 +90,12 @@ int func_0019F258(Tim2Img *t, char *file, int swizzle) {
     return 1;
 }
 
-int func_0019F460(Tim2Img *o, char *file) {
-    return func_0019F258(o, file, 1);
+int rcdtTm2Load(Tim2Img *o, char *file) {
+    return rcdtTm2LoadEx(o, file, 1);
 }
 
 int func_0019F480(Tim2Img *o, char *file) {
-    return func_0019F258(o, file, 0);
+    return rcdtTm2LoadEx(o, file, 0);
 }
 
 /* sends the whole image to GS memory at bp */
@@ -117,7 +117,7 @@ void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int d
     u8 *buf;
 
     buf = _rcCalloc(1, bw8 * bh2, D_0056DDB8, 162);
-    func_0019F658(t, buf, x, y, w, h);
+    rcdtTm2CopyRect(t, buf, x, y, w, h);
     sceGsSetDefLoadImage(li, bp, bw, t->texType, dx, dy, bw8, bh2);
     FlushCache(0);
     func_002DAC50(li, buf);
@@ -125,7 +125,7 @@ void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int d
     func_0018FC10(buf);
 }
 
-void func_0019F658(Tim2Img *t, u8 *dst, int x, int y, int w, int h) {
+void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h) {
     Tim2Pic *pic = &t->pic;
     int bw8 = (w + 7) & ~7;
     u8 *src = (u8 *)t->image + (y * pic->width + x);
@@ -163,7 +163,7 @@ void func_0019F6F8(Tim2Img *t, int bp) {
     }
 }
 
-void func_0019F880(Tim2Img *t, int *px, int *py, int *pw, int *ph)
+void rcdtTm2KeyBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
 {
     int tbl[256];
     u32 *clut = t->clut;
@@ -219,7 +219,7 @@ void func_0019F880(Tim2Img *t, int *px, int *py, int *pw, int *ph)
     }
 }
 
-void func_0019F9E8(Tim2Img *t, int *px, int *py, int *pw, int *ph)
+void rcdtTm2OpaqueBounds(Tim2Img *t, int *px, int *py, int *pw, int *ph)
 {
     int tbl[256];
     u32 *clut = t->clut;
@@ -282,7 +282,7 @@ void func_0019F9E8(Tim2Img *t, int *px, int *py, int *pw, int *ph)
     *ph = sh;
 }
 
-int func_0019FB60(Tim2Pic *o) {
+int rcdtTm2GetPsm(Tim2Pic *o) {
     int v = 0;
 
     if (o->imageType != 0) {
@@ -291,7 +291,7 @@ int func_0019FB60(Tim2Pic *o) {
     return v;
 }
 
-void rcefMainInit(void *clut) {
+void rcdtTm2ClutAlphaToPs2(void *clut) {
     s32 temp_2;
     s32 i;
     u32 temp_2_2;

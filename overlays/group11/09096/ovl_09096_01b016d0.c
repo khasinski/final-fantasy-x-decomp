@@ -20,7 +20,7 @@ void func_01B016D0(void)
     void *s0 = func_01B01BA0(0);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    func_002A7308(D_01B05540, s0, 1, 0);
+    op_mdc_all_make_delhide(D_01B05540, s0, 1, 0);
 }
 
 void func_01B01730(void)

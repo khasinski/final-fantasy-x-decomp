@@ -16,7 +16,7 @@ extern float eff_sin_t[];
 #define EFF_SIN(a) eff_sin_t[((u32)(a) >> 4) & 0xFFF]
 #define EFF_COS(a) eff_sin_t[((u32)((a) + 0x4000) >> 4) & 0xFFF]
 
-void func_0026BDE0(void *dst, u32 rot) {
+void pppGetRotMatrixX(void *dst, u32 rot) {
     float (*m)[4] = dst;
     float cosine;
     float sine;
@@ -32,7 +32,7 @@ void func_0026BDE0(void *dst, u32 rot) {
     m[2][1] = -sine;
 }
 
-void func_0026BE48(void *dst, u32 rot) {
+void pppGetRotMatrixY(void *dst, u32 rot) {
     float (*m)[4] = dst;
     float cosine;
     float sine = EFF_SIN(rot);
@@ -47,7 +47,7 @@ void func_0026BE48(void *dst, u32 rot) {
     m[3][3] = 1.0f;
 }
 
-void func_0026BEB0(void *dst, u32 rot) {
+void pppGetRotMatrixZ(void *dst, u32 rot) {
     float (*m)[4] = dst;
     float cosine;
     float sine;
@@ -75,65 +75,65 @@ void pppGetRotMatrixXYZ(void *dst, s32 *angles)
 {
     RotationMatrices m;
 
-    func_0026BEB0(m.first, angles[2]);
-    func_0026BE48(m.second, angles[1]);
+    pppGetRotMatrixZ(m.first, angles[2]);
+    pppGetRotMatrixY(m.second, angles[1]);
     VU0_ABM_MUL_MATRIX(m.combined, m.first, m.second);
-    func_0026BDE0(m.third, angles[0]);
+    pppGetRotMatrixX(m.third, angles[0]);
     VU0_ABM_MUL_MATRIX(dst, m.combined, m.third);
 }
 
-void func_0026C068(void *dst, s32 *angles)
+void pppGetRotMatrixXZY(void *dst, s32 *angles)
 {
     RotationMatrices m;
 
-    func_0026BE48(m.first, angles[1]);
-    func_0026BEB0(m.second, angles[2]);
+    pppGetRotMatrixY(m.first, angles[1]);
+    pppGetRotMatrixZ(m.second, angles[2]);
     VU0_ABM_MUL_MATRIX(m.combined, m.first, m.second);
-    func_0026BDE0(m.third, angles[0]);
+    pppGetRotMatrixX(m.third, angles[0]);
     VU0_ABM_MUL_MATRIX(dst, m.combined, m.third);
 }
 
-void func_0026C1B8(void *dst, s32 *angles)
+void pppGetRotMatrixYZX(void *dst, s32 *angles)
 {
     RotationMatrices m;
 
-    func_0026BDE0(m.first, angles[0]);
-    func_0026BEB0(m.second, angles[2]);
+    pppGetRotMatrixX(m.first, angles[0]);
+    pppGetRotMatrixZ(m.second, angles[2]);
     VU0_ABM_MUL_MATRIX(m.combined, m.first, m.second);
-    func_0026BE48(m.third, angles[1]);
+    pppGetRotMatrixY(m.third, angles[1]);
     VU0_ABM_MUL_MATRIX(dst, m.combined, m.third);
 }
 
-void func_0026C308(void *dst, s32 *angles)
+void pppGetRotMatrixYXZ(void *dst, s32 *angles)
 {
     RotationMatrices m;
 
-    func_0026BEB0(m.first, angles[2]);
-    func_0026BDE0(m.second, angles[0]);
+    pppGetRotMatrixZ(m.first, angles[2]);
+    pppGetRotMatrixX(m.second, angles[0]);
     VU0_ABM_MUL_MATRIX(m.combined, m.first, m.second);
-    func_0026BE48(m.third, angles[1]);
+    pppGetRotMatrixY(m.third, angles[1]);
     VU0_ABM_MUL_MATRIX(dst, m.combined, m.third);
 }
 
-void func_0026C458(void *dst, s32 *angles)
+void pppGetRotMatrixZXY(void *dst, s32 *angles)
 {
     RotationMatrices m;
 
-    func_0026BE48(m.first, angles[1]);
-    func_0026BDE0(m.second, angles[0]);
+    pppGetRotMatrixY(m.first, angles[1]);
+    pppGetRotMatrixX(m.second, angles[0]);
     VU0_ABM_MUL_MATRIX(m.combined, m.first, m.second);
-    func_0026BEB0(m.third, angles[2]);
+    pppGetRotMatrixZ(m.third, angles[2]);
     VU0_ABM_MUL_MATRIX(dst, m.combined, m.third);
 }
 
-void func_0026C5A8(void *dst, s32 *angles)
+void pppGetRotMatrixZYX(void *dst, s32 *angles)
 {
     RotationMatrices m;
 
-    func_0026BDE0(m.first, angles[0]);
-    func_0026BE48(m.second, angles[1]);
+    pppGetRotMatrixX(m.first, angles[0]);
+    pppGetRotMatrixY(m.second, angles[1]);
     VU0_ABM_MUL_MATRIX(m.combined, m.first, m.second);
-    func_0026BEB0(m.third, angles[2]);
+    pppGetRotMatrixZ(m.third, angles[2]);
     VU0_ABM_MUL_MATRIX(dst, m.combined, m.third);
 }
 
@@ -187,29 +187,29 @@ void func_0026C6F8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     applyScriptTransform(o, ctx, pppGetRotMatrixXYZ);
 }
 
-void func_0026C7A0(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixXZY(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
-    applyScriptTransform(o, ctx, func_0026C068);
+    applyScriptTransform(o, ctx, pppGetRotMatrixXZY);
 }
 
-void func_0026C848(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixYXZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
-    applyScriptTransform(o, ctx, func_0026C308);
+    applyScriptTransform(o, ctx, pppGetRotMatrixYXZ);
 }
 
-void func_0026C8F0(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixYZX(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
-    applyScriptTransform(o, ctx, func_0026C1B8);
+    applyScriptTransform(o, ctx, pppGetRotMatrixYZX);
 }
 
-void func_0026C998(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixZXY(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
-    applyScriptTransform(o, ctx, func_0026C458);
+    applyScriptTransform(o, ctx, pppGetRotMatrixZXY);
 }
 
-void func_0026CA40(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixZYX(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
-    applyScriptTransform(o, ctx, func_0026C5A8);
+    applyScriptTransform(o, ctx, pppGetRotMatrixZYX);
 }
 
 void func_0026CAE8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)

@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/atel_actor_table.h"
 
-s32 func_00111B50(Chr *chr)
+s32 Ch_MotionGetFrame(Chr *chr)
 {
     return chr->w74C;
 }
@@ -22,7 +22,7 @@ static __inline__ float wrapMotionAngle(float radians)
     return radians;
 }
 
-void func_00111B58(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
+void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
 {
     s16 *base;
     s16 *f1;
@@ -214,7 +214,7 @@ void func_00112100(Chr *chr, int mode)
     }
 }
 
-void func_001121C8(Chr *chr)
+void SG_RewindChannels(Chr *chr)
 {
     ChrUpdateLink *link;
 
@@ -406,12 +406,12 @@ void Ch_MotionCalcHokan(Chr *chr, int n)
     }
 }
 
-void func_001127E0(Chr *chr, int v)
+void Ch_MotionSetLoop(Chr *chr, int v)
 {
     chr->vm.h1A = v;
 }
 
-s16 func_001127E8(Chr *chr)
+s16 Ch_MotionGetLoop(Chr *chr)
 {
     return chr->vm.h18;
 }
@@ -475,7 +475,7 @@ void Ch_MotionApply(Chr *chr)
     }
     diff = frame - chr->w7E8;
     if (diff < 0) {
-        func_001121C8(chr);
+        SG_RewindChannels(chr);
         diff = frame - 1;
     }
     if (chr->w7E8 < frame) {
@@ -518,7 +518,7 @@ void Ch_MotionApply(Chr *chr)
 
 void Ch_MotionSetupFcurve(Chr *chr, void *arg);
 
-s32 func_00112A70(Chr *chr, void *arg, s32 id, s32 x, s32 y)
+s32 Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y)
 {
     ChrVm *vm = &chr->vm;
 
@@ -622,7 +622,7 @@ void func_00112F08(int a)
     Sg_SetKeepFps(a);
 }
 
-s32 func_00112F10(Chr *chr, s32 v)
+s32 Ch_SetKeepFps(Chr *chr, s32 v)
 {
     s32 old = FLAGS_BIT(chr, 20);
 
@@ -630,17 +630,17 @@ s32 func_00112F10(Chr *chr, s32 v)
     return old;
 }
 
-s32 func_00112F40(Chr *chr)
+s32 Ch_GetKeepFps(Chr *chr)
 {
     return FLAGS_BIT(chr, 20);
 }
 
-void func_00112F58(s32 v)
+void Ch_MotionSetHalf(s32 v)
 {
     D_003038B8 = v;
 }
 
-s32 func_00112F68(void)
+s32 Ch_MotionGetHalf(void)
 {
     return D_003038B8;
 }
@@ -687,7 +687,7 @@ void func_00112F78(Chr *chr, s32 apply)
         while (n < 0) {
             n += chr->motionClip->frameCount;
         }
-        func_00111B58(chr, chr->motionClip->samples, chr->w74C, n);
+        SG_ApplyRawClip(chr, chr->motionClip->samples, chr->w74C, n);
     } else if (chr->vm.pc != 0) {
         step = (chr->h760 * chr->h75C) >> 8;
             step = step * chr->w7EC / 0x1E00;

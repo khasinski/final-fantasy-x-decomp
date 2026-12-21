@@ -39,7 +39,7 @@ void AtelRegistCallbackQue2(int i, AtelQueueCallback fn, char *name) {
     }
 }
 
-void func_00135C80(int i, AtelQueueCallback fn) {
+void AtelRegistCallbackQue(int i, AtelQueueCallback fn) {
     AtelRegistCallbackQue2(i, fn, D_0056A510);
 }
 

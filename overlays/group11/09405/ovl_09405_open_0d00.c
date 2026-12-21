@@ -256,7 +256,7 @@ void func_01B012E8(W3Task *t)
             func_001A2B80(target, 73);
             func_001A33F8(target, 0);
         }
-        func_001072F8(chr, 281, m0);
+        Ch_ElemGetMatrix(chr, 281, m0);
         func_001A2CC8(m0);
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
         rot[1] = func_001A3200(func_001A31D0(target) + 1.57079637f);

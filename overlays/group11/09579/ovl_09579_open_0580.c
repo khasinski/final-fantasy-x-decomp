@@ -23,7 +23,7 @@ void func_01B00580(W3Task *t)
     float base_ang;
     int i;
 
-    func_001A2698(0x48, 0, 6, 1);
+    rcefSetTargets(0x48, 0, 6, 1);
     max_ang = 0.0f;
     D_01B01AC4 = D_00313CB0.target_count;
     D_01B01AAC = max_ang;

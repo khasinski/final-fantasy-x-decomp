@@ -47,6 +47,6 @@ int Native_504c_ChrMotionSpeedOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 float Native_504d_ChrAllSetThickness(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001109F0(AtelPopStackFloat(a, ctx));
+    Ch_AllSetThicknessEvent(AtelPopStackFloat(a, ctx));
     return 0;
 }

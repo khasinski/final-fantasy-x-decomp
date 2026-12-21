@@ -224,7 +224,7 @@ int func_001BB140(BtlChr *c) {
     return 0;
 }
 
-void *func_001BB190(int id) {
+void *MsGetRamChrName(int id) {
     BtlChr *c = MsGetChr(id);
     if (func_001BB140(c) != 0) {
         func_0014D718(c->params.name, c->params.displayName);
@@ -261,11 +261,11 @@ s32 MsGetRamChrMPmax(int id) {
     return MsGetChr(id)->params.maxMp;
 }
 
-u8 func_001BB2B0(int id) {
+u8 MsGetRamChrCTBmax(int id) {
     return MsGetChr(id)->params.f31D;
 }
 
-int func_001BB2D0(int id) {
+int MsGetRamChrMan(int id) {
     return MsGetChr(id)->params.flags250 & 1;
 }
 

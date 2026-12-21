@@ -21,7 +21,7 @@ static inline void set_channel_value(TexAnimChannel *entry, int value)
     entry->phase = 0;
 }
 
-void func_00161968(int slot, int channel, int value)
+void TexAnim_ResetPos(int slot, int channel, int value)
 {
     TexAnimSlot *r = &D_0078D898[slot];
 
@@ -55,7 +55,7 @@ void func_00161968(int slot, int channel, int value)
     }
 }
 
-void func_00161A20(int a0, int a1, int a2, int a3) {
+void tex_anim_no_set_new(int a0, int a1, int a2, int a3) {
     if (a1 == 4) {
         TexAnimSlot *r = &D_0078D898[a0];
 

@@ -89,7 +89,7 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         return;
     }
     w = SLOT_WORK(TailWork, base, ctx, 0);
-    buf = func_002B3888(sizeof(*buf));
+    buf = op_spr_alloc(sizeof(*buf));
     step = SLOT_WORK(s16, base, ctx, 1)[3] * (1.0f / 16384.0f);
     wk.color.x = (((s16)w->colors.start[0] * ppvMng->scale[0]) >> 19);
     wk.color.y = (((s16)w->colors.start[1] * ppvMng->scale[1]) >> 19);
@@ -210,7 +210,7 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         n--;
     }
 done:
-    func_002B39C0(sizeof(*buf));
+    op_spr_free(sizeof(*buf));
     if (D_006A3BC4 == 0) {
         w->time += ev->tail.rate;
     }

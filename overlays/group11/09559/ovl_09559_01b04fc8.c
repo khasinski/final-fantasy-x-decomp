@@ -6,7 +6,7 @@ void func_01B049B8(void *, void *, float);
 
 void func_01B04FC8(SceneActor *a0) {
     u_long128 m[4];
-    func_0026BE48(m, -a0->rotY - 0x4000);
+    pppGetRotMatrixY(m, -a0->rotY - 0x4000);
     func_01B049B8(a0->mat, m, a0->scale);
     a0->mat[3] = a0->position.quad;
 }

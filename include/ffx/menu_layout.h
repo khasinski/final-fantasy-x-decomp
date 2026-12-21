@@ -32,7 +32,7 @@ void func_001F35D0(int a, int text, int x, int y, int c);
 
 struct MenuCmd;
 s32 func_00202AD8(struct MenuCmd *m);
-void func_00203FC0(struct MenuCmd *m);
+void TOTextScrollTick(struct MenuCmd *m);
 
 int AtelGetHyoukaMenuEnable(void);
 void func_0020CA38(void);
@@ -72,7 +72,7 @@ typedef struct V4Bar {
 } V4Bar;
 extern V4Bar D_006928A8[];
 extern s16 D_00324354;
-int func_001B7028(int id);
+int MsGetChrLimitBarFlag(int id);
 
 void *TODVDFileReadAuto(int group, int id); /* as defined in c_20C700.c */
 extern void *D_0066AF40; /* last block returned by TODVDFileReadAuto */
@@ -112,7 +112,7 @@ extern s32 D_003241C8;
 
 int func_00160C20(void);
 int func_00160C30(void);
-void func_0020C660(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
+void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
 /* GS frame-buffer setup (c_20C700) */
 extern s32 D_0068F424;
 extern s32 D_0068F428;
@@ -137,14 +137,14 @@ void *func_001FE1C8(void *list, int b, int c, int d, int e, int f, u32 g, u32 h)
 
 void TOFuncPadMessageInputValue(int id);
 
-extern V4Rgba4 D_00570A60; /* replacement characters for '-', '.', '/' (func_0020E508) */
+extern V4Rgba4 D_00570A60; /* replacement characters for '-', '.', '/' (TONumberFontString) */
 
 /* c_21D038 initialisers */
 void func_0021D7A0(int a, int b);
-int func_0021D820(void);
+int TOBtlMakeTargetListBit(void);
 void TOBtlMakeTargetGroupBit(void);
 void TOBtlMakeTargetChrStatusBit(void);
-void func_0021DBF0(void);
+void TOBtlMakeTargetCommandBit(void);
 void TOBtlMakeTargetTargetBit(void);
 extern s32 D_003249A4;
 

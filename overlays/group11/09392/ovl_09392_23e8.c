@@ -202,7 +202,7 @@ void func_01B026B0(void)
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    func_002A7308(D_01B09914, (struct Chr *)s0, 1, 0);
+    op_mdc_all_make_delhide(D_01B09914, (struct Chr *)s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
 }

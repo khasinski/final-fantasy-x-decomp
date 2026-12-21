@@ -87,7 +87,7 @@ void func_01B04B80(void)
     group->completed = 0;
     func_01B0A0B8(&D_01B0DBE0, group->source);
     func_01B066E8();
-    func_00110540(func_01B06578(), 0.0f, 1);
+    Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }
 
 void func_01B04D18(P9Vm *task)

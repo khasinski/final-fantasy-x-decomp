@@ -1,7 +1,7 @@
 /* tu_179 0x1acfd8-0x1af9e8: low; ~Ms (config/tu_map.tsv) */
 #define MsSetCountryName _hdr_MsSetCountryName
-#define func_002D9868 _hdr_func_002D9868
-#define func_002D9880 _hdr_func_002D9880
+#define FFXGetVideoMode _hdr_FFXGetVideoMode
+#define FFXGetAsiaMode _hdr_FFXGetAsiaMode
 #define func_002D97C8 _hdr_func_002D97C8
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
@@ -12,13 +12,13 @@
 #include "ffx/battle_fx_ext.h"
 void MsBtlBridgeBtl2Event(void);
 #undef MsSetCountryName
-#undef func_002D9868
-#undef func_002D9880
+#undef FFXGetVideoMode
+#undef FFXGetAsiaMode
 #undef func_002D97C8
 
 int MsBtlListFieldNum(int a);
-int func_002D9868(void);
-u8 func_002D9880(void);
+int FFXGetVideoMode(void);
+u8 FFXGetAsiaMode(void);
 void func_002D97C8(int a);
 int func_204CC78(void *a, int *b);
 extern u8 D_0056E020[];
@@ -84,7 +84,7 @@ int MsSetCountryName(char *s) {
 
 void MsDebugInfoRead(void) {
     int status;
-    D_00319460 = func_002D9868();
+    D_00319460 = FFXGetVideoMode();
     if (FFXIsDebug() != 0) {
         func_002F0008((char *)D_00319440, (char *)D_0056E020, D_003172D0);
         D_0065FF40 = func_204CC78(D_00319440, &status);
@@ -92,7 +92,7 @@ void MsDebugInfoRead(void) {
             func_002F0008((char *)D_00319440, (char *)D_0056E030, Sg_GetUserName(), D_003172D0);
             D_0065FF40 = func_204CC78(D_00319440, &status);
         }
-        if (func_002D9880() != 0) {
+        if (FFXGetAsiaMode() != 0) {
             func_002D97C8(0);
             MsSetSaveConfigEnglish(1);
         }
@@ -118,10 +118,10 @@ void MsEnvInit(void)
 
 
 extern char D_0056E0B0[], D_0056E0C0[], D_0056E0D0[], D_0056E0D8[], D_0056E0E8[], D_0056E0F8[], D_0056E100[], D_0056E108[];
-extern void func_001DF1C0(void);
-extern void func_001DBB90(void);
+extern void MsSEPtransInit(void);
+extern void MsMenuInitText(void);
 extern void MsNumberInit(void);
-extern void func_001E1AC0(void);
+extern void MsRegMotionInit(void);
 extern void MsImportantInit(void);
 extern void func_001DDA30(void);
 extern void MsBtlGetInit(void);
@@ -143,18 +143,18 @@ void MsBattleInit(void)
     MsInitParamData();
     func_001AFA80();
     func_001B8B20();
-    func_001DF1C0();
-    func_001E0328();
-    func_001DBB90();
+    MsSEPtransInit();
+    MsInitChrAbilityMap();
+    MsMenuInitText();
     MsAtelRegistInit();
     MsNumberInit();
-    func_001CEC58();
-    func_001D9F58(0);
-    func_001E1AC0();
+    MsEtEffectInit();
+    MsBattleSpecialInit(0);
+    MsRegMotionInit();
     MsEventEffectInit();
     MsImportantInit();
     func_001DDA30();
-    func_001CCC30();
+    MsEffectEnvInit();
     MsBtlGetInit();
     MsMemCheckInit();
 
@@ -216,18 +216,18 @@ void MsBattleInit(void)
     GetCD()->readFile(6, D_003172F0.p90, 0, 0);
     GetCD()->f8(0);
 
-    while (func_001AF648(i) != 0) {
+    while (Kernel_LoadTables(i) != 0) {
         i++;
         GetCD()->f8(0);
     }
 
-    func_001DBBE0(7, 0);
-    func_001DBBE0(9, 0);
-    func_001DBBE0(3, 0);
+    MsMenuReadText(7, 0);
+    MsMenuReadText(9, 0);
+    MsMenuReadText(3, 0);
     if (MsGetCheckEnglish() != 0) {
-        func_001DBBE0(0xE, 0);
-        func_001DBBE0(0xF, 0);
-        func_001DBBE0(0x10, 0);
+        MsMenuReadText(0xE, 0);
+        MsMenuReadText(0xF, 0);
+        MsMenuReadText(0x10, 0);
     }
 
     i = 0;
@@ -246,17 +246,17 @@ void MsBattleInit(void)
     D_003172F0.commandQueue.ctbInterval = 1;
     D_003172F0.f1518 = -14.0f;
     D_003172F0.f53 = 0xFF;
-    func_001B3388();
+    MsBtlListInit();
     if (FFXIsDebug() != 0) {
-        func_001BE348();
+        MsSetSaveParty();
         func_20512F0();
     }
     MsBattleExe(-1, 0, 0, 1);
     GetCD()->f8(0);
     MsBtlReadSetScene();
-    func_001AF990();
+    MsBtlScriptRecordShift();
     MsBattleInitAtEvent(0);
-    func_0011AB80(1);
+    Sg_EffectRoutineEnable(1);
     if (D_0065FF40 != 0) {
         MsBattleLabelExe(D_0065FF40, 0, 0);
         if (FFXIsDebug() != 0) {
@@ -268,9 +268,9 @@ void MsBattleInit(void)
     }
     MsMemCheckSum(0x70000);
     if (D_003172F0.f35 != 0) {
-        func_001BCE30();
+        MsDebugFullItem();
         MsDebugFullCommand();
-        func_001BCBA8();
+        MsDebugFullMember();
         MsDebugFullGill();
     }
 }
@@ -279,7 +279,7 @@ void func_001AD9C0(void) {
     MsEtEffectRead();
 }
 
-void func_001AD9C8(int a) {
+void ResetEncountExe(int a) {
     if (a != 0) {
         D_003172F0.f104 = 0;
         D_003172F0.f105 = 0;
@@ -290,11 +290,11 @@ void func_001AD9C8(int a) {
     D_003172F0.f114 = 1.0f;
 }
 
-s8 func_001ADA00(void) {
+s8 MsBattleWater(void) {
     return D_003193EE;
 }
 
-void func_001ADA10(int a, int b) {
+void Enc_ResetWeights(int a, int b) {
     int fld = MsBtlListFieldNum(a);
     int i;
     int j;
@@ -302,7 +302,7 @@ void func_001ADA10(int a, int b) {
     if (fld >= 0) {
         enc = MsBtlListEncount(fld);
         for (i = 0; i < enc->groupCount; i++) {
-            BattleEncounterGroup *p = func_001B3448(fld, i);
+            BattleEncounterGroup *p = MsBtlListGroup(fld, i);
             BattleEncounterMember *q = p->members;
             int sum = 0;
             for (j = 0; j < p->memberCount; j++, q++) {
@@ -325,7 +325,7 @@ BattleEncounterMember *MsFldGetScene(u32 a, int *out_fld, int *out_i, int *out_j
     if (fld >= 0) {
         enc = MsBtlListEncount(fld);
         for (i = 0; i < enc->groupCount; i++) {
-            BattleEncounterGroup *p = func_001B3448(fld, i);
+            BattleEncounterGroup *p = MsBtlListGroup(fld, i);
             BattleEncounterMember *q = p->members;
             for (j = 0; j < p->memberCount; j++, q++) {
                 if (target == q->sceneId) {
@@ -350,16 +350,16 @@ void MsBattleInitAtEvent(int a) {
     D_003172F0.f118 = 0;
     D_003172F0.f11C = 3.0f;
     MsEventEffectInit();
-    func_001AD9C8(1);
-    func_001ADA10(a, 0);
+    ResetEncountExe(1);
+    Enc_ResetWeights(a, 0);
 }
 
 void MsBattleDisposeAtEvent(void) {
 }
 
-void func_001ADC50(int a) {
-    func_001AD9C8(0);
-    func_001ADA10(a, 0);
+void Enc_ResetAll(int a) {
+    ResetEncountExe(0);
+    Enc_ResetWeights(a, 0);
 }
 
 /* DEBT(CAST): the allocator accepts resident-table pointers as integer handles. */
@@ -367,22 +367,22 @@ void MsBattleAllFree(void)
 {
     MsBattleFree();
     func_001ADEA8(0);
-    func_001DBCB8(0);
-    func_001DBCB8(1);
-    func_001DBCB8(3);
-    func_001DBCB8(4);
-    func_001DBCB8(5);
-    func_001DBCB8(6);
-    func_001DBCB8(8);
-    func_001DBCB8(0xA);
-    func_001DBCB8(0xB);
-    func_001DBCB8(0xC);
-    func_001DBCB8(7);
-    func_001DBCB8(0xE);
-    func_001DBCB8(9);
-    func_001DBCB8(0xF);
-    func_001DBCB8(0x10);
-    func_001DD520();
+    MsMenuFreeText(0);
+    MsMenuFreeText(1);
+    MsMenuFreeText(3);
+    MsMenuFreeText(4);
+    MsMenuFreeText(5);
+    MsMenuFreeText(6);
+    MsMenuFreeText(8);
+    MsMenuFreeText(0xA);
+    MsMenuFreeText(0xB);
+    MsMenuFreeText(0xC);
+    MsMenuFreeText(7);
+    MsMenuFreeText(0xE);
+    MsMenuFreeText(9);
+    MsMenuFreeText(0xF);
+    MsMenuFreeText(0x10);
+    MsFieldItemFree();
     MsWeaponNameFree();
     MsMemCheckFree();
     func_0011D590(D_003172F0.pF4, 5);
@@ -418,8 +418,8 @@ void MsBattleFree(void) {
         func_001ADEA8(1);
         MsBtlChrFreeAll();
         MsAtelRegistFree();
-        func_001CCC40();
-        func_001B41A0();
+        MsEffectEnvFree();
+        MsBtlChrFreeMem();
         D_003172F0.f1752 = 0;
         D_003172F0.battlePhase = 0;
         D_003172F0.h2078 = 0;
@@ -458,18 +458,18 @@ extern char D_0056E118[];
 extern char D_0056E138[];
 extern char D_0056E140[];
 extern int MsEventEffectFree(void);
-extern int func_001B34B8(int, int *, int *);
-extern int func_001AE4A8(int, int);
-extern void func_00117E38(int);
-extern void func_00116030(int);
+extern int MsBtlListCDpos(int, int *, int *);
+extern int MsBattleExeSetIndex(int, int);
+extern void Sg_FadeIn(int);
+extern void Sg_SetExecFrames(int);
 extern void MsSEP3Dinit(void);
-extern void func_001A6C78(int);
+extern void MsCameraPriorityMask(int);
 extern void MsComBufInit(void);
 extern void MsBtlGetItemMem(void);
 extern void MsNumberGetMem(void);
 extern void MsSetItemWindow(void);
-extern void func_00214790(void);
-extern int func_001AE530(int, int *);
+extern void TOInitBtlWindow(void);
+extern int MsBtlEncountEffect(int, int *);
 extern u32 MsEtEffectEncount(int, int);
 extern void func_001463F0(int);
 extern void MsBtlReadManage(void);
@@ -490,13 +490,13 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     }
     MsEventEffectFree();
     D_003172F0.f12 = 0;
-    file = func_001B34B8(field, &enc, &grp);
-    sz = func_001AE4A8(flag, file);
+    file = MsBtlListCDpos(field, &enc, &grp);
+    sz = MsBattleExeSetIndex(flag, file);
     if (sz == 0) {
         return;
     }
     {
-        BattleEncounterGroup *e = func_001B3448(field, enc);
+        BattleEncounterGroup *e = MsBtlListGroup(field, enc);
         D_003172F0.f1984 = e->idLow + (e->idHigh << 8);
     }
     if (flag != 0) {
@@ -509,8 +509,8 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     } else {
         Sg_Blur(0);
         MsScreenFocusResetAll();
-        func_00117E38(0);
-        func_00116030(1);
+        Sg_FadeIn(0);
+        Sg_SetExecFrames(1);
         Sg_SetPlayer(0);
         MsBattleFree();
         func_0011C348(0x40);
@@ -522,13 +522,13 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         bank->handle = buf;
     }
     func_001AFA80();
-    func_001DF1C0();
+    MsSEPtransInit();
     MsSEP3Dinit();
-    func_001AD9C8(0);
+    ResetEncountExe(0);
     func_001E1528();
     func_001CE970();
-    func_001A6C78(D_003172F0.f54);
-    func_001CC798();
+    MsCameraPriorityMask(D_003172F0.f54);
+    MsInitMimic();
     MsComBufInit();
     MsStoneInit();
 
@@ -647,7 +647,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
 
     D_003172F0.currentField = MsBtlListField(field);
     D_003172F0.encounterTable = MsBtlListEncount(field);
-    p = func_001B3448(field, enc);
+    p = MsBtlListGroup(field, enc);
     D_003172F0.currentEncounter = p;
     D_003172F0.currentMember = p->members;
     D_003172F0.currentMember += grp;
@@ -666,11 +666,11 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         MsBtlChrGetMem();
         MsBtlGetItemMem();
         MsNumberGetMem();
-        func_001DC850();
+        MsBtlStartAP();
         MsSetItemWindow();
-        func_00214790();
+        TOInitBtlWindow();
         MsEtEffectSet();
-        eff = func_001AE530(D_003172F0.f105, &eff_arg);
+        eff = MsBtlEncountEffect(D_003172F0.f105, &eff_arg);
         if (eff >= 0) {
             MsEtEffectEncount(eff, eff_arg);
         }
@@ -680,7 +680,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     MsBtlReadManage();
 }
 
-int func_001AE4A8(int flag, int v) {
+int MsBattleExeSetIndex(int flag, int v) {
     if (flag) {
         return MsGetFileSize(0xE, 0xB, v);
     }
@@ -696,7 +696,7 @@ s8 func_001AE520(void) {
     return D_003193EC;
 }
 
-int func_001AE530(int a, int *out) {
+int MsBtlEncountEffect(int a, int *out) {
     int r = -1;
     int v = 0;
     int x = func_0014AD88();
@@ -731,7 +731,7 @@ int func_001AE530(int a, int *out) {
     return r;
 }
 
-int func_001AE5D8(void) {
+int MsBattleStartReady(void) {
     switch (D_003172F0.f105) {
     case 1:
     case 2:
@@ -754,7 +754,7 @@ s8 MsBattleGetMapCircleOn(void) {
     return D_0031733B;
 }
 
-extern s32 func_00117E28(int);
+extern s32 Sg_FadeInW(int);
 
 
 int MsBattleEncountExe(int field_id, int enc, float dt)
@@ -780,7 +780,7 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
     if (enc < 0 || enc >= enc_tbl->groupCount) {
         return 0;
     }
-    p = func_001B3448(fld, enc);
+    p = MsBtlListGroup(fld, enc);
     if (p->rate == 0) {
         return 0;
     }
@@ -807,7 +807,7 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                     sum += q->weights >> 4;
                     if (r < sum) {
                         if (D_003172F0.f27 != 0) {
-                            func_00117E28(3);
+                            Sg_FadeInW(3);
                             D_003194D0.menu.battleCount++;
                         } else {
                             D_003172F0.f12 = 1;
@@ -815,7 +815,7 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                         D_003172F0.h1986 = fld;
                         D_003172F0.f1988 = enc;
                         D_003172F0.f1989 = i;
-                        func_001AD9C8(1);
+                        ResetEncountExe(1);
                         return -1;
                     }
                 }
@@ -836,10 +836,10 @@ void MsWalkAbilityProcess(float dt) {
             if (MsGetSavePlyJoin(i) != 0) {
                 s = MsGetSavePlayerPtr(i);
                 if ((s->abilityFlags[1] >> 15) != 0) {
-                    func_001BF470(i, 1);
+                    MsSaveAddHP(i, 1);
                 }
                 if ((s->abilityFlags[2] & 1) != 0) {
-                    func_001BF4C0(i, 1);
+                    MsSaveAddMP(i, 1);
                 }
             }
         }
@@ -871,13 +871,13 @@ int MsBattleExeClear(void) {
     return v;
 }
 
-void func_001AEA68(int a) {
+void Enc_ResetSceneWeights(int a) {
     if (MsFldGetScene(a, 0, 0, 0) != 0) {
-        func_001ADA10(a >> 16, 0);
+        Enc_ResetWeights(a >> 16, 0);
     }
 }
 
-int func_001AEAB0(int a) {
+int MsFldGetSceneHigh(int a) {
     BattleEncounterMember *p = MsFldGetScene(a, 0, 0, 0);
     if (p != 0) {
         return p->weights >> 4;
@@ -885,7 +885,7 @@ int func_001AEAB0(int a) {
     return 0;
 }
 
-int func_001AEAE8(int a, int v) {
+int Enc_SetGroupWeight(int a, int v) {
     int r = 0;
     BattleEncounterMember *p = MsFldGetScene(a, 0, 0, 0);
 
@@ -899,7 +899,7 @@ int func_001AEAE8(int a, int v) {
             v = 15;
         }
         p->weights = (old & 0xF) + v * 16;
-        func_001ADA10(a >> 16, 1);
+        Enc_ResetWeights(a >> 16, 1);
     }
     return r;
 }
@@ -915,14 +915,14 @@ int MsBattleChrStart(void) {
     return MsGetChrTop() != 0;
 }
 
-int func_001AEBD8(void) {
+int MsBattleGetNum(void) {
     if (MsBattleGetStatus() != 0) {
         return (D_003172F0.pF8[D_003172F0.h1986].id << 16) | D_003172F0.currentMember->sceneId;
     }
     return 0;
 }
 
-void func_001AEC30(int flag) {
+void MsBattleEncountFlag(int flag) {
     D_00317317 = flag & 1;
 }
 
@@ -934,7 +934,7 @@ float Ch_SetThickness(Chr *chr, float v);
 void MsBtlBridgeEvent2Btl(void)
 {
     int not_found;
-    int n = func_001489F0();
+    int n = AtelGetEventActorTotal();
     int i;
 
     for (i = 0; i < n; i++) {
@@ -985,12 +985,12 @@ void MsBtlBridgeEvent2Btl(void)
                 int w;
                 for (w = 0; w < 2; w++) {
                     BtlChr *wp = MsGetWeapon(chr_idx, w);
-                    int wid = func_00148D78(i, w);
+                    int wid = AtelGetEventElemCharIDFromID(i, w);
                     ActorAttachment attachment;
                     attachment.value = AtelGetEventElemHandleFromID(i, w);
                     if (wid != 0 && attachment.character != 0) {
                         int ok = 0;
-                        int st = func_00148CB0(i, w);
+                        int st = AtelGetEventElemPosFromID(i, w);
                         if (wp->chr == 0) {
                             volatile BtlChr *target = wp; /* DEBT(FAKE): forces reloads of the target */
                             target->fD = st;
@@ -1035,15 +1035,15 @@ void MsBtlBridgeBtl2Event(void) {
         handle = c->chr;
         if (handle != 0 && c->f12 == 0) {
             Ch_SetThickness(handle, -1.0f);
-            func_00117D58(handle, 1);
+            Ch_TextureSetAnimTimer(handle, 1);
             Ch_ClutEnable(handle, 0);
             Ch_ClutDispose(handle);
-            func_00110738(handle, 0);
+            Ch_SetHideBattle(handle, 0);
             func_00110718(handle, 0);
         }
     }
     func_001B51A0(6, 0);
-    count = func_001489F0();
+    count = AtelGetEventActorTotal();
     for (i = 0; i < count; i++) {
         int bind_id;
         int chr_idx;
@@ -1124,7 +1124,7 @@ void MsBtlBridgeBtl2Event(void) {
                             AtelSetEventElemPosFromID(i, k, pos);
                             AtelSetEventElemCharIDFromID(i, k, wid);
                             AtelSetEventElemStatus(i, k, 1);
-                            func_001B4538(w);
+                            MsChrCreatePacket(w);
                             if (hide != 0) {
                                 graphicLevelGetNameHash(attachment.character, 1);
                             } else {
@@ -1141,7 +1141,7 @@ void MsBtlBridgeBtl2Event(void) {
                     }
                 }
                 AtelSetEventCharHandleFromID(i, c->chr);
-                func_001B4538(c);
+                MsChrCreatePacket(c);
                 {
                     Chr *h = c->chr;
                     c->chr = 0;
@@ -1172,7 +1172,7 @@ int MsBattleGetChrDisposeFlag(void) {
 
 extern void yiGetBattleCenter(float *v);
 
-void func_001AF2E8(u_long128 *dst)
+void MsGetMapCenter(u_long128 *dst)
 {
     volatile u_long128 *p = (u_long128 *)&D_003172F0; /* DEBT(CAST) */
     if (*((s8 *)p + 0x212D) != 0) {
@@ -1188,7 +1188,7 @@ s8 MsBattleCursorType(void) {
     return D_003193ED;
 }
 
-u8 *func_001AF320(void) {
+u8 *MsBattleGetFontAddress(void) {
     if (D_003172F0.battlePhase != 0) {
         return D_003172F0.sceneBanks[1].transferData;
     }
@@ -1199,7 +1199,7 @@ u8 func_001AF348(void) {
     return D_003173F4;
 }
 
-int func_001AF358(void) {
+int MsGetBattleScene(void) {
     int r = 0;
     if (D_003172F0.battlePhase != 0 && D_003172F0.currentField != 0) {
         r = (D_003172F0.currentField->id << 16) + D_003172F0.currentMember->sceneId;
@@ -1252,11 +1252,11 @@ int MsBattleReadDataNB(int reset) {
                 break;
             case 1:
                 MsBtlReadSetScene();
-                func_001AF990();
+                MsBtlScriptRecordShift();
                 D_0065FF68 = 2;
                 break;
             case 2:
-                if (func_001AF648(D_0065FF6C)) {
+                if (Kernel_LoadTables(D_0065FF6C)) {
                     D_0065FF6C++;
                 } else {
                     D_0065FF6C = 0;
@@ -1293,7 +1293,7 @@ int MsBattleReadDataNB(int reset) {
     return r;
 }
 
-int func_001AF648(int which) {
+int Kernel_LoadTables(int which) {
     int r = -1;
     int id;
 
@@ -1364,12 +1364,12 @@ int func_001AF948(int idx) {
     int r = 0;
     if (v >= 0) {
         r = -1;
-        func_001DBBE0(v, 1);
+        MsMenuReadText(v, 1);
     }
     return r;
 }
 
-void func_001AF990(void) {
+void MsBtlScriptRecordShift(void) {
     D_003172F0.sceneBanks[0] = D_003172F0.sceneBanks[1];
     D_003172F0.battlePhase = 0;
     D_003172F0.sceneBanks[1].handle = 0;

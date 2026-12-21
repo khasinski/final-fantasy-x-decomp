@@ -51,13 +51,13 @@ typedef struct YiImage {
 #define SCE_GS_PSMT4HL  0x24
 #define SCE_GS_PSMT4HH  0x2C
 
-int func_0017E5A8(Q3Res *r);
-int func_0017E688(Q3Res *r, YiImage *img);
+int yiImageVramAlloc(Q3Res *r);
+int yiImageTakeLastPage(Q3Res *r, YiImage *img);
 int func_0017F630(Sys597F00 *s, Q3Res *r, YiImage *img);
 u32 yiImage_printusemem(u32 size, int psm);
-int func_0017EAB0(int mask);
-int func_0017F148(int a);
-int func_0017F448(Q3Res *r, YiImage *list, YiImage *img);
+int yiIsPow2(int mask);
+int yiPow2Ceil(int a);
+int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img);
 int func_0017F790(Sys597F00 *s);
 /* names of the pixel storage modes, terminated by a NULL name */
 typedef struct YiPsmName { char *name; u32 psm; } YiPsmName;
@@ -95,35 +95,35 @@ extern char D_0056D840[]; /* "rcbgMain.c" */
 extern char D_0056D850[]; /* "Error in %s, line %d: " */
 extern char D_0056D868[]; /* "Bin Data: Header Error" */
 int func_002F0A58(const char *a, const char *b, unsigned n); /* newlib strncmp (as called by _findenv_r) */
-int func_00194F08(char *tag);
+int rcbgChkId(char *tag);
 void rcdtParseInit(W3Reader *cs);
 void rcdtParseSet(W3Reader *cs, W3Pair *p);
 W3Pair *rcdtChunkNew(void);
-W3Reader *func_0019D648(void);
-void func_0019E0D8(W3Reader *r, int mode);
-int func_0019E0E0(W3Reader *r);
+W3Reader *rcdtParseNew(void);
+void rcdtParseSetMode(W3Reader *r, int mode);
+int rcdtParseGetMode(W3Reader *r);
 void rcbgPreInit(void);
 void rcbgPreLoad(W3Reader *r);
 void rcbgSceneLoad(W3Pool *p, W3Reader *r);
 void rcbgSceneModelLoad(W3Pool *owner, W3Reader *r);
 void func_001941A0(W3Pool *owner, W3Reader *r);
-W3ImgPair *func_0019A6D8(void);
-void func_001949E0(void *o);
+W3ImgPair *rcbgFpTrxTexNew(void);
+void rcbgPreAddObject(void *o);
 #define W3_CORE() (g_pMainWork != 0 ? g_pMainWork->core : 0) /* core of the global owner, or 0 */
-void func_00194420(W3Img *o, W3Reader *r);
-void func_001944C0(W3ImgPair *o, W3Reader *r);
-W3Item *func_00199288(W3Pool *p, int id, int n);
-void func_001992F8(W3Pool *p, W3Item *o);
-void func_001993E0(W3Pool *p, int id);
-void func_00199448(W3Pool *p);
-void func_00199580(W3Pool *p);
-void func_001995E0(W3Pool *p);
+void rcbgTrxLoad(W3Img *o, W3Reader *r);
+void rcbgTrxTexLoad(W3ImgPair *o, W3Reader *r);
+W3Item *rcbgSceneGetObject(W3Pool *p, int id, int n);
+void rcbgSceneDelObject(W3Pool *p, W3Item *o);
+void rcbgSceneDelObjects(W3Pool *p, int id);
+void rcbgSceneProc(W3Pool *p);
+void rcbgSceneProcLayer(W3Pool *p);
+void rcbgSceneDrawLayer(W3Pool *p);
 void func_00199620(void *pool, void *unused);
 void func_00199630(W3Pool *p, int a, int b);
-void func_001998D0(W3Pool *p);
-void func_001999A8(W3Pool *p);
-void func_00199B48(W3Pool *p);
-void func_00192A68(W3Voice *v);
+void rcbgSceneSetChadist(W3Pool *p);
+void rcbgSceneWaveC0Update(W3Pool *p);
+void rcbgSceneWaveDCProc(W3Pool *p);
+void rcbgLayerProc(W3Voice *v);
 extern char D_0056DB10[];
 void *_rcCalloc(int n, int size, const char *file, int line); /* allocator taking the caller's file/line */
 void *rcbgGuideNew(void);
@@ -134,9 +134,9 @@ void rcbgPreFini(void);
 void func_00198F10(void);
 void func_00198F38(void);
 void func_00198F60(void);
-void func_00195B40(void *p);
-void func_001947E0(void);
-void func_00194830(void);
+void rcbgGuideDelete(void *p);
+void Yn_BattleCaptureNum(void);
+void rcbgPreAddFpObjects(void);
 extern float D_003138D0[16];
 extern float D_00313950[16];
 /* polygon record of an RSD model (0x60 bytes) */
@@ -181,8 +181,8 @@ void func_0019EEB0(RsdData *d, char *file);
 int rcdtChunkLoadFromFile(W3Pair *p, char *file);
 char *func_002F0DD0(char *s, int c); /* newlib strrchr */
 void func_0017A930(char *s);
-void func_0019E550(RsdData *d, char *file);
-void func_0019E8A8(RsdData *d, char *file);
+void rcdtRsdLoad_LoadPly(RsdData *d, char *file);
+void rcdtRsdLoad_LoadMat(RsdData *d, char *file);
 /* TIM2 picture header (strings "rcdtTm2.c", "Image Type Error") */
 typedef struct Tim2Pic {
     u32 totalSize;
@@ -208,14 +208,14 @@ typedef struct Tim2FileHeader {
     u8 reserved[8];
 } Tim2FileHeader;
 
-int func_0019FB60(Tim2Pic *pic);
+int rcdtTm2GetPsm(Tim2Pic *pic);
 
 typedef struct Tim2Img {
     Tim2FileHeader fileHdr;
     Tim2Pic pic;
     void *image;   /* 0x40 */
     void *clut;    /* 0x44 */
-    int texType;   /* 0x48: from func_0019FB60 */
+    int texType;   /* 0x48: from rcdtTm2GetPsm */
     u8 pad4C[4];
 } Tim2Img;
 
@@ -224,9 +224,9 @@ void rcdtTm2Fini(Tim2Img *image);
 extern char D_0056DDC8[]; /* "Error in %s, line %d: " */
 extern char D_0056DDE0[]; /* "File not found" */
 extern char D_0056DDF0[]; /* "Image Type Error" */
-void rcefMainInit(void *clut);
-int func_0019F258(Tim2Img *o, char *file, int swizzle);
-void func_0019F658(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
+void rcdtTm2ClutAlphaToPs2(void *clut);
+int rcdtTm2LoadEx(Tim2Img *o, char *file, int swizzle);
+void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
 int func_002DAC50(void *packet, void *src); /* same as r0.h; sceGsExecLoadImage-like */
 typedef struct Tim2Clut16 { u32 c[16]; } Tim2Clut16; /* a 16 colour CLUT */
 /* polygon written into the model by func_00195C58 */
@@ -236,11 +236,11 @@ typedef struct W3Sub GuideMap;
 extern char D_0056D980[];
 extern char D_0056D990[]; /* "Guide Map Error:ID MAP no POLYGON oosugi desu!! [%d MAX:%d]" */
 void func_00195378(S2Vt *m, int type, int n, int nvtx, int normals);
-void func_001927F8(void);
+void rcbgRestoreReg(void);
 void rcMat4fSetTranslate(float *matrix, float x, float y, float z);
-void func_0018F250(void *out, float *v);
+void rcMat4fSetTranslateVec3f(void *out, float *v);
 void rcBBoxSet(W3Obj20 *box, Vec4 *v, int n);
-float func_0018F458(W3Obj20 *box);
+float rcBBoxGetShortConvertScale(W3Obj20 *box);
 void rcbgModelFToS0(void *dst, Vec4 *v, int n, float f);
 void rcbgGuideSetModelSub(GuideMap *g);
 void func_00195C58(GuideMap *g);
@@ -248,12 +248,12 @@ void func_00195C58(GuideMap *g);
 
 /* ---- fork E ---- */
 extern u8 D_00319400;
-int func_00144810(ScrBlobQ *bin);
+int AtelGetMyBufferSize(ScrBlobQ *bin);
 void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, void *localWork, void *actorWork, int ctrl_id, AtelCtrlHook onEvent);
 void MsBattleError(char *name);
-void func_001B1960(EvGameState *ctrl);
-void func_001B1A18(EvGameState *ctrl);
-void func_001B1AC0(EvGameState *ctrl);
+void MsAtelUpdate0(EvGameState *ctrl);
+void MsAtelUpdate1(EvGameState *ctrl);
+void MsAtelUpdate2(EvGameState *ctrl);
 extern u8 D_00660088[];
 extern u8 D_00661088[];
 extern char D_0056E2A0[]; /* "act_work" */
@@ -268,39 +268,39 @@ extern char D_0056E2C0[]; /* "cam" */
 int func_002EF240(char *fmt, ...);
 extern char D_0056D378[]; /* "**** mpfpbindpos id:%d pos:%f,%f,%f" */
 void AtelBindFp(Actor *a, int b, int c);
-void func_0014A650(Actor *a, int id, float x, float y, float z);
-void func_0014A730(Actor *a, int v);
-void func_0014D800(int v);
+void AtelBindFpPos(Actor *a, int id, float x, float y, float z);
+void AtelBindFpOff(Actor *a, int v);
+void Atel_JumpToEntrance(int v);
 void yiGetBackColor(int *v);
 void func_00173828(float *x, float *y, float *z);
-void func_00173888(int *v);
-void func_001739D0(float x, float y, float z);
-void func_00173A38(int *v);
-int func_00173B30(int v);
-void func_001750A8(int v);
+void yiGetFogColor(int *v);
+void yiSetFogParam(float x, float y, float z);
+void yiSetFogColor(int *v);
+int yiCheckDObj(int v);
+void yiSetRenderParam(int v);
 void func_001750E8(float a, float b, float c, float d);
 void func_00175110(float a, float b, float c, float d, float e, float f);
-void func_0018D2B0(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+void Native_MapSpriteWaitEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 void func_0019BBA0(int v);
-int func_0019C280(int idx);
-void func_0019C580(float a, float b);
+int Yn_MapPartAnimeGetCount(int idx);
+void Yn_PreBgSetScrOffset(float a, float b);
 float func_0019C5C0(void);
-float func_0019C5F8(void);
+float Yn_SceneGetBC(void);
 void func_0019C630(int idx, float f, int a, int b, int c);
 void func_0019C678(void);
-void func_0019C6A8(float f);
-float func_0019C6E0(void);
-void func_0019C718(int idx, float a, int b, float c);
+void Yn_PreBgSetScrBank(float f);
+float Yn_SceneGetAC(void);
+void Yn_SceneSetDC(int idx, float a, int b, float c);
 void func_0019C758(void);
-void func_0019C7C8(void);
-void func_0019C980(int idx, float a, float b, int c);
-void func_0019CB98(int idx, float a, float b, int c);
+void YnMapChain_clearBit0(void);
+void Yn_MapPartScaleTo(int idx, float a, float b, int c);
+void Yn_MapPartMoveTo(int idx, float a, float b, int c);
 void Yn_GuideMapSetMapNo(int v);
 void func_0019D038(void);
 void func_00269978(u16 id);
 void func_00269E50(void);
-void func_00269EC0(void);
-void func_0026A770(u16 id);
+void pppFpFreeAll(void);
+void pppFpGrpForceOff(u16 id);
 /* debug dumps of c_18EF98 (printf stub func_0018F5E8) */
 typedef struct RsdPoly { s32 type; s32 v[4]; u8 pad14[0x10]; s32 w24; u8 pad28[0x38]; } RsdPoly; /* 0x60 bytes */
 typedef struct Rsd { s32 nvert; float (*vert)[4]; s32 nnorm; float (*norm)[4]; s32 npoly; RsdPoly *poly; } Rsd;
@@ -317,28 +317,28 @@ struct W11File;
 int func_002ED128(struct W11File *fp);
 /* GIF packet helpers of c_1921B8 (R2Pkt = DMA packet being built) */
 typedef struct R2DbgWork { u8 pad0[0x174]; char dir[1]; } R2DbgWork; /* DEBT(NAME): only the members used so far */
-void func_0018FCE0(R2Pkt *pkt);
-void func_0018FD88(R2Pkt *pkt, void *buf);
-int func_0018FDD0(R2Pkt *pkt);
-void func_0018FE28(R2Pkt *pkt);
+void rcPacketDataInit(R2Pkt *pkt);
+void rcPacketDataOpenAdr(R2Pkt *pkt, void *buf);
+int rcPacketDataCloseAdr(R2Pkt *pkt);
+void rcPacketDataDraw(R2Pkt *pkt);
 int rcLog2(int n);
 R2Qw *func_00192848(R2Qw *p);
-void func_00198870(RcPaletteAnimation *p);
+void rcbgPalInit(RcPaletteAnimation *p);
 void func_00198880(RcPaletteAnimation *p);
 void *func_0011D678(s32 size);
 extern char D_0056D7F8[];
 /* debug work area; its pointer is kept at the fixed address 0x02000088 (devkit memory above the 32 MB of retail RAM) */
 #define R2_DBGWORK (*(struct R2DbgWork **)0x02000088)
-void func_00192990(W3Voice *v);
-/* frame-animation block at W3Voice+0x90 (0x20 bytes, cleared by func_00190E38) */
+void rcbgLayerInit(W3Voice *v);
+/* frame-animation block at W3Voice+0x90 (0x20 bytes, cleared by rcbgAnimeInit) */
 void rcbgAnimeSetDataCnt(R2Anim *a, int n);
-void func_00190E38(R2Anim *a);
-void func_00190E70(R2Anim *a);
+void rcbgAnimeInit(R2Anim *a);
+void rcbgLayerAnimeFini(R2Anim *a);
 extern char D_0056D630[];
-W3Img *func_00199ED8(void);
-void func_00194420(W3Img *o, W3Reader *r);
+W3Img *rcbgTrxNew(void);
+void rcbgTrxLoad(W3Img *o, W3Reader *r);
 void rcbgLayerLoad(W3Voice *v, W3Reader *r);
-void func_00194318(W3Voice *v);
+void rcbgLayerLoadCalcCenter(W3Voice *v);
 void rcbgModelLoad(S2Vt *o, W3Reader *r);
 extern char D_0056D810[];
 /* ---- end fork B ---- */
@@ -354,7 +354,7 @@ typedef struct R2MoveOut {
     u8 pad_3C[0x30];
     float dy;
 } R2MoveOut;
-void func_001A8518(MsCameraTrack *rec, MsCameraArea *area);
+void MsCameraFocusWeights(MsCameraTrack *rec, MsCameraArea *area);
 /* ---- end fork D ---- */
 
 #endif

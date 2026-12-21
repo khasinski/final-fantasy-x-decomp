@@ -9,7 +9,7 @@
 #include "ffx/battle_fx_ext.h"
 #include "ffx/battle_misc_ext.h"
 
-float func_001B89D8(int a, int b) {
+float MsGetChrBetweenDist(int a, int b) {
     float va[4];
     float vb[4];
     float ra, rb;
@@ -18,7 +18,7 @@ float func_001B89D8(int a, int b) {
     ra = MsGetChrWidth(a);
     func_001B6790(b, vb);
     rb = MsGetChrWidth(b);
-    return func_001AC348(va, vb) - ra - rb;
+    return MsPointLen2D(va, vb) - ra - rb;
 }
 
 void *MsGetExcelData(int id, ExcelTable *table, u8 **stringsOut) {
@@ -85,7 +85,7 @@ int MsGetChrID(BtlChr *o)
     switch (cmd >> 12) {
     case 0:
         b = D_00319478[i];
-        if (i == 6 && func_0014ABB0(6) != 0) {
+        if (i == 6 && AtelGetAlbhedRikku(6) != 0) {
             a = 0x29;
             o->weaponVisible = 0;
         } else {
@@ -130,7 +130,7 @@ extern PlayerCommandData D_00662580;
 void MsSetRamChrParam(int id);
 int MsSetChrImageDamageAttack(void *c);
 void MsSetRamChrAbility(int id, BtlChr *chr);
-void func_001BA720(int id);
+void MsBuildGearList(int id);
 
 extern u8 _ram_D_003194D0[] __asm__("D_003194D0");
 
@@ -351,7 +351,7 @@ void MsSetRamMonData(void) {
     }
 }
 
-int func_001B93E8(int id, int n) {
+int MsGetChrCommandFlag(int id, int n) {
     BtlChr *c = MsGetChr(id);
     int r = 0;
     int i;
@@ -369,7 +369,7 @@ int func_001B93E8(int id, int n) {
     return r;
 }
 
-void func_001B9458(int id, int n, int on) {
+void MsSetRamChrCommand(int id, int n, int on) {
     BtlChr *c = MsGetChr(id);
     int i;
     int m;
@@ -384,7 +384,7 @@ void func_001B9458(int id, int n, int on) {
     }
 }
 
-void func_001B94E8(int id, int n, int on) {
+void MsSetRamChrCommandUse(int id, int n, int on) {
     BtlChr *c = MsGetChr(id);
     int i;
     int m;
@@ -399,7 +399,7 @@ void func_001B94E8(int id, int n, int on) {
     }
 }
 
-int func_001B9578(int id) {
+int MsChrUnableToAct(int id) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
 
@@ -429,7 +429,7 @@ int MsGetCommandUse(int id, int cmd)
         }
         if (cmd == 0x30FF) {
             for (i = 15; i < 18; i++) {
-                if (func_001B9578(i) != 0) {
+                if (MsChrUnableToAct(i) != 0) {
                     r = 1;
                     break;
                 }
@@ -437,7 +437,7 @@ int MsGetCommandUse(int id, int cmd)
         }
         break;
     case 0:
-        if (func_001B9578(i) != 0) {
+        if (MsChrUnableToAct(i) != 0) {
             r = 1;
         }
         break;
@@ -579,7 +579,7 @@ void MsSetRamChr(int unused, int id)
         }
         MsSetChrImageDamageAttack(c);
         MsSetRamChrAbility(id, c);
-        func_001BA720(id);
+        MsBuildGearList(id);
         if (D_003172F0.f20FE != 0 || D_003172F0.f2115 == 2) {
             func_001B96E8(id, 0x3002, 1);
         }
@@ -764,7 +764,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
             for (j = 0; j < 0x140; j++) {
                 PlayerCommandData *c2 = MsGetRomPlyCommand(j, 0);
                 if ((c2->action.menuFlags & 7) == 0 && c2->action.commandGroup == sub) {
-                    if (func_001B93E8(id, j) & 1) {
+                    if (MsGetChrCommandFlag(id, j) & 1) {
                         has = 1;
                         break;
                     }
@@ -817,19 +817,19 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 break;
             }
             if (kind == 8) {
-                func_001B9458(id, i, has);
+                MsSetRamChrCommand(id, i, has);
             } else if (has == 0) {
-                func_001B94E8(id, i, 1);
+                MsSetRamChrCommandUse(id, i, 1);
             }
         }
         {
             u8 owner = cmd->action.commandOwner;
             if (owner == 0xFF) {
                 if (is_yojimbo != 0 || is_magus != 0) {
-                    func_001B9458(id, i, 0);
+                    MsSetRamChrCommand(id, i, 0);
                 }
             } else if (owner != id) {
-                func_001B9458(id, i, 0);
+                MsSetRamChrCommand(id, i, 0);
             }
         }
     }
@@ -878,7 +878,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 max = 0x14;
             }
         }
-        on = func_001B93E8(id, i) & 1;
+        on = MsGetChrCommandFlag(id, i) & 1;
         empty = -1;
         if (list != 0) {
             for (j = 0; j < max; j++) {
@@ -910,7 +910,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
     }
 }
 
-void func_001BA720(int id) {
+void MsBuildGearList(int id) {
     register BtlPlyWin *win __asm__("$5") = btl_ply_win; /* DEBT(REG): keep the window in a1 across both equipment passes. */
     int k;
 

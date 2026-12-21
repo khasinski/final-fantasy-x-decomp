@@ -26,7 +26,7 @@ void pppKeLnsLpDraw(ScriptWork *base, ParticleLensMessage *msg, T6_PrEnt *ctx)
         v.f32[2] = 1.0f;
         v.f32[3] = 1.0f;
         func_002DCE08(v.f32, base->m10, v.f32);
-        func_00282798(&w->direction, v.f32);
+        KeVu0CopyVecXYZ(&w->direction, v.f32);
     }
     w->position[0] = base->position.vector.x;
     w->position[1] = base->position.vector.y;
@@ -243,9 +243,9 @@ void pppKeLnsLpTDraw(ScriptWork *base, ParticleLensSampleMessage *msg, T6_PrEnt 
 
 
 void func_002DD0E8(void *out, void *in);
-void func_002B39C0(int size);
+void op_spr_free(int size);
 
-void func_0028BD28(void *context, int index, int frame)
+void pppKeLnsLpTOtDraw(void *context, int index, int frame)
 {
     ParticleLensEmitter *w = context;
     int v0[4];
@@ -338,7 +338,7 @@ void func_0028BD28(void *context, int index, int frame)
     s0_h = (s5 + 3) & ~3;
     s6 = (rect1[1] - s6) >> 4;
     f20 = 0.0f;
-    p = (u8 *)func_002B3888(0x3060);
+    p = (u8 *)op_spr_alloc(0x3060);
     sceGsSetDefStoreImage(&store_img, s1->zbuf.ZBP << 5, s1->frame.FBW, 0x31, s7, s6, s4, s0_h);
     p += 0x60;
     FlushCache(0);
@@ -355,13 +355,13 @@ void func_0028BD28(void *context, int index, int frame)
         }
         p += (s4 - s2) * 3;
     }
-    func_002B39C0(0x3060);
+    op_spr_free(0x3060);
     f20 /= (float)(d0 * d1);
     w->work.attenuation = f20;
     w->work.basis.offset.intensity *= f20;
 }
 
-void func_0028C150(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeLnsLpTCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLensEmitter *w = SLOT_WORK(ParticleLensEmitter, base, ctx, 0);
 
     func_0027F928(&w->work);
@@ -371,7 +371,7 @@ void func_0028C150(ScriptWork *base, T6_PrEnt *ctx) {
     w->sampleWidth = 0;
     w->sampleHeight = 0;
     w->work.intervalMinusOne = 2;
-    func_00266EB8(&D_0036F1F0, &w->node, func_0028BD28, w);
+    func_00266EB8(&D_0036F1F0, &w->node, pppKeLnsLpTOtDraw, w);
     w->projected.stamped.frame = ~D_0036F1F0.u.head.frame;
     D_003730E4++;
 }
@@ -383,7 +383,7 @@ void func_0028C1F0(ScriptWork *base, T6_PrEnt *ctx) {
     w->work.range = 0.0f;
 }
 
-void func_0028C210(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeLnsLpTDes(ScriptWork *base, T6_PrEnt *ctx) {
     func_00266EE8(&D_0036F1F0, &SLOT_WORK(ParticleLensEmitter, base, ctx, 0)->node);
 }
 
@@ -647,14 +647,14 @@ void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
         func_002DCFF8(&toward.vector, &toward.vector, &direction.vector, w->blend);
         func_002DCEC8(&toward.vector, &toward.vector);
         func_002DD068(&toward.vector, &toward.vector, speed);
-        func_00282798(velocity, &toward.vector);
+        KeVu0CopyVecXYZ(velocity, &toward.vector);
     }
 }
 
 void func_0028CBA8(void) {
 }
 
-void func_0028CBB0(ScriptWork *base, const ParticlePullFieldKey *msg, T6_PrEnt *ctx) {
+void pppKeGrvTgt(ScriptWork *base, const ParticlePullFieldKey *msg, T6_PrEnt *ctx) {
     ParticlePullField *w;
 
     if (base->frameTime == msg->frameTime) {
@@ -665,7 +665,7 @@ void func_0028CBB0(ScriptWork *base, const ParticlePullFieldKey *msg, T6_PrEnt *
     }
 }
 
-void func_0028CC00(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeGrvTgtCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticlePullField *w = SLOT_WORK(ParticlePullField, base, ctx, 1);
 
     w->center = 0;
@@ -675,7 +675,7 @@ typedef struct {
     ParticlePullField *field;
 } ParticlePullWork;
 
-void func_0028CC18(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
+void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
 {
     Vec4 delta;
     register ScriptWork *base __asm__("$7") = object; /* DEBT(REG): keep the script base in a3 across the frame check. */
@@ -701,7 +701,7 @@ void func_0028CC18(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx
             func_002DCEC8(&delta, &delta);
             if (len < tgt->radius) {
                 func_002DD068(&delta, &delta, (1.0f - len / tgt->radius) * tgt->strength);
-                func_00282830(velocity, velocity, &delta);
+                KeVu0AddVecXYZ(velocity, velocity, &delta);
             }
         }
     }
@@ -710,7 +710,7 @@ void func_0028CC18(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx
 void func_0028CD58(void) {
 }
 
-void func_0028CD60(ScriptWork *base, const ParticleSphereKey *msg, T6_PrEnt *ctx) {
+void pppKeHitBall(ScriptWork *base, const ParticleSphereKey *msg, T6_PrEnt *ctx) {
     ParticleSphere *w;
 
     if (base->frameTime == msg->frameTime) {
@@ -749,7 +749,7 @@ void func_0028CDB0(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
             if (e == 0) {
                 m = 0;
             } else {
-                m = func_00267320(ppvMng, e);
+                m = pppCreatePObject(ppvMng, e);
                 if (m == 0) {
                     return;
                 }
@@ -759,9 +759,9 @@ void func_0028CDB0(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
             dst = SCRIPT_WORK_FIELD(m, &msg->target);
             if (!(*flags & PARTICLE_SPAWN_AT_SOURCE)) {
                 *flags |= PARTICLE_SPAWN_DONE;
-                func_00282798(dst, &w->position);
+                KeVu0CopyVecXYZ(dst, &w->position);
             } else {
-                func_00282798(dst, src);
+                KeVu0CopyVecXYZ(dst, src);
             }
         }
     }
@@ -810,7 +810,7 @@ void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
                         func_002DD020(&offset, &offset, &ball.origin);
                         func_002DD020(&hit->position, hit->sphere->center, &offset);
                         if (hit->flags & PARTICLE_HIT_STOP) {
-                            func_00282810(velocity, &hit->position, position);
+                            KeVu0SubVecXYZ(velocity, &hit->position, position);
                             base->frameTime = 0xFFFF0000;
                         }
                     }
@@ -820,7 +820,7 @@ void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028D100(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeHitChkPxBCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleHit *w = SLOT_WORK(ParticleHit, base, ctx, 2);
 
@@ -828,7 +828,7 @@ void func_0028D100(ScriptWork *base, T6_PrEnt *ctx)
     w->flags = 0;
 }
 
-void func_0028D128(ScriptWork *base, const ParticlePositionMessage *msg, T6_PrEnt *ctx) {
+void pppKeDrct(ScriptWork *base, const ParticlePositionMessage *msg, T6_PrEnt *ctx) {
     Vec4 *position;
 
     if (base->frameTime == msg->frameTime) {
@@ -839,7 +839,7 @@ void func_0028D128(ScriptWork *base, const ParticlePositionMessage *msg, T6_PrEn
     }
 }
 
-void func_0028D168(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeDrctCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     SLOT_WORK(Vec4, base, ctx, 0)->w = 1.0f;
 }
@@ -856,7 +856,7 @@ typedef struct ParticleRotationWork {
 
 extern u_long128 D_003730A0;
 
-void func_0028D188(ScriptWork *base, const void *unused, T6_PrEnt *ctx) {
+void pppKeMatSN(ScriptWork *base, const void *unused, T6_PrEnt *ctx) {
     IVec4 t;
     IVec4 *s = SLOT_WORK(IVec4, base, ctx, 1);
     ParticleRotationWork *d = SLOT_WORK(ParticleRotationWork, base, ctx, 0);
@@ -876,7 +876,7 @@ void func_0028D188(ScriptWork *base, const void *unused, T6_PrEnt *ctx) {
     d->rotation[3].ul128 = D_003730A0;
 }
 
-void func_0028D230(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeMatSNCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleRotationWork *w = SLOT_WORK(ParticleRotationWork, base, ctx, 0);
 
     w->previous.x = 0;
@@ -884,7 +884,7 @@ void func_0028D230(ScriptWork *base, T6_PrEnt *ctx) {
     w->previous.z = 0;
 }
 
-void func_0028D250(ScriptWork *o)
+void pppKeParMatR(ScriptWork *o)
 {
     ScriptWork *p = o->user;
     float rot[4][4];
@@ -901,7 +901,7 @@ void func_0028D250(ScriptWork *o)
 u32 func_002ECF38(float v);
 void FlushCache(s32 mode);
 
-void func_0028D2F0(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
+void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
 {
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 0);
     ParticleClutBuffer *buf;
@@ -928,7 +928,7 @@ void func_0028D2F0(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     if (key->resIdx == 0xFFFF) {
         return;
     }
-    buf = (ParticleClutBuffer *)func_002B3888(sizeof(ParticleClutBuffer));
+    buf = (ParticleClutBuffer *)op_spr_alloc(sizeof(ParticleClutBuffer));
     {
         ParticleClutSteps *src = &D_00373060;
         register u_long128 q __asm__("$2"); /* DEBT(REG): load both palette stride quadwords through v0. */
@@ -1005,5 +1005,5 @@ void func_0028D2F0(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     FlushCache(0);
     func_002DAC50(&image, buf);
     func_002DA610(0, 0);
-    func_002B39C0(sizeof(ParticleClutBuffer));
+    op_spr_free(sizeof(ParticleClutBuffer));
 }

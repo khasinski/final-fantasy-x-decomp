@@ -32,7 +32,7 @@ void func_00288570(void *arg0, u8 *arg1)
         return;
     }
 
-    pkt = func_002B3888(0xB0);
+    pkt = op_spr_alloc(0xB0);
     p64 = (u64 *)pkt;
     p32 = (u32 *)pkt;
     p128 = (u128 *)pkt;
@@ -88,7 +88,7 @@ void func_00288570(void *arg0, u8 *arg1)
     while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
     }
 
-    func_002B39C0(0xB0);
+    op_spr_free(0xB0);
 }
 
 

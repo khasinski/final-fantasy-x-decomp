@@ -63,7 +63,7 @@ int func_001533A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00110B08(chr);
+    return Ch_GetHideCalc(chr);
 }
 
 int func_001533D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -88,7 +88,7 @@ int func_00153438(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00110B58(chr);
+    return Ch_IdGetPNum(chr);
 }
 
 int func_00153470(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -111,7 +111,7 @@ int func_001534D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00110B88(chr);
+    return Ch_GetOverlapHit(chr);
 }
 
 int func_00153508(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -122,7 +122,7 @@ int func_00153508(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00111B50(chr);
+    return Ch_MotionGetFrame(chr);
 }
 
 int func_00153550(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -135,7 +135,7 @@ int func_00153550(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         return 0;
     }
     r2 = AtelPopStackInteger(a, ctx);
-    func_00109B88(r1, r2);
+    Ch_MouthSetAutoTalk(r1, r2);
     return 0;
 }
 
@@ -147,7 +147,7 @@ int func_001535B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00109B90(chr);
+    return Ch_MouthGetAutoTalk(chr);
 }
 
 int func_001535E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -162,7 +162,7 @@ int func_001535E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_00117D38(chr, v2, v1);
+    Ch_TextureSetAnim(chr, v2, v1);
     return 0;
 }
 
@@ -245,7 +245,7 @@ int func_001537E0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     while (r2 < -3.141592f) {
         r2 += 6.283184f;
     }
-    func_0010A230(c, r1, r2);
+    Ch_NeckSetRot(c, r1, r2);
     return 0;
 }
 
@@ -263,7 +263,7 @@ int func_00153988(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r4 == 0) {
         return 0;
     }
-    func_00109B88(r4, r1);
+    Ch_MouthSetAutoTalk(r4, r1);
     return 0;
 }
 
@@ -305,7 +305,7 @@ int func_00153AB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_00110C50(chr, AtelPopStackInteger(a, ctx));
+    Ch_SetChocobo(chr, AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -343,7 +343,7 @@ int func_00153BD8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r2 == 0) {
         return 0;
     }
-    func_0010A250(r2, r1);
+    Ch_NeckSetSpeed(r2, r1);
     return 0;
 }
 
@@ -357,7 +357,7 @@ int func_00153C28(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r2 == 0) {
         return 0;
     }
-    func_0010AF88(r2, r1);
+    Ch_ShadowSetHeight(r2, r1);
     return 0;
 }
 
@@ -368,7 +368,7 @@ int func_00153C78(Actor *a)
     if (!c) {
         return 0;
     }
-    func_00107B98(c);
+    Ch_ReserveCalcNorm(c);
     return 0;
 }
 
@@ -386,7 +386,7 @@ int func_00153CC8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    func_00110478(c, v, n);
+    Ch_SetShadeID(c, v, n);
     return 0;
 }
 
@@ -424,7 +424,7 @@ int func_00153DE0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    func_00117D58(chr, v1);
+    Ch_TextureSetAnimTimer(chr, v1);
     return 0;
 }
 

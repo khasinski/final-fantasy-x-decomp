@@ -5,7 +5,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_fx_slot.h"
 #include "ffx/movie_work.h"
-int func_002D47E8(float a, float b, float c, float d, float e, float f);
+int Math_FacingWithin(float a, float b, float c, float d, float e, float f);
 void func_00110270(Chr *chr, float v);
 
 int func_0013CA80(Actor *s, int i) {
@@ -24,7 +24,7 @@ void func_0013CAD0(Actor *s, ActorBind *e, int off) {
 void func_0013CAF0(int id, int slot, int off) {
     Actor *x = AtelGetBasicWork(id);
 
-    func_0013CAD0(x, func_0013C9C8(x, slot), off);
+    func_0013CAD0(x, get_ptr32_func(x, slot), off);
 }
 
 int func_0013CB48(Actor *s, ActorBind *e) {
@@ -80,7 +80,7 @@ int func_0013CCA0(int v) {
     return v & 0x80;
 }
 
-int func_0013CCA8(int flag, u8 *p) {
+int AtelFetchCommandMain(int flag, u8 *p) {
     int c = p[0];
     int v;
 
@@ -93,8 +93,8 @@ int func_0013CCA8(int flag, u8 *p) {
     return (c << 24) | v;
 }
 
-int func_0013CD18(Actor *s, ActorBind *e) {
-    return func_0013CCA8(0, (u8 *)func_0013CBF8(s, e));
+int AtelFetchCommand(Actor *s, ActorBind *e) {
+    return AtelFetchCommandMain(0, (u8 *)func_0013CBF8(s, e));
 }
 
 void func_0013CD40(Actor *s, ActorBind *e, int c) {
@@ -115,10 +115,10 @@ void func_0013CD40(Actor *s, ActorBind *e, int c) {
 void func_0013CDC8(int id, int off) {
     Actor *x = AtelGetBasicWork(id);
 
-    func_0013CD40(x, func_0013C9C8(x, x->slotIdx), off);
+    func_0013CD40(x, get_ptr32_func(x, x->slotIdx), off);
 }
 
-void func_0013CE10(Actor *a, ScriptCtx *ctx, float f) {
+void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f) {
     int n = ctx->argc;
 
     if (n >= ATEL_STACK_LIMIT) {
@@ -130,7 +130,7 @@ void func_0013CE10(Actor *a, ScriptCtx *ctx, float f) {
     ctx->argc = n;
 }
 
-int func_0013CE70(Actor *a, ScriptCtx *k)
+int Script_TopTwoInts(Actor *a, ScriptCtx *k)
 {
     if (k->tag[k->argc - 1] == k->tag[k->argc - 2]) {
         if (k->tag[k->argc - 1] == ATEL_STACK_INTEGER) {
@@ -170,7 +170,7 @@ int AtelPopStackInteger(Actor *a, ScriptCtx *ctx) {
     return r;
 }
 
-int func_0013CF40(Actor *a, ScriptCtx *ctx) {
+int AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
     int n = ctx->argc;
     int r;
 
@@ -197,7 +197,7 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
         char *fmt;
         int id;
         func_002EF240(D_0056A860);
-        b = func_0013C9C8(a, a->slotIdx);
+        b = get_ptr32_func(a, a->slotIdx);
         fmt = D_0056A878;
         id = a->id;
         a2 = func_0013CB48(a, b);
@@ -215,11 +215,11 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
     return r;
 }
 
-void *func_0013D068(Actor *a, int i) {
+void *AtelGetVarAdrs(Actor *a, int i) {
     return AtelGetRealVarAdrs(a, func_0013CC80(a, i));
 }
 
-enum AtelVarKind func_0013D098(Actor *s, int i) {
+enum AtelVarKind AtelGetVarType(Actor *s, int i) {
     return func_0013CC80(s, i) >> ATEL_VAR_KIND_SHIFT;
 }
 
@@ -227,7 +227,7 @@ int func_0013D0B8(Actor *s, int i) {
     return func_0013CC40(s, i);
 }
 
-int func_0013D0D8(enum AtelVarKind kind) {
+int AtelGetValueIncValue(enum AtelVarKind kind) {
     int r = 0;
 
     switch (kind) {
@@ -249,7 +249,7 @@ int func_0013D0D8(enum AtelVarKind kind) {
     return r;
 }
 
-void *func_0013D120(Actor *a, int idx, int n) {
+void *AtelGetValueAdrs(Actor *a, int idx, int n) {
     u32 w = func_0013CC80(a, idx);
     enum AtelVarKind kind = w >> ATEL_VAR_KIND_SHIFT;
     int cnt = func_0013CC40(a, idx);
@@ -261,13 +261,13 @@ void *func_0013D120(Actor *a, int idx, int n) {
     if (n >= cnt) {
         n = cnt - 1;
     }
-    return addr + func_0013D0D8(kind) * n;
+    return addr + AtelGetValueIncValue(kind) * n;
 }
 
-void func_0013D1C0(Actor *a, int idx, int n, int val, int clamp)
+void AtelSetValueInteger(Actor *a, int idx, int n, int val, int clamp)
 {
-    void *p = func_0013D120(a, idx, n);
-    enum AtelVarKind kind = func_0013D098(a, idx);
+    void *p = AtelGetValueAdrs(a, idx, n);
+    enum AtelVarKind kind = AtelGetVarType(a, idx);
 
     switch (kind) {
     case ATEL_VAR_U8:
@@ -328,10 +328,10 @@ void func_0013D1C0(Actor *a, int idx, int n, int val, int clamp)
     }
 }
 
-void func_0013D2E8(Actor *a, int idx, int n, int clamp, float f)
+void AtelSetValueFloat(Actor *a, int idx, int n, int clamp, float f)
 {
-    void *p = func_0013D120(a, idx, n);
-    enum AtelVarKind kind = func_0013D098(a, idx);
+    void *p = AtelGetValueAdrs(a, idx, n);
+    enum AtelVarKind kind = AtelGetVarType(a, idx);
     int val = (int)f;
 
     switch (kind) {
@@ -393,12 +393,12 @@ void func_0013D2E8(Actor *a, int idx, int n, int clamp, float f)
     }
 }
 
-int func_0013D410(Actor *a, int idx, int n)
+int AtelGetValueInteger(Actor *a, int idx, int n)
 {
-    void *p = func_0013D120(a, idx, n);
+    void *p = AtelGetValueAdrs(a, idx, n);
     int r = 0;
 
-    switch (func_0013D098(a, idx)) {
+    switch (AtelGetVarType(a, idx)) {
     case ATEL_VAR_U8:
         r = *(u8 *)p;
         break;
@@ -422,10 +422,10 @@ int func_0013D410(Actor *a, int idx, int n)
     return r;
 }
 
-float func_0013D4C8(Actor *a, int idx, int n)
+float AtelGetValueFloat(Actor *a, int idx, int n)
 {
-    void *p = func_0013D120(a, idx, n);
-    enum AtelVarKind kind = func_0013D098(a, idx);
+    void *p = AtelGetValueAdrs(a, idx, n);
+    enum AtelVarKind kind = AtelGetVarType(a, idx);
     float r = 0;
 
     switch (kind) {
@@ -454,25 +454,25 @@ float func_0013D4C8(Actor *a, int idx, int n)
     return r;
 }
 
-void func_0013D5D8(Actor *a, ScriptCtx *ctx, int idx, int v) {
+void Script_PushVar(Actor *a, ScriptCtx *ctx, int idx, int v) {
     if ((func_0013CC80(a, idx) >> ATEL_VAR_KIND_SHIFT) == ATEL_VAR_FLOAT) {
-        func_0013CE10(a, ctx, func_0013D4C8(a, idx, v));
+        AtelPushStackFloat(a, ctx, AtelGetValueFloat(a, idx, v));
     } else {
-        AtelPushStackInteger(a, ctx, func_0013D410(a, idx, v));
+        AtelPushStackInteger(a, ctx, AtelGetValueInteger(a, idx, v));
     }
 }
 
 void func_0013D680(Actor *a, ScriptCtx *ctx, int idx) {
-    func_0013D5D8(a, ctx, idx, 0);
+    Script_PushVar(a, ctx, idx, 0);
 }
 
-void func_0013D688(Actor *a, ScriptCtx *ctx, int idx) {
-    func_0013D5D8(a, ctx, idx, AtelPopStackInteger(a, ctx));
+void Script_PushVarElem(Actor *a, ScriptCtx *ctx, int idx) {
+    Script_PushVar(a, ctx, idx, AtelPopStackInteger(a, ctx));
 }
 
-void func_0013D6D8(Actor *a, ScriptCtx *ctx, int idx) {
+void Script_PushVarRef(Actor *a, ScriptCtx *ctx, int idx) {
     int base = func_0013CC80(a, idx);
-    enum AtelVarKind kind = func_0013D098(a, idx);
+    enum AtelVarKind kind = AtelGetVarType(a, idx);
     int n = AtelPopStackInteger(a, ctx);
     int cnt = func_0013CC40(a, idx);
 
@@ -482,7 +482,7 @@ void func_0013D6D8(Actor *a, ScriptCtx *ctx, int idx) {
     if (n >= cnt) {
         n = cnt - 1;
     }
-    AtelPushStackInteger(a, ctx, base + func_0013D0D8(kind) * n);
+    AtelPushStackInteger(a, ctx, base + AtelGetValueIncValue(kind) * n);
 }
 
 int func_0013D790(ScriptCtx *p) {
@@ -497,7 +497,7 @@ void func_0013D7A0(ScriptCtx *p) {
     func_0013D798(p, 0);
 }
 
-AtelSignal *func_0013D7A8(Actor *a, ActorBind *op) {
+AtelSignal *AtelSearchReplySignal(Actor *a, ActorBind *op) {
     AtelOpState *q = &op->pending;
     u16 x = q->signal.entry;
     u16 z = q->signal.level;
@@ -530,16 +530,16 @@ void func_0013D858(float f) {
 int func_0013D868(Actor *a, float w, float x, float y, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return func_002D4850(w, x - st->x, y - st->y, z - st->z);
+    return Math_InRadius(w, x - st->x, y - st->y, z - st->z);
 }
 
 int func_0013D8D0(Actor *a, float w, float x, float y, float z) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
-    return func_002D4850(w, x - st->x, 0.0f, z - st->z);
+    return Math_InRadius(w, x - st->x, 0.0f, z - st->z);
 }
 
-void func_0013D928(float *out, ScriptSpline *path, float f) {
+void Atel_CalcSpline(float *out, ScriptSpline *path, float f) {
     if (f < 0.0f) {
         f = 0.0f;
     }
@@ -556,7 +556,7 @@ void func_0013D960(float *out, ScriptSpline *path, float f) {
     if (f > 1.0f) {
         f = 1.0f;
     }
-    func_002D5188(out, path->points, path->count, f);
+    TkMtCalcSplineTangent(out, path->points, path->count, f);
 }
 
 void func_0013D998(float *out, ScriptSpline *path, float f) {
@@ -566,7 +566,7 @@ void func_0013D998(float *out, ScriptSpline *path, float f) {
     if (f > 1.0f) {
         f = 1.0f;
     }
-    func_002D5450(out, path->points, path->count, f);
+    TkMtCalcSpline3Tangent(out, path->points, path->count, f);
 }
 
 void func_0013D9D0(float *out, ScriptSpline *path, float f) {
@@ -576,10 +576,10 @@ void func_0013D9D0(float *out, ScriptSpline *path, float f) {
     if (f > 1.0f) {
         f = 1.0f;
     }
-    func_002D5448(out, path->points, path->count, f);
+    TkMtCalcSpline3(out, path->points, path->count, f);
 }
 
-void func_0013DA08(Actor *a, ActorBind *op)
+void Atel_SyncWorkerPos(Actor *a, ActorBind *op)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     EvGameState *g;
@@ -589,7 +589,7 @@ void func_0013DA08(Actor *a, ActorBind *op)
     st->pz = st->z;
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
         Ch_GetPos(a->character, &st->x, &st->y, &st->z);
-        a->config.bytes.savedFieldMode = func_00110560(a->character);
+        a->config.bytes.savedFieldMode = Ch_GetFieldMode(a->character);
     }
     g = D_0058E3D8;
     if (a->id == g->controlledActorId) {
@@ -603,7 +603,7 @@ void func_0013DA08(Actor *a, ActorBind *op)
         g->motion.current[3] = 1.0f;
         if (a->character != 0) {
             AtelSetBattleSceneGroup(Ch_IdGetEncount(a->character));
-            AtelSetSaveDicIndex(func_00121AB0(a->character));
+            AtelSetSaveDicIndex(Ch_IdGetDictionary(a->character));
         } else {
             AtelSetBattleSceneGroup(0);
             AtelSetSaveDicIndex(0);
@@ -611,9 +611,9 @@ void func_0013DA08(Actor *a, ActorBind *op)
     }
 }
 
-float func_002D4798(int mode, float a, float b, float c);
+float Math_AngleStepMode(int mode, float a, float b, float c);
 
-void func_0013DB38(Actor *a, ActorBind *op)
+void Atel_MoveUpdate(Actor *a, ActorBind *op)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *s = op->movement;
@@ -625,7 +625,7 @@ void func_0013DB38(Actor *a, ActorBind *op)
 
     if ((flags & (ATEL_MOVE_FACE_TARGET | ATEL_MOVE_TRACK_ACTOR)) ==
         (ATEL_MOVE_FACE_TARGET | ATEL_MOVE_TRACK_ACTOR)) {
-        func_0013EB20(a, s->targetActor);
+        Atel_SetLevelTarget(a, s->targetActor);
     }
     scale = 1.0f;
     flags &= ~ATEL_MOVE_OPTIONS;
@@ -656,7 +656,7 @@ void func_0013DB38(Actor *a, ActorBind *op)
                 }
             } else {
                 float r0, r1;
-                func_002D45C0(&out[0], &out[1], st->x, st->y, st->z, tx, ty, tz);
+                Math_YawPitchTo(&out[0], &out[1], st->x, st->y, st->z, tx, ty, tz);
                 r0 = s->yawStep;
                 r1 = s->pitchStep;
                 if (s->flags & ATEL_MOVE_SNAP_DIRECTION) {
@@ -664,8 +664,8 @@ void func_0013DB38(Actor *a, ActorBind *op)
                 }
                 r0 *= scale;
                 r1 *= scale;
-                st->moveYaw = func_002D46B0(st->moveYaw, out[0], r0);
-                st->movePitch = func_002D46B0(st->movePitch, out[1], r1);
+                st->moveYaw = Math_AngleStep(st->moveYaw, out[0], r0);
+                st->movePitch = Math_AngleStep(st->movePitch, out[1], r1);
             }
         }
         d[0] = s->target.x - st->x;
@@ -731,11 +731,11 @@ void func_0013DB38(Actor *a, ActorBind *op)
             if (t > 1.0f) t = 1.0f;
             if (s->spline != 0) {
                 if (flags == ATEL_MOVE_SPLINE) {
-                    func_0013D928(pos, s->spline, t);
+                    Atel_CalcSpline(pos, s->spline, t);
                 } else {
                     func_0013D9D0(pos, s->spline, t);
                 }
-                func_002D45C0(&st->moveYaw, &st->movePitch, st->x, st->y, st->z, pos[0], pos[1], pos[2]);
+                Math_YawPitchTo(&st->moveYaw, &st->movePitch, st->x, st->y, st->z, pos[0], pos[1], pos[2]);
                 st->speed = func_002D4290(func_002D4278(pos[0] - st->x, pos[1] - st->y, pos[2] - st->z));
             } else {
                 s->progress = s->durationOrStep + 1.0f;
@@ -778,7 +778,7 @@ void func_0013DB38(Actor *a, ActorBind *op)
     }
 }
 
-void func_0013E150(Actor *a, void *op)
+void Atel_TurnUpdate(Actor *a, void *op)
 {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *movement = ((ActorBind *)op)->movement;
@@ -846,19 +846,19 @@ void func_0013E150(Actor *a, void *op)
                 mode = 2;
             }
             if (flags & ATEL_ROT_TRACK_ACTOR) {
-                func_0013EC20(a, s->targetActor);
+                Atel_TurnToWorker(a, s->targetActor);
             }
-            func_002D45C0(&ox, &oy, st->x, st->y, st->z, movement->target.x, movement->target.y, movement->target.z);
-            s->delta.yaw = func_002D4338(s->delta.yaw + ox - s->target.yaw);
-            s->delta.pitch = func_002D4338(s->delta.pitch + oy - s->target.pitch);
+            Math_YawPitchTo(&ox, &oy, st->x, st->y, st->z, movement->target.x, movement->target.y, movement->target.z);
+            s->delta.yaw = Math_WrapAngle(s->delta.yaw + ox - s->target.yaw);
+            s->delta.pitch = Math_WrapAngle(s->delta.pitch + oy - s->target.pitch);
             s->target.yaw = ox;
             s->target.pitch = oy;
-            st->pose.rotation.yaw = func_002D4798(mode, st->pose.rotation.yaw, s->target.yaw, spd * ease * scale);
-            st->pose.rotation.pitch = func_002D4798(mode, st->pose.rotation.pitch, s->target.pitch, s->pitchStep * ease * scale);
+            st->pose.rotation.yaw = Math_AngleStepMode(mode, st->pose.rotation.yaw, s->target.yaw, spd * ease * scale);
+            st->pose.rotation.pitch = Math_AngleStepMode(mode, st->pose.rotation.pitch, s->target.pitch, s->pitchStep * ease * scale);
         } else {
-            st->pose.rotation.yaw = func_002D4338(st->pose.rotation.yaw + s->speed);
-            st->pose.rotation.pitch = func_002D4338(st->pose.rotation.pitch + s->pitchStep);
-            st->pose.rotation.roll = func_002D4338(st->pose.rotation.roll + s->rollStep);
+            st->pose.rotation.yaw = Math_WrapAngle(st->pose.rotation.yaw + s->speed);
+            st->pose.rotation.pitch = Math_WrapAngle(st->pose.rotation.pitch + s->pitchStep);
+            st->pose.rotation.roll = Math_WrapAngle(st->pose.rotation.roll + s->rollStep);
         }
         break;
     case 3: {
@@ -874,20 +874,20 @@ void func_0013E150(Actor *a, void *op)
         if (flags & ATEL_ROT_FACE_TARGET) {
             float ox, oy;
             if (flags & ATEL_ROT_TRACK_ACTOR) {
-                func_0013EC20(a, s->targetActor);
+                Atel_TurnToWorker(a, s->targetActor);
             }
-            func_002D45C0(&ox, &oy, st->x, st->y, st->z, movement->target.x, movement->target.y, movement->target.z);
-            s->delta.yaw = func_002D4338(s->delta.yaw + ox - s->target.yaw);
-            s->delta.pitch = func_002D4338(s->delta.pitch + oy - s->target.pitch);
+            Math_YawPitchTo(&ox, &oy, st->x, st->y, st->z, movement->target.x, movement->target.y, movement->target.z);
+            s->delta.yaw = Math_WrapAngle(s->delta.yaw + ox - s->target.yaw);
+            s->delta.pitch = Math_WrapAngle(s->delta.pitch + oy - s->target.pitch);
         }
         if (t >= 1.0f) {
             st->pose.rotation.yaw = s->target.yaw;
             st->pose.rotation.pitch = s->target.pitch;
             st->pose.rotation.roll = s->target.roll;
         } else if (t == 0.0f) {
-            st->pose.rotation.yaw = func_002D4338(s->target.yaw + s->delta.yaw);
-            st->pose.rotation.pitch = func_002D4338(s->target.pitch + s->delta.pitch);
-            st->pose.rotation.roll = func_002D4338(s->target.roll + s->delta.roll);
+            st->pose.rotation.yaw = Math_WrapAngle(s->target.yaw + s->delta.yaw);
+            st->pose.rotation.pitch = Math_WrapAngle(s->target.pitch + s->delta.pitch);
+            st->pose.rotation.roll = Math_WrapAngle(s->target.roll + s->delta.roll);
         } else {
             float u;
             d0 = 0.0f;
@@ -916,9 +916,9 @@ void func_0013E150(Actor *a, void *op)
                 }
             }
             u = 1.0f - t;
-            st->pose.rotation.yaw = func_002D4338(s->target.yaw + (s->delta.yaw + d0) * u);
-            st->pose.rotation.pitch = func_002D4338(s->target.pitch + (s->delta.pitch + d1) * u);
-            st->pose.rotation.roll = func_002D4338(s->target.roll + (s->delta.roll + d2) * u);
+            st->pose.rotation.yaw = Math_WrapAngle(s->target.yaw + (s->delta.yaw + d0) * u);
+            st->pose.rotation.pitch = Math_WrapAngle(s->target.pitch + (s->delta.pitch + d1) * u);
+            st->pose.rotation.roll = Math_WrapAngle(s->target.roll + (s->delta.roll + d2) * u);
         }
         break;
     }
@@ -935,11 +935,11 @@ void func_0013E150(Actor *a, void *op)
         if (flags & ATEL_ROT_FACE_TARGET) {
             float ox, oy;
             if (flags & ATEL_ROT_TRACK_ACTOR) {
-                func_0013EC20(a, s->targetActor);
+                Atel_TurnToWorker(a, s->targetActor);
             }
-            func_002D45C0(&ox, &oy, st->x, st->y, st->z, movement->target.x, movement->target.y, movement->target.z);
-            s->delta.yaw = func_002D4338(s->delta.yaw + ox - s->target.yaw);
-            s->delta.pitch = func_002D4338(s->delta.pitch + oy - s->target.pitch);
+            Math_YawPitchTo(&ox, &oy, st->x, st->y, st->z, movement->target.x, movement->target.y, movement->target.z);
+            s->delta.yaw = Math_WrapAngle(s->delta.yaw + ox - s->target.yaw);
+            s->delta.pitch = Math_WrapAngle(s->delta.pitch + oy - s->target.pitch);
         }
         if (t >= 0.5f) {
             t = 1.0f - t;
@@ -952,9 +952,9 @@ void func_0013E150(Actor *a, void *op)
             st->pose.rotation.pitch = s->target.pitch;
             st->pose.rotation.roll = s->target.roll;
         } else if (t <= 0.0f) {
-            st->pose.rotation.yaw = func_002D4338(s->delta.yaw + s->target.yaw);
-            st->pose.rotation.pitch = func_002D4338(s->delta.pitch + s->target.pitch);
-            st->pose.rotation.roll = func_002D4338(s->delta.roll + s->target.roll);
+            st->pose.rotation.yaw = Math_WrapAngle(s->delta.yaw + s->target.yaw);
+            st->pose.rotation.pitch = Math_WrapAngle(s->delta.pitch + s->target.pitch);
+            st->pose.rotation.roll = Math_WrapAngle(s->delta.roll + s->target.roll);
         } else {
             float u;
             d0 = 0.0f;
@@ -983,9 +983,9 @@ void func_0013E150(Actor *a, void *op)
                 }
             }
             u = 1.0f - t;
-            st->pose.rotation.yaw = func_002D4338(s->target.yaw + (s->delta.yaw + d0) * u);
-            st->pose.rotation.pitch = func_002D4338(s->target.pitch + (s->delta.pitch + d1) * u);
-            st->pose.rotation.roll = func_002D4338(s->target.roll + (s->delta.roll + d2) * u);
+            st->pose.rotation.yaw = Math_WrapAngle(s->target.yaw + (s->delta.yaw + d0) * u);
+            st->pose.rotation.pitch = Math_WrapAngle(s->target.pitch + (s->delta.pitch + d1) * u);
+            st->pose.rotation.roll = Math_WrapAngle(s->target.roll + (s->delta.roll + d2) * u);
         }
         break;
     }
@@ -997,19 +997,19 @@ void func_0013E150(Actor *a, void *op)
 #undef s
 }
 
-void func_0013E850(Actor *a) {
+void Atel_SyncChrDir(Actor *a) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        st->moveYaw = func_001102F8(a->character);
+        st->moveYaw = Ch_GetDir(a->character);
     }
 }
 
-void func_0013E8A8(Actor *a) {
+void Atel_SyncChrRot(Actor *a) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        st->pose.rotation.yaw = func_002D4338(func_00110288(a->character));
+        st->pose.rotation.yaw = Math_WrapAngle(Ch_GetRot(a->character));
     }
 }
 
@@ -1017,15 +1017,15 @@ void func_0013E908(Actor *a) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        st->pose.rotation.yaw = func_002D4338(func_001102F8(a->character));
+        st->pose.rotation.yaw = Math_WrapAngle(Ch_GetDir(a->character));
     }
 }
 
-void func_0013E968(Actor *a, ActorBind *op) {
+void Atel_ApplyChrDir(Actor *a, ActorBind *op) {
     float f = AtelGetPosWorkAdrs(a)->moveYaw;
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        func_00110308(a->character, f);
+        Ch_SetDir(a->character, f);
     }
 }
 
@@ -1036,7 +1036,7 @@ void func_0013E9B8(Actor *a, ActorBind *op) {
     u16 h2 = s->flags;
 
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        func_00110300(a->character, f);
+        Ch_SetRot(a->character, f);
     }
     switch (h2 & ATEL_ROT_MODE) {
     case 5:
@@ -1045,7 +1045,7 @@ void func_0013E9B8(Actor *a, ActorBind *op) {
     case 4:
         if (s->progress > s->durationOrStep && !(s->flags & ATEL_ROT_KEEP_ACTIVE)) {
             s->flags &= (ATEL_ROT_SYNC_DIRECTION | ATEL_ROT_KEEP_ACTIVE);
-            func_0013BE58(a, -1);
+            Script_StopTurn(a, -1);
         }
         break;
     }
@@ -1054,38 +1054,38 @@ void func_0013E9B8(Actor *a, ActorBind *op) {
             (!(s->flags & ATEL_ROT_CHECK_ROLL) || st->pose.rotation.roll == s->target.roll)) {
             if (!(s->flags & ATEL_ROT_KEEP_ACTIVE)) {
                 s->flags &= (ATEL_ROT_SYNC_DIRECTION | ATEL_ROT_KEEP_ACTIVE);
-                func_0013BE58(a, -1);
+                Script_StopTurn(a, -1);
             }
         }
     }
 done:;
 }
 
-int func_0013EB20(Actor *a, int v) {
-    ActorBind *b = func_0013C9C8(a, a->slotIdx);
+int Atel_SetLevelTarget(Actor *a, int v) {
+    ActorBind *b = get_ptr32_func(a, a->slotIdx);
     ActorState *st = AtelGetPosWorkAdrs(AtelGetBasicWork(v));
 
     b->movement->targetActor = v;
-    func_0013BCE0(a, st->x, st->y, st->z);
+    Atel_SetLevelVectors(a, st->x, st->y, st->z);
 }
 
-void func_0013EB88(Actor *a, float x, float y, float z) {
-    ActorRotation *s = func_0013C9C8(a, a->slotIdx)->rotation;
+void Atel_TurnToPoint(Actor *a, float x, float y, float z) {
+    ActorRotation *s = get_ptr32_func(a, a->slotIdx)->rotation;
     ActorState *st = AtelGetPosWorkAdrs(a);
     float out[2];
 
-    func_002D45C0(&out[0], &out[1], st->x, st->y, st->z, x, y, z);
+    Math_YawPitchTo(&out[0], &out[1], st->x, st->y, st->z, x, y, z);
     s->target.yaw = out[0];
     s->target.pitch = out[1];
 }
 
-int func_0013EC20(Actor *a, int v) {
-    ActorBind *b = func_0013C9C8(a, a->slotIdx);
+int Atel_TurnToWorker(Actor *a, int v) {
+    ActorBind *b = get_ptr32_func(a, a->slotIdx);
     ActorState *st;
 
     b->rotation->targetActor = v;
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(v));
-    func_0013EB88(a, st->x, st->y, st->z);
+    Atel_TurnToPoint(a, st->x, st->y, st->z);
 }
 
 static inline unsigned int AtelMoveMode(u16 flags)
@@ -1103,7 +1103,7 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
         spd = st->speed;
     }
     if (a->bindingType == ATEL_BIND_CHARACTER && a->character != 0) {
-        int m = func_00110560(a->character);
+        int m = Ch_GetFieldMode(a->character);
         if (m != 0) {
             if (m != 2) {
                 goto set_sp; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1159,7 +1159,7 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
     case ATEL_MOVE_LINEAR:
     case ATEL_MOVE_ARC:
         if (s->progress > s->durationOrStep) {
-            func_0013BD70(a, -1);
+            Script_StopMove(a, -1);
             s->flags = 0;
             st->x = s->target.x;
             st->y = s->target.y;
@@ -1169,7 +1169,7 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
     case ATEL_MOVE_SPLINE:
     case ATEL_MOVE_SPLINE_ALT:
         if (s->progress > s->durationOrStep) {
-            func_0013BD70(a, -1);
+            Script_StopMove(a, -1);
             s->flags = 0;
             s->spline = 0;
         }
@@ -1183,13 +1183,13 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
         }
         if (r != 0) {
             if ((u8)AtelMoveMode(s->flags)) {
-                func_0013BD70(a, -1);
+                Script_StopMove(a, -1);
             }
             s->flags = 0;
         }
         if (s->flags & ATEL_MOVE_REACHED) {
             if ((u8)AtelMoveMode(s->flags)) {
-                func_0013BD70(a, -1);
+                Script_StopMove(a, -1);
                 s->flags &= ATEL_MOVE_SNAP_POSITION;
             }
         }
@@ -1198,10 +1198,10 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
     }
 }
 
-int func_002D5458(float *a, float *b, float *c, float *d);
-float func_002D5540(float *a, float *b, float *c, float *d);
+int Math_SegmentsCross(float *a, float *b, float *c, float *d);
+float Math_CrossHeightGap(float *a, float *b, float *c, float *d);
 
-void func_0013EF90(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry) {
+void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry) {
     float v0[4];
     float v1[4];
     float v2[4];
@@ -1235,9 +1235,9 @@ void func_0013EF90(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry) {
     if (v2[0] != v3[0] || v2[2] != v3[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
         int res;
         a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
-        res = func_002D5458(v2, v3, v0, v1);
+        res = Math_SegmentsCross(v2, v3, v0, v1);
         if (res != 0) {
-            float d = func_002D5540(v2, v3, v0, v1);
+            float d = Math_CrossHeightGap(v2, v3, v0, v1);
             if (halfHeight <= 0.0f || d <= halfHeight) {
                 if (entry == 0) {
                     if (res > 0) {
@@ -1259,14 +1259,14 @@ void func_0013EF90(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry) {
     }
 }
 
-void func_0013F1D8(Actor *a, ActorBind *op) {
+void Atel_CheckLineCrosses(Actor *a, ActorBind *op) {
     AtelExtraSignalPool *pool;
     AtelCrossingTarget *entry;
     u16 *signalEntries;
     int left;
     u16 id, signalEntry, sentinel;
 
-    func_0013EF90(a, op, AtelGetPosWorkAdrs(a)->targetActor, 0);
+    Atel_CheckLineCross(a, op, AtelGetPosWorkAdrs(a)->targetActor, 0);
     pool = a->work.compact.extraPool;
     if (pool) {
         /* DEBT(ORDER): initialize the signal entry stream before the record cursor. */
@@ -1278,7 +1278,7 @@ void func_0013F1D8(Actor *a, ActorBind *op) {
             id = entry->actorId;
             signalEntry = *signalEntries;
             if (id != sentinel && signalEntry)
-                func_0013EF90(a, op, id, entry);
+                Atel_CheckLineCross(a, op, id, entry);
             signalEntries += sizeof(*entry) / sizeof(*signalEntries);
             left--;
             entry++;
@@ -1286,7 +1286,7 @@ void func_0013F1D8(Actor *a, ActorBind *op) {
     }
 }
 
-float func_002D5AE8(float *a, float *b, float *c);
+float Math_SegmentNearestT(float *a, float *b, float *c);
 
 void func_0013F288(Actor *a, ActorBind *op, Actor *target) {
     float v0[4];
@@ -1317,9 +1317,9 @@ void func_0013F288(Actor *a, ActorBind *op, Actor *target) {
     halfHeight = st->halfHeight;
     if (v2[0] != v3[0] || v2[2] != v3[2] || (a->flags34.w & ATEL_TRIGGER_DIRTY)) {
         a->flags34.w &= ~ATEL_TRIGGER_DIRTY;
-        crossed = func_002D5458(v2, v3, v0, v1);
+        crossed = Math_SegmentsCross(v2, v3, v0, v1);
         if (crossed != 0) {
-            float d = func_002D5540(v2, v3, v0, v1);
+            float d = Math_CrossHeightGap(v2, v3, v0, v1);
             if (halfHeight <= 0.0f || d <= halfHeight) {
                 if (crossed > 0) {
                     a->flags34.w = (a->flags34.w & ~0x60000) | 0x20000;
@@ -1333,7 +1333,7 @@ void func_0013F288(Actor *a, ActorBind *op, Actor *target) {
             }
         }
     }
-    t = func_002D5AE8(v3, v0, v1);
+    t = Math_SegmentNearestT(v3, v0, v1);
     {
         float p3x = v3[0];
         float p3y = v3[1];
@@ -1366,7 +1366,7 @@ void func_0013F288(Actor *a, ActorBind *op, Actor *target) {
 
             if (dist2 <= t && (halfHeight <= 0.0f || (p3y <= cy + halfHeight && cy - halfHeight <= p3y))) {
                 if (D_0058E3D8->interactionActorId == 0xFFFF || t < D_0058E3D8->interactionScore) {
-                    if (func_002D47E8(st2->pose.rotation.yaw, st->interaction.facingAngle, p3x, p3z, cx, cz)) {
+                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, p3x, p3z, cx, cz)) {
                         D_0058E3D8->interactionScore = t;
                         D_0058E3D8->interactionActorId = a->id;
                     }
@@ -1653,7 +1653,7 @@ void func_0013FB40(Actor *a, ActorBind *op, Actor *target)
             }
             if (hit) {
                 if (D_0058E3D8->interactionActorId == 0xFFFF || r2 < D_0058E3D8->interactionScore) {
-                    if (func_002D47E8(st2->pose.rotation.yaw, st->interaction.facingAngle, D_0058E3D8->motion.current[0], D_0058E3D8->motion.current[2], st->x, st->z)) {
+                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, D_0058E3D8->motion.current[0], D_0058E3D8->motion.current[2], st->x, st->z)) {
                         D_0058E3D8->interactionScore = r2;
                         D_0058E3D8->interactionActorId = a->id;
                     }
@@ -1664,7 +1664,7 @@ void func_0013FB40(Actor *a, ActorBind *op, Actor *target)
 }
 
 float fabsf(float);
-int func_00140038(Actor *a, ActorBind *op, Actor *a2)
+int Atel_CheckTouchTalk(Actor *a, ActorBind *op, Actor *a2)
 {
     int ret = 0;
     ActorState *st = AtelGetPosWorkAdrs(a);
@@ -1736,7 +1736,7 @@ int func_00140038(Actor *a, ActorBind *op, Actor *a2)
             }
             if (hit != 0) {
                 if (D_0058E3D8->interactionActorId == 0xFFFF || dist < D_0058E3D8->interactionScore) {
-                    if (func_002D47E8(st2->pose.rotation.yaw, st->interaction.facingAngle, cx, cz, px, pz)) {
+                    if (Math_FacingWithin(st2->pose.rotation.yaw, st->interaction.facingAngle, cx, cz, px, pz)) {
                         D_0058E3D8->interactionScore = dist;
                         D_0058E3D8->interactionActorId = a->id;
                     }
@@ -1747,7 +1747,7 @@ int func_00140038(Actor *a, ActorBind *op, Actor *a2)
     return ret;
 }
 
-void func_001402F8(Actor *a, ActorBind *op)
+void Atel_ApplyPolarMove(Actor *a, ActorBind *op)
 {
     ActorBind *bind;
     ActorState *st;
@@ -1760,7 +1760,7 @@ void func_001402F8(Actor *a, ActorBind *op)
     case 3:
     case ATEL_BIND_GROUP:
     case ATEL_BIND_DOBJ:
-        bind = func_0013C9C8(a, a->slotIdx);
+        bind = get_ptr32_func(a, a->slotIdx);
         st = AtelGetPosWorkAdrs(a);
         speed = st->speed;
         if (a->bindingType != ATEL_BIND_GROUP && a->bindingType != ATEL_BIND_DOBJ) {
@@ -1768,7 +1768,7 @@ void func_001402F8(Actor *a, ActorBind *op)
         } else {
             speed /= 10.0f;
         }
-        func_002D4D58(d, speed, st->moveYaw, st->movePitch);
+        Math_PolarToVector(d, speed, st->moveYaw, st->movePitch);
         st->x += d[0];
         st->y += d[1];
         st->z += d[2];
@@ -1805,17 +1805,17 @@ void func_00140468(Actor *a, ActorBind *op)
         Ch_ClothReset(a->character);
         a->flags38.raw &= ~1;
     }
-    func_0013DA08(a, op);
+    Atel_SyncWorkerPos(a, op);
     if (a->flags38.raw & 4) {
         if (D_0058E3D8->flags.w & 0x3000000) {
             st = AtelGetPosWorkAdrs(a);
-            func_0013E850(a);
+            Atel_SyncChrDir(a);
             st->pose.rotation.yaw = st->moveYaw;
         }
     }
 }
 
-void func_00140558(Actor *a, ActorBind *op)
+void Atel_WorkerFrame(Actor *a, ActorBind *op)
 {
     u16 id;
 
@@ -1830,7 +1830,7 @@ void func_00140558(Actor *a, ActorBind *op)
         }
         break;
     case 5:
-        func_0013F1D8(a, op);
+        Atel_CheckLineCrosses(a, op);
         break;
     case 3:
         if (id != 0xFFFF) {
@@ -1841,19 +1841,19 @@ void func_00140558(Actor *a, ActorBind *op)
         func_0013F6D8(a, op);
         break;
     case 1:
-        func_0013DB38(a, op);
-        func_0013E150(a, op);
+        Atel_MoveUpdate(a, op);
+        Atel_TurnUpdate(a, op);
         if (!(a->flags34.w & 0x20)) {
             func_0013EC80(a, op);
-            func_0013E968(a, op);
+            Atel_ApplyChrDir(a, op);
             func_0013E9B8(a, op);
-            func_001402F8(a, op);
+            Atel_ApplyPolarMove(a, op);
         } else {
-            func_0013E850(a);
-            func_0013E8A8(a);
+            Atel_SyncChrDir(a);
+            Atel_SyncChrRot(a);
         }
         if (id != 0xFFFF) {
-            func_00140038(a, op, AtelGetBasicWork(id));
+            Atel_CheckTouchTalk(a, op, AtelGetBasicWork(id));
         }
         break;
     }
@@ -1863,7 +1863,7 @@ int func_001406E8(void) {
     return 1;
 }
 
-int func_001406F0(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunning)
+int Script_OpReqSw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunning)
 {
     int ok = 1;
     int x, y, z;
@@ -1883,11 +1883,11 @@ int func_001406F0(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunni
         switch (op) {
         case 0x4B:
         case 0x4E:
-            res = func_00142688(a->id, y, 1, z, x);
+            res = AtelRegistSignalWithoutSameTag(a->id, y, 1, z, x);
             break;
         case 0x4A:
         case 0x4D:
-            res = func_00142530(a->id, y, 1, z, x);
+            res = AtelRegistSignal(a->id, y, 1, z, x);
             break;
         case 0x37:
         default:
@@ -1909,7 +1909,7 @@ int func_001406F0(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunni
     return 0;
 }
 
-int func_00140878(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunning)
+int Script_OpReqEw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunning)
 {
     int ok = 1;
     int x, y, z;
@@ -1929,11 +1929,11 @@ int func_00140878(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunni
         switch (op) {
         case 0x50:
         case 0x53:
-            res = func_00142688(a->id, y, 2, z, x);
+            res = AtelRegistSignalWithoutSameTag(a->id, y, 2, z, x);
             break;
         case 0x4F:
         case 0x52:
-            res = func_00142530(a->id, y, 2, z, x);
+            res = AtelRegistSignal(a->id, y, 2, z, x);
             break;
         case 0x38:
         default:
@@ -1955,7 +1955,7 @@ int func_00140878(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunni
     return 0;
 }
 
-void func_00140A00(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
+void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
 {
     int ok = 1;
     int x, y, z;
@@ -1975,11 +1975,11 @@ void func_00140A00(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
         switch (op) {
         case 0x46:
         case 0x49:
-            res = func_00142688(a->id, y, 0, z, x);
+            res = AtelRegistSignalWithoutSameTag(a->id, y, 0, z, x);
             break;
         case 0x45:
         case 0x48:
-            res = func_00142530(a->id, y, 0, z, x);
+            res = AtelRegistSignal(a->id, y, 0, z, x);
             break;
         case 0x36:
         default:
@@ -1995,10 +1995,10 @@ void func_00140A00(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
 extern int D_0030B8C8[];
 int MsBattleCheck(void);
 int func_0013CA30(Actor *a, int n);
-int func_0013B008(int id);
-int func_00143FB8(Actor *a, int id, int signalEntry);
+int AtelGetPartyWorker(int id);
+int Script_Op7a(Actor *a, int id, int signalEntry);
 
-int func_00140B48(Actor *a, int mode, int cbFlag)
+int Script_Run(Actor *a, int mode, int cbFlag)
 {
     ActorBind *bind;
     ScriptCtx *ctx;
@@ -2032,7 +2032,7 @@ int func_00140B48(Actor *a, int mode, int cbFlag)
     }
 
     ctx = &a->stack;
-    bind = func_0013C9C8(a, a->slotIdx);
+    bind = get_ptr32_func(a, a->slotIdx);
     {
         float acc = a->frameAccumulator;
         acc += func_0013D818(a);
@@ -2057,13 +2057,13 @@ int func_00140B48(Actor *a, int mode, int cbFlag)
 check_wait:
     switch (bind->waitKind) {
     case 2:
-        if (func_00142748(bind->pending.signal.actor, bind->pending.signal.entry) != 0) {
+        if (AtelIsSignalQueued(bind->pending.signal.actor, bind->pending.signal.entry) != 0) {
             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         bind->waitKind = 0;
         goto check_wait; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 1: {
-        void *node = func_0013D7A8(a, bind);
+        void *node = AtelSearchReplySignal(a, bind);
         if (node == 0) {
             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -2099,7 +2099,7 @@ check_wait:
             }
         }
 
-        op = func_0013CD18(a, bind);
+        op = AtelFetchCommand(a, bind);
         advance = 1;
         flag10 = 1;
         steps++;
@@ -2127,7 +2127,7 @@ check_wait:
                     running = 1;
                     raw = savedOp;
                     flg = func_0013CCA0((u8)raw);
-                    arg = func_0013CCA8(flg, (u8 *)func_0013CBF8(a, bind)) & 0xFFFFFF;
+                    arg = AtelFetchCommandMain(flg, (u8 *)func_0013CBF8(a, bind)) & 0xFFFFFF;
                     op = raw & 0xFFFFFF7Fu;
                     op = (u8)op;
                     goto dispatch; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -2185,7 +2185,7 @@ check_wait:
     case 0x06:
     case 0x07: {
         res = 0;
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2206,7 +2206,7 @@ check_wait:
     case 0x08:
     case 0x0D: {
         res = 0;
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             u32 y = AtelPopStackInteger(a, ctx);
             u32 x = AtelPopStackInteger(a, ctx);
             res = (y < x);
@@ -2226,7 +2226,7 @@ check_wait:
     case 0x09:
     case 0x0C: {
         res = 0;
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             u32 y = AtelPopStackInteger(a, ctx);
             u32 x = AtelPopStackInteger(a, ctx);
             res = (y <= x);
@@ -2246,7 +2246,7 @@ check_wait:
     case 0x0A:
     case 0x0F: {
         res = 0;
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2267,7 +2267,7 @@ check_wait:
     case 0x0B:
     case 0x0E: {
         res = 0;
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2314,7 +2314,7 @@ check_wait:
         break;
     }
     case 0x14:
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2322,11 +2322,11 @@ check_wait:
         } else {
             float bf = AtelPopStackFloat(a, ctx);
             float xf = AtelPopStackFloat(a, ctx);
-            func_0013CE10(a, ctx, xf + bf);
+            AtelPushStackFloat(a, ctx, xf + bf);
         }
         break;
     case 0x15:
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2334,11 +2334,11 @@ check_wait:
         } else {
             float bf = AtelPopStackFloat(a, ctx);
             float xf = AtelPopStackFloat(a, ctx);
-            func_0013CE10(a, ctx, xf - bf);
+            AtelPushStackFloat(a, ctx, xf - bf);
         }
         break;
     case 0x16:
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2346,11 +2346,11 @@ check_wait:
         } else {
             float bf = AtelPopStackFloat(a, ctx);
             float xf = AtelPopStackFloat(a, ctx);
-            func_0013CE10(a, ctx, xf * bf);
+            AtelPushStackFloat(a, ctx, xf * bf);
         }
         break;
     case 0x17:
-        if (func_0013CE70(a, ctx)) {
+        if (Script_TopTwoInts(a, ctx)) {
             int x;
             b = AtelPopStackInteger(a, ctx);
             x = AtelPopStackInteger(a, ctx);
@@ -2358,7 +2358,7 @@ check_wait:
         } else {
             float bf = AtelPopStackFloat(a, ctx);
             float xf = AtelPopStackFloat(a, ctx);
-            func_0013CE10(a, ctx, xf / bf);
+            AtelPushStackFloat(a, ctx, xf / bf);
         }
         break;
     case 0x18: {
@@ -2384,14 +2384,14 @@ check_wait:
     }
     case 0x1A: {
         float xf = AtelPopStackFloat(a, ctx);
-        func_0013CE10(a, ctx, -xf);
+        AtelPushStackFloat(a, ctx, -xf);
         break;
     }
     case 0x22:
-        func_0013D688(a, ctx, arg);
+        Script_PushVarElem(a, ctx, arg);
         break;
     case 0x27:
-        func_0013D6D8(a, ctx, arg);
+        Script_PushVarRef(a, ctx, arg);
         break;
     case 0x23: {
         u32 v = func_0013CC80(a, arg);
@@ -2401,11 +2401,11 @@ check_wait:
         if (kind != ATEL_VAR_FLOAT) {
             int val = AtelPopStackInteger(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            func_0013D1C0(a, arg, idx, val, 0);
+            AtelSetValueInteger(a, arg, idx, val, 0);
         } else {
             float f = AtelPopStackFloat(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            func_0013D2E8(a, arg, idx, 0, f);
+            AtelSetValueFloat(a, arg, idx, 0, f);
         }
         break;
     }
@@ -2417,11 +2417,11 @@ check_wait:
         if (kind != ATEL_VAR_FLOAT) {
             int val = AtelPopStackInteger(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            func_0013D1C0(a, arg, idx, val, 1);
+            AtelSetValueInteger(a, arg, idx, val, 1);
         } else {
             float f = AtelPopStackFloat(a, ctx);
             int idx = AtelPopStackInteger(a, ctx);
-            func_0013D2E8(a, arg, idx, 1, f);
+            AtelSetValueFloat(a, arg, idx, 1, f);
         }
         break;
     }
@@ -2435,10 +2435,10 @@ check_wait:
         AtelGetRealVarAdrs(a, v);
         if (kind != ATEL_VAR_FLOAT) {
             int val = AtelPopStackInteger(a, ctx);
-            func_0013D1C0(a, arg, 0, val, 0);
+            AtelSetValueInteger(a, arg, 0, val, 0);
         } else {
             float f = AtelPopStackFloat(a, ctx);
-            func_0013D2E8(a, arg, 0, 0, f);
+            AtelSetValueFloat(a, arg, 0, 0, f);
         }
         break;
     }
@@ -2449,15 +2449,15 @@ check_wait:
         AtelGetRealVarAdrs(a, v);
         if (kind != ATEL_VAR_FLOAT) {
             int val = AtelPopStackInteger(a, ctx);
-            func_0013D1C0(a, arg, 0, val, 1);
+            AtelSetValueInteger(a, arg, 0, val, 1);
         } else {
             float f = AtelPopStackFloat(a, ctx);
-            func_0013D2E8(a, arg, 0, 1, f);
+            AtelSetValueFloat(a, arg, 0, 1, f);
         }
         break;
     }
     case 0x26:
-        func_0013CE10(a, ctx, bind->floatReg);
+        AtelPushStackFloat(a, ctx, bind->floatReg);
         break;
     case 0x67:
     case 0x68:
@@ -2475,7 +2475,7 @@ check_wait:
     case 0x72:
     case 0x73:
     case 0x74:
-        func_0013CE10(a, ctx, a->floatRegs[op - 0x6B]);
+        AtelPushStackFloat(a, ctx, a->floatRegs[op - 0x6B]);
         break;
     case 0x59:
     case 0x5A:
@@ -2511,7 +2511,7 @@ check_wait:
         bind->intRegs[1] = AtelPopStackInteger(a, ctx);
         break;
     case 0x2B:
-        AtelPushStackInteger(a, ctx, func_0013CF40(a, ctx));
+        AtelPushStackInteger(a, ctx, AtelFetchStackInteger(a, ctx));
         break;
     case 0x2D:
         AtelPushStackInteger(a, ctx, ((int *)((u8 *)a->blob + a->hdr->intConstantsOffset))[arg]);
@@ -2520,7 +2520,7 @@ check_wait:
         AtelPushStackInteger(a, ctx, (s16)arg);
         break;
     case 0x2F:
-        func_0013CE10(a, ctx, ((float *)((u8 *)a->blob + a->hdr->floatConstantsOffset))[arg]);
+        AtelPushStackFloat(a, ctx, ((float *)((u8 *)a->blob + a->hdr->floatConstantsOffset))[arg]);
         break;
     case 0x55:
         bind->intRegs[0] = AtelPopStackInteger(a, ctx);
@@ -2629,7 +2629,7 @@ check_wait:
         int x = AtelPopStackInteger(a, ctx);
         int y = AtelPopStackInteger(a, ctx);
         int z = AtelPopStackInteger(a, ctx);
-        res = func_0013B008(y);
+        res = AtelGetPartyWorker(y);
         if (x != 0 && res >= 0) {
             res = func_001425E0(a->id, res, 0, z, x);
         } else {
@@ -2644,14 +2644,14 @@ check_wait:
     case 0x47:
     case 0x48:
     case 0x49:
-        func_00140A00(op, bind, a, ctx);
+        Script_OpReq(op, bind, a, ctx);
         break;
     case 0x3A: {
         int x, z, id, r;
         x = AtelPopStackInteger(a, ctx);
         b = AtelPopStackInteger(a, ctx);
         z = AtelPopStackInteger(a, ctx);
-        id = func_0013B008(b);
+        id = AtelGetPartyWorker(b);
         if (x != 0 && id >= 0) {
             r = func_001425E0(a->id, id, 1, z, x);
         } else {
@@ -2675,7 +2675,7 @@ check_wait:
     case 0x4C:
     case 0x4D:
     case 0x4E:
-        running = func_001406F0(op, a, (OpRes1406 *)bind, ctx, running);
+        running = Script_OpReqSw(op, a, (OpRes1406 *)bind, ctx, running);
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
         break;
     case 0x3B: {
@@ -2683,7 +2683,7 @@ check_wait:
         x = AtelPopStackInteger(a, ctx);
         b = AtelPopStackInteger(a, ctx);
         z = AtelPopStackInteger(a, ctx);
-        id = func_0013B008(b);
+        id = AtelGetPartyWorker(b);
         if (x != 0 && id >= 0) {
             r = func_001425E0(a->id, id, 2, z, x);
         } else {
@@ -2707,14 +2707,14 @@ check_wait:
     case 0x51:
     case 0x52:
     case 0x53:
-        running = func_00140878(op, a, (OpRes1406 *)bind, ctx, running);
+        running = Script_OpReqEw(op, a, (OpRes1406 *)bind, ctx, running);
         a->flags34.w = (a->flags34.w & ~0x1C00) | 0x800;
         break;
     case 0x78: {
         int x = AtelPopStackInteger(a, ctx);
         int y = AtelPopStackInteger(a, ctx);
-        int id = func_0013B008(y);
-        if (func_00142748(id, x) != 0 && id >= 0) {
+        int id = AtelGetPartyWorker(y);
+        if (AtelIsSignalQueued(id, x) != 0 && id >= 0) {
             bind->pending.signal.actor = id;
             bind->pending.signal.entry = x;
             running = 0;
@@ -2726,7 +2726,7 @@ check_wait:
     case 0x77: {
         int x = AtelPopStackInteger(a, ctx);
         int id = AtelPopStackInteger(a, ctx);
-        if (func_00142748(id, x) != 0) {
+        if (AtelIsSignalQueued(id, x) != 0) {
             bind->pending.signal.actor = id;
             bind->pending.signal.entry = x;
             running = 0;
@@ -2745,7 +2745,7 @@ check_wait:
     case 0x7A: {
         int y = AtelPopStackInteger(a, ctx);
         int x = AtelPopStackInteger(a, ctx);
-        AtelPushStackInteger(a, ctx, func_00143FB8(a, x, y));
+        AtelPushStackInteger(a, ctx, Script_Op7a(a, x, y));
         break;
     }
     case 0x54:
@@ -2817,7 +2817,7 @@ check_wait:
     }
 
 done:
-    bind = func_0013C9C8(a, a->slotIdx);
+    bind = get_ptr32_func(a, a->slotIdx);
     if (cbFlag) {
         D_0058E3D8->afterExec(a, bind);
     }

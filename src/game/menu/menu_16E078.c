@@ -4,51 +4,51 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-int func_0016E078(int chr) {
+int KernelSaveCommand_30ac(int chr) {
     return MsGetSaveCommand(chr, 0x30AC);
 }
 
-int func_0016E098(int chr) {
+int KernelSaveCommand_30ad(int chr) {
     return MsGetSaveCommand(chr, 0x30AD);
 }
 
-int func_0016E0B8(int chr) {
+int KernelSaveCommand_30ae(int chr) {
     return MsGetSaveCommand(chr, 0x30AE);
 }
 
-int func_0016E0D8(int chr) {
+int KernelSaveCommand_30af(int chr) {
     return MsGetSaveCommand(chr, 0x30AF);
 }
 
-int func_0016E0F8(int chr) {
+int KernelSaveCommand_30b0(int chr) {
     return MsGetSaveCommand(chr, 0x30B0);
 }
 
-int func_0016E118(int chr) {
+int KernelSaveCommand_30b1(int chr) {
     return MsGetSaveCommand(chr, 0x30B1);
 }
 
-int func_0016E138(int chr) {
+int KernelSaveCommand_30b2(int chr) {
     return MsGetSaveCommand(chr, 0x30B2);
 }
 
-int func_0016E158(int chr) {
+int KernelSaveCommand_30b3(int chr) {
     return MsGetSaveCommand(chr, 0x30B3);
 }
 
-int func_0016E178(int chr) {
+int KernelSaveCommand_30b4(int chr) {
     return MsGetSaveCommand(chr, 0x30B4);
 }
 
-int func_0016E198(int chr) {
+int KernelSaveCommand_30b5(int chr) {
     return MsGetSaveCommand(chr, 0x30B5);
 }
 
-int func_0016E1B8(int chr) {
+int KernelSaveCommand_30b6(int chr) {
     return MsGetSaveCommand(chr, 0x30B6);
 }
 
-int func_0016E1D8(int chr) {
+int KernelSaveCommand_30b7(int chr) {
     return MsGetSaveCommand(chr, 0x30B7);
 }
 

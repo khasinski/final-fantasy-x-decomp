@@ -438,7 +438,7 @@ extern void (*D_0078AC60[])(void);
 extern s32 D_0078AC80; /* semaphore id */
 extern SemaParam D_0078AC88;
 extern s32 D_0078ACA0[3];
-extern void (*D_0078ACB0[3])(void); /* handlers installed by func_002D3F30 */
+extern void (*D_0078ACB0[3])(void); /* handlers installed by TkSetSyncVCallback */
 extern s32 D_0078ACBC;
 extern s32 D_0078ACC0[2]; /* per-port bit mask of connected slots */
 extern W10Pad D_0078ACC8[8][1]; /* DEBT(TYPE): inner dimension 1 reproduces the two equal-stride index terms; real shape unknown */
@@ -446,7 +446,7 @@ extern W10PadInfo D_0078AE80[2][1]; /* [port][slot] */
 extern PadBuffer D_0078AEC0[2][1]; /* [port][slot] DMA buffers */
 extern u8 D_0078B0C0[8][1][16]; /* DEBT(TYPE): see above; button-bit remap tables */
 /* volatile: shared with the vblank interrupt handler func_002D3E78 (sync ... ei, registered via
- * func_002D20D0), which bumps B100/B110 in func_002D3E08 and stores GS_CSR into B134; func_002D3FF0
+ * TkSetVsyncHandler), which bumps B100/B110 in func_002D3E08 and stores GS_CSR into B134; TkSyncV
  * polls B100 and reads B130/B134 in the main thread. */
 extern volatile s32 D_0078B0E0;
 extern volatile s32 D_0078B0F0;
@@ -473,7 +473,7 @@ extern W10Evt D_0078BA38;
 extern W10Evt D_0078BA40;
 extern s32 D_0078BA48;
 extern AtelSoundRecord *D_0078BA4C;
-extern u32 *D_0078BA50; /* table: word 0 = entry count, entries follow (func_002D6E10) */
+extern u32 *D_0078BA50; /* table: word 0 = entry count, entries follow (SndKickFootEvent) */
 extern int D_0078BA58[];
 extern s32 D_0078BA98[16];
 extern s32 D_0078BAD8[1]; /* single handle slot, -1 = none (c_2D6260.c loops run i < 1) */

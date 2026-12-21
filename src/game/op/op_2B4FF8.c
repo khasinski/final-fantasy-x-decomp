@@ -9,8 +9,8 @@
 void func_002B4FF8(Vec4 *dst, const Vec4 *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", func_002B4FF8);
 
-void func_002B50E0(void *dst, void *src, float angle);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B50E0);
+void op_rot_m_y(void *dst, void *src, float angle);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_y);
 
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_z);
@@ -121,7 +121,7 @@ static inline void opMultiplyMatrices(Vec4 *dst, const Vec4 *a, const Vec4 *b, i
                      : "memory");
 }
 
-void func_002B56D8(Vec4 *dst, const Vec4 *a, const Vec4 *b)
+void op_mul_m(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
     opMultiplyMatrices(dst, a, b, 1);
 }
@@ -215,13 +215,13 @@ void func_002B5858(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
     __asm__ volatile("sqc2 $vf26, 0(%0)" : : "r"(dst) : "memory");
 }
 
-void func_002B5880(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
+void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
     opTransformVector(matrix, src, 1);
     __asm__ volatile("sqc2 $vf26, 0(%0)" : : "r"(dst) : "memory");
 }
 
-void func_002B58B0(u_long128 *dst, const Vec4 *matrix, const Vec4 *src)
+void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src)
 {
     opTransformVector(matrix, src, 1);
     __asm__ volatile("vdiv     Q, $vf0w, $vf26w\n"
@@ -282,11 +282,11 @@ void func_002B59A0(Vec4 *dst, const Vec4 *src, float scale)
                      : "$3", "memory");
 }
 
-void func_002B59B8(float *m, float *x, float *y, int n)
+void op_spline_table(float *m, float *x, float *y, int n)
 {
     int stride = (n + 3) & 0xFC;
     int sz = stride * 8;
-    float *h = func_002B3888(sz);
+    float *h = op_spr_alloc(sz);
     float *d = h + stride;
     int i;
 
@@ -315,7 +315,7 @@ void func_002B59B8(float *m, float *x, float *y, int n)
             m[i] = (m[i] - h[i] * m[i + 1]) / d[i];
         }
     }
-    func_002B39C0(sz);
+    op_spr_free(sz);
 }
 
 double func_002E9290(double);
@@ -335,7 +335,7 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
     mx = tbl + n;
     my = mx + n;
     mz = my + n;
-    buf = func_002B3888(sz);
+    buf = op_spr_alloc(sz);
     tbl[0] = 0.0f;
     p = pts;
     for (i = 1; i < n; i++) {
@@ -362,7 +362,7 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
         q++;
         p += 4;
     }
-    func_002B59B8(mx, tbl, buf, n);
+    op_spline_table(mx, tbl, buf, n);
     p = pts;
     p += 1;
     q = buf;
@@ -371,7 +371,7 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
         q++;
         p += 4;
     }
-    func_002B59B8(my, tbl, buf, n);
+    op_spline_table(my, tbl, buf, n);
     p = pts;
     p += 2;
     q = buf;
@@ -380,8 +380,8 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
         q++;
         p += 4;
     }
-    func_002B59B8(mz, tbl, buf, n);
-    func_002B39C0(sz);
+    op_spline_table(mz, tbl, buf, n);
+    op_spr_free(sz);
 }
 
 float func_002B5EC0(float t, float *y, float *x, float *m, int n)
@@ -495,7 +495,7 @@ void func_002DCE80(void *a, void *b, void *c);
 void func_002DD080(void *dst, void *a, void *b);
 
 /* Builds a frame whose third row is c and multiplies it into b. */
-int func_002B6278(float *a, void *b, float *c)
+int op_vector_m(float *a, void *b, float *c)
 {
     float m[4][4];
     float t[4];
@@ -530,7 +530,7 @@ int func_002B6278(float *a, void *b, float *c)
     func_002DD080(pa, m, pb);
 }
 
-int func_002B6358(float *a, void *b, void *c)
+int op_vector_m_to(float *a, void *b, void *c)
 {
     int tmp[4];
 
@@ -543,7 +543,7 @@ int func_002B6358(float *a, void *b, void *c)
                      :
                      : "r"(b), "r"(c), "r"(tmp)
                      : "$2", "memory");
-    return func_002B6278(a, b, (float *)tmp);
+    return op_vector_m(a, b, (float *)tmp);
 }
 
 int op_deg_in_check(float v, float lo, float hi) {
@@ -598,9 +598,9 @@ float op_length_get(const Vec4 *a, const Vec4 *b)
     return r;
 }
 
-void func_002B50E0(void *dst, void *src, float angle);
+void op_rot_m_y(void *dst, void *src, float angle);
 
-void func_002B6440(void *a, void *b, float angle)
+void op_rot_m_y_apply(void *a, void *b, float angle)
 {
     int m[4][4];
 
@@ -616,8 +616,8 @@ void func_002B6440(void *a, void *b, float angle)
                      :
                      : "r"(m)
                      : "$2", "memory");
-    func_002B50E0(m, m, angle);
-    func_002B5880((Vec4 *)a, (Vec4 *)m, (Vec4 *)b);
+    op_rot_m_y(m, m, angle);
+    op_apply_m_w1((Vec4 *)a, (Vec4 *)m, (Vec4 *)b);
 }
 
 void func_002B64B0(void *a, void *origin, void *target, float angle)
@@ -636,7 +636,7 @@ void func_002B64B0(void *a, void *origin, void *target, float angle)
                      :
                      : "r"(save), "r"(b), "r"(c), "r"(tmp)
                      : "memory");
-    func_002B6440(tmp, tmp, angle);
+    op_rot_m_y_apply(tmp, tmp, angle);
     __asm__ volatile("lqc2     $vf30, 0(%0)\n"
                      "lqc2     $vf31, 0(%1)\n"
                      "vadd.xz  $vf30, $vf30, $vf31\n"
@@ -648,7 +648,7 @@ void func_002B64B0(void *a, void *origin, void *target, float angle)
                      : "memory");
 }
 
-int func_002B69A8(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1);
+int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1);
 float _op_deg_get(float x0, float y0, float x1, float y1, float *dist) __asm__("op_deg_get");
 
 int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r, float x0, float y0, float x1, float y1)
@@ -668,7 +668,7 @@ int op_point_get_line_circle(Vec4 *out0, Vec4 *out1, float cx, float cy, float r
     int n;
     register Vec4 *pp0 __asm__("$4"); /* DEBT(REG): keep &p0 in $a0 across sq/lq */
 
-    n = func_002B69A8(rx, ry, cx, cy, r, sx0, sy0, sx1, sy1);
+    n = op_circle_cross(rx, ry, cx, cy, r, sx0, sy0, sx1, sy1);
     pp0 = &p0;
     MMI_SQ_ZERO(0, pp0);
     __asm__("" : "+r"(pp0)); /* DEBT(ORDER): keep pp0 ($a0) for lq 0($a0) */
@@ -795,7 +795,7 @@ float func_002B6768(float x0, float y0, float x1, float y1)
 double func_002E7B28(double);
 double func_002E8278(double);
 
-void func_002B68D0(float x0, float y0, float angle, float x1, float y1, float *px, float *py)
+void op_rot_point(float x0, float y0, float angle, float x1, float y1, float *px, float *py)
 {
     float a = -angle;
     float c = func_002EC440(func_002E7B28(func_002ED038(a)));
@@ -809,7 +809,7 @@ void func_002B68D0(float x0, float y0, float angle, float x1, float y1, float *p
 
 float func_002B6768(float x0, float y0, float x1, float y1);
 
-int func_002B69A8(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1)
+int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1)
 {
     float lx, ly;
     float angle;
@@ -817,7 +817,7 @@ int func_002B69A8(float *rx, float *ry, float cx, float cy, float r, float x0, f
     float dx;
 
     angle = func_002B6768(x0, y0, x1, y1);
-    func_002B68D0(0.0f, 0.0f, -angle, cx - x0, cy - y0, &lx, &ly);
+    op_rot_point(0.0f, 0.0f, -angle, cx - x0, cy - y0, &lx, &ly);
     dly = func_002ED038(ly);
     if (func_002EC198(dly, 0.0) < 0) {
         dly = func_002EBC08(0.0, dly);
@@ -827,10 +827,10 @@ int func_002B69A8(float *rx, float *ry, float cx, float cy, float r, float x0, f
     }
     func_002ED038(r * r - ly * ly);
     dx = func_002EC440(func_002E9290(func_002ED038(r * r - ly * ly)));
-    func_002B68D0(cx, cy, angle, cx + dx, cy - ly, rx, ry);
+    op_rot_point(cx, cy, angle, cx + dx, cy - ly, rx, ry);
     if (dx == 0.0f) {
         return 1;
     }
-    func_002B68D0(cx, cy, angle, cx - dx, cy - ly, rx + 1, ry + 1);
+    op_rot_point(cx, cy, angle, cx - dx, cy - ly, rx + 1, ry + 1);
     return 2;
 }

@@ -102,7 +102,7 @@ u8 *func_01B05C48(F3aCtx_09044_5c48 *ctx, u8 *cmd)
         *(volatile u16 *)&sub->selectedVertex = 0;
         *(volatile u16 *)&sub->selectedEntry = 0;
         tmp = func_002A48D8(ctx, sub);
-        func_002B56D8(&m1, &ctx->m2C0, tmp);
+        op_mul_m(&m1, &ctx->m2C0, tmp);
         func_002A6EB8(&m2, sub->b18, 256.0f, sub->m30, sub90, ctx->b21E);
         MMI_SQ_ZERO(0, ctx);
         func_002A6EB8(&m3, sub->b18, 256.0f, ctx->m04, sub90, ctx->b21E);
@@ -111,10 +111,10 @@ u8 *func_01B05C48(F3aCtx_09044_5c48 *ctx, u8 *cmd)
         ent = list->entries;
         for (i = 0; i < list->count; i++, ent++) {
             u16 vertexIndex;
-            func_002B56D8(&m0, &m2, ent->mat);
-            func_002B56D8(pC0, &m1, &m0);
-            func_002B56D8(&m0, p80, ent->mat);
-            func_002B56D8(&m4, &m3, ent->mat);
+            op_mul_m(&m0, &m2, ent->mat);
+            op_mul_m(pC0, &m1, &m0);
+            op_mul_m(&m0, p80, ent->mat);
+            op_mul_m(&m4, &m3, ent->mat);
             vertexIndex = (u16)func_01B05F98(ent->pkt, work, sub, obj, &m4);
             if (vertexIndex != 0) {
                 sub->selectedVertex = vertexIndex;
@@ -143,7 +143,7 @@ u8 *func_01B05C48(F3aCtx_09044_5c48 *ctx, u8 *cmd)
                 vert = data + *(u32 *)(data + 8) + (sub->selectedVertex << 4);
 
                 func_002A6EB8(ctx, sub->b18, 256.0f, sub->m30, sub->m90, ctx->b21E);
-                func_002B56D8(ctx, ctx, ent->mat);
+                op_mul_m(ctx, ctx, ent->mat);
                 func_002B5880(obj + 0x90, ctx, vert);
                 func_002B5978(obj + 0x40, obj + 0x90, 16.0f);
                 *(u32 *)(obj + 0x4C) = 0;

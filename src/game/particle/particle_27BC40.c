@@ -33,7 +33,7 @@ void func_0027BCB0(void) {
 
 
 
-void func_0027BCB8(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *ctx)
+void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     float mat[16] __attribute__((aligned(16)));
@@ -128,7 +128,7 @@ void func_0027C098(void) {
 
 extern u8 D_006A3960[];
 
-void func_0027C0A0(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *ctx)
+void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     float mat0[16] __attribute__((aligned(16)));
@@ -269,7 +269,7 @@ typedef struct ParticleAccelWork {
     int done;
 } ParticleAccelWork;
 
-int func_0027C478(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldSpdAlloc(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
 
@@ -295,7 +295,7 @@ int func_0027C478(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void func_0027C588(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdCon(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
@@ -311,30 +311,30 @@ void func_0027C588(T6_PObj *o, T6_PrEnt *ctx)
     s->done = 0;
 }
 
-void func_0027C618(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdDes(T6_PObj *o, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
 
     if (s->parts != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->parts);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->parts);
         s->parts = 0;
     }
-    func_00267028(&D_006A3924->main, &D_006A3924->sub, s->aux);
+    pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->aux);
     if (s->colors != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->colors);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->colors);
         s->colors = 0;
     }
     if (s->velocities != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, s->velocities);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->velocities);
         s->velocities = 0;
     }
 }
 
 void func_0027C9C8(T6_PObj *, ParticleTrackKey *, T6_PrEnt *);
 void func_0027CAB0(T6_PObj *, ParticleTrackKey *, T6_PrEnt *, ParticleTrackWork *);
-void func_0027D6E0(ParticleTrackKey *, ParticleTrackWork *);
+void pppDrawShapeFieldSpdStep(ParticleTrackKey *, ParticleTrackWork *);
 
-void func_0027C6A8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
     T6_PLife *life = *o->life;
@@ -350,7 +350,7 @@ void func_0027C6A8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     if (D_006A3924->tbl[k->id] == 0) {
         return;
     }
-    if (s->parts == 0 && !func_0027C478(o, k, ctx)) {
+    if (s->parts == 0 && !pppDrawShapeFieldSpdAlloc(o, k, ctx)) {
         return;
     }
     t = o->t;
@@ -384,7 +384,7 @@ void func_0027C6A8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     }
     func_0027CAB0(o, k, ctx, s);
     if (D_006A3BC4 == 0) {
-        func_0027D6E0(k, s);
+        pppDrawShapeFieldSpdStep(k, s);
     }
 }
 
@@ -405,18 +405,18 @@ void func_0027C8B8(Particle *p, ParticleTrackKey *k, ParticleTrackWork *s)
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
     p->vel.w = 0.0f;
-    func_00270E40(&p->vel.x, k->velocityRange, 0);
+    KeVecAddRandom(&p->vel.x, k->velocityRange, 0);
     p->scale.x = k->scale.x;
     p->scale.y = k->scale.y;
     p->scale.z = k->scale.z;
     p->scale.w = 0.0f;
-    func_00270EE8(&p->scale.x, k->scaleRange, 0);
+    KeVecScaleRandom(&p->scale.x, k->scaleRange, 0);
     p->scaleStep.x = k->scaleStep.x;
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
-    func_00270E40(&p->rotation.x, k->rotationRange, 0);
+    KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
@@ -435,7 +435,7 @@ void func_0027C9C8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
         u32 idx;
         func_0027C8B8(p, k, s);
         VU0_STORE_UNIT_W(&p->position);
-        func_00270E40(&p->position.x, k->spread, k->spreadMode);
+        KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
         idx = s->next + 1;
         s->next = idx;
         if (idx >= (u32)k->count) {
@@ -565,7 +565,7 @@ void func_0027CAB0(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, ParticleTrack
 }
 
 
-void func_0027D6E0(ParticleTrackKey *e, ParticleTrackWork *o)
+void pppDrawShapeFieldSpdStep(ParticleTrackKey *e, ParticleTrackWork *o)
 {
     ShapeAnimation *anim = D_006A3924->tbl[e->id];
     Particle *p = o->parts;
@@ -649,7 +649,7 @@ void func_0027D888(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
     func_002DCE38(dst, D_006A3A70, m);
 }
 
-int func_0027DA88(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldGlobalAlloc(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 {
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
 
@@ -666,7 +666,7 @@ int func_0027DA88(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void func_0027DB50(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalCon(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
@@ -680,25 +680,25 @@ void func_0027DB50(T6_PObj *o, T6_PrEnt *ctx)
     s->done = 0;
 }
 
-void func_0027DBD8(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalDes(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleAccelWork *w = SLOT_WORK(ParticleAccelWork, base, ctx, 0);
 
     if (w->parts != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->parts);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->parts);
         w->parts = 0;
     }
     if (w->colors != 0) {
-        func_00267028(&D_006A3924->main, &D_006A3924->sub, w->colors);
+        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->colors);
         w->colors = 0;
     }
 }
 
-void func_0027DF48(T6_PObj *, ParticleAccelKey *, T6_PrEnt *);
-void func_0027E080(T6_PObj *, ParticleAccelKey *, T6_PrEnt *, ParticleAccelWork *);
-void func_0027EBD8(ParticleAccelKey *, ParticleAccelWork *);
+void pppDrawShapeFieldGlobalEmit(T6_PObj *, ParticleAccelKey *, T6_PrEnt *);
+void pppDrawShapeFieldGlobalRender(T6_PObj *, ParticleAccelKey *, T6_PrEnt *, ParticleAccelWork *);
+void pppDrawShapeFieldGlobalStep(ParticleAccelKey *, ParticleAccelWork *);
 
-void func_0027DC40(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 {
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
     T6_PLife *life = *o->life;
@@ -714,7 +714,7 @@ void func_0027DC40(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     if (D_006A3924->tbl[k->id] == 0) {
         return;
     }
-    if (s->parts == 0 && !func_0027DA88(o, k, ctx)) {
+    if (s->parts == 0 && !pppDrawShapeFieldGlobalAlloc(o, k, ctx)) {
         return;
     }
     t = o->t;
@@ -740,11 +740,11 @@ void func_0027DC40(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (D_006A3BC4 == 0 && ppvMng->stopMode == 0) {
-        func_0027DF48(o, k, ctx);
+        pppDrawShapeFieldGlobalEmit(o, k, ctx);
     }
-    func_0027E080(o, k, ctx, s);
+    pppDrawShapeFieldGlobalRender(o, k, ctx, s);
     if (D_006A3BC4 == 0) {
-        func_0027EBD8(k, s);
+        pppDrawShapeFieldGlobalStep(k, s);
     }
 }
 
@@ -759,7 +759,7 @@ void func_0027DE20(ParticleExt *p, ParticleAccelKey *k, ParticleAccelWork *s)
     p->vel.y = k->velocity.y;
     p->vel.z = k->velocity.z;
     p->vel.w = 0.0f;
-    func_00270E40(&p->vel.x, k->velocityRange, 0);
+    KeVecAddRandom(&p->vel.x, k->velocityRange, 0);
     p->acceleration.x = k->acceleration.x;
     p->acceleration.y = k->acceleration.y;
     p->acceleration.z = k->acceleration.z;
@@ -768,19 +768,19 @@ void func_0027DE20(ParticleExt *p, ParticleAccelKey *k, ParticleAccelWork *s)
     p->scale.y = k->scale.y;
     p->scale.z = k->scale.z;
     p->scale.w = 0.0f;
-    func_00270EE8(&p->scale.x, k->scaleRange, 0);
+    KeVecScaleRandom(&p->scale.x, k->scaleRange, 0);
     p->scaleStep.x = k->scaleStep.x;
     p->scaleStep.y = k->scaleStep.y;
     p->scaleStep.z = k->scaleStep.z;
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
-    func_00270E40(&p->rotation.x, k->rotationRange, 0);
+    KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
     func_002DD128(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
 
-void func_0027DF48(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldGlobalEmit(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 {
     ParticleAccelWork *s = SLOT_WORK(ParticleAccelWork, o, ctx, 0);
     float mat[4][4];
@@ -798,7 +798,7 @@ void func_0027DF48(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
         func_0027DE20(p, k, s);
         q = &p->position;
         VU0_COPY_VEC_VF31(q, D_006A3960);
-        func_00270E40(&q->x, k->spread, k->spreadMode);
+        KeVecAddRandom(&q->x, k->spread, k->spreadMode);
         func_002DCE08(&p->vel, mat, &p->vel);
         func_002DCE08(&p->acceleration, mat, &p->acceleration);
         if (++s->next >= (u32)k->count) {
@@ -809,7 +809,7 @@ void func_0027DF48(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
 }
 
 
-void func_0027E080(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx, ParticleAccelWork *s)
+void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx, ParticleAccelWork *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -918,7 +918,7 @@ void func_0027E080(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx, ParticleAccel
 }
 
 
-void func_0027EBD8(ParticleAccelKey *e, ParticleAccelWork *o)
+void pppDrawShapeFieldGlobalStep(ParticleAccelKey *e, ParticleAccelWork *o)
 {
     ShapeAnimation *anim = D_006A3924->tbl[e->id];
     ParticleExt *p = o->parts;

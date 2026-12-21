@@ -40,5 +40,5 @@ void func_01B020C0(void) {
     for (i = 0; i < w->unk204; i++, it++) {
         it->unk74 = 0;
     }
-    D_01B0E194 = func_002B2E10(D_01B036E0, 0, 0, 0);
+    D_01B0E194 = op_func_after_ot3d_set(D_01B036E0, 0, 0, 0);
 }

@@ -3,6 +3,6 @@
 
 int func_01B012C0(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    rcefMainFini(&D_00313CB0);
     return 0;
 }

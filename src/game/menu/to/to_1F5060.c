@@ -15,10 +15,10 @@ void *func_001F5060(void *list, int id, int x, int y, int d)
 
     y++;
     list = TOAddPktMenuIcon(list, x + 0xC, y, t->icon);
-    return func_001F41C0(list, text, x + 0x1D, y, d);
+    return TOAddPktBaseMesFont(list, text, x + 0x1D, y, d);
 }
 
-void *func_001F50F8(void *list, int id, int x, int y, int d)
+void *TOAdpMenuIconItemAbmap(void *list, int id, int x, int y, int d)
 {
     u8 *base;
     BattleItemData *t = MsGetRomItem(id, &base);
@@ -26,14 +26,14 @@ void *func_001F50F8(void *list, int id, int x, int y, int d)
 
     y++;
     list = TOAddPktMenuIcon(list, x + 0xC, y, t->action.icon);
-    return func_001F41C0(list, text, x + 0x1D, y, d);
+    return TOAddPktBaseMesFont(list, text, x + 0x1D, y, d);
 }
 
 void *TOAdpMenuIconWeaponName2(void *list, SaveEquipment *it, int x, int y, int d)
 {
     u8 *text = MsWeaponName(it->nameId, it->owner, MsGetSaveConfigHiragana(), 0);
     list = TOAddPktMenuIcon(list, x + 0xC, y + 1, it->kind + it->owner * 2 + 1);
-    list = func_001F41C0(list, text, x + 0x1D, y + 1, d);
+    list = TOAddPktBaseMesFont(list, text, x + 0x1D, y + 1, d);
     if (it->owner == it->equippedBy) {
         list = TOAddPktMenuIcon(list, x + 0xC, y + 1, 0x31);
     }
@@ -45,10 +45,10 @@ void *func_001F5290(void *list, int id, int x, int y, int d)
     int buf;
     SaveEquipment *it = MsGetSaveWeapon(id, &buf);
     int y1 = y + 1;
-    u8 *text = func_001C0040(id);
+    u8 *text = MsGetSaveWeaponName(id);
 
     list = TOAddPktMenuIcon(list, x + 0xC, y1, (it->kind + it->owner * 2 + 1) & 0xFF);
-    list = func_001F41C0(list, text, x + 0x1D, y1, d);
+    list = TOAddPktBaseMesFont(list, text, x + 0x1D, y1, d);
     if (it->owner == it->equippedBy) {
         list = TOAddPktMenuIcon(list, x + 0xC, y1, 0x31);
     }
@@ -63,10 +63,10 @@ void *func_001F5380(void *list, int id, int x, int y, int d)
 
     y++;
     list = TOAddPktMenuIcon(list, x + 0xC, y, t->icon);
-    return func_001F41C0(list, text, x + 0x1D, y, d);
+    return TOAddPktBaseMesFont(list, text, x + 0x1D, y, d);
 }
 
-void *func_001F5418(void *list, int id, int x, int y, int d)
+void *TOAdpMenuIconImportantName(void *list, int id, int x, int y, int d)
 {
     u8 *base;
     KeyItemData *t = MsImportantPtr(id, &base);
@@ -74,7 +74,7 @@ void *func_001F5418(void *list, int id, int x, int y, int d)
 
     y++;
     list = TOAddPktMenuIcon(list, x + 0xC, y, t->icon);
-    return func_001F41C0(list, text, x + 0x1D, y, d);
+    return TOAddPktBaseMesFont(list, text, x + 0x1D, y, d);
 }
 
 void *func_001F54B0(void *list, int id, int x, int y, int d)
@@ -83,49 +83,49 @@ void *func_001F54B0(void *list, int id, int x, int y, int d)
 
     y++;
     list = TOAddPktMenuIcon(list, x + 0xC, y, 0x13);
-    return func_001F41C0(list, text, x + 0x1D, y, d);
+    return TOAddPktBaseMesFont(list, text, x + 0x1D, y, d);
 }
 
 void func_001F5538(int a, int b, int c, int d)
 {
     InvokedFromSelectCursor = func_001F5060(InvokedFromSelectCursor, a, b, c, d);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F5580(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F50F8(InvokedFromSelectCursor, a, b, c, d);
-    func_001EFA30();
+    InvokedFromSelectCursor = TOAdpMenuIconItemAbmap(InvokedFromSelectCursor, a, b, c, d);
+    TOCtrlPkt();
 }
 
 void func_001F55C8(int a, int b, int c, int d)
 {
     InvokedFromSelectCursor = func_001F5290(InvokedFromSelectCursor, a, b, c, d);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F5610(int a, int b, int c, int d)
 {
     InvokedFromSelectCursor = func_001F5380(InvokedFromSelectCursor, a, b, c, d);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F5658(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5418(InvokedFromSelectCursor, a, b, c, d);
-    func_001EFA30();
+    InvokedFromSelectCursor = TOAdpMenuIconImportantName(InvokedFromSelectCursor, a, b, c, d);
+    TOCtrlPkt();
 }
 
 void func_001F56A0(int a, int b, int c, int d)
 {
     InvokedFromSelectCursor = func_001F54B0(InvokedFromSelectCursor, a, b, c, d);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
-void func_001F56E8(void)
+void TOMkpSetEnvSubFont(void)
 {
     InvokedFromSelectCursor = func_001F5718(InvokedFromSelectCursor);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void *func_001F5718(void *list)
@@ -144,25 +144,25 @@ void *func_001F5718(void *list)
 void func_001F5790(u8 *a, int b, int c)
 {
     InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F57E8(u8 *a, int b, int c, int d)
 {
     InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F5848(u8 *a, int b, int c, int d, int e)
 {
     InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F58A8(u8 *a, int b, int c, int d, int e, int f, int g, int h)
 {
     InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void *func_001F5918(void *list, u8 *s, int x, int y, int a, int b, int c, int d, int e)
@@ -198,45 +198,45 @@ void *func_001F59F0(void *list, u8 *s, int x, int y, int a, int r, int g, int b,
     p->ul64[0] = 0xE0AB400000008001UL;
     p->ul64[1] = 0x43431EE43431EEUL;
     p++;
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 1, y + 1);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 10, v0 + 12);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 11, y + 13);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x, y);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 10, v0 + 12);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 10, y + 12);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 1, y + 1);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 10, v0 + 12);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 11, y + 13);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x, y);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 10, v0 + 12);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 10, y + 12);
     return p;
 }
 
 void TOMkpEasyStrFontM(char *a, int b, int c)
 {
-    InvokedFromSelectCursor = func_001F5FF0(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    TOCtrlPkt();
 }
 
 void func_001F5D08(char *a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5FF0(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
+    TOCtrlPkt();
 }
 
 void func_001F5D68(char *a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = func_001F5FF0(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
-    func_001EFA30();
+    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
+    TOCtrlPkt();
 }
 
 void func_001F5DC8(char *a, int b, int c, int d, int e, int f, int g, int h)
 {
-    InvokedFromSelectCursor = func_001F5FF0(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
-    func_001EFA30();
+    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
+    TOCtrlPkt();
 }
 
 void func_001F5E38(int a, int b, int c, int d)
@@ -244,9 +244,9 @@ void func_001F5E38(int a, int b, int c, int d)
     InvokedFromSelectCursor = func_001F5EC8(InvokedFromSelectCursor, a, b, c, d);
 }
 
-void func_001F5E80(int a, int b, int c, int d)
+void TOMkpValueFontMClutRight(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5F50(InvokedFromSelectCursor, a, b, c, d);
+    InvokedFromSelectCursor = TOAdpValueFontMClutRight(InvokedFromSelectCursor, a, b, c, d);
 }
 
 void *func_001F5EC8(void *list, int n, int x, int y, int d)
@@ -254,19 +254,19 @@ void *func_001F5EC8(void *list, int n, int x, int y, int d)
     char buf[32];
 
     func_002F0008(buf, D_0056FF90, n);
-    return func_001F5FF0(list, buf, x, y, d, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpStrFontM(list, buf, x, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
-void *func_001F5F50(void *list, int n, int x, int y, int d)
+void *TOAdpValueFontMClutRight(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
     func_002F0008(buf, D_0056FF90, n);
     x += 2;
-    return func_001F5FF0(list, buf, x - func_002F0840(buf) * 12, y, d, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpStrFontM(list, buf, x - func_002F0840(buf) * 12, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
-void *func_001F5FF0(void *list, char *s, int x, int y, int a, int b, int c, int d, int e)
+void *TOAdpStrFontM(void *list, char *s, int x, int y, int a, int b, int c, int d, int e)
 {
 
     list = func_001F5718(list);
@@ -281,7 +281,7 @@ void *func_001F5FF0(void *list, char *s, int x, int y, int a, int b, int c, int 
 void func_001F60B0(char *a, int b, int c)
 {
     InvokedFromSelectCursor = TOAdpFontM_ASCII(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void *TOAdpFontM_ASCII(void *list, char *s, int x, int y, int a, int r, int g, int b, int alpha)
@@ -296,74 +296,74 @@ void *TOAdpFontM_ASCII(void *list, char *s, int x, int y, int a, int r, int g, i
     p->ul64[0] = 0xE0AB400000008001UL;
     p->ul64[1] = 0x43431EE43431EEUL;
     p++;
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 1, y + 1);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 10, v0 + 12);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 11, y + 13);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x, y);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 10, v0 + 12);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 10, y + 12);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 1, y + 1);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 10, v0 + 12);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 11, y + 13);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x, y);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 10, v0 + 12);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 10, y + 12);
     return p;
 }
 
 void func_001F63B8(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F6400(InvokedFromSelectCursor, a, b, c, d);
+    InvokedFromSelectCursor = TOAdpValueFont3d80(InvokedFromSelectCursor, a, b, c, d);
 }
 
-void *func_001F6400(void *list, int n, int x, int y, int d)
+void *TOAdpValueFont3d80(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
     func_002F0008(buf, D_0056FF90, n);
     x += 2;
-    return func_001F6628(list, buf, x - func_002F0840(buf) * 10, y, d, 0x80, 0x80, 0x80, 0x80);
+    return TODrawFont3d80String(list, buf, x - func_002F0840(buf) * 10, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
 void func_001F64A0(char *a, int b, int c)
 {
-    InvokedFromSelectCursor = func_001F6628(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    TOCtrlPkt();
 }
 
 void func_001F64F8(char *a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F6628(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
+    TOCtrlPkt();
 }
 
 void func_001F6558(char *a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = func_001F6628(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
-    func_001EFA30();
+    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
+    TOCtrlPkt();
 }
 
 void func_001F65B8(char *a, int b, int c, int d, int e, int f, int g, int h)
 {
-    InvokedFromSelectCursor = func_001F6628(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
-    func_001EFA30();
+    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
+    TOCtrlPkt();
 }
 
-void *func_001F6628(void *list, char *s, int x, int y, int a, int b, int c, int d, int e)
+void *TODrawFont3d80String(void *list, char *s, int x, int y, int a, int b, int c, int d, int e)
 {
 
     list = func_001F5718(list);
     while (*s != 0) {
-        list = func_001F66E8(list, s, x, y, a, b, c, d, e);
+        list = TODrawFont3d80Glyph(list, s, x, y, a, b, c, d, e);
         s++;
         x += 10;
     }
     return list;
 }
 
-void *func_001F66E8(void *list, char *s, int x, int y, int a, int r, int g, int b, int alpha)
+void *TODrawFont3d80Glyph(void *list, char *s, int x, int y, int a, int r, int g, int b, int alpha)
 {
     Qword *p = (Qword *)list;
     int ch = *s - 0x20;
@@ -375,45 +375,45 @@ void *func_001F66E8(void *list, char *s, int x, int y, int a, int r, int g, int 
     p->ul64[0] = 0xE0AB400000008001UL;
     p->ul64[1] = 0x43431EE43431EEUL;
     p++;
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 1, y + 1);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 8, v0 + 10);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 9, y + 11);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x, y);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 8, v0 + 10);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 8, y + 10);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 1, y + 1);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 8, v0 + 10);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 9, y + 11);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x, y);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 8, v0 + 10);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 8, y + 10);
     return p;
 }
 
 void func_001F6990(char *a, int b, int c)
 {
     InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F69E8(char *a, int b, int c, int d)
 {
     InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F6A48(char *a, int b, int c, int d, int e)
 {
     InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void func_001F6AA8(char *a, int b, int c, int d, int e, int f, int g, int h)
 {
     InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
-    func_001EFA30();
+    TOCtrlPkt();
 }
 
 void *func_001F6B18(void *list, char *s, int b, int c, int d, int e, int f, int g, int h)
@@ -440,20 +440,20 @@ void *func_001F6BD8(void *list, char *s, int x, int y, int a, int r, int g, int 
     p->ul64[0] = 0xE0AB400000008001UL;
     p->ul64[1] = 0x43431EE43431EEUL;
     p++;
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 1, y + 1);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 8, v0 + 8);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 9, y + 9);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
-    p = (Qword *)func_001FB9D0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
-    p = (Qword *)func_001FBB30((Quad32 *)p, r, g, b, alpha);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0, v0);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x, y);
-    p = (Qword *)func_001FBAF0((Quad32 *)p, u0 + 8, v0 + 8);
-    p = (Qword *)func_001FBBB0((Quad32 *)p, x + 8, y + 8);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EBC, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EBC, 0, 0, csa1, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 1, y + 1);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 8, v0 + 8);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 9, y + 9);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x13, 7, 8, 1, 0, 0x2EB8, 0, 0, 0, 1);
+    p = (Qword *)TOAdpTEX0((GsAdPacket *)p, 0x3D80, 2, 0x14, 7, 8, 1, 0, 0x2EB8, 0, 0, csa0, 0);
+    p = (Qword *)TOAdpWords4((Quad32 *)p, r, g, b, alpha);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0, v0);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x, y);
+    p = (Qword *)TOAdpXY2((Quad32 *)p, u0 + 8, v0 + 8);
+    p = (Qword *)TOAdpXYZ2Offset((Quad32 *)p, x + 8, y + 8);
     return p;
 }
 
@@ -467,7 +467,7 @@ void TOSetAddPkt(void)
     D_0032363C = 1;
 }
 
-u64 func_001F6EA0(void)
+u64 TOGetGsRegWord(void)
 {
     return 0x2005D40621313E00UL;
 }
@@ -667,7 +667,7 @@ void *func_001F7798(void *list, u8 *a, int b, int c)
     it->col.c[3] = 0x80;
     it->f13 = 0;
     it->f12 = 0;
-    func_00204CA8(a, glyph);
+    TOGetFontInfo(a, glyph);
     func_001F11E0(it, glyph);
     func_001F0EC0(it, glyph);
     it->box.x0 += glyph->h10 + 2;
@@ -709,7 +709,7 @@ void *func_001F7920(void *list, u8 *s, int x, int y, int style, int r, int g, in
     while (*s != 0) {
         switch (TOGetGroup(*s)) {
         case 4:
-            func_00204CA8(s, glyph);
+            TOGetFontInfo(s, glyph);
             func_001F11E0(it, glyph);
             func_001F0EC0(it, glyph);
             it->box.x0 += glyph->h10 + 2;
@@ -770,7 +770,7 @@ void *func_001F7BC8(void *list, int a1, u8 *s, int x, int y, int style, int r, i
     while (*s != 0) {
         switch (TOGetGroup(*s)) {
         case 4:
-            func_00204CA8(s, glyph);
+            TOGetFontInfo(s, glyph);
             func_001F11E0(it, glyph);
             func_001F0EC0(it, glyph);
             it->box.x0 += glyph->h10 + 2;
@@ -825,7 +825,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
             TOAddPktChangeMacro(a0, s, it);
             s = TOSkipCode(s);
         } else {
-            s = func_00204CA8(s, glyph);
+            s = TOGetFontInfo(s, glyph);
             if (it->f12 == 1) {
                 func_001F1630(it, glyph);
                 func_001F0EC0(it, glyph);
@@ -859,8 +859,8 @@ void *func_001F7FC0(void *list, void *p, int x, int y, int style)
     it->f12 = 0;
     it->f13 = style;
     for (; *s; s = TOSkipCode(s)) {
-        func_0020E468(s, glyph);
-        func_001F1F60(it, glyph);
+        TOFontGlyphSprite(s, glyph);
+        TOGlyphAdvance(it, glyph);
     }
     return InvokedFromSelectCursor;
 }
@@ -869,7 +869,7 @@ void *func_001F80D0(void *list, const char *text, int x, int y, int d)
 {
     char buf[64];
 
-    func_0020E508(text, buf);
+    TONumberFontString(text, buf);
     return func_001F7FC0(list, buf, x, y, d);
 }
 
@@ -893,8 +893,8 @@ void *func_001F8138(void *list, int number, int x, int y, int style)
     it->f12 = 0;
     it->f13 = style;
     for (s = (u8 *)buf; *s; s = TOSkipCode(s)) {
-        func_0020E468(s, glyph);
-        func_001F1F60(it, glyph);
+        TOFontGlyphSprite(s, glyph);
+        TOGlyphAdvance(it, glyph);
     }
     return InvokedFromSelectCursor;
 }
@@ -920,8 +920,8 @@ void *func_001F8258(void *list, int number, int x, int y, int style)
     it->f12 = 0;
     it->f13 = style;
     for (s = (u8 *)buf; *s; s = TOSkipCode(s)) {
-        func_0020E468(s, glyph);
-        func_001F1F60(it, glyph);
+        TOFontGlyphSprite(s, glyph);
+        TOGlyphAdvance(it, glyph);
     }
     return InvokedFromSelectCursor;
 }

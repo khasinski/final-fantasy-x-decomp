@@ -181,7 +181,7 @@ void func_01B00898(W3Task *t)
     o->scale[3] = 0;
     t->frame[t->sp].arg1 = n;
     func_001A4288(0);
-    func_001A4370(0, 0);
+    rcefSetVibrate(0, 0);
     func_0019FFD0(&D_00313CB0, o, 0, 1);
     func_001A1D08(t, func_01B00A70);
 }
@@ -348,7 +348,7 @@ int func_01B01078(int eff_id)
 
 int func_01B010E8(void)
 {
-    rcefMainProcRunAfter((W3ObjBig *)&D_00313CB0);
+    rcefMainFini((W3ObjBig *)&D_00313CB0);
     return 0;
 }
 

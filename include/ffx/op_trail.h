@@ -54,13 +54,13 @@ extern s8 D_004F4110;
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 
 int op_mdc_size_get_main(int a, int b, int c, int d);
-void func_002B1E30(void);
-void func_002B37C0(void);
+void ops_init_draw_work(void);
+void ops_init_spr(void);
 
-float func_00110288(Chr *chr);
-void func_00173720(float *v);
+float Ch_GetRot(Chr *chr);
+void yiSetColorScale(float *v);
 void Ch_OptposGet(Chr *chr, int index, void *dst);
-void func_00107428(Chr *chr, int bone, Vec4 *in, Vec4 *out); /* in may be 0 */
+void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out); /* in may be 0 */
 void op_m_copy(void *dst, void *src);
 
 void func_2067600(void);
@@ -95,13 +95,13 @@ typedef struct SndReq { /* DEBT(NAME): request block built on the stack, 0x70 by
 
 extern int D_0078BC08; /* DEBT(NAME): copy of D_0078BC04/D_0078BC00 made before each sound command */
 int sceMcFormat(int a, int b);
-int func_002D9050(int port, u32 *type, u32 *free, u32 *format);
+int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format);
 
-float func_002D46B0(float a, float b, float c);
-void func_002D7430(u32 a, int *b, int *c);
+float Math_AngleStep(float a, float b, float c);
+void Atel_GetVoiceStreamParams(u32 a, int *b, int *c);
 void func_002D7480(u32 a, int b, int c);
 int sceMcInit(void);
-void func_002D9118(void);
+void TkMcResetPorts(void);
 int func_002EF240(char *fmt, ...);
 extern char D_00576350[];
 
@@ -166,7 +166,7 @@ void func_003002C8(void);
 void AtelSetEffectFlag(int a);
 void func_002DD610(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
 float func_002E8750(float x);
-float func_002D4690(float a, float b);
+float Math_MinAbs(float a, float b);
 void op_md_tex0_reset(void *p, u64 v);
 /* Points have a four-float stride. The following table has four contiguous
  * arrays of count floats: normalized distances and X/Y/Z coefficients. */
@@ -203,8 +203,8 @@ typedef struct OpImageTransfer {
     s16 x, y, width, height;
 } OpImageTransfer;
 
-void func_002CF040(const OpImageTransfer *image, u8 *src);
-void func_002CF1D0(const OpImageTransfer *image, u_long128 *dst);
+void op_gs_loadImage(const OpImageTransfer *image, u8 *src);
+void op_gs_store(const OpImageTransfer *image, u_long128 *dst);
 
 enum { OEF2_QUEUE_CAPACITY = 64, OEF2_TEXTURE = 0, OEF2_CLUT = 1 };
 
@@ -258,13 +258,13 @@ extern char *D_00566348[8];
 extern char *D_00566368[4];
 extern char D_00576B28;
 
-/* GS environment packet constructed by func_002CF1D0. */
+/* GS environment packet constructed by op_gs_store. */
 
 /* DEBT(NAME): four-float per-entry multipliers, accessed through the +0x390 table. */
 typedef struct W10MultiplierCount { u8 pad0[0x14]; s16 count; } W10MultiplierCount;
 typedef struct W10MultiplierTable { u8 pad0[0x390]; Vec4 *values; } W10MultiplierTable;
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_func_002D3FF0_INT ((int (*)(s32))func_002D3FF0)
+#define CALL_TkSyncV_INT ((int (*)(s32))TkSyncV)
 
 #endif

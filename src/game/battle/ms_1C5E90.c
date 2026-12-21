@@ -6,16 +6,16 @@
 #include "ffx/battle_core_ext.h"
 #include "ffx/battle_party_stats.h"
 
-int func_001C7D60(int id);
-void func_00117D58(Chr *chr, int value);
+int DebugCanTakeDamage(int id);
+void Ch_TextureSetAnimTimer(Chr *chr, int value);
 
 extern s8 D_003193F0;
-int func_001C6050(int a, int b, int id, int *out, int z);
-int func_001C6878(int a, int b, int id);
+int AfterDamageProcess(int a, int b, int id, int *out, int z);
+int MsCheckHitPending(int a, int b, int id);
 int MsDamageCheckDeath(int a, int b, int c, int d);
 int MsBlowProcess(int a, BtlChr *c);
 
-int func_001C5E90(int a, int v, int z) {
+int MsSetDamage(int a, int v, int z) {
     int sp0 = -1;
     u8 id = a;
     int r = 0;
@@ -29,9 +29,9 @@ int func_001C5E90(int a, int v, int z) {
 
         for (; i < 31; i++) {
             if ((mask >> i) & 1) {
-                r += func_001C6050(id, sub, i, &sp0, z) & 1;
+                r += AfterDamageProcess(id, sub, i, &sp0, z) & 1;
             } else {
-                r += func_001C6878(id, sub, i) & 1;
+                r += MsCheckHitPending(id, sub, i) & 1;
             }
         }
         if (r == 0 && c->fAA9 != 0 && c->fAA4 != 0xFF && cmd->actionIndex + 1 >= cmd->actionCount) {
@@ -59,14 +59,14 @@ extern int MsLimitTypeDamageCheck(int, BtlChr *, int, BtlChr *, int, int, int);
 extern void MsSubMP(int, BtlChr *, int, int, int, int, int);
 extern void MsSubCTB(int, BtlChr *, int, int, int, int);
 extern int MsLimitTypeStatusCheck(int, BtlChr *, int, BtlChr *, int, int);
-extern int func_001C7718(int, BtlChr *, int);
+extern int MsAliveProcess(int, BtlChr *, int);
 extern int MsStoneProcess(int, BtlChr *);
-extern int func_001C88D8(int, BtlChr *, int, int, int, int, int);
-extern int func_001C87D8(int, BtlChr *, int);
+extern int MsAutoCureProcess(int, BtlChr *, int, int, int, int, int);
+extern int MsAutoPotionProcess(int, BtlChr *, int);
 extern int func_001C3758(int, BtlChr *, int, BtlChr *);
 extern int func_001CF278(int, int, int);
 
-int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
+int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flags)
 {
     int i;
     int ret;
@@ -100,7 +100,7 @@ int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
                 slot->itemPending = 0;
                 MsMessageCueRegist(BTL_MSG_STOLEN_ITEM, slot->stolenItem, slot->stolenQuantity, 0x1B, 0x23);
                 if (slot->stolenQuantity > 0) {
-                    func_001CF6A8(id, slot->count);
+                    MsSetStealEffect(id, slot->count);
                     MsRegSEplay2(id, 0x41);
                 }
                 slot->processingFlags |= 1;
@@ -111,7 +111,7 @@ int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
                 MsMessageCueRegist(BTL_MSG_STOLEN_GIL, slot->stolenGil, 0, 0x1B, 0x23);
                 if (slot->stolenGil > 0) {
                     MsPayGIL(-slot->stolenGil);
-                    func_001CF6D0(id, slot->count);
+                    MsSetStealGillEffect(id, slot->count);
                     MsRegSEplay2(id, 0x41);
                 }
                 slot->processingFlags |= 1;
@@ -162,7 +162,7 @@ int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
                         switch (j) {
                         case 0:
                             hp_dmg += val;
-                            func_001C7DC0(id, chr, val, hit->value[1], st, b2, 0x81);
+                            MsSubHP(id, chr, val, hit->value[1], st, b2, 0x81);
                             chr->overkillRemaining -= val;
                             break;
                         case 1:
@@ -195,7 +195,7 @@ int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
                 }
                 chr->condition.bytes.stone = (chr->params.statusFlags >> 2) & 1;
                 if ((chr->params.statusFlags & 1) != old_dead) {
-                    func_001C7718(id, chr, sourceId);
+                    MsAliveProcess(id, chr, sourceId);
                 }
                 if (((chr->params.statusFlags >> 2) & 1) != old_stone) {
                     MsStoneProcess(id, chr);
@@ -208,10 +208,10 @@ int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
                 }
                 slot->processingFlags |= 1;
                 if ((chr->params.abilityFlags[0] >> 11) & 1) {
-                    func_001C88D8(id, chr, sourceId, old_sleep, old_zombie, old_darkness, old_silence);
+                    MsAutoCureProcess(id, chr, sourceId, old_sleep, old_zombie, old_darkness, old_silence);
                 }
                 if (hp_dmg > 0 && ((chr->params.abilityFlags[0] >> 10) & 1)) {
-                    func_001C87D8(id, chr, sourceId);
+                    MsAutoPotionProcess(id, chr, sourceId);
                 }
                 MsSetChrWeak(id, -1);
                 ret |= 2;
@@ -272,7 +272,7 @@ int func_001C6050(int sourceId, int actionIndex, int id, int *out, int flags)
     return ret;
 }
 
-int func_001C6878(int a, int b, int id) {
+int MsCheckHitPending(int a, int b, int id) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     BtlDamageSlot *p = c->damage;
@@ -306,12 +306,12 @@ int MsResetChrPos(int id, BtlChr *c) {
     return r;
 }
 
-void func_001C69B8(int id, BtlChr *c) {
+void MsSetChrMovePos(int id, BtlChr *c) {
     c->fE5 = 1;
     func_001B6790(id, c->f80);
 }
 
-void func_001C69B8(int id, BtlChr *c);
+void MsSetChrMovePos(int id, BtlChr *c);
 
 void MsDamageSetMotion(int a, int kind, int arg)
 {
@@ -338,7 +338,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
             if (!(c->flags & 0x4000)) {
                 c->fF3 = 1;
                 c->fAAF = c->actionSourceId;
-                func_001C69B8(id, c);
+                MsSetChrMovePos(id, c);
                 mot = 0xC;
             }
             break;
@@ -469,7 +469,7 @@ void MsSetDeathProcess(int id, BtlChr *c);
 void MsDeathTerminate(int a, BtlChr *c);
 void MsProvOff(int a);
 void MsThreatOff(int id, BtlChr *c);
-int func_001C8C40(int a, BtlChr *c, int d, u32 flags);
+int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags);
 int MsAutoPhenixProcess(int id, int b, int c);
 int MsSetDeath(int id, int arg1);
 
@@ -531,7 +531,7 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
                 MsGetItem(a, cb, cb->items, cb->overkillAchieved, d6);
             }
             if (mode == 1) {
-                if (func_001C8C40(b, cb, a, d6) != 0) {
+                if (MsAutoRelifeProcess(b, cb, a, d6) != 0) {
                     MsAutoPhenixProcess(b, (int)cb, a);
                 }
             }
@@ -607,7 +607,7 @@ int MsCheckInputCueExe(int id, BtlChr *c) {
     if (c->fB9 != 0 && c->f1C8 != 0) {
         r = 0;
     }
-    if (func_001D9780(id) || func_001D8CD0(id)) {
+    if (func_001D9780(id) || MsCheckCommandCueExe(id)) {
         r = 0;
     }
     return r;
@@ -679,7 +679,7 @@ void MsSetEscapeFlag(int a, BtlChr *chr, int on) {
     if (on == 0) {
         chr->condition.bytes.escaped = 0;
         chr->participation.bytes.active = 1;
-        func_001B57F0(a, 1);
+        MsSetChrVisibleAppear(a, 1);
     } else {
         chr->condition.bytes.escaped = 1;
         chr->participation.bytes.active = 0;
@@ -743,7 +743,7 @@ int MsBlowProcess(int a, BtlChr *c) {
     return r;
 }
 
-int func_001C7718(int a, BtlChr *c, int unused) {
+int MsAliveProcess(int a, BtlChr *c, int unused) {
     int r;
     if ((c->params.statusFlags & 1) != 0) {
         c->params.currentHp = 0;
@@ -806,8 +806,8 @@ void MsThreatOff(int id, BtlChr *c) {
     }
 }
 
-void func_001C7928(int id, BtlChr *c) {
-    if (c->condition.bytes.death == 0 && ((c->params.statusFlags >> 2) & 1) == 0 && ((c->params.statusFlags2 >> 8) & 1) == 0 && func_001DAF88(c, 0) != 0) {
+void MsThreatEndMotion(int id, BtlChr *c) {
+    if (c->condition.bytes.death == 0 && ((c->params.statusFlags >> 2) & 1) == 0 && ((c->params.statusFlags2 >> 8) & 1) == 0 && MsCheckSetMotion(c, 0) != 0) {
         c->fDC = 1;
         MsSetMotion(id, 0, 1, 0, 1, 0, 0);
     }
@@ -844,13 +844,13 @@ int MsThreatProcess(int id, BtlChr *c) {
         c->params.f285 = 0xFF;
         c->params.f286 = 0xFF;
         MsSetDirThetaMode(c);
-        func_001C7928(id, c);
+        MsThreatEndMotion(id, c);
         if (t != 0xFF) {
             d->params.f285 = 0xFF;
             d->params.f286 = 0xFF;
             d->params.statusFlags &= ~0x800;
             MsSetDirThetaMode(d);
-            func_001C7928(t, d);
+            MsThreatEndMotion(t, d);
         }
     }
     return ret;
@@ -878,7 +878,7 @@ void MsOrderRegist(int v) {
     }
 }
 
-int func_001C7BE0(int id) {
+int MsOrderKey(int id) {
     if (MsGetRamChrMonster(id) == 0) {
         return ((0xFF - MsGetChr(id)->params.agility) << 8) + id;
     }
@@ -898,9 +898,9 @@ u8 *MsOrderCalc(int *out) {
     }
     for (i = 0; i < D_006625E8 - 1; i++) {
         best = i;
-        m = func_001C7BE0(D_006625F0[i]);
+        m = MsOrderKey(D_006625F0[i]);
         for (j = i + 1; j < D_006625E8; j++) {
-            v = func_001C7BE0(D_006625F0[j]);
+            v = MsOrderKey(D_006625F0[j]);
             if (v < m) {
                 m = v;
                 best = j;
@@ -915,7 +915,7 @@ u8 *MsOrderCalc(int *out) {
     return D_006625F0;
 }
 
-int func_001C7D60(int id) {
+int DebugCanTakeDamage(int id) {
     int r;
     if ((MsGetRamChrMonster(id) == 1 && D_00317318 != 0) || (MsGetRamChrMonster(id) == 0 && D_00317319 != 0)) {
         r = 0;
@@ -925,11 +925,11 @@ int func_001C7D60(int id) {
     return r;
 }
 
-void func_001C7DC0(int a, BtlChr *c, int n, int x, int y, int flags, int z) {
+void MsSubHP(int a, BtlChr *c, int n, int x, int y, int flags, int z) {
     if ((flags & 1) != 0) {
         MsNumberRegist(a, 0, n, x, y, flags, z);
     }
-    if (func_001C7D60(a) != 0) {
+    if (DebugCanTakeDamage(a) != 0) {
         c->params.currentHp -= n;
         c->params.currentHp = MsCheckRange(c->params.currentHp, 0, c->params.maxHp);
     }
@@ -939,7 +939,7 @@ void MsSubMP(int a, BtlChr *c, int n, int x, int y, int flags, int z) {
     if ((flags & 2) != 0) {
         MsNumberRegist(a, 1, n, x, y, flags, z);
     }
-    if (func_001C7D60(a) != 0) {
+    if (DebugCanTakeDamage(a) != 0) {
         c->params.currentMp -= n;
         c->params.currentMp = MsCheckRange(c->params.currentMp, 0, c->params.maxMp);
     }
@@ -1135,10 +1135,10 @@ int MsCalcMotionSpeed(BtlChr *c) {
     }
     if (chr != 0 && spd != c->fC0 && c->f38 != 0) {
         if (c->fC0 == 0 && spd != 0) {
-            func_00117D58(chr, 1);
+            Ch_TextureSetAnimTimer(chr, 1);
         }
         if (c->fC0 != 0 && spd == 0) {
-            func_00117D58(chr, 0);
+            Ch_TextureSetAnimTimer(chr, 0);
         }
         Ch_SetMotionSpeed(chr, spd);
         c->fC0 = spd;
@@ -1167,7 +1167,7 @@ int MsAutoCommandStatusCheck(BtlChr *c, int a, int b, int d) {
     return r;
 }
 
-void func_001C86A8(int id, int bit, int c, int h, int a) {
+void MsAutoInsertCommand(int id, int bit, int c, int h, int a) {
     BattleCommand e;
     BattleAction *p;
     MsStructClear(&e, 0x48);
@@ -1180,7 +1180,7 @@ void func_001C86A8(int id, int bit, int c, int h, int a) {
     MsInsertBtlCommand(&e, a, 1, c);
 }
 
-void func_001C8740(int id, int bit, int c, int h, int a) {
+void MsAutoInsertAbility(int id, int bit, int c, int h, int a) {
     BattleCommand e;
     BattleAction *p;
     MsStructClear(&e, 0x48);
@@ -1193,11 +1193,11 @@ void func_001C8740(int id, int bit, int c, int h, int a) {
     MsInsertBtlCommand(&e, a, 1, c);
 }
 
-int func_001C87D8(int id, BtlChr *c, int arg2) {
+int MsAutoPotionProcess(int id, BtlChr *c, int arg2) {
     int sub = 0;
     int item = 0;
 
-    if ((u32)c->params.currentHp <= (u32)c->params.maxHp / 2 && func_001D8C78(id, 0x20) != 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
+    if ((u32)c->params.currentHp <= (u32)c->params.maxHp / 2 && MsCheckCommandCue2(id, 0x20) != 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
         if (func_001BFE30(0x2000) > 0) {
             sub = 1;
             item = 0x2000;
@@ -1209,18 +1209,18 @@ int func_001C87D8(int id, BtlChr *c, int arg2) {
             item = 0x2002;
         }
         if (item > 0) {
-            func_001C86A8(id, id, arg2, item, sub | 0x20);
+            MsAutoInsertCommand(id, id, arg2, item, sub | 0x20);
         }
     }
     return item;
 }
 
-int func_001C88D8(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5, int arg6) {
+int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5, int arg6) {
     int sub = 0;
     int item = 0;
     int cnt;
 
-    if (func_001D8C78(id, 0x10) != 0) {
+    if (MsCheckCommandCue2(id, 0x10) != 0) {
         int f0 = 0;
         int f1 = 0;
         int f2 = 0;
@@ -1265,7 +1265,7 @@ int func_001C88D8(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5, int
             }
         }
         if (item > 0) {
-            func_001C86A8(id, id, arg2, item, sub | 0x10);
+            MsAutoInsertCommand(id, id, arg2, item, sub | 0x10);
         }
     }
     return item;
@@ -1291,7 +1291,7 @@ int MsAutoPhenixProcess(int id, int b, int c) {
             if (chr->condition.bytes.death == 0 && ((chr->params.abilityFlags[0] >> 12) & 1) &&
                 MsAutoCommandStatusCheck(chr, 1, 1, 1) != 0) {
                 r = 0x2006;
-                func_001C86A8(i, id, c, 0x2006, 0x30);
+                MsAutoInsertCommand(i, id, c, 0x2006, 0x30);
                 break;
             }
         }
@@ -1299,10 +1299,10 @@ int MsAutoPhenixProcess(int id, int b, int c) {
     return r;
 }
 
-int func_001C8C40(int a, BtlChr *c, int d, u32 flags) {
+int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags) {
     int r = -1;
     if ((flags >> 9) & 1) {
-        func_001C8740(a, a, d, 0x311F, 0x40);
+        MsAutoInsertAbility(a, a, d, 0x311F, 0x40);
         r = 0;
     } else {
         c->params.f28A = 0;

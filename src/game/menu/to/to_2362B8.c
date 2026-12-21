@@ -7,14 +7,14 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-extern void func_001FA548(int x, int y, int w, int h);
+extern void TOMkpWindowPlain(int x, int y, int w, int h);
 extern void func_001F3910(int a, void *b, int c, int d);
 /* DEBT(TYPE): this caller reserves v0 after drawing text. */
 extern int _func_001F37C8(void *a, int b, int c) __asm__("func_001F37C8");
 extern void func_001FE7F8(int a, int b, int c);
-extern void func_0020DF10(int a, char *b, int c, int d);
+extern void TOSeqSetScenePosByName(int a, char *b, int c, int d);
 
-void func_002362B8(Task *t)
+void TOMenuDrawYesNoWindow(Task *t)
 {
     s16 w;
     s16 h;
@@ -36,8 +36,8 @@ void func_002362B8(Task *t)
         u16 w0;
         s16 w1;
         h += 0x30;
-        w0 = func_00245520(t->data.prompt.first, 0);
-        w1 = func_00245520(t->data.prompt.second, 0);
+        w0 = TkMenuDraw1612WidthHeight(t->data.prompt.first, 0);
+        w1 = TkMenuDraw1612WidthHeight(t->data.prompt.second, 0);
         max_w = w1;
         if (w1 < w0) {
             max_w = (s16)w0;
@@ -60,7 +60,7 @@ void func_002362B8(Task *t)
     }
     wx = (0x200 - w) / 2;
     wy = (0x1A0 - h) / 2 + t->data.prompt.offsetY;
-    func_001FA548(wx, wy, w, h);
+    TOMkpWindowPlain(wx, wy, w, h);
     icon_dx = wx + icon_dx;
     ty = wy + icon_dy;
     if (t->data.prompt.style == 1) {
@@ -68,7 +68,7 @@ void func_002362B8(Task *t)
     }
     if (t->data.prompt.style == 2) {
         TOSeqStartScene(1, D_005723C0);
-        func_0020DF10(1, D_005723C0, wx, wy);
+        TOSeqSetScenePosByName(1, D_005723C0, wx, wy);
     }
     ty = wy + text_dy;
     func_001F3910(0, t->message, wx + text_dx, ty);
@@ -94,13 +94,13 @@ int func_00236558(Task *window) { return 1; }
 
 Task *func_00236560(u8 *text, u8 *a, u8 *b, int c)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = func_00236090;
-    t->draw = func_002362B8;
+    t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
     t->selection = 1;
@@ -122,15 +122,15 @@ Task *func_00236560(u8 *text, u8 *a, u8 *b, int c)
     return t;
 }
 
-Task *func_00236640(u8 *text, u8 *a, u8 *b, int c)
+Task *MenuSubCmd_OpenMainA(u8 *text, u8 *a, u8 *b, int c)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = func_00236090;
-    t->draw = func_002362B8;
+    t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
     t->selection = 1;
@@ -151,15 +151,15 @@ Task *func_00236640(u8 *text, u8 *a, u8 *b, int c)
     return t;
 }
 
-Task *func_00236720(u8 *text, u8 *a, u8 *b, int c)
+Task *MenuSubCmd_OpenMainB(u8 *text, u8 *a, u8 *b, int c)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = func_00236090;
-    t->draw = func_002362B8;
+    t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
     t->selection = 1;
@@ -181,15 +181,15 @@ Task *func_00236720(u8 *text, u8 *a, u8 *b, int c)
     return t;
 }
 
-Task *func_00236808(u8 *text, u8 *a, u8 *b, int c)
+Task *MenuSubCmd_OpenMainC(u8 *text, u8 *a, u8 *b, int c)
 {
-    Task *t = func_00243400();
+    Task *t = TkMenuMainAllocWindow();
 
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = func_00236090;
-    t->draw = func_002362B8;
+    t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
     t->selection = 1;
@@ -222,15 +222,15 @@ void TOMenuCloseYesNoWindow(void)
     }
 }
 
-Task *func_00236940(u8 *text, u8 *first, u8 *second) { return func_00236560(text, first, second, 0); }
+Task *TkMenuOpenSubCmdWindow(u8 *text, u8 *first, u8 *second) { return func_00236560(text, first, second, 0); }
 
-Task *func_00236960(u8 *text, u8 *first, u8 *second) { return func_00236640(text, first, second, 0); }
+Task *MenuSubCmd_OpenA(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_OpenMainA(text, first, second, 0); }
 
-Task *func_00236980(u8 *text, u8 *first, u8 *second) { return func_00236720(text, first, second, 0); }
+Task *MenuSubCmd_OpenB(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_OpenMainB(text, first, second, 0); }
 
-Task *func_002369A0(u8 *text, u8 *first, u8 *second) { return func_00236808(text, first, second, 0); }
+Task *MenuSubCmd_OpenC(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_OpenMainC(text, first, second, 0); }
 
-Task *func_002369C0(u8 *text, u8 *a, u8 *b, int c) { return func_00236560(text, a, b, c); }
+Task *TkMenuOpenSubCmdWindow2(u8 *text, u8 *a, u8 *b, int c) { return func_00236560(text, a, b, c); }
 
 Task *TOMenuGetYesNoWindow(void) {
     return D_00326038;
@@ -241,7 +241,7 @@ Task *TOMenuGetYesNoWindow(void) {
 #define CHOICE_HELP(window, index) ((window)->data.list.choices.words[(index) * MENU_CHOICE_STRIDE + MENU_CHOICE_HELP].text)
 #define CHOICE_WIDTH(window, index) ((window)->data.list.choices.words[(index) * MENU_CHOICE_STRIDE + MENU_CHOICE_WIDTH].width)
 
-void func_002369F0(void)
+void TkMenuRefreshSubCmdHelp(void)
 {
     Task *t = D_00326030;
 
@@ -250,7 +250,7 @@ void func_002369F0(void)
     }
 }
 
-void func_00236A28(Task *o)
+void MenuSubCmd_FlipWindowCtrl(Task *o)
 {
     s32 *state;
     u16 a;
@@ -259,7 +259,7 @@ void func_00236A28(Task *o)
     int st;
     int r;
 
-    a = func_00220318();
+    a = TOMenuGetControlPad();
     b = TOMenuGetControlPadRep();
     c = TOMenuGetControlPadTrg();
     o->transition += o->transitionStep;
@@ -333,7 +333,7 @@ again:
                 }
             }
             if (o->b44 == 0) {
-                if (func_00242818() < 2) {
+                if (TkMenuGetPlayerListMax() < 2) {
                     return;
                 }
                 if (func_002429D0() == 0) {
@@ -357,11 +357,11 @@ again:
                 }
                 if ((b & 4) && a == 4) {
                     PLAY_SE(0x80000004);
-                    func_00242B18();
+                    TkMenuSetPrevSummon();
                     return;
                 } else if ((b & 8) && a == 8) {
                     PLAY_SE(0x80000004);
-                    func_00242AE0();
+                    TkMenuSetNextSummon();
                     return;
                 }
             }
@@ -399,7 +399,7 @@ again:
     }
 }
 
-void func_00236E60(Task *o)
+void MenuSubCmd_DrawRow(Task *o)
 {
     int spc;
     int cnt;
@@ -452,16 +452,16 @@ void func_00236E60(Task *o)
         }
         col = (ok == 0);
         TODrawScissorXYWH(sc_x, 0, sc_w2, 0x19F);
-        func_001F3808(txt, curx, ty, col);
+        TOMkpBaseMesFont(txt, curx, ty, col);
         ((int (*)(int, int, int, int))TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == o->selection) {
             if (o->selectionStep <= 0) {
                 func_001FE7F8(0, curx, ty);
-                func_00201F20(o->data.list.cursorOffset + 0xF);
+                TOClearEntry(o->data.list.cursorOffset + 0xF);
             } else {
                 int tw = func_00226AD0(txt);
-                func_00201D48(o->data.list.cursorOffset + 0xF, curx, ty, tw);
-                func_00201D20(o->data.list.cursorOffset + 0xF, 1);
+                TOMoveEntry(o->data.list.cursorOffset + 0xF, curx, ty, tw);
+                TOMenuSet(o->data.list.cursorOffset + 0xF, 1);
                 func_002020A0(o->data.list.cursorOffset + 0xF);
             }
         }
@@ -471,7 +471,7 @@ void func_00236E60(Task *o)
     func_00124F08();
 }
 
-void func_00237180(Task *o)
+void MenuSubCmd_DrawItems(Task *o)
 {
     Task *p;
     int cnt;
@@ -500,18 +500,18 @@ void func_00237180(Task *o)
         } else {
             ok = 1;
         }
-        func_001F3808(txt, curx, ty, ok == 0);
+        TOMkpBaseMesFont(txt, curx, ty, ok == 0);
         ((int (*)(int, int, int, int))TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == o->selection) {
             if (o->selectionStep <= 0) {
                 if (o->transition == 0x1000) {
                     func_001FE7F8(0, curx, ty);
-                    func_00201F20(o->data.list.cursorOffset + 0xF);
+                    TOClearEntry(o->data.list.cursorOffset + 0xF);
                 }
             } else {
                 int tw = func_00226AD0(txt);
-                func_00201D48(o->data.list.cursorOffset + 0xF, curx, ty, tw);
-                func_00201D20(o->data.list.cursorOffset + 0xF, 1);
+                TOMoveEntry(o->data.list.cursorOffset + 0xF, curx, ty, tw);
+                TOMenuSet(o->data.list.cursorOffset + 0xF, 1);
                 func_002020A0(o->data.list.cursorOffset + 0xF);
             }
         }
@@ -524,12 +524,12 @@ void func_00237180(Task *o)
 void func_00237398(Task *window) {
 }
 
-int func_002373A0(Task *o) {
-    func_00201D20(o->data.list.cursorOffset + 0xF, 0);
+int MenuSubCmd_SetBrush(Task *o) {
+    TOMenuSet(o->data.list.cursorOffset + 0xF, 0);
     return 1;
 }
 
-int func_002373C8(Task *o) { return o->transition < 1; }
+int MenuSubCmd_CursorAtTop(Task *o) { return o->transition < 1; }
 
 Task *func_002373D8(MenuSelectionCheck cb, u8 **labels, u8 **help, s32 cnt, s32 width, s32 mode)
 {
@@ -539,11 +539,11 @@ Task *func_002373D8(MenuSelectionCheck cb, u8 **labels, u8 **help, s32 cnt, s32 
     s32 w;
 
     total = 0;
-    o = func_00243400();
+    o = TkMenuMainAllocWindow();
     o->onRegister = func_00237398;
-    o->update = func_00236A28;
-    o->draw = func_00236E60;
-    o->canClose = func_002373A0;
+    o->update = MenuSubCmd_FlipWindowCtrl;
+    o->draw = MenuSubCmd_DrawRow;
+    o->canClose = MenuSubCmd_SetBrush;
     o->control.check = cb;
     o->width = width;
     o->transition = 0x1000;
@@ -619,15 +619,15 @@ Task *func_00237630(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e, int f)
     return D_00326030;
 }
 
-void func_00237670(Task *o) { o->x = (0x200 - o->width) / 2; }
+void MenuSubCmd_CenterX(Task *o) { o->x = (0x200 - o->width) / 2; }
 
-void func_00237690(void) {
+void MenuSubCmd_CenterOpen(void) {
     if (D_00326030) {
-        func_00237670(D_00326030);
+        MenuSubCmd_CenterX(D_00326030);
     }
 }
 
-Task *func_002376B0(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
+Task *TkMenuOpenSubCmdWindowBeside(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
 {
     int y = 0x165;
     int x;
@@ -641,8 +641,8 @@ Task *func_002376B0(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
     D_00326034->transition = 0;
     D_00326034->layer = 3;
     D_00326034->owner = 0;
-    D_00326034->canClose = func_002373C8;
-    D_00326034->draw = func_00237180;
+    D_00326034->canClose = MenuSubCmd_CursorAtTop;
+    D_00326034->draw = MenuSubCmd_DrawItems;
     if (D_00326030 != 0) {
         x = D_00326030->x + D_00326030->width - D_00326034->width;
     } else {
@@ -655,7 +655,7 @@ Task *func_002376B0(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
     return D_00326034;
 }
 
-void func_00237790(int v) {
+void TkMenuSetSubCmdWindowCursor(int v) {
     if (D_00326030) {
         D_00326030->selectionStep = 1;
         D_00326030->results[0] = v;
@@ -664,41 +664,41 @@ void func_00237790(int v) {
     }
 }
 
-void func_002377C8(void) {
+void TkMenuRestartSubCmdWindow2(void) {
     if (D_00326030) {
         D_00326030->selectionStep = 0;
         D_00326030->state = 1;
     }
 }
 
-void func_002377F0(void) {
+void TkMenuRestartSubCmdWindow1(void) {
     if (D_00326034) {
         D_00326034->selectionStep = 0;
         D_00326034->state = 1;
     }
 }
 
-void func_00237818(void) {
+void TkMenuCloseSubCmdWindow(void) {
     if (D_00326030) {
         D_00326030->closeRequested = 1;
         D_00326030 = 0;
     }
 }
 
-void func_00237838(void) {
+void TkMenuCloseSubCmdWindow1(void) {
     if (D_00326034) {
         D_00326034->closeRequested = 1;
         D_00326034 = 0;
     }
 }
 
-void func_00237858(int v) {
+void MenuSubCmd_SetValue(int v) {
     if (D_00326030) {
         D_00326030->transitionStep = v;
     }
 }
 
-void func_00237870(int v) {
+void MenuSubCmd_SetValue2(int v) {
     if (D_00326034) {
         D_00326034->transitionStep = v;
     }

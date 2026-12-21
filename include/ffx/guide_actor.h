@@ -10,8 +10,8 @@ typedef struct GuideMapActorInfo {
 
 void AtelGetActorStartPos(int id, float *x, float *y, float *z);
 void AtelGetActorEndPos(int id, float *x, float *y, float *z);
-float func_001496F0(int mapIndex);
+float AtelGetGuideMapAngEx(int mapIndex);
 int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out);
-int func_001499A8(int idx, GuideMapActorInfo *out);
+int AtelGetGideMapActorInfo(int idx, GuideMapActorInfo *out);
 
 #endif

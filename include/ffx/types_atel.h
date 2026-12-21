@@ -371,7 +371,7 @@ typedef struct AtelEventHeader {
     int alternateTextOffset;
 } AtelEventHeader;
 
-/* Battle exit supplies the packed key to func_00146A68. */
+/* Battle exit supplies the packed key to Atel_RequestBattleEndEntries. */
 typedef struct AtelBattleEndSignal {
     s32 battleKey;
     u16 receiver;

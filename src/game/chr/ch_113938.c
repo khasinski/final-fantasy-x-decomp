@@ -35,7 +35,7 @@ typedef struct G0Slot16 {
     s32 wC;
 } G0Slot16; /* DEBT(NAME) */
 
-void func_00113978(void)
+void Ch_EffectPacketStoreEND(void)
 {
     G0Slot16 *s = (G0Slot16 *)D_0057F60C; /* DEBT(CAST) */
 

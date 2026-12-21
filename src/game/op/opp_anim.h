@@ -22,7 +22,7 @@ typedef struct {
 OppAnimCommand func_002AE200;
 OppAnimCommand func_002AE210;
 OppAnimCommand func_002AE228;
-OppAnimCommand func_002AE238;
+OppAnimCommand opp_anmm_wait_random;
 OppAnimCommand opp_anmm_v;
 OppAnimCommand func_002AE3E0;
 OppAnimCommand opp_anmm_vr;

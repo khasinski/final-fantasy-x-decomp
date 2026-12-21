@@ -5,37 +5,37 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/sif_rpc.h"
 
-void func_002D8780(int a)
+void SndSpuMemorySortSwitch(int a)
 {
     D_0078BBA2 = a;
     func_00251B08(a);
 }
 
-u8 func_002D8790(void)
+u8 SndGetSpuMemorySortSwitch(void)
 {
     return D_0078BBA2;
 }
 
 int func_002D87A0(void)
 {
-    return func_00251A00();
+    return SqsIopSoundSystemStatus();
 }
 
-int func_002D87C0(int i)
+int SndSqsReportIopSoundStatus(int i)
 {
     return D_0078BA58[i];
 }
 
-int func_002D87D8(void)
+int SndSqsIopSoundErrorStatus(void)
 {
-    int mask = func_00251A10();
+    int mask = SqsIopSoundErrorStatus();
     int i;
     int bit;
 
     for (i = 0; i < 16; i++) {
         bit = 1 << i;
         if ((mask & bit) && !(D_0078BA54 & bit)) {
-            D_0078BA58[i] = func_00251A20(i);
+            D_0078BA58[i] = SqsReportIopSoundStatus(i);
         }
     }
     D_0078BA54 = mask;
@@ -57,7 +57,7 @@ int func_002D8898(void)
     return func_00251A48();
 }
 
-int func_002D88B8(void)
+int SndIopEioErrorStatus(void)
 {
     if (func_00251A48() < 0) {
         return 1;
@@ -67,7 +67,7 @@ int func_002D88B8(void)
 
 void func_002D88D8(void)
 {
-    func_00251A58();
+    SqsAllVoiceTerminate();
 }
 
 int func_20645B0(void);

@@ -287,7 +287,7 @@ void func_002B4BA8(Oef2Hdr *base, int a1, int a2, int a3, int a4)
         p = op_oef2_a_get(base, 8, i);
         if (p != 0) {
             for (j = 0; j < p->resourceCount; j++) {
-                q = func_002B7388((void *)p, j);
+                q = op_oef2_entry_link((void *)p, j);
                 if (q != 0) {
                     func_002B6EC8(q, a1, a2, a3, a4);
                 }
@@ -312,7 +312,7 @@ void func_002B4BA8(Oef2Hdr *base, int a1, int a2, int a3, int a4)
     }
 }
 
-void func_002B4D78(Oef2Hdr *old_base, Oef2Hdr *new_base)
+void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
 {
     Oef2Hdr *hdr = (Oef2Hdr *)((u8 *)new_base + new_base->off[15]);
     s32 diff = (u32)new_base - (u32)old_base;

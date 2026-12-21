@@ -3,7 +3,7 @@
 void ovl_09468_2ce0(MsgObj *m) {
     Ovl9468Node *o;
     Ovl9468Node *p;
-    func_002B2F20((u32)m->obj->callbackId);
+    op_func_before_wot_free((u32)m->obj->callbackId);
     o = m->obj;
     p = o->parent;
     if (p != 0) {

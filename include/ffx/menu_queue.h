@@ -195,7 +195,7 @@ extern s32 D_006632BC;
 
 s32 TOGetWordCount(s32 id, u8 *text);
 int TOGetWordCountLimit(int id, u8 *text, int limit);
-s32 func_00202A10(MenuCmd *win);
+s32 TOTextScrollStepLang(MenuCmd *win);
 s32 func_00202B18();
 
 void *func_001F6EC8(void *list);
@@ -210,7 +210,7 @@ void *func_001F9938(void *list, int a, int b, int c);
 
 void *func_001F9D50(void *list, int a, int b, int c);
 
-void *func_001F4178(void *list, void *a, int b, int c);
+void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 
 void *func_001F6F88(void *list, int a, int b, int c, int d);
 
@@ -224,7 +224,7 @@ void *func_001F3DE8(void *list, int a, int b, int c, int d);
 
 void *func_001F3C58(void *list, int a, int b, int c, int d);
 
-void *func_001F41C0(void *list, void *a, int b, int c, int d);
+void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d);
 
 void *func_001F42B8(void *list, int a, void *b, int c, int d);
 
@@ -232,23 +232,23 @@ void *func_001F4818(void *list, int a, int b, int c, int d, int e);
 
 void *func_001F48C8(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F4998(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDbIcon10b(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F4A68(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDbIcon10a(void *list, int a, int b, int c, int d, int e);
 
 void *func_001F5290(void *list, int a, int b, int c, int d);
 
 void *func_001F5380(void *list, int a, int b, int c, int d);
 
-void *func_001F5418(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconImportantName(void *list, int a, int b, int c, int d);
 
 void *func_001F54B0(void *list, int a, int b, int c, int d);
 
 void *func_001F5EC8(void *list, int a, int b, int c, int d);
 
-void *func_001F5F50(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontMClutRight(void *list, int a, int b, int c, int d);
 
-void *func_001F6400(void *list, int a, int b, int c, int d);
+void *TOAdpValueFont3d80(void *list, int a, int b, int c, int d);
 
 void *func_00200318(void *list, int a, int b, int c, int d);
 
@@ -262,11 +262,11 @@ void *func_001F42F0(void *list, int a, void *b, int c, int d, int e);
 
 void *func_001F46A0(void *list, u8 *a, int b, int c, int d, int e);
 
-void *func_001FFE50(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 
 void *func_00200040(void *list, int a, int b, int c, int d, int e, int f, int g);
 
-void *func_00200520(void *list, int a, int b, int c, int d, int e);
+void *TOAdpMovieImage(void *list, int a, int b, int c, int d, int e);
 
 void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
@@ -318,7 +318,7 @@ s32 func_00208730();
 
 void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-void *func_001F85D0(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *func_001F9378(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
@@ -346,7 +346,7 @@ extern s32 D_00323954;
 
 
 
-void func_002202D0(void);
+void TOMenuClearControlPadBuff(void);
 
 extern CmdRec *D_0069384C;
 
@@ -370,7 +370,7 @@ extern Slot16 D_006672D8[];
 
 void func_00227DE8(void);
 
-int func_001E4CA8(int v);
+int MsEffectGetCameraBuf(int v);
 
 
 void MsMoveSplineSet(int v);
@@ -493,7 +493,7 @@ extern s32 D_00693338[];
 
 extern u16 *D_003257B4;
 
-int func_001C03B0(int a, int b);
+int SwapSaveGear(int a, int b);
 
 void _TOBtlGetMainPad(BattleMenuWindow *wk);
 
@@ -509,7 +509,7 @@ void func_00228B90(s16 *out, int a);
 
 u32 func_001CF0C0(int id, int v);
 
-int func_001CA948(int id, BtlChr *c);
+int MsCheckRestMotion(int id, BtlChr *c);
 
 void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int arg4, AtelDbgWork *dbg);
 

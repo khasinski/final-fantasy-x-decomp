@@ -1,6 +1,6 @@
 /* tu_190 0x1bc440-0x1bf978: low; ~Ms (config/tu_map.tsv) */
 #define MsExchangeSaveParty _hdr_MsExchangeSaveParty
-#define func_001BE258 _hdr_func_001BE258
+#define MsGetSavePlyFix _hdr_MsGetSavePlyFix
 #define MsGetMon _hdr_MsGetMon
 #include "common.h"
 #include "ffx/battle_excel.h"
@@ -9,11 +9,11 @@
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_fx_ext.h"
 #undef MsGetMon
-#undef func_001BE258
+#undef MsGetSavePlyFix
 #undef MsExchangeSaveParty
 
 BtlChr *MsGetMon(int id);
-int func_001BE258(int id);
+int MsGetSavePlyFix(int id);
 u8 *MsGetSaveInParty(int *n);
 
 extern u8 D_0056E500[];
@@ -21,7 +21,7 @@ extern u8 D_0056E508[];
 extern u8 D_0056E518[];
 extern u8 D_0056E528[];
 extern u8 D_0056E538[];
-extern void func_001ACE18(s32);
+extern void MsRandMize(s32);
 extern void MsInitSaveWeaponEquipFlag(void);
 extern void TkInitSaveWork(void);
 extern void func_00265B58(void *);
@@ -106,7 +106,7 @@ void MsSetSaveStartGame(void)
     D_003194D0.commandPanel = *(SaveCommandPanel *)MsGetExcelData(0, buf, 0);
     func_0011D590(buf, 5);
 
-    func_001ACE18(D_003194D0.party.seedOffset + (s32)func_002D4138());
+    MsRandMize(D_003194D0.party.seedOffset + (s32)TkGetTotalSyncVCounter());
 
     j = 0;
     for (i = 0; i < 8; i++) {
@@ -114,7 +114,7 @@ void MsSetSaveStartGame(void)
             D_003194D0.itemIds[j] = D_003194D0.party.startingItems[i];
             D_003194D0.itemCounts[j] = D_003194D0.party.startingCounts[i];
             j++;
-            MsSetItemCheck(D_003194D0.party.startingItems[i], func_001BFEB8());
+            MsSetItemCheck(D_003194D0.party.startingItems[i], MsGetItemCheck());
         }
     }
     for (; j < 0x100; j++) {
@@ -128,7 +128,7 @@ void MsSetSaveStartGame(void)
     func_00265B58(D_0031B6BC);
 }
 
-void func_001BCBA8(void) {
+void MsDebugFullMember(void) {
     int i;
     for (i = 0; i < 18; i++) {
         MsSetSavePlyJoin(i, 1);
@@ -136,7 +136,7 @@ void func_001BCBA8(void) {
     MsSaveEncountCheck();
 }
 
-void func_001BCBE8(void) {
+void MsDebugFullStats(void) {
     int i;
     for (i = 0; i < 18; i++) {
         PartySlot *s = &D_0031EA9C[i];
@@ -155,7 +155,7 @@ void func_001BCBE8(void) {
     }
 }
 
-void func_001BCC50(void) {
+void MsDebugFullSummon(void) {
     int i;
     for (i = 8; i < 18; i++) {
         MsSetSavePlyJoin(i, 1);
@@ -190,7 +190,7 @@ void MsDebugFullCommand(void) {
     }
 }
 
-void func_001BCE30(void) {
+void MsDebugFullItem(void) {
     int i, j;
     for (i = 0; i < 0x70; i++) {
         int empty = -1;
@@ -211,7 +211,7 @@ void func_001BCE30(void) {
     }
 }
 
-void func_001BCED0(void) {
+void MsDebugAllItemsOne(void) {
     int i;
     for (i = 0; i < 0x70; i++) {
         D_003194D0.itemIds[i] = 0x2000 + i;
@@ -219,7 +219,7 @@ void func_001BCED0(void) {
     }
 }
 
-void func_001BCF10(void) {
+void MsDebugClearItems(void) {
     int i;
     for (i = 0; i < 0x70; i++) {
         D_003194D0.itemIds[i] = 0xFF;
@@ -236,7 +236,7 @@ void func_001BCF50(int d) {
     }
 }
 
-void func_001BCFD0(void) {
+void MsDebugSetAllSP(void) {
     int i;
     for (i = 0; i < 18; i++) {
         D_003194D0.slot[i].sphereLevels = 0x62;
@@ -247,7 +247,7 @@ void MsDebugFullGill(void) {
     D_0031D218 = 999999899;
 }
 
-void func_001BD028(void) {
+void MsDebugWeakAll(void) {
     int i;
     if (MsGetChrTop() != 0) {
         for (i = 0; i < 0x1F; i++) {
@@ -257,7 +257,7 @@ void func_001BD028(void) {
     }
 }
 
-void func_001BD088(int flag) {
+void MsDebugWeakParty(int flag) {
     int i;
     if (MsGetChrTop() != 0) {
         for (i = 0; i < 0x12; i++) {
@@ -272,7 +272,7 @@ void func_001BD088(int flag) {
     }
 }
 
-void func_001BD108(int flag) {
+void MsDebugWeakMonsters(int flag) {
     int i;
     if (MsGetChrTop() != 0) {
         for (i = 0x14; i < 0x1C; i++) {
@@ -287,7 +287,7 @@ void func_001BD108(int flag) {
     }
 }
 
-void func_001BD188(void) {
+void MsDebugAbilityOne(void) {
     int i;
     int j;
     PartySlot *s;
@@ -301,11 +301,11 @@ void func_001BD188(void) {
     }
 }
 
-int func_001BD1E0(void) {
+int MsGetSaveConfigStereo(void) {
     return D_0031D1DC.options.flags & 1;
 }
 
-void func_001BD1F0(int on) {
+void MsSetSaveConfigStereo(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~1U) | (on & 1);
 }
 
@@ -313,15 +313,15 @@ int MsGetSaveConfigCursorSave(void) {
     return (D_0031D1DC.options.flags >> 1) & 1;
 }
 
-void func_001BD230(int on) {
+void MsSetSaveConfigCursorSave(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~2U) | ((on & 1) << 1);
 }
 
-int func_001BD258(void) {
+int MsGetSaveConfigController(void) {
     return (D_0031D1DC.options.flags >> 2) & 1;
 }
 
-void func_001BD270(int on) {
+void MsSetSaveConfigController(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~4U) | ((on & 1) << 2);
 }
 
@@ -329,7 +329,7 @@ int MsGetSaveConfigHiragana(void) {
     return (D_0031D1DC.options.flags >> 3) & 1;
 }
 
-void func_001BD2B0(int on) {
+void MsSetSaveConfigHiragana(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~8U) | ((on & 1) << 3);
 }
 
@@ -375,7 +375,7 @@ int func_001BD430(void) {
     return (D_0031D1DC.options.flags >> 4) & 1;
 }
 
-void func_001BD448(int on) {
+void MsSetSaveConfigVibrate(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x10U) | ((on & 1) << 4);
 }
 
@@ -383,23 +383,23 @@ int MsGetSaveConfigCreditName(void) {
     return (D_0031D1DC.options.flags >> 5) & 1;
 }
 
-void func_001BD488(int on) {
+void MsSetSaveConfigCreditName(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x20U) | ((on & 1) << 5);
 }
 
-int func_001BD4B0(void) {
+int MsGetSaveConfigSubTitle(void) {
     return (D_0031D1DC.options.flags >> 9) & 1;
 }
 
-void func_001BD4C8(int on) {
+void MsSetSaveConfigSubTitle(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x200U) | ((on & 1) << 9);
 }
 
-int func_001BD4F0(void) {
+int MsGetSaveConfigGuideMap(void) {
     return (D_0031D1DC.options.flags >> 6) & 1;
 }
 
-void func_001BD508(int on) {
+void MsSetSaveConfigGuideMap(int on) {
     D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x40U) | ((on & 1) << 6);
 }
 
@@ -647,7 +647,7 @@ int MsGetSavePlyJoined(int id) {
     return (D_0031EA9C[(u8)id].partyFlags >> 4) & 1;
 }
 
-void func_001BDE20(u8 id, int on) {
+void MsSetSavePlyBit4(u8 id, int on) {
     D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~0x10) | ((on & 1) << 4);
 }
 
@@ -760,7 +760,7 @@ int MsExchangeSaveParty(int a, int b) {
         if (prev >= 8) {
             prev = 0xFF;
         }
-        if ((a == 0xFF || func_001BE258(a) == 0) && (prev == 0xFF || func_001BE258(prev) == 0)) {
+        if ((a == 0xFF || MsGetSavePlyFix(a) == 0) && (prev == 0xFF || MsGetSavePlyFix(prev) == 0)) {
             p[idx] = prev;
             *dst = a;
             return -1;
@@ -777,11 +777,11 @@ void func_001BE220(u8 id, int on) {
     D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~2) | ((on & 1) << 1);
 }
 
-int func_001BE258(int id) {
+int MsGetSavePlyFix(int id) {
     return (D_0031EA9C[(u8)id].partyFlags >> 2) & 1;
 }
 
-void func_001BE280(u8 id, int on) {
+void MsSetSavePlyFix(u8 id, int on) {
     D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~4) | ((on & 1) << 2);
 }
 
@@ -803,18 +803,18 @@ void MsSetSavePartyMember(int a, int b, int c) {
     MsExchangeSaveParty(c, 2);
 }
 
-SaveData *func_001BE338(void) {
+SaveData *MsGetSaveEventAddress(void) {
     return &D_003194D0;
 }
 
-void func_001BE348(void) {
+void MsSetSaveParty(void) {
     int i;
     for (i = 0; i < 3; i++) {
         D_0031D228[i] = D_003192B5[i];
     }
 }
 
-void func_001BE388(void) {
+void MsSetSaveOutParty(void) {
     SaveData *s = &D_003194D0;
     u8 *d = s->party.reserve;
     int i;
@@ -843,8 +843,8 @@ void MsSetSaveData(void) {
     PartySlot *s;
 
     MsReturnParty();
-    func_001BE348();
-    func_001BE388();
+    MsSetSaveParty();
+    MsSetSaveOutParty();
     s = D_0031EA9C;
     for (i = 0; i < 18; i++, s++) {
         BtlChrSub200 *c = (BtlChrSub200 *)((u8 *)MsGetChr(i) + 0x200);
@@ -885,7 +885,7 @@ void *MsGetSaveAbilityMap(void) {
     return D_0031B6BC;
 }
 
-void *func_001BE510(void) {
+void *MsGetSaveWalkMap(void) {
     return D_0031C9DC;
 }
 
@@ -932,7 +932,7 @@ int MsGetNextAP(int a0) {
     return player->apAfterLevel100;
 }
 
-u32 func_001BE690(int a, int b) {
+u32 MsSaveAddAP(int a, int b) {
     u8 i = a;
     int add = MsCheckRange(b, 0, 999999999);
     u32 next;
@@ -973,7 +973,7 @@ PartySlot *MsGetSavePlayerPtr(int id) {
     return 0;
 }
 
-void func_001BE878(void) {
+void MsSetSaveParamAll(void) {
     int i;
     D_003173F7 = 1;
     for (i = 0; i < 18; i++) {
@@ -1143,7 +1143,7 @@ void MsSetSaveParam(int id)
 
 SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
     PartySlot *p = &D_0031EA9C[i];
-    SphereGridBonuses *e = func_001E0378(i);
+    SphereGridBonuses *e = MsGetAbilityMap(i);
     s32 w20 = p->baseHp;
     s32 w24;
     u8 b0, b1, b2, b3, b4, b5, b6, b7;
@@ -1197,13 +1197,13 @@ void MsInitParamData(void) {
     MsStructClear(D_0031F988, sizeof(D_0031F988));
 }
 
-int func_001BF360(int a) {
+int MsGetSaveChrMan(int a) {
     BattlePlayerData *e = MsGetExcelData(a, D_00317358, 0);
 
     return e->flags & 1;
 }
 
-int func_001BF390(int a) {
+int MsGetSaveChrFemale(int a) {
     BattlePlayerData *e = MsGetExcelData(a, D_00317358, 0);
 
     return (e->flags >> 1) & 1;
@@ -1245,13 +1245,13 @@ u8 *MsGetSaveOutParty(int *n) {
     return D_0031D22B;
 }
 
-void func_001BF470(int id, int add) {
+void MsSaveAddHP(int id, int add) {
     PartySlot *p = MsGetSavePlayerPtr(id);
     p->hp += add;
     p->hp = MsCheckRange(p->hp, 0, p->maxHp);
 }
 
-void func_001BF4C0(int id, int add) {
+void MsSaveAddMP(int id, int add) {
     PartySlot *p = MsGetSavePlayerPtr(id);
     p->mp += add;
     p->mp = MsCheckRange(p->mp, 0, p->maxMp);
@@ -1399,7 +1399,7 @@ int MsGetSaveCommandMenuPanel(int cmd) {
     return r;
 }
 
-int func_001BF888(int cmd, int enabled)
+int MsSetSaveCommandMenuPanel(int cmd, int enabled)
 {
     int result = 0;
     if ((cmd >> 12) == 3) {

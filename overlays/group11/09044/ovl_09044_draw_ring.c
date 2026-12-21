@@ -166,7 +166,7 @@ void func_01B06D28(Ring *ring, float matrix[4][4])
     PacketWord *setup;
     RingParticle *particle;
 
-    work = func_002B3888(0x1100);
+    work = op_spr_alloc(0x1100);
     setup = work + 256;
     setup->d[0] = 0x70000002;
     setup->d[1] = 0;
@@ -190,5 +190,5 @@ void func_01B06D28(Ring *ring, float matrix[4][4])
     DRAW_RING_LOOP(particle, ring, work, matrix);
 
     func_002DA610(0, 0);
-    func_002B39C0(0x1100);
+    op_spr_free(0x1100);
 }

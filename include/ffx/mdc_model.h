@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* One entry per model exported by func_002A7140 or opus_mdc_make_mimic. */
+/* One entry per model exported by op_mdc_all_make_main or opus_mdc_make_mimic. */
 typedef struct MdcModelEntry {
     u8 *pkt;
     void *mat;

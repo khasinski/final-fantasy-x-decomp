@@ -10,7 +10,7 @@
 
 /* c_1A2D58 */
 int func_001B6E48(int id, float *out);
-float func_001A3200(float a);
+float rcefAngleWrap(float a);
 float func_002E93A0(float a); /* newlib libm acosf wrapper (wf_acos.c, name "acosf") */
 
 /* c_1A65E0 */
@@ -37,10 +37,10 @@ extern s8 D_0031732C; /* also in s4.h */
 extern s8 D_00317321; /* also in s4.h */
 
 /* c_1B8BC8, c_1DF4E8, c_1E08F0 */
-int func_001B9578(int n);
+int MsChrUnableToAct(int n);
 void MsAtelRequestAdd(int a, int b, int c, int d);
 int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *caller, int *sameActor);
-void func_001B60F8(s32 h);
+void MsClearBodyHitBits(s32 h);
 
 /* c_1B0528, c_1E2968 */
 int MsBtlReadCueRegistWeapon(int p);
@@ -48,16 +48,16 @@ void MsBtlReadCueRegist(int a, int b, int c, int d, int e);
 void TOBtlInitTidusLimitWindow(void);
 void TOBtlOpenTidusLimitWindow(int a);
 void TOBtlInitAuronLimitWindow(void);
-void func_0021AEB0(int a);
+void TOBtlOpenAuronLimitWindow(int a);
 void TOBtlInitLuluLimitWindow(void);
-void func_0021BAB8(int a);
+void TOBtlOpenLuluLimitWindow(int a);
 
 /* c_1E8F58, c_1E9F68 */
 int func_001B81E8(int id, int mask);
 
 /* c_1DAF08 */
 int MsDamageCheckDeath(int a, int b, int c, int d);
-void func_001C7DC0(int a, BtlChr *c, int n, int x, int y, int flags, int z);
+void MsSubHP(int a, BtlChr *c, int n, int x, int y, int flags, int z);
 
 /* c_1CB4E0: debug overlay format strings */
 extern char D_0056E7B8[];
@@ -72,7 +72,7 @@ extern char D_0056E870[];
 extern char D_0056E890[];
 int MsSEPtransCheckWave(void);
 int MsGetEndBattleStatus(int a);
-int func_002D87D8(void);
+int SndSqsIopSoundErrorStatus(void);
 int MsGetSummonEnergy(int a);
 int MsCheckChrMotionAll(int a);
 
@@ -112,14 +112,14 @@ void MsReturnParty(void);
 int Ch_ModelPurgePacket(Chr *c, int a);
 
 /* c_1C7090, c_1D1DF8 */
-int func_001C7BE0(int id);
-int func_001D2420(int id, BtlChr *c);
+int MsOrderKey(int id);
+int MsCheckChrTouch(int id, BtlChr *c);
 void MsSetEternalRelife(BtlChr *c);
 void func_001B7518(Chr **p, float v);
 
 /* c_1E4E08 */
 u8 *MsGetTargetList(int id, int *n);
-int func_001E5538(int id, int mask);
+int MsGetChrLinkSet(int id, int mask);
 
 /* c_1CE790, c_1E1930, c_1C7090 */
 void MsStatusEffect(int id, BtlChr *c, BattleStatusEffect *e, int on, s32 *w);
@@ -128,13 +128,13 @@ void op_et_astatus_effect_change(Chr *chr, int v);
 
 /* c_1B0528 */
 extern char D_0056E248[];
-void func_001B07A8(CdReadRequest *req);
-void *func_001E4A30(u32 i);
+void MsCDreadWeaponDone(CdReadRequest *req);
+void *MsGetReelEntry(u32 i);
 
 /* c_1BF2B8, c_1CB4E0 */
 u16 *MsSaveItemTypeBuffer(int *n);
 int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg);
-int func_001CC7E8(int r);
+int MsGetRandomGroupTarget(int r);
 
 void MsEffectEndMotion(int id, int value);
 

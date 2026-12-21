@@ -23,11 +23,11 @@ void *TODVDFileReadAuto(int group, int id)
     if (buf == 0) {
         return 0;
     }
-    func_0020CC20(group, id, buf);
+    TODVDFileRead(group, id, buf);
     return buf;
 }
 
-void func_0020CD30(int group, int id, void *buffer)
+void TODVDFileStartRead(int group, int id, void *buffer)
 {
     D_0068F420 = GetCD();
     D_0068F420->f10(group);

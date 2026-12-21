@@ -7,11 +7,11 @@
 #include "ffx/yi_snd_req.h"
 
 W3ImgPair *func_0019CFE0(int a) {
-    return (W3ImgPair *)func_00194B10(0x20006, a);
+    return (W3ImgPair *)Yn_SceneFindObject(0x20006, a);
 }
 
 void func_0019D008(W3ImgPair *p, int v) {
-    func_0019A5B0(p, v);
+    rcbgTrxPairSetNo(p, v);
 }
 
 int func_0019D010(W3ImgPair *o) {
@@ -19,7 +19,7 @@ int func_0019D010(W3ImgPair *o) {
 }
 
 void func_0019D030(W3ImgPair *o, V2Tex0 tex) {
-    func_0019A610(o, tex);
+    rcbgTrxTexSetAddr(o, tex);
 }
 
 void func_0019D038(void) {

@@ -48,7 +48,7 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
     }
 }
 
-void func_001E0A18(BtlChr *c, int a, int b) {
+void MsWeaponReadSet(BtlChr *c, int a, int b) {
     if (c->effectState == 0) {
         c->effectState = 8;
         c->fC24 = a;
@@ -56,9 +56,9 @@ void func_001E0A18(BtlChr *c, int a, int b) {
     }
 }
 
-void func_001E0C30(int a, int b, int c);
+void MsWeaponFadeIn(int a, int b, int c);
 
-void func_001E0A40(int id, int slot, int item) {
+void MsWeaponRead(int id, int slot, int item) {
     BtlChr *c;
 
     id &= 0xFF;
@@ -98,27 +98,27 @@ void func_001E0A40(int id, int slot, int item) {
             }
         } else {
             *((s8 *)c + 0xABD) = 0;
-            func_001E0C30(id, slot, 8);
+            MsWeaponFadeIn(id, slot, 8);
         }
     }
 }
 
-void func_001E0BF0(int id, int a, int b) {
+void MsWeaponSetTransparent(int id, int a, int b) {
     BtlChr *c = MsGetWeapon(id, a);
     if (c->chr != 0) {
-        func_00110540(c->chr, 0.0f, b);
+        Ch_SetTransparent(c->chr, 0.0f, b);
     }
 }
 
-void func_001E0C30(int a, int b, int c) {
+void MsWeaponFadeIn(int a, int b, int c) {
     Chr *w = MsGetWeapon(a, b)->chr;
     if (w != 0) {
-        func_00110540(w, 0.0f, 0);
-        func_00110540(w, 1.0f, c);
+        Ch_SetTransparent(w, 0.0f, 0);
+        Ch_SetTransparent(w, 1.0f, c);
     }
 }
 
-int func_001E0C98(void)
+int MsEquipmentHasUnmarked(void)
 {
     SaveEquipment *p;
     int i;
@@ -132,7 +132,7 @@ int func_001E0C98(void)
     return 0;
 }
 
-int func_001E0CF0(int clear)
+int MsEquipmentMarkFirst(int clear)
 {
     SaveEquipment *p;
     int i;
@@ -166,7 +166,7 @@ void MsChangeWeaponInvisible(int arg, int flag) {
     }
 }
 
-int func_001E0DE8(int a) {
+int MsChangeWeaponWakka(int a) {
     SaveEquipment *p;
     int i;
     u16 h0;
@@ -225,7 +225,7 @@ void func_001E0FF0(u8 id, int v)
     MsGetChr(id)->f106 = v;
 }
 
-int func_001E1020(int id, int a, int b) {
+int MsEffectSignal(int id, int a, int b) {
     int ch = id & 0xFF;
     BtlChr *c;
 
@@ -243,25 +243,25 @@ int func_001E1020(int id, int a, int b) {
         case 6:
         case 7:
         case 8:
-            func_001E1418(ch, c, a);
+            MsEffectSignalMotion(ch, c, a);
             break;
         case 0:
             c->fE9++;
         case 9:
-            func_001E1120(ch, c, a);
+            MsEffectSignalDamage(ch, c, a);
             break;
         case 1:
-            func_001E12C8(ch, c);
+            MsEffectSignalHit(ch, c);
             break;
         case 2:
-            func_001E13D0(ch, c);
+            MsEffectSignalAvoid(ch, c);
             break;
         }
     }
     return 0;
 }
 
-void func_001E1120(int id, BtlChr *c, int a) {
+void MsEffectSignalDamage(int id, BtlChr *c, int a) {
     int t = c->f106;
     int fl;
     int x4;
@@ -273,7 +273,7 @@ void func_001E1120(int id, BtlChr *c, int a) {
     switch (t) {
     case 1:
     case 4:
-        r = MsGetDamageResult(id, func_001B8198(id, -16, 0, 1), &fl, &x4, &has);
+        r = MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), &fl, &x4, &has);
         if (has != 0) {
             k = 0xFF;
             switch (r) {
@@ -296,7 +296,7 @@ void func_001E1120(int id, BtlChr *c, int a) {
                     k = c->fADA;
                 }
                 if (k != 0xFF) {
-                    func_001DFFA0(id, k);
+                    MsChrSePlay(id, k);
                 }
             }
             if ((fl & 7) != 0 && c->fAD6 != 0) {
@@ -305,7 +305,7 @@ void func_001E1120(int id, BtlChr *c, int a) {
                     if (fl & 0x100) {
                         func_001CF0C0(id, 0);
                     }
-                    func_001CF458(id, 0, s, 1);
+                    MsSetChrEffect8(id, 0, s, 1);
                 }
             }
         }
@@ -315,7 +315,7 @@ void func_001E1120(int id, BtlChr *c, int a) {
                 c->fAD6 = 0;
             }
         } else if (t == 1) {
-            func_001C5E90(id, -5, 0);
+            MsSetDamage(id, -5, 0);
         }
         break;
     case 2:
@@ -323,7 +323,7 @@ void func_001E1120(int id, BtlChr *c, int a) {
     }
 }
 
-void func_001E12C8(int id, BtlChr *c) {
+void MsEffectSignalHit(int id, BtlChr *c) {
     int k;
     int t;
     int r;
@@ -332,20 +332,20 @@ void func_001E12C8(int id, BtlChr *c) {
     switch (c->f106) {
     case 1:
     case 4:
-        k = func_001B8198(id, -16, 0, 1);
+        k = Battle_FirstSelectedActor(id, -16, 0, 1);
         r = 1;
         t = MsGetDamageResult(id, k, 0, &out[0], &out[1]);
         if (out[1] != 0 && (t == 1 || t == 0x11)) {
             r = 0;
             if (c->f10A != 0) {
-                func_001DFFA0(id, 0x1F);
+                MsChrSePlay(id, 0x1F);
             } else {
-                func_001DFFA0(id, 3);
+                MsChrSePlay(id, 3);
             }
-            func_001C5E90(id, -5, -3);
+            MsSetDamage(id, -5, -3);
         }
         if (r) {
-            func_001B60F8(c->fA80);
+            MsClearBodyHitBits(c->fA80);
         }
         break;
     case 2:
@@ -353,18 +353,18 @@ void func_001E12C8(int id, BtlChr *c) {
     }
 }
 
-void func_001E13D0(int a, BtlChr *c) {
+void MsEffectSignalAvoid(int a, BtlChr *c) {
     switch (c->f106) {
     case 1:
     case 4:
-        func_001C5A80(a, -5);
+        MsResetAvoidFlag(a, -5);
         break;
     case 2:
         break;
     }
 }
 
-void func_001E1418(int id, BtlChr *c, int a) {
+void MsEffectSignalMotion(int id, BtlChr *c, int a) {
     int t = c->f106;
     int x;
     int r;
@@ -373,7 +373,7 @@ void func_001E1418(int id, BtlChr *c, int a) {
     switch (t) {
     case 1:
     case 4:
-        r = MsGetDamageResult(id, func_001B8198(id, -16, 0, 1), 0, 0, &x);
+        r = MsGetDamageResult(id, Battle_FirstSelectedActor(id, -16, 0, 1), 0, 0, &x);
         v = -1;
         if (r < 0 || (r > 1 && r != 17)) {
             switch (a) {
@@ -443,13 +443,13 @@ int MsMessageCueProcess(void) {
             r = -1;
             switch (c->op) {
             case BTL_MSG_COMMAND:
-                r = func_00217200(c->arg0, c->arg1);
+                r = TOBtlDrawStdChrNameMessageWindow(c->arg0, c->arg1);
                 break;
             case BTL_MSG_STOLEN_ITEM:
-                r = func_00217310(c->arg0, c->arg1);
+                r = TOBtlDrawGetItemMessageWindow(c->arg0, c->arg1);
                 break;
             case BTL_MSG_STOLEN_GIL:
-                r = func_00217400(c->arg0);
+                r = TOBtlDrawGetMoneyMessageWindow(c->arg0);
                 break;
             case BTL_MSG_CAPTURE:
                 r = TOBtlDrawCaptureMonsterMessageWindow(c->arg0, c->arg1);
@@ -460,13 +460,13 @@ int MsMessageCueProcess(void) {
                 break;
             case BTL_MSG_LEARN_MODE:
                 MsRegSEplay(0xFF, 0x39);
-                r = func_00217270(c->arg0, c->arg1);
+                r = TOBtlDrawGetLimitTypeMessageWindow(c->arg0, c->arg1);
                 break;
             case BTL_MSG_PREEMPTIVE:
-                r = func_00217498();
+                r = TOBtlDrawFirstStrikePlayerMessageWindow();
                 break;
             case BTL_MSG_AMBUSH:
-                r = func_002174C8();
+                r = TOBtlDrawFirstStrikeEnemyMessageWindow();
                 break;
             }
             D_003172F0.messages.drawResult = r;
@@ -544,7 +544,7 @@ u16 *MsGetSaveMonsterDefeat(void)
     return D_0031D91C;
 }
 
-int func_001E19A8(int idx, int delta)
+int AddMonsterCapture(int idx, int delta)
 {
     int i = idx & 0xFFF;
     int v = 0;
@@ -572,7 +572,7 @@ int MsMonsterCapture(int a, int id) {
     } else {
         r = 1;
         msg = 0x300A;
-        func_001E19A8(id, 1);
+        AddMonsterCapture(id, 1);
     }
     MsMessageCueRegist(BTL_MSG_CAPTURE, a, msg, 0x1B, 0x23);
     return r;
@@ -583,7 +583,7 @@ void func_001E1AA8(CdReadRequest *req) {
     Ch_RegMotionSetup(D_00662FE8);
 }
 
-void func_001E1AC0(void) {
+void MsRegMotionInit(void) {
     D_00662FE8 = 0;
     D_003193EF = 0;
 }
@@ -591,7 +591,7 @@ void func_001E1AC0(void) {
 int MsRegMotionRead(int a) {
     int size;
 
-    if (func_00104E20()) {
+    if (ChN_SystemMgrpLoaded()) {
         D_003172F0.f20FF = 1;
     } else if (Ch_RegMotionGetExistMem() == 0) {
         D_003172F0.f20FF = 0;
@@ -608,7 +608,7 @@ int MsRegMotionRead(int a) {
 void MsRegMotionDispose(void) {
     D_003193EF = 0;
     if (D_00662FE8 != 0) {
-        if (func_00104E20() != 0) {
+        if (ChN_SystemMgrpLoaded() != 0) {
             D_00662FE8 = 0;
             func_00104EA8();
         }
@@ -630,7 +630,7 @@ W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx)
 void func_001E1C68(void) {
 }
 
-int func_001E1C70(int arg0, BtlChr *chr, int key, int val)
+int MsMotBinFrame(int arg0, BtlChr *chr, int key, int val)
 {
     int ret = 0;
     register u8 *p0 __asm__("$2") = (u8 *)chr->f1B8;
@@ -753,12 +753,12 @@ int MsVoiceStatus(void) {
     return MsSystemMessageCheck() != 0;
 }
 
-int func_001E1F20(int v)
+int MsSetVoiceWait(int v)
 {
     return D_00319310 = v;
 }
 
-int func_001E1F30(int v)
+int MsSetVoiceId(int v)
 {
     return D_00319314 = v;
 }

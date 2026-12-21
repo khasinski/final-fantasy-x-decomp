@@ -30,7 +30,7 @@ void func_00175060(int a, int b, int c, int d)
     D_00597F00.palette.hsv[3] = d;
 }
 
-void func_001750A8(int v)
+void yiSetRenderParam(int v)
 {
     yiRenderEnable(0x100);
     D_00597F00.paletteMode = v;
@@ -52,7 +52,7 @@ void func_00175110(float a, float b, float c, float d, float e, float f) {
     D_00597F00.palette.add[2] = f;
 }
 
-void func_00175140(void) {
+void YiRenderStatus_clearBit8(void) {
     yiRenderDisable(256);
 }
 
@@ -60,7 +60,7 @@ void func_00175148(const float *mul, const float *add) {
     func_0018B7A0(&D_00597F00, mul, add);
 }
 
-int func_00175160(u32 i, int *a, int *b)
+int yiSetColorDObj(u32 i, int *a, int *b)
 {
     if (i >= D_00597F00.w687B8) {
         return -1;
@@ -76,7 +76,7 @@ int func_00175160(u32 i, int *a, int *b)
     return 0;
 }
 
-int func_001751E8(u32 i, int *a, int *b)
+int yiGetColorDObj(u32 i, int *a, int *b)
 {
     if (i >= D_00597F00.w687B8) {
         return -1;
@@ -105,7 +105,7 @@ typedef struct YiRenderBCB {
     u32 wBCB40;
 } YiRenderBCB;
 
-/* declared int (no value is returned): func_00176778 allocates as after an int call, see there */
+/* declared int (no value is returned): yiRender_draw allocates as after an int call, see there */
 int func_00175270(YiRenderBCB *s)
 {
     u_long128 *src;
@@ -294,12 +294,12 @@ extern u64 D_0056C300[2];
 extern const float D_0056C310;
 extern const float D_0056C314;
 void func_002DD610(void *, float, float, float, float, float, float, float, float, float);
-void func_00178520(V2Blk40 *, R2Qw *, int);
+void yiPkUnpackMatrixDma(V2Blk40 *, R2Qw *, int);
 void yiRender_setupparamVU1(Sys597F00 *);
 void yiRender_setupparamGS(Sys597F00 *);
 void yiImage_GSSInit(int, int);
-void func_001765D0(Sys597F00 *);
-void func_0018AA10(u32);
+void yiRender_initpacket(Sys597F00 *);
+void yiClutAlloc_init(u32);
 
 void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
 {
@@ -357,13 +357,13 @@ void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
     s->m68110 = *(V2Blk40 *)mB0;
     s->m68090 = *(V2Blk40 *)m30;
 
-    func_00178520(&s->m67F50, (R2Qw *)s->pkt67BC0, 8);
-    func_00178520(&s->m67F90, (R2Qw *)s->pkt67C20, 0xC);
-    func_00178520(&s->m67FD0, (R2Qw *)s->pkt67C80, 0xC);
-    func_00178520(&s->m68010, (R2Qw *)s->pkt67CE0, 0xC);
-    func_00178520(&s->m680D0, (R2Qw *)s->pkt67E00, 0x18);
-    func_00178520(&s->m68110, (R2Qw *)s->pkt67E60, 0x1C);
-    func_00178520(&s->m68090, (R2Qw *)s->pkt67EC0, 0x20);
+    yiPkUnpackMatrixDma(&s->m67F50, (R2Qw *)s->pkt67BC0, 8);
+    yiPkUnpackMatrixDma(&s->m67F90, (R2Qw *)s->pkt67C20, 0xC);
+    yiPkUnpackMatrixDma(&s->m67FD0, (R2Qw *)s->pkt67C80, 0xC);
+    yiPkUnpackMatrixDma(&s->m68010, (R2Qw *)s->pkt67CE0, 0xC);
+    yiPkUnpackMatrixDma(&s->m680D0, (R2Qw *)s->pkt67E00, 0x18);
+    yiPkUnpackMatrixDma(&s->m68110, (R2Qw *)s->pkt67E60, 0x1C);
+    yiPkUnpackMatrixDma(&s->m68090, (R2Qw *)s->pkt67EC0, 0x20);
 
     s->f681C0[0] = 2048.0f;
     s->f681C0[1] = 2048.0f;
@@ -423,7 +423,7 @@ void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
     s->w67F34 = 0;
     yiImage_GSSInit(0, 0);
     if (a1 != 0) {
-        s->pBCB10 = (u8 *)func_0017DBA0(a1 << 4);
+        s->pBCB10 = (u8 *)yiMalloc(a1 << 4);
         s->pBCB14 = s->pBCB10;
         s->wBCB1C = a1;
         s->pBCB18 = s->pBCB10 + (a1 << 4);
@@ -441,12 +441,12 @@ void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
     s->palette.add[0] = s->palette.add[1] = s->palette.add[2] = 0.0f;
     s->paletteMode = 0;
 
-    s->pBCB20 = (u8 *)func_0017DBA0(a2 << 4);
+    s->pBCB20 = (u8 *)yiMalloc(a2 << 4);
     s->pBCB24 = s->pBCB20;
     s->pBCB28 = s->pBCB20 + (a2 << 4);
     s->wBCB2C = a2;
 
-    s->pBCB30 = (u8 *)func_0017DBA0(a3 << 4);
+    s->pBCB30 = (u8 *)yiMalloc(a3 << 4);
     s->pBCB34 = s->pBCB30;
     s->wBCB3C = 0;
     s->wBCB40 = a3;
@@ -463,10 +463,10 @@ void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
     s->w13B10 = 0;
     s->f6839C = s->f68398 = 2048.0f;
     s->f683A0 = 0.0f;
-    func_001765D0(s0);
+    yiRender_initpacket(s0);
     func_00188E88(s0);
-    func_00188E98(s0);
-    func_0018AA10(s->w67F38);
+    yiRender_initfog(s0);
+    yiClutAlloc_init(s->w67F38);
     yiClutAlloc_makepacket(s, 0, 0x48, s->w67F38);
 }
 
@@ -496,32 +496,32 @@ typedef struct YiRender5C08 {
     float f68218;
 } YiRender5C08;
 
-void func_001785A8(V2Blk40 *src, R2Qw *p, int addr);
+void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr);
 
-void func_00175C08(YiRender5C08 *s)
+void yiRender_updatematrixp(YiRender5C08 *s)
 {
     float m[16];
 
-    func_001785A8(&s->m67F50, s->pkt67BC0, 8);
-    func_001785A8(&s->m67F90, s->pkt67C20, 0xC);
-    func_001785A8(&s->m67FD0, s->pkt67C80, 0xC);
-    func_001785A8(&s->m68010, s->pkt67CE0, 0xC);
-    func_001785A8(&s->m680D0, s->pkt67E00, 0x18);
-    func_001785A8(&s->m68110, s->pkt67E60, 0x1C);
-    func_001785A8(&s->m68090, s->pkt67EC0, 0x20);
+    yiPkUnpackMatrix(&s->m67F50, s->pkt67BC0, 8);
+    yiPkUnpackMatrix(&s->m67F90, s->pkt67C20, 0xC);
+    yiPkUnpackMatrix(&s->m67FD0, s->pkt67C80, 0xC);
+    yiPkUnpackMatrix(&s->m68010, s->pkt67CE0, 0xC);
+    yiPkUnpackMatrix(&s->m680D0, s->pkt67E00, 0x18);
+    yiPkUnpackMatrix(&s->m68110, s->pkt67E60, 0x1C);
+    yiPkUnpackMatrix(&s->m68090, s->pkt67EC0, 0x20);
     func_002DD128(m);
     m[0] = s->f68210;
     m[5] = s->f68214;
     m[10] = s->f68218;
-    func_001785A8((V2Blk40 *)m, s->pkt67DA0, 0x10); /* DEBT(CAST) */
+    yiPkUnpackMatrix((V2Blk40 *)m, s->pkt67DA0, 0x10); /* DEBT(CAST) */
 }
 
-void func_00175D50(Sys597F00 *s) {
-    func_0017DC70(s->wBCB10);
-    func_0017DC70(s->wBCB20);
+void yiRender_destroy(Sys597F00 *s) {
+    yiFree(s->wBCB10);
+    yiFree(s->wBCB20);
 }
 
-void func_00175D88(Sys597F00 *s) {
+void yiRender_resettex(Sys597F00 *s) {
     s->w9E7D8 = 0;
     s->wC0E14 = 0;
     s->wC0E18 = 0;
@@ -534,7 +534,7 @@ void yiRender_resetobj(Sys597F00 *sys)
     int i;
 
     if (sys->mapFile != 0) {
-        func_0017DC70(sys->mapFile);
+        yiFree(sys->mapFile);
         sys->mapFile = 0;
     }
     s->w687B8 = 0;
@@ -560,16 +560,16 @@ void yiRender_resetobj(Sys597F00 *sys)
 
 void yiRender_reset(Sys597F00 *p) {
     yiRender_resetobj(p);
-    func_00175D88(p);
+    yiRender_resettex(p);
 }
 
-void func_00175F58(void *p)
+void yiRender_term(void *p)
 {
     Sys597F00 *s = p;
 
     yiRender_reset(s);
-    func_0017DC70(s->wBCB10);
-    func_0017DC70(s->wBCB20);
+    yiFree(s->wBCB10);
+    yiFree(s->wBCB20);
     s->wBCB10 = 0;
     s->wBCB14 = 0;
     s->wBCB20 = 0;
@@ -701,7 +701,7 @@ void func_00176368(Sys597F00 *s0, u32 addr, void *src0, u32 count)
     }
 }
 
-void func_001764A0(Sys597F00 *s0, void *src0, u32 count)
+void yiRender_addDirectBlock(Sys597F00 *s0, void *src0, u32 count)
 {
     YiRenderBCB *s = (YiRenderBCB *)s0;
     YiQw *src;
@@ -741,7 +741,7 @@ void func_001764A0(Sys597F00 *s0, void *src0, u32 count)
     }
 }
 
-void func_001765D0(Sys597F00 *s)
+void yiRender_initpacket(Sys597F00 *s)
 {
     R2Qw *p = (R2Qw *)((u8 *)s + 0x27630);
 
@@ -820,7 +820,7 @@ void func_001766D0(Sys597F00 *s) {
         p[3] = 0;
     }
     pkt[0].w[0] = 0x8002;
-    func_001764A0(s, pkt, 3);
+    yiRender_addDirectBlock(s, pkt, 3);
 }
 
 extern u16 _r778_D_0030E930[] __asm__("D_0030E930");
@@ -834,7 +834,7 @@ extern float _r778_D_0065B530 __asm__("D_0065B530");
 extern float _r778_D_0065B534 __asm__("D_0065B534");
 extern float _r778_D_0065B540 __asm__("D_0065B540");
 extern float _r778_D_0065B544 __asm__("D_0065B544");
-void _r778_func_00175C08(void *) __asm__("func_00175C08");
+void _r778_yiRender_updatematrixp(void *) __asm__("yiRender_updatematrixp");
 void _r778_func_00176138(float, float) __asm__("func_00176138");
 /* seen as returning int here, like func_00175270: after a call whose int result is unused the allocator
  * starts the next temporaries in $v1, as the original does */
@@ -1013,7 +1013,7 @@ static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float 
 #define R778_W9C(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x6885C)) /* DEBT(FAKE): plain work-area word; keeps the access in place */
 #define R778_W98(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x68858)) /* DEBT(FAKE): plain work-area word; keeps the access in place */
 
-void func_00176778(void *p, int v)
+void yiRender_draw(void *p, int v)
 {
     u32 prm[4];
     R778Vec fv;
@@ -1047,7 +1047,7 @@ void func_00176778(void *p, int v)
     s->wBCB3C = 0;
     s->pBCB34 = s->pBCB30;
     if (v == 0) {
-        _r778_func_00175C08(s);
+        _r778_yiRender_updatematrixp(s);
         _r778_setupGS(s);
         _r778_setupVU1(s);
         if (s->w67F48 == s->w67F4C) {
@@ -1533,7 +1533,7 @@ void yiRender_setupparamGS(Sys597F00 *s0)
     }
 }
 
-void func_00178520(V2Blk40 *src, R2Qw *p, int addr) {
+void yiPkUnpackMatrixDma(V2Blk40 *src, R2Qw *p, int addr) {
     p->w[1] = 0;
     p->w[2] = 0;
     p->w[0] = 0x20000005;
@@ -1547,7 +1547,7 @@ void func_00178520(V2Blk40 *src, R2Qw *p, int addr) {
     *(V2Blk40 *)p = *src; /* DEBT(CAST) */
 }
 
-void func_001785A8(V2Blk40 *src, R2Qw *p, int addr) {
+void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
     p->w[0] = 0;
     p->w[1] = 0;
     p->w[3] = addr | 0x6C040000;
@@ -1559,10 +1559,10 @@ void func_001785A8(V2Blk40 *src, R2Qw *p, int addr) {
 void func_00178608(S2Ctx *ctx, V2Cmd *c) {
     switch (c->kind) {
     case 0x10:
-        func_0018B5A8((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A, c->h16);
+        yiClutAlloc_copy16((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A, c->h16);
         break;
     case 0x100:
-        func_0018B558((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A);
+        yiClutAlloc_copy256((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A);
         break;
     }
 }
