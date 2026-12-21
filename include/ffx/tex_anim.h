@@ -72,7 +72,7 @@ typedef struct TexAnimWorkNew {
 
 /* ---- c_161DA0 (func_00162CE8, func_00162D78) ---- */
 extern int D_0030DE30;
-extern volatile u8 D_0030DE34;
+extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
 void hd_file_read_th_main(void);
 
 /* ---- c_162DE0 (func_00162E00, func_001630B0, func_00163110, func_00163710) ---- */

@@ -1944,7 +1944,7 @@ int MsScreenProcess(int idx)
     }
     p = &ms_screen[idx];
     if (p->fC0 == 0) {
-        goto none;
+        goto none; /* DEBT(GOTO): structured if/loop likely original */
     }
     c = p->fC1;
     func_001A65E0(c);

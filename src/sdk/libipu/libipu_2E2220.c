@@ -107,7 +107,7 @@ void func_002E2590(u32 chcr)
     func_003002C8();
 }
 
-extern volatile u_long128 D_00567E40[];
+extern volatile u_long128 D_00567E40[]; /* DEBT(FAKE): plain source table; volatile keeps the four FIFO loads in order */
 extern u_long128 D_00567E90[];
 
 void func_002E25F8(void)

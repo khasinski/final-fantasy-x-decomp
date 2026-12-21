@@ -140,7 +140,7 @@ extern s32 D_0058E3E8;
 extern s32 D_0058E3EC;
 extern char D_0056AE88[];
 extern u64 *D_0058F7E8;
-extern volatile u32 D_0058F7EC;
+extern volatile u32 D_0058F7EC; /* DEBT(FAKE): no interrupt user; volatile only steers the reload */
 extern struct OpTim2 *D_0058F7F0;
 
 int func_00147A28(s32 *state);

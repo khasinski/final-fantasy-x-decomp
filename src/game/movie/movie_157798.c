@@ -633,7 +633,7 @@ int func_00158AA8(void)
             } else {
                 if (D_0058FE54->b5075C != 0) {
                     D_0030D407 = 30;
-                    goto step30;
+                    goto step30; /* DEBT(GOTO): structured if/loop likely original */
                 }
                 D_0030D407 = 3;
                 /* fallthrough */
@@ -643,7 +643,7 @@ int func_00158AA8(void)
                 }
                 ((int (*)(int))func_206C630)(D_0058FE54->w50544);
                 D_0030D407 = 40;
-                goto step40;
+                goto step40; /* DEBT(GOTO): structured if/loop likely original */
             case 10:
             }
             if (func_0015C968(D_0058FE54) != 0) {
@@ -869,7 +869,7 @@ void func_00159148(char *a0, char *a1, int arg2)
     }
     D_0058FE54->b50764 = 0x15;
     {
-        int d400 = *(volatile s32 *)&D_0030D400;
+        int d400 = *(volatile s32 *)&D_0030D400; /* DEBT(FAKE): keeps the load before the call setup */
         func_0015C5B8(a1, a0, (int)D_0058FE54, d400);
     }
     {

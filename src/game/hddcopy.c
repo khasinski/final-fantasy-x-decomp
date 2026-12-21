@@ -813,7 +813,7 @@ int func_00167488(void)
             *(s32 *)&D_005979E0 = 0x100000;
             {
                 register s32 one __asm__("$3");
-                __asm__("" : "=r"(one) : "m"(*(volatile s32 *)&D_005979E0));
+                __asm__("" : "=r"(one) : "m"(*(volatile s32 *)&D_005979E0)); /* DEBT(FAKE): memory operand that orders the reload */
                 one = 1;
                 D_005979D8 = one;
             }
@@ -842,11 +842,11 @@ int func_00167488(void)
                     wr = wr + 1;
                     write_retry = wr;
                     if (wr < 4) {
-                        goto big_chunk_write;
+                        goto big_chunk_write; /* goto: retry a short write */
                     }
                 }
                 func_002FC768(fd);
-                goto unlink_and_retry;
+                goto unlink_and_retry; /* goto: shared cleanup: unlink the partial file and retry */
 
             }
             rem -= 0x100000;

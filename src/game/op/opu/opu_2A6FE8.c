@@ -1898,8 +1898,8 @@ void func_002A9A70(ScriptThread *th_arg, ScriptSub *sub_arg, EncGrid *p_arg)
             u8 *packet;
             OmdH *mdl;
             ctx->viewMatrix = th->m80;
-            packet = ((volatile OpusPool *)pool)->packetCursor;
-            mdl = ((volatile EncGrid *)grid)->model;
+            packet = ((volatile OpusPool *)pool)->packetCursor; /* DEBT(FAKE): keeps the load order */
+            mdl = ((volatile EncGrid *)grid)->model; /* DEBT(FAKE): keeps the load order */
             ctx->packet = packet;
             pool->packetCursor = op1_md_draw((OmdH *)mdl, ctx);
         }
@@ -1972,7 +1972,7 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
         register s16 c1 __asm__("$6") = 1; /* DEBT(REG): reuse a2 for the minimum X and Y coordinates */
         float f4C;
         request->baseLevel = (s32)(source->params[0].w * 0.5f);
-        f4C = *(volatile float *)&source->params[1].w;
+        f4C = *(volatile float *)&source->params[1].w; /* DEBT(FAKE): keeps the load in place */
         *(volatile s16 *)&request->right = c511;
         f4C *= 0.5f;
         *(volatile s16 *)&request->top = c1;
@@ -3324,14 +3324,14 @@ void opp_mimic(ScriptThread *thread, OpusPool *drawPool)
     u8 root[0x40];
     /* DEBT(FAKE): these eight pointers live in stack slots in the original and are reloaded at every
        use; volatile reproduces the slots, their order and the reloads */
-    u8 *volatile pool;
-    ScriptSub *volatile sub;
-    u8 *volatile m80;
-    Chr *volatile chr;
-    Chr *volatile chr2;
-    u8 *volatile rootp;
-    u8 *volatile mdc;
-    MimicPart *volatile p0;
+    u8 *volatile pool; /* DEBT(FAKE): stack slots the original keeps */
+    ScriptSub *volatile sub; /* DEBT(FAKE): stack slots the original keeps */
+    u8 *volatile m80; /* DEBT(FAKE): stack slots the original keeps */
+    Chr *volatile chr; /* DEBT(FAKE): stack slots the original keeps */
+    Chr *volatile chr2; /* DEBT(FAKE): stack slots the original keeps */
+    u8 *volatile rootp; /* DEBT(FAKE): stack slots the original keeps */
+    u8 *volatile mdc; /* DEBT(FAKE): stack slots the original keeps */
+    MimicPart *volatile p0; /* DEBT(FAKE): stack slots the original keeps */
     u8 *t280;
     register u8 *mC0 __asm__("$23"); /* DEBT(REG): retain the output matrix in s7 across both passes */
     register OpMdDrawReq *req __asm__("$22"); /* DEBT(REG): retain the request in s6 across matrix calls */

@@ -25,6 +25,19 @@ When a byte match currently relies on a workaround, mark it on the same line or 
 | `TYPE` | Parameter, local, or return type width/signedness is provisional |
 | `NAME` | Symbol or field name is provisional |
 
+### Genuine `volatile` and `goto`
+
+A `volatile` or `goto` that is the natural original form is not debt. Mark it instead with a reason comment, so every
+occurrence is either tracked debt or explained:
+
+- `/* volatile: reason */` for hardware registers (`... (HW MMIO)`), data shared with an interrupt handler or DMA, and
+  SIF RPC end-callback arguments. A `volatile` that only steers load/store order or keeps a stack slot is `DEBT(FAKE)`.
+- `/* goto: reason */` when the structured form would need a flag or duplicated code: leaving nested loops on a search
+  hit, a tail shared by several branches, a cleanup or retry path. A `goto` that stands in for a plain `if`/`else`,
+  `break`, `continue`, a loop or a `switch` dispatch is `DEBT(GOTO)`.
+
+`__asm__ volatile(...)` statements (VU0/MMI, see ASM_POLICY.md) are neither.
+
 Unmatched functions remain `INCLUDE_ASM` (see [docs/ASM_POLICY.md](ASM_POLICY.md)).
 
 ## Verification

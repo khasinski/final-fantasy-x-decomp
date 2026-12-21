@@ -353,7 +353,7 @@ void MsEffectProcess(int mode) {
                 func_002F8660(0);
                 if (mode != 0) {
                     if (mode == one) {
-                        goto loop_c1;
+                        goto loop_c1; /* DEBT(GOTO): structured if/loop likely original */
                     }
                     continue;
                 }
@@ -370,7 +370,7 @@ void MsEffectProcess(int mode) {
         func_002F8660(0);
         if (mode != 0) {
             if (mode == one) {
-                goto end_c1;
+                goto end_c1; /* DEBT(GOTO): structured if/loop likely original */
             }
             return;
         }

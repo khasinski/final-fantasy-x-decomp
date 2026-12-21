@@ -388,7 +388,6 @@ typedef struct {
 void yiAnimInfo_init(YiAnimInfo *info);
 
 /* memory-mapped EE register (DMA channel registers at 0x1000A000 / 0x1000B400) */
-#define Q3_HW32(addr) (*(volatile u32 *)(addr))
 
 extern s8 D_00591F48;
 

@@ -2583,7 +2583,7 @@ check_wait:
         st = bind->externalState;
         if (st != 0) {
             if (st == one) {
-                goto ext_1;
+                goto ext_1; /* DEBT(GOTO): structured if/loop likely original */
             }
             break;
         }

@@ -201,7 +201,7 @@ int func_001B5860(int id, int idx, int v) {
     c->f15 = vis;
     if (vis != 0 && (s8)c->f36 != 0) {
         if (wchr == 0) {
-            goto after_chr;
+            goto after_chr; /* DEBT(GOTO): structured if/loop likely original */
         }
         c->f36 = 0;
         c->f1F = 1;

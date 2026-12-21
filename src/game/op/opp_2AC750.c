@@ -245,7 +245,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
                 } else {
                     if (sub->data.draw.flags & 0x8000) {
                         sub->data.draw.playback.anim.index = 0;
-                        goto zero;
+                        goto zero; /* DEBT(GOTO): rotated loop; structured loop likely original */
                     }
                     opus_draw_off(&b->slots, thread->slotIndex);
                     --thread->listCursor;
@@ -504,10 +504,10 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
 
         d = res->capacity;
         s7 = idx - 1;
-        goto top;
+        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
     next:
         d = res->capacity;
-        goto top;
+        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
     skip:
         s7 = a0 - 1;
     top:
@@ -519,7 +519,7 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
         }
         f2 = q->point.distance.value;
         if (!(t <= f2)) {
-            goto other_path;
+            goto other_path; /* DEBT(GOTO): rotated loop; structured loop likely original */
         }
         {
             u32 kk = sp.k;
@@ -629,10 +629,10 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
             w->phase = e;
             w->scale = f0v;
             if (a0) {
-                goto next;
+                goto next; /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
         }
-        goto done;
+        goto done; /* DEBT(GOTO): rotated loop; structured loop likely original */
     other_path:
         {
             u32 j1;
@@ -644,7 +644,7 @@ void func_002ACD20(ScriptThread *th_, OpusPool *b_)
             j1 &= 0xFFFF;
             sp.j = j1;
             if (j1 < r2) {
-                goto skip;
+                goto skip; /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
         }
     }
@@ -937,7 +937,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
 
         r3 = idx - 1;
         sp.s7 = r3;
-        goto top;
+        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
         /* DEBT(FAKE): an empty loop construct in front of the label gives it the 8-byte loop alignment of the
          * original (which was a real loop statement) */
         do {
@@ -945,7 +945,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
         for (;;) {
         next:
             a2 = res->capacity;
-            goto top;
+            goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
         skip:
             a0 -= 1;
             sp.s7 = a0;
@@ -959,7 +959,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
             }
             lim = q->point.distance.value;
             if (!(t <= lim)) {
-                goto other_path;
+                goto other_path; /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
             {
                 u32 kk;
@@ -1060,7 +1060,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
                     continue;
                 }
             }
-            goto done;
+            goto done; /* DEBT(GOTO): rotated loop; structured loop likely original */
         other_path:
             {
                 u32 j1;
@@ -1072,7 +1072,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
                 j1 &= 0xFFFF;
                 sp.j = j1;
                 if (j1 < r2) {
-                    goto skip;
+                    goto skip; /* DEBT(GOTO): rotated loop; structured loop likely original */
                 }
             }
             break;
@@ -1387,7 +1387,7 @@ void opp_anmm(ScriptThread *th_, OpusPool *b_)
         sp.pkt = (u8 *)h4;
     }
     if (cnt == 0) {
-        goto out;
+        goto out; /* DEBT(GOTO): rotated loop; structured loop likely original */
     }
     /* DEBT(FAKE): an empty loop construct in front of the label gives it the 8-byte loop alignment of the original */
     do {
@@ -1397,7 +1397,7 @@ top:
     {
         bb = sp.b;
         if (pc == 0) {
-            goto empty;
+            goto empty; /* DEBT(GOTO): rotated loop; structured loop likely original */
         }
         {
             u32 h = e->subIndex;
@@ -1409,7 +1409,7 @@ top:
                 n += 1;
                 next = e + 1;
                 sp.n = n;
-                goto dispatch;
+                goto dispatch; /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
         }
     }
@@ -1439,13 +1439,13 @@ top:
                 pc = (*slot)(a0v, bb, pc, e);
             }
             if (th->yieldTicks == 0) {
-                goto again; /* do-while emits .p2align 3 nop before the loop header */
+                goto again; /* do-while emits .p2align 3 nop before the loop header */ /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
             e->control.state.commandDelay = th->yieldTicks;
             e->pc = pc;
             th->yieldTicks = 0;
             if (pc == 0) {
-                goto cont_reload;
+                goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
         } else {
             n += 1;
@@ -1619,7 +1619,7 @@ dispatch:
         if (f212 == 0) {
             an = e->animation;
             if (an == 0) {
-                goto cont_reload;
+                goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
             }
             if (--e->control.state.frameDelay == 0) {
                 u32 kb;
@@ -1636,12 +1636,12 @@ dispatch:
                     } else {
                         if (e->control.state.flags & 0x80) {
                             e->control.state.frame = 0;
-                            goto zero;
+                            goto zero; /* DEBT(GOTO): rotated loop; structured loop likely original */
                         }
                         /* DEBT(FAKE): keeps the known-zero register from being reused as the constant 0 below */
                         __asm__("" : "+r"(f212));
                         e->pc = 0;
-                        goto cont_reload;
+                        goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
                     }
                 }
                 q = &an->frames[kb];
@@ -1649,12 +1649,12 @@ dispatch:
             }
         }
         if (owu_chr_drawoff_back[r->characterId] & r->flags.drawOffMask) {
-            goto cont_reload;
+            goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
         }
         an = e->animation;
         a1 = (u32)&th->result.shape;
         if (an == 0) {
-            goto cont_reload;
+            goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
         }
         {
             s32 offset;
@@ -1667,20 +1667,20 @@ dispatch:
             th->result.shape.packet = pk;
             sp.pkt = func_002CD590(packet, (ShapeDrawParams *)a1);
         }
-        goto cont_reload;
+        goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
     }
 empty:
     n += 1;
     next = e + 1;
     sp.n = n;
-    goto cont;
+    goto cont; /* DEBT(GOTO): rotated loop; structured loop likely original */
 cont_reload:
     cnt = hd->count;
 cont:
     n = sp.n;
     e = next;
     if (n < (s32)cnt) {
-        goto top;
+        goto top; /* DEBT(GOTO): rotated loop; structured loop likely original */
     }
 out:
     {

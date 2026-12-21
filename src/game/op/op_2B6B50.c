@@ -305,7 +305,7 @@ void func_002B7128(MdcTriangle *triangle, MdcVertexNormals *work)
     n = list->count; \
     p = list->indices; \
     for (; i < n; i++, p++) { \
-        if (*p == triangle->normal[corner]) goto next##corner; \
+        if (*p == triangle->normal[corner]) goto next##corner; /* goto: normal already listed: skip the append */ \
     } \
     *p = triangle->normal[corner]; \
     list->count = n + 1; \
@@ -443,7 +443,7 @@ double _b7590_cos(double) __asm__("func_002E8278");
 double _b7590_sin(double) __asm__("func_002E7B28");
 void func_002DD900(void *, void *, void *, int);
 void _b7590_func_002B2A80(void *, int, int, int) __asm__("func_002B2A80");
-void _b7590_func_002DCF48(volatile u_long128 *dst, const volatile u_long128 *src) __asm__("func_002DCF48");
+void _b7590_func_002DCF48(volatile u_long128 *dst, const volatile u_long128 *src) __asm__("func_002DCF48"); /* DEBT(FAKE): qualifiers only steer the call site */
 
 #define B7590_RAD(a) ((a) * 3.1415920257568359375f * 0.00048828125f)
 
@@ -1458,13 +1458,13 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
         case OMD_G3:
             break;
         case OMD_GT3:
-            goto case_2;
+            goto case_2; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         case OMD_G4:
-            goto case_4;
+            goto case_4; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         case OMD_GT4:
-            goto case_6;
+            goto case_6; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         default:
-            goto done_prim;
+            goto done_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
             MODEL_DRAW(spr)->dma[0] = 0x20000009ULL;
             MODEL_RENDER(spr)->primitiveTag.control = 0x8035C00000008001ULL;
@@ -1478,7 +1478,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
             prim++;
             OP_MD_DRAW_OT_FOG_TRI_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
-            goto tail_0;
+            goto tail_0; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         case_2:
             MODEL_DRAW(spr)->dma[0] = 0x2000000DULL;
@@ -1502,7 +1502,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
             prim++;
             OP_MD_DRAW_OT_FOG_TRI_TEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
-            goto tail_2;
+            goto tail_2; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         case_4:
             MODEL_DRAW(spr)->dma[0] = 0x2000000BULL;
@@ -1514,7 +1514,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
             D_006F2E60.submittedQuads = ptShift + count;
             OP_MD_DRAW_OT_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
-            goto tail_4;
+            goto tail_4; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         case_6:
             MODEL_DRAW(spr)->dma[0] = 0x20000010ULL;
@@ -1542,35 +1542,35 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
             prim++;
             OP_MD_DRAW_OT_FOG_QUAD_TEX(prim, count, spr2, vtxBuf, fogBuf);
             ptByte = (u8)prim->ptype;
-            goto tail_6;
+            goto tail_6; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         tail_0:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim;
+            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         tail_2:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim;
+            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         tail_4:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim;
+            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         tail_6:
             do {
             } while (*(volatile u32 *)0x1000D000 & 0x100); /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             OP_MD_RESTORE_S012(spr2);
             OP_MD_KEEP_PTBYTE(ptByte);
-            goto next_prim;
+            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
         done_prim:;
     }
@@ -1667,7 +1667,7 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
                             } while (ncnt > 0);
                             __asm__("" : "+r"(tmp2)); /* DEBT(ORDER): lw nbOut before lui $t2 and lw vbOut */
                             prim = (OmdPrimH *)((u8 *)omd + tmp2);
-                            goto after_prim;
+                            goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                         }
                     }
                 } else {
@@ -1680,12 +1680,12 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
             u32 chk400 = (flags | omd0) & 0x400;
             nbS1 = nb;
             if (chk400 == 0) {
-                goto call_14d8;
+                goto call_14d8; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
             {
                 u32 chk8 = omd0 & 8;
                 if (chk8 == 0) {
-                    goto call_17f0;
+                    goto call_17f0; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                 }
                 OP_MD_SKIN_TRANSFORM_AND_LIGHT(reqBuf, omd, vcnt, nbS1, vbT7);
                 __asm__("" : "+r"(nbS1)); /* DEBT(ORDER): prevent gcse copy-prop of nb across skin asm */
@@ -1694,10 +1694,10 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
                 __asm__(""); /* DEBT(ORDER): move a0 second */
                 tmp2 = omd->pa;
                 prim = (OmdPrimH *)((u8 *)omd + tmp2);
-                goto after_prim;
+                goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             call_17f0:
                 func_002D17F0(omd, reqBuf, spr);
-                goto load_clip;
+                goto load_clip; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         call_14d8:
             func_002D14D8(omd, reqBuf, spr);
@@ -1743,11 +1743,11 @@ next_prim:
             pt = prim->ptype;
             prim++;
             if (pt == litVal) {
-                goto lit_tri_untex;
+                goto lit_tri_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
         OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT3:
     case OMD_GT3L:
@@ -1771,11 +1771,11 @@ next_prim:
             pt = prim->ptype;
             prim++;
             if (pt == litVal) {
-                goto lit_tri_tex;
+                goto lit_tri_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
         OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G4:
     case OMD_G4L:
@@ -1798,11 +1798,11 @@ next_prim:
             pt = prim->ptype;
             prim++;
             if (pt == litVal) {
-                goto lit_quad_untex;
+                goto lit_quad_untex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
         OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4:
     case OMD_GT4L:
@@ -1826,18 +1826,18 @@ next_prim:
             pt = prim->ptype;
             prim++;
             if (pt == litVal) {
-                goto lit_quad_tex;
+                goto lit_quad_tex; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
         OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case 0x20:
         {
             register s32 cnt20 __asm__("$9") = prim->pc; /* DEBT(REG): carry the extended group count over the empty-group branch in $9. */
             if (cnt20 == 0) {
                 prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-                goto next_prim;
+                goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
             {
                 u64 tag0Local = 0x6025C00000008001ULL;
@@ -1855,12 +1855,12 @@ next_prim:
             }
         }
         OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case 0x22:
         if (prim->pc == 0) {
             prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
-            goto next_prim;
+            goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         {
             MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
@@ -1903,23 +1903,23 @@ next_prim:
             st->submittedTriangles = tmp2 + count;
         }
         OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr2, vtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     lit_tri_untex:
         OP_MD_DRAW_DIRECT_TRI_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     lit_tri_tex:
         OP_MD_DRAW_DIRECT_TRI_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     lit_quad_untex:
         OP_MD_DRAW_DIRECT_QUAD_UNTEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     lit_quad_tex:
         OP_MD_DRAW_DIRECT_QUAD_TEX_LIT(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     default:
         break;
@@ -2070,7 +2070,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_FOG_TRI_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = 0x903DC00000008001ULL;
@@ -2083,7 +2083,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_FOG_TRI_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G4:
         {
@@ -2100,7 +2100,7 @@ next_prim:
             D_006F2E60.submittedQuads = c + count;
         }
         OP_MD_DRAW_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC03E400000008001ULL;
@@ -2116,7 +2116,7 @@ next_prim:
             D_006F2E60.submittedQuads = c + count;
         }
         OP_MD_DRAW_FOG_QUAD_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     default:
         break;
@@ -2264,7 +2264,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
                 dstRaw = r2_6_1;
                 OP_MD_LOAD_CLIP_MTX(mvp, (float *)tmp3, tmp15);
                 if (vcnt <= 0) {
-                    goto f32_zero;
+                    goto f32_zero; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                 }
                 {
                     s32 n = vcnt;
@@ -2280,7 +2280,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
                         dstClip += 0x10;
                         n--;
                     } while (n > 0);
-                    goto setup_gs;
+                    goto setup_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                 }
             } else {
                 tmp3 = (s32)mtx;
@@ -2293,7 +2293,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
                 __asm__("" : "+r"(dstRaw));
                 vcnt = (s32)dstRaw;
                 if (tmp3 <= 0) {
-                    goto s16_zero;
+                    goto s16_zero; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                 }
                 mtx = (float *)omd->pa;
                 gsFlag = reqBuf->drawId;
@@ -2306,7 +2306,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
                     dstClip += 0x10;
                     tmp3--;
                 } while (tmp3 > 0);
-                goto setup_gs;
+                goto setup_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         }
 
@@ -2316,7 +2316,7 @@ u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
         __asm__("" : "+r"(mtx) : "r"(vcnt)); /* DEBT(ORDER): keep move t6 before lw s0 */
         __asm__("" : "+r"(reqBuf) : "r"(mtx)); /* DEBT(ORDER): schedule lhu t7 after lui s3/s2 so only lui fp cross-jumps */
         gsFlag = reqBuf->drawId;
-        goto setup_gs;
+        goto setup_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     s16_zero:
         mtx = (float *)omd->pa;
@@ -2401,7 +2401,7 @@ next_prim:
             ((OpDrawStats *)mvp)->submittedTriangles = c + count;
         }
         OP_MD_DRAW_CLIP_TRI_UNTEX(prim, count, spr2, rawVtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT3:
     case OMD_GT3L:
@@ -2425,7 +2425,7 @@ next_prim:
             ((OpDrawStats *)mvp)->submittedTriangles = c + count;
         }
         OP_MD_DRAW_CLIP_TRI_TEX(prim, count, spr2, rawVtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G4:
     case OMD_G4L:
@@ -2446,7 +2446,7 @@ next_prim:
             D_006F2E60.submittedQuads = c + count;
         }
         OP_MD_DRAW_CLIP_QUAD_UNTEX(prim, count, spr2, rawVtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4:
     case OMD_GT4L:
@@ -2468,7 +2468,7 @@ next_prim:
             D_006F2E60.submittedQuads = c + count;
         }
         OP_MD_DRAW_CLIP_QUAD_TEX(prim, count, spr2, rawVtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     default:
         break;
@@ -2556,12 +2556,12 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
         if (!(flags & 0x40)) {
             OP_MD_TRANSFORM_VERTS_ONE8(omd, reqPtr, spr2);
             if (omd->nc == 0) {
-                goto no_light;
+                goto no_light; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
             {
                 u32 f20 = flags & 0x20;
                 if (f20 != 0) {
-                    goto no_light;
+                    goto no_light; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                 }
             }
             {
@@ -2582,17 +2582,17 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
                             nsrc += 6;
                             ncnt--;
                         } while (ncnt > 0);
-                        goto gs_setup;
+                        goto gs_setup; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
                     }
                 }
-                goto reload_gs;
+                goto reload_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         } else {
             if (reqBuf->secondMatrix == 0) {
                 reqBuf->secondMatrix = reqBuf->matrix;
             }
             func_002D14D8(omd, reqBuf, spr);
-            goto reload_gs;
+            goto reload_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
     no_light:
         vbOut = vb;
@@ -2600,7 +2600,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
         vb = nb;
         __asm__("" : "+r"(reqBuf) : "r"(vb)); /* DEBT(ORDER): schedule lui $t7/$t5 before lhu $t2 */
         blendVal = reqBuf->drawId;
-        goto gs_setup;
+        goto gs_setup; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
     reload_gs:
         vbOut = MODEL_RENDER(spr)->vertices;
         vb = MODEL_RENDER(spr)->normals;
@@ -2667,12 +2667,12 @@ next_prim:
         D_006F2E60.submittedTriangles += count;
         if (prim->ptype == OMD_G3L) {
             prim++;
-            goto prim_err;
+            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         prim++;
         OP_MD_DRAW_ONE8_TRI_UNTEX(prim, count, spr2, vtxBuf, normBuf);
         __asm__("" : : "m"(D_004F3F80), "m"(D_004F3F80)); /* DEBT(ORDER): Weight the scratch index over the draw counters so its address stays in fp. */
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT3:
     case OMD_GT3L:
@@ -2693,11 +2693,11 @@ next_prim:
         }
         if (prim->ptype == OMD_GT3L) {
             prim++;
-            goto prim_err;
+            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         prim++;
         OP_MD_DRAW_ONE8_TRI_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G4:
     case OMD_G4L:
@@ -2707,11 +2707,11 @@ next_prim:
         D_006F2E60.submittedQuads += count;
         if (prim->ptype == OMD_G4L) {
             prim++;
-            goto prim_err;
+            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         prim++;
         OP_MD_DRAW_ONE8_QUAD_UNTEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4:
     case OMD_GT4L:
@@ -2729,11 +2729,11 @@ next_prim:
         D_006F2E60.submittedQuads += count;
         if (prim->ptype == OMD_GT4L) {
             prim++;
-            goto prim_err;
+            goto prim_err; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         prim++;
         OP_MD_DRAW_ONE8_QUAD_TEX(prim, count, spr2, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     prim_err:
         func_00120108(D_00575E00);
@@ -2896,7 +2896,7 @@ next_prim:
             st3->submittedTriangles = tmp2 + count;
         }
         OP_MD_DRAW_ONE8_FOG_TRI_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT3:
         {
@@ -2921,7 +2921,7 @@ next_prim:
             st->submittedTriangles = tmp2 + count;
         }
         OP_MD_DRAW_ONE8_FOG_TRI_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G4:
         MODEL_RENDER(spr)->primitiveTag.control = 0x8036400000008001ULL;
@@ -2933,7 +2933,7 @@ next_prim:
             D_006F2E60.submittedQuads = c + count;
         }
         OP_MD_DRAW_ONE8_FOG_QUAD_UNTEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4:
         {
@@ -2959,7 +2959,7 @@ next_prim:
             D_006F2E60.submittedQuads = c + count;
         }
         OP_MD_DRAW_ONE8_FOG_QUAD_TEX(prim, count, spr2, vtxBuf, fogBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G3L:
     case OMD_GT3L:
@@ -3121,13 +3121,13 @@ next_prim:
     {
         s8 ptype = prim->ptype;
         if (ptype < 0) {
-            goto done_prims;
+            goto done_prims; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         if (ptype >= 2) {
             if (ptype == MDC_TRIANGLE_GROUP) {
-                goto case_10;
+                goto case_10; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
-            goto done_prims;
+            goto done_prims; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
         MODEL_RENDER(spr)->primitiveTag.control = 0x6005C00000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x414141ULL;
@@ -3156,7 +3156,7 @@ next_prim:
         } else {
             OP_MD_DRAW_TRI_LIT(prim, count, spr2, vtxBuf, normBuf);
         }
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
     }
 done_prims:
 
@@ -3227,7 +3227,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_ENV_TRI_VCOL(prim, count, spr, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4L:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC02E400000008001ULL;
@@ -3245,7 +3245,7 @@ next_prim:
         }
         prim++;
         OP_MD_DRAW_ENV_QUAD_VCOL(prim, count, spr, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case 0x10:
         MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
@@ -3260,7 +3260,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim += sizeof(OmdExtendedGroup) / sizeof(*prim);
         OP_MD_DRAW_ENV_TRI_FLAT(prim, count, spr, vtxBuf, normBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     default:
         break;
@@ -3433,7 +3433,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_SHADOW_TRI_UNTEX(prim, count, spr2, vtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT3:
         MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
@@ -3446,7 +3446,7 @@ next_prim:
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
         prim++;
         OP_MD_DRAW_SHADOW_TRI_TEX(prim, count, spr2, vtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G4:
         {
@@ -3464,7 +3464,7 @@ next_prim:
             __asm__("" : : "r"(r7)); /* DEBT(ORDER): reserve $7 so %hi(D_006F2E60) uses $8 */
         }
         OP_MD_DRAW_SHADOW_QUAD_UNTEX(prim, count, spr2, vtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_GT4:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC02E400000008001ULL;
@@ -3481,7 +3481,7 @@ next_prim:
             __asm__("" : : "r"(r7), "r"(normBuf)); /* DEBT(ORDER): reserve $7 for %hi(D_006F2E60) and retain dead normBuf load in s7 */
         }
         OP_MD_DRAW_SHADOW_QUAD_TEX(prim, count, spr2, vtxBuf);
-        goto next_prim;
+        goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     case OMD_G3L:
     case OMD_GT3L:

@@ -167,7 +167,7 @@ int func_002FB0A0(SifClientData *cd, void *src, void *dst, int size, int mode) {
     {
         /* DEBT(ORDER): preserve the client and packet store order before dispatch. */
         volatile SifClientData *client = cd;
-        volatile SifRpcPkt *request = pkt;
+        volatile SifRpcPkt *request = pkt; /* DEBT(FAKE): SIF packet view that steers load/store order */
 
         client->pkt = pkt;
         client->rpc_id = pkt->rpc_id;
@@ -293,8 +293,8 @@ void func_002FB438(void *packet, void *context) {
     }
     /* DEBT(ORDER): finish updating the tail before reading the two request pointers. */
     ((volatile SifQueueData *)q)->end = sd;
-    sd->paddr = ((volatile SifRpcPkt *)pkt)->pkt_addr;
-    sd->client = ((volatile SifRpcPkt *)pkt)->client;
+    sd->paddr = ((volatile SifRpcPkt *)pkt)->pkt_addr; /* DEBT(FAKE): SIF packet view that steers load order */
+    sd->client = ((volatile SifRpcPkt *)pkt)->client; /* DEBT(FAKE): SIF packet view that steers load order */
     sd->fno = pkt->data.call.command;
     sd->size = pkt->data.call.send_size;
     sd->recv = pkt->data.call.recv;
@@ -306,7 +306,7 @@ void func_002FB438(void *packet, void *context) {
     }
 }
 
-int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *volatile efarg) {
+int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *volatile efarg) { /* volatile: SIF RPC end-callback argument */
     SifRpcPkt *pkt;
     SemaParam sema;
     s32 rpc_id;
@@ -319,8 +319,8 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     {
         /* DEBT(ORDER): fetch the callback argument before the ID and preserve packet store order. */
         volatile SifClientData *client = cd;
-        volatile SifRpcPkt *request = pkt;
-        volatile void *ef = efarg;
+        volatile SifRpcPkt *request = pkt; /* DEBT(FAKE): SIF packet view that steers load/store order */
+        volatile void *ef = efarg; /* volatile: SIF RPC end-callback argument */
 
         rpc_id = request->rpc_id;
         client->end_param = ef;
@@ -437,9 +437,9 @@ void func_002FB790(SifServeData *server, u32 command,
     func_00300280();
     /* DEBT(ORDER): clear both links before reading the registered server list. */
     ((volatile SifServeData *)server)->next = 0;
-    ((volatile SifServeData *)server)->link = 0;
+    ((volatile SifServeData *)server)->link = 0; /* DEBT(FAKE): queue view that steers store order */
     server->command = command;
-    first = ((volatile SifQueueData *)queue)->link;
+    first = ((volatile SifQueueData *)queue)->link; /* DEBT(FAKE): queue view that steers load order */
     server->func = func;
     server->buff = buffer;
     server->cfunc = cfunc;

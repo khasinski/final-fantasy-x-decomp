@@ -512,13 +512,13 @@ void Ch_CalcElement(Chr *chr)
         if (!(ry < *(float *)(gp - 0x7EC0) && ry > *(float *)(gp - 0x7EBC))) {
             func_002F0008(D_00308100, D_005695C0, func_002ED038(ry));
         }
-        pi = *(volatile float *)(gp - 0x7EB8);
+        pi = *(volatile float *)(gp - 0x7EB8); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
         if (ry2 > pi) {
             do {
-                ry -= *(volatile float *)(gp - 0x7EB4);
+                ry -= *(volatile float *)(gp - 0x7EB4); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
             } while (ry > pi);
         }
-        f0 = *(volatile float *)(gp - 0x7EB0);
+        f0 = *(volatile float *)(gp - 0x7EB0); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
         while (ry < f0) {
             ry += *(float *)(gp - 0x7EAC);
         }
@@ -1095,7 +1095,7 @@ void Ch_CalcMain(void)
         case 2: {
             float damp;
             float target;
-            float g = *(volatile float *)(gp - 0x7E94);
+            float g = *(volatile float *)(gp - 0x7E94); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
 
             tmp = 0.0f;
             if (D_0057E9D0 < p->position.value.y - 8.5f) {
@@ -1293,7 +1293,7 @@ void Ch_Mouth(Chr *chr)
             a = prod / 180.0f;
             if (a > pi) {
                 do {
-                    a -= *(volatile float *)(gp - 0x7E88);
+                    a -= *(volatile float *)(gp - 0x7E88); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
                 } while (a > pi);
             }
             __asm__("" : "+r"(gp));

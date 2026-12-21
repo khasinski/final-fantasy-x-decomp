@@ -123,7 +123,7 @@ scalar:
                     goto equal; /* DEBT(GOTO): preserve ee-gcc CFG */
                 left++;
                 if (!tooShort)
-                    goto equal;
+                    goto equal; /* DEBT(GOTO): structured if/loop likely original */
                 right++;
                 lhs = *(const signed char *)left;
                 count--;

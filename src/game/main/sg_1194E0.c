@@ -135,7 +135,7 @@ void func_00119840(void)
         u8 *b1;
         u8 *b2;
         s32 btn;
-        btn = *(volatile s32 *)(b0 + 0x4ABC);
+        btn = *(volatile s32 *)(b0 + 0x4ABC); /* DEBT(FAKE): keeps the load in place */
         b1 = (u8 *)0x2000000;
         b2 = (u8 *)0x2000000;
         __asm__ volatile("" : "+r"(b2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -144,7 +144,7 @@ void func_00119840(void)
         if (btn & 1) {
             D_00307F00 = (s32)((fx < 0.0f) ? (fx * -fx) : (fx * fx));
             {
-                float t = *(volatile float *)(b2 + 0x4AC4);
+                float t = *(volatile float *)(b2 + 0x4AC4); /* DEBT(FAKE): keeps the load in place */
                 D_00307F04 = (s32)((t < 0.0f) ? (t * -t) : (t * t));
             }
         }

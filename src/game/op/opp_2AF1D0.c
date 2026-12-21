@@ -212,7 +212,7 @@ static inline void oppInitDebugLine(OppLinePacket *line)
 
 void func_002AF648(ScriptThread *o, OpusPool *b)
 {
-    OpusPool *volatile b_slot;
+    OpusPool *volatile b_slot; /* DEBT(FAKE): stack slot the original keeps */
     ScriptThread *arg0 = o;
     ScriptSub *t = o->sub;
     u8 *s0;
@@ -1083,7 +1083,7 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     wb = (u32)r_a2->slots.workBuffer;
     params = r_a3->data.draw.params.word;
     {
-        volatile OpMdDrawReq *draw = a0;
+        volatile OpMdDrawReq *draw = a0; /* DEBT(FAKE): forces reloads of the request */
         draw->lightLevel = c80;
         draw->workBuffer = (void *)wb;
         draw->baseLevel = c80;

@@ -206,7 +206,7 @@ void func_0018BC00(void *dst_p, void *src_p, int n)
 {
     float *dst;
     u32 *src;
-    volatile int v[4]; /* read by the VU0 block only */
+    volatile int v[4]; /* DEBT(FAKE): read by the VU0 block only; volatile keeps the stores */
     float s[4];
     float m[4];
     float h[4];
@@ -492,7 +492,7 @@ extern const YiMat48 D_0056D260;
 
 int func_0018C468(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p, int n)
 {
-    volatile s32 tmp[4];
+    volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
     YiMat48 m1 = D_0056D1D0;
     YiMat48 m2 = D_0056D200;
@@ -500,7 +500,7 @@ int func_0018C468(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p
     YiMat48 m4 = D_0056D260;
     float v[4];
     u32 *dst;
-    volatile u32 *src;
+    volatile u32 *src; /* DEBT(FAKE): keeps the loads in place */
     int i;
 
     func_002EF0D0(v, 0, 0x10);
@@ -548,7 +548,7 @@ float sqrtf(float x);
 
 void func_0018C6D8(void *dst_p, void *src_p, int n, float gamma)
 {
-    volatile s32 tmp[4];
+    volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
     YiMat48 m1 = D_0056D1D0;
     YiMat48 m2 = D_0056D200;
@@ -556,7 +556,7 @@ void func_0018C6D8(void *dst_p, void *src_p, int n, float gamma)
     YiMat48 m4 = D_0056D260;
     float v[4];
     u32 *dst;
-    volatile u32 *src;
+    volatile u32 *src; /* DEBT(FAKE): keeps the loads in place */
     int i;
     float *lut;
 
@@ -630,7 +630,7 @@ int func_0018C9D0(void *dst_p, void *src_p, int n, float scale)
     u8 pad[0x10];
     YiConst16 c = D_0056D290;
     u32 *dst;
-    register volatile u32 *src __asm__("$8");
+    register volatile u32 *src __asm__("$8"); /* DEBT(FAKE): keeps the loads in place */
     int i;
     int j;
 
@@ -696,7 +696,7 @@ int func_0018C9D0(void *dst_p, void *src_p, int n, float scale)
                          : "r"(tmp)
                          : "memory");
         for (j = 0; j < 4; j++) {
-            volatile s32 *q = tmp[j];
+            volatile s32 *q = tmp[j]; /* DEBT(FAKE): keeps the stores in place */
             *dst++ = (q[0] & 0xFF) | ((q[3] << 24) & 0xFF000000) | (((q[2] << 16) & 0xFF0000) | ((q[1] << 8) & 0xFF00));
         }
             } while (++i < limit);
@@ -708,8 +708,8 @@ void func_0018CB90(Sys597F00 *sys)
 {
     s32 buf[4][4];
     u8 pad_sp[0x10];
-    volatile float mul[4];
-    volatile float add[4];
+    volatile float mul[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
+    volatile float add[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     YiMat48 m1 = D_0056D1D0;
     YiMat48 m2 = D_0056D200;
     float clamp[4];
@@ -738,10 +738,10 @@ void func_0018CB90(Sys597F00 *sys)
     __asm__ volatile("lqc2 $vf14, 0x0(%0)" : : "r"(add) : "memory");
 
     for (y = 0; y < YI_PALETTE_COUNT; y++) {
-        volatile u32 *src = sys->source[y].colors;
+        volatile u32 *src = sys->source[y].colors; /* DEBT(FAKE): keeps the loads in place */
         u32 *dst = sys->output[y].colors;
         for (x = 0; x < 0x40; x++) {
-            volatile s32 *q = buf[0];
+            volatile s32 *q = buf[0]; /* DEBT(FAKE): keeps the stores in place */
             for (k = 0; k < 4; k++, q += 4) {
                 q[0] = *src & 0xFF;
                 q[1] = (*src >> 8) & 0xFF;
@@ -809,7 +809,7 @@ void func_0018CB90(Sys597F00 *sys)
                              : "r"(buf)
                              : "memory");
             for (k = 0; k < 4; k++) {
-                volatile s32 *q = buf[k];
+                volatile s32 *q = buf[k]; /* DEBT(FAKE): keeps the stores in place */
                 *dst++ = (q[0] & 0xFF) | ((q[3] << 24) & 0xFF000000) | (((q[2] << 16) & 0xFF0000) | ((q[1] << 8) & 0xFF00));
             }
         }

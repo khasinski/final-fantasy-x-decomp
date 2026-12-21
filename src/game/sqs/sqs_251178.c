@@ -1367,7 +1367,7 @@ retry:
     if (!(cd[0].serve != 0 && cd[1].serve != 0)) {
         for (i = 0x10000; i != -1; i--) {
         }
-        goto retry;
+        goto retry; /* DEBT(GOTO): structured if/loop likely original */
     }
     func_002F8660(0);
     D_0069BF74 = D_0069BF78 = 0;

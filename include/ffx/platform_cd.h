@@ -103,7 +103,7 @@ extern char D_00576D78[];
 extern char D_00576D90[];
 int func_002E1108(void);
 int func_002E0F98(int a);
-void func_002E09C8(volatile void *data);
+void func_002E09C8(volatile void *data); /* volatile: SIF RPC end-callback argument */
 
 
 extern int D_00568E80;

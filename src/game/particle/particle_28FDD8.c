@@ -153,7 +153,7 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     setup();
     VU0_TAIL_LOAD_RING(&wk.current, &wk.previous, &wk.delta, &wk.next);
     if (ev->tail.drawFirst == 0) {
-        goto skip;
+        goto skip; /* goto: enter the rotated draw loop after the first draw */
     }
     for (;;) {
         seed = (seed * 0x80D + 7) & 0xFFFF;
@@ -176,13 +176,13 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
-            goto done;
+            goto done; /* DEBT(GOTO): structured if/loop likely original */
         }
         VU0_KE_SUB_XYZW(&wk.color, &wk.color, &wk.colorStep);
         step -= dstep;
         t -= dt;
         if (step <= 0.0f) {
-            goto done;
+            goto done; /* DEBT(GOTO): structured if/loop likely original */
         }
         for (;;) {
             if (step <= acc) {
@@ -199,7 +199,7 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
                 idx = 0;
             }
             if (idx == idx0) {
-                goto done;
+                goto done; /* goto: leave both segment loops when the ring wraps */
             }
             VU0_TAIL_NEXT(&pts[idx]);
             rest -= seg;

@@ -1308,7 +1308,7 @@ int func_001836E0(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, floa
                 started = 0;
                 /* DEBT(FAKE): volatile reads keep the loads apart from the 64-bit extension (lw + dsll32/dsrl32 as
                  * in the original; a plain read is folded into lwu). */
-                sub.q18 = *(volatile u32 *)&vu[5].w[0] | ((u64)*(volatile u32 *)&vu[5].w[1] << 32);
+                sub.q18 = *(volatile u32 *)&vu[5].w[0] | ((u64)*(volatile u32 *)&vu[5].w[1] << 32); /* DEBT(FAKE): keeps the two halves as separate loads */
             }
             col_idx = vu[0].w[1];
             uv_idx = col_idx + cnt * 3;

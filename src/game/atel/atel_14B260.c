@@ -479,8 +479,8 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
     s32 sub;
 
     ctrl = AtelRequireCtrlWork(ctrl_id, 0, actorWork, -1);
-    ((volatile EvGameState *)ctrl)->messages = 0;
-    ((volatile EvGameState *)ctrl)->resolveLocal = func_0014BF70;
+    ((volatile EvGameState *)ctrl)->messages = 0; /* DEBT(FAKE): keeps both stores in place */
+    ((volatile EvGameState *)ctrl)->resolveLocal = func_0014BF70; /* DEBT(FAKE): keeps both stores in place */
     total_elines = 0;
     total_bgs = 0;
     for (i = 0; i < count; i++) {

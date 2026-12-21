@@ -1,7 +1,7 @@
 #ifndef FFX_TYPES_CORE_H
 #define FFX_TYPES_CORE_H
 
-typedef void (*SifRpcEndFunc)(volatile void *arg);
+typedef void (*SifRpcEndFunc)(volatile void *arg); /* volatile: SIF RPC end-callback argument, used from the SIF interrupt */
 
 typedef struct SifClientData {
     struct SifRpcPkt *pkt;      /* 0x00 */
@@ -12,7 +12,7 @@ typedef struct SifClientData {
     void *buff;                 /* 0x14 */
     void *cbuff;                /* 0x18 */
     SifRpcEndFunc end_func;     /* 0x1C */
-    volatile void *end_param;   /* 0x20 */
+    volatile void *end_param;   /* 0x20 */ /* volatile: SIF RPC end-callback argument, used from the SIF interrupt */
     void *serve;                /* 0x24 */
 } SifClientData;
 

@@ -479,7 +479,7 @@ u16 *func_00295560(ScriptThread *th, u16 *pc)
         __asm__("" :  : "r"(op1)); /* DEBT(ORDER): Mask the local offset before using the target offset. */
         v = *src;
         op1 = (s32)OPUS_FLOAT_AT(tgt, hi);
-        goto storeValue;
+        goto storeValue; /* DEBT(GOTO): structured if/loop likely original */
     }
     case 0x5000: {
         float *src;

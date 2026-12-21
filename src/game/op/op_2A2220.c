@@ -58,7 +58,7 @@ u16 *func_002A2220(ScriptThread *th, u16 *instruction)
     case 0x0000:
         r2 = flags & 0x800;
         if (r2 == 0 && !is_hi) {
-            goto set_rgb10;
+            goto set_rgb10; /* DEBT(GOTO): structured if/loop likely original */
         }
         OP_CLAMP_RGBA(rgba7, sub, 0x40, r2);
         pc += 1;

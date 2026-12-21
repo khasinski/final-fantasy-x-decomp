@@ -34,12 +34,12 @@ void func_00245598(void);
 void func_002492A0(u8 *buf);
 
 /* GS privileged registers of read circuit 2 */
-#define GS_DISPFB2  (*(volatile unsigned long *)0x12000090) /* hardware register */
-#define GS_DISPLAY2 (*(volatile unsigned long *)0x120000A0) /* hardware register */
+#define GS_DISPFB2  (*(volatile unsigned long *)0x12000090) /* volatile: GS DISPFB2 (HW MMIO) */
+#define GS_DISPLAY2 (*(volatile unsigned long *)0x120000A0) /* volatile: GS DISPLAY2 (HW MMIO) */
 
-#define GS_PMODE    (*(volatile unsigned long *)0x12000000) /* hardware register */
-#define GS_DISPFB1  (*(volatile unsigned long *)0x12000070) /* hardware register */
-#define GS_DISPLAY1 (*(volatile unsigned long *)0x12000080) /* hardware register */
+#define GS_PMODE    (*(volatile unsigned long *)0x12000000) /* volatile: GS PMODE (HW MMIO) */
+#define GS_DISPFB1  (*(volatile unsigned long *)0x12000070) /* volatile: GS DISPFB1 (HW MMIO) */
+#define GS_DISPLAY1 (*(volatile unsigned long *)0x12000080) /* volatile: GS DISPLAY1 (HW MMIO) */
 
 /* initializers of local 4-word tables (func_00265F78, func_00265FB8) */
 typedef struct IntTab4 { int v[4]; } IntTab4;

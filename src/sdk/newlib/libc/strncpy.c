@@ -78,7 +78,7 @@ char *func_002F0C10(char *dst, const char *source, unsigned rawCount)
                                 }
                                 __asm__("" : "+r"(r7));
                                 dst = (char *)r7;
-                                goto bytes;
+                                goto bytes; /* DEBT(GOTO): structured if/loop likely original */
                             }
                         }
                     }

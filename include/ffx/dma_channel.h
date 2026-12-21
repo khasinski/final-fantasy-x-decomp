@@ -36,7 +36,7 @@ typedef struct DmaChannelRegs {
     u32 sadr;
 } DmaChannelRegs;
 
-typedef volatile DmaChannelRegs DmaChannel;
+typedef volatile DmaChannelRegs DmaChannel; /* volatile: DMA channel registers (HW MMIO) */
 
 /* The three graphics channels are addressed relative to VIF0 at 0x10008000. */
 typedef struct DmaRegisterMap {

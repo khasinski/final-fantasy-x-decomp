@@ -1010,8 +1010,8 @@ static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float 
 /* DEBT(FAKE): ent[idx].w9C / .w98 read through plain pointer arithmetic; the member access adds the
  * constant in two parts ((s + idx * 0xC0 + 0x68000) + 0x85C), the target adds 0x6885C as one constant.
  * The reads are so that the two loads keep their order in the scheduler (the fields are plain u32). */
-#define R778_W9C(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x6885C))
-#define R778_W98(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x68858))
+#define R778_W9C(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x6885C)) /* DEBT(FAKE): plain work-area word; keeps the access in place */
+#define R778_W98(s, idx) (*(volatile u32 *)((u8 *)(s) + (idx) * 0xC0 + 0x68858)) /* DEBT(FAKE): plain work-area word; keeps the access in place */
 
 void func_00176778(void *p, int v)
 {

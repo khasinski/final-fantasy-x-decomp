@@ -576,7 +576,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
     if (!prepend) {
         u_long128 data;
         u_long128 *output;
-        r2_3_1 = ((volatile OpPointFifo *)fifo)->capacity;
+        r2_3_1 = ((volatile OpPointFifo *)fifo)->capacity; /* DEBT(FAKE): keeps the load in place */
         r2_4_1 = ++fifo->head;
         r2_4_1 = r2_4_1 % r2_3_1;
         data = *point;

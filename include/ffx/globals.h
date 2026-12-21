@@ -191,7 +191,7 @@ extern int D_005661E8;
 extern int D_005661EC;
 extern s8 ffx_debugmode;
 extern GsGParam D_00566210;
-/* volatile: the original codegen keeps the access out of the jr delay slot, which only a volatile
+/* DEBT(FAKE): the original codegen keeps the access out of the jr delay slot, which only a volatile
  * access gives (decomp-permuter, ~700k iterations without type mutations: no plain form matches).
  * No interrupt user known for these sound-module bytes. */
 extern volatile u8 D_00567EB0;

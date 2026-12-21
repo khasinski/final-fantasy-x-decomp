@@ -160,14 +160,14 @@ extern s32 D_0078D5C0[];        /* rpc receive buffer */
 extern s32 D_00566388;          /* last command */
 extern s32 D_0056638C;          /* client semaphore */
 s32 func_002F8430(s32 sema);    /* PollSema */
-void func_002DF550(volatile void *p);
+void func_002DF550(volatile void *p); /* volatile: SIF RPC end-callback argument */
 int func_002DE358(int a, int b, int c);
 typedef struct U5Blk12 {        /* 12 bytes, byte aligned */
     u8 b[12];
 } U5Blk12;
 
 extern McTblGetDir D_0078C040;
-void func_002DF9D0(volatile void *arg);
+void func_002DF9D0(volatile void *arg); /* volatile: SIF RPC end-callback argument */
 
 /* ---- cdvd callback thread (c_2DF880) ---- */
 extern volatile int D_00566418; /* volatile: copied from D_00566414 in the RPC end callback */
@@ -179,7 +179,7 @@ void func_002F8220(void);
 extern char D_0078C5C0[0x400];  /* dir/table name returned by the IOP (read uncached) */
 
 /* ---- cdvd client (Sony libcdvd, c_2E08F0) ---- */
-void func_002E0790(volatile void *arg);
+void func_002E0790(volatile void *arg); /* volatile: SIF RPC end-callback argument */
 void func_002FA8A0(u32 cid, SifCmdHandler func, void *data); /* sceSifAddCmdHandler */
 void func_002FA8D0(u32 cid);                         /* sceSifRemoveCmdHandler */
 void func_002E0BF0(void *packet, void *context);

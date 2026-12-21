@@ -335,7 +335,7 @@ void func_00255238(void)
                     total = req->stored_size;
                     sectors = total / 0x800;
                     if (sectors != 0) {
-                        Sa_CdRead_task(req->lsn, *(volatile int *)&req->stored_size, req->buffer.dst,
+                        Sa_CdRead_task(req->lsn, *(volatile int *)&req->stored_size, req->buffer.dst, /* DEBT(FAKE): forces a second read of stored_size */
                                        read_mode, req->file_type);
                         remainder = total & 0x7FF;
                         if (remainder != 0) {

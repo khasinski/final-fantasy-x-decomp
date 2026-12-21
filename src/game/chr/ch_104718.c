@@ -894,7 +894,7 @@ int Ch_SetSequence(Chr *chr, u32 seq)
                             v = old2->count;
                             i++;
                             if (i >= v) {
-                                goto done_old;
+                                goto done_old; /* DEBT(GOTO): structured if/loop likely original */
                             }
                             v = (s32)((u32)old + (i << 2));
                             __asm__("" : "+r"(v));

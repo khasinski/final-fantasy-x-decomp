@@ -992,7 +992,7 @@ void MsBtlBridgeEvent2Btl(void)
                         int ok = 0;
                         int st = func_00148CB0(i, w);
                         if (wp->chr == 0) {
-                            volatile BtlChr *target = wp;
+                            volatile BtlChr *target = wp; /* DEBT(FAKE): forces reloads of the target */
                             target->fD = st;
                             ok = 1;
                             target->chr = attachment.character;

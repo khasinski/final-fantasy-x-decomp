@@ -592,7 +592,7 @@ void func_00255238(void);
 
 /* ---- func_00256708 ---- */
 #ifndef GIF_CHCR
-#define GIF_CHCR (*(volatile u32 *)0x1000A000) /* GIF DMA channel control; bit 8 = STR (transfer running) */
+#define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: GIF DMA D2_CHCR, bit 8 = STR (HW MMIO) */
 #endif
 
 /* ---- func_00257090 ---- */

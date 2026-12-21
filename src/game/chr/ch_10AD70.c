@@ -146,10 +146,10 @@ ShadowPkt *func_0010AF90(void *mat, ShadowPkt *pkt, float r, float alpha, float 
         vp->z = D_0057EA88[i] * r;
         vp->w = 1.0f;
     }
-    ((volatile u64 *)pkt)[0] = 0;
+    ((volatile u64 *)pkt)[0] = 0; /* DEBT(FAKE): keeps the overwritten packet store */
     *(void *volatile *)&D_0057EA0C = pkt;
-    ((volatile u64 *)pkt)[1] = 0x4444444444444E4EULL;
-    ((volatile u64 *)pkt)[0] = 0x0126C00000008001ULL;
+    ((volatile u64 *)pkt)[1] = 0x4444444444444E4EULL; /* DEBT(FAKE): keeps the packet store order */
+    ((volatile u64 *)pkt)[0] = 0x0126C00000008001ULL; /* DEBT(FAKE): keeps the overwritten packet store */
     pkt++;
     pkt->w.w8 = 0;
     pkt->rgba.b = 0;

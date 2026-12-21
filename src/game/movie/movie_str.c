@@ -951,7 +951,7 @@ int func_0015E1D0(void *arg)
     register u32 r2_2_1 __asm__("$2");
     register u32 r2_5_1 __asm__("$5");
     MovieFrameHeader *hdr = *(MovieFrameHeader **)(D_0030DDF0 + 0x5059C);
-    volatile int b9;
+    volatile int b9; /* DEBT(FAKE): stack slot the original keeps */
     int sz;
     register u32 bE __asm__("$7"); /* DEBT(REG): shift the frame control byte in a3 */
     int bA;
@@ -1075,7 +1075,7 @@ int func_0015E1D0(void *arg)
         case 2:
             func_0015F1F8(D_0030DDF4->decoded, 0x300);
             {
-                volatile u32 *p6;
+                volatile u32 *p6; /* volatile: EE T0_COUNT pointer (HW MMIO) */
                 u32 v5;
                 r2_2_1 = b9;
                 p6 = (volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */

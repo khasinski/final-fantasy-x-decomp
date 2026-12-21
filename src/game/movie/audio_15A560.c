@@ -396,9 +396,9 @@ void null_ac3_data_ten(int frames, S58FE54 *s0)
     i = 0;
     if (s->w50758 / 2 > 0) {
         do {
-            ((volatile s16 *)pcm)[i] = -(i & 1);
+            ((volatile s16 *)pcm)[i] = -(i & 1); /* DEBT(FAKE): plain PCM buffer; keeps the stores in the loop */
             i++;
-        } while (i < ((volatile AudioDmaCtx *)s)->w50758 / 2);
+        } while (i < ((volatile AudioDmaCtx *)s)->w50758 / 2); /* DEBT(FAKE): forces the per-iteration reload */
     }
     ac3 = (Ac3NullBlk *)((u8 *)s + 0x4BDC0);
     for (i = 0; i < 5; i++) {
