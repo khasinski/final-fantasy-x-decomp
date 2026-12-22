@@ -30,6 +30,7 @@ extern int D_006A3BC4;
 extern void *D_006A3BCC;
 extern void func_0026BEB0(void *, u32);
 extern void func_01B049B8(void *, void *, float);
+extern void *op_shape_draw(void *, void *);
 
 void func_01B06038(void)
 {
