@@ -70,7 +70,7 @@ void func_01B01040(u8 *a0)
     func_01B04148(mat, 20.0f);
 }
 
-void func_01B01280(float *a0, int a1)
+void func_01B01280(float *a0, void *a1)
 {
     float mat[4][4];
     float v40[4];
@@ -99,7 +99,7 @@ void func_01B01280(float *a0, int a1)
     }
 }
 
-void func_01B013F8(float *a0, int a1)
+void func_01B013F8(float *a0, void *a1)
 {
     float mat[4][4];
     float v40[4];
