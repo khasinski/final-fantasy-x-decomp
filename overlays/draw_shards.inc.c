@@ -29,9 +29,10 @@ typedef struct {
 /* Scratchpad work area.  The packet loop reads and writes the bucket table and packet cursor as plain words. */
 typedef struct {
     u8 pad0[16];
-    u32 buckets; /* OpChain10 * */
+    /* DEBT(TYPE): alias-set-0 unions keep set->count / s->packet loads ordered after u32/s32 stores. */
+    union { OpChain10 *p; u32 u; } buckets; /* OpChain10 * */
     u8 pad14[12];
-    u32 packet; /* ShardPacket *: next free packet */
+    union { void *p; u32 u; } packet; /* ShardPacket *: next free packet */
     int count, drawn;
     u8 pad2C[0xD4];
     /* Packet header template, copied in front of every shard triangle. */
@@ -311,7 +312,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         int clampBothAxes = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
         s->setup.clamp[0] = clampBothAxes;
     }
-    s->buckets = (u32)D_006F3B20;
+    s->buckets.p = D_006F3B20;
     s->setup.clamp[1] = GS_REG_CLAMP_1;
     p = set->shard;
     remaining = set->count;
@@ -355,7 +356,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         ++p;
         --remaining;
     }
-    s->packet = (u32)list->packet;
+    s->packet.p = list->packet;
     p = first;
     count = set->count;
     s->drawn = 0;
@@ -375,7 +376,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     DRAW_SHARDS_EMIT_PACKETS(p, out, s);
     D_006F2E60[1] += (u32)count;
     D_006F2E60[4] += (u32)s->drawn;
-    list->packet = (void *)s->packet;
+    list->packet = s->packet.p;
     if (!s->drawn) {
         prm->flags |= prm->param->completionFlags;
         opus_draw_off(&list->ids, thread->draw_id);
