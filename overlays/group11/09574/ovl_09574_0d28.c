@@ -9,7 +9,7 @@ extern s32 D_01B00928;
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 struct PtrHolder8;
-extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, int a, int b);
+extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *a, int b);
 
 static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
 {
@@ -37,7 +37,7 @@ int func_01B00D28(Slot80 *p)
     p->pose.angles[3] = 1;
 
     if (flag != 0) {
-        op_oef2_se_3d_on(D_01B007D4, (int)&p->pose.position.x, 0x100);
+        op_oef2_se_3d_on(D_01B007D4, &p->pose.position.x, 0x100);
     }
     return 1;
 }
