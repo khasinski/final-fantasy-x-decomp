@@ -10,7 +10,7 @@ extern void *D_00303550;
 struct Chr;
 
 void func_01B00C08(void) {
-    func_002A7120((int)D_01B006A8, 2, 1);
+    func_002A7120(D_01B006A8, 2, 1);
     if (D_01B007B8 == 0) {
         D_01B007B8 = D_01B007EC;
         op_mdc_all_make_delhide(D_01B007EC, D_01B006A8, 2, D_00303550);
