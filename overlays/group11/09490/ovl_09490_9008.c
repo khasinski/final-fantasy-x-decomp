@@ -23,10 +23,10 @@ typedef struct {
     s8 unk146;
 } Unk9008;
 
-extern void *D_01B10074;
+extern s32 D_01B10074;
 
-extern void func_001A7840(void *, s32, void *);
-extern void func_001A8128(void *, float);
+extern void func_001A7840(s32, s32, void *);
+extern void func_001A8128(s32, float);
 extern void func_01B09670(void *, void *);
 extern void func_01B09BC8(void *, void *);
 extern void func_01B09D38(void *, void *);
@@ -51,7 +51,7 @@ void func_01B09008(Unk9008 *arg0) {
     }
 
     if (arg0->unk140 == 1) {
-        void *p;
+        s32 p;
         if (arg0->unk146 == 0) {
             MMI_COPY_VEC_A3(&v0, &arg0->unk50);
             MMI_COPY_VEC_A3(&v1, &arg0->unk60);
