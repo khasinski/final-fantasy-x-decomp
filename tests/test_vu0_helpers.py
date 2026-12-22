@@ -70,6 +70,70 @@ for mode in range(8):
                                   "a0 &= 0xC0;" % (mode & 1, mode >> 1 & 1, mode >> 2))
 
 
+# op/opp, op/opu, abm and particle. More kinds: u = u32 value, n = int value, c = count 1..60, X = exact u32 out, t = table of
+# 4096 floats. T_SEL(asm, c): helpers that take structures get EE offsets in the asm and pointers in the C version.
+CASES.update({
+    "OPP_RANDOM_SCALED": ("In", "OPP_RANDOM_SCALED(a0, a1); OPP_RANDOM_SCALED(a0, a1);"),
+    "OPP_RANDOM_BELOW": ("Inu", "OPP_RANDOM_COUNT(a1); a2 = 0x3F800000; OPP_RANDOM_BELOW(a0, a2); OPP_RANDOM_COUNT(a1); OPP_RANDOM_BELOW(a0, a2);"),
+    "OPP_RANDOM_BELOW_SPLIT": ("Inuu", "OPP_RANDOM_BELOW_SPLIT(a0, a1, a2, a3); OPP_RANDOM_BELOW_SPLIT(a0, a1, a2, a3);"),
+    "OPP_COPY_MATRIX": call("OPP_COPY_MATRIX", "pp"),
+    "OPP_ZERO_TWO_MATRICES": call("OPP_ZERO_TWO_MATRICES", "pp"),
+    "OPP_PACK_COLOR": ("Xp", "T_SEL(OPP_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
+    "OPP_CLAMP_ALPHA": ("ppu", "T_SEL(OPP_CLAMP_ALPHA(a0, 0, a1, a2), a1[7] = vu0m_clamp_byte(T_F(a0, 0x3C)));"),
+    "OPP_UNPACK_COLOR": call("OPP_UNPACK_COLOR", "pbu"),
+    "OPP_FTOI0_INPLACE": ("If", "T_RAW(a0, a1); OPP_FTOI0_INPLACE(a0);"),
+    "OPP_PARALLEL_LIGHT": ("pppp", "T_SEL(OPP_PARALLEL_LIGHT(a0, a1, a2, a3), vu0m_parallel_light(a0 + 0x90, a1 + 0x90, "
+                           "T_F(a1, 0x3C), T_F(a1, 0x4C), T_U(a1, 0xC8), a2, a3));"),
+    "OPP_SCALE_BITS": ("Xf", "T_RAW(a0, a1); OPP_SCALE_BITS(a0, 0x3D800000);"),
+    "OPP_COLOR_SCALED": ("puu", "OPP_COLOR_SCALED(a0, a1, a2, 0x3C800000);"),
+    "OPP_POINT_LIGHT_COLOR": ("ppu", "T_SEL(OPP_POINT_LIGHT_COLOR(a0, a2, a1), vu0m_point_light_color(T_U(a0, 0xC8), T_F(a0, 0x3C), a1));"),
+    "OPP_TRAIL_LERP": ("pppfu", "T_SEL(OPP_TRAIL_LERP(a0, a1, a2, a3, a4), "
+                       "vu0m_trail_lerp(a0 + 0xF0, vu0m_load(a1), vu0m_load(a2), a3));"),
+    "OPP_TRAIL_LERP_LOADED": ("pppf", "OPP_TRAIL_LOAD_A(a1); OPP_TRAIL_LOAD_B(a2); OPP_TRAIL_LOAD_T(a3); T_SEL(OPP_TRAIL_LERP_LOADED(a0), "
+                              "vu0m_trail_lerp(a0 + 0xF0, vu0_regs.vf[31], vu0_regs.vf[30], vu0_regs.vf[28].f[0]));"),
+    "OPP_TRAIL_FOLLOW": ("ppfff", "T_SEL(OPP_TRAIL_FOLLOW(a0, a1, a2, a3, a4, 0), "
+                         "vu0m_trail_follow(a0, a1 + 0x40, a2, a3, a4, (s32 *)(a1 + 0x50)));"),
+    "OPP_TRAIL_COLOR_RAMP": ("puucn", "T_SEL(OPP_TRAIL_COLOR_RAMP(a0, a1, a2, a3, a4), "
+                             "vu0m_trail_color_ramp(a0 + 0x10, a0 + 0x20, a1, a2, a3, a4));"),
+    "OPP_TRAIL_COLOR_NEXT": ("ppu", "T_SEL(OPP_TRAIL_COLOR_NEXT(a0, a1, a1, a1, a2), "
+                             "T_U(a1, 4) = vu0m_trail_color_next(a0 + 0x10, a0 + 0x20));"),
+    "OPP_ANM_INTEGRATE": ("pp", "T_LOAD(16, a0 + 0x10); T_LOAD(17, a0 + 0x20); T_LOAD(18, a0 + 0x30); T_SEL(OPP_ANM_INTEGRATE(a0, a1), "
+                          "(vu0m_anm_move(a0 + 0x10, a0 + 0x20), T_H(a0, 0xC) += T_H(a0, 0xE), T_H(a0, 0x3C) += T_H(a0, 0x3E), "
+                          "T_U(a1, 4) = T_U(a0, 0x1C) = vu0m_add_u8x4(T_U(a0, 0x1C), T_U(a0, 0x2C))));"),
+    "OPP_ANM_SCALE": ("ppp", "T_LOAD(16, a0); T_LOAD(30, a1); OPP_ANM_SCALE_VF27(0x3E800000); OPP_ANM_SCALE(0x3D800000); "
+                      "OPP_ANM_ADD_VF30_SCALE(); OPP_ANM_SCALE_KEPT(); T_STORE3(16, a2);"),
+    "OPP_ANM_ADD_LERP": ("ppp", "T_LOAD(16, a1); T_LOAD(29, a2); "
+                         "T_SEL(OPP_ANM_ADD_LERP(a0), vu0m_anm_add_lerp(a0 + 0xC0, a0 + 0xD0)); T_STORE3(16, a2);"),
+    "OPP_ANM_MATRIX": ("pppt", "T_LOAD(16, a2); T_SEL(OPP_ANM_MATRIX(a0, a1, a3), "
+                       "vu0m_anm_matrix(a1 + 0x80, a1 + 0x40, a1 + 0x2C0, (float *)a3, T_H(a0, 0x3C), T_H(a0, 0xC)));"),
+    "MMI_EXPAND_U8X4": ("p", "T_SEL(u_long128 q; MMI_EXPAND_U8X4(q, 0x12F48056), u_long128 q; MMI_EXPAND_U8X4(q, 0x12F48056)); T_STOREQ(q, a0);"),
+    "MIPS_CVT_W_S": ("Xf", "T_SEL(MIPS_CVT_W_S(a0, a1), a0 = vu0m_ftoi(a1));"),
+    "VU0_UNIT_MATRIX_VF4": call("VU0_UNIT_MATRIX_VF4", "p"),
+    # abm
+    "VU0_ABM_LOAD_PRODUCT": ("pphp", "VU0_ABM_LOAD_PRODUCT(a0, a1); VU0_ABM_XFORM_XY4(a3, a2);"),
+    "VU0_ABM_MUL_MATRIX_SPLIT": call("VU0_ABM_MUL_MATRIX_SPLIT", "ppp"),
+    "VU0_ABM_PERSP_DIV_TO": call("VU0_ABM_PERSP_DIV_TO", "ppf"),
+    "VU0_ABM_PERSP_DIV_V1": call("VU0_ABM_PERSP_DIV_V1", "pf"),
+    "VU0_ABM_PERSP_DIV_TMP": call("VU0_ABM_PERSP_DIV_TMP", "pfu"),
+    "VU0_ABM_PERSP_DIV_Q": ("pfF", "VU0_ABM_PERSP_DIV_Q(a0, a1, a2);"),
+    "VU0_ABM_FTOI4_XY": call("VU0_ABM_FTOI4_XY", "pp"),
+    "VU0_ABM_FTOI4_XY_SRC_FIRST": call("VU0_ABM_FTOI4_XY_SRC_FIRST", "pp"),
+    "VU0_ABM_SCALE_ST": call("VU0_ABM_SCALE_ST", "ppf"),
+    "VU0_ABM_SCALE_ST_DST_LAST": call("VU0_ABM_SCALE_ST_DST_LAST", "ppf"),
+    "VU0_ABM_SCALE_ST_SPLIT": call("VU0_ABM_SCALE_ST_SPLIT", "ppf"),
+    "VU0_ABM_LENGTH_XYZ": call("VU0_ABM_LENGTH_XYZ", "Fp"),
+    "VU0_ABM_NORMALIZE_XYZ": call("VU0_ABM_NORMALIZE_XYZ", "Fp"),
+    "VU0_ABM_NORMALIZE_XYZ_SPLIT": call("VU0_ABM_NORMALIZE_XYZ_SPLIT", "Fp"),
+    "VU0_ABM_SQRT_SPLIT": call("VU0_ABM_SQRT_SPLIT", "Ff"),
+    "VU0_ABM_CLIP_XY": ("Xp", "VU0_ABM_CLEAR_LOW(); VU0_ABM_CLIP_XY(a0, a1, 0x4220000041A00000ULL); a0 &= 0xC0;"),
+    "VU0_ABM_RANGE_XY": ("Xp", "VU0_ABM_SET_LOW(0xC2200000C1A00000ULL); VU0_ABM_RANGE_XY(a0, a1, 0x4220000041A00000ULL); a0 &= 0xC0;"),
+    "VU0_ABM_RANGE_XY4": ("Xpppp", "VU0_ABM_SET_LOW(0xC2200000C2300000ULL); "
+                          "VU0_ABM_RANGE_XY4(a0, a1, a2, a3, a4, 0x4238000042300000ULL); a0 &= 0xC0;"),
+    "VU0_ABM_ON_SCREEN": ("Xpu", "VU0_ABM_ON_SCREEN(a0, a1, T_SEL(a2, *(u64 *)(a1 + 0x40))); a0 &= 0xC0;"),
+    "MMI_ABM_SPLAT": ("pun", "T_SEL(, AbmWeight4 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
+    "MMI_ABM_COLOR_SCALE_BY": ("Xu", "a0 = 0x5A; MMI_ABM_COLOR_SCALE_BY(a0, a1);"),
+})
+
 # (pointer argument, offset) of lanes that the asm fills from left-over registers and nobody reads
 IGNORE = {"tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}}
 
@@ -103,6 +167,12 @@ def fixup(name, mem, rng):
         fix_projection(mem[3]), fix_view(mem[1])
         put(mem[0], 0x60, "12i", *ints(12, 90))
         put(mem[0], 0xC0, "4i", *ints(4, 4000))
+    elif name in ("OPP_PACK_COLOR", "OPP_CLAMP_ALPHA"):
+        put(mem[0], 0x30, "8f", *[rng.uniform(-200, 500) for _ in range(8)])
+    elif name == "VU0_ABM_ON_SCREEN":
+        put(mem[0], 0, "2f", rng.uniform(1600, 2500), rng.uniform(1700, 2400))
+    elif name == "OPP_PARALLEL_LIGHT" and mem[0][:16] == bytes(16):
+        put(mem[1], 0x4C, "f", 0)
 
 
 # ---- the interpreter: a 128-bit register is a list of four u32, None where the value is unknown ----
@@ -159,10 +229,11 @@ class Machine:
         self.q = self.i = None
         self.status = self.mac = self.clip = 0
         self.r = 0
+        self.steps = 0
 
     def at(self, addr, size):
         n, off = divmod(addr, BASE)
-        assert 0 < n <= len(self.mem) and off + size <= SIZE, hex(addr)
+        assert 0 < n <= len(self.mem) and off + size <= len(self.mem[n - 1]), hex(addr)
         return n - 1, off
 
     def load(self, addr, n):
@@ -197,6 +268,7 @@ class Machine:
         pc, jump = 0, None
         while pc < len(code):
             target = self.step(code[pc], ops)
+            self.steps += 1
             pc += 1
             if jump is not None:
                 pc, jump = jump, None
@@ -218,7 +290,7 @@ class Machine:
         def reg(a):
             if a[0] == "%":
                 return ops[int(a[1:])]
-            return self.gpr.setdefault(int(a[1:]), [None] * 4)
+            return self.gpr.setdefault(a[1:] if a[1] == "f" else int(a[1:]), [None] * 4)
 
         def put_reg(a, v):
             if a != "$0":
@@ -308,6 +380,43 @@ class Machine:
             g = -1 if op == "psubsw" else 1
             put_reg(args[0], [lift(lambda x, y: sat(s32(x) + g * s32(y)))(x, y) for x, y in zip(reg(args[1]), reg(args[2]))])
         else:
+            return self.step_more(line, op, args, reg, put_reg, addr)
+        return None
+
+    def step_more(self, line, op, args, reg, put_reg, addr):
+        """Instructions that only the helpers of op/opp, op/opu, abm and particle use"""
+        val = lambda a: reg(a)[0]
+        word = lambda v: [v & U32, None, None, None]
+        long = lambda v: [v & U32, v >> 32 & U32, None, None]
+        if op == "ori":
+            put_reg(args[0], word(val(args[1]) | int(args[2], 0)))
+        elif op == "dsll32":
+            put_reg(args[0], long(val(args[1]) << 32 + int(args[2])))
+        elif op == "dsra32":
+            put_reg(args[0], long(s32(reg(args[1])[1]) >> int(args[2])))
+        elif op == "dsrl32":
+            v = reg(args[1])[1]
+            put_reg(args[0], long((U32 if v is None else v) >> int(args[2])))    # upper half of -1
+        elif op in ("lwu", "lwc1"):
+            put_reg(args[0], word(self.load(addr(args[1]), 1)[0]))
+        elif op == "swc1":
+            self.store(addr(args[1]), reg(args[0])[:1])
+        elif op == "sub.s":
+            put_reg(args[0], [sub(val(args[1]), val(args[2])), None, None, None])
+        elif op == "cvt.w.s":
+            put_reg(args[0], word(int(b2f(val(args[1])))))
+        elif op == "c.le.s":
+            self.fcond = b2f(val(args[0])) <= b2f(val(args[1]))
+        elif op in ("bc1f", "bc1t"):
+            return args[0] if self.fcond == (op == "bc1t") else None
+        elif op == "b":
+            return args[0]
+        elif op == "pexew":
+            a = reg(args[1])
+            put_reg(args[0], [a[2], a[1], a[0], a[3]])
+        elif op == "paddb":
+            put_reg(args[0], join([lift(lambda x, y: x + y & 255)(x, y) for x, y in zip(split(reg(args[1]), 8), split(reg(args[2]), 8))], 8))
+        else:
             raise AssertionError("unknown instruction: " + line)
         return None
 
@@ -371,6 +480,8 @@ class Machine:
             self.clip = (self.clip << 6 | new) & 0xFFFFFF
         elif op == "vrxor":
             self.r = (self.r ^ src(args[1])[0]) & 0x7FFFFF
+        elif op == "vrinit":
+            self.r = src(args[1])[0] & 0x7FFFFF
         elif op == "vrnext":
             self.r = (self.r << 1 ^ (self.r >> 4 & 1) ^ (self.r >> 22 & 1)) & 0x7FFFFF
             write(args[0], [self.r | 0x3F800000] * 4)
@@ -456,8 +567,9 @@ class Program:
         m = re.search(r"\(\(KeBmpWork \*\)0\)->(\w+)\[(\d)\]", e)
         if m:
             return [{"pos": 0xB0, "col": 0xE0, "nrm": 0x160}[m[1]] + 16 * int(m[2]), 0, None, None]
-        if re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+", e):
-            return [int(e, 0) & U32, 0, None, None]
+        if re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+(ULL)?", e):
+            n = int(e.replace("ULL", ""), 0)
+            return [n & U32, n >> 32 & U32, None, None]
         m = re.fullmatch(r"(\w+)\s*\+\s*(\w+)", e)
         if m:
             return [self.value(m[1], env)[0] + self.value(m[2], env)[0], 0, None, None]
@@ -470,7 +582,7 @@ class Program:
 
     def block(self, body, env, machine):
         i, last = 0, None
-        pat = re.compile(r"__asm__ volatile\s*\(|STOP_IF\((\w+)\)|return (\w+);|(\w+) = (\w+);|(\w+) (?:&= |= \w+ & )(\w+);|(\w+)\s*\(|"
+        pat = re.compile(r"__asm__(?: volatile)?\s*\(|STOP_IF\((\w+)\)|return (\w+);|(\w+) = \(?(\w+)\)?;|(\w+) (?:&= |= \w+ & )(\w+);|(\w+)\s*\(|"
                          r"\br\.(\w+) = (\w+);|(\w+) = \(\{|(_\w+);\s*\}\)|(\w+) = (\w+)->(\w+);|VU0M_COPY")
         while True:
             m = pat.search(body, i)
@@ -563,18 +675,25 @@ class Vu0Helpers(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
         src = ['#include "common.h"', '#include "vu0.h"', '#include "ffx/particle_prog_ext.h"', '#include "ppp_bmp_vu0.h"',
-               '#include "ppp_refract_vu0.h"', "#if VU0_ASM", "#else", "Vu0Regs vu0_regs = VU0_REGS_INIT;",
+               '#include "ppp_refract_vu0.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"', "#if VU0_ASM", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
+               '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
+               '#define T_STORE3(n, p) __asm__ volatile("qmfc2.ni $2, $vf" #n "\\n\\tsd $2, 0(%0)\\n\\tpexew $2, $2\\n\\tsw $2, 8(%0)" : : "r"(p))',
+               '#define T_STOREQ(q, p) __asm__ volatile("sq %0, 0(%1)" : : "r"(q), "r"(p))', "#else", "Vu0Regs vu0_regs = VU0_REGS_INIT;",
+               "#define T_SEL(a, c) c", "#define T_RAW(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define T_F(p, o) (*(float *)((p) + (o)))",
+               "#define T_U(p, o) (*(u32 *)((p) + (o)))", "#define T_H(p, o) (*(s16 *)((p) + (o)))",
+               "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",
+               "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)",
                "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", "#endif"]
         for n, (kinds, body) in enumerate(CASES.values()):
-            params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))
-            out = [(k, i) for i, k in enumerate(kinds) if k in "FI"]
+            params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d", "X": "int *o%d", "u": "u32 a%d", "n": "int a%d", "c": "int a%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))
+            out = [(k, i) for i, k in enumerate(kinds) if k in "FIX"]
             head = "".join("%s a%d = 0;" % ("float" if k == "F" else "int", i) for k, i in out)
             tail = "".join("*o%d = a%d;" % (i, i) for k, i in out)
             src.append("#if VU0_ASM\nvoid t%d(%s) { %s }\n#else\nvoid t%d(%s) { %s %s\n goto stop; stop: %s; }\n#endif"
                        % (n, ", ".join("int a%d" % i for i in range(len(kinds))), body, n, params, head, body, tail))
         c = os.path.join(cls.tmp, "t.c")
         open(c, "w").write("\n".join(src))
-        flags = ["-std=gnu89", "-w", "-O1", "-ffp-contract=off", "-fsigned-char", "-I" + ROOT + "/include", "-I" + os.path.join(ROOT, PPP)]
+        flags = ["-std=gnu89", "-w", "-O1", "-ffp-contract=off", "-fsigned-char", "-I" + ROOT + "/include", "-I" + ROOT + "/src", "-I" + os.path.join(ROOT, PPP)]
         lib = os.path.join(cls.tmp, "t.so")
         subprocess.run(["clang", *flags, "-shared", "-fPIC", c, "-o", lib], check=True)
         cls.lib = ctypes.CDLL(lib)
@@ -591,12 +710,13 @@ class Vu0Helpers(unittest.TestCase):
                "i": lambda: struct.pack("<256i", *[rng.randint(-2**31, 2**31 - 1) for _ in range(256)]),
                "b": lambda: bytes(rng.randrange(256) for _ in range(SIZE))}
         gen["m"] = gen["p"]
-        mem = [bytearray(gen[k]()) for k in kinds if k not in "fFI"]
+        gen["t"] = lambda: struct.pack("<4096f", *[rng.uniform(-1, 1) for _ in range(4096)])
+        mem = [bytearray(gen[k]()) for k in kinds if k not in "fFIXunc"]
         if seed == 0:                                   # zero vectors: division by zero, square root of zero
             for m in mem:
                 m[:16] = bytes(16)
         fixup(name, mem, rng)
-        c_mem = [ctypes.create_string_buffer(bytes(m), SIZE) for m in mem]
+        c_mem = [ctypes.create_string_buffer(bytes(m), len(m)) for m in mem]
         machine = Machine(mem)
         regs, c_args, outs, k = [], [], [], 0
         for kind in kinds:
@@ -604,10 +724,14 @@ class Vu0Helpers(unittest.TestCase):
                 f = b2f(f2b(rng.uniform(-100, 100)))
                 regs.append([f2b(f), None, None, None])
                 c_args.append(ctypes.c_float(f))
-            elif kind in "FI":
+            elif kind in "unc":
+                v = {"u": rng.randrange(1 << 32), "n": rng.randint(-3000, 3000), "c": rng.randint(1, 60)}[kind]
+                regs.append([v & U32, None, None, None])
+                c_args.append((ctypes.c_uint if kind == "u" else ctypes.c_int)(v))
+            elif kind in "FIX":
                 regs.append([0, 0, None, None])
                 o = (ctypes.c_float if kind == "F" else ctypes.c_int)()
-                outs.append((regs[-1], o))
+                outs.append((regs[-1], o, kind))
                 c_args.append(ctypes.byref(o))
             else:
                 regs.append([BASE * (k + 1), 0, None, None])
@@ -617,15 +741,16 @@ class Vu0Helpers(unittest.TestCase):
             self.asm.run("t%d" % n, regs, machine)
         except Stop:
             pass
+        self.assertTrue(machine.steps, "%s: no asm was run" % name)
         ctypes.memset(ctypes.addressof(ctypes.c_char.in_dll(self.lib, "vu0_regs")) + 16, 0, 0x3F0)
         ctypes.memset(ctypes.addressof(ctypes.c_char.in_dll(self.lib, "vu0_regs")) + 0x400, 0, 16)
         getattr(self.lib, "t%d" % n)(*c_args)
-        for want, got in outs:
+        for want, got, kind in outs:
             got = struct.unpack("<I", bytes(got))[0]
-            self.assertTrue(same(want[0], got), "%s seed %d: result %#x, asm %#x" % (name, seed, got, want[0]))
+            self.assertTrue(want[0] == got if kind == "X" else same(want[0], got), "%s seed %d: result %#x, asm %#x" % (name, seed, got, want[0]))
         known = 0
         for j, m in enumerate(mem):
-            for off in range(0, SIZE, 4):
+            for off in range(0, len(m), 4):
                 if (j, off) in IGNORE.get(name, ()) or any(o in machine.unknown[j] for o in range(off, off + 4)):
                     continue
                 known += 1

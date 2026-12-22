@@ -191,7 +191,11 @@
     __asm__ volatile("lqc2 $vf" #vf ", " #off "(%" #n ")" : : "r"(a), "r"(b), "r"(c) : "memory")
 /* DEBT(REG): float -> int conversion as one explicit instruction, where the original uses another scratch FPU register
  * than the compiler would pick: MIPS_CVT_W_S(d, s) is `cvt.w.s d, s` (both FPU registers) */
+#if VU0_ASM
 #define MIPS_CVT_W_S(d, s) __asm__("cvt.w.s %0, %1" : "=f"(d) : "f"(s))
+#else
+#define MIPS_CVT_W_S(d, s) VU0M_SET_RAW(d, vu0m_ftoi(s)) /* d is a float that holds the bits of an integer */
+#endif
 /* More integer/FPU load-store instructions that the original wrote inside an asm sequence (one instruction each) */
 #define MIPS_ASM_LWU(d, off, p) __asm__ volatile("lwu %0, " #off "(%1)" : "=r"(d) : "r"(p) : "memory")
 #define MIPS_ASM_ORI(v, imm) __asm__ volatile("ori %0, %0, " #imm : "+r"(v))
@@ -1472,5 +1476,62 @@ static inline void vu0_morph_weight(float t)
     vu0_regs.vf[6].f[0] = t;
 #endif
 }
+
+/* ==== Added with the conversion of src/game/op/opp, src/game/op/opu, src/game/abm and src/game/particle ==== */
+
+/* The two halves of a symbol address as separate instructions, where the original keeps the high part in a register of
+ * its own: MIPS_HI(hi, sym) then MIPS_LO(d, hi, sym) gives d = &sym. The _V forms stay in place between other statements. */
+#if VU0_ASM
+#define MIPS_HI(hi, sym) __asm__("lui %0, %%hi(" #sym ")" : "=r"(hi))
+#define MIPS_LO(d, hi, sym) __asm__("addiu %0, %1, %%lo(" #sym ")" : "=r"(d) : "r"(hi))
+#define MIPS_HI_V(hi, sym) __asm__ volatile("lui %0, %%hi(" #sym ")" : "=r"(hi))
+#define MIPS_LO_V(d, sym) __asm__ volatile("addiu %0, %0, %%lo(" #sym ")" : "+r"(d))
+#else
+#define MIPS_HI(hi, sym) ((hi) = 0)
+#define MIPS_LO(d, hi, sym) ((d) = (__typeof__(d))(uptr)&(sym))
+#define MIPS_HI_V(hi, sym) ((hi) = 0)
+#define MIPS_LO_V(d, sym) ((d) = (__typeof__(d))(uptr)&(sym))
+#endif
+
+/* d = the 32-bit variable var as a load of its own: the compiler does not reuse a copy that it still has in a register */
+#if VU0_ASM
+#define MIPS_LOAD_WORD(d, var) __asm__("lw %0, %1" : "=r"(d) : "m"(var))
+#else
+#define MIPS_LOAD_WORD(d, var) ((d) = (__typeof__(d))(uptr)(var))
+#endif
+
+/* q = the four bytes of the word v as four words (a GS colour), q being a 128-bit variable */
+#if VU0_ASM
+#define MMI_EXPAND_U8X4(q, v) __asm__ volatile("pextlb %0, $0, %1\n\tpextlh %0, $0, %0" : "=r"(q) : "r"(v))
+#else
+#define MMI_EXPAND_U8X4(q, v) ((q) = vu0m_expand_u8x4(v))
+#endif
+
+/* m = the 4x4 unit matrix ($vf4-$vf7) */
+#if VU0_ASM
+#define VU0_UNIT_MATRIX_VF4(m) \
+    __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0\n\tvadd.w $vf4, $vf4, $vf0\n\tvmr32.xyzw $vf5, $vf4\n\t" \
+                     "vmr32.xyzw $vf6, $vf5\n\tvmr32.xyzw $vf7, $vf6\n\tsqc2 $vf4, 0x30(%0)\n\tsqc2 $vf5, 0x20(%0)\n\t" \
+                     "sqc2 $vf6, 0x10(%0)\n\tsqc2 $vf7, 0(%0)" \
+                     : : "r"(m) : "memory")
+#else
+static inline void VU0_UNIT_MATRIX_VF4(void *m)
+{
+    Vu0Vec row[4];
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        row[i] = vu0m_vec(i == 0, i == 1, i == 2, i == 3);
+    }
+    __builtin_memcpy(m, row, sizeof(row));
+}
+#endif
+
+/* EE layout of a structure whose fields a helper names by their offset. The C versions use the fields. */
+#if VU0_ASM
+#define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[offsetof(type, member) == (offset) ? 1 : -1]
+#else
+#define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[1]
+#endif
 
 #endif /* VU0_H */

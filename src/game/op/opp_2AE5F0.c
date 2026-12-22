@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
-#include "vu0.h"
+#include "opp_vu0.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/particle_work_ext.h"
@@ -62,32 +62,6 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     *(u16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]) = v;
     return pc + sizeof(*p);
 }
-
-/* INLINE_ASM: Scale VU0 RNG into signed integer in $vf30.x and reseed R from $vf25.w.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (vrnext/vitof0/qmtc2/vmul/vsub/vftoi0/qmfc2/vrinit).
- * Consumes: scale (int); produces: out (s64); clobbers: $3, $4, $5 (explicitly written by lui/ori). */
-#define OPP_RANDOM_SCALED(out, scale) \
-    __asm__ volatile( \
-        "qmtc2.ni %1, $vf30\n\t" \
-        "lui      $3, 0x4000\n\t" \
-        "lui      $4, 0x4040\n\t" \
-        "lui      $5, 0x3ff1\n\t" \
-        "ori      $5, $5, 0x9120\n\t" \
-        "vrnext.xyzw $vf31, R\n\t" \
-        "vitof0.xyzw $vf30, $vf30\n\t" \
-        "qmtc2.ni $3, $vf29\n\t" \
-        "qmtc2.ni $4, $vf28\n\t" \
-        "qmtc2.ni $5, $vf27\n\t" \
-        "vmul.x   $vf31, $vf31, $vf29\n\t" \
-        "vsubx.w  $vf25, $vf31, $vf27x\n\t" \
-        "vsub.x   $vf31, $vf31, $vf28\n\t" \
-        "vmul.x   $vf30, $vf31, $vf30\n\t" \
-        "vftoi0.x $vf30, $vf30\n\t" \
-        "qmfc2.ni %0, $vf30\n\t" \
-        "vrinit   R, $vf25w" \
-        : "=r"(out) \
-        : "r"(scale) \
-        : "$3", "$4", "$5")
 
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
@@ -278,24 +252,9 @@ u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     }
     if (cnt != 0) {
         register s32 res __asm__("$10"); /* DEBT(REG): res in $10 holds the randomized integer index offset returned by the VU. */
-        __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(cnt));
+        OPP_RANDOM_COUNT(cnt);
         r3 = 0x3F800000;
-        __asm__ volatile(
-            "lui      $5, 0x3ff1\n"
-            "ori      $5, $5, 0x9120\n"
-            "vrnext.xyzw $vf31, R\n"
-            "vitof0.x $vf30, $vf30\n"
-            "qmtc2.ni %1, $vf29\n"
-            "qmtc2.ni $5, $vf27\n"
-            "vsub.x   $vf31, $vf31, $vf29\n"
-            "vsubx.w  $vf25, $vf31, $vf27x\n"
-            "vmul.x   $vf30, $vf31, $vf30\n"
-            "vftoi0.x $vf30, $vf30\n"
-            "qmfc2.ni %0, $vf30\n"
-            "vrinit   R, $vf25w"
-            : "=r"(res)
-            : "r"(r3)
-            : "$5");
+        OPP_RANDOM_BELOW(res, r3);
         cnt = res;
         __asm__("" :  : "r"(cnt)); /* DEBT(ORDER): Keep cnt live here before the update of cnt. */
         cnt = (s16)cnt;
@@ -582,10 +541,7 @@ void opp_blur(ScriptThread *o, OpusPool *b)
         p->xyz0.f = 0;
         p->xyz1.f = 0;
         c = t->data.draw.color.word;
-        __asm__ volatile("pextlb   %0, $0, %1\n"
-                         "pextlh   %0, $0, %0"
-                         : "=r"(q)
-                         : "r"(c));
+        MMI_EXPAND_U8X4(q, c);
         p->rgbaq.ul128 = q;
         e = g->test.quad;
         OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing pa. */
@@ -634,8 +590,8 @@ void opus_blur_path3(ScriptSub *a)
     float f1;
     register float f2 __asm__("$f2"); /* DEBT(REG): f2 in $f2 holds the floating-point intermediate used to derive the packet field. */
 
-    __asm__("lui %0, %%hi(g_GsEnvInitPacket)" : "=r"(v1)); /* DEBT(FAKE) */
-    __asm__("addiu %0, %1, %%lo(g_GsEnvInitPacket)" : "=r"(g) : "r"(v1));
+    MIPS_HI(v1, g_GsEnvInitPacket); /* DEBT(FAKE) */
+    MIPS_LO(g, v1, g_GsEnvInitPacket);
     v0 = g->frame.ad.data & 0x1FF;
     OPP_KEEP(v0); /* DEBT(ORDER): Materialize v0 before extracting the GS mode field. */
     fl = v0 & 0xFFFF;
@@ -741,10 +697,7 @@ void opus_blur_path3(ScriptSub *a)
         p->xyz0.f = 0;
         p->xyz1.f = 0;
         c = t->data.draw.color.word;
-        __asm__ volatile("pextlb   %0, $0, %1\n"
-                         "pextlh   %0, $0, %0"
-                         : "=r"(q)
-                         : "r"(c));
+        MMI_EXPAND_U8X4(q, c);
         p->rgbaq.ul128 = q;
         e = g->test.quad;
         OPP_SEQ(); /* DEBT(ORDER): Keep the preceding packet operations ahead of computing p. */
