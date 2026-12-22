@@ -40,7 +40,7 @@ void opu_main_host(int id_, int chr_)
 {
     u16 id = id_;
     u8 chr = chr_;
-    register u32 r2_2_1 __asm__("$2");
+    register uptr r2_2_1 __asm__("$2");
     ScriptThread *th = op_spr_alloc(0x400);
     OpusPool *res;
     /* DEBT(REG): Keep the pool copy base across handlers. */
@@ -63,7 +63,7 @@ void opu_main_host(int id_, int chr_)
         u8 *d;
         OpusPool **slot;
         D_0054D5E0 = th;
-        r2_2_1 = (u32)D_0054D5E8;
+        r2_2_1 = (uptr)D_0054D5E8;
         slot = &((OpusPool **)r2_2_1)[id];
         s = (u8 *)g_OpCameraMatrix;
         /* DEBT(ORDER): Keep the pointer independent of its base at this use. */
@@ -130,7 +130,7 @@ inner:
         /* DEBT(FAKE): the task index copy stays a plain copy (not a shared shifted value) */
         __asm__("" : "+r"(n0));
         if ((s8)flag == 0) {
-            if ((s32)pc <= 0) {
+            if ((sptr)pc <= 0) {
                 goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             if (th->updatesPaused != 0) {
@@ -138,10 +138,10 @@ inner:
             }
             goto run; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        if ((s32)pc >= 0) {
+        if ((sptr)pc >= 0) {
             goto skip; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        pc = (u16 *)((u32)pc & 0x7FFFFFFF);
+        pc = (u16 *)((uptr)pc & ~OPUS_PC_SECOND_PASS);
         goto run; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
 skip:
@@ -219,7 +219,7 @@ vu:
                 __asm__("");
                 i *= sizeof(*tab);
                 /* DEBT(CAST): direct indexing reverses the address operands and changes the call register. */
-                entry = (OpusUpdateHandler *)(i + (u32)tab);
+                entry = (OpusUpdateHandler *)(i + (uptr)tab);
                 /* DEBT(ORDER): Scale the index after forming the table address. */
                 __asm__("");
                 {
@@ -265,7 +265,7 @@ op_loop:
         s32 i = th->taskIndex;
         s32 v;
         c = th->yieldTicks;
-        r2_2_1 = (u32)(cnt + i);
+        r2_2_1 = (uptr)(cnt + i);
         /* DEBT(ORDER): Keep the pointer independent of its base at this use. */
         __asm__ volatile("" : "+r"(r2_2_1));
         v = *(u8 *)r2_2_1;
@@ -275,7 +275,7 @@ op_loop:
     }
     th->yieldTicks = 0;
     if (pc != 0 && (s8)th->secondPass != 0) {
-        pc = (u16 *)((u32)pc | 0x80000000);
+        pc = (u16 *)((uptr)pc | OPUS_PC_SECOND_PASS);
     }
     n = (u16)th->taskIndex;
     /* DEBT(ORDER): keeps the reloaded task index in its own register (no merged sign-extending reload) */
@@ -413,7 +413,7 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     ScriptSub *tgt;
     u16 flags = th->flags;
     register u32 raw __asm__("$6"); /* DEBT(REG): Keep both packed offsets in a2 until dispatch. */
-    register s32 op1 __asm__("$3"); /* DEBT(REG): Extract the signed offset in v1 before reusing it for the destination. */
+    register sptr op1 __asm__("$3"); /* DEBT(REG): Extract the signed offset in v1 before reusing it for the destination. */
     s16 op2;
     register u32 hi __asm__("$4"); /* DEBT(REG): Use a0 for the upper byte before resolving the target. */
     float *source;
@@ -442,7 +442,7 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
     case 0x1000: {
         hi = raw >> 24;
         source = OPUS_FLOAT_AT(tgt, hi);
-        op1 = (s32)OPUS_FLOAT_AT(tgt, op1 & 0xFF);
+        op1 = (sptr)OPUS_FLOAT_AT(tgt, op1 & 0xFF);
         v = *source;
         pc += 2;
         goto storeValue; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -464,7 +464,7 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
         hi = raw >> 24;
         source = OPUS_FLOAT_AT(tgt, hi);
         op1 &= 0xFF;
-        op1 = (s32)OPUS_FLOAT_AT(sub, op1);
+        op1 = (sptr)OPUS_FLOAT_AT(sub, op1);
         v = *source;
         __asm__(""); /* DEBT(ORDER): Load the target value before advancing the cursor. */
         pc += 2;
@@ -478,7 +478,7 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
         pc += 2;
         __asm__("" :  : "r"(op1)); /* DEBT(ORDER): Mask the local offset before using the target offset. */
         v = *src;
-        op1 = (s32)OPUS_FLOAT_AT(tgt, hi);
+        op1 = (sptr)OPUS_FLOAT_AT(tgt, hi);
         goto storeValue; /* DEBT(GOTO): structured if/loop likely original */
     }
     case 0x5000: {
@@ -487,7 +487,7 @@ u16 *opu_float_move(ScriptThread *th, u16 *pc)
         pc += 2;
         src = OPUS_FLOAT_AT(sub, op1);
         v = *src;
-        op1 = (s32)OPUS_FLOAT_AT(tgt, op1);
+        op1 = (sptr)OPUS_FLOAT_AT(tgt, op1);
         v = -v;
     }
     storeValue:
@@ -538,11 +538,11 @@ u16 *opu_gw(ScriptThread *th, u16 *pc)
         b = *p1;
     } else {
         u8 *bp = (u8 *)pc;
-        register int imm __asm__("$2") = (s16)pc[1];
+        register sptr imm __asm__("$2") = (s16)pc[1];
         int o5 = bp[5];
         b = (float)imm;
         dst_off = bp[4];
-        imm = (int)OPUS_FLOAT_AT(src, o5);
+        imm = (sptr)OPUS_FLOAT_AT(src, o5);
         __asm__("" : "+r"(imm));
         a = *(float *)imm;
     }

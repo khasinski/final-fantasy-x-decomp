@@ -51,6 +51,17 @@ typedef struct DmaRegisterMap {
 #define DMA_SCRATCHPAD_ADDR(packet) ((u32)(uptr)(packet) | 0x80000000U)
 #define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)((uptr)(packet) | 0x80000000U))
 
+/* The top four bits of an EE address choose the cached, uncached or scratchpad view of the memory. DMA addresses
+ * leave them out. DMA_SCRATCHPAD_CPU turns a scratchpad DMA address back into the pointer it was made from.
+ * Host pointers have no view bits. */
+#if defined(_R5900) || defined(__R5900__)
+#define EE_ADDRESS_MASK 0x0FFFFFFFU
+#define DMA_SCRATCHPAD_CPU(address) ((uptr)(address) & 0x7FFFFFFF)
+#else
+#define EE_ADDRESS_MASK (~(uptr)0)
+#define DMA_SCRATCHPAD_CPU(address) ((uptr)(address) - 0x80000000U)
+#endif
+
 /* DEBT(ORDER): the menu writes CHCR in the delay slot of the following call. */
 #define DMA_ENABLE_TAG_TRANSFER(channel) (((DmaChannelRegs *)(channel))->chcr.word |= 0x40)
 

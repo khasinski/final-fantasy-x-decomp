@@ -221,7 +221,11 @@ void op_part_free(ScriptSub *sub)
             __asm__(""); /* DEBT(ORDER): complete the manager address before a0 */
             arg = slot;
             __asm__ volatile("" : "+r"(arg)); /* DEBT(ORDER): keep the store in the call delay slot */
+#if defined(_R5900) || defined(__R5900__)
             *(HeapMgr **)(hi + 0x3924) = manager;
+#else
+            g_PppCurrentHeapMgr = manager;
+#endif
             _pppAllFreePObject(arg);
             *particle = 0;
             g_OpPartSlotKeys[slot->slotIndex] = 0;

@@ -1,6 +1,7 @@
 /* tu_329 0x2b4630-0x2b4ff8: low; ~op (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: sound/debug dual-output dispatch wrappers (see w10.h). */
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
@@ -22,7 +23,7 @@ void op_oef2_set(void *a, void *b)
     Oef2Texture *e2;
     Oef2Clut *e3;
 
-    if (((u32)src & 0xF) != 0) {
+    if (((uptr)src & 0xF) != 0) {
         DebugPrintf(g_OpOef2SetAlignErrMsg);
         func_002EA328(1);
     }
@@ -32,50 +33,50 @@ void op_oef2_set(void *a, void *b)
     src->cnt[0] = 1;
 
     if (src->cnt[1] != 0) {
-        sp = (u32 *)(src->off[1] + (u32)src);
-        dp = (u32 *)(dst->off[1] + (u32)dst);
+        sp = (u32 *)(src->off[1] + (uptr)src);
+        dp = (u32 *)(dst->off[1] + (uptr)dst);
         for (i = 0; i < src->cnt[1]; i++, sp++, dp++) {
             if (*sp != 0) {
-                *dp = *sp + (u32)src;
+                *dp = *sp + DISC_ADDR(src);
             }
         }
     }
     if (src->cnt[2] != 0) {
-        sp = (u32 *)(src->off[2] + (u32)src);
-        e2 = (Oef2Texture *)(dst->off[2] + (u32)dst);
+        sp = (u32 *)(src->off[2] + (uptr)src);
+        e2 = (Oef2Texture *)(dst->off[2] + (uptr)dst);
         for (i = 0; i < src->cnt[2]; i++, e2++) {
             if (*sp != 0) {
-                e2->data = (u8 *)(*sp + (u32)src);
+                e2->data = *sp + DISC_ADDR(src);
             }
             sp++;
         }
     }
     if (src->cnt[3] != 0) {
-        sp = (u32 *)(src->off[3] + (u32)src);
-        e3 = (Oef2Clut *)(dst->off[3] + (u32)dst);
+        sp = (u32 *)(src->off[3] + (uptr)src);
+        e3 = (Oef2Clut *)(dst->off[3] + (uptr)dst);
         for (i = 0; i < src->cnt[3]; i++, e3++) {
             if (*sp != 0) {
-                e3->data = (u8 *)(*sp + (u32)src);
+                e3->data = *sp + DISC_ADDR(src);
             }
             sp++;
         }
     }
     if (src->cnt[4] != 0) {
-        sp = (u32 *)(src->off[4] + (u32)src);
-        dp = (u32 *)(dst->off[4] + (u32)dst);
+        sp = (u32 *)(src->off[4] + (uptr)src);
+        dp = (u32 *)(dst->off[4] + (uptr)dst);
         for (i = 0; i < src->cnt[4]; i++, dp++) {
             if (*sp != 0) {
-                *dp = *sp + (u32)src;
+                *dp = *sp + DISC_ADDR(src);
             }
             sp++;
         }
     }
     if (src->cnt[5] != 0) {
-        sp = (u32 *)(src->off[5] + (u32)src);
-        dp = (u32 *)(dst->off[5] + (u32)dst);
+        sp = (u32 *)(src->off[5] + (uptr)src);
+        dp = (u32 *)(dst->off[5] + (uptr)dst);
         for (i = 0; i < src->cnt[5]; i++, dp++) {
             if (*sp != 0) {
-                *dp = *sp + (u32)src;
+                *dp = *sp + DISC_ADDR(src);
             }
             sp++;
         }
@@ -83,26 +84,26 @@ void op_oef2_set(void *a, void *b)
     if (src->cnt[6] != 0) {
         Oef2SoundCue *base;
         Oef2SoundCue *ep;
-        sp = (u32 *)(src->off[6] + (u32)src);
-        ep = (Oef2SoundCue *)(dst->off[6] + (u32)dst);
+        sp = (u32 *)(src->off[6] + (uptr)src);
+        ep = (Oef2SoundCue *)(dst->off[6] + (uptr)dst);
         for (i = 0; i < src->cnt[6]; i++, sp++, ep++) {
             if (*sp != 0) {
                 s32 bankOffset = ep->data.offset;
                 if (bankOffset <= 0xFFFFF) {
                     if (ep->type == OEF2_CUE_SEP) {
-                        u32 v = *sp + (u32)src;
+                        u32 v = *sp + DISC_ADDR(src);
                         s32 bankRef = ep->bankRef.encoded;
                         ep->data.address = v;
                         if (bankRef > 0) {
                             ep->bankRef.address = v + bankOffset;
                         }
                     } else {
-                        ep->data.address = *sp + (u32)src;
+                        ep->data.address = *sp + DISC_ADDR(src);
                     }
                 }
             }
         }
-        base = (Oef2SoundCue *)(dst->off[6] + (u32)dst);
+        base = (Oef2SoundCue *)(dst->off[6] + (uptr)dst);
         ep = base;
         for (i = 0; i < src->cnt[6]; i++, ep++) {
             if (ep->type == OEF2_CUE_SEP) {
@@ -115,20 +116,20 @@ void op_oef2_set(void *a, void *b)
         }
     }
     if (src->cnt[8] != 0) {
-        sp = (u32 *)(src->off[8] + (u32)src);
-        dp = (u32 *)(dst->off[8] + (u32)dst);
+        sp = (u32 *)(src->off[8] + (uptr)src);
+        dp = (u32 *)(dst->off[8] + (uptr)dst);
         for (i = 0; i < src->cnt[8]; i++, sp++, dp++) {
             if (*sp != 0) {
-                *dp = *sp + (u32)src;
+                *dp = *sp + DISC_ADDR(src);
             }
         }
     }
     if (src->cnt[9] != 0) {
-        sp = (u32 *)(src->off[9] + (u32)src);
-        dp = (u32 *)(dst->off[9] + (u32)dst);
+        sp = (u32 *)(src->off[9] + (uptr)src);
+        dp = (u32 *)(dst->off[9] + (uptr)dst);
         for (i = 0; i < src->cnt[9]; i++, dp++) {
             if (*sp != 0) {
-                *dp = *sp + (u32)src;
+                *dp = *sp + DISC_ADDR(src);
             }
             sp++;
         }
@@ -154,14 +155,14 @@ void *op_oef2_a_get(Oef2Hdr *base, int b, int c)
 
     switch (b) {
     case 2: {
-        Oef2Texture *p = (Oef2Texture *)(base->off[2] + (u32)base) + idx;
+        Oef2Texture *p = (Oef2Texture *)(base->off[2] + (uptr)base) + idx;
         if (p->size != 0) {
             return p;
         }
         return 0;
     }
     case 3: {
-        Oef2Clut *p = (Oef2Clut *)(base->off[3] + (u32)base) + idx;
+        Oef2Clut *p = (Oef2Clut *)(base->off[3] + (uptr)base) + idx;
         if (p->size16 != 0) {
             return p;
         }
@@ -170,7 +171,7 @@ void *op_oef2_a_get(Oef2Hdr *base, int b, int c)
     case 6: {
         Oef2SoundCue *p;
         off = 0xFFFFF;
-        p = (Oef2SoundCue *)(base->off[6] + (u32)base) + idx;
+        p = (Oef2SoundCue *)(base->off[6] + (uptr)base) + idx;
         if (p->data.offset <= (s32)off) {
             p = 0;
         }
@@ -179,7 +180,7 @@ void *op_oef2_a_get(Oef2Hdr *base, int b, int c)
     default: {
         off = b << 2;
         off = *(u32 *)((u8 *)base + off);
-        return ((void **)(off + (u32)base))[idx];
+        return DISC_PTR(void, ((u32 *)(off + (uptr)base))[idx]);
     }
     }
 }
@@ -190,19 +191,19 @@ u8 *op_oef2_category_a_get(Oef2Hdr *base, int kind)
 
     switch (kind) {
     case 2: {
-        Oef2Texture *p = (Oef2Texture *)(base->off[2] + (u32)base);
+        Oef2Texture *p = (Oef2Texture *)(base->off[2] + (uptr)base);
         for (i = 0; i < base->cnt[2]; i++, p++) {
             if (p->size != 0) {
-                return p->data;
+                return DISC_PTR(u8, p->data);
             }
         }
         break;
     }
     case 3: {
-        Oef2Clut *p = (Oef2Clut *)(base->off[3] + (u32)base);
+        Oef2Clut *p = (Oef2Clut *)(base->off[3] + (uptr)base);
         for (i = 0; i < base->cnt[3]; i++, p++) {
             if (p->size16 != 0) {
-                return p->data;
+                return DISC_PTR(u8, p->data);
             }
         }
         break;
@@ -256,15 +257,15 @@ s32 op_oef2_a_set(Oef2Hdr *base_, s32 kind_, s32 idx, void *val)
     }
     return ret;
 set: {
-    u32 ioff = idx * sizeof(void *);
+    u32 ioff = idx * sizeof(u32);
     s32 one;
     off = kind * sizeof(base->off[0]);
     p = (u8 *)base->off + off;
     __asm__("" :  : "r"(p));
-    p = (u8 *)(*(u32 *)p + (u32)base);
+    p = (u8 *)(*(u32 *)p + (uptr)base);
     one = 1;
     p += ioff;
-    *(void **)p = val;
+    *(u32 *)p = DISC_ADDR(val);
     return one;
 }
 }
@@ -315,7 +316,7 @@ void op_oef2_tex0_remap(Oef2Hdr *base, int a1, int a2, int a3, int a4)
 void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
 {
     Oef2Hdr *hdr = (Oef2Hdr *)((u8 *)new_base + new_base->off[15]);
-    s32 diff = (u32)new_base - (u32)old_base;
+    s32 diff = DISC_ADDR(new_base) - DISC_ADDR(old_base);
     s32 i;
     u32 *sp;
     Oef2Texture *e2;
@@ -325,7 +326,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         return;
     }
     if (hdr->cnt[1] != 0) {
-        sp = (u32 *)(new_base->off[1] + (u32)new_base);
+        sp = (u32 *)(new_base->off[1] + (uptr)new_base);
         for (i = 0; i < hdr->cnt[1]; i++, sp++) {
             if (*sp != 0) {
                 *sp += diff;
@@ -333,7 +334,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         }
     }
     if (hdr->cnt[2] != 0) {
-        sp = (u32 *)(new_base->off[2] + (u32)new_base);
+        sp = (u32 *)(new_base->off[2] + (uptr)new_base);
         e2 = (Oef2Texture *)sp;
         for (i = 0; i < hdr->cnt[2]; i++, e2++) {
             if (*sp++ != 0) {
@@ -342,7 +343,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         }
     }
     if (hdr->cnt[3] != 0) {
-        sp = (u32 *)(new_base->off[3] + (u32)new_base);
+        sp = (u32 *)(new_base->off[3] + (uptr)new_base);
         e3 = (Oef2Clut *)sp;
         for (i = 0; i < hdr->cnt[3]; i++, e3++) {
             if (*sp++ != 0) {
@@ -351,7 +352,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         }
     }
     if (hdr->cnt[4] != 0) {
-        sp = (u32 *)(new_base->off[4] + (u32)new_base);
+        sp = (u32 *)(new_base->off[4] + (uptr)new_base);
         for (i = 0; i < hdr->cnt[4]; i++, sp++) {
             if (*sp != 0) {
                 *sp += diff;
@@ -359,7 +360,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         }
     }
     if (hdr->cnt[5] != 0) {
-        sp = (u32 *)(new_base->off[5] + (u32)new_base);
+        sp = (u32 *)(new_base->off[5] + (uptr)new_base);
         for (i = 0; i < hdr->cnt[5]; i++, sp++) {
             if (*sp != 0) {
                 *sp += diff;
@@ -368,7 +369,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
     }
     if (hdr->cnt[6] != 0) {
         Oef2SoundCue *ep;
-        sp = (u32 *)(new_base->off[6] + (u32)new_base);
+        sp = (u32 *)(new_base->off[6] + (uptr)new_base);
         ep = (Oef2SoundCue *)sp;
         for (i = 0; i < hdr->cnt[6]; i++, sp++, ep++) {
             if (*sp != 0) {
@@ -385,7 +386,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         }
     }
     if (hdr->cnt[8] != 0) {
-        sp = (u32 *)(new_base->off[8] + (u32)new_base);
+        sp = (u32 *)(new_base->off[8] + (uptr)new_base);
         for (i = 0; i < hdr->cnt[8]; i++, sp++) {
             if (*sp != 0) {
                 *sp += diff;
@@ -393,7 +394,7 @@ void op_oef2_address_change(Oef2Hdr *old_base, Oef2Hdr *new_base)
         }
     }
     if (hdr->cnt[9] != 0) {
-        sp = (u32 *)(new_base->off[9] + (u32)new_base);
+        sp = (u32 *)(new_base->off[9] + (uptr)new_base);
         for (i = 0; i < hdr->cnt[9]; i++, sp++) {
             if (*sp != 0) {
                 *sp += diff;

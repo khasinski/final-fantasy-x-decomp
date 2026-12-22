@@ -42,7 +42,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *packet, u32 startCo
  * Entry zero holds the initial cursor. Each allocation pushes one address. */
 enum { OP_SCRATCH_DEPTH = 32 };
 typedef union OpScratchStack {
-    u32 address[OP_SCRATCH_DEPTH];
+    uptr address[OP_SCRATCH_DEPTH];
     u8 *cursor[OP_SCRATCH_DEPTH];
     float *samples[OP_SCRATCH_DEPTH];
 } OpScratchStack;

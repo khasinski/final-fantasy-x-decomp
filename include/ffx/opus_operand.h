@@ -8,6 +8,9 @@
 /* DEBT(CAST): the bytecode addresses aligned floats by byte displacement. */
 #define OPUS_FLOAT_AT(sub, byteOffset) ((float *)((u8 *)(sub) + (byteOffset)))
 
+/* The top bit of a stored task pc marks an instruction of the second pass. No valid pointer has this bit. */
+#define OPUS_PC_SECOND_PASS ((uptr)1 << (sizeof(uptr) * 8 - 1))
+
 /* Slot operands count bytes, including signed displacements from a8.
  * Halfword instructions require an aligned destination. */
 #define OPUS_BYTES_AT(sub, offset) ((u8 *)(sub) + (offset))

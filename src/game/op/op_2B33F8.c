@@ -6,6 +6,7 @@
 #define op_debug_file_size_get _hdr_op_debug_file_size_get
 #define op_dump_words _hdr_op_dump_words
 #include "common.h"
+#include "ffx/assert_funcs.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
 #include "ffx/op_trail.h"
@@ -275,12 +276,12 @@ void func_002EA328(int) __attribute__((noreturn));
 
 void *op_spr_alloc(s32 a) {
     s32 idx = g_OpScratchStackIdx;
-    s32 v6;
-    s32 v7;
+    sptr v6;
+    sptr v7;
     if (idx < OP_SCRATCH_DEPTH - 1) {
         v6 = g_OpScratchStack.address[idx];
         v7 = v6 + a;
-        if (v7 <= (s32)g_OpSprTailStack.address[g_OpSprTailTop]) {
+        if (v7 <= (sptr)g_OpSprTailStack.address[g_OpSprTailTop]) {
             idx++;
             g_OpScratchStackIdx = idx;
             g_OpScratchStack.address[idx] = v7;
@@ -293,14 +294,14 @@ void *op_spr_alloc(s32 a) {
     func_002EA328(1);
 }
 
-s32 op_spr_rev_alloc(s32 arg0) {
+sptr op_spr_rev_alloc(s32 arg0) {
     s32 idx = g_OpSprTailTop;
-    s32 v6;
-    s32 v4;
+    sptr v6;
+    sptr v4;
     if (idx < OP_SCRATCH_DEPTH - 1) {
         v6 = g_OpSprTailStack.address[idx];
         v4 = v6 - arg0;
-        if (v4 >= (s32)g_OpScratchStack.address[idx]) {
+        if (v4 >= (sptr)g_OpScratchStack.address[idx]) {
             idx++;
             g_OpSprTailTop = idx;
             g_OpSprTailStack.address[idx] = v6;
@@ -344,14 +345,14 @@ void op_spr_rev_free(s32 n) {
 }
 
 s32 op_spr_rev_check(s32 arg0) {
-    if (arg0 + (s32)&g_OpScratchStack > (s32)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
+    if (arg0 + (sptr)&g_OpScratchStack > (sptr)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
         return -1;
     }
     return 0;
 }
 
 s32 op_spr_check(s32 arg0) {
-    if ((s32)&g_OpSprTailStack - arg0 < (s32)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
+    if ((sptr)&g_OpSprTailStack - arg0 < (sptr)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
         return -1;
     }
     return 0;
@@ -378,7 +379,7 @@ int op_file_read(const char *path, void *buffer)
     if (g_OpRuntimeState.mirror == 0 || g_OpRuntimeState.mode15 == 0) {
         return 0;
     }
-    fd = sceOpen((int)path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         DebugPrintf(g_OpFileOpenErrFmt, path);
         func_002EA328(1);
@@ -394,7 +395,7 @@ int op_file_read(const char *path, void *buffer)
     FlushCache(0);
     return size;
 }
-int op_debug_file_size_get(int a)
+int op_debug_file_size_get(const char *a)
 {
     u8 unused[0x400];
     int fd;
@@ -565,7 +566,7 @@ int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter)
 {
-    register u32 r2_2_1 __asm__("$2");
+    register uptr r2_2_1 __asm__("$2");
     register u32 r2_3_1 __asm__("$3");
     register u32 r2_4_1 __asm__("$4");
     const u_long128 *point = (const u_long128 *)position;
@@ -633,7 +634,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
             remaining = 1;
             more = remaining < length;
             offset = slot * sizeof(OpFifoPoint);
-            r2_2_1 = (u32)(points + offset);
+            r2_2_1 = (uptr)(points + offset);
             __asm__("" :  : "r"(slot), "r"(r2_2_1)); /* DEBT(ORDER): Keep slot live here before the update of offset. */
             ((OpFifoPoint *)r2_2_1)->point.distance.bits = 0;
             if (more) {
