@@ -105,29 +105,7 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
         sceVu0CopyVector(&w->basis.rows[3], &w->transform[3]);
     } else {
         Vec4 *basis = w->basis.rows;
-        __asm__ volatile("lqc2     $vf18, 0(%0)\n"
-                         "vmul.xy  $vf26, $vf18, $vf18\n"
-                         "vaddy.x  $vf26, $vf26, $vf26y\n"
-                         "vsqrt    Q, $vf26x\n"
-                         "vsub.zw  $vf22, $vf0, $vf0\n"
-                         "vsub.w   $vf21, $vf0, $vf0\n"
-                         "vsub.xyw $vf20, $vf0, $vf0\n"
-                         "vaddw.z  $vf20, $vf0, $vf0w\n"
-                         "sqc2     $vf20, 0x20(%1)\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf26, $vf0, Q\n"
-                         "vdiv     Q, $vf0w, $vf26x\n"
-                         "lqc2     $vf17, 0(%2)\n"
-                         "sqc2     $vf17, 0x30(%1)\n"
-                         "vwaitq\n"
-                         "vmulq.xy $vf22, $vf18, Q\n"
-                         "sqc2     $vf22, 0(%1)\n"
-                         "vopmula.xyz ACC, $vf22, $vf20\n"
-                         "vopmsub.xyz $vf21, $vf20, $vf22\n"
-                         "sqc2     $vf21, 0x10(%1)"
-                         :
-                         : "r"(&delta), "r"(basis), "r"(&w->transform[3])
-                         : "memory");
+        vu0_ribbon_basis(&delta, basis, &w->transform[3]);
     }
 
     if (w->directional != 0) {

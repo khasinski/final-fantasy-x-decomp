@@ -38,19 +38,7 @@ void pppMatrixParentLoc(ScriptWork *base, ParentTransformKey *key) {
     if (key->classIndex != SCRIPT_CLASS_NONE) {
         v = &base->position.vector;
         m = base->user->m10;
-        __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                         "lqc2     $vf28, 0(%1)\n"
-                         "lqc2     $vf29, 0x10(%1)\n"
-                         "lqc2     $vf30, 0x20(%1)\n"
-                         "lqc2     $vf31, 0x30(%1)\n"
-                         "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                         "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                         "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                         "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                         "sqc2     $vf26, 0(%0)"
-                         :
-                         : "r"(v), "r"(m)
-                         : "memory");
+        VU0_ABM_APPLY_POINT(v, m, v);
     }
 }
 
