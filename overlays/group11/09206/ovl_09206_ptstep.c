@@ -2,9 +2,9 @@
 
 /* Screen depth ramp dispatch (family F9, TU rank 370, file09206). */
 
-void func_01B0A7D0(P9Ramp *r, float *out);
+void func_01B0A7D0(EffectRamp *r, float *out);
 
-void func_01B0A7A8(P9Ramp *r, float *out)
+void func_01B0A7A8(EffectRamp *r, float *out)
 {
     switch (r->type) {
     case 0:

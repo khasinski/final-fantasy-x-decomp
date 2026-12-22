@@ -4,7 +4,7 @@ extern s32 D_01B00C78[];
 
 extern void func_01B06F08(P8PObj *);
 
-void func_01B04870(P9Vm *arg0) {
+void func_01B04870(EffectScript *arg0) {
     Scene9688 *work = D_01B0DCA8;
     DirectGroup *sub = &work->subB;
     s32 idx;

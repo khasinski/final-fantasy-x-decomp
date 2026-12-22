@@ -6,7 +6,7 @@
 extern u8 D_01B0B8E0[];
 
 void func_01B05458(ShapePlayer *, ShapeAnimation *);
-void func_01B05638(AnimatedTrail *, ShapeAnimation *, P9Vec *);
+void func_01B05638(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 BounceParticle *func_01B05B50(void);
 void func_01B060C0(Flight *, float);
 

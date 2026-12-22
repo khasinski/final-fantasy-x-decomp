@@ -1,11 +1,11 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "vu0.h"
 
-P9Track *func_01B0A0D0(P9Camera *a0, s32 a1);
+EffectTrack *func_01B0A0D0(EffectCamera *a0, s32 a1);
 
-void func_01B09C10(P9Camera *a0, s32 a1, void *a2, void *a3, s32 t0)
+void func_01B09C10(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {
-    P9Track *p = func_01B0A0D0(a0, a1);
+    EffectTrack *p = func_01B0A0D0(a0, a1);
 
     MMI_COPY_VEC_A3(&p->from, a2);
     MMI_COPY_VEC_A3(&p->to, a3);
@@ -16,9 +16,9 @@ void func_01B09C10(P9Camera *a0, s32 a1, void *a2, void *a3, s32 t0)
     p->step = 1.0f / (float)t0;
 }
 
-void func_01B09C98(P9Camera *a0, s32 a1, void *a2, void *a3, s32 t0)
+void func_01B09C98(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {
-    P9Track *p = func_01B0A0D0(a0, a1);
+    EffectTrack *p = func_01B0A0D0(a0, a1);
     float z;
 
     MMI_COPY_VEC_A3(&p->from, a2);

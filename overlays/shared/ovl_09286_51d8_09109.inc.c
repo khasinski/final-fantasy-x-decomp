@@ -1,16 +1,16 @@
 /* One function shared by containers 09109, 09286, 09437: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
+void SHARED_FN(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
 {
-    P9Vec mat0[4];
-    P9Vec mat1[4];
-    P9Vec mat2[4];
-    P9Vec p0;
-    P9Vec diff;
-    P9Vec interp;
+    EffectVec mat0[4];
+    EffectVec mat1[4];
+    EffectVec mat2[4];
+    EffectVec p0;
+    EffectVec diff;
+    EffectVec interp;
     ShapeDrawParams *draw;
     int remain;
-    P9Vec *m1 = mat1;
-    P9Vec *m2 = mat2;
+    EffectVec *m1 = mat1;
+    EffectVec *m2 = mat2;
     int i;
     int idx;
     float acc;
@@ -30,7 +30,7 @@ void SHARED_FN(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
         }
     }
     {
-        P9Vec *dst = ShapeTrailSample(tr, tr->head);
+        EffectVec *dst = ShapeTrailSample(tr, tr->head);
         MMI_COPY_VEC_A3(dst, curPos);
     }
 

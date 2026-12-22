@@ -7,7 +7,7 @@ static inline void copy_vec(void *dst, void *src) {
 }
 
 void func_01B01BB0(P8Task *arg0) {
-    P9Vec mat[4];
+    EffectVec mat[4];
     float pos[4];
     TrailGroup *blk = &D_01B0B398->group;
     SeededTrail *trail;

@@ -2,7 +2,7 @@
  * Shared across 5 open containers: 9438, 9439, 9440, 9441, 9494
  * .text: 3 functions (404 bytes)
  */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "externs.h"
@@ -25,7 +25,7 @@ void func_01B01450(void)
     D_01B081A8 = op_func_after_ot3d_set(func_01B00FF8, 0, 0, 0);
 }
 
-void func_01B014A0(P9Vm *a0)
+void func_01B014A0(EffectScript *a0)
 {
     int ch = func_01B01ED0(-1);
 
@@ -45,7 +45,7 @@ void func_01B014A0(P9Vm *a0)
     case 2:
         if (++D_01B081AC >= 10) {
             D_01B081B0 = 3;
-            a0->state = P9_RUNNING;
+            a0->state = EFFECT_SCRIPT_RUNNING;
         }
         break;
     }

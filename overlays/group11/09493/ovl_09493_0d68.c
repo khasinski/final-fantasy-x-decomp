@@ -1,14 +1,14 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 
 extern u8 D_01B00040[];
-extern P9Word D_01B007A8[];
+extern EffectScriptWord D_01B007A8[];
 extern void D_01B00E68(P8Task *);
 extern void D_01B00F18(P8Task *);
 extern P8PppMgr D_01B08D60;
 extern void *D_01B08DA0;
 extern void *D_01B08DA4;
-extern P9Vm D_01B08DA8;
+extern EffectScript D_01B08DA8;
 extern void *D_01B08E28;
 extern void *D_01B08E2C;
 extern u8 D_01B0F3A0[];
@@ -19,7 +19,7 @@ extern void func_01B04528(int);
 extern P8Task *func_01B04CB8(P8TaskFn);
 extern void func_01B04E80(P8Task *);
 extern void func_01B04F40(void *, void *, void *, int);
-extern void func_01B085A8(P9Vm *, P9Word *);
+extern void func_01B085A8(EffectScript *, EffectScriptWord *);
 
 #define SHARED_FN ovl_09493_0d68
 #define SHARED_S1 D_01BD8DC0

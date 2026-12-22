@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "common.h"
 
 #include "ovl_resident.h"
@@ -8,7 +8,7 @@
 extern Ovl09474Work_20f0 *D_01B08A90;
 
 extern void func_01B06158(int);
-extern P9Camera *func_01B06488(int);
+extern EffectCamera *func_01B06488(int);
 
 #define SHARED_FN ovl_09644_1408
 #define SHARED_S1 D_01B08A90

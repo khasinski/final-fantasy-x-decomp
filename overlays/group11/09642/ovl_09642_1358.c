@@ -1,4 +1,4 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "scene.h"
 
 #include "vector_ops.h"
@@ -6,12 +6,12 @@
 extern Scene9642 *D_01B09148;
 
 extern void func_01B06430(int);
-extern P9Camera *func_01B06760(int);
+extern EffectCamera *func_01B06760(int);
 
 void func_01B01358(void)
 {
     Scene9642 *w = D_01B09148;
-    P9Camera *o;
+    EffectCamera *o;
 
     func_01B06430(0);
     o = func_01B06760(0);

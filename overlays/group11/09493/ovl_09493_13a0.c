@@ -1,5 +1,5 @@
 #include "vu0.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 typedef struct {
@@ -23,7 +23,7 @@ extern void func_01B03EE8(int, void *, void *);
 extern float func_01B05B90(float, float, float, float, float, float);
 extern float func_01B06020(float, float);
 
-void ovl_09493_13a0(P9Vm *arg)
+void ovl_09493_13a0(EffectScript *arg)
 {
     Ovl09493Work_13a0 *s2 = D_01B08E28;
     float t;
@@ -51,6 +51,6 @@ void ovl_09493_13a0(P9Vm *arg)
     }
     if (s2->w5720 <= 0) {
         MMI_COPY_VEC_A3(s2->fF60, s2->fFA0);
-        arg->state = P9_RUNNING;
+        arg->state = EFFECT_SCRIPT_RUNNING;
     }
 }

@@ -1,6 +1,6 @@
 /* Shared 09427-cluster script ops 6540..674c (524 B span / 500 B code, 10 funcs). */
 
-#include "p9_vm.h"
+#include "effect_script.h"
 
 extern void fn_op_1aa8(int);
 extern void fn_op_1d38(int);
@@ -12,37 +12,37 @@ extern void fn_op_31e0(int, int, int);
 extern void fn_op_1ee0(int);
 extern void fn_op_1e80(void);
 
-P9Word *ovl_09427_6540(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_6540(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_1aa8(pc->signedHalf[1]);
     return pc + 1;
 }
 
-P9Word *ovl_09427_6570(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_6570(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_1d38(pc[1].number);
     return pc + 2;
 }
 
-P9Word *ovl_09427_65a0(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_65a0(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_5098(fn_get_obj(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
     return pc + 6;
 }
 
-P9Word *ovl_09427_65e8(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_65e8(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_51c8(fn_get_obj(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
     return pc + 6;
 }
 
-P9Word *ovl_09427_6630(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_6630(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_2d80(pc[1].number);
     return pc + 2;
 }
 
-P9Word *ovl_09427_6660(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_6660(EffectScript *ctx, EffectScriptWord *pc)
 {
     if (pc[1].predicate() == 1) {
         return pc[2].address;
@@ -50,29 +50,29 @@ P9Word *ovl_09427_6660(P9Vm *ctx, P9Word *pc)
     return pc + 3;
 }
 
-P9Word *ovl_09427_66a0(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_66a0(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_31e0(pc[1].number, pc->signedHalf[1], pc[2].number);
     return pc + 3;
 }
 
-P9Word *ovl_09427_66d8(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_66d8(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_1ee0(pc[1].number);
     return pc + 2;
 }
 
-P9Word *ovl_09427_6708(P9Vm *ctx, P9Word *pc)
+EffectScriptWord *ovl_09427_6708(EffectScript *ctx, EffectScriptWord *pc)
 {
     fn_op_1e80();
     return pc + 1;
 }
 
-void ovl_09427_6730(P9Vm *ctx, P9Word *pc)
+void ovl_09427_6730(EffectScript *ctx, EffectScriptWord *pc)
 {
     ctx->pc = pc;
     ctx->onTick = 0;
     ctx->loop_sp = 0;
     ctx->call_sp = 0;
-    ctx->state = P9_RUNNING;
+    ctx->state = EFFECT_SCRIPT_RUNNING;
 }

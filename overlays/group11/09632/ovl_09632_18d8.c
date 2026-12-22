@@ -1,14 +1,14 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "ffx/oef2.h"
 #include "p8_types.h"
 
 extern u8 D_01BFBCC0[];
 extern Oef2Hdr D_01B0EDE0;
 extern u8 D_01B00040[];
-extern P9Vm D_01B095A0;
-extern P9Word D_01B00810[];
-extern P9Vm D_01B09600;
-extern P9Word D_01B009C0[];
+extern EffectScript D_01B095A0;
+extern EffectScriptWord D_01B00810[];
+extern EffectScript D_01B09600;
+extern EffectScriptWord D_01B009C0[];
 extern void D_01B01A20(P8Task *);
 extern void D_01B01AF0(P8Task *);
 extern P8PppMgr D_01B09558;
@@ -21,7 +21,7 @@ extern s32 D_01B096A8;
 extern void func_01B05258(void *, void *, void *, int);
 extern void func_01B01B58(void);
 extern void func_01B01C50(void);
-extern void func_01B088C0(P9Vm *, P9Word *);
+extern void func_01B088C0(EffectScript *, EffectScriptWord *);
 extern void func_01B04840(int);
 extern void func_01B09470(void *, int);
 extern P8Task *func_01B04FD0(P8TaskFn);

@@ -1,9 +1,9 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 
 void func_01B066E0(s32 a, float x, float y, float z, u32 b);
 void func_01B06740(s32 a, float x, u32 b);
 
-P9Word *func_01B0AF40(P9Vm *vm, P9Word *pc)
+EffectScriptWord *func_01B0AF40(EffectScript *vm, EffectScriptWord *pc)
 {
     func_01B066E0(
         pc->signedHalf[1],
@@ -14,7 +14,7 @@ P9Word *func_01B0AF40(P9Vm *vm, P9Word *pc)
     return pc + 5;
 }
 
-P9Word *func_01B0AFA0(P9Vm *vm, P9Word *pc)
+EffectScriptWord *func_01B0AFA0(EffectScript *vm, EffectScriptWord *pc)
 {
     func_01B06740(
         pc->signedHalf[1],

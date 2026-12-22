@@ -1,9 +1,9 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "scene.h"
 
-extern P9Vm D_01B09328;
+extern EffectScript D_01B09328;
 
-int func_01B08B48(P9Vm *);
+int func_01B08B48(EffectScript *);
 int Sg_GetPause(void);
 int func_01B04DC8(P8Motion *a0);
 void func_01B01A80(void);

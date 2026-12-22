@@ -1,19 +1,19 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "ffx/oef2.h"
 #include "scene.h"
 
 extern u8 D_01B00040[];
-extern P9Word D_01B005B0[];
+extern EffectScriptWord D_01B005B0[];
 extern void *D_01B09320;
 extern void *D_01B09324;
-extern P9Vm D_01B09328;
+extern EffectScript D_01B09328;
 extern void *D_01B093AC;
 extern Oef2Hdr D_01B10250;
 extern u8 D_01C01380[];
 
 void func_01B05B70(void *, void *, void *, int);
 void func_01B01958(void);
-void func_01B08B28(P9Vm *, P9Word *);
+void func_01B08B28(EffectScript *, EffectScriptWord *);
 void func_01B05158(int);
 
 #define SHARED_FN func_01B01750

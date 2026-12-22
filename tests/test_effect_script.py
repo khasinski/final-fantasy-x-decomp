@@ -1,4 +1,4 @@
-"""tools/p9vm.py: the text format, and the original scripts and interpreters.
+"""tools/effect_script.py: the text format, and the original scripts and interpreters.
 
 The Original* tests need build/overlay-audit and are skipped without it.
 """
@@ -11,8 +11,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
-import p9vm  # noqa: E402
-from p9vm import BASE, LENGTHS, NAMES, OPS, P9Error  # noqa: E402
+import effect_script  # noqa: E402
+from effect_script import BASE, LENGTHS, NAMES, OPS, EffectScriptError  # noqa: E402
 
 M32 = 0xFFFFFFFF
 
@@ -57,35 +57,35 @@ class FormatTests(unittest.TestCase):
                 # An unused argument must survive as well.
                 for arg in (0, 1, 0x7FFF, 0x8000, 0xFFFF):
                     raw = struct.pack(f"<{LENGTHS[op]}I", op | arg << 16, *[fill] * len(kinds))
-                    text = f".org 0x01b00100\n{p9vm.format_instruction(op, arg, [fill] * len(kinds))}\n"
-                    self.assertEqual(p9vm.assemble(text), [(0x01B00100, raw)], text)
+                    text = f".org 0x01b00100\n{effect_script.format_instruction(op, arg, [fill] * len(kinds))}\n"
+                    self.assertEqual(effect_script.assemble(text), [(0x01B00100, raw)], text)
 
     def test_labels_and_blocks(self):
-        data = image(p9vm.assemble(CONTROL))
-        text = p9vm.disassemble(data, [0x01B00100])
+        data = image(effect_script.assemble(CONTROL))
+        text = effect_script.disassemble(data, [0x01B00100])
         self.assertIn("L_01B00200:", text)
-        self.assertEqual(p9vm.assemble(text), p9vm.assemble(CONTROL))
+        self.assertEqual(effect_script.assemble(text), effect_script.assemble(CONTROL))
 
     def test_rejects_bad_source(self):
         for line in ("NOPE", "WAIT", "WAIT 65536", "WAIT -1", "WAIT 1, 2", "GOTO nowhere",
                      "TARGET_ALPHA 0, 0.0001, 0", "TARGET_ALPHA 0, 524288.0, 0", "TARGET_ALPHA 0, nan, 0",
                      "TARGET_VISIBLE 32768, 0", "TEX_CUE 0x01b00000, 1", "a:\na:", ".org 0x01b00102",
                      ".org 0x01b00100\nWAIT 1"):
-            with self.subTest(line), self.assertRaises(P9Error):
-                p9vm.assemble(".org 0x01b00100\nSTOP\n" + line)
-        with self.assertRaises(P9Error):
-            p9vm.assemble("STOP")
+            with self.subTest(line), self.assertRaises(EffectScriptError):
+                effect_script.assemble(".org 0x01b00100\nSTOP\n" + line)
+        with self.assertRaises(EffectScriptError):
+            effect_script.assemble("STOP")
 
     def test_rejects_bad_images(self):
         for raw in ((53,), (0, 0xFFFF)):  # an invalid opcode, also after a valid one
-            with self.assertRaises(P9Error):
-                p9vm.walk(image([(BASE, struct.pack(f"<{len(raw)}I", *raw))]), [BASE])
-        with self.assertRaises(P9Error):  # operand past the end
-            p9vm.walk(struct.pack("<I", NAMES["GOTO"]), [BASE])
+            with self.assertRaises(EffectScriptError):
+                effect_script.walk(image([(BASE, struct.pack(f"<{len(raw)}I", *raw))]), [BASE])
+        with self.assertRaises(EffectScriptError):  # operand past the end
+            effect_script.walk(struct.pack("<I", NAMES["GOTO"]), [BASE])
         # A jump into the operand of another instruction.
         overlap = image([(BASE, struct.pack("<4I", NAMES["GOTO_IF_NATIVE"], NAMES["STOP"], BASE + 4, NAMES["STOP"]))])
-        with self.assertRaises(P9Error):
-            p9vm.walk(overlap, [BASE])
+        with self.assertRaises(EffectScriptError):
+            effect_script.walk(overlap, [BASE])
 
     def test_lengths_and_names_match_the_header(self):
         self.assertEqual(len(OPS), 53)
@@ -97,8 +97,8 @@ class FormatTests(unittest.TestCase):
 
 class TraceTests(unittest.TestCase):
     def steps(self, frames=None, native=lambda a: 0):
-        data = image(p9vm.assemble(CONTROL))
-        return [(t, OPS[op][0]) for t, _, op, _, _ in p9vm.trace(data, 0x01B00100, frames, native)]
+        data = image(effect_script.assemble(CONTROL))
+        return [(t, OPS[op][0]) for t, _, op, _, _ in effect_script.trace(data, 0x01B00100, frames, native)]
 
     def test_control_flow(self):
         steps = self.steps()
@@ -113,8 +113,8 @@ class TraceTests(unittest.TestCase):
 
     def test_waits_without_an_end(self):
         for count in ("0", "FOREVER"):
-            data = image(p9vm.assemble(f".org 0x01b00000\nWAIT {count}\nSTOP"))
-            self.assertEqual(len(list(p9vm.trace(data, BASE))), 1)
+            data = image(effect_script.assemble(f".org 0x01b00000\nWAIT {count}\nSTOP"))
+            self.assertEqual(len(list(effect_script.trace(data, BASE))), 1)
 
 
 class Ee:
@@ -170,8 +170,8 @@ class Ee:
     def execute(self, w, at, delay):
         r = self.r
         op, rs, rt, rd, fn = w >> 26, w >> 21 & 31, w >> 16 & 31, w >> 11 & 31, w & 63
-        imm = p9vm.signed(w & 0xFFFF, 16)
-        s32 = lambda v: p9vm.signed(v & M32, 32)
+        imm = effect_script.signed(w & 0xFFFF, 16)
+        s32 = lambda v: effect_script.signed(v & M32, 32)
         nxt, dest, value = delay + 4, 0, 0
         branch = at + 4 + imm * 4
         if op == 0 and fn in (8, 9):
@@ -219,14 +219,14 @@ class Ee:
 
 def audit():
     found = {}
-    for path in sorted(p9vm.AUDIT.glob("overlay-group11-file*.bin")):
+    for path in sorted(effect_script.AUDIT.glob("overlay-group11-file*.bin")):
         cid = int(path.stem[-5:])
-        if p9vm.handlers(p9vm.load(cid)):
-            found[cid] = p9vm.inspect(cid)
+        if effect_script.handlers(effect_script.load(cid)):
+            found[cid] = effect_script.inspect(cid)
     return found
 
 
-@unittest.skipUnless((p9vm.AUDIT / "overlay-group11-file09209.bin").is_file(), "needs build/overlay-audit")
+@unittest.skipUnless((effect_script.AUDIT / "overlay-group11-file09209.bin").is_file(), "needs build/overlay-audit")
 class OriginalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -252,40 +252,40 @@ class OriginalTests(unittest.TestCase):
 
     def test_round_trip(self):
         for cid, vm in self.vms.items():
-            blocks = p9vm.assemble(p9vm.disassemble(vm["data"], vm["entries"]))
-            self.assertEqual(p9vm.mismatches(blocks, vm["data"]), [], cid)
+            blocks = effect_script.assemble(effect_script.disassemble(vm["data"], vm["entries"]))
+            self.assertEqual(effect_script.mismatches(blocks, vm["data"]), [], cid)
             covered = {a for start, code in blocks for a in range(start, start + len(code), 4)}
-            walked = p9vm.walk(vm["data"], vm["entries"])
+            walked = effect_script.walk(vm["data"], vm["entries"])
             self.assertEqual(covered, {a + 4 * i for a, ins in walked.items() for i in range(LENGTHS[ins[0]])}, cid)
 
     def test_a_changed_word_is_reported(self):
         vm = self.vms[9209]
-        text = p9vm.disassemble(vm["data"], [0x01B00740])
+        text = effect_script.disassemble(vm["data"], [0x01B00740])
         changed = text.replace("WAIT                   55", "WAIT                   56")
         self.assertNotEqual(text, changed)
-        self.assertEqual(p9vm.mismatches(p9vm.assemble(changed), vm["data"]), [0x01B00740])
+        self.assertEqual(effect_script.mismatches(effect_script.assemble(changed), vm["data"]), [0x01B00740])
 
     def test_09209(self):
         vm = self.vms[9209]
         self.assertEqual(vm["entries"], [0x01B00740, 0x01B00A90])
         for entry, count in zip(vm["entries"], (37, 73)):
-            steps = list(p9vm.trace(vm["data"], entry))
+            steps = list(effect_script.trace(vm["data"], entry))
             self.assertEqual(len(steps), count)
             self.assertEqual((steps[-1][0], steps[-1][2]), (741, NAMES["STOP"]))
-        ticks = [(t, w[0]) for t, _, op, _, w in p9vm.trace(vm["data"], 0x01B00740) if op == NAMES["ON_TICK"]]
+        ticks = [(t, w[0]) for t, _, op, _, w in effect_script.trace(vm["data"], 0x01B00740) if op == NAMES["ON_TICK"]]
         self.assertEqual(ticks, [(397, 0x01B038B8), (562, 0)])
 
     def test_scripts_on_the_original_interpreters(self):
         """Each image runs its own scripts on its own loop, with frames available."""
         for cid, vm in self.vms.items():
             for entry in vm["entries"]:
-                model = [(t, a, op) for t, a, op, _, _ in p9vm.trace(vm["data"], entry)]
+                model = [(t, a, op) for t, a, op, _, _ in effect_script.trace(vm["data"], entry)]
                 ee = Ee(vm, entry, itertools.repeat(1), lambda a: 0).run()
                 self.assertEqual(ee, model, (cid, hex(entry)))
 
     def test_control_flow_on_both_interpreters(self):
         """The scripts above never loop or call, so run a test script as well."""
-        blocks = p9vm.assemble(CONTROL)
+        blocks = effect_script.assemble(CONTROL)
         for cid, pattern in itertools.product((9206, 9490), ((1,), (0, 1), (1, 1, 0), (2, 0, 0))):
             vm = self.vms[cid]
             data = bytearray(vm["data"])
@@ -294,7 +294,7 @@ class OriginalTests(unittest.TestCase):
             for answer in (0, 1):
                 frames = itertools.cycle(pattern) if vm["variant"] == "gated" else None
                 model = [(t, a, op) for t, a, op, _, _ in
-                         p9vm.trace(bytes(data), 0x01B00100, frames, lambda a: answer)]
+                         effect_script.trace(bytes(data), 0x01B00100, frames, lambda a: answer)]
                 ee = Ee(vm, 0x01B00100, itertools.cycle(pattern), lambda a: answer, data).run()
                 self.assertEqual(ee, model, (cid, pattern, answer))
 

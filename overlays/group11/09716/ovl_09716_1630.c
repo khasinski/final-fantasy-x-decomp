@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "externs.h"
 
@@ -16,12 +16,12 @@ typedef struct {
 } Obj9716;
 
 extern int D_01B07E4C;
-extern P9Vm D_01B07E50;
+extern EffectScript D_01B07E50;
 extern P8Motion D_01B07EB0;
 extern int D_01B07EC4;
 extern Obj9716 *D_01B07ED0;
 
-extern int func_01B07AB0(P9Vm *);
+extern int func_01B07AB0(EffectScript *);
 extern int func_01B03D30(P8Motion *);
 extern int func_01B04C90(void *, int);
 extern void func_01B01778(void);

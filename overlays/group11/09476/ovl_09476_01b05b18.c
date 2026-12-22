@@ -26,7 +26,7 @@ void func_01B05B18(float *work, float (*pts)[4], float *t, float *bx, float *by,
     func_01B05DC0(pts, t, bz, work, work + n, 2, n);
 }
 
-void func_01B05CF0(P9Vec *out, P9Vec *pts, float *t, float *bx, float *by, float *bz, int n, float u)
+void func_01B05CF0(EffectVec *out, EffectVec *pts, float *t, float *bx, float *by, float *bz, int n, float u)
 {
     out->x = func_01B05F80(u, (float (*)[4])pts, t, bx, 0, n);
     out->y = func_01B05F80(u, (float (*)[4])pts, t, by, 1, n);

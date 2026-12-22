@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Disassemble, assemble and trace the scripts of the 53-opcode battle-effect VM.
 
-"P9" is a project label. 80 PAL overlays of disc group 0x11 contain this VM.
-See docs/P9_VM.md for the text format and the opcode table.
+"Effect script" is a project label (formerly "P9"). 80 PAL overlays of disc group 0x11 contain this VM.
+See docs/EFFECT_SCRIPT.md for the text format and the opcode table.
 
-    python3 -P tools/p9vm.py dis 9209 [--entry 0x01B00740]
-    python3 -P tools/p9vm.py asm script.s [--compare 9209] [--out-dir DIR]
-    python3 -P tools/p9vm.py trace 9209 [--entry ADDR]
-    python3 -P tools/p9vm.py check [CONTAINER ...]
+    python3 -P tools/effect_script.py dis 9209 [--entry 0x01B00740]
+    python3 -P tools/effect_script.py asm script.s [--compare 9209] [--out-dir DIR]
+    python3 -P tools/effect_script.py trace 9209 [--entry ADDR]
+    python3 -P tools/effect_script.py check [CONTAINER ...]
 
 Only `dis`, `trace`, `check` and `--compare` read build/overlay-audit
 (see overlays/README.md).
@@ -91,14 +91,14 @@ GOTO_IF_NATIVE = NAMES["GOTO_IF_NATIVE"]
 NO_FALLTHROUGH = {GOTO, GOTO_REG, RETURN, STOP}
 
 
-class P9Error(ValueError):
+class EffectScriptError(ValueError):
     pass
 
 
 def u32(data, addr):
     off = addr - BASE
     if addr % 4 or not 0 <= off <= len(data) - 4:
-        raise P9Error(f"{addr:#010x} is outside the image or unaligned")
+        raise EffectScriptError(f"{addr:#010x} is outside the image or unaligned")
     return struct.unpack_from("<I", data, off)[0]
 
 
@@ -107,7 +107,7 @@ def fetch(data, addr):
     head = u32(data, addr)
     op = head & 0xFFFF
     if op >= len(OPS):
-        raise P9Error(f"{addr:#010x}: invalid opcode {op}")
+        raise EffectScriptError(f"{addr:#010x}: invalid opcode {op}")
     return op, head >> 16, [u32(data, addr + 4 * i) for i in range(1, LENGTHS[op])]
 
 
@@ -139,7 +139,7 @@ def walk(data, entries):
     end = 0
     for addr in sorted(code):
         if addr < end:
-            raise P9Error(f"{addr:#010x} is inside the previous instruction")
+            raise EffectScriptError(f"{addr:#010x} is inside the previous instruction")
         end = addr + 4 * LENGTHS[code[addr][0]]
     return code
 
@@ -193,9 +193,9 @@ def number(text, low, high):
     try:
         value = int(text, 0)
     except ValueError:
-        raise P9Error(f"bad number or unknown label {text!r}") from None
+        raise EffectScriptError(f"bad number or unknown label {text!r}") from None
     if not low <= value <= high:
-        raise P9Error(f"{text} is out of range")
+        raise EffectScriptError(f"{text} is out of range")
     return value
 
 
@@ -206,16 +206,16 @@ def encode(kind, text, bits, labels):
         try:
             value = float(text) * 4096
         except ValueError:
-            raise P9Error(f"bad number {text!r}") from None
+            raise EffectScriptError(f"bad number {text!r}") from None
         if value != value or not -(1 << 31) <= value < 1 << 31:
-            raise P9Error(f"{text} is out of range")
+            raise EffectScriptError(f"{text} is out of range")
         if value != int(value):
-            raise P9Error(f"{text} is not a multiple of 1/4096")
+            raise EffectScriptError(f"{text} is not a multiple of 1/4096")
         return int(value) & 0xFFFFFFFF
     if kind == "h":
         low, sep, high = text.partition(":")
         if not sep:
-            raise P9Error(f"expected low:high, got {text!r}")
+            raise EffectScriptError(f"expected low:high, got {text!r}")
         return number(low, 0, 0xFFFF) | number(high, 0, 0xFFFF) << 16
     mask = (1 << bits) - 1
     if kind == "s":
@@ -234,24 +234,24 @@ def assemble(text):
             if line.startswith(".org"):
                 addr = number(line[4:].strip(), 0, 0xFFFFFFFC)
                 if addr % 4:
-                    raise P9Error("unaligned .org")
+                    raise EffectScriptError("unaligned .org")
                 lines.append((num, addr, None, None))
                 continue
             if addr is None:
-                raise P9Error("missing .org")
+                raise EffectScriptError("missing .org")
             match = re.fullmatch(r"([A-Za-z_]\w*):", line)
             if match:
                 if match[1] in labels:
-                    raise P9Error(f"duplicate label {match[1]}")
+                    raise EffectScriptError(f"duplicate label {match[1]}")
                 labels[match[1]] = addr
                 continue
             name, _, rest = line.partition(" ")
             if name not in NAMES:
-                raise P9Error(f"unknown instruction {name}")
+                raise EffectScriptError(f"unknown instruction {name}")
             lines.append((num, addr, NAMES[name], [f.strip() for f in rest.split(",")] if rest.strip() else []))
             addr += 4 * LENGTHS[NAMES[name]]
-        except P9Error as e:
-            raise P9Error(f"line {num}: {e}") from None
+        except EffectScriptError as e:
+            raise EffectScriptError(f"line {num}: {e}") from None
 
     blocks = []
     for num, addr, op, fields in lines:
@@ -263,22 +263,22 @@ def assemble(text):
             arg = 0
             if head != "-":
                 if not fields:
-                    raise P9Error("missing operands")
+                    raise EffectScriptError("missing operands")
                 first = fields.pop(0)
                 arg = FOREVER if op in (WAIT, LOOP) and first == "FOREVER" else encode(head, first, 16, labels)
             elif fields and fields[-1].startswith("unused="):
                 arg = number(fields.pop()[7:], 0, 0xFFFF)
             if len(fields) != len(kinds):
-                raise P9Error(f"expected {len(kinds)} operand words, got {len(fields)}")
+                raise EffectScriptError(f"expected {len(kinds)} operand words, got {len(fields)}")
             words = [encode(k, f, 32, labels) for k, f in zip(kinds, fields)]
-        except P9Error as e:
-            raise P9Error(f"line {num}: {e}") from None
+        except EffectScriptError as e:
+            raise EffectScriptError(f"line {num}: {e}") from None
         blocks[-1][1].extend(struct.pack(f"<{1 + len(words)}I", op | arg << 16, *words))
 
     blocks = sorted((a, bytes(b)) for a, b in blocks if b)
     for (a, b), (after, _) in zip(blocks, blocks[1:]):
         if a + len(b) > after:
-            raise P9Error(f"block {a:#010x} overlaps {after:#010x}")
+            raise EffectScriptError(f"block {a:#010x} overlaps {after:#010x}")
     return blocks
 
 
@@ -308,7 +308,7 @@ def trace(data, entry, frames=None, native=lambda addr: 0, limit=100000):
         while not wait:
             steps += 1
             if steps > limit:
-                raise P9Error("step limit reached")
+                raise EffectScriptError("step limit reached")
             op, arg, words = fetch(data, pc)
             yield tick, pc, op, arg, words
             after = pc + 4 * LENGTHS[op]
@@ -325,15 +325,15 @@ def trace(data, entry, frames=None, native=lambda addr: 0, limit=100000):
                 pc = words[0]
             elif op == GOTO_REG:
                 if arg not in regs:
-                    raise P9Error(f"register {arg} is not set by the script")
+                    raise EffectScriptError(f"register {arg} is not set by the script")
                 pc = regs[arg]
             elif op == LOOP:
                 if len(loops) == 4:
-                    raise P9Error("loop stack overflow")
+                    raise EffectScriptError("loop stack overflow")
                 loops.append([after, arg])
             elif op == LOOP_END:
                 if not loops:
-                    raise P9Error("LOOP_END without LOOP")
+                    raise EffectScriptError("LOOP_END without LOOP")
                 top = loops[-1]
                 if top[1] != FOREVER:
                     top[1] = (top[1] - 1) & 0xFFFF
@@ -343,12 +343,12 @@ def trace(data, entry, frames=None, native=lambda addr: 0, limit=100000):
                     loops.pop()
             elif op == CALL:
                 if len(calls) == 4:
-                    raise P9Error("call stack overflow")
+                    raise EffectScriptError("call stack overflow")
                 calls.append(after)
                 pc = words[0]
             elif op == RETURN:
                 if not calls:
-                    raise P9Error("RETURN without CALL")
+                    raise EffectScriptError("RETURN without CALL")
                 pc = calls.pop()
             elif op == SET_REG:
                 regs[arg] = words[0]
@@ -365,7 +365,7 @@ def trace(data, entry, frames=None, native=lambda addr: 0, limit=100000):
 def load(container):
     path = AUDIT / f"overlay-group11-file{container:05d}.bin"
     if not path.is_file():
-        raise P9Error(f"missing {path}, see overlays/README.md")
+        raise EffectScriptError(f"missing {path}, see overlays/README.md")
     return path.read_bytes()
 
 
@@ -487,7 +487,7 @@ def inspect(container):
     data = load(container)
     found = handlers(data)
     if not found:
-        raise P9Error(f"{container:05d} has no VM table")
+        raise EffectScriptError(f"{container:05d} has no VM table")
     start, step, variant = interpreter(data, found[1])
     scripts, unresolved = entries(data, start)
     return dict(data=data, table=found[0], handlers=found[1], start=start, step=step,
@@ -567,5 +567,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except P9Error as e:
-        sys.exit(f"p9vm: {e}")
+    except EffectScriptError as e:
+        sys.exit(f"effect_script: {e}")

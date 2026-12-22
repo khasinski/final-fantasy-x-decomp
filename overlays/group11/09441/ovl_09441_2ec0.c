@@ -1,11 +1,11 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "scene.h"
 #include "ovl_resident.h"
 
 extern s32 func_01B030D8(s32);
 extern s32 func_001E4E08(unsigned char);
 
-void func_01B02EC0(P9Vm *command) {
+void func_01B02EC0(EffectScript *command) {
     s32 n;
     u8 *list;
     u8 self;
@@ -21,6 +21,6 @@ void func_01B02EC0(P9Vm *command) {
         }
     }
     if (done == 1) {
-        command->state = P9_RUNNING;
+        command->state = EFFECT_SCRIPT_RUNNING;
     }
 }

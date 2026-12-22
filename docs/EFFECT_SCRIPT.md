@@ -1,25 +1,27 @@
-# The effect script VM ("P9")
+# The effect script VM
 
 80 of the 584 PAL battle effects run their scenes from small scripts: wait,
-start a motion, move the camera, play a sound, call a C function. "P9" is a
-label from this project. The original name is unknown, and so are the original
-names of the instructions. The mnemonics below describe the called functions.
+start a motion, move the camera, play a sound, call a C function. "Effect
+script" is our name (older commits say "P9"). The original name is unknown, and
+so are the original names of the instructions. The mnemonics below describe the
+called functions. The ATEL script that comes with most effects
+(`BattleEffectScript`) is a different format.
 
-[tools/p9vm.py](../tools/p9vm.py) disassembles the scripts, assembles them back
+[tools/effect_script.py](../tools/effect_script.py) disassembles the scripts, assembles them back
 and shows when each instruction runs. The C types are in
-[p9_vm.h](../overlays/p9_vm.h).
+[effect_script.h](../overlays/effect_script.h).
 
 ## Use
 
 The commands need the [extracted containers](../overlays/README.md).
 
 ```sh
-python3 -P tools/p9vm.py dis 9209 > build/9209.s      # all scripts of an image
-python3 -P tools/p9vm.py asm build/9209.s --compare 9209   # MATCH, or the blocks that differ
-python3 -P tools/p9vm.py asm build/9209.s --out-dir build/p9   # one binary per block
-python3 -P tools/p9vm.py trace 9209 --entry 0x01B00740     # instructions with their tick
-python3 -P tools/p9vm.py check                        # round trip of all 80 images
-python3 -m unittest tests.test_p9vm
+python3 -P tools/effect_script.py dis 9209 > build/9209.s      # all scripts of an image
+python3 -P tools/effect_script.py asm build/9209.s --compare 9209   # MATCH, or the blocks that differ
+python3 -P tools/effect_script.py asm build/9209.s --out-dir build/effect_script   # one binary per block
+python3 -P tools/effect_script.py trace 9209 --entry 0x01B00740     # instructions with their tick
+python3 -P tools/effect_script.py check                        # round trip of all 80 images
+python3 -m unittest tests.test_effect_script
 ```
 
 `dis` follows the scripts from the calls that start them, so it never decodes

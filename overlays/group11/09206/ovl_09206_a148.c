@@ -1,13 +1,13 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "vu0.h"
 
 #define COPY_VEC(dst, src) do { \
     MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
-void sceVu0InterVectorXYZ(float *dst, P9Vec *v1, P9Vec *v0, float t);
+void sceVu0InterVectorXYZ(float *dst, EffectVec *v1, EffectVec *v0, float t);
 
-void func_01B0A148(P9Track *s, float *dst)
+void func_01B0A148(EffectTrack *s, float *dst)
 {
     s->pos += s->step;
     if (s->pos < 1.0f) {
@@ -18,7 +18,7 @@ void func_01B0A148(P9Track *s, float *dst)
     }
 }
 
-void func_01B0A198(P9Track *s, float *dst)
+void func_01B0A198(EffectTrack *s, float *dst)
 {
     __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(&s->from), "r"(&s->to) : "memory");
     __asm__ volatile("lqc2     $vf2, 0(%0)\n"

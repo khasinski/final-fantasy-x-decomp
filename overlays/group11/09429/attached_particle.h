@@ -2,7 +2,7 @@
 #define FFX_09429_ATTACHED_PARTICLE_H
 
 #include "p8_types.h"
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 typedef struct {
     float offset[4];

@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "externs.h"
 #include "vu0.h"
@@ -42,7 +42,7 @@ extern void func_01B02BD8(int, void *, int);
 extern void func_01B04918(void *, int);
 extern void func_01B04BE8(void *, int, void *, int);
 
-void func_01B02590(P9Vm *a0)
+void func_01B02590(EffectScript *a0)
 {
     float pos[4];
     Sub2590 *s = &D_01B09248->sub;

@@ -1,17 +1,17 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 #include "../../types/Ovl09476Work.h"
 
-extern P9Vm D_01B087E8;
+extern EffectScript D_01B087E8;
 extern P8Motion D_01B08848;
 extern Ovl09476Work *D_01B08868;
 
 extern void func_01B00DC0(void);
 extern int func_01B03910(P8Motion *);
 extern void func_01B044B0(void *);
-extern int func_01B082A0(P9Vm *);
+extern int func_01B082A0(EffectScript *);
 
 void ovl_09476_0c18(void *a0)
 {

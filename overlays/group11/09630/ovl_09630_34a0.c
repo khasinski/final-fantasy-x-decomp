@@ -1,11 +1,11 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "three_pass_mesh_state.h"
 #include "vu0.h"
 
 extern s32 D_01B00D54;
-extern P9Vm D_01B0BF90;
-extern P9Vm D_01B0BFF0;
+extern EffectScript D_01B0BF90;
+extern EffectScript D_01B0BFF0;
 extern P8Motion D_01B0C050;
 extern P8Motion D_01B0C070;
 extern P8Motion D_01B0C090;
@@ -13,7 +13,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern s32 D_01B0C0B4;
 
 extern void func_01B08A50(void);
-extern s32 func_01B0AC78(P9Vm *);
+extern s32 func_01B0AC78(EffectScript *);
 extern int func_01B06848(P8Motion *);
 extern void func_01B09278(void);
 extern void func_01B0B2D0(P8Fade *, s32, s32, float, float);

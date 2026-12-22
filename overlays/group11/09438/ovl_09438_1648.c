@@ -2,7 +2,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09438 (0x01B01648..0x01B01D98)
  * .text: 9 functions (1,872 bytes)
  */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "scene.h"
 #include "animated_particle_slot.h"
@@ -13,12 +13,12 @@
 extern void *D_01B00764;
 extern int D_01B08F88;
 extern int D_01B0904C;
-extern P9Vm D_01B08FD8;
+extern EffectScript D_01B08FD8;
 extern P8Motion D_01B09038;
 extern u8 D_01B00428[];
 
 void func_01B063F0(void);
-int func_01B08618(P9Vm *);
+int func_01B08618(EffectScript *);
 extern int func_01B041E8(P8Motion *);
 int func_01B05148(P8PppMgr *a0, void *a1);
 void func_001CDDD8(int a0);
@@ -117,7 +117,7 @@ void func_01B01880(void)
     w->characterKey = -1;
 }
 
-void func_01B018B8(P9Vm *command)
+void func_01B018B8(EffectScript *command)
 {
     float pos[4];
     float rot[4];
@@ -143,7 +143,7 @@ void func_01B018B8(P9Vm *command)
         effect = &w->effect;
         func_01B08E20(effect, D_01B0F660, D_01B00428, 1);
         effect->word54 = -1;
-        command->state = P9_RUNNING;
+        command->state = EFFECT_SCRIPT_RUNNING;
     }
 }
 
@@ -204,7 +204,7 @@ void func_01B019B8(void)
     }
 }
 
-void func_01B01C60(P9Vm *command)
+void func_01B01C60(EffectScript *command)
 {
     float pos[4];
     SceneWork_09438 *w = D_01B09058;
@@ -228,6 +228,6 @@ void func_01B01C60(P9Vm *command)
         func_01B019B8();
     }
     if (w->moveFrames <= 0) {
-        command->state = P9_RUNNING;
+        command->state = EFFECT_SCRIPT_RUNNING;
     }
 }

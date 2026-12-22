@@ -1,10 +1,10 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 
 float CAMERA_RANDOM(float a);
 
-void CAMERA_SHAKE(P9Camera *s)
+void CAMERA_SHAKE(EffectCamera *s)
 {
-    P9CameraShake *p = &s->shake;
+    EffectCameraShake *p = &s->shake;
     s32 i;
     float sum;
 

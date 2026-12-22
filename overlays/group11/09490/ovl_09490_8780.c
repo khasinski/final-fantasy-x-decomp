@@ -1,5 +1,5 @@
 #include "trail_draw.h"
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 #include "ovl_resident.h"
 typedef struct {

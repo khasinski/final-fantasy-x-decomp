@@ -2,7 +2,7 @@
 #define FFX_IMPACT_PARTICLE_H
 
 #include "p8_types.h"
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 typedef struct {
     ShapePlayer animation;

@@ -1,26 +1,26 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "p8_types.h"
 
 extern P8Task *D_01B115A0;
 extern int D_01B115A4;
 extern s32 D_01B115A8;
-extern P9Camera D_01B115B0[3];
+extern EffectCamera D_01B115B0[3];
 extern void *D_01B00D8C;
 
 int MsEffectCameraGet(s32 a, u32 b, s32 c);
 int MsCameraResetMove(int camera, s32 idx);
 void func_01B06C28(void);
-void func_01B0A058(P9Camera *s);
+void func_01B0A058(EffectCamera *s);
 P8Task *func_01B07B20(P8TaskFn fn);
 void func_01B07CE8(P8Task *n);
 void func_01B07BA0(P8Task *n);
-void func_01B09A78(P9Camera *s);
+void func_01B09A78(EffectCamera *s);
 void D_01B0A0C8(P8Task *task);
 
 void func_01B098B8(s32 a0)
 {
     s32 i;
-    P9Camera *s;
+    EffectCamera *s;
     P8Task *node;
 
     D_01B115A4 = MsEffectCameraGet(0, 0, 7);
@@ -74,7 +74,7 @@ void func_01B099F8(void)
 void func_01B09A30(void)
 {
     s32 i;
-    P9Camera *s = D_01B115B0;
+    EffectCamera *s = D_01B115B0;
     for (i = 0; i < 3; i++, s++) {
         func_01B09A78(s);
     }

@@ -1,8 +1,8 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "particle_shake.h"
 #include "task_transition.h"
 #include "p8_character_path.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"
 #include "ovl_resident.h"
@@ -13,12 +13,12 @@ extern void *g_7cf4;
 extern P8PppMgr g_7590;
 extern P8CharacterPath g_7440;
 extern ParticleShake g_7500;
-extern P9Vm g_7530;
+extern EffectScript g_7530;
 extern P8PObj g_objs[6];
 extern u8 g_res_data[];
 extern u8 g_hdr_40[];
 extern const P8MotCmd g_5e0[];
-extern P9Word g_568[];
+extern EffectScriptWord g_568[];
 extern float g_630[];
 extern float g_648[];
 
@@ -28,11 +28,11 @@ extern void ovl_2f30(int, P8Motion *, const P8MotCmd *);
 extern void ovl_20c0(int);
 extern void ovl_51f0(int);
 extern void ovl_54d8(int);
-extern P9Camera *ovl_5520(int);
-extern void ovl_6d48(P9Vm *, P9Word *);
+extern EffectCamera *ovl_5520(int);
+extern void ovl_6d48(EffectScript *, EffectScriptWord *);
 extern P8Task *ovl_3b08(P8TaskFn);
 extern void ovl_3cd0(P8Task *);
-extern int ovl_6d68(P9Vm *);
+extern int ovl_6d68(EffectScript *);
 extern int ovl_3f48(P8PppMgr *, void *);
 extern void ovl_3288(P8Motion *, int);
 extern void ovl_22b0(int, int);
@@ -44,7 +44,7 @@ extern float ovl_1420(int);
 extern void ovl_2040(int, int);
 extern int ovl_1390(int);
 extern void Ch_EnMapID(int, int);
-extern void ovl_5638(P9Camera *, int, float *, int, int);
+extern void ovl_5638(EffectCamera *, int, float *, int, int);
 extern void ovl_7190(ParticleShake *, int);
 
 void ovl_09297_0cf8(P8Task *task);
@@ -54,7 +54,7 @@ int ovl_09297_0b68(void)
     float pos[4];
     u8 *heap = g_heap_buf;
     P8PppMgr *mgr = &g_7590;
-    P9Camera *cam;
+    EffectCamera *cam;
 
     g_7cf4 = heap + 0x40000;
     g_7cf0 = heap;
@@ -163,7 +163,7 @@ void ovl_09297_0f98(void)
 
 void ovl_09297_1078(void)
 {
-    P9Camera *cam = ovl_5520(-1);
+    EffectCamera *cam = ovl_5520(-1);
 
     cam->ref1.x = 128.0f;
     cam->ref1.y = -16.0f;
@@ -175,7 +175,7 @@ void ovl_09297_1078(void)
 
 void ovl_09297_10d8(void)
 {
-    P9Camera *cam = ovl_5520(-1);
+    EffectCamera *cam = ovl_5520(-1);
 
     ovl_5638(cam, 0, g_630, 2, 40);
     ovl_5638(cam, 1, g_648, 2, 40);

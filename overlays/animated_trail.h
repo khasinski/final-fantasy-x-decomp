@@ -1,11 +1,11 @@
 #ifndef FFX_ANIMATED_TRAIL_H
 #define FFX_ANIMATED_TRAIL_H
 
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 typedef struct {
     ShapePlayer animation;
-    P9Vec position[32];  /* 0x010: most recent sample is at head */
+    EffectVec position[32];  /* 0x010: most recent sample is at head */
     ShapeColor startColor, endColor;
     float startScale, endScale;
     float spacing;

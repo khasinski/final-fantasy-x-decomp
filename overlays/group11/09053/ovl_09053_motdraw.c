@@ -3,20 +3,20 @@
 
 /* Draw a list of keyframed primitives under one parent matrix (family F11, TU rank 58). */
 
-typedef struct P9MotObj {
+typedef struct EffectMotObj {
     ShapePlayer head;
     u8 pad0C[4];
-    P9Vec pos;
+    EffectVec pos;
     int col;
     float scale;
     u8 pad[8];
-} P9MotObj;
+} EffectMotObj;
 
 extern ShapeDrawWork D_01B007A0;
 
 void func_01B02EB8(float a[4][4], float b[4][4]);
 
-void func_01B054F0(P9MotObj *obj, float mtx[4][4], int count)
+void func_01B054F0(EffectMotObj *obj, float mtx[4][4], int count)
 {
     float m[4][4] __attribute__((aligned(16)));
     float rot[4][4] __attribute__((aligned(16)));

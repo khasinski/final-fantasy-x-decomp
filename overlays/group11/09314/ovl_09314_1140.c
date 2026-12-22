@@ -1,17 +1,17 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 #include "ovl_vec.h"
 extern s32 D_01B008D4;
-extern P9Word D_01B006A8[];
-extern P9Word D_01B006D8[];
-extern P9Word D_01B00758[];
-extern P9Word D_01B007D8[];
-extern P9Vm D_01B08408;
+extern EffectScriptWord D_01B006A8[];
+extern EffectScriptWord D_01B006D8[];
+extern EffectScriptWord D_01B00758[];
+extern EffectScriptWord D_01B007D8[];
+extern EffectScript D_01B08408;
 
 extern void func_01B01BD8(s32, void *, s32);
 extern void func_01B05228(void *, void *, void *);
-extern void func_01B07A88(P9Vm *, P9Word *);
+extern void func_01B07A88(EffectScript *, EffectScriptWord *);
 
 void ovl_09314_1140(void)
 {
@@ -19,7 +19,7 @@ void ovl_09314_1140(void)
     Vec4 v10;
     Vec4 v20;
     Vec4 v30;
-    P9Word *arg;
+    EffectScriptWord *arg;
     s32 ang;
 
     func_01B01BD8(-1, &v00, 3);

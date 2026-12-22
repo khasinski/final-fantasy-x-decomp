@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "scene.h"
 #include "vu0.h"
 
@@ -9,8 +9,8 @@ static __inline__ void copy_vec4_a3(void *dst, void *src)
 }
 
 extern void *D_01B00BC4;
-extern P9Vm D_01B09028;
-extern P9Vm D_01B09088;
+extern EffectScript D_01B09028;
+extern EffectScript D_01B09088;
 extern P8Motion D_01B090E8;
 extern P8Motion D_01B09108;
 extern P8Motion D_01B09128;
@@ -21,7 +21,7 @@ extern int func_01B03B78(P8Motion *);
 extern void func_01B04718(P8Task *);
 extern void func_01B05D80(void);
 extern void func_01B065A8(void);
-extern int func_01B07FA8(P9Vm *);
+extern int func_01B07FA8(EffectScript *);
 
 void func_01B01058(P8Task *a0)
 {

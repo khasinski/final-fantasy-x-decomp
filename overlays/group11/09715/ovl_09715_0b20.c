@@ -1,6 +1,6 @@
 /* 09715/09757 camera-locked sprite update, spawn, and cleanup (420 B span / 416 B code, 3 funcs). */
 
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 
@@ -69,12 +69,12 @@ void ovl_09715_0bd0(void)
     g_ovl_w6a14 = op_func_after_ot3d_set(fn_ovl_0920, 0, 0, 0);
 }
 
-void ovl_09715_0c60(P9Vm *scr)
+void ovl_09715_0c60(EffectScript *scr)
 {
     if (g_ovl_w6a18 == 1) {
         fn_ovl_3e78(g_ovl_mgr);
         op_func_after_ot3d_free(g_ovl_w6a14);
         g_ovl_w6a14 = -1;
-        scr->state = P9_RUNNING;
+        scr->state = EFFECT_SCRIPT_RUNNING;
     }
 }

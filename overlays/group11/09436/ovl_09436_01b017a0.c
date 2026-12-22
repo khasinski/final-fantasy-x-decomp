@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "vu0.h"
 
 typedef struct {
@@ -36,7 +36,7 @@ extern void func_01B04610(int, P8Motion *, const P8MotCmd *);
 extern void func_01B05548(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B03FB8(s32, s32);
 
-void ovl_09436_01b017a0(P9Vm *a0)
+void ovl_09436_01b017a0(EffectScript *a0)
 {
     Work17A0 *s1 = D_01B09358;
     float *s2;
@@ -65,6 +65,6 @@ void ovl_09436_01b017a0(P9Vm *a0)
     }
     if (s1->i54B0 <= 0) {
         MMI_COPY_VEC_A3(s2, s1->vF90);
-        a0->state = P9_RUNNING;
+        a0->state = EFFECT_SCRIPT_RUNNING;
     }
 }

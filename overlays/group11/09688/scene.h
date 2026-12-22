@@ -3,7 +3,7 @@
 
 #include "color_track.h"
 #include "p8_types.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "seeded_trail.h"
 
 typedef struct {

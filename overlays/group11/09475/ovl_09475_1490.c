@@ -1,19 +1,19 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 #include "triangle_scene.h"
 #include "externs.h"
 
 extern u8 D_01B00040[];
-extern P9Word D_01B00508[];
+extern EffectScriptWord D_01B00508[];
 extern s32 D_01B09F60;
 extern u8 *D_01B09F64;
-extern P9Vm D_01B09F68;
+extern EffectScript D_01B09F68;
 extern u8 *D_01B0A06C;
 extern u8 D_01B91140[];
 
 extern void func_01B061F0(void *, void *, void *, s32);
 extern void func_01B01700(void);
-extern void func_01B09858(P9Vm *, P9Word *);
+extern void func_01B09858(EffectScript *, EffectScriptWord *);
 extern void func_01B057D8(s32);
 extern void func_01B09978(void *, s32);
 

@@ -2,14 +2,14 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09439 (0x01B016E8..0x01B01D5C)
  * .text: 9 functions (1,644 bytes)
  */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "scene.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
 #include "vu0.h"
 extern int D_01B08194;
-extern P9Vm D_01B08120;
+extern EffectScript D_01B08120;
 extern P8Motion D_01B08180;
 extern u8 D_01B0DF70[];
 extern u8 D_01B00540[];
@@ -20,7 +20,7 @@ extern const P8MotCmd D_01B00610[];
 extern P8Targets D_01B00658;
 extern void D_01B05000(P8PObj *);
 
-int func_01B07940(P9Vm *);
+int func_01B07940(EffectScript *);
 extern int func_01B03BC0(P8Motion *);
 void func_01B04760(P8Task *a0);
 int func_01B04B20(void *a0, void *a1);

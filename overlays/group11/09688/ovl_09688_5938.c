@@ -201,12 +201,12 @@ void func_01B05DC0(void)
     Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }
 
-void func_01B06040(P9Vm *task)
+void func_01B06040(EffectScript *task)
 {
     FinalGroup *group = &D_01B0DCA8->subD;
 
     if (group->count == group->completed) {
         group->done = 1;
-        task->state = P9_RUNNING;
+        task->state = EFFECT_SCRIPT_RUNNING;
     }
 }

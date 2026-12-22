@@ -2,7 +2,7 @@
 void SHARED_FN(void)
 {
     Ovl09474Work_20f0 *s1 = SHARED_S1;
-    P9Camera *s0;
+    EffectCamera *s0;
 
     SHARED_S2(0);
     s0 = SHARED_S3(0);

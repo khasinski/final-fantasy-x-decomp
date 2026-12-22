@@ -5,7 +5,7 @@
 
 typedef struct {
     ShapePlayer animation;
-    P9Vec pos;
+    EffectVec pos;
     float velocity[3], rotZ;
     float scale, zOffset;
     int life, colorDuration, colorFrame;

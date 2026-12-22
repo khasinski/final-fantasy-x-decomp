@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "p8_types.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 extern u8 *D_01B0A1E0;

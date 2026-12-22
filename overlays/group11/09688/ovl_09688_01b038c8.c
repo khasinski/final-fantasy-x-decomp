@@ -4,7 +4,7 @@ extern s32 D_01B00B10[];
 extern void D_01B06F08(P8PObj *);
 extern void D_01B03820(P8PObj *);
 
-void func_01B038C8(P9Vm *a0)
+void func_01B038C8(EffectScript *a0)
 {
     Scene9688 *g = D_01B0DCA8;
     TrailGroup *sub = &g->subA;

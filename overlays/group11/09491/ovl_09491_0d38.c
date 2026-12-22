@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ovl_resident.h"
 #include "externs.h"
@@ -25,13 +25,13 @@ typedef struct {
 } Work9491_09491_0d38;
 
 extern Work9491_09491_0d38 *g_work;
-extern P9Vm g_seq;
+extern EffectScript g_seq;
 extern P8Motion g_7570;
 extern int g_eff_handle;
 extern u8 g_680[];
 extern int g_7584;
 
-extern int ovl_seq_step(P9Vm *);
+extern int ovl_seq_step(EffectScript *);
 extern int ovl_check_7570(P8Motion *);
 extern void ovl_0ed0(void);
 extern void ovl_kill_task(void *);

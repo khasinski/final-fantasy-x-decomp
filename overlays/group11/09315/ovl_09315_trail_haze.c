@@ -9,14 +9,14 @@ extern void func_01B033E0(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 typedef struct {
-    P9Vec pos;
-    P9Vec color;
+    EffectVec pos;
+    EffectVec color;
     void *table;
     u8 *packet;
     void *matrix;
     s32 depth;
     union {
-        P9Vec vector;
+        EffectVec vector;
         struct { float xyz[3]; s32 flags; } draw;
     } size;
     unsigned long tex0, scissor, xyoffset;
@@ -28,19 +28,19 @@ extern void KeHaze_InitDrawRegs(Haze *);
 extern int KeHaze_MkGifPk(Haze *);
 extern void op_packet_add_ot_model(void *, u32, s32, int);
 
-void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
-    P9Vec *interp;
+void func_01B01318(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
+    EffectVec *interp;
     Haze haze;
-    P9Vec mat0[4];
-    P9Vec mat1[4];
-    P9Vec mat2[4];
-    P9Vec p0;
-    P9Vec diff;
-    P9Vec interpolated;
+    EffectVec mat0[4];
+    EffectVec mat1[4];
+    EffectVec mat2[4];
+    EffectVec p0;
+    EffectVec diff;
+    EffectVec interpolated;
     ShapeDrawParams *draw;
     int remain;
-    P9Vec *m1 = mat1;
-    P9Vec *m2 = mat2;
+    EffectVec *m1 = mat1;
+    EffectVec *m2 = mat2;
     int i;
     int idx;
     int seed;
@@ -79,7 +79,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
     draw->secondMatrix = 0;
 
     {
-        P9Vec *dst = ShapeTrailSample(tr, tr->head);
+        EffectVec *dst = ShapeTrailSample(tr, tr->head);
         MMI_COPY_VEC_A3(dst, curPos);
     }
     tr->valid[tr->head] = 1;

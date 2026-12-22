@@ -1,27 +1,27 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 
-extern P9Opcode D_01B00FB0[];
+extern EffectScriptOpcode D_01B00FB0[];
 
-s32 func_01B0B430(P9Vm *vm)
+s32 func_01B0B430(EffectScript *vm)
 {
-    P9Word *pc = vm->pc;
+    EffectScriptWord *pc = vm->pc;
 
-    while (vm->state == P9_RUNNING) {
+    while (vm->state == EFFECT_SCRIPT_RUNNING) {
         pc = D_01B00FB0[pc->cmd.opcode](vm, pc);
     }
     vm->pc = pc;
 
     switch (vm->state) {
-    case P9_STOPPED:
+    case EFFECT_SCRIPT_STOPPED:
         return 1;
-    case P9_WAIT_FRAMES:
+    case EFFECT_SCRIPT_WAIT_FRAMES:
         if (vm->wait != 0xFFFF) {
             if (--vm->wait == 0) {
-                vm->state = P9_RUNNING;
+                vm->state = EFFECT_SCRIPT_RUNNING;
             }
         }
         break;
-    case P9_WAIT_CALLBACK:
+    case EFFECT_SCRIPT_WAIT_CALLBACK:
         vm->onWait(vm);
         break;
     default:

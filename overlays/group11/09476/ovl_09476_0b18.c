@@ -1,14 +1,14 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 
 extern u8 D_01B00040[];
-extern P9Word D_01B00580[];
+extern EffectScriptWord D_01B00580[];
 extern void D_01B00C18(P8Task *);
 extern void D_01B00CA0(P8Task *);
 extern P8PppMgr D_01B087A0;
 extern void *D_01B087E0;
 extern void *D_01B087E4;
-extern P9Vm D_01B087E8;
+extern EffectScript D_01B087E8;
 extern void *D_01B08868;
 extern u8 D_01B0EB10[];
 extern u8 D_01BB2580[];
@@ -18,7 +18,7 @@ extern void func_01B03CA0(int);
 extern P8Task *func_01B04430(P8TaskFn);
 extern void func_01B045F8(P8Task *);
 extern void func_01B046B8(void *, void *, void *, int);
-extern void func_01B08280(P9Vm *, P9Word *);
+extern void func_01B08280(EffectScript *, EffectScriptWord *);
 extern void func_01B086B8(void *, int);
 
 int ovl_09476_0b18(void)

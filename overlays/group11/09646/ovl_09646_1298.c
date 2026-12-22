@@ -1,7 +1,7 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "screen_projection.h"
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "color_track.h"
 #include "p8_particle_setup.h"
 #include "vu0.h"
@@ -88,15 +88,15 @@ typedef struct {
 extern u8 D_01BDE680[];
 extern u8 D_01B00040[];
 extern float D_01B007C0[];
-extern P9Word D_01B007D0[];
-extern P9Word D_01B00AE8[];
+extern EffectScriptWord D_01B007D0[];
+extern EffectScriptWord D_01B00AE8[];
 extern ObjD78 D_01B00D78;
 extern u8 *D_01B00F84;
 extern P8PppMgr D_01B09718;
 extern s32 D_01B09758;
 extern u8 *D_01B0975C;
-extern P9Vm D_01B09760;
-extern P9Vm D_01B097C0;
+extern EffectScript D_01B09760;
+extern EffectScript D_01B097C0;
 extern P8Motion D_01B09820;
 extern s32 D_01B09834;
 extern P8Motion D_01B09840;
@@ -112,13 +112,13 @@ extern void func_01B03EB0(s32);
 extern s32 func_01B03EE0(s32);
 extern s32 func_01B026C8(s32);
 extern void func_01B05160(void *, void *, void *, s32);
-extern void func_01B087C8(P9Vm *, P9Word *);
+extern void func_01B087C8(EffectScript *, EffectScriptWord *);
 extern void func_01B04748(s32);
 extern P8Task *func_01B04ED8(P8TaskFn);
 extern void func_01B050A0(P8Task *);
 extern void func_01B08CD8(void *, s32);
 extern void func_01B065C0(void);
-extern s32 func_01B087E8(P9Vm *);
+extern s32 func_01B087E8(EffectScript *);
 extern int func_01B043B8(P8Motion *);
 extern void func_01B06DE8(void);
 extern void func_01B04F58(void *);
@@ -130,7 +130,7 @@ extern void func_01B04108(s32, void *, void *);
 extern void func_01B03680(s32, s32);
 extern void func_01B035E0(s32, s32);
 extern void func_01B06C70(s32);
-extern P9Camera *func_01B06FA0(s32);
+extern EffectCamera *func_01B06FA0(s32);
 extern void *func_01B02760(s32);
 extern void func_01B03F60(s32);
 extern void func_01B04768(s32);
@@ -317,7 +317,7 @@ void ovl_09646_1668(void)
 void ovl_09646_1868(void)
 {
     Work9646 *w = D_01B098A0;
-    P9Camera *m;
+    EffectCamera *m;
 
     func_01B06C70(0);
     m = func_01B06FA0(0);

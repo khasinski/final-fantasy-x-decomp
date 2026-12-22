@@ -20,7 +20,7 @@ static __inline__ void copy_vec4(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B023E8(P9Vm *a0)
+void func_01B023E8(EffectScript *a0)
 {
     float pos[4];
     TargetMotion_09492 *s = &D_01B09098->motion;

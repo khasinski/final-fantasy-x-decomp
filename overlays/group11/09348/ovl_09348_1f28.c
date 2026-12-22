@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "particle_part_scene.h"
 #include "vu0.h"
 
@@ -10,13 +10,13 @@ static inline void copy_vec(void *dst, void *src) {
 extern PartScene9348 *D_01B0AB88;
 extern u8 *D_01B0AB8C;
 extern u8 *D_01B01A64;
-extern P9Vm D_01B0AA88;
-extern P9Vm D_01B0AAE8;
+extern EffectScript D_01B0AA88;
+extern EffectScript D_01B0AAE8;
 extern P8Motion D_01B0AB48;
 extern P8Motion D_01B0AB68;
 
 extern void func_01B07638(void);
-extern s32 func_01B09860(P9Vm *);
+extern s32 func_01B09860(EffectScript *);
 extern int func_01B05430(P8Motion *);
 extern void func_01B07E60(void);
 extern void func_01B02288(void);

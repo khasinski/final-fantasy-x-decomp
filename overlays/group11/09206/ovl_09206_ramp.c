@@ -7,7 +7,7 @@
 
 float func_01B08F88(float *tbl, int n, int stride, float x);
 
-void func_01B0A670(P9Ramp *r, float *out)
+void func_01B0A670(EffectRamp *r, float *out)
 {
     if (--r->left != 0) {
         float t = (float)r->left / (float)r->len;
@@ -25,7 +25,7 @@ void func_01B0A670(P9Ramp *r, float *out)
     }
 }
 
-void func_01B0A728(P9Ramp *r, float *out)
+void func_01B0A728(EffectRamp *r, float *out)
 {
     float *tbl = r->table;
 

@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "ffx/oef2.h"
 #include "p8_types.h"
 
@@ -13,14 +13,14 @@ typedef struct {
 
 extern u8 D_01BFADC0[];
 extern u8 D_01B00040[];
-extern P9Word D_01B00810[];
-extern P9Word D_01B00938[];
+extern EffectScriptWord D_01B00810[];
+extern EffectScriptWord D_01B00938[];
 extern WorkA90 D_01B00A90;
 extern P8PppMgr D_01B08948;
 extern s32 D_01B08988;
 extern void *D_01B0898C;
-extern P9Vm D_01B08990;
-extern P9Vm D_01B089F0;
+extern EffectScript D_01B08990;
+extern EffectScript D_01B089F0;
 extern void *D_01B08A90;
 extern void *D_01B08A94;
 extern Oef2Hdr D_01B0E1E0;
@@ -29,7 +29,7 @@ extern void *MsGetChrHandle(int);
 extern void func_01B04648(void *, void *, void *, int);
 extern void func_01B012C8(void);
 extern void func_01B01408(void);
-extern void func_01B07CB0(P9Vm *, P9Word *);
+extern void func_01B07CB0(EffectScript *, EffectScriptWord *);
 extern void func_01B03C30(int);
 extern void func_01B08860(void *, int);
 extern P8Task *func_01B043C0(P8TaskFn);

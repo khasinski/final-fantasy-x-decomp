@@ -56,12 +56,12 @@ void func_01B04620(void *a0)
     Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }
 
-void func_01B047C0(P9Vm *a0)
+void func_01B047C0(EffectScript *a0)
 {
     TrailGroup *subA = &D_01B0DCA8->subA;
     if (subA->count == subA->completed) {
         subA->done = 1;
-        a0->state = P9_RUNNING;
+        a0->state = EFFECT_SCRIPT_RUNNING;
     }
 }
 

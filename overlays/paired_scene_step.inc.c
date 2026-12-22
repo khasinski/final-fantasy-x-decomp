@@ -1,16 +1,16 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "vu0.h"
 
 extern SceneWork *g_state_db20;
 extern void *g_sym_db2c;
 extern void *g_sym_0cb4;
-extern P9Vm g_sym_da20;
-extern P9Vm g_sym_da80;
+extern EffectScript g_sym_da20;
+extern EffectScript g_sym_da80;
 extern u8 g_sym_dae0[];
 extern u8 g_sym_db00[];
 
 extern void g_fn_a7a8(void);
-extern int g_fn_c9d0(P9Vm *);
+extern int g_fn_c9d0(EffectScript *);
 extern void g_fn_8040(void *);
 extern void g_fn_afd0(void);
 extern void g_fn_42c0(void);

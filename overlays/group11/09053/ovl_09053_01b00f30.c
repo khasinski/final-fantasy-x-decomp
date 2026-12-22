@@ -13,7 +13,7 @@ extern float func_01B04C80(float, float, float, float, float, float);
 extern void func_01B04E38(float out[3], float from[3], float to[3]);
 extern void func_01B05060(Matrix transform, float rotation[3]);
 extern void func_01B02EB8(void *, void *);
-extern void func_01B05730(AnimatedTrail *, P9Vec *, P9Vec *);
+extern void func_01B05730(AnimatedTrail *, EffectVec *, EffectVec *);
 extern void func_01B03A88(void *, void *), func_01B03E28(void *);
 extern int func_01B038E8(void *);
 
@@ -99,7 +99,7 @@ void func_01B00F30(void *task)
 
             frame = ShapePlayerTick(&seg->player);
             D_01B007A0.draw.packet = op_shape_draw((u8 *)seg->player.data + frame->offset, &D_01B007A0.draw);
-            func_01B05730(&seg->trail, (P9Vec *)scale, (P9Vec *)point);
+            func_01B05730(&seg->trail, (EffectVec *)scale, (EffectVec *)point);
         }
         /* DEBT(FAKE): Two extra uses of the Z-axis address around the sequence-state copy raise its allocation
          * priority above the hoisted Y-axis address, so the Z axis keeps $fp and the Y axis is spilled. */
@@ -110,7 +110,7 @@ void func_01B00F30(void *task)
     } else if (seg->trail.steps > 0) {
         for (i = 0; i < 4; i++, seg++) {
             seg->trail.steps /= 2;
-            func_01B05730(&seg->trail, (P9Vec *)scale, (P9Vec *)seg->position);
+            func_01B05730(&seg->trail, (EffectVec *)scale, (EffectVec *)seg->position);
         }
     } else {
         func_01B03E28(task);

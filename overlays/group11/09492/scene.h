@@ -2,7 +2,7 @@
 #define OVL_09492_SCENE_H
 
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 
 typedef struct {
     P8PObj parts[6];

@@ -1,4 +1,4 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "common.h"
 
 #include "ovl_resident.h"
@@ -32,12 +32,12 @@ extern void func_01B04750(void *, int);
 extern void func_01B05800(void *);
 extern void func_01B06D68(int);
 extern void func_01B06EA8(void);
-extern P9Camera *func_01B07098(int);
+extern EffectCamera *func_01B07098(int);
 
 void func_01B01C50(void)
 {
     Ovl09632State_1c50 *s = D_01B096A0;
-    P9Camera *m;
+    EffectCamera *m;
 
     func_01B06D68(0);
     m = func_01B07098(0);

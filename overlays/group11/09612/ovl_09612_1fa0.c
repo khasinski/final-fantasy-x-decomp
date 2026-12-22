@@ -1,4 +1,4 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "particle_part_scene.h"
 
 #include "ovl_resident.h"
@@ -13,12 +13,12 @@ static inline void copy_vec(void *src, void *dst)
 extern PartScene9612 *D_01B0A568;
 
 extern void func_01B076E8(int);
-extern P9Camera *func_01B07A18(int);
+extern EffectCamera *func_01B07A18(int);
 
 void func_01B01FA0(void)
 {
     PartScene9612 *s = D_01B0A568;
-    P9Camera *p;
+    EffectCamera *p;
 
     func_01B076E8(0);
     p = func_01B07A18(0);

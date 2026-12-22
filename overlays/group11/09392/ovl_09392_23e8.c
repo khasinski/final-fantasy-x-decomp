@@ -2,7 +2,7 @@
 #include "ffx/oef2.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "particle_shake.h"
 #include "color_track.h"
 #include "p8_task_vector.h"
@@ -68,12 +68,12 @@ extern u8 D_01BCFA80[];
 extern u8 D_01B00040[];
 extern int D_01B006A8[];
 extern int D_01B006C0[];
-extern P9Word D_01B006D8[];
+extern EffectScriptWord D_01B006D8[];
 extern int D_01B09840;
 extern P8PppMgr D_01B09848;
 extern u8 *D_01B09888;
 extern u8 *D_01B0988C;
-extern P9Vm D_01B09890;
+extern EffectScript D_01B09890;
 extern P8Motion D_01B098F0;
 extern int D_01B09904;
 extern Obj9392 *D_01B09910;
@@ -81,12 +81,12 @@ extern u8 *D_01B09914;
 extern u8 D_01B0F3B0[];
 
 extern void func_01B05B00(void *, void *, void *, int);
-extern void func_01B08AB8(P9Vm *, P9Word *);
+extern void func_01B08AB8(EffectScript *, EffectScriptWord *);
 extern void func_01B050E8(int);
 extern P8Task *func_01B05878(P8TaskFn);
 extern void func_01B05A40(P8Task *);
 extern void func_01B09260(void *);
-extern int func_01B08AD8(P9Vm *);
+extern int func_01B08AD8(EffectScript *);
 extern int func_01B04D58(P8Motion *);
 extern void func_01B058F8(void *);
 extern int func_01B05CB8(void *, void *);

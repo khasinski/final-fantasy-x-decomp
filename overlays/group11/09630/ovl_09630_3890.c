@@ -1,4 +1,4 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "three_pass_mesh_state.h"
 
 #include "vector_ops.h"
@@ -35,14 +35,14 @@ extern void func_01B06AE8(void *, int);
 extern void func_01B07B98(void *);
 extern void func_01B09100(int);
 extern void func_01B09240(void);
-extern P9Camera *func_01B09430(int);
+extern EffectCamera *func_01B09430(int);
 extern void func_01B0AEE8(BlurTrack *, int);
 extern void func_01B0B2D0(P8Fade *, int, int, float, float);
 
 void func_01B03890(void)
 {
     MeshEffect09630 *w = D_01B0C0B0;
-    P9Camera *o;
+    EffectCamera *o;
 
     func_01B09100(0);
     o = func_01B09430(0);

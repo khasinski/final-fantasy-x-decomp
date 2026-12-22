@@ -14,7 +14,7 @@ extern void D_01B05608(P8PObj *);
 
 extern void func_01B0ABF8(float *dst, float *a1, float *a2);
 
-void func_01B05650(P9Vm *a0)
+void func_01B05650(EffectScript *a0)
 {
     float v00[4];
     float v10[4];
@@ -79,15 +79,15 @@ void func_01B05650(P9Vm *a0)
         P8PObj *it = &g->items[15];
         it->on_tick = D_01B05608;
         it->param.countdown = 0x3C;
-        a0->state = P9_RUNNING;
+        a0->state = EFFECT_SCRIPT_RUNNING;
     }
 }
 
-void func_01B058D0(P9Vm *a0)
+void func_01B058D0(EffectScript *a0)
 {
     BurstGroup *subC = &D_01B0DCA8->subC;
     if (subC->count == subC->completed) {
         subC->done = 1;
-        a0->state = P9_RUNNING;
+        a0->state = EFFECT_SCRIPT_RUNNING;
     }
 }

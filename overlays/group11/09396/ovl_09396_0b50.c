@@ -1,17 +1,17 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09396 (0x01B00B50..0x01B00C58)
  * Load base: 0x01B00000, .text: 0x01B00B50..0x01B00C58 (1 function)
  */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ffx/oef2.h"
 #include "p8_types.h"
 
 extern u8 D_01B00040[];
-extern P9Word D_01B00608[];
+extern EffectScriptWord D_01B00608[];
 extern P8PppMgr D_01B07AA0;
 extern int D_01B07AE0;
 extern void *D_01B07AE4;
-extern P9Vm D_01B07AE8;
+extern EffectScript D_01B07AE8;
 extern void *D_01B07B68;
 extern void *D_01B07B6C;
 extern Oef2Hdr D_01B0D5C0;
@@ -23,7 +23,7 @@ extern void func_01B00CE8(void);
 void func_01B043B0(void *, void *, void *, int);
 void func_01B00D50(void);
 void func_01B00DB0(void);
-void func_01B07368(P9Vm *, P9Word *);
+void func_01B07368(EffectScript *, EffectScriptWord *);
 void func_01B03998(int);
 u8 *func_01B04128(void *);
 void func_01B042F0(void *);

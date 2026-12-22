@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "blur_track.h"
 #include "particle_shake.h"
 #include "color_track.h"
@@ -98,28 +98,28 @@ typedef struct {
 extern P8PppMgr g_ovl_9888;
 extern void *g_ovl_98c8;
 extern void *g_ovl_98cc;
-extern P9Vm g_ovl_98d0;
-extern P9Vm g_ovl_9930;
+extern EffectScript g_ovl_98d0;
+extern EffectScript g_ovl_9930;
 extern Ovl09717Work *g_ovl_998c;
 extern void *g_ovl_9990;
 extern u8 g_work_1beb540[];
 extern int g_ovl_1540[2];
 extern void *g_ovl_1754;
 extern u8 g_data_0040[];
-extern P9Word g_data_0f40[];
-extern P9Word g_data_0f90[];
+extern EffectScriptWord g_data_0f40[];
+extern EffectScriptWord g_data_0f90[];
 extern OvlTbl660 g_tbl_0660[];
 extern float g_tbl_0c20[][4];
 extern OvlTblD00 g_tbl_0d00[];
 
 extern void func_01B02618(int);
 extern void func_01B051B0(P8PppMgr *, void *, void *, int);
-extern void func_01B08818(P9Vm *, P9Word *);
+extern void func_01B08818(EffectScript *, EffectScriptWord *);
 extern P8Task *func_01B04F28(P8TaskFn);
 extern void func_01B050F0(P8Task *);
 extern void func_01B08E48(void *, int);
 extern void func_01B06610(void);
-extern int func_01B08838(P9Vm *);
+extern int func_01B08838(EffectScript *);
 extern void func_01B04FA8(void *);
 extern int func_01B05368(void *, void *);
 extern void func_01B05758(void *);

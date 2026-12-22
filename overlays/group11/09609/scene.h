@@ -2,7 +2,7 @@
 #define OVL_09609_SCENE_H
 
 #include "trail_flight.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 
 typedef struct {
     s32 scriptIndex, count;

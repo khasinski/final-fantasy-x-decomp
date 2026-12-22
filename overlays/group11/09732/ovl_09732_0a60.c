@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 
 typedef struct {
@@ -11,23 +11,23 @@ extern int g_7810;
 extern P8PppMgr g_7818;
 extern void *g_7858;
 extern void *g_785c;
-extern P9Vm g_7860;
+extern EffectScript g_7860;
 extern OvlWork9732 *g_78bc;
 extern void *g_78c0;
 extern void *g_794;
 extern u8 g_heap_buf[];
 extern u8 g_res_data[];
 extern u8 g_hdr_40[];
-extern P9Word g_528[];
+extern EffectScriptWord g_528[];
 
 extern void ovl_0f50(int);
 extern void ovl_3ae8(void *, void *, void *, int);
-extern void ovl_7150(P9Vm *, P9Word *);
+extern void ovl_7150(EffectScript *, EffectScriptWord *);
 extern P8Task *ovl_3860(P8TaskFn);
 extern void ovl_3a28(P8Task *);
 extern void ovl_7270(void *, int);
 extern void ovl_4f48(void);
-extern int ovl_7170(P9Vm *);
+extern int ovl_7170(EffectScript *);
 extern void ovl_0c88(void);
 extern void ovl_38e0(void *);
 extern int ovl_3ca0(void *, void *);

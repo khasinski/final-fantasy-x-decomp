@@ -4,7 +4,7 @@ extern s32 D_01B00928[];
 extern void D_01B01230(P8PObj *);
 extern void D_01B046A8(P8PObj *);
 
-void func_01B012D8(P9Vm *arg0) {
+void func_01B012D8(EffectScript *arg0) {
     TrailScene *work = D_01B0B398;
     TrailGroup *blk = &work->group;
     s32 kind = arg0->reg[0].number;

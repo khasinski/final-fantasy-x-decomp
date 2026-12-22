@@ -17,12 +17,12 @@ extern void func_01B0ADC0(void *, void *, void *);
 extern float func_01B0AF68(void *, void *);
 
 void func_01B05E50(P8Task *arg0) {
-    P9Vec pos;
+    EffectVec pos;
     BounceFlight *obj;
     FlightScene *s;
     FinalVolley *sub;
-    P9Vec *p270;
-    P9Vec *p260;
+    EffectVec *p270;
+    EffectVec *p260;
     float t;
     s32 i;
 
@@ -71,10 +71,10 @@ void func_01B05E50(P8Task *arg0) {
 }
 
 void func_01B060C0(void) {
-    P9Vec v0;
-    P9Vec v1;
-    P9Vec v2;
-    P9Vec v3;
+    EffectVec v0;
+    EffectVec v1;
+    EffectVec v2;
+    EffectVec v3;
     FlightScene *s;
     FinalVolley *sub;
     void *p2730;

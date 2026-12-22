@@ -25,6 +25,6 @@ void *func_002EF0D0(void *dst, int c, int n);
 struct ShapeDrawParams;
 void *op_shape_draw(void *prim, struct ShapeDrawParams *ctx);
 
-#include "p9_camera.h"
+#include "effect_camera.h"
 
 #endif

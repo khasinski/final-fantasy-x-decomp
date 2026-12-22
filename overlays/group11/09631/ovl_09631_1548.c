@@ -1,8 +1,8 @@
 #include "vu0.h"
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
-#include "p9_vm.h"
-#include "p9_camera.h"
+#include "effect_script.h"
+#include "effect_camera.h"
 #include "common.h"
 
 static __inline__ void copy_vec4(void *dst, void *src)
@@ -16,11 +16,11 @@ extern u8 D_01BEC010[];
 extern u8 D_01CD5A40[];
 extern u8 D_01B0F920[];
 extern u8 D_01B00040[];
-extern P9Word D_01B00848[];
-extern P9Word D_01B00C88[];
+extern EffectScriptWord D_01B00848[];
+extern EffectScriptWord D_01B00C88[];
 extern P8PppMgr D_01B0A0B8;
-extern P9Vm D_01B0A100;
-extern P9Vm D_01B0A160;
+extern EffectScript D_01B0A100;
+extern EffectScript D_01B0A160;
 extern P8Motion D_01B0A1C0;
 extern u32 D_01B0A0B0;
 extern u32 D_01B0A0F8;
@@ -36,7 +36,7 @@ void func_01B06190(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B017B8(void);
 void func_01B01A70(void);
 void func_01B018D0(void);
-void func_01B097F8(P9Vm *, P9Word *);
+void func_01B097F8(EffectScript *, EffectScriptWord *);
 void func_01B05778(int a0);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
@@ -45,7 +45,7 @@ void func_01B060D0(void *a0);
 void func_01B01698(void *a0);
 void func_01B01750(void);
 void func_01B075F0(void);
-int func_01B09818(P9Vm *);
+int func_01B09818(EffectScript *);
 extern int func_01B053E8(P8Motion *);
 void func_01B019D8(void *a0);
 void func_01B07E18(void);
@@ -61,7 +61,7 @@ void func_01B046B0(int a0, int a1);
 void func_01B04610(int a0, int a1);
 void func_01B019A8(void *a0, int a1);
 void func_01B07CA0(int a0);
-P9Camera *func_01B07FD0(int a0);
+EffectCamera *func_01B07FD0(int a0);
 void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void func_01B049E0(int a0, int a1);
@@ -177,7 +177,7 @@ void func_01B017B8(void)
 void func_01B018D0(void)
 {
     u8 *s1 = D_01B0A1E0;
-    P9Camera *s0;
+    EffectCamera *s0;
 
     func_01B07CA0(0);
     s0 = func_01B07FD0(0);

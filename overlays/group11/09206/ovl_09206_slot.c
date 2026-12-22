@@ -3,9 +3,9 @@
 /* Effect slot lookup (family F9, TU rank 344, file09206). */
 
 extern int D_01B115A8;
-extern P9Camera D_01B115B0[];
+extern EffectCamera D_01B115B0[];
 
-P9Camera *func_01B09BE8(int i)
+EffectCamera *func_01B09BE8(int i)
 {
     if (i == -1) {
         i = D_01B115A8;

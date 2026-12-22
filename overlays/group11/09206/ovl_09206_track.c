@@ -5,7 +5,7 @@
 float func_01B089F8(float a, float b, float c, float d, float e, float t);
 float func_01B08A60(float x, float *tbl, int n, int stride);
 
-void func_01B0A2B0(P9Track *t, float out[3])
+void func_01B0A2B0(EffectTrack *t, float out[3])
 {
     float *src = t->src;
 

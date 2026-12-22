@@ -1,4 +1,4 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "common.h"
 #include "vu0.h"
 
@@ -23,7 +23,7 @@ void func_01B05968(int a0, int a1);
 void func_01B05EA8(int a0, float f0, float f1, float f2, int a1);
 void func_01B09080(int a0);
 void func_01B091C0(void);
-P9Camera *func_01B093B0(int a0);
+EffectCamera *func_01B093B0(int a0);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -33,7 +33,7 @@ static inline void copy_vec(void *dst, void *src)
 void func_01B023B8(void)
 {
     Ovl09209Work *w = D_01B0BD58;
-    P9Camera *obj;
+    EffectCamera *obj;
 
     func_01B09080(0);
     obj = func_01B093B0(0);

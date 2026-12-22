@@ -24,15 +24,15 @@ extern void func_01B01260(s32, void *, s32);
 extern float func_01B01138(s32);
 extern void func_01B048B0(void *, void *, void *);
 extern void func_01B049B8(void *, void *, void *);
-extern void func_01B05128(AnimatedTrail *, ShapeAnimation *, P9Vec *);
+extern void func_01B05128(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 extern void func_01B02C48(int, P8Motion *, const P8MotCmd *);
 extern void func_01B055B8(FlightParticle *, s32);
 
 s32 ovl_09224_08b0(void)
 {
-    P9Vec v00;
-    P9Vec v10;
-    P9Vec v20;
+    EffectVec v00;
+    EffectVec v10;
+    EffectVec v20;
     u8 *s6 = D_01B82540;
     u8 *s2;
     P8PppMgr *s4;
@@ -67,7 +67,7 @@ s32 ovl_09224_08b0(void)
 
     w = &D_01B05D50;
     {
-        P9Vec *pos = &w->pos;
+        EffectVec *pos = &w->pos;
         MMI_COPY_VEC_A3(pos, &s0->trans.f);
         MMI_COPY_VEC_A3(&w->target, &v10);
         w->flags = 1;

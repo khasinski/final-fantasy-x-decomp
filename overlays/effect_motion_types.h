@@ -1,11 +1,11 @@
-#ifndef FFX_P9_MOTION_TYPES_H
-#define FFX_P9_MOTION_TYPES_H
+#ifndef FFX_EFFECT_MOTION_TYPES_H
+#define FFX_EFFECT_MOTION_TYPES_H
 
 #include "ffx/shape_animation.h"
 
-typedef struct P9Vec {
+typedef struct EffectVec {
     float x, y, z, w;
-} __attribute__((aligned(16))) P9Vec;
+} __attribute__((aligned(16))) EffectVec;
 
 typedef union {
     u32 packed;
@@ -30,9 +30,9 @@ typedef struct {
 
 /* AnimatedTrail and SeededTrail both start with one padded player.
  * EE GCC needs the index scaled before adding the base and header size. */
-static inline P9Vec *ShapeTrailSample(void *trail, int index)
+static inline EffectVec *ShapeTrailSample(void *trail, int index)
 {
-    return (P9Vec *)(index * sizeof(P9Vec) + (__SIZE_TYPE__)trail + sizeof(P9Vec));
+    return (EffectVec *)(index * sizeof(EffectVec) + (__SIZE_TYPE__)trail + sizeof(EffectVec));
 }
 
 /* The initial index is -1 until the first tick advances to frame zero. */

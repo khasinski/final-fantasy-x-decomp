@@ -1,17 +1,17 @@
 #include "vu0.h"
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 extern u8 *D_01B0BD58;
 extern void *D_01B0BD60;
 extern void *D_01B01054;
-extern P9Vm D_01B0BC78;
-extern P9Vm D_01B0BCD8;
+extern EffectScript D_01B0BC78;
+extern EffectScript D_01B0BCD8;
 extern P8Motion D_01B0BD38;
 
 extern void func_01B089D0(void);
-extern int func_01B0ABF8(P9Vm *);
+extern int func_01B0ABF8(EffectScript *);
 extern int func_01B067C8(P8Motion *);
 extern void func_01B091F8(void);
 extern void func_01B02428(void);

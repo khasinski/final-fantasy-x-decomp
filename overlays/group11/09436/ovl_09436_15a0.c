@@ -1,6 +1,6 @@
 #include "vu0.h"
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 extern u8 D_01B09290[];
@@ -53,7 +53,7 @@ void func_01B015F0(void)
     func_01B03E98(-1, s3);
 }
 
-void func_01B016D0(P9Vm *a0)
+void func_01B016D0(EffectScript *a0)
 {
     u8 *s0 = D_01B09358;
     float t;
@@ -70,6 +70,6 @@ void func_01B016D0(P9Vm *a0)
         func_01B04610(-1, &D_01B09338, D_01B00898);
     }
     if (*(int *)(s0 + 0x54A8) <= 0) {
-        a0->state = P9_RUNNING;
+        a0->state = EFFECT_SCRIPT_RUNNING;
     }
 }

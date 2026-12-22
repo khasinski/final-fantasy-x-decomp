@@ -1,6 +1,6 @@
 #include "p8_particle_setup.h"
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_types.h"
 
 typedef struct {
@@ -16,13 +16,13 @@ typedef struct {
 
 extern u8 D_01BCAB40[];
 extern u8 D_01B00040[];
-extern P9Word D_01B006C0[];
+extern EffectScriptWord D_01B006C0[];
 extern u8 *D_01B009A4;
 extern int D_01B096D8;
 extern P8PppMgr D_01B096E0;
 extern int D_01B09720;
 extern u8 *D_01B09724;
-extern P9Vm D_01B09728;
+extern EffectScript D_01B09728;
 extern P8Motion D_01B09788;
 extern int D_01B0979C;
 extern Obj9394 *D_01B097A8;
@@ -32,14 +32,14 @@ extern u8 D_01B0F2B0[];
 
 extern void func_01B04EC0(void *, void *, void *, int);
 extern void func_01B018A8(void);
-extern void func_01B08528(P9Vm *, P9Word *);
+extern void func_01B08528(EffectScript *, EffectScriptWord *);
 extern void func_01B044A8(int);
 extern P8Task *func_01B04C38(P8TaskFn);
 extern void func_01B04E00(P8Task *);
 extern void func_01B090F8(void *);
 extern void func_01B08B60(void *, int);
 extern void func_01B06320(void);
-extern int func_01B08548(P9Vm *);
+extern int func_01B08548(EffectScript *);
 extern int func_01B04118(P8Motion *);
 extern void func_01B04CB8(void *);
 extern int func_01B05078(void *, void *);

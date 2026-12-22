@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 /* 09733 init, script task, update task, and reset (456 B span / 448 B code, 4 funcs). */
 
@@ -10,8 +10,8 @@ typedef struct {
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern P9Word g_ovl_dat_06c0[];
-extern P9Vm g_ovl_script;
+extern EffectScriptWord g_ovl_dat_06c0[];
+extern EffectScript g_ovl_script;
 extern int g_ovl_arg0;
 extern void *g_ovl_ptr_6bd8;
 extern void *g_ovl_ptr_6bdc;
@@ -19,10 +19,10 @@ extern Ovl09733Work *g_ovl_work;
 extern P8PppMgr g_ovl_mgr;
 
 extern void fn_ovl_3ab0(void *, void *, void *, int);
-extern void fn_ovl_6a68(P9Vm *, P9Word *);
+extern void fn_ovl_6a68(EffectScript *, EffectScriptWord *);
 extern P8Task *fn_ovl_3828(P8TaskFn);
 extern void fn_ovl_39f0(P8Task *);
-extern int fn_ovl_6a88(P9Vm *);
+extern int fn_ovl_6a88(EffectScript *);
 extern void fn_ovl_0d78(void);
 extern void fn_ovl_38a8(void *);
 extern int fn_ovl_3c68(void *, void *);

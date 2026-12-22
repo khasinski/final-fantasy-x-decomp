@@ -1,12 +1,12 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 #include "vector_ops.h"
 #include "ovl_resident.h"
 #include "externs.h"
 extern u8 *D_01B00CF4;
-extern P9Vm D_01B0A550;
+extern EffectScript D_01B0A550;
 extern P8Motion D_01B0A5B0;
 extern P8Motion D_01B0A5D0;
 
@@ -14,7 +14,7 @@ extern void func_01B01E58(void);
 extern int func_01B05568(P8Motion *);
 extern void func_01B06108(void *);
 extern void func_01B07770(void);
-extern s32 func_01B09998(P9Vm *);
+extern s32 func_01B09998(EffectScript *);
 
 void func_01B01C18(void *a0)
 {

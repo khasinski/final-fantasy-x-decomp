@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 #include "vector_ops.h"
@@ -31,7 +31,7 @@ extern void *D_01B00CF4;
 extern int D_01B0A220;
 extern u8 D_01B0A228[];
 extern void *D_01B0A26C;
-extern P9Vm D_01B0A270;
+extern EffectScript D_01B0A270;
 extern P8Motion D_01B0A2D0;
 extern int D_01B0A2E4;
 extern P8Motion D_01B0A2F0;
@@ -49,7 +49,7 @@ extern int func_01B05288(P8Motion *);
 extern void func_01B05E28(void *);
 extern int func_01B061E8(void *, void *);
 extern void func_01B07490(void);
-extern int func_01B096B8(P9Vm *);
+extern int func_01B096B8(EffectScript *);
 
 void func_01B01DE8(void);
 

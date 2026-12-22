@@ -31,12 +31,12 @@ typedef struct {
 
 typedef struct {
     P8PObj moving, impact;
-    P9Vec position;
+    EffectVec position;
     union {
-        P9Vec destination;
-        P9Vec rebound;
+        EffectVec destination;
+        EffectVec rebound;
     } motion;
-    P9Vec angles, angularVelocity, velocity, direction;
+    EffectVec angles, angularVelocity, velocity, direction;
     u8 pad2C0[0x250];
     int remaining, duration, target, unk51C;
 } BounceFlight;

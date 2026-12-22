@@ -1,4 +1,4 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "vu0.h"
 
 #include "ovl_vec.h"
@@ -8,7 +8,7 @@ float func_01B08A60(float t, float *p, s32 n, int stride);
 void func_01B08DD8(void *m, float *rot);
 float func_01B08F88(float t, float *p, s32 n, int stride);
 
-void func_01B0A3B0(P9Track *tr, float *dst)
+void func_01B0A3B0(EffectTrack *tr, float *dst)
 {
     float m[4][4];
     float rot[4];
@@ -43,7 +43,7 @@ void func_01B0A3B0(P9Track *tr, float *dst)
     VU0_ADD_XYZ_SRC_FIRST(dst, tr->ref, vec);
 }
 
-void func_01B0A4E0(P9Track *tr, float *dst)
+void func_01B0A4E0(EffectTrack *tr, float *dst)
 {
     float m[4][4];
     float rot[4];

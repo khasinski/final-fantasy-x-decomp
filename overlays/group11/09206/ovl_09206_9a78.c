@@ -1,20 +1,20 @@
-#include "p9_camera.h"
+#include "effect_camera.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
 extern int D_01B115A4;
 
-void func_01B0A0E0(P9Track *a0, P9Vec *a1);
-void func_01B0A638(P9Ramp *a0, float *a1);
-void func_01B0A7A8(P9Ramp *a0, float *a1);
-void func_01B0A850(P9Camera *a0);
-void MsCameraSetRect(int cam, s32 a1, P9Vec *a2);
+void func_01B0A0E0(EffectTrack *a0, EffectVec *a1);
+void func_01B0A638(EffectRamp *a0, float *a1);
+void func_01B0A7A8(EffectRamp *a0, float *a1);
+void func_01B0A850(EffectCamera *a0);
+void MsCameraSetRect(int cam, s32 a1, EffectVec *a2);
 void MsCameraSetRoll(int cam, float f0);
 
-void func_01B09A78(P9Camera *a0)
+void func_01B09A78(EffectCamera *a0)
 {
-    P9Vec v0;
-    P9Vec v1;
+    EffectVec v0;
+    EffectVec v1;
 
     func_01B0A0E0(&a0->track[1], &a0->ref0);
     func_01B0A0E0(&a0->track[0], &a0->ref1);

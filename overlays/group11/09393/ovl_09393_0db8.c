@@ -2,7 +2,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B00DB8..0x01B00EB4, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B00DB8..0x01B00EB4 (1 function)
  */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "vu0.h"
 
@@ -25,12 +25,12 @@ typedef struct Work09393 {
     int unk1C60;         /* 0x1C60 */
 } Work09393;
 
-extern P9Vm D_01B07B30;
+extern EffectScript D_01B07B30;
 extern P8Motion D_01B07B90;
 extern P8Motion D_01B07BB0[3];
 extern Work09393 *D_01B07C10;
 
-int func_01B074C0(P9Vm *);
+int func_01B074C0(EffectScript *);
 extern int func_01B03740(P8Motion *);
 void func_01B00FB0(void);
 void func_01B042E0(void *a0);

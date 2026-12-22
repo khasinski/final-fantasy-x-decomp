@@ -1,10 +1,10 @@
 #include "p8_motion.h"
 #include "scene.h"
 
-extern P9Word D_01B00AE8;
-extern P9Word *D_01B00F18[];
+extern EffectScriptWord D_01B00AE8;
+extern EffectScriptWord *D_01B00F18[];
 extern void *D_01B01214;
-extern P9Vm D_01B0DC28;
+extern EffectScript D_01B0DC28;
 extern P8Motion D_01B0DC88;
 extern void *D_01B0DCB4;
 
@@ -15,8 +15,8 @@ extern s32 func_01B070D8(s32);
 extern int func_01B08DC8(P8Motion *);
 extern void func_01B0A730(void);
 extern void func_01B0B148(void);
-extern void func_01B0D350(P9Vm *, P9Word *);
-extern s32 func_01B0D370(P9Vm *);
+extern void func_01B0D350(EffectScript *, EffectScriptWord *);
+extern s32 func_01B0D370(EffectScript *);
 
 void func_01B061E8(P8Task *arg0) {
     Scene9688 *work = D_01B0DCA8;

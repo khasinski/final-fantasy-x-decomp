@@ -1,16 +1,16 @@
 #include "p8_particle_setup.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ovl_resident.h"
 
 extern u8 D_01B88370[];
 extern u8 D_01BA4000[];
 extern u8 D_01B00040[];
-extern P9Word D_01B006B8[];
+extern EffectScriptWord D_01B006B8[];
 extern P8PppMgr D_01B0B130;
 extern s32 D_01B0B170;
 extern u8 *D_01B0B174;
-extern P9Vm D_01B0B178;
+extern EffectScript D_01B0B178;
 extern u8 *D_01B0B1F8;
 extern u8 *D_01B0B1FC;
 extern u8 *D_01B0B204;
@@ -24,7 +24,7 @@ extern void func_01B05EC8(s32);
 extern u8 *func_01B06658(void (*)(void));
 extern void func_01B06820(void *);
 extern void func_01B068E0(void *, void *, void *, s32);
-extern void func_01B09F48(P9Vm *, P9Word *);
+extern void func_01B09F48(EffectScript *, EffectScriptWord *);
 extern void func_01B0A6F0(void *, s32);
 
 s32 func_01B00ED8(void)

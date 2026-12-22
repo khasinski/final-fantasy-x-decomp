@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "vu0.h"
 
@@ -13,7 +13,7 @@ extern float func_01B06550(float, float);
 extern void func_01B04418(s32, void *, void *);
 extern void func_01B01998(void);
 
-void func_01B01A50(P9Vm *a0) {
+void func_01B01A50(EffectScript *a0) {
     u8 *s = D_01B09358;
     s32 rem;
     float t;
@@ -51,6 +51,6 @@ void func_01B01A50(P9Vm *a0) {
     }
     if (*(s32 *)(s + 0x54B4) <= 0) {
         copy_vec(dst, p1);
-        a0->state = P9_RUNNING;
+        a0->state = EFFECT_SCRIPT_RUNNING;
     }
 }

@@ -8,15 +8,15 @@ extern void func_01B080C8(void *, void *, void *);
 extern void func_01B081D0(void *, void *, void *);
 extern float func_01B08270(void *, void *);
 
-void func_01B030C8(P9Vm *arg0) {
+void func_01B030C8(EffectScript *arg0) {
     P8Vec v0;
-    P9Vec v1;
-    P9Vec v2;
+    EffectVec v1;
+    EffectVec v2;
     TrailScene *s;
     BounceGroup *sub;
     BounceFlight *obj;
-    P9Vec *destinationPtr;
-    P9Vec *positionPtr;
+    EffectVec *destinationPtr;
+    EffectVec *positionPtr;
     P8Task *task;
 
     s = D_01B0B398;
@@ -80,6 +80,6 @@ void func_01B030C8(P9Vm *arg0) {
         P8PObj *w = &s->objects[16];
         w->on_tick = func_01B03080;
         w->param.countdown = 0x3C;
-        arg0->state = P9_RUNNING;
+        arg0->state = EFFECT_SCRIPT_RUNNING;
     }
 }

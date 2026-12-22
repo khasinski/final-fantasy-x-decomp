@@ -1,18 +1,18 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 /* 09427 effect initializer (176 B). */
 
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern P9Word g_ovl_dat_04c8[];
-extern P9Vm g_ovl_script;
+extern EffectScriptWord g_ovl_dat_04c8[];
+extern EffectScript g_ovl_script;
 extern void *g_ovl_ptr_6a40;
 extern void *g_ovl_ptr_6a44;
 extern P8PppMgr g_ovl_mgr;
 
 extern void fn_ovl_3778(void *, void *, void *, int);
-extern void fn_ovl_6730(P9Vm *, P9Word *);
+extern void fn_ovl_6730(EffectScript *, EffectScriptWord *);
 extern P8Task *fn_ovl_34f0(P8TaskFn);
 extern void fn_ovl_36b8(P8Task *);
 extern void fn_ovl_0a88(P8Task *);

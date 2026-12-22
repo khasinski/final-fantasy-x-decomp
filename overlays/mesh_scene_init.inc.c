@@ -1,16 +1,16 @@
 /* The unit symbol maps relocate these shared entry points for each scene. */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_particle_setup.h"
 
 extern u8 D_01C0D9C0[];
 extern u8 D_01B00040[];
-extern P9Word D_01B006A8[];
-extern P9Word D_01B00A40[];
+extern EffectScriptWord D_01B006A8[];
+extern EffectScriptWord D_01B00A40[];
 extern P8PppMgr D_01B0C700;
 extern s32 D_01B0C740;
 extern u8 *D_01B0C744;
-extern P9Vm D_01B0C748;
-extern P9Vm D_01B0C7A8;
+extern EffectScript D_01B0C748;
+extern EffectScript D_01B0C7A8;
 extern MeshSceneWork *D_01B0C888;
 extern u8 *D_01B0C88C;
 extern u8 *D_01B0C890;
@@ -26,7 +26,7 @@ extern void func_01B07390(s32);
 extern P8Task *func_01B07B20(P8TaskFn);
 extern void func_01B07CE8(P8Task *);
 extern void func_01B07DA8(void *, void *, void *, s32);
-extern void func_01B0B410(P9Vm *, P9Word *);
+extern void func_01B0B410(EffectScript *, EffectScriptWord *);
 extern void func_01B0BCC0(void *, s32);
 
 s32 func_01B035A0(void)

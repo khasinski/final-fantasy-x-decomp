@@ -1,12 +1,12 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_types.h"
 /* Shared 09062-family task completion check (124 B). */
 
-extern P9Vm g_ovl_dat_a;
+extern EffectScript g_ovl_dat_a;
 extern unsigned char g_ovl_dat_b[];
 extern int g_ovl_cnt;
 
-extern int fn_ovl_3520(P9Vm *);
+extern int fn_ovl_3520(EffectScript *);
 extern int fn_ovl_4480(void *, int);
 extern void fn_ovl_next(P8Task *);
 

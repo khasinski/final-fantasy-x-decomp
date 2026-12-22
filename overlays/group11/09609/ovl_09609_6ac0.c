@@ -8,17 +8,17 @@ extern ShapeDrawParams D_01B01240;
 extern void func_01B08CC8(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
-void func_01B06AC0(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
-    P9Vec mat0[4];
-    P9Vec mat1[4];
-    P9Vec mat2[4];
-    P9Vec p0;
-    P9Vec diff;
-    P9Vec interp;
+void func_01B06AC0(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
+    EffectVec mat0[4];
+    EffectVec mat1[4];
+    EffectVec mat2[4];
+    EffectVec p0;
+    EffectVec diff;
+    EffectVec interp;
     ShapeDrawParams *draw;
     int remain;
-    P9Vec *m1 = mat1;
-    P9Vec *m2 = mat2;
+    EffectVec *m1 = mat1;
+    EffectVec *m2 = mat2;
     int i;
     int idx;
     int seed;
@@ -31,7 +31,7 @@ void func_01B06AC0(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
     draw->secondMatrix = 0;
 
     {
-        P9Vec *dst = ShapeTrailSample(tr, tr->head);
+        EffectVec *dst = ShapeTrailSample(tr, tr->head);
         MMI_COPY_VEC_A3(dst, curPos);
     }
     tr->valid[tr->head] = 1;

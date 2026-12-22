@@ -1,5 +1,5 @@
 #include "p8_particle_setup.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_types.h"
 #include "p7_overlay.h"
 
@@ -10,7 +10,7 @@ extern int D_01B07E00;
 extern P8PppMgr D_01B07E08;
 extern int D_01B07E48;
 extern u8 *D_01B07E4C;
-extern P9Vm D_01B07E50;
+extern EffectScript D_01B07E50;
 extern u8 *D_01B07ED0;
 extern u8 *D_01B07ED4;
 extern u8 *D_01B07ED8;
@@ -22,7 +22,7 @@ extern void func_01B01718(void);
 extern void func_01B01858(void);
 extern void func_01B018E0(void);
 extern void func_01B07D20(void *, int);
-extern void func_01B07A90(P9Vm *, P9Word *);
+extern void func_01B07A90(EffectScript *, EffectScriptWord *);
 extern void func_01B040C0(int);
 extern P8Task *func_01B04850(P8TaskFn);
 extern void func_01B04A18(P8Task *);

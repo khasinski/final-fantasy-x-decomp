@@ -90,13 +90,13 @@ void func_01B04B80(void)
     Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }
 
-void func_01B04D18(P9Vm *task)
+void func_01B04D18(EffectScript *task)
 {
     DirectGroup *group = &D_01B0DCA8->subB;
 
     if (group->count == group->completed) {
         group->done = 1;
-        task->state = P9_RUNNING;
+        task->state = EFFECT_SCRIPT_RUNNING;
     }
 }
 

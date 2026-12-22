@@ -1,7 +1,7 @@
 #include "p8_particle_setup.h"
 /* 09413 init (200 B). */
 
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 
 extern u32 g_ovl_6750;
@@ -11,13 +11,13 @@ extern s32 g_ovl_3d0[2];
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern P9Word g_ovl_dat_0388[];
-extern P9Vm g_ovl_6890;
+extern EffectScriptWord g_ovl_dat_0388[];
+extern EffectScript g_ovl_6890;
 extern P8PppMgr g_ovl_mgr;
 
 extern void fn_ovl_0ad0(u32);
 extern void fn_ovl_3668(void *, void *, void *, s32);
-extern void fn_ovl_6620(P9Vm *, P9Word *);
+extern void fn_ovl_6620(EffectScript *, EffectScriptWord *);
 extern s32 fn_ovl_33e0(void *);
 extern void fn_ovl_35a8(s32);
 extern void fn_ovl_0960(void);

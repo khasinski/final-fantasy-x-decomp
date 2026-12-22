@@ -1,16 +1,16 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "model_particle_scene.h"
 #include "vu0.h"
 
 extern ParticleScene9607 *D_01B0BC98;
 extern u32 D_01B0BCA0;
 extern u32 D_01B010A4;
-extern P9Vm D_01B0BBB8;
-extern P9Vm D_01B0BC18;
+extern EffectScript D_01B0BBB8;
+extern EffectScript D_01B0BC18;
 extern P8Motion D_01B0BC78;
 extern void func_01B08678(void);
-extern int func_01B0A8A0(P9Vm *);
+extern int func_01B0A8A0(EffectScript *);
 extern int func_01B06470(P8Motion *);
 extern void func_01B08EA0(void);
 extern void func_01B020C8(void);

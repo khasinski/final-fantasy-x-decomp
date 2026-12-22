@@ -22,7 +22,7 @@ extern s32 func_01B01520(s32);
 
 void ovl_09328_0e18(P8Task *s2)
 {
-    P9Vec v;
+    EffectVec v;
     s32 s1 = func_01B03210(&D_01B064B8);
     s32 s0;
     s32 r;

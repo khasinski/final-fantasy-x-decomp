@@ -1,15 +1,15 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "task_transition.h"
 
 extern P8Motion D_01B08468;
-extern P9Vm D_01B08408;
+extern EffectScript D_01B08408;
 extern u8 D_01B085F8[];
 extern void *D_01B089D4;
 extern void D_01B00DB8(P8Task *);
 
 extern int func_01B03678(P8Motion *);
-extern s32 func_01B07AA8(P9Vm *);
+extern s32 func_01B07AA8(EffectScript *);
 extern s32 func_01B045D8(void *, void *);
 
 void ovl_09314_12c8(P8Task *s2)

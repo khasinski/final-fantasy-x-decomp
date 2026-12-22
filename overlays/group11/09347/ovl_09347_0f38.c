@@ -1,5 +1,5 @@
 #include "p8_motion.h"
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "p8_types.h"
 #include "blur_track.h"
 #include "common.h"
@@ -17,8 +17,8 @@ typedef struct {
 } CamObj_09347;
 
 extern P8Motion D_01B07DD8;
-extern P9Vm D_01B07D18;
-extern P9Vm D_01B07D78;
+extern EffectScript D_01B07D18;
+extern EffectScript D_01B07D78;
 extern P8PppMgr D_01B07E88;
 extern void *D_01B08134;
 extern void D_01B00CC0(P8Task *);
@@ -29,7 +29,7 @@ extern u8 D_01B006B0[];
 extern u8 D_01B006F0[];
 
 extern int func_01B03110(P8Motion *);
-extern s32 func_01B064C8(P9Vm *);
+extern s32 func_01B064C8(EffectScript *);
 extern s32 func_01B04070(P8PppMgr *, void *);
 extern void func_01B06708(void);
 extern void func_01B02338(s32, s32);

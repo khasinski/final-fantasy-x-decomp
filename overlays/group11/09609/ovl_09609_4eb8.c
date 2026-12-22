@@ -61,12 +61,12 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
 
 void func_01B05058(P8Task *arg0) {
     float t;
-    P9Vec prev;
+    EffectVec prev;
     BounceFlight *obj;
     FlightScene *s;
     BounceGroup *sub;
-    P9Vec *pos;
-    P9Vec *vel;
+    EffectVec *pos;
+    EffectVec *vel;
     float floorY;
     float a;
     s32 alpha;
@@ -169,7 +169,7 @@ void func_01B05058(P8Task *arg0) {
 }
 
 void func_01B053A0(P8Task *arg0) {
-    P9Vec pos;
+    EffectVec pos;
     BounceFlight *obj;
     BounceGroup *sub;
     float t;
@@ -218,15 +218,15 @@ void func_01B053A0(P8Task *arg0) {
 }
 
 void func_01B05530(P8Task *arg0) {
-    P9Vec pos;
-    P9Vec rot;
-    P9Vec zero;
+    EffectVec pos;
+    EffectVec rot;
+    EffectVec zero;
     BounceFlight *obj;
     FlightScene *s;
     BounceGroup *sub;
-    P9Vec *v270;
-    P9Vec *v260;
-    P9Vec *v280;
+    EffectVec *v270;
+    EffectVec *v260;
+    EffectVec *v280;
     float t;
     s32 i;
 

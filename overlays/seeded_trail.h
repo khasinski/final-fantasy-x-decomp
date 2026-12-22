@@ -1,12 +1,12 @@
 #ifndef FFX_SEEDED_TRAIL_H
 #define FFX_SEEDED_TRAIL_H
 
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 /* Each sample becomes drawable only after its first position update. */
 typedef struct {
     ShapePlayer animation;
-    P9Vec position[32];
+    EffectVec position[32];
     ShapeColor startColor, endColor;
     float startScale, endScale;
     float spacing;

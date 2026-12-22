@@ -1,7 +1,7 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09393 (shared 0x01B00C10..0x01B00DB4, also in 09635)
  * Load base: 0x01B00000, .text: 0x01B00C10..0x01B00DB4 (3 functions)
  */
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ffx/oef2.h"
 #include "p8_types.h"
@@ -15,12 +15,12 @@ typedef struct Cfg09393_09393_0c10 {
 } Cfg09393_09393_0c10;
 
 extern u8 D_01B00040[];
-extern P9Word D_01B00678[];
+extern EffectScriptWord D_01B00678[];
 extern Cfg09393_09393_0c10 D_01B00740;
 extern P8PppMgr D_01B07AE8;
 extern int D_01B07B28;
 extern void *D_01B07B2C;
-extern P9Vm D_01B07B30;
+extern EffectScript D_01B07B30;
 extern void *D_01B07C10;
 extern Oef2Hdr D_01B0DB50;
 extern u8 D_01B93700[];
@@ -35,7 +35,7 @@ void func_01B03AD0(int a0);
 u8 *func_01B04260(void *fn);
 void func_01B04428(void *p);
 void func_01B044E8(void *a0, void *a1, void *a2, int a3);
-void func_01B074A0(P9Vm *, P9Word *);
+void func_01B074A0(EffectScript *, EffectScriptWord *);
 
 void func_01B00C10(void)
 {

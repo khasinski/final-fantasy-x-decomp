@@ -1,7 +1,7 @@
 #ifndef FFX_SHAPE_PARTICLE_H
 #define FFX_SHAPE_PARTICLE_H
 
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 /* Common prefix of particles returned by the battle effect allocators. */
 typedef struct {

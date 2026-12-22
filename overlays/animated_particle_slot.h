@@ -1,7 +1,7 @@
 #ifndef FFX_ANIMATED_PARTICLE_SLOT_H
 #define FFX_ANIMATED_PARTICLE_SLOT_H
 
-#include "p9_motion_types.h"
+#include "effect_motion_types.h"
 
 typedef struct {
     float pos[4];

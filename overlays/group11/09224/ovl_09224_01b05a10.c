@@ -4,9 +4,9 @@
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
 void func_01B038A0(P8Task *task);
-void func_01B048B0(P9Vec *rot, P9Vec *from, P9Vec *to);
+void func_01B048B0(EffectVec *rot, EffectVec *from, EffectVec *to);
 void func_01B04F68(Flight *s, float m[4][4], int a2);
-void func_01B051A8(AnimatedTrail *p, float m[4][4], P9Vec *pos);
+void func_01B051A8(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
 void func_01B05AB8(P8Task *task);
 void func_01B05C90(P8Task *task);
@@ -14,7 +14,7 @@ void func_01B05C90(P8Task *task);
 void func_01B05A10(Flight *s, float speed)
 {
     float m[4][4];
-    P9Vec rot;
+    EffectVec rot;
     P8Task *task;
 
     s->vel.x = 0.0f;
@@ -37,7 +37,7 @@ void func_01B05AB8(P8Task *task)
     float m[4][4];
     float diff[4];
     Flight *s = task->arg.work;
-    P9Vec *target;
+    EffectVec *target;
     float len;
 
     if (s->delay > 0) {

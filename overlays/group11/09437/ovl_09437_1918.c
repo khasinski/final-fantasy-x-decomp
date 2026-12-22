@@ -1,4 +1,4 @@
-#include "p9_vm.h"
+#include "effect_script.h"
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "ovl_resident.h"
@@ -21,7 +21,7 @@ void func_01B01918(void) {
     D_01B0A5FC = op_func_after_ot3d_set(func_01B014C0, 0, 0, 0);
 }
 
-void func_01B01968(P9Vm *arg0) {
+void func_01B01968(EffectScript *arg0) {
     s32 v = func_01B03878(-1);
 
     switch (D_01B0A604) {
@@ -42,7 +42,7 @@ void func_01B01968(P9Vm *arg0) {
         D_01B0A600++;
         if (D_01B0A600 >= 10) {
             D_01B0A604 = 3;
-            arg0->state = P9_RUNNING;
+            arg0->state = EFFECT_SCRIPT_RUNNING;
         }
         break;
     }
