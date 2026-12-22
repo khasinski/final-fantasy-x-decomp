@@ -20,67 +20,67 @@ typedef struct {
 
 extern u8 D_01B00B50[];
 extern u8 D_01B04350[];
-extern u32 D_01B0FA7C;
+extern void *D_01B0FA7C;
 
 
 void ovl_09432_4428(OvlObj4428 *obj, void *a1, float f12)
 {
     union {
-        u32 w[10];
+        void *w[10];
         struct {
-            u32 pad[4];
-            u32 m2[6];
+            void *pad[4];
+            void *m2[6];
         } s;
     } msg;
-    u32 v940;
-    register u32 v910 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
+    void *v940;
+    register void *v910 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *p170 = obj->sub170;
     u8 *p1a0 = obj->sub1A0;
     u8 *p20 = obj->sub20;
-    u32 *p2;
+    void **p2;
 
-    msg.w[0] = (u32)obj;
-    msg.w[1] = (u32)D_01B04350;
-    msg.w[2] = (u32)obj;
+    msg.w[0] = obj;
+    msg.w[1] = D_01B04350;
+    msg.w[2] = obj;
     func_01B0E668(&msg);
 
-    msg.w[0] = (u32)D_01B00B50;
-    msg.w[1] = (u32)obj;
+    msg.w[0] = D_01B00B50;
+    msg.w[1] = obj;
     func_01B0EA70(&msg);
 
-    msg.w[0] = (u32)p170;
-    msg.w[1] = (u32)D_01B00B68;
+    msg.w[0] = p170;
+    msg.w[1] = D_01B00B68;
     func_01B09D38(&msg);
 
     func_002DD0B0(obj->sub190, a1);
     obj->f19C = 1.0f;
 
-    msg.w[0] = (u32)p1a0;
-    msg.w[1] = (u32)D_01B00B68;
+    msg.w[0] = p1a0;
+    msg.w[1] = D_01B00B68;
     func_01B09D38(&msg);
 
-    v940 = (u32)D_01B00940;
+    v940 = D_01B00940;
     obj->f1C8 = 1.0f;
     p2 = msg.s.m2;
     f12 *= 0.25f;
-    msg.s.m2[0] = (u32)p20;
-    v910 = (u32)D_01B00910;
+    msg.s.m2[0] = p20;
+    v910 = D_01B00910;
     obj->f1C0 = 1.0f;
-    p2[1] = (u32)D_01B00B68;
+    p2[1] = D_01B00B68;
     f12 += 0.1f;
     obj->f1C4 = 1.0f;
     p2[2] = v940;
     obj->f1CC = f12;
-    msg.s.m2[3] = (u32)p170;
-    *(volatile u32 *)&p2[4] = v910;
-    msg.s.m2[5] = (u32)p1a0;
+    msg.s.m2[3] = p170;
+    *(void *volatile *)&p2[4] = v910;
+    msg.s.m2[5] = p1a0;
     func_01B0B558(p2);
 
-    msg.w[0] = (u32)obj->sub1D0;
-    msg.w[1] = (u32)D_01B00B88;
-    msg.w[2] = (u32)p20;
+    msg.w[0] = obj->sub1D0;
+    msg.w[1] = D_01B00B88;
+    msg.w[2] = p20;
     msg.w[3] = D_01B0FA7C;
-    msg.w[4] = (u32)D_01B0FA50;
+    msg.w[4] = D_01B0FA50;
     msg.w[5] = 0;
     func_01B0D6B8(&msg);
 
