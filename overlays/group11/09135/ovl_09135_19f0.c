@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void fn_ovl_14e0(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2310(void *);
 extern void fn_ovl_7068(void *);
@@ -31,7 +31,7 @@ int ovl_09135_19f0(void) {
     void **m16;
     u8 b;
 
-    fn_ovl_14e0();
+    ego_targets_init_battle();
     g_ovl_p4c = g_ovl_buf_ca;
     m1 = g_ovl_dat_08a0;
     EgoTaskTag_init(&m1);

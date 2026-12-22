@@ -21,7 +21,7 @@ extern EgoFadeObj D_01B02650;
 extern struct HeapMgr D_01B0DC90;
 extern void *D_01B0DCBC;
 
-extern int func_01B02A48(int);
+extern int ego_chr_is_flying(int);
 extern void EgoTgts_init(EgoTgtsInit *);
 extern void func_01B048E0(void *);
 extern void func_01B04918(void *);
@@ -113,7 +113,7 @@ void func_01B02D98(EgoGroupCallback *arg)
             func_01B09798(&msg.link);
             xf->order = 1;
 
-            if (func_01B02A48(P6_GROUP_SLOT(grp, eff->index)->character.id)) {
+            if (ego_chr_is_flying(P6_GROUP_SLOT(grp, eff->index)->character.id)) {
                 msg.p[0] = P6_GROUP_SLOT(grp, eff->index);
                 msg.p[1] = &pos->v;
                 func_01B048E0(&msg);

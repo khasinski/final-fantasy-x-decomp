@@ -19,7 +19,7 @@ extern u8 g_sym_0fb0[];
 extern s32 D_01B00F50;
 extern int D_01B00B80;
 
-extern void func_01B0B538(void);
+extern void ego_sync_camera_and_pause(void);
 extern void func_01B14D30(void *msg);
 extern void EgoTaskTag_run_tasks(void *msg);
 extern void EgoCtrl_visit(void *msg);
@@ -34,7 +34,7 @@ s32 ovl_09641_01b0d198(void)
     }
 
     g_PppCurrentHeapMgr = g_sym_1a040;
-    func_01B0B538();
+    ego_sync_camera_and_pause();
 
     D_01B0ACA0 = 0;
     D_01B1B0C4 = D_01B1B0C0;

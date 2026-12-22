@@ -16,10 +16,10 @@ typedef struct {
 } Ovl9141Arg8580;
 
 extern void func_01B086D0(Ovl9141Arg8580 *arg);
-extern s32 func_01B087E0(u8 a);
+extern s32 ego_chr_get_yaw16(u8 a);
 
 void func_01B08580(register Ovl9141Arg8580 *arg)
 {
     func_01B086D0(arg);
-    arg->p->w24 = func_01B087E0(arg->p->b34) + arg->p->w30;
+    arg->p->w24 = ego_chr_get_yaw16(arg->p->b34) + arg->p->w30;
 }

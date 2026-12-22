@@ -80,7 +80,7 @@ struct Oef2Hdr;
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
 void sceVu0CopyVector(void *, void *);
 
-void func_01B06360(void);
+void ego_targets_init_battle(void);
 void func_01B079D0(void *);
 void func_01B09818(void *);
 void func_01B0C9E8(void *);
@@ -123,7 +123,7 @@ s32 func_01B09888(void)
 {
     float f38;
 
-    func_01B06360();
+    ego_targets_init_battle();
     D_01B0004C = D_01D4B540;
     op_oef2_set2(D_01B00730);
     op_oef2_set2(D_01B00734);

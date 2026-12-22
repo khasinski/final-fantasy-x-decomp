@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern float func_01B08410(float);
+extern float ego_sqrtf(float);
 
 int func_01B07FD8(int mode, float y, float g, float vy, float *out)
 {
@@ -24,7 +24,7 @@ int func_01B07FD8(int mode, float y, float g, float vy, float *out)
         return 0;
     }
 
-    tmp = func_01B08410(d);
+    tmp = ego_sqrtf(d);
     r1 = -b + tmp;
     r2 = -b - tmp;
     tmp = 1.0f / (2.0f * a);

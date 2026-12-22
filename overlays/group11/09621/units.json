@@ -434,7 +434,7 @@
     "functions": 1,
     "discovered_code_bytes": 264,
     "syms": {
-      "func_01B05758": "0x01B05758",
+      "ego_sync_camera_and_pause": "0x01B05758",
       "EgoTaskTag_run_tasks": "0x01B16F40",
       "func_01B12B98": "0x01B12B98",
       "EgoCtrl_visit": "0x01B0D000",
@@ -528,7 +528,7 @@
     "functions": 1,
     "discovered_code_bytes": 596,
     "syms": {
-      "func_01B05680": "0x01B05680",
+      "ego_targets_init_battle": "0x01B05680",
       "EgoTaskTag_init": "0x01B16DE8",
       "func_01B0CF88": "0x01B0CF88",
       "func_01B0DDB8": "0x01B0DDB8",

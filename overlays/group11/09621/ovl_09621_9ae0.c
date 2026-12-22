@@ -3,7 +3,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void func_01B05680(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B0CF88(void *);
 extern void func_01B0DDB8(void *);
@@ -55,7 +55,7 @@ s32 func_01B09AE0(void) {
     void *tmp0;
     void *tmp1;
 
-    func_01B05680();
+    ego_targets_init_battle();
     D_01B0004C = D_01DF2BE0;
 
     tmp0 = D_01B00B80;

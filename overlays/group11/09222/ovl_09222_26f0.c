@@ -38,7 +38,7 @@ extern u8 D_01C73120[];
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 
-extern void func_01B01C30(void);
+extern void ego_targets_init_battle(void);
 extern void func_01B01EF8(void);
 extern void func_01B02580(void);
 extern void func_01B02690(void);
@@ -51,7 +51,7 @@ extern void func_01B07900(void *);
 extern void func_01B093A8(void *);
 extern void func_01B0AAA8(void *);
 extern void EgoTaskTag_init(void *);
-extern float func_01B0EB20(float *);
+extern float ego_vec_angle_xz(float *);
 
 int ovl_09222_26f0(void)
 {
@@ -79,7 +79,7 @@ int ovl_09222_26f0(void)
     } u;
     u8 *ca0;
 
-    func_01B01C30();
+    ego_targets_init_battle();
 
     D_01B0004C = D_01C73120;
 
@@ -170,7 +170,7 @@ int ovl_09222_26f0(void)
     MsGetChrPos(D_01B00428, u.s10.u10.v1);
     sceVu0SubVector(u.v0, u.s10.u10.v1, u.v0);
     {
-        float ang = func_01B0EB20(u.v0);
+        float ang = ego_vec_angle_xz(u.v0);
         MsSetChrRot(D_01B00418, ang);
     }
 

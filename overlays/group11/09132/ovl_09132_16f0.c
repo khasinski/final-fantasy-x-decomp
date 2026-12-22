@@ -6,7 +6,7 @@ extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_2c88(void *msg);
 extern void fn_ovl_5a28(void *msg);
 extern void fn_ovl_6bb0(ComponentTransformInit *msg);
-extern int fn_ovl_0f68(int);
+extern int ego_chr_is_flying(int);
 extern void fn_ovl_29e8(void *msg);
 extern void fn_ovl_8d10(void *msg);
 extern void fn_ovl_84a0(void *msg);
@@ -125,7 +125,7 @@ void ovl_09132_16f0(Ovl9124Eff_09132_16f0 *eff)
     }
     fn_ovl_6bb0(transform);
 
-    if (fn_ovl_0f68(g_ovl_b_4a0) != 0) {
+    if (ego_chr_is_flying(g_ovl_b_4a0) != 0) {
         message.words[0] = p920;
         message.words[1] = &eff->f170;
         message.words[2] = 0;

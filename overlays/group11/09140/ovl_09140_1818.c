@@ -58,7 +58,7 @@ extern void EgoTaskTag_push_back(void *);
 extern void fn_ovl_3268(void *);
 extern void fn_ovl_6cc0(void *);
 extern void fn_ovl_9430(void *);
-extern int fn_ovl_13b8(int);
+extern int ego_chr_is_flying(int);
 extern void fn_ovl_2fc8(void *);
 extern void fn_ovl_b590(void *);
 extern void fn_ovl_ad20(void *);
@@ -128,7 +128,7 @@ void ovl_09140_1818(Arg09140 *arg0)
         }
     }
 
-    if (fn_ovl_13b8(D_01B00590) != 0) {
+    if (ego_chr_is_flying(D_01B00590) != 0) {
         a.c2fc8.a = D_01B00C30;
         a.c2fc8.b = &arg0->f140;
         a.c2fc8.c = 0;

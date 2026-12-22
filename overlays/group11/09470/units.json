@@ -54,7 +54,7 @@
       "D_01B00898": "0x01B00898",
       "D_01B008B8": "0x01B008B8",
       "D_01B101A0": "0x01B101A0",
-      "func_1B03438": "0x01B03438",
+      "ego_sync_camera_and_pause": "0x01B03438",
       "EgoCtrl_visit": "0x01B05728",
       "func_1B0BD20": "0x01B0BD20",
       "EgoTaskTag_run_tasks": "0x01B0F250"

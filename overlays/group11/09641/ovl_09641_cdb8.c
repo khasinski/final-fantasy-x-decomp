@@ -25,7 +25,7 @@ extern void *D_01B1B0C0;
 extern u8 D_01C072E0[];
 extern u8 D_01D072E0[];
 
-extern void func_01B0B460(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B0EC00(void *);
 struct Oef2Hdr;
@@ -45,7 +45,7 @@ s32 func_01B0CDB8(void) {
     s32 i;
     u8 *p;
 
-    func_01B0B460();
+    ego_targets_init_battle();
     D_01B1B0C0 = D_01D072E0;
     D_01B0004C = D_01D072E0 + 0x5190;
 

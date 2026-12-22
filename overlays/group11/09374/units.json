@@ -10,7 +10,7 @@
     "functions": 1,
     "discovered_code_bytes": 276,
     "syms": {
-      "fn_ovl_30ad0": "0x01B30AD0",
+      "ego_targets_init_battle": "0x01B30AD0",
       "fn_ovl_311f8": "0x01B311F8",
       "fn_ovl_31d00": "0x01B31D00",
       "EgoTaskTag_init": "0x01B39EB8",
@@ -41,7 +41,7 @@
         "text_start": "0x01B31260",
         "text_end": "0x01B31374",
         "syms": {
-          "fn_ovl_30ad0": "0x01B30AD0",
+          "ego_targets_init_battle": "0x01B30AD0",
           "fn_ovl_311f8": "0x01B311F8",
           "fn_ovl_31d00": "0x01B31D00",
           "EgoTaskTag_init": "0x01B39EB8",
@@ -69,7 +69,7 @@
         "text_start": "0x01B06198",
         "text_end": "0x01B062AC",
         "syms": {
-          "fn_ovl_30ad0": "0x01B05650",
+          "ego_targets_init_battle": "0x01B05650",
           "fn_ovl_311f8": "0x01B06140",
           "fn_ovl_31d00": "0x01B06C18",
           "EgoTaskTag_init": "0x01B0EDD0",

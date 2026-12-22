@@ -37,7 +37,7 @@
       "D_01B0F780": "0x01B0F780",
       "D_01C05DC0": "0x01C05DC0",
       "D_01D05DC0": "0x01D05DC0",
-      "func_01B02510": "0x01B02510",
+      "ego_targets_init_battle": "0x01B02510",
       "func_01B03CC8": "0x01B03CC8",
       "func_01B05840": "0x01B05840",
       "EgoTaskTag_init": "0x01B0E6B0"

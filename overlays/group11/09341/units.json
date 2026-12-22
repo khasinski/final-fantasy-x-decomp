@@ -157,7 +157,7 @@
       "D_01B0DEEC": "0x01B0DEEC",
       "D_01B97FD0": "0x01B97FD0",
       "D_01C17FD0": "0x01C17FD0",
-      "func_01B01AB8": "0x01B01AB8",
+      "ego_targets_init_simple": "0x01B01AB8",
       "func_01B02208": "0x01B02208",
       "func_01B041F0": "0x01B041F0",
       "EgoTaskTag_init": "0x01B0CE18"

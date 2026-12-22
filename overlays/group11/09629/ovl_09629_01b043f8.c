@@ -12,7 +12,7 @@ extern T6_PrOps D_01B00050;
 extern HeapMgr D_01B0E470;
 extern u8 D_01B00B40[];
 
-extern void func_01B028F0(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B051E8(void *);
 extern void pppFpIDoff(int);
@@ -25,7 +25,7 @@ int func_01B043F8(void)
 {
     HeapCfg *v0;
 
-    func_01B028F0();
+    ego_targets_init_battle();
     D_01B0004C = D_01CE8030;
     call_d3a0(D_01B00A20);
     call_51e8(D_01B00A38, 0);

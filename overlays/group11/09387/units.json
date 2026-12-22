@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 276,
     "syms": {
-      "fn_ovl_1f30": "0x01B01F30",
+      "ego_targets_init_battle": "0x01B01F30",
       "fn_ovl_2878": "0x01B02878",
       "fn_ovl_3488": "0x01B03488",
       "EgoTaskTag_init": "0x01B0C2F8",

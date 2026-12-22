@@ -17,7 +17,7 @@ extern P8PppCfg *g_sym_c15c;
 extern u8 g_buf_start[];
 extern u8 g_buf_end[];
 
-extern void g_fn_a4a0(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void g_fn_0cf0(void *);
 extern void g_fn_d790(void *);
@@ -32,7 +32,7 @@ int func_01B0D7F0(void)
     void *p1;
     void *p2;
 
-    g_fn_a4a0();
+    ego_targets_init_battle();
     g_sym_004c = g_buf_end;
     p1 = g_sym_0cc0;
     EgoTaskTag_init(&p1);

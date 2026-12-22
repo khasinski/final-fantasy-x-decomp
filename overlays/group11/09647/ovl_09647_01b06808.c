@@ -97,7 +97,7 @@ int MsGetChrMotionLevel(int);
 void _pppInitData(void *, void *);
 void pppInitEnv(void *, void *, void *, s32);
 
-void func_01B04D30(void);
+void ego_targets_init_battle(void);
 void func_01B062B8(void);
 void func_01B066E0(void *);
 void func_01B0B3B0(void *);
@@ -146,7 +146,7 @@ s32 func_01B06808(void)
        below must wait for it, which delays that call one issue slot in the first scheduling
        pass and gives retail's order for the setup that follows it. */
     __asm__("" : "=m"(dir[0]));
-    func_01B04D30();
+    ego_targets_init_battle();
     {
         u8 *base = D_01C8B2A0;
         D_01B00A40 = base;

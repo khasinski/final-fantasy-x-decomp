@@ -218,7 +218,7 @@
     "functions": 4,
     "discovered_code_bytes": 224,
     "syms": {
-      "func_01B097E0": "0x01B097E0",
+      "EgoStdMat_visit": "0x01B097E0",
       "func_01B097A0": "0x01B097A0",
       "func_01B09BE0": "0x01B09BE0",
       "func_01B09C20": "0x01B09C20"

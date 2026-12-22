@@ -21,7 +21,7 @@ typedef struct {
     u8 sub594[0x40];
 } Work9718;
 
-extern s32 fn_ovl_3568(s32);
+extern s32 ego_chr_is_flying(s32);
 extern void fn_ovl_38b8(void);
 extern void fn_ovl_3a00(void);
 extern void EgoTask_init(void *);
@@ -56,7 +56,7 @@ void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
     float c10;
     float cm5;
 
-    if (fn_ovl_3568(target->id) != 0) {
+    if (ego_chr_is_flying(target->id) != 0) {
         p[0] = w;
         p[1] = (void *)fn_ovl_38b8;
         p[2] = w;

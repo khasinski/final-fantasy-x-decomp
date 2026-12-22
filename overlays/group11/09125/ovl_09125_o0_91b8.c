@@ -11,7 +11,7 @@ extern EgoFloat4 g_pppChrScale;
 extern void *g_pppPacketPtr;
 
 extern void EgoNode_visit(EgoIter *it);
-extern void func_01B09888(EgoFloat4 *dst, EgoFloat4 *src, float s);
+extern void ego_vec3_scale(EgoFloat4 *dst, EgoFloat4 *src, float s);
 extern int ego_ppp_run_part(HeapMgr *mgr, Slot80 *pobj, int flags);
 extern void func_01B09948(EgoNdPart *o);
 
@@ -70,7 +70,7 @@ void EgoNdPart_visit(register EgoIter *it)
     sceVu0ScaleVector(&g_pppWorldMatrix[0], &g_pppWorldMatrix[0], scl.x);
     sceVu0ScaleVector(&g_pppWorldMatrix[1], &g_pppWorldMatrix[1], scl.y);
     sceVu0ScaleVector(&g_pppWorldMatrix[2], &g_pppWorldMatrix[2], scl.z);
-    func_01B09888(&scl, &scl, o->transform->scale.w);
+    ego_vec3_scale(&scl, &scl, o->transform->scale.w);
     sceVu0MulVector(&scl, &scl, &o->transform->scale);
     scl.w = 1.0f;
     sceVu0CopyVector(o->particle.pose.scale, &scl);

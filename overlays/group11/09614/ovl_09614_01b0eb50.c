@@ -30,7 +30,7 @@ extern int g_word_0b84;
 extern u8 g_sym_1b0ace8[];
 extern u8 g_sym_1b0aca8[];
 
-extern void g_fn_b330(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void g_fn_12188(void *);
 extern void _pppInitData(P8PppCfg *, void *);
@@ -46,7 +46,7 @@ int func_01B0EB50(void)
     void *p2;
     int i;
 
-    g_fn_b330();
+    ego_targets_init_battle();
 
     g_ptr_1b1e640 = g_sym_1d04720;
     g_ptr_004c = g_sym_1d04720 + 0x5190;

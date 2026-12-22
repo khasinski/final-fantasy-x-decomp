@@ -65,7 +65,7 @@ void ovl_09726_3bd8(void **arg) {
             fn_ovl_9a08(message.words);
 
             sceVu0CopyVector(&eff->f270, eff->b240);
-            if (fn_ovl_3888(eff->p590->w54) != 0) {
+            if (ego_chr_is_flying(eff->p590->w54) != 0) {
                 eff->f274 += 20.0f;
             } else {
                 eff->f274 += 4.0f;

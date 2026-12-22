@@ -20,7 +20,7 @@ extern u32 D_01B00F50;
 extern u32 D_01B1FBD8;
 extern int D_01B00B80;
 
-extern void func_01B0B488(void);
+extern void ego_sync_camera_and_pause(void);
 extern void EgoTaskTag_run_tasks(void *);
 extern void EgoCtrl_visit(void *);
 extern void MsEffectTerminate(int);
@@ -34,7 +34,7 @@ void func_01B0F2D8(void *arg0, void *arg1)
     }
 
     g_PppCurrentHeapMgr = D_01B1EB50;
-    func_01B0B488();
+    ego_sync_camera_and_pause();
 
     ctx.node = D_01B00D30;
     ctx.tick = D_01B00964;

@@ -1,5 +1,5 @@
 typedef unsigned char u8;
-extern void fn_ovl_1310(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2110(void *);
 extern void fn_ovl_7420(void *);
@@ -29,7 +29,7 @@ extern u8 g_ovl_dat_1c975e0[];
 int ovl_09134_1870(void) {
     void *m0[2];
     void *m1;
-    fn_ovl_1310();
+    ego_targets_init_battle();
     g_ovl_ptr_4c = g_ovl_dat_1c975e0;
     m1 = g_ovl_dat_8f0;
     EgoTaskTag_init(&m1);

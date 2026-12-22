@@ -22,7 +22,7 @@ typedef struct {
     u16 h18;
 } Obj8B8;
 
-extern void func_1B03438(void);
+extern void ego_sync_camera_and_pause(void);
 extern void EgoTaskTag_run_tasks(CallArg1 *);
 extern void func_1B0BD20(CallArg0 *);
 extern void EgoCtrl_visit(CallArg0 *);
@@ -48,7 +48,7 @@ s32 ovl_09470_3e20(void)
     }
     g_PppCurrentHeapMgr = &D_01B101A0;
     D_01B00048 = D_01B0004C;
-    func_1B03438();
+    ego_sync_camera_and_pause();
     D_01B00894++;
     c1.p00 = &D_01B00880;
     EgoTaskTag_run_tasks(&c1);

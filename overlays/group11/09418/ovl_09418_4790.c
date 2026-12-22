@@ -36,7 +36,7 @@ extern Entry4790 *D_01B005D4;
 extern u8 D_01B0F4C0[];
 extern u32 D_01B00780;
 
-void func_01B02E58(void);
+void ego_sync_camera_and_pause(void);
 void EgoTaskTag_run_tasks(void *);
 void func_01B0A738(void *);
 void EgoCtrl_visit(void *);
@@ -56,7 +56,7 @@ int func_01B04790(void)
     if (D_01B00044 >= 4) {
         g_PppCurrentHeapMgr = D_01B0F4D0;
         D_01B00048 = D_01B0004C;
-        func_01B02E58();
+        ego_sync_camera_and_pause();
         D_01B00B54++;
         arg.p10 = &D_01B00B40;
         EgoTaskTag_run_tasks(&arg.p10);

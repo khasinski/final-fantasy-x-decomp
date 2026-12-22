@@ -19,7 +19,7 @@ extern HeapCfg *g_eddc;
 extern u8 g_heap1[];
 extern u8 g_heap2[];
 
-extern void fn_3730(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(PtrArg *);
 extern void fn_4ea8(Arg2i *);
 extern void fn_43b0(void *);
@@ -29,7 +29,7 @@ int ovl_09662_4408(void)
     Arg2i a2;
     PtrArg a1;
 
-    fn_3730();
+    ego_targets_init_battle();
     g_4c = g_heap2;
     a1.p = g_8b0;
     EgoTaskTag_init(&a1);

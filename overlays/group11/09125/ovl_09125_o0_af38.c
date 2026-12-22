@@ -1,7 +1,7 @@
 /* Shared P6 -O0 helper (117 instances): VU0 scalar sqrtf. */
 #include "p6_overlay.h"
 
-float func_01B0AF38(register float x)
+float ego_sqrtf(register float x)
 {
     float buf[4];
 

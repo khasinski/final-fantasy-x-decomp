@@ -10,7 +10,7 @@ extern int g_ovl_75c;
 extern u8 g_ovl_b34;
 extern void *g_PppCurrentHeapMgr;
 
-extern void fn_ovl_1e98(void);
+extern void ego_sync_camera_and_pause(void);
 extern void EgoTaskTag_run_tasks(void *);
 extern void fn_ovl_8d58(void *);
 extern void EgoCtrl_visit(void *);
@@ -31,7 +31,7 @@ int ovl_09522_2a28(void)
     func_002B37A0();
     g_PppCurrentHeapMgr = g_ovl_d1d0;
     g_ovl_48 = g_ovl_4c;
-    fn_ovl_1e98();
+    ego_sync_camera_and_pause();
 
     g_ovl_b34++;
     a10 = g_ovl_b20;

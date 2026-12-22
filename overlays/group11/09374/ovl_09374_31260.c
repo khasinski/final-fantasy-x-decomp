@@ -1,7 +1,7 @@
 #include "externs.h"
 typedef unsigned char u8;
 
-extern void fn_ovl_30ad0(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *msg);
 extern void fn_ovl_31d00(void *msg);
 extern void fn_sys_2b4980(void *a0);
@@ -28,7 +28,7 @@ int ovl_09374_31260(void) {
     void *m0[2];
     void *p;
 
-    fn_ovl_30ad0();
+    ego_targets_init_battle();
     g_ovl_ptr_4c = g_ovl_dat_180070;
 
     call_39eb8(g_ovl_dat_750);

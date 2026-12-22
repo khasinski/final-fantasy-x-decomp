@@ -1,7 +1,7 @@
 #include "p6_overlay.h"
 
 /* F7 TU rank 5: ray / sphere intersection, direction angles and an orbit solver. Compiled
- * with -O0. The TU's next function func_01B0CBD0 (sqrtf through VU0 vsqrt, inline asm in the
+ * with -O0. The TU's next function ego_sqrtf (sqrtf through VU0 vsqrt, inline asm in the
  * original; TU rank 172) is not part of this unit. */
 
 typedef struct EgoRay {
@@ -11,13 +11,13 @@ typedef struct EgoRay {
     float t;                /* 0x24 out: nearest hit distance */
 } EgoRay;
 
-float func_01B0CBD0(float x);               /* sqrtf (VU0) */
+float ego_sqrtf(float x);               /* sqrtf (VU0) */
 double func_002E76D0(double x);             /* atan */
 double func_002E8C28(double y, double x);   /* atan2 */
 void sceVu0SubVector(void *dst, void *a, void *b);
-float func_01B0C0E8(float *v);
+float ego_vec_angle_xz(float *v);
 
-int func_01B0BE70(EgoRay *ray)
+int ego_ray_sphere_hit(EgoRay *ray)
 {
     float a;
     float b;
@@ -41,19 +41,19 @@ int func_01B0BE70(EgoRay *ray)
     if (d < 0.0f) {
         return 0;
     }
-    ray->t = (c - func_01B0CBD0(d)) / b;
+    ray->t = (c - ego_sqrtf(d)) / b;
     return 1;
 }
 
-float func_01B0C080(EgoFloat4 *a, EgoFloat4 *b)
+float ego_vec_diff_angle_xz(EgoFloat4 *a, EgoFloat4 *b)
 {
     EgoFloat4 d;
 
     sceVu0SubVector(&d, a, b);
-    return func_01B0C0E8(&d.x);
+    return ego_vec_angle_xz(&d.x);
 }
 
-float func_01B0C0E8(float *v)
+float ego_vec_angle_xz(float *v)
 {
     float s;
 
@@ -74,7 +74,7 @@ float func_01B0C0E8(float *v)
     return s;
 }
 
-float func_01B0C390(float *v)
+float ego_vec_angle_yw(float *v)
 {
     float s;
 
@@ -95,7 +95,7 @@ float func_01B0C390(float *v)
     return s;
 }
 
-float func_01B0C650(float *v)
+float ego_vec_angle_wy(float *v)
 {
     float s;
 
@@ -116,7 +116,7 @@ float func_01B0C650(float *v)
     return s;
 }
 
-int func_01B0C910(int far, float a, float b, float c, float d, float *dist, float *angle)
+int ego_solve_arc_intercept(int far, float a, float b, float c, float d, float *dist, float *angle)
 {
     float d2;
     float c2;
@@ -137,7 +137,7 @@ int func_01B0C910(int far, float a, float b, float c, float d, float *dist, floa
     if (disc < 0.0f) {
         return 0;
     }
-    disc = func_01B0CBD0(disc);
+    disc = ego_sqrtf(disc);
     t0 = d2 - bc;
     t1 = (t0 + disc) / c2;
     t2 = (t0 - disc) / c2;
@@ -155,7 +155,7 @@ int func_01B0C910(int far, float a, float b, float c, float d, float *dist, floa
     } else {
         t = t2;
     }
-    r = func_01B0CBD0(t);
+    r = ego_sqrtf(t);
     *dist = r;
     x = a / d / r;
     y = (b - c * t) / d / r;

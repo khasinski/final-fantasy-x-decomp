@@ -3,7 +3,7 @@
  */
 #include "p6_overlay.h"
 
-int func_01B00F48(int chr_id)
+int ego_chr_is_flying(int chr_id)
 {
     switch (MsGetChrModelID(chr_id)) {
     case 0x1071:

@@ -95,7 +95,7 @@ void ovl_09726_3eb8(Ovl9726Eff_09726_3eb8 *eff, OvlTarget_09726_3eb8 *tgt, float
         fn_ovl_ab90(command);
     }
 
-    if (fn_ovl_3888(tgt->w54) != 0) {
+    if (ego_chr_is_flying(tgt->w54) != 0) {
         message.words[0] = tgt;
         message.words[1] = &eff->f240;
         message.words[2] = 0;

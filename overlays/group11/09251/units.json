@@ -13,7 +13,7 @@
     "discovered_code_bytes": 736,
     "syms": {
       "func_01B09E28": "0x01B09E28",
-      "func_01B0D820": "0x01B0D820"
+      "ego_mtx_mul": "0x01B0D820"
     }
   },
   {

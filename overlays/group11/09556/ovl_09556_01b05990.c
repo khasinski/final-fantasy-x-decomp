@@ -102,7 +102,7 @@ extern void func_01B07460(void *m);
 extern void func_01B0BC80(void *m);
 extern void func_01B0C938(void *m);
 extern void func_01B0E1F0(void *m);
-extern s32 func_01B03B08(s32 a0);
+extern s32 ego_chr_is_flying(s32 a0);
 extern float MsGetChrWidth(s32 a0);
 extern void func_01B0AAF8(void *m);
 extern void func_01B0AC28(void *m);
@@ -284,7 +284,7 @@ retry:
             }
         }
 
-        u.w1[2] = (func_01B03B08(o->wD4) == 0);
+        u.w1[2] = (ego_chr_is_flying(o->wD4) == 0);
         u.m1[0] = sub80;
         u.m1[1] = v6c0;
         func_01B07AB8(p1);
@@ -370,7 +370,7 @@ retry:
 
     case 30: {
         void *sub6a0 = o->sub6A0;
-        s2_val = func_01B03B08(o->wD4);
+        s2_val = ego_chr_is_flying(o->wD4);
         func_01B04BE0(o->sub1390, o->sub9D0, 0);
         func_01B04BE0(o->sub16B0, o->subB30, 1);
         func_01B04E70(o->sub19D0, o->sub730);

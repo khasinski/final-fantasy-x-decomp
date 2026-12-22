@@ -23,7 +23,7 @@ extern HeapCfg *D_01B0B02C;
 extern u8 D_01B69B80[];
 extern u8 D_01C69B80[];
 
-extern void func_01B01110(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B01DA8(void *);
 extern void func_01B01318(void *);
@@ -39,7 +39,7 @@ int func_01B01530(void)
 {
     void *m0[2];
 
-    func_01B01110();
+    ego_targets_init_battle();
     D_01B0004C = D_01C69B80;
 
     call_9f60(D_01B00830);

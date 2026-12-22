@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ovl_globals.h"
 
-extern void func_01B1BD18(void *, void *, void *);
+extern void ego_mtx_mul(void *, void *, void *);
 
 void func_01B1B880(register void *dst, register s32 *rot) {
     float m0[4][4];
@@ -49,7 +49,7 @@ void func_01B1B880(register void *dst, register s32 *rot) {
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
-    func_01B1BD18(m1, m1, m0);
+    ego_mtx_mul(m1, m1, m0);
 
     s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
     c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
@@ -67,5 +67,5 @@ void func_01B1B880(register void *dst, register s32 *rot) {
     m0[2][2] = c;
     m0[2][3] = 0.0f;
 
-    func_01B1BD18(dst, m0, m1);
+    ego_mtx_mul(dst, m0, m1);
 }

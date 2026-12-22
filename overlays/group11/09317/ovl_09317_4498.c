@@ -27,7 +27,7 @@ extern void *D_01B0EEA0;
 extern u8 D_01BC4920[];
 extern u8 D_01DC4920[];
 
-extern void func_01B02D60(void);
+extern void ego_targets_init_battle(void);
 extern void func_01B04440(void *);
 extern void func_01B05C18(Arg8_09317_4498 *);
 extern void EgoTaskTag_init(Arg4 *);
@@ -38,7 +38,7 @@ int func_01B04498(void)
     Arg4 a1;
     u8 *p;
 
-    func_01B02D60();
+    ego_targets_init_battle();
     p = D_01DC4920;
     D_01B0EEA0 = p;
     D_01B0004C = p + 0x40000;

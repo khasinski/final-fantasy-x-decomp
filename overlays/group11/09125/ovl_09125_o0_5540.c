@@ -1,7 +1,7 @@
 /* Shared P6 -O0 helper: VU0 3-component vector length. */
 #include "p6_overlay.h"
 
-float func_01B05540(register void *v)
+float ego_vec3_len(register void *v)
 {
     float res;
 

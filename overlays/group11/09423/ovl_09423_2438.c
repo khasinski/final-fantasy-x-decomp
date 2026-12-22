@@ -2,7 +2,7 @@ typedef unsigned char u8;
 #include "../../types/Msg1_09386.h"
 #include "../../types/Msg2_09386.h"
 #include "externs.h"
-extern void fn_ovl_1cb0(void);
+extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2ed8(void *);
 extern void fn_ovl_23e0(void *);
@@ -25,7 +25,7 @@ static __inline__ void call_2ed8(void *a, void *b) { Msg2_09386 m; m.a = a; m.b 
 
 int ovl_09423_2438(void) {
     void *p;
-    fn_ovl_1cb0();
+    ego_targets_init_battle();
     g_ovl_ptr_4c = g_ovl_buf_db23f0;
     call_dcb8(g_ovl_dat_a30);
     call_2ed8(g_ovl_dat_a48, 0);

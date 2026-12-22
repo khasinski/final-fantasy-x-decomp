@@ -41,7 +41,7 @@ extern u8 D_01CADF80[];
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
-extern void func_01B02860(void);
+extern void ego_targets_init_battle(void);
 extern void func_01B03760(void);
 extern void func_01B043A8(void *);
 extern void func_01B04410(void *);
@@ -70,7 +70,7 @@ int func_01B03FD8(void)
     Msg2_09557_3f78 m;
     void *p;
 
-    func_01B02860();
+    ego_targets_init_battle();
     D_01B0004C = D_01CADF80;
     p = D_01B00A10;
     EgoTaskTag_init(&p);

@@ -6,14 +6,14 @@
 #include "p5_overlay.h"
 #include "character_node_init.h"
 
-float func_01B071D8(P5Vec *v);
+float ego_vec3_len(P5Vec *v);
 void func_01B03A40(P5Args *a);
 void EgoNode_attach(CharacterNodeInit *a);
 void EgoNode_visit(P5Args *a);
-float func_01B0C0E8(P5Vec *v);
-float func_01B07238(float f);
-int func_01B07278(float f);
-int func_01B072D8(int id);
+float ego_vec_angle_xz(P5Vec *v);
+float ego_dir_rad_to_yaw(float f);
+int ego_rad_to_angle16(float f);
+int ego_chr_get_yaw16(int id);
 
 void func_01B04A98(register P5Args *a)
 {
@@ -284,7 +284,7 @@ void func_01B05600(register P5Args *a)
     MsGetChrPos(c->id, &p);
     MsGetChrPos(a->a[1].i, &q);
     sceVu0SubVector(&p, &p, &q);
-    a->a[0].f = func_01B071D8(&p);
+    a->a[0].f = ego_vec3_len(&p);
 }
 
 void func_01B056B8(register P5Args *a)
@@ -306,7 +306,7 @@ void func_01B056B8(register P5Args *a)
     MsGetChrPos(c->id, &p);
     MsGetChrPos(a->a[1].i, &q);
     sceVu0SubVector(&q, &p, &q);
-    sn = func_01B071D8(&q);
+    sn = ego_vec3_len(&q);
     cs = sn / cs;
     sn = tn * cs;
     a->a[0].f = sn - q.y;
@@ -330,7 +330,7 @@ void func_01B05818(register P5Args *a)
     tn = sn / cs;
     MsGetChrPos(c->id, &p);
     sceVu0SubVector(&q, &p, a->a[1].v);
-    sn = func_01B071D8(&q);
+    sn = ego_vec3_len(&q);
     cs = sn / cs;
     sn = tn * cs;
     a->a[0].f = sn - q.y;
@@ -348,7 +348,7 @@ void func_01B05960(register P5Args *a)
     }
     MsGetChrPos(c->id, &p);
     sceVu0SubVector(&p, a->a[1].v, &p);
-    a->a[0].ip[1] = func_01B07278(func_01B07238(func_01B0C0E8(&p)));
+    a->a[0].ip[1] = ego_rad_to_angle16(ego_dir_rad_to_yaw(ego_vec_angle_xz(&p)));
 }
 
 void func_01B05A38(register P5Args *a)
@@ -358,9 +358,9 @@ void func_01B05A38(register P5Args *a)
     c = a->c;
     a->a[0].ip[0] = a->a[0].ip[2] = 0;
     if (c->flags & 1) {
-        a->a[0].ip[1] = func_01B07278(func_01B07238(Ch_GetRot(c->chr)));
+        a->a[0].ip[1] = ego_rad_to_angle16(ego_dir_rad_to_yaw(Ch_GetRot(c->chr)));
     } else {
-        a->a[0].ip[1] = func_01B072D8(c->id);
+        a->a[0].ip[1] = ego_chr_get_yaw16(c->id);
     }
 }
 
@@ -375,7 +375,7 @@ void func_01B05AF8(register P5Args *a)
     } else {
         MsGetChrPos(c->id, &p);
         sceVu0SubVector(&p, a->a[0].v, &p);
-        MsSetChrRot(c->id, func_01B0C0E8(&p));
+        MsSetChrRot(c->id, ego_vec_angle_xz(&p));
     }
     r = 0;
 }
@@ -407,7 +407,7 @@ void func_01B05C30(register P5Args *a)
     c->f74 = c->motion;
     MsGetChrPos(c->id, &c->pos20);
     sceVu0SubVector(&d, a->a[1].v, &c->pos20);
-    f = func_01B071D8(&d);
+    f = ego_vec3_len(&d);
     f = (f - a->a[2].f) / f;
     sceVu0ScaleVector(&d, &d, f);
     sceVu0AddVector(&c->pos30, &c->pos20, &d);
@@ -430,7 +430,7 @@ void func_01B05DC8(register P5Args *a)
     c->f74 = c->motion;
     MsGetChrPos(c->id, &c->pos20);
     sceVu0SubVector(&d, a->a[1].v, &c->pos20);
-    f = func_01B071D8(&d);
+    f = ego_vec3_len(&d);
     f = (f - a->a[2].f) / f;
     sceVu0ScaleVector(&d, &d, f);
     sceVu0AddVector(&c->pos30, &c->pos20, &d);

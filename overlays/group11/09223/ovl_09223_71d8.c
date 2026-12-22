@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_01B07578(void *);
-extern void func_01B07400(void *, void *, void *);
+extern void ego_vec3_add(void *, void *, void *);
 
 typedef struct {
     u8 pad00[0x20];
@@ -32,7 +32,7 @@ void func_01B071D8(register Arg71D8 *a0) {
     {
         Sub71D8A *p0 = a0->unk00;
         Sub71D8B *p1 = p0->unk14;
-        func_01B07400(p1->unk20, p1->unk20, &p0->unk20);
+        ego_vec3_add(p1->unk20, p1->unk20, &p0->unk20);
         p0->unk24 = p0->unk24 + p0->unk30;
     }
 }

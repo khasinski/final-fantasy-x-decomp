@@ -11,7 +11,7 @@ extern u8 g_ovl_dat_530[];
 extern u8 g_ovl_dat_758[];
 extern u8 g_ovl_dat_778[];
 
-extern void fn_ovl_3528(void);
+extern void ego_sync_camera_and_pause(void);
 extern void EgoTaskTag_run_tasks(void *);
 extern void fn_ovl_96d8(void *);
 extern void EgoCtrl_visit(void *);
@@ -26,7 +26,7 @@ int ovl_09386_3d08(void) {
         return 0;
     }
     g_ovl_ptr_48 = g_ovl_ptr_4c;
-    fn_ovl_3528();
+    ego_sync_camera_and_pause();
     g_ovl_b_754 += 1;
     call_cc08(g_ovl_dat_740);
     call_96d8(g_ovl_dat_530, g_ovl_b_754);

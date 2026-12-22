@@ -1041,7 +1041,7 @@
     "functions": 1,
     "discovered_code_bytes": 236,
     "syms": {
-      "fn_ovl_3528": "0x01B03528",
+      "ego_sync_camera_and_pause": "0x01B03528",
       "EgoCtrl_visit": "0x01B043C0",
       "fn_ovl_96d8": "0x01B096D8",
       "EgoTaskTag_run_tasks": "0x01B0CC08",
@@ -1065,7 +1065,7 @@
         "text_start": "0x01B03D08",
         "text_end": "0x01B03DF4",
         "syms": {
-          "fn_ovl_3528": "0x01B03528",
+          "ego_sync_camera_and_pause": "0x01B03528",
           "EgoCtrl_visit": "0x01B043C0",
           "fn_ovl_96d8": "0x01B096D8",
           "EgoTaskTag_run_tasks": "0x01B0CC08",

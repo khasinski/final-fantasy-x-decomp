@@ -565,3 +565,32 @@ overlays/group11/09047/ovl_09047_ppp.c	func_01B0ACD8	EgoNdPart_init	Initializes 
 overlays/group11/09047/ovl_09047_ppp.c	func_01B0ADE0	EgoNdPart_stop	Stops EgoNdPart particle via _pppAllFreePObject unless already finished (flags & 4).
 overlays/group11/09125/ovl_09125_o0_91b8.c	func_01B091B8	EgoNdPart_visit	EgoNdPart visit method: steps delay/color fade, builds world/view/screen matrices, runs _pppRunPart, destroys when done, and fires callbacks.
 overlays/group11/09047/ovl_09047_pprun.c	func_01B0B568	ego_ppp_run_part	Selects g_PppCurrentHeapMgr = heap and invokes _pppRunPart(part, flags).
+overlays/group11/09125/ovl_09125_o0_5540.c	func_01B05540	ego_vec3_len	Computes 3-component vector length sqrt(x^2 + y^2 + z^2) in VU0.
+overlays/group11/09125/ovl_09125_o0_7f98.c	func_01B07F98	ego_mtx_mul	Computes 4x4 matrix product out = m0 * m1 in VU0 bracketed by DIntr/EIntr.
+overlays/group11/09125/ovl_09125_o0_8068.c	func_01B08068	ego_vec3_add	Adds 3-component vectors v0.xyz = v1.xyz + v2.xyz in VU0.
+overlays/group11/09125/ovl_09125_o0_9888.c	func_01B09888	ego_vec3_scale	Scales a 3-component vector dst.xyz = src.xyz * s in VU0.
+overlays/group11/09125/ovl_09125_o0_af38.c	func_01B0AF38	ego_sqrtf	Computes scalar float square root using VU0 vsqrt.
+overlays/group11/09125/ovl_09125_open_0f48.c	func_01B00F48	ego_chr_is_flying	Returns 1 if MsGetChrModelID(chr_id) is in the flying-model whitelist (0x1071..0x108C), else MsGetChrFly(chr_id) != 0.
+overlays/group11/09047/ovl_09047_angle.c	func_01B07238	ego_dir_rad_to_yaw	Converts battle character facing radians to Ego yaw radians (3*pi/2 - rad).
+overlays/group11/09047/ovl_09047_angle.c	func_01B07278	ego_rad_to_angle16	Converts radians to 16-bit full-turn angle units (rad * 32768 / pi).
+overlays/group11/09047/ovl_09047_chrdir.c	func_01B072D8	ego_chr_get_yaw16	Reads MsGetChrDir(id) and converts it to a 16-bit Ego yaw angle.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B028F8	ego_targets_update_btl_pos	Populates target battle positions D_01B00500[i] via MsGetChrBtlPos for all D_01B004E4 targets.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02980	ego_root_mat_init	Initializes the root identity EgoStdMat (D_01B00690) with zero pos/rot and unit scale nodes.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02A60	ego_targets_init_battle	Initializes battle effect targets (MsGetEff2Chr, MsGetTargetList, target positions, ground Y, and root EgoStdMat).
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02B28	ego_targets_init_simple	Stores effect id and initializes root EgoStdMat without querying battle target lists.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02B38	ego_sync_camera_and_pause	Copies screen/camera matrices into Ego and PPP globals and updates pause flags from Sg_GetCurExecFrames().
+overlays/group11/09047/ovl_09047_rot.c	func_01B088C8	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (func_01B088C8_09047.inc.c).
+overlays/group11/09251/ovl_09251_d328.c	func_01B0D388	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (func_01B088C8_09047.inc.c).
+overlays/group11/09526/ovl_09526_b708.c	func_01B0B768	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (func_01B088C8_09047.inc.c).
+overlays/group11/09047/ovl_09047_rot.c	func_01B08B50	ego_mtx_rot_yxz	Builds 4x4 Euler rotation matrix Ry * Rx * Rz from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B08DD8	ego_mtx_rot_yzx	Builds 4x4 Euler rotation matrix Ry * Rz * Rx from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B09060	ego_mtx_rot_zyx	Builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B092E8	ego_mtx_rot_xzy	Builds 4x4 Euler rotation matrix Rx * Rz * Ry from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B09570	EgoStdMat_init	Initializes EgoStdMat node links (n0 pos, n1 rot, n2 scale, parent, order=0).
+overlays/group11/09047/ovl_09047_xform.c	func_01B09630	EgoStdMat_visit	EgoStdMat visit method: visits pos/rot/scale/parent nodes and composes local and world rotation/transform matrices.
+overlays/group11/09047/ovl_09047_ray.c	func_01B0BE70	ego_ray_sphere_hit	Tests ray-sphere intersection and writes nearest hit distance to ray->t, returning 1 on hit.
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C080	ego_vec_diff_angle_xz	Subtracts a - b and returns its XZ plane angle via ego_vec_angle_xz.
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C0E8	ego_vec_angle_xz	Computes quadrant-aware atan2(v[2], v[0]) in radians (or 2*pi if both are zero).
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C390	ego_vec_angle_yw	Computes quadrant-aware atan2(v[3], v[1]) in radians (or 2*pi if both are zero).
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C650	ego_vec_angle_wy	Computes quadrant-aware atan2(v[1], v[3]) in radians (or 2*pi if both are zero).
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C910	ego_solve_arc_intercept	Solves quadratic orbit/arc intercept equation returning nearest/farthest distance *dist and -atan2(y, x) into *angle.

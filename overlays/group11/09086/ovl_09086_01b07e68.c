@@ -67,7 +67,7 @@ extern u8 D_01D1E680[];
 
 struct Oef2Hdr;
 
-void func_01B05E08(void);
+void ego_targets_init_simple(void);
 void func_01B06A10(void *);
 void func_01B07DF8(void *);
 void func_01B0AD18(void *);
@@ -124,7 +124,7 @@ static __inline__ void call_func_01B0BB48(void *a, void *b, s32 c, u8 d)
 
 s32 ovl_09086_01b07e68(void)
 {
-    func_01B05E08();
+    ego_targets_init_simple();
     D_01B0004C = D_01D1E680;
     op_oef2_set2(D_01B00730);
     op_oef2_set2(D_01B00734);

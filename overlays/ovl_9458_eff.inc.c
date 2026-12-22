@@ -6,7 +6,7 @@ extern void EgoTask_init(void *msg);
 extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_84f8(void *msg);
 extern void fn_ovl_9680(ComponentTransformInit *msg);
-extern int fn_ovl_2578(int);
+extern int ego_chr_is_flying(int);
 extern void fn_ovl_4800(void *msg);
 extern void fn_ovl_b7e0(void *msg);
 extern void fn_ovl_af70(void *msg);
@@ -120,7 +120,7 @@ void OVL_9458_FUNC(Ovl9458Eff *eff, EgoChr *tgt, float scale)
     }
     fn_ovl_9680(command);
 
-    if (fn_ovl_2578(tgt->id) != 0) {
+    if (ego_chr_is_flying(tgt->id) != 0) {
         message.words[0] = tgt;
         message.words[1] = &eff->position.vector[0];
         message.words[2] = 0;

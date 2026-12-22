@@ -34,7 +34,7 @@ extern ObjD30 D_01B00D30;
 extern void *D_01B1C130[];
 extern void *g_PppCurrentHeapMgr;
 
-extern void func_01B0A578(void);
+extern void ego_sync_camera_and_pause(void);
 extern void func_01B16E20(MsgDB18 *);
 extern void EgoTaskTag_run_tasks(MsgDB18B *);
 extern void EgoCtrl_visit(MsgDB18 *);
@@ -49,7 +49,7 @@ int func_01B0DB18(void)
     }
 
     g_PppCurrentHeapMgr = D_01B1C130;
-    func_01B0A578();
+    ego_sync_camera_and_pause();
 
     m0.p0 = D_01B00AB0;
     m0.tag = D_01B0084C;

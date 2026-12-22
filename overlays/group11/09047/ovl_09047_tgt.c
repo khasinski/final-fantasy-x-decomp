@@ -29,7 +29,7 @@ void func_01B07610(EgoNodeArg *arg);
 void func_01B07AE0(EgoNodeArg *arg);
 void func_01B08798(EgoStdMatInit *arg);
 
-void func_01B028F8(void)
+void ego_targets_update_btl_pos(void)
 {
     int i;
     float *pos = D_01B00500[0];
@@ -41,7 +41,7 @@ void func_01B028F8(void)
     }
 }
 
-void func_01B02980(void)
+void ego_root_mat_init(void)
 {
     EgoNodeArg arg;
     EgoStdMatInit link;
@@ -80,7 +80,7 @@ void func_01B02980(void)
     func_01B08798(lp);
 }
 
-void func_01B02A60(int id)
+void ego_targets_init_battle(int id)
 {
     float pos[4];
     u8 *list;
@@ -92,19 +92,19 @@ void func_01B02A60(int id)
     for (i = 0; i < D_01B004E4; i++) {
         D_01B004F0[i] = list[i];
     }
-    func_01B028F8();
+    ego_targets_update_btl_pos();
     MsGetChrBtlPos(D_01B004E0, pos);
     D_01B004E8 = MsGetChrGround(D_01B004E0);
-    func_01B02980();
+    ego_root_mat_init();
 }
 
-void func_01B02B28(int id)
+void ego_targets_init_simple(int id)
 {
     D_01B004DC = id;
-    func_01B02980();
+    ego_root_mat_init();
 }
 
-void func_01B02B38(void)
+void ego_sync_camera_and_pause(void)
 {
     MsCopyScreenMatrix(D_01B00820);
     MsCopyCameraMatrix(D_01B007E0);
