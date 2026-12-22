@@ -67,7 +67,7 @@ typedef struct {
 /* DEBT(ORDER): Add the variable stride before the fixed node prefix so
  * EE GCC can fold the latter into a load or a call delay slot. */
 #define P6_GROUP_SLOT(group, index) \
-    ((EgoChrSlot *)((u8 *)(group) + (index) * sizeof(EgoChrSlot) + offsetof(EgoTgts, slots)))
+    (&((EgoTgts *)((u8 *)(group) + (index) * sizeof(EgoChrSlot)))->slots[0])
 
 typedef struct {
     EgoVec position;
