@@ -57,7 +57,6 @@ typedef struct {
 extern u8 *D_01B00048;
 extern float D_01B00AC0[4][4];
 
-extern void *Sg_GetDBuffDC(s32 *p);
 
 void func_01B08A98(Ovl09086BCtx *arg0) {
     float mat[4][4];            /* 0x00 */

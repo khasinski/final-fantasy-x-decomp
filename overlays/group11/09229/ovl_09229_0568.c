@@ -32,7 +32,7 @@ extern void func_01B004F8(void);
 void ovl_09229_0568(u32 alpha)
 {
     s32 idx;
-    u8 *p = func_0011A538(&idx);
+    u8 *p = (u8 *)Sg_GetDBuffDC(&idx);
     u8 *buf;
     unsigned long tex;
 

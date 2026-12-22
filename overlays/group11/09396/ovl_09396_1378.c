@@ -63,7 +63,8 @@ extern void func_01B01030(void);
 extern void func_01B01110(P8Task *);
 
 int func_002DA610(int, int);
-void *func_0011A538(int *);
+struct SgDBuffDc;
+struct SgDBuffDc *Sg_GetDBuffDC(int *);
 int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
 void FlushCache(int);
 int sceGsExecStoreImage(void *, void *);
@@ -99,7 +100,7 @@ void func_01B01378(void)
     p->w[0] = 0x7000000C;
     p++;
 
-    func_0011A538(disp);
+    Sg_GetDBuffDC(disp);
     {
         int d = disp[0];
         int tbp;

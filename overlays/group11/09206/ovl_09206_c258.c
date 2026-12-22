@@ -80,7 +80,7 @@ void func_01B0C2A0(TaskObj *t)
         return;
     }
 
-    func_0011A538(sp00);
+    Sg_GetDBuffDC(sp00);
     p = &s1->q[6];
     tbp = 0;
     if (sp00[0] & 1) {

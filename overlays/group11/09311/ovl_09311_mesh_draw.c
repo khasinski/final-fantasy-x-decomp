@@ -35,7 +35,6 @@ extern u64 g_GsEnvInitPacket[];
 
 extern void *sceDmaGetChan(s32);
 extern void sceDmaSend(void *, void *);
-extern void *Sg_GetDBuffDC(s32 *p);
 extern void func_01B00BE0(float *, float *, int, float *, float *);
 extern void func_01B03E40(float *, float *);
 extern float func_01B05B78(float, float, float, float);

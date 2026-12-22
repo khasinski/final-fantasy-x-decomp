@@ -29,7 +29,7 @@ void func_01B00FE0(void) {
     p->w[0] = 0x7000000C;
     p++;
 
-    func_0011A538(&info);
+    Sg_GetDBuffDC(&info);
     {
         s32 field = info;
         s32 tbp;

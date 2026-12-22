@@ -92,7 +92,7 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
 
     alpha = (float)cur->b2A * weight;
     if (alpha > 0.0f) {
-        dbuf = (u8 *)func_0011A538(&dbIdx);
+        dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
         base = D_01B00048;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
         p.pkt = base + 16;

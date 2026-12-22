@@ -79,7 +79,8 @@ int MsGetChrPos(int chr, float *pos);
 void yiSetColorScale(float *v);
 void yiRenderEnable(int n);
 void yiRenderDisable(int n);
-void *func_0011A538(s32 *p);
+struct SgDBuffDc;
+struct SgDBuffDc *Sg_GetDBuffDC(s32 *p);
 float frnd(void);
 
 void func_01B00618(float *out, float len, int angle)
@@ -195,7 +196,7 @@ void func_01B00AB8(int cur, int start, int fin, int hold, int fout, int alpha)
     k = func_01B00818(cur, start, fin, hold, fout);
     if (k != 0.0f) {
         alpha = (int)((float)alpha * k);
-        base = func_0011A538(&idx);
+        base = (u8 *)Sg_GetDBuffDC(&idx);
         q = (unsigned long long *)D_01B01AB0;
         w = (int *)D_01B01AB0;
         f = (float *)D_01B01AB0;

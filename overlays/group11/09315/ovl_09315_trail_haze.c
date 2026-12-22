@@ -23,7 +23,6 @@ typedef struct {
     float width, height;
 } Haze;
 extern unsigned long g_GsEnvInitPacket[];
-extern void *Sg_GetDBuffDC(s32 *);
 extern void KeHaze_InitDrawRegs(Haze *);
 extern int KeHaze_MkGifPk(Haze *);
 extern void op_packet_add_ot_model(void *, u32, s32, int);

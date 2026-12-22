@@ -40,7 +40,7 @@ extern u128 g_GsEnvInitPacket[];
 void ovl_09064_01b0e250(PktE250 *pkt)
 {
     s32 idx;
-    u8 *db = func_0011A538(&idx);
+    u8 *db = (u8 *)Sg_GetDBuffDC(&idx);
     u8 *env;
     DmaChannel *ch;
     u128 *tbl = g_GsEnvInitPacket;
