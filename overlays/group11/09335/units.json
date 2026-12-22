@@ -73,7 +73,7 @@
     "discovered_code_bytes": 340,
     "functions": 1,
     "syms": {
-      "func_01B03A08": "0x01B03A08"
+      "opus_ring_wave_draw": "0x01B03A08"
     }
   },
   {

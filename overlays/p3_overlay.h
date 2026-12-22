@@ -54,7 +54,7 @@ typedef struct P3Obj300 {
     u8 pad58[8];
 } P3Obj300;
 
-/* Generated grid mesh (func_01B05870): 32x16 textured quads over 33x17 vertices. */
+/* Generated grid mesh (opus_screen_dome_draw): 32x16 textured quads over 33x17 vertices. */
 typedef struct P3MeshPrim {
     u8 b0;
     s8 type;            /* 6 = quad list, -1 = end */
@@ -118,7 +118,7 @@ typedef struct P3PartList {
     P3PartEnt ent[1];   /* 0x10 */
 } P3PartList;
 
-/* Fade-out slot pool (func_01B06FD0 size, func_01B07018 init, func_01B07490 tick). */
+/* Fade-out slot pool (opus_tri_fade_pool_size size, opus_tri_fade_pool_init init, opus_tri_fade_pool_update tick). */
 typedef struct P3FadeEnt {
     float center[3];    /* 0x00: mean of the three transformed triangle positions */
     s16 faceIndex;      /* 0x0C: index in the face map, -1 when the slot is free */
@@ -142,7 +142,7 @@ typedef struct P3FadePool {
     P3FadeEnt ent[1];   /* 0x30 */
 } P3FadePool;
 
-/* Screen-edge particle field (func_01B026F8 init, func_01B02978 packet build). */
+/* Screen-edge particle field (opus_screen_edge_init init, opus_screen_edge_draw packet build). */
 typedef struct P3EdgePart {
     float x;            /* 0x00 */
     float y;            /* 0x04 */
@@ -194,6 +194,6 @@ void op_oef2_tex0_get_thunk(int res, s16 id, void *out);
 int op1_mdc_ref_nolight(P3PartList *mdc, P3Req *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 /* F1-internal */
-void func_01B03A70(P3Obj300 *obj, ScriptSub *sub, ScriptSub *o, int *buf, s16 *pc, void *mtx, void *m0, void *m1);
+void opus_ring_wave_draw(P3Obj300 *obj, ScriptSub *sub, ScriptSub *o, int *buf, s16 *pc, void *mtx, void *m0, void *m1);
 
 #endif /* FFX_P3_OVERLAY_H */

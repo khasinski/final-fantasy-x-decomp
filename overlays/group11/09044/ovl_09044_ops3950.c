@@ -6,7 +6,7 @@ s8 MsGetAnimaChainOff(void);
 void op_oef2_tex0_get(int res, short id, void *out);
 void op_unit_m_scale(void *m, float scale);
 
-s16 *func_01B03950(P3Thread *th, s16 *pc)
+s16 *opus_cmd_ring_wave(P3Thread *th, s16 *pc)
 {
     int buf[8];
     ScriptSub *sub = th->sub;
@@ -20,7 +20,7 @@ s16 *func_01B03950(P3Thread *th, s16 *pc)
         op_oef2_tex0_get(res, pc[2], buf);
         op_unit_m_scale(th->m00, 1.0f / 16);
         loc = opus_local_get(th, sub);
-        func_01B03A70(&th->obj300, sub, o, buf, pc + 3, th->m00, loc, g_OpViewScreenMatrix);
+        opus_ring_wave_draw(&th->obj300, sub, o, buf, pc + 3, th->m00, loc, g_OpViewScreenMatrix);
         pc += 8;
         break;
     case 0x2000:

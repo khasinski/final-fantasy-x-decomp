@@ -471,3 +471,33 @@ overlays/group11/09335/ovl_09335_0e58.c	func_01B00E58	opus_ovl_part_reset_all	Cl
 overlays/group11/09335/ovl_09335_0e58.c	func_01B00F18	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
 overlays/group11/09335/ovl_09335_1240.c	func_01B01240	opus_ovl_boot_debug_direct	Like opus_ovl_boot but selects hw->wA8 whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
 overlays/group11/09335/ovl_09335_1240.c	func_01B012F8	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09044/ovl_09044_0fb8.c	func_01B00FB8	opus_draw_spline_shapes	Samples points along a spline via op_spline_xyz and draws shapes via op_shape_draw until transformed Y exceeds node->f94, storing the final point into node2.
+overlays/group11/09044/ovl_09044_shard_cmd.c	func_01B01358	opus_cmd_shards	Opus script opcode allocating P4Shards from an OEF2 model, calling opus_shards_init, setting state 0x82, and enabling draw slot.
+overlays/group11/09044/ovl_09044_1a60.c	func_01B01A60	opus_shards_init	Splits source model triangles into centered P4Shard records with random linear/angular velocities (shared via func_01B01A60_09044.inc.c).
+overlays/group11/09065/ovl_09065_shard_init.c	func_01B01EB8	opus_shards_init	Splits source model triangles into centered P4Shard records with random linear/angular velocities (shared via func_01B01A60_09044.inc.c).
+overlays/group11/09044/ovl_09044_draw_shards.c	func_01B01428	opus_shards_draw	Advances P4Shards and emits one depth-sorted textured GS triangle DMA packet per live shard into g_OpModelOrderingTable (draw_shards.inc.c).
+overlays/group11/09065/ovl_09065_draw_shards.c	func_01B01890	opus_shards_draw	Advances P4Shards and emits one depth-sorted textured GS triangle DMA packet per live shard into g_OpModelOrderingTable (draw_shards.inc.c).
+overlays/group11/09065/ovl_09065_2388.c	func_01B02388	opus_cmd_bound_part	Opus script opcode querying/drawing bound PartPointers data (sub-particle draw, transformed SHARD_POSITION, unpacked SHARD_PACKED_COMPONENTS, SHARD_SCALE).
+overlays/group11/09065/ovl_09065_25e0.c	func_01B025E0	opus_cmd_screen_edge	Opus script opcode allocating 0x27E20 screen-edge warp work and dispatching opus_screen_edge_init (0x0000) / opus_screen_edge_draw (0x1000).
+overlays/group11/09044/ovl_09044_edge26f8.c	func_01B026F8	opus_screen_edge_init	Initializes 0x740 perimeter quads around the 512x416 screen border with center-to-edge UVs and step rates.
+overlays/group11/09044/ovl_09044_01b02978.c	func_01B02978	opus_screen_edge_draw	Advances t0/t1 and submits 0x740 textured screen-perimeter quads via GIF DMA.
+overlays/group11/09065/ovl_09065_texmap.c	func_01B026A8	opus_cmd_map_tex	Opus script opcode baking/drawing map-rect OMD textures (yiDObjToOMD, op_md_draw_map_test, yiRectToOMD + yiRectToOMD_maketex + op_gs_store, op_gs_loadImage).
+overlays/group11/09044/ovl_09044_2280.c	func_01B02280	opus_cmd_map_tex_hooked	Same map-rect OMD texture opcode as opus_cmd_map_tex, except case 0x3000 brackets op_gs_loadImage with func_002B37A0/func_002B37A8.
+overlays/group11/09044/ovl_09044_ops3950.c	func_01B03950	opus_cmd_ring_wave	Opus script opcode drawing a ring wave mesh with g_OpViewScreenMatrix (0x1000) and branching on MsGetAnimaChainOff (0x2000).
+overlays/group11/09335/ovl_09335_38b0.c	func_01B038B0	opus_cmd_ring_wave_custom_proj	Opus script opcode drawing a ring wave mesh using a per-sub sceVu0ViewScreenMatrix projection (no MsGetAnimaChainOff branch).
+overlays/group11/09065/ovl_09065_3e90.c	func_01B03E90	opus_ring_wave_draw	Builds the 32x32 disc OMD mesh via opus_ring_mesh_build* and submits it with opps_md_init_notc and op1_md_draw.
+overlays/group11/09044/ovl_09044_ringmesh.c	func_01B03C28	opus_ring_mesh_build_twist	Builds a 32x32 radial disc OMD mesh with UV twist scaling (RING_MESH_TWIST in ring_mesh.inc.c).
+overlays/group11/09335/ovl_09335_ringmesh.c	func_01B03BC0	opus_ring_mesh_build	Builds a 32x32 radial disc OMD mesh without UV twist scaling (ring_mesh.inc.c).
+overlays/group11/09044/ovl_09044_ops5810.c	func_01B05810	opus_cmd_screen_dome	Opus script opcode clearing draw flags (0x0000) or invoking opus_screen_dome_draw (0x1000).
+overlays/group11/09044/ovl_09044_dome5870.c	func_01B05870	opus_screen_dome_draw	Builds a 32x16 radially warped screen-space quad dome mesh and renders it via op1_md_draw.
+overlays/group11/09065/ovl_09065_sprites_cmd.c	func_01B09F78	opus_cmd_scanline_sprites	Opus script opcode dispatching split-half (0x1000) or wave-offset (0x2000) 416-scanline distortion sprite draws.
+overlays/group11/09065/ovl_09065_a008.c	func_01B0A008	opus_scanline_sprites_draw_split	Draws 26x16 split left/right scanline sprite strips with random horizontal UV offsets via GIF DMA.
+overlays/group11/09065/ovl_09065_sprites_wave.c	func_01B0A2E8	opus_scanline_sprites_draw_wave	Draws 26x16 full-width scanline sprite strips with amplitude-scaled random horizontal UV offsets via GIF DMA.
+overlays/group11/09044/ovl_09044_f2_6808.c	func_01B06808	opus_cmd_tri_dissolve	Opus script opcode managing dissolve spark ring (0x0000-0x2000) and per-triangle Y-plane fade pool collection/update/draw (0x4000-0x6000).
+overlays/group11/09065/ovl_09065_7030.c	func_01B07030	opus_dissolve_sparks_init	Initializes a ring buffer of 32-byte dissolve spark particles with frame=32 and randomized blue channel.
+overlays/group11/09065/ovl_09065_7030.c	func_01B070C8	opus_dissolve_sparks_emit	Emits one spark particle into the ring buffer at pos*16 with velocity *vel and frame=0.
+overlays/group11/09044/ovl_09044_draw_ring.c	func_01B06D28	opus_dissolve_sparks_draw	Advances spark positions/frames (32-frame triangle fade) and submits 16-spark GIF DMA batches via VU0 projection.
+overlays/group11/09044/ovl_09044_pool6fd0.c	func_01B06FD0	opus_tri_fade_pool_size	Computes 16-byte aligned byte size of a P3FadePool (header + n entries + per-triangle s16 map).
+overlays/group11/09044/ovl_09044_pool6fd0.c	func_01B07018	opus_tri_fade_pool_init	Initializes P3FadePool entries and triangle map to -1 and computes model bounds via op_md_list_bounds.
+overlays/group11/09044/ovl_09044_7110.c	func_01B07110	opus_tri_fade_pool_collect	Transforms mesh vertices in VU0, claims triangles whose centroid Y <= threshold into P3FadePool, and spawns 8 sparks per claimed triangle.
+overlays/group11/09044/ovl_09044_pool7490.c	func_01B07490	opus_tri_fade_pool_update	Ages active P3FadePool triangles over 32 frames of linear alpha decay, then marks each finished triangle dissolved (-2).

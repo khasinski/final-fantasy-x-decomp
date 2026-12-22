@@ -1,8 +1,8 @@
 #include "p3_overlay.h"
 
-void func_01B05870(P3Thread *th, ScriptSub *sub);
+void opus_screen_dome_draw(P3Thread *th, ScriptSub *sub);
 
-s16 *func_01B05810(P3Thread *th, s16 *pc)
+s16 *opus_cmd_screen_dome(P3Thread *th, s16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -12,7 +12,7 @@ s16 *func_01B05810(P3Thread *th, s16 *pc)
         pc += 1;
         break;
     case 0x1000:
-        func_01B05870(th, sub);
+        opus_screen_dome_draw(th, sub);
         pc += 1;
         break;
     }
