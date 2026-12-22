@@ -24,8 +24,9 @@ A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` in one source file. SIMD code
 interpreter on random data and compares the result with the compiled C. Add a line to `CASES` for each new helper.
 `tests/test_op_draw_vu0.py` does the same for the model and shape drawers, with loops, pointers and the DMA channels. The number
 of random models per drawer is 8, `SEEDS=60` runs more. Both tests ignore lanes that the assembly fills from left-over registers.
-The C drawers differ from the assembly in two cases that the test avoids: a `ONE8` packet of more than 0xF0000 bytes (the original
+The C drawers differ from the assembly in cases that the test does not cover: a `ONE8` packet of more than 0xF0000 bytes (the original
 continues without a GIF tag), and a shape packet with no shapes (the original draws one).
+A third case has not come up in the random data: a clipped polygon with no corner left, where the original goes on with stale data.
 
 ## Rules for a helper
 
