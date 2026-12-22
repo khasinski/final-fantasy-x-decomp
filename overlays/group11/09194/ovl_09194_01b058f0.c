@@ -40,7 +40,7 @@ typedef struct {
     u8 pad23C[0x04];
     void *p240; /* 0x240 */
     u8 pad244[0x1C];
-    void *p260; /* 0x260 */
+    s32 id260;  /* 0x260 */
     u8 b264;    /* 0x264 */
 } CamObj58F0;
 
@@ -69,7 +69,7 @@ typedef struct {
 } FadeObj58F0;
 
 extern float D_01B00670[];
-extern void *D_01B00680;
+extern s32 D_01B00680;
 extern u8 D_01B00690;
 extern u8 D_01B00A98[];
 extern u8 D_01B00B00[];
@@ -97,7 +97,7 @@ extern float D_01B015A0;
 extern float D_01B015B0[4];
 
 extern void func_00110830(void *, void *);
-extern void func_001A8128(void *, float);
+extern void func_001A8128(s32, float);
 extern void func_001AAC18(float, float);
 extern float func_001B5400(s32);
 extern int func_001B6FB8(int);
@@ -143,9 +143,9 @@ retry:
         u00.m[0] = &D_01B00D10;
         u00.m[1] = D_01B00A98;
         func_01B08390(u00.m);
-        func_001A81E8(D_01B00D10.p260, 600.0f);
+        func_001A81E8(D_01B00D10.id260, 600.0f);
         func_00110830(D_01B00FF0, D_01B00B80);
-        func_001CE050((int)D_01B00680, 0xB9);
+        func_001CE050(D_01B00680, 0xB9);
         D_01B01574++;
         /* fallthrough */
     case 1: {
@@ -157,7 +157,7 @@ retry:
         u00.v[2] = invScale * -50000.0f;
         u00.v[3] = 1.0f;
         func_002DCE08(D_01B00D10.pos, D_01B00C00, u00.v);
-        D_01B00D10.pos[1] = func_001B5400((s32)D_01B00680) - 8.0f;
+        D_01B00D10.pos[1] = func_001B5400(D_01B00680) - 8.0f;
         if (func_001AF358() == 0x00D40000) {
             D_01B00D10.pos[1] -= 20.0f;
         }
@@ -267,7 +267,7 @@ retry:
         }
         func_002DD0B0(D_01B00CE0.pos, D_01B00FD0);
         D_01B00CE0.pos[1] = D_01B00688;
-        func_001A81E8(D_01B00D10.p260, 600.0f);
+        func_001A81E8(D_01B00D10.id260, 600.0f);
         D_01B00D10.b264 |= 1;
         D_01B00D10.p15C = D_01B00830;
         D_01B00D10.f1DC = 1.0f;
@@ -309,7 +309,7 @@ retry:
         D_01B01550.b1C = 0;
         D_01B01550.f20 = 1.0f;
         func_002DD068(D_01B015B0, D_01B015B0, 0.75f);
-        func_001A8128(D_01B00D10.p260, 0.31415927f - D_01B01590);
+        func_001A8128(D_01B00D10.id260, 0.31415927f - D_01B01590);
         D_01B01590 *= 0.9f;
         if (D_01B01580 >= 6.3f) {
             if (D_01B0157C != 0) {
@@ -363,7 +363,7 @@ retry:
             func_01B10348(p);
         }
         func_002DD0B0(D_01B00CE0.pos, D_01B00CD0);
-        func_001A81E8(D_01B00D10.p260, 800.0f);
+        func_001A81E8(D_01B00D10.id260, 800.0f);
         D_01B00D10.b264 |= 1;
         D_01B00D10.p15C = D_01B00830;
         D_01B00D10.f1DC = 1.0f;
@@ -436,7 +436,7 @@ retry:
         D_01B00CE0.pos[0] += D_01B015B0[0] * pushDist;
         D_01B00CE0.pos[2] += D_01B015B0[2] * pushDist;
         func_002DD068(D_01B015B0, D_01B015B0, speed);
-        func_001A8128(D_01B00D10.p260, 0.23561947f);
+        func_001A8128(D_01B00D10.id260, 0.23561947f);
         D_01B01594 = 1.0f;
         D_01B01598 = 60.0f;
         D_01B0159C = 0.5f;
