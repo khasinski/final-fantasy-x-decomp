@@ -62,7 +62,7 @@ void DebugPrintf(char *fmt, ...);
 void MsCopyCameraMatrix(void *a);
 void MsCopyScreenMatrix(void *a);
 int opd_heap_seg_size_sum(u8 *p);
-void op_heap_display_set_heap(int a, int b);
+void op_heap_display_set_heap(void *a, int b);
 void opu_main_host(int a, int b);
 void opu_test_data_read(int a);
 void opp_main(unsigned short a);

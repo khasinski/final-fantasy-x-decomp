@@ -15,7 +15,7 @@ extern Unk46D8 D_01B00D28;
 extern s32 MsGetEff2Chr(void);
 extern u8 *func_001E53D0(s32, s32 *);
 extern s32 func_01B06D28(s32);
-extern void func_01B06D60(s32, Unk46D8 *, s32);
+extern void func_01B06D60(s32, Unk46D8 *, u8 *);
 
 void func_01B046D8(s32 arg0) {
     Unk46D8 *p = &D_01B00D28;
@@ -25,7 +25,7 @@ void func_01B046D8(s32 arg0) {
     p->unk0C = 0;
     D_01B00D28.unk00 = MsGetEff2Chr();
     p->unk10 = func_01B06D28(D_01B00D28.unk00);
-    func_01B06D60(s1, p, (s32)func_001E53D0(s1, &p->unk04));
+    func_01B06D60(s1, p, func_001E53D0(s1, &p->unk04));
 }
 
 void func_01B04740(void) {

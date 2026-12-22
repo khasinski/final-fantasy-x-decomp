@@ -1,10 +1,12 @@
 /* Shared 09339-family -O0 update helper (136 B, 6 containers). */
 #include "common.h"
 
+struct Chr;
+
 typedef struct {
     u8 pad00[0x20];
     u8 pos20[0x10];
-    u32 w30;
+    struct Chr *w30;
     u32 w34;
 } Ovl09339Obj_36b8;
 
@@ -27,6 +29,6 @@ void ovl_09339_36b8(register Ovl09339Args *a0)
         return;
     }
     p = a0->obj;
-    Ch_OptposGet((struct Chr *)p->w30, p->w34, p->pos20);
+    Ch_OptposGet(p->w30, p->w34, p->pos20);
     dummy = 0;
 }

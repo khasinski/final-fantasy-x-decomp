@@ -68,7 +68,7 @@ typedef struct {
     u8 b10;
 } OvlArgs5d78;
 
-extern int g_370;
+extern void *g_370;
 extern int g_388;
 extern u8 g_750[];
 extern OvlG7B0 g_7b0;
@@ -105,7 +105,7 @@ void ovl_09537_5c58(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, float scal
     func_01B07770(&args);
 
     {
-        void *p370 = (void *)g_370;
+        void *p370 = g_370;
         OvlArgs10 *a10 = &args10;
         st->f5CC = 1.0f;
         *(volatile void **)&a10->p04 = g_768;

@@ -22,9 +22,9 @@ void func_01B02FD8(int id, P8Mtx *m, float *rot)
     sceVu0RotMatrixY(m, m, rot[1]);
 }
 
-void func_01B03038(int id, int v)
+void func_01B03038(int id, void *v)
 {
-    Ch_GetRootLightMatrix(func_01B01630(id), (void *)v);
+    Ch_GetRootLightMatrix(func_01B01630(id), v);
 }
 
 void func_01B03068(P8Mtx *dst)

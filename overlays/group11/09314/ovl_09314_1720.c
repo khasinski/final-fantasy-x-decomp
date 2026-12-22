@@ -15,7 +15,10 @@ typedef struct {
 
 typedef struct {
     u8 pad00[0x14];
-    void *p14;
+    union {
+        void *p;
+        s32 i;
+    } p14;
 } Node14;
 
 typedef struct {
@@ -40,7 +43,7 @@ void ovl_09314_1720(ObjC4 *s0)
 void ovl_09314_1750(Arg2C *s0)
 {
     Node14 *n = func_01B04198(D_01B01578);
-    n->p14 = (void *)s0->w2C;
+    n->p14.i = s0->w2C;
     func_01B04360(n);
 }
 
@@ -58,7 +61,7 @@ void ovl_09314_1788(Arg2C *s2)
     s0->w00 = s1;
     s0->w04 = s2->w30;
     n = func_01B04198(D_01B01368);
-    n->p14 = s0;
+    n->p14.p = s0;
     func_01B04360(n);
 }
 

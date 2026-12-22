@@ -3,7 +3,8 @@
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
-extern int D_01B00450;
+struct Chr;
+extern struct Chr *D_01B00450;
 extern int D_01B00458;
 extern HeapCfg *D_01B00474;
 extern HeapMgr D_01B00478;
@@ -40,7 +41,7 @@ int func_01B01798(void)
     g_PppCurrentHeapMgr = &D_01B00478;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    Ch_ElemGetPos((struct Chr *)D_01B00450, 0xB, 0, (struct Vec4 *)D_01B00BE0);
+    Ch_ElemGetPos(D_01B00450, 0xB, 0, (struct Vec4 *)D_01B00BE0);
     D_01B006B0.pose.position.x = D_01B00BE0[0];
     D_01B006B0.pose.position.y = D_01B00BE0[1];
     D_01B006B0.pose.position.z = D_01B00BE0[2];

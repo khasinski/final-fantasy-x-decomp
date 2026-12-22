@@ -9,7 +9,8 @@ typedef struct {
     u8 pad00[0x70];
 } PartPool70;
 
-extern int D_01B00454;
+struct Chr;
+extern struct Chr *D_01B00454;
 extern void *D_01B0045C;
 extern HeapCfg *D_01B00474;
 extern HeapMgr D_01B00478;
@@ -95,7 +96,7 @@ int func_01B01100(void)
     float pos[4];
     int i;
 
-    Ch_ElemGetPos((struct Chr *)D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos(D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
     if ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f > 0.0f) {
         for (i = 0; i < 1; i++) {
             func_01B00E00(&D_01B00AE0[0], D_01B00A60[0], pos, 0);

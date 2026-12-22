@@ -8,7 +8,7 @@ extern u8 D_01B00BD0[];
 void ChN_DataDispose(s32, s32);
 void Ch_Dispose(s32);
 void ChN_DisposeSystemMGRP(s32, s32);
-void func_00110830(s32, s32);
+void func_00110830(void *, s32);
 void Sg_AccSetClear(s32, s32, s32, s32);
 void MsEffectEndMotion(s32, s32);
 void MsEffectSetMotionFlag(s32);

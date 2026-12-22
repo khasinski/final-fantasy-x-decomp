@@ -13,8 +13,8 @@ typedef struct EgoChrOvr {
     u8 b1A;             /* 0x1A */
     u8 pad1B[0x51];
     u8 *p6C;            /* 0x6C */
-    s32 w70;            /* 0x70 */
-    s32 w74;            /* 0x74 */
+    void *p70;          /* 0x70 */
+    void *p74;          /* 0x74 */
     s32 w78;            /* 0x78 */
     u8 pad7C[0x1C];
     s32 w98;            /* 0x98 */
@@ -113,15 +113,15 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
 
             p = s1->p6C + 0xA0;
             {
-                s32 a0_arg = s1->w74;
-                s32 t1_arg = s1->w70;
+                void *a0_arg = s1->p74;
+                void *t1_arg = s1->p70;
                 param.w34 = D_01B00048;
                 param.p20 = mat;
                 param.w44 = 0;
                 param.p24 = mat;
                 param.p28 = mat;
                 param.p2C = mat;
-                D_01B00048 = op1_mdc_ref_nolight((void *)a0_arg, &param, p, 0, 0, (void *)t1_arg, 0.0f, p);
+                D_01B00048 = op1_mdc_ref_nolight(a0_arg, &param, p, 0, 0, t1_arg, 0.0f, p);
             }
         }
 

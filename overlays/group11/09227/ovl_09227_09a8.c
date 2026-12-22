@@ -6,7 +6,8 @@ extern int func_001CDAF8(int);
 extern int D_01B00630;
 extern int D_01B00634;
 
-extern int D_01D01410;
+struct Chr;
+extern struct Chr *D_01D01410;
 extern s16 D_01D01420;
 extern s16 D_01D01422;
 extern float D_01D01490[4][4];
@@ -18,7 +19,7 @@ extern void sceVu0InterVector(float *, float *, float *, float);
 extern int MsSetChrVisible(int, int);
 struct Chr;
 extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
-extern void Ch_SetOrgMatrix(int, float (*)[4]);
+extern void Ch_SetOrgMatrix(struct Chr *, float (*)[4]);
 
 int ovl_09227_09a8(void)
 {
@@ -106,7 +107,7 @@ int ovl_09227_09a8(void)
     if (vec50[1] > D_01D01440[1]) {
         vec50[1] = D_01D01440[1];
     } else if (D_01D0141C == -1) {
-        D_01D0141C = Ch_SetShadowMode((struct Chr *)D_01D01410, 0);
+        D_01D0141C = Ch_SetShadowMode(D_01D01410, 0);
     }
 
     D_01D01490[3][0] = vec50[0] + vec40[0];

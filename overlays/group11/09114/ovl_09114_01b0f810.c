@@ -14,13 +14,13 @@ typedef struct EgoChrDraw {
     u16 count;
     u8 b1A;
     u8 b1B;
-    void *p1C;
+    int p1C;
 } EgoChrDraw;
 
 typedef struct {
     EgoChrDraw *node;
     EgoChrDraw *parent;
-    void *p08;
+    int p08;
 } ArgF810;
 
 typedef struct SNodeCtxF810 {
@@ -81,7 +81,7 @@ void func_01B0F880(SNodeCtxF810 *ctx)
     }
 
     if (ctx->b04 & 1) {
-        Ch_DrawMainSituation((int)ctx->node->p1C);
+        Ch_DrawMainSituation(ctx->node->p1C);
         __asm__(""); /* DEBT(ORDER): keep jal and the shared epilogue instead of a sibling jump. */
     }
 }

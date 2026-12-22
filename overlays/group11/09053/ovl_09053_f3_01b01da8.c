@@ -2,7 +2,7 @@
 
 /* F3 TU rank 70: func_01B01D68 matrix scaled by 1000 / func_01B02EE0 (rows 0..2). */
 
-void func_01B01DA8(int idx, void *a1, float *m)
+void func_01B01DA8(int idx, int a1, float *m)
 {
     float s;
 

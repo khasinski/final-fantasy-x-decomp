@@ -35,6 +35,7 @@ void ovl_09556_01b05708(Obj5708 *s0, void *s3, void *s2, u32 a3)
     u8 *sub2d0 = s0->sub2D0;
     union {
         void *m[10];
+        u32 u[10];
         float f[10];
     } u;                    /* sp+0x00, sp+0x10 */
 
@@ -56,7 +57,7 @@ void ovl_09556_01b05708(Obj5708 *s0, void *s3, void *s2, u32 a3)
         u32 cmp = (ta3 < 1);
         u.m[0] = s3;
         u.m[1] = s0->v2F0;
-        u.m[2] = (void *)cmp;
+        u.u[2] = cmp;
         func_01B07AB8(u.m);
     }
 

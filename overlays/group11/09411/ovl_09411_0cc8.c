@@ -11,13 +11,13 @@ typedef struct {
     u8 b126;
 } EffObj_09411;
 
-extern int func_01B01430(int);
 struct Chr;
+extern struct Chr *func_01B01430(int);
 extern void Ch_OptposGetMatrix(struct Chr *a, s32 b, s32 c, void *d);
 
 void ovl_09411_0cc8(EffObj_09411 *o)
 {
-    Ch_OptposGetMatrix((struct Chr *)func_01B01430(-1), 2, 0, o->b80);
+    Ch_OptposGetMatrix(func_01B01430(-1), 2, 0, o->b80);
     o->b126 = 2;
     MMI_COPY_VEC_A3(o->bD0, o->bB0);
 }

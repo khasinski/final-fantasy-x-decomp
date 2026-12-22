@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern void *D_01B00338[2];
-extern void *D_01B00460;
+extern u32 D_01B00460;
 extern s32 D_01B00468;
 extern void *D_01B00470[];
 extern void *D_01B004F0;
@@ -44,7 +44,7 @@ s32 ovl_09064_01b0bcf0(void)
         func_01B0CBB8(D_01B0A8D0);
         func_01B0CBB8(D_01B0A9E0);
         func_01B0CBB8(D_01B0AAF0);
-        op_func_before_wot_free((u32)D_01B00460);
+        op_func_before_wot_free(D_01B00460);
         op_wot_triger(0);
 
         for (i = 0; i < D_01B00468; i++) {

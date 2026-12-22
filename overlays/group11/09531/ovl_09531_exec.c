@@ -16,7 +16,7 @@ extern char D_01B01588[];
 extern char D_01B01598[];
 extern char D_01B015A8[];
 
-extern int g_pppPacketPtr;
+extern void *g_pppPacketPtr;
 
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -36,7 +36,7 @@ int func_01B00F40(void)
     g_PppCurrentHeapMgr = &D_01B00470;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = (int)D_01B00464;
+    g_pppPacketPtr = D_01B00464;
     for (i = 8; i >= 0; i--) {
         D_01B005A0[i + 1][0] = D_01B005A0[i][0];
         D_01B005A0[i + 1][1] = D_01B005A0[i][1];

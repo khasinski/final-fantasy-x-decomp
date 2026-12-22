@@ -39,6 +39,10 @@ void func_01B0A908(MsgA908 *a0)
     union {
         void *m0[6];
         struct {
+            void *a[5];
+            int mode;
+        } m5;
+        struct {
             void *pad[4];
             ComponentTransformInit m1;
         } s;
@@ -199,7 +203,7 @@ case_21:
                 u.m0[2] = s2;
                 u.m0[3] = D_01B1C15C;
                 u.m0[4] = D_01B1C130;
-                u.m0[5] = (void *)one;
+                u.m5.mode = one;
                 func_01B19D70(u.m0);
 
                 u.m0[0] = (u8 *)fp + i * stride + 0x38;

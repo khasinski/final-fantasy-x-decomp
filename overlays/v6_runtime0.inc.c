@@ -280,7 +280,7 @@ void V6_RT0_FN_INIT_HEAP(OvlR6Obj *o)
     if (m->res == 0) {
         pppInitEnv(m, 0, o->heapBuffer, o->heapSize);
         if (g_OpDebugMode != 0) {
-            op_heap_display_set_heap((int)m, 0x8003);
+            op_heap_display_set_heap(m, 0x8003);
         }
     }
 }

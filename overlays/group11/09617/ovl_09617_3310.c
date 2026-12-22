@@ -102,7 +102,7 @@ retry:
             sceVu0AddVector(s + 0x2C0, s + 0x40, vec);
             *(float *)(s + 0x2CC) = 1.0f;
             if (*(s32 *)(s + 0x20) == 0) {
-                MsEffectSetMotion((int)(*(void **)(*(u8 **)(s + 0x30) + 0x54)), 0x49);
+                MsEffectSetMotion(*(int *)(*(u8 **)(s + 0x30) + 0x54), 0x49);
             }
             if (*(float *)(s + 0x2C) >= 1.0f) {
                 sceVu0AddVector(s + 0x2C0, s + 0x40, s + 0x50);
@@ -212,7 +212,7 @@ retry:
             arg.p.b = 0;
             func_01B0D188(p);
 
-            MsSetDamage((int)D_01B0073C, D_01B00748, 2);
+            MsSetDamage(D_01B0073C, D_01B00748, 2);
             {
                 u8 *v1 = *(u8 **)(s + 0x30);
                 MsEffectEndMotion(*(s32 *)(v1 + 0x54), 5);

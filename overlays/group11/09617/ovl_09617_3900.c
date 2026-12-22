@@ -100,12 +100,12 @@ retry:
             u8 *s1;
             {
                 u8 *v0 = (u8 *)0x01B00000;
-                void *c73c;
+                int c73c;
                 __asm__(""); /* DEBT(ORDER): prevent ee-gcc from merging 0x01B00000 base with D_01B00B18 in case 0 init */
                 s1 = D_01B00B18;
                 p = &arg.p;
                 __asm__("" :  : "r"(s1)); /* DEBT(ORDER): keep D_01B00B18 materialized before loading D_01B0073C */
-                c73c = *(void **)(v0 + 0x73C);
+                c73c = *(int *)(v0 + 0x73C);
                 s3 = s + 0x30;
                 p->b = s1;
                 {
@@ -128,7 +128,7 @@ retry:
             {
                 p->b = s1;
                 arg.pb.a = s2;
-                arg.pb.c = (void *)(u32)D_01B00748;
+                arg.pb.c = D_01B00748;
                 arg.pb.d = 0;
                 func_01B05F08(p);
             }
@@ -506,7 +506,7 @@ retry:
             break;
         case 52:
             if (*(s32 *)(s + 0x20) <= 0) {
-                MsSetDamage((int)D_01B0073C, D_01B00748, 4);
+                MsSetDamage(D_01B0073C, D_01B00748, 4);
                 {
                     u32 st = *(u32 *)(s + 0x18);
                     *(u32 *)(s + 0x18) = st + 1;

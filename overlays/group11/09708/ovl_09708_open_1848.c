@@ -37,10 +37,10 @@ int func_01B01848(Slot80 *p)
 int func_01B018F8(Slot80 *p)
 {
     if (p - D_01B00730 == 0) {
-        Ch_ElemGetPos((struct Chr *)D_01B00C34, 0xBA, 0, (struct Vec4 *)&p->pose.position.x);
+        Ch_ElemGetPos(D_01B00C34, 0xBA, 0, (struct Vec4 *)&p->pose.position.x);
         p->pose.position.y = D_01B00630;
     } else {
-        Ch_ElemGetPos((struct Chr *)D_01B00C34, 0xBE, 0, (struct Vec4 *)&p->pose.position.x);
+        Ch_ElemGetPos(D_01B00C34, 0xBE, 0, (struct Vec4 *)&p->pose.position.x);
         p->pose.position.y = D_01B00630;
     }
     func_002675B0(p);

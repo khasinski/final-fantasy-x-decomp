@@ -16,10 +16,10 @@ int func_01B017B8(Slot80 *p)
     float m[4][4];
 
     if (p - D_01B00840 == 0) {
-        func_01B01628(m, (void *)D_01B012C8, D_01B007B8, p->pose.scale[0]);
+        func_01B01628(m, D_01B012C8, D_01B007B8, p->pose.scale[0]);
         sceVu0CopyMatrix(&g_pppWorldMatrix, m);
     } else {
-        func_01B01628(m, (void *)D_01B012C4, D_01B007BC, p->pose.scale[0]);
+        func_01B01628(m, D_01B012C4, D_01B007BC, p->pose.scale[0]);
         sceVu0CopyMatrix(&g_pppWorldMatrix, m);
     }
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);

@@ -6,7 +6,7 @@
 
 void func_01B10CE8(Arg0CE8 *a)
 {
-    u32 v = (u32)a->arg.val;
+    void *v = a->arg.val;
     a = a->arg.obj;
     if (v != 0) {
         a->obj.u128 = v;
@@ -17,7 +17,7 @@ void func_01B10CE8(Arg0CE8 *a)
 
 void func_01B10D08(Arg0CE8 *a)
 {
-    u32 v = (u32)a->arg.val;
+    void *v = a->arg.val;
     a = a->arg.obj;
     if (v != 0) {
         a->obj.u12C = v;

@@ -232,11 +232,14 @@ static inline void ba30_01b2ccc8(void *p)
 
 static inline void ba30_follow(int target, float *pos)
 {
-    void *m[2];
+    struct {
+        int target;
+        float *pos;
+    } m;
 
-    m[0] = (void *)target;
-    m[1] = pos;
-    func_01B224C0(m);
+    m.target = target;
+    m.pos = pos;
+    func_01B224C0(&m);
 }
 
 static inline void ba30_start_model(void *drawable_in, void *transform_in)

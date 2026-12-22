@@ -67,7 +67,7 @@ extern u8 D_01D4B540[];
 void ChN_ReadSystemMGRPstart(s32, s32);
 void Ch_DataRead(s32);
 void Sg_AccSetClear(s32, s32, s32, s32);
-s32 func_001B4E58(s32);
+void *func_001B4E58(s32);
 void MsGetChrScale(s32, void *);
 int MsGetChrDir(s32, float *);
 void func_001B72F0(s32, void *);
@@ -174,7 +174,7 @@ s32 func_01B09888(void)
     call_func_01B14AC8(&D_01B024B0, &D_01B00B30, D_01B008F0, &D_01B02450, &D_01B02480, &D_01B02420);
     D_01B024B0.b14C = 1;
 
-    call_func_01B11740(D_01B02600, &D_01B00B30, (void *)D_01B02410, (void *)0x6B);
+    call_func_01B11740(D_01B02600, &D_01B00B30, D_01B02410, (void *)0x6B);
 
     call_func_01B13678(&D_01B01CD0, &D_01B00B30);
     {
