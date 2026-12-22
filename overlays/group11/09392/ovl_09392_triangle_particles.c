@@ -34,11 +34,11 @@ void func_01B015A0(Mesh *mesh, Particle *p)
             }
             xyz[0][1] = vertex->y;
             xyz[0][2] = vertex->z;
-            vertex = (Vertex *)(offset1 + (u32)vertices);
+            vertex = (Vertex *)((u8 *)vertices + offset1);
             xyz[1][0] = vertex->x;
             xyz[1][1] = vertex->y;
             xyz[1][2] = vertex->z;
-            vertex = (Vertex *)(offset2 + (u32)vertices);
+            vertex = (Vertex *)((u8 *)vertices + offset2);
             xyz[2][0] = vertex->x;
             xyz[2][1] = vertex->y;
             xyz[2][2] = vertex->z;
