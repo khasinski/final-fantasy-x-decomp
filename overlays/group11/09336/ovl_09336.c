@@ -23,7 +23,7 @@ extern HeapMgr D_01B005F8;
 extern Slot80 D_01B00630;
 extern float D_01B007C0[4];
 extern char D_01B01160[];
-s32 func_0014AE18(int idx);
+void *func_0014AE18(int idx);
 void func_00174218(void *, void *);
 extern int D_01B005E0;
 extern TtRing D_01B006B0;
@@ -43,7 +43,7 @@ extern u8 D_006A3970[];
 extern u8 D_006A39B0[];
 extern u8 D_006A3A70[];
 extern u8 D_006A3AB0[];
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 int func_01B00DF0(char *fmt, ...);
 int func_01B00E48(char *fmt, ...);
@@ -65,7 +65,7 @@ int func_01B007D8(void)
     p->pose.position.x = 0; p->pose.position.y = 0; p->pose.position.z = 0; p->pose.position.w = one;
     p->pose.angles[0] = 0; p->pose.angles[1] = 0; p->pose.angles[2] = 0; p->pose.angles[3] = flag;
     p->pose.scale[0] = 0.25f; p->pose.scale[1] = 0.25f; p->pose.scale[2] = 0.25f; p->pose.scale[3] = one;
-    func_00174218((void *)func_0014AE18(0), matrix);
+    func_00174218(func_0014AE18(0), matrix);
     func_002DD0B0(D_01B007C0, matrix + 12);
     D_01B007C0[1] += 20.0f;
     p->pose.position.x = 840.8070068359375f; p->pose.position.y = -330.510986328125f; p->pose.position.z = 2760.027099609375f; p->pose.position.w = one;
@@ -152,7 +152,7 @@ int func_01B00C38(void)
     D_006A3924 = &D_01B005F8;
     func_001AACA0(D_006A3A70);
     func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B005EC;
+    D_006A3BCC = D_01B005EC;
     if (func_0014AA50(0) != 0) {
         func_01B00E88(0x20, 0x1A);
         func_01B00E48(D_01B01198, D_01B006B0.frame);
