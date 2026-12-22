@@ -45,8 +45,8 @@
       "particle_mgr_init": "0x01B07288",
       "func_01B07440": "0x01B07440",
       "shape_draw_work_reset": "0x01B08720",
-      "func_01B0A9A0": "0x01B0A9A0",
-      "func_01B0A9C0": "0x01B0A9C0",
+      "effect_script_start": "0x01B0A9A0",
+      "effect_script_run_gated": "0x01B0A9C0",
       "func_01B0AC80": "0x01B0AC80"
     },
     "container_layouts": [
@@ -82,8 +82,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -119,8 +119,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -156,8 +156,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -193,8 +193,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -230,8 +230,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -267,8 +267,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -304,8 +304,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -341,8 +341,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -378,8 +378,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       },
@@ -415,8 +415,8 @@
           "particle_mgr_init": "0x01B07288",
           "func_01B07440": "0x01B07440",
           "shape_draw_work_reset": "0x01B08720",
-          "func_01B0A9A0": "0x01B0A9A0",
-          "func_01B0A9C0": "0x01B0A9C0",
+          "effect_script_start": "0x01B0A9A0",
+          "effect_script_run_gated": "0x01B0A9C0",
           "func_01B0AC80": "0x01B0AC80"
         }
       }

@@ -676,3 +676,36 @@ overlays/group11/09206/ovl_09206_ptstep.c	func_01B0A7A8	effect_camera_depth_step
 overlays/group11/09427/ovl_09427_5af0.c	ovl_09427_5af0	effect_camera_depth_step_table	Steps screen-depth EffectRamp mode 1 by sampling a float table with float_table_sample_smooth.
 overlays/group11/09206/ovl_09206_a850.c	func_01B0A850	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (via effect_camera_shake.inc.c).
 overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e5c0	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (same effect_camera_shake.inc.c body).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6730	effect_script_start	Initializes EffectScript VM (pc, onTick=0, loop_sp=0, call_sp=0, state=EFFECT_SCRIPT_RUNNING).
+overlays/group11/09206/ovl_09206_b430.c	func_01B0B430	effect_script_run	Plain EffectScript VM tick loop: dispatches opcodes while RUNNING, ticks wait/onWait, calls onTick, returns 1 when STOPPED.
+overlays/group11/09490/ovl_09490_a9c0.c	func_01B0A9C0	effect_script_run_gated	Gated EffectScript VM tick loop: returns 0 immediately while Sg_GetCurExecFrames()==0, otherwise executes effect_script_run logic.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A930	effect_script_op_wait	EffectScript opcode 0 (WAIT): sets state=EFFECT_SCRIPT_WAIT_FRAMES and wait=pc->cmd.arg.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6a0	effect_script_op_wait	EffectScript opcode 0 (WAIT): identical body to ovl_09206_a930.c:func_01B0A930.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A948	effect_script_op_goto	EffectScript opcode 1 (GOTO): jumps to pc[1].address.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6b8	effect_script_op_goto	EffectScript opcode 1 (GOTO): identical body to ovl_09206_a930.c:func_01B0A948.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A950	effect_script_op_goto_reg	EffectScript opcode 2 (GOTO_REG): jumps to address in vm->reg[pc->cmd.arg].
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6c0	effect_script_op_goto_reg	EffectScript opcode 2 (GOTO_REG): identical body to ovl_09206_a930.c:func_01B0A950.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A968	effect_script_op_loop	EffectScript opcode 3 (LOOP): pushes pc+1 and count=pc->cmd.arg onto the VM loop stack.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6d8	effect_script_op_loop	EffectScript opcode 3 (LOOP): identical body to ovl_09206_a930.c:func_01B0A968.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A9A8	effect_script_op_loop_end	EffectScript opcode 4 (LOOP_END): decrements finite loop counter and jumps to loop_pc or pops loop stack.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e718	effect_script_op_loop_end	EffectScript opcode 4 (LOOP_END): identical body to ovl_09206_a930.c:func_01B0A9A8.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA10	effect_script_op_call	EffectScript opcode 5 (CALL): pushes pc+2 onto call_pc stack and jumps to pc[1].address.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e780	effect_script_op_call	EffectScript opcode 5 (CALL): identical body to ovl_09206_a930.c:func_01B0AA10.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA38	effect_script_op_return	EffectScript opcode 6 (RETURN): pops and returns address from call_pc stack.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e7a8	effect_script_op_return	EffectScript opcode 6 (RETURN): identical body to ovl_09206_a930.c:func_01B0AA38.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA58	effect_script_op_call_native	EffectScript opcode 7 (CALL_NATIVE): invokes C callback pc[1].callback().
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA88	effect_script_op_wait_native	EffectScript opcode 8 (WAIT_NATIVE): sets state=EFFECT_SCRIPT_WAIT_CALLBACK and onWait=pc[1].vmCallback.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAA0	effect_script_op_on_tick	EffectScript opcode 9 (ON_TICK): installs per-wait-tick callback vm->onTick=pc[1].vmCallback.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAB0	effect_script_op_set_reg	EffectScript opcode 10 (SET_REG): stores immediate word pc[1].value into vm->reg[pc->cmd.arg].
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAD0	effect_script_op_set_reg_here	EffectScript opcode 11 (SET_REG_HERE): stores next-instruction address pc+1 into vm->reg[pc->cmd.arg].
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAF0	effect_script_op_stop	EffectScript opcode 12 (STOP): sets vm->state=EFFECT_SCRIPT_STOPPED and returns pc.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AB00	effect_script_op_motion_start	EffectScript opcode 13 (MOTION_START): calls effect_motion_seq_init for target and motion list.
+overlays/group11/09427/ovl_09427_5e58.c	ovl_09427_5e58	effect_script_op_motion_start_model	EffectScript opcode 14 (MOTION_START_MODEL): calls effect_motion_seq_init_sys (model-bound motion kind 2).
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AB70	effect_script_op_tex_cue	EffectScript opcode 15 (TEX_CUE): calls effect_tex_clut_cue_range(oef2, first, last).
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0ABA8	effect_script_op_tex_poll	EffectScript opcode 16 (TEX_POLL): calls effect_tex_clut_cue_poll().
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0ABD0	effect_script_op_particle_free	EffectScript opcode 17 (PARTICLE_FREE): calls particle_mgr_free(mgr, obj).
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC00	effect_script_op_particle_flag0	EffectScript opcode 18 (PARTICLE_FLAG0): sets or clears bit 0 of pc[1].particle->flags based on pc->cmd.arg.
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC30	effect_script_op_target_visible	EffectScript opcode 19 (TARGET_VISIBLE): calls effect_target_set_visible(target, visible).
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5f80	effect_script_op_target_hide_model	EffectScript opcode 20 (TARGET_HIDE_MODEL): calls effect_target_set_hide_effect(target, hidden).
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fb0	effect_script_op_targets_visible	EffectScript opcode 21 (TARGETS_VISIBLE): toggles visibility for every effect target.
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fe0	effect_script_op_opponents_visible	EffectScript opcode 22 (ALL_VISIBLE): calls effect_set_opponents_visible(cmd->b).

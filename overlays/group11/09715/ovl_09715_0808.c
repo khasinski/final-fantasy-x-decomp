@@ -15,10 +15,10 @@ extern void *g_ovl_ptr_6b94;
 extern P8PppMgr g_ovl_mgr;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void fn_ovl_6888(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern int fn_ovl_68a8(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern void MsEffectTerminate(int);
 void ovl_09715_08d0(P8Task *);
 
@@ -34,7 +34,7 @@ int ovl_09715_0808(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6b90, 0x40000);
     g_ovl_w6a14 = -1;
     g_ovl_w6a18 = 0;
-    fn_ovl_6888(&g_ovl_script, g_ovl_dat_0310);
+    effect_script_start(&g_ovl_script, g_ovl_dat_0310);
     task = effect_task_alloc(ovl_09715_08d0);
     task->group = 2;
     effect_task_enqueue(task);
@@ -43,7 +43,7 @@ int ovl_09715_0808(void)
 
 void ovl_09715_08d0(P8Task *task)
 {
-    if (fn_ovl_68a8(&g_ovl_script) == 1) {
+    if (effect_script_run(&g_ovl_script) == 1) {
         MsEffectTerminate(g_ovl_arg0);
     }
 }

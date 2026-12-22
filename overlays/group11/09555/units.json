@@ -53,8 +53,8 @@
       "effect_camera_init": "0x01B07FB8",
       "effect_camera_update_all": "0x01B08130",
       "effect_camera_get_slot": "0x01B082E8",
-      "func_01B09B10": "0x01B09B10",
-      "func_01B09B30": "0x01B09B30",
+      "effect_script_start": "0x01B09B10",
+      "effect_script_run": "0x01B09B30",
       "func_01B0A020": "0x01B0A020"
     },
     "container_layouts": [
@@ -106,8 +106,8 @@
           "effect_camera_init": "0x01B07FB8",
           "effect_camera_update_all": "0x01B08130",
           "effect_camera_get_slot": "0x01B082E8",
-          "func_01B09B10": "0x01B09B10",
-          "func_01B09B30": "0x01B09B30",
+          "effect_script_start": "0x01B09B10",
+          "effect_script_run": "0x01B09B30",
           "func_01B0A020": "0x01B0A020"
         }
       },
@@ -159,8 +159,8 @@
           "effect_camera_init": "0x01B06C70",
           "effect_camera_update_all": "0x01B06DE8",
           "effect_camera_get_slot": "0x01B06FA0",
-          "func_01B09B10": "0x01B087C8",
-          "func_01B09B30": "0x01B087E8",
+          "effect_script_start": "0x01B087C8",
+          "effect_script_run": "0x01B087E8",
           "func_01B0A020": "0x01B08CD8"
         }
       }

@@ -29,7 +29,7 @@ extern void *MsGetChrHandle(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B012C8(void);
 extern void func_01B01408(void);
-extern void func_01B07CB0(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern void func_01B08860(void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -60,8 +60,8 @@ int func_01B01000(void)
     particle_mgr_init(w, D_01B00040, base, 0x40000);
     func_01B012C8();
     func_01B01408();
-    func_01B07CB0(&D_01B08990, D_01B00810);
-    func_01B07CB0(&D_01B089F0, D_01B00938);
+    effect_script_start(&D_01B08990, D_01B00810);
+    effect_script_start(&D_01B089F0, D_01B00938);
     effect_set_map_color_mod(1);
     func_01B08860(base + 0x1D0000, 0x10);
 

@@ -3,7 +3,7 @@
 
 extern EffectScript D_01B09328;
 
-int func_01B08B48(EffectScript *);
+int effect_script_run(EffectScript *);
 int Sg_GetPause(void);
 int effect_motion_seq_update(P8Motion *a0);
 void func_01B01A80(void);
@@ -11,7 +11,7 @@ void func_01B01A80(void);
 void func_01B01850(P8Task *a0)
 {
     SceneWork_09441 *s1 = D_01B093A8;
-    int s0 = func_01B08B48(&D_01B09328);
+    int s0 = effect_script_run(&D_01B09328);
 
     if (Sg_GetPause() == 0) {
         int r = effect_motion_seq_update(&D_01B09388);

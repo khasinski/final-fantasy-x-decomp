@@ -29,7 +29,7 @@ extern u8 D_01B006B0[];
 extern u8 D_01B006F0[];
 
 extern int effect_motion_seq_update(P8Motion *);
-extern s32 func_01B064C8(EffectScript *);
+extern s32 effect_script_run(EffectScript *);
 extern s32 particle_mgr_update(P8PppMgr *, void *);
 extern void effect_camera_free(void);
 extern void effect_target_set_visible(s32, s32);
@@ -46,8 +46,8 @@ extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 void ovl_09347_0f38(P8Task *s3)
 {
     s32 a = effect_motion_seq_update(&D_01B07DD8);
-    s32 b = func_01B064C8(&D_01B07D18);
-    s32 c = func_01B064C8(&D_01B07D78);
+    s32 b = effect_script_run(&D_01B07D18);
+    s32 c = effect_script_run(&D_01B07D78);
     s32 d = particle_mgr_update(&D_01B07E88, D_01B08134);
 
     if (d == 1 && a == 1 && b == 1 && c == 1) {

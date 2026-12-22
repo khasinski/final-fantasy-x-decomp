@@ -38,12 +38,12 @@ extern u8 D_01B0F490[];
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B09678(void *, int);
-extern void func_01B08ED0(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B09750(void *);
-extern int func_01B08EF0(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
@@ -87,7 +87,7 @@ int func_01B023C8(void)
     func_01B026C0();
     func_01B02748();
     func_01B09678(base + 0x1C4000, 0x20);
-    func_01B08ED0(&D_01B09D80, D_01B00718);
+    effect_script_start(&D_01B09D80, D_01B00718);
     effect_set_map_color_mod(1);
 
     task = effect_task_alloc(func_01B02530);
@@ -106,7 +106,7 @@ int func_01B023C8(void)
 void func_01B02530(P8Task *a0)
 {
     Obj9397 *s1 = D_01B09E00;
-    int s0 = func_01B08EF0(&D_01B09D80);
+    int s0 = effect_script_run(&D_01B09D80);
 
     effect_motion_seq_update(&D_01B09DE0);
     if (s0 == 1) {

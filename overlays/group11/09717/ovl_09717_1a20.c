@@ -114,12 +114,12 @@ extern OvlTblD00 g_tbl_0d00[];
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void func_01B08818(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B08E48(void *, int);
 extern void shape_draw_work_reset(void);
-extern int func_01B08838(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void particle_mgr_free_all(void *);
@@ -158,8 +158,8 @@ int ovl_09717_1a20(void)
     mgr->cfg = P8ParticleConfig(&g_ovl_f140, 0);
     particle_mgr_init(mgr, g_data_0040, g_ovl_98c8, 0x100000);
     ovl_09717_1c50();
-    func_01B08818(&g_ovl_98d0, g_data_0f40);
-    func_01B08818(&g_ovl_9930, g_data_0f90);
+    effect_script_start(&g_ovl_98d0, g_data_0f40);
+    effect_script_start(&g_ovl_9930, g_data_0f90);
     t = effect_task_alloc(ovl_09717_1b60);
     t->group = 1;
     effect_task_enqueue(t);
@@ -177,8 +177,8 @@ void ovl_09717_1b60(P8Task *a0)
     w = g_ovl_998c;
     shape_draw_work_reset();
     g_ovl_1754 = g_ovl_9990;
-    func_01B08838(&g_ovl_98d0);
-    if (func_01B08838(&g_ovl_9930)) {
+    effect_script_run(&g_ovl_98d0);
+    if (effect_script_run(&g_ovl_9930)) {
         w->w5EC4 = 1;
         ovl_09717_1c60();
         effect_task_free(a0);

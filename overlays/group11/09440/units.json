@@ -63,7 +63,7 @@
       "vec3_distance": "0x01B07088",
       "shape_draw_work_reset": "0x01B07538",
       "func_01B077D8": "0x01B077D8",
-      "func_01B09760": "0x01B09760",
+      "effect_script_run": "0x01B09760",
       "func_01B09860": "0x01B09860",
       "func_01B09A18": "0x01B09A18"
     }

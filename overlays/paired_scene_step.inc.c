@@ -10,7 +10,7 @@ extern u8 g_sym_dae0[];
 extern u8 g_sym_db00[];
 
 extern void shape_draw_work_reset(void);
-extern int g_fn_c9d0(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern void effect_motion_seq_update(void *);
 extern void effect_camera_update_all(void);
 extern void g_fn_42c0(void);
@@ -23,8 +23,8 @@ void PAIRED_STEP(void *a0)
 
     shape_draw_work_reset();
     g_sym_0cb4 = g_sym_db2c;
-    r = g_fn_c9d0(&g_sym_da20);
-    g_fn_c9d0(&g_sym_da80);
+    r = effect_script_run(&g_sym_da20);
+    effect_script_run(&g_sym_da80);
     if (r == 0) {
         {
             u_long128 *dst = &st->scene.transforms[0].r[3].q;

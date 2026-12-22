@@ -2,7 +2,7 @@
 
 extern EffectScriptOpcode D_01B00FB0[];
 
-s32 func_01B0B430(EffectScript *vm)
+s32 effect_script_run(EffectScript *vm)
 {
     EffectScriptWord *pc = vm->pc;
 

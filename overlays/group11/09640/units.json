@@ -72,8 +72,8 @@
       "effect_camera_init": "0x01B05B20",
       "effect_camera_update_all": "0x01B05C98",
       "effect_camera_get_slot": "0x01B05E50",
-      "func_01B07678": "0x01B07678",
-      "func_01B07698": "0x01B07698",
+      "effect_script_start": "0x01B07678",
+      "effect_script_run": "0x01B07698",
       "func_01B07DB8": "0x01B07DB8"
     },
     "cflags": [

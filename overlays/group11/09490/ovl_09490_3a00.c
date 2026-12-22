@@ -23,8 +23,8 @@ extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern s32 func_01B07440(P8PppMgr *, u8 *);
 extern void shape_draw_work_reset(void);
-extern void func_01B0A9A0(EffectScript *, EffectScriptWord *);
-extern s32 func_01B0A9C0(EffectScript *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
+extern s32 effect_script_run_gated(EffectScript *);
 
 void func_01B03B50(P8Task *task);
 void func_01B03C58(P8Task *task);
@@ -72,12 +72,12 @@ void func_01B03B50(P8Task *task) {
 
     switch (work->sequenceState) {
     case 0:
-        func_01B0A9A0(&D_01B0B318, *D_01B00C78[work->sequenceIndex]);
+        effect_script_start(&D_01B0B318, *D_01B00C78[work->sequenceIndex]);
         work->sequenceState = 1;
         work->sequenceIndex++;
         /* fallthrough */
     case 1:
-        if (func_01B0A9C0(&D_01B0B318) == 1) {
+        if (effect_script_run_gated(&D_01B0B318) == 1) {
             if (work->sequenceIndex > 0) {
                 work->sequenceDone = 1;
                 func_01B03DD8();

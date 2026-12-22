@@ -36,7 +36,7 @@ void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B017B8(void);
 void func_01B01A70(void);
 void func_01B018D0(void);
-void func_01B097F8(EffectScript *, EffectScriptWord *);
+void effect_script_start(EffectScript *, EffectScriptWord *);
 void effect_set_map_color_mod(int a0);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
@@ -45,7 +45,7 @@ void effect_task_enqueue(void *a0);
 void func_01B01698(void *a0);
 void func_01B01750(void);
 void shape_draw_work_reset(void);
-int func_01B09818(EffectScript *);
+int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void func_01B019D8(void *a0);
 void effect_camera_update_all(void);
@@ -90,8 +90,8 @@ int func_01B01548(void)
     func_01B017B8();
     func_01B01A70();
     func_01B018D0();
-    func_01B097F8(&D_01B0A100, D_01B00848);
-    func_01B097F8(&D_01B0A160, D_01B00C88);
+    effect_script_start(&D_01B0A100, D_01B00848);
+    effect_script_start(&D_01B0A160, D_01B00C88);
     effect_set_map_color_mod(1);
     op_et_tex_load_triger(0);
     MsPauseChrEffectAll(0);
@@ -111,8 +111,8 @@ void func_01B01698(void *a0)
 
     shape_draw_work_reset();
     D_01B01244 = D_01B0A1E8;
-    s0 = func_01B09818(&D_01B0A100);
-    func_01B09818(&D_01B0A160);
+    s0 = effect_script_run(&D_01B0A100);
+    effect_script_run(&D_01B0A160);
     if (s0 == 0) {
         copy_vec4(s1 + 0x9B0, s1 + 0xA50);
         effect_motion_seq_update(&D_01B0A1C0);

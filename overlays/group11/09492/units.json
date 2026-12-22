@@ -32,8 +32,8 @@
       "particle_mgr_init": "0x01B05278",
       "particle_mgr_update": "0x01B05430",
       "shape_draw_work_reset": "0x01B066D8",
-      "func_01B088E0": "0x01B088E0",
-      "func_01B08900": "0x01B08900",
+      "effect_script_start": "0x01B088E0",
+      "effect_script_run": "0x01B08900",
       "func_01B08A00": "0x01B08A00",
       "func_01B08B38": "0x01B08B38"
     }

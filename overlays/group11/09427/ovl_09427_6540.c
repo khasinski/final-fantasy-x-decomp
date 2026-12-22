@@ -68,7 +68,7 @@ EffectScriptWord *ovl_09427_6708(EffectScript *ctx, EffectScriptWord *pc)
     return pc + 1;
 }
 
-void ovl_09427_6730(EffectScript *ctx, EffectScriptWord *pc)
+void effect_script_start(EffectScript *ctx, EffectScriptWord *pc)
 {
     ctx->pc = pc;
     ctx->onTick = 0;

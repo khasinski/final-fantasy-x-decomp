@@ -20,7 +20,7 @@ extern u8 D_01C90000[];
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B020A0(void);
 extern void func_01B02218(void);
-extern void func_01B09840(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -53,8 +53,8 @@ s32 func_01B01D80(void) {
     func_01B020A0();
     func_01B02218();
 
-    func_01B09840(&D_01B0AA88, D_01B01068);
-    func_01B09840(&D_01B0AAE8, D_01B01528);
+    effect_script_start(&D_01B0AA88, D_01B01068);
+    effect_script_start(&D_01B0AAE8, D_01B01528);
 
     effect_set_map_color_mod(1);
 

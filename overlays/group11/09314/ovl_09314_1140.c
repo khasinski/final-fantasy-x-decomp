@@ -11,7 +11,7 @@ extern EffectScript D_01B08408;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void func_01B07A88(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 
 void ovl_09314_1140(void)
 {
@@ -49,5 +49,5 @@ void ovl_09314_1140(void)
     default:
         return;
     }
-    func_01B07A88(&D_01B08408, arg);
+    effect_script_start(&D_01B08408, arg);
 }

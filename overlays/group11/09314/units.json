@@ -63,7 +63,7 @@
       "D_01B08408": "0x01B08408",
       "effect_target_get_pos": "0x01B01BD8",
       "vec3_dir_to_pitch_yaw": "0x01B05228",
-      "func_01B07A88": "0x01B07A88"
+      "effect_script_start": "0x01B07A88"
     },
     "cflags": [
       "-O2"
@@ -86,7 +86,7 @@
       "D_01B089D4": "0x01B089D4",
       "effect_motion_seq_update": "0x01B03678",
       "particle_mgr_update": "0x01B045D8",
-      "func_01B07AA8": "0x01B07AA8"
+      "effect_script_run": "0x01B07AA8"
     },
     "cflags": [
       "-O2"

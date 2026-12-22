@@ -90,13 +90,13 @@ extern u8 *D_01B0A274;
 
 extern s32 effect_target_get_chr_id(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void func_01B09198(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B096A8(void *, s32);
 extern void shape_draw_work_reset(void);
-extern s32 func_01B091B8(EffectScript *);
+extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
 extern void effect_task_free(void *);
@@ -154,8 +154,8 @@ s32 ovl_09633_1498(void)
     particle_mgr_init(mgr, D_01B00040, p, 0x40000);
     ovl_09633_17c8();
     ovl_09633_1980();
-    func_01B09198(&D_01B0A130, D_01B007D0);
-    func_01B09198(&D_01B0A190, D_01B00C20);
+    effect_script_start(&D_01B0A130, D_01B007D0);
+    effect_script_start(&D_01B0A190, D_01B00C20);
     effect_set_map_color_mod(1);
 
     t = effect_task_alloc(ovl_09633_1638);
@@ -177,8 +177,8 @@ void ovl_09633_1638(P8Task *a0)
 
     shape_draw_work_reset();
     D_01B011A4 = D_01B0A274;
-    r = func_01B091B8(&D_01B0A130);
-    func_01B091B8(&D_01B0A190);
+    r = effect_script_run(&D_01B0A130);
+    effect_script_run(&D_01B0A190);
     if (r == 0) {
         copy_vec(w->v17F0, w->v1950);
         copy_vec(w->v1830, w->v1970);

@@ -32,7 +32,7 @@
       "effect_task_alloc": "0x01B04850",
       "effect_task_enqueue": "0x01B04A18",
       "particle_mgr_init": "0x01B04AD8",
-      "func_01B07A90": "0x01B07A90",
+      "effect_script_start": "0x01B07A90",
       "func_01B07D20": "0x01B07D20"
     }
   },
@@ -59,7 +59,7 @@
       "effect_motion_seq_update": "0x01B03D30",
       "effect_task_free": "0x01B048D0",
       "particle_mgr_update": "0x01B04C90",
-      "func_01B07AB0": "0x01B07AB0"
+      "effect_script_run": "0x01B07AB0"
     }
   },
   {

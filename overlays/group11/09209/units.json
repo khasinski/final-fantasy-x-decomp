@@ -219,7 +219,7 @@
       "effect_task_alloc": "0x01B072E8",
       "effect_task_enqueue": "0x01B074B0",
       "particle_mgr_init": "0x01B07570",
-      "func_01B0ABD8": "0x01B0ABD8",
+      "effect_script_start": "0x01B0ABD8",
       "func_01B0B1F0": "0x01B0B1F0"
     }
   },
@@ -240,7 +240,7 @@
       "D_01B0BCD8": "0x01B0BCD8",
       "D_01B0BD38": "0x01B0BD38",
       "shape_draw_work_reset": "0x01B089D0",
-      "func_01B0ABF8": "0x01B0ABF8",
+      "effect_script_run": "0x01B0ABF8",
       "effect_motion_seq_update": "0x01B067C8",
       "effect_camera_update_all": "0x01B091F8",
       "func_01B02428": "0x01B02428",

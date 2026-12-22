@@ -33,8 +33,8 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void shape_draw_work_reset(void);
-extern void func_01B08A88(EffectScript *, EffectScriptWord *);
-extern int func_01B08AA8(EffectScript *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
+extern int effect_script_run(EffectScript *);
 extern void func_01B08BA8(void *, int);
 extern int func_01B08CE0(void);
 
@@ -54,7 +54,7 @@ int func_01B00BF8(void)
     ctx->cfg = P8ParticleConfig(D_01B0ED00, 0);
     particle_mgr_init(ctx, D_01B00040, base, 0x40000);
     func_01B00E28();
-    func_01B08A88(&D_01B091C8, D_01B00628);
+    effect_script_start(&D_01B091C8, D_01B00628);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(func_01B00D08);
     t->group = 1;
@@ -74,7 +74,7 @@ void func_01B00D08(P8Task *a0)
 
     shape_draw_work_reset();
     D_01B00924 = D_01B0924C;
-    r0 = func_01B08AA8(&D_01B091C8);
+    r0 = effect_script_run(&D_01B091C8);
     r1 = effect_motion_seq_update(&D_01B09228);
     if (r0 != 0 && r1 != 0) {
         w->wD38 = 1;

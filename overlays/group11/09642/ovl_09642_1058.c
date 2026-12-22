@@ -21,7 +21,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
 extern void shape_draw_work_reset(void);
 extern void effect_camera_update_all(void);
-extern int func_01B07FA8(EffectScript *);
+extern int effect_script_run(EffectScript *);
 
 void func_01B01058(P8Task *a0)
 {
@@ -30,8 +30,8 @@ void func_01B01058(P8Task *a0)
 
     shape_draw_work_reset();
     D_01B00BC4 = D_01B0914C;
-    r = func_01B07FA8(&D_01B09028);
-    func_01B07FA8(&D_01B09088);
+    r = effect_script_run(&D_01B09028);
+    effect_script_run(&D_01B09088);
     if (r == 0) {
         copy_vec4_a3(w->transforms[0].r[3].f, w->poses[0].position.f);
         copy_vec4_a3(w->transforms[1].r[3].f, w->poses[1].position.f);

@@ -58,7 +58,7 @@
       "effect_task_alloc": "0x01B04430",
       "effect_task_enqueue": "0x01B045F8",
       "particle_mgr_init": "0x01B046B8",
-      "func_01B08280": "0x01B08280",
+      "effect_script_start": "0x01B08280",
       "func_01B086B8": "0x01B086B8"
     }
   },
@@ -78,7 +78,7 @@
       "func_01B00DC0": "0x01B00DC0",
       "effect_motion_seq_update": "0x01B03910",
       "effect_task_free": "0x01B044B0",
-      "func_01B082A0": "0x01B082A0"
+      "effect_script_run": "0x01B082A0"
     }
   },
   {

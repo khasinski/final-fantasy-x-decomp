@@ -19,7 +19,7 @@ extern u8 D_01B00658[];
 extern void effect_apply_damage_all(P8PObj *);
 
 void shape_draw_work_reset(void);
-int func_01B09760(EffectScript *);
+int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(void *a0);
 int particle_mgr_update(void *a0, void *a1);
@@ -49,7 +49,7 @@ void func_01B01868(void *a0)
 
     shape_draw_work_reset();
     D_01B00974 = D_01B0A2C8;
-    r = func_01B09760(&D_01B0A240);
+    r = effect_script_run(&D_01B0A240);
     if (Sg_GetPause() == 0) {
         int r2 = effect_motion_seq_update(&D_01B0A2A0);
         if (r != 0 && r2 != 0) {

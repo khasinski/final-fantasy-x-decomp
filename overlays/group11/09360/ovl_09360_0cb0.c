@@ -40,13 +40,13 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B07B30(void *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
-extern void func_01B07858(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B07D68(void *, int);
 extern void shape_draw_work_reset(void);
-extern int func_01B07878(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void func_01B010F0(P8Task *);
@@ -112,7 +112,7 @@ int func_01B00CB0(void)
     effect_set_map_color_mod(1);
     effect_se_play(D_01B0DBB0, 0, 0x40, 0x100);
     effect_se_play(D_01B0DBB0, 1, 0x40, 0x100);
-    func_01B07858(&D_01B08318, D_01B00698);
+    effect_script_start(&D_01B08318, D_01B00698);
     effect_motion_seq_init(-1, &D_01B08378, D_01B00760);
 
     task = effect_task_alloc(func_01B01008);
@@ -138,7 +138,7 @@ void func_01B01008(P8Task *task)
 
     shape_draw_work_reset();
     D_01B009C4 = D_01B08398;
-    s0->w124 = func_01B07878(&D_01B08318);
+    s0->w124 = effect_script_run(&D_01B08318);
     s0->w120 = effect_motion_seq_update(&D_01B08378);
 }
 

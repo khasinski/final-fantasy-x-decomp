@@ -7853,7 +7853,7 @@
       "effect_task_alloc": "0x01B034F0",
       "effect_task_enqueue": "0x01B036B8",
       "particle_mgr_init": "0x01B03778",
-      "fn_ovl_6730": "0x01B06730",
+      "effect_script_start": "0x01B06730",
       "g_ovl_buf": "0x01B652C0",
       "g_ovl_dat_0040": "0x01B00040",
       "g_ovl_dat_04c8": "0x01B004C8",

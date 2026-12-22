@@ -53,11 +53,11 @@ extern SubObj9524 g_objs[];
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void ovl_6870(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void ovl_6990(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern int ovl_6890(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern int particle_mgr_update(void *, void *);
 extern void ovl_6b38(void *);
 extern void effect_task_terminate_after_delay(P8Task *);
@@ -82,7 +82,7 @@ int ovl_09524_0908(void)
     mgr = &g_7840;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, g_7880, 0x40000);
-    ovl_6870(&g_7570, g_3b0);
+    effect_script_start(&g_7570, g_3b0);
     ovl_6990(&g_75d0);
     effect_task_enqueue(effect_task_alloc(ovl_09524_09d8));
     return 0;
@@ -90,7 +90,7 @@ int ovl_09524_0908(void)
 
 void ovl_09524_09d8(P8Task *task)
 {
-    int a = ovl_6890(&g_7570);
+    int a = effect_script_run(&g_7570);
     int b = particle_mgr_update(&g_7840, g_7884);
 
     if (b == 1 && a == 1) {

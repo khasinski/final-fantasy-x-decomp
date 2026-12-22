@@ -28,7 +28,7 @@
       "effect_task_alloc": "0x01B04D08",
       "effect_task_enqueue": "0x01B04ED0",
       "particle_mgr_init": "0x01B04F90",
-      "func_01B085F8": "0x01B085F8",
+      "effect_script_start": "0x01B085F8",
       "func_01B08888": "0x01B08888"
     },
     "container_layouts": [
@@ -55,7 +55,7 @@
           "effect_task_alloc": "0x01B04D08",
           "effect_task_enqueue": "0x01B04ED0",
           "particle_mgr_init": "0x01B04F90",
-          "func_01B085F8": "0x01B085F8",
+          "effect_script_start": "0x01B085F8",
           "func_01B08888": "0x01B08888"
         }
       },
@@ -82,7 +82,7 @@
           "effect_task_alloc": "0x01B05E50",
           "effect_task_enqueue": "0x01B06018",
           "particle_mgr_init": "0x01B060D8",
-          "func_01B085F8": "0x01B09740",
+          "effect_script_start": "0x01B09740",
           "func_01B08888": "0x01B09C50"
         }
       }
@@ -124,7 +124,7 @@
       "vec3_distance_xz": "0x01B05F80",
       "shape_draw_work_reset": "0x01B063F0",
       "shape_player_init": "0x01B06430",
-      "func_01B08618": "0x01B08618",
+      "effect_script_run": "0x01B08618",
       "func_01B08920": "0x01B08920",
       "func_01B08E20": "0x01B08E20"
     }

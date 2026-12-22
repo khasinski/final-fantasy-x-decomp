@@ -230,8 +230,8 @@
       "particle_mgr_update": "0x01B09D28",
       "func_01B0A730": "0x01B0A730",
       "shape_draw_work_reset": "0x01B0B148",
-      "func_01B0D350": "0x01B0D350",
-      "func_01B0D370": "0x01B0D370"
+      "effect_script_start": "0x01B0D350",
+      "effect_script_run": "0x01B0D370"
     },
     "container_layouts": [
       {
@@ -259,8 +259,8 @@
           "particle_mgr_update": "0x01B09D28",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -288,8 +288,8 @@
           "particle_mgr_update": "0x01B09D28",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -317,8 +317,8 @@
           "particle_mgr_update": "0x01B09D28",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -346,8 +346,8 @@
           "particle_mgr_update": "0x01B09D28",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -375,8 +375,8 @@
           "particle_mgr_update": "0x01B09D28",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       }
     ]
@@ -1088,8 +1088,8 @@
       "effect_task_free": "0x01B09968",
       "func_01B0A730": "0x01B0A730",
       "shape_draw_work_reset": "0x01B0B148",
-      "func_01B0D350": "0x01B0D350",
-      "func_01B0D370": "0x01B0D370"
+      "effect_script_start": "0x01B0D350",
+      "effect_script_run": "0x01B0D370"
     },
     "container_layouts": [
       {
@@ -1112,8 +1112,8 @@
           "effect_task_free": "0x01B09968",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -1136,8 +1136,8 @@
           "effect_task_free": "0x01B09968",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -1160,8 +1160,8 @@
           "effect_task_free": "0x01B09968",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -1184,8 +1184,8 @@
           "effect_task_free": "0x01B09968",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       },
       {
@@ -1208,8 +1208,8 @@
           "effect_task_free": "0x01B09968",
           "func_01B0A730": "0x01B0A730",
           "shape_draw_work_reset": "0x01B0B148",
-          "func_01B0D350": "0x01B0D350",
-          "func_01B0D370": "0x01B0D370"
+          "effect_script_start": "0x01B0D350",
+          "effect_script_run": "0x01B0D370"
         }
       }
     ]

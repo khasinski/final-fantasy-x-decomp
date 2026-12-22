@@ -13,7 +13,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern s32 D_01B0C0B4;
 
 extern void shape_draw_work_reset(void);
-extern s32 func_01B0AC78(EffectScript *);
+extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_camera_update_all(void);
 extern void func_01B0B2D0(P8Fade *, s32, s32, float, float);
@@ -26,8 +26,8 @@ void func_01B034A0(void *s2) {
 
     shape_draw_work_reset();
     D_01B00D54 = D_01B0C0B4;
-    s0 = func_01B0AC78(&D_01B0BF90);
-    func_01B0AC78(&D_01B0BFF0);
+    s0 = effect_script_run(&D_01B0BF90);
+    effect_script_run(&D_01B0BFF0);
     if (s0 == 0) {
         MMI_COPY_VEC_A3(s1->transforms[0].r[3].f, s1->poses[0].position.f);
         MMI_COPY_VEC_A3(s1->transforms[1].r[3].f, s1->poses[1].position.f);

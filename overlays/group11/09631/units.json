@@ -250,8 +250,8 @@
       "effect_camera_free": "0x01B07DE0",
       "effect_camera_update_all": "0x01B07E18",
       "effect_camera_get_slot": "0x01B07FD0",
-      "func_01B097F8": "0x01B097F8",
-      "func_01B09818": "0x01B09818"
+      "effect_script_start": "0x01B097F8",
+      "effect_script_run": "0x01B09818"
     }
   },
   {

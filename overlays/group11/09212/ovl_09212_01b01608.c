@@ -102,8 +102,8 @@ void effect_camera_init(s32);
 void effect_camera_free(void);
 void effect_camera_update_all(void);
 EffectCamera *effect_camera_get_slot(s32);
-void func_01B09A48(EffectScript *, EffectScriptWord *);
-s32 func_01B09A68(EffectScript *);
+void effect_script_start(EffectScript *, EffectScriptWord *);
+s32 effect_script_run(EffectScript *);
 
 void func_01B01748(P8Task *a0);
 void func_01B01820(P8Task *);
@@ -131,8 +131,8 @@ s32 func_01B01608(void)
     func_01B01888();
     func_01B01B90();
     func_01B019E8();
-    func_01B09A48(&D_01B0A7E8, D_01B00848);
-    func_01B09A48(&D_01B0A848, D_01B00CF0);
+    effect_script_start(&D_01B0A7E8, D_01B00848);
+    effect_script_start(&D_01B0A848, D_01B00CF0);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(func_01B01748);
     t->group = 1;
@@ -150,8 +150,8 @@ void func_01B01748(P8Task *a0)
 
     shape_draw_work_reset();
     D_01B01304 = D_01B0A8F0;
-    ret = func_01B09A68(&D_01B0A7E8);
-    func_01B09A68(&D_01B0A848);
+    ret = effect_script_run(&D_01B0A7E8);
+    effect_script_run(&D_01B0A848);
     if (ret == 0) {
         copy_q(&w->q9B0, &w->qA90);
         copy_q(&w->q9F0, &w->qAB0);

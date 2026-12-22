@@ -35,7 +35,7 @@ void effect_set_map_color_mod(int a0);
 u8 *effect_task_alloc(void *fn);
 void effect_task_enqueue(void *p);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
-void func_01B074A0(EffectScript *, EffectScriptWord *);
+void effect_script_start(EffectScript *, EffectScriptWord *);
 
 void func_01B00C10(void)
 {
@@ -66,7 +66,7 @@ int func_01B00C40(void)
     mgr->cfg = op_oef2_a_get(&D_01B0DB50, 8, 0);
     particle_mgr_init(mgr, D_01B00040, buf, 0x40000);
     func_01B00F20();
-    func_01B074A0(&D_01B07B30, D_01B00678);
+    effect_script_start(&D_01B07B30, D_01B00678);
     effect_set_map_color_mod(1);
     t = effect_task_alloc(func_01B00DB8);
     t[0x18] = 1;

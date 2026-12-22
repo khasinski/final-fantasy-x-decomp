@@ -263,7 +263,7 @@
       "D_01B07AA0": "0x01B07AA0",
       "D_01B07AE8": "0x01B07AE8",
       "D_01B07B48": "0x01B07B48",
-      "func_01B07388": "0x01B07388",
+      "effect_script_run": "0x01B07388",
       "effect_motion_seq_update": "0x01B03608",
       "effect_task_free": "0x01B041A8",
       "particle_mgr_update": "0x01B04568",
@@ -320,7 +320,7 @@
       "effect_task_alloc": "0x01B04128",
       "effect_task_enqueue": "0x01B042F0",
       "particle_mgr_init": "0x01B043B0",
-      "func_01B07368": "0x01B07368"
+      "effect_script_start": "0x01B07368"
     }
   },
   {
