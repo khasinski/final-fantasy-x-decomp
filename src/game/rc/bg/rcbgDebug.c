@@ -338,7 +338,7 @@ void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
         Ch_ElemGetMatrix(item, i, sp40);
         rcbgScaleMatrix100((float *)sp40);
         rcCalcPersMatrix(sp00, sp40);
-        v = (float *)((u32)(i << 4) + (u32)s6);
+        v = (float *)((uptr)(i << 4) + (uptr)s6);
         VU0_STORE_UNIT_W(v);
         sceVu0ApplyMatrix(v, sp00, v);
         sceVu0DivVectorXYZ(v, v, v[3]);

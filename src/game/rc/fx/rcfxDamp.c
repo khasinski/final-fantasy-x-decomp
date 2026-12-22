@@ -20,10 +20,10 @@ void rcfxGravityCalc(RcfxForce *base, R2Obj1A44 *particles)
         __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(scale));
         __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
         __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(&tmp) : "memory");
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(i * sizeof(*dst) + (u32)dst) : "memory");
+        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(i * sizeof(*dst) + (uptr)dst) : "memory");
         __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(&tmp) : "memory");
         __asm__ volatile("vadd.xyz $vf31, $vf31, $vf30");
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(i * sizeof(*dst) + (u32)dst) : "memory");
+        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(i * sizeof(*dst) + (uptr)dst) : "memory");
     }
 }
 

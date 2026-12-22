@@ -157,7 +157,7 @@ typedef struct RcQuad {
 /* The model constructor writes draw ID and color components byte by byte. */
 typedef struct RcDrawSetup {
     s32 w00;
-    s32 p04;
+    sptr p04;
     u8 b08;
     u8 b09;
     u8 b0A;

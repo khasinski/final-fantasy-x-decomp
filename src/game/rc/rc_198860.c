@@ -95,7 +95,7 @@ static inline void advancePalette(RcPaletteAnimation *anim)
 /* DEBT(CAST): adding byte offsets as EE words keeps the offset first in addu. */
 static inline void *paletteAt(u8 *base, int bytes)
 {
-    return (void *)(bytes + (u32)base);
+    return (void *)(bytes + (uptr)base);
 }
 
 void rcbgPalRotate(RcPaletteAnimation *anim)

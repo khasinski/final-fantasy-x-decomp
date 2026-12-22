@@ -54,21 +54,21 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
     RcModelHdr *hdr;
     u8 *ptr;
     RcDrawSetup *sub;
-    register u32 v0_tmp __asm__("$2");
+    register uptr v0_tmp __asm__("$2");
 
     for (i = 0; i < desc->num_parts; i++) {
         s32 off;
         u8 *tbl;
-        register u32 a0_tmp __asm__("$4"); /* DEBT(REG): load the descriptor through a0 before reusing it for the count */
+        register uptr a0_tmp __asm__("$4"); /* DEBT(REG): load the descriptor through a0 before reusing it for the count */
         s32 type;
         v0_tmp = sizeof(RcModelPartDesc);
         off = i * (s32)v0_tmp;
         tbl = g_rcbgPrimSizeTable;
-        a0_tmp = (u32)off + (u32)desc->parts;
+        a0_tmp = (uptr)off + (uptr)desc->parts;
         __asm__("" : "+r"(a0_tmp)); /* DEBT(ORDER): keep the address calculation ahead of the type and count loads */
         type = ((RcModelPartDesc *)a0_tmp)->type;
         a0_tmp = ((RcModelPartDesc *)a0_tmp)->count;
-        prim_size += *(u8 *)((u32)type + (u32)tbl) * (s32)a0_tmp + 0x10;
+        prim_size += *(u8 *)((uptr)type + (uptr)tbl) * (s32)a0_tmp + 0x10;
         total_prims += (s32)a0_tmp;
     }
     prim_size += 0x10;
@@ -129,7 +129,7 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
             s32 c1c;
             void *p30;
             void *p20;
-            register s32 p04 __asm__("$5"); /* DEBT(REG): keep the packet address in a1 through the color setup */
+            register sptr p04 __asm__("$5"); /* DEBT(REG): keep the packet address in a1 through the color setup */
             u8 c44;
             u8 c80;
             ph->b00 = neg1;
@@ -139,7 +139,7 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
             sub = &o->drawState.setup;
             sub->w00 = c1c;
             p20 = g_RcbgScreenWorldMatrix;
-            p04 = (s32)g_SgPacketPtr;
+            p04 = (sptr)g_SgPacketPtr;
             p30 = g_RcbgViewWorldMatrix;
             c44 = 0x44;
             o->data = hdr;

@@ -227,7 +227,7 @@ void rcbgSceneDrawLayerAfterOt3d(void *pool, void *unused) {
 }
 
 extern Blk64 g_RcbgSceneLayerGsRegsInit;
-void rcPacketDataSetAdr(int *p, int v);
+void rcPacketDataSetAdr(sptr *p, sptr v);
 void rcbgLayerDraw(void *, int);
 void rcbgRestoreReg(void);
 
@@ -246,7 +246,7 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
     RcbgVoice *v;
 
     if (a1 != 0 || a2 != 0) {
-        rcPacketDataSetAdr((int *)((u8 *)p + 0x110), (int)W3_CORE()->buf0C);
+        rcPacketDataSetAdr((sptr *)((u8 *)p + 0x110), (sptr)W3_CORE()->buf0C);
     }
     if (p->count == 0) {
         return;
@@ -312,7 +312,7 @@ void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
     rcbgRestoreReg();
     {
         W3Core *core = W3_CORE();
-        s32 diff = (s32)p->pktCur - (s32)p->w110;
+        s32 diff = (sptr)p->pktCur - (sptr)p->w110;
         if (core->w10 < diff) {
             core->w10 = diff;
         }
@@ -488,6 +488,6 @@ void rcbgSceneSetMatrix(W3Pool *pool)
         rcbgSetClipMatrix(512.0f / p->fB8, 416.0f / p->fBC, scr->f1C, scr->f08, scr->f0C);
         rcbgSetViewMatrix(m1, p->v70, p->v80, p->v90, p->fB4);
         fov += 256.0f;
-        MsSetCameraMatrix(fov, 1, (int)m0, (int)m1, (int)p->v80, (int)p->v70);
+        MsSetCameraMatrix(fov, 1, (sptr)m0, (sptr)m1, (sptr)p->v80, (sptr)p->v70);
     }
 }

@@ -145,14 +145,14 @@ void rcefChrFini(void *arg0) {
     }
 }
 
-int op_mdc_size_get(int a, int b, int c);
+int op_mdc_size_get(sptr a, int b, int c);
 
 void rcefChrNew(RcefObj100 *o, int id, int a2, int a3)
 {
     int size;
 
     o->chr = rcefGetChrHandle(id);
-    size = op_mdc_size_get((int)o->chr, a2, a3);
+    size = op_mdc_size_get((sptr)o->chr, a2, a3);
     o->buf = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, size);
     Ch_TextureSetImageBase(o->chr, -1, 0x3C00);
     Ch_TextureSetClutBase(o->chr, -1, 0x2EE0);

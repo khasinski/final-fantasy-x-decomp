@@ -13,7 +13,7 @@ void rcPacketDataInit(R2Pkt *b) {
     b->base = 0;
 }
 
-void rcPacketDataSetAdr(int *p, int v) {
+void rcPacketDataSetAdr(sptr *p, sptr v) {
     p[1] = v;
     p[0] = v;
 }
@@ -53,7 +53,7 @@ int rcPacketDataCloseAdr(R2Pkt *b)
     b->cur->d.lo = 0x1000000000008000UL;
     b->cur->d.hi = 0;
     b->cur++;
-    qwc = (((u32)b->cur - (u32)b->base) >> 4) - 1;
+    qwc = (((uptr)b->cur - (uptr)b->base) >> 4) - 1;
     b->base->q = 0;
     b->base->w[0] = qwc | 0x70000000;
     return qwc;
@@ -243,7 +243,7 @@ void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat
     }
     cur++;
     for (i = 0; i < n; i++) {
-        VU0_COPY_VEC_VF31(v, (float *)((i << 4) + (u32)verts));
+        VU0_COPY_VEC_VF31(v, (float *)((i << 4) + (uptr)verts));
         v[3] = 1.0f;
         sceVu0ApplyMatrix(v, m, v);
         flag <<= 1;
@@ -265,9 +265,8 @@ void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat
     pkt->cur = cur;
 }
 
-void rcPrimDraw2D(int prim, float *verts, int n, int col_arg)
+void rcPrimDraw2D(int prim, float *verts, int n, float *col)
 {
-    float *col = (float *)col_arg;
     R2Pkt pkt;
     s32 itmp[4];
     R2Qw *cur;
@@ -283,7 +282,7 @@ void rcPrimDraw2D(int prim, float *verts, int n, int col_arg)
     cur->d.lo = (u64)n | 0x0000400000000000UL | ((u64)prim << 47) | 0x2000000000000000UL;
     cur++;
     for (i = 0; i < n; i++) {
-        float *vp = (float *)((i << 4) + (u32)verts);
+        float *vp = (float *)((i << 4) + (uptr)verts);
         itmp[0] = (s32)(col[0] * vp[2]) >> 8;
         itmp[1] = (s32)(col[1] * vp[2]) >> 8;
         itmp[2] = (s32)(col[2] * vp[2]) >> 8;
@@ -305,7 +304,7 @@ void rcPrimDraw2D(int prim, float *verts, int n, int col_arg)
     rcPacketDataDraw(&pkt);
 }
 
-void rcPrimBox(float cx, float cy, float w, float h, int a)
+void rcPrimBox(float cx, float cy, float w, float h, float *a)
 {
     float v[16];
     float hw = w * 0.5f;
@@ -326,7 +325,7 @@ void rcPrimBox(float cx, float cy, float w, float h, int a)
     rcPrimDraw2D(0x44, v, 4, a);
 }
 
-void rcPrimBoxLine(int a, float cx, float cy, float w, float h)
+void rcPrimBoxLine(float *a, float cx, float cy, float w, float h)
 {
     float v[16];
     float t[4];
@@ -355,7 +354,7 @@ typedef struct RcAng3 {
 } RcAng3;
 extern RcAng3 g_RcPrimTriAngles;
 
-void rcPrimTri(int a, float cx, float cy, float r, float rot)
+void rcPrimTri(float *a, float cx, float cy, float r, float rot)
 {
     RcAng3 ang = g_RcPrimTriAngles;
     float v[3][4];
@@ -377,7 +376,7 @@ void rcPrimTri(int a, float cx, float cy, float r, float rot)
     rcPrimDraw2D(0x4C, &v[0][0], 3, a);
 }
 
-void rcPrimTriLine(int a, float cx, float cy, float r, float rot)
+void rcPrimTriLine(float *a, float cx, float cy, float r, float rot)
 {
     RcAng3 ang = g_RcPrimTriAngles;
     float v[4][4];
@@ -404,7 +403,7 @@ typedef struct {
 extern RcAng4 g_RcPrimQuadFillAngles;
 extern RcAng4 g_RcPrimQuadLineAngles;
 
-void rcPrimDiamond(float cx, float cy, float r, float rot, int color)
+void rcPrimDiamond(float cx, float cy, float r, float rot, float *color)
 {
     RcAng4 ang = g_RcPrimQuadFillAngles;
     float v[4][4];
@@ -430,7 +429,7 @@ void rcPrimDiamond(float cx, float cy, float r, float rot, int color)
     rcPrimDraw2D(0x4C, &v[0][0], 4, color);
 }
 
-void rcPrimDiamondLine(float cx, float cy, float r, float rot, int color)
+void rcPrimDiamondLine(float cx, float cy, float r, float rot, float *color)
 {
     RcAng4 ang = g_RcPrimQuadLineAngles;
     float v[5][4];
@@ -456,7 +455,7 @@ void rcPrimDiamondLine(float cx, float cy, float r, float rot, int color)
     rcPrimDraw2D(0x42, &v[0][0], 5, color);
 }
 
-void rcPrimCircle(int a, float cx, float cy, float r) {
+void rcPrimCircle(float *a, float cx, float cy, float r) {
     float v[18][4];
     unsigned int ang = 0;
     float *p = &v[1][0];
@@ -474,7 +473,7 @@ void rcPrimCircle(int a, float cx, float cy, float r) {
     rcPrimDraw2D(0x45, &v[0][0], 0x12, a);
 }
 
-void rcPrimCircleLine(int a3, float cx, float cy, float r) {
+void rcPrimCircleLine(float *a3, float cx, float cy, float r) {
     float v[17][4];
     unsigned int ang = 0;
     float *p = &v[0][0];
@@ -490,7 +489,7 @@ void rcPrimCircleLine(int a3, float cx, float cy, float r) {
     rcPrimDraw2D(0x42, &v[0][0], 0x11, a3);
 }
 
-void rcPrimBatu(int a, float cx, float cy, float r)
+void rcPrimBatu(float *a, float cx, float cy, float r)
 {
     float v[16];
     float hw = r * 0.5f;
@@ -526,7 +525,7 @@ void rcPrimBatu(int a, float cx, float cy, float r)
     rcPrimDraw2D(0x44, v, 4, a);
 }
 
-void rcPrimLine(float x0, float y0, float x1, float y1, int a) {
+void rcPrimLine(float x0, float y0, float x1, float y1, float *a) {
     float v[8];
 
     v[0] = x0;
