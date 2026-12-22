@@ -60,14 +60,17 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
                 }
 
                 {
-                    void **p = args;
-                    p[0] = s4->firstEffect;
-                    p[1] = D_01B00998;
-                    p[2] = s3;
-                    p[3] = D_01B181CC;
-                    p[4] = D_01B181A0;
-                    p[5] = (void *)D_01B004E0[s4->common.side].first;
-                    func_01B15CA8(p);
+                    struct {
+                        void *p[5];
+                        s32 mode;
+                    } *part = (void *)args;
+                    part->p[0] = s4->firstEffect;
+                    part->p[1] = D_01B00998;
+                    part->p[2] = s3;
+                    part->p[3] = D_01B181CC;
+                    part->p[4] = D_01B181A0;
+                    part->mode = D_01B004E0[s4->common.side].first;
+                    func_01B15CA8(part);
                 }
 
                 s4->common.timer = 40;
@@ -105,14 +108,17 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
             }
 
             {
-                void **p = args;
-                p[0] = s4->secondEffect;
-                p[1] = D_01B00998;
-                p[2] = s2;
-                p[3] = D_01B181CC;
-                p[4] = D_01B181A0;
-                p[5] = (void *)D_01B004E0[s4->common.side].second;
-                func_01B15CA8(p);
+                struct {
+                    void *p[5];
+                    s32 mode;
+                } *part = (void *)args;
+                part->p[0] = s4->secondEffect;
+                part->p[1] = D_01B00998;
+                part->p[2] = s2;
+                part->p[3] = D_01B181CC;
+                part->p[4] = D_01B181A0;
+                part->mode = D_01B004E0[s4->common.side].second;
+                func_01B15CA8(part);
             }
 
             s4->common.timer = 110;
