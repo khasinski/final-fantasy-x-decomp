@@ -1,7 +1,8 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern s32 D_01B00658;
+struct Chr;
+extern struct Chr *D_01B00658;
 extern const s32 D_01B0082C;
 extern s32 D_01B00830;
 extern float D_01B00834;
@@ -11,13 +12,11 @@ extern HeapCfg *D_01B00874;
 extern HeapMgr D_01B00878;
 extern s32 D_01B00AB4;
 extern u8 D_01B00AC0[];
-extern void * const D_01B00B34;
+extern const s32 D_01B00B34;
 extern u8 D_01B00BB0[];
 
-struct Chr;
 struct Vec4;
 extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-struct Chr;
 extern void func_01B02E90(void *, float);
 extern void func_01B02ED0(void *, void *);
 
@@ -37,7 +36,7 @@ s32 func_01B01DF0(Slot80 *a0)
     *(volatile float *)&a0->pose.scale[3] = 1.0f;
     a0->pose.position.w = 1.0f;
     {
-        void *p;
+        s32 p;
         float sc = 0.04f;
         a0->pose.angles[3] = 1;
         p = D_01B00B34;
@@ -62,11 +61,11 @@ s32 func_01B01DF0(Slot80 *a0)
     v90[2] = 0.0f;
     v90[3] = 0.0f;
     {
-        s32 *chrSlot = &D_01B00658;
-        s32 a0_val = *chrSlot;
+        struct Chr **chrSlot = &D_01B00658;
+        struct Chr *a0_val = *chrSlot;
         s32 a1 = D_01B0082C;
-        func_00107428((struct Chr *)a0_val, a1, 0, (struct Vec4 *)v80);
-        func_001072F8((struct Chr *)*chrSlot, D_01B00830, m0);
+        func_00107428(a0_val, a1, 0, (struct Vec4 *)v80);
+        func_001072F8(*chrSlot, D_01B00830, m0);
     }
     func_01B02E90(m1, 1000.0f);
     func_002DCE38(m0, m0, m1);
