@@ -117,7 +117,7 @@ void func_01B06060(SceneTask_09115 *task)
 again:
     switch (work->state) {
     case 0:
-        func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00690, 5, 0));
+        func_0014D3F0(7, 0, op_oef2_a_get(D_01B00690, 5, 0));
         scratch.words[0].p = &D_01B02C00[0];
         scratch.words[1].p = D_01B00A88;
         scratch.words[2].i = D_01B006A8;
