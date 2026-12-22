@@ -13,5 +13,5 @@ void SHARED_FN(MeshModel *mesh, float *matrix)
     draw->packet = SHARED_S3;
     draw->matrix = result;
     draw->secondMatrix = 0;
-    SHARED_S3 = func_002B7B20(mesh, draw);
+    SHARED_S3 = op1_md_draw((struct OmdH *)mesh, draw);
 }

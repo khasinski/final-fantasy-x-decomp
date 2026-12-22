@@ -31,8 +31,9 @@ static __inline__ OpMdDrawReq *mdcRequest(OverlayDraw *draw)
     return (OpMdDrawReq *)draw;
 }
 
-/* Both symbol spellings resolve to the resident renderer at 0x002B7BE8. */
+/* Resident model renderers (see include/ffx/model_draw.h). */
+struct OmdH;
 u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
-u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
+u8 *op1_md_draw(struct OmdH *, OpMdDrawReq *);
 
 #endif

@@ -5,6 +5,7 @@
  */
 #include "p8_types.h"
 #include "mdc_draw.h"
+#include "ffx/model_draw.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
@@ -70,7 +71,6 @@ int func_01B04510(P8PppMgr *a0, void *a1);
 int func_01B018C0(int a0);
 void MsEffectEndMotion(int a0, int a1);
 void func_01B031E0(void *a0, void *a1);
-u8 *func_002B7B20(void *a0, OpMdDrawReq *a1);
 void func_01B04150(P8Task *a0);
 void func_01B05268(void *a0, void *a1, void *a2);
 P8PObj *func_01B05A88(void);
@@ -237,7 +237,7 @@ void func_01B00DD0(void *a0, u8 a1)
     float m0[16];
     float m1[16];
     float m2[16];
-    void *h = func_002B49A0(D_01B0B6E0, 4, 0);
+    OmdH *h = func_002B49A0(D_01B0B6E0, 4, 0);
     OpMdDrawReq *p;
 
     func_01B031E0(m1, m2);
@@ -248,7 +248,7 @@ void func_01B00DD0(void *a0, u8 a1)
     p->packet = D_01B06330;
     p->matrix = m0;
     p->secondMatrix = m0;
-    D_01B06330 = func_002B7B20(h, p);
+    D_01B06330 = op1_md_draw(h, p);
 }
 
 Particle9313 *func_01B00E98(void)

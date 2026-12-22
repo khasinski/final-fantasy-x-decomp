@@ -1,4 +1,5 @@
 #include "../../trail_effect.h"
+#include "ffx/model_draw.h"
 
 #include "ovl_resident.h"
 extern void *g_SgPacketPtr;
@@ -6,7 +7,6 @@ extern void *D_01B00048;
 extern u8 D_01B00980[];
 extern u8 D_01B00A00[];
 extern TrailHeader D_01B17B90;
-extern u8 *func_002B7B20(TrailHeader *, TrailDraw *);
 extern u32 func_002ECF38(float);
 extern void func_01B0B508(TrailQuery *);
 
@@ -349,7 +349,7 @@ void func_01B09360(void *node, void *unused)
         draw.projection[2] = v1_m60;
         draw.projection[3] = v1_m60;
         draw.packet = packet;
-        D_01B00048 = func_002B7B20(a0_pkt, r2_5_1.p);
+        D_01B00048 = op1_md_draw(a0_pkt, r2_5_1.p);
       }
     }
   }

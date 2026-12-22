@@ -11,5 +11,5 @@ void SHARED_FN(MeshModel *mesh, float *matrix)
     sceVu0MulMatrix(result, left, result);
     draw = mdcRequest(&SHARED_S2->draw);
     draw->matrix = result;
-    func_002B7B20(mesh, draw);
+    op1_md_draw((struct OmdH *)mesh, draw);
 }

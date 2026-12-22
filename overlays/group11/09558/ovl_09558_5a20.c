@@ -1,8 +1,7 @@
 #include "model_node.h"
+#include "ffx/model_draw.h"
 #include "ovl_resident.h"
 #include "externs.h"
-
-extern u8 *func_002B7B20(MeshData *, OpMdDrawReq *);
 
 
 void func_01B05A20(EgoIter *visit) {
@@ -32,6 +31,6 @@ void func_01B05A20(EgoIter *visit) {
         pkt.lightColors = mat;
         pkt.lightPositions = mat;
         pkt.localMatrix = mat;
-        D_01B00048 = func_002B7B20(mesh, nodeRequest(&pkt));
+        D_01B00048 = op1_md_draw((OmdH *)mesh, nodeRequest(&pkt));
     }
 }

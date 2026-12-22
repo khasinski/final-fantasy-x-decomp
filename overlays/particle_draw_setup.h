@@ -10,7 +10,6 @@ typedef struct {
 } ParticleMeshTransform;
 
 extern void *Sg_PacketGetPtr(void);
-extern u8 *func_002B7B20(MeshModel *, OpMdDrawReq *);
 extern void sceVu0MulMatrix(void *, void *, void *);
 
 static inline void InitParticleDraw(OverlayDraw *draw)

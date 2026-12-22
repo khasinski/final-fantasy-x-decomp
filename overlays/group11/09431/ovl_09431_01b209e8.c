@@ -1,7 +1,6 @@
 #include "p6_short_visit.h"
+#include "ffx/model_draw.h"
 #include "ovl_resident.h"
-
-typedef unsigned long u64;
 
 typedef struct EgoOmd {
     EgoClass *klass;              /* 0x00 */
@@ -50,8 +49,6 @@ extern void *g_ptr_0048;
 extern float g_mtx_0ab0[16];
 extern void *g_SgPacketPtr;
 
-extern u8 *func_002B7B20(void *, DrawCtx209F0 *);
-
 void ovl_09431_01b209e8(void)
 {
 }
@@ -99,6 +96,6 @@ void ovl_09431_01b209f0(Visit209E8 *it)
         dctx.p24 = mtx;
         dctx.p28 = mtx;
         dctx.p2C = mtx;
-        g_ptr_0048 = func_002B7B20(p20, &dctx);
+        g_ptr_0048 = op1_md_draw((OmdH *)p20, (OpMdDrawReq *)&dctx);
     }
 }
