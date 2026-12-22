@@ -31,9 +31,12 @@ typedef struct Vu0Regs {
     float i;
     s32 mac;        /* see VU0_GET_MAC_FLAGS */
     u32 r;          /* random number generator, 23 bits */
+    u32 status, clip; /* only stored by VU0_SET_CONTROL, no helper sets them */
+    u16 vi[16];
 } Vu0Regs;
 #define VU0_REGS_INIT { { { { 0.0f, 0.0f, 0.0f, 1.0f } } } }
 extern Vu0Regs vu0_regs;
+extern Vu0Vec vu0_data_mem[256]; /* VU0 data memory (VU0_DATA_MEM), defined by the port as well */
 
 #define VU0_FLT_MAX 3.40282346638528859812e+38f
 
