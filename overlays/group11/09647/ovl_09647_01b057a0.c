@@ -51,7 +51,7 @@ extern Cam0D10 g_cam_0d10;
 extern Vec4 g_vec_0fc0;
 extern Vec4 g_vec_0fd0;
 extern Vec4 g_vec_0fe0;
-extern s32 g_val_0ff0;
+extern void *g_val_0ff0;
 extern float g_f_0684;
 extern u8 g_u8_0688;
 extern s32 g_state_11e0;
@@ -70,7 +70,7 @@ extern float g_f_15a0;
 extern Vec4 g_vec_15b0;
 
 extern void func_01B07C80(void *msg);
-extern void func_00110830(s32 a0, void *a1);
+extern void func_00110830(void *a0, void *a1);
 extern void func_01B0FC38(void *msg);
 extern void func_001A8128(s32 id, float val);
 extern void func_01B0F190(void *msg);
