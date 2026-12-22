@@ -83,6 +83,7 @@ void func_01B03C58(TaskArg3C58 *a0)
             Arg6P_09418_3c58 a1;
         } s;
         Arg6I_09418_3c58 c;
+        Arg6P_09418_3c58 p;
     } u;
     void *tmp30;
     void *tmp34;
@@ -174,6 +175,7 @@ void func_01B03C58(TaskArg3C58 *a0)
             tmp34 = D_01B00CA0;
             func_01B0C098(&tmp34);
             for (i = 0; i < 7; i++) {
+                /* DEBT(ORDER): D_01B005E4[i] flips addu $2,$16,$2 to addu $2,$2,$16. */
                 tmp38 = (void *)((i << 8) + (u32)D_01B005E4);
                 func_01B0C1A0(&tmp38);
                 tmp3C = (void *)((i << 8) + (u32)D_01B005E4);
@@ -194,13 +196,13 @@ void func_01B03C58(TaskArg3C58 *a0)
         func_002DD0B0(&D_01B016F0[4].x, fp->fE0);
         D_01B016F0[4].y += D_01B016F0[3].y * 30.0f;
 
-        u.c.p00 = D_01B01D20[0];
-        u.c.p04 = D_01B00B58;
-        u.c.p08 = D_01B00930;
-        u.c.p0C = &D_01B016F0[4];
-        u.c.p10 = D_01B00900;
-        u.c.p14 = (int)&D_01B016F0[3];
-        func_01B0A6B0(&u.c);
+        u.p.p00 = D_01B01D20[0];
+        u.p.p04 = D_01B00B58;
+        u.p.p08 = D_01B00930;
+        u.p.p0C = &D_01B016F0[4];
+        u.p.p10 = D_01B00900;
+        u.p.p14 = &D_01B016F0[3];
+        func_01B0A6B0(&u.p);
 
         u.c.p00 = D_01B00DA0[0];
         u.c.p04 = D_01B00B78;
