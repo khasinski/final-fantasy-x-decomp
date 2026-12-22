@@ -138,11 +138,11 @@ static __inline__ void call_f2f0(void *p)
  * callee-saved registers across calls. */
 void func_01B02A78(GravityTask *a0)
 {
-    register u32 r_16_1 __asm__("$16");   /* DEBT(REG): pin $s0 for D_01B01290 base in case 22 so addiu s0 schedules after swc1 $f0,100(v0) */
-    register void *r_2_1 __asm__("$2");   /* DEBT(REG): pin $v0 for D_01B1065C/D_01B015C0 in cases 21-22 to match ee-gcc register selection */
-    register u32 hs1 __asm__("$17");      /* DEBT(REG): pin $s1 across cases 20-22 to match callee-saved register assignment and prevent spilling */
-    register u32 hv1_1 __asm__("$3");     /* DEBT(REG): pin $v1 across cases 20/22 address setups to match ee-gcc register selection */
-    register u32 r_5_1 __asm__("$5");     /* DEBT(REG): pin $a1 across cases 20-22 call setups to match ee-gcc register selection */
+    register u8 *r_16_1 __asm__("$16");   /* DEBT(REG): pin $s0 for D_01B01290 base in case 22 so addiu s0 schedules after swc1 $f0,100(v0) */
+    register union { void *p; s32 i; } r_2_1 __asm__("$2"); /* DEBT(TYPE): unpinned int/ptr causes GCSE hoist (-8B) on pinned $v0 */
+    register u8 *hs1 __asm__("$17");      /* DEBT(REG): pin $s1 across cases 20-22 to match callee-saved register assignment and prevent spilling */
+    register u8 *hv1_1 __asm__("$3");     /* DEBT(REG): pin $v1 across cases 20/22 address setups to match ee-gcc register selection */
+    register union { u8 *p; s32 i; } r_5_1 __asm__("$5"); /* DEBT(TYPE): unpinned int/ptr causes GCSE hoist (-8B) on pinned $a1 */
     union {
         void *w[6];
         float f[6];
@@ -209,7 +209,7 @@ retry:
             msg.w[2] = s1;
             msg.w[3] = s2;
             msg.w[4] = D_01B00578;
-            msg.w[5] = (void *)s5;
+            ((struct { void *p[5]; s32 mode; } *)&msg)->mode = s5;
             func_01B0DA28(&msg);
 
             msg.w[0] = &a[1];
@@ -235,7 +235,7 @@ retry:
         break;
 
     case 20: {
-        u32 hs2 = 0x01B00000;
+        u8 *hs2 = (u8 *)0x01B00000;
         Sub0A60 *pv0 = &D_01B00A60[0];
         EgoVec *s0;
         EgoIVec *s3;
@@ -256,7 +256,7 @@ retry:
         func_01B0D9F0(&msg);
 
         f1_20 = 1.0f;
-        hs1 = (u32)&D_01B00958;
+        hs1 = (u8 *)&D_01B00958;
         msg.w[0] = s3;
         msg.w[1] = (EgoNode *)hs1;
         s5 = &s0[2];
@@ -312,7 +312,7 @@ retry:
             float fm1200 = -1200.0f;
             void *a0p;
             s5->v.x = fm2000;
-            r_5_1 = (u32)&D_01B01B10;
+            r_5_1.p = (u8 *)&D_01B01B10;
             s5->v.z = fm1200;
             a0p = &msg;
             s5->v.w = f1_20;
@@ -322,7 +322,7 @@ retry:
             msg.bind.rotation = s3;
             msg.bind.scale = s0;
             s5->v.y = 0.0f;
-            msg.bind.target = (CharacterTransform *)r_5_1;
+            msg.bind.target = (CharacterTransform *)r_5_1.p;
             func_01B0CB78(a0p);
         }
 
@@ -330,23 +330,23 @@ retry:
             s32 arg1 = D_01B00580;
             CharacterTransform *p1;
             struct Chr *h;
-            hv1_1 = 0x01B00000;
+            hv1_1 = (u8 *)0x01B00000;
             __asm__ volatile("" : "+r"(hv1_1)); /* DEBT(ORDER): keep lui v1,0x1b0 for D_01B01B10 ahead of li a1,1 */
-            r_5_1 = 1;
+            r_5_1.i = 1;
             p1 = (CharacterTransform *)(hv1_1 + 0x1B10);
             __asm__("" :  : "r"(p1)); /* DEBT(ORDER): prevent CSE from merging D_01B01B10 across MsGetChrHandle */
-            p1->transform.order = r_5_1;
+            p1->transform.order = r_5_1.i;
             h = MsGetChrHandle(arg1);
             {
-                u32 hv1 = 0x01B00000;
+                u8 *hv1 = (u8 *)0x01B00000;
                 CharacterTransform *p2;
                 CharacterTransform *p3;
                 s32 arg2;
                 s32 cb3;
-                r_5_1 = 0x01B00000;
-                __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep separate lui a1,0x1b0 for D_01B01B10.w154 after MsGetChrHandle */
+                r_5_1.p = (u8 *)0x01B00000;
+                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep separate lui a1,0x1b0 for D_01B01B10.w154 after MsGetChrHandle */
                 arg2 = *(s32 *)(hv1 + 0x0580);
-                p2 = (CharacterTransform *)(r_5_1 + 0x1B10);
+                p2 = (CharacterTransform *)(r_5_1.p + 0x1B10);
                 p2->w154 = 0x36;
                 __asm__("" : : "m"(p2->w154)); /* DEBT(ORDER): emit D_01B01B10.w154 store before D_01B01B10_d.character store */
                 p3 = &D_01B01B10_d;
@@ -373,13 +373,13 @@ retry:
 
             {
                 void *a0p;
-                r_5_1 = 0x01B10000;
+                r_5_1.p = (u8 *)0x01B10000;
                 __asm__(""); /* DEBT(ORDER): keep lui a1,0x1b1 ahead of lui s0,0x1b0 at case 21 entry */
                 s0 = D_01B01D70;
                 __asm__ volatile("" : "+r"(s0)); /* DEBT(ORDER): keep D_01B01D70 in s0 before loading D_01B1065C */
-                v0_0 = *(void **)(r_5_1 + 0x065C);
+                v0_0 = *(void **)(r_5_1.p + 0x065C);
                 __asm__(""); /* DEBT(ORDER): keep lw v0,1628(a1) ahead of s1/s4/s5 materializations */
-                hs1 = (u32)&D_01B019B0[0];
+                hs1 = (u8 *)&D_01B019B0[0];
                 s4 = &D_01B00978;
                 s5 = &D_01B10630;
                 __asm__ volatile("" : "+r"(hs1)); /* DEBT(ORDER): preserve s1/s4/s5 addiu order ahead of s6/s2 setup */
@@ -409,13 +409,13 @@ retry:
             {
                 void *res = D_01B1065C;
                 void *a0p = &msg;
-                r_5_1 = 3;
+                r_5_1.i = 3;
                 msg.part.obj = s6;
                 msg.part.transform = s2;
                 msg.part.res = res;
                 msg.part.parent = s4;
                 msg.part.heap = s5;
-                msg.part.idx = r_5_1;
+                msg.part.idx = r_5_1.i;
                 func_01B0E298(a0p);
             }
 
@@ -423,10 +423,10 @@ retry:
                 void *v0;
                 EgoNdPart *a1;
                 void *a0p;
-                r_5_1 = 0x01B00000;
+                r_5_1.p = (u8 *)0x01B00000;
                 v0 = D_01B1065C;
-                __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep lui a1,0x1b0 paired with D_01B1065C load before addiu 0x1E70 */
-                a1 = (EgoNdPart *)(r_5_1 + 0x1E70);
+                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep lui a1,0x1b0 paired with D_01B1065C load before addiu 0x1E70 */
+                a1 = (EgoNdPart *)(r_5_1.p + 0x1E70);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and sw a1,0(sp) ahead of sw v0,12(sp) */
                 msg.part.obj = a1;
@@ -451,20 +451,20 @@ retry:
             {
                 EgoStdMat *p1860;
                 void *a0p;
-                r_2_1 = D_01B1065C;
-                r_5_1 = 0x01B00000;
-                __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across func_01B03BA8 */
-                p1860 = (EgoStdMat *)(r_5_1 + 0x1860);
+                r_2_1.p = D_01B1065C;
+                r_5_1.p = (u8 *)0x01B00000;
+                __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across func_01B03BA8 */
+                p1860 = (EgoStdMat *)(r_5_1.p + 0x1860);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of msg.part.obj store */
                 msg.part.obj = s0;
                 __asm__(""); /* DEBT(ORDER): keep sw s0,0(sp) ahead of sw v0,12(sp) and li v0,3 */
-                msg.part.res = r_2_1;
-                r_2_1 = (void *)3;
+                msg.part.res = r_2_1.p;
+                r_2_1.i = 3;
                 msg.part.parent = s4;
                 msg.part.transform = p1860;
                 msg.part.heap = s5;
-                msg.part.idx = (s32)r_2_1;
+                msg.part.idx = r_2_1.i;
                 func_01B0E298(a0p);
             }
 
@@ -473,7 +473,7 @@ retry:
         break;
 
     case 22: {
-        hv1_1 = 0x01B00000;
+        hv1_1 = (u8 *)0x01B00000;
         __asm__("" :  : "r"(hv1_1)); /* DEBT(ORDER): keep lui v1,0x1b0 for D_01B00580 before MsEffectCheckMotion */
         if (MsEffectCheckMotion(*(s32 *)(hv1_1 + 0x0580)) != 0) {
             CharacterTransform *s4;
@@ -488,18 +488,18 @@ retry:
             {
                 Sub09A0 *p9a0 = &D_01B009A0;
                 float f0 = 0.5f;
-                register u32 hs4 __asm__("$20"); /* DEBT(REG): pin $s4 for D_01B019B0 base so lui s4 precedes s1/s0/s5 while addiu s4 follows s5 */
-                register u32 hs5 __asm__("$21"); /* DEBT(REG): pin $s5 for D_01B01470 base so lui s5 follows s0 while addiu s5 precedes s4 */
+                register u8 *hs4 __asm__("$20"); /* DEBT(REG): pin $s4 for D_01B019B0 base so lui s4 precedes s1/s0/s5 while addiu s4 follows s5 */
+                register u8 *hs5 __asm__("$21"); /* DEBT(REG): pin $s5 for D_01B01470 base so lui s5 follows s0 while addiu s5 precedes s4 */
                 void *a0p;
                 f21 = 0.3f;
                 p9a0->f30 = f0;
-                hs4 = 0x01B00000;
+                hs4 = (u8 *)0x01B00000;
                 msg.w[0] = p9a0;
-                hs1 = 0x01B00000;
+                hs1 = (u8 *)0x01B00000;
                 p9a0->f6C = f0;
-                r_16_1 = 0x01B00000;
+                r_16_1 = (u8 *)0x01B00000;
                 p9a0->f68 = f0;
-                hs5 = 0x01B00000;
+                hs5 = (u8 *)0x01B00000;
                 __asm__ volatile("" : "+r"(hs4), "+r"(hs1), "+r"(r_16_1), "+r"(hs5)); /* DEBT(ORDER): pair lui s4/s1/s0/s5 with p9a0 float stores ahead of addiu offsets */
                 p9a0->f64 = f0;
                 s0 = (EgoVec *)(r_16_1 + 0x1290);
@@ -566,17 +566,17 @@ retry:
                 EgoNode *s0b;
                 struct HeapMgr *s1b;
                 {
-                    u32 hs0;
+                    u8 *hs0;
                     void *v0;
                     void *a0p;
-                    r_5_1 = 0x01B10000;
-                    hs0 = 0x01B00000;
+                    r_5_1.p = (u8 *)0x01B10000;
+                    hs0 = (u8 *)0x01B00000;
                     __asm__ volatile("" : "+r"(hs0)); /* DEBT(ORDER): keep s0/s1 base setup ahead of D_01B1065C load and prevent GCSE hoisting of constant 1 */
-                    v0 = *(void **)(r_5_1 + 0x065C);
+                    v0 = *(void **)(r_5_1.p + 0x065C);
                     s0b = (EgoNode *)(hs0 + 0x0978);
                     s1b = &D_01B10630;
-                    hv1_1 = (u32)D_01B02170;
-                    r_5_1 = 1;
+                    hv1_1 = D_01B02170;
+                    r_5_1.i = 1;
                     __asm__(""); /* DEBT(ORDER): keep li a1,1 ahead of msg.part.obj store */
                     msg.part.obj = (EgoNdPart *)hv1_1;
                     __asm__(""); /* DEBT(ORDER): keep sw v1,0(sp) ahead of sw s5,8(sp) */
@@ -585,12 +585,12 @@ retry:
                     msg.part.res = v0;
                     msg.part.parent = s0b;
                     msg.part.heap = s1b;
-                    msg.part.idx = r_5_1;
+                    msg.part.idx = r_5_1.i;
                     func_01B0E298(a0p);
                 }
 
                 {
-                    u32 hv0 = 0x01B00000;
+                    u8 *hv0 = (u8 *)0x01B00000;
                     void *a0p = &msg;
                     EgoIVec *p1070;
                     __asm__ volatile("" : "+r"(hv0), "+r"(a0p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01070 into s0 across func_01B09DA0 */
@@ -603,17 +603,17 @@ retry:
                 {
                     s32 v0_m3000;
                     void *a0p;
-                    hv1_1 = (u32)&D_01B01070;
+                    hv1_1 = (u8 *)&D_01B01070;
                     v0_m3000 = -0xBB8;
-                    r_5_1 = 0x01B00000;
-                    __asm__("" : "+r"(r_5_1) : "r"(hv1_1), "r"(v0_m3000)); /* DEBT(ORDER): keep lui a1,0x1b0 and li v0,-3000 ahead of D_01B01070 stores */
+                    r_5_1.p = (u8 *)0x01B00000;
+                    __asm__("" : "+r"(r_5_1.p) : "r"(hv1_1), "r"(v0_m3000)); /* DEBT(ORDER): keep lui a1,0x1b0 and li v0,-3000 ahead of D_01B01070 stores */
                     ((EgoIVec *)hv1_1)->v.x = 0;
-                    r_5_1 += 0x12C0;
+                    r_5_1.p += 0x12C0;
                     __asm__(""); /* DEBT(ORDER): keep addiu a1,a1,4800 between v.x and v.z stores */
                     ((EgoIVec *)hv1_1)->v.z = v0_m3000;
                     a0p = &msg;
                     ((EgoIVec *)hv1_1)->v.y = 0;
-                    msg.w[0] = (EgoVec *)r_5_1;
+                    msg.w[0] = (EgoVec *)r_5_1.p;
                     __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep sw s2,4(sp) in jal func_01B08E60 delay slot */
                     msg.w[1] = s2;
                     func_01B08E60(a0p);
@@ -621,22 +621,22 @@ retry:
 
                 {
                     float f1 = 1.5f;
-                    u32 hv0 = 0x01B00000;
+                    u8 *hv0 = (u8 *)0x01B00000;
                     float f0 = -1.0f;
                     EgoVec *p12c0;
-                    u32 hv1;
+                    u8 *hv1;
                     CharacterTransform *p1b10;
                     EgoIVec *p1070;
                     void *a0p;
                     __asm__ volatile("" : "+r"(hv0) : "f"(f0)); /* DEBT(ORDER): keep 1.5f/$f1, lui v0, -1.0f/$f0 ordered ahead of D_01B012C0 addiu */
                     p12c0 = (EgoVec *)(hv0 + 0x12C0);
-                    hv1 = 0x01B00000;
-                    r_5_1 = 0x01B00000;
-                    __asm__ volatile("" : "+r"(hv1), "+r"(r_5_1)); /* DEBT(ORDER): prevent CSE from merging D_01B01B10/D_01B01070 bases with earlier uses */
+                    hv1 = (u8 *)0x01B00000;
+                    r_5_1.p = (u8 *)0x01B00000;
+                    __asm__ volatile("" : "+r"(hv1), "+r"(r_5_1.p)); /* DEBT(ORDER): prevent CSE from merging D_01B01B10/D_01B01070 bases with earlier uses */
                     p12c0->v.x = f1;
                     p1b10 = (CharacterTransform *)(hv1 + 0x1B10);
                     p12c0->v.y = f0;
-                    p1070 = (EgoIVec *)(r_5_1 + 0x1070);
+                    p1070 = (EgoIVec *)(r_5_1.p + 0x1070);
                     p12c0->v.w = f20;
                     a0p = &msg;
                     msg.w[3] = p12c0;
@@ -647,21 +647,21 @@ retry:
                     msg.w[5] = s3;
                     p12c0->v.z = 0.0f;
                     __asm__(""); /* DEBT(ORDER): keep sw zero,40(v0) ahead of D_01B015C0 materialization in v0 */
-                    r_2_1 = &D_01B015C0;
-                    msg.w[0] = r_2_1;
+                    r_2_1.p = &D_01B015C0;
+                    msg.w[0] = r_2_1.p;
                     func_01B0B2C0(a0p);
                 }
 
                 {
-                    u32 hv1 = 0x01B10000;
+                    u8 *hv1 = (u8 *)0x01B10000;
                     EgoNdPart *a1;
                     EgoStdMat *p15c0;
                     s32 one;
                     void *a0p;
-                    r_5_1 = 0x01B00000;
-                    __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep lui a1,0x1b0 for D_01B02270 paired with D_01B1065C load */
-                    r_2_1 = *(void **)(hv1 + 0x065C);
-                    a1 = (EgoNdPart *)(r_5_1 + 0x2270);
+                    r_5_1.p = (u8 *)0x01B00000;
+                    __asm__ volatile("" : "+r"(r_5_1.p)); /* DEBT(ORDER): keep lui a1,0x1b0 for D_01B02270 paired with D_01B1065C load */
+                    r_2_1.p = *(void **)(hv1 + 0x065C);
+                    a1 = (EgoNdPart *)(r_5_1.p + 0x2270);
                     msg.part.obj = a1;
                     p15c0 = &D_01B015C0_b;
                     one = 1;
@@ -669,7 +669,7 @@ retry:
                     __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and li a1,1 ahead of msg.part.parent/transform/res stores */
                     msg.part.parent = s0b;
                     msg.part.transform = p15c0;
-                    msg.part.res = r_2_1;
+                    msg.part.res = r_2_1.p;
                     msg.part.heap = s1b;
                     msg.part.idx = one;
                     func_01B0E298(a0p);
