@@ -1,7 +1,7 @@
 /* Battle-effect overlay 09301: 0x01B01DD8..0x01B02234 */
 #include "common.h"
 
-extern u32 D_01B00758;
+extern void *D_01B00758;
 extern u32 D_01B0075C;
 extern u32 D_01B00760;
 extern u8 D_01B00880[];
@@ -19,12 +19,12 @@ extern u8 D_01B014C0[];
 extern u8 D_01B015C0[];
 extern u8 D_01B016C0[];
 extern u8 D_01B0C090[];
-extern u32 D_01B0C0BC;
+extern void *D_01B0C0BC;
 
 int func_001CE050(u32 a0, int a1);
 struct Chr;
 s32 func_00110B78(struct Chr *chr);
-void func_00110B80(u32 a0, s32 a1);
+void func_00110B80(struct Chr *a0, s32 a1);
 
 void func_01B026C0(void *arg);
 void func_01B036F8(void *arg);
@@ -163,18 +163,18 @@ void func_01B01DD8(Ovl09301Arg *a0)
         arg.c6.a0 = s3;
         arg.c6.a1 = D_01B00B58;
         arg.c6.a2 = s2;
-        arg.c6.a3 = (void *)D_01B0C0BC;
+        arg.c6.a3 = D_01B0C0BC;
         arg.c6.a4 = D_01B0C090;
         arg.c6.a5 = 0;
         func_01B09CF8(&arg);
 
-        func_00110B80(*(u32 *)(s5 + 0x58), func_00110B78((struct Chr *)(*(u32 *)(s5 + 0x58))) & ~3);
+        func_00110B80(*(struct Chr **)(s5 + 0x58), func_00110B78(*(struct Chr **)(s5 + 0x58)) & ~3);
 
         arg.c6.a0 = D_01B016C0;
         arg.c6.a1 = s4;
         arg.c6.a2 = s2;
         arg.c6.a3 = D_01B00880;
-        arg.c6.a4 = (void *)D_01B00758;
+        arg.c6.a4 = D_01B00758;
         arg.c6.a5 = 0;
         func_01B09488(&arg);
 
@@ -237,7 +237,7 @@ void func_01B01DD8(Ovl09301Arg *a0)
             arg.c6.a0 = s4;
             arg.c6.a1 = D_01B00B58;
             arg.c6.a2 = s3;
-            arg.c6.a3 = (void *)D_01B0C0BC;
+            arg.c6.a3 = D_01B0C0BC;
             arg.c6.a4 = D_01B0C090;
             arg.c6.a5 = (void *)1;
             func_01B09CF8(&arg);
