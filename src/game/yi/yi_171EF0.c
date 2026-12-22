@@ -446,7 +446,7 @@ int yiObjReadNB(int id, int n, int c)
         req.key = 1;
         req.kind = c;
         req.index = n;
-        req.value = (int)buf;
+        req.value = (sptr)buf;
         vt->f10(id);
         return vt->readFile(file, buf, yiObjReadCallback, &req);
     }
@@ -475,7 +475,7 @@ int yiTexReadNB(int id, int n)
         g_YiRenderWork.w67F20 |= 0xC0;
         req.args.index = n;
         req.args.key = 0;
-        req.args.value = (int)buf;
+        req.args.value = (sptr)buf;
         vt->f10(id);
         return vt->readFile(file, buf, yiTexReadCallback, &req.args);
     }
@@ -855,7 +855,7 @@ int yiCheckDObj(u32 i)
     return 0;
 }
 
-int yiDObjToOMD(int a, int b) {
+int yiDObjToOMD(sptr a, int b) {
     return yiPacketConvToOMD((u8 *)&g_YiRenderWork, (struct YiOmdHdr *)a, b);
 }
 
@@ -873,11 +873,11 @@ void yiRectToOMD_old(void *buf, int size, void *aux, int flags, void *matrix, fl
 }
 
 int yiRectToOMD_maketex(struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale) {
-    return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, (void *)height, frame, scissor, scale);
+    return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, height, frame, scissor, scale);
 }
 
 int yiRectToOMD_maketex_old(struct YiMesh1854D8 *mesh, float *min, float *max, u64 frame, u64 scissor, float scale) {
-    return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, (void *)0x100, frame, scissor, scale);
+    return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, 0x100, frame, scissor, scale);
 }
 
 typedef struct {
@@ -1089,7 +1089,7 @@ u32 yiGetDObjStatus(u32 i) {
     return g_YiRenderWork.ent[i].h80;
 }
 
-void yiAttachChrDObj(int a, int b, int c) {
+void yiAttachChrDObj(int a, sptr b, int c) {
     yiKeyFrame_attachChrDObj(&g_YiRenderWork, a, b, c);
 }
 

@@ -75,7 +75,7 @@ void func_202F848(int a, int b, int c, int d, int e, int (*fn)(void *, int, int)
 
 int yiGui_setfogparam_proc(void *win, int msg, int param);
 
-int yiKeyFrame_attachChrDObj(void *p, int a, int b, int c);
+int yiKeyFrame_attachChrDObj(void *p, int id, sptr chr, int c);
 
 void rcbgFini(void);
 
@@ -155,9 +155,9 @@ SgDBuffDc *Sg_GetDBuffDC(s32 *p);
 
 void op_frame_draw_acc_path3(int v);
 
-void yiSendGifDma(int a, int b);
+void yiSendGifDma(sptr a, int b);
 
-void yiSendTexFlush(int a);
+void yiSendTexFlush(sptr a);
 
 void MovieSetFlags(int a);
 
@@ -208,7 +208,7 @@ void pppFpLoop(void);
 int yiMapReadMaster(int a, int b, int c, int d, int e);
 
 struct YiMesh1854D8;
-int yiPacketConvToOMD_DRAWACC(void *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, void *height, u64 frame, u64 scissor, float scale);
+int yiPacketConvToOMD_DRAWACC(void *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale);
 
 int yiAnimDetachAll(void *p, int a, int b);
 

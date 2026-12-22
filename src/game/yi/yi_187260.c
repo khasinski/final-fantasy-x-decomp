@@ -364,7 +364,7 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
     }
 }
 
-int yiKeyFrame_attachChrDObj(void *arg0, int id, int a, int b)
+int yiKeyFrame_attachChrDObj(void *arg0, int id, sptr a, int b)
 {
     YiAnimSysFull *s = (YiAnimSysFull *)arg0;
     u32 t;

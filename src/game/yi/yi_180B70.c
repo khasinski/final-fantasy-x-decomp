@@ -531,7 +531,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
         c68 = 0x68000;
         __asm__("" : "+r"(off) : "r"(vout));
         c32 = 0x20;
-        ep = (u8 *)(off + (u32)arg0);
+        ep = (u8 *)(off + (uptr)arg0);
         {
             register u32 c1024 __asm__("$5") = 0x400;
             ep += c68;
@@ -684,7 +684,7 @@ extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
  * the file) before the function avoids that; it emits no code or data. */
 __asm__(".extern g_YiSplitCtx, 0x4090");
 void *yiSplit_alloc(int) __asm__("yiMallocQuiet");
-void yiSplit_free(s32 h) __asm__("yiFree");
+void yiSplit_free(void *h) __asm__("yiFree");
 void yiSplit_sceVu0ApplyMatrix(void *, void *, void *) __asm__("sceVu0ApplyMatrix");
 
 static inline int yiSplit_in_tri(float *a, float *b, float *c, float *p)
@@ -791,7 +791,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     int j;
     int n;
     int total;
-    u32 t;
+    uptr t;
     u8 *q;
     YiVifCtx *ctx;
 
@@ -801,7 +801,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
     p1 = (u8 *)dst1;
     p2 = (u8 *)dst2;
     total = 0;
-    for (t = (u32)node; t != 0; t = *(u32 *)(t + 0x54)) {
+    for (t = (uptr)node; t != 0; t = *(uptr *)(t + 0x54)) {
         total += *(u32 *)(t + 0x48);
     }
     vbase2 = yiSplit_alloc(total << 4);
@@ -956,7 +956,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x7F;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
                     tt.rgba[0][0] = pc[0].w[0]; tt.rgba[0][1] = pc[0].w[1]; tt.rgba[0][2] = pc[0].w[2]; tt.rgba[0][3] = pc[0].w[3];
                     tt.rgba[1][0] = pc[1].w[0]; tt.rgba[1][1] = pc[1].w[1]; tt.rgba[1][2] = pc[1].w[2]; tt.rgba[1][3] = pc[1].w[3];
                     tt.rgba[2][0] = pc[2].w[0]; tt.rgba[2][1] = pc[2].w[1]; tt.rgba[2][2] = pc[2].w[2]; tt.rgba[2][3] = pc[2].w[3];
@@ -965,7 +965,7 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                     tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
                     if (yiSplit_clip(pts, min, max, mtx, pv, 0)) {
                         tt.idx[0] = dst1->h12++;
                         tt.idx[1] = dst1->h12++;
@@ -1045,12 +1045,12 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x80;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
                     ct.rgba[0][0] = pc[0].w[0]; ct.rgba[0][1] = pc[0].w[1]; ct.rgba[0][2] = pc[0].w[2]; ct.rgba[0][3] = pc[0].w[3];
                     ct.rgba[1][0] = pc[1].w[0]; ct.rgba[1][1] = pc[1].w[1]; ct.rgba[1][2] = pc[1].w[2]; ct.rgba[1][3] = pc[1].w[3];
                     ct.rgba[2][0] = pc[2].w[0]; ct.rgba[2][1] = pc[2].w[1]; ct.rgba[2][2] = pc[2].w[2]; ct.rgba[2][3] = pc[2].w[3];
                     col_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
                     if (yiSplit_clip(pts, min, max, mtx, pv, 1)) {
                         ct.idx[0] = dst1->h12++;
                         ct.idx[1] = dst1->h12++;
@@ -1158,8 +1158,8 @@ int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 
         q += 0x10;
     }
     *size2 = ((u32 *)p2 - (u32 *)dst2) + (s16)dst2->h12 * 4;
-    yiSplit_free((s32)vbase2);
-    yiSplit_free((s32)vbase1);
+    yiSplit_free((void *)vbase2);
+    yiSplit_free((void *)vbase1);
     return 0;
 }
 
@@ -1325,7 +1325,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x7F;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
                     tt.rgba[0][0] = pc[0].w[0]; tt.rgba[0][1] = pc[0].w[1]; tt.rgba[0][2] = pc[0].w[2]; tt.rgba[0][3] = pc[0].w[3];
                     tt.rgba[1][0] = pc[1].w[0]; tt.rgba[1][1] = pc[1].w[1]; tt.rgba[1][2] = pc[1].w[2]; tt.rgba[1][3] = pc[1].w[3];
                     tt.rgba[2][0] = pc[2].w[0]; tt.rgba[2][1] = pc[2].w[1]; tt.rgba[2][2] = pc[2].w[2]; tt.rgba[2][3] = pc[2].w[3];
@@ -1334,7 +1334,7 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                     tt.uv[1][0] = vu[uv_idx + 1].w[0]; tt.uv[1][1] = vu[uv_idx + 1].w[1];
                     tt.uv[2][0] = vu[uv_idx + 2].w[0]; tt.uv[2][1] = vu[uv_idx + 2].w[1];
                     uv_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
                     if (yiSplit_clip(pts, min, max, mtx, pv, 0)) {
                         tt.idx[0] = dst->h12++;
                         tt.idx[1] = dst->h12++;
@@ -1387,12 +1387,12 @@ int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *m
                     for (k = col_idx; k < col_idx + 3; k++) {
                         vu[k].w[3] = 0x80;
                     }
-                    pc = (YiVuQ *)(col_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
+                    pc = (YiVuQ *)(col_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[col_idx], operand order of the addu */
                     ct.rgba[0][0] = pc[0].w[0]; ct.rgba[0][1] = pc[0].w[1]; ct.rgba[0][2] = pc[0].w[2]; ct.rgba[0][3] = pc[0].w[3];
                     ct.rgba[1][0] = pc[1].w[0]; ct.rgba[1][1] = pc[1].w[1]; ct.rgba[1][2] = pc[1].w[2]; ct.rgba[1][3] = pc[1].w[3];
                     ct.rgba[2][0] = pc[2].w[0]; ct.rgba[2][1] = pc[2].w[1]; ct.rgba[2][2] = pc[2].w[2]; ct.rgba[2][3] = pc[2].w[3];
                     col_idx += 3;
-                    pv = (YiVuQ *)(pos_idx * 0x10 + (u32)vu); /* DEBT(ORDER): &vu[pos_idx] */
+                    pv = (YiVuQ *)(pos_idx * 0x10 + (uptr)vu); /* DEBT(ORDER): &vu[pos_idx] */
                     if (yiSplit_clip(pts, min, max, mtx, pv, 1)) {
                         u8 *e;
 

@@ -35,7 +35,7 @@ void SndMusicPitchTranslate(int a, int b, int c);
 
 int yiAttachAnimDObj(int a, int b, int c);
 int yiDisposeAnimDObj(int a, int b);
-void yiAttachChrDObj(int a, int b, int c);
+void yiAttachChrDObj(int a, sptr b, int c);
 void yiSetMIMeParamDObj(int a, Vec4 *v);
 
 int Atel_CtrlRunning(int v);

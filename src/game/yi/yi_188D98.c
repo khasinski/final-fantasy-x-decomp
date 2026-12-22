@@ -6,7 +6,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void yiScreff_SendPacket(s32 arg0, s32 arg1) {
+void yiScreff_SendPacket(void *arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
@@ -18,7 +18,7 @@ void yiScreff_SendPacket(s32 arg0, s32 arg1) {
     temp_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2);
     FlushCache(0);
-    sceDmaSendN(temp_2, (void *)arg0, arg1);
+    sceDmaSendN(temp_2, arg0, arg1);
 }
 
 void yiScreff_entry(Sys597F00 *s, int a) {
@@ -166,7 +166,7 @@ void yiScreff_draw(Sys597F00 *s)
     register int c680 asm("$4"); /* DEBT(FAKE): pinned a0 so the clamp w1 (0x680) is loaded late like the target */
     register int eight asm("$11"); /* DEBT(FAKE): pinned t3 so the clamp w2 (8) is loaded early, after the lw t3 reuse */
     R2Qw *p;
-    u32 sv; /* DEBT(FAKE): copy of s, only there to build z */
+    uptr sv; /* DEBT(FAKE): copy of s, only there to build z */
     u32 z; /* DEBT(FAKE): zero for packet 2's tag w0; see the assignment below */
     register u32 k1 asm("$5");
     register u32 k2 asm("$6");
@@ -189,7 +189,7 @@ void yiScreff_draw(Sys597F00 *s)
     float tt;
     float ss;
 
-    sv = (u32)s;
+    sv = (uptr)s;
     spr = (u8 *)0x70000000;
     Sg_MFIFOSync();
     func_002DA610(0, 0);
@@ -227,7 +227,7 @@ void yiScreff_draw(Sys597F00 *s)
        sched1 (it ties with the FRAME store and goes first); local-alloc then replaces the single use
        with const 0 and deletes this set, so the tag store is `sw zero`. A plain `z = 0` is
        propagated by gcse and loses the order. */
-    z = (u32)s ^ sv;
+    z = (uptr)s ^ sv;
     if (s->wC0E10 > 0) {
         yi_gs_ad(p++, YI_TEX0_HI | 0x24A21A00, 6);
         yi_gs_ad(p++, 0x116, 0);
@@ -254,7 +254,7 @@ void yiScreff_draw(Sys597F00 *s)
     yi_gs_ad(p++, 0, 0x3F);
     n = p - pkt;
     pkt->w[0] |= n - 1;
-    yiScreff_SendPacket((int)pkt, n);
+    yiScreff_SendPacket(pkt, n);
 
     pkt = p;
     k1 = 0x10000000;
@@ -472,7 +472,7 @@ void yiScreff_draw(Sys597F00 *s)
     yi_gs_ad(p++, 0x20000, 0x47);
     yi_gs_ad(p++, 0xFFC00FFC00ALL, 8);
     tag->w[0] |= (p - tag) - 1;
-    yiScreff_SendPacket((int)pkt, p - pkt);
+    yiScreff_SendPacket(pkt, p - pkt);
     func_002DA610(0, 0);
     s->fC0DE8 += s->fC0DF8 * 1.5;
     s->wC0E10++;
@@ -604,7 +604,7 @@ void yiScreff_CaptureFrameAfterDelay(Sys597F00 *s)
     yi_gif_ad(p++, 0, 0x3F);
     n = p - pkt;
     pkt->w[0] |= n - 1;
-    yiScreff_SendPacket((int)pkt, n);
+    yiScreff_SendPacket(pkt, n);
 
     pkt = p;
     yi_gif_tag(pkt, 0x8000, 0x10000000, 0xE);
@@ -615,7 +615,7 @@ void yiScreff_CaptureFrameAfterDelay(Sys597F00 *s)
     yi_gif_ad(p++, 0x20000, 0x47);
     n = p - pkt;
     pkt->w[0] |= n - 1;
-    yiScreff_SendPacket((int)pkt, n);
+    yiScreff_SendPacket(pkt, n);
 
     func_002DA610(0, 0);
     s->wC0E10++;
