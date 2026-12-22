@@ -42,7 +42,7 @@ extern u8 g_6a8[];
 extern u8 g_6c0[];
 extern u8 g_4778[];
 
-extern int ovl_get_se(int);
+extern void *ovl_get_se(int);
 extern void ovl_1d58(int, int, int, void *);
 extern void ovl_1e78(int, int, void *);
 extern float ovl_get_dist(int);
@@ -56,7 +56,6 @@ extern float ovl_bezier3(float, float, float, float);
 extern void ovl_set_pos(int, void *);
 extern void ovl_init_c50(void *, void *, void *);
 extern void ovl_71d8(void *, int);
-struct Chr;
 
 void ovl_09434_0ed8(void)
 {
@@ -189,6 +188,6 @@ void ovl_09434_14c0(void)
 {
     Work9434_09434 *w = g_work;
 
-    func_00297CE8((struct Chr *)w->fc9c);
+    func_00297CE8(w->fc9c);
     w->fc9c = -1;
 }
