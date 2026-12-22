@@ -130,7 +130,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     /* Prefill both scratchpad banks with 20 triangle GIF tags. */
     for (; bank < 2; bank = next) {
         next = bank + 1;
-        p = (Qword *)((bank & 1) == 0 ? 0x70000100 : 0x70002100);
+        p = (bank & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
         p->q = 0;
         p->w[0] = 0x700000C8;
         p++;
@@ -192,6 +192,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
         sceDmaSend(ch, (void *)0xF0000000U);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
+                /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
                 FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
                             tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
                 if (normal[2] > 0.0f) {
@@ -214,7 +215,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     cnt = 0;
                     info ^= 1;
-                    p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                    p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
                     pkt = p;
                     p->q = 0;
                     p->w[0] = 0x700000C8;
@@ -229,7 +230,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
             func_002DA610(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
-            p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+            p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
             pkt = p;
             p->q = 0;
             p->w[0] = 0x700000C8;
