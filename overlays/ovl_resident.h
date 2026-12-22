@@ -85,7 +85,7 @@ extern int Sg_GetPause(void);
 extern void yiRenderEnable(int);
 extern void yiRenderDisable(int);
 extern int yiRectToOMD(void *, int, void *, int, void *, void *, void *, int);
-extern void func_0019FDF0(void *);
+extern void rcefMainFini(void *);
 extern void rcefMainKickPar(void *, void *, int, int);
 extern void rcefGetChrElemPos(int, int, void *, void *);
 extern void rcefGetChrPosOpt(int, int, void *);

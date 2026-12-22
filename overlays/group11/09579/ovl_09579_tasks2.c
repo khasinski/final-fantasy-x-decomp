@@ -1,5 +1,4 @@
 #include "rcef_overlay.h"
-void func_0019FDF0(void *);
 extern int D_01B00540[];
 extern u8 D_01B00548[];
 extern u8 D_01B01C10[];
@@ -21,7 +20,7 @@ int func_01B01960(int eff_id)
 
 int func_01B019D0(void)
 {
-    func_0019FDF0(&D_00313CB0);
+    rcefMainFini(&D_00313CB0);
     return 0;
 }
 

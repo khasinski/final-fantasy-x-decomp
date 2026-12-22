@@ -23,7 +23,6 @@ struct Chr;
 void op_et_bindeff_off_signal(struct Chr *chr);
 int MsSetChrVisible(int chr, int a1);
 void MsEffectEndMotion(int chr, int a1);
-void func_0019FDF0(RcefMainCtx *ctx);
 
 void func_01B00760(W3Task *t);
 void func_01B007A8(W3Task *t);
@@ -271,7 +270,7 @@ int func_01B01000(int eff_id)
 
 int func_01B01070(void)
 {
-    func_0019FDF0(&D_00313CB0);
+    rcefMainFini(&D_00313CB0);
     return 0;
 }
 

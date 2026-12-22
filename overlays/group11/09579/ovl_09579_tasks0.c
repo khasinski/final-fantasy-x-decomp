@@ -1,6 +1,5 @@
 #include "rcef_overlay.h"
 extern int g_RcefMainCaster;
-void func_0019FDF0(void *);
 void func_01B00580(W3Task *t);
 void func_01B007C0(W3Task *t);
 void func_01B00808(W3Task *t);
