@@ -62,7 +62,7 @@ void func_00120108(char *fmt, ...);
 void func_001A9EE0(void *a);
 void func_001AACA0(void *a);
 int func_00293CD8(u8 *p);
-void func_00293D48(int a, int b);
+void func_00293D48(void *a, int b);
 void func_00294CD8(int a, int b);
 void opu_test_data_read(int a);
 void func_002AC750(unsigned short a);
