@@ -14,6 +14,7 @@ extern s32 D_01B01004;
 extern float D_01B01010[4];
 extern void *D_01B011F4;
 
+extern void *Ch_Allocate(s32);
 extern void func_00110550(void *, s32);
 extern void func_00110558(void *, s32);
 extern void func_00110810(void *, s32);
