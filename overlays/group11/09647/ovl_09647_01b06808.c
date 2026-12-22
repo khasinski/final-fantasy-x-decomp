@@ -298,7 +298,7 @@ s32 func_01B06808(void)
 
     op_oef2_tex_clut_cue_multi(D_01B00668, 0, 1000, 2);
 
-    func_002944B0(D_01B00668, 0, 1000, 2);
+    op_oef2_sound_cue_multi(D_01B00668, 0, 1000, 2);
 
     op_oef2_stream_cue(func_002B49A0(D_01B00668, 6, 4), 0, 2);
 

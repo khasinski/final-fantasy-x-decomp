@@ -42,7 +42,7 @@ int ovl_09120_1e38(void) {
     _pppInitData(p, &g_ovl_dat_0050);
     pppInitEnv(&g_ovl_mgr, g_ovl_res, g_ovl_buf, 0x100000);
     op_oef2_tex_clut_cue_multi(g_ovl_p370, 0, 1000, 2);
-    func_002944B0(g_ovl_p370, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_ovl_p370, 0, 1000, 2);
     op_oef2_stream_cue(func_002B49A0(g_ovl_p370, 6, 1), 0, 2);
     fn_ovl_1cc8(g_ovl_eff);
     return 0;

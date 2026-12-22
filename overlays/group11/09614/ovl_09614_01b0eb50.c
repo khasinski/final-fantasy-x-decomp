@@ -85,7 +85,7 @@ int func_01B0EB50(void)
     }
 
     op_oef2_tex_clut_cue_multi(g_word_0960, 0, 9, 2);
-    func_002944B0(g_word_0960, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_word_0960, 0, 1000, 2);
     op_oef2_stream_cue(func_002B49A0(g_word_0960, 6, 5), 0, 2);
 
     MsSetChrVisibleAppear(g_word_0b84, 1);

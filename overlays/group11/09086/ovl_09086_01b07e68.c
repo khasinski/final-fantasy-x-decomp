@@ -132,7 +132,7 @@ s32 ovl_09086_01b07e68(void)
     _pppInitData(D_01B173AC, &D_01B00050);
     pppInitEnv(&D_01B17380, D_01B173AC, D_01C1E680, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B00730, 0, 0xB, 2);
-    func_002944B0(D_01B00734, 0, 0x3E8, 2);
+    op_oef2_sound_cue_multi(D_01B00734, 0, 0x3E8, 2);
 
     {
         void *v1 = D_01B00B00;

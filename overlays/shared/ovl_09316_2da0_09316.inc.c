@@ -23,7 +23,7 @@ int SHARED_FN(void)
     _pppInitData(SHARED_S10, &D_01B00050);
     pppInitEnv(&SHARED_S11, SHARED_S10, SHARED_S12, 0x200000);
     op_oef2_tex_clut_cue_multi(SHARED_S9, 0, 1000, 2);
-    func_002944B0(SHARED_S9, 0, 1000, 2);
+    op_oef2_sound_cue_multi(SHARED_S9, 0, 1000, 2);
     SHARED_S13(SHARED_S14);
     return 0;
 }

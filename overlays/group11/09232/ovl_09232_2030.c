@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 extern u8 D_01BC9520[];
-extern u8 D_01B06160[];
+extern struct Oef2Hdr D_01B06160;
 extern T6_PrOps D_01B00040[];
 extern u8 D_01B009D0[];
 extern u8 D_01B00A50[];
@@ -16,7 +16,7 @@ extern u8 *D_01B007E4;
 extern u8 *D_01B007E8;
 extern u8 *D_01B007EC;
 extern int D_01B007F0;
-extern u8 *D_01B007F4;
+extern struct Oef2Hdr *D_01B007F4;
 extern void *D_01B007F8;
 extern void *D_01B007FC;
 extern HeapCfg *D_01B00800;
@@ -46,7 +46,7 @@ static __inline__ void init_resources(int id, u8 **block1, u8 **block2,
     *block2 = *block1 + 0x80000;
     *block3 = *block2 + 0x80000;
     *id_slot = id;
-    D_01B007F4 = D_01B06160;
+    D_01B007F4 = &D_01B06160;
 }
 
 int func_01B02030(int a0)
@@ -59,7 +59,7 @@ int func_01B02030(int a0)
     init_resources(a0, &D_01B007E4, &D_01B007E8, &D_01B007EC, &D_01B007F0);
     op_oef2_set2(D_01B007F4);
     op_oef2_tex_clut_cue_multi(D_01B007F4, 0, 1000, 0x2000);
-    func_002944B0(D_01B007F4, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(D_01B007F4, 0, 1000, 0x2000);
     load_se(&D_01B007F8, D_01B007F4, 0);
     D_01B007FC = func_002B49A0(D_01B007F4, 5, 0);
     D_01B00800 = P8ParticleConfig(D_01B007F4, 0);

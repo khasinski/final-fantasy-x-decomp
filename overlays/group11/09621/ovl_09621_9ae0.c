@@ -112,7 +112,7 @@ s32 func_01B09AE0(void) {
         pppInitEnv(&D_01B17E88, *(HeapCfg **)(s6 + 0x7EB4), D_01CF2BE0, 0x00100000);
     }
     op_oef2_tex_clut_cue_multi(D_01B0070C, 0, 10, 2);
-    func_002944B0(D_01B0070C, 0, 1000, 2);
+    op_oef2_sound_cue_multi(D_01B0070C, 0, 1000, 2);
     ChN_ReadSystemMGRPstart(0x301E, 1);
     Ch_DataRead(0x301E);
     func_01B06960(D_01B00D20, D_01B015B0, D_01B00C10);

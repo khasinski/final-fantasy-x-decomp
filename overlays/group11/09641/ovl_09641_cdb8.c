@@ -84,7 +84,7 @@ s32 func_01B0CDB8(void) {
     }
 
     op_oef2_tex_clut_cue_multi(D_01B00960, 0, 9, 2);
-    func_002944B0(D_01B00960, 0, 0x3E8, 2);
+    op_oef2_sound_cue_multi(D_01B00960, 0, 0x3E8, 2);
     op_oef2_stream_cue(func_002B49A0(D_01B00960, 6, 2), 0, 2);
     MsSetChrVisibleAppear(D_01B00B84, 1);
     MsSetChrVisible(D_01B00B84, 0);

@@ -52,7 +52,7 @@ int ovl_09150_27e0(void)
     _pppInitData(D_01B0DBFC, D_01B00050);
     pppInitEnv(D_01B0DBD0, D_01B0DBFC, D_01BC70C0, 0x00100000);
     op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1000, 2);
-    func_002944B0(D_01B00708, 0, 1000, 2);
+    op_oef2_sound_cue_multi(D_01B00708, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B00708, 6, 3), 0, 2);
     func_01B02788(D_01B01760);
     func_0029A878();

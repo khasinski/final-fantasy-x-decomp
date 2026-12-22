@@ -37,7 +37,7 @@ int func_01B043F8(void)
     _pppInitData(v0, &D_01B00050);
     pppInitEnv(&D_01B0E470, D_01B0E49C, D_01BE8030, 0x00100000);
     op_oef2_tex_clut_cue_multi(D_01B00618, 0, 1000, 2);
-    func_002944B0(D_01B00618, 0, 1000, 2);
+    op_oef2_sound_cue_multi(D_01B00618, 0, 1000, 2);
     pppFpIDoff(21);
     pppFpIDoff(22);
     pppFpIDoff(31);

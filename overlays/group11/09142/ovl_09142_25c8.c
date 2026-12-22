@@ -18,7 +18,6 @@ extern int D_01B00AB8, D_01B00A98;
 extern void *D_01B00B30, *D_01B00A9C;
 extern float D_01B00B70[4];
 extern u8 D_01B00C48[], D_01B00660[];
-extern int op_oef2_sound_cue_multi(void *, u16, u16, int);
 extern int MsGetEff2Chr(int);
 extern void func_01B03300(void *, void *, int);
 

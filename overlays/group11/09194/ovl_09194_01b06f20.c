@@ -99,7 +99,7 @@ s8 MsEffectGetTargetFlag(u8);
 void _pppInitData(void *, void *);
 void pppInitEnv(void *, void *, void *, s32);
 int op_oef2_stream_cue(void *, s32, s32);
-int func_002944B0(struct Oef2Hdr *, s32, s32, s32);
+extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, u16, u16, int);
 void op_oef2_set2(struct Oef2Hdr *);
 void *func_002B49A0(struct Oef2Hdr *, s32, s32);
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
@@ -309,7 +309,7 @@ s32 func_01B06F20(void)
 
     op_oef2_tex_clut_cue_multi(D_01B00668, 0, 1000, 2);
 
-    func_002944B0(D_01B00668, 0, 1000, 2);
+    op_oef2_sound_cue_multi(D_01B00668, 0, 1000, 2);
 
     op_oef2_stream_cue(func_002B49A0(D_01B00668, 6, 4), 0, 2);
 

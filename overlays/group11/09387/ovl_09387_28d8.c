@@ -49,7 +49,7 @@ int ovl_09387_28d8(void)
     _pppInitData(v0, &g_ovl_50);
     pppInitEnv(&g_ovl_d390, g_ovl_d3bc, g_heap_b700, 0x100000);
     op_oef2_tex_clut_cue_multi(g_ovl_668, 0, 7, 2);
-    func_002944B0(g_ovl_668, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_ovl_668, 0, 1000, 2);
     fn_ovl_2878(g_ovl_19e8);
     return 0;
 }

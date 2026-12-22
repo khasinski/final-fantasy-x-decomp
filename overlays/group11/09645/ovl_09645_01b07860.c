@@ -77,7 +77,7 @@ int MsGetChrDir(s32, float *);
 s32 MsGetChrBtlPos(int, float *);
 void MsBattleSpecialCameraPause(s32);
 s32 op_oef2_stream_cue(void *, s32, s32);
-int func_002944B0(struct Oef2Hdr *, u16, u16, int);
+extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, u16, u16, int);
 void op_oef2_set2(struct Oef2Hdr *);
 struct Oef2Hdr;
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
@@ -145,7 +145,7 @@ s32 func_01B07860(void)
     _pppInitData(D_01B150CC, &D_01B00050);
     pppInitEnv(&D_01B150A0, D_01B150CC, D_01C1C870, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B00730, 0, 0xB, 2);
-    func_002944B0(D_01B00734, 0, 0x3E8, 2);
+    op_oef2_sound_cue_multi(D_01B00734, 0, 0x3E8, 2);
     op_oef2_stream_cue(func_002B49A0(D_01B00734, 6, 1), 0, 2);
     op_oef2_stream_cue(func_002B49A0(D_01B00734, 6, 2), 1, 2);
 

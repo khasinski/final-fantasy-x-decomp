@@ -173,7 +173,7 @@ s32 func_01B04CA8(void) {
     _pppInitData(D_01B0D1F4, &D_01B00050);
     pppInitEnv(&D_01B0D1C8, D_01B0D1F4, D_01B58200, 0x200000);
     op_oef2_tex_clut_cue_multi(D_01B004D8, 0, 1000, 2);
-    func_002944B0(D_01B004D8, 0, 1000, 2);
+    op_oef2_sound_cue_multi(D_01B004D8, 0, 1000, 2);
     D_01B00E14 = (MsGetDamageResult(D_01B004E8, D_01B004F8, &tmp, &tmp, &tmp) == 1);
     func_01B04C48();
     return 0;

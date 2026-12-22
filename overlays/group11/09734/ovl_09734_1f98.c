@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 extern u8 D_01BC9220[];
-extern u8 D_01B05E60[];
+extern struct Oef2Hdr D_01B05E60;
 extern T6_PrOps D_01B00040[];
 extern u8 D_01B009C0[];
 extern u8 D_01B00A40[];
@@ -16,7 +16,7 @@ extern u8 *D_01B007E4;
 extern u8 *D_01B007E8;
 extern u8 *D_01B007EC;
 extern int D_01B007F0;
-extern u8 *D_01B007F4;
+extern struct Oef2Hdr *D_01B007F4;
 extern void *D_01B007F8;
 extern HeapCfg *D_01B007FC;
 extern HeapMgr D_01B00800;
@@ -49,10 +49,10 @@ int func_01B01F98(int a0)
     D_01B007E8 = D_01B007E4 + 0x80000;
     D_01B007EC = D_01B007E8 + 0x80000;
     D_01B007F0 = a0;
-    D_01B007F4 = D_01B05E60;
+    D_01B007F4 = &D_01B05E60;
     op_oef2_set2(D_01B007F4);
     op_oef2_tex_clut_cue_multi(D_01B007F4, 0, 1000, 0x2000);
-    func_002944B0(D_01B007F4, 0, 1000, 0x2000);
+    op_oef2_sound_cue_multi(D_01B007F4, 0, 1000, 0x2000);
     load_se(&D_01B007F8, D_01B007F4, 0);
     D_01B007FC = P8ParticleConfig(D_01B007F4, 0);
     _pppInitData(D_01B007FC, D_01B00040);

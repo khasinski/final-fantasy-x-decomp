@@ -136,7 +136,6 @@ int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
 int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
 int op_oef2_se_on(void *h, int a, int b);
-int func_002944B0(void *res, int a, int b, int c);
 void *func_002B49A0(void *res, int a, int b);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
@@ -228,7 +227,7 @@ void func_01B008C0(void *res)
 
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
-    func_002944B0(res, 0, 1000, 0x100);
+    op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
     *p0 = func_002B49A0(res, 6, 0);
     *p1 = func_002B49A0(res, 6, 1);
 }

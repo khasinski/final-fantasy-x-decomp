@@ -63,7 +63,7 @@ int func_01B0F8B8(void)
     _pppInitData(g_sym_e36c, g_sym_0050);
     pppInitEnv(&g_sym_e340, g_sym_e36c, g_buf_start, 0x100000);
     op_oef2_tex_clut_cue_multi(g_sym_0848, 0, 1000, 2);
-    func_002944B0(g_sym_0848, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_sym_0848, 0, 1000, 2);
     g_fn_f858(g_sym_bc90);
     g_fn_df40(g_sym_bc50);
     return 0;

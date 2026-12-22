@@ -45,7 +45,7 @@ int ovl_09662_4408(void)
     _pppInitData(g_eddc, &g_50);
     pppInitEnv(&g_edb0, g_eddc, g_heap1, 0x100000);
     op_oef2_tex_clut_cue_multi(g_4d8, 0, 1000, 2);
-    func_002944B0(g_4d8, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_4d8, 0, 1000, 2);
     fn_43b0(g_f10);
     return 0;
 }

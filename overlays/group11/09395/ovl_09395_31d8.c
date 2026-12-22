@@ -25,7 +25,6 @@ extern ParticleEnvironment_09395 D_01B009D8;
 extern u8 *D_01B00F54;
 extern int D_01B00F58, D_01B00F60[3], D_01B00F6C, D_01B011EC, D_01B011F8;
 extern float D_01B00F70[4];
-extern int op_oef2_sound_cue_multi(void *, u16, u16, int);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern int Ch_DataRead(int);

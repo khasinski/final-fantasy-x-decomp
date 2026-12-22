@@ -62,7 +62,7 @@ int func_01B0D7F0(void)
     _pppInitData(g_sym_c15c, g_sym_0050);
     pppInitEnv(&g_sym_c130, g_sym_c15c, g_buf_start, 0x100000);
     op_oef2_tex_clut_cue_multi(g_sym_0848, 0, 1000, 2);
-    func_002944B0(g_sym_0848, 0, 1000, 2);
+    op_oef2_sound_cue_multi(g_sym_0848, 0, 1000, 2);
     g_fn_d790(g_sym_9e80);
     g_fn_bfa0(g_sym_9e40);
     yiSetDrawMask(yiGetDrawMask() & ~4);

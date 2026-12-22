@@ -63,7 +63,7 @@ struct PppMngFull;
 void pppSetMatrix(struct PppMngFull *slot);
 int _pppRunPart(void *slot, int flags);
 void pppGetRotMatrixX(void *mtx, int angle);
-int op_oef2_sound_cue_multi(void *res, unsigned short from, unsigned short to, int flags);
+int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int flags);
 int op_oef2_se_on(void *se, int vol, int pitch);
 int op_et_cue_busy_check(int eff_id);
 int op_chara_hsv_size_get(void *chr);
