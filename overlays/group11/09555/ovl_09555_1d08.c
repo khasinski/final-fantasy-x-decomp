@@ -104,7 +104,7 @@ extern void func_01B05420(s32, float);
 extern void func_01B05450(s32, void *, void *);
 extern void func_01B05A78(s32 *);
 extern void func_01B05AB0(s32);
-extern void func_01B062A0(void);
+extern void effect_task_free(void);
 extern void func_01B06580(void *, void *, s32, s32, s32, s32, float);
 extern ShapeAnimation **func_01B06B10(void *, s32);
 extern void func_01B07530(void *, float);
@@ -510,7 +510,7 @@ void func_01B02B90(void)
     }
     if (w->w22F8 <= 0) {
         if (w->trail.w228 <= 8) {
-            func_01B062A0();
+            effect_task_free();
             return;
         }
         w->trail.w228 -= 8;

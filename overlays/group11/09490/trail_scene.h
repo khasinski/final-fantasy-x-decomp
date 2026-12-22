@@ -11,9 +11,9 @@
 extern TrailScene *D_01B0B398;
 extern P8PppMgr D_01B0B2D0;
 
-P8Task *func_01B07000(P8TaskFn);
-void func_01B07080(P8Task *);
-void func_01B071C8(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_free(P8Task *);
+void effect_task_enqueue(P8Task *);
 P8PObj *func_01B07360(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 int func_01B07828(P8PppMgr *, P8PObj *);
 

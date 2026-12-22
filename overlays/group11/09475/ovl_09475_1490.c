@@ -38,15 +38,15 @@ s32 func_01B01490(void) {
     func_01B09858(&D_01B09F68, D_01B00508);
     func_01B057D8(1);
 
-    p = func_01B05F68(func_01B015D0);
+    p = effect_task_alloc(func_01B015D0);
     p->unk18 = 1;
-    func_01B06130(p);
+    effect_task_enqueue(p);
 
     func_01B09978(base + 0x1F0000, 0x400);
 
-    p = func_01B05F68(func_01B01698);
+    p = effect_task_alloc(func_01B01698);
     p->unk18 = 2;
-    func_01B06130(p);
+    effect_task_enqueue(p);
 
     return 0;
 }

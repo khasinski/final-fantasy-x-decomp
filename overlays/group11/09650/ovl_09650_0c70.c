@@ -10,16 +10,16 @@ extern void func_01B04F58(void *, int, int);
 extern void func_01B05688(void);
 extern void func_01B05820(void *, int, int);
 extern void func_01B05830(void *, int, int);
-extern void func_01B05D70(void);
-extern void func_01B067F0(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
 
 int func_01B00C70(int a0)
 {
     D_01B0A348 = a0;
     func_01B03520();
     func_01B05688();
-    func_01B05D70();
-    func_01B067F0();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(&D_01B0FB90);
     func_01B04F58(&D_01B0FB90, 0, 1000);

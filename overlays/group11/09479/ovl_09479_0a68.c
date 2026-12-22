@@ -53,9 +53,9 @@ extern void func_01B02D28(int, P8Motion *, const P8MotCmd *);
 extern int func_01B02D70(P8Motion *);
 extern void func_01B03010(P8Motion *, int);
 extern void func_01B03298(void *, int, int, int);
-extern P8Task *func_01B03890(P8TaskFn);
-extern void func_01B03910(void *);
-extern void func_01B03A58(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(void *);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B03B18(void *, void *, void *, int);
 extern void func_01B03BF0(void *, void *, int, int, float, int, void *);
 extern int func_01B03CD0(void *, void *);
@@ -95,7 +95,7 @@ int ovl_09479_0a68(void)
     D_01B0501C = 0;
     func_01B03298(res, 0, 64, 256);
     func_01B02CB8(-1, &D_01B04F88, D_01B00620);
-    func_01B03A58(func_01B03890(ovl_09479_0be0));
+    effect_task_enqueue(effect_task_alloc(ovl_09479_0be0));
     return 0;
 }
 
@@ -161,9 +161,9 @@ void ovl_09479_0cb8(void)
     D_01B05014 = 40;
     *(s32 *)&D_01B05010 = 0;
     func_01B02D28(0, &D_01B04FA8, D_01B00628);
-    t = func_01B03890(ovl_09479_0e10);
+    t = effect_task_alloc(ovl_09479_0e10);
     t->group = 1;
-    func_01B03A58(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09479_0e10(P8Task *a0)
@@ -173,7 +173,7 @@ void ovl_09479_0e10(P8Task *a0)
 
     if (--D_01B05014 == 0) {
         D_01B0501C = 1;
-        func_01B03910(a0);
+        effect_task_free(a0);
         return;
     }
     if (D_01B05014 == 10) {

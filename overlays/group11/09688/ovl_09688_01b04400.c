@@ -44,14 +44,14 @@ void func_01B04400(P8Task *a0)
                 ent->remaining--;
             } else {
                 sub->completed++;
-                func_01B09968(a0);
+                effect_task_free(a0);
                 return;
             }
         }
     } else {
         if (trail->steps <= 0) {
             sub->completed++;
-            func_01B09968(a0);
+            effect_task_free(a0);
             return;
         }
         trail->steps--;

@@ -9,6 +9,6 @@ extern void *D_01B096A4;
 extern void *func_01B02858(int);
 extern void func_01B036D8(int, int);
 extern void func_01B03748(int, int);
-extern void func_01B05050(void *);
+extern void effect_task_free(void *);
 
 #endif /* OVL_09632_EXTERNS_H */

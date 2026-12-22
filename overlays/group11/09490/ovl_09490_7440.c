@@ -18,9 +18,9 @@ extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void func_01B06120(float *, float *);
 extern void func_01B06B30(P8SoundSequence *);
 extern void func_01B06CE0(P8SoundSequence *, float *);
-extern void func_01B07BF8(P8List *, P8PObj *);
-extern void func_01B07D28(P8List *);
-extern P8PObj *func_01B07D88(P8List *);
+extern void effect_list_remove(P8List *, P8PObj *);
+extern void effect_list_iter_next(P8List *);
+extern P8PObj *effect_list_iter_get(P8List *);
 
 s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
     float mat[4][4];
@@ -49,7 +49,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
     id_p = &id_mat[0][0];
     sceVu0UnitMatrix(id_p);
 
-    while ((cur = func_01B07D88(list)) != 0) {
+    while ((cur = effect_list_iter_get(list)) != 0) {
         if (cur->flags & 0x8000) {
             if (!(cur->flags & 1)) {
                 if (cur->delay == 0) {
@@ -115,7 +115,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                         g_PppCurrentHeapMgr = manager;
                         _pppAllFreePObject(slot);
                         cur->flags &= ~0x8000;
-                        func_01B07BF8(list, cur);
+                        effect_list_remove(list, cur);
                     } else if (cur->partCallbacks != 0) {
                         pppCallObjectCallbacks(slot, cur->partCallbacks, cur);
                     }
@@ -136,8 +136,8 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
             count++;
         }
 
-        if (cur == func_01B07D88(list)) {
-            func_01B07D28(list);
+        if (cur == effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
 

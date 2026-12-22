@@ -11,7 +11,7 @@
 #define EMIT_JOINT func_01B049F8
 #define ANIMATION_ID 2
 #define SCALE_MATRIX func_01B09AC8
-#define END_TASK func_01B08838
+#define END_TASK effect_task_free
 #define EMIT_SLOTS func_01B04738
 #include "../../emit_timed_slots.inc.c"
 #include "../../emit_joint_slots.inc.c"

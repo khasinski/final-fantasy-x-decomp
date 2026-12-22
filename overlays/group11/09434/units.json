@@ -21,7 +21,7 @@
       "ovl_seq_step": "0x01B070D8",
       "ovl_check_77e8": "0x01B03358",
       "ovl_0ed0": "0x01B00ED0",
-      "ovl_kill_task": "0x01B03EF8",
+      "effect_task_free": "0x01B03EF8",
       "ovl_mgr_step": "0x01B042B8",
       "ovl_get_pos": "0x01B018B8",
       "ovl_get_scale": "0x01B01790",

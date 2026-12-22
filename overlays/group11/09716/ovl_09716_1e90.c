@@ -7,14 +7,14 @@ typedef struct {
 
 extern Obj1E90 *D_01B07ED0;
 extern void func_01B01D28(P8Task *);
-extern P8Task *func_01B04850(P8TaskFn);
-extern void func_01B04A18(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B01E90(void)
 {
     P8Task *t;
     D_01B07ED0->w5C8 = 80;
-    t = func_01B04850(func_01B01D28);
+    t = effect_task_alloc(func_01B01D28);
     t->group = 1;
-    func_01B04A18(t);
+    effect_task_enqueue(t);
 }

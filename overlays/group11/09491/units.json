@@ -23,8 +23,8 @@
       "ovl_setup": "0x01B00E28",
       "ovl_init_seq": "0x01B06E48",
       "ovl_set_mode": "0x01B03478",
-      "ovl_alloc_task": "0x01B03C08",
-      "ovl_add_task": "0x01B03DD0",
+      "effect_task_alloc": "0x01B03C08",
+      "effect_task_enqueue": "0x01B03DD0",
       "ovl_task1": "0x01B00D38",
       "ovl_task2": "0x01B00DC0"
     },
@@ -50,8 +50,8 @@
           "ovl_setup": "0x01B00E28",
           "ovl_init_seq": "0x01B06E48",
           "ovl_set_mode": "0x01B03478",
-          "ovl_alloc_task": "0x01B03C08",
-          "ovl_add_task": "0x01B03DD0",
+          "effect_task_alloc": "0x01B03C08",
+          "effect_task_enqueue": "0x01B03DD0",
           "ovl_task1": "0x01B00D38",
           "ovl_task2": "0x01B00DC0"
         }
@@ -74,8 +74,8 @@
           "ovl_setup": "0x01B00E28",
           "ovl_init_seq": "0x01B070B8",
           "ovl_set_mode": "0x01B036E8",
-          "ovl_alloc_task": "0x01B03E78",
-          "ovl_add_task": "0x01B04040",
+          "effect_task_alloc": "0x01B03E78",
+          "effect_task_enqueue": "0x01B04040",
           "ovl_task1": "0x01B00D38",
           "ovl_task2": "0x01B00DC0"
         }
@@ -104,7 +104,7 @@
       "ovl_seq_step": "0x01B06E68",
       "ovl_check_7570": "0x01B030E8",
       "ovl_0ed0": "0x01B00ED0",
-      "ovl_kill_task": "0x01B03C88",
+      "effect_task_free": "0x01B03C88",
       "ovl_mgr_step": "0x01B04048",
       "ovl_get_pos": "0x01B01648",
       "ovl_get_scale": "0x01B01520",

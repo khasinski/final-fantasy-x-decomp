@@ -38,8 +38,8 @@
       "func_01B039E0": "0x01B039E0",
       "func_01B04158": "0x01B04158",
       "func_01B04818": "0x01B04818",
-      "func_01B04D30": "0x01B04D30",
-      "func_01B04EF8": "0x01B04EF8",
+      "effect_task_alloc": "0x01B04D30",
+      "effect_task_enqueue": "0x01B04EF8",
       "func_01B04FB8": "0x01B04FB8",
       "func_01B05090": "0x01B05090",
       "func_01B06418": "0x01B06418"

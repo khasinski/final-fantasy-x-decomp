@@ -25,7 +25,7 @@ void func_01B03200(void) {
     register u8 *attachment __asm__("$22");
 
     if (scene->modelTask != 0) {
-        func_01B05FE8(scene->modelTask);
+        effect_task_free(scene->modelTask);
         scene->modelTask = 0;
     }
     func_01B046E0(1, 1);
@@ -90,7 +90,7 @@ void func_01B03200(void) {
         scene->holdFrames = hold;
         scene->fadeFrames = fade;
     }
-    task = func_01B05F68(func_01B02C60);
+    task = effect_task_alloc(func_01B02C60);
     scene->triangleTask = task;
-    func_01B06130(task);
+    effect_task_enqueue(task);
 }

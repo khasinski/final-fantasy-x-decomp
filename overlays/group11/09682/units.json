@@ -10,9 +10,9 @@
     "discovered_code_bytes": 448,
     "syms": {
       "fn_ovl_0bd8": "0x01B00BD8",
-      "fn_ovl_35f0": "0x01B035F0",
-      "fn_ovl_3670": "0x01B03670",
-      "fn_ovl_37b8": "0x01B037B8",
+      "effect_task_alloc": "0x01B035F0",
+      "effect_task_free": "0x01B03670",
+      "effect_task_enqueue": "0x01B037B8",
       "fn_ovl_3878": "0x01B03878",
       "fn_ovl_3a30": "0x01B03A30",
       "fn_ovl_6830": "0x01B06830",

@@ -61,8 +61,8 @@ extern int fn_ovl_2430(signed char *);
 extern void fn_ovl_2a28(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_2e70(int);
 extern void fn_ovl_30e8(void *, void *, void *);
-extern Ovl09536Task *fn_ovl_3600(int (*)(void));
-extern void fn_ovl_37c8(Ovl09536Task *);
+extern Ovl09536Task *effect_task_alloc(int (*)(void));
+extern void effect_task_enqueue(Ovl09536Task *);
 extern void fn_ovl_3888(P8PppMgr *, void *, void *, int);
 extern void fn_ovl_3960(P8PppMgr *, P8PObj *, int, int, int, void *, float);
 extern void fn_ovl_4490(Ovl09536Fade *, float, float, int, int);
@@ -141,8 +141,8 @@ int ovl_09536_08b0(void) {
     f[1].f04 = 0.7f;
 
     fn_ovl_2e70(1);
-    t = fn_ovl_3600(fn_ovl_0be0);
+    t = effect_task_alloc(fn_ovl_0be0);
     t->b18 = 2;
-    fn_ovl_37c8(t);
+    effect_task_enqueue(t);
     return 0;
 }

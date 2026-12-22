@@ -18,12 +18,12 @@ int func_01B038E8(P8SoundSequence *seq)
     }
     list = &seq->list;
     list->links.iter.cur = list->links.iter.head;
-    while ((cmd = (P8SeqCmd *)func_01B04AD8(list)) != 0) {
+    while ((cmd = (P8SeqCmd *)effect_list_iter_get(list)) != 0) {
         if (func_01B03840(seq->resource, cmd->arg1, seq, cmd->arg3) == 1) {
-            func_01B04948(list, cmd);
+            effect_list_remove(list, cmd);
         }
-        if (cmd == (P8SeqCmd *)func_01B04AD8(list)) {
-            func_01B04A78(list);
+        if (cmd == (P8SeqCmd *)effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
     if (seq->wait == 0) {
@@ -35,7 +35,7 @@ int func_01B038E8(P8SoundSequence *seq)
                 func_01B037B0(seq->resource, cmd->arg1, cmd->arg2, cmd->arg3);
                 break;
             case 2:
-                func_01B047E8(list, cmd);
+                effect_list_push_back(list, cmd);
             case 1:
                 func_01B037F8(seq->resource, cmd->arg1, seq, cmd->arg3);
                 break;

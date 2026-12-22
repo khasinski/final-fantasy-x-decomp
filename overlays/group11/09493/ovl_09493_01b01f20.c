@@ -80,8 +80,8 @@ extern float func_01B02A68(s32);
 extern void func_01B02C48(s32, float *);
 extern s32 func_01B030A8(s32, s32);
 extern void func_01B03968(s32, float *);
-extern u8 *func_01B04CB8(void (*)(void));
-extern void func_01B04E80(u8 *);
+extern u8 *effect_task_alloc(void (*)(void));
+extern void effect_task_enqueue(u8 *);
 extern void func_01B05018(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B05D48(float *, float *, float *);
 extern void func_01B086C8(Ovl09493Fade *, s32);
@@ -206,9 +206,9 @@ void func_01B01F20(void) {
         }
     }
 
-    p = func_01B04CB8(D_01B01C90);
+    p = effect_task_alloc(D_01B01C90);
     p[0x18] = 1;
-    func_01B04E80(p);
+    effect_task_enqueue(p);
     func_01B08B18(&work->unk1210, 30, 50, 0.5f, 1.0f);
     work->unk1210 = 0.6f;
     op_et_weapon_afterimage_fade(work->unk5728);

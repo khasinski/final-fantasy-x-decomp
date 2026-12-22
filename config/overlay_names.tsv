@@ -1,0 +1,47 @@
+# unit	old_name	new_name	evidence
+overlays/group11/09053/ovl_09053_01b03c78.c	func_01B03C78	effect_task_pool_init	Links all 256 P8Task slots into the circular free ring, sets free count to 256, and clears active list pointers.
+overlays/group11/09053/ovl_09053_01b03c78.c	func_01B03CE8	effect_task_pool_free_count	Returns the u16 count of free task slots remaining in the 256-task pool.
+overlays/group11/09088/ovl_09088_next_scene8.c	func_01B01C98	effect_task_pool_free_count	Returns the u16 count of free task slots remaining in the 256-task pool (09088 placement).
+overlays/group11/09053/ovl_09053_task_run.c	ovl_09053_task_run	effect_task_run_group	Iterates active P8Task list invoking t->top->fn(t) for tasks matching group and returns executed count.
+overlays/group11/09053/ovl_09053_task.c	func_01B03DA8	effect_task_alloc	Unlinks one P8Task from the free ring, clears its fields, assigns fn and top=t, and decrements free count.
+overlays/group11/09076/ovl_09076_3480.c	ovl_09076_3480	effect_task_free	Pops any stacked child tasks, unlinks task from the active list, and returns it to the circular free ring.
+overlays/group11/09053/ovl_09053_task2.c	func_01B03F70	effect_task_enqueue	Appends a P8Task to the tail of the active task list and sets t->top = t.
+overlays/group11/09053/ovl_09053_task2.c	func_01B03FB0	effect_task_push_child	Allocates a child P8Task for fn and pushes it onto the task's top callback stack.
+overlays/group11/09053/ovl_09053_task2.c	func_01B03FF0	effect_task_pop_child	Pops the top child callback task off t->top, restores link, and frees the popped task.
+overlays/group11/09053/ovl_09053_pool.c	func_01B046F8	effect_list_pool_init	Clears val to 0 across all 1023 static P8Node slots, resets probe cursor to 0, and sets free count to 1023.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04740	effect_list_pool_free_count	Returns the count of free P8Node entries remaining in the 1023-node static pool.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04750	effect_list_init	Zeroes head, tail, cursor, and element count of a P8List.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04768	effect_list_push_front	Allocates a pool node and prepends val to the head of P8List.
+overlays/group11/09053/ovl_09053_pool.c	func_01B047E8	effect_list_push_back	Allocates a pool node and appends val to the tail of P8List.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04868	effect_list_pop_front	Removes and frees the head node of P8List, advancing cursor if it pointed to head.
+overlays/group11/09053/ovl_09053_pool.c	func_01B048D8	effect_list_pop_back	Removes and frees the tail node of P8List, updating cursor if it pointed to tail.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04948	effect_list_remove	Finds the first node holding val in P8List, unlinks it, and frees it back to the pool.
+overlays/group11/09053/ovl_09053_pool.c	func_01B049E8	effect_list_clear	Frees nodes of P8List back to the pool and resets the list via effect_list_init.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04A58	effect_list_iter_prev	Steps the P8List iterator cursor one node backward (cur = cur->prev).
+overlays/group11/09053/ovl_09053_pool.c	func_01B04A78	effect_list_iter_next	Steps the P8List iterator cursor one node forward (cur = cur->next).
+overlays/group11/09053/ovl_09053_pool.c	func_01B04A98	effect_list_front	Returns the head node's val pointer in P8List, or 0 if empty.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04AB8	effect_list_back	Returns the tail node's val pointer in P8List, or 0 if empty.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04AD8	effect_list_iter_get	Returns the current iterator node's val pointer in P8List, or 0 if null.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04AF8	effect_list_node_alloc	Probes the 1023-node static pool by +2 mod 1023 for a free slot, advances start cursor, and decrements free count.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04BA8	effect_list_node_free	Marks a P8Node free by clearing node->val to 0 and increments the pool free count.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04BC0	effect_list_find	Linearly searches P8List from head for the first node whose val matches val.
+overlays/group11/09088/ovl_09088_pool.c	func_01B025D0	effect_list_pool_init	Clears val to 0 across all 1023 static PoolNode slots, resets cursor to 0, and sets free count to 1023.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02618	effect_list_pool_free_count	Returns the count of free PoolNode entries remaining in the 1023-node static pool.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02628	effect_list_init	Zeroes head, tail, cursor, and element count of a ParticleList.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02640	effect_list_push_front	Allocates a pool node and prepends val to the head of ParticleList.
+overlays/group11/09088/ovl_09088_pool.c	func_01B026C0	effect_list_push_back	Allocates a pool node and appends val to the tail of ParticleList.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02740	effect_list_pop_front	Removes and frees the head node of ParticleList, advancing cursor if it pointed to head.
+overlays/group11/09088/ovl_09088_pool.c	func_01B027B0	effect_list_pop_back	Removes and frees the tail node of ParticleList, updating cursor if it pointed to tail.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02820	effect_list_remove	Finds the first node holding val in ParticleList, unlinks it, and frees it back to the pool.
+overlays/group11/09088/ovl_09088_pool.c	func_01B028C0	effect_list_clear	Frees nodes of ParticleList back to the pool and resets the list via effect_list_init.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02930	effect_list_iter_prev	Steps the ParticleList iterator cursor one node backward (cur = cur->prev).
+overlays/group11/09088/ovl_09088_pool.c	func_01B02950	effect_list_iter_next	Steps the ParticleList iterator cursor one node forward (cur = cur->next).
+overlays/group11/09088/ovl_09088_pool.c	func_01B02970	effect_list_front	Returns the head node's val pointer in ParticleList, or 0 if empty.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02990	effect_list_back	Returns the tail node's val pointer in ParticleList, or 0 if empty.
+overlays/group11/09088/ovl_09088_pool.c	func_01B029B0	effect_list_iter_get	Returns the current iterator node's val pointer in ParticleList, or 0 if null.
+overlays/group11/09088/ovl_09088_pool.c	func_01B029D0	effect_list_node_alloc_fixed_start	Probes the 1023-node static pool by +2 mod 1023 from an unchanged start cursor and decrements free count.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02A60	effect_list_node_free	Marks a PoolNode free by clearing node->val to 0 and increments the pool free count.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02A78	effect_list_find	Linearly searches ParticleList from head for the first node whose val matches val.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc80	effect_list_pool_init	Clears val to 0 across all 1023 static PoolNodeBC80 slots, resets cursor to 0, and sets free count to 1023.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bcc8	effect_list_pool_free_count	Returns the u16 count of free nodes remaining in the 1023-node static pool.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bcd8	effect_list_init	Zeroes head, tail, cursor, and element count of a 16-byte list header.

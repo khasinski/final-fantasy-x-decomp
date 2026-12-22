@@ -84,9 +84,9 @@ void func_01B01F80(void)
         w->acc[3] = 0.0f;
         w->flightFrames = 0x41;
         func_01B037B0(0, 0);
-        t = func_01B04D08(D_01B01D98);
+        t = effect_task_alloc(D_01B01D98);
         t->group = 1;
-        func_01B04ED0(t);
+        effect_task_enqueue(t);
     }
     color = &w->color;
     color->blend = 0x48;

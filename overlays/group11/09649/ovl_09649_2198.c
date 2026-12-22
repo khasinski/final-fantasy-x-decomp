@@ -10,8 +10,8 @@ extern void func_01B04098(s32, float *, s32);
 extern float func_01B07890(float *, float *);
 extern void func_01B076E8(float *, float *, float *);
 extern float func_01B03F70(s32);
-extern P8Task *func_01B06658(P8TaskFn);
-extern void func_01B06820(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B02198(void) {
     float position[4];
@@ -85,7 +85,7 @@ void func_01B02198(void) {
         }
     }
 
-    obj = func_01B06658(D_01B01D38);
-    func_01B06820(obj);
+    obj = effect_task_alloc(D_01B01D38);
+    effect_task_enqueue(obj);
     scene->targetTask = obj;
 }

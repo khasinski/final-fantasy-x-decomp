@@ -18,7 +18,7 @@ extern P8Motion D_01B07B48;
 
 int func_01B07388(EffectScript *);
 extern int func_01B03608(P8Motion *);
-void func_01B041A8(void *a0);
+void effect_task_free(void *a0);
 int func_01B04568(void *a0, void *a1);
 float func_01B01A40(int a0);
 void func_01B01B68(int a0, void *a1, int a2);
@@ -41,7 +41,7 @@ void func_01B00C58(void *a0)
     if (r0 == 1 && r1 == 1) {
         *(int *)(w + 0xC00) = 1;
         func_01B00E18();
-        func_01B041A8(a0);
+        effect_task_free(a0);
     }
 }
 

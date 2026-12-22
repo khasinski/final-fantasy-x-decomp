@@ -9,8 +9,8 @@ void func_01B01CA8(ModelTrail *trail, TrailRes *resource);
 void func_01B066D8(void *a0, void *a1);
 void func_01B06268(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B05138(int a0, void *a1, void *a2);
-P8Task *func_01B05F08(P8TaskFn);
-void func_01B060D0(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 void func_01B02D70(P8Task *);
 
 void func_01B02D90(void)
@@ -66,7 +66,7 @@ void func_01B02D90(void)
     INIT_TRAIL_LIGHTING(scene);
     scene->set.state = 1;
     scene->set.fadeFrames = 100;
-    t = func_01B05F08(func_01B02D70);
+    t = effect_task_alloc(func_01B02D70);
     scene->set.drawTask = t;
-    func_01B060D0(t);
+    effect_task_enqueue(t);
 }

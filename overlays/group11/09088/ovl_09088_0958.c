@@ -11,8 +11,8 @@ extern void D_01B00900(P8Task *);
 extern SceneParticle D_01B02C80;
 extern ParticleManager D_01B02C48;
 
-extern P8Task *func_01B01D58(P8TaskFn);
-extern void func_01B01F20(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int func_01B00958(void)
 {
@@ -24,6 +24,6 @@ int func_01B00958(void)
     func_01B01FE0(mgr, D_01B00040, D_01B02DB0, 0x40000);
     func_01B020B8(mgr, &D_01B02C80, 0, 0, 0, 0, 0.06f);
     func_01B00CF0(0, D_01B02C80.translation, 1);
-    func_01B01F20(func_01B01D58(D_01B00900));
+    effect_task_enqueue(effect_task_alloc(D_01B00900));
     return 0;
 }

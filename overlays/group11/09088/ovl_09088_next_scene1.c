@@ -1,17 +1,17 @@
 #include "scene.h"
 
-void func_01B01CA8(int);
+void effect_task_run_group(int);
 
 int func_01B00890(void)
 {
-    func_01B01CA8(1);
+    effect_task_run_group(1);
     return 0;
 }
 
 int func_01B008B0(void)
 {
-    func_01B01CA8(0);
-    func_01B01CA8(2);
+    effect_task_run_group(0);
+    effect_task_run_group(2);
     return 0;
 }
 

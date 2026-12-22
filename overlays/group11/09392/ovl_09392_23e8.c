@@ -83,12 +83,12 @@ extern struct Oef2Hdr D_01B0F3B0;
 extern void func_01B05B00(void *, void *, void *, int);
 extern void func_01B08AB8(EffectScript *, EffectScriptWord *);
 extern void func_01B050E8(int);
-extern P8Task *func_01B05878(P8TaskFn);
-extern void func_01B05A40(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B09260(void *);
 extern int func_01B08AD8(EffectScript *);
 extern int func_01B04D58(P8Motion *);
-extern void func_01B058F8(void *);
+extern void effect_task_free(void *);
 extern int func_01B05CB8(void *, void *);
 extern void func_01B04268(int);
 extern float func_01B03190(int);
@@ -141,15 +141,15 @@ int func_01B023E8(void)
     func_01B08AB8(&D_01B09890, D_01B006D8);
     func_01B050E8(1);
 
-    task = func_01B05878(func_01B02508);
+    task = effect_task_alloc(func_01B02508);
     task->group = 1;
-    func_01B05A40(task);
+    effect_task_enqueue(task);
 
     func_01B09260(&D_01B09910->subD590);
 
-    task = func_01B05878(func_01B025A0);
+    task = effect_task_alloc(func_01B025A0);
     task->group = 2;
-    func_01B05A40(task);
+    effect_task_enqueue(task);
 
     return 0;
 }
@@ -163,7 +163,7 @@ void func_01B02508(P8Task *a0)
     if (s0 == 1 && v1 == 1) {
         s1->wD80C = 1;
         func_01B02680();
-        func_01B058F8(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -259,7 +259,7 @@ void func_01B028E0(P8Task *a0)
     unsigned long s1;
 
     if (s3->wD808 <= 0) {
-        func_01B058F8(a0);
+        effect_task_free(a0);
         return;
     }
 
@@ -297,7 +297,7 @@ void func_01B02A18(P8Task *a0)
     r = func_01B01AD0(p, s0->subD30, mat, 0x80);
     func_01B01A20();
     if (r == 0) {
-        func_01B058F8(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -330,8 +330,8 @@ void func_01B02B10(void)
     s0->fD800 = 0.0f;
     s0->wD808 = 250;
     s0->wD804 = 250;
-    func_01B05A40(func_01B05878(func_01B028E0));
-    func_01B05A40(func_01B05878(func_01B02A18));
+    effect_task_enqueue(effect_task_alloc(func_01B028E0));
+    effect_task_enqueue(effect_task_alloc(func_01B02A18));
 }
 
 void func_01B02BC8(Slot9392 *a0)

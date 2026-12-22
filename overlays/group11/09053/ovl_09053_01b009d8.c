@@ -21,8 +21,8 @@ void func_01B00D40(void *a0, void *a1, void *a2);
 int func_01B01598(int a0);
 void func_01B017E8(int a0, float *a1, int a2);
 void func_01B03890(void *a0, void *a1, void *a2);
-P8Task *func_01B03DA8(P8TaskFn);
-void func_01B03F70(P8Task *a0);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *a0);
 void func_01B04030(void *a0, void *a1, void *a2, int a3);
 void *func_01B04108(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void func_01B04E38(float *a0, float *a1, float *a2);
@@ -83,16 +83,16 @@ int func_01B009D8(void)
     func_01B04F40(v00, v30, v10);
     func_01B00D40(v20, v30, v00);
 
-    t = func_01B03DA8(D_01B00CB8);
+    t = effect_task_alloc(D_01B00CB8);
     t->group = 1;
-    func_01B03F70(t);
+    effect_task_enqueue(t);
 
-    t = func_01B03DA8(D_01B00F30);
-    func_01B03F70(t);
+    t = effect_task_alloc(D_01B00F30);
+    effect_task_enqueue(t);
 
-    t = func_01B03DA8(D_01B00CE8);
+    t = effect_task_alloc(D_01B00CE8);
     t->group = 2;
-    func_01B03F70(t);
+    effect_task_enqueue(t);
 
     return 0;
 }

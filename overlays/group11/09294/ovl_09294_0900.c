@@ -37,8 +37,8 @@ extern void func_01B017D8(s32, void *, s32);
 extern void func_01B019B0(s32, void *);
 extern void func_01B031C0(s32, P8Motion *, const P8MotCmd *);
 extern void func_01B068A8(P8SoundFollower *, void *, void *, s32);
-extern P8Task *func_01B03D98(P8TaskFn);
-extern void func_01B03F60(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B05B30(void *, s32);
 extern P8Task *func_01B05F88(BounceParticle *, s32);
 extern void func_01B00C48(P8Task *);
@@ -108,16 +108,16 @@ s32 ovl_09294_0900(void)
     }
     func_01B031C0(-1, &D_01B06A18, D_01B00478);
 
-    t = func_01B03D98(func_01B00C48);
+    t = effect_task_alloc(func_01B00C48);
     t->group = 1;
-    func_01B03F60(t);
+    effect_task_enqueue(t);
 
     func_01B05B30(p + 0x160000, 0x80);
     func_01B05F88((BounceParticle *)(p + 0x163000), 0x80);
 
-    t = func_01B03D98(func_01B00C78);
+    t = effect_task_alloc(func_01B00C78);
     t->group = 2;
-    func_01B03F60(t);
+    effect_task_enqueue(t);
 
     return 0;
 }

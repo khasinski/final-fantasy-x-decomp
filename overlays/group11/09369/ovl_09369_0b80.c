@@ -33,8 +33,8 @@ extern unsigned char g_ovl_res[];
 extern void fn_ovl_0d18(void);
 extern void fn_ovl_10c8(int);
 extern void fn_ovl_3248(int);
-extern Ovl09369Task *fn_ovl_39d8(void (*)(void));
-extern void fn_ovl_3ba0(Ovl09369Task *);
+extern Ovl09369Task *effect_task_alloc(void (*)(void));
+extern void effect_task_enqueue(Ovl09369Task *);
 extern void fn_ovl_3c60(P8PppMgr *, void *, void *, int);
 extern void fn_ovl_5278(Ovl09369Fade *, float, float, int, int);
 
@@ -80,9 +80,9 @@ int ovl_09369_0b80(void) {
     f->w34 = 1;
 
     fn_ovl_3248(1);
-    t = fn_ovl_39d8(fn_ovl_0d18);
+    t = effect_task_alloc(fn_ovl_0d18);
     t->w14 = 64;
     t->b18 = 2;
-    fn_ovl_3ba0(t);
+    effect_task_enqueue(t);
     return 0;
 }

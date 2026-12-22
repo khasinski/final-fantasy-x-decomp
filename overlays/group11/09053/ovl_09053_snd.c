@@ -85,7 +85,7 @@ int func_01B03840(void *res, int idx, P8SoundSequence *a, int b)
 
 void func_01B03890(P8SoundSequence *g, void *resource, P8SeqCmd *commands)
 {
-    func_01B04750(&g->list);
+    effect_list_init(&g->list);
     g->resource = resource;
     g->commands = commands;
     g->pc = 0;

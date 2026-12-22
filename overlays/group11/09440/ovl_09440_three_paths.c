@@ -4,8 +4,8 @@
 extern void **func_01B06740(P8PppMgr *, int);
 extern void func_01B06FE8(void *, void *, void *), func_01B03890(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
-extern PathTask *func_01B05E50(void (*)(PathTask *));
-extern void func_01B06018(PathTask *);
+extern PathTask *effect_task_alloc(void (*)(PathTask *));
+extern void effect_task_enqueue(PathTask *);
 
 static __inline__ void interpolate(float *out, float *start, float *end, float t)
 {
@@ -235,9 +235,9 @@ void func_01B02D18(void)
         delay += 6;
         record->spline.frames = 50;
         record->spline.mode = 2;
-        task = func_01B05E50(func_01B01FF0);
+        task = effect_task_alloc(func_01B01FF0);
         record++;
         task->work = path;
-        func_01B06018(task);
+        effect_task_enqueue(task);
     }
 }

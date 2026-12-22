@@ -57,7 +57,7 @@ void func_01B01090(P8Task *task)
         if (sub->steps > 0) {
             sub->steps--;
         } else {
-            func_01B04350(task);
+            effect_task_free(task);
             return;
         }
     }

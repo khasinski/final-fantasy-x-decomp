@@ -14,7 +14,7 @@ extern void func_01B04E38(float out[3], float from[3], float to[3]);
 extern void func_01B05060(Matrix transform, float rotation[3]);
 extern void func_01B02EB8(void *, void *);
 extern void func_01B05730(AnimatedTrail *, EffectVec *, EffectVec *);
-extern void func_01B03A88(void *, void *), func_01B03E28(void *);
+extern void func_01B03A88(void *, void *), effect_task_free(void *);
 extern int func_01B038E8(void *);
 
 static __inline__ void addPosition(float *out, float *left, float *right)
@@ -113,6 +113,6 @@ void func_01B00F30(void *task)
             func_01B05730(&seg->trail, (EffectVec *)scale, (EffectVec *)seg->position);
         }
     } else {
-        func_01B03E28(task);
+        effect_task_free(task);
     }
 }

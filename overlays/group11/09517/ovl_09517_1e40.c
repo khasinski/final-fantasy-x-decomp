@@ -25,8 +25,8 @@ extern float func_01B022C8(int);
 extern void func_01B08368(void *, int, float *, int);
 extern void func_01B08338(void *, int, float *, int);
 extern void func_01B07EC8(void *, int, int, float, float);
-extern P8Task *func_01B049B0(P8TaskFn);
-extern void func_01B04B78(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B07D10(void *, int);
 extern void Sg_FadeOutW(int);
 extern void func_01B03750(int, int);
@@ -80,7 +80,7 @@ void func_01B01E40(void)
     func_01B08368(s0, 2, v3, 100);
 
     func_01B07EC8(s1->sub310, 60, 0, 1.0f, 0.5f);
-    func_01B04B78(func_01B049B0(func_01B01920));
+    effect_task_enqueue(effect_task_alloc(func_01B01920));
 }
 
 void func_01B01FB0(void)

@@ -28,7 +28,7 @@ typedef struct {
 
 extern s32 Sg_LightSetDir(int, void *);
 extern void Sg_LightSetColor(int, void *);
-extern void ovl_36b0(LightTask *);
+extern void effect_task_free(LightTask *);
 extern float ovl_4998(float, float);
 
 void ovl_09524_6b38(LightMgr_09524 *mgr)
@@ -41,7 +41,7 @@ void ovl_09524_6b38(LightMgr_09524 *mgr)
     }
     Sg_LightSetColor(i, mgr->orig_col[i]);
     if (mgr->task != 0) {
-        ovl_36b0(mgr->task);
+        effect_task_free(mgr->task);
         mgr->task = 0;
     }
 }

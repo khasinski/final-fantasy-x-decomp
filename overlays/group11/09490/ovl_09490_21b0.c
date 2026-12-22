@@ -36,9 +36,9 @@ void func_01B021B0(void) {
             }
         }
         item->target = i;
-        task = func_01B07000(D_01B01F38);
+        task = effect_task_alloc(D_01B01F38);
         task->arg.work = item;
-        func_01B071C8(task);
+        effect_task_enqueue(task);
     }
 
     blk->count = count;

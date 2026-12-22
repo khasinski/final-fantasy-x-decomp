@@ -67,16 +67,16 @@ int func_01B00960(void)
     func_01B03CD8(&D_01B0BCC0, 0, 0x40, 0x100);
     func_01B036F8(-1, &D_01B062F8, D_01B004E0);
 
-    proc = func_01B042D0(func_01B00B78);
+    proc = effect_task_alloc(func_01B00B78);
     proc->group = 1;
-    func_01B04498(proc);
+    effect_task_enqueue(proc);
 
-    proc = func_01B042D0(func_01B00C28);
-    func_01B04498(proc);
+    proc = effect_task_alloc(func_01B00C28);
+    effect_task_enqueue(proc);
 
-    proc = func_01B042D0(func_01B00BA8);
+    proc = effect_task_alloc(func_01B00BA8);
     proc->group = 2;
-    func_01B04498(proc);
+    effect_task_enqueue(proc);
 
     return 0;
 }

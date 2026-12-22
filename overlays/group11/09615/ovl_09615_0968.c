@@ -19,8 +19,8 @@ extern void fn_ovl_0f40(int, void *, int);
 extern float fn_ovl_0e18(int);
 extern int fn_ovl_0cf0(int);
 extern void fn_ovl_2fe8(void *, void *, void *);
-extern P8Task *fn_ovl_3500(P8TaskFn);
-extern void fn_ovl_36c8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0b28(P8Task *);
 
 int ovl_09615_0968(void)
@@ -48,6 +48,6 @@ int ovl_09615_0968(void)
         fn_ovl_2fe8(q, g_ovl_res, g_ovl_dat_0518);
         ctx->attachment = q;
     }
-    fn_ovl_36c8(fn_ovl_3500(fn_ovl_0b28));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0b28));
     return 0;
 }

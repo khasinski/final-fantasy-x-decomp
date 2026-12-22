@@ -102,9 +102,9 @@ void func_01B04ED0(s32, void *);
 void func_01B05450(s32, void *, void *);
 extern int func_01B05700(P8Motion *);
 void func_01B05A90(s32);
-P8Task *func_01B06220(P8TaskFn);
-void func_01B062A0(void *);
-void func_01B063E8(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_free(void *);
+void effect_task_enqueue(P8Task *);
 void func_01B064A8(void *, void *, void *, s32);
 s32 func_01B06660(void *, void *);
 void func_01B07908(void);
@@ -151,13 +151,13 @@ s32 func_01B01758(void)
     func_01B09B10(&D_01B0AAA8, D_01B007D0);
     func_01B09B10(&D_01B0AB08, D_01B00D80);
     func_01B05A90(1);
-    t = func_01B06220(func_01B018F8);
+    t = effect_task_alloc(func_01B018F8);
     t->group = 1;
-    func_01B063E8(t);
+    effect_task_enqueue(t);
     func_01B0A020(base + 0x180000, 0x400);
-    t = func_01B06220(func_01B01A30);
+    t = effect_task_alloc(func_01B01A30);
     t->group = 2;
-    func_01B063E8(t);
+    effect_task_enqueue(t);
     return 0;
 }
 
@@ -186,7 +186,7 @@ void func_01B018F8(P8Task *a0)
     } else {
         w->w230C = 1;
         func_01B01D08();
-        func_01B062A0(a0);
+        effect_task_free(a0);
     }
 }
 

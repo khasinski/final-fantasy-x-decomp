@@ -61,7 +61,7 @@ extern void func_01B05760(void *);
 extern void func_01B019A8(void *, s32);
 extern void func_01B09E70(void *, s32, s32, float, float);
 extern void func_01B057B8(s32);
-extern void func_01B05F88(void *);
+extern void effect_task_free(void *);
 
 void func_01B030C0(void) {
     Ovl09631Work_09631 *w = D_01B0A1E0;
@@ -124,7 +124,7 @@ void func_01B03390(void) {
     Ovl09631Work_09631 *w = D_01B0A1E0;
 
     if (w->p3144 != 0) {
-        func_01B05F88(w->p3144);
+        effect_task_free(w->p3144);
         w->p3144 = 0;
     }
 }

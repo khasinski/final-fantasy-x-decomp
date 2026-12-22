@@ -115,12 +115,12 @@ extern OvlTblD00 g_tbl_0d00[];
 extern void func_01B02618(int);
 extern void func_01B051B0(P8PppMgr *, void *, void *, int);
 extern void func_01B08818(EffectScript *, EffectScriptWord *);
-extern P8Task *func_01B04F28(P8TaskFn);
-extern void func_01B050F0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B08E48(void *, int);
 extern void func_01B06610(void);
 extern int func_01B08838(EffectScript *);
-extern void func_01B04FA8(void *);
+extern void effect_task_free(void *);
 extern int func_01B05368(void *, void *);
 extern void func_01B05758(void *);
 extern AnimatedParticleSlot *func_01B08EE0(void);
@@ -160,13 +160,13 @@ int ovl_09717_1a20(void)
     ovl_09717_1c50();
     func_01B08818(&g_ovl_98d0, g_data_0f40);
     func_01B08818(&g_ovl_9930, g_data_0f90);
-    t = func_01B04F28(ovl_09717_1b60);
+    t = effect_task_alloc(ovl_09717_1b60);
     t->group = 1;
-    func_01B050F0(t);
+    effect_task_enqueue(t);
     func_01B08E48(p + 0x220000, 0x200);
-    t = func_01B04F28(ovl_09717_1be8);
+    t = effect_task_alloc(ovl_09717_1be8);
     t->group = 2;
-    func_01B050F0(t);
+    effect_task_enqueue(t);
     return 0;
 }
 
@@ -181,7 +181,7 @@ void ovl_09717_1b60(P8Task *a0)
     if (func_01B08838(&g_ovl_9930)) {
         w->w5EC4 = 1;
         ovl_09717_1c60();
-        func_01B04FA8(a0);
+        effect_task_free(a0);
     }
 }
 

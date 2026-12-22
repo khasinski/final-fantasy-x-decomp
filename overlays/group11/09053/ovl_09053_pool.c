@@ -4,11 +4,11 @@ extern P8Node D_01B07B28[1023];
 extern u16 D_01B0AB1C;
 extern u16 D_01B0AB1E;
 
-P8Node *func_01B04AF8(void);
-void func_01B04BA8(P8Node *node);
-P8Node *func_01B04BC0(P8List *list, void *val);
+P8Node *effect_list_node_alloc(void);
+void effect_list_node_free(P8Node *node);
+P8Node *effect_list_find(P8List *list, void *val);
 
-void func_01B046F8(void)
+void effect_list_pool_init(void)
 {
     int i;
     P8Node *p = D_01B07B28;
@@ -20,12 +20,12 @@ void func_01B046F8(void)
     D_01B0AB1C = 1023;
 }
 
-int func_01B04740(void)
+int effect_list_pool_free_count(void)
 {
     return D_01B0AB1C;
 }
 
-void func_01B04750(P8List *list)
+void effect_list_init(P8List *list)
 {
     list->links.iter.cur = 0;
     list->links.node.next = 0;
@@ -33,9 +33,9 @@ void func_01B04750(P8List *list)
     list->count = 0;
 }
 
-int func_01B04768(P8List *list, void *val)
+int effect_list_push_front(P8List *list, void *val)
 {
-    P8Node *node = func_01B04AF8();
+    P8Node *node = effect_list_node_alloc();
 
     if (node == 0) {
         return 0;
@@ -56,9 +56,9 @@ int func_01B04768(P8List *list, void *val)
     return 1;
 }
 
-int func_01B047E8(P8List *list, void *val)
+int effect_list_push_back(P8List *list, void *val)
 {
-    P8Node *node = func_01B04AF8();
+    P8Node *node = effect_list_node_alloc();
 
     if (node == 0) {
         return 0;
@@ -79,7 +79,7 @@ int func_01B047E8(P8List *list, void *val)
     return 1;
 }
 
-int func_01B04868(P8List *list)
+int effect_list_pop_front(P8List *list)
 {
     P8Node *node = list->links.node.prev;
 
@@ -95,12 +95,12 @@ int func_01B04868(P8List *list)
     if (list->links.iter.cur == node) {
         list->links.iter.cur = node->next;
     }
-    func_01B04BA8(node);
+    effect_list_node_free(node);
     list->count--;
     return 1;
 }
 
-int func_01B048D8(P8List *list)
+int effect_list_pop_back(P8List *list)
 {
     P8Node *node = list->links.node.next;
 
@@ -116,35 +116,35 @@ int func_01B048D8(P8List *list)
     if (list->links.iter.cur == node) {
         list->links.iter.cur = node->next;
     }
-    func_01B04BA8(node);
+    effect_list_node_free(node);
     list->count--;
     return 1;
 }
 
-int func_01B04948(P8List *list, void *val)
+int effect_list_remove(P8List *list, void *val)
 {
-    P8Node *node = func_01B04BC0(list, val);
+    P8Node *node = effect_list_find(list, val);
 
     if (node == 0) {
         return 0;
     }
     if (node == list->links.node.prev) {
-        return func_01B04868(list);
+        return effect_list_pop_front(list);
     }
     if (node == list->links.node.next) {
-        return func_01B048D8(list);
+        return effect_list_pop_back(list);
     }
     if (list->links.iter.cur == node) {
         list->links.iter.cur = node->next;
     }
     node->prev->next = node->next;
     node->next->prev = node->prev;
-    func_01B04BA8(node);
+    effect_list_node_free(node);
     list->count--;
     return 1;
 }
 
-void func_01B049E8(P8List *list)
+void effect_list_clear(P8List *list)
 {
     P8Node *node = list->links.node.prev;
     P8Node *next;
@@ -153,26 +153,26 @@ void func_01B049E8(P8List *list)
         return;
     }
     for (next = node->next; next != 0; node = next, next = next->next) {
-        func_01B04BA8(node);
+        effect_list_node_free(node);
     }
-    func_01B04750(list);
+    effect_list_init(list);
 }
 
-void func_01B04A58(P8List *list)
+void effect_list_iter_prev(P8List *list)
 {
     if (list->links.iter.cur != 0) {
         list->links.iter.cur = list->links.iter.cur->prev;
     }
 }
 
-void func_01B04A78(P8List *list)
+void effect_list_iter_next(P8List *list)
 {
     if (list->links.iter.cur != 0) {
         list->links.iter.cur = list->links.iter.cur->next;
     }
 }
 
-void *func_01B04A98(P8List *list)
+void *effect_list_front(P8List *list)
 {
     P8Node *node = list->links.node.prev;
 
@@ -182,7 +182,7 @@ void *func_01B04A98(P8List *list)
     return node->val;
 }
 
-void *func_01B04AB8(P8List *list)
+void *effect_list_back(P8List *list)
 {
     if (list->links.node.next == 0) {
         return 0;
@@ -190,7 +190,7 @@ void *func_01B04AB8(P8List *list)
     return list->links.node.next->val;
 }
 
-void *func_01B04AD8(P8List *list)
+void *effect_list_iter_get(P8List *list)
 {
     if (list->links.iter.cur == 0) {
         return 0;
@@ -198,7 +198,7 @@ void *func_01B04AD8(P8List *list)
     return list->links.iter.cur->val;
 }
 
-P8Node *func_01B04AF8(void)
+P8Node *effect_list_node_alloc(void)
 {
     int idx;
     P8Node *node;
@@ -215,13 +215,13 @@ P8Node *func_01B04AF8(void)
     return node;
 }
 
-void func_01B04BA8(P8Node *node)
+void effect_list_node_free(P8Node *node)
 {
     node->val = 0;
     D_01B0AB1C++;
 }
 
-P8Node *func_01B04BC0(P8List *list, void *val)
+P8Node *effect_list_find(P8List *list, void *val)
 {
     P8Node *node = list->links.node.prev;
 

@@ -75,9 +75,9 @@ extern void func_01B04F20(int, void *);
 extern void func_01B04F80(void *);
 extern int func_01B03518(int);
 extern void func_01B01848(int, void *, void *, void *, void *, void *, int);
-extern void func_01B05D10(void *);
-extern P8Task *func_01B05C90(P8TaskFn);
-extern void func_01B05E58(P8Task *);
+extern void effect_task_free(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B09988(void *, int, void *, int);
 extern void func_01B099B8(void *, int, void *, int);
 extern void func_01B06460(void *, void *);
@@ -178,7 +178,7 @@ void func_01B03030(P8Task *a0)
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
     if (s3 == 1) {
-        func_01B05D10(a0);
+        effect_task_free(a0);
         s4->p1440 = 0;
     }
 }
@@ -209,8 +209,8 @@ void func_01B03138(void)
         p++;
         i--;
     } while (i >= 0);
-    s0->p1440 = func_01B05C90(func_01B03030);
-    func_01B05E58(s0->p1440);
+    s0->p1440 = effect_task_alloc(func_01B03030);
+    effect_task_enqueue(s0->p1440);
 }
 
 void func_01B031D0(void)
@@ -235,7 +235,7 @@ void func_01B032C0(void)
 
     func_01B06460(D_01B09D38, &s0->slot0);
     if (s0->p1440 != 0) {
-        func_01B05D10(s0->p1440);
+        effect_task_free(s0->p1440);
         s0->p1440 = 0;
     }
 }

@@ -2,8 +2,8 @@
 
 #include "ovl_resident.h"
 extern void func_01B049A0(float *, float *, float *);
-extern P8Task *func_01B03910(P8TaskFn);
-extern void func_01B03AD8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_5778(P8Task *);
 
 void ovl_09304_56a8(ParticleProjectile *o, int mode, float speed)
@@ -26,7 +26,7 @@ void ovl_09304_56a8(ParticleProjectile *o, int mode, float speed)
         o->object.rot.v.y = ang[1];
     }
     o->speed = speed;
-    t = func_01B03910(fn_5778);
+    t = effect_task_alloc(fn_5778);
     t->arg.work = o;
-    func_01B03AD8(t);
+    effect_task_enqueue(t);
 }

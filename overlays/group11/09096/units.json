@@ -111,8 +111,8 @@
       "func_01B02DF0": "0x01B02DF0",
       "func_01B05338": "0x01B05338",
       "func_01B03740": "0x01B03740",
-      "func_01B04318": "0x01B04318",
-      "func_01B044E0": "0x01B044E0",
+      "effect_task_alloc": "0x01B04318",
+      "effect_task_enqueue": "0x01B044E0",
       "func_01B01668": "0x01B01668",
       "func_01B014E0": "0x01B014E0"
     },

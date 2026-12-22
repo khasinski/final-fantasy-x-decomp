@@ -10,7 +10,7 @@ extern struct Oef2Hdr g_ovl_res;
 
 extern void fn_ovl_0c30(BeamWork *);
 extern void fn_ovl_0f20(BeamWork *);
-extern void fn_ovl_3de0(P8Task *);
+extern void effect_task_free(P8Task *);
 extern float fn_ovl_4be0(float, float, float, float, float);
 extern void fn_ovl_56e8(AnimatedTrail *, void *, void *);
 
@@ -45,7 +45,7 @@ void ovl_09176_1180(P8Task *task)
         if (work->trail.steps > 0) {
             work->trail.steps /= 2;
         } else {
-            fn_ovl_3de0(task);
+            effect_task_free(task);
             return;
         }
     } else {

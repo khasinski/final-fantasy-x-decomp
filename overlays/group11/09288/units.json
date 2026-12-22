@@ -53,8 +53,8 @@
       "D_01C93CC0": "0x01C93CC0",
       "D_01D13CC0": "0x01D13CC0",
       "func_01B00E18": "0x01B00E18",
-      "func_01B03830": "0x01B03830",
-      "func_01B039F8": "0x01B039F8",
+      "effect_task_alloc": "0x01B03830",
+      "effect_task_enqueue": "0x01B039F8",
       "func_01B03AB8": "0x01B03AB8",
       "func_01B03B90": "0x01B03B90"
     }

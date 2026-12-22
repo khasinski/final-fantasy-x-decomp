@@ -18,8 +18,8 @@ extern P8PppMgr g_ovl_mgr;
 extern void fn_ovl_0ad0(u32);
 extern void fn_ovl_3668(void *, void *, void *, s32);
 extern void fn_ovl_6620(EffectScript *, EffectScriptWord *);
-extern s32 fn_ovl_33e0(void *);
-extern void fn_ovl_35a8(s32);
+extern s32 effect_task_alloc(void *);
+extern void effect_task_enqueue(s32);
 extern void fn_ovl_0960(void);
 
 s32 ovl_09413_0898(void)
@@ -36,6 +36,6 @@ s32 ovl_09413_0898(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     fn_ovl_3668(mgr, g_ovl_dat_0040, g_ovl_ptr_6930, 0x40000);
     fn_ovl_6620(&g_ovl_6890, g_ovl_dat_0388);
-    fn_ovl_35a8(fn_ovl_33e0((void *)fn_ovl_0960));
+    effect_task_enqueue(effect_task_alloc((void *)fn_ovl_0960));
     return 0;
 }

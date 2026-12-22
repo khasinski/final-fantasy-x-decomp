@@ -13,7 +13,7 @@ typedef struct {
 extern int g_5394;
 extern int g_5398;
 
-extern void fn_3458(void);
+extern void effect_task_free(void);
 extern void fn_1318(int, int, Vec4 *);
 extern AnimatedParticleSlot *fn_4b40(void);
 extern void fn_4438(ShapePlayer *, ShapeAnimation *);
@@ -25,7 +25,7 @@ void ovl_09109_07e8(void)
     int trigger;
 
     if (g_5328 & 0x8000) {
-        fn_3458();
+        effect_task_free();
         return;
     }
     g_5394++;

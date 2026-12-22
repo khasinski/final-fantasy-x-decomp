@@ -7,7 +7,7 @@ extern void fn_ovl_4988(float *, float *, P8SoundFollower *);
 extern void fn_ovl_34d0(void *, float *);
 extern void fn_ovl_1878(float *);
 extern int fn_ovl_3330(P8SoundSequence *);
-extern void fn_ovl_3870(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void ovl_09193_4f28(P8Task *t)
 {
@@ -35,6 +35,6 @@ void ovl_09193_4f28(P8Task *t)
     }
     if (fn_ovl_3330(&obj->sound) == 1 && (obj->sound.flags & 0x4000)) {
         obj->flags |= 0x8000;
-        fn_ovl_3870(t);
+        effect_task_free(t);
     }
 }

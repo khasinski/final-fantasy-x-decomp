@@ -50,8 +50,8 @@ void func_01B04738(void *, void *, void *);
 void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
 void func_01B04FB0(P8SoundFollower *, void *, void *, int);
 void func_01B029C8(int, P8Motion *, const P8MotCmd *);
-u8 *func_01B035A0(void *);
-void func_01B03768(void *);
+u8 *effect_task_alloc(void *);
+void effect_task_enqueue(void *);
 
 int func_01B00820(void)
 {
@@ -106,8 +106,8 @@ int func_01B00820(void)
     func_01B04FB0(&D_01B05790, &D_01B0B1B0, D_01B00398, 1);
     D_01B05790.target = -1;
     func_01B029C8(-1, &D_01B05128, D_01B003C8);
-    t = func_01B035A0(func_01B00AF8);
+    t = effect_task_alloc(func_01B00AF8);
     t[0x18] = 2;
-    func_01B03768(t);
+    effect_task_enqueue(t);
     return 0;
 }

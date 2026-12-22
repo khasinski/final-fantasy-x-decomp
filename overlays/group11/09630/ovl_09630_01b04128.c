@@ -2,7 +2,7 @@
 #include "p1_overlay.h"
 
 extern MeshEffect09630 *D_01B0C0B0;
-extern void func_01B073E8(void *);
+extern void effect_task_free(void *);
 extern void *func_01B04BF0(int);
 
 void func_01B04128(void)
@@ -11,7 +11,7 @@ void func_01B04128(void)
     void *h;
 
     if (s0->drawTask != 0) {
-        func_01B073E8(s0->drawTask);
+        effect_task_free(s0->drawTask);
         s0->drawTask = 0;
     }
     h = func_01B04BF0(-1);

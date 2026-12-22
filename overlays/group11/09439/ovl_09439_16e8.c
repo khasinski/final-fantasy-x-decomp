@@ -22,7 +22,7 @@ extern void D_01B05000(P8PObj *);
 
 int func_01B07940(EffectScript *);
 extern int func_01B03BC0(P8Motion *);
-void func_01B04760(P8Task *a0);
+void effect_task_free(P8Task *a0);
 int func_01B04B20(void *a0, void *a1);
 void func_01B02120(int a0, void *a1, int a2);
 float func_01B01FF8(int a0);
@@ -51,7 +51,7 @@ void func_01B016E8(P8Task *a0)
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B01848();
-            func_01B04760(a0);
+            effect_task_free(a0);
         }
     }
 }

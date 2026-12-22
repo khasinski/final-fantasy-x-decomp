@@ -16,8 +16,8 @@ extern int g_part_cur;
 extern int g_part_max;
 extern int g_part_unk;
 
-extern P8Task *fn_ovl_3850(P8TaskFn);
-extern void fn_ovl_3a18(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_5718(P8Task *);
 
 void *ovl_09286_55e8(OvlPoolPart_09286_55e8 *buf, int count)

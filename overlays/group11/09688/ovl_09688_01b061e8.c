@@ -49,7 +49,7 @@ void func_01B061E8(P8Task *arg0) {
             if (work->slot_idx >= work->num_slots) {
                 work->done = 1;
                 func_01B06678();
-                func_01B09968(arg0);
+                effect_task_free(arg0);
             } else {
                 work->state = 2;
             }

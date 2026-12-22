@@ -23,13 +23,13 @@ extern EffectScriptWord g_528[];
 extern void ovl_0f50(int);
 extern void ovl_3ae8(void *, void *, void *, int);
 extern void ovl_7150(EffectScript *, EffectScriptWord *);
-extern P8Task *ovl_3860(P8TaskFn);
-extern void ovl_3a28(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void ovl_7270(void *, int);
 extern void ovl_4f48(void);
 extern int ovl_7170(EffectScript *);
 extern void ovl_0c88(void);
-extern void ovl_38e0(void *);
+extern void effect_task_free(void *);
 extern int ovl_3ca0(void *, void *);
 extern void MsEffectTerminate(int);
 void ovl_09732_0b90(P8Task *task);
@@ -55,15 +55,15 @@ int ovl_09732_0a60(void)
     ovl_09732_0c78();
     ovl_7150(&g_7860, g_528);
 
-    task = ovl_3860(ovl_09732_0b90);
+    task = effect_task_alloc(ovl_09732_0b90);
     task->group = 1;
-    ovl_3a28(task);
+    effect_task_enqueue(task);
 
     ovl_7270(p + 0x160000, 0x200);
 
-    task = ovl_3860(ovl_09732_0c10);
+    task = effect_task_alloc(ovl_09732_0c10);
     task->group = 2;
-    ovl_3a28(task);
+    effect_task_enqueue(task);
     return 0;
 }
 
@@ -76,7 +76,7 @@ void ovl_09732_0b90(P8Task *task)
     if (ovl_7170(&g_7860) == 1) {
         w->done = 1;
         ovl_0c88();
-        ovl_38e0(task);
+        effect_task_free(task);
     }
 }
 

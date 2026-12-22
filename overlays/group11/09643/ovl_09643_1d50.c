@@ -19,8 +19,8 @@ void func_0029A878(void);
 void func_01B08BC0(void *a0, int a1);
 void **func_01B05AA0(void *a0, int a1);
 void func_01B01898(ModelTrail *trail, TrailRes *resource);
-P8Task *func_01B051B0(P8TaskFn);
-void func_01B05378(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 void func_01B01598(void *a0, int a1);
 void func_01B016D0(void);
 void func_01B05980(void *a0, void *a1);
@@ -95,8 +95,8 @@ void func_01B01E50(void)
     }
     ((FadeScene *)s3)->set.enabled = 1;
     if (((FadeScene *)s3)->set.updateTask == 0) {
-        P8Task *t = func_01B051B0(func_01B01D50);
-        func_01B05378(t);
+        P8Task *t = effect_task_alloc(func_01B01D50);
+        effect_task_enqueue(t);
         ((FadeScene *)s3)->set.updateTask = t;
     }
 }
@@ -136,9 +136,9 @@ void func_01B01FD8(P8Task *task)
 #define SHARED_S5 func_01B05980
 #define SHARED_S6 func_01B05510
 #define SHARED_S7 func_01B043E0
-#define SHARED_S8 func_01B051B0
+#define SHARED_S8 effect_task_alloc
 #define SHARED_S9 func_01B01FD8
-#define SHARED_S10 func_01B05378
+#define SHARED_S10 effect_task_enqueue
 #include "shared/func_01B02FA0_09212.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

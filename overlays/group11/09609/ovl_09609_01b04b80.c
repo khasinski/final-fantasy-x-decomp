@@ -29,6 +29,6 @@ void func_01B04B80(P8Task *task) {
         func_01B04A88(item, p280, blk->mode);
         func_01B0A388(&D_01B0DEB0, &item->moving);
         blk->completed++;
-        func_01B09C38(task);
+        effect_task_free(task);
     }
 }

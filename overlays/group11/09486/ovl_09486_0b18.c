@@ -36,8 +36,8 @@ extern void func_01B03368(void *, void *, void *);
 extern void func_01B02CA8(int, P8Motion *, const P8MotCmd *);
 extern void func_01B04710(P8Fade *, float, float, s32, s32);
 extern void func_01B030F0(s32);
-extern P8Task *func_01B03880(P8TaskFn);
-extern void func_01B03A48(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 s32 ovl_09486_0b18(void)
 {
@@ -115,6 +115,6 @@ s32 ovl_09486_0b18(void)
     func_01B04710(&fade[0], 1.0f, 1.5f, 8, 0);
     func_01B04710(&fade[1], 1.5f, 1.0f, 16, delay + 5);
     func_01B030F0(1);
-    func_01B03A48(func_01B03880(D_01B00E70));
+    effect_task_enqueue(effect_task_alloc(D_01B00E70));
     return 0;
 }

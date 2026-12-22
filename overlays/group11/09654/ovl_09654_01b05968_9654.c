@@ -5,8 +5,8 @@
 extern Scene9654 *g_state_2f0;
 extern void g_sym_7cd8(P8Task *);
 
-extern P8Task *g_fn_b330(P8TaskFn);
-extern void g_fn_b4f8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B05968(void)
 {
@@ -84,6 +84,6 @@ void func_01B05968(void)
         it->delay = 0x37;
     }
 
-    st->scene.reflectionTask = g_fn_b330(g_sym_7cd8);
-    g_fn_b4f8(st->scene.reflectionTask);
+    st->scene.reflectionTask = effect_task_alloc(g_sym_7cd8);
+    effect_task_enqueue(st->scene.reflectionTask);
 }

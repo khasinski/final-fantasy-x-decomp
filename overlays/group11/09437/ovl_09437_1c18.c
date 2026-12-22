@@ -12,7 +12,7 @@ extern P8Motion D_01B0A5D0;
 
 extern void func_01B01E58(void);
 extern int func_01B05568(P8Motion *);
-extern void func_01B06108(void *);
+extern void effect_task_free(void *);
 extern void func_01B07770(void);
 extern s32 func_01B09998(EffectScript *);
 
@@ -37,5 +37,5 @@ void func_01B01C18(void *a0)
     }
     *(s32 *)(s0 + 0x1F30) = 1;
     func_01B01E58();
-    func_01B06108(a0);
+    effect_task_free(a0);
 }

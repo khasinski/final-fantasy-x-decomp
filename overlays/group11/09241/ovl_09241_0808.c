@@ -23,8 +23,8 @@ void func_01B03620(P8PppMgr *sys, P8PObj *obj, s32 a2, s32 a3, float f0, s32 t0,
 void func_01B00D00(s32 a0, float *pos, s32 a2);
 float func_01B00BD8(s32 a0);
 void func_01B019C8(s32 a0, s32 a1);
-P8Task *func_01B032C0(P8TaskFn);
-void func_01B03488(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 
 s32 func_01B00808(void)
 {
@@ -48,6 +48,6 @@ s32 func_01B00808(void)
     ctx->trans.f[1] -= 0.5f;
     func_01B019C8(-1, 0);
 
-    func_01B03488(func_01B032C0(D_01B007B0));
+    effect_task_enqueue(effect_task_alloc(D_01B007B0));
     return 0;
 }

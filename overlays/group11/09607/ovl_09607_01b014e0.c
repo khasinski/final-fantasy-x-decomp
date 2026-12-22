@@ -14,7 +14,7 @@ extern int func_01B0A8A0(EffectScript *);
 extern int func_01B06470(P8Motion *);
 extern void func_01B08EA0(void);
 extern void func_01B020C8(void);
-extern void func_01B07010(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void func_01B014E0(P8Task *a0)
 {
@@ -32,6 +32,6 @@ void func_01B014E0(P8Task *a0)
     } else {
         s1->finished = 1;
         func_01B020C8();
-        func_01B07010(a0);
+        effect_task_free(a0);
     }
 }

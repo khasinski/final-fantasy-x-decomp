@@ -6,9 +6,9 @@ extern int MsSetChrPos(int, P8Point *);
 
 extern int func_01B00DF8(int);
 extern int func_01B02AE8(P8Motion *);
-extern P8Task *func_01B03608(P8TaskFn);
-extern void func_01B03688(P8Task *);
-extern void func_01B037D0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(P8Task *);
+extern void effect_task_enqueue(P8Task *);
 extern float func_01B044E0(float, float, float, float, float, float);
 
 void ovl_09355_4e78(P8Task *a0);
@@ -56,10 +56,10 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     a0->delay = 0;
     a0->flags = 0;
 
-    t = func_01B03608(ovl_09355_4e78);
+    t = effect_task_alloc(ovl_09355_4e78);
     t->group = 1;
     t->arg.work = a0;
-    func_01B037D0(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09355_4e78(P8Task *a0)
@@ -104,6 +104,6 @@ void ovl_09355_4e78(P8Task *a0)
     r = func_01B02AE8(&s0->motion);
     if (s0->remaining <= 0 && r == 1) {
         s0->flags |= P8_PATH_COMPLETE;
-        func_01B03688(a0);
+        effect_task_free(a0);
     }
 }

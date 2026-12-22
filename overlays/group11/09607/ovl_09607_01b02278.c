@@ -8,7 +8,7 @@ extern ParticleScene9607 *D_01B0BC98;
 
 float op_random(float a0);
 
-void func_01B07010(P8Task *task);
+void effect_task_free(P8Task *task);
 void func_01B072F0(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
 void func_01B07760(void *a0, void *a1);
 ShapeAnimation **func_01B07880(void *a0, int a1);
@@ -92,6 +92,6 @@ void func_01B02338(P8Task *task)
         }
     }
     if (done == 1) {
-        func_01B07010(task);
+        effect_task_free(task);
     }
 }

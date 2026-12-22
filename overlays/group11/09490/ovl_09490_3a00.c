@@ -52,15 +52,15 @@ s32 func_01B03A38(void) {
     func_01B03D78();
     func_01B06860(1);
 
-    task = func_01B07000(func_01B03B50);
+    task = effect_task_alloc(func_01B03B50);
     task->group = 1;
-    func_01B071C8(task);
+    effect_task_enqueue(task);
 
     func_01B0AC80((AnimatedParticleSlot *)(base + 0x1C8000), 0x200);
 
-    task = func_01B07000(func_01B03C58);
+    task = effect_task_alloc(func_01B03C58);
     task->group = 2;
-    func_01B071C8(task);
+    effect_task_enqueue(task);
     return 0;
 }
 
@@ -81,7 +81,7 @@ void func_01B03B50(P8Task *task) {
             if (work->sequenceIndex > 0) {
                 work->sequenceDone = 1;
                 func_01B03DD8();
-                func_01B07080(task);
+                effect_task_free(task);
             } else {
                 work->sequenceState = 0;
             }

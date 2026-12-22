@@ -17,7 +17,7 @@ extern void func_01B016D0(int, MotionVector *);
 extern s32 func_01B02098(int, int);
 extern void func_01B02900(s32, int);
 extern int func_01B03040(P8Motion *);
-extern void func_01B03BE0(P8Task *);
+extern void effect_task_free(P8Task *);
 extern int func_01B03FA0(void *, void *);
 
 void ovl_09342_10d0(int a0);
@@ -75,7 +75,7 @@ void ovl_09342_0fb0(P8Task *a0)
     if (e->motion.done == 1) {
         e->done = 1;
         func_01B02098(e->target, e->savedState);
-        func_01B03BE0(a0);
+        effect_task_free(a0);
     }
 }
 

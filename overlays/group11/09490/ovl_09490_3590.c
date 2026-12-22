@@ -51,7 +51,7 @@ void func_01B03590(P8Task *arg0) {
         sub->trans.f[1] -= 0.5f;
         func_01B07828(&D_01B0B2D0, &item->moving);
         blk->completed++;
-        func_01B07080(arg0);
+        effect_task_free(arg0);
     }
 }
 
@@ -121,9 +121,9 @@ void func_01B03758(void) {
             MMI_COPY_VEC_A3(c0, item->angles);
         }
         item->target = i;
-        task = func_01B07000(func_01B03590);
+        task = effect_task_alloc(func_01B03590);
         task->arg.work = item;
-        func_01B071C8(task);
+        effect_task_enqueue(task);
     }
 
     blk->completed = 0;

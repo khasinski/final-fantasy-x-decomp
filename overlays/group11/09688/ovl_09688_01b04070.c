@@ -28,7 +28,7 @@ void func_01B04070(P8Task *a0)
             trail->steps--;
             COPY_VEC(v40, sub->position);
         } else {
-            func_01B09968(a0);
+            effect_task_free(a0);
             return;
         }
     } else {
@@ -65,7 +65,7 @@ void func_01B041D0(void)
     }
     if (sub->mode != 1) {
         sub->remaining = 0x71;
-        func_01B09AB0(func_01B098E8(func_01B04070));
+        effect_task_enqueue(effect_task_alloc(func_01B04070));
     }
 }
 

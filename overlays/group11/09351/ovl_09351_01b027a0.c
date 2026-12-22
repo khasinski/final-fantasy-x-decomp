@@ -15,7 +15,7 @@ extern void func_01B08F88(void *a0, void *a1);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **func_01B090A8(void *a0, s32 a1);
 extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
-extern void func_01B08838(P8Task *a0);
+extern void effect_task_free(P8Task *a0);
 
 void func_01B027A0(void)
 {
@@ -85,6 +85,6 @@ void func_01B02860(P8Task *a0)
     }
 
     if (done == 1) {
-        func_01B08838(a0);
+        effect_task_free(a0);
     }
 }

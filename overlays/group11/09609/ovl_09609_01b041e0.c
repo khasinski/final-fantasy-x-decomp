@@ -24,7 +24,7 @@ void func_01B041E0(P8Task *task) {
             sub->steps--;
             MMI_COPY_VEC_A3(pos, blk->lastPosition);
         } else {
-            func_01B09C38(task);
+            effect_task_free(task);
             return;
         }
     } else {

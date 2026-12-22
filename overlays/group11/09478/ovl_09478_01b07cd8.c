@@ -19,7 +19,7 @@ extern void *func_01B08B20(int idx);
 extern void *func_01B08BB8(int idx);
 extern void func_01B09798(int idx, int a1);
 extern void func_01B0A0D0(void *p, int a1);
-extern void func_01B0B3B0(P8Task *arg0);
+extern void effect_task_free(P8Task *arg0);
 extern void func_01B0C5E8(float m[4][4], float *rot);
 
 
@@ -88,7 +88,7 @@ void func_01B07CD8(P8Task *arg0) {
                             func_01B09798(i, -1);
                         }
                         work->scene.reflectionTask = 0;
-                        func_01B0B3B0(arg0);
+                        effect_task_free(arg0);
                         return;
                     }
                 }

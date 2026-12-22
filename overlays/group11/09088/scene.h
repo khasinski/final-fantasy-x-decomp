@@ -83,7 +83,7 @@ int func_01B00890(void);
 int func_01B008D8(int);
 void func_01B01A68(void);
 void func_01B01A90(void);
-void func_01B025D0(void);
+void effect_list_pool_init(void);
 int func_01B008B0(void);
 int func_01B00958(void);
 void func_01B00A30(int effect);
@@ -149,10 +149,10 @@ typedef struct SceneParticle {
 extern ParticleManager *g_PppCurrentHeapMgr;
 void func_01B01FE0(ParticleManager *, void *, void *, int);
 SceneParticle *func_01B020B8(ParticleManager *, SceneParticle *, int, int, int, int, float);
-void func_01B02628(ParticleList *);
-int func_01B026C0(ParticleList *, void *);
-int func_01B02820(ParticleList *, void *);
-void func_01B02950(ParticleList *);
-void *func_01B029B0(ParticleList *);
+void effect_list_init(ParticleList *);
+int effect_list_push_back(ParticleList *, void *);
+int effect_list_remove(ParticleList *, void *);
+void effect_list_iter_next(ParticleList *);
+void *effect_list_iter_get(ParticleList *);
 
 #endif

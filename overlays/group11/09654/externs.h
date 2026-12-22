@@ -8,7 +8,7 @@ extern float g_fn_4a18(void);
 extern void g_fn_6aa0(int, int, void *);
 extern void g_fn_7c70(void *, void *);
 extern void *g_fn_8bb8(int);
-extern void g_fn_8be0(void *);
+extern void effect_task_free(void *);
 extern float g_fn_8c48(int);
 extern void g_fn_8d70(int, void *, int);
 extern int g_fn_8ec0(void *, void *, int, int, int, int, float);

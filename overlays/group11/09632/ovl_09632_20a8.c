@@ -51,8 +51,8 @@ extern void yiSetBackColor(void *);
 extern void func_01B03C80(int, void *);
 extern void func_01B04200(int, void *, void *);
 extern void func_01B04828(void *);
-extern P8Task *func_01B04FD0(P8TaskFn);
-extern void func_01B05198(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int func_01B05330(void *, void *, int, int, int, int, float);
 extern void func_01B057A0(void *, void *);
 extern void func_01B06168(float *, float *, float *);
@@ -126,9 +126,9 @@ void func_01B02320(void)
     P8Task *t;
 
     s->wE14 = 1;
-    t = func_01B04FD0(func_01B02230);
+    t = effect_task_alloc(func_01B02230);
     t->group = 1;
-    func_01B05198(t);
+    effect_task_enqueue(t);
     s->taskE00 = t;
 }
 
@@ -137,7 +137,7 @@ void func_01B02380(void)
     Ovl09632State_20a8 *s = D_01B096A0;
 
     if (s->taskE00 != 0) {
-        func_01B05050(s->taskE00);
+        effect_task_free(s->taskE00);
         s->taskE00 = 0;
     }
 }

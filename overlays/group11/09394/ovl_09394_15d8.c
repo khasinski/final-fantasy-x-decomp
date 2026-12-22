@@ -34,14 +34,14 @@ extern void func_01B04EC0(void *, void *, void *, int);
 extern void func_01B018A8(void);
 extern void func_01B08528(EffectScript *, EffectScriptWord *);
 extern void func_01B044A8(int);
-extern P8Task *func_01B04C38(P8TaskFn);
-extern void func_01B04E00(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B090F8(void *);
 extern void func_01B08B60(void *, int);
 extern void func_01B06320(void);
 extern int func_01B08548(EffectScript *);
 extern int func_01B04118(P8Motion *);
-extern void func_01B04CB8(void *);
+extern void effect_task_free(void *);
 extern int func_01B05078(void *, void *);
 extern void MsEffectTerminate(int);
 extern void func_01B03628(int);
@@ -73,16 +73,16 @@ int func_01B015D8(void)
     func_01B08528(&D_01B09728, D_01B006C0);
     func_01B044A8(1);
 
-    task = func_01B04C38(func_01B01710);
+    task = effect_task_alloc(func_01B01710);
     task->group = 1;
-    func_01B04E00(task);
+    effect_task_enqueue(task);
 
     func_01B090F8(D_01B097A8->subC30);
     func_01B08B60(s1 + 0x1D0000, 0x800);
 
-    task = func_01B04C38(func_01B017B0);
+    task = effect_task_alloc(func_01B017B0);
     task->group = 2;
-    func_01B04E00(task);
+    effect_task_enqueue(task);
 
     return 0;
 }
@@ -100,7 +100,7 @@ void func_01B01710(P8Task *a0)
     if (s0 == 1 && v1 == 1) {
         s1->wEBC = 1;
         func_01B01880();
-        func_01B04CB8(a0);
+        effect_task_free(a0);
     }
 }
 

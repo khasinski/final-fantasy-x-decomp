@@ -13,7 +13,7 @@ extern void D_01B03EA8(ParticleImpactModel *);
 extern void func_01B08B18(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern void func_01B0C1C8(ParticleImpactModel *a0, s32 a1, float f0);
 extern void func_01B08F88(void *a0, void *a1);
-extern void func_01B08838(P8Task *a0);
+extern void effect_task_free(P8Task *a0);
 extern void func_01B06698(s32 a0, s32 a1, s32 a2, float *a3);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **func_01B090A8(void *a0, s32 a1);
@@ -94,7 +94,7 @@ void func_01B042A0(P8Task *a0)
     }
     a0->arg.half[1]--;
     if (a0->arg.half[1] <= 0) {
-        func_01B08838(a0);
+        effect_task_free(a0);
         return;
     }
 

@@ -8,7 +8,7 @@ extern ParticleScene9607 *D_01B0BC98;
 
 float func_01B04E20(int a0);
 void func_01B04E70(int a0, int a1, int a2, float *a3);
-void func_01B07010(P8Task *a0);
+void effect_task_free(P8Task *a0);
 ShapeAnimation **func_01B07880(void *a0, int a1);
 void func_01B086B8(ShapePlayer *, ShapeAnimation *);
 AnimatedParticleSlot *func_01B0B1C8(void);
@@ -76,7 +76,7 @@ void func_01B02CE0(P8Task *a0)
     }
     a0->arg.half[1]--;
     if (a0->arg.half[1] <= 0) {
-        func_01B07010(a0);
+        effect_task_free(a0);
         return;
     }
 

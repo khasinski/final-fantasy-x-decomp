@@ -50,7 +50,7 @@ void func_01B01648(P8Task *a0)
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B01828();
-            func_01B04D88(a0);
+            effect_task_free(a0);
         }
     }
 }

@@ -21,7 +21,7 @@ extern void D_01B06750(P8PObj *);
 void func_01B07538(void);
 int func_01B09760(EffectScript *);
 extern int func_01B05330(P8Motion *);
-void func_01B05ED0(void *a0);
+void effect_task_free(void *a0);
 int func_01B06290(void *a0, void *a1);
 void func_01B03890(int a0, void *a1, int a2);
 float func_01B03768(int a0);
@@ -55,7 +55,7 @@ void func_01B01868(void *a0)
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B019D8();
-            func_01B05ED0(a0);
+            effect_task_free(a0);
         }
     }
 }
@@ -293,7 +293,7 @@ void func_01B01FF0(PathTask *arg)
         MMI_COPY_VEC_A3(path->moving.trans.f, pos);
     } else {
         if (path->intensity < 2) {
-            func_01B05ED0(arg);
+            effect_task_free(arg);
             return;
         }
         path->intensity -= 2;
@@ -330,7 +330,7 @@ void func_01B01FF0(PathTask *arg)
             MMI_COPY_VEC_A3(dst, pos);
         }
         if (path->spline.mode != 2) {
-            func_01B05ED0(arg);
+            effect_task_free(arg);
         } else {
             path->spline.frames = -1;
         }

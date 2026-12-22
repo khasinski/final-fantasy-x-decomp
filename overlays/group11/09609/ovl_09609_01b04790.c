@@ -41,9 +41,9 @@ void func_01B04790(void) {
         MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->unk51C = i;
         item->target = id;
-        task = func_01B09BB8(&D_01B04570);
+        task = effect_task_alloc(&D_01B04570);
         task->arg.work = item;
-        func_01B09D80(task);
+        effect_task_enqueue(task);
     }
     blk->count = n;
     blk->completed = 0;

@@ -23,8 +23,8 @@ extern void func_01B03178(s32, void *);
 extern void func_01B03E98(s32, void *);
 extern s32 func_01B03600(s32);
 extern float func_01B02F50(s32);
-extern u8 *func_01B051E8(void *);
-extern void func_01B053B0(void *);
+extern u8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 extern void func_01B02258(void);
 struct Chr;
 
@@ -152,9 +152,9 @@ void func_01B024C8(void) {
         }
     }
 
-    task = func_01B051E8((void *)func_01B02258);
+    task = effect_task_alloc((void *)func_01B02258);
     task[0x18] = 1;
-    func_01B053B0(task);
+    effect_task_enqueue(task);
     func_01B09048(s + 0x11E0, 30, 50, 0.5f, 1.0f);
     *(float *)(s + 0x11E0) = 0.6f;
     op_et_weapon_afterimage_fade(*(s32 *)(s + 0x54BC));

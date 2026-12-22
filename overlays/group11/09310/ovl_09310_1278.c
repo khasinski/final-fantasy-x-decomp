@@ -45,8 +45,8 @@ extern float func_01B02250(int);
 extern void func_01B035E8(int, void *);
 extern void func_01B03D60(int, P8Motion *, const P8MotCmd *);
 extern void func_01B04420(void *, void *, void *);
-extern P8Task *func_01B04938(P8TaskFn);
-extern void func_01B04B00(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B04BC0(void *, void *, void *, int);
 extern void func_01B04C98(void *, void *, int, int, int, void *, float);
 extern void func_01B05238(void);
@@ -136,12 +136,12 @@ int func_01B01278(void)
     func_01B04420(D_01B07110, &D_01B0CBD0, D_01B004A0);
     func_01B03D60(-1, &D_01B06C48, D_01B004B8);
 
-    t = func_01B04938(func_01B01710);
+    t = effect_task_alloc(func_01B01710);
     t->group = 1;
-    func_01B04B00(t);
+    effect_task_enqueue(t);
 
-    t = func_01B04938(func_01B01B00);
-    func_01B04B00(t);
+    t = effect_task_alloc(func_01B01B00);
+    effect_task_enqueue(t);
 
     func_01B066D0(base + 0x1A0000, 0x100);
     {
@@ -154,9 +154,9 @@ int func_01B01278(void)
         func_01B06B28(p, 0x50);
     }
 
-    t = func_01B04938(func_01B01740);
+    t = effect_task_alloc(func_01B01740);
     t->group = 2;
-    func_01B04B00(t);
+    effect_task_enqueue(t);
 
     D_01B0715C = 0x9B;
     D_01B07160 = 0x46;

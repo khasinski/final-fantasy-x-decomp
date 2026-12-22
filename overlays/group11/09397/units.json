@@ -32,9 +32,9 @@
       "func_01B047C0": "0x01B047C0",
       "func_01B05170": "0x01B05170",
       "func_01B05500": "0x01B05500",
-      "func_01B05C90": "0x01B05C90",
-      "func_01B05D10": "0x01B05D10",
-      "func_01B05E58": "0x01B05E58",
+      "effect_task_alloc": "0x01B05C90",
+      "effect_task_free": "0x01B05D10",
+      "effect_task_enqueue": "0x01B05E58",
       "func_01B05F18": "0x01B05F18",
       "func_01B060D0": "0x01B060D0",
       "func_01B08ED0": "0x01B08ED0",
@@ -59,8 +59,8 @@
       "D_01B09D38": "0x01B09D38",
       "D_01B09E00": "0x01B09E00",
       "func_01B02788": "0x01B02788",
-      "func_01B05C90": "0x01B05C90",
-      "func_01B05E58": "0x01B05E58",
+      "effect_task_alloc": "0x01B05C90",
+      "effect_task_enqueue": "0x01B05E58",
       "func_01B05FF0": "0x01B05FF0",
       "func_01B08FF0": "0x01B08FF0",
       "func_01B09440": "0x01B09440",
@@ -86,7 +86,7 @@
       "D_01B09E00": "0x01B09E00",
       "D_01B09E08": "0x01B09E08",
       "func_01B03518": "0x01B03518",
-      "func_01B05D10": "0x01B05D10"
+      "effect_task_free": "0x01B05D10"
     }
   },
   {
@@ -101,8 +101,8 @@
     "syms": {
       "D_01B09E00": "0x01B09E00",
       "func_01B02C30": "0x01B02C30",
-      "func_01B05C90": "0x01B05C90",
-      "func_01B05E58": "0x01B05E58"
+      "effect_task_alloc": "0x01B05C90",
+      "effect_task_enqueue": "0x01B05E58"
     }
   },
   {
@@ -124,9 +124,9 @@
       "func_01B03C20": "0x01B03C20",
       "func_01B04F20": "0x01B04F20",
       "func_01B04F80": "0x01B04F80",
-      "func_01B05C90": "0x01B05C90",
-      "func_01B05D10": "0x01B05D10",
-      "func_01B05E58": "0x01B05E58",
+      "effect_task_alloc": "0x01B05C90",
+      "effect_task_free": "0x01B05D10",
+      "effect_task_enqueue": "0x01B05E58",
       "func_01B05FF0": "0x01B05FF0",
       "func_01B06460": "0x01B06460",
       "func_01B06AD8": "0x01B06AD8",
@@ -155,7 +155,7 @@
       "func_01B03C20": "0x01B03C20",
       "func_01B00E90": "0x01B00E90",
       "func_01B00D90": "0x01B00D90",
-      "func_01B05D10": "0x01B05D10"
+      "effect_task_free": "0x01B05D10"
     }
   },
   {

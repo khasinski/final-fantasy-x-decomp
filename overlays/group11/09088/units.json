@@ -163,9 +163,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B007EC",
     "text_start": "0x01B00730"
@@ -197,9 +197,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B008E0",
     "text_start": "0x01B00890"
@@ -230,9 +230,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B00C3C",
     "text_start": "0x01B00BA8"
@@ -264,9 +264,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B00F6C",
     "text_start": "0x01B00F20"
@@ -297,9 +297,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B011F4",
     "text_start": "0x01B011D0"
@@ -331,9 +331,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B01264",
     "text_start": "0x01B01228"
@@ -365,9 +365,9 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B01AB8",
     "text_start": "0x01B01A08"
@@ -399,9 +399,9 @@
       "func_01B01AD8": "0x01B01AD8",
       "func_01B01B08": "0x01B01B08",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B01B20",
     "text_start": "0x01B01AD8"
@@ -431,10 +431,10 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01C98": "0x01B01C98",
-      "func_01B01CA8": "0x01B01CA8",
-      "func_01B025D0": "0x01B025D0"
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_pool_free_count": "0x01B01C98",
+      "effect_task_run_group": "0x01B01CA8",
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B01CA4",
     "text_start": "0x01B01C98"
@@ -464,15 +464,15 @@
       "func_01B01A90": "0x01B01A90",
       "func_01B01AB8": "0x01B01AB8",
       "func_01B01BF0": "0x01B01BF0",
-      "func_01B01C28": "0x01B01C28",
-      "func_01B01CA8": "0x01B01CA8",
+      "effect_task_pool_init": "0x01B01C28",
+      "effect_task_run_group": "0x01B01CA8",
       "func_01B02570": "0x01B02570",
       "func_01B02580": "0x01B02580",
       "func_01B02590": "0x01B02590",
       "func_01B025A0": "0x01B025A0",
       "func_01B025B0": "0x01B025B0",
       "func_01B025C0": "0x01B025C0",
-      "func_01B025D0": "0x01B025D0"
+      "effect_list_pool_init": "0x01B025D0"
     },
     "text_end": "0x01B025CC",
     "text_start": "0x01B02570"
@@ -573,7 +573,7 @@
     "functions": 1,
     "discovered_code_bytes": 88,
     "syms": {
-      "func_01B02628": "0x01B02628"
+      "effect_list_init": "0x01B02628"
     }
   },
   {
@@ -606,8 +606,8 @@
       "D_01B07A10": "0x01B07A10",
       "D_01B6F3C0": "0x01B6F3C0",
       "func_01B00CF0": "0x01B00CF0",
-      "func_01B01D58": "0x01B01D58",
-      "func_01B01F20": "0x01B01F20",
+      "effect_task_alloc": "0x01B01D58",
+      "effect_task_enqueue": "0x01B01F20",
       "func_01B01FE0": "0x01B01FE0",
       "func_01B020B8": "0x01B020B8"
     }
@@ -657,7 +657,7 @@
     "discovered_code_bytes": 96,
     "syms": {
       "D_006A3924": "0x006A3924",
-      "func_01B02820": "0x01B02820"
+      "effect_list_remove": "0x01B02820"
     },
     "cflags": [
       "-O2"
@@ -715,10 +715,10 @@
       "func_01B017F8": "0x01B017F8",
       "func_01B01B20": "0x01B01B20",
       "func_01B02038": "0x01B02038",
-      "func_01B026C0": "0x01B026C0",
-      "func_01B02820": "0x01B02820",
-      "func_01B02950": "0x01B02950",
-      "func_01B029B0": "0x01B029B0"
+      "effect_list_push_back": "0x01B026C0",
+      "effect_list_remove": "0x01B02820",
+      "effect_list_iter_next": "0x01B02950",
+      "effect_list_iter_get": "0x01B029B0"
     },
     "cflags": [
       "-O2"

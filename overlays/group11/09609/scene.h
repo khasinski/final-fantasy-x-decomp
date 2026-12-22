@@ -31,9 +31,9 @@ typedef struct {
 
 extern FlightScene *D_01B0DF78;
 extern P8PppMgr D_01B0DEB0;
-extern P8Task *func_01B09BB8(P8TaskFn);
-extern void func_01B09C38(P8Task *);
-extern void func_01B09D80(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(P8Task *);
+extern void effect_task_enqueue(P8Task *);
 extern P8PObj *func_01B09F18(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern int func_01B0A388(P8PppMgr *, P8PObj *);
 

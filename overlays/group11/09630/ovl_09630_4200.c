@@ -11,8 +11,8 @@ extern void func_01B06478(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
 extern void func_01B07B38(void *, void *);
-extern P8Task *func_01B07368(P8TaskFn);
-extern void func_01B07530(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B04200(P8Task *task) {
     float m0[16];
@@ -101,7 +101,7 @@ void func_01B04380(void) {
         s1->restorePose = 0;
     }
 
-    s0 = func_01B07368(func_01B04200);
-    func_01B07530(s0);
+    s0 = effect_task_alloc(func_01B04200);
+    effect_task_enqueue(s0);
     s1->meshTask = s0;
 }

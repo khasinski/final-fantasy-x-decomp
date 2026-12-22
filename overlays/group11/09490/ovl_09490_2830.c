@@ -146,7 +146,7 @@ void func_01B02970(P8Task *arg0) {
 
     if (obj->remaining <= 0) {
         sub->completed++;
-        func_01B07080(arg0);
+        effect_task_free(arg0);
     }
 }
 

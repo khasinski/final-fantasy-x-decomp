@@ -29,9 +29,9 @@ extern u16 g_bc80_free;
 extern u16 g_bc80_used;
 
 extern void fn_00267530(ObjBB60 *);
-extern void fn_01b0bed0(ListBB60 *, ObjBB60 *);
-extern ObjBB60 *fn_01b0c060(ListBB60 *);
-extern void fn_01b0c000(ListBB60 *);
+extern void effect_list_remove(ListBB60 *, ObjBB60 *);
+extern ObjBB60 *effect_list_iter_get(ListBB60 *);
+extern void effect_list_iter_next(ListBB60 *);
 extern void fn_01b0a0d0(s32, s32);
 
 s32 ovl_09478_01b0bb60(ObjBB60 *a0) {
@@ -40,14 +40,14 @@ s32 ovl_09478_01b0bb60(ObjBB60 *a0) {
     ObjBB60 *s0;
 
     s1->f08 = s1->f00;
-    while ((s0 = fn_01b0c060(s1)) != 0) {
+    while ((s0 = effect_list_iter_get(s1)) != 0) {
         g_PppCurrentHeapMgr = a0;
         fn_00267530(s0);
         cnt++;
         s0->f124 &= 0x7FFF;
-        fn_01b0bed0(s1, s0);
-        if (s0 == fn_01b0c060(s1)) {
-            fn_01b0c000(s1);
+        effect_list_remove(s1, s0);
+        if (s0 == effect_list_iter_get(s1)) {
+            effect_list_iter_next(s1);
         }
     }
     return cnt;
@@ -81,7 +81,7 @@ void ovl_09478_01b0bc70(ObjBB60 *a0) {
     fn_01b0a0d0(a0->f120, 2);
 }
 
-void ovl_09478_01b0bc80(void) {
+void effect_list_pool_init(void) {
     PoolNodeBC80 *p = g_pool_bc80;
     s32 i;
     for (i = 0; i < 1023; i++) {
@@ -92,11 +92,11 @@ void ovl_09478_01b0bc80(void) {
     g_bc80_free = 1023;
 }
 
-u16 ovl_09478_01b0bcc8(void) {
+u16 effect_list_pool_free_count(void) {
     return g_bc80_free;
 }
 
-void ovl_09478_01b0bcd8(u32 *a0) {
+void effect_list_init(u32 *a0) {
     a0[2] = 0;
     a0[1] = 0;
     a0[0] = 0;

@@ -118,7 +118,7 @@ void func_01B01D28(void *a0)
 
     op_chara_hsv(func_01B020D8(-1), D_01B07ED8, s0, s2, s1, 0);
     if (s3->w5C8 <= 0) {
-        func_01B048D0(a0);
+        effect_task_free(a0);
     }
 }
 

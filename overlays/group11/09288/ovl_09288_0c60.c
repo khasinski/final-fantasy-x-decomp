@@ -22,8 +22,8 @@ extern u8 D_01D13CC0[];
 
 extern void func_01B03AB8(void *, void *, void *, s32);
 extern void func_01B03B90(void *, void *, s32, s32, s32, void *, float);
-extern P8Task *func_01B03830(P8TaskFn);
-extern void func_01B039F8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 s32 func_01B00C60(void)
 {
@@ -53,6 +53,6 @@ s32 func_01B00C60(void)
     sub->trans.f[1] = -159.3f;
     sub->rot.v.y = -1.5707963705062866f;
 
-    func_01B039F8(func_01B03830(func_01B00E18));
+    effect_task_enqueue(effect_task_alloc(func_01B00E18));
     return 0;
 }

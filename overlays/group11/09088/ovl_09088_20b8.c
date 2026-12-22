@@ -30,7 +30,7 @@ SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx,
     obj->angles[0] = obj->angles[1] = obj->angles[2] = obj->angles[3] = 0;
     _pppStartPart((Slot80 *)obj, 0x1000, mgr->cfg->parts[idx], 1);
     func_01B02038(obj, a3, t0, t1);
-    func_01B026C0(&mgr->list, obj);
+    effect_list_push_back(&mgr->list, obj);
     return obj;
 }
 
@@ -54,7 +54,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
     m40p = m40;
     sceVu0UnitMatrix(m40p);
 
-    while ((e = func_01B029B0(list)) != 0) {
+    while ((e = effect_list_iter_get(list)) != 0) {
         if (e->flags & 0x8000) {
             if (!(e->flags & 1)) {
                 if (e->delay == 0) {
@@ -101,7 +101,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                         g_PppCurrentHeapMgr = mgr;
                         _pppAllFreePObject(slot);
                         e->flags &= 0x7FFF;
-                        func_01B02820(list, e);
+                        effect_list_remove(list, e);
                     } else if (e->partCallbacks != 0) {
                         pppCallObjectCallbacks(slot, e->partCallbacks, 0);
                     }
@@ -117,8 +117,8 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
             }
             cnt++;
         }
-        if (e == func_01B029B0(list)) {
-            func_01B02950(list);
+        if (e == effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
 

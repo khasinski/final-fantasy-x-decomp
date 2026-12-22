@@ -6,7 +6,7 @@
 #define SCALE_MATRIX func_01B082A0
 #define ALLOC_SLOT func_01B0B1C8
 #define PLAY_SHAPE func_01B086B8
-#define END_TASK func_01B07010
+#define END_TASK effect_task_free
 #define EMIT_SLOTS func_01B03168
 #define ANIMATION_ID 9
 #include "../../emit_timed_slots.inc.c"

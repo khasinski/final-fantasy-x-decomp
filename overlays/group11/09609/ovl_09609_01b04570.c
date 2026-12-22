@@ -38,7 +38,7 @@ void func_01B04570(P8Task *task) {
             mode = blk->mode;
             if (mode != 0) {
                 blk->completed++;
-                func_01B09C38(task);
+                effect_task_free(task);
                 return;
             }
             item->remaining--;
@@ -46,7 +46,7 @@ void func_01B04570(P8Task *task) {
     } else {
         if (sub->steps <= 0) {
             blk->completed++;
-            func_01B09C38(task);
+            effect_task_free(task);
             return;
         }
         sub->steps--;

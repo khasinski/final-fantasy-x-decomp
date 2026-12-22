@@ -97,9 +97,9 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e->remaining = 30;
     e->unk3C4 = 0;
     {
-        P8Task *t = func_01B042D0(D_01B01090);
+        P8Task *t = effect_task_alloc(D_01B01090);
         t->arg.value = w->pending;
-        func_01B04498(t);
+        effect_task_enqueue(t);
     }
 
     w->spawnDelay = (func_002EFD78() % 6) + 1;
@@ -129,6 +129,6 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;
         v[2] = 0.7f;
-        func_01B04350(arg0);
+        effect_task_free(arg0);
     }
 }

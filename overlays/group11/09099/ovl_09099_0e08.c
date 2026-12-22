@@ -30,10 +30,10 @@ extern int ovl_1a28(int);
 extern float ovl_1488(int);
 extern void ovl_2f98(int, P8Motion *, const P8MotCmd *);
 extern void ovl_5580(void *, void *, void *, int);
-extern OvlTask9099 *ovl_3b70(void (*)(void *));
-extern void ovl_3d38(OvlTask9099 *);
+extern OvlTask9099 *effect_task_alloc(void (*)(void *));
+extern void effect_task_enqueue(OvlTask9099 *);
 extern void ovl_2910(int, int);
-extern void ovl_3bf0(void *);
+extern void effect_task_free(void *);
 extern void ovl_2790(int, int, float);
 extern float ovl_4ab0(float, void *, int, int);
 extern float ovl_4fd8(float, void *, int, int);
@@ -98,9 +98,9 @@ void ovl_09099_0e08(void)
     ovl_5580(&g_58a0, g_res_data, g_550, 1);
     g_58a0.f54 = 0;
 
-    t = ovl_3b70(ovl_09099_1060);
+    t = effect_task_alloc(ovl_09099_1060);
     t->prio = 1;
-    ovl_3d38(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09099_1060(void *task)
@@ -111,7 +111,7 @@ void ovl_09099_1060(void *task)
     if (--g_590c == 0) {
         ovl_2910(-5, 0);
         g_5914 = 1;
-        ovl_3bf0(task);
+        effect_task_free(task);
         return;
     }
 

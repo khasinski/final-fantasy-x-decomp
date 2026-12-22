@@ -6,8 +6,8 @@ extern u32 g_tbl_0770[];
 
 extern void g_fn_43c0(Ribbon *, RibbonVector *, RibbonVector *);
 extern void g_fn_4398(DelayedRibbon *);
-extern void *g_fn_8b60(void *);
-extern void g_fn_8d28(void *);
+extern void *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 extern u8 *g_fn_d4a8(void);
 extern void g_fn_6a40(int, u32, int, void *);
 extern float g_fn_69f0(int);
@@ -31,7 +31,7 @@ void func_01B04BE0(void *a0)
     } else if (trail->ribbon.colors[1].channel[3] >= 2) {
         trail->ribbon.colors[1].channel[3] -= 2;
     } else {
-        g_fn_8be0(a0);
+        effect_task_free(a0);
         return;
     }
     g_fn_43c0(&trail->ribbon, &left, &right);
@@ -40,7 +40,7 @@ void func_01B04BE0(void *a0)
 void func_01B04C88(void)
 {
     g_fn_4398((DelayedRibbon *)(g_state_db20 + 0x1350));
-    g_fn_8d28(g_fn_8b60(func_01B04BE0));
+    effect_task_enqueue(effect_task_alloc(func_01B04BE0));
 }
 
 void func_01B04CC0(void *a0, int a1)

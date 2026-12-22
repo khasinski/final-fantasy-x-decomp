@@ -16,8 +16,8 @@ extern u8 D_01BD9FC0[];
 
 extern void func_01B010E0(void);
 extern void func_01B04A58(int);
-extern P8Task *func_01B051E8(P8TaskFn);
-extern void func_01B053B0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B05470(void *, void *, void *, int);
 extern void func_01B08AD8(EffectScript *, EffectScriptWord *);
 
@@ -35,9 +35,9 @@ extern void func_01B08AD8(EffectScript *, EffectScriptWord *);
 #define SHARED_S11 D_01B092D8
 #define SHARED_S12 D_01B007A0
 #define SHARED_S13 func_01B04A58
-#define SHARED_S14 func_01B051E8
+#define SHARED_S14 effect_task_alloc
 #define SHARED_S15 D_01B00FC8
-#define SHARED_S16 func_01B053B0
+#define SHARED_S16 effect_task_enqueue
 #define SHARED_S17 D_01B01078
 #include "shared/func_01B00EC8_09436.inc.c"
 #undef SHARED_FN

@@ -32,7 +32,7 @@ extern void *func_01B016F8(int);
 extern void func_01B018B0(int, P8Vec *, int);
 extern void func_01B030A0(int, P8Vec *, Work09319_09319 *);
 extern void func_01B03958(void *, void *, void *);
-extern void func_01B03EF0(void *);
+extern void effect_task_free(void *);
 extern int func_01B041D0(void *, P8PObj *, int, float, int, int, void *);
 
 void ovl_09319_0e80(void *task)
@@ -106,7 +106,7 @@ void ovl_09319_0e80(void *task)
             Ch_ClutDispose(func_01B016F8(1));
             Ch_Dispose(func_01B016F8(1));
             w->w110 = 1;
-            func_01B03EF0(task);
+            effect_task_free(task);
             return;
         } else {
             float t = (float)cnt / 40.0f;

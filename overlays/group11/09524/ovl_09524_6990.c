@@ -24,8 +24,8 @@ typedef struct {
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
 extern void ovl_46c0(float *, float *, float *);
-extern P8Task *ovl_3630(P8TaskFn);
-extern void ovl_37f8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void ovl_6c30(P8Task *);
 
 static __inline__ void copy_vec4_a3(void *dst, void *src)
@@ -78,9 +78,9 @@ void ovl_09524_6990(LightMgr *m)
     col->timer = 0;
     col->duration = 1;
 
-    t = ovl_3630(ovl_6c30);
+    t = effect_task_alloc(ovl_6c30);
     t->group = 1;
     t->arg.work = m;
-    ovl_37f8(t);
+    effect_task_enqueue(t);
     m->task = t;
 }

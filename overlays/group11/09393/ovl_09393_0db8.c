@@ -33,7 +33,7 @@ extern Work09393 *D_01B07C10;
 int func_01B074C0(EffectScript *);
 extern int func_01B03740(P8Motion *);
 void func_01B00FB0(void);
-void func_01B042E0(void *a0);
+void effect_task_free(void *a0);
 
 void func_01B00DB8(void *a0)
 {
@@ -69,6 +69,6 @@ void func_01B00DB8(void *a0)
     if (1 == r1 && r2 == r1) {
         w->unk1C60 = 1;
         func_01B00FB0();
-        func_01B042E0(a0);
+        effect_task_free(a0);
     }
 }

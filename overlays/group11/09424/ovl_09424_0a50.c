@@ -39,8 +39,8 @@ extern ParticleShake D_01B08270;
 
 extern void func_01B04010(void *, void *, void *, s32);
 extern int func_01B040E8(void *, void *, s32, s32, s32, void *, float);
-extern P8Task *func_01B03D88(P8TaskFn);
-extern void func_01B03F50(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B061D8(void *, void *, void *, s32);
 extern void func_01B031B0(int, P8Motion *, const P8MotCmd *);
 extern void *func_01B01330(void);
@@ -81,10 +81,10 @@ s32 ovl_09424_0a50(void)
         func_01B040E8(mgr, e, 2, val, 0, (void *)func_01B012B0, 0.08f);
         e++;
         p6990->w4D0 = val;
-        t = func_01B03D88(func_01B00DD8);
+        t = effect_task_alloc(func_01B00DD8);
         p568++;
         t->arg.work = p6990;
-        func_01B03F50(t);
+        effect_task_enqueue(t);
     }
 
     n = D_01B00628[1];
@@ -118,11 +118,11 @@ s32 ovl_09424_0a50(void)
     D_01B08270.remaining = 0;
     D_01B08270.flags |= 7;
 
-    t = func_01B03D88(func_01B010D0);
-    func_01B03F50(t);
-    t = func_01B03D88(func_01B00D10);
+    t = effect_task_alloc(func_01B010D0);
+    effect_task_enqueue(t);
+    t = effect_task_alloc(func_01B00D10);
     t->group = 2;
-    func_01B03F50(t);
+    effect_task_enqueue(t);
 
     return 0;
 }

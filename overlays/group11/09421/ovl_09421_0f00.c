@@ -22,7 +22,7 @@ typedef struct {
 
 extern u8 g_ovl_mgr[];
 
-extern void fn_ovl_3b58(Ovl09421TaskObj *);
+extern void effect_task_free(Ovl09421TaskObj *);
 extern OvlTex *fn_ovl_43c8(void *, s32);
 extern void fn_ovl_4960(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *fn_ovl_5068(void);
@@ -41,7 +41,7 @@ void ovl_09421_0f00(Ovl09421TaskObj *task)
     }
     ctx->w144--;
     if (ctx->w144 <= 0) {
-        fn_ovl_3b58(task);
+        effect_task_free(task);
         return;
     }
     pos2 = ctx->pos2;

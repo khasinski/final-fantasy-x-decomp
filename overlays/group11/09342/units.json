@@ -18,8 +18,8 @@
       "fn_ovl_2098": "0x01B02098",
       "fn_ovl_2f88": "0x01B02F88",
       "fn_ovl_3648": "0x01B03648",
-      "fn_ovl_3b60": "0x01B03B60",
-      "fn_ovl_3d28": "0x01B03D28",
+      "effect_task_alloc": "0x01B03B60",
+      "effect_task_enqueue": "0x01B03D28",
       "fn_ovl_3de8": "0x01B03DE8",
       "fn_ovl_3ec0": "0x01B03EC0",
       "fn_ovl_4bf0": "0x01B04BF0",
@@ -71,7 +71,7 @@
       "func_01B02098": "0x01B02098",
       "func_01B02900": "0x01B02900",
       "func_01B03040": "0x01B03040",
-      "func_01B03BE0": "0x01B03BE0",
+      "effect_task_free": "0x01B03BE0",
       "func_01B03FA0": "0x01B03FA0"
     },
     "cflags": [
@@ -97,7 +97,7 @@
           "func_01B02098": "0x01B02098",
           "func_01B02900": "0x01B02900",
           "func_01B03040": "0x01B03040",
-          "func_01B03BE0": "0x01B03BE0",
+          "effect_task_free": "0x01B03BE0",
           "func_01B03FA0": "0x01B03FA0"
         }
       }

@@ -40,8 +40,8 @@ void func_01B097F8(EffectScript *, EffectScriptWord *);
 void func_01B05778(int a0);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
-u8 *func_01B05F08(void *fn);
-void func_01B060D0(void *a0);
+u8 *effect_task_alloc(void *fn);
+void effect_task_enqueue(void *a0);
 void func_01B01698(void *a0);
 void func_01B01750(void);
 void func_01B075F0(void);
@@ -50,7 +50,7 @@ extern int func_01B053E8(P8Motion *);
 void func_01B019D8(void *a0);
 void func_01B07E18(void);
 void func_01B01940(void);
-void func_01B05F88(void *a0);
+void effect_task_free(void *a0);
 int func_01B06348(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
 void func_01B03948(int a0, void *a1, int a2);
@@ -95,12 +95,12 @@ int func_01B01548(void)
     func_01B05778(1);
     op_et_tex_load_triger(0);
     MsPauseChrEffectAll(0);
-    p = func_01B05F08(func_01B01698);
+    p = effect_task_alloc(func_01B01698);
     p[0x18] = 1;
-    func_01B060D0(p);
-    p = func_01B05F08(func_01B01750);
+    effect_task_enqueue(p);
+    p = effect_task_alloc(func_01B01750);
     p[0x18] = 2;
-    func_01B060D0(p);
+    effect_task_enqueue(p);
     return 0;
 }
 
@@ -121,7 +121,7 @@ void func_01B01698(void *a0)
     } else {
         *(int *)(s1 + 0x3158) = 1;
         func_01B01940();
-        func_01B05F88(a0);
+        effect_task_free(a0);
     }
 }
 

@@ -24,8 +24,8 @@
       "func_01B00B48": "0x01B00B48",
       "func_01B00D98": "0x01B00D98",
       "func_01B02E40": "0x01B02E40",
-      "func_01B03358": "0x01B03358",
-      "func_01B03520": "0x01B03520",
+      "effect_task_alloc": "0x01B03358",
+      "effect_task_enqueue": "0x01B03520",
       "func_01B035E0": "0x01B035E0",
       "func_01B036B8": "0x01B036B8"
     },

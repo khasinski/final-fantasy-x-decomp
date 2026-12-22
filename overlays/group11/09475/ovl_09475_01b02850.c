@@ -104,6 +104,6 @@ void func_01B029D0(void) {
     func_01B022E0();
     func_01B046E0(1, 1);
     work->angle = 0.0f;
-    work->modelTask = func_01B05F68(func_01B02850);
-    func_01B06130(work->modelTask);
+    work->modelTask = effect_task_alloc(func_01B02850);
+    effect_task_enqueue(work->modelTask);
 }

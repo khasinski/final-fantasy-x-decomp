@@ -8,8 +8,8 @@ extern u8 D_01BE9C10[];
 
 extern void func_01B05E38(void);
 extern void func_01B07FA0(void);
-extern void func_01B08688(void);
-extern void func_01B09108(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
 extern void func_01B01700(void);
 extern void func_01B07870(void *, s32, s32);
 extern void func_01B08138(void *, s32, s32);

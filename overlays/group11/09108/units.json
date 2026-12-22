@@ -69,8 +69,8 @@
       "func_01B02D30": "0x01B02D30",
       "func_01B05278": "0x01B05278",
       "func_01B03680": "0x01B03680",
-      "func_01B04258": "0x01B04258",
-      "func_01B04420": "0x01B04420",
+      "effect_task_alloc": "0x01B04258",
+      "effect_task_enqueue": "0x01B04420",
       "func_01B01488": "0x01B01488"
     },
     "cflags": [

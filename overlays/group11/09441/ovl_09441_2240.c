@@ -57,8 +57,8 @@ void func_01B02240(void) {
         }
     }
 
-    t = func_01B058E8(func_01B01F40);
+    t = effect_task_alloc(func_01B01F40);
     t->group = 1;
-    func_01B05AB0(t);
+    effect_task_enqueue(t);
     base->motionTask = t;
 }

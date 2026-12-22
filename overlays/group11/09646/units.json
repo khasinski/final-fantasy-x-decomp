@@ -18,8 +18,8 @@
       "func_01B03F90": "0x01B03F90",
       "func_01B046C0": "0x01B046C0",
       "func_01B04858": "0x01B04858",
-      "func_01B04DA8": "0x01B04DA8",
-      "func_01B05828": "0x01B05828"
+      "effect_task_pool_init": "0x01B04DA8",
+      "effect_list_pool_init": "0x01B05828"
     }
   },
   {
@@ -73,9 +73,9 @@
       "func_01B043B8": "0x01B043B8",
       "func_01B04748": "0x01B04748",
       "func_01B04768": "0x01B04768",
-      "func_01B04ED8": "0x01B04ED8",
-      "func_01B04F58": "0x01B04F58",
-      "func_01B050A0": "0x01B050A0",
+      "effect_task_alloc": "0x01B04ED8",
+      "effect_task_free": "0x01B04F58",
+      "effect_task_enqueue": "0x01B050A0",
       "func_01B05160": "0x01B05160",
       "func_01B05238": "0x01B05238",
       "func_01B05318": "0x01B05318",

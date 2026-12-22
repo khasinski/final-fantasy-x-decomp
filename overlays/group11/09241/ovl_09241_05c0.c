@@ -6,8 +6,8 @@ extern int g_ovl_flag;
 extern unsigned char g_ovl_res[];
 
 extern void fn_ovl_2aa8(void);
-extern void fn_ovl_3190(void);
-extern void fn_ovl_3c10(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
 extern void fn_ovl_2378(void *, int, int);
 extern void fn_ovl_2c40(void *, int, int);
 
@@ -15,8 +15,8 @@ int ovl_09241_05c0(int arg)
 {
     g_ovl_arg = arg;
     fn_ovl_2aa8();
-    fn_ovl_3190();
-    fn_ovl_3c10();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(g_ovl_res);
     fn_ovl_2378(g_ovl_res, 0, 1000);

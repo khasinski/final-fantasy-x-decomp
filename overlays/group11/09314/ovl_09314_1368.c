@@ -38,7 +38,7 @@ void ovl_09314_1368(Task1368 *a0)
 
     p->w04--;
     if (p->w04 <= 0) {
-        func_01B04218(a0);
+        effect_task_free(a0);
         return;
     }
 

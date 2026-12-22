@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
-void func_01B038A0(P8Task *task);
+void effect_task_free(P8Task *task);
 void func_01B048B0(EffectVec *rot, EffectVec *from, EffectVec *to);
 void func_01B04F68(Flight *s, float m[4][4], int a2);
 void func_01B051A8(AnimatedTrail *p, float m[4][4], EffectVec *pos);
@@ -27,9 +27,9 @@ void func_01B05A10(Flight *s, float speed)
     sceVu0RotMatrixY(m, m, rot.y);
     sceVu0ApplyMatrix((float *)&s->vel, m, (float *)&s->vel);
     s->speed = speed;
-    task = func_01B03820(func_01B05AB8);
+    task = effect_task_alloc(func_01B05AB8);
     task->arg.work = s;
-    func_01B039E8(task);
+    effect_task_enqueue(task);
 }
 
 void func_01B05AB8(P8Task *task)
@@ -78,7 +78,7 @@ void func_01B05AB8(P8Task *task)
             task->top->fn = func_01B05C90;
         } else {
             s->flags |= 0x8000;
-            func_01B038A0(task);
+            effect_task_free(task);
             return;
         }
     }
@@ -109,6 +109,6 @@ void func_01B05C90(P8Task *task)
         func_01B051A8(&s->trail, m, &s->target);
     } else {
         s->flags |= 0x8000;
-        func_01B038A0(task);
+        effect_task_free(task);
     }
 }

@@ -59,6 +59,6 @@ void ovl_09438_01b01d98(P8Task *a0)
     }
     if (work->flightFrames <= 0) {
         func_01B034B0(0, 0);
-        func_01B04D88(a0);
+        effect_task_free(a0);
     }
 }

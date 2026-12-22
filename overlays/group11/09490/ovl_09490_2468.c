@@ -47,6 +47,6 @@ void func_01B02510(P8Task *arg0) {
         func_01B02468(item, item->angles, blk->mode);
         func_01B07828(&D_01B0B2D0, &item->moving);
         blk->completed++;
-        func_01B07080(arg0);
+        effect_task_free(arg0);
     }
 }

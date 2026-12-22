@@ -15,7 +15,7 @@ extern void *D_01B0E834;
 extern void MsEffectTerminate(int);
 extern void func_01B025E0(void);
 extern int func_01B07C98(P8Motion *);
-extern void func_01B08838(P8Task *);
+extern void effect_task_free(P8Task *);
 extern int func_01B08BF8(void *, void *);
 extern void func_01B09EA0(void);
 extern void func_01B0A6C8(void);
@@ -34,7 +34,7 @@ void func_01B01908(P8Task *a0)
     } else if (s->finished == 1) {
         s->acknowledged = 1;
         func_01B025E0();
-        func_01B08838(a0);
+        effect_task_free(a0);
     }
 }
 

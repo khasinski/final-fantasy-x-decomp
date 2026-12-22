@@ -4,7 +4,7 @@
 extern MeshEffect09206 *D_01B0C888;
 
 extern s32 func_01B053A8(s32);
-extern void func_01B07BA0(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void func_01B04490(void)
 {
@@ -12,7 +12,7 @@ void func_01B04490(void)
     s32 h;
 
     if (s0->drawTask != 0) {
-        func_01B07BA0(s0->drawTask);
+        effect_task_free(s0->drawTask);
         s0->drawTask = 0;
     }
     h = func_01B053A8(-1);

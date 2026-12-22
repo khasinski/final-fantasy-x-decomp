@@ -40,8 +40,8 @@ extern s32 func_01B01B50(s32);
 extern void func_01B02330(s32, int, float);
 extern void func_01B02B38(int, P8Motion *, const P8MotCmd *);
 extern void func_01B03118(void *, int, int, int);
-extern P8Task *func_01B03710(P8TaskFn);
-extern void func_01B038D8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B03998(void *, void *, void *, int);
 extern void func_01B03A70(void *, void *, int, float, int, int, void *);
 
@@ -125,6 +125,6 @@ int func_01B008D8(void)
     /* DEBT(REG): Keep who live across the loop so it does not coalesce with s in s0. */
     __asm__("" : : "r"(who));
     func_01B03118(g_buf_a130, 0, 0x40, 0x100);
-    func_01B038D8(func_01B03710(g_data_0c60));
+    effect_task_enqueue(effect_task_alloc(g_data_0c60));
     return 0;
 }

@@ -18,7 +18,7 @@ extern int func_01B06848(P8Motion *);
 extern void func_01B09278(void);
 extern void func_01B0B2D0(P8Fade *, s32, s32, float, float);
 extern void func_01B03908(void);
-extern void func_01B073E8(void *);
+extern void effect_task_free(void *);
 
 void func_01B034A0(void *s2) {
     MeshEffect09630 *s1 = D_01B0C0B0;
@@ -40,6 +40,6 @@ void func_01B034A0(void *s2) {
         func_01B0B2D0(&s1->fades[1], 1, 0, 0.5f, 1.0f);
         s1->finished = 1;
         func_01B03908();
-        func_01B073E8(s2);
+        effect_task_free(s2);
     }
 }

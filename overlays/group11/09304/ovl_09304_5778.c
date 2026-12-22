@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 extern void func_01B040E0(P8PppMgr *, P8PObj *);
-extern void func_01B03990(P8Task *);
+extern void effect_task_free(P8Task *);
 extern void func_01B05298(AnimatedTrail *, float *, float *);
 extern void fn_5938(P8Task *);
 
@@ -55,7 +55,7 @@ void ovl_09304_5778(P8Task *t)
             t->top->fn = fn_5938;
         } else {
             o->flags |= 0x8000;
-            func_01B03990(t);
+            effect_task_free(t);
             return;
         }
     }

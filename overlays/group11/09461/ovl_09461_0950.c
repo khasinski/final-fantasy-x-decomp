@@ -41,8 +41,8 @@ extern void func_01B05388(float *, float *, float *);
 extern void func_01B060D8(void *, float, float, int, int);
 extern void func_01B03B68(int);
 extern void func_01B03720(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B042F8(P8TaskFn);
-extern void func_01B044C0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern P8Task *func_01B013A8(ScaledImpactParticle *, int);
 extern void func_01B01928(P8PObj *);
 extern void func_01B00D48(P8Task *);
@@ -117,15 +117,15 @@ int func_01B00950(void)
     D_01B06D5C = 0x59;
     func_01B03720(-1, &D_01B06328, D_01B004D0);
 
-    task = func_01B042F8(func_01B00D48);
+    task = effect_task_alloc(func_01B00D48);
     task->group = 1;
-    func_01B044C0(task);
+    effect_task_enqueue(task);
 
     func_01B013A8((ScaledImpactParticle *)(heap + 0x1E0000), 0x200);
 
-    task = func_01B042F8(func_01B00D78);
+    task = effect_task_alloc(func_01B00D78);
     task->group = 2;
-    func_01B044C0(task);
+    effect_task_enqueue(task);
 
     return 0;
 }

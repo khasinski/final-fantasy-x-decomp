@@ -28,8 +28,8 @@
       "fn_ovl_1290": "0x01B01290",
       "fn_ovl_3298": "0x01B03298",
       "fn_ovl_36e0": "0x01B036E0",
-      "fn_ovl_3e70": "0x01B03E70",
-      "fn_ovl_4038": "0x01B04038",
+      "effect_task_alloc": "0x01B03E70",
+      "effect_task_enqueue": "0x01B04038",
       "fn_ovl_40f8": "0x01B040F8",
       "fn_ovl_5c50": "0x01B05C50",
       "fn_ovl_5e88": "0x01B05E88"
@@ -61,8 +61,8 @@
           "fn_ovl_1290": "0x01B01290",
           "fn_ovl_3298": "0x01B03298",
           "fn_ovl_36e0": "0x01B036E0",
-          "fn_ovl_3e70": "0x01B03E70",
-          "fn_ovl_4038": "0x01B04038",
+          "effect_task_alloc": "0x01B03E70",
+          "effect_task_enqueue": "0x01B04038",
           "fn_ovl_40f8": "0x01B040F8",
           "fn_ovl_5c50": "0x01B05C50",
           "fn_ovl_5e88": "0x01B05E88"
@@ -91,8 +91,8 @@
           "fn_ovl_1290": "0x01B01300",
           "fn_ovl_3298": "0x01B03308",
           "fn_ovl_36e0": "0x01B03750",
-          "fn_ovl_3e70": "0x01B03EE0",
-          "fn_ovl_4038": "0x01B040A8",
+          "effect_task_alloc": "0x01B03EE0",
+          "effect_task_enqueue": "0x01B040A8",
           "fn_ovl_40f8": "0x01B04168",
           "fn_ovl_5c50": "0x01B05CC0",
           "fn_ovl_5e88": "0x01B05EF8"

@@ -57,8 +57,8 @@ extern void func_01B065C8(s32);
 extern void func_01B068B0(s32);
 extern CamObj_09347_0ce0 *func_01B068F8(s32);
 extern void func_01B07BA0(P8SoundFollower *, void *, void *, s32);
-extern P8Task *func_01B03C30(P8TaskFn);
-extern void func_01B03DF8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B07640(void *, s32);
 
 s32 ovl_09347_0ce0(void)
@@ -103,13 +103,13 @@ s32 ovl_09347_0ce0(void)
     }
     func_01B07BA0(&D_01B07E20, s2, D_01B00680, 1);
     D_01B07E20.target = -1;
-    n = func_01B03C30(D_01B00F08);
+    n = effect_task_alloc(D_01B00F08);
     n->group = 1;
-    func_01B03DF8(n);
+    effect_task_enqueue(n);
     func_01B07640(s3 + 0x160000, 512);
-    n = func_01B03C30(D_01B00F38);
+    n = effect_task_alloc(D_01B00F38);
     n->group = 2;
-    func_01B03DF8(n);
+    effect_task_enqueue(n);
     D_01B07E84 = 0;
     return 0;
 }

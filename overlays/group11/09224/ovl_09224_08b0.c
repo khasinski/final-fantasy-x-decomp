@@ -91,12 +91,12 @@ s32 ovl_09224_08b0(void)
 
     D_01B06074 = 0;
     func_01B02C48(-1, &D_01B05D28, D_01B00418);
-    n = func_01B03820(D_01B00B88);
+    n = effect_task_alloc(D_01B00B88);
     n->group = 1;
-    func_01B039E8(n);
+    effect_task_enqueue(n);
     func_01B055B8((FlightParticle *)(s6 + 0x160000), 128);
-    n = func_01B03820(D_01B00BB8);
+    n = effect_task_alloc(D_01B00BB8);
     n->group = 2;
-    func_01B039E8(n);
+    effect_task_enqueue(n);
     return 0;
 }

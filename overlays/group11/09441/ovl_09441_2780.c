@@ -18,7 +18,7 @@ void func_01B02780(void) {
     s32 i;
     P8Task *t;
 
-    func_01B05968(base->motionTask);
+    effect_task_free(base->motionTask);
     count = D_01B007C4;
 
     for (i = 0; i < count; i++, motion++) {
@@ -107,9 +107,9 @@ void func_01B02780(void) {
         }
     }
 
-    t = func_01B058E8(func_01B02460);
+    t = effect_task_alloc(func_01B02460);
     t->group = 1;
-    func_01B05AB0(t);
+    effect_task_enqueue(t);
     base->motionTask = t;
     func_01B09098(&base->effects[1], 20, 30, 0.5f, 1.0f);
 }

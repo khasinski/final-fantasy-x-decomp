@@ -36,7 +36,7 @@ void func_01B01630(void *a0)
     func_01B03D30(&D_01B07EB0);
     if (s0 == 1) {
         s1->w5D0 = 1;
-        func_01B048D0(a0);
+        effect_task_free(a0);
     }
 }
 

@@ -8,8 +8,8 @@ extern void func_01B061C0(s32, void *, void *);
 extern s32 func_01B072F0(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void func_01B0AC18(ParticleShake *, s32);
 extern void func_01B0B6C8(Burst *, s32);
-extern P8Task *func_01B06F90(P8TaskFn);
-extern void func_01B07158(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B02CE0(P8Task *);
 
 void func_01B02F28(void) {
@@ -57,8 +57,8 @@ void func_01B02F28(void) {
     SetImpactBurst(&scene->impact, 124);
     func_01B0B6C8(&scene->impact, 0x50);
 
-    task = func_01B06F90(func_01B02CE0);
+    task = effect_task_alloc(func_01B02CE0);
     task->arg.half[0] = 10;
     task->arg.half[1] = 46;
-    func_01B07158(task);
+    effect_task_enqueue(task);
 }

@@ -38,8 +38,8 @@ extern void fn_ovl_1290(int, float *, int);
 extern void fn_ovl_18d8(u128 *);
 extern void fn_ovl_2c78(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_3338(void *, void *, void *);
-extern P8Task *fn_ovl_3850(P8TaskFn);
-extern void fn_ovl_3a18(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_3ad8(void *, void *, void *, int);
 extern void fn_ovl_3bb0(void *, void *, int, int, int, void *, float);
 extern void fn_ovl_4150(void);
@@ -89,17 +89,17 @@ int ovl_09286_0960(void)
     state->w20 = 0;
     fn_ovl_2c78(-1, &g_ovl_5a58, g_ovl_dat_04e8);
 
-    t = fn_ovl_3850(fn_ovl_0bc8);
+    t = effect_task_alloc(fn_ovl_0bc8);
     t->group = 1;
-    fn_ovl_3a18(t);
+    effect_task_enqueue(t);
 
-    t = fn_ovl_3850(fn_ovl_0c78);
-    fn_ovl_3a18(t);
+    t = effect_task_alloc(fn_ovl_0c78);
+    effect_task_enqueue(t);
 
     fn_ovl_55e8(p + 0x160000, 0x80);
 
-    t = fn_ovl_3850(fn_ovl_0bf8);
+    t = effect_task_alloc(fn_ovl_0bf8);
     t->group = 2;
-    fn_ovl_3a18(t);
+    effect_task_enqueue(t);
     return 0;
 }

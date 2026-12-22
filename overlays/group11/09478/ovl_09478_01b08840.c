@@ -4,7 +4,7 @@
 extern Scene9478 *D_01B102F0;
 extern u8 D_01B102B0[];
 
-extern void func_01B0B3B0(void *);
+extern void effect_task_free(void *);
 extern void func_01B09FE0(int, int);
 extern void func_01B0AAB0(void *, int);
 extern void func_01B09A38(int, int);
@@ -18,7 +18,7 @@ void func_01B08840(void)
     P8Task *p = s0->scene.reflectionTask;
 
     if (p != 0) {
-        func_01B0B3B0(p);
+        effect_task_free(p);
         s0->scene.reflectionTask = 0;
     }
     func_01B09FE0(-1, 0);

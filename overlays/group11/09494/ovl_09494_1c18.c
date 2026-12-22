@@ -46,7 +46,7 @@ extern void func_01B037E8(int, void *, int);
 extern void func_01B04A58(int, void *);
 extern void func_01B04D80(int);
 extern int func_01B05288(P8Motion *);
-extern void func_01B05E28(void *);
+extern void effect_task_free(void *);
 extern int func_01B061E8(void *, void *);
 extern void func_01B07490(void);
 extern int func_01B096B8(EffectScript *);
@@ -70,7 +70,7 @@ void func_01B01C18(void *a0)
         } else {
             w->w1F2C = 1;
             func_01B01DE8();
-            func_01B05E28(a0);
+            effect_task_free(a0);
         }
     }
 }

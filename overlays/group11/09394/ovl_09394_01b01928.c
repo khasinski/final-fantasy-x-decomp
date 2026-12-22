@@ -33,7 +33,7 @@ void ovl_09394_01b01928(void *a0)
     float f;
 
     if (w->iEAC <= 0) {
-        func_01B04CB8(a0);
+        effect_task_free(a0);
         return;
     }
 

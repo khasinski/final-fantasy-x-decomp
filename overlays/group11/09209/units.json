@@ -63,7 +63,7 @@
     "functions": 2,
     "syms": {
       "D_01B0BD58": "0x01B0BD58",
-      "func_01B07368": "0x01B07368",
+      "effect_task_free": "0x01B07368",
       "func_01B093B0": "0x01B093B0"
     }
   },
@@ -144,9 +144,9 @@
     "syms": {
       "D_01B0BD58": "0x01B0BD58",
       "func_01B02D20": "0x01B02D20",
-      "func_01B072E8": "0x01B072E8",
-      "func_01B07368": "0x01B07368",
-      "func_01B074B0": "0x01B074B0"
+      "effect_task_alloc": "0x01B072E8",
+      "effect_task_free": "0x01B07368",
+      "effect_task_enqueue": "0x01B074B0"
     }
   },
   {
@@ -180,8 +180,8 @@
       "D_01BEEE00": "0x01BEEEF0",
       "func_01B04968": "0x01B04968",
       "func_01B06AD0": "0x01B06AD0",
-      "func_01B071B8": "0x01B071B8",
-      "func_01B07C38": "0x01B07C38",
+      "effect_task_pool_init": "0x01B071B8",
+      "effect_list_pool_init": "0x01B07C38",
       "func_01B063A0": "0x01B063A0",
       "func_01B06C68": "0x01B06C68",
       "func_01B06C78": "0x01B06C78"
@@ -216,8 +216,8 @@
       "func_01B02CA0": "0x01B02CA0",
       "func_01B023B8": "0x01B023B8",
       "func_01B06B58": "0x01B06B58",
-      "func_01B072E8": "0x01B072E8",
-      "func_01B074B0": "0x01B074B0",
+      "effect_task_alloc": "0x01B072E8",
+      "effect_task_enqueue": "0x01B074B0",
       "func_01B07570": "0x01B07570",
       "func_01B0ABD8": "0x01B0ABD8",
       "func_01B0B1F0": "0x01B0B1F0"
@@ -244,7 +244,7 @@
       "func_01B067C8": "0x01B067C8",
       "func_01B091F8": "0x01B091F8",
       "func_01B02428": "0x01B02428",
-      "func_01B07368": "0x01B07368"
+      "effect_task_free": "0x01B07368"
     }
   },
   {
@@ -354,9 +354,9 @@
       "func_002B3DB0": "0x002B3DB0",
       "func_002DD128": "0x002DD128",
       "func_01B02FF0": "0x01B02FF0",
-      "func_01B072E8": "0x01B072E8",
-      "func_01B07368": "0x01B07368",
-      "func_01B074B0": "0x01B074B0",
+      "effect_task_alloc": "0x01B072E8",
+      "effect_task_free": "0x01B07368",
+      "effect_task_enqueue": "0x01B074B0",
       "func_01B07BD8": "0x01B07BD8",
       "func_01B08A10": "0x01B08A10",
       "func_01B08BF0": "0x01B08BF0",
@@ -514,8 +514,8 @@
     "syms": {
       "D_01B0BD58": "0x01B0BD58",
       "func_01B03BE8": "0x01B03BE8",
-      "func_01B072E8": "0x01B072E8",
-      "func_01B074B0": "0x01B074B0",
+      "effect_task_alloc": "0x01B072E8",
+      "effect_task_enqueue": "0x01B074B0",
       "func_01B0ACF8": "0x01B0ACF8",
       "func_01B0AE68": "0x01B0AE68"
     }

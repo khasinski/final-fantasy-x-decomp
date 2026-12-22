@@ -73,8 +73,8 @@ float func_01B00EF0(void);
 RetCtx *func_01B04488(void *, void *, int, int, float, int, void *);
 void func_01B07488(void *, int);
 void func_01B075F8(void *, int);
-P8Task *func_01B04128(P8TaskFn);
-void func_01B042F0(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 
 void func_01B01378(void)
 {
@@ -233,5 +233,5 @@ void func_01B01378(void)
 
     w->wC04 = 0xC;
     w->wC08 = 0x1E;
-    func_01B042F0(func_01B04128(func_01B01110));
+    effect_task_enqueue(effect_task_alloc(func_01B01110));
 }

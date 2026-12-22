@@ -78,9 +78,9 @@ void func_01B04B80(void)
         sub->index = i;
         sub->target = id;
         {
-            P8Task *t = func_01B098E8(func_01B04A10);
+            P8Task *t = effect_task_alloc(func_01B04A10);
             t->arg.work = sub;
-            func_01B09AB0(t);
+            effect_task_enqueue(t);
         }
     }
     group->count = cnt;
@@ -176,7 +176,7 @@ void func_01B04EE8(P8Task *task)
     func_01B06CD8(sub->rotation, sub->start, alpha);
     if (sub->remaining <= 0) {
         group->completed += 1;
-        func_01B09968(task);
+        effect_task_free(task);
     }
 }
 
@@ -217,7 +217,7 @@ void func_01B050A0(P8Task *task)
     }
     if (sub->remaining <= 0 && group->delay <= 0) {
         group->completed += 1;
-        func_01B09968(task);
+        effect_task_free(task);
     }
 }
 

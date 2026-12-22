@@ -25,8 +25,8 @@ extern void ovl_4bd8(void *, void *, void *);
 extern float ovl_4c78(void *, void *);
 extern void ovl_5128(void *, int, void *, int, float, float, float);
 extern void ovl_2e68(int, P8Motion *, const P8MotCmd *);
-extern P8Task *ovl_3a40(P8TaskFn);
-extern void ovl_3c08(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void ovl_0b20(P8Task *);
 
 int ovl_09111_0958(void)
@@ -71,6 +71,6 @@ int ovl_09111_0958(void)
     g_55fc = 1;
     g_57e0 = 0;
     ovl_2e68(-1, &g_55c8, g_508);
-    ovl_3c08(ovl_3a40(ovl_0b20));
+    effect_task_enqueue(effect_task_alloc(ovl_0b20));
     return 0;
 }

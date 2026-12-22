@@ -41,8 +41,8 @@ extern void MsMoveSplineRegist(s32, s32, s32, void *);
 extern void MsMoveSpline(s32, s32, s32, s32, float);
 extern void func_01B05E70(P8SoundFollower *, void *, void *, s32);
 extern void func_01B030A8(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B03C80(P8TaskFn);
-extern void func_01B03E48(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B05A18(void *, s32);
 extern void func_01B00D40(P8Task *);
 extern void func_01B00D70(P8Task *);
@@ -99,18 +99,18 @@ s32 ovl_09287_0a40(void)
         func_01B030A8(-1, &D_01B05FE8, a2_4e0);
     }
 
-    t = func_01B03C80(func_01B00D40);
+    t = effect_task_alloc(func_01B00D40);
     t->group = 1;
-    func_01B03E48(t);
+    effect_task_enqueue(t);
 
-    t = func_01B03C80(func_01B00DF0);
-    func_01B03E48(t);
+    t = effect_task_alloc(func_01B00DF0);
+    effect_task_enqueue(t);
 
     func_01B05A18(p + 0x220000, 0x200);
 
-    t = func_01B03C80(func_01B00D70);
+    t = effect_task_alloc(func_01B00D70);
     t->group = 2;
-    func_01B03E48(t);
+    effect_task_enqueue(t);
 
     D_01B069F4 = 0x5A;
     return 0;

@@ -4,9 +4,9 @@
 extern float D_01B00F6C;
 extern float D_01B00F70;
 
-P8Task *func_01B07B20(P8TaskFn);
-void func_01B07CE8(P8Task *t);
-void func_01B07BA0(P8Task *t);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *t);
+void effect_task_free(P8Task *t);
 float func_01B08968(float a0, float a1, float a2, float a3);
 float op_random(float a0);
 
@@ -23,10 +23,10 @@ void func_01B0B7A8(ParticleShake *a0, s32 a1)
     a0->flags = 0;
     a0->remaining = a1;
     a0->increment = step;
-    t = func_01B07B20(func_01B0B818);
+    t = effect_task_alloc(func_01B0B818);
     t->arg.work = a0;
     t->group = 1;
-    func_01B07CE8(t);
+    effect_task_enqueue(t);
 }
 
 double fabs(double x);
@@ -60,7 +60,7 @@ void func_01B0B818(P8Task *t)
         }
         if (!(s0->flags & 4)) {
             s0->flags |= 0x8000;
-            func_01B07BA0(t);
+            effect_task_free(t);
         }
     }
 

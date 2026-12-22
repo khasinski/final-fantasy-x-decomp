@@ -20,7 +20,7 @@ extern void *D_01B08E2C;
 
 extern void func_01B01010(void);
 extern int func_01B04198(P8Motion *);
-extern void func_01B04D38(void *);
+extern void effect_task_free(void *);
 extern void func_01B063A0(void);
 extern int func_01B085C8(EffectScript *);
 
@@ -37,7 +37,7 @@ void ovl_09493_0e68(void *a0)
     if (s0 != 0 && v0 != 0) {
         s1->w5730 = 1;
         func_01B01010();
-        func_01B04D38(a0);
+        effect_task_free(a0);
     } else {
         MMI_COPY_VEC_A3(&s1->vD40, &s1->vF60);
     }

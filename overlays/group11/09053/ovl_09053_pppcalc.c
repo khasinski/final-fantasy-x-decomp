@@ -7,9 +7,6 @@
 extern void fn_ovl_2510(P8Mtx *, P8Mtx *);
 extern void fn_ovl_2f40(void *);
 extern void fn_ovl_30e0(void *, P8Vec *);
-extern void fn_ovl_3fa0(P8List *, P8PObj *);
-extern void fn_ovl_40d0(P8List *);
-extern P8PObj *fn_ovl_4130(P8List *);
 
 static __inline__ void copy_vec(P8Vec *dst, const P8Vec *src)
 {
@@ -34,7 +31,7 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
     fn_ovl_2510(&g_pppScreenMatrix, &g_pppCameraMatrix);
     sceVu0UnitMatrix(&unit);
 
-    while ((node = fn_ovl_4130(list)) != 0) {
+    while ((node = effect_list_iter_get(list)) != 0) {
         if (node->flags & 0x8000) {
             if (!(node->flags & 1)) {
                 if (node->delay == 0) {
@@ -88,7 +85,7 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                         g_PppCurrentHeapMgr = manager;
                         _pppAllFreePObject(slot);
                         node->flags &= 0x7FFF;
-                        fn_ovl_3fa0(list, node);
+                        effect_list_remove(list, node);
                     } else if (node->partCallbacks != 0) {
                         pppCallObjectCallbacks(slot, node->partCallbacks, node);
                     }
@@ -103,8 +100,8 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
             }
             count++;
         }
-        if (node == fn_ovl_4130(list)) {
-            fn_ovl_40d0(list);
+        if (node == effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
     return count == 0;

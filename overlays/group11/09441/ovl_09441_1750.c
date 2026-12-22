@@ -30,9 +30,9 @@ void func_01B05158(int);
 #define SHARED_S11 D_01B09328
 #define SHARED_S12 D_01B005B0
 #define SHARED_S13 func_01B05158
-#define SHARED_S14 func_01B058E8
+#define SHARED_S14 effect_task_alloc
 #define SHARED_S15 func_01B01850
-#define SHARED_S16 func_01B05AB0
+#define SHARED_S16 effect_task_enqueue
 #define SHARED_S17 func_01B018E8
 #include "shared/func_01B015E8_09439.inc.c"
 #undef SHARED_FN

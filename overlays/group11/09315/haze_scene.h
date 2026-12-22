@@ -29,9 +29,9 @@ extern P8PppMgr D_01B06320;
 extern Oef2Hdr D_01B0BCC0;
 
 P8PObj *func_01B04630(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-P8Task *func_01B042D0(P8TaskFn);
-void func_01B04498(P8Task *);
-void func_01B04350(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
+void effect_task_free(P8Task *);
 void func_01B060B0(P8Fade *, int, int, float, float);
 void func_01B01250(HazeParticle *);
 

@@ -34,7 +34,7 @@ extern int g_7584;
 extern int ovl_seq_step(EffectScript *);
 extern int ovl_check_7570(P8Motion *);
 extern void ovl_0ed0(void);
-extern void ovl_kill_task(void *);
+extern void effect_task_free(void *);
 extern int ovl_mgr_step(void *, void *);
 extern int ovl_get_chr(int);
 extern void ovl_init_750(void *, void *, void *, int);
@@ -48,7 +48,7 @@ void ovl_09491_0d38(void *task)
     if (a != 0 && b != 0) {
         w->done = 1;
         ovl_0ed0();
-        ovl_kill_task(task);
+        effect_task_free(task);
     }
 }
 

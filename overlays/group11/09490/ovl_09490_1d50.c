@@ -9,6 +9,6 @@ void func_01B01D50(void) {
     }
     if (sub->mode != 1) {
         sub->remaining = 0x71;
-        func_01B071C8(func_01B07000(func_01B01BB0));
+        effect_task_enqueue(effect_task_alloc(func_01B01BB0));
     }
 }

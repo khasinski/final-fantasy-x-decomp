@@ -28,7 +28,7 @@ void func_01B01BB0(P8Task *arg0) {
             }
             MMI_COPY_VEC_A3(pos, blk->lastPosition);
         } else {
-            func_01B07080(arg0);
+            effect_task_free(arg0);
             return;
         }
     } else {

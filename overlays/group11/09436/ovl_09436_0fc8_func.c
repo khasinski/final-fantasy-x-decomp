@@ -17,7 +17,7 @@ extern void func_01B068D0(void);
 extern s32 func_01B08AF8(EffectScript *);
 extern int func_01B046C8(P8Motion *);
 extern void func_01B01150(void);
-extern void func_01B05268(void *);
+extern void effect_task_free(void *);
 
 void func_01B00FC8(void *a0) {
     u8 *s = D_01B09358;
@@ -31,7 +31,7 @@ void func_01B00FC8(void *a0) {
     if (r1 != 0 && r2 != 0) {
         *(s32 *)(s + 0x54C8) = 1;
         func_01B01150();
-        func_01B05268(a0);
+        effect_task_free(a0);
     } else {
         copy_vec(s + 0xD40, s + 0xF60);
     }

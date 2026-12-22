@@ -18,7 +18,7 @@ extern Scene9642 *D_01B09148;
 extern void *D_01B0914C;
 
 extern int func_01B03B78(P8Motion *);
-extern void func_01B04718(P8Task *);
+extern void effect_task_free(P8Task *);
 extern void func_01B05D80(void);
 extern void func_01B065A8(void);
 extern int func_01B07FA8(EffectScript *);
@@ -42,6 +42,6 @@ void func_01B01058(P8Task *a0)
         func_01B065A8();
     } else {
         w->finished = 1;
-        func_01B04718(a0);
+        effect_task_free(a0);
     }
 }

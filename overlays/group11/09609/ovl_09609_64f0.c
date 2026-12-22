@@ -54,7 +54,7 @@ void func_01B064F0(P8Task *arg0) {
             if (work->next >= work->count) {
                 work->done = 1;
                 func_01B06980();
-                func_01B09C38(arg0);
+                effect_task_free(arg0);
             } else {
                 work->state = 2;
             }

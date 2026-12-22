@@ -32,8 +32,8 @@ extern void fn_ovl_0d48(P8Task *);
 extern float fn_ovl_1300(int);
 extern void fn_ovl_2e10(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_34d0(void *, void *, void *);
-extern P8Task *fn_ovl_39e8(P8TaskFn);
-extern void fn_ovl_3bb0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_3c70(void *, void *, void *, int);
 extern void fn_ovl_4b80(void *, void *, void *);
 
@@ -100,8 +100,8 @@ int ovl_09290_0a50(void)
     ctx->attachment = p;
 
     fn_ovl_2e10(-1, &g_ovl_50e8, g_ovl_dat_0600);
-    fn_ovl_3bb0(fn_ovl_39e8(fn_ovl_0d48));
-    fn_ovl_3bb0(fn_ovl_39e8(fn_ovl_0cb8));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0d48));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0cb8));
     g_ovl_5f9c = 0;
     return 0;
 }

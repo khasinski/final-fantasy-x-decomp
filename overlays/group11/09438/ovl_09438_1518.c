@@ -35,12 +35,12 @@ int ovl_09438_1518(void)
     func_01B01760();
     func_01B085F8(&D_01B08FD8, D_01B00458);
     func_01B04578(1);
-    t = func_01B04D08(D_01B01648);
+    t = effect_task_alloc(D_01B01648);
     t->group = 1;
-    func_01B04ED0(t);
+    effect_task_enqueue(t);
     func_01B08888(p + 0x1E8000, 0x200);
-    t = func_01B04D08(D_01B016F0);
+    t = effect_task_alloc(D_01B016F0);
     t->group = 2;
-    func_01B04ED0(t);
+    effect_task_enqueue(t);
     return 0;
 }

@@ -21,7 +21,7 @@ extern s32 func_01B020D8(s32);
 extern void func_01B027E0(s32, float *);
 extern void func_01B00CB0(s32, void *, float *, float *, u64, s32, float, float);
 extern void func_01B00BB0(void);
-extern void func_01B048D0(void *);
+extern void effect_task_free(void *);
 
 void ovl_09716_01b01920(void *a0)
 {
@@ -56,6 +56,6 @@ void ovl_09716_01b01920(void *a0)
     func_01B00BB0();
 
     if (w->i5C0 <= 0) {
-        func_01B048D0(a0);
+        effect_task_free(a0);
     }
 }

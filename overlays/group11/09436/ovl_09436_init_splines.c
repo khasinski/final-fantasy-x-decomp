@@ -9,8 +9,8 @@
 #define GET_ANGLES func_01B06278
 #define INIT_RENDER func_01B06AF0
 #define UPDATE_SPLINES func_01B01CA0
-#define QUEUE_UPDATE func_01B053B0
-#define CREATE_UPDATE func_01B051E8
+#define QUEUE_UPDATE effect_task_enqueue
+#define CREATE_UPDATE effect_task_alloc
 #define INIT_TRACK func_01B09048
 #define OFFSET_VECTOR offsetPtr
 #define ROTATED_VECTOR rotatedPtr

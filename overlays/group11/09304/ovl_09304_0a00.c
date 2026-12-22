@@ -26,8 +26,8 @@ extern void func_01B00E78(ParticleProjectile *);
 extern float func_01B01228(int);
 extern void func_01B01350(int, float *, int);
 extern void func_01B02D38(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B03910(P8TaskFn);
-extern void func_01B03AD8(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(void *);
 extern void func_01B03B98(void *, void *, void *, int);
 extern P8PObj *func_01B03C70(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern ShapeAnimation **func_01B04200(P8PppMgr *, int);
@@ -124,13 +124,13 @@ int func_01B00A00(void)
 
     func_01B02D38(-1, &g_data_59d8, g_data_0588);
 
-    p = func_01B03910(g_data_0dc8);
+    p = effect_task_alloc(g_data_0dc8);
     p->group = 1;
-    func_01B03AD8(p);
+    effect_task_enqueue(p);
 
-    p = func_01B03910(g_data_0df8);
+    p = effect_task_alloc(g_data_0df8);
     p->group = 2;
-    func_01B03AD8(p);
+    effect_task_enqueue(p);
 
     return 0;
 }

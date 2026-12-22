@@ -164,7 +164,7 @@ void func_01B05058(P8Task *arg0) {
 
     if (obj->remaining <= 0) {
         sub->completed++;
-        func_01B09C38(arg0);
+        effect_task_free(arg0);
     }
 }
 
@@ -213,7 +213,7 @@ void func_01B053A0(P8Task *arg0) {
 
     if (obj->remaining <= 0 && sub->delay <= 0) {
         sub->completed++;
-        func_01B09C38(arg0);
+        effect_task_free(arg0);
     }
 }
 

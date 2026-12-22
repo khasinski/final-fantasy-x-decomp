@@ -45,9 +45,9 @@ void func_01B04620(void *a0)
         copy_vec(ent->object.rot.f, ent->rotation);
         ent->index = i;
         ent->target = target;
-        t = func_01B098E8(D_01B04400);
+        t = effect_task_alloc(D_01B04400);
         t->arg.work = ent;
-        func_01B09AB0(t);
+        effect_task_enqueue(t);
     }
 
     subA->count = count;

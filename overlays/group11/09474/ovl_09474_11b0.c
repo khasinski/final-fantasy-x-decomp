@@ -8,8 +8,8 @@ extern u8 D_01BDDF90[];
 
 void func_01B033F0(void);
 void func_01B05558(void);
-void func_01B05C40(void);
-void func_01B066C0(void);
+void effect_task_pool_init(void);
+void effect_list_pool_init(void);
 void func_01B04E28(void *a0, int a1, int a2);
 void func_01B056F0(void *a0, int a1, int a2);
 void func_01B05700(void *a0, int a1, int a2);
@@ -19,8 +19,8 @@ int func_01B011B0(u32 a0)
     D_01B0A2F0 = a0;
     func_01B033F0();
     func_01B05558();
-    func_01B05C40();
-    func_01B066C0();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(D_01B0FA30);
     func_01B04E28(D_01B0FA30, 0, 0x12);

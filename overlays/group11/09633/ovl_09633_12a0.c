@@ -6,8 +6,8 @@ extern s32 D_01B0A0E4;
 
 extern void func_01B02F28(void);
 extern void func_01B05090(void);
-extern void func_01B05778(void);
-extern void func_01B061F8(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
 extern void func_01B04960(void *, s32, s32);
 extern void func_01B05228(void *, s32, s32);
 
@@ -16,8 +16,8 @@ s32 ovl_09633_12a0(s32 a0)
     D_01B0A0E0 = a0;
     func_01B02F28();
     func_01B05090();
-    func_01B05778();
-    func_01B061F8();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(D_01B0F9E0);
     func_01B04960(D_01B0F9E0, 0, 1000);

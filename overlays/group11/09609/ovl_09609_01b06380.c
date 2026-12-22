@@ -42,12 +42,12 @@ s32 func_01B063B8(void) {
     func_01B06920();
     func_01B09428(1);
     func_01B09538(&D_01C03DD0, 2, 0x16);
-    task = func_01B09BB8(D_01B064F0);
+    task = effect_task_alloc(D_01B064F0);
     task->group = 1;
-    func_01B09D80(task);
+    effect_task_enqueue(task);
     func_01B0D8B0(base + 0x1C8000, 0x200);
-    task = func_01B09BB8(D_01B066A8);
+    task = effect_task_alloc(D_01B066A8);
     task->group = 2;
-    func_01B09D80(task);
+    effect_task_enqueue(task);
     return 0;
 }

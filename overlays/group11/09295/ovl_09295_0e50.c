@@ -16,7 +16,7 @@ extern void func_01B02688(int, int);
 extern float func_01B04E00(float, float, float, float, float);
 extern void func_01B031B0(int, void *, void *);
 extern int func_01B03460(P8Motion *);
-extern void func_01B04000(void *);
+extern void effect_task_free(void *);
 
 void ovl_09295_0e50(P8Task *task)
 {
@@ -87,6 +87,6 @@ void ovl_09295_0f88(P8Task *task)
 
     if (func_01B03460(&e->motion) == 1 && e->remaining <= 0) {
         e->done = 1;
-        func_01B04000(task);
+        effect_task_free(task);
     }
 }

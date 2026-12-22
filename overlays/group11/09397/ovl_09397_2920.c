@@ -49,8 +49,8 @@ extern void func_01B02788(P8Task *);
 
 extern void func_01B099B8(void *, int, float *, int);
 extern void func_01B09988(void *, int, float *, int);
-extern P8Task *func_01B05C90(P8TaskFn);
-extern void func_01B05E58(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern Spawn9397 *func_01B096C8(void);
 extern void func_01B05FF0(void *, void *, int, int, int, int, float);
 
@@ -108,7 +108,7 @@ void func_01B02AF0(void)
     v0->w1458 = 185;
     v0->w1450 = 120;
     v0->f1448 = 0.0f;
-    func_01B05E58(func_01B05C90(func_01B02788));
+    effect_task_enqueue(effect_task_alloc(func_01B02788));
 }
 
 void func_01B02B38(TaskArg9397 *a0)

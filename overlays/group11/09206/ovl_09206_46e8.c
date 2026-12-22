@@ -8,8 +8,8 @@ extern MeshEffect09206 *D_01B0C888;
 
 extern void func_01B04568(P8Task *);
 extern void func_01B06D50(s32, void *, void *);
-extern P8Task *func_01B07B20(P8TaskFn);
-extern void func_01B07CE8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 static inline float wrap_val(float a) {
     if (a > 3.1415927f) {
@@ -60,7 +60,7 @@ void func_01B046E8(void)
     } else {
         s1->restorePose = 0;
     }
-    t = func_01B07B20(func_01B04568);
-    func_01B07CE8(t);
+    t = effect_task_alloc(func_01B04568);
+    effect_task_enqueue(t);
     s1->meshTask = t;
 }

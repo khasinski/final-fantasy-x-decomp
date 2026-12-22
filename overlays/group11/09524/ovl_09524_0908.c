@@ -55,8 +55,8 @@ extern void ovl_0d20(int);
 extern void ovl_38b8(void *, void *, void *, int);
 extern void ovl_6870(EffectScript *, EffectScriptWord *);
 extern void ovl_6990(void *);
-extern P8Task *ovl_3630(P8TaskFn);
-extern void ovl_37f8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int ovl_6890(EffectScript *);
 extern int ovl_3a70(void *, void *);
 extern void ovl_6b38(void *);
@@ -84,7 +84,7 @@ int ovl_09524_0908(void)
     ovl_38b8(mgr, g_hdr_40, g_7880, 0x40000);
     ovl_6870(&g_7570, g_3b0);
     ovl_6990(&g_75d0);
-    ovl_37f8(ovl_3630(ovl_09524_09d8));
+    effect_task_enqueue(effect_task_alloc(ovl_09524_09d8));
     return 0;
 }
 

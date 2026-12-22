@@ -16,8 +16,8 @@ extern P8PppMgr g_ovl_mgr;
 
 extern void fn_ovl_38d0(void *, void *, void *, int);
 extern void fn_ovl_6888(EffectScript *, EffectScriptWord *);
-extern P8Task *fn_ovl_3648(P8TaskFn);
-extern void fn_ovl_3810(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int fn_ovl_68a8(EffectScript *);
 extern void MsEffectTerminate(int);
 void ovl_09715_08d0(P8Task *);
@@ -35,9 +35,9 @@ int ovl_09715_0808(void)
     g_ovl_w6a14 = -1;
     g_ovl_w6a18 = 0;
     fn_ovl_6888(&g_ovl_script, g_ovl_dat_0310);
-    task = fn_ovl_3648(ovl_09715_08d0);
+    task = effect_task_alloc(ovl_09715_08d0);
     task->group = 2;
-    fn_ovl_3810(task);
+    effect_task_enqueue(task);
     return 0;
 }
 

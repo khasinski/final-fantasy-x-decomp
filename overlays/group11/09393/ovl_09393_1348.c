@@ -45,7 +45,7 @@ void func_01B03490(int, void *, void *);
 void func_01B029D8(int, int);
 int func_01B01A50(int);
 void func_01B03D48(void *, void *, void *);
-void func_01B042E0(void *);
+void effect_task_free(void *);
 
 void func_01B01348(Task09393 *t)
 {
@@ -136,6 +136,6 @@ void func_01B01348(Task09393 *t)
         buf = w->unk1AE0[idx];
         func_01B03D48(buf, D_01B0DB50, D_01B005F8);
         ctx->attachment = buf;
-        func_01B042E0(t);
+        effect_task_free(t);
     }
 }

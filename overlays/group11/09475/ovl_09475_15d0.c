@@ -33,7 +33,7 @@ void func_01B015D0(SceneTask *task)
     if (r0 != 0 && r1 != 0) {
         s->ready = 1;
         func_01B01768();
-        func_01B05FE8(task);
+        effect_task_free(task);
     }
 }
 

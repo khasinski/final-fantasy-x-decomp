@@ -19,7 +19,7 @@ extern ColorTrack *D_01B0839C;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0DBB0;
 
-extern void func_01B03FE8(void *);
+extern void effect_task_free(void *);
 extern AnimatedParticleSlot *func_01B07E00(void);
 extern void func_01B019A8(int, float *, int);
 extern void func_01B05690(ShapePlayer *, ShapeAnimation *);
@@ -35,7 +35,7 @@ void func_01B010F0(Timer9360 *a0)
     float pos[4];
 
     if (--a0->w14 <= 0) {
-        func_01B03FE8(a0);
+        effect_task_free(a0);
     }
     if ((a0->w14 & 1) == 0) {
         AnimatedParticleSlot *s1 = func_01B07E00();

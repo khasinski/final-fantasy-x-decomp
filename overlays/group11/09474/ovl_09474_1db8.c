@@ -43,6 +43,6 @@ void func_01B01DB8(void *a0) {
     } else {
         *(s32 *)(s + 0xEDC) = 1;
         func_01B02160();
-        func_01B05DF0(a0);
+        effect_task_free(a0);
     }
 }

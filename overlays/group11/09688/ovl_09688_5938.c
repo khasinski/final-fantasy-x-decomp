@@ -128,7 +128,7 @@ void func_01B05B60(P8Task *task)
             FinalGroup *ab = group;
             ab->completed += 1;
         }
-        func_01B09968(task);
+        effect_task_free(task);
     }
 }
 
@@ -188,9 +188,9 @@ void func_01B05DC0(void)
         }
         sub->target = i;
         {
-            P8Task *t = func_01B098E8(func_01B05B60);
+            P8Task *t = effect_task_alloc(func_01B05B60);
             t->arg.work = sub;
-            func_01B09AB0(t);
+            effect_task_enqueue(t);
         }
     }
 

@@ -32,8 +32,8 @@ extern void fn_ovl_31b8(P8SoundSequence *, void *, P8SeqCmd *);
 extern void fn_ovl_4530(float, float);
 extern void fn_ovl_4e00(P8Fade *, float, float, int, int);
 extern void fn_ovl_2f40(int);
-extern P8Task *fn_ovl_36d0(P8TaskFn);
-extern void fn_ovl_3898(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int ovl_09719_0910(void)
 {
@@ -85,6 +85,6 @@ int ovl_09719_0910(void)
     fn_ovl_4e00(g_fade_5050, 1.0f, 0.5f, 8, 0);
     fn_ovl_4e00(&g_fade_5050[1], 0.5f, 1.0f, 0x10, delay + 0x14);
     fn_ovl_2f40(1);
-    fn_ovl_3898(fn_ovl_36d0(fn_ovl_0bd8));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0bd8));
     return 0;
 }

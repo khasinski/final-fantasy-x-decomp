@@ -60,8 +60,8 @@ void func_01B03940(int a0);
 void func_01B05A38(void *a0, int a1);
 void func_01B05B10(void *a0, void *a1, void *a2, int a3);
 extern void func_01B034F8(int, P8Motion *, const P8MotCmd *);
-P8Task *func_01B040D0(P8TaskFn fn);
-void func_01B04298(P8Task *t);
+P8Task *effect_task_alloc(P8TaskFn fn);
+void effect_task_enqueue(P8Task *t);
 void *Sg_PacketGetPtr(void);
 extern int func_01B035B0(P8Motion *);
 float func_01B019E8(int a0);
@@ -72,7 +72,7 @@ int func_01B04510(P8PppMgr *a0, void *a1);
 int func_01B018C0(int a0);
 void MsEffectEndMotion(int a0, int a1);
 void func_01B031E0(void *a0, void *a1);
-void func_01B04150(P8Task *a0);
+void effect_task_free(P8Task *a0);
 void func_01B05268(void *a0, void *a1, void *a2);
 P8PObj *func_01B05A88(void);
 
@@ -110,13 +110,13 @@ int func_01B007A8(void)
     func_01B05B10(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
     *(int *)(D_01B062C0 + 0x54) = -1;
     func_01B034F8(-1, &D_01B05C88, D_01B00350);
-    t = func_01B040D0(func_01B00A28);
+    t = effect_task_alloc(func_01B00A28);
     t->group = 1;
-    func_01B04298(t);
-    t = func_01B040D0(func_01B00A40);
+    effect_task_enqueue(t);
+    t = effect_task_alloc(func_01B00A40);
     t->arg.value = 0x55;
     t->group = 2;
-    func_01B04298(t);
+    effect_task_enqueue(t);
     return 0;
 }
 
@@ -204,16 +204,16 @@ void func_01B00A40(P8Task *a0)
     D_01B06170.wait = func_002EFD78() % 7;
     D_01B06170.count = 8;
 
-    t = func_01B040D0(func_01B015D0);
+    t = effect_task_alloc(func_01B015D0);
     t->arg.work = &D_01B06170;
-    func_01B04298(t);
+    effect_task_enqueue(t);
 
-    t = func_01B040D0(func_01B00ED0);
+    t = effect_task_alloc(func_01B00ED0);
     t->arg.value = 0x68;
-    func_01B04298(t);
+    effect_task_enqueue(t);
 
-    t = func_01B040D0(func_01B01140);
-    func_01B04298(t);
+    t = effect_task_alloc(func_01B01140);
+    effect_task_enqueue(t);
 
     a0->top->fn = func_01B00CF8;
 }
@@ -273,7 +273,7 @@ void func_01B00ED0(P8Task *a0)
     Particle9313 *p;
 
     if (--a0->arg.value <= 0) {
-        func_01B04150(a0);
+        effect_task_free(a0);
         return;
     }
     p = func_01B00E98();
@@ -445,7 +445,7 @@ void func_01B015D0(P8Task *a0)
         return;
     }
     if (sp->count == 0) {
-        func_01B04150(a0);
+        effect_task_free(a0);
         return;
     }
     id = D_01B06320[sp->idx];

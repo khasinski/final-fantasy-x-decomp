@@ -14,7 +14,7 @@ extern int g_fn_c9d0(EffectScript *);
 extern void g_fn_8040(void *);
 extern void g_fn_afd0(void);
 extern void g_fn_42c0(void);
-extern void g_fn_8be0(void *);
+extern void effect_task_free(void *);
 
 void PAIRED_STEP(void *a0)
 {
@@ -42,6 +42,6 @@ void PAIRED_STEP(void *a0)
     } else {
         st->finished = 1;
         g_fn_42c0();
-        g_fn_8be0(a0);
+        effect_task_free(a0);
     }
 }

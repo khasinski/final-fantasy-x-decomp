@@ -15,7 +15,7 @@ extern s32 func_01B09698(EffectScript *);
 extern int func_01B05268(P8Motion *);
 extern void func_01B07C98(void);
 extern void func_01B01D88(void);
-extern void func_01B05E08(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void func_01B011A0(P8Task *a0) {
     ParticleScene9607 *s1 = D_01B0A988;
@@ -32,6 +32,6 @@ void func_01B011A0(P8Task *a0) {
     } else {
         s1->finished = 1;
         func_01B01D88();
-        func_01B05E08(a0);
+        effect_task_free(a0);
     }
 }

@@ -36,7 +36,7 @@ void func_01B035A8(void) {
     TriangleScene *work = D_01B0A068;
 
     if (work->triangleTask != 0) {
-        func_01B05FE8(work->triangleTask);
+        effect_task_free(work->triangleTask);
         work->triangleTask = 0;
     }
 }

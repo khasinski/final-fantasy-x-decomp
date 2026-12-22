@@ -9,7 +9,7 @@ extern Ovl09476Work_14f8 *D_01B08868;
 
 extern void func_01B00DF0(Ribbon *, RibbonVector *, RibbonVector *);
 extern void func_01B02370(int, int, void *);
-extern void func_01B044B0(void *);
+extern void effect_task_free(void *);
 
 void ovl_09476_14f8(void *a0)
 {
@@ -22,7 +22,7 @@ void ovl_09476_14f8(void *a0)
     func_01B02370(-1, 0xB, &left);
     ribbon = &w->ribbon;
     if (ribbon->colors[1].channel[3] < 2) {
-        func_01B044B0(a0);
+        effect_task_free(a0);
     } else {
         ribbon->colors[1].channel[3] -= 2;
         func_01B00DF0(ribbon, &left, &right);

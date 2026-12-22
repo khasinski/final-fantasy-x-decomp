@@ -30,7 +30,7 @@ extern void *D_01B0A480;
 extern void MsEffectTerminate(int);
 extern void func_01B01E38(void);
 extern int func_01B05380(P8Motion *);
-extern void func_01B05F20(void *);
+extern void effect_task_free(void *);
 extern int func_01B062E0(void *, void *);
 extern void func_01B07588(void);
 extern void func_01B07DB0(void);
@@ -52,7 +52,7 @@ void func_01B01B98(void *a0)
     } else {
         s->w628C = 1;
         func_01B01E38();
-        func_01B05F20(a0);
+        effect_task_free(a0);
     }
 }
 

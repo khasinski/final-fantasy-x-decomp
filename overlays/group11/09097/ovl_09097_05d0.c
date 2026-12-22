@@ -36,8 +36,8 @@ extern void fn_ovl_08b8(P8Task *);
 extern void fn_ovl_0900(P8Task *);
 extern int fn_ovl_0b50(int);
 extern void fn_ovl_2918(int, P8Motion *, const P8MotCmd *);
-extern P8Task *fn_ovl_34f0(P8TaskFn);
-extern void fn_ovl_36b8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void *fn_ovl_4bc0(void *, int);
 extern void fn_ovl_5158(OvlParam_09097_05d0 *);
 extern void fn_ovl_5280(P8SoundFollower *, void *, int *, int);
@@ -81,22 +81,22 @@ int ovl_09097_05d0(void)
     g_ovl_5450.target = 0;
     fn_ovl_2918(-1, &g_ovl_53f8, g_ovl_dat_00b0);
     g_ovl_54bc = 0;
-    t = fn_ovl_34f0(fn_ovl_07a8);
+    t = effect_task_alloc(fn_ovl_07a8);
     t->group = 1;
-    fn_ovl_36b8(t);
+    effect_task_enqueue(t);
     if (idx == 0) {
-        t = fn_ovl_34f0(fn_ovl_08b8);
+        t = effect_task_alloc(fn_ovl_08b8);
         t->group = 1;
-        fn_ovl_36b8(t);
+        effect_task_enqueue(t);
     }
     fn_ovl_4bc0(p + 0x20000, 0x80);
     switch (flag) {
     case 1:
-        fn_ovl_36b8(fn_ovl_34f0(fn_ovl_0900));
+        effect_task_enqueue(effect_task_alloc(fn_ovl_0900));
         break;
     }
-    t = fn_ovl_34f0(fn_ovl_07d8);
+    t = effect_task_alloc(fn_ovl_07d8);
     t->group = 2;
-    fn_ovl_36b8(t);
+    effect_task_enqueue(t);
     return 0;
 }

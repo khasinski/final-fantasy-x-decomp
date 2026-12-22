@@ -17,7 +17,7 @@ int func_002DA610(int a0, int a1);
 int sceGsSetDefLoadImage(void *a0, short a1, short a2, short a3, short a4, short a5, short a6, short a7);
 void FlushCache(int a0);
 int sceGsExecLoadImage(void *a0, void *a1);
-void func_01B041A8(void *a0);
+void effect_task_free(void *a0);
 
 void func_01B01030(u8 *a0)
 {
@@ -56,7 +56,7 @@ void func_01B01110(void *a0)
 
     if (*(int *)(w + 0xC04) <= 0) {
         if (*(int *)(w + 0xC08) <= 0) {
-            func_01B041A8(a0);
+            effect_task_free(a0);
             return;
         }
         *(int *)(w + 0xC08) -= 1;

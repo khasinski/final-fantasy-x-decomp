@@ -30,8 +30,8 @@ extern int func_01B01C18(int);
 extern void func_01B03108(int);
 extern void func_01B03380(void *, void *, void *);
 extern void func_01B03588(void *, int, int);
-extern P8Task *func_01B03898(P8TaskFn);
-extern void func_01B03A60(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B03B20(void *, void *, void *, int);
 extern int func_01B03BF8(void *, void *, float, int, int, int, void *);
 extern int func_01B03CD8(void *, void *);
@@ -149,9 +149,9 @@ int ovl_09207_09e0(void)
 
     func_01B05608(&D_01B058D0, D_01B0C030, D_01B00568, 1);
     D_01B058D0.target = 0;
-    t = func_01B03898(ovl_09207_0e30);
+    t = effect_task_alloc(ovl_09207_0e30);
     t->group = 2;
-    func_01B03A60(t);
+    effect_task_enqueue(t);
     return 0;
 }
 

@@ -14,7 +14,7 @@ extern MeshEffect09206 *D_01B0C888;
 extern u8 *D_01B0C88C;
 
 extern int func_01B07000(P8Motion *);
-extern void func_01B07BA0(P8Task *);
+extern void effect_task_free(P8Task *);
 extern void func_01B09208(void);
 extern void func_01B09A30(void);
 extern s32 func_01B0B430(EffectScript *);
@@ -40,6 +40,6 @@ void func_01B036F0(P8Task *a0)
         func_01B09A30();
     } else {
         s1->finished = 1;
-        func_01B07BA0(a0);
+        effect_task_free(a0);
     }
 }

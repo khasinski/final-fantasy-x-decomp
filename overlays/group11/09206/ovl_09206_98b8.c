@@ -11,9 +11,9 @@ int MsEffectCameraGet(s32 a, u32 b, s32 c);
 int MsCameraResetMove(int camera, s32 idx);
 void func_01B06C28(void);
 void func_01B0A058(EffectCamera *s);
-P8Task *func_01B07B20(P8TaskFn fn);
-void func_01B07CE8(P8Task *n);
-void func_01B07BA0(P8Task *n);
+P8Task *effect_task_alloc(P8TaskFn fn);
+void effect_task_enqueue(P8Task *n);
+void effect_task_free(P8Task *n);
 void func_01B09A78(EffectCamera *s);
 void D_01B0A0C8(P8Task *task);
 
@@ -54,9 +54,9 @@ void func_01B098B8(s32 a0)
 
     D_01B115A8 = 0;
     if (a0 == 1) {
-        node = func_01B07B20(D_01B0A0C8);
+        node = effect_task_alloc(D_01B0A0C8);
         node->group = a0;
-        func_01B07CE8(node);
+        effect_task_enqueue(node);
     } else {
         node = 0;
     }
@@ -66,7 +66,7 @@ void func_01B098B8(s32 a0)
 void func_01B099F8(void)
 {
     if (D_01B115A0 != 0) {
-        func_01B07BA0(D_01B115A0);
+        effect_task_free(D_01B115A0);
         D_01B115A0 = 0;
     }
 }

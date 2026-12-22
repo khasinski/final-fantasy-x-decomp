@@ -3,7 +3,7 @@
 
 #include "p8_types.h"
 
-extern void fn_ovl_3740(void);
+extern void effect_task_free(void);
 extern void *op_flash_ot(u8 *p, unsigned int col, u8 a2, u8 a3);
 
 void ovl_09518_4548(P8Task *t)
@@ -18,7 +18,7 @@ void ovl_09518_4548(P8Task *t)
     }
     if (obj->remaining == 0) {
         if (obj->hold == 0) {
-            fn_ovl_3740();
+            effect_task_free();
             return;
         }
         obj->hold--;

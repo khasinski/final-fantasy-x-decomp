@@ -17,7 +17,7 @@ void ovl_09314_1578(P8Task *a0)
 
     a0->arg.value--;
     if (a0->arg.value <= 0) {
-        func_01B04218(a0);
+        effect_task_free(a0);
         return;
     }
 

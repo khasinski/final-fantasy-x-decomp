@@ -16,7 +16,7 @@ extern void func_01B07038(void);
 extern s32 func_01B09260(EffectScript *);
 extern int func_01B04E30(P8Motion *);
 extern void func_01B02010(void);
-extern void func_01B059D0(void *);
+extern void effect_task_free(void *);
 
 void func_01B01D28(void *a0) {
     PartScene9612 *s = D_01B0A568;
@@ -33,6 +33,6 @@ void func_01B01D28(void *a0) {
     } else {
         s->finished = 1;
         func_01B02010();
-        func_01B059D0(a0);
+        effect_task_free(a0);
     }
 }

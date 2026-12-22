@@ -6,7 +6,7 @@ extern s32 D_01B06630;
 extern Oef2Hdr D_01B0C420;
 
 extern void func_01B018D0(int, int, int, AnimatedParticleSlot *);
-extern void func_01B03A70(void);
+extern void effect_task_free(void);
 extern void func_01B05118(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B05F38(void);
 
@@ -17,7 +17,7 @@ void ovl_09463_0e20(void)
     register s32 v0 __asm__("$2") = D_01B06630;
 
     if (v0 <= 0) {
-        func_01B03A70();
+        effect_task_free();
         return;
     }
     i = 0;

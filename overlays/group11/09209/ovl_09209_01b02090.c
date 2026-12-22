@@ -15,7 +15,7 @@ extern int func_01B0ABF8(EffectScript *);
 extern int func_01B067C8(P8Motion *);
 extern void func_01B091F8(void);
 extern void func_01B02428(void);
-extern void func_01B07368(void *);
+extern void effect_task_free(void *);
 
 void func_01B02090(void *a0)
 {
@@ -33,6 +33,6 @@ void func_01B02090(void *a0)
     } else {
         *(int *)(s1 + 0x62B0) = 1;
         func_01B02428();
-        func_01B07368(a0);
+        effect_task_free(a0);
     }
 }

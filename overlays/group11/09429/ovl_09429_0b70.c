@@ -62,8 +62,8 @@ extern void fn_5cb0(ParticleShake *, int);
 extern void fn_6020(void *);
 extern void fn_6738(void *, void *, void *, int);
 extern void fn_3238(int, P8Motion *, const P8MotCmd *);
-extern u8 *fn_3e10(void *);
-extern void fn_3fd8(void *);
+extern u8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 
 int ovl_09429_0b70(void)
 {
@@ -217,12 +217,12 @@ int ovl_09429_0b70(void)
     fn_6738(p + 0x60, &g_res_data, g_0658, 2);
 
     fn_3238(-1, &g_68a8, g_06e0);
-    q = fn_3e10(fn_10f0);
+    q = effect_task_alloc(fn_10f0);
     q[0x18] = 1;
-    fn_3fd8(q);
-    fn_3fd8(fn_3e10(fn_11d8));
-    q = fn_3e10(fn_1120);
+    effect_task_enqueue(q);
+    effect_task_enqueue(effect_task_alloc(fn_11d8));
+    q = effect_task_alloc(fn_1120);
     q[0x18] = 2;
-    fn_3fd8(q);
+    effect_task_enqueue(q);
     return 0;
 }

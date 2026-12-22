@@ -4,8 +4,8 @@
 extern void **func_01B06740(P8PppMgr *, int);
 extern void func_01B06FE8(void *, void *, void *), func_01B03890(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
-extern PathTask *func_01B05E50(void (*)(PathTask *));
-extern void func_01B06018(PathTask *);
+extern PathTask *effect_task_alloc(void (*)(PathTask *));
+extern void effect_task_enqueue(PathTask *);
 
 /* DEBT(REG): The retail VU transfers use alternating integer registers. */
 #define INTERPOLATE(out, start, end, weight, reg) do { \
@@ -217,11 +217,11 @@ void func_01B02280(void)
         threeQuarter = (void *)((u8 *)threeQuarter + sizeof(CurvedPath));
         end = (void *)((u8 *)end + sizeof(CurvedPath));
         middleOffset += sizeof(CurvedPath);
-        task = func_01B05E50(func_01B01FF0);
+        task = effect_task_alloc(func_01B01FF0);
         recordOffset += sizeof(CurvedPath);
         task->work = path;
         i++;
-        func_01B06018(task);
+        effect_task_enqueue(task);
         delay += 5;
     }
 }

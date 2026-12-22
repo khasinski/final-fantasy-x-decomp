@@ -29,8 +29,8 @@
       "func_01B018E0": "0x01B018E0",
       "func_01B01F40": "0x01B01F40",
       "func_01B040C0": "0x01B040C0",
-      "func_01B04850": "0x01B04850",
-      "func_01B04A18": "0x01B04A18",
+      "effect_task_alloc": "0x01B04850",
+      "effect_task_enqueue": "0x01B04A18",
       "func_01B04AD8": "0x01B04AD8",
       "func_01B07A90": "0x01B07A90",
       "func_01B07D20": "0x01B07D20"
@@ -57,7 +57,7 @@
       "func_01B02168": "0x01B02168",
       "func_01B02290": "0x01B02290",
       "func_01B03D30": "0x01B03D30",
-      "func_01B048D0": "0x01B048D0",
+      "effect_task_free": "0x01B048D0",
       "func_01B04C90": "0x01B04C90",
       "func_01B07AB0": "0x01B07AB0"
     }
@@ -88,8 +88,8 @@
     "syms": {
       "D_01B07ED0": "0x01B07ED0",
       "func_01B01920": "0x01B01920",
-      "func_01B04850": "0x01B04850",
-      "func_01B04A18": "0x01B04A18"
+      "effect_task_alloc": "0x01B04850",
+      "effect_task_enqueue": "0x01B04A18"
     }
   },
   {
@@ -104,8 +104,8 @@
     "syms": {
       "D_01B07ED0": "0x01B07ED0",
       "func_01B01D28": "0x01B01D28",
-      "func_01B04850": "0x01B04850",
-      "func_01B04A18": "0x01B04A18"
+      "effect_task_alloc": "0x01B04850",
+      "effect_task_enqueue": "0x01B04A18"
     }
   },
   {
@@ -137,7 +137,7 @@
       "D_01B07ED0": "0x01B07ED0",
       "D_01B07ED8": "0x01B07ED8",
       "func_01B020D8": "0x01B020D8",
-      "func_01B048D0": "0x01B048D0",
+      "effect_task_free": "0x01B048D0",
       "func_01B04BB0": "0x01B04BB0",
       "func_01B07BB0": "0x01B07BB0",
       "func_01B07D70": "0x01B07D70"
@@ -161,7 +161,7 @@
       "func_01B027E0": "0x01B027E0",
       "func_01B00CB0": "0x01B00CB0",
       "func_01B00BB0": "0x01B00BB0",
-      "func_01B048D0": "0x01B048D0"
+      "effect_task_free": "0x01B048D0"
     }
   },
   {

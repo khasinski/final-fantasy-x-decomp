@@ -5,8 +5,8 @@ extern void g_sym_2860(P8Task *);
 
 extern void g_fn_6698(int, int, int, void *);
 extern void g_fn_2ae0(BeamPath *, float *, float *, float);
-extern P8Task *g_fn_87b8(P8TaskFn);
-extern void g_fn_8980(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void g_fn_c650(BlurTrack *, int);
 
 void func_01B02CE0(void)
@@ -23,7 +23,7 @@ void func_01B02CE0(void)
     g_fn_6698(-1, 55, 0, start);
     g_fn_2ae0(&scene->beams[1], start, end, -90.0f);
 
-    g_fn_8980(g_fn_87b8(g_sym_2860));
+    effect_task_enqueue(effect_task_alloc(g_sym_2860));
 
     blur = &scene->beamBlur;
     blur->onFinish = 0;

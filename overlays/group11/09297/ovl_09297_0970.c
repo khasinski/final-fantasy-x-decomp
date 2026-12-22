@@ -7,8 +7,8 @@ extern u8 g_res_data[];
 
 extern void ovl_1188(void);
 extern void ovl_32f0(void);
-extern void ovl_39d8(void);
-extern void ovl_4458(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
 extern void ovl_2bc0(void *, int, int);
 extern void ovl_3488(void *, int, int);
 
@@ -17,8 +17,8 @@ int ovl_09297_0970(int arg0)
     g_7430 = arg0;
     ovl_1188();
     ovl_32f0();
-    ovl_39d8();
-    ovl_4458();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(g_res_data);
     ovl_2bc0(g_res_data, 0, 8);

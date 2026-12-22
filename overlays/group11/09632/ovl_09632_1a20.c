@@ -55,7 +55,7 @@ void func_01B01A20(void *a0)
     } else {
         s->wE1C = 1;
         func_01B01CC0();
-        func_01B05050(a0);
+        effect_task_free(a0);
     }
 }
 

@@ -24,8 +24,8 @@ extern void g_fn_0c48(P8Task *);
 extern void func_01B01298(int);
 extern void func_01B03E30(void *, void *, void *, int);
 extern void func_01B07498(EffectScript *, EffectScriptWord *);
-extern P8Task *func_01B03BA8(P8TaskFn);
-extern void func_01B03D70(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B075B8(void *, int);
 
 int ovl_09411_0b00(void)
@@ -45,12 +45,12 @@ int ovl_09411_0b00(void)
         func_01B03E30(mgr, g_data_0040, g_ptr_7f90, 0x40000);
     }
     func_01B07498(&g_data_7ef0, g_data_0590);
-    t = func_01B03BA8(g_fn_0c18);
+    t = effect_task_alloc(g_fn_0c18);
     t->group = 1;
-    func_01B03D70(t);
+    effect_task_enqueue(t);
     func_01B075B8(p + 0x160000, 0x100);
-    t = func_01B03BA8(g_fn_0c48);
+    t = effect_task_alloc(g_fn_0c48);
     t->group = 2;
-    func_01B03D70(t);
+    effect_task_enqueue(t);
     return 0;
 }

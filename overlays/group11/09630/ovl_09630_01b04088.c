@@ -2,8 +2,8 @@
 
 extern MeshEffect09630 *D_01B0C0B0;
 extern void func_01B05E98(int, int);
-extern P8Task *func_01B07368(P8TaskFn);
-extern void func_01B07530(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B03D10(P8Task *);
 
 void func_01B04088(void)
@@ -20,7 +20,7 @@ void func_01B04088(void)
     s0->mesh.rotation.vectors.overlay[1] = 0;
     s0->mesh.rotation.vectors.overlay[0] = -0.9424779f;
     s0->mesh.rotation.vectors.overlay[2] = 1.5707964f;
-    h = func_01B07368(func_01B03D10);
-    func_01B07530(h);
+    h = effect_task_alloc(func_01B03D10);
+    effect_task_enqueue(h);
     s0->drawTask = h;
 }

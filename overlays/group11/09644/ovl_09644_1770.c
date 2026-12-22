@@ -7,14 +7,14 @@ typedef struct {
 
 extern Ovl09644Work_1770 *D_01B08A90;
 
-extern void func_01B04440(void *);
+extern void effect_task_free(void *);
 
 void ovl_09644_1770(void)
 {
     Ovl09644Work_1770 *s0 = D_01B08A90;
 
     if (s0->pEC0 != 0) {
-        func_01B04440(s0->pEC0);
+        effect_task_free(s0->pEC0);
         s0->pEC0 = 0;
     }
 }

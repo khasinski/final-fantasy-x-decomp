@@ -44,7 +44,7 @@ void func_01B04010(int a0, void *a1);
 void func_01B04070(void *a0);
 void func_01B04150(int a0, int a1, int a2);
 extern int func_01B04260(P8Motion *);
-void func_01B04E00(void);
+void effect_task_free(void);
 int func_01B051C0(void *a0, int a1);
 float func_01B05BC8(float a0, float a1, float a2, float a3);
 void func_01B064A8(ShapeParticle *a0, void *a1);
@@ -89,7 +89,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
         __asm__("");
         a0->h16 = v;
         if (t == 0) {
-            func_01B04E00();
+            effect_task_free();
             return;
         }
     }

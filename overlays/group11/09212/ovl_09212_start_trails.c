@@ -7,7 +7,7 @@
 #define RESOURCE func_01B06A48
 #define INIT_TRAIL func_01B01DC8
 #define UPDATE_TRAILS func_01B02438
-#define CREATE_TASK func_01B06158
-#define QUEUE_TASK func_01B06320
+#define CREATE_TASK effect_task_alloc
+#define QUEUE_TASK effect_task_enqueue
 #define SCENE_TYPE FadeScene
 #include "start_trails.inc.c"

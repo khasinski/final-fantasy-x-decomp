@@ -1,8 +1,8 @@
     D_01B0D6B0 = a0;
     func_01B05E38();
     func_01B07FA0();
-    func_01B08688();
-    func_01B09108();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     func_01B01700();
     op_oef2_set2(D_01B13FE0);

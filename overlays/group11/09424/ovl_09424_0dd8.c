@@ -42,7 +42,7 @@ extern void func_01B040E8(void *, void *, s32, s32, s32, void *, float);
 extern float func_01B04FC0(void *, void *);
 extern float func_01B01C18(s32);
 extern void func_01B05B20(void *, s32, float);
-extern void func_01B03E08(void *);
+extern void effect_task_free(void *);
 
 void ovl_09424_0dd8(TaskDD8 *a0)
 {
@@ -115,5 +115,5 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     }
     s4->fC4 = ang;
 
-    func_01B03E08(a0);
+    effect_task_free(a0);
 }

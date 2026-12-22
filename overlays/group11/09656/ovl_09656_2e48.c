@@ -4,7 +4,7 @@
 extern u8 D_01B0A860[];
 extern ParticleScene9607 *D_01B0A988;
 
-void func_01B05E08(P8Task *a0);
+void effect_task_free(P8Task *a0);
 void func_01B06558(void *a0, void *a1);
 extern s32 func_01B060E8(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 
@@ -13,7 +13,7 @@ void func_01B02E48(void)
     ParticleScene9607 *s1 = D_01B0A988;
 
     if (s1->updateTask != 0) {
-        func_01B05E08(s1->updateTask);
+        effect_task_free(s1->updateTask);
         s1->updateTask = 0;
     }
     func_01B06558(D_01B0A860, &s1->sourceModel);

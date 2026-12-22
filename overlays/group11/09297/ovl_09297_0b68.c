@@ -30,8 +30,8 @@ extern void ovl_51f0(int);
 extern void ovl_54d8(int);
 extern EffectCamera *ovl_5520(int);
 extern void ovl_6d48(EffectScript *, EffectScriptWord *);
-extern P8Task *ovl_3b08(P8TaskFn);
-extern void ovl_3cd0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int ovl_6d68(EffectScript *);
 extern int ovl_3f48(P8PppMgr *, void *);
 extern void ovl_3288(P8Motion *, int);
@@ -80,7 +80,7 @@ int ovl_09297_0b68(void)
     cam->ref0.z = 64.0f;
 
     ovl_6d48(&g_7530, g_568);
-    ovl_3cd0(ovl_3b08(ovl_09297_0cf8));
+    effect_task_enqueue(effect_task_alloc(ovl_09297_0cf8));
     return 0;
 }
 

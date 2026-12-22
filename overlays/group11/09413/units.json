@@ -31,8 +31,8 @@
     "syms": {
       "fn_ovl_0960": "0x01B00960",
       "fn_ovl_0ad0": "0x01B00AD0",
-      "fn_ovl_33e0": "0x01B033E0",
-      "fn_ovl_35a8": "0x01B035A8",
+      "effect_task_alloc": "0x01B033E0",
+      "effect_task_enqueue": "0x01B035A8",
       "fn_ovl_3668": "0x01B03668",
       "fn_ovl_6620": "0x01B06620",
       "g_ovl_3d0": "0x01B003D0",

@@ -20,9 +20,9 @@ void func_01B03590(void);
 void func_01B035C8(void);
 void func_01B03618(int a);
 void func_01B03728(void *a, int b, int c);
-void func_01B03C78(void);
-void func_01B03CF8(int a);
-void func_01B046F8(void);
+void effect_task_pool_init(void);
+void effect_task_run_group(int a);
+void effect_list_pool_init(void);
 
 int func_01B007D8(int eff_id)
 {
@@ -31,8 +31,8 @@ int func_01B007D8(int eff_id)
     D_01B05B50 = eff_id;
     func_01B01428();
     func_01B03590();
-    func_01B03C78();
-    func_01B046F8();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     res = D_01B0B670;
     op_oef2_set2(res);
@@ -74,15 +74,15 @@ int func_01B00938(void)
 {
     D_01B00790 = 0.0f;
     D_01B0078C = 0.0f;
-    func_01B03CF8(1);
+    effect_task_run_group(1);
     MsScreenOffset(D_01B0078C, D_01B00790);
     return 0;
 }
 
 int func_01B00988(void)
 {
-    func_01B03CF8(0);
-    func_01B03CF8(2);
+    effect_task_run_group(0);
+    effect_task_run_group(2);
     return 0;
 }
 

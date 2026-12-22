@@ -74,6 +74,6 @@ void ovl_09644_1170(void *s2)
     } else {
         s1->wEDC = 1;
         func_01B01478();
-        func_01B04440(s2);
+        effect_task_free(s2);
     }
 }

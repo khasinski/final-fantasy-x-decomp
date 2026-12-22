@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { int pad[5]; OvlFade_09145_4508 *arg; } OvlTask_09145_4508;
 
 extern void fn_ovl_1fb0(int, float, float, float, int);
-extern void fn_ovl_3470(void);
+extern void effect_task_free(void);
 
 void ovl_09145_4508(OvlTask_09145_4508 *t)
 {
@@ -30,6 +30,6 @@ void ovl_09145_4508(OvlTask_09145_4508 *t)
         f->d2--;
     } else {
         f->flags |= 0x8000;
-        fn_ovl_3470();
+        effect_task_free();
     }
 }

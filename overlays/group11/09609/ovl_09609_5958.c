@@ -72,9 +72,9 @@ void func_01B05958(EffectScript *arg0) {
     obj->duration = obj->remaining;
     obj->target = idx;
 
-    task = func_01B09BB8(func_01B05530);
+    task = effect_task_alloc(func_01B05530);
     task->arg.work = obj;
-    func_01B09D80(task);
+    effect_task_enqueue(task);
 
     sub->delay = (MsRnd() % 8) + 4;
     sub->next++;

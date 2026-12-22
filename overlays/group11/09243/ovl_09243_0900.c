@@ -36,8 +36,8 @@ extern float func_01B00EF8(int);
 extern void func_01B01020(int, Vec4 *, int);
 extern void func_01B02A08(int, P8Motion *, const P8MotCmd *);
 extern int func_01B02AC0(P8Motion *);
-extern P8Task *func_01B035E0(P8TaskFn);
-extern void func_01B037A8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B03868(void *, void *, void *, int);
 extern void func_01B03940(void *, void *, float, int, int, int, void *);
 extern int func_01B03A20(void *, void *);
@@ -95,7 +95,7 @@ int ovl_09243_0900(void)
     func_01B04FF0(&D_01B056A0, D_01B0AAA0, D_01B004A0, 1);
     D_01B056A0.target = -1;
     func_01B02A08(-1, &D_01B05168, D_01B004B8);
-    func_01B037A8(func_01B035E0(ovl_09243_0bd0));
+    effect_task_enqueue(effect_task_alloc(ovl_09243_0bd0));
     return 0;
 }
 

@@ -14,6 +14,6 @@ P8PObj *func_01B04108(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int trigger,
     g_PppCurrentHeapMgr = mgr;
     _pppStartPart(o, 0x1000, mgr->cfg->parts[idx], 1);
     func_01B04088(o, delay, trigger, on_frame);
-    func_01B047E8(&mgr->list, o);
+    effect_list_push_back(&mgr->list, o);
     return o;
 }

@@ -17,7 +17,7 @@ extern void fn_ovl_0d98(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float fn_ovl_4588(float, float, float, float);
 extern void fn_ovl_3f10(void *, void *);
-extern void fn_ovl_37c0(void *);
+extern void effect_task_free(void *);
 
 void ovl_09285_0c88(void *task)
 {
@@ -37,6 +37,6 @@ void ovl_09285_0c88(void *task)
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {
         fn_ovl_3f10(g_ovl_mgr, ctx);
-        fn_ovl_37c0(task);
+        effect_task_free(task);
     }
 }

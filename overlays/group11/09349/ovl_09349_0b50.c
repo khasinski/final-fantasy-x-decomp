@@ -72,8 +72,8 @@ extern float fn_4ee8(void *, void *);
 extern void fn_5da8(void *, float, float, int, int);
 extern void fn_3520(int);
 extern void fn_30d8(int, P8Motion *, const P8MotCmd *);
-extern u8 *fn_3cb0(void *);
-extern void fn_3e78(void *);
+extern u8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 extern void fn_5fe0(void *, int);
 
 static inline void copy_vec(void *dst, void *src)
@@ -182,12 +182,12 @@ int ovl_09349_0b50(void)
     g_69d4 = 24;
     g_69d8 = t + 45;
     fn_30d8(-1, &g_data_6588, g_data_06d8);
-    p = fn_3cb0(fn_1070);
+    p = effect_task_alloc(fn_1070);
     p[0x18] = 1;
-    fn_3e78(p);
+    effect_task_enqueue(p);
     fn_5fe0(heap + 0x160000, 256);
-    p = fn_3cb0(fn_10a0);
+    p = effect_task_alloc(fn_10a0);
     p[0x18] = 2;
-    fn_3e78(p);
+    effect_task_enqueue(p);
     return 0;
 }

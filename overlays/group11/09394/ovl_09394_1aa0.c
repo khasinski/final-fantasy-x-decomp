@@ -38,8 +38,8 @@ extern void func_01B01928(P8Task *);
 extern void func_01B08648(ParticleShake *, int);
 extern void func_01B09330(void *, int, float *, int);
 extern void func_01B09360(void *, int, float *, int);
-extern P8Task *func_01B04C38(P8TaskFn);
-extern void func_01B04E00(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B01AA0(void)
 {
@@ -119,7 +119,7 @@ void func_01B01D20(void)
     v0->wEA8 = 30;
     v0->wEAC = 222;
     v0->wEB0 = 222;
-    func_01B04E00(func_01B04C38(func_01B01928));
+    effect_task_enqueue(effect_task_alloc(func_01B01928));
 }
 
 void func_01B01D68(void)

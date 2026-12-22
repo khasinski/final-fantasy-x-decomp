@@ -4,7 +4,7 @@
 extern Scene9654 *g_state_db20;
 extern u8 g_sym_dae0[];
 
-extern void g_fn_8be0(void *);
+extern void effect_task_free(void *);
 extern void g_fn_7810(int, int);
 extern void g_fn_82e0(void *, int);
 extern void g_fn_7268(int, int);
@@ -23,7 +23,7 @@ void func_01B06070(void)
     P8Task *p = st->scene.reflectionTask;
 
     if (p != 0) {
-        g_fn_8be0(p);
+        effect_task_free(p);
         st->scene.reflectionTask = 0;
     }
     g_fn_7810(-1, 0);

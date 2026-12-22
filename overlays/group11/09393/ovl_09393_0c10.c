@@ -32,8 +32,8 @@ void func_01B00F20(void);
 void func_01B03238(int id);
 int func_01B03268(int id);
 void func_01B03AD0(int a0);
-u8 *func_01B04260(void *fn);
-void func_01B04428(void *p);
+u8 *effect_task_alloc(void *fn);
+void effect_task_enqueue(void *p);
 void func_01B044E8(void *a0, void *a1, void *a2, int a3);
 void func_01B074A0(EffectScript *, EffectScriptWord *);
 
@@ -68,11 +68,11 @@ int func_01B00C40(void)
     func_01B00F20();
     func_01B074A0(&D_01B07B30, D_01B00678);
     func_01B03AD0(1);
-    t = func_01B04260(func_01B00DB8);
+    t = effect_task_alloc(func_01B00DB8);
     t[0x18] = 1;
-    func_01B04428(t);
-    t = func_01B04260(func_01B00EB8);
+    effect_task_enqueue(t);
+    t = effect_task_alloc(func_01B00EB8);
     t[0x18] = 2;
-    func_01B04428(t);
+    effect_task_enqueue(t);
     return 0;
 }
