@@ -372,7 +372,7 @@ retry:
         Msg60 *m;
         SceneTranslation *t;
         ResourceNode *e;
-        func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00960, 5, 0));
+        func_0014D3F0(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
         m = &m60;
         m->translation.parent = &D_01B00F70;
         m60.translation.source = p5600;
@@ -1191,7 +1191,7 @@ retry:
             struct Oef2Hdr *header;
             D_01B0ACA8.state = 700;
             op_et_bindeff(p4b90->chr);
-            func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00960, 5, 0));
+            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
             header = D_01B00960;
             {
                 ResourceNodeInit *message = &m60.resource;
@@ -1451,7 +1451,7 @@ retry:
 
     case 90:
         D_01B0ACA8.state = 900;
-        func_0014D3F0(7, 2, (int)op_oef2_a_get(D_01B00960, 5, 0));
+        func_0014D3F0(7, 2, op_oef2_a_get(D_01B00960, 5, 0));
         s8->state++;
         break;
 
