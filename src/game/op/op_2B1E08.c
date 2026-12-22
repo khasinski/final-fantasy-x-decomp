@@ -253,7 +253,7 @@ void op_vram_clear(s32 x0, s32 n)
     }
     *(u32 *)(p + 4) = (u32)(buf - (u8 *)0x80000000);
     __asm__(""); /* DEBT(ORDER) */
-    c = (u8 *)(((s32)tex & 0x7FFFFFFF) + 0x3F0);
+    c = (u8 *)(DMA_SCRATCHPAD_CPU(tex) + 0x3F0);
     for (k = 0x3F0; k >= 0; k -= 0x10) {
         *(u_long128 *)c = 0;
         c -= 0x10;
@@ -290,7 +290,7 @@ void op_vram_clear(s32 x0, s32 n)
             k0 = 0x30000040;
             __asm__("");
             *(u32 *)(p + 0x50) = k0;
-            *(u32 *)(p + 0x54) = (u32)tex;
+            *(u32 *)(p + 0x54) = (u32)(uptr)tex;
             __asm__(""); /* DEBT(ORDER) */
             x += 4;
             p += 0x60;
@@ -306,7 +306,7 @@ void op_vram_clear(s32 x0, s32 n)
             *(u32 *)p = k0;
             __asm__("");
             addr = 0x80000100;
-            addr = (u32)buf + addr;
+            addr = (u32)(uptr)buf + addr;
             __asm__ volatile("" : "+r"(addr));
             d = (volatile u32 *)0x10008000; /* volatile: DMA D0_CHCR (VIF0) (HW MMIO) */
             __asm__ volatile("" : "+r"(d));
@@ -346,8 +346,8 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
     u8 *buf = (u8 *)op_spr_alloc(0xC00);
     u32 *p;
     u8 *tex;
-    s32 c;
-    s32 end;
+    sptr c;
+    sptr end;
     s8 r, g, b;
     s32 i;
     s32 lim;
@@ -370,7 +370,7 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
     }
     p[1] = buf - (u8 *)0x80000000;
     __asm__(""); /* DEBT(ORDER) */
-    c = (s32)tex & 0x7FFFFFFF;
+    c = DMA_SCRATCHPAD_CPU(tex);
     r = col;
     g = col >> 8;
     end = c + 0x400;
@@ -418,7 +418,7 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
             k = 0x30000030;
             *(u32 *)(q + 0x50) = k;
             __asm__(""); /* DEBT(ORDER) */
-            *(u32 *)(q + 0x54) = (u32)tex;
+            *(u32 *)(q + 0x54) = (u32)(uptr)tex;
             x += 4;
             q += 0x60;
         }
@@ -630,7 +630,7 @@ static inline void link_ordered_packet(OpChain10 *pkt_, int priority, OpChain10 
         p = limit - 1;
     }
     p <<= 4;
-    head = (OpBucket10 *)(p + (int)head);
+    head = (OpBucket10 *)(p + (sptr)head);
 
     last = head->last;
     last->next = pkt;
@@ -753,7 +753,7 @@ s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 ban
             goto search; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         p++;
-    } while ((int)p < (int)end);
+    } while ((sptr)p < (sptr)end);
     return -1;
 found:
     e->fn = fn;

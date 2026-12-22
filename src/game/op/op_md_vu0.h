@@ -20,6 +20,8 @@
 #define OP_MD_OFFSET_vertices 0x394
 #define OP_MD_OFFSET_clip 0x398
 
+/* The scratch holds pointers, so the displacements describe the EE layout only. */
+#if defined(_R5900) || defined(__R5900__)
 typedef char ModelDrawOffsetCheck[
     (offsetof(ModelRenderScratch, orderingTable) == OP_MD_OFFSET_orderingTable &&
      offsetof(ModelRenderScratch, triangles) == OP_MD_OFFSET_triangles &&
@@ -34,6 +36,7 @@ typedef char ModelDrawOffsetCheck[
      offsetof(ModelRenderScratch, state.request.flags) == OP_MD_OFFSET_flags &&
      offsetof(ModelRenderScratch, vertices) == OP_MD_OFFSET_vertices &&
      offsetof(ModelRenderScratch, clip) == OP_MD_OFFSET_clip) ? 1 : -1];
+#endif
 
 /* The upper nibble of GIFtag byte 7 is NREG. Some paths include two
  * extra quadwords in the packet stride. */
