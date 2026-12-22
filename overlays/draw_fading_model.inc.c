@@ -110,7 +110,7 @@ void INIT_TRAIL(ModelTrail *trail, TrailRes *resource)
     trail->head = 0;
     trail->startScale = 1.0f;
     trail->endScale = 1.0f;
-    valid = (u8 *)trail + (u32)&((ModelTrail *)0)->valid[127];
+    valid = &trail->valid[127];
     for (i = 127; i >= 0; i--) {
         *valid-- = 0;
     }
