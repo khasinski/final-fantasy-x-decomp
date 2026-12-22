@@ -27,7 +27,7 @@ extern void func_01B1C9B8(void);
 extern void func_01B2CC48(void *a0);
 extern void func_01B2D050(void *a0);
 extern u8 D_01B00AF0[];
-extern void *D_01B00730;
+extern s32 D_01B00730;
 
 void func_01B1CC08(SCC08Obj *a0, SCC08Src *a1)
 {
