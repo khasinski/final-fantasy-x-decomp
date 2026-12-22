@@ -290,7 +290,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         int m = -0x8000;
         u_long128 k;
         obj->slots.count = n;
-        k = 0x3F8000003F8000003F8000003F800000;
+        k = U128(3F8000003F800000, 3F8000003F800000);
         __asm__("" :  : "r"(m), "r"(k)); /* DEBT(ORDER): prepare both initial counters before storing the capacity. */
         obj->cur_used = one;
         obj->slots.owner = obj;

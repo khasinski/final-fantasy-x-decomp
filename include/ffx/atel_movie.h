@@ -20,7 +20,8 @@ void ChN_ReadSystemMGRP(int a, int b);
 int Ch_ReadEventMgrp(int v);
 
 /* DEBT(TYPE): the originals pass the full int to these narrow-parameter setters (no sign/zero extension at the call),
-   so the callers see them unprototyped. */
+   so the callers see them unprototyped. Other compilers use the prototypes in funcs_chr.h. */
+#if defined(_R5900) || defined(__R5900__)
 void Sg_AccSetDrawMap();
 void Sg_AccSetDrawChr();
 void Sg_AccEnableBG();
@@ -28,6 +29,7 @@ void Sg_PlayerSetDiving();
 void Sg_SetMovieGomiAvoid();
 void Sg_MemSetFast();
 void Sg_SetMapAlphaFast();
+#endif
 
 extern AtelBattleEndStatus g_AtelBattleEndStatus;
 extern u8 g_TkVibrateVolume0;

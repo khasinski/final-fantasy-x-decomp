@@ -1778,11 +1778,11 @@ void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target)
     pkt->tex0Reg = 6ULL;
     pkt->tex1.data = 1ULL;
     pkt->tex1.reg = 0x14ULL;
-    pkt->st0 = (u_long128)0x000000003F8000000000000000000000;
-    pkt->rgbaq = (u_long128)0x00000080000000800000008000000080;
-    pkt->xyz0 = (u_long128)0x00000000FFFFFFFE0000780000007200;
-    pkt->st1 = (u_long128)0x000000003F8000003F8000003F800000;
-    pkt->xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
+    pkt->st0 = U128(000000003F800000, 0000000000000000);
+    pkt->rgbaq = U128(0000008000000080, 0000008000000080);
+    pkt->xyz0 = U128(00000000FFFFFFFE, 0000780000007200);
+    pkt->st1 = U128(000000003F800000, 3F8000003F800000);
+    pkt->xyz1 = U128(00000000FFFFFFFE, 0000880000008000);
     {
         GsEnvPacket *gs = &g_GsEnvInitPacket;
         pkt->restoreTex1 = gsEnvQuad(&gs->tex1);

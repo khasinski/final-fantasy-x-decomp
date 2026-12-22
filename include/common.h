@@ -28,6 +28,15 @@ typedef signed int sptr;
 /* 128-bit integer (one GPR, moved with lq/sq). Assigning (u_long128)0 gives `por rt,zero,zero; sq`. */
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 
+/* U128(hi, lo): two 16-digit hex halves without 0x. Only the period compiler accepts a literal over 64 bits. */
+#if defined(_R5900) || defined(__R5900__)
+#define U128(hi, lo) ((u_long128)0x##hi##lo)
+#define TEXT_SECTION __attribute__((section(".text"))) /* constant tables that the original keeps between functions */
+#else
+#define U128(hi, lo) (((u_long128)0x##hi##ULL << 64) | 0x##lo##ULL)
+#define TEXT_SECTION
+#endif
+
 /* Single-instruction inline asm (see docs/ASM_POLICY.md for when asm is allowed at all).
  * sync == sync.l (encoding 0x0000000f); sync.p is the pipeline barrier (0x0000040f). */
 #define SYNC() __asm__ volatile("sync")

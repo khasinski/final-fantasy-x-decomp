@@ -109,11 +109,11 @@ void opp_dbg_draw_texture(ScriptThread *o, OpusPool *b)
     pkt->header.tex0Reg = 6ULL;
     pkt->header.tex1 = 1ULL;
     pkt->header.tex1Reg = 0x14ULL;
-    pkt->sprite.st0 = (u_long128)0x000000003F8000000000000000000000;
-    pkt->sprite.rgba = (u_long128)0x00000080000000800000008000000080;
-    pkt->sprite.xyz0 = (u_long128)0x00000000FFFFFFFE0000780000007200;
-    pkt->sprite.st1 = (u_long128)0x000000003F8000003F8000003F800000;
-    pkt->sprite.xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
+    pkt->sprite.st0 = U128(000000003F800000, 0000000000000000);
+    pkt->sprite.rgba = U128(0000008000000080, 0000008000000080);
+    pkt->sprite.xyz0 = U128(00000000FFFFFFFE, 0000780000007200);
+    pkt->sprite.st1 = U128(000000003F800000, 3F8000003F800000);
+    pkt->sprite.xyz1 = U128(00000000FFFFFFFE, 0000880000008000);
     {
         GsEnvPacket *gs = &g_GsEnvInitPacket;
         pkt->sprite.restore = gsEnvQuad(&gs->tex1);
@@ -142,11 +142,11 @@ void opp_dbg_draw_texture_direct(u16 *src)
     pkt->alphaLow = 0xC8;
     pkt->alphaHigh = 0x80;
     pkt->alphaReg = 0x42ULL;
-    pkt->sprite.st0 = (u_long128)0x000000003F8000000000000000000000;
-    pkt->sprite.rgba = (u_long128)0x00000080000000800000008000000080;
-    pkt->sprite.xyz0 = (u_long128)0x00000000FFFFFFFE0000780000007200;
-    pkt->sprite.st1 = (u_long128)0x000000003F8000003F8000003F800000;
-    pkt->sprite.xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
+    pkt->sprite.st0 = U128(000000003F800000, 0000000000000000);
+    pkt->sprite.rgba = U128(0000008000000080, 0000008000000080);
+    pkt->sprite.xyz0 = U128(00000000FFFFFFFE, 0000780000007200);
+    pkt->sprite.st1 = U128(000000003F800000, 3F8000003F800000);
+    pkt->sprite.xyz1 = U128(00000000FFFFFFFE, 0000880000008000);
     pkt->sprite.restore = g_GsEnvInitPacket.tex1.quad;
     MMI_SQ_ZERO(0x0, pkt);
     pkt->header.dma.tag = 0x7000000A;
