@@ -94,8 +94,8 @@ extern Work9555_09555_1d08 *D_01B0ABE8;
 
 extern void func_00173650(void *);
 
-extern s32 func_01B03AA8(s32);
-extern s32 func_01B03AE0(s32, s32);
+extern void *func_01B03AA8(s32);
+extern void *func_01B03AE0(s32, s32);
 extern void func_01B04ED0(s32, void *);
 extern void func_01B051F8(s32);
 extern void *func_01B05268(s32);
