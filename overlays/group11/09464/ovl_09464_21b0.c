@@ -152,7 +152,7 @@ void func_01B021B0(Work09464 *work)
         __asm__ volatile("" : "+r"(a2v));
         a0p = *(void **)(r_5 + 0x0410);
         a1v = 5;
-        func_0014D3F0(7, 0, (int)func_002B49A0(a0p, a1v, a2v));
+        func_0014D3F0(7, 0, func_002B49A0(a0p, a1v, a2v));
     }
 
     {
