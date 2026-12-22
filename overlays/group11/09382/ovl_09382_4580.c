@@ -9,7 +9,7 @@ typedef struct {
 
 extern OvlPoolItem_09382_4580 *g_ovl_pool;
 
-OvlPoolItem_09382_4580 *ovl_09382_4580(void) {
+OvlPoolItem_09382_4580 *particle_obj_pool_alloc(void) {
     int i;
     int idx = g_ovl_pool_idx;
 

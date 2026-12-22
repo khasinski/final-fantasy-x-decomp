@@ -16,14 +16,14 @@ extern u8 g_ovl_mgr[];
 
 extern void **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(void *, void *);
-extern ShapeParticle *fn_ovl_5d30(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void ovl_09215_1038(Ovl09215Obj *obj)
 {
     int i;
 
     for (i = 0; i < 6; i++) {
-        ShapeParticle *part = fn_ovl_5d30();
+        ShapeParticle *part = simple_particle_pool_alloc();
         if (part == 0) {
             return;
         }
@@ -40,7 +40,7 @@ void ovl_09215_1038(Ovl09215Obj *obj)
     }
 
     for (i = 0; i < 6; i++) {
-        ShapeParticle *part = fn_ovl_5d30();
+        ShapeParticle *part = simple_particle_pool_alloc();
         if (part == 0) {
             return;
         }

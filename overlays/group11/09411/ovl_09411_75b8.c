@@ -18,14 +18,14 @@ extern int g_part_unk;
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_5718(P8Task *);
+extern void simple_particle_pool_update(P8Task *);
 
-void *ovl_09411_75b8(OvlPoolPart_09411_75b8 *buf, int count)
+void *simple_particle_pool_init(OvlPoolPart_09411_75b8 *buf, int count)
 {
 #include "shared/pool_part_09286_body.inc.c"
 }
 
-OvlPoolPart_09411_75b8 *ovl_09411_7650(void)
+OvlPoolPart_09411_75b8 *simple_particle_pool_alloc(void)
 {
     int i;
     int idx = g_part_cur;

@@ -34,7 +34,7 @@ extern void shape_draw_work_reset_packet(P8Task *);
 extern void fn_ovl_07d8(P8Task *);
 extern void fn_ovl_08b8(P8Task *);
 extern void fn_ovl_0900(P8Task *);
-extern int fn_ovl_0b50(int);
+extern int effect_get_caster_chr_id(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -57,7 +57,7 @@ int ovl_09097_05d0(void)
     flag = a0 >> 10;
     flag &= 1;
     g_ovl_54c0 = flag;
-    idx = fn_ovl_0b50(a0);
+    idx = effect_get_caster_chr_id(a0);
     g_ovl_54b4 = 0;
     val = g_ovl_tab_0040[idx];
     g_ovl_54b8 = val;

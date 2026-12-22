@@ -13,7 +13,7 @@ void effect_target_make_scale_rot_mtx(s32, void *, void *);
 void effect_target_set_org_mtx(s32, void *);
 void effect_target_set_calc_norm(s32, s32);
 void effect_color_flash_start(ColorTrack *, s32);
-void fn_01b0c258(Burst *, s32);
+void effect_zoom_blur_start(Burst *, s32);
 void Sg_SetFocus(s32, s32);
 
 void ovl_09206_49a8(void) {
@@ -94,7 +94,7 @@ void ovl_09206_49a8(void) {
         v0->timer = 0;
         v0->start = 0;
         v0->end = 0;
-        fn_01b0c258(v0, 50);
+        effect_zoom_blur_start(v0, 50);
     }
 
     Sg_SetFocus(0, 0);

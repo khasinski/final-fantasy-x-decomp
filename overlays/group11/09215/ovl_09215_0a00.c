@@ -19,7 +19,7 @@ extern void effect_targets_sort_list(int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void fn_ovl_5c98(void *, int);
+extern void simple_particle_pool_init(void *, int);
 
 int ovl_09215_0a00(void)
 {
@@ -43,7 +43,7 @@ int ovl_09215_0a00(void)
     t->group = 1;
     effect_task_enqueue(t);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0b58));
-    fn_ovl_5c98(p + 0x160000, 256);
+    simple_particle_pool_init(p + 0x160000, 256);
     t = effect_task_alloc(fn_ovl_0fa0);
     t->group = 2;
     effect_task_enqueue(t);

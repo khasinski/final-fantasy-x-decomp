@@ -38,7 +38,7 @@
       "particle_mgr_init": "0x01B03F08",
       "particle_mgr_start": "0x01B03FE0",
       "particle_apply_damage": "0x01B045A0",
-      "func_01B05A18": "0x01B05A18",
+      "simple_particle_pool_init": "0x01B05A18",
       "effect_sound_follower_start": "0x01B05E70"
     }
   },
@@ -81,7 +81,7 @@
       "effect_target_get_bone_pos": "0x01B01B60",
       "particle_mgr_get_shape_anim": "0x01B04570",
       "shape_player_init": "0x01B053A8",
-      "func_01B05AB0": "0x01B05AB0"
+      "simple_particle_pool_alloc": "0x01B05AB0"
     },
     "cflags": [
       "-O2"

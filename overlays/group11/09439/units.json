@@ -180,8 +180,8 @@
       "D_006F2D40": "0x006F2D40",
       "D_01B081AC": "0x01B081AC",
       "D_01B081B8": "0x01B081B8",
-      "func_01B00B18": "0x01B00B18",
-      "func_01B00D38": "0x01B00D38"
+      "effect_framebuffer_capture": "0x01B00B18",
+      "effect_framebuffer_restore": "0x01B00D38"
     }
   }
 ]

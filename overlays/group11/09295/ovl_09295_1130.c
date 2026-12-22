@@ -13,7 +13,7 @@ static inline void copy_vec(void *dst, void *src)
 
 
 extern int MsGetChrDir(s32, void *);
-extern ShapeParticle *func_01B05DB0(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 extern BounceParticle *func_01B061F8(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -43,7 +43,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
     v30[1] = ang;
 
     for (i = 0; i < 3; i++) {
-        ShapeParticle *p = func_01B05DB0();
+        ShapeParticle *p = simple_particle_pool_alloc();
         if (p == 0) {
             return;
         }
@@ -105,7 +105,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
     }
 
     for (i = 0; i < 3; i++) {
-        ShapeParticle *p = func_01B05DB0();
+        ShapeParticle *p = simple_particle_pool_alloc();
         if (p == 0) {
             return;
         }

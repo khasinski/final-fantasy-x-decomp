@@ -34,5 +34,5 @@ void ovl_09478_01b06998(void)
     p2->params[0] = 0.025f;
     p2->params[1] = 0.025f;
     p2->params[2] = 0.025f;
-    g_fn_fd00(p2, 0x50);
+    effect_zoom_blur_start(p2, 0x50);
 }

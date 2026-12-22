@@ -51,7 +51,7 @@ extern float D_01B007C0[];
 extern Work9555_09555_2fa8 *D_01B0ABE8;
 
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B0A5B8(void *, s32);
+extern void effect_zoom_blur_start(void *, s32);
 
 void func_01B02FA8(void)
 {
@@ -97,7 +97,7 @@ void func_01B02FA8(void)
     b->target = 0;
     b->w110 = 0;
     b->params[2] = 0;
-    func_01B0A5B8(b, 50);
+    effect_zoom_blur_start(b, 50);
 
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
@@ -139,7 +139,7 @@ void func_01B03130(void)
     b->target = 0;
     b->w110 = 0;
     b->params[2] = 0;
-    func_01B0A5B8(b, 50);
+    effect_zoom_blur_start(b, 50);
 
     effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
@@ -182,7 +182,7 @@ void func_01B032B0(void)
     b->target = 0;
     b->w110 = 0;
     b->params[2] = 0;
-    func_01B0A5B8(b, 50);
+    effect_zoom_blur_start(b, 50);
 
     effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);

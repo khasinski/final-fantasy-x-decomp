@@ -10,7 +10,7 @@ extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_set_calc_norm(s32, s32);
 extern void effect_color_flash_start(ColorTrack *, s32);
-extern void func_01B0BAA0(Burst *, s32);
+extern void effect_zoom_blur_start(Burst *, s32);
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -97,7 +97,7 @@ void func_01B04640(void) {
         v0->timer = 0;
         v0->start = 0;
         v0->end = 0;
-        func_01B0BAA0(v0, 0x32);
+        effect_zoom_blur_start(v0, 0x32);
     }
 
     Sg_SetFocus(0, 0);

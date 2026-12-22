@@ -11,7 +11,7 @@ extern struct {
 extern void particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void func_01B04ED8(ParticleModel *);
 extern void effect_color_flash_start(ColorTrack *, int);
-extern void func_01B0D208(Burst *, int);
+extern void effect_zoom_blur_start(Burst *, int);
 
 void func_01B04F20(void) {
     float matrix[4][4], point[4];
@@ -114,5 +114,5 @@ void func_01B04F20(void) {
     burst->start = 0;
     burst->end = 0;
     burst->scale = 0.05f;
-    func_01B0D208(burst, 40);
+    effect_zoom_blur_start(burst, 40);
 }

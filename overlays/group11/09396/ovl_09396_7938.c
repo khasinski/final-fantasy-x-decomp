@@ -10,7 +10,7 @@ EffectCamera *effect_camera_get_slot(int a0);
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
-void func_01B07938(ScreenProjection *a0)
+void effect_project_target_to_screen(ScreenProjection *a0)
 {
     float m0[16];
     float m1[16];

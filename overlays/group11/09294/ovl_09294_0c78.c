@@ -17,7 +17,7 @@ extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
-extern ShapeParticle *func_01B05BC8(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -50,7 +50,7 @@ void ovl_09294_0da0(P8CharacterPath *arg)
     if (arg->remaining & 1) {
         return;
     }
-    p = func_01B05BC8();
+    p = simple_particle_pool_alloc();
     if (p == 0) {
         return;
     }

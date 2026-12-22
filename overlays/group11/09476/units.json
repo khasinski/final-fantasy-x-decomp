@@ -59,7 +59,7 @@
       "effect_task_enqueue": "0x01B045F8",
       "particle_mgr_init": "0x01B046B8",
       "effect_script_start": "0x01B08280",
-      "func_01B086B8": "0x01B086B8"
+      "particle_obj_pool_init": "0x01B086B8"
     }
   },
   {
@@ -214,7 +214,7 @@
     "syms": {
       "D_01B087A0": "0x01B087A0",
       "particle_mgr_start": "0x01B04790",
-      "func_01B08708": "0x01B08708"
+      "particle_obj_pool_alloc": "0x01B08708"
     }
   },
   {

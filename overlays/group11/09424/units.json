@@ -139,7 +139,7 @@
       "effect_task_enqueue": "0x01B03F50",
       "particle_mgr_init": "0x01B04010",
       "particle_mgr_start": "0x01B040E8",
-      "func_01B05E38": "0x01B05E38",
+      "effect_screen_blur_start": "0x01B05E38",
       "effect_screen_shake_start": "0x01B05F40",
       "effect_sound_follower_start": "0x01B061D8"
     },

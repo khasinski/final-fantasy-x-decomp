@@ -7,7 +7,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void g_fn_2ae0(BeamPath *, float *, float *, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void g_fn_c650(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 
 void func_01B02CE0(void)
 {
@@ -30,5 +30,5 @@ void func_01B02CE0(void)
     blur->start = 60;
     blur->delay = 2;
     blur->end = 0;
-    g_fn_c650(blur, 14);
+    effect_screen_blur_start(blur, 14);
 }

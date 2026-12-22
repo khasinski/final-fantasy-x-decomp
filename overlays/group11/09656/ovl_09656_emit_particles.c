@@ -12,5 +12,5 @@
 #define MODEL_UPDATE func_01B02710
 #define INIT_COLOR effect_color_flash_start
 #define SET_OBJECT effect_target_set_damage_motion
-#define INIT_BURST func_01B0A3B8
+#define INIT_BURST effect_zoom_blur_start
 #include "../../emit_model_particles.inc.c"

@@ -11,7 +11,7 @@
     "syms": {
       "fn_0978": "0x01B00978",
       "fn_1268": "0x01B01268",
-      "func_01B01568": "0x01B01568",
+      "effect_get_caster_chr_id": "0x01B01568",
       "effect_motion_seq_init": "0x01B03330",
       "effect_motion_seq_update": "0x01B033E8",
       "effect_task_alloc": "0x01B03F08",
@@ -111,7 +111,7 @@
       "effect_script_particles_poll": "0x01B00E10",
       "func_01B00E90": "0x01B00E90",
       "func_01B00FE8": "0x01B00FE8",
-      "func_01B01568": "0x01B01568",
+      "effect_get_caster_chr_id": "0x01B01568",
       "effect_target_get_chr_id": "0x01B016F8",
       "effect_target_get_pos": "0x01B01948",
       "effect_target_get_width": "0x01B01CB8",

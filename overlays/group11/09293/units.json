@@ -35,7 +35,7 @@
       "particle_mgr_update": "0x01B051C0",
       "bezier_eval_quad": "0x01B05BC8",
       "shape_player_init": "0x01B064A8",
-      "func_01B06BB0": "0x01B06BB0"
+      "simple_particle_pool_alloc": "0x01B06BB0"
     },
     "container_layouts": [
       {
@@ -68,7 +68,7 @@
           "particle_mgr_update": "0x01B051C0",
           "bezier_eval_quad": "0x01B05BC8",
           "shape_player_init": "0x01B064A8",
-          "func_01B06BB0": "0x01B06BB0"
+          "simple_particle_pool_alloc": "0x01B06BB0"
         }
       },
       {
@@ -101,7 +101,7 @@
           "particle_mgr_update": "0x01B051A8",
           "bezier_eval_quad": "0x01B05BB0",
           "shape_player_init": "0x01B06490",
-          "func_01B06BB0": "0x01B06B98"
+          "simple_particle_pool_alloc": "0x01B06B98"
         }
       }
     ]
@@ -152,7 +152,7 @@
       "effect_task_enqueue": "0x01B04F48",
       "particle_mgr_init": "0x01B05008",
       "particle_mgr_start": "0x01B050E0",
-      "func_01B06B18": "0x01B06B18",
+      "simple_particle_pool_init": "0x01B06B18",
       "effect_color_flash_start": "0x01B06F70",
       "effect_screen_fade_gray_start": "0x01B07128",
       "effect_sound_follower_start": "0x01B07360"

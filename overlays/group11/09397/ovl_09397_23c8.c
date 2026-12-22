@@ -37,7 +37,7 @@ extern u8 D_01B0F490[];
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void func_01B09678(void *, int);
+extern void particle_obj_pool_init(void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -86,7 +86,7 @@ int func_01B023C8(void)
     func_01B02618();
     func_01B026C0();
     func_01B02748();
-    func_01B09678(base + 0x1C4000, 0x20);
+    particle_obj_pool_init(base + 0x1C4000, 0x20);
     effect_script_start(&D_01B09D80, D_01B00718);
     effect_set_map_color_mod(1);
 

@@ -6,10 +6,10 @@
 extern int g_hdr_210;
 extern int g_tbl_40[];
 
-extern int fn_0a38(void);
+extern int effect_get_caster_chr_id(void);
 
 void ovl_09109_0528(void)
 {
     MsEffectSetCameraBuf(0, (g_hdr_210 >> 10) & 1);
-    MsEffectSetCameraBuf(1, g_tbl_40[fn_0a38()]);
+    MsEffectSetCameraBuf(1, g_tbl_40[effect_get_caster_chr_id()]);
 }

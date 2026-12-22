@@ -9,7 +9,7 @@ extern void fn_ovl_init(void);
 extern int effect_run_camera_tasks(void);
 extern int effect_run_update_tasks(void);
 
-int ovl_09147_09d8(void)
+int effect_wait_ready_and_start_cast_motion(void)
 {
     if (op_et_cue_busy_check(1) != 0) {
         return 0;

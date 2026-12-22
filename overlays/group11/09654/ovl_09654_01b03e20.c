@@ -29,7 +29,7 @@ extern u8 g_sym_40f8[];
 
 extern void particle_mgr_init(void *a0, void *a1, void *a2, s32 a3);
 extern void func_01B04160(void);
-extern void func_01B0D458(void *a0, s32 a1);
+extern void particle_obj_pool_init(void *a0, s32 a1);
 extern void func_01B04250(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32 a0);
@@ -62,7 +62,7 @@ s32 ovl_09654_01b03e20(void)
         particle_mgr_init(d9d8, g_sym_0040, base, 0x40000);
     }
     func_01B04160();
-    func_01B0D458(base + 0x228000, 100);
+    particle_obj_pool_init(base + 0x228000, 100);
     func_01B04250();
     effect_script_start(&g_sym_da20, g_sym_0778);
     effect_script_start(&g_sym_da80, g_sym_0920);

@@ -8,8 +8,8 @@ typedef unsigned long u64;
 
 extern u64 g_GsEnvTestEntry;
 
-extern void func_01B01560(void);
-extern void func_01B01780(void);
+extern void effect_framebuffer_capture(void);
+extern void effect_framebuffer_restore(void);
 extern void TOBtlDrawWakkaLimitWindow(void);
 
 void func_01B01A40(void *arg0, void *arg1) {
@@ -20,12 +20,12 @@ void func_01B01A40(void *arg0, void *arg1) {
     s32 x0, x1, y0;
 
     if (D_01B0E1A4 == 0) {
-        func_01B01560();
+        effect_framebuffer_capture();
         Sg_SetPause(1);
         D_01B0E1A4 = 1;
     }
 
-    func_01B01780();
+    effect_framebuffer_restore();
     func_002DA610(0, 0);
     ch = sceDmaGetChan(2);
 

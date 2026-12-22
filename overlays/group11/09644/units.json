@@ -333,7 +333,7 @@
       "func_01B01408": "0x01B01408",
       "effect_script_start": "0x01B07CB0",
       "effect_set_map_color_mod": "0x01B03C30",
-      "func_01B08860": "0x01B08860",
+      "particle_obj_pool_init": "0x01B08860",
       "effect_task_alloc": "0x01B043C0",
       "effect_task_enqueue": "0x01B04588",
       "animated_particle_pool_init": "0x01B082C8",
@@ -374,7 +374,7 @@
     "syms": {
       "D_01B08A90": "0x01B08A90",
       "D_01B08948": "0x01B08948",
-      "func_01B088B0": "0x01B088B0",
+      "particle_obj_pool_alloc": "0x01B088B0",
       "particle_mgr_start": "0x01B04720"
     }
   }

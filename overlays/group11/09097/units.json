@@ -902,7 +902,7 @@
     "functions": 1,
     "discovered_code_bytes": 60,
     "syms": {
-      "fn_0b50": "0x01B00B50"
+      "effect_get_caster_chr_id": "0x01B00B50"
     },
     "cflags": [
       "-O2"
@@ -919,7 +919,7 @@
     "discovered_code_bytes": 224,
     "syms": {
       "effect_task_terminate_after_delay": "0x01B00520",
-      "fn_0b50": "0x01B00B50",
+      "effect_get_caster_chr_id": "0x01B00B50",
       "effect_target_set_motion_speed": "0x01B01958",
       "effect_motion_seq_update": "0x01B029D0",
       "animated_particle_pool_get_active_count": "0x01B04CF8",
@@ -1002,7 +1002,7 @@
       "fn_ovl_07d8": "0x01B007D8",
       "fn_ovl_08b8": "0x01B008B8",
       "fn_ovl_0900": "0x01B00900",
-      "fn_ovl_0b50": "0x01B00B50",
+      "effect_get_caster_chr_id": "0x01B00B50",
       "effect_motion_seq_init": "0x01B02918",
       "effect_task_alloc": "0x01B034F0",
       "effect_task_enqueue": "0x01B036B8",

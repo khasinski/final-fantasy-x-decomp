@@ -8,7 +8,7 @@ extern u8 *effect_camera_get_slot(s32 a0);
 extern void effect_copy_screen_camera_mtx(float (*a0)[4], float (*a1)[4]);
 extern void sceVu0RotTransPers(s32 *dst, float (*mat)[4], float *src, s32 a3);
 
-void ovl_09478_01b10040(u8 *a0)
+void effect_project_target_to_screen(u8 *a0)
 {
     float m0[4][4];
     float m1[4][4];

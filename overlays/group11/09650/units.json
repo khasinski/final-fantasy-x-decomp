@@ -186,7 +186,7 @@
       "effect_task_alloc": "0x01B05EA0",
       "effect_task_enqueue": "0x01B06068",
       "effect_color_flash_start": "0x01B098B0",
-      "func_01B09A20": "0x01B09A20"
+      "effect_screen_blur_start": "0x01B09A20"
     }
   },
   {

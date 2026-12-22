@@ -198,8 +198,8 @@
       "D_006F2D40": "0x006F2D40",
       "D_01B09068": "0x01B09068",
       "D_01B09074": "0x01B09074",
-      "func_01B00A48": "0x01B00A48",
-      "func_01B00C68": "0x01B00C68"
+      "effect_framebuffer_capture": "0x01B00A48",
+      "effect_framebuffer_restore": "0x01B00C68"
     },
     "container_layouts": [
       {
@@ -210,8 +210,8 @@
           "D_006F2D40": "0x006F2D40",
           "D_01B09068": "0x01B09068",
           "D_01B09074": "0x01B09074",
-          "func_01B00A48": "0x01B00A48",
-          "func_01B00C68": "0x01B00C68"
+          "effect_framebuffer_capture": "0x01B00A48",
+          "effect_framebuffer_restore": "0x01B00C68"
         }
       },
       {
@@ -222,8 +222,8 @@
           "D_006F2D40": "0x006F2D40",
           "D_01B09068": "0x01B0A600",
           "D_01B09074": "0x01B0A60C",
-          "func_01B00A48": "0x01B00FE0",
-          "func_01B00C68": "0x01B01200"
+          "effect_framebuffer_capture": "0x01B00FE0",
+          "effect_framebuffer_restore": "0x01B01200"
         }
       },
       {
@@ -234,8 +234,8 @@
           "D_006F2D40": "0x006F2D40",
           "D_01B09068": "0x01B0A2D0",
           "D_01B09074": "0x01B0A2DC",
-          "func_01B00A48": "0x01B00C68",
-          "func_01B00C68": "0x01B00E88"
+          "effect_framebuffer_capture": "0x01B00C68",
+          "effect_framebuffer_restore": "0x01B00E88"
         }
       },
       {
@@ -246,8 +246,8 @@
           "D_006F2D40": "0x006F2D40",
           "D_01B09068": "0x01B093B4",
           "D_01B09074": "0x01B093C0",
-          "func_01B00A48": "0x01B00C80",
-          "func_01B00C68": "0x01B00EA0"
+          "effect_framebuffer_capture": "0x01B00C80",
+          "effect_framebuffer_restore": "0x01B00EA0"
         }
       },
       {
@@ -258,8 +258,8 @@
           "D_006F2D40": "0x006F2D40",
           "D_01B09068": "0x01B0A320",
           "D_01B09074": "0x01B0A32C",
-          "func_01B00A48": "0x01B00FE0",
-          "func_01B00C68": "0x01B01200"
+          "effect_framebuffer_capture": "0x01B00FE0",
+          "effect_framebuffer_restore": "0x01B01200"
         }
       }
     ]

@@ -52,7 +52,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float vec3_distance(void *, void *);
-extern void fn_ovl_4e08(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
@@ -114,13 +114,13 @@ int ovl_09343_0988(void)
     f->start = 0;
     f->delay = 0;
     f->onFinish = 0;
-    fn_ovl_4e08(f, 30);
+    effect_screen_blur_start(f, 30);
     f++;
     f->onFinish = 0;
     f->start = 80;
     f->end = 0;
     f->delay = 110;
-    fn_ovl_4e08(f, 16);
+    effect_screen_blur_start(f, 16);
 
     effect_sound_follower_start(&g_ovl_5d70, g_ovl_res, g_ovl_dat_04f0, 1);
     g_ovl_5d70.target = -1;

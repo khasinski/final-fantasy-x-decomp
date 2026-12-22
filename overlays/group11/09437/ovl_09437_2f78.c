@@ -25,7 +25,7 @@ extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
-extern Ctx2D40_09437_2f78 *func_01B0A470(void);
+extern Ctx2D40_09437_2f78 *particle_obj_pool_alloc(void);
 
 static inline void copy_vec(float *dst, float *src)
 {
@@ -38,7 +38,7 @@ void func_01B02F78(void)
     int i;
 
     if (--s0->w1F24 == 0) {
-        Ctx2D40_09437_2f78 *s1 = func_01B0A470();
+        Ctx2D40_09437_2f78 *s1 = particle_obj_pool_alloc();
         if (s1 != 0) {
             float s = (op_random(0.2f) + 1.0f) * 0.02f;
             particle_mgr_start(D_01B0A228, s1, s, 11, 0, 0, 0);

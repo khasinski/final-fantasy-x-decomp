@@ -36,7 +36,7 @@ extern void particle_mgr_free_all(void *);
 extern void effect_camera_init(int);
 extern void effect_camera_free(void);
 extern EffectCamera *effect_camera_get_slot(int);
-extern void func_01B0AEE8(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void func_01B03890(void)
@@ -109,7 +109,7 @@ void func_01B03A70(void)
     p->onFinish = 0;
     p->end = 0;
     p->delay = 0;
-    func_01B0AEE8(p, 0x96);
+    effect_screen_blur_start(p, 0x96);
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x8000);
 }

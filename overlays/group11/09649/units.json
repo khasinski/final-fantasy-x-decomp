@@ -454,7 +454,7 @@
       "D_01B0B1F8": "0x01B0B1F8",
       "effect_target_make_scale_rot_mtx": "0x01B05888",
       "effect_screen_shake_start": "0x01B0A1D8",
-      "func_01B0AC88": "0x01B0AC88"
+      "effect_zoom_blur_start": "0x01B0AC88"
     }
   },
   {
@@ -563,7 +563,7 @@
       "effect_target_set_damage_motion": "0x01B05428",
       "particle_mgr_start": "0x01B069B8",
       "effect_color_flash_start": "0x01B0A068",
-      "func_01B0AC88": "0x01B0AC88"
+      "effect_zoom_blur_start": "0x01B0AC88"
     },
     "cflags": [
       "-O2"

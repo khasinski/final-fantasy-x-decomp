@@ -15,7 +15,7 @@ extern void *D_01B0A5F4;
 extern int sceGsSetDefLoadImage(GsLoadImage_09437 *, short, short, short, short, short, short, short);
 extern int sceGsExecLoadImage(GsLoadImage_09437 *, void *);
 
-void func_01B01200(void) {
+void effect_framebuffer_restore(void) {
     GsLoadImage_09437 img;
     DmaChannel *ch;
     Qword *p;

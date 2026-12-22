@@ -31,7 +31,7 @@ extern void D_01B022B8(P8PObj *);
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
-extern void func_01B09960(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 
 void func_01B02328(void)
@@ -100,14 +100,14 @@ void func_01B02328(void)
     s->blurs[0].onFinish = 0;
     firstBlur->end = 0;
     firstBlur->delay = 0x89;
-    func_01B09960(firstBlur, 0x1C);
+    effect_screen_blur_start(firstBlur, 0x1C);
 
     secondBlur = &s->blurs[1];
     secondBlur->start = 0x50;
     secondBlur->delay = 0xCC;
     s->blurs[1].onFinish = 0;
     secondBlur->end = 0x28;
-    func_01B09960(secondBlur, 0x4C);
+    effect_screen_blur_start(secondBlur, 0x4C);
 
     p15C8 = &s->shakes[0];
     effect_screen_shake_start(p15C8, 0x4C);

@@ -32,7 +32,7 @@ typedef struct {
 extern Obj9716_2 *D_01B07ED0;
 extern void *D_01B07ED8;
 
-extern Part9716 *func_01B07D70(void);
+extern Part9716 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
@@ -59,7 +59,7 @@ void func_01B01AD8(Timer9716 *a0)
         Part9716 *p;
 
         a0->w2C = func_002EFD78() % 6 + 5;
-        p = func_01B07D70();
+        p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
             particle_mgr_start(D_01B07E08, p, 1, 0, 0, 0, (f + 1.0f) * 0.3f);
@@ -80,7 +80,7 @@ void func_01B01C00(Timer9716 *a0)
         Part9716 *p;
 
         a0->w2C = func_002EFD78() % 6 + 5;
-        p = func_01B07D70();
+        p = particle_obj_pool_alloc();
         if (p != 0) {
             float f = op_random(0.2f);
             particle_mgr_start(D_01B07E08, p, 0, 0, 0, 0, (f + 1.0f) * 0.3f);

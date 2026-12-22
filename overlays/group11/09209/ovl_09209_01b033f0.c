@@ -25,7 +25,7 @@ extern State33f0 *D_01B0BD58;
 extern u8 D_01B0BC30[];
 extern void func_01B033E8(void);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B0AE68(BlurTrack *, s32);
+extern void effect_screen_blur_start(BlurTrack *, s32);
 
 void ovl_09209_01b033f0(void)
 {
@@ -48,6 +48,6 @@ void ovl_09209_01b033f0(void)
         p->end = v20;
         p->delay = 0;
         cur->h124 |= 1;
-        func_01B0AE68(p, 0x3C);
+        effect_screen_blur_start(p, 0x3C);
     }
 }

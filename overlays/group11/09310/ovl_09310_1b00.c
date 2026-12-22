@@ -6,7 +6,7 @@
 #include "externs.h"
 extern P8PppMgr D_01B07170;
 
-extern ShapeParticle *func_01B06768(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 extern void effect_target_get_bone_pos(int, int, float *, float *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
@@ -24,7 +24,7 @@ void func_01B01B00(void)
     }
     D_01B07164--;
 
-    p = func_01B06768();
+    p = simple_particle_pool_alloc();
     if (p == 0) {
         return;
     }
@@ -55,7 +55,7 @@ void func_01B01B00(void)
     p->colorFrame = -(t >> 1);
     p->endColor.rgba[3] = 0;
 
-    p = func_01B06768();
+    p = simple_particle_pool_alloc();
     if (p == 0) {
         return;
     }

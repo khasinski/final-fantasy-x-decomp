@@ -51,8 +51,8 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_apply_damage_all(void);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void func_01B066D0(void *, int);
-extern void func_01B06B28(BlurTrack *, int);
+extern void simple_particle_pool_init(void *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 
 static inline float wrap_angle(float v)
 {
@@ -143,7 +143,7 @@ int func_01B01278(void)
     t = effect_task_alloc(func_01B01B00);
     effect_task_enqueue(t);
 
-    func_01B066D0(base + 0x1A0000, 0x100);
+    simple_particle_pool_init(base + 0x1A0000, 0x100);
     {
         /* DEBT(REG): Keep &D_01B070F0 in $3 instead of $2. */
         register BlurTrack *p __asm__("$3") = &D_01B070F0;
@@ -151,7 +151,7 @@ int func_01B01278(void)
         p->start = 0x50;
         p->end = 0;
         p->delay = 0x76;
-        func_01B06B28(p, 0x50);
+        effect_screen_blur_start(p, 0x50);
     }
 
     t = effect_task_alloc(func_01B01740);

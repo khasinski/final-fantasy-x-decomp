@@ -365,7 +365,7 @@
       "effect_task_enqueue": "0x01B038B0",
       "particle_mgr_init": "0x01B03970",
       "particle_mgr_start": "0x01B03A48",
-      "fn_ovl_4530": "0x01B04530",
+      "particle_obj_pool_init": "0x01B04530",
       "g_ovl_buf": "0x01B98340",
       "g_ovl_cb_cfg": "0x01B00568",
       "g_ovl_dat_0040": "0x01B00040",
@@ -397,7 +397,7 @@
           "effect_task_enqueue": "0x01B038B0",
           "particle_mgr_init": "0x01B03970",
           "particle_mgr_start": "0x01B03A48",
-          "fn_ovl_4530": "0x01B04530",
+          "particle_obj_pool_init": "0x01B04530",
           "g_ovl_buf": "0x01B98340",
           "g_ovl_cb_cfg": "0x01B00568",
           "g_ovl_dat_0040": "0x01B00040",
@@ -424,7 +424,7 @@
     "discovered_code_bytes": 372,
     "syms": {
       "particle_mgr_start": "0x01B03A48",
-      "fn_ovl_4580": "0x01B04580",
+      "particle_obj_pool_alloc": "0x01B04580",
       "g_ovl_floor_y": "0x01B04618",
       "g_ovl_mgr": "0x01B04620",
       "g_ovl_objs": "0x01B04660"
@@ -439,7 +439,7 @@
         "text_end": "0x01B00D64",
         "syms": {
           "particle_mgr_start": "0x01B03A48",
-          "fn_ovl_4580": "0x01B04580",
+          "particle_obj_pool_alloc": "0x01B04580",
           "g_ovl_floor_y": "0x01B04618",
           "g_ovl_mgr": "0x01B04620",
           "g_ovl_objs": "0x01B04660"

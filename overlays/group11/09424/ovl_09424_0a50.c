@@ -44,7 +44,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void effect_sound_follower_start(void *, void *, void *, s32);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void *func_01B01330(void);
-extern void func_01B05E38(BlurTrack *, s32);
+extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void func_01B00D10(P8Task *);
 extern void func_01B00DD8(P8Task *);
@@ -105,7 +105,7 @@ s32 ovl_09424_0a50(void)
     D_01B08250.start = 0;
     D_01B08250.end = 0;
     D_01B08250.delay = 0;
-    func_01B05E38(&D_01B08250, 1);
+    effect_screen_blur_start(&D_01B08250, 1);
     D_01B08250.flags |= 1;
 
     effect_screen_shake_start(&D_01B08270, 1);

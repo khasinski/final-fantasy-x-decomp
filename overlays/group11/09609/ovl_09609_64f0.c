@@ -16,7 +16,7 @@ extern u8 *MsGetTargetListWakka(int, s32 *, s32, s32 *);
 extern void func_01B06980(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
-extern void func_01B0AA00(void);
+extern void effect_controller_poll_history(void);
 extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_script_run(EffectScript *);
@@ -35,7 +35,7 @@ void func_01B064F0(P8Task *arg0) {
         work->state = 1;
         break;
     case 1:
-        func_01B0AA00();
+        effect_controller_poll_history();
         if (effect_script_run(&D_01B0DEF8) == 1) {
             MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06720();

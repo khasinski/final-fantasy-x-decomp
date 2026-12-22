@@ -39,7 +39,7 @@
       "particle_mgr_update": "0x01B060D0",
       "effect_script_start": "0x01B08ED0",
       "effect_script_run": "0x01B08EF0",
-      "func_01B09678": "0x01B09678",
+      "particle_obj_pool_init": "0x01B09678",
       "func_01B09750": "0x01B09750",
       "func_01B098F8": "0x01B098F8"
     }
@@ -64,7 +64,7 @@
       "particle_mgr_start": "0x01B05FF0",
       "effect_color_flash_start": "0x01B08FF0",
       "effect_screen_fade_gray_start": "0x01B09440",
-      "func_01B096C8": "0x01B096C8",
+      "particle_obj_pool_alloc": "0x01B096C8",
       "func_01B09988": "0x01B09988",
       "func_01B099B8": "0x01B099B8"
     }

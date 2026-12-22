@@ -44,10 +44,10 @@ extern Work09640_09640 *D_01B08940;
 
 extern void Sg_SetFocus(int, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, int);
-extern void func_01B07798(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern void func_01B08350(void *, int);
+extern void effect_zoom_blur_start(void *, int);
 
 void ovl_09640_11f8(void)
 {
@@ -94,7 +94,7 @@ void ovl_09640_1250(void)
         a48c->end = 0;
         s1->v420.y = y - f9;
         s1->v3C0.y = y - f9;
-        func_01B07798(a48c, 1);
+        effect_screen_blur_start(a48c, 1);
     }
     effect_screen_shake_start(s0, 25);
     s0->flags |= 3;
@@ -117,7 +117,7 @@ void ovl_09640_1250(void)
     v0->params[1] = 0.05f;
     v0->params[0] = 0;
     v0->params[2] = 0;
-    func_01B08350(v0, 48);
+    effect_zoom_blur_start(v0, 48);
     effect_screen_fade_gray_start(s1->sub550, 16, 180, 0.5f, 1.0f);
 }
 

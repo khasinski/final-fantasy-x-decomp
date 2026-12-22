@@ -32,7 +32,7 @@ extern void *g_ovl_5d64;
 extern void fn_ovl_0bc8(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
 extern void fn_ovl_0c78(P8Task *);
-extern int fn_ovl_0e88(void);
+extern int effect_get_caster_chr_id(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, float *, int);
 extern void effect_targets_get_center_pos(u128 *);
@@ -43,7 +43,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_apply_damage_all(void);
-extern void fn_ovl_55e8(void *, int);
+extern void simple_particle_pool_init(void *, int);
 
 int ovl_09286_0960(void)
 {
@@ -64,7 +64,7 @@ int ovl_09286_0960(void)
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_5d60, 0x40000);
 
     state = &g_ovl_state;
-    idx = fn_ovl_0e88();
+    idx = effect_get_caster_chr_id();
     ctx = g_ovl_ctx;
     val = g_ovl_tab_0478[idx];
 
@@ -96,7 +96,7 @@ int ovl_09286_0960(void)
     t = effect_task_alloc(fn_ovl_0c78);
     effect_task_enqueue(t);
 
-    fn_ovl_55e8(p + 0x160000, 0x80);
+    simple_particle_pool_init(p + 0x160000, 0x80);
 
     t = effect_task_alloc(effect_script_particles_poll);
     t->group = 2;

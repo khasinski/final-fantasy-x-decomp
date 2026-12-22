@@ -221,7 +221,7 @@
       "particle_mgr_init": "0x01B06030",
       "effect_script_start": "0x01B09698",
       "animated_particle_pool_init": "0x01B09BA8",
-      "func_01B0A140": "0x01B0A140"
+      "particle_obj_pool_init": "0x01B0A140"
     }
   },
   {
@@ -258,7 +258,7 @@
       "particle_mgr_get_shape_anim": "0x01B06698",
       "shape_player_init": "0x01B074D0",
       "animated_particle_pool_alloc": "0x01B09C40",
-      "func_01B0A190": "0x01B0A190"
+      "particle_obj_pool_alloc": "0x01B0A190"
     }
   },
   {

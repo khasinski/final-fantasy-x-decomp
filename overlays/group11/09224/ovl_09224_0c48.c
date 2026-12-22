@@ -5,14 +5,14 @@ extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B06030[];
 extern u8 D_01B00400[];
 
-extern FlightParticle *func_01B05650(void);
+extern FlightParticle *simple_particle_pool_alloc(void);
 
 void ovl_09224_0c48(Flight *flight)
 {
     s32 i = 0;
 
     do {
-        FlightParticle *p = func_01B05650();
+        FlightParticle *p = simple_particle_pool_alloc();
         if (p == 0) {
             break;
         }

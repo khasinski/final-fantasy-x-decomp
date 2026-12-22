@@ -4,7 +4,7 @@
 
 extern void effect_task_free(P8Task *);
 
-void ovl_09343_4e50(P8Task *t) {
+void effect_screen_blur_task(P8Task *t) {
     BlurTrack *b = t->arg.work;
 
     if (b->delay > 0) {

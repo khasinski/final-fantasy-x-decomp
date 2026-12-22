@@ -7,7 +7,7 @@ extern u16 TkGetControlerReptHist(s32, s32, s32);
 extern u16 TkGetControlerTrigHist(s32, s32, s32);
 extern s32 TkGetLastSyncVCounter(void);
 
-void func_01B0AA00(void) {
+void effect_controller_poll_history(void) {
     s32 i;
     s32 j;
     s32 n;

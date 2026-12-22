@@ -432,7 +432,7 @@
     "functions": 1,
     "discovered_code_bytes": 80,
     "syms": {
-      "fn_0a38": "0x01B00A38",
+      "effect_get_caster_chr_id": "0x01B00A38",
       "g_hdr_210": "0x01B00210",
       "g_tbl_40": "0x01B00040"
     },
@@ -445,7 +445,7 @@
         "text_start": "0x01B00528",
         "text_end": "0x01B00578",
         "syms": {
-          "fn_0a38": "0x01B00A38",
+          "effect_get_caster_chr_id": "0x01B00A38",
           "g_hdr_210": "0x01B00210",
           "g_tbl_40": "0x01B00040"
         }
@@ -455,7 +455,7 @@
         "text_start": "0x01B00540",
         "text_end": "0x01B00590",
         "syms": {
-          "fn_0a38": "0x01B00B50",
+          "effect_get_caster_chr_id": "0x01B00B50",
           "g_hdr_210": "0x01B00210",
           "g_tbl_40": "0x01B00040"
         }
@@ -3412,7 +3412,7 @@
       "shape_draw_work_reset_packet": "0x01B00708",
       "fn_ovl_0738": "0x01B00738",
       "fn_ovl_07e8": "0x01B007E8",
-      "fn_ovl_0a38": "0x01B00A38",
+      "effect_get_caster_chr_id": "0x01B00A38",
       "effect_motion_seq_init": "0x01B02800",
       "effect_task_alloc": "0x01B033D8",
       "effect_task_enqueue": "0x01B035A0",

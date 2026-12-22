@@ -26,7 +26,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B075B8(void *, int);
+extern void simple_particle_pool_init(void *, int);
 
 int ovl_09411_0b00(void)
 {
@@ -48,7 +48,7 @@ int ovl_09411_0b00(void)
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B075B8(p + 0x160000, 0x100);
+    simple_particle_pool_init(p + 0x160000, 0x100);
     t = effect_task_alloc(effect_script_particles_poll);
     t->group = 2;
     effect_task_enqueue(t);

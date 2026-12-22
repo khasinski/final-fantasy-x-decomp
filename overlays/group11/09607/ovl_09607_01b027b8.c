@@ -8,7 +8,7 @@ void func_01B025B8(BeamPath *a0, float *a1, float *a2, float a3);
 void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
-void func_01B0AB10(BlurTrack *a0, int a1);
+void effect_screen_blur_start(BlurTrack *a0, int a1);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -38,5 +38,5 @@ void func_01B027B8(void)
     blur->start = 0x3C;
     blur->delay = 2;
     blur->end = 0;
-    func_01B0AB10(blur, 0xE);
+    effect_screen_blur_start(blur, 0xE);
 }

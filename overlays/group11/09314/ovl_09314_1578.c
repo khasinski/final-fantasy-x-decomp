@@ -6,7 +6,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern ShapeParticle *func_01B07C40(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 
 void ovl_09314_1578(P8Task *a0)
 {
@@ -31,7 +31,7 @@ void ovl_09314_1578(P8Task *a0)
     v10.w = 1.0f;
 
     for (i = 0; i < 6; i++) {
-        ShapeParticle *s1 = func_01B07C40();
+        ShapeParticle *s1 = simple_particle_pool_alloc();
         if (s1 == 0) {
             return;
         }

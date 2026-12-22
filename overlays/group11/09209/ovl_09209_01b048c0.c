@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern u8 *D_01B0BD58;
-extern void func_01B0B788(void *, s32);
+extern void effect_zoom_blur_start(void *, s32);
 
 static inline void copy_vec128(void *dst, void *src)
 {
@@ -34,5 +34,5 @@ void ovl_09209_01b048c0(void)
     *(float *)(p + 0xF8) = 0.03f;
     *(float *)(p + 0xFC) = 0.03f;
     *(float *)(p + 0x100) = 0.03f;
-    func_01B0B788(p, 0x75);
+    effect_zoom_blur_start(p, 0x75);
 }

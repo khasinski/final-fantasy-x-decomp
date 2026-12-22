@@ -28,7 +28,7 @@ int ovl_09108_1378(void)
     D_01B05480 = D_01B0B6C0;
     flag = (D_01B001E8 >> 11) & 1;
     D_01B0548C = flag;
-    idx = func_01B015F0();
+    idx = effect_get_caster_chr_id();
     D_01B05484 = 0;
     val = D_01B00040[idx];
     D_01B05488 = val;

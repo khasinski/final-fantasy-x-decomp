@@ -1,7 +1,7 @@
 #include "common.h"
 #include "externs.h"
 
-extern void func_01B0B788(void *, int);
+extern void effect_zoom_blur_start(void *, int);
 
 void func_01B03A38(void)
 {
@@ -22,5 +22,5 @@ void func_01B03A38(void)
     *(int *)(p + 0x120) = 0;
     *(int *)(p + 0x110) = 0;
     *(int *)(p + 0x100) = 0;
-    func_01B0B788(p, 0x14);
+    effect_zoom_blur_start(p, 0x14);
 }

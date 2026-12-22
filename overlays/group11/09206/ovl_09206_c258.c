@@ -44,12 +44,12 @@ extern QWord g_GsEnvTestEntry;
 TaskObj *effect_task_alloc(void (*fn)(TaskObj *));
 void effect_task_enqueue(TaskObj *t);
 void effect_task_free(TaskObj *t);
-void func_01B0C598(BlurObj *obj);
+void effect_project_target_to_screen(BlurObj *obj);
 float bezier_eval_quad(float a0, float a1, float a2, float a3);
 
-void func_01B0C2A0(TaskObj *t);
+void effect_zoom_blur_task(TaskObj *t);
 
-void func_01B0C258(BlurObj *a0, s32 a1)
+void effect_zoom_blur_start(BlurObj *a0, s32 a1)
 {
     TaskObj *t;
 
@@ -57,12 +57,12 @@ void func_01B0C258(BlurObj *a0, s32 a1)
     a0->w108 = a1;
     a0->w104 = a1;
     a0->w10C = 8;
-    t = effect_task_alloc(func_01B0C2A0);
+    t = effect_task_alloc(effect_zoom_blur_task);
     t->p14 = a0;
     effect_task_enqueue(t);
 }
 
-void func_01B0C2A0(TaskObj *t)
+void effect_zoom_blur_task(TaskObj *t)
 {
     BlurObj *s1 = t->p14;
     u32 sp00[4];
@@ -101,7 +101,7 @@ void func_01B0C2A0(TaskObj *t)
     s1->q[4].d[1] = 0x6ULL;
     s1->q[5].d[0] = 0x0000008000008080ULL;
     s1->q[5].d[1] = 0x3BULL;
-    func_01B0C598(s1);
+    effect_project_target_to_screen(s1);
 
     f21 = (float)s1->w114;
     f20 = (float)s1->w118;

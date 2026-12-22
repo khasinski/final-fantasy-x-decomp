@@ -148,7 +148,7 @@
       "effect_set_map_draw_group2": "0x01B057B8",
       "particle_mgr_start": "0x01B06268",
       "particle_mgr_free": "0x01B066D8",
-      "func_01B09A88": "0x01B09A88",
+      "effect_screen_blur_start": "0x01B09A88",
       "effect_screen_shake_start": "0x01B09B90"
     }
   },
@@ -272,7 +272,7 @@
       "particle_mgr_start": "0x01B06268",
       "particle_mgr_free": "0x01B066D8",
       "particle_mgr_get_shape_anim": "0x01B067F8",
-      "func_01B09A88": "0x01B09A88"
+      "effect_screen_blur_start": "0x01B09A88"
     }
   },
   {

@@ -48,7 +48,7 @@ void effect_task_free(void);
 int particle_mgr_update(void *a0, int a1);
 float bezier_eval_quad(float a0, float a1, float a2, float a3);
 void shape_player_init(ShapeParticle *a0, void *a1);
-ShapeParticle *func_01B06BB0(void);
+ShapeParticle *simple_particle_pool_alloc(void);
 
 int func_01B02210(void);
 int func_01B022A8(void);
@@ -93,7 +93,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
             return;
         }
     }
-    p = func_01B06BB0();
+    p = simple_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(p, op_oef2_a_get(&D_01B0D520, 9, 0));
         pos[0] = 1200.0f;
@@ -113,7 +113,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
             int c20 = 0x20;
             int c40 = 0x40;
             do {
-                p = func_01B06BB0();
+                p = simple_particle_pool_alloc();
                 if (p == 0) {
                     break;
                 }

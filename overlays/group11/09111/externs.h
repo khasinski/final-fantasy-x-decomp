@@ -6,7 +6,7 @@ extern int g_57d4;
 extern int g_57e0;
 extern void *g_5bc4;
 extern unsigned char g_res_data[];
-extern int ovl_0d20(void);
+extern int effect_get_caster_chr_id(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_apply_damage(int, int);

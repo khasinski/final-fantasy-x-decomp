@@ -26,7 +26,7 @@ int func_002F0008(char *, const char *, ...);
 void func_002B4340(void);
 int TkSyncV(int);
 int sceGsSwapDBuff(DBuff *, int);
-void func_01B022A8(void);
+void effect_controller_poll_history(void);
 int func_01B023D8(int);
 int func_01B02408(int);
 u16 TkGetControlerTrigHist(int, int, int);
@@ -47,7 +47,7 @@ void func_01B01768(int a0, int a1, int a2) {
         FlushCache(0);
         sceGsSwapDBuff(&db, frame);
         frame ^= 1;
-        func_01B022A8();
+        effect_controller_poll_history();
         if ((func_01B023D8(0) & 0x80) && (func_01B02408(0) & 0x10)) {
             break;
         }

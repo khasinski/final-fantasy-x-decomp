@@ -8,7 +8,7 @@ extern void D_01B037E0(ParticleModel *);
 extern void D_01B03800(ParticleModel *);
 
 extern void particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
-extern void func_01B0C650(BlurTrack *, s32);
+extern void effect_screen_blur_start(BlurTrack *, s32);
 
 void func_01B03930(void)
 {
@@ -52,5 +52,5 @@ void func_01B03930(void)
         blur->end = end;
     }
     blur->delay = 0;
-    func_01B0C650(blur, 0x2B);
+    effect_screen_blur_start(blur, 0x2B);
 }

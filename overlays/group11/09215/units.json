@@ -16,7 +16,7 @@
       "effect_task_alloc": "0x01B03BE8",
       "effect_task_enqueue": "0x01B03DB0",
       "particle_mgr_init": "0x01B03E70",
-      "fn_ovl_5c98": "0x01B05C98",
+      "simple_particle_pool_init": "0x01B05C98",
       "g_ovl_6100": "0x01B06100",
       "g_ovl_6108": "0x01B06108",
       "g_ovl_buf": "0x01BA9C80",
@@ -105,7 +105,7 @@
     "syms": {
       "particle_mgr_get_shape_anim": "0x01B044D8",
       "shape_player_init": "0x01B05310",
-      "fn_ovl_5d30": "0x01B05D30",
+      "simple_particle_pool_alloc": "0x01B05D30",
       "func_001ACED8": "0x001ACED8",
       "func_002B3DB0": "0x002B3DB0",
       "func_002DD0B0": "0x002DD0B0",

@@ -143,7 +143,7 @@ extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 extern void particle_mgr_free(void *, void *);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_color_flash_start(void *, s32);
-extern void func_01B09270(void *, s32);
+extern void effect_zoom_blur_start(void *, s32);
 
 void ovl_09646_14c8(P8Task *a0);
 void ovl_09646_1600(P8Task *);
@@ -472,7 +472,7 @@ void ovl_09646_1c60(void)
     b->target = 0;
     b->w110 = 0;
     b->params[2] = 0;
-    func_01B09270(b, 50);
+    effect_zoom_blur_start(b, 50);
 
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
@@ -514,7 +514,7 @@ void ovl_09646_1de8(void)
     b->target = 0;
     b->w110 = 0;
     b->params[2] = 0;
-    func_01B09270(b, 50);
+    effect_zoom_blur_start(b, 50);
 
     effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
@@ -557,7 +557,7 @@ void ovl_09646_1f68(void)
     b->target = 0;
     b->w110 = 0;
     b->params[2] = 0;
-    func_01B09270(b, 50);
+    effect_zoom_blur_start(b, 50);
 
     effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
     effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);

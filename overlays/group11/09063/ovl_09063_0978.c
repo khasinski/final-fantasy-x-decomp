@@ -21,7 +21,7 @@ extern u8 D_01B0C2B0[];
 
 extern s32 effect_target_get_chr_id(s32);
 extern s32 MsGetBtlGilAmount(s32);
-extern s32 func_01B01568(void);
+extern s32 effect_get_caster_chr_id(void);
 extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
@@ -67,7 +67,7 @@ void ovl_09063_0978(P8Task *task)
     }
 
     {
-        s32 r = func_01B01568();
+        s32 r = effect_get_caster_chr_id();
         effect_target_get_bone_pos(-1, D_01B00368[r], 0, &v00);
     }
     effect_target_get_pos(0, &v10, 4);

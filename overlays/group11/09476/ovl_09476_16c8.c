@@ -15,11 +15,11 @@ typedef struct {
 extern u8 D_01B087A0[];
 
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
-extern Ovl09476Obj *func_01B08708(void);
+extern Ovl09476Obj *particle_obj_pool_alloc(void);
 
 void ovl_09476_16c8(Ovl09476Obj *s1)
 {
-    Ovl09476Obj *s0 = func_01B08708();
+    Ovl09476Obj *s0 = particle_obj_pool_alloc();
 
     if (s0 != 0) {
         float r = (op_random_p(1.0f) + 0.5f) * 0.02f;
