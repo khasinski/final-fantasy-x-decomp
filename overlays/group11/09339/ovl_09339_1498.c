@@ -12,7 +12,7 @@ typedef struct {
 } Ovl09339State;
 
 typedef struct {
-    u32 w00;
+    void *w00;
     Ovl09339State *st;
 } Ovl09339Ctx;
 
@@ -24,7 +24,7 @@ typedef struct {
     float f2c;
 } Obj8A0;
 
-extern u8 g_0410[];
+extern void *g_0410;
 extern int g_0418;
 extern u8 g_0428;
 extern u8 g_0540[];
@@ -45,7 +45,7 @@ extern u8 g_0d50[];
 extern struct Chr *g_0e50;
 extern u8 g_0e58[];
 extern u8 g_7d60[];
-extern int g_7d8c;
+extern void *g_7d8c;
 
 struct Chr;
 extern struct Chr *MsGetChrHandle(int arg);
@@ -64,18 +64,23 @@ extern void fn_ovl_5ec8(void *);
 extern void fn_ovl_3450(void *);
 extern void fn_ovl_77c8(void *);
 
+typedef union {
+    void *p;
+    u32 u;
+} Slot1498;
+
 void ovl_09339_1498(Ovl09339Ctx *a0)
 {
     Ovl09339State *st = a0->st;
     union {
-        u32 buf0[6];
+        Slot1498 buf0[6];
         struct {
-            u32 pad[4];
-            u32 buf1[6];
+            Slot1498 pad[4];
+            void *buf1[6];
         } s;
     } u;
-    u32 arg30;
-    u32 arg34;
+    void *arg30;
+    void *arg34;
 #define buf0 (u.buf0)
 #define buf1 (u.s.buf1)
 
@@ -85,16 +90,16 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
 
     switch (st->state) {
     case 0:
-        buf0[0] = (u32)g_0c10;
-        buf0[1] = (u32)g_07f8;
+        buf0[0].p = g_0c10;
+        buf0[1].p = g_07f8;
         fn_ovl_2d20(buf0);
         g_0c10[0x30] = g_0428;
         g_0c10[0x31] |= 1;
         g_0e50 = MsGetChrHandle(20);
-        buf0[0] = (u32)g_0bd0;
-        buf0[1] = (u32)g_07f8;
-        buf0[2] = (u32)g_0e50;
-        buf0[3] = 13;
+        buf0[0].p = g_0bd0;
+        buf0[1].p = g_07f8;
+        buf0[2].p = g_0e50;
+        buf0[3].u = 13;
         fn_ovl_33c8(buf0);
         st->state = 10;
         /* fallthrough */
@@ -119,53 +124,53 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (st->t2 < 1.0f) {
             break;
         }
-        buf0[0] = (u32)g_0840;
-        buf0[1] = (u32)g_07f8;
+        buf0[0].p = g_0840;
+        buf0[1].p = g_07f8;
         fn_ovl_3958(buf0);
-        buf0[0] = (u32)&g_08a0[0];
-        buf0[1] = (u32)g_07f8;
+        buf0[0].p = &g_08a0[0];
+        buf0[1].p = g_07f8;
         fn_ovl_2850(buf0);
         g_08a0[0].f20 = 1.1f;
         g_08a0[0].f24 = 1.3f;
         g_08a0[0].f28 = 1.1f;
         g_08a0[0].f2c = 0.17f;
         {
-            u32 *p = buf1;
-            buf1[0] = (u32)g_0930;
-            p[1] = (u32)g_07f8;
-            p[2] = (u32)g_05d0;
-            p[3] = (u32)g_0bd0;
-            p[4] = (u32)g_05a0;
-            p[5] = (u32)&g_08a0[0];
+            void **p = buf1;
+            buf1[0] = g_0930;
+            p[1] = g_07f8;
+            p[2] = g_05d0;
+            p[3] = g_0bd0;
+            p[4] = g_05a0;
+            p[5] = &g_08a0[0];
             fn_ovl_4610(p);
         }
         g_0930[0x14C] = 1;
-        buf0[0] = (u32)g_0c50;
-        buf0[1] = (u32)g_0818;
-        buf0[2] = (u32)g_0930;
-        buf0[3] = (u32)g_7d8c;
-        buf0[4] = (u32)g_7d60;
-        buf0[5] = 1;
+        buf0[0].p = g_0c50;
+        buf0[1].p = g_0818;
+        buf0[2].p = g_0930;
+        buf0[3].p = g_7d8c;
+        buf0[4].p = g_7d60;
+        buf0[5].u = 1;
         fn_ovl_6770(buf0);
-        buf0[0] = (u32)g_0e58;
-        buf0[1] = (u32)g_07f8;
-        buf0[2] = (u32)g_0930;
-        buf0[3] = (u32)g_0540;
-        buf0[4] = *(u32 *)g_0410;
-        buf0[5] = 0;
+        buf0[0].p = g_0e58;
+        buf0[1].p = g_07f8;
+        buf0[2].p = g_0930;
+        buf0[3].p = g_0540;
+        buf0[4].p = g_0410;
+        buf0[5].u = 0;
         fn_ovl_5f00(buf0);
-        buf0[0] = (u32)g_0e58;
-        buf0[1] = 0;
+        buf0[0].p = g_0e58;
+        buf0[1].u = 0;
         fn_ovl_5ec8(buf0);
-        buf0[0] = (u32)(g_0e58 + 0x38);
-        buf0[1] = (u32)g_07f8;
-        buf0[2] = (u32)g_0930;
-        buf0[3] = (u32)g_0540;
-        buf0[4] = *(u32 *)g_0410;
-        buf0[5] = 1;
+        buf0[0].p = g_0e58 + 0x38;
+        buf0[1].p = g_07f8;
+        buf0[2].p = g_0930;
+        buf0[3].p = g_0540;
+        buf0[4].p = g_0410;
+        buf0[5].u = 1;
         fn_ovl_5f00(buf0);
-        buf0[0] = (u32)(g_0e58 + 0x38);
-        buf0[1] = 0;
+        buf0[0].p = g_0e58 + 0x38;
+        buf0[1].u = 0;
         fn_ovl_5ec8(buf0);
         st->t2 = 0.0f;
         st->state = 40;
@@ -176,12 +181,12 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
             break;
         }
         func_001CE050(20, 0xB2);
-        buf0[0] = (u32)&g_08a0[2];
-        buf0[1] = (u32)g_07f8;
+        buf0[0].p = &g_08a0[2];
+        buf0[1].p = g_07f8;
         fn_ovl_2850(buf0);
         func_002DD0B0(&g_08a0[2].f20, g_0bf0);
         g_0a70 = (u8 *)&g_08a0[2];
-        arg30 = (u32)(g_0bf0 - 0x20);
+        arg30 = g_0bf0 - 0x20;
         fn_ovl_3450(&arg30);
         st->state = 50;
         /* fallthrough */
@@ -191,27 +196,27 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (st->t2 < 0.4f) {
             break;
         }
-        buf0[0] = (u32)&g_08a0[1];
-        buf0[1] = (u32)g_07f8;
+        buf0[0].p = &g_08a0[1];
+        buf0[1].p = g_07f8;
         fn_ovl_2850(buf0);
         g_08a0[1].f20 = 1.0f;
         g_08a0[1].f24 = 1.0f;
         g_08a0[1].f28 = 1.0f;
         g_08a0[1].f2c = 0.16f;
-        buf0[0] = (u32)g_0a80;
-        buf0[1] = (u32)g_07f8;
-        buf0[2] = (u32)g_05d0;
-        buf0[3] = (u32)g_0c10;
-        buf0[4] = (u32)g_05a0;
-        buf0[5] = (u32)&g_08a0[1];
+        buf0[0].p = g_0a80;
+        buf0[1].p = g_07f8;
+        buf0[2].p = g_05d0;
+        buf0[3].p = g_0c10;
+        buf0[4].p = g_05a0;
+        buf0[5].p = &g_08a0[1];
         fn_ovl_4610(buf0);
         g_0a80[0x14C] = 1;
-        buf0[0] = (u32)g_0d50;
-        buf0[1] = (u32)g_0818;
-        buf0[2] = (u32)g_0a80;
-        buf0[3] = (u32)g_7d8c;
-        buf0[4] = (u32)g_7d60;
-        buf0[5] = 0;
+        buf0[0].p = g_0d50;
+        buf0[1].p = g_0818;
+        buf0[2].p = g_0a80;
+        buf0[3].p = g_7d8c;
+        buf0[4].p = g_7d60;
+        buf0[5].u = 0;
         fn_ovl_6770(buf0);
         func_001C5E90(g_0418, -5, 0);
         st->t2 = 0.0f;
