@@ -103,8 +103,8 @@ loop:
                     void **mp0 = args;
                     args[0] = ptrs[i];
                     mp0[1] = D_01B00978;
-                    args[2] = (void *)a1.v[j];
-                    *(u8 *)&args[3] = 0;
+                    ((struct { void *p0, *p1; s32 id; u8 flags; } *)args)->id = a1.v[j];
+                    ((struct { void *p0, *p1; s32 id; u8 flags; } *)args)->flags = 0;
                     func_01B0EF90(mp0);
                     break;
                 }
