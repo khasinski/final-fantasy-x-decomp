@@ -85,29 +85,30 @@ again:
             m[1] = tpl;
             stride80 = 0x50;
             __asm__("" : "+r"(stride80)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            msg[0] = (u8 *)(i * stride48) + (int)obj + 0x6590;
+            msg[0] = (i * stride48 + (u8 *)obj) + 0x6590;
             func_01B261F0(m);
 
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            /* DEBT(ORDER): (i * 0xA0 + (u8 *)obj->targets) delays lw past barrier and flips addu operands */
             msg[0] = (u8 *)(i * 0xA0) + (int)obj->targets + 0x20;
             __asm__("" : "+r"(stride48)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            msg[1] = (u8 *)(i * stride48) + (int)obj + 0x65B0;
+            msg[1] = (i * stride48 + (u8 *)obj) + 0x65B0;
             func_01B224C0(m);
 
             __asm__("" : "+r"(stride48)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             m[1] = tpl;
             msg[3] = 0;
-            p48 = (u8 *)(i * stride48) + (int)obj;
+            p48 = i * stride48 + (u8 *)obj;
             *(float *)(p48 + 0x65BC) = 1.0f;
             {
                 u8 *tpos = p48 + 0x6590;
-                msg[0] = (u8 *)(i * stride80) + (int)obj + 0x6C10;
+                msg[0] = (i * stride80 + (u8 *)obj) + 0x6C10;
                 msg[2] = tpos;
             }
             func_01B20BC8(m);
 
             __asm__("" : "+r"(stride80)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p80 = (u8 *)(i * stride80) + (int)obj;
+            p80 = i * stride80 + (u8 *)obj;
             *(float *)(p80 + 0x6C40) = 50.0f;
             *(float *)(p80 + 0x6C48) = 10.0f;
             *(float *)(p80 + 0x6C44) = 0.0f;
@@ -140,7 +141,7 @@ again:
         {
             register int m336 __asm__("$5") = 0x150; /* DEBT(REG): pin to match ee-gcc register allocation */
             prod = side * m336;
-            func_002DCE08(point, (u8 *)prod + (int)obj + 0x66C0, point);
+            func_002DCE08(point, (prod + (u8 *)obj) + 0x66C0, point);
         }
         func_01B1A6C8(&obj->slots[i], strength, point, obj->target_mat[target],
                       rnd & 0x3FFF, side * 2 - 1, obj->targets->entry[target].node,
@@ -182,18 +183,18 @@ again:
                     do {
                         int s48 = 0x30;
                         int s80;
-                        c0 = (u8 *)(i * s48) + (int)obj + 0x6590;
+                        c0 = (i * s48 + (u8 *)obj) + 0x6590;
                         s80 = 0x50;
                         __asm__("" : "+r"(s80)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         func_01B26338(&c0);
                         __asm__("" : "+r"(s48)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        c1 = (u8 *)(i * s48) + (int)obj + 0x6590;
+                        c1 = (i * s48 + (u8 *)obj) + 0x6590;
                         func_01B26240(&c1);
                         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        c2 = (u8 *)(i * s80) + (int)obj + 0x6C10;
+                        c2 = (i * s80 + (u8 *)obj) + 0x6C10;
                         func_01B20D88(&c2);
                         __asm__("" : "+r"(s80)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        c3 = (u8 *)(i * s80) + (int)obj + 0x6C10;
+                        c3 = (i * s80 + (u8 *)obj) + 0x6C10;
                         func_01B20C38(&c3);
                         i++;
                     } while (i < obj->targets->count);
