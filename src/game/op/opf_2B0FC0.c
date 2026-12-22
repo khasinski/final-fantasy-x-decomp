@@ -6,23 +6,14 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 
-#include "vu0.h"
+#include "opf_vu0.h"
 
 
 u16 *opf_normal(ScriptThread *thread, u16 *pc)
 {
-    float *base;
     u16 *ret;
-    base = thread->sub->params[0].xyz;
-    __asm__ volatile("lui      $3, 0x3d80\n\t"
-                     "qmtc2.ni $3, $vf26\n\t"
-                     "lqc2     $vf21, 0x10(%1)\n\t"
-                     "vmulx.xyzw $vf21, $vf21, $vf26x\n\t"
-                     "sqc2     $vf21, 0x60(%1)\n\t"
-                     "move     %0, %2"
-                     : "=&r"(ret)
-                     : "r"(base), "r"(pc)
-                     : "$3", "memory");
+
+    OPF_POS_FROM_PARAM(ret, thread->sub, pc);
     return ret;
 }
 
@@ -169,7 +160,7 @@ u16 *opf_cir2(ScriptThread *th, u16 *pc)
     f0 *= f0;
     f0 += f2;
     VU0_SQRT(bits, f0);
-    __asm__ volatile("mtc1 %1, %0" : "=f"(d) : "r"(bits));
+    MIPS_MTC1(d, bits);
     f1 = sub->params[0].xyz[0];
     r *= sc;
     f1 *= sc;
@@ -230,35 +221,18 @@ u16 *opf_sph(ScriptThread *th, u16 *pc)
     op_xyz_scale(point, sub->params[1].xyz, 0.0625f);
     op_apply_m_w1(point, th, point);
     q = *(u_long128 *)point;
-    /* EE GCC cannot truncate a quadword to u64 in C. Store XY without touching W. */
-    __asm__ volatile("sd %1, %2(%0)" : : "r"(sub), "r"(q), "i"(offsetof(ScriptSub, pos)) : "memory");
-    __asm__ volatile("pextuw %0, $0, %1" : "=&r"(z) : "r"(q));
+    OPF_STORE_XY(sub, offsetof(ScriptSub, pos), q);
+    OPF_GET_Z_APART(z, q);
     __builtin_memcpy(&sub->pos[2], &z, sizeof(z));
     return pc;
-}
-
-static inline u_long128 opfLerp(float *factor, float *start, float *end)
-{
-    u_long128 q;
-    u32 scaleBits = 0x3B800000; /* 1/256 */
-    __asm__ volatile("lqc2 $vf20, 0(%0)" : : "r"(factor) : "memory");
-    __asm__ volatile("lqc2 $vf22, 0(%0)" : : "r"(start) : "memory");
-    __asm__ volatile("lqc2 $vf23, 0(%0)" : : "r"(end) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf31" : : "r"(scaleBits));
-    __asm__ volatile("vsub.xyz $vf30, $vf23, $vf22");
-    __asm__ volatile("vmulx.xyz $vf30, $vf30, $vf20x");
-    __asm__ volatile("vmulx.xyz $vf30, $vf30, $vf31x");
-    __asm__ volatile("vadd.xyz $vf30, $vf30, $vf22");
-    __asm__ volatile("qmfc2.ni %0, $vf30" : "=r"(q));
-    return q;
 }
 
 /* Store xyz only. The fourth lane belongs to the script. */
 static inline void opfStorePosition(float *dst, u_long128 q)
 {
     u32 z;
-    __asm__ volatile("sd %1, 0(%0)" : : "r"(dst), "r"(q) : "memory");
-    __asm__ volatile("pextuw %0, $0, %1" : "=r"(z) : "r"(q));
+    OPF_STORE_XY(dst, 0, q);
+    OPF_GET_Z(z, q);
     __builtin_memcpy(&dst[2], &z, sizeof(z));
 }
 
@@ -290,7 +264,7 @@ u16 *opf_rel(ScriptThread *th, u16 *pc)
     end = second->pos;
     factor = sub->params[1].xyz;
     __asm__("" :  : "r"(factor)); /* DEBT(ORDER): Form both addresses before loading the scale. */
-    q = opfLerp(factor, start, end);
+    q = opf_lerp(factor, start, end);
     opfStorePosition(dst, q);
     return pc;
 }
@@ -313,7 +287,7 @@ u16 *opf_rel2(ScriptThread *th, u16 *pc)
     th->result.vectors[0].y = sub->params[1].xyz[1];
     th->result.vectors[0].z = sub->params[1].xyz[2];
     __asm__(""); /* DEBT(ORDER): Publish all three components before the VU load. */
-    q = opfLerp(factor, th->result.values[0], end);
+    q = opf_lerp(factor, th->result.values[0], end);
     opfStorePosition(dst, q);
     return pc;
 }

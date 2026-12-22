@@ -1857,4 +1857,32 @@ static inline float vu0_distance_xyz_gpr(const void *a, const void *b)
 #endif
 }
 
+/* ==== Added with the conversion of src/game/battle, tk, atel, chr and op/opf ==== */
+
+/* MMI_ASM_SQ with a second pointer that is prepared before it, the counterpart of MMI_ASM_LQ_IN2 */
+#if VU0_ASM
+#define MMI_ASM_SQ_IN2(r, off, n, a, b) \
+    __asm__ volatile("sq $" #r ", " #off "(%" #n ")" : : "r"(a), "r"(b) : "memory")
+#else
+#define MMI_ASM_SQ_IN2(r, off, n, a, b) MMI_ASM_SQ(r, off, (n) ? (u8 *)(b) : (u8 *)(a))
+#endif
+
+/* Constants that the original loads through the assembler's $at or relative to $gp. sym or offset says where the EE has the
+ * value, which other compilers take from the last argument.
+ *   MIPS_LD_CONST_VALUE(d, sym, value)          a double. Unlike MIPS_LD_CONST it is not volatile and declares $at
+ *   MIPS_LD_CONST_AFTER(d, sym, x, value)       the same in two instructions, not before x is known
+ *   MIPS_LWC1_GP(f, offset, value)              a float at $gp - offset */
+#if VU0_ASM
+#define MIPS_LD_CONST_VALUE(d, sym, value) \
+    __asm__(".set noat\n\tlui $1, %%hi(" #sym ")\n\tld %0, %%lo(" #sym ")($1)\n\t.set at" : "=r"(d) : : "$1")
+#define MIPS_LD_CONST_AFTER(d, sym, x, value) \
+    __asm__(".set noat\nlui $1, %%hi(" #sym ")\n.set at" : "+r"(x)); \
+    __asm__(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d), "+r"(x))
+#define MIPS_LWC1_GP(f, offset, value) __asm__("lwc1 %0, -" #offset "($gp)" : "=f"(f))
+#else
+#define MIPS_LD_CONST_VALUE(d, sym, value) ((d) = (value))
+#define MIPS_LD_CONST_AFTER(d, sym, x, value) ((d) = (value))
+#define MIPS_LWC1_GP(f, offset, value) ((f) = (value))
+#endif
+
 #endif /* VU0_H */

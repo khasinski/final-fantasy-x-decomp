@@ -932,7 +932,7 @@ static __inline__ void spriteTexture(GsAdPacket *q, u64 tex, u32 alpha)
 
     q[0].data = 0x1000000000000001UL;
     {
-        register u64 r14 asm("$3") = 0xE; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
+        register u64 r14 __asm__("$3") = 0xE; /* DEBT(REG): keep the GIF register selector in v1 during tag stores. */
         q[0].reg = r14;
     }
     q[1].data = 1;

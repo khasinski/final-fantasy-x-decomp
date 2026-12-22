@@ -9,6 +9,7 @@
 #include "ffx/chr_motion_names.h"
 #include "ffx/chr_gs_packet.h"
 #include "ffx/globals.h"
+#include "vu0.h"
 #undef Ch_ElemCalcQuaternion
 #undef tex_anim_no_set
 #undef Ch_ElemGetAttr
@@ -45,7 +46,7 @@ float Sg_AngleApproach(float a, float b, float step)
     register float c __asm__("$f2");
     float res;
 
-    __asm__("lwc1 %0, -0x7F64($gp)" : "=f"(c));
+    MIPS_LWC1_GP(c, 0x7F64, 3.141592f);
     diff = a - b;
     if (diff > c) {
         do {
@@ -628,7 +629,7 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, s32 *out, void *vec)
                     float c;
                     float s;
 
-                    __asm__("lwc1 %0, -0x7EA8($gp)" : "=f"(c));
+                    MIPS_LWC1_GP(c, 0x7EA8, 10000.0f);
                     s = c / p->f30 / p->f30 * p->f38;
                     d->x = e->offset[0] * s;
                     d->y = e->offset[1] * s;
