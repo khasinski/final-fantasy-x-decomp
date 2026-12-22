@@ -93,14 +93,14 @@ void func_01B021B0(Work09464 *work)
     }
 
     {
-        u32 hv1;
+        u8 *hv1;
         void *v1;
         float f0;
-        u32 hs2;
+        u8 *hs2;
         u.s20.u20.p[0] = primaryModel;
         r_5 = work->secondaryModel;
         work->scale.value.f[0] = f20;
-        hv1 = 0x01B00000;
+        hv1 = (u8 *)0x01B00000;
         /* DEBT(ORDER): Keep r_5, hv1 separate from the following address calculation. */
         __asm__ volatile("" : "+r"(r_5), "+r"(hv1));
         effect = r_5;
@@ -110,15 +110,15 @@ void func_01B021B0(Work09464 *work)
         /* DEBT(ORDER): Keep r_5 live across the adjacent argument stores. */
         __asm__ volatile("" : "+r"(r_5));
         reference = r_5;
-        v1 = (void *)(hv1 + 0x0880);
+        v1 = hv1 + 0x0880;
         work->scale.value.f[2] = f20;
         r_5 = work->link;
         f0 = 0.6f;
-        hs2 = 0x01B00000;
+        hs2 = (u8 *)0x01B00000;
         /* DEBT(ORDER): Keep r_5, f0, hs2 separate from the following address calculation. */
         __asm__ volatile("" : "+r"(r_5), "+r"(hs2) : "f"(f0));
         link = r_5;
-        d5d0 = (u8 *)(hs2 + 0x05D0);
+        d5d0 = hs2 + 0x05D0;
         work->scale.value.f[3] = f0;
         {
             r_4 = r_2;
@@ -180,13 +180,13 @@ void func_01B021B0(Work09464 *work)
 
     {
         float f0 = 0.0015f;
-        u32 ha1;
+        u8 *ha1;
         Param *a0m;
-        ha1 = 0x01B00000;
+        ha1 = (u8 *)0x01B00000;
         work->secondaryScale.value.f[2] = f20;
         /* DEBT(ORDER): Keep ha1 separate from the following address calculation. */
         __asm__ volatile("" : "+r"(ha1));
-        r_5 = (u8 *)(ha1 + 0x07F8);
+        r_5 = ha1 + 0x07F8;
         work->secondaryScale.value.f[0] = f20;
         a0m = p;
         /* DEBT(ORDER): Keep a0m live across the adjacent argument stores. */
@@ -328,34 +328,34 @@ void func_01B021B0(Work09464 *work)
     {
         /* DEBT(REG): Build the overlay base in the register used by the following lookup. */
         /* DEBT(REG): Preserve the base for the paired effect descriptors. */
-        register u32 hs2 __asm__("$18");
+        register u8 *hs2 __asm__("$18");
         void *v1p;
-        u32 hs3;
+        u8 *hs3;
         Param *a0m;
-        u32 hv1;
+        u8 *hv1;
         /* DEBT(REG): Keep the table address separate from the descriptor cursor. */
         /* DEBT(REG): Preserve the second descriptor through initialization of the first. */
         register u8 *dde0_r __asm__("$21");
         r_2 = (u8 *)0x01B00000;
         /* DEBT(ORDER): Keep r_2 separate from the following address calculation. */
         __asm__("");
-        hs2 = 0x01B00000;
+        hs2 = (u8 *)0x01B00000;
         /* DEBT(ORDER): Keep hs2 separate from the following address calculation. */
         __asm__ volatile("" : "+r"(hs2));
         v1p = *(void **)(r_2 + 0x0410);
-        de18 = (u8 *)(hs2 + 0x0E18);
+        de18 = hs2 + 0x0E18;
         work->phase = 0;
         r_2 = D_01B00B20;
-        hs3 = 0x01B00000;
+        hs3 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(hs3));
         p->p[2] = r_2;
-        d540 = (u8 *)(hs3 + 0x0540);
+        d540 = hs3 + 0x0540;
         u.s10.u10.p[4] = v1p;
         a0m = p;
-        hv1 = 0x01B00000;
+        hv1 = (u8 *)0x01B00000;
         u.s10.u10.p[0] = de18;
         __asm__ volatile("" : "+r"(a0m), "+r"(hv1), "+r"(de18));
-        r_3 = (void *)(hv1 + 0x07F8);
+        r_3 = hv1 + 0x07F8;
         p->p[3] = d540;
         p->p[1] = r_3;
         dde0_r = de18 - 0x38;
