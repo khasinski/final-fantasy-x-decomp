@@ -61,16 +61,25 @@ static __inline__ void call_4990(void *p0, void *p1, s32 p2, s32 p3, void *p4)
 
 static __inline__ void call_4798(void *p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7)
 {
-    void *m[8];
-    m[0] = p0;
-    m[1] = (void *)p1;
-    m[2] = (void *)p2;
-    m[3] = (void *)p3;
-    m[4] = (void *)p4;
-    m[5] = (void *)p5;
-    m[6] = (void *)p6;
-    m[7] = (void *)p7;
-    func_01B04798(m);
+    struct {
+        void *p0;
+        s32 p1;
+        s32 p2;
+        s32 p3;
+        s32 p4;
+        s32 p5;
+        s32 p6;
+        s32 p7;
+    } m;
+    m.p0 = p0;
+    m.p1 = p1;
+    m.p2 = p2;
+    m.p3 = p3;
+    m.p4 = p4;
+    m.p5 = p5;
+    m.p6 = p6;
+    m.p7 = p7;
+    func_01B04798(&m);
 }
 
 void ovl_09629_01b035a8(Obj35A8 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
