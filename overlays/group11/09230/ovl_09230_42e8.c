@@ -24,6 +24,7 @@ struct Update_09230_42e8 {
     u8 dirty, stamp;
     u8 pad06[10];
 };
+struct Chr;
 typedef struct {
     Node_09230_42e8 base;
     u8 pad30[0x30];
@@ -37,15 +38,14 @@ typedef struct {
     Matrix local, world;
     Vector origin;
     float from, delta, value;
-    int actor, element, relative, channel, animating, elapsed, duration;
+    struct Chr *actor;
+    int element, relative, channel, animating, elapsed, duration;
 } Motion_09230_42e8;
 
 extern void (*D_01B022C8[])(Matrix, Vector);
-struct Chr;
 extern void func_00110C30(struct Chr *chr, s32 i, float v);
-struct Chr;
 extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
-extern void func_00108DA0(struct Chr *chr, s32 i, s32 v);
+extern void func_00108DA0(struct Chr *chr, s32 i, void *v);
 
 static __inline__ float tenth(void)
 {
@@ -92,7 +92,7 @@ void func_01B042E8(Update_09230_42e8 *ctx)
                 m->animating = 0;
                 m->value = m->from + m->delta;
             }
-            func_00110C30((struct Chr *)m->actor, m->channel, m->value);
+            func_00110C30(m->actor, m->channel, m->value);
         }
         D_01B022C8[m->rotation_type](m->orientation, m->rotation->pos);
         func_002DD0B0(m->scale, m->scaling->pos);
@@ -125,11 +125,11 @@ void func_01B042E8(Update_09230_42e8 *ctx)
         func_002DCEC8(m->unit[2], mats[6]);
         func_002DD068(m->transform[2], m->unit[2], scale[2]);
         func_002DD0B0(m->transform[3], mats[7]);
-        func_002DCF48(mats, Ch_GetRootGlobalMatrix((struct Chr *)m->actor, 0));
+        func_002DCF48(mats, Ch_GetRootGlobalMatrix(m->actor, 0));
         func_002DCE38(m->world, mats, mats[4]);
         m->world[3][0] *= 1000000.0f;
         m->world[3][1] *= 1000000.0f;
         m->world[3][2] *= 1000000.0f;
-        func_00108DA0((struct Chr *)m->actor, m->element, (s32)m->world);
+        func_00108DA0(m->actor, m->element, m->world);
     }
 }
