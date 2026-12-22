@@ -13,7 +13,10 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `include/common.h` | `SYNC`, `SYNC_P`, `SYNC_DMA`, `EI`, `DI`, `BREAK`, `VU0_STORE_VF0` |
 | `include/ffx/vu0_sg.h` | Loops of the Sg model library over indexed vertices |
 | `src/game/particle/eiProg/ppp_bmp_vu0.h`, `ppp_refract_vu0.h` | Packet builders of two particle drawers |
-| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h`, `opu/opu_mdc_break_vu0.h` | Model drawers, 131 statements, **no C version yet** |
+| `src/game/particle/ke_vu0.h` | The ribbon and the haze sprite of `ke_2803C0.c`, and the bodies of the `KeVu0*` functions |
+| `src/game/op/opp_vu0.h`, `opu/opu_vu0.h`, `src/game/abm/abm_vu0.h` | Trails, lights and script animations; script commands; sphere grid |
+| `src/game/op/opu/opu_mdc_break_vu0.h` | The breaking model |
+| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model drawers, **no C version yet** |
 
 A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` in one source file. SIMD code belongs in `vu0_math.h`.
 
@@ -80,13 +83,14 @@ to compile for a port, which marks it as not converted. `VU0_LQC2` and `VU0_SQC2
 
 ## Order for the remaining files
 
-Pilot, done: `src/game/chr`, `src/game/main` and `src/game/particle`, except `ch_1074A8.c` (two loads relative to `$gp`) and `ke_2803C0.c`.
+Pilot, done: `src/game/chr` and `src/game/main`, except `ch_1074A8.c` (two loads relative to `$gp`).
+Also done: `src/game/particle`, `src/game/abm`, `src/game/op/opu` and `src/game/op/opp_*.c`.
 
 1. `rc/` (`rcbgFP`, `rcef_1A21E0`, `rcbgGuide`, `rcfxDamp`, `rcfxGravity`, `rcef_19FC00`, ...): small vector operations, most match a helper that exists.
 2. `yi/` (`yi_180B70`, `yi_18B680`), `battle/`, `tk/`, `atel/`, `sa/`, `menu/`: short blocks, few per function.
-3. `op/` without the model drawers (`op_2B4FF8`, `op_2B33F8`, `opf_2B0FC0`, `opp_2AF1D0` already have local inline functions: move them to the header).
-4. `abm/abm_25AEB0.c`, `op/opp_2AC750.c`, `op/opu/`: many single instructions around loops. Join them to whole operations first.
+3. `op/` without the model drawers (`op_2B4FF8`, `op_2B33F8`, `opf_2B0FC0` already have local inline functions: move them to the header).
+4. (done) `abm/`, `op/opp_*`, `op/opu/`.
 5. `platform/ffx_2DC*`, `platform_2DC2B0.c`: library matrix functions and COP0. A port replaces whole functions here.
-6. `op_md_vu0.h`, `op_shape_vu0.h`, `opu_mdc_break_vu0.h`, `ke_2803C0.c`: long hand-scheduled blocks with register state and clip flags.
-   Write the C from the comments and test it like `ppp_refract_vu0.h`.
+6. `op_md_vu0.h`, `op_shape_vu0.h`: long hand-scheduled blocks with register state and clip flags.
+   Write the C from the comments and test it like `ppp_refract_vu0.h` or `ke_vu0.h`.
 7. `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.

@@ -1527,6 +1527,23 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 }
 #endif
 
+/* C versions of the wrappers MIPS_ADDI and MIPS_ADDIU0 */
+#if !VU0_ASM
+#undef MIPS_ADDI
+#undef MIPS_ADDIU0
+#define MIPS_ADDI(v, imm) ((v) += (imm))
+#define MIPS_ADDIU0(d, imm) ((d) = (imm))
+#endif
+
+/* MIPS_LD_CONST in two statements */
+#if VU0_ASM
+#define MIPS_LD_CONST_SPLIT(d, sym) \
+    __asm__ volatile(".set noat\nlui $1, %hi(" #sym ")\n.set at"); \
+    __asm__ volatile(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d))
+#else
+#define MIPS_LD_CONST_SPLIT(d, sym) MIPS_LD_CONST(d, sym)
+#endif
+
 /* EE layout of a structure whose fields a helper names by their offset. The C versions use the fields. */
 #if VU0_ASM
 #define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[offsetof(type, member) == (offset) ? 1 : -1]

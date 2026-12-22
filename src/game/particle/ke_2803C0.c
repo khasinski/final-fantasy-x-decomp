@@ -12,81 +12,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_light.h"
 #include "ffx/particle_work_ext.h"
-
-/* DEBT(NAME): path and configuration field names are inferred from KeThBP_Update. */
-typedef struct KeThPath {
-    float pos[3];
-    float k;                    /* 0x0C */
-    float r1;                   /* 0x10 */
-    float dw;                   /* 0x14 */
-    float r0;                   /* 0x18 */
-    struct KeThPath *next;      /* 0x1C */
-} KeThPath;
-
-typedef struct KeThCfg {
-    u8 b00[8];
-    u8 pad08[4];
-    float f0C;
-    u8 b10[8];
-    u8 pad18[4];
-    float f1C;
-    float scl;                  /* 0x20 */
-    float lerp;                 /* 0x24 */
-    float angle;                /* 0x28 */
-    float w0;                   /* 0x2C */
-    float f30;
-    float speed;                /* 0x34 */
-    float f38;
-    float jitter;               /* 0x3C */
-    u8 depthMax;                /* 0x40 */
-    u8 mask;                    /* 0x41 */
-    u8 limit;                   /* 0x42 */
-    u8 pad43;
-} KeThCfg;
-
-struct KeThVtx {
-    float pos[3];
-    float w;                    /* 0x0C */
-    u8 pad10[8];
-    KeThBP *chain;              /* 0x18 */
-    float f1c;                  /* 0x1C */
-    Vec4 dir;                   /* 0x20 */
-};
-
-typedef struct KeThLink {
-    KeThBP *next;
-    KeThBP **pprev;
-} KeThLink;
-
-/* Each pool entry has a 0x40-byte header followed by maxSegs vertices (0x30
- * bytes each) and a 0x10-byte DMA tail. The first list links all active
- * nodes. A second link attaches a child to a vertex of its parent. */
-struct KeThBP {
-    KeThBP *next;               /* 0x00 */
-    KeThBP **pprev;             /* 0x04 */
-    KeThLink link;              /* 0x08: chain on the parent vertex */
-    KeThBP *self;               /* 0x10 */
-    KeThPath *path;             /* 0x14 */
-    float t;                    /* 0x18 */
-    u16 pos;                    /* 0x1C */
-    u8 depth;                   /* 0x1E */
-    u8 pad1F;
-    u16 qwc;                    /* 0x20 */
-    u8 pad22;
-    u8 dmaTagId;
-    u32 pad24;
-    u32 vifCmd;                 /* 0x28 */
-    u32 pad2C;
-    float f30;                  /* 0x30 */
-    u16 headIdx;                /* 0x34 */
-    u8 tailIdx;                 /* 0x36 */
-    u8 maxSegs;                 /* 0x37 */
-    u16 activeTail;             /* 0x38 */
-    u16 pad3A;
-    u16 activeHead;             /* 0x3C */
-    u16 flags;                  /* 0x3E */
-    KeThVtx v[1];               /* 0x40 */
-};
+#include "ke_vu0.h"
 
 void KeThVtx_DetachChildren(KeThVtx *vertex, int flags) {
     KeThBP *n;
@@ -155,41 +81,19 @@ typedef struct KeThDrawArg {
     void *texData;
 } KeThDrawArg;
 
-/* One GS packet qword as two doublewords (data, register) or four words */
-typedef union KeQw {
-    u64 d[2];
-    u32 w[4];
-} KeQw;
-
 extern KeQw g_KeThGifTagTable[3];      /* GIF tags: [0] setup, [1] strip body, [2] strip start / end */
 extern u_long128 g_KeThGifEndTag;
-
-typedef struct KeTestPacket {
-    u32 data[2];
-    u64 reg;
-} KeTestPacket;
 
 extern union {
     KeTestPacket test;
     u_long128 quad;
 } g_GsEnvTestEntry;
 
-/* Strip state shared by KeThBP_MkGifPk and its stages (0x40 bytes of scratch from op_spr_alloc) */
-typedef struct KeStrip {
-    KeQw *pkt;      /* 0x00: packet write pointer */
-    u8 *cur;        /* 0x04: current segment (0x30 bytes each) */
-    u8 pad8[0xC];
-    s32 stride;     /* 0x14: 0x30, or -0x30 for a trail drawn backwards */
-    u8 *start;      /* 0x18: packet pointer at entry */
-    s32 left;       /* 0x1C: segments left in the current run */
-    KeQw *tagAt;    /* 0x20 */
-    s32 pad24;
-    s32 count0;     /* 0x28: first run (up to the end of the ring) */
-    s32 count1;     /* 0x2C: second run (from the other end of the ring) */
-    u8 *src0;       /* 0x30 */
-    u8 *src1;       /* 0x34 */
-    s32 clip;       /* 0x38: clip flags of the last three points */
-} KeStrip;
+/* Scratch memory of a KeStrip, in quadwords: 0x40 bytes on the EE */
+#define KE_STRIP_SIZE ((sizeof(KeStrip) + 15) & ~15)
+
+/* Offset of the vertex before v[0] in KeThBP: 0x10 on the EE */
+#define KE_BP_BEFORE_V (offsetof(KeThBP, v) - sizeof(KeThVtx))
 
 /*
  * Draws one trail as a triangle strip.  The five stages below are GNU C nested functions: each is entered with the
@@ -211,281 +115,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         KeQw *tags = g_KeThGifTagTable;
         register KeStrip *s __asm__("$11") = st; /* DEBT(REG): hold strip state in t3 matching original strip asm */
 
-        __asm__ volatile("ori      $2, $0, 0x8000\n"
-                         "ctc2.ni  $2, $vi5\n"
-                         "lw       $5, 0x14(%1)\n"
-                         "lw       $7, 0x4(%1)\n"
-                         "lw       $8, 0x0(%1)\n"
-                         "lq       $9, 0x20(%0)\n"
-                         "lqc2     $vf31, 0x10($7)\n"
-                         "vmulz.w  $vf31, $vf31, $vf10z\n"
-                         "vsubw.w  $vf21, $vf0, $vf31w\n"
-                         "vmulax.xyzw ACC, $vf1, $vf11x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf11y\n"
-                         "vmaddaz.xyzw ACC, $vf3, $vf11z\n"
-                         "vmaddw.xyzw $vf11, $vf4, $vf11w\n"
-                         "vdiv     Q, $vf0w, $vf11w\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xyz $vf11, $vf11, Q\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi4.xy $vf31, $vf11\n"
-                         "vftoi0.zw $vf31, $vf11\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf11, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf11\n"
-                         "sq       $9, 0x0($8)\n"
-                         "vftoi0.xyz $vf26, $vf18\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x10($8)\n"
-                         "vnop\n"
-                         "cfc2.ni  $3, $vi16\n"
-                         "andi     $2, $3, 0xc0\n"
-                         "beqz     $2, 1f\n"
-                         "dsll     $3, $2, 4\n"
-                         "1:\n"
-                         "sqc2     $vf31, 0x20($8)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf12x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf12y\n"
-                         "vmaddaz.xyzw ACC, $vf3, $vf12z\n"
-                         "vmaddw.xyzw $vf12, $vf4, $vf12w\n"
-                         "vdiv     Q, $vf0w, $vf12w\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xyz $vf12, $vf12, Q\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf12, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf12\n"
-                         "vnop\n"
-                         "vaddq.y  $vf21, $vf0, Q\n"
-                         "vnop\n"
-                         "vmove.xyzw $vf20, $vf12\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "vsub.xy  $vf31, $vf12, $vf11\n"
-                         "vmul.xy  $vf30, $vf31, $vf31\n"
-                         "vaddy.x  $vf30, $vf30, $vf30y\n"
-                         "vsqrt    Q, $vf30x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vaddq.x  $vf30, $vf0, Q\n"
-                         "vdiv     Q, $vf0w, $vf30x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xy $vf14, $vf31, Q\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi0.xyzw $vf25, $vf18\n"
-                         "vadd.xyzw $vf31, $vf6, $vf9\n"
-                         "vmaxx.xyzw $vf31, $vf31, $vf0x\n"
-                         "vminiz.xyzw $vf6, $vf31, $vf7z\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi0.xyzw $vf24, $vf18\n"
-                         "lqc2     $vf31, 0x0($7)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf31x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf31y\n"
-                         "vmaddaz.xyzw ACC, $vf3, $vf31z\n"
-                         "vmaddw.xyzw $vf13, $vf4, $vf31w\n"
-                         "vdiv     Q, $vf0w, $vf13w\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xyz $vf13, $vf13, Q\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf13, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf13\n"
-                         "vnop\n"
-                         "vaddq.z  $vf21, $vf0, Q\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "dsrl     $2, $2, 4\n"
-                         "or       $3, $3, $2\n"
-                         "vsub.xy  $vf31, $vf13, $vf12\n"
-                         "vmul.xy  $vf23, $vf31, $vf31\n"
-                         "vaddy.x  $vf23, $vf23, $vf23y\n"
-                         "vsqrt    Q, $vf23x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vaddq.x  $vf23, $vf0, Q\n"
-                         "vdiv     Q, $vf0w, $vf23x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xy $vf29, $vf31, Q\n"
-                         "vaddw.x  $vf31, $vf21, $vf16w\n"
-                         "vmaxx.x  $vf21, $vf31, $vf0x\n"
-                         "vadd.xy  $vf31, $vf14, $vf29\n"
-                         "vmul.xy  $vf23, $vf31, $vf31\n"
-                         "vaddy.x  $vf23, $vf23, $vf23y\n"
-                         "vsqrt    Q, $vf23x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vaddq.x  $vf23, $vf0, Q\n"
-                         "vdiv     Q, $vf0w, $vf23x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xy $vf31, $vf31, Q\n"
-                         "vmr32.xyzw $vf30, $vf31\n"
-                         "vmulx.y  $vf30, $vf16, $vf31x\n"
-                         "vmulx.xy $vf30, $vf30, $vf21x\n"
-                         "vmulw.xy $vf30, $vf30, $vf21w\n"
-                         "vmuly.xy $vf30, $vf30, $vf21y\n"
-                         "vmulx.x  $vf30, $vf30, $vf7x\n"
-                         "vmuly.y  $vf30, $vf30, $vf7y\n"
-                         "vmove.xy $vf14, $vf29\n"
-                         "vaddz.y  $vf21, $vf0, $vf21z\n"
-                         "vadd.xy  $vf20, $vf12, $vf30\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vnop\n"
-                         "vmove.xyz $vf26, $vf24\n"
-                         "sqc2     $vf26, 0x30($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 2f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "2:\n"
-                         "sqc2     $vf31, 0x40($8)\n"
-                         "vmove.xy $vf15, $vf30\n"
-                         "vmulw.xy $vf27, $vf30, $vf7w\n"
-                         "vadd.xy  $vf20, $vf12, $vf27\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "sqc2     $vf24, 0x50($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 3f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "3:\n"
-                         "sqc2     $vf31, 0x60($8)\n"
-                         "vadd.xyzw $vf31, $vf5, $vf8\n"
-                         "vmaxx.xyzw $vf31, $vf31, $vf0x\n"
-                         "vminiz.xyzw $vf5, $vf31, $vf7z\n"
-                         "vmul.xyzw $vf18, $vf5, $vf17\n"
-                         "vftoi0.xyzw $vf29, $vf18\n"
-                         "vftoi4.xy $vf31, $vf12\n"
-                         "vftoi0.zw $vf31, $vf12\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf12, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf12\n"
-                         "sqc2     $vf29, 0x70($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 4f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "4:\n"
-                         "sqc2     $vf31, 0x80($8)\n"
-                         "vmuly.xyzw $vf27, $vf30, $vf16y\n"
-                         "vmulw.xyzw $vf29, $vf27, $vf7w\n"
-                         "vadd.xy  $vf20, $vf12, $vf29\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "sqc2     $vf24, 0x90($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 5f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "5:\n"
-                         "sqc2     $vf31, 0xA0($8)\n"
-                         "vadd.xy  $vf20, $vf12, $vf27\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vmove.xyz $vf26, $vf24\n"
-                         "sqc2     $vf26, 0xB0($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 6f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "6:\n"
-                         "sqc2     $vf31, 0xC0($8)\n"
-                         "vmove.xyzw $vf11, $vf12\n"
-                         "vmove.xyzw $vf12, $vf13\n"
-                         "addi     $8, $8, 0xD0\n"
-                         "add      $7, $7, $5\n"
-                         "sw       $3, 0x38(%1)\n"
-                         "sw       $7, 0x4(%1)\n"
-                         "sw       $8, 0x0(%1)"
-                         :
-                         : "r"(tags), "r"(s)
-                         : "$2", "$3", "$5", "$7", "$8", "$9", "memory");
+        KE_STRIP_START(s, tags);
         {
             register s32 n __asm__("$10") = s->left; /* DEBT(REG): decrement strip count in t2 */
             n--;
@@ -498,308 +128,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         KeQw *tags = g_KeThGifTagTable;
         KeStrip *s = st;
 
-        __asm__ volatile("ori      $2, $0, 0x8000\n"
-                         "ctc2.ni  $2, $vi5\n"
-                         "lw       $5, 0x14(%1)\n"
-                         "lw       $7, 0x4(%1)\n"
-                         "lq       $9, 0x10(%0)\n"
-                         "lw       $8, 0x0(%1)\n"
-                         "lw       $3, 0x38(%1)\n"
-                         "lw       $6, 0x1C(%1)\n"
-                         "blez     $6, 20f\n"
-                         "1:\n"
-                         "vmove.xyzw $vf19, $vf11\n"
-                         "vmove.xyzw $vf20, $vf12\n"
-                         "andi     $3, $3, 0xccc\n"
-                         "dsll     $3, $3, 4\n"
-                         "lqc2     $vf31, 0x10($7)\n"
-                         "vmulz.w  $vf31, $vf31, $vf10z\n"
-                         "vsubw.w  $vf21, $vf0, $vf31w\n"
-                         "lqc2     $vf13, 0x0($7)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf13x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf13y\n"
-                         "vmaddaz.xyzw ACC, $vf3, $vf13z\n"
-                         "vmaddw.xyzw $vf13, $vf4, $vf13w\n"
-                         "vdiv     Q, $vf0w, $vf13w\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi0.xyzw $vf25, $vf18\n"
-                         "vadd.xyzw $vf31, $vf6, $vf9\n"
-                         "vmaxx.xyzw $vf31, $vf31, $vf0x\n"
-                         "vminiz.xyzw $vf6, $vf31, $vf7z\n"
-                         "sq       $9, 0x0($8)\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi0.xyzw $vf24, $vf18\n"
-                         "vmulq.xyz $vf13, $vf13, Q\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf13, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf13\n"
-                         "vaddq.z  $vf21, $vf0, Q\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "dsrl     $2, $2, 4\n"
-                         "or       $3, $3, $2\n"
-                         "vsub.xy  $vf31, $vf13, $vf12\n"
-                         "vmul.xy  $vf23, $vf31, $vf31\n"
-                         "vaddy.x  $vf23, $vf23, $vf23y\n"
-                         "vsqrt    Q, $vf23x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vaddq.x  $vf23, $vf0, Q\n"
-                         "vdiv     Q, $vf0w, $vf23x\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xy $vf29, $vf31, Q\n"
-                         "vadd.xy  $vf31, $vf14, $vf29\n"
-                         "vmul.xy  $vf23, $vf31, $vf31\n"
-                         "vaddy.x  $vf23, $vf23, $vf23y\n"
-                         "vsqrt    Q, $vf23x\n"
-                         "vmove.xy $vf14, $vf29\n"
-                         "vnop\n"
-                         "vmulx.xy $vf29, $vf7, $vf21x\n"
-                         "vnop\n"
-                         "vmulw.xy $vf29, $vf29, $vf21w\n"
-                         "vnop\n"
-                         "vaddq.x  $vf23, $vf0, Q\n"
-                         "vdiv     Q, $vf0w, $vf23x\n"
-                         "vmuly.xy $vf29, $vf29, $vf21y\n"
-                         "vaddz.y  $vf21, $vf0, $vf21z\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vmulq.xy $vf31, $vf31, Q\n"
-                         "vmr32.xyzw $vf30, $vf31\n"
-                         "vmulx.y  $vf30, $vf16, $vf31x\n"
-                         "vmul.xy  $vf30, $vf30, $vf29\n"
-                         "vadd.xy  $vf19, $vf11, $vf15\n"
-                         "vftoi4.xy $vf31, $vf19\n"
-                         "vftoi0.zw $vf31, $vf19\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf19, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf19\n"
-                         "vnop\n"
-                         "vmove.xyz $vf26, $vf25\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x10($8)\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 2f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "2:\n"
-                         "sqc2     $vf31, 0x20($8)\n"
-                         "vadd.xy  $vf20, $vf12, $vf30\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vnop\n"
-                         "vmove.xyz $vf26, $vf24\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x30($8)\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 3f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "3:\n"
-                         "sqc2     $vf31, 0x40($8)\n"
-                         "vmulw.xy $vf29, $vf15, $vf7w\n"
-                         "vmuly.xy $vf28, $vf15, $vf16y\n"
-                         "vmove.xy $vf15, $vf30\n"
-                         "vmulw.xy $vf27, $vf30, $vf7w\n"
-                         "vadd.xy  $vf19, $vf11, $vf29\n"
-                         "vftoi4.xy $vf31, $vf19\n"
-                         "vftoi0.zw $vf31, $vf19\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf19, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf19\n"
-                         "vnop\n"
-                         "sqc2     $vf25, 0x50($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 4f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "4:\n"
-                         "sqc2     $vf31, 0x60($8)\n"
-                         "vadd.xy  $vf20, $vf12, $vf27\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vnop\n"
-                         "sqc2     $vf24, 0x70($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 5f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "5:\n"
-                         "sqc2     $vf31, 0x80($8)\n"
-                         "vmul.xyzw $vf18, $vf5, $vf17\n"
-                         "vftoi0.xyzw $vf27, $vf18\n"
-                         "vadd.xyzw $vf31, $vf5, $vf8\n"
-                         "vmaxx.xyzw $vf29, $vf31, $vf0x\n"
-                         "vminiz.xyzw $vf5, $vf29, $vf7z\n"
-                         "vmul.xyzw $vf18, $vf5, $vf17\n"
-                         "vftoi0.xyzw $vf29, $vf18\n"
-                         "vftoi4.xy $vf31, $vf11\n"
-                         "vftoi0.zw $vf31, $vf11\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf11, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf11\n"
-                         "vnop\n"
-                         "sqc2     $vf27, 0x90($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 6f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "6:\n"
-                         "sqc2     $vf31, 0xA0($8)\n"
-                         "vftoi4.xy $vf31, $vf12\n"
-                         "vftoi0.zw $vf31, $vf12\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf12, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf12\n"
-                         "vnop\n"
-                         "sqc2     $vf29, 0xB0($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 7f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "7:\n"
-                         "sqc2     $vf31, 0xC0($8)\n"
-                         "vmuly.xy $vf27, $vf30, $vf16y\n"
-                         "vmulw.xy $vf30, $vf28, $vf7w\n"
-                         "vmulw.xy $vf29, $vf27, $vf7w\n"
-                         "vadd.xy  $vf19, $vf11, $vf30\n"
-                         "vftoi4.xy $vf31, $vf19\n"
-                         "vftoi0.zw $vf31, $vf19\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf19, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf19\n"
-                         "vnop\n"
-                         "sqc2     $vf25, 0xD0($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 8f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "8:\n"
-                         "sqc2     $vf31, 0xE0($8)\n"
-                         "vadd.xy  $vf20, $vf12, $vf29\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vnop\n"
-                         "sqc2     $vf24, 0xF0($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 9f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "9:\n"
-                         "sqc2     $vf31, 0x100($8)\n"
-                         "vadd.xy  $vf19, $vf11, $vf28\n"
-                         "vftoi4.xy $vf31, $vf19\n"
-                         "vftoi0.zw $vf31, $vf19\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf19, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf19\n"
-                         "vnop\n"
-                         "vmove.xyz $vf26, $vf25\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x110($8)\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 10f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "10:\n"
-                         "sqc2     $vf31, 0x120($8)\n"
-                         "vadd.xy  $vf20, $vf12, $vf27\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vnop\n"
-                         "vmove.xyz $vf26, $vf24\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x130($8)\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 11f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "11:\n"
-                         "sqc2     $vf31, 0x140($8)\n"
-                         "vmove.xyzw $vf11, $vf12\n"
-                         "vmove.xyzw $vf12, $vf13\n"
-                         "addi     $8, $8, 0x150\n"
-                         "add      $7, $7, $5\n"
-                         "addi     $6, $6, -1\n"
-                         "bgtz     $6, 1b\n"
-                         "vnop\n"
-                         "20:\n"
-                         "sw       $3, 0x38(%1)\n"
-                         "sw       $8, 0x0(%1)\n"
-                         "sw       $6, 0x1C(%1)\n"
-                         "sw       $7, 0x4(%1)"
-                         :
-                         : "r"(tags), "r"(s)
-                         : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "memory");
+        KE_STRIP_BODY(s, tags);
     }
     /* strip end */
     void KeThBP_MkGifPkStripEnd(void)
@@ -809,150 +138,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
 
         st->tagAt = st->pkt;
         s = st;
-        __asm__ volatile("ori      $2, $0, 0x8000\n"
-                         "ctc2.ni  $2, $vi5\n"
-                         "lw       $5, 0x14(%1)\n"
-                         "lw       $7, 0x4(%1)\n"
-                         "lw       $8, 0x0(%1)\n"
-                         "lq       $9, 0x20(%0)\n"
-                         "lw       $3, 0x38(%1)\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi4.xy $vf31, $vf12\n"
-                         "vftoi0.zw $vf31, $vf12\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf12, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf12\n"
-                         "sq       $9, 0x0($8)\n"
-                         "vftoi0.xyz $vf26, $vf18\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x10($8)\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $2, 1f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "1:\n"
-                         "sqc2     $vf31, 0x20($8)\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi0.xyzw $vf25, $vf18\n"
-                         "vadd.xyzw $vf31, $vf6, $vf9\n"
-                         "vmaxx.xyzw $vf31, $vf31, $vf0x\n"
-                         "vminiz.xyzw $vf6, $vf31, $vf7z\n"
-                         "vmul.xyzw $vf18, $vf6, $vf17\n"
-                         "vftoi0.xyzw $vf24, $vf18\n"
-                         "vaddw.x  $vf31, $vf21, $vf16w\n"
-                         "vmaxx.x  $vf21, $vf31, $vf0x\n"
-                         "vmove.xy $vf14, $vf29\n"
-                         "vaddz.y  $vf21, $vf0, $vf21z\n"
-                         "vadd.xy  $vf20, $vf11, $vf15\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vnop\n"
-                         "vmove.xyz $vf26, $vf24\n"
-                         "vnop\n"
-                         "sqc2     $vf26, 0x30($8)\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 2f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "2:\n"
-                         "sqc2     $vf31, 0x40($8)\n"
-                         "vmulw.xy $vf27, $vf15, $vf7w\n"
-                         "vadd.xy  $vf20, $vf11, $vf27\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "sqc2     $vf24, 0x50($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 3f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "3:\n"
-                         "sqc2     $vf31, 0x60($8)\n"
-                         "vadd.xyzw $vf31, $vf5, $vf8\n"
-                         "vmaxx.xyzw $vf31, $vf31, $vf0x\n"
-                         "vminiz.xyzw $vf5, $vf31, $vf7z\n"
-                         "vmul.xyzw $vf18, $vf5, $vf17\n"
-                         "vftoi0.xyzw $vf29, $vf18\n"
-                         "vftoi4.xy $vf31, $vf11\n"
-                         "vftoi0.zw $vf31, $vf11\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf11, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf11\n"
-                         "sqc2     $vf29, 0x70($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 4f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "4:\n"
-                         "sqc2     $vf31, 0x80($8)\n"
-                         "vmuly.xy $vf27, $vf15, $vf16y\n"
-                         "vmulw.xy $vf29, $vf27, $vf7w\n"
-                         "vadd.xy  $vf20, $vf11, $vf29\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "sqc2     $vf24, 0x90($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 5f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "5:\n"
-                         "sqc2     $vf31, 0xA0($8)\n"
-                         "vadd.xy  $vf20, $vf11, $vf27\n"
-                         "vftoi4.xy $vf31, $vf20\n"
-                         "vftoi0.zw $vf31, $vf20\n"
-                         "ctc2.ni  $0, $vi16\n"
-                         "vsub.xyw $vf0, $vf20, $vf0\n"
-                         "vsub.xy  $vf0, $vf10, $vf20\n"
-                         "vmove.xyz $vf26, $vf24\n"
-                         "sqc2     $vf26, 0xB0($8)\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $2, $vi16\n"
-                         "andi     $2, $2, 0xc0\n"
-                         "or       $3, $3, $2\n"
-                         "beqz     $3, 6f\n"
-                         "vnop\n"
-                         "vmfir.w  $vf31, $vi5\n"
-                         "6:\n"
-                         "sqc2     $vf31, 0xC0($8)\n"
-                         "sw       $7, 0x4(%1)\n"
-                         "sw       $8, 0x0(%1)"
-                         :
-                         : "r"(tags), "r"(s)
-                         : "$2", "$3", "$5", "$7", "$8", "$9", "memory");
+        KE_STRIP_END(s, tags);
         s->pkt = (KeQw *)((u8 *)s->pkt + 0xD0);
     }
     /* next segment position into $vf11 */
@@ -961,7 +147,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         KeStrip *s = st;
         u8 *cur = s->cur;
 
-        __asm__ volatile("lqc2 $vf11, 0(%0)" : : "r"(cur) : "memory");
+        KE_STRIP_LOAD_FIRST(cur);
         s->cur = cur + s->stride;
         st->left--;
     }
@@ -971,7 +157,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         KeStrip *s = st;
         u8 *cur = s->cur;
 
-        __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(cur) : "memory");
+        KE_STRIP_LOAD_SECOND(cur);
         s->cur = cur + s->stride;
         st->left--;
     }
@@ -979,7 +165,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     if (a->bp->activeTail + a->bp->activeHead < 3) {
         return 0;
     }
-    st = op_spr_alloc(0x40);
+    st = op_spr_alloc(KE_STRIP_SIZE);
     s = st;
     start = a->pktPtr;
     s->start = start;
@@ -993,80 +179,11 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         /* DEBT(FAKE): the tag table is an operand of the original block that the block does not use */
         void *tags = g_KeThGifTagTable;
 
-        __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                         "lqc2     $vf2, 0x10(%0)\n"
-                         "lqc2     $vf3, 0x20(%0)\n"
-                         "lqc2     $vf4, 0x30(%0)\n"
-                         "vsubw.w  $vf26, $vf0, $vf0w\n"
-                         "vsubw.y  $vf16, $vf0, $vf0w\n"
-                         "lui      $2, 0x437f\n"
-                         "qmtc2.ni $2, $vf31\n"
-                         "vaddx.z  $vf7, $vf0, $vf31x\n"
-                         "lui      $2, 0x4580\n"
-                         "qmtc2.ni $2, $vf31\n"
-                         "vaddx.xy $vf10, $vf0, $vf31x\n"
-                         "lui      $2, 0x8000\n"
-                         "qmtc2.ni $2, $vf31\n"
-                         "vaddx.w  $vf10, $vf26, $vf31x\n"
-                         "lqc2     $vf31, 0x0(%1)\n"
-                         "vaddw.x  $vf21, $vf0, $vf31w\n"
-                         "lw       $2, 0x0(%1)\n"
-                         "pextlb   $2, $0, $2\n"
-                         "pextlh   $2, $0, $2\n"
-                         "qmtc2.ni $2, $vf5\n"
-                         "vitof0.xyzw $vf5, $vf5\n"
-                         "lw       $2, 0x4(%1)\n"
-                         "pextlb   $2, $0, $2\n"
-                         "pextlh   $2, $0, $2\n"
-                         "qmtc2.ni $2, $vf6\n"
-                         "vitof0.xyzw $vf6, $vf6\n"
-                         "lqc2     $vf31, 0x10(%1)\n"
-                         "vaddw.w  $vf16, $vf26, $vf31w\n"
-                         "lw       $2, 0x10(%1)\n"
-                         "pextlb   $2, $2, $0\n"
-                         "pextlh   $2, $2, $0\n"
-                         "psraw    $2, $2, 24\n"
-                         "qmtc2.ni $2, $vf8\n"
-                         "vitof0.xyzw $vf8, $vf8\n"
-                         "lw       $2, 0x14(%1)\n"
-                         "pextlb   $2, $2, $0\n"
-                         "pextlh   $2, $2, $0\n"
-                         "psraw    $2, $2, 24\n"
-                         "qmtc2.ni $2, $vf9\n"
-                         "vitof0.xyzw $vf9, $vf9\n"
-                         "lqc2     $vf31, 0x30(%1)\n"
-                         "vaddx.w  $vf7, $vf26, $vf31x\n"
-                         "vaddz.z  $vf10, $vf0, $vf31z\n"
-                         "lw       $2, 0x0(%2)\n"
-                         "qmtc2.ni $2, $vf31\n"
-                         "vaddx.x  $vf7, $vf0, $vf31x\n"
-                         "lw       $2, 0x4(%2)\n"
-                         "qmtc2.ni $2, $vf31\n"
-                         "vaddx.y  $vf7, $vf0, $vf31x\n"
-                         "lqc2     $vf17, 0x0(%3)\n"
-                         "vminiw.xyzw $vf17, $vf17, $vf0w\n"
-                         "vmaxx.xyzw $vf17, $vf17, $vf0x"
-                         :
-                         : "r"(cam), "r"(col), "r"(scl), "r"(tex), "r"(tags)
-                         : "$2", "memory");
+        KE_STRIP_SETUP(cam, col, scl, tex, tags);
     }
     bp = a->bp;
     if (!(bp->flags & 0x1000)) {
-        __asm__ volatile("lqc2     $vf31, 0x30(%0)\n"
-                         "vmulx.xyzw $vf30, $vf8, $vf31x\n"
-                         "vadd.xyzw $vf30, $vf30, $vf5\n"
-                         "vminiz.xyzw $vf30, $vf30, $vf7z\n"
-                         "vmaxx.xyzw $vf5, $vf30, $vf0x\n"
-                         "vmulx.xyzw $vf30, $vf9, $vf31x\n"
-                         "vadd.xyzw $vf30, $vf30, $vf6\n"
-                         "vminiz.xyzw $vf30, $vf30, $vf7z\n"
-                         "vmaxx.xyzw $vf6, $vf30, $vf0x\n"
-                         "vmulx.w  $vf30, $vf16, $vf31x\n"
-                         "vaddw.x  $vf30, $vf21, $vf30w\n"
-                         "vmaxx.x  $vf21, $vf30, $vf0x"
-                         :
-                         : "r"(bp)
-                         : "memory");
+        KE_STRIP_AGE_COLORS(bp);
         s->src1 = (u8 *)bp->v;
         s->count0 = bp->activeTail;
         s->count1 = bp->activeHead;
@@ -1074,9 +191,9 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     } else {
         s->stride = -(int)sizeof(KeThVtx);
         s->count1 = bp->activeTail;
-        s->src0 = (u8 *)bp + bp->activeHead * sizeof(KeThVtx) + 0x10;
+        s->src0 = (u8 *)bp + bp->activeHead * sizeof(KeThVtx) + KE_BP_BEFORE_V;
         /* DEBT(CAST): index product first, then the base (operand order of the original sum) */
-        s->src1 = (u8 *)(bp->headIdx * 0x30 + (uptr)((u8 *)bp + bp->activeTail * 0x30)) + 0x10;
+        s->src1 = (u8 *)(bp->headIdx * sizeof(KeThVtx) + (uptr)((u8 *)bp + bp->activeTail * sizeof(KeThVtx))) + KE_BP_BEFORE_V;
         s->count0 = bp->activeHead;
     }
     st->tagAt = st->pkt;
@@ -1131,7 +248,7 @@ done:
     a->pktPtr = (u8 *)(end + 1);
     a->gifTag = (u64 *)&end->gifTag;
     end->test = g_GsEnvTestEntry.quad;
-    op_spr_free(0x40);
+    op_spr_free(KE_STRIP_SIZE);
     return 1;
 }
 
@@ -1822,258 +939,90 @@ float KeVu0LowClamp(float x, float y) {
 
     v.f[0] = x;
     v.f[1] = y;
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "vmaxy.x  $vf1, $vf1, $vf1y\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(&v)
-                     : "memory");
+    KE_MAX_XY(&v);
     return v.f[0];
 }
 
-/* lui d, imm as an instruction of its own: the first step of the 0x4580_0000_4580_0000 pair built below */
-/* The leaves below keep the original's `sqc2; jr $ra; nop` ending.  The original source wrote each body as a single
- * multi-instruction asm block, which gcc never moves into a delay slot; with one statement per instruction gcc would
- * fill the jr delay slot with the last store, so every leaf ends in an explicit MIPS_NOP() that takes the slot. */
-#define KE_ASM_LUI(d, imm) __asm__ volatile("lui %0, " #imm : "=r"(d))
-
 void KeVu0CopyVecXY(Vec4 *dst, const Vec4 *src)
 {
-    /* the original stores $vf31, not the merged $vf1 */
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vmove.xy $vf1, $vf2\n"
-                     "sqc2     $vf31, 0(%0)\n"
-                     "nop"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "memory");
+    KE_COPY_XY(dst, src);
 }
 
 void KeVu0CopyVecXYZ(void *dst, void *src)
 {
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf4, 0(%1)\n"
-                     "vmove.xyz $vf1, $vf4\n"
-                     "sqc2     $vf1, 0(%0)\n"
-                     "nop"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "memory");
+    KE_COPY_XYZ(dst, src);
 }
 
 void KeVu0ScaleVecXYZ(Vec4 *dst, const Vec4 *src, float scale)
 {
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("swc1     %0, 0(%1)\n"
-                     "lqc2     $vf1, 0(%1)\n"
-                     "lqc2     $vf2, 0(%2)\n"
-                     "vmulx.xyz $vf2, $vf2, $vf1x\n"
-                     "sqc2     $vf2, 0(%1)\n"
-                     "nop"
-                     :
-                     : "f"(scale), "r"(dst), "r"(src)
-                     : "memory");
+    KE_SCALE_XYZ(dst, src, scale);
 }
 
 void KeVu0ScaleVecXY(Vec4 *dst, const Vec4 *src, float scale)
 {
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("swc1     %0, 0(%1)\n"
-                     "lqc2     $vf1, 0(%1)\n"
-                     "lqc2     $vf2, 0(%2)\n"
-                     "vmulx.xy $vf2, $vf2, $vf1x\n"
-                     "sqc2     $vf2, 0(%1)\n"
-                     "nop"
-                     :
-                     : "f"(scale), "r"(dst), "r"(src)
-                     : "memory");
+    KE_SCALE_XY(dst, src, scale);
 }
-
-#define KE_VEC_OP3(op) do { \
-    VU0_LQC2(1, 0, lhs); \
-    VU0_LQC2(2, 0, rhs); \
-    VU0_LQC2(3, 0, dst); \
-    VU0_OP(op " $vf3, $vf1, $vf2"); \
-    VU0_SQC2(3, 0, dst); \
-    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */ \
-} while (0)
 
 void KeVu0AddVecXY(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
-    KE_VEC_OP3("vadd.xy");
+    KE_ADD_XY(dst, lhs, rhs);
 }
 
 void KeVu0SubVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
-    KE_VEC_OP3("vsub.xyz");
+    KE_SUB_XYZ(dst, lhs, rhs);
 }
 
 void KeVu0AddVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
-    KE_VEC_OP3("vadd.xyz");
+    KE_ADD_XYZ(dst, lhs, rhs);
 }
 
 void KeVu0SubVecXY(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
-    KE_VEC_OP3("vsub.xy");
+    KE_SUB_XY(dst, lhs, rhs);
 }
-
-/* Clip test of $vf<in> against [0, 4096) in x/y (0x4580_0000 = 4096.0f in both words of $vf29): when it falls outside,
- * the GS ADC bit (0x8000) goes into w of the packed screen vertex $vf<out>. */
-/* a plain statement list (no do/while: its loop notes would align the label after the if below) */
-#define KE_CLIP_XY(in, out, flag) \
-    KE_ASM_LUI(flag, 0x4580); \
-    MIPS_ASM_DSLL(flag, 16); \
-    MIPS_ASM_ORI(flag, 0x4580); \
-    MIPS_ASM_DSLL(flag, 16); \
-    VU0_QMTC2_NI(29, flag); \
-    VU0_CTC2_NI_ZERO(16); \
-    VU0_OP("vsub.xyw $vf0, $vf" #in ", $vf0"); \
-    VU0_OP("vsub.xy $vf0, $vf29, $vf" #in); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_CFC2_NI(flag, 16); \
-    MIPS_ASM_ANDI(flag, 0xC0)
 
 void KeVu0PacAddVecXY(void *dst, const void *pos, const void *offset)
 {
     u64 flag;
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "lqc2     $vf2, 0(%1)\n"
-                     "vadd.xy  $vf1, $vf1, $vf2\n"
-                     "vftoi4.xy $vf31, $vf1\n"
-                     "vftoi0.zw $vf31, $vf1"
-                     :
-                     : "r"(pos), "r"(offset)
-                     : "memory");
+    KE_PACK_LOAD_SUM(pos, offset);
     KE_CLIP_XY(1, 31, flag);
     if (flag != 0) {
-        __asm__ volatile("addiu    %0, $0, 0x0\n"
-                         "ori      %0, $0, 0x8000\n"
-                         "ctc2.ni  %0, $vi1\n"
-                         "vmfir.w  $vf31, $vi1"
-                         : "=r"(flag));
+        KE_PACK_SET_ADC(31, flag);
     }
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("sqc2     $vf31, 0(%0)\n"
-                     "nop"
-                     :
-                     : "r"(dst)
-                     : "memory");
+    KE_PACK_STORE(31, dst);
 }
 
 void KeVu0PacVec(void *dst, const void *pos)
 {
     u64 flag;
 
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "vftoi4.xy $vf2, $vf1\n"
-                     "vftoi0.zw $vf2, $vf1"
-                     :
-                     : "r"(pos)
-                     : "memory");
+    KE_PACK_LOAD(pos);
     KE_CLIP_XY(1, 2, flag);
     if (flag != 0) {
-        __asm__ volatile("addiu    %0, $0, 0x0\n"
-                         "ori      %0, $0, 0x8000\n"
-                         "ctc2.ni  %0, $vi1\n"
-                         "vmfir.w  $vf2, $vi1"
-                         : "=r"(flag));
+        KE_PACK_SET_ADC(2, flag);
     }
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("sqc2     $vf2, 0(%0)\n"
-                     "nop"
-                     :
-                     : "r"(dst)
-                     : "memory");
+    KE_PACK_STORE(2, dst);
 }
 
 void KeVu0NormXY(Vec4 *dst, const Vec4 *src)
 {
-    /* vsqrt Q, $vf31x */
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "vmul.xy  $vf31, $vf1, $vf1\n"
-                     "vaddy.x  $vf31, $vf31, $vf31y\n"
-                     ".word    0x4A1F03BD\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf31, $vf0, Q\n"
-                     "vdiv     Q, $vf0w, $vf31x\n"
-                     "vwaitq\n"
-                     "vmulq.xy $vf31, $vf1, Q\n"
-                     "sqc2     $vf31, 0(%1)\n"
-                     "nop"
-                     :
-                     : "r"(src), "r"(dst)
-                     : "memory");
+    KE_NORMALIZE_XY(dst, src);
 }
 
 int KeVu0RTPersF(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
     int flag;
 
-    __asm__ volatile("lqc2     $vf1, 0x0(%0)\n"
-                     "lqc2     $vf2, 0x10(%0)\n"
-                     "lqc2     $vf3, 0x20(%0)\n"
-                     "lqc2     $vf4, 0x30(%0)\n"
-                     "lqc2     $vf5, 0x0(%1)\n"
-                     "vmulax.xyzw ACC, $vf1, $vf5x\n"
-                     "vmadday.xyzw ACC, $vf2, $vf5y\n"
-                     "vmaddaz.xyzw ACC, $vf3, $vf5z\n"
-                     "vmaddw.xyzw $vf5, $vf4, $vf5w\n"
-                     "vdiv     Q, $vf0w, $vf5w"
-                     :
-                     : "r"(matrix), "r"(src)
-                     : "memory");
-    KE_ASM_LUI(flag, 0x4580);
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("dsll     %0, %0, 16\n"
-                     "ori      %0, %0, 0x4580\n"
-                     "dsll     %0, %0, 16\n"
-                     "qmtc2.ni %0, $vf29\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf5, $vf5, Q\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "ctc2.ni  $0, $vi16\n"
-                     "vsub.xyw $vf0, $vf5, $vf0\n"
-                     "vsub.xy  $vf0, $vf29, $vf5\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "cfc2.ni  %0, $vi16\n"
-                     "andi     %0, %0, 0xC0\n"
-                     "sqc2     $vf5, 0(%1)\n"
-                     "nop"
-                     : "+r"(flag)
-                     : "r"(dst)
-                     : "memory");
+    KE_PERSPECTIVE(flag, dst, matrix, src);
     return flag;
 }
 
 void KeVu0PacPers(Vec4 *dst, const Vec4 *src)
 {
-    /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                     "vdiv     Q, $vf0w, $vf10w\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf9, $vf10, Q\n"
-                     "vftoi4.xy $vf9, $vf9\n"
-                     "vftoi0.z $vf9, $vf9\n"
-                     "vftoi0.w $vf9, $vf10\n"
-                     "sqc2     $vf9, 0(%1)\n"
-                     "nop"
-                     :
-                     : "r"(src), "r"(dst)
-                     : "memory");
+    KE_PACK_PERSPECTIVE(dst, src);
 }
 
 float KePowInt(int n, float x)
@@ -2095,13 +1044,7 @@ float KeVu0Sqrt(float x) {
     float r;
 
     v.f[1] = x;
-    __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                     "vsqrt    Q, $vf10y\n"
-                     "vwaitq\n"
-                     "cfc2.ni  %0, $vi22"
-                     : "=r"(r)
-                     : "r"(&v)
-                     : "memory");
+    KE_SQRT_Y(r, &v);
     return r;
 }
 
@@ -2111,33 +1054,14 @@ float KeVu0VecLen(Vec4 *v) {
         float f[4];
     } o;
 
-    __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                     "vmul.xyz $vf10, $vf10, $vf10\n"
-                     "vmove.xyz $vf9, $vf10\n"
-                     "vaddx.y  $vf9, $vf9, $vf9x\n"
-                     "vaddy.z  $vf9, $vf9, $vf9y\n"
-                     "vsqrt    Q, $vf9z\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf10, $vf0, Q\n"
-                     "sqc2     $vf10, 0(%1)"
-                     :
-                     : "r"(v), "r"(&o)
-                     : "memory");
+    KE_LENGTH_XYZ_TO(&o, v);
     return o.f[0];
 }
 
 float KeVu0VecLenXY(Vec4 *v) {
     float r;
 
-    __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                     "vmul.xy  $vf10, $vf10, $vf10\n"
-                     "vaddx.y  $vf10, $vf10, $vf10x\n"
-                     "vsqrt    Q, $vf10y\n"
-                     "vwaitq\n"
-                     "cfc2.ni  %0, $vi22"
-                     : "=r"(r)
-                     : "r"(v)
-                     : "memory");
+    KE_LENGTH_XY(r, v);
     return r;
 }
 
@@ -2312,18 +1236,6 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-typedef struct HazeSetup {
-    u64 setupTag[2];
-    GsAdPacket tex0;
-    GsAdPacket test;
-    GsAdPacket alpha;
-    GsAdPacket clamp;
-    u64 spriteTag[2];
-    u64 restoreTag[2];
-    KeTestPacket restoreTest;
-    s32 origin[4];
-} HazeSetup;
-
 /* Builds the GS setup packet of the haze sprite in scratch memory and loads it, with the constants of
  * KeHaze_MkGifPk, into VU0 registers. */
 void KeHaze_InitDrawRegs(KeHazeArg *a)
@@ -2368,54 +1280,7 @@ void KeHaze_InitDrawRegs(KeHazeArg *a)
         void *mtx = a->mtx;
         void *tbl = a->tbl;
 
-        __asm__ volatile("lqc2     $vf25, 0x0(%0)\n"
-                         "lqc2     $vf27, 0x10(%0)\n"
-                         "lqc2     $vf29, 0x20(%0)\n"
-                         "lqc2     $vf21, 0x30(%0)\n"
-                         "lqc2     $vf14, 0x40(%0)\n"
-                         "lqc2     $vf20, 0x50(%0)\n"
-                         "lqc2     $vf9, 0x60(%0)\n"
-                         "lqc2     $vf3, 0x70(%0)\n"
-                         "lqc2     $vf2, 0x0(%1)\n"
-                         "lqc2     $vf31, 0x10(%1)\n"
-                         "vadd.y   $vf2, $vf0, $vf31\n"
-                         "lui      $2, 0x3a80\n"
-                         "qmtc2.ni $2, $vf24\n"
-                         "lqc2     $vf4, 0x0(%2)\n"
-                         "lqc2     $vf5, 0x10(%2)\n"
-                         "lqc2     $vf6, 0x20(%2)\n"
-                         "lqc2     $vf7, 0x30(%2)\n"
-                         "lqc2     $vf11, 0x80(%0)\n"
-                         "vitof4.xyzw $vf11, $vf11\n"
-                         "lqc2     $vf31, 0x50(%3)\n"
-                         "vmove.x  $vf15, $vf0\n"
-                         "vaddw.y  $vf15, $vf0, $vf31w\n"
-                         "vaddz.x  $vf17, $vf0, $vf31z\n"
-                         "vmove.y  $vf17, $vf0\n"
-                         "lui      $2, 0x3f35\n"
-                         "ori      $2, $2, 0x04f3\n"
-                         "dsll     $2, $2, 16\n"
-                         "ori      $2, $2, 0x3f35\n"
-                         "dsll     $2, $2, 16\n"
-                         "ori      $2, $2, 0x04f3\n"
-                         "qmtc2.ni $2, $vf16\n"
-                         "vmul.xy  $vf16, $vf16, $vf2\n"
-                         "lqc2     $vf1, 0x30(%3)\n"
-                         "vmul.xy  $vf1, $vf2, $vf1\n"
-                         "vmulz.xy $vf18, $vf2, $vf1z\n"
-                         "vmulz.xy $vf19, $vf16, $vf1z\n"
-                         "vmul.x   $vf16, $vf16, $vf17\n"
-                         "vmul.y   $vf16, $vf16, $vf15\n"
-                         "vmul.y   $vf15, $vf15, $vf2\n"
-                         "vmul.x   $vf17, $vf17, $vf2\n"
-                         "lui      $2, 0x4580\n"
-                         "qmtc2.ni $2, $vf28\n"
-                         "vaddx.y  $vf28, $vf0, $vf28x\n"
-                         "vaddw.z  $vf26, $vf0, $vf0w\n"
-                         "vsubw.w  $vf30, $vf0, $vf0w"
-                         :
-                         : "r"(buf), "r"(tbl), "r"(mtx), "r"(a)
-                         : "$2", "memory");
+        KE_HAZE_SETUP(buf, tbl, mtx, a);
     }
     op_spr_free(sizeof(*buf));
 }
@@ -2429,139 +1294,8 @@ int KeHaze_MkGifPk(KeHazeArg *arg)
     register s32 clip __asm__("$5"); /* DEBT(REG): return VU0 clip status in a1 */
     register s32 rejected __asm__("$4"); /* DEBT(REG): compare clipped flag against 0x80 in a0 */
 
-    __asm__ volatile("lqc2     $vf8, 0x0(%1)\n"
-                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
-                     "vdiv     Q, $vf0w, $vf12w\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf12, $vf12, Q\n"
-                     "vmulq.y  $vf15, $vf15, Q\n"
-                     "vmulq.xy $vf16, $vf16, Q\n"
-                     "vmulq.x  $vf17, $vf17, Q\n"
-                     "vmove.zw $vf10, $vf12\n"
-                     "vsub.x   $vf10, $vf12, $vf17\n"
-                     "vsub.y   $vf10, $vf12, $vf15\n"
-                     "vadd.x   $vf13, $vf17, $vf17\n"
-                     "vadd.y   $vf13, $vf15, $vf15\n"
-                     "vsub.xy  $vf13, $vf28, $vf13\n"
-                     "ctc2.ni  $0, $vi16\n"
-                     "vsub.xyw $vf0, $vf10, $vf0\n"
-                     "vsub.xy  $vf0, $vf13, $vf10\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "cfc2.ni  %0, $vi16\n"
-                     "andi     %0, %0, 0x80\n"
-                     "bnez     %0, 2f\n"
-                     "vnop\n"
-                     "vmulq.xy $vf22, $vf18, Q\n"
-                     "vmulq.xy $vf23, $vf19, Q\n"
-                     "vmulq.xy $vf31, $vf1, Q\n"
-                     "vadd.xy  $vf11, $vf11, $vf31\n"
-                     "lqc2     $vf31, 0x10(%1)\n"
-                     "vftoi0.xyzw $vf31, $vf31\n"
-                     "sqc2     $vf31, 0x70(%2)\n"
-                     "lb       $2, 0x3C(%1)\n"
-                     "andi     $2, $2, 0x1\n"
-                     "bnez     $2, 1f\n"
-                     "nop\n"
-                     "vsub.w   $vf31, $vf0, $vf0\n"
-                     "1:\n"
-                     "sqc2     $vf25, 0x0(%2)\n"
-                     "sqc2     $vf27, 0x10(%2)\n"
-                     "sqc2     $vf29, 0x20(%2)\n"
-                     "sqc2     $vf21, 0x30(%2)\n"
-                     "sqc2     $vf14, 0x40(%2)\n"
-                     "sqc2     $vf20, 0x50(%2)\n"
-                     "sqc2     $vf31, 0xA0(%2)\n"
-                     "sqc2     $vf31, 0xD0(%2)\n"
-                     "sqc2     $vf31, 0x100(%2)\n"
-                     "sqc2     $vf31, 0x130(%2)\n"
-                     "sqc2     $vf31, 0x160(%2)\n"
-                     "sqc2     $vf31, 0x190(%2)\n"
-                     "sqc2     $vf31, 0x1C0(%2)\n"
-                     "sqc2     $vf31, 0x1F0(%2)\n"
-                     "sqc2     $vf31, 0x220(%2)\n"
-                     "sqc2     $vf9, 0x240(%2)\n"
-                     "sqc2     $vf3, 0x250(%2)\n"
-                     "vftoi4.xyz $vf30, $vf12\n"
-                     "sqc2     $vf30, 0x80(%2)\n"
-                     "vsub.xy  $vf30, $vf12, $vf11\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x60(%2)\n"
-                     "vadd.xy  $vf10, $vf12, $vf15\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0xB0(%2)\n"
-                     "sqc2     $vf30, 0x230(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vadd.y   $vf30, $vf30, $vf22\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x90(%2)\n"
-                     "sqc2     $vf26, 0x210(%2)\n"
-                     "vadd.xy  $vf10, $vf12, $vf16\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0xE0(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vadd.xy  $vf30, $vf30, $vf23\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0xC0(%2)\n"
-                     "vadd.xy  $vf10, $vf12, $vf17\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0x110(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vadd.x   $vf30, $vf30, $vf22\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0xF0(%2)\n"
-                     "vadd.x   $vf10, $vf12, $vf16\n"
-                     "vsub.y   $vf10, $vf12, $vf16\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0x140(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vadd.x   $vf30, $vf30, $vf23\n"
-                     "vsub.y   $vf30, $vf30, $vf23\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x120(%2)\n"
-                     "vsub.xy  $vf10, $vf12, $vf15\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0x170(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vsub.y   $vf30, $vf30, $vf22\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x150(%2)\n"
-                     "vsub.xy  $vf10, $vf12, $vf16\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0x1A0(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vsub.xy  $vf30, $vf30, $vf23\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x180(%2)\n"
-                     "vsub.xy  $vf10, $vf12, $vf17\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0x1D0(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vsub.x   $vf30, $vf30, $vf22\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x1B0(%2)\n"
-                     "vsub.x   $vf10, $vf12, $vf16\n"
-                     "vadd.y   $vf10, $vf12, $vf16\n"
-                     "vftoi4.xyz $vf30, $vf10\n"
-                     "sqc2     $vf30, 0x200(%2)\n"
-                     "vsub.xy  $vf30, $vf10, $vf11\n"
-                     "vsub.x   $vf30, $vf30, $vf23\n"
-                     "vadd.y   $vf30, $vf30, $vf23\n"
-                     "vmulx.xy $vf26, $vf30, $vf24x\n"
-                     "sqc2     $vf26, 0x1E0(%2)\n"
-                     "sqc2     $vf12, 0x0(%3)\n"
-                     "add      %0, $0, $0\n"
-                     "2:"
-                     : "=&r"(clip)
-                     : "r"(arg), "r"(out), "r"(pos)
-                     : "$2", "memory");
-    __asm__ volatile("addiu %0, $0, 0x80" : "=r"(rejected));
+    KE_HAZE_DRAW(clip, arg, out, pos);
+    MIPS_ADDIU0(rejected, 0x80);
     if (clip != rejected) {
         arg->out = out + 0x260;
         arg->depth = pos[2];
@@ -2681,11 +1415,9 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
         {
             double x = (double)(s32)ev->h54;
             double d;
-            __asm__ volatile(".set noat\nlui $1, %hi(D_005743E8)\n.set at");
-            __asm__ volatile(".set noat\nld %0, %%lo(D_005743E8)($1)\n.set at" : "=r"(d));
+            MIPS_LD_CONST_SPLIT(d, D_005743E8);
             x = func_002EBC70(x, d);
-            __asm__ volatile(".set noat\nlui $1, %hi(D_005743F0)\n.set at");
-            __asm__ volatile(".set noat\nld %0, %%lo(D_005743F0)($1)\n.set at" : "=r"(d));
+            MIPS_LD_CONST_SPLIT(d, D_005743F0);
             sub->angle = func_002EC440(func_002EBC70(x, d));
         }
         sub->depthMax = ev->b56;
@@ -3545,7 +2277,7 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = func_002ED038(ang * 32768.0f);
         double d;
-        __asm__ volatile(".set noat; lui $1, %%hi(D_005743F8); ld %0, %%lo(D_005743F8)($1); .set at" : "=r"(d));
+        MIPS_LD_CONST(d, D_005743F8);
         rot[2] = func_002EC2A0(func_002EBF18(x, d));
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
@@ -3553,7 +2285,7 @@ void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, c
     if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = func_002ED038(ang * 32768.0f);
         double d;
-        __asm__ volatile(".set noat; lui $1, %%hi(D_00574400); ld %0, %%lo(D_00574400)($1); .set at" : "=r"(d));
+        MIPS_LD_CONST(d, D_00574400);
         rot[0] = func_002EC2A0(func_002EBF18(x, d));
     }
     rot[1] = 0;

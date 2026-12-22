@@ -160,10 +160,47 @@ CASES.update({
                   "T_U(a2, 0x234) = T_U(a2, 0x224) = T_U(a2, 0x238) = T_U(a2, 0x228) = ~0u, T_U(a2, 0x23C) = T_U(a2, 0x22C) = 0)); "
                   "T_SEL(OP_MDC_BREAK_DRAW_PIECE(a1, a2, a3), if (vu0m_mdc_break_piece(a5, (MdcBreakPiece *)a1, a2 + 0x40, a4 + 0x30)) "
                   "{ T_U(a2, 0x204)++; T_U(a2, 0x208)++; T_U(a2, 0x244) += 0xA0; } T_U(a2, 0x200)++); T_GET(a0, a2, 0x204);"),
+    # particle/ke_2803C0
+    "KE_MAX_XY": ("p", "KE_MAX_XY(T_SEL(a0, (Vu0Vec *)a0));"),
+    "KE_COPY_XYZ": call("KE_COPY_XYZ", "pp"),
+    "KE_SCALE_XYZ": call("KE_SCALE_XYZ", "ppf"),
+    "KE_SCALE_XY": call("KE_SCALE_XY", "ppf"),
+    "KE_ADD_XY": call("KE_ADD_XY", "ppp"),
+    "KE_ADD_XYZ": call("KE_ADD_XYZ", "ppp"),
+    "KE_SUB_XY": call("KE_SUB_XY", "ppp"),
+    "KE_SUB_XYZ": call("KE_SUB_XYZ", "ppp"),
+    "KE_PACK_LOAD_SUM": ("Xppp", "KE_PACK_LOAD_SUM(a2, a3); KE_CLIP_XY(1, 31, a0); KE_PACK_STORE(31, a1);"),
+    "KE_PACK_LOAD": ("Xppu", "KE_PACK_LOAD(a2); KE_CLIP_XY(1, 2, a0); KE_PACK_SET_ADC(2, a3); KE_PACK_STORE(2, a1);"),
+    "KE_NORMALIZE_XY": call("KE_NORMALIZE_XY", "pp"),
+    "KE_PERSPECTIVE": call("KE_PERSPECTIVE", "Xppp"),
+    "KE_PACK_PERSPECTIVE": call("KE_PACK_PERSPECTIVE", "pp"),
+    "KE_SQRT_Y": ("Fp", "KE_SQRT_Y(a0, T_SEL(a1, (Vu0Vec *)a1));"),
+    "KE_LENGTH_XYZ_TO": ("pp", "KE_LENGTH_XYZ_TO(T_SEL(a0, (Vu0Vec *)a0), a1);"),
+    "KE_LENGTH_XY": call("KE_LENGTH_XY", "Fp"),
+    # a0, a1 = strip state for start and body, and for the end; a7 = configuration, size, tint and KeThBP
+    "ke ribbon": ("pppppppp", "KE_STRIP_SETUP(a6, a7, a7 + 0x80, a7 + 0x90, a2); T_SEL(KE_STRIP_AGE_COLORS(a7 + 0xA0); "
+                  "KE_STRIP_LOAD_FIRST(a3); KE_STRIP_LOAD_SECOND(a3 + 0x30); KE_STRIP_START(a0, a2); KE_STRIP_BODY(a0, a2); KE_STRIP_END(a1, a2), "
+                  "t_ke_ribbon(a0, a1, (KeQw *)a2, a3, a4, a5, T_F(a7, 0xD0)));"),
+    "ke haze": ("Ipppppp", "T_SEL(, KeHazeArg h; __builtin_memcpy(h.pos, a4, 32); __builtin_memcpy(h.offset, a4 + 0x30, 16); "
+                "h.width = T_F(a4, 0x58); h.height = T_F(a4, 0x5C);) KE_HAZE_SETUP(T_SEL(a1, (HazeSetup *)a1), a2, a3, T_SEL(a4, &h)); "
+                "KE_HAZE_DRAW(a0, T_SEL(a4, &h), a5, a6);"),
 })
 
+# The C stages of the ribbon on the EE data of the asm: vertices and strip state hold pointers, so their layout differs
+KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *points, u8 *packet, u8 *end_packet, float age) {
+    KeThBP bp; KeStrip s; KeThVtx v[8]; int i, first = ((T_U(state, 4) & 0xFFFF) - 0x60) / 0x30 + 2;
+    for (i = 0; i < 8; i++) { __builtin_memcpy(v[i].pos, points + i * 0x30, 16); v[i].f1c = T_F(points, i * 0x30 + 0x1C); }
+    bp.f30 = age; KE_STRIP_AGE_COLORS(&bp); KE_STRIP_LOAD_FIRST(&v[0]); KE_STRIP_LOAD_SECOND(&v[1]);
+    s.pkt = (KeQw *)packet; s.cur = (u8 *)&v[first]; s.left = T_U(state, 0x1C);
+    s.stride = (s32)T_U(state, 0x14) < 0 ? -(int)sizeof(KeThVtx) : sizeof(KeThVtx);
+    KE_STRIP_START(&s, tags); KE_STRIP_BODY(&s, tags);
+    T_U(state, 0) += (u8 *)s.pkt - packet; T_U(state, 4) += ((KeThVtx *)s.cur - &v[first]) * 0x30;
+    T_U(state, 0x1C) = s.left; T_U(state, 0x38) = s.clip;
+    s.pkt = (KeQw *)end_packet; s.clip = T_U(end, 0x38); KE_STRIP_END(&s, tags);
+}"""
+
 # (pointer argument, offset) of lanes that the asm fills from left-over registers and nobody reads
-IGNORE = {"tail": {(1, 12)}, "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)}, "bump": {(1, 0x110), (1, 0x11C)}}
+IGNORE = {"KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)}, "tail": {(1, 12)}, "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)}, "bump": {(1, 0x110), (1, 0x11C)}}
 
 
 def put(buf, off, fmt, *v):
@@ -194,6 +231,39 @@ def fixup(name, mem, rng):
         put(mem[0], 0x5C - 4, "I", rng.randrange(1 << 32) if rng.random() < .8 else 0x123456)
         put(bounds, 0x30, "12f", 2048, 2048, 1, 40, 0, 0, 0, 256, 0, 0, 0, 1000)
         return
+    if name == "ke ribbon":
+        state, end, _, points, _, _, cam, cfg = mem
+        fix_projection(cam)
+        n = rng.randint(0, 2)
+        back = rng.random() < .5
+        put(state, 0, "2I", BASE * 5, BASE * 4 + (0x60 + (0x30 * n if back else 0)))
+        put(state, 0x14, "i", -0x30 if back else 0x30)
+        put(state, 0x1C, "i", n)
+        put(end, 0, "I", BASE * 6)
+        put(end, 0x38, "I", rng.choice((0, 0, 0xC)))
+        wide = 3000 if rng.random() < .4 else 150
+        for i in range(5):
+            put(points, i * 0x30, "4f", rng.uniform(-wide, wide), rng.uniform(-wide, wide), rng.uniform(100, 900), 1)
+            put(points, i * 0x30 + 0x1C, "f", rng.uniform(0, 1))
+        put(cfg, 0, "8B4xf", *[rng.randrange(256) for _ in range(8)], rng.uniform(5, 40))
+        put(cfg, 0x10, "8b4xf", *[rng.randint(-128, 127) for _ in range(8)], rng.uniform(-20, 20))
+        put(cfg, 0x30, "f4xf", rng.uniform(.2, .8), rng.uniform(0, .9))
+        put(cfg, 0x80, "2f", rng.uniform(100, 900), rng.uniform(100, 900))
+        put(cfg, 0x90, "4f", *[rng.uniform(-.2, 1.3) for _ in range(4)])
+        put(cfg, 0xD0, "f", rng.randint(0, 2))
+        return
+    if name == "ke haze":
+        fix_projection(mem[2])
+        arg = mem[3]
+        put(arg, 0, "4f", rng.uniform(-900, 900), rng.uniform(-900, 900), rng.uniform(200, 900), 1)
+        put(arg, 0x10, "4f", *[rng.uniform(0, 255) for _ in range(4)])
+        put(arg, 0x3C, "I", rng.randrange(4))
+        put(mem[0], 0x80, "4i", *[rng.randint(-30000, 30000) for _ in range(4)])
+        return
+    if name in ("KE_PACK_LOAD_SUM", "KE_PACK_LOAD"):
+        put(mem[1], 0, "4f", rng.uniform(-900, 5000), rng.uniform(-900, 5000), 900, rng.uniform(-2, 90))
+    if name == "KE_PERSPECTIVE":
+        fix_projection(mem[1])
     if name == "OPU_COLOR_WORDS":
         put(mem[0], 0, "4i", *[rng.randint(-100, 500) for _ in range(4)])
     if name.startswith("gradient"):
@@ -272,6 +342,7 @@ class Machine:
         self.q = self.i = None
         self.status = self.mac = self.clip = 0
         self.r = 0
+        self.vi = {}                         # integer registers
         self.steps = 0
 
     def at(self, addr, size):
@@ -359,11 +430,13 @@ class Machine:
         elif op == "ctc2":
             if args[1] == "$vi21":
                 self.i = val(args[0])
+            elif args[1] in ("$vi1", "$vi5"):
+                self.vi[args[1]] = val(args[0]) & 0xFFFF
             else:
                 assert args == ["$0", "$vi16"], line
                 self.status = 0
         elif op == "cfc2":
-            put_reg(args[0], word({"$vi16": self.status, "$vi17": self.mac, "$vi18": self.clip}[args[1]]))
+            put_reg(args[0], word({"$vi16": self.status, "$vi17": self.mac, "$vi18": self.clip, "$vi22": self.q}[args[1]]))
         elif op in ("mfc1", "move"):
             put_reg(args[0], reg(args[1]))
         elif op == "mtc1":
@@ -390,7 +463,9 @@ class Machine:
             a, b = val(args[1]), val(args[2])
             put_reg(args[0], word(a & b if op == "and" else a + b))
         elif op == "dsll":
-            put_reg(args[0], word(val(args[1]) << int(args[2])))
+            v, hi = reg(args[1])[:2]
+            put_reg(args[0], [v << int(args[2]) & U32, ((U32 if v >> 31 else 0) if hi is None else hi) << int(args[2]) & U32
+                              | v << int(args[2]) >> 32, None, None])
         elif op in ("beqz", "bnez"):
             return args[1] if (val(args[0]) == 0) == (op == "beqz") else None
         elif op == "j":
@@ -434,7 +509,16 @@ class Machine:
         word = lambda v: [v & U32, None, None, None]
         long = lambda v: [v & U32, v >> 32 & U32, None, None]
         if op == "ori":
-            put_reg(args[0], word(val(args[1]) | int(args[2], 0)))
+            put_reg(args[0], [val(args[1]) | int(args[2], 0), reg(args[1])[1], None, None])
+        elif op == "dsrl":
+            put_reg(args[0], word(val(args[1]) >> int(args[2])))    # of small positive numbers
+        elif op == "psraw":
+            put_reg(args[0], [lift(lambda x: s32(x) >> int(args[2]) & U32)(x) for x in reg(args[1])])
+        elif op in ("blez", "bgtz"):
+            return args[1] if (s32(val(args[0])) > 0) == (op == "bgtz") else None
+        elif op == "lb":
+            i, off = self.at(addr(args[1]), 1)
+            put_reg(args[0], word(struct.unpack_from("<b", self.mem[i], off)[0]))
         elif op == "dsll32":
             put_reg(args[0], long(val(args[1]) << 32 + int(args[2])))
         elif op == "dsra32":
@@ -505,7 +589,10 @@ class Machine:
             if dst is not self.vf[0]:
                 for k in lanes:
                     dst[k] = res[k]
-        if op in ("vdiv", "vsqrt"):
+        if op == "vmfir":
+            v = self.vi[args[1]]
+            write(args[0], [(v - ((v & 0x8000) << 1)) & U32] * 4)
+        elif op in ("vdiv", "vsqrt"):
             self.q = div(src(args[1])[0], src(args[2])[0]) if op == "vdiv" else sqrt(src(args[1])[0])
         elif op == "vmove":
             write(args[0], src(args[1]))
@@ -741,7 +828,7 @@ class Vu0Helpers(unittest.TestCase):
         src = ['#include "common.h"', '#include "vu0.h"', '#include "ffx/particle_prog_ext.h"', '#include "ppp_bmp_vu0.h"',
                '#include "ppp_refract_vu0.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
                '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
-               '#include "game/op/opu/opu_mdc_break_vu0.h"', "#if VU0_ASM", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
+               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', "#if VU0_ASM", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
                '#define T_STORE3(n, p) __asm__ volatile("qmfc2.ni $2, $vf" #n "\\n\\tsd $2, 0(%0)\\n\\tpexew $2, $2\\n\\tsw $2, 8(%0)" : : "r"(p))',
                '#define T_GET(d, p, o) __asm__ volatile("lw %0, " #o "(%1)" : "=r"(d) : "r"(p))',
@@ -751,7 +838,7 @@ class Vu0Helpers(unittest.TestCase):
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",
                "#define T_GET(d, p, o) ((d) = T_U(p, o))",
                "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)",
-               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", "#endif"]
+               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", KE_RIBBON, "#endif"]
         for n, (kinds, body) in enumerate(CASES.values()):
             params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d", "X": "int *o%d", "u": "u32 a%d", "n": "int a%d", "c": "int a%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))
             out = [(k, i) for i, k in enumerate(kinds) if k in "FIX"]
@@ -828,7 +915,7 @@ class Vu0Helpers(unittest.TestCase):
         return outs
 
     def test_helpers(self):
-        drawn = dict.fromkeys(("bump", "mdc break", "refract 0", "refract 1", "refract 3", "refract 4"), 0)
+        drawn = dict.fromkeys(("bump", "ke haze", "mdc break", "refract 0", "refract 1", "refract 3", "refract 4"), 0)
         for n, (name, (kinds, _)) in enumerate(CASES.items()):
             with self.subTest(name):
                 for seed in range(12):

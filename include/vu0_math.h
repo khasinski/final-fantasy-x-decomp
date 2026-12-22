@@ -394,6 +394,20 @@ static inline void vu0m_store3(void *d, Vu0Vec a)
     __builtin_memcpy(d, &a, 12);
 }
 
+/* d.xy = a.xy, d.zw stay */
+static inline void vu0m_store2(void *d, Vu0Vec a)
+{
+    __builtin_memcpy(d, &a, 8);
+}
+
+/* |v.xy| */
+static inline float vu0m_len_xy(Vu0Vec v)
+{
+    return vu0m_sqrt(v.f[0] * v.f[0] + v.f[1] * v.f[1]);
+}
+
+static inline float vu0m_max(float a, float b) { return a > b ? a : b; }
+
 /* d = the 16 bytes of a, for a variable d of 128 bits; a shorter d gets the first bytes */
 #define VU0M_SET_VEC(d, a) \
     ((d) = ({ Vu0Vec _a = (a); __typeof__(d) _d; __builtin_memcpy(&_d, &_a, sizeof(_d)); _d; }))
