@@ -85,6 +85,59 @@ typedef char ModelRenderSlotCheck[
      sizeof(ModelRenderScratch) <= 0x400) ? 1 : -1];     /* the block behind it holds packets and pointers */
 #endif
 
+#define MODEL_RENDER(spr) ((ModelRenderScratch *)(spr))
+
+/* The draw request overrides both ALPHA bytes together. */
+#define MODEL_ALPHA(req) (((const u8 *)&(req)->drawId)[0])
+#define MODEL_ALPHA_FIX(req) (((const u8 *)&(req)->drawId)[1])
+
+/* The model renderers build their DMA chain at scratchpad offset 0x100.
+ * Four-register draws omit TEST. The extra texture pass replaces the
+ * last two entries with primitive data and a second TEX0. */
+typedef struct {
+    u8 reserved[0x100];
+    u64 dma[2];
+    u64 gif[2];
+    struct {
+        u32 words[2];
+        u64 reg;
+    } tex0;
+    struct {
+        u32 alpha, fix;
+        u64 reg;
+    } blend;
+} ModelDrawScratch;
+
+/* Separate packed and split TEX0 views keep the word loads independent
+ * of the doubleword writes in the environment mapping pass. */
+typedef struct {
+    u8 reserved[0x120];
+    GsAdPacket tex0;
+} ModelPackedTex;
+
+typedef struct {
+    ModelDrawScratch head;
+    u_long128 test, zbuf;
+    GsAdPacket clamp;
+} ModelFullDraw;
+
+typedef struct {
+    ModelDrawScratch head;
+    u_long128 zbuf;
+    GsAdPacket clamp;
+} ModelCompactDraw;
+
+typedef struct {
+    ModelDrawScratch head;
+    u8 reserved[0x10];
+    GsAdPacket primitive, tex0;
+} ModelExtraDraw;
+
+#define MODEL_DRAW(spr) ((ModelDrawScratch *)(spr))
+#define MODEL_FULL(spr) ((ModelFullDraw *)(spr))
+#define MODEL_COMPACT(spr) ((ModelCompactDraw *)(spr))
+#define MODEL_EXTRA(spr) ((ModelExtraDraw *)(spr))
+
 /* Extended flat triangles omit the three vertex color words. */
 typedef struct {
     u16 v[3], pad;

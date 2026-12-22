@@ -426,7 +426,55 @@ void *op_oef2_entry_link(W10PackedResource *resource, int index)
     return (void *)((s32)value + (sptr)resource);
 }
 
+#if VU0_ASM
 INCLUDE_HASM("game/op/op_2B6B50", op_md_spr_init);
+#else
+/* Prepares the scratchpad block at spr for one model: copies the request, resolves the vertex and normal tables, splits
+ * the work buffer, and writes the constant part of the register packet at 0x100. Returns the copy of the request. */
+OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr)
+{
+    ModelRenderScratch *scratch = MODEL_RENDER(spr);
+    ModelCompactDraw *draw = MODEL_COMPACT(spr);
+    OpMdDrawReq *copy = &scratch->state.request;
+    u8 *work;
+
+    __builtin_memcpy(copy, req, MODEL_REQUEST_PREFIX);
+    vu0m_zero(&scratch->triangles, 16);
+    if (copy->geometry.tables.points == 0) {
+        copy->geometry.tables.points = (void *)((u8 *)omd + omd->va);
+    }
+    if (copy->geometry.tables.normals == 0) {
+        copy->geometry.tables.normals = (u8 *)omd + omd->na;
+    }
+    work = copy->workBuffer;
+    scratch->vertices = work;
+    scratch->normals = work + omd->vc * 16;
+    scratch->fog = scratch->normals + omd->nc * 16;
+
+    draw->head.dma[0] = 0x70000005; /* end tag, 5 quadwords */
+    draw->head.dma[1] = 0;
+    draw->head.gif[0] = 0x4000000000008001ULL; /* 4 A+D registers */
+    draw->head.gif[1] = 0xEEEEEEEEULL;
+    draw->head.tex0.reg = 0x06; /* TEX0_1 */
+    if (copy->drawId != 0) {
+        draw->head.blend.alpha = MODEL_ALPHA(copy);
+        draw->head.blend.fix = MODEL_ALPHA_FIX(copy);
+    } else {
+        draw->head.blend.alpha = omd->blend.bytes.alpha;
+        draw->head.blend.fix = omd->blend.bytes.alphafix;
+    }
+    draw->head.blend.reg = 0x42; /* ALPHA_1 */
+    draw->zbuf = copy->flags & 8 ? g_OpMdGsEnvPacket.zbuf.quad : g_GsEnvInitPacket.zbuf.quad;
+    if (omd->flag & 0x10) { /* clamp to the region of the request */
+        draw->clamp.data = 0xA | (u64)(u16)req->left << 4 | (u64)(u16)req->right << 14 | (u64)(u16)req->top << 24
+                           | (u64)(u16)req->bottom << 34;
+    } else {
+        draw->clamp.data = omd->flag & 4 ? 0 : 5; /* repeat, or clamp both directions */
+    }
+    draw->clamp.reg = 0x08; /* CLAMP_1 */
+    return copy;
+}
+#endif
 
 extern float g_OpMdEtcLightAngle0;
 extern float g_OpMdEtcLightVec0[4];
@@ -772,60 +820,7 @@ static inline u32 opUvOffset(const s32 *offset) { return *offset; }
 /* DEBT(CAST): direct union loads change the scheduling of TEX0 and the DMA tag. */
 #define MODEL_TEX0_WORDS(prim) ((const u32 *)((const u8 *)(prim) + offsetof(OmdPrimH, tex0)))
 
-/* The draw request overrides both ALPHA bytes together. */
-#define MODEL_ALPHA(req) (((const u8 *)&(req)->drawId)[0])
-#define MODEL_ALPHA_FIX(req) (((const u8 *)&(req)->drawId)[1])
-
-/* The model renderers build their DMA chain at scratchpad offset 0x100.
- * Four-register draws omit TEST. The extra texture pass replaces the
- * last two entries with primitive data and a second TEX0. */
-typedef struct {
-    u8 reserved[0x100];
-    u64 dma[2];
-    u64 gif[2];
-    struct {
-        u32 words[2];
-        u64 reg;
-    } tex0;
-    struct {
-        u32 alpha, fix;
-        u64 reg;
-    } blend;
-} ModelDrawScratch;
-
-/* Separate packed and split TEX0 views keep the word loads independent
- * of the doubleword writes in the environment mapping pass. */
-typedef struct {
-    u8 reserved[0x120];
-    GsAdPacket tex0;
-} ModelPackedTex;
-
-typedef struct {
-    ModelDrawScratch head;
-    u_long128 test, zbuf;
-    GsAdPacket clamp;
-} ModelFullDraw;
-
-typedef struct {
-    ModelDrawScratch head;
-    u_long128 zbuf;
-    GsAdPacket clamp;
-} ModelCompactDraw;
-
-typedef struct {
-    ModelDrawScratch head;
-    u8 reserved[0x10];
-    GsAdPacket primitive, tex0;
-} ModelExtraDraw;
-
-#define MODEL_DRAW(spr) ((ModelDrawScratch *)(spr))
-#define MODEL_FULL(spr) ((ModelFullDraw *)(spr))
-#define MODEL_COMPACT(spr) ((ModelCompactDraw *)(spr))
-#define MODEL_EXTRA(spr) ((ModelExtraDraw *)(spr))
-
 #include "op_md_vu0.h"
-
-#define MODEL_RENDER(spr) ((ModelRenderScratch *)(spr))
 
 /* DEBT(CAST): The quad paths save a raw packet word on the stack.
  * Direct pointer loads change scheduling around the draw counters. */

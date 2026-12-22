@@ -7,6 +7,7 @@
 #include "ffx/op_packed_resource.h"
 #include "op_vu0.h"
 
+#if VU0_ASM
 void op_rot_m_x(Vec4 *dst, const Vec4 *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_x);
 
@@ -18,12 +19,16 @@ INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_z);
 
 void op_rot_m(void *a, void *b, void *c);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m);
+#else
+#include "op_rot_c.h"
+#endif
 
 void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 {
     vu0_translate_matrix(dst, src, translation);
 }
 
+#if VU0_ASM /* otherwise in op_rot_c.h */
 void op_rt_m(void *a, void *b, void *c, void *d);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m);
 
@@ -41,6 +46,7 @@ INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yzx);
 
 void op_rt_m_zxy(void *a, void *b, void *c, void *d);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_zxy);
+#endif
 
 void op_rt_m_6(void *a, void *b, void *c, void *d, int sel)
 {

@@ -429,4 +429,21 @@ static inline void vu0m_diagonal(void *m, float x, float y, float z)
     __builtin_memcpy(m, row, sizeof(row));
 }
 
+/* ---- added with the C versions of the handwritten functions ---- */
+
+/* d = R * a, R being the rotation about an axis (0 = x, 1 = y, 2 = z) by the angle with the given sine and cosine */
+static inline void vu0m_rotate(void *d, const void *a, int axis, float sine, float cosine)
+{
+    Vu0Vec row[4];
+    int i = (axis + 1) % 3;
+    int j = (axis + 2) % 3;
+
+    vu0m_diagonal(row, 1.0f, 1.0f, 1.0f);
+    row[i].f[i] = cosine;
+    row[i].f[j] = sine;
+    row[j].f[i] = 0.0f - sine;
+    row[j].f[j] = cosine;
+    vu0m_mul_matrix(d, row, a);
+}
+
 #endif /* VU0_MATH_H */

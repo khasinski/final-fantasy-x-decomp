@@ -323,16 +323,104 @@ u16 *opu_level(ScriptThread *th, u16 *pc)
     return pc;
 }
 
+#if VU0_ASM
 INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v);
 
 INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v_256);
 
 INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vr);
+#else
+#include "../op_vector_c.h"
+
+extern s32 D_00373620[6][4]; /* factors of opu_v_256 */
+
+/* Vector number n: position, angle, and their velocities and accelerations */
+static inline float *opuVector(ScriptSub *sub, int n)
+{
+    OpusParameterVector *pair = n < 2 ? sub->params : n < 4 ? sub->velocity : sub->acceleration;
+
+    return pair[n & 1].xyz;
+}
+
+/* Flag 0x200 runs the motion update of the slot after the command. The original jumps to it, so its result is that of the
+ * command: it is pc again, except after opf_spl_gw, which has no result. */
+static inline u16 *opuVectorEnd(ScriptThread *th, u16 *pc)
+{
+    if (th->flags & 0x200) {
+        jtbl_00373518[th->sub->updateSelector](th, pc);
+    }
+    return pc;
+}
+
+/* Sets the selected components. Opcodes 0x0A to 0x0F select the vector. */
+u16 *opu_v(ScriptThread *th, u16 *pc)
+{
+    int n = (th->flags & 0x1FF) - 0x0A;
+    int used = opVectorSet(opuVector(th->sub, n), (s16 *)pc + 1, D_003735C0[n][0], th->flags, 4);
+
+    return opuVectorEnd(th, pc + 1 + used);
+}
+
+/* The same with larger factors, and the vector in bits 9-11 of the flags. The first two factors are 0x100000. Their low
+ * halfword is 0, so with vectors 0 and 1 the original stores zeros. */
+u16 *opu_v_256(ScriptThread *th, u16 *pc)
+{
+    int n = th->flags >> 9 & 7;
+    int used = opVectorSet(opuVector(th->sub, n), (s16 *)pc + 1, D_00373620[n][0], th->flags, 4);
+
+    return opuVectorEnd(th, pc + 1 + used);
+}
+
+/* Adds to the selected components. Opcodes 0xD6 to 0xDB select the vector. */
+u16 *opu_vr(ScriptThread *th, u16 *pc)
+{
+    int n = (th->flags & 0x1FF) - 0xD6;
+    int used = opVectorAdd(opuVector(th->sub, n), (s16 *)pc + 1, D_003735C0[n][0], th->flags, 4, 0);
+
+    return opuVectorEnd(th, pc + 1 + used);
+}
+#endif
 
 void opu_vran_256(void) {
 }
 
+#if VU0_ASM
 INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vran);
+#else
+/* Adds random numbers to the selected components. Opcodes 0x12 to 0x17 select the vector. Each component has an operand
+ * and a random factor of its own, -1..1. With flag 0x800 one operand and one factor serve all of them. (In that case
+ * the original hangs if y or z is not selected, because two branches go back to themselves.) */
+u16 *opu_vran(ScriptThread *th, u16 *pc)
+{
+    const s16 *operand = (const s16 *)pc + 1;
+    int n = (th->flags & 0x1FF) - 0x12;
+    float *v = opuVector(th->sub, n);
+    s32 scale = D_003735C0[n][0];
+    float random[4];
+    u32 seed;
+    int used;
+
+    opVectorRandom3(random);
+    /* the original seeds the generator from z again after w, so the next command starts with the number that w got */
+    seed = vu0_regs.r;
+    random[3] = vu0m_rand_next() * 2.0f - 3.0f;
+    vu0_regs.r = seed;
+
+    if (th->flags & 0x800) {
+        float value = opVectorOperand(operand, 0, scale) * random[0];
+
+        for (n = 0; n < 4; n++) {
+            if (OP_VECTOR_SELECTED(th->flags, n)) {
+                v[n] += value;
+            }
+        }
+        used = 1;
+    } else {
+        used = opVectorAdd(v, operand, scale, th->flags, 4, random);
+    }
+    return opuVectorEnd(th, pc + 1 + used);
+}
+#endif
 
 /* Clear only XYZ. The fourth component carries independent script data. */
 static inline void opusClearXYZ(float *xyz)

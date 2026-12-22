@@ -113,6 +113,7 @@ void sceVu0UnitMatrix(void *dst)
 }
 
 
+#if VU0_ASM
 void _sceVu0ecossin(int unused0, int unused1, int unused2, int negate);
 INCLUDE_HASM("game/platform/ffx_2DCE38", _sceVu0ecossin);
 
@@ -121,6 +122,63 @@ INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixZ);
 INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixX);
 
 INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixY);
+#else
+extern float D_00566300[4]; /* Taylor coefficients of the sine: x^9, x^7, x^5, x^3 */
+
+/* sine and cosine of an angle, from x = pi / 2 - |angle| and the sign of the angle */
+static inline void libvu0_ecossin(float x, int negative, float *sine, float *cosine)
+{
+    float square = x * x;
+    float power = x * square;
+    float sum = x;
+    float root;
+    int i;
+
+    for (i = 3; i >= 0; i--) {
+        sum += D_00566300[i] * power;
+        power *= square;
+    }
+    root = vu0m_sqrt(1.0f - sum * sum);
+    *sine = negative ? 0.0f - root : root;
+    *cosine = sum;
+}
+
+/* The part shared by the three functions below in the original, with its arguments and results in VU0 registers:
+ * $vf6.x = x, $vf4 = (sine, cosine, 0, 0), $vf5 = 0. Nothing calls it here. */
+void _sceVu0ecossin(int unused0, int unused1, int unused2, int negate)
+{
+    float sine, cosine;
+
+    libvu0_ecossin(vu0_regs.vf[6].f[0], negate, &sine, &cosine);
+    vu0_regs.vf[4] = vu0m_vec(sine, cosine, 0.0f, 0.0f);
+    vu0_regs.vf[5] = vu0m_vec(0.0f, 0.0f, 0.0f, 0.0f);
+}
+
+static inline void libvu0_rotate(void *dst, const void *src, int axis, float angle)
+{
+    float x = 1.5707963705062866f - (angle < 0.0f ? 0.0f - angle : angle);
+    float sine, cosine;
+
+    libvu0_ecossin(x, angle < 0.0f, &sine, &cosine);
+    vu0m_rotate(dst, src, axis, sine, cosine);
+}
+
+/* dst = R * src, R being the rotation about one axis by an angle from -pi to pi */
+void sceVu0RotMatrixZ(void *dst, void *src, float angle)
+{
+    libvu0_rotate(dst, src, 2, angle);
+}
+
+void sceVu0RotMatrixX(void *dst, void *src, float angle)
+{
+    libvu0_rotate(dst, src, 0, angle);
+}
+
+void sceVu0RotMatrixY(void *dst, void *src, float angle)
+{
+    libvu0_rotate(dst, src, 1, angle);
+}
+#endif
 
 void sceVu0RotMatrix(void *m, void *src, float *v)
 {

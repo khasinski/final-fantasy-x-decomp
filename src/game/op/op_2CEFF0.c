@@ -374,7 +374,32 @@ s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 arg1)
     return result;
 }
 
+#if VU0_ASM
 INCLUDE_HASM("game/op/op_2CEFF0", op_tex0_texel_to_stq);
+#else
+extern u32 g_OpTexSizeTable[];
+
+/* value / size without the whole part, cut to 1/4096. The EE divides 32-bit values: value has 16 bits. */
+static inline float opTexelRatio(int value, s32 size)
+{
+    s32 rest = (s32)((u32)value << 16) % (s32)((u32)size << 16);
+
+    return (float)((rest >> 4) / size) / 4096.0f;
+}
+
+/* Texel (a, b) of the texture as the pair of floats s, t. TW and TH in tex0 are the logarithms of the size. The EE
+ * version also leaves (1, 0) in the upper half of $v0. */
+u64 op_tex0_texel_to_stq(u64 tex0, int a, int b)
+{
+    float st[2];
+    u64 packed;
+
+    st[0] = opTexelRatio(a, (s32)g_OpTexSizeTable[tex0 >> 26 & 0xF]);
+    st[1] = opTexelRatio(b, (s32)g_OpTexSizeTable[tex0 >> 30 & 0xF]);
+    __builtin_memcpy(&packed, st, sizeof(packed));
+    return packed;
+}
+#endif
 
 /* DEBT(ORDER): empty asm statement that keeps a pinned register value where it is written (no code) */
 #define OPQ(x) __asm__ volatile("" : "+r"(x))
