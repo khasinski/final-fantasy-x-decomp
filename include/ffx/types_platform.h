@@ -441,7 +441,7 @@ typedef struct MessageInputEntry {
 } MessageInputEntry;
 
 /* TOFuncPadMessageSelect and TOFuncPadMessageInputValue share the cursor.
- * Each bank contains eight 0x138-byte records (func_00204168). */
+ * Each bank contains eight 0x138-byte records (TOInitMessage). */
 typedef struct MessageInput {
     s8 b0;
     s8 state;

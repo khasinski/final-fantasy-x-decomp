@@ -44,7 +44,7 @@ void TkMenuSetDummyControlerPending(int v) {
     D_0069A7DC = v;
 }
 
-void func_002415C8(int i, u8 v) {
+void TOMenuSetDummyAnalogControler(int i, u8 v) {
     switch (i) {
     case 2:
         D_0069A7E0[1] = v;
@@ -61,7 +61,7 @@ void func_002415C8(int i, u8 v) {
     }
 }
 
-void func_00241630(void) { func_002D6630(); }
+void TkMenuSndUpdate(void) { TkSndUpdate(); }
 
 void TkMenuFlushDummyControler(void) {
     D_0069A7D8[0] = D_0069A7D8[1];
@@ -76,7 +76,7 @@ void TkMenuFlushDummyControler(void) {
     D_0069A7E8[3] = 0x80;
 }
 
-void func_00241698(void) {
+void TkMenuDraw(void) {
 }
 
 void TkMenuInitDummyControler(void) {

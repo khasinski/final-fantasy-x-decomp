@@ -15,8 +15,8 @@ void *rcbgModelNew(void) {
 }
 
 void rcbgModelDelete(void *p) {
-    func_00195078(p);
-    func_0018FC10(p);
+    rcbgModelFini(p);
+    _rcFree(p);
 }
 
 void rcbgModelInit(void *p) {
@@ -35,16 +35,16 @@ void rcbgModelInit(void *p) {
     sceVu0UnitMatrix(o->mat100);
 }
 
-void func_00195078(void *p) {
+void rcbgModelFini(void *p) {
     S2Vt *o = p;
 
     if (o->data != 0) {
-        func_0018FC10(o->data);
+        _rcFree(o->data);
         o->data = 0;
     }
 }
 
-void func_001950B0(S2Vt *o, RcModelDesc *desc) {
+void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
     s32 i;
     s32 total_prims = 0;
     s32 prim_size = 0;

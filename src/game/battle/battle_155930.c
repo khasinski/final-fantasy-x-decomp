@@ -82,7 +82,7 @@ int Native_6042_CamRefMoveStat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
-    func_001A6E10(h, 0, AtelPopStackInteger(a, ctx) ^ 0xFFFF);
+    MsCameraSetFadeSkipMask(h, 0, AtelPopStackInteger(a, ctx) ^ 0xFFFF);
     return h;
 }
 
@@ -90,13 +90,13 @@ int func_00155DB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
-    func_001A6E10(h, 1, AtelPopStackInteger(a, ctx) ^ 0xFFFF);
+    MsCameraSetFadeSkipMask(h, 1, AtelPopStackInteger(a, ctx) ^ 0xFFFF);
     return h;
 }
 
 int MsAtelCameraSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
 {
-    u8 *id = func_00144158(a);
+    u8 *id = AtelGetBattleIdAdrs2(a);
     int h = MsAtelGetCamera(a, 2, 0);
     float scale = AtelPopStackFloat(a, ctx) / 100.0f;
     int n1 = AtelPopStackInteger(a, ctx);
@@ -108,7 +108,7 @@ int MsAtelCameraSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
 
 int MsAtelCameraSetBtlPc(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode)
 {
-    u8 *id = func_00144158(a);
+    u8 *id = AtelGetBattleIdAdrs2(a);
     int h = MsAtelGetCamera(a, 2, 0);
     float w = AtelPopStackFloat(a, ctx) / 100.0f;
     float z = AtelPopStackFloat(a, ctx);

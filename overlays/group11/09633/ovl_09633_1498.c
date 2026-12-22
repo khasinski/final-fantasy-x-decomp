@@ -401,5 +401,5 @@ void ovl_09633_1de8(s32 a0, s32 a1, s32 a2)
     buf[1] = a1;
     buf[2] = a2;
     buf[3] = 0x80;
-    func_00173650(buf);
+    yiSetBackColor(buf);
 }

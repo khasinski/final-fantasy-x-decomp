@@ -36,7 +36,7 @@ typedef struct OpWeaponTrail {
     OpTrailPair *pairs;
 } OpWeaponTrail;
 
-u8 *func_002A88F8(OpWeaponTrail *trail, s32 progress, u8 *packet, u32 startColor, u32 endColor, s16 alphaMode);
+u8 *weaponShadowDraw(OpWeaponTrail *trail, s32 progress, u8 *packet, u32 startColor, u32 endColor, s16 alphaMode);
 
 /* Scratchpad allocations grow from both ends of 0x70000000..0x70004000.
  * Entry zero holds the initial cursor. Each allocation pushes one address. */
@@ -192,8 +192,8 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
 void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt);
 void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b);
 void func_002AF368(ScriptThread *o, OpusPool *b);
-void func_002AF648(ScriptThread *o, OpusPool *b);
-void func_002AF828(ScriptThread *o, OpusPool *b);
+void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b);
+void opp_dbg_draw_line(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress);
 extern u8 D_004F4050[];
 
@@ -250,8 +250,8 @@ typedef struct OpPointFifo {
 } OpPointFifo;
 
 void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 parameter);
-void func_002B3EA8(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
-int func_002B3ED0(OpPointFifo *fifo, const float *point, u16 parameter);
+void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
+int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
 
 /* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
 extern char *D_00566348[8];

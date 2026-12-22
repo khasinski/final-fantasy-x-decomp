@@ -1198,13 +1198,13 @@ int MsAutoPotionProcess(int id, BtlChr *c, int arg2) {
     int item = 0;
 
     if ((u32)c->params.currentHp <= (u32)c->params.maxHp / 2 && MsCheckCommandCue2(id, 0x20) != 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
-        if (func_001BFE30(0x2000) > 0) {
+        if (MsGetSaveItemNum(0x2000) > 0) {
             sub = 1;
             item = 0x2000;
-        } else if (func_001BFE30(0x2001) > 0) {
+        } else if (MsGetSaveItemNum(0x2001) > 0) {
             sub = 2;
             item = 0x2001;
-        } else if (func_001BFE30(0x2002) > 0) {
+        } else if (MsGetSaveItemNum(0x2002) > 0) {
             sub = 3;
             item = 0x2002;
         }
@@ -1244,22 +1244,22 @@ int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5,
             f3 = 1;
         }
         if (cnt > 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
-            if (cnt >= 2 && func_001BFE30(0x200F) > 0) {
+            if (cnt >= 2 && MsGetSaveItemNum(0x200F) > 0) {
                 sub = 5;
                 item = 0x200F;
-            } else if (f0 != 0 && func_001BFE30(0x200A) > 0) {
+            } else if (f0 != 0 && MsGetSaveItemNum(0x200A) > 0) {
                 sub = 1;
                 item = 0x200A;
-            } else if (f1 != 0 && func_001BFE30(0x200E) > 0) {
+            } else if (f1 != 0 && MsGetSaveItemNum(0x200E) > 0) {
                 sub = 2;
                 item = 0x200E;
-            } else if (f2 != 0 && func_001BFE30(0x200C) > 0) {
+            } else if (f2 != 0 && MsGetSaveItemNum(0x200C) > 0) {
                 sub = 3;
                 item = 0x200C;
-            } else if (f3 != 0 && func_001BFE30(0x200D) > 0) {
+            } else if (f3 != 0 && MsGetSaveItemNum(0x200D) > 0) {
                 sub = 4;
                 item = 0x200D;
-            } else if (func_001BFE30(0x200F) > 0) {
+            } else if (MsGetSaveItemNum(0x200F) > 0) {
                 sub = 5;
                 item = 0x200F;
             }
@@ -1277,7 +1277,7 @@ int MsAutoPhenixProcess(int id, int b, int c) {
     int end;
     int ok;
     if (MsGetRamChrMonster(id) == 0) {
-        ok = func_001BFE30(0x2006);
+        ok = MsGetSaveItemNum(0x2006);
         i = 0;
         end = 0x14;
     } else {

@@ -26,7 +26,7 @@ typedef struct WkfCw1C {
 
 
 
-extern char D_005745E0[]; /* printf format of func_00293FD8/op_dvd_debug_print2 */
+extern char D_005745E0[]; /* printf format of op_dvd_debug_print/op_dvd_debug_print2 */
 
 
 void TkMenuDrawInitString(void);
@@ -58,7 +58,7 @@ extern char D_00572CB0[2];
 
 extern u8 D_0069A688;
 extern s16 D_003261D0[2];
-void func_00227C88(int x, int y, int n);
+void TkMn2DrawGillPlate(int x, int y, int n);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
 extern s16 D_00694138[2]; /* text origin x, y */
@@ -73,7 +73,7 @@ extern Pt16 D_00325BF0[];
 extern Pt16 D_00325C20[];
 extern Pt16 D_00325C38[];
 
-int func_002982B0(int key, int b);
+int op_et_eff_signal_and(int key, int b);
 
 extern int D_0036F204;
 extern char D_00573FB0[];
@@ -100,7 +100,7 @@ extern s16 D_00325878[2];
 void func_00226D88(int x, int y, int a);
 void func_00226E10(int x, int y, int a);
 void TkMn2DrawMesL(int x, int y, u8 *text, int style);
-void func_00226400(int x, int y, u8 *text, int style);
+void TkMn2DrawMesExtL(int x, int y, u8 *text, int style);
 
 void eiAbmStart(void);
 void eiAbmCalc(void);
@@ -155,7 +155,7 @@ typedef struct YanagiFieldWork {
 
 int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w);
 void func_00275320(void *buf);
-void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a);
+void pppDrawRainRespawnDrop(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a);
 void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
 void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
 
@@ -184,21 +184,21 @@ typedef struct U4VecSrc {
     float *src;
 } U4VecSrc;
 
-/* flag tables picked by func_00235AA8 */
+/* flag tables picked by MenuConfig_SelectRowList */
 extern MenuConfigItem *D_00325F70[];
 extern MenuConfigItem *D_00325F98[];
 extern MenuConfigItem *D_00325FB8[];
 extern MenuConfigItem *D_00325FE0[];
-void func_00234A30(void);
+void MenuConfig_LoadLayout(void);
 
 extern struct Pt16s D_00693D88; /* list origin x, y (Pt16s, q6.h) */
 void MenuKaizou_DrawRow(int a, int x, int y, int i, int b);
-void func_00232560(Task *task, int x, int y, int index, int page);
+void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page);
 void MenuWShop_StockWindowCtrl(Task *t);
 
 
 extern FlagRec D_00693F30;
-void func_00226FE0(FlagRec *a);
+void TkMn2DrawCommonWindow(FlagRec *a);
 void MenuItem_DrawKeyUseCells(Task *a);
 void MenuNameEntry_DrawKeys(Task *a);
 void MenuItem_DrawKeyCursor(Task *a, int b, int c);
@@ -215,14 +215,14 @@ int func_00226018(int x, int y, int n);
 void MenuWShop_DrawCompare(Task *t, int a);
 Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 
-void func_0014D610(u8 *src, u8 *dst); /* as in q1.h */
+void Atel_NameToLang1(u8 *src, u8 *dst); /* as in q1.h */
 
-void *func_001F7FC0(void *list, void *p, int a, int b, int c); /* as in r4.h */
+void *TOAdpStrFontS(void *list, void *p, int a, int b, int c); /* as in r4.h */
 
-void *func_001F78C8(void *list, void *a, int b, int c, int d); /* as in r4.h */
+void *TOAddPktMesFontLStyle(void *list, void *a, int b, int c, int d); /* as in r4.h */
 
 void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d); /* as in q5.h */
-WorkEnt2 *func_00257BE8(WorkEnt2 *p, int id, u16 *out);
+WorkEnt2 *abmap_find_linked_node(WorkEnt2 *p, int id, u16 *out);
 
 void op_fp_effect_init(void);
 void MenuConfig_DrawOptionRow(int a, int b, int i);

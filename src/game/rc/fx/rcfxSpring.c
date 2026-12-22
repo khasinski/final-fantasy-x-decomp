@@ -16,7 +16,7 @@ RcfxSpring *rcfxSpringNew(void) {
 
 void rcfxSpringDelete(RcfxForce *p) {
     rcfxSpringFini((RcfxSpring *)p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcfxSpringInit(RcfxSpring *o) {
@@ -36,11 +36,11 @@ void rcfxSpringInit(RcfxSpring *o) {
 
 void rcfxSpringFini(RcfxSpring *o) {
     if (o->pairs != 0) {
-        func_0018FC10(o->pairs);
+        _rcFree(o->pairs);
         o->pairs = 0;
     }
     if (o->rest != 0) {
-        func_0018FC10(o->rest);
+        _rcFree(o->rest);
         o->rest = 0;
     }
 }

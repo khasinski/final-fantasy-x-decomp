@@ -12,7 +12,7 @@
 void func_0026CCE0(void) {
 }
 
-void func_0026CCE8(ScriptWork *base, int a, T6_PrEnt *ctx)
+void pppMatrixScl(ScriptWork *base, int a, T6_PrEnt *ctx)
 {
     R6Vec3 *trans = SLOT_WORK(R6Vec3, base, ctx, 0);
     R6Vec3 *scale = SLOT_WORK(R6Vec3, base, ctx, 1);
@@ -54,7 +54,7 @@ void func_0026CD70(ScriptWork *base, ParentTransformKey *key) {
     }
 }
 
-void func_0026CDC0(ScriptWork *o, PropertyEvent *unused, T6_PrEnt *ctx) {
+void pppMatrixLoc(ScriptWork *o, PropertyEvent *unused, T6_PrEnt *ctx) {
     R6Vec3 *w = SLOT_WORK(R6Vec3, o, ctx, 0);
 
     sceVu0UnitMatrix(o->m10);
@@ -138,11 +138,11 @@ void pppChrXSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
     sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
-void func_0026D0A0(ScriptWork *p) {
+void pppDrawMatrix(ScriptWork *p) {
     sceVu0MulMatrix(p->m50, &D_006A3AB0, p->m10);
 }
 
-void func_0026D0B8(ScriptWork *o)
+void pppDrawMatrixFront(ScriptWork *o)
 {
     T6_ColMgr *mgr = ppvMng;
 
@@ -221,7 +221,7 @@ void pppDrawMatrixWood(ScriptWorkRows *storage)
     sceVu0ApplyMatrix(work->m50[3], D_006A3AB0, &work->position.vector);
 }
 
-void func_0026D3A8(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
+void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     OmdH *mdl;
@@ -260,7 +260,7 @@ void func_0026D3A8(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0026D500(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
+void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     OmdH *mdl;
@@ -294,14 +294,14 @@ void func_0026D500(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0026D640(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlTsCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleUvMotion *w = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
 
     PARTICLE_RESET_UV(w);
 }
 
-void func_0026D670(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *ctx)
+void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     ParticleUvMotion *w = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
@@ -345,7 +345,7 @@ void func_0026D670(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *ctx
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0026D890(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawShapeCon(ScriptWork *base, T6_PrEnt *ctx) {
     Wkh0h2 *w = SLOT_WORK(Wkh0h2, base, ctx, 0);
 
     w->h0 = w->h2 = 0;
@@ -382,7 +382,7 @@ void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
     frame = &data->frames[w->h2];
     ofs = frame->offset;
     shapeWork.draw.packet = D_006A3BCC;
-    D_006A3BCC = func_002CD590(shapePacketAt(data, ofs), &shapeWork.draw);
+    D_006A3BCC = op_shape_draw(shapePacketAt(data, ofs), &shapeWork.draw);
     if (D_006A3BC4 == 0) {
         w->h0 += *(u16 *)(k + 8);
         if (w->h0 >= frame->duration) {

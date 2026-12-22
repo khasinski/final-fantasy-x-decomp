@@ -18,7 +18,7 @@ typedef struct YiObj180618 {
     u32 count;
 } YiObj180618;
 
-void func_00180618(Sys597F00 *s)
+void yiImage_CountReferences(Sys597F00 *s)
 {
     u32 i, j;
 
@@ -32,7 +32,7 @@ void func_00180618(Sys597F00 *s)
     }
 }
 
-int func_001806E0(Sys597F00 *s)
+int yiImage_ClampClutAlpha(Sys597F00 *s)
 {
     u32 i;
     int j;
@@ -60,7 +60,7 @@ int func_001806E0(Sys597F00 *s)
     }
 }
 
-int func_001807A8(char *name) {
+int Yi_OpenHostFile(char *name) {
     char path[0x100];
     int fd;
     int n;
@@ -78,7 +78,7 @@ int func_001807A8(char *name) {
     return fd;
 }
 
-int func_00180818(int fd, char *buf, int size) {
+int Yi_ReadFileChunked(int fd, char *buf, int size) {
     int n;
 
     while (size > 0) {
@@ -94,19 +94,19 @@ int func_00180818(int fd, char *buf, int size) {
     FlushCache(0);
 }
 
-int func_001808C8(int a, int b, int c) {
+int Yi_FileSeek(int a, int b, int c) {
     return sceLseek(a, b, c);
 }
 
-int func_001808E8(int a) {
-    int x = func_001808C8(a, 0, 1);
-    int y = func_001808C8(a, 0, 2);
+int Yi_FileGetSize(int a) {
+    int x = Yi_FileSeek(a, 0, 1);
+    int y = Yi_FileSeek(a, 0, 2);
 
-    func_001808C8(a, x, 0);
+    Yi_FileSeek(a, x, 0);
     return y;
 }
 
-void func_00180950(int a) {
+void Yi_FileClose(int a) {
     if (a >= 0) {
         sceClose(a);
     }
@@ -122,7 +122,7 @@ extern char D_0056CDB8[];
 extern char D_0065FC18[];
 void func_002EA328(int a) __attribute__((noreturn));
 
-char *func_00180968(u32 group, int idx)
+char *Yi_LookupPackedFileName(u32 group, int idx)
 {
     int hdr[2];
     int fd;
@@ -132,13 +132,13 @@ char *func_00180968(u32 group, int idx)
         func_002EA328(0);
     }
     D_0065FC18[0] = 0;
-    fd = func_001807A8(D_0030ECF8[group]);
-    func_001808C8(fd, 0, 0);
-    func_001808C8(fd, idx * 8, 0);
-    func_00180818(fd, (char *)hdr, 8);
-    func_001808C8(fd, hdr[0], 0);
-    func_00180818(fd, D_0065FC18, hdr[1]);
-    func_00180950(fd);
+    fd = Yi_OpenHostFile(D_0030ECF8[group]);
+    Yi_FileSeek(fd, 0, 0);
+    Yi_FileSeek(fd, idx * 8, 0);
+    Yi_ReadFileChunked(fd, (char *)hdr, 8);
+    Yi_FileSeek(fd, hdr[0], 0);
+    Yi_ReadFileChunked(fd, D_0065FC18, hdr[1]);
+    Yi_FileClose(fd);
     func_002EF240(D_0056CD60);
     func_002EF240(D_0056CD88, hdr[0]);
     func_002EF240(D_0056CD98, idx);
@@ -148,27 +148,27 @@ char *func_00180968(u32 group, int idx)
 }
 
 /* TkReadMapFile */
-void func_00180A88(u32 group, int idx, char *buf) {
-    char *name = func_00180968(group, idx);
+void Yi_LoadPackedFile(u32 group, int idx, char *buf) {
+    char *name = Yi_LookupPackedFileName(group, idx);
     int fd;
     int size;
 
     func_002EF240(D_0056CDC8, name);
-    fd = func_001807A8(name);
-    size = func_001808E8(fd);
-    func_001808C8(fd, 0, 0);
-    func_00180818(fd, buf, size);
-    func_00180950(fd);
+    fd = Yi_OpenHostFile(name);
+    size = Yi_FileGetSize(fd);
+    Yi_FileSeek(fd, 0, 0);
+    Yi_ReadFileChunked(fd, buf, size);
+    Yi_FileClose(fd);
 }
 
-int func_00180B10(u32 group, int idx) {
+int Yi_GetPackedFileSize(u32 group, int idx) {
     int h;
     int size;
 
-    h = func_001807A8(func_00180968(group, idx));
+    h = Yi_OpenHostFile(Yi_LookupPackedFileName(group, idx));
     if (h >= 0) {
-        size = func_001808E8(h);
-        func_00180950(h);
+        size = Yi_FileGetSize(h);
+        Yi_FileClose(h);
     } else {
         size = -1;
     }

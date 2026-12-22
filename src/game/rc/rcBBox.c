@@ -25,7 +25,7 @@ void rcVec3fMul(float *d, float *a, float *b) {
     d[2] = a[0] * b[1] - a[1] * b[0];
 }
 
-void func_0018F038(float *out, float *in, float *m) {
+void rcVec3fApplyMatrix(float *out, float *in, float *m) {
     out[0] = in[0] * m[0] + in[1] * m[4] + in[2] * m[8] + m[12];
     out[1] = in[0] * m[1] + in[1] * m[5] + in[2] * m[9] + m[13];
     out[2] = in[0] * m[2] + in[1] * m[6] + in[2] * m[10] + m[14];
@@ -83,15 +83,15 @@ void rcMat4fSetScaleVec3f(void *o, float *v) {
     rcMat4fSetScale(o, v[0], v[1], v[2]);
 }
 
-void *func_0018F2C8(void) {
+void *rcBBoxNew(void) {
     void *p = _rcAlloc(0x20, D_0056D3A0, 0x15);
 
     rcBBoxInit(p);
     return p;
 }
 
-void func_0018F308(void *p) {
-    func_0018FC10(p);
+void rcBBoxDelete(void *p) {
+    _rcFree(p);
 }
 
 void rcBBoxInit(W3Obj20 *o) {
@@ -162,61 +162,61 @@ float rcBBoxGetShortConvertScale(W3Obj20 *box) {
     return maxv / 4000.0f;
 }
 
-void func_0018F5E8(char *fmt, ...) {
+void rcPrint(char *fmt, ...) {
 }
 
-void func_0018F610(u64 tex0) {
-    func_0018F5E8(D_0056D3B8, (int)(tex0 & 0x3FFF), (int)(tex0 >> 14 & 0x3F), (int)(tex0 >> 20 & 0x3F),
+void rcDumpTex0(u64 tex0) {
+    rcPrint(D_0056D3B8, (int)(tex0 & 0x3FFF), (int)(tex0 >> 14 & 0x3F), (int)(tex0 >> 20 & 0x3F),
                   (int)(tex0 >> 26 & 0xF), (int)(tex0 >> 30 & 0xF), (int)(tex0 >> 34 & 1), (int)(tex0 >> 35 & 3));
-    func_0018F5E8(D_0056D3F0, (int)(tex0 >> 37 & 0x3FFF), (int)(tex0 >> 51 & 0xF), (int)(tex0 >> 55 & 1),
+    rcPrint(D_0056D3F0, (int)(tex0 >> 37 & 0x3FFF), (int)(tex0 >> 51 & 0xF), (int)(tex0 >> 55 & 1),
                   (int)(tex0 >> 56 & 0x1F), (int)(tex0 >> 61 & 7));
 }
 
-void func_0018F6F8(Rsd *rsd) {
+void rcdtRsdDump(Rsd *rsd) {
     int i;
     RsdPoly *p;
 
-    func_0018F5E8(D_0056D418);
-    func_0018F5E8(D_0056D428, rsd->nvert);
+    rcPrint(D_0056D418);
+    rcPrint(D_0056D428, rsd->nvert);
     for (i = 0; i < rsd->nvert; i++) {
-        func_0018F5E8(D_0056D438, i, rsd->vert[i][0], rsd->vert[i][1], rsd->vert[i][2]);
+        rcPrint(D_0056D438, i, rsd->vert[i][0], rsd->vert[i][1], rsd->vert[i][2]);
     }
-    func_0018F5E8(D_0056D448, rsd->nnorm);
+    rcPrint(D_0056D448, rsd->nnorm);
     for (i = 0; i < rsd->nnorm; i++) {
-        func_0018F5E8(D_0056D438, i, rsd->norm[i][0], rsd->norm[i][1], rsd->norm[i][2]);
+        rcPrint(D_0056D438, i, rsd->norm[i][0], rsd->norm[i][1], rsd->norm[i][2]);
     }
-    func_0018F5E8(D_0056D458, rsd->npoly);
+    rcPrint(D_0056D458, rsd->npoly);
     p = rsd->poly;
     for (i = 0; i < rsd->npoly; i++, p++) {
-        func_0018F5E8(D_0056D468, i, p->type, p->v[0], p->v[1], p->v[2], p->v[3], p->w24);
+        rcPrint(D_0056D468, i, p->type, p->v[0], p->v[1], p->v[2], p->v[3], p->w24);
     }
-    func_0018F5E8(D_0056D480);
+    rcPrint(D_0056D480);
 }
 
-void func_0018F900(OmdH *h) {
+void rcbgOmdDump(OmdH *h) {
     OmdPrimSize size = D_0056D490; /* an initialised local array in the original; its initializer is in the existing rodata */
     OmdPrimName type = D_0056D4E8; /* same */
     OmdPrimH *p = h->prim;
     u8 *data;
 
-    func_0018F5E8(D_0056D508);
-    func_0018F5E8(D_0056D518, h->flag);
-    func_0018F5E8(D_0056D520, h->pa, h->va, h->na);
-    func_0018F5E8(D_0056D538, h->pc, h->vc, h->nc);
-    func_0018F5E8(D_0056D550, h->blend.bytes.alpha, h->blend.bytes.alphafix);
-    func_0018F5E8(D_0056D568, h->res[0], h->res[1]);
-    func_0018F5E8(D_0056D578, h->vna);
+    rcPrint(D_0056D508);
+    rcPrint(D_0056D518, h->flag);
+    rcPrint(D_0056D520, h->pa, h->va, h->na);
+    rcPrint(D_0056D538, h->pc, h->vc, h->nc);
+    rcPrint(D_0056D550, h->blend.bytes.alpha, h->blend.bytes.alphafix);
+    rcPrint(D_0056D568, h->res[0], h->res[1]);
+    rcPrint(D_0056D578, h->vna);
     while (p->flag != -1) {
-        func_0018F5E8(D_0056D580);
-        func_0018F5E8(D_0056D590, p->flag, type.name[p->ptype]);
-        func_0018F5E8(D_0056D5A8, p->pc);
-        func_0018F5E8(D_0056D5B0, p->tno, p->timposx);
-        func_0018F5E8(D_0056D568, p->res[0], p->res[1]);
-        func_0018F5E8(D_0056D5C8, p->tex0.words[0], p->tex0.words[1]);
+        rcPrint(D_0056D580);
+        rcPrint(D_0056D590, p->flag, type.name[p->ptype]);
+        rcPrint(D_0056D5A8, p->pc);
+        rcPrint(D_0056D5B0, p->tno, p->timposx);
+        rcPrint(D_0056D568, p->res[0], p->res[1]);
+        rcPrint(D_0056D5C8, p->tex0.words[0], p->tex0.words[1]);
         data = (u8 *)(p + 1); /* primitive data follows the header */
         p = (OmdPrimH *)(data + size.size[p->ptype] * p->pc);
     }
-    func_0018F5E8(D_0056D5D8);
+    rcPrint(D_0056D5D8);
 }
 
 void func_0018FB10(void) {
@@ -250,8 +250,8 @@ void *_rcCalloc(int n, int size, const char *file, int line) {
     return p;
 }
 
-void func_0018FC10(void *p) {
-    func_0011D590(p, 11);
+void _rcFree(void *p) {
+    user_free(p, 11);
 }
 
 void *_rcRealloc(void *p, int size, const char *file, int line)
@@ -266,7 +266,7 @@ void *_rcRealloc(void *p, int size, const char *file, int line)
             n = size < old ? size : old;
             q = user_malloc(size, 0xB, file, line);
             func_002EEF1C(q, p, n);
-            func_0011D590(p, 0xB);
+            user_free(p, 0xB);
             return q;
         }
         q = p;

@@ -30,7 +30,7 @@ typedef struct {
 } ToPadBlock;
 extern ToPadBlock D_003238D0;
 
-u8 *func_00204080(u8 *s, int n)
+u8 *TOSkipWords(u8 *s, int n)
 {
     while (n != 0) {
         u8 c = *s;
@@ -63,7 +63,7 @@ void func_002040F8(int i)
     }
 }
 
-void func_00204168(int i)
+void TOInitMessage(int i)
 {
     int j;
 
@@ -120,12 +120,12 @@ void TOInitMacroCmd(int r)
     }
 }
 
-MenuCmd *func_002043D0(s32 idx)
+MenuCmd *_TOGetMessageStructAdrs(s32 idx)
 {
     return D_00668740[idx];
 }
 
-MessageInput *func_002043E8(s32 idx)
+MessageInput *_TOGetSelectStructAdrs(s32 idx)
 {
     return D_00669AE0[idx];
 }
@@ -684,7 +684,7 @@ int TOSwapRenewMessage(MenuCmd *m)
     return 0;
 }
 
-void func_002059C8(int i, u8 *text)
+void TOSetMessageText(int i, u8 *text)
 {
     D_00668740[i]->pageStart = text;
     D_00668740[i]->text = TOGetPageEndAddress(text);
@@ -839,7 +839,7 @@ int func_00205DE0(const char *text)
     return 0x640064;
 }
 
-int func_00205DF0(u8 *s)
+int TOGetTextWidthInterMode(u8 *s)
 {
     int total = 0;
     int w;
@@ -871,7 +871,7 @@ int TOGetTextWidth(u8 *s, int d)
     return total;
 }
 
-int func_00205ED8(u8 *text)
+int TOGetMessageSizePacked(u8 *text)
 {
     s16 size[2];
 
@@ -1144,12 +1144,12 @@ void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
     }
 }
 
-void func_00206860(int r, int c, int v)
+void TOSetMacroCommandBaseType(int r, int c, int v)
 {
     D_0066AB00[r][c]->baseType = v;
 }
 
-void func_00206888(int r, int c, MenuMacroValue v)
+void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v)
 {
     D_0066AB00[r][c]->value = v.number;
 }
@@ -1175,7 +1175,7 @@ void TOMenuSetMacroCommandValue(int r, int c, MenuMacroValue v)
     D_0066AB00[r][c]->value = v.number;
 }
 
-int func_00206958(int r, int c)
+int TOGetMacroCommandValue(int r, int c)
 {
     return D_0066AB00[r][c]->value;
 }
@@ -1512,7 +1512,7 @@ char *TOFuncMacroCmdValue(U3NumFmt *f)
     return D_00667620;
 }
 
-int func_002075F8(int i)
+int TOGetMessageInputCursor(int i)
 {
     if (D_00668740[i]->w1E == 1) {
         MessageInput *z = D_00669AE0[i];

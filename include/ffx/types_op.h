@@ -136,7 +136,7 @@ typedef struct ScriptSub {
         int w;
         s16 h;
         s8 b;
-        u8 ub[4];               /* two 3-bit fields stored by func_002A4AA0 */
+        u8 ub[4];               /* two 3-bit fields stored by ope_md */
     } a8;                       /* 0xA8: scratch word, accessed at several widths */
     u16 *pAC;                   /* jump target saved by opu_et_ovl */
     OpusSlotFlags flags;
@@ -492,7 +492,7 @@ typedef struct OpEffectStatus {
 } OpEffectStatus;
 
 /* ops_init_work clears 0x100 bytes. Each of the eight resource handles
- * owns two texture/palette pairs, reloaded together by func_002D09E0. */
+ * owns two texture/palette pairs, reloaded together by op_tex_pool_load. */
 typedef struct HandlePool {
     struct Oef2Hdr *cur;
     struct Oef2Hdr *ovl;
@@ -502,7 +502,7 @@ typedef struct HandlePool {
     u8 pad20[0x20];
     struct Oef2Hdr *resources[8];           /* 0x40 */
     union {
-        u8 bits[8];             /* func_002963E0 and func_00296430 */
+        u8 bits[8];             /* opus_get_monster_gstex and opus_get_monster_gsclut */
         s8 used[8];             /* opu_tc_load tests bit 7 */
     } textureMask;              /* 0x60 */
     u8 weaponSequence[4];       /* 0x68 */

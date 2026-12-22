@@ -29,7 +29,7 @@ void ovl_09470_48e0(Arg48E0 *s0)
 {
     Ovl09341Obj_28b0 *s2 = s0->obj;
     void *s1 = s2->p88->p58;
-    s32 v1 = func_002A7120((int)s1, s0->w14, s0->w1C);
+    s32 v1 = op_mdc_size_get((int)s1, s0->w14, s0->w1C);
 
     if (s0->w08 < v1) {
         return;

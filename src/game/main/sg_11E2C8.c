@@ -36,7 +36,7 @@ void Sg_GsTEXFLUSH(void)
     D_00580920 = i + 1;
 }
 
-void func_0011E380(void)
+void Sg_Gs0(void)
 {
     sgClearQword(&D_00580928[D_00580920].data.ul128);
 }
@@ -111,7 +111,7 @@ void Sg_Db2DVertex(s32 a, s32 b)
     }
 }
 
-void func_0011E510(s32 x, s32 y, s32 width, s32 height)
+void Sg_DbBox(s32 x, s32 y, s32 width, s32 height)
 {
     s32 right;
     s32 bottom;
@@ -126,7 +126,7 @@ void func_0011E510(s32 x, s32 y, s32 width, s32 height)
     Sg_Db2DVertex(x, y);
 }
 
-void func_0011E598(s32 left, s32 top, s32 right, s32 bottom)
+void Sg_DbBoxX(s32 left, s32 top, s32 right, s32 bottom)
 {
     Sg_DbLineStrip();
     Sg_Db2DVertex(left, top);
@@ -143,7 +143,7 @@ extern char D_00569D60[];
 extern char D_00569D70[];
 extern void *D_005809A4;
 void Ch_MemMoveSetTrigger(void);
-void func_00122CC8(char *, int);
+void Sg_MapSetName(char *, int);
 void Sg_MapInit(void);
 void Sg_GsXYZF2L(int arg0, int arg1, int arg2);
 
@@ -268,8 +268,8 @@ void Sg_DbDraw(void)
 
     if (ffx_debugmode) {
         sceVu0UnitMatrix(m);
-        p = (u8 *)func_00106430();
-        sceVu0MulMatrix(m, p, func_00106420());
+        p = (u8 *)Ch_SysGetCameraMatrixPtr();
+        sceVu0MulMatrix(m, p, Ch_SysGetScreenMatrixPtr());
         p = D_00580934;
         *p = 0;
         Sg_GsSetPacket(Sg_PacketGetPtr());
@@ -316,12 +316,12 @@ int Sg_Test(int cmd)
         D_005809A4 = user_malloc(0x10000, 6, D_00569D58, 0xB);
         break;
     case 3:
-        func_0011D590(D_005809A4, 6);
+        user_free(D_005809A4, 6);
         Ch_MemMoveSetTrigger();
         break;
     case 0:
-        func_00122CC8(D_00569D60, 0);
-        func_00122CC8(D_00569D70, 1);
+        Sg_MapSetName(D_00569D60, 0);
+        Sg_MapSetName(D_00569D70, 1);
         Sg_MapInit();
         break;
     case 1:

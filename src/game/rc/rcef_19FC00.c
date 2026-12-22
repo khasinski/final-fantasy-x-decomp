@@ -79,12 +79,12 @@ void rcefMainFini(void *p) {
     rcefTaskCtrlFini(&o->sched);
 }
 
-void func_0019FE38(RcefMainCtx *o)
+void rcefMainSetEnv(RcefMainCtx *o)
 {
     D_006A3924 = o->heap;
 }
 
-void func_0019FE48(RcefMainCtx *o)
+void rcefMainSetEnv2(RcefMainCtx *o)
 {
     D_006A3924 = o->heap;
 }
@@ -130,19 +130,19 @@ RcefObj *rcefMainCreateObj(RcefMainCtx *o) {
     return p;
 }
 
-RcefObj *func_0019FF90(RcefMainCtx *o, W3TaskFn fn) {
+RcefObj *rcefMainCreateTask(RcefMainCtx *o, W3TaskFn fn) {
     void *p = rcefMainCreateObj(o);
 
     rcefTaskSetSeq(p, fn);
     return p;
 }
 
-void func_001A14D0(RcefPar *o, FpPdtTbl *tbl, int n, void *a, void *b, void *c);
+void rcefParSetup(RcefPar *o, FpPdtTbl *tbl, int n, void *a, void *b, void *c);
 void rcefAnimeStart(RcefAnimation *r, void *mdl, void *mtx, void *col);
 void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col);
 
 void rcefMainKickPar(RcefMainCtx *arg0, RcefObj *arg1, s32 arg2, s32 arg3) {
-    func_001A14D0(&arg1->particle, arg0->par_tbl[arg2], arg3, arg1->worldMatrix, arg1->particleScale, arg1->rgba);
+    rcefParSetup(&arg1->particle, arg0->par_tbl[arg2], arg3, arg1->worldMatrix, arg1->particleScale, arg1->rgba);
 }
 
 void rcefObjAnimeStart(RcefMainCtx *arg0, RcefObj *arg1, s32 arg2) {
@@ -155,7 +155,7 @@ void rcefObjSetupDraw(RcefMainCtx *arg0, RcefObj *arg1, s32 arg2) {
 
 void rcefObjAttachChr(RcefObj *, s32, s32);
 
-void func_001A0080(RcefMainCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
+void rcefMainSetPar(RcefMainCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    void *arg5, void *arg6, void *arg7, u32 arg8, s32 arg9)
 {
     RcefObj *obj;
@@ -258,7 +258,7 @@ void func_001A02D8(void) {
     rcefColorUpdate(&D_00313CB0);
 }
 
-void func_001A02E8(int a)
+void rcefColorSetManual(int a)
 {
     D_00313CB0.color.manual = a;
     if (a != 0) {
@@ -266,9 +266,9 @@ void func_001A02E8(int a)
     }
 }
 
-void *func_001A04D8(int, void *, u32, u8, u8);
+void *rcefColorDrawBuffered(int, void *, u32, u8, u8);
 void *func_002B2F30(void *, u32, u8, u8);
-void func_001A0700(int, u32, u8, u8);
+void rcefColorDrawImmediate(int, u32, u8, u8);
 
 void rcefColorUpdate(RcefMainCtx *ctx)
 {
@@ -320,13 +320,13 @@ void rcefColorUpdate(RcefMainCtx *ctx)
 
         switch (ctx->color.mode) {
         case 1:
-            D_006A3BCC = func_001A04D8((int)ctx, D_006A3BCC, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            D_006A3BCC = rcefColorDrawBuffered((int)ctx, D_006A3BCC, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 2:
             D_006A3BCC = func_002B2F30(D_006A3BCC, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 3:
-            func_001A0700((int)ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            rcefColorDrawImmediate((int)ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         }
     }
@@ -353,9 +353,9 @@ struct R2Pkt;
 void rcPacketDataOpenAdr(struct R2Pkt *b, void *p);
 int rcPacketDataCloseAdr(RcefPktCtx *);
 void rcPacketDataDraw(RcefPktCtx *);
-void func_001A06A8(void *, void *);
+void rcefColorSendDma(void *, void *);
 
-void *func_001A04D8(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
+void *rcefColorDrawBuffered(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
 {
     RcefPktCtx ctx;
     u32 xy[4];
@@ -408,11 +408,11 @@ void *func_001A04D8(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
     p++;
     ctx.cur = p;
     rcPacketDataCloseAdr(&ctx);
-    op_func_before_ot_set(func_001A06A8, (void *)prio, ctx.head, 1);
+    op_func_before_ot_set(rcefColorSendDma, (void *)prio, ctx.head, 1);
     return ctx.cur;
 }
 
-void func_001A06A8(void *priority, void *packet) {
+void rcefColorSendDma(void *priority, void *packet) {
     DmaChannel *temp_16;
 
     temp_16 = sceDmaGetChan(2);
@@ -421,7 +421,7 @@ void func_001A06A8(void *priority, void *packet) {
     sceDmaSync(temp_16, 0, 0);
 }
 
-void func_001A0700(int unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
+void rcefColorDrawImmediate(int unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
 {
     RcefPktCtx ctx;
     u32 xy[4];
@@ -586,7 +586,7 @@ void rcefObjInit(void *p)
     sceVu0UnitMatrix(o->parentMatrix);
     rcefParInit(&o->particle);
     rcefAnimeInit(&o->animation);
-    func_001A19F0(&o->draw);
+    rcefModelInit(&o->draw);
 }
 
 void rcefObjProc(RcefObj *o) {
@@ -605,7 +605,7 @@ void func_001A0C70(RcefObj *o) {
     rcefObjCalcWorldMatrix(o);
     rcefParProc(&o->particle);
     rcefAnimeProc(&o->animation);
-    func_001A1A68(&o->draw);
+    rcefObjDraw(&o->draw);
 }
 
 void rcMat4fSetScaleVec3f(float *, float *);
@@ -815,7 +815,7 @@ void rcefObjCalcParentMatrix(RcefObj *o, Vec4 *rows)
 
 void rcefObjLinkLast(RcefObj *first, RcefObj *sibling);
 
-void func_001A11F0(RcefObj *arg0, RcefObj *arg1) {
+void rcefObjAddChild(RcefObj *arg0, RcefObj *arg1) {
     RcefObj *temp_4;
 
     temp_4 = arg0->firstChild;
@@ -845,7 +845,7 @@ void rcefObjLinkLast(RcefObj *arg0, RcefObj *arg1) {
     arg1->prevSibling = var_4;
 }
 
-void func_001A1270(RcefObj *o)
+void rcefObjUnlink(RcefObj *o)
 {
     RcefObj *cur;
     RcefObj *next;
@@ -940,7 +940,7 @@ void rcefParInit(RcefPar *o) {
 void func_001A14C8(void *b) {
 }
 
-void func_001A14D0(RcefPar *o, FpPdtTbl *tbl, int n, void *a, void *b, void *c) {
+void rcefParSetup(RcefPar *o, FpPdtTbl *tbl, int n, void *a, void *b, void *c) {
     o->flags = 1;
     o->tbl = tbl;
     o->idx = n;
@@ -1075,7 +1075,7 @@ void rcefAnimeDraw(RcefAnimation *o) {
         draw->color.channel[3] = 0;
     }
     draw->packet = D_006A3BCC;
-    D_006A3BCC = func_002CD590(shapePacketAt(anim, frame->offset), draw);
+    D_006A3BCC = op_shape_draw(shapePacketAt(anim, frame->offset), draw);
 }
 
 void rcefAnimeStep(RcefAnimation *o)
@@ -1099,7 +1099,7 @@ void rcefAnimeStep(RcefAnimation *o)
     }
 }
 
-void func_001A19F0(RcefDrawObj *b) {
+void rcefModelInit(RcefDrawObj *b) {
     func_002EF0D0(b, 0, sizeof(*b));
 }
 
@@ -1126,11 +1126,11 @@ void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col)
     req->localMatrix = mtx;
 }
 
-void func_001A1AB0(RcefDrawObj *effect);
+void rcefObjDrawModel(RcefDrawObj *effect);
 void func_001A1BE8(RcefDrawObj *unused);
-void func_001A1A68(RcefDrawObj *arg0) {
+void rcefObjDraw(RcefDrawObj *arg0) {
     if (arg0->flags & 1) {
-        func_001A1AB0(arg0);
+        rcefObjDrawModel(arg0);
         func_001A1BE8(arg0);
     }
 }
@@ -1144,7 +1144,7 @@ static inline void storeEffectChannel(u8 *dst, s32 value)
     }
 }
 
-void func_001A1AB0(RcefDrawObj *effect) {
+void rcefObjDrawModel(RcefDrawObj *effect) {
     OpMdDrawReq *request = &effect->draw.request;
     float (*transform)[4] = effect->transformed;
     float *color;
@@ -1224,7 +1224,7 @@ void rcefTaskCallSeq(W3Task *t, W3TaskFn fn)
     }
 }
 
-void func_001A1D78(W3Task *t, W3TaskFn fn)
+void rcefTaskCallSeqCont(W3Task *t, W3TaskFn fn)
 {
     rcefTaskCallSeq(t, fn);
     t->flags |= 2;
@@ -1360,7 +1360,7 @@ void func_001A2148(W3Task *t)
 
 void func_001A2198(W3Task *t)
 {
-    if (func_001D4578(t->frame[t->sp].count) == 0) {
+    if (MsMoveCheck(t->frame[t->sp].count) == 0) {
         rcefTaskRetSeqCont(t);
     }
 }

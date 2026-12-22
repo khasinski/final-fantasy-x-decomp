@@ -105,17 +105,17 @@ int func_0012C188(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float Native_00bf_GetEntranceAtX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0013A378(a, AtelPopStackInteger(a, ctx))->f0C;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f0C;
 }
 
 float Native_00c0_GetEntranceAtY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0013A378(a, AtelPopStackInteger(a, ctx))->f10;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f10;
 }
 
 float Native_00c1_GetEntranceAtZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0013A378(a, AtelPopStackInteger(a, ctx))->f14;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f14;
 }
 
 float Native_00c2_GetEntranceAtYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0013A378(a, AtelPopStackInteger(a, ctx))->f08;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->f08;
 }

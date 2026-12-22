@@ -20,7 +20,7 @@ INCLUDE_HASM("game/sa/sa_task", func_001715C0);
 void func_001715D8(const u64 *src, u32 count);
 INCLUDE_HASM("game/sa/sa_task", func_001715D8);
 
-void func_00171648(s32 on)
+void sa_task_start(s32 on)
 {
     int i;
 
@@ -150,7 +150,7 @@ void sa_task_delete_in_group(int n)
     SaTaskGroup *task = slot->group;
 
     if (task->owned != 0) {
-        func_0011D590(task, 0xA);
+        user_free(task, 0xA);
     }
     slot->group = 0;
 }
@@ -195,7 +195,7 @@ void sa_task_delete_g7(void)
     sa_task_delete_in_group(7);
 }
 
-SaTask *func_00171A00(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority)
+SaTask *task_create_global(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority)
 {
     SaTask *ret;
     s32 savedScheduler = D_0057CB98;
@@ -211,7 +211,7 @@ SaTask *func_00171A00(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority
     return ret;
 }
 
-SaTask *func_00171A88(SaTaskEntry entry, int arg, int priority)
+SaTask *task_create_asm_thunk(SaTaskEntry entry, int arg, int priority)
 {
     return task_create_asm(entry, arg, priority);
 }

@@ -36,6 +36,6 @@ enum { MDC_TRANSFER_COUNT = 8 };
 extern MdcTransferCue D_006F37E0[MDC_TRANSFER_COUNT];
 void op_mdc_mem_transfer_cue_free(struct Chr *chr);
 
-u8 *func_002A7318(const MdcHdr *model, s32 index);
+u8 *opus_hd_ptr_get(const MdcHdr *model, s32 index);
 
 #endif

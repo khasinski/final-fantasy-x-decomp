@@ -7,7 +7,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 
-void func_0020E248(s8 *s, u8 *d)
+void TOAsciiToFontCodes(s8 *s, u8 *d)
 {
     while (*s != 0) {
         if (*s >= 0x20 && *s < 0x7B) {
@@ -42,18 +42,18 @@ int TOTextWidthGlyphs(u8 *s)
     return w;
 }
 
-void func_0020E340(void)
+void TONumberQueueClear(void)
 {
     func_002EF0D0(D_0068F740, 0, 0x180);
     D_0068F8C0 = 0;
 }
 
-void func_0020E370(u8 *s, s16 x, s16 y)
+void TODrawFontString(u8 *s, s16 x, s16 y)
 {
-    func_0020E388(s, x, y, 0);
+    TODrawFontStringEx(s, x, y, 0);
 }
 
-void func_0020E388(u8 *s, s16 x, s16 y, int a)
+void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
 {
     R4CharInfo ci;
     TextItem it;
@@ -121,7 +121,7 @@ void TONumberFontString(const char *s, u8 *d)
     *d = 0;
 }
 
-void func_0020E5B0(int a, int b, int c)
+void TONumberQueuePush(int a, int b, int c)
 {
     int n = D_0068F8C0;
 
@@ -132,7 +132,7 @@ void func_0020E5B0(int a, int b, int c)
     D_0068F740[n].w8 = c;
 }
 
-void func_0020E5F0(void)
+void TODrawNumberQueue(void)
 {
     char buf[0x20];
     u8 work[0x20];
@@ -142,12 +142,12 @@ void func_0020E5F0(void)
     for (i = 0; i < D_0068F8C0; i++) {
         func_002F0008(buf, D_00570A68, D_0068F740[i].w8);
         TONumberFontString(buf, work);
-        func_001F64A0(work, D_0068F740[i].h4, D_0068F740[i].h6);
+        TOMkpFont3d80String(work, D_0068F740[i].h4, D_0068F740[i].h6);
     }
-    func_0020E340();
+    TONumberQueueClear();
 }
 
-GsAdPacket *func_0020E6C8(GsAdPacket *p)
+GsAdPacket *TOMakePktTexAlphaState(GsAdPacket *p)
 {
     p[0].data = SCE_GIF_SET_TAG(5, 1, 0, 0, 0, 1);
     p[0].reg = 0xE;
@@ -164,7 +164,7 @@ GsAdPacket *func_0020E6C8(GsAdPacket *p)
     return p + 6;
 }
 
-int func_0020E740(u8 *s)
+int TOTextWidth12Raw(u8 *s)
 {
     int w = 0;
 
@@ -175,7 +175,7 @@ int func_0020E740(u8 *s)
     return w;
 }
 
-int func_0020E788(u8 *s, int *out)
+int TOTextWidth12Out(u8 *s, int *out)
 {
     int w = 0;
 
@@ -199,12 +199,12 @@ int TOTextWidth12(u8 *s)
     return w - 2;
 }
 
-int func_0020E828(const char *s)
+int TOStrWidth12(const char *s)
 {
     return func_002F0840(s) * 12;
 }
 
-int func_0020E850(const char *s)
+int TOStrWidth10(const char *s)
 {
     return func_002F0840(s) * 10;
 }

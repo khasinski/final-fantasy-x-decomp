@@ -15,7 +15,7 @@
 #define MMI_LD(reg, off, p) __asm__ volatile("ld $" #reg ", " #off "(%0)" : : "r"(p) : "$" #reg, "memory")
 #define MMI_SD(reg, off, p) __asm__ volatile("sd $" #reg ", " #off "(%0)" : : "r"(p) : "memory")
 
-void func_0026AC38(char *a0, int *a1, char *a2) {
+void pppFloat4KeyAdd(char *a0, int *a1, char *a2) {
     char *p;
     int *q;
     int off;
@@ -34,12 +34,12 @@ void func_0026AC38(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AC80(char *a0, char *a1) {
+void pppFloat4KeyClear(char *a0, char *a1) {
     a0 += **(int **)(a1 + 0xC) + 0xA0;
     VU0_STORE_VF0_NOP(a0);
 }
 
-void func_0026ACA0(char *a0, int *a1, char *a2) {
+void pppFloat4KeyIntegrate(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -53,12 +53,12 @@ void func_0026ACA0(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AD08(char *a0, char *a1) {
+void pppFloat4KeyClearRate(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     VU0_STORE_VF0_NOP(a0);
 }
 
-void func_0026AD28(char *a0, int *a1, char *a2) {
+void pppFloat4KeyIntegrateB(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -72,12 +72,12 @@ void func_0026AD28(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AD90(char *a0, char *a1) {
+void pppFloat4KeyClearRateB(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     VU0_STORE_VF0_NOP(a0);
 }
 
-void func_0026ADB0(char *a0, int *a1, char *a2) {
+void pppInt4KeyAdd(char *a0, int *a1, char *a2) {
     char *p;
     int *q;
     int off;
@@ -93,12 +93,12 @@ void func_0026ADB0(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026ADF8(char *a0, char *a1) {
+void pppInt4KeyClear(char *a0, char *a1) {
     a0 += **(int **)(a1 + 0xC) + 0xA0;
     MMI_SQ_ZERO(0, a0);
 }
 
-void func_0026AE18(char *a0, int *a1, char *a2) {
+void pppInt4KeyIntegrate(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -124,12 +124,12 @@ void func_0026AE18(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AE80(char *a0, char *a1) {
+void pppInt4KeyClearRate(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     MMI_SQ_ZERO(0, a0);
 }
 
-void func_0026AEA0(char *a0, int *a1, char *a2) {
+void pppInt4KeyIntegrateB(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -155,12 +155,12 @@ void func_0026AEA0(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AF08(char *a0, char *a1) {
+void pppInt4KeyClearRateB(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     MMI_SQ_ZERO(0, a0);
 }
 
-void func_0026AF28(char *a0, int *a1, char *a2) {
+void pppFloat4Key2Add(char *a0, int *a1, char *a2) {
     char *p;
     int *q;
     int off;
@@ -179,12 +179,12 @@ void func_0026AF28(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AF70(char *a0, char *a1) {
+void pppFloat4Key2Clear(char *a0, char *a1) {
     a0 += **(int **)(a1 + 0xC) + 0xA0;
     VU0_STORE_VF0_NOP(a0);
 }
 
-void func_0026AF90(char *a0, int *a1, char *a2) {
+void pppFloat4Key2Integrate(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -198,12 +198,12 @@ void func_0026AF90(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026AFF8(char *a0, char *a1) {
+void pppFloat4Key2ClearRate(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     VU0_STORE_VF0_NOP(a0);
 }
 
-void func_0026B018(char *a0, int *a1, char *a2) {
+void pppFloat4Key2IntegrateB(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -217,12 +217,12 @@ void func_0026B018(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026B080(char *a0, char *a1) {
+void pppFloat4Key2ClearRateB(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     VU0_STORE_VF0_NOP(a0);
 }
 
-void func_0026B0A0(char *a0, int *a1, char *a2) {
+void pppShort4KeyAdd(char *a0, int *a1, char *a2) {
     char *p;
     int *q;
     int off;
@@ -238,12 +238,12 @@ void func_0026B0A0(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026B0E8(char *a0, char *a1) {
+void pppShort4KeyClear(char *a0, char *a1) {
     a0 += **(int **)(a1 + 0xC) + 0xA0;
     MMI_SD_ZERO(0, a0);
 }
 
-void func_0026B108(char *a0, int *a1, char *a2) {
+void pppShort4KeyIntegrate(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -269,12 +269,12 @@ void func_0026B108(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026B170(char *a0, char *a1) {
+void pppShort4KeyClearRate(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     MMI_SD_ZERO(0, a0);
 }
 
-void func_0026B190(char *a0, int *a1, char *a2) {
+void pppShort4KeyIntegrateB(char *a0, int *a1, char *a2) {
     int *offs = *(int **)(a2 + 0xC);
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
@@ -300,7 +300,7 @@ void func_0026B190(char *a0, int *a1, char *a2) {
     }
 }
 
-void func_0026B1F8(char *a0, char *a1) {
+void pppShort4KeyClearRateB(char *a0, char *a1) {
     a0 += (*(int **)(a1 + 0xC))[1] + 0xA0;
     MMI_SD_ZERO(0, a0);
 }

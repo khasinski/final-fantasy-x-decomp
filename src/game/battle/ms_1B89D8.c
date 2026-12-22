@@ -47,7 +47,7 @@ int MsGetExcelDataNum(ExcelTable *table, int i) {
     return range->lastId - range->firstId + 1;
 }
 
-void func_001B8B20(void) {
+void MsBtlInitItemMem(void) {
     D_006625E0 = 0;
     btl_ply_win = 0;
 }
@@ -65,11 +65,11 @@ void MsBtlGetItemMem(void) {
 
 void MsBtlFreeItemMem(void) {
     if (D_006625E0 != 0) {
-        func_0011D590(D_006625E0, 5);
+        user_free(D_006625E0, 5);
         D_006625E0 = 0;
     }
     if (btl_ply_win != 0) {
-        func_0011D590(btl_ply_win, 5);
+        user_free(btl_ply_win, 5);
         btl_ply_win = 0;
     }
 }
@@ -173,7 +173,7 @@ void MsSetRamChrData(void)
     }
     for (i = 0; i < 0x1F; i++) {
         c = MsGetChr(i);
-        func_001B98A8(c);
+        MsClearDamageSlots(c);
         c->fA92 = 1;
         c->fA93 = 1;
         c->fA94 = 1;
@@ -409,7 +409,7 @@ int MsChrUnableToAct(int id) {
     return r;
 }
 
-int func_001BFE30(int);
+int MsGetSaveItemNum(int);
 
 int MsGetCommandUse(int id, int cmd)
 {
@@ -442,7 +442,7 @@ int MsGetCommandUse(int id, int cmd)
         }
         break;
     case 2:
-        if (cmd == *(u16 *)&D_00319368 && func_001BFE30(cmd) <= 0) {
+        if (cmd == *(u16 *)&D_00319368 && MsGetSaveItemNum(cmd) <= 0) {
             r = 1;
         }
         break;
@@ -450,7 +450,7 @@ int MsGetCommandUse(int id, int cmd)
     return r;
 }
 
-void func_001B96E8(int id, int cmd, int on)
+void MsSetCommandUse(int id, int cmd, int on)
 {
     BtlChr *c;
     int i = cmd & 0xFFF;
@@ -501,7 +501,7 @@ void MsClearStatus(s32 id, s32 dead) {
     chr->params.statusFlags = (chr->params.statusFlags & 0xFFFE) | (dead & 1);
 }
 
-void func_001B98A8(BtlChr *p) {
+void MsClearDamageSlots(BtlChr *p) {
     int i;
     for (i = 0; i < 2; i++) {
         p->damage[i].id = 0xFF;
@@ -581,7 +581,7 @@ void MsSetRamChr(int unused, int id)
         MsSetRamChrAbility(id, c);
         MsBuildGearList(id);
         if (D_003172F0.f20FE != 0 || D_003172F0.f2115 == 2) {
-            func_001B96E8(id, 0x3002, 1);
+            MsSetCommandUse(id, 0x3002, 1);
         }
         if (D_003172F0.forcePartyHpOne != 0) {
             params->currentHp = 1;

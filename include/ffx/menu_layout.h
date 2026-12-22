@@ -17,7 +17,7 @@ extern char D_00570D00[];
 
 /* same prototypes as in t4.h (not included by these chunks) */
 int MsCheckLeftWindow(int id);
-int func_00210898(BattleMenuWindow *window);
+int TOOpenBtlWinMain(BattleMenuWindow *window);
 
 extern s8 D_003249AD;
 /* popup window rectangle (follows the four BattleMessagePopup records at D_00692560) */
@@ -25,17 +25,17 @@ extern s16 D_006925B6;
 extern s16 D_006925B8;
 extern s16 D_006925BA;
 extern s16 D_006925BC;
-void func_001F1D60(int x0, int y0, int x1, int y1);
+void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 int MsGetCommandMP(int owner, BattleActionData *ent); /* as in t4.h */
-void func_001F35D0(int a, int text, int x, int y, int c);
+void TOMkpValueFontLClutRightType(int a, int text, int x, int y, int c);
 
 struct MenuCmd;
 s32 func_00202AD8(struct MenuCmd *m);
 void TOTextScrollTick(struct MenuCmd *m);
 
 int AtelGetHyoukaMenuEnable(void);
-void func_0020CA38(void);
+void TOTransTextureMenu(void);
 void TOSeqBuffFlashScene(int i);
 void TkMenuStart(int a);
 void TOSwapInternationalMessageWindow(void);
@@ -123,11 +123,11 @@ extern s16 D_003238CC;
 extern s16 D_003238CE;
 
 void func_002040F8(int i);
-void func_00206860(int r, int c, int v);
-void func_00206888(int r, int c, MenuMacroValue v);
+void TOSetMacroCommandBaseType(int r, int c, int v);
+void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
 extern u8 *D_003257A8;
 
-/* icon tables copied to the stack by func_00219688 */
+/* icon tables copied to the stack by TOBtlDrawInfoWinElementLamp */
 extern V4Rect4 D_00570E38;
 extern V4Rect4 D_00570E40;
 
@@ -140,7 +140,7 @@ void TOFuncPadMessageInputValue(int id);
 extern V4Rgba4 D_00570A60; /* replacement characters for '-', '.', '/' (TONumberFontString) */
 
 /* c_21D038 initialisers */
-void func_0021D7A0(int a, int b);
+void TOBtlInitTargetWork(int a, int b);
 int TOBtlMakeTargetListBit(void);
 void TOBtlMakeTargetGroupBit(void);
 void TOBtlMakeTargetChrStatusBit(void);

@@ -88,7 +88,7 @@ void MenuNameEntry_Commit(void)
     for (c = D_00693E48[0].on; c != 0; c = D_00693E48[i].on) {
         if (D_00693E20 >= 0 && TOGetFFXLang() == 0 && func_001BD360() == 0) {
             *(s32 *)buf = 0;
-            func_0014D610((u8 *)&D_00693E48[i], buf);
+            Atel_NameToLang1((u8 *)&D_00693E48[i], buf);
             i++;
             *p++ = buf[0];
         } else {
@@ -152,7 +152,7 @@ void MenuItem_DrawTargetFace(Task *window)
             MenuPlayer_DrawFaceSlide(D_00693EC8[0], D_00693EC8[1], D_003258C8, D_003258CC, D_003258D0);
         } else {
             func_00225E70(1);
-            func_00229BE8(D_00693EC8[0], D_00693EC8[1], D_003258C8, D_003258CC, D_003258D0);
+            MenuNameEntry_DrawCharFaceSlide(D_00693EC8[0], D_00693EC8[1], D_003258C8, D_003258CC, D_003258D0);
         }
     }
     func_00225B00();
@@ -160,7 +160,7 @@ void MenuItem_DrawTargetFace(Task *window)
 
 int func_00233278(Task *window) { return 1; }
 
-Task *func_00233280(int a)
+Task *MenuNameEntry_OpenCharWindow(int a)
 {
     Task *t = TkMenuMainAllocWindow();
 
@@ -197,7 +197,7 @@ extern s32 D_00693E28;
 extern s32 D_00693E2C;
 extern u8 *D_00693E3C;
 
-void func_00226E90(void *);
+void TkMn2DrawCommonPlateL(void *);
 
 void MenuItem_DrawTargetNames(Task *a)
 {
@@ -224,14 +224,14 @@ void MenuItem_DrawTargetNames(Task *a)
 
         box.rect[0] = x;
         box.rect[1] = y;
-        func_00226E90(&box);
+        TkMn2DrawCommonPlateL(&box);
         {
             Pt16s *off = &D_00693ED0;
             tx = x + D_00693ED0.x;
             ty = y + (s16)off->y;
             msg = TOMenuGetNameMes((u16)p->x);
         }
-        w = func_00226AD0(msg);
+        w = TkMn2StringWidth(msg);
         TkMn2DrawMesL(tx, ty, msg, 0);
         if ((u16)p->y == D_00693E28) {
             func_00225BE8(0, tx, ty, w);
@@ -722,7 +722,7 @@ void MenuItem_DrawKeyUseCells(Task *unused)
     info = (u16 *)MenuItem_CellTable();
     box = D_00693F48;
     __asm__("" : "+m"(box) : "r"(off));
-    func_00226FE0(&box);
+    TkMn2DrawCommonWindow(&box);
     off = ((10 - info[1]) * D_00693EEC) / 2;
     x = off + (D_00693EE8[0] + box.rect[0]);
     y = box.rect[1] + D_00693EE8[1];
@@ -820,7 +820,7 @@ void MenuNameEntry_Draw(Task *a)
     TkVU1SyncPath_thunk();
     ((void (*)(void))TkMn2DrawInitPacket)(); /* DEBT(CAST): the original call site sees a void declaration */
     box = D_00693F30;
-    func_00226FE0(&box);
+    TkMn2DrawCommonWindow(&box);
     MenuItem_DrawKeyUseCells(a);
     MenuNameEntry_DrawKeys(a);
     MenuItem_DrawKeyCursor(a, 0, 0);
@@ -869,7 +869,7 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
     D_00693E28 = D_00693E24;
     D_00693E30 = 0;
     if (a0 == 0) {
-        t->data.status.background = func_00233280(a1);
+        t->data.status.background = MenuNameEntry_OpenCharWindow(a1);
         D_00693E38 = 1;
         if (TOGetFFXLang() == 0) {
             if (func_001BD360() == 0) {
@@ -902,10 +902,10 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
     return t;
 }
 
-void func_002348D8(void)
+void MenuNameEntry_SleepWhenDone(void)
 {
     if (D_00693E40->h30 != 0) {
         TkMenuMainSleepMenu(0xE);
-        func_00201CD0();
+        TOClearAllEntries();
     }
 }

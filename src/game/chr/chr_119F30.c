@@ -8,7 +8,7 @@
 
 void *Sg_PcReadL(char *filename, void *buf, int offset, int len);
 
-int func_00119F30(R0Sort *a, R0Sort *b)
+int Sg_SymCompare(R0Sort *a, R0Sort *b)
 {
     int kb = 1;
     int ka = 1;
@@ -77,7 +77,7 @@ void *func_0011D598(s32);
 void func_0011D5E8(void *h);
 void func_002EF340(void *, s32, s32, int (*)(R0Sort *, R0Sort *));
 
-void func_00119F90(char *filename)
+void Sg_LoadElfSymbols(char *filename)
 {
     Elf32Ehdr_119F30 ehdr;
     Elf32Ehdr_119F30 *eh;
@@ -140,7 +140,7 @@ void func_00119F90(char *filename)
     func_002EF240(D_00569A98, addr);
 
     if (D_005804DC != 0 && D_005804E0 != 0) {
-        func_002EF340(D_005804DC, num_syms, 0x10, func_00119F30);
+        func_002EF340(D_005804DC, num_syms, 0x10, Sg_SymCompare);
         D_005804D8 = 0;
         D_005804D4 = 0;
         for (i = 0; i < num_syms; i++) {
@@ -174,7 +174,7 @@ void func_00119F90(char *filename)
     func_0011D5E8(phdr);
 }
 
-char *func_0011A330(u32 a)
+char *Sg_GetFuncName(u32 a)
 {
     Rec16_119F30 *p;
     s32 n;
@@ -194,7 +194,7 @@ char *func_0011A330(u32 a)
     return D_00569AC0;
 }
 
-s32 func_0011A3C8(void)
+s32 Sg_SymGetAddr(void)
 {
     if (D_005804E8 == 0) {
         return 0;
@@ -205,7 +205,7 @@ s32 func_0011A3C8(void)
     return D_005804E8->w4;
 }
 
-s32 func_0011A3F8(void)
+s32 Sg_SymGetSize(void)
 {
     if (D_005804E8 == 0) {
         return 0;

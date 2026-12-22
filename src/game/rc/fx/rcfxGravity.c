@@ -75,13 +75,13 @@ RcfxGravity *rcfxGravityNew(void) {
     return p;
 }
 
-void func_001A5550(RcfxForce *p) {
-    func_0018FC10(p);
+void rcfxGravityDelete(RcfxForce *p) {
+    _rcFree(p);
 }
 
 void rcfxGravityInit(RcfxGravity *o) {
     o->base.id = 0x30002;
-    o->base.destroy = func_001A5550;
+    o->base.destroy = rcfxGravityDelete;
     o->base.apply = rcfxGravityCalc;
     o->base.w8 = 0;
     o->base.wC = 0;

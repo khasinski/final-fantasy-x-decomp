@@ -99,7 +99,7 @@ void Ch_EffectSetColor(float a, float b, float c)
     D_0057EB88 = c;
 }
 
-s32 *func_0010EBB0(void)
+s32 *Ch_EffectPacketGetBuffer(void)
 {
     return &D_0057EBA0;
 }
@@ -284,7 +284,7 @@ void *func_0010EBD8(QwPkt *pkt)
     return pkt + 1;
 }
 
-void *func_0010EF98(QwPkt *pkt)
+void *Ch_EffectPacketBuildSetup(QwPkt *pkt)
 {
     pkt->q = 0;
     pkt->w[3] = 0x51000007;
@@ -318,14 +318,14 @@ void *func_0010EF98(QwPkt *pkt)
 
 extern u_long128 D_00578E00;
 
-void *func_0010F060(QwPkt *pkt) {
-    func_0010EF98((QwPkt *)&D_0057EBA0);
+void *Ch_DrawBuildSetupPacket(QwPkt *pkt) {
+    Ch_EffectPacketBuildSetup((QwPkt *)&D_0057EBA0);
     pkt->q = D_00578E00;
     return func_0010EBD8(pkt + 1);
 }
 
 /* DEBT(CAST) */
-void *func_0010F0A8(void *arg0) {
+void *Ch_PacketAppendFlush(void *arg0) {
     (*(s64 *)((u8 *)(arg0) + (0))) = 0x10000001;
     (*(s32 *)((u8 *)(arg0) + (8))) = 0x11000000;
     (*(s32 *)((u8 *)(arg0) + (0xC))) = 0x11000000;
@@ -442,7 +442,7 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
     return pkt;
 }
 
-s32 func_0010F308(QwPkt *pkt, s32 mode)
+s32 Ch_PacketSetTexMode(QwPkt *pkt, s32 mode)
 {
     s32 ret = 0;
 
@@ -535,7 +535,7 @@ typedef struct {
     u64 REGS15 : 4;
 } ChrGifTag;
 
-void func_0010F468(u8 *dst)
+void Ch_PacketBuildShadowTags(u8 *dst)
 {
     ChrGifTag tag0;
     ChrGifTag tag1;
@@ -657,7 +657,7 @@ typedef struct Dst10F818 {
     u_long128 q220;
 } Dst10F818;
 
-void func_0010F818(Dst10F818 *dst)
+void Ch_PacketBuildSpecLight(Dst10F818 *dst)
 {
     float mat0[4][4];
     float mat1[4][4];
@@ -778,10 +778,10 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     pkt[21].q = cv_3036B0[1];
     pkt[22].q = cv_3036B0[2];
     if (D_0057EB41 != 0) {
-        func_0010F468((u8 *)pkt);
+        Ch_PacketBuildShadowTags((u8 *)pkt);
     }
     if (D_0057EB42 != 0) {
-        func_0010F818((Dst10F818 *)pkt);
+        Ch_PacketBuildSpecLight((Dst10F818 *)pkt);
     }
     tag = &cv_57EB60;
     pkt += 0x23;
@@ -855,7 +855,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             next = cv_569640[mode].b;
             j = cv_569640[mode].c;
             if (j != D_0057EB70 || cur[2] == 0xFF) {
-                j = func_0010F308(pkt, j);
+                j = Ch_PacketSetTexMode(pkt, j);
                 head->d[0] = (j + 1) | 0x10000000;
                 pkt += j;
             }

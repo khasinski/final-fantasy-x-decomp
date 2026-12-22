@@ -5,7 +5,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-void func_0014D610(u8 *src, u8 *dst)
+void Atel_NameToLang1(u8 *src, u8 *dst)
 {
     u16 c;
     u16 *p;
@@ -40,7 +40,7 @@ void func_0014D610(u8 *src, u8 *dst)
     }
 }
 
-void func_0014D718(u8 *src, u8 *dst)
+void Atel_NameFromLang1(u8 *src, u8 *dst)
 {
     u8 c;
     u16 code;
@@ -110,7 +110,7 @@ void AtelRecoverPreBgPage(void)
     }
 }
 
-void func_0014D890(int v)
+void AtelSetMapIdPage(int v)
 {
     D_0058F930 = 2;
     D_0058F932 = v;
@@ -123,7 +123,7 @@ void AtelClearPreBgPage(void)
     D_0058F932 = -1;
 }
 
-void func_0014D8C8(void)
+void AtelApplyPendingPage(void)
 {
     switch (D_0058F930) {
     case 1:

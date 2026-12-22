@@ -316,7 +316,7 @@ int MsSetChrGravity(int id, int v) {
     return old;
 }
 
-int func_001B6E48(int arg, float *out) {
+int MsGetChrDir(int arg, float *out) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
@@ -363,12 +363,12 @@ int MsSetChrDirF(int arg, float v) {
     return 0;
 }
 
-int func_001B6FB8(int arg) {
+int MsGetChrMotionLevel(int arg) {
     u8 id = arg;
     return MsGetChr(id)->fE0;
 }
 
-int func_001B6FD8(int arg, int v) {
+int MsSetChrMotionLevel(int arg, int v) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         MsGetChr(id)->fE0 = v;
@@ -379,7 +379,7 @@ int func_001B6FD8(int arg, int v) {
 
 void *MsGetScreenMatrix(void);
 void MsMulMatrix(void *dst, void *a, void *b);
-float func_001AC458(void *dst, void *mat, void *src, int flag);
+float MsRotTransPers(void *dst, void *mat, void *src, int flag);
 float MsGetChrGround(int id);
 
 int MsGetChrLimitBarFlag(int id) {
@@ -399,7 +399,7 @@ int MsGetChrLimitBarFlag(int id) {
         func_001B6790(id, pos);
         pos[1] = MsGetChrGround(id) - c->f1AC;
         MsMulMatrix(m, MsGetScreenMatrix(), MsGetCameraMatrix());
-        w = func_001AC458(v50, m, pos, 1);
+        w = MsRotTransPers(v50, m, pos, 1);
         func_001D8128(v50[0], v50[1], &x, &y);
         if (w <= 0.0f) {
             x = -0x200;
@@ -431,7 +431,7 @@ int MsSetChrDirTarget(int id, int a, int b, int c, int d, int e) {
             chr->directionFramesLeft = d + e + d;
             chr->directionRampFrames = d;
             chr->directionTargetId = c;
-            func_001B6E48(id, &dir);
+            MsGetChrDir(id, &dir);
             dir = MsNearRag(0.0f, dir);
             chr->f150[0] = dir;
             if (b == 0) {

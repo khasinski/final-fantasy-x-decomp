@@ -11,14 +11,14 @@
 #include "particle_trail.h"
 #include "particle_tail.h"
 
-void func_0028FDD8(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
+void pppKeShpTail2X(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 {
     particleTrailRecord(base, ctx);
 }
 
-/* Draws the shape n times along the ring of recorded positions (see func_002889F0 and func_00289160 in
+/* Draws the shape n times along the ring of recorded positions (see KeShpTrail_Draw and KeShpTrailGrad_Draw in
  * particle_288570.c), with 8-bit colours faded by the alpha of slot 1, an optional first copy and draw flags. */
-void func_0028FEB8(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
+void pppKeShpTail2XDraw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
 {
     enum { extended = 1 };
 #define TRAIL_GRADIENT 1
@@ -27,12 +27,12 @@ void func_0028FEB8(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
 }
 
 
-void func_00290550(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeShpTail2XCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     particleTrailReset(base, ctx);
 }
 
-void func_00290578(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
+void pppKeShpTail3X(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
 {
     TailWork *w;
 
@@ -47,7 +47,7 @@ void func_00290578(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     }
 }
 
-void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
+void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
 {
     TailDrawWork wk;
     T6_ColMgr *mng = ppvMng;
@@ -172,7 +172,7 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         VU0_TAIL_PROJECT();
         wk.shape.draw.packet = D_006A3BCC;
         VU0_TAIL_STORE(buf);
-        D_006A3BCC = func_002CD590(shape, &wk.shape.draw);
+        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
@@ -217,14 +217,14 @@ done:
 }
 
 
-void func_00291090(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeShpTail3XCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     TailStorage *w = SLOT_WORK(TailStorage, base, ctx, 0);
 
     tailReset(w, 1);
 }
 
-void func_002910E8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeShpTail3XCon2(ScriptWork *base, T6_PrEnt *ctx) {
     TailStorage *w = SLOT_WORK(TailStorage, base, ctx, 0);
 
     tailReset(w, 0);

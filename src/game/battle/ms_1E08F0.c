@@ -87,7 +87,7 @@ void MsWeaponRead(int id, int slot, int item) {
                 MsEffectWeaponFree(id);
                 MsSEPchrClear(c, 1);
                 if (c->file.buffer != 0) {
-                    func_0011D590(c->file.buffer, 5);
+                    user_free(c->file.buffer, 5);
                     c->file.buffer = 0;
                 }
             }
@@ -215,7 +215,7 @@ void MsMemCheckSum(int n) {
 
 void MsMemCheckFree(void) {
     if (D_00662FE4 != 0) {
-        func_0011D590((void *)D_00662FE4, 5);
+        user_free((void *)D_00662FE4, 5);
         D_00662FE4 = 0;
     }
 }
@@ -303,7 +303,7 @@ void MsEffectSignalDamage(int id, BtlChr *c, int a) {
                 s = c->fACE;
                 if (s != 0) {
                     if (fl & 0x100) {
-                        func_001CF0C0(id, 0);
+                        MsEtCriticalEffect(id, 0);
                     }
                     MsSetChrEffect8(id, 0, s, 1);
                 }
@@ -503,7 +503,7 @@ int MsMessageCueProcess(void) {
 int MsSystemMessageOpen(int a) {
     BattleTextOffset *p = D_003172F0.sceneBanks[0].messages;
     D_003172F0.f1980 = a;
-    if (p != 0 && func_001BD320() != 0) {
+    if (p != 0 && MsGetBattleMessageFlag() != 0) {
         TODrawAMES_CENTERMES(7, (u8 *)p + p[a * 2 + MsGetSaveConfigHiragana()].offset);
     }
     return 0;
@@ -578,7 +578,7 @@ int MsMonsterCapture(int a, int id) {
     return r;
 }
 
-void func_001E1AA8(CdReadRequest *req) {
+void MsRegMotionReadDone(CdReadRequest *req) {
     D_003193EF = 1;
     Ch_RegMotionSetup(D_00662FE8);
 }
@@ -597,10 +597,10 @@ int MsRegMotionRead(int a) {
         D_003172F0.f20FF = 0;
         GetCD()->f10(0x2E);
         size = ((GetCD()->f14(0) + 0x8F) & 0xFFFFFF80) - 0x10;
-        func_0011C348(0x40);
+        Sg_MemSetAlign(0x40);
         D_00662FE8 = user_malloc(size, 5, D_0056F8D0, -1);
         Ch_RegMotionEntryCache(D_00662FE8);
-        GetCD()->readFile(0, D_00662FE8, func_001E1AA8, 0);
+        GetCD()->readFile(0, D_00662FE8, MsRegMotionReadDone, 0);
     }
     return D_003172F0.f20FF;
 }
@@ -610,7 +610,7 @@ void MsRegMotionDispose(void) {
     if (D_00662FE8 != 0) {
         if (ChN_SystemMgrpLoaded() != 0) {
             D_00662FE8 = 0;
-            func_00104EA8();
+            Ch_RegMotionDispose();
         }
     }
 }
@@ -706,7 +706,7 @@ int msVoiceCheckStanby(int a)
 {
     if (GetCD()->f8(1) != 0 ||
         TkSndReportStatus() == 1 ||
-        (func_002D6730() != 0 && a != 0) ||
+        (SndIsReadStatus() != 0 && a != 0) ||
         SndGetStreamState() != 0 ||
         SndIsReadShoutVoiceStatus() != 0) {
         return -1;
@@ -714,7 +714,7 @@ int msVoiceCheckStanby(int a)
     return 0;
 }
 
-int func_001E1E18(void) {
+int MsVoiceStandby(void) {
     if (D_003172F0.f2020 == 0) {
         return 0;
     }
@@ -740,7 +740,7 @@ int MsVoiceStart(void)
     return 0;
 }
 
-int func_001E1ED0(void)
+int MsVoiceStop(void)
 {
     SndStopStream();
     return 0;

@@ -52,7 +52,7 @@ extern const u8 func_0017A600[];
 extern R2Qw D_0065F550[16][2];
 extern R2Qw D_0065B550[];
 
-int func_00178800(const u8 *str, int x0, int y0, int center, const u8 *rgba)
+int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
 {
     s32 dbuf_idx;
     u32 bg_color;

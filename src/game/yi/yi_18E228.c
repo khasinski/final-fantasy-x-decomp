@@ -69,7 +69,7 @@ int Native_8045_BackSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     v[2] = AtelPopStackInteger(a, ctx);
     v[1] = AtelPopStackInteger(a, ctx);
     v[0] = AtelPopStackInteger(a, ctx);
-    func_00173650(v);
+    yiSetBackColor(v);
     return 1;
 }
 
@@ -78,7 +78,7 @@ int Native_8046_BackSetRed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     yiGetBackColor(v);
     v[0] = AtelPopStackInteger(a, ctx);
-    func_00173650(v);
+    yiSetBackColor(v);
     return 1;
 }
 
@@ -87,7 +87,7 @@ int Native_8047_BackSetGreen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     yiGetBackColor(v);
     v[1] = AtelPopStackInteger(a, ctx);
-    func_00173650(v);
+    yiSetBackColor(v);
     return 1;
 }
 
@@ -96,7 +96,7 @@ int Native_8048_BackSetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     yiGetBackColor(v);
     v[2] = AtelPopStackInteger(a, ctx);
-    func_00173650(v);
+    yiSetBackColor(v);
     return 1;
 }
 

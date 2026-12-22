@@ -12,7 +12,7 @@ float func_0026FBF8(float a, float b) {
     return a * b;
 }
 
-float func_0026FC00(u8 range) {
+float pppSRandUpFV_Draw(u8 range) {
     float a;
     float b;
 
@@ -32,9 +32,9 @@ void pppSRandUpFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     if (D_006A3BC4 == 0) {
         if (base->frameTime == 0) {
             v = SLOT_WORK(float, base, ctx, 0);
-            v[0] = func_0026FC00(k->range);
-            v[1] = func_0026FC00(k->range);
-            v[2] = func_0026FC00(k->range);
+            v[0] = pppSRandUpFV_Draw(k->range);
+            v[1] = pppSRandUpFV_Draw(k->range);
+            v[2] = pppSRandUpFV_Draw(k->range);
         } else if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
         } else {
@@ -55,7 +55,7 @@ float func_0026FD70(float a, float b) {
     return a * b;
 }
 
-float func_0026FD78(u8 range) {
+float pppSRandDownFV_Draw(u8 range) {
     float a;
     float b;
 
@@ -76,9 +76,9 @@ void pppSRandDownFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     if (D_006A3BC4 == 0) {
         if (base->frameTime == 0) {
             v = SLOT_WORK(float, base, ctx, 0);
-            v[0] = func_0026FD78(k->range);
-            v[1] = func_0026FD78(k->range);
-            v[2] = func_0026FD78(k->range);
+            v[0] = pppSRandDownFV_Draw(k->range);
+            v[1] = pppSRandDownFV_Draw(k->range);
+            v[2] = pppSRandDownFV_Draw(k->range);
         } else if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
         } else {
@@ -99,7 +99,7 @@ s8 func_0026FEE8(s8 a, float s) {
     return a * s - a;
 }
 
-float func_0026FF18(u8 range) {
+float pppSRandCV_Draw(u8 range) {
     float a;
     float b;
 
@@ -122,10 +122,10 @@ void pppSRandCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     if (D_006A3BC4 == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
-            v[0] = func_0026FF18(k->range);
-            v[1] = func_0026FF18(k->range);
-            v[2] = func_0026FF18(k->range);
-            v[3] = func_0026FF18(k->range);
+            v[0] = pppSRandCV_Draw(k->range);
+            v[1] = pppSRandCV_Draw(k->range);
+            v[2] = pppSRandCV_Draw(k->range);
+            v[3] = pppSRandCV_Draw(k->range);
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
@@ -143,7 +143,7 @@ s8 func_00270080(s8 a, float s) {
     return a * s;
 }
 
-float func_002700A8(u8 range) {
+float pppSRandUpCV_Draw(u8 range) {
     float a;
     float b;
 
@@ -163,10 +163,10 @@ void pppSRandUpCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     if (D_006A3BC4 == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
-            v[0] = func_002700A8(k->range);
-            v[1] = func_002700A8(k->range);
-            v[2] = func_002700A8(k->range);
-            v[3] = func_002700A8(k->range);
+            v[0] = pppSRandUpCV_Draw(k->range);
+            v[1] = pppSRandUpCV_Draw(k->range);
+            v[2] = pppSRandUpCV_Draw(k->range);
+            v[3] = pppSRandUpCV_Draw(k->range);
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {

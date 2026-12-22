@@ -59,9 +59,9 @@ void TOBtlDrawActiveChrCursor(int character)
     sceVu0TransMatrix(D_00692A10, D_00692A10, D_006929B0);
     sceVu0MulMatrix(D_00692A50, D_00692B50, D_00692A10);
     sceVu0MulMatrix(D_00692AD0, D_00692B10, D_00692A50);
-    if (func_001AC458(D_00692B90, D_00692AD0, D_00692950, 1) <= 0.0f) return;
-    if (func_001AC458(D_00692BA0, D_00692AD0, D_00692960, 1) <= 0.0f) return;
-    if (func_001AC458(D_00692BB0, D_00692AD0, D_00692970, 1) <= 0.0f) return;
+    if (MsRotTransPers(D_00692B90, D_00692AD0, D_00692950, 1) <= 0.0f) return;
+    if (MsRotTransPers(D_00692BA0, D_00692AD0, D_00692960, 1) <= 0.0f) return;
+    if (MsRotTransPers(D_00692BB0, D_00692AD0, D_00692970, 1) <= 0.0f) return;
     if (MsGetActiveCursorFlag(D_003252A4) == 1) return;
 
     x[0] = (D_00692B90[0] >> 4) - 0x700;

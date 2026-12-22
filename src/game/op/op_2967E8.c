@@ -36,7 +36,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
 void *op_heap_init(void *buf, int size);
 int op_et_monster_add(struct Oef2Hdr *h);
 int opus_chr_index_map(OpCharacterRemap *remap);
-void func_00298BB8(void);
+void opus_change_chr_status_en(void);
 void opus_change_osu_en_by_chr_status(OpusPool *o);
 void op_et_eff_init_all(void);
 void opus_change_eff_status_en(void);
@@ -90,116 +90,116 @@ void func_002967E8(void *thread, u16 *pc)
         case 0x5F:
             switch (hi) {
             case 0x1000:
-                func_00120108(D_005746E0);
+                DebugPrintf(D_005746E0);
                 return;
             case 0x2000:
-                func_00120108(D_00574700);
+                DebugPrintf(D_00574700);
                 return;
             case 0x3000:
-                func_00120108(D_00574718);
+                DebugPrintf(D_00574718);
                 return;
             case 0x5000:
-                func_00120108(D_00574730);
+                DebugPrintf(D_00574730);
                 return;
             }
         case 0x48:
             switch (hi) {
             case 0x3000:
-                func_00120108(D_00574750);
+                DebugPrintf(D_00574750);
                 return;
             case 0x4000:
-                func_00120108(D_00574768);
+                DebugPrintf(D_00574768);
                 return;
             case 0x5000:
-                func_00120108(D_00574780);
+                DebugPrintf(D_00574780);
                 return;
             case 0x6000:
-                func_00120108(D_005747A0);
+                DebugPrintf(D_005747A0);
                 return;
             case 0x7000:
-                func_00120108(D_005747C8);
+                DebugPrintf(D_005747C8);
                 return;
             }
         case 0x72:
             switch (hi) {
             case 0x3000:
-                func_00120108(D_00574830);
+                DebugPrintf(D_00574830);
                 return;
             case 0x4000:
-                func_00120108(D_00574848);
+                DebugPrintf(D_00574848);
                 return;
             case 0x6000:
-                func_00120108(D_00574860);
+                DebugPrintf(D_00574860);
                 return;
             }
         case 0x8C:
             switch (hi) {
             case 0x0000:
-                func_00120108(D_00574880);
+                DebugPrintf(D_00574880);
                 return;
             case 0x4000:
-                func_00120108(D_00574898);
+                DebugPrintf(D_00574898);
                 return;
             case 0x6000:
-                func_00120108(D_005748B0);
+                DebugPrintf(D_005748B0);
                 return;
             }
         case 0x8E:
             switch (hi) {
             case 0x0000:
-                func_00120108(D_005748D0);
+                DebugPrintf(D_005748D0);
                 return;
             case 0x1000:
-                func_00120108(D_005748F0);
+                DebugPrintf(D_005748F0);
                 return;
             }
         case 0xA1:
             switch (hi) {
             case 0x1000:
             case 0x2000:
-                func_00120108(D_00574910);
+                DebugPrintf(D_00574910);
                 return;
             case 0x3000:
-                func_00120108(D_00574928);
+                DebugPrintf(D_00574928);
                 return;
             case 0x4000:
-                func_00120108(D_00574940);
+                DebugPrintf(D_00574940);
                 return;
             }
         case 0x1E:
             if (mid == 0x200) {
-                func_00120108(D_00574958);
+                DebugPrintf(D_00574958);
                 return;
             }
         case 0x22:
         case 0x97:
-            func_00120108(D_005749B8);
+            DebugPrintf(D_005749B8);
             return;
         case 0x35:
-            func_00120108(D_005749D0);
+            DebugPrintf(D_005749D0);
             return;
         case 0x4F:
             switch (hi) {
             case 0x0000:
-                func_00120108(D_005749E8);
+                DebugPrintf(D_005749E8);
                 return;
             case 0x1000:
-                func_00120108(D_00574A08);
+                DebugPrintf(D_00574A08);
                 return;
             }
         case 0xDC:
             switch (hi) {
             case 0x1000:
-                func_00120108(D_00574A28);
+                DebugPrintf(D_00574A28);
                 return;
             }
         case 0x41:
             switch (hi) {
             case 0x1000:
-                func_00120108(D_00574A48);
+                DebugPrintf(D_00574A48);
                 return;
             case 0x2000:
-                func_00120108(D_00574A60);
+                DebugPrintf(D_00574A60);
                 return;
             }
         }
@@ -213,7 +213,7 @@ extern char D_00574A80[];
 extern ScriptSub *D_00551F00;
 s32 opus_osu_init(ScriptSub *sub);
 void opus_osu_init_group(u16 a, u16 b);
-void func_00120108(char *fmt, ...);
+void DebugPrintf(char *fmt, ...);
 
 OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool *obj, int capacity, int unused, int effectKey)
 {
@@ -329,7 +329,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         }
         sub->characterId = b;
     }
-    func_00120108(D_00574A80, effectKey);
+    DebugPrintf(D_00574A80, effectKey);
     return obj;
 }
 
@@ -378,7 +378,7 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     }
     sub->characterId = b;
     if (effectKey < 0) {
-        id = func_00296538(obj);
+        id = opus_fullauto_no_get(obj);
     } else {
         id = (s16)((entry << 8) + 0x10);
         for (;;) {
@@ -400,7 +400,7 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
         }
     }
     sub->serial = id;
-    func_00120108(D_00574AA0, effect, entry, effectKey);
+    DebugPrintf(D_00574AA0, effect, entry, effectKey);
     return (idx << 16) | sub->serial;
 }
 
@@ -470,7 +470,7 @@ void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a)
     }
 }
 
-void func_002973A8(struct Oef2Hdr *a) {
+void opu_et_oef2_free(struct Oef2Hdr *a) {
     opu_unit_free_by_oef2(D_0054D5E8[0], a);
 }
 
@@ -516,12 +516,12 @@ void func_00297530(struct Oef2Hdr *a) {
     opu_et_unit(a, 0, 0, -1);
 }
 
-void func_00297568(struct Oef2Hdr *a) {
+void op_et_oef2_start(struct Oef2Hdr *a) {
     func_00297530(a);
 }
 
-void func_00297570(struct Oef2Hdr *a) {
-    func_002973A8(a);
+void op_et_oef2_free(struct Oef2Hdr *a) {
+    opu_et_oef2_free(a);
 }
 
 void op_et_ffx_init(struct Oef2Hdr *a) {
@@ -539,7 +539,7 @@ void op_et_encount_effect_free(struct Oef2Hdr *unusedEncounter) {
     struct Oef2Hdr *w = D_00703E20.encounter;
 
     if (w != 0) {
-        func_002973A8(w);
+        opu_et_oef2_free(w);
         D_00703E20.encounter = 0;
     }
 }
@@ -548,7 +548,7 @@ void op_et_battle_init(struct Oef2Hdr *h)
 {
     HwRegs2008250 *pad = &D_2008250;
 
-    func_00297650();
+    op_et_battle_free();
     if (D_007649A0 != 0 && (pad->h40 & OP_TEST_BATTLE)) {
         h = pad->battle.header;
     }
@@ -556,11 +556,11 @@ void op_et_battle_init(struct Oef2Hdr *h)
     func_00297530(h);
 }
 
-void func_00297650(void) {
+void op_et_battle_free(void) {
     struct Oef2Hdr *cur = D_00703E20.cur;
 
     if (cur != 0) {
-        func_002973A8(cur);
+        opu_et_oef2_free(cur);
         D_00703E20.cur = 0;
     }
 }
@@ -574,7 +574,7 @@ void op_et_monster_init(Chr *chr, int key)
 
     if (i >= 0) {
         e = &owu_chr_status[i];
-        func_00120108(D_00574AD0, e->key, chr);
+        DebugPrintf(D_00574AD0, e->key, chr);
     } else {
         i = opus_get_chr_status_index(chr, key, 1);
         if (i >= 0) {
@@ -595,10 +595,10 @@ found:
             j = op_et_monster_add(e->effect);
             switch (j) {
             case 1:
-                func_00120108(D_00574B10, e->key, chr, e->effect);
+                DebugPrintf(D_00574B10, e->key, chr, e->effect);
                 break;
             case 0:
-                func_00120108(D_00574B90, e->key, chr);
+                DebugPrintf(D_00574B90, e->key, chr);
                 break;
             case -1:
                 break;
@@ -628,10 +628,10 @@ void op_et_monster_free(Chr *key)
 
     if (i < 0) {
         if (D_007649A0 == 0) {
-            func_00120108(D_00574BD8);
+            DebugPrintf(D_00574BD8);
             func_002EA328(1);
         }
-        func_00120108(D_00574C08);
+        DebugPrintf(D_00574C08);
         return;
     }
     e = &_mfree_owu_chr_status[i];
@@ -639,12 +639,12 @@ void op_et_monster_free(Chr *key)
     op_et_bindeff2_off(e->chr);
     op_et_astatus_effect_off(e->chr);
     op_mdc_mem_transfer_cue_free(key);
-    func_00120108(D_00574C30, e->key, e->chr);
+    DebugPrintf(D_00574C30, e->key, e->chr);
     if (op_et_chr_count_same_no(e->chr) < 3) {
         if (e->effect != 0) {
             idx = opus_get_monster_index(e->effect);
             if (idx < 0) {
-                func_00120108(D_00574C60);
+                DebugPrintf(D_00574C60);
             } else {
                 o = &D_00764A30.header.pool;
                 n = func_00299E68(o, e->effect, 0);
@@ -653,7 +653,7 @@ void op_et_monster_free(Chr *key)
                     mask <<= 1;
                 }
                 op_oef2_sep_free_all(mask);
-                func_002973A8(_mfree_D_00703E20.resources[idx]);
+                opu_et_oef2_free(_mfree_D_00703E20.resources[idx]);
                 _mfree_D_00703E20.resources[idx] = 0;
                 _mfree_D_00703E20.textureMask.bits[idx] = 0;
                 opus_mdc_free(e->effect, key, o->heap);
@@ -721,8 +721,8 @@ void op_et_weapon_free(struct Oef2Hdr *v)
     int i = opus_get_weapon_index(v);
 
     if (i >= 0) {
-        func_00120108(D_00574C88);
-        func_002973A8(D_00703E20.weapon[i]);
+        DebugPrintf(D_00574C88);
+        opu_et_oef2_free(D_00703E20.weapon[i]);
         D_00703E20.weapon[i] = 0;
         D_00703E20.weaponSequence[i] = 0;
         D_00703E20.weaponLevel[i] = 0;
@@ -756,7 +756,7 @@ int op_et_weapon_afterimage(Chr *key, int unused1, int unused2, int unused3, int
         return 0;
     }
     e = &owu_chr_status[i];
-    h = func_002964F0(e->characterIndex);
+    h = opus_get_weapon_a_by_chrid(e->characterIndex);
     if (h != 0) {
         idx = opus_get_weapon_index(h);
     } else {
@@ -770,12 +770,12 @@ int op_et_weapon_afterimage(Chr *key, int unused1, int unused2, int unused3, int
     return id;
 }
 
-void func_00297CE8(int key) {
-    func_00298230(key, 0x8000);
+void op_et_weapon_afterimage_fade(int key) {
+    op_et_eff_send_signal(key, 0x8000);
 }
 
 void op_et_battle_effect_init(void) {
-    func_00120108(D_00574CA8);
+    DebugPrintf(D_00574CA8);
     D_00704012 = 1;
     op_ovl_effect_free();
     if (D_0054D5E8[0] != 0) {
@@ -790,14 +790,14 @@ void op_et_battle_effect_free(void)
     op_et_weapon_free_all();
     h = D_00703E20.cur;
     if (h != 0) {
-        func_00297650();
+        op_et_battle_free();
         op_et_battle_init(h);
     }
     op_oef2_sep_free_all(0xFFFF);
     op_et_astatus_effect_off_all();
     opus_all_clut_dispose();
     opus_change_chrhd_battle_to_ffx();
-    func_00120108(D_00574CD8);
+    DebugPrintf(D_00574CD8);
     D_00704012 = 0;
 }
 
@@ -807,7 +807,7 @@ void func_00297DA8(void) {
 
 void op_ovl_effect_init(void)
 {
-    func_00120108(D_00574D08);
+    DebugPrintf(D_00574D08);
     op_oef2_tex_clut_ovl_clear(0xFFFF);
     op_oef2_sep_free_all(0xFFFF);
     op_mdc_mem_transfer_cue_free_all();
@@ -819,7 +819,7 @@ void op_ovl_effect_init(void)
 
 void op_ovl_effect_free(void)
 {
-    func_00120108(D_00574D28);
+    DebugPrintf(D_00574D28);
     op_oef2_tex_clut_ovl_clear(0xFFFF);
     opus_check_forced_draw();
     opus_ffxfocus_free();
@@ -843,23 +843,23 @@ void op_ovl_effect_forced_free(void) {
 }
 
 void op_fp_effect_init(void) {
-    func_00120108(D_00574D48);
+    DebugPrintf(D_00574D48);
     op_oef2_tex_clut_ovl_clear(0x40000000);
 }
 
 void op_fp_effect_free(void) {
-    func_00120108(D_00574D68);
+    DebugPrintf(D_00574D68);
     op_oef2_tex_clut_ovl_clear(0x40000000);
 }
 
 void op_event_effect_init(void) {
-    func_00120108(D_00574D88);
+    DebugPrintf(D_00574D88);
     D_00703FFB = 1;
 }
 
 void op_event_effect_free(void)
 {
-    func_00120108((char *)D_00574DA8);
+    DebugPrintf((char *)D_00574DA8);
     op_et_bind_default_water();
     D_00703FFB = 0;
 }
@@ -874,9 +874,9 @@ extern char D_00574ED8[];
 extern char D_00574F10[];
 extern char D_00574F48[];
 extern char D_00574F88[];
-int func_00298680(struct Oef2Hdr *);
-int func_00298698(struct Oef2Hdr *);
-int func_002986D0(struct Oef2Hdr *);
+int op_is_not_cur_oef2(struct Oef2Hdr *);
+int opus_monster_index(struct Oef2Hdr *);
+int opus_weapon_index(struct Oef2Hdr *);
 
 int op_et_eff(struct Oef2Hdr *a0, int a1, int a2, int a3)
 {
@@ -889,13 +889,13 @@ int op_et_eff(struct Oef2Hdr *a0, int a1, int a2, int a3)
         if (h == 0) {
             goto type1; /* goto: shared resource-type tail */
         }
-        if (func_00298680(h) >= 0) {
+        if (op_is_not_cur_oef2(h) >= 0) {
             goto type0; /* goto: shared resource-type tail */
         }
-        if (func_00298698(h) >= 0) {
+        if (opus_monster_index(h) >= 0) {
             goto type1; /* goto: shared resource-type tail */
         }
-        if (func_002986D0(h) >= 0) {
+        if (opus_weapon_index(h) >= 0) {
             goto type2; /* goto: shared resource-type tail */
         }
         if (hw->h40 & OP_TEST_BATTLE) {
@@ -910,13 +910,13 @@ int op_et_eff(struct Oef2Hdr *a0, int a1, int a2, int a3)
             h = hw->weapon.header;
             goto do_bit4; /* goto: shared resource-type tail */
         }
-        func_00120108(D_00574DC8);
+        DebugPrintf(D_00574DC8);
         return -1;
     }
     {
         register char *fmt __asm__("$4") = D_00574DF0; /* DEBT(REG): keep the format in a0 to schedule the resource argument before the low address half. */
         __asm__("" : "+r"(h)); /* DEBT(ORDER): keep the selected resource separate from the original argument. */
-        func_00120108(fmt, h, a2, a3);
+        DebugPrintf(fmt, h, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     D_00373554 = a3;
@@ -933,9 +933,9 @@ type0:
         if (hw->battleIndex != 0) {
             a2 = hw->battleIndex;
         }
-        func_00120108(D_00574E20, h, a2, a3);
+        DebugPrintf(D_00574E20, h, a2, a3);
     } else {
-        func_00120108(D_00574E60, h, a2, a3);
+        DebugPrintf(D_00574E60, h, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     return 1;
@@ -956,13 +956,13 @@ type1:
         if (opus_get_monster_index(h) < 0) {
             op_et_monster_init((Chr *)h, -1);
         }
-        func_00120108(D_00574E98, h, a2, a3);
+        DebugPrintf(D_00574E98, h, a2, a3);
     } else {
         if (a0_s == 0) {
-            func_00120108(D_00574F10);
+            DebugPrintf(D_00574F10);
             return -1;
         }
-        func_00120108(D_00574ED8, a0_s, a2, a3);
+        DebugPrintf(D_00574ED8, a0_s, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     return 1;
@@ -978,9 +978,9 @@ type2:
         if (hw->weaponIndex != 0) {
             a2 = hw->weaponIndex;
         }
-        func_00120108(D_00574F48, h, a2, a3);
+        DebugPrintf(D_00574F48, h, a2, a3);
     } else {
-        func_00120108(D_00574F88, h, a2, a3);
+        DebugPrintf(D_00574F88, h, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     return 1;
@@ -994,11 +994,11 @@ int op_et_eff_off_signal(int id)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->sub->flags.events |= 0x4000;
-        func_00120108(D_00574FC0, id);
+        DebugPrintf(D_00574FC0, id);
     }
 }
 
-int func_00298230(int key, int b)
+int op_et_eff_send_signal(int key, int b)
 {
     u16 bits = b;
     int i = opus_get_eff_status_index(key, 0, 0);
@@ -1007,11 +1007,11 @@ int func_00298230(int key, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->sub->flags.events |= bits;
-        func_00120108(D_00574FE0, key, bits);
+        DebugPrintf(D_00574FE0, key, bits);
     }
 }
 
-int func_002982B0(int key, int b)
+int op_et_eff_signal_and(int key, int b)
 {
     u16 bits = b;
     int i = opus_get_eff_status_index(key, 0, 0);
@@ -1020,11 +1020,11 @@ int func_002982B0(int key, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->sub->flags.events &= bits;
-        func_00120108(D_00575010, key, bits);
+        DebugPrintf(D_00575010, key, bits);
     }
 }
 
-int func_00298330(int id, int b)
+int op_et_eff_flags_or(int id, int b)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -1032,11 +1032,11 @@ int func_00298330(int id, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->flags |= b;
-        func_00120108(D_00575048, id, b);
+        DebugPrintf(D_00575048, id, b);
     }
 }
 
-int func_002983B0(int id, int b)
+int op_et_eff_flags_and(int id, int b)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -1044,7 +1044,7 @@ int func_002983B0(int id, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->flags &= b;
-        func_00120108(D_00575080, id, b);
+        DebugPrintf(D_00575080, id, b);
     }
 }
 
@@ -1131,7 +1131,7 @@ void opus_check_forced_draw(void)
         any |= owu_chr_drawoff[i];
     }
     if (any != 0) {
-        func_00120108(D_005750C0);
+        DebugPrintf(D_005750C0);
         func_002EA328(1);
     }
 }
@@ -1140,11 +1140,11 @@ int op_is_not_encount(struct Oef2Hdr *a) {
     return a == D_00703E20.encounter ? 0 : -1;
 }
 
-int func_00298680(struct Oef2Hdr *a) {
+int op_is_not_cur_oef2(struct Oef2Hdr *a) {
     return a == D_00703E20.cur ? 0 : -1;
 }
 
-int func_00298698(struct Oef2Hdr *v) {
+int opus_monster_index(struct Oef2Hdr *v) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -1155,7 +1155,7 @@ int func_00298698(struct Oef2Hdr *v) {
     return -1;
 }
 
-int func_002986D0(struct Oef2Hdr *v) {
+int opus_weapon_index(struct Oef2Hdr *v) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -1354,7 +1354,7 @@ int opus_chr_index_map(OpCharacterRemap *remap)
                 }
                 j++;
             } while (j < OP_CHARACTER_COUNT);
-            func_00120108(D_005750E8);
+            DebugPrintf(D_005750E8);
             func_002EA328(1);
 found:
             if (e->characterIndex != j) {
@@ -1366,7 +1366,7 @@ found:
     return changed;
 }
 
-void func_00298BB8(void)
+void opus_change_chr_status_en(void)
 {
     OpCharacterRemap map;
     u8 back[OP_CHARACTER_COUNT];
@@ -1412,7 +1412,7 @@ void opus_change_chrhd_ffx_to_battle(void)
     }
     opus_change_osu_en_by_chr_status(D_0054D5E8[0]);
     opus_change_eff_status_en();
-    func_00298BB8();
+    opus_change_chr_status_en();
 }
 
 void opus_change_chrhd_battle_to_ffx(void)
@@ -1437,10 +1437,10 @@ void opus_change_chrhd_battle_to_ffx(void)
     }
     opus_change_osu_en_by_chr_status(D_0054D5E8[0]);
     opus_change_eff_status_en();
-    func_00298BB8();
+    opus_change_chr_status_en();
 }
 
-void func_00298E30(void) {
+void op_et_chrhd_bind_en(void) {
     opus_change_chrhd_ffx_to_battle();
 }
 
@@ -1466,7 +1466,7 @@ int op_get_chrhd_all_list(Chr **out) {
     return n;
 }
 
-void func_00298EB0(Chr *key) {
+void op_chr_status_reset_exception(Chr *key) {
     opus_get_chr_status_index(key, 0, 0);
     op_et_astatus_effect_off(key);
 }
@@ -1477,7 +1477,7 @@ void op_chr_status_reset_exception_wrap(Chr *key) {
     if (active != 0 && (int)active->pool.slots.subs > 0x1AFFFFF) {
         D_0054D5E0 = 0;
     }
-    func_00298EB0(key);
+    op_chr_status_reset_exception(key);
     D_0054D5E0 = active;
 }
 
@@ -1521,7 +1521,7 @@ void op_et_bindeff(Chr *key)
             i = opus_get_chr_status_index(key, 0, 0);
             h = e->effect;
             if (op_et_monster_add(h) < 0) {
-                func_00120108(D_00575110);
+                DebugPrintf(D_00575110);
                 return;
             }
             h40 = hw->h40;
@@ -1538,14 +1538,14 @@ void op_et_bindeff(Chr *key)
         }
     }
     if (opus_get_monster_index(h) < 0) {
-        func_00120108(D_00575138, e->key, key, h);
+        DebugPrintf(D_00575138, e->key, key, h);
         if (D_00764990.mirror != 0) {
             hw->h40 = saved_h40;
         }
         return;
     }
 ok:
-    func_00120108(D_00575178, e->key, key, h);
+    DebugPrintf(D_00575178, e->key, key, h);
     id = i + 0x40000000;
     op_et_eff(h, 0, 4, id + 0x400);
     op_et_eff(h, 0, 5, id + 0x500);
@@ -1566,7 +1566,7 @@ void op_et_bindeff_off(Chr *key)
     if (i >= 0) {
         e = &owu_chr_status[i];
         e->flags &= 0xFFFC;
-        func_00120108(D_005751B0, e->key, key);
+        DebugPrintf(D_005751B0, e->key, key);
         id = i + 0x40000000;
         opu_et_unit_free_by_id(id + 0x400);
         opu_et_unit_free_by_id(id + 0x500);
@@ -1575,14 +1575,14 @@ void op_et_bindeff_off(Chr *key)
     }
 }
 
-void func_00299218(Chr *chr)
+void op_et_bindeff_off_signal(Chr *chr)
 {
     int i = opus_get_chr_status_index(chr, 0, 0);
     int id;
 
     if (i >= 0) {
         owu_chr_status[i].flags &= 0xFFFC;
-        func_00120108(D_005751E0, chr);
+        DebugPrintf(D_005751E0, chr);
         id = i + 0x40000000;
         op_et_eff_off_signal(id + 0x400);
         op_et_eff_off_signal(id + 0x500);
@@ -1597,12 +1597,12 @@ void op_et_bindeff_send_signal(Chr *key, u16 v)
     int id;
 
     if (i >= 0) {
-        func_00120108(D_00575208, key, v);
+        DebugPrintf(D_00575208, key, v);
         id = i + 0x40000000;
-        func_00298230(id + 0x400, v);
-        func_00298230(id + 0x500, v);
-        func_00298230(id + 0x600, v);
-        func_00298230(id + 0x700, v);
+        op_et_eff_send_signal(id + 0x400, v);
+        op_et_eff_send_signal(id + 0x500, v);
+        op_et_eff_send_signal(id + 0x600, v);
+        op_et_eff_send_signal(id + 0x700, v);
     }
 }
 
@@ -1612,12 +1612,12 @@ void op_et_bindeff_send_common_signal(void *key, int v)
     int id;
 
     if (i >= 0) {
-        func_00120108(D_00575240, key, v);
+        DebugPrintf(D_00575240, key, v);
         id = i + 0x40000000;
-        func_00298330(id + 0x400, v);
-        func_00298330(id + 0x500, v);
-        func_00298330(id + 0x600, v);
-        func_00298330(id + 0x700, v);
+        op_et_eff_flags_or(id + 0x400, v);
+        op_et_eff_flags_or(id + 0x500, v);
+        op_et_eff_flags_or(id + 0x600, v);
+        op_et_eff_flags_or(id + 0x700, v);
     }
 }
 
@@ -1652,7 +1652,7 @@ int op_et_bindeff_draw_off(Chr *key) {
     return op_et_bindeff_draw_set(key, 1);
 }
 
-void func_002994F8(void) {
+void op_et_bindeff_on_all(void) {
     int i;
 
     if (D_00703FF0.b[5] != 0) {
@@ -1665,7 +1665,7 @@ void func_002994F8(void) {
     }
 }
 
-void func_00299558(void) {
+void op_et_bindeff_off_all(void) {
     int i;
 
     D_00703FF0.b[5] = 1;
@@ -1695,11 +1695,11 @@ void op_et_bindeff2(Chr *key)
                 if (opus_get_eff_status_index(id, 0, 0) <= 0) {
                     if (opus_get_eff_status_index(id, idx, 1) > 0) {
                         e = &owu_chr_status[i];
-                        func_00120108(D_00575280, e->key, key);
+                        DebugPrintf(D_00575280, e->key, key);
                         opu_et_unit(h, 0, 0x18, id);
                         e->flags |= 0x10;
                         op_et_bindeff2_walk_on(key);
-                        func_002999B8(key);
+                        op_et_bindeff2_breath_off(key);
                         ((int (*)(Chr *))op_et_bindeff2_water_off)(key);
                     }
                 }
@@ -1716,7 +1716,7 @@ void op_et_bindeff2_off(Chr *key)
     if (i >= 0) {
         e = &owu_chr_status[i];
         e->flags &= 0xF8CF;
-        func_00120108(D_005751B0, e->key, key);
+        DebugPrintf(D_005751B0, e->key, key);
         opu_et_unit_free_by_id(i + 0x50001800);
     }
 }
@@ -1752,7 +1752,7 @@ int op_et_bindeff2_draw_off(Chr *key) {
     return op_et_bindeff2_draw_set(key, 1);
 }
 
-void func_00299860(Chr *key, float *src, int unused1, int unused2)
+void op_et_bindeff2_walk(Chr *key, float *src, int unused1, int unused2)
 {
     int i;
     int e;
@@ -1767,7 +1767,7 @@ void func_00299860(Chr *key, float *src, int unused1, int unused2)
 
                 b = opus_osu_set(D_0054D5E8[0], se->sub, op_oef2_obj_a_get(D_00703E28, 0, 0x20), 1);
                 if (b != 0) {
-                    func_002B5978(b->params[1].xyz, src, 16.0f);
+                    op_xyz_scale(b->params[1].xyz, src, 16.0f);
                 }
             }
         }
@@ -1790,7 +1790,7 @@ void op_et_bindeff2_walk_on(Chr *key) {
     }
 }
 
-void func_002999B8(Chr *key) {
+void op_et_bindeff2_breath_off(Chr *key) {
     int i = opus_get_chr_status_index(key, 0, 0);
 
     if (i >= 0) {
@@ -1798,7 +1798,7 @@ void func_002999B8(Chr *key) {
     }
 }
 
-void func_00299A00(Chr *key) {
+void op_et_bindeff2_breath_on(Chr *key) {
     int i = opus_get_chr_status_index(key, 0, 0);
 
     if (i >= 0) {
@@ -1836,7 +1836,7 @@ void func_00299B18(void) {
 
 void op_et_chr_field_mode_update(void) {
     D_00703FF0.h20 &= 0xF7FF;
-    func_00299CE8();
+    op_et_chr_field_mode_save();
 }
 
 void EtBindDefault_setBit11(void) {
@@ -1894,13 +1894,13 @@ void func_00299C58(void)
         }
     }
     if (found) {
-        func_00120108(D_005752B0);
+        DebugPrintf(D_005752B0);
     } else {
-        func_00120108(D_005752C8);
+        DebugPrintf(D_005752C8);
     }
 }
 
-void func_00299CE8(void) {
+void op_et_chr_field_mode_save(void) {
     int i;
 
     for (i = 0; i < OP_EXTRA_HANDLES; i++) {
@@ -2231,7 +2231,7 @@ int opus_end_all_sub(int a)
                 }
             }
         }
-        func_00120108(_oeas_D_005752E0);
+        DebugPrintf(_oeas_D_005752E0);
         return;
     }
 found:
@@ -2245,7 +2245,7 @@ found:
              * the scheduler's ranking of the argument moves against the %lo add. */
             long e2 = (s32)e;
             __asm__("" : "+r"(e2) : "m"(_oeas_D_00575300[0]));
-            func_00120108(_oeas_D_00575300, h, e2);
+            DebugPrintf(_oeas_D_00575300, h, e2);
         }
         MsEffectTerminate(h);
     }
@@ -2270,7 +2270,7 @@ void op_et_astatus_effect_change(Chr *key, int v)
         OpCharacterStatus *ce = &owu_chr_status[i];
 
         id = i + 0x60004000;
-        func_00120108(D_00575338, ce->key, key, v);
+        DebugPrintf(D_00575338, ce->key, key, v);
         e = opus_get_eff_status_index(id, 0, 0);
         if (e <= 0) {
             opu_et_unit(D_00703E20.cur, 0, 0x40, id);
@@ -2318,7 +2318,7 @@ void op_et_astatus_effect_off(Chr *key)
     if (temp_2 >= 0)
     {
         temp_17 = &owu_chr_status[temp_2];
-        func_00120108(&D_00575378, temp_17->key, key);
+        DebugPrintf(&D_00575378, temp_17->key, key);
         opu_et_unit_free_by_id(temp_2 + 0x60004000);
         temp_16 = MsBattleChrStart() != 0;
         /* DEBT(ORDER): independent packed color writes retain original scheduling. */

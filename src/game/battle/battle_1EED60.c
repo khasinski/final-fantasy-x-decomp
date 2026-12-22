@@ -63,7 +63,7 @@ int Native_7017_ChrSetEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
-    int id = *func_00144158(a);
+    int id = *AtelGetBattleIdAdrs2(a);
 
     if (MsSetChrEffect(id, y, 7, x, 1) != 0) {
         MsGetChr(id)->fAD2++;
@@ -76,7 +76,7 @@ int Native_7082_ChrSetEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect(*func_00144158(a), y, 1, x, 1);
+    return MsSetChrEffect(*AtelGetBattleIdAdrs2(a), y, 1, x, 1);
 }
 
 int Native_7083_WeaponEffectCreate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -86,7 +86,7 @@ int Native_7083_WeaponEffectCreate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v;
 
     AtelPopStackInteger(a, ctx);
-    c = MsGetChr(*func_00144158(a));
+    c = MsGetChr(*AtelGetBattleIdAdrs2(a));
     if (n > 0 && c->fAD5 != 0 && c->afterimageId == 0) {
         v = op_et_weapon_afterimage(c->chr, 0, 0, 0, 0, 0, 0);
         if (v != 0) {
@@ -98,7 +98,7 @@ int Native_7083_WeaponEffectCreate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_7084_ResetAfterImage(Actor *ctx)
 {
-    MsResetAfterImage(MsGetChr(*func_00144158(ctx)));
+    MsResetAfterImage(MsGetChr(*AtelGetBattleIdAdrs2(ctx)));
     return 0;
 }
 
@@ -107,14 +107,14 @@ int Native_7062_ChrSetEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect8(*func_00144158(a), y, x, 1);
+    return MsSetChrEffect8(*AtelGetBattleIdAdrs2(a), y, x, 1);
 }
 
 int Native_7090_EtCriticalEffect(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_001CF0C0(*func_00144158(a), v);
+    MsEtCriticalEffect(*AtelGetBattleIdAdrs2(a), v);
     return 0;
 }
 
@@ -124,7 +124,7 @@ int Native_70d3_ChrSetEffect7(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
 
-    i = Battle_FirstSelectedActor(*func_00144158(a), i, 0, 1);
+    i = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), i, 0, 1);
     if (MsSetChrEffect(i, y, 7, x, 1) != 0) {
         MsGetChr(i)->fAD2++;
     }
@@ -137,7 +137,7 @@ int Native_70e5_SetOwnerEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    MsSetOwnerEffect7(Battle_FirstSelectedActor(*func_00144158(a), z, 0, 1), y, x);
+    MsSetOwnerEffect7(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
     return 0;
 }
 
@@ -147,7 +147,7 @@ int Native_70e6_SetOwnerEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    MsSetOwnerEffect8(Battle_FirstSelectedActor(*func_00144158(a), z, 0, 1), y, x);
+    MsSetOwnerEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
     return 0;
 }
 
@@ -157,7 +157,7 @@ int Native_70d4_ChrSetEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    return MsSetChrEffect8(Battle_FirstSelectedActor(*func_00144158(a), z, 0, 1), y, x, 1);
+    return MsSetChrEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x, 1);
 }
 
 int func_001EF358(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -166,20 +166,20 @@ int func_001EF358(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     AtelPopStackInteger(a, ctx);
     AtelPopStackInteger(a, ctx);
-    id = *func_00144158(a);
+    id = *AtelGetBattleIdAdrs2(a);
     MsGetChr(id)->f36 = 1;
     return id;
 }
 
 int Native_705e_ResetBindEffect(Actor *a)
 {
-    MsResetBindEffect(*func_00144158(a));
+    MsResetBindEffect(*AtelGetBattleIdAdrs2(a));
     return 0;
 }
 
 int Native_7020_CheckStartEffect(Actor *a)
 {
-    int id = *func_00144158(a);
+    int id = *AtelGetBattleIdAdrs2(a);
 
     return id == 255 ? 0 : MsCheckStartEffect(id, MsGetChr(id)->fA80);
 }
@@ -187,14 +187,14 @@ int Native_7020_CheckStartEffect(Actor *a)
 int Native_7040_MagicEffectStart(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
-    int id = *func_00144158(a);
+    int id = *AtelGetBattleIdAdrs2(a);
 
-    return id == 255 ? 0 : func_001CFA38(id, v);
+    return id == 255 ? 0 : MsMagicEffectStart(id, v);
 }
 
 int Native_7041_NoOp(Actor *a)
 {
-    func_00144158(a);
+    AtelGetBattleIdAdrs2(a);
     return 0;
 }
 
@@ -202,7 +202,7 @@ int Native_7051_WaitEffect7(Actor *ctx)
 {
     int r = 5;
 
-    if (MsGetChr(*func_00144158(ctx))->fAD2 != 0) {
+    if (MsGetChr(*AtelGetBattleIdAdrs2(ctx))->fAD2 != 0) {
         r = 0;
     }
     return r;

@@ -34,7 +34,7 @@ extern void MsBtlReadManage(void);
 extern int MsSEP3Dprocess(void);
 extern void MsMenuCloseTitleWindow(int);
 extern int MsResetNormalCalc(void);
-extern int func_001E5FF8(void);
+extern int MsStoneEffectProcess(void);
 extern void TOControlBtlWindow(void);
 extern void MsLimitTypeProcess(void);
 extern int MsMessageCueProcess(void);
@@ -49,8 +49,8 @@ extern void MsEnvInit(void);
 extern void MsBattleInit(void);
 extern void MsBattleExe(int, int, int, int);
 extern void MsAtelResetMoveCameraID(int);
-extern void func_002D8778(int);
-extern void func_0020AE58(void);
+extern void SndSetReverbPlaySwitch(int);
+extern void TOAllClearMessageWindow(void);
 extern void MsBtlGetTerm(void);
 extern void MsSetSaveData(void);
 extern void MsBattleFree(void);
@@ -68,7 +68,7 @@ void MsBattleProcess(void)
         MsDebugCameraSleep((s8)D_003172F0.f2C);
     }
     if (MsBattleGetStatus() != 0) {
-        if (func_0020D540() != 0) {
+        if (TODebugGetPadPrintFlag() != 0) {
             MsBattleProcess_DebugStatus();
         }
         pad = TkGetControlerHist(0, 0, 0);
@@ -100,7 +100,7 @@ void MsBattleProcess(void)
         }
         MsBattleProcess_ChrDamage();
         MsSetDeathAll();
-        func_001E5FF8();
+        MsStoneEffectProcess();
         D_003172F0.f211A = MsCheckChrHitMotionAll();
         if (D_003172F0.phaseDelay != 0) {
             D_003172F0.phaseDelay--;
@@ -142,7 +142,7 @@ void MsBattleProcess(void)
                     MsBattleMemInit();
                     MsEnvInit();
                     MsBattleInit();
-                    func_001AD9C0();
+                    MsEffectInit();
                 }
                 MsBattleExe(0, (s16)D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989);
                 return;
@@ -150,9 +150,9 @@ void MsBattleProcess(void)
         }
         if (D_003172F0.battlePhase == 0x21 || D_003172F0.battleResult == 5 || D_003172F0.battleResult == 6) {
             MsAtelResetMoveCameraID(2);
-            func_002D8778(0);
+            SndSetReverbPlaySwitch(0);
             Sg_SetKeepFps(D_003172F0.savedKeepFps);
-            func_0020AE58();
+            TOAllClearMessageWindow();
             func_0013A278();
             MsBtlGetTerm();
             if (D_003172F0.f4A == 0) {
@@ -165,7 +165,7 @@ void MsBattleProcess(void)
         D_003172F0.previousPadButtons = D_003172F0.padButtons;
     } else {
         if (dbg == 1 && FFXIsDebug() != 0 && (TkGetControlerHist(0, 0, 0) & 0x4F) == 0x4F) {
-            func_0020AE58();
+            TOAllClearMessageWindow();
             MsBattleLabelExe(func_204B198(), 0, 0);
         }
         if (D_003172F0.f12 != 0) {
@@ -370,7 +370,7 @@ extern int MsSEP3DfadeOutAll(int);
 extern int MsEventEffectRead(int);
 extern int MsEventEffectStart(int);
 extern void Sg_FadeOut(int);
-extern void func_00139E98(int, int);
+extern void AtelBGSepFade(int, int);
 
 void MsBattleProcess_Status(void)
 {
@@ -411,7 +411,7 @@ void MsBattleProcess_Status(void)
             break;
         }
     case 0x17:
-        if (func_002D6730() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || MsSystemMessageCheck() != 0) {
+        if (SndIsReadStatus() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || MsSystemMessageCheck() != 0) {
             break;
         }
         {
@@ -422,7 +422,7 @@ void MsBattleProcess_Status(void)
         MsAtelRequestSystemCheckExe(4, 1, 0, 0);
     case 0x18: {
         GameState *g = &D_003172F0;
-        if (g->f14 != 0 || func_002D6730() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || MsSystemMessageCheck() != 0) {
+        if (g->f14 != 0 || SndIsReadStatus() != 0 || SndGetStreamState() != 0 || SndIsReadShoutVoiceStatus() != 0 || MsSystemMessageCheck() != 0) {
             break;
         }
         TOAllCloseMessageWindow();
@@ -636,7 +636,7 @@ void MsBattleProcess_Status(void)
             D_003172F0.endDelay = D_003172F0.ending.bytes.fadeFrames;
             Sg_FadeOut(D_003172F0.ending.bytes.fadeFrames);
             if (D_003172F0.ending.bytes.gameOver != 0) {
-                func_00139E98(D_003172F0.ending.bytes.fadeFrames, 0);
+                AtelBGSepFade(D_003172F0.ending.bytes.fadeFrames, 0);
                 SndMusicVolumeFadeOut(SndGetNowPlayMusic(), D_003172F0.ending.bytes.fadeFrames);
             }
         } else {
@@ -734,7 +734,7 @@ extern void MsPoisonProcess(int, BtlChr *);
 extern void MsEffectFree(int);
 extern void MsSetChrPosAfterSummon(int, int, int);
 extern void MsSetEscapeFlagAll(int);
-extern int func_001CFBC8(int);
+extern int MsMagicEffectEnd(int);
 extern void func_001B7498(int, int);
 
 
@@ -840,7 +840,7 @@ void MsBattleProcess_ChrDamage(void)
         D_003172F0.effects.bytes.stoneEnabled = 1;
         D_003172F0.f197C = 0;
         D_003172F0.f1980 = 0;
-        func_001CFBC8(i);
+        MsMagicEffectEnd(i);
         MsCommandReturnChrStatusAll(-1);
         MsBattleSpecialCameraFree();
         MsResetAfterImage(c);
@@ -1351,9 +1351,9 @@ void MsDebugCameraSleep(int v) {
 int MsGetYoujinbouCom(void);
 int MsGetSummonEnergy(int id);
 int MsCheckStartEffect(int a, int b);
-int func_002D6730(void);
+int SndIsReadStatus(void);
 int SndGetStreamState(void);
-int func_002D87A0(void);
+int SndSqsIopSoundSystemStatus(void);
 int SndSqsIopSoundErrorStatus(void);
 
 void TODapsString(char *s); /* r4.h */
@@ -1368,7 +1368,7 @@ void MsBattleProcess_DebugStatus(void)
     TODapsString(buf);
     TODapsSetPos(0x188, line++ * 13 + 8);
     TODapsString(D_003172F0.encounterName);
-    func_002F0008(buf, D_0056E7D8, func_002D87A0(), SndSqsIopSoundErrorStatus(), D_003172F0.f2131);
+    func_002F0008(buf, D_0056E7D8, SndSqsIopSoundSystemStatus(), SndSqsIopSoundErrorStatus(), D_003172F0.f2131);
     TODapsSetPos(0xEC, line++ * 13 + 8);
     TODapsString(buf);
     func_002F0008(buf, D_0056E7F0, D_003172F0.f197C, D_003172F0.f1980);
@@ -1399,7 +1399,7 @@ void MsBattleProcess_DebugStatus(void)
         func_002F0008(buf, D_0056E858, MsCheckChrMotionAll(0), c->f1C8, c->fF6, c->fF2, c->fD2);
         TODapsSetPos(0x158, y);
         TODapsString(buf);
-        func_002F0008(buf, D_0056E870, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.f2106, func_002D6730(), SndGetStreamState());
+        func_002F0008(buf, D_0056E870, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.f2106, SndIsReadStatus(), SndGetStreamState());
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }

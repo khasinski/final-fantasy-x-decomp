@@ -95,7 +95,7 @@ static inline u64 *draw_strip_l(u64 *p, int x, int y, int h, u16 *arr, u32 col, 
     return q;
 }
 
-u8 *func_002417D8(u8 *p_in, int flags, TkBoxParam *s)
+u8 *MenuDraw_CurvedBox(u8 *p_in, int flags, TkBoxParam *s)
 {
     u64 *p = (u64 *)p_in;
     u32 c0 = s->c0;
@@ -192,7 +192,7 @@ void *func_00241F60(void) {
     return D_00572FD0;
 }
 
-void func_00241F70(int v) {
+void TkMenuSetScreenX2Flag(int v) {
     D_0069BB84 = v;
 }
 
@@ -204,7 +204,7 @@ int TkMenuGetDrawShadeRatio(void) {
     return D_0069A7FC;
 }
 
-void func_00241FA0(int v) {
+void TkMenuDrawShadeRatioDiff(int v) {
     D_0069A7FC = v;
 }
 

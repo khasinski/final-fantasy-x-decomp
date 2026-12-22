@@ -10,7 +10,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_prog_ext.h"
 
-int func_00268680(float x, float y)
+int pppViewOutCode(float x, float y)
 {
     int r;
 
@@ -56,10 +56,10 @@ s32 pppCheckViewCylinder(void *arg0, void *arg1, float arg2, float arg3, float a
     x1 = x + arg3 * inv;
     y1 = y + arg4 * inv;
     y0 = y - arg4 * inv;
-    res = func_00268680(x0, y1);
-    res &= func_00268680(x1, y1);
-    res &= func_00268680(x0, y0);
-    res &= func_00268680(x1, y0);
+    res = pppViewOutCode(x0, y1);
+    res &= pppViewOutCode(x1, y1);
+    res &= pppViewOutCode(x0, y0);
+    res &= pppViewOutCode(x1, y0);
     return res;
 }
 
@@ -166,12 +166,12 @@ void pppSetFpPdt(FpPdtTbl *pdt)
 
 void pppFpInitHeapDisplay(int a)
 {
-    func_00293DC8(0x601);
+    op_heap_display_set(0x601);
     func_00293D48(a, 0x8603);
     D_003708D0 = 1;
 }
 
-int func_00268C08(void)
+int pppFpGetHeapSize(void)
 {
     int size = 0;
 
@@ -340,8 +340,8 @@ extern char D_00574048[];
 extern char D_00574058[];
 void sceVu0InversMatrix(void *, void *);
 void sceVu0CopyVector(void *, void *);
-void func_002B4390(s32, s32);
-void func_002B41B0(const char *fmt, ...);
+void op_num_xy_set(s32, s32);
+void op_num(const char *fmt, ...);
 struct Blk64;
 int yiGetMatrixGroup(int id, struct Blk64 *out);
 int yiGetMatrixDObj(u32 i, Blk64 *out);
@@ -482,13 +482,13 @@ void pppFpInfPrint(void)
                          : "memory");
     }
     dist = len_vec.x;
-    func_002B4390(2, 2);
+    op_num_xy_set(2, 2);
     func_002F0008(buf, D_00574038, (s32)cam_pos.x, (s32)cam_pos.y, (s32)cam_pos.z);
-    func_002B41B0(buf);
+    op_num(buf);
     func_002F0008(buf, D_00574048, (s32)ply_pos.x, (s32)ply_pos.y, (s32)ply_pos.z);
-    func_002B41B0(buf);
+    op_num(buf);
     func_002F0008(buf, D_00574058, (s32)dist);
-    func_002B41B0(buf);
+    op_num(buf);
 }
 
 extern char D_00574060[];
@@ -594,14 +594,14 @@ void pppFpLoop(void)
     }
     D_006A3BCC = 0;
     tot = D_006E7BD0.main.used + D_006E7BD0.sub.used;
-    sz = func_00268C08();
+    sz = pppFpGetHeapSize();
     D_003708E0 = tot;
     if (tot > D_003708E4) {
         D_003708E4 = tot;
     }
     if (dbg != 0) {
-        func_00293DA8(used, D_003708D4, 0x601);
-        func_00293DA8(tot, sz, 0x603);
+        op_heap_display_set_par(used, D_003708D4, 0x601);
+        op_heap_display_set_par(tot, sz, 0x603);
     }
 }
 
@@ -619,11 +619,11 @@ void pppFpFree(void) {
         D_006E7BFC = 0;
     }
     if (D_003708EC != 0) {
-        func_0011D590(D_003708EC, 8);
+        user_free(D_003708EC, 8);
         D_003708EC = 0;
     }
     if (D_003708E8 != 0) {
-        func_0011D590(D_003708E8, 0xB);
+        user_free(D_003708E8, 0xB);
         D_003708E8 = 0;
     }
     pppFpPointLightDispose();
@@ -673,7 +673,7 @@ void pppFpIDoff(u16 id)
     }
 }
 
-void func_00269978(u16 id)
+void pppFpIDfree(u16 id)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -768,7 +768,7 @@ void pppFpSetDisp(int a0)
     D_003708B8 = a0;
 }
 
-int func_00269B78(Slot80 *s)
+int pppGetMngStatus(Slot80 *s)
 {
     int r;
 
@@ -797,7 +797,7 @@ int Fp_IdState(u16 id)
         s = D_006E3BD0;
         while (--n != -1) {
             if (e->effectId == id) {
-                return func_00269B78(s);
+                return pppGetMngStatus(s);
             }
             e++;
             s++;
@@ -911,7 +911,7 @@ void pppFpSetStickPos(int id, float *position) {
     }
 }
 
-void func_00269E50(void)
+void pppFpIDonAll(void)
 {
     FpPdtTbl *info = D_006E7BFC;
     FpPdtEntry *e;
@@ -1047,7 +1047,7 @@ void pppFpDispDebug(void)
         w = D_006E7C00;
         i = 0;
         while (--n != -1) {
-            st = func_00269B78(s);
+            st = pppGetMngStatus(s);
             flags = w->flags;
             kind = 0;
             switch (flags & FP_ATTACH_MASK) {
@@ -1075,11 +1075,11 @@ void pppFpDispDebug(void)
     func_002EF240(D_00574198);
 }
 
-u16 func_0026A380(void) {
+u16 pppFpGetMngCnt(void) {
     return D_006E7BFC->header.count;
 }
 
-void func_0026A390(int idx, Slot80 **ps, ParticleAttachment **pe)
+void pppFpGetMngPtrFromNo(int idx, Slot80 **ps, ParticleAttachment **pe)
 {
     FpPdtTbl *info;
     Slot80 *s;
@@ -1114,7 +1114,7 @@ void func_0026A390(int idx, Slot80 **ps, ParticleAttachment **pe)
     }
 }
 
-void func_0026A400(void)
+void pppFpPointLightEnableAllChr(void)
 {
     Chr *c;
 
@@ -1181,14 +1181,14 @@ void pppFpPointLightProc(void)
             Sg_PLightSetEnable(i, 0);
         }
         if (buf != 0) {
-            func_0011D590(buf, 0xB);
+            user_free(buf, 0xB);
         }
     } else {
         for (i = D_003708BC; i < D_003708C0; i++) {
             Sg_PLightSetEnable(i, 0);
         }
     }
-    func_0026A400();
+    pppFpPointLightEnableAllChr();
 }
 
 void pppFpPointLightDispose(void)

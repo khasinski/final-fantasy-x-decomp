@@ -1,14 +1,14 @@
 /* tu_335 0x2d1d68-0x2d25c8: low; ~Tk (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: timed callback queue (see w10.h). */
-#define func_002D24F8 _hdr_func_002D24F8
+#define TkTermThreads _hdr_TkTermThreads
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
-#undef func_002D24F8
+#undef TkTermThreads
 
-void func_002D1D68(s32 n) {
+void TkBusyWait(s32 n) {
     s32 i;
 
     for (i = 0; i < n; i++) {
@@ -34,10 +34,10 @@ void func_002D1DB0(void *arg)
             sceDevctl(D_00575FD8, 0x5003, 0, 0, 0, 0);
         }
         while (sceDevctl(D_00575FE0, 0x4806, 0, 0, 0, 0) < 0) {
-            func_002D1D68(0x186A0);
+            TkBusyWait(0x186A0);
         }
         while (sceCdPowerOff(buf) == 0) {
-            func_002D1D68(0x186A0);
+            TkBusyWait(0x186A0);
         }
     }
 }
@@ -73,12 +73,12 @@ void func_002D1E70(void)
     }
 }
 
-s32 func_002D1F18(s32 mode) {
+s32 TkGetThreadId(s32 mode) {
     mode = W10_CLAMP_IDX(mode);
     return D_0078ACA0[mode];
 }
 
-void func_002D1F48(s32 mode, void (*v)(void)) {
+void TkSetThreadFunc(s32 mode, void (*v)(void)) {
     if (mode < 3) {
         mode = W10_CLAMP_IDX(mode);
         D_0078ACB0[mode] = v;
@@ -90,7 +90,7 @@ void (*func_002D1F88(s32 mode))(void) {
     return D_0078ACB0[mode];
 }
 
-void func_002D1FB8(s32 i) {
+void TkSignalThreadSema(s32 i) {
     iSignalSema(D_00788BC0[i]);
 }
 
@@ -126,7 +126,7 @@ s32 func_002D2050(void) {
     return D_0078AC80;
 }
 
-void func_002D2060(ThreadParam *p) {
+void TkThreadEntry(ThreadParam *p) {
     for (;;) {
         volatile s32 tid = GetThreadId(); /* DEBT(FAKE): volatile keeps unused stack slot for tid */
         WaitSema(D_00788BC0[p->option]);
@@ -149,21 +149,21 @@ void TkSetVsyncHandler(void (*handler)(void))
     }
 }
 
-void func_002D2168(void) {
-    TkSetVsyncHandler(func_002D3E78);
+void TkSetDefaultVsyncHandler(void) {
+    TkSetVsyncHandler(VsyncHandler);
 }
 
 void TkClearVsyncHandler(void) {
     TkSetVsyncHandler(0);
 }
 
-s32 func_002D2180(void) {
+s32 TkGetThreadStatus(void) {
     ThreadParam st;
 
     return ReferThreadStatus(GetThreadId(), &st);
 }
 
-void func_002D21A8(ThreadParam *p) {
+void TkBGThreadEntry(ThreadParam *p) {
     for (;;) {
         WaitSema(D_0078AC58[p->option]);
         if (D_0078AC60[p->option] != 0) {
@@ -176,7 +176,7 @@ extern ThreadParam D_0078AC20[];
 extern u8 D_00789C20[];
 extern SemaParam D_0078AC68[];
 
-void func_002D2210(void)
+void TkInitBGThread(void)
 {
     ThreadParam *th;
     s32 i;
@@ -187,7 +187,7 @@ void func_002D2210(void)
         D_0078AC68[i].option = i;
         D_0078AC58[i] = CreateSema(&D_0078AC68[i]);
         th = &D_0078AC20[i];
-        th->entry = (void (*)(void *))func_002D21A8;
+        th->entry = (void (*)(void *))TkBGThreadEntry;
         th->stack = &D_00789C20[i * 0x1000];
         th->stackSize = 0x1000;
         th->gpReg = D_00584670;
@@ -209,7 +209,7 @@ extern ThreadParam D_00788B30[];
 extern u8 D_00785B30[];
 extern SemaParam D_00788BD0[];
 
-void func_002D2370(void)
+void TkInitThreads(void)
 {
     ThreadParam *th;
     s32 i;
@@ -227,7 +227,7 @@ void func_002D2370(void)
         D_00788BD0[i].option = i;
         D_00788BC0[i] = CreateSema(&D_00788BD0[i]);
         th = &D_00788B30[i];
-        th->entry = (void (*)(void *))func_002D2060;
+        th->entry = (void (*)(void *))TkThreadEntry;
         th->stack = &D_00785B30[i * 0x1000];
         th->stackSize = 0x1000;
         th->gpReg = D_00584670;
@@ -236,14 +236,14 @@ void func_002D2370(void)
         D_0078ACA0[i] = CreateThread(th);
         StartThread(D_0078ACA0[i], th);
     }
-    func_002D2210();
+    TkInitBGThread();
     func_002D2330();
     TkSyncVEI();
-    TkSetVsyncHandler(func_002D3E78);
+    TkSetVsyncHandler(VsyncHandler);
 }
 
 
-void func_002D24F8(void)
+void TkTermThreads(void)
 {
     s32 i;
     s32 j;
@@ -251,7 +251,7 @@ void func_002D24F8(void)
 
     TkSyncVDI();
     for (i = 0; i < 3; i++) {
-        tid = func_002D1F18(i);
+        tid = TkGetThreadId(i);
         TerminateThread(tid);
         DeleteThread(tid);
         DeleteSema(D_00788BC0[i]);

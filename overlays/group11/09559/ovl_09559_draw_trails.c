@@ -58,7 +58,7 @@ void func_01B05C68(void)
                 VU0_ABM_MUL_MATRIX(projected, D_006A3A70, model);
                 depth[3][2] = projected[3][2] + 10000000.0f;
                 depth[3][3] = projected[3][3];
-                func_002CD590(trail->shape, &draw);
+                op_shape_draw(trail->shape, &draw);
                 t += step;
                 if (func_002EC198(t, 1.0) > 0) t -= 1.0;
             }

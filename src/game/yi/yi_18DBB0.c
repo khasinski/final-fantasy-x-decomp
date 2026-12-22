@@ -17,7 +17,7 @@ int func_0018DBB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int func_0018DC60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C678();
+    Yn_SceneWaveC0Stop();
     return 1;
 }
 
@@ -43,7 +43,7 @@ int func_0018DCC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_802b_SceneWaveDCStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019C758();
+    Yn_SceneWaveDCStop();
     return 1;
 }
 

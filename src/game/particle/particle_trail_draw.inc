@@ -148,7 +148,7 @@
         VU0_KE_APPLY_MATRIX(&wk.projected[3], D_006A39B0, &wk.current);
         VU0_MUL_MATRIX(wk.projected, D_006A3A70, wk.projected);
         wk.shape.draw.packet = D_006A3BCC;
-        D_006A3BCC = func_002CD590(shape, &wk.shape.draw);
+        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
 #if TRAIL_GRADIENT
     skip:
 #endif

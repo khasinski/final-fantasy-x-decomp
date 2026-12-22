@@ -2,7 +2,7 @@
 #define MsSetCountryName _hdr_MsSetCountryName
 #define FFXGetVideoMode _hdr_FFXGetVideoMode
 #define FFXGetAsiaMode _hdr_FFXGetAsiaMode
-#define func_002D97C8 _hdr_func_002D97C8
+#define FFXSetLang _hdr_FFXSetLang
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
@@ -14,12 +14,12 @@ void MsBtlBridgeBtl2Event(void);
 #undef MsSetCountryName
 #undef FFXGetVideoMode
 #undef FFXGetAsiaMode
-#undef func_002D97C8
+#undef FFXSetLang
 
 int MsBtlListFieldNum(int a);
 int FFXGetVideoMode(void);
 u8 FFXGetAsiaMode(void);
-void func_002D97C8(int a);
+void FFXSetLang(int a);
 int func_204CC78(void *a, int *b);
 extern u8 D_0056E020[];
 extern u8 D_0056E030[];
@@ -93,7 +93,7 @@ void MsDebugInfoRead(void) {
             D_0065FF40 = func_204CC78(D_00319440, &status);
         }
         if (FFXGetAsiaMode() != 0) {
-            func_002D97C8(0);
+            FFXSetLang(0);
             MsSetSaveConfigEnglish(1);
         }
         ((int (*)(void *))MsSetCountryName)(D_00319438);
@@ -123,7 +123,7 @@ extern void MsMenuInitText(void);
 extern void MsNumberInit(void);
 extern void MsRegMotionInit(void);
 extern void MsImportantInit(void);
-extern void func_001DDA30(void);
+extern void MsWeaponNameInit(void);
 extern void MsBtlGetInit(void);
 extern void MsMemCheckInit(void);
 extern void MsFieldItemRead(void);
@@ -141,8 +141,8 @@ void MsBattleInit(void)
 
     D_0065FF44 = func_001BD360();
     MsInitParamData();
-    func_001AFA80();
-    func_001B8B20();
+    MsBtlReadInit();
+    MsBtlInitItemMem();
     MsSEPtransInit();
     MsInitChrAbilityMap();
     MsMenuInitText();
@@ -153,49 +153,49 @@ void MsBattleInit(void)
     MsRegMotionInit();
     MsEventEffectInit();
     MsImportantInit();
-    func_001DDA30();
+    MsWeaponNameInit();
     MsEffectEnvInit();
     MsBtlGetInit();
     MsMemCheckInit();
 
     GetCD()->f10(0xD);
     D_003172F0.h102 = GetCD()->f14(0);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.pF4 = user_malloc(D_003172F0.h102, 5, D_0056E0B0, -1);
     MsMemCheckRegist(D_003172F0.pF4, D_003172F0.h102);
     GetCD()->readFile(0, D_003172F0.pF4, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA4 = GetCD()->f14(0xB);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.p7C = user_malloc(D_003172F0.hA4, 5, D_0056E0C0, -1);
     MsMemCheckRegist(D_003172F0.p7C, D_003172F0.hA4);
     GetCD()->readFile(0xB, D_003172F0.p7C, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA2 = GetCD()->f14(0xE);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.aeonMinimumTable = user_malloc(D_003172F0.hA2, 5, D_0056E0D0, -1);
     MsMemCheckRegist(D_003172F0.aeonMinimumTable, D_003172F0.hA2);
     GetCD()->readFile(0xE, D_003172F0.aeonMinimumTable, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA6 = GetCD()->f14(0x1C);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.p80 = user_malloc(D_003172F0.hA6, 5, D_0056E0D8, -1);
     MsMemCheckRegist(D_003172F0.p80, D_003172F0.hA6);
     GetCD()->readFile(0x1C, D_003172F0.p80, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA8 = GetCD()->f14(0x1D);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.p88 = user_malloc(D_003172F0.hA8, 5, D_0056E0E8, -1);
     MsMemCheckRegist(D_003172F0.p88, D_003172F0.hA8);
     GetCD()->readFile(0x1D, D_003172F0.p88, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hAA = GetCD()->f14(0x1E);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.p84 = user_malloc(D_003172F0.hAA, 5, D_0056E0F8, -1);
     MsMemCheckRegist(D_003172F0.p84, D_003172F0.hAA);
     GetCD()->readFile(0x1E, D_003172F0.p84, 0, 0);
@@ -203,14 +203,14 @@ void MsBattleInit(void)
 
     GetCD()->f10(0x2F);
     D_003172F0.hB0 = GetCD()->f14(5);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.p94 = user_malloc(D_003172F0.hB0, 5, D_0056E100, -1);
     MsMemCheckRegist(D_003172F0.p94, D_003172F0.hB0);
     GetCD()->readFile(5, D_003172F0.p94, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hAE = GetCD()->f14(6);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_003172F0.p90 = user_malloc(D_003172F0.hAE, 5, D_0056E108, -1);
     MsMemCheckRegist(D_003172F0.p90, D_003172F0.hAE);
     GetCD()->readFile(6, D_003172F0.p90, 0, 0);
@@ -275,7 +275,7 @@ void MsBattleInit(void)
     }
 }
 
-void func_001AD9C0(void) {
+void MsEffectInit(void) {
     MsEtEffectRead();
 }
 
@@ -366,7 +366,7 @@ void Enc_ResetAll(int a) {
 void MsBattleAllFree(void)
 {
     MsBattleFree();
-    func_001ADEA8(0);
+    MsBtlScriptRecordFree(0);
     MsMenuFreeText(0);
     MsMenuFreeText(1);
     MsMenuFreeText(3);
@@ -385,20 +385,20 @@ void MsBattleAllFree(void)
     MsFieldItemFree();
     MsWeaponNameFree();
     MsMemCheckFree();
-    func_0011D590(D_003172F0.pF4, 5);
-    func_0011D590(D_003172F0.p5C, 5);
-    func_0011D590(D_003172F0.p60, 5);
-    func_0011D590(D_003172F0.p64, 5);
-    func_0011D590(D_003172F0.autoAbilityTable, 5);
-    func_0011D590(D_003172F0.aeonMinimumTable, 5);
-    func_0011D590(D_003172F0.playerTable, 5);
-    func_0011D590(D_003172F0.p6C, 5);
-    func_0011D590(D_003172F0.p70, 5);
-    func_0011D590(D_003172F0.p80, 5);
-    func_0011D590(D_003172F0.p88, 5);
-    func_0011D590(D_003172F0.p84, 5);
-    func_0011D590(D_003172F0.p94, 5);
-    func_0011D590(D_003172F0.p90, 5);
+    user_free(D_003172F0.pF4, 5);
+    user_free(D_003172F0.p5C, 5);
+    user_free(D_003172F0.p60, 5);
+    user_free(D_003172F0.p64, 5);
+    user_free(D_003172F0.autoAbilityTable, 5);
+    user_free(D_003172F0.aeonMinimumTable, 5);
+    user_free(D_003172F0.playerTable, 5);
+    user_free(D_003172F0.p6C, 5);
+    user_free(D_003172F0.p70, 5);
+    user_free(D_003172F0.p80, 5);
+    user_free(D_003172F0.p88, 5);
+    user_free(D_003172F0.p84, 5);
+    user_free(D_003172F0.p94, 5);
+    user_free(D_003172F0.p90, 5);
 }
 
 void MsBattleFree(void) {
@@ -415,7 +415,7 @@ void MsBattleFree(void) {
         MsDebugCameraSleepInit();
         TOClearBtlWindow();
         MsBtlBridgeBtl2Event();
-        func_001ADEA8(1);
+        MsBtlScriptRecordFree(1);
         MsBtlChrFreeAll();
         MsAtelRegistFree();
         MsEffectEnvFree();
@@ -426,16 +426,16 @@ void MsBattleFree(void) {
     }
 }
 
-void func_001ADEA8(int i) {
+void MsBtlScriptRecordFree(int i) {
     if (D_003172F0.sceneBanks[i].handle != 0) {
-        func_0011D590(D_003172F0.sceneBanks[i].handle, 5);
+        user_free(D_003172F0.sceneBanks[i].handle, 5);
         D_003172F0.sceneBanks[i].handle = 0;
     }
 }
 
 void func_001ADEF0(void) {
     if (D_003172F0.ent[0].handle != 0) {
-        func_0011D590(D_003172F0.ent[0].handle, 5);
+        user_free(D_003172F0.ent[0].handle, 5);
         D_003172F0.ent[0].handle = 0;
     }
 }
@@ -502,7 +502,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     if (flag != 0) {
         buf = D_003172F0.sceneBanks[0].handle;
         if (buf == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             buf = user_malloc(sz, 5, D_0056E138, -1);
             MsMemCheckRegist(buf, sz);
         }
@@ -513,7 +513,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         Sg_SetExecFrames(1);
         Sg_SetPlayer(0);
         MsBattleFree();
-        func_0011C348(0x40);
+        Sg_MemSetAlign(0x40);
         buf = user_malloc(sz, 5, D_0056E138, -1);
     }
     {
@@ -521,7 +521,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         bank->bufferSize = sz;
         bank->handle = buf;
     }
-    func_001AFA80();
+    MsBtlReadInit();
     MsSEPtransInit();
     MsSEP3Dinit();
     ResetEncountExe(0);
@@ -1042,7 +1042,7 @@ void MsBtlBridgeBtl2Event(void) {
             func_00110718(handle, 0);
         }
     }
-    func_001B51A0(6, 0);
+    MsHideArm(6, 0);
     count = AtelGetEventActorTotal();
     for (i = 0; i < count; i++) {
         int bind_id;
@@ -1301,7 +1301,7 @@ int Kernel_LoadTables(int which) {
     case 0:
         D_003172F0.h98 = MsGetFileSize(13, 7, 2);
         if (D_003172F0.p5C == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             D_003172F0.p5C = user_malloc(D_003172F0.h98, 5, D_0056E170, -1);
             MsMemCheckRegist(D_003172F0.p5C, D_003172F0.h98);
         }
@@ -1310,7 +1310,7 @@ int Kernel_LoadTables(int which) {
     case 1:
         D_003172F0.h9A = MsGetFileSize(13, 7, 8);
         if (D_003172F0.playerTable == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             D_003172F0.playerTable = user_malloc(D_003172F0.h9A, 5, D_0056E178, -1);
             MsMemCheckRegist(D_003172F0.playerTable, D_003172F0.h9A);
         }
@@ -1319,7 +1319,7 @@ int Kernel_LoadTables(int which) {
     case 2:
         D_003172F0.hA0 = MsGetFileSize(13, 7, 9);
         if (D_003172F0.autoAbilityTable == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             D_003172F0.autoAbilityTable = user_malloc(D_003172F0.hA0, 5, D_0056E180, -1);
             MsMemCheckRegist(D_003172F0.autoAbilityTable, D_003172F0.hA0);
         }
@@ -1328,7 +1328,7 @@ int Kernel_LoadTables(int which) {
     case 3:
         D_003172F0.h9E = MsGetFileSize(13, 7, 13);
         if (D_003172F0.p70 == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             D_003172F0.p70 = user_malloc(D_003172F0.h9E, 5, D_0056E190, -1);
             MsMemCheckRegist(D_003172F0.p70, D_003172F0.h9E);
         }
@@ -1337,7 +1337,7 @@ int Kernel_LoadTables(int which) {
     case 4:
         id = MsGetFileSize(13, 7, 19);
         if (D_003172F0.p60 == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             D_003172F0.p60 = user_malloc(id, 5, D_0056E198, -1);
             MsMemCheckRegist(D_003172F0.p60, id);
         }
@@ -1346,7 +1346,7 @@ int Kernel_LoadTables(int which) {
     case 5:
         id = MsGetFileSize(13, 7, 20);
         if (D_003172F0.p64 == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             D_003172F0.p64 = user_malloc(id, 5, D_0056E1A8, -1);
             MsMemCheckRegist(D_003172F0.p64, id);
         }

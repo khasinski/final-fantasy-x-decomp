@@ -37,8 +37,8 @@ void MsGetChrGroundPos(int id, int *x, int *y);
 int MsGetChrDist(int id);
 int MsGetChrCursorFlag(int id);
 void TOMkpSetEnvSubFont(void);
-void func_001F3140(int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
-void func_001F30E8(int a, int b, int c, u8 d);
+void TOMakePktBtlDamageNumRGBA(int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void TOMakePktBtlIconA(int a, int b, int c, u8 d);
 
 int TOBtlMakeStatusBuff(int id, s16 *out)
 {
@@ -169,7 +169,7 @@ void TOBtlInitChrNum(void)
     }
 }
 
-void func_0021D6C8(void)
+void TOBtlLoadTargetLists(void)
 {
     u16 *ids;
     int i;
@@ -184,7 +184,7 @@ void func_0021D6C8(void)
     }
 }
 
-void func_0021D7A0(int a, int b)
+void TOBtlInitTargetWork(int a, int b)
 {
     BattleMenuWindow *r;
 
@@ -872,15 +872,15 @@ void TOBtlDrawDamageValue2(void)
         BattleDamageGlyph *e = &base[i];
 
         if ((u32)e->code < 10) {
-            func_001F3140(e->code, e->x, e->y, e->color.c[0], e->color.c[1], e->color.c[2], e->color.c[3]);
+            TOMakePktBtlDamageNumRGBA(e->code, e->x, e->y, e->color.c[0], e->color.c[1], e->color.c[2], e->color.c[3]);
         } else if (e->code == 0x3D) {
-            func_001F30E8(0, e->x, e->y, e->color.c[3]);
+            TOMakePktBtlIconA(0, e->x, e->y, e->color.c[3]);
         } else if (e->code == 0x3C) {
-            func_001F30E8(1, e->x, e->y, e->color.c[3]);
+            TOMakePktBtlIconA(1, e->x, e->y, e->color.c[3]);
         } else if (e->code == 0x3B) {
-            func_001F30E8(2, e->x, e->y, e->color.c[3]);
+            TOMakePktBtlIconA(2, e->x, e->y, e->color.c[3]);
         } else if (e->code == 0x3A) {
-            func_001F30E8(3, e->x, e->y, e->color.c[3]);
+            TOMakePktBtlIconA(3, e->x, e->y, e->color.c[3]);
         }
     }
     D_00692450 = 0;
@@ -933,28 +933,28 @@ void TOBtlDrawParamPlate(int id, int x, int y)
 
     TOMakePktBoxXYWHRGBA(r0[0], r0[1], r0[2], r0[3], col[0], col[1], col[2], col[3]);
     TOMkpShapeXY(0xE9, p20[0], p20[1]);
-    TOMkpValueFontMClutRight(func_0021F8C0(id), p30[0], p30[1], TOBtlGetChrParamFontColor(func_0021F8C0(id), func_0021F900(id)));
+    TOMkpValueFontMClutRight(TOBtlGetChrHP(id), p30[0], p30[1], TOBtlGetChrParamFontColor(TOBtlGetChrHP(id), TOBtlGetChrHPmax(id)));
     TOMkpShapeXY(0xEA, p40[0], p40[1]);
-    TOMkpValueFontMClutRight(func_0021F8E0(id), p50[0], p50[1], 0);
+    TOMkpValueFontMClutRight(TOBtlGetChrMP(id), p50[0], p50[1], 0);
     TOBtlDrawLimitGauge(id, p60[0], p60[1]);
 }
 
-s32 func_0021F8C0(int id)
+s32 TOBtlGetChrHP(int id)
 {
     return MsGetRamChrHP(id);
 }
 
-s32 func_0021F8E0(int id)
+s32 TOBtlGetChrMP(int id)
 {
     return MsGetRamChrMP(id);
 }
 
-s32 func_0021F900(int id)
+s32 TOBtlGetChrHPmax(int id)
 {
     return MsGetRamChrHPmax(id);
 }
 
-s32 func_0021F920(int id)
+s32 TOBtlGetChrMPmax(int id)
 {
     return MsGetRamChrMPmax(id);
 }

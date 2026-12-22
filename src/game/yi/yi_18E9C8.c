@@ -58,7 +58,7 @@ int Native_805e_GuideSetMapNo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_805f_FpFree(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_00269978(AtelPopStackInteger(a, ctx));
+    pppFpIDfree(AtelPopStackInteger(a, ctx));
     return 1;
 }
 

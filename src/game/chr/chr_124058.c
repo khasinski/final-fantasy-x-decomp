@@ -13,7 +13,7 @@ INCLUDE_HASM("game/chr/chr_124058", func_00124260);
 
 __asm__(".align 3");
 
-void func_001243E8(Vec4 *vectors, int count)
+void sg_normalize(Vec4 *vectors, int count)
 {
     Vec4 *end;
     if (count != 0) {

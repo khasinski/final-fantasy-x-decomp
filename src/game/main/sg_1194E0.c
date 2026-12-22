@@ -115,12 +115,12 @@ float Sg_CameraGetYaw(void)
     return MsCameraGetYaw();
 }
 
-void func_00119830(s32 v)
+void Sg_SetMouseCameraEnable(s32 v)
 {
     D_005804D0 = v;
 }
 
-void func_00119840(void)
+void Sg_ControlMouseCamera(void)
 {
     float v0[4];
     float v1[4];

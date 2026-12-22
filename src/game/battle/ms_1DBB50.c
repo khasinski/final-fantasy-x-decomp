@@ -34,7 +34,7 @@ int MsMenuReadText(int i, int flag) {
         r->loading = 1;
         r->size = MsGetFileSize(0x27, flag ? 9 : 0x27, i);
         if (r->data == 0) {
-            func_0011C348(0x40);
+            Sg_MemSetAlign(0x40);
             r->data = user_malloc(r->size, 5, D_0056F710, i);
             MsMemCheckRegist(r->data, r->size);
         }
@@ -52,7 +52,7 @@ int MsMenuFreeText(u32 i) {
             if (r->loading != 0) {
                 return -1;
             }
-            func_0011D590(r->data, 5);
+            user_free(r->data, 5);
             MsStructClear(&r, 0xC); /* clears the local pointer, not the record (as compiled) */
             return 0;
         }
@@ -310,7 +310,7 @@ int MsMenuBitStatus2(int arg)
     return MsGetChr(id)->params.statusFlags2;
 }
 
-u8 *func_001DC300(int id)
+u8 *MsMenuDefBitStatus(int id)
 {
     return &MsGetChr((u8)id)->params.statusResist[0];
 }
@@ -320,7 +320,7 @@ u8 *MsMenuDefCountStatus(int id)
     return &MsGetChr((u8)id)->params.statusResist[12];
 }
 
-u16 func_001DC340(int id)
+u16 MsMenuDefBitStatus2(int id)
 {
     return MsGetChr((u8)id)->params.f31A;
 }

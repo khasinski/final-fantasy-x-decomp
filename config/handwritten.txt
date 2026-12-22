@@ -30,20 +30,20 @@ func_00255CF8 convention handwritten MIPS LZSS decompressor (uses $at as live va
 func_00255EA4 convention returns state in a0/t0; no v0 result or memory effect; nonstandard live-out registers
 func_00255EC8 convention handwritten MIPS LZSS decompressor (uses $at as live var, custom $t4)
 func_00256074 convention returns state in a0/t0; no v0 result or memory effect; nonstandard live-out registers
-func_0029E360 cop2,mmi
-func_0029E598 cop2,mmi
-func_0029E6F0 cop2,mmi,sdk
-func_002AE3E0 cop2,mmi
+opu_v cop2,mmi
+opu_vr cop2,mmi
+opu_vran cop2,mmi,sdk
+opp_anmm_vran cop2,mmi
 func_002B3E38 cop2
-func_002B4FF8 cop2,mmi,sdk
+op_rot_m_x cop2,mmi,sdk
 op_rot_m_y cop2,mmi,sdk
-func_002B52C0 convention assembler delay-slot control, hand-managed return address
-func_002B5348 cop2,mmi
-func_002B53D0 cop2,mmi
-func_002B5458 cop2,mmi
-func_002B5568 cop2,mmi
-func_002B55F0 cop2,mmi
-func_002B73D8 mmi
+op_rot_m convention assembler delay-slot control, hand-managed return address
+op_rt_m cop2,mmi
+op_rt_m_xyz cop2,mmi
+op_rt_m_xzy cop2,mmi
+op_rt_m_yzx cop2,mmi
+op_rt_m_zxy cop2,mmi
+op_md_spr_init mmi
 func_002CF8F8 cop2,mmi,sdk
 _sceVu0ecossin cop2
 sceVu0RotMatrixZ cop2,sdk

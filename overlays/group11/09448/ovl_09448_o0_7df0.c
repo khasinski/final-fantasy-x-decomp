@@ -87,7 +87,7 @@ void func_01B07DF0(register P6Iter *it)
     col[1] = (int)((float)obj->originalColor[1] * obj->currentColor[1]);
     col[2] = (int)((float)obj->originalColor[2] * obj->currentColor[2]);
     col[3] = (int)((float)obj->originalColor[3] * obj->currentColor[3]);
-    func_00173650(col);
+    yiSetBackColor(col);
     __asm__ volatile (
         "lqc2 $vf31, 0x0(%1)\n\t"
         "lqc2 $vf30, 0x0(%2)\n\t"

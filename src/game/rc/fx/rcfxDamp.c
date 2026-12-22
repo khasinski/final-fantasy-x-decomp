@@ -34,13 +34,13 @@ RcfxDamp *rcfxDampNew(void) {
     return p;
 }
 
-void func_001A5648(RcfxForce *p) {
-    func_0018FC10(p);
+void rcfxDampDelete(RcfxForce *p) {
+    _rcFree(p);
 }
 
 void rcfxDampInit(RcfxDamp *o) {
     o->base.id = 0x30003;
-    o->base.destroy = func_001A5648;
+    o->base.destroy = rcfxDampDelete;
     o->base.w8 = 0;
     o->base.wC = 0;
     o->base.reset = 0;

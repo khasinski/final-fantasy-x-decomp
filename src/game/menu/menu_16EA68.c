@@ -55,166 +55,166 @@ int func_0016EBC8(int chr) {
     return MsGetSaveCommand(chr, 0x311E);
 }
 
-u8 *func_0016EBE8(int i) {
+u8 *KernelGetSlotMonsterName(int i) {
     return D_0030E0C0[i].pad_198;
 }
 
-s32 func_0016EC08(int i) {
+s32 KernelGetSlotWord20(int i) {
     return D_0030E0C0[i].w14;
 }
 
-u8 func_0016EC28(int i) {
+u8 KernelGetSlotByte32(int i) {
     return D_0030E0C0[i].b20[0];
 }
 
-u8 func_0016EC48(int i) {
+u8 KernelGetSlotByte34(int i) {
     return D_0030E0C0[i].b20[2];
 }
 
-u8 func_0016EC68(int i) {
+u8 KernelGetSlotByte43(int i) {
     return D_0030E0C0[i].b20[11];
 }
 
-u8 func_0016EC88(int i) {
+u8 KernelGetSlotByte44(int i) {
     return D_0030E0C0[i].b20[12];
 }
 
-u8 func_0016ECA8(int i) {
+u8 KernelGetSlotByte45(int i) {
     return D_0030E0C0[i].b20[13];
 }
 
-u8 func_0016ECC8(int i) {
+u8 KernelGetSlotByte46(int i) {
     return D_0030E0C0[i].b20[14];
 }
 
-u8 func_0016ECE8(int i) {
+u8 KernelGetSlotByte47(int i) {
     return D_0030E0C0[i].b20[15];
 }
 
-u8 func_0016ED08(int i) {
+u8 KernelGetSlotByte48(int i) {
     return D_0030E0C0[i].b20[16];
 }
 
-u8 func_0016ED28(int i) {
+u8 KernelGetSlotByte49(int i) {
     return D_0030E0C0[i].b20[17];
 }
 
-u8 func_0016ED48(int i) {
+u8 KernelGetSlotByte50(int i) {
     return D_0030E0C0[i].b20[18];
 }
 
-u8 func_0016ED68(int i) {
+u8 KernelGetSlotByte51(int i) {
     return D_0030E0C0[i].b20[19];
 }
 
-u8 func_0016ED88(int i) {
+u8 KernelGetSlotByte52(int i) {
     return D_0030E0C0[i].b20[20];
 }
 
-u8 func_0016EDA8(int i) {
+u8 KernelGetSlotByte53(int i) {
     return D_0030E0C0[i].b20[21];
 }
 
-u8 func_0016EDC8(int i) {
+u8 KernelGetSlotByte54(int i) {
     return D_0030E0C0[i].b20[22];
 }
 
-u8 func_0016EDE8(int i) {
+u8 KernelGetSlotByte55(int i) {
     return D_0030E0C0[i].b20[23];
 }
 
-u8 func_0016EE08(int i) {
+u8 KernelGetSlotByte56(int i) {
     return D_0030E0C0[i].b20[24];
 }
 
-u8 func_0016EE28(int i) {
+u8 KernelGetSlotByte57(int i) {
     return D_0030E0C0[i].b20[25];
 }
 
-u8 func_0016EE48(int i) {
+u8 KernelGetSlotByte58(int i) {
     return D_0030E0C0[i].b20[26];
 }
 
-u8 func_0016EE68(int i) {
+u8 KernelGetSlotByte59(int i) {
     return D_0030E0C0[i].b20[27];
 }
 
-u8 func_0016EE88(int i) {
+u8 KernelGetSlotByte60(int i) {
     return D_0030E0C0[i].b20[28];
 }
 
-u8 func_0016EEA8(int i) {
+u8 KernelGetSlotByte61(int i) {
     return D_0030E0C0[i].b20[29];
 }
 
-u8 func_0016EEC8(int i) {
+u8 KernelGetSlotByte62(int i) {
     return D_0030E0C0[i].b20[30];
 }
 
-u8 func_0016EEE8(int i) {
+u8 KernelGetSlotByte63(int i) {
     return D_0030E0C0[i].b20[31];
 }
 
-u8 func_0016EF08(int i) {
+u8 KernelGetSlotByte64(int i) {
     return D_0030E0C0[i].b20[32];
 }
 
-u8 func_0016EF28(int i) {
+u8 KernelGetSlotByte65(int i) {
     return D_0030E0C0[i].b20[33];
 }
 
-u8 func_0016EF48(int i) {
+u8 KernelGetSlotByte66(int i) {
     return D_0030E0C0[i].b20[34];
 }
 
-u8 func_0016EF68(int i) {
+u8 KernelGetSlotByte67(int i) {
     return D_0030E0C0[i].b20[35];
 }
 
-u8 func_0016EF88(int i) {
+u8 KernelGetSlotByte68(int i) {
     return D_0030E0C0[i].b20[36];
 }
 
-u8 func_0016EFA8(int i) {
+u8 KernelGetSlotByte69(int i) {
     return D_0030E0C0[i].b20[37];
 }
 
-u8 func_0016EFC8(int i) {
+u8 KernelGetSlotByte70(int i) {
     return D_0030E0C0[i].b20[38];
 }
 
-u8 func_0016EFE8(int i) {
+u8 KernelGetSlotByte71(int i) {
     return D_0030E0C0[i].b20[39];
 }
 
-u16 func_0016F008(int i) {
+u16 KernelGetSlotHalf78(int i) {
     return D_0030E0C0[i].h4E;
 }
 
-u16 func_0016F028(int i) {
+u16 KernelGetSlotHalf128(int i) {
     return D_0030E0C0[i].h80[0];
 }
 
-u16 func_0016F048(int i) {
+u16 KernelGetSlotHalf130(int i) {
     return D_0030E0C0[i].h80[1];
 }
 
-u16 func_0016F068(int i) {
+u16 KernelGetSlotHalf132(int i) {
     return D_0030E0C0[i].h80[2];
 }
 
-u8 func_0016F088(int i) {
+u8 KernelGetSlotByte136(int i) {
     return D_0030E0C0[i].b88[0];
 }
 
-u8 func_0016F0A8(int i) {
+u8 KernelGetSlotByte137(int i) {
     return D_0030E0C0[i].b88[1];
 }
 
-u8 func_0016F0C8(int i) {
+u8 KernelGetSlotByte138(int i) {
     return D_0030E0C0[i].b88[2];
 }
 
-u8 func_0016F0E8(int i) {
+u8 KernelGetSlotByte139(int i) {
     return D_0030E0C0[i].b88[3];
 }

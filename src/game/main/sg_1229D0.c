@@ -89,61 +89,61 @@ void Sg_MapInitAll(void)
         func_0011AAB8(1);
         return;
     }
-    value0 = func_001042C0(5);
+    value0 = Sg_RegGetPtr(5);
     if (value0 != 0)
     {
         func_002F072C((s8 *) D_00580D18, (s8 *) value0);
     }
-    value1 = func_001042C0(7);
+    value1 = Sg_RegGetPtr(7);
     if (value1 != 0)
     {
         func_002F072C(D_00580D58, (s8 *) value1);
     }
-    value2 = func_001042C0(6);
+    value2 = Sg_RegGetPtr(6);
     if (value2 != 0)
     {
         func_002F072C((s8 *) D_00580C58, (s8 *) value2);
     }
-    value3 = func_001042C0(8);
+    value3 = Sg_RegGetPtr(8);
     if (value3 != 0)
     {
         func_002F072C(D_00580C98, (s8 *) value3);
     }
-    value4 = func_001042C0(0xC);
+    value4 = Sg_RegGetPtr(0xC);
     if (value4 != 0)
     {
         func_002F072C(D_00580D98, (s8 *) value4);
     }
-    value5 = func_001042C0(0xD);
+    value5 = Sg_RegGetPtr(0xD);
     if (value5 != 0)
     {
         func_002F072C(D_00580CD8, (s8 *) value5);
     }
-    func_0011AAB8(1 - func_001042E8(9));
+    func_0011AAB8(1 - Sg_RegGetValue(9));
 }
 
 void func_00122BF0(void)
 {
-    func_00104248(5, D_00580D18[0].b);
-    func_00104248(7, D_00580D18[1].b);
-    func_00104248(6, D_00580C58[0].b);
-    func_00104248(8, D_00580C58[1].b);
-    func_00104248(0xC, D_00580D18[2].b);
-    func_00104248(0xD, D_00580C58[2].b);
+    Sg_RegSetString(5, D_00580D18[0].b);
+    Sg_RegSetString(7, D_00580D18[1].b);
+    Sg_RegSetString(6, D_00580C58[0].b);
+    Sg_RegSetString(8, D_00580C58[1].b);
+    Sg_RegSetString(0xC, D_00580D18[2].b);
+    Sg_RegSetString(0xD, D_00580C58[2].b);
 }
 
-void func_00122C68(s32 a)
+void Sg_MapSetDirSelect(s32 a)
 {
     D_00308910 = a;
-    func_001041C8(14, a);
+    Sg_RegSetValue(14, a);
 }
 
-s32 func_00122C80(void)
+s32 Sg_MapGetDirSelect(void)
 {
     return D_00308910;
 }
 
-Rec64 *func_00122C90(s32 which)
+Rec64 *Sg_MapGetName(s32 which)
 {
     if (which != 0) {
         return &D_00580C58[D_00308910];
@@ -151,7 +151,7 @@ Rec64 *func_00122C90(s32 which)
     return &D_00580D18[D_00308910];
 }
 
-void func_00122CC8(const char *s, int on)
+void Sg_MapSetName(const char *s, int on)
 {
     if (on) {
         func_002F072C(D_00580C58[D_00308910].b, s);
@@ -195,7 +195,7 @@ void Sg_MapInit(void)
     D_00308100[0] = 0;
     D_00580DD8 = (char *)D_00580D18[D_00308910].b;
     D_00580DDC = (char *)D_00580C58[D_00308910].b;
-    switch (func_00122C80()) {
+    switch (Sg_MapGetDirSelect()) {
     case 1:
         if (D_00580DE0 != 0) {
             func_002F0008(D_00308100, D_00569FD0, D_00580DD8, D_00580DDC);
@@ -482,8 +482,8 @@ void Sg_IdDrawMain(void)
 
     if (m != 0 && D_0030890C != 0) {
         i = 0;
-        b2 = func_00106420();
-        b1 = func_00106430();
+        b2 = Ch_SysGetScreenMatrixPtr();
+        b1 = Ch_SysGetCameraMatrixPtr();
         func_002EF0D0(m2, 0, sizeof(m2));
         sceVu0UnitMatrix(m2);
         m2[0][0] = m2[1][1] = m2[2][2] = func_002EC440(func_002EBF18(1.0, func_002ED038(Sg_IdGetZoom())));

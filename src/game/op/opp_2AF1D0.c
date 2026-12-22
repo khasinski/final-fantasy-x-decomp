@@ -11,7 +11,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 
-void func_002AF1D0(ScriptThread *o, OpusPool *b)
+void opp_dbg(ScriptThread *o, OpusPool *b)
 {
     ScriptSub *t = o->sub;
     s16 k = *t->a8.drawArgs;
@@ -24,10 +24,10 @@ void func_002AF1D0(ScriptThread *o, OpusPool *b)
         func_002AF368(o, b);
         break;
     case 3:
-        func_002AF648(o, b);
+        opp_dbg_line_en_bone3(o, b);
         break;
     case 4:
-        func_002AF828(o, b);
+        opp_dbg_draw_line(o, b);
         break;
     case 5:
         opp_dbg_draw_line_circle(o, (int)b);
@@ -36,7 +36,7 @@ void func_002AF1D0(ScriptThread *o, OpusPool *b)
 }
 
 extern char D_00575AA8[];
-void func_002B41B0(const char *fmt, ...);
+void op_num(const char *fmt, ...);
 struct ScriptSub;
 void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b)
 {
@@ -54,7 +54,7 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b)
     spl = tgt->work.spline;
     if (spl == 0) {
         if (D_2008250.b2 != 0) {
-            func_002B41B0(D_00575AA8);
+            op_num(D_00575AA8);
         }
         return;
     }
@@ -183,7 +183,7 @@ typedef struct OppMarker {
     OppLineVector color, low, high;
 } OppMarker;
 
-void func_002B5978(void *, void *, float);
+void op_xyz_scale(void *, void *, float);
 void opus_chara_root_m_get(void *, void *);
 void opus_get_bone_matrix(void *, void *, int);
 void op_apply_m_w1(void *, void *, void *);
@@ -210,7 +210,7 @@ static inline void oppInitDebugLine(OppLinePacket *line)
     line->color0.bytes[4] = 0;
 }
 
-void func_002AF648(ScriptThread *o, OpusPool *b)
+void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b)
 {
     OpusPool *volatile b_slot; /* DEBT(FAKE): stack slot the original keeps */
     ScriptThread *arg0 = o;
@@ -238,7 +238,7 @@ void func_002AF648(ScriptThread *o, OpusPool *b)
         bone = (int)f40;
     }
     sc = 10.0f / Ch_GetDataScale(chr);
-    func_002B5978(pC0, t->params[0].xyz, sc);
+    op_xyz_scale(pC0, t->params[0].xyz, sc);
     opus_chara_root_m_get(arg0, chr);
     opus_get_bone_matrix(p40, chr, bone);
     op_mul_m(arg0, arg0, p40);
@@ -270,7 +270,7 @@ void func_002AF648(ScriptThread *o, OpusPool *b)
     }
 }
 
-void func_002AF828(ScriptThread *o, OpusPool *b)
+void opp_dbg_draw_line(ScriptThread *o, OpusPool *b)
 {
     ScriptSub *t = o->sub;
     u8 *s0 = b->packetCursor;
@@ -536,7 +536,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
 
 
 
-void func_002B5348(void *, void *, void *, void *);
+void op_rt_m(void *, void *, void *, void *);
 
 void opp_md(ScriptThread *o, OpusPool *b)
 {
@@ -594,7 +594,7 @@ void opp_md(ScriptThread *o, OpusPool *b)
     req->flags = sub->data.draw.flags;
     req->textureOffsets.packed = sub->data.draw.textureOffsets.packed;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
-    func_002B5348(p80, p80, sub->params[0].xyz, sub->pos);
+    op_rt_m(p80, p80, sub->params[0].xyz, sub->pos);
     a1 = opus_local_get(o, sub);
     op_mul_m(p80, a1, p80);
     op_mul_m(pC0, o->m2C0, p80);
@@ -621,7 +621,7 @@ void opp_md(ScriptThread *o, OpusPool *b)
 
 
 
-void func_002B5348(void *, void *, void *, void *);
+void op_rt_m(void *, void *, void *, void *);
 void op_rtp_w1(void *, void *, void *);
 void func_002B2AD8(void *, s32, s32, s32);
 void op_mul_m(void *a, void *b, void *c);
@@ -644,16 +644,16 @@ void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
     o->result.words[0] = 0;
     p100 = &o->scratch.draw;
     op_unit_m_scale(p80, sc * (1.0f / 2097152.0f));
-    func_002B5348(p80, p80, t->params[0].xyz, t->pos);
+    op_rt_m(p80, p80, t->params[0].xyz, t->pos);
     op_mul_m(pC0, opus_local_get(arg0, t), p80);
     op_mul_m(pC0, o->m2C0, pC0);
-    ret = func_002B0178(p100, arg0, arg1, t, pA8[1]);
+    ret = opps_md_init_notc(p100, arg0, arg1, t, pA8[1]);
     o->scratch.draw.flags |= 0x40;
-    func_002B0400(p100, arg0, arg1, t, pA8_1);
+    opps_md_point4_init(p100, arg0, arg1, t, pA8_1);
     arg1->packetCursor = op1_md_draw(ret, p100);
 }
 
-void *func_002B0178(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, ScriptSub *p3, s32 arg4)
+void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, ScriptSub *p3, s32 arg4)
 {
     ScriptThread *p1 = arg1;
     u32 c80 = 0x80;
@@ -811,13 +811,13 @@ static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, Opus
     opSetLightLevels(draw, source);
 }
 
-void func_002B0228(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
+void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     opParallelLights(req, thread, pool, sub, args);
 }
 
 
-void func_002B0400(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
+void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     register OpusPool *lightPool __asm__("$23") = pool; /* DEBT(REG): retain the pool across light lookups */
     OpMdDrawReq *draw = req;
@@ -913,7 +913,7 @@ void opp_gline(ScriptThread *arg0, OpusPool *arg1)
 
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
 
-void func_002B06B0(ScriptThread *thread, OpusPool *drawPool) {
+void opp_mdc(ScriptThread *thread, OpusPool *drawPool) {
     MdcHdr *model;
     ScriptSub *sub;
     OpMdDrawReq *draw;
@@ -957,7 +957,7 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     op_mul_m(pC0, opus_local_get(arg0, t), p80);
     op_mul_m(pC0, o->m2C0, pC0);
     ret = opps_mdc_init(p100, o, arg1, t, *pA8);
-    func_002B0BF0(p100, arg0, arg1, t, pA8);
+    opps_mdc_parallel4_init(p100, arg0, arg1, t, pA8);
     arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
 }
 
@@ -980,7 +980,7 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     op_mul_m(pC0, o->m2C0, pC0);
     ret = opps_mdc_init(p100, o, arg1, t, *pA8);
     o->scratch.draw.flags |= 0x40;
-    func_002B0DC8(p100, arg0, arg1, t, pA8);
+    opps_mdc_point4_init(p100, arg0, arg1, t, pA8);
     arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
 }
 
@@ -1037,7 +1037,7 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     a0->lightColors = (Vec4 *)r_a1;
     hd = owu_chr_hd[a3->characterId];
     Ch_TextureLoadImage(hd, -1);
-    func_0010D4D8(hd, -1);
+    Ch_TextureLoadClut(hd, -1);
     if (a4 != -1) {
         return (void *)op_oef2_a_get(a2->resources[a3->resourceIndex].effect, 4, a4);
     }
@@ -1106,13 +1106,13 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     return 0;
 }
 
-void func_002B0BF0(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
+void opps_mdc_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     opParallelLights(req, thread, pool, sub, args);
 }
 
 
-int func_002B0DC8(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
+int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args)
 {
     register OpusPool *lightPool __asm__("$23") = pool; /* DEBT(REG): retain the pool across light lookups */
     OpMdDrawReq *draw = req;
@@ -1205,7 +1205,7 @@ void opp_weapon_shadow(ScriptThread *o, OpusPool *b)
                      : "r"(v));
     __asm__ volatile("qmfc2.ni %0, $vf31"
                      : "=r"(v));
-    b->packetCursor = func_002A88F8(t->work.trail, v, packet, t->data.shadow.color,
+    b->packetCursor = weaponShadowDraw(t->work.trail, v, packet, t->data.shadow.color,
                                     t->a8.trailColor, t->data.shadow.alphaMode);
 }
 

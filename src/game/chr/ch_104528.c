@@ -22,7 +22,7 @@ typedef struct RelObjView {
     RelEntView *w10;
 } RelObjView;
 
-void func_00104528(RelObj *obj, s32 d)
+void Ch_RelObjRelocate(RelObj *obj, s32 d)
 {
     RelObjView *o = (RelObjView *)obj;
     s32 i;

@@ -12,23 +12,23 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 
-void func_0027BC40(const ParticleScrollKey *s, ParticleScrollWork *d) {
+void pppDrawMdlLoopZInit(const ParticleScrollKey *s, ParticleScrollWork *d) {
     PARTICLE_START_SCROLL(d, s);
 }
 
-void func_0027BC70(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlLoopZCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleScrollWork *w = SLOT_WORK(ParticleScrollWork, base, ctx, 2);
 
     w->src = 0;
 }
 
-void func_0027BC88(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlLoopZCon2(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleScrollWork *w = SLOT_WORK(ParticleScrollWork, base, ctx, 2);
 
     PARTICLE_STOP_SCROLL(w);
 }
 
-void func_0027BCB0(void) {
+void pppDrawMdlLoopZDes(void) {
 }
 
 
@@ -46,7 +46,7 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     }
     mdl = D_006A3924->res[k->motion.resIdx].shape;
     if (w->src == 0) {
-        func_0027BC40(k, w);
+        pppDrawMdlLoopZInit(k, w);
     }
     if (D_006A3BC4 == 0) {
         ADVANCE_PARTICLE_UV(w, &k->motion, base);
@@ -107,23 +107,23 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0027C028(const ParticleScrollKey *s, ParticleScrollWork *d) {
+void pppDrawMdlLoopDisPosInit(const ParticleScrollKey *s, ParticleScrollWork *d) {
     PARTICLE_START_SCROLL(d, s);
 }
 
-void func_0027C058(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlLoopDisPosCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleScrollWork *w = SLOT_WORK(ParticleScrollWork, base, ctx, 2);
 
     w->src = 0;
 }
 
-void func_0027C070(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlLoopDisPosCon2(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleScrollWork *w = SLOT_WORK(ParticleScrollWork, base, ctx, 2);
 
     PARTICLE_STOP_SCROLL(w);
 }
 
-void func_0027C098(void) {
+void pppDrawMdlLoopDisPosDes(void) {
 }
 
 extern u8 D_006A3960[];
@@ -144,7 +144,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     }
     mdl = D_006A3924->res[k->motion.resIdx].shape;
     if (w->src == 0) {
-        func_0027C028(k, w);
+        pppDrawMdlLoopDisPosInit(k, w);
     }
     if (D_006A3BC4 == 0) {
         ADVANCE_PARTICLE_UV(w, &k->motion, base);
@@ -330,8 +330,8 @@ void pppDrawShapeFieldSpdDes(T6_PObj *o, T6_PrEnt *ctx)
     }
 }
 
-void func_0027C9C8(T6_PObj *, ParticleTrackKey *, T6_PrEnt *);
-void func_0027CAB0(T6_PObj *, ParticleTrackKey *, T6_PrEnt *, ParticleTrackWork *);
+void pppDrawShapeFieldSpdEmit(T6_PObj *, ParticleTrackKey *, T6_PrEnt *);
+void pppDrawShapeFieldSpdRender(T6_PObj *, ParticleTrackKey *, T6_PrEnt *, ParticleTrackWork *);
 void pppDrawShapeFieldSpdStep(ParticleTrackKey *, ParticleTrackWork *);
 
 void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
@@ -380,21 +380,21 @@ void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (D_006A3BC4 == 0 && ppvMng->stopMode == 0) {
-        func_0027C9C8(o, k, ctx);
+        pppDrawShapeFieldSpdEmit(o, k, ctx);
     }
-    func_0027CAB0(o, k, ctx, s);
+    pppDrawShapeFieldSpdRender(o, k, ctx, s);
     if (D_006A3BC4 == 0) {
         pppDrawShapeFieldSpdStep(k, s);
     }
 }
 
 void func_0027C8B0(ParticleGifPacket *packet) {
-    func_00270C78(packet);
+    prcPacketDataDraw(packet);
 }
 
 extern void op_rot_m_z(void *, void *, float);
 
-void func_0027C8B8(Particle *p, ParticleTrackKey *k, ParticleTrackWork *s)
+void pppShapeFieldSpdInitParticle(Particle *p, ParticleTrackKey *k, ParticleTrackWork *s)
 {
     p->time = 0;
     p->frame = 0;
@@ -421,7 +421,7 @@ void func_0027C8B8(Particle *p, ParticleTrackKey *k, ParticleTrackWork *s)
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void func_0027C9C8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldSpdEmit(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 {
     ParticleTrackWork *s = SLOT_WORK(ParticleTrackWork, o, ctx, 0);
     int i;
@@ -433,7 +433,7 @@ void func_0027C9C8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         u32 idx;
-        func_0027C8B8(p, k, s);
+        pppShapeFieldSpdInitParticle(p, k, s);
         VU0_STORE_UNIT_W(&p->position);
         KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
         idx = s->next + 1;
@@ -446,7 +446,7 @@ void func_0027C9C8(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
 }
 
 
-void func_0027CAB0(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, ParticleTrackWork *s)
+void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, ParticleTrackWork *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -559,7 +559,7 @@ void func_0027CAB0(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, ParticleTrack
                 }
             }
             shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = func_002CD590(shape, &shapeWork.draw);
+            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }
@@ -748,7 +748,7 @@ void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0027DE20(ParticleExt *p, ParticleAccelKey *k, ParticleAccelWork *s)
+void pppDrawShapeFieldSpdInit(ParticleExt *p, ParticleAccelKey *k, ParticleAccelWork *s)
 {
     p->time = 0;
     p->frame = 0;
@@ -795,7 +795,7 @@ void pppDrawShapeFieldGlobalEmit(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
     for (i = 0; i < k->draw.burst; i++) {
         ParticleExt *p = &s->parts[s->next];
         Vec4 *q;
-        func_0027DE20(p, k, s);
+        pppDrawShapeFieldSpdInit(p, k, s);
         q = &p->position;
         VU0_COPY_VEC_VF31(q, D_006A3960);
         KeVecAddRandom(&q->x, k->spread, k->spreadMode);
@@ -912,7 +912,7 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
                 }
             }
             shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = func_002CD590(shape, &shapeWork.draw);
+            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }

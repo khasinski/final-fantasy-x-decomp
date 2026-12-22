@@ -7,7 +7,7 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/yi_snd_req.h"
 
-void func_001B39A8(u8 *src_base, u8 *dst_base, int idx);
+void MsCopyPointsOffset(u8 *src_base, u8 *dst_base, int idx);
 void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out);
 void MsAddPoint(float *dst, float *a, float *b);
 void MsDivVector(float *v, float s);
@@ -246,10 +246,10 @@ void func_001B38E8(int arg0)
     }
     idx = first + func_001ACEA0() % (last - first);
     D_003172F0.selectedFormation = idx + 1;
-    func_001B39A8(D_003172F0.sceneBanks[0].data, D_003172F0.sceneBanks[1].data, idx);
+    MsCopyPointsOffset(D_003172F0.sceneBanks[0].data, D_003172F0.sceneBanks[1].data, idx);
 }
 
-void func_001B39A8(u8 *src_base, u8 *dst_base, int idx)
+void MsCopyPointsOffset(u8 *src_base, u8 *dst_base, int idx)
 {
     BattleFormation *s = (BattleFormation *)src_base;
     BattleFormationFull *d;
@@ -310,7 +310,7 @@ void MsPushBtlPos(BtlChr *chr) {
     chr->savedPosition.index = chr->battlePosition.index;
 }
 
-void func_001B3B40(void) {
+void MsPopBtlPosAll(void) {
     int i;
     for (i = 0; i < 31; i++) {
         MsPopBtlPos(MsGetChr(i));

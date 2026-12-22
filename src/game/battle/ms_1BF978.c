@@ -155,7 +155,7 @@ void MsSetItemWindow(void) {
     }
 }
 
-int func_001BFE30(int id) {
+int MsGetSaveItemNum(int id) {
     int r = 0;
     int i;
     for (i = 0; i < 0x70; i++) {
@@ -336,7 +336,7 @@ u16 *MsGetSaveWeaponList(int chr, int kind, int unequipped, int *out) {
     return D_00318F46;
 }
 
-int func_001C0318(int id) {
+int MsRemoveSaveWeapon(int id) {
     SaveEquipment *e;
     if (id != 0xFF) {
         e = MsGetSaveWeapon(id, 0);

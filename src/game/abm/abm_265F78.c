@@ -22,12 +22,12 @@ int func_00265FB8(int i)
     return tab.v[i];
 }
 
-float func_00265FF8(int i)
+float NkzGetLuluLimitTime(int i)
 {
     return 4.0f;
 }
 
-int func_00266008(int a)
+int NkzGetLuluLimitMidareCount(int a)
 {
     int r = 3;
 
@@ -325,19 +325,19 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
     case 2:
     case 3:
     case 4:
-        func_00257958(1, nodeIndex);
+        abmap_cheng_panel_thunk(1, nodeIndex);
         abmap_snd_chg_panel1();
         return 1;
     case 5:
-        func_00257958(0x19, nodeIndex);
+        abmap_cheng_panel_thunk(0x19, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 6:
-        func_00257958(0x23, nodeIndex);
+        abmap_cheng_panel_thunk(0x23, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 7:
-        func_00257958(0x24, nodeIndex);
+        abmap_cheng_panel_thunk(0x24, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 12:
@@ -347,35 +347,35 @@ int abmap_para_get_special(int action, int nodeIndex, int player)
         abmap_set_chr_pos(player, nodeIndex);
         return 1;
     case 16:
-        func_00257958(5, nodeIndex);
+        abmap_cheng_panel_thunk(5, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 17:
-        func_00257958(9, nodeIndex);
+        abmap_cheng_panel_thunk(9, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 18:
-        func_00257958(0xD, nodeIndex);
+        abmap_cheng_panel_thunk(0xD, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 19:
-        func_00257958(0x11, nodeIndex);
+        abmap_cheng_panel_thunk(0x11, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 20:
-        func_00257958(0x15, nodeIndex);
+        abmap_cheng_panel_thunk(0x15, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 21:
-        func_00257958(0x1D, nodeIndex);
+        abmap_cheng_panel_thunk(0x1D, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 22:
-        func_00257958(0x21, nodeIndex);
+        abmap_cheng_panel_thunk(0x21, nodeIndex);
         abmap_snd_chg_panel0();
         return 1;
     case 23:
-        func_00257958(1, nodeIndex);
+        abmap_cheng_panel_thunk(1, nodeIndex);
         for (i = 0; i < 7; i++) {
             abmap_lost_panel(i, nodeIndex);
         }

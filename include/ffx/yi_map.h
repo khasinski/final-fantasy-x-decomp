@@ -34,7 +34,7 @@ extern s8 D_0030DE81;
 extern int D_0030DE90;
 
 extern void (*D_0030E068)(void);
-void func_0016BC80(void (*callback)(void));
+void menu_task_set(void (*callback)(void));
 
 extern int D_0030E060;
 
@@ -317,7 +317,7 @@ extern u8 D_0030DE19;
 extern SaTaskGroup *D_00595F64;
 
 typedef struct Obj17A110 { /* DEBT(NAME): named after its chunk; only cleared members are known */
-    u8 v00[0x10];  /* three 16-byte blocks copied with func_0017AB10 */
+    u8 v00[0x10];  /* three 16-byte blocks copied with yiCopyVec4 */
     u8 v10[0x10];
     u8 v20[0x10];
     s16 h30;
@@ -565,10 +565,10 @@ extern char D_0056DE60[]; /* "rcfxGravity.c", source file name handed to the all
 
 extern int D_00313720;
 
-void func_00188E88(Sys597F00 *s);
+void yiScreff_init(Sys597F00 *s);
 void yiRender_initfog(Sys597F00 *s);
 void yiScreff_draw(Sys597F00 *s);
-void func_00188E40(Sys597F00 *s, int a);
+void yiScreff_entry(Sys597F00 *s, int a);
 
 /* Data used by the newly recovered script/debug helpers. */
 extern s32 D_0030D3F4;

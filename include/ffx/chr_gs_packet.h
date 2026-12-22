@@ -98,7 +98,7 @@ typedef struct ChrTextureUpload {
 } ChrTextureUpload;
 
 void Sg_GsloadSetBase(ChrTextureUpload *t);
-void func_00116EB0(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh);
+void Sg_GsloadInitPacket(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh);
 void Ch_TextureSetImage(ChrTextureImage *h, ChrTextureUpload *t);
 void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t);
 
@@ -114,7 +114,7 @@ void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t);
 #define SCE_GS_PSMZ24     0x31
 #define SCE_GS_SET_RGBAQ(r, g, b, a, q) \
     ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
-void func_0011D9E0(int r, int g, int b, int a, int q);
+void Sg_GsRGBAQZ(int r, int g, int b, int a, int q);
 void Sg_GsZBUF(int zmsk);
 void Sg_GsZBUF2(int zmsk);
 
@@ -137,17 +137,17 @@ void Atel_SetLevelVectors(Actor *a, float x, float y, float z); /* same as q1.h 
 
 void Atel_SetSpritePos(int i, int a, int b);
 void Atel_SetSpriteScale(s32 a, float x, float y);
-void func_00206860(int r, int c, int v);
-void func_00206888(int r, int c, MenuMacroValue v);
+void TOSetMacroCommandBaseType(int r, int c, int v);
+void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
 void AtelSetEncountBattleEndStatus(s32 a, s32 b, s32 c);
 
-void func_0013B470(Actor *a, float v);
-void func_0013B488(Actor *a, float v);
+void AtelSetCurMoveDuration(Actor *a, float v);
+void AtelSetCurMoveProgress(Actor *a, float v);
 
 void AtelSetPos3d(Actor *a, int flag, float x, float y, float z); /* same as q1.h */
 
 void Atel_CalcSpline(float *out, ScriptSpline *path, float f); /* same as q1.h */
-void func_0013D9D0(float *out, ScriptSpline *path, float f); /* same as q1.h */
+void Atel_CalcSpline3(float *out, ScriptSpline *path, float f); /* same as q1.h */
 
 int Math_InRadius(float w, float x, float y, float z);
 float Math_WrapAngle(float a);

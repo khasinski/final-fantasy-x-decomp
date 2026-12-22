@@ -112,5 +112,5 @@ int Native_0228_TurnTargetDistance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float func_0012C748(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0013A378(a, AtelPopStackInteger(a, ctx))->h06;
+    return AtelGetCameraInfo(a, AtelPopStackInteger(a, ctx))->h06;
 }

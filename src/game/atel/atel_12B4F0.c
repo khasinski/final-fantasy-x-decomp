@@ -16,9 +16,9 @@ int Native_0098_VarSetCurLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float f = AtelPopStackInteger(a, ctx);
 
-    func_0013B458(a, AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)));
-    func_0013B470(a, f);
-    func_0013B488(a, 0.0f);
+    AtelSetCurMoveSpline(a, AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)));
+    AtelSetCurMoveDuration(a, f);
+    AtelSetCurMoveProgress(a, 0.0f);
     return 1;
 }
 
@@ -37,7 +37,7 @@ int Native_009c_SetPosOnSpline3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float v[4];
     float f = AtelPopStackInteger(a, ctx);
 
-    func_0013D9D0(v, AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)), f);
+    Atel_CalcSpline3(v, AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx)), f);
     AtelSetPos3d(a, 0, v[0], v[1], v[2]);
     return 1;
 }
@@ -62,8 +62,8 @@ int Native_009e_MsgSetValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00206860(v, b, c);
-    func_00206888(v, b, d);
+    TOSetMacroCommandBaseType(v, b, c);
+    TOSetMacroCommandNumber(v, b, d);
     return v;
 }
 
@@ -73,7 +73,7 @@ int Native_00a0_MsgSetMacroType(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00206860(v, b, c);
+    TOSetMacroCommandBaseType(v, b, c);
     return v;
 }
 
@@ -83,7 +83,7 @@ int Native_009f_MsgSetMacroValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00206888(v, b, c);
+    TOSetMacroCommandNumber(v, b, c);
     return v;
 }
 

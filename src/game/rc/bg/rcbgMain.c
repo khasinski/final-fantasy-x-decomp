@@ -8,8 +8,8 @@
 #include "ffx/battle_fx_ext.h"
 
 void rcbgTrxTexLoad(W3ImgPair *o, W3Reader *r) {
-    func_0019DE78(r, &o->width, 2);
-    func_0019DE78(r, &o->height, 2);
+    rcdtParseGetBin(r, &o->width, 2);
+    rcdtParseGetBin(r, &o->height, 2);
     rcdtParseAdvance(r, 12);
     rcbgTrxLoad(&o->image, r);
     rcbgTrxLoad(&o->palette, r);
@@ -55,7 +55,7 @@ void rcbgFini(void) {
             g_pMainWork->buf18 = 0;
         }
         if (g_pMainWork != 0) {
-            func_0018FC10(g_pMainWork);
+            _rcFree(g_pMainWork);
             g_pMainWork = 0;
         }
     }
@@ -72,7 +72,7 @@ void func_001946E0(void) {
         func_00198F10();
     }
     if (FFXIsDebug() && FFXIsPC()) {
-        func_001912B8();
+        rcbgDebugDraw();
     }
 }
 
@@ -175,7 +175,7 @@ int Yn_SceneCountObjects(int a) {
     return ret;
 }
 
-void *func_00194AB0(int a, int b) {
+void *Yn_SceneGetObject(int a, int b) {
     W3Core *c;
     void *ret;
     W3Pool *p;
@@ -249,7 +249,7 @@ void rcbgLoadBin(YnChunk *c) {
         id = rcbgChkId(c->tag);
         size = c->size * 16;
         c++;
-        func_0019D518(&blk, c);
+        rcdtChunkSetBin(&blk, c);
         rcdtParseInit(&rd);
         rcdtParseSet(&rd, &blk);
         switch (id) {
@@ -265,7 +265,7 @@ void rcbgLoadBin(YnChunk *c) {
             rcbgSceneModelLoad(pool, &rd);
             break;
         case 6:
-            func_001941A0(pool, &rd);
+            rcbgSceneTrxLoad(pool, &rd);
             break;
         case 8:
             o = rcbgTrxTexNew();
@@ -297,11 +297,11 @@ void rcbgLoadBin(YnChunk *c) {
         case 12:
             return;
         default:
-            func_0018F5E8(D_0056D850, D_0056D840, 0x1F1);
-            func_0018F5E8(D_0056D868);
+            rcPrint(D_0056D850, D_0056D840, 0x1F1);
+            rcPrint(D_0056D868);
             break;
         }
-        func_0019D6C8(&rd);
+        rcdtParseFini(&rd);
         c = (YnChunk *)((u8 *)c + size);
     }
 }

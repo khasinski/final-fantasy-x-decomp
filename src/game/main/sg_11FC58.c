@@ -56,7 +56,7 @@ int Sg_GetTkAntiXYB(int *a, int *b, int *c)
     }
 }
 
-u16 func_0011FD70(u16 c)
+u16 Sg_SjisToJis(u16 c)
 {
     int hi = c >> 8;
     int lo = c & 0xFF;
@@ -81,7 +81,7 @@ u16 func_0011FD70(u16 c)
     return 0;
 }
 
-void func_0011FE00(s32 a0, s32 a1)
+void Sg_SjisToEucStr(s32 a0, s32 a1)
 {
     u8 *d = (u8 *)a1;
     u8 *s = (u8 *)a0;
@@ -97,7 +97,7 @@ void func_0011FE00(s32 a0, s32 a1)
             } else {
                 u16 c = s[1] | (b << 8);
                 s += 2;
-                c = func_0011FD70(c) + 0x8080;
+                c = Sg_SjisToJis(c) + 0x8080;
                 *d++ = c >> 8;
                 *d = c;
             }
@@ -111,14 +111,14 @@ void func_0011FE00(s32 a0, s32 a1)
 
 void func_0011FEC8(s32 a, s32 b)
 {
-    func_0011FE00(a, b);
+    Sg_SjisToEucStr(a, b);
 }
 
 extern char D_00569F18[];
 extern char D_00569F70[];
 extern char D_00569FA0[];
 extern void *D_003080FC;
-char *func_0011A330(u32 a);
+char *Sg_GetFuncName(u32 a);
 void Ch_FunctionHistoryDump(void);
 
 void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
@@ -137,13 +137,13 @@ void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
         t7 = rp;
         __asm__ volatile("sw $31, 0(%0)" : : "r"(t7) : "memory");
     }
-    s_pc = (int)func_0011A330(pc);
+    s_pc = (int)Sg_GetFuncName(pc);
     if (D_003080FC != 0) {
-        s_cur = (const char *)func_0011A330((int)D_003080FC);
+        s_cur = (const char *)Sg_GetFuncName((int)D_003080FC);
     } else {
         s_cur = D_00569DE8;
     }
-    s_ra = (int)func_0011A330((int)ra);
+    s_ra = (int)Sg_GetFuncName((int)ra);
     func_002F0008(buf1, D_00569F18, s_ra, msg, file, line, s_pc, pc, s_cur, D_003080FC, expr != 0 ? expr : D_00569DE8);
     func_0011FEC8((s32)buf1, (s32)buf2);
     if (flag != 0) {
@@ -156,7 +156,7 @@ void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
     }
 }
 
-void func_00120080(int a, int b, int c, int d, char *fmt, int f, ...)
+void Sg_AssertMsg(int a, int b, int c, int d, char *fmt, int f, ...)
 {
     char buf[0x400];
     va_list ap;
@@ -167,7 +167,7 @@ void func_00120080(int a, int b, int c, int d, char *fmt, int f, ...)
     Sg_Assert(a, b, c, d, buf, f);
 }
 
-void func_00120108(char *fmt, ...)
+void DebugPrintf(char *fmt, ...)
 {
     char buf[0x400];
     va_list ap;
@@ -187,6 +187,6 @@ void func_00120150(char *fmt, ...)
     va_start(ap, fmt);
     func_002F46B0(buf, fmt, ap);
     va_end(ap);
-    func_0011FE00((s32)buf, (s32)out); /* DEBT(TYPE): q0.h declares two ints */
+    Sg_SjisToEucStr((s32)buf, (s32)out); /* DEBT(TYPE): q0.h declares two ints */
     func_002EF240(out);
 }

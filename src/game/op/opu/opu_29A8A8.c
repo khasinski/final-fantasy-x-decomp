@@ -363,8 +363,8 @@ do_tgt:
                         if (i != 0) {
                             float pos[4];
                             Ch_OptposGet((Chr *)i, 0, pos);
-                            func_002B5978(&D_0054B7C0.x, pos, 1.0f);
-                            DBG.b45 = ((u16 (*)(int))func_0029B680)(DBG.b3E);
+                            op_xyz_scale(&D_0054B7C0.x, pos, 1.0f);
+                            DBG.b45 = ((u16 (*)(int))opus_chr_draw_index_nth)(DBG.b3E);
                         }
                         angle = D_0054B7C0.y;
                         angle -= D_0054B780.y;
@@ -470,7 +470,7 @@ found:
     return owu_chr_hd[base + i];
 }
 
-u16 func_0029B680(void) {
+u16 opus_chr_draw_index_nth(void) {
     Chr *key = opd_target_handle_by_index();
     int i;
 
@@ -550,8 +550,8 @@ int func_0029B830(int a) {
 }
 
 void op_et_prayeff_send_read_through(int key) {
-    func_00120108(D_005753B0);
-    func_00298230(key, 0x1000);
+    DebugPrintf(D_005753B0);
+    op_et_eff_send_signal(key, 0x1000);
 }
 
 /* DEBT(CAST): the void call signature prevents sibling calls in this wrapper. */
@@ -588,12 +588,12 @@ u16 *opu_unit_max(ScriptThread *th, u16 *pc) {
     return pc;
 }
 
-u16 *func_0029B9B0(ScriptThread *th, u16 *pc) {
+u16 *opu_jump(ScriptThread *th, u16 *pc) {
     return opusJumpAt(pc, 1);
 }
 
 extern u8 D_00703FFA;
-int func_002B3D68(int a);
+int op_irandom_p(int a);
 int MsEffectGetLastMagicNum(void);
 int func_001B8548(int id);
 int func_001730F0(void);
@@ -610,7 +610,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
 
     switch (th->flags & 0xF000) {
     case 0x0000:
-        if ((s16)pc[1] <= func_002B3D68(0x100)) {
+        if ((s16)pc[1] <= op_irandom_p(0x100)) {
             pc += 3;
         } else {
             ofs = (s16)pc[2];
@@ -742,7 +742,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0xB000:
-        func_00109590(owu_chr_hd[sub->characterId], th->result.values[0]);
+        Ch_GetVel(owu_chr_hd[sub->characterId], th->result.values[0]);
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                          "vmul.xyz $vf31, $vf31, $vf31\n"
                          "vaddy.x  $vf31, $vf31, $vf31y\n"
@@ -977,11 +977,11 @@ u16 *opu_call(ScriptThread *th, u16 *pc) {
     return opusJumpAt(pc, 1);
 }
 
-u16 *func_0029C360(ScriptThread *th, u16 *pc) {
+u16 *opu_ret(ScriptThread *th, u16 *pc) {
     return th->sub->returnPc[th->taskIndex];
 }
 
-u16 *func_0029C378(ScriptThread *th, u16 *pc) {
+u16 *opu_no(ScriptThread *th, u16 *pc) {
     th->sub->serial = pc[1];
     return pc + 2;
 }
@@ -994,7 +994,7 @@ u16 *opu_et_no(ScriptThread *th, u16 *pc) {
     return pc + 2;
 }
 
-u16 *func_0029C3C8(ScriptThread *th, u16 *pc) {
+u16 *opu_nop(ScriptThread *th, u16 *pc) {
     return pc + 1;
 }
 
@@ -1027,7 +1027,7 @@ u16 *opu_sloop(ScriptThread *th, u16 *pc) {
         }
         break;
     case 0x400:
-        r = func_002B3D68((s16)pc[2]);
+        r = op_irandom_p((s16)pc[2]);
         pc += 3;
         sub->control.loopcnt[idx] = arg + r;
         break;
@@ -1063,7 +1063,7 @@ u16 *opu_jloop(ScriptThread *th, u16 *pc) {
     return pc + 2;
 }
 
-Chr *func_0013B150(int id);
+Chr *AtelGetCharHandleFromBindPC2(int id);
 Chr *opd_target_handle_by_index();
 
 u16 *opu_en_lock(ScriptThread *th, u16 *pc)
@@ -1091,7 +1091,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
             v = (u8)pc[1];
             sub->characterId = v;
         } else {
-            func_00120108(D_005753E0);
+            DebugPrintf(D_005753E0);
         }
         pc += 2;
         break;
@@ -1111,7 +1111,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
     case 2:
         if (th->inBattle == 0) {
             u16 cid = pc[1];
-            owu_chr_hd[cid] = func_0013B150(cid);
+            owu_chr_hd[cid] = AtelGetCharHandleFromBindPC2(cid);
         }
         pc += 2;
         break;
@@ -1125,7 +1125,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
             __asm__("" : "+r"(re)); /* DEBT(ORDER): finish the character-number lookup before loading the index. */
             sub->characterId = re->characterIndex;
         } else {
-            func_00120108(D_00575408, id);
+            DebugPrintf(D_00575408, id);
         }
         pc += 2;
         break;
@@ -1157,7 +1157,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
                 __asm__("" : "+r"(re)); /* DEBT(ORDER): finish the handle lookup before loading the index. */
                 sub->characterId = re->characterIndex;
             } else {
-                func_00120108(D_00575438);
+                DebugPrintf(D_00575438);
             }
             pc += 2;
         }
@@ -1299,11 +1299,11 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
     s1 = (s16)pc[1];
     switch (sw) {
     case 0:
-        func_002B5978(th->result.values[0], sub->pos, 1.0f);
+        op_xyz_scale(th->result.values[0], sub->pos, 1.0f);
         if (s1 == 0) {
-            func_002B5978(th->result.values[1], sub->params[0].xyz, 0.0625f);
+            op_xyz_scale(th->result.values[1], sub->params[0].xyz, 0.0625f);
         } else {
-            func_002B5978(th->result.values[1], opus_no_get(&th->pool, sub, s1)->pos, 1.0f);
+            op_xyz_scale(th->result.values[1], opus_no_get(&th->pool, sub, s1)->pos, 1.0f);
         }
         MsCameraSetRect(cam, 1, th->result.values[0]);
         MsCameraSetRect(cam, 0, th->result.values[1]);
@@ -1334,11 +1334,11 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         break;
     case 4:
         MsCameraGetPosNow(1, sub->pos);
-        func_002B5978(sub->params[1].xyz, sub->pos, 16.0f);
+        op_xyz_scale(sub->params[1].xyz, sub->pos, 16.0f);
         break;
     case 5:
         MsCameraGetPosNow(0, sub->pos);
-        func_002B5978(sub->params[1].xyz, sub->pos, 16.0f);
+        op_xyz_scale(sub->params[1].xyz, sub->pos, 16.0f);
         break;
     case 6: {
         float d = (s16)pc[1];
@@ -1352,11 +1352,11 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         break;
     }
     case 7:
-        func_002B5978(th->result.values[0], sub->pos, 1.0f);
+        op_xyz_scale(th->result.values[0], sub->pos, 1.0f);
         if (s1 == 0) {
-            func_002B5978(th->result.values[1], sub->params[0].xyz, 0.0625f);
+            op_xyz_scale(th->result.values[1], sub->params[0].xyz, 0.0625f);
         } else {
-            func_002B5978(th->result.values[1], opus_no_get(&th->pool, sub, s1)->pos, 1.0f);
+            op_xyz_scale(th->result.values[1], opus_no_get(&th->pool, sub, s1)->pos, 1.0f);
         }
         MsEffectCameraSet(th->result.values[1], th->result.values[0], sub->params[0].w + 1024.0f, sub->params[1].w * 3.141592f * 0.00048828125f);
         break;
@@ -1488,10 +1488,10 @@ u16 *opu_damage(ScriptThread *th, u16 *pc)
     e = &owu_eff_status[sub->effectIndex];
     if (th->flags & 0x800) {
         mode = 2;
-        func_00120108(D_005754D8, e->key, sub->characterId);
+        DebugPrintf(D_005754D8, e->key, sub->characterId);
     } else {
         mode = 0;
-        func_00120108(D_00575510, e->key, sub->characterId);
+        DebugPrintf(D_00575510, e->key, sub->characterId);
     }
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
@@ -1537,7 +1537,7 @@ u16 *opu_damage_motion(ScriptThread *th, u16 *pc)
     return pc + 1;
 }
 
-u16 *func_0029D3A8(ScriptThread *th, u16 *pc)
+u16 *opu_dbg(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -1556,7 +1556,7 @@ u16 *func_0029D3A8(ScriptThread *th, u16 *pc)
         D_0054B7C0.z = sub->pos[2];
         break;
     case 3:
-        func_0029D9C0(th, sub, opusJumpAt(pc, 2));
+        opu_dbg_draw_sprite(th, sub, opusJumpAt(pc, 2));
         pc += 3;
         break;
     case 4:
@@ -1567,7 +1567,7 @@ u16 *func_0029D3A8(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_0029D478(ScriptThread *th, u16 *pc)
+u16 *ope_dbg_draw(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     s16 n = pc[1];
@@ -1591,7 +1591,7 @@ u16 *opu_fin_type(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         sub->updateSelector = 0;
-        func_002B5978(sub->params[1].xyz, sub->pos, 16.0f);
+        op_xyz_scale(sub->params[1].xyz, sub->pos, 16.0f);
         pc += 2;
         break;
     }
@@ -1599,13 +1599,13 @@ u16 *opu_fin_type(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_0029D580(ScriptThread *th, u16 *pc) {
+u16 *opu_death(ScriptThread *th, u16 *pc) {
     ScriptSub *sub;
 
     func_002967E8(th, pc);
     sub = th->sub;
     if (((s16)th->flags & 0xF000) == 0) {
-        if (func_001B84B8(sub->characterId) == 0) {
+        if (MsGetDeathLevel(sub->characterId) == 0) {
             th->yieldTicks = 1;
         } else {
             pc += 1;
@@ -1761,7 +1761,7 @@ typedef struct {
     u_long128 restoreTex1;
 } OpSpritePacket;
 
-void func_0029D9C0(ScriptThread *th, ScriptSub *sub, u16 *target)
+void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target)
 {
     OpSpritePacket *pkt = (OpSpritePacket *)th;
 
@@ -1798,7 +1798,7 @@ void func_0029D9C0(ScriptThread *th, ScriptSub *sub, u16 *target)
 
 void MsGetMapCenter(float *out);
 int op_point_get_line_circle(float *out1, float *out2, float cx, float cz, float r, float x0, float z0, float x1, float z1);
-void func_002B3120(u32 color, u8 a, u8 b);
+void op_flash_path3_forced(u32 color, u8 a, u8 b);
 
 void opus_camera_limit(OpusPool *pool) {
     float v0[4];
@@ -1822,7 +1822,7 @@ void opus_camera_limit(OpusPool *pool) {
             MsCameraSetRect(cam, 1, v3);
             MsCameraSetScrDpt(cam, dpt - d);
             if (D_007649A0 != 0 && D_2008250.b0B != 0) {
-                func_002B3120(0x80800000, 0x48, 0);
+                op_flash_path3_forced(0x80800000, 0x48, 0);
             }
         }
     }

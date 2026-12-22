@@ -117,7 +117,7 @@ int MsMergeDamage(int a, int b) {
     return n;
 }
 
-int func_001BB7F8(int a, int b, int *outA, int *outB, int *outC) {
+int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC) {
     u8 id = a;
     int n = 0;
     int z = 0;
@@ -436,7 +436,7 @@ void MsResetAutoStatus(BtlChr *c) {
     c->params.statusFlags2 = v;
 }
 
-void func_001BC158(BtlChr *p) {
+void MsClearAutoStatus(BtlChr *p) {
     int i;
     p->params.savedStatusFlags = 0;
     for (i = 0; i < 13; i++) {

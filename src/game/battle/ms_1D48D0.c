@@ -162,7 +162,7 @@ int MsActionRequestSet(int a) {
     return -1;
 }
 
-int func_001B81E8(int id, int mask);
+int MsSetChrTarget(int id, int mask);
 void *MsGetReelEntry(u32 i);
 
 int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
@@ -194,7 +194,7 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
                 }
                 sub->targets = valid_mask;
                 if (valid_mask != 0) {
-                    func_001B81E8(id, valid_mask);
+                    MsSetChrTarget(id, valid_mask);
                     res = 0;
                     D_00662CBC = d;
                     D_00662CC8.actionCount++;

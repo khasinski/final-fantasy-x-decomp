@@ -27,7 +27,7 @@ void rcbgTrxDraw(W3Item *item)
     }
 }
 
-R2Qw *func_0019A1F8(W3Img *img, R2Qw *p)
+R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p)
 {
     p->tag.qwc = 5;
     p->tag.id = 0x1000;
@@ -121,7 +121,7 @@ W3ImgPair *rcbgTrxTexNew(void) {
 
 void rcbgTrxTexDelete(W3ImgPair *p) {
     rcbgTrxTexFini(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcbgTrxTexInit(W3ImgPair *o) {

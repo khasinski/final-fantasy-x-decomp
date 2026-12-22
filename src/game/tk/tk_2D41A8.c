@@ -20,10 +20,10 @@ void func_002D41D8(void) {
 void func_002D41E0(void) {
 }
 
-void func_002D41E8(int v) {
+void TkRestartSyncH(int v) {
 }
 
-void func_002D41F0(int v) {
+void TkFlushSyncH(int v) {
 }
 
 s32 TkGetSyncH(s32 i) {
@@ -45,13 +45,13 @@ float CItan(float x) {
     return func_002E8AB0(x);
 }
 
-float func_002D4278(float x, float y, float z) {
+float TkMtSquareAdd(float x, float y, float z) {
     return x * x + y * y + z * z;
 }
 
 float sqrtf(float);
 
-float func_002D4290(float v)
+float TkMtSquareRoot(float v)
 {
     return sqrtf(v);
 }
@@ -302,7 +302,7 @@ void Math_UnitMatrix(float (*m)[4])
     }
 }
 
-void func_002D4A68(float (*m)[4])
+void Math_TransposeMatrix(float (*m)[4])
 {
     float t[4][4];
     int i;
@@ -320,7 +320,7 @@ void func_002D4A68(float (*m)[4])
     }
 }
 
-void func_002D4B10(float (*m)[4], int angle)
+void Math_RotZMatrix(float (*m)[4], int angle)
 {
     float a = angle;
     float s = func_002E89C0(a);
@@ -331,10 +331,10 @@ void func_002D4B10(float (*m)[4], int angle)
     m[0][1] = -s;
     m[1][0] = s;
     m[1][1] = c;
-    func_002D4A68(m);
+    Math_TransposeMatrix(m);
 }
 
-void func_002D4B80(float (*m)[4], int angle)
+void Math_RotYMatrix(float (*m)[4], int angle)
 {
     float a = angle;
     float s = func_002E89C0(a);
@@ -345,10 +345,10 @@ void func_002D4B80(float (*m)[4], int angle)
     m[2][0] = -s;
     m[0][2] = s;
     m[2][2] = c;
-    func_002D4A68(m);
+    Math_TransposeMatrix(m);
 }
 
-void func_002D4BF0(float (*m)[4], int angle)
+void Math_RotXMatrix(float (*m)[4], int angle)
 {
     float a = angle;
     float s = func_002E89C0(a);
@@ -359,7 +359,7 @@ void func_002D4BF0(float (*m)[4], int angle)
     m[1][2] = -s;
     m[2][1] = s;
     m[2][2] = c;
-    func_002D4A68(m);
+    Math_TransposeMatrix(m);
 }
 
 void func_002D4C60(void *unused, float *m, Vec4 *v)
@@ -739,7 +739,7 @@ float TkDegtoRad(float angle)
 }
 
 /* DEBT(NAME): quaternion-to-matrix shape; the fourth component reads q[2] again in the target */
-void func_002D56E8(float m[4][4], float *q)
+void Math_QuaternionToMatrix(float m[4][4], float *q)
 {
     float w = q[0];
     float x = q[1];
@@ -774,7 +774,7 @@ void func_002D56E8(float m[4][4], float *q)
 float acosf(float);
 float func_002E89C0(float);
 
-void func_002D5798(float *out, float *q0, float *q1, float t)
+void Math_QuaternionSlerp(float *out, float *q0, float *q1, float t)
 {
     float n0[4];
     float n1[4];

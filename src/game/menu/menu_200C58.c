@@ -17,7 +17,7 @@ extern s16 D_00324228, D_0032422A, D_0032422C, D_0032422E;
 extern s32 D_0032420C, D_00324210, D_003242E4, D_003242E8;
 extern char D_005700A0[], D_005700A8[];
 
-void *func_00200C58(void *list, int a, int b, int c)
+void *TOMenuDrawChrStatusPlate(void *list, int a, int b, int c)
 {
     char buf[0x20];
     int w = D_00324208;
@@ -28,14 +28,14 @@ void *func_00200C58(void *list, int a, int b, int c)
         TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, MenuPlayer_DamageClass(a));
         TOMkpShapeXY(0x21, b + D_00324218, c + D_0032421A);
         func_002F0008(buf, D_005700A0, TkMenuGetHP(a), TkMenuGetMaxHP(a));
-        func_001F64F8(buf, b + D_0032421C, c + D_0032421E, 0x25);
+        TOMkpFont3d80StringColour(buf, b + D_0032421C, c + D_0032421E, 0x25);
         TOMkpShapeXY(0x22, b + D_00324220, c + D_00324222);
         func_002F0008(buf, D_005700A8, TkMenuGetMP(a), TkMenuGetMaxMP(a));
-        func_001F64F8(buf, b + D_00324224, c + D_00324226, 0x25);
+        TOMkpFont3d80StringColour(buf, b + D_00324224, c + D_00324226, 0x25);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
         TOMkpShapeXY(0x107, b + D_00324228 + 0x68, c + D_0032422A);
         TOMkpValueFontMClutRight(func_00242468(a), b + D_00324228 + D_0032422C, c + D_0032422A + D_0032422E, 0);
-        func_001F63B8(MsGetNextAP(a) - func_001BE5C0(a), b + D_00324228 + 0x8B, c + D_0032422A - 0xD, 0x25);
+        TOMkpValueFont3d80(MsGetNextAP(a) - func_001BE5C0(a), b + D_00324228 + 0x8B, c + D_0032422A - 0xD, 0x25);
     } else {
         TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, w, D_0032420C, D_00324210);
         TOMkpShapeXY(0xE9, b + D_00324218, c + D_0032421A);
@@ -46,7 +46,7 @@ void *func_00200C58(void *list, int a, int b, int c)
     return g_TOPktCursor;
 }
 
-void *func_00200F98(void *list, int a, int b, int c)
+void *TOMenuDrawChrSmallPlate(void *list, int a, int b, int c)
 {
     char buf[0x20];
     int w = D_00324208;
@@ -57,10 +57,10 @@ void *func_00200F98(void *list, int a, int b, int c)
         TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, MenuPlayer_DamageClass(a));
         TOMkpShapeXY(0x21, b + D_00324218, c + D_0032421A);
         func_002F0008(buf, D_005700A0, TkMenuGetHP(a), TkMenuGetMaxHP(a));
-        func_001F64F8(buf, b + D_0032421C, c + D_0032421E, 0x25);
+        TOMkpFont3d80StringColour(buf, b + D_0032421C, c + D_0032421E, 0x25);
         TOMkpShapeXY(0x22, b + D_00324220, c + D_00324222);
         func_002F0008(buf, D_005700A8, TkMenuGetMP(a), TkMenuGetMaxMP(a));
-        func_001F64F8(buf, b + D_00324224, c + D_00324226, 0x25);
+        TOMkpFont3d80StringColour(buf, b + D_00324224, c + D_00324226, 0x25);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
     } else {
         TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, w, D_0032420C, D_00324210);
@@ -71,17 +71,17 @@ void *func_00200F98(void *list, int a, int b, int c)
     return g_TOPktCursor;
 }
 
-void *func_00201210(void *list, int a, int b, int c)
+void *TOMenuDrawChrHpMpPlateStd(void *list, int a, int b, int c)
 {
-    return func_00201250(list, a, b, c, 0);
+    return TOMenuDrawChrHpMpPlate(list, a, b, c, 0);
 }
 
-void *func_00201230(void *list, int a, int b, int c)
+void *TOMenuDrawChrNamePlateStd(void *list, int a, int b, int c)
 {
-    return func_00201410(list, a, b, c, 1);
+    return TOMenuDrawChrNamePlate(list, a, b, c, 1);
 }
 
-void *func_00201250(void *list, int a, int b, int c, int d)
+void *TOMenuDrawChrHpMpPlate(void *list, int a, int b, int c, int d)
 {
     char buf[0x20];
 
@@ -90,15 +90,15 @@ void *func_00201250(void *list, int a, int b, int c, int d)
     TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, d);
     TOMkpShapeXY(0xE9, b + D_00324218, c + D_0032421A);
     func_002F0008(buf, D_005700A0, TkMenuGetHP(a), TkMenuGetMaxHP(a));
-    func_001F64F8(buf, b + D_0032421C, c + D_0032421E, 0x25);
+    TOMkpFont3d80StringColour(buf, b + D_0032421C, c + D_0032421E, 0x25);
     TOMkpShapeXY(0xEA, b + D_00324220, c + D_00324222);
     func_002F0008(buf, D_005700A8, TkMenuGetMP(a), TkMenuGetMaxMP(a));
-    func_001F64F8(buf, b + D_00324224, c + D_00324226, 0x25);
+    TOMkpFont3d80StringColour(buf, b + D_00324224, c + D_00324226, 0x25);
     TOMkpShapeXYWHC2(0xE7, b, c, 0x200, 0, 0x80808080, 0x80808080);
     return g_TOPktCursor;
 }
 
-void *func_00201410(void *list, int a, int b, int c, int d)
+void *TOMenuDrawChrNamePlate(void *list, int a, int b, int c, int d)
 {
     char buf[0x20];
 
@@ -109,7 +109,7 @@ void *func_00201410(void *list, int a, int b, int c, int d)
     return g_TOPktCursor;
 }
 
-void func_002014E0(int a, int b, int c)
+void TOMenuDrawStatusPlayerPlate(int a, int b, int c)
 {
     char buf[0x20];
     int w = D_00324208;
@@ -119,13 +119,13 @@ void func_002014E0(int a, int b, int c)
     TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, MenuPlayer_DamageClass(a));
     TOMkpShapeXY(0x21, b + D_00324218, c + D_0032421A);
     func_002F0008(buf, D_005700A0, TkMenuGetHP(a), TkMenuGetMaxHP(a));
-    func_001F64F8(buf, b + D_0032421C, c + D_0032421E, 0x25);
+    TOMkpFont3d80StringColour(buf, b + D_0032421C, c + D_0032421E, 0x25);
     TOMkpShapeXY(0x22, b + D_00324220, c + D_00324222);
     func_002F0008(buf, D_005700A8, TkMenuGetMP(a), TkMenuGetMaxMP(a));
-    func_001F64F8(buf, b + D_00324224, c + D_00324226, 0x25);
+    TOMkpFont3d80StringColour(buf, b + D_00324224, c + D_00324226, 0x25);
     TOMakePktBoxXYWHRGBA(0, c + 0x21, 0x200, 3, 0, 0, 0, 0x80);
     TOMkpShapeXY(0x107, b + D_00324228 + 0x68, c + D_0032422A);
     TOMkpValueFontMClutRight(func_00242468(a), b + D_00324228 + D_0032422C, c + D_0032422A + D_0032422E, 0);
-    func_001F63B8(MsGetNextAP(a) - func_001BE5C0(a), b + D_00324228 + 0x8B, c + D_0032422A - 0xD, 0x25);
+    TOMkpValueFont3d80(MsGetNextAP(a) - func_001BE5C0(a), b + D_00324228 + 0x8B, c + D_0032422A - 0xD, 0x25);
     TOMenuDrawKickTmp();
 }

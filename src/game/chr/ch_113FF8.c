@@ -397,13 +397,13 @@ s8 Ch_ClothGetParaEdit(void)
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void func_00114B50(float v)
+void Ch_ClothSetY(float v)
 {
     D_0057F648 = v;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
-void func_00114B60(float v)
+void Ch_ClothSetXZ(float v)
 {
     D_0057F64C = v;
 }

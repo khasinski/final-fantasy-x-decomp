@@ -28,8 +28,8 @@ void rcbgPSimAddGravity(R2ObjA8 *sim, float *gravity);
 void rcbgPSimAddWind(R2ObjA8 *sim, const Vec4 *direction, const Vec4 *variation, float windInterval);
 void rcbgPSimProc(R2ObjA8 *sim);
 void func_00198730(R2ObjA8 *sim);
-void func_00198820(R2ObjA8 *sim, int count);
-void func_00198828(R2ObjA8 *sim);
+void rcbgPSimSetInitCnt(R2ObjA8 *sim, int count);
+void rcbgPSimSetReady(R2ObjA8 *sim);
 OpMdDrawReq *func_00198860(R2ObjA8 *sim);
 
 #endif

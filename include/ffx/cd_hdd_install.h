@@ -67,8 +67,8 @@ extern void *D_0030BDD0[2]; /* Actor work buffers. */
 extern void *D_0030BDD8[2]; /* Loaded event files. */
 void yiSetPreBgPage(int a);
 void yiSetIDPage(int a);
-void func_00159CE8(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaTaskGroup *group);
-void func_00158D60(void);
+void MovieStartFromMemory(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaTaskGroup *group);
+void MovieStopAndRelease(void);
 void TkSetEventJumpMapNo(int a, int b);
 int TkGetNowEventJumpMapNo(void);
 
@@ -82,12 +82,12 @@ extern char D_0058F950[];
 EvGameState *AtelGetCtrlWork(int i); /* same as q1.h */
 void Vibrate_UpdateVolume(void);
 void TkGetVibrateVolume(int *a, int *b);
-void func_0014D8C8(void);
-void func_0014D9F8(int i);
-void func_0014D718(u8 *src, u8 *dst);
+void AtelApplyPendingPage(void);
+void AtelFreeActorBuffer(int i);
+void Atel_NameFromLang1(u8 *src, u8 *dst);
 void Atel_CheckPause(void);
 void AtelExecSoftWareReset(void);
-void func_0014E5E0(int a);
+void AtelExecVibrate(int a);
 void AtelExec(void);
 void AtelUpdateBattleStatus(void);
 void Atel_StepSprites(void);
@@ -105,7 +105,7 @@ void Ch_OptposGet(Chr *chr, int index, void *dst);
 s32 Ch_MotionSetLow2(Chr *chr, int a, int b, int c, int d, int e);
 s32 Chr_PlayMotionInclEnd(Chr *chr, int a, int b, int c, int d, int e);
 s32 Chr_PlayMotionMarks(Chr *chr, int a, int b, int c, int d, int e);
-void func_00108178(Chr *chr, float angle, float v);
+void Ch_SetRotX(Chr *chr, float angle, float v);
 int Ch_DataReadSync(int h);
 
 /* ---- c_153730: effect handles of the script effect opcodes ---- */
@@ -115,11 +115,11 @@ extern int D_0058FE30[3]; /* kind 2 */
 extern int D_0058FE40[3]; /* kind 3 */
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 int MsCameraFree(int h);
-int func_00145628(Actor *a);
+int AtelGetActorId(Actor *a);
 void Cam_GetPos(u32 id, int which, float *x, float *y, float *z);
 void Cam_GetRefPos(u32 id, int which, float *x, float *y, float *z);
 void Ch_NeckSetRot(Chr *chr, float a, float b); /* same as r3.h */
-void func_001A6E90(int h, int which, float x, float y, float z);
+void Cam_SetPolar(int h, int which, float x, float y, float z);
 void Cam_AddPolar(int h, int which, float x, float y, float z);
 void MsCameraSetAimPolar(int h, int which, float a, float b, float c, float d, float e, float f);
 void MsCameraSetAimPolar2(int h, int which, int mode, float a, float b, float c, float d, float e, float f);
@@ -139,7 +139,7 @@ void func_001A9860(int id, int which, float a, float b, float c, float d);
 void MsCameraSetDirVector(int id, int k, float a, float b, float c);
 
 /* ---- c_1558A0 ---- */
-void func_001A6E10(int h, int which, int v);
+void MsCameraSetFadeSkipMask(int h, int which, int v);
 void MsCameraSetFocusList(int id, int which, int flags, ScriptSpline *obj, float r);
 void MsCameraSetTargetPolar(int id, int which, int flags, ScriptSpline *obj, float y, float x, float z);
 void MsCameraSetBtl(int h, int which, int id, int a, int b, int c, float x, float y, float z, float w);
@@ -156,10 +156,10 @@ int MsScreenMoveCheck(int h, int which);
 int MsCameraCheckShake(int h, int which);
 void chr_texanim_init(void);
 void MsCameraSetSpline(int h, int which, ScriptSpline *var, float x, float y, int n);
-void func_00171648(int on);
+void sa_task_start(int on);
 int sceCdInitEeCB(int id, void *buf, int size);
 extern u8 D_0058FE70[0x2000];
-void func_0015B808(int a);
+void MovieCdCallback(int a);
 void CdEnvInit(int a);
 void MsEnvInit(void);
 void MsCameraShake(int h, int a, int b, int c, float f, int d, int e, int g);

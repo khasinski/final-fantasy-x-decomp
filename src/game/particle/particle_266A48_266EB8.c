@@ -10,7 +10,7 @@
 
 /* DEBT(ORDER): cache the count before link writes and increment it between them.
    This translation unit preserves that order with both instruction schedulers disabled. */
-void func_00266EB8(ObjTable *tbl, ListNode *node, ListCallback cb, void *context)
+void pppCallbackListAdd(ObjTable *tbl, ListNode *node, ListCallback cb, void *context)
 {
     ListNode *tail = tbl->next;
     int count = tbl->u.head.count;

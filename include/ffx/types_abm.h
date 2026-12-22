@@ -285,7 +285,7 @@ typedef struct AbmCallbacks {
 } AbmCallbacks;
 
 typedef struct GlobalWork {
-    s16 markerCount;          /* entries starting at offset 8, drawn by func_0025C350 */
+    s16 markerCount;          /* entries starting at offset 8, drawn by AbmapDrawMap */
     s16 count;
     s16 count2;
     s16 backgroundIndex;

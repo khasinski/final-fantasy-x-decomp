@@ -106,7 +106,7 @@ void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 #include "vu0.h"
 extern void op_rot_m_z(void *, void *, float);
 
-void func_00277188(Particle *p, PtEmitterB *k, T6_PSysB *s)
+void pppShapeCameraDisPosInitParticle(Particle *p, PtEmitterB *k, T6_PSysB *s)
 {
     p->time = 0;
     p->frame = 0;
@@ -148,7 +148,7 @@ void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt 
     sceVu0InversMatrix(mat, D_006A3970);
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
-        func_00277188(p, k, s);
+        pppShapeCameraDisPosInitParticle(p, k, s);
         VU0_COPY_VEC_VF31(&p->position.x, &mat[3][0]);
         KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
         s->next++;
@@ -278,7 +278,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
                 }
             }
             shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = func_002CD590(shape, &shapeWork.draw);
+            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }

@@ -6,10 +6,10 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/oef2.h"
 
-void *func_002CEF98(u8 *resource, int index);
+void *op_shape_entry_link(u8 *resource, int index);
 
 extern char D_00575C50[];
-void func_00120108(char *fmt, ...);
+void DebugPrintf(char *fmt, ...);
 void func_002EA328(s32 status) __attribute__((noreturn));
 
 void op_oef2_set(void *a, void *b)
@@ -23,7 +23,7 @@ void op_oef2_set(void *a, void *b)
     Oef2Clut *e3;
 
     if (((u32)src & 0xF) != 0) {
-        func_00120108(D_00575C50);
+        DebugPrintf(D_00575C50);
         func_002EA328(1);
     }
     if (src->cnt[0] != 0) {
@@ -184,7 +184,7 @@ void *op_oef2_a_get(Oef2Hdr *base, int b, int c)
     }
 }
 
-u8 *func_002B4A58(Oef2Hdr *base, int kind)
+u8 *op_oef2_category_a_get(Oef2Hdr *base, int kind)
 {
     int i;
 
@@ -289,13 +289,13 @@ void func_002B4BA8(Oef2Hdr *base, int a1, int a2, int a3, int a4)
             for (j = 0; j < p->resourceCount; j++) {
                 q = op_oef2_entry_link((void *)p, j);
                 if (q != 0) {
-                    func_002B6EC8(q, a1, a2, a3, a4);
+                    op_md_tex0_remap(q, a1, a2, a3, a4);
                 }
             }
             for (j = 0; j < p->animationCount; j++) {
-                q = func_002CEF98((u8 *)p, j);
+                q = op_shape_entry_link((u8 *)p, j);
                 if (q != 0) {
-                    func_002CEEE0(q, a1, a2, a3, a4);
+                    op_shape_tex0_remap(q, a1, a2, a3, a4);
                 }
             }
         }
@@ -304,9 +304,9 @@ void func_002B4BA8(Oef2Hdr *base, int a1, int a2, int a3, int a4)
         u8 *r = op_oef2_a_get(base, 4, i);
         if (r != 0) {
             if (*(s8 *)r == 0x46) {
-                func_002CEEE0(r, a1, a2, a3, a4);
+                op_shape_tex0_remap(r, a1, a2, a3, a4);
             } else {
-                func_002B6EC8(r, a1, a2, a3, a4);
+                op_md_tex0_remap(r, a1, a2, a3, a4);
             }
         }
     }

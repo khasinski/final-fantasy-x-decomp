@@ -5,22 +5,22 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-void func_00106380(Blk64 *src)
+void Ch_SysSetCameraMatrix(Blk64 *src)
 {
     D_0057E8B0 = *src;
 }
 
-void func_001063D0(Blk64 *src)
+void Ch_SysSetScreenMatrix(Blk64 *src)
 {
     D_0057E8F0 = *src;
 }
 
-Blk64 *func_00106420(void)
+Blk64 *Ch_SysGetScreenMatrixPtr(void)
 {
     return &D_0057E8F0;
 }
 
-Blk64 *func_00106430(void)
+Blk64 *Ch_SysGetCameraMatrixPtr(void)
 {
     return &D_0057E8B0;
 }

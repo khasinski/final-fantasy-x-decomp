@@ -1,6 +1,6 @@
 /* tu_148 0x190f20-0x193c80: medium; rcbgDebug (config/tu_map.tsv) */
 #define rcbgFpSaveSub _hdr_rcbgFpSaveSub
-#define func_00191A70 _hdr_func_00191A70
+#define rcbgGuideAxisMarkerUnit _hdr_rcbgGuideAxisMarkerUnit
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -12,7 +12,7 @@
 #include "ffx/rc_bg_ext.h"
 #include "ffx/menu_to_ext.h"
 #include "vu0.h"
-#undef func_00191A70
+#undef rcbgGuideAxisMarkerUnit
 #undef rcbgFpSaveSub
 
 R2AnimFrame *rcbgLayerAnimStep(R2Anim *a) {
@@ -89,12 +89,12 @@ extern char D_0056D640[];
 extern char D_0056D660[];
 extern char D_0056D688[];
 extern char D_0056D690[];
-void func_001910B8(void) {
+void rcbgFpLoadSub(void) {
     char sp[0x100];
     W3Pair *temp_2;
     W3Pair *temp_4;
 
-    func_0018F5E8(D_0056D640);
+    rcPrint(D_0056D640);
     func_002F0008(sp, D_0056D660, func_0013A278());
     temp_4 = g_pMainWork->buf10;
     if (temp_4 != 0) {
@@ -103,7 +103,7 @@ void func_001910B8(void) {
     }
     temp_2 = rcdtChunkNew();
     if (rcdtChunkLoadFromFile(temp_2, sp) != 0) {
-        func_0018F5E8(D_0056D688, sp);
+        rcPrint(D_0056D688, sp);
         rcbgDelObjects(0x20006);
         rcbgDelObjects(0x20005);
         rcbgLoadBin(temp_2->ptr);
@@ -111,7 +111,7 @@ void func_001910B8(void) {
     } else if (temp_2 != 0) {
         rcdtChunkDelete(temp_2);
     }
-    func_0018F5E8(D_0056D690);
+    rcPrint(D_0056D690);
 }
 
 typedef struct R2DbgWorkFull {
@@ -177,26 +177,26 @@ void rcReloadMapObjects(void)
     if (func_2025BF0(func_0013A278(), buf) != 0) {
         func_002F0008(sp, D_0056D6A8, buf[0], buf[1], buf[2], buf[3], buf);
         if (g_pMainWork->buf14 != 0) {
-            func_0018F5E8(D_0056D6E0, D_0056D708, D_0056D730, 0x93);
+            rcPrint(D_0056D6E0, D_0056D708, D_0056D730, 0x93);
         }
-        func_0018F5E8(D_0056D740);
+        rcPrint(D_0056D740);
         chunk = rcdtChunkNew();
         if (rcdtChunkLoadFromFile(chunk, sp) != 0) {
-            func_0018F5E8(D_0056D688, sp);
+            rcPrint(D_0056D688, sp);
             rcbgLoadBin(chunk->ptr);
             g_pMainWork->buf14 = chunk;
             rcbgGuideSetModelFromIdMap(g_pMainWork->sub, W3_CORE()->pool->items[0]);
         } else if (chunk != 0) {
             rcdtChunkDelete(chunk);
         }
-        func_0018F5E8(D_0056D760);
+        rcPrint(D_0056D760);
     }
 }
 
 extern R2DbgWorkFull *D_02000088 __asm__("0x02000088");
 #define R2_DBGWORK_FULL D_02000088
 
-void func_001912B8(void)
+void rcbgDebugDraw(void)
 {
     if (R2_DBGWORK_FULL == 0) {
         return;
@@ -258,7 +258,7 @@ void sceVu0DivVectorXYZ(void *, void *, float);
 void rcPacketRect(void *, void *, float, float, float, float);
 void rcPacketLine(void *, void *, float, float, float, float);
 void rcbgGuidePackPoints(void *, void *, int, void *, void *);
-void func_00191A70(R2Pkt *a0, void *a1);
+void rcbgGuideAxisMarkerUnit(R2Pkt *a0, void *a1);
 
 typedef struct DbgAng4 {
     u32 a[4];
@@ -365,7 +365,7 @@ void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
     if (*(s32 *)(s3 + 0x8C0) != 0) {
         Ch_ElemGetMatrix(item, *(s32 *)(s3 + 0x8C8), sp40);
         rcbgScaleMatrix100((float *)sp40);
-        func_00191A70(pkt, sp40);
+        rcbgGuideAxisMarkerUnit(pkt, sp40);
     }
 }
 
@@ -390,11 +390,11 @@ void rcbgDrawGuidePoints(R2Pkt *a0, void *a1)
     }
     Ch_OptposGetMatrix(a1, *(s32 *)(s3 + 0x8D4), 0, sp40);
     rcbgScaleMatrix100((float *)sp40);
-    func_00191A70(a0, sp40);
+    rcbgGuideAxisMarkerUnit(a0, sp40);
 }
 
 void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2);
-void func_00191A70(R2Pkt *a0, void *a1)
+void rcbgGuideAxisMarkerUnit(R2Pkt *a0, void *a1)
 {
     rcbgGuideAxisMarker(a0, a1, 1);
 }
@@ -462,10 +462,10 @@ void func_00191BF0(void *unused0, void *unused1)
 
 u32 Yn_DepthToScreen(float z);
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
-R2Qw *func_0019A1F8(W3Img *img, R2Qw *p);
+R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p);
 void func_002B2AD8(void *p, int qwc, int a, int b);
-R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
-R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
+R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
+R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
 
 typedef struct DbgPsm13 {
     u32 v[13];
@@ -789,7 +789,7 @@ u32 Yn_DepthToScreen(float z)
     return (u32)(v[2] / v[3]);
 }
 
-int func_00192508(float z)
+int rcbgGetZ(float z)
 {
     W3Core *core;
     W3Pool *pool;
@@ -1006,10 +1006,10 @@ void rcbgLayerMoveProc(W3Voice *v)
 
 u64 func_002EA358(float x);
 
-void func_00192E00(W3Voice *v, W3Pool *pool, float *rect);
-void func_00193110(W3Voice *v, W3Pool *pool, float *rect);
+void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect);
+void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect);
 
-void func_00192BC0(W3Voice *v, int mode)
+void rcbgLayerDraw(W3Voice *v, int mode)
 {
     float rect[8];
     W3Pool *pool;
@@ -1049,19 +1049,19 @@ void func_00192BC0(W3Voice *v, int mode)
         rect[5] = v->f50 - rect[7] * 0.5f;
     }
     if (mode == 0) {
-        func_00192E00(v, pool, rect);
+        rcbgLayerDrawUpload(v, pool, rect);
     } else {
         if (v->sub90.n >= 2) {
             rcbgTrxDraw(&v->sub90.img->item);
         }
         rcbgTrxDraw(&v->palette.img->item);
-        func_00193110(v, pool, rect);
+        rcbgLayerDrawResident(v, pool, rect);
     }
 }
 
 void FlushCache(int a);
 
-void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
+void rcbgLayerDrawUpload(W3Voice *v, W3Pool *pool, float *rect)
 {
     int tw;
     int th;
@@ -1092,8 +1092,8 @@ void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
     img2->bitbltbuf = 0x00012E0000000000ULL;
     tex0 = SCE_GS_SET_TEX0(0x3C00, tbw, 0x13, tw, th, 1, 0, 0x2E00, 0, 0, 0, 1);
     b2 &= 1;
-    base = func_0019A1F8(img1, pool->pktCur);
-    base = func_0019A1F8(img2, base);
+    base = rcbgTrxPacketMake(img1, pool->pktCur);
+    base = rcbgTrxPacketMake(img2, base);
     q = base + 1;
     minu = (int)rect[4];
     minv = (int)rect[5];
@@ -1142,9 +1142,9 @@ void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
         q++;
     }
     if (b2 == 0) {
-        q = func_001933D0(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackQuad(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
     } else {
-        q = func_00193728(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackGrid(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
     }
     q->d.lo = 0x8000 | ((u64)1 << 60);
     q->d.hi = 0;
@@ -1158,7 +1158,7 @@ void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
     pool->pktCur = q;
 }
 
-void func_00193110(W3Voice *v, W3Pool *pool, float *rect)
+void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect)
 {
     int tw;
     int th;
@@ -1231,9 +1231,9 @@ void func_00193110(W3Voice *v, W3Pool *pool, float *rect)
     q->d.hi = 0x47;
     q++;
     if (b2 == 0) {
-        q = func_001933D0(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackQuad(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
     } else {
-        q = func_00193728(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
+        q = rcbgLayerPackGrid(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
     }
     q = func_00192848(q);
     q->d.lo = 0x8000 | ((u64)1 << 60);
@@ -1242,11 +1242,11 @@ void func_00193110(W3Voice *v, W3Pool *pool, float *rect)
     *(u_long128 *)base = 0;
     qwc = (u32)((u8 *)q - (u8 *)base) >> 4;
     base->w[0] = qwc | 0x70000000;
-    func_002B2AD8(base, qwc, func_00192508(v->f14), 0);
+    func_002B2AD8(base, qwc, rcbgGetZ(v->f14), 0);
     pool->pktCur = q;
 }
 
-R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy)
+R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy)
 {
     float fv[4];
     int iv[4];
@@ -1359,7 +1359,7 @@ R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
     return q;
 }
 
-R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy)
+R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy)
 {
     float fv[4];
     int iv[4];

@@ -98,7 +98,7 @@ void SndSqsIopFrame(void) {
     D_0078BB70.pend = 0;
 }
 
-s32 func_002D5E10(void) {
+s32 SndSqsShoutStreamingPlayState(void) {
     D_0078BB80.pend |= SqsShoutStreamingPlayState(0);
     return D_0078BB80.cur | D_0078BB80.pend;
 }
@@ -137,7 +137,7 @@ s32 func_002D5EA8(s32 wait) {
 void func_002D5F18(void) {
 }
 
-s32 func_002D5F20(void) {
+s32 SndSqsVagStreamingPlayState(void) {
     D_0078BB90.pend |= iVoicePlayStatus(0);
     return D_0078BB90.cur | D_0078BB90.pend;
 }
@@ -154,7 +154,7 @@ void SndSetSoundMode(s32 mode) {
     D_0078BB9E = mode;
 }
 
-u8 func_002D5FE8(void) {
+u8 SndGetSoundMode(void) {
     return D_0078BB9E;
 }
 
@@ -181,7 +181,7 @@ void SndClearMusicClearQue(void) {
     }
 }
 
-void func_002D6080(s32 id, s32 val) {
+void SndPushMusicClearQue(s32 id, s32 val) {
     W10Cmd *e = &D_0078BAE0[D_0078BB68];
 
     D_0078BB68++;
@@ -189,7 +189,7 @@ void func_002D6080(s32 id, s32 val) {
     e->val = val + 2;
 }
 
-void func_002D60B0(int arg, int value)
+void SndPushSepClearQue(int arg, int value)
 {
     int index = D_0078BB68;
     W10Cmd *entry = &D_0078BAE0[index];
@@ -252,7 +252,7 @@ void SndCancelMusicClear(s32 a) {
     SndExecMusicClearQue(0, a);
 }
 
-void func_002D6270(s32 a) {
+void SndCancelSepClear(s32 a) {
     SndExecMusicClearQue(-1, a);
 }
 
@@ -314,8 +314,8 @@ s32 SsSetProjectBase(const char *a) {
     return SqsSetProjectBase(a);
 }
 
-void func_002D63D8(int a) {
-    func_00253E40(a);
+void SndSetCycleMode(int a) {
+    SqsSetCycleMode(a);
 }
 
 extern char D_00576050[];
@@ -331,7 +331,7 @@ s32 SsInitIopSound(int unused)
     SndSetSoundType(1);
     D_0078BA20 = 0;
     SsSetProjectBase(D_00576050);
-    func_00253E40(0);
+    SqsSetCycleMode(0);
     D_0078BBA3 = 0;
     D_0078BBB0[0] = 0;
     D_0078BBD0[0] = 0;
@@ -343,7 +343,7 @@ s32 SsInitIopSound(int unused)
     return r;
 }
 
-void func_002D64A0(AtelSoundRecord *v) {
+void SndEventSetFoot3dCtrlp(AtelSoundRecord *v) {
     D_0078BA4C = v;
 }
 
@@ -351,7 +351,7 @@ void SndEventSetSoundEvent(u32 *v) {
     D_0078BA50 = v;
 }
 
-s32 func_002D64C0(void) {
+s32 SndIsReadVagVoiceStatus(void) {
     return D_0078BA10;
 }
 
@@ -369,8 +369,8 @@ s32 func_002D64E0(int unused) {
 
 void SndStatusUpdate(void)
 {
-    s32 s2 = func_002D5F20();
-    s32 s0 = func_002D5E10();
+    s32 s2 = SndSqsVagStreamingPlayState();
+    s32 s0 = SndSqsShoutStreamingPlayState();
 
     D_0078BA1C |= func_002D5EA8(0);
     D_0078BA0C |= s0;
@@ -392,7 +392,7 @@ void TkSndUpdateMain(void) {
     }
 }
 
-void func_002D6630(void) {
+void TkSndUpdate(void) {
     SndExecMusicClearQue(1, 0);
     TkSndUpdateMain();
 }
@@ -400,7 +400,7 @@ void func_002D6630(void) {
 void TkSndUpdate2(void) {
     if (TkGetSoundSyncVFlag()) {
         SndExecMusicClearQue(1, 0);
-        func_002D6630();
+        TkSndUpdate();
     }
 }
 
@@ -413,12 +413,12 @@ s32 func_002D6688(s32 a) {
     if (a == cur) {
         return cur;
     }
-    func_002D3D88();
+    TkSetSoundSyncVFlag();
     TkSndUpdateMain();
     return cur;
 }
 
-s32 func_002D66D8(void) {
+s32 TkSndIsRead(void) {
     s32 x = D_0078BA1C | D_0078BA18;
     s32 y = D_0078BA14 | D_0078BA08;
     s32 r = (x | y) != 0;
@@ -427,17 +427,17 @@ s32 func_002D66D8(void) {
     return r;
 }
 
-int func_002D6730(void)
+int SndIsReadStatus(void)
 {
     return ((D_0078BA1C | D_0078BA18) | (D_0078BA14 | D_0078BA08)) != 0;
 }
 
-s32 func_002D6768(void) {
-    return func_002D6730();
+s32 SndIsReadStatus_thunk(void) {
+    return SndIsReadStatus();
 }
 
-s32 func_002D6788(void) {
-    return func_002D66D8();
+s32 TkSndIsRead_thunk(void) {
+    return TkSndIsRead();
 }
 
 s32 TkSndReportStatus(void) {
@@ -448,11 +448,11 @@ s32 TkSndIsReadVoice(void) {
     return D_0078BA08 != 0;
 }
 
-s32 func_002D67C8(void) {
+s32 TkSndIsReadShoutVoice(void) {
     return D_0078BA0C != 0;
 }
 
-s32 func_002D67D8(void) {
+s32 TkSndIsReadVagVoice(void) {
     return D_0078BA10 != 0;
 }
 

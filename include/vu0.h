@@ -505,8 +505,8 @@
         "vmaddaz.xyzw ACC, $vf29, $vf31z\n\tvmaddw.xyzw $vf27, $vf30, $vf31w\n\tsqc2 $vf27, 0x00(%0)" \
         : : "r"(dst), "r"(m), "r"(v) : "memory")
 
-/* Named block (§4 rule 5): the tail drawers that keep their state in VU0 registers across the loop (func_00289B68 in ppp_289808.c,
- * func_002908D0 in particle_28FDD8.c),
+/* Named block (§4 rule 5): the tail drawers that keep their state in VU0 registers across the loop (KeShpRibbon_Draw in ppp_289808.c,
+ * pppKeShpTail3XDraw in particle_28FDD8.c),
  * one straight-line block per operation; pointers are compiler-chosen registers.
  * vf10-13 view matrix, vf14-17 projection matrix, vf6/vf7 scaled x/y axes, vf29 current point, vf28 previous ring
  * point, vf26 next ring point, vf27 = next - previous; vf2-vf5 the matrix being built for the draw call. */
@@ -523,7 +523,7 @@
                      "sqc2 $vf28, 0x80(%0)\n\tsqc2 $vf27, 0x90(%0)\n\t" VU0_TAIL_LOAD_STATE_INSNS \
                      : : "r"(buf), "r"(m), "r"(s) : "memory")
 /* reloads the registers that do not survive a call.  Assembled under `.set noreorder` like the original blocks (see
- * VU0_SQC2_NR): in func_002908D0 a compiler `b` follows and gas must not move the last lqc2 into its delay slot. */
+ * VU0_SQC2_NR): in pppKeShpTail3XDraw a compiler `b` follows and gas must not move the last lqc2 into its delay slot. */
 #define VU0_TAIL_LOAD_STATE(buf) \
     __asm__ volatile(".set noreorder\n\t" VU0_TAIL_LOAD_STATE_INSNS "\n\t.set reorder" : : "r"(buf) : "memory")
 /* ring state: current point, previous point, segment and next point */
@@ -542,7 +542,7 @@
                      "vmaddx.xyzw $vf2, $vf3, $vf22x\n\tvmulay.xyzw ACC, $vf3, $vf22y\n\t" \
                      "vmsubx.xyzw $vf3, $vf23, $vf22x" \
                      : : "r"(sc) : "memory")
-/* vf2..vf5 = projection * vf2..vf5.  The original blocks transform all four columns although func_00289B68 never
+/* vf2..vf5 = projection * vf2..vf5.  The original blocks transform all four columns although KeShpRibbon_Draw never
  * sets vf4: that column is read uninitialised and its product stored, exactly as in the original. */
 #define VU0_TAIL_PROJECT() \
     __asm__ volatile("vmulax.xyzw ACC, $vf14, $vf2x\n\tvmadday.xyzw ACC, $vf15, $vf2y\n\t" \

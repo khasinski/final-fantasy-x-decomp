@@ -59,12 +59,12 @@ int TOCtrlPkt(void)
     }
 }
 
-void *func_001EFA88(void)
+void *TOGetPktAdrs(void)
 {
     return g_TOPktCursor;
 }
 
-void *func_001EFA98(void)
+void *TOGetFreeBuffAdrs(void)
 {
     return &D_006632D0;
 }
@@ -88,15 +88,15 @@ void TOGetScreenWH(u16 *a, u16 *b)
     *b = D_0032363A;
 }
 
-void func_001EFB08(void)
+void TOBtlInitGS(void)
 {
     GIF_AD_TAG(6);
-    func_001FB290();
+    TOGsTEXFLUSH();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    func_001FB3C0(0x3C00, 4, 0x13, 8, 9, 1, 0, 0x2EB8, 0, 0, 0, 1);
-    func_001FB468(0, 0, 1, 1, 0, 0, 0);
-    func_001FB4C8(1, 1, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEX0(0x3C00, 4, 0x13, 8, 9, 1, 0, 0x2EB8, 0, 0, 0, 1);
+    TOGsTEX1(0, 0, 1, 1, 0, 0, 0);
+    TOGsCLAMP(1, 1, 0, 0, 0, 0);
     TOCtrlPkt();
 }
 
@@ -107,15 +107,15 @@ void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsWords4(0x10, 0x10, 0x70, 0x58);
-    func_001FB678(x0, y0);
-    func_001FB678(x1, y0);
+    TOGsXYZ2Offset(x0, y0);
+    TOGsXYZ2Offset(x1, y0);
     TOGsWords4(0x50, 0x50, 0x50, 0x60);
-    func_001FB678(x0, y1);
-    func_001FB678(x1, y1);
+    TOGsXYZ2Offset(x0, y1);
+    TOGsXYZ2Offset(x1, y1);
     TOCtrlPkt();
 }
 
-Quad32 *func_001EFCE0(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int g, int b, int a)
+Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int g, int b, int a)
 {
     Quad32 *q;
 
@@ -134,10 +134,10 @@ void func_001EFDF8(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
     GIF_CUR()->ul64[1] = 0x441EE;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsWords4(r, g, b, a);
-    func_001FB678(x0, y0);
-    func_001FB678(x1, y1);
+    TOGsXYZ2Offset(x0, y0);
+    TOGsXYZ2Offset(x1, y1);
     TOCtrlPkt();
 }
 
@@ -147,10 +147,10 @@ void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a
     GIF_CUR()->ul64[1] = 0x441EE;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsWords4(r, g, b, a);
-    func_001FB678(x, y);
-    func_001FB678(x + w, y + h);
+    TOGsXYZ2Offset(x, y);
+    TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }
 
@@ -159,10 +159,10 @@ void TOMakePktDirectBoxXYWH(int x, int y, int w, int h, int r, int g, int b, int
     GIF_CUR()->ul64[0] = 0x4003400000008001UL;
     GIF_CUR()->ul64[1] = 0x441E;
     GIF_NEXT();
-    func_001FB358(1, 1, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 1, 0, 0, 0, 0, 0, 0);
     TOGsWords4(r, g, b, a);
-    func_001FB678(x, y);
-    func_001FB678(x + w, y + h);
+    TOGsXYZ2Offset(x, y);
+    TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }
 
@@ -172,10 +172,10 @@ void func_001F0108(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
     GIF_CUR()->ul64[1] = 0x441EE;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsWords4(r, g, b, a);
-    func_001FB678(x0, y0);
-    func_001FB678(x1, y1);
+    TOGsXYZ2Offset(x0, y0);
+    TOGsXYZ2Offset(x1, y1);
     TOCtrlPkt();
 }
 
@@ -185,10 +185,10 @@ void func_001F0218(int x, int y, int w, int h, int r, int g, int b, int a)
     GIF_CUR()->ul64[1] = 0x441EE;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsWords4(r, g, b, a);
-    func_001FB678(x, y);
-    func_001FB678(x + w, y + h);
+    TOGsXYZ2Offset(x, y);
+    TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }
 
@@ -198,33 +198,33 @@ void func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1)
     GIF_CUR()->ul64[1] = 0x41414141EEUL;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     func_001FB648(c0);
-    func_001FB678(x, y);
+    TOGsXYZ2Offset(x, y);
     func_001FB648(c1);
-    func_001FB678(x + w, y);
+    TOGsXYZ2Offset(x + w, y);
     func_001FB648(c0);
-    func_001FB678(x, y + h);
+    TOGsXYZ2Offset(x, y + h);
     func_001FB648(c1);
-    func_001FB678(x + w, y + h);
+    TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }
 
-void func_001F0458(int x0, int y0, int x1, int y1, u32 c0, u32 c1)
+void TODrawBoxXY2C2(int x0, int y0, int x1, int y1, u32 c0, u32 c1)
 {
     GIF_CUR()->ul64[0] = 0xA026400000008001UL;
     GIF_CUR()->ul64[1] = 0x41414141EEUL;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     func_001FB648(c0);
-    func_001FB678(x0, y0);
+    TOGsXYZ2Offset(x0, y0);
     func_001FB648(c1);
-    func_001FB678(x1, y0);
+    TOGsXYZ2Offset(x1, y0);
     func_001FB648(c0);
-    func_001FB678(x0, y1);
+    TOGsXYZ2Offset(x0, y1);
     func_001FB648(c1);
-    func_001FB678(x1, y1);
+    TOGsXYZ2Offset(x1, y1);
     TOCtrlPkt();
 }
 
@@ -245,17 +245,17 @@ void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 c0, u32 c1, int maxw)
     GIF_CUR()->ul64[1] = 0x41414141EEUL;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     func_001FB648(c0);
-    func_001FB678(x, y);
+    TOGsXYZ2Offset(x, y);
     cm = (r | 0x80000000U);
     cm |= (b << 16) | (g << 8);
     func_001FB648(cm);
-    func_001FB678(x + w, y);
+    TOGsXYZ2Offset(x + w, y);
     func_001FB648(c0);
-    func_001FB678(x, y + h);
+    TOGsXYZ2Offset(x, y + h);
     func_001FB648(cm);
-    func_001FB678(x + w, y + h);
+    TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }
 
@@ -276,10 +276,10 @@ void TOMakePktMovieFont1612(TextItem *it, R4CharInfo *ci)
         it->box.x0 += ci->h10 + 4;
         break;
     case 3:
-        func_001F1A48(it, ci);
-        func_001F1A48(&tmp, ci);
-        func_001F1850(it, ci);
-        func_001F1850(&tmp, ci);
+        TOMakePktFontLItalicEdge(it, ci);
+        TOMakePktFontLItalicEdge(&tmp, ci);
+        TOMakePktFontLItalicFont(it, ci);
+        TOMakePktFontLItalicFont(&tmp, ci);
         it->box.x0 += ci->h10 + 4;
         break;
     default:
@@ -303,15 +303,15 @@ void TOMakePktMovieFont1612Font(TextItem *it, R4CharInfo *ci)
         col = 0x2EBC;
         row -= 8;
     }
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, col, 0, 0, 0, 1);
-    func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, col, 0, 0, row * 2 + ci->h4, 0);
+    TOGsTEX0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, col, 0, 0, 0, 1);
+    TOGsTEX0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, col, 0, 0, row * 2 + ci->h4, 0);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], 0x60);
-    func_001FB550(ci->h6, ci->h8);
-    func_001FB6B0(it->box.x0, it->box.y0 + ci->hE, 1);
-    func_001FB550(ci->hA, ci->hC);
-    func_001FB678(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12);
+    TOGsXY2(ci->h6, ci->h8);
+    TOGsXYZOffset(it->box.x0, it->box.y0 + ci->hE, 1);
+    TOGsXY2(ci->hA, ci->hC);
+    TOGsXYZ2Offset(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12);
     TOCtrlPkt();
 }
 
@@ -320,9 +320,9 @@ typedef struct {
 } To56FE90;
 extern To56FE90 D_0056FE78;
 extern To56FE90 D_0056FE90;
-void func_001FB550(int a, int b);
-void func_001FB588(int a, int b, int c, int d);
-void func_001FB678(int a, int b);
+void TOGsXY2(int a, int b);
+void TOGsXYFrac(int a, int b, int c, int d);
+void TOGsXYZ2Offset(int a, int b);
 
 void func_001F0A20(TextItem *it, R4CharInfo *ci)
 {
@@ -333,14 +333,14 @@ void func_001F0A20(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x2005D7869D308000UL | ci->h0, 6);
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
     TOGsWords4(0x80, 0x80, 0x80, 0x28);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
-        func_001FB550(ci->h6, ci->h8);
-        func_001FB678(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + tbl.xy[i][1]);
-        func_001FB550(ci->hA, ci->hC);
-        func_001FB678(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
+        TOGsXY2(ci->h6, ci->h8);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + tbl.xy[i][1]);
+        TOGsXY2(ci->hA, ci->hC);
+        TOGsXYZ2Offset(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
     }
     TOCtrlPkt();
 }
@@ -354,8 +354,8 @@ void TOMakePktFont1612(TextItem *it, R4CharInfo *ci)
         it->box.x0 += ci->h10 + 4;
         break;
     case 3:
-        func_001F1A48(it, ci);
-        func_001F1850(it, ci);
+        TOMakePktFontLItalicEdge(it, ci);
+        TOMakePktFontLItalicFont(it, ci);
         it->box.x0 += ci->h10 + 4;
         break;
     case 0:
@@ -380,17 +380,17 @@ void TOMakePktFont1612Font(TextItem *it, R4CharInfo *ci)
         cbp = 0x2EBC;
         pal -= 8;
     }
-    func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, cbp, 0, 0, 0, 1);
-    func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, cbp, 0, 0, pal * 2 + ci->h4, 0);
+    TOGsTEX0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, cbp, 0, 0, 0, 1);
+    TOGsTEX0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, cbp, 0, 0, pal * 2 + ci->h4, 0);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
-    func_001FB550(ci->h6, ci->h8);
-    func_001FB6B0(it->box.x0, it->box.y0 + ci->hE, 1);
-    func_001FB550(ci->hA, ci->hC);
-    func_001FB678(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12);
+    TOGsXY2(ci->h6, ci->h8);
+    TOGsXYZOffset(it->box.x0, it->box.y0 + ci->hE, 1);
+    TOGsXY2(ci->hA, ci->hC);
+    TOGsXYZ2Offset(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12);
     TOCtrlPkt();
 }
 
-void func_001F0EC0(TextItem *it, R4CharInfo *ci)
+void _TOMakePktFont1612Font(TextItem *it, R4CharInfo *ci)
 {
     int cbp = 0x2EB8;
     int pal;
@@ -403,13 +403,13 @@ void func_001F0EC0(TextItem *it, R4CharInfo *ci)
         cbp = 0x2EBC;
         pal -= 8;
     }
-    func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, cbp, 0, 0, 0, 1);
-    func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, cbp, 0, 0, pal * 2 + ci->h4, 0);
+    TOGsTEX0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, cbp, 0, 0, 0, 1);
+    TOGsTEX0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, cbp, 0, 0, pal * 2 + ci->h4, 0);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
-    func_001FB550(ci->h6, ci->h8);
-    func_001FB6B0(it->box.x0, it->box.y0 + ci->hE, 1);
-    func_001FB550(ci->hA, ci->hC);
-    func_001FB678(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12);
+    TOGsXY2(ci->h6, ci->h8);
+    TOGsXYZOffset(it->box.x0, it->box.y0 + ci->hE, 1);
+    TOGsXY2(ci->hA, ci->hC);
+    TOGsXYZ2Offset(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12);
     TOCtrlPkt();
 }
 
@@ -422,31 +422,31 @@ void TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *ci)
     GIF_CUR()->ui32[0] = (ci->h6 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->h8 << 4) + 8;
     GIF_NEXT();
-    func_001FB6B0(it->box.x0 + 2, it->box.y0 + ci->hE + 2, 1);
+    TOGsXYZOffset(it->box.x0 + 2, it->box.y0 + ci->hE + 2, 1);
     GIF_CUR()->ui32[0] = (ci->hA << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->hC << 4) + 8;
     GIF_NEXT();
-    func_001FB678(it->box.x0 + ci->h10 + 2, it->box.y0 + ci->hE + ci->h12 + 2);
+    TOGsXYZ2Offset(it->box.x0 + ci->h10 + 2, it->box.y0 + ci->hE + ci->h12 + 2);
     TOCtrlPkt();
 }
 
-void func_001F11E0(TextItem *it, R4CharInfo *ci)
+void _TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *ci)
 {
     GIF_AD(0xA0AF400000008001UL, 0x43431EEEEEUL);
     GIF_AD(0x4005D7869D308000UL | ci->h0, 6);
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EBC, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    func_001FB358(1, 7, 0, 0, 0, 0, 0, 1);
-    func_001FB468(0, 0, 1, 0, 0, 0, 0);
+    TOGsTEST(1, 7, 0, 0, 0, 0, 0, 1);
+    TOGsTEX1(0, 0, 1, 0, 0, 0, 0);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_CUR()->ui32[0] = (ci->h6 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->h8 << 4) + 8;
     GIF_NEXT();
-    func_001FB6B0(it->box.x0 + 2, it->box.y0 + ci->hE + 2, 1);
+    TOGsXYZOffset(it->box.x0 + 2, it->box.y0 + ci->hE + 2, 1);
     GIF_CUR()->ui32[0] = (ci->hA << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->hC << 4) + 8;
     GIF_NEXT();
-    func_001FB678(it->box.x0 + ci->h10 + 2, it->box.y0 + ci->hE + ci->h12 + 2);
+    TOGsXYZ2Offset(it->box.x0 + ci->h10 + 2, it->box.y0 + ci->hE + ci->h12 + 2);
 }
 
 void func_001F1408(TextItem *it, R4CharInfo *ci)
@@ -460,10 +460,10 @@ void func_001F1408(TextItem *it, R4CharInfo *ci)
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
-        func_001FB550(ci->h6, ci->h8);
-        func_001FB678(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + tbl.xy[i][1]);
-        func_001FB550(ci->hA, ci->hC);
-        func_001FB678(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
+        TOGsXY2(ci->h6, ci->h8);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + tbl.xy[i][1]);
+        TOGsXY2(ci->hA, ci->hC);
+        TOGsXYZ2Offset(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
     }
     TOCtrlPkt();
 }
@@ -479,14 +479,14 @@ void func_001F1630(TextItem *it, R4CharInfo *ci)
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
-        func_001FB550(ci->h6, ci->h8);
-        func_001FB678(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + tbl.xy[i][1]);
-        func_001FB550(ci->hA, ci->hC);
-        func_001FB678(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
+        TOGsXY2(ci->h6, ci->h8);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + tbl.xy[i][1]);
+        TOGsXY2(ci->hA, ci->hC);
+        TOGsXYZ2Offset(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
     }
 }
 
-void func_001F1850(TextItem *it, R4CharInfo *ci)
+void TOMakePktFontLItalicFont(TextItem *it, R4CharInfo *ci)
 {
     int col = 0x2EB8;
     int row;
@@ -497,21 +497,21 @@ void func_001F1850(TextItem *it, R4CharInfo *ci)
         col = 0x2EBC;
         row -= 8;
     }
-    func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, col, 0, 0, 0, 1);
-    func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, col, 0, 0, row * 2 + ci->h4, 0);
+    TOGsTEX0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, col, 0, 0, 0, 1);
+    TOGsTEX0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, col, 0, 0, row * 2 + ci->h4, 0);
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
-    func_001FB588(ci->h6, 8, ci->h8, 8);
-    func_001FB6B0(it->box.x0 + 5, it->box.y0 + ci->hE, 1);
-    func_001FB588(ci->hA, -4, ci->h8, 8);
-    func_001FB6B0(it->box.x0 + ci->h10 + 5, it->box.y0 + ci->hE, 1);
-    func_001FB588(ci->h6, 8, ci->hC, 8);
-    func_001FB6B0(it->box.x0, it->box.y0 + ci->hE + ci->h12, 1);
-    func_001FB588(ci->hA, -4, ci->hC, 8);
-    func_001FB6B0(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12, 1);
+    TOGsXYFrac(ci->h6, 8, ci->h8, 8);
+    TOGsXYZOffset(it->box.x0 + 5, it->box.y0 + ci->hE, 1);
+    TOGsXYFrac(ci->hA, -4, ci->h8, 8);
+    TOGsXYZOffset(it->box.x0 + ci->h10 + 5, it->box.y0 + ci->hE, 1);
+    TOGsXYFrac(ci->h6, 8, ci->hC, 8);
+    TOGsXYZOffset(it->box.x0, it->box.y0 + ci->hE + ci->h12, 1);
+    TOGsXYFrac(ci->hA, -4, ci->hC, 8);
+    TOGsXYZOffset(it->box.x0 + ci->h10, it->box.y0 + ci->hE + ci->h12, 1);
     TOCtrlPkt();
 }
 
-void func_001F1A48(TextItem *it, R4CharInfo *ci)
+void TOMakePktFontLItalicEdge(TextItem *it, R4CharInfo *ci)
 {
     To56FE90 tbl = D_0056FE90;
     int i;
@@ -522,14 +522,14 @@ void func_001F1A48(TextItem *it, R4CharInfo *ci)
     TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x80AE40000000800AUL, 0x43434343UL);
     for (i = 0; i < 10; i++) {
-        func_001FB588(ci->h6, 8, ci->h8, 8);
-        func_001FB678(it->box.x0 + tbl.xy[i][0] + 5, it->box.y0 + ci->hE + tbl.xy[i][1]);
-        func_001FB588(ci->hA, -4, ci->h8, 8);
-        func_001FB678(it->box.x0 + ci->h10 + tbl.xy[i][0] + 5, it->box.y0 + ci->hE + tbl.xy[i][1]);
-        func_001FB588(ci->h6, 8, ci->hC, 8);
-        func_001FB678(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
-        func_001FB588(ci->hA, -4, ci->hC, 8);
-        func_001FB678(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
+        TOGsXYFrac(ci->h6, 8, ci->h8, 8);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0] + 5, it->box.y0 + ci->hE + tbl.xy[i][1]);
+        TOGsXYFrac(ci->hA, -4, ci->h8, 8);
+        TOGsXYZ2Offset(it->box.x0 + ci->h10 + tbl.xy[i][0] + 5, it->box.y0 + ci->hE + tbl.xy[i][1]);
+        TOGsXYFrac(ci->h6, 8, ci->hC, 8);
+        TOGsXYZ2Offset(it->box.x0 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
+        TOGsXYFrac(ci->hA, -4, ci->hC, 8);
+        TOGsXYZ2Offset(it->box.x0 + ci->h10 + tbl.xy[i][0], it->box.y0 + ci->hE + ci->h12 + tbl.xy[i][1]);
     }
     TOCtrlPkt();
 }
@@ -544,7 +544,7 @@ void TOMakePktScissor(int x0, int y0, int x1, int y1)
     GIF_NEXT();
 }
 
-void func_001F1D60(int x0, int y0, int x1, int y1)
+void TODrawScissorXY2(int x0, int y0, int x1, int y1)
 {
     GIF_CUR()->ul64[0] = 0x1000000000008001UL;
     GIF_CUR()->ul64[1] = 0xE;
@@ -564,7 +564,7 @@ void TODrawScissorXYWH(int x, int y, int w, int h)
     GIF_NEXT();
 }
 
-void func_001F1E18(int fbp, int fbw, int psm, int fbmsk)
+void TOMakePktFrame(int fbp, int fbw, int psm, int fbmsk)
 {
     GIF_CUR()->ul64[0] = 0x1000000000008001UL;
     GIF_CUR()->ul64[1] = 0xE;
@@ -574,7 +574,7 @@ void func_001F1E18(int fbp, int fbw, int psm, int fbmsk)
     GIF_NEXT();
 }
 
-void func_001F1E70(int x, int y)
+void TOMakePktXYOffset(int x, int y)
 {
     GIF_CUR()->ul64[0] = 0x1000000000008001UL;
     GIF_CUR()->ul64[1] = 0xE;

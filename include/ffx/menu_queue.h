@@ -198,9 +198,9 @@ int TOGetWordCountLimit(int id, u8 *text, int limit);
 s32 TOTextScrollStepLang(MenuCmd *win);
 s32 func_00202B18();
 
-void *func_001F6EC8(void *list);
+void *TOAdpSetEnvScreenScissor(void *list);
 
-void *func_001F5718(void *list);
+void *TOAdpSetEnvSubFont(void *list);
 
 void *func_001F8800(void *list, int a, int b);
 
@@ -214,53 +214,53 @@ void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 
 void *func_001F6F88(void *list, int a, int b, int c, int d);
 
-void *func_001F8258(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontSRight(void *list, int a, int b, int c, int d);
 
-void *func_001F7378(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3F00(void *list, int a, int b, int c, int d);
 
-void *func_001F8ED8(void *list, int a, int b, int c, int d);
+void *TOAddPktMenuWeaponNameIcon(void *list, int a, int b, int c, int d);
 
-void *func_001F3DE8(void *list, int a, int b, int c, int d);
+void *TOAddPktMesValue(void *list, int a, int b, int c, int d);
 
-void *func_001F3C58(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontLClutRight(void *list, int a, int b, int c, int d);
 
 void *TOAddPktBaseMesFont(void *list, void *a, int b, int c, int d);
 
-void *func_001F42B8(void *list, int a, void *b, int c, int d);
+void *TOAddPktBaseMesFontL(void *list, int a, void *b, int c, int d);
 
-void *func_001F4818(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDb(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F48C8(void *list, int a, int b, int c, int d, int e);
+void *TOAdpShapeDaDbIconD7(void *list, int a, int b, int c, int d, int e);
 
 void *TOAdpShapeDaDbIcon10b(void *list, int a, int b, int c, int d, int e);
 
 void *TOAdpShapeDaDbIcon10a(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F5290(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconWeaponName(void *list, int a, int b, int c, int d);
 
-void *func_001F5380(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconAbilityName(void *list, int a, int b, int c, int d);
 
 void *TOAdpMenuIconImportantName(void *list, int a, int b, int c, int d);
 
-void *func_001F54B0(void *list, int a, int b, int c, int d);
+void *TOAdpMenuIconChrName(void *list, int a, int b, int c, int d);
 
-void *func_001F5EC8(void *list, int a, int b, int c, int d);
+void *TOAdpValueFontM(void *list, int a, int b, int c, int d);
 
 void *TOAdpValueFontMClutRight(void *list, int a, int b, int c, int d);
 
 void *TOAdpValueFont3d80(void *list, int a, int b, int c, int d);
 
-void *func_00200318(void *list, int a, int b, int c, int d);
+void *TODrawUIPicture(void *list, int a, int b, int c, int d);
 
-void *func_001F3F28(void *list, int a, int b, int c, int d, int e);
+void *TOAddPktMesValueType(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F40A0(void *list, int a, int b, int c, int d, int e);
+void *TOAdpValueFontLClutRightType(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F4210(void *list, void *a, int b, int c, int d, int e);
+void *TOAddPktBaseMesFontAlpha(void *list, void *a, int b, int c, int d, int e);
 
-void *func_001F42F0(void *list, int a, void *b, int c, int d, int e);
+void *TOAddPktBaseMesFontLClut(void *list, int a, void *b, int c, int d, int e);
 
-void *func_001F46A0(void *list, u8 *a, int b, int c, int d, int e);
+void *TOAddPktMesFont1612Grey(void *list, u8 *a, int b, int c, int d, int e);
 
 void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 
@@ -272,7 +272,7 @@ void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *func_001F9200(void *list, int a, int b, int c, int d, int e, int f, u8 g);
 
-void *func_001F4320(void *list, int a, void *b, int c, int d, int e, int f);
+void *TOAddPktBaseMesFontLClutAlpha(void *list, int a, void *b, int c, int d, int e, int f);
 
 void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
@@ -288,7 +288,7 @@ extern Task *D_00693C50;
 
 extern Task *D_00693C54;
 
-void func_00207F70(u8 *str, int x, int y, u8 a3, u8 a4);
+void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4);
 
 void func_00246CB8(int a, int b, int c);
 
@@ -314,7 +314,7 @@ extern Ent8 D_00692928[];
 
 void TOInitWindowCallBack(MenuSlot *s);
 
-s32 func_00208730();
+s32 TOWinGrowRightEnd();
 
 void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
@@ -368,7 +368,7 @@ typedef struct Slot16 {
 } Slot16;
 extern Slot16 D_006672D8[];
 
-void func_00227DE8(void);
+void SetSummonGrowMax(void);
 
 int MsEffectGetCameraBuf(int v);
 
@@ -377,7 +377,7 @@ void MsMoveSplineSet(int v);
 
 extern s8 D_00319433;
 
-int func_001CFEC0(int v);
+int MsEffectSetGuard(int v);
 
 extern char D_00570C08[];
 
@@ -505,9 +505,9 @@ extern s32 D_00693AA0;
 
 extern s32 D_00693ABC;
 
-void func_00228B90(s16 *out, int a);
+void TkMn2GetStatusWeaponMesPos(s16 *out, int a);
 
-u32 func_001CF0C0(int id, int v);
+u32 MsEtCriticalEffect(int id, int v);
 
 int MsCheckRestMotion(int id, BtlChr *c);
 

@@ -6,7 +6,7 @@
 int Native_c025_SetChrName(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int ok = 0;
     const char *s = Msg_Text(AtelPopStackInteger(a, ctx));
-    int room = func_001BDDC8(0);
+    int room = MsGetSaveChrNameSize(0);
 
     if ((u32)func_002F0840(s) < (u32)room) {
         char *r = MsGetSaveChrName(0);
@@ -33,7 +33,7 @@ int Native_c027_DebugCollectBits(void) {
     if (TkIsDebug() != 0) {
         TOSetAlbhedFlg(-1);
         for (i = 0; i < 0x1A; i++) {
-            func_00124528(i + 0xA004);
+            TkMsImportantClear(i + 0xA004);
         }
     }
     return 0;
@@ -137,7 +137,7 @@ int func_001376C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     u16 *t = func_00208448();
     int i = v * 2;
 
-    if (func_0013A398() != 0) {
+    if (AtelGetSaveConfigHiragana() != 0) {
         i++;
     }
     return (int)t + t[i];
@@ -205,7 +205,7 @@ int Native_c03f_SetSoundMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int func_001379A8(void) {
-    return func_002D5FE8();
+    return SndGetSoundMode();
 }
 
 int Native_c041_SetSoundType(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

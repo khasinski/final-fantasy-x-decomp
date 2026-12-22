@@ -7,9 +7,9 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void func_00234A30(void)
+void MenuConfig_LoadLayout(void)
 {
-    if (func_002D92C8() == 1) {
+    if (FFXGetHddEnable() == 1) {
         TkMn2GetCommonPlate(&D_00693F78, D_00572230, D_00572240, D_00572250, 0xCC, 0xCD);
         D_00693FBC = V5_TkMn2SeqGetNum_int(D_00572260);
     } else {
@@ -70,7 +70,7 @@ void MenuConfig_GetBit8(MenuConfigItem *o) {
 
 void MenuConfig_SetOption1(MenuConfigItem *o) {
     SaveMenu *p = MsGetSaveMenu();
-    MenuConfigItem *q = func_00235320(1);
+    MenuConfigItem *q = MenuConfig_GetRow(1);
 
     if (o->selection == 0) {
         p->options.flags |= 0x100;
@@ -290,7 +290,7 @@ void MenuConfig_SetHdd(MenuConfigItem *o)
     TkRefreshHDD();
 }
 
-MenuConfigItem *func_00235320(int i) {
+MenuConfigItem *MenuConfig_GetRow(int i) {
     return D_00693F70[i];
 }
 
@@ -326,7 +326,7 @@ int TOSwapInternationalEnvExecNonBlock(void);
 void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
 void TkMenuMainSleepMenu(int a);
-void func_00201CD0(void);
+void TOClearAllEntries(void);
 
 void TkMenuCtrlConfig(Task *t)
 {
@@ -425,7 +425,7 @@ void TkMenuCtrlConfig(Task *t)
         case 11:
             TkMenuMainSleepMenu(10);
             TkMenuMainActiveMenu(1, 0);
-            func_00201CD0();
+            TOClearAllEntries();
             break;
         }
     }
@@ -442,12 +442,12 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
     int dim;
     int i;
 
-    cfg = func_00235320(idx);
+    cfg = MenuConfig_GetRow(idx);
     box = D_00693F78;
     box.rect[1] += y;
     box.rect[0] += x;
     box.rect[1] += idx * (D_00693FBC - 5);
-    func_00226F28(&box);
+    TkMn2DrawCommonPlateR(&box);
     sx = box.rect[0] + D_00693FB0[0];
     sy = box.rect[1] + D_00693FB0[1];
     TkMn2DrawMesL(sx, sy, TkMenuConfigMes(cfg->title), 0);
@@ -462,7 +462,7 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
     box.x0C = D_00693FCC;
     box.x10 = 0xD8;
     box.x14 = 0xD9;
-    func_00226FE0(&box);
+    TkMn2DrawCommonWindow(&box);
     dim = cfg->enabled == 0;
     for (i = 0; i < cfg->count; i++) {
         u16 msg = cfg->options[i].msg;
@@ -472,7 +472,7 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
         sx = box.rect[0] + (i + 1) * D_00693F90[2] / (cfg->count + 1);
         sy = box.rect[1] + D_00693F98[1];
         str = TkMenuConfigMes(msg);
-        w = func_00226AD0(str);
+        w = TkMn2StringWidth(str);
         sx -= w / 2;
         TkMn2DrawMesL(sx, sy, str, dim);
         if (i == cfg->selection && cfg->enabled != 0) {
@@ -503,9 +503,9 @@ void MenuConfig_Draw(int a0) {
     func_00225B00();
 }
 
-void func_00235AA8(void) {
+void MenuConfig_SelectRowList(void) {
     if (TOGetFFXLang() == 0) {
-        if (func_002D92C8() == 1) {
+        if (FFXGetHddEnable() == 1) {
             D_00693F6C = 10;
             D_00693F70 = D_00325FB8;
         } else {
@@ -513,7 +513,7 @@ void func_00235AA8(void) {
             D_00693F70 = D_00325FE0;
         }
     } else {
-        if (func_002D92C8() == 1) {
+        if (FFXGetHddEnable() == 1) {
             D_00693F6C = 9;
             D_00693F70 = D_00325F70;
         } else {
@@ -521,7 +521,7 @@ void func_00235AA8(void) {
             D_00693F70 = D_00325F98;
         }
     }
-    func_00234A30();
+    MenuConfig_LoadLayout();
 }
 
 void MenuConfig_Open(Task *task) {

@@ -428,12 +428,12 @@ void MsAddYoujinbouCom(int delta)
     D_003194D0.party.yojimboCompatibility = MsCheckRange(D_003194D0.party.yojimboCompatibility + delta, 0, 0xFF);
 }
 
-int func_001E5CC0(void)
+int MsGetYoujinbouType(void)
 {
     return D_0031D278;
 }
 
-void func_001E5CD0(int v)
+void MsSetYoujinbouType(int v)
 {
     D_0031D278 = v;
 }
@@ -550,7 +550,7 @@ int MsStoneRegist(int id) {
     return r;
 }
 
-int func_001E5FF8(void) {
+int MsStoneEffectProcess(void) {
     GameState *g;
     int r = 0;
     int i;
@@ -642,7 +642,7 @@ int Native_7004_BtlSetCenterScale(Actor *a, AtelOpState *u, ScriptCtx *c) {
 int Native_7009_ChrSetGravMode(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int flag = AtelPopStackInteger(ctx, arg) & 1;
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
         MsGetChr(id);
@@ -658,7 +658,7 @@ int Native_7009_ChrSetGravMode(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 int func_001E6350(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int flag = AtelPopStackInteger(ctx, arg) & 1;
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
         MsGetChr(id)->f32 = flag;
@@ -669,7 +669,7 @@ int func_001E6350(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 int Native_7055_ChrSetBodyHit(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int flag = AtelPopStackInteger(ctx, arg) & 1;
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
         msSetChrBodyHit(MsGetChr(id), 0, flag);
@@ -680,7 +680,7 @@ int Native_7055_ChrSetBodyHit(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 int func_001E6418(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int flag = AtelPopStackInteger(ctx, arg) & 1;
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
         MsGetChr(id)->f1C5 = flag;
@@ -691,7 +691,7 @@ int func_001E6418(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 int Native_700a_ChrSetHeight(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
-    int id = *func_00144158(a);
+    int id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c = MsGetChr(id);
         c->f1CC = v;
@@ -728,21 +728,21 @@ s8 Native_7005_BtlIsUnderwater(void)
 }
 
 int Native_7015_DebugPrint(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
-    u8 id = *func_00144158(a);
+    u8 id = *AtelGetBattleIdAdrs2(a);
     int v = AtelPopStackInteger(a, ctx);
     func_002EF240(D_0056FA38, v, v, id);
     return 0;
 }
 
 int Native_70b1_DebugPrint(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
-    u8 id = *func_00144158(a);
+    u8 id = *AtelGetBattleIdAdrs2(a);
     int v = AtelPopStackInteger(a, ctx);
     func_002EF240(D_0056FA58, v, v, id);
     return 0;
 }
 
 int Native_705f_DebugPrint(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
-    u8 id = *func_00144158(a);
+    u8 id = *AtelGetBattleIdAdrs2(a);
     float f = AtelPopStackFloat(a, ctx);
     func_002EF240(D_0056FA78, f, id);
     return 0;
@@ -781,7 +781,7 @@ int Native_70df_BtlCheckField(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 
 int Native_702f_ChrReset(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
-    u8 id = *func_00144158(a);
+    u8 id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c = MsGetChr(id);
         Chr *chr;
@@ -979,7 +979,7 @@ s32 Native_711f_BtlMsgDrawAmes(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) 
     temp_16 = D_003172F0.sceneBanks[0].messages;
     D_003172F0.f1980 = temp_18;
     if (temp_16 != 0) {
-        if (func_001BD320() != 0) {
+        if (MsGetBattleMessageFlag() != 0) {
             TODrawAMES(temp_17, (u8 *)temp_16 + temp_16[temp_18 * 2 + MsGetSaveConfigHiragana()].offset, temp_19, temp_20, temp_21);
         }
     }
@@ -1034,7 +1034,7 @@ int Native_7121_BtlMsgDrawAlbhed(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
     BattleTextOffset *p;
     g->f1980 = x;
     p = g->sceneBanks[0].messages;
-    if (p != 0 && func_001BD320() != 0) {
+    if (p != 0 && MsGetBattleMessageFlag() != 0) {
         TODrawAMES_EVJIMAKU_ALBHED(y, (u8 *)p + p[x * 2 + MsGetSaveConfigHiragana()].offset);
     }
     return 0;
@@ -1103,7 +1103,7 @@ int func_001E7318(void) {
 
 int Native_70b4_WeaponSetTransparent(Actor *ctx)
 {
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
     BtlChr *c;
 
     if (id != 0xFF) {
@@ -1116,7 +1116,7 @@ int Native_70b4_WeaponSetTransparent(Actor *ctx)
 }
 
 int Native_7079_ChrRefreshEquipment(Actor *a) {
-    u8 id = *func_00144158(a);
+    u8 id = *AtelGetBattleIdAdrs2(a);
     if (id != 0xFF) {
         BtlChr *c;
         func_002EF240(D_0056FB50, id);
@@ -1202,14 +1202,14 @@ int Native_70e8_GetGil(void) {
 }
 
 int func_001E7688(void) {
-    return func_001E5CC0();
+    return MsGetYoujinbouType();
 }
 
 int func_001E76A8(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int v = AtelPopStackInteger(ctx, arg);
 
-    func_001E5CD0(v);
+    MsSetYoujinbouType(v);
     return v;
 }
 
@@ -1240,7 +1240,7 @@ int Native_70e3_BtlAllocMemory(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     GameState *g = &D_003172F0;
     if (g->ent[0].handle == 0) {
         g->ent[0].w4 = size;
-        func_0011C348(0x40);
+        Sg_MemSetAlign(0x40);
         g->ent[0].handle = user_malloc(size, 5, D_0056FBA8, -1);
         MsMemCheckRegist(g->ent[0].handle, size);
     }
@@ -1299,7 +1299,7 @@ int func_001E7918(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 
 int func_001E7998(Actor *ctx)
 {
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
 
     if (id != 0xFF) {
         MsGetChr(id)->fAB2 = 0;
@@ -1309,7 +1309,7 @@ int func_001E7998(Actor *ctx)
 
 int func_001E79D8(Actor *ctx)
 {
-    u8 id = *func_00144158(ctx);
+    u8 id = *AtelGetBattleIdAdrs2(ctx);
     BtlChr *c;
 
     if (id != 0xFF) {
@@ -1331,7 +1331,7 @@ int func_001E79D8(Actor *ctx)
 }
 
 int Native_7016_ActorQueueMotion(Actor *a, void *op, ScriptCtx *ctx) {
-    u8 *idp = func_00144158(a);
+    u8 *idp = AtelGetBattleIdAdrs2(a);
     int motion = AtelPopStackInteger(a, ctx);
     u32 id = *idp;
     BtlChr *c = MsGetChr(id);

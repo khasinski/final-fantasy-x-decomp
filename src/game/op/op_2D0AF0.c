@@ -13,7 +13,7 @@ typedef struct OpRenderScratch {
     u8 *vertices;
 } OpRenderScratch;
 
-void func_002D0AF0(Vec4 *output, const Vec4 *input, const Vec4 *axes)
+void op_matrix_light4_vector(Vec4 *output, const Vec4 *input, const Vec4 *axes)
 {
     __asm__ volatile(
         "lui      $10, 0x7000\n\t"
@@ -271,10 +271,10 @@ void func_002D0CE0(Vec4 *output, const Vec4 *input, const Vec4 *axes)
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "memory");
 }
 
-void func_002D0EC8(s32 arg0, s32 arg1, int unused2, s32 arg3)
+void op_normal_light44_ffx(s32 arg0, s32 arg1, int unused2, s32 arg3)
 {
-    func_002B7208(arg1, arg0);
-    func_002D0AF0((Vec4 *)arg0, (Vec4 *)arg0, (Vec4 *)arg3);
+    op_ffxlight_to_omdlight(arg1, arg0);
+    op_matrix_light4_vector((Vec4 *)arg0, (Vec4 *)arg0, (Vec4 *)arg3);
 }
 
 void op_md_white_vectors(W10MultiplierCount *info, int unused, W10MultiplierTable *table)
@@ -303,9 +303,9 @@ void func_002D0F58(OmdH *a0, OpMdDrawReq *a1, OpRenderScratch *a2)
     u8 *w = a2->normals;
     u8 *w_c0 = w + 0xC0;
 
-    func_002B7208(w + 0x80, w_c0, w + 0x100);
-    func_002D0AF0((Vec4 *)(w + 0x40), a1->lightPositions, (Vec4 *)a1->localMatrix);
-    func_002D0AF0((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)a1->localMatrix);
+    op_ffxlight_to_omdlight(w + 0x80, w_c0, w + 0x100);
+    op_matrix_light4_vector((Vec4 *)(w + 0x40), a1->lightPositions, (Vec4 *)a1->localMatrix);
+    op_matrix_light4_vector((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)a1->localMatrix);
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui      $4, 0x7000\n\t"
@@ -390,8 +390,8 @@ void func_002D10D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
     u8 *w_c0 = w + 0xC0;
     u8 *vna;
 
-    func_002B7208(w + 0x80, w_c0, (u32 *)(w + 0x100));
-    func_002D0AF0((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)p1->localMatrix);
+    op_ffxlight_to_omdlight(w + 0x80, w_c0, (u32 *)(w + 0x100));
+    op_matrix_light4_vector((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)p1->localMatrix);
     {
         u_long128 *env = _func_002D10D8_env;
         __asm__ volatile(

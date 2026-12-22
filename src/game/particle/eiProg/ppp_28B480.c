@@ -38,22 +38,22 @@ void pppKeLnsLpDraw(ScriptWork *base, ParticleLensMessage *msg, T6_PrEnt *ctx)
     KeLnsLp_Update(&req);
 }
 
-void func_0028B578(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeLnsLpCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLensWork *w = SLOT_WORK(ParticleLensWork, base, ctx, 0);
 
-    func_0027F928(w);
+    KeLnsLens_InitBasis(w);
     w->direction.angularLimit = 0.0f;
     w->range = 0.0f;
 }
 
-void func_0028B5B8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeLnsLpCon2(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLensWork *w = SLOT_WORK(ParticleLensWork, base, ctx, 0);
 
     w->direction.angularLimit = 0.0f;
     w->range = 0.0f;
 }
 
-void func_0028B5D8(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
+void KeLnsAttach_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     AttachWork *w = SLOT_WORK(AttachWork, base, ctx, 0);
     ShapeAnimation **p;
 
@@ -72,12 +72,12 @@ void func_0028B5D8(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     }
 }
 
-void func_0028B658(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
+void KeLnsAttach_Step(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleAttachDraw req;
 
-    func_0028B5D8(base, &msg->animation, ctx);
+    KeLnsAttach_Msg(base, &msg->animation, ctx);
     req.color.channel[0] = (msg->color[0] * ppvMng->scale[0]) >> 12;
     req.color.channel[1] = (msg->color[1] * ppvMng->scale[1]) >> 12;
     req.color.channel[2] = (msg->color[2] * ppvMng->scale[2]) >> 12;
@@ -86,14 +86,14 @@ void func_0028B658(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
     req.scale = msg->scale;
     req.axisScale = mgr->pose.scale;
     req.work = SLOT_WORK(void, base, ctx, 0);
-    func_0027FD60(&req, 0);
+    KeLnsAttach_Draw(&req, 0);
 }
 
-void func_0028B740(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsAttach_Con(ScriptWork *base, T6_PrEnt *ctx) {
     func_0027FF00(SLOT_WORK(AttachWork, base, ctx, 0));
 }
 
-void func_0028B758(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
+void KeLnsLine_Msg(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
     KeLnsSlot *w = SLOT_WORK(KeLnsSlot, base, ctx, 0);
     ShapeAnimation **p;
 
@@ -104,7 +104,7 @@ void func_0028B758(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
         } else {
             p = D_006A3924->tbl + msg->draw.animation.idx;
             if (p != w->anim) {
-                func_0027FC48(w, p, msg->seed);
+                KeLnsLine_SetShp(w, p, msg->seed);
             }
         }
         w->spacing = msg->spacing;
@@ -113,12 +113,12 @@ void func_0028B758(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
     }
 }
 
-void func_0028B808(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
+void KeLnsLine_Step(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleLineDraw req;
 
-    func_0028B758(base, msg, ctx);
+    KeLnsLine_Msg(base, msg, ctx);
     req.color.channel[0] = (msg->draw.color[0] * ppvMng->scale[0]) >> 12;
     req.color.channel[1] = (msg->draw.color[1] * ppvMng->scale[1]) >> 12;
     req.color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
@@ -128,17 +128,17 @@ void func_0028B808(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
     req.matrix = D_006A3A70;
     req.axisScale = mgr->pose.scale;
     req.slot = SLOT_WORK(void, base, ctx, 0);
-    func_0027F960(&req, 0);
+    KeLnsLine_Draw(&req, 0);
 }
 
-void func_0028B900(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsLine_Con(ScriptWork *base, T6_PrEnt *ctx) {
     KeLnsSlot *w = SLOT_WORK(KeLnsSlot, base, ctx, 0);
 
-    func_0027FD48(w);
+    KeLnsLine_Init(w);
     w->count = 4;
 }
 
-void func_0028B940(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
+void KeLnsStretch_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     AttachWork *w = SLOT_WORK(AttachWork, base, ctx, 0);
     ShapeAnimation **p;
 
@@ -149,18 +149,18 @@ void func_0028B940(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
         } else {
             p = D_006A3924->tbl + msg->idx;
             if (p != w->anim) {
-                func_00280150(w, p);
+                KeLnsAttach_SetShp(w, p);
             }
         }
     }
 }
 
-void func_0028B9B8(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
+void KeLnsStretch_Step(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleTimedDraw req;
 
-    func_0028B940(base, &msg->draw.animation, ctx);
+    KeLnsStretch_Msg(base, &msg->draw.animation, ctx);
     req.color.channel[0] = (msg->draw.color[0] * ppvMng->scale[0]) >> 12;
     req.color.channel[1] = (msg->draw.color[1] * ppvMng->scale[1]) >> 12;
     req.color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
@@ -171,14 +171,14 @@ void func_0028B9B8(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     req.matrix = D_006A3A70;
     req.axisScale = mgr->pose.scale;
     req.work = SLOT_WORK(void, base, ctx, 0);
-    func_0027FF18(&req, 0);
+    KeLnsStretch_Draw(&req, 0);
 }
 
-void func_0028BAB0(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsStretch_Con(ScriptWork *base, T6_PrEnt *ctx) {
     func_00280168(SLOT_WORK(AttachWork, base, ctx, 0));
 }
 
-void func_0028BAC8(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
+void KeLnsScale_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     AttachWork *w = SLOT_WORK(AttachWork, base, ctx, 0);
     ShapeAnimation **p;
 
@@ -197,12 +197,12 @@ void func_0028BAC8(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     }
 }
 
-void func_0028BB48(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
+void KeLnsScale_Step(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleTimedDraw req;
 
-    func_0028BAC8(base, &msg->draw.animation, ctx);
+    KeLnsScale_Msg(base, &msg->draw.animation, ctx);
     req.color.channel[0] = (msg->draw.color[0] * ppvMng->scale[0]) >> 12;
     req.color.channel[1] = (msg->draw.color[1] * ppvMng->scale[1]) >> 12;
     req.color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
@@ -213,10 +213,10 @@ void func_0028BB48(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     req.mode = msg->mode;
     req.axisScale = mgr->pose.scale;
     req.work = SLOT_WORK(void, base, ctx, 0);
-    func_00280180(&req, 0);
+    KeLnsScale_Draw(&req, 0);
 }
 
-void func_0028BC40(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsScale_Con(ScriptWork *base, T6_PrEnt *ctx) {
     func_002803A8(SLOT_WORK(AttachWork, base, ctx, 0));
 }
 
@@ -364,19 +364,19 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
 void pppKeLnsLpTCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLensEmitter *w = SLOT_WORK(ParticleLensEmitter, base, ctx, 0);
 
-    func_0027F928(&w->work);
+    KeLnsLens_InitBasis(&w->work);
     w->work.direction.angularLimit = 0.0f;
     w->work.range = 0.0f;
     w->work.phase = D_003730E4;
     w->sampleWidth = 0;
     w->sampleHeight = 0;
     w->work.intervalMinusOne = 2;
-    func_00266EB8(&D_0036F1F0, &w->node, pppKeLnsLpTOtDraw, w);
+    pppCallbackListAdd(&D_0036F1F0, &w->node, pppKeLnsLpTOtDraw, w);
     w->projected.stamped.frame = ~D_0036F1F0.u.head.frame;
     D_003730E4++;
 }
 
-void func_0028C1F0(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeLnsLpTCon2(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLensEmitter *w = SLOT_WORK(ParticleLensEmitter, base, ctx, 0);
 
     w->work.direction.angularLimit = 0.0f;
@@ -384,15 +384,15 @@ void func_0028C1F0(ScriptWork *base, T6_PrEnt *ctx) {
 }
 
 void pppKeLnsLpTDes(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00266EE8(&D_0036F1F0, &SLOT_WORK(ParticleLensEmitter, base, ctx, 0)->node);
+    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleLensEmitter, base, ctx, 0)->node);
 }
 
-void func_0028C230(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
+void KeLnsAttachOt_Update(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleAttachEmitter *w = SLOT_WORK(ParticleAttachEmitter, base, ctx, 0);
 
-    func_0028B5D8(base, &msg->animation, ctx);
+    KeLnsAttach_Msg(base, &msg->animation, ctx);
     if (msg->animation.id == base->frameTime) {
         w->scale = msg->scale;
     }
@@ -403,7 +403,7 @@ void func_0028C230(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
     sceVu0CopyVector(w->axisScale, mgr->pose.scale);
 }
 
-void func_0028C310(void *context, int index, int frame) {
+void KeLnsAttachOt_Draw(void *context, int index, int frame) {
     ParticleAttachEmitter *o = context;
     ParticleAttachDraw req;
 
@@ -412,26 +412,26 @@ void func_0028C310(void *context, int index, int frame) {
     req.scale = o->scale;
     req.matrix = D_006A3A70;
     req.axisScale = o->axisScale;
-    func_0027FD60(&req, 4);
+    KeLnsAttach_Draw(&req, 4);
 }
 
-void func_0028C360(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsAttachOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleAttachEmitter *w = SLOT_WORK(ParticleAttachEmitter, base, ctx, 0);
 
     func_0027FF00(&w->work);
-    func_00266EB8(&D_0036F1F0, &w->node, func_0028C310, w);
+    pppCallbackListAdd(&D_0036F1F0, &w->node, KeLnsAttachOt_Draw, w);
 }
 
-void func_0028C3B0(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00266EE8(&D_0036F1F0, &SLOT_WORK(ParticleAttachEmitter, base, ctx, 0)->node);
+void KeLnsAttachOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
+    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleAttachEmitter, base, ctx, 0)->node);
 }
 
-void func_0028C3D0(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
+void KeLnsLineOt_Update(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleLineEmitter *w = SLOT_WORK(ParticleLineEmitter, base, ctx, 0);
 
-    func_0028B758(base, msg, ctx);
+    KeLnsLine_Msg(base, msg, ctx);
     if (msg->draw.animation.id == base->frameTime) {
         w->scale = msg->draw.scale;
         w->length = msg->length;
@@ -443,7 +443,7 @@ void func_0028C3D0(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
     sceVu0CopyVector(w->axisScale, mgr->pose.scale);
 }
 
-void func_0028C4C0(void *context, int index, int frame) {
+void KeLnsLineOt_Draw(void *context, int index, int frame) {
     ParticleLineEmitter *o = context;
     ParticleLineDraw req;
 
@@ -453,27 +453,27 @@ void func_0028C4C0(void *context, int index, int frame) {
     req.scale = o->scale;
     req.matrix = D_006A3A70;
     req.axisScale = o->axisScale;
-    func_0027F960(&req, 4);
+    KeLnsLine_Draw(&req, 4);
 }
 
-void func_0028C518(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsLineOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLineEmitter *w = SLOT_WORK(ParticleLineEmitter, base, ctx, 0);
 
-    func_0027FD48(&w->slot);
+    KeLnsLine_Init(&w->slot);
     w->slot.count = 4;
-    func_00266EB8(&D_0036F1F0, &w->node, func_0028C4C0, w);
+    pppCallbackListAdd(&D_0036F1F0, &w->node, KeLnsLineOt_Draw, w);
 }
 
-void func_0028C570(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00266EE8(&D_0036F1F0, &SLOT_WORK(ParticleLineEmitter, base, ctx, 0)->node);
+void KeLnsLineOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
+    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleLineEmitter, base, ctx, 0)->node);
 }
 
-void func_0028C590(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
+void KeLnsStretchOt_Update(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleTimedEmitter *w = SLOT_WORK(ParticleTimedEmitter, base, ctx, 0);
 
-    func_0028B940(base, &msg->draw.animation, ctx);
+    KeLnsStretch_Msg(base, &msg->draw.animation, ctx);
     if (msg->draw.animation.id == base->frameTime) {
         w->draw.scale = msg->draw.scale;
         w->duration = msg->duration;
@@ -486,7 +486,7 @@ void func_0028C590(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     sceVu0CopyVector(w->draw.axisScale, mgr->pose.scale);
 }
 
-void func_0028C690(void *context, int index, int frame)
+void KeLnsStretchOt_Draw(void *context, int index, int frame)
 {
     ParticleTimedEmitter *o = context;
     ParticleTimedDraw req;
@@ -498,26 +498,26 @@ void func_0028C690(void *context, int index, int frame)
     req.scale = o->draw.scale;
     req.matrix = D_006A3A70;
     req.axisScale = o->draw.axisScale;
-    func_0027FF18(&req, 4);
+    KeLnsStretch_Draw(&req, 4);
 }
 
-void func_0028C700(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsStretchOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleTimedEmitter *w = SLOT_WORK(ParticleTimedEmitter, base, ctx, 0);
 
     func_00280168(&w->draw.work);
-    func_00266EB8(&D_0036F1F0, &w->draw.node, func_0028C690, w);
+    pppCallbackListAdd(&D_0036F1F0, &w->draw.node, KeLnsStretchOt_Draw, w);
 }
 
-void func_0028C750(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00266EE8(&D_0036F1F0, &SLOT_WORK(ParticleTimedEmitter, base, ctx, 0)->draw.node);
+void KeLnsStretchOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
+    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleTimedEmitter, base, ctx, 0)->draw.node);
 }
 
-void func_0028C770(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
+void KeLnsScaleOt_Update(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleAxisEmitter *w = SLOT_WORK(ParticleAxisEmitter, base, ctx, 0);
 
-    func_0028BAC8(base, &msg->draw.animation, ctx);
+    KeLnsScale_Msg(base, &msg->draw.animation, ctx);
     if (msg->draw.animation.id == base->frameTime) {
         w->draw.scale = msg->draw.scale;
         w->duration = msg->duration;
@@ -530,7 +530,7 @@ void func_0028C770(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     sceVu0CopyVector(w->draw.axisScale, mgr->pose.scale);
 }
 
-void func_0028C868(void *context, int index, int frame)
+void KeLnsScaleOt_Draw(void *context, int index, int frame)
 {
     ParticleAxisEmitter *o = context;
     ParticleTimedDraw req;
@@ -542,18 +542,18 @@ void func_0028C868(void *context, int index, int frame)
     req.mode = o->mode;
     req.matrix = D_006A3A70;
     req.axisScale = o->draw.axisScale;
-    func_00280180(&req, 4);
+    KeLnsScale_Draw(&req, 4);
 }
 
-void func_0028C8D0(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsScaleOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleAxisEmitter *w = SLOT_WORK(ParticleAxisEmitter, base, ctx, 0);
 
     func_002803A8(&w->draw.work);
-    func_00266EB8(&D_0036F1F0, &w->draw.node, func_0028C868, w);
+    pppCallbackListAdd(&D_0036F1F0, &w->draw.node, KeLnsScaleOt_Draw, w);
 }
 
-void func_0028C920(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00266EE8(&D_0036F1F0, &SLOT_WORK(ParticleAxisEmitter, base, ctx, 0)->draw.node);
+void KeLnsScaleOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
+    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleAxisEmitter, base, ctx, 0)->draw.node);
 }
 
 typedef struct ParticleLensDeltaKey {
@@ -562,7 +562,7 @@ typedef struct ParticleLensDeltaKey {
     float rangeDelta;
 } ParticleLensDeltaKey;
 
-void func_0028C940(ScriptWork *base, ParticleLensDeltaKey *msg, T6_PrEnt *ctx)
+void KeLnsLens_DeltaStep(ScriptWork *base, ParticleLensDeltaKey *msg, T6_PrEnt *ctx)
 {
     ParticleLensWork *w;
     ParticleLensDelta *d;
@@ -582,7 +582,7 @@ void func_0028C940(ScriptWork *base, ParticleLensDeltaKey *msg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028C9C8(ScriptWork *base, T6_PrEnt *ctx) {
+void KeLnsLens_DeltaCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleLensDelta *w = SLOT_WORK(ParticleLensDelta, base, ctx, 0);
 
     w->angularDelta = 0.0f;
@@ -614,7 +614,7 @@ typedef union {
 
 void sceVu0Normalize(void *dst, void *src);
 void sceVu0InterVector(void *dst, void *a, void *b, float t);
-int func_00282628(void);
+int KeVu0RndI(void);
 
 void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
 {
@@ -642,7 +642,7 @@ void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
         sceVu0Normalize(&direction.vector, &direction.vector);
         sceVu0AddVector(&sum.vector, &direction.vector, &toward.vector);
         if (sum.d[0] == 0 && sum.d[1] == 0) {
-            toward.f[func_00282628() % 3] += 0.05f;
+            toward.f[KeVu0RndI() % 3] += 0.05f;
         }
         sceVu0InterVector(&toward.vector, &toward.vector, &direction.vector, w->blend);
         sceVu0Normalize(&toward.vector, &toward.vector);
@@ -651,7 +651,7 @@ void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028CBA8(void) {
+void pppKeHmgEffCon(void) {
 }
 
 void pppKeGrvTgt(ScriptWork *base, const ParticlePullFieldKey *msg, T6_PrEnt *ctx) {
@@ -707,7 +707,7 @@ void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028CD58(void) {
+void pppKeGrvEffCon(void) {
 }
 
 void pppKeHitBall(ScriptWork *base, const ParticleSphereKey *msg, T6_PrEnt *ctx) {
@@ -720,10 +720,10 @@ void pppKeHitBall(ScriptWork *base, const ParticleSphereKey *msg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028CDA8(void) {
+void pppKeHitBallCon(void) {
 }
 
-void func_0028CDB0(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
+void pppKeHitBornStep(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
 {
     u8 *flags = SLOT_WORK(u8, base, ctx, 2);
     ParticleHit *w;
@@ -767,7 +767,7 @@ void func_0028CDB0(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028CEF8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeHitBornCon(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u8, base, ctx, 2) = 0;
 }
 

@@ -29,7 +29,7 @@ void func_01B02C88(void) {
     func_01B05140(0, 0x3C00, 0x2EE0);
     h = func_01B035F8(0);
     func_0010D4A0(h, -1);
-    func_0010D4D8(h, -1);
+    Ch_TextureLoadClut(h, -1);
 
     if (ctx->fadeFrames > 0) {
         ctx->fadeFrames -= 1;

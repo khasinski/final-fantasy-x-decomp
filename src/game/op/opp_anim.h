@@ -19,12 +19,12 @@ typedef struct {
 } OppCmdScaleRange;
 
 /* D_00373728 in opcode order. Each handler returns the next bytecode address. */
-OppAnimCommand func_002AE200;
-OppAnimCommand func_002AE210;
-OppAnimCommand func_002AE228;
+OppAnimCommand opp_anmm_end;
+OppAnimCommand opp_anmm_wait;
+OppAnimCommand opp_anmm_jump;
 OppAnimCommand opp_anmm_wait_random;
 OppAnimCommand opp_anmm_v;
-OppAnimCommand func_002AE3E0;
+OppAnimCommand opp_anmm_vran;
 OppAnimCommand opp_anmm_vr;
 OppAnimCommand opp_anmm_anm;
 OppAnimCommand opp_anmm_f;
@@ -32,18 +32,18 @@ OppAnimCommand opp_anmm_scale;
 OppAnimCommand func_002AE620;
 OppAnimCommand opp_anmm_rgba;
 OppAnimCommand opp_anmm_fin;
-OppAnimCommand func_002AE728;
-OppAnimCommand func_002AE770;
+OppAnimCommand opp_anmm_rgba2;
+OppAnimCommand opp_anmm_sloop;
 OppAnimCommand opp_anmm_jloop;
-OppAnimCommand func_002AE840;
+OppAnimCommand opp_anmm_branch_random;
 OppAnimCommand opp_anmm_rgba3;
-OppAnimCommand func_002AE930;
-OppAnimCommand func_002AE9E0;
+OppAnimCommand opp_anmm_gw_lf;
+OppAnimCommand opp_anmm_seq;
 OppAnimCommand opp_anmm_fin_en_bone5;
 OppAnimCommand opp_anmm_fin_en_bone3x;
 OppAnimCommand opp_anmm_scale_cscale;
-OppAnimCommand func_002AE960;
-OppAnimCommand func_002AECB8;
+OppAnimCommand opp_anmm_gw_bscale;
+OppAnimCommand opp_anmm_sword_attribute;
 OppAnimCommand opp_anmm_gw_wscale;
 
 #endif

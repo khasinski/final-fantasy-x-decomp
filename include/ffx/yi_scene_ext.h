@@ -49,7 +49,7 @@ typedef struct R2Mark { u8 pad0[0x3A]; s8 b3A; } R2Mark;
 typedef struct R2Obj3A { void *p0; u8 pad4[0x36]; s8 b3A; } R2Obj3A;
 int MsRegistSEdata(BtlChr *chr, u8 *data);
 int MsBtlReadWeapon(void);
-MsAtelTarget *func_001B1BD8(MsAtelRequestTable *table, int idx, int *out);
+MsAtelTarget *MsAtelFindTarget(MsAtelRequestTable *table, int idx, int *out);
 MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out);
 
 
@@ -97,10 +97,10 @@ extern u8 D_00661920[];
 
 
 /* ---- batch 10 ---- */
-char *func_00180968(u32 group, int idx);
-int func_001807A8(char *name);
-int func_001808C8(int a, int b, int c);
-void func_00180950(int a);
+char *Yi_LookupPackedFileName(u32 group, int idx);
+int Yi_OpenHostFile(char *name);
+int Yi_FileSeek(int a, int b, int c);
+void Yi_FileClose(int a);
 void *rcbgModelNew(void);
 void rcbgModelCreateFromOMD(struct S2Vt *model, int v);
 void rcbgModelSetScale(void *p, float v);
@@ -112,12 +112,12 @@ extern u16 D_00317248[];
 extern s32 D_00319464;
 float MsCalcChrDir(int id, BtlChr *c);
 int MsBattleReadDataNB(int i);
-void func_0011BFD0(void);
+void Sg_MemRelinkHeap0(void);
 void Sg_DebugFill(int a);
 
 float Ch_GetRot(Chr *chr);
 
-void func_0019DE78(W3Reader *r, void *dst, int n);
+void rcdtParseGetBin(W3Reader *r, void *dst, int n);
 void func_0019A420(W3Img *o);
 void rcfxParticleClearForces(struct R2Obj1A44 *o);
 void MsGetTransChrPos(BtlChr *c, float *v);
@@ -149,7 +149,7 @@ typedef struct R2Cpy38 { int w0, w4, w8, wC, w10, w14; u8 pad18[0x20]; u64 q38; 
 typedef struct R2Cpy10 { u16 h0, h2; int w4, w8; u8 padC[4]; u8 sub[4][0x10]; } R2Cpy10; /* DEBT(NAME): guess */
 typedef struct R2Big68 { u8 pad0[0x68260]; int w68260; u8 pad68264[0xC]; float m68270[16][4]; } R2Big68; /* DEBT(NAME): guess */
 typedef struct R2Mat40 { u8 pad0[4]; int w4; u8 pad8[0x38]; float m40[16][4]; } R2Mat40; /* DEBT(NAME): guess */
-void func_0017AB10(void *dst, void *src);
+void yiCopyVec4(void *dst, void *src);
 void func_0017B1F8(R2Cpy10 *d, R2Cpy10 *s);
 
 typedef struct R2Big4000 {

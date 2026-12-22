@@ -4,10 +4,10 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
-int func_0013CA30(Actor *s, int i) {
+int AtelGetEntryPoint(Actor *s, int i) {
     return ((int *)((char *)s->blob + s->hdr->entryPointsOffset))[i];
 }
 
-int func_0013CA50(int id, int i) {
-    return func_0013CA30(AtelGetBasicWork(id), i);
+int AtelGetEntryPointFromID(int id, int i) {
+    return AtelGetEntryPoint(AtelGetBasicWork(id), i);
 }

@@ -10,11 +10,11 @@
 /* DEBT(TYPE): Map mode 4 passes promoted doubles to an integer entry.
  * Hue reaches mtc1 as a word and blend is spilled with sw/lw. The other
  * two registers pass through intact to 64-bit stores in op_hsv_to_rgba. */
-void func_002A3D88(void *, const void *, int, double, double, double, double);
-void func_0018CB90(Sys597F00 *sys);
-int func_0018C468(u32 *dst, u32 *src, const float *mul, const float *add, int n);
+void op_map_hsv(void *, const void *, int, double, double, double, double);
+void yiPalette_TransformAll(Sys597F00 *sys);
+int yiColor_TransformMulAdd(u32 *dst, u32 *src, const float *mul, const float *add, int n);
 
-void func_0018B680(void *arg)
+void yiPalette_Update(void *arg)
 {
     Sys597F00 *ctx = arg;
 
@@ -30,7 +30,7 @@ void func_0018B680(void *arg)
 
         do {
             i--;
-            func_002A3D88(dst, src, YI_PALETTE_COLORS,
+            op_map_hsv(dst, src, YI_PALETTE_COLORS,
                 HSV_PARAMS[0], HSV_PARAMS[1], HSV_PARAMS[2], HSV_PARAMS[3]);
             src += sizeof(YiPaletteRow);
             dst += sizeof(YiPaletteRow);
@@ -39,18 +39,18 @@ void func_0018B680(void *arg)
         break;
     }
     case 8:
-        func_0018CB90(ctx);
+        yiPalette_TransformAll(ctx);
         break;
     }
 }
 
-void func_0018B7A0(Sys597F00 *sys, const float *mul, const float *add)
+void yiPalette_ApplyMulAddAll(Sys597F00 *sys, const float *mul, const float *add)
 {
     s32 i;
     u8 *row = (u8 *)sys + offsetof(Sys597F00, source[0].colors);
 
     for (i = 0; i < YI_PALETTE_COUNT; i++) {
-        func_0018C468((u32 *)row, (u32 *)row, mul, add, YI_PALETTE_COLORS);
+        yiColor_TransformMulAdd((u32 *)row, (u32 *)row, mul, add, YI_PALETTE_COLORS);
         row += sizeof(YiPaletteRow);
     }
 }
@@ -60,11 +60,11 @@ typedef struct {
 } YiTbl8;
 
 extern YiTbl8 D_0056D190;
-void func_0018BC00(void *, void *, int);
-void func_0018C008(void *, void *, int);
-void func_0018C248(void *, void *, int);
+void yiColor_RgbToHsvVu(void *, void *, int);
+void yiColor_RgbToHsv(void *, void *, int);
+void yiColor_HsvToRgb(void *, void *, int);
 
-void func_0018B810(void)
+void yiColor_TestHsvRoundTrip(void)
 {
     YiTbl8 tbl = D_0056D190;
     u8 buf1[0x80];
@@ -72,22 +72,22 @@ void func_0018B810(void)
     int i;
     int j;
 
-    func_0018BC00(buf1, &tbl, 8);
+    yiColor_RgbToHsvVu(buf1, &tbl, 8);
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 4; j++) {
         }
     }
-    func_0018C008(buf1, &tbl, 8);
+    yiColor_RgbToHsv(buf1, &tbl, 8);
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 4; j++) {
         }
     }
-    func_0018C248(buf2, buf1, 8);
+    yiColor_HsvToRgb(buf2, buf1, 8);
     for (i = 0; i < 8; i++) {
     }
 }
 
-void func_0018B950(Sys597F00 *p)
+void yiPalette_AddBlueBias(Sys597F00 *p)
 {
     u8 unused[0x1000];
     float a[4];
@@ -107,7 +107,7 @@ void func_0018B950(Sys597F00 *p)
         *reg = 0;
     }
     do {
-        func_0018C468((u32 *)q, (u32 *)q, a, b, YI_PALETTE_COLORS);
+        yiColor_TransformMulAdd((u32 *)q, (u32 *)q, a, b, YI_PALETTE_COLORS);
         q += sizeof(YiPaletteRow);
         i--;
     } while (i >= 0);
@@ -118,7 +118,7 @@ extern float D_00312EC0[4];
 extern u64 D_00312ED0;
 
 /* RGBA8 -> (hue, saturation, lightness, alpha) floats, n pixels. */
-void func_0018BA08(float *dst, u32 *src, int n)
+void yiColor_RgbToHslVu(float *dst, u32 *src, int n)
 {
     float v[4];
     float s[4];
@@ -202,7 +202,7 @@ extern float D_00312EE0[4];
 extern u64 D_00312EF0;
 
 /* RGBA8 -> (hue, saturation, value, alpha) floats, n pixels. */
-void func_0018BC00(void *dst_p, void *src_p, int n)
+void yiColor_RgbToHsvVu(void *dst_p, void *src_p, int n)
 {
     float *dst;
     u32 *src;
@@ -285,7 +285,7 @@ void func_0018BC00(void *dst_p, void *src_p, int n)
 }
 
 
-void func_0018BD98(void *dst_p, void *src_p, int n)
+void yiColor_RgbToHsl(void *dst_p, void *src_p, int n)
 {
     float *dst = (float *)dst_p;
     u32 *src = (u32 *)src_p;
@@ -353,7 +353,7 @@ void func_0018BD98(void *dst_p, void *src_p, int n)
     }
 }
 
-void func_0018C008(void *dst_p, void *src_p, int n)
+void yiColor_RgbToHsv(void *dst_p, void *src_p, int n)
 {
     float *dst = (float *)dst_p;
     u32 *src = (u32 *)src_p;
@@ -410,7 +410,7 @@ void func_0018C008(void *dst_p, void *src_p, int n)
     }
 }
 
-void func_0018C248(void *dst_p, void *src_p, int n)
+void yiColor_HsvToRgb(void *dst_p, void *src_p, int n)
 {
     u32 *dst = (u32 *)dst_p;
     float *src = (float *)src_p;
@@ -490,7 +490,7 @@ extern const YiMat48 D_0056D200;
 extern const YiMat48 D_0056D230;
 extern const YiMat48 D_0056D260;
 
-int func_0018C468(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p, int n)
+int yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p, int n)
 {
     volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
@@ -546,7 +546,7 @@ int func_0018C468(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p
 
 float sqrtf(float x);
 
-void func_0018C6D8(void *dst_p, void *src_p, int n, float gamma)
+void yiColor_TransformGamma(void *dst_p, void *src_p, int n, float gamma)
 {
     volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
@@ -624,7 +624,7 @@ typedef struct {
 
 extern YiConst16 D_0056D290;
 
-int func_0018C9D0(void *dst_p, void *src_p, int n, float scale)
+int yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
 {
     s32 tmp[4][4];
     u8 pad[0x10];
@@ -704,7 +704,7 @@ int func_0018C9D0(void *dst_p, void *src_p, int n, float scale)
     }
 }
 
-void func_0018CB90(Sys597F00 *sys)
+void yiPalette_TransformAll(Sys597F00 *sys)
 {
     s32 buf[4][4];
     u8 pad_sp[0x10];
@@ -816,7 +816,7 @@ void func_0018CB90(Sys597F00 *sys)
     }
 }
 
-int func_0018C9D0(void *dst, void *src, int n, float scale);
+int yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
 
 int func_0018CEC8(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
 {
@@ -854,7 +854,7 @@ int func_0018CEC8(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so 
         }
         if (cnt > 0) {
             a[0] = ctx->ent[ctx->images[i].fadeIndex].fadeScale;
-            func_0018C9D0(buf, ctx->images[i].clutData, cnt, a[0]);
+            yiColor_ScaleContrast(buf, ctx->images[i].clutData, cnt, a[0]);
             switch (ctx->images[i].psm) {
             case 0x14:
             case 0x24:

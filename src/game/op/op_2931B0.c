@@ -1,9 +1,9 @@
 /* tu_314 0x2931b0-0x294cd8: medium; ~op (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
 #define TkGetControlerHist _hdr_TkGetControlerHist
-#define func_00293740 _hdr_func_00293740
+#define op_loop_end_ffx _hdr_op_loop_end_ffx
 #define op_deg_get _hdr_op_deg_get
-#define func_002D41E8 _hdr_func_002D41E8
+#define TkRestartSyncH _hdr_TkRestartSyncH
 #include "common.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/oef2_range.h"
@@ -18,9 +18,9 @@
 #include "ffx/op_trail.h"
 #include "ffx/globals.h"
 #undef TkGetControlerHist
-#undef func_00293740
+#undef op_loop_end_ffx
 #undef op_deg_get
-#undef func_002D41E8
+#undef TkRestartSyncH
 
 extern int D_003730F8[];
 extern int D_00551BD0;
@@ -34,11 +34,11 @@ void opu_debug_check(void);
 void func_2058390(void);
 
 void op_view_screen_set(void);
-void func_002CEFF0(void);
+void op_oef2_tex_clut_init(void);
 void op_oef2_sound_init(void);
 void func_00293E08(void);
 void SndStandbySepWave(void);
-int func_00294188(Oef2SoundCue *o, int flags);
+int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
 
 extern s32 D_003730F0;
 extern u8 D_004F8620[];
@@ -56,8 +56,8 @@ s32 opu_test_data_read(s32);
 void op_et_battle_init(struct Oef2Hdr *);
 void op_et_ffx_init(struct Oef2Hdr *);
 void func_002B4340(void);
-void func_002B41B0(const char *fmt, ...);
-void func_002B4390(s32, s32);
+void op_num(const char *fmt, ...);
+void op_num_xy_set(s32, s32);
 void func_002B4520(s32);
 void func_002B42E0(s32);
 void func_002B45E0(void);
@@ -136,8 +136,8 @@ void op_init_ffx(void)
     if (D_00764990.w1C != 0) {
         func_002B4220(0x3000);
         func_002B4340();
-        func_002B41B0(D_005744B0);
-        func_002B4390(0x10, 0x10);
+        op_num(D_005744B0);
+        op_num_xy_set(0x10, 0x10);
         func_002B4520(0x70000000);
         func_002B42E0(0);
         func_002B4580(0);
@@ -184,7 +184,7 @@ void ops_init_work(void)
     D_00703FF0.b[4] = 1;
     op_et_bind_default_water();
     op_view_screen_set();
-    func_002CEFF0();
+    op_oef2_tex_clut_init();
     op_oef2_sound_init();
     func_00293E08();
     name = (char *)Sg_GetUserName();
@@ -200,7 +200,7 @@ void ops_init_work(void)
     }
 }
 
-void func_00293570(void)
+void op_loop_ffx_before(void)
 {
     HwRegs2008250 *hw = &D_2008250;
 
@@ -248,23 +248,23 @@ extern char D_00574538[];
 extern char D_00574550[];
 extern char D_00574568[];
 extern char D_00574578[];
-void func_002D41F0(int);
+void TkFlushSyncH(int);
 int TkGetSyncH(int);
-int func_002D41E8(int);
-int func_00293CD8(u8 *p);
+int TkRestartSyncH(int);
+int opd_heap_seg_size_sum(u8 *p);
 void func_2068188(void);
 void func_2068988(void);
 void func_2069078(void);
 void func_206C488(void);
 void func_20694D0(void);
-int func_0020D540(void);
+int TODebugGetPadPrintFlag(void);
 int op_oef2_sound_cue_check(int);
 int op_oef2_tex_clut_cue_check(int);
 void TODapsSetPos(int, int);
 void TODapsString(char *);
 void func_2058398(void);
 
-void func_00293740(void)
+void op_loop_end_ffx(void)
 {
     char buf[0x400];
     HwRegs2008250 *hw = &D_2008250;
@@ -274,11 +274,11 @@ void func_00293740(void)
         HHead *heap;
         s16 sync;
 
-        func_002D41F0(3);
+        TkFlushSyncH(3);
         sync = TkGetSyncH(3);
         D_00551C90 = sync;
-        func_002D41E8(3);
-        func_206C3F8(func_00293CD8((u8 *)D_00764A30.header.pool.heap), 0x60000, 0x800);
+        TkRestartSyncH(3);
+        func_206C3F8(opd_heap_seg_size_sum((u8 *)D_00764A30.header.pool.heap), 0x60000, 0x800);
         heap = &D_006F2CB0.main;
         cue = (int)heap->last - (int)heap->first;
         func_206C3F8(heap->used, cue / 2, 0x801);
@@ -311,7 +311,7 @@ void func_00293740(void)
             func_20694D0();
         }
     }
-    if (D_00703FF0.b[0xA] != 0 && func_0020D540() != 0) {
+    if (D_00703FF0.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
         char *p;
 
         p = buf + func_002F0008(buf, D_005744B8);
@@ -415,7 +415,7 @@ void *op_malloc(void *a, int size)
             prev_idx = (heap - (u8 *)seg) / 16;
             start = seg->end;
             if (start + size >= heap) {
-                func_00120108(D_00574590);
+                DebugPrintf(D_00574590);
                 *(int *)0 = 0;
             }
             break;
@@ -489,11 +489,11 @@ void op_free(void *a, void *ptr)
             return;
         }
     }
-    func_00120108(D_005745B8);
+    DebugPrintf(D_005745B8);
     *(void **)0 = ptr;
 }
 
-int func_00293CD8(u8 *p)
+int opd_heap_seg_size_sum(u8 *p)
 {
     int n = ((u16 *)p)[-1];
     V6Seg *e;
@@ -523,13 +523,13 @@ void func_00293D48(int a, int b) {
     }
 }
 
-void func_00293DA8(s32 used, s32 capacity, s32 label) {
+void op_heap_display_set_par(s32 used, s32 capacity, s32 label) {
     if (D_007649A0 != 0) {
         func_206C3F8(used, capacity, label);
     }
 }
 
-void func_00293DC8(int a) {
+void op_heap_display_set(int a) {
     if (D_007649A0 != 0) {
         func_206C3B8(a);
     }
@@ -560,7 +560,7 @@ void func_00293E08(void)
     e->v40[3] = 128.0f;
 }
 
-void func_00293E70(void)
+void op_fog_param_set(void)
 {
     V6Env *e = &D_00703FA0;
     int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
@@ -603,7 +603,7 @@ void opd_exit_from_ovl(void) {
     op_oef2_tex_clut_ovl_clear(0xFFFFFFFF);
 }
 
-void func_00293FD8(int a)
+void op_dvd_debug_print(int a)
 {
     char buf[1024];
 
@@ -686,7 +686,7 @@ void op_oef2_sound_init(void)
     s->panScale = 1.0f / 24.0f;
 }
 
-int func_00294130(Oef2SoundCue *o) {
+int op_oef2_sep_is_loaded(Oef2SoundCue *o) {
     int i;
     int key;
 
@@ -706,14 +706,14 @@ int func_00294180(void) {
     return 0;
 }
 
-int func_00294188(Oef2SoundCue *o, int flags)
+int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
 {
     Oef2SoundRef *e;
     SepHeader *p;
     int i;
     SqsBankHdr *bank;
 
-    if (func_00294130(o) == 0) {
+    if (op_oef2_sep_is_loaded(o) == 0) {
         p = o->data.sep;
         e = D_006EA550;
         for (i = 0; i < OEF2_CUE_CAPACITY; i++, e++) {
@@ -730,7 +730,7 @@ int func_00294188(Oef2SoundCue *o, int flags)
     if ((s32)bank <= 0) {
         return 0;
     }
-    SndStandbyBattleWave(bank, func_002D8040(bank));
+    SndStandbyBattleWave(bank, SndGetWaveSize(bank));
     return 1;
 }
 
@@ -743,12 +743,12 @@ void op_oef2_sep_wave_load_all(Oef2Hdr *res, int flags)
     for (i = 0; i < n; i++) {
         o = op_oef2_a_get(res, 6, i);
         if (o != 0) {
-            func_00294188(o, flags);
+            op_oef2_sep_wave_load(o, flags);
         }
     }
 }
 
-void func_002942B8(Oef2SoundCue *ent, int ch, int unused)
+void op_oef2_stream_load(Oef2SoundCue *ent, int ch, int unused)
 {
     void *p;
 
@@ -929,7 +929,7 @@ void op_oef2_sound_cue_loop(void)
             if (obj == 0) {
                 return;
             }
-            if (func_00294188(obj, q->flags[idx]) == 0) {
+            if (op_oef2_sep_wave_load(obj, q->flags[idx]) == 0) {
                 q->phase = CUE_WAIT_WAVE;
             }
             return;
@@ -940,14 +940,14 @@ void op_oef2_sound_cue_loop(void)
 check_slots:
     if (q->streams[0] != 0) {
         if (q->streams[0] != CUE_STREAM_PENDING) {
-            func_002942B8(q->streams[0], 0, 0);
+            op_oef2_stream_load(q->streams[0], 0, 0);
             q->streams[0] = CUE_STREAM_PENDING;
         }
         return;
     }
     if (q->streams[1] != 0) {
         if (q->streams[1] != CUE_STREAM_PENDING) {
-            func_002942B8(q->streams[1], 1, 0);
+            op_oef2_stream_load(q->streams[1], 1, 0);
             q->streams[1] = CUE_STREAM_PENDING;
         }
     }
@@ -1043,7 +1043,7 @@ int op_oef2_se_3d_on(Oef2SoundCue *ent, const float *position, int volumeScale)
             n++;
         }
         if (n == 0) {
-            func_00120108(D_005745F0, ent);
+            DebugPrintf(D_005745F0, ent);
         }
         return 1;
     }
@@ -1107,7 +1107,7 @@ int op_oef2_se_on(Oef2SoundCue *ent, int pan, int volumeScale)
             n++;
         }
         if (n == 0) {
-            func_00120108(D_005745F0, ent);
+            DebugPrintf(D_005745F0, ent);
         }
         return 1;
     }

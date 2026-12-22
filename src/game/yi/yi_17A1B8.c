@@ -10,7 +10,7 @@ char *func_002F0458(char *s, int c);
 char *func_002F0DD0(char *s, int c);
 
 
-void func_0017A1B8(void)
+void yiDumpVu1Mem(void)
 {
     u32 *p = (u32 *)0x1100C000;
     u32 i;
@@ -29,7 +29,7 @@ void func_0017A1B8(void)
     }
 }
 
-void func_0017A2A8(void)
+void yiDumpVu1Code(void)
 {
     u32 *p = (u32 *)0x11008000;
     u32 i;
@@ -128,10 +128,10 @@ void func_0017A398(void)
     p10[2] = 5;
     p10[3] = 0;
 
-    func_00184EA0(pkt, 11);
+    yiDrawAcc_SendPacket(pkt, 11);
 }
 
-int func_0017A508(const char *fmt, ...)
+int yiPrintf(const char *fmt, ...)
 {
     char *ap;
 
@@ -210,7 +210,7 @@ const u8 func_0017A600[0x200] __attribute__((section(".text"), aligned(8))) = {
     0x00, 0x00, 0x00, 0x30, 0x6B, 0x06, 0x00, 0x00, /* _ */
 };
 
-void func_0017A800(char *path, char *dir, char *base, char *ext)
+void yiSplitPath(char *path, char *dir, char *base, char *ext)
 {
     char *sep;
     char *dot;
@@ -254,7 +254,7 @@ void func_0017A800(char *path, char *dir, char *base, char *ext)
     }
 }
 
-void func_0017A930(char *s)
+void yiStrToLower(char *s)
 {
     while (*s != 0) {
         *s = func_002F2110(*s);
@@ -262,7 +262,7 @@ void func_0017A930(char *s)
     }
 }
 
-void func_0017A978(char *s)
+void yiStrToUpper(char *s)
 {
     while (*s != 0) {
         *s = func_002F2130(*s);

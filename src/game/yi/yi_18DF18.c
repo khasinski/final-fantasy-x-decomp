@@ -4,7 +4,7 @@
 #include "ffx/yi_snd_req.h"
 
 int Native_8034_FpDispDebug(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019D038();
+    pppFpDispDebug_thunk();
     return 1;
 }
 

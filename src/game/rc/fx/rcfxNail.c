@@ -16,7 +16,7 @@ RcfxNail *rcfxNailNew(void) {
 void rcfxNailDelete(RcfxForce *force) {
     RcfxNail *p = (RcfxNail *)force;
     rcfxNailFini(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcfxNailInit(RcfxNail *o) {
@@ -38,19 +38,19 @@ void rcfxNailInit(RcfxNail *o) {
 
 void rcfxNailFini(RcfxNail *p) {
     if (p->indices) {
-        func_0018FC10(p->indices);
+        _rcFree(p->indices);
         p->indices = 0;
     }
     if (p->local) {
-        func_0018FC10(p->local);
+        _rcFree(p->local);
         p->local = 0;
     }
     if (p->target) {
-        func_0018FC10(p->target);
+        _rcFree(p->target);
         p->target = 0;
     }
     if (p->current) {
-        func_0018FC10(p->current);
+        _rcFree(p->current);
         p->current = 0;
     }
 }

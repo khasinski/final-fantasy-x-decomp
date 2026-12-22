@@ -61,7 +61,7 @@ int Native_Cam_6064_Poll(Actor *a, AtelOpState *op)
     return r;
 }
 
-ScriptSpline *func_00157208(Actor *a, int i)
+ScriptSpline *MsAtelGetSpline(Actor *a, int i)
 {
     ScriptSpline *rec;
 
@@ -83,7 +83,7 @@ int MsAtelCameraSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
     int n = AtelPopStackInteger(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
-    ScriptSpline *v = func_00157208(a, AtelPopStackInteger(a, ctx));
+    ScriptSpline *v = MsAtelGetSpline(a, AtelPopStackInteger(a, ctx));
 
     if (v) {
         MsCameraSetSpline(h, which, v, x, y, n);
@@ -174,9 +174,9 @@ int func_001575D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     ScriptSpline *v2;
 
     v1 = AtelPopStackInteger(a, ctx);
-    v2 = func_00157208(a, AtelPopStackInteger(a, ctx));
+    v2 = MsAtelGetSpline(a, AtelPopStackInteger(a, ctx));
     if (v2) {
-        func_001A8C28(MsAtelGetCamera(a, 0, 0), 0, v2, 0.0f, v1);
+        MsCameraSetSplineFilter(MsAtelGetCamera(a, 0, 0), 0, v2, 0.0f, v1);
     }
     return 0;
 }
@@ -189,9 +189,9 @@ int func_00157668(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     v1 = AtelPopStackInteger(a, ctx);
     f = AtelPopStackFloat(a, ctx);
-    v2 = func_00157208(a, AtelPopStackInteger(a, ctx));
+    v2 = MsAtelGetSpline(a, AtelPopStackInteger(a, ctx));
     if (v2) {
-        func_001A8C28(MsAtelGetCamera(a, 0, 0), 0, v2, f, v1);
+        MsCameraSetSplineFilter(MsAtelGetCamera(a, 0, 0), 0, v2, f, v1);
     }
     return 0;
 }
@@ -202,9 +202,9 @@ int func_00157710(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     ScriptSpline *v2;
 
     v1 = AtelPopStackInteger(a, ctx);
-    v2 = func_00157208(a, AtelPopStackInteger(a, ctx));
+    v2 = MsAtelGetSpline(a, AtelPopStackInteger(a, ctx));
     if (v2) {
-        func_001A7530(MsAtelGetCamera(a, 0, 0), 1, v2, v1);
+        MsCameraSetSpline2(MsAtelGetCamera(a, 0, 0), 1, v2, v1);
     }
     return 0;
 }

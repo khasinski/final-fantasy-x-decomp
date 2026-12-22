@@ -131,7 +131,7 @@ s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
 
     switch (state) {
     case 0:
-        if (func_00138638() != 0) {
+        if (AtelGetBindMaskStatus() != 0) {
             break;
         }
         state = 1;
@@ -142,7 +142,7 @@ s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
         if (TkSndReportStatus() != 0) {
             break;
         }
-        if (func_0015A550() != 0) {
+        if (MovieIsActive() != 0) {
             break;
         }
         Atel_SetBindMask(a->id);

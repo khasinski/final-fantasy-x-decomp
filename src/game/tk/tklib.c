@@ -9,12 +9,12 @@
 
 int func_00124FE8(int a, u16 b);
 
-void func_00124440(void)
+void TkStoreLang(void)
 {
     D_00580E68 = FFXGetLang();
 }
 
-u8 func_00124468(void)
+u8 TkGetSavedLang(void)
 {
     return D_00580E68;
 }
@@ -62,7 +62,7 @@ void TkMsImportantSet(int a)
     }
 }
 
-void func_00124528(int i)
+void TkMsImportantClear(int i)
 {
     MsImportantReset(i);
 }
@@ -167,7 +167,7 @@ void *TkMalloc(s32 size)
 {
     s32 n = (size + 0x7FF) / 0x800 * 0x800;
 
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     return user_malloc(n, 4, 0, -1);
 }
 
@@ -185,7 +185,7 @@ void TkMemUnlock(int unused)
 
 void TkFree(void *buffer)
 {
-    func_0011D590(buffer, 4);
+    user_free(buffer, 4);
     Sg_MemCheck(0, D_0056A080, 0x18E);
     Sg_MemCheck(1, D_0056A080, 0x18F);
 }
@@ -207,7 +207,7 @@ SaveData *TkGetSaveEventAddress(void)
     return MsGetSaveEventAddress();
 }
 
-void func_00124848(s32 v)
+void TkSetFadeOut(s32 v)
 {
     D_00580E48 = v;
 }
@@ -418,10 +418,10 @@ void func_00124D70(s32 prio)
     ChangeThreadPriority(GetThreadId(), prio);
 }
 
-void func_00124DA0(void)
+void TkRemoveScene(void)
 {
     if (D_00580E4C != 0) {
-        func_0020A7B8();
+        TOInitSceneMessageWindow();
         AtelEventRemove();
         D_00580E4C = 0;
     }
@@ -438,8 +438,8 @@ void func_00124E00(int v)
 {
     MsCameraInit();
     TOAllCloseMessageWindow();
-    func_0020A7B8();
-    func_00124DA0();
+    TOInitSceneMessageWindow();
+    TkRemoveScene();
     AtelEventSetUp(v);
     D_00580E44 = 0;
     D_00580E4C = 1;
@@ -474,7 +474,7 @@ void TkCtrl(void)
     TkSndUpdate2();
 }
 
-void func_00124F08(void)
+void TkVU1SyncPath(void)
 {
     func_00124FE8(0, 0);
 }
@@ -483,7 +483,7 @@ void func_00124F18(int a)
 {
     DmaChannel *p;
 
-    func_00124F08();
+    TkVU1SyncPath();
     FlushCache(0);
     SYNC();
     SYNC_P();
@@ -516,7 +516,7 @@ int func_00124FE8(int a, u16 b)
     return func_002DA610(a, b);
 }
 
-void func_00125008(void) {
+void TkDrawDebug(void) {
 }
 
 void AtelDrawSemiTrans_thunk(void)
@@ -551,10 +551,10 @@ void func_00125068(void)
 
 void TkRemove(void)
 {
-    func_001458A8();
+    AtelRemoveTotal();
     func_002D9188();
     Pad_PortClose(-1, 0);
-    func_002D24F8();
+    TkTermThreads();
     if (TkIsDebug()) {
         func_2064640();
     }
@@ -563,7 +563,7 @@ void TkRemove(void)
     func_0020A818();
 }
 
-void *func_001250E8(int a, int b)
+void *TkCdReadWithMalloc(int a, int b)
 {
     SysVt *api = GetCD();
     u8 *buffer;
@@ -631,7 +631,7 @@ int TkCdReadSync(int v)
     return GetCD()->f8(v);
 }
 
-void *func_001253A0(int a, int b, int minimum)
+void *TkCdReadWithMalloc2(int a, int b, int minimum)
 {
     SysVt *api = GetCD();
     int size;
@@ -661,7 +661,7 @@ s32 TkCdSize(int a, int b)
 
 void func_001254B8(void)
 {
-    D_0030893C = func_001250E8(0x18, 4);
+    D_0030893C = TkCdReadWithMalloc(0x18, 4);
 }
 
 void func_001254E0(void) {
@@ -695,7 +695,7 @@ void func_00125560(void)
     if (D_00308938 != 0) {
         TkFree(D_00308938);
     }
-    D_00308938 = func_001253A0(0x19, 0, 0x8000);
+    D_00308938 = TkCdReadWithMalloc2(0x19, 0, 0x8000);
 }
 
 void TkInitWork(void)
@@ -725,7 +725,7 @@ extern DiscInfo125638 D_0056A118;
 extern const char D_0056A128[];
 extern const char D_0056A138[];
 extern const char D_0056A148[];
-void func_00165DF0(int *src);
+void file_offset_get(int *src);
 void func_00164A80(int a);
 void sa_cd_callback_init(int a);
 
@@ -738,7 +738,7 @@ void TkInitStartMap(void)
             func_002EF240(D_0056A128, info.a[0]);
             func_002EF240(D_0056A138, info.a[1]);
             func_002EF240(D_0056A148, info.a[2]);
-            func_00165DF0(info.a);
+            file_offset_get(info.a);
         }
     }
     func_00164A80(0);
@@ -755,9 +755,9 @@ void TkInitScene_SendShoutStream(void)
 
     func_00125558(D_0056A158);
     size = TkCdSize(0x18, 5);
-    buffer = func_001250E8(0x18, 5);
+    buffer = TkCdReadWithMalloc(0x18, 5);
     func_00125558(D_0056A160);
-    func_002D7738(buffer, size);
+    SndStandbyShoutStream(buffer, size);
     func_00125558(D_0056A168);
     SndDataSendSync(1);
     if (buffer != 0)
@@ -784,9 +784,9 @@ void TkInitScene_LoadShoutStream(void)
 
     func_00125558(D_0056A198);
     TkCdSize(0x18, 0);
-    buffer = func_001250E8(0x18, 0);
+    buffer = TkCdReadWithMalloc(0x18, 0);
     func_00125558(D_0056A1A8);
-    func_00252598(buffer);
+    SqsSeBlockDataSend(buffer);
     func_00125558(D_0056A1B8);
     SndDataSendSync(1);
     SqsReportStandbyStatus(1);
@@ -817,7 +817,7 @@ extern const char D_0056A298[];
 static inline void tkLoadOptionalBuffer(int id, int load, void **buf, int *size)
 {
     if (load) {
-        *buf = func_001250E8(id, 1);
+        *buf = TkCdReadWithMalloc(id, 1);
         *size = TkCdSize(id, 1);
     } else {
         *buf = 0;
@@ -825,7 +825,7 @@ static inline void tkLoadOptionalBuffer(int id, int load, void **buf, int *size)
     }
 }
 
-void func_001258D0(int load)
+void TkSqsLoadWaveInfo(int load)
 {
     void *buf;
     int size;
@@ -848,7 +848,7 @@ void func_001258D0(int load)
     }
 }
 
-void func_001259B8(int load)
+void TkSqsLoadInfo(int load)
 {
     void *buf;
     int size;
@@ -875,7 +875,7 @@ void TkInitSoundData(void)
     func_00125558(D_0056A2B0);
     SndInitWork();
     func_00125558(D_0056A2C0);
-    func_001258D0(1);
+    TkSqsLoadWaveInfo(1);
     func_00125558(D_0056A2D0);
     SndSortCommonWaveWithSet(0);
     func_00125558(D_0056A2E0);
@@ -883,7 +883,7 @@ void TkInitSoundData(void)
     func_00125558(D_0056A2F0);
     func_00125878();
     func_00125558(D_0056A300);
-    func_001259B8(1);
+    TkSqsLoadInfo(1);
     func_00125558(D_0056A310);
     TkInitScene_SendShoutStream();
     func_00125558(D_0056A318);
@@ -907,7 +907,7 @@ void TkRefreshHDDMode(void)
 
 void func_00125BA8(void)
 {
-    func_001258D0(0);
+    TkSqsLoadWaveInfo(0);
 }
 
 void func_00125BB0(void)
@@ -915,7 +915,7 @@ void func_00125BB0(void)
     func_00125BA8();
 }
 
-void func_00145C10(void);
+void AtelInitSaveWork(void);
 int func_00138220(void);
 
 void TkInitSaveWork(void)
@@ -971,7 +971,7 @@ void TkInitSaveWork(void)
     s->dispatchAllBattleEndSignals = 0;
     s->sphereMonitor = 0;
     s->textEC[0] = 0;
-    func_00145C10();
+    AtelInitSaveWork();
     TkRefreshSoundMode();
     if (func_00138220() != 0) {
         MsSetSaveConfigEnglish(1);
@@ -1006,21 +1006,21 @@ void func_00125DC8(void)
     *p = 0;
 }
 
-void func_00125E20(void)
+void TkLoadVibrate(void)
 {
     TkCdRead(0x18, 8, &D_00588EC0);
 }
 
 void func_00125E38(void)
 {
-    func_00125E20();
+    TkLoadVibrate();
 }
 
 extern char D_0056A328[], D_0056A338[], D_0056A340[], D_0056A350[], D_0056A358[];
 extern char D_0056A370[], D_0056A380[], D_0056A390[], D_0056A398[], D_0056A3A0[], D_0056A3A8[], D_0056A3B8[];
 void func_20645E0(void);
-void func_002D8978(void);
-void func_002D2370(void);
+void TkInitDeci2(void);
+void TkInitThreads(void);
 void TkInitMc(void);
 s32 read_thread_init(void);
 void printf_cut(void);
@@ -1039,9 +1039,9 @@ void func_00125E40(void)
     TkInitWork();
     if (TkIsDebug() != 0) {
         func_20645E0();
-        func_002D8978();
+        TkInitDeci2();
     }
-    func_002D2370();
+    TkInitThreads();
     func_00125028();
     TkOpenControler(0, 0);
     TkOpenControler(1, 0);
@@ -1094,10 +1094,10 @@ void func_00125E40(void)
     }
     switch (FFXGetVideoMode()) {
     case 0:
-        func_002D63D8(0);
+        SndSetCycleMode(0);
         break;
     case 1:
-        func_002D63D8(1);
+        SndSetCycleMode(1);
         break;
     }
     func_00125558(D_0056A370);
@@ -1112,6 +1112,6 @@ void func_00125E40(void)
     eiAbmLoad();
     func_00125558(D_0056A3A8);
     func_00242050();
-    func_00124440();
+    TkStoreLang();
     func_00125558(D_0056A3B8);
 }

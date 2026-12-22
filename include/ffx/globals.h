@@ -445,8 +445,8 @@ extern W10Pad D_0078ACC8[8][1]; /* DEBT(TYPE): inner dimension 1 reproduces the 
 extern W10PadInfo D_0078AE80[2][1]; /* [port][slot] */
 extern PadBuffer D_0078AEC0[2][1]; /* [port][slot] DMA buffers */
 extern u8 D_0078B0C0[8][1][16]; /* DEBT(TYPE): see above; button-bit remap tables */
-/* volatile: shared with the vblank interrupt handler func_002D3E78 (sync ... ei, registered via
- * TkSetVsyncHandler), which bumps B100/B110 in func_002D3E08 and stores GS_CSR into B134; TkSyncV
+/* volatile: shared with the vblank interrupt handler VsyncHandler (sync ... ei, registered via
+ * TkSetVsyncHandler), which bumps B100/B110 in TkIncSyncVCounter and stores GS_CSR into B134; TkSyncV
  * polls B100 and reads B130/B134 in the main thread. */
 extern volatile s32 D_0078B0E0;
 extern volatile s32 D_0078B0F0;

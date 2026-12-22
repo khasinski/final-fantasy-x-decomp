@@ -4,7 +4,7 @@
 #include "ffx/atel_movie.h"
 #include "ffx/atel_actor_table.h"
 
-void func_00143BD0(int id) {
+void AtelClearCtrlBreakPointers(int id) {
     EvGameState *old = AtelChangeCurrentCtrl(id);
     int i;
 
@@ -58,7 +58,7 @@ void AtelInitInternalActorWork(int id) {
     }
 }
 
-int func_00143D78(void) {
+int AtelGetEventMapCameraId(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     int r = D_0058E3D8->script->h18;
 
@@ -72,7 +72,7 @@ int AtelRequestMapCamera(ScrBlobQ *a) {
     int t;
 
     if (x != 0xFFFF) {
-        t = func_0013A2E8(a, -1)->h06;
+        t = AtelGetBinHdrCamInfo(a, -1)->h06;
         if (t != 0) {
             AtelRegistSignal(0xFFFF, x, 0, 1, t);
             r = 1;
@@ -267,12 +267,12 @@ void Atel_InitFreeSignals(Actor *a)
     } while (remaining >= 0);
 }
 
-u8 *func_00144158(Actor *a) {
+u8 *AtelGetBattleIdAdrs2(Actor *a) {
     return &a->battleCharacterId;
 }
 
 u8 *AtelGetBattleIdAdrs(int id) {
-    return func_00144158(AtelGetBasicWork(id));
+    return AtelGetBattleIdAdrs2(AtelGetBasicWork(id));
 }
 
 extern void AtelResetLevel(Actor *a, int i);
@@ -338,12 +338,12 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
             bind->index = p4;
             AtelResetLevel(a, j);
             if (a->hdr->type == 1) {
-                func_00142C40(a, bind, j);
+                AtelInitLevelMoveParams(a, bind, j);
             }
         }
     after_bind:;
     }
-    func_0013D830(id, 1.0f);
+    AtelSetActorSpeed(id, 1.0f);
     a->flags34.bits.b1 = 1;
     a->flags34.bits.b2 = 1;
     a->flags34.bits.b3 = 1;
@@ -529,7 +529,7 @@ void AtelInitSourceCodeDebugWork(int id, AtelDbgWork *src)
     }
 }
 
-void func_00144938(int i) {
+void AtelRemoveCtrlWork(int i) {
     EvGameState *r = AtelGetCtrlWork(i);
 
     r->flags.w &= ~1;
@@ -561,7 +561,7 @@ void Event_SetPlayer(int id)
 void AtelSetMenuExecStatus(int v);
 
 void Atel_ResetMsgWindowBank(s32 mode) {
-    s32 old = func_00138C68();
+    s32 old = AtelGetMenuExecStatus();
     AtelMessageWindow *win;
     s32 i;
 
@@ -585,7 +585,7 @@ void Atel_ResetMsgWindowBank(s32 mode) {
     AtelSetMenuExecStatus(old);
 }
 
-void func_00144A90(void) {
+void AtelResetMsgWindowBanks(void) {
     int i = 0;
 
     do {
@@ -624,7 +624,7 @@ void AtelUpdateWindowStatus(void)
         }
     }
     if (D_0058E3D8->controllerId == 0) {
-        if (D_0058E3D8->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !func_00138C68() && !MsBattleCheck_thunk()) {
+        if (D_0058E3D8->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !AtelGetMenuExecStatus() && !MsBattleCheck_thunk()) {
             int c = D_0058E3D8->b1EA;
             c--;
             if (c == 0) {
@@ -649,7 +649,7 @@ void AtelUpdateWindowStatus(void)
         }
         D_0058E3D8->flags.init.b28 = ((D_0058E3D8->flags.u & 0x402) != 2);
     }
-    func_0020B6A8(activeWindow);
+    TOSetMessageWindowFocus(activeWindow);
 }
 
 int Atel_WindowsBusy(void)
@@ -675,7 +675,7 @@ int Atel_WindowsBusy(void)
     return 0;
 }
 
-void func_00144D48(AtelRumbleBank *v) {
+void AtelSetVibrateStreamExt(AtelRumbleBank *v) {
     D_0058E3D8->rumbleBank = v;
 }
 
@@ -778,7 +778,7 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
         r->eventLineCount = 0;
         r->backgroundCount = 0;
     }
-    func_00143BD0(a0);
+    AtelClearCtrlBreakPointers(a0);
     for (i = 0; i < 32; i++) {
         r->subA4[i].b0 = 0;
         r->subA4[i].b1 = 0;
@@ -786,7 +786,7 @@ EvGameState *AtelRequireCtrlWork(int a0, ScrBlobQ *a1, u8 *actorWork, s32 actorW
     for (i = 7; i >= 0; i--) {
         r->pairs1A4[i].w0 = 0;
     }
-    func_0013AC00();
+    AtelClearBasicWorkCache();
     return r;
 }
 
@@ -795,7 +795,7 @@ void AtelSetUpCtrlWork(int i) {
 
     w->flags.w |= 1;
     if (w->actorWork == 0) {
-        func_0013AB38(0, 8);
+        AtelReportError(0, 8);
     }
     if (w->getActor == 0) {
         w->getActor = AtelGetBasicWork;
@@ -807,7 +807,7 @@ void AtelSetUpCtrlWork(int i) {
         w->onEvent = Atel_CtrlExec;
     }
     if (w->beforeExec == 0) {
-        w->beforeExec = func_00140468;
+        w->beforeExec = Atel_WorkerPlaceChr;
     }
     if (w->afterExec == 0) {
         w->afterExec = Atel_WorkerFrame;
@@ -821,13 +821,13 @@ void func_00145148(int id)
 {
     EvGameState *r;
 
-    func_0013AC00();
+    AtelClearBasicWorkCache();
     r = AtelGetCtrlWork(id);
     r->activeFrames = 0;
     r->flags.w &= ~1;
 }
 
-int func_00145188(int id)
+int AtelGetCtrlWorkStatus(int id)
 {
     return AtelGetCtrlWork(id)->flags.byte & 1;
 }
@@ -937,7 +937,7 @@ int AtelGetNowCtrlTopId(void)
     return h;
 }
 
-int func_00145558(void)
+int AtelEventGetNowCtrlTopId(void)
 {
     EvGameState *a = AtelChangeCurrentCtrl(0);
     int r = AtelGetNowCtrlTopId();
@@ -946,7 +946,7 @@ int func_00145558(void)
     return r;
 }
 
-int func_001455A0(void)
+int AtelGetTotalActorNumber(void)
 {
     AtelGetCtrlworkActorTotal(D_0058E3D8);
     return D_0058E3D8->actorCount;
@@ -962,7 +962,7 @@ int AtelGetTotalActorNumber2(void)
     return AtelGetCtrlworkActorTotal(s) - (a + b + c);
 }
 
-int func_00145628(Actor *a) {
+int AtelGetActorId(Actor *a) {
     return a->id;
 }
 
@@ -1008,7 +1008,7 @@ void Atel_ExecCtrlWorks(int from, int to)
     EvGameState *saved = D_0058E3D8;
     int i;
 
-    func_0013A940();
+    AtelUpdatePadState();
     for (i = from; i < to; i++) {
         AtelChangeCurrentCtrl(i);
         D_0058E3E0 = i;
@@ -1045,12 +1045,12 @@ void AtelInitActor(void)
     }
 }
 
-void func_001458A8(void)
+void AtelRemoveTotal(void)
 {
-    func_0014E800();
+    AtelRemoveActorBuffer();
 }
 
-void func_001458B0(int id, ScrBlobQ *bin, int aux, int index)
+void AtelBindActorHeader(int id, ScrBlobQ *bin, int aux, int index)
 {
     Actor *x;
     int i;

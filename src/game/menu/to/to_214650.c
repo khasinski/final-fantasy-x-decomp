@@ -14,11 +14,11 @@ extern char D_00570D20[];
 void TOBtlInitChrNum(void);
 void TOBtlInitStatusWin(void);
 void TOBtlInitEnemyLimit(void);
-void func_00218928(void);
+void TOBtlInitInfoWin(void);
 void TOBtlInitInfoWinMes(void);
-void func_002180A0(void);
+void TOBtlClearHelpText(void);
 void TOBtlInitSimpleHelpMes(int a);
-void func_0021A8F0(void);
+void TOBtlDrawLimitTimer(void);
 void TOBtlInitLimitTimer(void);
 
 void TOBtlInit(void)
@@ -68,9 +68,9 @@ void TOInitBtlWindow(void)
     TOBtlInitChrNum();
     TOBtlInitStatusWin();
     TOBtlInitEnemyLimit();
-    func_00218928();
+    TOBtlInitInfoWin();
     TOBtlInitInfoWinMes();
-    func_002180A0();
+    TOBtlClearHelpText();
     TOBtlInitSimpleHelpMes(0);
     TOBtlInitSimpleHelpMes(1);
     TOBtlInitLimitTimer();
@@ -84,7 +84,7 @@ void TOControlBtlWindow(void)
     BattleMenuWindow *r;
 
     TOSeqCtrl(2);
-    func_0021D6C8();
+    TOBtlLoadTargetLists();
     func_00216FD8(0);
     func_00216FD8(1);
     TOBtlCtrlStatusWin();
@@ -149,7 +149,7 @@ void TODrawBtlWindow(void)
         return;
     }
     MsBattleCursorCalc();
-    func_001FAB08();
+    TOMkpSetEnvBtlWindow();
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOSeqDraw(2, 0);
     TOBtlDrawDamageValue2();
@@ -166,7 +166,7 @@ void TODrawBtlWindow(void)
     TOBtlDrawAuronLimitWindow();
     TOBtlDrawTidusLimitWindow();
     TOBtlDrawLuluLimitWindow();
-    func_0021A8F0();
+    TOBtlDrawLimitTimer();
     if (D_00692038 != 0) {
         TOBtlDrawActiveChrCursor(D_003252A4);
         TOBtlDrawCtbWindow(D_0032436E, D_00324370);
@@ -200,8 +200,8 @@ void TOBtlInitAnm(void);
 void TOBtlInitCtbWindow(void);
 void TOBtlInitChrNum(void);
 void TOBtlInitStatusWin(void);
-void func_002180A0(void);
-void func_00218928(void);
+void TOBtlClearHelpText(void);
+void TOBtlInitInfoWin(void);
 void TOBtlInitLimitTimer(void);
 int TOBtlSetNextAction(int, int);
 
@@ -220,10 +220,10 @@ void TOSetBtlActiveChr(int id)
         TOBtlInitCtbWindow();
         TOBtlInitChrNum();
         TOBtlInitStatusWin();
-        func_002180A0();
+        TOBtlClearHelpText();
         TOBtlInitSimpleHelpMes(0);
         TOBtlInitSimpleHelpMes(1);
-        func_00218928();
+        TOBtlInitInfoWin();
         TOBtlInitInfoWinMes();
         TOBtlInitLimitTimer();
         D_00692038 |= 1 << id;
@@ -457,7 +457,7 @@ void TOBtlFinishCommand(void)
     D_003252A4 = 0xFF;
 }
 
-void func_002155F0(U3Rect *r, int x, int y, int w, int h)
+void TOMakeClampedRect(U3Rect *r, int x, int y, int w, int h)
 {
     r->x1 = x + w;
     r->x0 = x;
@@ -517,7 +517,7 @@ s32 TOCheckBtlCommandTarget(s32 a, s32 b) {
     s32 temp_3;
 
     __asm__("" : : : "memory"); /* DEBT(ORDER): keep setup calls after the entry barrier */
-    func_0021D7A0(a, b);
+    TOBtlInitTargetWork(a, b);
     TOBtlMakeTargetListBit();
     TOBtlMakeTargetGroupBit();
     TOBtlMakeTargetChrStatusBit();
@@ -613,7 +613,7 @@ void TOBtlSetCommand(int idx, int a1, int cmd)
     }
     {
         BattleMenuWindow *r3 = &D_003249C0[idx];
-        func_00215B78(r3, r3->kind);
+        TOBtlSetWindowItems(r3, r3->kind);
         TOBtlSetWindowLayout(r3);
         TOBtlSetCallback(r3);
     }
@@ -631,7 +631,7 @@ void TOBtlSetTarget(int i, int a, int b)
     TOBtlSetTargetCallback(r);
 }
 
-void func_00215B78(BattleMenuWindow *o, int b)
+void TOBtlSetWindowItems(BattleMenuWindow *o, int b)
 {
     o->items = TOGetSaveWindow(o->owner, b, &o->count);
     o->draw = func_0021BDC0;
@@ -1185,7 +1185,7 @@ void _TOBtlDrawTargetCursor(void)
     for (i = 0; i < 28; i++) {
         if ((toTarget.selectedMask >> i) & 1) {
             MsGetChrTargetPos(i, &x, &y);
-            func_001F23E8();
+            TOMkpSetEnvWindowSheet();
             if (i < 20) {
                 func_001FE7F8(4, x, y);
             } else {

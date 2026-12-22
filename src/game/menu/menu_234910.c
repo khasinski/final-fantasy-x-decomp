@@ -25,7 +25,7 @@ void TkMenuOpenNameEntry(int a, int b)
     if (b == 11) {
         name = MsGetSaveChrName(11);
         if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-            func_0014D610(TOMenuGetNameMes(D_00325B18[11].id), name);
+            Atel_NameToLang1(TOMenuGetNameMes(D_00325B18[11].id), name);
         } else {
             func_002F072C(name, (char *)TOMenuGetNameMes(D_00325B60[11].id));
         }

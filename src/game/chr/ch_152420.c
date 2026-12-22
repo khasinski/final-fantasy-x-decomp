@@ -124,7 +124,7 @@ int Native_5057_ChrSetBoneUpdate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_5058_ChrAllBoneUpdate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00107C40(AtelPopStackInteger(a, ctx));
+    Ch_AllSetCalcNorm(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -196,7 +196,7 @@ int Native_505d_ChrGetMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    return func_00105E48(chr);
+    return Ch_MotionGetSequence(chr);
 }
 
 float Native_505e_ChrGetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)

@@ -16,8 +16,8 @@ void TkMn2SaveFontShade(void);
 void TkMn2RestoreFontShade(void);
 void func_00226290(int x, int y, int k);
 void MenuDrawChrNameOrCommand(int id, int x, int y, int z);
-void func_00226770(int id, int x, int y, int z);
-void func_00226800(int id, int x, int y, int z);
+void TkMenuDrawMenuCommand(int id, int x, int y, int z);
+void TkMenuDrawMenuAbility(int id, int x, int y, int z);
 
 void TkMn2InitStatusBG(void)
 {
@@ -42,7 +42,7 @@ s16 TkMn2GetStatusBG(void)
     return D_00693A76;
 }
 
-void func_00228B90(s16 *dst, int a1)
+void TkMn2GetStatusWeaponMesPos(s16 *dst, int a1)
 {
     if (a1) {
         dst[0] = D_006939A8[0] + D_006938B8[0];
@@ -53,7 +53,7 @@ void func_00228B90(s16 *dst, int a1)
     }
 }
 
-void func_00228BE8(s16 *dst, int a1)
+void TkMn2GetStatusWeaponMesPos2(s16 *dst, int a1)
 {
     if (a1) {
         dst[0] = D_006939C0[0] + D_006938B8[0];
@@ -175,10 +175,10 @@ void TkMenuCtrlStatus(Task *t)
         } else if (TkMenuGetPlayerListMax() >= 2 && func_002429D0() != 0) {
             if ((rep & 4) && pad == 4) {
                 SndSepPlaySimple(0x80000004);
-                func_002429F0();
+                TkMenuSetPrevPlayer();
             } else if ((rep & 8) && pad == 8) {
                 SndSepPlaySimple(0x80000004);
-                func_00242980();
+                TkMenuSetNextPlayer();
             }
         }
         break;
@@ -323,7 +323,7 @@ void TkMn2DrawStatusBG(int a, int b)
     }
 }
 
-void func_00229820(int x, int y, int cur, int max)
+void TkMn2DrawOverDriveGauge(int x, int y, int cur, int max)
 {
     int w;
     int h;
@@ -374,9 +374,9 @@ void MenuPlayer_DrawFaceSlide(int x, int y, int a, int b, int c)
 
     b = TkMenuGetPlayerFromIndex(b);
     c = TkMenuGetPlayerFromIndex(c);
-    func_00225800(x, y, D_00693A60, D_00693A64);
+    TkMn2DrawScissorRect(x, y, D_00693A60, D_00693A64);
     if (TOMenuGetFirstReadEndFlag() != 0) {
-        func_00225B40(x, y, b);
+        TkMn2DrawCharFace(x, y, b);
     }
     if (a != 0) {
         alpha = (0x1000 - (a < 0 ? -a : a)) >> 5;
@@ -384,7 +384,7 @@ void MenuPlayer_DrawFaceSlide(int x, int y, int a, int b, int c)
         TkMn2SaveFontShade();
         TkMn2SetFontShade(0x80, 0x80, 0x80, alpha);
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            func_00225B40(x2, y, c);
+            TkMn2DrawCharFace(x2, y, c);
         }
         TkMn2RestoreFontShade();
     }
@@ -398,9 +398,9 @@ void MenuSummon_DrawFaceSlide(int x, int y, int a, int b, int c)
 
     b = TkMenuGetSummonFromIndex(b);
     c = TkMenuGetSummonFromIndex(c);
-    func_00225800(x, y, D_00693A60, D_00693A64);
+    TkMn2DrawScissorRect(x, y, D_00693A60, D_00693A64);
     if (TOMenuGetFirstReadEndFlag() != 0) {
-        func_00225B40(x, y, b);
+        TkMn2DrawCharFace(x, y, b);
     }
     if (a != 0) {
         alpha = (0x1000 - (a < 0 ? -a : a)) >> 5;
@@ -408,21 +408,21 @@ void MenuSummon_DrawFaceSlide(int x, int y, int a, int b, int c)
         TkMn2SaveFontShade();
         TkMn2SetFontShade(0x80, 0x80, 0x80, alpha);
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            func_00225B40(x2, y, c);
+            TkMn2DrawCharFace(x2, y, c);
         }
         TkMn2RestoreFontShade();
     }
     TkMn2DrawScissorClear();
 }
 
-void func_00229BE8(int x, int y, int a, int b, int c)
+void MenuNameEntry_DrawCharFaceSlide(int x, int y, int a, int b, int c)
 {
     int alpha;
     int x2;
 
-    func_00225800(x, y, D_00693A60, D_00693A64);
+    TkMn2DrawScissorRect(x, y, D_00693A60, D_00693A64);
     if (TOMenuGetFirstReadEndFlag() != 0) {
-        func_00225B40(x, y, b);
+        TkMn2DrawCharFace(x, y, b);
     }
     if (a != 0) {
         alpha = (0x1000 - (a < 0 ? -a : a)) >> 5;
@@ -430,7 +430,7 @@ void func_00229BE8(int x, int y, int a, int b, int c)
         TkMn2SaveFontShade();
         TkMn2SetFontShade(0x80, 0x80, 0x80, alpha);
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            func_00225B40(x2, y, c);
+            TkMn2DrawCharFace(x2, y, c);
         }
         TkMn2RestoreFontShade();
     }
@@ -450,9 +450,9 @@ void MenuStatus_OffsetRect(int dx, int dy, U3Box *dst, U3Box *src, int size)
 
 extern u16 D_00693A78[];
 
-extern void func_00226E90(FlagRec *);
-extern void func_00226F28(FlagRec *);
-extern void func_00227070(int, int, int, int);
+extern void TkMn2DrawCommonPlateL(FlagRec *);
+extern void TkMn2DrawCommonPlateR(FlagRec *);
+extern void TkMn2DrawWeaponName(int, int, int, int);
 
 void DrawLimitPageOverDrive(int x, int y, int chr)
 {
@@ -468,7 +468,7 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_00693918, 0);
         func_00226FC0(&box);
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_006938E8, 0);
-        func_00226E90(&box);
+        TkMn2DrawCommonPlateL(&box);
         func_00226E10(D_00693918.rect[0] + D_00693A08[0] + dx,
                       D_00693918.rect[1] + D_00693A08[1] + dy, 0x109);
         {
@@ -480,7 +480,7 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
         off = 0xF;
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_006938E8, 1);
         box.x08 = ((FlagRec *)&D_00693900)->x0C;
-        func_00226E90(&box);
+        TkMn2DrawCommonPlateL(&box);
         {
             int tx = dx + 0x10;
             px = D_006938E8.rect[0] + D_00693A20[0] + tx;
@@ -488,7 +488,7 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
         }
     }
     func_00226E10(px, py, 0x108);
-    func_00229820(D_00693A30[0] + dx + off, D_00693A30[1] + dy, TkMenuGetLimit(chr), TkMenuGetLimitMax(chr));
+    TkMn2DrawOverDriveGauge(D_00693A30[0] + dx + off, D_00693A30[1] + dy, TkMenuGetLimit(chr), TkMenuGetLimitMax(chr));
     if (chr < 8) {
         px = D_00693930.rect[0] + D_006938D0[0] + dx;
         py = D_00693930.rect[1] + D_006938D0[1] + dy;
@@ -513,11 +513,11 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
 
     r = D_00693948;
     r.rect[0] += x;
-    func_00226FE0(&r);
+    TkMn2DrawCommonWindow(&r);
 
     r = _fr_D_00693960;
     r.rect[0] += x;
-    func_00226E90(&r);
+    TkMn2DrawCommonPlateL(&r);
 
     r = _fr_D_00693978;
     r.rect[0] += x;
@@ -525,11 +525,11 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
 
     r = D_00693990;
     r.rect[0] += x;
-    func_00226FE0(&r);
+    TkMn2DrawCommonWindow(&r);
 
     r = _fr_D_006939A8;
     r.rect[0] += x;
-    func_00226E90(&r);
+    TkMn2DrawCommonPlateL(&r);
 
     r = _fr_D_006939C0;
     r.rect[0] += x;
@@ -537,11 +537,11 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
 
     r = D_006939D8;
     r.rect[0] += x;
-    func_00226F28(&r);
+    TkMn2DrawCommonPlateR(&r);
 
     r = D_006939F0;
     r.rect[0] += x;
-    func_00226F28(&r);
+    TkMn2DrawCommonPlateR(&r);
 
     {
         int cy;
@@ -569,13 +569,13 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
         {
             int wx = x + cx;
             wx += D_006938C0[0];
-            func_00227070(wx, cy + D_006938C0[1], w, 0);
+            TkMn2DrawWeaponName(wx, cy + D_006938C0[1], w, 0);
         }
         a = TkMenuGetArmor(chr);
         cx = _fr_D_006939C0.rect[0];
         cy = _fr_D_006939C0.rect[1];
         if (a != 0xFF) {
-            func_00227070(x + cx + D_006938C0[0], cy + D_006938C0[1], a, 0);
+            TkMn2DrawWeaponName(x + cx + D_006938C0[0], cy + D_006938C0[1], a, 0);
         } else {
             TkMn2DrawMesL(x + cx + D_006938C8[0], cy + D_006938C8[1], TOMenuGetStatusMes(0x17), 0);
         }
@@ -601,10 +601,10 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
     r1.rect[1] += dy;
     r2.rect[1] += dy;
     r3.rect[1] += dy;
-    func_00226FE0(&r0);
-    func_00226E90(&r1);
+    TkMn2DrawCommonWindow(&r0);
+    TkMn2DrawCommonPlateL(&r1);
     func_00226FC0(&r2);
-    func_00226F28(&r3);
+    TkMn2DrawCommonPlateR(&r3);
     func_00226E10(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
     TkMn2DrawMesL(r1.rect[0] + _s16_D_006938B8[0], r1.rect[1] + _s16_D_006938B8[1],
                   idx < D_00693A98 ? TOMenuGetStatusMes(0x15) : TOMenuGetStatusMes(0x16), 0);
@@ -730,7 +730,7 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
     if ((lt18 = (chr < 0x12), !lt18) || chr < 0xE) {
         r = D_00325888;
         r.rect[1] += y;
-        func_00226FE0(&r);
+        TkMn2DrawCommonWindow(&r);
         func_00226E10(D_00325888.rect[0] + D_003258A0[0], y + D_00325888.rect[1] + D_003258A0[1], 0xF3);
         TkMn2DrawMesL(D_00325888.rect[0] + D_003258A8[0], y + D_00325888.rect[1] + D_003258A8[1], TOMenuGetStatusMes(0x1A), 0);
     }
@@ -740,7 +740,7 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
 void func_0022ABC8(void) {
 }
 
-void func_0022ABD0(void)
+void TkMenuStatusClearWindowSlots(void)
 {
     int i;
 
@@ -767,7 +767,7 @@ void MenuStatus_Start(Task *o, int a1)
     TkMn2SeqStartScene(D_00571838);
 }
 
-void func_0022AC90(void)
+void TkMenuStatusCloseAllWindows(void)
 {
     int i;
 
@@ -1086,9 +1086,9 @@ void MenuStatus_WindowDraw(Task *t)
                 if (kind == 1) {
                     MenuDrawChrNameOrCommand(id, x + 0xC, y + 1, 0);
                 } else if (page == 0) {
-                    func_00226800(id, x, y, 0);
+                    TkMenuDrawMenuAbility(id, x, y, 0);
                 } else {
-                    func_00226770(id, x, y, 0);
+                    TkMenuDrawMenuCommand(id, x, y, 0);
                 }
             }
         }

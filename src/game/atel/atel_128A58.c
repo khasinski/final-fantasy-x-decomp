@@ -165,28 +165,28 @@ int Native_0159_PartySlotSetOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_0044_PadHeld(void) {
-    return func_002D26C8(0, 0, func_0013AAD8());
+    return TkGetControlerBind(0, 0, AtelGetPadHeld());
 }
 
 int Native_0045_PadRepeat(void) {
-    return func_002D26C8(0, 0, AtelGetControlerRept());
+    return TkGetControlerBind(0, 0, AtelGetControlerRept());
 }
 
 int func_00129058(void) {
-    return func_002D26C8(0, 0, func_0013AB08());
+    return TkGetControlerBind(0, 0, AtelGetPadRept2());
 }
 
 int Native_0046_PadPressed(void) {
-    return func_002D26C8(0, 0, func_0013AB18());
+    return TkGetControlerBind(0, 0, AtelGetControler());
 }
 
 int Native_0047_PadMapButtons(void) {
-    return func_002D26C8(0, 0, func_0013AB28());
+    return TkGetControlerBind(0, 0, AtelGetPadTrigR());
 }
 
 int Native_0048_PadHeldRaw(void)
 {
-    return func_0013AAD8();
+    return AtelGetPadHeld();
 }
 
 int Native_0049_PadRepeatRaw(void)
@@ -196,59 +196,59 @@ int Native_0049_PadRepeatRaw(void)
 
 int func_00129128(void)
 {
-    return func_0013AB08();
+    return AtelGetPadRept2();
 }
 
 int Native_004a_PadPressedRaw(void)
 {
-    return func_0013AB18();
+    return AtelGetControler();
 }
 
 int Native_004b_PadGetButtonsLow(void)
 {
-    return func_0013AB28();
+    return AtelGetPadTrigR();
 }
 
 s32 Native_004c_PadIsHeld(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_002D26C8(0, 0, func_0013AAD8()) >> bit) & 1;
+    return (TkGetControlerBind(0, 0, AtelGetPadHeld()) >> bit) & 1;
 }
 
 s32 Native_004f_PadIsRepeat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_002D26C8(0, 0, AtelGetControlerRept()) >> bit) & 1;
+    return (TkGetControlerBind(0, 0, AtelGetControlerRept()) >> bit) & 1;
 }
 
 s32 func_00129218(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_002D26C8(0, 0, func_0013AB08()) >> bit) & 1;
+    return (TkGetControlerBind(0, 0, AtelGetPadRept2()) >> bit) & 1;
 }
 
 s32 Native_004d_PadIsPressed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_002D26C8(0, 0, func_0013AB18()) >> bit) & 1;
+    return (TkGetControlerBind(0, 0, AtelGetControler()) >> bit) & 1;
 }
 
 s32 Native_004e_PadTestMapButton(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_002D26C8(0, 0, func_0013AB28()) >> bit) & 1;
+    return (TkGetControlerBind(0, 0, AtelGetPadTrigR()) >> bit) & 1;
 }
 
 s32 Native_0050_PadIsHeldRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_0013AAD8() >> bit) & 1;
+    return (AtelGetPadHeld() >> bit) & 1;
 }
 
 s32 Native_0053_PadIsRepeatRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -262,21 +262,21 @@ s32 func_00129360(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_0013AB08() >> bit) & 1;
+    return (AtelGetPadRept2() >> bit) & 1;
 }
 
 s32 Native_0051_PadIsPressedRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_0013AB18() >> bit) & 1;
+    return (AtelGetControler() >> bit) & 1;
 }
 
 s32 Native_0052_PadTestButtonBit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
-    return (func_0013AB28() >> bit) & 1;
+    return (AtelGetPadTrigR() >> bit) & 1;
 }
 
 int Native_0054_TriggerSetLine(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -518,7 +518,7 @@ int Native_0064_MsgSetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     e->message = Msg_Text(src);
     e->alternateMessage = Msg_Text1(src);
-    e->options = func_0013A900(src, func_00138240());
+    e->options = AtelGetMessageOptions(src, func_00138240());
     return 0;
 }
 

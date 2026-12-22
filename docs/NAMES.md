@@ -62,6 +62,17 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
   (`ActorGetField412`) are left out unless the PS2 function uses the same offset. Many of these names were
   given by ffx-rust or Fahrenheit, not by Square.
 
+- `ps2`, method `agent-review`: the name describes what the C code does and was checked against it. It is
+  a description, not a name recovered from Square. Functions whose purpose is unclear keep `func_XXXXXXXX`.
+
+Script-native tables (`Native_<id>`, id = group digit and index): 16-byte rows with the slots start, poll,
+float result, int result. Bases: 0 `0x308BC0`, 1 `0x3089C8`, 4 `0x30BDE8`, 5 `0x30C258`, 6 `0x30CB48`,
+7 `0x3200A8`, 8 `0x312F00`, 9 `0x321318`, b `0x30D4B8`, c `0x30B2D8`. The suffixes `_Poll` and `_Result`
+are used only when the row fills more than one slot.
+
+A name that is a `_`-bounded part of an applied name (`op_rt_m` and `op_rt_m_yxz`) is skipped as
+`collision-comment-or-part`: `--revert --only` the longer names first, then `--apply` all of them together.
+
 After applying names, delete `build/ee_hasm` and run `tools/eeasm.py asm/nonmatchings build/ee_asm --prune`.
 Then run the full build and every overlay unit: overlays that call a resident function without a prototype
 of their own take it from `include/`, so a rename there can turn the call implicit and change the code.

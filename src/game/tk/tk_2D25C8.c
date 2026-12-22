@@ -46,7 +46,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c) {
     }
 }
 
-int func_002D26C8(s32 a, s32 b, int maskArg) {
+int TkGetControlerBind(s32 a, s32 b, int maskArg) {
     u16 mask = maskArg;
     u8 *map = D_0078B0C0[a][b];
     u16 v = 0;
@@ -60,7 +60,7 @@ int func_002D26C8(s32 a, s32 b, int maskArg) {
     return v;
 }
 
-W10PadEnt *func_002D2730(s32 a, s32 b, s32 c) {
+W10PadEnt *Pad_GetFrame(s32 a, s32 b, s32 c) {
     W10Pad *p = &D_0078ACC8[a][b];
 
     return &p->ring[(p->head + c) & 3];
@@ -90,13 +90,13 @@ s32 func_002D27B8(s32 a, s32 b) {
     return v;
 }
 
-void func_002D2808(s32 a, s32 b, s32 v) {
+void Pad_SetActuatorFE(s32 a, s32 b, s32 v) {
     W10Pad *p = &D_0078ACC8[a][b];
 
     p->val[0] = v;
 }
 
-void func_002D2830(s32 a, s32 b, s32 v) {
+void Pad_SetActuatorFF(s32 a, s32 b, s32 v) {
     W10Pad *p = &D_0078ACC8[a][b];
 
     p->val[1] = v;
@@ -115,20 +115,20 @@ u8 TkGetControlerPress(s32 a, s32 b) {
 }
 
 u8 TkGetControlerIdHist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->kind;
+    return Pad_GetFrame(a, b, c)->kind;
 }
 
 u8 TkGetControlerPressHist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->id1;
+    return Pad_GetFrame(a, b, c)->id1;
 }
 
 int TkGetControlerHist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->w4;
+    return Pad_GetFrame(a, b, c)->w4;
 }
 
-void func_002D2908(int a, int b, int c)
+void TkClearControlerHist(int a, int b, int c)
 {
-    W10PadEnt *sample = func_002D2730(a, b, c);
+    W10PadEnt *sample = Pad_GetFrame(a, b, c);
 
     /* DEBT(ORDER): source order reproduces the original store scheduling. */
     sample->w4 = 0;
@@ -138,23 +138,23 @@ void func_002D2908(int a, int b, int c)
 }
 
 u16 TkGetControlerReptHist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->wA;
+    return Pad_GetFrame(a, b, c)->wA;
 }
 
 u16 TkGetControlerRept2Hist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->w1C;
+    return Pad_GetFrame(a, b, c)->w1C;
 }
 
 u16 TkGetControlerTrigHist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->w6;
+    return Pad_GetFrame(a, b, c)->w6;
 }
 
 u16 TkGetControlerTrigRHist(s32 a, s32 b, s32 c) {
-    return func_002D2730(a, b, c)->w8;
+    return Pad_GetFrame(a, b, c)->w8;
 }
 
 u8 TkGetControlerAnalogHist(s32 a, s32 b, s32 idx, s32 c) {
-    return func_002D2730(a, b, c)->axes[idx];
+    return Pad_GetFrame(a, b, c)->axes[idx];
 }
 
 u8 TkGetControlerAnalog(s32 a, s32 b, s32 idx) {
@@ -504,7 +504,7 @@ void TkUpdateControlerActuator(W10Pad *o) {
     o->res[1] = r1;
 }
 
-int func_002D32F0(int a, int b, int c)
+int TkPadInfoAct(int a, int b, int c)
 {
     if (c == 0xFF) {
         return 0;
@@ -549,7 +549,7 @@ void Pad_ReadCurrDevice(s32 a0, s32 a1, W10Pad *a2, u8 *a3)
         a3[1] = 0x22;
         break;
     }
-    if (func_00124468() != 0 && a0 == 0 && a1 == 0) {
+    if (TkGetSavedLang() != 0 && a0 == 0 && a1 == 0) {
         old = s0;
         s0 &= 0xFF9F;
         if (old & 0x40) {
@@ -666,8 +666,8 @@ void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
 
             lo &= 0xFF;
             Pad_SetActuatorPair(p, lo, hi);
-            hi = func_002D32F0(port, slot, hi);
-            lo = func_002D32F0(port, slot, lo);
+            hi = TkPadInfoAct(port, slot, hi);
+            lo = TkPadInfoAct(port, slot, lo);
             p->shift[1] = 8 - hi;
             p->shift[0] = 8 - lo;
             if ((hi | lo) == 0) {

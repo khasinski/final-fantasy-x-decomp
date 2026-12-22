@@ -55,7 +55,7 @@ void ovl_09206_4078(P8Task *task) {
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
     func_0010D4A0(s7, -1);
-    func_0010D4D8(s7, -1);
+    Ch_TextureLoadClut(s7, -1);
     func_002DD128(m_90);
     fn_01b08dd8(m_90, work->poses[1].rotation.f);
     fn_01b02b30(s7, D_01B0C890, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
@@ -64,7 +64,7 @@ void ovl_09206_4078(P8Task *task) {
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
     func_0010D4A0(s7, -1);
-    func_0010D4D8(s7, -1);
+    Ch_TextureLoadClut(s7, -1);
     func_002DD128(m_90);
     fn_01b08dd8(m_90, work->poses[2].rotation.f);
     fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);

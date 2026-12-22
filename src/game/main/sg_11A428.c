@@ -11,7 +11,7 @@ s8 func_0011A428(void)
     return D_00580822;
 }
 
-void func_0011A438(const char *s)
+void Sg_SetUserName(const char *s)
 {
     D_00307F08 = (s32)func_0011D640(s); /* DEBT(TYPE): D_00307F08 holds a char * */
 }
@@ -38,6 +38,6 @@ void SgStrdupD(int argc, char **argv)
     D_00580821 = 0;
     D_00580820 = 0;
     if (ffx_debugmode != 0 && argc >= 2) {
-        func_0011A438(argv[1]);
+        Sg_SetUserName(argv[1]);
     }
 }

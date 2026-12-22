@@ -405,7 +405,7 @@ void menu_list_step(void)
     if (D_0030E064 != 0) {
         D_0030E064->enter.fn();
     }
-    func_0020D540();
+    TODebugGetPadPrintFlag();
     D_00597A1A = TOMenuGetControlPad();
     D_00597A18 = TOMenuGetControlPadTrg();
     D_00597A1C = (TOMenuGetControlPadRep() & 0xFF0F) | (D_00597A18 & 0xF0);
@@ -1042,12 +1042,12 @@ extern To78E498 _to_D_0078E498 __asm__("D_0078E498");
 extern s32 D_0030E0D0, D_0030E0D4, D_0030E0DC, D_0030E0E0;
 extern void hdd_DrawProgress(void);
 extern void hdd_kabe_disp(void);
-extern void func_0016C328(u8 *, To16AC00Ent *, int, int);
+extern void menu_list_drawShape(u8 *, To16AC00Ent *, int, int);
 extern void GsPkt_TexturedSprite(u8 *, s32, s32, int, int, int, int);
 extern void HddKabe_FramePacket();
-extern u8 *func_001F3C58(u8 *, int, int, int, int);
-extern u8 *func_001F3DE8(u8 *, int, int, int, int);
-extern u8 *func_001F4350(u8 *, int, u8 *, int, int, int, int, int, int, int);
+extern u8 *TOAdpValueFontLClutRight(u8 *, int, int, int, int);
+extern u8 *TOAddPktMesValue(u8 *, int, int, int, int);
+extern u8 *TOAddPktBaseMesFontLClutRGBA(u8 *, int, u8 *, int, int, int, int, int, int, int);
 extern u8 *TOAdpValueFontMClutRight(u8 *, int, int, int, int);
 extern u8 *TOAdpValueFont3d80(u8 *, int, int, int, int);
 
@@ -1185,7 +1185,7 @@ void menu_list_draw(void)
                             sceDmaSend(ch, pkt);
                             func_002DA610(0, 0);
                         }
-                        end = func_001F4350(pkt + 0x10, 7, (u8 *)D_0030E0B8, x, y, 0, 0x80, 0x80, 0x80, 0x80);
+                        end = TOAddPktBaseMesFontLClutRGBA(pkt + 0x10, 7, (u8 *)D_0030E0B8, x, y, 0, 0x80, 0x80, 0x80, 0x80);
                         {
                             u_long128 z1 = 0;
                             register u_long128 z2 __asm__("$2");
@@ -1224,7 +1224,7 @@ void menu_list_draw(void)
                 break;
             case 2:
                 if (D_00597A10 != 0 && MenuRecordCondition((To16AB78Arg *)ent) == 0) {
-                    func_0016C328(pkt, ent, x, y);
+                    menu_list_drawShape(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
                     func_002DA610(0, 0);
@@ -1232,7 +1232,7 @@ void menu_list_draw(void)
                 break;
             case 1:
                 if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
-                    func_0016C328(pkt, ent, x, y);
+                    menu_list_drawShape(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
                     func_002DA610(0, 0);
@@ -1243,10 +1243,10 @@ void menu_list_draw(void)
                     int val = D_0030E098[ent->h16](r18);
                     switch (ent->b2A) {
                     case 0:
-                        end = func_001F3C58(pkt + 0x10, val, x, y, 0);
+                        end = TOAdpValueFontLClutRight(pkt + 0x10, val, x, y, 0);
                         goto send_dma_tag; /* DEBT(GOTO): preserve ee-gcc CFG */
                     case 1:
-                        end = func_001F3DE8(pkt + 0x10, val, x, y, 0);
+                        end = TOAddPktMesValue(pkt + 0x10, val, x, y, 0);
                     send_dma_tag:
                         {
                             u_long128 z1 = 0;
@@ -1594,15 +1594,15 @@ void HelpMem_Free(int a) {
     }
 }
 
-void func_0016BC80(void (*v)(void)) {
+void menu_task_set(void (*v)(void)) {
     D_0030E068 = v;
 }
 
-int func_0016BC90(void) {
+int SaMenu_HasTask(void) {
     return D_0030E068 != 0;
 }
 
-void func_0016BCA0(void)
+void SaMenu_TaskLoop(void)
 {
     for (;;) {
         if (D_0030E068 != 0) {
@@ -1631,7 +1631,7 @@ int TOFTCTransfer(struct FtcHdr *p);
 int sa_task_buff_size_get(int);
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned);
 void SetFileTables(void);
-void func_00162CD8(u8);
+void disk_open_check_set(u8);
 void hdd_ins_size_check(void);
 
 void sa_menu_start(u32 arg0)
@@ -1718,7 +1718,7 @@ void sa_menu_start(u32 arg0)
     {
         SaTaskGroup *tsk = sa_task_init2(1, (SaTaskGroup *)HelpMem_Get(1, sa_task_buff_size_get(1)), 0);
         D_0030E064 = tsk;
-        tsk->call.start(func_0016BCA0, 1, 0);
+        tsk->call.start(SaMenu_TaskLoop, 1, 0);
     }
 
     _to_D_00597E30 = (ToRegVal *)HelpMem_Get(1, 0x400);
@@ -1775,7 +1775,7 @@ void sa_menu_start(u32 arg0)
     D_0030E0BC = (s32)(void *)HelpMem_Get(1, 0x42000);
     SetFileTables();
     if (arg0 == 4) {
-        func_00162CD8(1);
+        disk_open_check_set(1);
         hdd_ins_size_check();
     }
     if (flag == 0) {
@@ -1836,7 +1836,7 @@ typedef struct {
     s32 tbp;
 } ToSprTex;
 
-void func_0016C328(u8 *pkt, To16AC00Ent *ent, int x, int y)
+void menu_list_drawShape(u8 *pkt, To16AC00Ent *ent, int x, int y)
 {
     ToGifQword *p = (ToGifQword *)pkt;
     ToSprRect *r;
@@ -2054,7 +2054,7 @@ int func_0016CB78(int id) {
 /* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (D_0030E0C0[i]). */
 
 int func_0016CB98(int a) {
-    return func_001BFE30(a);
+    return MsGetSaveItemNum(a);
 }
 
 int func_0016CBB8(int i) {
@@ -2073,11 +2073,11 @@ s32 KernelEventBit(s32 arg0) {
     return ((s8) *(s8 *)(MsGetSaveEventFlag() + (((s32)arg0 / 8))) >> (arg0 & 7)) & 1;
 }
 
-int func_0016CC78(void) {
-    return func_0014AC00();
+int AtelGetScenarioFlag_thunk(void) {
+    return AtelGetScenarioFlag();
 }
 
-int func_0016CC98(void) {
+int AtelGetSphereMonitor_thunk(void) {
     return func_0014AF20();
 }
 

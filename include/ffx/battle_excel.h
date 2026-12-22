@@ -102,7 +102,7 @@ extern MsAtelCandidate D_00661890[16];
 int MsSetChrWeak(int a, int b);
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 void Ch_SetPos(Chr *chr, float x, float z);
-void func_00299218(Chr *chr);
+void op_et_bindeff_off_signal(Chr *chr);
 int op_et_eff(struct Oef2Hdr *a, int b, int c, int d);
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
 BtlChr *MsGetWeaponSpecial(int kind, int flag);
@@ -114,7 +114,7 @@ float MsGetChrHeight(int id);
 float MsGetChrWidth(int id);
 float MsGetChrCamWidth(int id);
 float MsGetChrCamHeight(int id);
-float func_001B7448(int id);
+float MsGetChrBtlPosHeight2(int id);
 
 /* Data used by the newly recovered script/debug helpers. */
 extern char D_0056F7E0[];

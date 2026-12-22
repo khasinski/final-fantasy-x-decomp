@@ -29,10 +29,10 @@ void MsAtelRegistFree(void) {
 
     for (i = 0; i < 2; i++) {
         if (D_0065FF88[i].actorWork) {
-            func_0011D590(D_0065FF88[i].actorWork, 5);
+            user_free(D_0065FF88[i].actorWork, 5);
         }
         if (D_0065FF88[i].localWork) {
-            func_0011D590(D_0065FF88[i].localWork, 5);
+            user_free(D_0065FF88[i].localWork, 5);
         }
     }
     MsAtelCamFree();
@@ -156,7 +156,7 @@ void MsAtelRequestAdd(int a, int b, int c, int d) {
     }
 }
 
-MsAtelTarget *func_001B1BD8(MsAtelRequestTable *p, int idx, int *out) {
+MsAtelTarget *MsAtelFindTarget(MsAtelRequestTable *p, int idx, int *out) {
     register u8 *base __asm__("$7") = (u8 *)p; /* DEBT(REG): preserve the table base in a3 while a0 becomes the map count. */
     u8 *tbl = base + offsetof(MsAtelRequestTable, map);
 
@@ -229,7 +229,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
         if ((u32)b >= 2) {
             return 0;
         }
-        res = func_001B1BD8(D_003172F0.sceneBanks[b].requests, c, &sp0);
+        res = MsAtelFindTarget(D_003172F0.sceneBanks[b].requests, c, &sp0);
         for (i = 0; i < b; i++) {
             off += D_003172F0.sceneBanks[i].actorCount;
         }
@@ -243,7 +243,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
             if (MsBtlChrNumCheck(b) == 0 || chr->file.buffer == 0) {
                 return 0;
             }
-            res = func_001B1BD8(chr->requests, c, &sp0);
+            res = MsAtelFindTarget(chr->requests, c, &sp0);
             for (i = 0; i < b; i++) {
                 off += MsGetChr(i)->scriptActorCount;
             }
@@ -254,7 +254,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
             return 0;
         }
         off = 0;
-        res = func_001B1BD8(D_00661918, c, &sp0);
+        res = MsAtelFindTarget(D_00661918, c, &sp0);
         break;
     }
     if (out != 0) {
@@ -290,7 +290,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
             case 2:
                 bin = D_00661890[i].source;
                 kind = 0;
-                found = func_001B1BD8(D_003172F0.sceneBanks[bin].requests, D_00661890[i].tag, &req_val);
+                found = MsAtelFindTarget(D_003172F0.sceneBanks[bin].requests, D_00661890[i].tag, &req_val);
                 break;
             case 3:
                 {
@@ -298,13 +298,13 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
                     kind = 1;
                     chr = MsGetChr(D_00661890[i].source);
                     bin = chr->scriptBin;
-                    found = func_001B1BD8(chr->requests, D_00661890[i].tag, &req_val);
+                    found = MsAtelFindTarget(chr->requests, D_00661890[i].tag, &req_val);
                 }
                 break;
             case 4:
                 kind = 2;
                 bin = 0;
-                found = func_001B1BD8(D_00661918, D_00661890[i].tag, &req_val);
+                found = MsAtelFindTarget(D_00661918, D_00661890[i].tag, &req_val);
                 break;
             }
             if (found != 0 && req_val >= 0) {
@@ -315,7 +315,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
             int mode = flags & 3;
             if (caller != 0) {
                 int c0 = func_00145630(caller);
-                int c1 = func_00145628(caller);
+                int c1 = AtelGetActorId(caller);
                 if (controller == c0) {
                     int id = ent->actor + off;
                     int eq = (id == c1);
@@ -504,10 +504,10 @@ void MsAtelChrInfoOne(int arg, int kind, float *out) {
         func_00142FF0(id, &v[0], &v[1], &v[2]);
         break;
     case 2:
-        v[0] = func_0013B7B8(id);
+        v[0] = AtelGetRotYawFromID(id);
         break;
     case 7:
-        v[0] = func_0013B7B8(id) + 3.14159274f;
+        v[0] = AtelGetRotYawFromID(id) + 3.14159274f;
         break;
     case 3:
     case 10:

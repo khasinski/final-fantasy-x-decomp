@@ -104,7 +104,7 @@ int Native_8006_MapJumpToEntrance_Poll(Actor *a, AtelOpState *op) {
 }
 
 int Native_8007_FpRunAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_00269E50();
+    pppFpIDonAll();
     return 1;
 }
 
@@ -152,12 +152,12 @@ int Native_800e_MapPartGetCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_800f_MapPartShow(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019BC38(AtelPopStackInteger(a, ctx));
+    Yn_PreBgLayerDispOn(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
 int Native_8010_MapPartHide(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019BCA8(AtelPopStackInteger(a, ctx));
+    Yn_PreBgLayerDispOff(AtelPopStackInteger(a, ctx));
     return 1;
 }
 

@@ -10,5 +10,5 @@
 #include "opp_anim.h"
 
 INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_v);
-INCLUDE_HASM("game/op/opp_2AC750", func_002AE3E0);
+INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_vran);
 INCLUDE_HASM("game/op/opp_2AC750", opp_anmm_vr);

@@ -86,7 +86,7 @@ void func_01B02828(void) {
     c[1] = 0;
     c[2] = 0;
     c[3] = 128;
-    func_00173650(c);
+    yiSetBackColor(c);
 }
 
 void func_01B02928(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {

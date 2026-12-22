@@ -130,8 +130,8 @@ void AtelExecDrawShape(void) {
                 mode = e->drawMode;
             }
             shapeWork.draw.packet = ptr;
-            if (D_0058F7EC > (u32)ptr + func_002CEF70(shape)) {
-                ptr = func_002CD590(shape, &shapeWork.draw);
+            if (D_0058F7EC > (u32)ptr + op_shape_packet_size(shape)) {
+                ptr = op_shape_draw(shape, &shapeWork.draw);
             } else {
                 break;
             }
@@ -160,7 +160,7 @@ void AtelRegistShape(int i, ShapeAnimation *animation)
     AtelShapeSlot *e;
 
     i = AtelShapeIndex(i);
-    func_002CEEC0(animation, 0x1A00, 0x1B00);
+    op_shape_tex0_set_uv(animation, 0x1A00, 0x1B00);
     e = &atelShapeSlots[i];
     e->animation = animation;
     e->active = 1;
@@ -185,7 +185,7 @@ static inline int ClampU8(int i)
     return 0;
 }
 
-void func_0014C8D8(int i, int v)
+void AtelSetShapeBrightness(int i, int v)
 {
     i = AtelShapeIndex(i);
     v = ClampU8(v);
@@ -289,7 +289,7 @@ AtelShapeSlot *Atel_GetSprite(int i)
     return ATEL_SHAPE(i);
 }
 
-void func_0014CB20(void)
+void AtelClearShape(void)
 {
     AtelShapeSlot *e = atelShapeSlots;
     int i;
@@ -313,7 +313,7 @@ void func_0014CB20(void)
 
 void func_0014CB88(void)
 {
-    func_0014CB20();
+    AtelClearShape();
 }
 
 extern u32 D_0030BA90[];
@@ -339,7 +339,7 @@ void Atel_PutDigits(u32 val, char *dst, int base_char)
 
 extern u32 D_0030BAC0[];
 
-void func_0014CC10(s64 val, char *dst, int base_char)
+void AtelPutDigits64(s64 val, char *dst, int base_char)
 {
     u32 *tbl = D_0030BAC0;
     u32 d = *tbl++;
@@ -357,7 +357,7 @@ void func_0014CC10(s64 val, char *dst, int base_char)
     *dst = 0;
 }
 
-void func_0014CC98(char *p, int n, int from, int to)
+void AtelReplaceLeadingChars(char *p, int n, int from, int to)
 {
     int i = 0;
 

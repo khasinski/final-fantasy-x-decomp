@@ -47,7 +47,7 @@ void op_func_before_wot_free(u32 id) {
     op_func_ot_free(id, OP_TIMED_BANK_2);
 }
 
-void func_002B2F28(u32 id) {
+void op_func_final_free(u32 id) {
     op_func_ot_free(id, OP_TIMED_BANK_3);
 }
 
@@ -134,7 +134,7 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
     op_spr_free(0x100);
 }
 
-void func_002B3120(int a, u8 b, u8 c)
+void op_flash_path3_forced(int a, u8 b, u8 c)
 {
     op_gs1_transfer();
     op_flash_path3(a, b, c);
@@ -195,7 +195,7 @@ typedef struct {
     u_long128 gs8;    /* 0x160 */
 } Pkt2B3168;
 
-void func_002B3168(int arg0)
+void op_frame_draw_acc_path3(int arg0)
 {
     Pkt2B3168 pkt;
     GsEnvPacket *gs;

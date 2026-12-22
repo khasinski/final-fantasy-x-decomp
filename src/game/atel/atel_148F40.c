@@ -7,15 +7,15 @@
 #include "ffx/actor_resources.h"
 
 void Atel_QueueSepLoads(ScrBlobQ *p);
-void func_001387F0(void);
-void func_00138800(int a, int b);
+void AtelClearSepQueue(void);
+void AtelPushSepQueue(int a, int b);
 int Atel_BinTableCount(ScrBlobQ *p);
 int Atel_BinTableEntryA(ScrBlobQ *p, int i);
-int func_001390C8(ScrBlobQ *p, int i);
-int func_00139120(ScrBlobQ *p, int i);
-int func_00145558(void);
-float func_0013B7B8(int id);
-int func_00139B30(int v);
+int AtelGetBinHdrGuideActorId(ScrBlobQ *p, int i);
+int AtelGetBinHdrGuideActorFlags(ScrBlobQ *p, int i);
+int AtelEventGetNowCtrlTopId(void);
+float AtelGetRotYawFromID(int id);
+int AtelScaleSepFadeFrames(int v);
 
 extern struct { int id; int flags; } D_0058E8F0[];
 
@@ -24,7 +24,7 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
     int n = Atel_BinTableCount(p);
     int i;
 
-    func_001387F0();
+    AtelClearSepQueue();
     for (i = 0; i < D_0030B8C4; i++) {
         int flags = D_0058E8F0[i].flags;
         int id = D_0058E8F0[i].id;
@@ -42,14 +42,14 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
             if (!found) {
                 int arg = (flags & 0x2000) ? 0x78 : 0xF0;
 
-                func_00138800(D_0058E8F0[i].id, (flags & 0x4000) ? 0x168 : arg);
+                AtelPushSepQueue(D_0058E8F0[i].id, (flags & 0x4000) ? 0x168 : arg);
                 D_0058E8F0[i].flags &= ~0x8000;
             }
         }
     }
 }
 
-int func_00149080(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag)
+int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag)
 {
     int ret = 0;
     int saved_idx = idx;
@@ -91,14 +91,14 @@ int func_00149080(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int fl
         }
     }
     if (saved_idx >= 0) {
-        func_00138C38(saved_idx);
+        AtelSetSepGroup(saved_idx);
     }
     return ret;
 }
 
 int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c)
 {
-    int r = func_00149080(a, b, 1, c, 0);
+    int r = Atel_TransSepGroup(a, b, 1, c, 0);
 
     SndSyncTrans(1);
     return r;
@@ -126,7 +126,7 @@ int Atel_AddSepLoad(int id, int flags)
         if ((flags & 0x7E0000) == 0) {
             f = flags | 0x10000;
         }
-        if (f & (func_00138C58() << 16)) {
+        if (f & (AtelGetSepGroupMask() << 16)) {
             int idx = D_0030B8C4;
 
             D_0058E8F0[idx].id = id;
@@ -152,7 +152,7 @@ int AtelGetHyoukaMenuEnable(void) {
     } else if ((D_0058E3D8->flags.u & 0x87200403) != 3) {
         enable = 0;
     }
-    if (func_002D6730() != 0 || func_0015A550() != 0) {
+    if (SndIsReadStatus() != 0 || MovieIsActive() != 0) {
         enable = 0;
     }
     if (AtelGetOverlayStatus() == 1) {
@@ -242,12 +242,12 @@ void Script_GetWorkerPos(int id, float *px, float *py, float *pz)
     }
 }
 
-float func_00149678(void) {
+float AtelGetGuideMapAng(void) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     float v;
 
     if ((D_0058E3D8->flags.u & 1) && D_0058E3D8->script != 0) {
-        v = func_00138FC8(D_0058E3D8->script);
+        v = AtelGetBinHdrExpandGuideAng(D_0058E3D8->script);
     } else {
         v = 0.0f;
     }
@@ -268,7 +268,7 @@ float AtelGetGuideMapAngEx(int i) {
     return v;
 }
 
-s32 func_00149770(void) {
+s32 AtelGetGuideMapActorNumber(void) {
     EvGameState *temp_17;
     s32 var_16;
     ScrBlobQ *temp_4;
@@ -278,7 +278,7 @@ s32 func_00149770(void) {
         var_16 = 0;
         temp_4 = D_0058E3D8->script;
         if (temp_4 != 0) {
-            var_16 = func_00139080(temp_4);
+            var_16 = AtelGetBinHdrGuideActorCount(temp_4);
         }
     } else {
         var_16 = 0;
@@ -287,9 +287,9 @@ s32 func_00149770(void) {
     return var_16;
 }
 
-int func_001497E0(void)
+int AtelGetGideMapActorNumber(void)
 {
-    return func_00149770();
+    return AtelGetGuideMapActorNumber();
 }
 
 int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
@@ -298,9 +298,9 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
     if ((D_0058E3D8->flags.u & 1) && D_0058E3D8->script != 0 && out != 0) {
-        if (idx < func_00139080(D_0058E3D8->script)) {
-            int id = func_001390C8(D_0058E3D8->script, idx);
-            int flags = func_00139120(D_0058E3D8->script, idx);
+        if (idx < AtelGetBinHdrGuideActorCount(D_0058E3D8->script)) {
+            int id = AtelGetBinHdrGuideActorId(D_0058E3D8->script, idx);
+            int flags = AtelGetBinHdrGuideActorFlags(D_0058E3D8->script, idx);
             Actor *a = AtelGetBasicWork(id);
             int overrideFlags;
 
@@ -311,7 +311,7 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
                 flags = overrideFlags & 0x7FFFFFFF;
             }
             if (D_0058E3D8->flags.u & 0x800000) {
-                if (id == func_00145558()) {
+                if (id == AtelEventGetNowCtrlTopId()) {
                     flags |= 0x800;
                 }
             }
@@ -325,7 +325,7 @@ int AtelGetGuideMapActorInfo(int idx, GuideMapActorInfo *out)
                 out->dir = 0.0f;
                 break;
             default:
-                out->dir = func_0013B7B8(a->id);
+                out->dir = AtelGetRotYawFromID(a->id);
                 break;
             }
         } else {
@@ -346,7 +346,7 @@ int AtelGetGideMapActorInfo(int idx, GuideMapActorInfo *out)
     return AtelGetGuideMapActorInfo(idx, out);
 }
 
-int func_001499C8(int v)
+int AtelSetGuideMapDrawBlizFlag(int v)
 {
     int on = v != 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
@@ -360,7 +360,7 @@ int func_001499C8(int v)
     return prev;
 }
 
-int func_00149A30(int v)
+int AtelSetGuideMapDrawFlag(int v)
 {
     int on = v != 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
@@ -374,7 +374,7 @@ int func_00149A30(int v)
     return prev;
 }
 
-int func_00149A98(int v)
+int AtelSetGuideMapForceDrawFlag(int v)
 {
     int on = v != 0;
     EvGameState *old = AtelChangeCurrentCtrl(0);
@@ -394,7 +394,7 @@ static inline void registerFootBank(ScrBlobQ *p, int kind, int ch0, int ch1, int
     int slot, i;
 
     for (slot = 0; slot < 16; slot++) {
-        AtelFootTable *table = func_00139178(p, kind, slot);
+        AtelFootTable *table = AtelGetBinHdrExpandSoundFoot(p, kind, slot);
         if (table) {
             AtelFootRow *row = table->rows;
             int count = table->count;
@@ -460,7 +460,7 @@ void Atel_KickBGSepsOnFlag(ScrBlobQ *p, int on)
                 if (on != 0) {
                     play = 1;
                     if ((flags & 0x40) == 0) {
-                        func_00139B30(0x7F);
+                        AtelScaleSepFadeFrames(0x7F);
                     }
                 } else {
                     SndSepStop(id);
@@ -510,7 +510,7 @@ void AtelExecEventSound(void)
     {
         if (((flags & 0x03000008) == 8) && (MsBattleCheck_thunk() == 0))
         {
-            table = func_00139228(D_0058E3D8->script);
+            table = AtelGetBinHdrSoundTable(D_0058E3D8->script);
             context = D_0058E3D8->activeFrames;
             if (table != 0)
             {
@@ -528,7 +528,7 @@ void AtelExecEventSound(void)
             }
             else
             {
-                mode = func_00138BC8();
+                mode = AtelGetInWater();
             }
             Atel_SetEventWaterFlag(mode);
         }
@@ -615,7 +615,7 @@ u8 AtelIsPartyBackupValid(void)
     return TkGetSaveEventAddress()->partyBackup.valid;
 }
 
-s32 func_0014A350(s32 a, s32 b)
+s32 AtelEventGetMotionIndex(s32 a, s32 b)
 {
     return a * 18 + b + 3;
 }
@@ -655,7 +655,7 @@ s32 AtelCheckEventEffectStart(s32 id)
         r = 0;
         break;
     case 5:
-        func_00138BF8(0);
+        AtelSetEffectState(0);
         r = 5;
         break;
     }
@@ -870,7 +870,7 @@ int AtelGetEffectFlag(int bit)
 
 void AtelEventLoadMusic(ScrBlobQ *script)
 {
-    int n = func_00138DF0(script);
+    int n = AtelGetBinHdrExpandMusic(script);
 
     if (n < 0) {
         n &= 0xFFFF;
@@ -883,7 +883,7 @@ void AtelEventLoadMusic(ScrBlobQ *script)
 
 void AtelEventPlayMusic(ScrBlobQ *script)
 {
-    int v = func_00138DF0(script);
+    int v = AtelGetBinHdrExpandMusic(script);
 
     if (v < 0) {
         int fade = ((u32)v >> 16) & 0x7FFF;
@@ -928,12 +928,12 @@ void AtelSetAlternatePortrait(int v)
     r->alternatePortrait = v;
 }
 
-u16 func_0014AC00(void)
+u16 AtelGetScenarioFlag(void)
 {
     return TkGetSaveEventAddress()->eventVars.fields.storyProgress;
 }
 
-int func_0014AC20(void)
+int TkCheckPlayVoice(void)
 {
     SaveMenu *p = MsGetSaveMenu();
 
@@ -981,7 +981,7 @@ u8 AtelGetOverlayStatus(void)
     return D_0058E430;
 }
 
-int func_0014AD28(int a)
+int AtelEventEffectRead(int a)
 {
     AtelSetOverlayStatus(1);
     return MsEventEffectRead(a);
@@ -1008,7 +1008,7 @@ void AtelClearNotAuronPatchFlag(void)
     D_0058E431 = 0;
 }
 
-void func_0014ADB8(void)
+void AtelSetNotAuronPatchFlag(void)
 {
     D_0058E431 = 1;
 }
@@ -1047,7 +1047,7 @@ void AtelForceMusicAllStop(void)
     func_002D7C28(-1);
 }
 
-void func_0014AE98(void)
+void AtelForceStopEffectOvl(void)
 {
     opd_exit_from_ovl();
 }
@@ -1192,7 +1192,7 @@ void AtelFlushAlbhedDic(void)
     D_0058D440 = 0;
 }
 
-s32 func_0014B240(void)
+s32 AtelGetAlbhedDicBits(void)
 {
     if (D_0058D43C == 0) {
         return 0;

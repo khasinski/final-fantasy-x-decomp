@@ -58,14 +58,14 @@ void Ch_NeckSetTarget(Chr *chr, Chr *target)
     Ch_NeckSetEnable(chr, 1);
 }
 
-void func_0010A1F8(Chr *chr, Cmd16 *src)
+void Ch_NeckSetTargetPos(Chr *chr, Cmd16 *src)
 {
     chr->neckMode = 3;
     chr->neck.cmd = *src;
     Ch_NeckSetEnable(chr, 1);
 }
 
-void func_0010A220(Chr *chr)
+void Ch_NeckSetTargetCamera(Chr *chr)
 {
     chr->neckMode = 1;
     Ch_NeckSetEnable(chr, 1);

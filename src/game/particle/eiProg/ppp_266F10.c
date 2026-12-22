@@ -574,7 +574,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
         m->list = 0;
     }
 }
-void func_00267AC8(T6_ColMgr *m)
+void pppRunPartStd(T6_ColMgr *m)
 {
     advanceProperties(m, 0);
 }
@@ -626,14 +626,14 @@ int _pppRunPart(Slot80 *m, int flags)
         pppPartCall14(m);
     }
     pppBornPObjects(m);
-    func_00267AC8(m);
+    pppRunPartStd(m);
     if (flags & PARTICLE_AFTER_STEP) {
         pppPartCall18(m);
     }
     return advanceManagerTime(m);
 }
 
-void func_00268080(T6_ColMgr *m)
+void pppRunPartFpObjects(T6_ColMgr *m)
 {
     advanceProperties(m, 1);
 }
@@ -654,7 +654,7 @@ int _pppRunPartFp(void *a, int flags)
         }
         return 1;
     }
-    func_00268080(m);
+    pppRunPartFpObjects(m);
     if (D_0036F204 != 0) {
         if (flags & PARTICLE_AFTER_STEP) {
             pppPartCall18(m);

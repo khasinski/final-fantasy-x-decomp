@@ -17,7 +17,7 @@ R2ObjA8 *rcbgPSimNew(void) {
 
 void rcbgPSimDelete(R2ObjA8 *sim) {
     rcbgPSimFini(sim);
-    func_0018FC10(sim);
+    _rcFree(sim);
 }
 
 void rcbgPSimInit(void *p) {
@@ -182,10 +182,10 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
     }
 
     if (dup != 0) {
-        func_0018FC10(dup);
+        _rcFree(dup);
     }
     if (edges != 0) {
-        func_0018FC10(edges);
+        _rcFree(edges);
     }
     rcfxParticleAddForce(o->particles, &spring->base);
     rcfxParticleResetForce(o->particles);
@@ -270,12 +270,12 @@ void rcbgPSimAddGravity(R2ObjA8 *o, float *g)
     RcfxGravity *p;
     Vec4 *dst;
 
-    func_0018F5E8(D_0056DAA0, o, (double)g[0], (double)g[1], (double)g[2]);
+    rcPrint(D_0056DAA0, o, (double)g[0], (double)g[1], (double)g[2]);
     g[0] = 0.0f;
     g[1] = 1.0f;
     g[2] = -0.1f;
     g[3] = 0.0f;
-    func_0018F5E8(D_0056DAD0, (double)g[0], (double)g[1], (double)g[2]);
+    rcPrint(D_0056DAD0, (double)g[0], (double)g[1], (double)g[2]);
     p = rcfxGravityNew();
     dst = &p->acceleration;
     VU0_COPY_VEC_VF31(dst, g);
@@ -341,7 +341,7 @@ void rcbgPSimSetPos(void *p, int which, float *v) {
         }
     }
     if (done) {
-        func_00198828(o);
+        rcbgPSimSetReady(o);
     }
 }
 
@@ -353,11 +353,11 @@ void rcbgPSimGetPos(R2ObjA8 *o, int which, void *dst) {
     }
 }
 
-void func_00198820(R2ObjA8 *o, int v) {
+void rcbgPSimSetInitCnt(R2ObjA8 *o, int v) {
     o->pendingAnchors = v;
 }
 
-void func_00198828(R2ObjA8 *o) {
+void rcbgPSimSetReady(R2ObjA8 *o) {
     rcfxParticleResetForce(o->particles);
     o->flags |= 1;
 }

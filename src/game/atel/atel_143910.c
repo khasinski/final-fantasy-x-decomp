@@ -3,7 +3,7 @@
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_movie.h"
 
-int func_00143910(int id, int b, int a) {
+int AtelFindBreakPointer(int id, int b, int a) {
     AtelBreakpoint *e;
     int i;
 
@@ -17,8 +17,8 @@ int func_00143910(int id, int b, int a) {
     return -1;
 }
 
-int func_00143988(int id, int off) {
-    char *p = func_0013CC00(AtelGetBasicWork(id), off);
+int AtelFindBreakPointerFromPC(int id, int off) {
+    char *p = AtelGetCodeAddress(AtelGetBasicWork(id), off);
     AtelBreakpoint *e = D_0058E3D8->breakpoints;
     int i;
 
@@ -30,7 +30,7 @@ int func_00143988(int id, int off) {
     return -1;
 }
 
-void func_00143A00(int id, int slot, int a, int b, int c) {
+void AtelRegistBreakPointer(int id, int slot, int a, int b, int c) {
     Actor *work;
     int prev;
     char *p;
@@ -48,7 +48,7 @@ void func_00143A00(int id, int slot, int a, int b, int c) {
     D_0058E3D8->breakpoints[slot].subkey = b;
     D_0058E3D8->breakpoints[slot].resume = 0;
     if (c >= 0) {
-        p = func_0013CC00(work, a);
+        p = AtelGetCodeAddress(work, a);
         D_0058E3D8->breakpoints[slot].address = p;
         D_0058E3D8->breakpoints[slot].savedOpcode = *p;
         *p = 0x40;
@@ -58,8 +58,8 @@ void func_00143A00(int id, int slot, int a, int b, int c) {
     }
 }
 
-void func_00143AE8(int id, int slot) {
-    func_00143A00(id, slot, 0, 0, -1);
+void AtelClearBreakPointer(int id, int slot) {
+    AtelRegistBreakPointer(id, slot, 0, 0, -1);
 }
 
 int AtelFindFreeBreakPointer(void) {
@@ -75,13 +75,13 @@ int AtelFindFreeBreakPointer(void) {
 
 int AtelClearBreakPointerFromPC(int id, int off) {
     int i = 0;
-    char *p = func_0013CC00(AtelGetBasicWork(id), off);
+    char *p = AtelGetCodeAddress(AtelGetBasicWork(id), off);
     AtelBreakpoint *e;
 
     e = D_0058E3D8->breakpoints;
     do {
         if (e->key >= 0 && e->address == p) {
-            func_00143AE8(id, i);
+            AtelClearBreakPointer(id, i);
         }
         i++;
         e++;

@@ -73,7 +73,7 @@ void op_md_copy(u_long128 *src, u_long128 *dst)
 
     if (n == 0)
     {
-        func_00120108(D_00575CC8);
+        DebugPrintf(D_00575CC8);
         func_002EA328(1);
     }
     s = src;
@@ -171,7 +171,7 @@ void op_md_tex0_change(OmdH *a, u64 b) {
 }
 
 /* DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
-void func_002B6E20(OmdH *a0, u16 a1, u16 a2) {
+void op_md_tex0_change_tbp_cbp(OmdH *a0, u16 a1, u16 a2) {
     u32 _a1 = a1;
     register u32 _a2 __asm__("$6") = a2; /* DEBT(REG): keep the extended palette base in a2 */
     register u64 t0 __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
@@ -186,7 +186,7 @@ void func_002B6E20(OmdH *a0, u16 a1, u16 a2) {
 }
 
 /* DEBT(FAKE): preserve both u16 extensions before masking the two TEX0 addresses. */
-void func_002B6E40(OmdH *a0, u16 a1, u16 a2, u16 a3, u16 a4) {
+void op_md_tex0_change_limit_tbp_cbp(OmdH *a0, u16 a1, u16 a2, u16 a3, u16 a4) {
     register u32 _a1 __asm__("$5") = a1; /* DEBT(REG): keep the extended texture base in a1 */
     register u32 _a2 __asm__("$6") = a2; /* DEBT(REG): keep the extended palette base in a2 */
     register u64 t0 __asm__("$2"); /* DEBT(REG): mask TBP into v0 before the palette shift */
@@ -219,7 +219,7 @@ void op_md_tex0_reset(void *p, u64 v)
     }
 }
 
-void func_002B6EC8(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4)
+void op_md_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4)
 {
     register u32 word __asm__("$2"); /* DEBT(REG): reuse v0 for both TEX0 loads and masked stores */
     u32 type;
@@ -251,7 +251,7 @@ s32 op_md_packet_size_check(OmdH *model, u8 *packet, int count) {
     return 0;
 }
 
-void func_002B7128(MdcTriangle *triangle, MdcVertexNormals *work);
+void op_md_vn_index_sub(MdcTriangle *triangle, MdcVertexNormals *work);
 
 s32 op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work)
 {
@@ -272,7 +272,7 @@ s32 op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work)
     while (group->type != -1) {
         triangle = group->triangles;
         for (i = 0; i < group->count; i++, triangle++) {
-            func_002B7128(triangle, work);
+            op_md_vn_index_sub(triangle, work);
         }
         group = (MdcTriangleGroup *)triangle;
     }
@@ -290,7 +290,7 @@ s32 op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work)
     return ((s32)dst + 0xF) & 0xFFFFFF0;
 }
 
-void func_002B7128(MdcTriangle *triangle, MdcVertexNormals *work)
+void op_md_vn_index_sub(MdcTriangle *triangle, MdcVertexNormals *work)
 {
     MdcVertexNormals *list;
     s16 n;
@@ -316,7 +316,7 @@ next##corner:
 #undef ADD_NORMAL
 }
 
-void func_002B7208(u8 *a0, u8 *a1, u32 *a2)
+void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
 {
     float col[4] __attribute__((aligned(16)));
     u32 one;
@@ -425,7 +425,7 @@ void *op_oef2_entry_link(W10PackedResource *resource, int index)
     return (void *)(value + (s32)resource);
 }
 
-INCLUDE_HASM("game/op/op_2B6B50", func_002B73D8);
+INCLUDE_HASM("game/op/op_2B6B50", op_md_spr_init);
 
 extern float D_004F4304;
 extern float D_004F4310[4];
@@ -542,7 +542,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     block.request.packet = (u8 *)0x6C00000;
     block.request.geometry.packed = 0;
     block.request.x40 = 0;
-    func_002C9B78(model, &block.request);
+    op_md_chara_path3(model, &block.request);
 }
 
 
@@ -635,7 +635,7 @@ u8 *op1_mdc_draw(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void *m4)
     for (; i > 0; i--, e++) {
         op_mul_m(m80, m2, e->mat);
         op_mul_m(m40, m0, m80);
-        func_002C9B78(mdcModel(e), req);
+        op_md_chara_path3(mdcModel(e), req);
     }
     req->matrix = saved_20;
     req->localMatrix = saved_2C;
@@ -782,13 +782,13 @@ extern char D_00575E00[];
 extern char D_00575E70[];
 extern char D_00575EC0[];
 extern char D_00575EF0[];
-extern void func_002D0AF0(void *, void *, void *);
+extern void op_matrix_light4_vector(void *, void *, void *);
 extern void op_md_white_vectors(void *, void *, void *);
 extern void func_002D14D8(void *, void *, void *);
 extern void func_002D17F0(void *, void *, void *);
 extern void op_unit_m(void *);
 extern int func_002B3778(void); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
-extern OpMdDrawReq *func_002B73D8(OmdH *omd, OpMdDrawReq *req, void *spr);
+extern OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr);
 extern void func_002D1AB8(void *omd, void *req, void *spr, void *envBuf, int param, int w, int h);
 void func_002D0F58(void *omd, void *req, void *spr);
 void func_002D10D8(void *omd, void *req, void *spr);
@@ -1054,7 +1054,7 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
                 u32 f20 = flags & 0x20;
                 if (f20 == 0) {
                     u8 *nbDst = MODEL_RENDER(spr)->normals;
-                    func_002D0AF0(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
+                    op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                     OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                     {
                         register s32 ncnt __asm__("$24") = omd->nc;
@@ -1618,7 +1618,7 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
         spr2 = spr;
         spTab[spIdx] = spr + 0x1800;
     }
-    reqBuf = func_002B73D8(omd, reqBuf, spr);
+    reqBuf = op_md_spr_init(omd, reqBuf, spr);
     MMI_SQ_ZERO(0x1E0, spr2);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
@@ -1650,7 +1650,7 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
                 if (f20 == 0) {
                     vcnt = (u32)mtxBuf;
                     nbS1 = MODEL_RENDER(spr)->normals;
-                    func_002D0AF0((u8 *)vcnt, reqBuf->lightPositions, reqBuf->localMatrix);
+                    op_matrix_light4_vector((u8 *)vcnt, reqBuf->lightPositions, reqBuf->localMatrix);
                     OP_MD_LOAD_LIGHT_MATRICES((u8 *)vcnt, reqBuf);
                     {
                         u8 *nsrc = reqBuf->geometry.tables.normals;
@@ -2566,7 +2566,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
             }
             {
                 nbDst = nb;
-                func_002D0AF0(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
+                op_matrix_light4_vector(mtxBuf, reqBuf->lightPositions, reqBuf->localMatrix);
                 OP_MD_LOAD_LIGHT_MATRICES(mtxBuf, reqBuf);
                 {
                     register s32 ncnt __asm__("$24") = omd->nc; /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -2736,7 +2736,7 @@ next_prim:
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     prim_err:
-        func_00120108(D_00575E00);
+        DebugPrintf(D_00575E00);
         func_002EA328(1);
         break;
 
@@ -2965,7 +2965,7 @@ next_prim:
     case OMD_GT3L:
     case OMD_G4L:
     case OMD_GT4L:
-        func_00120108(D_00575E70);
+        DebugPrintf(D_00575E70);
         func_002EA328(1);
         break;
 
@@ -2983,7 +2983,7 @@ next_prim:
     return MODEL_RENDER(spr)->state.request.packet + 0x40;
 }
 
-u8 *func_002C9B78(OmdH *omd, OpMdDrawReq *reqArg)
+u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0xC0 stack frame */
     register u8 *reqPtr __asm__("$17") = (u8 *)reqArg; /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -3131,7 +3131,7 @@ next_prim:
         }
         MODEL_RENDER(spr)->primitiveTag.control = 0x6005C00000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x414141ULL;
-        func_00120108(D_00575EC0, prim);
+        DebugPrintf(D_00575EC0, prim);
         func_002EA328(1);
 
     case_10:
@@ -3183,7 +3183,7 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     __asm__(""); /* DEBT(ORDER): keep prologue save order before spr alloc */
     spr = (u8 *)op_spr_alloc(0x1800);
     omd->flag |= 4;
-    reqBuf = func_002B73D8(omd, reqBuf, spr);
+    reqBuf = op_md_spr_init(omd, reqBuf, spr);
 
     {
         tex0 = (s32)reqBuf->color.packed;
@@ -3293,7 +3293,7 @@ typedef struct {
 /* DEBT(CAST): a separate local pointer changes scheduling of the DMA setup. */
 #define MODEL_GS(spr) ((ModelGsScratch *)(spr))
 
-u8 *func_002CBCC0(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegArg)
+u8 *op_md_draw_const_z(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegArg)
 {
     OmdH *omd;
     s32 zVal;
@@ -3323,7 +3323,7 @@ u8 *func_002CBCC0(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegAr
         spr2 = spr;
         spTab[spIdx] = spr + 0x1800;
     }
-    reqBuf = func_002B73D8(omd, reqBuf, spr);
+    reqBuf = op_md_spr_init(omd, reqBuf, spr);
     MMI_SQ_ZERO(0x1E0, spr2);
 
     OP_MD_SETUP_COLOR_SPECULAR(reqBuf, spr2);
@@ -3487,7 +3487,7 @@ next_prim:
     case OMD_GT3L:
     case OMD_G4L:
     case OMD_GT4L:
-        func_00120108(D_00575EF0);
+        DebugPrintf(D_00575EF0);
         func_002EA328(1);
         break;
 
@@ -3538,7 +3538,7 @@ typedef struct {
     u_long128 zbuf;
 } ShapeRestore;
 
-void *func_002CD590(OpShapePacket *shapeArg, ShapeDrawParams *draw)
+void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
 {
     u32 stackPad[8]; /* DEBT(PADDING): preserve original 0x80 stack frame */
     u8 *pkt;

@@ -5,8 +5,8 @@
 
 void AtelClearCameraMatrixFlag(void);
 void Snd3dFootRequest(Snd3dWork *work, int b, int c);
-int func_00138BC8(void);
-AtelSoundTable *func_00139228(ScrBlobQ *p);
+int AtelGetInWater(void);
+AtelSoundTable *AtelGetBinHdrSoundTable(ScrBlobQ *p);
 void Atel_SetEventWaterFlag(int v);
 
 #endif

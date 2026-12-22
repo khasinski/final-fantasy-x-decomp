@@ -140,7 +140,7 @@ struct Oef2Hdr *Ch_EffectGetResidentPtr(Chr *chr)
     return chr->param->residentEffect;
 }
 
-s32 func_00110B70(Chr *chr)
+s32 Ch_TextureGetAnimId(Chr *chr)
 {
     return chr->textureAnimSlot;
 }
@@ -187,7 +187,7 @@ s32 Ch_ModelGetVtexPtr(Chr *chr, s32 i)
     return (s32)chr->ents[i].positions;
 }
 
-void func_00110C30(Chr *chr, s32 i, float v)
+void Ch_ModelSetAlpha(Chr *chr, s32 i, float v)
 {
     chr->ents[i].f14 = v;
 }

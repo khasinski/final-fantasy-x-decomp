@@ -30,7 +30,7 @@ void func_002560C0(void) {
 void func_002560C8(void) {
 }
 
-void func_002560D0(Slot80 *o, int id,
+void abmap_start_effect_part(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
@@ -52,7 +52,7 @@ void func_002560D0(Slot80 *o, int id,
     o->pose.scale[3] = 1.0f;
 }
 
-void func_002561E0(Slot80 *o)
+void abmap_run_effect_part(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
@@ -107,7 +107,7 @@ int func_00256440(char *s)
     return n;
 }
 
-void func_00256478(void)
+void abmap_clear_lights(void)
 {
     Vec4 *p1;
     Vec4 *p2;
@@ -122,29 +122,29 @@ void func_00256478(void)
     lpamng->lightPositions[3].w = 1.0f;
 }
 
-int func_002564E8(WorkEnt *e)
+int abmap_get_node_cell(WorkEnt *e)
 {
     return (e->x + 0xA00) / 256 + (e->y + 0x920) / 256 * 20;
 }
 
-void func_00256530(WorkEnt *e)
+void abmap_set_node_cell(WorkEnt *e)
 {
-    e->cell = func_002564E8(e);
+    e->cell = abmap_get_node_cell(e);
 }
 
-void func_00256558(WorkEnt2 *r)
+void abmap_set_link_cells(WorkEnt2 *r)
 {
-    r->cellA = func_002564E8(&lpamng->ents[r->nodeA]);
-    r->cellB = func_002564E8(&lpamng->ents[r->nodeB]);
+    r->cellA = abmap_get_node_cell(&lpamng->ents[r->nodeA]);
+    r->cellB = abmap_get_node_cell(&lpamng->ents[r->nodeB]);
 }
 
-void func_002565C8(void)
+void abmap_alloc_gif_buffers(void)
 {
     D_006A3900[0] = op_spr_alloc(0x200);
     D_006A3900[1] = op_spr_alloc(0x200);
 }
 
-void func_00256608(void)
+void abmap_free_gif_buffers(void)
 {
     while (DMA_GIF_CHANNEL->chcr.word & 0x100) {
     }
@@ -252,7 +252,7 @@ void func_002568C8(int x0, int y0, int x1, int y1, s64 color)
 
 void func_002B2AD8(void *p, int qwc, int a, int b);
 
-void func_00256970(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z)
+void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z)
 {
     s64 *q = (s64 *)D_006A3BCC;
     u32 *w = (u32 *)q;
@@ -282,7 +282,7 @@ void func_00256970(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c
 }
 
 
-void func_00256A90(u8 *arg0, float x, float y, float z)
+void abmap_draw_shape(u8 *arg0, float x, float y, float z)
 {
     float mats[3][4][4] __attribute__((aligned(16)));
     ShapeDrawWork shapeWork;
@@ -316,7 +316,7 @@ void func_00256A90(u8 *arg0, float x, float y, float z)
     {
         void *pkt = shapePacketAt(arg0, ((ShapeAnimation *)arg0)->frames[0].offset);
         shapeWork.draw.packet = D_006A3BCC;
-        D_006A3BCC = func_002CD590(pkt, &shapeWork.draw);
+        D_006A3BCC = op_shape_draw(pkt, &shapeWork.draw);
     }
 }
 
@@ -328,9 +328,9 @@ extern u8 D_0033AE20[];
 extern u8 D_0033B750[];
 extern u8 D_0033AF00[];
 extern u8 D_0033AF70[];
-void func_00257090(int, int, int, int);
+void abmap_draw_window_bg(int, int, int, int);
 
-void func_00256B78(int x0, int y0, int x1, int y1)
+void abmap_draw_window_frame(int x0, int y0, int x1, int y1)
 {
     int ny;
     int nx;
@@ -347,28 +347,28 @@ void func_00256B78(int x0, int y0, int x1, int y1)
     h = ny * 20;
     fx = (float)x0;
     fy = (float)y0;
-    func_00257090(x0 - 3, y0 - 7, x1 + 4, y1 + 8);
+    abmap_draw_window_bg(x0 - 3, y0 - 7, x1 + 4, y1 + 8);
     h += 1;
-    func_00256A90(D_0033ADB0, fx - 4.0f, fy - 8.0f, 29440.0f);
-    func_00256A90(D_0033AE90, fx + w + 3.0f, fy - 8.0f, 29440.0f);
-    func_00256A90(D_0033AFE0, fx - 4.0f, fy + h + 7.0f, 29440.0f);
-    func_00256A90(D_0033B7C0, fx + w + 3.0f, fy + h + 7.0f, 29440.0f);
+    abmap_draw_shape(D_0033ADB0, fx - 4.0f, fy - 8.0f, 29440.0f);
+    abmap_draw_shape(D_0033AE90, fx + w + 3.0f, fy - 8.0f, 29440.0f);
+    abmap_draw_shape(D_0033AFE0, fx - 4.0f, fy + h + 7.0f, 29440.0f);
+    abmap_draw_shape(D_0033B7C0, fx + w + 3.0f, fy + h + 7.0f, 29440.0f);
     curx = fx;
     i = nx;
     while (i--) {
-        func_00256A90(D_0033AE20, curx, fy - 8.0f, 29440.0f);
-        func_00256A90(D_0033B750, curx, fy + h + 7.0f, 29440.0f);
+        abmap_draw_shape(D_0033AE20, curx, fy - 8.0f, 29440.0f);
+        abmap_draw_shape(D_0033B750, curx, fy + h + 7.0f, 29440.0f);
         curx += 16.0f;
     }
     i = ny;
     while (i--) {
-        func_00256A90(D_0033AF00, fx - 4.0f, fy, 29440.0f);
-        func_00256A90(D_0033AF70, fx + w + 3.0f, fy, 29440.0f);
+        abmap_draw_shape(D_0033AF00, fx - 4.0f, fy, 29440.0f);
+        abmap_draw_shape(D_0033AF70, fx + w + 3.0f, fy, 29440.0f);
         fy += 20.0f;
     }
 }
 
-void func_00256E00(int a, u8 *p, int n)
+void abmap_dump_bytes(int a, u8 *p, int n)
 {
     int i;
 
@@ -388,12 +388,12 @@ void func_00256EB8(R6Dump *d) {
     func_002EF240(D_00573900, d->h0, d->h4, d->h8, d->hC, d->h10, d->h12, d->b14, d->b15, d->b16);
 }
 
-AbmNodeParam *func_00256F08(int a, u8 **out)
+AbmNodeParam *abmap_get_node_param(int a, u8 **out)
 {
     return MsGetExcelData(a, D_006A38F0, out);
 }
 
-AbmSphereParam *func_00256F30(int a, u8 **out)
+AbmSphereParam *abmap_get_sphere_param(int a, u8 **out)
 {
     return MsGetExcelData(a, D_006A38F4, out);
 }
@@ -429,14 +429,14 @@ void func_00257048(s64 a, s64 b) {
     func_002B2A80(p, 3, 1, 0);
 }
 
-void func_00257090(int x0, int y0, int x1, int y1)
+void abmap_draw_window_bg(int x0, int y0, int x1, int y1)
 {
     u32 a = 0x30;
 
     if (lpamng->f11569 != 0x80) {
         a = a * lpamng->f11569 >> 7;
     }
-    func_00256970(x0, y0, x1, y1, ((u64)a << 24) | 0x28326E, ((u64)a << 24) | 0x5C5286, ((u64)a << 24) | 0x5C5286,
+    abmap_draw_gradient_rect(x0, y0, x1, y1, ((u64)a << 24) | 0x28326E, ((u64)a << 24) | 0x5C5286, ((u64)a << 24) | 0x5C5286,
                   ((u64)a << 24) | 0x4B739E, 0x7300);
 }
 
@@ -445,7 +445,7 @@ void func_00257108(u8 *text, int b, int c)
     u8 *start = D_006A3BCC;
 
     if (lpamng->f11569 != 0x80) {
-        D_006A3BCC = func_001F4350(start + 0x10, 7, text, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+        D_006A3BCC = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
     } else {
         D_006A3BCC = TOAddPktBaseMesFontPlain(start + 0x10, text, b, c);
     }
@@ -456,14 +456,14 @@ void func_002571B8(u8 *text, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     u8 *start;
     u8 *end;
 
-    func_002606E0();
+    abmap_push_gs_env();
     start = D_006A3BCC;
-    end = func_001F4350(start + 0x10, 7, text, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    end = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
-void func_00257288(u8 *fallback) {
+void abmap_draw_notice(u8 *fallback) {
     s16 kind;
     u8 *text;
 
@@ -512,7 +512,7 @@ void func_00257490(u8 *text, int b, int c, int d)
 void func_00257518(u8 *a, int b, int c)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F5918(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+    u8 *end = TOAdpStrFontMCode(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
@@ -521,7 +521,7 @@ void func_00257518(u8 *a, int b, int c)
 void func_002575A0(u8 *a, int b, int c)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F46D0(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569, 1);
+    u8 *end = TOAddPktMesFont1612(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569, 1);
 
     D_006A3BCC = end;
     func_002B2A28((OpChain10 *)start, (end - start) >> 4, 1, 0);
@@ -548,7 +548,7 @@ void func_002576B8(int a, int b, int c, int d)
 void func_00257720(int a, int b, int c, int d)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F5060(start + 0x10, a, b, c, d);
+    u8 *end = TOAddPktCommandIconName(start + 0x10, a, b, c, d);
 
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
@@ -557,7 +557,7 @@ void func_00257720(int a, int b, int c, int d)
 void func_00257788(int a, int b, int c, int d)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F3D30(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
+    u8 *end = TOAddPktMesValueRGBA(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
 
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
@@ -566,7 +566,7 @@ void func_00257788(int a, int b, int c, int d)
 void func_00257810(int a, int b, int c, int d)
 {
     u8 *start = D_006A3BCC;
-    u8 *end = func_001F3B60(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
+    u8 *end = TOAdpValueFontLClutRightRGBA(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
 
     D_006A3BCC = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
@@ -596,7 +596,7 @@ int abmap_check_getpanel_other(int skip, int i)
     return 0;
 }
 
-void func_00257958(int parameterId, int nodeIndex)
+void abmap_cheng_panel_thunk(int parameterId, int nodeIndex)
 {
     abmap_cheng_panel(parameterId, nodeIndex);
 }
@@ -679,7 +679,7 @@ void AbmapReadPad(int a, AbmPad *p)
     }
 }
 
-WorkEnt2 *func_00257BE8(WorkEnt2 *p, int id, u16 *out)
+WorkEnt2 *abmap_find_linked_node(WorkEnt2 *p, int id, u16 *out)
 {
     GlobalWork *g = lpamng;
     WorkEnt2 *end = g->ents2 + g->count2;
@@ -722,7 +722,7 @@ void AbmapForNodeAndLinked(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req)
         return;
     }
     h = 0;
-    while ((h = func_00257BE8(h, id, &e)) != 0) {
+    while ((h = abmap_find_linked_node(h, id, &e)) != 0) {
         if (fn(&lpamng->ents[e], req) != 0) {
             break;
         }
@@ -732,10 +732,10 @@ void AbmapForNodeAndLinked(u16 id, AbmSphereVisitor fn, AbmSphereRequest *req)
 void func_00257DC0(void)
 {
     u8 *out;
-    func_00256F08(lpamng->ents[lpamng->points[lpamng->currentPlayer].nodeIndex].parameterId, &out);
+    abmap_get_node_param(lpamng->ents[lpamng->points[lpamng->currentPlayer].nodeIndex].parameterId, &out);
 }
 
-AbmSphereParam *func_00257E18(int a, u8 **out)
+AbmSphereParam *abmap_get_item_sphere_param(int a, u8 **out)
 {
     BattleItemData *p = MsGetRomItem(a, out);
     AbmSphereParam *r;
@@ -743,7 +743,7 @@ AbmSphereParam *func_00257E18(int a, u8 **out)
     if (p->sphereIndex == 0xFF) {
         r = 0;
     } else {
-        r = func_00256F30(p->sphereIndex, out);
+        r = abmap_get_sphere_param(p->sphereIndex, out);
     }
     return r;
 }
@@ -752,7 +752,7 @@ AbmSphereParam *func_00257E18(int a, u8 **out)
 int func_00257E60(WorkEnt *e, AbmSphereRequest *req)
 {
     u8 *out;
-    AbmNodeParam *p = func_00256F08(e->parameterId, &out);
+    AbmNodeParam *p = abmap_get_node_param(e->parameterId, &out);
 
     if (req->tbl->special != 0) {
         req->result |= abmap_special_sphere_select_check(req->tbl->special, e - lpamng->ents, p, req->ch);
@@ -771,13 +771,13 @@ int AbmapItemEffectAtNode(int ch, int idx, int id)
     AbmSphereRequest req;
     u8 *out;
 
-    if (func_001BFE30(id) == 0) {
+    if (MsGetSaveItemNum(id) == 0) {
         return 0;
     }
     req.ch = ch;
     req.bit = 1 << ch;
     req.result = 0;
-    req.tbl = func_00257E18(id, &out);
+    req.tbl = abmap_get_item_sphere_param(id, &out);
     return func_00257E60(&lpamng->ents[idx], &req);
 }
 
@@ -786,13 +786,13 @@ int AbmapItemUsableAt(int ch, int idx, int id)
     AbmSphereRequest req;
     u8 *out;
 
-    if (func_001BFE30(id) == 0) {
+    if (MsGetSaveItemNum(id) == 0) {
         return 0;
     }
     req.ch = ch;
     req.bit = 1 << ch;
     req.result = 0;
-    req.tbl = func_00257E18(id, &out);
+    req.tbl = abmap_get_item_sphere_param(id, &out);
     if (req.tbl != 0) {
         if (req.tbl->range == 0x20) {
             AbmapForEachNode(func_00257E60, &req);
@@ -821,7 +821,7 @@ int AbmapItemApplyAt(int ch, int idx, int id, u8 mask)
     req.bit = 1 << ch;
     req.mask = mask;
     req.result = 0;
-    req.tbl = func_00257E18(id, &out);
+    req.tbl = abmap_get_item_sphere_param(id, &out);
     if (req.tbl != 0) {
         if (req.tbl->range == 0x20) {
             AbmapForEachNode(AbmapItemApplyNode, &req);

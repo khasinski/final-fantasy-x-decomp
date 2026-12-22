@@ -7,7 +7,7 @@
 
 void Sg_MFIFOSync(void);
 void FlushCache();
-void func_00184EA0(s32 arg0, s32 arg1) {
+void yiDrawAcc_SendPacket(s32 arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
@@ -136,12 +136,12 @@ void func_00184F50(u64 frame, u64 scissor, int w, int h)
         yi_qw_reg(p++, 0xFF000000020800D0ULL, 0x4C);
     }
     pkt->w[0] |= (p - pkt) - 1;
-    func_00184EA0((s32)start, p - start);
+    yiDrawAcc_SendPacket((s32)start, p - start);
 }
 
 
 
-void func_00185408(void)
+void yiDrawAcc_SendFramePacket(void)
 {
     u32 pkt[0x40];
     int dbuff;
@@ -180,7 +180,7 @@ void func_00185408(void)
     p3[2] = 0x18;
     p3[1] = 0x7300;
 
-    func_00184EA0((s32)pkt, 4);
+    yiDrawAcc_SendPacket((s32)pkt, 4);
 }
 
 typedef struct YiMesh1854D8 {
@@ -195,7 +195,7 @@ typedef struct YiMesh1854D8 {
 extern float D_0056CF64;
 extern float D_0056CF68;
 
-int func_001854D8(YiMesh1854D8 *m, float *min, float *max)
+int yiBoundsMinMax(YiMesh1854D8 *m, float *min, float *max)
 {
     int i;
     int j;
@@ -268,7 +268,7 @@ static inline int yi_log2_16(int v)
     return r;
 }
 
-void func_001855C0(void *mesh_p, float *min, float *max, void *h_arg_p, float scale, u64 frame, u64 scissor)
+void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, void *h_arg_p, float scale, u64 frame, u64 scissor)
 {
     YiMesh1854D8 *mesh = (YiMesh1854D8 *)mesh_p;
     int h_arg = (int)h_arg_p;
@@ -412,7 +412,7 @@ void op_gs1_transfer(void);
 void func_00184F50(u64, u64, int, int);
 void func_001786F8(int a);
 void func_00178730(int a);
-void func_001855C0(void *, float *, float *, void *, float, u64, u64);
+void yiPolyTexMapXZ(void *, float *, float *, void *, float, u64, u64);
 
 int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, void *a4, u64 a5, u64 scissor, float scale)
 {
@@ -447,9 +447,9 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     }
 
     if (a2 == 0 || a3 == 0) {
-        func_001854D8(a1, min, max);
+        yiBoundsMinMax(a1, min, max);
     } else {
-        func_001854D8(a1, min, max);
+        yiBoundsMinMax(a1, min, max);
         if (a2[0] < a3[0]) {
             min[0] = a2[0];
             max[0] = a3[0];
@@ -504,8 +504,8 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     func_00178730((int)a0);
     op_md_draw_map_test((OmdH *)a1, mat, Sg_PacketGetPtr());
     func_002DA610(0, 0);
-    func_00185408();
-    func_001855C0(a1, min, max, a4, scale, a5, scissor);
+    yiDrawAcc_SendFramePacket();
+    yiPolyTexMapXZ(a1, min, max, a4, scale, a5, scissor);
     return 0;
 }
 

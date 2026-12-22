@@ -8,7 +8,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 
-int func_00266A48(int a, int b)
+int NkzAeonGainStr(int a, int b)
 {
     int n = b;
 
@@ -54,7 +54,7 @@ int func_00266A48(int a, int b)
     return n;
 }
 
-int func_00266AB8(int a, int b)
+int NkzAeonGainDef(int a, int b)
 {
     int n = b;
 
@@ -100,7 +100,7 @@ int func_00266AB8(int a, int b)
     return n;
 }
 
-int func_00266B28(int a, int b)
+int NkzAeonGainMag(int a, int b)
 {
     int n = b;
 
@@ -146,7 +146,7 @@ int func_00266B28(int a, int b)
     return n;
 }
 
-int func_00266B98(int a, int b)
+int NkzAeonGainMDef(int a, int b)
 {
     int n = b;
 
@@ -192,7 +192,7 @@ int func_00266B98(int a, int b)
     return n;
 }
 
-int func_00266C08(int a, int b)
+int NkzAeonGainAgi(int a, int b)
 {
     int n = b;
 
@@ -238,7 +238,7 @@ int func_00266C08(int a, int b)
     return n;
 }
 
-int func_00266C78(int a, int b)
+int NkzAeonGainEva(int a, int b)
 {
     int n = b;
 
@@ -284,7 +284,7 @@ int func_00266C78(int a, int b)
     return n;
 }
 
-int func_00266CE8(int a, int b)
+int NkzAeonGainAcc(int a, int b)
 {
     int n = b;
 
@@ -330,7 +330,7 @@ int func_00266CE8(int a, int b)
     return n;
 }
 
-int func_00266D58(int a, int b)
+int NkzAeonGainLuck(int a, int b)
 {
     int n = b;
 
@@ -396,7 +396,7 @@ int func_00266DE8(int a, int b)
     return n;
 }
 
-void func_00266E08(ObjTable *tbl)
+void pppCallbackListRun(ObjTable *tbl)
 {
     ListNode *n;
     int frame;
@@ -414,7 +414,7 @@ void func_00266E08(ObjTable *tbl)
     tbl->u.head.frame++;
 }
 
-void func_00266EA0(ListNode *n)
+void pppCallbackListInit(ListNode *n)
 {
     n->next = n;
     n->prev = n;

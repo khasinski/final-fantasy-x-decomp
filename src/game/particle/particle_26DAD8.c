@@ -40,7 +40,7 @@ typedef struct ParticleSpawnTimer {
     u8 remaining;
 } ParticleSpawnTimer;
 
-void func_0026DB70(ScriptWork *base, T6_PrEnt *ctx)
+void pppSpawnChildAtOriginCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     SLOT_WORK(ParticleSpawnTimer, base, ctx, 1)->remaining = 0;
 }
@@ -51,7 +51,7 @@ typedef struct ParticleCopyPositionKey {
     u8 interval;
 } ParticleCopyPositionKey;
 
-void func_0026DB88(ScriptWork *base, ParticleCopyPositionKey *k, T6_PrEnt *ctx)
+void pppSpawnChildAtOrigin(ScriptWork *base, ParticleCopyPositionKey *k, T6_PrEnt *ctx)
 {
     R6Vec3 *origin = SLOT_WORK(R6Vec3, base, ctx, 0);
     ParticleSpawnTimer *timer = SLOT_WORK(ParticleSpawnTimer, base, ctx, 1);
@@ -85,7 +85,7 @@ void func_0026DB88(ScriptWork *base, ParticleCopyPositionKey *k, T6_PrEnt *ctx)
     timer->remaining--;
 }
 
-void func_0026DC70(ScriptWork *base, T6_PrEnt *ctx)
+void pppSpawnChildRadialCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     SLOT_WORK(ParticleSpawnTimer, base, ctx, 1)->remaining = 0;
 }
@@ -102,7 +102,7 @@ typedef struct ParticleRadialSpawnKey {
 #define DC88_SIN(a) (*(float *)((u8 *)eff_sin_t + (((u32)(a) >> 2) & 0x3FFC)))
 #define DC88_COS(a) (*(float *)((u8 *)eff_sin_t + (((u32)((a) + 0x4000) >> 2) & 0x3FFC)))
 
-void func_0026DC88(ScriptWork *base, ParticleRadialSpawnKey *k, T6_PrEnt *ctx)
+void pppSpawnChildRadial(ScriptWork *base, ParticleRadialSpawnKey *k, T6_PrEnt *ctx)
 {
     ParticleSpawnTimer *timer = SLOT_WORK(ParticleSpawnTimer, base, ctx, 1);
     R6Vec3 *origin;

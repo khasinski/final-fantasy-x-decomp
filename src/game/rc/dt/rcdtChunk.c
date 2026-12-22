@@ -16,7 +16,7 @@ W3Pair *rcdtChunkNew(void) {
 void rcdtChunkDelete(W3Pair *p)
 {
     rcdtChunkFini(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcdtChunkInit(W3Pair *p)
@@ -28,7 +28,7 @@ void rcdtChunkInit(W3Pair *p)
 void rcdtChunkFini(W3Pair *p)
 {
     if (p->ptr != 0) {
-        func_0018FC10(p->ptr);
+        _rcFree(p->ptr);
         p->ptr = 0;
     }
 }
@@ -39,7 +39,7 @@ void rcdtChunkSet(W3Pair *p, void *ptr, int size)
     p->size = size;
 }
 
-void func_0019D518(W3Pair *p, void *ptr)
+void rcdtChunkSetBin(W3Pair *p, void *ptr)
 {
     p->ptr = ptr;
     p->size = 0x7FFFFFFF;

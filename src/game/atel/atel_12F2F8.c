@@ -86,7 +86,7 @@ void Native_013d_SndTransSepGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     op->sound.phase = 0;
 }
 
-int func_002D6768(void);
+int SndIsReadStatus_thunk(void);
 int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c);
 void SndStandbySepWave(void);
 
@@ -102,20 +102,20 @@ int Native_013d_SndTransSepGroup_Poll(Actor *a, AtelOpState *op)
         {
             SysVt *cd = GetCD();
 
-            if (func_002D6768() == 0 && cd->f8(1) == 0) {
+            if (SndIsReadStatus_thunk() == 0 && cd->f8(1) == 0) {
                 AtelSndTransSepSPKDataGroup(ctrl->script, ctrl->sepHeader, val);
                 state = 1;
             }
         }
         break;
     case 1:
-        if (func_002D6768() == 0) {
+        if (SndIsReadStatus_thunk() == 0) {
             SndStandbySepWave();
             state = 2;
         }
         break;
     case 2:
-        if (func_002D6768() == 0) {
+        if (SndIsReadStatus_thunk() == 0) {
             state = 3;
         }
         break;

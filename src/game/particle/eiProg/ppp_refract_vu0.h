@@ -2,7 +2,7 @@
 #define FFX_PPP_REFRACT_VU0_H
 
 /*
- * Reconstructed VU0 refraction-shader macros for func_00286940 (ppp_2856F0.c).
+ * Reconstructed VU0 refraction-shader macros for pppRefract_BuildPackets (ppp_2856F0.c).
  * Raw .word encodings are VU0 instructions ee-as 2.9 cannot encode (vclipw with a partial dest field, vsqrt Q);
  * each carries its mnemonic in a comment.
  */

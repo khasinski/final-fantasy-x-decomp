@@ -186,7 +186,7 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
                 VU0_ABM_APPLY_POINT(obj_arg->mat80[3], mtx_ret, pts);
                 VU0_ABM_MUL_MATRIX(obj_arg->mat40, obj_arg->mat2C0, obj_arg->mat80);
             }
-            obj_arg->p14 = func_002CD590(res_data, obj_arg);
+            obj_arg->p14 = op_shape_draw(res_data, obj_arg);
             i++;
             pts++;
         } while (i < count);

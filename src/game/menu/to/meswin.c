@@ -36,12 +36,12 @@ void TODVDFileStartRead(int group, int id, void *buffer)
     }
 }
 
-int func_0020CDB8(void)
+int TODVDFileReadPoll(void)
 {
     return D_0068F420->f8(1);
 }
 
-void func_0020CDE0(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
+void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
 {
     DmaChannel *dma = sceDmaGetChan(2);
     SysVt *vt = GetCD();
@@ -81,10 +81,10 @@ void func_0020CDE0(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int r
     func_002DA610(0, 0);
     sceDmaSend(dma, pkt);
     func_002DA610(0, 0);
-    func_0011D590(pkt, 2);
+    user_free(pkt, 2);
 }
 
-int func_0020D000(int a)
+int TODVDFileGetSize(int a)
 {
     D_0078E498.f10(0x12);
     return D_0078E498.f14(a);

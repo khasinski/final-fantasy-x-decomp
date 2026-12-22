@@ -15,7 +15,7 @@ int func_00212EA8(void)
     return 0;
 }
 
-int func_00212EB0(BattleMenuWindow *window)
+int TOOpenBtlWinTarget(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570CC0);
     return 1;
@@ -37,7 +37,7 @@ int func_00212F00(void)
     return 0;
 }
 
-int func_00212F08(BattleMenuWindow *window)
+int TODrawWaitBtlWinTarget(BattleMenuWindow *window)
 {
     _TOBtlDrawTargetCursor();
     return 0;
@@ -63,7 +63,7 @@ int TOOpenBtlLimitBreak(BattleMenuWindow *o)
         TOSeqStartScene(2, D_00570CF8);
         TOSeqStartScene(2, D_00570D00);
     }
-    o->open = func_00210898;
+    o->open = TOOpenBtlWinMain;
     return 1;
 }
 
@@ -193,9 +193,9 @@ void TOBtlCtrlCtbWindow(int a0, int mask)
                     if (i == j) {
                         tmp[j]->step = 0;
                     } else if ((mask >> tmp[j]->id) & 1) {
-                        tmp[j]->step = func_00213E80;
+                        tmp[j]->step = TOBtlCtbAnimIn;
                     } else {
-                        tmp[j]->step = func_00213FF0;
+                        tmp[j]->step = TOBtlCtbTick4;
                     }
                     break;
                 }
@@ -210,9 +210,9 @@ void TOBtlCtrlCtbWindow(int a0, int mask)
                 D_006902C0[i] = 0;
                 tmp[k]->targetCtb = src[i].value;
                 if ((mask >> tmp[k]->id) & 1) {
-                    tmp[k]->step = func_00213E80;
+                    tmp[k]->step = TOBtlCtbAnimIn;
                 } else {
-                    tmp[k]->step = func_00213FF0;
+                    tmp[k]->step = TOBtlCtbTick4;
                 }
                 k++;
             }
@@ -234,9 +234,9 @@ void TOBtlCtrlCtbWindow(int a0, int mask)
                 D_00690340[j].y = k * 22;
                 D_00690340[j].x = 0;
                 if ((mask >> D_00690340[j].id) & 1) {
-                    D_00690340[j].step = func_00213E80;
+                    D_00690340[j].step = TOBtlCtbAnimIn;
                 } else {
-                    D_00690340[j].step = func_00213FF0;
+                    D_00690340[j].step = TOBtlCtbTick4;
                 }
                 tmp[i] = &D_00690340[j];
                 k++;
@@ -301,21 +301,21 @@ void TOBtlDrawCtbWindow(int x, int y)
     s16 py;
 
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001FA7D0(x, y, 0x3A, 0xAE);
+    TOMkpBtlWindowFrame(x, y, 0x3A, 0xAE);
     if ((s8)D_00324990 > 0) {
         TOMkpShapeXY(0x1B6, x + 0x3A, y);
     }
     if ((s8)D_00324990 < 8) {
         TOMkpShapeXY(0x1B7, x + 0x3A, y + 0xAE);
     }
-    func_001FBFB8(x + 2, y, 4, 0xAE, 0x10, 8, (s8)D_00324990);
+    TOMkpScrollBar(x + 2, y, 4, 0xAE, 0x10, 8, (s8)D_00324990);
     TOMakePktScissor(x, y, x + 0x3A, y + 0xAE);
     for (i = 0; i < 32; i++) {
         CtbWindowEntry *e = D_006902C0[i];
         if (e != 0) {
             px = x + e->x + 8;
             py = y + e->y + D_0032498A;
-            if (e->step != func_00213EF8) {
+            if (e->step != TOBtlCtbSlideIn) {
                 if (i == 0) {
                     TOMkpShapeXY(0x1D8, px, py);
                 }
@@ -331,9 +331,9 @@ void TOBtlDrawCtbWindow(int x, int y)
             if ((D_006902BC >> D_006902C0[i]->id) & 1) {
                 TOMkpShapeXY(0x1D6, x + px + 8, y);
                 if (D_006902C0[i]->id >= 0x14) {
-                    func_001FE240(0x1AD, px, py, D_003241D4, D_003241D4);
+                    TOMkpShapeXYC2(0x1AD, px, py, D_003241D4, D_003241D4);
                 } else {
-                    func_001FE240(0x1AD, px, py, D_003241D0, D_003241D0);
+                    TOMkpShapeXYC2(0x1AD, px, py, D_003241D0, D_003241D0);
                 }
                 TOMkpShapeXY(0x1AE, px, py);
             }
@@ -372,7 +372,7 @@ void TODrawBtlCtbParts(int id, int val, int x, int y)
         val = 0x14;
     }
     if (id < 8) {
-        if (id == 6 && ((int (*)(void))func_0014AC00)() < 0x434) {
+        if (id == 6 && ((int (*)(void))AtelGetScenarioFlag)() < 0x434) {
             TOMkpShapeXY(0x1D4, x + val, y);
         } else {
             TOMkpShapeXY(id + 0x1B8, x + val, y);
@@ -404,7 +404,7 @@ void TODrawBtlCtbParts(int id, int val, int x, int y)
     }
 }
 
-int func_00213E80(CtbWindowEntry *o)
+int TOBtlCtbAnimIn(CtbWindowEntry *o)
 {
     CtbSlideSteps t = D_00570D08;
 
@@ -412,12 +412,12 @@ int func_00213E80(CtbWindowEntry *o)
     o->frame++;
     if (o->frame >= 4) {
         o->frame = 0;
-        o->step = func_00213EF8;
+        o->step = TOBtlCtbSlideIn;
     }
     return 0;
 }
 
-int func_00213EF8(CtbWindowEntry *o)
+int TOBtlCtbSlideIn(CtbWindowEntry *o)
 {
     int d = (o->targetRow - o->previousRow) * 22;
 
@@ -425,13 +425,13 @@ int func_00213EF8(CtbWindowEntry *o)
     o->y += d / 4;
     if (o->frame >= 4) {
         o->frame = 0;
-        o->step = func_00213F70;
+        o->step = TOBtlCtbAnimOut;
         o->y = o->targetRow * 22;
     }
     return 0;
 }
 
-s32 func_00213F70(CtbWindowEntry *o)
+s32 TOBtlCtbAnimOut(CtbWindowEntry *o)
 {
     CtbSlideSteps t = D_00570D10;
 
@@ -447,17 +447,17 @@ s32 func_00213F70(CtbWindowEntry *o)
     return 0;
 }
 
-int func_00213FF0(CtbWindowEntry *c)
+int TOBtlCtbTick4(CtbWindowEntry *c)
 {
     c->frame++;
     if (c->frame >= 4) {
         c->frame = 0;
-        c->step = func_00214028;
+        c->step = TOBtlCtbSlideOut;
     }
     return 0;
 }
 
-int func_00214028(CtbWindowEntry *o)
+int TOBtlCtbSlideOut(CtbWindowEntry *o)
 {
     int d = (o->targetRow - o->previousRow) * 22;
 
@@ -465,13 +465,13 @@ int func_00214028(CtbWindowEntry *o)
     o->y += d / 4;
     if (o->frame >= 4) {
         o->frame = 0;
-        o->step = func_002140A0;
+        o->step = TOBtlCtbAnimWait;
         o->y = o->targetRow * 22;
     }
     return 0;
 }
 
-int func_002140A0(CtbWindowEntry *c)
+int TOBtlCtbAnimWait(CtbWindowEntry *c)
 {
     c->frame++;
     if (c->frame >= 4) {
@@ -496,10 +496,10 @@ void func_002140F0(void) {
 
 void TOBtlDrawChangePrim(int id, int x, int y)
 {
-    func_001FA7D0(x, y, D_0032435C, D_0032435E);
+    TOMkpBtlWindowFrame(x, y, D_0032435C, D_0032435E);
     if (id >= 8) {
         TOMkpShapeXY(0x1C0, x + D_00324366, y + D_00324368);
-    } else if (id == 6 && ((int (*)(void))func_0014AC00)() < 0x434) {
+    } else if (id == 6 && ((int (*)(void))AtelGetScenarioFlag)() < 0x434) {
         TOMkpShapeXY(0x1D4, x + D_00324366, y + D_00324368);
     } else {
         TOMkpShapeXY(id + 0x1B8, x + D_00324366, y + D_00324368);
@@ -520,7 +520,7 @@ int TOInitBtlWinChange(BattleMenuWindow *o)
     return 0;
 }
 
-int func_002142A0(BattleMenuWindow *o)
+int TOBtlCloseComWinChange(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
     o->render = func_00214428;
@@ -549,7 +549,7 @@ int func_00214318(void)
     return 0;
 }
 
-int func_00214320(BattleMenuWindow *o)
+int TODrawWaitBtlWinChange(BattleMenuWindow *o)
 {
     int i = 0;
 

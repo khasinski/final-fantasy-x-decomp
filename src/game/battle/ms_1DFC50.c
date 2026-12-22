@@ -293,7 +293,7 @@ double func_002ED038(float);
 void MsMoveSplineSet(int v);
 void MsAddPoint(float *dst, float *a, float *b);
 void MsVectorNormal2(float *dst, float *a, float *b, float f);
-void func_001AC290(float *dst, float *a, float *b, float f1, float f2);
+void MsMiddlePoint(float *dst, float *a, float *b, float f1, float f2);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
@@ -332,7 +332,7 @@ void MsSetBallSpline(int id) {
     case 1:
         if (target == owner_id && chr->fE0 == 0) {
             func_001B6790(target, pos);
-            func_001B6E48(target, rot);
+            MsGetChrDir(target, rot);
             MsVectorPolar2Rect(tmp, 0, rot[0], 0.0f, 40.0f);
             MsAddPoint(pos, pos, tmp);
             if (D_003193EE == 0) {
@@ -357,7 +357,7 @@ void MsSetBallSpline(int id) {
             int n;
 
             t += dt;
-            func_001AC290(tmp, chr->f50, pos, t, 10.0f - t);
+            MsMiddlePoint(tmp, chr->f50, pos, t, 10.0f - t);
             n = 7 - i;
             i++;
             tmp[1] += (chr->f50[1] - tmp[1]) * n * 0.03125f;
@@ -392,7 +392,7 @@ void MsSetBallSpline(int id) {
                 t += dt;
                 y_off += vy;
                 i++;
-                func_001AC290(tmp, chr->f50, opt, t, 10.0f - t);
+                MsMiddlePoint(tmp, chr->f50, opt, t, 10.0f - t);
                 vy += ay;
                 tmp[1] += y_off;
                 MsMoveSplineRegist(2, 0, 0, tmp);

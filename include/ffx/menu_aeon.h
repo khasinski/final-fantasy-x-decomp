@@ -43,14 +43,14 @@ extern int D_00693E20;
 /* 4-byte records, first byte is an in-use flag */
 typedef struct Flag4 { u8 on; u8 b1; u8 b2; u8 pad3; } Flag4; /* D_00693E48: text cells, on = first byte of the character */
 extern Flag4 D_00693E48[];
-extern Task *func_002373D8(MenuSelectionCheck check, u8 **labels, u8 **help, s32 count, s32 width, s32 mode);
+extern Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **help, s32 count, s32 width, s32 mode);
 /* DEBT(TYPE): the shop sign-extends the result of this call. The definition returns int. */
 long func_00266DE8(int shop, int price);
 
 extern Task D_0069A880[32];
 extern char D_005726B8[];
 extern char D_005726C8[];
-/* func_0023A298 / func_0023C4B8 debug overlay format strings and labels */
+/* TkMenuWShopDebugDraw / TkMenuIShopDebugDraw debug overlay format strings and labels */
 extern char D_005726D0[], D_005726D8[], D_005726E8[], D_005726F8[], D_00572708[], D_00572718[], D_00572728[];
 extern char D_00572738[], D_00572748[], D_00572758[], D_00572760[], D_00572768[], D_00572770[], D_00572778[];
 extern char D_00572780[], D_00572788[];
@@ -140,14 +140,14 @@ extern void TOMenuDrawWorldMapWindow();
 extern void MenuStatus_DrawMainWindow();
 extern void UpdateGearCustomizationMenuState();
 extern void MenuKaizou_Draw();
-extern void func_00232350(Task *window);
+extern void MenuKaizou_ResetState(Task *window);
 extern void MenuWShop_StockWindowCtrl();
 extern void MenuWShop_DrawBuyList();
 extern void MenuWShop_BuyWindowCtrl();
 extern void MenuWShop_BuyListDraw();
-extern void func_0023BD68(Task *window);
-extern void func_00243800(Task *window);
-extern void func_00243880(Task *window);
+extern void MenuWShop_DrawGil(Task *window);
+extern void TkMenuHelpWindowUpdate(Task *window);
+extern void TkMenuHelpWindowDraw(Task *window);
 
 extern int D_00693D64;
 /* Item counts are stored as words. Task initialization reads the low half. */
@@ -186,7 +186,7 @@ extern float D_006929D0[4][4], D_00692A10[4][4], D_00692A50[4][4];
 extern float D_00692AD0[4][4], D_00692B10[4][4], D_00692B50[4][4];
 extern int D_00692B90[4], D_00692BA0[4], D_00692BB0[4];
 extern void MsGetChrHeadPos(int character, float *position);
-extern float func_001AC458(void *screen, void *matrix, void *vertex, int mode);
+extern float MsRotTransPers(void *screen, void *matrix, void *vertex, int mode);
 extern void TOMkpActiveChrCursor(int x0, int y0, int x1, int y1, int x2, int y2, u32 color0, u32 color1);
 
 #endif

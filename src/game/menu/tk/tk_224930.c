@@ -10,12 +10,12 @@
 #include "ffx/particle_tables.h"
 #include "ffx/menu_draw.h"
 
-s32 func_00224930(void)
+s32 TkMn2GetDrawEndMax(void)
 {
     return D_00693848;
 }
 
-s32 func_00224940(void)
+s32 TkMn2GetDrawUsedMax(void)
 {
     return D_00693854;
 }
@@ -24,7 +24,7 @@ int func_00224950(int a0, int a1) { return ((a0 << 1) * (a1 + 2)) / 4; }
 
 int Menu_Scale32(int a0, int a1) { return a0 + a0 * a1 / 32; }
 
-s32 func_00224998(void)
+s32 TkMn2GetListMax(void)
 {
     return D_00693858;
 }
@@ -283,7 +283,7 @@ void TkMn2BuildItemList(int mode, int arg1)
                 p->b2 = 5;
                 p->b3 = i;
             } else {
-                int have = func_001BFE30(g->materialId);
+                int have = MsGetSaveItemNum(g->materialId);
 
                 if (have != 0) {
                     p->h0 = cmd;
@@ -385,7 +385,7 @@ void TkMn2BuildItemList(int mode, int arg1)
             if (g->targetMask & mask) {
                 u16 ab = g->resultId;
                 BattleAutoAbility *rom = MsGetRomAbility(ab, &buf58);
-                int have = func_001BFE30(g->materialId);
+                int have = MsGetSaveItemNum(g->materialId);
 
                 if (have != 0) {
                     int st = 0xB;
@@ -588,7 +588,7 @@ int TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1) /* DEBT(TYPE): dec
     }
 }
 
-int func_00225800(int x, int y, int w, int h) /* DEBT(TYPE): declared int in funcs.h, no value returned */
+int TkMn2DrawScissorRect(int x, int y, int w, int h) /* DEBT(TYPE): declared int in funcs.h, no value returned */
 {
     u8 *p;
     CmdRec *tag;
@@ -646,7 +646,7 @@ int func_00225800(int x, int y, int w, int h) /* DEBT(TYPE): declared int in fun
     }
 }
 
-void TkMn2DrawScissorClear(void) { func_00225800(0, 0, 0x1FF, 0x19F); }
+void TkMn2DrawScissorClear(void) { TkMn2DrawScissorRect(0, 0, 0x1FF, 0x19F); }
 
 void TkMn2DrawInitPacket(void)
 {
@@ -686,7 +686,7 @@ void func_002259E8(int a0) {
     sceDmaSend(p, (void *)a0);
 }
 
-void TkVU1SyncPath_thunk(void) { func_00124F08(); }
+void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
 void TkMn2DrawKickPacketBody(int a)
 {
@@ -725,7 +725,7 @@ void TkMn2DrawKickSyncPacket2(void) {
     TkVU1SyncPath_thunk();
 }
 
-void func_00225B40(int a, int b, int c)
+void TkMn2DrawCharFace(int a, int b, int c)
 {
     CmdRec *p = D_0069384C;
     u32 n;
@@ -748,7 +748,7 @@ void func_00225BE8(int a, int x, int y, int v)
 
     TOMoveEntry(a, x, y, v);
     D_0069384C = p + 1;
-    D_0069384C = func_00201F50(a, p + 1);
+    D_0069384C = TOAddPktWindowEntryBar(a, p + 1);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -765,7 +765,7 @@ void func_00225C70(int a, int x, int y, int v)
 
     TOMoveWindowEntry(a, x, y, v);
     D_0069384C = p + 1;
-    D_0069384C = func_00201F50(a, p + 1);
+    D_0069384C = TOAddPktWindowEntryBar(a, p + 1);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -833,9 +833,9 @@ void func_00225E70(int a0) {
     }
 }
 
-void *func_00200870(void *pkt, int x, int y, int w, int h, int pos, int page, int total);
+void *TOAdpScrollBar(void *pkt, int x, int y, int w, int h, int pos, int page, int total);
 
-void func_00225E88(int x, int y, int w, int h, int top, int visible, int count)
+void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int count)
 {
     CmdRec *tag;
     u32 n;
@@ -843,7 +843,7 @@ void func_00225E88(int x, int y, int w, int h, int top, int visible, int count)
     if (visible < count) {
         tag = D_0069384C;
         D_0069384C = tag + 1;
-        D_0069384C = func_00200870(tag + 1, x, y, w, h, top, visible, count);
+        D_0069384C = TOAdpScrollBar(tag + 1, x, y, w, h, top, visible, count);
         n = (((u32)((u8 *)D_0069384C - (u8 *)tag) + 15) >> 4) - 1;
         tag->b2 = 0;
         tag->w0 = n;
@@ -859,13 +859,13 @@ void func_00225F30(int x, int y, int k)
     CmdRec *p;
     u32 n;
 
-    if ((func_00242900() >> k) & 1) {
+    if ((TkMenuGetPartyBits() >> k) & 1) {
         TkMn2DrawRect(x + ((s16 *)&D_00326DA0)[0], y + ((s16 *)&D_00326DA0)[1], /* DEBT(CAST): S6Pt is not visible here */
                       0x200, D_00326DAE, D_00326D98, D_00326DA4);
     }
     p = D_0069384C;
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_00200C58(p + 1, k, x, y);
+    D_0069384C = (CmdRec *)TOMenuDrawChrStatusPlate(p + 1, k, x, y);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -880,13 +880,13 @@ int func_00226018(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no v
     CmdRec *p;
     u32 n;
 
-    if ((func_00242900() >> k) & 1) {
+    if ((TkMenuGetPartyBits() >> k) & 1) {
         TkMn2DrawRect(x + ((s16 *)&D_00326DA0)[0], y + ((s16 *)&D_00326DA0)[1], /* DEBT(CAST): S6Pt is not visible here */
                       0x200, D_00326DAE, D_00326D98, D_00326DA4);
     }
     p = D_0069384C;
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_00200F98(p + 1, k, x, y);
+    D_0069384C = (CmdRec *)TOMenuDrawChrSmallPlate(p + 1, k, x, y);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -902,7 +902,7 @@ void func_00226100(int a, int b, int c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_00201250(p + 1, c, a, b, d);
+    D_0069384C = TOMenuDrawChrHpMpPlate(p + 1, c, a, b, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -918,7 +918,7 @@ void func_00226188(int a, int b, int c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_00201410(p + 1, c, a, b, d);
+    D_0069384C = TOMenuDrawChrNamePlate(p + 1, c, a, b, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -934,7 +934,7 @@ void func_00226210(int a, int b, int c)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_00201A68(p + 1, c, a, b);
+    D_0069384C = TOAddPktSheetCellPlate(p + 1, c, a, b);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -952,7 +952,7 @@ void func_00226290(int a, int b, int c)
 
     p = D_0069384C;
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_00201AE0(p + 1, c, a, b, col, col);
+    D_0069384C = (CmdRec *)TOAddPktSheetCellPlateRGBA(p + 1, c, a, b, col, col);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -978,13 +978,13 @@ void TkMn2DrawMesL(int a, int b, u8 *c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226400(int a, int b, u8 *c, int d)
+void TkMn2DrawMesExtL(int a, int b, u8 *c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_001F4350(p + 1, 0, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAddPktBaseMesFontLClutRGBA(p + 1, 0, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -999,13 +999,13 @@ void TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2) {
     TOMenuSetMacroCommandValue(0, a0, a2);
 }
 
-void func_002264F8(int a, int b, u8 *c, int d)
+void TkMn2DrawMesM(int a, int b, u8 *c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_001F5918(p + 1, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAdpStrFontMCode(p + 1, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1015,14 +1015,14 @@ void func_002264F8(int a, int b, u8 *c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_002265A8(int x, int y, u8 *text, int d)
+void TkMn2DrawMesMR(int x, int y, u8 *text, int d)
 {
     int w = TOTextWidth12(text);
     CmdRec *p = D_0069384C;
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = func_001F5918(p + 1, text, x - w, y, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAdpStrFontMCode(p + 1, text, x - w, y, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1053,13 +1053,13 @@ void MenuDrawChrNameOrCommand(int id, int x, int y, int z)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226770(int a, int b, int c, int d)
+void TkMenuDrawMenuCommand(int a, int b, int c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_001F5060(p + 1, a, b, c, d);
+    D_0069384C = (CmdRec *)TOAddPktCommandIconName(p + 1, a, b, c, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1069,13 +1069,13 @@ void func_00226770(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226800(int a, int b, int c, int d)
+void TkMenuDrawMenuAbility(int a, int b, int c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_001F5380(p + 1, a, b, c, d);
+    D_0069384C = (CmdRec *)TOAdpMenuIconAbilityName(p + 1, a, b, c, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1085,7 +1085,7 @@ void func_00226800(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226890(int a, int b, int c, int d)
+void TkMn2DrawMenuItem(int a, int b, int c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
@@ -1101,7 +1101,7 @@ void func_00226890(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226920(int a, int b, int c, int d)
+void TkMn2DrawMenuImportant(int a, int b, int c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
@@ -1117,13 +1117,13 @@ void func_00226920(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_002269B0(int a, int b, int c, int d)
+void TkMn2DrawMenuWeapon(int a, int b, int c, int d)
 {
     CmdRec *p = D_0069384C;
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_001F5290(p + 1, a, b, c, d);
+    D_0069384C = (CmdRec *)TOAdpMenuIconWeaponName(p + 1, a, b, c, d);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1149,13 +1149,13 @@ void TkMn2DrawMenuWeapon2(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-u16 func_00226AD0(u8 *text) { return func_00205ED8(text); }
+u16 TkMn2StringWidth(u8 *text) { return TOGetMessageSizePacked(text); }
 
-int func_00226AF0(u8 *text) { return func_00205ED8(text); }
+int TkMn2StringWidthHeight(u8 *text) { return TOGetMessageSizePacked(text); }
 
 void TkMn2DrawMesLR(int x, int y, u8 *text, int d)
 {
-    int w = func_00226AD0(text);
+    int w = TkMn2StringWidth(text);
     CmdRec *p = D_0069384C;
     u32 n;
 

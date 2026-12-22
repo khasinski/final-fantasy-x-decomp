@@ -40,7 +40,7 @@ void Ch_RomDataReadInit(void)
 
 extern int (*D_0078E4A8)(int);
 
-int func_001133A8(int id)
+int Ch_RomGetNum(int id)
 {
     int num = id & 0xFFF;
     int kind = (id >> 12) & 0xF;
@@ -100,7 +100,7 @@ s32 Ch_DataRead(s32 id)
     if ((u32)Cache_CheckYet(1, id) < 2) {
         return 0;
     }
-    idx = func_001133A8(id);
+    idx = Ch_RomGetNum(id);
     if (idx < 0 || (size = D_0078E498.f14(idx)) == 0) {
         return -1;
     }
@@ -140,7 +140,7 @@ s32 Ch_MgrpRead(int id, int grp)
     if ((u32)Cache_CheckYet(2, key) < 2) {
         return 0;
     }
-    idx = func_001133A8(id);
+    idx = Ch_RomGetNum(id);
     if (idx < 0) {
         return -1;
     }
@@ -190,7 +190,7 @@ int Ch_RomReadEventMGRP(int file, int x)
     if (size == 0x10) {
         return 0;
     }
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     mem = user_malloc(size, 6, D_00569748, 0xB0);
     func_002F0008(buf, D_005697C0, x);
     Sg_MemSetStr(mem, (u8 *)buf, -1);

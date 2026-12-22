@@ -13,7 +13,7 @@
 void opus_v_en_all(OpEffectStatus *e, float *out, int check_flag);
 void opus_v_chara_all(float *out);
 
-u16 *func_0029DC40(ScriptThread *th, u16 *pc)
+u16 *opu_f(ScriptThread *th, u16 *pc)
 {
     IdList *t = &th->pool.slots;
     ScriptSub *sub = th->sub;
@@ -71,7 +71,7 @@ u16 *func_0029DC40(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_0029DD98(ScriptThread *th, u16 *pc)
+u16 *opu_f0(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     s16 mask = pc[1];
@@ -125,7 +125,7 @@ u16 *func_0029DD98(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_0029DED8(ScriptThread *th, u16 *pc)
+u16 *opu_fu(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = opus_no_get(&th->pool, th->sub, (s16)pc[1]);
     s16 mask = pc[2];
@@ -179,7 +179,7 @@ u16 *func_0029DED8(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_0029E030(ScriptThread *th, u16 *pc)
+u16 *opu_fc(ScriptThread *th, u16 *pc)
 {
     OpEffectStatus *e = &owu_eff_status[th->sub->effectIndex];
     u32 mask = pc[1] | (pc[2] << 16);
@@ -318,16 +318,16 @@ u16 *opu_level(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-INCLUDE_HASM("game/op/opu/opu_29DC40", func_0029E360);
+INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v);
 
 INCLUDE_HASM("game/op/opu/opu_29DC40", opu_v_256);
 
-INCLUDE_HASM("game/op/opu/opu_29DC40", func_0029E598);
+INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vr);
 
 void opu_vran_256(void) {
 }
 
-INCLUDE_HASM("game/op/opu/opu_29DC40", func_0029E6F0);
+INCLUDE_HASM("game/op/opu/opu_29DC40", opu_vran);
 
 /* Clear only XYZ. The fourth component carries independent script data. */
 static inline void opusClearXYZ(float *xyz)
@@ -434,7 +434,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
         opus_get_chr_pos(sub->characterId, th->result.values[0]);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x1000:
         h = opus_cheight_get(sub->characterId, th->inBattle) * 0.5f;
@@ -445,17 +445,17 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         opus_get_bone_vertex(&th->result.vectors[1], owu_chr_hd[sub->characterId], 0x8003);
         th->result.vectors[0].x = th->result.vectors[1].x;
         th->result.vectors[0].z = th->result.vectors[1].z;
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x2000:
         func_002967E8(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 0);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x3000:
         func_002967E8(th, pc);
         MsGetChrBtlPos(sub->characterId, th->result.values[0]);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x4000:
         opus_get_chr_pos(sub->characterId, th->result.values[0]);
@@ -463,26 +463,26 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         if (_opu_opus_chara_center_check(sub->characterId) != 0) {
             th->result.vectors[0].y += h;
         }
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x5000:
         func_002967E8(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 1);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x6000:
     case 0x7000:
         bone = (th->flags & 0x1000) ? 0x11 : 0x10;
         opus_get_bone_vertex(&th->result.vectors[0], owu_chr_hd[sub->characterId], bone | 0x8000);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x8000:
         func_002967E8(th, pc);
         opus_v_chara_all(th->result.values[0]);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     }
-    func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
+    op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
     return pc + 1;
 }
 
@@ -699,7 +699,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
     u8 ofs1;
     u8 ofs2;
 
-    func_002A06D0(sub->characterId, th->result.values[0]);
+    opus_get_chr_dirf(sub->characterId, th->result.values[0]);
     dir = opus_ffxdeg_to_normaldeg(th->result.vectors[0].x);
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
@@ -777,7 +777,7 @@ u16 *opu_r_u(ScriptThread *th, u16 *pc)
 }
 
 extern void MsGetMapCenter(void *);
-float func_00296640(int id, int in_battle);
+float opus_cwidth_get(int id, int in_battle);
 void op_unit_m(float *m);
 extern void op_rt_m_6(void *, void *, void *, void *, s32);
 void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
@@ -811,7 +811,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             float *dst;
             dst = (float *)(base + ((s16)pc[1] << 2));
             y = opus_cheight_get(sub->characterId, th->inBattle);
-            func_00296640(sub->characterId, th->inBattle);
+            opus_cwidth_get(sub->characterId, th->inBattle);
             y *= (float)pc[2];
             y *= 0.0625f;
             pc += 3;
@@ -852,7 +852,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             *q1 += th->translation[1];
             *q2 += th->translation[2];
             pc += sizeof(*cmd) / sizeof(*pc);
-            func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
+            op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         }
         break;
     case 0x4000:
@@ -904,7 +904,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
             *(u32 *)&sub->pos[2] = w;
             __asm__(""); /* DEBT(ORDER): store Z before preparing the scale argument. */
             pc += 1;
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         break;
     case 0x7000:
@@ -1021,7 +1021,7 @@ u16 *opu_v_scale(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
-u16 *func_0029FD20(ScriptThread *th, u16 *pc)
+u16 *opu_ground(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub;
     float h;
@@ -1086,7 +1086,7 @@ u16 *opu_s_div(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
-u16 *func_0029FF10(ScriptThread *th, u16 *pc)
+u16 *opu_v_rev(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u16 flags = th->flags;
@@ -1127,9 +1127,9 @@ u16 *func_0029FF10(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
-extern void func_002B5348(void *, void *, void *, void *);
+extern void op_rt_m(void *, void *, void *, void *);
 
-u16 *func_002A0010(ScriptThread *th, u16 *pc)
+u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -1141,14 +1141,14 @@ u16 *func_002A0010(ScriptThread *th, u16 *pc)
         th->m80[0][0] = op_random(4096.0f);
         th->m80[0][1] = op_random(4096.0f);
         th->m80[0][2] = op_random(4096.0f);
-        func_002B5348(th->result.values[0], th->result.values[0], th->m80, sub->params[1].xyz);
+        op_rt_m(th->result.values[0], th->result.values[0], th->m80, sub->params[1].xyz);
         idx = pc[1] & 0xF;
         operands = OPUS_FLOAT_AT(sub, offsetof(ScriptSub, params));
         MMI_SQ_ZERO(0x90, th);
         th->m80[1][2] = operands[idx];
         pc += 2;
         op_apply_m_w1((Vec4 *)&sub->params[1], &th->result.vectors[0], (const Vec4 *)th->m80[1]);
-        func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
+        op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         break;
     }
     case 0x1000:
@@ -1156,7 +1156,7 @@ u16 *func_002A0010(ScriptThread *th, u16 *pc)
         pc += 1;
         th->result.vectors[0].y = op_random(sub->params[0].xyz[1]) + sub->params[1].xyz[1];
         th->result.vectors[0].z = op_random(sub->params[0].xyz[2]) + sub->params[1].xyz[2];
-        func_002B5978(sub->pos, th->result.values[0], 0.0625f);
+        op_xyz_scale(sub->pos, th->result.values[0], 0.0625f);
         break;
     case 0x2000: {
         float r0 = (float)(s16)pc[4] * 0.00390625f;
@@ -1187,7 +1187,7 @@ u16 *func_002A0010(ScriptThread *th, u16 *pc)
         __asm__ volatile("pexew %0, %1" : "=r"(v32) : "r"(v));
         *(u32 *)&sub->params[1].xyz[2] = v32;
         __asm__("");
-        func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
+        op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         pc += 8;
         break;
     }
@@ -1210,7 +1210,7 @@ u16 *opu_length(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void func_002B5318(Vec4 *dst, const Vec4 *src, const Vec4 *translation);
+void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation);
 void *opus_local_get(ScriptThread *th, ScriptSub *sub);
 void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 
@@ -1223,7 +1223,7 @@ u16 *opu_v_2d(ScriptThread *th, u16 *pc)
     if (((s16)th->flags & 0xF000) == 0) {
         tgt = opus_no_get(&th->pool, sub, (s16)pc[1]);
         op_unit_m(th->m80[0]);
-        func_002B5318((Vec4 *)th->m80, (const Vec4 *)th->m80, (const Vec4 *)tgt->pos);
+        op_trans_m((Vec4 *)th->m80, (const Vec4 *)th->m80, (const Vec4 *)tgt->pos);
         op_mul_m(th->m80, opus_local_get(th, tgt), th->m80);
         op_mul_m(th->mC0, th->m2C0, th->m80);
         MMI_SQ_ZERO(0x0, th);

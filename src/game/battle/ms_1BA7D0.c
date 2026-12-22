@@ -118,12 +118,12 @@ void MsSetRamChrParam(int chr_id)
     sub->currentMp = MsCheckRange(sub->currentMp, 0, sub->maxMp);
 }
 
-void func_001BADA8(int slot, int id, const s32 *ctb) {
+void MsSetCTBlistEntry(int slot, int id, const s32 *ctb) {
     D_003172F0.turnOrder[slot].id = id;
     D_003172F0.turnOrder[slot].value = (u16)ctb[id];
 }
 
-void func_001BADD8(int id, int a1, s32 *a2, u8 *a3, u8 *a4) {
+void MsAdvanceCTBlistChr(int id, int a1, s32 *a2, u8 *a3, u8 *a4) {
     BtlChr *c = MsGetChr(id);
     a2[id] += MsGetNextCTB(c, a1, a3[id], a4[id]);
     if ((u8)(a3[id] - 1) < 0xFD) {
@@ -172,10 +172,10 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     ord_idx = 0;
     slot = 0;
     if (act_id >= 0 && ctb[act_id] >= 0) {
-        func_001BADA8(0, act_id, ctb);
+        MsSetCTBlistEntry(0, act_id, ctb);
         slot = 1;
         MsCalcDamageCTB(&D_00318810, ctb, cost, spd, slw);
-        func_001BADD8(act_id, cost, ctb, spd, slw);
+        MsAdvanceCTBlistChr(act_id, cost, ctb, spd, slw);
     }
 
     while (slot < 0x20) {
@@ -200,9 +200,9 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
             }
             ord_idx = 0;
         }
-        func_001BADA8(slot, ord_list[ord_idx], ctb);
+        MsSetCTBlistEntry(slot, ord_list[ord_idx], ctb);
         slot++;
-        func_001BADD8(ord_list[ord_idx], 3, ctb, spd, slw);
+        MsAdvanceCTBlistChr(ord_list[ord_idx], 3, ctb, spd, slw);
         ord_idx++;
         order_cnt--;
     }
@@ -227,13 +227,13 @@ int func_001BB140(BtlChr *c) {
 void *MsGetRamChrName(int id) {
     BtlChr *c = MsGetChr(id);
     if (func_001BB140(c) != 0) {
-        func_0014D718(c->params.name, c->params.displayName);
+        Atel_NameFromLang1(c->params.name, c->params.displayName);
         return c->params.displayName;
     }
     return c->params.name;
 }
 
-int func_001BB1E8(void) {
+int MsGetRamChrNameSize(void) {
     return 0x28;
 }
 

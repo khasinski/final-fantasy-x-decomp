@@ -34,7 +34,7 @@ void TOBtlDrawSimpleHelpMes(int i)
         TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, D_00324248, D_0032424A, D_0032424C, D_00324250, D_00324254);
         TODrawMenuPlateXYWC2_Rfix(6, 7, D_0032425C, D_0032425E, D_00324260, 0x40000000, 0x40000000);
         TOMkpShapeXY(0x3E, D_00324248 + 0x50, D_0032424A);
-        func_001F3A80(D_00692458[i].font, (int)D_00692458[i].text, (0x200 - D_00692458[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
+        TOMkpBaseMesFontLClutTypeRGBA(D_00692458[i].font, (int)D_00692458[i].text, (0x200 - D_00692458[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
     }
 }
 
@@ -48,14 +48,14 @@ int TOBtlOpenSimpleHelpMes(int i, u8 *text)
     return 1;
 }
 
-void func_00217180(int i)
+void TOBtlHideSimpleHelpMes(int i)
 {
     D_00692458[i].visible = 0;
 }
 
 void TOBtlCloseSimpleHelpMes(void)
 {
-    func_00217180(0);
+    TOBtlHideSimpleHelpMes(0);
 }
 
 int TOBtlOpenSignWindow(u16 id)
@@ -72,7 +72,7 @@ int TOBtlOpenSignWindow(u16 id)
 
 void TOBtlCloseSignWindow(void)
 {
-    func_00217180(1);
+    TOBtlHideSimpleHelpMes(1);
 }
 
 int TOBtlDrawStdChrNameMessageWindow(int a, int b)
@@ -175,56 +175,56 @@ int TOBtlDrawLearningMessageWindow(int a, int b)
 void TODrawAMES(int w, u8 *x, int px, int py, int align)
 {
     TOInitMessageWindow(w);
-    func_0020AEB8(w, 0, 0);
+    TOSetMessageWindowType(w, 0, 0);
     TOSetMessageAuto(w, x, x);
     TOSetMessageWindowPosition(w, align, px, py);
     TOSetMessageWindowPriority(w, 4);
-    func_0020B6A8(w);
+    TOSetMessageWindowFocus(w);
     TOOpenMessageWindow(w);
 }
 
 void TODrawAMES_EVJIMAKU(int w, u8 *x)
 {
     TOInitMessageWindow(w);
-    func_0020AEB8(w, 1, 0x2002);
+    TOSetMessageWindowType(w, 1, 0x2002);
     TOSetMessageAuto(w, x, x);
     TOSetMessageWindowPosition(w, 4, 0x100, 0x1C0);
     TOSetMessageWindowPriority(w, 4);
-    func_0020B6A8(w);
+    TOSetMessageWindowFocus(w);
     TOOpenMessageWindow(w);
 }
 
 void TODrawAMES_CENTERMES(int w, u8 *x)
 {
     TOInitMessageWindow(w);
-    func_0020AEB8(w, 1, 0x2402);
+    TOSetMessageWindowType(w, 1, 0x2402);
     TOSetMessageAuto(w, x, x);
     TOSetMessageWindowPosition(w, 4, 0x100, 0xE0);
     TOSetMessageWindowPriority(w, 4);
-    func_0020B6A8(w);
+    TOSetMessageWindowFocus(w);
     TOOpenMessageWindow(w);
 }
 
 void TODrawAMES_EVJIMAKU_ALBHED(int w, u8 *x)
 {
     TOInitMessageWindow(w);
-    func_0020AEB8(w, 1, 0x6002);
+    TOSetMessageWindowType(w, 1, 0x6002);
     TOSetMessageAuto(w, x, x);
     TOSetMessageWindowPosition(w, 4, 0x100, 0x1C0);
     TOSetMessageWindowPriority(w, 4);
-    func_0020B6A8(w);
+    TOSetMessageWindowFocus(w);
     TOOpenMessageWindow(w);
 }
 
 void func_00217830(int w, u8 *a, int b, int c)
 {
     TOInitMessageWindow(w);
-    func_0020AEB8(w, 10, 0x2000);
+    TOSetMessageWindowType(w, 10, 0x2000);
     TOSetMessageAuto(w, a, a);
     TOSetMessageArea(w, 0, 12, 0x200, 12);
     TOSetMessageWindowPosition(w, 4, b, c);
     TOSetMessageWindowPriority(w, 4);
-    func_0020B6A8(w);
+    TOSetMessageWindowFocus(w);
     TOOpenMessageWindow(w);
 }
 
@@ -234,7 +234,7 @@ typedef struct {
 
 extern BtlBarPal D_00570DD8;
 
-void func_002178E0(int x, int y, int w, int h, int col)
+void TOBtlDrawGradientBarTwoPart(int x, int y, int w, int h, int col)
 {
     R4Quad q;
     BtlBarPal pal = D_00570DD8;
@@ -246,7 +246,7 @@ void func_002178E0(int x, int y, int w, int h, int col)
     TOSetPolyG4A_RGBA(&q, 1, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
     TOSetPolyG4A_RGBA(&q, 2, pal.c[col][0][0], pal.c[col][0][1], pal.c[col][0][2], pal.c[col][0][3]);
     TOSetPolyG4A_RGBA(&q, 3, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
-    func_001F26B0(&q);
+    TODrawPolyG4A(&q);
 
     x2 = x + 0x3C;
     TOSetPolyG4A_XYWH(&q, x2, y, mid, h);
@@ -254,7 +254,7 @@ void func_002178E0(int x, int y, int w, int h, int col)
     TOSetPolyG4A_RGBA(&q, 1, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
     TOSetPolyG4A_RGBA(&q, 2, pal.c[col][1][0], pal.c[col][1][1], pal.c[col][1][2], pal.c[col][1][3]);
     TOSetPolyG4A_RGBA(&q, 3, pal.c[col][2][0], pal.c[col][2][1], pal.c[col][2][2], pal.c[col][2][3]);
-    func_001F26B0(&q);
+    TODrawPolyG4A(&q);
 }
 
 int TOBtlSetDamageValue(s16 x, s16 y, int code, u8 c0, u8 c1, u8 c2, u8 c3)
@@ -275,7 +275,7 @@ int TOBtlSetDamageValue(s16 x, s16 y, int code, u8 c0, u8 c1, u8 c2, u8 c3)
     return D_00692450 = D_00692450 + 1;
 }
 
-int func_00217CD0(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 c3)
+int TOBtlSetDamageGlyph(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 c3)
 {
     BattleDamageGlyph *e;
 
@@ -294,7 +294,7 @@ int func_00217CD0(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 c3)
     return D_00692450 = D_00692450 + 1;
 }
 
-void func_00217D50(void)
+void TOBtlDrawDamageGlyphs(void)
 {
     R4CharInfo glyph;
     TextItem item;

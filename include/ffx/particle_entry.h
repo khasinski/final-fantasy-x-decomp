@@ -160,7 +160,7 @@ extern int D_0069BBB8;
 extern u8 *D_0069BCDC;
 u8 *func_001F85A8();
 u8 *func_001F91D8();
-u8 *func_002417D8();
+u8 *MenuDraw_CurvedBox();
 
 extern u8 D_005733A8[];
 extern u8 D_00573610[];

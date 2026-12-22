@@ -82,12 +82,12 @@ static inline void saExpandFields(u64 dst, u64 first, u64 count, u64 second, int
     } while (groups != 0);
 }
 
-void func_00170E3C(u64 dst, u64 src, u64 groups)
+void SaExpandFieldsOneSource(u64 dst, u64 src, u64 groups)
 {
     saExpandFields(dst, src, groups, src, 0);
 }
 
-void func_00170EE8(u64 dst, u64 first, u64 groups, u64 second)
+void SaExpandFieldsTwoSources(u64 dst, u64 first, u64 groups, u64 second)
 {
     saExpandFields(dst, first, groups, second, 1);
 }

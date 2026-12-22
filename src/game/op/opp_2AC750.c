@@ -106,12 +106,12 @@ void opp_main(u16 id)
 }
 
 
-void func_002B52C0(void *a, void *b, void *c);
+void op_rot_m(void *a, void *b, void *c);
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
 float MsGetChrGround(int id);
 void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src);
 void op_mul_m(void *a, void *b, void *c);
-void func_002B5978(float *dst, const Vec4 *src, float scale);
+void op_xyz_scale(float *dst, const Vec4 *src, float scale);
 
 /* one float of the sub, clamped to 0..255 and stored as a byte (alpha); a plain block, not do/while(0): a loop end
  * would get an 8-byte label alignment */
@@ -179,7 +179,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
     m80b = m80;
     op_unit_m_scale(m80, f0 * 0.000244140625f);
     if (t[2] != 0) {
-        func_002B52C0(m80, m80, sub->params[0].xyz);
+        op_rot_m(m80, m80, sub->params[0].xyz);
     } else if (rot != 0.0f) {
         op_rot_m_z((Vec4 *)m80, (Vec4 *)m80, rot);
     }
@@ -262,7 +262,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
         }
     }
     if (!(owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask)) {
-        b->packetCursor = func_002CD590(sub->data.draw.playback.anim.packet, dst);
+        b->packetCursor = op_shape_draw(sub->data.draw.playback.anim.packet, dst);
     }
 }
 
@@ -310,7 +310,7 @@ typedef struct {
     MMI_OP2Z("ppacb", c, c); \
     MIPS_ASM_SW(c, 4, reg4); \
     VU0_SQC2(28, 0x10, w); \
-    (outPacket) = func_002CD590(md, &(th)->result.shape); \
+    (outPacket) = op_shape_draw(md, &(th)->result.shape); \
 }
 
 #define INIT_TRAIL_COLOR(w, start, end, count, first, reg3) { \
@@ -768,7 +768,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
         base = res->points;
         t = 0.0f;
         dt = f0 * f2;
-        func_002B5978((float *)p4, (Vec4 *)o6->params[1].xyz, 0.00390625f);
+        op_xyz_scale((float *)p4, (Vec4 *)o6->params[1].xyz, 0.00390625f);
     }
     TRAIL_STEP(th)->hits = 0;
     YOD_SEQ();
@@ -1094,7 +1094,7 @@ done:
 
 void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3);
 
-void func_002AD890(ScriptThread *o, OpusPool *b)
+void opp_flash(ScriptThread *o, OpusPool *b)
 {
     ScriptSub *t = o->sub;
     register int rgba __asm__("$6"); /* DEBT(REG): rgba in $6 holds the packed color returned by the vector calculation. */
@@ -1172,7 +1172,7 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
     w->pos[3] = one;
     *(u_long128 *)w->pos = q;
     op_unit_m(th->result.values[0]);
-    func_002B52C0(th, th, sub->params[0].xyz);
+    op_rot_m(th, th, sub->params[0].xyz);
     MMI_SQ_ZERO(0x40, th);
     th->m40[0][2] = sub->params[1].w * k;
     op_apply_m_w1(m40, &th->result.vectors[0], m40);
@@ -1534,7 +1534,7 @@ dispatch:
             opus_chara_root_m_get(m100, chr);
             opus_get_bone_matrix(m140, chr, (s32)e->finishArgs[0]);
             op_mul_m(m100, m100, m140);
-            func_002B5978((float *)mC0, mC0, 10.0f / len);
+            op_xyz_scale((float *)mC0, mC0, 10.0f / len);
             op_apply_m_w1(mC0, m100, mC0);
             __asm__ volatile("lqc2 $vf16, 0xC0(%0)" : : "r"(th) : "memory");
         }
@@ -1665,7 +1665,7 @@ dispatch:
             pk = sp.pkt;
             packet = (OpShapePacket *)(offset + (s32)an);
             th->result.shape.packet = pk;
-            sp.pkt = func_002CD590(packet, (ShapeDrawParams *)a1);
+            sp.pkt = op_shape_draw(packet, (ShapeDrawParams *)a1);
         }
         goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
     }
@@ -1697,18 +1697,18 @@ typedef struct OppAnmBlk {
     s32 tbl_off;
 } OppAnmBlk;
 
-u8 *func_002AE200(ScriptThread *thread, OpusPool *b, u8 *pc, AnimWork *w) {
+u8 *opp_anmm_end(ScriptThread *thread, OpusPool *b, u8 *pc, AnimWork *w) {
     thread->yieldTicks = 0xFF;
     return 0;
 }
 
-u8 *func_002AE210(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_wait(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     o->yieldTicks = o->flags >> 8;
     return pc + sizeof(u16);
 }
 
-u8 *func_002AE228(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_jump(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmd16 *p = (OppCmd16 *)pc;
     return pc + p->arg;

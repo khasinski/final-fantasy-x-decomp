@@ -148,7 +148,7 @@ u8 *opp_anmm_fin(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return pc + sizeof(u16);
 }
 
-u8 *func_002AE728(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_rgba2(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmdMaskedColor *cmd = (OppCmdMaskedColor *)pc;
     OppChannelOperand *p;
@@ -167,7 +167,7 @@ u8 *func_002AE728(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return (u8 *)p;
 }
 
-u8 *func_002AE770(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_sloop(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmd8 *p = (OppCmd8 *)pc;
     w->loopCount = p->arg;
@@ -188,7 +188,7 @@ OppCmd16 *func_002AE7B0(ScriptThread *o, OpusPool *b, OppCmd16 *p, AnimWork *w)
     return oppAddRandomScale(o, p, w);
 }
 
-u8 *func_002AE840(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_branch_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmdRandomJump *p = (OppCmdRandomJump *)pc;
     register s32 n256 __asm__("$7") = 0x100; /* DEBT(REG): n256 in $7 holds the 256-valued bound for the randomized command. */
@@ -232,14 +232,14 @@ u8 *opp_anmm_rgba3(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return pc + sizeof(*p);
 }
 
-u8 *func_002AE930(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_gw_lf(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
 {
     OppCmdCopy *p = (OppCmdCopy *)pc;
     *(float *)((u8 *)w + p->dst) = *(float *)((u8 *)opusSlotAt(r, w->subIndex) + p->src);
     return pc + sizeof(*p);
 }
 
-u8 *func_002AE960(ScriptThread *o, OpusPool *arg1, u8 *pc, AnimWork *w)
+u8 *opp_anmm_gw_bscale(ScriptThread *o, OpusPool *arg1, u8 *pc, AnimWork *w)
 {
     OppCmdCopy *p = (OppCmdCopy *)pc;
     float *dst;
@@ -256,7 +256,7 @@ u8 *func_002AE960(ScriptThread *o, OpusPool *arg1, u8 *pc, AnimWork *w)
     return pc + sizeof(*p);
 }
 
-u8 *func_002AE9E0(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
+u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
 {
     OppCmdFrameRange *p = (OppCmdFrameRange *)pc;
     register OppCmdFrameRange *t0 __asm__("$8") = p; /* DEBT(REG): t0 in $8 holds the original command pointer retained for reading operands and returning the next command. */
@@ -322,7 +322,7 @@ u8 *opp_anmm_fin_en_bone5(ScriptThread *arg0, OpusPool *r, u8 *pc, AnimWork *w)
     tbl = (s16 *)(pc + p->arg);
     count = *tbl;
     sub = &r->slots.subs[w->subIndex];
-    idx = func_002B3D68(count);
+    idx = op_irandom_p(count);
     if (idx >= count) {
         idx = count - 1;
     }
@@ -386,7 +386,7 @@ u8 *opp_anmm_scale_cscale(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     return pc + sizeof(*p);
 }
 
-u8 *func_002AECB8(ScriptThread *o, OpusPool *r, u8 *p, AnimWork *w)
+u8 *opp_anmm_sword_attribute(ScriptThread *o, OpusPool *r, u8 *p, AnimWork *w)
 {
     int i = opus_get_weapon_index_by_chrid(opusSlotAt(r, w->subIndex)->characterId);
     int v;
@@ -450,7 +450,7 @@ void func_002B2A80(OpChain10 *, int, int, int);
 #define OPP_SEQ() __asm__("") /* DEBT(ORDER): Separate GS packet stores from adjacent field calculations. */
 #define OPP_KEEP(x) __asm__ volatile("" : "+r"(x)) /* DEBT(ORDER): Materialize the operand before subsequent packet fields are computed. */
 
-void func_002AEDC0(ScriptThread *o, OpusPool *b)
+void opp_blur(ScriptThread *o, OpusPool *b)
 {
     ScriptSub *t;
     GsEnvPacket *g = &D_006F2CE0;
@@ -611,7 +611,7 @@ void *op_spr_alloc(int n);
 int func_002DA610(int a, int b);
 void op_spr_free(int n);
 
-void func_002AEFB8(ScriptSub *a)
+void opus_blur_path3(ScriptSub *a)
 {
     ScriptSub *t = a;
     OppSpritePacket *p = (OppSpritePacket *)op_spr_alloc(sizeof(OppSpritePacket));

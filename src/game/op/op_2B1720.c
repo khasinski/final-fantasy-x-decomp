@@ -155,7 +155,7 @@ int op_part_init(ScriptSub *o)
             goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
-    func_00120108(D_00575AF0);
+    DebugPrintf(D_00575AF0);
     func_002EA328(1);
 found:
     D_006A3924 = &D_006F2CB0;

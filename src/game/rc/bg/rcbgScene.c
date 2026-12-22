@@ -82,7 +82,7 @@ void rcbgSceneFini(W3Pool *p)
     }
     p->count = 0;
     if (p->voices != 0) {
-        func_0018FC10(p->voices);
+        _rcFree(p->voices);
         p->voices = 0;
     }
     for (i = 0; i < p->nobj; i++) {
@@ -92,11 +92,11 @@ void rcbgSceneFini(W3Pool *p)
     }
     p->nobj = 0;
     if (p->objs != 0) {
-        func_0018FC10(p->objs);
+        _rcFree(p->objs);
         p->objs = 0;
     }
     if (p->buf14 != 0) {
-        func_0018FC10(p->buf14);
+        _rcFree(p->buf14);
         p->buf14 = 0;
     }
     for (i = 0; i < p->numItems; i++) {
@@ -228,7 +228,7 @@ void func_00199620(void *pool, void *unused) {
 
 extern Blk64 D_0056DB20;
 void rcPacketDataSetAdr(int *p, int v);
-void func_00192BC0(void *, int);
+void rcbgLayerDraw(void *, int);
 void rcbgRestoreReg(void);
 
 typedef struct RcbgVoice {
@@ -304,7 +304,7 @@ void func_00199630(W3Pool *p, int a1, int a2)
                 mode &= 1;
             }
             if (doDraw != 0) {
-                func_00192BC0(v, mode);
+                rcbgLayerDraw(v, mode);
             }
             v->flags |= 0x8000;
         }

@@ -1,6 +1,6 @@
 /* tu_333 0x2ceff0-0x2d0af0: low; ~op (config/tu_map.tsv) */
 /* OEF2 texture and palette transfers, VRAM residency and resource queues. */
-#define func_002D0940 _hdr_func_002D0940
+#define op_et_tex_load _hdr_op_et_tex_load
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/oef2_range.h"
@@ -11,12 +11,12 @@
 #include "ffx/platform_cd.h"
 #include "ffx/globals.h"
 extern u64 D_006F2D00;
-#undef func_002D0940
+#undef op_et_tex_load
 
 extern GsStoreImage D_006F2EE0;
 extern GsLoadImage D_006F2E80;
 
-void func_002CEFF0(void)
+void op_oef2_tex_clut_init(void)
 {
     int i;
 
@@ -111,7 +111,7 @@ typedef struct OpTim2 {
 
 extern u8 D_004F4600[];
 
-void func_002CF258(OpTim2 *tim2)
+void op_tim2_upload(OpTim2 *tim2)
 {
     GsLoadImage li1 __attribute__((aligned(16)));
     GsLoadImage li2 __attribute__((aligned(16)));
@@ -185,7 +185,7 @@ typedef struct OpClutTransfer {
         : "r"(buf) \
         : "$2", "$3", "$4", "$5", "memory")
 
-void func_002CF388(u8 *addr, int n_, int tbp_, int flag)
+void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
 {
     int n = n_;
     u16 tbp = tbp_;
@@ -326,12 +326,12 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
                          :
                          : "r"(dump)
                          : "memory");
-        func_00120108(D_00575F40);
-        func_002B41A8(&D_00764740, D_00575F68);
-        func_002B4190(D_00764740.masks, D_00575F78);
-        func_002B41A0(D_00764740.kinds, D_00575F88);
-        func_002B4190(D_00764740.resources, D_00575F98);
-        func_002B4198(dump, D_00575FA8);
+        DebugPrintf(D_00575F40);
+        op_dump_words_32(&D_00764740, D_00575F68);
+        op_dump_words_256(D_00764740.masks, D_00575F78);
+        op_dump_words_64(D_00764740.kinds, D_00575F88);
+        op_dump_words_256(D_00764740.resources, D_00575F98);
+        op_dump_words_128(dump, D_00575FA8);
         func_002EA328(1);
     }
     w = t->width;
@@ -383,10 +383,10 @@ extern char D_00575FB0[];
 void op_oef2_clut_load(Oef2Clut *p, int a)
 {
     if (p->data == 0) {
-        func_00120108(D_00575FB0);
+        DebugPrintf(D_00575FB0);
         func_002EA328(1);
     }
-    func_002CF388(p->data, p->paletteCount, p->address, a);
+    op_clut_dma_upload(p->data, p->paletteCount, p->address, a);
 }
 
 int op_oef2_tex_pos_replace(Oef2Texture *tex, int value)
@@ -646,7 +646,7 @@ void *func_002CFC70(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
 
 extern u8 D_004F45D0[];
 
-int func_002CFE38(void *arg0, int mask, int kind)
+int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
 {
     Oef2ResidentSet *slots = &D_00764740;
     int tbp0, x0, y0, bw0, w0, h0, psm0;
@@ -769,7 +769,7 @@ int op_oef2_tex_cue(Oef2Texture *p, int mask)
     tbp = p->header.word & 0x3FFF;
     if (tbp < 0x3800 || tbp >= 0x3C00) {
         if (D_00703FF6 != 0) {
-            if (func_002CFE38(p, mask, OEF2_TEXTURE) >= 0) {
+            if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_TEXTURE) >= 0) {
                 goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return -1;
@@ -803,7 +803,7 @@ int op_oef2_clut_cue(Oef2Clut *p, int mask)
     }
     if ((u16)(p->address - 0x3800) >= 0x400) {
         if (D_00703FF6 != 0) {
-            if (func_002CFE38(p, mask, OEF2_CLUT) >= 0) {
+            if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_CLUT) >= 0) {
                 goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return -1;
@@ -901,7 +901,7 @@ int op_oef2_tex_clut_cue_check(int mask)
     return 0;
 }
 
-void func_002D05F0(int a)
+void op_oef2_tex_clut_cue_trans(int a)
 {
     Oef2UploadQueue *q = &D_00764430;
     int i;
@@ -1025,13 +1025,13 @@ void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
 }
 
 
-void func_002D0910(u_long128 *d, u_long128 *s)
+void op_texinfo_copy(u_long128 *d, u_long128 *s)
 {
     d[0] = s[0];
     d[1] = s[1];
 }
 
-void func_002D0928(u_long128 *d, u_long128 *s)
+void op_clutinfo_copy(u_long128 *d, u_long128 *s)
 {
     d[0] = s[0];
 }
@@ -1041,7 +1041,7 @@ void func_002D0938(void) {
 
 extern u8 D_00518D40[];
 
-void func_002D0940(void) {
+void op_et_tex_load(void) {
     u8 *base;
     int i;
 
@@ -1061,7 +1061,7 @@ void op_tex_vdisp_load_triger(u8 a) {
 
 extern u8 D_00703FF3;
 
-void func_002D09E0(void)
+void op_tex_pool_load(void)
 {
     int i;
     int j;
@@ -1084,8 +1084,8 @@ void func_002D09E0(void)
     }
 }
 
-void func_002D0AD0(void)
+void op_gs1_transfer_flush(void)
 {
     op_gs1_transfer();
-    func_002D05F0(0xFFFF);
+    op_oef2_tex_clut_cue_trans(0xFFFF);
 }

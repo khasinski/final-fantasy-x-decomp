@@ -173,7 +173,7 @@ int func_0018ADB8(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end
     }
 }
 
-void func_0018AFE8(u8 *dst, int count, int mode)
+void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)
 {
     GsLoadImage tag;
     int addr;

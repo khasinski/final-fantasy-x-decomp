@@ -120,7 +120,7 @@ int MsAtelGetCamera(Actor *a, int kind, int i)
 
     if (*h == 0) {
         if (kind == 0) {
-            kind = func_00143D78() == func_00145628(a);
+            kind = AtelGetEventMapCameraId() == AtelGetActorId(a);
         }
         *h = MsAtelGetCameraID(5, kind, i);
     }
@@ -168,7 +168,7 @@ void MsBindOffCamera(Actor *a)
     }
 }
 
-void func_00154390(void)
+void MsBattleCameraFree(void)
 {
     int i;
 

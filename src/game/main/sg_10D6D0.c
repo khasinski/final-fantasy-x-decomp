@@ -5,15 +5,15 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/atel_actor_table.h"
 
-void func_0010D6D0(void)
+void Sg_PLightResetList(void)
 {
     D_0057EAFC = 0;
     D_0057EB00 = 0;
 }
 
-s32 func_0010D6E8(void)
+s32 Sg_PLightFreeAll(void)
 {
-    func_0011D590(D_0057EAFC, 6);
+    user_free(D_0057EAFC, 6);
     D_0057EAFC = 0;
     D_0057EB00 = 0;
     Ch_MemMoveSetTrigger();
@@ -21,7 +21,7 @@ s32 func_0010D6E8(void)
 
 void func_0010D720(void)
 {
-    func_0010D6E8();
+    Sg_PLightFreeAll();
 }
 
 extern char D_00569620[];

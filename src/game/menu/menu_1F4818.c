@@ -6,21 +6,21 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 
-void *func_001F4818(void *list, int x, int y, int w, int c, int d)
+void *TOAdpShapeDaDb(void *list, int x, int y, int w, int c, int d)
 {
     MenuShapePart *t;
 
     list = TOAdpEasyShapeXYWHC2(list, 0xDA, x, y, 0, 0, c, c);
-    t = func_001FD6F0(0x12)->parts;
+    t = TOGetWindowLayoutBank0(0x12)->parts;
     return TOAdpEasyShapeXYWHC2(list, 0xDB, x + t->w, y, w - t->w, 0, c, d);
 }
 
-void *func_001F48C8(void *list, int x, int y, int w, int c0, int c1)
+void *TOAdpShapeDaDbIconD7(void *list, int x, int y, int w, int c0, int c1)
 {
     MenuShapePart *t;
 
     list = TOAdpEasyShapeXYWHC2(list, 0xDA, x, y, 0, 0, c0, c0);
-    t = func_001FD6F0(0x12)->parts;
+    t = TOGetWindowLayoutBank0(0x12)->parts;
     list = TOAdpEasyShapeXYWHC2(list, 0xDB, x + t->w, y, w - t->w, 0, c0, c1);
     c0 = 0x80000000;
     return TOAdpEasyShapeXYWHC2(list, 0xD7, x + 0x61, y, 0, 0, c0, c0);
@@ -31,7 +31,7 @@ void *TOAdpShapeDaDbIcon10b(void *list, int x, int y, int w, int c0, int c1)
     MenuShapePart *t;
 
     list = TOAdpEasyShapeXYWHC2(list, 0xDA, x, y, 0, 0, c0, c0);
-    t = func_001FD6F0(0x12)->parts;
+    t = TOGetWindowLayoutBank0(0x12)->parts;
     list = TOAdpEasyShapeXYWHC2(list, 0xDB, x + t->w, y, w - t->w, 0, c0, c1);
     c0 = 0x80000000;
     return TOAdpEasyShapeXYWHC2(list, 0x10B, x + 0x61, y, 0, 0, c0, c0);
@@ -42,31 +42,31 @@ void *TOAdpShapeDaDbIcon10a(void *list, int x, int y, int w, int c0, int c1)
     MenuShapePart *t;
 
     list = TOAdpEasyShapeXYWHC2(list, 0xDA, x, y, 0, 0, c0, c0);
-    t = func_001FD6F0(0x12)->parts;
+    t = TOGetWindowLayoutBank0(0x12)->parts;
     list = TOAdpEasyShapeXYWHC2(list, 0xDB, x + t->w, y, w - t->w, 0, c0, c1);
     c0 = 0x80000000;
     return TOAdpEasyShapeXYWHC2(list, 0x10A, x + 0x61, y, 0, 0, c0, c0);
 }
 
-void func_001F4B38(int a, int b, int c, int d)
+void TOMkpShapeDaDb(int a, int b, int c, int d)
 {
-    g_TOPktCursor = func_001F4818(g_TOPktCursor, a, b, 0xd1, c, d);
+    g_TOPktCursor = TOAdpShapeDaDb(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 
-void func_001F4B80(int a, int b, int c, int d)
+void TOMkpShapeDaDbIconD7(int a, int b, int c, int d)
 {
-    g_TOPktCursor = func_001F48C8(g_TOPktCursor, a, b, 0xd1, c, d);
+    g_TOPktCursor = TOAdpShapeDaDbIconD7(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 
-void func_001F4BC8(int a, int b, int c, int d)
+void TOMkpShapeDaDbIcon10b(int a, int b, int c, int d)
 {
     g_TOPktCursor = TOAdpShapeDaDbIcon10b(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 
-void func_001F4C10(int a, int b, int c, int d)
+void TOMkpShapeDaDbIcon10a(int a, int b, int c, int d)
 {
     g_TOPktCursor = TOAdpShapeDaDbIcon10a(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
@@ -76,10 +76,10 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
 {
     switch (sel) {
     case 0:
-        list = func_001F4818(list, a, b, 0xD1, D_003241D8, D_003241DC);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241D8, D_003241DC);
         break;
     case 1:
-        list = func_001F48C8(list, a, b, 0xD1, D_003241D8, D_003241DC);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241D8, D_003241DC);
         break;
     case 2:
         list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241D8, D_003241DC);
@@ -88,10 +88,10 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
         list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241D8, D_003241DC);
         break;
     case 8:
-        list = func_001F4818(list, a, b, 0xD1, D_003241E0, D_003241E4);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241E0, D_003241E4);
         break;
     case 9:
-        list = func_001F48C8(list, a, b, 0xD1, D_003241E0, D_003241E4);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241E0, D_003241E4);
         break;
     case 10:
         list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241E0, D_003241E4);
@@ -100,10 +100,10 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
         list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241E0, D_003241E4);
         break;
     case 16:
-        list = func_001F4818(list, a, b, 0xD1, D_003241E8, D_003241EC);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241E8, D_003241EC);
         break;
     case 17:
-        list = func_001F48C8(list, a, b, 0xD1, D_003241E8, D_003241EC);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241E8, D_003241EC);
         break;
     case 18:
         list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241E8, D_003241EC);
@@ -112,10 +112,10 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
         list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241E8, D_003241EC);
         break;
     case 24:
-        list = func_001F4818(list, a, b, 0xD1, D_003241F0, D_003241F4);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241F0, D_003241F4);
         break;
     case 25:
-        list = func_001F48C8(list, a, b, 0xD1, D_003241F0, D_003241F4);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241F0, D_003241F4);
         break;
     case 26:
         list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241F0, D_003241F4);
@@ -127,56 +127,56 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
     return list;
 }
 
-void func_001F4EB0(int a, int b, int sel)
+void TOMkpShapeByKind(int a, int b, int sel)
 {
     switch (sel) {
     case 0:
-        func_001F4B38(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDb(a, b, D_003241D8, D_003241DC);
         break;
     case 1:
-        func_001F4B80(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDbIconD7(a, b, D_003241D8, D_003241DC);
         break;
     case 2:
-        func_001F4BC8(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDbIcon10b(a, b, D_003241D8, D_003241DC);
         break;
     case 3:
-        func_001F4C10(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDbIcon10a(a, b, D_003241D8, D_003241DC);
         break;
     case 8:
-        func_001F4B38(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDb(a, b, D_003241E0, D_003241E4);
         break;
     case 9:
-        func_001F4B80(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDbIconD7(a, b, D_003241E0, D_003241E4);
         break;
     case 10:
-        func_001F4BC8(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDbIcon10b(a, b, D_003241E0, D_003241E4);
         break;
     case 11:
-        func_001F4C10(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDbIcon10a(a, b, D_003241E0, D_003241E4);
         break;
     case 16:
-        func_001F4B38(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDb(a, b, D_003241E8, D_003241EC);
         break;
     case 17:
-        func_001F4B80(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDbIconD7(a, b, D_003241E8, D_003241EC);
         break;
     case 18:
-        func_001F4BC8(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDbIcon10b(a, b, D_003241E8, D_003241EC);
         break;
     case 19:
-        func_001F4C10(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDbIcon10a(a, b, D_003241E8, D_003241EC);
         break;
     case 24:
-        func_001F4B38(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDb(a, b, D_003241F0, D_003241F4);
         break;
     case 25:
-        func_001F4B80(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDbIconD7(a, b, D_003241F0, D_003241F4);
         break;
     case 26:
-        func_001F4BC8(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDbIcon10b(a, b, D_003241F0, D_003241F4);
         break;
     case 27:
-        func_001F4C10(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDbIcon10a(a, b, D_003241F0, D_003241F4);
         break;
     }
 }

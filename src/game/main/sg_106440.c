@@ -5,12 +5,12 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-s32 *func_00106440(void)
+s32 *Sg_LightGetColorMatrixPtr(void)
 {
     return &D_00303650;
 }
 
-s32 *func_00106450(void)
+s32 *Sg_LightGetNormalMatrixPtr(void)
 {
     return &D_0057E970;
 }
@@ -116,7 +116,7 @@ s32 Sg_LightSetColorRGB(s32 a, float x, float y, float z)
     return Sg_LightSetColor(a, v);
 }
 
-void func_001067B0(s32 a, float x, float y, float z)
+void Sg_LightSetDirXYZ(s32 a, float x, float y, float z)
 {
     float v[4];
 

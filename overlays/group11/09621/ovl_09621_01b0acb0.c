@@ -29,7 +29,7 @@ void ovl_09621_01b0acb0(char **a0)
                      :
                      : "r"(vec0), "r"(src), "r"(v1)
                      : "memory");
-    func_00173650(p + 0xC0);
+    yiSetBackColor(p + 0xC0);
     yiSetColorScale(vec0);
     yiRenderDisable(4);
     yiRenderEnable(1);

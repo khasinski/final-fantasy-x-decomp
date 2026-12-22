@@ -9,8 +9,8 @@
 
 void func_0019D688(W3Reader *p)
 {
-    func_0019D6C8(p);
-    func_0018FC10(p);
+    rcdtParseFini(p);
+    _rcFree(p);
 }
 
 void rcdtParseInit(W3Reader *cs) {
@@ -20,7 +20,7 @@ void rcdtParseInit(W3Reader *cs) {
     rcdtParseInitSeparators(cs);
 }
 
-void func_0019D6C8(W3Reader *p) {
+void rcdtParseFini(W3Reader *p) {
 }
 
 void rcdtParseSet(W3Reader *cs, W3Pair *p)
@@ -53,12 +53,12 @@ void rcdtParseInitSeparators(W3Reader *cs)
 }
 
 /* Binary mode (r->mode == 0) reads host-endian values straight from the byte cursor r->cur. */
-u8 *func_0019D7C8(W3Reader *r)
+u8 *rcdtParseGetBegin(W3Reader *r)
 {
     return rcdtChunkGetBegin(r->buf);
 }
 
-u8 *func_0019D7E8(W3Reader *r) {
+u8 *rcdtChunkHandleGetEnd(W3Reader *r) {
     return rcdtChunkGetEnd(r->buf);
 }
 
@@ -73,7 +73,7 @@ int rcdtParseIsEmpty(W3Reader *r) {
 
 int rcdtParseIsEnd(W3Reader *r)
 {
-    return r->cur >= func_0019D7E8(r);
+    return r->cur >= rcdtChunkHandleGetEnd(r);
 }
 
 void rcdtParseAdvance(W3Reader *r, int n)
@@ -104,7 +104,7 @@ void rcdtParseAdvanceLine(W3Reader *r)
     r->cur = rcdtParseSkipSeparators(r);
 }
 
-void func_0019D958(W3Reader *r)
+void rcdtParseSkipBracket(W3Reader *r)
 {
     u8 *p;
     u8 open;
@@ -134,14 +134,14 @@ void func_0019D958(W3Reader *r)
     }
 }
 
-void func_0019D9F8(W3Reader *r, int n)
+void rcdtParseSetPos(W3Reader *r, int n)
 {
-    r->cur = func_0019D7C8(r) + n;
+    r->cur = rcdtParseGetBegin(r) + n;
 }
 
-int func_0019DA30(W3Reader *r)
+int rcdtParseGetOffset(W3Reader *r)
 {
-    return r->cur - func_0019D7C8(r);
+    return r->cur - rcdtParseGetBegin(r);
 }
 
 u8 *rcdtParseSkipSeparators(W3Reader *r)
@@ -149,7 +149,7 @@ u8 *rcdtParseSkipSeparators(W3Reader *r)
     u8 *p;
 
     p = r->cur;
-    while (r->delim[*p] != 0 && p < func_0019D7E8(r)) {
+    while (r->delim[*p] != 0 && p < rcdtChunkHandleGetEnd(r)) {
         p++;
     }
     return p;
@@ -160,7 +160,7 @@ u8 *rcdtParseSkipToken(W3Reader *r)
     u8 *p;
 
     p = r->cur;
-    while (r->delim[*p] == 0 && p < func_0019D7E8(r)) {
+    while (r->delim[*p] == 0 && p < rcdtChunkHandleGetEnd(r)) {
         p++;
     }
     return p;
@@ -171,7 +171,7 @@ u8 *rcdtParseFindChar(W3Reader *r, char c)
     u8 *p;
 
     p = r->cur;
-    while (*p != c && p < func_0019D7E8(r)) {
+    while (*p != c && p < rcdtChunkHandleGetEnd(r)) {
         p++;
     }
     return p;
@@ -201,7 +201,7 @@ float func_0019DC30(W3Reader *r)
     return (float)atof(r->cur);
 }
 
-s64 func_0019DC58(W3Reader *r)
+s64 rcdtParseGetLong(W3Reader *r)
 {
     s64 d;
 
@@ -234,7 +234,7 @@ int func_0019DD18(W3Reader *r)
     return func_002ED098(r->cur);
 }
 
-int func_0019DD38(W3Reader *r)
+int rcdtParseGetBinInt(W3Reader *r)
 {
     int v;
 
@@ -243,7 +243,7 @@ int func_0019DD38(W3Reader *r)
     return v;
 }
 
-int func_0019DD68(W3Reader *r)
+int rcdtParseGetBinShort(W3Reader *r)
 {
     int v;
 
@@ -252,7 +252,7 @@ int func_0019DD68(W3Reader *r)
     return v;
 }
 
-int func_0019DD98(W3Reader *r)
+int rcdtParseGetBinByte(W3Reader *r)
 {
     int v;
 
@@ -285,7 +285,7 @@ int rcdtParseTokenLenText(W3Reader *r)
     return n;
 }
 
-void func_0019DE78(W3Reader *r, void *dst, s32 n) {
+void rcdtParseGetBin(W3Reader *r, void *dst, s32 n) {
     func_002EEF1C(dst, r->cur, n);
     rcdtParseAdvance(r, n);
 }
@@ -309,13 +309,13 @@ s64 func_0019DF10(W3Reader *r) {
     return *(s64 *)&w;
 }
 
-u32 func_0019DF68(W3Reader *r) {
+u32 rcdtParseGetLongBE(W3Reader *r) {
     u32 temp_16 = *(u32 *)r->cur;
     rcdtParseAdvance(r, 4);
     return (temp_16 << 0x18) | ((temp_16 >> 0x18) | (((temp_16 >> 8) & 0xFF00) | ((temp_16 & 0xFF00) << 8)));
 }
 
-s32 func_0019DFB8(W3Reader *r) {
+s32 rcdtParseGetShortBE(W3Reader *r) {
     u16 temp_16;
 
     temp_16 = *(u16 *)r->cur;
@@ -371,9 +371,9 @@ void *rcdtRsd2New(void) {
     return p;
 }
 
-void func_0019E128(void *p) {
+void rcdtRsd2Delete(void *p) {
     rcdtRsd2Load(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcdtRsd2Init(RsdData *p) {
@@ -384,25 +384,25 @@ void rcdtRsd2Load(RsdData *d) {
     int i;
 
     if (d->vtx != 0) {
-        func_0018FC10(d->vtx);
+        _rcFree(d->vtx);
         d->vtx = 0;
     }
     if (d->nrm != 0) {
-        func_0018FC10(d->nrm);
+        _rcFree(d->nrm);
         d->nrm = 0;
     }
     if (d->prim != 0) {
-        func_0018FC10(d->prim);
+        _rcFree(d->prim);
         d->prim = 0;
     }
     for (i = 0; i < d->count; i++) {
         if (d->names[i] != 0) {
-            func_0018FC10(d->names[i]);
+            _rcFree(d->names[i]);
             d->names[i] = 0;
         }
     }
     if (d->names != 0) {
-        func_0018FC10(d->names);
+        _rcFree(d->names);
         d->names = 0;
     }
 }
@@ -428,8 +428,8 @@ int func_0019E248(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        func_0018F5E8(D_0056DC30, D_0056DBD0, 96);
-        func_0018F5E8(D_0056DC48);
+        rcPrint(D_0056DC30, D_0056DBD0, 96);
+        rcPrint(D_0056DC48);
         return 0;
     }
     rd = rcdtParseNew();
@@ -444,21 +444,21 @@ int func_0019E248(RsdData *d, char *file) {
         switch (rcdtParseGetTokenNo(rd, keys.key)) {
         case 0:
             rcdtParseGetText(rd, (u8 *)name);
-            func_0017A930(name);
+            yiStrToLower(name);
             func_002F072C(path, dir);
             func_002F032C(path, name);
             rcdtRsdLoad_LoadPly(d, path);
             break;
         case 1:
             rcdtParseGetText(rd, (u8 *)name);
-            func_0017A930(name);
+            yiStrToLower(name);
             func_002F072C(path, dir);
             func_002F032C(path, name);
             rcdtRsdLoad_LoadMat(d, path);
             break;
         case 2:
             rcdtParseGetText(rd, (u8 *)name);
-            func_0017A930(name);
+            yiStrToLower(name);
             break;
         case 3:
             n = rcdtParseGetInt(rd);
@@ -498,8 +498,8 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        func_0018F5E8(D_0056DC30, D_0056DBD0, 180);
-        func_0018F5E8(D_0056DC88);
+        rcPrint(D_0056DC30, D_0056DBD0, 180);
+        rcPrint(D_0056DC88);
         return;
     }
     rd = rcdtParseNew();
@@ -560,14 +560,14 @@ void rcdtRsdLoad_LoadMat(RsdData *d, char *file) {
     if (ext != 0) {
         ext++;
         if (strcasecmp(ext, D_0056DCB0) == 0) {
-            func_0019E960(d, file);
+            rcdtRsdLoad_LoadMatRsd(d, file);
         } else if (strcasecmp(ext, D_0056DCB8) == 0) {
-            func_0019EEB0(d, file);
+            rcdtRsdLoad_LoadMatRsd2(d, file);
         }
     }
 }
 
-void func_0019E960(RsdData *d, char *file) {
+void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
     char type;
     W3Pair *blk;
     W3Reader *rd;
@@ -581,8 +581,8 @@ void func_0019E960(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        func_0018F5E8(D_0056DC30, D_0056DBD0, 301);
-        func_0018F5E8(D_0056DCC0);
+        rcPrint(D_0056DC30, D_0056DBD0, 301);
+        rcPrint(D_0056DCC0);
         return;
     }
     rd = rcdtParseNew();
@@ -593,14 +593,14 @@ void func_0019E960(RsdData *d, char *file) {
     }
     n = rcdtParseGetInt(rd);
     if (n != d->nprim) {
-        func_0018F5E8(D_0056DCF0, D_0056DD18, D_0056DBD0, 316);
+        rcPrint(D_0056DCF0, D_0056DD18, D_0056DBD0, 316);
     }
     p = d->prim;
     for (i = 0; i < n; i++) {
         rcdtParseGetInt(rd);
         rcdtParseGetInt(rd);
         rcdtParseGetInt(rd);
-        func_0019DE78(rd, &type, 1);
+        rcdtParseGetBin(rd, &type, 1);
         rcdtParseNextToken(rd);
         switch (type) {
         case 'C':
@@ -675,7 +675,7 @@ void func_0019E960(RsdData *d, char *file) {
     }
 }
 
-void func_0019EEB0(RsdData *d, char *file) {
+void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
     char type;
     W3Pair *blk;
     W3Reader *rd;
@@ -689,8 +689,8 @@ void func_0019EEB0(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        func_0018F5E8(D_0056DC30, D_0056DBD0, 436);
-        func_0018F5E8(D_0056DD88);
+        rcPrint(D_0056DC30, D_0056DBD0, 436);
+        rcPrint(D_0056DD88);
         return;
     }
     rd = rcdtParseNew();
@@ -701,7 +701,7 @@ void func_0019EEB0(RsdData *d, char *file) {
     }
     n = rcdtParseGetInt(rd);
     if (n != d->nprim) {
-        func_0018F5E8(D_0056DCF0, D_0056DD18, D_0056DBD0, 450);
+        rcPrint(D_0056DCF0, D_0056DD18, D_0056DBD0, 450);
     }
     p = d->prim;
     for (i = 0; i < n; i++) {
@@ -713,7 +713,7 @@ void func_0019EEB0(RsdData *d, char *file) {
         rcdtParseGetInt(rd);
         rcdtParseGetInt(rd);
         rcdtParseGetInt(rd);
-        func_0019DE78(rd, &type, 1);
+        rcdtParseGetBin(rd, &type, 1);
         rcdtParseNextToken(rd);
         if (type == 'H') {
             p->tex = rcdtParseGetInt(rd);

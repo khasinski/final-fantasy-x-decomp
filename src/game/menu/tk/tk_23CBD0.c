@@ -81,7 +81,7 @@ SaveSummary *TkMenuGetSaveFileInfo(int n)
 
 extern char D_00572CC8[], D_00572CD0[], D_00326F38[];
 extern unsigned char D_00326F20[];
-void func_0023CE38(char *dst, int number, int digits, int pad)
+void MenuSave_FormatNumberSJIS(char *dst, int number, int digits, int pad)
 {
     char buf[16];
     char code[3];
@@ -129,17 +129,17 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
     }
     func_002F032C(dst, D_00326F38);
     func_002F032C(dst, D_00326F48);
-    func_0023CE38(buf, slot + 1, 2, 0);
+    MenuSave_FormatNumberSJIS(buf, slot + 1, 2, 0);
     func_002F032C(dst, buf);
     func_002F032C(dst, D_00326F50);
     func_002F032C(dst, D_00326F38);
     if (TOGetFFXLang() == 0) {
         func_002F032C(dst, D_00326F38);
     } else {
-        func_0023CE38(buf, h, 3, 1);
+        MenuSave_FormatNumberSJIS(buf, h, 3, 1);
         func_002F032C(dst, buf);
         func_002F032C(dst, D_00326F28);
-        func_0023CE38(buf, m, 2, 0);
+        MenuSave_FormatNumberSJIS(buf, m, 2, 0);
         func_002F032C(dst, buf);
     }
     if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
@@ -152,7 +152,7 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
     }
 }
 
-void func_0023D190(SaveData *dst, SaveFile *src)
+void TkMenuCopyLoadedSave(SaveData *dst, SaveFile *src)
 {
     *dst = src->body;
 }
@@ -163,7 +163,7 @@ int TkMenuGetPlayerFromIndex2(int i);
 int TkMenuGetGil(void);
 u8 AtelGetAlbhedRikku(void);
 int func_001BD360(void);
-int func_002510A0(int size, void *p);
+int TkCalcCrc16(int size, void *p);
 
 int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
 {
@@ -197,14 +197,14 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     hdr->slot = arg2;
     hdr->seconds = body->playSeconds;
     hdr->gil = TkMenuGetGil();
-    hdr->area = func_001487D0();
+    hdr->area = AtelGetPlaceId();
     hdr->b1C = 0;
     hdr->version = 1;
     hdr->alternatePortrait = AtelGetAlbhedRikku();
     hdr->language = func_001BD360();
     func_002F072C(hdr->name, MsGetSaveChrName(0));
     body->checksum = 0;
-    crc = func_002510A0(sizeof(SaveData), body) & 0xFFFF;
+    crc = TkCalcCrc16(sizeof(SaveData), body) & 0xFFFF;
     body->checksum = crc;
     hdr->checksum = crc;
     return hdr->seconds;
@@ -282,7 +282,7 @@ void TkMenuDrawSaveChoice(Task *window)
     int textY;
     int i;
 
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     _TOGetMessageWH(0, TOMenuGetSaveMes(0x2000), &w0, &h0, 0, 0);
     winW = w0;
@@ -316,7 +316,7 @@ void TkMenuDrawSaveChoice(Task *window)
         }
     }
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 extern u16 D_0069A684;
@@ -425,9 +425,9 @@ void MenuSave_DrawMesBox(Task *o)
     int r;
     int x;
 
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
-    r = func_00242630();
+    r = TkMenuGetHelpRatio();
     if (r == 0) {
         return;
     }
@@ -443,7 +443,7 @@ void MenuSave_DrawMesBox(Task *o)
         TODrawMesBoxFit(TkMenuSaveMes(MENU_RAW(o)->words[0] + 0x2001), x, 0x20, 0);
     }
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 Task *MenuSave_OpenWindow2(int v) {
@@ -697,7 +697,7 @@ void *MenuSave_KindText(int sel, SaveSummary *summary) {
 
 extern char D_00572CD0[];
 int func_002F0008(char *buf, const char *fmt, ...);
-void func_001F5D08(char *text, int x, int y, int style);
+void TOMkpStrFontM(char *text, int x, int y, int style);
 
 void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
 {
@@ -756,7 +756,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
     func_002F0008(buf, D_00572CD0, idx + 1);
     {
         int a1 = x5a;
-        func_001F5D08(buf, a1, y + 2, 0x25);
+        TOMkpStrFontM(buf, a1, y + 2, 0x25);
         x5a = x + 0x92;
     }
     {
@@ -768,7 +768,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
     title = MenuSave_KindText(state, rec);
     if (TOGetFFXLang() == 0) {
         if (state == 1) {
-            func_001F3B10(title, x5a, y, gray, 1);
+            TOMkpMesFont1612Grey(title, x5a, y, gray, 1);
         } else {
             TOMkpBaseMesFont(title, x5a, y, gray);
         }
@@ -778,7 +778,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
     if (state == 1) {
         int y11 = y + 0x11;
         if (TOGetFFXLang() == 0) {
-            func_001F3B10(AtelGetSaveDicName(rec->area, rec->language), x92, y11, gray, rec->language);
+            TOMkpMesFont1612Grey(AtelGetSaveDicName(rec->area, rec->language), x92, y11, gray, rec->language);
         } else {
             TOMkpBaseMesFont(AtelGetSaveDicName(rec->area, func_001BD360()), x + 0x88, y11, gray);
         }
@@ -791,7 +791,7 @@ void func_0023E660(Task *o, int a1, int a2) { func_00246210(a1, a2 + (o->selecti
 void func_0023E688(Task *o, int a1, int a2) { TkMenuDrawSp30(a1, a2 + (o->selection - o->firstRow) * 15, 0x80); }
 
 void TOMenuTransSmallFacePlyTex(void);
-void func_001FFE00(int id, int x, int y);
+void TOMkpFaceSprite(int id, int x, int y);
 
 void TkMenuDrawSavePartyFaces(Task *o, int x, int y)
 {
@@ -810,7 +810,7 @@ void TkMenuDrawSavePartyFaces(Task *o, int x, int y)
                 if (id == 6 && rec->alternatePortrait != 0) {
                     id = 7;
                 }
-                func_001FFE00(id, x, y);
+                TOMkpFaceSprite(id, x, y);
                 x += 0x3B;
             }
         }
@@ -826,7 +826,7 @@ void MenuSaveLoad_DrawSlotList(Task *o)
     int y = 0x5A;
     int baseY;
 
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     baseY = 0x5A;
     TOMakePktScissor(0, 0x5A, 0x1FF, 0x146);
@@ -853,7 +853,7 @@ void MenuSaveLoad_DrawSlotList(Task *o)
     func_001FE7F8(0, 0x1E, (o->selection - o->firstRow) * 0x30 + baseY);
     TODrawScrollBar(0x1E3, 0x52, 0xA, 0xFC, o->firstRow, o->extent, (u16)o->itemCount);
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 void func_0023E928(Task *o) { o->state = 0; }
@@ -951,7 +951,7 @@ void MenuSaveLoad_SyncToggle(void)
     }
     switch (D_0069A687) {
     case 0:
-        if (func_002D8AC8(1, 0, 0) == 0) {
+        if (MenuSave_McSync(1, 0, 0) == 0) {
             break;
         }
         D_0069A687 = 1;
@@ -961,7 +961,7 @@ void MenuSaveLoad_SyncToggle(void)
         }
         D_0069A687 = 2;
     case 2:
-        if (func_002D8AC8(1, 0, &res) == 1) {
+        if (MenuSave_McSync(1, 0, &res) == 1) {
             if (res == 0 && D_0069A664 == 2) {
                 D_0069A660[port] = 1;
             } else {
@@ -990,7 +990,7 @@ int func_0023EC50(void)
         int r;
 
         ret = 0;
-        r = func_002D8AC8(1, 0, &res);
+        r = MenuSave_McSync(1, 0, &res);
         if (r == 1) {
             if (res == 0 && D_0069A664 == 2) {
                 D_0069A660[port] = 1;
@@ -1029,7 +1029,7 @@ extern s32 D_0069A7C4;
 extern s32 D_0069A66C;
 extern s32 D_0069A668;
 extern s32 D_0069A674;
-int func_002D8FA0(int);
+int TkMcClose(int);
 
 int func_0023ED88(int port)
 {
@@ -1045,7 +1045,7 @@ int func_0023ED88(int port)
 loop:
     switch (D_0069A7C1) {
     case 0:
-        if (func_002D8AC8(1, 0, 0) == 0) {
+        if (MenuSave_McSync(1, 0, 0) == 0) {
             break;
         }
         D_0069A7C1 = 1;
@@ -1069,7 +1069,7 @@ loop:
         D_0069A7C1 = 2;
     }
     case 2:
-        if (func_002D8AC8(1, 0, &res2) != 1) {
+        if (MenuSave_McSync(1, 0, &res2) != 1) {
             break;
         }
         if (res2 > 0) {
@@ -1105,7 +1105,7 @@ loop:
         D_0069A7C1 = 4;
     }
     case 4:
-        if (func_002D8AC8(1, 0, &res4) != 1) {
+        if (MenuSave_McSync(1, 0, &res4) != 1) {
             break;
         }
         if (res4 < 0) {
@@ -1115,7 +1115,7 @@ loop:
         D_0069A7C4 = res4;
         D_0069A7C1 = 5;
     case 5: {
-        int r = func_002D8CD0(D_0069A7C4, TkMenuGetSaveFileInfo(D_0069A7C0), sizeof(SaveSummary));
+        int r = TkMcRead(D_0069A7C4, TkMenuGetSaveFileInfo(D_0069A7C0), sizeof(SaveSummary));
 
         if (r != 0) {
             if (r < 0) {
@@ -1126,7 +1126,7 @@ loop:
         D_0069A7C1 = 6;
     }
     case 6:
-        if (func_002D8AC8(1, 0, &res6) != 1) {
+        if (MenuSave_McSync(1, 0, &res6) != 1) {
             break;
         }
         D_0069A7C1 = 7;
@@ -1149,7 +1149,7 @@ loop:
             D_0069A690[D_0069A7C0] = 2;
         }
     case 7: {
-        int r = func_002D8FA0(D_0069A7C4);
+        int r = TkMcClose(D_0069A7C4);
 
         if (r != 0) {
             if (r < 0) {
@@ -1160,7 +1160,7 @@ loop:
         D_0069A7C1 = 8;
     }
     case 8:
-        if (func_002D8AC8(1, 0, &res8) != 1) {
+        if (MenuSave_McSync(1, 0, &res8) != 1) {
             break;
         }
         if (res8 < 0 && res8 != -4) {
@@ -1187,7 +1187,7 @@ loop:
         D_0069A7C1 = 11;
     }
     case 11:
-        if (func_002D8AC8(1, 0, &resB) != 1) {
+        if (MenuSave_McSync(1, 0, &resB) != 1) {
             break;
         }
         D_0069A7C1 = 12;
@@ -1222,7 +1222,7 @@ extern s32 D_0069A75C;
 extern s32 D_0069A680;
 void TkMenuSetHelpRatioDiff2(int);
 int TkMcFormat(void);
-int func_002510A0(int, void *);
+int TkCalcCrc16(int, void *);
 void TOMenuHelpSetExtMode(int, int);
 int TkMn2GetMenuMode(void);
 void TOSwapInternationalEnvInit(int);
@@ -1422,7 +1422,7 @@ loop:
     }
     case 0x13: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= -2 && D_0069A664 == 2) {
@@ -1441,7 +1441,7 @@ loop:
     case 0x15: {
         int res;
 
-        if (func_002D8AC8(1, 0, &res) != 0) {
+        if (MenuSave_McSync(1, 0, &res) != 0) {
             *state = 0x16;
             st = 0x16;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1454,7 +1454,7 @@ loop:
         for (i = 3; i >= 0; i--) {
             D_0030B170[i] = 0;
         }
-        func_002D9208(D_0030B180, D_00326F58);
+        TkMcMakePath(D_0030B180, D_00326F58);
         if (TkMcGetDir(D_0030B180, 0, 1, &D_0030B280) == 0) {
             *state = 0x18;
             st = 0x18;
@@ -1473,7 +1473,7 @@ loop:
         /* fallthrough? No, look at line 491: sw $2, 0($19) falls through to case 0x18! */
     case 0x18: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 0) {
             break;
@@ -1512,7 +1512,7 @@ loop:
     }
     case 0x1A: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res == 0 || res == -2) {
@@ -1533,7 +1533,7 @@ loop:
             *state = 0xE;
             break;
         }
-        if (func_00242630() == 0x1000 && r != 0 && TOMenuGetFirstReadEndFlag() == 1) {
+        if (TkMenuGetHelpRatio() == 0x1000 && r != 0 && TOMenuGetFirstReadEndFlag() == 1) {
             *state = 0x1E;
         }
         break;
@@ -1543,7 +1543,7 @@ loop:
         *state = 0x1D;
         break;
     case 0x1D:
-        if (func_00242630() == 0) {
+        if (TkMenuGetHelpRatio() == 0) {
             *state = 7;
         }
         break;
@@ -1569,7 +1569,7 @@ loop:
     }
     case 0x1F: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res == 0) {
@@ -1766,7 +1766,7 @@ loop:
     }
     case 0x2E: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res != 0 || D_0069A664 != 2) {
@@ -1798,7 +1798,7 @@ loop:
     }
     case 0x30: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res != 0 || D_0069A664 != 2) {
@@ -1879,7 +1879,7 @@ loop:
     case 0x3A: {
         int res;
 
-        if (func_002D8AC8(1, 0, &res) == 1) {
+        if (MenuSave_McSync(1, 0, &res) == 1) {
             if (res != 0) {
                 *state = 0x3D;
                 st = 0x3D;
@@ -1944,7 +1944,7 @@ loop:
     }
     case 0x42: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res > 0) {
@@ -1969,7 +1969,7 @@ loop:
         int r;
 
         MenuSave_PathDir(buf, D_0069A75C);
-        r = func_002D8D90(buf);
+        r = TkMcMkdir(buf);
         if (r == 0) {
             *state = 0x44;
             st = 0x44;
@@ -1982,7 +1982,7 @@ loop:
     }
     case 0x44: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res == -4 || res == 0) {
@@ -2015,7 +2015,7 @@ loop:
     }
     case 0x46: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res > 0) {
@@ -2058,7 +2058,7 @@ loop:
     }
     case 0x48: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2076,7 +2076,7 @@ loop:
     }
     case 0x49: {
         int sz = D_0032648C;
-        int r = func_002D8C78(D_0069A7C4, (void *)0x01D60000, sz);
+        int r = MenuSave_McWrite(D_0069A7C4, (void *)0x01D60000, sz);
 
         if (r == 0) {
             *state = 0x4A;
@@ -2090,7 +2090,7 @@ loop:
     }
     case 0x4A: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2106,7 +2106,7 @@ loop:
         break;
     }
     case 0x4B: {
-        int r = func_002D8FA0(D_0069A7C4);
+        int r = TkMcClose(D_0069A7C4);
 
         if (r == 0) {
             *state = 0x4C;
@@ -2120,7 +2120,7 @@ loop:
     }
     case 0x4C: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2153,7 +2153,7 @@ loop:
     }
     case 0x4E: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2170,13 +2170,13 @@ loop:
         break;
     }
     case 0x4F: {
-        int area = func_001487D0();
+        int area = AtelGetPlaceId();
         SaveData *save = TkGetSaveEventAddress();
         int secs = MenuSave_PackSave((SaveFile *)0x01D57B00, save, D_0069A75C);
         int r;
 
         MenuSave_BuildIconSys(D_0069A75C, secs, area);
-        r = func_002D8C78(D_0069A7C4, (McIconSys *)0x01D5E000, sizeof(McIconSys));
+        r = MenuSave_McWrite(D_0069A7C4, (McIconSys *)0x01D5E000, sizeof(McIconSys));
         if (r == 0) {
             *state = 0x50;
             st = 0x50;
@@ -2189,7 +2189,7 @@ loop:
     }
     case 0x50: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2205,7 +2205,7 @@ loop:
         break;
     }
     case 0x51: {
-        int r = func_002D8FA0(D_0069A7C4);
+        int r = TkMcClose(D_0069A7C4);
 
         if (r == 0) {
             *state = 0x52;
@@ -2219,7 +2219,7 @@ loop:
     }
     case 0x52: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2252,7 +2252,7 @@ loop:
     }
     case 0x54: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2269,7 +2269,7 @@ loop:
         break;
     }
     case 0x55: {
-        int r = func_002D8C78(D_0069A7C4, (SaveFile *)0x01D57B00, sizeof(SaveFile));
+        int r = MenuSave_McWrite(D_0069A7C4, (SaveFile *)0x01D57B00, sizeof(SaveFile));
 
         if (r == 0) {
             *state = 0x56;
@@ -2283,7 +2283,7 @@ loop:
     }
     case 0x56: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2299,7 +2299,7 @@ loop:
         break;
     }
     case 0x57: {
-        int r = func_002D8FA0(D_0069A7C4);
+        int r = TkMcClose(D_0069A7C4);
 
         if (r == 0) {
             *state = 0x58;
@@ -2313,7 +2313,7 @@ loop:
     }
     case 0x58: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2341,7 +2341,7 @@ loop:
     case 0x5B: {
         int res;
 
-        if (func_002D8AC8(1, 0, &res) == 1) {
+        if (MenuSave_McSync(1, 0, &res) == 1) {
             if (res == 0) {
                 *state = 0x5C;
             } else if (res != -2) {
@@ -2407,7 +2407,7 @@ loop:
     }
     case 0x63: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2424,7 +2424,7 @@ loop:
         break;
     }
     case 0x64: {
-        int r = func_002D8CD0(D_0069A7C4, (SaveFile *)0x01D57B00, sizeof(SaveFile));
+        int r = TkMcRead(D_0069A7C4, (SaveFile *)0x01D57B00, sizeof(SaveFile));
 
         if (r == 0) {
             *state = 0x65;
@@ -2438,7 +2438,7 @@ loop:
     }
     case 0x65: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2454,7 +2454,7 @@ loop:
         break;
     }
     case 0x66: {
-        int r = func_002D8FA0(D_0069A7C4);
+        int r = TkMcClose(D_0069A7C4);
 
         if (r == 0) {
             *state = 0x67;
@@ -2468,7 +2468,7 @@ loop:
     }
     case 0x67: {
         int res;
-        int r = func_002D8AC8(1, 0, &res);
+        int r = MenuSave_McSync(1, 0, &res);
 
         if (r == 1) {
             if (res >= 0) {
@@ -2491,7 +2491,7 @@ loop:
             u16 crc = body->checksum;
 
             body->checksum = 0;
-            if (rec->checksum != (u16)func_002510A0(sizeof(*body), body) || rec->checksum != crc) {
+            if (rec->checksum != (u16)TkCalcCrc16(sizeof(*body), body) || rec->checksum != crc) {
                 *state = 0x6B;
                 break;
             }
@@ -2506,7 +2506,7 @@ loop:
         TkMcSetLoadFilePos(D_0069A65C, D_0069A75C);
         TkMenuSaveLoadCloseWindow();
         TOMenuCloseYesNoWindow();
-        func_0023D190(TkGetSaveEventAddress(), (SaveFile *)0x01D57B00);
+        TkMenuCopyLoadedSave(TkGetSaveEventAddress(), (SaveFile *)0x01D57B00);
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2008));
         TkRefreshSoundMode();
         TkRefreshHDD();
@@ -2613,7 +2613,7 @@ void TOLoadMenuOpen(Task *t)
     int i;
 
     D_0069A7CC = 0;
-    func_002D89C8(1);
+    TkMcSetDebugLock(1);
     D_0069A640 = 0;
     {
         s32 *step = &t->control.step;
@@ -2624,7 +2624,7 @@ void TOLoadMenuOpen(Task *t)
     }
     MenuSaveLoad_ResetToggles();
     D_0069A688 = 1;
-    func_00241F70(0);
+    TkMenuSetScreenX2Flag(0);
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
@@ -2633,7 +2633,7 @@ void func_00241308(Task *t)
     int i;
 
     D_0069A7CC = 0;
-    func_002D89C8(1);
+    TkMcSetDebugLock(1);
     D_0069A640 = 0;
     {
         s32 *step = &t->control.step;
@@ -2644,14 +2644,14 @@ void func_00241308(Task *t)
     }
     MenuSaveLoad_ResetToggles();
     D_0069A688 = 0;
-    func_00241F70(0);
+    TkMenuSetScreenX2Flag(0);
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
 void func_00241390(void) {
 }
 
-void func_00241398(void) { func_002D89C8(0); }
+void func_00241398(void) { TkMcSetDebugLock(0); }
 
 void func_002413A0(int a0) { TkMcSetLoadFilePos(a0, -1); }
 

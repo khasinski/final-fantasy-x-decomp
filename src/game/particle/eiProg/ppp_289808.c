@@ -11,7 +11,7 @@
 #include "ffx/particle_entry.h"
 #include "../particle_tail.h"
 
-void func_00289808(ScriptWork *base, TailKey *arg, T6_PrEnt *ctx)
+void KeShpRibbon_Step(ScriptWork *base, TailKey *arg, T6_PrEnt *ctx)
 {
     TailWork *w;
 
@@ -26,7 +26,7 @@ void func_00289808(ScriptWork *base, TailKey *arg, T6_PrEnt *ctx)
     }
 }
 
-void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
+void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
 {
     TailDrawWork wk;
     T6_ColMgr *mng = ppvMng;
@@ -146,7 +146,7 @@ void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
         VU0_TAIL_PROJECT();
         wk.shape.draw.packet = D_006A3BCC;
         VU0_TAIL_STORE(buf);
-        D_006A3BCC = func_002CD590(shape, &wk.shape.draw);
+        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
@@ -191,20 +191,20 @@ done:
 }
 
 
-void func_0028A2F8(ScriptWork *base, T6_PrEnt *ctx)
+void KeShpRibbon_Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     TailStorage *w = SLOT_WORK(TailStorage, base, ctx, 0);
 
     tailReset(w, 1);
 }
 
-void func_0028A350(ScriptWork *base, T6_PrEnt *ctx) {
+void KeShpRibbon_Con2(ScriptWork *base, T6_PrEnt *ctx) {
     TailStorage *w = SLOT_WORK(TailStorage, base, ctx, 0);
 
     tailReset(w, 0);
 }
 
-void func_0028A388(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
+void pppKeShpTailPht(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
 {
     TailHazeWork *w;
     Vec4 tmp;
@@ -283,12 +283,12 @@ static inline void hazeSetFlags(KeHazeArg *a, s32 flags)
     __builtin_memcpy(&a->offset[3], &flags, sizeof(flags));
 }
 
-/* The trail drawer of func_00289B68 with a refraction ("Pht") quad drawn behind every copy: draws the shape n times
+/* The trail drawer of KeShpRibbon_Draw with a refraction ("Pht") quad drawn behind every copy: draws the shape n times
  * along the ring of recorded positions with fading colour and scale, each copy optionally rolled by a random angle. */
 void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
 {
     /* DEBT(FAKE): the work data is one struct, so that each member address is a single frame-pointer sum (see
-     * func_00289160 in particle_288570.c). */
+     * KeShpTrailGrad_Draw in particle_288570.c). */
     struct {
         Vec4 m0[4];
         Vec4 m1[4];
@@ -451,7 +451,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
         }
         VU0_MUL_MATRIX(wk.m1, D_006A3A70, wk.m1);
         wk.draw.packet = D_006A3BCC;
-        p = func_002CD590(shape, &wk.draw);
+        p = op_shape_draw(shape, &wk.draw);
         wk.ctx.out = p + 0x10;
         wk.ctx.color[3] = wk.col.w;
         D_006A3BCC = p;
@@ -559,7 +559,7 @@ typedef struct HazeKey {
     u8 bufferOffset, flags;
 } HazeKey;
 
-void func_0028B148(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
+void KeHaze_Draw(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
 {
     KeHazeArg sp;
     s32 dbIdx;
@@ -618,7 +618,7 @@ void func_0028B148(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
     }
 }
 
-void func_0028B460(ScriptWork *base, T6_PrEnt *ctx) {
+void KeHaze_Con(ScriptWork *base, T6_PrEnt *ctx) {
     HazeOffsetWork *w = SLOT_WORK(HazeOffsetWork, base, ctx, 0);
 
     w->reset.valueAndVelocity = 0;

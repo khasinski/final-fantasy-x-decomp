@@ -139,7 +139,7 @@ u8 *func_01B05C48(F3aCtx_09044_5c48 *ctx, u8 *cmd)
                 idx = sub->selectedEntry;
                 ent = list->entries;
                 ent += idx;
-                data = func_002A7318(list, idx);
+                data = opus_hd_ptr_get(list, idx);
                 vert = data + *(u32 *)(data + 8) + (sub->selectedVertex << 4);
 
                 func_002A6EB8(ctx, sub->b18, 256.0f, sub->m30, sub->m90, ctx->b21E);

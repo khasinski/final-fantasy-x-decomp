@@ -82,7 +82,7 @@ extern S4PanelC D_00692678;
 extern S4PanelA D_00692690;
 extern S4PanelB D_006926A8;
 
-void func_00201B60(int a, int b, int c);
+void TOMkpShapeThreePartBar(int a, int b, int c);
 void TOMkpBaseMesFont(void *id, int x, int y, int z);
 void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba);
 void TODrawBoxXYWHC2FW(int a, int b, int c, int d, int e, int f, int g);
@@ -129,11 +129,11 @@ extern s8 D_0069066D;
 extern char D_00570F90[];
 extern char D_00570F98[];
 extern char D_00571028[];
-int func_001E35D8(int a, int b, float x, float y);
+int MsMenuLimitSetRequest(int a, int b, float x, float y);
 void SndPlayClick(u32 a);
 
 void TOSeqCtrl(int a);
-void func_0021D6C8(void);
+void TOBtlLoadTargetLists(void);
 void TOBtlCtrlStatusWin(void);
 void TOBtlCtrlEnemyLimit(void);
 void TOBtlCtrlLibraWindow(void);

@@ -182,7 +182,7 @@ static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rot
     }
 }
 
-void func_0026C6F8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
     applyScriptTransform(o, ctx, pppGetRotMatrixXYZ);
 }
@@ -255,7 +255,7 @@ void func_0026CAE8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     VU0_ABM_MUL_MATRIX(result, projection, local);
 }
 
-void func_0026CC38(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixLoop(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
     applyScriptTransform(o, ctx, pppGetRotMatrixXYZ);
 }

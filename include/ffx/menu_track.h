@@ -4,8 +4,8 @@
 void TOBtlStartLimitTimer(void);
 void TOBtlStopLimitTimer(void);
 void TOBtlStandbyLimitTimer(void);
-float func_0021AA78(void);
-float func_0021AA88(void);
+float TOBtlGetLimitTimerNowTime(void);
+float TOBtlGetLimitTimerStartTime(void);
 
 int func_002EEE88(const void *a, const void *b, int n);
 void *func_002EEFCC(void *dst, const void *source, int count);
@@ -29,7 +29,7 @@ extern char D_005710D0[];
 
 float NkzGetAuronLimitTime(int i);
 float NkzGetTidusLimitTime(int i);
-float func_00265FF8(int i);
+float NkzGetLuluLimitTime(int i);
 void NkzSetLuluLimitTbl(int kind);
 int func_00265F78(int i);
 int func_00265FB8(int i);
@@ -45,8 +45,8 @@ void TOBtlScanCommandWH(BattleMenuWindow *list);
 extern int D_00324304;
 extern int D_00324308;
 void func_001F3068(int x, int y, int icon);
-void func_001F3580(int digits, int value, int x, int y, int dim);
-void func_001FBFB8(int x, int y, int w, int h, int pages, int rows, int page);
+void TOMkpMesValueType(int digits, int value, int x, int y, int dim);
+void TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int page);
 int MsGetCommandMP(int owner, BattleActionData *ent);
 int TOCheckBtlCommandUse(int owner, int item);
 
@@ -96,9 +96,9 @@ typedef struct UiPrim {
 
 extern s32 D_00690288; /* screen offset x */
 extern s32 D_0069028C; /* screen offset y */
-void func_001FD0A0(UiPrim *p);
-void func_001FCF88(UiPrim *p);
-void func_001FD260(UiPrim *p);
+void TOSeqDrawRect(UiPrim *p);
+void TOMkpUiPrimLine(UiPrim *p);
+void TOMakePktSeqPrimLayout(UiPrim *p);
 struct R4Msg;
 void TOMakePktSeqPrimMes(struct R4Msg *m);
 void TOMakePktSeqPrimFunc(struct R4Msg *m);
@@ -129,38 +129,38 @@ s32 TOGetMessageWindowMode(void);
 /* task handlers installed by TOBtlSetCallback */
 int MsCheckLeftWindow(int id);
 void TOInitGilInput(int t);
-int func_00210898(BattleMenuWindow *window);
-int func_00210A38(BattleMenuWindow *window);
-int func_002114A0(BattleMenuWindow *window);
+int TOOpenBtlWinMain(BattleMenuWindow *window);
+int TODrawWaitBtlWinMain(BattleMenuWindow *window);
+int TOOpenBtlWinRight(BattleMenuWindow *window);
 int TOWaitBtlWinRight(BattleMenuWindow *window);
-int func_002114F8(BattleMenuWindow *window);
-int func_00211520(BattleMenuWindow *window);
-int func_00210D18(BattleMenuWindow *window);
+int TOCloseBtlWinRight(BattleMenuWindow *window);
+int TODrawWaitBtlWinRight(BattleMenuWindow *window);
+int TOOpenBtlWinLeft(BattleMenuWindow *window);
 int TOWaitBtlWinLeft(BattleMenuWindow *window);
-int func_00210D70(BattleMenuWindow *window);
-int func_00210D98(BattleMenuWindow *window);
-int func_00211C38(BattleMenuWindow *window);
+int TOCloseBtlWinLeft(BattleMenuWindow *window);
+int TODrawWaitBtlWinLeft(BattleMenuWindow *window);
+int TOOpenBtlWinSub(BattleMenuWindow *window);
 int TOWaitBtlWinStd(BattleMenuWindow *window);
-int func_00211C90(BattleMenuWindow *window);
-int func_00211CB8(BattleMenuWindow *window);
-int func_002124F8(BattleMenuWindow *window);
-int func_00212530(BattleMenuWindow *window);
-int func_00212550(BattleMenuWindow *window);
+int TOCloseBtlWinSub(BattleMenuWindow *window);
+int TODrawWaitBtlWinSub(BattleMenuWindow *window);
+int TOOpenBtlWinWeapon(BattleMenuWindow *window);
+int TOWaitBtlWinWeapon(BattleMenuWindow *window);
+int TOCloseBtlWinWeapon(BattleMenuWindow *window);
 int TODrawWaitBtlWinWeapon(BattleMenuWindow *window);
-int func_00212338(BattleMenuWindow *window);
-int func_00212370(BattleMenuWindow *window);
-int func_00212390(BattleMenuWindow *window);
+int TOOpenBtlWinSummon(BattleMenuWindow *window);
+int TOWaitBtlWinSummon(BattleMenuWindow *window);
+int TOCloseBtlWinSummon(BattleMenuWindow *window);
 int TODrawWaitBtlWinSummon(BattleMenuWindow *window);
 int TOInitBtlWinChange(BattleMenuWindow *window);
 int func_002142E8(BattleMenuWindow *window);
 int TOWaitBtlWinChange(BattleMenuWindow *window);
 int func_00214310(BattleMenuWindow *window);
-int func_00214320(BattleMenuWindow *window);
-int func_00212640(BattleMenuWindow *window);
+int TODrawWaitBtlWinChange(BattleMenuWindow *window);
+int TOOpenBtlWinPrepare(BattleMenuWindow *window);
 int TOWaitBtlWinPrepare(BattleMenuWindow *window);
-int func_00212698(BattleMenuWindow *window);
-int func_002126C0(BattleMenuWindow *window);
-int func_00212938(BattleMenuWindow *window);
+int TOCloseBtlWinPrepare(BattleMenuWindow *window);
+int TODrawWaitBtlWinPrepare(BattleMenuWindow *window);
+int TOOpenBtlWinInputGil(BattleMenuWindow *window);
 int TOWaitBtlWinInputGil(BattleMenuWindow *window);
 int TODrawWaitBtlWinInputGil(BattleMenuWindow *window);
 int TOOpenBtlLimitBreak(BattleMenuWindow *window);
@@ -169,7 +169,7 @@ int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 void func_00207F60(int text, int x, int y, u8 dim);
 void TOBtlAddCursorQueue(int a, s16 x, s16 y);
 
-void func_001F31A0(int c, int x, int y);
+void TOMkpButtonIcon(int c, int x, int y);
 
 /* GS image upload packet: GIF tag + BITBLTBUF/TRXPOS/TRXREG/TRXDIR (A+D), then the IMAGE tag */
 extern u64 D_0068F0D0[24];
@@ -191,7 +191,7 @@ extern char D_00570A68[];
 int TOMkpPlainDrawRegs(void); /* DEBT(TYPE): defined void in c_1F1408, hands back TOCtrlPkt()'s result by tail call */
 
 void MsGetChrTargetPos(int id, s32 *a, s32 *b); /* DEBT(TYPE): defined with a u8 id in c_1B6B40 */
-void func_001F23E8(void);
+void TOMkpSetEnvWindowSheet(void);
 void func_001FE7F8(int kind, int x, int y);
 
 void TOMkpSetEnvSubFont(void);
@@ -214,6 +214,6 @@ typedef struct UiFrame {
     u8 pad0C[8]; /* DEBT(PADDING): size taken from the stack frame of the users */
 } UiFrame;
 void TOMkpWindowPlain(int x, int y, int w, int h);
-void func_001F1D60(int x0, int y0, int x1, int y1);
+void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 #endif

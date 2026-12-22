@@ -11,7 +11,7 @@
 void Sg_MFIFOReset(void);
 void Ch_DrawMain(void);
 void Sg_DbReport(void);
-void func_002D0AD0(void);
+void op_gs1_transfer_flush(void);
 int sceGsExecLoadImage(void *packet, void *src);
 void sceVu0MulMatrix(void *a, const void *b, const void *c);
 
@@ -35,12 +35,12 @@ void func_2031678(int a);
 extern s32 D_003038E8;
 extern char D_00569B78[], D_00569B90[];
 void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 4th argument, some do not */
-void func_00138BF8(int v);
+void AtelSetEffectState(int v);
 typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by func_0010B978 */
 
 int SG_AddMotionGroup(int a, int b, int c, int d);
 void Cache_Entry_NotYet(int a, int b, int c);
-void func_00111AA0(void);
+void Cache_SweepBGAll(void);
 int Sg_GetFocus(int a);
 void _Sg_MemDump(void *heap);
 /* A payload starts immediately after this 16-byte header. The allocator
@@ -87,7 +87,7 @@ extern u8 *D_00580930;
 extern char D_00569D50[];
 typedef struct R0Blk32 { V128 a, b; } R0Blk32;
 
-typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* DEBT(NAME): record compared by func_00119F30 */
+typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* DEBT(NAME): record compared by Sg_SymCompare */
 
 void func_002E9C18(void);
 void Sg_MemSetup(void);
@@ -97,10 +97,10 @@ void Sg_MainLoop(void);
 /* the original caller passes a second argument that func_0011CB08 ignores */
 void func_0011CB08(R0Blk *block, s32 index);
 
-void func_001385F8(void);
-void func_001458A8(void);
+void AtelUpdateBindMaskUnion(void);
+void AtelRemoveTotal(void);
 void Pad_PortClose(int a, int b);
-void func_002D24F8(void);
+void TkTermThreads(void);
 void func_2064640(void);
 s32 scePadEnd(void);
 void func_00124D70(int a);

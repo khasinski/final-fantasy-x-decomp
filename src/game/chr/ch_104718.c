@@ -122,7 +122,7 @@ void SG_RelocateGroup(int top) /* DEBT(CAST): prototype in funcs.h/r0.h takes an
             p->objs = (RelObj *)((s32)p->objs + d);
             p->self = p;
             for (i = 0; i < p->count; i++) {
-                func_00104528(p->objs + i, d);
+                Ch_RelObjRelocate(p->objs + i, d);
             }
         }
     }
@@ -168,7 +168,7 @@ s32 SG_DisposeMotionGroup(int mode, int b, int c)
         SG_RemoveMotionGroup((s32)p);
         switch (mode) {
         default:
-            func_0011D590(p, 6);
+            user_free(p, 6);
             Ch_MemMoveSetTrigger();
             break;
         case 0:
@@ -233,7 +233,7 @@ void Ch_RegMotionSetup(void *a)
     }
 }
 
-void func_00104EA8(void)
+void Ch_RegMotionDispose(void)
 {
     SG_DisposeMotionGroup(2, 0, 0);
     Cache_Dispose(2, 0x903E7, 1);
@@ -265,12 +265,12 @@ void ChN_AddEventMgrp(int a, int b)
 
 void Ch_ReadEventMgrpAsync(int a)
 {
-    Ch_RomReadEventMGRP(func_0014A350(func_0013A238(), a), a);
+    Ch_RomReadEventMGRP(AtelEventGetMotionIndex(func_0013A238(), a), a);
 }
 
 int Ch_ReadEventMgrp(int a)
 {
-    return Ch_RomReadEventMGRPsync(func_0014A350(func_0013A238(), a));
+    return Ch_RomReadEventMGRPsync(AtelEventGetMotionIndex(func_0013A238(), a));
 }
 
 void Chr_LoadMotionGroup(int v)
@@ -428,7 +428,7 @@ void Ch_MotionCancel(Chr *c)
     Ch_SetSysMotion(c, c->fieldMode, 0);
 }
 
-void func_00105330(void)
+void Ch_MotionTablesClear(void)
 {
     int i;
     MotionNameCacheEntry *p;
@@ -843,7 +843,7 @@ int Ch_MotionIsEnd(Chr *chr)
     return ((chr->vm.b32 != 0) ? ~Ch_GetSeqFrame(chr) : chr->vm.h18) == 0;
 }
 
-s32 func_00105E48(Chr *chr)
+s32 Ch_MotionGetSequence(Chr *chr)
 {
     return chr->vm.sequence;
 }

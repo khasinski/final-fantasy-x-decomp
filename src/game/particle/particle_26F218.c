@@ -197,7 +197,7 @@ float func_0026FA88(float a, float b) {
     return a * b - a;
 }
 
-float func_0026FA98(u8 range) {
+float pppSRandFV_Draw(u8 range) {
     float a;
     float b;
 
@@ -220,9 +220,9 @@ void pppSRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     if (D_006A3BC4 == 0) {
         if (base->frameTime == 0) {
             v = SLOT_WORK(float, base, ctx, 0);
-            v[0] = func_0026FA98(k->range);
-            v[1] = func_0026FA98(k->range);
-            v[2] = func_0026FA98(k->range);
+            v[0] = pppSRandFV_Draw(k->range);
+            v[1] = pppSRandFV_Draw(k->range);
+            v[2] = pppSRandFV_Draw(k->range);
         } else if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
         } else {

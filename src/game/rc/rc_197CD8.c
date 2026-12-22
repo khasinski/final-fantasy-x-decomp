@@ -5,10 +5,10 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void func_00197CD8(struct W3Sub *sub) {
+void rcbgGuideBattleBegin(struct W3Sub *sub) {
     D_0065FD30 = sub->f6C;
 }
 
-void func_00197CE8(struct W3Sub *sub) {
+void rcbgGuideBattleEnd(struct W3Sub *sub) {
     sub->f6C = D_0065FD30;
 }

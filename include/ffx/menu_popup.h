@@ -53,7 +53,7 @@ void func_001FE7F8(int kind, int x, int y);
 
 void TOMoveEntry(int i, int x, int y, int v);
 void TOMoveWindowEntry(int i, int x, int y, int v);
-CmdRec *func_00201F50(int a, CmdRec *p);
+CmdRec *TOAddPktWindowEntryBar(int a, CmdRec *p);
 typedef struct MenuCharacterName {
     u8 text[0x20];
 } MenuCharacterName;
@@ -70,7 +70,7 @@ typedef struct U3Sel {
 extern U3Sel D_00690640;
 extern CmdRec *D_00693850;
 
-/* DEBT(TYPE): funcs.h gives these u8 id parameters; func_002195F8 passes the id unmasked (int prototype) */
+/* DEBT(TYPE): funcs.h gives these u8 id parameters; TOBtlElementLampFlags passes the id unmasked (int prototype) */
 #define U3_ID_CALL(f, id) (((u8 (*)(int))(f))(id))
 
 void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1);
@@ -87,7 +87,7 @@ void MenuSummon_DrawCommandRow(int a, int y, int i);
 extern s16 D_00693BD0[];
 struct Task;
 void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
-void func_0022D5E0(int a, int x, int y, int i, int b);
+void MenuSummon_DrawGrowItemRow(int a, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
 /* DEBT(TYPE): TkMn2DrawKickSyncPacket2 is void (c_225920.c); the list drawers call it through an int prototype */
@@ -124,7 +124,7 @@ void func_0020A7A8(int a);
 void TOSetExeWindowArea(int a);
 void TOSetExeMessageArea(int a);
 
-void func_001FA7D0(int x, int y, int w, int h);
+void TOMkpBtlWindowFrame(int x, int y, int w, int h);
 extern s16 D_0032435C;
 extern s16 D_0032435E;
 extern s16 D_00324364;
@@ -161,7 +161,7 @@ extern char D_00571378[];
 /* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
 #define TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)())
 
-int func_00242040(void);
+int TkMenuGetFrameCount(void);
 CmdRec *func_001FE578(CmdRec *p, int a, int b, int c);
 extern char D_00571CE0[];
 extern char D_00571CF0[];
@@ -177,25 +177,25 @@ extern s16 D_00693C40[];
 extern s16 D_00693C48[];
 int MsGetSameTarget(int a, int b, int c, int d);
 struct MenuSlot *TOGetWindowStructAdrs(s32 idx);
-struct MenuCmd *func_002043D0(s32 idx);
-struct MessageInput *func_002043E8(s32 idx);
+struct MenuCmd *_TOGetMessageStructAdrs(s32 idx);
+struct MessageInput *_TOGetSelectStructAdrs(s32 idx);
 
 /* DEBT(TYPE): funcs.h declares MsActTargetSearch void, MsSearchScriptTarget uses its result */
 typedef int (*U3D5590Fn)(int a, int b, int c, int d, int e, int f, int g, int *out);
 #define MsActTargetSearch_int ((U3D5590Fn)MsActTargetSearch)
 
-void func_00204168(int i);
+void TOInitMessage(int i);
 
 void BtlEnd_AddAP(int id, int pos, int c);
 extern char D_005713D0[];
 void func_00226E10(int p, int x, int id);
-void func_00226D00(int p, int x, int y, int id);
+void TkMn2DrawValueSR(int p, int x, int y, int id);
 extern s16 D_00326278[2];
 extern s16 D_00326280[2];
 
-void *func_001F6BD8(void *list, char *s, int x, int a, int b, int c, int d, int e, int f);
+void *TODrawFont3d80SmallGlyph(void *list, char *s, int x, int a, int b, int c, int d, int e, int f);
 
-void *func_00201AE0(void *list, int a, int x, int y, u32 c0, u32 c1);
+void *TOAddPktSheetCellPlateRGBA(void *list, int a, int x, int y, u32 c0, u32 c1);
 
 extern char D_00570088[];
 extern s16 D_003258B0[2];
@@ -220,7 +220,7 @@ void TOBtlInit(void);
 void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);
 void TOBtlDrawCursorQueue(void);
-void func_00226890(int id, int x, int y, int dim);
+void TkMn2DrawMenuItem(int id, int x, int y, int dim);
 void func_00215360(int unused);
 
 #endif /* FFX_U3_H */

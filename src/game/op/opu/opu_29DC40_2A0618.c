@@ -39,7 +39,7 @@ void opus_get_chr_pos(int id, float *out)
     }
 }
 
-void func_002A06D0(int id, float *out)
+void opus_get_chr_dirf(int id, float *out)
 {
     Chr *chr = owu_chr_hd[id];
 

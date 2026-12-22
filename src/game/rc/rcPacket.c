@@ -18,14 +18,14 @@ void rcPacketDataSetAdr(int *p, int v) {
     p[0] = v;
 }
 
-void func_0018FD00(void **p) {
+void rcPacketDataFree(void **p) {
     if (*p != 0) {
-        func_0018FC10(*p);
+        _rcFree(*p);
         *p = 0;
     }
 }
 
-void func_0018FD38(void **p, int size) {
+void rcPacketDataAlloc(void **p, int size) {
     *p = _rcAlloc(size, D_0056D5F0, 0x39);
 }
 
@@ -41,7 +41,7 @@ void rcPacketDataOpenAdr(R2Pkt *b, void *p) {
     b->cur = (R2Qw *)p + 1;
 }
 
-void func_0018FD98(R2Pkt *a, R2Pkt *b) {
+void rcPacketDataClose(R2Pkt *a, R2Pkt *b) {
     rcPacketDataCloseAdr(a);
     b->cur = a->cur;
 }

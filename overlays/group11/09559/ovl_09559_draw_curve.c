@@ -42,7 +42,7 @@ extern int func_002EC198(double, double);
             VU0_ABM_MUL_MATRIX(projected, projection, model);                                      \
             shape = curve->shape;                                                                  \
             draw.color = color;                                                                    \
-            func_002CD590(shape, &draw);                                                           \
+            op_shape_draw(shape, &draw);                                                           \
         }                                                                                          \
     }
 

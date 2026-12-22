@@ -40,16 +40,16 @@ void TkMenuCtrlHelp(Task *o)
     }
 }
 
-void func_00250DF8(void) {
-    func_00124F08();
+void TkMenuHelpDrawExt(void) {
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     func_001F0328(0, 0, 0x200, 0x1A0, 0x80000000, 0x80000000);
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
     D_0030E078();
-    func_00124F08();
-    func_0020EC88();
+    TkVU1SyncPath();
+    TODapsDraw();
 }
 
 void HddMenuEnter(void)
@@ -59,7 +59,7 @@ void HddMenuEnter(void)
     D_0030E070();
 }
 
-void func_00250EA8(Task *t, int v) {
+void TkMenuHelpSetParam(Task *t, int v) {
     D_0069BEF8 = v & 0xFFFF;
     D_0069BEF4 = v & 0xFFF;
     t->control.step = 0;

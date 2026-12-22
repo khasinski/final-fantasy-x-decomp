@@ -517,7 +517,7 @@ void Sg_IdChrMove(Chr *chr)
         __asm__("" : : "f"(x), "f"(y), "f"(pos[2]));
         chr->mapPosition[2] = pos[2];
     }
-    if (func_001160B0() != 0 && chr->flags.collision.b9 != 0) {
+    if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
         flag = 1;
         chr->u828.s.h82E = -1;
     }
@@ -547,7 +547,7 @@ void Sg_IdChrMove(Chr *chr)
             if (Sg_IdWalk(chr, pos, chr->u828.s.h82E) == 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            if (func_001160B0() != 0 && chr->flags.collision.b9 != 0) {
+            if (Sg_GetIgnoreID() != 0 && chr->flags.collision.b9 != 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             if (chr->u828.s.h82E != -1) {
@@ -765,7 +765,7 @@ void Sg_ChrMovePushApart(void)
     for (c = D_00300664; c != D_00300664 + D_00300668; c++) {
         if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
             if ((c->flags.raw & 0xC000) == 0x4000) {
-                func_0014B838(c, 2);
+                AtelEventSystemRequestByChar(c, 2);
             }
             c->flags.collision.b15 = c->flags.collision.b14;
         }

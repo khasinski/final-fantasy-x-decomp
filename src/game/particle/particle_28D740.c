@@ -11,7 +11,7 @@
 #include "ffx/particle_work_ext.h"
 #include "particle_trail.h"
 
-void func_0028D740(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeTkFadeCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 0);
 
     w->value = 0.0f;
@@ -19,7 +19,7 @@ void func_0028D740(ScriptWork *base, T6_PrEnt *ctx) {
     w->acceleration = 0.0f;
 }
 
-void func_0028D760(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
+void pppKeDMatDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
 {
     ParticleModelMatrix *dst = SLOT_WORK(ParticleModelMatrix, base, ctx, 1);
 
@@ -28,7 +28,7 @@ void func_0028D760(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
 }
 
-void func_0028D7D0(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
+void pppKeDMatFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
     ParticleModelMatrix *dst = SLOT_WORK(ParticleModelMatrix, base, ctx, 1);
@@ -116,7 +116,7 @@ void pppKeDMatPhtFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     } \
 }
 
-void func_0028DB58(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
+void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     OmdH *mdl;
@@ -166,7 +166,7 @@ void func_0028DB58(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0028DD08(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
+void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     s16 *colSrc;
@@ -200,14 +200,14 @@ void func_0028DD08(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0028DEB8(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlTs2Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleUvMotion *w = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
 
     PARTICLE_RESET_UV(w);
 }
 
-void func_0028DEE8(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *ctx)
+void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     ParticleUvMotion *work = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
@@ -588,13 +588,13 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.uv.packed = 0;
     draw.x40 = 0;
     if (param->options.flags & 4) {
-        func_002CBCC0(mdl, &draw, 0, 0xFFFFFFFFU);
+        op_md_draw_const_z(mdl, &draw, 0, 0xFFFFFFFFU);
     } else {
         D_006A3BCC = op1_md_draw(mdl, &draw);
     }
 }
 
-void func_0028E938(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
+void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
 {
     OpMdDrawReq draw;
     float mat[16];
@@ -642,7 +642,7 @@ void func_0028E938(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_0028EB80(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlTs3Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleUvMotion *w = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
 
@@ -704,7 +704,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
 
 #undef PARTICLE_MODEL_FLAGS
 
-void func_0028EEC8(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
+void pppKeMdlTfd3Draw(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
 {
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
     s32 id;
@@ -747,7 +747,7 @@ void func_0028EEC8(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
     }
 }
 
-void func_0028F0D8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeMdlTfd3Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
 
     w->value = 0.0f;
@@ -755,7 +755,7 @@ void func_0028F0D8(ScriptWork *base, T6_PrEnt *ctx) {
     w->acceleration = 0.0f;
 }
 
-void func_0028F0F8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
+void pppKeMdlTfdUv3Draw(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
 {
     ParticleFadeUvWork *w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
     s32 id;
@@ -822,7 +822,7 @@ void func_0028F0F8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
     }
 }
 
-void func_0028F3A8(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeMdlTfdUv3Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleFadeUvWork *w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
 
@@ -830,7 +830,7 @@ void func_0028F3A8(ScriptWork *base, T6_PrEnt *ctx)
         w->uv.u = w->uv.vu = w->uv.au = w->uv.v = w->uv.vv = w->uv.av = 0.0f;
 }
 
-void func_0028F3E8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawShapeXCon(ScriptWork *base, T6_PrEnt *ctx) {
     Wkh0h2 *w = SLOT_WORK(Wkh0h2, base, ctx, 0);
 
     w->h2 = 0;
@@ -871,7 +871,7 @@ typedef struct P28Arg2 {
 } P28Arg2;
 
 
-void func_0028F408(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
+void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
 {
     ShapeDrawWork shapeWork;
     P28Node *node;
@@ -924,7 +924,7 @@ void func_0028F408(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                     key = &hdr->frames[w->frame];
                     ofs = key->offset;
                     shapeWork.draw.packet = D_006A3BCC;
-                    D_006A3BCC = func_002CD590(shapePacketAt(hdr, ofs), &shapeWork.draw);
+                    D_006A3BCC = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
                     if (D_006A3BC4 == 0) {
                         w->time += *(u16 *)(p + 8);
                         if (w->time >= key->duration) {
@@ -952,14 +952,14 @@ void func_0028F408(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
     }
 }
 
-void func_0028F650(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
+void pppKeShpTailX(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 {
     particleTrailRecord(base, ctx);
 }
 
 /* Draws the shape n times along the ring of recorded positions, stepping a fixed distance back along the path for
  * each copy while the colour and the scale fade linearly, then advances the shape animation. */
-void func_0028F730(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
+void pppKeShpTailXDraw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
 {
     enum { extended = 1 };
 #define TRAIL_GRADIENT 0
@@ -968,7 +968,7 @@ void func_0028F730(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
 }
 
 
-void func_0028FDB0(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeShpTailXCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     particleTrailReset(base, ctx);
 }

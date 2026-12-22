@@ -39,7 +39,7 @@ typedef struct V2Cmd {
 
 typedef struct V2Quad { int w0, w4, w8, wC; } V2Quad;
 
-/* request block built on the stack by func_00178790 and sent with func_00178648. DEBT(NAME): guess */
+/* request block built on the stack by yiSendTexFlush and sent with yiSendGifDma. DEBT(NAME): guess */
 typedef struct V2SndReq {
     int w00;
     int w04;
@@ -58,7 +58,7 @@ typedef struct V2Obj7C { /* DEBT(NAME): scripted sequence object stepped by func
     int state;   /* 0x18: selects the step function */
     int time;    /* 0x1C: frames in the current state */
     int active;  /* 0x20 */
-    int done;    /* 0x24: set by func_0019B878 */
+    int done;    /* 0x24: set by rcbgFPm173End */
 } V2Obj7C;
 
 /* ======== 0x1921xx ======== */
@@ -92,7 +92,7 @@ extern float D_00313950[16];
 
 /* ======== 0x19D8xx ======== */
 int rcdtParseIsEmpty(W3Reader *r);
-void *func_0017DC08(int size);
+void *yiMallocD(int size);
 
 /* ======== 0x1807xx: host file access ======== */
 extern char D_0056CD10[] __attribute__((aligned(8))); /* "host0:" */
@@ -200,7 +200,7 @@ typedef struct V2Save17A {
     u8 v20[0x10];
     u8 v30[0x10];
 } V2Save17A;
-void func_0017AB10(void *dst, void *src);
+void yiCopyVec4(void *dst, void *src);
 
 int func_002F2110(int c); /* toupper */
 int func_002F2130(int c); /* tolower */
@@ -240,7 +240,7 @@ void MsWeaponNameFree(void);
 void MsMemCheckFree(void);
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_func_0017AB10_INT ((int (*)(void *, void *))func_0017AB10)
+#define CALL_yiCopyVec4_INT ((int (*)(void *, void *))yiCopyVec4)
 
 /* DEBT(NAME): paired state/save layouts inferred from yiObjLoad and func_0017AE98. */
 typedef struct V2State17AE {

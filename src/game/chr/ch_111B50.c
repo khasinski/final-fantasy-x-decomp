@@ -181,7 +181,7 @@ void SG_ApplyRawClip(Chr *chr, s16 *arg1, s32 arg2, s32 arg3)
     }
 }
 
-void func_00112100(Chr *chr, int mode)
+void SG_StepChannels(Chr *chr, int mode)
 {
     ChrUpdateLink *link = chr->p758;
     s32 i;
@@ -231,7 +231,7 @@ void SG_RewindChannels(Chr *chr)
             link = link->next;
         } while (link != 0);
     }
-    func_00112100(chr, 1);
+    SG_StepChannels(chr, 1);
     link = chr->p758;
     if (link != 0)
     {
@@ -340,7 +340,7 @@ void Ch_MotionSetupFcurve(Chr *chr, void *arg)
         bits_left--;
     }
     chr->p758 = head;
-    func_00112100(chr, 1);
+    SG_StepChannels(chr, 1);
     p = chr->p758;
     while (p != 0) {
         p->previous18 = p->flags16;
@@ -479,7 +479,7 @@ void Ch_MotionApply(Chr *chr)
         diff = frame - 1;
     }
     if (chr->w7E8 < frame) {
-        func_00112100(chr, diff);
+        SG_StepChannels(chr, diff);
         chr->w7E8 += diff;
     }
     f74C &= 0xFF;
@@ -617,7 +617,7 @@ s8 func_00112EE8(void)
     return Sg_GetKeepFps();
 }
 
-void func_00112F08(int a)
+void Ch_SysSetKeepSpeed(int a)
 {
     Sg_SetKeepFps(a);
 }
@@ -648,7 +648,7 @@ s32 Ch_MotionGetHalf(void)
 s32 Ch_SeqFrame(Chr *chr);
 typedef struct { u64 a, b; } BoneQ16;
 
-void func_00112F78(Chr *chr, s32 apply)
+void Ch_Anim(Chr *chr, s32 apply)
 {
     s32 step;
     ChrSlot *src;

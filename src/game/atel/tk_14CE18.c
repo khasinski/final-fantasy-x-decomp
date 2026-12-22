@@ -19,7 +19,7 @@ AtelRumbleSlot *TkGetVibratePad(int i)
     return RUMBLE_SLOT(i);
 }
 
-void func_0014CE48(AtelRumbleChannel *r)
+void Vibrate_ResetStream(AtelRumbleChannel *r)
 {
     r->next = 0;
     r->elapsed = 0;
@@ -36,7 +36,7 @@ void Vibrate_ResetPad(AtelRumbleSlot *e)
     e->mode = 0;
     e->starts = 0;
     for (i = 0; i < 2; i++) {
-        func_0014CE48(&e->channels[i]);
+        Vibrate_ResetStream(&e->channels[i]);
     }
 }
 
@@ -45,7 +45,7 @@ int TkGetVibrateOn(int i)
     return TkGetVibratePad(i)->mode;
 }
 
-void func_0014CED0(int bit, int on)
+void TkSetVibrateMaskBit(int bit, int on)
 {
     if (bit < 0) {
         if (on) {
@@ -67,7 +67,7 @@ void Vibrate_ResetAll(void)
     for (i = 0; i < 8; i++) {
         Vibrate_ResetPad(TkGetVibratePad(i));
     }
-    func_0014CED0(-1, 1);
+    TkSetVibrateMaskBit(-1, 1);
     TkSetVibrateOff(0);
 }
 
@@ -119,7 +119,7 @@ void Vibrate_HoldStream(AtelRumbleChannel *r)
     r->duration = RUMBLE_RAMP_END;
 }
 
-void func_0014D048(AtelRumbleChannel *r, AtelRumbleKey *p)
+void Vibrate_StartStream(AtelRumbleChannel *r, AtelRumbleKey *p)
 {
     r->elapsed = 0;
     r->duration = (p->duration + 1) << 1;
@@ -132,7 +132,7 @@ void func_0014D048(AtelRumbleChannel *r, AtelRumbleKey *p)
 void Vibrate_SetStream(AtelRumbleChannel *r, AtelRumbleKey *p)
 {
     if (p) {
-        func_0014D048(r, p);
+        Vibrate_StartStream(r, p);
     } else {
         r->next = 0;
         r->elapsed = 0;
@@ -185,7 +185,7 @@ int Vibrate_StepLevel(AtelRumbleSlot *e, AtelRumbleChannel *r, int duration)
             switch (e->mode) {
             case RUMBLE_SEQUENCE:
                 if (r->next) {
-                    func_0014D048(r, r->next);
+                    Vibrate_StartStream(r, r->next);
                 }
                 break;
             case RUMBLE_RAMP:
@@ -281,7 +281,7 @@ void TkStopVibrate(int v)
 
     e->mode = 0;
     for (i = 0; i < 2; i++) {
-        func_0014CE48(&e->channels[i]);
+        Vibrate_ResetStream(&e->channels[i]);
     }
 }
 

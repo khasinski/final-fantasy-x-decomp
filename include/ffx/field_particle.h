@@ -15,7 +15,7 @@ typedef struct S2Load {
 
 extern u32 yiImage_printusemem(u32 a, int b);
 
-float func_0013B7B8(int id);
+float AtelGetRotYawFromID(int id);
 
 extern char D_0056DFC8[], D_0056DFD0[], D_0056DFD8[], D_0056DFE0[], D_0056DFE8[], D_0056DFF0[], D_0056DFF8[];
 
@@ -76,11 +76,11 @@ extern void rcefGetChrPosY0(int a, int b, float *c);
 
 extern float MsPointLen2D(float *a, float *b);
 extern void MsAtelRegistInit(void);extern char D_0056CDC8[], D_0056D820[];
-extern int func_001808E8(int h);
-extern int func_00180818(int h, char *buf, int size);
+extern int Yi_FileGetSize(int h);
+extern int Yi_ReadFileChunked(int h, char *buf, int size);
 void rcbgSceneChkLayer(W3Pool *t);
 void rcbgSceneChkSortLayer(W3Pool *t);
-extern void func_0018F5E8(char *fmt, ...);extern void rcbgPreDummyInit(void);
+extern void rcPrint(char *fmt, ...);extern void rcbgPreDummyInit(void);
 extern void rcbgFpSaveSub(void);
 extern void rcbgPreAddFp(int a);
 extern int MsBattleGetNum(void);
@@ -101,8 +101,8 @@ extern void rcefParProc(void *b);
 extern void rcefAnimeProc(void *b);
 void rcefParInit(RcefPar *o);
 void rcefAnimeInit(RcefAnimation *o);
-void func_001A19F0(RcefDrawObj *o);
-void func_001A1A68(RcefDrawObj *o);
+void rcefModelInit(RcefDrawObj *o);
+void rcefObjDraw(RcefDrawObj *o);
 extern void func_001A1A00(void *b);
 extern void func_001A14C8(void *b);
 extern void func_001A1778(void *b);
@@ -195,7 +195,7 @@ typedef struct S2Vt {
     float mat100[16];
 } S2Vt;
 extern void rcbgModelDelete(void *p);
-void func_001950B0(S2Vt *o, RcModelDesc *desc);
+void rcbgModelCreate(S2Vt *o, RcModelDesc *desc);
 void rcbgModelSetAlpha(S2Vt *model, s32 alpha);
 void func_00195750(S2Vt *model);
 RcModelPartHdr *rcbgModelGetPrimHeader(S2Vt *model, int n);
@@ -223,13 +223,13 @@ extern void rcbgFPm565Init(struct R2Vt2 *p);
 extern void func_0019ACF8(void *p);
 extern void func_0019B3F8(void *p);
 extern void func_0019B8C8(void *p);
-extern void func_0019E128(void *p);
+extern void rcdtRsd2Delete(void *p);
 extern int MsBtlGetPos(int mode, BtlChr *chr, int a2, int type, int idx, float *out);
 extern float MsNearRag(float a, float b);
 #define S2_MsGetMon(i) MsGetMon(i)
 extern char D_0056E370[], D_0056E378[];
 extern void MsBtlChrGetMem(void);
-extern void func_001B51A0(int id, int a);
+extern void MsHideArm(int id, int a);
 extern s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v);
 extern int MsAtelSetHandlerByte(int a, int b, int c, int v);
 extern int MsAtelRegist(int a, const void *name, ScrBlobQ *script);
@@ -238,7 +238,7 @@ extern u8 *AtelGetBattleIdAdrs(int id);
 extern int MsBindCamera(Actor *a, int kind, int i);
 extern void MsAtelSetUp(int a);
 extern void MsAtelActorWorkInit(int a, int b, int c);
-extern int func_001B4350(int id, BtlChr *c, int flags);
+extern int MsChrDispose(int id, BtlChr *c, int flags);
 extern int Ch_DataReadSync(int h);
 extern int MsCDreadWeapon(int id, BtlChr *c, int mode);
 extern void MsBtlReadPlayerProcess(int id, int v);

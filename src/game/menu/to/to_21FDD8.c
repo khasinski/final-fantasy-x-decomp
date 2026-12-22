@@ -33,7 +33,7 @@ int TOMenuOpen(int a)
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
     D_00693088 = a;
-    func_0020CA38();
+    TOTransTextureMenu();
     TOSeqBuffFlashScene(1);
     TkMenuStart(a);
     TOMenuClearControlPadBuff();
@@ -65,7 +65,7 @@ void TOInitMenuGraph(void) {
     *out = Sg_GetDBuffDC(&D_00693030);
 }
 
-void func_0021FF88(void)
+void TOSwapMenuDrawBuff(void)
 {
     func_002DA610(0, 0);
     TkSyncV(0);
@@ -210,17 +210,17 @@ u16 TOMenuGetControlPadRep(void)
     return D_003238D0.h26;
 }
 
-u16 func_00220408(void)
+u16 TOMenuGetSimpleControlPad(void)
 {
     return D_003238E2;
 }
 
-u16 func_00220418(void)
+u16 TOMenuGetSimpleControlPadTrg(void)
 {
     return D_003238E4;
 }
 
-u16 func_00220428(void)
+u16 TOMenuGetSimpleControlPadRep(void)
 {
     return D_003238E6;
 }
@@ -230,12 +230,12 @@ u16 TOMenuGetControlPad2(void)
     return D_003238E8;
 }
 
-u16 func_00220448(void)
+u16 TOMenuGetControlPadTrg2(void)
 {
     return D_003238EA;
 }
 
-u16 func_00220458(void)
+u16 TOMenuGetControlPadRep2(void)
 {
     return D_003238EC;
 }
@@ -252,7 +252,7 @@ void func_002204E0(void)
 {
     char buf[0x230]; /* DEBT(PADDING): unused local keeps the original frame size */
 
-    func_001F2F68();
+    TOMkpSetEnvScreenScissor();
 }
 
 void TOGetMainMenuDataP(void)

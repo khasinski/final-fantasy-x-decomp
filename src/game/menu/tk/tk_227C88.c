@@ -11,14 +11,14 @@
 
 extern void _tk_TOSeqGetPoint(int, const char *, s32 *, s32 *) __asm__("TOSeqGetPoint");
 
-void func_00227C88(int p, int x, int y)
+void TkMn2DrawGillPlate(int p, int x, int y)
 {
     s32 v[2];
 
     _tk_TOSeqGetPoint(1, D_005713D0, &v[0], &v[1]);
     func_00226E10(p + 0x60, x, 0xD5);
     func_00226E10(p + 0x60 + v[0], x, 0xD6);
-    func_00226D00(p + D_00326278[0] - D_00326280[0] + 0x60, x + D_00326278[1] - D_00326280[1], y, 0x25);
+    TkMn2DrawValueSR(p + D_00326278[0] - D_00326280[0] + 0x60, x + D_00326278[1] - D_00326280[1], y, 0x25);
 }
 
 void TkMsSetSaveParam(int idx) {
@@ -38,7 +38,7 @@ void TkMsSetSaveParam(int idx) {
 
 void TkMsSetSaveParamAll(void) { MsSetSaveParamAll(); }
 
-void func_00227DE8(void)
+void SetSummonGrowMax(void)
 {
     BattleUpgrade *p;
     s32 n;
@@ -69,7 +69,7 @@ BattleUpgrade *TkMn2GetSummonGrow(void) {
 
 int TkMn2GetSummonGrowMax(void)
 {
-    func_00227DE8();
+    SetSummonGrowMax();
     return D_003257E0;
 }
 
@@ -201,9 +201,9 @@ void *TkMn2GetExcelData(int id, ExcelTable *table) {
     return MsGetExcelData(id, table, &text);
 }
 
-extern void _tk_func_00226890(int, int, int, int) __asm__("func_00226890"); /* DEBT(TYPE): funcs.h declares int */
+extern void _tk_TkMn2DrawMenuItem(int, int, int, int) __asm__("TkMn2DrawMenuItem"); /* DEBT(TYPE): funcs.h declares int */
 
-void func_00228240(int x, int y, int item, int count, int max_count, int unit_price, int gil)
+void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int unit_price, int gil)
 {
     FlagRec plate;
     s32 pt0;
@@ -217,29 +217,29 @@ void func_00228240(int x, int y, int item, int count, int max_count, int unit_pr
     plate = D_003261E8;
     plate.rect[0] = x;
     plate.rect[1] = y;
-    func_00226FE0(&plate);
+    TkMn2DrawCommonWindow(&plate);
 
     plate = D_00326200;
     plate.rect[0] = D_00326200.rect[0] + x - D_003261E8.rect[0];
     plate.rect[1] = D_00326200.rect[1] + y - D_003261E8.rect[1];
-    func_00226FE0(&plate);
+    TkMn2DrawCommonWindow(&plate);
 
     plate = D_00326218;
     plate.rect[0] = D_00326218.rect[0] + x - D_003261E8.rect[0];
     plate.rect[1] = D_00326218.rect[1] + y - D_003261E8.rect[1];
-    func_00226FE0(&plate);
+    TkMn2DrawCommonWindow(&plate);
 
     px = x + D_00326218.rect[0] - D_003261E8.rect[0] + D_003261C0[0];
     py = y + D_00326218.rect[1] - D_003261E8.rect[1] + D_003261C0[1];
     func_00226D88(px, py, 8);
     func_00226E10(px + D_00325878[0] + 0x58, py + D_00325878[1], 0xD7);
-    _tk_func_00226890(item, px, py, 0);
+    _tk_TkMn2DrawMenuItem(item, px, py, 0);
 
     px = x + D_00326218.rect[0] - D_003261E8.rect[0] + D_00326230[0];
     py = y + D_00326218.rect[1] - D_003261E8.rect[1] + D_00326230[1];
     func_00226E10(px + 0x10, py, 0xFF);
-    func_00226C78(px + D_00326258[0], py + D_00326258[1], count, 0);
-    func_00226C78(px + D_00326260[0], py + D_00326260[1], max_count, 0);
+    TkMn2DrawValueMR(px + D_00326258[0], py + D_00326258[1], count, 0);
+    TkMn2DrawValueMR(px + D_00326260[0], py + D_00326260[1], max_count, 0);
 
     px = x + D_00326240[0] - D_003261E8.rect[0];
     py = y + D_00326240[1] - D_003261E8.rect[1];
@@ -250,14 +250,14 @@ void func_00228240(int x, int y, int item, int count, int max_count, int unit_pr
     func_00226E10(px + D_00326250[0] + 0x60, py + D_00326250[1], 0xD5);
     func_00226E10(px + D_00326250[0] + 0x60 + pt0, py + D_00326250[1], 0xD6);
 
-    func_00226D00(
+    TkMn2DrawValueSR(
         x + D_00326240[0] - D_003261E8.rect[0] + D_00326248[0] + D_00326268[0],
         y + D_00326240[1] - D_003261E8.rect[1] + D_00326248[1] + D_00326268[1],
         unit_price < 0 ? -unit_price : unit_price,
         0x25);
 
     rem = gil - unit_price;
-    func_00226D00(
+    TkMn2DrawValueSR(
         x + D_00326240[0] - D_003261E8.rect[0] + D_00326250[0] + D_00326270[0],
         y + D_00326240[1] - D_003261E8.rect[1] + D_00326250[1] + D_00326270[1],
         rem > 999999999 ? 999999999 : rem,
@@ -276,12 +276,12 @@ void TkMn2WeaponBuySellWindow(int x, int y, int item, int price, int gil)
     plate = D_00326118;
     plate.rect[0] = x;
     plate.rect[1] = y;
-    func_00226FE0(&plate);
+    TkMn2DrawCommonWindow(&plate);
 
     plate = D_00326130;
     plate.rect[0] = D_00326130.rect[0] + x - D_00326118.rect[0];
     plate.rect[1] = D_00326130.rect[1] + y - D_00326118.rect[1];
-    func_00226FE0(&plate);
+    TkMn2DrawCommonWindow(&plate);
 
     px = x + D_00326130.rect[0] - D_00326118.rect[0] + D_00326100[0];
     py = y + D_00326130.rect[1] - D_00326118.rect[1] + D_00326100[1];
@@ -298,14 +298,14 @@ void TkMn2WeaponBuySellWindow(int x, int y, int item, int price, int gil)
     func_00226E10(px + D_003260D8[0] + 0x60, py + D_003260D8[1], 0xD5);
     func_00226E10(px + D_003260D8[0] + 0x60 + pt0, py + D_003260D8[1], 0xD6);
 
-    func_00226D00(
+    TkMn2DrawValueSR(
         x + D_003260E8[0] - D_00326118.rect[0] + D_00326248[0] + D_003260F0[0],
         y + D_003260E8[1] - D_00326118.rect[1] + D_00326248[1] + D_003260F0[1],
         price < 0 ? -price : price,
         0x25);
 
     rem = gil - price;
-    func_00226D00(
+    TkMn2DrawValueSR(
         x + D_003260E8[0] - D_00326118.rect[0] + D_00326250[0] + D_003260F8[0],
         y + D_003260E8[1] - D_00326118.rect[1] + D_00326250[1] + D_003260F8[1],
         rem > 999999999 ? 999999999 : rem,

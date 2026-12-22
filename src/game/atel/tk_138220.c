@@ -13,7 +13,7 @@ int func_00138240(void) {
     return func_001BD360();
 }
 
-void func_00138260(void) {
+void TkInitMessageSpeed(void) {
     int i;
 
     for (i = 1; i >= 0; i--) {

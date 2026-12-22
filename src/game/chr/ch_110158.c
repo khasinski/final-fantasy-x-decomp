@@ -6,12 +6,12 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-float func_00110158(Chr *chr)
+float Ch_GetGrav(Chr *chr)
 {
     return chr->f510;
 }
 
-void func_00110160(Chr *chr, float v)
+void Ch_AddGrav(Chr *chr, float v)
 {
     chr->f510 += v;
 }
@@ -77,7 +77,7 @@ void Ch_AddY(Chr *chr, float v)
     chr->position.value.y += v;
 }
 
-void func_00110270(Chr *chr, float v)
+void Ch_SetVelY(Chr *chr, float v)
 {
     chr->displacement[1] = v * 0.05f;
 }
@@ -176,7 +176,7 @@ void Ch_SetShadeCol(Chr *chr, float x, float y, float z, s32 frames)
     Chr_FadeSet(&chr->tweens[CHR_TWEEN_SHADE_B], z, frames);
 }
 
-void func_00110530(Chr *chr, float x, float y, float z)
+void Ch_SetShadeColEffect(Chr *chr, float x, float y, float z)
 {
     chr->fC0 = x;
     chr->fC4 = y;
@@ -226,7 +226,7 @@ void Ch_EnMapID(Chr *chr, int v)
     }
 }
 
-void func_001105D8(Chr *chr, s32 v)
+void Ch_EnGravity(Chr *chr, s32 v)
 {
 }
 
@@ -261,9 +261,9 @@ void Ch_DisableID(Chr *chr, s32 v)
     Ch_EnMapID(chr, ~v & 1);
 }
 
-void func_00110688(Chr *chr, s32 v)
+void Ch_DisableGravity(Chr *chr, s32 v)
 {
-    func_001105D8(chr, ~v & 1);
+    Ch_EnGravity(chr, ~v & 1);
 }
 
 void Ch_DisableBodyHit(Chr *chr, s32 v)

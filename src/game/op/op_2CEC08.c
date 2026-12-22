@@ -25,7 +25,7 @@ extern s32 D_004F3FD0;
 extern s32 D_004F4010;
 void sceVu0ApplyMatrix(void *, void *, void *);
 void sceVu0MulMatrix(void *, const void *, const void *);
-void func_002B52C0(void *, void *, void *);
+void op_rot_m(void *, void *, void *);
 
 
 typedef struct {
@@ -40,7 +40,7 @@ typedef struct {
     u32 tblOff;
 } OpResHdr;
 
-void func_002CEC08(void *a0, void *a1, void *a2) {
+void op_shape_draw_at(void *a0, void *a1, void *a2) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
@@ -50,10 +50,10 @@ void func_002CEC08(void *a0, void *a1, void *a2) {
     sceVu0MulMatrix(q, &D_004F4010, q);
     ctx->secondMatrix = 0;
     ctx->matrix = q;
-    func_002CD590(a0, ctx);
+    op_shape_draw(a0, ctx);
 }
 
-void func_002CEC98(void *a0, void *a1, void *a2) {
+void op_shape_draw_at_dual(void *a0, void *a1, void *a2) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
@@ -63,25 +63,25 @@ void func_002CEC98(void *a0, void *a1, void *a2) {
     sceVu0MulMatrix(q, &D_004F4010, q);
     ctx->matrix = q;
     ctx->secondMatrix = q;
-    func_002CEFE8(a0, ctx);
+    op_shape_draw_dual(a0, ctx);
 }
 
-void func_002CED28(void *a0, void *a1, void *a2, void *a3) {
+void op_shape_draw_at_rot_dual(void *a0, void *a1, void *a2, void *a3) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
 
     UNIT_MAT(q);
-    func_002B52C0(q, q, a3);
+    op_rot_m(q, q, a3);
     pos->w = 0x3F800000;
     sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
     sceVu0MulMatrix(q, &D_004F4010, q);
     ctx->matrix = q;
     ctx->secondMatrix = q;
-    func_002CEFE8(a0, ctx);
+    op_shape_draw_dual(a0, ctx);
 }
 
-void func_002CEDD8(ShapeAnimation *table, s64 value, int first, int last) {
+void op_shape_tex0_set_range(ShapeAnimation *table, s64 value, int first, int last) {
     int count = table->packetCount;
     ShapeFrame *start = table->frames;
     ShapeFrame *entry;
@@ -104,11 +104,11 @@ void func_002CEDD8(ShapeAnimation *table, s64 value, int first, int last) {
 }
 
 
-void func_002CEE60(ShapeAnimation *a, s32 b) {
-    func_002CEDD8(a, b, 0, 0x4000);
+void op_shape_tex0_set_all(ShapeAnimation *a, s32 b) {
+    op_shape_tex0_set_range(a, b, 0, 0x4000);
 }
 
-void func_002CEE70(ShapeAnimation *table, s32 x, s32 y, s32 first, s32 last)
+void op_shape_tex0_set_uv_range(ShapeAnimation *table, s32 x, s32 y, s32 first, s32 last)
 {
     u32 start = (u16)first;
     register int offset __asm__("$9"); /* DEBT(REG): offset in $9 holds the texture-table entry's packet address. */
@@ -139,18 +139,18 @@ void func_002CEE70(ShapeAnimation *table, s32 x, s32 y, s32 first, s32 last)
     low |= mask;
     __asm__(""); /* DEBT(ORDER): Keep low live here before the update of value. */
     value |= low;
-    func_002CEDD8(table, value, start, stop);
+    op_shape_tex0_set_range(table, value, start, stop);
 }
 
-void func_002CEEC0(ShapeAnimation *a, u16 b, u16 c) {
-    func_002CEE70(a, b, c, 0, 0x4000);
+void op_shape_tex0_set_uv(ShapeAnimation *a, u16 b, u16 c) {
+    op_shape_tex0_set_uv_range(a, b, c, 0, 0x4000);
 }
 
-void func_002CEED8(ShapeAnimation *a, s32 b) {
-    func_002CEE60(a, b);
+void op_shape_tex0_set(ShapeAnimation *a, s32 b) {
+    op_shape_tex0_set_all(a, b);
 }
 
-void func_002CEEE0(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
+void op_shape_tex0_remap(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     ShapeAnimation *table = arg0;
     ShapeFrame *entry;
     s32 count;
@@ -175,14 +175,14 @@ void func_002CEEE0(void *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     }
 }
 
-int func_002CEF70(OpShapePacket *packet)
+int op_shape_packet_size(OpShapePacket *packet)
 {
     int multiplier = 7;
     if (packet->flags & 8) multiplier = 14;
     return (multiplier * packet->count + 7) * 16;
 }
 
-void *func_002CEF98(u8 *resource, int index) {
+void *op_shape_entry_link(u8 *resource, int index) {
     OpResHdr *hdr = (OpResHdr *)resource;
     u32 entryAddress;
     s32 value;
@@ -206,6 +206,6 @@ void *func_002CEF98(u8 *resource, int index) {
     return (void *)(value + (s32)resource);
 }
 
-void func_002CEFE8(void *data, void *draw) {
-    func_002CD590(data, draw);
+void op_shape_draw_dual(void *data, void *draw) {
+    op_shape_draw(data, draw);
 }

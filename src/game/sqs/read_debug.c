@@ -137,7 +137,7 @@ int func_00254EB8(int i, int a)
 
 /* libmscd / sce file I/O */
 int CDfileSize_CD(int i);
-int func_00165D90(int type, int id);
+int Cd_GetHddInstallSize(int type, int id);
 extern int sceOpen(const char *, int, ...);
 extern int sceRead(int, void *, int);
 void *func_0011D420(s32 size, s32 align, u8 *name, s32 line);
@@ -145,7 +145,7 @@ extern s32 D_0078E4BC;
 
 s32 CDfileSize_PC(s32 id) {
     SysVt *cd = GetCD();
-    s32 size = func_00165D90(D_0078E4BC, id);
+    s32 size = Cd_GetHddInstallSize(D_0078E4BC, id);
     s32 idx;
     s32 name;
     s32 fd;
@@ -178,7 +178,7 @@ int func_00254FD0(int a)
     return cd_file_sector(D_0078E4B8 + a);
 }
 
-void func_00254FF8(int fd, const char *name)
+void HddRead_Check(int fd, const char *name)
 {
     if (fd < 0) {
         movie_err(D_00573860, D_00573850, 0x14D);
@@ -191,7 +191,7 @@ s32 pc_ReadWholeFile(const char *name, s32 *size_out) {
     s32 size;
     s32 buf;
 
-    func_00254FF8(fd, name);
+    HddRead_Check(fd, name);
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     buf = (s32)user_malloc((size + 3) / 4 * 4, 0xA, D_00573850, 0x165);
@@ -210,7 +210,7 @@ void *func_00255100(const char *name, s32 *size_out) {
     s32 size;
     void *buf;
 
-    func_00254FF8(fd, name);
+    HddRead_Check(fd, name);
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     if (FFXIsPC() == 1 && ffx_debugmode == 0) {
@@ -247,7 +247,7 @@ extern void cd_channel_clear(int);
 extern PcFileEntry *hdd_install_find(int, int);
 extern int Sa_CdRead_task(int, int, void *, void *, int);
 
-void func_00255238(void)
+void sa_HddExFileRead(void)
 {
     u8 read_mode[0x10];
     int status;
@@ -384,7 +384,7 @@ void func_00255238(void)
                     char *path = D_0078F330[i];
                     int fd = sceOpen(path, 1);
                     cd->fd5C = fd;
-                    func_00254FF8(fd, path);
+                    HddRead_Check(fd, path);
                     sceLseek(cd->fd5C, req->lsn << 11, 0);
                     FlushCache(0);
                     sceRead(cd->fd5C, req->buffer.dst, req->size);
@@ -395,7 +395,7 @@ void func_00255238(void)
                     char *path = D_0078F330[i];
                     int fd = sceOpen(path, 0x8001);
                     cd->fd5C = fd;
-                    func_00254FF8(fd, path);
+                    HddRead_Check(fd, path);
                     FlushCache(0);
                     sceRead(cd->fd5C, req->buffer.dst, req->size);
                     while (1) {
@@ -415,7 +415,7 @@ void func_00255238(void)
     check_callback:
         callback = req->completion.callback;
         if (callback != 0) {
-            func_00163958(req);
+            sa_read_callback(req);
         }
         cd->reading = 0;
         cd->request_index = -1;
@@ -427,7 +427,7 @@ void func_00255238(void)
 void PcFileTblSet(int name) /* DEBT(TYPE): funcs.h declares the path as int */
 {
     if (D_0078E498.fileNames != 0) {
-        func_0011D590(D_0078E498.fileNames, 10);
+        user_free(D_0078E498.fileNames, 10);
     }
     D_0078E498.fileNames = func_00255100((const char *)name, 0);
 }
@@ -459,7 +459,7 @@ void pc_fat_index_filename_set(void)
     D_0078E498.fileNames = 0;
 }
 
-u8 *func_002558E0(void)
+u8 *pc_module_sizetbl_set(void)
 {
     u8 buf[2];
 
@@ -472,7 +472,7 @@ u8 *func_002558E0(void)
     return (u8 *)pc_ReadWholeFile(D_00327160, 0);
 }
 
-s32 func_00255920(void)
+s32 pc_sizetbl_set(void)
 {
     u8 buf[2];
 
@@ -505,7 +505,7 @@ void PcReadFunc_set(void)
     T6_VT->f14 = CDfileSize_PC;
     T6_VT->fileName.pc = CDfileName_PC;
     T6_VT->loadFile.pc = pc_ReadWholeFile;
-    T6_VT->f68 = func_00255238;
+    T6_VT->f68 = sa_HddExFileRead;
     T6_VT->setFileTable.pc = PcFileTblSet;
     T6_VT->readSectors = func_00255960;
     T6_VT->f88 = func_00255980;

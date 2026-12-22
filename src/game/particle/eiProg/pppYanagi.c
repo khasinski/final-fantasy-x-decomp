@@ -34,12 +34,12 @@ void prcPacketDataClose(ParticleGifPacket *packet) {
     packet->base->ui32[0] = (((u32)diff >> 4) - 2) | 0x10000000;
 }
 
-void func_00270C78(ParticleGifPacket *packet)
+void prcPacketDataDraw(ParticleGifPacket *packet)
 {
-    func_00270C80(packet->base);
+    prcPacketDataDrawPtr(packet->base);
 }
 
-void func_00270C80(const void *chain)
+void prcPacketDataDrawPtr(const void *chain)
 {
     DmaChannel *h = sceDmaGetChan(2);
 
@@ -212,7 +212,7 @@ void prcPrintPacket(u64 *p, u64 *end)
     }
 }
 
-int func_002713C0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -233,7 +233,7 @@ int func_002713C0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void func_002714A0(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldCon(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
@@ -248,7 +248,7 @@ void func_002714A0(T6_PObj *o, T6_PrEnt *ctx)
     s->done = 0;
 }
 
-void func_00271528(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldDes(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -266,7 +266,7 @@ void func_00271528(T6_PObj *o, T6_PrEnt *ctx)
     }
 }
 
-void func_002715A8(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
@@ -282,7 +282,7 @@ void func_002715A8(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (D_006A3924->tbl[k->id] == 0) {
         return;
     }
-    if (s->parts == 0 && !func_002713C0(o, k, ctx)) {
+    if (s->parts == 0 && !pppDrawShapeFieldAlloc(o, k, ctx)) {
         return;
     }
     t = o->t;
@@ -308,17 +308,17 @@ void func_002715A8(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (D_006A3BC4 == 0 && ppvMng->stopMode == 0) {
-        func_002718A0(o, k, ctx);
+        pppDrawShapeFieldEmit(o, k, ctx);
     }
-    func_00271988(o, k, ctx, s);
+    pppDrawShapeFieldRender(o, k, ctx, s);
     if (D_006A3BC4 == 0) {
-        func_002725B8(k, s);
+        pppDrawShapeFieldStep(k, s);
     }
 }
 
 void func_00271788(ParticleGifPacket *packet)
 {
-    func_00270C78(packet);
+    prcPacketDataDraw(packet);
 }
 
 extern void op_rot_m_z(void *, void *, float);
@@ -350,7 +350,7 @@ void func_00271790(Particle *p, PtEmitter *k, T6_PSysW *s)
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void func_002718A0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldEmit(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     int i;
@@ -374,7 +374,7 @@ void func_002718A0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 }
 
 
-void func_00271988(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
+void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -487,13 +487,13 @@ void func_00271988(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
                 }
             }
             shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = func_002CD590(shape, &shapeWork.draw);
+            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }
 
 
-void func_002725B8(PtEmitter *e, PtOwner *o)
+void pppDrawShapeFieldStep(PtEmitter *e, PtOwner *o)
 {
     ShapeAnimation *anim = D_006A3924->tbl[e->id];
     Particle *p = o->parts;
@@ -601,9 +601,9 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
     work->animation.count = 0;
     work->animation.elapsed = interval;
     work->animation.frame = 0;
-    anim = func_0019CFE0(key->texture);
+    anim = Yn_FpTrxTexGet(key->texture);
     if (anim != 0) {
-        func_0019D030(anim, omdTextureGroup(shape)->texture.tex0.reg);
+        Yn_FpTrxTexSetAddr(anim, omdTextureGroup(shape)->texture.tex0.reg);
         work->animation.count = work->animation.frame = func_0019D010(anim);
     }
     if (key->wave.amplitude.x == f0 && key->wave.amplitude.y == f0 && key->wave.amplitude.z == f0) {
@@ -727,7 +727,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
         if (k->interval != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->interval) {
-                W3ImgPair *anim = func_0019CFE0(k->texture);
+                W3ImgPair *anim = Yn_FpTrxTexGet(k->texture);
                 if (anim != 0) {
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
                 }
@@ -877,9 +877,9 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     w->animation.elapsed = k->interval;
     w->animation.count = 0;
     w->animation.frame = 0;
-    anim = func_0019CFE0(k->texture);
+    anim = Yn_FpTrxTexGet(k->texture);
     if (anim != 0) {
-        func_0019D030(anim, omdTextureGroup(mdl)->texture.tex0.reg);
+        Yn_FpTrxTexSetAddr(anim, omdTextureGroup(mdl)->texture.tex0.reg);
         w->animation.count = w->animation.frame = func_0019D010(anim);
     }
     w->waves = 0;
@@ -1119,7 +1119,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         if (k->interval != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->interval) {
-                W3ImgPair *anim = func_0019CFE0(k->texture);
+                W3ImgPair *anim = Yn_FpTrxTexGet(k->texture);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
@@ -1254,7 +1254,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
 }
 
 
-struct YanagiGridWork *func_00274340(void)
+struct YanagiGridWork *pppDrawMdlInfGetActive(void)
 {
     return D_00372FF4;
 }
@@ -1331,7 +1331,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     if (n >= 5) {
         n = 4;
     }
-    func_00198820(w->simulation, n);
+    rcbgPSimSetInitCnt(w->simulation, n);
     for (i = 0; i < n; i++) {
         T6_LtGrp *grp = 0;
         s32 *buf;
@@ -1519,7 +1519,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
 }
 
 
-void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a) {
+void pppDrawRainRespawnDrop(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a) {
     float *p1;
     float *p2;
     float f;
@@ -1582,7 +1582,7 @@ int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w)
         return 0;
     }
     for (i = 0; i < key->count; i++) {
-        func_00274A30(m, key, buf, 0);
+        pppDrawRainRespawnDrop(m, key, buf, 0);
         m++;
     }
     w->key = key;
@@ -1652,22 +1652,22 @@ void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                          : "r"(p->pos), "r"(p->ofs), "r"(tmp)
                          : "memory");
         if (p->pos[0] < minv[0] && tmp[0] < minv[0]) {
-            func_00274A30(p, k, center, 2);
+            pppDrawRainRespawnDrop(p, k, center, 2);
         }
         if (p->pos[1] < minv[1] && tmp[1] < minv[1]) {
-            func_00274A30(p, k, center, 4);
+            pppDrawRainRespawnDrop(p, k, center, 4);
         }
         if (p->pos[2] < minv[2] && tmp[2] < minv[2]) {
-            func_00274A30(p, k, center, 6);
+            pppDrawRainRespawnDrop(p, k, center, 6);
         }
         if (p->pos[0] > maxv[0] && tmp[0] > maxv[0]) {
-            func_00274A30(p, k, center, 1);
+            pppDrawRainRespawnDrop(p, k, center, 1);
         }
         if (p->pos[1] > maxv[1] && tmp[1] > maxv[1]) {
-            func_00274A30(p, k, center, 3);
+            pppDrawRainRespawnDrop(p, k, center, 3);
         }
         if (p->pos[2] > maxv[2] && tmp[2] > maxv[2]) {
-            func_00274A30(p, k, center, 5);
+            pppDrawRainRespawnDrop(p, k, center, 5);
         }
     }
 }
@@ -1773,7 +1773,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     pkt.cursor = q;
     prcPacketDataClose(&pkt);
     D_006A3BCC = (u8 *)(++pkt.cursor);
-    func_00270C78(&pkt);
+    prcPacketDataDraw(&pkt);
 }
 
 
@@ -1793,15 +1793,15 @@ void func_00275360(PropertyEvent *event, PropertyEvent **slot)
     *slot = event;
 }
 
-void func_00275368(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawSpriteCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     *SLOT_WORK(PropertyEvent *, base, ctx, 1) = 0;
 }
 
-void func_00275380(void) {
+void pppDrawSpriteDes(void) {
 }
 
-void func_00275388(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
+void pppDrawSprite(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 {
     PropertyEvent **w = SLOT_WORK(PropertyEvent *, base, ctx, 1);
 
@@ -1831,7 +1831,7 @@ typedef struct YanagiMotion {
     u8 useUvStep;
 } YanagiMotion;
 
-void func_002753C8(YanagiMotionKey *k, YanagiMotion *w) {
+void pppDrawMdlCameraTex(YanagiMotionKey *k, YanagiMotion *w) {
     OmdH *shape;
     W3ImgPair *anim;
     float f0;
@@ -1858,28 +1858,28 @@ void func_002753C8(YanagiMotionKey *k, YanagiMotion *w) {
         w->animation.count = 0;
         w->animation.elapsed = delay;
         w->animation.frame = 0;
-        anim = func_0019CFE0(k->animId);
+        anim = Yn_FpTrxTexGet(k->animId);
         if (anim != 0) {
-            func_0019D030(anim, omdTextureGroup(shape)->texture.tex0.reg);
+            Yn_FpTrxTexSetAddr(anim, omdTextureGroup(shape)->texture.tex0.reg);
             w->animation.count = w->animation.frame = func_0019D010(anim);
         }
         w->useUvStep = 0;
     }
 }
 
-void func_002754B8(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlCameraCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     SLOT_WORK(YanagiMotion, base, ctx, 2)->key = 0;
 }
 
-void func_002754D0(ScriptWork *base, T6_PrEnt *ctx)
+void pppDrawMdlCameraCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     YanagiMotion *w = SLOT_WORK(YanagiMotion, base, ctx, 2);
 
     w->uv.vu = w->uv.au = w->uv.vv = w->uv.av = 0.0f;
 }
 
-void func_002754F8(void) {
+void pppDrawMdlCameraDes(void) {
 }
 
 
@@ -1938,7 +1938,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         return;
     }
     if (w->key == 0) {
-        func_002753C8(k, w);
+        pppDrawMdlCameraTex(k, w);
     }
     if (D_006A3BC4 == 0) {
         if (w->useUvStep == 0) {
@@ -1963,7 +1963,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         if (k->frameDelay != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->frameDelay) {
-                W3ImgPair *anim = func_0019CFE0(k->animId);
+                W3ImgPair *anim = Yn_FpTrxTexGet(k->animId);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
@@ -2320,7 +2320,7 @@ void func_00276008(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
                 }
             }
             shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = func_002CD590(shape, &shapeWork.draw);
+            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }

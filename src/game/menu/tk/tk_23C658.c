@@ -160,6 +160,6 @@ void MenuTuto_SetChoice(int a, int b) {
 void func_0023CBB8(void) {
 }
 
-void func_0023CBC0(void) {
+void MenuTuto_ClearChosen(void) {
     D_00323954 = 0;
 }

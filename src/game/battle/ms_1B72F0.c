@@ -50,7 +50,7 @@ float MsGetChrBtlPosHeight(s32 id) {
     return h;
 }
 
-float func_001B7448(int id) {
+float MsGetChrBtlPosHeight2(int id) {
     u8 i = id;
     float r = 0.0f;
     if (MsBtlChrNumCheck(i) != 0) {
@@ -207,7 +207,7 @@ int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out) {
         func_001B69D0(id, sp0);
         break;
     case 2:
-        func_001B6E48(id, sp0);
+        MsGetChrDir(id, sp0);
         break;
     case 3:
         sp0[0] = MsGetChrHeight(id);
@@ -458,7 +458,7 @@ int Battle_FirstSelectedActor(int a, int b, int c, int d) {
     return -1;
 }
 
-int func_001B81E8(int id, int mask) {
+int MsSetChrTarget(int id, int mask) {
     id &= 0xFF;
     if (MsBtlChrNumCheck(id) != 0) {
         int i;
@@ -543,7 +543,7 @@ void MsGetChrHeadPos(int id, float *v) {
     }
 }
 
-u8 func_001B84B8(u8 id) {
+u8 MsGetDeathLevel(u8 id) {
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->fB4;
     }

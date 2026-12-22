@@ -7,19 +7,19 @@
 
 void TkSetVibrateMask(int v)
 {
-    func_0014CED0(1, v);
-    func_0014CED0(2, v);
-    func_0014CED0(3, v);
-    func_0014CED0(4, v);
-    func_0014CED0(5, v);
-    func_0014CED0(6, v);
-    func_0014CED0(7, v);
+    TkSetVibrateMaskBit(1, v);
+    TkSetVibrateMaskBit(2, v);
+    TkSetVibrateMaskBit(3, v);
+    TkSetVibrateMaskBit(4, v);
+    TkSetVibrateMaskBit(5, v);
+    TkSetVibrateMaskBit(6, v);
+    TkSetVibrateMaskBit(7, v);
 }
 
 void AtelRecoverFromMenuCallback(void)
 {
     AtelSetMenuExecStatus(0);
-    func_0019CE30(1);
+    Yn_GuideMapSetDispProg(1);
     AtelClearForcePlaceId();
     TkSetVibrateMask(1);
     AtelSetOverlayStatus(6);
@@ -27,7 +27,7 @@ void AtelRecoverFromMenuCallback(void)
 
 int AtelEnterMenuCallback(int unusedMode)
 {
-    func_0019CE30(0);
+    Yn_GuideMapSetDispProg(0);
     TkSetVibrateMask(0);
     MsEventEffectFree();
     AtelSetMenuExecStatus(1);
@@ -36,7 +36,7 @@ int AtelEnterMenuCallback(int unusedMode)
     return ((int (*)(int))AtelSetOverlayStatus)(3); /* DEBT(CAST): the original returns the value of AtelSetOverlayStatus (void here) */
 }
 
-void func_00148758(int v)
+void AtelSetSaveLocationArea(int v)
 {
     TkGetSaveEventAddress()->location.area = v;
 }
@@ -54,7 +54,7 @@ void AtelClearForcePlaceId(void)
     TkGetSaveEventAddress()->hasAreaOverride = 0;
 }
 
-u16 func_001487D0(void)
+u16 AtelGetPlaceId(void)
 {
     SaveData *r = TkGetSaveEventAddress();
 
@@ -68,7 +68,7 @@ s32 func_00206ED8(int i);
 
 u8 *AtelGetSaveDicName(int idx, int b)
 {
-    int lang = func_0013A398() != 0;
+    int lang = AtelGetSaveConfigHiragana() != 0;
     u16 *p = (void *)func_00206ED8(b);
     u8 *tbl = (u8 *)p;
 
@@ -104,9 +104,9 @@ int AtelSetSaveDicIndex(int idx)
             }
             v = ((u16 *)((u8 *)p + p->data28.dictionaryOffset))[idx];
         }
-        func_00148758(v);
+        AtelSetSaveLocationArea(v);
     } else {
-        func_00148758(0);
+        AtelSetSaveLocationArea(0);
     }
     AtelSetCurrentCtrl(old);
 }
@@ -164,7 +164,7 @@ Chr *AtelGetEventCharHandleFromID(int id)
 int AtelGetEventElemHandleFromID(int id, int i)
 {
     EvGameState *old = AtelChangeCurrentCtrl(0);
-    int r = func_0013B318(AtelGetBasicWork(id), i);
+    int r = AtelGetElemHandle(AtelGetBasicWork(id), i);
 
     AtelSetCurrentCtrl(old);
     return r;
@@ -204,7 +204,7 @@ void AtelSetEventElemHandleFromID(int a, int b, int c)
     EvGameState *v1;
 
     v1 = AtelChangeCurrentCtrl(0);
-    func_0013B328(AtelGetBasicWork(a), b, c);
+    AtelSetElemHandle(AtelGetBasicWork(a), b, c);
     AtelSetCurrentCtrl(v1);
 }
 

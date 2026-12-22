@@ -232,7 +232,7 @@ u8 *TOMenuGetArmsHelp(int id)
 u8 *TOMenuGetGetImportantHelp(int id)
 {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     KeyItemData *t = MsImportantPtr(id, &pos);
 
     pos += t->help.parts[sel].offset;
@@ -242,7 +242,7 @@ u8 *TOMenuGetGetImportantHelp(int id)
 u8 *TOMenuGetGetImportantName(int id)
 {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     KeyItemData *t = MsImportantPtr(id, &pos);
 
     pos += t->name.parts[sel].offset;
@@ -252,7 +252,7 @@ u8 *TOMenuGetGetImportantName(int id)
 u8 *TOMenuGetGetCommandName(int id)
 {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
 
     pos += t->action.name.parts[sel].offset;
@@ -262,7 +262,7 @@ u8 *TOMenuGetGetCommandName(int id)
 u8 *TOMenuGetGetCommandHelp(int id)
 {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
 
     pos += t->action.help.parts[sel].offset;
@@ -275,12 +275,12 @@ void TOMenuHelpSetExtMode(s32 a, s32 b)
     D_003257A0 = b;
 }
 
-s32 func_00220F10(void)
+s32 TOMenuHelpGetExtMode(void)
 {
     return D_0032579C;
 }
 
-s32 func_00220F20(void)
+s32 TOMenuHelpGetExtArg(void)
 {
     return D_003257A0;
 }

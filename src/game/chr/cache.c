@@ -24,16 +24,16 @@ void func_00110D28(s32 v)
     D_0057F5E0 = v;
 }
 
-void func_00110D38(void *p)
+void Cache_FreeEntry(void *p)
 {
     Handle *h = p;
 
     h->w0 = -1;
-    func_0011D590(h->payload, 6);
+    user_free(h->payload, 6);
     h->payload = 0;
 }
 
-void func_00111AA0(void);
+void Cache_SweepBGAll(void);
 
 s32 Cache_OverFlow(void)
 {
@@ -63,8 +63,8 @@ s32 Cache_OverFlow(void)
         }
     }
     if (best != 0) {
-        func_00110D38(best);
-        func_00111AA0();
+        Cache_FreeEntry(best);
+        Cache_SweepBGAll();
         return 0;
     }
     return 1;
@@ -81,14 +81,14 @@ s32 Cache_Dispose(s32 kind, s32 id, s32 force)
             if (h->b5 != 0 && force != 0) {
                 return -1;
             }
-            func_00110D38(h);
+            Cache_FreeEntry(h);
             return 0;
         }
     }
     return 1;
 }
 
-void func_00110EB8(s32 kind, s32 force)
+void Cache_DisposeAll(s32 kind, s32 force)
 {
     int i;
     Handle *h;
@@ -96,7 +96,7 @@ void func_00110EB8(s32 kind, s32 force)
     for (i = 0; i < 100; i++) {
         h = D_0057F2C0[i];
         if (h->payload != 0 && h->b4 == kind && (h->b5 == 0 || force == 0)) {
-            func_00110D38(h);
+            Cache_FreeEntry(h);
         }
     }
 }
@@ -109,10 +109,10 @@ void Cache_Clear(void)
         Handle *h = D_0057F2C0[i];
 
         if (h->payload && h->b5 == 0) {
-            func_00110D38(h);
+            Cache_FreeEntry(h);
         }
     }
-    func_00111AA0();
+    Cache_SweepBGAll();
 }
 
 void Cache_ClearFast(void)
@@ -123,10 +123,10 @@ void Cache_ClearFast(void)
     for (i = 0; i < 100; i++) {
         h = D_0057F2C0[i];
         if (h->payload != 0 && h->b5 == 0 && (h->u8.w & 7) != 5 && (h->u8.w & 7) != 7) {
-            func_00110D38(h);
+            Cache_FreeEntry(h);
         }
     }
-    func_00111AA0();
+    Cache_SweepBGAll();
 }
 
 int Cache_ToTop(int a, int b)
@@ -158,7 +158,7 @@ void Cache_DisposeCheck(void)
     for (i = 0; i < 100; i++) {
         h = D_0057F2C0[i];
         if (h->payload != 0 && (h->u8.w & 7) == 0) {
-            func_00110D38(h);
+            Cache_FreeEntry(h);
         }
     }
 }
@@ -356,7 +356,7 @@ void Cache_Init(void)
     D_0057F5E0 = 0;
 }
 
-void func_00111798(int n, int desc)
+void Cache_SortSweepList(int n, int desc)
 {
     s32 i, j, k;
     Handle *t;
@@ -413,8 +413,8 @@ s32 Cache_SweepBG(s32 flag)
         return 0;
     }
     Ch_Check(D_00569708, 0x1F9);
-    func_0011BFD0();
-    func_00111798(count, 1);
+    Sg_MemRelinkHeap0();
+    Cache_SortSweepList(count, 1);
     for (i = 0; i < count; i++) {
         h = D_0057F450[i];
         old = h->payload;
@@ -449,18 +449,18 @@ s32 Cache_SweepBG(s32 flag)
     return 0;
 }
 
-void func_00111AA0(void)
+void Cache_SweepBGAll(void)
 {
     while (Cache_SweepBG(0) != 0) {
     }
 }
 
-void func_00111AC0(void)
+void Sg_CacheClear(void)
 {
     Cache_Clear();
 }
 
-void func_00111AC8(void)
+void Sg_CacheClearFast(void)
 {
     Cache_ClearFast();
 }

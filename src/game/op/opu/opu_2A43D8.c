@@ -12,7 +12,7 @@
 
 void op_unit_m_scale2(void *m, void *n);
 void op_rt_m_6(void *m, void *n, void *a, void *b, int c);
-void func_002B5750(void *a, void *b, void *c);
+void op_mul_m33(void *a, void *b, void *c);
 void op_apply_m_w1(void *a, void *b, void *c);
 
 typedef struct {
@@ -55,7 +55,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
     } else {
         if (o->flags & 0x200) {
             float (*matrix)[4] = t->data.localMatrix;
-            func_002B5750(matrix, o->localMatrix, o);
+            op_mul_m33(matrix, o->localMatrix, o);
             *(volatile u_long128 *)matrix[3] = *(u_long128 *)(o->translation);
         } else {
             op_m_copy(t->data.localMatrix, o);
@@ -122,8 +122,8 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
 void opus_get_bone_matrix(void *dst, Chr *chr, int bone);
 void opus_chara_root_m_get(void *dst, Chr *chr);
 void opus_chara_matrix_jack(Chr *chr, float *matrix);
-void func_002B52C0(void *a, void *b, void *c);
-void func_002B5318(void *a, void *b, void *c);
+void op_rot_m(void *a, void *b, void *c);
+void op_trans_m(void *a, void *b, void *c);
 
 u16 *opu_matrix_etc(ScriptThread *th, u16 *pc)
 {
@@ -140,7 +140,7 @@ u16 *opu_matrix_etc(ScriptThread *th, u16 *pc)
         pc += 2;
         sceVu0InversMatrix(th, p);
         op_apply_m_w1(sub->pos, th, sub->pos);
-        func_002B5978(sub->params[1].xyz, sub->pos, 16.0f);
+        op_xyz_scale(sub->params[1].xyz, sub->pos, 16.0f);
         sub->control.local.id = savedLocalId;
         break;
     case 0x1000:
@@ -164,7 +164,7 @@ u16 *opu_matrix_etc(ScriptThread *th, u16 *pc)
         break;
     case 0x4000:
         pc += 1;
-        func_002B5318(sub->data.localMatrix, sub->data.localMatrix, sub->pos);
+        op_trans_m(sub->data.localMatrix, sub->data.localMatrix, sub->pos);
         break;
     case 0x6000:
         opus_chara_matrix_jack(chr, sub->data.localMatrix[0]);
@@ -173,7 +173,7 @@ u16 *opu_matrix_etc(ScriptThread *th, u16 *pc)
     case 0x7000:
         op_unit_m(th);
         pc += 1;
-        func_002B52C0(th, th, sub->params[0].xyz);
+        op_rot_m(th, th, sub->params[0].xyz);
         op_mul_m(sub->data.localMatrix, sub->data.localMatrix, th);
         break;
     case 0x8000:
@@ -245,7 +245,7 @@ void opus_view_screen_matrix(void *a)
     sceVu0ViewScreenMatrix(a, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
-u16 *func_002A4AA0(ScriptThread *thread, u16 *op)
+u16 *ope_md(ScriptThread *thread, u16 *op)
 {
     int *entry;
     ScriptSub *state;
@@ -264,7 +264,7 @@ u16 *func_002A4AA0(ScriptThread *thread, u16 *op)
     return op + 2;
 }
 
-void func_002B6E20(OmdH *a0, u16 a1, u16 a2);
+void op_md_tex0_change_tbp_cbp(OmdH *a0, u16 a1, u16 a2);
 void op_md_tex0_reset(void *md, u64 tex0);
 void opus_md_tex0_reset_multi(Oef2Hdr *a, int lo, int hi, u64 arg);
 extern int D_00373684;
@@ -314,7 +314,7 @@ u16 *opu_md_etc(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x3000:
-        func_002B6E20(md, pc[2], pc[3]);
+        op_md_tex0_change_tbp_cbp(md, pc[2], pc[3]);
         pc += 4;
         break;
     case 0x4000: {
@@ -570,7 +570,7 @@ u32 op_part_init_check(const HeapCfg *config) {
     return (u32)config->res > 0xFFFFF;
 }
 
-int func_002A7620(int id, int seq, int flag);
+int opus_motion_set(int id, int seq, int flag);
 int MsEffectCheckMotion2(int chrid);
 void Ch_MotionSetNextHokan(Chr *chr, int v);
 void Ch_ClothReset2(Chr *chr);
@@ -581,11 +581,11 @@ u16 *opu_motion(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        func_002A7620(sub->characterId, pc[2], 0);
+        opus_motion_set(sub->characterId, pc[2], 0);
         pc += 3;
         break;
     case 0x1000:
-        func_002A7620(sub->characterId, pc[1], 0);
+        opus_motion_set(sub->characterId, pc[1], 0);
         pc += 2;
         break;
     case 0x2000: {
@@ -608,11 +608,11 @@ u16 *opu_motion(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x3000:
-        *OPUS_FLOAT_AT(sub, (s16)pc[2]) = (float)func_002A7620(sub->characterId, pc[1], 0);
+        *OPUS_FLOAT_AT(sub, (s16)pc[2]) = (float)opus_motion_set(sub->characterId, pc[1], 0);
         pc += 3;
         break;
     case 0x4000:
-        func_002A7620(sub->characterId, (pc[2] << 16) | pc[1], 1);
+        opus_motion_set(sub->characterId, (pc[2] << 16) | pc[1], 1);
         pc += 3;
         break;
     case 0x5000: {
@@ -653,9 +653,9 @@ u16 *func_002A5658(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-void func_002B52C0(void *a, void *b, void *c);
-void func_002B5348(void *a, void *b, void *c, void *d);
-void func_002A6E70(Chr *chr);
+void op_rot_m(void *a, void *b, void *c);
+void op_rt_m(void *a, void *b, void *c, void *d);
+void opus_chara_matrix_jack_free(Chr *chr);
 void opus_get_bone_matrix(void *dst, Chr *chr, int bone);
 void opus_chara_matrix_jack(Chr *chr, float *matrix);
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
@@ -676,9 +676,9 @@ u16 *opu_matrix_chara(ScriptThread *th, u16 *pc)
 do_chara:
         opus_rt_m_chara(th, sub->characterId, sub->params[0].w, 0, 0, th->inBattle);
         if (th->flags & 0x4000) {
-            func_002B52C0(th, th, sub->params[0].xyz);
+            op_rot_m(th, th, sub->params[0].xyz);
         } else {
-            func_002B5348(th, th, sub->params[0].xyz, sub->pos);
+            op_rt_m(th, th, sub->params[0].xyz, sub->pos);
         }
         if (th->flags & 0x800) {
             op_mul_m(sub->data.localMatrix, loc, th);
@@ -689,7 +689,7 @@ do_chara:
         pc += 1;
         break;
     case 0x1000:
-        func_002A6E70(chr);
+        opus_chara_matrix_jack_free(chr);
         pc += 1;
         break;
     case 0x2000:
@@ -704,7 +704,7 @@ do_chara:
     case 0x6000: {
         void *m100 = th->scratch.matrix;
         opus_rt_m_chara(m100, sub->characterId, sub->params[0].w, 0, 0, th->inBattle);
-        func_002B5348(th, m100, sub->params[0].xyz, sub->pos);
+        op_rt_m(th, m100, sub->params[0].xyz, sub->pos);
         if (th->flags & 0x800) {
             op_mul_m(th, loc, th);
         }
@@ -728,7 +728,7 @@ do_chara:
         th->m40[0][0] = xz;
         th->m40[0][1] = sub->params[1].w * 0.00390625f * 0.001f;
         op_unit_m_scale2(th, th->m40[0]);
-        func_002B5348(th, th, sub->params[0].xyz, sub->pos);
+        op_rt_m(th, th, sub->params[0].xyz, sub->pos);
 do_jack:
         if (th->flags & 0x800) {
             op_mul_m(sub->data.localMatrix, loc, th);
@@ -744,7 +744,7 @@ do_jack:
 }
 
 float Ch_GetDataScale(Chr *chr);
-int func_002B3D68(int n);
+int op_irandom_p(int n);
 extern float eff_sin_t[];
 extern u8 D_00373688[];
 
@@ -766,10 +766,10 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
     case 0:
         if (flag1) {
             opus_get_bone_vertex(&th->result.vectors[0], chr, bone);
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         } else {
             Ch_ElemGetBaseMatrix(chr, bone, th);
-            func_002B5978(sub->params[1].xyz, th->translation, 0.016f);
+            op_xyz_scale(sub->params[1].xyz, th->translation, 0.016f);
         }
         pc += 2;
         break;
@@ -782,31 +782,31 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(m40, chr, bone);
             op_mul_m(th, th, m40);
-            func_002B5978(m80, p30, 10.0f / scale);
+            op_xyz_scale(m80, p30, 10.0f / scale);
             op_apply_m_w1(m40, th, m80);
-            func_002B5978(sub->params[1].xyz, m40, 16.0f);
+            op_xyz_scale(sub->params[1].xyz, m40, 16.0f);
         } else {
             void *m40 = th->m40[0];
             void *m80 = th->m80[0];
             opus_get_bone_matrix(m40, chr, bone);
-            func_002B5978(m80, p30, 10.0f / scale);
+            op_xyz_scale(m80, p30, 10.0f / scale);
             op_apply_m_w1(m40, th, m80);
-            func_002B5978(sub->params[1].xyz, m40, 0.016f);
+            op_xyz_scale(sub->params[1].xyz, m40, 0.016f);
         }
         pc += 2;
         break;
     case 2:
         if (flag1) {
             Ch_OptposGet(chr, bone, th);
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 2;
         break;
     case 3: {
-        int n = func_0010B948(chr);
+        int n = Ch_GetNbElem(chr);
         max_bone = n - 1;
         if (max_bone >= 4) {
-            bone = func_002B3D68(n - 5) + 4;
+            bone = op_irandom_p(n - 5) + 4;
         } else {
             bone = max_bone;
         }
@@ -817,7 +817,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(th->m40[0], chr, bone);
             op_apply_m_w1(th, th, th->m40[3]);
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 1;
         break;
@@ -837,22 +837,22 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         th->mC0[0][1] = f;
         f = (s16)pc[4];
         th->mC0[0][2] = f;
-        func_002B5978(th->mC0[0], th->mC0[0], 10.0f / scale);
+        op_xyz_scale(th->mC0[0], th->mC0[0], 10.0f / scale);
         if (flag1) {
             opus_chara_root_m_get(th, chr);
             opus_get_bone_matrix(th->m40[0], chr, bone);
             op_mul_m(th, th, th->m40[0]);
             op_apply_m_w1(th->m40[0], th, th->mC0[0]);
-            func_002B5978(sub->params[1].xyz, th->m40[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->m40[0], 16.0f);
         } else {
             opus_get_bone_matrix(th->m40[0], chr, bone);
             op_apply_m_w1(th->m40[0], th, th->mC0[0]);
-            func_002B5978(sub->params[1].xyz, th->m40[0], 0.016f);
+            op_xyz_scale(sub->params[1].xyz, th->m40[0], 0.016f);
         }
         pc += 5;
         break;
     case 6: {
-        r2_7_1 = func_0010B948(chr) - 1;
+        r2_7_1 = Ch_GetNbElem(chr) - 1;
         __asm__("" : "+r"(r2_7_1)); /* DEBT(ORDER): finish subtracting one before the bounds check */
         max_bone = r2_7_1;
         tmp0 = (s16)pc[2];
@@ -860,13 +860,13 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             r2_7_1 = tmp0;
         }
         tmp0 = (s16)pc[1];
-        bone = func_002B3D68(r2_7_1 - tmp0) + tmp0;
+        bone = op_irandom_p(r2_7_1 - tmp0) + tmp0;
         if ((int)bone > max_bone) {
             bone = max_bone;
         }
         if (flag1) {
             Ch_ElemGetPos(chr, bone, 0, &th->result.vectors[0]);
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 3;
         break;
@@ -875,14 +875,14 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         s16 *tbl = (s16 *)((u8 *)pc + (s16)pc[1]);
         s16 idx;
         tmp0 = tbl[0];
-        idx = func_002B3D68(tmp0);
+        idx = op_irandom_p(tmp0);
         if (idx >= tmp0) {
             idx = tmp0 - 1;
         }
         bone = (u16)tbl[idx + 1];
         if (flag1) {
             Ch_ElemGetPos(chr, bone, 0, &th->result.vectors[0]);
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
         pc += 2;
         break;
@@ -946,7 +946,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         opus_chara_root_m_get(th, chr);
         opus_get_bone_matrix(th->m40[0], chr, (s16)pc[1]);
         op_mul_m(th, th, th->m40[0]);
-        func_002B5978(pC0, pC0, 10.0f / scale);
+        op_xyz_scale(pC0, pC0, 10.0f / scale);
         op_apply_m_w1(sub->pos, th, pC0);
         return pc + 3;
     }
@@ -989,20 +989,20 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
         opus_get_bone_vertex(&th->result.vectors[0], chr, (u16)(int)f);
         pc += 2;
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     default:
         func_002967E8(th, pc);
         func_001B6790(sub->characterId, th->result.values[0]);
-        func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         sub->params[1].xyz[1] -= 256.0f;
         break;
     }
-    func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
+    op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
     return pc;
 }
 
-int func_002A7120(int a, int b, int c);
+int op_mdc_size_get(int a, int b, int c);
 void *op_malloc(void *, int);
 int opus_get_chr_status_index(Chr *, int, int);
 
@@ -1032,7 +1032,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             idx = (s16)pc[2];
             Ch_TextureSetImageBase(chr, -1, 0x3C00);
             Ch_TextureSetClutBase(chr, -1, 0x2EE0);
-            size = func_002A7120((int)chr, idx, 1);
+            size = op_mdc_size_get((int)chr, idx, 1);
             if (size == 0) {
                 return pc + 3;
             }
@@ -1088,7 +1088,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         op_mul_m(mC0, th->m2C0[0], mC0);
         mdc = opps_mdc_init(m100, th, pool, sub, (s16)pc[1]);
         m100->flags |= 0x40;
-        func_002B0DC8(m100, th, pool, sub, (s16 *)pc + 1);
+        opps_mdc_point4_init(m100, th, pool, sub, (s16 *)pc + 1);
         pc += 6;
         pool->packetCursor = op1_mdc_draw(mdc, m100, slot, th->localMatrix[0], th->m2C0[0]);
         break;
@@ -1103,7 +1103,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
     case 0x5000:
         Ch_TextureLoadImage(chr, -1);
         pc += 1;
-        func_0010D4D8(chr, -1);
+        Ch_TextureLoadClut(chr, -1);
         break;
     case 0x6000:
         {
@@ -1142,7 +1142,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
                 __asm__("" : "+r"(_a1) : "r"(_t0)); /* DEBT(ORDER): prepare operands before thread argument */
                 __asm__("" : "+r"(_a2) : "r"(_a1)); /* DEBT(ORDER): prepare thread before pool */
                 __asm__("" : "+r"(_a0) : "r"(_a2)); /* DEBT(ORDER): prepare pool before draw request */
-                func_002B0DC8(_a0, _a1, _a2, sub, _t0);
+                opps_mdc_point4_init(_a0, _a1, _a2, sub, _t0);
             }
             {
                 float *fp_v1 = OPUS_FLOAT_AT(sub, (s16)pc[6]);
@@ -1161,14 +1161,14 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             op_mul_m(slot, slot, ent->mat);
             op_mul_m(mC0, loc, slot);
             op_mul_m(mC0, th->m2C0[0], mC0);
-            func_002C9B78(mdcModel(ent), m100);
+            op_md_chara_path3(mdcModel(ent), m100);
             break;
         }
     }
     return pc;
 }
 
-u16 *func_002A6758(ScriptThread *th, u16 *pc)
+u16 *opu_situation(ScriptThread *th, u16 *pc)
 {
     u_long128 buf[64];
     ScriptSub *sub = th->sub;
@@ -1179,10 +1179,10 @@ u16 *func_002A6758(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0x1000:
-        func_00295CF8((u_long128 *)th, buf);
+        opus_copy_1k_save((u_long128 *)th, buf);
         func_00103788((s16)pc[1]);
         pc += 2;
-        func_00295D28((u_long128 *)th, buf);
+        opus_copy_1k_restore((u_long128 *)th, buf);
         break;
     case 0x2000:
         Ch_EnClip(owu_chr_hd[sub->characterId], 1);
@@ -1223,8 +1223,8 @@ u16 *opu_matrix_bone(ScriptThread *s2, u16 *s3)
     op_mul_m(s2, s2, m40);
     mC0 = (u8 *)s2 + 0xC0;
     op_unit_m_scale(m80, 999.99993896484375f);
-    func_002B5978((float *)mC0, (float *)((u8 *)s4 + 0x90), 999.99993896484375f);
-    func_002B5348(m80, m80, (u8 *)s4 + 0x30, mC0);
+    op_xyz_scale((float *)mC0, (float *)((u8 *)s4 + 0x90), 999.99993896484375f);
+    op_rt_m(m80, m80, (u8 *)s4 + 0x30, mC0);
     op_mul_m(s2, s2, m80);
     __asm__ volatile(
         "move $2, %0\n\t"
@@ -1307,7 +1307,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
         work = sub->a8.breakWork;
         Ch_TextureLoadImage(chr, -1);
         pc += 1;
-        func_0010D4D8(chr, -1);
+        Ch_TextureLoadClut(chr, -1);
         func_002A7BA8(work, sub, th->localMatrix, th->m2C0, th->updatesPaused);
         MsEffectWaitFlag(1);
         sub->flags.mode |= OPUS_GLOBAL_PACKET;
@@ -1382,7 +1382,7 @@ void opus_chara_matrix_jack(Chr *chr, float *matrix) {
     }
 }
 
-void func_002A6E70(Chr *chr)
+void opus_chara_matrix_jack_free(Chr *chr)
 {
     if (chr != 0) {
         Ch_SetOrgMatrix(chr, 0);
@@ -1390,9 +1390,9 @@ void func_002A6E70(Chr *chr)
     }
 }
 
-void func_002B52C0(void *a, void *b, void *c);
-void func_002B5318(void *a, void *b, void *c);
-void func_002B5348(void *a, void *b, void *c, void *d);
+void op_rot_m(void *a, void *b, void *c);
+void op_trans_m(void *a, void *b, void *c);
+void op_rt_m(void *a, void *b, void *c, void *d);
 
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live)
 {
@@ -1406,16 +1406,16 @@ void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int liv
         v.y = Ch_GetScaleY(chr);
         v.z = Ch_GetScaleZ(chr);
     }
-    func_002B5978((float *)&v, (float *)&v, Ch_GetDataScale(chr) * scale * 0.001f * 0.00390625f);
+    op_xyz_scale((float *)&v, (float *)&v, Ch_GetDataScale(chr) * scale * 0.001f * 0.00390625f);
     op_unit_m_scale2(dst, &v);
     if (a2 != 0) {
         if (a3 != 0) {
-            func_002B5348(dst, dst, a2, a3);
+            op_rt_m(dst, dst, a2, a3);
             return;
         }
-        func_002B52C0(dst, dst, a2);
+        op_rot_m(dst, dst, a2);
     }
     if (a3 != 0) {
-        func_002B5318(dst, dst, a3);
+        op_trans_m(dst, dst, a3);
     }
 }

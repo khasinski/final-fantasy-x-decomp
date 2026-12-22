@@ -6,7 +6,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void func_00188D98(s32 arg0, s32 arg1) {
+void yiScreff_SendPacket(s32 arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
@@ -21,7 +21,7 @@ void func_00188D98(s32 arg0, s32 arg1) {
     sceDmaSendN(temp_2, (void *)arg0, arg1);
 }
 
-void func_00188E40(Sys597F00 *s, int a) {
+void yiScreff_entry(Sys597F00 *s, int a) {
     if (Sg_GetDispMode() == 0) {
         yiScreff_draw(s);
     } else {
@@ -29,7 +29,7 @@ void func_00188E40(Sys597F00 *s, int a) {
     }
 }
 
-void func_00188E88(Sys597F00 *s) {
+void yiScreff_init(Sys597F00 *s) {
     s->wC0DE0 = 0;
 }
 
@@ -50,7 +50,7 @@ void yiRender_initfog(Sys597F00 *s) {
 }
 
 /* DEBT(FAKE): The return reads the index through a second variable pinned to the same register. */
-s32 func_00188F10(s32 arg0) {
+s32 yiHighestBit16(s32 arg0) {
     s32 a0 = arg0;
     s32 var_2;
     s32 var_3;
@@ -85,7 +85,7 @@ typedef struct YiMat4 { /* DEBT(TYPE): 8-byte aligned 4x4 matrix (copied with ld
 extern const YiVec4 D_0056D140;
 void sceVu0InversMatrix(void *dst, void *src);
 
-float func_00188F48(Sys597F00 *s) {
+float yiScreff_CalcFadeLine(Sys597F00 *s) {
     YiMat4 m;
     YiVec4 v;
     YiVec4 out;
@@ -195,7 +195,7 @@ void yiScreff_draw(Sys597F00 *s)
     func_002DA610(0, 0);
     fbp = 0x30000;
     if (s->wC0DE0 & 1) {
-        off = func_00188F48(s);
+        off = yiScreff_CalcFadeLine(s);
     } else {
         fbp = 0x30000; /* DEBT(FAKE): redundant else keeps cse from skipping the block */
     }
@@ -216,8 +216,8 @@ void yiScreff_draw(Sys597F00 *s)
     yi_gs_ad(p++, 0x730000007000LL, 0x18);
     yi_gs_ad(p++, 0x44, 0x42);
     yi_gs_ad(p++, 0x20000, 0x47);
-    func_00188F10(0x200);
-    func_00188F10(0x1A0);
+    yiHighestBit16(0x200);
+    yiHighestBit16(0x1A0);
     yi_gs_ad(p++, 0x6800080000ALL, 8);
     yi_gs_ad(p++, 0x8000000080LL, 0x3B);
     yi_gs_ad(p++, 0x200, 0x14);
@@ -254,7 +254,7 @@ void yiScreff_draw(Sys597F00 *s)
     yi_gs_ad(p++, 0, 0x3F);
     n = p - pkt;
     pkt->w[0] |= n - 1;
-    func_00188D98((int)pkt, n);
+    yiScreff_SendPacket((int)pkt, n);
 
     pkt = p;
     k1 = 0x10000000;
@@ -449,8 +449,8 @@ void yiScreff_draw(Sys597F00 *s)
     yi_gs_ad(p++, 0x20000, 0x47);
     yi_gs_ad(p++, 1, 0x45);
     yi_gs_ad(p++, -4, 0x44);
-    func_00188F10(0x200);
-    func_00188F10(0x1A0);
+    yiHighestBit16(0x200);
+    yiHighestBit16(0x1A0);
     yi_gs_ad(p++, 0x6800080000ALL, 8);
     yi_gs_ad(p++, YI_TEX0(fbp / 64), 6);
     yi_gs_ad(p++, 0x200, 0x14);
@@ -472,7 +472,7 @@ void yiScreff_draw(Sys597F00 *s)
     yi_gs_ad(p++, 0x20000, 0x47);
     yi_gs_ad(p++, 0xFFC00FFC00ALL, 8);
     tag->w[0] |= (p - tag) - 1;
-    func_00188D98((int)pkt, p - pkt);
+    yiScreff_SendPacket((int)pkt, p - pkt);
     func_002DA610(0, 0);
     s->fC0DE8 += s->fC0DF8 * 1.5;
     s->wC0E10++;
@@ -588,8 +588,8 @@ void func_0018A5E0(Sys597F00 *s)
     yi_gif_ad(p++, 0x20000, 0x47);
     {
         int c1 = 1;
-        func_00188F10(0x200);
-        func_00188F10(0x1A0);
+        yiHighestBit16(0x200);
+        yiHighestBit16(0x1A0);
         yi_gif_ad(p++, 0x68000800005LL, 8);
         yi_gif_ad(p++, 0x8000000080LL, 0x3B);
         yi_gif_ad(p++, YI_TEX0(fbp / 64), 6);
@@ -604,7 +604,7 @@ void func_0018A5E0(Sys597F00 *s)
     yi_gif_ad(p++, 0, 0x3F);
     n = p - pkt;
     pkt->w[0] |= n - 1;
-    func_00188D98((int)pkt, n);
+    yiScreff_SendPacket((int)pkt, n);
 
     pkt = p;
     yi_gif_tag(pkt, 0x8000, 0x10000000, 0xE);
@@ -615,7 +615,7 @@ void func_0018A5E0(Sys597F00 *s)
     yi_gif_ad(p++, 0x20000, 0x47);
     n = p - pkt;
     pkt->w[0] |= n - 1;
-    func_00188D98((int)pkt, n);
+    yiScreff_SendPacket((int)pkt, n);
 
     func_002DA610(0, 0);
     s->wC0E10++;

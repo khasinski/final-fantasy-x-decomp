@@ -7,7 +7,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void func_00178648(s32 a, s32 b) {
+void yiSendGifDma(s32 a, s32 b) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
@@ -24,8 +24,8 @@ void func_00178648(s32 a, s32 b) {
 }
 
 void func_001786F8(int a) {
-    func_00178648(a + 0x27640, 0x4007);
-    func_00178790(a);
+    yiSendGifDma(a + 0x27640, 0x4007);
+    yiSendTexFlush(a);
 }
 
 void func_00178730(int a) {
@@ -33,13 +33,13 @@ void func_00178730(int a) {
 
     if (st >= 2) {
         if (st < 5) {
-            func_00178648(a + 0x10, *(int *)(a + 0x13B10) - 1); /* DEBT(CAST) */
+            yiSendGifDma(a + 0x10, *(int *)(a + 0x13B10) - 1); /* DEBT(CAST) */
         }
     }
-    func_00178790(a);
+    yiSendTexFlush(a);
 }
 
-void func_00178790(int a) {
+void yiSendTexFlush(int a) {
     V2SndReq req;
     V2Quad *q;
 
@@ -52,5 +52,5 @@ void func_00178790(int a) {
     q->w4 = 0;
     q->wC = 0;
     req.w00 = 0x8001;
-    func_00178648((int)&req, 2); /* DEBT(TYPE): funcs.h takes the address as int */
+    yiSendGifDma((int)&req, 2); /* DEBT(TYPE): funcs.h takes the address as int */
 }

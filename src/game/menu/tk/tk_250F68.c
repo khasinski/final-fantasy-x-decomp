@@ -44,7 +44,7 @@ void TkMenuCtrlHdd(Task *t)
     }
 }
 
-/* DEBT(NAME): module guessed: event/command queue (func_00251360 posts a request, Sqs_CallRpc waits for the reply);
+/* DEBT(NAME): module guessed: event/command queue (SqsIopCommandAppend posts a request, Sqs_CallRpc waits for the reply);
  * many tiny wrappers below only differ in the command id. No source file name found in the ELF strings. */
 
 void func_00251068(void) {
@@ -76,7 +76,7 @@ void func_00251098(void) {
 
 /* Save checksum: CRC-16/CCITT (poly 0x1021, init 0xFFFF, inverted result) over SaveData with its checksum
  * field cleared. The table loop stops at 254, so tab[255] stays zero; real memory card saves verify with it. */
-int func_002510A0(int n, u8 *p)
+int TkCalcCrc16(int n, u8 *p)
 {
     u16 tab[256];
     int i;

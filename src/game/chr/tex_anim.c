@@ -29,7 +29,7 @@ void tex_anim_no_set(int a, int b, int c) {
     }
 }
 
-int func_00160808(int i) {
+int TexAnim_GetVersion(int i) {
     return D_0078D898[i].version;
 }
 
@@ -84,7 +84,7 @@ void chr_texanim_init(void) {
 }
 
 
-void func_00160978(void)
+void ChrMovie_MainIfActive(void)
 {
     if (D_00591F48 && D_00591F49 >= 0) {
         chr_movie_main(D_00591F49);
@@ -96,9 +96,9 @@ void func_001609A8(s32 x, s32 y, char *str) {
 
 void func_0015A568(u8 *out, int ch);
 void IpuBuildUploadChain(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
-void func_0015C068(s32 a0);
+void GsGifDmaStartChain(s32 a0);
 
-void func_001609B0(s32 x, s32 y, s32 c, s32 a3, s32 a4)
+void MovieDebug_DrawChar(s32 x, s32 y, s32 c, s32 a3, s32 a4)
 {
     s32 tbl[2];
     s32 idx;
@@ -111,26 +111,26 @@ void func_001609B0(s32 x, s32 y, s32 c, s32 a3, s32 a4)
         idx &= 1;
         func_0015A568((u8 *)a3, c);
         IpuBuildUploadChain(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);
-        func_0015C068(p2);
+        GsGifDmaStartChain(p2);
         func_002DA610(0, 0);
     } else {
         for (idx = 0; idx < 2; idx++) {
             func_0015A568((u8 *)a3, c);
             IpuBuildUploadChain(p2, a3, x, y + tbl[idx], 0x10, 0x10, 0x200, 0, 0, 0, 0);
-            func_0015C068(p2);
+            GsGifDmaStartChain(p2);
             func_002DA610(0, 0);
         }
     }
 }
 
-void func_00160B10(s32 x, s32 y, u8 *str, s32 a3, s32 a4)
+void MovieDebug_DrawString(s32 x, s32 y, u8 *str, s32 a3, s32 a4)
 {
     u8 c;
 
     func_002DA610(0, 0);
     while ((c = *str++) != 0) {
         if ((u32)(c - 0x20) < 0x60) {
-            func_001609B0(x, y, c, a3, a4);
+            MovieDebug_DrawChar(x, y, c, a3, a4);
         }
         x += 0x10;
     }
@@ -138,12 +138,12 @@ void func_00160B10(s32 x, s32 y, u8 *str, s32 a3, s32 a4)
 
 void func_00160BA8(void)
 {
-    if (func_0020D540()) {
+    if (TODebugGetPadPrintFlag()) {
         func_001609A8(0x20, 0x4C, D_0056B950);
     }
 }
 
-int func_00160BE0(int a) {
+int tex_anim_dlg(int a) {
     if (FFXIsPC() == 1) {
         return func_2072900(a);
     }
@@ -581,7 +581,7 @@ int chr_texanim_draw_sub_new(int index, int value)
                     }
                 }
             } else {
-                func_0020D540();
+                TODebugGetPadPrintFlag();
             }
             break;
         }

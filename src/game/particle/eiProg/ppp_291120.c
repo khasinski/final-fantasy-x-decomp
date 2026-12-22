@@ -366,7 +366,7 @@ void name(V2Vec4 *pos, V2Vec4 *color, const ScriptWorkRef *ref) \
     } \
 }
 
-DEFINE_MODEL_LIGHT(func_00291C40)
+DEFINE_MODEL_LIGHT(pppNeiMdlLightSetup)
 
 void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_PrEnt *ctx)
 {
@@ -403,10 +403,10 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
         LightLevels *p = scriptWorkRef(&param->lights.levels);
         draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
         draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
-        func_00291C40(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
-        func_00291C40(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
-        func_00291C40(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
-        func_00291C40(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
+        pppNeiMdlLightSetup(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
+        pppNeiMdlLightSetup(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
+        pppNeiMdlLightSetup(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
+        pppNeiMdlLightSetup(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
     }
     draw.workBuffer = D_00303550;
     draw.matrix = base->m50;
@@ -421,7 +421,7 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
 }
 
-DEFINE_MODEL_LIGHT(func_00292008)
+DEFINE_MODEL_LIGHT(pppNeiMdlSemiLightSetup)
 
 void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *param, T6_PrEnt *ctx)
 {
@@ -454,10 +454,10 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
         LightLevels *p = scriptWorkRef(&param->lights.levels);
         draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
         draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
-        func_00292008(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
-        func_00292008(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
-        func_00292008(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
-        func_00292008(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
+        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
+        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
+        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
+        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
     }
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
@@ -479,7 +479,7 @@ void pppNeiDrawMdlTsPointLightCon(ScriptWork *base, T6_PrEnt *ctx)
     PARTICLE_RESET_UV(w);
 }
 
-DEFINE_MODEL_LIGHT(func_002923F0)
+DEFINE_MODEL_LIGHT(pppNeiMdlTsLightSetup)
 #undef DEFINE_MODEL_LIGHT
 
 void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *param, T6_PrEnt *ctx)
@@ -521,10 +521,10 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
         LightLevels *p = scriptWorkRef(&param->lights.levels);
         draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
         draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
-        func_002923F0(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
-        func_002923F0(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
-        func_002923F0(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
-        func_002923F0(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
+        pppNeiMdlTsLightSetup(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
+        pppNeiMdlTsLightSetup(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
+        pppNeiMdlTsLightSetup(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
+        pppNeiMdlTsLightSetup(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
     }
     draw.workBuffer = D_00303550;
     draw.matrix = base->m50;
@@ -663,7 +663,7 @@ void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *para
         key = &hdr->frames[w->frame.word];
         ofs = key->offset;
         shapeWork.draw.packet = D_006A3BCC;
-        D_006A3BCC = func_002CD590(shapePacketAt(hdr, ofs), &shapeWork.draw);
+        D_006A3BCC = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
     }
     if (D_006A3BC4 == 0) {
         w->elapsed += param->step;
@@ -739,14 +739,14 @@ void pppNeiChrPointLightDraw(ScriptWork *base, const ModelEvent *event, T6_PrEnt
     }
 }
 
-void func_00293138(void) {
+void pppNeiChrPointLightCon(void) {
 }
 
-void func_00293140(void) {
+void pppNeiChrPointLightDes(void) {
 }
 
 void func_00293148(void) {
-    func_00266EA0(&D_0036F1F0);
+    pppCallbackListInit(&D_0036F1F0);
 }
 
 void func_00293158(void *unused1, void *unused2) {
@@ -758,7 +758,7 @@ void func_00293160(void *unused1, void *unused2) {
 void func_00293168(void) {
 }
 
-void *func_00293170(HHead *h, int size) {
+void *pppDbgAlloc(HHead *h, int size) {
     return pppAlloc(h, size);
 }
 

@@ -181,12 +181,12 @@ float Ch_SetClipZ(Chr *chr, float v)
     return old;
 }
 
-s8 func_00110900(Chr *chr)
+s8 Ch_GetResHide(Chr *chr)
 {
     return chr->b18C;
 }
 
-void func_00110908(Chr *chr, s8 v)
+void Ch_SetResHide(Chr *chr, s8 v)
 {
     chr->b18C = v;
 }

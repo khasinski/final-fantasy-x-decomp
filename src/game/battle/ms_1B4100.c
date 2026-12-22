@@ -13,7 +13,7 @@
 
 void MsBtlChrInit(void);
 
-void func_001B4100(void) {
+void MsBtlChrInitMem(void) {
     D_00662570 = 0;
     D_00662574 = 0;
     D_00662578 = 0;
@@ -34,12 +34,12 @@ u8 *MsGetChrTop(void) {
 
 void MsBtlChrFreeMem(void) {
     if (D_00662570 != 0) {
-        func_0011D590(D_00662570, 5);
+        user_free(D_00662570, 5);
     }
     if (D_00662578 != 0) {
-        func_0011D590(D_00662578, 5);
+        user_free(D_00662578, 5);
     }
-    func_001B4100();
+    MsBtlChrInitMem();
 }
 
 void MsBtlChrInit(void) {
@@ -91,7 +91,7 @@ BtlChr *MsGetWeapon(int id, int flag) {
     return 0;
 }
 
-int func_001B4350(int id, BtlChr *p, int flags) {
+int MsChrDispose(int id, BtlChr *p, int flags) {
     int r = 0;
     Chr *chr = p->chr;
     s32 a;
@@ -122,7 +122,7 @@ int func_001B4350(int id, BtlChr *p, int flags) {
             ChN_DataDispose(m, 0);
         }
         if (p->file.buffer != 0) {
-            func_0011D590(p->file.buffer, 5);
+            user_free(p->file.buffer, 5);
             p->file.buffer = 0;
         }
         if (id < 31) {
@@ -154,7 +154,7 @@ void MsBtlChrFreeAll(void)
             flags |= 4;
         }
         c->f3E = 0;
-        func_001B4350(i, c, flags);
+        MsChrDispose(i, c, flags);
     }
 }
 
@@ -181,7 +181,7 @@ void MsBtlChrFree(s32 id, s32 v)
     MsResetBindEffect(id);
     MsStatusEffectClear(id);
     MsAtelRequestCancel(2, 0, id + 5);
-    func_001B4350(id, chr, v);
+    MsChrDispose(id, chr, v);
     do
     {
         MsWeaponDispose(id, i, v, MsGetWeapon(id, i));
@@ -248,13 +248,13 @@ Chr *MsBtlChrRegist(int a, s32 model)
     Ch_SetSp(chr, 0.0f);
     Ch_SetTransparent(chr, 1.0f, 0);
     Ch_EffectSetEffectLevel(chr, c->fAEC);
-    func_001B4900(c);
+    MsSetNormalCalc(c);
     MsSetMotBinAddress(c, c->f17B);
     MsSetChrEngine(chr, c);
     if (c->effectResource == 0) {
         c->effectResource = Ch_EffectGetResidentPtr(chr);
     }
-    func_00298E30();
+    op_et_chrhd_bind_en();
     show = 1;
     {
         int fd = c->fFD;
@@ -278,7 +278,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
     return chr;
 }
 
-int func_001B4900(BtlChr *p) {
+int MsSetNormalCalc(BtlChr *p) {
     int r = p->normalCalc.flags != 0;
     if (p->chr != 0) {
         Ch_SetCalcNorm2(p->chr, r);
@@ -294,7 +294,7 @@ int MsResetNormalCalc(void) {
         if (c->normalCalc.bytes.temporary != 0) {
             n++;
             c->normalCalc.bytes.temporary = 0;
-            func_001B4900(c);
+            MsSetNormalCalc(c);
         }
     }
     return n;
@@ -498,7 +498,7 @@ int MsAttachWeapon(int id, int i)
     chr = s->chr;
     t = MsGetChrHandle(id);
     if (chr != 0 && t != 0 && c->f175 != 0) {
-        func_001B51A0(id, 1);
+        MsHideArm(id, 1);
         Ch_BindToElem(chr, t, s->fD);
         if (c->f176[i] != 0) {
             c->f176[i] = 0;
@@ -536,7 +536,7 @@ int MsDetachWeapon(int id, int i)
     t = MsGetChrHandle(id);
     if (chr != 0 && c->f175 != 0) {
         c->f176[i] = 1;
-        func_001B51A0(id, 0);
+        MsHideArm(id, 0);
         Ch_OptposGet(t, s->fD, pos);
         f = Ch_GetRot(t);
         Ch_BindToElem(chr, 0, 0);
@@ -547,7 +547,7 @@ int MsDetachWeapon(int id, int i)
     return 0;
 }
 
-void func_001B51A0(int id, int a) {
+void MsHideArm(int id, int a) {
     Chr *p;
 
     if (id == 6) {
@@ -560,7 +560,7 @@ void func_001B51A0(int id, int a) {
     }
 }
 
-int func_001B5208(u8 id) {
+int MsGetChrInBattle(u8 id) {
     BtlChr *c;
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);

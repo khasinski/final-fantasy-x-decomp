@@ -7,7 +7,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void func_00235C38(Task *o)
+void TkMenuCtrlAskYesNoWindow(Task *o)
 {
     s32 *state = &o->state;
     u16 trig;
@@ -79,7 +79,7 @@ again:
     }
 }
 
-void func_00246238(u8 *text, int x, int y);
+void TkMenuDrawEasyMes1612(u8 *text, int x, int y);
 void TkMenuDrawEasyMes1612WithMacro(u8 *text, int macro, int x, int y);
 
 void TkMenuDrawAskYesNoWindow(Task *o)
@@ -120,12 +120,12 @@ void TkMenuDrawAskYesNoWindow(Task *o)
             s32 y0 = y + h;
             s32 y2 = y0 + 8;
 
-            func_00246238(o->data.prompt.first, x2, y2);
+            TkMenuDrawEasyMes1612(o->data.prompt.first, x2, y2);
             if (o->selection == 0) {
                 TkMenuDrawSp30(x2, y2, w2);
             }
             y2 = y0 + 0x17;
-            func_00246238(o->data.prompt.second, x2, y2);
+            TkMenuDrawEasyMes1612(o->data.prompt.second, x2, y2);
             if (o->selection != 0) {
                 TkMenuDrawSp30(x2, y2, w2);
             }
@@ -137,12 +137,12 @@ void TkMenuDrawAskYesNoWindow(Task *o)
 int func_00235F48(Task *window) { return 1; }
 
 void TkMenuDrawAskYesNoWindow();
-Task *func_00235F50(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
+Task *TkMenuOpenAskYesNoWindowMain(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     Task *temp_2;
 
     temp_2 = TkMenuMainAllocWindow();
     D_0032602C = temp_2;
-    temp_2->update = func_00235C38;
+    temp_2->update = TkMenuCtrlAskYesNoWindow;
     temp_2->draw = TkMenuDrawAskYesNoWindow;
     temp_2->canClose = func_00235F48;
     temp_2->onRegister = 0;
@@ -163,7 +163,7 @@ Task *func_00235F50(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     return temp_2;
 }
 
-void func_00236020(void)
+void TkMenuCloseAskYesNoWindow(void)
 {
     if (D_0032602C) {
         D_0032602C->closeRequested = 1;
@@ -171,15 +171,15 @@ void func_00236020(void)
     }
 }
 
-Task *func_00236040(u8 *a0, u8 *a1, u8 *a2) { return func_00235F50(a0, a1, a2, 0); }
+Task *TkMenuOpenAskYesNoWindow(u8 *a0, u8 *a1, u8 *a2) { return TkMenuOpenAskYesNoWindowMain(a0, a1, a2, 0); }
 
-Task *func_00236060(u8 *a0, u8 *a1, u8 *a2, int a3) { return func_00235F50(a0, a1, a2, a3); }
+Task *TkMenuOpenAskYesNoWindow2(u8 *a0, u8 *a1, u8 *a2, int a3) { return TkMenuOpenAskYesNoWindowMain(a0, a1, a2, a3); }
 
-Task *func_00236080(void) {
+Task *TkMenuGetAskYesNoWindow(void) {
     return D_0032602C;
 }
 
-void func_00236090(Task *o)
+void TOMenuCtrlYesNoWindow(Task *o)
 {
     s32 *state = &o->state;
     u16 trig;

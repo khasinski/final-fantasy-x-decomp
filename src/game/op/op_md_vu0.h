@@ -170,7 +170,7 @@ typedef char OmdDrawRecordCheck[
  */
 
 /* INLINE_ASM: Copy one quadword through $v0. Evidence: both addresses are materialised as zero-offset base registers,
- * as asm operands require; a plain C quadword copy folds the offsets into lq/sq (LEV 21 in func_002C9B78). */
+ * as asm operands require; a plain C quadword copy folds the offsets into lq/sq (LEV 21 in op_md_chara_path3). */
 #define OP_MD_COPY_QW(dst, src) \
     __asm__ volatile( \
         "lq $2, 0x0(%1)\n\t" \
@@ -1905,7 +1905,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* --- func_002CBCC0 (planar shadow model renderer) --- */
+/* --- op_md_draw_const_z (planar shadow model renderer) --- */
 
 /* INLINE_ASM: Transform s16 model vertices through two VU0 matrices into the scratchpad buffers. Evidence: vnop
  * padding for VU0 pipeline hazards; COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions;

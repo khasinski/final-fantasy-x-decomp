@@ -27,7 +27,7 @@ void func_002D9198(char *arg0, char *arg1, int arg2)
 }
 
 /* DEBT(CAST) */
-void func_002D9208(char *arg0, char *arg1) {
+void TkMcMakePath(char *arg0, char *arg1) {
     char sp[0x400];
     char *temp_2;
 
@@ -56,7 +56,7 @@ int func_002D92B8(void)
     return D_005661E8;
 }
 
-int func_002D92C8(void)
+int FFXGetHddEnable(void)
 {
     return D_005661EC;
 }
@@ -154,7 +154,7 @@ void TkSg_IOPInit(void)
     } else {
         dir = D_00576400;
     }
-    if (func_002D92C8() != 0) {
+    if (FFXGetHddEnable() != 0) {
         hdd_ok = 1;
         hdd_flag = 1;
     } else {

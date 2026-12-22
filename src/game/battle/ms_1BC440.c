@@ -24,7 +24,7 @@ extern u8 D_0056E538[];
 extern void MsRandMize(s32);
 extern void MsInitSaveWeaponEquipFlag(void);
 extern void TkInitSaveWork(void);
-extern void func_00265B58(void *);
+extern void AbmapBuildInitialSave(void *);
 
 void MsSetSaveStartGame(void)
 {
@@ -37,23 +37,23 @@ void MsSetSaveStartGame(void)
     GetCD()->f10(0xD);
 
     sz = GetCD()->f14(3);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(sz, 5, D_0056E500, -1);
     GetCD()->readFile(3, buf, 0, 0);
     GetCD()->f8(0);
     D_003194D0.menu = *(SaveMenu *)MsGetExcelData(0, buf, 0);
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
 
     sz = GetCD()->f14(4);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(sz, 5, D_0056E508, -1);
     GetCD()->readFile(4, buf, 0, 0);
     GetCD()->f8(0);
     D_003194D0.party = *(SaveParty *)MsGetExcelData(0, buf, 0);
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
 
     sz = GetCD()->f14(5);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(sz, 5, D_0056E518, -1);
     GetCD()->readFile(5, buf, 0, 0);
     GetCD()->f8(0);
@@ -77,10 +77,10 @@ void MsSetSaveStartGame(void)
             }
         }
     }
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
 
     sz = GetCD()->f14(1);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(sz, 5, D_0056E528, -1);
     GetCD()->readFile(1, buf, 0, 0);
     GetCD()->f8(0);
@@ -96,15 +96,15 @@ void MsSetSaveStartGame(void)
             *name_dst++ = name_src[j];
         }
     }
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
 
     sz = GetCD()->f14(0x1F);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(sz, 5, D_0056E538, -1);
     GetCD()->readFile(0x1F, buf, 0, 0);
     GetCD()->f8(0);
     D_003194D0.commandPanel = *(SaveCommandPanel *)MsGetExcelData(0, buf, 0);
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
 
     MsRandMize(D_003194D0.party.seedOffset + (s32)TkGetTotalSyncVCounter());
 
@@ -125,7 +125,7 @@ void MsSetSaveStartGame(void)
     MsSetSaveConfigEnglish(0);
     MsInitSaveWeaponEquipFlag();
     TkInitSaveWork();
-    func_00265B58(D_0031B6BC);
+    AbmapBuildInitialSave(D_0031B6BC);
 }
 
 void MsDebugFullMember(void) {
@@ -170,7 +170,7 @@ void MsDebugFullCommand(void) {
 
     GetCD()->f10(0xD);
     sz = GetCD()->f14(1);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(sz, 5, D_0056E528, -1);
     GetCD()->readFile(1, buf, 0, 0);
     GetCD()->f8(0);
@@ -184,7 +184,7 @@ void MsDebugFullCommand(void) {
             dst++;
         }
     }
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
     for (i = 0; i < 0x83; i++) {
         D_003194D0.party.sharedCommandBits[i / 16] |= (1 << (i & 15));
     }
@@ -227,7 +227,7 @@ void MsDebugClearItems(void) {
     }
 }
 
-void func_001BCF50(int d) {
+void MsDebugAddItem(int d) {
     SaveData *s = &D_003194D0;
     int i;
     for (i = 0; i < 0x70; i++) {
@@ -337,11 +337,11 @@ int MsGetCheckEnglish(void) {
     return (FFXGetLang() == 1) ? 0 : -1;
 }
 
-void func_001BD300(void) {
+void MsChangeBattleMessageFlag(void) {
     D_003172F0.f2147 = (D_003172F0.f2147 + 1) & 1;
 }
 
-int func_001BD320(void) {
+int MsGetBattleMessageFlag(void) {
     int r = 0;
     if (MsGetCheckEnglish() != 0) {
         r = -1;
@@ -371,7 +371,7 @@ int MsSetSaveConfigEnglish(int a) {
     }
 }
 
-int func_001BD430(void) {
+int MsGetSaveConfigVibrate(void) {
     return (D_0031D1DC.options.flags >> 4) & 1;
 }
 
@@ -635,7 +635,7 @@ char *MsGetSaveChrName(int id) {
     return 0;
 }
 
-int func_001BDDC8(int v) {
+int MsGetSaveChrNameSize(int v) {
     return 0x14;
 }
 
@@ -695,7 +695,7 @@ not_found:;
             }
         }
     } else {
-        if (func_001BE1F8(id) == 0) {
+        if (MsGetSavePlyLeft(id) == 0) {
             D_0031EA9C[id].partyFlags &= ~1;
             p = MsGetSaveInParty(0);
             for (i = 0; i < 0x14; i++) {
@@ -769,11 +769,11 @@ int MsExchangeSaveParty(int a, int b) {
     return 0;
 }
 
-int func_001BE1F8(u8 id) {
+int MsGetSavePlyLeft(u8 id) {
     return (D_0031EA9C[id].partyFlags >> 1) & 1;
 }
 
-void func_001BE220(u8 id, int on) {
+void MsSetSavePlyLeft(u8 id, int on) {
     D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~2) | ((on & 1) << 1);
 }
 
@@ -954,7 +954,7 @@ int func_001BE7B8(int id) {
     return D_003194D0.slot[(u8)id].sphereLevels;
 }
 
-int func_001BE7D8(int a, int n) {
+int MsPaySaveSP(int a, int n) {
     u8 i = a;
     int v = D_003194D0.slot[i].sphereLevels - n;
 
@@ -1219,7 +1219,7 @@ SaveMenu *MsGetSaveMenu(void) {
     return &D_0031D1DC;
 }
 
-SaveCommandPanel *func_001BF400(void) {
+SaveCommandPanel *MsGetSaveMenuPanel(void) {
     return &D_0031D1F8;
 }
 
@@ -1372,7 +1372,7 @@ int MsSaveAddInfoData(int id, int kind) {
 int MsGetSaveCommandMenuPanel(int cmd) {
     int r = 0;
     if ((cmd >> 12) == 3) {
-        SaveCommandPanel *p = func_001BF400();
+        SaveCommandPanel *p = MsGetSaveMenuPanel();
         int i;
         int m;
         if (cmd < 0x3060) {
@@ -1403,7 +1403,7 @@ int MsSetSaveCommandMenuPanel(int cmd, int enabled)
 {
     int result = 0;
     if ((cmd >> 12) == 3) {
-        SaveCommandPanel *p = func_001BF400();
+        SaveCommandPanel *p = MsGetSaveMenuPanel();
         int i, clear;
         int mask;
         if (cmd < 0x3060) {

@@ -51,7 +51,7 @@ void Sg_GsloadSetBase(ChrTextureUpload *t)
     t->pk.bitbltbuf.DBP = t->tbp;
 }
 
-R0Pkt *func_00116E50(R0Pkt *pkt, ChrTextureUpload *t)
+R0Pkt *Ch_TextureUploadPktWrite(R0Pkt *pkt, ChrTextureUpload *t)
 {
     R0Pkt *ret;
 
@@ -64,7 +64,7 @@ R0Pkt *func_00116E50(R0Pkt *pkt, ChrTextureUpload *t)
     return ret;
 }
 
-void func_00116EB0(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh)
+void Sg_GsloadInitPacket(V0GsLoadPk *p, int dbw, int dpsm, int dsax, int dsay, int rrw, int rrh)
 {
     func_002EF0D0(p, 0, sizeof(V0GsLoadPk));
     p->vif1 = 0x51000005;
@@ -90,7 +90,7 @@ void Ch_TextureSetImage(ChrTextureImage *h, ChrTextureUpload *t)
     t->tbw = h->w >> 6;
     t->data = h->data;
     t->blocks = h->blocks;
-    func_00116EB0(&t->pk, t->tbw, h->psm, h->x, h->y, h->w, h->h);
+    Sg_GsloadInitPacket(&t->pk, t->tbw, h->psm, h->x, h->y, h->w, h->h);
 }
 
 void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t)
@@ -106,7 +106,7 @@ void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t)
     }
     t->data = (u32)in->data;
     t->blocks = t->n.h;
-    func_00116EB0(&t->pk, 1, 0, 0, 0, 16, rrh);
+    Sg_GsloadInitPacket(&t->pk, 1, 0, 0, 0, 16, rrh);
 }
 
 void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
@@ -226,7 +226,7 @@ u16 Ch_TextureGetNbImage(Chr *chr)
     return s->imageCount;
 }
 
-u16 func_00117580(Chr *chr)
+u16 Ch_TextureGetNbClut(Chr *chr)
 {
     ChrParamSub *s = chr->param->sub14;
 
@@ -382,7 +382,7 @@ void Ch_ClutDispose(void *p)
 
     if (chr->cluts && op_get_chr_status_stone(chr) == 0) {
         Ch_ClutEnable(chr, 0);
-        func_0011D590(chr->cluts, 6);
+        user_free(chr->cluts, 6);
         chr->cluts = 0;
     }
 }
@@ -442,7 +442,7 @@ void Ch_ClutCreate(Chr *chr)
             src = sub->palettes[i].data;
             off = dataOff + clutCopySize(src);
         }
-        func_0011C348(0x40);
+        Sg_MemSetAlign(0x40);
         chr->cluts = user_malloc(off, 6, D_005699E8, 0x1CA);
         func_002F0008(name, D_005699F8, (char *)chr->w04);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);

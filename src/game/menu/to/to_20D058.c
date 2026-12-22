@@ -55,7 +55,7 @@ void TODrawMovieMessage(void)
 
     Sg_GetDBuffDC(&dc);
     if (Sg_GetDispMode() != 0) {
-        func_0020EC88();
+        TODapsDraw();
     }
     if (D_003238C8 != 0 && ((MsGetSaveMenu()->options.flags >> 9) & 1) && Sg_GetDispMode() != 0) {
         TOTransTexture();
@@ -65,12 +65,12 @@ void TODrawMovieMessage(void)
         if (Sg_GetDispMode() == 6) {
             TOMakePktScissor(0, 0, 0x1FF, 0x19F);
         } else {
-            func_001F1E18(0x108, 8, 0, 0);
-            func_001F1E70(0x7000, 0x7300);
+            TOMakePktFrame(0x108, 8, 0, 0);
+            TOMakePktXYOffset(0x7000, 0x7300);
             TOMakePktScissor(0, 0, 0x1FF, 0x7F);
             TOMakePktDirectBoxXYWH(0, 0, 0x200, 0x80, 0, 0, 0, 0);
         }
-        func_001EFB08();
+        TOBtlInitGS();
         TODrawWindow(0);
         TODrawMessage(0);
         TOClosePktbuff();
@@ -78,17 +78,17 @@ void TODrawMovieMessage(void)
         if (Sg_GetDispMode() != 0 && Sg_GetDispMode() != 6) {
             TOOpenPktbuff();
             if ((dc & 1) == 0) {
-                func_001F1E18(db->page[0].draw[0].bits.frame.FBP, db->page[0].draw[0].bits.frame.FBW, db->page[0].draw[0].bits.frame.PSM, (s32)db->page[0].draw[0].bits.frame.FBMSK);
+                TOMakePktFrame(db->page[0].draw[0].bits.frame.FBP, db->page[0].draw[0].bits.frame.FBW, db->page[0].draw[0].bits.frame.PSM, (s32)db->page[0].draw[0].bits.frame.FBMSK);
             } else {
-                func_001F1E18(db->page[1].draw[0].bits.frame.FBP, db->page[1].draw[0].bits.frame.FBW, db->page[1].draw[0].bits.frame.PSM, (s32)db->page[1].draw[0].bits.frame.FBMSK);
+                TOMakePktFrame(db->page[1].draw[0].bits.frame.FBP, db->page[1].draw[0].bits.frame.FBW, db->page[1].draw[0].bits.frame.PSM, (s32)db->page[1].draw[0].bits.frame.FBMSK);
             }
-            func_001F1E70(0x7000, 0x7300);
+            TOMakePktXYOffset(0x7000, 0x7300);
             TOMakePktScissor(0, 0, 0x27F, 0x19F);
             _to_TOMkpMovieMessageImage(0x2100, 0, 0x120, 0x280, 0x80);
             if ((dc & 1) == 0) {
-                func_001F1E70(db->page[0].draw[0].bits.xyoffset.OFX, db->page[0].draw[0].bits.xyoffset.OFY);
+                TOMakePktXYOffset(db->page[0].draw[0].bits.xyoffset.OFX, db->page[0].draw[0].bits.xyoffset.OFY);
             } else {
-                func_001F1E70(db->page[1].draw[0].bits.xyoffset.OFX, db->page[1].draw[0].bits.xyoffset.OFY);
+                TOMakePktXYOffset(db->page[1].draw[0].bits.xyoffset.OFX, db->page[1].draw[0].bits.xyoffset.OFY);
             }
             TOClosePktbuff();
             TODrawKick();
@@ -141,7 +141,7 @@ void func_0020D530(void)
     D_00323958 = 0;
 }
 
-int func_0020D540(void)
+int TODebugGetPadPrintFlag(void)
 {
     return 0;
 }

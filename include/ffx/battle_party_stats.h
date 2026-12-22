@@ -9,12 +9,12 @@
 #include "ffx/funcs.h"
 
 /* c_1A2D58 */
-int func_001B6E48(int id, float *out);
+int MsGetChrDir(int id, float *out);
 float rcefAngleWrap(float a);
 float acosf(float a); /* newlib libm acosf wrapper (wf_acos.c, name "acosf") */
 
 /* c_1A65E0 */
-int func_001A65E0(int id);
+int MsCameraFindTopSlot(int id);
 
 /* c_1E08F0 */
 int MsSystemMessageOpen(int a);
@@ -26,7 +26,7 @@ int MsThreatProcess(int id, BtlChr *c);
 extern char D_0056F8D0[]; /* source file name string passed to user_malloc */
 void Ch_RegMotionEntryCache(void *h);
 void Ch_RegMotionSetup(void *data);
-void func_001E1AA8(CdReadRequest *req);
+void MsRegMotionReadDone(CdReadRequest *req);
 
 /* c_1E5EF8, c_1C3578, c_1DC060 */
 int MsDeathEffectStart(int id, int kind);
@@ -53,7 +53,7 @@ void TOBtlInitLuluLimitWindow(void);
 void TOBtlOpenLuluLimitWindow(int a);
 
 /* c_1E8F58, c_1E9F68 */
-int func_001B81E8(int id, int mask);
+int MsSetChrTarget(int id, int mask);
 
 /* c_1DAF08 */
 int MsDamageCheckDeath(int a, int b, int c, int d);

@@ -49,7 +49,7 @@ int Native_403e_PlayerSetDirFix(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_403f_CameraGetYaw(void) {
-    func_00116388();
+    Sg_CameraYawStore();
     return 0;
 }
 

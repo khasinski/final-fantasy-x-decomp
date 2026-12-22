@@ -8,7 +8,7 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 
-void *func_00201760(void *list, int idx, int x, int y, u32 col)
+void *TOAdpMenuSheetCell(void *list, int idx, int x, int y, u32 col)
 {
     Qword *p = (Qword *)list;
     Quad32 *q;
@@ -30,7 +30,7 @@ void *func_00201760(void *list, int idx, int x, int y, u32 col)
     return TOAdpXYZ2Offset(q, x + 0xAA, y + 0xE);
 }
 
-void func_002018D8(int idx, int x, int y)
+void TOMkpMenuSheetCell(int idx, int x, int y)
 {
     GIF_CUR()->ul64[0] = 0x90AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEEUL;
@@ -48,26 +48,26 @@ void func_002018D8(int idx, int x, int y)
     GIF_CUR()->ul64[1] = 6;
     GIF_NEXT();
     TOGsWords4(0x80, 0x80, 0x80, 0x80);
-    func_001FB550((idx / 9) * 0xAA, (idx % 9) * 0xE);
-    func_001FB678(x, y);
-    func_001FB550((idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
-    func_001FB678(x + 0xAA, y + 0xE);
+    TOGsXY2((idx / 9) * 0xAA, (idx % 9) * 0xE);
+    TOGsXYZ2Offset(x, y);
+    TOGsXY2((idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);
+    TOGsXYZ2Offset(x + 0xAA, y + 0xE);
     TOCtrlPkt();
 }
 
-void *func_00201A68(void *list, int a, int x, int y)
+void *TOAddPktSheetCellPlate(void *list, int a, int x, int y)
 {
-    list = func_001FF020(list, 0xDA, 0xDB, x, y, 0xD5, 0x80000000, 0x80000000);
-    return func_00201760(list, a, x + 0x15, y + 5, 0x80808080);
+    list = TOAdpShapePair(list, 0xDA, 0xDB, x, y, 0xD5, 0x80000000, 0x80000000);
+    return TOAdpMenuSheetCell(list, a, x + 0x15, y + 5, 0x80808080);
 }
 
-void *func_00201AE0(void *list, int a, int x, int y, u32 c0, u32 c1)
+void *TOAddPktSheetCellPlateRGBA(void *list, int a, int x, int y, u32 c0, u32 c1)
 {
-    list = func_001FF020(list, 0xDA, 0xDB, x, y, 0xD5, c0 & 0xFF000000, c1 & 0xFF000000);
-    return func_00201760(list, a, x + 0x15, y + 5, c0 & 0xFF000000);
+    list = TOAdpShapePair(list, 0xDA, 0xDB, x, y, 0xD5, c0 & 0xFF000000, c1 & 0xFF000000);
+    return TOAdpMenuSheetCell(list, a, x + 0x15, y + 5, c0 & 0xFF000000);
 }
 
-void func_00201B60(int x, int y, int w)
+void TOMkpShapeThreePartBar(int x, int y, int w)
 {
     int y1 = y - 4;
 
@@ -76,7 +76,7 @@ void func_00201B60(int x, int y, int w)
     TOMkpShapeXYWHC2(0x1F5, x, y1, w, 0, 0x80808080, 0x80808080);
 }
 
-float func_00201BE0(int a, int b)
+float TOEaseOutSquare(int a, int b)
 {
     float r = 1.0f - (float)a / (float)b;
 
@@ -89,7 +89,7 @@ float RatioSquared(s32 a, s32 b)
     return r * r;
 }
 
-float func_00201C40(s32 arg0, s32 arg1)
+float TOEaseCosine(s32 arg0, s32 arg1)
 {
     float angle;
 
@@ -109,7 +109,7 @@ float func_00201C40(s32 arg0, s32 arg1)
     return angle * 0.5f;
 }
 
-void func_00201CD0(void)
+void TOClearAllEntries(void)
 {
     int i;
 
@@ -187,7 +187,7 @@ void TOClearEntry(int i)
     }
 }
 
-CmdRec *func_00201F50(int i, CmdRec *list)
+CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
 {
     if (D_006672D8[i].h0 == 0) return list;
     {
@@ -195,16 +195,16 @@ CmdRec *func_00201F50(int i, CmdRec *list)
             D_006672D8[i].hA++;
         }
         D_006672D8[i].h8 = D_006672D8[i].h6 * RatioSquared(D_006672D8[i].hA, D_006672D8[i].hC);
-        list = func_001FE170(list, 0xE2, D_006672D8[i].h2 - 5, D_006672D8[i].h4);
+        list = TOAddPktShapeXY(list, 0xE2, D_006672D8[i].h2 - 5, D_006672D8[i].h4);
         list = func_001FE1C8(list, 0xE3, D_006672D8[i].h2 + 11, D_006672D8[i].h4, D_006672D8[i].h8 - 11, 0, 0x80808080, 0x80808080);
-        list = func_001FE170(list, 0xE4, D_006672D8[i].h2 + D_006672D8[i].h8, D_006672D8[i].h4);
+        list = TOAddPktShapeXY(list, 0xE4, D_006672D8[i].h2 + D_006672D8[i].h8, D_006672D8[i].h4);
     }
     return list;
 }
 
 /* Text window measuring helpers (TextWin). Module guess: meswin.c-like. */
 
-void func_002020A0(int i)
+void TOMkpWindowEntryBar(int i)
 {
     if (D_006672D8[i].h0 != 0) {
         if (D_006672D8[i].hA < D_006672D8[i].hC) {

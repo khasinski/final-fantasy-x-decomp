@@ -134,7 +134,7 @@ typedef struct {
     s64 d20;
 } YiCopyAD78;
 
-void func_0017AB10(void *dst, void *src) {
+void yiCopyVec4(void *dst, void *src) {
     float *out = dst;
     float *in = src;
     s32 i = 3;
@@ -153,9 +153,9 @@ void func_0017AB40(void *arg0, void *arg1) {
     dst->h80 = src->h00;
     dst->h82 = src->h02;
     dst->h84 = src->h04;
-    func_0017AB10(dst->v50, src->v50);
-    func_0017AB10(dst->v60, src->v60);
-    func_0017AB10(dst->v70, src->v70);
+    yiCopyVec4(dst->v50, src->v50);
+    yiCopyVec4(dst->v60, src->v60);
+    yiCopyVec4(dst->v70, src->v70);
 }
 
 void func_0017ABA8(void *arg0, void *arg1) {
@@ -165,9 +165,9 @@ void func_0017ABA8(void *arg0, void *arg1) {
     dst->h00 = src->h80;
     dst->h02 = src->h82;
     dst->h04 = src->h84;
-    func_0017AB10(dst->v50, src->v50);
-    func_0017AB10(dst->v60, src->v60);
-    func_0017AB10(dst->v70, src->v70);
+    yiCopyVec4(dst->v50, src->v50);
+    yiCopyVec4(dst->v60, src->v60);
+    yiCopyVec4(dst->v70, src->v70);
 }
 
 void func_0017AC10(void *arg0, void *arg1) {
@@ -180,9 +180,9 @@ void func_0017AC10(void *arg0, void *arg1) {
     dst->f38 = src->f40;
     dst->f3C = src->f44;
     dst->w48 = src->w4C;
-    func_0017AB10(dst->v00, src->v10);
-    func_0017AB10(dst->v10, src->v20);
-    func_0017AB10(dst->v20, src->v30);
+    yiCopyVec4(dst->v00, src->v10);
+    yiCopyVec4(dst->v10, src->v20);
+    yiCopyVec4(dst->v20, src->v30);
 }
 
 void func_0017AC88(void *arg0, void *arg1) {
@@ -195,9 +195,9 @@ void func_0017AC88(void *arg0, void *arg1) {
     dst->f44 = src->f3C;
     dst->w04 = src->h36;
     dst->w4C = src->w48;
-    func_0017AB10(dst->v10, src->v00);
-    func_0017AB10(dst->v20, src->v10);
-    func_0017AB10(dst->v30, src->v20);
+    yiCopyVec4(dst->v10, src->v00);
+    yiCopyVec4(dst->v20, src->v10);
+    yiCopyVec4(dst->v30, src->v20);
 }
 
 typedef struct { u8 b[4]; } B4;
@@ -255,8 +255,8 @@ void yiObjLoad(V2Save17AE *save, V2State17AE *state) {
     save->h84 = (u16) state->w04;
     save->h86 = (u16) state->h30;
     save->w88 = (s32) state->w08;
-    CALL_func_0017AB10_INT(save->v50, state->v10);
-    CALL_func_0017AB10_INT(save->v60, state->v20);
+    CALL_yiCopyVec4_INT(save->v50, state->v10);
+    CALL_yiCopyVec4_INT(save->v60, state->v20);
     dst = save->h90;
     src = state->h38;
     remaining = 3;
@@ -283,8 +283,8 @@ void func_0017AE98(V2State17AE *state, V2Save17AE *save)
     state->w04 = (s32) save->h84;
     state->h30 = (u16) save->h86;
     state->w08 = (s32) save->w88;
-    CALL_func_0017AB10_INT(state->v10, save->v50);
-    CALL_func_0017AB10_INT(state->v20, save->v60);
+    CALL_yiCopyVec4_INT(state->v10, save->v50);
+    CALL_yiCopyVec4_INT(state->v20, save->v60);
     dst = state->h38;
     src = save->h90;
     remaining = 3;
@@ -307,12 +307,12 @@ void yiCameraLoad(Obj17A110 *o, V2Save17A *s)
     o->f38 = s->f08;
     o->h36 = s->h04;
     o->h34 = s->h06;
-    func_0017AB10(o->v00, s->v10);
-    func_0017AB10(o->v10, s->v20);
-    func_0017AB10(o->v20, s->v30);
+    yiCopyVec4(o->v00, s->v10);
+    yiCopyVec4(o->v10, s->v20);
+    yiCopyVec4(o->v20, s->v30);
 }
 
-void func_0017AFB0(V2Save17A *s, Obj17A110 *o)
+void yiCameraSave(V2Save17A *s, Obj17A110 *o)
 {
     s->h00 = o->h30;
     s->w0C = o->w48;
@@ -320,9 +320,9 @@ void func_0017AFB0(V2Save17A *s, Obj17A110 *o)
     s->f08 = o->f38;
     s->h04 = o->h36;
     s->h06 = o->h34;
-    func_0017AB10(s->v10, o->v00);
-    func_0017AB10(s->v20, o->v10);
-    func_0017AB10(s->v30, o->v20);
+    yiCopyVec4(s->v10, o->v00);
+    yiCopyVec4(s->v20, o->v10);
+    yiCopyVec4(s->v30, o->v20);
 }
 
 typedef struct {
@@ -435,7 +435,7 @@ typedef struct {
     float vector[4];
 } YiChunk4;
 
-void func_0017B028(YiLoadCtx *ctx, YiChunk4 *record) {
+void yiFogLoad(YiLoadCtx *ctx, YiChunk4 *record) {
     float *vector = record->vector;
     B4 *dst;
     B4 *src;
@@ -455,10 +455,10 @@ void func_0017B028(YiLoadCtx *ctx, YiChunk4 *record) {
         dst++;
         src++;
     } while (i >= 0);
-    func_0017AB10(ctx->vector, vector);
+    yiCopyVec4(ctx->vector, vector);
 }
 
-void func_0017B0D0(YiChunk4 *record, YiLoadCtx *ctx) {
+void yiFogSave(YiChunk4 *record, YiLoadCtx *ctx) {
     float *vector = record->vector;
     B4 *dst;
     B4 *src;
@@ -478,7 +478,7 @@ void func_0017B0D0(YiChunk4 *record, YiLoadCtx *ctx) {
         dst++;
         src++;
     } while (i >= 0);
-    func_0017AB10(vector, ctx->vector);
+    yiCopyVec4(vector, ctx->vector);
 }
 
 void func_0017B178(R2Cpy38 *d, R2Cpy20 *s) {
@@ -506,10 +506,10 @@ void func_0017B1F8(R2Cpy10 *d, R2Cpy10 *s) {
     d->w4 = s->w4;
     d->h2 = s->h2;
     d->w8 = s->w8;
-    func_0017AB10(d->sub[0], s->sub[0]);
-    func_0017AB10(d->sub[1], s->sub[1]);
-    func_0017AB10(d->sub[2], s->sub[2]);
-    func_0017AB10(d->sub[3], s->sub[3]);
+    yiCopyVec4(d->sub[0], s->sub[0]);
+    yiCopyVec4(d->sub[1], s->sub[1]);
+    yiCopyVec4(d->sub[2], s->sub[2]);
+    yiCopyVec4(d->sub[3], s->sub[3]);
 }
 
 void yiLoadMatrixChunk(R2Big68 *a, R2Mat40 *b) {
@@ -523,7 +523,7 @@ void yiLoadMatrixChunk(R2Big68 *a, R2Mat40 *b) {
     }
 }
 
-void func_0017B2E8(R2Big68 *a, R2Mat40 *b) {
+void yiSaveMatrixChunk(R2Big68 *a, R2Mat40 *b) {
     int i;
     int j;
     b->w4 = a->w68260;
@@ -535,7 +535,7 @@ void func_0017B2E8(R2Big68 *a, R2Mat40 *b) {
 }
 
 int yiMapFileRead(YiLoadCtx *ctx, u8 *data);
-void func_0017B360(void *a, R2Mat40 *b) {
+void yiArc_readmem(void *a, R2Mat40 *b) {
     if (b->w4 != 0x100) {
         /* DEBT(ORDER): separate the two format comparisons. */
         __asm__ volatile("");
@@ -725,7 +725,7 @@ int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
         }
         case 4: {
             u8 *mat;
-            func_0017B028(ctx, (YiChunk4 *)data);
+            yiFogLoad(ctx, (YiChunk4 *)data);
             mat = ctx->mat68090;
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixX(mat, mat, (float)((double)(ctx->angle0 / 180.0f) * 3.141592653589793));
@@ -900,7 +900,7 @@ static inline int yi_unpack_nibble(int value, unsigned shift)
     return (value & (0xF << shift)) >> shift;
 }
 
-int func_0017BD90(u8 *src0, u8 *dst0)
+int yiSwizzleColumns4(u8 *src0, u8 *dst0)
 {
     u8 *dst = dst0;
     u8 *src = src0;
@@ -969,7 +969,7 @@ int yiSwizzleColumns(u8 *src, u8 *dst)
     return 0;
 }
 
-int func_0017BF20(int w, int h, u8 *src, u8 *dst)
+int yiSwizzlePage4(int w, int h, u8 *src, u8 *dst)
 {
     u8 buf1[0x100];
     u8 buf2[0x100];
@@ -1007,7 +1007,7 @@ int func_0017BF20(int w, int h, u8 *src, u8 *dst)
                 b1 += 16;
                 p1 += sw;
             }
-            func_0017BD90(buf1, buf2);
+            yiSwizzleColumns4(buf1, buf2);
             p2 = dst + tblY[blk] * (dw << 3) + tblX[blk] * 32;
             b2 = buf2;
             for (k = 0; k < 8; k++) {
@@ -1383,7 +1383,7 @@ typedef struct {
     u32 sub[8];
 } YiChunk40;
 
-int func_0017CD70(YiSaveTexCtx *ctx, const char *filename)
+int yiArc_GSmemwriteV110(YiSaveTexCtx *ctx, const char *filename)
 {
     u32 hdr[16];
     u32 chunk[16];
@@ -1628,7 +1628,7 @@ typedef struct YiSub6 {
     u32 pad2C[5];
 } YiSub6;
 
-void func_0017D3C8(void *ctx_p, const char *filename)
+void yiArc_packetwriteV110(void *ctx_p, const char *filename)
 {
     YiSave2Ctx *ctx = (YiSave2Ctx *)ctx_p;
     YiHdr3C8 hdr;
@@ -1665,7 +1665,7 @@ void func_0017D3C8(void *ctx_p, const char *filename)
             chunk[0] = 1;
             chunk[1] = (p->w48 << 4) + 0x40;
             sceWrite(fd, chunk, 0x40);
-            func_0017AFB0(&save17A, (Obj17A110 *)p);
+            yiCameraSave(&save17A, (Obj17A110 *)p);
             sceWrite(fd, &save17A, 0x40);
             sceWrite(fd, p->p44, p->w48 << 4);
             hdr.w08 += chunk[1];
@@ -1674,7 +1674,7 @@ void func_0017D3C8(void *ctx_p, const char *filename)
         }
     }
 
-    func_0017B0D0(&buf100, (YiLoadCtx *)ctx);
+    yiFogSave(&buf100, (YiLoadCtx *)ctx);
     func_0017CD60(chunk);
     chunk[0] = 4;
     chunk[1] = 0x40;
@@ -1684,7 +1684,7 @@ void func_0017D3C8(void *ctx_p, const char *filename)
     hdr.w0C++;
 
     if (ctx->w68260 > 0) {
-        func_0017B2E8((R2Big68 *)ctx, &mat40);
+        yiSaveMatrixChunk((R2Big68 *)ctx, &mat40);
         func_0017CD60(chunk);
         chunk[0] = 7;
         chunk[1] = 0x140;

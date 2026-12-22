@@ -171,7 +171,7 @@ extern float D_0031430C;
 void MsCameraMatrix(void *a, void *b, void *c, void *d, float f);
 void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e);
 void yiRenderEnable(int a);
-void func_00173450(void *a, void *b);
+void yiSetOverrideMatrix(void *a, void *b);
 
 void set_movie_matrix_sub(S58FE54 *a)
 {
@@ -188,7 +188,7 @@ void set_movie_matrix_sub(S58FE54 *a)
         break;
     case 2:
         yiRenderEnable(0x800);
-        func_00173450(a->m3, a->m2);
+        yiSetOverrideMatrix(a->m3, a->m2);
         break;
     }
     for (i = 0; i < 16; i++) {

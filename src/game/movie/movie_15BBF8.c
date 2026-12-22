@@ -176,7 +176,7 @@ void TexAnim_SetTrxDir(int *p, u32 b) {
     TexAnim_SetQword(p, 0x53, b);
 }
 
-void func_0015C068(int a)
+void GsGifDmaStartChain(int a)
 {
     *(volatile int *)0x1000A030 = a; /* volatile: DMA D2_TADR (GIF) (HW MMIO) */
     *(volatile int *)0x1000A020 = 0; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */

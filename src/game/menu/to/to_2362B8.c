@@ -8,9 +8,9 @@
 #include "ffx/tk_sprite.h"
 
 extern void TOMkpWindowPlain(int x, int y, int w, int h);
-extern void func_001F3910(int a, void *b, int c, int d);
+extern void TOMkpBaseMesFontL(int a, void *b, int c, int d);
 /* DEBT(TYPE): this caller reserves v0 after drawing text. */
-extern int _func_001F37C8(void *a, int b, int c) __asm__("func_001F37C8");
+extern int _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
 extern void func_001FE7F8(int a, int b, int c);
 extern void TOSeqSetScenePosByName(int a, char *b, int c, int d);
 
@@ -28,7 +28,7 @@ void TOMenuDrawYesNoWindow(Task *t)
     int wy;
     int ty;
 
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     _TOGetMessageWH(0, t->message, &w, &h, 0, 0);
     h0 = h;
@@ -71,23 +71,23 @@ void TOMenuDrawYesNoWindow(Task *t)
         TOSeqSetScenePosByName(1, D_005723C0, wx, wy);
     }
     ty = wy + text_dy;
-    func_001F3910(0, t->message, wx + text_dx, ty);
+    TOMkpBaseMesFontL(0, t->message, wx + text_dx, ty);
     if (t->data.prompt.first != 0) {
         int ox = (0x200 - max_w) / 2;
         wy = ty + h0;
         ty = wy + 8;
-        _func_001F37C8(t->data.prompt.first, ox, ty);
+        _TOMkpBaseMesFontPlain(t->data.prompt.first, ox, ty);
         if (t->selection == 0) {
             func_001FE7F8(0, ox, ty);
         }
         ty = wy + 0x1A;
-        _func_001F37C8(t->data.prompt.second, ox, ty);
+        _TOMkpBaseMesFontPlain(t->data.prompt.second, ox, ty);
         if (t->selection != 0) {
             func_001FE7F8(0, ox, ty);
         }
     }
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 int func_00236558(Task *window) { return 1; }
@@ -99,7 +99,7 @@ Task *func_00236560(u8 *text, u8 *a, u8 *b, int c)
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
-    t->update = func_00236090;
+    t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
@@ -129,7 +129,7 @@ Task *MenuSubCmd_OpenMainA(u8 *text, u8 *a, u8 *b, int c)
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
-    t->update = func_00236090;
+    t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
@@ -158,7 +158,7 @@ Task *MenuSubCmd_OpenMainB(u8 *text, u8 *a, u8 *b, int c)
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
-    t->update = func_00236090;
+    t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
@@ -188,7 +188,7 @@ Task *MenuSubCmd_OpenMainC(u8 *text, u8 *a, u8 *b, int c)
     D_00326038 = t;
     t->onRegister = 0;
     t->control.step = 0;
-    t->update = func_00236090;
+    t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
     t->canClose = func_00236558;
     t->itemCount = 2;
@@ -341,11 +341,11 @@ again:
                 }
                 if ((b & 4) && a == 4) {
                     PLAY_SE(0x80000004);
-                    func_002429F0();
+                    TkMenuSetPrevPlayer();
                     return;
                 } else if ((b & 8) && a == 8) {
                     PLAY_SE(0x80000004);
-                    func_00242980();
+                    TkMenuSetNextPlayer();
                     return;
                 }
             } else if (o->b44 == 1) {
@@ -415,7 +415,7 @@ void MenuSubCmd_DrawRow(Task *o)
     int sum;
     int i;
 
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     x0 = o->x;
     y0 = o->y;
@@ -433,7 +433,7 @@ void MenuSubCmd_DrawRow(Task *o)
     base_x = (x0 * ratio + (x0 - sum - 0x24) * (0x1000 - ratio)) / 0x1000;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     if (o->data.list.hidePlate != 1) {
-        func_001FF1D8(0xD8, 0xD9, x0, y0, o->width, 0x80101010, 0x80101010);
+        TOMkpShapePair(0xD8, 0xD9, x0, y0, o->width, 0x80101010, 0x80101010);
     }
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     curx = base_x + 0x30;
@@ -459,16 +459,16 @@ void MenuSubCmd_DrawRow(Task *o)
                 func_001FE7F8(0, curx, ty);
                 TOClearEntry(o->data.list.cursorOffset + 0xF);
             } else {
-                int tw = func_00226AD0(txt);
+                int tw = TkMn2StringWidth(txt);
                 TOMoveEntry(o->data.list.cursorOffset + 0xF, curx, ty, tw);
                 TOMenuSet(o->data.list.cursorOffset + 0xF, 1);
-                func_002020A0(o->data.list.cursorOffset + 0xF);
+                TOMkpWindowEntryBar(o->data.list.cursorOffset + 0xF);
             }
         }
         curx += w + spc;
     }
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 void MenuSubCmd_DrawItems(Task *o)
@@ -480,7 +480,7 @@ void MenuSubCmd_DrawItems(Task *o)
     int ty;
     int i;
 
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     p = D_00326030;
     cnt = (u16)o->itemCount - 1;
@@ -509,16 +509,16 @@ void MenuSubCmd_DrawItems(Task *o)
                     TOClearEntry(o->data.list.cursorOffset + 0xF);
                 }
             } else {
-                int tw = func_00226AD0(txt);
+                int tw = TkMn2StringWidth(txt);
                 TOMoveEntry(o->data.list.cursorOffset + 0xF, curx, ty, tw);
                 TOMenuSet(o->data.list.cursorOffset + 0xF, 1);
-                func_002020A0(o->data.list.cursorOffset + 0xF);
+                TOMkpWindowEntryBar(o->data.list.cursorOffset + 0xF);
             }
         }
         curx += w + spc;
     }
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 void func_00237398(Task *window) {
@@ -531,7 +531,7 @@ int MenuSubCmd_SetBrush(Task *o) {
 
 int MenuSubCmd_CursorAtTop(Task *o) { return o->transition < 1; }
 
-Task *func_002373D8(MenuSelectionCheck cb, u8 **labels, u8 **help, s32 cnt, s32 width, s32 mode)
+Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck cb, u8 **labels, u8 **help, s32 cnt, s32 width, s32 mode)
 {
     Task *o;
     s32 i;
@@ -559,7 +559,7 @@ Task *func_002373D8(MenuSelectionCheck cb, u8 **labels, u8 **help, s32 cnt, s32 
     for (i = 0; i < cnt; i++) {
         u8 *a = *labels++;
         u8 *b = *help++;
-        s32 tw = func_00226AD0(a);
+        s32 tw = TkMn2StringWidth(a);
         total += tw;
         o->data.list.choices.records[i].label = a;
         CHOICE_HELP(o, i) = b;
@@ -606,14 +606,14 @@ reg:
 
 void func_002375F8(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
 {
-    D_00326030 = func_002373D8(a, b, c, d, 0x17D, e);
+    D_00326030 = TkMenuOpenSubCmdWindowMain(a, b, c, d, 0x17D, e);
     D_00326030->x = 0x11;
     D_00326030->y = 0x25;
 }
 
-Task *func_00237630(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e, int f)
+Task *TkMenuOpenSubCmdWindowRect(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e, int f)
 {
-    D_00326030 = func_002373D8(a, b, c, d, f, e);
+    D_00326030 = TkMenuOpenSubCmdWindowMain(a, b, c, d, f, e);
     D_00326030->x = 0x11;
     D_00326030->y = 0x25;
     return D_00326030;
@@ -637,7 +637,7 @@ Task *TkMenuOpenSubCmdWindowBeside(MenuSelectionCheck a, u8 **b, u8 **c, int d, 
         y = y - 0x18; /* DEBT(ORDER): split found by the permuter */
         y -= CHOICE_WIDTH(D_00326030, D_00326030->selection);
     }
-    D_00326034 = func_002373D8(a, b, c, d, y, e);
+    D_00326034 = TkMenuOpenSubCmdWindowMain(a, b, c, d, y, e);
     D_00326034->transition = 0;
     D_00326034->layer = 3;
     D_00326034->owner = 0;

@@ -10,7 +10,7 @@
 #include "ffx/particle_work_ext.h"
 #include "../particle_angle.h"
 
-void func_002856F0(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
+void KeBornPtOriTimed_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
     const ParticleOrientationKey *ev = &event->orientation;
     ParticleTimedPoints *w;
     int cnt;
@@ -24,7 +24,7 @@ void func_002856F0(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
             } else {
                 w->remaining = cnt;
                 if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->orientation.classIndex != SCRIPT_CLASS_NONE) {
-                    if (func_0027F180(base, event, func_00285540, &w->nextPoint,
+                    if (KeBornPtBurst(base, event, KeBornPtOriTimed_Spawn, &w->nextPoint,
                                     ev->groupIndex, ev->burst.randomOrder, ev->burst.count)) {
                         w->remaining--;
                     }
@@ -34,7 +34,7 @@ void func_002856F0(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
     }
 }
 
-void func_00285790(ScriptWork *base, T6_PrEnt *ctx) {
+void KeBornPtOriTimed_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleTimedPoints *w = SLOT_WORK(ParticleTimedPoints, base, ctx, 0);
 
     w->nextPoint = 0;
@@ -110,13 +110,13 @@ void pppKeBornPtCmpl(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt
     }
 }
 
-void func_00285A00(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeBornPtCmplCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleInterpolationWork *w = SLOT_WORK(ParticleInterpolationWork, base, ctx, 0);
 
     w->previous = 0;
 }
 
-int func_00285A18(const Vec4 *v, float *out)
+int KeDirAtan2(const Vec4 *v, float *out)
 {
     return particleDirectionAngle(v, out);
 }
@@ -126,7 +126,7 @@ extern double D_00574408;
 extern double D_00574410;
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
-void func_00285B98(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
+void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
     Vec4 *direction;
     s32 *angles;
     float y, x;
@@ -141,7 +141,7 @@ void func_00285B98(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
             angles = SLOT_WORK(s32, base, ctx, 0);
             v.x = -y;
             v.y = x;
-            if (func_00285A18(&v, &out) != 0) {
+            if (KeDirAtan2(&v, &out) != 0) {
                 double scaled = func_002ED038(out * 32768.0f);
                 double d;
                 __asm__ volatile(".set noat; lui $1, %%hi(D_00574408); ld %0, %%lo(D_00574408)($1); .set at" : "=r"(d));
@@ -149,7 +149,7 @@ void func_00285B98(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
             }
             v.x = KeVu0Sqrt(y * y + x * x);
             v.y = -direction->z;
-            if (func_00285A18(&v, &out) != 0) {
+            if (KeDirAtan2(&v, &out) != 0) {
                 double scaled = func_002ED038(out * 32768.0f);
                 double d;
                 __asm__ volatile(".set noat; lui $1, %%hi(D_00574410); ld %0, %%lo(D_00574410)($1); .set at" : "=r"(d));
@@ -160,7 +160,7 @@ void func_00285B98(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
 }
 
 
-void func_00285CF0(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
+void pppTexFade_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     float value;
     float velocity;
     float acceleration;
@@ -199,7 +199,7 @@ void func_00285CF0(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     }
 }
 
-void func_00285EA8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppTexFade_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
 
     w->value = 0.0f;
@@ -226,7 +226,7 @@ void func_00285EA8(ScriptWork *base, T6_PrEnt *ctx) {
     } \
 }
 
-void func_00285EC8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
+void pppTexFadeUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
     ParticleFadeUvWork *w;
     s32 id;
     s32 off;
@@ -253,7 +253,7 @@ void func_00285EC8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
     }
 }
 
-void func_00286110(ScriptWork *base, T6_PrEnt *ctx)
+void pppTexFadeUv_Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleFadeUvWork *w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
 
@@ -261,7 +261,7 @@ void func_00286110(ScriptWork *base, T6_PrEnt *ctx)
 }
 
 
-void func_00286150(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
+void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     ParticleFadeWork *w;
     s32 id;
     s32 off;
@@ -302,7 +302,7 @@ void func_00286150(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     }
 }
 
-void func_00286348(ScriptWork *base, T6_PrEnt *ctx) {
+void pppTexFadeFlag_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
 
     w->value = 0.0f;
@@ -310,7 +310,7 @@ void func_00286348(ScriptWork *base, T6_PrEnt *ctx) {
     w->acceleration = 0.0f;
 }
 
-void func_00286368(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
+void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
     ParticleFadeUvWork *w;
     s32 id;
     s32 off;
@@ -345,7 +345,7 @@ void func_00286368(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
     }
 }
 
-void func_002865F0(ScriptWork *base, T6_PrEnt *ctx)
+void pppTexFadeFlagUv_Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     ParticleFadeUvWork *w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
 
@@ -390,14 +390,14 @@ typedef struct {
     } u;
 } Wk6630;
 
-void func_00286940(Req6630 *req);
+void pppRefract_BuildPackets(Req6630 *req);
 
 #define SCE_GS_SET_TEX0_6630(tbp0, tbw, psm, tw, th, tcc, tfx, cbp, cpsm, csm, csa, cld) \
     ((u64)(tbp0) | ((u64)(tbw) << 14) | ((u64)(psm) << 20) | ((u64)(tw) << 26) | \
      ((u64)(th) << 30) | ((u64)(tcc) << 34) | ((u64)(tfx) << 35) | ((u64)(cbp) << 37) | \
      ((u64)(cpsm) << 51) | ((u64)(csm) << 55) | ((u64)(csa) << 56) | ((u64)(cld) << 61))
 
-void func_00286630(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
+void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     T6_ColMgr *mgr = ppvMng;
     int *slot = ctx->slot;
     void *w2 = (char *)base + (slot[2] + 0xA0);
@@ -459,21 +459,21 @@ void func_00286630(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     }
     req.x28 = draw->ad.scissor.data;
     req.x00 = draw->ad.xyoffset.data;
-    func_00286940(&req);
+    pppRefract_BuildPackets(&req);
     D_006A3BCC = req.x18;
     if (msg->b14 >= 4 && s0->u.p8 != 0) {
         *s0->u.p8 = req.x38;
     }
 }
 
-void func_00286900(char *base, T6_PrEnt *ctx) {
+void pppRefract_Con(char *base, T6_PrEnt *ctx) {
     Wkq0w8 *w = SLOT_WORK(Wkq0w8, base, ctx, 0);
 
     w->q0 = 0;
     w->w8 = 0;
 }
 
-void func_00286920(char *base, T6_PrEnt *ctx) {
+void pppRefract_Con2(char *base, T6_PrEnt *ctx) {
     Wkq0w8 *w = SLOT_WORK(Wkq0w8, base, ctx, 0);
 
     w->q0 = 0;
@@ -486,7 +486,7 @@ void *op_spr_alloc(int size);
 void op_spr_free(int size);
 void func_002B2AD8(void *pkt, int qwc, int z, int mode);
 
-void func_00286940(Req6630 *req)
+void pppRefract_BuildPackets(Req6630 *req)
 {
     int useCache = req->x40;
     int readCache = req->x3C;
@@ -697,7 +697,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req);
 #define FABS287(x) ({ double _d = (x); if (func_002EC198(_d, 0.0) < 0) _d = func_002EBC08(0.0, _d); _d; })
 #define VTX287(o, k) { _v = &vtx[k]; buf->i[o] = _v->x; buf->i[o + 1] = _v->y; buf->i[o + 2] = _v->z; }
 
-void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
+void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
 {
     KeBmpReq req;
     float m[4][4];
@@ -856,10 +856,10 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     D_006A3BCC = req.out;
 }
 
-void func_00287948(void) {
+void pppKeMdlBmpCon(void) {
 }
 
-void func_00287950(void) {
+void pppKeMdlBmpCon2(void) {
 }
 
 typedef struct {

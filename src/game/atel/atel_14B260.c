@@ -42,8 +42,8 @@ void AtelSetDolby(int v)
     TkRefreshSoundMode();
 }
 
-void func_002D6630(void);
-void func_002D88D8(void);
+void TkSndUpdate(void);
+void SndSqsAllVoiceTerminate(void);
 
 void AtelStopSoundAll(void)
 {
@@ -53,38 +53,38 @@ void AtelStopSoundAll(void)
         SndSepStop(i | 0x80000000);
         if ((i & 0xF) == 0) {
             TkSyncV(0);
-            func_002D6630();
+            TkSndUpdate();
         }
     }
     SndMusicStop(-1);
     SndMusicClear(-1);
     TkSyncV(0);
-    func_002D6630();
+    TkSndUpdate();
     for (i = 0; i < 0x100; i++) {
         SndMusicStop(i);
         SndMusicClear(i);
         if ((i & 7) == 0) {
             TkSyncV(0);
-            func_002D6630();
+            TkSndUpdate();
         }
     }
     TkSyncV(0);
-    func_002D6630();
+    TkSndUpdate();
     SndMusicStop(-1);
     SndMusicClear(-1);
     TkSyncV(0);
-    func_002D6630();
-    func_002D88D8();
+    TkSndUpdate();
+    SndSqsAllVoiceTerminate();
     TkSyncV(0);
-    func_002D6630();
+    TkSndUpdate();
 }
 
-s32 func_0014B428(Actor *a, int i)
+s32 AtelGetActorIntConstant(Actor *a, int i)
 {
     return ((s32 *)((u8 *)a->blob + a->hdr->intConstantsOffset))[i];
 }
 
-float func_0014B448(Actor *a, int i)
+float AtelGetActorFloatConstant(Actor *a, int i)
 {
     return ((float *)((u8 *)a->blob + a->hdr->floatConstantsOffset))[i];
 }
@@ -120,7 +120,7 @@ u8 func_0014B498(int type, int i)
     return r;
 }
 
-AtelSystemEntries *func_0014B4F8(int type)
+AtelSystemEntries *AtelGetSystemEntriesByType(int type)
 {
     switch (type) {
     case 2:
@@ -137,12 +137,12 @@ AtelSystemEntries *func_0014B4F8(int type)
     }
 }
 
-u16 func_0014B550(int type, int event, AtelSystemEntries *entries)
+u16 AtelGetSystemEventEntry(int type, int event, AtelSystemEntries *entries)
 {
     u16 entry = 0xFFFF;
 
     if (entries == 0) {
-        entries = func_0014B4F8(type);
+        entries = AtelGetSystemEntriesByType(type);
     }
     if (entries) {
         u16 *table = entries->entry;
@@ -164,7 +164,7 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
     type = AtelGetActorType(receiver);
     level = func_0014B498(type, event);
     if (entry < 0) {
-        entry = func_0014B550(type, event, actor->systemEntries);
+        entry = AtelGetSystemEventEntry(type, event, actor->systemEntries);
     }
     if (level != 0xFF && entry != 0xFFFF && ((actor->systemEventMask >> event) & 1)) {
         switch (mode) {
@@ -183,22 +183,22 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
     return result;
 }
 
-int func_0014B720(int sender, int receiver, int event)
+int AtelEventSystemRequestFreeLevel(int sender, int receiver, int event)
 {
     return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_REQUIRE_FREE_LEVEL, -1);
 }
 
-int func_0014B740(int sender, int receiver, int event)
+int AtelEventSystemRequestFreeEntry(int sender, int receiver, int event)
 {
     return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_REQUIRE_FREE_ENTRY, -1);
 }
 
-int func_0014B760(int sender, int receiver, int event)
+int AtelEventSystemRequestQueue(int sender, int receiver, int event)
 {
     return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_QUEUE_SIGNAL, -1);
 }
 
-int func_0014B780(int sender, int receiver, int event, int entry)
+int AtelEventSystemRequestQueueEntry(int sender, int receiver, int event, int entry)
 {
     return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_QUEUE_SIGNAL, entry);
 }
@@ -218,7 +218,7 @@ int func_0014B7A0(Chr *chr)
     return -1;
 }
 
-int func_0014B838(Chr *chr, int event)
+int AtelEventSystemRequestByChar(Chr *chr, int event)
 {
     EvGameState *saved;
     int receiver;
@@ -227,7 +227,7 @@ int func_0014B838(Chr *chr, int event)
     saved = AtelChangeCurrentCtrl(0);
     receiver = func_0014B7A0(chr);
     if (receiver >= 0) {
-        result = func_0014B720(0xFFFF, receiver, event);
+        result = AtelEventSystemRequestFreeLevel(0xFFFF, receiver, event);
     }
     AtelSetCurrentCtrl(saved);
     return result;
@@ -241,12 +241,12 @@ int func_0014B8B8(void)
     return 0;
 }
 
-AtelOperation *func_0014B8C0(u32 v)
+AtelOperation *AtelGetOperation(u32 v)
 {
     return D_0058E9A8[v >> 12] + (v & 0xFFF);
 }
 
-void func_0014B8E8(int i, AtelOperation *p)
+void AtelSetNativeTable(int i, AtelOperation *p)
 {
     if (p) {
         D_0058E9A8[i] = p;
@@ -255,18 +255,18 @@ void func_0014B8E8(int i, AtelOperation *p)
     }
 }
 
-void func_0014B920(u32 opcode, Actor *a, AtelOpState *operand, ScriptCtx *ctx)
+void AtelCallNativeWithResult(u32 opcode, Actor *a, AtelOpState *operand, ScriptCtx *ctx)
 {
     AtelFloatResult floatResult;
     AtelIntResult intResult;
     int result;
 
-    floatResult = func_0014B8C0(opcode)->floatResult;
+    floatResult = AtelGetOperation(opcode)->floatResult;
     if (floatResult != 0) {
         AtelPushStackFloat(a, ctx, floatResult(a, operand, ctx));
         return;
     }
-    intResult = func_0014B8C0(opcode)->intResult;
+    intResult = AtelGetOperation(opcode)->intResult;
     if (intResult != 0) {
         result = intResult(a, operand, ctx);
     } else {
@@ -275,9 +275,9 @@ void func_0014B920(u32 opcode, Actor *a, AtelOpState *operand, ScriptCtx *ctx)
     AtelPushStackInteger(a, ctx, result);
 }
 
-int func_0014B9E0(u32 id, Actor *a, AtelOpState *state)
+int AtelPollNative(u32 id, Actor *a, AtelOpState *state)
 {
-    AtelOperation *o = func_0014B8C0(id);
+    AtelOperation *o = AtelGetOperation(id);
 
     if (o->poll) {
         return o->poll(a, state);
@@ -285,7 +285,7 @@ int func_0014B9E0(u32 id, Actor *a, AtelOpState *state)
     return ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 }
 
-void func_0014BA30(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx)
+void AtelCallNative(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx)
 {
     AtelInvoke invoke;
     int flags;
@@ -296,7 +296,7 @@ void func_0014BA30(u32 opcode, Actor *actor, AtelOpState *state, ScriptCtx *ctx)
             actor->flags34.w = flags | 0x200000;
         }
     }
-    invoke = func_0014B8C0(opcode)->invoke;
+    invoke = AtelGetOperation(opcode)->invoke;
     if (invoke != 0) {
         invoke(actor, state, ctx);
     }
@@ -443,7 +443,7 @@ void AtelActorSetUp(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *c, int d, AtelDbg
     AtelActorSetUp2(actorWork, b, c, c, d, e, f);
 }
 
-void func_0014BF60(void)
+void AtelCharDispose(void)
 {
     Sg_EventjumpDispose();
 }
@@ -453,7 +453,7 @@ void AtelCtrlRemove(int a)
     func_00145148(a);
 }
 
-char *func_0014BF70(Actor *actor, u32 off)
+char *AtelGetActorLocalVarAdrs(Actor *actor, u32 off)
 {
     return actor->localVars + off;
 }
@@ -480,7 +480,7 @@ void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, v
 
     ctrl = AtelRequireCtrlWork(ctrl_id, 0, actorWork, -1);
     ((volatile EvGameState *)ctrl)->messages = 0; /* DEBT(FAKE): keeps both stores in place */
-    ((volatile EvGameState *)ctrl)->resolveLocal = func_0014BF70; /* DEBT(FAKE): keeps both stores in place */
+    ((volatile EvGameState *)ctrl)->resolveLocal = AtelGetActorLocalVarAdrs; /* DEBT(FAKE): keeps both stores in place */
     total_elines = 0;
     total_bgs = 0;
     for (i = 0; i < count; i++) {

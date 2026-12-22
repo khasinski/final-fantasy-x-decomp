@@ -11,12 +11,12 @@ void func_00113938(s16 v)
     D_0057F620 = v;
 }
 
-void func_00113948(s16 v)
+void Ch_EffectPacketStoreMAT(s16 v)
 {
     D_0057F624 = v;
 }
 
-void func_00113958(s16 v)
+void Ch_EffectPacketStorePRG(s16 v)
 {
     D_0057F628 = v;
 }
@@ -160,7 +160,7 @@ void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int u
     }
 }
 
-s32 func_00113EE8(void)
+s32 Ch_EffectPacketGetCurPtr(void)
 {
     return D_0057F60C;
 }

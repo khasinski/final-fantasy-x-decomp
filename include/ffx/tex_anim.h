@@ -70,7 +70,7 @@ typedef struct TexAnimWorkNew {
     s32 status;
 } TexAnimWorkNew;
 
-/* ---- c_161DA0 (func_00162CE8, func_00162D78) ---- */
+/* ---- c_161DA0 (Cd_AllocHddInstallTable, Cd_ProcessBGRequest) ---- */
 extern int D_0030DE30;
 extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
 void hd_file_read_th_main(void);
@@ -79,7 +79,7 @@ void hd_file_read_th_main(void);
 extern s32 D_0078E4B0;
 extern u8 D_0078F330[][0x80];
 extern u8 D_0030DE20[];
-int func_0015B850(void);
+int MovieCdGetReadStatus(void);
 int sceCdDiskReady(int a);
 s32 sceCdBreak(void);
 int CdReadDirect(s32 a, s32 b, s32 c, void *d);

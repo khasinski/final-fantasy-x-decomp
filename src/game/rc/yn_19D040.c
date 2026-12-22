@@ -16,7 +16,7 @@ int func_0019D068(void)
     return 1;
 }
 
-int func_0019D070(int a)
+int Yn_PSimGetHandle(int a)
 {
     return func_0019D040(a);
 }
@@ -159,7 +159,7 @@ void Yn_FPm173Start(int a, int b, int c, int unused)
 {
     void *p;
 
-    p = func_00194AB0(0x20008, 0);
+    p = Yn_SceneGetObject(0x20008, 0);
     if (p != 0) {
         rcbgFPm173Start(p, a, b, c);
     }
@@ -169,22 +169,22 @@ void Yn_FPm173End(void)
 {
     void *p;
 
-    p = func_00194AB0(0x20008, 0);
+    p = Yn_SceneGetObject(0x20008, 0);
     if (p != 0) {
-        func_0019B878(p);
+        rcbgFPm173End(p);
     }
 }
 
 void Yn_BattleBegin(void)
 {
     if (g_pMainWork != 0) {
-        func_00197CD8(g_pMainWork->sub);
+        rcbgGuideBattleBegin(g_pMainWork->sub);
     }
 }
 
 void Yn_Dummy(void)
 {
     if (g_pMainWork != 0) {
-        func_00197CE8(g_pMainWork->sub);
+        rcbgGuideBattleEnd(g_pMainWork->sub);
     }
 }

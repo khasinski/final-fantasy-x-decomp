@@ -15,7 +15,7 @@ Tim2Img *rcdtTm2New(void) {
 
 void rcdtTm2Delete(Tim2Img *p) {
     rcdtTm2Fini(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcdtTm2Init(Tim2Img *p) {
@@ -24,11 +24,11 @@ void rcdtTm2Init(Tim2Img *p) {
 
 void rcdtTm2Fini(Tim2Img *o) {
     if (o->image != 0) {
-        func_0018FC10(o->image);
+        _rcFree(o->image);
         o->image = 0;
     }
     if (o->clut != 0) {
-        func_0018FC10(o->clut);
+        _rcFree(o->clut);
         o->clut = 0;
     }
 }
@@ -47,15 +47,15 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        func_0018F5E8(D_0056DDC8, D_0056DDB8, 63);
-        func_0018F5E8(D_0056DDE0);
+        rcPrint(D_0056DDC8, D_0056DDB8, 63);
+        rcPrint(D_0056DDE0);
         return 0;
     }
     rcdtTm2Fini(t);
     rd = rcdtParseNew();
     rcdtParseSet(rd, blk);
-    func_0019DE78(rd, &t->fileHdr, sizeof(t->fileHdr));
-    func_0019DE78(rd, pic, sizeof(*pic));
+    rcdtParseGetBin(rd, &t->fileHdr, sizeof(t->fileHdr));
+    rcdtParseGetBin(rd, pic, sizeof(*pic));
     t->texType = rcdtTm2GetPsm(pic);
     w = pic->width;
     h = pic->height;
@@ -67,17 +67,17 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         size = w * h;
         break;
     default:
-        func_0018F5E8(D_0056DDC8, D_0056DDB8, 88);
-        func_0018F5E8(D_0056DDF0);
+        rcPrint(D_0056DDC8, D_0056DDB8, 88);
+        rcPrint(D_0056DDF0);
         return 0;
     }
     ofs = pic->headerSize + sizeof(t->fileHdr);
-    func_0019D9F8(rd, ofs);
+    rcdtParseSetPos(rd, ofs);
     t->image = _rcAlloc(size, D_0056DDB8, 94);
-    func_0019DE78(rd, t->image, size);
-    func_0019D9F8(rd, ofs + pic->imageSize);
+    rcdtParseGetBin(rd, t->image, size);
+    rcdtParseSetPos(rd, ofs + pic->imageSize);
     t->clut = _rcAlloc(pic->clutSize, D_0056DDB8, 99);
-    func_0019DE78(rd, t->clut, pic->clutSize);
+    rcdtParseGetBin(rd, t->clut, pic->clutSize);
     if (swizzle != 0) {
         rcdtTm2ClutAlphaToPs2(t->clut);
     }
@@ -94,12 +94,12 @@ int rcdtTm2Load(Tim2Img *o, char *file) {
     return rcdtTm2LoadEx(o, file, 1);
 }
 
-int func_0019F480(Tim2Img *o, char *file) {
+int rcdtTm2LoadEff(Tim2Img *o, char *file) {
     return rcdtTm2LoadEx(o, file, 0);
 }
 
 /* sends the whole image to GS memory at bp */
-void func_0019F4A0(Tim2Img *t, int bp, int bw) {
+void rcdtTm2SendImage(Tim2Img *t, int bp, int bw) {
     Tim2Pic *pic = &t->pic;
     u8 li[0x60];
 
@@ -110,7 +110,7 @@ void func_0019F4A0(Tim2Img *t, int bp, int bw) {
 }
 
 /* sends the w x h block at (x, y) of the image to GS memory at bp, position (dx, dy) */
-void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int dx, int dy) {
+void rcdtTm2SendRect(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int dx, int dy) {
     u8 li[0x60];
     int bw8 = (w + 7) & ~7;
     int bh2 = (h + 1) & ~1;
@@ -122,7 +122,7 @@ void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int d
     FlushCache(0);
     sceGsExecLoadImage(li, buf);
     func_002DA610(0, 0);
-    func_0018FC10(buf);
+    _rcFree(buf);
 }
 
 void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h) {
@@ -142,7 +142,7 @@ typedef struct {
     u32 c[8];
 } Tim2Clut8;
 
-void func_0019F6F8(Tim2Img *t, int bp) {
+void rcdtTm2SendClut(Tim2Img *t, int bp) {
     u8 li[0x60];
     u8 buf[0x400];
     Tim2Pic *pic = &t->pic;

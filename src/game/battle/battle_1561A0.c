@@ -222,7 +222,7 @@ int Native_607a_ScreenMoveResetSide1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 void func_001569F8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00144158(a);
+    AtelGetBattleIdAdrs2(a);
     op->battleMessage.screen = AtelPopStackInteger(a, ctx);
 }
 
@@ -238,7 +238,7 @@ int Native_607c_ScreenMoveWaitSide1_Poll(Actor *a, AtelOpState *op)
 
 void Native_607b_ScreenMoveWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00144158(a);
+    AtelGetBattleIdAdrs2(a);
     op->battleMessage.screen = AtelPopStackInteger(a, ctx);
 }
 

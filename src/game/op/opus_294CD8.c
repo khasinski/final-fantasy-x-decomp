@@ -327,17 +327,17 @@ u16 *opu_et_end(ScriptThread *th, u16 *pc)
         type = key & 0xF0000000;
         if (type == 0) {
             e->terminationSent = 1;
-            func_00120108(D_00574610, key);
+            DebugPrintf(D_00574610, key);
             MsEffectTerminate(key);
         } else {
             if (type == 0x40000000) {
-                func_00120108(D_00574638, key);
+                DebugPrintf(D_00574638, key);
             }
             if (type == 0x50000000) {
-                func_00120108(D_00574660, key);
+                DebugPrintf(D_00574660, key);
             }
             if (type == 0x30000000) {
-                func_00120108(D_00574688, key);
+                DebugPrintf(D_00574688, key);
             }
         }
     }
@@ -370,7 +370,7 @@ u16 *opu_wait_cond(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0:
-        th->yieldTicks = func_002B3D68((s16)pc[1]);
+        th->yieldTicks = op_irandom_p((s16)pc[1]);
         pc += 2;
         break;
     case 0x1000:
@@ -693,7 +693,7 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
     case 0x3000: {
         u8 *tbl = (u8 *)pc + (s16)pc[2];
         s16 n = *(s16 *)tbl;
-        s16 r = func_002B3D68(n);
+        s16 r = op_irandom_p(n);
         if (r >= n) {
             r = n - 1;
         }
@@ -777,7 +777,7 @@ void opus_osu_copy(OpusPool *p, ScriptSub *b, ScriptSub *parent)
     b->flags.drawOffMask = parent->flags.drawOffMask;
 }
 
-void func_00295CF8(u_long128 *a, u_long128 *b)
+void opus_copy_1k_save(u_long128 *a, u_long128 *b)
 {
     int n = 63;
 
@@ -786,7 +786,7 @@ void func_00295CF8(u_long128 *a, u_long128 *b)
     } while (--n >= 0);
 }
 
-void func_00295D28(u_long128 *a, u_long128 *b)
+void opus_copy_1k_restore(u_long128 *a, u_long128 *b)
 {
     int n = 63;
 
@@ -1091,7 +1091,7 @@ int opus_get_monster_index(struct Oef2Hdr *v) {
     return -1;
 }
 
-int func_002963E0(int k) {
+int opus_get_monster_gstex(int k) {
     int b = D_00703E20.textureMask.bits[k];
     int flag;
     int i;
@@ -1112,7 +1112,7 @@ int func_002963E0(int k) {
     return ((i << 6) + 0x3F40) & 0xFFC0;
 }
 
-int func_00296430(int k) {
+int opus_get_monster_gsclut(int k) {
     int b = D_00703E20.textureMask.bits[k];
     int flag;
     int i;
@@ -1155,7 +1155,7 @@ int opus_get_weapon_index_by_chrid(int v) {
     return -1;
 }
 
-struct Oef2Hdr *func_002964F0(int flag) {
+struct Oef2Hdr *opus_get_weapon_a_by_chrid(int flag) {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -1166,7 +1166,7 @@ struct Oef2Hdr *func_002964F0(int flag) {
     return 0;
 }
 
-int func_00296538(OpusPool *pool) {
+int opus_fullauto_no_get(OpusPool *pool) {
     int n = pool->slots.serial;
 
     pool->slots.serial = n + 1;
@@ -1207,7 +1207,7 @@ float opus_cheight_get(int id, int live)
     return T6_INTCALL(Ch_GetFixHeight, owu_chr_hd[id]);
 }
 
-float func_00296640(int id, int in_battle)
+float opus_cwidth_get(int id, int in_battle)
 {
     if (in_battle) {
         return MsGetChrWidth(id);

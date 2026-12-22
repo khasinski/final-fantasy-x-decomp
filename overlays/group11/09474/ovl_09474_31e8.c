@@ -14,7 +14,7 @@ void func_01B031E8(void)
     Ch_TextureSetImageBase(s0, -1, 0x3540);
     Ch_TextureSetClutBase(s0, -1, 0x3BD0);
     Ch_TextureLoadImage(s0, -1);
-    func_0010D4D8(s0, -1);
+    Ch_TextureLoadClut(s0, -1);
 }
 
 #define SHARED_FN func_01B03248

@@ -581,19 +581,19 @@ void MsBattleSpecialFree(void) {
     case 1:
         MsScreenResetShake(0);
         MsSetNormalUpVector(D_00662D28->up);
-        func_0011D590(D_00662D28, 5);
+        user_free(D_00662D28, 5);
         D_00662D28 = 0;
         break;
     case 2:
         Yn_SeaResetMatrix();
         MsSetNormalUpVector(D_00662D28->up);
-        func_0011D590(D_00662D28, 5);
+        user_free(D_00662D28, 5);
         D_00662D28 = 0;
         break;
     case 3:
         Yn_SeaResetMatrix();
         MsSetNormalUpVector(D_00662D28->up);
-        func_0011D590(D_00662D28, 5);
+        user_free(D_00662D28, 5);
         D_00662D28 = 0;
         break;
     }
@@ -619,7 +619,7 @@ void MsBattleSpecial(void)
     switch (D_00317306) {
     case 1:
         ch = MsGetChrHandle(0x17);
-        handle = func_0019D070(0);
+        handle = Yn_PSimGetHandle(0);
         ang = 1.569738f;
         if (ch != 0) {
             pos0[0] = 63.0f;
@@ -784,9 +784,9 @@ void MsBattleSpecial(void)
 void MsSpecialSeaMatrix(Chr *a, int b, Blk662D28 *work)
 {
     Ch_OptposGetMatrix(a, b, 0, work->mat7C0);
-    func_001AC230(work->mat7C0, work->mat7C0);
-    func_001AC230(work->mat7C0 + 4, work->mat7C0 + 4);
-    func_001AC230(work->mat7C0 + 8, work->mat7C0 + 8);
+    MsVectorNormal(work->mat7C0, work->mat7C0);
+    MsVectorNormal(work->mat7C0 + 4, work->mat7C0 + 4);
+    MsVectorNormal(work->mat7C0 + 8, work->mat7C0 + 8);
     Yn_SeaSetMatrix(work->mat7C0);
 }
 
@@ -816,7 +816,7 @@ void MsSpecialChrMatrix(float *rot, float unused)
             m[0] = (float)(c->f60 * 0.01);
             m[5] = (float)(c->f64 * 0.01);
             m[10] = (float)(c->f68 * 0.01);
-            func_001B6E48(i, &ang);
+            MsGetChrDir(i, &ang);
             ang += 1.5707964f;
             MsRotMatrixY(m, m, ang);
             MsRotMatrixZ(m, m, rot[2]);

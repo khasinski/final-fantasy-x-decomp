@@ -14,7 +14,7 @@ typedef u32 u128 __attribute__((mode(TI)));
 extern u128 D_006F2D00[];
 
 
-void func_00288570(void *arg0, u8 *arg1)
+void pppFrameSpriteSend(void *arg0, u8 *arg1)
 {
     s32 idx;
     void *pkt;
@@ -92,7 +92,7 @@ void func_00288570(void *arg0, u8 *arg1)
 }
 
 
-void func_00288780(void)
+void pppFrameSpriteQueue(void)
 {
     s32 idx;
     u8 *base = D_006A3BCC;
@@ -158,7 +158,7 @@ void func_00288780(void)
 }
 
 
-void func_00288910(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
+void KeShpTrail_Record(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 {
     particleTrailRecord(base, ctx);
 }
@@ -166,7 +166,7 @@ void func_00288910(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 
 /* Draws the shape n times along the ring of recorded positions, stepping a fixed distance back along the path for
  * each copy while the colour and the scale fade linearly, then advances the shape animation. */
-void func_002889F0(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
+void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
 {
     ParticleTrailDrawWork wk;
     T6_ColMgr *mng = ppvMng;
@@ -250,7 +250,7 @@ void func_002889F0(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
         VU0_KE_APPLY_MATRIX(&wk.projected[3], D_006A39B0, &wk.current);
         VU0_MUL_MATRIX(wk.projected, D_006A3A70, wk.projected);
         wk.shape.draw.packet = D_006A3BCC;
-        D_006A3BCC = func_002CD590(shape, &wk.shape.draw);
+        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
         if (n == 0) {
             goto done; /* DEBT(FAKE): a break here makes the compiler rotate the loop */ /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -288,19 +288,19 @@ done:
 }
 
 
-void func_00289058(ScriptWork *base, T6_PrEnt *ctx)
+void KeShpTrail_Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     particleTrailReset(base, ctx);
 }
 
-void func_00289080(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
+void KeShpTrailGrad_Record(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
 {
     particleTrailRecord(base, ctx);
 }
 
 
-/* Like func_002889F0, with 8-bit colours faded by the alpha of slot 1 and an optional first copy. */
-void func_00289160(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
+/* Like KeShpTrail_Draw, with 8-bit colours faded by the alpha of slot 1 and an optional first copy. */
+void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
 {
     ParticleTrailDrawWork wk;
     T6_ColMgr *mng = ppvMng;
@@ -389,7 +389,7 @@ void func_00289160(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
         VU0_KE_APPLY_MATRIX(&wk.projected[3], D_006A39B0, &wk.current);
         VU0_MUL_MATRIX(wk.projected, D_006A3A70, wk.projected);
         wk.shape.draw.packet = D_006A3BCC;
-        D_006A3BCC = func_002CD590(shape, &wk.shape.draw);
+        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
     skip:
         if (n == 0) {
             goto done; /* DEBT(FAKE): a break here makes the compiler rotate the loop */ /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -428,7 +428,7 @@ done:
 }
 
 
-void func_002897E0(ScriptWork *base, T6_PrEnt *ctx)
+void KeShpTrailGrad_Con(ScriptWork *base, T6_PrEnt *ctx)
 {
     particleTrailReset(base, ctx);
 }

@@ -62,7 +62,7 @@ void Sg_CaptureEnable_KariOn(int v)
     D_00580B10[4] = D_02004A24;
 }
 
-void func_0011FAA8(void)
+void Sg_CaptureEnable_KariOff(void)
 {
     D_00307FE0 = 0;
 }

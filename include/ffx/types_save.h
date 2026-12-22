@@ -44,7 +44,7 @@ typedef struct PartySlot {
 typedef char SaveCharacterName[0x14];
 
 /* The script reset clears this entire bank, including the story progress
- * halfword read by func_0014AC00 at SaveData + 0xBEC (42 at the first save point,
+ * halfword read by AtelGetScenarioFlag at SaveData + 0xBEC (42 at the first save point,
  * 3210 in a 175-hour save; menus unlock entries past thresholds such as 0x43 and 0x448). */
 typedef union AtelSaveVars {
     u8 bytes[ATEL_SAVE_VAR_BYTES];
@@ -110,7 +110,7 @@ typedef struct SaveEquipment {
  * options bits, from the accessors in ms_1BC440.c (port names where known):
  *   1  cursor memory (MsGetSaveConfigCursorSave)      3  hiragana text (MsGetSaveConfigHiragana)
  *   5  credit names (MsGetSaveConfigCreditName)       16 English (MsSetSaveConfigEnglish)
- *   14..15 Sphere Grid type: selects ability-map file 9, 10 or 11 (func_00265B58); all three occur in saves. */
+ *   14..15 Sphere Grid type: selects ability-map file 9, 10 or 11 (AbmapBuildInitialSave); all three occur in saves. */
 typedef struct SaveMenu {
     union {
         s32 flags;
@@ -137,7 +137,7 @@ typedef struct SaveParty {
     u16 startingItems[8];
     u8 startingCounts[8];
     s32 yojimboCompatibility;
-    s32 yojimboType; /* D_0031D278, func_001E5CC0/func_001E5CD0 (port names MsGet/SetYoujinbouType, low confidence) */
+    s32 yojimboType; /* D_0031D278, MsGetYoujinbouType/MsSetYoujinbouType (port names MsGet/SetYoujinbouType, low confidence) */
     s32 tidusOverdriveUses;
     u8 pad68[0x1C];
 } SaveParty;

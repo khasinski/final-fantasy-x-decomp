@@ -68,7 +68,7 @@ extern ParticleScratch D_006EA450;
 
 void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a);
 void opu_unit_free_by_id(OpusPool *obj, int a);
-void func_0027F2E8(ParticleFrameCursor *dst, ShapeAnimation **p);
+void KeLnsShpPlay_Reset(ParticleFrameCursor *dst, ShapeAnimation **p);
 
 typedef struct R6Wkw0w1C {
     int w0;
@@ -139,6 +139,6 @@ typedef struct R6Vec3 { float x; float y; float z; } R6Vec3;
 
 
 extern R6Vec3 D_0054B7C0;
-void func_0029D9C0(ScriptThread *th, ScriptSub *sub, u16 *target);
+void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target);
 
 #endif

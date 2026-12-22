@@ -140,7 +140,7 @@ void KernelSetEventBit(int i, int v) {
 }
 
 void Thunk_SetTableEntry(int i, int v) {
-    func_00165F30(i, v);
+    hdd_rmode_set(i, v);
 }
 
 void Thunk_MsPayGIL(int cost) {

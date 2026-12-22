@@ -16,6 +16,6 @@ void op_func_ot_free(u32 id, s32 bank);
 void op_func_before_ot_free(u32 id);
 void op_func_after_ot3d_free(u32 id);
 void op_func_before_wot_free(u32 id);
-void func_002B2F28(u32 id);
+void op_func_final_free(u32 id);
 
 #endif

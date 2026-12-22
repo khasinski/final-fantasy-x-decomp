@@ -53,12 +53,12 @@ typedef struct YiImage {
 
 int yiImageVramAlloc(Q3Res *r);
 int yiImageTakeLastPage(Q3Res *r, YiImage *img);
-int func_0017F630(Sys597F00 *s, Q3Res *r, YiImage *img);
+int yiImageRman_serch(Sys597F00 *s, Q3Res *r, YiImage *img);
 u32 yiImage_printusemem(u32 size, int psm);
 int yiIsPow2(int mask);
 int yiPow2Ceil(int a);
 int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img);
-int func_0017F790(Sys597F00 *s);
+int yiImage_dumpall(Sys597F00 *s);
 /* names of the pixel storage modes, terminated by a NULL name */
 typedef struct YiPsmName { char *name; u32 psm; } YiPsmName;
 extern YiPsmName D_0030EC28[];
@@ -78,7 +78,7 @@ extern char D_0056CD18[]; /* "Read Error" */
 void sceVu0RotMatrixZ(void *dst, void *src, float a); /* rotations of a matrix, by axis */
 void sceVu0RotMatrixX(void *dst, void *src, float a);
 void sceVu0RotMatrixY(void *dst, void *src, float a);
-int func_00187D40(void *p, int a, int b, int c);
+int yiAnim_StartGroupAnim(void *p, int a, int b, int c);
 /* ---- end fork A ---- */
 
 /* ---- fork C ---- */
@@ -106,7 +106,7 @@ void rcbgPreInit(void);
 void rcbgPreLoad(W3Reader *r);
 void rcbgSceneLoad(W3Pool *p, W3Reader *r);
 void rcbgSceneModelLoad(W3Pool *owner, W3Reader *r);
-void func_001941A0(W3Pool *owner, W3Reader *r);
+void rcbgSceneTrxLoad(W3Pool *owner, W3Reader *r);
 W3ImgPair *rcbgFpTrxTexNew(void);
 void rcbgPreAddObject(void *o);
 #define W3_CORE() (g_pMainWork != 0 ? g_pMainWork->core : 0) /* core of the global owner, or 0 */
@@ -129,7 +129,7 @@ void *_rcCalloc(int n, int size, const char *file, int line); /* allocator takin
 void *rcbgGuideNew(void);
 void func_001910A0(void);
 void func_001910A8(void);
-void func_001912B8(void);
+void rcbgDebugDraw(void);
 void rcbgPreFini(void);
 void func_00198F10(void);
 void func_00198F38(void);
@@ -176,11 +176,11 @@ extern char D_0056DD18[]; /* "cnt == self->m_cntPolygon" */
 extern char D_0056DD88[];
 extern char D_0056DDB8[];
 int strcasecmp(const char *a, const char *b); /* newlib strcasecmp (tolower compare) */
-void func_0019E960(RsdData *d, char *file);
-void func_0019EEB0(RsdData *d, char *file);
+void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file);
+void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file);
 int rcdtChunkLoadFromFile(W3Pair *p, char *file);
 char *func_002F0DD0(char *s, int c); /* newlib strrchr */
-void func_0017A930(char *s);
+void yiStrToLower(char *s);
 void rcdtRsdLoad_LoadPly(RsdData *d, char *file);
 void rcdtRsdLoad_LoadMat(RsdData *d, char *file);
 /* TIM2 picture header (strings "rcdtTm2.c", "Image Type Error") */
@@ -235,7 +235,7 @@ typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 h12; } GuidePoly;
 typedef struct W3Sub GuideMap;
 extern char D_0056D980[];
 extern char D_0056D990[]; /* "Guide Map Error:ID MAP no POLYGON oosugi desu!! [%d MAX:%d]" */
-void func_00195378(S2Vt *m, int type, int n, int nvtx, int normals);
+void rcbgModelCreateOnePrimH(S2Vt *m, int type, int n, int nvtx, int normals);
 void rcbgRestoreReg(void);
 void rcMat4fSetTranslate(float *matrix, float x, float y, float z);
 void rcMat4fSetTranslateVec3f(void *out, float *v);
@@ -287,21 +287,21 @@ void Yn_PreBgSetScrOffset(float a, float b);
 float func_0019C5C0(void);
 float Yn_SceneGetBC(void);
 void func_0019C630(int idx, float f, int a, int b, int c);
-void func_0019C678(void);
+void Yn_SceneWaveC0Stop(void);
 void Yn_PreBgSetScrBank(float f);
 float Yn_SceneGetAC(void);
 void Yn_SceneSetDC(int idx, float a, int b, float c);
-void func_0019C758(void);
+void Yn_SceneWaveDCStop(void);
 void YnMapChain_clearBit0(void);
 void Yn_MapPartScaleTo(int idx, float a, float b, int c);
 void Yn_MapPartMoveTo(int idx, float a, float b, int c);
 void Yn_GuideMapSetMapNo(int v);
-void func_0019D038(void);
-void func_00269978(u16 id);
-void func_00269E50(void);
+void pppFpDispDebug_thunk(void);
+void pppFpIDfree(u16 id);
+void pppFpIDonAll(void);
 void pppFpFreeAll(void);
 void pppFpGrpForceOff(u16 id);
-/* debug dumps of c_18EF98 (printf stub func_0018F5E8) */
+/* debug dumps of c_18EF98 (printf stub rcPrint) */
 typedef struct RsdPoly { s32 type; s32 v[4]; u8 pad14[0x10]; s32 w24; u8 pad28[0x38]; } RsdPoly; /* 0x60 bytes */
 typedef struct Rsd { s32 nvert; float (*vert)[4]; s32 nnorm; float (*norm)[4]; s32 npoly; RsdPoly *poly; } Rsd;
 typedef struct OmdPrimSize { u8 size[8]; } OmdPrimSize;   /* byte stride for each primitive type */
@@ -346,7 +346,7 @@ extern char D_0056D810[];
 /* ---- fork D ---- */
 float sqrtf(float x);
 float func_002E8370(float x); /* atanf (newlib s_atan.c) */
-int func_001ACD48(float nx, float nz, float dx, float dz);
+int MsVectorGetSide(float nx, float nz, float dx, float dz);
 
 typedef struct R2MoveOut {
     u8 pad_00[0x30];

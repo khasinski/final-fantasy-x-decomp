@@ -36,7 +36,7 @@ ActorState *AtelGetPosWorkAdrs(Actor *a) {
     }
 }
 
-void func_0013A6D8(int id) {
+void AtelCloseMesWinWork(int id) {
     AtelMessageWindow *e = AtelGetMesWinWork(id);
     int kind = e->status;
 

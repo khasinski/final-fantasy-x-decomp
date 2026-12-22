@@ -86,7 +86,7 @@ void SHARED_FN(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
         }
 
         if (draw->color.channel[3] != 0) {
-            draw->packet = func_002CD590((u8 *)tr->animation.data + fr->offset, draw);
+            draw->packet = op_shape_draw((u8 *)tr->animation.data + fr->offset, draw);
         }
     }
 }

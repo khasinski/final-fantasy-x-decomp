@@ -13,7 +13,7 @@ void rcbgAnimeInit(R2Anim *a) {
 
 void rcbgLayerAnimeFini(R2Anim *a) {
     if (a->frames != 0) {
-        func_0018FC10(a->frames);
+        _rcFree(a->frames);
         a->frames = 0;
     }
 }

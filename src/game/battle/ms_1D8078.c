@@ -34,7 +34,7 @@ void MsNumberGetMem(void) {
 
 void MsNumberFreeMem(void) {
     if (D_00662D1C != 0) {
-        func_0011D590(D_00662D1C, 5);
+        user_free(D_00662D1C, 5);
         D_00662D1C = 0;
     }
 }
@@ -52,7 +52,7 @@ void func_001D8128(int a, int b, int *outa, int *outb)
 #include "vu0.h"
 
 void MsMulMatrix(void *dst, void *a, void *b);
-float func_001AC458(void *screen, void *matrix, void *vertex, int mode);
+float MsRotTransPers(void *screen, void *matrix, void *vertex, int mode);
 int func_001B69D0(int id, void *pos);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
@@ -101,7 +101,7 @@ void MsCalcCursorPos(void)
         } else {
             MsGetChrCenterPos(i, pos50);
         }
-        w = func_001AC458(out60, mat, pos50, 1);
+        w = MsRotTransPers(out60, mat, pos50, 1);
         c->projectedCursor.x = out60[0];
         c->projectedCursor.y = out60[1];
         func_001D8128(out60[0], out60[1], &x, &y);
@@ -123,7 +123,7 @@ void MsCalcCursorPos(void)
             MMI_COPY_VEC_T0(pos50, pos40);
             pos50[1] -= h;
         }
-        w = func_001AC458(out60, mat, pos50, 1);
+        w = MsRotTransPers(out60, mat, pos50, 1);
         func_001D8128(out60[0], out60[1], &x, &y);
         if (w <= 0.0f) {
             x = -0x200;

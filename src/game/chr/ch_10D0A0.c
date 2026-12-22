@@ -173,7 +173,7 @@ void Ch_TextureLoadImage(Chr *chr, int v)
     Ch_TextureLoadAnim(chr);
 }
 
-void func_0010D4D8(Chr *chr, int v)
+void Ch_TextureLoadClut(Chr *chr, int v)
 {
     ch_TextureLoad(chr->clutUploads, chr->clutCount, v);
 }

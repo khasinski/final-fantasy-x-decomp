@@ -5,476 +5,476 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-int func_0016CD98(int chr) {
+int KernelSaveCommand_3000(int chr) {
     return MsGetSaveCommand(chr, 0x3000);
 }
 
-int func_0016CDB8(int chr) {
+int KernelSaveCommand_3001(int chr) {
     return MsGetSaveCommand(chr, 0x3001);
 }
 
-int func_0016CDD8(int chr) {
+int KernelSaveCommand_3002(int chr) {
     return MsGetSaveCommand(chr, 0x3002);
 }
 
-int func_0016CDF8(int chr) {
+int KernelSaveCommand_3003(int chr) {
     return MsGetSaveCommand(chr, 0x3003);
 }
 
-int func_0016CE18(int chr) {
+int KernelSaveCommand_3004(int chr) {
     return MsGetSaveCommand(chr, 0x3004);
 }
 
-int func_0016CE38(int chr) {
+int KernelSaveCommand_3005(int chr) {
     return MsGetSaveCommand(chr, 0x3005);
 }
 
-int func_0016CE58(int chr) {
+int KernelSaveCommand_3006(int chr) {
     return MsGetSaveCommand(chr, 0x3006);
 }
 
-int func_0016CE78(int chr) {
+int KernelSaveCommand_3007(int chr) {
     return MsGetSaveCommand(chr, 0x3007);
 }
 
-int func_0016CE98(int chr) {
+int KernelSaveCommand_3008(int chr) {
     return MsGetSaveCommand(chr, 0x3008);
 }
 
-int func_0016CEB8(int chr) {
+int KernelSaveCommand_3009(int chr) {
     return MsGetSaveCommand(chr, 0x3009);
 }
 
-int func_0016CED8(int chr) {
+int KernelSaveCommand_300a(int chr) {
     return MsGetSaveCommand(chr, 0x300A);
 }
 
-int func_0016CEF8(int chr) {
+int KernelSaveCommand_300b(int chr) {
     return MsGetSaveCommand(chr, 0x300B);
 }
 
-int func_0016CF18(int chr) {
+int KernelSaveCommand_300c(int chr) {
     return MsGetSaveCommand(chr, 0x300C);
 }
 
-int func_0016CF38(int chr) {
+int KernelSaveCommand_300d(int chr) {
     return MsGetSaveCommand(chr, 0x300D);
 }
 
-int func_0016CF58(int chr) {
+int KernelSaveCommand_300e(int chr) {
     return MsGetSaveCommand(chr, 0x300E);
 }
 
-int func_0016CF78(int chr) {
+int KernelSaveCommand_300f(int chr) {
     return MsGetSaveCommand(chr, 0x300F);
 }
 
-int func_0016CF98(int chr) {
+int KernelSaveCommand_3010(int chr) {
     return MsGetSaveCommand(chr, 0x3010);
 }
 
-int func_0016CFB8(int chr) {
+int KernelSaveCommand_3011(int chr) {
     return MsGetSaveCommand(chr, 0x3011);
 }
 
-int func_0016CFD8(int chr) {
+int KernelSaveCommand_3012(int chr) {
     return MsGetSaveCommand(chr, 0x3012);
 }
 
-int func_0016CFF8(int chr) {
+int KernelSaveCommand_3013(int chr) {
     return MsGetSaveCommand(chr, 0x3013);
 }
 
-int func_0016D018(int chr) {
+int KernelSaveCommand_3014(int chr) {
     return MsGetSaveCommand(chr, 0x3014);
 }
 
-int func_0016D038(int chr) {
+int KernelSaveCommand_3015(int chr) {
     return MsGetSaveCommand(chr, 0x3015);
 }
 
-int func_0016D058(int chr) {
+int KernelSaveCommand_3016(int chr) {
     return MsGetSaveCommand(chr, 0x3016);
 }
 
-int func_0016D078(int chr) {
+int KernelSaveCommand_3017(int chr) {
     return MsGetSaveCommand(chr, 0x3017);
 }
 
-int func_0016D098(int chr) {
+int KernelSaveCommand_3018(int chr) {
     return MsGetSaveCommand(chr, 0x3018);
 }
 
-int func_0016D0B8(int chr) {
+int KernelSaveCommand_3019(int chr) {
     return MsGetSaveCommand(chr, 0x3019);
 }
 
-int func_0016D0D8(int chr) {
+int KernelSaveCommand_301a(int chr) {
     return MsGetSaveCommand(chr, 0x301A);
 }
 
-int func_0016D0F8(int chr) {
+int KernelSaveCommand_301b(int chr) {
     return MsGetSaveCommand(chr, 0x301B);
 }
 
-int func_0016D118(int chr) {
+int KernelSaveCommand_301c(int chr) {
     return MsGetSaveCommand(chr, 0x301C);
 }
 
-int func_0016D138(int chr) {
+int KernelSaveCommand_301d(int chr) {
     return MsGetSaveCommand(chr, 0x301D);
 }
 
-int func_0016D158(int chr) {
+int KernelSaveCommand_301e(int chr) {
     return MsGetSaveCommand(chr, 0x301E);
 }
 
-int func_0016D178(int chr) {
+int KernelSaveCommand_301f(int chr) {
     return MsGetSaveCommand(chr, 0x301F);
 }
 
-int func_0016D198(int chr) {
+int KernelSaveCommand_3020(int chr) {
     return MsGetSaveCommand(chr, 0x3020);
 }
 
-int func_0016D1B8(int chr) {
+int KernelSaveCommand_3021(int chr) {
     return MsGetSaveCommand(chr, 0x3021);
 }
 
-int func_0016D1D8(int chr) {
+int KernelSaveCommand_3022(int chr) {
     return MsGetSaveCommand(chr, 0x3022);
 }
 
-int func_0016D1F8(int chr) {
+int KernelSaveCommand_3023(int chr) {
     return MsGetSaveCommand(chr, 0x3023);
 }
 
-int func_0016D218(int chr) {
+int KernelSaveCommand_3024(int chr) {
     return MsGetSaveCommand(chr, 0x3024);
 }
 
-int func_0016D238(int chr) {
+int KernelSaveCommand_3025(int chr) {
     return MsGetSaveCommand(chr, 0x3025);
 }
 
-int func_0016D258(int chr) {
+int KernelSaveCommand_3026(int chr) {
     return MsGetSaveCommand(chr, 0x3026);
 }
 
-int func_0016D278(int chr) {
+int KernelSaveCommand_3027(int chr) {
     return MsGetSaveCommand(chr, 0x3027);
 }
 
-int func_0016D298(int chr) {
+int KernelSaveCommand_3028(int chr) {
     return MsGetSaveCommand(chr, 0x3028);
 }
 
-int func_0016D2B8(int chr) {
+int KernelSaveCommand_3029(int chr) {
     return MsGetSaveCommand(chr, 0x3029);
 }
 
-int func_0016D2D8(int chr) {
+int KernelSaveCommand_302b(int chr) {
     return MsGetSaveCommand(chr, 0x302B);
 }
 
-int func_0016D2F8(int chr) {
+int KernelSaveCommand_302c(int chr) {
     return MsGetSaveCommand(chr, 0x302C);
 }
 
-int func_0016D318(int chr) {
+int KernelSaveCommand_302d(int chr) {
     return MsGetSaveCommand(chr, 0x302D);
 }
 
-int func_0016D338(int chr) {
+int KernelSaveCommand_302e(int chr) {
     return MsGetSaveCommand(chr, 0x302E);
 }
 
-int func_0016D358(int chr) {
+int KernelSaveCommand_302f(int chr) {
     return MsGetSaveCommand(chr, 0x302F);
 }
 
-int func_0016D378(int chr) {
+int KernelSaveCommand_3030(int chr) {
     return MsGetSaveCommand(chr, 0x3030);
 }
 
-int func_0016D398(int chr) {
+int KernelSaveCommand_3031(int chr) {
     return MsGetSaveCommand(chr, 0x3031);
 }
 
-int func_0016D3B8(int chr) {
+int KernelSaveCommand_3032(int chr) {
     return MsGetSaveCommand(chr, 0x3032);
 }
 
-int func_0016D3D8(int chr) {
+int KernelSaveCommand_3033(int chr) {
     return MsGetSaveCommand(chr, 0x3033);
 }
 
-int func_0016D3F8(int chr) {
+int KernelSaveCommand_3034(int chr) {
     return MsGetSaveCommand(chr, 0x3034);
 }
 
-int func_0016D418(int chr) {
+int KernelSaveCommand_3035(int chr) {
     return MsGetSaveCommand(chr, 0x3035);
 }
 
-int func_0016D438(int chr) {
+int KernelSaveCommand_3036(int chr) {
     return MsGetSaveCommand(chr, 0x3036);
 }
 
-int func_0016D458(int chr) {
+int KernelSaveCommand_3037(int chr) {
     return MsGetSaveCommand(chr, 0x3037);
 }
 
-int func_0016D478(int chr) {
+int KernelSaveCommand_3038(int chr) {
     return MsGetSaveCommand(chr, 0x3038);
 }
 
-int func_0016D498(int chr) {
+int KernelSaveCommand_3039(int chr) {
     return MsGetSaveCommand(chr, 0x3039);
 }
 
-int func_0016D4B8(int chr) {
+int KernelSaveCommand_303a(int chr) {
     return MsGetSaveCommand(chr, 0x303A);
 }
 
-int func_0016D4D8(int chr) {
+int KernelSaveCommand_303b(int chr) {
     return MsGetSaveCommand(chr, 0x303B);
 }
 
-int func_0016D4F8(int chr) {
+int KernelSaveCommand_303c(int chr) {
     return MsGetSaveCommand(chr, 0x303C);
 }
 
-int func_0016D518(int chr) {
+int KernelSaveCommand_303d(int chr) {
     return MsGetSaveCommand(chr, 0x303D);
 }
 
-int func_0016D538(int chr) {
+int KernelSaveCommand_303e(int chr) {
     return MsGetSaveCommand(chr, 0x303E);
 }
 
-int func_0016D558(int chr) {
+int KernelSaveCommand_303f(int chr) {
     return MsGetSaveCommand(chr, 0x303F);
 }
 
-int func_0016D578(int chr) {
+int KernelSaveCommand_3040(int chr) {
     return MsGetSaveCommand(chr, 0x3040);
 }
 
-int func_0016D598(int chr) {
+int KernelSaveCommand_3041(int chr) {
     return MsGetSaveCommand(chr, 0x3041);
 }
 
-int func_0016D5B8(int chr) {
+int KernelSaveCommand_3042(int chr) {
     return MsGetSaveCommand(chr, 0x3042);
 }
 
-int func_0016D5D8(int chr) {
+int KernelSaveCommand_3043(int chr) {
     return MsGetSaveCommand(chr, 0x3043);
 }
 
-int func_0016D5F8(int chr) {
+int KernelSaveCommand_3044(int chr) {
     return MsGetSaveCommand(chr, 0x3044);
 }
 
-int func_0016D618(int chr) {
+int KernelSaveCommand_3045(int chr) {
     return MsGetSaveCommand(chr, 0x3045);
 }
 
-int func_0016D638(int chr) {
+int KernelSaveCommand_3046(int chr) {
     return MsGetSaveCommand(chr, 0x3046);
 }
 
-int func_0016D658(int chr) {
+int KernelSaveCommand_3047(int chr) {
     return MsGetSaveCommand(chr, 0x3047);
 }
 
-int func_0016D678(int chr) {
+int KernelSaveCommand_3048(int chr) {
     return MsGetSaveCommand(chr, 0x3048);
 }
 
-int func_0016D698(int chr) {
+int KernelSaveCommand_3049(int chr) {
     return MsGetSaveCommand(chr, 0x3049);
 }
 
-int func_0016D6B8(int chr) {
+int KernelSaveCommand_304a(int chr) {
     return MsGetSaveCommand(chr, 0x304A);
 }
 
-int func_0016D6D8(int chr) {
+int KernelSaveCommand_304b(int chr) {
     return MsGetSaveCommand(chr, 0x304B);
 }
 
-int func_0016D6F8(int chr) {
+int KernelSaveCommand_304c(int chr) {
     return MsGetSaveCommand(chr, 0x304C);
 }
 
-int func_0016D718(int chr) {
+int KernelSaveCommand_304d(int chr) {
     return MsGetSaveCommand(chr, 0x304D);
 }
 
-int func_0016D738(int chr) {
+int KernelSaveCommand_304e(int chr) {
     return MsGetSaveCommand(chr, 0x304E);
 }
 
-int func_0016D758(int chr) {
+int KernelSaveCommand_304f(int chr) {
     return MsGetSaveCommand(chr, 0x304F);
 }
 
-int func_0016D778(int chr) {
+int KernelSaveCommand_3050(int chr) {
     return MsGetSaveCommand(chr, 0x3050);
 }
 
-int func_0016D798(int chr) {
+int KernelSaveCommand_3051(int chr) {
     return MsGetSaveCommand(chr, 0x3051);
 }
 
-int func_0016D7B8(int chr) {
+int KernelSaveCommand_3052(int chr) {
     return MsGetSaveCommand(chr, 0x3052);
 }
 
-int func_0016D7D8(int chr) {
+int KernelSaveCommand_3053(int chr) {
     return MsGetSaveCommand(chr, 0x3053);
 }
 
-int func_0016D7F8(int chr) {
+int KernelSaveCommand_3054(int chr) {
     return MsGetSaveCommand(chr, 0x3054);
 }
 
-int func_0016D818(int chr) {
+int KernelSaveCommand_3055(int chr) {
     return MsGetSaveCommand(chr, 0x3055);
 }
 
-int func_0016D838(int chr) {
+int KernelSaveCommand_3056(int chr) {
     return MsGetSaveCommand(chr, 0x3056);
 }
 
-int func_0016D858(int chr) {
+int KernelSaveCommand_3058(int chr) {
     return MsGetSaveCommand(chr, 0x3058);
 }
 
-int func_0016D878(int chr) {
+int KernelSaveCommand_3059(int chr) {
     return MsGetSaveCommand(chr, 0x3059);
 }
 
-int func_0016D898(int chr) {
+int KernelSaveCommand_305a(int chr) {
     return MsGetSaveCommand(chr, 0x305A);
 }
 
-int func_0016D8B8(int chr) {
+int KernelSaveCommand_305b(int chr) {
     return MsGetSaveCommand(chr, 0x305B);
 }
 
-int func_0016D8D8(int chr) {
+int KernelSaveCommand_305c(int chr) {
     return MsGetSaveCommand(chr, 0x305C);
 }
 
-int func_0016D8F8(int chr) {
+int KernelSaveCommand_305d(int chr) {
     return MsGetSaveCommand(chr, 0x305D);
 }
 
-int func_0016D918(int chr) {
+int KernelSaveCommand_305e(int chr) {
     return MsGetSaveCommand(chr, 0x305E);
 }
 
-int func_0016D938(int chr) {
+int KernelSaveCommand_305f(int chr) {
     return MsGetSaveCommand(chr, 0x305F);
 }
 
-int func_0016D958(int chr) {
+int KernelSaveCommand_3060(int chr) {
     return MsGetSaveCommand(chr, 0x3060);
 }
 
-int func_0016D978(int chr) {
+int KernelSaveCommand_3061(int chr) {
     return MsGetSaveCommand(chr, 0x3061);
 }
 
-int func_0016D998(int chr) {
+int KernelSaveCommand_3062(int chr) {
     return MsGetSaveCommand(chr, 0x3062);
 }
 
-int func_0016D9B8(int chr) {
+int KernelSaveCommand_3063(int chr) {
     return MsGetSaveCommand(chr, 0x3063);
 }
 
-int func_0016D9D8(int chr) {
+int KernelSaveCommand_3064(int chr) {
     return MsGetSaveCommand(chr, 0x3064);
 }
 
-int func_0016D9F8(int chr) {
+int KernelSaveCommand_3065(int chr) {
     return MsGetSaveCommand(chr, 0x3065);
 }
 
-int func_0016DA18(int chr) {
+int KernelSaveCommand_3066(int chr) {
     return MsGetSaveCommand(chr, 0x3066);
 }
 
-int func_0016DA38(int chr) {
+int KernelSaveCommand_3067(int chr) {
     return MsGetSaveCommand(chr, 0x3067);
 }
 
-int func_0016DA58(int chr) {
+int KernelSaveCommand_3068(int chr) {
     return MsGetSaveCommand(chr, 0x3068);
 }
 
-int func_0016DA78(int chr) {
+int KernelSaveCommand_3069(int chr) {
     return MsGetSaveCommand(chr, 0x3069);
 }
 
-int func_0016DA98(int chr) {
+int KernelSaveCommand_306a(int chr) {
     return MsGetSaveCommand(chr, 0x306A);
 }
 
-int func_0016DAB8(int chr) {
+int KernelSaveCommand_306b(int chr) {
     return MsGetSaveCommand(chr, 0x306B);
 }
 
-int func_0016DAD8(int chr) {
+int KernelSaveCommand_306c(int chr) {
     return MsGetSaveCommand(chr, 0x306C);
 }
 
-int func_0016DAF8(int chr) {
+int KernelSaveCommand_306d(int chr) {
     return MsGetSaveCommand(chr, 0x306D);
 }
 
-int func_0016DB18(int chr) {
+int KernelSaveCommand_306e(int chr) {
     return MsGetSaveCommand(chr, 0x306E);
 }
 
-int func_0016DB38(int chr) {
+int KernelSaveCommand_306f(int chr) {
     return MsGetSaveCommand(chr, 0x306F);
 }
 
-int func_0016DB58(int chr) {
+int KernelSaveCommand_3070(int chr) {
     return MsGetSaveCommand(chr, 0x3070);
 }
 
-int func_0016DB78(int chr) {
+int KernelSaveCommand_3071(int chr) {
     return MsGetSaveCommand(chr, 0x3071);
 }
 
 /* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (D_0030E0C0[i]). */
 
-int func_0016DB98(int chr) {
+int KernelSaveCommand_3072(int chr) {
     return MsGetSaveCommand(chr, 0x3072);
 }
 
-int func_0016DBB8(int chr) {
+int KernelSaveCommand_3073(int chr) {
     return MsGetSaveCommand(chr, 0x3073);
 }
 
-int func_0016DBD8(int chr) {
+int KernelSaveCommand_3074(int chr) {
     return MsGetSaveCommand(chr, 0x3074);
 }
 
-int func_0016DBF8(int chr) {
+int KernelSaveCommand_3075(int chr) {
     return MsGetSaveCommand(chr, 0x3075);
 }
 
-int func_0016DC18(int chr) {
+int KernelSaveCommand_3076(int chr) {
     return MsGetSaveCommand(chr, 0x3076);
 }
 
-int func_0016DC38(int chr) {
+int KernelSaveCommand_3077(int chr) {
     return MsGetSaveCommand(chr, 0x3077);
 }

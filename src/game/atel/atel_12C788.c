@@ -113,11 +113,11 @@ int Native_00d5_VoiceStandby_Poll(void) {
     int r = 0;
 
     if (GetCD()->f8(1) == 0 && TkSndReportStatus() == 0) {
-        if (func_0015A550() == 0) {
+        if (MovieIsActive() == 0) {
             r = 5;
         }
     }
-    if (func_00138638()) {
+    if (AtelGetBindMaskStatus()) {
         r = 0;
     }
     return r;
@@ -160,11 +160,11 @@ int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
 {
     int r = 0;
     SysVt *cd = GetCD();
-    int v = func_002D87A0();
+    int v = SndSqsIopSoundSystemStatus();
 
     switch (op->args.v1) {
     case 0:
-        if (!(v & 0x10000) && cd->f8(1) == 0 && TkSndReportStatus() == 0 && func_0015A550() == 0) {
+        if (!(v & 0x10000) && cd->f8(1) == 0 && TkSndReportStatus() == 0 && MovieIsActive() == 0) {
             op->args.v1 = 1;
         case 1:
             if (op->args.v0 <= 0) {

@@ -502,7 +502,7 @@ int MsEffectLimitCheck(int arg, BtlChr *c) {
 
 int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused);
 
-s32 func_001E35D8(s32 a, s32 b, float x, float y) {
+s32 MsMenuLimitSetRequest(s32 a, s32 b, float x, float y) {
     s32 id = a & 0xFF;
     BtlChr *c = MsGetChr(id);
     s32 r = 0;

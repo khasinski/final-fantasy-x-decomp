@@ -21,7 +21,7 @@ u8 *TOGetSaveChrName(int i)
         return MsGetRamChrName(i);
     }
     if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-        func_0014D718((u8 *)MsGetSaveChrName(i), D_0068F1A0[i].text);
+        Atel_NameFromLang1((u8 *)MsGetSaveChrName(i), D_0068F1A0[i].text);
         return D_0068F1A0[i].text;
     }
     return (u8 *)MsGetSaveChrName(i);
@@ -163,7 +163,7 @@ void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f)
     func_002DA610(0, 0);
 }
 
-void func_0020C700(int sbp, int spsm, int ssax, int ssay, int unused4, int unused5, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
+void TOCopyGsLocalImage(int sbp, int spsm, int ssax, int ssay, int unused4, int unused5, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
 {
     DmaChannel *dma = sceDmaGetChan(2);
     Qword dmatag;
@@ -219,7 +219,7 @@ void TOTransTexture(void)
     TOTransImageHL(D_0066B598, 0x2EA0, 0, 0, 0, 0x40, 0x40);
 }
 
-void func_0020CA38(void)
+void TOTransTextureMenu(void)
 {
     int type = TOGetInternationalBaseDicType();
 
@@ -241,7 +241,7 @@ void func_0020CA38(void)
     }
 }
 
-void func_0020CBE8(void)
+void TOTransBtlMenuTexture(void)
 {
     TOTransImageHL(TOGetBtlMenuTexAdrs(), 0x3F00, 0x13, 0, 0, 0x100, 0x100);
 }

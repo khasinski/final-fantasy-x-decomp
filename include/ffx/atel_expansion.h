@@ -22,9 +22,9 @@ void AtelSetVoicePan(int v);
 void SndVagStreamPanDirect(int v);
 void SndVagStreamPanTranslate(int a, int b);
 void AtelSetAlternatePortrait(int v);
-int func_00138BE8(void);
+int AtelGetEffectState(void);
 void AtelBindFp(Actor *a, int v, int h);
-void func_0014D890(int v);
+void AtelSetMapIdPage(int v);
 void func_00138A58(int v);
 void func_00138A78(int v);
 
@@ -35,8 +35,8 @@ void SndMusicPitchTranslate(int a, int b, int c);
 
 int yiAttachAnimDObj(int a, int b, int c);
 int yiDisposeAnimDObj(int a, int b);
-void func_001747B0(int a, int b, int c);
-void func_001747D0(int a, Vec4 *v);
+void yiAttachChrDObj(int a, int b, int c);
+void yiSetMIMeParamDObj(int a, Vec4 *v);
 
 int Atel_CtrlRunning(int v);
 
@@ -48,15 +48,15 @@ void yiTexSwapSetFrame(int a, int b);
 void MsBtlGetInit(void);
 void Atel_SetMovieTexture(int a, int b);
 void AtelReleaseMovie(void);
-int func_0014DE28(void);
+int AtelMovieStartPlay(void);
 int MsChangeWeaponWakka(int v);
 void AtelSetForcePlaceId(u16 v);
 void AtelSetWaterBattleEffect(int v);
 int AtelGetWaterBattleEffect(void);
-void func_0014ADB8(void);
+void AtelSetNotAuronPatchFlag(void);
 void AtelSetEffectParam(int a, int b);
-void func_0014E068(void);
-void func_0014E028(void);
+void AtelMovieStopKeepBuffers(void);
+void AtelMovieReload(void);
 void AtelSetBattleEnd(int v);
 void AtelSetDispatchBattleEndSignals(int v);
 
@@ -68,16 +68,16 @@ extern s8 D_005661F4;
 
 int func_00124530(void);
 int TkCdSizeKBCached(void);
-void func_00138970(Actor *a, int v);
+void AtelBindEff2OffSome(Actor *a, int v);
 char *Msg_TextAlt(int v);
 int func_002F05E8(const void *a, const void *b);
-void func_002D8778(int v);
+void SndSetReverbPlaySwitch(int v);
 void Ch_Vu1SetClipmode(Chr *chr, int v);
 
 void Vibrate_StartLevel(int a, int b, int c, int d, int e);
 void TkStopVibrate(int v);
 int TkGetVibrateOn(int v);
-void func_00144D48(AtelRumbleBank *v);
+void AtelSetVibrateStreamExt(AtelRumbleBank *v);
 void func_00173150(void);
 void func_00173190(void);
 void func_001731C0(int id, float a, float b, float c);
@@ -87,16 +87,16 @@ void Atel_GetVoiceStreamParams(int a, s32 *b, s32 *c);
 int SndStreamDVDPos(int a);
 s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos);
 
-void func_0014D610(u8 *src, u8 *dst);
+void Atel_NameToLang1(u8 *src, u8 *dst);
 
 void func_00173208(int id, float a, float b);
 void AtelSetHalfTurnAngle(float f);
 float AtelGetHalfTurnAngle(void);
 void TkMenuSetDummyControlerFlag(int v);
 void TkMenuSetDummyControlerPending(int v);
-void func_001387D0(int a, int b, int c);
-int func_00220F10(void);
-int func_00220F20(void);
+void AtelRegistBattleEndMovieFadeout(int a, int b, int c);
+int TOMenuHelpGetExtMode(void);
+int TOMenuHelpGetExtArg(void);
 int MsSetSaveCommandWithPrefix(int a, int b, int on);
 
 #define CALL_MsSetSavePlyBit4 ((void (*)(int, int))MsSetSavePlyBit4) /* DEBT(CAST): funcs.h declares (u8 id, int on) */
@@ -110,17 +110,17 @@ int AtelGetHelpEventFlag(int v);
 
 
 int func_00227FD8(int a, int b);
-int func_0014F228(int a, int b, int c, int d);
+int AtelCheckCaptMonster(int a, int b, int c, int d);
 
 extern int D_0036E998[];
 extern int D_0036F0E0[];
 void AtelSetLoveParamDisable(int a, int b);
 void AtelSetShopRatio(int v);
-void func_002415C8(int a, u8 b);
+void TOMenuSetDummyAnalogControler(int a, u8 b);
 void AtelSetMCFPInWater(int a, int b, int c, int d);
 void TkMn2SetMainFrameRatioDiff(int v);
 void AtelFlushAlbhedDic(void);
-int func_0014B240(void);
+int AtelGetAlbhedDicBits(void);
 
 void AtelSetDolby(int v);
 void MsSetSaveStartGame(void);
@@ -132,7 +132,7 @@ void EtBindDefault_clearBit13(void);
 void EtBindDefault_setBit13(void);
 void EtBindDefault_setBit12(void);
 
-void func_00265B58(void *p);
+void AbmapBuildInitialSave(void *p);
 void TOSwapInternationalEnvInit(int v);
 int TOSwapInternationalEnvExec(void);
 void TkSetMessageSpeed(int a, float f);
@@ -156,7 +156,7 @@ extern char D_0056A520[];
 extern char D_0056A518[];
 extern char D_0030B2C0[];
 extern Snd3dWork D_0058D1F0[ATEL_SOUND_SLOTS];
-void func_00139748(int v);
+void AtelMapLoad(int v);
 void AtelMapLoadBtl(int v);
 void AtelMapLoadNoCache(int v);
 void Sg_CaptureEnable_Kari(int a, int b);
@@ -186,11 +186,11 @@ void MsDebugFullCommand(void);
 /* DEBT(CAST): raw byte base of the record returned by TkGetSaveEventAddress (offsets are script-supplied) */
 #define REC124828_BASE() ((char *)TkGetSaveEventAddress())
 void SndSepClearAll(void);
-int func_0015A550(void);
-void func_00158D60(void);
+int MovieIsActive(void);
+void MovieStopAndRelease(void);
 
 void TOSetAlbhedFlg(int v);
-void func_00124528(int v);
+void TkMsImportantClear(int v);
 
 int AtelBattleEndCallback(int a, int b, int c, int d);
 void func_001463F0(int v);
@@ -206,7 +206,7 @@ int MsGetSaveCommandMenuPanel(int v);
 int MsSetSaveCommandMenuPanel(int a, int b);
 int func_002F0008(char *buf, const char *fmt, ...);
 void AtelPs2DebugString2(char *s);
-void func_002D97C8(int v);
+void FFXSetLang(int v);
 extern char D_0056A628[];
 extern char D_0056A638[];
 extern float D_0058D448[2];
@@ -223,7 +223,7 @@ extern int D_0058E948[];
 extern int D_0058E968[];
 extern u32 D_0058E424;
 typedef void (*AtelEventHook)(void);
-void func_00138B40(AtelEventHook a, AtelEventHook b);
+void AtelRegistEventHooks(AtelEventHook a, AtelEventHook b);
 extern AtelEventHook D_0058E934;
 extern AtelEventHook D_0058E938;
 
@@ -290,23 +290,23 @@ typedef struct AtelExpansionExtra {
 extern char D_0056A6A0[];
 
 AtelExpansion *AtelGetBinHdrExpand(ScrBlobQ *p);
-AtelExpansionExtra *func_00138D78(ScrBlobQ *p);
-float func_00138FC8(ScrBlobQ *p);
+AtelExpansionExtra *AtelGetBinHdrExpandExtra(ScrBlobQ *p);
+float AtelGetBinHdrExpandGuideAng(ScrBlobQ *p);
 
 extern int D_0058E40C;
 extern int D_0058E410;
 extern int D_0058E414;
 extern char D_0030B900[];
 
-int func_00172FC8(int a, int b);
-int func_00172F80(int a, int b);
+int yiBattleMapRead(int a, int b);
+int yiFieldMapRead(int a, int b);
 void TkSetEventJumpMapNo(int a, int b);
-void func_00139700(int a, int b, int c);
+void AtelStartMapRead(int a, int b, int c);
 
 void Atel_LoadEventSeps(ScrBlobQ *p, int b, int c);
-int func_00149080(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag);
+int Atel_TransSepGroup(ScrBlobQ *p, AtelSepHeader *hdr, int sep_only, int idx, int flag);
 void AtelSetSnd3dVolumeTotalRatio(float v);
-void func_00139A00(ScrBlobQ *p, int b);
+void AtelLoadEventSepsAllGroups(ScrBlobQ *p, int b);
 
 int TkGetLastEventJumpId(void);
 int TkGetLastEventJumpMapNo(void);
@@ -320,9 +320,9 @@ void Atel_TranslateBGSeps(int a, int b, int c);
 
 void AtelStrCat(u8 *d, const u8 *s);
 
-char *func_0013A7E0(AtelTextEntry *p, int i);
-char *func_0013A7F8(AtelTextEntry *p, int i);
-int func_0013A810(AtelTextEntry *p, int i);
+char *AtelGetTextEntryString(AtelTextEntry *p, int i);
+char *AtelGetTextEntryAltString(AtelTextEntry *p, int i);
+int AtelGetTextEntryOptions(AtelTextEntry *p, int i);
 
 extern EvGameState D_0058D450[];
 
@@ -348,12 +348,12 @@ char *Msg_Get(int a, int b, int c);
 extern AtelMessageWindow D_0058E630[][8];
 extern char D_0030B8C0[];
 
-int func_00138C68(void);
+int AtelGetMenuExecStatus(void);
 
 extern char D_0030B908[];
-CamInfo *func_0013A2E8(ScrBlobQ *p, int k);
+CamInfo *AtelGetBinHdrCamInfo(ScrBlobQ *p, int k);
 
-void func_0013A3B8(Actor *a, int b, int i, int v);
+void AtelSetSystemEntry(Actor *a, int b, int i, int v);
 
 
 int AtelSetUpMesWin(AtelMessageWindow *e, int flags);
@@ -362,7 +362,7 @@ void TkSetEventJump(int a, int b);
 int MsBattleExeClear(void);
 void Sg_FadeOut(int v);
 void Sg_FadeOutW(int v);
-void func_00138B58(void);
+void AtelCallEventHookA(void);
 
 extern char D_0056A6A8[];
 extern char D_0056A6E0[];
@@ -371,31 +371,31 @@ int AtelGetMapIndex(ScrBlobQ *p, int i);
 
 int func_0013B068(Actor *a);
 int AtelGetBindPCFromID(int id);
-int func_0013B098(Actor *a);
+int AtelGetHideStatus(Actor *a);
 int AtelGetHideStatusFromID(int id);
-int func_0013B0C0(Actor *a);
+int AtelGetKeepBattleParty(Actor *a);
 int AtelGetKeepBattlePartyFromID(int id);
 int func_0013B298(ScrBlobQ *bin);
 float func_0013B2D8(ScrBlobQ *bin);
-int func_0013B318(Actor *a, int i);
-void func_0013B328(Actor *a, int i, int v);
+int AtelGetElemHandle(Actor *a, int i);
+void AtelSetElemHandle(Actor *a, int i, int v);
 
 void AtelSetMoveArrivalRadius(Actor *a, int i, float f);
 
 
 
-void func_0013B458(Actor *a, ScriptSpline *data);
+void AtelSetCurMoveSpline(Actor *a, ScriptSpline *data);
 ActorMovement *AtelGetCurMoveBlock(Actor *a);
 
 int func_0013AF90(int id);
-float func_0013B7B8(int id);
-float func_0013B7E0(int id);
-float func_0013B808(int id);
-float func_0013B830(int id);
-float func_0013B858(int id);
+float AtelGetRotYawFromID(int id);
+float AtelGetRotPitchFromID(int id);
+float AtelGetRotRollFromID(int id);
+float AtelGetMoveYawFromID(int id);
+float AtelGetMovePitchFromID(int id);
 int AtelIsBind(int id);
 int AtelIsElemBind(int id, int idx);
-Chr *func_0013B150(int id);
+Chr *AtelGetCharHandleFromBindPC2(int id);
 int func_0013B1A8(int id, int idx);
 int func_0013B210(int id, int idx);
 void Ch_SetPos3_thunk(Chr *c, float x, float y, float z);
@@ -407,35 +407,35 @@ void Atel_ShareMoveBlock(Actor *a, int n, int mask, int flags);
 
 void Ch_SetPos3(Chr *c, float x, float y, float z);
 
-void func_0013C308(int v);
-void func_0013C330(void);
+void AtelSetInteractionEvent(int v);
+void AtelClearInteractionActive(void);
 void Atel_RunCtrlWorkers(EvGameState *w, int a, int b);
 void AtelExecCtrlEventInit(EvGameState *w, int a);
 void Atel_CtrlExec(EvGameState *w);
-int func_0013CA30(Actor *s, int i);
-int func_0013CA50(int id, int i);
-int func_0013CA80(Actor *s, int i);
-int func_0013CAA0(int id, int i);
-void func_0013CAD0(Actor *s, ActorBind *e, int off);
-int func_0013CB48(Actor *s, ActorBind *e);
-char *func_0013CBF8(Actor *s, ActorBind *e);
-char *func_0013CC00(Actor *s, int off);
-char *func_0013CC18(Actor *s, int i);
-int func_0013CC40(Actor *s, int i);
-int func_0013CC60(Actor *s, int i);
-u32 func_0013CC80(Actor *s, int i);
+int AtelGetEntryPoint(Actor *s, int i);
+int AtelGetEntryPointFromID(int id, int i);
+int AtelGetJumpTarget(Actor *s, int i);
+int AtelGetJumpTargetFromID(int id, int i);
+void AtelSetBindPCOffset(Actor *s, ActorBind *e, int off);
+int AtelGetBindPCOffset(Actor *s, ActorBind *e);
+char *AtelGetBindPC(Actor *s, ActorBind *e);
+char *AtelGetCodeAddress(Actor *s, int off);
+char *AtelGetOffsetTableEntry(Actor *s, int i);
+int AtelGetVarDescCount(Actor *s, int i);
+int AtelGetVarArrayRange(Actor *s, int i);
+u32 AtelGetVarInfoAdrs(Actor *s, int i);
 int AtelCommandHasOperand(int v);
 int AtelFetchCommandMain(int flag, u8 *p);
 int AtelFetchCommand(Actor *s, ActorBind *e);
 int Script_TopTwoInts(Actor *a, ScriptCtx *k);
-int func_0013AB38(Actor *a, int b);
+int AtelReportError(Actor *a, int b);
 
 int AtelFetchStackInteger(Actor *a, ScriptCtx *ctx);
 
-void func_0013CAF0(int id, int slot, int off);
-void func_0013CB60(Actor *s, ActorBind *e, int i);
-void func_0013CD40(Actor *s, ActorBind *e, int c);
-void func_0013CDC8(int id, int off);
+void AtelSetPC(int id, int slot, int off);
+void AtelJumpToTarget(Actor *s, ActorBind *e, int i);
+void AtelSkipCommand(Actor *s, ActorBind *e, int c);
+void AtelSkipCommandFromID(int id, int off);
 
 void AtelShareTurnBlock(Actor *a, int slot, int p, int q);
 void AtelStartTurnBlock(Actor *a, int p, int q, int h);
@@ -458,20 +458,20 @@ enum AtelVarKind AtelGetVarType(Actor *s, int i);
 int func_0013D0B8(Actor *s, int i);
 int AtelGetValueIncValue(enum AtelVarKind kind);
 void Script_PushVar(Actor *a, ScriptCtx *ctx, int idx, int v);
-void func_0013D680(Actor *a, ScriptCtx *ctx, int idx);
+void AtelPushVarFirstElem(Actor *a, ScriptCtx *ctx, int idx);
 void Script_PushVarElem(Actor *a, ScriptCtx *ctx, int idx);
 int AtelGetStackCount(ScriptCtx *p);
 void AtelSetStackCount(ScriptCtx *p, int v);
 void AtelClearStack(ScriptCtx *p);
-float func_0013D818(Actor *a);
-void func_0013D830(int id, float f);
-void func_0013D858(float f);
-int func_0013D868(Actor *a, float w, float x, float y, float z);
-int func_0013D8D0(Actor *a, float w, float x, float y, float z);
+float AtelGetFrameAdvance(Actor *a);
+void AtelSetActorSpeed(int id, float f);
+void AtelSetGameSpeed(float f);
+int AtelGetDistanceToPoint(Actor *a, float w, float x, float y, float z);
+int AtelGetDistanceXZToPoint(Actor *a, float w, float x, float y, float z);
 void Atel_CalcSpline(float *out, ScriptSpline *path, float f);
 void func_0013D960(float *out, ScriptSpline *path, float f);
 void func_0013D998(float *out, ScriptSpline *path, float f);
-void func_0013D9D0(float *out, ScriptSpline *path, float f);
+void Atel_CalcSpline3(float *out, ScriptSpline *path, float f);
 
 AtelSignal *AtelSearchReplySignal(Actor *a, ActorBind *op);
 
@@ -481,7 +481,7 @@ int AtelGetValueInteger(Actor *a, int idx, int v);
 void Script_PushVarRef(Actor *a, ScriptCtx *ctx, int idx);
 void *AtelGetValueAdrs(Actor *a, int idx, int n);
 
-void Atel_SyncWorkerPos(Actor *a, ActorBind *op); /* op is forwarded by func_00140468 and unused */
+void Atel_SyncWorkerPos(Actor *a, ActorBind *op); /* op is forwarded by Atel_WorkerPlaceChr and unused */
 
 void Ch_SetPos(Chr *chr, float x, float z);
 void AtelSetPos(Actor *a, int flag, float x, float z);
@@ -491,15 +491,15 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z);
 float Ch_GetRot(Chr *chr);
 void Atel_SyncChrDir(Actor *a);
 void Atel_SyncChrRot(Actor *a);
-void func_0013E908(Actor *a);
+void AtelSyncChrRotFromDir(Actor *a);
 void Atel_ApplyChrDir(Actor *a, ActorBind *op);
 void Atel_TurnToPoint(Actor *a, float x, float y, float z);
 
 int AtelDecodeCommand(int id, int c);
 void AtelLinkSigWorkPrev(AtelSignalLink *p, AtelSignalLink *n);
 void AtelLinkSigWorkButtom(AtelSignalLink *p, AtelSignalLink *n);
-void func_001421F8(AtelSignalLink *n);
-void func_00142218(Actor *a, void *n);
+void AtelUnlinkSignal(AtelSignalLink *n);
+void AtelReleaseSignalNode(Actor *a, void *n);
 void AtelDeleteSignal(int id, AtelSignalLink *n);
 int AtelRegistSignalMain(AtelSignalRequest *r, int x);
 int AtelRegistSignal(int a, int b, int c, int d, int e);
@@ -507,36 +507,36 @@ int func_00142560(AtelSignalRequest *r);
 int func_001425E0(int a, int b, int c, int d, int e);
 
 int func_00142610(AtelSignalRequest *r);
-void func_001426B8(Actor *a, AtelSignal *n);
-void func_001426F0(Actor *a, AtelSignal *n);
+void AtelReplyToReqSw(Actor *a, AtelSignal *n);
+void AtelReplyToReqEw(Actor *a, AtelSignal *n);
 int AtelGetRequestLevel(int id);
 int AtelIsSignalQueued(int id, int x);
 
-int func_00142988(Actor *a, int b, int c);
+int AtelFlushSignalsFromLevel(Actor *a, int b, int c);
 void AtelSkipReqLevel(int id, int x);
 void AtelExecReturn(int id, int b, int c);
 void AtelExecReturn2(int id, int b, int c);
 void AtelExecReturnForce2(int id, int b, int c);
 
-int func_00142988_v(Actor *a, int b, int c) __asm__("func_00142988");
+int AtelFlushSignalsFromLevel_v(Actor *a, int b, int c) __asm__("AtelFlushSignalsFromLevel");
 
-void func_001458B0(int id, ScrBlobQ *bin, int aux, int index);
+void AtelBindActorHeader(int id, ScrBlobQ *bin, int aux, int index);
 void AtelChangeBinaryHeader(Actor *a, ActorBind *s);
 
 void AtelInitLevelMove(Actor *a, ActorBind *s, int n);
 void AtelStartSignal(Actor *a, AtelSignal *n);
 
-void func_00142C40(Actor *a, ActorBind *b, int n);
+void AtelInitLevelMoveParams(Actor *a, ActorBind *b, int n);
 
-void func_00143270(int v);
+void AtelSetBattleStatusDummyEnc(int v);
 int AtelGetBattleStatusDummyEnc(void);
 
 int MsBattleCheck_thunk(void);
 int func_00173690(void);
-int func_001432E0(void);
+int AtelGetMapWaterFlag(void);
 
 int AtelFindFreeBreakPointer(void);
-void func_00143BD0(int id);
+void AtelClearCtrlBreakPointers(int id);
 int AtelGetMyWorkSize(int id);
 void AtelClearActorLocalVars(Actor *a);
 void AtelSetMyWorkAdrs(int id, char *vars);
@@ -551,27 +551,27 @@ void Atel_ResetLineTable(Actor *a);
 void Atel_CheckLineCross(Actor *a, ActorBind *op, int id, AtelCrossingTarget *entry);
 
 void Atel_GetEventActorRot(int id, float *a, float *b, float *c);
-void func_00143608(int id, float x, float y, float z);
-int func_00143910(int id, int b, int a);
-int func_00143988(int id, int off);
+void AtelSetEventActorPos(int id, float x, float y, float z);
+int AtelFindBreakPointer(int id, int b, int a);
+int AtelFindBreakPointerFromPC(int id, int off);
 
-void func_00143A00(int id, int slot, int a, int b, int c);
-void func_00143AE8(int id, int slot);
+void AtelRegistBreakPointer(int id, int slot, int a, int b, int c);
+void AtelClearBreakPointer(int id, int slot);
 int AtelClearBreakPointerFromPC(int id, int off);
 
-void func_001436A8(int id, float x, float y, float z);
-void func_00143748(int id, int mode, float *a, float *b, float *c);
-void func_00143850(int id, int mode, float x, float y, float z);
+void AtelSetEventActorRot(int id, float x, float y, float z);
+void AtelGetEventActorPosRot(int id, int mode, float *a, float *b, float *c);
+void AtelSetEventActorPosRot(int id, int mode, float x, float y, float z);
 
 u8 *AtelGetBattleIdAdrs(int id);
-void func_00144938(int i);
+void AtelRemoveCtrlWork(int i);
 void Atel_ResetMsgWindowBank(int i);
-void func_00144A90(void);
+void AtelResetMsgWindowBanks(void);
 int Atel_GetWindowStatus(int id);
 
 void AtelSetSndCameraPos(void);
 
-void func_00145E58(Actor *a);
+void AtelReadSavedSystemMotionGroups(Actor *a);
 void func_00145EC0(Actor *a, int v);
 
 #endif

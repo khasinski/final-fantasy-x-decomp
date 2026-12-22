@@ -4,7 +4,7 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
-void func_00135B90(int i) {
+void AtelClearCallbackQue(int i) {
     AtelCallbackEntry *e = D_0058CF48[i].entries;
     int j;
 
@@ -16,11 +16,11 @@ void func_00135B90(int i) {
     }
 }
 
-void func_00135BD0(void) {
+void AtelClearCallbackQueAll(void) {
     int i;
 
     for (i = 0; i < ATEL_QUEUE_COUNT; i++) {
-        func_00135B90(i);
+        AtelClearCallbackQue(i);
     }
 }
 
@@ -72,21 +72,21 @@ int AtelCheckCallbackQue(int i) {
     return D_0058CF48[i].entries[0].fn != 0;
 }
 
-int func_00135D70(int i) {
+int AtelGetCallbackQueState(int i) {
     if (D_0058CF48[i].entries[0].fn != 0) {
         return D_0058CF48[i].entries[0].state;
     }
     return 0;
 }
 
-char *func_00135DA0(int i) {
+char *AtelGetCallbackQueName(int i) {
     if (D_0058CF48[i].entries[0].fn != 0) {
         return D_0058CF48[i].entries[0].name;
     }
     return D_0056A518;
 }
 
-s32 func_00135DD0(s32 arg0) {
+s32 AtelCountCallbackQue(s32 arg0) {
     AtelCallbackEntry *entry;
     s32 index;
     s32 count;
@@ -115,7 +115,7 @@ void func_00135E28(s32 a)
 {
     s32 remaining;
 
-    remaining = func_00135DD0(a);
+    remaining = AtelCountCallbackQue(a);
     if (remaining > 0)
     {
         do

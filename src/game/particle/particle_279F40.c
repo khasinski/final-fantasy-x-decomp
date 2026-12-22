@@ -77,7 +77,7 @@ void ppp_mdl_rev_random_flags(ParticleModelKey *k, ParticleModelFlip *w)
     }
 }
 
-void func_0027A150(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlRevCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleModelFlip *w = SLOT_WORK(ParticleModelFlip, base, ctx, 5);
 
     w->initialized = 0;
@@ -212,7 +212,7 @@ void pppShapeRandFlip(ParticleShapeKey *k, ParticleShapeWork *w)
     }
 }
 
-void func_0027A5D8(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawShapeRevCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleShapeWork *w = SLOT_WORK(ParticleShapeWork, base, ctx, 0);
 
     w->initialized = 0;
@@ -263,7 +263,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
     frame = &data->frames[w->frame];
     ofs = frame->offset;
     shapeWork.draw.packet = D_006A3BCC;
-    D_006A3BCC = func_002CD590(shapePacketAt(data, ofs), &shapeWork.draw);
+    D_006A3BCC = op_shape_draw(shapePacketAt(data, ofs), &shapeWork.draw);
     if (0 == D_006A3BC4) {
         w->elapsed += k->frameStep;
         if (w->elapsed >= frame->duration) {
@@ -283,7 +283,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
     }
 }
 
-int func_0027A7F0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -304,7 +304,7 @@ int func_0027A7F0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void func_0027A8D0(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevCon(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
@@ -319,7 +319,7 @@ void func_0027A8D0(T6_PObj *o, T6_PrEnt *ctx)
     s->done = 0;
 }
 
-void func_0027A958(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevDes(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
@@ -334,7 +334,7 @@ void func_0027A958(T6_PObj *o, T6_PrEnt *ctx)
     }
 }
 
-void func_0027A9D0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
@@ -350,7 +350,7 @@ void func_0027A9D0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (D_006A3924->tbl[k->id] == 0) {
         return;
     }
-    if (s->parts == 0 && !func_0027A7F0(o, k, ctx)) {
+    if (s->parts == 0 && !pppDrawShapeFieldRevAlloc(o, k, ctx)) {
         return;
     }
     t = o->t;
@@ -376,17 +376,17 @@ void func_0027A9D0(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
         s->done = 1;
     }
     if (D_006A3BC4 == 0 && ppvMng->stopMode == 0) {
-        func_0027AD60(o, k, ctx);
+        pppDrawShapeFieldRevEmit(o, k, ctx);
     }
-    func_0027AE48(o, k, ctx, s);
+    pppDrawShapeFieldRevRender(o, k, ctx, s);
     if (D_006A3BC4 == 0) {
-        func_0027BA78(k, s);
+        pppShapeFieldRevStep(k, s);
     }
 }
 
 extern void op_rot_m_z(void *, void *, float);
 
-void func_0027ABB0(Particle *p, PtEmitter *k, T6_PSysW *s)
+void pppShapeFieldRevInitParticle(Particle *p, PtEmitter *k, T6_PSysW *s)
 {
     p->time = 0;
     p->frame = 0;
@@ -421,7 +421,7 @@ void func_0027ABB0(Particle *p, PtEmitter *k, T6_PSysW *s)
     }
 }
 
-void func_0027AD60(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldRevEmit(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
     int i;
@@ -433,7 +433,7 @@ void func_0027AD60(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         u32 idx;
-        func_0027ABB0(p, k, s);
+        pppShapeFieldRevInitParticle(p, k, s);
         VU0_STORE_UNIT_W(&p->position.x);
         KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
         idx = s->next + 1;
@@ -446,7 +446,7 @@ void func_0027AD60(struct T6_PObj *o, struct PtEmitter *k, T6_PrEnt *ctx)
 }
 
 
-void func_0027AE48(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
+void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -559,13 +559,13 @@ void func_0027AE48(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
                 }
             }
             shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = func_002CD590(shape, &shapeWork.draw);
+            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }
 
 
-void func_0027BA78(PtEmitter *e, PtOwner *o)
+void pppShapeFieldRevStep(PtEmitter *e, PtOwner *o)
 {
     ShapeAnimation *anim = D_006A3924->tbl[e->id];
     Particle *p = o->parts;

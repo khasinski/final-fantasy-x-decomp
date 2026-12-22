@@ -4,19 +4,19 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
-char *func_0013A7E0(AtelTextEntry *p, int i) {
+char *AtelGetTextEntryString(AtelTextEntry *p, int i) {
     AtelTextEntry *entry = &p[i];
 
     return (char *)p + entry->offset;
 }
 
-char *func_0013A7F8(AtelTextEntry *p, int i) {
+char *AtelGetTextEntryAltString(AtelTextEntry *p, int i) {
     int offset = i * (int)sizeof(*p) | (int)offsetof(AtelTextEntry, secondaryOffset);
 
     return (char *)p + *(u16 *)((char *)p + offset);
 }
 
-int func_0013A810(AtelTextEntry *p, int i) {
+int AtelGetTextEntryOptions(AtelTextEntry *p, int i) {
     AtelTextEntry *entry = &p[i];
 
     return entry->options;
@@ -27,7 +27,7 @@ char *Msg_Get(int idx, int mode, int which) {
     void *t = which ? g->alternateMessages : g->messages;
 
     if (t != 0) {
-        t = mode ? func_0013A7F8(t, idx) : func_0013A7E0(t, idx);
+        t = mode ? AtelGetTextEntryAltString(t, idx) : AtelGetTextEntryString(t, idx);
     } else {
         t = D_0030B8C0;
     }
@@ -46,8 +46,8 @@ char *Msg_Text1(int a) {
     return Msg_Get(a, 0, 1);
 }
 
-int func_0013A900(int i, int unused) {
+int AtelGetMessageOptions(int i, int unused) {
     EvGameState *g = AtelGetCurCtrlWork();
 
-    return g->messages ? func_0013A810(g->messages, i) : 0;
+    return g->messages ? AtelGetTextEntryOptions(g->messages, i) : 0;
 }

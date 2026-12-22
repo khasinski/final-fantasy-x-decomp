@@ -5,16 +5,16 @@
 #include "ffx/atel_movie.h"
 #include "ffx/movie_work.h"
 
-void *func_0015B340(void) {
+void *MovieGetCdModeTable(void) {
     return D_0030DCE0;
 }
 
-void func_0015B350(void) {
+void sa_read_flag_init(void) {
     D_00591EC0 = 0;
     D_00591EC4 = 0;
 }
 
-int func_0015B368(S58FE54 *s)
+int CdDiscWait(S58FE54 *s)
 {
     if (s->b5075D != 0) {
         return 0;
@@ -29,7 +29,7 @@ int func_0015B368(S58FE54 *s)
                 }
             }
             read_err_disp_set(1);
-            func_0015C808();
+            movie_wait();
             func_0015DDB8();
         }
     }
@@ -49,7 +49,7 @@ int CdOpenCheck_sub(int a)
             if (a == 0) {
                 TkSyncV(0);
             } else {
-                func_0015C808();
+                movie_wait();
             }
         }
     }
@@ -97,7 +97,7 @@ void CdReadSectors(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
         for (;;) {
             for (cnt = 0; cnt < 60; cnt++) {
                 if (sceCdDiskReady(1) == 2) {
-                    func_0015B350();
+                    sa_read_flag_init();
                     D_00591EB8 = buf + ((sectors - 1) << 11);
                     D_00591EC0 = 0;
                     if (D_00591EC4 == 0) {
@@ -108,12 +108,12 @@ void CdReadSectors(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
                     }
                     read_err_disp_set(2);
                 }
-                func_0015B368(s);
-                func_0015C808();
+                CdDiscWait(s);
+                movie_wait();
                 func_0015DDB8();
             }
             sceCdBreak();
-            func_0015C808();
+            movie_wait();
             func_0015DDB8();
         }
     }
@@ -135,16 +135,16 @@ int MovieCdRead(int a, int size, int c, S58FE54 *s)
     return 1;
 }
 
-void func_0015B808(int a) {
+void MovieCdCallback(int a) {
     D_00591EC0 = a;
     D_00591EC4 = sceCdGetError();
 }
 
-CdCallback func_0015B830(CdCallback cb) {
+CdCallback MovieCdSetCallback(CdCallback cb) {
     return sceCdCallback(cb);
 }
 
-int func_0015B850(void) {
+int MovieCdGetReadStatus(void) {
     if (D_00591EC4 == 0) {
         return D_00591EC0 == 1 ? 0 : -1;
     }
@@ -159,7 +159,7 @@ int movieOpenCd(S58FE54 *s)
     D_00591EA8 = 0;
     D_00591EAC = 0;
     D_00591EB0 = 1;
-    func_0015B350();
+    sa_read_flag_init();
     D_00591E78[0] = s->w506E4;
     D_00591E78[1] = s->w506E8;
     if (s->b5075D != 0) {
@@ -208,7 +208,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                 D_00591EB0 = 0;
                 return 1;
             }
-            func_0015C808();
+            movie_wait();
             if (a0 != 0) {
                 if (stopped == 0) {
                     stopped = 1;
@@ -222,19 +222,19 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
         for (;;) {
             cnt = 0;
             while (cnt < 0x96) {
-                int r = func_0015B850();
+                int r = MovieCdGetReadStatus();
                 if (r == 0) {
                     D_00591EB0 = 0;
                     return 1;
                 }
                 if (r != -1) {
                     cnt = 0;
-                    func_0015B350();
+                    sa_read_flag_init();
                     D_00591EB0 = 1;
-                    func_0015B368(s);
+                    CdDiscWait(s);
                     CdReadSectors(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
                 }
-                func_0015C808();
+                movie_wait();
                 if (a0 != 0) {
                     if (stopped == 0) {
                         stopped = 1;
@@ -255,7 +255,7 @@ int hdd_DiskChangedCached(S58FE54 *s)
     if (s->b5075D != 0) {
         return D_00591EB0;
     }
-    if (func_0015B850() != 0) {
+    if (MovieCdGetReadStatus() != 0) {
         return 1;
     }
     D_00591EB0 = 0;

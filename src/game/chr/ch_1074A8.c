@@ -258,7 +258,7 @@ void Ch_SetCalcNorm2(Chr *chr, s32 v)
     FLAGS_SET(chr, 2, v);
 }
 
-int func_00107C40(int v) /* DEBT(TYPE): declared int in q2.h, returns nothing */
+int Ch_AllSetCalcNorm(int v) /* DEBT(TYPE): declared int in q2.h, returns nothing */
 {
     Chr *p;
 
@@ -328,7 +328,7 @@ void func_00123CD8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 void func_00124260(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 void func_00124058(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 struct Vec4;
-void func_001243E8(struct Vec4 *vectors, int count);
+void sg_normalize(struct Vec4 *vectors, int count);
 
 void Apply_Envelope(Chr *chr)
 {
@@ -380,12 +380,12 @@ void Apply_Envelope(Chr *chr)
         for (i = 0; i < chr->hdr->h06; i++) {
             ChrEnt *ent = &chr->ents[i];
 
-            func_001243E8(ent->normals, ent->data->h16);
+            sg_normalize(ent->normals, ent->data->h16);
         }
     }
 }
 
-void func_00108178(Chr *chr, float a, float b)
+void Ch_SetRotX(Chr *chr, float a, float b)
 {
     float c;
 
@@ -842,7 +842,7 @@ void Ch_IdShadeCalc(Chr *chr)
     Ch_SetShadeID(chr, Sg_VectorGetLength(v), 3);
 }
 
-void func_00109030(Chr *chr, ChrMotionCallback callback, s32 context)
+void Ch_EffectSetMotionEventFunc(Chr *chr, ChrMotionCallback callback, s32 context)
 {
     chr->eventCallback = callback;
     chr->eventContext = context;
@@ -983,23 +983,23 @@ void MoveChrBlk_(void)
             s32 size = Sg_MemGetSize((u8 *)old);
             ParamTbl *mem;
 
-            func_0011C348(0x80);
+            Sg_MemSetAlign(0x80);
             mem = user_malloc(size, 6, D_005695F8, 0x4B8);
             func_002EEF1C(mem, old, size);
-            func_0011D590(old, 6);
+            user_free(old, 6);
             Ch_MoveChrBlk(mem, old);
         }
     }
 }
 
-void func_00109590(Chr *chr, float *out)
+void Ch_GetVel(Chr *chr, float *out)
 {
     out[0] = chr->previousPosition.value.x - chr->position.value.x;
     out[1] = chr->previousPosition.value.y - chr->position.value.y;
     out[2] = chr->previousPosition.value.z - chr->position.value.z;
 }
 
-void func_001095C8(Chr *chr, float *out)
+void Ch_GetVel2(Chr *chr, float *out)
 {
     out[0] = chr->lastDrawPosition.value.x - chr->position.value.x;
     out[1] = chr->lastDrawPosition.value.y - chr->position.value.y;
@@ -1011,7 +1011,7 @@ void Ch_AutoMotion(Chr *chr);
 float func_002E8648(float);
 float func_002E89C0(float);
 void Sg_ChrMovePushApart(void);
-void func_00112F78(Chr *chr, s32 a);
+void Ch_Anim(Chr *chr, s32 a);
 
 void Ch_CalcMain(void)
 {
@@ -1139,7 +1139,7 @@ void Ch_CalcMain(void)
             continue;
         }
         p->flags.raw |= (1ULL << 24);
-        func_00112F78(p, FLAGS_BIT(p, 24));
+        Ch_Anim(p, FLAGS_BIT(p, 24));
         {
             s32 i;
             for (i = 0; i < CHR_TWEEN_COUNT; i++) {
@@ -1185,7 +1185,7 @@ void Ch_GuiSetTalk(s8 a, s8 b)
     D_00303637 = b;
 }
 
-s8 func_00109BE8(void)
+s8 Ch_GuiGetTalk(void)
 {
     return D_00303636;
 }

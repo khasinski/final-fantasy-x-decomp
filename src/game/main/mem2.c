@@ -20,10 +20,10 @@ char *func_0011D5C0(s32 size)
 
 void func_0011D5E8(void *h)
 {
-    func_0011D590(h, 6);
+    user_free(h, 6);
 }
 
-s32 func_0011D5F0(s32 a, s32 b)
+s32 SgReallocD(s32 a, s32 b)
 {
     return func_0011C6E0(1, 6, a, b);
 }

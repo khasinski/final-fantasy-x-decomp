@@ -82,7 +82,7 @@ int MsGetChrCursorFlag(int arg) {
     return 0;
 }
 
-u8 func_001B5510(u8 id) {
+u8 MsGetChrEffectLevel(u8 id) {
     BtlChr *c;
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);
@@ -101,7 +101,7 @@ u8 func_001B5560(int arg) {
     return 0;
 }
 
-u8 func_001B55A0(u8 id) {
+u8 MsGetChrLimitType(u8 id) {
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->params.f27B;
     }

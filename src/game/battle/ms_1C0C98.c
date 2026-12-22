@@ -5,7 +5,7 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 
-BtlDamageSlot *func_001C0C98(BtlChr *o) {
+BtlDamageSlot *MsAllocDamageSlot(BtlChr *o) {
     BtlDamageSlot *p = 0;
     int i;
 
@@ -68,7 +68,7 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
             }
             drain_slot = 0;
             if ((cmd->flags >> 8) & 1) {
-                drain_slot = func_001C0C98(caster);
+                drain_slot = MsAllocDamageSlot(caster);
                 if (drain_slot != 0) {
                     drain_slot->id = caster_id;
                     drain_slot->sub = a1;
@@ -84,7 +84,7 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
 
                         last_tgt = i;
                         tgt = MsGetChr(last_tgt);
-                        slot = func_001C0C98(tgt);
+                        slot = MsAllocDamageSlot(tgt);
                         if (slot != 0) {
                             tgt->overkillRemaining = tgt->params.overkillThreshold;
                             MsCalcDamage(caster_id, caster, last_tgt, tgt, cmd, cmd_id, slot, drain_vals, &hit_cnt, &dmg_flag, reflect_flag[last_tgt]);
@@ -368,16 +368,16 @@ typedef union BattleHitFailures {
 } BattleHitFailures;
 
 void DmgCalc_QueueRemoveStatusOnHit(int unused, BtlChr *c, BattleActionData *act, BattleEffectCounts *unused2, BattleEffectCounts *cnt, BtlDamageEntry *b);
-void func_001C3EE8(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffectCounts *cnt, int *arr);
+void DmgCalc_ShatterFail(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffectCounts *cnt, int *arr);
 int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cmd, BattleEffectCounts *applied, BattleEffectCounts *removed, BtlDamageEntry *res, int flags, int *p_dmg, int *pvar);
 int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, BattleActionData *cmd, BattleEffectCounts *applied, BattleEffectCounts *cleared, BtlDamageEntry *out,
                   int ret_val, int *damage, int mask);
 s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, BattleEffectCounts *counts, BtlDamageEntry *hit);
-int func_001C54A0(BtlChr *c, int *t, BattleEffectCounts *n, BattleEffectCounts *unused, int t0, int t1);
+int DmgCalc_DelayImmunity(BtlChr *c, int *t, BattleEffectCounts *n, BattleEffectCounts *unused, int t0, int t1);
 int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int defense, int magicDefense, int *damage, BattleEffectCounts *applied, BattleEffectCounts *removed, BattleActionData *command, int statusFlags, int sleepTurns, int hitFlags, int effectFlags, BattleHitFailures *failures);
 int DmgCalc_HitKind(int a, BattleHitFailures *failures);
-int func_001C4320(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2);
-int func_001C3A38(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret);
+int DmgCalc_Threaten(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2);
+int DmgCalc_GravImmunity(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret);
 int DmgCalc_DmgImmunity(BtlChr *c, BattleActionData *act, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret);
 int DmgCalc_CheckCounter();
 int DmgCalc_CheckNuls(BattleActionData *command, int mask, BtlDamageEntry *f);
@@ -389,16 +389,16 @@ int DmgCalc_Crit(BtlChr *c, BtlChr *c2, BattleActionData *act, u32 *flags, int d
 int DmgCalc_Berserk(BtlChr *c, int v);
 int DmgCalc_MagicBooster(BtlChr *c, BattleActionData *t, int kind, int *dmg);
 int DmgCalc_Alchemy(BtlChr *c, BattleActionData *act, int b, int kind, int dmg);
-int func_001C3F58(int a, int b, BattleActionData *act, int dmg);
+int DmgCalc_StatBoostAbility(int a, int b, BattleActionData *act, int dmg);
 int DmgCalc_ApplyZombieDrainInteraction(BtlChr *c, BattleActionData *a, BtlDamageEntry *b, int dmg);
 int DmgCalc_Elem();
 int DmgCalc_Armored(BtlChr *c, BtlChr *c2, BattleActionData *a2, BtlDamageEntry *a3, int *out, int dmg);
 int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b, int dmg);
 int DmgCalc_PowerMagicBreak(BtlChr *c, BattleActionData *act, int dmg);
 int DmgCalc_ReelBonus(BtlChr *c, int v);
-u32 func_001C4290(BtlChr *c, BattleActionData *act, u32 flags, int *t);
+u32 DmgCalc_Delay(BtlChr *c, BattleActionData *act, u32 flags, int *t);
 u32 DmgCalc_NoDamageDeath(BtlChr *unused, BtlDamageEntry *a, int b, u32 flags, int *out);
-void func_001C5538(BtlChr *unused, BtlChr *chr, const BattleActionData *effect);
+void DmgCalc_ApplyStatUpBuffs(BtlChr *unused, BtlChr *chr, const BattleActionData *effect);
 int DmgCalc_MarkDamaged(int unused, BtlChr *c, BattleActionData *act, int *q, int force);
 
 int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cmd, int a5, BtlDamageEntry *a6, int *drainOut, int *a8, int *a9, int *statusOut) {
@@ -517,8 +517,8 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                     dmg = DmgCalc_Berserk(caster, dmg);
                     DmgCalc_MagicBooster(caster, cmd, a5, &dmg);
                     dmg = DmgCalc_Alchemy(caster, cmd, a5, param_cc, dmg);
-                    dmg = func_001C3F58(a0, a2, cmd, dmg);
-                    dmg = func_001C3A38(target, param_cc, &eff_flags, 1, &failures, dmg);
+                    dmg = DmgCalc_StatBoostAbility(a0, a2, cmd, dmg);
+                    dmg = DmgCalc_GravImmunity(target, param_cc, &eff_flags, 1, &failures, dmg);
                     dmg = DmgCalc_ApplyZombieDrainInteraction(caster, cmd, res, dmg);
                     dmg = DmgCalc_Elem(target, cmd, param_d4, dmg);
                     dmg = DmgCalc_Armored(caster, target, cmd, res, &crit_flag, dmg);
@@ -547,8 +547,8 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                     dmg_arr[2] = dmg;
                 }
             }
-            hit_flags = func_001C4290(target, cmd, hit_flags, dmg_arr);
-            hit_flags = func_001C4320(target, res, &eff_flags, 4, hit_flags, &failures, dmg_arr);
+            hit_flags = DmgCalc_Delay(target, cmd, hit_flags, dmg_arr);
+            hit_flags = DmgCalc_Threaten(target, res, &eff_flags, 4, hit_flags, &failures, dmg_arr);
             res14 = res->statusFlags;
             if (D_003172F0.f36 == 0) {
                 hit_flags = DmgCalc_InflictStatus(a0, caster, a2, target, cmd, &applied.counts, &removed.counts, res, hit_flags, p_dmg, &varBC);
@@ -557,11 +557,11 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
                     res->b6 |= cmd->b5A;
                 }
             }
-            func_001C3EE8(target, res, res14, &eff_flags, &applied.counts, dmg_arr);
-            func_001C54A0(target, dmg_arr, &applied.counts, &removed.counts, hit_flags, varBC);
+            DmgCalc_ShatterFail(target, res, res14, &eff_flags, &applied.counts, dmg_arr);
+            DmgCalc_DelayImmunity(target, dmg_arr, &applied.counts, &removed.counts, hit_flags, varBC);
             orig_hit_flags = hit_flags;
             hit_flags = DmgCalc_NoDamageDeath(target, res, res14, orig_hit_flags, dmg_arr);
-            func_001C5538(caster, target, cmd);
+            DmgCalc_ApplyStatUpBuffs(caster, target, cmd);
             DmgCalc_Bribe(a2, target, cmd, &applied.counts, res);
             ret_b0 = DmgCalc_ResultType(a0, a2, cmd->flags20 & 3, crit_flag, t4_val, t0_val, dmg_arr, &applied.counts, &removed.counts, cmd, res->statusFlags, res->statusTurns[BTL_SLEEP], hit_flags, eff_flags, &failures);
         }
@@ -1291,7 +1291,7 @@ int DmgCalc_Crit(BtlChr *c, BtlChr *c2, BattleActionData *act, u32 *flags, int d
     return dmg;
 }
 
-int func_001C3A38(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret) {
+int DmgCalc_GravImmunity(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFailures *cnt, int ret) {
     if (kind == 8 || kind == 5) {
         if ((c->params.flags278 >> 1) & 1) {
             *flags &= ~mask;
@@ -1440,7 +1440,7 @@ int DmgCalc_ReelBonus(BtlChr *c, int v) {
     return v;
 }
 
-void func_001C3EE8(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffectCounts *cnt, int *arr) {
+void DmgCalc_ShatterFail(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffectCounts *cnt, int *arr) {
     int i;
     if (((a->statusFlags >> 2) & 1) != 0 && ((b >> 2) & 1) != 0 && ((a->statusFlags2 >> 8) & 1) == 0) {
         *p = 0;
@@ -1451,7 +1451,7 @@ void func_001C3EE8(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffec
     }
 }
 
-int func_001C3F58(int a, int b, BattleActionData *act, int dmg) {
+int DmgCalc_StatBoostAbility(int a, int b, BattleActionData *act, int dmg) {
     BattleDamagePercent *p1 = &D_0031F988[a];
     BattleDamagePercent *p2 = &D_0031F988[b];
     int m = act->flags20 & 3;
@@ -1570,7 +1570,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
     return 1;
 }
 
-u32 func_001C4290(BtlChr *c, BattleActionData *act, u32 flags, int *t) {
+u32 DmgCalc_Delay(BtlChr *c, BattleActionData *act, u32 flags, int *t) {
     int k;
     if ((act->flags >> 14) & 1) {
         k = 2;
@@ -1586,7 +1586,7 @@ u32 func_001C4290(BtlChr *c, BattleActionData *act, u32 flags, int *t) {
     return flags;
 }
 
-int func_001C4320(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2) {
+int DmgCalc_Threaten(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2) {
     if ((t0 & 4) && ((act->statusFlags >> 11) & 1)) {
         t2[2] = 0;
         *flags &= ~mask;
@@ -2019,7 +2019,7 @@ s32 DmgCalc_Bribe(int casterId, BtlChr *target, BattleActionData *command, Battl
     return success;
 }
 
-int func_001C54A0(BtlChr *c, int *t, BattleEffectCounts *n, BattleEffectCounts *unused, int t0, int t1) {
+int DmgCalc_DelayImmunity(BtlChr *c, int *t, BattleEffectCounts *n, BattleEffectCounts *unused, int t0, int t1) {
     if (t0 & 4) {
         if (((c->params.flags278 >> 8) & 1) && t1 == 0) {
             n->immune++;
@@ -2041,7 +2041,7 @@ u32 DmgCalc_NoDamageDeath(BtlChr *unused, BtlDamageEntry *a, int b, u32 flags, i
     return flags;
 }
 
-void func_001C5538(BtlChr *unused, BtlChr *chr, const BattleActionData *effect) {
+void DmgCalc_ApplyStatUpBuffs(BtlChr *unused, BtlChr *chr, const BattleActionData *effect) {
     int i = 0;
     u8 *stat = chr->params.statLevels;
     int mask = effect->statMask;

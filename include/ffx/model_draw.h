@@ -34,11 +34,11 @@ extern ModelLightTable D_006A3B30;
 extern ModelLightTable D_006A3B70;
 
 u8 *op1_mdc_draw(MdcHdr *mdc, OpMdDrawReq *req, void *model, void *local, void *camera);
-void func_002B0228(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
-void func_002B0400(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
-void func_002B0BF0(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
-int func_002B0DC8(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
-void *func_002B0178(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 id);
+void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
+void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
+void opps_mdc_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
+int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);
+void *opps_md_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 id);
 void *opps_mdc_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, s32 id);
 void *opps_mdc_init_notc(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, int id);
 /* Type 0x10 groups carry an extra quadword before the triangle array. */
@@ -135,8 +135,8 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
 struct Oef2Texture;
 void op_md_ref_nolight(OmdH *model, OpMdDrawReq *req, const struct Oef2Texture *envTex, float param);
 u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req);
-u8 *func_002C9B78(OmdH *model, OpMdDrawReq *req);
-u8 *func_002CBCC0(OmdH *model, OpMdDrawReq *req, s32 zVal, u32 alphaReg);
+u8 *op_md_chara_path3(OmdH *model, OpMdDrawReq *req);
+u8 *op_md_draw_const_z(OmdH *model, OpMdDrawReq *req, s32 zVal, u32 alphaReg);
 u8 *op1_md_draw(OmdH *model, OpMdDrawReq *req);
 
 #endif

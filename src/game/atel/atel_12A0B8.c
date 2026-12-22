@@ -41,10 +41,10 @@ int func_0012A1B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 extern int AtelSetUpMesWin(AtelMessageWindow *, int);
 extern void _w238_TOInitMessageWindow(int) __asm__("TOInitMessageWindow");
 extern void TOSetWindowRGBA(int, u8, u8, u8, u8);
-extern void _w238_func_0020AEB8(int, int, u32) __asm__("func_0020AEB8");
-extern void func_0020B478(int, int, int, int);
+extern void _w238_TOSetMessageWindowType(int, int, u32) __asm__("TOSetMessageWindowType");
+extern void TOSetInputValueMessageWindow(int, int, int, int);
 extern void TOSetMessageWindowPositionRect(int, int, int, int, int, int);
-extern int _w238_func_0020B6A8(int) __asm__("func_0020B6A8");
+extern int _w238_TOSetMessageWindowFocus(int) __asm__("TOSetMessageWindowFocus");
 extern void TOSetSelectMessageWindow(int, int, int, int);
 extern int _w238_TOOpenMessageWindow(int) __asm__("TOOpenMessageWindow");
 
@@ -75,9 +75,9 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     has40 = flags & 0x40;
     _w238_TOInitMessageWindow(id);
     TOSetWindowRGBA(id, b, g, r, al);
-    _w238_func_0020AEB8(id, e->mode, e->messageType | e->extraTypeFlags);
+    _w238_TOSetMessageWindowType(id, e->mode, e->messageType | e->extraTypeFlags);
     if (has40) {
-        func_0020B478(id, e->initialDigit, e->cancelDigit, e->initialValue);
+        TOSetInputValueMessageWindow(id, e->initialDigit, e->cancelDigit, e->initialValue);
     }
     ((void (*)(int, u8 *, u8 *))TOSetMessageAuto)(id, e->message, e->alternateMessage);
     if (flags & 8) {
@@ -86,7 +86,7 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         TOSetMessageWindowPosition(id, e->alignment, e->x, e->y);
     }
     TOSetMessageWindowPriority(id, id);
-    _w238_func_0020B6A8(id);
+    _w238_TOSetMessageWindowFocus(id);
     if (!has40 && (flags & 2)) {
         TOSetSelectMessageWindow(id, e->initialChoice, e->cancelChoice, e->requiredChoices);
     }
@@ -97,7 +97,7 @@ int Native_006a_MsgOpen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_006b_MsgClose(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
 
-    func_0013A6D8(id);
+    AtelCloseMesWinWork(id);
     return id;
 }
 
@@ -107,7 +107,7 @@ void Native_01e9_MsgCloseWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     op->args.v0 = AtelPopStackInteger(a, ctx);
     op->args.v1 = v1;
-    func_0013A6D8(op->args.v0);
+    AtelCloseMesWinWork(op->args.v0);
 }
 
 int Native_01e9_MsgCloseWait_Poll(Actor *a, AtelOpState *op) {
@@ -222,7 +222,7 @@ int Native_0084_MsgWaitEx_Poll(Actor *a, AtelOpState *op)
             EvGameState *g = AtelGetCurCtrlWork();
 
             if (g->flags.w & 4) {
-                func_0013A6D8(id);
+                AtelCloseMesWinWork(id);
                 g->flags.w &= ~4;
             }
         }
@@ -307,7 +307,7 @@ int Native_007a_LineExtend(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         float dx = x1 - x0;
         float dy = y1 - y0;
         float dz = z1 - z0;
-        float len = func_002D4290(func_002D4278(dx, dy, dz));
+        float len = TkMtSquareRoot(TkMtSquareAdd(dx, dy, dz));
 
         if (len > 0.0f) {
             float s1 = f29 / len;
@@ -347,19 +347,19 @@ int Native_007f_SetTriggerMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 float Native_0080_GetEntranceX(Actor *a) {
-    return func_0013A358(a)->f0C;
+    return AtelGetActorCamInfo(a)->f0C;
 }
 
 float Native_0081_GetEntranceY(Actor *a) {
-    return func_0013A358(a)->f10;
+    return AtelGetActorCamInfo(a)->f10;
 }
 
 float Native_0082_GetEntranceZ(Actor *a) {
-    return func_0013A358(a)->f14;
+    return AtelGetActorCamInfo(a)->f14;
 }
 
 float Native_0083_GetEntranceYaw(Actor *a) {
-    return func_0013A358(a)->f08;
+    return AtelGetActorCamInfo(a)->f08;
 }
 
 int Native_0086_GetEventJumpMap(void) {
@@ -379,7 +379,7 @@ int Native_0089_GetLastEventJumpId(void) {
 }
 
 int Native_008a_GetMapCameraId(void) {
-    return func_00143D78();
+    return AtelGetEventMapCameraId();
 }
 
 int Native_008b_LineGetCrossSide(Actor *a)

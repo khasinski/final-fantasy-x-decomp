@@ -103,7 +103,7 @@ void MsApplyMatrix(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
     __asm__ volatile("sqc2 $vf12, 0(%0)" : : "r"(dst) : "memory");
 }
 
-void func_001AC230(float *dst, const float *src)
+void MsVectorNormal(float *dst, const float *src)
 {
     __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(src) : "memory");
     msNormalizeVector();
@@ -129,7 +129,7 @@ void MsVectorNormal2(float *dst, float *src, float *origin, float scale)
                      : "memory");
 }
 
-void func_001AC290(float *dst, float *a, float *b, float weightA, float weightB)
+void MsMiddlePoint(float *dst, float *a, float *b, float weightA, float weightB)
 {
     VU0_WEIGHTED_BLEND_XYZ(dst, a, b, weightA, weightB);
 }
@@ -233,7 +233,7 @@ void func_001AC400(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
 float func_002E8648(float);
 float func_002E89C0(float);
 
-float func_001AC458(s32 *dst, float *m, float *v, int unusedMode)
+float MsRotTransPers(s32 *dst, float *m, float *v, int unusedMode)
 {
     float out[4];
 
@@ -702,7 +702,7 @@ void MsScreenMatrix(Vec4 *dst, const Vec4 *screen)
                      : "memory");
 }
 
-int func_001ACD48(float x, float z, float x2, float z2)
+int MsVectorGetSide(float x, float z, float x2, float z2)
 {
     struct { float a[4], b[4], c[4]; } v;
 

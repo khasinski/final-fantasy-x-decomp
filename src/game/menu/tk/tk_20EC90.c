@@ -30,7 +30,7 @@ MenuScene *TkMenuGetSceneRecord(int a, int idx)
     return 0;
 }
 
-MenuScene *func_0020ECF8(int a, int idx, int start)
+MenuScene *MenuScene_ResetGroup(int a, int idx, int start)
 {
     MenuScene *e = TkMenuGetSceneRecord(a, idx);
     MenuTrackGroup *grp;
@@ -59,7 +59,7 @@ MenuScene *func_0020ECF8(int a, int idx, int start)
 
 void TkMenuStartScene(int a, int idx)
 {
-    MenuScene *e = func_0020ECF8(a, idx, 1);
+    MenuScene *e = MenuScene_ResetGroup(a, idx, 1);
 
     if (e != 0) {
         e->groupAndFlags |= 0xC0000000;
@@ -68,7 +68,7 @@ void TkMenuStartScene(int a, int idx)
 
 void TkMenuStopScene(int a, int idx)
 {
-    MenuScene *e = func_0020ECF8(a, idx, 0);
+    MenuScene *e = MenuScene_ResetGroup(a, idx, 0);
 
     if (e != 0) {
         e->groupAndFlags &= 0x3FFFFFFF;
@@ -189,7 +189,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         s0.y = y;
         s0.p10 = p10;
         s0.p12 = p12;
-        func_001FD0A0(&s0);
+        TOSeqDrawRect(&s0);
         break;
     }
     case 5: {
@@ -206,7 +206,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         s1.y = y;
         s1.p10 = p10;
         s1.p12 = p12;
-        func_001FCF88(&s1);
+        TOMkpUiPrimLine(&s1);
         break;
     }
     case 6: {
@@ -231,7 +231,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         s2.p10 = p10;
         s2.p12 = p12;
         s2.p14.s = p14;
-        func_001FD260(&s2);
+        TOMakePktSeqPrimLayout(&s2);
         break;
     }
     case 7: {
@@ -342,7 +342,7 @@ void MenuScene_KeyPick(u16 *code, MenuTrack *an, int t, int dur)
     MenuScene_KeyLerp(fc, cur, cur, 0.0f);
 }
 
-u16 *func_0020F9D8(u16 *pc, MenuTrack *a, int op, int flag)
+u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *a, int op, int flag)
 {
     u8 *st = &D_00324978[op];
     u16 *r = pc + *st;
@@ -354,7 +354,7 @@ u16 *func_0020F9D8(u16 *pc, MenuTrack *a, int op, int flag)
     return r;
 }
 
-u16 *func_0020FA18(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag)
+u16 *MenuScene_TrackJump(u16 *pc, MenuTrack *a, u8 *root, int pos, s32 *ofs, int flag)
 {
     if (flag) {
         a->previousPosition = a->position;
@@ -400,7 +400,7 @@ int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
                 } else {
                     an->duration = 0;
                     an->waitTrack = -1;
-                    pc = func_0020F9D8(pc, an, kind, 0);
+                    pc = MenuScene_TrackAdvance(pc, an, kind, 0);
                 }
                 break;
             case 3: {
@@ -412,7 +412,7 @@ int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
                     an->remainingFrames = dur - 1;
                     loop = 0;
                 }
-                pc = func_0020F9D8(pc, an, kind, 1);
+                pc = MenuScene_TrackAdvance(pc, an, kind, 1);
                 break;
             }
             case 4:
@@ -422,7 +422,7 @@ int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
             case 10: {
                 u16 dur = pc[1];
 
-                pc = func_0020F9D8(pc, an, kind, 1);
+                pc = MenuScene_TrackAdvance(pc, an, kind, 1);
                 an->remainingFrames = dur;
                 an->duration = dur;
                 if (dur != 0) {
@@ -440,18 +440,18 @@ int MenuScene_TrackStep(u8 *root, MenuTrackGroup *grp, MenuTrack *an, s32 *ofs)
                     an->loopCount--;
                 }
                 if (an->loopCount > 0) {
-                    pc = func_0020FA18(pc, an, root, an->loopStart, ofs, 0);
+                    pc = MenuScene_TrackJump(pc, an, root, an->loopStart, ofs, 0);
                 } else {
-                    pc = func_0020F9D8(pc, an, kind, 0);
+                    pc = MenuScene_TrackAdvance(pc, an, kind, 0);
                     an->loopCount = 0;
                 }
                 break;
             case 9:
-                pc = func_0020F9D8(pc, an, kind, 0);
+                pc = MenuScene_TrackAdvance(pc, an, kind, 0);
                 an->loopStart = an->position;
                 break;
             case 1:
-                pc = func_0020F9D8(pc, an, kind, 1);
+                pc = MenuScene_TrackAdvance(pc, an, kind, 1);
                 break;
             case 0:
                 an->idAndFlags &= 0x3FFFFFFF;
@@ -495,7 +495,7 @@ int TkMenuExecScene(int a, int idx)
     return res;
 }
 
-void func_0020FE48(int a, int g)
+void TkMenuExecLayer(int a, int g)
 {
     MenuSceneBank *root;
     s32 *p;
@@ -606,7 +606,7 @@ int TkMenuGetSceneHandle(int a, const char *name)
     return 0;
 }
 
-u32 func_00210158(int a, int idx)
+u32 TkMenuGetParam(int a, int idx)
 {
     MenuScene *scene;
 

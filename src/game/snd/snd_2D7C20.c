@@ -29,9 +29,9 @@ void SndSepClear(int handle)
     SqsSeSeparateClear(id);
 }
 
-void func_002D7CA0(int a, int b, int c, int d, int e, int f, int g, int h)
+void SndSepClearMask(int a, int b, int c, int d, int e, int f, int g, int h)
 {
-    func_00252560(a, b, c, d, e, f, g, h);
+    SqsSeSeparateMaskClear(a, b, c, d, e, f, g, h);
 }
 
 int SndSyncTrans(int a)
@@ -90,7 +90,7 @@ void SndStandbyBattleWaveBlock(SqsBankHdr *bank, int size)
                 CALL_TkSyncV_INT(0);
             } while ((D_0078BA10 | D_0078BA0C) != 0);
         }
-        func_00251E08(bank, size);
+        SqsBattleWaveDataSend(bank, size);
         SndSqsIopFrame();
         SndSyncWaveTrans(1);
     }
@@ -111,7 +111,7 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
                 CALL_TkSyncV_INT(0);
             } while ((D_0078BA10 | D_0078BA0C) != 0);
         }
-        func_00251E08(bank, size);
+        SqsBattleWaveDataSend(bank, size);
         SndSqsIopFrame();
         pending = D_0078BB70.pend | 1;
         D_0078BB70.pend = pending;
@@ -124,7 +124,7 @@ void SndSortCommonWave(void *p)
     if (p == 0) {
         p = D_00565F28;
     }
-    func_00251D10((int)p); /* DEBT(CAST): the RPC argument slots of func_00251360 are plain ints */
+    func_00251D10((int)p); /* DEBT(CAST): the RPC argument slots of SqsIopCommandAppend are plain ints */
 }
 
 void SndSetWaveData(s16 *arg0)
@@ -155,12 +155,12 @@ int SndGetSepNumber(SepHeader *sep)
     return sep->id;
 }
 
-int func_002D8038(SepHeader *sep)
+int SndGetSepSize(SepHeader *sep)
 {
     return sep->size;
 }
 
-int func_002D8040(SqsBankHdr *bank)
+int SndGetWaveSize(SqsBankHdr *bank)
 {
     int size = bank->dataBytes;
 
@@ -194,7 +194,7 @@ void SndMusicStandby(SqsMusicHeader *music, int size)
     D_0078BBA8 = SqsMusicDataSend(music);
 }
 
-int func_002D8110(void)
+int SndGetBattleMusicDataSize(void)
 {
     return D_0078BBA8;
 }

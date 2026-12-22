@@ -20,11 +20,11 @@ extern S6Pt D_00326DA0;
 extern s16 D_00326DAE;
 extern SifDmaTransfer D_0069BF00[2];
 extern int D_0069C8C0;
-void func_002014E0(int a, int b, int c);
+void TOMenuDrawStatusPlayerPlate(int a, int b, int c);
 u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadRep(void);
 u16 TOMenuGetControlPadTrg(void);
-int func_00242900(void);
+int TkMenuGetPartyBits(void);
 int TkMenuGetCurrentPlayer(void);
 
 int SqsSifDmaStart(int unused, const void *source, int iopAddress, int size);
@@ -59,11 +59,11 @@ extern char D_005737C8[];
 long func_002E9C38(long a, long b); /* DEBT(TYPE): guessed 64-bit divide */
 
 void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
-void *func_001F5918(void *a, u8 *s, int c, int d, int e, int f, int g, int h, int i);
-u8 *func_001F3D30(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
+void *TOAdpStrFontMCode(void *a, u8 *s, int c, int d, int e, int f, int g, int h, int i);
+u8 *TOAddPktMesValueRGBA(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
 
 void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
-void *func_001F4350(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
+void *TOAddPktBaseMesFontLClutRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 extern char D_005738C8[];
 extern char D_005738E0[];
 extern char D_005738F0[];
@@ -75,13 +75,13 @@ extern HeapMgr D_006A3690[];
 extern u8 D_006A3970[];
 extern u8 D_006A3A30[];
 
-u8 *func_001F3B60(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
+u8 *TOAdpValueFontLClutRightRGBA(void *a, int b, int c, int d, int e, int f, int g, int h, int i);
 
 typedef struct S6Hdr { u8 pad0[0xC]; s16 x; s16 y; } S6Hdr; /* DEBT(NAME) */
 extern u8 D_00327920[];
 int AbmapRangesOverlap(float a, float b, float c, float d);
 
-void func_00262C40(int a, int b, int c, int d, int e);
-void func_00262930(int a, int b, int c);
+void abmap_start_window_tween(int a, int b, int c, int d, int e);
+void AbmapShowItemTargets(int a, int b, int c);
 
 #endif

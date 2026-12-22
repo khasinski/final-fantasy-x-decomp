@@ -6,7 +6,7 @@
 #include "ffx/atel_actor_table.h"
 #undef Script_StopMove
 
-void func_0013A940(void)
+void AtelUpdatePadState(void)
 {
     if (func_00124B50 != 0) {
         int i = TkGetLastSyncVCounter() - 1;
@@ -34,11 +34,11 @@ void func_0013A940(void)
     }
 }
 
-int func_0013AAD8(void) {
+int AtelGetPadHeld(void) {
     return D_0058E988;
 }
 
-int func_0013AAE8(void) {
+int AtelGetPadHeld2(void) {
     return D_0058E98A;
 }
 
@@ -46,19 +46,19 @@ int AtelGetControlerRept(void) {
     return D_0058E98C;
 }
 
-int func_0013AB08(void) {
+int AtelGetPadRept2(void) {
     return D_0058E98E;
 }
 
-int func_0013AB18(void) {
+int AtelGetControler(void) {
     return D_0058E990;
 }
 
-int func_0013AB28(void) {
+int AtelGetPadTrigR(void) {
     return D_0058E992;
 }
 
-s32 func_0013AB38(Actor *a, s32 b) {
+s32 AtelReportError(Actor *a, s32 b) {
     s32 v0;
     if (b != 0xA) {
         D_0058E994 = 0;
@@ -79,7 +79,7 @@ s32 func_0013AB38(Actor *a, s32 b) {
 AtelMessageWindow *AtelGetMesWinWork(int id)
 {
     id = id < 0 ? 0 : (id < 8 ? id : 7);
-    return &D_0058E630[func_00138C68()][id];
+    return &D_0058E630[AtelGetMenuExecStatus()][id];
 }
 
 int AtelGetCtrlworkActorTotal(EvGameState *p) {
@@ -99,7 +99,7 @@ int AtelGetCurrentActorTotal(void) {
     return r;
 }
 
-void func_0013AC00(void) {
+void AtelClearBasicWorkCache(void) {
     D_0058E99C = 0;
 }
 
@@ -119,11 +119,11 @@ Actor *AtelGetBasicWork(int id) {
     D_0058E99A = id;
     if (id < 0) {
         id = 0;
-        func_0013AB38(0, 9);
+        AtelReportError(0, 9);
     }
     if (id >= D_0058E3D8->namespaceCount) {
         id = 0;
-        func_0013AB38(0, 10);
+        AtelReportError(0, 10);
     }
     lines = D_0058E3D8->lineCount;
     eventLines = D_0058E3D8->eventLineCount;
@@ -255,7 +255,7 @@ int AtelGetBindPCFromID(int id) {
     return func_0013B068(AtelGetBasicWork(id));
 }
 
-int func_0013B098(Actor *a) {
+int AtelGetHideStatus(Actor *a) {
     return a->savedHideEvent;
 }
 
@@ -263,7 +263,7 @@ int AtelGetHideStatusFromID(int id) {
     return AtelGetBasicWork(id)->savedHideEvent;
 }
 
-int func_0013B0C0(Actor *a) {
+int AtelGetKeepBattleParty(Actor *a) {
     return ((u32)a->flags38.raw >> 8) & 1;
 }
 
@@ -285,7 +285,7 @@ Chr *AtelGetCharHandleFromBindPC(int id) {
     return 0;
 }
 
-Chr *func_0013B150(int id) {
+Chr *AtelGetCharHandleFromBindPC2(int id) {
     int i = func_0013AF90(id);
     Actor *a;
 
@@ -306,7 +306,7 @@ int func_0013B1A8(int id, int idx) {
         return 0;
     }
     if (AtelIsElemBind(i, idx)) {
-        return func_0013B318(AtelGetBasicWork(i), idx);
+        return AtelGetElemHandle(AtelGetBasicWork(i), idx);
     }
     return 0;
 }
@@ -318,7 +318,7 @@ int func_0013B210(int id, int idx) {
         return 0;
     }
     if (AtelIsElemBind(i, idx)) {
-        return func_0013B318(AtelGetBasicWork(i), idx);
+        return AtelGetElemHandle(AtelGetBasicWork(i), idx);
     }
     return 0;
 }
@@ -367,11 +367,11 @@ Chr *AtelGetCharHandle(Actor *a) {
     return a->character;
 }
 
-int func_0013B318(Actor *a, int i) {
+int AtelGetElemHandle(Actor *a, int i) {
     return a->attachments.bindings.entries[i].value;
 }
 
-void func_0013B328(Actor *a, int i, int v) {
+void AtelSetElemHandle(Actor *a, int i, int v) {
     a->attachments.bindings.entries[i].value = v;
 }
 
@@ -407,15 +407,15 @@ void AtelSetCurMoveSpeed(Actor *a, float speed) {
     a->movements[a->slotIdx].speed = speed;
 }
 
-void func_0013B458(Actor *a, ScriptSpline *data) {
+void AtelSetCurMoveSpline(Actor *a, ScriptSpline *data) {
     a->movements[a->slotIdx].spline = data;
 }
 
-void func_0013B470(Actor *a, float v) {
+void AtelSetCurMoveDuration(Actor *a, float v) {
     a->movements[a->slotIdx].durationOrStep = v;
 }
 
-void func_0013B488(Actor *a, float v) {
+void AtelSetCurMoveProgress(Actor *a, float v) {
     a->movements[a->slotIdx].progress = v;
 }
 
@@ -509,23 +509,23 @@ void AtelSetTurnRollStepAll(Actor *a, float f)
     }
 }
 
-float func_0013B7B8(int id) {
+float AtelGetRotYawFromID(int id) {
     return AtelGetPosWorkAdrs(AtelGetBasicWork(id))->pose.rotation.yaw;
 }
 
-float func_0013B7E0(int id) {
+float AtelGetRotPitchFromID(int id) {
     return AtelGetPosWorkAdrs(AtelGetBasicWork(id))->pose.rotation.pitch;
 }
 
-float func_0013B808(int id) {
+float AtelGetRotRollFromID(int id) {
     return AtelGetPosWorkAdrs(AtelGetBasicWork(id))->pose.rotation.roll;
 }
 
-float func_0013B830(int id) {
+float AtelGetMoveYawFromID(int id) {
     return AtelGetPosWorkAdrs(AtelGetBasicWork(id))->moveYaw;
 }
 
-float func_0013B858(int id) {
+float AtelGetMovePitchFromID(int id) {
     return AtelGetPosWorkAdrs(AtelGetBasicWork(id))->movePitch;
 }
 
@@ -850,17 +850,17 @@ void AtelExecInitFunc(EvGameState *p) {
     p->flags.u |= 8;
 }
 
-void func_0013C308(int v) {
+void AtelSetInteractionEvent(int v) {
     D_0058E3D8->interactionEvent = v;
     D_0058E3D8->interactionActive = 1;
     D_0058E3D8->interactionActorId = 0xFFFF;
 }
 
-void func_0013C330(void) {
+void AtelClearInteractionActive(void) {
     D_0058E3D8->interactionActive = 0;
 }
 
-extern int func_0013AAE8(void);
+extern int AtelGetPadHeld2(void);
 extern int Atel_WindowsBusy(void);
 extern void Atel_AddLoveParam(int, int);
 extern int D_0058E3E0;
@@ -881,12 +881,12 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
     do {
         res = 0;
         if (flag != 0) {
-            func_0013C330();
+            AtelClearInteractionActive();
             w->flags.init.b2 = 0;
             if (D_0058E3E0 < 2) {
-                trig = func_002D26C8(0, 0, func_0013AB18());
-                func_002D26C8(0, 0, func_0013AAD8());
-                func_002D26C8(0, 0, func_0013AAE8());
+                trig = TkGetControlerBind(0, 0, AtelGetControler());
+                TkGetControlerBind(0, 0, AtelGetPadHeld());
+                TkGetControlerBind(0, 0, AtelGetPadHeld2());
             } else {
                 trig = 0;
             }
@@ -901,7 +901,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
                             if (trig & 0x20) {
                                 arg = 0;
                             }
-                            func_0013C308(arg);
+                            AtelSetInteractionEvent(arg);
                         }
                         break;
                     case 1:
@@ -933,7 +933,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
         D_0058E3D8->flags.w &= ~0x00100000;
         if (D_0058E3D8->interactionActive == 1 && D_0058E3D8->interactionActorId != 0xFFFF && (D_0058E3D8->flags.w & 0x22) && flag != 0) {
             Atel_AddLoveParam(D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
-            func_0014B720(0xFFFF, D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
+            AtelEventSystemRequestFreeLevel(0xFFFF, D_0058E3D8->interactionActorId, D_0058E3D8->interactionEvent);
         }
 
         for (i = 0; i < total; i++) {
@@ -987,7 +987,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     total = AtelGetCtrlworkActorTotal(w);
     w->flags.init.b2 = 0;
     if (D_0058E3E0 < 2) {
-        trig = func_002D26C8(0, 0, func_0013AB18());
+        trig = TkGetControlerBind(0, 0, AtelGetControler());
     } else {
         trig = 0;
     }

@@ -26,7 +26,7 @@ s8 FFXIsDebug(void)
     return ffx_debugmode;
 }
 
-void func_002D9778(int on)
+void FFXSetDebug(int on)
 {
     if (D_00576479 != 0) {
         if (on) {
@@ -36,7 +36,7 @@ void func_002D9778(int on)
     }
 }
 
-void func_002D97A0(int v)
+void TkSetLang(int v)
 {
     D_00567EB0 = v;
 }
@@ -46,9 +46,9 @@ s8 TkGetLang(void)
     return D_00567EB0;
 }
 
-void func_002D97C8(int v)
+void FFXSetLang(int v)
 {
-    func_002D97A0(v);
+    TkSetLang(v);
 }
 
 int FFXGetLang(void)
@@ -65,10 +65,10 @@ void FFXSetVideoMode(int a)
     D_00567EB1 = a;
     switch (a) {
     case 0:
-        func_002D63D8(0);
+        SndSetCycleMode(0);
         break;
     case 1:
-        func_002D63D8(1);
+        SndSetCycleMode(1);
         break;
     }
     func_002EF240(D_00576468, (s8)D_00567EB1);

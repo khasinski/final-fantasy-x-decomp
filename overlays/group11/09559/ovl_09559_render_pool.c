@@ -70,7 +70,7 @@ void func_01B06038(void)
                 packet = *(void **)&D_006A3BCC;
                 offset = frame->offset;
                 draw.packet = packet;
-                D_006A3BCC = func_002CD590(shape + offset, out);
+                D_006A3BCC = op_shape_draw(shape + offset, out);
             }
             if (!D_006A3BC4) {
                 sprite->update(sprite, frame);

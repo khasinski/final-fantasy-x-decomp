@@ -98,7 +98,7 @@ struct MsCameraTrack;
 struct MsCameraArea;
 int MsCameraNearPoints(MsCameraState *cam, MsCameraTrack *rec, MsCameraArea *area);
 int MsCameraMoveStep(MsCameraTrack *rec, MsCameraTrack *other, MsCameraArea *area, int flag);
-void func_001A9A90(MsCameraTrack *o);
+void MsCameraProcessDirVector(MsCameraTrack *o);
 int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start);
 
 void MsCameraProcess(void)
@@ -137,7 +137,7 @@ void MsCameraProcess(void)
             continue;
         }
         cam->bC91 = 0;
-        k = func_001A65E0(ms_screen[i].fC1);
+        k = MsCameraFindTopSlot(ms_screen[i].fC1);
         for (j = 0; j < 2; j++) {
             rec = &cam->rec[j];
             other = &cam->rec[1 - j];
@@ -250,7 +250,7 @@ void MsCameraProcess(void)
                 MsVectorPolar2Rect(rec->v50, rec->origin, rec->v60[0], rec->v60[1], rec->v60[2]);
             }
             if (rec->b3 != 0) {
-                func_001A9A90(rec);
+                MsCameraProcessDirVector(rec);
             }
             if (cam->bC94 == k) {
                 for (m = 0; m < 3; m++) {
@@ -383,7 +383,7 @@ int MsCameraMoveCalc(int is_ang, float *cur, R2Fade *fade, float start)
     return 0;
 }
 
-s32 func_001A65E0(s32 id) {
+s32 MsCameraFindTopSlot(s32 id) {
     s32 best = 0;
     s32 max = 0;
     s32 i = id & 0xFF;
@@ -431,7 +431,7 @@ int MsCameraIDcheck(u32 h)
 
 int MsCameraGetID(int a) {
     u8 id = a;
-    int k = func_001A65E0(id);
+    int k = MsCameraFindTopSlot(id);
 
     return D_00314840[id].slot[k].disabled != 0 || D_00314840[id].slot[k].b5 != 0 ? 0 : D_00314840[id].slot[k].id;
 }
@@ -484,7 +484,7 @@ int MsCameraGet(int a, int b, int c)
     base = (a << 24) + b;
     for (i = 0; i < 4; i++) {
         if ((((D_00314840[b].slot[i].id & 0xFF0000) >> 16) & 0xF) == 0) {
-            k = func_001A65E0(b);
+            k = MsCameraFindTopSlot(b);
             id = base + ((i << 8) + (c << 16));
             D_00314840[b].slot[i].id = id;
             D_00314840[b].slot[i].disabled = 0;
@@ -525,7 +525,7 @@ int MsCameraFree(int id)
     return n;
 }
 
-void func_001A6B90(int id) {
+void MsCameraFreeAll(int id) {
     int i;
 
     for (i = 3; i >= 0; i--) {
@@ -533,7 +533,7 @@ void func_001A6B90(int id) {
     }
 }
 
-void func_001A6BE0(int id, int on) {
+void MsCameraSleep(int id, int on) {
     int i;
 
     on &= 1;
@@ -604,7 +604,7 @@ int MsSetCheckChange(int id, int which, int flag, int kind)
     return 0;
 }
 
-void func_001A6E10(int a, int b, int v) {
+void MsCameraSetFadeSkipMask(int a, int b, int v) {
     if (MsCameraIDcheck(a)) {
         MsCameraTrack *r;
         int index;
@@ -620,7 +620,7 @@ void func_001A6E10(int a, int b, int v) {
     }
 }
 
-void func_001A6E90(int h, int which, float x, float y, float z) {
+void Cam_SetPolar(int h, int which, float x, float y, float z) {
     MsCameraTrack *rec;
     MsCameraArea *area;
     int r;
@@ -688,7 +688,7 @@ void MsCameraAtelYaw(MsCameraTrack *rec, MsCameraArea *area, MsCameraArea *other
     for (i = 0; i < 2; i++) {
         if (ids[i] != 0xFFFF) {
             n++;
-            sum += func_0013B7B8(ids[i]);
+            sum += AtelGetRotYawFromID(ids[i]);
         }
     }
     if (n > 0) {
@@ -783,7 +783,7 @@ void MsCameraSplineMove(int id, int which, MsCameraState *state, MsCameraTrack *
 }
 
 
-void func_001A7530(int h, int which, ScriptSpline *var, int n) {
+void MsCameraSetSpline2(int h, int which, ScriptSpline *var, int n) {
     MsCameraTrack *record;
     MsCameraArea *area;
     int current;
@@ -1293,7 +1293,7 @@ void func_001A8B38(int a, int b, int ceil, float lo, float hi, float k) {
     }
 }
 
-void func_001A8C28(int a, int b, ScriptSpline *obj, float f, int type) {
+void MsCameraSetSplineFilter(int a, int b, ScriptSpline *obj, float f, int type) {
     MsCameraArea *area;
     R2Limit *l;
 
@@ -1424,7 +1424,7 @@ int MsCameraLimits(MsCameraTrack *rec, MsCameraArea *area) {
                 pt[0] = dx * lim->k + px;
                 pt[2] = dz * lim->k + pz;
             }
-            if (func_001ACD48(lim->nx, lim->nz, dx, dz) != 0) {
+            if (MsVectorGetSide(lim->nx, lim->nz, dx, dz) != 0) {
                 rec->v50[0] = pt[0];
                 rec->v50[2] = pt[2];
                 hit++;
@@ -1639,13 +1639,13 @@ void MsCameraSetDirVector(int id, int k, float a, float b, float c) {
     }
 }
 
-void func_001A9A90(MsCameraTrack *o) {
+void MsCameraProcessDirVector(MsCameraTrack *o) {
     float tmp[4];
 
     MsVectorNormal2(tmp, o->v50, o->v20, o->fC);
     MsAddPoint(o->v40, o->v40, tmp);
     if (o->f8 < MsVectorLen(o->v40)) {
-        func_001AC230(o->v40, o->v40);
+        MsVectorNormal(o->v40, o->v40);
         MsMulVector(o->v40, o->f8);
     }
     MsAddPoint(o->v50, o->v20, o->v40);
@@ -1665,7 +1665,7 @@ void MsCameraResetDirVector(int id, int which) {
     }
 }
 
-void func_001A9BA8(s32 arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4, float fparg5) {
+void MsCameraSetScale(s32 arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4, float fparg5) {
     MsCameraState *cam;
     s32 id;
 
@@ -1682,7 +1682,7 @@ void func_001A9BA8(s32 arg0, float fparg0, float fparg1, float fparg2, float fpa
     }
 }
 
-void func_001A9C50(int a) {
+void MsCameraResetScale(int a) {
     int r = MsCameraGetID(a);
     if (r == a) {
         MsCameraState *p = &D_00314840[(u8)r];
@@ -1701,7 +1701,7 @@ int Cam_IsMoving(int a, int which)
     which &= 1;
     state = &D_00314840[a & 0xFF];
     rec = &state->rec[which];
-    area = &rec->area[func_001A65E0(a & 0xFF)];
+    area = &rec->area[MsCameraFindTopSlot(a & 0xFF)];
     if (which == 1) {
         for (i = 0; i < 2; i++) {
             if (state->fadeD80[i].total != 0) {
@@ -1823,7 +1823,7 @@ ScriptSpline *MsCameraGetSplineAddress(int side)
     int area;
 
     side &= 1;
-    area = func_001A65E0(screen);
+    area = MsCameraFindTopSlot(screen);
     /* DEBT(CAST): byte-addressed lookup preserves the original address calculation. */
     side *= sizeof(MsCameraTrack);
     side += offsetof(MsCameraState, rec);
@@ -1854,7 +1854,7 @@ void MsCameraBlurIfCurrent(int a, int b) {
     }
 }
 
-void func_001AA198(float *yaw, float *pitch, float *dist) {
+void MsCameraGetAngle(float *yaw, float *pitch, float *dist) {
     MsVectorRect2Polar(ms_camera_now->rec[0].v20, ms_camera_now->rec[1].v20, yaw, pitch, dist);
 }
 
@@ -1947,7 +1947,7 @@ int MsScreenProcess(int idx)
         goto none; /* DEBT(GOTO): structured if/loop likely original */
     }
     c = p->fC1;
-    func_001A65E0(c);
+    MsCameraFindTopSlot(c);
     ms_screen_now = p;
     ms_camera_now = &D_00314840[c];
     for (i = 0; i < 2; i++) {
@@ -2076,7 +2076,7 @@ int MsGetScreenData(int *a, int *b, int *c, int *d) {
     return ms_screen_now->wC4;
 }
 
-void func_001AA9D0(int *a, int *b, int *c, int *d) {
+void MsGetDrawData(int *a, int *b, int *c, int *d) {
     if (a) {
         *a = ms_screen_now->current[1][0];
     }

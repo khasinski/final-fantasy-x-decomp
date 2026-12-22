@@ -48,7 +48,7 @@ void rcbgTrxDelete(W3Item *item)
     W3Img *img = (W3Img *)item;
 
     rcbgTrxFini(img);
-    func_0018FC10(img);
+    _rcFree(img);
 }
 
 void rcbgTrxInit(W3Img *o) {
@@ -70,7 +70,7 @@ void rcbgTrxFini(W3Img *img)
 {
     if (img->flags & 1) {
         if (img->buf != 0) {
-            func_0018FC10(img->buf);
+            _rcFree(img->buf);
             img->buf = 0;
         }
     }

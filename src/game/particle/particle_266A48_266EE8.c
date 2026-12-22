@@ -9,7 +9,7 @@
 #include "ffx/particle_work_ext.h"
 
 /* unlink n from the list headed by t */
-void func_00266EE8(ObjTable *t, ListNode *n)
+void pppCallbackListRemove(ObjTable *t, ListNode *n)
 {
     u16 *count = &t->u.head.count;
 

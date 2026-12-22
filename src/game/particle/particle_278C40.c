@@ -12,23 +12,23 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 
-void func_00278C40(const ParticleScrollKey *s, ParticleScrollWork *d) {
+void pppDrawMdlLoopInit(const ParticleScrollKey *s, ParticleScrollWork *d) {
     PARTICLE_START_SCROLL(d, s);
 }
 
-void func_00278C70(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlLoopCon(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleScrollWork *w = SLOT_WORK(ParticleScrollWork, base, ctx, 2);
 
     w->src = 0;
 }
 
-void func_00278C88(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlLoopCon2(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleScrollWork *w = SLOT_WORK(ParticleScrollWork, base, ctx, 2);
 
     PARTICLE_STOP_SCROLL(w);
 }
 
-void func_00278CB0(void) {
+void pppDrawMdlLoopDes(void) {
 }
 
 
@@ -46,7 +46,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     }
     mdl = D_006A3924->res[k->motion.resIdx].shape;
     if (w->src == 0) {
-        func_00278C40(k, w);
+        pppDrawMdlLoopInit(k, w);
     }
     if (D_006A3BC4 == 0) {
         ADVANCE_PARTICLE_UV(w, &k->motion, base);
@@ -103,7 +103,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
 
-void func_00279008(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v) {
+void pppPointLoopRestart(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v) {
     v->key = key;
     v->x = v->y = v->z = 0.0f;
 }
@@ -128,7 +128,7 @@ void pppPointLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 
     if (D_006A3BC4 == 0) {
         if (v->key == 0) {
-            func_00279008(k, v);
+            pppPointLoopRestart(k, v);
         }
         if (k->frameTime == base->frameTime) {
             v->x += k->delta[0];
@@ -138,7 +138,7 @@ void pppPointLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_00279128(ParticleIntVectorKey *key, ParticleIntVectorWork *w) {
+void pppAngleLoopRestart(ParticleIntVectorKey *key, ParticleIntVectorWork *w) {
     w->key = key;
     w->y = 0;
     w->x = 0;
@@ -165,7 +165,7 @@ void pppAngleLoop(ScriptWork *base, ParticleIntVectorKey *k, T6_PrEnt *ctx)
 
     if (D_006A3BC4 == 0) {
         if (v->key == 0) {
-            func_00279128(k, v);
+            pppAngleLoopRestart(k, v);
         }
         if (k->frameTime == base->frameTime) {
             v->x += k->delta[0];
@@ -175,7 +175,7 @@ void pppAngleLoop(ScriptWork *base, ParticleIntVectorKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_00279248(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v) {
+void pppScaleLoopRestart(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v) {
     v->key = key;
     v->x = v->y = v->z = 0.0f;
 }
@@ -200,7 +200,7 @@ void pppScaleLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 
     if (D_006A3BC4 == 0) {
         if (v->key == 0) {
-            func_00279248(k, v);
+            pppScaleLoopRestart(k, v);
         }
         if (k->frameTime == base->frameTime) {
             v->x += k->delta[0];
@@ -311,7 +311,7 @@ typedef struct TextureMotionWork {
     ParticleTextureCursor animation;
 } TextureMotionWork;
 
-void func_00279600(const TextureMotionKey *s, TextureMotionWork *d)
+void pppDrawMdlCameraLoopInit(const TextureMotionKey *s, TextureMotionWork *d)
 {
     OmdH *shape;
     W3ImgPair *h;
@@ -328,27 +328,27 @@ void func_00279600(const TextureMotionKey *s, TextureMotionWork *d)
     d->animation.elapsed = s->frameDelay;
     d->animation.frame = d->animation.count = 0;
     if (s->animate != 0) {
-        h = func_0019CFE0(s->animId);
+        h = Yn_FpTrxTexGet(s->animId);
         if (h != 0) {
-            func_0019D030(h, omdTextureGroup(shape)->texture.tex0.reg);
+            Yn_FpTrxTexSetAddr(h, omdTextureGroup(shape)->texture.tex0.reg);
             d->animation.count = d->animation.frame = func_0019D010(h);
         }
     }
 }
 
-void func_00279728(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlCameraLoopCon(ScriptWork *base, T6_PrEnt *ctx) {
     TextureMotionWork *w = SLOT_WORK(TextureMotionWork, base, ctx, 2);
 
     w->src = 0;
 }
 
-void func_00279740(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawMdlCameraLoopCon2(ScriptWork *base, T6_PrEnt *ctx) {
     TextureMotionWork *w = SLOT_WORK(TextureMotionWork, base, ctx, 2);
 
     PARTICLE_STOP_SCROLL(w);
 }
 
-void func_00279768(void) {
+void pppDrawMdlCameraLoopDes(void) {
 }
 
 extern void sceVu0InversMatrix(void *, void *);
@@ -373,7 +373,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         return;
     }
     if (w->src == 0) {
-        func_00279600(k, w);
+        pppDrawMdlCameraLoopInit(k, w);
     }
     if (D_006A3BC4 == 0) {
         if (w->scrolling != 0) {
@@ -382,7 +382,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         if (k->animate != 0) {
             w->animation.elapsed++;
             if (w->animation.elapsed >= k->frameDelay) {
-                W3ImgPair *anim = func_0019CFE0(k->animId);
+                W3ImgPair *anim = Yn_FpTrxTexGet(k->animId);
                 if (anim != 0) {
                     w->animation.elapsed = 0;
                     PARTICLE_ADVANCE_TEXTURE(anim, w->animation);
@@ -453,14 +453,14 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
 }
 
-void func_00279BF0(ScriptWork *base, T6_PrEnt *ctx) {
+void pppVertexApDisPosCon(ScriptWork *base, T6_PrEnt *ctx) {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
 
     w->index = 0;
     w->delay = 0;
 }
 
-void func_00279C10(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
+void pppBornVertexRel(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
 {
     T6_PrCls *e;
     ScriptWork *m;
@@ -490,7 +490,7 @@ void func_00279C10(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
     }
 }
 
-void func_00279D28(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
+void pppVertexApDisPos(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
 {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
     T6_LtGrp *grp;
@@ -518,13 +518,13 @@ void func_00279D28(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                     w->index = 0;
                 }
                 pt = pts[grp->idx[w->index++]];
-                func_00279C10(base, ev, &pt);
+                pppBornVertexRel(base, ev, &pt);
             }
             break;
         case 1:
             while (i-- != 0) {
                 pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
-                func_00279C10(base, ev, &pt);
+                pppBornVertexRel(base, ev, &pt);
             }
             break;
         }

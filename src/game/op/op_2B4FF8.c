@@ -6,8 +6,8 @@
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 
-void func_002B4FF8(Vec4 *dst, const Vec4 *src, float angle);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B4FF8);
+void op_rot_m_x(Vec4 *dst, const Vec4 *src, float angle);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_x);
 
 void op_rot_m_y(void *dst, void *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_y);
@@ -15,10 +15,10 @@ INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_y);
 void op_rot_m_z(Vec4 *dst, const Vec4 *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_z);
 
-void func_002B52C0(void *a, void *b, void *c);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B52C0);
+void op_rot_m(void *a, void *b, void *c);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m);
 
-void func_002B5318(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
+void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 {
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "lqc2     $vf30, 0x30(%1)\n"
@@ -35,44 +35,44 @@ void func_002B5318(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
                      : "$7", "$8", "$9", "memory");
 }
 
-void func_002B5348(void *a, void *b, void *c, void *d);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B5348);
+void op_rt_m(void *a, void *b, void *c, void *d);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m);
 
-void func_002B53D0(void *a, void *b, void *c, void *d);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B53D0);
+void op_rt_m_xyz(void *a, void *b, void *c, void *d);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xyz);
 
-void func_002B5458(void *a, void *b, void *c, void *d);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B5458);
+void op_rt_m_xzy(void *a, void *b, void *c, void *d);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_xzy);
 
 void op_rt_m_yxz(void *a, void *b, void *c, void *d);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yxz);
 
-void func_002B5568(void *a, void *b, void *c, void *d);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B5568);
+void op_rt_m_yzx(void *a, void *b, void *c, void *d);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_yzx);
 
-void func_002B55F0(void *a, void *b, void *c, void *d);
-INCLUDE_HASM("game/op/op_2B4FF8", func_002B55F0);
+void op_rt_m_zxy(void *a, void *b, void *c, void *d);
+INCLUDE_HASM("game/op/op_2B4FF8", op_rt_m_zxy);
 
 void op_rt_m_6(void *a, void *b, void *c, void *d, int sel)
 {
     switch (sel) {
     case 0:
-        func_002B5348(a, b, c, d);
+        op_rt_m(a, b, c, d);
         break;
     case 1:
-        func_002B53D0(a, b, c, d);
+        op_rt_m_xyz(a, b, c, d);
         break;
     case 2:
-        func_002B5458(a, b, c, d);
+        op_rt_m_xzy(a, b, c, d);
         break;
     case 3:
         op_rt_m_yxz(a, b, c, d);
         break;
     case 4:
-        func_002B5568(a, b, c, d);
+        op_rt_m_yzx(a, b, c, d);
         break;
     case 5:
-        func_002B55F0(a, b, c, d);
+        op_rt_m_zxy(a, b, c, d);
         break;
     }
 }
@@ -126,7 +126,7 @@ void op_mul_m(Vec4 *dst, const Vec4 *a, const Vec4 *b)
     opMultiplyMatrices(dst, a, b, 1);
 }
 
-void func_002B5750(Vec4 *dst, const Vec4 *a, const Vec4 *b)
+void op_mul_m33(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
     opMultiplyMatrices(dst, a, b, 0);
 }
@@ -209,7 +209,7 @@ static inline void opTransformVector(const Vec4 *matrix, const Vec4 *src, int tr
     }
 }
 
-void func_002B5858(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
+void op_apply_m_w0(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
     opTransformVector(matrix, src, 0);
     __asm__ volatile("sqc2 $vf26, 0(%0)" : : "r"(dst) : "memory");
@@ -248,14 +248,14 @@ void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src)
     VU0_SQC2(31, offset, dst); \
 } while (0)
 
-void func_002B58F0(Vec4 *dst, const Vec4 *src)
+void op_m_normalize(Vec4 *dst, const Vec4 *src)
 {
     OP_NORMALIZE_BASIS(0);
     OP_NORMALIZE_BASIS(0x10);
     OP_NORMALIZE_BASIS(0x20);
 }
 
-void func_002B5978(float *dst, const Vec4 *src, float scale)
+void op_xyz_scale(float *dst, const Vec4 *src, float scale)
 {
     __asm__ volatile("lqc2     $vf30, 0(%1)\n"
                      "mfc1     $3, %2\n"
@@ -270,7 +270,7 @@ void func_002B5978(float *dst, const Vec4 *src, float scale)
                      : "$2", "$3", "memory");
 }
 
-void func_002B59A0(Vec4 *dst, const Vec4 *src, float scale)
+void op_xyzw_scale(Vec4 *dst, const Vec4 *src, float scale)
 {
     __asm__ volatile("lqc2     $vf30, 0(%1)\n"
                      "mfc1     $3, %2\n"
@@ -748,7 +748,7 @@ double func_002E76D0(double);
 double func_002EBC70(double, double);
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
-float func_002B6768(float x0, float y0, float x1, float y1)
+float rcAngle2D(float x0, float y0, float x1, float y1)
 {
     float dx = x1 - x0;
     float dy = y1 - y0;
@@ -807,7 +807,7 @@ void op_rot_point(float x0, float y0, float angle, float x1, float y1, float *px
     *py = -dx * s + dy * c + y0;
 }
 
-float func_002B6768(float x0, float y0, float x1, float y1);
+float rcAngle2D(float x0, float y0, float x1, float y1);
 
 int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1)
 {
@@ -816,7 +816,7 @@ int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0,
     double dly;
     float dx;
 
-    angle = func_002B6768(x0, y0, x1, y1);
+    angle = rcAngle2D(x0, y0, x1, y1);
     op_rot_point(0.0f, 0.0f, -angle, cx - x0, cy - y0, &lx, &ly);
     dly = func_002ED038(ly);
     if (func_002EC198(dly, 0.0) < 0) {

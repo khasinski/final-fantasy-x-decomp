@@ -32,8 +32,8 @@ extern OpChain10 D_00703C60[];
 extern u_long128 D_00703B20;
 extern u_long128 D_00703C50;
 extern u_long128 D_00703D10;
-void func_002B2970(void);
-void func_002B29D8(void);
+void op_ot_chain_init(void);
+void op_wot_chain_init(void);
 void func_002B2B30(OpChain10 *, int, int, int);
 
 extern s8 D_003F3820;
@@ -115,7 +115,7 @@ void op_gs1_init(SgDBuff *base, int page)
     u64 mask;
     u64 zbuf;
 
-    func_00293E70();
+    op_fog_param_set();
     mask = 0xFFFFFFFFULL;
     dst = &D_006F2CE0;
     dst->gif.ul64[0] = 0x9000000000008001ULL;
@@ -137,7 +137,7 @@ void op_gs1_init(SgDBuff *base, int page)
     dst->zbuf.ad.data = mask;
     initGsEnvRegisters(dst, src);
 
-    func_002B2970();
+    op_ot_chain_init();
     func_002B2B30(&D_006F2CE0.dma, sizeof(D_006F2CE0) / sizeof(Qword), 0, 0);
     func_002B2B30(&D_006F2D90.dma, sizeof(D_006F2D90) / sizeof(Qword), 0x103A, 0);
     D_006F2E60.submittedQuads = 0;
@@ -500,19 +500,19 @@ void op_ot_draw(void) {
     D_003F3824 = 0;
     func_002B2D38();
     temp_18 = *(volatile s32 *)0x10000000 & 0xFFFF; /* volatile: EE T0_COUNT (HW MMIO) */
-    func_002D0940();
-    func_002D09E0();
+    op_et_tex_load();
+    op_tex_pool_load();
     func_002DA610(0, 0);
     FlushCache(0);
     sceDmaSend(D_003F395C, D_006F3960);
     func_002DA610(0, 0);
-    func_00266E08(&D_0036F1F0);
+    pppCallbackListRun(&D_0036F1F0);
     func_002B2D40();
     func_002DA610(0, 0);
     FlushCache(0);
     sceDmaSend(D_003F395C, D_00703B60);
     if (D_00703FF0.b[7] != 0) {
-        func_002B29D8();
+        op_wot_chain_init();
     }
     _m2c_op_ot_draw_func_002B2D48();
     if (D_00703FF0.b[7] != 0) {
@@ -536,7 +536,7 @@ static inline void init_bucket_tag(OpChain10 *bucket, u_long128 tag)
     __asm__(""); /* DEBT(ORDER): write the full tag before linking it. */
 }
 
-void func_002B2970(void)
+void op_ot_chain_init(void)
 {
     OpChain10 *next;
     OpChain10 *bucket;
@@ -569,7 +569,7 @@ void func_002B2970(void)
     *p1 = end;
 }
 
-void func_002B29D8(void) {
+void op_wot_chain_init(void) {
     OpChain10 *next;
     OpChain10 *bucket;
     s32 remaining;
@@ -668,7 +668,7 @@ extern char D_00575B00[];
 extern char D_00575B18[];
 extern char D_00575B30[];
 
-void func_002B2B88(void)
+void op_ot_chain_check(void)
 {
     OpChain10 *p = D_006F3960;
     OpChain10 *prev = 0;
@@ -680,9 +680,9 @@ void func_002B2B88(void)
             return;
         }
         if (tag != 0x20000000) {
-            func_00120108(D_00575B00);
-            func_00120108(D_00575B18, prev);
-            func_00120108(D_00575B30, p);
+            DebugPrintf(D_00575B00);
+            DebugPrintf(D_00575B18, prev);
+            DebugPrintf(D_00575B30, p);
             *(volatile OpChain10 **)0x70003F80 = prev; /* volatile: EE scratchpad RAM (HW SPR) */
             *(volatile OpChain10 **)0x70003F90 = p; /* volatile: EE scratchpad RAM (HW SPR) */
             __asm__ volatile("sw $0, 0x0($0)");

@@ -22,8 +22,8 @@ typedef struct ParticleShapePlayer {
     ShapeDrawParams draw;
 } ParticleShapePlayer;
 
-void func_0027F300(ParticleShapePlayer *p);
-void func_0027F3A0(ParticleShapePlayer *p);
+void KeLnsShpPlay_Step(ParticleShapePlayer *p);
+void KeLnsShpPlay_Draw(ParticleShapePlayer *p);
 
 /* ---- #88 c_29B560 ---- */
 extern struct Oef2Hdr *D_00703E28;

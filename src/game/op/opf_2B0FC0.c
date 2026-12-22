@@ -9,7 +9,7 @@
 #include "vu0.h"
 
 
-u16 *func_002B0FC0(ScriptThread *thread, u16 *pc)
+u16 *opf_normal(ScriptThread *thread, u16 *pc)
 {
     float *base;
     u16 *ret;
@@ -28,9 +28,9 @@ u16 *func_002B0FC0(ScriptThread *thread, u16 *pc)
 
 extern float eff_sin_t[];
 void op_unit_m(void *m);
-void func_002B5348(void *dst, void *m, void *rot, void *pos);
+void op_rt_m(void *dst, void *m, void *rot, void *pos);
 void op_apply_m_w1(void *dst, void *m, void *src);
-void func_002B5978(float *dst, float *src, float s);
+void op_xyz_scale(float *dst, float *src, float s);
 
 static inline u32 opfAngleBits(const ScriptSub *sub)
 {
@@ -226,8 +226,8 @@ u16 *opf_sph(ScriptThread *th, u16 *pc)
     u32 z;
 
     op_unit_m(th);
-    func_002B5348(th, th, sub->params[0].xyz, origin->pos);
-    func_002B5978(point, sub->params[1].xyz, 0.0625f);
+    op_rt_m(th, th, sub->params[0].xyz, origin->pos);
+    op_xyz_scale(point, sub->params[1].xyz, 0.0625f);
     op_apply_m_w1(point, th, point);
     q = *(u_long128 *)point;
     /* EE GCC cannot truncate a quadword to u64 in C. Store XY without touching W. */
@@ -319,7 +319,7 @@ u16 *opf_rel2(ScriptThread *th, u16 *pc)
 }
 
 extern char D_00575AC0[];
-void func_00120108(char *fmt, ...);
+void DebugPrintf(char *fmt, ...);
 void func_002EA328(int status) __attribute__((noreturn));
 
 void opf_spl_gw(ScriptThread *th, u16 *pc)
@@ -329,13 +329,13 @@ void opf_spl_gw(ScriptThread *th, u16 *pc)
     OpuSplBuf *sp = base->work.spline;
 
     if (sp == 0) {
-        func_00120108(D_00575AC0);
+        DebugPrintf(D_00575AC0);
         func_002EA328(1);
     }
     op_spline_xyz(th->result.values[0], *OPUS_FLOAT_AT(sub, sub->motion.spline.factorOffset) * (1.0f / 256.0f), sp->path.values, sp->table, sp->count);
     if (sp->local != 0) {
-        func_002B5978(sub->pos, th->result.values[0], 16.0f);
+        op_xyz_scale(sub->pos, th->result.values[0], 16.0f);
     } else {
-        func_002B5978(sub->pos, th->result.values[0], 1.0f);
+        op_xyz_scale(sub->pos, th->result.values[0], 1.0f);
     }
 }

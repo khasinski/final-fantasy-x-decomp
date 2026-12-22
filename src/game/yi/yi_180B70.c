@@ -14,7 +14,7 @@
 
 void *yiMalloc(int size);
 
-void func_00180B70(R2Big4000 *o) {
+void yiVifCtx_Clear(R2Big4000 *o) {
     int i;
     int *p = &o->q[0].a;
     for (i = 0; i < 0x400; i++) {
@@ -99,7 +99,7 @@ typedef struct {
     u8 cl;
 } YiVifCtx;
 
-s32 func_00180C58(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
+s32 yiExecVIFpacketUNPACK(YiVifCtx *ctx, u32 *packet, YiVifCode *code)
 {
     u32 *p = packet;
     u8 cmd = code->s.cmd;
@@ -352,7 +352,7 @@ s32 yiExecVIFpacket(YiVifCtx *ctx, u32 *packet, u32 len)
             p += code.s.imm * 4;
             break;
         case 0x60:
-            p += func_00180C58(ctx, p, &code);
+            p += yiExecVIFpacketUNPACK(ctx, p, &code);
             break;
         default:
             BREAK();
@@ -399,12 +399,12 @@ typedef struct YiPktNode {
 } YiPktNode; /* DEBT(NAME) */
 typedef struct { u8 pad0[0x7B8]; u32 cnt; u8 pad1[0xAC]; u8 *head; } YiConvOff;
 
-void func_00181378(u8 *arg0) {
+void yiVifExecPacketChain(u8 *arg0) {
     YiVifCtx ctx;
     YiPktNode *head;
     YiPktNode *node;
 
-    func_00180B70((R2Big4000 *)&ctx);
+    yiVifCtx_Clear((R2Big4000 *)&ctx);
     yiExecVIFpacket(&ctx, D_0030EE00, 4);
     head = (YiPktNode *)((YiConvOff *)(arg0 + 0x68000))->head;
     if (head != 0) {
@@ -450,7 +450,7 @@ typedef struct {
     u32 w1C;
 } YiOmdHdr;
 
-void func_00181428(YiOmdHdr *o) {
+void yiOmd_InitEmpty(YiOmdHdr *o) {
     u8 *p;
     YiOmdSub *s;
 
@@ -512,7 +512,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
     if (ent->head == 0) return 0;
 
     ctx = yiMalloc(0x4090);
-    func_00180B70((R2Big4000 *)ctx);
+    yiVifCtx_Clear((R2Big4000 *)ctx);
 
     total_qwc = 0;
     for (node = ent->head; node != 0; node = *(u8 **)(node + 0x4C))
@@ -616,7 +616,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
     rem = (u32)(vout - (u8 *)dst); yiFree(ctx); return rem;
 }
 
-void func_00181B48(float *p, int n)
+void yiVu0_TransformTriangles(float *p, int n)
 {
     if (n > 0) do {
         __asm__ volatile("lqc2 $vf5, 0x0(%0)" : : "r"(p) : "memory");
@@ -648,7 +648,7 @@ void func_00181B48(float *p, int n)
     } while (n != 0);
 }
 
-void func_00181BC8(float *m, float *v, int cnt)
+void yiVu0_TransformVertices(float *m, float *v, int cnt)
 {
     int n;
 
@@ -846,7 +846,7 @@ int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1
         memcpy(p2, &hdr, 0x20);
         return 0;
     }
-    func_00180B70((R2Big4000 *)&yiSplit_ctx);
+    yiVifCtx_Clear((R2Big4000 *)&yiSplit_ctx);
     ctx = &yiSplit_ctx;
     hdr.w00 = 0x400;
     hdr.w04 = 0x20;
@@ -1204,7 +1204,7 @@ int func_001836E0(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, floa
     } else {
         first = p + 0x20;
     }
-    func_00180B70((R2Big4000 *)&yiSplit_ctx);
+    yiVifCtx_Clear((R2Big4000 *)&yiSplit_ctx);
     ctx = &yiSplit_ctx;
     vout = Sg_PacketGetPtr();
     vbase = vout;
@@ -1479,7 +1479,7 @@ typedef struct {
 
 void sceVu0ScaleVector(float *dst, float *src, float s);
 
-int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *t1, float *t2, float *t3, int sp140) {
+int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *t1, float *t2, float *t3, int sp140) {
     float min[4];
     float max[4];
     float pad30[4];

@@ -15,7 +15,7 @@ int Native_c043_SepClearAll(void) {
 }
 
 int Native_c044_RestartSyncH(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_002D41F0(AtelPopStackInteger(a, ctx));
+    TkFlushSyncH(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -24,7 +24,7 @@ int Native_c045_GetSyncH(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_c046_DropArg(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_002D41E8(AtelPopStackInteger(a, ctx));
+    TkRestartSyncH(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -89,8 +89,8 @@ int Native_c04f_AlwaysTrue(void) {
 }
 
 int Native_c050_MovieStop(void) {
-    if (func_0015A550() != 0) {
-        func_00158D60();
+    if (MovieIsActive() != 0) {
+        MovieStopAndRelease();
     }
     return 1;
 }
@@ -192,6 +192,6 @@ int Native_c05c_DebugPs2String(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_c05d_SetLang(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_002D97C8(v);
+    FFXSetLang(v);
     return v;
 }

@@ -12,7 +12,7 @@
 
 void rcbgModelSetTexReg(int a);
 
-void func_00195378(S2Vt *model, int type, int count, int vertices, int normals) {
+void rcbgModelCreateOnePrimH(S2Vt *model, int type, int count, int vertices, int normals) {
     RcModelPartDesc part;
     RcModelDesc desc;
 
@@ -23,10 +23,10 @@ void func_00195378(S2Vt *model, int type, int count, int vertices, int normals) 
     part.count = count;
     desc.parts = &part;
     part.flags = 0;
-    func_001950B0(model, &desc);
+    rcbgModelCreate(model, &desc);
 }
 
-void func_001953B8(S2Vt *o, s32 n, float size)
+void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
 {
     float fv[4];
     s32 iv[4];
@@ -41,7 +41,7 @@ void func_001953B8(S2Vt *o, s32 n, float size)
     s32 x;
 
     half = size * 0.5f;
-    func_00195378(o, 6, n * n, (n + 1) * (n + 1), 0);
+    rcbgModelCreateOnePrimH(o, 6, n * n, (n + 1) * (n + 1), 0);
     p = (RcQuad *)rcbgModelGetPrim(o, 0);
     for (y = 0; y < n; y++) {
         for (x = 0; x < n; x++) {
@@ -172,7 +172,7 @@ void rcbgModelDraw(S2Vt *o)
     if ((o->flags & 4) == 0) {
         sceVu0MulMatrix(m, o->mat100, o->matC0);
         rcbgSetWorldMatrix(m);
-        func_0019A840();
+        rcbgUpdateMatrix();
     }
     if (o->flags & 1) {
         float *p90 = o->v90.v;
@@ -302,7 +302,7 @@ void func_00195A88(S2Vt *m) {
     int i;
 
     for (i = 0; i < n; i++) {
-        func_0018F5E8(D_0056D968, i, (*v)[0], (*v)[2]);
+        rcPrint(D_0056D968, i, (*v)[0], (*v)[2]);
         v++;
     }
 }
@@ -310,16 +310,16 @@ void func_00195A88(S2Vt *m) {
 void *rcbgGuideNew(void) {
     void *p = _rcAlloc(sizeof(GuideMap), D_0056D980, 0x6F);
 
-    func_00195B68(p);
+    rcbgGuideInit(p);
     return p;
 }
 
 void rcbgGuideDelete(void *p) {
     rcbgGuideFini(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
-void func_00195B68(void *p) {
+void rcbgGuideInit(void *p) {
     GuideMap *o = p;
 
     func_002EF0D0(o, 0, sizeof(*o));
@@ -381,12 +381,12 @@ void func_00195C58(GuideMap *g) {
             total += src->grp[i].ntri;
         }
         if (total >= 512) {
-            func_0018F5E8(D_0056D990, total, 512);
+            rcPrint(D_0056D990, total, 512);
             return;
         }
         nv = src->nvtx;
         m = rcbgModelNew();
-        func_00195378(m, 0, total, nv, 0);
+        rcbgModelCreateOnePrimH(m, 0, total, nv, 0);
         v = _rcAlloc(nv * sizeof(Vec4), D_0056D980, 229);
         inv = 1.0f / src->scale;
         for (i = 0; i < nv; i++) {
@@ -418,7 +418,7 @@ void func_00195C58(GuideMap *g) {
         }
         m->flags |= 6;
         if (v != 0) {
-            func_0018FC10(v);
+            _rcFree(v);
         }
         g->model = m;
         rcbgGuideSetModelSub(g);
@@ -739,7 +739,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     v[1] -= sub->extent * 4.0f / scale;
     if (v[1] < -sub->f6C) {
         v[1] = -sub->f6C;
-        n = func_001497E0();
+        n = AtelGetGideMapActorNumber();
         for (i = 0; i < n; i++) {
             if (AtelGetGideMapActorInfo(i, &info) && (info.flags & 0x800)) {
                 tgt[0] = info.x;
@@ -851,7 +851,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         n = 30 - n;
     }
     blink = (float)n * 128.0f / 15.0f * alpha;
-    n = func_001497E0();
+    n = AtelGetGideMapActorNumber();
     for (i = 0; i < n; i++) {
         int kind;
         int k2;
@@ -1159,7 +1159,7 @@ void rcbgGuideSetFlag3(struct W3Sub *sub, int a) {
     }
 }
 
-void func_00197BD0(struct W3Sub *sub, int a) {
+void rcbgGuideSetDispProg(struct W3Sub *sub, int a) {
     if (a != 0) {
         D_00313720 |= 1;
     } else {

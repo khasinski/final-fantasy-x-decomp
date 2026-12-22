@@ -40,7 +40,7 @@ void AtelSetEventMode(int v)
     D_0058F93C = v;
 }
 
-int func_0014D9B0(void)
+int AtelGetEventMode(void)
 {
     if (D_0058F93C == 0xFF) {
         return func_002D98A0();
@@ -56,7 +56,7 @@ void yiReset_thunk(void)
     yiReset();
 }
 
-void func_0014D9F8(int i)
+void AtelFreeActorBuffer(int i)
 {
     void **p = &D_0030BDD0[i];
     void *buffer = *p;
@@ -69,11 +69,11 @@ void func_0014D9F8(int i)
     }
 }
 
-void *func_0014DA58(int i, int v)
+void *AtelAllocActorBuffer(int i, int v)
 {
     void *buffer;
 
-    func_0014D9F8(i);
+    AtelFreeActorBuffer(i);
     FlushCache(0);
     buffer = TkMalloc(v);
     FlushCache(0);
@@ -81,7 +81,7 @@ void *func_0014DA58(int i, int v)
     return buffer;
 }
 
-void func_0014DAC0(int i)
+void AtelFreeBinHdrBuffer(int i)
 {
     void **p = &D_0030BDD8[i];
     void *buffer = *p;
@@ -94,9 +94,9 @@ void func_0014DAC0(int i)
     }
 }
 
-void func_0014DB28(int i, void *event)
+void AtelSetBinHdrBuffer(int i, void *event)
 {
-    func_0014DAC0(i);
+    AtelFreeBinHdrBuffer(i);
     D_0030BDD8[i] = event;
 }
 
@@ -120,17 +120,17 @@ s32 AtelGetMovieState(void)
     return TkGetSaveEventAddress()->movie.state;
 }
 
-s32 func_0014DC08(void)
+s32 AtelGetSaveMovieId(void)
 {
     return TkGetSaveEventAddress()->movie.id;
 }
 
-s32 func_0014DC28(void)
+s32 AtelGetSaveMovieFlags(void)
 {
     return TkGetSaveEventAddress()->movie.flags;
 }
 
-void func_0014DC48(void)
+void AtelClearBattleEndFlags(void)
 {
     SaveData *r = TkGetSaveEventAddress();
 
@@ -143,7 +143,7 @@ void AtelSetDispatchBattleEndSignals(int v)
     TkGetSaveEventAddress()->dispatchAllBattleEndSignals = v;
 }
 
-u16 func_0014DC98(void)
+u16 AtelGetBattleEndTagAlways(void)
 {
     return TkGetSaveEventAddress()->dispatchAllBattleEndSignals;
 }
@@ -153,7 +153,7 @@ void AtelSetBattleEnd(s32 v)
     TkGetSaveEventAddress()->battleEnd = v;
 }
 
-s32 func_0014DCE0(void)
+s32 AtelGetBattleEnd(void)
 {
     return TkGetSaveEventAddress()->battleEnd;
 }
@@ -166,9 +166,9 @@ void Atel_InitMovieState(void)
     D_0058F92C.allocation = 0;
 }
 
-void func_0014DD38(int all)
+void AtelMovieReleaseBuffers(int all)
 {
-    func_00158D60();
+    MovieStopAndRelease();
     if (all) {
         if (D_0058F92C.allocation) {
             TkFree(D_0058F92C.allocation);
@@ -189,12 +189,12 @@ void AtelEvent_FreeMovie(void)
 {
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_STOP_KEEP_BUFFERS:
-        func_0014DD38(0);
+        AtelMovieReleaseBuffers(0);
         break;
     case ATEL_MOVIE_IDLE:
     case ATEL_MOVIE_RELEASE:
     default:
-        func_0014DD38(1);
+        AtelMovieReleaseBuffers(1);
         AtelSetMovieState(ATEL_MOVIE_IDLE);
         break;
     case ATEL_MOVIE_LOAD:
@@ -205,7 +205,7 @@ void AtelEvent_FreeMovie(void)
     }
 }
 
-int func_0014DE28(void)
+int AtelMovieStartPlay(void)
 {
     int r = 0;
 
@@ -214,14 +214,14 @@ int func_0014DE28(void)
     case ATEL_MOVIE_CHANGE_FLAGS:
     case ATEL_MOVIE_STOP_KEEP_BUFFERS:
         r = 1;
-        func_00159CE8(func_0014DC28(), D_0058F924, D_0058F920, D_0058F92C.work, D_0058F928.group);
+        MovieStartFromMemory(AtelGetSaveMovieFlags(), D_0058F924, D_0058F920, D_0058F92C.work, D_0058F928.group);
         AtelSetMovieState(ATEL_MOVIE_PLAYING);
         break;
     }
     return r;
 }
 
-void func_0014DEA0(void)
+void AtelMoviePrepareBuffers(void)
 {
     int a;
     int b;
@@ -229,16 +229,16 @@ void func_0014DEA0(void)
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_CHANGE_FLAGS:
         AtelPs2DebugString(D_0056B0D0);
-        func_0014DD38(0);
+        AtelMovieReleaseBuffers(0);
         break;
     case ATEL_MOVIE_LOAD: {
         s32 *p0 = &D_0058F920;
         MovieHeader **p1 = &D_0058F924;
         AtelPs2DebugString(D_0056B0E8);
-        func_0014DD38(1);
-        func_00159E80(func_0014DC08(), &a, &b);
+        AtelMovieReleaseBuffers(1);
+        MovieGetCdFileInfo(AtelGetSaveMovieId(), &a, &b);
         *p0 = TkCdSize(a, b);
-        *p1 = func_001250E8(a, b);
+        *p1 = TkCdReadWithMalloc(a, b);
         AtelPs2DebugString(D_0056B100);
         {
             int t = sa_task_buff_size_get(1);
@@ -247,7 +247,7 @@ void func_0014DEA0(void)
         }
         AtelPs2DebugString(D_0056B138);
         {
-            int t = func_00159CD8(*p1);
+            int t = MovieCalcMemWorkSize(*p1);
             AtelPs2DebugString(D_0056B158);
             D_0058F92C.allocation = TkMalloc(t);
         }
@@ -266,14 +266,14 @@ void func_0014DEA0(void)
     }
 }
 
-void func_0014DFE8(int a, int b)
+void AtelSetOnMemoryMovieFileWait(int a, int b)
 {
     AtelSetMovieState(ATEL_MOVIE_LOAD);
     AtelSetMovieId(a);
     AtelSetMovieFlags(b);
 }
 
-void func_0014E028(void)
+void AtelMovieReload(void)
 {
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_READY:
@@ -285,7 +285,7 @@ void func_0014E028(void)
     }
 }
 
-void func_0014E068(void)
+void AtelMovieStopKeepBuffers(void)
 {
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_READY:
@@ -304,17 +304,17 @@ void Atel_SetMovieTexture(int a, int b)
     case ATEL_MOVIE_CHANGE_FLAGS:
     case ATEL_MOVIE_STOP_KEEP_BUFFERS:
     case ATEL_MOVIE_PLAYING:
-        if (a == func_0014DC08()) {
-            if (b != func_0014DC28()) {
+        if (a == AtelGetSaveMovieId()) {
+            if (b != AtelGetSaveMovieFlags()) {
                 AtelSetMovieState(ATEL_MOVIE_CHANGE_FLAGS);
                 AtelSetMovieFlags(b);
             }
         } else {
-            func_0014DFE8(a, b);
+            AtelSetOnMemoryMovieFileWait(a, b);
         }
         break;
     default:
-        func_0014DFE8(a, b);
+        AtelSetOnMemoryMovieFileWait(a, b);
         break;
     }
 }
@@ -354,14 +354,14 @@ void AtelSetPauseFlag(void)
     D_0058F948 = 1;
 }
 
-extern int func_0015A550(void);
+extern int MovieIsActive(void);
 extern int AtelGetTotalActorNumber2(void);
 extern int get_hdd_err(void);
 
 void Atel_CheckPause(void)
 {
-    int pad1 = func_0013AB18();
-    int pad2 = func_0013AAD8();
+    int pad1 = AtelGetControler();
+    int pad2 = AtelGetPadHeld();
     EvGameState *save;
     EvGameState *gs;
     int ok;
@@ -392,7 +392,7 @@ void Atel_CheckPause(void)
         ok = 0;
         D_0058F94C = 12;
     }
-    if (func_0015A550() != 0) {
+    if (MovieIsActive() != 0) {
         AtelClearPauseFlag();
         ok = 0;
         D_0058F94C = 12;
@@ -478,7 +478,7 @@ void AtelExecSoftWareReset(void)
     if (((u32)gs->f210.w >> 1) & 1) {
         ok = 0;
     }
-    if (func_0015A550()) {
+    if (MovieIsActive()) {
         ok = 0;
     }
     switch (AtelGetOverlayStatus()) {
@@ -511,11 +511,11 @@ void AtelExecSoftWareReset(void)
     }
     AtelSetCurrentCtrl(save);
     if (ok && TkCheckSoftWareReset()) {
-        func_00147FA8();
+        AtelResetForSoftReset();
     }
 }
 
-void func_0014E5E0(int a)
+void AtelExecVibrate(int a)
 {
     int w[2];
 
@@ -523,19 +523,19 @@ void func_0014E5E0(int a)
         Vibrate_UpdateVolume();
     }
     TkGetVibrateVolume(&w[0], &w[1]);
-    func_002D2830(0, 0, w[0] * 2);
-    func_002D2808(0, 0, w[1] * 2);
+    Pad_SetActuatorFF(0, 0, w[0] * 2);
+    Pad_SetActuatorFE(0, 0, w[1] * 2);
 }
 
 void Atel_EventFrame(void)
 {
-    func_0014D8C8();
+    AtelApplyPendingPage();
     AtelExec();
     AtelUpdateBattleStatus();
     Atel_StepSprites();
     Atel_StepSprites();
     func_0014E1A8();
-    func_0014E5E0(1);
+    AtelExecVibrate(1);
     Atel_CheckPause();
     AtelExecSoftWareReset();
     if (TkGetSoundSyncVFlag3()) {
@@ -594,7 +594,7 @@ void AtelDrawSemiTrans(void)
     if (gs->activeFrames < 3) {
         on = 0;
     }
-    func_0019CD38(on);
+    Yn_GuideMapProcEx(on);
 }
 
 void func_0014E7F8(void)
@@ -602,7 +602,7 @@ void func_0014E7F8(void)
     func_2063E68();
 }
 
-void func_0014E800(void)
+void AtelRemoveActorBuffer(void)
 {
     int i;
 
@@ -610,7 +610,7 @@ void func_0014E800(void)
         func_20591E8();
     }
     for (i = 0; i < 2; i++) {
-        func_0014D9F8(i);
+        AtelFreeActorBuffer(i);
     }
 }
 
@@ -659,12 +659,12 @@ extern char D_0056B550[];
 extern char D_0056B568[];
 extern char D_0056B578[];
 
-extern void func_00144A90(void);
+extern void AtelResetMsgWindowBanks(void);
 extern int MsBattleExeClear(void);
 extern void AtelClearLoveParamDisable(void);
 extern void AtelClearEffectParam(void);
 extern void func_2058750(void);
-extern int func_00138E60(ScrBlobQ *);
+extern int AtelGetBinHdrExpandSpFlags(ScrBlobQ *);
 extern int AtelGetMapIndex(ScrBlobQ *, int);
 extern void MsBattleInitAtEvent(int);
 extern int TOFTCTransfer(char *);
@@ -680,11 +680,11 @@ extern void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages,
 extern int TkCdReadSync(int);
 extern void AtelEventLoadMusic(ScrBlobQ *script);
 extern void AtelEventSetUpSep(ScrBlobQ *a, AtelSepHeader *b, int c);
-extern void func_00139A08(ScrBlobQ *);
+extern void AtelEventSetUpFoot3d(ScrBlobQ *);
 extern void AtelMapLoadNoCache(int);
-extern void func_00139748(int);
+extern void AtelMapLoad(int);
 extern void AtelEventSetupGuideMap(void);
-extern char *func_00139048(ScrBlobQ *p);
+extern char *AtelGetBinHdrExpandSoundEvent(ScrBlobQ *p);
 extern void AtelEventPlayMusic(ScrBlobQ *script);
 extern void func_00138A48(void);
 
@@ -703,7 +703,7 @@ void AtelEventSetUp(int id)
     AtelTextEntry *p14;
 
     AtelPs2DebugString(D_0056B278);
-    func_00144A90();
+    AtelResetMsgWindowBanks();
     func_0014D9E8();
     AtelSetOverlayStatus(0);
     AtelClearPauseFlag();
@@ -714,9 +714,9 @@ void AtelEventSetUp(int id)
     AtelAllClearBindMask();
     AtelClearLoveParamDisable();
     AtelSetMenuExecStatus(0);
-    func_00144D48(0);
+    AtelSetVibrateStreamExt(0);
     AtelSetEncountBattleEndStatus(0, 0, 0);
-    func_001387D0(-1, 0, 0);
+    AtelRegistBattleEndMovieFadeout(-1, 0, 0);
     AtelInitBattleEndStatus();
     AtelSetForceBattleMapId(-1);
     AtelSetWaterBattleEffect(0);
@@ -724,7 +724,7 @@ void AtelEventSetUp(int id)
     AtelClearEffectParam();
     AtelInitMotionRequest();
     AtelPs2DebugString(D_0056B288);
-    func_0014DEA0();
+    AtelMoviePrepareBuffers();
     AtelPs2DebugString(D_0056B2A0);
     if (TkIsDebug()) {
         func_2058750();
@@ -740,11 +740,11 @@ void AtelEventSetUp(int id)
     p8 = 0;
     p14 = 0;
     AtelPs2DebugString(D_0056B2E8);
-    func_0014DB28(0, ev);
+    AtelSetBinHdrBuffer(0, ev);
     header = (AtelEventHeader *)ev;
     s3 = (ScrBlobQ *)(ev + header->scriptOffset);
     AtelPs2DebugString2((char *)s3 + s3->initOffset);
-    s1 = func_00138E60(s3);
+    s1 = AtelGetBinHdrExpandSpFlags(s3);
     mapIdx = AtelGetMapIndex(s3, 0);
     AtelPs2DebugString(D_0056B2F8);
     AtelPs2DebugString(D_0056B310);
@@ -752,7 +752,7 @@ void AtelEventSetUp(int id)
     AtelPs2DebugString(D_0056B320);
     AtelPs2DebugString(D_0056B338);
     bufSize = AtelGetActorBufferSize(s3);
-    buf = func_0014DA58(0, bufSize);
+    buf = AtelAllocActorBuffer(0, bufSize);
     AtelPs2DebugString(D_0056B348);
     if (header->textOffset != 0) {
         p8 = (AtelTextEntry *)(ev + header->textOffset);
@@ -819,12 +819,12 @@ void AtelEventSetUp(int id)
     AtelPs2DebugString(D_0056B410);
     SndEventClearPcToActorFoot();
     AtelPs2DebugString(D_0056B420);
-    func_00139A08(s3);
+    AtelEventSetUpFoot3d(s3);
     AtelPs2DebugString(D_0056B430);
     if (s1 & 1) {
         AtelMapLoadNoCache(mapIdx);
     } else {
-        func_00139748(mapIdx);
+        AtelMapLoad(mapIdx);
     }
     AtelPs2DebugString(D_0056B440);
     AtelClearPreBgPage();
@@ -837,21 +837,21 @@ void AtelEventSetUp(int id)
     AtelEventRegistFootInfo(s3);
     AtelPs2DebugString(D_0056B488);
     AtelPs2DebugString(D_0056B4A0);
-    SndEventSetSoundEvent((void *)func_00139048(s3));
+    SndEventSetSoundEvent((void *)AtelGetBinHdrExpandSoundEvent(s3));
     AtelPs2DebugString(D_0056B4B0);
     func_002D6C08();
     AtelPs2DebugString(D_0056B4C8);
     AtelEventKickBGSep(s3, 1);
     AtelPs2DebugString(D_0056B4D0);
     AtelPs2DebugString(D_0056B4E0);
-    func_002D6630();
+    TkSndUpdate();
     TkSyncV(0);
     AtelPs2DebugString(D_0056B4F0);
     AtelPs2DebugString(D_0056B500);
     AtelEventPlayMusic(s3);
     AtelPs2DebugString(D_0056B510);
     AtelPs2DebugString(D_0056B520);
-    func_002D6630();
+    TkSndUpdate();
     TkSyncV(0);
     AtelPs2DebugString(D_0056B530);
     AtelAllClearEffectFlag();
@@ -860,23 +860,23 @@ void AtelEventSetUp(int id)
     AtelSetVagStreamVolume(0x7F);
     AtelSetVoicePan(0x3F);
     AtelPs2DebugString(D_0056B550);
-    func_0019CE30(1);
+    Yn_GuideMapSetDispProg(1);
     AtelPs2DebugString(D_0056B568);
     TkCdReadSync(0);
     AtelPs2DebugString(D_0056B578);
 }
 
 void AtelEventRemove(void) {
-    if (func_00145188(0) != 0) {
-        func_0014CB20();
+    if (AtelGetCtrlWorkStatus(0) != 0) {
+        AtelClearShape();
         AtelClearPauseFlag();
         op_event_effect_free();
         SndSepLock(1);
         SndStopStream();
         TkSyncV(0);
-        func_002D6630();
+        TkSndUpdate();
         TkSyncV(0);
-        func_002D6630();
+        TkSndUpdate();
         MsBattleExeClear();
         AtelAllClearBindMask();
         AtelSetForceBattleMapId(-1);
@@ -884,15 +884,15 @@ void AtelEventRemove(void) {
         AtelSetEncountBattleEndStatus(0, 0, 0);
         AtelInitBattleEndStatus();
         AtelSetMCFPInWater(-1, -1, -1, -1);
-        func_0019CE30(0);
+        Yn_GuideMapSetDispProg(0);
         TkStopVibrateAll();
-        func_00144D48(0);
+        AtelSetVibrateStreamExt(0);
         AtelSetMenuExecStatus(0);
         SndMusicStop(0x8AU);
         SndMusicClear(0x8AU);
         AtelRegistExpandFTCAdrs(0);
         AtelClearForcePlaceId();
-        func_0014DC48();
+        AtelClearBattleEndFlags();
         MsEventEffectFree();
         AtelInitMotionRequest();
         SndEventClearPcToActorFoot();
@@ -904,20 +904,20 @@ void AtelEventRemove(void) {
         SndRemoveFootSepWork();
         SndClearFootStatus();
         AtelEventRemoveSep(1);
-        func_00139EA0(0);
+        AtelClearCtrlSepHeader(0);
         func_002D7C28(-2);
         func_00145148(0);
     }
     AtelEventRemoveGuideMap();
-    func_0014D9F8(0);
-    func_0014DAC0(0);
+    AtelFreeActorBuffer(0);
+    AtelFreeBinHdrBuffer(0);
     TkSndSetStandbyVoice(0);
     AtelEvent_FreeMovie();
     yiReset_thunk();
-    func_0014BF60();
+    AtelCharDispose();
 }
 
-void func_0014F0D0(void)
+void AtelInitActorBuffer(void)
 {
     int i;
 
@@ -963,14 +963,14 @@ char *AtelGetSummonNameforFinalBattleSelector(int id)
     } else {
         s = MsGetSaveChrName(id);
         if (func_00138240() == 0) {
-            func_0014D718((u8 *)s, (u8 *)D_0058F950);
+            Atel_NameFromLang1((u8 *)s, (u8 *)D_0058F950);
             s = D_0058F950;
         }
     }
     return s;
 }
 
-int func_0014F228(int mode, int group, int minimum, int unused)
+int AtelCheckCaptMonster(int mode, int group, int minimum, int unused)
 {
     int result = 0;
     int total = NkzGetMonsterListNum();

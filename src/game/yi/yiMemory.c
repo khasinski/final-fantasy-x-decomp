@@ -24,21 +24,21 @@ void *yiMalloc(int size) {
 }
 
 void *yiMalloc64(int size) {
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     return user_malloc(size, 0xC, D_0056C6B0, -1);
 }
 
-void *func_0017DC08(int size) {
+void *yiMallocD(int size) {
     return func_0011D420(size, 0xC, D_0056C6B0, -1);
 }
 
 void *yiMallocQuiet(int size) {
-    func_0011BF40(1);
+    Sg_MemSetErrorIgnore(1);
     return user_malloc(size, 0xC, D_0056C6B0, -1);
 }
 
 void yiFree(void *h) {
-    func_0011D590(h, 0xC);
+    user_free(h, 0xC);
 }
 
 int func_0017DC78(s32 a, s32 b) {

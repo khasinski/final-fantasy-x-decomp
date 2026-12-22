@@ -13,7 +13,7 @@ void Native_0105_MusicWaitLoaded(void) {
 int Native_0105_MusicWaitLoaded_Poll(void)
 {
     int a = SndSyncMusicStandby(0);
-    int r = a | func_002D6768();
+    int r = a | SndIsReadStatus_thunk();
 
     if (r != 0) {
         r = 0;
@@ -114,7 +114,7 @@ s32 Native_010d_ImportantSetIndexed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 s32 func_0012E080(void)
 {
-    return func_002023C0();
+    return TOGetAlbhedFlg();
 }
 
 int Native_010f_MsgSetNumberInput(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -306,7 +306,7 @@ s32 Native_011e_SpriteSetBrightness(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     s32 first = AtelPopStackInteger(a, ctx);
     s32 second = AtelPopStackInteger(a, ctx);
 
-    func_0014C8D8(second, first);
+    AtelSetShapeBrightness(second, first);
     return second;
 }
 

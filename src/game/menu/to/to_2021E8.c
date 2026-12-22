@@ -94,7 +94,7 @@ void TOSetAlbhedFlg(int v)
     }
 }
 
-s32 func_002023C0(void)
+s32 TOGetAlbhedFlg(void)
 {
     return D_0031D1E0;
 }
@@ -245,10 +245,10 @@ void TOSetDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
         } else {
             _TOGetMessageWH(win->id, text + 2, &size[0], &size[1], win->h1A, 0x103);
             if (text[1] == 0x38 && win->prefixWords == 0) {
-                func_00203EE8(win, win->cursor + 2, out);
+                TOAlignMessageCenter(win, win->cursor + 2, out);
             }
             if (text[1] == 0x31) {
-                func_00203EE8(win, win->cursor + 2, out);
+                TOAlignMessageCenter(win, win->cursor + 2, out);
             }
             if (text[1] == 0x32) {
                 out->box.x0 = win->box.x1 - size[0];
@@ -280,7 +280,7 @@ void TOSetDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
         }
         break;
     case 11:
-        func_001F31A0(text[1], out->box.x0, out->box.y0);
+        TOMkpButtonIcon(text[1], out->box.x0, out->box.y0);
         win->x8C++;
         if (win->x9C == 0 && win->x90 < win->x98) {
             win->x90++;
@@ -475,7 +475,7 @@ int _TODrawMessageWaitNormal(MenuCmd *win)
                 item.box.y0 += 0x14;
             }
             if (win->h0E == 1) {
-                func_00203EE8(win, win->cursor + 1, &item);
+                TOAlignMessageCenter(win, win->cursor + 1, &item);
             }
             break;
         case 2:
@@ -571,7 +571,7 @@ s32 _TOInitMessageNoWaitNormal(MenuCmd *m)
     return 0;
 }
 
-int func_00203108(MenuCmd *m)
+int _TOOpenMessageNoWaitNormal(MenuCmd *m)
 {
     m->state = 2;
     m->x90 = m->x98;
@@ -580,31 +580,31 @@ int func_00203108(MenuCmd *m)
     return 0;
 }
 
-s32 func_00203138(MenuCmd *m)
+s32 _TOWaitMessageNoWaitNormal(MenuCmd *m)
 {
     m->sub = 2;
     if (*m->text == 0) {
         m->sub = 3;
     }
-    m->fn[8] = func_00203138;
+    m->fn[8] = _TOWaitMessageNoWaitNormal;
     return 0;
 }
 
-s32 func_00203168(MenuCmd *m)
+s32 _TOCloseMessageNoWaitNormal(MenuCmd *m)
 {
     m->state = 4;
-    m->fn[9] = func_00203168;
+    m->fn[9] = _TOCloseMessageNoWaitNormal;
     return 0;
 }
 
-s32 func_00203188(MenuCmd *m)
+s32 _TOClearMessageNoWaitNormal(MenuCmd *m)
 {
     m->w00 = 0;
     m->state = 0;
     return 0;
 }
 
-int func_00203198(void)
+int _TODrawMessageNoWaitNormal(void)
 {
     return 0;
 }
@@ -748,7 +748,7 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
             }
             line++;
             if (win->h0E == 1) {
-                func_00203EE8(win, win->cursor + 1, p);
+                TOAlignMessageCenter(win, win->cursor + 1, p);
             }
             break;
         case 2:
@@ -860,7 +860,7 @@ int _TODrawMovieMessageWaitNamesp(MenuCmd *win)
             }
             line++;
             if (win->h0E == 1) {
-                func_00203EE8(win, win->cursor + 1, p);
+                TOAlignMessageCenter(win, win->cursor + 1, p);
             }
             break;
         case 2:
@@ -972,7 +972,7 @@ int _TOSetNewPageMessageNamesp(MenuCmd *win)
     return 0;
 }
 
-void func_00203EE8(MenuCmd *win, u8 *text, TextItem *out)
+void TOAlignMessageCenter(MenuCmd *win, u8 *text, TextItem *out)
 {
     s16 size[2];
 
@@ -980,12 +980,12 @@ void func_00203EE8(MenuCmd *win, u8 *text, TextItem *out)
     out->box.x0 = win->box.x0 + (win->box.x1 - win->box.x0 - size[0]) / 2;
 }
 
-void func_00203F58(MenuCmd *win, int unused, TextItem *out)
+void TOAlignMessageLeft(MenuCmd *win, int unused, TextItem *out)
 {
     out->box.x0 = win->box.x0;
 }
 
-void func_00203F68(MenuCmd *win, u8 *text, TextItem *out)
+void TOAlignMessageRight(MenuCmd *win, u8 *text, TextItem *out)
 {
     s16 size[2];
 

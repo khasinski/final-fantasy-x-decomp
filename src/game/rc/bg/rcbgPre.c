@@ -28,15 +28,15 @@ void rcbgPreFini(void)
             rcbgSceneFini(&core->pools[i]);
         }
         if (core->pools != 0) {
-            func_0018FC10(core->pools);
+            _rcFree(core->pools);
             core->pools = 0;
         }
         if (core->buf0C != 0) {
-            func_0018FC10(core->buf0C);
+            _rcFree(core->buf0C);
             core->buf0C = 0;
         }
         if (W3_CORE() != 0) {
-            func_0018FC10(g_pMainWork->core);
+            _rcFree(g_pMainWork->core);
             g_pMainWork->core = 0;
         }
         MsSetCameraMatrix(1024.0f, 0, 0, 0, 0, 0);

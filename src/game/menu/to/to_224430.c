@@ -21,7 +21,7 @@ void TkMenuCtrlWorldMap(Task *o)
         *state = 1;
         break;
     case 1:
-        if (func_0020CDB8() == 0) {
+        if (TODVDFileReadPoll() == 0) {
             *state = 2;
         }
         break;
@@ -30,13 +30,13 @@ void TkMenuCtrlWorldMap(Task *o)
         *state = 3;
         break;
     case 3:
-        if (func_0020CDB8() == 0) {
+        if (TODVDFileReadPoll() == 0) {
             TOTransImageHL((void *)0x800000, 0x3800, 0x13, 0, 0, 0x200, 0x1A0);
             *state = 4;
         }
         break;
     case 4:
-        func_00224608();
+        TOMenuOpenWorldMapWindow();
         *state = 5;
         break;
     case 5:
@@ -84,7 +84,7 @@ void func_002245F8(void) {
 void func_00224600(void) {
 }
 
-Task * func_00224608(void)
+Task * TOMenuOpenWorldMapWindow(void)
 {
     Task *t = TkMenuMainAllocWindow();
 
@@ -96,7 +96,7 @@ Task * func_00224608(void)
     }
     MENU_MAP(t)->alpha = 0;
     t->onRegister = func_002246B8;
-    t->update = func_002246C0;
+    t->update = Menu_FadeStep;
     t->draw = TOMenuDrawWorldMapWindow;
     t->layer = 0x7;
     MENU_MAP(t)->color[0] = 0x80;
@@ -118,7 +118,7 @@ void MenuWorldMap_CloseWindow(void)
 void func_002246B8(Task *window) {
 }
 
-void func_002246C0(Task *o) {
+void Menu_FadeStep(Task *o) {
     MENU_MAP(o)->alpha += MENU_MAP(o)->alphaStep;
     if (MENU_MAP(o)->alpha < 0) {
         MENU_MAP(o)->alpha = 0;
@@ -132,7 +132,7 @@ extern s32 D_00324278;
 extern s32 D_0032427C;
 extern s32 D_00324288;
 extern s32 D_0032428C;
-void func_002002D0(int, int, int, int);
+void TOMkpUIPicture(int, int, int, int);
 void TOSeqSetScenePosByName(int, void *, int, int);
 
 void TOMenuDrawWorldMapWindow(Task *t)
@@ -142,7 +142,7 @@ void TOMenuDrawWorldMapWindow(Task *t)
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     col = (t->data.map.alpha << 24) | 0x808080;
-    func_002002D0(0, 0, col, col);
+    TOMkpUIPicture(0, 0, col, col);
     if (t->data.map.alpha == 0x80) {
         int mx = AtelGetItemMapX();
         int my = AtelGetItemMapY();
@@ -166,11 +166,11 @@ void TOMenuDrawWorldMapWindow(Task *t)
         r1 = D_00324270 + D_00324274;
         r2 = D_00324280 + D_00324284;
         minx = (0x200 - (((r1 < r2) ? r1 : r2) - minx)) / 2 - minx;
-        func_001FF1D8(0xD2, 0xD3, D_00324270 + minx, D_00324272, D_00324274, D_00324278, D_0032427C);
-        func_001FF1D8(0xD8, 0xD9, D_00324280 + minx, D_00324282, D_00324284, D_00324288, D_0032428C);
+        TOMkpShapePair(0xD2, 0xD3, D_00324270 + minx, D_00324272, D_00324274, D_00324278, D_0032427C);
+        TOMkpShapePair(0xD8, 0xD9, D_00324280 + minx, D_00324282, D_00324284, D_00324288, D_0032428C);
         TOMkpShapeXY(0xEF, D_00324280 + D_00324290 + minx, D_00324282 + D_00324292);
-        a = func_001487D0();
-        func_00207F50(AtelGetSaveDicName(a, func_001BD360()), D_00324280 + D_00324294 + minx, D_00324282 + D_00324296);
+        a = AtelGetPlaceId();
+        TODrawPlainTextDefault(AtelGetSaveDicName(a, func_001BD360()), D_00324280 + D_00324294 + minx, D_00324282 + D_00324296);
     }
     TOMenuDrawKickTmp();
 }

@@ -19,7 +19,7 @@ void rcfxNailUpdate(RcfxForce *force, R2Obj1A44 *particles)
         u32 dst = (i * 16) + (u32)nail->local;
         VU0_COPY_VEC_VF31(dst, src);
         if (nail->anchor != 0) {
-            func_0018F038(&nail->target[i], &nail->local[i], nail->anchor);
+            rcVec3fApplyMatrix(&nail->target[i], &nail->local[i], nail->anchor);
         } else {
             u32 d2 = (i * 16) + (u32)nail->target;
             u32 s2 = (i * 16) + (u32)nail->local;
@@ -51,7 +51,7 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
 
     if (p34 != 0) {
         for (i = 0; i < cnt; i++) {
-            func_0018F038((void *)(p28 + (i << 4)), (void *)(p24 + (i << 4)), nail->anchor);
+            rcVec3fApplyMatrix((void *)(p28 + (i << 4)), (void *)(p24 + (i << 4)), nail->anchor);
         }
     } else if (cnt > 0) {
         u32 src = p24;
@@ -125,13 +125,13 @@ RcfxWind *rcfxWindNew(void) {
     return p;
 }
 
-void func_001A52A8(RcfxForce *p) {
-    func_0018FC10(p);
+void rcfxWindDelete(RcfxForce *p) {
+    _rcFree(p);
 }
 
 void rcfxWindInit(RcfxWind *o) {
     o->base.id = 0x30006;
-    o->base.destroy = func_001A52A8;
+    o->base.destroy = rcfxWindDelete;
     o->base.w8 = 0;
     o->base.wC = 0;
     o->base.reset = 0;

@@ -3,8 +3,8 @@
 
 /* ---- functions of the unprefixed (no area header) chunks, 0x11C340-0x2D0F50 ---- */
 void func_0011C340(void);
-void func_001382E0(const char *s, float *v);
-void func_001382E8(const char *s, float *v);
+void AtelDebugPrintLightColor(const char *s, float *v);
+void AtelDebugPrintLightDir(const char *s, float *v);
 void func_0013ABD0(int v);
 void func_00146B38(void);
 void func_0014B8B0(void);
@@ -25,21 +25,21 @@ void func_00165B00(void);
 void func_001660B8(void);
 void func_00173688(void);
 void func_00176360(void);
-void func_00287948(void);
-void func_00287950(void);
+void pppKeMdlBmpCon(void);
+void pppKeMdlBmpCon2(void);
 void func_002D0F50(void);
 int hdd_ReadModuleFiles(void);
-void func_00166298(int v);
-void func_00165F30(int i, int v);
+void hdd_ModeToString(int v);
+void hdd_rmode_set(int i, int v);
 void func_001921B0(void);
 void rcbgInit(void);
 
 
-void func_00162D78(void);
+void Cd_ProcessBGRequest(void);
 
 void (*TkRegistBGThreadFunc(void (*fn)(void)))(void);
 
-void func_00188450(void *p);
+void yiAnim_UpdateAll(void *p);
 
 
 void sceVu0CopyVector(void *a, void *b);
@@ -51,7 +51,7 @@ void func_0015FCE8(MovieWork *arg, MovieHeader *hdr);
 void yiRender_draw(void *p, int v);
 
 struct Sys597F00;
-void func_0018B7A0(struct Sys597F00 *sys, const float *mul, const float *add);
+void yiPalette_ApplyMulAddAll(struct Sys597F00 *sys, const float *mul, const float *add);
 
 void movie_err(void *a, void *b, int line);
 
@@ -95,18 +95,18 @@ s32 func_0011D718(s32 a, s32 b);
 void *TkMalloc(s32 size);
 void TkFree(void *buffer);
 void *Math_RoundUp(void *buffer, u32 alignment);
-void *func_001250E8(int group, int index);
+void *TkCdReadWithMalloc(int group, int index);
 void *TkCdReadWithMallocWithMessage(int group, int index);
-void *func_001253A0(int group, int index, int minimum);
-void func_002D7738(void *buffer, int size);
-void func_00252598(SqsSeBlockHeader *data);
+void *TkCdReadWithMalloc2(int group, int index, int minimum);
+void SndStandbyShoutStream(void *buffer, int size);
+void SqsSeBlockDataSend(SqsSeBlockHeader *data);
 void SqsInitWaveInfo(void *buffer, int size, int addr);
 void SqsInitMusicInfo(void *buffer, int size, int addr);
 void *user_malloc(int size, int kind, const char *file, int line);
 
 void *_rcAlloc(int size, const char *file, int line);
 
-void func_001596C8(int a, int b);
+void MovieStartById(int a, int b);
 
 int sceCdGetError(void);
 
@@ -125,7 +125,7 @@ void yiGetLightInfo(void);
 struct YiOmdHdr;
 u32 yiPacketConvToOMD(u8 *arg0, struct YiOmdHdr *dst, u32 idx);
 
-void func_00195078(void *p);
+void rcbgModelFini(void *p);
 
 void rcbgGuideFini(void *p);
 
@@ -153,13 +153,13 @@ int yiKeyFrame_attachDObj(void *p, int a, int b, int c);
 
 SgDBuffDc *Sg_GetDBuffDC(s32 *p);
 
-void func_002B3168(int v);
+void op_frame_draw_acc_path3(int v);
 
-void func_00178648(int a, int b);
+void yiSendGifDma(int a, int b);
 
-void func_00178790(int a);
+void yiSendTexFlush(int a);
 
-void func_00158508(int a);
+void MovieSetFlags(int a);
 
 int func_002F0008(char *buf, const char *fmt, ...);
 
@@ -183,7 +183,7 @@ int yiObjReadNB(int a, int b, int c);
 
 void rcbgModelInit(void *p);
 
-void func_00195B68(void *p);
+void rcbgGuideInit(void *p);
 
 void rcbgTrxInit(W3Img *o);
 
@@ -210,7 +210,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e);
 struct YiMesh1854D8;
 int yiPacketConvToOMD_DRAWACC(void *ctx, struct YiMesh1854D8 *mesh, float *min, float *max, void *height, u64 frame, u64 scissor, float scale);
 
-int func_00188020(void *p, int a, int b);
+int yiAnimDetachAll(void *p, int a, int b);
 
 int yiAnimDetach(void *p, int a, int b);
 
@@ -224,8 +224,8 @@ void TOAdpGlyphDraw(TextItem *it, struct R4CharInfo *ci);
 void TOGlyphAdvance(TextItem *it, struct R4CharInfo *ci);
 void func_001F1408(TextItem *it, struct R4CharInfo *ci);
 void TOMakePktFont1612Font(TextItem *it, struct R4CharInfo *ci);
-void func_001F1A48(TextItem *it, struct R4CharInfo *ci);
-void func_001F1850(TextItem *it, struct R4CharInfo *ci);
+void TOMakePktFontLItalicEdge(TextItem *it, struct R4CharInfo *ci);
+void TOMakePktFontLItalicFont(TextItem *it, struct R4CharInfo *ci);
 void TOMakePktFont1612Shadow(TextItem *it, struct R4CharInfo *ci);
 
 /* Shared by actor opcode wrappers and q1 handlers. */

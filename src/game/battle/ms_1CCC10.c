@@ -25,7 +25,7 @@ void MsEffectEnvInit(void) {
 
 void MsEffectEnvFree(void) {
     if (D_0066261C != 0) {
-        func_0011D590(D_0066261C, 5);
+        user_free(D_0066261C, 5);
         D_0066261C = 0;
     }
 }
@@ -129,11 +129,11 @@ void MsExchangeParty(void);
 void MsSetLimitParty(int id, BtlChr *c);
 BtlChr *MsGetWeaponSpecial(int id, int a);
 int MsCheckStartEffect(int id, int mask);
-int func_002D6730(void);
+int SndIsReadStatus(void);
 int SndGetStreamState(void);
 int MsSystemMessageCheck(void);
 int MsEffectLimitCheck(int id, BtlChr *c);
-int func_001CFBC8(int id);
+int MsMagicEffectEnd(int id);
 void Sg_FilterSub(int a, int b, int c, int d);
 void Sg_FilterReset(void);
 void MsWeaponRead(int id, int a, int b);
@@ -212,7 +212,7 @@ void MsEffectStart(void)
         case 3:
             if (c->readPending == 0) {
                 if (MsCheckStartEffect(i, c->fA80) == 0 && D_003172F0.f2106 == 0
-                    && func_002D6730() == 0 && SndGetStreamState() == 0 && MsSystemMessageCheck() == 0
+                    && SndIsReadStatus() == 0 && SndGetStreamState() == 0 && MsSystemMessageCheck() == 0
                     && D_003172F0.f4C == 0) {
                     if (D_003172F0.f14 != 0 && D_003172F0.f15 == 1) {
                         break;
@@ -239,7 +239,7 @@ void MsEffectStart(void)
                 eff_id = MsGetEffID(c->magicEffectSerial, 2, i);
                 c->magicEffectSerial++;
                 MsSetChrMoveFlagAll(c->fD3);
-                func_001CFBC8(i);
+                MsMagicEffectEnd(i);
                 FlushCache(0);
                 FlushCache(2);
                 fx->start(eff_id);
@@ -399,7 +399,7 @@ void MsEffectFree(int id) {
             }
             MsAtelCamFree();
             if (D_0066261C != 0) {
-                func_0011D590(D_0066261C, 5);
+                user_free(D_0066261C, 5);
                 D_0066261C = 0;
             }
             if (c->effectOverlay != 0) {
@@ -817,13 +817,13 @@ void MsResetBindEffect(int id) {
     if (p != 0) {
         c->f1F = 0;
         Ch_EffectSetEffectLevel(p, 0);
-        func_00299218(p);
+        op_et_bindeff_off_signal(p);
     }
 }
 
 void MsResetAfterImage(BtlChr *p) {
     if (p->afterimageId != 0) {
-        func_00297CE8(p->afterimageId);
+        op_et_weapon_afterimage_fade(p->afterimageId);
         p->afterimageId = 0;
     }
 }

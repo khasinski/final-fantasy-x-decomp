@@ -20,11 +20,11 @@ int func_00210350(void)
 
 void TOBtlSetTargetCallback(BattleMenuWindow *o)
 {
-    o->open = func_00212EB0;
+    o->open = TOOpenBtlWinTarget;
     o->update = TOWaitBtlWinTarget;
     o->close = func_00212EF8;
     o->initialize = 0;
-    o->render = func_00212F08;
+    o->render = TODrawWaitBtlWinTarget;
 }
 
 void TOBtlSetCallback(BattleMenuWindow *o)
@@ -34,58 +34,58 @@ void TOBtlSetCallback(BattleMenuWindow *o)
         if (MsCheckLeftWindow(o->owner) > 0 && D_00690298 == 1) {
             o->open = TOOpenBtlLimitBreak;
         } else {
-            o->open = func_00210898;
+            o->open = TOOpenBtlWinMain;
         }
         o->update = TOWaitBtlWinMain;
-        o->close = func_00210A10;
+        o->close = TOCloseBtlWinMain;
         o->initialize = 0;
-        o->render = func_00210A38;
+        o->render = TODrawWaitBtlWinMain;
         break;
     case 13:
-        o->open = func_002114A0;
+        o->open = TOOpenBtlWinRight;
         o->update = TOWaitBtlWinRight;
-        o->close = func_002114F8;
+        o->close = TOCloseBtlWinRight;
         o->initialize = 0;
-        o->render = func_00211520;
+        o->render = TODrawWaitBtlWinRight;
         break;
     case 12:
-        o->open = func_00210D18;
+        o->open = TOOpenBtlWinLeft;
         o->update = TOWaitBtlWinLeft;
-        o->close = func_00210D70;
+        o->close = TOCloseBtlWinLeft;
         o->initialize = 0;
-        o->render = func_00210D98;
+        o->render = TODrawWaitBtlWinLeft;
         break;
     case 1:
     case 2:
     case 3:
     case 4:
     case 14:
-        o->open = func_00211C38;
+        o->open = TOOpenBtlWinSub;
         o->update = TOWaitBtlWinStd;
-        o->close = func_00211C90;
+        o->close = TOCloseBtlWinSub;
         o->initialize = 0;
-        o->render = func_00211CB8;
+        o->render = TODrawWaitBtlWinSub;
         break;
     case 6:
     case 17:
-        o->open = func_00211C38;
+        o->open = TOOpenBtlWinSub;
         o->update = TOWaitBtlWinStd;
-        o->close = func_00211C90;
+        o->close = TOCloseBtlWinSub;
         o->initialize = 0;
-        o->render = func_00211CB8;
+        o->render = TODrawWaitBtlWinSub;
         break;
     case 7:
     case 15:
-        o->open = func_002124F8;
-        o->update = func_00212530;
-        o->close = func_00212550;
+        o->open = TOOpenBtlWinWeapon;
+        o->update = TOWaitBtlWinWeapon;
+        o->close = TOCloseBtlWinWeapon;
         o->initialize = 0;
         o->render = TODrawWaitBtlWinWeapon;
         break;
     case 5:
-        o->open = func_00212338;
-        o->update = func_00212370;
-        o->close = func_00212390;
+        o->open = TOOpenBtlWinSummon;
+        o->update = TOWaitBtlWinSummon;
+        o->close = TOCloseBtlWinSummon;
         o->initialize = 0;
         o->render = TODrawWaitBtlWinSummon;
         break;
@@ -94,14 +94,14 @@ void TOBtlSetCallback(BattleMenuWindow *o)
         o->open = func_002142E8;
         o->update = TOWaitBtlWinChange;
         o->close = func_00214310;
-        o->render = func_00214320;
+        o->render = TODrawWaitBtlWinChange;
         break;
     case 20:
-        o->open = func_00212640;
+        o->open = TOOpenBtlWinPrepare;
         o->update = TOWaitBtlWinPrepare;
-        o->close = func_00212698;
+        o->close = TOCloseBtlWinPrepare;
         o->initialize = 0;
-        o->render = func_002126C0;
+        o->render = TODrawWaitBtlWinPrepare;
         break;
     case 21:
     case 22:
@@ -110,9 +110,9 @@ void TOBtlSetCallback(BattleMenuWindow *o)
         } else {
             TOInitGilInput(-1);
         }
-        o->open = func_00212938;
+        o->open = TOOpenBtlWinInputGil;
         o->update = TOWaitBtlWinInputGil;
-        o->close = func_00212BD0;
+        o->close = TOCloseBtlWinInputGil;
         o->initialize = 0;
         o->render = TODrawWaitBtlWinInputGil;
         break;
@@ -128,18 +128,18 @@ typedef struct {
 extern PadWorkLocal _pad_D_003238D0 __asm__("D_003238D0");
 extern s32 _w_D_003250D8 __asm__("D_003250D8");
 extern s16 _h_D_003252A4 __asm__("D_003252A4");
-int func_00211E80(BattleMenuWindow *o);
+int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 void _TOBtlAddCursorQueue(int a, s16 x, s16 y) __asm__("TOBtlAddCursorQueue");
 void _func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("func_001F0328");
-void _func_001FBFB8(int x, int y, int w, int h, int pages, int rows, int top) __asm__("func_001FBFB8");
+void _TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int top) __asm__("TOMkpScrollBar");
 void _func_00207F60(int a, int b, int c, u8 d) __asm__("func_00207F60");
-void _func_001F37C8(void *a, int b, int c) __asm__("func_001F37C8");
-void _func_001F35D0(int a, int b, int c, int d, int e) __asm__("func_001F35D0");
+void _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
+void _TOMkpValueFontLClutRightType(int a, int b, int c, int d, int e) __asm__("TOMkpValueFontLClutRightType");
 void _func_001F3068(int x, int y, int icon) __asm__("func_001F3068");
-void _func_001F3580(int digits, int val, int x, int y, int color) __asm__("func_001F3580");
+void _TOMkpMesValueType(int digits, int val, int x, int y, int color) __asm__("TOMkpMesValueType");
 void _TOMkpBaseMesFont(void *text, int x, int y, int color) __asm__("TOMkpBaseMesFont");
 void _MsSetUseItem(int a) __asm__("MsSetUseItem");
-int _func_001BFE30(int a) __asm__("func_001BFE30");
+int _MsGetSaveItemNum(int a) __asm__("MsGetSaveItemNum");
 void _TOBtlCloseHelpWin(void) __asm__("TOBtlCloseHelpWin");
 void _TOSeqInitAllScene(int a) __asm__("TOSeqInitAllScene");
 
@@ -260,7 +260,7 @@ extern char D_00570BD8[];
 extern char D_00570BE8[];
 extern char D_00570BF8[];
 
-int func_00210898(BattleMenuWindow *o)
+int TOOpenBtlWinMain(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
     switch (MsCheckLeftWindow(o->owner)) {
@@ -298,7 +298,7 @@ int TOWaitBtlWinMain(BattleMenuWindow *o)
     return 1;
 }
 
-int func_00210A10(BattleMenuWindow *window)
+int TOCloseBtlWinMain(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -309,7 +309,7 @@ int func_00210A30(void)
     return 0;
 }
 
-int func_00210A38(BattleMenuWindow *o)
+int TODrawWaitBtlWinMain(BattleMenuWindow *o)
 {
     s16 pages;
     int start;
@@ -322,7 +322,7 @@ int func_00210A38(BattleMenuWindow *o)
     n = o->count - 1;
     pages = (n + o->cols) / o->cols;
     _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], D_00324304, D_00324308);
-    _func_001FBFB8(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
+    _TOMkpScrollBar(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
     TOMakePktScissor(o->area[0], o->area[1], o->area[2], o->area[3]);
     o->draw(o);
     if (o->top > o->count) {
@@ -388,7 +388,7 @@ int func_00210D10(void)
     return 0;
 }
 
-int func_00210D18(BattleMenuWindow *window)
+int TOOpenBtlWinLeft(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C08);
     TOSeqStartScene(2, D_00570C10);
@@ -401,7 +401,7 @@ int TOWaitBtlWinLeft(BattleMenuWindow *work)
     return 0;
 }
 
-int func_00210D70(BattleMenuWindow *window)
+int TOCloseBtlWinLeft(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -412,13 +412,13 @@ int func_00210D90(void)
     return 0;
 }
 
-int func_00210D98(BattleMenuWindow *o)
+int TODrawWaitBtlWinLeft(BattleMenuWindow *o)
 {
     int i;
     int x;
     int y;
 
-    func_00211E80(o);
+    TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
             if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
@@ -557,7 +557,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
     }
 }
 
-int func_002114A0(BattleMenuWindow *window)
+int TOOpenBtlWinRight(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C20);
     TOSeqStartScene(2, D_00570C28);
@@ -570,7 +570,7 @@ int TOWaitBtlWinRight(BattleMenuWindow *work)
     return 0;
 }
 
-int func_002114F8(BattleMenuWindow *window)
+int TOCloseBtlWinRight(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -581,13 +581,13 @@ int func_00211518(void)
     return 0;
 }
 
-int func_00211520(BattleMenuWindow *o)
+int TODrawWaitBtlWinRight(BattleMenuWindow *o)
 {
     int i;
     int x;
     int y;
 
-    func_00211E80(o);
+    TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
             if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
@@ -736,7 +736,7 @@ int func_00211C30(void)
     return 0;
 }
 
-int func_00211C38(BattleMenuWindow *window)
+int TOOpenBtlWinSub(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C38);
     TOSeqStartScene(2, D_00570C40);
@@ -749,7 +749,7 @@ int TOWaitBtlWinStd(BattleMenuWindow *work)
     return 0;
 }
 
-int func_00211C90(BattleMenuWindow *window)
+int TOCloseBtlWinSub(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -760,13 +760,13 @@ int func_00211CB0(void)
     return 0;
 }
 
-int func_00211CB8(BattleMenuWindow *o)
+int TODrawWaitBtlWinSub(BattleMenuWindow *o)
 {
     int i;
     int x;
     int y;
 
-    func_00211E80(o);
+    TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
             if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
@@ -791,7 +791,7 @@ int func_00211E78(void)
     return 0;
 }
 
-int func_00211E80(BattleMenuWindow *o)
+int TOBtlDrawCommandWindow(BattleMenuWindow *o)
 {
     s16 pages;
     int start;
@@ -805,7 +805,7 @@ int func_00211E80(BattleMenuWindow *o)
     n = o->count - 1;
     pages = (n + o->cols) / o->cols;
     _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], D_00324304, D_00324308);
-    _func_001FBFB8(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
+    _TOMkpScrollBar(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
     TOMakePktScissor(o->area[0], o->area[1], o->area[2], o->area[3]);
     o->draw(o);
     if (o->top > o->count) {
@@ -859,9 +859,9 @@ int func_00211E80(BattleMenuWindow *o)
                 break;
             case 2:
                 x += 5;
-                val = _func_001BFE30(o->items[i]);
+                val = _MsGetSaveItemNum(o->items[i]);
                 if (val > 0 || o->showZero == 1) {
-                    _func_001F3580(digits, val, x, y, color);
+                    _TOMkpMesValueType(digits, val, x, y, color);
                 }
                 x += digits * 12;
                 break;
@@ -869,21 +869,21 @@ int func_00211E80(BattleMenuWindow *o)
                 x += 5;
                 val = MsGetCommandMP(o->owner, com);
                 if (val > 0 || o->showZero == 1) {
-                    _func_001F3580(digits, val, x, y, color);
+                    _TOMkpMesValueType(digits, val, x, y, color);
                 }
                 x += digits * 12;
                 break;
             case 5:
                 val = MsGetRamChrHP(o->items[i]);
                 if (val > 0 || o->showZero == 1) {
-                    _func_001F3580(digits, val, x, y, color);
+                    _TOMkpMesValueType(digits, val, x, y, color);
                 }
                 x += digits * 12;
                 break;
             case 6:
                 val = MsGetRamChrMP(o->items[i]);
                 if (val > 0 || o->showZero == 1) {
-                    _func_001F3580(digits, val, x, y, color);
+                    _TOMkpMesValueType(digits, val, x, y, color);
                 }
                 x += digits * 12;
                 break;
@@ -912,25 +912,25 @@ int func_00211E80(BattleMenuWindow *o)
 
 void TOBtlDrawSummonPrim(int p, int x, int y)
 {
-    func_001FA7D0(x, y, D_0032435C, D_0032435E);
+    TOMkpBtlWindowFrame(x, y, D_0032435C, D_0032435E);
     TOMkpEasyMesFontLCenter(TOBtlGetChrName(p), x + D_0032435C / 2, y + D_00324364);
     TOBtlDrawParamPlate(p, x + D_0032436A, y + D_0032436C);
 }
 
-int func_00212338(BattleMenuWindow *window)
+int TOOpenBtlWinSummon(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C38);
     TOSeqStartScene(2, D_00570C40);
     return 1;
 }
 
-int func_00212370(BattleMenuWindow *work)
+int TOWaitBtlWinSummon(BattleMenuWindow *work)
 {
     _TOBtlGetStdPad(work);
     return 1;
 }
 
-int func_00212390(BattleMenuWindow *window)
+int TOCloseBtlWinSummon(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -948,7 +948,7 @@ s32 TODrawWaitBtlWinSummon(BattleMenuWindow *o)
 {
     s16 id;
 
-    func_00211E80(o);
+    TOBtlDrawCommandWindow(o);
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     id = o->items[o->cursor];
     if (id == 0x30FF) {
@@ -972,20 +972,20 @@ int func_002124F0(void)
     return 0;
 }
 
-int func_002124F8(BattleMenuWindow *window)
+int TOOpenBtlWinWeapon(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C38);
     TOSeqStartScene(2, D_00570C40);
     return 1;
 }
 
-int func_00212530(BattleMenuWindow *work)
+int TOWaitBtlWinWeapon(BattleMenuWindow *work)
 {
     _TOBtlGetStdPad(work);
     return 1;
 }
 
-int func_00212550(BattleMenuWindow *window)
+int TOCloseBtlWinWeapon(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -1002,7 +1002,7 @@ s32 TODrawWaitBtlWinWeapon(BattleMenuWindow *o)
 {
     s16 id;
 
-    func_00211E80(o);
+    TOBtlDrawCommandWindow(o);
     {
         s32 x = o->area[0] + (o->cursor % o->cols) * (o->colWidth + 0x10);
         s32 y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
@@ -1021,7 +1021,7 @@ int func_00212638(void)
     return 0;
 }
 
-int func_00212640(BattleMenuWindow *window)
+int TOOpenBtlWinPrepare(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C38);
     TOSeqStartScene(2, D_00570C40);
@@ -1034,7 +1034,7 @@ int TOWaitBtlWinPrepare(BattleMenuWindow *work)
     return 1;
 }
 
-int func_00212698(BattleMenuWindow *window)
+int TOCloseBtlWinPrepare(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -1045,13 +1045,13 @@ int func_002126B8(void)
     return 0;
 }
 
-int func_002126C0(BattleMenuWindow *o)
+int TODrawWaitBtlWinPrepare(BattleMenuWindow *o)
 {
     int i;
     int x;
     int y;
 
-    func_00211E80(o);
+    TOBtlDrawCommandWindow(o);
     for (i = 0; i < o->selectionIndex; i++) {
         if (o->selectedRows[i] >= o->top && o->selectedRows[i] < o->top + o->rows * o->cols) {
             if ((D_00307F2C & 1) && o->selectedRows[i] >= o->top && o->selectedRows[i] <= o->top + o->rows * o->cols) {
@@ -1098,7 +1098,7 @@ void TOInitGilInput(int n)
     D_00325670 = 0;
 }
 
-int func_00212938(BattleMenuWindow *window)
+int TOOpenBtlWinInputGil(BattleMenuWindow *window)
 {
     TOSeqStartScene(2, D_00570C38);
     TOSeqStartScene(2, D_00570C40);
@@ -1171,7 +1171,7 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *work)
     return 1;
 }
 
-int func_00212BD0(BattleMenuWindow *window)
+int TOCloseBtlWinInputGil(BattleMenuWindow *window)
 {
     TOSeqStopExecScene(2);
     return 1;
@@ -1231,7 +1231,7 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
     x = o->area[2];
     y0 = o->area[1];
     y = y0 + 4;
-    _func_001F37C8(o->label[0], o->area[0] - 20, y);
+    _TOMkpBaseMesFontPlain(o->label[0], o->area[0] - 20, y);
     if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
         int off = D_006902A0.h4 * 12 + 12;
         _func_001F0328(x - off, y, 12, 20, 0x80008080, 0x80008080);
@@ -1239,9 +1239,9 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
         int off = D_006902A0.h4 * 9 + 9;
         _func_001F0328(x - off, y, 9, 20, 0x80008080, 0x80008080);
     }
-    _func_001F35D0(9, D_006902A0.w10, x, y, 0);
+    _TOMkpValueFontLClutRightType(9, D_006902A0.w10, x, y, 0);
     y = y0 + 0x22;
-    _func_001F37C8(o->label[1], o->area[0] - 20, y);
-    _func_001F35D0(9, D_006902A0.w14, x, y, 0);
+    _TOMkpBaseMesFontPlain(o->label[1], o->area[0] - 20, y);
+    _TOMkpValueFontLClutRightType(9, D_006902A0.w14, x, y, 0);
     return 0;
 }

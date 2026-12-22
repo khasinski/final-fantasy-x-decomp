@@ -6,7 +6,7 @@
 #include "ffx/atel_actor_table.h"
 
 /* DEBT(FAKE): ee-gcc 2.9 schedules D_0057EB34=a before D_0057EB38=0 and lui v0,0x7000 before D_0057EB30=0 when D_0057EB30 is non-volatile. */
-s32 func_0010DE98(s32 a) {
+s32 Sg_MFIFOInitState(s32 a) {
     /* DEBT(REG): retain the D_0057EB30 base in a2 across the D_0057EB34 store. */
     register s32 hi2 __asm__("$6") = 0x580000;
     /* DEBT(REG): D_0057EB3C clear uses a separate base in a1. */
@@ -52,7 +52,7 @@ void Sg_MFIFOReset(void)
     *(volatile u32 *)0x10009010 = 0; /* volatile: DMA D1_MADR (VIF1) (HW MMIO) */
     *(volatile u32 *)0x10009020 = 0; /* volatile: DMA D1_QWC (VIF1) (HW MMIO) */
     *(volatile u32 *)0x10009000 = 0x1C5; /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
-    func_0010DE98(0x800000);
+    Sg_MFIFOInitState(0x800000);
 }
 
 s32 func_0010DFF8(s32 a)
@@ -160,7 +160,7 @@ void Sg_MFIFOSpadSync(void)
 }
 
 extern char D_00569628[];
-void func_00120108(char *fmt, ...);
+void DebugPrintf(char *fmt, ...);
 extern u16 D_0057EB2C;
 extern EffectVtx *D_0057EB28;
 extern EffectVtx D_0057EB10[3];
@@ -180,7 +180,7 @@ void Sg_MFIFOSync(void)
     if (cnt == 0) {
         *(volatile s32 *)0x10003C10 = 9; /* volatile: VIF1_FBRST (HW MMIO) */
         ((struct { s32 x; } *)0x10009000)->x &= ~0x100;
-        func_00120108(D_00569628, D_00307F2C);
+        DebugPrintf(D_00569628, D_00307F2C);
     }
     *(volatile s32 *)0x1000E000 &= ~0xC; /* volatile: DMA D_CTRL (HW MMIO) */
 }
@@ -233,7 +233,7 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
         if (prev[1] != sub->material) {
             prev[1] = sub->material;
             prev_mode = -1;
-            func_00113948(sub->material);
+            Ch_EffectPacketStoreMAT(sub->material);
         }
         if (prev[2] != sub->texture) {
             prev[2] = sub->texture;
@@ -247,7 +247,7 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
         }
         if (prev_mode != cur_mode) {
             prev_mode = cur_mode;
-            func_00113958(cur_mode);
+            Ch_EffectPacketStorePRG(cur_mode);
         }
         j = 0;
         if (sub->flags & 1) {

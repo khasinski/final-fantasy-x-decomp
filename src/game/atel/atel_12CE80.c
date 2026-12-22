@@ -11,7 +11,7 @@ void Native_00db_EventEffectRead(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     op->args.v0 = AtelPopStackInteger(a, ctx);
     AtelAllClearEffectFlag();
-    func_00138BF8(1);
+    AtelSetEffectState(1);
     AtelGetCurCtrlWork();
 }
 
@@ -19,7 +19,7 @@ s32 Native_00db_EventEffectRead_Poll(Actor *a, s32 *op, ScriptCtx *ctx)
 {
     s32 r = 0;
 
-    func_0014AD28(op[0]);
+    AtelEventEffectRead(op[0]);
     if (MsEventEffectGetStat() == 1) {
         AtelGetCurCtrlWork();
         r = 5;

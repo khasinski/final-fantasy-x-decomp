@@ -24,11 +24,11 @@ void rcbgSetClipMatrix(float a, float b, float c, float d, float e) {
     D_00313910[14] = e * -2.0f * d / (e - d);
 }
 
-void func_0019A7F8(void) {
+void rcbgSetClipMatrixFromScreen(void) {
     rcbgSetClipMatrix(512.0f / ms_screen[0].f10, 416.0f / ms_screen[0].f14, ms_screen[0].f1C, ms_screen[0].f08, ms_screen[0].f0C);
 }
 
-void func_0019A840(void) {
+void rcbgUpdateMatrix(void) {
     sceVu0MulMatrix(D_00313890, D_003142A0, D_00313850);
     sceVu0MulMatrix(D_00313950, D_00313910, D_00313890);
     sceVu0MulMatrix(D_003138D0, D_00314260, D_00313890);
@@ -214,7 +214,7 @@ void *rcbgFPm097New(void) {
 
 void func_0019ACF8(void *p) {
     rcbgFPm097Proc010(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcbgFPm097Init(R2Vt2 *o) {
@@ -442,7 +442,7 @@ void *rcbgFPm173New(void) {
 
 void func_0019B3F8(void *p) {
     func_0019B4F0(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcbgFPmRestart(int id, Chr *chr, int bone)
@@ -570,7 +570,7 @@ void rcbgFPm173Start(void *p, s32 arg1, s32 arg2, s32 arg3) {
     arg0->done = 0;
 }
 
-void func_0019B878(void *p) {
+void rcbgFPm173End(void *p) {
     V2Obj7C *o = p;
 
     o->done = 1;
@@ -585,7 +585,7 @@ void *rcbgFPm565New(void) {
 
 void func_0019B8C8(void *p) {
     rcbgFPm565Proc010(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcbgFPm565Init(R2Vt2 *o) {

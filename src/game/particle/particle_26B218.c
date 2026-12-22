@@ -17,7 +17,7 @@ typedef struct P26B218Key {
     s16 grp;
 } P26B218Key;
 
-void func_0026B218(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
+void pppPointGroupPickWorld(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
 {
     T6_LtGrp *grp;
     T6_LtPt *pt;
@@ -41,13 +41,13 @@ void func_0026B218(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
     }
 }
 
-void func_0026B318(ScriptWork *base, T6_PrEnt *ctx) {
+void pppPointSpawnWorldInit(ScriptWork *base, T6_PrEnt *ctx) {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
 
     w->delay = w->index = 0;
 }
 
-void func_0026B338(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
+void pppPointSpawnWorldOne(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
 {
     T6_PrCls *e;
     ScriptWork *m;
@@ -77,7 +77,7 @@ void func_0026B338(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
     }
 }
 
-void func_0026B430(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
+void pppPointSpawnWorldStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
 {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
     T6_LtGrp *grp;
@@ -105,13 +105,13 @@ void func_0026B430(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                     w->index = 0;
                 }
                 pt = pts[grp->idx[w->index++]];
-                func_0026B338(base, ev, &pt);
+                pppPointSpawnWorldOne(base, ev, &pt);
             }
             break;
         case 1:
             while (i-- != 0) {
                 pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
-                func_0026B338(base, ev, &pt);
+                pppPointSpawnWorldOne(base, ev, &pt);
             }
             break;
         }
@@ -126,13 +126,13 @@ void func_0026B648(void) {
 void func_0026B650(void) {
 }
 
-void func_0026B658(ScriptWork *base, T6_PrEnt *ctx) {
+void pppPointSpawnLocalInit(ScriptWork *base, T6_PrEnt *ctx) {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
 
     w->delay = w->index = 0;
 }
 
-void func_0026B678(ScriptWork *base, EvPointSpawn *ev, const T6_LtPt *point)
+void pppPointSpawnLocalOne(ScriptWork *base, EvPointSpawn *ev, const T6_LtPt *point)
 {
     ScriptWork *child;
     T6_PrCls *entry;
@@ -156,7 +156,7 @@ void func_0026B678(ScriptWork *base, EvPointSpawn *ev, const T6_LtPt *point)
     }
 }
 
-void func_0026B730(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
+void pppPointSpawnLocalStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
 {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
     T6_LtGrp *grp;
@@ -184,13 +184,13 @@ void func_0026B730(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                     w->index = 0;
                 }
                 pt = pts[grp->idx[w->index++]];
-                func_0026B678(base, ev, &pt);
+                pppPointSpawnLocalOne(base, ev, &pt);
             }
             break;
         case 1:
             while (i-- != 0) {
                 pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
-                func_0026B678(base, ev, &pt);
+                pppPointSpawnLocalOne(base, ev, &pt);
             }
             break;
         }
@@ -199,13 +199,13 @@ void func_0026B730(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
     w->delay--;
 }
 
-void func_0026B948(ScriptWork *base, T6_PrEnt *ctx) {
+void pppPointSpawnIndexInit(ScriptWork *base, T6_PrEnt *ctx) {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
 
     w->delay = w->index = 0;
 }
 
-void func_0026B968(ScriptWork *base, EvPointSpawn *ev, u16 pointIndex)
+void pppPointSpawnIndexOne(ScriptWork *base, EvPointSpawn *ev, u16 pointIndex)
 {
     u16 *destination;
     T6_PrCls *e;
@@ -227,7 +227,7 @@ void func_0026B968(ScriptWork *base, EvPointSpawn *ev, u16 pointIndex)
     }
 }
 
-void func_0026B9F8(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
+void pppPointSpawnIndexStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
 {
     PointSpawnState *w = SLOT_WORK(PointSpawnState, base, ctx, 0);
     T6_LtGrp *grp;
@@ -248,13 +248,13 @@ void func_0026B9F8(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                 if (w->index >= grp->n) {
                     w->index = 0;
                 }
-                func_0026B968(base, ev, w->index++);
+                pppPointSpawnIndexOne(base, ev, w->index++);
             }
             break;
         case 1:
             while (i-- != 0) {
                 u16 r = (int)(particleKeyRandom() * (float)grp->n);
-                func_0026B968(base, ev, r);
+                pppPointSpawnIndexOne(base, ev, r);
             }
             break;
         }
@@ -275,7 +275,7 @@ typedef struct PointMorphWork {
     T6_LtPt *points;
 } PointMorphWork;
 
-void func_0026BB78(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
+void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
 {
     PointMorphWork *w = SLOT_WORK(PointMorphWork, base, ctx, 0);
     T6_LtPt *a;
@@ -326,7 +326,7 @@ void func_0026BD48(ScriptWork *base, T6_PrEnt *ctx)
     w->x = w->y = w->z = 0.0f;
 }
 
-void func_0026BD70(ScriptWork *base, T6_PrEnt *ctx)
+void pppPointMorphInit(ScriptWork *base, T6_PrEnt *ctx)
 {
     PointMorphWork *w = SLOT_WORK(PointMorphWork, base, ctx, 0);
 
@@ -334,7 +334,7 @@ void func_0026BD70(ScriptWork *base, T6_PrEnt *ctx)
     w->points = 0;
 }
 
-void func_0026BD98(ScriptWork *base, T6_PrEnt *ctx) {
+void pppPointMorphFree(ScriptWork *base, T6_PrEnt *ctx) {
     PointMorphWork *w = SLOT_WORK(PointMorphWork, base, ctx, 0);
 
     if (w->points != 0) {

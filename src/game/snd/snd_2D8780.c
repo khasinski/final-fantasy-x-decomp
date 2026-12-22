@@ -16,7 +16,7 @@ u8 SndGetSpuMemorySortSwitch(void)
     return D_0078BBA2;
 }
 
-int func_002D87A0(void)
+int SndSqsIopSoundSystemStatus(void)
 {
     return SqsIopSoundSystemStatus();
 }
@@ -65,7 +65,7 @@ int SndIopEioErrorStatus(void)
     return 0;
 }
 
-void func_002D88D8(void)
+void SndSqsAllVoiceTerminate(void)
 {
     SqsAllVoiceTerminate();
 }
@@ -95,7 +95,7 @@ void func_002D88E0(char *s)
 }
 
 /* DEBT(ORDER): independent byte clears retain the original instruction schedule. */
-void func_002D8978(void)
+void TkInitDeci2(void)
 {
     if (TkIsDebug()) {
         func_2064278(&D_00565F50, 0x10C, 0xEFFA, 0x45, 0x48);

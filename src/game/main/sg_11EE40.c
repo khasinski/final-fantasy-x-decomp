@@ -12,7 +12,7 @@
 extern GsStoreImage D_00580A90;
 extern GsStoreImage D_005809B0[2];
 
-void func_0011EE40(s32 v)
+void Sg_PcReadSetErrIgnore(s32 v)
 {
     D_00307FA0 = v;
 }
@@ -125,7 +125,7 @@ void Sg_PcWrite(int *data, int bytes, int index)
     }
 }
 
-void func_0011F248(s8 v)
+void Sg_CaptureSetMode(s8 v)
 {
     D_00307FDE = v;
 }
@@ -145,17 +145,17 @@ void Sg_CaptureSetGui(s8 v)
     D_00580B05 = v;
 }
 
-s8 func_0011F288(void)
+s8 Sg_CaptureGetGui(void)
 {
     return D_00580B05;
 }
 
-void func_0011F298(s8 v)
+void Sg_CaptureSetFilter(s8 v)
 {
     D_00307FDF = v;
 }
 
-s8 func_0011F2A8(void)
+s8 Sg_CaptureGetFilter(void)
 {
     return D_00307FDF;
 }
@@ -273,9 +273,9 @@ void Sg_CaptureToFile(char *name)
     sceClose(fd);
     func_002F0008(path, D_00569E30, name);
     func_202CF08(path, out);
-    func_0011D590(buf2, 6);
-    func_0011D590(buf1, 6);
-    func_0011D590(out, 6);
+    user_free(buf2, 6);
+    user_free(buf1, 6);
+    user_free(out, 6);
 }
 
 void Sg_CaptureToFileZ(char *name)
@@ -337,7 +337,7 @@ void Sg_CaptureToFileZ(char *name)
     sceClose(fd);
     func_002F0008(path, D_00569E30, name);
     func_202CF08(path, line);
-    func_0011D590(line, 6);
-    func_0011D590(buf2, 6);
-    func_0011D590(buf1, 6);
+    user_free(line, 6);
+    user_free(buf2, 6);
+    user_free(buf1, 6);
 }

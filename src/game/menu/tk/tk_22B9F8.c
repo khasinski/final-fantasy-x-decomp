@@ -8,14 +8,14 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void func_00226800(int id, int x, int y, int a);
-void func_002269B0(int id, int x, int y, int a);
+void TkMenuDrawMenuAbility(int id, int x, int y, int a);
+void TkMn2DrawMenuWeapon(int id, int x, int y, int a);
 void func_002274A0(int a, int b, int c, int d);
 extern s32 D_00693B30[];
 extern s32 D_00693B50[];
 extern s32 D_00693AA4;
 
-void func_0022B9F8(void)
+void TkMenuEquipLoadLayout(void)
 {
     TkMn2SeqGetRect(D_00571860, D_00693AC8);
     TkMn2SeqGetPos(D_00571870, D_00693AD0);
@@ -27,7 +27,7 @@ void func_0022B9F8(void)
 void MenuWeapon_BuildKindList(int a, int b)
 {
     TkMn2BuildItemList_thunk(0x14);
-    D_00693AB0 = func_00224998();
+    D_00693AB0 = TkMn2GetListMax();
 }
 
 void MenuEquip_DrawWeaponAbilities(void)
@@ -53,7 +53,7 @@ void MenuEquip_DrawWeaponAbilities(void)
             int id = w->abilities[i];
 
             if (id != 0 && id != 0xFF) {
-                func_00226800(id, x, y, 0);
+                TkMenuDrawMenuAbility(id, x, y, 0);
             }
         }
     }
@@ -64,7 +64,7 @@ void TkMenuEquip_DrawCursor(void)
     s16 v[2];
 
     if (D_00693AA0 >= 0x1000) {
-        func_00228B90(v, D_00693AB4);
+        TkMn2GetStatusWeaponMesPos(v, D_00693AB4);
         func_002270F8(v[0], v[1], D_00693ABC);
     }
 }
@@ -84,7 +84,7 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
         func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
         if (e->h0 != 0) {
             MsGetSaveWeapon(e->h0, &buf);
-            func_002269B0(e->h0, x, y, 0);
+            TkMn2DrawMenuWeapon(e->h0, x, y, 0);
         }
     }
 }
@@ -119,7 +119,7 @@ void MenuWeapon_DrawList(Task *t)
     }
     TkMn2DrawScissorClear();
     MenuWeapon_DrawListCursor(t, D_00693AD0[0] + 0xC, D_00693AD0[1] + 1);
-    func_00225E88(D_00693AE8[0], D_00693AE8[1], D_00693AE8[2], D_00693AE8[3], t->firstRow, t->extent, (u16)t->itemCount);
+    TkMn2DrawVertBar(D_00693AE8[0], D_00693AE8[1], D_00693AE8[2], D_00693AE8[3], t->firstRow, t->extent, (u16)t->itemCount);
     func_00225B00();
 }
 
@@ -339,8 +339,8 @@ u8 *TkMenuMainHelp(int);
 void TkMenuSetHelpMessage(u8 *);
 int TkMenuGetPlayerListMax(void);
 int func_002429D0(void);
-void func_002429F0(void);
-void func_00242980(void);
+void TkMenuSetPrevPlayer(void);
+void TkMenuSetNextPlayer(void);
 void TkMenuSetHP(int, int);
 void TkMenuSetMP(int, int);
 Task *TOMenuGetYesNoWindow(void);
@@ -444,12 +444,12 @@ again:
         }
         if ((padRep & 4) && pad0 == 4) {
             SndSepPlaySimple(0x80000004);
-            func_002429F0();
+            TkMenuSetPrevPlayer();
             break;
         }
         if ((padRep & 8) && pad0 == 8) {
             SndSepPlaySimple(0x80000004);
-            func_00242980();
+            TkMenuSetNextPlayer();
             break;
         }
         break;
@@ -638,7 +638,7 @@ void MenuEquip_Draw(void)
     func_00225B00();
 }
 
-void func_0022CCE0(void) { func_0022B9F8(); }
+void TkMenuEquipInitScene(void) { TkMenuEquipLoadLayout(); }
 
 void MenuEquip_Open(Task *t)
 {
@@ -668,7 +668,7 @@ void MenuEquip_Open(Task *t)
     TkMn2SeqStartScene(D_005719C0);
 }
 
-void func_0022CE30(void)
+void TkMenuEquipStopScenes(void)
 {
     TkMn2SeqStopScene(D_005719B0);
     TkMn2SeqStopScene(D_005719B8);

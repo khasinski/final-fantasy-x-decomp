@@ -199,10 +199,10 @@ void StartThread(s32 tid, void *arg);     /* StartThread */
 void ChangeThreadPriority(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
 
 /* ---- event resource slots (c_298D80) ---- */
-void func_00120108(char *fmt, ...); /* debug print, also in t6.h */
+void DebugPrintf(char *fmt, ...); /* debug print, also in t6.h */
 void opu_et_unit_free_by_id(int id);
 int func_001730F0(void);
-int func_00298330(int id, int v);
+int op_et_eff_flags_or(int id, int v);
 extern int D_00373568[0x12];
 extern char D_005751B0[];
 extern char D_005751E0[];
@@ -213,7 +213,7 @@ extern char D_005752C8[];
 
 /* ---- matrix helpers (c_2D3F30) ---- */
 void Math_UnitMatrix(float (*m)[4]);  /* unit matrix */
-void func_002D4A68(float (*m)[4]);
+void Math_TransposeMatrix(float (*m)[4]);
 extern u16 D_00561F28[0x2000];      /* quarter sine table */
 
 /* ---- IOP module loader client (c_2FF640) ---- */

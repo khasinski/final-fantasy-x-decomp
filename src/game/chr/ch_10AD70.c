@@ -1,8 +1,8 @@
 /* tu_009 0x10ad70-0x10d0a0: low; ~Ch (config/tu_map.tsv) */
 #define Ch_SetFuka _hdr_Ch_SetFuka
-#define func_0010B358 _hdr_func_0010B358
+#define Ch_CalcScreenBounds _hdr_Ch_CalcScreenBounds
 #define Ch_CullByDistance _hdr_Ch_CullByDistance
-#define func_0010BE38 _hdr_func_0010BE38
+#define Ch_TextureUploadFixed _hdr_Ch_TextureUploadFixed
 #define Ch_CalcHeight _hdr_Ch_CalcHeight
 #define Ch_PacketSetTexture _hdr_Ch_PacketSetTexture
 #define Ch_PacketSetShadow _hdr_Ch_PacketSetShadow
@@ -23,9 +23,9 @@
 /* DEBT(TYPE): this caller reserves v0 for an unused result after setting the GS base. */
 s32 Sg_GsloadSetBase(ChrTextureUpload *t);
 #undef Ch_SetFuka
-#undef func_0010B358
+#undef Ch_CalcScreenBounds
 #undef Ch_CullByDistance
-#undef func_0010BE38
+#undef Ch_TextureUploadFixed
 #undef Ch_CalcHeight
 #undef Ch_PacketSetTexture
 #undef Ch_PacketSetShadow
@@ -128,7 +128,7 @@ typedef struct {
     u64 q8;
 } ShadowTagA;
 
-ShadowPkt *func_0010AF90(void *mat, ShadowPkt *pkt, float r, float alpha, float y)
+ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float alpha, float y)
 {
     float center[4];
     u8 pad10[0xA0];
@@ -215,7 +215,7 @@ ShadowPkt *func_0010AF90(void *mat, ShadowPkt *pkt, float r, float alpha, float 
 extern float D_0057EA10[4][4];
 double func_002EBC70(double, double);
 
-void *func_0010B230(Chr *chr, void *unused, void *pkt)
+void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
 {
     struct {
         u8 pad00[0x10];
@@ -237,7 +237,7 @@ void *func_0010B230(Chr *chr, void *unused, void *pkt)
     if (chr->h00 == 7 || chr->h00 == 0x6B) {
         radius = 3.9f;
     }
-    return func_0010AF90(matrix, pkt, radius, chr->tweens[CHR_TWEEN_ALPHA].cur, chr->f188);
+    return Ch_ShadowBuildCirclePacket(matrix, pkt, radius, chr->tweens[CHR_TWEEN_ALPHA].cur, chr->f188);
 }
 
 void Ch_SetDrawIcon(s32 v)
@@ -245,7 +245,7 @@ void Ch_SetDrawIcon(s32 v)
     D_0057EABC = v & 0x1;
 }
 
-s8 func_0010B328(void)
+s8 Ch_GetDrawIcon(void)
 {
     return D_0057EABC;
 }
@@ -255,7 +255,7 @@ void Ch_SetDrawIcon2(s32 v)
     D_0057EABD = v & 0x1;
 }
 
-s8 func_0010B348(void)
+s8 Ch_GetDrawIcon2(void)
 {
     return D_0057EABD;
 }
@@ -265,7 +265,7 @@ struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 extern void sceVu0RotTransPers(void *, void *, void *, int);
 
-s32 func_0010B358(Chr *chr, void *m)
+s32 Ch_CalcScreenBounds(Chr *chr, void *m)
 {
     s32 pts[6][4];
     s32 tmp[4];
@@ -330,7 +330,7 @@ s32 func_0010B358(Chr *chr, void *m)
     return (min_z > 0x8000000U) ? 2 : 0;
 }
 
-s32 func_0010B358(Chr *chr, void *m);
+s32 Ch_CalcScreenBounds(Chr *chr, void *m);
 void sceVu0RotTransPers(void *out, void *m, void *v, s32 w);
 
 s32 Ch_CullByDistance(Chr *chr)
@@ -355,7 +355,7 @@ s32 Ch_CullByDistance(Chr *chr)
     if (chr->b18C != 0) {
         return 1;
     }
-    r = func_0010B358(chr, D_0057EA10);
+    r = Ch_CalcScreenBounds(chr, D_0057EA10);
     sceVu0RotTransPers(out, D_0057EA10, &chr->v6A0, 0);
     chr->w6E0 = out[2];
     if (FLAGS_BIT(chr, 11)) {
@@ -447,7 +447,7 @@ s32 Ch_GetNbModel(Chr *chr)
     return 0;
 }
 
-u16 func_0010B948(Chr *chr)
+u16 Ch_GetNbElem(Chr *chr)
 {
     return chr->hdr->h0A;
 }
@@ -466,7 +466,7 @@ void func_0010B968(s32 v)
 R0Pkt *func_0010B978(int unused, R0Pkt *p)
 {
     p->w0 = 0x30000008;
-    p->w4 = (u32)func_0010EBB0(); /* DEBT(TYPE): getter returns s32 * */
+    p->w4 = (u32)Ch_EffectPacketGetBuffer(); /* DEBT(TYPE): getter returns s32 * */
     p->q8 = 0;
     return p + 1;
 }
@@ -534,11 +534,11 @@ extern s32 D_0057EAD8;
 extern s32 D_0057EADC;
 extern s32 D_0057EAE0;
 extern s32 D_0057EAE4;
-Pkt16 *func_0010F0A8(Pkt16 *pkt);
-Pkt16 *func_00116E50(Pkt16 *pkt, ChrTextureUpload *t);
-Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt);
+Pkt16 *Ch_PacketAppendFlush(Pkt16 *pkt);
+Pkt16 *Ch_TextureUploadPktWrite(Pkt16 *pkt, ChrTextureUpload *t);
+Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt);
 
-Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt)
+Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
 {
     ChrTextureUpload *t;
     s32 i;
@@ -568,7 +568,7 @@ Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt)
                 }
                 if (Chr_RangeClass(prev_start, prev_end, D_0057EAD4, D_0057EAD4 + size) != 0) {
                     if (need_flush != 0) {
-                        pkt = func_0010F0A8(pkt);
+                        pkt = Ch_PacketAppendFlush(pkt);
                         need_flush = 0;
                     }
                 }
@@ -588,7 +588,7 @@ Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt)
                     D_0057EAD4 = cur;
                     Sg_GsloadSetBase(tp);
                 }
-                pkt = func_00116E50(pkt, t);
+                pkt = Ch_TextureUploadPktWrite(pkt, t);
                 {
                     TexDataHdr *h = (TexDataHdr *)(t->data - 0x8000);
                     h->vif1 = (u16)h->vif1 | 0x51000000;
@@ -617,7 +617,7 @@ Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt)
                 }
                 if (Chr_RangeClass(prev_start, prev_end, D_0057EAC0, D_0057EAC0 + size) != 0) {
                     if (need_flush != 0) {
-                        pkt = func_0010F0A8(pkt);
+                        pkt = Ch_PacketAppendFlush(pkt);
                         need_flush = 0;
                     }
                 }
@@ -649,7 +649,7 @@ Pkt16 *func_0010BA90(Chr *chr, Pkt16 *pkt)
                     Sg_GsloadSetBase(t);
                 }
                 if (t->data != 0) {
-                    pkt = func_00116E50(pkt, t);
+                    pkt = Ch_TextureUploadPktWrite(pkt, t);
                     {
                         TexDataHdr *h = (TexDataHdr *)(t->data - 0x8000);
                         h->vif1 = (u16)h->vif1 | 0x51000000;
@@ -676,7 +676,7 @@ s8 func_0010BE28(void)
     return D_0057EAE9;
 }
 
-Pkt16 *func_0010BE38(Chr *chr, Pkt16 *pkt)
+Pkt16 *Ch_TextureUploadFixed(Chr *chr, Pkt16 *pkt)
 {
     ChrTextureUpload *t;
     s32 i;
@@ -739,12 +739,12 @@ void Ch_DrawSetCull(Chr *chr, s32 v)
     FLAGS_SET(chr, 19, v);
 }
 
-void func_0010C078(s8 v)
+void Ch_SetEnableClothSystem(s8 v)
 {
     EnableClothSystem = v;
 }
 
-s8 func_0010C088(void)
+s8 Ch_GetEnableClothSystem(void)
 {
     return EnableClothSystem;
 }
@@ -898,7 +898,7 @@ void sceVu0DropShadowMatrix(float *out, float *p, float x, float y, float z, int
 struct QwPkt;
 struct QwPkt *Ch_CreateVu1Packet(ChrEnt *arg);
 
-void func_0010C278(Chr *chr)
+void Ch_DrawSetPacketParams(Chr *chr)
 {
     float mat0[4][4];
     float mat40[4][4];
@@ -955,12 +955,12 @@ void func_0010C278(Chr *chr)
         }
     }
     Sg_LightSetChr(chr);
-    camMat = func_00106450();
+    camMat = Sg_LightGetNormalMatrixPtr();
     Ch_DrawCalcShade(chr, &shadeX, &shadeY, &shadeZ);
     Ch_EffectSetColor(shadeX, shadeY, shadeZ);
     Ch_PacketSetName(chr->hdr->w18);
     Sg_CalcViewClipMatrix(mat180, ((u64)chr->flags.raw >> 35) & 1);
-    sceVu0MulMatrix(mat140, mat180, func_00106420());
+    sceVu0MulMatrix(mat140, mat180, Ch_SysGetScreenMatrixPtr());
     if (mode == 2 || mode == 3) {
         if (mode == 2) {
             float z = 0.0f;
@@ -1059,7 +1059,7 @@ typedef union {
 
 s32 Ch_IsShadowHidden(Chr *chr);
 
-void func_0010C798(s32 use_spad)
+void Ch_DrawShadow(s32 use_spad)
 {
     DmaQword *base;
     DmaQword *pkt;
@@ -1100,7 +1100,7 @@ void func_0010C798(s32 use_spad)
                     continue;
                 }
                 if (mode == 1) {
-                    pkt = (DmaQword *)func_0010B230(p, p->matrix120, pkt);
+                    pkt = (DmaQword *)Ch_DrawSingleShadow(p, p->matrix120, pkt);
                 }
             }
         }
@@ -1152,7 +1152,7 @@ s32 Sg_ClothStep(Chr *chr);
 void Ch_PLightCalc(Chr *chr);
 s32 Ch_SetFuka(s32 i, s32 v);
 s32 Ch_DrawReserveCalcNorm(void);
-void *func_0010F060(void *p);
+void *Ch_DrawBuildSetupPacket(void *p);
 void *Ch_TextureSendSpecular(void *p);
 void func_002EF340(void *base, s32 nmemb, s32 size, s32 (*compar)(Chr **, Chr **));
 
@@ -1168,7 +1168,7 @@ void Ch_DrawMain(void)
 
     timer = 0;
     count = 0;
-    sceVu0MulMatrix(D_0057EA10, func_00106430(), func_00106420());
+    sceVu0MulMatrix(D_0057EA10, Ch_SysGetCameraMatrixPtr(), Ch_SysGetScreenMatrixPtr());
     D_0057EAE9 = 0;
 
     for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
@@ -1280,7 +1280,7 @@ void Ch_DrawMain(void)
     Ch_DrawReserveCalcNorm();
     *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
     timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    pkt = func_0010F060(Sg_GetSpadPtr());
+    pkt = Ch_DrawBuildSetupPacket(Sg_GetSpadPtr());
     if (sum != 0 || D_003036A6 != 0) {
         pkt = Ch_TextureSendSpecular(pkt);
     }
@@ -1298,17 +1298,17 @@ void Ch_DrawMain(void)
 
     for (; p != 0; p = p->drawNext) {
         pkt = func_0010B978((s32)p, Sg_GetSpadPtr());
-        pkt = func_0010BA90(p, (Pkt16 *)pkt);
+        pkt = Ch_TextureUploadDynamic(p, (Pkt16 *)pkt);
         if ((s32)((u64)p->flags.raw >> 39) & 1) {
-            pkt = func_0010BE38(p, (Pkt16 *)pkt);
+            pkt = Ch_TextureUploadFixed(p, (Pkt16 *)pkt);
         }
         pkt = SendSpadToMFIFO(pkt);
         func_0010F9E0(0);
-        ((void (*)(Chr *, void *))func_0010C278)(p, pkt);
+        ((void (*)(Chr *, void *))Ch_DrawSetPacketParams)(p, pkt);
     }
 
     if (func_0010EB38() == 0) {
-        func_0010C798(1);
+        Ch_DrawShadow(1);
     }
 
 end:

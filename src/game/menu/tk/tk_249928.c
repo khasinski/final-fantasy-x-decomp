@@ -34,7 +34,7 @@ void MenuMain_DrawOptionRow(int a, int b, int c, int d, int e);
 
 u8 *TkMenuGetCommandHelp(int id) {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
 
     pos += t->action.help.parts[sel].offset;
@@ -47,11 +47,11 @@ void func_00249988(int a, int b, int c) {
 
 
     D_0069BCDC = p + 0x10;
-    D_0069BCDC = (u8 *)func_001FE170(p + 0x10, c, a, b);
+    D_0069BCDC = (u8 *)TOAddPktShapeXY(p + 0x10, c, a, b);
     tkFinishPacket(tag, D_0069BCDC);
 }
 
-int func_00249A08(void) {
+int TkMenuMainGetCmdSlide(void) {
     return D_0069BCF8;
 }
 
@@ -123,8 +123,8 @@ int TkMenuMainGetMaxOptions(void);
 extern int TkMenuMainSetIgnoreJoinFlag(int v); /* DEBT(TYPE): the void setter needs v0 reserved after calls in this unit. */
 int TkMenuGetPlayerListMax(void);
 void TkMenuSetCurrentPlayerPos(int a);
-void func_00242A90(void);
-void func_00242A40(void);
+void TkMenuSetPrevPlayer2(void);
+void TkMenuSetNextPlayer2(void);
 int MsGetSavePlyJoin(int chr);
 void TkMsSetSaveParamAll(void);
 void TkMenuExchangePlayerPos(int a, int b);
@@ -249,10 +249,10 @@ again:
         } else if (TkMenuGetPlayerListMax2() >= 2) {
             if (rep & 0x1000) {
                 SndSepPlaySimple(0x80000001);
-                func_00242A90();
+                TkMenuSetPrevPlayer2();
             } else if (rep & 0x4000) {
                 SndSepPlaySimple(0x80000001);
-                func_00242A40();
+                TkMenuSetNextPlayer2();
             } else {
                 break;
             }
@@ -450,7 +450,7 @@ int TkMenuGetMaxHP(int ply);
 int TkMenuGetMP(int ply);
 int TkMenuGetMaxMP(int ply);
 int func_00242468(int ply);
-int func_00242040(void);
+int TkMenuGetFrameCount(void);
 int TkMenuGetGil(void);
 void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2);
 int func_001BD360(void);
@@ -467,7 +467,7 @@ void TkMenuDrawMain(void)
     int i;
 
     max_ply = TkMenuGetPlayerListMax2();
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     base_x = D_00324204;
     plate_w = D_00324208;
@@ -490,10 +490,10 @@ void TkMenuDrawMain(void)
                           MenuPlayer_DamageClass2(ply));
             TOMkpShapeXY(0x21, dx + base_x + D_00324218, py + D_0032421A);
             func_002F0008(buf, D_005731F0, TkMenuGetHP(ply), TkMenuGetMaxHP(ply));
-            func_001F64F8(buf, dx + base_x + D_0032421C, py + D_0032421E, 0x25);
+            TOMkpFont3d80StringColour(buf, dx + base_x + D_0032421C, py + D_0032421E, 0x25);
             TOMkpShapeXY(0x22, dx + base_x + D_00324220, py + D_00324222);
             func_002F0008(buf, D_005731F8, TkMenuGetMP(ply), TkMenuGetMaxMP(ply));
-            func_001F64F8(buf, dx + base_x + D_00324224, py + D_00324226, 0x25);
+            TOMkpFont3d80StringColour(buf, dx + base_x + D_00324224, py + D_00324226, 0x25);
             TOMkpShapeXY(0x3D, dx + base_x + D_00324228, py + D_0032422A);
             {
                 int val = func_00242468(ply);
@@ -509,7 +509,7 @@ void TkMenuDrawMain(void)
                 if (D_0069BD00[1] < 0) {
                     func_001FE7F8(0, dx + base_x + D_00324214, py + D_00324216);
                 } else {
-                    if ((func_00242040() / 2) & 1) {
+                    if ((TkMenuGetFrameCount() / 2) & 1) {
                         func_001FE7F8(0, dx + base_x + D_00324214 - 10, py + D_00324216 - 2);
                     }
                     D_00324206 += 0;
@@ -521,9 +521,9 @@ void TkMenuDrawMain(void)
         }
     }
     TOSeqGetPoint(1, D_00573200, &x1.low, &y1.low);
-    func_001F63B8(TkMenuGetGil(), x1.word, y1.word, 0x25);
+    TOMkpValueFont3d80(TkMenuGetGil(), x1.word, y1.word, 0x25);
     {
-        u32 t = ((u32 (*)(void))func_002423B0)();
+        u32 t = ((u32 (*)(void))TkMenuGetTime)();
         TOSeqGetPoint(1, D_00573210, &x2.low, &y2.low);
         TOMenuDrawTimer(t, x2.word, y2.word, 0x25, (t & 1) ? 0x25 : 1);
     }
@@ -531,25 +531,25 @@ void TkMenuDrawMain(void)
     TOSeqGetPoint(1, D_00573230, &x2.low, &y2.low);
     TOMkpShapeXY(0xD5, x3.word, y3.word);
     TOMkpShapeXY(0xD6, x3.word + x2.word, y3.word + y2.word);
-    func_001FF1D8(0xD2, 0xD3, D_00324270, D_00324272, D_00324274, D_00324278, D_0032427C);
-    func_001FF1D8(0xD8, 0xD9, D_00324280, D_00324282, D_00324284, D_00324288, D_0032428C);
+    TOMkpShapePair(0xD2, 0xD3, D_00324270, D_00324272, D_00324274, D_00324278, D_0032427C);
+    TOMkpShapePair(0xD8, 0xD9, D_00324280, D_00324282, D_00324284, D_00324288, D_0032428C);
     TOMkpShapeXY(0x27, D_00324280 + D_00324290, D_00324282 + D_00324292);
     {
-        u8 *dic = AtelGetSaveDicName(func_001487D0(), func_001BD360());
+        u8 *dic = AtelGetSaveDicName(AtelGetPlaceId(), func_001BD360());
         TkMenuDraw1612Width(dic);
-        func_00207F50(dic, D_00324280 + D_00324294, D_00324282 + D_00324296);
+        TODrawPlainTextDefault(dic, D_00324280 + D_00324294, D_00324282 + D_00324296);
     }
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
 }
 
 void TkMenuOptionEnter(void)
 {
-    func_00241FA0(0);
+    TkMenuDrawShadeRatioDiff(0);
     func_00241FB0(0);
     TkMenuSetHelpMessage(TkMenuMainHelp(TkMenuMainGetOptionMenu(0)));
     D_0069BCE4 = 0;
-    func_00241F70(0);
+    TkMenuSetScreenX2Flag(0);
 }
 
 void TkMenuOptionOpen(void)
@@ -594,10 +594,10 @@ void TkMenuOptionLeave(void) {
         D_0069BCE0->closeRequested = 1;
         D_0069BCE0 = 0;
     }
-    func_00241F70(0);
+    TkMenuSetScreenX2Flag(0);
 }
 
-int func_0024ACF8(void) { return TkMenuGetPlayerFromIndex2(TkMenuGetCurrentPlayerPos()); }
+int TOMenuMainGetSelectChrNum(void) { return TkMenuGetPlayerFromIndex2(TkMenuGetCurrentPlayerPos()); }
 
 void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2)
 {
@@ -611,12 +611,12 @@ void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2)
     hrs = val / 3600;
     hrs = hrs < 1000 ? hrs : 999;
     func_002F0008(buf1, D_00573290, mins);
-    func_001F64F8(buf1, x, y, c1);
+    TOMkpFont3d80StringColour(buf1, x, y, c1);
     x -= 0xA;
-    func_001F64F8((char *)&buf2, x, y, c2);
+    TOMkpFont3d80StringColour((char *)&buf2, x, y, c2);
     x -= 0x1E;
     func_002F0008(buf1, D_00573298, hrs);
-    func_001F64F8(buf1, x, y, c1);
+    TOMkpFont3d80StringColour(buf1, x, y, c1);
 }
 
 int TkMenuMainGetOptionMenu(int i) {
@@ -635,7 +635,7 @@ int MenuMain_OptionY(int i) {
     return D_0069BD08[i].h6;
 }
 
-void func_0024AE90(Task *window)
+void MenuMain_UpdateCmdWindow(Task *window)
 {
     int i;
 
@@ -666,7 +666,7 @@ void func_0024AE90(Task *window)
 
 extern u8 D_00326D78[];
 extern s32 D_0069BCF0;
-int func_00138A98(void);
+int AtelGetEffectFlags(void);
 int TkMenuSummonEnableMask(void);
 Task *TkMenuMainAllocWindow(void);
 void TkMenuMainRegistWindow(Task *t);
@@ -677,7 +677,7 @@ extern s32 D_0032423C;
 extern s32 D_00324240;
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
 void func_001FF398(int x, int y, int w, int h, u32 c0, u32 c1);
-void func_001F3850(void *a, int b, int c, int d, int e);
+void TOMkpBaseMesFontAlpha(void *a, int b, int c, int d, int e);
 
 
 static inline int tk_lerp_4096(int a, int b, int t)
@@ -698,18 +698,18 @@ void MenuMain_DrawOptionRow(int idx, int x, int y_unused, int dy_unused, int rat
                   (D_00324240 & 0xFFFFFF) | (alpha << 24));
     id = TkMenuMainGetOptionMenu(idx);
     disabled = TkMenuMainGetOptionEnabled(idx) == 0;
-    func_001F3850(TkMenuMainMes(id), x + D_00324230 + 0xF, py + 2, disabled, alpha);
+    TOMkpBaseMesFontAlpha(TkMenuMainMes(id), x + D_00324230 + 0xF, py + 2, disabled, alpha);
     if (idx == D_0069BCE8 && ratio == 0x1000) {
         func_001FE7F8(0, x + D_00324230 + 0xF, py + 2);
     }
 }
 
-void func_0024B140(Task *window)
+void MenuMain_DrawCmdWindow(Task *window)
 {
     int i;
 
     if ((TkMenuMainGetMenuActiveMask() & 0x80800) == 0) {
-        func_00124F08();
+        TkVU1SyncPath();
         TOMenuOpenPktBuffTmp();
         if (D_0069BCF8 != 0) {
             for (i = 0; i < TkMenuMainGetMaxOptions(); i++) {
@@ -720,7 +720,7 @@ void func_0024B140(Task *window)
         }
         MenuMain_DrawOptionRow(D_0069BCE8, 0, 0, -0x14, D_0069BCF8);
         TOMenuDrawKickTmp();
-        func_00124F08();
+        TkVU1SyncPath();
     }
 }
 
@@ -788,7 +788,7 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
     case 1:
     default:
         count = 0;
-        story = func_0014AC00();
+        story = AtelGetScenarioFlag();
         mask = 0x11;
         if (story == 0 || story >= 0xD2) {
             mask |= 4;
@@ -802,7 +802,7 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
         }
         mask |= 0x302;
         if (story == 0 || story >= 0xD9) {
-            if ((func_00138A98() & 0x40) == 0 && TkMenuGetPlayerListMax2() >= 2) {
+            if ((AtelGetEffectFlags() & 0x40) == 0 && TkMenuGetPlayerListMax2() >= 2) {
                 mask |= 0x40;
             }
         }
@@ -852,8 +852,8 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
     }
     t = TkMenuMainAllocWindow();
     D_0069BCE0 = t;
-    t->update = func_0024AE90;
-    t->draw = func_0024B140;
+    t->update = MenuMain_UpdateCmdWindow;
+    t->draw = MenuMain_DrawCmdWindow;
     t->group = 2;
     t->layer = 7;
     t->onRegister = 0;
@@ -915,12 +915,12 @@ again:
 }
 
 void TkMenuDrawAbilityMap2(Task *o) {
-    func_00124F08();
+    TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     func_001F0328(0, 0, 0x1FF, 0x19F, 0x80000000, 0x80000000);
     TOMenuDrawKickTmp();
-    func_00124F08();
+    TkVU1SyncPath();
     TkMenuDrawKick();
     TkMenuDrawKick();
     if (o->control.check != 0) {
@@ -933,21 +933,21 @@ void TkMenuDrawAbilityMap2(Task *o) {
 
 void TOMenuEndScreenX2(Task *t) {
     t->control.step = 0;
-    func_00241F70(0);
+    TkMenuSetScreenX2Flag(0);
     D_00326438 = 1;
 }
 
-void func_0024B7B8(void) {
+void TkMenuAbmExit(void) {
     func_002653D8();
     D_00326438 = 0;
 }
 
 void func_0024B7E0(void) { eiAbmTerm(); }
 
-void func_0024B7E8(void) { func_0025AE38(); }
+void func_0024B7E8(void) { abmap_init_ppp(); }
 
 void TOMenuTermAbilityMap2(void) {
-    func_00241F70(0);
+    TkMenuSetScreenX2Flag(0);
     SndSepPlaySimple(0x80000001);
     TkMenuMainSleepMenu(0x13);
     TkMenuMainActiveMenu(1, 0);

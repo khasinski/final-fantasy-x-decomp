@@ -174,7 +174,7 @@ extern union {
     u_long128 quad;
 } D_006F2D40;
 
-/* Strip state shared by func_00281010 and its stages (0x40 bytes of scratch from op_spr_alloc) */
+/* Strip state shared by KeThBP_MkGifPk and its stages (0x40 bytes of scratch from op_spr_alloc) */
 typedef struct KeStrip {
     KeQw *pkt;      /* 0x00: packet write pointer */
     u8 *cur;        /* 0x04: current segment (0x30 bytes each) */
@@ -194,10 +194,10 @@ typedef struct KeStrip {
 /*
  * Draws one trail as a triangle strip.  The five stages below are GNU C nested functions: each is entered with the
  * static chain in $v0 (`daddu $v0, $sp, $zero` in front of every call) and reaches the strip state `st`, which lives
- * in the frame of func_00281010, through it.  They also share the VU0 registers set up here ($vf1-$vf4 camera matrix,
+ * in the frame of KeThBP_MkGifPk, through it.  They also share the VU0 registers set up here ($vf1-$vf4 camera matrix,
  * $vf5/$vf6 colours and $vf8/$vf9 their steps, $vf7/$vf10 scale and clip constants, $vf11-$vf13 the last three points).
  */
-int func_00281010(KeThDrawArg *a)
+int KeThBP_MkGifPk(KeThDrawArg *a)
 {
     KeStrip *st;
     KeStrip *s;
@@ -1342,7 +1342,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         if (nrm) {
             sceVu0Normalize(&dir, &dir);
         }
-        r = func_00282628();
+        r = KeVu0RndI();
         D_00373000[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
         sceVu0ApplyMatrix(&dir, m, &dir);
         sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
@@ -1414,7 +1414,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         if (nrm) {
             sceVu0Normalize(&dir, &dir);
         }
-        r = func_00282628();
+        r = KeVu0RndI();
         D_00373000[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
         sceVu0ApplyMatrix(&dir, m, &dir);
         if (i <= rem) {
@@ -1449,7 +1449,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             }
             v->f1c = f;
             if (ok && !(r & lim)) {
-                no = func_00282040(a->pool);
+                no = KeThResHd_BPAlloc(a->pool);
                 if (no) {
                     o->depth++;
                     msg.bp = no;
@@ -1511,7 +1511,7 @@ typedef struct KeTh4138Ev {
     u8 enable;
 } KeTh4138Ev;
 
-int func_00281010(KeThDrawArg *a);
+int KeThBP_MkGifPk(KeThDrawArg *a);
 
 typedef union {
     u32 w[4];
@@ -1571,7 +1571,7 @@ void KeThBP_Quit(KeThBP *o)
     }
 }
 
-KeThBP *func_00282040(Pool *pool) {
+KeThBP *KeThResHd_BPAlloc(Pool *pool) {
     KeThBP *node = pool->free;
 
     if (node == 0) {
@@ -1600,7 +1600,7 @@ void KeThResHd_Init(Pool *pool, u8 count, u8 size) {
     node->next = 0;
 }
 
-void func_002820C0(KeThBP **list, Pool *pool)
+void KeThCp_Reset(KeThBP **list, Pool *pool)
 {
     KeThBP *n = *list;
     KeThBP *cur;
@@ -1618,7 +1618,7 @@ void func_002820C0(KeThBP **list, Pool *pool)
 void KeThCp_AddBp(KeThCp *cp, Pool *pool, void *a2, void *a3)
 {
     KeThBPInitArg init;
-    KeThBP *o = func_00282040(pool);
+    KeThBP *o = KeThResHd_BPAlloc(pool);
     int flg;
 
     if (o == 0) {
@@ -1711,7 +1711,7 @@ void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u6
     d.pktPtr = cur + sizeof(KeStripDmaTag);
     while (o != 0) {
         d.bp = o;
-        if (func_00281010(&d) != 0) {
+        if (KeThBP_MkGifPk(&d) != 0) {
             prev = (KeDmaFields *)cur;
             cur = d.pktPtr;
             ((KeStripDmaTag *)prev)->quad = 0;
@@ -1737,7 +1737,7 @@ void func_00282478(Pair *p) {
     p->flag = 0;
 }
 
-int func_00282488(float *v, float *out)
+int KeAngleXY(float *v, float *out)
 {
     float x = v[0];
     float y = v[1];
@@ -1777,11 +1777,11 @@ int func_00282488(float *v, float *out)
 }
 
 /* NAME guess: LCG random step */
-void func_00282608(void) {
+void KeRandSeedStep(void) {
     D_00373050 = (D_00373050 * 0x80D + 7) & 0xFFFF;
 }
 
-int func_00282628(void) {
+int KeVu0RndI(void) {
     return (int)(particleKeyRandom() * 32768.0f);
 }
 
@@ -1814,7 +1814,7 @@ int KeVu0ItrsBallLine(BallLine *bl) {
     return 1;
 }
 
-float func_00282758(float x, float y) {
+float KeVu0LowClamp(float x, float y) {
     union {
         u_long128 q;
         float f[4];
@@ -1837,7 +1837,7 @@ float func_00282758(float x, float y) {
  * fill the jr delay slot with the last store, so every leaf ends in an explicit MIPS_NOP() that takes the slot. */
 #define KE_ASM_LUI(d, imm) __asm__ volatile("lui %0, " #imm : "=r"(d))
 
-void func_00282780(Vec4 *dst, const Vec4 *src)
+void KeVu0CopyVecXY(Vec4 *dst, const Vec4 *src)
 {
     /* the original stores $vf31, not the merged $vf1 */
     /* DEBT(ORDER): delay slot of jr $ra */
@@ -1901,7 +1901,7 @@ void KeVu0ScaleVecXY(Vec4 *dst, const Vec4 *src, float scale)
     MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */ \
 } while (0)
 
-void func_002827F0(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+void KeVu0AddVecXY(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
     KE_VEC_OP3("vadd.xy");
 }
@@ -1940,7 +1940,7 @@ void KeVu0SubVecXY(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
     VU0_CFC2_NI(flag, 16); \
     MIPS_ASM_ANDI(flag, 0xC0)
 
-void func_00282870(void *dst, const void *pos, const void *offset)
+void KeVu0PacAddVecXY(void *dst, const void *pos, const void *offset)
 {
     u64 flag;
 
@@ -1968,7 +1968,7 @@ void func_00282870(void *dst, const void *pos, const void *offset)
                      : "memory");
 }
 
-void func_002828E0(void *dst, const void *pos)
+void KeVu0PacVec(void *dst, const void *pos)
 {
     u64 flag;
 
@@ -1994,7 +1994,7 @@ void func_002828E0(void *dst, const void *pos)
                      : "memory");
 }
 
-void func_00282948(Vec4 *dst, const Vec4 *src)
+void KeVu0NormXY(Vec4 *dst, const Vec4 *src)
 {
     /* vsqrt Q, $vf31x */
     /* DEBT(ORDER): delay slot of jr $ra */
@@ -2014,7 +2014,7 @@ void func_00282948(Vec4 *dst, const Vec4 *src)
                      : "memory");
 }
 
-int func_00282978(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
+int KeVu0RTPersF(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
     int flag;
 
@@ -2059,7 +2059,7 @@ int func_00282978(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
     return flag;
 }
 
-void func_002829F8(Vec4 *dst, const Vec4 *src)
+void KeVu0PacPers(Vec4 *dst, const Vec4 *src)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
     __asm__ volatile("lqc2     $vf10, 0(%0)\n"
@@ -2076,7 +2076,7 @@ void func_002829F8(Vec4 *dst, const Vec4 *src)
                      : "memory");
 }
 
-float func_00282A20(int n, float x)
+float KePowInt(int n, float x)
 {
     float r = 1.0f;
     int i;
@@ -2149,7 +2149,7 @@ void KeVu0GetDist(Vec4 *a, Vec4 *b) {
     KeVu0VecLen(&d);
 }
 
-u16 func_00282B10(IdPool *pool) {
+u16 KeIdPoolAlloc(IdPool *pool) {
     u16 head;
 
     if (pool->head == 0xFFFF) {
@@ -2160,7 +2160,7 @@ u16 func_00282B10(IdPool *pool) {
     return head;
 }
 
-void func_00282B40(IdPool *pool, u16 *next, u16 count) {
+void KeIdPoolInit(IdPool *pool, u16 *next, u16 count) {
     u16 i;
 
     pool->next = next;
@@ -2983,7 +2983,7 @@ void pppKeThRes64x8Con(ScriptWork *base, T6_PrEnt *ctx) {
     KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 8, 64);
 }
 
-void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
+void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
 {
     u8 *flag = SLOT_WORK(u8, frame, ctx, 1);
     KeThBP *o;
@@ -3041,11 +3041,11 @@ void func_00284138(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
     }
 }
 
-void func_00284310(ScriptWork *base, T6_PrEnt *ctx) {
+void KeThBPTail_Con(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u8, base, ctx, 1) = 0;
 }
 
-void func_00284328(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
+void KeThAttr_Step(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
 {
     T6AttributeValues *values;
     T6AttributeOutput *output;
@@ -3106,7 +3106,7 @@ void func_00284328(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
     output->channels[15] = (u16) (output->channels[15] + values->channels[15]);
 }
 
-void func_00284600(ScriptWork *base, T6_PrEnt *ctx) {
+void KeThAttr_Con(ScriptWork *base, T6_PrEnt *ctx) {
     T6AttributeWork *w = SLOT_WORK(T6AttributeWork, base, ctx, 0);
 
     w->reset.valueBits[2] = 0;
@@ -3119,7 +3119,7 @@ void func_00284600(ScriptWork *base, T6_PrEnt *ctx) {
     w->reset.channelGroups[3] = 0;
 }
 
-void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt *ctx)
+void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt *ctx)
 {
     u8 mat[0x40];
     Vec4 v;
@@ -3138,7 +3138,7 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
     if (D_006A3BC4 != 0) {
         return;
     }
-    r = func_00282628();
+    r = KeVu0RndI();
     if (ev->burst.gate.randomMask == 0xFF) {
         return;
     }
@@ -3201,7 +3201,7 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
         sceVu0ApplyMatrix(&v, mat, &v);
         KeVu0SubVecXYZ(direction, &v, &base->position.vector);
         if (randomOrder != 0) {
-            idx = func_00282628() % positionGroup->n;
+            idx = KeVu0RndI() % positionGroup->n;
         } else {
             idx++;
             if (idx >= positionGroup->n) {
@@ -3212,7 +3212,7 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
     *nextPoint = idx;
 }
 
-void func_00284920(ScriptWork *base, T6_PrEnt *ctx) {
+void KeBornPtPaired_Con(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u16, base, ctx, 0) = 0;
 }
 
@@ -3248,18 +3248,18 @@ static inline void spawnPointDirection(ScriptWork *base, const ParticleDirection
     KeVu0CopyVecXYZ(dir, &v);
 }
 
-void func_00284938(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
+void KeBornPtDir_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     spawnPointDirection(base, &event->direction, point, out);
 }
 
-int func_00284A60(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
+int KeBornPtDir_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
     const ParticleDirectionKey *ev = &event->direction;
     if (D_006A3BC4 == 0) {
         if (ev->burst.gate.randomMask != 0xFF) {
-            if (!((func_00282628() >> 8) & ev->burst.gate.randomMask)) {
+            if (!((KeVu0RndI() >> 8) & ev->burst.gate.randomMask)) {
                 if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->direction.classIndex != SCRIPT_CLASS_NONE) {
-                    return func_0027F180(base, event, func_00284938, SLOT_WORK(u16, base, ctx, 0),
+                    return KeBornPtBurst(base, event, KeBornPtDir_Spawn, SLOT_WORK(u16, base, ctx, 0),
                                     ev->groupIndex, ev->burst.randomOrder, ev->burst.count);
                 }
             }
@@ -3267,11 +3267,11 @@ int func_00284A60(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *c
     }
 }
 
-void func_00284B20(ScriptWork *base, T6_PrEnt *ctx) {
+void KeBornPtDir_Con(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u16, base, ctx, 0) = 0;
 }
 
-void func_00284B38(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
+void KeBornPtOri_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     const ParticleOrientationKey *ev = &event->orientation;
     T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->position);
@@ -3303,13 +3303,13 @@ void func_00284B38(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     KeVu0CopyVecXYZ(dir, &v);
 }
 
-int func_00284C50(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
+int KeBornPtOri_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
     const ParticleOrientationKey *ev = &event->orientation;
     if (D_006A3BC4 == 0) {
         if (ev->burst.gate.randomMask != 0xFF) {
-            if (!((func_00282628() >> 8) & ev->burst.gate.randomMask)) {
+            if (!((KeVu0RndI() >> 8) & ev->burst.gate.randomMask)) {
                 if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->orientation.classIndex != SCRIPT_CLASS_NONE) {
-                    return func_0027F180(base, event, func_00284B38, SLOT_WORK(u16, base, ctx, 0),
+                    return KeBornPtBurst(base, event, KeBornPtOri_Spawn, SLOT_WORK(u16, base, ctx, 0),
                                     ev->groupIndex, ev->burst.randomOrder, ev->burst.count);
                 }
             }
@@ -3317,11 +3317,11 @@ int func_00284C50(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *c
     }
 }
 
-void func_00284D10(ScriptWork *base, T6_PrEnt *ctx) {
+void KeBornPtOri_Con(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u16, base, ctx, 0) = 0;
 }
 
-void func_00284D28(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
+void KeBornPtNrm_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     const ParticleNormalKey *ev = &event->normal;
     T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->position);
@@ -3357,7 +3357,7 @@ void func_00284D28(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     KeVu0CopyVecXYZ(dir, &v);
 }
 
-void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx)
+void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx)
 {
     const ParticleNormalKey *ev = &event->normal;
     Vec4 v;
@@ -3372,11 +3372,11 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
 
     if (D_006A3BC4 == 0) {
         if (ev->burst.gate.randomMask != 0xFF) {
-            if (!((func_00282628() >> 8) & ev->burst.gate.randomMask)) {
+            if (!((KeVu0RndI() >> 8) & ev->burst.gate.randomMask)) {
                 if (ev->position.classIndex == SCRIPT_CLASS_NONE || ev->direction.classIndex == SCRIPT_CLASS_NONE || ev->normal.classIndex == SCRIPT_CLASS_NONE) {
                     return;
                 }
-                if (func_0027F180(base, event, func_00284D28, SLOT_WORK(u16, base, ctx, 0),
+                if (KeBornPtBurst(base, event, KeBornPtNrm_Spawn, SLOT_WORK(u16, base, ctx, 0),
                                     ev->groupIndex, ev->burst.randomOrder, ev->burst.count) == 0) {
                     return;
                 }
@@ -3385,7 +3385,7 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
         if (D_006A3BC4 != 0) {
             return;
         }
-        r = func_00282628();
+        r = KeVu0RndI();
         if (ev->burst.gate.randomMask == 0xFF) {
             return;
         }
@@ -3444,7 +3444,7 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
             sceVu0ScaleVector(&v, &v, ev->scale);
             KeVu0CopyVecXYZ(dir, &v);
             if (mode != 0) {
-                idx = func_00282628() % ent->n;
+                idx = KeVu0RndI() % ent->n;
             } else {
                 idx++;
                 if (idx >= ent->n) {
@@ -3456,16 +3456,16 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
     }
 }
 
-void func_002851C0(ScriptWork *base, T6_PrEnt *ctx) {
+void KeBornPtNrm_Con(ScriptWork *base, T6_PrEnt *ctx) {
     *SLOT_WORK(u16, base, ctx, 0) = 0;
 }
 
-void func_002851D8(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
+void KeBornPtDirTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     spawnPointDirection(base, &event->direction, point, out);
 }
 
-void func_00285300(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
+void KeBornPtDirTimed_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
     const ParticleDirectionKey *ev = &event->direction;
     ParticleTimedPoints *w;
     int cnt;
@@ -3479,7 +3479,7 @@ void func_00285300(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
             } else {
                 w->remaining = cnt;
                 if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->direction.classIndex != SCRIPT_CLASS_NONE) {
-                    if (func_0027F180(base, event, func_002851D8, &w->nextPoint,
+                    if (KeBornPtBurst(base, event, KeBornPtDirTimed_Spawn, &w->nextPoint,
                                     ev->groupIndex, ev->burst.randomOrder, ev->burst.count)) {
                         w->remaining--;
                     }
@@ -3489,7 +3489,7 @@ void func_00285300(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
     }
 }
 
-void func_002853A0(ScriptWork *base, T6_PrEnt *ctx) {
+void KeBornPtDirTimed_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleTimedPoints *w = SLOT_WORK(ParticleTimedPoints, base, ctx, 0);
 
     w->nextPoint = 0;
@@ -3498,7 +3498,7 @@ void func_002853A0(ScriptWork *base, T6_PrEnt *ctx) {
 
 #include "particle_angle.h"
 
-int func_002853C0(const Vec4 *v, float *out)
+int KeBornPtAtan2(const Vec4 *v, float *out)
 {
     return particleDirectionAngle(v, out);
 }
@@ -3509,7 +3509,7 @@ double func_002EBF18(double a, double b);
 int func_002EC2A0(double a);
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-allocated $at. */
-void func_00285540(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
+void KeBornPtOriTimed_Spawn(ScriptWork *base, const ParticlePointEvent *event, const T6_LtPt *point, ScriptWork **out)
 {
     const ParticleOrientationKey *ev = &event->orientation;
     T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->position);
@@ -3542,7 +3542,7 @@ void func_00285540(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     vx = v.x;
     v.y = vx;
     v.x = -vy;
-    if (func_002853C0(&v, &ang) != 0) {
+    if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = func_002ED038(ang * 32768.0f);
         double d;
         __asm__ volatile(".set noat; lui $1, %%hi(D_005743F8); ld %0, %%lo(D_005743F8)($1); .set at" : "=r"(d));
@@ -3550,7 +3550,7 @@ void func_00285540(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     }
     v.x = KeVu0Sqrt(vy * vy + vx * vx);
     v.y = -v.z;
-    if (func_002853C0(&v, &ang) != 0) {
+    if (KeBornPtAtan2(&v, &ang) != 0) {
         double x = func_002ED038(ang * 32768.0f);
         double d;
         __asm__ volatile(".set noat; lui $1, %%hi(D_00574400); ld %0, %%lo(D_00574400)($1); .set at" : "=r"(d));

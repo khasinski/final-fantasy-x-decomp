@@ -37,7 +37,7 @@ int Native_4011_LightSetDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     r2 = AtelPopStackFloat(a, ctx);
     r3 = AtelPopStackFloat(a, ctx);
     r4 = AtelPopStackInteger(a, ctx);
-    func_001067B0(r4, r3, r2, r1);
+    Sg_LightSetDirXYZ(r4, r3, r2, r1);
     return 0;
 }
 
@@ -159,12 +159,12 @@ int Native_401e_SgTest(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_401f_CacheClear(void) {
-    func_00111AC0();
+    Sg_CacheClear();
     return 0;
 }
 
 int Native_4020_CacheClearFast(void) {
-    func_00111AC8();
+    Sg_CacheClearFast();
     return 0;
 }
 

@@ -124,17 +124,17 @@ void MsEtEffectReadInit(void) {
     D_00662624 = 0;
 }
 
-void func_001CECA8(void) {
+void MsEtEffectReadTex(void) {
     int size;
     void *buf;
     GetCD()->f10(0xD);
     size = GetCD()->f14(6);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     buf = user_malloc(size, 5, D_0056E958, -1);
     GetCD()->readFile(6, buf, 0, 0);
     GetCD()->f8(0);
     ((void (*)(void *))func_002D0938)(buf); /* DEBT(TYPE): called with the buffer although defined without parameters */
-    func_0011D590(buf, 5);
+    user_free(buf, 5);
 }
 
 void MsEtEffectRead(void)
@@ -144,7 +144,7 @@ void MsEtEffectRead(void)
     {
         MsBattleError(D_0056E960);
     }
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_00662624 = user_malloc(0x50FF0, 5, D_0056E970, -1);
     GetCD()->readFile(7, D_00662624, 0, 0);
     GetCD()->f8(0);
@@ -165,7 +165,7 @@ void MsEtEffectStop(void) {
 void MsEtEffectFree(void) {
     if (D_00662624 != 0) {
         op_et_battle_effect_free();
-        func_0011D590(D_00662624, 5);
+        user_free(D_00662624, 5);
         D_00662624 = 0;
         D_0031737C = 0;
     }
@@ -225,7 +225,7 @@ u32 MsEtEffectEncount(int a, u32 v) {
     return r;
 }
 
-u32 func_001CF0C0(int id, int unused) {
+u32 MsEtCriticalEffect(int id, int unused) {
     BtlChr *c = MsGetChr(id);
     u32 r = MsGetEffID(c->sharedEffectSerial, 0xC, id);
     c->sharedEffectSerial++;
@@ -515,7 +515,7 @@ void MsMagicEffectSet(int a, BtlChr *c) {
     c->fAD1 = y;
 }
 
-s32 func_001CFA38(s32 id, s32 v) {
+s32 MsMagicEffectStart(s32 id, s32 v) {
     BtlChr *temp_2;
     BtlChr *var_20;
     s32 var_2;
@@ -596,15 +596,15 @@ s32 func_001CFA38(s32 id, s32 v) {
     return var_2;
 }
 
-int func_001CFBC8(int id) {
+int MsMagicEffectEnd(int id) {
     BtlChr *c;
     if (id == 0xFF) {
         return 0;
     }
     c = MsGetChr(id);
     if (c->fAAA == 8) {
-        func_001CFBC8(0x10);
-        func_001CFBC8(0x11);
+        MsMagicEffectEnd(0x10);
+        MsMagicEffectEnd(0x11);
     }
     if (c->prayerEffectId != 0) {
         op_et_prayeff_send_read_through(c->prayerEffectId);
@@ -689,14 +689,14 @@ int MsGetColorStatus(int id) {
     return f;
 }
 
-void func_001CFE80(int id, int b) {
+void MsEffectSendSignal(int id, int b) {
     void *p = MsGetChrHandle(id);
     if (p != 0) {
         op_et_bindeff_send_common_signal(p, b);
     }
 }
 
-int func_001CFEC0(int id) {
+int MsEffectSetGuard(int id) {
     if (MsBtlChrNumCheck(id) != 0) {
         int a = -1;
         int b;
@@ -776,7 +776,7 @@ int MsDeathEffectStart(int id, int kind) {
     return 0;
 }
 
-void func_001D0098(int a) {
+void MsDeathSEfadeAll(int a) {
     MsRegSEfade(0, 0x1C, a);
     MsRegSEfade(0, 0x1B, a);
 }

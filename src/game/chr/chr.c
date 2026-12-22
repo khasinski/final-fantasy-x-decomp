@@ -534,7 +534,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             r->tag = tag;
             r->identity.flagsWord |= 2;
             func_002F0008(buf0, D_00569238, buf1, name);
-            func_0011C348(0x80);
+            Sg_MemSetAlign(0x80);
             tex = Sg_PcRead(buf0);
             if (tex != 0) {
                 register s32 f __asm__("$3"); /* DEBT(REG): Load the flag word in v1 before assigning the texture pointer. */
@@ -558,7 +558,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
             }
             Sg_MemSetStr(p, buf0, -1);
             func_002F0008(buf0, D_00569238, buf1, name);
-            func_0011C348(0x80);
+            Sg_MemSetAlign(0x80);
             tex = Sg_PcRead(buf0);
             Sg_MemSetStr(tex, buf0, -1);
             Ch_TexDataMapping(tex);
@@ -622,7 +622,7 @@ ChrParam *Ch_BlkGetHandle(s32 id)
     }
 }
 
-u8 *func_00101B70(Chr *chr)
+u8 *Ch_GetBlkDirName(Chr *chr)
 {
     return chr->param->motionName;
 }
@@ -637,24 +637,24 @@ void Ch_BlkDispose(ChrParam *r)
             ChN_DisposeSystemMGRP(r->w0, 3);
             Cache_Unuse(1, r->w0);
             if (r->residentEffect != 0) {
-                func_0011D590(r->residentEffect, 6);
+                user_free(r->residentEffect, 6);
                 r->residentEffect = 0;
             }
         } else {
-            func_0011D590(r->hdr, 6);
-            func_0011D590(r->sub14, 6);
-            func_0011D590(r->p10C, 6);
-            func_0011D590(r->p108, 6);
+            user_free(r->hdr, 6);
+            user_free(r->sub14, 6);
+            user_free(r->p10C, 6);
+            user_free(r->p108, 6);
         }
         if ((r->identity.flagsWord & 3) == 3) {
-            func_0011D590(r->tbl6C, 6);
+            user_free(r->tbl6C, 6);
             if (r->identity.flagsWord & 4) {
-                func_0011D590(r->sub14, 6);
+                user_free(r->sub14, 6);
             }
         }
-        func_0011D590(r->work11C, 6);
-        func_0011D590(r->work68, 6);
-        func_0011D590(r->viewer.clip.samples, 6);
+        user_free(r->work11C, 6);
+        user_free(r->work68, 6);
+        user_free(r->viewer.clip.samples, 6);
         r->viewer.clip.samples = 0;
         r->w0 = -1;
     }
@@ -750,7 +750,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
     }
     slot = &blk->viewer;
     if (slot->clip.samples != 0) {
-        func_0011D590(slot->clip.samples, 6);
+        user_free(slot->clip.samples, 6);
         slot->clip.samples = 0;
     }
     slot->clip.samples = (s16 *)p;
@@ -805,7 +805,7 @@ void Ch_DisposeAll(void)
                 Ch_Dispose(p);
             }
         }
-        func_0011D590(D_00300664, 6);
+        user_free(D_00300664, 6);
         D_00300664 = 0;
         D_00300668 = 0;
     }
@@ -825,7 +825,7 @@ void Ch_Allocate_InitAll(int n)
     Ch_CalcNormalAutoInit();
 }
 
-Chr *func_00102220(Chr *pool)
+Chr *Ch_WorkSwap(Chr *pool)
 {
     pool[D_00300668] = pool[0];
     return &pool[D_00300668];
@@ -1114,7 +1114,7 @@ Chr *Ch_Allocate(s32 id)
     Ch_SetGravMode(chr, 1);
     Ch_SetShade(chr, 1.0f, 0);
     Ch_SetShadeCol(chr, 1.0f, 1.0f, 1.0f, 0);
-    func_00110530(chr, 1.0f, 1.0f, 1.0f);
+    Ch_SetShadeColEffect(chr, 1.0f, 1.0f, 1.0f);
     Ch_SetShadeID(chr, 1.0f, 0);
     Ch_SetTransparent(chr, 1.0f, 0);
     Ch_SetSpecularAlpha(chr, 1.0f, 0);
@@ -1269,18 +1269,18 @@ void Ch_Dispose(Chr *chr)
         hdr = chr->hdr;
         for (i = 0; i < hdr->h06; i++) {
             ChrEnt *entry = &chr->ents[i];
-            func_0011D590(entry->normals, 6);
-            func_0011D590(entry->positions, 6);
-            func_0011D590(entry->work0C, 6);
+            user_free(entry->normals, 6);
+            user_free(entry->positions, 6);
+            user_free(entry->work0C, 6);
         }
         if (chr->textureAnim != 0) {
             chr_texanim_del(chr->textureAnimSlot);
         }
-        func_0011D590(chr->slots, 6);
-        func_0011D590(chr->ents, 6);
-        func_0011D590(chr->p754, 6);
-        func_0011D590(chr->work6E8, 6);
-        func_0011D590(chr->p324, 6);
+        user_free(chr->slots, 6);
+        user_free(chr->ents, 6);
+        user_free(chr->p754, 6);
+        user_free(chr->work6E8, 6);
+        user_free(chr->p324, 6);
         Ch_MemMoveSetTrigger();
     }
 }
@@ -1436,7 +1436,7 @@ void func_00103788(int mode)
     func_0010C780(0);
     op_gs1_transfer();
     if (func_0010BE28()) {
-        func_002D0AD0();
+        op_gs1_transfer_flush();
     }
 }
 
@@ -1463,7 +1463,7 @@ void Ch_FunctionHistoryDump(void)
     }
 }
 
-void func_00103878(s32 *a0)
+void Ch_FunctionHistoryPush(s32 *a0)
 {
     s32 ra_save;
 
@@ -1484,7 +1484,7 @@ void *Sg_PacketGetPtr(void)
     return D_00303550;
 }
 
-s32 func_00103908(void)
+s32 Sg_PacketGetSize(void)
 {
     return 0x100000;
 }
@@ -1501,7 +1501,7 @@ void Sg_InitAll(void)
     Sg_InitFilter();
     Sg_DbInitAll();
     func_0011ECC8();
-    func_00112F08(1);
+    Ch_SysSetKeepSpeed(1);
     Ch_FunctionHistoryInit();
     Ch_TextureSpecInitAll();
     Ch_DrawSetShadowMode(0);
@@ -1511,7 +1511,7 @@ u16 *func_00139440(s32);
 void Cache_ClearCheck(void);
 s32 Cache_ToTop(s32, s32);
 void Ch_RegMotionToTop(void);
-void func_00111AA0(void);
+void Cache_SweepBGAll(void);
 void Ch_RegMotionUse(void);
 
 void Sg_EventjumpCacheChrs(void)
@@ -1526,7 +1526,7 @@ void Sg_EventjumpCacheChrs(void)
     }
     Ch_RegMotionToTop();
     Cache_DisposeCheck();
-    func_00111AA0();
+    Cache_SweepBGAll();
     Ch_RegMotionUse();
     for (i = list[0]; i != 0; i--) {
         Ch_DataRead(list[i]);
@@ -1557,7 +1557,7 @@ void Sg_EventjumpInit(s32 n)
     Sg_FilterReset();
     Sg_FlashReset();
     Sg_FocusReset();
-    func_00118F98();
+    Sg_AccInit();
     Sg_EnableDrawMap(1);
     Sg_EnableDrawChr(1);
     Sg_EnableDrawMenu(1);

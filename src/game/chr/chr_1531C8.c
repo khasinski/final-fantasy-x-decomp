@@ -23,7 +23,7 @@ int Native_506d_ChrSetRotX(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     while (rad < -3.141592f) {
         rad += 6.283184f;
     }
-    func_00108178(c, rad, v);
+    Ch_SetRotX(c, rad, v);
     return 0;
 }
 
@@ -205,7 +205,7 @@ int Native_507b_ChrNeckTargetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (c == 0) {
         return 0;
     }
-    func_0010A1F8(c, v);
+    Ch_NeckSetTargetPos(c, v);
     return 0;
 }
 
@@ -216,7 +216,7 @@ int Native_507c_ChrNeckTargetCam(Actor *a)
     if (!c) {
         return 0;
     }
-    func_0010A220(c);
+    Ch_NeckSetTargetCamera(c);
     return 0;
 }
 
@@ -279,7 +279,7 @@ int Native_507f_ChrSetModelAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r3 == 0) {
         return 0;
     }
-    func_00110C30(r3, r2, r1);
+    Ch_ModelSetAlpha(r3, r2, r1);
     return 0;
 }
 

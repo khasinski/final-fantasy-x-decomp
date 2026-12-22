@@ -111,7 +111,7 @@ int MsGetNextCTB(BtlChr *c, int a, int b, int d);
 extern char D_0056F710[];
 void MsMenuReadTextDone(CdReadRequest *req);
 
-void func_001B96E8(int id, int a, int b);
+void MsSetCommandUse(int id, int a, int b);
 void MsEffectEnd(BtlChr *c, int a, int b, int d);
 void MsEffectCameraCall(int arg, int b);
 extern u8 *D_003173D8;

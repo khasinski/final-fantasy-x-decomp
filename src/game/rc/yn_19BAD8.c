@@ -29,19 +29,19 @@ void Yn_PreBgSetData(void *a)
     }
 }
 
-void func_0019BB40(void) {
+void Yn_FieldProc(void) {
     if (g_pMainWork != 0) {
         func_001946E0();
     }
 }
 
-void func_0019BB60(void) {
+void Yn_DrawScene(void) {
     if (g_pMainWork != 0) {
         func_00194780();
     }
 }
 
-void func_0019BB80(void) {
+void Yn_SetChadist(void) {
     if (g_pMainWork != 0) {
         func_001947B0();
     }
@@ -58,7 +58,7 @@ void func_0019BBA0(int v)
     }
 }
 
-void func_0019BBD0(int a)
+void Yn_PreBgChangeStage(int a)
 {
     if (g_pMainWork != 0) {
         rcbgPreSetSceneNo(a);
@@ -94,7 +94,7 @@ int Yn_MapPartCount(void)
     return n;
 }
 
-void func_0019BC38(int idx)
+void Yn_PreBgLayerDispOn(int idx)
 {
     W3Voice *voice;
 
@@ -104,7 +104,7 @@ void func_0019BC38(int idx)
     }
 }
 
-void func_0019BCA8(int idx)
+void Yn_PreBgLayerDispOff(int idx)
 {
     W3Voice *voice;
 
@@ -425,7 +425,7 @@ void func_0019C630(int a, float f, int b, int c, int d)
     }
 }
 
-void func_0019C678(void)
+void Yn_SceneWaveC0Stop(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -482,7 +482,7 @@ void Yn_SceneSetDC(int a, float f, int b, float g)
     }
 }
 
-void func_0019C758(void)
+void Yn_SceneWaveDCStop(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -688,14 +688,14 @@ void func_0019CD08(void)
     }
 }
 
-void func_0019CD38(int a)
+void Yn_GuideMapProcEx(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
         rcbgGuideUpdateEx(g_pMainWork->sub, a);
     }
 }
 
-void func_0019CD68(void *a)
+void Yn_GuideMapSetData(void *a)
 {
     Yn_PreBgSetData(a);
 }
@@ -728,10 +728,10 @@ void Yn_GuideMapSetFlag3(int a)
     }
 }
 
-void func_0019CE30(int a)
+void Yn_GuideMapSetDispProg(int a)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
-        func_00197BD0(g_pMainWork->sub, a);
+        rcbgGuideSetDispProg(g_pMainWork->sub, a);
     }
 }
 
@@ -796,6 +796,6 @@ int Yn_GuideMapGetMapNo(void)
     return n;
 }
 
-void func_0019CFD8(void *a) {
+void Yn_FpSetData(void *a) {
     Yn_PreBgSetData(a);
 }

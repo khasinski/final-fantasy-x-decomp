@@ -26,7 +26,7 @@ void SndPlay(s32 a, s32 b, s32 c, s32 d) {
 }
 
 void func_002D70D0(int a, int b) {
-    func_00252988(a, b);
+    SqsSeStop(a, b);
 }
 
 void SndPlayClick(u32 a) {
@@ -256,7 +256,7 @@ void func_002D76B8(int a, int b, int c, int d)
 
 int func_002D76C0(void)
 {
-    return func_00252FA8();
+    return SqsStraightStreamingNextHalf();
 }
 
 void SndSetStraightStreamVolumeDirect(int a)
@@ -269,7 +269,7 @@ void func_002D76E8(int a, int b)
     SqsStraightStreamingVolumeTranslate(a, b);
 }
 
-void func_002D76F0(int a, int b)
+void SndStandbyBattleStream(int a, int b)
 {
     func_00253628(a, b);
 }
@@ -281,7 +281,7 @@ void SndStartBattleStream(int a, int b, int c)
     D_0078BA1C |= D_0078BB70.pend;
 }
 
-void func_002D7738(void *buffer, int size)
+void SndStandbyShoutStream(void *buffer, int size)
 {
     SqsShoutStreamingDataSend((int)buffer, size);
 }
@@ -289,7 +289,7 @@ void func_002D7738(void *buffer, int size)
 void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {
     u32 temp_2;
 
-    ((void (*)(s32, s32, s32))SqsShoutStreamingStart)(arg0, arg1, (func_0014AC20() != 0) ? arg2 : 0); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
+    ((void (*)(s32, s32, s32))SqsShoutStreamingStart)(arg0, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
     temp_2 = D_0078BB80.pend | 1;
     D_0078BB80.pend = temp_2;
     D_0078BA0C |= temp_2;
@@ -302,7 +302,7 @@ void SndStartStream(void) {
     D_0078BA08 |= 1;
     D_0078BA10 |= 1;
     D_0078BA14 = 0;
-    iVoiceStart(0x3F, (func_0014AC20() == 0) ? 0 : 0x7F);
+    iVoiceStart(0x3F, (TkCheckPlayVoice() == 0) ? 0 : 0x7F);
     temp_3 = D_0078BB70.pend | 1;
     temp_5 = D_0078BB90.pend | 1;
     D_0078BB90.pend = temp_5;
@@ -318,7 +318,7 @@ void SndStartStream2(s32 a, s32 b) {
     D_0078BA10 |= 1;
     D_0078BA08 = 1;
     D_0078BA14 = 0;
-    iVoiceStart(a, (func_0014AC20() != 0) ? b : 0);
+    iVoiceStart(a, (TkCheckPlayVoice() != 0) ? b : 0);
     temp_3 = D_0078BB70.pend | 1;
     temp_5 = D_0078BB90.pend | 1;
     D_0078BB90.pend = temp_5;
@@ -330,13 +330,13 @@ void SndStartStream2(s32 a, s32 b) {
 void SndStopStream(void)
 {
     TkSndSetStandbyVoice(0);
-    func_00252B78();
+    iVoiceStop();
 }
 
 void SndStopBattleStream(void)
 {
     TkSndSetStandbyVoice(0);
-    func_00252B78();
+    iVoiceStop();
 }
 
 int SndGetStreamState(void)
@@ -386,7 +386,7 @@ void SndSepVolumeFadeOut2(int handle, int a)
 
 void SndSepPanTranslate(int handle, int a, int b)
 {
-    func_00252A58(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
+    SqsSePanTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, b);
 }
 
 void SndSepStop(int handle)

@@ -90,7 +90,7 @@ void Sg_GsRGBAQ(int r, int g, int b, int a)
     D_00580920 = i + 1;
 }
 
-void func_0011D9E0(int r, int g, int b, int a, int q)
+void Sg_GsRGBAQZ(int r, int g, int b, int a, int q)
 {
     s32 i = D_00580920;
     D_00580928[i].cmd.q.raw = SCE_GS_SET_RGBAQ(r, g, b, a, q);
@@ -234,7 +234,7 @@ void Sg_GsXYOFFSET(int x, int y)
     D_00580920 = i + 1;
 }
 
-void func_0011DEB0(int x, int y, int w)
+void Sg_GsXYOFFSET2H(int x, int y, int w)
 {
     s32 i = D_00580920;
 
@@ -314,7 +314,7 @@ void Sg_GsXYZF2(int x, int y)
     D_00580920 = i + 1;
 }
 
-void func_0011E180(int x, int y, int z)
+void Sg_GsXYZF2_XYZ(int x, int y, int z)
 {
     s32 ox = (0x1000 - D_00307F40) / 2;
     s32 oy = (0x1000 - D_00307F44) / 2;

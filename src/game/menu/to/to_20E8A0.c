@@ -35,7 +35,7 @@ void TODapsString(char *s)
     }
 }
 
-void func_0020EA18(int a)
+void TODapsInteger(int a)
 {
     char buf[0x20];
 
@@ -98,7 +98,7 @@ void TODapsMakePkt(void)
                 } else {
                     ch = *p;
                 }
-                func_001F60B0(&ch, x, y);
+                TOMkpFontM_ASCII(&ch, x, y);
                 x += 12;
             }
             col++;
@@ -108,7 +108,7 @@ void TODapsMakePkt(void)
     }
 }
 
-void func_0020EC88(void)
+void TODapsDraw(void)
 {
     TODapsInit();
 }

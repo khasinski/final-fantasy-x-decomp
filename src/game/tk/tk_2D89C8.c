@@ -5,12 +5,12 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/sif_rpc.h"
 
-void func_002D89C8(int v)
+void TkMcSetDebugLock(int v)
 {
     D_0078BC0C = v;
 }
 
-int func_002D89D8(void)
+int TkMcGetDebugLock(void)
 {
     return D_0078BC0C;
 }
@@ -51,21 +51,21 @@ int TkMcSync(int mode, int a, int b)
     return r;
 }
 
-int func_002D8AC8(int mode, int a, int b)
+int MenuSave_McSync(int mode, int a, int b)
 {
     int r;
 
     if (mode == 0) {
         do {
             r = TkMcSync(1, a, b);
-            func_002D1D68(1000000);
+            TkBusyWait(1000000);
         } while (r == 0);
         return r;
     }
     return TkMcSync(mode, a, b);
 }
 
-int func_002D8B40(const char *name, McTblGetDir *info, u32 flags)
+int TkMcSetFileInfo(const char *name, McTblGetDir *info, u32 flags)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -74,7 +74,7 @@ int func_002D8B40(const char *name, McTblGetDir *info, u32 flags)
     return sceMcSetFileInfo(D_0078BC04, 0, name, info, flags);
 }
 
-int func_002D8BB8(int a, int b, int c)
+int TkMcSeek(int a, int b, int c)
 {
     if (TkGetTGS() != 0) {
         return 0;
@@ -91,7 +91,7 @@ int TkMcRename(const char *path, const char *newName)
     return sceMcRename(D_0078BC04, 0, path, newName);
 }
 
-int func_002D8C78(int fd, void *buffer, int size)
+int MenuSave_McWrite(int fd, void *buffer, int size)
 {
     if (TkGetTGS() != 0) {
         return 0;
@@ -99,7 +99,7 @@ int func_002D8C78(int fd, void *buffer, int size)
     return sceMcWrite(fd, buffer, size);
 }
 
-int func_002D8CD0(int fd, void *buffer, int size)
+int TkMcRead(int fd, void *buffer, int size)
 {
     if (TkGetTGS() != 0) {
         return 0;
@@ -116,7 +116,7 @@ int TkMcOpen(const char *path, int flags)
     return sceMcOpen(D_0078BC04, 0, path, flags);
 }
 
-int func_002D8D90(const char *path)
+int TkMcMkdir(const char *path)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -125,7 +125,7 @@ int func_002D8D90(const char *path)
     return sceMcMkdir(D_0078BC04, 0, path);
 }
 
-int func_002D8DE8(const char *path)
+int TkMcGetEntSpace(const char *path)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -152,7 +152,7 @@ int TkMcFormat(void)
     return sceMcFormat(D_0078BC04, 0);
 }
 
-int func_002D8F10(int a)
+int TkMcFlush(int a)
 {
     if (TkGetTGS() != 0) {
         return 0;
@@ -160,7 +160,7 @@ int func_002D8F10(int a)
     return sceMcFlush(a);
 }
 
-int func_002D8F48(const char *path)
+int TkMcDelete(const char *path)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -169,7 +169,7 @@ int func_002D8F48(const char *path)
     return sceMcDelete(D_0078BC04, 0, path);
 }
 
-int func_002D8FA0(int a)
+int TkMcClose(int a)
 {
     if (TkGetTGS() != 0) {
         return 0;
@@ -177,7 +177,7 @@ int func_002D8FA0(int a)
     return sceMcClose(a);
 }
 
-int func_002D8FD8(const char *path)
+int TkMcChdir(const char *path)
 {
     D_0078BC08 = D_0078BC04;
     if (TkGetTGS() != 0) {
@@ -191,7 +191,7 @@ void TkMcSetExecPort(int v)
     D_0078BC04 = v;
 }
 
-int func_002D9040(void)
+int TkMcGetExecPort(void)
 {
     return D_0078BC04;
 }
@@ -220,7 +220,7 @@ void TkMcResetPorts(void)
 {
     TkMcSetExecPort(0);
     D_0078BC00 = 0;
-    func_002D89C8(0);
+    TkMcSetDebugLock(0);
 }
 
 void TkInitMc(void)

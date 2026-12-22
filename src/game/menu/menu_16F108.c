@@ -55,11 +55,11 @@ void *KernelSlotItemName_a6(int i) {
     return Kernel_GetItemName(D_0030E0C0[i].hA4[1]);
 }
 
-u8 func_0016F328(int i) {
+u8 KernelGetSlotByte168(int i) {
     return D_0030E0C0[i].bA8[0];
 }
 
-u8 func_0016F348(int i) {
+u8 KernelGetSlotByte169(int i) {
     return D_0030E0C0[i].bA8[1];
 }
 
@@ -74,11 +74,11 @@ char *KernelSlotAbilityName_aa(int i) {
     return Kernel_GetAbilityName(D_0030E0C0[i].hAA);
 }
 
-u8 func_0016F3C8(int i) {
+u8 KernelGetSlotByte173(int i) {
     return D_0030E0C0[i].bAD;
 }
 
-u8 func_0016F3E8(int i) {
+u8 KernelGetSlotByte177(int i) {
     return D_0030E0C0[i].bB1;
 }
 

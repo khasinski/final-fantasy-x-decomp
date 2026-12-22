@@ -8,20 +8,20 @@
 extern u8 D_00323930[];
 
 
-void func_00207F50(u8 *name, int x, int y)
+void TODrawPlainTextDefault(u8 *name, int x, int y)
 {
-    func_00207F70(name, x, y, 0, 0x80);
+    TODrawPlainText(name, x, y, 0, 0x80);
 }
 
 void func_00207F60(int a, int b, int c, u8 d)
 {
-    func_00207F70((u8 *)a, b, c, d, 0x80);
+    TODrawPlainText((u8 *)a, b, c, d, 0x80);
 }
 
 extern TextItem D_00323918;
 void TOMakePktFont1612(void *p, void *q);
 
-void func_00207F70(u8 *str, int x, int y, u8 a3, u8 a4)
+void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4)
 {
     TextItem *p = &D_00323918;
     u8 *q = D_00323930;
@@ -42,7 +42,7 @@ void func_00207F70(u8 *str, int x, int y, u8 a3, u8 a4)
     }
 }
 
-int func_00208060(void)
+int TOGetLineFeedHeight(void)
 {
     return 20;
 }
@@ -76,9 +76,9 @@ u8 *TOGetAbilityName(int a)
     return pos + t->name.parts[0].offset;
 }
 
-void func_002082B8(s32 arg0, u8 *arg1, TextItem *arg2);
+void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2);
 
-void func_00208100(s32 a0, u8 *s, int x, int y, int b13)
+void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
 {
     TextItem *p = &D_00323918;
     u8 *q = D_00323930;
@@ -101,21 +101,21 @@ void func_00208100(s32 a0, u8 *s, int x, int y, int b13)
             break;
         case 2:
             if (*s == 0x10 && (u32)(s[1] - 0x50) < 8) {
-                func_002082B8(a0, s, p);
+                TODrawMacroExpansion(a0, s, p);
             } else if (*s == 0x0B) {
                 func_001FABF0(s[1], p->box.x0, p->box.y0);
                 p->box.x0 += TOGetButtonIconWidth(s[1]);
             }
             break;
         case 3:
-            func_002082B8(a0, s, p);
+            TODrawMacroExpansion(a0, s, p);
             break;
         }
         s = (u8 *)TOSkipCode(s);
     }
 }
 
-void func_002082B8(s32 arg0, u8 *arg1, TextItem *arg2) {
+void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2) {
     u8 *p;
 
     func_002EF0D0(D_00323930, 0, 0x20);
@@ -127,7 +127,7 @@ void func_002082B8(s32 arg0, u8 *arg1, TextItem *arg2) {
                     arg2->box.x0 += p[1] + 0xFF20;
                 }
             } else if (TOGetGroup(*p) == 3) {
-                { u8 *_a1 = p; __asm__("" : "+r"(_a1)); func_002082B8(arg0, _a1, arg2); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+                { u8 *_a1 = p; __asm__("" : "+r"(_a1)); TODrawMacroExpansion(arg0, _a1, arg2); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             } else {
                 TOGetFontInfo(p, D_00323930);
                 TOMakePktFont1612(arg2, D_00323930);

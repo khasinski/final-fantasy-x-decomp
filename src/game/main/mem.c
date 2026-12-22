@@ -8,7 +8,7 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/chr_gs_packet.h"
 
-char *func_0011A330(u32 a);
+char *Sg_GetFuncName(u32 a);
 
 void Sg_MemSetRtAddr(s32 a);
 
@@ -238,7 +238,7 @@ void func_0011BEF8(R0Blk *b, u32 v)
     }
 }
 
-void func_0011BF40(s32 v)
+void Sg_MemSetErrorIgnore(s32 v)
 {
     D_00307F58 = v;
 }
@@ -257,7 +257,7 @@ void Ch_MemRelinkBack(R0Heap *h)
     h->b00 = 0;
 }
 
-void func_0011BFD0(void)
+void Sg_MemRelinkHeap0(void)
 {
     Ch_MemRelinkBack(&D_005808C8[0]);
 }
@@ -318,7 +318,7 @@ void _Sg_MemCheckMCBerr(R0Blk *b)
     }
 }
 
-void func_0011C140(R0Blk *blk, char *msg, int c) /* DEBT(TYPE): msg and c are passed by the callers but unused here */
+void Sg_MemErrMCB(R0Blk *blk, char *msg, int c) /* DEBT(TYPE): msg and c are passed by the callers but unused here */
 {
     func_0011CB08(blk, 0);
     _Sg_MemDump(&D_005808C8[(blk->flags >> 27) & 3]);
@@ -374,7 +374,7 @@ void Sg_MemCheck(s32 a, void *b, s32 c)
 void func_0011C340(void) {
 }
 
-void func_0011C348(int a)
+void Sg_MemSetAlign(int a)
 {
     D_005808C0 = a - 1;
 }
@@ -516,12 +516,12 @@ not_found:
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
-    func_00120108(
+    DebugPrintf(
         D_00569BE8,
         (heap_id != 0) ? D_00569C28 : D_00569B58,
         name,
-        func_0011A330(D_00580910 << 2),
-        (D_00580910 << 2) - func_0011A3C8(),
+        Sg_GetFuncName(D_00580910 << 2),
+        (D_00580910 << 2) - Sg_SymGetAddr(),
         aligned_sz,
         aligned_sz
     );
@@ -678,10 +678,10 @@ void func_0011CA28(void *a, s32 kind)
 
     if (a != 0) {
         if ((blk->flags & 0xF) == 0) {
-            func_0011C140(blk, D_00569C30, 0);
+            Sg_MemErrMCB(blk, D_00569C30, 0);
         }
         if ((blk->flags & 0xF) != kind && (blk->flags & 0xF) != 0xE && kind != -1) {
-            func_0011C140(blk, D_00569C50, 0);
+            Sg_MemErrMCB(blk, D_00569C50, 0);
         }
         Sg_MemClearStr(a);
         Sg_MemSetFree(blk);
@@ -971,7 +971,7 @@ s32 Sg_MemGetMaxFree(s32 mode)
     u32 max = 0;
 
     if (mode == 1) {
-        func_0011BFD0();
+        Sg_MemRelinkHeap0();
     } else if (mode == 2) {
         while (Ch_MemMove_Over()) {
         }
@@ -997,7 +997,7 @@ void func_0011D228(void) {
 
 void Sg_MemSetStr(void *h, u8 *s, s32 v);
 
-void *func_0011D230(s32 size, u32 align, s32 heap, u8 *name, s32 line)
+void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
 {
     s32 ra_save;
     u32 mask = align - 1;
@@ -1075,7 +1075,7 @@ s32 func_0011D568(s32 a, s32 b, s32 c)
     return func_0011C6E0(0, c, a, b);
 }
 
-void func_0011D590(void *payload, s32 heap)
+void user_free(void *payload, s32 heap)
 {
     func_0011CA28(payload, heap + 1);
 }

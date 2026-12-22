@@ -96,15 +96,15 @@ int Native_00f0_LineSetTable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_00f2_MinimapSetDrawFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_001499C8(AtelPopStackInteger(a, ctx));
+    return AtelSetGuideMapDrawBlizFlag(AtelPopStackInteger(a, ctx));
 }
 
 int Native_015e_MinimapSetForceDraw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_00149A30(AtelPopStackInteger(a, ctx));
+    return AtelSetGuideMapDrawFlag(AtelPopStackInteger(a, ctx));
 }
 
 int Native_015d_MinimapSetBlizFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_00149A98(AtelPopStackInteger(a, ctx));
+    return AtelSetGuideMapForceDrawFlag(AtelPopStackInteger(a, ctx));
 }
 
 int Native_00f3_MinimapSetCorner(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -183,7 +183,7 @@ int Native_00fb_MsgGetInputCursor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelGetMesWinWork(v);
-    return func_002075F8(v);
+    return TOGetMessageInputCursor(v);
 }
 
 int Native_00fc_SetSaveEventBit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -262,6 +262,6 @@ int Native_0166_MusicStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_0167_MusicSetReplayPoint(void) {
-    func_002D85D0();
+    SndMusicReplayPointSet();
     return 1;
 }

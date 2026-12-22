@@ -49,7 +49,7 @@ void MsAtelCameraPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int
     y = y * 3.1415927f / 180.0f;
     x = x * 3.1415927f / 180.0f;
     if (mode == 0) {
-        func_001A6E90(h, which, x, y, z);
+        Cam_SetPolar(h, which, x, y, z);
     } else {
         Cam_AddPolar(h, which, x, y, z);
     }
@@ -116,7 +116,7 @@ void func_00154B08(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mod
     func_001A8B38(h, which, mode, AtelPopStackFloat(a, ctx), f2, f3);
 }
 
-void func_00154BB8(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode, int total)
+void MsAtelCameraMoveFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode, int total)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
@@ -157,7 +157,7 @@ int Native_6000_CamSuspend(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = MsAtelGetCamera(AtelGetBasicWork(AtelPopStackInteger(a, ctx)), 0, 0);
-    func_001A6BE0(v1, 1);
+    MsCameraSleep(v1, 1);
     return v1;
 }
 
@@ -166,12 +166,12 @@ int Native_6001_CamResume(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = MsAtelGetCamera(AtelGetBasicWork(AtelPopStackInteger(a, ctx)), 0, 0);
-    func_001A6BE0(v1, 0);
+    MsCameraSleep(v1, 0);
     return v1;
 }
 
 int Native_6076_CamFreeAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_00154390();
+    MsBattleCameraFree();
     return 0;
 }
 
@@ -304,25 +304,25 @@ int func_001552C8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_6010_CamMove(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 1, 0, 1);
+    MsAtelCameraMoveFrame(a, op, ctx, 1, 0, 1);
     return 0;
 }
 
 int func_00155358(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 1, 1, 1);
+    MsAtelCameraMoveFrame(a, op, ctx, 1, 1, 1);
     return 0;
 }
 
 int func_00155380(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 1, 0, 3);
+    MsAtelCameraMoveFrame(a, op, ctx, 1, 0, 3);
     return 0;
 }
 
 int Native_6013_CamEyeMoveFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 1, 1, 3);
+    MsAtelCameraMoveFrame(a, op, ctx, 1, 1, 3);
     return 0;
 }
 
@@ -486,25 +486,25 @@ int func_00155798(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_602e_CamFocusTimeLinear(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 0, 0, 1);
+    MsAtelCameraMoveFrame(a, op, ctx, 0, 0, 1);
     return 0;
 }
 
 int Native_602f_CamRefMoveFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 0, 1, 1);
+    MsAtelCameraMoveFrame(a, op, ctx, 0, 1, 1);
     return 0;
 }
 
 int func_00155850(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 0, 0, 3);
+    MsAtelCameraMoveFrame(a, op, ctx, 0, 0, 3);
     return 0;
 }
 
 int Native_6031_CamRefMoveFrame3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154BB8(a, op, ctx, 0, 1, 3);
+    MsAtelCameraMoveFrame(a, op, ctx, 0, 1, 3);
     return 0;
 }
 

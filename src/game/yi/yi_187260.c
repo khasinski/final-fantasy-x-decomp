@@ -32,7 +32,7 @@ void yiHermiteVec2(float t, float *p0, float *p1, float *m0, float *m1, float *o
     }
 }
 
-float func_001873A0(float t, float a, float b) {
+float yiLerpFloat(float t, float a, float b) {
     return (b - a) * t + a;
 }
 
@@ -72,7 +72,7 @@ void yiKeyFrameWrapAngles(float *v)
     }
 }
 
-void func_00187578(YiAnimEnt *o) {
+void yiAnimEnt_Clear(YiAnimEnt *o) {
     o->flags = 0;
     o->loop = 0;
     o->type = 0;
@@ -112,7 +112,7 @@ void yiAnimInfo_init(YiAnimInfo *info) {
     info->activeCount = 0;
     do {
         i--;
-        func_00187578(entry);
+        yiAnimEnt_Clear(entry);
         entry++;
     } while (i >= 0);
     info->wA08 = 0;
@@ -169,7 +169,7 @@ void yiAnimAttachDefault(Sys597F00 *s) {
     }
     for (i = 0; i < s->wA0108; i++) {
         for (j = 0; j < s->grp[i].n; j++) {
-            func_00187D40(s, i, s->grp[i].id[j], 0);
+            yiAnim_StartGroupAnim(s, i, s->grp[i].id[j], 0);
         }
     }
 }
@@ -244,7 +244,7 @@ typedef struct {
     u32 wBCB24;
 } YiAnimSysFull;
 
-void func_00187AB0(YiAnimSysFull *t) {
+void yiAnimSys_ClearEntries(YiAnimSysFull *t) {
     int i;
 
     t->anim.activeCount = 0;
@@ -324,7 +324,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
     }
 }
 
-int func_00187D40(void *arg0, int grpIdx, int animIdx, int loop)
+int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
 {
     YiAnimSysFull *s = (YiAnimSysFull *)arg0;
     u32 t;
@@ -386,7 +386,7 @@ int func_00187EA0(void *arg0, int id, int a, int b)
     }
     for (i = 0; i < 0x40; i++) {
         if ((s->anim.entries[i].flags & 1) == 0) {
-            s->dobj[id].h86 &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see func_00188450) */
+            s->dobj[id].h86 &= ~0x10000; /* bit 16 of a u16: no-op in the original too (see yiAnim_UpdateAll) */
             s->anim.entries[i].flags = 5;
             s->anim.entries[i].w0C = a;
             s->anim.entries[i].loop = 0;
@@ -408,7 +408,7 @@ int func_00187EA0(void *arg0, int id, int a, int b)
     }
 }
 
-int func_00188020(void *p, int id, int unused) { /* DEBT(TYPE): funcs.h declares int and a third argument the body ignores */
+int yiAnimDetachAll(void *p, int id, int unused) { /* DEBT(TYPE): funcs.h declares int and a third argument the body ignores */
     YiAnimSysFull *t = p;
     u32 seen = 0;
     int i;
@@ -456,7 +456,7 @@ int yiAnimDetach(void *p, int id, int id2) { /* DEBT(TYPE): funcs.h declares int
     }
 }
 
-void func_00188138(YiAnimSysFull *s, YiAnimEnt *e, u32 t)
+void yiKeyFrameAdvanceLinked(YiAnimSysFull *s, YiAnimEnt *e, u32 t)
 {
     if (Sg_GetPause() != 0) {
         u32 d = t - e->sampleTime;
@@ -552,7 +552,7 @@ void yiKeyFrame_main(YiAnimSysFull *s, YiAnimEnt *e, u32 t)
 
 void sceVu0TransMatrix(void *d, void *a, void *b);
 
-void func_00188450(void *arg0)
+void yiAnim_UpdateAll(void *arg0)
 {
     YiAnimSysFull *s = arg0;
     YiMat64 m0;
@@ -644,7 +644,7 @@ void func_00188450(void *arg0)
                 yiRotMatrixSeq(&mD0, s->dobj[e->targetId].v50, s->dobj[e->targetId].h86);
                 sceVu0TransMatrix(&mD0, &mD0, s->dobj[e->targetId].v60);
                 *(YiMat64 *)&s->dobj[e->targetId].m10 = mD0;
-                func_00188138(s, e, t);
+                yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         case 1:
@@ -667,7 +667,7 @@ void func_00188450(void *arg0)
                 yiRotMatrixSeq(&m120, s->dobj[e->targetId].v50, s->dobj[e->targetId].h86);
                 sceVu0TransMatrix(&m120, &m120, s->dobj[e->targetId].v60);
                 *(YiMat64 *)&s->dobj[e->targetId].m10 = m120;
-                func_00188138(s, e, t);
+                yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         case 2:
@@ -685,7 +685,7 @@ void func_00188450(void *arg0)
                 }
                 s->dobj[e->targetId].f98 = v1B0[0];
                 s->dobj[e->targetId].f9C = v1B0[1];
-                func_00188138(s, e, t);
+                yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         case 3:
@@ -697,7 +697,7 @@ void func_00188450(void *arg0)
                         s->grp[e->targetId].cur = idx;
                     }
                 }
-                func_00188138(s, e, t);
+                yiKeyFrameAdvanceLinked(s, e, t);
             }
             break;
         default:

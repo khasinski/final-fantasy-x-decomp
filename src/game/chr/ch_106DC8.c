@@ -14,7 +14,7 @@ void Ch_SoundSetId(Chr *chr, int vArg)
 
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
-void func_00299860(Chr *chr, void *pos, int a, int b);
+void op_et_bindeff2_walk(Chr *chr, void *pos, int a, int b);
 
 void Ch_SoundFootEffect(Chr *chr)
 {
@@ -24,9 +24,9 @@ void Ch_SoundFootEffect(Chr *chr)
     Ch_OptposGet(chr, 8, a);
     Ch_OptposGet(chr, 7, b);
     if (a[1] > b[1]) {
-        func_00299860(chr, a, 0, 0);
+        op_et_bindeff2_walk(chr, a, 0, 0);
     } else {
-        func_00299860(chr, b, 0, 0);
+        op_et_bindeff2_walk(chr, b, 0, 0);
     }
 }
 

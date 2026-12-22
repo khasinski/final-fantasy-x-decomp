@@ -5,44 +5,44 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-void func_001382E0(const char *s, float *v) {
+void AtelDebugPrintLightColor(const char *s, float *v) {
 }
 
-void func_001382E8(const char *s, float *v) {
+void AtelDebugPrintLightDir(const char *s, float *v) {
 }
 
 void Atel_SaveLights(void) {
     Sg_LightGetColor(0, D_0058E5C0);
-    func_001382E0(D_0056A650, D_0058E5C0);
+    AtelDebugPrintLightColor(D_0056A650, D_0058E5C0);
     Sg_LightGetColor(1, D_0058E5D0);
-    func_001382E0(D_0056A658, D_0058E5D0);
+    AtelDebugPrintLightColor(D_0056A658, D_0058E5D0);
     Sg_LightGetColor(2, D_0058E5E0);
-    func_001382E0(D_0056A660, D_0058E5E0);
+    AtelDebugPrintLightColor(D_0056A660, D_0058E5E0);
     Sg_LightGetColor(3, D_0058E5F0);
-    func_001382E0(D_0056A668, D_0058E5F0);
+    AtelDebugPrintLightColor(D_0056A668, D_0058E5F0);
     Sg_LightGetDir(0, D_0058E600);
-    func_001382E8(D_0056A670, D_0058E600);
+    AtelDebugPrintLightDir(D_0056A670, D_0058E600);
     Sg_LightGetDir(1, D_0058E610);
-    func_001382E8(D_0056A678, D_0058E610);
+    AtelDebugPrintLightDir(D_0056A678, D_0058E610);
     Sg_LightGetDir(2, D_0058E620);
-    func_001382E8(D_0056A680, D_0058E620);
+    AtelDebugPrintLightDir(D_0056A680, D_0058E620);
 }
 
 void Atel_RestoreLights(void) {
     Sg_LightSetColor(0, D_0058E5C0);
-    func_001382E0(D_0056A650, D_0058E5C0);
+    AtelDebugPrintLightColor(D_0056A650, D_0058E5C0);
     Sg_LightSetColor(1, D_0058E5D0);
-    func_001382E0(D_0056A658, D_0058E5D0);
+    AtelDebugPrintLightColor(D_0056A658, D_0058E5D0);
     Sg_LightSetColor(2, D_0058E5E0);
-    func_001382E0(D_0056A660, D_0058E5E0);
+    AtelDebugPrintLightColor(D_0056A660, D_0058E5E0);
     Sg_LightSetColor(3, D_0058E5F0);
-    func_001382E0(D_0056A668, D_0058E5F0);
+    AtelDebugPrintLightColor(D_0056A668, D_0058E5F0);
     Sg_LightSetDir(0, D_0058E600);
-    func_001382E8(D_0056A670, D_0058E600);
+    AtelDebugPrintLightDir(D_0056A670, D_0058E600);
     Sg_LightSetDir(1, D_0058E610);
-    func_001382E8(D_0056A678, D_0058E610);
+    AtelDebugPrintLightDir(D_0056A678, D_0058E610);
     Sg_LightSetDir(2, D_0058E620);
-    func_001382E8(D_0056A680, D_0058E620);
+    AtelDebugPrintLightDir(D_0056A680, D_0058E620);
 }
 
 int AtelGetMaxLoveParamIndex(void) {

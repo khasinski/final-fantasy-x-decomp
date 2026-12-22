@@ -42,14 +42,14 @@ typedef struct OpRes1406 {
 
 /* c_173EA0 */
 extern Blk64 D_005FFE50[5]; /* DEBT(TYPE): five matrices, handed to sceVu0CopyMatrix / sceVu0MulMatrix */
-extern Blk64 D_005FFE90, D_005FFED0, D_005FFF10, D_005FFF50; /* DEBT(CAST): D_005FFE50[1..4] as separate symbols, see func_00173370 */
+extern Blk64 D_005FFE90, D_005FFED0, D_005FFF10, D_005FFF50; /* DEBT(CAST): D_005FFE50[1..4] as separate symbols, see yiSetCameraMatrix */
 extern float D_00600150[4];
 extern char D_0056C238[]; /* "host0:/ffx/proj/map/f_particle/m%03d.bin" */
 extern char D_0056C268[]; /* "host0:/ffx/proj/map/f_particle/m%03d.pdt" */
 extern char D_0056C298[]; /* "host0:/ffx/proj/map/f_particle/b%03d.bin" */
 extern char D_0056C2C8[]; /* "host0:/ffx/proj/map/f_particle/b%03d.pdt" */
-void func_00174870(char *bin, char *pdt);
-void func_0019BBD0(int n);
+void yiLoadFieldParticle(char *bin, char *pdt);
+void Yn_PreBgChangeStage(int n);
 void pppFpFree(void);
 void *yiLibReadmalloc(char *path);
 int yiLibFilesize(char *path);
@@ -59,7 +59,7 @@ void yiRotMatrixSeq(Blk64 *m, float *v, int id);
 
 /* c_172DA0 */
 void yiRenderEnable(int v);
-void func_00175468(struct Sys597F00 *s, int a, int b, int c);
+void yiRender_init(struct Sys597F00 *s, int a, int b, int c);
 void yiRender_reset(struct Sys597F00 *s);
 void Yn_BgInit(void);
 void *yiMalloc(int size);
@@ -69,20 +69,20 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *t, int owned);
 void *yiMalloc64(int size);
 void yiTexReadCallback(CdReadRequest *req);
 extern Blk64 D_005FFFD0[2]; /* DEBT(TYPE): two matrices built by yiGetLightInfo */
-int func_00184AA8(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32 flags, void *matrix, float *min, float *max, int debug);
+int yiOmd_BuildInBounds(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32 flags, void *matrix, float *min, float *max, int debug);
 
 /* c_159A88 */
 extern s8 D_0030D438[];
 /* DEBT(NAME): 0x68-byte record passed by value to the stub handlers Native_b009_MovieCameraWait_Result & co. */
 typedef struct Arg68 { u32 w[0x1A]; } Arg68;
 extern const u8 func_00186C00[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
-void func_00158568(int v);
+void MovieClearFlags(int v);
 void SndSetStraightStreamVolumeDirect(int a);
 void func_002D76B8(int a, int b, int c, int d);
 
 /* c_15ACC0 */
 extern s8 D_00591EB0;
-int func_0015B850(void);
+int MovieCdGetReadStatus(void);
 void CdReadSectors(int a, int n, int c, u8 *d, struct S58FE54 *s);
 int hdd_MovieDiscWait(int a, struct S58FE54 *s);
 int func_206C650(int a, struct S58FE54 *s); /* DEBT(NAME): target outside the main image */
@@ -92,7 +92,7 @@ void audioDma(s16 *buf, int n, struct S58FE54 *s);
 int sceCdStatus(void);
 int sceCdDiskReady(int a);
 void read_err_disp_set(u8 v);
-void func_0015B350(void);
+void sa_read_flag_init(void);
 int movie_hdd_file_open(int i, u64 sector);
 void audioStop(struct S58FE54 *s);
 extern int D_00591E78[2];

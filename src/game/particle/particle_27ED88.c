@@ -10,13 +10,13 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 
-void func_0027ED88(U4WrapKey *key, U4WrapPos *w) {
+void pppDrawFilterScrollInit(U4WrapKey *key, U4WrapPos *w) {
     w->key = key;
     w->y = 0;
     w->x = 0;
 }
 
-void func_0027ED98(ScriptWork *base, T6_PrEnt *ctx) {
+void pppDrawFilterCon(ScriptWork *base, T6_PrEnt *ctx) {
     U4WrapPos *w = SLOT_WORK(U4WrapPos, base, ctx, 1);
 
     w->key = 0;
@@ -33,13 +33,13 @@ void pppDrawFilterDraw(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
     U4WrapPos *w = SLOT_WORK(U4WrapPos, base, ctx, 1);
 
     if (w->key == 0) {
-        func_0027ED88(k, w);
+        pppDrawFilterScrollInit(k, w);
     }
-    func_0027EE38(base, k, ctx);
-    func_0027EED0(base, k, ctx);
+    pppDrawFilterScrollStep(base, k, ctx);
+    pppDrawFilterPacket(base, k, ctx);
 }
 
-void func_0027EE38(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
+void pppDrawFilterScrollStep(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
 {
     U4WrapPos *p = SLOT_WORK(U4WrapPos, base, ctx, 1);
     u32 w;
@@ -79,7 +79,7 @@ typedef struct {
 extern void prcPacketDataClose(PrcPacket27EED0 *);
 extern void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
 
-void func_0027EED0(void *base, U4WrapKey *k, T6_PrEnt *ctx)
+void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
 {
     PrcPacket27EED0 pkt;
     union { u64 d; u32 w; u8 b[4]; } col; /* 8 bytes of frame */
@@ -161,12 +161,12 @@ void func_0027EED0(void *base, U4WrapKey *k, T6_PrEnt *ctx)
 
 
 void func_0027F178(void *packet, void *unused) {
-    func_00270C80(packet);
+    prcPacketDataDrawPtr(packet);
 }
 
 #include "ffx/particle_light.h"
 
-int func_0027F180(ScriptWork *base, const ParticlePointEvent *event, ParticlePointCallback cb, u16 *nextPoint, int groupIndex, int randomOrder, int burstCount)
+int KeBornPtBurst(ScriptWork *base, const ParticlePointEvent *event, ParticlePointCallback cb, u16 *nextPoint, int groupIndex, int randomOrder, int burstCount)
 {
     ScriptWork *out;
     T6_LtGrp *grp;
@@ -181,7 +181,7 @@ int func_0027F180(ScriptWork *base, const ParticlePointEvent *event, ParticlePoi
         pts = D_006A3924->res[grp->res].pts;
     }
     if (rand_mode != 0) {
-        idx = func_00282628() % grp->n;
+        idx = KeVu0RndI() % grp->n;
     } else {
         idx = *nextPoint;
     }
@@ -191,7 +191,7 @@ int func_0027F180(ScriptWork *base, const ParticlePointEvent *event, ParticlePoi
             return 0;
         }
         if (rand_mode != 0) {
-            idx = func_00282628() % grp->n;
+            idx = KeVu0RndI() % grp->n;
         } else {
             idx++;
             if (idx >= grp->n) {

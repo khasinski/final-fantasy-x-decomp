@@ -101,5 +101,5 @@ void Native_400d_FadeWait(void) {
 
 int Native_400d_FadeWait_Poll(void)
 {
-    return func_00117FF8() == 0;
+    return Sg_FadeGetCounter() == 0;
 }

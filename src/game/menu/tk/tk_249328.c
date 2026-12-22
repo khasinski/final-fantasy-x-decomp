@@ -61,7 +61,7 @@ u8 *TkMenuArmsHelp(int a0) { return MsMenuGetHelp(5, a0, MsGetSaveConfigHiragana
 
 u8 *TkMenuGetImportantHelp(int id) {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     KeyItemData *t = MsImportantPtr(id, &pos);
 
     pos += t->help.parts[sel].offset;
@@ -70,7 +70,7 @@ u8 *TkMenuGetImportantHelp(int id) {
 
 u8 *TkMenuGetImportantName(int id) {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     KeyItemData *t = MsImportantPtr(id, &pos);
 
     pos += t->name.parts[sel].offset;
@@ -79,7 +79,7 @@ u8 *TkMenuGetImportantName(int id) {
 
 u8 *TkMenuGetCommandName(int id) {
     u8 *pos;
-    int sel = func_0013A398() != 0;
+    int sel = AtelGetSaveConfigHiragana() != 0;
     PlayerCommandData *t = MsGetRomPlyCommand(id, &pos);
 
     pos += t->action.name.parts[sel].offset;

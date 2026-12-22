@@ -1,5 +1,5 @@
 /* tu_002 0x1041c8-0x104528: low; ~Sg (config/tu_map.tsv) */
-#define func_00104358 _hdr_func_00104358
+#define Sg_RegUploadVram _hdr_Sg_RegUploadVram
 #include "common.h"
 #include "ffx/gs_image.h"
 #include "ffx/chr_cmd.h"
@@ -7,9 +7,9 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
-#undef func_00104358
+#undef Sg_RegUploadVram
 
-s32 func_001041C8(int i, int v)
+s32 Sg_RegSetValue(int i, int v)
 {
     RegEntry *e = &D_00303558[i];
 
@@ -25,7 +25,7 @@ s32 func_001041C8(int i, int v)
     return D_0057DA90 = 1;
 }
 
-void func_00104248(int idx, char *str)
+void Sg_RegSetString(int idx, char *str)
 {
     if ((u32)func_002F0840(str) < D_00303558[idx].kind) {
         func_002F072C((char *)D_0057D690 + D_00303558[idx].off, str);
@@ -33,12 +33,12 @@ void func_00104248(int idx, char *str)
     }
 }
 
-u8 *func_001042C0(s32 idx)
+u8 *Sg_RegGetPtr(s32 idx)
 {
     return D_0057D690 + D_00303558[idx].off;
 }
 
-int func_001042E8(int i, int def)
+int Sg_RegGetValue(int i, int def)
 {
     RegEntry *e = &D_00303558[i];
 
@@ -52,7 +52,7 @@ int func_001042E8(int i, int def)
     }
 }
 
-void func_00104358(void) {
+void Sg_RegUploadVram(void) {
     GsLoadImage sp;
     if ((D_0057D690[0] != 0x29) || (D_0057D690[1] != 0xFF)) {
         CALL_func_002ED0E0_INT(D_0057D690, 0x400);
@@ -81,11 +81,11 @@ void Sg_LoadVramResource(void)
     func_002DA610(0, 0);
     FlushCache(0);
     if (D_0057D690[0] != 0x29 || D_0057D690[1] != 0xFF) {
-        func_00104358();
+        Sg_RegUploadVram();
     }
 }
 
-void func_001044D8(void)
+void Sg_RegUpdate(void)
 {
     if (D_0057DA90 != 0) {
         D_0057DA94 = 30;
@@ -94,12 +94,12 @@ void func_001044D8(void)
     if (D_0057DA94 != 0) {
         D_0057DA94--;
         if (D_0057DA94 == 0) {
-            func_00104358();
+            Sg_RegUploadVram();
         }
     }
 }
 
 void func_00104518(int a)
 {
-    func_001041C8(9, 1 - a);
+    Sg_RegSetValue(9, 1 - a);
 }

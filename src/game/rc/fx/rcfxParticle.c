@@ -20,7 +20,7 @@ R2Obj1A44 *rcfxParticleNew(void) {
 
 void rcfxParticleDelete(void *p) {
     rcfxParticleFini(p);
-    func_0018FC10(p);
+    _rcFree(p);
 }
 
 void rcfxParticleInit(R2Obj1A44 *o) {
@@ -43,19 +43,19 @@ void rcfxParticleFini(void *p) {
     R2Obj1A44 *o = p;
 
     if (o->positions) {
-        func_0018FC10(o->positions);
+        _rcFree(o->positions);
         o->positions = 0;
     }
     if (o->normals) {
-        func_0018FC10(o->normals);
+        _rcFree(o->normals);
         o->normals = 0;
     }
     if (o->velocity) {
-        func_0018FC10(o->velocity);
+        _rcFree(o->velocity);
         o->velocity = 0;
     }
     if (o->force) {
-        func_0018FC10(o->force);
+        _rcFree(o->force);
         o->force = 0;
     }
     rcfxParticleFiniForces(o);
@@ -106,7 +106,7 @@ void rcfxParticleFiniForces(void *p) {
         }
     }
     if (o->forces != 0) {
-        func_0018FC10(o->forces);
+        _rcFree(o->forces);
         o->forces = 0;
     }
 }

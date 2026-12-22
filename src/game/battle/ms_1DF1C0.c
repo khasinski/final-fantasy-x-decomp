@@ -221,7 +221,7 @@ void MsSEPchrClear(BtlChr *c, int clr) {
     c->soundReady = 0;
 }
 
-void func_001DF8E0(void)
+void MsSEPclearAll(void)
 {
     int i;
 
@@ -231,7 +231,7 @@ void func_001DF8E0(void)
     }
 }
 
-void func_001DF928(void)
+void MsSEPclearPlayers(void)
 {
     int i;
 

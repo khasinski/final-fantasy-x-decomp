@@ -439,7 +439,7 @@ int MsGetChrMoveAccelPos(BtlChr *chr, int frame, float *target, float *out, floa
     } else {
         total_dist = (dist * chr->moveDistance) / rem;
     }
-    func_001AC230(vec, vec);
+    MsVectorNormal(vec, vec);
     MsMulVector(vec, total_dist);
     MsSubPoint(pos, target, vec);
     if ((double)total_dist != 0.0) {
@@ -731,7 +731,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
     case 17: {
         register int tid __asm__("$17") = c->f14;
         func_001B6790(tid, tmp);
-        func_001B6E48(tid, &w);
+        MsGetChrDir(tid, &w);
         MsVectorPolar2Rect(pos, 0, w, 0.0f, 10.0f);
         MsAddPoint(pos, tmp, pos);
         break;
@@ -880,12 +880,12 @@ void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
             }
             chr->f12C = value;
             chr->fEA = (u8) d;
-            func_001B6E48(b, chr->f150);
+            MsGetChrDir(b, chr->f150);
         }
     }
 }
 
-int func_001D4578(int id) {
+int MsMoveCheck(int id) {
     return MsGetChr(id)->fD5 != 0;
 }
 

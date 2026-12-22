@@ -17,7 +17,7 @@ typedef struct RcefPar {
     int wAC;
 } RcefPar;
 
-/* Cleared by func_001A19F0, then submitted by func_001A1AB0. */
+/* Cleared by rcefModelInit, then submitted by rcefObjDrawModel. */
 typedef struct RcefDrawObj {
     u32 flags;
     int *model;

@@ -85,7 +85,7 @@ void Sg_SetLRButtonMode(s32 v)
     D_0057F680 = v & 0x1;
 }
 
-void func_00116010(s8 v)
+void Sg_SetExecSpecialSpeed(s8 v)
 {
     D_0057F682 = v;
 }
@@ -118,7 +118,7 @@ s32 Sg_GetCurExecFrames(void)
     return (D_0057F681 ? D_0057F682 : D_003038EC) | a;
 }
 
-s32 func_001160B0(void)
+s32 Sg_GetIgnoreID(void)
 {
     return D_00303904;
 }
@@ -219,7 +219,7 @@ void Sg_PlayerSetDirFix(int enabled, float degrees)
     D_0057F69C = player_direction_radians(degrees);
 }
 
-void func_00116388(void)
+void Sg_CameraYawStore(void)
 {
     D_0057F664 = Sg_CameraGetYaw();
     D_003038F0 = 0;
@@ -409,8 +409,8 @@ void Sg_ControlPlayer(void)
         }
     }
     if (Ch_GetMotionType(player) == 2 && (pad & 0x40) && D_0057F6A0 != 0) {
-        if (func_00110158(player) < 2.0) {
-            func_00110160(player, 0.2f);
+        if (Ch_GetGrav(player) < 2.0) {
+            Ch_AddGrav(player, 0.2f);
         }
     }
     {

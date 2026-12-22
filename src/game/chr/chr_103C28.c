@@ -7,13 +7,13 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-void func_00103C28(s32 textureBase, s32 paletteBase)
+void Ch_TexSetVramBases(s32 textureBase, s32 paletteBase)
 {
     D_0057D680 = textureBase;
     D_0057D684 = paletteBase;
 }
 
-u32 func_00103C40(u32 *p)
+u32 Ch_RelocOffsetTable(u32 *p)
 {
     u32 i;
 
@@ -23,12 +23,12 @@ u32 func_00103C40(u32 *p)
     return p[0];
 }
 
-void func_00103C78(ChrTimHeader *tim)
+void Ch_TimSetSource(ChrTimHeader *tim)
 {
     D_0057D688 = tim;
 }
 
-ChrTimView *func_00103C88(ChrTimView *out)
+ChrTimView *Ch_TimGetView(ChrTimView *out)
 {
     ChrTimHeader *hdr = D_0057D688;
     u8 *block = (u8 *)hdr;
@@ -71,7 +71,7 @@ static __inline__ u16 _chr_src_w(ChrTexture *t)
     return t->src_w;
 }
 
-void func_00103D08(ChrTexture *tex, ChrTimHeader *tim_addr)
+void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
 {
     ChrTimView rp;
     u8 pad[0x270];
@@ -86,8 +86,8 @@ void func_00103D08(ChrTexture *tex, ChrTimHeader *tim_addr)
     s16 *csrc;
     u8 *cdst;
 
-    func_00103C78(tim_addr);
-    func_00103C88(&rp);
+    Ch_TimSetSource(tim_addr);
+    Ch_TimGetView(&rp);
     psm = 0;
     switch (rp.flags & 7) {
     case 0: {
@@ -184,7 +184,7 @@ void func_00103D08(ChrTexture *tex, ChrTimHeader *tim_addr)
     sceGsSetDefLoadImage(&tex->clut_dma, (s16)tex->cbp, 1, 0, 0, 0, 0x10, tex->clut_h);
 }
 
-void func_00104158(ChrTexture *p)
+void Ch_TexSendToGs(ChrTexture *p)
 {
     FlushCache(0);
     func_002DA610(0, 0);

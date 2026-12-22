@@ -49,12 +49,12 @@ void TOInitWindowCallBack(MenuSlot *s)
     s->draw = D_00323710[s->style].draw;
 }
 
-int func_002085E8(MenuSlot *window)
+int TOWinNoUpdate(MenuSlot *window)
 {
     return 0;
 }
 
-int func_002085F0(MenuSlot *w)
+int TOWinGrowRightInit(MenuSlot *w)
 {
     w->progress = 0;
     w->cur[0] = w->target[0];
@@ -64,7 +64,7 @@ int func_002085F0(MenuSlot *w)
     return 0;
 }
 
-int func_00208618(MenuSlot *w)
+int TOWinGrowRightOpen(MenuSlot *w)
 {
     w->progress += 0x2AA;
     if (w->progress >= 0x1000) {
@@ -73,18 +73,18 @@ int func_00208618(MenuSlot *w)
     w->cur[2] = w->target[0] + w->progress * w->width / 4096;
     if (w->cur[2] >= w->target[2]) {
         w->state = 2;
-        w->update = func_002086A8;
+        w->update = TOWinGrowRightIdle;
         return 1;
     }
     return 0;
 }
 
-int func_002086A8(MenuSlot *window)
+int TOWinGrowRightIdle(MenuSlot *window)
 {
     return 0;
 }
 
-int func_002086B0(MenuSlot *w)
+int TOWinGrowRightClose(MenuSlot *w)
 {
     w->progress -= 0x2AA;
     if (w->progress <= 0) {
@@ -93,29 +93,29 @@ int func_002086B0(MenuSlot *w)
     w->cur[2] = w->target[0] + w->progress * w->width / 4096;
     if (w->cur[2] <= w->target[0]) {
         w->state = 4;
-        w->update = func_00208730;
+        w->update = TOWinGrowRightEnd;
         return 1;
     }
     return 0;
 }
 
-s32 func_00208730(MenuSlot *s)
+s32 TOWinGrowRightEnd(MenuSlot *s)
 {
     s->active = 0;
     s->state = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 
-int func_00208750(MenuSlot *w)
+int TOWinGrowRightDraw(MenuSlot *w)
 {
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMkpWindowPlain(w->cur[0], w->cur[1], w->cur[2] - w->cur[0], w->cur[3] - w->cur[1]);
-    func_001F1D60(w->cur[0] + 12, w->cur[1] + 4, w->cur[2] - 12, w->cur[3] - 4);
+    TODrawScissorXY2(w->cur[0] + 12, w->cur[1] + 4, w->cur[2] - 12, w->cur[3] - 4);
     return 0;
 }
 
-int func_002087C8(MenuSlot *w)
+int TOWinInstantInit(MenuSlot *w)
 {
     w->cur[0] = w->target[0];
     w->cur[1] = w->target[1];
@@ -126,19 +126,19 @@ int func_002087C8(MenuSlot *w)
     return 0;
 }
 
-int func_002087F8(MenuSlot *w)
+int TOWinInstantOpen(MenuSlot *w)
 {
     w->state = 2;
     w->update = w->onOpen;
     return 1;
 }
 
-int func_00208810(MenuSlot *window)
+int TOWinInstantIdle(MenuSlot *window)
 {
     return 0;
 }
 
-int func_00208818(MenuSlot *w)
+int TOWinInstantClose(MenuSlot *w)
 {
     if (--w->timer <= 0) {
         w->state = 4;
@@ -148,14 +148,14 @@ int func_00208818(MenuSlot *w)
     return 0;
 }
 
-s32 func_00208850(MenuSlot *s)
+s32 TOWinInstantEnd(MenuSlot *s)
 {
     s->active = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 
-int func_00208868(MenuSlot *w)
+int TOWinInstantDraw(MenuSlot *w)
 {
     UiFrame frame;
 
@@ -168,7 +168,7 @@ int func_00208868(MenuSlot *w)
     return 0;
 }
 
-int func_002088C8(MenuSlot *w)
+int TOWinSlideFromTopInit(MenuSlot *w)
 {
     w->target[3] += w->target[1];
     w->start[3] = 0;
@@ -184,7 +184,7 @@ int func_002088C8(MenuSlot *w)
     return 0;
 }
 
-int func_00208940(MenuSlot *w)
+int TOWinSlideFromTopFullInit(MenuSlot *w)
 {
     w->target[1] = 0;
     w->target[3] = 0x19F;
@@ -201,7 +201,7 @@ int func_00208940(MenuSlot *w)
     return 0;
 }
 
-int func_002089A8(MenuSlot *w)
+int TOWinSlideFromTopOpen(MenuSlot *w)
 {
     w->cur[3] += w->stepY;
     if (--w->timer <= 0) {
@@ -213,12 +213,12 @@ int func_002089A8(MenuSlot *w)
     return 0;
 }
 
-int func_002089F8(MenuSlot *window)
+int TOWinSlideFromTopIdle(MenuSlot *window)
 {
     return 0;
 }
 
-int func_00208A00(MenuSlot *w)
+int TOWinSlideFromTopClose(MenuSlot *w)
 {
     w->cur[3] -= w->stepY;
     if (--w->timer <= 0) {
@@ -229,14 +229,14 @@ int func_00208A00(MenuSlot *w)
     return 0;
 }
 
-s32 func_00208A48(MenuSlot *s)
+s32 TOWinSlideFromTopEnd(MenuSlot *s)
 {
     s->active = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 
-int func_00208A60(MenuSlot *w)
+int TOWinSlideFromTopDraw(MenuSlot *w)
 {
     UiFrame f;
 
@@ -247,11 +247,11 @@ int func_00208A60(MenuSlot *w)
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
 
-int func_00208B40(MenuSlot *w)
+int TOWinSlideFromBottomInit(MenuSlot *w)
 {
     w->target[1] += w->target[3] - 0x19F;
     w->start[3] = 0x19F;
@@ -267,7 +267,7 @@ int func_00208B40(MenuSlot *w)
     return 0;
 }
 
-int func_00208BC0(MenuSlot *w)
+int TOWinSlideFromBottomFullInit(MenuSlot *w)
 {
     w->target[3] = 0x19F;
     w->target[1] = 0;
@@ -284,7 +284,7 @@ int func_00208BC0(MenuSlot *w)
     return 0;
 }
 
-int func_00208C28(MenuSlot *w)
+int TOWinSlideFromBottomOpen(MenuSlot *w)
 {
     w->cur[1] -= w->stepY;
     if (--w->timer <= 0) {
@@ -296,12 +296,12 @@ int func_00208C28(MenuSlot *w)
     return 0;
 }
 
-int func_00208C78(MenuSlot *window)
+int TOWinSlideFromBottomIdle(MenuSlot *window)
 {
     return 0;
 }
 
-int func_00208C80(MenuSlot *w)
+int TOWinSlideFromBottomClose(MenuSlot *w)
 {
     w->cur[1] += w->stepY;
     if (--w->timer <= 0) {
@@ -312,14 +312,14 @@ int func_00208C80(MenuSlot *w)
     return 0;
 }
 
-s32 func_00208CC8(MenuSlot *s)
+s32 TOWinSlideFromBottomEnd(MenuSlot *s)
 {
     s->active = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 
-int func_00208CE0(MenuSlot *w)
+int TOWinSlideFromBottomDraw(MenuSlot *w)
 {
     UiFrame f;
 
@@ -330,11 +330,11 @@ int func_00208CE0(MenuSlot *w)
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
 
-int func_00208DC0(MenuSlot *w)
+int TOWinSlideFromLeftInit(MenuSlot *w)
 {
     w->target[2] += w->target[0];
     w->start[2] = 0;
@@ -350,7 +350,7 @@ int func_00208DC0(MenuSlot *w)
     return 0;
 }
 
-int func_00208E38(MenuSlot *w)
+int TOWinSlideFromLeftFullInit(MenuSlot *w)
 {
     w->target[0] = 0;
     w->target[2] = 0x1FF;
@@ -367,7 +367,7 @@ int func_00208E38(MenuSlot *w)
     return 0;
 }
 
-int func_00208EA0(MenuSlot *w)
+int TOWinSlideFromLeftOpen(MenuSlot *w)
 {
     w->cur[2] += w->stepX;
     if (--w->timer <= 0) {
@@ -379,12 +379,12 @@ int func_00208EA0(MenuSlot *w)
     return 0;
 }
 
-int func_00208EF0(MenuSlot *window)
+int TOWinSlideFromLeftIdle(MenuSlot *window)
 {
     return 0;
 }
 
-int func_00208EF8(MenuSlot *w)
+int TOWinSlideFromLeftClose(MenuSlot *w)
 {
     w->cur[2] -= w->stepX;
     if (--w->timer <= 0) {
@@ -395,14 +395,14 @@ int func_00208EF8(MenuSlot *w)
     return 0;
 }
 
-s32 func_00208F40(MenuSlot *s)
+s32 TOWinSlideFromLeftEnd(MenuSlot *s)
 {
     s->active = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 
-int func_00208F58(MenuSlot *w)
+int TOWinSlideFromLeftDraw(MenuSlot *w)
 {
     UiFrame f;
 
@@ -413,11 +413,11 @@ int func_00208F58(MenuSlot *w)
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
 
-int func_00209038(MenuSlot *w)
+int TOWinSlideFromRightInit(MenuSlot *w)
 {
     w->target[0] += w->target[2] - 0x1FF;
     w->start[2] = 0x1FF;
@@ -433,7 +433,7 @@ int func_00209038(MenuSlot *w)
     return 0;
 }
 
-int func_002090B8(MenuSlot *w)
+int TOWinSlideFromRightFullInit(MenuSlot *w)
 {
     w->target[2] = 0x1FF;
     w->target[0] = 0;
@@ -450,7 +450,7 @@ int func_002090B8(MenuSlot *w)
     return 0;
 }
 
-int func_00209120(MenuSlot *w)
+int TOWinSlideFromRightOpen(MenuSlot *w)
 {
     w->cur[0] -= w->stepX;
     if (--w->timer <= 0) {
@@ -462,12 +462,12 @@ int func_00209120(MenuSlot *w)
     return 0;
 }
 
-int func_00209170(MenuSlot *window)
+int TOWinSlideFromRightIdle(MenuSlot *window)
 {
     return 0;
 }
 
-int func_00209178(MenuSlot *w)
+int TOWinSlideFromRightClose(MenuSlot *w)
 {
     w->cur[0] += w->stepX;
     if (--w->timer <= 0) {
@@ -478,14 +478,14 @@ int func_00209178(MenuSlot *w)
     return 0;
 }
 
-s32 func_002091C0(MenuSlot *s)
+s32 TOWinSlideFromRightEnd(MenuSlot *s)
 {
     s->active = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 
-int func_002091D8(MenuSlot *w)
+int TOWinSlideFromRightDraw(MenuSlot *w)
 {
     UiFrame f;
 
@@ -496,11 +496,11 @@ int func_002091D8(MenuSlot *w)
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMkpWindowPlain(f.box.x0, f.box.y0, f.box.x1 - f.box.x0, f.box.y1 - f.box.y0);
-    func_001F1D60(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
+    TODrawScissorXY2(f.box.x0 + 12, f.box.y0 + 4, f.box.x1 - 12, f.box.y1 - 4);
     return 0;
 }
 
-int func_002092B8(MenuSlot *w)
+int TOWinStripInit(MenuSlot *w)
 {
     w->cur[1] = 8;
     w->cur[2] = 0x1FF;
@@ -513,30 +513,30 @@ int func_002092B8(MenuSlot *w)
     return 0;
 }
 
-s32 func_002092F0(MenuSlot *s)
+s32 TOWinStripOpen(MenuSlot *s)
 {
     s->state = 2;
-    s->update = func_002086A8;
+    s->update = TOWinGrowRightIdle;
     return 1;
 }
 
-int func_00209310(MenuSlot *window)
+int TOWinStripIdle(MenuSlot *window)
 {
     return 0;
 }
 
-s32 func_00209318(MenuSlot *s)
+s32 TOWinStripClose(MenuSlot *s)
 {
     s->state = 4;
-    s->update = func_00208730;
+    s->update = TOWinGrowRightEnd;
     return 1;
 }
 
-s32 func_00209338(MenuSlot *s)
+s32 TOWinStripEnd(MenuSlot *s)
 {
     s->active = 0;
     s->state = 0;
-    s->update = func_002085E8;
+    s->update = TOWinNoUpdate;
     return 1;
 }
 

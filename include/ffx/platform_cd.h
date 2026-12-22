@@ -34,7 +34,7 @@ void func_002E9B10(void);
 void func_001000B8(int a);
 
 extern u8 D_005780C9[]; /* ctype table (bit0 upper, bit1 lower) */
-void func_002D05F0(int a);
+void op_oef2_tex_clut_cue_trans(int a);
 
 double _strtod_r(W11Reent *r, const char *s, char **end);
 char *_setlocale_r(W11Reent *r, int category, const char *locale);
@@ -109,18 +109,18 @@ void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback
 extern int D_00568E80;
 extern int D_00568E84;
 
-/* DEBT(NAME): thread argument of func_002D21A8 */
+/* DEBT(NAME): thread argument of TkBGThreadEntry */
 typedef struct R7Thr {
     u8 pad00[0x20];
     int idx;
 } R7Thr;
 
-void func_002B5348(void *a, void *b, void *c, void *d);
-void func_002B53D0(void *a, void *b, void *c, void *d);
-void func_002B5458(void *a, void *b, void *c, void *d);
+void op_rt_m(void *a, void *b, void *c, void *d);
+void op_rt_m_xyz(void *a, void *b, void *c, void *d);
+void op_rt_m_xzy(void *a, void *b, void *c, void *d);
 void op_rt_m_yxz(void *a, void *b, void *c, void *d);
-void func_002B5568(void *a, void *b, void *c, void *d);
-void func_002B55F0(void *a, void *b, void *c, void *d);
+void op_rt_m_yzx(void *a, void *b, void *c, void *d);
+void op_rt_m_zxy(void *a, void *b, void *c, void *d);
 
 
 void func_002E06A8(void);

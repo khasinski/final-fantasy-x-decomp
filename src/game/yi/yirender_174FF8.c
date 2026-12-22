@@ -57,7 +57,7 @@ void YiRenderStatus_clearBit8(void) {
 }
 
 void func_00175148(const float *mul, const float *add) {
-    func_0018B7A0(&D_00597F00, mul, add);
+    yiPalette_ApplyMulAddAll(&D_00597F00, mul, add);
 }
 
 int yiSetColorDObj(u32 i, int *a, int *b)
@@ -301,7 +301,7 @@ void yiImage_GSSInit(int, int);
 void yiRender_initpacket(Sys597F00 *);
 void yiClutAlloc_init(u32);
 
-void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
+void yiRender_init(Sys597F00 *s0, int a1, int a2, int a3)
 {
     YiSys5468 *s = (YiSys5468 *)s0;
     float v10[4];
@@ -464,7 +464,7 @@ void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
     s->f6839C = s->f68398 = 2048.0f;
     s->f683A0 = 0.0f;
     yiRender_initpacket(s0);
-    func_00188E88(s0);
+    yiScreff_init(s0);
     yiRender_initfog(s0);
     yiClutAlloc_init(s->w67F38);
     yiClutAlloc_makepacket(s, 0, 0x48, s->w67F38);
@@ -661,7 +661,7 @@ typedef struct YiQw {
     u32 w[4];
 } YiQw;
 
-void func_00176368(Sys597F00 *s0, u32 addr, void *src0, u32 count)
+void yiRender_addUnpackBlock(Sys597F00 *s0, u32 addr, void *src0, u32 count)
 {
     YiRenderBCB *s = (YiRenderBCB *)s0;
     YiQw *src;
@@ -838,10 +838,10 @@ void _r778_yiRender_updatematrixp(void *) __asm__("yiRender_updatematrixp");
 void _r778_func_00176138(float, float) __asm__("func_00176138");
 /* seen as returning int here, like func_00175270: after a call whose int result is unused the allocator
  * starts the next temporaries in $v1, as the original does */
-s32 func_0018B680(void *);
+s32 yiPalette_Update(void *);
 void _r778_func_00178608(void *, void *) __asm__("func_00178608");
 void _r778_func_001766D0(void *) __asm__("func_001766D0");
-void _r778_func_00176368(void *, u32, void *, u32) __asm__("func_00176368");
+void _r778_yiRender_addUnpackBlock(void *, u32, void *, u32) __asm__("yiRender_addUnpackBlock");
 void _r778_setupGS(void *) __asm__("yiRender_setupparamGS");
 void _r778_setupVU1(void *) __asm__("yiRender_setupparamVU1");
 
@@ -1064,7 +1064,7 @@ void yiRender_draw(void *p, int v)
     s->wC0E18 = 0x400;
     r778_ref(s, s->pkt27630, 0x4008);
     if (s->w67F20 & 0x100) {
-        func_0018B680(s);
+        yiPalette_Update(s);
         r778_ref(s, s->pkt13B20, s->w13B10);
     } else {
         r778_ref(s, s, s->w13B10);
@@ -1108,9 +1108,9 @@ void yiRender_draw(void *p, int v)
     }
     prm[2] = 0;
     prm[3] = 0;
-    _r778_func_00176368(s, 5, prm, 1);
+    _r778_yiRender_addUnpackBlock(s, 5, prm, 1);
     last = -1;
-    _r778_func_00176368(s, 0x2C, _r778_D_0030E9D0, 1);
+    _r778_yiRender_addUnpackBlock(s, 0x2C, _r778_D_0030E9D0, 1);
     if (s->w67F20 & 0x10) {
         for (i = 0; i < s->w687B8; i++) {
             if (s->ent[i].h82 != 1) {
@@ -1135,7 +1135,7 @@ void yiRender_draw(void *p, int v)
                     }
                     prm[2] = R778_W9C(s, node->h34);
                     prm[3] = R778_W98(s, node->h34);
-                    _r778_func_00176368(s, 5, prm, 1);
+                    _r778_yiRender_addUnpackBlock(s, 5, prm, 1);
                     last = node->h34;
                     r778_ref(s, &s->ent[last], 5);
                     if (s->w67F20 & 0x40000) {
@@ -1143,12 +1143,12 @@ void yiRender_draw(void *p, int v)
                         fv[1] = (float)s->ent[last].bA0[1] - 128.0f;
                         fv[2] = (float)s->ent[last].bA0[2] - 128.0f;
                         fv[3] = (float)s->ent[last].bA0[3] - 128.0f;
-                        _r778_func_00176368(s, 7, fv, 1);
+                        _r778_yiRender_addUnpackBlock(s, 7, fv, 1);
                         fv[0] = (float)s->ent[last].bA4[0] * 0.0078125f;
                         fv[1] = (float)s->ent[last].bA4[1] * 0.0078125f;
                         fv[2] = (float)s->ent[last].bA4[2] * 0.0078125f;
                         fv[3] = (float)s->ent[last].bA4[3] * 0.0078125f;
-                        _r778_func_00176368(s, 6, fv, 1);
+                        _r778_yiRender_addUnpackBlock(s, 6, fv, 1);
                     }
                 }
                 r778_ref(s, (void *)node->addr, node->qwc);
@@ -1271,7 +1271,7 @@ void yiRender_draw(void *p, int v)
             }
             prm[2] = R778_W9C(s, node->h34);
             prm[3] = R778_W98(s, node->h34);
-            _r778_func_00176368(s, 5, prm, 1);
+            _r778_yiRender_addUnpackBlock(s, 5, prm, 1);
             if (last != node->h34) {
                 last = node->h34;
                 r778_ref(s, &s->ent[last], 5);
@@ -1280,12 +1280,12 @@ void yiRender_draw(void *p, int v)
                     fv[1] = (float)s->ent[last].bA0[1] - 128.0f;
                     fv[2] = (float)s->ent[last].bA0[2] - 128.0f;
                     fv[3] = (float)s->ent[last].bA0[3] - 128.0f;
-                    _r778_func_00176368(s, 7, fv, 1);
+                    _r778_yiRender_addUnpackBlock(s, 7, fv, 1);
                     fv[0] = (float)s->ent[last].bA4[0] * 0.0078125f;
                     fv[1] = (float)s->ent[last].bA4[1] * 0.0078125f;
                     fv[2] = (float)s->ent[last].bA4[2] * 0.0078125f;
                     fv[3] = (float)s->ent[last].bA4[3] * 0.0078125f;
-                    _r778_func_00176368(s, 6, fv, 1);
+                    _r778_yiRender_addUnpackBlock(s, 6, fv, 1);
                 }
             }
             r778_ref(s, (void *)node->addr, node->qwc);
@@ -1304,7 +1304,7 @@ void yiRender_draw(void *p, int v)
                 prm[0] = 0;
             }
             prm[3] = R778_W98(s, node->h34);
-            _r778_func_00176368(s, 5, prm, 1);
+            _r778_yiRender_addUnpackBlock(s, 5, prm, 1);
             if (last != node->h34) {
                 last = node->h34;
                 r778_ref(s, &s->ent[last], 5);

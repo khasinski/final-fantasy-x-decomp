@@ -31,17 +31,17 @@ int func_001AFA00(void) {
 }
 
 void func_001AFA20(int n) {
-    if (func_0020D540()) {
+    if (TODebugGetPadPrintFlag()) {
         if (n < 0) {
             D_00319464 = (D_00319464 + 1) & 7;
             n = D_00319464;
         }
-        func_0011BFD0();
+        Sg_MemRelinkHeap0();
         Sg_DebugFill(n);
     }
 }
 
-void func_001AFA80(void) {
+void MsBtlReadInit(void) {
     D_0065FF70 = 0;
     D_003172F0.f59 = D_003172F0.f5A = 0;
     D_0065FF74 = 0;
@@ -57,7 +57,7 @@ void yiFieldMapReadNB(int, int);
 int yiGetRenderStatus(void);
 void MsCalcChrDirAll(void);
 int MsGetFirstAttack(int);
-void func_002D8778(int);
+void SndSetReverbPlaySwitch(int);
 int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h);
 int MsSetChrVisibleEvent(int, int);
 void func_001B1490(int id, int mask);
@@ -135,7 +135,7 @@ void MsBtlReadManage(void)
         if (D_003172F0.f53 != 0xFF) {
             D_003172F0.firstAttackMode = D_003172F0.f53;
         }
-        func_002D8778(D_003172F0.sceneBanks[1].scene->b1 == 1);
+        SndSetReverbPlaySwitch(D_003172F0.sceneBanks[1].scene->b1 == 1);
         if ((u32)D_003194D0.menu.battleCount < 0xFFFFFFFU && D_003172F0.f2115 != 2) {
             D_003194D0.menu.battleCount++;
         }
@@ -344,7 +344,7 @@ int MsBtlReadMonster(void) {
                     }
                 }
                 if (buf == 0) {
-                    func_0011C348(0x40);
+                    Sg_MemSetAlign(0x40);
                     buf = user_malloc(sz, 5, D_0056E230, -1);
                     sp0.key = i;
                     m->file.buffer = buf;
@@ -489,7 +489,7 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
             GetCD()->f10(0x2B);
         }
         sz = GetCD()->f14(file);
-        func_0011C348(0x40);
+        Sg_MemSetAlign(0x40);
         buf = user_malloc(sz, 5, D_0056E248, id);
         sp0.key = id;
         c->file.buffer = buf;
@@ -543,19 +543,19 @@ void MsAttachWeaponData(int id) {
     }
 }
 
-void func_001B0B50(CdReadRequest *req);
+void MsBtlReadSceneDone(CdReadRequest *req);
 
 void MsBtlReadScene(int arg) {
     int sz;
 
     GetCD()->f10(0x29);
     sz = GetCD()->f14(arg);
-    func_0011C348(0x40);
+    Sg_MemSetAlign(0x40);
     D_0065FF74 = user_malloc(sz, 5, D_0056E258, -1);
-    GetCD()->readFile(arg, D_0065FF74, func_001B0B50, 0);
+    GetCD()->readFile(arg, D_0065FF74, MsBtlReadSceneDone, 0);
 }
 
-void func_001B0B50(CdReadRequest *req) {
+void MsBtlReadSceneDone(CdReadRequest *req) {
     BattleSoundBank *p = D_0065FF74;
     int off = p->soundOffset;
 
@@ -569,7 +569,7 @@ void func_001B0B50(CdReadRequest *req) {
 
 void MsBtlReadSceneFree(void) {
     if (D_0065FF74 != 0) {
-        func_0011D590(D_0065FF74, 5);
+        user_free(D_0065FF74, 5);
         D_0065FF74 = 0;
     }
 }

@@ -169,7 +169,7 @@ found:
     return pc + 2;
 }
 
-u16 *func_002A0C58(ScriptThread *th, u16 *pc) {
+u16 *opu_task_off(ScriptThread *th, u16 *pc) {
     u16 idx = th->flags >> 12;
     ScriptSub *sub = th->sub;
 
@@ -194,7 +194,7 @@ u16 *opu_et_eff(ScriptThread *th, u16 *pc)
         pc += 3;
         break;
     case 0x1000:
-        func_00298230(-2, 0);
+        op_et_eff_send_signal(-2, 0);
         pc += 2;
         break;
     case 0x2000:
@@ -341,7 +341,7 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_002A0FF0(ScriptThread *th, u16 *pc)
+u16 *ope_fin(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     int mode;
@@ -443,11 +443,11 @@ u16 *opu_spl(ScriptThread *th, u16 *pc)
         buf = t->work.spline;
         op_spline_xyz(th->result.values[0], sub->params[1].w * (1.0f / 256.0f), buf->path.values, buf->table, buf->count);
         if (cmd->scale == 0) {
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 1.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 1.0f);
         } else {
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         }
-        func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
+        op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
         pc += 3;
         break;
     }
@@ -471,13 +471,13 @@ u16 *opu_spl(ScriptThread *th, u16 *pc)
         }
         op_spline_xyz(th->result.values[1], f * (1.0f / 256.0f), buf->path.values, buf->table, buf->count);
         if (cmd->scale == 0) {
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 1.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 1.0f);
         } else {
-            func_002B5978(sub->params[1].xyz, th->result.values[0], 16.0f);
-            func_002B5978(th->result.values[1], th->result.values[1], 16.0f);
+            op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
+            op_xyz_scale(th->result.values[1], th->result.values[1], 16.0f);
         }
-        func_002B5978(sub->pos, sub->params[1].xyz, 0.0625f);
-        func_002B5978(th->result.values[1], th->result.values[1], 0.0625f);
+        op_xyz_scale(sub->pos, sub->params[1].xyz, 0.0625f);
+        op_xyz_scale(th->result.values[1], th->result.values[1], 0.0625f);
         op_vector_m_to(th->m40, sub->pos, th->result.values[1]);
         op_mul_m(sub->data.localMatrix, th->localMatrix, th->m40);
         pc += 3;
@@ -520,7 +520,7 @@ u16 *ope_anm(ScriptThread *th, u16 *pc)
     return pc + 2;
 }
 
-u16 *func_002A1538(ScriptThread *th, u16 *pc)
+u16 *opu_anm_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     u16 flags = th->flags;
@@ -563,7 +563,7 @@ u16 *func_002A1538(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_002A1658(ScriptThread *th, u16 *pc) {
+u16 *opu_otz(ScriptThread *th, u16 *pc) {
     ScriptSub *sub = th->sub;
     s16 val = pc[1];
 
@@ -575,7 +575,7 @@ u16 *func_002A1658(ScriptThread *th, u16 *pc) {
     return pc + 2;
 }
 
-u16 *func_002A1680(ScriptThread *th, u16 *pc) {
+u16 *opu_alpha(ScriptThread *th, u16 *pc) {
     th->sub->data.draw.mode.drawId = pc[1];
     return pc + 2;
 }
@@ -594,9 +594,9 @@ u16 *func_002A1680(ScriptThread *th, u16 *pc) {
     MMI_OP2Z("ppacb", rgba, rgba); \
 } while (0)
 
-void func_002A1778(void *slot, void *command);
+void ope_flash_final(void *slot, void *command);
 
-u16 *func_002A1698(ScriptThread *th, u16 *pc)
+u16 *ope_flash(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
 
@@ -617,13 +617,13 @@ u16 *func_002A1698(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x2000:
-        op_func_final_set(func_002A1778, sub, pc, 1);
+        op_func_final_set(ope_flash_final, sub, pc, 1);
         break;
     }
     return pc + 2;
 }
 
-void func_002A1778(void *slot, void *command)
+void ope_flash_final(void *slot, void *command)
 {
     ScriptSub *sub = slot;
     u8 *params = command;
@@ -673,7 +673,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
             extra = 0;
         }
         sub->work.fifo = op_malloc(th->pool.heap, base_sz + sz + extra);
-        func_002B3EA8(sub->work.fifo, 0, 0x8001, cnt);
+        op_mfifo_init(sub->work.fifo, 0, 0x8001, cnt);
         {
             u8 *base = sub->work.bytes;
             p = p0;
@@ -700,7 +700,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     case 0x1000: {
         u8 *base;
         sub->drawSelector = 17;
-        func_002B3ED0(sub->work.fifo, sub->pos, 0);
+        op_mfifo_reset_data(sub->work.fifo, sub->pos, 0);
         base = sub->work.bytes;
         cur = base + base_sz;
         for (i = 0; i < cnt; i++) {
@@ -719,7 +719,7 @@ u16 *ope_anm_sippo(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_002A1A60(ScriptThread *th, u16 *pc)
+u16 *ope_anmm(ScriptThread *th, u16 *pc)
 {
     ScriptSub *sub = th->sub;
     ScriptSub *orig_sub = sub;
@@ -795,7 +795,7 @@ u16 *func_002A1A60(ScriptThread *th, u16 *pc)
                     v = (s16)th->flags;
                     v &= 0x8000;
                     if (v) {
-                        func_002B5978(entry->position.parts.xyz, orig_sub->pos, 16.0f);
+                        op_xyz_scale(entry->position.parts.xyz, orig_sub->pos, 16.0f);
                     } else {
                         entry->position.quad = OPUS_PARAM_QUAD(orig_sub->params[1]);
                     }
@@ -815,7 +815,7 @@ u16 *func_002A1A60(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-u16 *func_002A1C90(ScriptThread *th, u16 *instruction)
+u16 *opu_rgba(ScriptThread *th, u16 *instruction)
 {
     s16 *pc = (s16 *)instruction;
     register s16 *s0 __asm__("$16") = pc; /* DEBT(REG): Advance the color command in s0 across lookups. */
@@ -1004,7 +1004,7 @@ void opus_map_rgba_free(void)
 
 void opus_map_back_color_restore(void) {
     if (D_00703FF0.hasSavedBackColor) {
-        func_00173650(D_00703FF0.savedBackColor);
+        yiSetBackColor(D_00703FF0.savedBackColor);
         D_00703FF0.hasSavedBackColor = 0;
     }
 }
@@ -1019,5 +1019,5 @@ void opus_map_back_color_set(const float *rgba) {
     sp[1] = (s32)rgba[1];
     sp[2] = (s32)rgba[2];
     sp[3] = (s32)rgba[3];
-    func_00173650(sp);
+    yiSetBackColor(sp);
 }

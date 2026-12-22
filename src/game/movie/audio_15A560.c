@@ -384,7 +384,7 @@ typedef struct {
 } Ac3NullBlk;
 
 extern Ac3NullBlk D_0030D5E0;
-void func_0015C808(void);
+void movie_wait(void);
 
 void null_ac3_data_ten(int frames, S58FE54 *s0)
 {
@@ -418,6 +418,6 @@ void null_ac3_data_ten(int frames, S58FE54 *s0)
         }
         alreadyStarted_inc((int)s);
         AudioStartOnce(s0);
-        func_0015C808();
+        movie_wait();
     }
 }

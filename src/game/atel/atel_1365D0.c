@@ -47,7 +47,7 @@ int Native_c002_SetConfigHiragana(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_c003_MapLoad(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_00139748(AtelPopStackInteger(a, ctx));
+    AtelMapLoad(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
@@ -82,7 +82,7 @@ int Native_c005_CaptureEnableKariOn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int func_00136850(void) {
     if (TkIsDebug()) {
-        func_0011FAA8();
+        Sg_CaptureEnable_KariOff();
     }
     return 1;
 }

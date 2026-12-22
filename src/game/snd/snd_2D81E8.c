@@ -27,7 +27,7 @@ void SndMusicPhraseStart(u32 id, int a)
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
         SndRegistNowPlayMusic(id);
-        func_00252210(id, a);
+        iMusicPhrasePlay(id, a);
         SndMusicVolumeDirect(id, 0x7F);
     }
 }
@@ -38,7 +38,7 @@ void SndMusicMultiStart(u32 id)
         SndCancelMusicClear(id);
         SndSyncMusicStandby(1);
         SndRegistNowPlayMusic(id);
-        func_00252258(id);
+        iMusicPlayFast(id);
         SndMusicVolumeDirect(id, 0x7F);
     }
 }
@@ -71,7 +71,7 @@ void SndMusicCrossStart(u32 id, int a)
             SndCancelMusicClear(id);
             SndSyncMusicStandby(1);
             SndRegistNowPlayMusic(id);
-            func_002522A0(id, a);
+            iMusicCrossPlay(id, a);
         }
     }
 }
@@ -100,22 +100,22 @@ void SndMusicPitchTranslate(int a, int bArg, int c)
 
 void SndVagStreamVolumeDirect(int a)
 {
-    iVoiceVolumeDirect(func_0014AC20() ? a : 0);
+    iVoiceVolumeDirect(TkCheckPlayVoice() ? a : 0);
 }
 
 void SndVagStreamVolumeTranslate(int a, int b)
 {
-    iVoiceVolumeTranslate(a, func_0014AC20() ? b : 0);
+    iVoiceVolumeTranslate(a, TkCheckPlayVoice() ? b : 0);
 }
 
 void SndVagStreamPanDirect(int a)
 {
-    func_00252CB0(a);
+    iVoicePanDirect(a);
 }
 
 void SndVagStreamPanTranslate(int a, int b)
 {
-    func_00252CD8(a, b);
+    iVoicePanTranslate(a, b);
 }
 
 void SndMusicStop(u32 id)
@@ -139,7 +139,7 @@ void SndDataSendSync(int a)
     D_0078BA18 = SqsDataSendingCompleted(a);
 }
 
-void func_002D85D0(void)
+void SndMusicReplayPointSet(void)
 {
     iMusicReplayPointSet();
 }
@@ -149,14 +149,14 @@ void SndMusicReplayPointClear(u32 id)
     iMusicReplayPointClear(id);
 }
 
-void func_002D85E0(int a)
+void SndMusicPlayFast(int a)
 {
-    func_002522E8(a);
+    iMusicMultiPlay(a);
 }
 
-void func_002D85E8(int a, int b)
+void SndMusicMuteSet(int a, int b)
 {
-    func_00252310(a, b);
+    iMusicMuteSet(a, b);
 }
 
 void SndMusicVolumeTranslate(u32 id, int b, int c)
@@ -185,22 +185,22 @@ int SndIsSepPlay(int handle)
 
     id = SndSep_HandleIndex(handle);
     if (SndSep_IsValidHandle(handle) == 0) {
-        return func_002527F8(id);
+        return SqsSeSeparatePlaying(id);
     }
-    return func_00252830(id);
+    return SqsSeBlockPlaying(id);
 }
 
 void SndSePitchDirect(int handle, s8 a, int b)
 {
-    func_00252A88(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), (u8)a, b);
+    SqsSePitchDirect(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), (u8)a, b);
 }
 
 void SndSePitchTranslate(int handle, int a, s8 b, int c)
 {
-    func_00252AB8(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, (u8)b, c);
+    SqsSePitchTranslate(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle), a, (u8)b, c);
 }
 
-void func_002D8778(int a)
+void SndSetReverbPlaySwitch(int a)
 {
     SqsSetReverbPlaySwitch(a);
 }

@@ -5,7 +5,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 
-Quad32 *func_001EFCE0(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int g, int b, int a);
+Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int g, int b, int a);
 
 void TOMkpMovieMessageImage(int a, int b, int c, int d, int e)
 {
@@ -56,7 +56,7 @@ void TODrawMesBoxFit(u8 *text, int x, int y, int z)
     TOMkpBaseMesFont(text, x + 0xF, y + 2, z);
 }
 
-void *func_00200870(void *pkt, int x, int y, int w, int h, int pos, int page, int total)
+void *TOAdpScrollBar(void *pkt, int x, int y, int w, int h, int pos, int page, int total)
 {
     int y2;
     double dx1;
@@ -86,8 +86,8 @@ void *func_00200870(void *pkt, int x, int y, int w, int h, int pos, int page, in
     if (pos + page >= total) {
         dy2 = y2;
     }
-    pkt = func_001EFCE0(pkt, x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
-    return func_001EFCE0(pkt, (int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
+    pkt = TOAdpBoxXY2RGBA(pkt, x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
+    return TOAdpBoxXY2RGBA(pkt, (int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
 }
 
 void TODrawScrollBar(int x, int y, int w, int h, int pos, int page, int total)

@@ -18,13 +18,13 @@ int MsMenuCheckLook(void);
 int MsMenuCheckChrLive(int id);
 void TOBtlSetInfoWinParam(int id);
 
-void func_002180A0(void)
+void TOBtlClearHelpText(void)
 {
     D_003249AB = 0;
     func_002EF0D0(D_00692480, 0, 0x80);
 }
 
-void func_00218470(void);
+void TOBtlOpenHelpWin(void);
 void TOBtlCloseHelpWin(void);
 void TOBtlSetCommandHelpMes(u16 id);
 void TOBtlSetTargetHelpMes(int id);
@@ -71,7 +71,7 @@ void TOBtlCtrlHelpWin(void)
             break;
         }
         }
-        func_00218470();
+        TOBtlOpenHelpWin();
         return;
     }
     if (D_003249C0[D_00325020].isTarget == 1) {
@@ -83,19 +83,19 @@ void TOBtlCtrlHelpWin(void)
             } else {
                 TOBtlSetTargetHelpMes((u16)toTarget.selectedId);
             }
-            func_00218470();
+            TOBtlOpenHelpWin();
             return;
         }
         if (toTarget.groupMode == 0 || toTarget.groupMode == 3) {
             TOBtlSetTargetHelpMes((u16)toTarget.selectedId);
-            func_00218470();
+            TOBtlOpenHelpWin();
             return;
         }
     }
     TOBtlCloseHelpWin();
 }
 
-void func_001F3958(int a, void *text, int x, int y, int e);
+void TOMkpBaseMesFontLClut(int a, void *text, int x, int y, int e);
 
 void TOBtlDrawHelpWin(void)
 {
@@ -110,12 +110,12 @@ void TOBtlDrawHelpWin(void)
             TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, D_00324248, D_0032424A, D_0032424C, D_00324250, D_00324254);
             TODrawMenuPlateXYWC2_Rfix(6, 7, D_0032425C, D_0032425E, D_00324260, 0x40000000, 0x40000000);
             TOMkpShapeXY(0x3E, D_00324248 + 0x50, D_0032424A);
-            func_001F3958(0, D_00692480, 0x28, 0xC, 0);
+            TOMkpBaseMesFontLClut(0, D_00692480, 0x28, 0xC, 0);
         }
     }
 }
 
-void func_00218470(void)
+void TOBtlOpenHelpWin(void)
 {
     D_003249AB = 1;
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
@@ -222,7 +222,7 @@ void TOBtlSetDirectHelpMes(char *s)
     }
 }
 
-void func_00218928(void)
+void TOBtlInitInfoWin(void)
 {
     D_003249AC = 0;
     D_00692500 = 0xFF;

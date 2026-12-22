@@ -36,9 +36,9 @@ extern s16 D_003260C2;
 
 extern s16 D_0069BE72;
 extern s32 D_00693FF8;
-int func_0020CDB8(void);
+int TODVDFileReadPoll(void);
 void TODVDFileStartRead(int group, int id, void *buffer);
-Task *func_00224608(void);
+Task *TOMenuOpenWorldMapWindow(void);
 int TkMenuWorldMapWindowWord64(void);
 void TkMenuWorldMapWindowSetWord68(int a);
 void MenuWorldMap_CloseWindow(void);
@@ -70,7 +70,7 @@ void MenuParty_CursorNext(void);
 int TOSwapInternationalEnvExecNonBlock(void);
 void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
-void func_00201CD0(void);
+void TOClearAllEntries(void);
 
 /* DEBT(TYPE): prototypes inferred from call sites only */
 extern s16 D_00324208;
@@ -90,7 +90,7 @@ int BtlEnd_GetResult(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
 void TOMkpValueFontMClutRight(int a, int b, int c, int d);
 int BtlEnd_GetSP(int a);
-void func_001F64F8(char *a, int b, int c, int d);
+void TOMkpFont3d80StringColour(char *a, int b, int c, int d);
 
 #include "ffx/menu_sound.h"
 
@@ -106,8 +106,8 @@ int func_002429D0(void);
 void TkMenuFlushSummonCommand(int a);
 extern char D_00571B18[];
 
-void func_002429F0(void);
-void func_00242980(void);
+void TkMenuSetPrevPlayer(void);
+void TkMenuSetNextPlayer(void);
 
 void TkMenuMainFreeWindowGroup(int a);
 

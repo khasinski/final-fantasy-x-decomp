@@ -6,7 +6,7 @@
 int MsEventEffectStart(int v);
 int Atel_EffectIdlePoll(int id); /* id is unused, like Atel_EffectEndPoll it takes an effect id */
 
-void func_0014DD38(int v);
+void AtelMovieReleaseBuffers(int v);
 
 extern u8 D_0030B968[ATEL_SYSTEM_EVENT_COUNT];
 extern u8 D_0030B970[ATEL_SYSTEM_EVENT_COUNT];
@@ -28,14 +28,14 @@ extern char D_0056BF90[];
 
 void Atel_SetPartyMask(void);
 void Atel_RestoreLights(void);
-void func_0014CED0(int a, int b);
-void func_00147FA8(void);
-void func_001481F0(void);
+void TkSetVibrateMaskBit(int a, int b);
+void AtelResetForSoftReset(void);
+void AtelResetForGameOver(void);
 void Atel_SetRunInBattle(void);
 void AtelEventRegistFootInfo(ScrBlobQ *p);
 void func_00147C38(s32 a, s32 b);
 void Atel_BattleEndMapStart(int a);
-void func_00147988(int a);
+void AtelRegistBattleEndDone(int a);
 void func_00135E28(int a);
 
 void Sg_GlobalSetWind(float, float, float);
@@ -49,10 +49,10 @@ extern char D_0056B158[];
 extern char D_0056B178[];
 extern char D_0056B198[];
 extern s32 D_0058F920;
-void func_00159E80(int a, int *b, int *c);
+void MovieGetCdFileInfo(int a, int *b, int *c);
 s32 TkCdSize(int a, int b);
 int sa_task_buff_size_get(int a);
-s32 func_00159CD8(const MovieHeader *header);
+s32 MovieCalcMemWorkSize(const MovieHeader *header);
 int yiFieldTexReadNB();
 
 int yiFieldObjReadNB();
@@ -63,7 +63,7 @@ int Yn_GuideMapSetMapNo();
 
 void AtelRecoverPreBgPage(void);
 
-int func_00139538();
+int AtelSetGuideMapFlag();
 
 extern s32 D_0058E418;
 
@@ -73,7 +73,7 @@ extern FieldParticleSnapshot D_0058E490;
 
 extern s32 D_0058E3E4;
 
-int func_00138C58(void);
+int AtelGetSepGroupMask(void);
 
 void AtelEventKickBGSep(ScrBlobQ *p, int flag);
 

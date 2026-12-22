@@ -42,12 +42,12 @@ void func_01B03E90(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Tex
     func_01B04048(wave, ring, texture, mesh, a5, a6, a7);
 
     ctx = &thread->scratch.draw;
-    func_002B0178(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, -1);
+    opps_md_init_notc(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, -1);
 
     ctx->flags = 0x44C;
     ctx->specular = 0;
     ctx->workBuffer = (void *)0x01F80000;
-    func_002B0400(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, lights);
+    opps_md_point4_init(ctx, thread, (OpusPool *)a0, (ScriptSub *)wave, lights);
 
     {
         /* DEBT(ORDER): Read the light level between the base level and ordered scissor stores. */

@@ -1,10 +1,10 @@
 /* tu_328 0x2b33f8-0x2b4630: low; ~op (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: EE kernel thread/semaphore wrappers (SDK) (see w10.h). */
-#define func_002B3938 _hdr_func_002B3938
+#define op_spr_alloc_tail _hdr_op_spr_alloc_tail
 #define op_spr_free _hdr_op_spr_free
-#define func_002B3A48 _hdr_func_002B3A48
-#define func_002B3C88 _hdr_func_002B3C88
-#define func_002B40E8 _hdr_func_002B40E8
+#define op_spr_free_tail _hdr_op_spr_free_tail
+#define op_debug_file_size_get _hdr_op_debug_file_size_get
+#define op_dump_words _hdr_op_dump_words
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
@@ -12,11 +12,11 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
 #include "ffx/platform_cd.h"
-#undef func_002B3938
+#undef op_spr_alloc_tail
 #undef op_spr_free
-#undef func_002B3A48
-#undef func_002B3C88
-#undef func_002B40E8
+#undef op_spr_free_tail
+#undef op_debug_file_size_get
+#undef op_dump_words
 
 extern u32 D_00551BD0;
 extern char D_00575B50[];
@@ -70,7 +70,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             float tt;
             d = func_002ED038((float)i++);
             /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at (compare
-             * func_002B6768 in op_2B4FF8.c); one instruction per statement */
+             * rcAngle2D in op_2B4FF8.c); one instruction per statement */
             __asm__ volatile(".set noat\n\tlui $1, %%hi(D_00575B48)\n\t.set at" : : : "$1");
             __asm__ volatile(".set noat\n\tld %0, %%lo(D_00575B48)($1)\n\t.set at" : "=r"(k));
             e = func_002EBC70(d, k);
@@ -289,11 +289,11 @@ void *op_spr_alloc(s32 a) {
     }
     *(s32 *)0x70003FE0 = a;
     __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, 0x3ff0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
-    func_00120108(D_00575B50);
+    DebugPrintf(D_00575B50);
     func_002EA328(1);
 }
 
-s32 func_002B3938(s32 arg0) {
+s32 op_spr_alloc_tail(s32 arg0) {
     s32 idx = D_004F4110;
     s32 v6;
     s32 v4;
@@ -307,7 +307,7 @@ s32 func_002B3938(s32 arg0) {
             return v4;
         }
     }
-    func_00120108(D_00575B68);
+    DebugPrintf(D_00575B68);
     *(s32 *)0 = 0;
 }
 
@@ -323,12 +323,12 @@ void op_spr_free(s32 n) {
     }
     *(s32 *)0x70003FE0 = n;
     __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, 0x3ff0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
-    func_00120108(D_00575B88);
+    DebugPrintf(D_00575B88);
     func_002EA328(1);
 }
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
-void func_002B3A48(s32 n) {
+void op_spr_free_tail(s32 n) {
     s32 idx = D_004F4110;
     s32 prev;
     if (idx > 0) {
@@ -339,18 +339,18 @@ void func_002B3A48(s32 n) {
         }
     }
     __asm__ volatile("sw $31, 0x0(%0)\n\tnop" : : "r"(0x70003F00));
-    func_00120108(D_00575BA0);
+    DebugPrintf(D_00575BA0);
     *(s32 *)0 = 0;
 }
 
-s32 func_002B3AC8(s32 arg0) {
+s32 op_spr_check_tail(s32 arg0) {
     if (arg0 + (s32)&D_00703F20 > (s32)D_00764130.address[D_004F4110 + 1]) {
         return -1;
     }
     return 0;
 }
 
-s32 func_002B3B08(s32 arg0) {
+s32 op_spr_check(s32 arg0) {
     if ((s32)&D_00764130 - arg0 < (s32)D_00703F20.address[D_004F3F80 + 1]) {
         return -1;
     }
@@ -380,13 +380,13 @@ int op_file_read(const char *path, void *buffer)
     }
     fd = sceOpen((int)path, 1);
     if (fd < 0) {
-        func_00120108(D_00575BC0, path);
+        DebugPrintf(D_00575BC0, path);
         func_002EA328(1);
     }
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     func_002F0008(msg, D_00575BD8, path, buffer, size);
-    func_00120108(msg);
+    DebugPrintf(msg);
     if (size != sceRead(fd, buffer, size)) {
         size = 0;
     }
@@ -394,7 +394,7 @@ int op_file_read(const char *path, void *buffer)
     FlushCache(0);
     return size;
 }
-int func_002B3C88(int a)
+int op_debug_file_size_get(int a)
 {
     u8 unused[0x400];
     int fd;
@@ -405,7 +405,7 @@ int func_002B3C88(int a)
     }
     fd = sceOpen(a, 1);
     if (fd < 0) {
-        func_00120108(D_00575BC0, a);
+        DebugPrintf(D_00575BC0, a);
         return 0;
     }
     size = sceLseek(fd, 0, 2);
@@ -505,12 +505,12 @@ static inline int opRandomInteger(int range, int signedRange)
     return integer;
 }
 
-int func_002B3D10(int range)
+int op_irandom(int range)
 {
     return opRandomInteger(range, 1);
 }
 
-int func_002B3D68(int range)
+int op_irandom_p(int range)
 {
     return opRandomInteger(range, 0);
 }
@@ -545,7 +545,7 @@ INCLUDE_HASM("game/op/op_2B33F8", func_002B3E38);
 
 
 
-void func_002B3EA8(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
+void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
 {
     MMI_SQ_ZERO(0, fifo);
     fifo->type = type;
@@ -554,7 +554,7 @@ void func_002B3EA8(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity)
     fifo->head = 0xFFFF;
 }
 
-int func_002B3ED0(OpPointFifo *fifo, const float *point, u16 parameter)
+int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter)
 {
     int i;
 
@@ -672,34 +672,34 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
 
 extern char D_00575C00[];
 extern char D_00575C28[];
-void func_002B40E8(const int *p, const char *label, int size)
+void op_dump_words(const int *p, const char *label, int size)
 {
     int n = size / 32;
 
-    func_00120108(D_00575C00, size, label, p);
+    DebugPrintf(D_00575C00, size, label, p);
     for (; n > 0; n--, p += 8) {
-        func_00120108(D_00575C28, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
+        DebugPrintf(D_00575C28, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
     }
 }
 
-void func_002B4190(const void *data, const char *label) {
-    func_002B40E8(data, label, 0x100);
+void op_dump_words_256(const void *data, const char *label) {
+    op_dump_words(data, label, 0x100);
 }
 
-void func_002B4198(const void *data, const char *label) {
-    func_002B40E8(data, label, 0x80);
+void op_dump_words_128(const void *data, const char *label) {
+    op_dump_words(data, label, 0x80);
 }
 
-void func_002B41A0(const void *data, const char *label) {
-    func_002B40E8(data, label, 0x40);
+void op_dump_words_64(const void *data, const char *label) {
+    op_dump_words(data, label, 0x40);
 }
 
-void func_002B41A8(const void *data, const char *label) {
-    func_002B40E8(data, label, 0x20);
+void op_dump_words_32(const void *data, const char *label) {
+    op_dump_words(data, label, 0x20);
 }
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, hand-managed return address, hand-managed stack pointer. */
-void func_002B41B0(const char *fmt, ...)
+void op_num(const char *fmt, ...)
 {
     __asm__ volatile(
         ".set noreorder\n\t"
@@ -760,7 +760,7 @@ void func_002B4340(void) {
     }
 }
 
-void func_002B4390(s32 a, s32 b) {
+void op_num_xy_set(s32 a, s32 b) {
     if (D_00764990.primary) {
         func_20675D8(a, b);
     }

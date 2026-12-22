@@ -9,12 +9,12 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 
-void func_0027F2E8(ParticleFrameCursor *dst, ShapeAnimation **p) {
+void KeLnsShpPlay_Reset(ParticleFrameCursor *dst, ShapeAnimation **p) {
     dst->elapsed = (*p)->frames[0].duration;
     dst->frame.index = 0;
 }
 
-void func_0027F300(ParticleShapePlayer *p)
+void KeLnsShpPlay_Step(ParticleShapePlayer *p)
 {
     ParticleFrameCursor *pos = p->pos;
     ShapeFrame *key;
@@ -37,7 +37,7 @@ void func_0027F300(ParticleShapePlayer *p)
     }
 }
 
-void func_0027F3A0(ParticleShapePlayer *p)
+void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
 {
     ShapeAnimation **anim = p->anim;
     ParticleFrameCursor *pos = p->pos;
@@ -48,7 +48,7 @@ void func_0027F3A0(ParticleShapePlayer *p)
     p->draw.params.otIndex = 0x11;
     p->draw.packet = D_006A3BCC;
     p->draw.flags |= 0xB0;
-    D_006A3BCC = func_002CD590(shapePacketAt(*anim, key->offset), &p->draw);
+    D_006A3BCC = op_shape_draw(shapePacketAt(*anim, key->offset), &p->draw);
 }
 
 /* Direct symbol for the view translation Z at D_006A39B0 + 0x38. */
@@ -200,14 +200,14 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
     }
 }
 
-void func_0027F928(ParticleLensWork *w)
+void KeLnsLens_InitBasis(ParticleLensWork *w)
 {
     sceVu0UnitMatrix(w->basis.rows);
     w->attenuation = 1.0f;
 }
 
 
-void func_0027F960(ParticleLineDraw *arg, int flags)
+void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
 {
     float m0[4][4];
     float m1[4][4];
@@ -289,7 +289,7 @@ void func_0027F960(ParticleLineDraw *arg, int flags)
         float f = it->fraction;
 
         pl.pos = &it->cursor;
-        func_0027F300(&pl);
+        KeLnsShpPlay_Step(&pl);
         cnt--;
         it++;
         px += sx * f;
@@ -301,17 +301,17 @@ void func_0027F960(ParticleLineDraw *arg, int flags)
         m0[0][0] = lens->transform[0].x * f * arg->axisScale[0];
         m0[1][1] = lens->transform[1].y * f * arg->axisScale[1];
         sceVu0MulMatrix(m1, arg->matrix, m0);
-        func_0027F3A0(&pl);
+        KeLnsShpPlay_Draw(&pl);
     }
 }
 
-void func_0027FC48(KeLnsSlot *s, ShapeAnimation **anim, int seed)
+void KeLnsLine_SetShp(KeLnsSlot *s, ShapeAnimation **anim, int seed)
 {
     int i;
 
     s->anim = anim;
     for (i = 0; i < s->count; i++) {
-        func_0027F2E8(&s->items[i].cursor, anim);
+        KeLnsShpPlay_Reset(&s->items[i].cursor, anim);
     }
     if ((s->flags & 1) == 0) {
         int r = seed;
@@ -323,7 +323,7 @@ void func_0027FC48(KeLnsSlot *s, ShapeAnimation **anim, int seed)
     }
 }
 
-void func_0027FD48(KeLnsSlot *o) {
+void KeLnsLine_Init(KeLnsSlot *o) {
     o->anim = 0;
     o->flags = 0;
     o->lens = (void *)&D_006EA450;
@@ -333,7 +333,7 @@ void func_0027FD48(KeLnsSlot *o) {
 
 
 
-void func_0027FD60(ParticleAttachDraw *arg, int flags)
+void KeLnsAttach_Draw(ParticleAttachDraw *arg, int flags)
 {
     float m[4][4];
     ParticleShapePlayer pl;
@@ -368,13 +368,13 @@ void func_0027FD60(ParticleAttachDraw *arg, int flags)
             pl.draw.color.channel[3] = (u8)((float)pl.draw.color.channel[3] * alpha);
         }
         pl.anim = w->anim;
-        func_0027F300(&pl);
+        KeLnsShpPlay_Step(&pl);
         pl.draw.flags = flags;
         pl.draw.matrix = m;
         pl.draw.secondMatrix = 0;
         __builtin_memset(&pl.draw.params, 0, sizeof(u32));
         __builtin_memset((u8 *)&pl.draw.params + offsetof(ShapeParams, otIndex), 0, sizeof(u32));
-        func_0027F3A0(&pl);
+        KeLnsShpPlay_Draw(&pl);
     }
 }
 
@@ -383,7 +383,7 @@ void func_0027FF00(AttachWork *o) {
     o->lens = (void *)&D_006EA450;
 }
 
-void func_0027FF18(ParticleTimedDraw *arg, int flags)
+void KeLnsStretch_Draw(ParticleTimedDraw *arg, int flags)
 {
     float m[4][4];
     ParticleShapePlayer pl;
@@ -430,19 +430,19 @@ void func_0027FF18(ParticleTimedDraw *arg, int flags)
         pl.draw.color.channel[3] = (u8)((float)b * alpha * a);
     }
     pl.anim = w->anim;
-    func_0027F300(&pl);
+    KeLnsShpPlay_Step(&pl);
     pl.draw.flags = flags;
     pl.draw.matrix = m;
     pl.draw.secondMatrix = 0;
     __builtin_memset(&pl.draw.params, 0, sizeof(u32));
     pl.draw.params.otIndex = 0;
     pl.draw.params.depthBias = 0;
-    func_0027F3A0(&pl);
+    KeLnsShpPlay_Draw(&pl);
 }
 
-void func_00280150(AttachWork *w, ShapeAnimation **p) {
+void KeLnsAttach_SetShp(AttachWork *w, ShapeAnimation **p) {
     w->anim = p;
-    func_0027F2E8(&w->cursor, p);
+    KeLnsShpPlay_Reset(&w->cursor, p);
 }
 
 void func_00280168(AttachWork *o) {
@@ -450,7 +450,7 @@ void func_00280168(AttachWork *o) {
     o->lens = (void *)&D_006EA450;
 }
 
-void func_00280180(ParticleTimedDraw *arg, int flags)
+void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
 {
     float m[4][4];
     ParticleShapePlayer pl;
@@ -515,14 +515,14 @@ void func_00280180(ParticleTimedDraw *arg, int flags)
         pl.draw.color.channel[3] = (u8)((float)pl.draw.color.channel[3] * alpha * inv);
     }
     pl.anim = w->anim;
-    func_0027F300(&pl);
+    KeLnsShpPlay_Step(&pl);
     pl.draw.flags = flags;
     pl.draw.matrix = m;
     pl.draw.secondMatrix = 0;
     __builtin_memset(&pl.draw.params, 0, sizeof(u32));
     pl.draw.params.otIndex = 0;
     pl.draw.params.depthBias = 0;
-    func_0027F3A0(&pl);
+    KeLnsShpPlay_Draw(&pl);
 }
 
 void func_002803A8(AttachWork *o) {

@@ -14,7 +14,7 @@ u8 *func_00193C80(W3Voice *v) {
     return 0;
 }
 
-int func_00193CB0(int n) {
+int rcPad16(int n) {
     int r = n % 16;
 
     if (r != 0) {
@@ -31,7 +31,7 @@ void rcbgPreLoad(W3Reader *r) {
     if (g_pMainWork != 0) {
         core = g_pMainWork->core;
     }
-    func_0019DE78(r, core, 4);
+    rcdtParseGetBin(r, core, 4);
     core->pool = core->pools = _rcAlloc(core->npool * sizeof(W3Pool), D_0056D810, 0x29);
     for (i = 0; i < core->npool; i++) {
         rcbgSceneInit(&core->pools[i]);
@@ -41,7 +41,7 @@ void rcbgPreLoad(W3Reader *r) {
 void rcbgSceneLoad(W3Pool *p, W3Reader *r) {
     int i;
 
-    func_0019DE78(r, &p->count, 4);
+    rcdtParseGetBin(r, &p->count, 4);
     rcdtParseAdvance(r, 0xC);
     if (p->count > 0) {
         p->voices = _rcAlloc(p->count * sizeof(W3Voice), D_0056D810, 0x42);
@@ -49,11 +49,11 @@ void rcbgSceneLoad(W3Pool *p, W3Reader *r) {
             rcbgLayerLoad(&p->voices[i], r);
         }
     }
-    func_0019DE78(r, p->blk70, 0x10);
-    func_0019DE78(r, p->blk80, 0x10);
-    func_0019DE78(r, p->blk90, 0x10);
-    func_0019DE78(r, &p->iB0, 4);
-    func_0019DE78(r, &p->i64, 4);
+    rcdtParseGetBin(r, p->blk70, 0x10);
+    rcdtParseGetBin(r, p->blk80, 0x10);
+    rcdtParseGetBin(r, p->blk90, 0x10);
+    rcdtParseGetBin(r, &p->iB0, 4);
+    rcdtParseGetBin(r, &p->i64, 4);
     rcbgSceneChkLayer(p);
     rcbgSceneSetMatrix(p);
 }
@@ -72,7 +72,7 @@ void rcbgSceneChkLayer(W3Pool *t) {
     }
     rcbgSceneChkSortLayer(t);
     if (t->i100) {
-        func_0018F5E8(D_0056D820);
+        rcPrint(D_0056D820);
     }
 }
 
@@ -146,7 +146,7 @@ void rcbgSceneModelLoad(W3Pool *owner, W3Reader *r) {
     rcbgSceneAddObject(owner, o);
 }
 
-void func_001941A0(W3Pool *owner, W3Reader *r) {
+void rcbgSceneTrxLoad(W3Pool *owner, W3Reader *r) {
     W3Img *o = rcbgTrxNew();
 
     rcbgTrxLoad(o, r);
@@ -159,20 +159,20 @@ void rcbgLayerLoad(W3Voice *v, W3Reader *r) {
     int n;
 
     rcbgLayerInit(v);
-    func_0019DE78(r, v, 0x90);
-    func_0019DE78(r, &n, 4);
+    rcdtParseGetBin(r, v, 0x90);
+    rcdtParseGetBin(r, &n, 4);
     rcdtParseAdvance(r, 0xC);
     if (n > 0) {
         rcbgAnimeSetDataCnt(anim, n);
-        func_0019DE78(r, anim->frames, anim->n * 4);
+        rcdtParseGetBin(r, anim->frames, anim->n * 4);
         if ((anim->n * 4) & 0xF) {
             rcdtParseAdvance(r, 0x10 - ((anim->n * 4) & 0xF));
         }
         anim->img = rcbgTrxNew();
         rcbgTrxLoad(anim->img, r);
     }
-    func_0019DE78(r, &tex->mode, 1);
-    func_0019DE78(r, &tex->delay, 1);
+    rcdtParseGetBin(r, &tex->mode, 1);
+    rcdtParseGetBin(r, &tex->delay, 1);
     rcdtParseAdvance(r, 0xE);
     tex->img = rcbgTrxNew();
     rcbgTrxLoad(tex->img, r);
@@ -194,23 +194,23 @@ void rcbgLayerLoadCalcCenter(W3Voice *v) {
 void rcbgModelLoad(S2Vt *o, W3Reader *r) {
     int n;
 
-    func_0019DE78(r, &o->flags, 4);
-    func_0019DE78(r, &n, 4);
+    rcdtParseGetBin(r, &o->flags, 4);
+    rcdtParseGetBin(r, &n, 4);
     o->data = _rcAlloc(n, D_0056D810, 0x12B);
-    func_0019DE78(r, o->data, n);
-    func_0019DE78(r, o->drawState.bytes, 0x70);
-    func_0019DE78(r, &o->v90, 0x20);
-    func_0019DE78(r, &o->fB0, 0x10);
-    func_0019DE78(r, o->matC0, 0x40);
-    func_0019DE78(r, o->mat100, 0x40);
+    rcdtParseGetBin(r, o->data, n);
+    rcdtParseGetBin(r, o->drawState.bytes, 0x70);
+    rcdtParseGetBin(r, &o->v90, 0x20);
+    rcdtParseGetBin(r, &o->fB0, 0x10);
+    rcdtParseGetBin(r, o->matC0, 0x40);
+    rcdtParseGetBin(r, o->mat100, 0x40);
 }
 
 void rcbgTrxLoad(W3Img *o, W3Reader *r) {
-    func_0019DE78(r, &o->bitbltbuf, 8);
-    func_0019DE78(r, &o->trxpos, 8);
-    func_0019DE78(r, &o->trxreg, 8);
-    func_0019DE78(r, &o->frameCount, 4);
-    func_0019DE78(r, &o->stride, 4);
+    rcdtParseGetBin(r, &o->bitbltbuf, 8);
+    rcdtParseGetBin(r, &o->trxpos, 8);
+    rcdtParseGetBin(r, &o->trxreg, 8);
+    rcdtParseGetBin(r, &o->frameCount, 4);
+    rcdtParseGetBin(r, &o->stride, 4);
     o->buf = r->cur;
     rcdtParseAdvance(r, o->frameCount * o->stride);
     func_0019A420(o);

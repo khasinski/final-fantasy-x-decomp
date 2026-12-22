@@ -13,9 +13,9 @@
 #include "ffx/particle_work_ext.h"
 
 void opus_chara_rgba_set(Chr *a0, int a1, s32 a2);
-void func_002A26B0(Chr *a0, int a1, s32 a2);
+void opus_chara_weapon_rgba_set(Chr *a0, int a1, s32 a2);
 void opus_chara_status_rgb_set(Chr *, s32);
-void func_00110C30(Chr *, s32, float);
+void Ch_ModelSetAlpha(Chr *, s32, float);
 
 /* INLINE_ASM: Clamp float RGBA vector at off(base) to [0, 255] via VU0 and pack to 32-bit RGBA via MMI.
  * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions + MMI ppach/ppacb.
@@ -132,14 +132,14 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
             f = 1.99f;
         }
         pc += 3;
-        func_00110C30(chr, a1, f);
+        Ch_ModelSetAlpha(chr, a1, f);
         break;
     case 0x4000:
         {
             u32 rgba;
             Ch_DrawCalcShade(chr, &th->result.vectors[0].x, &th->result.vectors[0].y, &th->result.vectors[0].z);
             th->result.vectors[0].w = Ch_DrawGetModelAlpha(chr, 0);
-            func_002B5978(th->result.values[0], th->result.values[0], 256.0f);
+            op_xyz_scale(th->result.values[0], th->result.values[0], 256.0f);
             OP_CLAMP_RGBA(rgba, th, 0, r2);
             sub->data.draw.color.word = rgba;
             pc += 1;
@@ -148,7 +148,7 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
     case 0x6000:
         OP_CLAMP_RGBA(rgba7, sub, 0x40, r2);
         pc += 1;
-        func_002A26B0(chr, rgba7, th->inBattle);
+        opus_chara_weapon_rgba_set(chr, rgba7, th->inBattle);
         break;
     }
     return (u16 *)pc;
@@ -200,7 +200,7 @@ void opus_chara_rgba_set(Chr *a0, int a1, s32 a2)
     }
 }
 
-void func_002A26B0(Chr *a0, int a1, s32 a2)
+void opus_chara_weapon_rgba_set(Chr *a0, int a1, s32 a2)
 {
     float vec[0x100];
     float *vp = vec;
@@ -273,15 +273,15 @@ void opus_chara_status_rgb_set(Chr *a0, s32 a1)
                      :
                      : "r"(vp), "r"(st)
                      : "$2", "$3", "memory");
-    func_00110530(a0, vec[0], vec[1], vec[2]);
+    Ch_SetShadeColEffect(a0, vec[0], vec[1], vec[2]);
     if (a1 != 0) {
         a0 = MsGetWeaponHandle(h0e, 0);
         if (a0 != 0) {
-            func_00110530(a0, vec[0], vec[1], vec[2]);
+            Ch_SetShadeColEffect(a0, vec[0], vec[1], vec[2]);
         }
         a0 = MsGetWeaponHandle(h0e, 1);
         if (a0 != 0) {
-            func_00110530(a0, vec[0], vec[1], vec[2]);
+            Ch_SetShadeColEffect(a0, vec[0], vec[1], vec[2]);
         }
     }
 }
@@ -458,8 +458,8 @@ extern s8 D_00373680[];
 extern char D_005755E8[];
 extern char D_00575618[];
 
-int func_002963E0(int idx);
-int func_00296430(int idx);
+int opus_get_monster_gstex(int idx);
+int opus_get_monster_gsclut(int idx);
 struct Oef2Hdr;
 void func_002B4BA8(struct Oef2Hdr *base, int a1, int a2, int a3, int a4);
 void func_002EA328(int code);
@@ -578,7 +578,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             if ((D_00703E20.textureMask.used[idx] & 0x80) == 0) {
-                int t0 = func_002963E0(idx);
+                int t0 = opus_get_monster_gstex(idx);
                 int t1;
                 Oef2Texture *tex;
                 Oef2Clut *clut;
@@ -586,7 +586,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                 if (t0 == 0) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
-                t1 = func_00296430(idx);
+                t1 = opus_get_monster_gsclut(idx);
                 if (t1 == 0) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
@@ -641,11 +641,11 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             break;
         err:
             if (D_00764990.mirror != 0) {
-                func_00120108(D_005755E8);
+                DebugPrintf(D_005755E8);
                 p_next = p + 2;
                 goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else {
-                func_00120108(D_00575618);
+                DebugPrintf(D_00575618);
                 func_002EA328(1);
             }
         }
@@ -824,7 +824,7 @@ u16 *opu_texture_load(ScriptThread *o, u16 *instruction)
     return (u16 *)p;
 }
 
-u16 *func_002A3600(ScriptThread *c, u16 *pc) {
+u16 *ope_blur(ScriptThread *c, u16 *pc) {
     ScriptSub *a;
 
     a = c->sub;
@@ -837,7 +837,7 @@ u16 *func_002A3600(ScriptThread *c, u16 *pc) {
         break;
     case 0x1000:
         pc++;
-        func_002AEFB8(a);
+        opus_blur_path3(a);
         break;
     }
     return pc;
@@ -1181,7 +1181,7 @@ void op_chara_hsv(Chr *chr, OpPaletteSnapshot *buf, int a, int b, int c, int d)
     }
 }
 
-void func_002A3D88(u32 *dst, const u32 *src, int count, int hue, int saturation, int value, int blend)
+void op_map_hsv(u32 *dst, const u32 *src, int count, int hue, int saturation, int value, int blend)
 {
     enum { blockColors = 256 };
     u32 *d;

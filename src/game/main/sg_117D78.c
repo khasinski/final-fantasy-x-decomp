@@ -209,7 +209,7 @@ void Sg_FadeReset(void)
     D_0058041C = 0;
 }
 
-s16 func_00117FF8(void)
+s16 Sg_FadeGetCounter(void)
 {
     return D_0058041C;
 }
@@ -251,7 +251,7 @@ void Sg_SetFocus(s32 i, s32 v)
     }
 }
 
-void func_001180F0(void)
+void Sg_ToggleEnableFocus(void)
 {
     D_00580444 = (D_00580444 + 1) & 1;
     if (D_00580444) {
@@ -619,7 +619,7 @@ void Sg_AccSetClear(int a, int b, int c, int d)
     D_0058044C = d;
 }
 
-void func_00118F98(void)
+void Sg_AccInit(void)
 {
     Sg_AccSetAlpha(0, 0);
     Sg_AccSetDrawMap(0);
@@ -629,7 +629,7 @@ void func_00118F98(void)
     Sg_AccSetClear(0, 0, 0, 0);
 }
 
-s32 func_00118FE8(void)
+s32 Sg_DrawGetBase(void)
 {
     return D_005803D0;
 }
@@ -639,22 +639,22 @@ s32 Sg_VramGetAddrZ(void)
     return 0x84000;
 }
 
-s32 func_00119008(void)
+s32 Sg_VramGetAddrDisp(void)
 {
     return D_005803D4;
 }
 
-s32 func_00119018(void)
+s32 Sg_VramGetAddrDraw(void)
 {
     return D_005803D0;
 }
 
-void func_00119028(s8 v)
+void Sg_DrawSetClearIgnore(s8 v)
 {
     D_00307EB4 = v;
 }
 
-void func_00119038(s8 v)
+void Sg_DrawSetClearIgnoreZ(s8 v)
 {
     D_00307EB5 = v;
 }

@@ -57,7 +57,7 @@ int Native_00e1_GetBattleStatusSys(void) {
 int Native_00ac_SetSaveDicValue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00148758(v);
+    AtelSetSaveLocationArea(v);
     return v;
 }
 
@@ -69,7 +69,7 @@ int Native_00ad_SetSaveDicIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_00ae_GetSaveDic(void) {
-    return func_001487D0();
+    return AtelGetPlaceId();
 }
 
 int Native_00af_SetBattleSceneGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

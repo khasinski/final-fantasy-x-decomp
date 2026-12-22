@@ -32,7 +32,7 @@ void Sg_SetMapAlphaFast();
 extern AtelBattleEndStatus D_0058E3F8;
 extern u8 D_0058F918;
 extern u8 D_0058F919;
-void func_0010A220(Chr *c);
+void Ch_NeckSetTargetCamera(Chr *c);
 int MsScreenCheckShake(int v);
 int Ch_CheckHandle(Chr *chr);
 
@@ -69,16 +69,16 @@ extern AtelOperation D_0030B9C0[];
 
 
 void Ch_WorkRestore(Chr *dst, Chr *src);
-void func_00138C08(void);
+void AtelClearSepGroupMask(void);
 void *func_00265F18(void);
 extern char D_0056AD50[];
 extern s32 D_0058E42C;
 
 extern int D_0058E3E0;
-void func_0013A940();
+void AtelUpdatePadState();
 void AtelUpdateWindowStatus(void);
-void func_0014E800(void);
-void func_0013AC00(void);
+void AtelRemoveActorBuffer(void);
+void AtelClearBasicWorkCache(void);
 
 SaTask *task_create_in_group(int group, SaTaskEntry entry, int arg, int priority);
 
