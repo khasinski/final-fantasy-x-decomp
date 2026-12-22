@@ -262,8 +262,10 @@ typedef union {
 
 void ovl_09208_dfa0(EffectUpdate_09208 *update)
 {
-    register void *r2 __asm__("$2");
-    register int r3 __asm__("$3");
+    /* DEBT(TYPE): unpinned int/ptr locals change regalloc on pinned $2/$3 */
+    typedef union { void *p; int i; } RegS;
+    register RegS r2 __asm__("$2");
+    register RegS r3 __asm__("$3");
     register void *r4 __asm__("$4");
     register int r5 __asm__("$5");
     register void *r6 __asm__("$6");
@@ -522,9 +524,9 @@ dispatch:
                 extern SceneTranslation translations[2] asm("D_01B08F40");
                 EgoVec *scale = &scales[0];
                 EgoStdMatInit *link = &command.component;
-                r2 = &D_01B00AB0;
+                r2.p = &D_01B00AB0;
                 command.component.obj = particleTransform0;
-                message->component.parent = r2;
+                message->component.parent = r2.p;
                 scale->v.x = 1.0f;
                 scale->v.y = 1.0f;
                 scale->v.w = 0.080000006f;
@@ -587,13 +589,13 @@ dispatch:
                 /* DEBT(ORDER): Load the program table before storing the particle object. */
                 void *heap = &D_01B1E340;
                 r6 = *(EgoPartRes **)&D_01B1E36C;
-                r3 = 8;
+                r3.i = 8;
                 command.particle.obj = particle;
                 message->particle.parent = &D_01B00D30;
                 command.particle.transform = particleTransform4;
                 command.particle.res = r6;
                 message->particle.heap = heap;
-                message->particle.idx = r3;
+                message->particle.idx = r3.i;
             }
             func_01B1BF88(&message->particle);
             frame = object->stateFrames;
@@ -665,9 +667,9 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0xF) {
             r4 = &D_01B0BC50;
-            r3 = 0x96;
+            r3.i = 0x96;
 
-            ((CompanionController *)r4)->state = r3;
+            ((CompanionController *)r4)->state = r3.i;
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
@@ -694,8 +696,8 @@ dispatch:
                 ((EgoStdMatInit *)&command)->n2 = scaleNode1;
                 func_01B18FB0(link);
             }
-            r3 = 7;
-            prepareParticleProgram(&command.particle, &message->particle, &D_01B0AAC0[1], particleTransform1, r3);
+            r3.i = 7;
+            prepareParticleProgram(&command.particle, &message->particle, &D_01B0AAC0[1], particleTransform1, r3.i);
             func_01B1BF88(&message->particle);
             object->stateFrames = 0;
             frame = 0;
@@ -773,13 +775,13 @@ dispatch:
             func_01B18FB0(&message->component);
             {
                 EgoNdPart *obj = &D_01B0AAC0[2];
-                r3 = (int)D_01B1E36C;
-                r2 = (void *)2;
+                r3.p = D_01B1E36C;
+                r2.i = 2;
                 command.particle.transform = particleTransform2;
-                command.particle.res = (EgoPartRes *)r3;
+                command.particle.res = r3.p;
                 command.particle.obj = obj;
                 message->particle.heap = &D_01B1E340;
-                message->particle.idx = (int)r2;
+                message->particle.idx = r2.i;
                 message->particle.parent = &D_01B00D30;
             }
             func_01B1BF88(&message->particle);
@@ -849,9 +851,9 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x1E) {
             r4 = &D_01B0BC50;
-            r3 = 0xC8;
+            r3.i = 0xC8;
 
-            ((CompanionController *)r4)->state = r3;
+            ((CompanionController *)r4)->state = r3.i;
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
@@ -860,9 +862,9 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x32) {
             r4 = &D_01B0B9D8;
-            r3 = 0x32;
+            r3.i = 0x32;
 
-            ((CharacterController *)r4)->state = r3;
+            ((CharacterController *)r4)->state = r3.i;
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
