@@ -171,13 +171,13 @@ void *TkMalloc(s32 size)
     return user_malloc(n, 4, 0, -1);
 }
 
-void TkMemLock(int unused)
+void TkMemLock(void *unused)
 {
     Sg_MemCheck(0, g_TkMemCheckFileName, 0x173);
     Sg_MemCheck(1, g_TkMemCheckFileName, 0x174);
 }
 
-void TkMemUnlock(int unused)
+void TkMemUnlock(void *unused)
 {
     Sg_MemCheck(0, g_TkMemCheckFileName, 0x17E);
     Sg_MemCheck(1, g_TkMemCheckFileName, 0x17F);
@@ -281,7 +281,7 @@ void TkParseStartMapText(u8 *s)
             tok[0] = '\0';
             if (c == '\r' || c == '\n' || c == 0x1A || c == '\0') {
                 if (active) {
-                    if (func_002F05E8(name, (const void *)Sg_GetUserName()) == 0) {
+                    if (func_002F05E8(name, Sg_GetUserName()) == 0) {
                         if (val1 >= 0) {
                             TkSetLocalStartMapIndex(val1, val2);
                         }
@@ -429,7 +429,7 @@ void TkRemoveScene(void)
 
 void *Math_RoundUp(void *buffer, u32 alignment)
 {
-    u32 addr = (u32)buffer;
+    uptr addr = (uptr)buffer;
 
     return (void *)((addr + alignment - 1) / alignment * alignment);
 }
@@ -479,7 +479,7 @@ void TkVU1SyncPath(void)
     TkGsSyncPath(0, 0);
 }
 
-void TkVU1SendChain(int a)
+void TkVU1SendChain(void *chain)
 {
     DmaChannel *p;
 
@@ -489,12 +489,12 @@ void TkVU1SendChain(int a)
     SYNC_P();
     p = sceDmaGetChan(1);
     p->chcr.word |= 0x40;
-    sceDmaSend(p, (void *)a);
+    sceDmaSend(p, chain);
 }
 
 void TkSendVU1ChainIfRequested(void)
 {
-    int r;
+    void *r;
 
     func_0014E7F8();
     r = func_2065BA8(0, 0, 0);

@@ -25,7 +25,7 @@ int TkMcGetLoadFilePos(int i)
     return g_TkMcLoadFilePos[i];
 }
 
-int TkMcSync(int mode, int a, int b)
+int TkMcSync(int mode, int *command, int *result)
 {
     int v0;
     int v1;
@@ -42,27 +42,27 @@ int TkMcSync(int mode, int a, int b)
         }
     }
     t = v0;
-    if (a != 0) {
-        *(int *)a = t;
+    if (command != 0) {
+        *command = t;
     }
-    if (b != 0) {
-        *(int *)b = v1;
+    if (result != 0) {
+        *result = v1;
     }
     return r;
 }
 
-int MenuSave_McSync(int mode, int a, int b)
+int MenuSave_McSync(int mode, int *command, int *result)
 {
     int r;
 
     if (mode == 0) {
         do {
-            r = TkMcSync(1, a, b);
+            r = TkMcSync(1, command, result);
             TkBusyWait(1000000);
         } while (r == 0);
         return r;
     }
-    return TkMcSync(mode, a, b);
+    return TkMcSync(mode, command, result);
 }
 
 int TkMcSetFileInfo(const char *name, McTblGetDir *info, u32 flags)

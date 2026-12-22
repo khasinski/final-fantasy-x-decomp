@@ -89,7 +89,7 @@ typedef struct {
     s32 w1C;
     s32 w20;
     s32 w24;
-    int (**fn)(int);
+    sptr (**fn)(int); /* number or text address */
     void *p2C;
     s32 w30;
     void *p34;
@@ -97,7 +97,7 @@ typedef struct {
 
 extern To169278Ent *g_SaMenuCurRecord;
 extern To169278Ent *g_SaMenuShownList;
-extern s32 g_SaMenuCurRecordOffset;
+extern sptr g_SaMenuCurRecordOffset;
 typedef union {
     s32 w;
     u16 h;
@@ -106,7 +106,7 @@ typedef union {
 extern ToRegVal *_to_g_SaMenuValueSlots __asm__("g_SaMenuValueSlots");
 extern SaTaskGroup *g_SaMenuTaskGroup;
 extern To30E070 _to_g_HddMenuEnterFunc __asm__("g_HddMenuEnterFunc");
-extern int (**g_SaMenuCondFuncs)(int);
+extern sptr (**g_SaMenuCondFuncs)(int);
 void TOMenuHelpSetExtMode(int, int);
 void TOMenuTermHelp(void);
 void ResetRecords(void);
@@ -114,7 +114,7 @@ u8 *MsgExpandCodes(u8 *, u8 *, int, int *, int *);
 u16 TOMenuGetControlPad(void);
 u16 TOMenuGetControlPadTrg(void);
 u16 TOMenuGetControlPadRep(void);
-int SaMenu_loadSbinTextures(s32);
+int SaMenu_loadSbinTextures(sptr);
 
 void MenuCursorBlocked(void)
 {
@@ -165,7 +165,7 @@ void MenuCursorBlocked(void)
         return;
     }
     for (i = 0; i < g_SaMenuListCount; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (s32)g_SaMenuLists);
+        s32 *hdr = (s32 *)((i * 8) + (sptr)g_SaMenuLists);
         To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         int n = *(s16 *)(hdr + 1);
         int j;
@@ -252,8 +252,8 @@ void MenuCursorStep(ToRegVal *arg0)
             if (target != 0 && g_SaMenuLists != 0) {
                 for (i = 0; i < g_SaMenuListCount; i++) {
                     s32 idx8 = i * 8;
-                    s32 *hdr = (s32 *)(idx8 + (s32)g_SaMenuLists);
-                    register s32 base __asm__("$4") = g_SaMenuData;
+                    s32 *hdr = (s32 *)(idx8 + (sptr)g_SaMenuLists);
+                    register sptr base __asm__("$4") = g_SaMenuData;
                     register s32 off __asm__("$2") = hdr[0];
                     int n = *(s16 *)(hdr + 1);
                     register To169278Ent *p __asm__("$17") = (To169278Ent *)(base + off);
@@ -291,7 +291,7 @@ void MenuCursorStep(ToRegVal *arg0)
                                 }
                                 g_SaMenuCurRecordOffset = g_SaMenuCurList - g_SaMenuData;
                                 if (p->h1C != 0) {
-                                    s32 *tbl = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E << 3));
+                                    s32 *tbl = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E << 3));
                                     int k;
 
                                     for (k = 0; k < p->h1C; k++, tbl += 2) {
@@ -415,7 +415,7 @@ retry_top:
     if (g_SaMenuLists != 0) {
         s32 *hdr;
         idx = g_SaMenuCurList;
-        hdr = (s32 *)((idx * 8) + (s32)g_SaMenuLists);
+        hdr = (s32 *)((idx * 8) + (sptr)g_SaMenuLists);
         p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         n = *(s16 *)(hdr + 1);
 
@@ -441,13 +441,13 @@ retry_top:
         s32 *hdr;
 
         idx = g_SaMenuCurList;
-        hdr = (s32 *)((idx * 8) + (s32)g_SaMenuLists);
+        hdr = (s32 *)((idx * 8) + (sptr)g_SaMenuLists);
         p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         n = *(s16 *)(hdr + 1);
         curIdx = idx;
         changed = (p != g_SaMenuShownList);
         if (g_SaMenuCurRecord == 0) {
-            g_SaMenuCurRecordOffset = (s32)p;
+            g_SaMenuCurRecordOffset = (sptr)p;
         } else {
             g_SaMenuCurRecordOffset = idx - g_SaMenuData;
         }
@@ -478,10 +478,10 @@ retry_top:
                     }
                 }
             } else {
-                MsgExpandCodes((u8 *)g_MsgExpandBuf, (u8 *)g_SaMenuData + *(s32 *)((argA * 4) + ((p->h16 * 4) + (s32)g_SaMenuTexts)), argB, &flag0, 0);
+                MsgExpandCodes((u8 *)g_MsgExpandBuf, (u8 *)g_SaMenuData + *(s32 *)((argA * 4) + ((p->h16 * 4) + (sptr)g_SaMenuTexts)), argB, &flag0, 0);
                 if (flag0 != 0) {
                     for (idx = 0; idx < g_SaMenuListCount; idx++) {
-                        s32 *hdr2 = (s32 *)((idx * 8) + (s32)g_SaMenuLists);
+                        s32 *hdr2 = (s32 *)((idx * 8) + (sptr)g_SaMenuLists);
 
                         p = (To169278Ent *)(g_SaMenuData + hdr2[0]);
                         n = *(s16 *)(hdr2 + 1);
@@ -490,7 +490,7 @@ retry_top:
                                 g_SaMenuCurList = idx;
                                 g_SaMenuCurRecordOffset = idx - g_SaMenuData;
                                 if (p->h1C != 0) {
-                                    s32 *initPairs = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E * 8));
+                                    s32 *initPairs = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E * 8));
                                     int r;
                                     for (r = 0; r < p->h1C; r++, initPairs += 2) {
                                         _to_g_SaMenuValueSlots[initPairs[0]].w = initPairs[1];
@@ -592,7 +592,7 @@ void MenuTextCode(u8 **a0, u8 **a1, int a2)
 {
     u32 maxDigit;
     u8 *dst = *a0;
-    int strAddr;
+    sptr strAddr;
     u8 *src = *a1;
     int val = 0;
     int i;
@@ -709,7 +709,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
         stack[i] = 0;
     }
     for (;;) {
-        if ((s32)dst - (s32)g_MsgExpandBuf >= 0x4000) {
+        if ((sptr)dst - (sptr)g_MsgExpandBuf >= 0x4000) {
             yiAssert(0, g_AssertErrPrefix, g_MsgBufferOverMsg);
         }
         c = *src++;
@@ -964,7 +964,7 @@ typedef struct {
     s8 b2B;
 } To16AB78Arg;
 
-extern int (**g_SaMenuCondFuncs)(int);
+extern sptr (**g_SaMenuCondFuncs)(int);
 
 int MenuRecordCondition(To16AB78Arg *p)
 {
@@ -1039,7 +1039,8 @@ typedef struct {
 } To78E498;
 
 extern To78E498 _to_D_0078E498 __asm__("D_0078E498");
-extern s32 g_HddProgressPicData, g_HddWallPicData, g_KernelPostRequestArg, g_KernelPostRequestKind;
+extern sptr g_HddProgressPicData, g_HddWallPicData;
+extern s32 g_KernelPostRequestArg, g_KernelPostRequestKind;
 extern void hdd_DrawProgress(void);
 extern void hdd_kabe_disp(void);
 extern void menu_list_drawShape(u8 *, To16AC00Ent *, int, int);
@@ -1076,7 +1077,7 @@ void menu_list_draw(void)
         hdd_kabe_disp();
     }
     if (g_SaMenuLists != 0) {
-        u8 *hdr = (u8 *)((g_SaMenuCurList * 8) + (s32)g_SaMenuLists);
+        u8 *hdr = (u8 *)((g_SaMenuCurList * 8) + (sptr)g_SaMenuLists);
         ent = (To16AC00Ent *)(g_SaMenuData + *(s32 *)hdr);
         count = *(s16 *)(hdr + 4);
         func_002DA610(0, 0);
@@ -1173,7 +1174,7 @@ void menu_list_draw(void)
             switch (ent->b00) {
             case 0:
                 if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
-                    u8 *src = (u8 *)g_SaMenuData + *(s32 *)((r18 * 4) + ((ent->h16 * 4) + (s32)g_SaMenuTexts));
+                    u8 *src = (u8 *)g_SaMenuData + *(s32 *)((r18 * 4) + ((ent->h16 * 4) + (sptr)g_SaMenuTexts));
                     g_MenuListTextCodeFlag = 0;
                     g_SaMenuNumFlag = 0;
                     MsgExpandCodes((u8 *)g_MsgExpandBuf, src, r24, 0, &flag);
@@ -1334,8 +1335,9 @@ void menu_list_draw(void)
 
 void SaMenu_End(void)
 {
-    extern s32 g_HddSystemCnfSize, g_HddProgressPicData, g_HddWallPicData, g_HddResourceData;
-    extern s32 dvd_hdd_copy_system_cnf_buff;
+    extern s32 g_HddSystemCnfSize;
+    extern sptr g_HddResourceData;
+    extern u8 *dvd_hdd_copy_system_cnf_buff;
 
     g_SaMenuData = 0;
     g_SaMenuValueSlots = 0;
@@ -1386,7 +1388,7 @@ typedef union {
 extern s32 g_SaMenuVramBase;
 extern To16B5B0Tex _to_g_SaMenuTextures[] __asm__("g_SaMenuTextures");
 
-int SaMenu_loadSbinTextures(s32 arg0)
+int SaMenu_loadSbinTextures(sptr arg0)
 {
     u8 sp[0x60];
     u8 *base = (u8 *)arg0;
@@ -1480,7 +1482,7 @@ typedef struct {
 
 void ResetRecords(void)
 {
-    To16B838Hdr *hdr = (To16B838Hdr *)((g_SaMenuCurList * 8) + (s32)g_SaMenuLists); /* DEBT(CAST): index-first address sum, as in MenuCursorBlocked */
+    To16B838Hdr *hdr = (To16B838Hdr *)((g_SaMenuCurList * 8) + (sptr)g_SaMenuLists); /* DEBT(CAST): index-first address sum, as in MenuCursorBlocked */
     int j;
     int n = hdr->cnt;
     To16B838Ent *p = (To16B838Ent *)((u8 *)g_SaMenuData + hdr->off);
@@ -1505,7 +1507,7 @@ void FindRecordFlagged(void)
         return;
     }
     for (i = 0; i < g_SaMenuListCount; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (s32)g_SaMenuLists);
+        s32 *hdr = (s32 *)((i * 8) + (sptr)g_SaMenuLists);
         To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         int n = *(s16 *)(hdr + 1);
         int j;
@@ -1517,7 +1519,7 @@ void FindRecordFlagged(void)
                 g_SaMenuCurList = i;
                 g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->h1C != 0) {
-                    s32 *q = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E << 3));
+                    s32 *q = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E << 3));
                     int k;
 
                     for (k = 0; k < p->h1C; k++, q += 2) {
@@ -1543,7 +1545,7 @@ void FindRecordAt(void)
         return;
     }
     for (i = 0; i < g_SaMenuListCount; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (s32)g_SaMenuLists);
+        s32 *hdr = (s32 *)((i * 8) + (sptr)g_SaMenuLists);
         To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         int n = *(s16 *)(hdr + 1);
         int j;
@@ -1555,7 +1557,7 @@ void FindRecordAt(void)
                 g_SaMenuCurList = i;
                 g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->h1C != 0) {
-                    s32 *q = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E << 3));
+                    s32 *q = (s32 *)((sptr)g_SaMenuValuePairs + (p->h1E << 3));
                     int k;
 
                     for (k = 0; k < p->h1C; k++, q += 2) {
@@ -1570,10 +1572,10 @@ void FindRecordAt(void)
 
 extern char g_HelpMemGetAssertMsg[];
 
-int HelpMem_Get(int a0, int a1)
+sptr HelpMem_Get(int a0, int a1)
 {
     int max = TOMenuGetHelpWorkSize();
-    int ret;
+    sptr ret;
 
     if (a0 == 0) {
         g_HelpMemUsed = 0;
@@ -1613,7 +1615,7 @@ void SaMenu_TaskLoop(void)
     }
 }
 
-extern int (*g_SaMenuCondFuncTable[])(int);
+extern sptr (*g_SaMenuCondFuncTable[])(int);
 extern void (*g_SaMenuSetFuncTable[])(int, int);
 extern void (*g_SaMenuActionFuncTable[])(int);
 extern s32 g_SaMenuTextureHandle;
@@ -1737,7 +1739,7 @@ void sa_menu_start(u32 arg0)
         g_HddProgressFrame = -1;
         D_0057CB88 = 0;
         D_0057CB8C = 0;
-        size = ((int (*)(int))((s32 *)&D_0078E498)[5])(0xF);
+        size = ((int (*)(int))((sptr *)&D_0078E498)[5])(0xF);
         g_HddResourceSize = size;
         _bce0_D8 = (void *)HelpMem_Get(1, size);
         D_0078E498.readFile(0xF, _bce0_D8, 0, 0);
@@ -1766,13 +1768,13 @@ void sa_menu_start(u32 arg0)
         D_0078E498.f8(0);
     }
     {
-        int p = HelpMem_Get(1, D_0078E498.f14(_to_g_HddMenuEnterFunc.w14));
+        sptr p = HelpMem_Get(1, D_0078E498.f14(_to_g_HddMenuEnterFunc.w14));
         int id = _to_g_HddMenuEnterFunc.w14;
         g_SaMenuData = p;
         D_0078E498.readFile(id, (void *)p, 0, 0);
     }
     D_0078E498.f8(0);
-    g_HelpPictureBuf = (s32)(void *)HelpMem_Get(1, 0x42000);
+    g_HelpPictureBuf = (sptr)(void *)HelpMem_Get(1, 0x42000);
     SetFileTables();
     if (arg0 == 4) {
         disk_open_check_set(1);
@@ -1785,7 +1787,7 @@ void sa_menu_start(u32 arg0)
     }
 }
 
-int SaMenuGetFtcBuf(void) {
+sptr SaMenuGetFtcBuf(void) {
     return g_SaMenuFtcBuf;
 }
 

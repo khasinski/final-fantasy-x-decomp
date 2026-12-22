@@ -27,7 +27,7 @@
 void func_002207E8(void) {
 }
 
-u32 func_002207F0(void)
+uptr func_002207F0(void)
 {
     return TO_BUF_MAIN_ADDR;
 }
@@ -37,7 +37,7 @@ u32 func_002207F8(void)
     return TO_BUF_MAIN_SIZE;
 }
 
-u32 TOMenuGetHelpWorkAdrs(void)
+uptr TOMenuGetHelpWorkAdrs(void)
 {
     return TO_BUF_WORK_ADDR;
 }
@@ -47,7 +47,7 @@ u32 TOMenuGetHelpWorkSize(void)
     return TO_BUF_WORK_SIZE;
 }
 
-u32 TOMenuGetPacketBuffTmpAdrs(void)
+uptr TOMenuGetPacketBuffTmpAdrs(void)
 {
     return TO_BUF_PKT_TMP_ADDR;
 }
@@ -57,7 +57,7 @@ u32 TOMenuGetPacketBuffTmpSize(void)
     return TO_BUF_PKT_TMP_SIZE;
 }
 
-u32 TOMenuGetAbilitymapWorkAdrs(void)
+uptr TOMenuGetAbilitymapWorkAdrs(void)
 {
     return TO_BUF_TK_MENU_ADDR;
 }
@@ -67,7 +67,7 @@ u32 TOMenuGetAbilitymapWorkSize(void)
     return TO_BUF_TK_MENU_SIZE;
 }
 
-u32 TOMenuGetPacketBuffAdrs(void)
+uptr TOMenuGetPacketBuffAdrs(void)
 {
     return TO_BUF_CMD_REC_ADDR;
 }

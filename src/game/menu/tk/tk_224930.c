@@ -10,7 +10,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/menu_draw.h"
 
-s32 TkMn2GetDrawEndMax(void)
+sptr TkMn2GetDrawEndMax(void)
 {
     return g_TkMn2DrawEndMax;
 }
@@ -59,20 +59,20 @@ int TkMenuGetCurrentSummon(void);
 int MsGetSaveCommandMenuPanel(int id);
 int MsImportantGet(int id);
 
-void TkMn2BuildItemList(int mode, int arg1)
+void TkMn2BuildItemList(int mode, sptr arg1)
 {
     int groups[4];
     u32 ranks[4];
     int variants[4];
     u8 *buf30;
     s32 n34;
-    s32 buf38;
+    u8 *buf38;
     s32 n3C;
-    s32 buf40;
+    u8 *buf40;
     s32 n44;
     u8 *buf48;
     s32 n4C;
-    s32 buf50;
+    u8 *buf50;
     u8 *buf54;
     u8 *buf58;
     int i;
@@ -429,8 +429,8 @@ void TkMn2BuildItemList(int mode, int arg1)
         break;
     }
     }
-    g_TkMn2ListMax = ((u32)p - (u32)SYS_TBL) >> 2;
-    g_TkMn2ListCount = ((u32)end - (u32)SYS_TBL) >> 2;
+    g_TkMn2ListMax = ((uptr)p - (uptr)SYS_TBL) >> 2;
+    g_TkMn2ListCount = ((uptr)end - (uptr)SYS_TBL) >> 2;
     if (g_TkMn2ListCount == 0) {
         g_TkMn2ListCount = 1;
     }
@@ -438,7 +438,7 @@ void TkMn2BuildItemList(int mode, int arg1)
 
 void TkMn2RefreshList(int a0) { TkMn2BuildItemList(a0, 0); }
 
-void TkMn2BuildItemList_thunk(int a0, int a1) { TkMn2BuildItemList(a0, a1); }
+void TkMn2BuildItemList_thunk(int a0, sptr a1) { TkMn2BuildItemList(a0, a1); }
 
 void TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d)
 {
@@ -650,7 +650,7 @@ void TkMn2DrawScissorClear(void) { TkMn2DrawScissorRect(0, 0, 0x1FF, 0x19F); }
 
 void TkMn2DrawInitPacket(void)
 {
-    u32 base = TOMenuGetPacketBuffAdrs();
+    uptr base = TOMenuGetPacketBuffAdrs();
     s32 size = TOMenuGetPacketBuffSize();
     s32 half = size / 128 << 6; /* second half of the double-buffered command area */
 
@@ -678,26 +678,26 @@ void TkMn2DrawEndTag(void)
     p->w0 = 0;
 }
 
-void TkMn2SendDmaVif1(int a0) {
+void TkMn2SendDmaVif1(const void *chain) {
     DmaChannel *p = sceDmaGetChan(1);
 
     DMA_ENABLE_TAG_TRANSFER(p);
     FlushCache(0);
-    sceDmaSend(p, (void *)a0);
+    sceDmaSend(p, chain);
 }
 
 void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
 void TkMn2DrawKickPacketBody(int a)
 {
-    u32 used = (u32)g_TkMn2DrawCursor - (u32)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
-    u32 cur;
+    u32 used = (uptr)g_TkMn2DrawCursor - (uptr)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
+    uptr cur;
 
     if ((u32)g_TkMn2DrawUsedMax < used) {
         g_TkMn2DrawUsedMax = used;
     }
-    cur = (u32)g_TkMn2DrawCursor;
-    if ((u32)g_TkMn2DrawEndMax < cur) {
+    cur = (uptr)g_TkMn2DrawCursor;
+    if ((uptr)g_TkMn2DrawEndMax < cur) {
         g_TkMn2DrawEndMax = cur;
     }
     if (a != 0) {
@@ -705,8 +705,8 @@ void TkMn2DrawKickPacketBody(int a)
     }
     TkMn2DrawEndTag();
     TkVU1SyncPath_thunk();
-    if ((u32)g_TkMn2DrawCursor < 0x2000000) {
-        TkMn2SendDmaVif1((int)g_TkMn2DrawBase);
+    if ((uptr)g_TkMn2DrawCursor < 0x2000000) {
+        TkMn2SendDmaVif1(g_TkMn2DrawBase);
     } else {
         func_002EF240(g_TkMn2PacketOverMsg);
     }
@@ -1133,13 +1133,13 @@ void TkMn2DrawMenuWeapon(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void TkMn2DrawMenuWeapon2(int a, int b, int c, int d)
+void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int b, int c, int d)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
     g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName2(p + 1, (SaveEquipment *)a, b, c, d);
+    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName2(p + 1, equipment, b, c, d);
     n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;

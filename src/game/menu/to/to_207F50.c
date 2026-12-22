@@ -13,9 +13,9 @@ void TODrawPlainTextDefault(u8 *name, int x, int y)
     TODrawPlainText(name, x, y, 0, 0x80);
 }
 
-void TODrawPlainTextStyle(int a, int b, int c, u8 d)
+void TODrawPlainTextStyle(u8 *text, int b, int c, u8 d)
 {
-    TODrawPlainText((u8 *)a, b, c, d, 0x80);
+    TODrawPlainText(text, b, c, d, 0x80);
 }
 
 extern TextItem g_TOTextItem;

@@ -150,7 +150,7 @@ int tex_anim_dlg(int a) {
     return 0;
 }
 
-int MovieGetMsgWorkBase(void) {
+sptr MovieGetMsgWorkBase(void) {
     return 0x1FA0040;
 }
 

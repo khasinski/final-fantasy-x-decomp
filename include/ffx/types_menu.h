@@ -336,6 +336,7 @@ enum {
 /* Window-specific storage is cleared as sixteen words on allocation. */
 typedef union MenuWindowData {
     struct { s32 words[16]; } raw;
+    struct { struct Task *source; } child; /* window that opened this one */
     struct {
         s32 mode;
         s32 color;
@@ -376,7 +377,7 @@ typedef union MenuWindowData {
     } list;
     struct {
         struct Task *source;
-        s32 item;
+        sptr item; /* item ID, or address of the SaveEquipment in the gear shop */
         s32 price;
         s32 owned;
         s32 gil;
@@ -440,6 +441,7 @@ typedef struct Task {
 #define MENU_SHOP(window) (&(window)->data.shop)
 #define MENU_MAP(window) (&(window)->data.map)
 #define MENU_RAW(window) (&(window)->data.raw)
+#define MENU_CHILD(window) (&(window)->data.child)
 
 /* DEBT(TYPE): record whose word at 0x08 is a flag (MenuConfig_SetEnglish/MenuConfig_GetEnglish); probably the same family as Task */
 /* Eleven configuration records at 0x325D60, spaced 0x30 bytes apart. */

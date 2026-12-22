@@ -21,9 +21,9 @@ s8 Sg_GetViewerMode(void)
     return g_SgViewerMode;
 }
 
-s32 Sg_GetUserName(void)
+char *Sg_GetUserName(void)
 {
-    return D_00307F08;
+    return (char *)D_00307F08;
 }
 
 char *Sg_GetUserName2(void)

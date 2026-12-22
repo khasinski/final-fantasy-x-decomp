@@ -32,7 +32,7 @@ void MenuWeapon_BuildKindList(int a, int b)
 
 void MenuEquip_DrawWeaponAbilities(void)
 {
-    s32 buf;
+    u8 *buf;
     int i;
     SaveEquipment *w;
     int x;
@@ -71,7 +71,7 @@ void TkMenuEquip_DrawCursor(void)
 
 void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
 {
-    s32 buf;
+    u8 *buf;
 
     if (b == 0) {
         y -= t->transition / 128;
@@ -91,14 +91,14 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
 
 void MenuWeapon_DrawListCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
 
-void MenuWeapon_DrawRows(int a, int b, int c, int x, int y)
+void MenuWeapon_DrawRows(Task *t, int b, int c, int x, int y)
 {
     int i;
 
     x += g_TkMenuEquipListPos[0];
     y += g_TkMenuEquipListPos[1];
     for (i = -1; i < 6; i++) {
-        MenuWeapon_DrawRow((Task *)a, x, y, i + c, b);
+        MenuWeapon_DrawRow(t, x, y, i + c, b);
         TkMn2DrawKickSyncPacket2_int();
         y += 0x20;
     }
@@ -110,12 +110,12 @@ void MenuWeapon_DrawList(Task *t)
     TkMn2DrawInitPacket();
     if (t->firstRow == t->targetRow) {
         TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 0, t->transition);
-        MenuWeapon_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
+        MenuWeapon_DrawRows(t, 0, t->firstRow, 0, -0x20);
     } else {
         TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 1, t->transition);
-        MenuWeapon_DrawRows((int)t, 1, t->firstRow, 0, -0x20);
+        MenuWeapon_DrawRows(t, 1, t->firstRow, 0, -0x20);
         TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 2, t->transition);
-        MenuWeapon_DrawRows((int)t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
+        MenuWeapon_DrawRows(t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
     }
     TkMn2DrawScissorClear();
     MenuWeapon_DrawListCursor(t, g_TkMenuEquipListPos[0] + 0xC, g_TkMenuEquipListPos[1] + 1);

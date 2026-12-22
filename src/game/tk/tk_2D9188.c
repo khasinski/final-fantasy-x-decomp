@@ -34,7 +34,7 @@ void TkMcMakePath(char *arg0, char *arg1) {
     func_002F0008(sp, arg1, 0);
     *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
     func_002F032C(arg0, sp);
-    temp_2 = (char *)(func_002F0840(arg0) + (s32)arg0);
+    temp_2 = (char *)(func_002F0840(arg0) + (sptr)arg0);
     *(temp_2 - 1) = '?';
     *(temp_2 - 2) = '?';
 }
@@ -226,7 +226,7 @@ void TkSg_IOPInit(void)
 
             arglen = TkCopyIopModuleArgs(argbuf, m->arg);
             argp = (arglen != 0) ? argbuf : 0;
-            while ((r = sceSifLoadModule((int)buf, arglen, (int)argp)) < 0) { /* DEBT(TYPE): sceSifLoadModule ptr args */
+            while ((r = sceSifLoadModule(buf, arglen, argp)) < 0) {
                 if (retry < 0) {
                     for (i = 0; i < 100000; i++) {
                     }

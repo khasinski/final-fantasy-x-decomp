@@ -1083,7 +1083,7 @@ out:
 
 void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
 {
-    s32 buf[2];
+    u8 *buf[2];
     u16 wpn = 0;
     s32 f = 0;
 
@@ -2535,16 +2535,16 @@ int Native_021c_CheckCaptMonster(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_021d_PrimerHandOut(void) {
-    s32 buf[2];
+    struct { int count; u8 *name; } buf;
     u16 *p;
     int i;
     int r = 0;
 
-    p = MsGetSaveWeaponList(0, 0, 0, &buf[0]);
-    for (i = 0; i < buf[0]; i++, p++) {
+    p = MsGetSaveWeaponList(0, 0, 0, &buf.count);
+    for (i = 0; i < buf.count; i++, p++) {
         int id = *p;
 
-        if ((MsGetSaveWeapon(id, &buf[1])->flags >> 3) & 1) {
+        if ((MsGetSaveWeapon(id, &buf.name)->flags >> 3) & 1) {
             MsEquipSaveWeapon(0, 0, id);
             r = 1;
             TkMsSetSaveParamAll();

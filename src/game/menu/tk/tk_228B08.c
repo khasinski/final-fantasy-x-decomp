@@ -925,7 +925,7 @@ void TkMenuFlushSummonCommand(int chr)
 int TkMenuGetDispCommand(int a0, int a1, int a2, int chr, int *out)
 {
     u8 *dummy;
-    s32 dummy2;
+    u8 *dummy2;
     int count = 0;
     MenuCommandEntry *tbl;
     int n;

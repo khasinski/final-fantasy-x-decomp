@@ -200,7 +200,7 @@ void *TOAdpThreePartBarH14(void *list, int x, int y, int w)
     return g_TOPktCursor;
 }
 
-void TOAddPktMenuActionNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
+void *TOAddPktMenuActionNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 {
     u8 *base;
     BattleActionData *table;
@@ -214,10 +214,10 @@ void TOAddPktMenuActionNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->icon);
     g_TOPktCursor = list;
-    g_TOPktCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
+    return g_TOPktCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
 }
 
-void TOAddPktMenuItemNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
+void *TOAddPktMenuItemNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 {
     u8 *base;
     BattleItemData *table;
@@ -231,12 +231,12 @@ void TOAddPktMenuItemNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 st
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->action.icon);
     g_TOPktCursor = list;
-    g_TOPktCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
+    return g_TOPktCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
 }
 
 void *TOAddPktMenuWeaponNameIcon(void *list, int id, int x, int y, int d)
 {
-    s32 base;
+    u8 *base;
     SaveEquipment *it = MsGetSaveWeapon(id, &base);
     u8 *text = MsGetSaveWeaponName(id);
 
@@ -249,7 +249,7 @@ void *TOAddPktMenuWeaponNameIcon(void *list, int id, int x, int y, int d)
     return g_TOPktCursor;
 }
 
-void TOAddPktMenuAbilityNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
+void *TOAddPktMenuAbilityNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 {
     u8 *base;
     BattleAutoAbility *table;
@@ -263,10 +263,10 @@ void TOAddPktMenuAbilityNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->icon);
     g_TOPktCursor = list;
-    g_TOPktCursor = TOAddPktMesFontLStyle(list, text, x + 0x16, y, style);
+    return g_TOPktCursor = TOAddPktMesFontLStyle(list, text, x + 0x16, y, style);
 }
 
-void TOAddPktMenuKeyItemNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
+void *TOAddPktMenuKeyItemNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 {
     u8 *base;
     KeyItemData *table;
@@ -280,7 +280,7 @@ void TOAddPktMenuKeyItemNameIcon(void *draw_list, s32 text_id, s32 x, s32 y, s32
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->icon);
     g_TOPktCursor = list;
-    g_TOPktCursor = TOAddPktMesFontLStyle(list, text, x + 0x16, y, style);
+    return g_TOPktCursor = TOAddPktMesFontLStyle(list, text, x + 0x16, y, style);
 }
 
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int d)

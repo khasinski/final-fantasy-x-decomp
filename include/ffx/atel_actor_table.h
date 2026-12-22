@@ -82,7 +82,7 @@ typedef struct AtelGuideActors {
         u16 pad;
     } entries[1];
 } AtelGuideActors;
-int func_2065BA8(int a, int b, int c);
+void *func_2065BA8(int a, int b, int c);
 int Native_0128_WorkerInRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int Atel_BattleEndDoneStep(int *state);
 extern char g_AtelStrBattleEndDone[];

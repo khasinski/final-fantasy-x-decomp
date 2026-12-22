@@ -69,7 +69,7 @@ void *TOGetFreeBuffAdrs(void)
     return &g_TOFreeBuff;
 }
 
-void TOSetPktBuffAdrs(s32 base, s32 off1, s32 off2)
+void TOSetPktBuffAdrs(sptr base, s32 off1, s32 off2)
 {
     g_TOPktBuf = base;
     g_TOPktBufEnd = base + off1;

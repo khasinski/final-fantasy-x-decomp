@@ -44,14 +44,14 @@ void MenuKaizou_AddAbility(SaveEquipment *r, int id) {
 
 void MenuKaizou_BuildItemList(int a0)
 {
-    s32 buf;
+    u8 *buf;
 
     TkMn2BuildItemList_thunk(5, MsGetSaveWeapon(g_MenuKaizouWeaponList[a0], &buf));
 }
 
 int MenuEquip_IsSelectable(int id, int b)
 {
-    s32 buf[4];
+    u8 *buf[4];
     SaveEquipment *p = MsGetSaveWeapon(id, buf);
 
     if (p->occupied == 0) {
@@ -85,10 +85,10 @@ void TkMenuKaizouCloseWindow2(void);
 void UpdateGearCustomizationMenuState(Task *t)
 {
     union {
-        s32 weaponBase;
+        u8 *weaponBase;
         u8 *prompt;
     } scratch;
-    s32 name;
+    u8 *name;
     s32 *state;
     int st;
 
@@ -281,7 +281,7 @@ loop:
 
 int MenuKaizou_WeaponByte4(Task *t)
 {
-    s32 buf;
+    u8 *buf;
     SaveEquipment *p = MsGetSaveWeapon(g_MenuKaizouWeaponList[t->selection], &buf);
 
     if (p->occupied == 0) {
@@ -306,10 +306,9 @@ void MenuKaizou_DrawStatusBG(int level)
 
 void TkMn2DrawMenuWeapon(int, int, int, int);
 
-void MenuKaizou_DrawRow(int a, int x, int y, int i, int b)
+void MenuKaizou_DrawRow(Task *t, int x, int y, int i, int b)
 {
-    Task *t = (Task *)a;
-    s32 buf[4];
+    u8 *buf[4];
     SaveEquipment *p;
 
     if (b == 0) {
@@ -331,14 +330,14 @@ void MenuKaizou_DrawRow(int a, int x, int y, int i, int b)
     TkMn2DrawMenuWeapon(g_MenuKaizouWeaponList[i], x, y, b);
 }
 
-void MenuKaizou_DrawRows(int a, int b, int c, int x, int y)
+void MenuKaizou_DrawRows(Task *t, int b, int c, int x, int y)
 {
     int i;
 
     x += g_TkMenuKaizouRowsPos.x;
     y += g_TkMenuKaizouRowsPos.y;
     for (i = -1; i < 10; i++) {
-        MenuKaizou_DrawRow(a, x, y, i + c, b);
+        MenuKaizou_DrawRow(t, x, y, i + c, b);
         TkMn2DrawKickSyncPacket2_int();
         y += 32;
     }
@@ -348,7 +347,7 @@ void TkMenuDrawMenuAbility(int, int, int, int);
 
 void MenuKaizou_DrawWeaponAbilities(int i)
 {
-    s32 buf[4];
+    u8 *buf[4];
     SaveEquipment *p = MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
     int x;
     int y;
@@ -386,12 +385,12 @@ void MenuKaizou_Draw(Task *t)
     y = g_TkMenuKaizouRowsPos.y;
     if (t->firstRow == t->targetRow) {
         TkMn2DrawScissorWipeY(y, 0x120, 0, t->transition);
-        MenuKaizou_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
+        MenuKaizou_DrawRows(t, 0, t->firstRow, 0, -0x20);
     } else {
         TkMn2DrawScissorWipeY(y, 0x120, 1, t->transition);
-        MenuKaizou_DrawRows((int)t, 1, t->firstRow, 0, -0x20);
+        MenuKaizou_DrawRows(t, 1, t->firstRow, 0, -0x20);
         TkMn2DrawScissorWipeY(y, 0x120, 2, t->transition);
-        MenuKaizou_DrawRows((int)t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
+        MenuKaizou_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
     y = g_TkMenuKaizouRowsPos.y;
@@ -465,12 +464,12 @@ int MenuKaizou_ItemUsable(Task *window, int idx, int action)
 }
 void MenuKaizou_DrawWeaponTitle(int x, int y, int i)
 {
-    s32 buf[4];
+    u8 *buf[4];
 
     MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
     TkMn2DrawShapeByKind(x, y, 0);
     TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
-    TkMn2DrawMesL(x + 0x1D, y + 1, (u8 *)buf[0], 0);
+    TkMn2DrawMesL(x + 0x1D, y + 1, buf[0], 0);
 }
 
 void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
@@ -647,7 +646,7 @@ void MenuKaizou_InitScene(void) { TkMenuKaizouLoadLayout(); }
 void MenuKaizou_InitList(Task *o)
 {
     s32 count;
-    s32 idx;
+    u8 *idx;
     int i;
 
     o->control.step = 0;

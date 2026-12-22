@@ -34,10 +34,10 @@ float Native_1017_CalcSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float f = AtelPopStackFloat(a, ctx);
     int c = AtelPopStackInteger(a, ctx);
-    int x = AtelPopStackInteger(a, ctx);
+    sptr x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    x = (int)AtelGetRealVarAdrs(a, x); /* DEBT(CAST): reuse the input operand register for the resolved point table. */
+    x = (sptr)AtelGetRealVarAdrs(a, x); /* DEBT(CAST): reuse the input operand register for the resolved point table. */
     TkMtCalcSpline(AtelGetRealVarAdrs(a, y), (Vec4 *)x, c, f);
     return 0.0f;
 }
@@ -101,7 +101,7 @@ static inline int Clamp8(int i)
 
 Pair32 *AtelSetVarSlotFromStack(Actor *a, void *op, ScriptCtx *ctx)
 {
-    int v = AtelPopStackInteger(a, ctx);
+    sptr v = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
     Pair32 *p;
 
@@ -109,7 +109,7 @@ Pair32 *AtelSetVarSlotFromStack(Actor *a, void *op, ScriptCtx *ctx)
     p = &AtelGetCurCtrlWork()->pairs1A4[i];
 
     if (v != 0) {
-        v = (int)AtelGetRealVarAdrs(a, v);
+        v = (sptr)AtelGetRealVarAdrs(a, v);
     }
     p->w0 = v;
     return p;

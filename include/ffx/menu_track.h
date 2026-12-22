@@ -166,7 +166,7 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *window);
 int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 
 
-void TODrawPlainTextStyle(int text, int x, int y, u8 dim);
+void TODrawPlainTextStyle(u8 *text, int x, int y, u8 dim);
 void TOBtlAddCursorQueue(int a, s16 x, s16 y);
 
 void TOMkpButtonIcon(int c, int x, int y);

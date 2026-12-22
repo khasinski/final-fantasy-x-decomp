@@ -110,14 +110,14 @@ extern char g_TOFmtFixed2[]; /* number format string */
 extern s32 g_TOSeqWindowColor0; /* window colours */
 extern s32 g_TOSeqWindowColor1;
 
-int MovieGetMsgWorkBase(void);
+sptr MovieGetMsgWorkBase(void);
 int MovieGetMsgWorkSize(void);
 void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
 /* GS frame-buffer setup (c_20C700) */
-extern s32 g_TOMovieMsgWorkBase;
+extern sptr g_TOMovieMsgWorkBase;
 extern s32 g_TOMovieMsgWorkSize;
 extern s32 g_TOMovieMsgImageBufSize;
-extern s32 g_TOMovieMsgPktBuf;
+extern sptr g_TOMovieMsgPktBuf;
 extern s32 g_TOMovieMsgPktBufSize;
 extern s16 g_TOMovieMessageX;
 extern s16 g_TOMovieMessageY;

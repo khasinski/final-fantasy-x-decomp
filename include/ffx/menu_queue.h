@@ -144,7 +144,7 @@ extern s32 g_TOMenuHelpExtArg;
 
 extern s32 g_BtlGetDataGil;
 
-extern s32 g_TkMn2DrawEndMax;
+extern sptr g_TkMn2DrawEndMax;
 
 extern s32 g_TkMn2DrawUsedMax;
 
@@ -187,11 +187,11 @@ extern s32 g_TkMn2FontShade3[]; /* 2 entries, [0] is current */
 
 extern s32 g_TkMn2SummonGrowMax;
 
-extern s32 g_TOPktBuf;
+extern sptr g_TOPktBuf;
 
-extern s32 g_TOPktBufEnd;
+extern sptr g_TOPktBufEnd;
 
-extern s32 g_TOPktBuffKickLimit;
+extern sptr g_TOPktBuffKickLimit;
 
 s32 TOGetWordCount(s32 id, u8 *text);
 int TOGetWordCountLimit(int id, u8 *text, int limit);

@@ -240,8 +240,14 @@ void TOSeqInitScene(int a);
 
 /* No stdarg.h with this compiler: the register save area of a0..t3 ends where the stack arguments begin, so the
    first variadic argument lives 7 slots below __builtin_next_arg(). */
+#if defined(_R5900) || defined(__R5900__)
+typedef char *R4VaList;
 #define R4_VA_START(ap, last) ((ap) = (char *)__builtin_next_arg(last) - 56)
-int func_002F46B0(char *buf, char *fmt, char *ap);
+#else
+typedef __builtin_va_list R4VaList;
+#define R4_VA_START(ap, last) __builtin_va_start(ap, last)
+#endif
+int func_002F46B0(char *buf, char *fmt, R4VaList ap);
 
 int TOSeqGetSceneStatus(int i, const char *name);
 int TOSeqHasScene(int i, const char *name);
@@ -371,7 +377,7 @@ void _TOMakePktFont1612Font(TextItem *it, R4CharInfo *glyph);
 void _TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *glyph);
 void _TOMakePktFont1612Edge(TextItem *it, R4CharInfo *glyph);
 
-int TOFontGlyphSprite(u8 *s, R4CharInfo *out);
+u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out);
 
 extern CtbSlideSteps g_TOBtlCtbAnimInSteps, g_TOBtlCtbAnimOutStepsX;
 

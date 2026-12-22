@@ -1243,7 +1243,7 @@ void AbmapStoreSave(void)
     save->zoomPreset = lpamng->zoomPreset;
 }
 
-void AbmapSetKindSizes(int a)
+void AbmapSetKindSizes(struct Oef2Hdr *oef)
 {
     unsigned int i;
     S6Hdr *src;
@@ -1251,7 +1251,7 @@ void AbmapSetKindSizes(int a)
 
     for (i = 0; i < 8; i++) {
         dst = lpamng->ptsF808[i];
-        src = (S6Hdr *)op_oef2_a_get((struct Oef2Hdr *)a, 2, g_AbmapKindSizeIndexTable[i]);
+        src = (S6Hdr *)op_oef2_a_get(oef, 2, g_AbmapKindSizeIndexTable[i]);
         dst[0] = src->x;
         dst[1] = src->y;
     }
@@ -1358,11 +1358,11 @@ void AbmapLoadOef(void)
             abmap_load_cd_file(0xD, g_OpEffectPacketBufPtr);
         }
     }
-    g_AbmapOef = (int)g_OpEffectPacketBufPtr;
-    op_oef2_set2((char *)g_AbmapOef);
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 0, 0x23, 0x100);
+    g_AbmapOef = (struct Oef2Hdr *)g_OpEffectPacketBufPtr;
+    op_oef2_set2(g_AbmapOef);
+    op_oef2_tex_clut_cue_multi(g_AbmapOef, 0, 0x23, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 0x24, 1000, 0x100);
+    op_oef2_tex_clut_cue_multi(g_AbmapOef, 0x24, 1000, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
     op_oef2_tex_clut_ovl_trans(0x100);
     op_oef2_tex_clut_ovl_clear(0x100);

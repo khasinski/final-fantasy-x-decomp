@@ -327,7 +327,7 @@ s32 Sg_SymGetAddr(void);
 s32 Sg_SymGetSize(void);
 s8 func_0011A428(void);
 s8 Sg_GetViewerMode(void);
-s32 Sg_GetUserName(void);
+char *Sg_GetUserName(void);
 s32 Sg_GetScreenWidth(void);
 s32 Sg_GetScreenHeight(void);
 s8 Sg_GetDispMode(void);

@@ -464,7 +464,7 @@ void TkMenuDrawItemNameIcon(int a, int b, int c, int d)
     TkDmaTag *tag = (TkDmaTag *)p;
 
     g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktMenuItemNameIcon(p + 0x10, a, b, c, d);
+    g_TkMenuPacketPtr = TOAddPktMenuItemNameIcon(p + 0x10, a, b, c, d);
     tkFinishPacket(tag, g_TkMenuPacketPtr);
 }
 
@@ -484,7 +484,7 @@ void TkMenuDrawAbilityNameIcon(int a, int b, int c, int d)
     TkDmaTag *tag = (TkDmaTag *)p;
 
     g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktMenuAbilityNameIcon(p + 0x10, a, b, c, d);
+    g_TkMenuPacketPtr = TOAddPktMenuAbilityNameIcon(p + 0x10, a, b, c, d);
     tkFinishPacket(tag, g_TkMenuPacketPtr);
 }
 
@@ -504,7 +504,7 @@ void TkMenuDrawKeyItemNameIcon(int a, int b, int c, int d)
     TkDmaTag *tag = (TkDmaTag *)p;
 
     g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktMenuKeyItemNameIcon(p + 0x10, a, b, c, d);
+    g_TkMenuPacketPtr = TOAddPktMenuKeyItemNameIcon(p + 0x10, a, b, c, d);
     tkFinishPacket(tag, g_TkMenuPacketPtr);
 }
 
@@ -514,7 +514,7 @@ void TkMenuDrawActionNameIcon(int a, int b, int c, int d)
     TkDmaTag *tag = (TkDmaTag *)p;
 
     g_TkMenuPacketPtr = p + 0x10;
-    g_TkMenuPacketPtr = (u8 *)TOAddPktMenuActionNameIcon(p + 0x10, a, b, c, d);
+    g_TkMenuPacketPtr = TOAddPktMenuActionNameIcon(p + 0x10, a, b, c, d);
     tkFinishPacket(tag, g_TkMenuPacketPtr);
 }
 

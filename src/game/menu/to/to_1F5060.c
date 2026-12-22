@@ -42,7 +42,7 @@ void *TOAdpMenuIconWeaponName2(void *list, SaveEquipment *it, int x, int y, int 
 
 void *TOAdpMenuIconWeaponName(void *list, int id, int x, int y, int d)
 {
-    int buf;
+    u8 *buf;
     SaveEquipment *it = MsGetSaveWeapon(id, &buf);
     int y1 = y + 1;
     u8 *text = MsGetSaveWeaponName(id);

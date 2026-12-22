@@ -2110,8 +2110,8 @@ void eiAbmLoad(void) {
     h1 = D_0078E498.f14(0x11);
     h = h0 < h1 ? h1 : h0;
     /* DEBT(CAST): a word temporary keeps both table addresses live across allocation. */
-    g_AbmapSphereParams = (void *)(int)Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
-    g_AbmapExcelTable = (void *)(int)Sg_MemGetTmp(h);
+    g_AbmapSphereParams = (void *)(sptr)Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
+    g_AbmapExcelTable = (void *)(sptr)Sg_MemGetTmp(h);
     eiAbmSetLang();
 }
 

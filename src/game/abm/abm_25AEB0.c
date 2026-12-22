@@ -2410,7 +2410,7 @@ void AbmapDrawGridMarks(void)
                     u32 four = 4;
 
                     *stat = four;
-                    *madr = (u32)p | hi;
+                    *madr = (u32)(uptr)p | hi;
                     *qp = qwc;
                     *cp = 0x100;
                 }
@@ -2430,7 +2430,7 @@ void AbmapDrawBoard(void)
     float placementMatrix[16] __attribute__((aligned(16)));
     OpMdDrawReq param;
     float *view;
-    int flags;
+    uptr flags;
     GlobalWork **manager = &lpamng;
     SaveMenu *menu = MsGetSaveMenu();
 
@@ -2500,7 +2500,7 @@ void abmap_draw_chr_rings_and_labels(void)
     u32 *tblp;
     u32 ang;
     u32 ang0;
-    register int flags __asm__("$6"); /* DEBT(REG): materialize the work buffer address before packet setup */
+    register uptr flags __asm__("$6"); /* DEBT(REG): materialize the work buffer address before packet setup */
     int k = sizeof(AbmGridPoint);
     int i, n;
     float z;
@@ -2991,10 +2991,10 @@ void eiAbmDrawImmediate(void)
     abmap_send_zbuf_packet();
     AbmapProjectGrid();
     AbmapDrawGridCells();
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 0, 1, 0x100);
+    op_oef2_tex_clut_cue_multi(g_AbmapOef, 0, 1, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
     AbmapDrawMap();
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 2, 2, 0x100);
+    op_oef2_tex_clut_cue_multi(g_AbmapOef, 2, 2, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
     AbmapDrawNodesEamap();
     AbmapDrawBoard();

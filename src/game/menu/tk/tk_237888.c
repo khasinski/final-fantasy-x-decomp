@@ -99,7 +99,7 @@ void MenuWShop_InitCursor(Task *t)
 }
 
 int MenuWShop_EquipLoss(int a0) {
-    s32 buf;
+    u8 *buf;
     SaveEquipment *p = MsGetSaveWeapon(a0, &buf);
     int b4 = p->owner;
     int b5 = p->kind;
@@ -129,7 +129,7 @@ int MenuWShop_EquipLoss(int a0) {
 }
 
 void MenuWShop_EquipBought(int a0) {
-    s32 buf;
+    u8 *buf;
     SaveEquipment *p = MsGetSaveWeapon(a0, &buf);
     int b5 = p->kind;
     int b4 = p->owner;
@@ -152,7 +152,7 @@ int AbmapScaledLevelValue(int a, int b, int c);
 int NkzGetWeaponSellPrice(int a, int b);
 void TkMenuDrawMenuAbility(int a, int x, int y, int d);
 void TkMn2DrawCommonPlateL(FlagRec *rect);
-void TkMn2DrawMenuWeapon2(int a, int b, int c, int d);
+void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int b, int c, int d);
 
 void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *w)
 {
@@ -175,8 +175,8 @@ void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *w)
 
 void MenuWShop_DrawCompare(Task *t, int is_buy)
 {
-    s32 buf0;
-    s32 buf1;
+    u8 *buf0;
+    u8 *buf1;
     SaveEquipment *cur;
     SaveEquipment *eq;
     ShopStock *list;
@@ -190,7 +190,7 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
         cur = MenuWShop_GetRecord(list->ids[t->selection]);
     } else {
         int idx = t->selection;
-        u32 ptr = 0x1D57300;
+        uptr ptr = (uptr)SYS_TBL;
         ptr = (u32)(idx * 4) + ptr;
         cur = MsGetSaveWeapon(*(u16 *)ptr, &buf0);
     }
@@ -209,7 +209,7 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
         TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
         if (eq != 0) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], eq);
-            TkMn2DrawMenuWeapon2((int)eq, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
+            TkMn2DrawMenuWeapon2(eq, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
         } else {
             int bx = g_TkMn2WShopComparePlate.rect[0] + 0x1D;
             int by = g_TkMn2WShopComparePlate.rect[1] + 1;
@@ -226,7 +226,7 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
         TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
         if (eq != 0) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], eq);
-            TkMn2DrawMenuWeapon2((int)eq, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
+            TkMn2DrawMenuWeapon2(eq, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
         } else {
             int bx = g_TkMn2WShopComparePlate.rect[0] + 0x1D;
             int by = g_TkMn2WShopComparePlate.rect[1] + 1;
@@ -324,7 +324,7 @@ void MenuWShop_StockWindowCtrl(Task *t)
 }
 
 void TkMn2DrawCommonPlateL(FlagRec *rect);
-void TkMn2DrawMenuWeapon2(int a, int b, int c, int d);
+void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int b, int c, int d);
 
 void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock)
 {
@@ -341,7 +341,7 @@ void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopSt
         TkMn2DrawCommonPlateL(&rect);
         TkMn2DrawShapeXY(x+g_TkMn2IShopRowIconOfs[0]+96,y+g_TkMn2IShopRowIconOfs[1],0xD4);
         TkMn2DrawValueSR(x+g_TkMn2IShopRowWidth-g_TkMn2IShopRowPriceOfs[0],y+g_TkMn2IShopRowPriceOfs[1],value,0x25);
-        TkMn2DrawMenuWeapon2((int)weapon,x,y,!MenuWShop_CanAfford(weapon));
+        TkMn2DrawMenuWeapon2(weapon,x,y,!MenuWShop_CanAfford(weapon));
         TkMn2DrawKickSyncPacket2();
     }
 }
@@ -432,7 +432,7 @@ void MenuWShop_CloseSubWindow0(void) {
 
 void MenuWShop_SubWindow1Ctrl(Task *t)
 {
-    s32 buf[4];
+    u8 *buf[4];
     SaveEquipment *r;
     SysEntry *tbl;
 
@@ -455,7 +455,7 @@ void MenuWShop_SubWindow1Ctrl(Task *t)
 void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused)
 {
     FlagRec rect;
-    s32 count;
+    u8 *count;
     SaveEquipment *weapon;
     SysEntry *entry = SYS_TBL;
     if (!fixed) y -= list->transition / 128;
@@ -471,7 +471,7 @@ void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopS
             weapon=MsGetSaveWeapon(entry->h0,&count);
             value=MenuShop_WeaponSellPrice(weapon);
             TkMn2DrawValueSR(x+g_TkMn2IShopRowWidth-g_TkMn2IShopRowPriceOfs[0],y+g_TkMn2IShopRowPriceOfs[1],value,0x25);
-            TkMn2DrawMenuWeapon2((int)weapon,x,y,!entry->b3);
+            TkMn2DrawMenuWeapon2(weapon,x,y,!entry->b3);
         }
     }
 }
@@ -666,7 +666,7 @@ Task *MenuWShop_OpenSubWindow2(Task *src)
     t->layer = 4;
     MENU_SHOP(t)->source = src;
     t->canClose = MenuWShop_SubWindow2CanClose;
-    MENU_SHOP(t)->item = (s32)MenuWShop_GetRecord(tbl->ids[src->selection]);
+    MENU_SHOP(t)->item = (sptr)MenuWShop_GetRecord(tbl->ids[src->selection]);
     MENU_SHOP(t)->price = MenuShop_WeaponPrice((SaveEquipment *)MENU_SHOP(t)->item);
     MENU_SHOP(t)->owned = 1;
     MENU_SHOP(t)->gil = MsGetGIL();
@@ -690,7 +690,7 @@ void MenuWShop_CloseSubWindow2(void) {
 void MenuWShop_SellConfirmCtrl(Task *o)
 {
     s32 *state = &o->state;
-    s32 buf;
+    u8 *buf;
     Task *t;
     Task *cur;
     u8 *a, *b;
@@ -772,7 +772,7 @@ int MenuWShop_SubWindow3CanClose(Task *window) { return 1; }
 Task *MenuWShop_OpenSubWindow3(Task *src)
 {
     Task *t = TkMenuMainAllocWindow();
-    s32 pos;
+    u8 *pos;
     int id;
 
     TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
@@ -782,7 +782,7 @@ Task *MenuWShop_OpenSubWindow3(Task *src)
     t->draw = MenuWShop_DrawSellPanel;
     t->canClose = MenuWShop_SubWindow3CanClose;
     t->layer = 4;
-    MENU_SHOP(t)->item = (s32)MsGetSaveWeapon(id, &pos);
+    MENU_SHOP(t)->item = (sptr)MsGetSaveWeapon(id, &pos);
     MENU_SHOP(t)->price = MenuShop_WeaponSellPrice((SaveEquipment *)MENU_SHOP(t)->item);
     MENU_SHOP(t)->owned = 1;
     MENU_SHOP(t)->gil = MsGetGIL();
@@ -813,7 +813,7 @@ void MenuWShop_InitList(void)
 {
     ShopStock *list = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
     s32 count;
-    s32 buf;
+    u8 *buf;
     u16 *ids;
     int i;
 
@@ -1197,7 +1197,7 @@ again:
             u16 id = *(u16 *)&SYS_TBL[g_MenuWShopSubWindow1->selection];
             u8 *msg;
             if (id != 0) {
-                s32 buf;
+                u8 *buf;
                 SaveEquipment *w = MsGetSaveWeapon(id, &buf);
                 if (((w->flags >> 2) & 1) || ((w->flags >> 3) & 1) || (w->flags & 1)) {
                     msg = TkMenuMainMes(0x36);
@@ -1237,7 +1237,7 @@ again:
             }
             return;
         case 0x20: {
-            s32 buf;
+            u8 *buf;
             u16 id;
             int price;
             SysEntry *tbl;

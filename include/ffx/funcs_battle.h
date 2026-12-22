@@ -195,6 +195,7 @@ void *func_001BF420(void);
 void MsSetItemCheck(int n, u16 *bits);
 int MsSaveItemUse(int item, int delta);
 u8 *MsGetSaveWeaponName(int id);
+u8 *MsImportantName(int a);
 void MsSetUseItem(int v);
 u16 *MsGetItemCheck(void);
 u16 *MsGetSaveItemUse(void);
