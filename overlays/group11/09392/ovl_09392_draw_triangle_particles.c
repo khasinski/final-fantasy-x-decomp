@@ -114,7 +114,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     float *acc;
     /* DEBT(REG): retail loads the middle vertex index into v1. */
     register u32 idx __asm__("$3");
-    u32 tag, bank;
+    u32 tag;
+    Qword *bank;
 
     func_002DA610(0, 0);
     p = (Qword *)0x70000000;
@@ -132,7 +133,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     /* Prefill both scratchpad banks with the triangle GIF tags and the base color. */
     for (i = 0; i < 2; i = next) {
         next = i + 1;
-        p = (Qword *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
+        p = (i & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
         p->q = 0;
         p->w[0] = 0x700000C8;
         p++;
@@ -164,7 +165,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     multiply_matrix(combined, screen, combined);
     LOAD_PROJECTION(combined);
     for (left = mesh->count; left > 0; left -= grp->count, grp = (Group *)tri) {
-        bank = 0x70000100;
+        bank = (Qword *)0x70000100;
         tag = 0x700000C8;
         tex = ((unsigned long)grp->tex0[1] << 32) | grp->tex0[0];
         ((Qword *)0x70000020)->d[1] = 6;
@@ -212,7 +213,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 func_002DA610(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
-                p = (Qword *)(info == 0 ? bank : 0x70002100);
+                p = info == 0 ? bank : (Qword *)0x70002100;
                 pkt = p;
                 p->q = 0;
                 p->w[0] = tag;
@@ -226,7 +227,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
             pkt->w[0] = (cnt * 10) | 0x70000000;
             info ^= 1;
             drawn += cnt;
-            p = (Qword *)(info == 0 ? bank : 0x70002100);
+            p = info == 0 ? bank : (Qword *)0x70002100;
             cnt = 0;
             func_002DA610(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
