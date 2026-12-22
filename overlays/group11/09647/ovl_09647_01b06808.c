@@ -22,7 +22,7 @@ typedef struct NodeObj_09647_01b06808 {
 
 typedef struct LinkObj_09647_01b06808 {
     u8 pad00[0x150];
-    s32 handle;
+    void *handle;
     s32 kind;
 } LinkObj_09647_01b06808;
 
@@ -43,9 +43,11 @@ typedef struct NodeFlagMsg_09647_01b06808 {
     u8 b5;
 } NodeFlagMsg_09647_01b06808;
 
+struct Chr;
+struct Oef2Hdr;
 extern void *D_01B0004C;
 extern u8 D_01B00050[];
-extern s32 D_01B00668;
+extern struct Oef2Hdr *D_01B00668;
 extern s32 D_01B00680;
 extern s32 D_01B00684;
 extern float D_01B00688;
@@ -71,7 +73,7 @@ extern float D_01B00FB0[4];
 extern float D_01B00FC0[4];
 extern float D_01B00FD0[4];
 extern float D_01B00FE0[4];
-extern s32 D_01B00FF0;
+extern struct Chr *D_01B00FF0;
 extern OffsetObj_09647_01b06808 D_01B01000;
 extern LinkObj_09647_01b06808 D_01B01050;
 extern VecObj_09647_01b06808 D_01B011B0;
@@ -84,11 +86,10 @@ extern void *D_01B17B84;
 extern u8 D_01C0B2A0[];
 extern u8 D_01C8B2A0[];
 
-void func_00110220(s32, float *, float *, float *);
-float func_001107C0(s32);
-float func_001107C8(s32);
-float func_001107D0(s32);
-struct Chr;
+void func_00110220(struct Chr *, float *, float *, float *);
+float func_001107C0(struct Chr *);
+float func_001107C8(struct Chr *);
+float func_001107D0(struct Chr *);
 float func_00110AF0(struct Chr *chr);
 int func_001B4E18(s32);
 int func_001B6E48(s32, float *);
@@ -96,7 +97,6 @@ int func_001B6FB8(int);
 int func_001CE920(s32);
 void func_002678E0(void *, void *);
 void func_00267A68(void *, void *, void *, s32);
-struct Oef2Hdr;
 
 void func_01B04D30(void);
 void func_01B062B8(void);
@@ -198,7 +198,7 @@ s32 func_01B06808(void)
     D_01B011F0.v20[0] = func_001107C0(D_01B00FF0);
     D_01B011F0.v20[1] = func_001107C8(D_01B00FF0);
     D_01B011F0.v20[2] = func_001107D0(D_01B00FF0);
-    D_01B011F0.v20[3] = func_00110AF0((struct Chr *)D_01B00FF0);
+    D_01B011F0.v20[3] = func_00110AF0(D_01B00FF0);
 
     call_func_01B11318(&D_01B00B60, &D_01B00A78, D_01B00830, &D_01B00B00, &D_01B00B30, &D_01B011F0);
     D_01B00B60.b14C = 1;
@@ -297,7 +297,7 @@ s32 func_01B06808(void)
 
     func_00267A68(D_01B17B58, D_01B17B84, D_01C0B2A0, 0x80000);
 
-    func_002D02E8((struct Oef2Hdr *)D_01B00668, 0, 1000, 2);
+    func_002D02E8(D_01B00668, 0, 1000, 2);
 
     func_002944B0(D_01B00668, 0, 1000, 2);
 
