@@ -7,6 +7,7 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/movie_work.h"
 
+#if defined(_R5900) || defined(__R5900__)
 INCLUDE_HASM("game/sa/sa_task", func_00171530);
 
 INCLUDE_HASM("game/sa/sa_task", printf_hook_set);
@@ -19,6 +20,45 @@ INCLUDE_HASM("game/sa/sa_task", func_001715C0);
 /* Compact four 32-bit movie pixels to twelve RGB bytes in place. */
 void SaPackRgba32ToRgb24(const u64 *src, u32 count);
 INCLUDE_HASM("game/sa/sa_task", SaPackRgba32ToRgb24);
+#else
+#include "ffx/host_hooks.h"
+
+/* Calls fn(arg) with the stack pointer at the end of the given memory. A port gives its tasks stacks that are large enough
+ * and needs no other stack here. */
+void func_00171530(void *stack, int size, void (*fn)(), void *arg)
+{
+    fn(arg);
+}
+
+void (*g_SaPrintfHook)(void);
+
+/* The original writes a jump to fn over the first two instructions of printf, and moves these to func_001715C0 */
+void printf_hook_set(void (*fn)(void))
+{
+    g_SaPrintfHook = fn;
+}
+
+/* The printf from before the hook */
+void func_001715C0(char *message)
+{
+    saHostPrint(message);
+}
+
+/* Compact four 32-bit movie pixels to twelve RGB bytes in place. */
+void SaPackRgba32ToRgb24(const u64 *src, u32 count)
+{
+    const u8 *in = (const u8 *)src;
+    u8 *out = (u8 *)src;
+
+    for (count &= ~3; count != 0; count--) {
+        out[0] = in[0];
+        out[1] = in[1];
+        out[2] = in[2];
+        in += 4;
+        out += 3;
+    }
+}
+#endif
 
 void sa_task_start(s32 on)
 {

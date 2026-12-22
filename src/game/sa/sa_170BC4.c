@@ -4,6 +4,7 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
+#if VU0_ASM
 INCLUDE_HASM("game/sa/sa_170BC4", SaMovAddMotionPrediction);
 
 /* The movie dispatcher passes its second argument in a1. The routine widens
@@ -16,6 +17,9 @@ INCLUDE_HASM("game/sa/sa_170BC4", SaMovFillBlackMacroblock);
 
 void func_00170E14(void *buffer);
 INCLUDE_HASM("game/sa/sa_170BC4", func_00170E14);
+#else
+#include "sa_movie_c.h"
+#endif
 
 /* Expand one row of four quadwords into two interlaced rows.  When the two
  * fields share a source, load each pair only once. */
@@ -92,14 +96,19 @@ void SaExpandFieldsTwoSources(u64 dst, u64 first, u64 groups, u64 second)
     saExpandFields(dst, first, groups, second, 1);
 }
 
+#if VU0_ASM
 void task_init_asm(void);
 INCLUDE_HASM("game/sa/sa_170BC4", task_init_asm);
+#else
+#include "sa_task_c.h"
+#endif
 
 void task_slot_free(void *task)
 {
     MMI_SQ_ZERO(0xB0, task);
 }
 
+#if VU0_ASM /* otherwise in sa_task_c.h */
 INCLUDE_HASM("game/sa/sa_170BC4", task_create_asm);
 
 INCLUDE_HASM("game/sa/sa_170BC4", func_00171090);
@@ -107,3 +116,4 @@ INCLUDE_HASM("game/sa/sa_170BC4", func_00171090);
 INCLUDE_HASM("game/sa/sa_170BC4", task_run_asm);
 
 INCLUDE_HASM("game/sa/sa_170BC4", task_wait);
+#endif
