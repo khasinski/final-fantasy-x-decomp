@@ -1745,7 +1745,7 @@ u8 *opp_anmm_anm(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     ScriptSub *sub = &r->slots.subs[w->subIndex];
     OppAnmBlk *blk = r->resources[sub->resourceIndex].animation;
 
-    w->animation = ((ShapeAnimation **)(blk->tbl_off + (sptr)blk))[p->arg];
+    w->animation = DISC_PTR(ShapeAnimation, ((DISC_WORD(ShapeAnimation) *)(blk->tbl_off + (sptr)blk))[p->arg]);
     w->control.word = 0xFF010000;
     w->control.state.flags = sub->flags.drawOffMask;
     w->scale.word = 0x100;

@@ -128,7 +128,7 @@ void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     draw.flags = 0;
     if (param->options.flags & 2) {
         draw.flags = 4;
@@ -181,7 +181,7 @@ void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     draw.x0A = 0;
     draw.drawId = param->drawId;
@@ -223,7 +223,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->motion.resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->motion.resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
@@ -277,7 +277,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
 void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
-    register s32 slot0 __asm__("$2") = ctx->slot[0]; /* DEBT(REG): form the work address from v0 before the VU0 transform */
+    register s32 slot0 __asm__("$2") = PROPERTY_SLOTS(ctx)[0]; /* DEBT(REG): form the work address from v0 before the VU0 transform */
     u8 *p20 = param + 0x20;
     u8 *mng = (u8 *)ppvMng;
     u8 *b10;
@@ -357,7 +357,7 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
     Vec4 v;
-    s32 slot0 = ctx->slot[0];
+    s32 slot0 = PROPERTY_SLOTS(ctx)[0];
     u8 *b10 = base + 0x10;
     u8 *mng60 = (u8 *)ppvMng + 0x60;
     u8 *dst = base + (slot0 + 0xA0);
@@ -533,7 +533,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     draw.flags = 0;
     if (param->options.flags & 4) {
         draw.flags = 0xC;
@@ -607,7 +607,7 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     if (param->options.enable200) {
         draw.flags |= 0x200;
@@ -666,7 +666,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->motion.resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->motion.resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     if (param->options.enable200) {
         draw.flags |= 0x200;
@@ -899,7 +899,7 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                 w = (Wk28F408 *)((u8 *)node + (info[0] + 0xA0));
                 colSrc = (u8 *)node + (info[1] + 0xA0);
                 if (*(u32 *)(p + 4) != 0xFFFF) {
-                    ShapeAnimation **entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(p + 4);
+                    DISC_WORD(ShapeAnimation) *entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(p + 4);
                     ShapeAnimation *hdr;
                     ShapeFrame *key;
                     s32 ofs;
@@ -920,7 +920,7 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
                     shapeWork.draw.field18 = 0;
                     MMI_MUL_COLOR(colPtr, colSrc, ppvMng->scale);
-                    hdr = *entry;
+                    hdr = DISC_PTR(ShapeAnimation, *entry);
                     key = &hdr->frames[w->frame];
                     ofs = key->offset;
                     shapeWork.draw.packet = g_pppPacketPtr;

@@ -58,7 +58,7 @@ void pppPartCall10(T6_ColMgr *grp)
     int i;
 
     for (i = 0; i < grp->callbackCount; i++) {
-        T6_PrOps *c = grp->callbacks[i];
+        T6_PrOps *c = DISC_PTR(T6_PrOps, grp->callbacks[i]);
 
         if (c->onStart != 0) {
             c->onStart(grp);
@@ -71,7 +71,7 @@ void pppPartCall14(T6_ColMgr *grp)
     int i;
 
     for (i = 0; i < grp->callbackCount; i++) {
-        T6_PrOps *c = grp->callbacks[i];
+        T6_PrOps *c = DISC_PTR(T6_PrOps, grp->callbacks[i]);
 
         if (c->beforeStep != 0) {
             c->beforeStep(grp);
@@ -84,7 +84,7 @@ void pppPartCall18(T6_ColMgr *grp)
     int i;
 
     for (i = 0; i < grp->callbackCount; i++) {
-        T6_PrOps *c = grp->callbacks[i];
+        T6_PrOps *c = DISC_PTR(T6_PrOps, grp->callbacks[i]);
 
         if (c->afterStep != 0) {
             c->afterStep(grp);
@@ -120,9 +120,9 @@ void pppPObjectCon2(ScriptWork *o)
 
     for (i = 0; i < def->n; i++) {
         e = &def->ent[i];
-        *w++ = e->initialEvent;
-        if (e->ops != 0 && e->ops->onLoop != 0) {
-            e->ops->onLoop(o, e);
+        *w++ = DISC_PTR(PropertyEvent, e->initialEvent);
+        if (e->ops != 0 && DISC_PTR(T6_PrOps, e->ops)->onLoop != 0) {
+            DISC_PTR(T6_PrOps, e->ops)->onLoop(o, e);
         }
     }
 }
@@ -136,9 +136,9 @@ void pppPObjectCon(ScriptWork *o)
 
     for (i = 0; i < def->n; i++) {
         e = &def->ent[i];
-        *w++ = e->initialEvent;
-        if (e->ops != 0 && e->ops->onCreate != 0) {
-            e->ops->onCreate(o, e);
+        *w++ = DISC_PTR(PropertyEvent, e->initialEvent);
+        if (e->ops != 0 && DISC_PTR(T6_PrOps, e->ops)->onCreate != 0) {
+            DISC_PTR(T6_PrOps, e->ops)->onCreate(o, e);
         }
     }
 }
@@ -201,8 +201,8 @@ void pppDeletePObject(ScriptWork *o)
 
     for (i = 0; i < def->n; i++) {
         e = &def->ent[i];
-        if (e->ops != 0 && e->ops->onDelete != 0) {
-            e->ops->onDelete(o, e);
+        if (e->ops != 0 && DISC_PTR(T6_PrOps, e->ops)->onDelete != 0) {
+            DISC_PTR(T6_PrOps, e->ops)->onDelete(o, e);
         }
     }
     if (--cls->count == 0) {
@@ -253,13 +253,13 @@ void pppSetMatrix(Slot80 *slot)
 typedef union PdtCallback {
     s32 count;
     u32 index;
-    T6_PrOps *ops;
+    DISC_WORD(T6_PrOps) ops;
 } PdtCallback;
 
 typedef union PdtClass {
     s32 count;
     u32 offset;
-    T6_PrDef *def;
+    DISC_WORD(T6_PrDef) def;
 } PdtClass;
 
 void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
@@ -290,9 +290,9 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
     }
     classWords = (u32 *)(base + *pdt++);
     mng->callbackCount = *callbackWords++;
-    mng->callbacks = (T6_PrOps **)callbackWords;
+    mng->callbacks = (DISC_WORD(T6_PrOps) *)callbackWords;
     cnt = *classWords++;
-    mng->definitions = (T6_PrDef **)classWords;
+    mng->definitions = (DISC_WORD(T6_PrDef) *)classWords;
     mng->count = cnt;
     if (cnt != 0) {
         void *mem = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, cnt * sizeof(T6_PrCls));
@@ -326,7 +326,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
         slot->spawnTime = w10;
         slot->first = 0;
         slot->count = 0;
-        node = node->next;
+        node = DISC_PTR(T6_PrDef, node->next);
         slot++;
     } while (node != 0);
     if (a3 != 0) {
@@ -350,14 +350,14 @@ void _pppInitPdt(PppPdt *pdt, T6_PrOps *ops)
 
     for (;;) {
         T6_PrDef *next;
-        node->next = (T6_PrDef *)((u32)node->next + base);
+        DISC_SET(node->next, DISC_ADDR(node->next) + base);
         for (i = 0; i < node->n; i++) {
             T6_PrEnt *item = &node->ent[i];
-            item->initialEvent = (PropertyEvent *)((u32)item->initialEvent + base);
-            item->ops = &ops[(u32)item->ops];
-            item->slot = (s32 *)((u32)item->slot + base);
+            DISC_SET(item->initialEvent, DISC_ADDR(item->initialEvent) + base);
+            DISC_SET(item->ops, &ops[DISC_ADDR(item->ops)]);
+            DISC_SET(item->slot, DISC_ADDR(item->slot) + base);
         }
-        next = node->next;
+        next = DISC_PTR(T6_PrDef, node->next);
         if (next->next == 0) {
             break;
         }
@@ -366,10 +366,10 @@ void _pppInitPdt(PppPdt *pdt, T6_PrOps *ops)
     node->next = 0;
 
     for (j = 0; j < callbackCount; j++) {
-        callbacks[j].ops = &ops[callbacks[j].index];
+        DISC_SET(callbacks[j].ops, &ops[callbacks[j].index]);
     }
     for (j = 0; j < classCount; j++) {
-        classes[j].def = (T6_PrDef *)(classes[j].offset + (u32)base);
+        DISC_SET(classes[j].def, classes[j].offset + (uptr)base);
     }
 }
 
@@ -378,42 +378,42 @@ void _pppInitPdt(PppPdt *pdt, T6_PrOps *ops)
 void _pppInitData(HeapCfg *file, T6_PrOps *ops)
 {
     HeapCfg *cfg = file;
-    u32 base = (u32)file;
-    PppPdt **part;
+    uptr base = (uptr)file;
+    DISC_WORD(PppPdt) *part;
     T6_LtRes *resource;
-    ShapeAnimation **animation;
+    DISC_WORD(ShapeAnimation) *animation;
     T6_LtGrp *group;
     int i, j, k, l;
 
-    cfg->parts = (PppPdt **)((u32)cfg->parts + base);
-    cfg->res = (T6_LtRes *)((u32)cfg->res + base);
-    cfg->tbl = (ShapeAnimation **)((u32)cfg->tbl + base);
-    cfg->grp = (T6_LtGrp *)((u32)cfg->grp + base);
-    part = cfg->parts;
+    DISC_SET(cfg->parts, DISC_ADDR(cfg->parts) + base);
+    DISC_SET(cfg->res, DISC_ADDR(cfg->res) + base);
+    DISC_SET(cfg->tbl, DISC_ADDR(cfg->tbl) + base);
+    DISC_SET(cfg->grp, DISC_ADDR(cfg->grp) + base);
+    part = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     i = cfg->partCount;
     while (i-- != 0) {
-        *part = (PppPdt *)((u32)*part + base);
-        _pppInitPdt(*part, ops);
+        DISC_SET(*part, DISC_ADDR(*part) + base);
+        _pppInitPdt(DISC_PTR(PppPdt, *part), ops);
         part++;
     }
-    resource = cfg->res;
+    resource = DISC_PTR(T6_LtRes, cfg->res);
     j = cfg->resourceCount;
     while (j-- != 0) {
-        resource->pts = (T6_LtPt *)((u32)resource->pts + base);
-        resource->data18 = (void *)((u32)resource->data18 + base);
-        resource->shape = (OmdH *)((u32)resource->shape + base);
+        DISC_SET(resource->pts, DISC_ADDR(resource->pts) + base);
+        DISC_SET(resource->data18, DISC_ADDR(resource->data18) + base);
+        DISC_SET(resource->shape, DISC_ADDR(resource->shape) + base);
         resource++;
     }
-    animation = cfg->tbl;
+    animation = DISC_PTR(DISC_WORD(ShapeAnimation), cfg->tbl);
     k = cfg->animationCount;
     while (k-- != 0) {
-        *animation = (ShapeAnimation *)((u32)*animation + base);
+        DISC_SET(*animation, DISC_ADDR(*animation) + base);
         animation++;
     }
-    group = cfg->grp;
+    group = DISC_PTR(T6_LtGrp, cfg->grp);
     l = cfg->groupCount;
     while (l-- != 0) {
-        group->idx = (u16 *)((u32)group->idx + base);
+        DISC_SET(group->idx, DISC_ADDR(group->idx) + base);
         group++;
     }
 }
@@ -422,9 +422,9 @@ void pppInitEnv(HeapMgr *m, HeapCfg *cfg, void *buf, int size)
 {
     g_PppCurrentHeapMgr = m;
     if (cfg != 0) {
-        m->res = cfg->res;
-        m->tbl = cfg->tbl;
-        m->grp = cfg->grp;
+        m->res = DISC_PTR(T6_LtRes, cfg->res);
+        m->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), cfg->tbl);
+        m->grp = DISC_PTR(T6_LtGrp, cfg->grp);
     }
     pppCreateHeap(&m->main, buf, size);
     m->sub.first = 0;
@@ -465,7 +465,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
         }
         for (j = 0; j < def->n; j++) {
             T6_PrEnt *pr = &def->ent[j];
-            T6_PrOps *ops = pr->ops;
+            T6_PrOps *ops = DISC_PTR(T6_PrOps, pr->ops);
             PropertyFrameCb onFrame;
             PropertyFrameCb afterFrame;
             ScriptWork *cur;

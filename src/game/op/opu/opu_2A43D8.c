@@ -567,7 +567,7 @@ u16 *opu_part_kill(ScriptThread *o, u16 *pc)
 }
 
 u32 op_part_init_check(const HeapCfg *config) {
-    return (u32)config->res > 0xFFFFF;
+    return DISC_ADDR(config->res) > 0xFFFFF;
 }
 
 int opus_motion_set(int id, int seq, int flag);

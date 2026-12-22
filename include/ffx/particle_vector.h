@@ -68,7 +68,7 @@ extern ParticleScratch g_KeLensDummy;
 
 void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a);
 void opu_unit_free_by_id(OpusPool *obj, int a);
-void KeLnsShpPlay_Reset(ParticleFrameCursor *dst, ShapeAnimation **p);
+void KeLnsShpPlay_Reset(ParticleFrameCursor *dst, DISC_WORD(ShapeAnimation) *p);
 
 typedef struct R6Wkw0w1C {
     int w0;

@@ -44,7 +44,7 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     if (k->motion.resIdx == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->motion.resIdx].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->motion.resIdx].shape);
     if (w->src == 0) {
         pppDrawMdlLoopZInit(k, w);
     }
@@ -142,7 +142,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     if (k->motion.resIdx == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->motion.resIdx].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->motion.resIdx].shape);
     if (w->src == 0) {
         pppDrawMdlLoopDisPosInit(k, w);
     }
@@ -457,7 +457,7 @@ void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, 
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -483,7 +483,7 @@ void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, 
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -567,7 +567,7 @@ void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, 
 
 void pppDrawShapeFieldSpdStep(ParticleTrackKey *e, ParticleTrackWork *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;
@@ -820,7 +820,7 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     ParticleExt *part;
@@ -846,7 +846,7 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -920,7 +920,7 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
 
 void pppDrawShapeFieldGlobalStep(ParticleAccelKey *e, ParticleAccelWork *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     ParticleExt *p = o->parts;
     ShapeFrame *k;
     int i;

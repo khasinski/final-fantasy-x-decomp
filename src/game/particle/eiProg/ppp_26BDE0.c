@@ -170,7 +170,7 @@ static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rot
     int angles;
 
     basis = o->m10;
-    slots = ctx->slot;
+    slots = PROPERTY_SLOTS(ctx);
     RESOLVE_TRANSFORM(o, slots, position, angles, scale);
     rotate(basis, (s32 *)((char *)o + angles));
     SCALE_SCRIPT_BASIS(basis, scale);
@@ -224,7 +224,7 @@ void pppMatrixFrontXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     void *projection;
     int angles;
 
-    slots = ctx->slot;
+    slots = PROPERTY_SLOTS(ctx);
     RESOLVE_TRANSFORM(o, slots, position, angles, scale);
     pppGetRotMatrixXYZ(local, (s32 *)((char *)o + angles));
     SCALE_SCRIPT_BASIS(local, scale);

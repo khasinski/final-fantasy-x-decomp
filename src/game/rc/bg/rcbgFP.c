@@ -167,7 +167,7 @@ W3Obj *rcbgFpGetWork(int id, int i, int j)
             if (h != 0) {
                 e = &h->ent[i];
                 if (e != 0) {
-                    r = (u8 *)m->data + e->slot[j];
+                    r = (u8 *)m->data + DISC_PTR(s32, e->slot)[j];
                 }
             }
         }
@@ -197,7 +197,7 @@ W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
             if (h != 0) {
                 e = &h->ent[i];
                 if (e != 0) {
-                    r = (u8 *)m->data + e->slot[j];
+                    r = (u8 *)m->data + DISC_PTR(s32, e->slot)[j];
                 }
             }
         }

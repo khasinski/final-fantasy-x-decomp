@@ -573,7 +573,7 @@ void pppFpLoop(void)
                 _pppAllFreePObject(s80);
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
                 ent = &g_pppFpPdt->ents[i];
-                _pppStartPart(s80, 0x1000, g_pppFpPdt->header.parts[ent->partIndex], 1);
+                _pppStartPart(s80, 0x1000, DISC_PTR(PppPdt, DISC_PTR(DISC_WORD(PppPdt), g_pppFpPdt->header.parts)[ent->partIndex]), 1);
                 if (stopAfterStart) {
                     s80->stopMode = PPP_STOP_REQUESTED;
                 }

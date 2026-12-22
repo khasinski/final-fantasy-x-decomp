@@ -122,7 +122,7 @@ typedef struct T6_PObj { u8 pad0[8]; T6_PLife **life; int t; } T6_PObj;
 /* DEBT(NAME): views used by the 0x278000 point-light emitters */
 typedef struct T6_LtKey { u8 pad0[4]; float f4; u8 b8; u8 pad9[3]; float size; u32 id; } T6_LtKey;
 typedef struct T6_LtRot { s16 x; s16 y; s16 z; u16 s; } T6_LtRot;
-typedef struct T6_LtGrp { s16 res; s16 n; u16 *idx; } T6_LtGrp;
+typedef struct T6_LtGrp { s16 res; s16 n; DISC_WORD(u16) idx; } T6_LtGrp;
 typedef struct T6_LtKeyG { u8 pad0[4]; float f4; u8 b8; u8 pad9[3]; float size; s16 grp; } T6_LtKeyG;
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
 
@@ -679,7 +679,7 @@ extern char g_SqsMusicSizeErrFmt[]; /* "Music Data Size Error !! ( Size = 0x%8.8
 
 /* @@T6_INSERT@@ */
 
-extern PppPdt **g_AbmapPppPartTable;
+extern DISC_WORD(PppPdt) *g_AbmapPppPartTable;
 
 /* Two-byte language codes embedded in writable host paths. */
 enum {

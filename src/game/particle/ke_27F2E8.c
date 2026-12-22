@@ -9,8 +9,8 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 
-void KeLnsShpPlay_Reset(ParticleFrameCursor *dst, ShapeAnimation **p) {
-    dst->elapsed = (*p)->frames[0].duration;
+void KeLnsShpPlay_Reset(ParticleFrameCursor *dst, DISC_WORD(ShapeAnimation) *p) {
+    dst->elapsed = DISC_PTR(ShapeAnimation, *p)->frames[0].duration;
     dst->frame.index = 0;
 }
 
@@ -21,11 +21,11 @@ void KeLnsShpPlay_Step(ParticleShapePlayer *p)
     union { u8 b; } prev; /* DEBT(TYPE): preserve the previous byte without an extra zero extension. */
 
     pos->elapsed += 0x200;
-    key = &(*p->anim)->frames[pos->frame.index];
+    key = &DISC_PTR(ShapeAnimation, *p->anim)->frames[pos->frame.index];
     if ((s16)pos->elapsed >= key->duration) {
         pos->elapsed -= key->duration;
         prev.b = pos->frame.index++;
-        if (pos->frame.index >= (*p->anim)->packetCount) {
+        if (pos->frame.index >= DISC_PTR(ShapeAnimation, *p->anim)->packetCount) {
             if (key->flags & 0x80) {
                 pos->frame.index = 0;
                 pos->elapsed = 0;
@@ -39,16 +39,16 @@ void KeLnsShpPlay_Step(ParticleShapePlayer *p)
 
 void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
 {
-    ShapeAnimation **anim = p->anim;
+    DISC_WORD(ShapeAnimation) *anim = p->anim;
     ParticleFrameCursor *pos = p->pos;
-    ShapeFrame *key = &(*anim)->frames[pos->frame.index];
+    ShapeFrame *key = &DISC_PTR(ShapeAnimation, *anim)->frames[pos->frame.index];
 
     p->draw.field18 = 0;
     *(u32 *)&p->draw.params = 0; /* DEBT(CAST): clear the first two parameters with one word store. */
     p->draw.params.otIndex = 0x11;
     p->draw.packet = g_pppPacketPtr;
     p->draw.flags |= 0xB0;
-    g_pppPacketPtr = op_shape_draw(shapePacketAt(*anim, key->offset), &p->draw);
+    g_pppPacketPtr = op_shape_draw(shapePacketAt(DISC_PTR(ShapeAnimation, *anim), key->offset), &p->draw);
 }
 
 /* Direct symbol for the view translation Z at g_pppWorldViewMatrix + 0x38. */
@@ -239,7 +239,7 @@ void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
         m0[3][2] = g_pppWorldViewTranslationZ + lens->position[2];
     }
     {
-        ShapeAnimation **anim = s->anim;
+        DISC_WORD(ShapeAnimation) *anim = s->anim;
         __asm__("" : "+r"(anim)); /* DEBT(ORDER): Form matrix address before saving animation pointer. */
         pl.anim = anim;
     }
@@ -305,7 +305,7 @@ void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
     }
 }
 
-void KeLnsLine_SetShp(KeLnsSlot *s, ShapeAnimation **anim, int seed)
+void KeLnsLine_SetShp(KeLnsSlot *s, DISC_WORD(ShapeAnimation) *anim, int seed)
 {
     int i;
 
@@ -440,7 +440,7 @@ void KeLnsStretch_Draw(ParticleTimedDraw *arg, int flags)
     KeLnsShpPlay_Draw(&pl);
 }
 
-void KeLnsAttach_SetShp(AttachWork *w, ShapeAnimation **p) {
+void KeLnsAttach_SetShp(AttachWork *w, DISC_WORD(ShapeAnimation) *p) {
     w->anim = p;
     KeLnsShpPlay_Reset(&w->cursor, p);
 }
