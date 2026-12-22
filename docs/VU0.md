@@ -22,6 +22,8 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `src/game/op/opu/opu_mdc_break_vu0.h` | The breaking model |
 | `src/game/op/op_vu0.h`, `op_light_vu0.h` | Helpers of the effect runtime: colours, random numbers, GS words, character lighting |
 | `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model and shape drawers. The C versions of the model drawers are in `op_md_c.h`, one routine per way of sending the packets |
+| `src/game/battle/ms_vu0.h` | The battle vector library `ms_1AC0B8.c`: matrix products, axis rotations, look-at and screen matrix, polar coordinates |
+| `src/game/tk/tk_vu0.h`, `src/game/atel/atel_vu0.h`, `src/game/op/opf_vu0.h` | Splines and nearest point of a segment; 3D sound positions; position commands of the effect scripts |
 | `src/game/op/op_md_scratch.h` | The scratchpad block of the drawers: the EE layout, and the same members with wide pointers |
 
 A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` and `Vu0Vec vu0_data_mem[256];` in one source file. SIMD code belongs in `vu0_math.h`.
@@ -96,12 +98,7 @@ to compile for a port, which marks it as not converted. `VU0_LQC2` and `VU0_SQC2
 
 ## Order for the remaining files
 
-Pilot, done: `src/game/chr` and `src/game/main`, except `ch_1074A8.c` (two loads relative to `$gp`).
-Also done: `src/game/particle`, `src/game/abm`, `src/game/op/opu` and `src/game/op/opp_*.c`.
+`src/game` is done: no function body holds an assembly statement with real instructions. `python3 -P tools/portcheck.py --list` checks this.
+What is left there are whole functions that are handwritten in assembly (`INCLUDE_HASM`).
 
-The resident effect code `src/game/op/op_*.c` and `opus_*.c` is done, with the model drawers.
-Also done: `rc`, `yi`, `sa`, `platform`, with helpers in `ffx/rc_vu0.h`, `ffx/yi_vu0.h`, `ffx/vu0_lib.h` and `ffx/vu0_dev.h`.
-
-1. `battle/`, `tk/`, `atel/`, `menu/`: short blocks, few per function.
-2. `op/opf_*.c`: `opf_2B0FC0` already has local inline functions, move them to a header.
-3. `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.
+Next: `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.
