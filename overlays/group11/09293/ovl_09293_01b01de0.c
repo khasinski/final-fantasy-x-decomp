@@ -27,13 +27,13 @@ extern u_long128 D_01B00690[];
 extern void D_01B00B38(P8Task *);
 extern P8Motion D_01B074D8;
 extern Ovl09293Node D_01B07E80[];
-extern int D_01B08180;
+extern u8 *D_01B08180;
 extern u8 D_01B08190[];
 extern int D_01B081D4;
 
 struct Chr;
 
-void func_01B00CF8(void *a0, int a1, void *a2, void *a3, void *a4, void *a5, int a6);
+void func_01B00CF8(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, int a6);
 void *func_01B02608(int a0);
 void func_01B02C60(int a0, int a1, float *a2, float *a3);
 void func_01B02D10(int a0, void *a1);
@@ -183,7 +183,7 @@ void func_01B021C0(void)
     void *s0 = func_01B02608(-1);
 
     func_01B04150(-1, 0x3C00, 0x2EE0);
-    op_mdc_all_make_delhide((void *)D_01B08180, s0, 1, 0);
+    op_mdc_all_make_delhide(D_01B08180, s0, 1, 0);
 }
 
 int func_01B02210(void)
