@@ -38,8 +38,8 @@
 #define VU0_SG_COPY_INDEXED(dst, indices, count) \
     do { \
         u8 *_out = (u8 *)(dst); \
-        const Vu0Vec *_pos = (const Vu0Vec *)(uptr)(u32)D_00580E00; \
-        const Vu0Vec *_nrm = (const Vu0Vec *)(uptr)(u32)D_00580E04; \
+        const Vu0Vec *_pos = (const Vu0Vec *)D_00580E00; \
+        const Vu0Vec *_nrm = (const Vu0Vec *)D_00580E04; \
         do { \
             vu0m_copy(_out, &_pos[(indices)[0]]); \
             vu0m_copy(_out + 0x10, &_nrm[(indices)[1]]); \
@@ -82,7 +82,7 @@
 #else
 #define VU0_SG_PERSPECTIVE_INDEXED(dst, indices, count, stride) \
     do { \
-        const Vu0Vec *_pos = (const Vu0Vec *)(uptr)(u32)D_00580E00; \
+        const Vu0Vec *_pos = (const Vu0Vec *)D_00580E00; \
         do { \
             Vu0Vec _v = vu0m_load(&_pos[*(const u16 *)(indices)]); \
             _v = vu0m_xform(&vu0_regs.vf[4], _v.f[0], _v.f[1], _v.f[2], _v.f[3]); \
