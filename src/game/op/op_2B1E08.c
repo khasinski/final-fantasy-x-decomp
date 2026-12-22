@@ -11,6 +11,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 #include "ffx/globals.h"
+#include "op_vu0.h"
 extern u64 g_GsEnvFrameEntry;
 
 void op_init_draw(void)
@@ -179,10 +180,7 @@ void op_random_seed(void)
 {
     register int seed __asm__("$3") = func_002EFD78();
 
-    __asm__ volatile("qmtc2.ni %0, $vf31\n"
-                     "vrinit   R, $vf31x"
-                     :
-                     : "r"(seed));
+    VU0_RAND_SEED(seed);
 }
 
 int op_log2_ceil(int n)
@@ -195,29 +193,6 @@ int op_log2_ceil(int n)
     }
     return i;
 }
-
-/* INLINE_ASM: Kick GIF DMA channel 2 in chain mode from uncached buffer `buf + 0x100`.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): dead `li $3, 4` (unused channel-2 mask) emitted
- * verbatim in both op_vram_clear and op_vram_fill_rgb — impossible from C at -O2 — plus fixed
- * $5=(buf + 0x80000100), $2=0x10008000 base with 0x2020/0x2030/0x2000 offsets, and $4=0x105
- * (matching the inline DMA kick template in op_md_vu0.h).
- * Consumes: buf (u8 *, DMA buffer base).
- * Produces: writes D2_QWC=0, D2_TADR=(buf + 0x80000100), D2_CHCR=0x105. */
-#define OP_GIF_DMA_KICK(buf) \
-    __asm__ volatile( \
-        "lui   $5, 0x8000\n\t" \
-        "ori   $5, $5, 0x100\n\t" \
-        "addu  $5, %0, $5\n\t" \
-        "lui   $2, 0x1000\n\t" \
-        "ori   $2, $2, 0x8000\n\t" \
-        "li    $3, 4\n\t" \
-        "li    $4, 0x105\n\t" \
-        "sw    $0, 0x2020($2)\n\t" \
-        "sw    $5, 0x2030($2)\n\t" \
-        "sw    $4, 0x2000($2)" \
-        : \
-        : "r"(buf) \
-        : "$2", "$3", "$4", "$5", "memory")
 
 void op_vram_clear(s32 x0, s32 n)
 {
@@ -685,7 +660,7 @@ void op_ot_chain_check(void)
             DebugPrintf(g_OpOtChainNowAddrFmt, p);
             *(volatile OpChain10 **)0x70003F80 = prev; /* volatile: EE scratchpad RAM (HW SPR) */
             *(volatile OpChain10 **)0x70003F90 = p; /* volatile: EE scratchpad RAM (HW SPR) */
-            __asm__ volatile("sw $0, 0x0($0)");
+            MIPS_CRASH();
         }
         prev = p;
         p = (OpChain10 *)p->next;

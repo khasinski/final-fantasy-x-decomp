@@ -10,6 +10,7 @@
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_cd.h"
+#include "op_vu0.h"
 
 extern s32 D_004F4140[];
 
@@ -106,8 +107,7 @@ void op_md_tex0_change_limit(OmdH *a, u64 tex0, s32 c, s32 e)
     s32 k;
     s32 n;
 
-    __asm__ volatile("andi %0,%2,0x3fff\n\tdsrl32 %1,%2,5\n\tandi %1,%1,0x3fff"
-                     : "=&r"(tbp), "=&r"(cbp) : "r"(tex0));
+    OP_TEX0_BASES(tbp, cbp, tex0);
     p = a->prim;
     start = p;
     cmin = 0x3FFF;
@@ -214,8 +214,7 @@ void op_md_tex0_reset(void *p, u64 v)
         }
         flags = (u8)q->ptype;
         /* DEBT(FAKE): reproduce the in-loop split and stores. EE GCC hoists both halves in C. */
-        __asm__ volatile("dsrl32 %0, %1, 0\n\tsw %1, 0x8(%2)\n\tsw %0, 0xC(%2)"
-                         : "=&r"(hi) : "r"(v), "r"(q) : "memory");
+        OP_STORE_TEX0(q, v, hi);
         q = (OmdPrimH *)(D_004F4140[flags & 7] * q->pc + (u8 *)q) + 1;
     }
 }
@@ -717,37 +716,6 @@ int op_mdc_triangle_count(MdcHdr *mdc)
 }
 
 /* Transforms every vertex of every mesh of model and grows the box [min, max] (xyz) around them. */
-/* INLINE_ASM: Load 4x4 matrix m into $vf28-$vf31 and update min/max ($vf16/$vf17) across k vertices at v.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions, .set noreorder with trapping
- * `addi %1, %1, -1` in the `blez` delay slot, and explicit alignment nop after the loop.
- * Consumes: m (float[4][4]), v (Vec4 *, advanced in place), k (int, decremented in place).
- * Produces: updated $vf16 (min xyz) and $vf17 (max xyz). */
-#define OP_MD_BBOX_TRANSFORM_VERTS(m, v, k) \
-    __asm__ volatile( \
-        ".set noreorder\n\t" \
-        "lqc2 $vf28, 0x0(%2)\n\t" \
-        "lqc2 $vf29, 0x10(%2)\n\t" \
-        "lqc2 $vf30, 0x20(%2)\n\t" \
-        "lqc2 $vf31, 0x30(%2)\n" \
-        "1:\n\t" \
-        "blez %1, 2f\n\t" \
-        "addi %1, %1, -1\n\t" \
-        "lqc2 $vf24, 0(%0)\n\t" \
-        "vmulax.xyzw ACC, $vf28, $vf24x\n\t" \
-        "vmadday.xyzw ACC, $vf29, $vf24y\n\t" \
-        "vmaddaz.xyzw ACC, $vf30, $vf24z\n\t" \
-        "vmaddw.xyzw $vf24, $vf31, $vf0w\n\t" \
-        "vmini.xyz $vf16, $vf16, $vf24\n\t" \
-        "vmax.xyz $vf17, $vf17, $vf24\n\t" \
-        "b 1b\n\t" \
-        "addiu %0, %0, 0x10\n\t" \
-        "nop\n" \
-        "2:\n\t" \
-        ".set reorder" \
-        : "+r"(v), "+r"(k) \
-        : "r"(m) \
-        : "memory")
-
 void op_md_list_bounds(MdcHdr *model, void *view, float *min, float *max)
 {
     float m[4][4];

@@ -5,6 +5,7 @@
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
+#include "op_vu0.h"
 
 void op_rot_m_x(Vec4 *dst, const Vec4 *src, float angle);
 INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m_x);
@@ -20,19 +21,7 @@ INCLUDE_HASM("game/op/op_2B4FF8", op_rot_m);
 
 void op_trans_m(Vec4 *dst, const Vec4 *src, const Vec4 *translation)
 {
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "lqc2     $vf30, 0x30(%1)\n"
-                     "lq       $7, 0(%1)\n"
-                     "lq       $8, 0x10(%1)\n"
-                     "lq       $9, 0x20(%1)\n"
-                     "vadd.xyz $vf30, $vf30, $vf31\n"
-                     "sq       $7, 0(%2)\n"
-                     "sq       $8, 0x10(%2)\n"
-                     "sq       $9, 0x20(%2)\n"
-                     "sqc2     $vf30, 0x30(%2)"
-                     :
-                     : "r"(translation), "r"(src), "r"(dst)
-                     : "$7", "$8", "$9", "memory");
+    vu0_translate_matrix(dst, src, translation);
 }
 
 void op_rt_m(void *a, void *b, void *c, void *d);
@@ -77,58 +66,14 @@ void op_rt_m_6(void *a, void *b, void *c, void *d, int sel)
     }
 }
 
-#define OP_MULTIPLY_COLUMN(v, affine) do { \
-    VU0_OP("vmulax.xyzw ACC, $vf28, $vf" #v "x"); \
-    VU0_OP("vmadday.xyzw ACC, $vf29, $vf" #v "y"); \
-    if (affine) { \
-        VU0_OP("vmaddaz.xyzw ACC, $vf30, $vf" #v "z"); \
-        VU0_OP("vmaddw.xyzw $vf" #v ", $vf31, $vf" #v "w"); \
-    } else { \
-        VU0_OP("vmaddz.xyzw $vf" #v ", $vf30, $vf" #v "z"); \
-    } \
-} while (0)
-
-static inline void opMultiplyMatrices(Vec4 *dst, const Vec4 *a, const Vec4 *b, int affine)
-{
-    __asm__ volatile("lqc2     $vf28, 0(%0)\n"
-                     "lqc2     $vf29, 0x10(%0)\n"
-                     "lqc2     $vf30, 0x20(%0)"
-                     :
-                     : "r"(a)
-                     : "memory");
-    if (affine) {
-        __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(a) : "memory");
-    }
-    __asm__ volatile("lqc2     $vf24, 0(%0)\n"
-                     "lqc2     $vf25, 0x10(%0)\n"
-                     "lqc2     $vf26, 0x20(%0)\n"
-                     "lqc2     $vf27, 0x30(%0)"
-                     :
-                     : "r"(b)
-                     : "memory");
-    OP_MULTIPLY_COLUMN(24, affine);
-    OP_MULTIPLY_COLUMN(25, affine);
-    OP_MULTIPLY_COLUMN(26, affine);
-    if (affine) {
-        OP_MULTIPLY_COLUMN(27, 1);
-    }
-    __asm__ volatile("sqc2     $vf24, 0(%0)\n"
-                     "sqc2     $vf25, 0x10(%0)\n"
-                     "sqc2     $vf26, 0x20(%0)\n"
-                     "sqc2     $vf27, 0x30(%0)"
-                     :
-                     : "r"(dst)
-                     : "memory");
-}
-
 void op_mul_m(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
-    opMultiplyMatrices(dst, a, b, 1);
+    VU0_ABM_MUL_MATRIX(dst, a, b);
 }
 
 void op_mul_m33(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
-    opMultiplyMatrices(dst, a, b, 0);
+    vu0_mul_matrix33(dst, a, b);
 }
 
 void op_unit_m(float *m)
@@ -144,37 +89,12 @@ void op_unit_m(float *m)
 
 void op_unit_m_scale(float *m, float a)
 {
-    __asm__ volatile("lui      $2, 0x3f80\n"
-                     "sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)\n"
-                     "swc1     %1, 0x0(%0)\n"
-                     "swc1     %1, 0x14(%0)\n"
-                     "swc1     %1, 0x28(%0)\n"
-                     "sw       $2, 0x3c(%0)"
-                     :
-                     : "r"(m), "f"(a)
-                     : "$2", "memory");
+    MMI_SCALE_MATRIX(m, a);
 }
 
 void op_unit_m_scale2(int *m, int *s)
 {
-    __asm__ volatile("lui      $2, 0x3f80\n"
-                     "lw       $8, 0x0(%1)\n"
-                     "lw       $9, 0x4(%1)\n"
-                     "lw       $10, 0x8(%1)\n"
-                     "sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)\n"
-                     "sw       $8, 0x0(%0)\n"
-                     "sw       $9, 0x14(%0)\n"
-                     "sw       $10, 0x28(%0)\n"
-                     "sw       $2, 0x3c(%0)"
-                     :
-                     : "r"(m), "r"(s)
-                     : "$2", "$8", "$9", "$10", "memory");
+    MMI_SCALE_MATRIX_XYZ(m, s);
 }
 
 void op_m_copy(void *dst_, void *src_)
@@ -187,99 +107,34 @@ void op_m_copy(void *dst_, void *src_)
     dst[3] = d;
 }
 
-static inline void opTransformVector(const Vec4 *matrix, const Vec4 *src, int translate)
-{
-    __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                     "lqc2     $vf28, 0(%1)\n"
-                     "lqc2     $vf29, 0x10(%1)\n"
-                     "lqc2     $vf30, 0x20(%1)"
-                     :
-                     : "r"(src), "r"(matrix)
-                     : "memory");
-    if (translate) {
-        __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(matrix) : "memory");
-    }
-    __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf27x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf27y");
-    if (translate) {
-        __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                         "vmaddw.xyzw $vf26, $vf31, $vf0w");
-    } else {
-        __asm__ volatile("vmaddz.xyzw $vf26, $vf30, $vf27z");
-    }
-}
-
 void op_apply_m_w0(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
-    opTransformVector(matrix, src, 0);
-    __asm__ volatile("sqc2 $vf26, 0(%0)" : : "r"(dst) : "memory");
+    vu0_apply_basis_vf26(dst, matrix, src);
 }
 
 void op_apply_m_w1(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
-    opTransformVector(matrix, src, 1);
-    __asm__ volatile("sqc2 $vf26, 0(%0)" : : "r"(dst) : "memory");
+    VU0_ABM_APPLY_POINT(dst, matrix, src);
 }
 
 void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src)
 {
-    opTransformVector(matrix, src, 1);
-    __asm__ volatile("vdiv     Q, $vf0w, $vf26w\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf26, $vf26, Q\n"
-                     "vftoi4.xyzw $vf27, $vf26\n"
-                     "sqc2     $vf27, 0(%0)"
-                     :
-                     : "r"(dst)
-                     : "memory");
+    vu0_project_point_ftoi4(dst, matrix, src);
 }
-
-#define OP_NORMALIZE_BASIS(offset) do { \
-    VU0_LQC2(31, offset, src); \
-    VU0_OP("vmul.xyz $vf28, $vf31, $vf31"); \
-    VU0_OP("vaddy.x $vf28, $vf28, $vf28y"); \
-    VU0_OP("vaddz.x $vf28, $vf28, $vf28z"); \
-    VU0_OP("vsqrt Q, $vf28x"); \
-    VU0_OP("vwaitq"); \
-    VU0_OP("vaddq.x $vf28, $vf0, Q"); \
-    VU0_OP("vdiv Q, $vf0w, $vf28x"); \
-    VU0_OP("vwaitq"); \
-    VU0_OP("vmulq.xyz $vf31, $vf31, Q"); \
-    VU0_SQC2(31, offset, dst); \
-} while (0)
 
 void op_m_normalize(Vec4 *dst, const Vec4 *src)
 {
-    OP_NORMALIZE_BASIS(0);
-    OP_NORMALIZE_BASIS(0x10);
-    OP_NORMALIZE_BASIS(0x20);
+    vu0_normalize_basis(dst, src);
 }
 
 void op_xyz_scale(float *dst, const Vec4 *src, float scale)
 {
-    __asm__ volatile("lqc2     $vf30, 0(%1)\n"
-                     "mfc1     $3, %2\n"
-                     "qmtc2.ni $3, $vf31\n"
-                     "vmulx.xyz $vf30, $vf30, $vf31x\n"
-                     "qmfc2.ni $2, $vf30\n"
-                     "sd       $2, 0(%0)\n"
-                     "pexew    $2, $2\n"
-                     "sw       $2, 8(%0)"
-                     :
-                     : "r"(dst), "r"(src), "f"(scale)
-                     : "$2", "$3", "memory");
+    vu0_scale_vec3_vf30(dst, src, scale);
 }
 
 void op_xyzw_scale(Vec4 *dst, const Vec4 *src, float scale)
 {
-    __asm__ volatile("lqc2     $vf30, 0(%1)\n"
-                     "mfc1     $3, %2\n"
-                     "qmtc2.ni $3, $vf31\n"
-                     "vmulx.xyzw $vf30, $vf30, $vf31x\n"
-                     "sqc2     $vf30, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src), "f"(scale)
-                     : "$3", "memory");
+    vu0_scale_xyzw_vf30(dst, src, scale);
 }
 
 void op_spline_table(float *m, float *x, float *y, int n)
@@ -512,11 +367,11 @@ int op_vector_m(float *a, void *b, float *c)
     nz = 0;
     if (x0 | x2) {
         /* DEBT(FAKE): The two nops and the opaque counter keep the original's explicit flag test. */
-        __asm__ volatile("nop");
+        MIPS_NOP();
         __asm__("" : "+r"(nz));
         nz++;
     }
-    __asm__ volatile("nop");
+    MIPS_NOP();
     if (nz) {
         sceVu0OuterProduct(t, g_OpAxisYVec, c);
     } else {
@@ -534,15 +389,7 @@ int op_vector_m_to(float *a, void *b, void *c)
 {
     int tmp[4];
 
-    __asm__ volatile("lui      $2, 0x3f80\n"
-                     "lqc2     $vf31, 0(%0)\n"
-                     "lqc2     $vf30, 0(%1)\n"
-                     "vsub.xyzw $vf31, $vf30, $vf31\n"
-                     "sqc2     $vf31, 0(%2)\n"
-                     "sw       $2, 12(%2)"
-                     :
-                     : "r"(b), "r"(c), "r"(tmp)
-                     : "$2", "memory");
+    vu0_direction(tmp, b, c);
     return op_vector_m(a, b, (float *)tmp);
 }
 
@@ -572,30 +419,7 @@ int op_deg_in_check(float v, float lo, float hi) {
 /* distance between the xyz of two points */
 float op_length_get(const Vec4 *a, const Vec4 *b)
 {
-    u_long128 p;
-    u_long128 q;
-    u32 bits;
-    float r;
-
-    p = *(const u_long128 *)a;
-    q = *(const u_long128 *)b;
-
-    /* vsqrt Q, $vf31x */
-    __asm__ volatile("qmtc2.ni %2, $vf30\n"
-                     "qmtc2.ni %3, $vf31\n"
-                     "vsub.xyz $vf31, $vf31, $vf30\n"
-                     "vmul.xyz $vf31, $vf31, $vf31\n"
-                     "vaddy.x  $vf31, $vf31, $vf31y\n"
-                     "vaddz.x  $vf31, $vf31, $vf31z\n"
-                     ".word    0x4A1F03BD\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf31, $vf0, Q\n"
-                     "qmfc2.ni %0, $vf31\n"
-                     "mtc1     %0, %1\n"
-                     "nop"
-                     : "=r"(bits), "=f"(r)
-                     : "r"(p), "r"(q));
-    return r;
+    return vu0_distance_xyz_gpr(a, b);
 }
 
 void op_rot_m_y(void *dst, void *src, float angle);
@@ -604,18 +428,7 @@ void op_rot_m_y_apply(void *a, void *b, float angle)
 {
     int m[4][4];
 
-    __asm__ volatile("lui      $2, 0x3f80\n"
-                     "sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)\n"
-                     "sw       $2, 0x0(%0)\n"
-                     "sw       $2, 0x14(%0)\n"
-                     "sw       $2, 0x28(%0)\n"
-                     "sw       $2, 0x3c(%0)"
-                     :
-                     : "r"(m)
-                     : "$2", "memory");
+    MMI_UNIT_MATRIX(m);
     op_rot_m_y(m, m, angle);
     op_apply_m_w1((Vec4 *)a, (Vec4 *)m, (Vec4 *)b);
 }
@@ -627,25 +440,9 @@ void op_point_mirror_rot_y(void *a, void *origin, void *target, float angle)
     void *b = origin;
     register void *c __asm__("$17") = target; /* DEBT(REG): c in $17 holds the endpoint address retained while the direction is computed from origin and target. */
 
-    __asm__ volatile("sqc2     $vf30, 0(%0)\n"
-                     "sqc2     $vf31, 0x10(%0)\n"
-                     "lqc2     $vf30, 0(%1)\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "vsub.xz  $vf31, $vf30, $vf31\n"
-                     "sqc2     $vf31, 0(%3)"
-                     :
-                     : "r"(save), "r"(b), "r"(c), "r"(tmp)
-                     : "memory");
+    OP_MIRROR_BEGIN(tmp, b, c, save);
     op_rot_m_y_apply(tmp, tmp, angle);
-    __asm__ volatile("lqc2     $vf30, 0(%0)\n"
-                     "lqc2     $vf31, 0(%1)\n"
-                     "vadd.xz  $vf30, $vf30, $vf31\n"
-                     "sqc2     $vf30, 0(%2)\n"
-                     "lqc2     $vf31, 0x10(%3)\n"
-                     "lqc2     $vf30, 0(%3)"
-                     :
-                     : "r"(b), "r"(tmp), "r"(a), "r"(save)
-                     : "memory");
+    OP_MIRROR_END(a, b, tmp, save);
 }
 
 int op_circle_cross(float *rx, float *ry, float cx, float cy, float r, float x0, float y0, float x1, float y1);
@@ -776,19 +573,19 @@ float rcAngle2D(float x0, float y0, float x1, float y1)
         quad = 2;
         dy = -dy;
     }
-    __asm__(".set mips4");
+    MIPS_SET_ISA4();
     if (dx < dy) {
         double r;
-        __asm__(".set mips3");
+        MIPS_SET_ISA3();
         r = func_002E76D0(func_002ED038(dx / dy));
-        __asm__ volatile(".set noat; lui $1, %%hi(D_00575CB8); ld %0, %%lo(D_00575CB8)($1); .set at" : "=r"(d));
+        MIPS_LD_CONST(d, D_00575CB8);
         a = func_002EC440(func_002EBC08(d, r));
     } else {
         a = func_002EC440(func_002E76D0(func_002ED038(dy / dx)));
     }
     da = func_002ED038(a);
     dq = func_002EC1E8(quad);
-    __asm__ volatile(".set noat; lui $1, %%hi(D_00575CC0); ld %0, %%lo(D_00575CC0)($1); .set at" : "=r"(d));
+    MIPS_LD_CONST(d, D_00575CC0);
     return func_002EC440(func_002EBBB0(da, func_002EBC70(dq, d)));
 }
 

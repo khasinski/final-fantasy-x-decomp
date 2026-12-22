@@ -18,6 +18,7 @@
 #include "ffx/op_sif_ext.h"
 #include "ffx/op_trail.h"
 #include "ffx/globals.h"
+#include "op_vu0.h"
 #undef TkGetControlerHist
 #undef op_loop_end_ffx
 #undef op_deg_get
@@ -94,10 +95,7 @@ void op_init_ffx(void)
     func_002EFD68(0x3F4CF27B);
     {
         u32 seed = 0xBFBFBFBFU;
-        __asm__ volatile("qmtc2.ni %0, $vf31\n"
-                         "vrinit   R, $vf31x"
-                         :
-                         : "r"(seed));
+        VU0_RAND_SEED(seed);
     }
     {
         if (g_OpRuntimeState.mirror != 0) {
@@ -375,8 +373,8 @@ u8 *op_heap_init(u8 *buf, int size)
         *(u_long128 *)(buf + off) = 0;
     }
     end = buf + size;
-    __asm__ volatile("sq $0, -0x10(%0)" : : "r"(end) : "memory");
-    __asm__ volatile("sq $0, -0x20(%0)" : : "r"(end) : "memory");
+    MMI_SQ_ZERO(-0x10, end);
+    MMI_SQ_ZERO(-0x20, end);
     *(u8 **)(end - 0xC) = buf;
     *(u8 **)(end - 0x10) = buf;
     return end;

@@ -11,6 +11,7 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_cd.h"
 #include "ffx/globals.h"
+#include "op_vu0.h"
 extern u64 g_GsEnvFrameEntry;
 #undef op_et_tex_load
 
@@ -164,28 +165,6 @@ typedef struct OpClutTransfer {
     OpChain10 reference;
 } OpClutTransfer;
 
-/* INLINE_ASM: Kick GIF DMA channel 2 in chain mode from uncached buffer `buf + 0x100`.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): dead `li $3, 4` (unused channel-2 mask) emitted
- * verbatim in op_2CEFF0 and op_2B1E08 — impossible from C at -O2 — plus fixed
- * $5=(buf + 0x80000100), $2=0x10008000 base with 0x2020/0x2030/0x2000 offsets, and $4=0x105.
- * Consumes: buf (u8 *, DMA buffer base).
- * Produces: writes D2_QWC=0, D2_TADR=(buf + 0x80000100), D2_CHCR=0x105. */
-#define OP_GIF_DMA_KICK(buf) \
-    __asm__ volatile( \
-        "lui   $5, 0x8000\n\t" \
-        "ori   $5, $5, 0x100\n\t" \
-        "addu  $5, %0, $5\n\t" \
-        "lui   $2, 0x1000\n\t" \
-        "ori   $2, $2, 0x8000\n\t" \
-        "li    $3, 4\n\t" \
-        "li    $4, 0x105\n\t" \
-        "sw    $0, 0x2020($2)\n\t" \
-        "sw    $5, 0x2030($2)\n\t" \
-        "sw    $4, 0x2000($2)" \
-        : \
-        : "r"(buf) \
-        : "$2", "$3", "$4", "$5", "memory")
-
 void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
 {
     int n = n_;
@@ -251,7 +230,7 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
             r = (volatile u32 *)0x1000A000; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
             v = *r;
             v &= 0x100;
-            __asm__ volatile("nop");
+            MIPS_NOP();
             if (v != 0) {
                 goto wait; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -290,43 +269,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
     if (t->data == 0) {
         /* debug register dump to the scratchpad (one instruction per macro) */
         u32 *dump = (u32 *)0x70003F00;
-        __asm__ volatile("sw       $0, 0x0(%0)\n"
-                         "sw       $2, 0x8(%0)\n"
-                         "sw       $3, 0xC(%0)\n"
-                         "sw       $4, 0x10(%0)\n"
-                         "sw       $5, 0x14(%0)\n"
-                         "sw       $6, 0x18(%0)\n"
-                         "sw       $7, 0x1C(%0)\n"
-                         "sw       $8, 0x20(%0)\n"
-                         "sw       $9, 0x24(%0)\n"
-                         "sw       $10, 0x28(%0)\n"
-                         "sw       $11, 0x2C(%0)\n"
-                         "sw       $12, 0x30(%0)\n"
-                         "sw       $13, 0x34(%0)\n"
-                         "sw       $14, 0x38(%0)\n"
-                         "sw       $15, 0x3C(%0)\n"
-                         "sw       $16, 0x40(%0)\n"
-                         "sw       $17, 0x44(%0)\n"
-                         "sw       $18, 0x48(%0)\n"
-                         "sw       $19, 0x4C(%0)\n"
-                         "sw       $20, 0x50(%0)\n"
-                         "sw       $21, 0x54(%0)\n"
-                         "sw       $22, 0x58(%0)\n"
-                         "sw       $23, 0x5C(%0)\n"
-                         "sw       $24, 0x60(%0)\n"
-                         "sw       $25, 0x64(%0)\n"
-                         "sw       $26, 0x68(%0)\n"
-                         "sw       $27, 0x6C(%0)\n"
-                         "sw       $28, 0x70(%0)\n"
-                         "sw       $29, 0x74(%0)\n"
-                         "sw       $30, 0x78(%0)\n"
-                         "sw       $31, 0x7C(%0)\n"
-                         "nop\n"
-                         "nop\n"
-                         "nop"
-                         :
-                         : "r"(dump)
-                         : "memory");
+        MIPS_DUMP_GPRS(dump);
         DebugPrintf(g_OpOef2TextureLoadErrMsg);
         op_dump_words_32(&g_OpOef2TexClutOvlSet, g_OpTexcuevDumpLabel);
         op_dump_words_256(g_OpOef2TexClutOvlSet.masks, g_OpTexcuevDumpLabel10);
@@ -488,7 +431,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a
         __asm__("" : : "r"(k10), "r"(k18), "r"(k28), "r"(k38), "r"(k48), "r"(k50), "r"(k58), "r"(k68), "r"(k78));
         *(u64 *)(pkt + 0x10) = k10;
         *(u64 *)(pkt + 0x18) = k18;
-        __asm__ volatile("por %0, $0, %1" : "=r"(q) : "r"(r));
+        MMI_MOVE_Q(q, r);
         *(u64 *)(pkt + 0x20) = r20;
         k88 = 6;
         *(u64 *)(pkt + 0x28) = k28;
@@ -503,7 +446,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a
         pkt[0x70] = s0_;
         *(u64 *)(pkt + 0x60) = 0;
         pkt[0x74] = s1_;
-        __asm__ volatile("sq $4, 0x90(%0)" : : "r"(pkt) : "memory");
+        MMI_SQV(q, 0x90, pkt);
         {
             register u64 tex0 __asm__("$2") = *(u64 *)tex;
             *(u64 *)(pkt + 0x88) = k88;
@@ -515,10 +458,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a
         /* DEBT(REG): Expand the color in v0 before packing it. */
         register int ci __asm__("$2");
         ci = col;
-        __asm__ volatile("pextlb   %0, $0, %1\n"
-                         "pextlh   %0, $0, %0"
-                         : "=r"(cc)
-                         : "r"(ci));
+        MMI_EXPAND_U8X4(cc, ci);
         *(u_long128 *)(pkt + 0xA0) = cc;
     }
     __asm__("");
@@ -528,17 +468,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a
     *(int *)(pkt + 0xB4) = y;
     /* DEBT(ORDER): Write the coordinates before expanding the vector constant. */
     __asm__("");
-    /* INLINE_ASM: Add (1.0f, 1.0f, 1.0f, 1.0f) to vector q in VU0 and store at pkt+0xC0. */
-    __asm__ volatile(
-        "lui       $2, 0x3f80\n\t"
-        "pextlw    $2, $2, $2\n\t"
-        "qmtc2.ni  %0, $vf31\n\t"
-        "qmtc2.ni  $2, $vf30\n\t"
-        "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-        "sqc2      $vf31, 0xC0(%1)"
-        :
-        : "r"(q), "r"(pkt)
-        : "$2", "memory");
+    OP_STORE_ST_PLUS_ONE(pkt, q);
     {
         u_long128 t = env->frame.quad;
         bw <<= 8;

@@ -312,4 +312,60 @@ static inline float vu0m_rand_unit(void)
     return vu0m_float((s32)(r | 0x3F800000)) - 1.0f;
 }
 
+/* ---- added with the conversion of src/game/op ---- */
+
+/* the four bytes of v as four words, lowest first */
+static inline u_long128 vu0m_expand_u8x4(u32 v)
+{
+    u32 w[4];
+    u_long128 q;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        w[i] = v >> (i * 8) & 0xFF;
+    }
+    __builtin_memcpy(&q, w, sizeof(q));
+    return q;
+}
+
+/* 4x4 matrix with x, y, z, 1 on its diagonal */
+static inline void vu0m_diagonal(void *m, float x, float y, float z)
+{
+    Vu0Vec row[4];
+
+    row[0] = vu0m_vec(x, 0.0f, 0.0f, 0.0f);
+    row[1] = vu0m_vec(0.0f, y, 0.0f, 0.0f);
+    row[2] = vu0m_vec(0.0f, 0.0f, z, 0.0f);
+    row[3] = vu0m_vec(0.0f, 0.0f, 0.0f, 1.0f);
+    __builtin_memcpy(m, row, sizeof(row));
+}
+
+/* v.xyz / length, w kept */
+static inline Vu0Vec vu0m_normalizev(Vu0Vec v)
+{
+    return vu0m_scalev(v, vu0m_div(1.0f, vu0m_len3v(v)), 3);
+}
+
+/* the first n lanes limited to lo..hi */
+static inline Vu0Vec vu0m_clampv(Vu0Vec v, float lo, float hi, int n)
+{
+    int i;
+
+    for (i = 0; i < n; i++) {
+        v.f[i] = v.f[i] < hi ? v.f[i] : hi;
+        v.f[i] = v.f[i] > lo ? v.f[i] : lo;
+    }
+    return v;
+}
+
+/* next number of the VU0 generator, in [1, 2) */
+static inline float vu0m_rand_next(void)
+{
+    u32 r = vu0_regs.r;
+
+    r = ((r << 1) ^ ((r >> 4) & 1) ^ ((r >> 22) & 1)) & 0x7FFFFF;
+    vu0_regs.r = r;
+    return vu0m_float((s32)(r | 0x3F800000));
+}
+
 #endif /* VU0_MATH_H */

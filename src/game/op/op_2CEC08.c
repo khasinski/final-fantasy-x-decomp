@@ -4,23 +4,7 @@
 #include "ffx/disc_ptr.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
-
-/* INLINE_ASM: Zero 4x4 matrix at q via 128-bit sq $0 and write 1.0f diagonal (matches op_unit_m).
- * Evidence (docs/ASM_POLICY.md §6 rule 2): 128-bit MMI sq $0 quadword stores interleaved with 1.0f diagonal setup.
- * Consumes: q (4x4 float matrix base); clobbers: $2 (explicitly written by lui $2, 0x3f80), memory. */
-#define UNIT_MAT(q) do { \
-    __asm__ volatile( \
-        "lui $2, 0x3f80\n\t" \
-        "sq $0, 0x0(%0)\n\t" \
-        "sq $0, 0x10(%0)\n\t" \
-        "sq $0, 0x20(%0)\n\t" \
-        "sq $0, 0x30(%0)\n\t" \
-        "sw $2, 0x0(%0)\n\t" \
-        "sw $2, 0x14(%0)\n\t" \
-        "sw $2, 0x28(%0)\n\t" \
-        "sw $2, 0x3c(%0)" \
-        : : "r"(q) : "$2", "memory"); \
-} while (0)
+#include "op_vu0.h"
 
 extern s32 g_OpCameraMatrix;
 extern s32 g_OpScreenMatrix;
@@ -45,7 +29,7 @@ void op_shape_draw_at(void *a0, void *a1, void *a2) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
-    UNIT_MAT(q);
+    MMI_UNIT_MATRIX(q);
     pos->w = 0x3F800000;
     sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
     sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
@@ -58,7 +42,7 @@ void op_shape_draw_at_dual(void *a0, void *a1, void *a2) {
     u_long128 q[4];
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
-    UNIT_MAT(q);
+    MMI_UNIT_MATRIX(q);
     pos->w = 0x3F800000;
     sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
     sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
@@ -72,7 +56,7 @@ void op_shape_draw_at_rot_dual(void *a0, void *a1, void *a2, void *a3) {
     ShapeDrawParams *ctx = a1;
     OpPos4 *pos = a2;
 
-    UNIT_MAT(q);
+    MMI_UNIT_MATRIX(q);
     op_rot_m(q, q, a3);
     pos->w = 0x3F800000;
     sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
@@ -127,11 +111,11 @@ void op_shape_tex0_set_uv_range(ShapeAnimation *table, s32 x, s32 y, s32 first, 
     u = (u16)x;
     packet = (OpShapePacket *)((u8 *)table + offset);
     value = packet->tex0.value;
-    __asm__ volatile("addi %0, $0, -1" : "=r"(low));
+    MIPS_ADDI0(low, -1);
     mask = 0x3fff;
     __asm__("" : "+r"(mask)); /* DEBT(ORDER): Keep mask live here before the update of mask. */
     mask <<= 37;
-    __asm__ volatile("ori %0, %0, 0x3fff" : "+r"(mask));
+    MIPS_ASM_ORI(mask, 0x3fff);
     mask ^= low;
     value &= mask;
     low = u & 0x3fff;
