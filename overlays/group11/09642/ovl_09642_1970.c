@@ -7,10 +7,10 @@ typedef __typeof__(((P8Vec *)0)->v) VecF;
 extern P8PppMgr D_01B08FE0;
 extern Scene9642 *D_01B09148;
 
-extern void func_01B02578(int, int, int, void *);
-extern ShapeAnimation **func_01B04F88(void *, int);
-extern void func_01B05830(void *, void *, void *);
-extern void func_01B05DC0(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08638(void);
 
 void func_01B01970(void)
@@ -28,7 +28,7 @@ void func_01B01970(void)
     v1.y = 0.0f;
     v1.z = 0.0f;
     v1.w = 1.0f;
-    func_01B05830(&v0, &w->poses[2].position.v, &v1);
+    vec3_add_rotated_offset(&v0, &w->poses[2].position.v, &v1);
 
     if (w->emissionFrames > 0) {
         ShapeAnimation **ptr;
@@ -36,15 +36,15 @@ void func_01B01970(void)
         int i;
 
         w->emissionFrames--;
-        ptr = func_01B04F88(&D_01B08FE0, 3);
+        ptr = particle_mgr_get_shape_anim(&D_01B08FE0, 3);
         tex = *ptr;
         for (i = 0; i < 2; i++) {
             AnimatedParticleSlot *p = func_01B08638();
             if (p == 0) {
                 break;
             }
-            func_01B05DC0(&p->animation, tex);
-            func_01B02578(1, func_002EFD78() % 0x65 + 3, 0, &v2);
+            shape_player_init(&p->animation, tex);
+            effect_target_get_bone_pos(1, func_002EFD78() % 0x65 + 3, 0, &v2);
             p->pos[0] = v2.x + op_random(5.0f);
             p->pos[1] = v2.y + op_random(5.0f);
             p->pos[2] = v2.z + op_random(5.0f);

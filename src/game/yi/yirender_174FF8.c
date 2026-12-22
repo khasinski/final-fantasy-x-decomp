@@ -669,8 +669,8 @@ void yiRender_addUnpackBlock(Sys597F00 *s0, u32 addr, void *src0, u32 count)
     YiQw *p;
     u32 i;
 
-    if ((u32)s->pBCB24 & 0x3F) {
-        s->pBCB24 = (u8 *)((YiQw *)s->pBCB24 + ((0x40 - ((u32)s->pBCB24 & 0x3F)) >> 4));
+    if ((uptr)s->pBCB24 & 0x3F) {
+        s->pBCB24 = (u8 *)((YiQw *)s->pBCB24 + ((0x40 - ((uptr)s->pBCB24 & 0x3F)) >> 4));
     }
     p = (YiQw *)s->pBCB24;
     s->pBCB24 = (u8 *)p + ((count << 4) + 0x10);
@@ -680,7 +680,7 @@ void yiRender_addUnpackBlock(Sys597F00 *s0, u32 addr, void *src0, u32 count)
     if (s->wBCB3C >= s->wBCB40) {
         BREAK();
     }
-    tag->w[1] = (u32)p;
+    tag->w[1] = (u32)(uptr)p;
     tag->w[2] = 0;
     tag->w[0] = ((count + 1) & 0xFFFF) | 0x30000000;
     tag->w[3] = 0;
@@ -709,8 +709,8 @@ void yiRender_addDirectBlock(Sys597F00 *s0, void *src0, u32 count)
     YiQw *p;
     u32 i;
 
-    if ((u32)s->pBCB24 & 0x3F) {
-        s->pBCB24 = (u8 *)((YiQw *)s->pBCB24 + ((0x40 - ((u32)s->pBCB24 & 0x3F)) >> 4));
+    if ((uptr)s->pBCB24 & 0x3F) {
+        s->pBCB24 = (u8 *)((YiQw *)s->pBCB24 + ((0x40 - ((uptr)s->pBCB24 & 0x3F)) >> 4));
     }
     p = (YiQw *)s->pBCB24;
     s->pBCB24 = (u8 *)p + ((count << 4) + 0x10);
@@ -720,7 +720,7 @@ void yiRender_addDirectBlock(Sys597F00 *s0, void *src0, u32 count)
     if (s->wBCB3C >= s->wBCB40) {
         BREAK();
     }
-    tag->w[1] = (u32)p;
+    tag->w[1] = (u32)(uptr)p;
     tag->w[2] = 0;
     tag->w[0] = ((count + 1) & 0xFFFF) | 0x30000000;
     tag->w[3] = 0;
@@ -857,7 +857,7 @@ struct R778Node {
     u32 w38;
     float z;
     u32 w40;
-    u32 addr;
+    uptr addr;
     u32 qwc;
     R778Node *next;
     u32 w50;
@@ -867,7 +867,7 @@ struct R778Node {
 typedef struct R778Cmd {
     u32 w0;
     u32 w4;
-    u32 addr;
+    uptr addr;
     u32 qwc;
     u8 pad[0xC];
 } R778Cmd;
@@ -954,7 +954,7 @@ static inline void r778_ref(R778Sys *s, void *addr, u32 qwc)
     }
     tag = (YiQw *)s->pBCB34;
     tag->w[0] = (qwc & 0xFFFF) | 0x30000000;
-    tag->w[1] = (u32)addr;
+    tag->w[1] = (u32)(uptr)addr;
     tag->w[2] = 0;
     tag->w[3] = 0;
     s->pBCB34 = (u_long128 *)(tag + 1);
@@ -971,7 +971,7 @@ static inline void r778_pkt(R778Sys *s, void *pk)
     }
     tag = (YiQw *)s->pBCB34;
     tag->w[0] = (*(u32 *)pk & 0xFFFF) | 0x30000000;
-    tag->w[1] = (u32)((YiQw *)pk + 1);
+    tag->w[1] = (u32)(uptr)((YiQw *)pk + 1);
     tag->w[2] = 0;
     tag->w[3] = 0;
     s->pBCB34 = (u_long128 *)(tag + 1);

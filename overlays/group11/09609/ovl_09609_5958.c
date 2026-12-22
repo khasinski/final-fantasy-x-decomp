@@ -5,10 +5,10 @@
 extern void func_01B05530(P8Task *);
 extern void func_01B05910(P8PObj *);
 extern void func_01B069A8(void *);
-extern void func_01B075F8(s32, void *, s32);
-extern void func_01B0ADC0(void *, void *, void *);
-extern void func_01B0AEC8(void *, void *, void *);
-extern float func_01B0AF68(void *, void *);
+extern void effect_target_get_pos(s32, void *, s32);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern float vec3_distance(void *, void *);
 
 void func_01B05958(EffectScript *arg0) {
     EffectVec v0;
@@ -49,7 +49,7 @@ void func_01B05958(EffectScript *arg0) {
     if (sub->mode == 0) {
         v2.x = op_random(5.0f);
         v2.y = op_random(2.0f) + -16.0f;
-        func_01B0AEC8(&v1, &v0, &v2);
+        vec3_add_rotated_offset(&v1, &v0, &v2);
     }
 
     p260 = &obj->position;
@@ -57,24 +57,24 @@ void func_01B05958(EffectScript *arg0) {
 
     p270 = &obj->motion.destination;
     idx = s->current->targets[sub->next];
-    func_01B075F8(idx, p270, 4);
+    effect_target_get_pos(idx, p270, 4);
     if (sub->mode == 0) {
         obj->motion.destination.x += op_random(4.0f);
         obj->motion.destination.y += op_random(4.0f);
         obj->motion.destination.z += op_random(4.0f);
     }
 
-    func_01B0ADC0(&obj->angles, p260, p270);
-    obj->remaining = (s32)(func_01B0AF68(p260, p270) / 10.0f) + 1;
+    vec3_dir_to_pitch_yaw(&obj->angles, p260, p270);
+    obj->remaining = (s32)(vec3_distance(p260, p270) / 10.0f) + 1;
     if (obj->remaining < 0) {
         obj->remaining = 1;
     }
     obj->duration = obj->remaining;
     obj->target = idx;
 
-    task = func_01B09BB8(func_01B05530);
+    task = effect_task_alloc(func_01B05530);
     task->arg.work = obj;
-    func_01B09D80(task);
+    effect_task_enqueue(task);
 
     sub->delay = (MsRnd() % 8) + 4;
     sub->next++;

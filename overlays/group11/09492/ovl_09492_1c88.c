@@ -7,30 +7,29 @@
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
 
-extern void func_01B02A30(int, float *, int);
-extern void func_01B02B60(int, float *);
-extern void func_01B03558(int, int);
-extern int func_01B03E20(u8 *);
-extern ShapeAnimation **func_01B058E0(P8PppMgr *, int);
-extern float func_01B05EC8(float, float, float, float, float, float);
-extern float func_01B06228(float *, float *);
-extern void func_01B06718(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_set_pos(int, float *);
+extern void effect_target_set_move_flag(int, int);
+extern int effect_targets_pick_weighted_hits(u8 *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
+extern float curve_blend_5pt(float, float, float, float, float, float);
+extern float vec3_distance(float *, float *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08A98(void);
 
 int func_01B01C88(TargetMotion_09492 *sub)
 {
     float pos[4];
 
-    func_01B02A30(-1, pos, 0);
-    return func_01B06228(pos, sub->waypoint) < 30.0f;
+    effect_target_get_pos(-1, pos, 0);
+    return vec3_distance(pos, sub->waypoint) < 30.0f;
 }
 
 int func_01B01CE0(TargetMotion_09492 *sub)
 {
     float pos[4];
 
-    func_01B02A30(-1, pos, 0);
-    return func_01B06228(pos, sub->destination) < 30.0f;
+    effect_target_get_pos(-1, pos, 0);
+    return vec3_distance(pos, sub->destination) < 30.0f;
 }
 
 void func_01B01D38(void)
@@ -38,7 +37,7 @@ void func_01B01D38(void)
     TargetScene *w = D_01B09098;
     TargetMotion_09492 *sub = &w->motion;
 
-    sub->count = func_01B03E20(sub->targets);
+    sub->count = effect_targets_pick_weighted_hits(sub->targets);
     sub->next = 0;
     sub->phase = 0;
     sub->unk97C = 0;
@@ -48,7 +47,7 @@ void func_01B01D38(void)
         MsSetAllBodyHit(1);
     }
     MsSetChrMoveFlagAll(0);
-    func_01B03558(-1, 1);
+    effect_target_set_move_flag(-1, 1);
 }
 
 void func_01B01DA8(float *pos)
@@ -57,12 +56,12 @@ void func_01B01DA8(float *pos)
 
     if (w->motion.limitRadius == 1) {
         float center[4];
-        func_01B03DF0(center);
-        if (func_01B06268(center, pos) >= 98.0f) {
+        effect_get_map_center(center);
+        if (vec3_distance_xz(center, pos) >= 98.0f) {
             return;
         }
     }
-    func_01B02B60(-1, pos);
+    effect_target_set_pos(-1, pos);
 }
 
 int func_01B01E18(TargetMotion_09492 *sub)
@@ -74,14 +73,14 @@ int func_01B01E18(TargetMotion_09492 *sub)
     if (sub->duration == 0 || sub->remaining <= 0) {
         return 1;
     }
-    func_01B02A30(-1, pos, 0);
-    func_01B06080(rot, pos, sub->pivot);
+    effect_target_get_pos(-1, pos, 0);
+    vec3_dir_to_pitch_yaw(rot, pos, sub->pivot);
     rot[2] = 0.0f;
     ofs[0] = 0.0f;
     ofs[1] = 0.0f;
     ofs[2] = -3.5f;
     ofs[3] = 1.0f;
-    func_01B06188(rot, pos, ofs);
+    vec3_add_rotated_offset(rot, pos, ofs);
     func_01B01DA8(pos);
     sub->remaining--;
     return sub->remaining <= 0;
@@ -93,14 +92,14 @@ void func_01B01ED0(void)
     ShapeAnimation *tex;
     int i;
 
-    tex = *func_01B058E0(&D_01B08FD0, 3);
-    func_01B02A30(-1, pos, 0);
+    tex = *particle_mgr_get_shape_anim(&D_01B08FD0, 3);
+    effect_target_get_pos(-1, pos, 0);
     for (i = 0; i < 1; i++) {
         AnimatedParticleSlot *p = func_01B08A98();
         if (p == 0) {
             break;
         }
-        func_01B06718(&p->animation, tex);
+        shape_player_init(&p->animation, tex);
         p->pos[0] = pos[0] + op_random(5.0f);
         p->pos[1] = pos[1];
         p->pos[2] = pos[2] + op_random(5.0f);
@@ -132,7 +131,7 @@ int func_01B02078(TargetMotion_09492 *sub)
     t = (float)sub->remaining / (float)sub->duration;
     for (i = 0; i < 3; i++) {
         float d = sub->end[i] - sub->start[i];
-        pos[i] = sub->start[i] + func_01B05EC8(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
+        pos[i] = sub->start[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
     }
     func_01B01DA8(pos);
     if (sub->remaining < 20) {

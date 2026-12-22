@@ -23,12 +23,12 @@ void SgFree(void *h)
     user_free(h, 6);
 }
 
-s32 SgReallocD(s32 a, s32 b)
+void *SgReallocD(void *a, s32 b)
 {
     return Sg_MemRealloc(1, 6, a, b);
 }
 
-s32 SgRealloc(s32 a, s32 b)
+void *SgRealloc(void *a, s32 b)
 {
     return Sg_MemRealloc(0, 6, a, b);
 }
@@ -42,7 +42,7 @@ void Sg_MemSetRtAddr(s32 a);
 
 void *Sg_MemGetTmp(s32 size)
 {
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&g_SgMemGetTmpRtAddr) : "$15", "memory");
+    MIPS_STORE_RA_T7(&g_SgMemGetTmpRtAddr);
     Sg_MemSetRtAddr(g_SgMemGetTmpRtAddr);
     return Sg_MemGet(0, 0, 0xE, size, 0);
 }
@@ -57,9 +57,9 @@ char *Sg_StrDup(const char *s)
     return func_002F072C(user_malloc(func_002F0840(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
 }
 
-s32 Sg_MemReallocTmp(s32 a, s32 b)
+sptr Sg_MemReallocTmp(sptr a, s32 b)
 {
-    return Sg_MemRealloc(0, 0xD, a, b);
+    return (sptr)Sg_MemRealloc(0, 0xD, (void *)a, b);
 }
 
 GsDmaPkt *Sg_GsGetPacket(void)

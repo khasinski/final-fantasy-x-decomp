@@ -50,21 +50,21 @@ extern Oef2Hdr D_01B0E0A0;
 extern u8 D_01B89D80[];
 
 extern void func_01B011F0(void);
-extern float func_01B016A0(int);
-extern void func_01B017C8(int, Vec4 *, int);
-extern void func_01B02490(int, int);
-extern void func_01B02530(int, int);
-extern void func_01B02A38(int, void *);
-extern void func_01B02FB8(int, void *, Vec4 *);
-extern int func_01B03268(P8Motion *);
-extern void func_01B035F8(int);
-extern P8Task *func_01B03D88(P8TaskFn);
-extern void func_01B03E08(void *);
-extern void func_01B03F50(P8Task *);
-extern void func_01B04010(P8PppMgr *, void *, void *, int);
-extern int func_01B041C8(P8PppMgr *, void *);
-extern void func_01B04F20(Vec4 *, Vec4 *, Vec4 *);
-extern void func_01B05470(void);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_set_visible(int, int);
+extern void effect_target_set_visible_appear(int, int);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, Vec4 *);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(void *);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern int particle_mgr_update(P8PppMgr *, void *);
+extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
+extern void shape_draw_work_reset(void);
 extern void func_01B05B20(int);
 extern void func_01B05C98(void);
 extern EffectCamera *func_01B05E50(int);
@@ -88,19 +88,19 @@ int ovl_09640_0db0(void)
     D_01B08944 = heap + 0x160000;
     D_01B08940 = (Work09640_09640_0db0 *)(heap + 0x1C0000);
     mgr->cfg = op_oef2_a_get(&D_01B0E0A0, 8, 0);
-    func_01B04010(mgr, D_01B00040, heap + 0x60000, 0x20000);
+    particle_mgr_init(mgr, D_01B00040, heap + 0x60000, 0x20000);
     ovl_09640_1008();
     ovl_09640_1180();
     func_01B07678(&D_01B08840, D_01B005B8);
     func_01B07678(&D_01B088A0, D_01B00738);
-    func_01B035F8(1);
-    t = func_01B03D88(ovl_09640_0ee0);
+    effect_set_map_color_mod(1);
+    t = effect_task_alloc(ovl_09640_0ee0);
     t->group = 1;
-    func_01B03F50(t);
+    effect_task_enqueue(t);
     func_01B07DB8(heap + 0x1A0000, 1024);
-    t = func_01B03D88(ovl_09640_0fa0);
+    t = effect_task_alloc(ovl_09640_0fa0);
     t->group = 2;
-    func_01B03F50(t);
+    effect_task_enqueue(t);
     return 0;
 }
 
@@ -109,19 +109,19 @@ void ovl_09640_0ee0(P8Task *a0)
     Work09640_09640_0db0 *s1 = D_01B08940;
     int s0;
 
-    func_01B05470();
+    shape_draw_work_reset();
     D_01B00AA4 = D_01B08944;
     s0 = func_01B07698(&D_01B08840);
     func_01B07698(&D_01B088A0);
     if (s0 == 0) {
         VEC_COPY(&s1->v400, &s1->v440);
-        func_01B03268(&D_01B08900);
-        func_01B03268(&D_01B08920);
+        effect_motion_seq_update(&D_01B08900);
+        effect_motion_seq_update(&D_01B08920);
         func_01B05C98();
     } else {
         s1->w74C = 1;
         func_01B011F0();
-        func_01B03E08(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -129,7 +129,7 @@ void ovl_09640_0fa0(P8Task *task)
 {
     Work09640_09640_0db0 *s0 = D_01B08940;
 
-    if (func_01B041C8(&D_01B087F8, D_01B0883C) == 1 && s0->w74C == 1) {
+    if (particle_mgr_update(&D_01B087F8, D_01B0883C) == 1 && s0->w74C == 1) {
         MsEffectTerminate(D_01B087F0);
     }
 }
@@ -149,11 +149,11 @@ void ovl_09640_1008(void)
         Vec4 *p0 = &v0;
         /* DEBT(ORDER): Keep z live at this point to preserve instruction scheduling. */
         __asm__("" : "+r"(z) : "r"(s1));
-        func_01B017C8(z, p0, 0);
+        effect_target_get_pos(z, p0, 0);
     }
     VEC_COPY(&s1->v450, &v0);
     v1.x = 0.0f;
-    v1.y = func_01B016A0(0);
+    v1.y = effect_target_get_yaw(0);
     {
         Vec4 *v410 = &s1->v410;
         v1.z = 0.0f;
@@ -166,8 +166,8 @@ void ovl_09640_1008(void)
         u8 *sub1 = s1->sub390;
         /* DEBT(ORDER): Keep sub1 live at this point to preserve instruction scheduling. */
         __asm__("" : "+r"(sub1), "+r"(pv1), "+r"(p420));
-        func_01B02A38(0, sub1);
-        func_01B02FB8(0, sub1, pv1);
+        effect_target_set_org_mtx(0, sub1);
+        effect_target_make_scale_rot_mtx(0, sub1, pv1);
     }
     VEC_COPY(&s1->v3C0, p420);
     VEC_COPY(&s1->v430, pv1);
@@ -179,12 +179,12 @@ void ovl_09640_1008(void)
         /* DEBT(ORDER): Preserve the boundary between the preceding and following updates. */
         __asm__("" :  : "r"(sub2));
         s1->v440.y = fy + 47.0f;
-        func_01B02A38(-1, sub2);
-        func_01B02FB8(-1, sub2, pv1);
+        effect_target_set_org_mtx(-1, sub2);
+        effect_target_make_scale_rot_mtx(-1, sub2, pv1);
     }
     VEC_COPY(&s1->v400, p440);
-    func_01B02530(-1, 1);
-    func_01B02490(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
     {
         Vec4 *p460 = &s1->v460;
         s1->f740 = v1.y;
@@ -194,7 +194,7 @@ void ovl_09640_1008(void)
         v2.x = 0.0f;
         v2.y = 0.0f;
         v2.z = -5.0f;
-        func_01B04F20(pv1, p460, &v2);
+        vec3_add_rotated_offset(pv1, p460, &v2);
     }
     s1->w74C = 0;
     D_01B08914 = 1;

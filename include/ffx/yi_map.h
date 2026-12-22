@@ -17,7 +17,7 @@ extern struct MovWork *g_MovieDecodeWork;
 
 extern u8 D_0030DE25;
 
-extern int g_CdReadBuffer;
+extern u8 *g_CdReadBuffer;
 
 extern s8 g_CdReadErrDisp;
 
@@ -223,7 +223,7 @@ extern int g_YiClutAllocCount;
 
 extern int g_MsCameraPriorityMask;
 
-extern int g_MovieWorkBase;
+extern sptr g_MovieWorkBase;
 
 extern int D_00307F2C;
 
@@ -364,7 +364,7 @@ typedef struct {
     u16 targetId;
     u16 animIndex;
     u16 keyIndex;
-    u32 w0C;
+    uptr w0C;
     u32 w10;
     u32 keyStart;
     u32 sampleTime;
@@ -580,7 +580,7 @@ extern s32 g_CdReadLastSize;
 extern s32 g_HddMenuTexVramBase;
 extern s32 g_CdSavedReadSector;
 extern s32 g_CdSavedReadSize;
-extern s32 g_CdSavedReadBuffer;
+extern void *g_CdSavedReadBuffer;
 
 /* DEBT(TYPE): reset globals; pointer views follow the existing m2c context. */
 extern sptr g_HelpPictureBuf;
@@ -597,7 +597,7 @@ extern void *g_SaMenuTexts;
 extern void *g_SaMenuValuePairs;
 extern s16 g_SaMenuPad;
 
-int chr_texanim_draw_sub_old(int index, int value);
-int chr_texanim_draw_sub_new(int index, int value);
+sptr chr_texanim_draw_sub_old(int index, sptr value);
+sptr chr_texanim_draw_sub_new(int index, sptr value);
 
 #endif

@@ -6,12 +6,12 @@
 
 
 void Sg_SetFocus(int a0, int a1);
-void func_01B066D8(void *a0, void *a1);
-void func_01B05138(int a0, void *a1, void *a2);
-int func_01B06268(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void particle_mgr_free(void *a0, void *a1);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
+int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B09A88(BlurTrack *a0, int a1);
 void func_01B09B90(ParticleShake *a0, int a1);
-void func_01B057B8(int a0);
+void effect_set_map_draw_group2(int a0);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -31,16 +31,16 @@ void func_01B033D0(void)
     s0 = D_01B0A1E0;
     s2 = s0 + 0x260;
     s3 = s0 + 0xA60;
-    func_01B066D8(D_01B0A0B8, s0 + 0x720);
-    func_01B066D8(D_01B0A0B8, s0 + 0x850);
+    particle_mgr_free(D_01B0A0B8, s0 + 0x720);
+    particle_mgr_free(D_01B0A0B8, s0 + 0x850);
     *(float *)(s0 + 0xA44) = *(float *)(s0 + 0x3148);
     *(float *)(s0 + 0xA54) = *(float *)(s0 + 0xA64);
-    func_01B05138(-1, s0 + 0x980, s0 + 0xA40);
-    func_01B06268(D_01B0A0B8, s2, 2, 0x15, 0, 0, 0.15f);
+    effect_target_make_scale_rot_mtx(-1, s0 + 0x980, s0 + 0xA40);
+    particle_mgr_start(D_01B0A0B8, s2, 2, 0x15, 0, 0, 0.15f);
     copy_vec(s0 + 0x330, s3);
     *(float *)(s2 + 0xC4) = *(float *)(s0 + 0x3148);
     *(float *)(s2 + 0xD4) = *(float *)(s0 + 0xA54) - 120.0f;
-    func_01B06268(D_01B0A0B8, s0, 0, 0x3A, 0, 0, 0.22500001f);
+    particle_mgr_start(D_01B0A0B8, s0, 0, 0x3A, 0, 0, 0.22500001f);
     copy_vec(s0 + 0xD0, s3);
     *(float *)(s0 + 0xC4) = *(float *)(s0 + 0x3148);
     *(float *)(s0 + 0xD4) -= 1.0f;
@@ -60,5 +60,5 @@ void func_01B033D0(void)
     q->curve[0][2] = 0.0f;
     q->curve[1][2] = 0.0f;
     q->flags |= 3;
-    func_01B057B8(1);
+    effect_set_map_draw_group2(1);
 }

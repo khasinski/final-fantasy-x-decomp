@@ -55,7 +55,7 @@ void pppKeLnsLpCon2(ScriptWork *base, T6_PrEnt *ctx) {
 
 void KeLnsAttach_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     AttachWork *w = SLOT_WORK(AttachWork, base, ctx, 0);
-    ShapeAnimation **p;
+    DISC_WORD(ShapeAnimation) *p;
 
     if (msg->id == base->frameTime) {
         w->lens = SLOT_WORK(ParticleLensWork, base, ctx, 1);
@@ -65,7 +65,7 @@ void KeLnsAttach_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
             p = g_PppCurrentHeapMgr->tbl + msg->idx;
             if (p != w->anim) {
                 w->anim = p;
-                w->cursor.elapsed = (*p)->frames[0].duration;
+                w->cursor.elapsed = DISC_PTR(ShapeAnimation, *p)->frames[0].duration;
                 w->cursor.frame.index = 0;
             }
         }
@@ -95,7 +95,7 @@ void KeLnsAttach_Con(ScriptWork *base, T6_PrEnt *ctx) {
 
 void KeLnsLine_Msg(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
     KeLnsSlot *w = SLOT_WORK(KeLnsSlot, base, ctx, 0);
-    ShapeAnimation **p;
+    DISC_WORD(ShapeAnimation) *p;
 
     if (msg->draw.animation.id == base->frameTime) {
         w->lens = SLOT_WORK(ParticleLensWork, base, ctx, 1);
@@ -140,7 +140,7 @@ void KeLnsLine_Con(ScriptWork *base, T6_PrEnt *ctx) {
 
 void KeLnsStretch_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     AttachWork *w = SLOT_WORK(AttachWork, base, ctx, 0);
-    ShapeAnimation **p;
+    DISC_WORD(ShapeAnimation) *p;
 
     if (msg->id == base->frameTime) {
         w->lens = SLOT_WORK(ParticleLensWork, base, ctx, 1);
@@ -180,7 +180,7 @@ void KeLnsStretch_Con(ScriptWork *base, T6_PrEnt *ctx) {
 
 void KeLnsScale_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
     AttachWork *w = SLOT_WORK(AttachWork, base, ctx, 0);
-    ShapeAnimation **p;
+    DISC_WORD(ShapeAnimation) *p;
 
     if (msg->id == base->frameTime) {
         w->lens = SLOT_WORK(ParticleLensWork, base, ctx, 1);
@@ -190,7 +190,7 @@ void KeLnsScale_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
             p = g_PppCurrentHeapMgr->tbl + msg->idx;
             if (p != w->anim) {
                 w->anim = p;
-                w->cursor.elapsed = (*p)->frames[0].duration;
+                w->cursor.elapsed = DISC_PTR(ShapeAnimation, *p)->frames[0].duration;
                 w->cursor.frame.index = 0;
             }
         }
@@ -679,7 +679,7 @@ void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
 {
     Vec4 delta;
     register ScriptWork *base __asm__("$7") = object; /* DEBT(REG): keep the script base in a3 across the frame check. */
-    register s32 *slots __asm__("$8") = ctx->slot; /* DEBT(REG): retain slot offsets in t0 across target lookup. */
+    register s32 *slots __asm__("$8") = PROPERTY_SLOTS(ctx); /* DEBT(REG): retain slot offsets in t0 across target lookup. */
     ParticlePullWork *wk = (ParticlePullWork *)(base->data + slots[2]);
     s32 frame = base->frameTime;
 

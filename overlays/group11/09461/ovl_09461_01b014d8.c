@@ -7,7 +7,7 @@
 extern ShapeDrawParams D_01B00720;
 extern ScaledImpactParticle *D_01B06D68;
 
-void func_01B03408(float *, float *);
+void effect_copy_screen_camera_mtx(float *, float *);
 void *op_shape_draw(void *, ShapeDrawParams *);
 
 void ovl_09461_01b014d8(P8Task *task) {
@@ -22,7 +22,7 @@ void ovl_09461_01b014d8(P8Task *task) {
     s32 active = 0;
 
     e = D_01B06D68;
-    func_01B03408(mat40, mat80);
+    effect_copy_screen_camera_mtx(mat40, mat80);
     draw = &D_01B00720;
     draw->matrix = matC0;
     draw->secondMatrix = mat100;

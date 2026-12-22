@@ -817,7 +817,7 @@ extern char g_MovieAssertPictureFlgZero[];
 extern u8 g_MovieAssertBuffOrgNull[];
 void MovieMemDecodeTask(MovieWork *work);
 void MovieStartById(int id, int flags);
-int MovieStr_InitFileSource(char *a, char *b, int e, int f);
+int MovieStr_InitFileSource(char *a, char *b, S58FE54 *e, int f);
 void MovieViewer_PlayLoopTask(void);
 
 extern char g_MovieAssertCdReadModePc[];
@@ -826,10 +826,10 @@ void MovieStartByName(char *a0, char *a1, int arg2)
 {
     int a2 = arg2;
     int new_var2;
-    s32 s0;
+    sptr s0;
 
     {
-        register int d50 __asm__("$2") = g_MovieWorkBase; /* DEBT(REG): test the existing playback allocation in v0 before initialization. */
+        register sptr d50 __asm__("$2") = g_MovieWorkBase; /* DEBT(REG): test the existing playback allocation in v0 before initialization. */
         if (d50 != 0) {
             movie_err(g_MovieAssertBuffOrgNull, g_MovieSrcFileName, 0x564);
         }
@@ -862,7 +862,7 @@ void MovieStartByName(char *a0, char *a1, int arg2)
         p50 = (u8 *)0x590000;
         __asm__("" : "+r"(p50) : "r"(p6c)); /* DEBT(ORDER): load the allocation base after the second counter base. */
         *(void *volatile *)&g_MovieWork = (void *)s0;
-        *(volatile s32 *)(p50 - 0x1B0) = s0;
+        *(volatile sptr *)(p50 - 0x1B0) = s0;
         *(s32 *)(p68 - 0x198) = 0;
         *(s32 *)(p6c - 0x194) = 0;
         f10(new_var2);
@@ -870,7 +870,7 @@ void MovieStartByName(char *a0, char *a1, int arg2)
     g_MovieWork->b50764 = 0x15;
     {
         int d400 = *(volatile s32 *)&g_MovieDispMode; /* DEBT(FAKE): keeps the load before the call setup */
-        MovieStr_InitFileSource(a1, a0, (int)g_MovieWork, d400);
+        MovieStr_InitFileSource(a1, a0, g_MovieWork, d400);
     }
     {
         int m = a2 & 0x12000;
@@ -898,7 +898,7 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     char buf0[0x40];
     char buf1[0x40];
     register SysVt *cd __asm__("$18"); /* DEBT(REG): retain the CD interface in s2 across task setup. */
-    s32 s0;
+    sptr s0;
     u8 *str;
     int flags;
     register AtelOpState *p __asm__("$19") = op; /* DEBT(REG): keep the flags base in s3 across CD setup. */
@@ -927,7 +927,7 @@ int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         s0 += 0x1B00000;
         *(SaTaskGroup**)&g_MovieTaskGroup = t;
     }
-    *(s32 *)&g_MovieWorkBase = s0;
+    *(uptr *)&g_MovieWorkBase = s0;
     g_MovieWork = (S58FE54 *)s0;
     str = op->movie.path;
     flags = p->movie.flags;
@@ -1008,7 +1008,7 @@ void rcuiSceneInit(void)
 }
 
 void MovieGetCdFileInfo(int, int *, int *);
-int MovieStr_InitCdSource(int a, int b, int c, int d, int e, int f);
+int MovieStr_InitCdSource(int a, int b, int c, int d, S58FE54 *e, int f);
 
 void MovieStartById(int a0, int a1)
 {
@@ -1016,7 +1016,7 @@ void MovieStartById(int a0, int a1)
     char buf1[0x40];
     int v80;
     int v84;
-    s32 s0;
+    sptr s0;
     SysVt *cd;
 
     if (g_MovieWorkBase != 0) {
@@ -1061,7 +1061,7 @@ void MovieStartById(int a0, int a1)
         buf1[i + 2] = 'a';
         buf1[i + 3] = 't';
         buf1[i + 4] = '\0';
-        MovieStr_InitFileSource(buf1, buf0, (int)g_MovieWork, g_MovieDispMode);
+        MovieStr_InitFileSource(buf1, buf0, g_MovieWork, g_MovieDispMode);
     } else {
         int id1 = v84 + 1;
         int p0 = cd->f04(id1);
@@ -1069,7 +1069,7 @@ void MovieStartById(int a0, int a1)
         int p1 = f14(id1);
         int p2 = cd->f04(v84);
         int p3 = cd->f14(v84);
-        MovieStr_InitCdSource(p0, p1, p2, p3, (int)g_MovieWork, g_MovieDispMode);
+        MovieStr_InitCdSource(p0, p1, p2, p3, g_MovieWork, g_MovieDispMode);
     }
     if (a0 == 0x2E) {
         g_MovieWork->b50773 = 1;
@@ -1174,8 +1174,8 @@ void MovieStartFromMemory(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaT
     }
     _mov_g_MovieMemInUse = 1;
     g_MovieTaskGroup = sa_task_init2(1, group, 0);
-    g_MovieMemDataAlloc = (s32)a1;
-    g_MovieMemWorkAlloc = (s32)a3;
+    g_MovieMemDataAlloc = (sptr)a1;
+    g_MovieMemWorkAlloc = (sptr)a3;
     g_MovieMemWork = a3;
     a3->stop = 0;
     a3->bytes = a2;
@@ -1244,15 +1244,15 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     cd->f10(v0);
     size = cd->f14(v4);
     g_MovieTaskGroup = sa_task_init(1);
-    g_MovieMemWorkAlloc = (s32)user_malloc(sizeof(MovieWork) + 0x3F, 10, g_MovieSrcFileName, 0x781);
-    g_MovieMemDataAlloc = (s32)user_malloc(size + 0x3F, 10, g_MovieSrcFileName, 0x782);
+    g_MovieMemWorkAlloc = (sptr)user_malloc(sizeof(MovieWork) + 0x3F, 10, g_MovieSrcFileName, 0x781);
+    g_MovieMemDataAlloc = (sptr)user_malloc(size + 0x3F, 10, g_MovieSrcFileName, 0x782);
     {
-        s32 buf = g_MovieMemDataAlloc;
-        r_3_1 = (MovieWork *)((g_MovieMemWorkAlloc + 0x3F) & 0xFFFFFFC0U);
+        sptr buf = g_MovieMemDataAlloc;
+        r_3_1 = (MovieWork *)((g_MovieMemWorkAlloc + 0x3F) & ~(uptr)0x3F);
         g_MovieMemWork = r_3_1;
         r_3_1->stop = 0;
         r_3_1->bytes = size;
-        r_3_1->buffer = (MovieHeader *)((buf + 0x3F) & 0xFFFFFFC0U);
+        r_3_1->buffer = (MovieHeader *)((buf + 0x3F) & ~(uptr)0x3F);
     }
     {
         int keep5;

@@ -4,7 +4,7 @@
 #include "externs.h"
 extern s32 D_01B00748[];
 
-extern void func_01B02C28(s32, void *, s32);
+extern void effect_target_get_pos(s32, void *, s32);
 extern void func_01B01160(void);
 extern void func_01B01288(void);
 extern void func_01B01368(void);
@@ -20,7 +20,7 @@ void func_01B00DE0(void) {
 
     s = base + 0x1C0000;
     D_01B09358 = s;
-    func_01B02C28(-1, s + 0xF70, 0);
+    effect_target_get_pos(-1, s + 0xF70, 0);
     id = MsGetBattleScene();
     res = -1;
     p = D_01B00748;
@@ -38,7 +38,7 @@ void func_01B00DE0(void) {
     func_01B01288();
     func_01B01368();
     func_01B01450();
-    MsEffectSetCameraBuf(0, func_01B029D8(*(s32 *)(s + 0x54A4)));
+    MsEffectSetCameraBuf(0, effect_target_get_chr_id(*(s32 *)(s + 0x54A4)));
     MsEffectSetCameraBuf(1, *(s32 *)(s + 0x54A8));
     MsEffectSetCameraBuf(2, *(s32 *)(s + 0x54B0));
     MsEffectSetCameraBuf(3, *(s32 *)(s + 0x54B4));

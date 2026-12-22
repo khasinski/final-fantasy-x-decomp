@@ -1,9 +1,9 @@
 /* Shared 09053-family helper (TU rank 390, 169 containers): tail-call wrapper. */
 #include "p7_overlay.h"
 
-void func_01B02B48(int a, int b);
+void effect_apply_damage(int a, int b);
 
-void func_01B046A8(void)
+void effect_apply_damage_all(void)
 {
-    func_01B02B48(-5, 0);
+    effect_apply_damage(-5, 0);
 }

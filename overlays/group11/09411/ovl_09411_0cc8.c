@@ -12,12 +12,12 @@ typedef struct {
 } EffObj_09411;
 
 struct Chr;
-extern struct Chr *func_01B01430(int);
-extern void Ch_OptposGetMatrix(struct Chr *a, s32 b, s32 c, void *d);
+extern struct Chr *effect_target_get_handle(int);
+extern void Ch_OptposGetMatrix(struct Chr *a, s32 b, sptr c, void *d);
 
 void ovl_09411_0cc8(EffObj_09411 *o)
 {
-    Ch_OptposGetMatrix(func_01B01430(-1), 2, 0, o->b80);
+    Ch_OptposGetMatrix(effect_target_get_handle(-1), 2, 0, o->b80);
     o->b126 = 2;
     MMI_COPY_VEC_A3(o->bD0, o->bB0);
 }

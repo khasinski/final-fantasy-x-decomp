@@ -6,7 +6,7 @@ extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0DF50;
 extern ParticleScene9351 *D_01B0E828;
 
-extern void func_01B08B18(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B0A690(void);
 extern void func_01B0CA38(ParticleTransition *, int, int, float, float);
 
@@ -64,7 +64,7 @@ void func_01B026F8(void)
     ParticleScene9351 *s = D_01B0E828;
     ParticleModel *o = &D_01B0DF50;
 
-    func_01B08B18(D_01B0D6B8, o, 7, 0, 0, 0, 0.12f);
+    particle_mgr_start(D_01B0D6B8, o, 7, 0, 0, 0, 0.12f);
     MMI_COPY_VEC_A3(o->position, s->front);
     o->heading = s->heading;
     o->position[1] -= 1.0f;

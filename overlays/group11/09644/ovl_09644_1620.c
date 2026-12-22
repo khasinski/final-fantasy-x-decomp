@@ -20,7 +20,7 @@ extern Work8A90_09644_1620 *D_01B08A90;
 extern u8 D_01B08948[];
 
 extern EffObj_09644_1620 *func_01B088B0(void);
-extern void func_01B04720(void *, EffObj_09644_1620 *, int, int, int, int, float);
+extern void particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, float);
 
 #define SHARED_FN copy_q
 #include "shared/copy_q_09474.inc.c"
@@ -38,13 +38,13 @@ void func_01B01620(void)
 
     e = func_01B088B0();
     if (e != 0) {
-        func_01B04720(D_01B08948, e, 1, 0, 0, 0, 0.01f);
+        particle_mgr_start(D_01B08948, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
         e = func_01B088B0();
         if (e != 0) {
-            func_01B04720(D_01B08948, e, 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(D_01B08948, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);
             e->fC4 = w->fEC8;
         }

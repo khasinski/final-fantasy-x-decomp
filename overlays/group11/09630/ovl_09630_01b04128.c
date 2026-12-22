@@ -2,8 +2,8 @@
 #include "p1_overlay.h"
 
 extern MeshEffect09630 *D_01B0C0B0;
-extern void func_01B073E8(void *);
-extern void *func_01B04BF0(int);
+extern void effect_task_free(void *);
+extern void *effect_target_get_handle(int);
 
 void func_01B04128(void)
 {
@@ -11,13 +11,13 @@ void func_01B04128(void)
     void *h;
 
     if (s0->drawTask != 0) {
-        func_01B073E8(s0->drawTask);
+        effect_task_free(s0->drawTask);
         s0->drawTask = 0;
     }
-    h = func_01B04BF0(-1);
+    h = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(h, -1, -1);
     Ch_TextureSetClutBase(h, -1, -1);
-    h = func_01B04BF0(1);
+    h = effect_target_get_handle(1);
     Ch_TextureSetImageBase(h, -1, -1);
     Ch_TextureSetClutBase(h, -1, -1);
 }

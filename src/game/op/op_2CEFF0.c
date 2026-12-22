@@ -2,6 +2,7 @@
 /* OEF2 texture and palette transfers, VRAM residency and resource queues. */
 #define op_et_tex_load _hdr_op_et_tex_load
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/gs_image.h"
 #include "ffx/oef2_range.h"
 #include "ffx/gs_env.h"
@@ -206,8 +207,8 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
         k = 0x30000005;
         p->count.tag = k;
         k = 0x80000000;
-        k = (u32)buf - k;
-        p->count.next = (void *)k;
+        k = (u32)(uptr)buf - k;
+        p->count.next = (void *)(uptr)k;
         p = (OpClutTransfer *)&buf[17];
         /* DEBT(ORDER): Keep p live here to preserve the original instruction order. */
         __asm__("");
@@ -344,7 +345,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
         sceGsSetDefLoadImage(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
         FlushCache(0);
         func_002DA610(0, 0);
-        sceGsExecLoadImage(li, t->data);
+        sceGsExecLoadImage(li, DISC_PTR(u8, t->data));
     } else {
         u8 *src;
         u16 dbp;
@@ -354,7 +355,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
         int lines;
 
         dbp = tbp;
-        src = t->data;
+        src = DISC_PTR(u8, t->data);
         ww = w;
 
         for (i = 0; i < h; i = next) {
@@ -386,7 +387,7 @@ void op_oef2_clut_load(Oef2Clut *p, int a)
         DebugPrintf(g_OpOef2ClutLoadErrMsg);
         func_002EA328(1);
     }
-    op_clut_dma_upload(p->data, p->paletteCount, p->address, a);
+    op_clut_dma_upload(DISC_PTR(u8, p->data), p->paletteCount, p->address, a);
 }
 
 int op_oef2_tex_pos_replace(Oef2Texture *tex, int value)
@@ -612,7 +613,7 @@ void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
         tag = (*(u32 *)(0x60 + cur) & 0x7FFF) | 0x30000000;
         MMI_SQ_ZERO(0x70, cur);
         *(u32 *)(cur + 0x70) = tag;
-        *(u32 *)(cur + 0x74) = (u32)clut;
+        *(u32 *)(cur + 0x74) = (u32)(uptr)clut;
         cur += 0x80;
     }
     if (tim2->bF != 0) {
@@ -633,7 +634,7 @@ void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
     {
         u32 tag = (*(u32 *)(cur + 0x60) & 0x7FFF) | 0x30000000;
         MMI_SQ_ZERO(0x70, cur);
-        *(u32 *)(cur + 0x74) = (u32)data;
+        *(u32 *)(cur + 0x74) = (u32)(uptr)data;
         *(u32 *)(cur + 0x70) = tag;
     }
     op_packet_add_ot_main(pkt, 1, a1, 0);

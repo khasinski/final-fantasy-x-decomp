@@ -16,11 +16,11 @@ extern void func_01B02B30(int, int, int, int, int, int, int);
 extern void func_01B02E18(int, int, int, int, int, int, int);
 extern void func_01B069F0(void);
 extern void func_01B06A18(void);
-extern int func_01B073A8(int);
-extern void func_01B08C70(void *, int, int);
-extern void func_01B09538(void *, int, int);
-extern void func_01B09608(void *, int, void *, int);
-extern void func_01B098A8(void *, int, int);
-extern void func_01B0AEC8(void *, void *, void *);
+extern int effect_target_get_chr_id(int);
+extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_sound_cue_range(void *, int, int);
+extern void effect_se_3d_play(void *, int, void *, int);
+extern void effect_vibrate_stream_play(void *, int, int);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 #endif /* OVL_09609_EXTERNS_H */

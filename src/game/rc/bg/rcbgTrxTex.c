@@ -51,7 +51,7 @@ R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p)
     p++;
     p->tag.qwc = img->stride / 16;
     p->tag.id = 0x3000;
-    p->tag.addr = (u32)rcbgTrxGetEntry(img, img->pendingFrame);
+    p->tag.addr = (u32)(uptr)rcbgTrxGetEntry(img, img->pendingFrame);
     p->tag.pad = 0;
     return p + 1;
 }
@@ -83,7 +83,7 @@ void rcbgTrxSendFrame(W3Img *img)
     p++;
     p->tag.qwc = img->stride / 16;
     p->tag.id = 0;
-    p->tag.addr = (u32)rcbgTrxGetEntry(img, img->pendingFrame);
+    p->tag.addr = (u32)(uptr)rcbgTrxGetEntry(img, img->pendingFrame);
     p->tag.pad = 0;
     ch = sceDmaGetChan(2);
     FlushCache(0);

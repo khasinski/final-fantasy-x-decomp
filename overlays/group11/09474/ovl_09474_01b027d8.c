@@ -45,7 +45,7 @@ extern int D_01B0A48C;
 
 extern void sceVu0CopyVectorXYZ(void *, void *);
 extern void func_01B02598(void *arg0, void *arg1);
-extern void func_01B060D0(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B09780(void *, int);
 
 void func_01B027D8(void) {
@@ -62,7 +62,7 @@ void func_01B02828(void) {
     u8 *p;
 
     obj = &s->obj[8];
-    func_01B060D0(&D_01B0A2F8, obj, 8, 0, 0, 0, 0.01f);
+    particle_mgr_start(&D_01B0A2F8, obj, 8, 0, 0, 0, 0.01f);
     copy_vec(obj->pos, s->vecCD0);
     obj->rotC0[0] = -1.57079637f;
     obj->rotC0[1] = s->fEC8;

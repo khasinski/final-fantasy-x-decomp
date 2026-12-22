@@ -20,17 +20,17 @@ extern u8 D_01B00040[];
 extern Cfg3B0 D_01B003B0;
 extern Entry4B4 D_01B004B4[];
 extern P8PObj D_01B04200[];
-extern u8 D_01B03C78[];
+extern u8 particle_apply_damage[];
 extern u8 D_01B00360[];
 extern void D_01B007B0(P8Task *);
 
-extern void func_01B035E0(void *, void *, void *, s32);
-extern void func_01B036B8(void *, void *, s32, s32, float, s32, void *);
-extern void func_01B00D98(s32, void *, s32);
-extern s32 func_01B00B48(s32);
-extern void func_01B02E40(void *, void *, void *);
-extern P8Task *func_01B03358(P8TaskFn);
-extern void func_01B03520(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
+extern void effect_target_get_pos(s32, void *, s32);
+extern s32 effect_target_get_chr_id(s32);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 s32 ovl_09118_0808(void)
 {
@@ -46,24 +46,24 @@ s32 ovl_09118_0808(void)
     D_01B04B80 = buf;
     m = &D_01B041B8;
     m->cfg = P8ParticleConfig(D_01B0B120, 0);
-    func_01B035E0(m, D_01B00040, D_01B04B80, 0x40000);
+    particle_mgr_init(m, D_01B00040, D_01B04B80, 0x40000);
 
     ctx = D_01B04200;
     p5 = buf + 0x140000;
     for (i = 0; i < D_01B003B0.w04; i++) {
         Entry4B4 *e = &D_01B004B4[i];
         for (j = 0; j < e->w0C; j++) {
-            func_01B036B8(m, ctx, 0, delay, 0.2f, 18, D_01B03C78);
+            particle_mgr_start(m, ctx, 0, delay, 0.2f, 18, particle_apply_damage);
             delay += 15;
-            func_01B00D98(i, ctx->trans.f, 5);
-            ctx->param.chr = func_01B00B48(i);
-            func_01B02E40(p5, D_01B0B120, D_01B00360);
+            effect_target_get_pos(i, ctx->trans.f, 5);
+            ctx->param.chr = effect_target_get_chr_id(i);
+            effect_sound_seq_init(p5, D_01B0B120, D_01B00360);
             ctx->attachment = p5;
             ctx++;
             p5 += 64;
         }
     }
 
-    func_01B03520(func_01B03358(D_01B007B0));
+    effect_task_enqueue(effect_task_alloc(D_01B007B0));
     return 0;
 }

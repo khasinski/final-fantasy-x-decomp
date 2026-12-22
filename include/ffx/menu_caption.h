@@ -238,18 +238,9 @@ int TOControlMessage(int i);
 u16 *TOGetSaveWindow(int a, int b, s32 *out);
 void TOSeqInitScene(int a);
 
-/* No stdarg.h with this compiler: the register save area of a0..t3 ends where the stack arguments begin, so the
-   first variadic argument lives 7 slots below __builtin_next_arg(). */
-#define R4_VA_START(ap, last) ((ap) = (char *)__builtin_next_arg(last) - 56)
-/* The same with the argument list type of the compiler, for hosts with another calling convention. */
-#if defined(_R5900) || defined(__R5900__)
-typedef char *R4VaList;
-#define R4_VA_LIST_START(ap, last) R4_VA_START(ap, last)
-#else
-typedef __builtin_va_list R4VaList;
-#define R4_VA_LIST_START(ap, last) __builtin_va_start(ap, last)
-#endif
-int func_002F46B0(char *buf, char *fmt, R4VaList ap);
+#include "ffx/varargs.h"
+#define R4_VA_START(ap, last) VA_START_SLOTS(ap, last, 7)
+int func_002F46B0(char *buf, char *fmt, va_list ap);
 
 int TOSeqGetSceneStatus(int i, const char *name);
 int TOSeqHasScene(int i, const char *name);

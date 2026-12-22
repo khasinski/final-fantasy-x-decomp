@@ -106,7 +106,7 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(k->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(k->resIdx)->shape);
     ppp_mdl_rev_matrix(base, k, ctx);
     draw.flags = 0;
     if (k->options.flags & 2) {
@@ -228,7 +228,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
     ShapeDrawWork shapeWork;
     ParticleColor16 *col_src;
     ParticleShapeWork *w;
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     ShapeAnimation *data;
     ShapeFrame *frame;
     s32 ofs;
@@ -259,7 +259,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
     MMI_MUL_COLOR(shapeWork.draw.color.channel, col_src, ppvMng->scale);
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     frame = &data->frames[w->frame];
     ofs = frame->offset;
     shapeWork.draw.packet = g_pppPacketPtr;
@@ -457,7 +457,7 @@ void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSys
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -483,7 +483,7 @@ void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSys
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -567,7 +567,7 @@ void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSys
 
 void pppShapeFieldRevStep(PtEmitter *e, PtOwner *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;

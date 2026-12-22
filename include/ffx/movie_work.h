@@ -78,17 +78,17 @@ typedef struct Arg68 { u32 w[0x1A]; } Arg68;
 extern const u8 g_YiAsciiFont8x16[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
 void MovieClearFlags(int v);
 void SndSetStraightStreamVolumeDirect(int a);
-void SndDataSendStraightStream(int a, int b, int c, int d);
+void SndDataSendStraightStream(void *a, void *b, void *c, int d);
 
 /* c_15ACC0 */
 extern s8 g_MovieCdReadPending;
 int MovieCdGetReadStatus(void);
-void CdReadSectors(int a, int n, int c, u8 *d, struct S58FE54 *s);
+void CdReadSectors(int a, int n, sptr buf, u8 *mode, struct S58FE54 *s);
 int hdd_MovieDiscWait(int a, struct S58FE54 *s);
 int func_206C650(int a, struct S58FE54 *s); /* DEBT(NAME): target outside the main image */
 int hdd_DiskChangedCached(struct S58FE54 *s);
 int hdd_StreamRead(int n, u8 *buf, int *out, struct S58FE54 *s);
-void audioDma(s16 *buf, int n, struct S58FE54 *s);
+void audioDma(s16 *buf, void *sub, struct S58FE54 *s);
 int sceCdStatus(void);
 int sceCdDiskReady(int a);
 void read_err_disp_set(u8 v);

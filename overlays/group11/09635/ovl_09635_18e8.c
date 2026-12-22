@@ -8,9 +8,9 @@ void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 float Ch_GetJimen(void *chr);
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
 
-void *func_01B017A0(int a0);
-void func_01B018B8(float a0);
-float func_01B01C80(int a0);
+void *effect_target_get_handle(int a0);
+void effect_target_set_rot(float a0);
+float effect_target_get_height(int a0);
 
 void func_01B018E8(float a0)
 {
@@ -22,7 +22,7 @@ void func_01B018E8(float a0)
     } else if (f < -3.1415927f) {
         f += 6.2831855f;
     }
-    func_01B018B8(f);
+    effect_target_set_rot(f);
 }
 
 void func_01B01958(int a0, float *a1, int a2)
@@ -31,7 +31,7 @@ void func_01B01958(int a0, float *a1, int a2)
     void *chr;
     float h;
 
-    chr = func_01B017A0(a0);
+    chr = effect_target_get_handle(a0);
     Ch_GetPos(chr, &a1[0], &a1[1], &a1[2]);
     switch (a2) {
     case 0:
@@ -41,7 +41,7 @@ void func_01B01958(int a0, float *a1, int a2)
         a1[1] = tmp[1];
         break;
     case 2:
-        h = func_01B01C80(a0);
+        h = effect_target_get_height(a0);
         Ch_OptposGet(chr, 6, tmp);
         a1[1] = tmp[1] - h * 0.5f;
         break;

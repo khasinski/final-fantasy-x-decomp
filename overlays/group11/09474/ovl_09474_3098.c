@@ -7,9 +7,9 @@ static inline void copy_vec(void *dst, void *src) {
 
 extern u8 *D_01B0A480;
 
-extern void func_01B06F08(void *a0, void *a1, void *a2);
-extern void func_01B04A20(s32 a0, void *a1);
-extern void func_01B04FA0(s32 a0, void *a1, void *a2);
+extern void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
+extern void effect_target_set_org_mtx(s32 a0, void *a1);
+extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, void *a2);
 
 void func_01B03098(void) {
     float v0[4];
@@ -25,11 +25,11 @@ void func_01B03098(void) {
     v1[1] = 0.0f;
     v1[2] = -50.0f;
     v1[3] = 1.0f;
-    func_01B06F08(v0, s + 0xC60, v1);
+    vec3_add_rotated_offset(v0, s + 0xC60, v1);
 
-    func_01B04A20(1, s + 0xB50);
+    effect_target_set_org_mtx(1, s + 0xB50);
     p_c90 = s + 0xC90;
     copy_vec(p_c90, s + 0xC50);
     copy_vec(s + 0xCA0, s + 0xC60);
-    func_01B04FA0(1, s + 0xB50, p_c90);
+    effect_target_make_scale_rot_mtx(1, s + 0xB50, p_c90);
 }

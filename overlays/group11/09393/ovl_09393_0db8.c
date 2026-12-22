@@ -31,9 +31,9 @@ extern P8Motion D_01B07BB0[3];
 extern Work09393 *D_01B07C10;
 
 int func_01B074C0(EffectScript *);
-extern int func_01B03740(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 void func_01B00FB0(void);
-void func_01B042E0(void *a0);
+void effect_task_free(void *a0);
 
 void func_01B00DB8(void *a0)
 {
@@ -43,13 +43,13 @@ void func_01B00DB8(void *a0)
     int i;
 
     r1 = func_01B074C0(&D_01B07B30);
-    r2 = func_01B03740(&D_01B07B90);
+    r2 = effect_motion_seq_update(&D_01B07B90);
     {
         P8Motion *p = D_01B07BB0;
         /* DEBT(ORDER): Form the table base before entering the motion loop. */
         __asm__("" : "+r"(p));
         for (i = 0; i < 3; i++) {
-            func_01B03740(&p[i]);
+            effect_motion_seq_update(&p[i]);
         }
     }
     /* DEBT(ORDER): Reload the work fields after the motion calls. */
@@ -69,6 +69,6 @@ void func_01B00DB8(void *a0)
     if (1 == r1 && r2 == r1) {
         w->unk1C60 = 1;
         func_01B00FB0();
-        func_01B042E0(a0);
+        effect_task_free(a0);
     }
 }

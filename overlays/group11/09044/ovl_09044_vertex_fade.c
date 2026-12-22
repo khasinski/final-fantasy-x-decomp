@@ -119,7 +119,7 @@ typedef struct {
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", \
           "$f0", "$f1", "$f2", "$f12", "$f13", "$f14", "$f15", "$f16", "memory")
 
-void func_01B02E48(FadeMesh *mesh, FadePart *part, FadeState_09044_vertex_fade *state)
+void opus_md_vertex_y_fade(FadeMesh *mesh, FadePart *part, FadeState_09044_vertex_fade *state)
 {
     TRANSFORM_VERTEX_FADE(mesh, part, state);
 }

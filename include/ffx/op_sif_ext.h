@@ -16,7 +16,7 @@ u8 *TOAdpShapeCursorId8Id9(void *a, int b, int c, int d);
 
 
 typedef struct ParticleShapePlayer {
-    ShapeAnimation **anim;
+    DISC_WORD(ShapeAnimation) *anim;
     ParticleFrameCursor *pos;
     u8 pad8[8];
     ShapeDrawParams draw;

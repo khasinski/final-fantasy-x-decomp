@@ -18,7 +18,7 @@ extern P7Node *D_01B07B18;
 extern int D_01B07B1C;
 extern u16 D_01B07B20;
 
-void func_01B03C78(void)
+void effect_task_pool_init(void)
 {
     P7Node *q;
     P7Node *p;
@@ -42,7 +42,7 @@ void func_01B03C78(void)
     D_01B07B1C = 0;
 }
 
-u16 func_01B03CE8(void)
+u16 effect_task_pool_free_count(void)
 {
     return D_01B07B20;
 }

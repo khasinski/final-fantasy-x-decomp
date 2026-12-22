@@ -5,7 +5,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_3e00[];
+extern u8 particle_apply_damage[];
 extern u8 g_ovl_dat_0518[];
 extern OvlHdr g_ovl_hdr;
 extern void *g_ovl_ptr_4d00;
@@ -13,13 +13,13 @@ extern void *g_ovl_ptr_4d04;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 
-extern void fn_ovl_3768(void *, void *, void *, int);
-extern void fn_ovl_3840(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0f20(int, void *, int);
-extern int fn_ovl_0cd0(int);
-extern void fn_ovl_2fc8(void *, void *, void *);
-extern P8Task *fn_ovl_34e0(P8TaskFn);
-extern void fn_ovl_36a8(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern int effect_target_get_chr_id(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0968(P8Task *);
 
 int ovl_09265_09c0(void)
@@ -32,18 +32,18 @@ int ovl_09265_09c0(void)
     g_ovl_ptr_4d04 = p + 0x40000;
     g_ovl_ptr_4d00 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3768(mgr, g_ovl_dat_0040, g_ovl_ptr_4d00, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4d00, 0x40000);
     for (i = 0; i < g_ovl_hdr.count; i++) {
         P8PObj *ctx = &g_ovl_ctx[i];
         u8 *q;
-        fn_ovl_3840(mgr, ctx, 0, delay, 0.2f, 5, g_ovl_dat_3e00);
+        particle_mgr_start(mgr, ctx, 0, delay, 0.2f, 5, particle_apply_damage);
         delay += 15;
-        fn_ovl_0f20(i, &ctx->trans.v.x, 5);
-        ctx->param.chr = fn_ovl_0cd0(i);
+        effect_target_get_pos(i, &ctx->trans.v.x, 5);
+        ctx->param.chr = effect_target_get_chr_id(i);
         q = p + ((i << 6) + 0x140000);
-        fn_ovl_2fc8(q, g_ovl_res, g_ovl_dat_0518);
+        effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0518);
         ctx->attachment = q;
     }
-    fn_ovl_36a8(fn_ovl_34e0(fn_ovl_0968));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0968));
     return 0;
 }

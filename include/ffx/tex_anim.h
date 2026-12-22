@@ -50,22 +50,16 @@ typedef struct TexAnimWorkOld {
     Chr *owner;
     TexAnimChannel ent[8];
     TaBytes16 map;
-    TaWord0 images[4];
+    TaWord0 images[4]; /* addresses, read them with DISC_PTR */
     TaOldHalf widths[4], heights[4];
 } TexAnimWorkOld;
-
-/* The rebinding path copies packed image addresses as words. */
-typedef struct TexAnimBindings {
-    u8 prefix[0xD28];
-    TaWord0 images[4];
-} TexAnimBindings;
 
 typedef struct TexAnimWorkNew {
     s32 count;
     Chr *owner;
     TexAnimChannel ent[64];
     TaBytes32 map;
-    s32 images[4];
+    u32 images[4]; /* addresses, read them with DISC_PTR */
     u16 widths[4], heights[4];
     s32 status;
 } TexAnimWorkNew;
@@ -82,7 +76,7 @@ extern u8 g_CdRetryReadMode[];
 int MovieCdGetReadStatus(void);
 int sceCdDiskReady(int a);
 s32 sceCdBreak(void);
-int CdReadDirect(s32 a, s32 b, s32 c, void *d);
+int CdReadDirect(s32 a, s32 b, void *buf, void *d);
 
 /* ---- c_16BB88 (HelpMem_Free) ---- */
 extern s32 g_HelpMemUsed;
@@ -91,11 +85,11 @@ extern char g_HelpMemFreeAssertMsg[];
 void yiAssert(int cont, char *file, char *fmt, ...);
 
 /* ---- c_171718 (sa_task_run_in_group) ---- */
-extern s32 g_SaTaskScheduler;
-extern s32 g_SaTaskGroupAddr; /* DEBT(TYPE): active SaTaskGroup address stored as a word alongside the scheduler state. */
+extern sptr g_SaTaskScheduler;
+extern sptr g_SaTaskGroupAddr; /* DEBT(TYPE): active SaTaskGroup address stored as a word alongside the scheduler state. */
 extern s32 g_SaTaskCapacity;
-extern s32 g_SaTaskTasks;
-extern s32 g_SaTaskQueues;
+extern sptr g_SaTaskTasks;
+extern sptr g_SaTaskQueues;
 void task_run_asm(void);
 
 #endif

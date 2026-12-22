@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_01B03F98(float *);
+extern void effect_get_map_center(float *);
 extern double sqrt(double);
 
 int func_01B010F8(float *out, float *p1, float *p2, float radius)
@@ -16,7 +16,7 @@ int func_01B010F8(float *out, float *p1, float *p2, float radius)
     float z2;
     double db, da;
 
-    func_01B03F98(center);
+    effect_get_map_center(center);
     a = p2[2] - p1[2];
     b = p1[0] - p2[0];
     c = p2[0] * p1[2] - p1[0] * p2[2];

@@ -28,12 +28,12 @@ typedef struct {
 
 extern Ovl09715Ctx g_ovl_ctx;
 
-extern void fn_ovl_2758(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float fn_ovl_5510(void);
 extern void Sg_FadeInW(int);
-extern int fn_ovl_39a8(void *, void *, int, int, float, int, int);
+extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void fn_ovl_0920(void *arg0, void *arg1);
-extern void fn_ovl_3e78(void *);
+extern void particle_mgr_free_all(void *);
 
 void ovl_09715_0b20(Ovl09715Ctx *ctx)
 {
@@ -42,7 +42,7 @@ void ovl_09715_0b20(Ovl09715Ctx *ctx)
     Vec4 v;
     float s;
 
-    fn_ovl_2758(mat0, mat1);
+    effect_copy_screen_camera_mtx(mat0, mat1);
     sceVu0InversMatrix(ctx->mat80, mat1);
     v.x = 0.0f;
     v.y = 0.0f;
@@ -63,7 +63,7 @@ void ovl_09715_0bd0(void)
 
     Sg_FadeInW(1);
     ctx = &g_ovl_ctx;
-    fn_ovl_39a8(g_ovl_mgr, ctx, 0, 30, 0.003f, 0, 0);
+    particle_mgr_start(g_ovl_mgr, ctx, 0, 30, 0.003f, 0, 0);
     ctx->fn104 = (void *)ovl_09715_0b20;
     ctx->b126 = 2;
     g_ovl_w6a14 = op_func_after_ot3d_set(fn_ovl_0920, 0, 0, 0);
@@ -72,7 +72,7 @@ void ovl_09715_0bd0(void)
 void ovl_09715_0c60(EffectScript *scr)
 {
     if (g_ovl_w6a18 == 1) {
-        fn_ovl_3e78(g_ovl_mgr);
+        particle_mgr_free_all(g_ovl_mgr);
         op_func_after_ot3d_free(g_ovl_w6a14);
         g_ovl_w6a14 = -1;
         scr->state = EFFECT_SCRIPT_RUNNING;

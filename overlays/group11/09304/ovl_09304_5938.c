@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 
 extern void func_01B05298(AnimatedTrail *, float *, float *);
-extern void func_01B03990(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void ovl_09304_5938(P8Task *t)
 {
@@ -20,6 +20,6 @@ void ovl_09304_5938(P8Task *t)
         func_01B05298(&o->trail, mat, o->target);
     } else {
         o->flags |= 0x8000;
-        func_01B03990(t);
+        effect_task_free(t);
     }
 }

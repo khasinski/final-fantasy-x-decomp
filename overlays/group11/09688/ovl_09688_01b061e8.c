@@ -11,17 +11,17 @@ extern void *D_01B0DCB4;
 extern int MsRestartMagicCamera(s32);
 extern void func_01B06418(void);
 extern void func_01B06678(void);
-extern s32 func_01B070D8(s32);
-extern int func_01B08DC8(P8Motion *);
+extern s32 effect_target_get_chr_id(s32);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B0A730(void);
-extern void func_01B0B148(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B0D350(EffectScript *, EffectScriptWord *);
 extern s32 func_01B0D370(EffectScript *);
 
 void func_01B061E8(P8Task *arg0) {
     Scene9688 *work = D_01B0DCA8;
 
-    func_01B0B148();
+    shape_draw_work_reset();
     D_01B01214 = D_01B0DCB4;
 
     switch (work->state) {
@@ -32,7 +32,7 @@ void func_01B061E8(P8Task *arg0) {
     case 1:
         func_01B0A730();
         if (func_01B0D370(&D_01B0DC28) == 1) {
-            MsRestartMagicCamera(func_01B070D8(-1));
+            MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06418();
             work->state = 2;
         }
@@ -49,7 +49,7 @@ void func_01B061E8(P8Task *arg0) {
             if (work->slot_idx >= work->num_slots) {
                 work->done = 1;
                 func_01B06678();
-                func_01B09968(arg0);
+                effect_task_free(arg0);
             } else {
                 work->state = 2;
             }
@@ -57,5 +57,5 @@ void func_01B061E8(P8Task *arg0) {
         break;
     }
 
-    func_01B08DC8(&D_01B0DC88);
+    effect_motion_seq_update(&D_01B0DC88);
 }

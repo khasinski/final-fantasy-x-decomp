@@ -34,7 +34,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     TailBuf *buf;
     Vec4 *pts;
     ShapeAnimation *anm;
-    ShapeAnimation **ref;
+    DISC_WORD(ShapeAnimation) *ref;
     OpShapePacket *shape;
     int n;
     int idx0;
@@ -89,7 +89,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     /* DEBT(ORDER): the table slot's address in a variable puts the x18 store before the load */
     ref = &g_PppCurrentHeapMgr->tbl[ev->animation];
     wk.shape.draw.field18 = 0;
-    anm = *ref;
+    anm = DISC_PTR(ShapeAnimation, *ref);
     wk.shape.draw.matrix = buf->out;
     wk.shape.draw.flags = 0x80;
     wk.shape.draw.params.depthBias = 0;
@@ -317,7 +317,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     u16 *q;         /* second colour of the work area (w->colors.end) */
     float al;
     TailHazeWork *w;
-    ShapeAnimation **ref;
+    DISC_WORD(ShapeAnimation) *ref;
     OpShapePacket *shape;
     SgDBuffDc *dbuf;
     u8 *p;
@@ -364,7 +364,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     ref = &g_PppCurrentHeapMgr->tbl[ev->animation];
     wk.draw.field18 = 0;
     wk.draw.flags = 0x80;
-    anm = *ref;
+    anm = DISC_PTR(ShapeAnimation, *ref);
     wk.draw.params.depthBias = 0;
     wk.draw.params.otIndex = 0;
     wk.draw.params.p1 = 0;
@@ -490,7 +490,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             VU0_KE_COPY_XYZW(&wk.prev, &wk.next);
-            VU0_KE_COPY_XYZW(&wk.next, (Vec4 *)((idx << 4) + (u32)pts)); /* DEBT(CAST): index-first sum */
+            VU0_KE_COPY_XYZW(&wk.next, (Vec4 *)((idx << 4) + (uptr)pts)); /* DEBT(CAST): index-first sum */
             VU0_KE_SUB_XYZW(&wk.diff, &wk.next, &wk.prev);
             rest -= seg;
             seg = VU0_KE_LENGTH_XYZ(&wk.diff);

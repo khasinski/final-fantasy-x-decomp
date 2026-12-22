@@ -24,7 +24,7 @@ typedef struct Oef2Texture {
     u16 width;
     u16 height;
     s32 size;
-    u8 *data;
+    u32 data; /* offset in the file, an address after relocation */
     u8 format;
     u8 pad19[6];
     s8 relocated;
@@ -49,7 +49,7 @@ void op_oef2_tex0_get_thunk(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
 typedef struct Oef2Clut {
     u16 address;
     u16 size16;
-    u8 *data;
+    u32 data; /* offset in the file, an address after relocation */
     u8 format;
     u8 paletteCount;
     u8 pad0A[5];

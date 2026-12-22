@@ -1,0 +1,92 @@
+# VU0 and MMI Helpers
+
+The game's C code uses the PS2 vector unit (VU0) and the 128-bit integer instructions (MMI) through inline assembly. The aim is
+that every such statement sits in a named helper in a header, next to a comment that gives its meaning as plain math and
+a C version for other compilers. A port then replaces a few headers instead of editing hundreds of functions.
+
+## Where the helpers live
+
+| File | Contents |
+|---|---|
+| `include/vu0.h` | The shared helpers. `VU0_ASM` is 1 for ee-gcc and 0 for every other compiler |
+| `include/vu0_math.h` | The C versions (`vu0m_*`) and `vu0_regs`, the registers that carry values between helpers. Not used by the PS2 build |
+| `include/common.h` | `SYNC`, `SYNC_P`, `SYNC_DMA`, `EI`, `DI`, `BREAK`, `VU0_STORE_VF0` |
+| `include/ffx/vu0_sg.h` | Loops of the Sg model library over indexed vertices |
+| `src/game/particle/eiProg/ppp_bmp_vu0.h`, `ppp_refract_vu0.h` | Packet builders of two particle drawers |
+| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h`, `opu/opu_mdc_break_vu0.h` | Model drawers, 131 statements, **no C version yet** |
+
+A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` in one source file. SIMD code belongs in `vu0_math.h`.
+
+`python3 -P tests/test_vu0_helpers.py` checks the C versions: it takes the assembly from the headers, runs it in a small
+interpreter on random data and compares the result with the compiled C. Add a line to `CASES` for each new helper.
+
+## Rules for a helper
+
+- Prefer a `static inline` function. Use a macro if an argument is a variable tied to a hard register (an inline function copies it
+  to another one), if the result has to land in the caller's own variable, or if a scratch variable is shared.
+- Keep operands, their order and the clobbers of the original statement. Operand order and even the number of operands (`dst` named
+  twice) change register allocation. That is why there are variants such as `_SRC_FIRST` and `_INPLACE`.
+- The compiler counts statements when it pads short loops, so `vu0_normalize_step` keeps one statement per instruction.
+- A sequence that only matches as one block becomes one helper.
+- The register family is part of the name (`_vf4`, `_VF10`, `_VF31`), because it is the only difference between many helpers.
+- `v???.xyz` followed by `sqc2` stores all four lanes. State where `w` comes from: a source, zero, or a left-over register.
+- `$vf0` is (0, 0, 0, 1), so `vaddw.w $vf, $vf0, $vf0w` is 2, not 1.
+
+## Inventory
+
+Statements with real instructions, before the pilot. Statements that only rename a symbol or pin a register are not counted.
+
+| Meaning | src/game | overlays |
+|---|---:|---:|
+| Scale / multiply | 117 | 53 |
+| Add, subtract | 92 | 85 |
+| Multiply-add (parts of matrix products) | 48 | 14 |
+| Matrix x vector, matrix x matrix | 29 | 36 |
+| Length, square root, divide, normalise | 48 | 29 |
+| Dot, cross | 5 | 16 |
+| int <-> float | 49 | 43 |
+| Load or store of vector registers only | 199 | 147 |
+| Copy through a vector register | 4 | 8 |
+| Move between general and vector registers | 103 | 40 |
+| Min, max, abs, clip, move, rotate | 11 | 4 |
+| Random numbers | 16 | 2 |
+| 128-bit copy or clear (`lq`/`sq`) | 35 | 32 |
+| MMI colour multiply, pack, unpack, other | 46 | 1 |
+| Blocks with a loop or a branch | 43 | 22 |
+| Built from instruction macros (`op_md_vu0.h` and similar) | 100 | 44 |
+| COP0, sync | 6 | 1 |
+| Plain MIPS (return address, constants, trapping add) | 133 | 32 |
+| **Total** | **1084** | **609** |
+
+634 of the 1084 are single instructions. Most of these are pieces of a longer operation that was converted one instruction at a time,
+so the number of helpers needed is much smaller than the number of statements.
+
+Of the 977 statements left in `src/game` after the pilot, 164 are in macros, 46 in inline functions and 767 directly in function
+bodies (862 before). The last group is the remaining work. `overlays/` has 177, 81 and 351 of them.
+
+### Helpers that do the same thing
+
+They differ only in registers, operand order or clobbers, and share one C version:
+
+- `a + b`, xyz: `VU0_ADD_XYZ` (`_SRC_FIRST`, `_INPLACE`, `_VF31_INPLACE`), `RC_VEC3_ADD`, `vu0_add_xyz_vf4`
+- `a + b`, xyzw: `VU0_KE_ADD_XYZW`, `VU0_ADD_XYZW_VF10` (`_INPLACE`)
+- `v * s`, xyz: `VU0_SCALE_XYZ` (`_VF1`, `_VF9`, `_VF31`, `_BITS_INPLACE`), `RC_VEC3_SCALE`, `VU0_KE_SCALE_XYZ`, `vu0_scale_xyz_vf4`, `vu0_scale_xyz_vf31`
+- matrix product: `VU0_MUL_MATRIX`, `VU0_ABM_MUL_MATRIX` (`_SRC_FIRST`)
+- copy: `MMI_COPY_VEC_A3` (`_SRC_FIRST`), `MMI_COPY_VEC_T0`, `VU0_COPY_VEC_VF31`, `VU0_KE_COPY_XYZW`, `RC_VEC4_COPY`
+- square root: `VU0_SQRT`, `VU0_ABM_SQRT`, `vu0_sqrt_vf2`; length: `VU0_KE_LENGTH_XYZ`, `VU0_LENGTH_XYZ_A3`, `vu0_length_xyz_to`
+
+The wrappers for one instruction (`VU0_OP`, `VU0_CFC2_NI`, `MMI_OP3`, ...) have no C version on purpose: a file that uses them still fails
+to compile for a port, which marks it as not converted. `VU0_LQC2` and `VU0_SQC2` have one, on `vu0_regs`.
+
+## Order for the remaining files
+
+Pilot, done: `src/game/chr`, `src/game/main` and `src/game/particle`, except `ch_1074A8.c` (two loads relative to `$gp`) and `ke_2803C0.c`.
+
+1. `rc/` (`rcbgFP`, `rcef_1A21E0`, `rcbgGuide`, `rcfxDamp`, `rcfxGravity`, `rcef_19FC00`, ...): small vector operations, most match a helper that exists.
+2. `yi/` (`yi_180B70`, `yi_18B680`), `battle/`, `tk/`, `atel/`, `sa/`, `menu/`: short blocks, few per function.
+3. `op/` without the model drawers (`op_2B4FF8`, `op_2B33F8`, `opf_2B0FC0`, `opp_2AF1D0` already have local inline functions: move them to the header).
+4. `abm/abm_25AEB0.c`, `op/opp_2AC750.c`, `op/opu/`: many single instructions around loops. Join them to whole operations first.
+5. `platform/ffx_2DC*`, `platform_2DC2B0.c`: library matrix functions and COP0. A port replaces whole functions here.
+6. `op_md_vu0.h`, `op_shape_vu0.h`, `opu_mdc_break_vu0.h`, `ke_2803C0.c`: long hand-scheduled blocks with register state and clip flags.
+   Write the C from the comments and test it like `ppp_refract_vu0.h`.
+7. `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.

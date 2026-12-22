@@ -6,13 +6,13 @@ typedef struct {
 } List9435_09435_3970;
 
 extern List9435_09435_3970 D_01B00718;
-extern void func_01B038A0(int, int);
+extern void effect_target_set_visible(int, int);
 
 void func_01B03970(int visible)
 {
     int i;
 
     for (i = 0; i < D_01B00718.count; i++) {
-        func_01B038A0(i, visible);
+        effect_target_set_visible(i, visible);
     }
 }

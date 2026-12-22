@@ -75,15 +75,15 @@ extern Ovl09493Work *D_01B08E28;
 
 struct Chr;
 
-extern float func_01B02A20(s32);
-extern float func_01B02A68(s32);
-extern void func_01B02C48(s32, float *);
-extern s32 func_01B030A8(s32, s32);
-extern void func_01B03968(s32, float *);
-extern u8 *func_01B04CB8(void (*)(void));
-extern void func_01B04E80(u8 *);
-extern void func_01B05018(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B05D48(float *, float *, float *);
+extern float effect_target_get_height(s32);
+extern float effect_target_get_width(s32);
+extern void effect_target_get_root_mtx(s32, float *);
+extern s32 effect_target_can_move(s32, s32);
+extern void effect_target_set_org_mtx(s32, float *);
+extern u8 *effect_task_alloc(void (*)(void));
+extern void effect_task_enqueue(u8 *);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void func_01B086C8(Ovl09493Fade *, s32);
 extern void func_01B08838(Ovl09493Sub1130 *, s32);
 extern void func_01B08B18(float *, s32, s32, float, float);
@@ -112,12 +112,12 @@ void func_01B01F20(void) {
     }
 
     obj = &work->objs[idx];
-    func_01B05018(D_01B08D60, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(D_01B08D60, obj, idx, 0, 0, 0, 0.3f);
     obj->rot.v.y = work->unkFB4;
     MMI_COPY_VEC_A3(obj->trans.f, work->vecFC0);
     obj->trans.f[1] -= 0.5f;
 
-    func_01B047A0(work->unk56D0, D_01B0F3A0, tbl);
+    effect_sound_seq_init(work->unk56D0, D_01B0F3A0, tbl);
     obj->attachment = work->unk56D0;
 
     fade = &work->fade;
@@ -153,16 +153,16 @@ void func_01B01F20(void) {
     for (i = 0; i < D_01B00880.count; i++, item++) {
         /* DEBT(REG): Keep duration in a1 for the frame counters. */
         register s32 dur __asm__("$5");
-        func_01B02C48(i, item->mat40);
+        effect_target_get_root_mtx(i, item->mat40);
         MMI_COPY_VEC_A3(item->vA0, item->v70);
-        func_01B03968(i, item->mat40);
+        effect_target_set_org_mtx(i, item->mat40);
         dur = func_002EFD78() % 6 + 45;
         item->unkD0 = dur;
         item->unkD4 = dur;
-        item->unkDC = func_01B030A8(i, dur);
+        item->unkDC = effect_target_can_move(i, dur);
         if (item->unkDC == 1) {
             float a, b;
-            func_01B05D48(ang90, item->vA0, work->vecFC0);
+            vec3_dir_to_pitch_yaw(ang90, item->vA0, work->vecFC0);
             vec80[2] = 1.2f;
             sceVu0RotMatrixX(mat40, mat0, ang90[0]);
             sceVu0RotMatrixY(mat40, mat40, ang90[1]);
@@ -194,8 +194,8 @@ void func_01B01F20(void) {
             }
             item->v90[1] = op_random(0.3141592741012573f);
             item->v90[2] = op_random(1.5707963705062866f);
-            a = func_01B02A68(i);
-            b = func_01B02A20(i);
+            a = effect_target_get_width(i);
+            b = effect_target_get_height(i);
             if (a <= 13.0f && b <= 26.0f) {
                 item->unkD8 = 1;
             } else {
@@ -206,9 +206,9 @@ void func_01B01F20(void) {
         }
     }
 
-    p = func_01B04CB8(D_01B01C90);
+    p = effect_task_alloc(D_01B01C90);
     p[0x18] = 1;
-    func_01B04E80(p);
+    effect_task_enqueue(p);
     func_01B08B18(&work->unk1210, 30, 50, 0.5f, 1.0f);
     work->unk1210 = 0.6f;
     op_et_weapon_afterimage_fade(work->unk5728);

@@ -3,8 +3,8 @@
 #include "externs.h"
 
 
-extern float func_01B03778(s32);
-extern float func_01B06B20(float *, void *);
+extern float effect_target_get_ground_y(s32);
+extern float vec3_distance(float *, void *);
 
 void func_01B02240(void) {
     float v0[4];
@@ -20,14 +20,14 @@ void func_01B02240(void) {
         float dy;
         float vel;
 
-        func_01B03328(i, v0, 0);
-        h = func_01B03778(i);
+        effect_target_get_pos(i, v0, 0);
+        h = effect_target_get_ground_y(i);
         p->position[1] = v0[1];
         dy = (op_random(5.0f) + 300.0f + (v0[1] - h)) / 499.0f;
         v0[1] = base->center[1];
-        p->startRadius = func_01B06B20(v0, base->center);
+        p->startRadius = vec3_distance(v0, base->center);
         p->endRadius = 80.0f;
-        func_01B06978(v1, base->center, v0);
+        vec3_dir_to_pitch_yaw(v1, base->center, v0);
 
         p->angle = v1[1];
         p->angularVelocity = 0.0f;
@@ -41,7 +41,7 @@ void func_01B02240(void) {
         p->acceleration[2] = 0.0f;
         p->acceleration[3] = 0.0f;
         p->rotation[0] = 0.0f;
-        p->rotation[1] = func_01B03200(i);
+        p->rotation[1] = effect_target_get_yaw(i);
         p->rotation[2] = 0.0f;
         p->rotation[3] = 0.0f;
         p->scale[0] = 1.0f;
@@ -50,15 +50,15 @@ void func_01B02240(void) {
         p->frames = 500;
         p->delay = 0;
 
-        if (func_01B03D00(i) == 1) {
-            func_01B04598(i, p->matrix);
-            func_01B04390(i, 0);
-            func_01B04448(i, 0);
+        if (effect_target_can_jump(i) == 1) {
+            effect_target_set_org_mtx(i, p->matrix);
+            effect_target_set_shadow(i, 0);
+            effect_target_play_foot_se(i, 0);
         }
     }
 
-    t = func_01B058E8(func_01B01F40);
+    t = effect_task_alloc(func_01B01F40);
     t->group = 1;
-    func_01B05AB0(t);
+    effect_task_enqueue(t);
     base->motionTask = t;
 }

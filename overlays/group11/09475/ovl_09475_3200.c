@@ -5,10 +5,10 @@
 #include "externs.h"
 extern u8 D_01B004F0[];
 
-extern void func_01B046E0(s32, s32);
-extern void func_01B03EF8(s32, float (*)[4]);
-extern void func_01B05A50(void *, void *, void *);
-extern void func_01B04D08(s32, s32);
+extern void effect_target_set_hide_effect(s32, s32);
+extern void effect_target_get_root_mtx(s32, float (*)[4]);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_apply_damage(s32, s32);
 
 void func_01B03200(void) {
     float world[4][4];
@@ -25,12 +25,12 @@ void func_01B03200(void) {
     register u8 *attachment __asm__("$22");
 
     if (scene->modelTask != 0) {
-        func_01B05FE8(scene->modelTask);
+        effect_task_free(scene->modelTask);
         scene->modelTask = 0;
     }
-    func_01B046E0(1, 1);
+    effect_target_set_hide_effect(1, 1);
     bias = 0.8f;
-    func_01B03EF8(0, world);
+    effect_target_get_root_mtx(0, world);
     scale = 0.01f;
     initial = 5.0f;
     actor = &scene->actors[3];
@@ -68,7 +68,7 @@ void func_01B03200(void) {
             __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(center) : "memory");
         }
 
-        func_01B062C8(D_01B09F20, actor, 2, delay, 0, 0, (op_random_p(0.5f) + bias) * scale);
+        particle_mgr_start(D_01B09F20, actor, 2, delay, 0, 0, (op_random_p(0.5f) + bias) * scale);
         actor->yaw = scene->yaw;
         actor->unkE8 = initial;
         sceVu0ApplyMatrix(actor->position, transform, center);
@@ -76,13 +76,13 @@ void func_01B03200(void) {
         actor->selectionIndex = i;
         actor->update = func_01B03110;
         if (i == 0) {
-            func_01B05A50(attachment, &D_01B0FCB0, D_01B004F0);
+            effect_sound_seq_init(attachment, &D_01B0FCB0, D_01B004F0);
             actor->attachment = attachment;
         }
         delay = func_002EFD78() % 5;
     }
 
-    func_01B04D08(-5, 0);
+    effect_apply_damage(-5, 0);
     {
         /* DEBT(REG): Use v1 for the hold duration while v0 holds the fade duration. */
         register s32 hold __asm__("$3") = TRIANGLE_HOLD_FRAMES;
@@ -90,7 +90,7 @@ void func_01B03200(void) {
         scene->holdFrames = hold;
         scene->fadeFrames = fade;
     }
-    task = func_01B05F68(func_01B02C60);
+    task = effect_task_alloc(func_01B02C60);
     scene->triangleTask = task;
-    func_01B06130(task);
+    effect_task_enqueue(task);
 }

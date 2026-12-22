@@ -1,6 +1,6 @@
 #include "p8_overlay.h"
 
-void func_01B04088(P8PObj *o, int delay, int trigger, P8PObjFn on_frame)
+void particle_obj_init(P8PObj *o, int delay, int trigger, P8PObjFn on_frame)
 {
     o->delay = delay;
     o->trigger = trigger;

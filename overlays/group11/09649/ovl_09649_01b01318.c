@@ -13,7 +13,7 @@ typedef struct {
 
 extern Work1318 *D_01B0B1F8;
 extern void *D_01B0B1FC;
-extern void func_01B077F0(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void sceVu0RotMatrix(float *, float *, float *);
 
 void ovl_09649_01b01318(void)
@@ -47,7 +47,7 @@ void ovl_09649_01b01318(void)
     rot[3] = 0.0f;
 
     MMI_COPY_VEC_A3(v0, s3->v1480);
-    func_01B077F0(rot, v0, off);
+    vec3_add_rotated_offset(rot, v0, off);
 
     a = s3->ang - 1.74532926f;
     if (a > 3.14159274f) {

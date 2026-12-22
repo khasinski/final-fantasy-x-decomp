@@ -5,10 +5,10 @@ extern u8 D_01C54610[];
 extern u8 D_01BAB4F0[];
 
 OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
-void func_01B00A58(OvlR6Obj *);
+void opus_ovl_init(OvlR6Obj *);
 void op_oef2_set(Oef2Hdr *, void *);
 
-void func_01B01498(int a)
+void opus_ovl_boot_with_bank_late(int a)
 {
     V6DebugState *hw = &D_2008250;
     void *end = D_01C54610;
@@ -26,5 +26,5 @@ void func_01B01498(int a)
     op_oef2_set2(h);
     p = op_oef2_a_get(h, 1, 0);
     op_oef2_set(h, D_01BAB4F0);
-    func_01B00A58(opu_init(1, p, h, end, 0x200, 0, a));
+    opus_ovl_init(opu_init(1, p, h, end, 0x200, 0, a));
 }

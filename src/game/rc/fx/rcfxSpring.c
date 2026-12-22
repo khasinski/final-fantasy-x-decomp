@@ -64,9 +64,9 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
     float *rest;
     s32 cnt;
     float k;
-    u32 pos;
-    u32 force;
-    u32 vel;
+    uptr pos;
+    uptr force;
+    uptr vel;
     s32 guard = 0x100;
     s32 i;
 
@@ -75,9 +75,9 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
     rest = spring->rest;
     k = spring->k;
     damp = spring->damp;
-    force = (u32)particles->force;
-    pos = (u32)particles->positions;
-    vel = (u32)particles->velocity;
+    force = (uptr)particles->force;
+    pos = (uptr)particles->positions;
+    vel = (uptr)particles->velocity;
 
     for (i = 0; i < cnt; i++) {
         u32 i0 = pairs[i].a * sizeof(Vec4);

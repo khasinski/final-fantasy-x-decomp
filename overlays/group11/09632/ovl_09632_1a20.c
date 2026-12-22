@@ -31,9 +31,9 @@ extern Ovl09632State *D_01B096A0;
 
 extern void MsEffectTerminate(int);
 extern void func_01B01CC0(void);
-extern int func_01B044B0(P8Motion *);
-extern int func_01B05410(void *, void *);
-extern void func_01B066B8(void);
+extern int effect_motion_seq_update(P8Motion *);
+extern int particle_mgr_update(void *, void *);
+extern void shape_draw_work_reset(void);
 extern void func_01B06EE0(void);
 extern int func_01B088E0(EffectScript *);
 
@@ -42,20 +42,20 @@ void func_01B01A20(void *a0)
     Ovl09632State *s = D_01B096A0;
     int r;
 
-    func_01B066B8();
+    shape_draw_work_reset();
     D_01B00D74 = D_01B096A4;
     r = func_01B088E0(&D_01B095A0);
     func_01B088E0(&D_01B09600);
     if (r == 0) {
         copy_vec(s->vecB00, s->vecBE0);
         copy_vec(s->vecB40, s->vecC00);
-        func_01B044B0(&D_01B09660);
-        func_01B044B0(&D_01B09680);
+        effect_motion_seq_update(&D_01B09660);
+        effect_motion_seq_update(&D_01B09680);
         func_01B06EE0();
     } else {
         s->wE1C = 1;
         func_01B01CC0();
-        func_01B05050(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -63,7 +63,7 @@ void func_01B01AF0(void)
 {
     Ovl09632State *s = D_01B096A0;
 
-    if (func_01B05410(D_01B09558, D_01B0959C) == 1 && s->wE1C == 1) {
+    if (particle_mgr_update(D_01B09558, D_01B0959C) == 1 && s->wE1C == 1) {
         MsEffectTerminate(D_01B09550);
     }
 }

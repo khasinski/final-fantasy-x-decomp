@@ -57,8 +57,8 @@ typedef struct {
 extern InfoE48 D_01B00E48;
 extern OvlState_09209_01b03780 *D_01B0BD58;
 
-extern void func_01B05750(int, int);
-extern void func_01B05EA8(int, float, float, float, int);
+extern void effect_target_set_motion_speed(int, int);
+extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void func_01B0AFB8(void *, int, int, float, float);
 
 void func_01B03780(void)
@@ -66,7 +66,7 @@ void func_01B03780(void)
     int i;
 
     for (i = 0; i < D_01B00E48.count; i++) {
-        func_01B05EA8(i, 0.7f, 0.7f, 1.4f, 0x3C);
+        effect_target_set_shade_color(i, 0.7f, 0.7f, 1.4f, 0x3C);
     }
 }
 
@@ -76,7 +76,7 @@ void func_01B03808(void)
     int i;
 
     for (i = 0; i < D_01B00E48.count; i++) {
-        func_01B05EA8(i, 1.0f, 1.0f, 1.0f, 0x3C);
+        effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 0x3C);
     }
     func_01B0AFB8(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
 }
@@ -92,7 +92,7 @@ void func_01B038B8(Work38B8 *w)
         w->w30 = t;
     }
     for (i = 0; i < D_01B00E48.count; i++) {
-        func_01B05750(i, (s->arr627C[i] * t) / 60);
+        effect_target_set_motion_speed(i, (s->arr627C[i] * t) / 60);
     }
 }
 
@@ -101,7 +101,7 @@ void func_01B03968(void)
     int i;
 
     for (i = 0; i < D_01B00E48.count; i++) {
-        func_01B05750(i, -1);
+        effect_target_set_motion_speed(i, -1);
     }
 }
 

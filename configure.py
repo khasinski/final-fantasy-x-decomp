@@ -105,11 +105,14 @@ def rodata_objs():
     return "\n".join(out)
 
 
+# C_RODATA has the original D_ labels: use the names that tools/apply_names.py gave them.
+APPLIED = {c[1]: c[2] for c in (l.rstrip("\n").split("\t") for l in open("config/names_applied.tsv")) if len(c) > 2}
+
 open("config/SCES_504.90.link.ld", "w").write(
     open("config/SCES_504.90.link.ld.in").read().replace("@TEXT_OBJS@", text_objs)
     .replace("@RODATA_OBJS@", rodata_objs())
     .replace("@LIT4_OBJS@", lit4_objs()) + "\n" + "\n".join(
-        f"{symbol} = {literal['address'] + offset:#x};"
+        f"{APPLIED.get(symbol, symbol)} = {literal['address'] + offset:#x};"
         for literal in C_RODATA.values() for symbol, offset in literal["symbols"].items()))
 
 # per-file compiler flag overrides: "<unit> <flags...>" (a few objects were built with other options)
@@ -148,7 +151,7 @@ for gap_s in LIT4_GAPS:
 for c in sorted(glob.glob("src/**/*.c", recursive=True)):
     o = f"build/{c}.o"
     stem = os.path.relpath(c, "src")[:-2]          # unit name, the key of config/cflags.txt
-    deps = ["include/ee_labels.inc", "include/asm_include.h", "include/common.h"] + glob.glob("include/ffx/*.h")
+    deps = ["include/ee_labels.inc"] + glob.glob("include/*.h") + glob.glob("include/ffx/*.h")
     deps += glob.glob(os.path.join(os.path.dirname(c), "*.h"))
     # A split chunk may retain INCLUDE_ASM bodies in its original folder.
     folders = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("([^\"]+)"', open(c).read()))

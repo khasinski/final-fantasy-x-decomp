@@ -1,0 +1,530 @@
+# unit	old_name	new_name	evidence
+overlays/group11/09053/ovl_09053_01b03c78.c	func_01B03C78	effect_task_pool_init	Links all 256 P8Task slots into the circular free ring, sets free count to 256, and clears active list pointers.
+overlays/group11/09053/ovl_09053_01b03c78.c	func_01B03CE8	effect_task_pool_free_count	Returns the u16 count of free task slots remaining in the 256-task pool.
+overlays/group11/09088/ovl_09088_next_scene8.c	func_01B01C98	effect_task_pool_free_count	Returns the u16 count of free task slots remaining in the 256-task pool (09088 placement).
+overlays/group11/09053/ovl_09053_task_run.c	ovl_09053_task_run	effect_task_run_group	Iterates active P8Task list invoking t->top->fn(t) for tasks matching group and returns executed count.
+overlays/group11/09053/ovl_09053_task.c	func_01B03DA8	effect_task_alloc	Unlinks one P8Task from the free ring, clears its fields, assigns fn and top=t, and decrements free count.
+overlays/group11/09076/ovl_09076_3480.c	ovl_09076_3480	effect_task_free	Pops any stacked child tasks, unlinks task from the active list, and returns it to the circular free ring.
+overlays/group11/09053/ovl_09053_task2.c	func_01B03F70	effect_task_enqueue	Appends a P8Task to the tail of the active task list and sets t->top = t.
+overlays/group11/09053/ovl_09053_task2.c	func_01B03FB0	effect_task_push_child	Allocates a child P8Task for fn and pushes it onto the task's top callback stack.
+overlays/group11/09053/ovl_09053_task2.c	func_01B03FF0	effect_task_pop_child	Pops the top child callback task off t->top, restores link, and frees the popped task.
+overlays/group11/09053/ovl_09053_pool.c	func_01B046F8	effect_list_pool_init	Clears val to 0 across all 1023 static P8Node slots, resets probe cursor to 0, and sets free count to 1023.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04740	effect_list_pool_free_count	Returns the count of free P8Node entries remaining in the 1023-node static pool.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04750	effect_list_init	Zeroes head, tail, cursor, and element count of a P8List.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04768	effect_list_push_front	Allocates a pool node and prepends val to the head of P8List.
+overlays/group11/09053/ovl_09053_pool.c	func_01B047E8	effect_list_push_back	Allocates a pool node and appends val to the tail of P8List.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04868	effect_list_pop_front	Removes and frees the head node of P8List, advancing cursor if it pointed to head.
+overlays/group11/09053/ovl_09053_pool.c	func_01B048D8	effect_list_pop_back	Removes and frees the tail node of P8List, updating cursor if it pointed to tail.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04948	effect_list_remove	Finds the first node holding val in P8List, unlinks it, and frees it back to the pool.
+overlays/group11/09053/ovl_09053_pool.c	func_01B049E8	effect_list_clear	Frees nodes of P8List back to the pool and resets the list via effect_list_init.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04A58	effect_list_iter_prev	Steps the P8List iterator cursor one node backward (cur = cur->prev).
+overlays/group11/09053/ovl_09053_pool.c	func_01B04A78	effect_list_iter_next	Steps the P8List iterator cursor one node forward (cur = cur->next).
+overlays/group11/09053/ovl_09053_pool.c	func_01B04A98	effect_list_front	Returns the head node's val pointer in P8List, or 0 if empty.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04AB8	effect_list_back	Returns the tail node's val pointer in P8List, or 0 if empty.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04AD8	effect_list_iter_get	Returns the current iterator node's val pointer in P8List, or 0 if null.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04AF8	effect_list_node_alloc	Probes the 1023-node static pool by +2 mod 1023 for a free slot, advances start cursor, and decrements free count.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04BA8	effect_list_node_free	Marks a P8Node free by clearing node->val to 0 and increments the pool free count.
+overlays/group11/09053/ovl_09053_pool.c	func_01B04BC0	effect_list_find	Linearly searches P8List from head for the first node whose val matches val.
+overlays/group11/09088/ovl_09088_pool.c	func_01B025D0	effect_list_pool_init	Clears val to 0 across all 1023 static PoolNode slots, resets cursor to 0, and sets free count to 1023.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02618	effect_list_pool_free_count	Returns the count of free PoolNode entries remaining in the 1023-node static pool.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02628	effect_list_init	Zeroes head, tail, cursor, and element count of a ParticleList.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02640	effect_list_push_front	Allocates a pool node and prepends val to the head of ParticleList.
+overlays/group11/09088/ovl_09088_pool.c	func_01B026C0	effect_list_push_back	Allocates a pool node and appends val to the tail of ParticleList.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02740	effect_list_pop_front	Removes and frees the head node of ParticleList, advancing cursor if it pointed to head.
+overlays/group11/09088/ovl_09088_pool.c	func_01B027B0	effect_list_pop_back	Removes and frees the tail node of ParticleList, updating cursor if it pointed to tail.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02820	effect_list_remove	Finds the first node holding val in ParticleList, unlinks it, and frees it back to the pool.
+overlays/group11/09088/ovl_09088_pool.c	func_01B028C0	effect_list_clear	Frees nodes of ParticleList back to the pool and resets the list via effect_list_init.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02930	effect_list_iter_prev	Steps the ParticleList iterator cursor one node backward (cur = cur->prev).
+overlays/group11/09088/ovl_09088_pool.c	func_01B02950	effect_list_iter_next	Steps the ParticleList iterator cursor one node forward (cur = cur->next).
+overlays/group11/09088/ovl_09088_pool.c	func_01B02970	effect_list_front	Returns the head node's val pointer in ParticleList, or 0 if empty.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02990	effect_list_back	Returns the tail node's val pointer in ParticleList, or 0 if empty.
+overlays/group11/09088/ovl_09088_pool.c	func_01B029B0	effect_list_iter_get	Returns the current iterator node's val pointer in ParticleList, or 0 if null.
+overlays/group11/09088/ovl_09088_pool.c	func_01B029D0	effect_list_node_alloc_fixed_start	Probes the 1023-node static pool by +2 mod 1023 from an unchanged start cursor and decrements free count.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02A60	effect_list_node_free	Marks a PoolNode free by clearing node->val to 0 and increments the pool free count.
+overlays/group11/09088/ovl_09088_pool.c	func_01B02A78	effect_list_find	Linearly searches ParticleList from head for the first node whose val matches val.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc80	effect_list_pool_init	Clears val to 0 across all 1023 static PoolNodeBC80 slots, resets cursor to 0, and sets free count to 1023.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bcc8	effect_list_pool_free_count	Returns the u16 count of free nodes remaining in the 1023-node static pool.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bcd8	effect_list_init	Zeroes head, tail, cursor, and element count of a 16-byte list header.
+overlays/group11/09053/ovl_09053_pppinit.c	func_01B04030	particle_mgr_init	Initializes P8PppMgr config via _pppInitData, sets up particle heap via pppInitEnv, and resets mgr->list.
+overlays/group11/09088/ovl_09088_1fe0.c	func_01B01FE0	particle_mgr_init	Initializes ParticleManager config via _pppInitData, sets up particle heap via pppInitEnv, and resets list (09088 copy).
+overlays/group11/09053/ovl_09053_pppobjinit.c	func_01B04088	particle_obj_init	Sets delay, trigger, on_frame, live flag 0x8000, zeroes transform/callback fields, and initializes color to (1,1,1,1).
+overlays/group11/09053/ovl_09053_01b04108.c	func_01B04108	particle_mgr_start	Initializes position/rotation/scale on a P8PObj, calls _pppStartPart and particle_obj_init, and pushes it onto mgr->list.
+overlays/group11/09088/ovl_09088_20b8.c	ovl_09088_20b8	particle_mgr_start	Initializes position/angles/scale on a SceneParticle, calls _pppStartPart and particle_obj_init, and pushes it onto mgr->list (09088 copy).
+overlays/group11/09053/ovl_09053_pppcalc.c	ovl_09053_pppcalc	particle_mgr_update	Steps all live P8PObj particles in mgr->list, builds transforms, runs _pppRunPart with 0x4000 kill-flag support, updates 3D attachment position/sound, and returns 1 when empty.
+overlays/group11/09088/ovl_09088_20b8.c	ovl_09088_2198	particle_mgr_update_2d_sound	Steps all live SceneParticle objects in mgr->list without 0x4000 kill-flag or 3D attachment position copy, clearing sound sequence pointer when 2D sound finishes.
+overlays/group11/09053/ovl_09053_pppfree.c	func_01B04578	particle_mgr_free	Removes P8PObj from mgr->list, frees its PPP objects via _pppAllFreePObject, and clears the 0x8000 live flag.
+overlays/group11/09088/ovl_09088_2510.c	ovl_09088_2510	particle_mgr_free	Removes SceneParticle from mgr->list, frees its PPP objects via _pppAllFreePObject, and clears the 0x8000 live flag (09088 copy).
+overlays/group11/09053/ovl_09053_pppfree.c	func_01B045D8	particle_mgr_free_all	Iterates all P8PObj entries in mgr->list, frees each via _pppAllFreePObject, clears 0x8000 live flag, removes it, and returns freed count.
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bb60	particle_mgr_free_all	Iterates all entries in particle manager list, frees each via _pppAllFreePObject, clears 0x8000 live flag, removes it, and returns freed count (09478 copy).
+overlays/group11/09053/ovl_09053_pppfree.c	func_01B04688	particle_mgr_get_resource	Returns pointer to the idx-th 0x20-byte T6_LtRes particle resource entry (&mgr->res[idx]).
+overlays/group11/09088/ovl_09088_next_scene9.c	func_01B02570	particle_mgr_get_resource	Returns pointer to the i-th 0x20-byte particle resource record (&r->records[i]) (09088 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc10	particle_mgr_get_resource	Returns pointer to the a1-th 0x20-byte particle resource entry (a0->f20 + a1 * 32) (09478 copy).
+overlays/group11/09053/ovl_09053_pppfree.c	func_01B04698	particle_mgr_get_shape_anim	Returns pointer to the idx-th ShapeAnimation* slot (&mgr->tbl[idx]).
+overlays/group11/09088/ovl_09088_next_scene9.c	func_01B02580	particle_mgr_get_shape_anim	Returns pointer to the i-th shape animation table slot (&r->values[i]) (09088 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc20	particle_mgr_get_shape_anim	Returns pointer to the a1-th shape animation table slot (a0->f24 + a1) (09478 copy).
+overlays/group11/09053/ovl_09053_f3_01b02b48.c	func_01B02B48	effect_apply_damage	Calls MsSetDamage(D_01B005A0.chr, target, flags) for the active effect owner character.
+overlays/group11/09053/ovl_09053_01b046a8.c	func_01B046A8	effect_apply_damage_all	Tail-calls effect_apply_damage(-5, 0) to apply damage and hit motion to all battle character slots.
+overlays/group11/09088/ovl_09088_next_scene9.c	func_01B02590	effect_apply_damage_all	Tail-calls effect_apply_damage(-5, 0) to apply damage and hit motion to all battle character slots (09088 copy).
+overlays/group11/09098/ovl_09098_3f18.c	ovl_09098_3f18	effect_apply_damage_all	Tail-calls effect_apply_damage(-5, 0) to apply damage and hit motion to all battle character slots (09098 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc30	effect_apply_damage_all	Tail-calls effect_apply_damage(-5, 0) to apply damage and hit motion to all battle character slots (09478 copy).
+overlays/group11/09053/ovl_09053_01b046b8.c	func_01B046B8	effect_apply_damage_all_no_motion	Tail-calls effect_apply_damage(-5, 2) to apply damage to all battle character slots with flag 2 suppressing hit motion.
+overlays/group11/09088/ovl_09088_next_scene9.c	func_01B025A0	effect_apply_damage_all_no_motion	Tail-calls effect_apply_damage(-5, 2) to apply damage to all targets without hit motion (09088 copy).
+overlays/group11/09098/ovl_09098_3f18.c	ovl_09098_3f28	effect_apply_damage_all_no_motion	Tail-calls effect_apply_damage(-5, 2) to apply damage to all targets without hit motion (09098 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc40	effect_apply_damage_all_no_motion	Tail-calls effect_apply_damage(-5, 2) to apply damage to all targets without hit motion (09478 copy).
+overlays/group11/09053/ovl_09053_01b046b8.c	func_01B046C8	particle_apply_damage	Particle callback tail-calling effect_apply_damage(w->param.chr, 0) to apply damage and hit motion to the particle's target character.
+overlays/group11/09088/ovl_09088_next_scene9.c	func_01B025B0	particle_apply_damage	Particle callback tail-calling effect_apply_damage(p->chr, 0) to apply damage and hit motion to the particle's target character (09088 copy).
+overlays/group11/09098/ovl_09098_3f18.c	ovl_09098_3f38	particle_apply_damage	Particle callback tail-calling effect_apply_damage(ctx->w120, 0) to apply damage and hit motion to the particle's target character (09098 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc50	particle_apply_damage	Particle callback tail-calling effect_apply_damage(a0->f120, 0) to apply damage and hit motion to the particle's target character (09478 copy).
+overlays/group11/09053/ovl_09053_01b046b8.c	func_01B046D8	particle_apply_hit_motion_only	Particle callback tail-calling effect_apply_damage(w->param.chr, 8), where flag 8 skips HP/MP/CTB/status/steal and runs only hit reaction motion/counter.
+overlays/group11/09088/ovl_09088_next_scene9.c	func_01B025C0	particle_apply_hit_motion_only	Particle callback tail-calling effect_apply_damage(p->chr, 8) for hit reaction motion without applying damage (09088 copy).
+overlays/group11/09098/ovl_09098_3f18.c	ovl_09098_3f48	particle_apply_hit_motion_only	Particle callback tail-calling effect_apply_damage(ctx->w120, 8) for hit reaction motion without applying damage (09098 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc60	particle_apply_hit_motion_only	Particle callback tail-calling effect_apply_damage(a0->f120, 8) for hit reaction motion without applying damage (09478 copy).
+overlays/group11/09053/ovl_09053_01b046b8.c	func_01B046E8	particle_apply_damage_no_motion	Particle callback tail-calling effect_apply_damage(w->param.chr, 2), where flag 2 applies damage to the target character without hit motion.
+overlays/group11/09098/ovl_09098_3f18.c	ovl_09098_3f58	particle_apply_damage_no_motion	Particle callback tail-calling effect_apply_damage(ctx->w120, 2) to apply damage without hit motion (09098 copy).
+overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc70	particle_apply_damage_no_motion	Particle callback tail-calling effect_apply_damage(a0->f120, 2) to apply damage without hit motion (09478 copy).
+overlays/group11/09478/ovl_09478_01b0b280.c	ovl_09478_01b0b280	effect_task_run_group	Iterates active task list invoking t->self->fn(t) for tasks matching prio/group and returns executed count (09478 copy).
+overlays/group11/09478/ovl_09478_01b0b280.c	ovl_09478_01b0b330	effect_task_alloc	Unlinks one task node from circular free ring, clears fields, assigns fn and self=n, and decrements free count (09478 copy).
+overlays/group11/09053/ovl_09053_f3_01b02eb8.c	func_01B02EB8	effect_copy_screen_camera_mtx	Copies current battle screen and camera matrices via MsCopyScreenMatrix and MsCopyCameraMatrix.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03568	effect_clear_blur_and_offset	Disables screen blur via Sg_Blur(0) and resets screen offset via MsScreenOffset(0, 0).
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03590	effect_save_screen_color	Saves current yi color scale, integer color offset, and background color into static vectors.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B035C8	effect_restore_screen_color	Restores saved yi color scale, color offset, and background color from static vectors.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A68	effect_save_screen_color_no_bg	Saves current yi color scale and integer color offset without saving background color.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A90	effect_restore_screen_color_no_bg	Restores saved yi color scale and color offset without restoring background color.
+overlays/group11/09053/ovl_09053_01b03600.c	func_01B03600	effect_get_saved_back_color	Copies the 16-byte saved background color vector D_01B05F00 to out.
+overlays/group11/09053/ovl_09053_f3_01b03618.c	func_01B03618	effect_set_map_color_mod	Toggles yi render flag 4 (map color scale/offset modulation) via yiRenderEnable(4)/yiRenderDisable(4).
+overlays/group11/09053/ovl_09053_snd.c	func_01B03638	effect_set_map_render	Toggles yi render flag 1 (map/field rendering) via yiRenderEnable(1)/yiRenderDisable(1).
+overlays/group11/09053/ovl_09053_snd.c	func_01B03658	effect_set_map_draw_group2	Sets or clears draw mask bit 2 (0x4) via yiGetDrawMask/yiSetDrawMask.
+overlays/group11/09053/ovl_09053_snd.c	func_01B036A0	effect_get_fog_params	Queries yiGetFogParam and yiGetFogColor and computes linear fog scale/offset coefficients into out[0..3].
+overlays/group11/09053/ovl_09053_snd.c	func_01B03728	effect_sound_cue_range	Cues sound bank entries [from..to] on channel 1 via op_oef2_sound_cue_multi.
+overlays/group11/09053/ovl_09053_snd.c	func_01B03738	effect_sound_stream_cue	Cues stream resource idx from OEF2 group 6 via op_oef2_stream_cue.
+overlays/group11/09053/ovl_09053_snd.c	func_01B03770	effect_sound_cue_poll	Checks op_oef2_sound_cue_check(1), triggers op_oef2_sound_cue_trans(1) returning 0 while pending, or 1 when ready.
+overlays/group11/09053/ovl_09053_snd.c	func_01B037B0	effect_se_play	Plays a 2D sound effect from OEF2 group 6 at idx via op_oef2_se_on.
+overlays/group11/09053/ovl_09053_snd.c	func_01B037F8	effect_se_3d_play	Starts a positional 3D sound effect from OEF2 group 6 at idx via op_oef2_se_3d_on.
+overlays/group11/09053/ovl_09053_snd.c	func_01B03840	effect_se_3d_move	Updates positional 3D sound effect from OEF2 group 6 at idx via op_oef2_se_3d_move and returns 1 when finished.
+overlays/group11/09088/ovl_09088_next_scene7.c	func_01B01AD8	effect_se_play_simple	Plays a 2D SE from OEF2 group 6 via SndSepPlaySimple(op_oef2_sep_number_get(...)).
+overlays/group11/09053/ovl_09053_snd.c	func_01B03890	effect_sound_seq_init	Initializes a P8SoundSequence's active 3D SE list, resource, command table, pc, wait, and flags.
+overlays/group11/09088/ovl_09088_next_scene7.c	func_01B01B08	effect_sound_seq_init_2d	Initializes a 2D SoundSequence's resource, command table, index, wait, and flags without a 3D SE list.
+overlays/group11/09053/ovl_09053_01b038e8.c	func_01B038E8	effect_sound_seq_update	Updates active 3D sound effects and executes timed 2D/3D SE commands in a P8SoundSequence.
+overlays/group11/09088/ovl_09088_1b20.c	ovl_09088_1b20	effect_sound_seq_update_2d	Steps timed 2D sound commands in a SoundSequence via effect_se_play_simple without 3D SE tracking.
+overlays/group11/09053/ovl_09053_01b03a88.c	func_01B03A88	effect_vec_copy	Copies a 16-byte vector quadword from src to dst via copyEffectVector.
+overlays/group11/09053/ovl_09053_f3_01b03a98.c	func_01B03A98	effect_vibrate_stream_play	Starts a controller vibration stream from OEF2 group 9 at index a1 via TkSetVibrateStream(7, a2, ...).
+overlays/group11/09053/ovl_09053_bezier.c	func_01B04BF0	bezier_eval_quad	Evaluates quadratic Bezier blend a*(1-t)^2 + 2*b*(1-t)*t + c*t^2.
+overlays/group11/09053/ovl_09053_bezier.c	func_01B04C28	bezier_eval_cubic	Evaluates cubic Bezier blend a*(1-t)^3 + 3*b*(1-t)^2*t + 3*c*(1-t)*t^2 + d*t^3.
+overlays/group11/09053/ovl_09053_bezier.c	func_01B04C80	curve_blend_5pt	Evaluates 5-point degree-4 curve blend with (1, 4, 4, 4, 1) polynomial weights.
+overlays/group11/09053/ovl_09053_orient.c	func_01B04E38	vec3_dir_to_pitch_yaw	Computes pitch and wrapped yaw Euler angles pointing from 'from' to 'to', with roll=0.
+overlays/group11/09053/ovl_09053_orient.c	func_01B04F40	vec3_add_rotated_offset	Rotates offset vector by X then Y (rot[0], rot[1]) and adds it to pos with w=1.
+overlays/group11/09053/ovl_09053_matrot.c	func_01B05060	mtx_rot_zxy	Applies Z, X, and Y Euler rotations in sequence to a 4x4 matrix via sceVu0RotMatrixZ/X/Y.
+overlays/group11/09053/ovl_09053_matrot.c	func_01B050B8	mtx_scale_xyz	Uniformly scales the three basis rows m[0..2] of a 4x4 matrix by s via sceVu0ScaleVectorXYZ.
+overlays/group11/09053/ovl_09053_angspline.c	func_01B05110	angle_unwrap_signed	Unwraps angle b by +/-2*pi when a and b have opposite signs and |a - b| > pi.
+overlays/group11/09053/ovl_09053_angspline.c	func_01B05198	angle_unwrap_near	Unwraps angle b by +/-2*pi so that |b - a| <= pi.
+overlays/group11/09053/ovl_09053_angspline.c	func_01B05210	angle_table_sample_smooth	Samples a strided periodic angle table at fractional index x with smooth neighbor blending wrapped to [-pi, pi].
+overlays/group11/09053/ovl_09053_f3_01b03ad0.c	func_01B03AD0	effect_chr_get_handle	Resolves character handle via MsGetChrHandle when mode==0 or AtelGetCharHandleFromBindPC otherwise.
+overlays/group11/09053/ovl_09053_f3_01b02ee0.c	func_01B02EE0	effect_target_get_data_scale	Returns Ch_GetDataScale for the target character handle at idx.
+overlays/group11/09053/ovl_09053_f3_01b02ee0.c	func_01B02F08	effect_target_make_scale_mtx	Builds a diagonal scale matrix from target's dataScale*0.001 and Ch_GetScaleX/Y/Z.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B02FD8	effect_target_make_scale_rot_mtx	Builds target's scale matrix via effect_target_make_scale_mtx and applies Z/X/Y Euler rotations.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03038	effect_target_get_root_light_mtx	Fetches target character's root light matrix via Ch_GetRootLightMatrix.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03068	effect_get_light_dir_mtx	Copies current scene light direction matrix from Sg_GetLightDirMatrix into dst.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03098	effect_get_light_color_mtx	Fetches Sg_LightGetColor(0..3), doubles RGB channels, and packs them via sceVu0LightColorMatrix.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03178	effect_target_set_texture_base	Updates target character's texture image base and CLUT base via Ch_TextureSetImageBase/ClutBase.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B031D0	effect_motion_seq_init	Initializes a P8Motion script runner for target id with mode-dependent kind (0 battle, 1 field).
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03240	effect_motion_seq_init_sys	Initializes a P8Motion script runner with kind=2 (Ch_SetSysMotion) and direct target handle.
+overlays/group11/09053/ovl_09053_01b03288.c	func_01B03288	effect_motion_seq_update	Advances a P8Motion command script across battle/field/sys motion modes and returns done status.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03520	effect_motion_seq_set_speed	Sets playback speed for the target character bound to P8Motion m.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03528	effect_motion_seq_end	Ends battle motion via MsEffectEndMotion when kind==0 and marks P8Motion m->done=1.
+overlays/group11/09088/ovl_09088_18a8.c	ovl_09088_18a8	effect_motion_seq_update_battle	Advances a battle-only MotionSequence via MsEffectSetMotion/MsEffectCheckMotion without kind dispatch.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A08	effect_motion_seq_set_speed_battle	Sets playback speed on a battle MotionSequence character directly via Ch_SetMotionSpeed.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A38	effect_motion_seq_end_battle	Unconditionally calls MsEffectEndMotion(t->chr, mode) and marks MotionSequence finished=1.
+overlays/group11/09053/ovl_09053_dmginfo.c	func_01B03B08	effect_targets_fill_damage_info	Populates target ids, handles, per-target MsGetDamageInfo/MsGetDamageStatus records, and total hit count.
+overlays/group11/09053/ovl_09053_pickslot.c	func_01B02BD8	effect_targets_pick_weighted_hits	Fills out[0..total) with random target indices drawn without replacement weighted by each target's damage hit count.
+overlays/group11/09053/ovl_09053_f3_01b01428.c	func_01B01428	effect_targets_init_battle	Initializes D_01B005A0 in battle mode (mode=0) with caster from MsGetEff2Chr and target list from MsGetTargetList.
+overlays/group11/09053/ovl_09053_01b01498.c	func_01B01498	effect_targets_init_field	Initializes D_01B005A0 in field/bind-PC mode (mode=1) by resolving character handles for ids[0..count).
+overlays/group11/09053/ovl_09053_f3_01b01550.c	func_01B01550	effect_targets_sort_list	Populates D_01B005A0 target list sorted via MsGetTargetSortList and fills damage info.
+overlays/group11/09053/ovl_09053_f3_01b01550.c	func_01B01598	effect_target_get_chr_id	Returns effect owner chr id when idx==-1, otherwise target list[idx].
+overlays/group11/09088/ovl_09088_next_scene2.c	func_01B00BE0	effect_target_get_chr_id	Returns effect caster chr id when i==-1, otherwise target order[i] (09088 copy).
+overlays/group11/09053/ovl_09053_f3_01b015c0.c	func_01B015C0	effect_targets_find_chr_index	Linearly searches D_01B005A0 targets for chr id and returns its index (or 0 if absent).
+overlays/group11/09053/ovl_09053_f3_01b01630.c	func_01B01630	effect_target_get_handle	Returns owner Chr* handle when idx==-1, otherwise handles[list[idx]].
+overlays/group11/09088/ovl_09088_next_scene2.c	func_01B00C08	effect_target_get_handle	Returns caster Chr* handle when i==-1, otherwise byId.objects[order[i]] (09088 copy).
+overlays/group11/09053/ovl_09053_f3_01b01630.c	func_01B01668	effect_target_get_weapon_handle	Returns MsGetWeaponHandle for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b01698.c	func_01B01698	effect_target_get_rot	Returns Ch_GetRot for target character handle at idx.
+overlays/group11/09053/ovl_09053_f3_01b01698.c	func_01B016C0	effect_target_get_yaw	Converts target's Ch_GetRot via 3*pi/2 - rot wrapped into [-pi, pi].
+overlays/group11/09053/ovl_09053_f3_01b01748.c	func_01B01748	effect_target_set_rot	Sets target character rotation via Ch_SetRot(handle, dir).
+overlays/group11/09053/ovl_09053_f3_01b01778.c	func_01B01778	effect_target_set_yaw	Converts yaw via 3*pi/2 - dir wrapped into [-pi, pi] and applies it via effect_target_set_rot.
+overlays/group11/09053/ovl_09053_01b017e8.c	func_01B017E8	effect_target_get_pos	Resolves target position for anchor modes 0..7 (base, optpos 6/0x10/0x11, mid-height, ground y) with w=1.
+overlays/group11/09053/ovl_09053_f3_01b01918.c	func_01B01918	effect_target_set_pos	Sets target position via MsSetChrPos in battle or Ch_SetPos3/Ch_SetPos according to gravity mode.
+overlays/group11/09053/ovl_09053_f3_01b019c0.c	func_01B019C0	effect_target_get_btl_pos	Fetches target's battle home position via MsGetChrBtlPos.
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B019F0	effect_target_get_scale	Computes target's world XYZ scale as Ch_GetScale{X,Y,Z} * Ch_GetDataScale * 0.001.
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B01A70	effect_target_set_scale	Sets target's XYZ scale via Ch_SetScale(handle, 7, v[0], v[1], v[2]).
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B01AA8	effect_targets_set_uniform_scale	Sets uniform scale (f, f, f) on all targets 0..count-1.
+overlays/group11/09053/ovl_09053_f3_01b019f0.c	func_01B01B10	effect_target_get_height	Returns scaled target height Ch_GetFixHeight(h) * Ch_GetScaleY(h).
+overlays/group11/09053/ovl_09053_f3_01b01b58.c	func_01B01B58	effect_target_get_width	Returns MsGetChrWidth in battle or Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h) otherwise.
+overlays/group11/09053/ovl_09053_f3_01b01bd8.c	func_01B01BD8	effect_target_get_height_scale	Returns target height divided by 17.0f clamped to [1.0f, 3.0f].
+overlays/group11/09053/ovl_09053_f3_01b01c38.c	func_01B01C38	effect_target_get_ground_y	Returns target's ground height via Ch_GetJimen(handle).
+overlays/group11/09053/ovl_09053_f3_01b01c60.c	func_01B01C60	effect_target_get_model_id	Returns MsGetChrModelID for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b01c88.c	func_01B01C88	effect_target_get_bone_pos	Transforms local vector by target bone via Ch_ElemGetPos and sets out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b01c88.c	func_01B01CE8	effect_target_get_opt_pos	Fetches target opt-position via Ch_OptposGet and sets out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b01d38.c	func_01B01D38	effect_target_get_root_mtx	Fetches target's root global matrix via Ch_GetRootGlobalMatrix.
+overlays/group11/09053/ovl_09053_f3_01b01d68.c	func_01B01D68	effect_target_get_bone_mtx	Fetches target's bone matrix via Ch_ElemGetMatrix.
+overlays/group11/09053/ovl_09053_f3_01b01da8.c	func_01B01DA8	effect_target_get_bone_mtx_unscaled	Fetches target bone matrix and divides basis rows 0..2 by dataScale/1000.0f.
+overlays/group11/09053/ovl_09053_01b01e30.c	func_01B01E30	effect_targets_get_center_pos	Computes arithmetic mean position of all targets 0..count-1 with out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b01f18.c	func_01B01F18	effect_targets_get_focus_pos	Returns targets center pos on normal scenes, or anchor-4 position of boss model 4228/target 0 on special battle scenes.
+overlays/group11/09053/ovl_09053_01b02028.c	func_01B02028	effect_get_enemies_center_pos	Averages positions of all cursor-selectable monsters from MsGetBattleList(0x13) via VU0.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02128	effect_target_is_flying	Returns 1 if target model id is in flying table D_01B00578 or MsGetChrFly(chr) is non-zero.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02198	effect_target_can_move	Returns MsCheckChrDisableMove(chr) == 0 for target at idx.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B021C0	effect_target_can_jump	Returns MsCheckChrDisableJump(chr) == 0 for target at idx.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B021E8	effect_target_is_party	Returns MsGetRamChrMonster(chr) == 0 (true for party/allies, false for monsters).
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02210	effect_target_set_motion_speed	Sets target motion speed via MsEffectSetSpeed in battle or Ch_SetMotionSpeed otherwise.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02298	effect_target_get_normal_motion_speed	Returns MsGetChrMotionSpeedNormal for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b022c0.c	func_01B022C0	effect_target_cloth_reset	Resets cloth simulation on target character handle via Ch_ClothReset2.
+overlays/group11/09053/ovl_09053_f3_01b022e0.c	func_01B022E0	effect_target_set_gravity	Sets gravity flag for target character via MsSetChrGravity.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02310	effect_target_set_move_flag	Sets move flag for target character via MsSetChrMoveFlag.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02340	effect_target_bindeff_on	Enables bound effect on target handle via op_et_bindeff.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02360	effect_target_bindeff_off	Signals bound effect off on target handle via op_et_bindeff_off_signal.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02380	effect_target_bindeff_draw_on	Enables bound effect drawing on target handle via op_et_bindeff_draw_on.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023A0	effect_target_bindeff_draw_off	Disables bound effect drawing on target handle via op_et_bindeff_draw_off.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023C0	effect_target_draw_flags_save	Saves target character draw flags via op_et_draw_flags_save.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023E0	effect_target_draw_flags_restore	Restores target character draw flags via op_et_draw_flags_restore.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02400	effect_target_get_effect_level	Returns Ch_EffectGetEffectLevel for target handle at idx.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02428	effect_target_set_effect_level	Sets target character effect level via Ch_EffectSetEffectLevel.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02458	effect_target_get_motion_level	Returns MsGetChrMotionLevel for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02480	effect_target_set_motion_level	Sets target character motion level via MsSetChrMotionLevel.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B024B0	effect_target_set_visible	Sets target visibility via MsSetChrVisible in battle or Ch_SetHideEffect(idx, !visible) otherwise.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02520	effect_target_set_hide_effect	Sets hide-effect flag on target handle via Ch_SetHideEffect.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02550	effect_target_set_visible_appear	Sets target appear visibility via MsSetChrVisibleAppear.
+overlays/group11/09053/ovl_09053_f3_01b02580.c	func_01B02580	effect_targets_apply_int	Loops over all targets 0..count-1 invoking a per-target (idx, int) helper (effect_target_set_visible in 223 containers, effect_target_set_weight in 9435/9492).
+overlays/group11/09053/ovl_09053_f3_01b02968.c	func_01B02968	effect_target_set_shade_color	Sets target character shade RGB color via Ch_SetShadeCol.
+overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B029C8	effect_target_set_transparent	Sets target transparency via MsSetChrTransparent in battle or Ch_SetTransparent otherwise.
+overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B02A58	effect_target_set_org_mtx	Copies root global matrix (or refreshes battle pos when m==0) and binds Ch_SetOrgMatrix(h, m).
+overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B02AF8	effect_caster_face_target	Rotates effect owner character toward target chr via MsSetChrDirTarget(owner, 2, 0, target, a1, a2).
+overlays/group11/09053/ovl_09053_f3_01b02b78.c	func_01B02B78	effect_target_set_damage_motion	Triggers damage reaction motion on target character via MsDamageSetMotion(chr, a1, 1).
+overlays/group11/09053/ovl_09053_f3_01b02ba8.c	func_01B02BA8	effect_get_map_center	Copies battle map center via MsGetMapCenter(out) and sets out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b02fa8.c	func_01B02FA8	effect_target_set_org_mtx_scale	Sets target's origin matrix scale via Ch_SetOrgMatrixScale(handle, f).
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B025F0	effect_set_other_allies_visible	Sets visibility of caster's allies (slot 1 for party caster, or all active monsters except caster).
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B026A8	effect_set_opponents_visible	Sets visibility of the opposing battle side (active monsters if caster is party, else active party).
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02738	effect_hide_opponents_if_allowed	Hides the opposing battle side unless the current battle scene is in the D_01B00598 exclusion table.
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02798	effect_set_party_visible	Sets visibility of all active party members returned by MsGetBattleList(9).
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02810	effect_target_set_model_hide	Sets target model part hide flag via Ch_ModelSetHide(handle, a1, a2).
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02850	effect_target_set_shadow	Enables or disables target character shadow via MsSetChrShadow.
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02880	effect_target_set_draw_en_effect	Calls Ch_DrawEnEffect(h, a1) and saves or restores draw flags via op_et_draw_flags_save/restore.
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B028D8	effect_target_set_calc_norm	Sets target normal calculation flag via Ch_SetCalcNorm(handle, a1).
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02908	effect_target_play_foot_se	Plays target footstep sound effect via MsChrSEfoot.
+overlays/group11/09053/ovl_09053_f3_01b025f0.c	func_01B02938	effect_target_set_weight	Sets target battle weight via MsSetBtlChrWeight.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02D80	effect_chr_load_start	Starts async character model and system MGRP load via Ch_DataRead and ChN_ReadSystemMGRPstart.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02DB0	effect_chr_load_poll	Polls Ch_DataReadSync and ChN_ReadSystemMGRPsync, returning 1 when both finish.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02DF0	effect_chr_alloc_with_mgrp	Allocates a Chr via Ch_Allocate and loads its system MGRP via ChN_ReadSystemMGRP.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02E30	effect_chr_dispose_with_mgrp	Disposes a character's system MGRP and model data via ChN_DisposeSystemMGRP and ChN_DataDispose.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02E60	effect_tex_clut_cue_range	Cues OEF2 texture/CLUT entries [a1..a2] on channel 1 via op_oef2_tex_clut_cue_multi.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02E70	effect_tex_clut_cue_poll	Checks op_oef2_tex_clut_cue_check(1), triggers op_oef2_tex_clut_cue_trans(1) returning 0 while pending, or 1 when ready.
+overlays/group11/09053/ovl_09053_f3_01b02d80.c	func_01B02EB0	effect_pause_special_camera	Pauses the battle special camera via MsBattleSpecialCameraPause(1).
+overlays/group11/09053/ovl_09053_motinit.c	func_01B05490	shape_draw_work_reset	Zeroes D_01B007A0 ShapeDrawWork and sets draw.flags |= 0x80.
+overlays/group11/09053/ovl_09053_motinit.c	func_01B054D0	shape_player_init	Initializes ShapePlayer head with data, playing=1, frame=-1, timer=0x200.
+overlays/group11/09053/ovl_09053_motdraw.c	func_01B054F0	shape_draw_object_list	Draws count keyframed EffectMotObj shape primitives under parent matrix mtx using ShapePlayerTick and op_shape_draw.
+overlays/group11/09053/ovl_09053_01b009b8.c	func_01B009B8	effect_task_terminate_after_delay	Decrements task timer until zero and then calls MsEffectTerminate(D_01B05B50).
+overlays/group11/09147/ovl_09147_0998.c	ovl_09147_0998	effect_teardown_screen_state	Restores screen color, disables map color modulation, clears blur/offset, and calls scene cleanup fn_ovl_0af0.
+overlays/group11/09147/ovl_09147_0a78.c	ovl_09147_0a78	effect_run_camera_tasks	Resets screen offset accumulators, runs task group 1, and applies MsScreenOffset(g_ovl_f1, g_ovl_f2).
+overlays/group11/09147/ovl_09147_0ac8.c	ovl_09147_0ac8	effect_run_update_tasks	Runs effect task group 0 followed by task group 2 and returns 0.
+overlays/group11/09062/ovl_09062_06f8.c	ovl_09062_06f8	effect_wait_ready_and_start	Waits for cue idle, signals MsEffectReady once, waits for MsEffectMotionLevel>0, calls init, and installs end/tick callbacks.
+overlays/group11/09193/ovl_09193_4730.c	ovl_09193_4730	float_table_sample_smooth	Samples a strided float table at fractional index t with smooth neighbor blending (non-wrapping sibling of angle_table_sample_smooth).
+overlays/group11/09193/ovl_09193_4a28.c	ovl_09193_4a28	vec3_distance	Computes 3D Euclidean distance between two aligned vectors via VU0 pointDistance(a, b, 1).
+overlays/group11/09193/ovl_09193_4a68.c	ovl_09193_4a68	vec3_distance_xz	Computes planar XZ distance between two aligned vectors via VU0 pointDistance(a, b, 0).
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00878	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B009A0	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B009F8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00AA8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00BB0	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00C18	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00DB0	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00E50	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00E90	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00ED0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00F90	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01008	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B010B0	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01118	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01238	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B012B8	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01380	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B006F8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00820	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00878	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00928	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00A30	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00A98	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00C30	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00CD0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00D10	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00D50	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00E10	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00E88	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00F30	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00F98	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B010B8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B01138	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B01200	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B006F8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00820	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00878	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00928	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00A30	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00A98	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00C30	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00CD0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00D10	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00D50	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00E10	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00E88	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00F30	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00F98	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B010B8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B01138	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B01200	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00918	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00A48	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00AF8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00C00	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00C68	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00E00	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00EA0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00EE0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00F20	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00FE0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01058	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01100	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01168	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01288	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01308	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B013D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00918	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00A48	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00AF8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00C00	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00C68	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00E00	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00EA0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00EE0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00F20	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00FE0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01058	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01100	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01168	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01288	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01308	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B013D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00960	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B009B8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00A68	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00B70	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00BD8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00D70	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00E10	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00E50	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00E90	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00F50	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00FC8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B01070	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B010D8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B011F8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B01278	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B01340	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00A58	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00B80	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00BD8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00C88	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00D90	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00DF8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00F90	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01030	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01070	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B010B0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01170	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B011E8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01290	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B012F8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01418	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00B48	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00C70	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00CC8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00D78	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00E80	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00EE8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01080	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01120	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01160	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B011A0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01260	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B012D8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01380	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B013E8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01508	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B009B8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00AE0	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00B38	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00BE8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00CF0	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00D58	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00EF0	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00F90	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00FD0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01010	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B010D0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01148	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B011F0	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01258	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01378	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B009B8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00AE0	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00B38	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00BE8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00CF0	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00D58	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00EF0	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00F90	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00FD0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01010	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B010D0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01148	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B011F0	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01258	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01378	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00B48	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00C70	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00CC8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00D78	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00E80	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00EE8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01080	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01120	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01160	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B011A0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01260	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B012D8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01380	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B013E8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01508	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00A58	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00B80	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00BD8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00C88	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00D90	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00DF8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00F90	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01030	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01070	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B010B0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01170	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B011E8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01290	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B012F8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01418	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00828	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00950	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B009A8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00A58	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00B60	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00BC8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00D60	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00E00	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00E40	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00E80	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00F40	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00FB8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B01060	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B010C8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B011E8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09198/ovl_09198_next500_loader.c	func_01B01498	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09214/ovl_09214_next500_loader.c	func_01B01588	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09327/ovl_09327_more500_loader.c	func_01B013F8	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09466/ovl_09466_more500_loader.c	func_01B013F8	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09651/ovl_09651_more500_loader.c	func_01B01588	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09750/ovl_09750_more500_loader.c	func_01B01268	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09652/ovl_09652_1498.c	func_01B01498	opus_ovl_boot_with_bank_late	Like opus_ovl_boot_with_bank but fetches op_oef2_a_get(h, 1, 0) before calling op_oef2_set(h, bank).
+overlays/group11/09198/ovl_09198_next500_runtime1.c	func_01B01570	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09214/ovl_09214_next500_runtime1.c	func_01B01660	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09327/ovl_09327_more500_runtime1.c	func_01B014D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09466/ovl_09466_more500_runtime1.c	func_01B014D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09651/ovl_09651_more500_runtime1.c	func_01B01660	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09652/ovl_09652_more500_runtime1.c	func_01B01578	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09750/ovl_09750_more500_runtime1.c	func_01B01340	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09192/ovl_09192_1470.c	ovl_09192_1470	opus_ovl_shutdown_restore_chr_dir	Restores the effect caster battle facing via MsGetEff2Chr/MsGetChrBtlDir/MsSetChrDirF before performing opus_ovl_shutdown.
+overlays/group11/09754/ovl_09754_0848.c	ovl_09754_0848	opus_ovl_init_no_vram_clear	Same overlay/slot/HeapMgr initialization as opus_ovl_init except it omits op_vram_clear(0x3400, 0x800).
+overlays/group11/09044/ovl_09044_init_a.c	func_01B00438	opus_ovl_init_debug_direct	Same overlay/slot/HeapMgr initialization as opus_ovl_init except debug test data reload triggers whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
+overlays/group11/09044/ovl_09044_init_a.c	func_01B00550	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09044/ovl_09044_05a8.c	func_01B005A8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09044/ovl_09044_init_b.c	func_01B00658	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09044/ovl_09044_0760.c	func_01B00760	opus_ovl_run_post_unchecked	Same as opus_ovl_run_post (runs opu_main_host(1, 2) with packet cursor sync) without the o != 0 null check.
+overlays/group11/09044/ovl_09044_0760.c	func_01B007C0	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09044/ovl_09044_0760.c	func_01B00958	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09044/ovl_09044_init_c.c	func_01B009F8	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09044/ovl_09044_init_c.c	func_01B00A38	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09044/ovl_09044_0a78.c	func_01B00A78	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09044/ovl_09044_0a78.c	func_01B00B38	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09044/ovl_09044_init_d.c	func_01B00BB0	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09044/ovl_09044_0c58.c	func_01B00C58	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09044/ovl_09044_0c58.c	func_01B00CC0	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09044/ovl_09044_init_e.c	func_01B00DE0	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09044/ovl_09044_0e60.c	func_01B00E60	opus_ovl_boot_debug_direct	Like opus_ovl_boot but selects hw->wA8 whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
+overlays/group11/09044/ovl_09044_0e60.c	func_01B00F18	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09335/ovl_09335_0988.c	func_01B00988	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09335/ovl_09335_0b40.c	func_01B00B40	opus_ovl_run_post_unchecked	Same as opus_ovl_run_post (runs opu_main_host(1, 2) with packet cursor sync) without the o != 0 null check.
+overlays/group11/09335/ovl_09335_0b40.c	func_01B00BA0	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09335/ovl_09335_0b40.c	func_01B00D38	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09335/ovl_09335_0e58.c	func_01B00E58	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09335/ovl_09335_0e58.c	func_01B00F18	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09335/ovl_09335_1240.c	func_01B01240	opus_ovl_boot_debug_direct	Like opus_ovl_boot but selects hw->wA8 whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
+overlays/group11/09335/ovl_09335_1240.c	func_01B012F8	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09044/ovl_09044_0fb8.c	func_01B00FB8	opus_draw_spline_shapes	Samples points along a spline via op_spline_xyz and draws shapes via op_shape_draw until transformed Y exceeds node->f94, storing the final point into node2.
+overlays/group11/09044/ovl_09044_shard_cmd.c	func_01B01358	opus_cmd_shards	Opus script opcode allocating P4Shards from an OEF2 model, calling opus_shards_init, setting state 0x82, and enabling draw slot.
+overlays/group11/09044/ovl_09044_1a60.c	func_01B01A60	opus_shards_init	Splits source model triangles into centered P4Shard records with random linear/angular velocities (shared via func_01B01A60_09044.inc.c).
+overlays/group11/09065/ovl_09065_shard_init.c	func_01B01EB8	opus_shards_init	Splits source model triangles into centered P4Shard records with random linear/angular velocities (shared via func_01B01A60_09044.inc.c).
+overlays/group11/09044/ovl_09044_draw_shards.c	func_01B01428	opus_shards_draw	Advances P4Shards and emits one depth-sorted textured GS triangle DMA packet per live shard into g_OpModelOrderingTable (draw_shards.inc.c).
+overlays/group11/09065/ovl_09065_draw_shards.c	func_01B01890	opus_shards_draw	Advances P4Shards and emits one depth-sorted textured GS triangle DMA packet per live shard into g_OpModelOrderingTable (draw_shards.inc.c).
+overlays/group11/09065/ovl_09065_2388.c	func_01B02388	opus_cmd_bound_part	Opus script opcode querying/drawing bound PartPointers data (sub-particle draw, transformed SHARD_POSITION, unpacked SHARD_PACKED_COMPONENTS, SHARD_SCALE).
+overlays/group11/09065/ovl_09065_25e0.c	func_01B025E0	opus_cmd_screen_edge	Opus script opcode allocating 0x27E20 screen-edge warp work and dispatching opus_screen_edge_init (0x0000) / opus_screen_edge_draw (0x1000).
+overlays/group11/09044/ovl_09044_edge26f8.c	func_01B026F8	opus_screen_edge_init	Initializes 0x740 perimeter quads around the 512x416 screen border with center-to-edge UVs and step rates.
+overlays/group11/09044/ovl_09044_01b02978.c	func_01B02978	opus_screen_edge_draw	Advances t0/t1 and submits 0x740 textured screen-perimeter quads via GIF DMA.
+overlays/group11/09065/ovl_09065_texmap.c	func_01B026A8	opus_cmd_map_tex	Opus script opcode baking/drawing map-rect OMD textures (yiDObjToOMD, op_md_draw_map_test, yiRectToOMD + yiRectToOMD_maketex + op_gs_store, op_gs_loadImage).
+overlays/group11/09044/ovl_09044_2280.c	func_01B02280	opus_cmd_map_tex_hooked	Same map-rect OMD texture opcode as opus_cmd_map_tex, except case 0x3000 brackets op_gs_loadImage with func_002B37A0/func_002B37A8.
+overlays/group11/09044/ovl_09044_ops3950.c	func_01B03950	opus_cmd_ring_wave	Opus script opcode drawing a ring wave mesh with g_OpViewScreenMatrix (0x1000) and branching on MsGetAnimaChainOff (0x2000).
+overlays/group11/09335/ovl_09335_38b0.c	func_01B038B0	opus_cmd_ring_wave_custom_proj	Opus script opcode drawing a ring wave mesh using a per-sub sceVu0ViewScreenMatrix projection (no MsGetAnimaChainOff branch).
+overlays/group11/09065/ovl_09065_3e90.c	func_01B03E90	opus_ring_wave_draw	Builds the 32x32 disc OMD mesh via opus_ring_mesh_build* and submits it with opps_md_init_notc and op1_md_draw.
+overlays/group11/09044/ovl_09044_ringmesh.c	func_01B03C28	opus_ring_mesh_build_twist	Builds a 32x32 radial disc OMD mesh with UV twist scaling (RING_MESH_TWIST in ring_mesh.inc.c).
+overlays/group11/09335/ovl_09335_ringmesh.c	func_01B03BC0	opus_ring_mesh_build	Builds a 32x32 radial disc OMD mesh without UV twist scaling (ring_mesh.inc.c).
+overlays/group11/09044/ovl_09044_ops5810.c	func_01B05810	opus_cmd_screen_dome	Opus script opcode clearing draw flags (0x0000) or invoking opus_screen_dome_draw (0x1000).
+overlays/group11/09044/ovl_09044_dome5870.c	func_01B05870	opus_screen_dome_draw	Builds a 32x16 radially warped screen-space quad dome mesh and renders it via op1_md_draw.
+overlays/group11/09065/ovl_09065_sprites_cmd.c	func_01B09F78	opus_cmd_scanline_sprites	Opus script opcode dispatching split-half (0x1000) or wave-offset (0x2000) 416-scanline distortion sprite draws.
+overlays/group11/09065/ovl_09065_a008.c	func_01B0A008	opus_scanline_sprites_draw_split	Draws 26x16 split left/right scanline sprite strips with random horizontal UV offsets via GIF DMA.
+overlays/group11/09065/ovl_09065_sprites_wave.c	func_01B0A2E8	opus_scanline_sprites_draw_wave	Draws 26x16 full-width scanline sprite strips with amplitude-scaled random horizontal UV offsets via GIF DMA.
+overlays/group11/09044/ovl_09044_f2_6808.c	func_01B06808	opus_cmd_tri_dissolve	Opus script opcode managing dissolve spark ring (0x0000-0x2000) and per-triangle Y-plane fade pool collection/update/draw (0x4000-0x6000).
+overlays/group11/09065/ovl_09065_7030.c	func_01B07030	opus_dissolve_sparks_init	Initializes a ring buffer of 32-byte dissolve spark particles with frame=32 and randomized blue channel.
+overlays/group11/09065/ovl_09065_7030.c	func_01B070C8	opus_dissolve_sparks_emit	Emits one spark particle into the ring buffer at pos*16 with velocity *vel and frame=0.
+overlays/group11/09044/ovl_09044_draw_ring.c	func_01B06D28	opus_dissolve_sparks_draw	Advances spark positions/frames (32-frame triangle fade) and submits 16-spark GIF DMA batches via VU0 projection.
+overlays/group11/09044/ovl_09044_pool6fd0.c	func_01B06FD0	opus_tri_fade_pool_size	Computes 16-byte aligned byte size of a P3FadePool (header + n entries + per-triangle s16 map).
+overlays/group11/09044/ovl_09044_pool6fd0.c	func_01B07018	opus_tri_fade_pool_init	Initializes P3FadePool entries and triangle map to -1 and computes model bounds via op_md_list_bounds.
+overlays/group11/09044/ovl_09044_7110.c	func_01B07110	opus_tri_fade_pool_collect	Transforms mesh vertices in VU0, claims triangles whose centroid Y <= threshold into P3FadePool, and spawns 8 sparks per claimed triangle.
+overlays/group11/09044/ovl_09044_pool7490.c	func_01B07490	opus_tri_fade_pool_update	Ages active P3FadePool triangles over 32 frames of linear alpha decay, then marks each finished triangle dissolved (-2).
+overlays/group11/09044/ovl_09044_p1_cmd.c	func_01B07F28	opus_cmd_arcs_and_shatter	Opus script opcode managing arc ring (0x0000-0x2000), 6-way character model subdivision/draw (0x4000-0x5000), orbit particles (0x6000-0x7000), and Sg_FadeOutW (0x8000).
+overlays/group11/09335/ovl_09335_7d70.c	func_01B07D70	opus_cmd_arcs	Opus script opcode managing only the arc ring cases (0x0000 alloc, 0x1000 draw, 0x2000 emit) without model shatter or orbit particles.
+overlays/group11/09044/ovl_09044_p1_ring.c	func_01B08330	opus_arc_emit	Appends one arc entry (position, scale, sweep, lifetime, color, fade_in=8) into a P1Ring ring buffer.
+overlays/group11/09044/ovl_09044_draw_arcs.c	func_01B08430	opus_arcs_draw	Renders active arcs as line-strip/point GIF DMA packets via VU0 (draw_arcs.inc.c without ARC_MARKERS).
+overlays/group11/09335/ovl_09335_draw_arcs.c	func_01B07FE0	opus_arcs_draw_hooked	Renders active arcs via draw_arcs.inc.c with ARC_MARKERS timing hooks (func_002B37A0/A8/B0) enabled.
+overlays/group11/09044/ovl_09044_p1_size.c	func_01B08988	opus_subdiv_mesh_size	Computes buffer byte size for 6-way subdivided model triangles (sum of h->count * 768 + 64).
+overlays/group11/09044/ovl_09044_8a10.c	func_01B08A10	opus_subdiv_mesh_build	Transforms every model triangle in VU0, splits each into 6 sub-triangles (centroid + 3 edge midpoints, 768B/tri), and computes model bounds.
+overlays/group11/09044/ovl_09044_8e08.c	func_01B08E08	opus_subdiv_mesh_draw	Computes per-vertex radial YZ distance alpha across subdivided triangles (flagging edge-band tris b09=1) and draws via double-buffered GIF DMA.
+overlays/group11/09044/ovl_09044_p1_init.c	func_01B09498	opus_orbit_particles_init	Initializes a P1SlotList ring buffer of n orbiting particle slots with active=0.
+overlays/group11/09044/ovl_09044_94d8.c	func_01B094D8	opus_orbit_particles_draw	Spawns orbiting point particles from b09!=0 edge-band triangles, advances angle/radius/alpha, and submits GIF DMA batches.
+overlays/group11/09044/ovl_09044_p1_bbox.c	func_01B02F68	opus_md_list_bounds	Overlay copy of resident op_md_list_bounds: transforms every vertex of an MdcHdr in VU0 and computes [min, max] AABB.
+overlays/group11/09044/ovl_09044_vertex_fade.c	func_01B02E48	opus_md_vertex_y_fade	Transforms OMD vertices in VU0 and computes per-vertex planar Y-fade weights (weight, weight * 256.0f).
+overlays/group11/09044/ovl_09044_2c28.c	func_01B02C28	opus_cmd_md_y_fade	Opus script opcode computing model AABB (0x0000) and rendering model parts with planar Y-fade (0x1000).
+overlays/group11/09044/ovl_09044_4478.c	func_01B04478	opus_cmd_md_ref	Opus script opcode rendering model parts with reflection-mapped UVs (0x1000 via opus_md_draw_ref_fog, 0x2000 via op1_mdc_ref_nolight).
+overlays/group11/09044/ovl_09044_5c48.c	func_01B05C48	opus_cmd_md_band_spawn	Opus script opcode rendering model parts with band-highlight fog shader (0x1000) and spawning a sub-object at the selected hit vertex (0x2000).
+overlays/group11/09335/ovl_09335_5b40.c	func_01B05B40	opus_cmd_md_band_spawn_nofog	Same band-highlight vertex-spawn opcode as opus_cmd_md_band_spawn, but invokes the 4-argument no-fog shader without extra matrix m3/m4.
+overlays/group11/09044/ovl_09044_p1_3078.c	func_01B03078	opus_md_draw_y_fade	Renders an OMD part with planar Y-fade weights and 4-point lights + fog (p1_md_3078.inc.c, VTX_SHIFT=5, UNPACK_PRIM_COLOR).
+overlays/group11/09335/ovl_09335_p1_2fe0.c	func_01B02FE0	opus_md_draw_y_fade_vtx16	Renders an OMD part with planar Y-fade weights using 16-byte vertex stride without primitive color unpack (p1_md_3078.inc.c, VTX_SHIFT=4).
+overlays/group11/09044/ovl_09044_p1_4818.c	func_01B04818	opus_md_draw_ref_fog	Renders an OMD part with reflection UVs (op_md_ref_uv_make) and 4-point lights + fog (p1_md_4818.inc.c, VTX_SHIFT=5, INIT_BUFS).
+overlays/group11/09335/ovl_09335_p1_4750.c	func_01B04750	opus_md_draw_ref_fog_vtx16	Renders an OMD part with reflection UVs and fog using 16-byte vertex stride (p1_md_4818.inc.c, VTX_SHIFT=4).
+overlays/group11/09044/ovl_09044_p1_4fd0.c	func_01B04FD0	opus_md_draw_ref_nofog	Renders an OMD part with reflection UVs without fog (p1_md_4fd0.inc.c, VTX_SHIFT=5, UNPACK_PRIM_COLOR).
+overlays/group11/09335/ovl_09335_p1_4ee0.c	func_01B04EE0	opus_md_draw_ref_nofog_vtx16	Renders an OMD part with reflection UVs without fog using 16-byte vertex stride (p1_md_4fd0.inc.c, VTX_SHIFT=4).
+overlays/group11/09044/ovl_09044_p1_5f98.c	func_01B05F98	opus_md_draw_band_fog	Renders an OMD part with 4-light shading and band-highlight fog, returning a hit vertex index (p1_md_5f98.inc.c, VTX_SHIFT=5, HAS_FOG).
+overlays/group11/09335/ovl_09335_p1_5e50.c	func_01B05E50	opus_md_draw_band_nofog	Renders an OMD part with 4-light shading and band highlight without fog (p1_md_5f98.inc.c, VTX_SHIFT=4, range44).
+overlays/group11/09044/ovl_09044_p1_7518.c	func_01B07518	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
+overlays/group11/09065/ovl_09065_p1_7938.c	func_01B07938	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
+overlays/group11/09335/ovl_09335_p1_73a8.c	func_01B073A8	opus_md_draw_tri_dissolve_nofog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha without fog (p1_md_7938.inc.c, VTX_SHIFT=4).

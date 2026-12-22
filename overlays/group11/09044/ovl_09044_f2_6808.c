@@ -76,16 +76,16 @@ void opps_mdc_point4_init(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, s1
 void op_mul_m(void *dst, void *a, void *b);
 void op_xyz_scale(void *dst, void *src, float scale);
 
-void func_01B06C10(void *work, int n);
-void func_01B06CA8(void *work, float *rot, F2Th *th);
-void func_01B06D28(void *work, F2Th *th);
-int func_01B06FD0(void *a, int n);
-void func_01B07018(void *work, void *a, void *m80, int n);
-void func_01B07110(void *a, F2Work5 *work, void *other_work, void *m80, void *ptr, float f);
-void func_01B07490(F2Work5 *work);
+void opus_dissolve_sparks_init(void *work, int n);
+void opus_dissolve_sparks_emit(void *work, float *rot, F2Th *th);
+void opus_dissolve_sparks_draw(void *work, F2Th *th);
+int opus_tri_fade_pool_size(void *a, int n);
+void opus_tri_fade_pool_init(void *work, void *a, void *m80, int n);
+void opus_tri_fade_pool_collect(void *a, F2Work5 *work, void *other_work, void *m80, void *ptr, float f);
+void opus_tri_fade_pool_update(F2Work5 *work);
 int func_01B07518(void *p00, F2DrawCtx *ctx, F2Sub *sub, F2Sub *other, void *work, int flag);
 
-s16 *func_01B06808(F2Th *th, s16 *pc)
+s16 *opus_cmd_tri_dissolve(F2Th *th, s16 *pc)
 {
     float m00[4][4];
     float m40[4][4];
@@ -115,28 +115,28 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
     case 0x0000:
         n = pc[1];
         pc += 2;
-        func_01B06C10(sub->work = op_malloc(th->heap, n * 32 + 16), n);
+        opus_dissolve_sparks_init(sub->work = op_malloc(th->heap, n * 32 + 16), n);
         break;
     case 0x1000:
         op_xyz_scale(th, sub->pos, 1.0f / 256);
         pc += 1;
-        func_01B06CA8(sub->work, sub->rot, th);
+        opus_dissolve_sparks_emit(sub->work, sub->rot, th);
         break;
     case 0x2000:
         a = opus_local_get(th, sub);
         pc += 1;
         op_mul_m(th, th->m2C0, a);
-        func_01B06D28(sub->work, th);
+        opus_dissolve_sparks_draw(sub->work, th);
         break;
     case 0x4000:
         m80_p = th->m80;
         a = op_oef2_a_get(res, 4, pc[1]);
         n = pc[2];
-        work = sub->work = op_malloc(th->heap, func_01B06FD0(a, n));
+        work = sub->work = op_malloc(th->heap, opus_tri_fade_pool_size(a, n));
         MMI_SQ_ZERO(0, th);
         pc += 3;
         opus_rt_m_chara(m80_p, sub->chr, 256.0f, th, sub->rot, th->b21E);
-        func_01B07018(work, a, m80_p, n);
+        opus_tri_fade_pool_init(work, a, m80_p, n);
         break;
     case 0x5000:
         work = sub->work;
@@ -149,8 +149,8 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         f = work->f24 - (work->f24 - work->f14) * other->f44 * (1.0f / 256);
         a = op_oef2_a_get(res, 4, pc[2]);
         pc += 4;
-        func_01B07110(a, work, other_work, m80_p, (void *)0x01F80000, f);
-        func_01B07490(work);
+        opus_tri_fade_pool_collect(a, work, other_work, m80_p, (void *)0x01F80000, f);
+        opus_tri_fade_pool_update(work);
         break;
     case 0x6000:
         m80_p = th->m80;

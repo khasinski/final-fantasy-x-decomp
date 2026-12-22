@@ -28,7 +28,7 @@ typedef struct F4aOut {
 
 void op_md_list_bounds(void *a0, void *a1, void *a2, void *a3);
 
-void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
+void opus_subdiv_mesh_build(F4aOut *out, F4aList *list, void *mtx_arg)
 {
     u8 *dst;
     F4aEntry *ent;

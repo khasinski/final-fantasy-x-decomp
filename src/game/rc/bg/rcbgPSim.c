@@ -191,10 +191,10 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
     rcfxParticleResetForce(o->particles);
 }
 
-void rcbgPSimCreateFromOMD(R2ObjA8 *o, int n, float f) {
+void rcbgPSimCreateFromOMD(R2ObjA8 *o, sptr omd, float f) {
     S2Vt *t = rcbgModelNew();
 
-    rcbgModelCreateFromOMD(t, n);
+    rcbgModelCreateFromOMD(t, (void *)omd);
     rcbgModelSetScale(t, f);
     rcbgPSimCreate(o, t);
 }
@@ -212,16 +212,16 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
 {
     RcfxNail *nail;
     float center[4];
-    u32 pos;
+    uptr pos;
     int i;
     float inv;
     int kinv;
 
     nail = rcfxNailNew();
-    pos = (u32)arg0->particles->positions;
+    pos = (uptr)arg0->particles->positions;
     center[0] = center[1] = center[2] = center[3] = 0.0f;
     for (i = 0; i < count; i++) {
-        u32 p = (indices[i] << 4) + pos;
+        uptr p = (indices[i] << 4) + pos;
         VU0_ADD_XYZ_VF31_INPLACE(center, p);
     }
     inv = 1.0f / (float)count;
@@ -231,7 +231,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     {
         Vec4 *dst = nail->local;
         for (i = 0; i < count; i++) {
-            u32 p = (indices[i] << 4) + pos;
+            uptr p = (indices[i] << 4) + pos;
             float *c = center;
             VU0_SUB_XYZ_VF31_INPLACE(p, c);
             {

@@ -43,18 +43,18 @@ extern void D_01B00D40(P8Task *);
 extern void D_01B00D70(P8Task *);
 extern u8 D_01B071E0[];
 
-extern void func_01B03EB0(void *, void *, void *, s32);
-extern float func_01B01540(s32);
-extern void func_01B01668(s32, void *, s32);
-extern void func_01B04DC0(void *, void *, void *);
-extern void func_01B03F88(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B03710(void *, void *, void *);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern float effect_target_get_yaw(s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B00FD0(void *);
 extern void func_01B00F60(void *);
 extern void func_01B00DF0(void *);
-extern void func_01B03050(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B03C28(P8TaskFn);
-extern void func_01B03DF0(P8Task *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B059C0(void *, s32);
 
 s32 ovl_09329_0970(void)
@@ -77,9 +77,9 @@ s32 ovl_09329_0970(void)
     D_01B07398 = mem;
     ctx = &D_01B07358;
     ctx->cfg = P8ParticleConfig(res, 0);
-    func_01B03EB0(ctx, D_01B00040, D_01B07398, 0x40000);
+    particle_mgr_init(ctx, D_01B00040, D_01B07398, 0x40000);
 
-    f20 = func_01B01540(-1);
+    f20 = effect_target_get_yaw(-1);
     v10.x = 0.0f;
     v10.y = f20;
     v10.z = 0.0f;
@@ -88,12 +88,12 @@ s32 ovl_09329_0970(void)
     v20.y = 0.0f;
     v20.z = -13.0f;
     v20.w = 1.0f;
-    func_01B01668(-1, &v00, 0);
+    effect_target_get_pos(-1, &v00, 0);
     v00.y -= 40.0f;
-    func_01B04DC0(&v10, &v00, &v20);
+    vec3_add_rotated_offset(&v10, &v00, &v20);
 
     s4 = D_01B06E50;
-    func_01B03F88(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
+    particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
     MMI_COPY_VEC_A3(&s4->trans, &v00);
     {
         s32 r = func_002EFD78() % 5;
@@ -101,13 +101,13 @@ s32 ovl_09329_0970(void)
         s4->trans.v.y += D_01B004C8[r];
     }
     mem += 0x160000;
-    func_01B03710(mem, res, D_01B004E0);
+    effect_sound_seq_init(mem, res, D_01B004E0);
     s4->attachment = mem;
 
     {
         Work2A0_09329_0970 *s1 = D_01B06540;
         MMI_COPY_VEC_A3(&s1->pos, &s4->trans);
-        func_01B01668(0, &s1->pos260, 1);
+        effect_target_get_pos(0, &s1->pos260, 1);
         s4++;
         s1->w290 = 4;
         s1->cb284 = func_01B00F60;
@@ -117,7 +117,7 @@ s32 ovl_09329_0970(void)
         func_01B00FD0(s1);
         s1++;
         for (i = 0; i < 2; i++, s5 += 2, s1++) {
-            func_01B03F88(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
+            particle_mgr_start(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
             MMI_COPY_VEC_A3(&s4->trans, &v00);
             s4->rot.v.y = f20;
             s4->trans.v.y += D_01B004C8[func_002EFD78() % 5];
@@ -125,12 +125,12 @@ s32 ovl_09329_0970(void)
                 void *p = &s1->pos;
                 MMI_COPY_VEC_A3(p, &s4->trans);
             }
-            func_01B01668(0, &s1->pos260, 3);
+            effect_target_get_pos(0, &s1->pos260, 3);
             s4++;
             v20.x = op_random(15.0f);
             v20.y = 10.0f;
             v20.z = 5.0f - op_random_p(40.0f);
-            func_01B04DC0(&v10, &s1->pos260, &v20);
+            vec3_add_rotated_offset(&v10, &s1->pos260, &v20);
             {
                 void (*fn)(void *) = func_01B00DF0;
                 s1->w290 = s5;
@@ -142,13 +142,13 @@ s32 ovl_09329_0970(void)
         }
     }
 
-    func_01B03050(-1, &D_01B07330, D_01B004F8);
-    n = func_01B03C28(D_01B00D40);
+    effect_motion_seq_init(-1, &D_01B07330, D_01B004F8);
+    n = effect_task_alloc(D_01B00D40);
     n->group = 1;
-    func_01B03DF0(n);
+    effect_task_enqueue(n);
     func_01B059C0(D_01B071E0, 3);
-    n = func_01B03C28(D_01B00D70);
+    n = effect_task_alloc(D_01B00D70);
     n->group = 2;
-    func_01B03DF0(n);
+    effect_task_enqueue(n);
     return 0;
 }

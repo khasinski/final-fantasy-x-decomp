@@ -27,25 +27,25 @@ extern struct Oef2Hdr D_01B167A0;
 
 extern void func_01B06B60(float *out);
 extern AnimatedParticleSlot *func_01B0F728(void);
-extern void func_01B0CFB8(ShapePlayer *, ShapeAnimation *);
-extern void func_01B0B690(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
-extern void func_01B09210(s32 a0, s32 a1, s32 a2, void *a3);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
+extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
+extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, void *a3);
 extern void func_01B0F2A0(void *a0, s32 a1);
 extern void func_01B0F458(void *a0, s32 a1, s32 a2, float f12, float f13);
 
-extern void *func_01B08BB8(s32 a0);
+extern void *effect_target_get_handle(s32 a0);
 extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
 extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
 extern void Ch_TextureLoadClut(void *a0, s32 a1);
 extern void func_01B04F78(void);
-extern void func_01B0C5E8(float (*)[4], float *);
-extern void func_01B0A620(void *);
+extern void mtx_rot_zxy(float (*)[4], float *);
+extern void effect_get_light_color_mtx(void *);
 extern void func_01B05138(void *, void *, float (*)[4], float (*)[4], void *, s32);
 extern void func_01B05050(void);
 extern void func_01B04190(void);
 extern void func_01B04360(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
 extern void func_01B04270(void);
-extern void func_01B0A560(s32, float (*)[4]);
+extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
 
 static inline void wrap_angle(float *dst, float delta)
 {
@@ -76,7 +76,7 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
         if (p == 0) {
             break;
         }
-        func_01B0CFB8(&p->animation, op_oef2_a_get(&D_01B167A0, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&D_01B167A0, 9, 0));
         COPY_VEC(p->pos, base);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);
@@ -102,12 +102,12 @@ void ovl_09478_01b06d48(void)
     ParticlePoseView *s2 = &g->scene.particles.poses[5];
     ColorTrack *v0;
 
-    func_01B0B690(D_01B101A8, s2, 5, 0, 0, 0, 0.006f);
+    particle_mgr_start(D_01B101A8, s2, 5, 0, 0, 0, 0.006f);
     s2->rotation[1] = g->scene.heading;
-    func_01B09210(-1, 76, 0, s2->translation);
+    effect_target_get_bone_pos(-1, 76, 0, s2->translation);
 
     s2 = &g->scene.particles.poses[9];
-    func_01B0B690(D_01B101A8, s2, 9, 60, 0, 0, 0.03f);
+    particle_mgr_start(D_01B101A8, s2, 9, 60, 0, 0, 0.03f);
     COPY_VEC(s2->translation, g->scene.origin.f);
     s2->translation[1] -= 0.5f;
     s2->rotation[1] = g->scene.heading;
@@ -138,7 +138,7 @@ void ovl_09478_01b06e90(void)
     u8 st140[0x40];           /* sp+0x140 */
     float v180[4];            /* sp+0x180 */
     Scene9478 *g = D_01B102F0;
-    void *s8 = func_01B08BB8(0);
+    void *s8 = effect_target_get_handle(0);
     Res300 *res;
     u64 *tex;
 
@@ -163,7 +163,7 @@ void ovl_09478_01b06e90(void)
     v180[2] = -g->scene.offsetZ;
     v180[3] = 1.0f;
     sceVu0UnitMatrix(m00);
-    func_01B0C5E8(m00, g->scene.poses[1].rotation.f);
+    mtx_rot_zxy(m00, g->scene.poses[1].rotation.f);
     sceVu0ApplyMatrix(v180, m00, v180);
     {
         float half = 0.5f;
@@ -176,17 +176,17 @@ void ovl_09478_01b06e90(void)
     v180[2] = g->scene.offsetZ;
     v180[3] = 1.0f;
     sceVu0UnitMatrix(m00);
-    func_01B0C5E8(m00, g->scene.poses[1].rotation.f);
+    mtx_rot_zxy(m00, g->scene.poses[1].rotation.f);
     sceVu0ApplyMatrix(v180, m00, v180);
     sceVu0CopyMatrix(m00, g->scene.transforms[1].m);
     VU0_ADD_XYZ_INPLACE(m00[3], v180);
 
     res = D_01B10300;
-    func_01B0A620(st140);
+    effect_get_light_color_mtx(st140);
     {
         void *sub10 = res->sub10;
         sceVu0UnitMatrix(m100);
-        func_01B0C5E8(m100, g->scene.poses[0].rotation.f);
+        mtx_rot_zxy(m100, g->scene.poses[0].rotation.f);
 
         func_01B05138(s8, sub10, g->scene.transforms[1].m, m100, st140, 128);
         func_01B05138(s8, res->sub20, m00, m100, st140, 128);
@@ -203,7 +203,7 @@ void ovl_09478_01b06e90(void)
     m40[3][2] = -420.0f;
 
     sceVu0UnitMatrix(m80);
-    func_01B0C5E8(m80, g->scene.poses[1].rotation.f);
+    mtx_rot_zxy(m80, g->scene.poses[1].rotation.f);
     sceVu0UnitMatrix(mC0);
     sceVu0RotMatrixY(mC0, mC0, g->scene.angle);
 

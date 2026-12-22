@@ -2,6 +2,7 @@
 #define FFX_PARTICLE_SLOT_H
 
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/vec4.h"
 
 /* Copies of the three aligned vectors in the effect definition. */
@@ -54,8 +55,8 @@ typedef struct PppMngFull {
     float bounds[3];
     struct T6_PrDef *p2C;
     ScriptWork *list;
-    struct T6_PrOps **callbacks;
-    struct T6_PrDef **definitions;
+    DISC_WORD(struct T6_PrOps) *callbacks;
+    DISC_WORD(struct T6_PrDef) *definitions;
     struct T6_PrCls *classes;
     ParticlePose pose;
     u16 scale[4];              /* 4.12 fixed-point colour multipliers */
@@ -63,6 +64,7 @@ typedef struct PppMngFull {
     u8 pad7C[4];
 } Slot80;
 
+/* Header of a particle file. */
 typedef struct HeapCfg {
     u8 b0;
     u8 heapPages;
@@ -74,10 +76,10 @@ typedef struct HeapCfg {
     u16 animationCount;
     u16 groupCount;
     u8 padE[2];
-    struct PppPdt **parts;
-    struct T6_LtRes *res;
-    struct ShapeAnimation **tbl;
-    struct T6_LtGrp *grp;
+    DISC_WORD(DISC_WORD(struct PppPdt)) parts;
+    DISC_WORD(struct T6_LtRes) res;
+    DISC_WORD(DISC_WORD(struct ShapeAnimation)) tbl;
+    DISC_WORD(struct T6_LtGrp) grp;
 } HeapCfg;
 
 #endif

@@ -195,7 +195,7 @@ W11File *func_002ED670(const char *file, const char *mode)
 
 int func_002ED6A0(W11File *fp, const char *fmt, ...)
 {
-    void *ap;
+    va_list ap;
 
     R7_VA_START(ap, fmt, 6);
     return func_002F2250(fp, fmt, ap);

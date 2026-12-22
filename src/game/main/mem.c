@@ -8,7 +8,7 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/chr_gs_packet.h"
 
-char *Sg_GetFuncName(u32 a);
+char *Sg_GetFuncName(uptr a);
 
 void Sg_MemSetRtAddr(s32 a);
 
@@ -59,7 +59,7 @@ char *Sg_MemGetStr(void *p)
     }
     off = (v >> 11) & 0xFFE0;
     v = 0x05FB0000;
-    return (char *)(off | v);
+    return (char *)(uptr)(off | v);
 }
 
 extern char g_SgMemLineNumFmt[];
@@ -108,8 +108,8 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
             func_002F0008(buf, g_SgMemLineStrFmt, linebuf);
         }
         if ((hdr->info & 0x07FF0000) != 0) {
-            func_002EF0D0((void *)((((u32)hdr->info >> 11) & 0xFFE0) | (u32)table), 0, 0x20);
-            func_002F0C10((void *)((u32)table | (((MemBlk *)hdr)->name_idx << 5)), buf, 0x1F);
+            func_002EF0D0((void *)((((u32)hdr->info >> 11) & 0xFFE0) | (uptr)table), 0, 0x20);
+            func_002F0C10((void *)((uptr)table | (((MemBlk *)hdr)->name_idx << 5)), buf, 0x1F);
             table[((MemBlk *)hdr)->name_idx][0x1F] = 0;
             idx = ((u32)hdr->info >> 16) & 0x7FF;
         } else {
@@ -147,7 +147,7 @@ void Sg_MemSetCurrentAddr(void *a)
     MemBlk *hdr = (MemBlk *)a - 1;
 
     if (a != 0) {
-        __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+        MIPS_STORE_RA_T7(&ra_save);
         Sg_MemSetRtAddr(ra_save);
         hdr->pc = g_SgMemRtAddr;
     }
@@ -165,7 +165,7 @@ void Sg_MemSetFast(u8 v)
     g_SgMemFast = v;
 }
 
-void Sg_MemInit(int id, u32 start, u32 end)
+void Sg_MemInit(int id, uptr start, uptr end)
 {
     R0Heap *h = &g_SgMemHeaps[id];
     MemBlk *first;
@@ -226,7 +226,7 @@ int Sg_MemGetSize(u8 *p)
 
 void Sg_MemFill(R0Blk *b, u32 v)
 {
-    int n = ((u32)b->end - (u32)b - sizeof(R0Blk)) >> 4;
+    int n = ((uptr)b->end - (uptr)b - sizeof(R0Blk)) >> 4;
     u32 *q = (u32 *)(b + 1);
 
     while (n-- != 0) {
@@ -272,22 +272,22 @@ int Sg_MemCheckMCB(R0Blk *b)
     u32 flags = b->flags;
     R0Heap *h = &g_SgMemHeaps[(flags >> 27) & 3];
 
-    if ((s32)b < (s32)h->first) {
+    if ((sptr)b < (sptr)h->first) {
         return -1;
     }
-    if ((s32)h->last < (s32)b) {
+    if ((sptr)h->last < (sptr)b) {
         return -2;
     }
-    if ((s32)b->end < (s32)h->first && (flags & 0xF) != 0xF) {
+    if ((sptr)b->end < (sptr)h->first && (flags & 0xF) != 0xF) {
         return -3;
     }
-    if ((s32)h->last < (s32)b->end) {
+    if ((sptr)h->last < (sptr)b->end) {
         return -4;
     }
-    if ((s32)b->next < (s32)h->first && b->next != 0) {
+    if ((sptr)b->next < (sptr)h->first && b->next != 0) {
         return -5;
     }
-    if ((s32)h->last < (s32)b->next) {
+    if ((sptr)h->last < (sptr)b->next) {
         return -6;
     }
     return 0;
@@ -300,10 +300,10 @@ int Sg_MemCheckPtr(u8 *p)
     if (p == 0) {
         return 0;
     }
-    if ((s32)p < (s32)h->first) { /* DEBT(CAST): compared signed */
+    if ((sptr)p < (sptr)h->first) { /* DEBT(CAST): compared signed */
         return -10;
     }
-    if ((s32)h->last < (s32)p) {
+    if ((sptr)h->last < (sptr)p) {
         return -20;
     }
     return Sg_MemCheckMCB((R0Blk *)p - 1);
@@ -326,7 +326,7 @@ void Sg_MemErrMCB(R0Blk *blk, char *msg, int c) /* DEBT(TYPE): msg and c are pas
 
 u16 Sg_MemGetSum(R0Blk *b)
 {
-    int n = ((u32)b->end - (u32)b - sizeof(R0Blk)) >> 1;
+    int n = ((uptr)b->end - (uptr)b - sizeof(R0Blk)) >> 1;
     u16 *q = (u16 *)(b + 1);
     u16 sum = 0;
 
@@ -451,7 +451,7 @@ retry:
                 pad = 0;
                 free_sz = (u8 *)end - (u8 *)blk - 0x10;
                 if (align != 0) {
-                    u32 mis = ((u32)blk + 0x10) & align;
+                    u32 mis = ((uptr)blk + 0x10) & align;
                     if (mis != 0) {
                         mis--;
                         pad = align - mis;
@@ -571,7 +571,7 @@ alloc_found:
     }
 }
 
-s32 Sg_MemRealloc(s32 a, s32 b, s32 c, s32 d) {
+void *Sg_MemRealloc(s32 a, s32 b, void *c, s32 d) {
     R0Blk *end;
     u32 aligned_sz;
     u32 cur_sz;
@@ -579,7 +579,7 @@ s32 Sg_MemRealloc(s32 a, s32 b, s32 c, s32 d) {
     void *new_ptr;
 
     if (c == 0) {
-        return (s32)Sg_MemGet(0, a, 0xE, d, 0);
+        return Sg_MemGet(0, a, 0xE, d, 0);
     }
     hdr = (R0Blk *)c - 1;
     d += 0xF;
@@ -595,9 +595,9 @@ s32 Sg_MemRealloc(s32 a, s32 b, s32 c, s32 d) {
         return c;
     }
     new_ptr = Sg_MemGet(0, a, hdr->flags & 0xF, (s32)aligned_sz, 0);
-    func_002EEF1C(new_ptr, (void *)c, (s32)cur_sz);
-    Sg_MemFree((void *)c, hdr->flags & 0xF);
-    return (s32)new_ptr;
+    func_002EEF1C(new_ptr, c, (s32)cur_sz);
+    Sg_MemFree(c, hdr->flags & 0xF);
+    return new_ptr;
 }
 
 void Sg_MemSetSumCheck(u8 *p, int f)
@@ -623,7 +623,7 @@ void Sg_MemSetFree(R0Blk *arg0)
     b->sub_kind = 0;
     b->name_idx = 0;
     b->sum = 0;
-    if ((u32)b < (u32)h->free_min) {
+    if ((uptr)b < (uptr)h->free_min) {
         h->free_min = b;
     }
     h->b00 = 1;
@@ -691,7 +691,7 @@ void Sg_MemFree(void *a, s32 kind)
 void Sg_MemDumpFile(s32 *p, s32 a)
 {
     if (ffx_debugmode != 0) {
-        Sg_PcWrite(p, p[-4] - (s32)p, a);
+        Sg_PcWrite(p, (sptr)((R0Blk *)p - 1)->end - (sptr)p, a);
     }
 }
 
@@ -833,9 +833,9 @@ s32 Sg_MemMoveWork(void **ptr, s32 *moved_bytes)
     blk = (R0Blk *)orig - 1;
     {
         R0Blk *end = blk->end;
-        u32 sz = (u32)end - (u32)blk;
+        u32 sz = (uptr)end - (uptr)blk;
         data_sz = sz - 0x10;
-        while ((cur->flags & 0xF) != 0xF && (s32)cur < (s32)blk->next) {
+        while ((cur->flags & 0xF) != 0xF && (sptr)cur < (sptr)blk->next) {
             R0Blk *next = cur->end;
             if ((cur->flags & 0xF) == 0 && (u32)((u8 *)next - (u8 *)cur - 0x10) > data_sz) {
                 R0Blk *new_end;
@@ -981,7 +981,7 @@ s32 Sg_MemGetMaxFree(s32 mode)
 
     while (h != 0) {
         if ((h->flags & 0xF) == 0) {
-            u32 free = (u32)h->end - (u32)h - sizeof(*h);
+            u32 free = (uptr)h->end - (uptr)h - sizeof(*h);
 
             if (max < free) {
                 max = free;
@@ -1005,11 +1005,11 @@ void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
     void *p;
     u32 rem;
 
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     Sg_MemSetRtAddr(ra_save);
     heap1 = heap + 1;
     p = Sg_MemGet(0, 0, heap1, size, (char *)name);
-    rem = (u32)p & mask;
+    rem = (uptr)p & mask;
     if (rem != 0) {
         u32 pad = mask - rem - 0xF;
         void *tmp;
@@ -1033,7 +1033,7 @@ void *user_malloc(int size, int heap, const char *name, int line)
     s32 ra_save;
     void *p;
 
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(0, 0, heap + 1, size, buf);
@@ -1049,7 +1049,7 @@ void *user_mallocD(s32 size, s32 align, u8 *name, s32 line)
     if (!ffx_debugmode) {
         return 0;
     }
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     Sg_MemSetRtAddr(ra_save);
     p = Sg_MemGet(0, 1, align + 1, size, 0);
     Sg_MemSetStr(p, name, line);
@@ -1062,7 +1062,7 @@ void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
     s32 ra_save;
     void *p;
 
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(1, 0, heap + 1, size, buf);
@@ -1070,7 +1070,7 @@ void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
     return p;
 }
 
-s32 user_realloc(s32 a, s32 b, s32 c)
+void *user_realloc(void *a, s32 b, s32 c)
 {
     return Sg_MemRealloc(0, c, a, b);
 }

@@ -18,25 +18,25 @@ extern u8 D_01B00570[];
 extern const P8MotCmd D_01B00600[];
 extern const P8MotCmd D_01B00610[];
 extern P8Targets D_01B00658;
-extern void D_01B05000(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 
 int func_01B07940(EffectScript *);
-extern int func_01B03BC0(P8Motion *);
-void func_01B04760(P8Task *a0);
-int func_01B04B20(void *a0, void *a1);
-void func_01B02120(int a0, void *a1, int a2);
-float func_01B01FF8(int a0);
+extern int effect_motion_seq_update(P8Motion *);
+void effect_task_free(P8Task *a0);
+int particle_mgr_update(void *a0, void *a1);
+void effect_target_get_pos(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
 void func_01B00B08(void);
-void *func_01B01F68(int a0);
-void func_01B04A40(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void func_01B041C8(void *a0, void *a1, void *a2);
+void *effect_target_get_handle(int a0);
+void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void func_01B07A40(ColorTrack *a0, int a1);
-extern void func_01B03B08(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void func_01B07E90(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
-void func_01B043D0(void *a0, int a1, int a2);
-void func_01B03510(u8 *buf);
-int func_01B02A60(int a0);
-int func_01B01ED0(int a0);
+void effect_vibrate_stream_play(void *a0, int a1, int a2);
+void effect_targets_pick_weighted_hits(u8 *buf);
+int effect_target_is_flying(int a0);
+int effect_target_get_chr_id(int a0);
 void func_01B07BB0(TargetTrack *a0, int a1);
 
 void func_01B01848(void);
@@ -47,11 +47,11 @@ void func_01B016E8(P8Task *a0)
     int r = func_01B07940(&D_01B08120);
 
     if (Sg_GetPause() == 0) {
-        int r2 = func_01B03BC0(&D_01B08180);
+        int r2 = effect_motion_seq_update(&D_01B08180);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B01848();
-            func_01B04760(a0);
+            effect_task_free(a0);
         }
     }
 }
@@ -62,7 +62,7 @@ void func_01B01780(P8Task *task)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B04B20(&D_01B080D8, D_01B0811C);
+        r = particle_mgr_update(&D_01B080D8, D_01B0811C);
     } else {
         r = 0;
     }
@@ -75,8 +75,8 @@ void func_01B017F0(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    func_01B02120(-1, w->origin, 0);
-    w->yaw = func_01B01FF8(-1);
+    effect_target_get_pos(-1, w->origin, 0);
+    w->yaw = effect_target_get_yaw(-1);
     w->ready = 0;
     w->characterKey = -1;
     D_01B08194 = 1;
@@ -92,7 +92,7 @@ void func_01B01850(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    w->characterKey = op_et_weapon_afterimage(func_01B01F68(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B018A0(void)
@@ -102,7 +102,7 @@ void func_01B018A0(void)
     u8 *attachment;
     ColorTrack *color;
 
-    func_01B04A40(&D_01B080D8, p, 4, 8, 0, 0, 0.05f);
+    particle_mgr_start(&D_01B080D8, p, 4, 8, 0, 0, 0.05f);
     {
         float *dst = p->trans.f;
         float *src = w->origin;
@@ -113,7 +113,7 @@ void func_01B018A0(void)
     p->offset.v.x = -1.7f;
     p->offset.v.z = -10.0f;
     attachment = w->attachment;
-    func_01B041C8(attachment, D_01B0DF70, D_01B00540);
+    effect_sound_seq_init(attachment, D_01B0DF70, D_01B00540);
     p->attachment = attachment;
     color = &w->color;
     color->delay = 8;
@@ -129,10 +129,10 @@ void func_01B018A0(void)
     color->fix = 0;
     func_01B07A40(color, 0x14);
     if (D_01B081B4 == 0) {
-        func_01B03B08(-1, &D_01B08180, D_01B00610);
+        effect_motion_seq_init(-1, &D_01B08180, D_01B00610);
     } else {
         P8EffectTrack *q;
-        func_01B03B08(-1, &D_01B08180, D_01B00600);
+        effect_motion_seq_init(-1, &D_01B08180, D_01B00600);
         q = &w->tracks[0];
         func_01B07E90(q, 0x14, 8, 1.0f, 0.5f);
         q->value10 = 0.6f;
@@ -142,9 +142,9 @@ void func_01B018A0(void)
 void func_01B01A40(void)
 {
     if (D_01B081B4 != 0) {
-        func_01B043D0(D_01B0DF70, 0, 0);
+        effect_vibrate_stream_play(D_01B0DF70, 0, 0);
     } else {
-        func_01B043D0(D_01B0DF70, 0, 1);
+        effect_vibrate_stream_play(D_01B0DF70, 0, 1);
     }
 }
 
@@ -158,12 +158,12 @@ void func_01B01A70(void)
     int delay = 0;
     int i;
 
-    func_01B03510(buf);
+    effect_targets_pick_weighted_hits(buf);
     tbl = (D_01B081B4 != 0) ? D_01B00558 : D_01B00570;
     for (i = 0; i < D_01B00658.count; i++) {
         u8 id = buf[i];
         u8 *attachment;
-        if (func_01B02A60(id) == 0) {
+        if (effect_target_is_flying(id) == 0) {
             int a2;
             float f0;
             if (D_01B081B4 != 0) {
@@ -173,17 +173,17 @@ void func_01B01A70(void)
                 a2 = 3;
                 f0 = 0.09f;
             }
-            func_01B04A40(&D_01B080D8, object, a2, delay, 0, D_01B05000, f0);
-            func_01B02120(id, object->trans.f, 6);
+            particle_mgr_start(&D_01B080D8, object, a2, delay, 0, particle_apply_damage, f0);
+            effect_target_get_pos(id, object->trans.f, 6);
             object->trans.v.y -= 0.5f;
         } else {
-            func_01B04A40(&D_01B080D8, object, D_01B081B4 == 0, delay, 0, D_01B05000, 0.09f);
-            func_01B02120(id, object->trans.f, 4);
+            particle_mgr_start(&D_01B080D8, object, D_01B081B4 == 0, delay, 0, particle_apply_damage, 0.09f);
+            effect_target_get_pos(id, object->trans.f, 4);
         }
         object->rot.v.y = w->yaw;
-        object->param.chr = func_01B01ED0(id);
+        object->param.chr = effect_target_get_chr_id(id);
         attachment = w->targetAttachments[i];
-        func_01B041C8(attachment, D_01B0DF70, tbl);
+        effect_sound_seq_init(attachment, D_01B0DF70, tbl);
         object->attachment = attachment;
         object++;
         if (D_01B081B4 != 0) {

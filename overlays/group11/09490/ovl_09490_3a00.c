@@ -15,14 +15,14 @@ extern u8 *D_01B0B314;
 extern EffectScript D_01B0B318;
 extern u8 *D_01B0B3A0;
 
-extern void func_01B01210(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void func_01B03D78(void);
 extern void func_01B03DD8(void);
 extern void func_01B064C0(void *);
-extern void func_01B06860(s32);
-extern void func_01B07288(P8PppMgr *, void *, void *, s32);
+extern void effect_set_map_color_mod(s32);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern s32 func_01B07440(P8PppMgr *, u8 *);
-extern void func_01B08720(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B0A9A0(EffectScript *, EffectScriptWord *);
 extern s32 func_01B0A9C0(EffectScript *);
 
@@ -31,7 +31,7 @@ void func_01B03C58(P8Task *task);
 
 void func_01B03A00(void) {
     op_oef2_set2(D_01BF1130);
-    func_01B060C8(D_01BF1130, 0, 11);
+    effect_tex_clut_cue_range(D_01BF1130, 0, 11);
 }
 
 s32 func_01B03A38(void) {
@@ -47,27 +47,27 @@ s32 func_01B03A38(void) {
 
     st = &D_01B0B2D0;
     st->cfg = op_oef2_a_get(&D_01B10AB0, 8, 0);
-    func_01B07288(st, D_01B00040, base, 0x40000);
+    particle_mgr_init(st, D_01B00040, base, 0x40000);
     func_01B03CF8();
     func_01B03D78();
-    func_01B06860(1);
+    effect_set_map_color_mod(1);
 
-    task = func_01B07000(func_01B03B50);
+    task = effect_task_alloc(func_01B03B50);
     task->group = 1;
-    func_01B071C8(task);
+    effect_task_enqueue(task);
 
     func_01B0AC80((AnimatedParticleSlot *)(base + 0x1C8000), 0x200);
 
-    task = func_01B07000(func_01B03C58);
+    task = effect_task_alloc(func_01B03C58);
     task->group = 2;
-    func_01B071C8(task);
+    effect_task_enqueue(task);
     return 0;
 }
 
 void func_01B03B50(P8Task *task) {
     TrailScene *work = D_01B0B398;
 
-    func_01B08720();
+    shape_draw_work_reset();
     D_01B00F34 = D_01B0B3A0;
 
     switch (work->sequenceState) {
@@ -81,7 +81,7 @@ void func_01B03B50(P8Task *task) {
             if (work->sequenceIndex > 0) {
                 work->sequenceDone = 1;
                 func_01B03DD8();
-                func_01B07080(task);
+                effect_task_free(task);
             } else {
                 work->sequenceState = 0;
             }
@@ -98,7 +98,7 @@ void func_01B03C58(P8Task *task) {
     if (func_01B07440(&D_01B0B2D0, D_01B0B314) == 1) {
         if (work->sequenceDone == 1) {
             task->arg.value = 3;
-            task->top->fn = func_01B01210;
+            task->top->fn = effect_task_terminate_after_delay;
         }
     }
 }

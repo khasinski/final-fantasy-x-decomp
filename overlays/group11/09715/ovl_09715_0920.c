@@ -11,7 +11,7 @@ typedef unsigned long u64;
 
 extern SprQword g_GsEnvTestEntry;
 
-extern void fn_ovl_3a88(void *, void *);
+extern void particle_mgr_update(void *, void *);
 
 void ovl_09715_0920(void *arg0, void *arg1)
 {
@@ -75,5 +75,5 @@ void ovl_09715_0920(void *arg0, void *arg1)
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    fn_ovl_3a88(g_ovl_mgr, g_ovl_ptr_6b94);
+    particle_mgr_update(g_ovl_mgr, g_ovl_ptr_6b94);
 }

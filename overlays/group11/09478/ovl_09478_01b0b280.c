@@ -15,7 +15,7 @@ extern TaskB280 *g_free_b280;
 extern TaskB280 *g_cur_b280;
 extern u16 g_free_cnt_b280;
 
-s32 ovl_09478_01b0b280(u8 a0) {
+s32 effect_task_run_group(u8 a0) {
     s32 cnt = 0;
     TaskB280 *s0;
     g_cur_b280 = g_head_b280;
@@ -34,7 +34,7 @@ s32 ovl_09478_01b0b280(u8 a0) {
     return cnt;
 }
 
-TaskB280 *ovl_09478_01b0b330(void (*a0)(TaskB280 *)) {
+TaskB280 *effect_task_alloc(void (*a0)(TaskB280 *)) {
     TaskB280 *n;
     if (g_free_cnt_b280 == 0) {
         return 0;

@@ -9,18 +9,18 @@ void MovieStr_SetWork(MovWork *v) {
     g_MovieDecodeWork = v;
 }
 
-void MovieViewer_Init(int a, int b, int c, int d);
 struct S58FE54;
+void MovieViewer_Init(struct S58FE54 *work, int w, int h, int flag);
 void audioInit(struct S58FE54 *s);
 
 typedef struct {
     u8 pad0[0x503C0];
-    s32 w503C0;
-    s32 w503C4;
-    s32 w503C8;
-    s32 w503CC;
-    s32 w503D0;
-    s32 w503D4;
+    sptr w503C0;
+    sptr w503C4;
+    sptr w503C8;
+    sptr w503CC;
+    sptr w503D0;
+    sptr w503D4;
     u8 pad503D8[0x50514 - 0x503D8];
     s32 w50514;
     s32 w50518;
@@ -31,7 +31,7 @@ typedef struct {
     s32 w506E8;
     s32 w506EC;
     s32 w506F0;
-    s32 w506F4;
+    sptr w506F4;
     u8 pad506F8[0x5075C - 0x506F8];
     s8 b5075C;
     u8 pad5075D[2];
@@ -40,7 +40,7 @@ typedef struct {
 
 extern MovieStrWork *_mov_D_0030DDF0 __asm__("D_0030DDF0");
 
-int MovieStr_InitFileSource(char *a, char *b, int e, int f)
+int MovieStr_InitFileSource(char *a, char *b, S58FE54 *e, int f)
 {
     int i;
 
@@ -49,7 +49,7 @@ int MovieStr_InitFileSource(char *a, char *b, int e, int f)
     } else {
         MovieViewer_Init(e, 0x280, 0x1C0, f);
     }
-    audioInit((struct S58FE54 *)e);
+    audioInit(e);
     _mov_D_0030DDF0->b5075C = 0;
     for (i = 0; ; i++) {
         _mov_D_0030DDF0->b505C4[i] = a[i];
@@ -75,14 +75,14 @@ int MovieStr_InitFileSource(char *a, char *b, int e, int f)
     return 0;
 }
 
-int MovieStr_InitCdSource(int a, int b, int c, int d, int e, int f)
+int MovieStr_InitCdSource(int a, int b, int c, int d, S58FE54 *e, int f)
 {
     if (f == 0) {
         MovieViewer_Init(e, 0x200, 0x1A0, 0);
     } else {
         MovieViewer_Init(e, 0x280, 0x1C0, f);
     }
-    audioInit((struct S58FE54 *)e);
+    audioInit(e);
     _mov_D_0030DDF0->b5075C = 1;
     _mov_D_0030DDF0->b505C4[0] = 0;
     _mov_D_0030DDF0->b50644[0] = 0;
@@ -163,15 +163,15 @@ void MovieViewer_AllocBuffers(void)
 {
     int a = _mov_D_0030DDF0->w50514;
     int b = _mov_D_0030DDF0->w50518;
-    int base = _mov_D_0030DDF0->w506F4;
+    sptr base = _mov_D_0030DDF0->w506F4;
     int step = a << 10;
     int prod = a * b;
-    int p1;
-    int p2;
-    int p3;
-    int p4;
-    int p5;
-    u32 end;
+    sptr p1;
+    sptr p2;
+    sptr p3;
+    sptr p4;
+    sptr p5;
+    uptr end;
 
     _mov_D_0030DDF0->w503C0 = base;
     p1 = base + step;
@@ -254,7 +254,7 @@ extern char g_MovieAssertEndAdrsMagic[];
 extern char _movm_g_MovieAssertEndAdrsMagic[] __asm__("g_MovieAssertEndAdrsMagic");
 void MovieSetDolbyFromSaveOption(void);
 void MovieSetDispMode(int);
-void MovieViewer_Start(int, int);
+void MovieViewer_Start(char *, char *);
 void SndSetStraightStreamDigitalMode(int);
 int SndReportStandbyStatus(int);
 void null_ac3_data_ten(int frames, S58FE54 *s0);
@@ -297,7 +297,7 @@ void MovieViewer_PlayLoop(void)
 
     for (;;) {
         ((int (*)(int))SndDataSendSync)(1);
-        MovieViewer_Start((int)_movm_D_0030DDF0->b505C4, (int)_movm_D_0030DDF0->b50644);
+        MovieViewer_Start(_movm_D_0030DDF0->b505C4, _movm_D_0030DDF0->b50644);
         _movm_D_0030DDF0->w50708 = 0;
         while (_movm_D_0030DDF0->a10100[_movm_D_0030DDF0->w50708] != 0) {
             _movm_D_0030DDF0->w50708++;
@@ -493,7 +493,7 @@ void MovieViewer_PlayLoop(void)
         if ((_movm_D_0030DDF0->w505C0 & 0x80) == 0) {
             break;
         }
-        MovieViewer_Init((int)_movm_D_0030DDF0, 0, 0, _movm_D_0030DDF0->b5075F);
+        MovieViewer_Init((S58FE54 *)_movm_D_0030DDF0, 0, 0, _movm_D_0030DDF0->b5075F);
         _movm_D_0030DDF0->w505C0 |= 0x80;
     }
 
@@ -658,10 +658,10 @@ void MovieViewer_PictureSetup(void)
     _mov2_D_0030DDF0->w506DC = 1;
 }
 
-void TexAnim_LoadImage101(int addr, int size);
+void TexAnim_LoadImage101(sptr addr, int size);
 void loadImage(void *dst, int size);
-extern void IpuBuildUploadChain(u32 tag, u32 data_arg, int x0, int y0, int w, int h, int bw, int tbp, int step_y, int psm_mode, int flag);
-extern void GsGifDmaStartChain(int a);
+extern void IpuBuildUploadChain(uptr tag, uptr data_arg, int x0, int y0, int w, int h, int bw, int tbp, int step_y, int psm_mode, int flag);
+extern void GsGifDmaStartChain(sptr a);
 
 void MovieViewer_FrameOut(void)
 {
@@ -690,7 +690,7 @@ void MovieViewer_FrameOut(void)
     }
 
     func_002DA610(0, 0);
-    TexAnim_LoadImage101(*(s32 *)(D_0030DDF0 + 0x503CC), total);
+    TexAnim_LoadImage101(*(sptr *)(D_0030DDF0 + 0x503CC), total);
 
     row = 0;
     while (row < *(s32 *)(D_0030DDF0 + 0x50518)) {
@@ -703,8 +703,8 @@ void MovieViewer_FrameOut(void)
             u8 *b2 = D_0030DDF0 + 0x50000;
             if (*(s32 *)(b2 + 0x524) == 0) {
                 IpuBuildUploadChain(
-                    *(u32 *)(b2 + 0x3D0),
-                    *(u32 *)((b2 + (prev_idx << 2)) + 0x3C0),
+                    *(uptr *)(b2 + 0x3D0),
+                    *(uptr *)((b2 + (prev_idx << 2)) + 0x3C0),
                     0,
                     ((row - 1) << 4) + y_off,
                     *(s32 *)(b2 + 0x514) << 4,
@@ -717,7 +717,7 @@ void MovieViewer_FrameOut(void)
                 );
             }
             func_002DA610(0, 0);
-            GsGifDmaStartChain((int)(*(void **)(D_0030DDF0 + 0x503D0)));
+            GsGifDmaStartChain((sptr)(*(void **)(D_0030DDF0 + 0x503D0)));
         }
         prev_idx ^= 1;
         buf_idx ^= 1;
@@ -733,8 +733,8 @@ void MovieViewer_FrameOut(void)
         u8 *b2 = D_0030DDF0 + 0x50000;
         if (*(s32 *)(b2 + 0x524) == 0) {
             IpuBuildUploadChain(
-                *(u32 *)(b2 + 0x3D0),
-                *(u32 *)((b2 + (prev_idx << 2)) + 0x3C0),
+                *(uptr *)(b2 + 0x3D0),
+                *(uptr *)((b2 + (prev_idx << 2)) + 0x3C0),
                 0,
                 ((row - 1) << 4) + y_off,
                 *(s32 *)(b2 + 0x514) << 4,
@@ -748,7 +748,7 @@ void MovieViewer_FrameOut(void)
         }
     }
     func_002DA610(0, 0);
-    GsGifDmaStartChain((int)(*(void **)(D_0030DDF0 + 0x503D0)));
+    GsGifDmaStartChain((sptr)(*(void **)(D_0030DDF0 + 0x503D0)));
     while ((*(volatile u32 *)0x1000B400 >> 8) & 1) /* volatile: DMA D4_CHCR (toIPU) (HW MMIO) */
         ;
     func_002DA610(0, 0);
@@ -810,9 +810,9 @@ void MovieViewer_FrameOutWithMessage(void)
     TODrawMovieMessage();
 }
 
-void TexAnim_LoadImage101(int addr, int size);
-void GsSetFrameRegs(void *dst, int src, int size);
-void TexAnim_LoadImageRegs(int dst, const void *src, int size);
+void TexAnim_LoadImage101(sptr addr, int size);
+void GsSetFrameRegs(void *dst, sptr src, int size);
+void TexAnim_LoadImageRegs(sptr dst, const void *src, int size);
 void MovieViewer_BlockStep(int a, int b, int c, int d);
 void SaMovFillBlackMacroblock(void *p);
 
@@ -837,7 +837,7 @@ typedef struct MovieFrameHeader {
 int MovieViewer_IntraDecode(void *arg)
 {
     register u32 r2_2_1 __asm__("$2");
-    register u32 r2_4_1 __asm__("$4");
+    register uptr r2_4_1 __asm__("$4");
     u32 r2_5_1;
     MovieFrameHeader *hdr = *(MovieFrameHeader **)(D_0030DDF0 + 0x5059C);
     volatile int sz;
@@ -879,7 +879,7 @@ int MovieViewer_IntraDecode(void *arg)
         ;
     idx = -1;
     mb = 0;
-    TexAnim_LoadImage101((int)(*(u8 **)(D_0030DDF0 + 0x5059C) += sizeof(MovieFrameHeader)), sz);
+    TexAnim_LoadImage101((sptr)(*(u8 **)(D_0030DDF0 + 0x5059C) += sizeof(MovieFrameHeader)), sz);
     {
         r2_2_1 = ctrl_flags + 0x01200000;
         ipu_ctrl = r2_2_1;
@@ -902,7 +902,7 @@ int MovieViewer_IntraDecode(void *arg)
             ;
         while ((*(volatile u32 *)0x1000B000 >> 8) & 1) /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
             ;
-        TexAnim_LoadImageRegs(*(s32 *)(D_0030DDF0 + 0x503C8) + idx * 0x300, g_MovieDecodeWork->decoded, 0x300);
+        TexAnim_LoadImageRegs(*(sptr *)(D_0030DDF0 + 0x503C8) + idx * 0x300, g_MovieDecodeWork->decoded, 0x300);
         while ((*(volatile u32 *)0x1000D000 >> 8) & 1) /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             ;
         MovieViewer_BlockStep(idx, 0, 0, 2);
@@ -933,7 +933,7 @@ int MovieViewer_IntraDecode(void *arg)
         r2_5_1 = 0x50000;
         {
             MovOff59C *base = (MovOff59C *)(D_0030DDF0 + (int)r2_5_1);
-            r2_4_1 = (u32)base->p59C;
+            r2_4_1 = (uptr)base->p59C;
             r2_5_1 = sz;
             base->p59C = (u8 *)r2_4_1 + (int)r2_5_1;
         }
@@ -948,8 +948,8 @@ int MovieViewer_PredictedDecode(void *arg)
 {
     register u32 r2_4_1 __asm__("$4");
     register u32 r2_3_1 __asm__("$3");
-    register u32 r2_2_1 __asm__("$2");
-    register u32 r2_5_1 __asm__("$5");
+    register uptr r2_2_1 __asm__("$2");
+    register uptr r2_5_1 __asm__("$5");
     MovieFrameHeader *hdr = *(MovieFrameHeader **)(D_0030DDF0 + 0x5059C);
     volatile int b9; /* DEBT(FAKE): stack slot the original keeps */
     int sz;
@@ -992,7 +992,7 @@ int MovieViewer_PredictedDecode(void *arg)
         ;
     mvx = 0;
     mvy = 0;
-    TexAnim_LoadImage101((int)(*(u8 **)(D_0030DDF0 + 0x5059C) += sizeof(MovieFrameHeader)), sz);
+    TexAnim_LoadImage101((sptr)(*(u8 **)(D_0030DDF0 + 0x5059C) += sizeof(MovieFrameHeader)), sz);
     __asm__(""); /* DEBT(ORDER): start macroblock processing after input DMA setup */
     mb = 0;
     goto check_mb; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1052,7 +1052,7 @@ int MovieViewer_PredictedDecode(void *arg)
                 r2_2_1 = bA << 16;
                 *p6 = r2_3_1;
                 r2_2_1 |= r2_5_1;
-                p4 = (u32 *)((u32)p4 | 0x2000);
+                p4 = (u32 *)((uptr)p4 | 0x2000);
                 *p4 = r2_2_1;
             }
             {
@@ -1085,7 +1085,7 @@ int MovieViewer_PredictedDecode(void *arg)
                 v5 = r2_2_1 << 16;
                 r2_4_1 = ctrl_flags + r2_4_1;
                 __asm__("" :  : "r"(r2_4_1), "r"(v5)); /* DEBT(ORDER): keep the control write ordered against command assembly */
-                p6 = (u32 *)((u32)p6 | 0x2010);
+                p6 = (u32 *)((uptr)p6 | 0x2010);
                 v5 |= 0x28000000;
                 *p6 = r2_4_1;
                 r2_3_1 |= v5;
@@ -1149,7 +1149,7 @@ int MovieViewer_PredictedDecode(void *arg)
 }
 
 extern S58FE54 *_mov_s58fe54 __asm__("D_0030DDF0");
-extern void _mov_AudioMixHalves(s16 *buf, int n, struct S58FE54 *s) __asm__("AudioMixHalves");
+extern void _mov_AudioMixHalves(s16 *buf, void *sub, struct S58FE54 *s) __asm__("AudioMixHalves");
 
 void MovieViewer_Audio(void)
 {
@@ -1174,7 +1174,7 @@ void MovieViewer_AudioMixHalves(void)
         _mov_AudioMixHalves((s16 *)(s->p5059C + 0x10), 0, s);
         break;
     case 1:
-        _mov_AudioMixHalves((s16 *)(s->p5059C + 0x10), (int)(s->p5059C + (s->w50758 + 0x10)), s);
+        _mov_AudioMixHalves((s16 *)(s->p5059C + 0x10), s->p5059C + (s->w50758 + 0x10), s);
         break;
     }
 }
@@ -1212,10 +1212,10 @@ typedef struct {
 } __attribute__((aligned(8))) MovStrAudioCtx;
 
 extern MovStrAudioCtx *_movaud_D_0030DDF0 __asm__("D_0030DDF0");
-void AudioDeltaDecode(u8 *src, s16 *buf, int len, int n, struct S58FE54 *s);
-void AudioSaDecode(u8 *in, s16 *out, int n, int sub, struct S58FE54 *s);
-void alreadyStarted_inc(int a);
-void SndDataSendStraightStream_sub(int a, int b, int c, int d, struct S58FE54 *s);
+void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, struct S58FE54 *s);
+void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, struct S58FE54 *s);
+void alreadyStarted_inc(struct S58FE54 *s);
+void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, struct S58FE54 *s);
 void SndDataSendSync(int);
 int SqsStraightStreamingDataEnableStatus(void);
 
@@ -1241,7 +1241,7 @@ void MovieDecoder_runCommand(void)
             sub = p + ((((arg2 + 15) / 16) * 16) + 0x10);
             break;
         }
-        AudioDeltaDecode(_movaud_D_0030DDF0->p5059C + 0x10, (s16 *)_movaud_D_0030DDF0->buf2DDC0, arg2, (int)sub, (struct S58FE54 *)_movaud_D_0030DDF0);
+        AudioDeltaDecode(_movaud_D_0030DDF0->p5059C + 0x10, (s16 *)_movaud_D_0030DDF0->buf2DDC0, arg2, sub, (struct S58FE54 *)_movaud_D_0030DDF0);
         break;
     }
     case 0x50:
@@ -1256,7 +1256,7 @@ void MovieDecoder_runCommand(void)
             sub = (p + (*(s32 *)(p + 8) + 0x10)) - *(s32 *)(p + 12);
             break;
         }
-        AudioSaDecode(_movaud_D_0030DDF0->p5059C + 0x10, (s16 *)_movaud_D_0030DDF0->buf2DDC0, arg2, (int)sub, (struct S58FE54 *)_movaud_D_0030DDF0);
+        AudioSaDecode(_movaud_D_0030DDF0->p5059C + 0x10, (s16 *)_movaud_D_0030DDF0->buf2DDC0, arg2, sub, (struct S58FE54 *)_movaud_D_0030DDF0);
         break;
     }
     case 0x1C30:
@@ -1286,7 +1286,7 @@ void MovieDecoder_runCommand(void)
         if (_movaud_D_0030DDF0->b50766 == 0
             && (_movaud_D_0030DDF0->b5076A[0] != 0 || _movaud_D_0030DDF0->b5076A[1] != 0)
             && SqsStraightStreamingDataEnableStatus() != 0) {
-            alreadyStarted_inc((int)_movaud_D_0030DDF0);
+            alreadyStarted_inc((struct S58FE54 *)_movaud_D_0030DDF0);
             idx = 0;
             if (_movaud_D_0030DDF0->w50724[0] == -1) {
                 idx = 1;
@@ -1298,7 +1298,7 @@ void MovieDecoder_runCommand(void)
             } else {
                 sub = 0;
             }
-            SndDataSendStraightStream_sub((int)_movaud_D_0030DDF0->buf3CDC0[idx], (int)sub, 0, _movaud_D_0030DDF0->w50724[idx], (struct S58FE54 *)_movaud_D_0030DDF0);
+            SndDataSendStraightStream_sub(_movaud_D_0030DDF0->buf3CDC0[idx], sub, 0, _movaud_D_0030DDF0->w50724[idx], (struct S58FE54 *)_movaud_D_0030DDF0);
             SndDataSendSync(1);
             _movaud_D_0030DDF0->b5076A[idx] = 0;
             _movaud_D_0030DDF0->b50768[idx] = 0;
@@ -1344,10 +1344,10 @@ void IpuLoadMacroblock(int mb, int dx, int dy)
     px = mb_x * 16 + dx;
     py = mb_y * 16 + dy;
     ref_mb = ref_y * w + ref_x;
-    GsSetFrameRegs(g_MovieDecodeWork->reference[0], *(s32 *)(D_0030DDF0 + 0x503C8) + ref_mb * 0x300, 0x600);
+    GsSetFrameRegs(g_MovieDecodeWork->reference[0], *(sptr *)(D_0030DDF0 + 0x503C8) + ref_mb * 0x300, 0x600);
     while ((*(volatile u32 *)0x1000D000 >> 9) & 1) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
     }
-    GsSetFrameRegs(g_MovieDecodeWork->reference[2], *(s32 *)(D_0030DDF0 + 0x503C8) + (ref_mb + *(s32 *)(D_0030DDF0 + 0x50514)) * 0x300, 0x600);
+    GsSetFrameRegs(g_MovieDecodeWork->reference[2], *(sptr *)(D_0030DDF0 + 0x503C8) + (ref_mb + *(s32 *)(D_0030DDF0 + 0x50514)) * 0x300, 0x600);
     if (px < 0 || px > *(s32 *)(D_0030DDF0 + 0x5051C) - 16 || py < 0 || py > *(s32 *)(D_0030DDF0 + 0x50520) - 16) {
         int mask[4];
         int i;
@@ -1441,9 +1441,9 @@ void MovReorderQuantMatrix(u8 *dst, u8 *src, int alt)
     }
 }
 
-void TexAnim_LoadImage101(int addr, int size)
+void TexAnim_LoadImage101(sptr addr, int size)
 {
-    if ((u32)addr > 0x6FFFFFFFU) {
+    if ((uptr)addr > 0x6FFFFFFFU) {
         addr -= (int)0x80000000;
     }
     *(volatile int *)0x1000B410 = addr; /* volatile: DMA D4_MADR (toIPU) (HW MMIO) */
@@ -1453,8 +1453,8 @@ void TexAnim_LoadImage101(int addr, int size)
 
 void loadImage(void *dst, int size)
 {
-    int addr = (int)dst;
-    if ((u32)addr > 0x6FFFFFFFU) {
+    sptr addr = (sptr)dst;
+    if ((uptr)addr > 0x6FFFFFFFU) {
         addr -= (int)0x80000000;
     }
     *(volatile int *)0x1000B010 = addr; /* volatile: DMA D3_MADR (fromIPU) (HW MMIO) */
@@ -1462,22 +1462,22 @@ void loadImage(void *dst, int size)
     *(volatile int *)0x1000B000 = 0x100; /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
 }
 
-void GsSetFrameRegs(void *dst, int src, int size)
+void GsSetFrameRegs(void *dst, sptr src, int size)
 {
     *(volatile int *)0x1000E030 = 0xFF0000; /* volatile: DMA D_SQWC (HW MMIO) */
     *(int *)0x1000E000 &= 0x7CF;
     *(volatile int *)0x1000D410 = src; /* volatile: DMA D9_MADR (toSPR) (HW MMIO) */
-    *(volatile int *)0x1000D480 = (u32)dst; /* volatile: DMA D9_SADR (toSPR) (HW MMIO) */
+    *(volatile int *)0x1000D480 = (u32)(uptr)dst; /* volatile: DMA D9_SADR (toSPR) (HW MMIO) */
     *(volatile int *)0x1000D420 = size / 16; /* volatile: DMA D9_QWC (toSPR) (HW MMIO) */
     *(volatile int *)0x1000D400 = 0x101; /* volatile: DMA D9_CHCR (toSPR) (HW MMIO) */
 }
 
-void TexAnim_LoadImageRegs(int dst, const void *src, int size)
+void TexAnim_LoadImageRegs(sptr dst, const void *src, int size)
 {
     *(volatile int *)0x1000E030 = 0xFF0000; /* volatile: DMA D_SQWC (HW MMIO) */
     *(int *)0x1000E000 &= 0x7CF;
     *(volatile int *)0x1000D010 = dst; /* volatile: DMA D8_MADR (fromSPR) (HW MMIO) */
-    *(volatile int *)0x1000D080 = (u32)src; /* volatile: DMA D8_SADR (fromSPR) (HW MMIO) */
+    *(volatile int *)0x1000D080 = (u32)(uptr)src; /* volatile: DMA D8_SADR (fromSPR) (HW MMIO) */
     *(volatile int *)0x1000D020 = size / 16; /* volatile: DMA D8_QWC (fromSPR) (HW MMIO) */
     *(volatile int *)0x1000D000 = 0x100; /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
 }
@@ -1510,13 +1510,13 @@ void MovieViewer_ClutUpload(void)
     MovReorderQuantMatrix(D_0030DDF0, g_MovClutBufA, 0);
     MovReorderQuantMatrix(D_0030DDF0 + 0x40, g_MovClutBufB, 0);
     FlushCache(0);
-    TexAnim_LoadImage101((int)D_0030DDF0, 0x40);
+    TexAnim_LoadImage101((sptr)D_0030DDF0, 0x40);
     *(volatile int *)0x10002000 = 0x50000000; /* volatile: IPU_CMD (HW MMIO) */
     while (((*(volatile u32 *)0x1000B000 >> 8) & 1) != 0) { /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
     }
     while (*(volatile int *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
-    TexAnim_LoadImage101((int)(D_0030DDF0 + 0x40), 0x40);
+    TexAnim_LoadImage101((sptr)(D_0030DDF0 + 0x40), 0x40);
     *(volatile int *)0x10002000 = 0x58000000; /* volatile: IPU_CMD (HW MMIO) */
     while (((*(volatile u32 *)0x1000B000 >> 8) & 1) != 0) { /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
     }
@@ -1552,25 +1552,25 @@ typedef struct {
 
 extern MovieStrOpen *_movopen_D_0030DDF0 __asm__("D_0030DDF0");
 extern char g_MovieAssertHddFdValid[];
-int MovieCdRead(int a, int size, int c, struct S58FE54 *s);
-int func_206C550(int a, u8 *b, MovieStrOpen *s);
+int MovieCdRead(int a, int size, u8 *buf, struct S58FE54 *s);
+int func_206C550(char *a, u8 *b, MovieStrOpen *s);
 int movieOpenCd(MovieStrOpen *s);
-int func_206C610(int a);
+int func_206C610(char *a);
 
-void MovieViewer_Start(int a0, int a1)
+void MovieViewer_Start(char *a0, char *a1)
 {
     int i;
     int v;
 
     if (_movopen_D_0030DDF0->b5075C != 0) {
         if (_movopen_D_0030DDF0->b5075D == 0) {
-            MovieCdRead(_movopen_D_0030DDF0->w506EC, _movopen_D_0030DDF0->w506F0, (int)_movopen_D_0030DDF0->b10080, (struct S58FE54 *)_movopen_D_0030DDF0);
+            MovieCdRead(_movopen_D_0030DDF0->w506EC, _movopen_D_0030DDF0->w506F0, _movopen_D_0030DDF0->b10080, (struct S58FE54 *)_movopen_D_0030DDF0);
         } else {
             _movopen_D_0030DDF0->w50544 = movie_hdd_file_open(_movopen_D_0030DDF0->b50764, _movopen_D_0030DDF0->w506EC);
             if (_movopen_D_0030DDF0->w50544 < 0) {
                 movie_err(g_MovieAssertHddFdValid, g_MovieStrSrcFileName, 0x86D);
             }
-            MovieCdRead(_movopen_D_0030DDF0->w506EC, _movopen_D_0030DDF0->w506F0, (int)_movopen_D_0030DDF0->b10080, (struct S58FE54 *)_movopen_D_0030DDF0);
+            MovieCdRead(_movopen_D_0030DDF0->w506EC, _movopen_D_0030DDF0->w506F0, _movopen_D_0030DDF0->b10080, (struct S58FE54 *)_movopen_D_0030DDF0);
             sceClose(_movopen_D_0030DDF0->w50544);
             _movopen_D_0030DDF0->w50544 = -1;
         }
@@ -1697,7 +1697,7 @@ typedef struct {
 
 extern MovieStrInit *_movinit_D_0030DDF0 __asm__("D_0030DDF0");
 
-void MovieViewer_Init(int buf, int w, int h, int flag)
+void MovieViewer_Init(struct S58FE54 *buf, int w, int h, int flag)
 {
     int i;
 
@@ -1835,7 +1835,7 @@ void MovieMemDecodeTask(MovieWork *work) {
     MovieMemDecodeLoop(work, work->buffer);
 }
 
-void IpuToDmaStartChain(int a)
+void IpuToDmaStartChain(sptr a)
 {
     *(volatile int *)0x1000B430 = a; /* volatile: DMA D4_TADR (toIPU) (HW MMIO) */
     *(volatile int *)0x1000B420 = 0; /* volatile: DMA D4_QWC (toIPU) (HW MMIO) */
@@ -1844,8 +1844,8 @@ void IpuToDmaStartChain(int a)
 
 extern u8 g_MovIntraQuantMatrix[];
 extern u8 g_MovNonIntraQuantMatrix[];
-void MovieViewer_TiledUpload(u32 tag, u32 data, int stride, int w, int h, int tbp, int psm, int flag);
-void GsRefTags(u32 tag_addr, u32 data_addr, int size);
+void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int tbp, int psm, int flag);
+void GsRefTags(uptr tag_addr, uptr data_addr, int size);
 void task_wait(int a);
 
 void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
@@ -1879,8 +1879,8 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
     arg->wF7148 = 0;
     sceIpuInit();
     movieHardWareInit();
-    MovieViewer_TiledUpload((u32)arg->displayTags[0], (u32)arg, psm, w, h, arg->tbp0, fmt, 0);
-    MovieViewer_TiledUpload((u32)arg->displayTags[1], (u32)arg, psm, w, h, arg->tbp1, fmt, 0);
+    MovieViewer_TiledUpload((uptr)arg->displayTags[0], (uptr)arg, psm, w, h, arg->tbp0, fmt, 0);
+    MovieViewer_TiledUpload((uptr)arg->displayTags[1], (uptr)arg, psm, w, h, arg->tbp1, fmt, 0);
     MovReorderQuantMatrix(g_MovClutBufA, g_MovIntraQuantMatrix, 0);
     MovReorderQuantMatrix(g_MovClutBufB, g_MovNonIntraQuantMatrix, 0);
     FlushCache(0);
@@ -1895,12 +1895,12 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
         }
         FlushCache(0);
         data = (u8 *)(p + 1);
-        GsRefTags((u32)arg->inputTags, (u32)data, p->bytes);
+        GsRefTags((uptr)arg->inputTags, (uptr)data, p->bytes);
         *(u32 *)0x10002010 = 0x40000000;
         sceIpuSync(0, 0);
         *(volatile u32 *)0x10002000 = 0; /* volatile: IPU_CMD (HW MMIO) */
         sceIpuSync(0, 0);
-        IpuToDmaStartChain((int)arg->inputTags);
+        IpuToDmaStartChain((sptr)arg->inputTags);
         *(u32 *)0x10002010 = ipu_ctrl | 0x1200000;
         frame = 0;
         if (p->frames != 0) {
@@ -1925,7 +1925,7 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
                     r2_2_1 = buf_idx;
                     buf_idx = (r2_2_1 + 1) & 1;
                 }
-                GsGifDmaStartChain((int)arg->displayTags[buf_idx]);
+                GsGifDmaStartChain((sptr)arg->displayTags[buf_idx]);
                 if (arg->flags & 0x400) {
                     Sg_DrawSetClearIgnore(1);
                     Sg_DrawSetClearIgnoreZ(1);
@@ -1983,7 +1983,7 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
     ipu_ctrl = hdr->ipuControl;
     sceIpuInit();
     movieHardWareInit();
-    MovieViewer_TiledUpload((u32)arg->state.displayTags, (u32)arg, 0x400, w, h, 0x3400, 0, 0);
+    MovieViewer_TiledUpload((uptr)arg->state.displayTags, (uptr)arg, 0x400, w, h, 0x3400, 0, 0);
     MovReorderQuantMatrix(g_MovClutBufA, g_MovIntraQuantMatrix, 0);
     MovReorderQuantMatrix(g_MovClutBufB, g_MovNonIntraQuantMatrix, 0);
     FlushCache(0);
@@ -1999,12 +1999,12 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
         }
         FlushCache(0);
         data = (u8 *)(p + 1);
-        GsRefTags((u32)arg->state.inputTags, (u32)data, p->bytes);
+        GsRefTags((uptr)arg->state.inputTags, (uptr)data, p->bytes);
         *(u32 *)0x10002010 = 0x40000000;
         sceIpuSync(0, 0);
         *(volatile u32 *)0x10002000 = 0; /* volatile: IPU_CMD (HW MMIO) */
         sceIpuSync(0, 0);
-        IpuToDmaStartChain((int)arg->state.inputTags);
+        IpuToDmaStartChain((sptr)arg->state.inputTags);
         *(u32 *)0x10002010 = ipu_ctrl | 0x1200000;
         frame = 0;
         if (p->frames != 0) {
@@ -2020,7 +2020,7 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
                     }
                 }
                 func_002DA610(0, 0);
-                GsGifDmaStartChain((int)arg->state.displayTags);
+                GsGifDmaStartChain((sptr)arg->state.displayTags);
                 func_002DA610(0, 0);
                 if (arg->state.stop != 0) {
                     func_002DA610(0, 0);
@@ -2044,8 +2044,8 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
     }
 }
 
-int texanim_malloc_memory_get(int i) {
-    return (s32)D_0078D898[i].work;
+void *texanim_malloc_memory_get(int i) {
+    return D_0078D898[i].work;
 }
 
 void texanim_malloc_memory_set(int i, int v) {
@@ -2078,8 +2078,8 @@ int chr_texanim_set(ChrParamSub *sub, Chr *owner)
         if (p->header == 0) {
             TexAnimHeader *hdr;
 
-            p->header = sub->animation.header;
-            hdr = sub->animation.header;
+            p->header = DISC_GET(TexAnimHeader, sub->animation);
+            hdr = DISC_GET(TexAnimHeader, sub->animation);
             p->version = hdr->version;
             p->kind = hdr->kind;
             switch (hdr->kind) {
@@ -2119,7 +2119,7 @@ void chr_texanim_count(s32 *used, s32 *capacity)
             count++;
         }
         slot++;
-    } while ((s32)slot < (s32)end);
+    } while ((sptr)slot < (sptr)end);
     *used = count;
     *capacity = 64;
 }

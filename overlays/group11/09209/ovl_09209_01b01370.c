@@ -11,7 +11,7 @@ typedef union {
     u32 w[4];
 } Qword1370;
 
-extern void func_01B06BE0(s32 *a0, s32 *a1);
+extern void effect_get_fog_params(s32 *a0, s32 *a1);
 
 void ovl_09209_01b01370(void)
 {
@@ -21,7 +21,7 @@ void ovl_09209_01b01370(void)
     Qword1370 *spad;
 
     func_002DA610(0, 0);
-    func_01B06BE0(buf0, buf1);
+    effect_get_fog_params(buf0, buf1);
     ch = sceDmaGetChan(2);
 
     spad = (Qword1370 *)0x70000000;

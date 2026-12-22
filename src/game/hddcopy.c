@@ -214,10 +214,10 @@ void hdd_StatModeToString(u16 *p) {
     hdd_ModeToString(*p);
 }
 
-void hdd_PathModeToString(int a) {
+void hdd_PathModeToString(u8 *path) {
     u16 buf[0x20];
 
-    if (sceGetstat((u8 *)a, buf) >= 0) {
+    if (sceGetstat(path, buf) >= 0) {
         hdd_StatModeToString(buf);
     }
 }
@@ -755,7 +755,7 @@ int hdd_CopyDvdFiles(void)
             goto err_break; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         {
-            Rec597490 *rp = (Rec597490 *)(off + (u32)rec_base);
+            Rec597490 *rp = (Rec597490 *)(off + (uptr)rec_base);
             lba = rp->q00;
             __asm__("" : "+r"(fd) : "r"(off), "r"(lba));
         }
@@ -1498,7 +1498,7 @@ void hdd_VerifyDispThreadMain(void)
                 __asm__(""); /* DEBT(ORDER): reload the shared verification table for each file */
                 p = &g_HddVerifyResults->complete;
                 off = i * (int)sizeof(HddVerifyEnt);
-                p = (s8 *)(off + (u32)p);
+                p = (s8 *)(off + (uptr)p);
                 dummy = *p;
                 __asm__("" : : "r"(dummy)); /* DEBT(ORDER): retain the status read even though its result is discarded */
             } while (++i < cnt);

@@ -11,9 +11,9 @@ void TexAnim_setTag(int *packet, u32 b, u32 c, u32 d, int flag);
 void TexAnim_SetTrxPos(int *p, u32 b, u32 c, u32 d);
 void TexAnim_SetTrxReg(int *p, u32 b, u32 c);
 void TexAnim_SetTrxDir(int *p, u32 b);
-void SaPackRgba32ToRgb24(u32, int);
+void SaPackRgba32ToRgb24(uptr, int);
 
-void IpuBuildUploadChain(u32 tag, u32 data, int x0, int y0, int w, int h, int bw, int tbp, int step_y, int psm_mode, int flag)
+void IpuBuildUploadChain(uptr tag, uptr data, int x0, int y0, int w, int h, int bw, int tbp, int step_y, int psm_mode, int flag)
 {
     int mbw = w >> 4;
     int mbh = h >> 4;
@@ -176,14 +176,14 @@ void TexAnim_SetTrxDir(int *p, u32 b) {
     TexAnim_SetQword(p, 0x53, b);
 }
 
-void GsGifDmaStartChain(int a)
+void GsGifDmaStartChain(sptr a)
 {
     *(volatile int *)0x1000A030 = a; /* volatile: DMA D2_TADR (GIF) (HW MMIO) */
     *(volatile int *)0x1000A020 = 0; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
     *(volatile int *)0x1000A000 = 0x105; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 }
 
-void MovieViewer_TiledUpload(u32 tag, u32 data, int stride, int w, int h, int tbp, int psm, int flag)
+void MovieViewer_TiledUpload(uptr tag, uptr data, int stride, int w, int h, int tbp, int psm, int flag)
 {
     int mbh = h >> 4;
     int mbw = w >> 4;
@@ -272,9 +272,9 @@ void MovieViewer_TiledUpload(u32 tag, u32 data, int stride, int w, int h, int tb
     FlushCache(0);
 }
 
-void GsRefTags(u32 tag_addr, u32 data_addr, int size)
+void GsRefTags(uptr tag_addr, uptr data_addr, int size)
 {
-    u32 data = data_addr;
+    uptr data = data_addr;
     u64 *tag = (u64 *)(tag_addr | 0x20000000U);
 
     if (size > 0) {
@@ -286,7 +286,7 @@ void GsRefTags(u32 tag_addr, u32 data_addr, int size)
             size -= chunk;
             id = (size != 0) ? 3 : 0;
             qwc = (chunk + 0xF) / 16;
-            *tag = ((u64)data << 32) | ((u64)id << 28) | (u32)qwc;
+            *tag = ((u64)(u32)data << 32) | ((u64)id << 28) | (u32)qwc;
             data += chunk;
             tag += 2;
         } while (size > 0);
@@ -317,7 +317,7 @@ u32 *setLoadImageTagsTexAnim(u32 *tag, u32 *data, u32 x, u32 y, int w, int h, in
     data[3] = (qwc + 1) | 0x50000000;
     TexAnim_SetGifTag(data + 4, 0, 0, 2, 0, 0, 1, qwc);
     tag[28] = (qwc + 2) | 0x30000000;
-    tag[29] = (u32)data & 0x7FFFFFFF;
+    tag[29] = (u32)(uptr)data & 0x7FFFFFFF;
     tag[30] = 0;
     tag[31] = 0;
     return tag + 32;

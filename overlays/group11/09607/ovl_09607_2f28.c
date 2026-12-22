@@ -4,12 +4,12 @@
 extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
-extern void func_01B061C0(s32, void *, void *);
-extern s32 func_01B072F0(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void func_01B0AC18(ParticleShake *, s32);
 extern void func_01B0B6C8(Burst *, s32);
-extern P8Task *func_01B06F90(P8TaskFn);
-extern void func_01B07158(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B02CE0(P8Task *);
 
 void func_01B02F28(void) {
@@ -29,11 +29,11 @@ void func_01B02F28(void) {
     scene->facing[1] = ang;
     scene->facing[2] = 0;
 
-    func_01B061C0(-1, scene->transform, scene->facing);
+    effect_target_make_scale_rot_mtx(-1, scene->transform, scene->facing);
     MMI_COPY_VEC_A3(scene->source, scene->offsetPoint);
 
     model = &scene->burstModel;
-    func_01B072F0(D_01B0BB70, model, 6, 17, 0, 0, 0.12f);
+    particle_mgr_start(D_01B0BB70, model, 6, 17, 0, 0, 0.12f);
     MMI_COPY_VEC_A3(scene->burstModel.position, scene->offsetPoint);
     model->heading = scene->facing[1];
     model->position[1] -= 1.0f;
@@ -57,8 +57,8 @@ void func_01B02F28(void) {
     SetImpactBurst(&scene->impact, 124);
     func_01B0B6C8(&scene->impact, 0x50);
 
-    task = func_01B06F90(func_01B02CE0);
+    task = effect_task_alloc(func_01B02CE0);
     task->arg.half[0] = 10;
     task->arg.half[1] = 46;
-    func_01B07158(task);
+    effect_task_enqueue(task);
 }

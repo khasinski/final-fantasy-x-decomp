@@ -8,16 +8,16 @@ static inline void copy_vec(void *dst, void *src) {
 extern MeshEffect09206 *D_01B0C888;
 extern P8PppMgr D_01B0C700;
 
-extern P8PObj *func_01B07E80(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B067D0(s32, void *);
-extern void func_01B06D50(s32, void *, void *);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_target_set_org_mtx(s32, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 
 void func_01B03F70(void) {
     MeshEffect09206 *s = D_01B0C888;
     P8PObj *obj = &s->objects[2];
     P8Vec *p8d0;
 
-    func_01B07E80(&D_01B0C700, obj, 2, 0, 0, 0, 0.2f);
+    particle_mgr_start(&D_01B0C700, obj, 2, 0, 0, 0, 0.2f);
     copy_vec(obj->trans.f, s->restorePosition.f);
     obj->rot.v.y = s->heading;
     obj->trans.v.y -= 120.0f;
@@ -26,9 +26,9 @@ void func_01B03F70(void) {
     s->poses[1].position.v.y -= 100.0f;
 
     p8d0 = s->transforms[2].r;
-    func_01B067D0(1, p8d0);
+    effect_target_set_org_mtx(1, p8d0);
     copy_vec(s->poses[2].rotation.f, s->poses[1].rotation.f);
     copy_vec(s->poses[2].position.f, s->poses[1].position.f);
-    func_01B06D50(1, p8d0, s->poses[2].rotation.f);
+    effect_target_make_scale_rot_mtx(1, p8d0, s->poses[2].rotation.f);
     copy_vec(s->transforms[2].r[3].f, s->poses[2].position.f);
 }

@@ -27,7 +27,7 @@ typedef struct {
     Ovl7030Item items[1]; /* 0x10 */
 } Ovl7030Pool;
 
-void func_01B07030(Ovl7030Pool *pool, u32 count)
+void opus_dissolve_sparks_init(Ovl7030Pool *pool, u32 count)
 {
     u32 i;
     Ovl7030Item *it;
@@ -47,7 +47,7 @@ void func_01B07030(Ovl7030Pool *pool, u32 count)
     }
 }
 
-void func_01B070C8(Ovl7030Pool *pool, float *src, u_long128 *vel)
+void opus_dissolve_sparks_emit(Ovl7030Pool *pool, float *src, u_long128 *vel)
 {
     Ovl7030Item *it;
     u32 c;

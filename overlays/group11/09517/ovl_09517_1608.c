@@ -21,7 +21,7 @@ typedef struct {
 extern u8 D_01B83780[];
 extern u8 D_01B00040[];
 extern EffectScriptWord D_01B00608[];
-extern void D_01B00B58(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8PppMgr D_01B086E8;
 extern u8 *D_01B08728;
 extern u8 *D_01B0872C;
@@ -32,18 +32,18 @@ extern Obj9517 *D_01B087B0;
 extern u8 *D_01B087B4;
 extern u8 D_01B0DF20[];
 
-extern void func_01B04C38(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B07BF0(EffectScript *, EffectScriptWord *);
 extern void func_01B018A0(void);
-extern void func_01B04220(int);
-extern P8Task *func_01B049B0(P8TaskFn);
-extern void func_01B04B78(P8Task *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B08100(void *);
 extern int func_01B07C10(EffectScript *);
-extern int func_01B03E90(P8Motion *);
-extern void func_01B04A30(void *);
-extern int func_01B04DF0(void *, void *);
-extern void func_01B04130(P8Motion *, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_task_free(void *);
+extern int particle_mgr_update(void *, void *);
+extern void effect_motion_seq_end(P8Motion *, int);
 extern void func_01B082A8(void *);
 
 void func_01B01720(P8Task *a0);
@@ -63,21 +63,21 @@ int func_01B01608(void)
     D_01B087B0 = (Obj9517 *)(base + 0x1A0000);
     s0 = &D_01B086E8;
     s0->cfg = P8ParticleConfig(D_01B0DF20, 0);
-    func_01B04C38(s0, D_01B00040, D_01B08728, 0x40000);
+    particle_mgr_init(s0, D_01B00040, D_01B08728, 0x40000);
     func_01B01828();
     func_01B07BF0(&D_01B08730, D_01B00608);
     func_01B018A0();
-    func_01B04220(1);
+    effect_set_map_color_mod(1);
 
-    task = func_01B049B0(func_01B01720);
+    task = effect_task_alloc(func_01B01720);
     task->group = 1;
-    func_01B04B78(task);
+    effect_task_enqueue(task);
 
     func_01B08100(D_01B087B0->sub390);
 
-    task = func_01B049B0(func_01B017B0);
+    task = effect_task_alloc(func_01B017B0);
     task->group = 2;
-    func_01B04B78(task);
+    effect_task_enqueue(task);
 
     return 0;
 }
@@ -86,12 +86,12 @@ void func_01B01720(P8Task *a0)
 {
     Obj9517 *s1 = D_01B087B0;
     int s0 = func_01B07C10(&D_01B08730);
-    int v1 = func_01B03E90(&D_01B08790);
+    int v1 = effect_motion_seq_update(&D_01B08790);
 
     if (s0 == 1 && v1 == 1) {
         s1->w664 = 1;
         func_01B01868();
-        func_01B04A30(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -99,9 +99,9 @@ void func_01B017B0(P8Task *a0)
 {
     Obj9517 *s0 = D_01B087B0;
 
-    if (func_01B04DF0(&D_01B086E8, D_01B0872C) == 1 && s0->w664 == 1) {
+    if (particle_mgr_update(&D_01B086E8, D_01B0872C) == 1 && s0->w664 == 1) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B00B58;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -124,6 +124,6 @@ void func_01B01868(void)
 {
     Obj9517 *s0 = D_01B087B0;
 
-    func_01B04130(&D_01B08790, 0);
+    effect_motion_seq_end(&D_01B08790, 0);
     func_01B082A8(s0->sub390);
 }

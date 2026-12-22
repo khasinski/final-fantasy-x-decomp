@@ -9,8 +9,8 @@ extern EffectScriptWord D_01B00758[];
 extern EffectScriptWord D_01B007D8[];
 extern EffectScript D_01B08408;
 
-extern void func_01B01BD8(s32, void *, s32);
-extern void func_01B05228(void *, void *, void *);
+extern void effect_target_get_pos(s32, void *, s32);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void func_01B07A88(EffectScript *, EffectScriptWord *);
 
 void ovl_09314_1140(void)
@@ -22,16 +22,16 @@ void ovl_09314_1140(void)
     EffectScriptWord *arg;
     s32 ang;
 
-    func_01B01BD8(-1, &v00, 3);
+    effect_target_get_pos(-1, &v00, 3);
     switch (D_01B008D4) {
     case 1:
         arg = D_01B006A8;
         break;
     case 2:
-        func_01B01BD8(0, &v10, 3);
-        func_01B05228(&v20, &v00, &v10);
-        func_01B01BD8(1, &v10, 3);
-        func_01B05228(&v30, &v00, &v10);
+        effect_target_get_pos(0, &v10, 3);
+        vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
+        effect_target_get_pos(1, &v10, 3);
+        vec3_dir_to_pitch_yaw(&v30, &v00, &v10);
         ang = (s32)((v30.y * 180.0f) / 3.1415927f - (v20.y * 180.0f) / 3.1415927f);
         ang = (ang >= 0) ? ang : -ang;
         if (ang > 180) {

@@ -180,7 +180,7 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     int idx0;
     int idx;
     int last;
-    ShapeAnimation **ref;
+    DISC_WORD(ShapeAnimation) *ref;
     float t;
     float dt;
     float step;
@@ -209,7 +209,7 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     wk.shape.draw.flags = 0x80;
     ref = &g_PppCurrentHeapMgr->tbl[ev->id];
     wk.shape.draw.field18 = 0; /* DEBT(ORDER): between the table lookup and its load */
-    anm = *ref;
+    anm = DISC_PTR(ShapeAnimation, *ref);
     ent = &anm->frames[w->frame];
     wk.shape.draw.matrix = wk.projected;
     __builtin_memset(&wk.shape.draw.params, 0, sizeof(u32));
@@ -314,7 +314,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
     int idx0;
     int idx;
     int last;
-    ShapeAnimation **ref;
+    DISC_WORD(ShapeAnimation) *ref;
     float t;
     float dt;
     float step; /* DEBT(FAKE): first holds the alpha fade of slot 1 (one register, $f22) */
@@ -344,7 +344,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
     wk.shape.draw.flags = 0x80;
     ref = &g_PppCurrentHeapMgr->tbl[ev->id];
     wk.shape.draw.field18 = 0; /* DEBT(ORDER): between the table lookup and its load */
-    anm = *ref;
+    anm = DISC_PTR(ShapeAnimation, *ref);
     ent = &anm->frames[w->frame];
     wk.shape.draw.matrix = wk.projected;
     wk.shape.draw.params.depthBias = 0;

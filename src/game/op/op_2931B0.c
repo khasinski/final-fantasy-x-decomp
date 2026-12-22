@@ -5,6 +5,7 @@
 #define op_deg_get _hdr_op_deg_get
 #define TkRestartSyncH _hdr_TkRestartSyncH
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/oef2_sound.h"
 #include "ffx/oef2_range.h"
 #include "vu0.h"
@@ -280,7 +281,7 @@ void op_loop_end_ffx(void)
         TkRestartSyncH(3);
         func_206C3F8(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
         heap = &g_OpPartHeapMgr.main;
-        cue = (int)heap->last - (int)heap->first;
+        cue = (sptr)heap->last - (sptr)heap->first;
         func_206C3F8(heap->used, cue / 2, 0x801);
         func_206C3F8(g_OpEffectPacketCursor - g_OpEffectPacketBufPtr, 0xC0000, 0x802);
         if (hw->b1 != 0) {
@@ -516,7 +517,7 @@ int opd_heap_seg_size_sum(u8 *p)
     return total;
 }
 
-void op_heap_display_set_heap(int a, int b) {
+void op_heap_display_set_heap(sptr a, int b) {
     if (g_OpDebugMode != 0) {
         func_206C3B8(b);
         func_206C440(a, b);
@@ -690,10 +691,10 @@ int op_oef2_sep_is_loaded(Oef2SoundCue *o) {
     int i;
     int key;
 
-    if ((u32)o->data.sep <= 0x100000) {
+    if (o->data.address <= 0x100000) {
         return 0;
     }
-    key = o->data.sep->id;
+    key = DISC_PTR(SepHeader, o->data.address)->id;
     for (i = 0; i < OEF2_CUE_CAPACITY; i++) {
         if (g_OpOef2SepRefTable[i].id == key) {
             return 1;
@@ -711,10 +712,11 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
     Oef2SoundRef *e;
     SepHeader *p;
     int i;
+    s32 bankRef;
     SqsBankHdr *bank;
 
     if (op_oef2_sep_is_loaded(o) == 0) {
-        p = o->data.sep;
+        p = DISC_PTR(SepHeader, o->data.address);
         e = g_OpOef2SepRefTable;
         for (i = 0; i < OEF2_CUE_CAPACITY; i++, e++) {
             if (e->id == 0) {
@@ -726,10 +728,11 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
         }
     done:
     }
-    bank = o->bankRef.bank;
-    if ((s32)bank <= 0) {
+    bankRef = o->bankRef.encoded;
+    if (bankRef <= 0) {
         return 0;
     }
+    bank = DISC_PTR(SqsBankHdr, bankRef);
     SndStandbyBattleWave(bank, SndGetWaveSize(bank));
     return 1;
 }
@@ -753,14 +756,14 @@ void op_oef2_stream_load(Oef2SoundCue *ent, int ch, int unused)
     void *p;
 
     if (ent != 0) {
-        p = ent->data.stream;
+        p = DISC_PTR(void, ent->data.address);
         if (ent->type == OEF2_CUE_STREAM) {
             g_OpBattleStreamOn = 1;
             if (ch == 0) {
-                V6_D76F0((int)p, 0);
+                V6_D76F0((sptr)p, 0);
                 g_OpOef2StreamCueRefs[0] = ent;
             } else {
-                V6_D76F0(0, (int)p);
+                V6_D76F0(0, (sptr)p);
                 g_OpOef2StreamCueRefs[1] = ent;
             }
         }
@@ -790,14 +793,14 @@ void op_oef2_sep_free_all(int flags)
 
 /* Only relocated SEP pointers carry a readable sound ID. */
 int op_oef2_sep_number_get(Oef2SoundCue *h) {
-    if ((u32)h->data.sep <= 0x100000) {
+    if (h->data.address <= 0x100000) {
         return -1;
     }
-    return h->data.sep->id;
+    return DISC_PTR(SepHeader, h->data.address)->id;
 }
 
 int func_002943E0(PtrHolderC *h) {
-    if ((u32)h->pC <= 0x100000) {
+    if ((uptr)h->pC <= 0x100000) {
         return -1;
     }
     return h->pC->v2;
@@ -813,7 +816,7 @@ int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg)
 fail:
         return -1;
     }
-    if (ent->data.sep == 0) {
+    if (ent->data.address == 0) {
         goto fail; /* DEBT(GOTO): shares early return block across second check */
     }
     q->count = count + 1;

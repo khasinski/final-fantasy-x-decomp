@@ -7,7 +7,7 @@ typedef struct {
 } V3_1ed0;
 
 
-extern void func_01B06F30(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 void ovl_09650_1ed0(void)
 {
@@ -95,7 +95,7 @@ void ovl_09650_1ed0(void)
                 *(float *)(s0 + 0xC) = 1.0f;
                 *(s32 *)(s0 + 0xAC) = (s32)(((*(float *)(s0 + 0x8) - min_z) / span_z) * 10.0f) + (func_002EFD78() % 3);
                 sceVu0ApplyMatrix((float *)s0, mtx0, (float *)s0);
-                func_01B06F30(vecA0, vec90, (float *)s0);
+                vec3_dir_to_pitch_yaw(vecA0, vec90, (float *)s0);
                 sceVu0UnitMatrix(mtx40);
                 sceVu0RotMatrixY(mtx40, mtx40, vecA0[1]);
                 vec80[0] = 0.0f;

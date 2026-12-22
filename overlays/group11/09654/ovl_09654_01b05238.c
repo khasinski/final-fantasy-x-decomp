@@ -9,9 +9,9 @@ typedef struct {
 
 struct Oef2Hdr;
 extern struct Oef2Hdr g_sym_67a0;
-extern void g_fn_8d70(int, void *, int);
+extern void effect_target_get_pos(int, void *, int);
 extern AnimatedParticleSlot *g_fn_f728(void);
-extern void g_fn_cfb8(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 
 void func_01B05238(int a0, int a1, float f12)
@@ -19,7 +19,7 @@ void func_01B05238(int a0, int a1, float f12)
     Vec7A08 pos;
     int i;
 
-    g_fn_8d70(a0, &pos, 0);
+    effect_target_get_pos(a0, &pos, 0);
     pos.y = f12;
     i = 0;
     do {
@@ -27,7 +27,7 @@ void func_01B05238(int a0, int a1, float f12)
         if (p == 0) {
             break;
         }
-        g_fn_cfb8(&p->animation, op_oef2_a_get(&g_sym_67a0, 9, 1));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_sym_67a0, 9, 1));
         MMI_COPY_VEC_A3(&p->pos, &pos);
         {
             float f20 = -0.01f;
@@ -53,7 +53,7 @@ void func_01B05238(int a0, int a1, float f12)
             if (p == 0) {
                 break;
             }
-            g_fn_cfb8(&p->animation, op_oef2_a_get(&g_sym_67a0, 9, 2));
+            shape_player_init(&p->animation, op_oef2_a_get(&g_sym_67a0, 9, 2));
             MMI_COPY_VEC_A3(&p->pos, &pos);
             i++;
             p->pos[0] += op_random(2.0f);

@@ -1,6 +1,7 @@
 /* tu_320 0x2a2220-0x2a43d8: medium; ~opu_rgba_en (config/tu_map.tsv) */
 /* OP character shading, texture transfers and palette animation. */
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/opus_operand.h"
 #include "ffx/dma_channel.h"
 #include "ffx/gs_env.h"
@@ -42,11 +43,11 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
     s16 *pc = (s16 *)instruction;
     ScriptSub *sub = th->sub;
     /* DEBT(REG): Reuse v0 for overlay limit, flag mask, status index, and bytecode offset. */
-    register s32 r2 __asm__("$2") = 0x01AFFFFF;
+    register sptr r2 __asm__("$2") = 0x01AFFFFF;
     /* DEBT(REG): Keep the opcode flags in t0 across dispatch. */
     register u16 flags __asm__("$8") = th->flags;
     /* DEBT(REG): Retain the address comparison in t1 until the shared color path. */
-    register u32 is_hi __asm__("$9") = (u32)sub > (u32)r2;
+    register u32 is_hi __asm__("$9") = (uptr)sub > (uptr)r2;
     /* DEBT(REG): Use a0 for the character table lookup and status entry. */
     register Chr **hd __asm__("$4") = owu_chr_hd;
     Chr *chr = hd[sub->characterId];
@@ -117,7 +118,7 @@ u16 *opu_rgba_en(ScriptThread *th, u16 *instruction)
     case 0x2000:
         {
             s32 o2 = pc[2];
-            r2 = (s32)OPUS_FLOAT_AT(sub, o2);
+            r2 = (sptr)OPUS_FLOAT_AT(sub, o2);
             /* DEBT(ORDER): Keep r2 live here to preserve instruction scheduling. */
             __asm__("" : "+r"(r2), "+r"(pc));
             f = *(float *)r2;
@@ -492,7 +493,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x1000:
-        if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (u32)p <= 0x01FFFFFFU) {
+        if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (uptr)p <= 0x01FFFFFFU) {
             p += 2;
             break;
         }
@@ -541,16 +542,16 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                             /* DEBT(REG): Retain the second palette destination in a1 across the texture clear. */
                             register void **c1 __asm__("$5");
                             void **t0;
-                            c0 = (void **)((u32)off0_c + (u32)clut_b);
-                            c1 = (void **)((u32)r4 + (u32)clut_b);
+                            c0 = (void **)((uptr)off0_c + (uptr)clut_b);
+                            c1 = (void **)((uptr)r4 + (uptr)clut_b);
                             /* DEBT(ORDER): Keep c0, c1 live here to preserve instruction scheduling. */
                             __asm__ volatile("" : "+r"(c1) : "r"(c0));
-                            t0 = (void **)((u32)off0_c + (u32)tex_b);
+                            t0 = (void **)((uptr)off0_c + (uptr)tex_b);
                             *t0 = 0;
                             /* DEBT(ORDER): Clear the first texture before forming the second texture address. */
                             __asm__("");
                             {
-                                void **t1 = (void **)((u32)r4 + (u32)tex_b);
+                                void **t1 = (void **)((uptr)r4 + (uptr)tex_b);
                                 /* DEBT(ORDER): Keep t1 live here to preserve instruction scheduling. */
                                 __asm__("");
                                 *c0 = 0;
@@ -569,7 +570,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
     case 0x2000:
         {
             s16 *p_next;
-            if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (u32)p <= 0x01FFFFFFU) {
+            if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (uptr)p <= 0x01FFFFFFU) {
                 p_next = p + 2;
                 goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -609,7 +610,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                     off = idx * sizeof(g_OpusHandlePool.tex[0]);
                     tex_p = (u8 *)((HandlePool *)pool)->tex;
                     p_next = p + 2;
-                    tp = (Oef2Texture **)((u32)off + (u32)tex_p);
+                    tp = (Oef2Texture **)((uptr)off + (uptr)tex_p);
                     /* DEBT(ORDER): Keep tp live here to preserve instruction scheduling. */
                     __asm__("" : "+r"(pool));
                     r4 = 0;
@@ -766,13 +767,13 @@ u16 *opu_clut_load(ScriptThread *o, u16 *instruction)
         cursor = &big[v & 7];
         slot = cursor;
         *(u_long128 *)((u8 *)cursor + offsetof(OpPaletteScratch, descriptor)) = *(u_long128 *)s;
-        op_rgb_to_hsv(slot->hsv, s->data, opClutColorCount(s));
+        op_rgb_to_hsv(slot->hsv, DISC_PTR(void, s->data), opClutColorCount(s));
         x = slot->rgba;
         op_hsv_to_rgba(x, slot->hsv, opClutColorCount(s), (int)t->params[1].xyz[0], (int)t->params[1].xyz[1],
                        (int)t->params[1].xyz[2], (int)t->params[0].w);
         cursor = (u8 *)cursor + offsetof(OpPaletteScratch, descriptor);
         clut = cursor;
-        clut->data = x;
+        clut->data = DISC_ADDR(x);
         op_oef2_clut_load(clut, 1);
         op_free(o->pool.heap, big);
         break;
@@ -895,11 +896,11 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x4000:
-        op_gs_loadImage((const OpImageTransfer *)&p[2], (u8 *)((u32)p[1] << 16));
+        op_gs_loadImage((const OpImageTransfer *)&p[2], (u8 *)((uptr)p[1] << 16));
         p += 9;
         break;
     case 0x5000:
-        op_gs_store((const OpImageTransfer *)&p[2], (u_long128 *)((u32)p[1] << 16));
+        op_gs_store((const OpImageTransfer *)&p[2], (u_long128 *)((uptr)p[1] << 16));
         p += 9;
         break;
     }
@@ -1116,7 +1117,7 @@ void opus_frame_grab_path3(ScriptThread *p, u8 *t, int flag)
         A38_T(0x160) = t2;
         func_002DA610(z0, z1);
     }
-    sceDmaSend(g_OpDmaGif, (void *)((s32)p - (s32)0x80000000));
+    sceDmaSend(g_OpDmaGif, (void *)((sptr)p - (s32)0x80000000));
     func_002DA610(0, 0);
 }
 

@@ -5,9 +5,9 @@
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0DBB0;
 
-extern float func_01B01880(s32);
-extern void func_01B019A8(s32, float *, s32);
-extern void func_01B05690(ShapePlayer *, ShapeAnimation *);
+extern float effect_target_get_yaw(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B07E00(void);
 
 void ovl_09360_01b01330(void)
@@ -20,8 +20,8 @@ void ovl_09360_01b01330(void)
     AnimatedParticleSlot *p;
     s32 i;
 
-    ang = func_01B01880(-1);
-    func_01B019A8(-1, base, 3);
+    ang = effect_target_get_yaw(-1);
+    effect_target_get_pos(-1, base, 3);
 
     sceVu0UnitMatrix(&m1[0][0]);
     sceVu0RotMatrixY(&m1[0][0], &m1[0][0], ang);
@@ -55,7 +55,7 @@ void ovl_09360_01b01330(void)
         sceVu0MulMatrix(&m1[0][0], &m0[0][0], &m1[0][0]);
         sceVu0ApplyMatrix(off, &m1[0][0], off);
         sc = op_random_p(0.02f);
-        func_01B05690(&p->animation, op_oef2_a_get(&D_01B0DBB0, 9, 1));
+        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DBB0, 9, 1));
         p->pos[0] = base[0] + off[0];
         p->pos[1] = base[1] - 8.0f;
         p->pos[2] = base[2] + off[2];

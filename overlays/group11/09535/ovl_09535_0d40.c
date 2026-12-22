@@ -3,13 +3,13 @@
 extern int g_ovl_64a0;
 
 extern int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC);
-extern int fn_ovl_16d0(int);
+extern int effect_target_get_chr_id(int);
 
 int ovl_09535_0d40(void)
 {
     int dmg;
 
-    MsGetDamageInfoNext(g_ovl_64a0, fn_ovl_16d0(-1), 0, &dmg, 0);
+    MsGetDamageInfoNext(g_ovl_64a0, effect_target_get_chr_id(-1), 0, &dmg, 0);
     if (dmg >= 0) {
         return 0;
     }

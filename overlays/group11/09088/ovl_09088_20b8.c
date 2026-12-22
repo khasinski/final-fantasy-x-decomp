@@ -15,13 +15,13 @@ extern u8 g_pppChrScale[];
 extern void *g_pppPacketPtr;
 
 extern void _pppStartPart(Slot80 *, s32, PppPdt *, s32);
-extern void func_01B02038(void *, s32, s32, s32);
-extern void func_01B017F8(void *, void *);
+extern void particle_obj_init(void *, s32, s32, s32);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, void *);
 extern void sceVu0CopyVectorXYZ(void *, void *);
-extern s32 func_01B01B20(SoundSequence *);
+extern s32 effect_sound_seq_update_2d(SoundSequence *);
 
-SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx, s32 a3, s32 t0, s32 t1, float scale)
+SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 idx, s32 a3, s32 t0, s32 t1, float scale)
 {
     obj->position[0] = obj->position[1] = obj->position[2] = 0.0f;
     obj->position[3] = 1.0f;
@@ -29,12 +29,12 @@ SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx,
     g_PppCurrentHeapMgr = mgr;
     obj->angles[0] = obj->angles[1] = obj->angles[2] = obj->angles[3] = 0;
     _pppStartPart((Slot80 *)obj, 0x1000, mgr->cfg->parts[idx], 1);
-    func_01B02038(obj, a3, t0, t1);
-    func_01B026C0(&mgr->list, obj);
+    particle_obj_init(obj, a3, t0, t1);
+    effect_list_push_back(&mgr->list, obj);
     return obj;
 }
 
-s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
+s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
 {
     float m00[4][4];
     float m40[4][4];
@@ -50,11 +50,11 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
     if (a1 != 0) {
         g_pppPacketPtr = a1;
     }
-    func_01B017F8(g_pppScreenMatrix, g_pppCameraMatrix);
+    effect_copy_screen_camera_mtx(g_pppScreenMatrix, g_pppCameraMatrix);
     m40p = m40;
     sceVu0UnitMatrix(m40p);
 
-    while ((e = func_01B029B0(list)) != 0) {
+    while ((e = effect_list_iter_get(list)) != 0) {
         if (e->flags & 0x8000) {
             if (!(e->flags & 1)) {
                 if (e->delay == 0) {
@@ -101,12 +101,12 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                         g_PppCurrentHeapMgr = mgr;
                         _pppAllFreePObject(slot);
                         e->flags &= 0x7FFF;
-                        func_01B02820(list, e);
+                        effect_list_remove(list, e);
                     } else if (e->partCallbacks != 0) {
                         pppCallObjectCallbacks(slot, e->partCallbacks, 0);
                     }
                     if (e->sound != 0) {
-                        if (func_01B01B20(e->sound) == 1) {
+                        if (effect_sound_seq_update_2d(e->sound) == 1) {
                             e->sound = 0;
                         }
                     }
@@ -117,8 +117,8 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
             }
             cnt++;
         }
-        if (e == func_01B029B0(list)) {
-            func_01B02950(list);
+        if (e == effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
 

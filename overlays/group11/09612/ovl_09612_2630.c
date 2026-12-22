@@ -7,8 +7,8 @@ extern PartScene9612 *D_01B0A568;
 extern u8 D_01B0A448[];
 
 extern AnimatedParticleSlot *func_01B09A18(void);
-extern ShapeAnimation **func_01B06240(void *a0, s32 a1);
-extern void func_01B07078(ShapePlayer *, ShapeAnimation *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
@@ -52,7 +52,7 @@ void func_01B02630(void) {
             if (p == 0) {
                 break;
             }
-            func_01B07078(&p->animation, *func_01B06240(D_01B0A448, 3));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0A448, 3));
             sceVu0RotMatrixY(mat1_p, mat0, op_random(3.1415927f));
             vec0[2] = op_random_p(50.0f) + op_random_p(50.0f) + 10.0f;
             sceVu0ApplyMatrix(vec1_p, mat1_p, vec0_p);

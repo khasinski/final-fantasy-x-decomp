@@ -8,8 +8,8 @@ static inline void copy_vec(void *dst, void *src) {
 }
 
 
-extern void func_01B064F8(float *, float);
-extern float func_01B06068(float, float, float, float, float);
+extern void mtx_scale_xyz(float *, float);
+extern float bezier_eval_cubic(float, float, float, float, float);
 extern void func_01B06B70(void *, float *, float *);
 
 typedef struct {
@@ -34,7 +34,7 @@ void func_01B01CA0(void) {
     s32 i;
 
     sceVu0UnitMatrix(mat);
-    func_01B064F8(mat, 0.06f);
+    mtx_scale_xyz(mat, 0.06f);
 
     it = (Item1CA0_09436_1ca0 *)(s + 0x1220);
     for (i = 0; i < 16; it++, i++) {
@@ -45,12 +45,12 @@ void func_01B01CA0(void) {
             it->unk3A0--;
             t = (float)it->unk3A0 / (float)it->unk3A4;
             for (j = 0; j < 3; j++) {
-                vec[j] = func_01B06068(it->p30[j], it->p20[j], it->p10[j], it->p00[j], t);
+                vec[j] = bezier_eval_cubic(it->p30[j], it->p20[j], it->p10[j], it->p00[j], t);
             }
             func_01B06B70(it->unk170, mat, vec);
             if (it->unk3A0 == 0) {
                 u8 *obj = it->unk40;
-                func_01B05548(D_01B09290, obj, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(D_01B09290, obj, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->unk40 + 0xD0, it->p30);
                 *(float *)(obj + 0xD4) -= 0.5f;

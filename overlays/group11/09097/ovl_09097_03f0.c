@@ -9,8 +9,8 @@ extern int g_53f4;
 
 extern int fn_0590(void);
 extern void fn_05d0(void);
-extern void fn_04a0(void);
-extern void fn_04f0(void);
+extern void effect_run_camera_tasks(void);
+extern void effect_run_update_tasks(void);
 
 int ovl_09097_03f0(void)
 {
@@ -28,7 +28,7 @@ int ovl_09097_03f0(void)
         return 0;
     }
     fn_05d0();
-    g_hdr[3] = fn_04a0;
-    g_hdr[4] = fn_04f0;
+    g_hdr[3] = effect_run_camera_tasks;
+    g_hdr[4] = effect_run_update_tasks;
     return 0;
 }

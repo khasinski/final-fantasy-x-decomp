@@ -41,11 +41,11 @@ typedef struct TaskObj {
 
 extern QWord g_GsEnvTestEntry;
 
-TaskObj *func_01B07B20(void (*fn)(TaskObj *));
-void func_01B07CE8(TaskObj *t);
-void func_01B07BA0(TaskObj *t);
+TaskObj *effect_task_alloc(void (*fn)(TaskObj *));
+void effect_task_enqueue(TaskObj *t);
+void effect_task_free(TaskObj *t);
 void func_01B0C598(BlurObj *obj);
-float func_01B08968(float a0, float a1, float a2, float a3);
+float bezier_eval_quad(float a0, float a1, float a2, float a3);
 
 void func_01B0C2A0(TaskObj *t);
 
@@ -57,9 +57,9 @@ void func_01B0C258(BlurObj *a0, s32 a1)
     a0->w108 = a1;
     a0->w104 = a1;
     a0->w10C = 8;
-    t = func_01B07B20(func_01B0C2A0);
+    t = effect_task_alloc(func_01B0C2A0);
     t->p14 = a0;
-    func_01B07CE8(t);
+    effect_task_enqueue(t);
 }
 
 void func_01B0C2A0(TaskObj *t)
@@ -105,7 +105,7 @@ void func_01B0C2A0(TaskObj *t)
 
     f21 = (float)s1->w114;
     f20 = (float)s1->w118;
-    sc = func_01B08968(s1->fF8, s1->fFC, s1->f100, (float)(s1->w104 - s1->w108) / (float)s1->w104);
+    sc = bezier_eval_quad(s1->fF8, s1->fFC, s1->f100, (float)(s1->w104 - s1->w108) / (float)s1->w104);
 
     p->q = 0;
     p->d[0] = 0x602B400000008001ULL;
@@ -151,7 +151,7 @@ void func_01B0C2A0(TaskObj *t)
         s1->a >>= 1;
         if (s1->w10C <= 0) {
             s1->h126 |= 0x8000;
-            func_01B07BA0(t);
+            effect_task_free(t);
         } else {
             s1->w10C--;
         }

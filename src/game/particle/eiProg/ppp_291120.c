@@ -158,7 +158,7 @@ void pppKeOfsPt(ScriptWork *base, KeOfsPtKey *key, T6_PrEnt *ctx)
         if (key->model == 0xFFFF) {
             return;
         }
-        h = g_PppCurrentHeapMgr->res[key->model].shape;
+        h = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[key->model].shape);
         KeOfsPtCenter(&w->center, h);
     }
     w->translation.x += key->translationDelta[0];
@@ -184,7 +184,7 @@ void pppKeOfsMatXYZ(ScriptWork *base, PropertyEvent *event, T6_PrEnt *ctx)
     Vec4 pivot;
     Vec4 transformed;
     Vec4 *matrix = base->m10;
-    s32 *slots = ctx->slot;
+    s32 *slots = PROPERTY_SLOTS(ctx);
     s32 scaleOffset = slots[2] + sizeof(ScriptWork);
     s32 workOffset = slots[0] + sizeof(ScriptWork);
     s32 angleOffset = slots[1] + sizeof(ScriptWork);
@@ -383,7 +383,7 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     }
     {
         T6_LtRes *res = &g_PppCurrentHeapMgr->res[param->model];
-        mdl = res->shape;
+        mdl = DISC_PTR(OmdH, res->shape);
     }
     if (mdl->flag & 1) {
         draw.flags = 0xC0;
@@ -439,7 +439,7 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     draw.flags = 0xC0;
     {
         T6_LtRes *res = &g_PppCurrentHeapMgr->res[param->model];
-        mdl = res->shape;
+        mdl = DISC_PTR(OmdH, res->shape);
     }
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
@@ -501,7 +501,7 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     }
     {
         T6_LtRes *res = &g_PppCurrentHeapMgr->res[param->motion.resIdx];
-        mdl = res->shape;
+        mdl = DISC_PTR(OmdH, res->shape);
     }
     if (mdl->flag & 1) {
         draw.flags = 0xC0;
@@ -569,19 +569,7 @@ void pppNeiPointLightAdd(ScriptWork *base, const ScriptWorkRef *param, float *ou
     pos.vec.x = p->x;
     pos.vec.y = p->y;
     pos.vec.z = p->z;
-    __asm__ volatile("lqc2     $vf9, 0(%1)\n"
-                     "lqc2     $vf10, 0(%2)\n"
-                     "vsub.xyz $vf10, $vf10, $vf9\n"
-                     "vmul.xyz $vf10, $vf10, $vf10\n"
-                     "vaddy.x  $vf10, $vf10, $vf10y\n"
-                     "vaddz.x  $vf10, $vf10, $vf10z\n"
-                     "vsqrt    Q, $vf10x\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf10, $vf0, Q\n"
-                     "qmfc2.ni %0, $vf10"
-                     : "=r"(dist)
-                     : "r"(&pos), "r"(objectPosition)
-                     : "memory");
+    VU0_DISTANCE_XYZ_VF9(dist, &pos, objectPosition);
     r = src->radius.value;
     if (r < dist) {
         dist = (r / dist) * (1.0 / 64.0);
@@ -653,13 +641,13 @@ void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *para
     }
 
     {
-        ShapeAnimation **entry = g_PppCurrentHeapMgr->tbl + param->shape;
+        DISC_WORD(ShapeAnimation) *entry = g_PppCurrentHeapMgr->tbl + param->shape;
         s32 ofs;
         shapeWork.draw.field18 = 0;
         *(u64 *)&shapeWork.draw.params = 0; /* DEBT(CAST): preserve the single doubleword clear after the matrix store. */
         shapeWork.draw.matrix = shapeWork.draw.secondMatrix = base->m50;
         shapeWork.draw.flags = 0x80;
-        hdr = *entry;
+        hdr = DISC_PTR(ShapeAnimation, *entry);
         key = &hdr->frames[w->frame.word];
         ofs = key->offset;
         shapeWork.draw.packet = g_pppPacketPtr;

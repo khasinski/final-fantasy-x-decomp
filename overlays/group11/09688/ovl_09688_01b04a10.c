@@ -33,9 +33,9 @@ void func_01B04A10(P8Task *a0)
     if (ent->remaining <= 0) {
         s32 cnt;
         func_01B04918(ent, ent->rotation, subB->mode);
-        func_01B0A0B8(&D_01B0DBE0, &ent->object);
+        particle_mgr_free(&D_01B0DBE0, &ent->object);
         cnt = subB->completed;
         subB->completed = cnt + 1;
-        func_01B09968(a0);
+        effect_task_free(a0);
     }
 }

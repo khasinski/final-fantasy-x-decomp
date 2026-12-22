@@ -25,8 +25,8 @@ extern int Ch_SetSequence(void *, s32);
 extern void Ch_SetSysMotion(void *chr, int grp, int idx);
 extern s32 Ch_GetSeqFrame(void *);
 extern void func_01B05528(void *);
-extern void func_01B06768(MotionCtrl *, s32);
-extern void func_01B06770(MotionCtrl *, s32);
+extern void effect_motion_seq_set_speed(MotionCtrl *, s32);
+extern void effect_motion_seq_end(MotionCtrl *, s32);
 
 s32 func_01B064C0(MotionCtrl *ctrl) {
     MotionEntry *entry;
@@ -62,7 +62,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
             entry = &ctrl->entries[ctrl->idx];
             switch (entry->cmd) {
             case -2:
-                func_01B06768(ctrl, entry->arg);
+                effect_motion_seq_set_speed(ctrl, entry->arg);
                 continue;
             case -3:
                 Ch_MotionSetNextHokan(ctrl->unk0C, 0);
@@ -99,23 +99,23 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
 
         switch (entry->arg) {
         case -1:
-            func_01B06770(ctrl, 0);
+            effect_motion_seq_end(ctrl, 0);
             break;
         case -2:
             ctrl->timer = 0;
             ctrl->unk1A = 0;
             break;
         case -3:
-            func_01B06770(ctrl, 1);
+            effect_motion_seq_end(ctrl, 1);
             break;
         case -4:
             ctrl->done = 1;
             break;
         case -5:
-            func_01B06770(ctrl, 3);
+            effect_motion_seq_end(ctrl, 3);
             break;
         case -6:
-            func_01B06770(ctrl, 2);
+            effect_motion_seq_end(ctrl, 2);
             break;
         case -7:
             if (frames <= 0) {

@@ -7,7 +7,7 @@ typedef struct {
     void *w104;
 } Ovl09318Ctx;
 
-extern void fn_ovl_1658(int, int, float *, float *);
+extern void effect_target_get_bone_pos(int, int, float *, float *);
 
 void ovl_09318_0d98(Ovl09318Ctx *ctx)
 {
@@ -17,6 +17,6 @@ void ovl_09318_0d98(Ovl09318Ctx *ctx)
     v[1] = 400.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    fn_ovl_1658(-1, 14, v, &ctx->fD0);
+    effect_target_get_bone_pos(-1, 14, v, &ctx->fD0);
     ctx->w104 = 0;
 }

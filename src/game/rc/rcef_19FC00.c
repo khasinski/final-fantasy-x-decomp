@@ -21,7 +21,7 @@ void Sg_Blur(int);
 int MsGetEff2Chr(int);
 
 
-void rcefMainInit(RcefMainCtx *o, int a1, u8 *a2, int a3, int t0, u8 *t1, int t2, T6_PrOps **t3, HeapMgr *env)
+void rcefMainInit(RcefMainCtx *o, int a1, u8 *a2, sptr a3, int t0, u8 *t1, int t2, T6_PrOps **t3, HeapMgr *env)
 {
     int i;
 
@@ -52,9 +52,9 @@ void rcefMainInit(RcefMainCtx *o, int a1, u8 *a2, int a3, int t0, u8 *t1, int t2
         op_oef2_set2(o->res);
         d = op_oef2_a_get(o->res, 8, i);
         o->par_tbl[i] = d;
-        o->heap->res = d->header.res;
-        o->heap->tbl = d->header.tbl;
-        o->heap->grp = d->header.grp;
+        o->heap->res = DISC_PTR(struct T6_LtRes, d->header.res);
+        o->heap->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), d->header.tbl);
+        o->heap->grp = DISC_PTR(struct T6_LtGrp, d->header.grp);
         _pppInitData(&d->header, t3[i]);
     }
     if (FFXIsDebug() != 0 && FFXIsPC() != 0) {
@@ -266,9 +266,9 @@ void rcefColorSetManual(int a)
     }
 }
 
-void *rcefColorDrawBuffered(int, void *, u32, u8, u8);
+void *rcefColorDrawBuffered(void *, void *, u32, u8, u8);
 void *op_flash_ot(void *, u32, u8, u8);
-void rcefColorDrawImmediate(int, u32, u8, u8);
+void rcefColorDrawImmediate(void *, u32, u8, u8);
 
 void rcefColorUpdate(RcefMainCtx *ctx)
 {
@@ -320,13 +320,13 @@ void rcefColorUpdate(RcefMainCtx *ctx)
 
         switch (ctx->color.mode) {
         case 1:
-            g_pppPacketPtr = rcefColorDrawBuffered((int)ctx, g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            g_pppPacketPtr = rcefColorDrawBuffered(ctx, g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 2:
             g_pppPacketPtr = op_flash_ot(g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 3:
-            rcefColorDrawImmediate((int)ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            rcefColorDrawImmediate(ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         }
     }
@@ -355,7 +355,7 @@ int rcPacketDataCloseAdr(RcefPktCtx *);
 void rcPacketDataDraw(RcefPktCtx *);
 void rcefColorSendDma(void *, void *);
 
-void *rcefColorDrawBuffered(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
+void *rcefColorDrawBuffered(void *prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
 {
     RcefPktCtx ctx;
     u32 xy[4];
@@ -408,7 +408,7 @@ void *rcefColorDrawBuffered(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha
     p++;
     ctx.cur = p;
     rcPacketDataCloseAdr(&ctx);
-    op_func_before_ot_set(rcefColorSendDma, (void *)prio, ctx.head, 1);
+    op_func_before_ot_set(rcefColorSendDma, prio, ctx.head, 1);
     return ctx.cur;
 }
 
@@ -421,7 +421,7 @@ void rcefColorSendDma(void *priority, void *packet) {
     sceDmaSync(temp_16, 0, 0);
 }
 
-void rcefColorDrawImmediate(int unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
+void rcefColorDrawImmediate(void *unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
 {
     RcefPktCtx ctx;
     u32 xy[4];
@@ -961,22 +961,22 @@ void rcefParProc(void *b)
     int i;
     Slot80 *pp;
     struct T6_LtRes *res;
-    ShapeAnimation **tbl;
+    DISC_WORD(ShapeAnimation) *tbl;
     struct T6_LtGrp *grp;
 
     if (o->flags & 1) {
         t = &o->tbl->header;
         pp = &o->part;
         h = g_PppCurrentHeapMgr;
-        res = t->res;
-        tbl = t->tbl;
-        grp = t->grp;
+        res = DISC_PTR(struct T6_LtRes, t->res);
+        tbl = DISC_PTR(DISC_WORD(ShapeAnimation), t->tbl);
+        grp = DISC_PTR(struct T6_LtGrp, t->grp);
         h->res = res;
         h->tbl = tbl;
         h->grp = grp;
         if (!(o->flags & 2)) {
             g_PppCurrentHeapMgr = h;
-            _pppStartPart(pp, 0x1000, t->parts[o->idx], 1);
+            _pppStartPart(pp, 0x1000, DISC_PTR(PppPdt, DISC_PTR(DISC_WORD(PppPdt), t->parts)[o->idx]), 1);
             o->flags |= 2;
         }
         pppSetMatrix(pp);

@@ -26,14 +26,14 @@ extern void *D_01B08A94;
 extern Oef2Hdr D_01B0E1E0;
 
 extern void *MsGetChrHandle(int);
-extern void func_01B04648(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B012C8(void);
 extern void func_01B01408(void);
 extern void func_01B07CB0(EffectScript *, EffectScriptWord *);
-extern void func_01B03C30(int);
+extern void effect_set_map_color_mod(int);
 extern void func_01B08860(void *, int);
-extern P8Task *func_01B043C0(P8TaskFn);
-extern void func_01B04588(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B082C8(void *, int);
 extern void func_01B01170(P8Task *);
 extern void func_01B01260(P8Task *);
@@ -57,22 +57,22 @@ int func_01B01000(void)
         D_01B00A90.pBC = h;
     }
     w->cfg = op_oef2_a_get(&D_01B0E1E0, 8, 0);
-    func_01B04648(w, D_01B00040, base, 0x40000);
+    particle_mgr_init(w, D_01B00040, base, 0x40000);
     func_01B012C8();
     func_01B01408();
     func_01B07CB0(&D_01B08990, D_01B00810);
     func_01B07CB0(&D_01B089F0, D_01B00938);
-    func_01B03C30(1);
+    effect_set_map_color_mod(1);
     func_01B08860(base + 0x1D0000, 0x10);
 
-    t = func_01B043C0(func_01B01170);
+    t = effect_task_alloc(func_01B01170);
     t->group = 1;
-    func_01B04588(t);
+    effect_task_enqueue(t);
 
     func_01B082C8(base + 0x1B0000, 0x400);
 
-    t = func_01B043C0(func_01B01260);
+    t = effect_task_alloc(func_01B01260);
     t->group = 2;
-    func_01B04588(t);
+    effect_task_enqueue(t);
     return 0;
 }

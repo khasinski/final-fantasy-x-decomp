@@ -1,6 +1,7 @@
 /* tu_332 0x2cec08-0x2ceff0: medium; unk_2CEC08 (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: bitfield/size helpers and wrappers (see w10.h). */
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 
@@ -184,26 +185,26 @@ int op_shape_packet_size(OpShapePacket *packet)
 
 void *op_shape_entry_link(u8 *resource, int index) {
     OpResHdr *hdr = (OpResHdr *)resource;
-    u32 entryAddress;
-    s32 value;
+    uptr entryAddress;
+    u32 value;
 
     entryAddress = hdr->tblOff;
     if (entryAddress > 0xFFFFF) {
         entryAddress += index * 4;
-        value = *(s32 *)entryAddress;
-        if (value == (s32)resource) {
+        value = *DISC_PTR(u32, entryAddress);
+        if (value == DISC_ADDR(resource)) {
             value = 0;
         }
-        return (void *)value;
+        return DISC_PTR(void, value);
     }
 
     entryAddress += index * 4;
-    entryAddress += (u32)resource;
-    value = *(s32 *)entryAddress;
+    entryAddress += (uptr)resource;
+    value = *(u32 *)entryAddress;
     if (value == 0) {
         return 0;
     }
-    return (void *)(value + (s32)resource);
+    return (void *)((s32)value + (sptr)resource);
 }
 
 void op_shape_draw_dual(void *data, void *draw) {

@@ -120,7 +120,7 @@ void opu_debug_check(void)
     OpusPool *obj1;
     u32 p2;
     u32 p3;
-    s32 i;
+    sptr i;
     s16 speed;
     s32 pause_and;
 
@@ -359,7 +359,7 @@ do_tgt:
                         if (DBG.b3E >= i) {
                             DBG.b3E = 0;
                         }
-                        i = (s32)opd_target_handle_by_index(DBG.b3E);
+                        i = (sptr)opd_target_handle_by_index(DBG.b3E);
                         if (i != 0) {
                             float pos[4];
                             Ch_OptposGet((Chr *)i, 0, pos);
@@ -1791,7 +1791,7 @@ void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target)
     {
         DmaChannel *ch = g_OpDmaGif;
         u32 mask = 0x80000000U;
-        sceDmaSend(ch, (void *)((u32)pkt - mask));
+        sceDmaSend(ch, (void *)((uptr)pkt - mask));
     }
     func_002DA610(0, 0);
 }

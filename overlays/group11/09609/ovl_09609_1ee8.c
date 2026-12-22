@@ -19,7 +19,7 @@ extern void func_01B01550(void);
 extern void func_01B01A40(void *arg0, void *arg1);
 extern void func_01B020C0(void);
 extern s32 func_01B02818(void);
-extern void func_01B073A8(s32);
+extern void effect_target_get_chr_id(s32);
 
 void func_01B01EE8(void) {
     D_01B0E1A0 = 0;
@@ -32,7 +32,7 @@ void func_01B01EE8(void) {
 }
 
 void func_01B01F58(EffectScript *arg0) {
-    func_01B073A8(-1);
+    effect_target_get_chr_id(-1);
     switch (D_01B0E1A0) {
     case 0:
         D_01B0E19C--;

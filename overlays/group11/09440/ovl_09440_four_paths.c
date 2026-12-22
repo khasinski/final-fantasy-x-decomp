@@ -1,11 +1,11 @@
 /* Set up four curved paths from the effect origin to the battle position. */
 #include "paths.h"
 
-extern void **func_01B06740(P8PppMgr *, int);
-extern void func_01B06FE8(void *, void *, void *), func_01B03890(int, void *, int);
+extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
+extern void vec3_add_rotated_offset(void *, void *, void *), effect_target_get_pos(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
-extern PathTask *func_01B05E50(void (*)(PathTask *));
-extern void func_01B06018(PathTask *);
+extern PathTask *effect_task_alloc(void (*)(PathTask *));
+extern void effect_task_enqueue(PathTask *);
 
 /* DEBT(REG): The retail VU transfers use alternating integer registers. */
 #define INTERPOLATE(out, start, end, weight, reg) do { \
@@ -28,8 +28,8 @@ extern void func_01B06018(PathTask *);
         P8PppMgr *asset; \
         scale = 0.012f; \
         asset = &D_01B0A1F8; \
-        func_01B061B0(asset, &path->moving, 2, 0, 0, 0, scale); \
-    } else func_01B061B0(&D_01B0A1F8, &path->moving, (type), 0, 0, 0, (narrow) ? 0.012f : 0.008f); \
+        particle_mgr_start(asset, &path->moving, 2, 0, 0, 0, scale); \
+    } else particle_mgr_start(&D_01B0A1F8, &path->moving, (type), 0, 0, 0, (narrow) ? 0.012f : 0.008f); \
     record->moving.rot.f[1] = work->angle; \
     if (narrow) { \
         frame.offset.w[0] = 0; \
@@ -38,7 +38,7 @@ extern void func_01B06018(PathTask *);
         frame.offset.f[0] = (sign) * 2.0f; \
         frame.offset.f[2] = -18; \
     } \
-    func_01B06FE8(rotation, frame.point.f, offset); \
+    vec3_add_rotated_offset(rotation, frame.point.f, offset); \
     /* DEBT(ORDER): Require 1.0f at this point to constrain instruction scheduling. */ \
      \
     frame.point.f[1] += 1; \
@@ -50,16 +50,16 @@ extern void func_01B06018(PathTask *);
     if (narrow) spline->control[0][1] = work->origin[1] - 18; \
     else middle[-2][1] = work->origin[1] - 18; \
     endpoint = end; \
-    func_01B03890(0, end, 4); \
+    effect_target_get_pos(0, end, 4); \
     if (narrow) end[1] -= 3; \
     frame.offset.f[0] = (sign) * 3.0f; \
     frame.offset.w[2] = 0; \
-    func_01B06FE8(rotation, end, offset); \
+    vec3_add_rotated_offset(rotation, end, offset); \
     frame.point.w[0] = 0; frame.point.w[1] = 0; frame.point.w[2] = 0; \
     frame.point.f[3] = 1; \
     frame.offset.f[0] = (sign) * ((narrow) ? 10.0f : 20.0f); \
     frame.offset.w[2] = 0; \
-    func_01B06FE8(rotation, frame.point.f, offset); \
+    vec3_add_rotated_offset(rotation, frame.point.f, offset); \
     INTERPOLATE(quarter, spline->control[0], end, 0x3E800000u, qreg); \
     BEND_POINT(spline->control[1], (narrow) ? 30.0f : 10.0f); \
     INTERPOLATE(*middle, spline->control[0], end, 0x3F000000u, mreg); \
@@ -98,7 +98,7 @@ void func_01B02280(void)
 {
     PathFrame frame;
     EffectWork *work = D_01B0A2C0;
-    void *shape = *func_01B06740(&D_01B0A1F8, 3);
+    void *shape = *particle_mgr_get_shape_anim(&D_01B0A1F8, 3);
     float angle;
     CurvedPath *cursor;
     /* DEBT(REG): Retain the EE register assignments for path and mode operands. */
@@ -217,11 +217,11 @@ void func_01B02280(void)
         threeQuarter = (void *)((u8 *)threeQuarter + sizeof(CurvedPath));
         end = (void *)((u8 *)end + sizeof(CurvedPath));
         middleOffset += sizeof(CurvedPath);
-        task = func_01B05E50(func_01B01FF0);
+        task = effect_task_alloc(func_01B01FF0);
         recordOffset += sizeof(CurvedPath);
         task->work = path;
         i++;
-        func_01B06018(task);
+        effect_task_enqueue(task);
         delay += 5;
     }
 }

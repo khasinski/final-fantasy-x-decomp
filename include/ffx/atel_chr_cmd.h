@@ -16,14 +16,14 @@ int sceGsExecLoadImage(void *packet, void *src);
 void sceVu0MulMatrix(void *a, const void *b, const void *c);
 
 
-typedef struct R0Ent12 { s32 w0; s16 h4; s16 h6; s32 w8; } R0Ent12; /* DEBT(NAME): 12-byte records at D_0057E2B0 */
+typedef struct R0Ent12 { sptr w0; s16 h4; s16 h6; s32 w8; } R0Ent12; /* DEBT(NAME): 12-byte records at D_0057E2B0 */
 extern R0Ent12 D_0057E2B0[50];
 
 extern V128 g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
 void sceVu0LightColorMatrix(void *a, void *b, void *c, void *d, void *e);
 void sceVu0NormalLightMatrix(void *a, void *b, void *c, void *d);
 
-int Ch_RomReadEventMGRP(int a, int b);
+void *Ch_RomReadEventMGRP(int a, int b);
 int Ch_RomReadEventMGRPsync(int a);
 void Ch_TextureLoadAnim(Chr *chr);
 void Sg_FocusReset(void);
@@ -38,7 +38,7 @@ void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 
 void AtelSetEffectState(int v);
 typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by Ch_EffectPacketAddRefTag */
 
-int SG_AddMotionGroup(int a, int b, int c, int d);
+int SG_AddMotionGroup(sptr a, int b, int c, int d);
 void Cache_Entry_NotYet(int a, int b, int c);
 void Cache_SweepBGAll(void);
 int Sg_GetFocus(int a);

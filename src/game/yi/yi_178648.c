@@ -7,7 +7,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void yiSendGifDma(s32 a, s32 b) {
+void yiSendGifDma(sptr a, s32 b) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
@@ -23,12 +23,12 @@ void yiSendGifDma(s32 a, s32 b) {
     func_002DA610(0, 0);
 }
 
-void yiSendTexPacket(int a) {
+void yiSendTexPacket(sptr a) {
     yiSendGifDma(a + 0x27640, 0x4007);
     yiSendTexFlush(a);
 }
 
-void yiSendClutPacket(int a) {
+void yiSendClutPacket(sptr a) {
     u32 st = *(u32 *)(a + 0x67F38); /* DEBT(CAST): unknown object type */
 
     if (st >= 2) {
@@ -39,7 +39,7 @@ void yiSendClutPacket(int a) {
     yiSendTexFlush(a);
 }
 
-void yiSendTexFlush(int a) {
+void yiSendTexFlush(sptr a) {
     V2SndReq req;
     V2Quad *q;
 
@@ -52,5 +52,5 @@ void yiSendTexFlush(int a) {
     q->w4 = 0;
     q->wC = 0;
     req.w00 = 0x8001;
-    yiSendGifDma((int)&req, 2); /* DEBT(TYPE): funcs.h takes the address as int */
+    yiSendGifDma((sptr)&req, 2);
 }

@@ -18,7 +18,7 @@ u32 Ch_RelocOffsetTable(u32 *p)
     u32 i;
 
     for (i = 1; i <= p[0]; i++) {
-        p[i] += (u32)p; /* offsets to addresses */
+        p[i] += DISC_ADDR(p); /* offsets to addresses */
     }
     return p[0];
 }
@@ -194,7 +194,7 @@ void Ch_TexSendToGs(ChrTexture *p)
     func_002DA610(0, 0);
 }
 
-s32 func_001041B8(Chr *chr)
+char *func_001041B8(Chr *chr)
 {
     return chr->w04;
 }

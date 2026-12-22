@@ -32,24 +32,24 @@ extern u8 D_01B004C8[];
 extern P8Motion D_01B05FE8;
 extern const P8MotCmd D_01B004E0[];
 
-extern void func_01B03F08(void *, void *, void *, s32);
-extern void func_01B03FE0(void *, void *, s32, s32, s32, void *, float);
-extern void func_01B016C0(s32, void *, s32);
-extern s32 func_01B01470(s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
+extern void effect_target_get_pos(s32, void *, s32);
+extern s32 effect_target_get_chr_id(s32);
 extern void MsMoveSplineSet(s32);
 extern void MsMoveSplineRegist(s32, s32, s32, void *);
 extern void MsMoveSpline(s32, s32, s32, s32, float);
 extern void func_01B05E70(P8SoundFollower *, void *, void *, s32);
-extern void func_01B030A8(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B03C80(P8TaskFn);
-extern void func_01B03E48(P8Task *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B05A18(void *, s32);
 extern void func_01B00D40(P8Task *);
 extern void func_01B00D70(P8Task *);
 extern void func_01B00DF0(P8Task *);
 extern void func_01B011D0(void);
 extern void func_01B012A8(void);
-extern void func_01B045A0(void);
+extern void particle_apply_damage(void);
 
 s32 ovl_09287_0a40(void)
 {
@@ -65,20 +65,20 @@ s32 ovl_09287_0a40(void)
     D_01B06DD0 = p;
     mgr = &D_01B069F8;
     mgr->cfg = P8ParticleConfig(D_01B0C120, 0);
-    func_01B03F08(mgr, D_01B00040, D_01B06DD0, 0x100000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06DD0, 0x100000);
     e = &D_01B06CA0;
-    func_01B03FE0(mgr, e, 2, 0x30, 0xA, (void *)func_01B011D0, 0.4f);
-    func_01B016C0(0, e->subD0, 0);
+    particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)func_01B011D0, 0.4f);
+    effect_target_get_pos(0, e->subD0, 0);
     e->p104 = (void *)func_01B012A8;
 
     e = D_01B06010;
     for (i = 0; i < D_01B00618[1]; i++, e++) {
-        func_01B03FE0(mgr, e, 1, 0x3A, 0, (void *)func_01B045A0, 0.4f);
-        func_01B016C0(i, e->subD0, 1);
-        e->w120 = func_01B01470(i);
+        particle_mgr_start(mgr, e, 1, 0x3A, 0, (void *)particle_apply_damage, 0.4f);
+        effect_target_get_pos(i, e->subD0, 1);
+        e->w120 = effect_target_get_chr_id(i);
     }
 
-    s2 = func_01B01470(-1);
+    s2 = effect_target_get_chr_id(-1);
     MsMoveSplineSet(0);
     MsMoveSplineRegist(0, s2, 6, 0);
     MsMoveSplineRegist(0, s2, 6, 0);
@@ -96,21 +96,21 @@ s32 ovl_09287_0a40(void)
     }
     {
         const P8MotCmd *a2_4e0 = D_01B004E0;
-        func_01B030A8(-1, &D_01B05FE8, a2_4e0);
+        effect_motion_seq_init(-1, &D_01B05FE8, a2_4e0);
     }
 
-    t = func_01B03C80(func_01B00D40);
+    t = effect_task_alloc(func_01B00D40);
     t->group = 1;
-    func_01B03E48(t);
+    effect_task_enqueue(t);
 
-    t = func_01B03C80(func_01B00DF0);
-    func_01B03E48(t);
+    t = effect_task_alloc(func_01B00DF0);
+    effect_task_enqueue(t);
 
     func_01B05A18(p + 0x220000, 0x200);
 
-    t = func_01B03C80(func_01B00D70);
+    t = effect_task_alloc(func_01B00D70);
     t->group = 2;
-    func_01B03E48(t);
+    effect_task_enqueue(t);
 
     D_01B069F4 = 0x5A;
     return 0;

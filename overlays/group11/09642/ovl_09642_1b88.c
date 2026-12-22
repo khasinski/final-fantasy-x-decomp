@@ -33,10 +33,10 @@ void func_01B01B88(void)
     v1.y = 0.0f;
     v1.z = 15.0f;
     v1.w = 1.0f;
-    func_01B05830(&v0, &w->poses[0].position.v, &v1);
-    func_01B038C8(0, w->transforms[0].r, &w->poses[0].rotation.v);
+    vec3_add_rotated_offset(&v0, &w->poses[0].position.v, &v1);
+    effect_target_make_scale_rot_mtx(0, w->transforms[0].r, &w->poses[0].rotation.v);
     copy_vec4_a3(&w->poses[2].rotation.v, &w->poses[0].rotation.v);
     copy_vec4_a3(&w->poses[2].position.v, &w->poses[0].position.v);
-    func_01B038C8(1, w->transforms[2].r, &w->poses[2].rotation.v);
+    effect_target_make_scale_rot_mtx(1, w->transforms[2].r, &w->poses[2].rotation.v);
     func_01B08368(&w->fades[1], 0x1E, 0x55, 0.5f, 1.0f);
 }

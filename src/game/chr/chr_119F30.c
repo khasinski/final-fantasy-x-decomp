@@ -111,7 +111,7 @@ void Sg_LoadElfSymbols(char *filename)
         g_SgSymStrings = (char *)addr;
         Sg_PcReadL(filename, (void *)0x05F01000, str_shdr->sh_offset, str_shdr->sh_size);
         addr += str_shdr->sh_size;
-        while ((u32)addr & 0xF) {
+        while ((uptr)addr & 0xF) {
             addr++;
         }
     }
@@ -128,7 +128,7 @@ void Sg_LoadElfSymbols(char *filename)
             g_SgSymTable = (Rec16_119F30 *)addr;
             Sg_PcReadL(filename, addr, sym_shdr->sh_offset, sym_shdr->sh_size);
             addr += sym_shdr->sh_size;
-            while ((u32)addr & 0xF) {
+            while ((uptr)addr & 0xF) {
                 addr++;
             }
             break;
@@ -174,7 +174,7 @@ void Sg_LoadElfSymbols(char *filename)
     SgFree(phdr);
 }
 
-char *Sg_GetFuncName(u32 a)
+char *Sg_GetFuncName(uptr a)
 {
     Rec16_119F30 *p;
     s32 n;

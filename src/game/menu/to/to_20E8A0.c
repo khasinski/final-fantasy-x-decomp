@@ -46,9 +46,9 @@ void TODapsInteger(int a)
 void TODapsPrintf(char *fmt, ...)
 {
     char buf[256];
-    R4VaList ap;
+    va_list ap;
 
-    R4_VA_LIST_START(ap, fmt);
+    R4_VA_START(ap, fmt);
     func_002F46B0(buf, fmt, ap);
     TODapsString(buf);
 }

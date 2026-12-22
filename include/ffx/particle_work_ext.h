@@ -54,9 +54,9 @@ typedef struct V6Seg {
     u8 padC[4];
 } V6Seg;
 
-void SndStandbyBattleStream(int a, int b);
+void SndStandbyBattleStream(sptr a, sptr b);
 /* DEBT(CAST): callers in c_293C08 treat SndStandbyBattleStream as returning int (v0 stays reserved after the call) */
-#define V6_D76F0(a, b) (((int (*)(int, int))SndStandbyBattleStream)(a, b))
+#define V6_D76F0(a, b) (((int (*)(sptr, sptr))SndStandbyBattleStream)(a, b))
 
 extern char g_OpEtEffOffSignalFmt[]; /* "(op)\tet_eff_off_signal:id(%x)\n" */
 extern char g_OpEtEffSendCommonSignalFmt[]; /* "(op)\tet_eff_send_common_signal:id(0x%x),signal(0x%x)\n" */
@@ -132,7 +132,7 @@ extern u8 g_OpPartHeapBuf[];
 
 int opus_get_weapon_index_by_chrid(int v); /* as in s6.h */
 
-int yiDObjToOMD(int a, int b); /* defined in c_172DA0.c */
+int yiDObjToOMD(sptr a, int b); /* defined in c_172DA0.c */
 void op_unit_m_scale(void *m, float a);
 void *opus_local_get(ScriptThread *th, ScriptSub *sub);
 u16 *ope_md(ScriptThread *thread, u16 *op);

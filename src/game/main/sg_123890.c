@@ -1,12 +1,12 @@
 #include "common.h"
 #include "ffx/chr_cmd.h"
 
-s32 sg_getvtex(void)
+sptr sg_getvtex(void)
 {
     return D_00580E00;
 }
 
-s32 sg_getnorm(void)
+sptr sg_getnorm(void)
 {
     return D_00580E04;
 }

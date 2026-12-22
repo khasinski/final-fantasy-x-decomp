@@ -44,7 +44,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     if (k->motion.resIdx == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->motion.resIdx].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->motion.resIdx].shape);
     if (w->src == 0) {
         pppDrawMdlLoopInit(k, w);
     }
@@ -316,7 +316,7 @@ void pppDrawMdlCameraLoopInit(const TextureMotionKey *s, TextureMotionWork *d)
     OmdH *shape;
     W3ImgPair *h;
 
-    shape = g_PppCurrentHeapMgr->res[s->motion.resIdx].shape;
+    shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[s->motion.resIdx].shape);
     d->uv.u = s->motion.delta.u;
     d->uv.v = s->motion.delta.v;
     PARTICLE_STOP_SCROLL(d);
@@ -368,7 +368,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     if (k->motion.resIdx == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->motion.resIdx].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->motion.resIdx].shape);
     if (mdl == 0) {
         return;
     }
@@ -508,7 +508,7 @@ void pppVertexApDisPos(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
         grp = &g_PppCurrentHeapMgr->grp[ev->groupIndex];
         pts = base->pts;
         if (pts == 0) {
-            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
+            pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         i = ev->burst.count;
         switch (ev->burst.randomOrder) {
@@ -517,13 +517,13 @@ void pppVertexApDisPos(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                 if (w->index >= grp->n) {
                     w->index = 0;
                 }
-                pt = pts[grp->idx[w->index++]];
+                pt = pts[DISC_PTR(u16, grp->idx)[w->index++]];
                 pppBornVertexRel(base, ev, &pt);
             }
             break;
         case 1:
             while (i-- != 0) {
-                pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
+                pt = pts[DISC_PTR(u16, grp->idx)[(int)(particleKeyRandom() * (float)grp->n)]];
                 pppBornVertexRel(base, ev, &pt);
             }
             break;

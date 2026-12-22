@@ -38,8 +38,8 @@ extern void func_01B01928(P8Task *);
 extern void func_01B08648(ParticleShake *, int);
 extern void func_01B09330(void *, int, float *, int);
 extern void func_01B09360(void *, int, float *, int);
-extern P8Task *func_01B04C38(P8TaskFn);
-extern void func_01B04E00(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B01AA0(void)
 {
@@ -50,7 +50,7 @@ void func_01B01AA0(void)
     ParticleShake *s3;
     SubC30_9394 *s2;
 
-    func_01B04F98(D_01B096E0, s1, 1, 0, 0, 0, 0.23f);
+    particle_mgr_start(D_01B096E0, s1, 1, 0, 0, 0, 0.23f);
     MMI_COPY_VEC_A3((u8 *)s0 + 0x200, &s0->q990);
     s1->rot.v.y = s0->f984;
     s1->trans.v.y -= 0.5f;
@@ -119,7 +119,7 @@ void func_01B01D20(void)
     v0->wEA8 = 30;
     v0->wEAC = 222;
     v0->wEB0 = 222;
-    func_01B04E00(func_01B04C38(func_01B01928));
+    effect_task_enqueue(effect_task_alloc(func_01B01928));
 }
 
 void func_01B01D68(void)

@@ -5,12 +5,12 @@ struct PtrHolder8;
 int op_oef2_sep_number_get(struct PtrHolder8 *h);
 void SndSepPlaySimple(int);
 
-void func_01B01AD8(void *res, int index)
+void effect_se_play_simple(void *res, int index)
 {
     SndSepPlaySimple(op_oef2_sep_number_get(op_oef2_a_get(res, 6, index)));
 }
 
-void func_01B01B08(SoundSequence *p, void *resource, SoundCommand *commands)
+void effect_sound_seq_init_2d(SoundSequence *p, void *resource, SoundCommand *commands)
 {
     p->resource = resource;
     p->commands = commands;

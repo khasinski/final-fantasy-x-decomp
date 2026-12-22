@@ -23,7 +23,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B00400[];
 extern const P8MotCmd D_01B00428[];
 extern void D_01B00AB8(P8Task *);
-extern u8 D_01B03DB8[];
+extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B04BB8;
 extern Ovl9233Info D_01B00480;
 extern Ovl9233Obj D_01B04BE0[];
@@ -32,15 +32,15 @@ extern Ovl9233Obj D_01B055A0[];
 extern void *D_01B05800;
 extern void *D_01B05804;
 
-extern void func_01B03740(void *, void *, void *, int);
-extern void func_01B03818(void *, void *, int, int, float, int, void *);
-extern void func_01B00EF8(int, void *, int);
-extern float func_01B00DD0(int);
-extern void func_01B02FA0(void *, void *, void *);
-extern void func_01B04548(void *, void *, void *);
-extern void func_01B028E0(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B034B8(P8TaskFn);
-extern void func_01B03680(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int func_01B00888(void)
 {
@@ -57,27 +57,27 @@ int func_01B00888(void)
     D_01B05804 = p + 0x40000;
     mgr = &D_01B05560;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03740(mgr, D_01B00040, D_01B05800, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05800, 0x40000);
     ctx = D_01B055A0;
-    func_01B03818(mgr, ctx, 0, 4, 2.0f, 0, 0);
-    func_01B00EF8(-1, ctx->fD0, 1);
-    ctx->fC4 = func_01B00DD0(-1);
+    particle_mgr_start(mgr, ctx, 0, 4, 2.0f, 0, 0);
+    effect_target_get_pos(-1, ctx->fD0, 1);
+    ctx->fC4 = effect_target_get_yaw(-1);
     ctx->fD0[1] -= 3.0f;
     ctx->fE0[2] -= 5.0f;
     q = p + 0x140000;
-    func_01B02FA0(q, res, D_01B00400);
+    effect_sound_seq_init(q, res, D_01B00400);
     ctx->f110 = q;
-    func_01B00EF8(-1, v1, 1);
+    effect_target_get_pos(-1, v1, 1);
 
     ctx = D_01B04BE0;
     for (i = 0; i < D_01B00480.count; i++, ctx++) {
-        func_01B03818(mgr, ctx, 1, 0x13, 1.5f, 0, D_01B03DB8);
-        func_01B00EF8(i, ctx->fD0, 1);
-        func_01B04548(v0, ctx->fD0, v1);
+        particle_mgr_start(mgr, ctx, 1, 0x13, 1.5f, 0, effect_apply_damage_all);
+        effect_target_get_pos(i, ctx->fD0, 1);
+        vec3_dir_to_pitch_yaw(v0, ctx->fD0, v1);
         ctx->fC4 = v0[1];
     }
 
-    func_01B028E0(-1, &D_01B04BB8, D_01B00428);
-    func_01B03680(func_01B034B8(D_01B00AB8));
+    effect_motion_seq_init(-1, &D_01B04BB8, D_01B00428);
+    effect_task_enqueue(effect_task_alloc(D_01B00AB8));
     return 0;
 }

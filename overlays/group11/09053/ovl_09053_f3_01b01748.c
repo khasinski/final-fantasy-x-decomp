@@ -2,7 +2,7 @@
 
 /* F3 TU rank 152. */
 
-void func_01B01748(int idx, float dir)
+void effect_target_set_rot(int idx, float dir)
 {
-    Ch_SetRot(func_01B01630(idx), dir);
+    Ch_SetRot(effect_target_get_handle(idx), dir);
 }

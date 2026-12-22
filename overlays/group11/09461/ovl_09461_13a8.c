@@ -4,8 +4,8 @@ extern ScaledImpactParticle *D_01B06D68;
 extern s32 D_01B06D6C;
 extern void D_01B014D8(P8Task *);
 
-extern P8Task *func_1B042F8(P8TaskFn);
-extern void func_1B044C0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 P8Task *ovl_09461_13a8(ScaledImpactParticle *a0, s32 a1)
 {
@@ -20,8 +20,8 @@ P8Task *ovl_09461_13a8(ScaledImpactParticle *a0, s32 a1)
     D_01B06D6C = 0;
     D_01B06D70 = a1;
     D_01B06D74 = 0;
-    s0 = func_1B042F8(&D_01B014D8);
-    func_1B044C0(s0);
+    s0 = effect_task_alloc(&D_01B014D8);
+    effect_task_enqueue(s0);
     return s0;
 }
 

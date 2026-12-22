@@ -4,10 +4,10 @@
 #include "externs.h"
 extern u8 g_sym_0aa8[];
 
-extern void *g_fn_7ba8(int);
-extern void g_fn_7810(int, void *);
-extern void g_fn_7d90(int, void *, void *);
-extern void g_fn_72d8(int, int);
+extern void *effect_chr_alloc_with_mgrp(int);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern void effect_target_set_hide_effect(int, int);
 
 void func_01B04A48(void)
 {
@@ -18,11 +18,11 @@ void func_01B04A48(void)
     u8 *dst;
     u8 *src;
 
-    h = g_fn_7ba8(0x3018);
+    h = effect_chr_alloc_with_mgrp(0x3018);
     sym[0x14] = 0x20;
     *(void **)(sym + 0xC4) = h;
     Ch_EnClip(h, 0);
-    g_fn_7810(0, p);
+    effect_target_set_org_mtx(0, p);
     dst = st + 0xC80;
     src = st + 0xC60;
     MMI_COPY_VEC_A3(dst, src);
@@ -31,8 +31,8 @@ void func_01B04A48(void)
         st = st + 0xC90;
         MMI_COPY_VEC_A3(st, src2);
     }
-    g_fn_7d90(0, p, dst);
-    g_fn_72d8(0, 1);
+    effect_target_make_scale_rot_mtx(0, p, dst);
+    effect_target_set_hide_effect(0, 1);
 }
 
 void func_01B04AE8(void)

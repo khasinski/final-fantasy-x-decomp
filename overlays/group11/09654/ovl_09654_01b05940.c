@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern int g_fn_getchr(int);
+extern int effect_target_get_chr_id(int);
 extern int MsGetRamChrDisableZan(int);
 
 int func_01B05940(int idx)
 {
-    return MsGetRamChrDisableZan(g_fn_getchr(idx)) == 0;
+    return MsGetRamChrDisableZan(effect_target_get_chr_id(idx)) == 0;
 }

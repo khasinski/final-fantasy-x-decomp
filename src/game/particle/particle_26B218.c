@@ -28,7 +28,7 @@ void pppPointGroupPickWorld(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
     if (k->id != 0xFFFFFFFF && k->grp >= 0) {
         idxp = SLOT_WORK(u16, base, ctx, 0);
         grp = &g_PppCurrentHeapMgr->grp[k->grp];
-        pt = &g_PppCurrentHeapMgr->res[grp->res].pts[grp->idx[*idxp]];
+        pt = &DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts)[DISC_PTR(u16, grp->idx)[*idxp]];
         dst = SLOT_WORK(R6Vec3, base, ctx, 1);
         v.x = pt->x;
         v.y = pt->y;
@@ -95,7 +95,7 @@ void pppPointSpawnWorldStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
         grp = &g_PppCurrentHeapMgr->grp[ev->groupIndex];
         pts = base->pts;
         if (pts == 0) {
-            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
+            pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         i = ev->burst.count;
         switch (ev->burst.randomOrder) {
@@ -104,13 +104,13 @@ void pppPointSpawnWorldStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                 if (w->index >= grp->n) {
                     w->index = 0;
                 }
-                pt = pts[grp->idx[w->index++]];
+                pt = pts[DISC_PTR(u16, grp->idx)[w->index++]];
                 pppPointSpawnWorldOne(base, ev, &pt);
             }
             break;
         case 1:
             while (i-- != 0) {
-                pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
+                pt = pts[DISC_PTR(u16, grp->idx)[(int)(particleKeyRandom() * (float)grp->n)]];
                 pppPointSpawnWorldOne(base, ev, &pt);
             }
             break;
@@ -174,7 +174,7 @@ void pppPointSpawnLocalStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
         grp = &g_PppCurrentHeapMgr->grp[ev->groupIndex];
         pts = base->pts;
         if (pts == 0) {
-            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
+            pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         i = ev->burst.count;
         switch (ev->burst.randomOrder) {
@@ -183,13 +183,13 @@ void pppPointSpawnLocalStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
                 if (w->index >= grp->n) {
                     w->index = 0;
                 }
-                pt = pts[grp->idx[w->index++]];
+                pt = pts[DISC_PTR(u16, grp->idx)[w->index++]];
                 pppPointSpawnLocalOne(base, ev, &pt);
             }
             break;
         case 1:
             while (i-- != 0) {
-                pt = pts[grp->idx[(int)(particleKeyRandom() * (float)grp->n)]];
+                pt = pts[DISC_PTR(u16, grp->idx)[(int)(particleKeyRandom() * (float)grp->n)]];
                 pppPointSpawnLocalOne(base, ev, &pt);
             }
             break;
@@ -297,8 +297,8 @@ void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
     if (k->resourceA == 0xFFFF && k->resourceB == 0xFFFF) {
         return;
     }
-    a = g_PppCurrentHeapMgr->res[k->resourceA].pts;
-    b = g_PppCurrentHeapMgr->res[k->resourceB].pts;
+    a = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[k->resourceA].pts);
+    b = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[k->resourceB].pts);
     n = g_PppCurrentHeapMgr->res[k->resourceA].pointCount;
     t = w->weight;
     dst = w->points;
@@ -311,7 +311,7 @@ void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
         dst = p;
     }
     out = dst;
-    __asm__ volatile("qmtc2.ni %0, $vf6" : : "r"(t));
+    vu0_morph_weight(t);
     while (n-- != 0) {
         VU0_MORPH_S16_POINT(out, a, b);
     }

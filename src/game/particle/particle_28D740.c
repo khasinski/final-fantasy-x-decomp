@@ -128,7 +128,7 @@ void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     draw.flags = 0;
     if (param->options.flags & 2) {
         draw.flags = 4;
@@ -181,7 +181,7 @@ void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     draw.x0A = 0;
     draw.drawId = param->drawId;
@@ -223,7 +223,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->motion.resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->motion.resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     draw.drawId = omdDrawId(mdl);
     draw.x0A = 0;
@@ -243,121 +243,58 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-#define VU0_MUL_MAT4(m_ptr, src_m, dst_m) do { \
-        VU0_LQC2(28, 0, (m_ptr)); \
-        VU0_LQC2(29, 0x10, (m_ptr)); \
-        VU0_LQC2(30, 0x20, (m_ptr)); \
-        VU0_LQC2(31, 0x30, (m_ptr)); \
-        VU0_LQC2(24, 0, (src_m)); \
-        VU0_LQC2(25, 0x10, (src_m)); \
-        VU0_LQC2(26, 0x20, (src_m)); \
-        VU0_LQC2(27, 0x30, (src_m)); \
-        VU0_OP("vmulax.xyzw ACC, $vf28, $vf24x"); \
-        VU0_OP("vmadday.xyzw ACC, $vf29, $vf24y"); \
-        VU0_OP("vmaddaz.xyzw ACC, $vf30, $vf24z"); \
-        VU0_OP("vmaddw.xyzw $vf24, $vf31, $vf24w"); \
-        VU0_OP("vmulax.xyzw ACC, $vf28, $vf25x"); \
-        VU0_OP("vmadday.xyzw ACC, $vf29, $vf25y"); \
-        VU0_OP("vmaddaz.xyzw ACC, $vf30, $vf25z"); \
-        VU0_OP("vmaddw.xyzw $vf25, $vf31, $vf25w"); \
-        VU0_OP("vmulax.xyzw ACC, $vf28, $vf26x"); \
-        VU0_OP("vmadday.xyzw ACC, $vf29, $vf26y"); \
-        VU0_OP("vmaddaz.xyzw ACC, $vf30, $vf26z"); \
-        VU0_OP("vmaddw.xyzw $vf26, $vf31, $vf26w"); \
-        VU0_OP("vmulax.xyzw ACC, $vf28, $vf27x"); \
-        VU0_OP("vmadday.xyzw ACC, $vf29, $vf27y"); \
-        VU0_OP("vmaddaz.xyzw ACC, $vf30, $vf27z"); \
-        VU0_OP("vmaddw.xyzw $vf27, $vf31, $vf27w"); \
-        VU0_SQC2(24, 0, (dst_m)); \
-        VU0_SQC2(25, 0x10, (dst_m)); \
-        VU0_SQC2(26, 0x20, (dst_m)); \
-        VU0_SQC2(27, 0x30, (dst_m)); \
-    } while (0)
-
 void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
-    register s32 slot0 __asm__("$2") = ctx->slot[0]; /* DEBT(REG): form the work address from v0 before the VU0 transform */
+    register s32 slot0 __asm__("$2") = PROPERTY_SLOTS(ctx)[0]; /* DEBT(REG): form the work address from v0 before the VU0 transform */
     u8 *p20 = param + 0x20;
     u8 *mng = (u8 *)ppvMng;
     u8 *b10;
     register u8 *dst __asm__("$9") = base + (slot0 + 0xA0);
 
     b10 = base + 0x10;
-    __asm__ volatile("lqc2     $vf9, 0(%0)\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "lqc2     $vf11, 0x10(%1)\n"
-                     "lqc2     $vf12, 0x20(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "vmuly.xyz $vf11, $vf11, $vf9y\n"
-                     "vmulz.xyz $vf12, $vf12, $vf9z\n"
-                     "sqc2     $vf10, 0(%2)\n"
-                     "sqc2     $vf11, 0x10(%2)\n"
-                     "sqc2     $vf12, 0x20(%2)"
-                     :
-                     : "r"(p20), "r"(b10), "r"(mat)
-                     : "memory");
+    vu0_scale_basis_vf9(mat, b10, p20);
     *(u_long128 *)&mat[3] = *(u_long128 *)(base + 0x40);
 
     switch (*(u8 *)(param + 0x30)) {
     case 0:
         {
             Vec4 *m3 = &mat[3];
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "lqc2     $vf11, 0(%1)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(m3), "r"((param + 0x10))
-                             : "memory");
-            VU0_MUL_MAT4(g_pppWorldViewMatrix, mat, mat);
+            VU0_ADD_XYZW_VF10_INPLACE(m3, param + 0x10);
+            VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppWorldViewMatrix, mat);
         }
         break;
     case 1:
         {
             u8 *p10;
             Vec4 *m3;
-            VU0_MUL_MAT4(g_pppWorldViewMatrix, mat, mat);
+            VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppWorldViewMatrix, mat);
             p10 = param + 0x10;
             m3 = &mat[3];
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "lqc2     $vf11, 0(%1)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(m3), "r"(p10)
-                             : "memory");
+            VU0_ADD_XYZW_VF10_INPLACE(m3, p10);
         }
         break;
     case 2:
         {
             u8 *p10;
             Vec4 *m3;
-            VU0_MUL_MAT4(g_pppWorldMatrix, mat, mat);
+            VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppWorldMatrix, mat);
             p10 = 0x10 + param;
             m3 = &mat[3];
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "lqc2     $vf11, 0(%1)\n"
-                             "lqc2     $vf12, 0(%1)\n"
-                             "vmul.xyz $vf10, $vf10, $vf11\n"
-                             "vadd.xyz $vf12, $vf12, $vf10\n"
-                             "sqc2     $vf12, 0(%2)"
-                             :
-                             : "r"(p10), "r"((mng + 0x60)), "r"(m3)
-                             : "memory");
-            VU0_MUL_MAT4(g_pppCameraMatrix, mat, mat);
+            VU0_MUL_ADD_XYZ_VF10(m3, p10, mng + 0x60);
+            VU0_ABM_MUL_MATRIX_SRC_FIRST(mat, g_pppCameraMatrix, mat);
         }
         break;
     }
 
-    VU0_MUL_MAT4(g_pppScreenMatrix, mat, dst);
+    VU0_ABM_MUL_MATRIX_SRC_FIRST(dst, g_pppScreenMatrix, mat);
 }
 
 void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
 {
     Vec4 mat[4];
     Vec4 v;
-    s32 slot0 = ctx->slot[0];
+    s32 slot0 = PROPERTY_SLOTS(ctx)[0];
     u8 *b10 = base + 0x10;
     u8 *mng60 = (u8 *)ppvMng + 0x60;
     u8 *dst = base + (slot0 + 0xA0);
@@ -368,30 +305,12 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
     Vec4 *m3;
     void *m;
 
-    __asm__ volatile("lqc2     $vf9, 0(%0)\n"
-                     "lqc2     $vf10, 0(%1)\n"
-                     "lqc2     $vf11, 0x10(%1)\n"
-                     "lqc2     $vf12, 0x20(%1)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "vmuly.xyz $vf11, $vf11, $vf9y\n"
-                     "vmulz.xyz $vf12, $vf12, $vf9z\n"
-                     "sqc2     $vf10, 0(%2)\n"
-                     "sqc2     $vf11, 0x10(%2)\n"
-                     "sqc2     $vf12, 0x20(%2)"
-                     :
-                     : "r"(mng60), "r"(b10), "r"(mat)
-                     : "memory");
+    vu0_scale_basis_vf9(mat, b10, mng60);
 
     vp = &v;
     p20 = param + 0x20;
     b40 = base + 0x40;
-    __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                     "lqc2     $vf11, 0(%1)\n"
-                     "vmul.xyz $vf10, $vf10, $vf11\n"
-                     "sqc2     $vf10, 0(%2)"
-                     :
-                     : "r"(b40), "r"(p20), "r"(vp)
-                     : "memory");
+    vu0_mul_xyz_vf10(vp, b40, p20);
 
     switch (*(u8 *)(param + 0x30)) {
     case 0:
@@ -399,29 +318,11 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
             void *m0;
             Vec4 *m30;
             p10 = param + 0x10;
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "lqc2     $vf11, 0(%1)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(vp), "r"(p10)
-                             : "memory");
+            VU0_ADD_XYZW_VF10_INPLACE(vp, p10);
 
             m0 = g_pppWorldViewMatrix;
             m30 = &mat[3];
-            __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                             "lqc2     $vf28, 0(%1)\n"
-                             "lqc2     $vf29, 0x10(%1)\n"
-                             "lqc2     $vf30, 0x20(%1)\n"
-                             "lqc2     $vf31, 0x30(%1)\n"
-                             "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                             "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                             "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                             "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                             "sqc2     $vf26, 0(%2)"
-                             :
-                             : "r"(vp), "r"(m0), "r"(m30)
-                             : "memory");
+            VU0_ABM_APPLY_POINT_SRC_FIRST(m30, m0, vp);
         }
         break;
     case 1:
@@ -429,28 +330,10 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
             register u8 *p10_1 __asm__("$4");
             m = g_pppWorldViewMatrix;
             m3 = &mat[3];
-            __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                             "lqc2     $vf28, 0(%1)\n"
-                             "lqc2     $vf29, 0x10(%1)\n"
-                             "lqc2     $vf30, 0x20(%1)\n"
-                             "lqc2     $vf31, 0x30(%1)\n"
-                             "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                             "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                             "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                             "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                             "sqc2     $vf26, 0(%2)"
-                             :
-                             : "r"(vp), "r"(m), "r"(m3)
-                             : "memory");
+            VU0_ABM_APPLY_POINT_SRC_FIRST(m3, m, vp);
 
             p10_1 = param + 0x10;
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "lqc2     $vf11, 0(%1)\n"
-                             "vadd.xyzw $vf10, $vf10, $vf11\n"
-                             "sqc2     $vf10, 0(%0)"
-                             :
-                             : "r"(m3), "r"(p10_1)
-                             : "memory");
+            VU0_ADD_XYZW_VF10_INPLACE(m3, p10_1);
         }
         break;
     case 2:
@@ -459,65 +342,15 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
             register u8 *p10_2 __asm__("$3");
             m = g_pppWorldMatrix;
             m3_2 = &mat[3];
-            __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                             "lqc2     $vf28, 0(%1)\n"
-                             "lqc2     $vf29, 0x10(%1)\n"
-                             "lqc2     $vf30, 0x20(%1)\n"
-                             "lqc2     $vf31, 0x30(%1)\n"
-                             "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                             "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                             "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                             "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                             "sqc2     $vf26, 0(%2)"
-                             :
-                             : "r"(vp), "r"(m), "r"(m3_2)
-                             : "memory");
+            VU0_ABM_APPLY_POINT_SRC_FIRST(m3_2, m, vp);
 
             p10_2 = param + 0x10;
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "lqc2     $vf11, 0(%1)\n"
-                             "lqc2     $vf12, 0(%1)\n"
-                             "vmul.xyz $vf10, $vf10, $vf11\n"
-                             "vadd.xyz $vf12, $vf12, $vf10\n"
-                             "sqc2     $vf12, 0(%2)"
-                             :
-                             : "r"(p10_2), "r"(mng60), "r"(m3_2)
-                             : "memory");
+            VU0_MUL_ADD_XYZ_VF10(m3_2, p10_2, mng60);
         }
         break;
     }
 
-    __asm__ volatile("lqc2     $vf28, 0(%0)\n"
-                     "lqc2     $vf29, 0x10(%0)\n"
-                     "lqc2     $vf30, 0x20(%0)\n"
-                     "lqc2     $vf31, 0x30(%0)\n"
-                     "lqc2     $vf24, 0(%1)\n"
-                     "lqc2     $vf25, 0x10(%1)\n"
-                     "lqc2     $vf26, 0x20(%1)\n"
-                     "lqc2     $vf27, 0x30(%1)\n"
-                     "vmulax.xyzw ACC, $vf28, $vf24x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf24y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf24z\n"
-                     "vmaddw.xyzw $vf24, $vf31, $vf24w\n"
-                     "vmulax.xyzw ACC, $vf28, $vf25x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf25y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf25z\n"
-                     "vmaddw.xyzw $vf25, $vf31, $vf25w\n"
-                     "vmulax.xyzw ACC, $vf28, $vf26x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf26y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf26z\n"
-                     "vmaddw.xyzw $vf26, $vf31, $vf26w\n"
-                     "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                     "vmaddw.xyzw $vf27, $vf31, $vf27w\n"
-                     "sqc2     $vf24, 0(%2)\n"
-                     "sqc2     $vf25, 0x10(%2)\n"
-                     "sqc2     $vf26, 0x20(%2)\n"
-                     "sqc2     $vf27, 0x30(%2)"
-                     :
-                     : "r"(g_pppScreenMatrix), "r"(mat), "r"(dst)
-                     : "memory");
+    VU0_ABM_MUL_MATRIX_SRC_FIRST(dst, g_pppScreenMatrix, mat);
 }
 
 void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
@@ -533,7 +366,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     draw.flags = 0;
     if (param->options.flags & 4) {
         draw.flags = 0xC;
@@ -607,7 +440,7 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     if (param->options.enable200) {
         draw.flags |= 0x200;
@@ -666,7 +499,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->motion.resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->motion.resIdx)->shape);
     PARTICLE_MODEL_FLAGS(draw.flags, param->options.flags, mdl);
     if (param->options.enable200) {
         draw.flags |= 0x200;
@@ -899,7 +732,7 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                 w = (Wk28F408 *)((u8 *)node + (info[0] + 0xA0));
                 colSrc = (u8 *)node + (info[1] + 0xA0);
                 if (*(u32 *)(p + 4) != 0xFFFF) {
-                    ShapeAnimation **entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(p + 4);
+                    DISC_WORD(ShapeAnimation) *entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(p + 4);
                     ShapeAnimation *hdr;
                     ShapeFrame *key;
                     s32 ofs;
@@ -920,7 +753,7 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
                     shapeWork.draw.field18 = 0;
                     MMI_MUL_COLOR(colPtr, colSrc, ppvMng->scale);
-                    hdr = *entry;
+                    hdr = DISC_PTR(ShapeAnimation, *entry);
                     key = &hdr->frames[w->frame];
                     ofs = key->offset;
                     shapeWork.draw.packet = g_pppPacketPtr;

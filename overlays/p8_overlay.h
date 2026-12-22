@@ -34,10 +34,10 @@ void sceVu0CopyVectorXYZ(P8Vec *dst, P8Vec *src);
 void sceVu0ScaleVectorXYZ(P8Vec *out, P8Vec *v, float s);
 
 /* ovl_09053_pool.c */
-void func_01B04750(P8List *list);
-int func_01B047E8(P8List *list, void *val);
-int func_01B04948(P8List *list, void *val);
-void func_01B04A78(P8List *list);
-void *func_01B04AD8(P8List *list);
+void effect_list_init(P8List *list);
+int effect_list_push_back(P8List *list, void *val);
+int effect_list_remove(P8List *list, void *val);
+void effect_list_iter_next(P8List *list);
+void *effect_list_iter_get(P8List *list);
 
 #endif /* FFX_P8_OVERLAY_H */

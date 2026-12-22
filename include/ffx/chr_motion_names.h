@@ -42,7 +42,7 @@ extern u8 D_02004A20 __asm__("0x2004A20");
 extern u8 D_02004A24 __asm__("0x2004A24");
 extern u8 D_02004A28 __asm__("0x2004A28");
 extern u8 D_02004A2C __asm__("0x2004A2C");
-void Sg_Assert(int a, int b, int c, int d, char *buf, int f);
+void Sg_Assert(int a, const char *b, const char *c, int d, char *buf, int f);
 
 /* c_146180 */
 extern char g_AtelStrBattleEndMapReg[];
@@ -56,8 +56,8 @@ struct AtelRumbleChannel;
 int Vibrate_StepLevel(struct AtelRumbleSlot *e, struct AtelRumbleChannel *r, int duration);
 
 /* c_157938 */
-extern int g_MovieMemWorkAlloc;
-extern int g_MovieMemDataAlloc;
+extern sptr g_MovieMemWorkAlloc;
+extern sptr g_MovieMemDataAlloc;
 extern MovieWork *g_MovieMemWork;
 
 #endif

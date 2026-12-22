@@ -7,10 +7,10 @@ extern P8Motion g_ovl_dat_a;
 extern unsigned char g_ovl_dat_b[];
 extern int g_ovl_cnt;
 
-extern void fn_ovl_1b70(int, int);
-extern int fn_ovl_2948(P8Motion *);
-extern int fn_ovl_38a8(void *, int);
-extern void fn_ovl_next(P8Task *);
+extern void effect_target_set_visible(int, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern int particle_mgr_update(void *, int);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09210_0a48(P8Task *t)
 {
@@ -20,13 +20,13 @@ void ovl_09210_0a48(P8Task *t)
     if (g_ovl_timer > 0) {
         g_ovl_timer--;
         if (g_ovl_timer <= 0) {
-            fn_ovl_1b70(-1, 0);
+            effect_target_set_visible(-1, 0);
         }
     }
-    a = fn_ovl_2948(&g_ovl_dat_a);
-    b = fn_ovl_38a8(g_ovl_dat_b, g_ovl_cnt);
+    a = effect_motion_seq_update(&g_ovl_dat_a);
+    b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);
     if (b == 1 && a == 1) {
         t->arg.value = 3;
-        t->top->fn = fn_ovl_next;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

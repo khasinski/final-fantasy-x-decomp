@@ -33,16 +33,16 @@ extern s32 D_01B00720[];
 extern Ovl09209E48_09209_01b021a8 D_01B00E48;
 extern Ovl09209BD38 D_01B0BD38;
 
-extern void func_01B04D28(s32, float *, s32);
-extern float func_01B04C00(s32);
-extern void func_01B05F98(s32, void *);
-extern void func_01B06518(s32, void *, float *);
-extern void func_01B05968(s32, s32);
-extern s32 func_01B05458(void *);
-extern float func_01B05178(s32);
-extern void func_01B05B30(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern float effect_target_get_yaw(s32);
+extern void effect_target_set_org_mtx(s32, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, float *);
+extern void effect_target_set_effect_level(s32, s32);
+extern s32 effect_targets_get_focus_pos(void *);
+extern float effect_target_get_ground_y(s32);
+extern void effect_set_other_allies_visible(s32);
 extern void func_01B024C0(void);
-extern s32 func_01B057D8(s32);
+extern s32 effect_target_get_normal_motion_speed(s32);
 
 void ovl_09209_01b021a8(void)
 {
@@ -69,28 +69,28 @@ void ovl_09209_01b021a8(void)
         w->f62AC = 7;
     }
 
-    func_01B04D28(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     MMI_COPY_VEC_A3(w->f9E0, v0);
     v1[0] = 0.0f;
-    v1[1] = func_01B04C00(-1);
+    v1[1] = effect_target_get_yaw(-1);
     v1[2] = 0.0f;
     v1[3] = 0.0f;
     MMI_COPY_VEC_A3(w->f9C0, v1);
     MMI_COPY_VEC_A3(w->f9D0, v0);
-    func_01B05F98(-1, w->f980);
-    func_01B06518(-1, w->f980, v1);
-    func_01B05968(-1, 0);
-    ret = func_01B05458(w->f9F0);
+    effect_target_set_org_mtx(-1, w->f980);
+    effect_target_make_scale_rot_mtx(-1, w->f980, v1);
+    effect_target_set_effect_level(-1, 0);
+    ret = effect_targets_get_focus_pos(w->f9F0);
     if (s7 == 0x018B0046) {
         w->f9F0[1] = w->f9E0[1];
     } else {
-        w->f9F0[1] = func_01B05178(ret);
+        w->f9F0[1] = effect_target_get_ground_y(ret);
     }
     w->f6278 = v1[1];
-    func_01B05B30(0);
+    effect_set_other_allies_visible(0);
     func_01B024C0();
     for (i = 0; i < D_01B00E48.count; i++) {
-        w->arr627C[i] = func_01B057D8(i);
+        w->arr627C[i] = effect_target_get_normal_motion_speed(i);
     }
     w->f6270 = 0;
     w->f6274 = 0;

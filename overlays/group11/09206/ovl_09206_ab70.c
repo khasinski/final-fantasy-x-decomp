@@ -1,26 +1,26 @@
 #include "effect_script.h"
 #include "p8_types.h"
 
-void func_01B06BD8(u32 a, u32 b, u32 c);
-void func_01B06BE8(void);
-void func_01B082F0(u32 a, u32 b);
-void func_01B06228(s32 a, u32 b);
+void effect_tex_clut_cue_range(u32 a, u32 b, u32 c);
+void effect_tex_clut_cue_poll(void);
+void particle_mgr_free(u32 a, u32 b);
+void effect_target_set_visible(s32 a, u32 b);
 
 EffectScriptWord *func_01B0AB70(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06BD8(pc[1].value, pc[2].half[0], pc[2].half[1]);
+    effect_tex_clut_cue_range(pc[1].value, pc[2].half[0], pc[2].half[1]);
     return pc + 3;
 }
 
 EffectScriptWord *func_01B0ABA8(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06BE8();
+    effect_tex_clut_cue_poll();
     return pc + 1;
 }
 
 EffectScriptWord *func_01B0ABD0(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B082F0(pc[1].value, pc[2].value);
+    particle_mgr_free(pc[1].value, pc[2].value);
     return pc + 3;
 }
 
@@ -36,6 +36,6 @@ EffectScriptWord *func_01B0AC00(EffectScript *vm, EffectScriptWord *pc)
 
 EffectScriptWord *func_01B0AC30(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06228(pc->signedHalf[1], pc[1].value);
+    effect_target_set_visible(pc->signedHalf[1], pc[1].value);
     return pc + 2;
 }

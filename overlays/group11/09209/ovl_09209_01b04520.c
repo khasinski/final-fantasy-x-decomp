@@ -6,8 +6,8 @@ extern u8 *D_01B0BD58;
 extern void func_01B03BE8(void);
 extern void func_01B0ACF8(ColorTrack *, s32);
 extern void func_01B0AE68(BlurTrack *, s32);
-extern s32 func_01B072E8(void (*)(void));
-extern void func_01B074B0(s32);
+extern s32 effect_task_alloc(void (*)(void));
+extern void effect_task_enqueue(s32);
 
 void ovl_09209_01b04520(void)
 {
@@ -39,7 +39,7 @@ void ovl_09209_01b04520(void)
     }
 
     *(s32 *)(base + 0x62A4) = 0xC;
-    r = func_01B072E8(func_01B03BE8);
+    r = effect_task_alloc(func_01B03BE8);
     *(s32 *)(base + 0x6270) = r;
-    func_01B074B0(r);
+    effect_task_enqueue(r);
 }

@@ -4,7 +4,7 @@
 extern P8Task *g_ovl_head;
 extern P8Task *g_ovl_cur;
 
-int ovl_09053_task_run(u8 group)
+int effect_task_run_group(u8 group)
 {
     P8Task *t;
     int count = 0;

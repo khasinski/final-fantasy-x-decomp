@@ -4,22 +4,22 @@ typedef unsigned char u8;
 
 extern int g_ovl_9884;
 
-extern void func_01B04710(void);
-extern void func_01B04DF8(void);
-extern void func_01B05878(void);
-extern void func_01B03FE0(void *, int, int);
-extern void func_01B048A8(void *, int, int);
+extern void effect_save_screen_color(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
+extern void effect_tex_clut_cue_range(void *, int, int);
+extern void effect_sound_cue_range(void *, int, int);
 
 int ovl_09717_1850(int a0)
 {
     g_ovl_9880 = a0;
-    func_01B04710();
-    func_01B04DF8();
-    func_01B05878();
+    effect_save_screen_color();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(&g_ovl_f140);
-    func_01B03FE0(&g_ovl_f140, 0, 14);
-    func_01B048A8(&g_ovl_f140, 0, 1000);
+    effect_tex_clut_cue_range(&g_ovl_f140, 0, 14);
+    effect_sound_cue_range(&g_ovl_f140, 0, 1000);
     g_ovl_9884 = 0;
     return 0;
 }

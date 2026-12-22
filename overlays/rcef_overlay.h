@@ -9,7 +9,7 @@
 extern RcefMainCtx D_00313CB0;
 extern s32 D_00313E50;
 
-void rcefMainInit(struct RcefMainCtx *o, int a1, u8 *a2, int a3, int t0, u8 *t1, int t2, int *t3, struct HeapMgr *env);
+void rcefMainInit(struct RcefMainCtx *o, int a1, u8 *a2, sptr a3, int t0, u8 *t1, int t2, int *t3, struct HeapMgr *env);
 void rcefMainSetEnv(RcefMainCtx *ctx);
 void rcefMainSetEnv2(RcefMainCtx *ctx);
 void rcefMainProcRunAfter(RcefMainCtx *ctx);

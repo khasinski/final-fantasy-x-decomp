@@ -55,7 +55,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     TailBuf *buf;
     Vec4 *pts;
     ShapeAnimation *anm;
-    ShapeAnimation **ref;
+    DISC_WORD(ShapeAnimation) *ref;
     OpShapePacket *shape;
     int n;
     int idx0;
@@ -122,7 +122,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     } else {
         wk.shape.draw.secondMatrix = 0;
     }
-    anm = *ref;
+    anm = DISC_PTR(ShapeAnimation, *ref);
     sceVu0CopyMatrix(wk.basis, base->m10);
     sceVu0UnitMatrix(wk.projected);
     t = ev->tail.startScale;

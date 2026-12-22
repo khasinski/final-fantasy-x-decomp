@@ -53,9 +53,9 @@ s32 Cache_OverFlow(void)
                             best = h;
                             min_st = h->u8.b.st;
                         }
-                        if (h->u8.b.st == min_st && (s32)h->payload < min_wC) {
+                        if (h->u8.b.st == min_st && (s32)DISC_ADDR(h->payload) < min_wC) {
                             best = h;
-                            min_wC = (s32)h->payload;
+                            min_wC = (s32)DISC_ADDR(h->payload);
                         }
                     }
                 }
@@ -178,7 +178,7 @@ void Cache_ClearCheck(void)
 
 extern char g_CacheAssertModuleName[], g_CacheNotReadyFmt[];
 
-s32 Cache_Exist(s32 a, s32 b)
+sptr Cache_Exist(s32 a, s32 b)
 {
     s32 i;
     Handle *h;
@@ -189,7 +189,7 @@ s32 Cache_Exist(s32 a, s32 b)
             if (h->b6 != 0) {
                 yiAssert(0, g_CacheAssertModuleName, g_CacheNotReadyFmt, a, b, h->payload);
             }
-            return (s32)h->payload;
+            return (sptr)h->payload;
         }
     }
     return 0;
@@ -365,11 +365,11 @@ void Cache_SortSweepList(int n, int desc)
         k = i;
         for (j = i; j < n; j++) {
             if (desc) {
-                if ((u32)g_CacheSweepList[k]->payload < (u32)g_CacheSweepList[j]->payload) {
+                if ((uptr)g_CacheSweepList[k]->payload < (uptr)g_CacheSweepList[j]->payload) {
                     k = j;
                 }
             } else {
-                if ((u32)g_CacheSweepList[j]->payload < (u32)g_CacheSweepList[k]->payload) {
+                if ((uptr)g_CacheSweepList[j]->payload < (uptr)g_CacheSweepList[k]->payload) {
                     k = j;
                 }
             }
@@ -424,7 +424,7 @@ s32 Cache_SweepBG(s32 flag)
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);
             } else if (h->b4 == 2) {
-                Ch_MgrpMove(h->payload, old);
+                Ch_MgrpMove((sptr)h->payload, (sptr)old);
             }
             return 1;
         }
@@ -440,7 +440,7 @@ s32 Cache_SweepBG(s32 flag)
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);
             } else if (h->b4 == 2) {
-                Ch_MgrpMove(h->payload, old);
+                Ch_MgrpMove((sptr)h->payload, (sptr)old);
             }
             return 1;
         }

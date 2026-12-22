@@ -15,14 +15,14 @@ void func_01B038C8(EffectScript *a0)
     sub->mode = mode;
     idx = D_01B00B10[mode];
     it = &g->items[idx];
-    func_01B09C48(&D_01B0DBE0, it, idx, 0, 0, 0, 0.1f);
+    particle_mgr_start(&D_01B0DBE0, it, idx, 0, 0, 0, 0.1f);
     it->on_tick = D_01B06F08;
     *(it->rot.f + 1) = g->heading;
     {
         s32 m = sub->mode;
         if (m == 2) {
             it = &g->items[9];
-            func_01B09C48(&D_01B0DBE0, it, 9, 0x14, 0, 0, 0.06f);
+            particle_mgr_start(&D_01B0DBE0, it, 9, 0x14, 0, 0, 0.06f);
             it->mode = m;
             it->on_tick = D_01B03820;
         }

@@ -658,7 +658,7 @@ int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
                 BREAK();
                 return;
             }
-            if ((u32)node->p44 & 0xF) {
+            if ((uptr)node->p44 & 0xF) {
                 BREAK();
             }
             break;

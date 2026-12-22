@@ -124,7 +124,7 @@ void SndSortCommonWave(void *p)
     if (p == 0) {
         p = g_SndDefaultCommonWaveList;
     }
-    SqsWaveSlotFreeAll((int)p); /* DEBT(CAST): the RPC argument slots of SqsIopCommandAppend are plain ints */
+    SqsWaveSlotFreeAll(p);
 }
 
 void SndSetWaveData(s16 *arg0)

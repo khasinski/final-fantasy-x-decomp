@@ -7,8 +7,8 @@
 extern P8PppMgr D_01B08FE0;
 extern Scene9642 *D_01B09148;
 
-extern void func_01B03348(int, void *);
-extern P8PObj *func_01B049F8(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_target_set_org_mtx(int, void *);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B080A8(ColorTrack *, int);
 extern void func_01B08B38(Burst *, int);
 
@@ -19,13 +19,13 @@ void func_01B01590(void)
     float a;
 
     p = &w->objects[4];
-    func_01B049F8(&D_01B08FE0, p, 0, 0, 0, 0, 0.00069999998f);
+    particle_mgr_start(&D_01B08FE0, p, 0, 0, 0, 0, 0.00069999998f);
     copy_vec4_a3(&p->trans.v, &w->emissionPosition.v);
     p->rot.v.y = w->heading;
     p->trans.v.y -= 15.0f;
 
     p = &w->objects[5];
-    func_01B049F8(&D_01B08FE0, p, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&D_01B08FE0, p, 0, 0, 0, 0, 0.000525f);
     copy_vec4_a3(&p->trans.v, &w->emissionPosition.v);
     {
         float f_d48 = w->heading;
@@ -47,7 +47,7 @@ void func_01B01590(void)
     }
 
     p++;
-    func_01B049F8(&D_01B08FE0, p, 0, 0, 0, 0, 0.00034999999f);
+    particle_mgr_start(&D_01B08FE0, p, 0, 0, 0, 0, 0.00034999999f);
     copy_vec4_a3(&p->trans.v, &w->emissionPosition.v);
     a = w->heading + -0.785398185f;
     if (a > 3.14159274f) {
@@ -68,12 +68,12 @@ void func_01B01590(void)
     }
 
     copy_vec4_a3(&w->poses[1].position.v, &w->restorePosition.v);
-    func_01B03348(1, w->transforms[2].r);
+    effect_target_set_org_mtx(1, w->transforms[2].r);
     copy_vec4_a3(&w->poses[2].rotation.v, &w->poses[1].rotation.v);
     copy_vec4_a3(&w->poses[2].position.v, &w->poses[1].position.v);
-    func_01B038C8(1, w->transforms[2].r, &w->poses[2].rotation.v);
+    effect_target_make_scale_rot_mtx(1, w->transforms[2].r, &w->poses[2].rotation.v);
     copy_vec4_a3(&w->transforms[2].r[3].v, &w->poses[2].position.v);
-    func_01B031C8(1, 1);
+    effect_target_set_calc_norm(1, 1);
 
     {
         ColorTrack *s9a0 = &w->flash;

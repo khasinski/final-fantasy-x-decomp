@@ -81,10 +81,10 @@ u16 Sg_SjisToJis(u16 c)
     return 0;
 }
 
-void Sg_SjisToEucStr(s32 a0, s32 a1)
+void Sg_SjisToEucStr(const char *src, char *dst)
 {
-    u8 *d = (u8 *)a1;
-    u8 *s = (u8 *)a0;
+    u8 *d = (u8 *)dst;
+    u8 *s = (u8 *)src;
 
     while (*s != 0) {
         u8 b = *s;
@@ -109,59 +109,63 @@ void Sg_SjisToEucStr(s32 a0, s32 a1)
     *d = 0;
 }
 
-void Sg_SjisToEucStr_thunk(s32 a, s32 b)
+void Sg_SjisToEucStr_thunk(const char *src, char *dst)
 {
-    Sg_SjisToEucStr(a, b);
+    Sg_SjisToEucStr(src, dst);
 }
 
 extern char g_SgAssertConsoleFmt[];
 extern char g_SgAssertDetailFmt[];
 extern char g_SgAssertTitleFmt[];
 extern void *g_SgAssertCurFunc;
-char *Sg_GetFuncName(u32 a);
+char *Sg_GetFuncName(uptr a);
 void Ch_FunctionHistoryDump(void);
 
-void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
+void Sg_Assert(int flag, const char *msg, const char *file, int line, char *expr, int pc)
 {
     char buf1[0x400];
     char buf2[0x400];
     u32 ra;
-    int s_pc;
+    char *s_pc;
     const char *s_cur;
-    int s_ra;
+    char *s_ra;
 
     {
         register void *rp __asm__("$2") = &ra; /* DEBT(REG): preserve addiu v0,sp,0x820 + move t7,v0 */
         register void *t7 __asm__("$15");
         __asm__("" :  : "r"(rp));
         t7 = rp;
-        __asm__ volatile("sw $31, 0(%0)" : : "r"(t7) : "memory");
+        MIPS_STORE_RA(t7);
     }
-    s_pc = (int)Sg_GetFuncName(pc);
+    s_pc = Sg_GetFuncName(pc);
     if (g_SgAssertCurFunc != 0) {
-        s_cur = (const char *)Sg_GetFuncName((int)g_SgAssertCurFunc);
+        s_cur = Sg_GetFuncName((uptr)g_SgAssertCurFunc);
     } else {
         s_cur = g_SgEmptyStr;
     }
-    s_ra = (int)Sg_GetFuncName((int)ra);
+    s_ra = Sg_GetFuncName(ra);
     func_002F0008(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
-    Sg_SjisToEucStr_thunk((s32)buf1, (s32)buf2);
+    Sg_SjisToEucStr_thunk(buf1, buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
         ((int (*)(int))Sg_MemDump)(0);
         func_002F0008(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
-        Sg_SjisToEucStr_thunk((s32)buf1, (s32)buf2);
+        Sg_SjisToEucStr_thunk(buf1, buf2);
         func_002F0008(buf1, g_SgAssertTitleFmt, s_ra, msg);
         yiAssert(flag == 2, buf1, buf2);
     }
 }
 
-void Sg_AssertMsg(int a, int b, int c, int d, char *fmt, int f, ...)
+void Sg_AssertMsg(int a, const char *b, const char *c, int d, char *fmt, int f, ...)
 {
     char buf[0x400];
     va_list ap;
 
+#if defined(_R5900) || defined(__R5900__)
     ap = (char *)__builtin_next_arg(f) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8);
+#else
+    va_start(ap, f);
+#endif
     func_002F46B0(buf, fmt, ap);
     va_end(ap);
     Sg_Assert(a, b, c, d, buf, f);
@@ -187,6 +191,6 @@ void DebugPrintfEuc(char *fmt, ...)
     va_start(ap, fmt);
     func_002F46B0(buf, fmt, ap);
     va_end(ap);
-    Sg_SjisToEucStr((s32)buf, (s32)out); /* DEBT(TYPE): q0.h declares two ints */
+    Sg_SjisToEucStr(buf, out);
     func_002EF240(out);
 }

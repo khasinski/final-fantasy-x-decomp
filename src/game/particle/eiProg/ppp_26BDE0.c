@@ -148,19 +148,6 @@ void pppGetRotMatrixZYX(void *dst, s32 *angles)
     __asm__("" : "+r"(angles) : "r"(scale), "r"(position)); \
 }
 
-#define SCALE_SCRIPT_BASIS(basis, scale) { \
-    VU0_LQC2(9, 0x0, scale); \
-    VU0_LQC2(10, 0x0, basis); \
-    VU0_LQC2(11, 0x10, basis); \
-    VU0_LQC2(12, 0x20, basis); \
-    VU0_OP("vmulx.xyz $vf10, $vf10, $vf9x"); \
-    VU0_OP("vmuly.xyz $vf11, $vf11, $vf9y"); \
-    VU0_OP("vmulz.xyz $vf12, $vf12, $vf9z"); \
-    VU0_SQC2(10, 0x0, basis); \
-    VU0_SQC2(11, 0x10, basis); \
-    VU0_SQC2(12, 0x20, basis); \
-}
-
 static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rotate)(void *, s32 *))
 {
     ScriptTranslation *position;
@@ -170,10 +157,10 @@ static inline void applyScriptTransform(ScriptWork *o, T6_PrEnt *ctx, void (*rot
     int angles;
 
     basis = o->m10;
-    slots = ctx->slot;
+    slots = PROPERTY_SLOTS(ctx);
     RESOLVE_TRANSFORM(o, slots, position, angles, scale);
     rotate(basis, (s32 *)((char *)o + angles));
-    SCALE_SCRIPT_BASIS(basis, scale);
+    VU0_SCALE_BASIS_VF9_INPLACE(basis, scale);
     {
         s64 xy = position->xy;
         float z = position->z;
@@ -224,10 +211,10 @@ void pppMatrixFrontXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     void *projection;
     int angles;
 
-    slots = ctx->slot;
+    slots = PROPERTY_SLOTS(ctx);
     RESOLVE_TRANSFORM(o, slots, position, angles, scale);
     pppGetRotMatrixXYZ(local, (s32 *)((char *)o + angles));
-    SCALE_SCRIPT_BASIS(local, scale);
+    VU0_SCALE_BASIS_VF9_INPLACE(local, scale);
     {
         s64 xy = position->xy;
         float z = position->z;
@@ -237,19 +224,7 @@ void pppMatrixFrontXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
         local[3].z = z;
     }
     local[0].xy = position->xy;
-    __asm__ volatile("lqc2     $vf27, 0x0(%0)\n"
-                     "lqc2     $vf28, 0x0(%1)\n"
-                     "lqc2     $vf29, 0x10(%1)\n"
-                     "lqc2     $vf30, 0x20(%1)\n"
-                     "lqc2     $vf31, 0x30(%1)\n"
-                     "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                     "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                     "sqc2     $vf26, 0x0(%0)"
-                     :
-                     : "r"(translation), "r"(view)
-                     : "memory");
+    VU0_ABM_APPLY_POINT(translation, view, translation);
     result = o->m50;
     projection = g_pppScreenMatrix;
     VU0_ABM_MUL_MATRIX(result, projection, local);

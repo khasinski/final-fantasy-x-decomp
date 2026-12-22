@@ -13,8 +13,21 @@
 #undef tex_anim_no_set
 #undef Ch_ElemGetAttr
 
+/* Float constants. The EE reads them from the small-data section, at an offset below the global pointer ($gp); other
+ * compilers use the value. GP_BARRIER makes the EE compiler read the next constant after this point. */
+#if defined(_R5900) || defined(__R5900__)
 /* DEBT(REG): address float constants relative to the EE global pointer ($gp). */
 register u8 *gp __asm__("$28");
+#define GP_FLOAT(offset, value) (*(float *)(gp - (offset)))
+#define GP_FLOAT_VOLATILE(offset, value) (*(volatile float *)(gp - (offset)))
+#define GP_BARRIER() __asm__("" : "+r"(gp))
+#define GP_BARRIER_VOLATILE() __asm__ volatile("" : "+r"(gp))
+#else
+#define GP_FLOAT(offset, value) (value)
+#define GP_FLOAT_VOLATILE(offset, value) (value)
+#define GP_BARRIER() ((void)0)
+#define GP_BARRIER_VOLATILE() ((void)0)
+#endif
 
 s32 Ch_GetFuka(s32 i)
 {
@@ -36,14 +49,14 @@ float Sg_AngleApproach(float a, float b, float step)
     diff = a - b;
     if (diff > c) {
         do {
-            diff -= *(float *)(gp - 0x7F60);
+            diff -= GP_FLOAT(0x7F60, 6.283184f);
         } while (diff > c);
     }
     __asm__("");
-    c = *(float *)(gp - 0x7F5C);
+    c = GP_FLOAT(0x7F5C, -3.141592f);
     if (diff < c) {
         do {
-            diff += *(float *)(gp - 0x7F58);
+            diff += GP_FLOAT(0x7F58, 6.283184f);
         } while (diff < c);
     }
     if (diff == 0.0f) {
@@ -60,17 +73,17 @@ float Sg_AngleApproach(float a, float b, float step)
         }
         res = a + step;
     }
-    diff = *(float *)(gp - 0x7F54);
+    diff = GP_FLOAT(0x7F54, 3.141592f);
     if (res > diff) {
         do {
-            res -= *(float *)(gp - 0x7F50);
+            res -= GP_FLOAT(0x7F50, 6.283184f);
         } while (res > diff);
     }
-    __asm__("" : "+r"(gp));
-    diff = *(float *)(gp - 0x7F4C);
+    GP_BARRIER();
+    diff = GP_FLOAT(0x7F4C, -3.141592f);
     if (res < diff) {
         do {
-            res += *(float *)(gp - 0x7F48);
+            res += GP_FLOAT(0x7F48, 6.283184f);
         } while (res < diff);
     }
     return res;
@@ -300,21 +313,21 @@ void Ch_DrawReserveCalcNorm(void)
     }
     n /= 40;
     if (g_ChrCalcNormCursor == 0) {
-        g_ChrCalcNormCursor = (s32)g_ChrPool;
+        g_ChrCalcNormCursor = g_ChrPool;
     }
-    p = (Chr *)g_ChrCalcNormCursor;
+    p = g_ChrCalcNormCursor;
     while (n != 0) {
         p++;
         if (p >= g_ChrPool + g_ChrPoolCount) {
             p = g_ChrPool;
         }
-        if (p == (Chr *)g_ChrCalcNormCursor) {
+        if (p == g_ChrCalcNormCursor) {
             break;
         }
         if (p->active && (p->flags.raw & 6) && ((s32)((u64)p->flags.raw >> 38) & 1)) {
             Ch_ReserveCalcNorm2(p);
             n--;
-            g_ChrCalcNormCursor = (s32)p;
+            g_ChrCalcNormCursor = p;
         }
     }
     if (n != 0) {
@@ -353,7 +366,7 @@ void Apply_Envelope(Chr *chr)
     }
     prev = -1;
     for (i = 0; i < chr->hdr->h08; i++) {
-        ChrNormEntry *e = &chr->hdr->p14[i];
+        ChrNormEntry *e = &DISC_PTR(ChrNormEntry, chr->hdr->p14)[i];
 
         if (prev != e->h04) {
             prev = e->h04;
@@ -361,17 +374,17 @@ void Apply_Envelope(Chr *chr)
         }
         sceVu0MulMatrix(m0, m1, chr->slots[e->h00].u90);
         if (e->h06 != 0) {
-            Sg_EnvelopeVtexWeight16(e->records, chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight16(DISC_PTR(u16, e->records), chr->ents[e->h02].positions, m0);
         } else {
-            Sg_EnvelopeVtexWeight8(e->records, chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight8(DISC_PTR(u16, e->records), chr->ents[e->h02].positions, m0);
         }
         if (do_norm != 0) {
-            e = &chr->hdr->p24[i];
+            e = &DISC_PTR(ChrNormEntry, chr->hdr->p24)[i];
             if (e->records != 0) {
                 if (e->h06 != 0) {
-                    Sg_EnvelopeNormWeight16(e->records, chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight16(DISC_PTR(u16, e->records), chr->ents[e->h02].normals, m0);
                 } else {
-                    Sg_EnvelopeNormWeight8(e->records, chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight8(DISC_PTR(u16, e->records), chr->ents[e->h02].normals, m0);
                 }
             }
         }
@@ -390,36 +403,36 @@ void Ch_SetRotX(Chr *chr, float a, float b)
     float c;
 
     if (b != 0.0f) {
-        c = *(float *)(gp - 0x7EEC);
+        c = GP_FLOAT(0x7EEC, 3.141592f);
         if (a > c) {
             do {
-                a -= *(float *)(gp - 0x7EE8);
+                a -= GP_FLOAT(0x7EE8, 6.283184f);
             } while (a > c);
         }
-        __asm__("" : "+r"(gp));
-        c = *(float *)(gp - 0x7EE4);
+        GP_BARRIER();
+        c = GP_FLOAT(0x7EE4, -3.141592f);
         if (a < c) {
             do {
-                a += *(float *)(gp - 0x7EE0);
+                a += GP_FLOAT(0x7EE0, 6.283184f);
             } while (a < c);
         }
-        __asm__ volatile("" : "+r"(gp));
-        c = *(float *)(gp - 0x7EDC);
+        GP_BARRIER_VOLATILE();
+        c = GP_FLOAT(0x7EDC, 3.141592f);
         chr->f16C = a;
         chr->f170 = b * c / 180.0f;
     } else {
         __asm__("");
-        c = *(float *)(gp - 0x7ED8);
+        c = GP_FLOAT(0x7ED8, 3.141592f);
         if (a > c) {
             do {
-                a -= *(float *)(gp - 0x7ED4);
+                a -= GP_FLOAT(0x7ED4, 6.283184f);
             } while (a > c);
         }
-        __asm__("" : "+r"(gp));
-        c = *(float *)(gp - 0x7ED0);
+        GP_BARRIER();
+        c = GP_FLOAT(0x7ED0, -3.141592f);
         if (a < c) {
             do {
-                a += *(float *)(gp - 0x7ECC);
+                a += GP_FLOAT(0x7ECC, 6.283184f);
             } while (a < c);
         }
         chr->f16C = a;
@@ -494,7 +507,7 @@ void Ch_CalcElement(Chr *chr)
         {
             float f30 = chr->param->f30;
             one = chr->param->f38;
-            one = f30 / one * *(float *)(gp - 0x7EC8);
+            one = f30 / one * GP_FLOAT(0x7EC8, 0.01f);
         }
         SPAD_MAT[0][0] = chr->f60 * one;
         SPAD_MAT[1][1] = chr->f64 * one;
@@ -504,23 +517,23 @@ void Ch_CalcElement(Chr *chr)
             sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, chr->f168);
         }
         {
-            register float c7ec4 __asm__("$f1") = *(float *)(gp - 0x7EC4);
+            register float c7ec4 __asm__("$f1") = GP_FLOAT(0x7EC4, 1.570796f);
             f0 = chr->f164;
             ry = -f0 - c7ec4;
         }
         ry2 = ry;
-        if (!(ry < *(float *)(gp - 0x7EC0) && ry > *(float *)(gp - 0x7EBC))) {
+        if (!(ry < GP_FLOAT(0x7EC0, 62.83184f) && ry > GP_FLOAT(0x7EBC, -62.83184f))) {
             func_002F0008(g_SgStringWorkBuf, g_ChrRadianErrorFmt, func_002ED038(ry));
         }
-        pi = *(volatile float *)(gp - 0x7EB8); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+        pi = GP_FLOAT_VOLATILE(0x7EB8, 3.141592f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
         if (ry2 > pi) {
             do {
-                ry -= *(volatile float *)(gp - 0x7EB4); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+                ry -= GP_FLOAT_VOLATILE(0x7EB4, 6.283184f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
             } while (ry > pi);
         }
-        f0 = *(volatile float *)(gp - 0x7EB0); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+        f0 = GP_FLOAT_VOLATILE(0x7EB0, -3.141592f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
         while (ry < f0) {
-            ry += *(float *)(gp - 0x7EAC);
+            ry += GP_FLOAT(0x7EAC, 6.283184f);
         }
         sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, ry);
         SPAD_MAT[3][0] = chr->position.value.x + chr->f70;
@@ -540,7 +553,7 @@ void Ch_CalcElement(Chr *chr)
     slot = chr->slots;
     for (i = 0; i < chr->hdr->h0A; i++, slot++) {
         if (slot->wD0 != 0) {
-            sceVu0CopyMatrix(slot->u90, (void *)slot->wD0);
+            sceVu0CopyMatrix(slot->u90, slot->wD0);
             slot->wD0 = 0;
         } else {
             sceVu0UnitMatrix(SPAD_MAT);
@@ -568,7 +581,7 @@ s32 Ch_ElemGetDirect(Chr *chr, s32 key)
     s32 n = t->entries[2].count;
 
     n--;
-    e = t->entries[2].payload.data;
+    e = DISC_PTR(ParamEntry, t->entries[2].address);
     while (n != -1) {
         if ((e->key & 0x3FFF) == key) {
             return e->val;
@@ -599,7 +612,7 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, s32 *out, void *vec)
     }
     n = t->entries[2].count;
     n--;
-    e = t->entries[2].payload.data;
+    e = DISC_PTR(ParamEntry, t->entries[2].address);
     while (n != -1) {
         if ((e->key & 0x3FFF) == key) {
             *out = e->val;
@@ -676,7 +689,7 @@ s32 Ch_OptposGetElement(Chr *a, s32 b, Vec4 *offset)
     return out;
 }
 
-void Ch_OptposGetMatrix(Chr *a, s32 b, s32 c, void *d)
+void Ch_OptposGetMatrix(Chr *a, s32 b, sptr c, void *d)
 {
     s32 out;
 
@@ -719,9 +732,9 @@ void Ch_OptposCalc(Chr *chr)
     if (t == 0) {
         return;
     }
-    s = *(float *)(gp - 0x7EA4) / p->f30 / p->f30 * p->f38;
+    s = GP_FLOAT(0x7EA4, 10000.0f) / p->f30 / p->f30 * p->f38;
     n = t->entries[2].count;
-    e = t->entries[2].payload.data;
+    e = DISC_PTR(ParamEntry, t->entries[2].address);
     for (i = 0; i < n; i++, e++) {
         s32 idx = e->key & 0x3FFF;
 
@@ -766,17 +779,17 @@ void Ch_OptposCalc(Chr *chr)
     if (dy2 < 0.0f) {
         dy2 = -dy2;
     }
-    v2.value.y -= dy1 * *(float *)(gp - 0x7EA0);
+    v2.value.y -= dy1 * GP_FLOAT(0x7EA0, 0.8f);
     chr->f520 = dy2;
     chr->v6D0 = v2;
 }
 
-void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, s32 v)
+void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *v)
 {
     chr->slots[i].wD0 = v;
 }
 
-void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, s32 v)
+void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, void *v)
 {
     /* DEBT(ORDER): sw before swc1 in source, scheduler swaps them */
     chr->slots[i].wD4 = v;
@@ -923,7 +936,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
     ChrParam *blk = 0;
     s32 i;
     Chr *chr;
-    s32 diff;
+    sptr diff;
 
     for (i = 0; i < 40; i++) {
         if (chrblk[i].w0 != -1 && chrblk[i].tbl6C == b) {
@@ -932,7 +945,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
     }
     if (blk != 0) {
         Ch_CbArcMapping(blk, a);
-        diff = (u32)a - (u32)b;
+        diff = (uptr)a - (uptr)b;
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active && chr->param == blk) {
                 Ch_CbMapping(chr, blk);
@@ -1049,9 +1062,9 @@ void Ch_CalcMain(void)
 
             tmp = p->f174;
             if (Sg_GetKeepFps() == 2 && FLAGS_BIT(p, 20)) {
-                spd = p->f160 * *(float *)(gp - 0x7E9C) * g_SgFrameStepScale;
+                spd = p->f160 * GP_FLOAT(0x7E9C, 0.05f) * g_SgFrameStepScale;
             } else {
-                spd = p->f160 * *(float *)(gp - 0x7E98);
+                spd = p->f160 * GP_FLOAT(0x7E98, 0.05f);
             }
             p->displacement[0] = func_002E8648(tmp) * spd;
             p->displacement[2] = func_002E89C0(tmp) * spd;
@@ -1095,7 +1108,7 @@ void Ch_CalcMain(void)
         case 2: {
             float damp;
             float target;
-            float g = *(volatile float *)(gp - 0x7E94); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+            float g = GP_FLOAT_VOLATILE(0x7E94, 0.32688832f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
 
             tmp = 0.0f;
             if (g_SgWaterSurfaceY < p->position.value.y - 8.5f) {
@@ -1203,7 +1216,7 @@ typedef struct {
 } MouthWork;
 
 void Ch_MouthInit(Chr *chr) {
-    ((MouthWork *)&chr->b4E0)->f04 = *(float *)(gp - 0x7E90);
+    ((MouthWork *)&chr->b4E0)->f04 = GP_FLOAT(0x7E90, 1234.0f);
 }
 
 extern u8 g_ChrMouthTalkTable[];
@@ -1288,18 +1301,18 @@ void Ch_Mouth(Chr *chr)
             if ((s8)info->b43 != 0) {
                 deg = -deg;
             }
-            pi = *(float *)(gp - 0x7E8C);
+            pi = GP_FLOAT(0x7E8C, 3.141592f);
             prod = deg * pi;
             a = prod / 180.0f;
             if (a > pi) {
                 do {
-                    a -= *(volatile float *)(gp - 0x7E88); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
+                    a -= GP_FLOAT_VOLATILE(0x7E88, 6.283184f); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
                 } while (a > pi);
             }
-            __asm__("" : "+r"(gp));
-            neg_pi = *(float *)(gp - 0x7E84);
+            GP_BARRIER();
+            neg_pi = GP_FLOAT(0x7E84, -3.141592f);
             if (a < neg_pi) {
-                float two_pi = *(float *)(gp - 0x7E80);
+                float two_pi = GP_FLOAT(0x7E80, 6.283184f);
                 do {
                     a += two_pi;
                 } while (a < neg_pi);
@@ -1320,19 +1333,19 @@ void Ch_Mouth(Chr *chr)
                 float tmp;
                 prod = f44 + ang2;
                 __asm__("");
-                pi = *(float *)(gp - 0x7E7C);
+                pi = GP_FLOAT(0x7E7C, 3.141592f);
                 tmp = ang2;
                 elem->rotation[0] = prod;
                 if (tmp > pi) {
-                    float two_pi = *(float *)(gp - 0x7E78);
+                    float two_pi = GP_FLOAT(0x7E78, 6.283184f);
                     do {
                         tmp -= two_pi;
                     } while (tmp > pi);
                 }
-                __asm__("" : "+r"(gp));
-                neg_pi = *(float *)(gp - 0x7E74);
+                GP_BARRIER();
+                neg_pi = GP_FLOAT(0x7E74, -3.141592f);
                 if (tmp < neg_pi) {
-                    float two_pi = *(float *)(gp - 0x7E70);
+                    float two_pi = GP_FLOAT(0x7E70, 6.283184f);
                     do {
                         tmp += two_pi;
                     } while (tmp < neg_pi);
@@ -1343,20 +1356,20 @@ void Ch_Mouth(Chr *chr)
             {
                 float tmp;
                 float sum;
-                pi = *(float *)(gp - 0x7E6C);
+                pi = GP_FLOAT(0x7E6C, 3.141592f);
                 sum = f48 + ang2;
                 tmp = ang2;
                 elem->rotation[1] = sum;
                 if (tmp > pi) {
-                    float two_pi = *(float *)(gp - 0x7E68);
+                    float two_pi = GP_FLOAT(0x7E68, 6.283184f);
                     do {
                         tmp -= two_pi;
                     } while (tmp > pi);
                 }
-                __asm__("" : "+r"(gp));
-                neg_pi = *(float *)(gp - 0x7E64);
+                GP_BARRIER();
+                neg_pi = GP_FLOAT(0x7E64, -3.141592f);
                 if (tmp < neg_pi) {
-                    float two_pi = *(float *)(gp - 0x7E60);
+                    float two_pi = GP_FLOAT(0x7E60, 6.283184f);
                     do {
                         tmp += two_pi;
                     } while (tmp < neg_pi);
@@ -1366,19 +1379,19 @@ void Ch_Mouth(Chr *chr)
         case 2:
             {
                 float sum = a + ang2;
-                pi = *(float *)(gp - 0x7E5C);
+                pi = GP_FLOAT(0x7E5C, 3.141592f);
                 a = ang2;
                 elem->rotation[2] = sum;
                 if (a > pi) {
-                    float two_pi = *(float *)(gp - 0x7E58);
+                    float two_pi = GP_FLOAT(0x7E58, 6.283184f);
                     do {
                         a -= two_pi;
                     } while (a > pi);
                 }
-                __asm__("" : "+r"(gp));
-                neg_pi = *(float *)(gp - 0x7E54);
+                GP_BARRIER();
+                neg_pi = GP_FLOAT(0x7E54, -3.141592f);
                 if (a < neg_pi) {
-                    float two_pi = *(float *)(gp - 0x7E50);
+                    float two_pi = GP_FLOAT(0x7E50, 6.283184f);
                     do {
                         a += two_pi;
                     } while (a < neg_pi);
@@ -1410,7 +1423,7 @@ void Ch_ElemCalcQuaternion(ChrSlot *slot) {
         y = slot->pos[1];
         z = slot->pos[2];
         if (t == 1.0f) {
-            sceVu0CopyMatrix(slot->u90, (void *)slot->wD4);
+            sceVu0CopyMatrix(slot->u90, slot->wD4);
         } else if (t != 0.0f) {
             Sg_MatrixToQuaternion((float (*)[4])slot->u90, q0);
             Sg_MatrixToQuaternion((float (*)[4])slot->wD4, q1);

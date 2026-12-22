@@ -48,15 +48,15 @@ s32 *SndGetFootSepWork(s32 a, s32 b, s32 c)
     case 13:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
         base = g_SndFootSepKind13[0];
-        return (s32 *)((b << 4) + (u32)(base + c));
+        return (s32 *)((b << 4) + (uptr)(base + c));
     case 9:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
         base = g_SndFootSepKind9[0];
-        return (s32 *)((b << 4) + (u32)(base + c));
+        return (s32 *)((b << 4) + (uptr)(base + c));
     case 8:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
         base = g_SndFootSepKind8[0];
-        return (s32 *)((b << 4) + (u32)(base + c));
+        return (s32 *)((b << 4) + (uptr)(base + c));
     case 2:
         return &g_SndFootSepKind2[b];
     case 3:
@@ -70,16 +70,16 @@ s32 *SndGetFootSepWork(s32 a, s32 b, s32 c)
     case 5:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
         base = g_SndFootSepKind5[0];
-        return (s32 *)((b << 4) + (u32)(base + c));
+        return (s32 *)((b << 4) + (uptr)(base + c));
     case 1:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
         base = g_SndFootSepKind1[0];
-        return (s32 *)((b << 4) + (u32)(base + c));
+        return (s32 *)((b << 4) + (uptr)(base + c));
     case 0:
     default:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
         base = g_SndFootSepWork[0];
-        return (s32 *)((b << 4) + (u32)(base + c));
+        return (s32 *)((b << 4) + (uptr)(base + c));
     }
 }
 

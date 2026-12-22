@@ -1076,7 +1076,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         s->count1 = bp->activeTail;
         s->src0 = (u8 *)bp + bp->activeHead * sizeof(KeThVtx) + 0x10;
         /* DEBT(CAST): index product first, then the base (operand order of the original sum) */
-        s->src1 = (u8 *)(bp->headIdx * 0x30 + (u32)((u8 *)bp + bp->activeTail * 0x30)) + 0x10;
+        s->src1 = (u8 *)(bp->headIdx * 0x30 + (uptr)((u8 *)bp + bp->activeTail * 0x30)) + 0x10;
         s->count0 = bp->activeHead;
     }
     st->tagAt = st->pkt;
@@ -2260,7 +2260,7 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
         return;
     }
     draw.flags = 0;
-    mdl = PARTICLE_RESOURCE(mdl_idx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(mdl_idx)->shape);
     if (flags_in & 2) {
         draw.flags = 4;
         if (!(mdl->flag & 1)) {
@@ -3149,16 +3149,16 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
         return;
     }
     res = g_PppCurrentHeapMgr;
-    directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (u32)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
+    directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (uptr)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
     nextPoint = SLOT_WORK(u16, base, ctx, 0);
-    directionPoints = res->res[directionGroup->res].pts;
+    directionPoints = DISC_PTR(T6_LtPt, res->res[directionGroup->res].pts);
     positionGroup = &res->grp[ev->positionGroup];
     positionPoints = base->pts;
     if (positionGroup->n != directionGroup->n) {
         return;
     }
     if (positionPoints == 0) {
-        positionPoints = res->res[positionGroup->res].pts;
+        positionPoints = DISC_PTR(T6_LtPt, res->res[positionGroup->res].pts);
     }
     transform = base->m10;
     randomOrder = ev->burst.randomOrder;
@@ -3172,7 +3172,7 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
     count = ev->burst.count;
     for (; count > 0; count--) {
         T6_PrCls *e = SCRIPT_WORK_CLASS(&ev->position);
-        u16 vertex = positionGroup->idx[idx];
+        u16 vertex = DISC_PTR(u16, positionGroup->idx)[idx];
         ScriptWork *m;
         Vec4 *direction;
 
@@ -3400,7 +3400,7 @@ void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEn
         ent = &res->grp[ev->groupIndex];
         ptr = base->pts;
         if (ptr == 0) {
-            ptr = res->res[ent->res].pts;
+            ptr = DISC_PTR(T6_LtPt, res->res[ent->res].pts);
         }
         mode = ev->burst.randomOrder;
         if (mode != 0) {
@@ -3427,7 +3427,7 @@ void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEn
                 }
                 m->user = base;
             }
-            vi = ent->idx[idx];
+            vi = DISC_PTR(u16, ent->idx)[idx];
             at = SCRIPT_WORK_FIELD(m, &ev->position);
             dir = SCRIPT_WORK_FIELD(m, &ev->direction);
             norm = SCRIPT_WORK_FIELD(m, &ev->normal);

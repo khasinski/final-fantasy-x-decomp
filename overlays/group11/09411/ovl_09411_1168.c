@@ -3,15 +3,15 @@
 #include "common.h"
 
 struct Chr;
-extern struct Chr *func_01B01430(int);
+extern struct Chr *effect_target_get_handle(int);
 extern int Ch_MotionGetFrame(struct Chr *chr);
-extern void func_01B01AE8(int, int, float *);
+extern void effect_target_get_opt_pos(int, int, float *);
 extern void func_01B00F10(float *);
 
 void ovl_09411_1168(void)
 {
     float pos[4];
-    int v = Ch_MotionGetFrame(func_01B01430(-1)) >> 8;
+    int v = Ch_MotionGetFrame(effect_target_get_handle(-1)) >> 8;
 
     v -= 2;
     if (v < 0) {
@@ -20,15 +20,15 @@ void ovl_09411_1168(void)
 
     switch (v) {
     case 0:
-        func_01B01AE8(-1, 5, pos);
+        effect_target_get_opt_pos(-1, 5, pos);
         func_01B00F10(pos);
-        func_01B01AE8(-1, 7, pos);
+        effect_target_get_opt_pos(-1, 7, pos);
         func_01B00F10(pos);
         break;
     case 6:
-        func_01B01AE8(-1, 4, pos);
+        effect_target_get_opt_pos(-1, 4, pos);
         func_01B00F10(pos);
-        func_01B01AE8(-1, 8, pos);
+        effect_target_get_opt_pos(-1, 8, pos);
         func_01B00F10(pos);
         break;
     }

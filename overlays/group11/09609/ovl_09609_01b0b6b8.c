@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern ShapeDrawParams D_01B01240;
 
-extern void func_01B08CC8(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void func_01B0B6B8(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
@@ -26,7 +26,7 @@ void func_01B0B6B8(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
     float segLen;
     ShapeFrame *fr;
 
-    func_01B08CC8(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     fr = ShapePlayerTick(&tr->animation);
     {
         int h = tr->head + 1;

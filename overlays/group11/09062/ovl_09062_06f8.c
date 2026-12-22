@@ -2,14 +2,14 @@
 /* Shared 09062-family effect ready gate (148 B, 160 containers, zero debt). */
 
 extern void fn_ovl_init(void);
-extern int fn_ovl_end(void);
-extern int fn_ovl_tick(void);
+extern int effect_run_camera_tasks(void);
+extern int effect_run_update_tasks(void);
 
 extern int g_ovl_id;
 extern int g_ovl_flag;
 extern int (*g_ovl_hdr[])(void);
 
-int ovl_09062_06f8(void)
+int effect_wait_ready_and_start(void)
 {
     if (op_et_cue_busy_check(1) != 0) {
         return 0;
@@ -22,7 +22,7 @@ int ovl_09062_06f8(void)
         return 0;
     }
     fn_ovl_init();
-    g_ovl_hdr[3] = fn_ovl_end;
-    g_ovl_hdr[4] = fn_ovl_tick;
+    g_ovl_hdr[3] = effect_run_camera_tasks;
+    g_ovl_hdr[4] = effect_run_update_tasks;
     return 0;
 }

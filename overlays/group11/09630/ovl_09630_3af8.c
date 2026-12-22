@@ -4,7 +4,7 @@
 extern P8PppMgr D_01B0BF48;
 extern MeshEffect09630 *D_01B0C0B0;
 
-extern P8PObj *func_01B076C8(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B0AEE8(BlurTrack *, s32);
 extern void func_01B0AFF0(ParticleShake *, s32);
 
@@ -14,7 +14,7 @@ void func_01B03AF8(void) {
     BlurTrack *v1;
     ParticleShake *p;
 
-    func_01B076C8(&D_01B0BF48, s1, 3, 0, 0, 0, 0.12f);
+    particle_mgr_start(&D_01B0BF48, s1, 3, 0, 0, 0, 0.12f);
     MMI_COPY_VEC_A3(s1->trans.f, s0->emissionPosition.f);
     *(s1->rot.f + 1) = s0->heading;
     *(s1->trans.f + 1) -= 1.0f;

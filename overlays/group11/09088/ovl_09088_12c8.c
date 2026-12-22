@@ -10,18 +10,18 @@ extern int MsSetChrDirTarget(int, int, int, int, int);
 
 void func_01B012C8(int a0, int a1, float f)
 {
-    MsSetChrTransparent(func_01B00BE0(a0), f, a1);
+    MsSetChrTransparent(effect_target_get_chr_id(a0), f, a1);
 }
 
 void func_01B01308(int a0, void *a1)
 {
     float buf[4];
-    struct Chr *s2 = func_01B00C08(a0);
+    struct Chr *s2 = effect_target_get_handle(a0);
 
     if (a1 != 0) {
         Ch_GetRootGlobalMatrix(s2, a1);
     } else if (D_01B0062C == 0) {
-        int s0 = func_01B00BE0(a0);
+        int s0 = effect_target_get_chr_id(a0);
         MsGetChrPos(s0, buf);
         MsSetChrPos(s0, buf);
     }
@@ -30,6 +30,6 @@ void func_01B01308(int a0, void *a1)
 
 void func_01B013A0(int a0, int a1, int a2)
 {
-    int p = func_01B00BE0(a0);
+    int p = effect_target_get_chr_id(a0);
     MsSetChrDirTarget(D_01B00620.caster, 2, p, a1, a2);
 }

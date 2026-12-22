@@ -271,7 +271,7 @@ void op_matrix_light4_vector_noneg(Vec4 *output, const Vec4 *input, const Vec4 *
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "memory");
 }
 
-void op_normal_light44_ffx(s32 arg0, s32 arg1, int unused2, s32 arg3)
+void op_normal_light44_ffx(void *arg0, void *arg1, int unused2, void *arg3)
 {
     op_ffxlight_to_omdlight(arg1, arg0);
     op_matrix_light4_vector((Vec4 *)arg0, (Vec4 *)arg0, (Vec4 *)arg3);
@@ -407,7 +407,7 @@ void op_md_vertex_point4_plus_ffx_fog(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch
             : "r"(env), "r"(p2)
             : "$2", "memory");
     }
-    vna = (u8 *)((u32)p0->vna + (u32)p0) + 0x10;
+    vna = (u8 *)((sptr)p0->vna + (uptr)p0) + 0x10;
     __asm__ volatile(
         ".set noreorder\n\t"
         "lbu      $2, 0x4c(%2)\n\t"

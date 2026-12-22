@@ -12,19 +12,19 @@ typedef struct {
 
 extern OvlEA8 D_01B00EA8;
 
-extern void func_01B044E8(int, int);
-extern void func_01B04D48(int);
-extern void *func_01B04DB8(int);
+extern void effect_target_set_hide_effect(int, int);
+extern void effect_chr_load_start(int);
+extern void *effect_chr_alloc_with_mgrp(int);
 
 void func_01B02220(void)
 {
-    func_01B04D48(0x3016);
+    effect_chr_load_start(0x3016);
 }
 
 void func_01B02228(void)
 {
     OvlEA8 *s0 = &D_01B00EA8;
-    void *v0 = func_01B04DB8(0x3016);
+    void *v0 = effect_chr_alloc_with_mgrp(0x3016);
 
     s0->pC4 = v0;
     s0->b16 = 0x20;
@@ -33,5 +33,5 @@ void func_01B02228(void)
         int three = 3;
         s0->w04 = three;
     }
-    func_01B044E8(2, 1);
+    effect_target_set_hide_effect(2, 1);
 }

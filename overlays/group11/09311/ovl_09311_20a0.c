@@ -22,7 +22,7 @@ extern float D_01B06718;
 
 extern void func_01B00C48(void *, void *, void *, int, int);
 extern void func_01B02308(void);
-extern void func_01B03E40(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 static __inline__ void wrap_angle(float *p, float d)
 {
@@ -65,7 +65,7 @@ void ovl_09311_20a0(void *arg0, void *arg1)
     }
     p_m2 = m2;
     m0[3][1] += D_01B06710 * (40.0f / 0.085f);
-    func_01B03E40(m1, p_m2);
+    effect_copy_screen_camera_mtx(m1, p_m2);
     wrap_angle(&D_01B06714, 3.1415927f / 50.0f);
     wrap_angle(&D_01B06718, 3.1415927f / 40.0f);
     sceVu0UnitMatrix(m3);

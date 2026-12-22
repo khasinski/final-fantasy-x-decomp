@@ -47,7 +47,7 @@ typedef struct {
 } SqsCmdPkt;
 extern SqsCmdPkt *_pkt_g_SqsCmdPacketCursor __asm__("g_SqsCmdPacketCursor");
 
-void SqsIopCommandAppend(int cmd, int a, int b, int c, int d, int e, int f, int g)
+void SqsIopCommandAppend(int cmd, sptr a, int b, int c, int d, int e, int f, int g)
 {
     int i;
     u16 *src;
@@ -118,7 +118,7 @@ int SqsIopCommandSend(void)
         for (i = 0x10000; i != -1; i--) {
         }
     }
-    size = (((int)_pkt_g_SqsCmdPacketCursor - (int)g_SqsCmdPacketBase) >> 5) << 5;
+    size = (((sptr)_pkt_g_SqsCmdPacketCursor - (sptr)g_SqsCmdPacketBase) >> 5) << 5;
     while (sceSifCallRpc(g_SqsIopRpcClient, 0, 1, g_SqsIopCmdSendBuf, size, g_SqsIopCmdReply, 0x40, 0, 0) < 0) {
         for (i = 0x10000; i != -1; i--) {
         }
@@ -148,7 +148,7 @@ int SqsSifDmaStart(int unused, const void *source, int iopAddress, int size)
     int r;
 
     FlushCache(0);
-    g_SqsSifDmaTransfers[0].eeAddress = (int)source;
+    g_SqsSifDmaTransfers[0].eeAddress = (u32)(uptr)source;
     g_SqsSifDmaTransfers[0].iopAddress = iopAddress;
     g_SqsSifDmaTransfers[0].size = size;
     g_SqsSifDmaTransfers[0].attributes.word = SIF_DMA_NORMAL;
@@ -348,9 +348,9 @@ int SqsWaveFree(int a)
     return *g_SqsRpcRecvBuf;
 }
 
-int SqsWaveSlotFreeAll(int a)
+int SqsWaveSlotFreeAll(void *list)
 {
-    SqsIopCommandAppend(0xE, a, 0, 0, 0, 0, 0, 0);
+    SqsIopCommandAppend(0xE, (sptr)list, 0, 0, 0, 0, 0, 0);
     return *g_SqsRpcRecvBuf;
 }
 
@@ -449,7 +449,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
     if (magic != 0x204D4742) {
         if (g_SqsDebugFlags & 1) {
             /* DEBT(CAST): the original error path dereferences the invalid magic as an address. */
-            u8 *head = (u8 *)magic;
+            u8 *head = (u8 *)(uptr)magic;
             func_002EF240(g_SqsMusicHeadErrFmt, head[0], head[1], head[2], head[3]);
         }
         size = -1;
@@ -735,10 +735,10 @@ int iVoicePlayStatus(int a)
     return g_SqsVoicePlayFlag;
 }
 
-void iVoiceStandby(int a, int b, int c)
+void iVoiceStandby(const char *name, int b, int c)
 {
     SqsReportStandby();
-    SqsIopCommandAppend(0x34, a, b, c, 0, 0, 0, 0);
+    SqsIopCommandAppend(0x34, (sptr)name, b, c, 0, 0, 0, 0);
     SqsIopCommandSend();
 }
 
@@ -931,7 +931,7 @@ extern int g_SqsStraightWriteCount;
 extern s16 g_SqsStraightStreamBuf[];
 extern char g_SqsStraightDataSendFmt[];
 
-void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
+void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3)
 {
     int dst = g_SqsIopWaveBufAddr;
     int buf_addr = g_SqsIopMusicBufAddr + 0x8000;
@@ -978,7 +978,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
     if (a2 != 0) {
         s16 *out = g_SqsStraightStreamBuf;
         SqsAdpcmArrange((u8 *)a2, out);
-        a0 = (int)out;
+        a0 = (sptr)out;
         if (mode == 0) {
             *(int *)a2 = a0;
         }
@@ -1071,7 +1071,7 @@ void SqsStraightStreamingVolumeTranslate(int a, int b)
 }
 
 
-void SqsBattleStreamingDataSend(int a, int b)
+void SqsBattleStreamingDataSend(sptr a, sptr b)
 {
     SifDmaTransfer *p;
     int n;
@@ -1116,7 +1116,7 @@ void SqsBattleStreamingStart(int a, int b, int c)
     g_SqsVoicePlayFlag = 1;
 }
 
-void SqsShoutStreamingDataSend(int a, int b) {
+void SqsShoutStreamingDataSend(sptr a, int b) {
     SifDmaTransfer *p;
     s32 n;
     s32 r;
@@ -1376,7 +1376,7 @@ retry:
     g_SqsIopInitArg = a;
     g_SqsRpcSendBuf[0] = a;
     g_SqsStandbyEndFunc = 0;
-    g_SqsRpcSendBuf[1] = (int)D_0069BF80;
+    g_SqsRpcSendBuf[1] = (u32)(uptr)D_0069BF80;
     Sqs_CallRpc(1, 1);
     g_SqsIopMusicBufAddr = g_SqsRpcRecvBuf[0];
     g_SqsIopWaveInfoBuf = g_SqsRpcRecvBuf[1];

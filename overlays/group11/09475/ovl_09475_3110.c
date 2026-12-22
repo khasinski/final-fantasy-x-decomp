@@ -3,13 +3,13 @@
 
 #include "ovl_resident.h"
 extern u8 D_01B0FCB0[];
-extern void func_01B03EF8(s32, float (*)[4]);
-extern void func_01B05C58(void *, s32, s32);
+extern void effect_target_get_root_mtx(s32, float (*)[4]);
+extern void effect_vibrate_stream_play(void *, s32, s32);
 
 void func_01B03110(TriangleActor *actor) {
     float base[4][4], transform[4][4], center[4];
     Selected *item = &D_01B0A068->selected[actor->selectionIndex];
-    func_01B03EF8(0, base);
+    effect_target_get_root_mtx(0, base);
     sceVu0MulMatrix(transform, base, *item->matrix);
     VU0_ADD_XYZ(center, *item->points[0], *item->points[1]);
     VU0_ADD_XYZ_INPLACE(center, *item->points[2]);
@@ -19,6 +19,6 @@ void func_01B03110(TriangleActor *actor) {
     }
     sceVu0ApplyMatrix(actor->position, transform, center);
     actor->position[3] = 1.0f;
-    func_01B05C58(D_01B0FCB0, 0, 1);
+    effect_vibrate_stream_play(D_01B0FCB0, 0, 1);
     actor->update = 0;
 }

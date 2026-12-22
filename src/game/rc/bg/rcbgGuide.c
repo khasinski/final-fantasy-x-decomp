@@ -2,6 +2,7 @@
 #include "ffx/model_draw.h"
 #include "ffx/guide_actor.h"
 #include "common.h"
+#include "ffx/disc_ptr.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
@@ -110,8 +111,8 @@ void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
     rcbgModelSetScale(o, sc);
 }
 
-void rcbgModelCreateFromOMD(S2Vt *model, int v) {
-    model->data = (void *)v;
+void rcbgModelCreateFromOMD(S2Vt *model, void *omd) {
+    model->data = omd;
 }
 
 void rcbgModelSetScale(void *p, float v) {
@@ -232,7 +233,7 @@ u8 *rcbgModelGetNormalsEnd(S2Vt *o) {
     if ((size & 0xF) != 0) {
         size = (size & ~0xF) + 0x10;
     }
-    return (u8 *)s->normalsOffset + size;
+    return DISC_PTR(u8, s->normalsOffset) + size;
 }
 
 void rcbgModelSetTestReg(int a) {
@@ -378,7 +379,7 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
     if (src != 0) {
         total = 0;
         for (i = 0; i < src->ngrp; i++) {
-            total += src->grp[i].ntri;
+            total += DISC_PTR(GuideGrp, src->grp)[i].ntri;
         }
         if (total >= 512) {
             rcPrint(g_RcbgGuideTooManyPolygonsFmt, total, 512);
@@ -390,9 +391,9 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
         v = _rcAlloc(nv * sizeof(Vec4), g_RcbgGuideSrcFileName, 229);
         inv = 1.0f / src->scale;
         for (i = 0; i < nv; i++) {
-            v[i].x = src->vtx[i].x * inv;
+            v[i].x = DISC_PTR(GuideVtx, src->vtx)[i].x * inv;
             v[i].y = 0.0f;
-            v[i].z = src->vtx[i].z * inv;
+            v[i].z = DISC_PTR(GuideVtx, src->vtx)[i].z * inv;
         }
         rcBBoxSet(&m->v90, v, nv);
         data = (u8 *)m->data + m->data->verticesOffset;
@@ -401,8 +402,8 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
         rcbgModelSetScale(m, f);
         q = (GuidePoly *)rcbgModelGetPrim(m, 0);
         for (i = 0; i < src->ngrp; i++) {
-            tri = src->grp[i].tri;
-            for (j = 0; j < src->grp[i].ntri; j++) {
+            tri = DISC_PTR(GuideTri, DISC_PTR(GuideGrp, src->grp)[i].tri);
+            for (j = 0; j < DISC_PTR(GuideGrp, src->grp)[i].ntri; j++) {
                 q->col[0][0] = q->col[0][1] = q->col[0][2] = 0xFF;
                 q->col[0][3] = 0x80;
                 q->col[1][0] = q->col[1][1] = q->col[1][2] = 0xFF;
@@ -502,8 +503,8 @@ int yiSegIntersect2(float *p0, float *p1, float *q0, float *q1, float *out)
 
 extern float g_RcbgGuideColorTable[];
 extern float acosf(float a);
-extern void rcPrimTri(int a, float cx, float cy, float r, float rot);
-void rcPrimCircleLine(int a3, float cx, float cy, float r);
+extern void rcPrimTri(float *col, float cx, float cy, float r, float rot);
+void rcPrimCircleLine(float *col, float cx, float cy, float r);
 
 void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float f12_unused, float alpha)
 {
@@ -566,12 +567,12 @@ void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float
     col[1] = (base[5] - 96.0f) * t + 96.0f;
     col[2] = (base[6] - 32.0f) * t + 32.0f;
     col[3] = alpha * 128.0f;
-    rcPrimTri((int)col, hit[0], hit[1], 6.0f, ang);
+    rcPrimTri(col, hit[0], hit[1], 6.0f, ang);
 
     t *= 10.0f;
     VU0_COPY_VEC_VF31(col, (u8 *)base + 0x50);
     col[3] *= alpha;
-    rcPrimCircleLine((int)col, hit[0], hit[1], t);
+    rcPrimCircleLine(col, hit[0], hit[1], t);
 }
 
 extern s32 g_RcbgGuideFadeState;
@@ -649,12 +650,12 @@ void rcbgGuideUpdate(struct W3Sub *sub) {
 extern float g_RcbgGuideMarkerColors[];
 void MsRotMatrixY(float *dst, float *src, float angle);
 void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
-void rcPrimBatu(int color, float cx, float cy, float radius);
+void rcPrimBatu(float *col, float cx, float cy, float radius);
 void rcbgSetViewMatrix(void *out, float *eye, float *target, void *up, float angle);
 void rcbgGuideGetScreen(void *, float *, float *);
 float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy);
-void rcPrimBox(float cx, float cy, float w, float h, int a);
-void rcPrimLine(float x0, float y0, float x1, float y1, int a);
+void rcPrimBox(float cx, float cy, float w, float h, float *col);
+void rcPrimLine(float x0, float y0, float x1, float y1, float *col);
 void rcbgGuideUpdateWalk(GuideMap *, void *, float *);
 void Guide_RevealFog(GuideMap *, float, float);
 /* GS SCISSOR_1 register value (the libgraph SCE_GS_SET_SCISSOR form). */
@@ -799,7 +800,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     col[2] = 20.0f;
     ca = alpha * 80.0f;
     col[3] = ca;
-    rcPrimBox(bx, cy, w, h, (int)col);
+    rcPrimBox(bx, cy, w, h, col);
     {
         /* The result is unused; the compiler deleted the division and kept its divide-by-zero trap. */
         int dead = x0 / 0x600;
@@ -823,7 +824,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     n = (int)(w / (float)gw + 1.0f);
     fx = (float)(x0 + gx + 0x700);
     for (i = 0; i < n; i++) {
-        rcPrimLine(fx, fy0, fx, fy1, (int)col);
+        rcPrimLine(fx, fy0, fx, fy1, col);
         fx += (float)gw;
     }
     n = (int)(h / (float)gh + 1.0f);
@@ -831,7 +832,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     fy = (float)(y0 + gy + 0x730);
     fx1 = (float)(x1 + 0x700);
     for (i = 0; i < n; i++) {
-        rcPrimLine(fx, fy, fx1, fy, (int)col);
+        rcPrimLine(fx, fy, fx1, fy, col);
         fy += (float)gh;
     }
     if (sub->walkBits != 0) {
@@ -888,10 +889,10 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         }
         switch (flags & 0xF0300) {
         case 0x100:
-            rcPrimBox(v[0], v[1], 6.0f, 7.0f, (int)col);
+            rcPrimBox(v[0], v[1], 6.0f, 7.0f, col);
             break;
         case 0x200:
-            rcPrimTri((int)col, v[0], v[1], 6.0f, dir);
+            rcPrimTri(col, v[0], v[1], 6.0f, dir);
             break;
         case 0x10000: {
             int type = AtelGetActorType(info.id);
@@ -904,16 +905,16 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
                 sceVu0DivVectorXYZ(ps, ps, ps[3]);
                 sceVu0ApplyMatrix(pe, mvp, pe);
                 sceVu0DivVectorXYZ(pe, pe, pe[3]);
-                rcPrimLine(ps[0], ps[1], pe[0], pe[1], (int)col);
+                rcPrimLine(ps[0], ps[1], pe[0], pe[1], col);
             }
             break;
         }
         case 0x20000:
-            rcPrimBatu((int)col, v[0], v[1], 8.0f);
+            rcPrimBatu(col, v[0], v[1], 8.0f);
             break;
         }
         if (flags & 0x400) {
-            rcPrimCircleLine((int)&g_RcbgGuideColorTable[k2 * 4], v[0], v[1], 10.0f);
+            rcPrimCircleLine(&g_RcbgGuideColorTable[k2 * 4], v[0], v[1], 10.0f);
         }
     }
     if (flag) {
@@ -938,10 +939,10 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         dir = info.dir + rot;
         RC_VEC4_COPY(col, c);
         col[3] *= alpha;
-        rcPrimTri((int)col, cur[0], cur[1], 6.0f, dir);
+        rcPrimTri(col, cur[0], cur[1], 6.0f, dir);
         RC_VEC4_COPY(col, c + 8);
         col[3] *= alpha;
-        rcPrimCircleLine((int)col, cur[0], cur[1], 10.0f);
+        rcPrimCircleLine(col, cur[0], cur[1], 10.0f);
         if (sub->walkBits != 0) {
             Guide_RevealFog(sub, info.x, info.z);
         }

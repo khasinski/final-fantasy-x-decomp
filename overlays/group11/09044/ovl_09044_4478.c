@@ -74,7 +74,7 @@ void op_oef2_tex0_get_thunk(void *res, s16 id, void *out);
 void func_01B04818(void *a0, Sub100 *a1, NodeObj_09044 *a2, NodeObj_09044 *a3, void *t0);
 int op1_mdc_ref_nolight(ResObj *mdc, Sub100 *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
-void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
+void *opus_cmd_md_ref(CtxObj *ctx, CmdObj *cmd)
 {
     u8 sp00[0x20];
     float mtx20[4][4];

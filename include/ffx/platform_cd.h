@@ -1,6 +1,7 @@
 #ifndef FFX_R7_H
 #define FFX_R7_H
 
+#include "ffx/varargs.h"
 #include "common.h"
 #include "ffx/types.h"
 #include "ffx/platform_sound_ext.h"
@@ -9,9 +10,9 @@
 #define VIF0_FBRST (*(u32 *)0x10003810)
 #define VIF0_ERR (*(u32 *)0x10003820)
 
-void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3);
-void SqsBattleStreamingDataSend(int a, int b);
-void SqsShoutStreamingDataSend(int a, int b);
+void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3);
+void SqsBattleStreamingDataSend(sptr a, sptr b);
+void SqsShoutStreamingDataSend(sptr a, int b);
 extern s32 g_GccMainInitialized;
 void func_002E9B68(void);
 
@@ -43,7 +44,7 @@ unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int ba
 
 /* variadic argument pointer of the EE gcc: first anonymous argument = register save area just below next_arg;
    nreg = number of argument registers (8) minus named parameters */
-#define R7_VA_START(ap, last, nreg) ((ap) = (void *)((char *)__builtin_next_arg(last) - (nreg) * 8))
+#define R7_VA_START(ap, last, nreg) VA_START_SLOTS(ap, last, nreg)
 
 typedef struct R7Blk20 { int w[5]; } R7Blk20;
 extern R7Blk20 g_SceDmaEnv;

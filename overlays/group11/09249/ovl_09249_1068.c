@@ -30,13 +30,13 @@ extern Obj5E8 D_01B005E8;
 extern P8Motion D_01B06290;
 extern const P8MotCmd D_01B00560[];
 
-extern void *func_01B02D00(s32);
-extern float func_01B015D0(s32);
-extern void func_01B02968(s32, void *);
-extern void func_01B02EE8(s32, void *, void *);
-extern void func_01B03150(int, P8Motion *, const P8MotCmd *);
+extern void *effect_chr_alloc_with_mgrp(s32);
+extern float effect_target_get_yaw(s32);
+extern void effect_target_set_org_mtx(s32, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
 extern AnimatedParticleSlot *func_01B05D68(void);
-extern void func_01B053E0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09249_1068(void)
 {
@@ -45,7 +45,7 @@ void ovl_09249_1068(void)
     void *id;
     float ang;
 
-    id = func_01B02D00(12308);
+    id = effect_chr_alloc_with_mgrp(12308);
     s0->b15 = 32;
     s0->pC4 = id;
     Ch_EnClip(id, 0);
@@ -54,7 +54,7 @@ void ovl_09249_1068(void)
         s1->w3D0 = 0;
         s0->w04 = next + 1;
     }
-    ang = func_01B015D0(0) + 3.1415927f;
+    ang = effect_target_get_yaw(0) + 3.1415927f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
@@ -63,13 +63,13 @@ void ovl_09249_1068(void)
     s1->w3D8 = 0;
     s1->w3DC = 0;
     s1->f3D4 = ang;
-    func_01B016F8(0, &s1->vec3F0, 0);
+    effect_target_get_pos(0, &s1->vec3F0, 0);
     s1->vec3F0.y -= 20.0f;
     MMI_COPY_VEC_A3(&s1->vec3E0, &s1->vec3F0);
     s1->vec3E0.y -= 50.0f;
-    func_01B02968(1, s1->sub390);
-    func_01B02EE8(1, s1->sub390, &s1->w3D0);
-    func_01B03150(1, &D_01B06290, D_01B00560);
+    effect_target_set_org_mtx(1, s1->sub390);
+    effect_target_make_scale_rot_mtx(1, s1->sub390, &s1->w3D0);
+    effect_motion_seq_init_sys(1, &D_01B06290, D_01B00560);
 }
 
 void ovl_09249_11b8(void)
@@ -78,7 +78,7 @@ void ovl_09249_11b8(void)
     AnimatedParticleSlot *s0 = func_01B05D68();
 
     if (s0 != 0) {
-        func_01B053E0(&s0->animation, op_oef2_a_get(&D_01B0BA10, 9, 0));
+        shape_player_init(&s0->animation, op_oef2_a_get(&D_01B0BA10, 9, 0));
         MMI_COPY_VEC_A3(&s0->pos, &s1->vec3E0);
         s0->pos[0] += op_random(4.0f);
         s0->pos[1] += op_random(4.0f);

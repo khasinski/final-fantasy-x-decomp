@@ -20,11 +20,11 @@ extern P8Motion g_ovl_5fe8;
 extern const P8MotCmd g_data_03b8[];
 extern int g_tbl_2e8[];
 
-extern void func_01B04190(void *, void *, void *, int);
-extern void func_01B03330(int, P8Motion *, const P8MotCmd *);
-extern int func_01B033E8(P8Motion *);
-extern P8Task *func_01B03F08(P8TaskFn);
-extern void func_01B040D0(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int func_01B01568(void);
 extern void fn_1268(P8Task *);
 extern void fn_0978(P8Task *);
@@ -45,18 +45,18 @@ int ovl_09063_0830(void)
     g_ptr_6008 = p + 0x140000;
     mgr = &g_mgr_6420;
     mgr->cfg = P8ParticleConfig(g_res_c2b0, 0);
-    func_01B04190(mgr, g_data_0040, g_ptr_6460, 0x40000);
+    particle_mgr_init(mgr, g_data_0040, g_ptr_6460, 0x40000);
     s = g_ptr_600c;
     for (i = 0; i < 24; i++, s++) {
         s->w2C = 0;
     }
-    func_01B03330(-1, &g_ovl_5fe8, g_data_03b8);
-    func_01B033E8(&g_ovl_5fe8);
-    func_01B040D0(func_01B03F08(fn_1268));
+    effect_motion_seq_init(-1, &g_ovl_5fe8, g_data_03b8);
+    effect_motion_seq_update(&g_ovl_5fe8);
+    effect_task_enqueue(effect_task_alloc(fn_1268));
     idx = func_01B01568();
-    t = func_01B03F08(fn_0978);
+    t = effect_task_alloc(fn_0978);
     t->arg.value = g_tbl_2e8[idx];
     t->group = 2;
-    func_01B040D0(t);
+    effect_task_enqueue(t);
     return 0;
 }

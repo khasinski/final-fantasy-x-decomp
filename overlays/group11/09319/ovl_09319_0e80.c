@@ -21,19 +21,19 @@ typedef struct {
 } Work09319_09319;
 
 extern u8 D_01B006C0[];
-extern u8 D_01B04770[];
+extern u8 effect_apply_damage_all[];
 extern Work09319_09319 *D_01B056EC;
 extern P8PObj D_01B05740[];
 extern u8 D_01B0B310[];
 
 
 extern void func_01B01360(P8Vec *, int);
-extern void *func_01B016F8(int);
-extern void func_01B018B0(int, P8Vec *, int);
-extern void func_01B030A0(int, P8Vec *, Work09319_09319 *);
-extern void func_01B03958(void *, void *, void *);
-extern void func_01B03EF0(void *);
-extern int func_01B041D0(void *, P8PObj *, int, float, int, int, void *);
+extern void *effect_target_get_handle(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
+extern void effect_target_make_scale_rot_mtx(int, P8Vec *, Work09319_09319 *);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_task_free(void *);
+extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
 void ovl_09319_0e80(void *task)
 {
@@ -59,15 +59,15 @@ void ovl_09319_0e80(void *task)
     case 1:
         if (cnt == 0) {
             eff = &D_01B05740[3];
-            func_01B041D0(D_01B056F8, eff, 3, 0.1f, 85, 0, 0);
+            particle_mgr_start(D_01B056F8, eff, 3, 0.1f, 85, 0, 0);
             VEC_COPY(&eff->trans, &w->v10);
             *(eff->trans.f + 1) -= 4.5f;
             *(eff->rot.f + 1) = w->f04;
             eff = &D_01B05740[0];
-            func_01B041D0(D_01B056F8, eff, 0, 0.18f, 95, 0, D_01B04770);
-            func_01B018B0(0, &eff->trans, 1);
-            *(eff->rot.f + 1) = func_01B01788(0);
-            func_01B03958(w->sub60, D_01B0B310, D_01B006C0);
+            particle_mgr_start(D_01B056F8, eff, 0, 0.18f, 95, 0, effect_apply_damage_all);
+            effect_target_get_pos(0, &eff->trans, 1);
+            *(eff->rot.f + 1) = effect_target_get_yaw(0);
+            effect_sound_seq_init(w->sub60, D_01B0B310, D_01B006C0);
             eff->attachment = w->sub60;
             w->w10C = 90;
             w->w108 = 2;
@@ -93,7 +93,7 @@ void ovl_09319_0e80(void *task)
     case 2:
         if (cnt == 0) {
             eff = &D_01B05740[1];
-            func_01B041D0(D_01B056F8, eff, 1, 0.05f, 0, 0, 0);
+            particle_mgr_start(D_01B056F8, eff, 1, 0.05f, 0, 0, 0);
             VEC_COPY(&eff->trans, &w->v10);
             *(eff->rot.f + 1) = w->f04;
             w->w10C = 40;
@@ -103,10 +103,10 @@ void ovl_09319_0e80(void *task)
         break;
     case 3:
         if (cnt == 0) {
-            Ch_ClutDispose(func_01B016F8(1));
-            Ch_Dispose(func_01B016F8(1));
+            Ch_ClutDispose(effect_target_get_handle(1));
+            Ch_Dispose(effect_target_get_handle(1));
             w->w110 = 1;
-            func_01B03EF0(task);
+            effect_task_free(task);
             return;
         } else {
             float t = (float)cnt / 40.0f;
@@ -120,7 +120,7 @@ void ovl_09319_0e80(void *task)
         }
         break;
     }
-    func_01B030A0(1, mat, w);
+    effect_target_make_scale_rot_mtx(1, mat, w);
     sceVu0ScaleVectorXYZ(&mat[0], &mat[0], scale[0]);
     sceVu0ScaleVectorXYZ(&mat[1], &mat[1], scale[1]);
     sceVu0ScaleVectorXYZ(&mat[2], &mat[2], scale[2]);

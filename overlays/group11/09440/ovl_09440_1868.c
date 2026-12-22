@@ -16,29 +16,29 @@ extern int D_01B0A2B4;
 extern EffectScript D_01B0A240;
 extern P8Motion D_01B0A2A0;
 extern u8 D_01B00658[];
-extern void D_01B06750(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-void func_01B07538(void);
+void shape_draw_work_reset(void);
 int func_01B09760(EffectScript *);
-extern int func_01B05330(P8Motion *);
-void func_01B05ED0(void *a0);
-int func_01B06290(void *a0, void *a1);
-void func_01B03890(int a0, void *a1, int a2);
-float func_01B03768(int a0);
+extern int effect_motion_seq_update(P8Motion *);
+void effect_task_free(void *a0);
+int particle_mgr_update(void *a0, void *a1);
+void effect_target_get_pos(int a0, void *a1, int a2);
+float effect_target_get_yaw(int a0);
 void func_01B00C58(void);
-void *func_01B036D8(int a0);
-void func_01B05B40(void *a0, int a1, int a2);
-void func_01B05858(void *a0, int a1, int a2, int a3);
-void func_01B05938(void *a0, void *a1, void *a2);
-void *func_01B03710(int a0, int a1);
+void *effect_target_get_handle(int a0);
+void effect_vibrate_stream_play(void *a0, int a1, int a2);
+void effect_se_play(void *a0, int a1, int a2, int a3);
+void effect_sound_seq_init(void *a0, void *a1, void *a2);
+void *effect_target_get_weapon_handle(int a0, int a1);
 float Ch_GetDataScale(void *a0);
 void func_01B09860(void *a0, int a1);
-float func_01B06D28(float f0, float f1, float f2, float f3, float f4, float f5);
-float func_01B06D90(float f0, void *a0, int a1, int a2);
-float func_01B07088(void *a0, void *a1);
-void func_01B06EE0(void *a0, void *a1, void *a2);
+float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
+float float_table_sample_smooth(float f0, void *a0, int a1, int a2);
+float vec3_distance(void *a0, void *a1);
+void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 void func_01B077D8(void *a0, void *a1, void *a2);
-void func_01B06620(void *a0, void *a1);
+void particle_mgr_free(void *a0, void *a1);
 
 void func_01B019D8(void);
 
@@ -47,15 +47,15 @@ void func_01B01868(void *a0)
     EffectWork *w = D_01B0A2C0;
     int r;
 
-    func_01B07538();
+    shape_draw_work_reset();
     D_01B00974 = D_01B0A2C8;
     r = func_01B09760(&D_01B0A240);
     if (Sg_GetPause() == 0) {
-        int r2 = func_01B05330(&D_01B0A2A0);
+        int r2 = effect_motion_seq_update(&D_01B0A2A0);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B019D8();
-            func_01B05ED0(a0);
+            effect_task_free(a0);
         }
     }
 }
@@ -66,7 +66,7 @@ void func_01B01910(void)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B06290(&D_01B0A1F8, D_01B0A23C);
+        r = particle_mgr_update(&D_01B0A1F8, D_01B0A23C);
     } else {
         r = 0;
     }
@@ -79,8 +79,8 @@ void func_01B01980(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    func_01B03890(-1, w->origin, 0);
-    w->angle = func_01B03768(-1);
+    effect_target_get_pos(-1, w->origin, 0);
+    w->angle = effect_target_get_yaw(-1);
     w->ready = 0;
     w->characterKey = -1;
     D_01B0A2B4 = 1;
@@ -96,7 +96,7 @@ void func_01B019E0(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    w->characterKey = op_et_weapon_afterimage(func_01B036D8(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01A30(void)
@@ -112,13 +112,13 @@ void func_01B01A68(void)
     int a1;
 
     if (D_01B0A2D8 != 0) {
-        func_01B05B40(D_01B10910, 0, 1);
+        effect_vibrate_stream_play(D_01B10910, 0, 1);
         a1 = 3;
     } else {
-        func_01B05B40(D_01B10910, 0, 2);
+        effect_vibrate_stream_play(D_01B10910, 0, 2);
         a1 = 1;
     }
-    func_01B05858(D_01B10910, a1, 0x40, 0x100);
+    effect_se_play(D_01B10910, a1, 0x40, 0x100);
 }
 
 void func_01B01AD0(void)
@@ -130,7 +130,7 @@ void func_01B01AD0(void)
     } else {
         a1 = 2;
     }
-    func_01B05858(D_01B10910, a1, 0x40, 0x100);
+    effect_se_play(D_01B10910, a1, 0x40, 0x100);
 }
 
 void func_01B01AF8(void)
@@ -142,7 +142,7 @@ void func_01B01AF8(void)
         float ang;
         u8 *s0;
 
-        func_01B061B0(&D_01B0A1F8, s1, 6, 0, 0, 0, 0.2f);
+        particle_mgr_start(&D_01B0A1F8, s1, 6, 0, 0, 0, 0.2f);
         {
             float *dst = s1->trans.f;
             float *src = w->origin;
@@ -160,7 +160,7 @@ void func_01B01AF8(void)
         }
         s1->rot.f[1] = ang;
         s0 = w->attachment;
-        func_01B05938(s0, D_01B10910, D_01B00658);
+        effect_sound_seq_init(s0, D_01B10910, D_01B00658);
         s1->attachment = s0;
     }
 }
@@ -172,7 +172,7 @@ void func_01B01C48(P8PObj *obj)
     void *s1;
     float sc;
 
-    s1 = func_01B03710(-1, 0);
+    s1 = effect_target_get_weapon_handle(-1, 0);
     Ch_ElemGetMatrix(s1, 1, m0);
     sc = 1000.0f / Ch_GetDataScale(s1);
     sceVu0ScaleVectorXYZ(m0[0], m0[0], sc);
@@ -219,7 +219,7 @@ void func_01B01D90(void)
         idx = 7;
     }
     s0 = &w->objects[idx];
-    func_01B061B0(&D_01B0A1F8, s0, idx, 0, 0x9B, func_01B01D78, 0.02f);
+    particle_mgr_start(&D_01B0A1F8, s0, idx, 0, 0x9B, func_01B01D78, 0.02f);
     s0->rot.f[1] = w->angle;
     s0->on_tick = func_01B01C48;
     s0->mode = 2;
@@ -232,7 +232,7 @@ void func_01B01E60(void)
     float ang;
     u8 *v0;
 
-    func_01B061B0(&D_01B0A1F8, s0, 9, 0, 0, 0, 0.08f);
+    particle_mgr_start(&D_01B0A1F8, s0, 9, 0, 0, 0, 0.08f);
     {
         float *dst = s0->trans.f;
         float *src = w->origin;
@@ -281,19 +281,19 @@ void func_01B01FF0(PathTask *arg)
         path->spline.frames--;
     }
     if (path->spline.frames >= 0) {
-        float t = func_01B06D28(6.0f, 2.0f, 1.5f, 4.0f, 0.0f, (float)path->spline.frames / 50.0f);
-        pos[0] = func_01B06D90(t, &path->startCopy[0], 7, 4);
-        pos[1] = func_01B06D90(t, &path->startCopy[1], 7, 4);
-        pos[2] = func_01B06D90(t, &path->startCopy[2], 7, 4);
+        float t = curve_blend_5pt(6.0f, 2.0f, 1.5f, 4.0f, 0.0f, (float)path->spline.frames / 50.0f);
+        pos[0] = float_table_sample_smooth(t, &path->startCopy[0], 7, 4);
+        pos[1] = float_table_sample_smooth(t, &path->startCopy[1], 7, 4);
+        pos[2] = float_table_sample_smooth(t, &path->startCopy[2], 7, 4);
         if (path->spline.mode == 2) {
-            if (func_01B07088(path->moving.trans.f, pos) > 0.0f) {
-                func_01B06EE0(path->moving.rot.f, path->moving.trans.f, pos);
+            if (vec3_distance(path->moving.trans.f, pos) > 0.0f) {
+                vec3_dir_to_pitch_yaw(path->moving.rot.f, path->moving.trans.f, pos);
             }
         }
         MMI_COPY_VEC_A3(path->moving.trans.f, pos);
     } else {
         if (path->intensity < 2) {
-            func_01B05ED0(arg);
+            effect_task_free(arg);
             return;
         }
         path->intensity -= 2;
@@ -309,7 +309,7 @@ void func_01B01FF0(PathTask *arg)
         P8PObjFn cb;
         P8PObj *impact;
 
-        func_01B06620(&D_01B0A1F8, &path->moving);
+        particle_mgr_free(&D_01B0A1F8, &path->moving);
         switch (path->spline.mode) {
         case 0:
             effectId = 4;
@@ -321,16 +321,16 @@ void func_01B01FF0(PathTask *arg)
             effectId = 3;
             break;
         }
-        cb = (path->spline.center == 1) ? D_01B06750 : 0;
+        cb = (path->spline.center == 1) ? effect_apply_damage_all : 0;
         impact = &path->impact;
-        func_01B061B0(&D_01B0A1F8, impact, effectId, 0, 0, cb, 0.05f);
+        particle_mgr_start(&D_01B0A1F8, impact, effectId, 0, 0, cb, 0.05f);
         impact->rot.f[1] = path->moving.rot.f[1];
         {
             float *dst = path->impact.trans.f;
             MMI_COPY_VEC_A3(dst, pos);
         }
         if (path->spline.mode != 2) {
-            func_01B05ED0(arg);
+            effect_task_free(arg);
         } else {
             path->spline.frames = -1;
         }

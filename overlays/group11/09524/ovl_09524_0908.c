@@ -51,19 +51,19 @@ extern EffectScriptWord g_3b0[];
 extern Light9524_09524_0908 g_75d0;
 extern SubObj9524 g_objs[];
 
-extern void ovl_0d20(int);
-extern void ovl_38b8(void *, void *, void *, int);
+extern void effect_targets_init_field(int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void ovl_6870(EffectScript *, EffectScriptWord *);
 extern void ovl_6990(void *);
-extern P8Task *ovl_3630(P8TaskFn);
-extern void ovl_37f8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int ovl_6890(EffectScript *);
-extern int ovl_3a70(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void ovl_6b38(void *);
-extern void ovl_08e8(P8Task *);
-extern void ovl_3990(void *, void *, int, int, int, int, float);
-extern void ovl_1070(int, void *, int);
-extern float ovl_0f48(int);
+extern void effect_task_terminate_after_delay(P8Task *);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void ovl_6bc8(void *, int, void *, int);
 extern void ovl_6bf8(void *, int, void *, int);
 
@@ -78,27 +78,27 @@ int ovl_09524_0908(void)
     g_7884 = p + 0x40000;
     g_440[0] = 0;
     g_440[1] = 0;
-    ovl_0d20(g_6f70);
+    effect_targets_init_field(g_6f70);
     mgr = &g_7840;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    ovl_38b8(mgr, g_hdr_40, g_7880, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, g_7880, 0x40000);
     ovl_6870(&g_7570, g_3b0);
     ovl_6990(&g_75d0);
-    ovl_37f8(ovl_3630(ovl_09524_09d8));
+    effect_task_enqueue(effect_task_alloc(ovl_09524_09d8));
     return 0;
 }
 
 void ovl_09524_09d8(P8Task *task)
 {
     int a = ovl_6890(&g_7570);
-    int b = ovl_3a70(&g_7840, g_7884);
+    int b = particle_mgr_update(&g_7840, g_7884);
 
     if (b == 1 && a == 1) {
         P8Task *sub;
         ovl_6b38(&g_75d0);
         sub = task->top;
         task->arg.value = 3;
-        sub->fn = ovl_08e8;
+        sub->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -109,11 +109,11 @@ void ovl_09524_0a60(SeqArg9524 *arg)
     SubObj9524 *obj = &g_objs[arg->w2c];
     float zero = 0.0f;
 
-    ovl_3990(&g_7840, obj, 0, 0, 0, 0, 0.025f);
-    ovl_1070(-1, obj->posd0, 0);
+    particle_mgr_start(&g_7840, obj, 0, 0, 0, 0, 0.025f);
+    effect_target_get_pos(-1, obj->posd0, 0);
     obj->posd0[1] -= 6.0f;
     obj->fe8 = -4.0f;
-    obj->fc4 = ovl_0f48(-1);
+    obj->fc4 = effect_target_get_yaw(-1);
     arg->w2c++;
 
     v0[0] = 1.3962631f;

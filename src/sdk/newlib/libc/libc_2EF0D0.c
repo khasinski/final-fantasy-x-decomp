@@ -29,7 +29,7 @@ int _open_r(W11Reent *ptr, const char *path, int flags, int mode)
 
 int _printf_r(W11Reent *ptr, const char *fmt, ...)
 {
-    void *ap;
+    va_list ap;
 
     R7_VA_START(ap, fmt, 6);
     return _vfprintf_r(ptr, ptr->_stdout, fmt, ap);
@@ -38,7 +38,7 @@ int _printf_r(W11Reent *ptr, const char *fmt, ...)
 int func_002EF240(char *fmt, ...)
 {
     int ret;
-    void *ap;
+    va_list ap;
 
     R7_VA_START(ap, fmt, 7);
     g_LibcImpurePtr->_stdout->_data = g_LibcImpurePtr;
@@ -279,7 +279,7 @@ u32 _sbrk_r(W11Reent *ptr, int a)
 int _sprintf_r(W11Reent *ptr, char *buf, const char *fmt, ...)
 {
     W11File f;
-    void *ap;
+    va_list ap;
     int ret;
 
     R7_VA_START(ap, fmt, 5);
@@ -295,7 +295,7 @@ int _sprintf_r(W11Reent *ptr, char *buf, const char *fmt, ...)
 int func_002F0008(char *buf, const char *fmt, ...)
 {
     W11File f;
-    void *ap;
+    va_list ap;
     int ret;
 
     R7_VA_START(ap, fmt, 6);
@@ -316,7 +316,7 @@ int func_002F0078(void *cookie, char *buf, int n)
 int func_002F0080(const char *str, const char *fmt, ...)
 {
     int ret;
-    void *ap;
+    va_list ap;
     W11File f;
 
     f._flags = 4;

@@ -12,12 +12,12 @@ typedef struct {
 
 extern Ovl09494Work_09437 *D_01B0A310;
 
-extern void *func_01B03630(int);
+extern void *effect_target_get_handle(int);
 
 void func_01B01F90(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
-    w->w1F14 = op_et_weapon_afterimage(func_01B03630(-1), 0, 0, 0, 0, 0, 0);
+    w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01FE0(void)

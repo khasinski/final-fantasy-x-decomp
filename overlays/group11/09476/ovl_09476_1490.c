@@ -13,13 +13,13 @@ extern u8 D_01B01448[];
 extern u8 D_01B087A0[];
 extern Ovl09476Work_1490 *D_01B08868;
 
-extern void func_01B04790(void *, void *, int, int, float, int, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 
 void ovl_09476_1490(void)
 {
     Ovl09476Work_1490 *s0 = D_01B08868;
 
-    func_01B04790(D_01B087A0, s0, 0, 0, 0.01f, 0, 0);
+    particle_mgr_start(D_01B087A0, s0, 0, 0, 0.01f, 0, 0);
     s0->fC4 = s0->f3380;
     s0->fn104 = D_01B01448;
 }

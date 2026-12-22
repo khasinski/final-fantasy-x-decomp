@@ -6,8 +6,8 @@
 extern const P8MotCmd D_01B00A90[];
 extern P8Motion D_01B0A5B0;
 
-extern void func_01B054B0(int, P8Motion *, const P8MotCmd *);
-extern s32 func_01B063E8(void *, void *, s32, s32, s32, s32, float);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 static inline void wrap_angle(float *p, float d) {
     float a = *p + d;
@@ -40,12 +40,12 @@ void func_01B03528(void)
         t = (float)(*(s32 *)(s0 + 0x1F2C)) / 20.0f;
         lerp_vec(s0 + 0x1BA0, (float *)(s0 + 0x1C30), (float *)(s0 + 0x1C10), t);
         wrap_angle((float *)(s0 + 0x1B94), 0.31415927f);
-        func_01B052B8(-1, s0 + 0x1B50, s0 + 0x1B90);
+        effect_target_make_scale_rot_mtx(-1, s0 + 0x1B50, s0 + 0x1B90);
 
         if (*(s32 *)(s0 + 0x1F2C) == 0) {
-            func_01B04D38(-1, 0);
-            func_01B054B0(-1, &D_01B0A5B0, D_01B00A90);
-            func_01B063E8(D_01B0A508, s0, 0, 0, 0, 0, 0.02f);
+            effect_target_set_org_mtx(-1, 0);
+            effect_motion_seq_init(-1, &D_01B0A5B0, D_01B00A90);
+            particle_mgr_start(D_01B0A508, s0, 0, 0, 0, 0, 0.02f);
             copy_vec(s0 + 0xD0, s0 + 0x1C10);
             *(float *)(s0 + 0xC4) = *(float *)(s0 + 0x1F10);
             *(float *)(s0 + 0xD4) -= 0.5f;

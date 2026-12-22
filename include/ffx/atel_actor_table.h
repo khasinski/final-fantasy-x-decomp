@@ -7,7 +7,7 @@
 /* ---- worker u0: chunks c_1008D8 .. c_14C478 ---- */
 
 
-void ChN_AddEventMgrp(int a, int b);
+void ChN_AddEventMgrp(sptr a, int b);
 struct R0Heap;
 void Ch_MemRelinkBack(struct R0Heap *h);
 void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c);
@@ -23,21 +23,17 @@ extern char g_AtelBattleMusicQueName[];
 extern char g_AtelStrEffect[];
 int Atel_BattleMusicStep(s32 *st);
 int Sg_IdFindTriangle(float *v);
-int func_002F46B0(char *buf, char *fmt, char *ap);
 int func_002EF240(const char *fmt, ...);
-/* <stdarg.h> as ee-gcc's va-mips.h defines it for the EE EABI: the unnamed GPR arguments are saved
- * as 8-byte slots just below the incoming argument pointer. */
-#ifndef va_start
-typedef char *va_list;
-#define va_start(ap, last) \
-    ((ap) = (char *)__builtin_next_arg(last) - (__builtin_args_info(0) >= 8 ? 0 : (8 - __builtin_args_info(0)) * 8))
-#define va_end(ap)
+#include "ffx/varargs.h"
+#ifndef va_start /* as in va-mips.h of the period compiler */
+#define va_start(ap, last) VA_START_SLOTS(ap, last, __builtin_args_info(0) >= 8 ? 0 : 8 - __builtin_args_info(0))
 #endif
+int func_002F46B0(char *buf, char *fmt, va_list ap);
 /* EE timer 0 counter (hardware register) */
 #define T0_COUNT (*(volatile u32 *)0x10000800) /* volatile: EE T1_COUNT (HW MMIO) */
 void func_2035A80(void);
 void func_20318A8(void);
-void Ch_EffectPacketSetPtr(int v);
+void Ch_EffectPacketSetPtr(sptr v);
 void Ch_EffectPacketCreateMain(ChrEnt *e);
 void Sg_GsRGBAQ(int r, int g, int b, int a);
 void Sg_GsPRIM(s64 v);

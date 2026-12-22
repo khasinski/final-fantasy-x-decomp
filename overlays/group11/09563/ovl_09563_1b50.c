@@ -18,9 +18,9 @@ void sceVu0ApplyMatrix(void *, void *, void *);
 void MsCameraSetRect(int, int, void *);
 void MsCameraSetRoll(int, float);
 void MsCameraSetScrDpt(int, float);
-void func_01B019B0(void *);
+void effect_get_map_center(void *);
 void Cam_GetPos(int, int, float *, float *, float *);
-float func_01B01388(void *, void *);
+float vec3_distance(void *, void *);
 void op_num(const char *, ...);
 
 #define SHARED_FN func_01B01B50
@@ -32,9 +32,9 @@ void op_num(const char *, ...);
 #define SHARED_S6 func_01B00CF8
 #define SHARED_S7 D_01B05C40
 #define SHARED_S8 D_01B07014
-#define SHARED_S9 func_01B019B0
+#define SHARED_S9 effect_get_map_center
 #define SHARED_S10 D_01B05C68
-#define SHARED_S11 func_01B01388
+#define SHARED_S11 vec3_distance
 #include "shared/func_01B01B50_09563.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

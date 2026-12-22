@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 void func_01B03380(void) {
-    func_01B07828(&D_01B0B2D0, &D_01B0B398->objects[16]);
+    particle_mgr_free(&D_01B0B2D0, &D_01B0B398->objects[16]);
 }
 
 void func_01B03398(void) {
@@ -11,13 +11,13 @@ void func_01B03398(void) {
     P8PObj *w = &s->objects[6];
 
     d = &D_01B0B2D0;
-    func_01B07360(d, w, 6, 0, 0, 0, 0.4f);
+    particle_mgr_start(d, w, 6, 0, 0, 0, 0.4f);
     MMI_COPY_VEC_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
     w->offset.v.z = -5.0f;
 
     w = &s->objects[34];
-    func_01B07360(d, w, 0x22, 0, 0, 0, 0.08f);
+    particle_mgr_start(d, w, 0x22, 0, 0, 0, 0.08f);
     w->rot.v.y = s->yaw;
     w->on_tick = func_01B046A8;
 }
@@ -26,7 +26,7 @@ void func_01B03478(void) {
     TrailScene *s = D_01B0B398;
     P8PObj *w = &s->objects[17];
 
-    func_01B07360(&D_01B0B2D0, w, 0x11, 0, 0, 0, 0.2f);
+    particle_mgr_start(&D_01B0B2D0, w, 0x11, 0, 0, 0, 0.2f);
     MMI_COPY_LQ_A3(&w->trans, &s->origin);
     TRAIL_SQ_A3(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;

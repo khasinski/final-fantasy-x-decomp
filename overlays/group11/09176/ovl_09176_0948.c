@@ -29,10 +29,10 @@ extern void *g_ovl_ptr_6418;
 extern void fn_ovl_0b28(void);
 extern void fn_ovl_0b58(void);
 extern void fn_ovl_1180(void);
-extern void fn_ovl_35d0(int);
-extern OvlTaskObj_09176_0948 *fn_ovl_3d60(void *);
-extern void fn_ovl_3f28(OvlTaskObj_09176_0948 *);
-extern void fn_ovl_3fe8(void *, void *, void *, int);
+extern void effect_set_map_color_mod(int);
+extern OvlTaskObj_09176_0948 *effect_task_alloc(void *);
+extern void effect_task_enqueue(OvlTaskObj_09176_0948 *);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_ovl_5b40(void *, float, float, int, int);
 extern void fn_ovl_5d78(void *, int);
 
@@ -50,10 +50,10 @@ int ovl_09176_0948(void)
     g_ovl_ptr_63d0 = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(&g_ovl_res, 0);
-    fn_ovl_3fe8(mgr, g_ovl_dat_0040, g_ovl_ptr_6418, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6418, 0x40000);
     {
         int *info = g_ovl_6328;
-        info[3] = MsGetDamageInfo(g_ovl_6320, fn_ovl_1550(-1), &info[0], &info[1], &info[2]);
+        info[3] = MsGetDamageInfo(g_ovl_6320, effect_target_get_chr_id(-1), &info[0], &info[1], &info[2]);
     }
 
     work = (OvlWork_09176_0948 *)(p + 0x190000);
@@ -63,20 +63,20 @@ int ovl_09176_0948(void)
         work->w51C = 12;
         work->w520 = delay;
         delay += 30;
-        t = fn_ovl_3d60((void *)fn_ovl_1180);
+        t = effect_task_alloc((void *)fn_ovl_1180);
         t->w14 = work;
-        fn_ovl_3f28(t);
+        effect_task_enqueue(t);
     }
 
     fn_ovl_5b40(g_ovl_6350, 1.0f, 0.5f, 8, 0);
     fn_ovl_5b40(g_ovl_6350 + 0x40, 0.5f, 1.0f, 16, 54);
-    fn_ovl_35d0(1);
-    t = fn_ovl_3d60((void *)fn_ovl_0b28);
+    effect_set_map_color_mod(1);
+    t = effect_task_alloc((void *)fn_ovl_0b28);
     t->b18 = 1;
-    fn_ovl_3f28(t);
+    effect_task_enqueue(t);
     fn_ovl_5d78(p + 0x180000, 512);
-    t = fn_ovl_3d60((void *)fn_ovl_0b58);
+    t = effect_task_alloc((void *)fn_ovl_0b58);
     t->b18 = 2;
-    fn_ovl_3f28(t);
+    effect_task_enqueue(t);
     return 0;
 }

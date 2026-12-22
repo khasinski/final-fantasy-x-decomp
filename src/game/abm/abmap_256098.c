@@ -35,7 +35,7 @@ void abmap_start_effect_part(Slot80 *o, int id,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = g_AbmapHeapMgr;
-    _pppStartPart(o, 0x1000, g_AbmapPppPartTable[id], 1);
+    _pppStartPart(o, 0x1000, DISC_PTR(PppPdt, g_AbmapPppPartTable[id]), 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
     o->pose.position.x = x;

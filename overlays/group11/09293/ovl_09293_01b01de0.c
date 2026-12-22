@@ -24,7 +24,7 @@ typedef struct Ovl09293Node {
 } Ovl09293Node;
 
 extern u_long128 D_01B00690[];
-extern void D_01B00B38(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B074D8;
 extern Ovl09293Node D_01B07E80[];
 extern u8 *D_01B08180;
@@ -34,20 +34,20 @@ extern int D_01B081D4;
 struct Chr;
 
 void func_01B00CF8(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5, int a6);
-void *func_01B02608(int a0);
-void func_01B02C60(int a0, int a1, float *a2, float *a3);
-void func_01B02D10(int a0, void *a1);
-void func_01B02D80(int a0, int a1, void *a2);
+void *effect_target_get_handle(int a0);
+void effect_target_get_bone_pos(int a0, int a1, float *a2, float *a3);
+void effect_target_get_root_mtx(int a0, void *a1);
+void effect_target_get_bone_mtx_unscaled(int a0, int a1, void *a2);
 void func_01B03488(int a0, int a1);
-void func_01B03858(int a0, int a1);
-void func_01B04010(int a0, void *a1);
-void func_01B04070(void *a0);
-void func_01B04150(int a0, int a1, int a2);
-extern int func_01B04260(P8Motion *);
-void func_01B04E00(void);
-int func_01B051C0(void *a0, int a1);
-float func_01B05BC8(float a0, float a1, float a2, float a3);
-void func_01B064A8(ShapeParticle *a0, void *a1);
+void effect_target_set_draw_en_effect(int a0, int a1);
+void effect_target_get_root_light_mtx(int a0, void *a1);
+void effect_get_light_color_mtx(void *a0);
+void effect_target_set_texture_base(int a0, int a1, int a2);
+extern int effect_motion_seq_update(P8Motion *);
+void effect_task_free(void);
+int particle_mgr_update(void *a0, int a1);
+float bezier_eval_quad(float a0, float a1, float a2, float a3);
+void shape_player_init(ShapeParticle *a0, void *a1);
 ShapeParticle *func_01B06BB0(void);
 
 int func_01B02210(void);
@@ -60,15 +60,15 @@ void func_01B01DE0(P8Task *a0)
     int s1;
     int v1;
 
-    s0 = func_01B04260(&D_01B074D8);
+    s0 = effect_motion_seq_update(&D_01B074D8);
     s1 = func_01B02210();
-    v1 = func_01B051C0(D_01B08190, D_01B081D4);
+    v1 = particle_mgr_update(D_01B08190, D_01B081D4);
     if (v1 == 1 && s0 == 1 && s1 == 1) {
-        func_01B03858(-1, 0);
-        func_01B04150(-1, -1, -1);
+        effect_target_set_draw_en_effect(-1, 0);
+        effect_target_set_texture_base(-1, -1, -1);
         func_01B03488(-1, 0);
         a0->arg.value = 3;
-        a0->top->fn = D_01B00B38;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -89,18 +89,18 @@ void func_01B01EA0(Ovl09293Sub *a0)
         __asm__("");
         a0->h16 = v;
         if (t == 0) {
-            func_01B04E00();
+            effect_task_free();
             return;
         }
     }
     p = func_01B06BB0();
     if (p != 0) {
-        func_01B064A8(p, op_oef2_a_get(&D_01B0D520, 9, 0));
+        shape_player_init(p, op_oef2_a_get(&D_01B0D520, 9, 0));
         pos[0] = 1200.0f;
         pos[1] = 0.0f;
         pos[2] = 0.0f;
         pos[3] = 1.0f;
-        func_01B02C60(-1, 0x45, pos, p->position);
+        effect_target_get_bone_pos(-1, 0x45, pos, p->position);
         p->velocity[0] = p->velocity[1] = p->velocity[2] = 0.0f;
         p->angle = op_random(3.1415927f);
         p->scale = 0.5f;
@@ -118,12 +118,12 @@ void func_01B01EA0(Ovl09293Sub *a0)
                     break;
                 }
                 i++;
-                func_01B064A8(p, op_oef2_a_get(&D_01B0D520, 9, 1));
+                shape_player_init(p, op_oef2_a_get(&D_01B0D520, 9, 1));
                 pos[0] = 1200.0f;
                 pos[1] = op_random(500.0f);
                 pos[2] = op_random(500.0f);
                 pos[3] = 1.0f;
-                func_01B02C60(-1, 0x45, pos, p->position);
+                effect_target_get_bone_pos(-1, 0x45, pos, p->position);
                 p->velocity[0] = op_random(0.3f);
                 p->velocity[1] = op_random(0.3f);
                 p->velocity[2] = op_random(0.3f);
@@ -145,8 +145,8 @@ void func_01B020D0(u8 *a0)
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     pos[3] = 1.0f;
-    func_01B02C60(-1, 0x45, pos, (float *)(a0 + 0xD0));
-    func_01B02D80(-1, 0x45, a0 + 0x80);
+    effect_target_get_bone_pos(-1, 0x45, pos, (float *)(a0 + 0xD0));
+    effect_target_get_bone_mtx_unscaled(-1, 0x45, a0 + 0x80);
     a0[0x126] = 2;
 }
 
@@ -180,9 +180,9 @@ void func_01B02178(void)
 
 void func_01B021C0(void)
 {
-    void *s0 = func_01B02608(-1);
+    void *s0 = effect_target_get_handle(-1);
 
-    func_01B04150(-1, 0x3C00, 0x2EE0);
+    effect_target_set_texture_base(-1, 0x3C00, 0x2EE0);
     op_mdc_all_make_delhide(D_01B08180, s0, 1, 0);
 }
 
@@ -194,10 +194,10 @@ int func_01B02210(void)
     int ret;
 
     ret = func_01B022A8();
-    func_01B02D10(-1, m0);
-    func_01B04010(-1, m1);
-    func_01B04070(m2);
-    func_01B00CF8(func_01B02608(-1), D_01B08180, m0, m1, m2, D_01B07E80, 6);
+    effect_target_get_root_mtx(-1, m0);
+    effect_target_get_root_light_mtx(-1, m1);
+    effect_get_light_color_mtx(m2);
+    func_01B00CF8(effect_target_get_handle(-1), D_01B08180, m0, m1, m2, D_01B07E80, 6);
     return ret;
 }
 
@@ -221,7 +221,7 @@ int func_01B022A8(void)
                     p->w30 = 1;
                 }
             }
-            p->f20 = func_01B05BC8(0.0f, p->f24, 0.0f, (float)p->w28 / (float)p->w2C);
+            p->f20 = bezier_eval_quad(0.0f, p->f24, 0.0f, (float)p->w28 / (float)p->w2C);
             ret = 0;
         } else {
             p->f20 += 0.75f;

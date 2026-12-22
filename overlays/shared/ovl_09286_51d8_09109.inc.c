@@ -17,7 +17,7 @@ void SHARED_FN(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos)
     float segLen;
     ShapeFrame *fr;
 
-    fn_ovl_2960(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     fr = ShapePlayerTick(&tr->animation);
     {
         int h = tr->head + 1;

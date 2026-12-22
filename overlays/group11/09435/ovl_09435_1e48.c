@@ -43,30 +43,30 @@ extern struct Oef2Hdr D_01B0ED00;
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
 
-extern void func_01B02BD8(int, Vec4_09435 *, int);
-extern void func_01B02D08(int, Vec4_09435 *);
-extern void func_01B03700(int, int);
-extern void func_01B03F98(Vec4_09435 *);
-extern int func_01B03FC8(u8 *);
-extern float func_01B06070(float, float, float, float, float, float);
-extern float func_01B06410(Vec4_09435 *, Vec4_09435 *);
-extern void func_01B068C0(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_get_pos(int, Vec4_09435 *, int);
+extern void effect_target_set_pos(int, Vec4_09435 *);
+extern void effect_target_set_move_flag(int, int);
+extern void effect_get_map_center(Vec4_09435 *);
+extern int effect_targets_pick_weighted_hits(u8 *);
+extern float curve_blend_5pt(float, float, float, float, float, float);
+extern float vec3_distance_xz(Vec4_09435 *, Vec4_09435 *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08C40(void);
 
 int func_01B01E48(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
-    func_01B02BD8(-1, &pos, 0);
-    return func_01B06410(&pos, &sub->v770) < 30.0f;
+    effect_target_get_pos(-1, &pos, 0);
+    return vec3_distance_xz(&pos, &sub->v770) < 30.0f;
 }
 
 int func_01B01EA0(Sub9435 *sub)
 {
     Vec4_09435 pos;
 
-    func_01B02BD8(-1, &pos, 0);
-    return func_01B06410(&pos, &sub->v750) < 30.0f;
+    effect_target_get_pos(-1, &pos, 0);
+    return vec3_distance_xz(&pos, &sub->v750) < 30.0f;
 }
 
 void func_01B01EF8(void)
@@ -74,7 +74,7 @@ void func_01B01EF8(void)
     Work9435_09435_1e48 *w = D_01B09248;
     Sub9435 *sub = &w->sub;
 
-    sub->w95C = func_01B03FC8(sub->targets);
+    sub->w95C = effect_targets_pick_weighted_hits(sub->targets);
     sub->w958 = 0;
     sub->w96C = 0;
     sub->w980 = 0;
@@ -84,7 +84,7 @@ void func_01B01EF8(void)
         MsSetAllBodyHit(1);
     }
     MsSetChrMoveFlagAll(0);
-    func_01B03700(-1, 1);
+    effect_target_set_move_flag(-1, 1);
 }
 
 void func_01B01F68(Vec4_09435 *pos)
@@ -93,12 +93,12 @@ void func_01B01F68(Vec4_09435 *pos)
 
     if (sub->w978 == 1) {
         Vec4_09435 center;
-        func_01B03F98(&center);
-        if (func_01B06410(&center, pos) >= sub->f950 - 2.0f) {
+        effect_get_map_center(&center);
+        if (vec3_distance_xz(&center, pos) >= sub->f950 - 2.0f) {
             return;
         }
     }
-    func_01B02D08(-1, pos);
+    effect_target_set_pos(-1, pos);
 }
 
 int func_01B01FF0(Sub9435 *sub)
@@ -108,7 +108,7 @@ int func_01B01FF0(Sub9435 *sub)
     if (sub->w964 == 0 || sub->w960 <= 0) {
         return 1;
     }
-    func_01B02BD8(-1, &pos, 0);
+    effect_target_get_pos(-1, &pos, 0);
     pos.v[0] += sub->v780.v[0];
     pos.v[2] += sub->v780.v[2];
     func_01B01F68(&pos);
@@ -123,14 +123,14 @@ void func_01B02078(void)
     int i;
 
     tex = op_oef2_a_get(&D_01B0ED00, 9, 0);
-    func_01B02BD8(-1, &pos, 3);
+    effect_target_get_pos(-1, &pos, 3);
     pos.v[1] -= 2.0f;
     for (i = 0; i < 1; i++) {
         AnimatedParticleSlot *p = func_01B08C40();
         if (p == 0) {
             break;
         }
-        func_01B068C0(&p->animation, tex);
+        shape_player_init(&p->animation, tex);
         p->pos[0] = pos.v[0] + op_random(5.0f);
         p->pos[1] = pos.v[1];
         p->pos[2] = pos.v[2] + op_random(5.0f);
@@ -161,7 +161,7 @@ int func_01B02220(Sub9435 *sub)
     t = (float)sub->w960 / (float)sub->w964;
     for (i = 0; i < 3; i++) {
         float d = sub->v7C0.v[i] - sub->v7B0.v[i];
-        pos.v[i] = sub->v7B0.v[i] + func_01B06070(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
+        pos.v[i] = sub->v7B0.v[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
     }
     func_01B01F68(&pos);
     if (sub->w960 < 20) {

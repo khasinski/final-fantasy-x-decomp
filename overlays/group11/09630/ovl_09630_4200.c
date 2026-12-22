@@ -7,12 +7,12 @@ extern P8PppMgr D_01B0BF48;
 extern MeshEffect09630 *D_01B0C0B0;
 
 extern void func_01B02538(void);
-extern void func_01B06478(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
-extern void func_01B07B38(void *, void *);
-extern P8Task *func_01B07368(P8TaskFn);
-extern void func_01B07530(P8Task *);
+extern void particle_mgr_free(void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B04200(P8Task *task) {
     float m0[16];
@@ -32,7 +32,7 @@ void func_01B04200(P8Task *task) {
     *p = ang;
     func_01B02538();
 
-    func_01B06478(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     sceVu0UnitMatrix(m0);
     m0[10] = 0.002f;
     m0[5] = 0.002f;
@@ -54,13 +54,13 @@ void func_01B04380(void) {
     MeshEffect09630 *s1 = D_01B0C0B0;
     P8Task *s0;
 
-    func_01B07B38(&D_01B0BF48, &s1->objects[3]);
+    particle_mgr_free(&D_01B0BF48, &s1->objects[3]);
     MMI_COPY_VEC_A3(s1->mesh.modelRotation, s1->poses[0].rotation.f);
     MMI_COPY_VEC_A3(s1->mesh.modelPosition, s1->poses[0].position.f);
     sp0[0] = 0.0f;
     sp0[1] = -16.0f;
     sp0[2] = -2.0f;
-    func_01B08500(s1->mesh.modelRotation, s1->mesh.modelPosition, sp0);
+    vec3_add_rotated_offset(s1->mesh.modelRotation, s1->mesh.modelPosition, sp0);
 
     s1->mesh.rotation.vectors.overlay[0] = 0;
     s1->mesh.rotation.vectors.overlay[2] = 0;
@@ -81,8 +81,8 @@ void func_01B04380(void) {
             ang1 += 6.2831855f;
         }
         sp10[1] = ang1;
-        func_01B06598(-1, s1->transforms[0].r, sp10);
-        func_01B06598(1, s1->transforms[1].r, sp10);
+        effect_target_make_scale_rot_mtx(-1, s1->transforms[0].r, sp10);
+        effect_target_make_scale_rot_mtx(1, s1->transforms[1].r, sp10);
 
         ang2 = s1->poses[0].rotation.v.y - 1.5707964f;
         if (ang2 > 3.1415927f) {
@@ -94,14 +94,14 @@ void func_01B04380(void) {
         sp0[0] = 0.0f;
         sp0[1] = 0.6f;
         sp0[2] = 1.5f;
-        func_01B08500(sp10, s1->poses[0].position.f, sp0);
+        vec3_add_rotated_offset(sp10, s1->poses[0].position.f, sp0);
         MMI_COPY_VEC_A3(s1->poses[1].position.f, s1->poses[0].position.f);
         s1->restorePose = 1;
     } else {
         s1->restorePose = 0;
     }
 
-    s0 = func_01B07368(func_01B04200);
-    func_01B07530(s0);
+    s0 = effect_task_alloc(func_01B04200);
+    effect_task_enqueue(s0);
     s1->meshTask = s0;
 }

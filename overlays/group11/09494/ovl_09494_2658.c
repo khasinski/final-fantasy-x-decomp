@@ -15,7 +15,7 @@ typedef struct {
 } ObjA310_09494_2658;
 
 extern ObjA310_09494_2658 *D_01B0A310;
-extern void func_01B04FD8(int, void *, float *);
+extern void effect_target_make_scale_rot_mtx(int, void *, float *);
 
 void func_01B02658(void)
 {
@@ -52,6 +52,6 @@ void func_01B02658(void)
             ang += 6.2831854820251465f;
         }
         *pbf0 = ang;
-        func_01B04FD8(1, t0->f1BB0, pbf0);
+        effect_target_make_scale_rot_mtx(1, t0->f1BB0, pbf0);
     }
 }

@@ -5,7 +5,7 @@
 extern unsigned char D_01B09F20[];
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0FCB0;
-extern float func_01B03880(int);
-extern void func_01B062C8(void *, void *, int, int, int, void *, float);
+extern float effect_target_get_yaw(int);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 
 #endif /* OVL_09475_EXTERNS_H */

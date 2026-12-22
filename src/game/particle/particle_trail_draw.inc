@@ -15,7 +15,7 @@
     int idx0;
     int idx;
     int last;
-    ShapeAnimation **ref;
+    DISC_WORD(ShapeAnimation) *ref;
     float t;
     float dt;
     float step;
@@ -58,7 +58,7 @@
     ref = &g_PppCurrentHeapMgr->tbl[ev->id];
     if (!extended) {
         wk.shape.draw.field18 = 0; /* DEBT(ORDER): between the table lookup and its load */
-        anm = *ref;
+        anm = DISC_PTR(ShapeAnimation, *ref);
         ent = &anm->frames[w->frame];
         wk.shape.draw.matrix = wk.projected;
     }
@@ -84,7 +84,7 @@
         } else {
             wk.shape.draw.secondMatrix = 0;
         }
-        anm = *ref;
+        anm = DISC_PTR(ShapeAnimation, *ref);
         ent = &anm->frames[w->frame];
     } else {
         wk.shape.draw.secondMatrix = 0;

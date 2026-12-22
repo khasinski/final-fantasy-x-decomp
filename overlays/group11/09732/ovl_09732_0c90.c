@@ -27,10 +27,10 @@ struct Oef2Hdr;
 extern struct Oef2Hdr g_res_data;
 extern int g_510[];
 
-extern int ovl_3bc0(void *, void *, int, int, float, int, int);
+extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 extern AnimatedParticleSlot *ovl_7308(void);
-extern void ovl_4f88(ShapePlayer *, ShapeAnimation *);
-extern void ovl_1740(int, int, void *, void *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_get_bone_pos(int, int, void *, void *);
 
 P8PObj *ovl_09732_0c90(int idx)
 {
@@ -38,7 +38,7 @@ P8PObj *ovl_09732_0c90(int idx)
     P8PObj *ctx = &g_78bc[idx];
     P8Vec *dst;
 
-    ovl_3bc0(g_7818, ctx, e->w18, 0, e->f10, 0, 0);
+    particle_mgr_start(g_7818, ctx, e->w18, 0, e->f10, 0, 0);
     dst = &ctx->trans;
     MMI_COPY_VEC_A3(dst, &e->pos);
     ctx->rot.v.y = e->f14;
@@ -58,12 +58,12 @@ void ovl_09732_0d20(void)
     if (p == 0) {
         return;
     }
-    ovl_4f88(&p->animation, op_oef2_a_get(&g_res_data, 9, 0));
+    shape_player_init(&p->animation, op_oef2_a_get(&g_res_data, 9, 0));
     tmp[0] = op_random(2.0f) * 1000.0f;
     tmp[1] = op_random(1.0f) * 1000.0f;
     tmp[2] = op_random(1.0f) * 1000.0f;
     tmp[3] = 1.0f;
-    ovl_1740(-1, g_510[func_002EFD78() % 5], tmp, p);
+    effect_target_get_bone_pos(-1, g_510[func_002EFD78() % 5], tmp, p);
     p->velocity[0] = op_random(5.0f);
     p->velocity[1] = -(op_random_p(5.0f) + 3.0f);
     p->velocity[2] = op_random(5.0f);

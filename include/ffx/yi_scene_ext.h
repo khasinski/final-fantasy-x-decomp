@@ -41,7 +41,7 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode);
 typedef struct R2Rec460 { u8 pad0[0x60]; R2Quad q[64]; } R2Rec460; /* DEBT(NAME): guess, from yiClutAlloc_copy256 */
 typedef struct R2Sys460 { u8 pad0[0x10]; R2Rec460 rec[1]; } R2Sys460;
 typedef struct R2Buf { void *base; void *cur; u8 pad8[8]; } R2Buf;
-void rcPrimDraw2D(int a, float *v, int n, int b);
+void rcPrimDraw2D(int a, float *v, int n, float *col);
 
 
 /* ---- batch 7 ---- */
@@ -102,7 +102,7 @@ int Yi_OpenHostFile(char *name);
 int Yi_FileSeek(int a, int b, int c);
 void Yi_FileClose(int a);
 void *rcbgModelNew(void);
-void rcbgModelCreateFromOMD(struct S2Vt *model, int v);
+void rcbgModelCreateFromOMD(struct S2Vt *model, void *omd);
 void rcbgModelSetScale(void *p, float v);
 typedef struct R2OwnerBC { u8 pad0[0xBC]; void *fBC; } R2OwnerBC;
 

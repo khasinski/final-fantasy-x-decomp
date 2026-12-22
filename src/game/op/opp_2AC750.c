@@ -46,11 +46,11 @@ void opp_main(u16 id)
         /* DEBT(ORDER): address halves written apart to keep the original instruction order */
         u8 *z;
         u8 *tab;
-        s32 x = id << 2;
+        sptr x = id << 2;
         __asm__("lui %0, %%hi(D_0054D5E8)" : "=r"(tab)); /* DEBT(FAKE) */
         z = &th->yieldTicks;
         __asm__("addiu %0, %1, %%lo(D_0054D5E8)" : "=r"(tab) : "r"(tab));
-        x += (s32)tab;
+        x += (sptr)tab;
         r = *(OpusPool **)x;
         base = r->slots.subs;
         MMI_SQ_ZERO(0, z);
@@ -141,7 +141,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
     register u8 *m80 __asm__("$19"); /* DEBT(REG): Keep the scale matrix in s3 across local transform calls. */
     u8 *m80b;
     register u8 *p __asm__("$16"); /* DEBT(REG): Reuse s0 for the two output matrices. */
-    u32 r3;
+    uptr r3;
     u8 *m2C0;
 
     dst->color.word = sub->data.draw.color.word;
@@ -211,7 +211,7 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
         op_mul_m(p, m2C0, a2);
     }
     {
-        r3 = (u32)b->packetCursor;
+        r3 = (uptr)b->packetCursor;
         dst->matrix = p;
         dst->packet = (void *)r3;
     }
@@ -256,9 +256,9 @@ void opp_anm(ScriptThread *thread, OpusPool *b)
             e = n + a->frames;
             __asm__("" : "+r"(e)); /* DEBT(ORDER): Compute the frame address before storing it in the slot. */
             sub->data.draw.playback.anim.current = e;
-            sub->data.draw.playback.anim.packet = (OpShapePacket *)(e->offset + (s32)a);
-            e = (ShapeFrame *)(u32)(u16)e->duration; /* DEBT(TYPE): the frame pointer variable is reused to hold the frame duration so it stays in v0 */
-            sub->data.draw.playback.anim.delay = (u32)e;
+            sub->data.draw.playback.anim.packet = (OpShapePacket *)(e->offset + (sptr)a);
+            e = (ShapeFrame *)(uptr)(u16)e->duration; /* DEBT(TYPE): the frame pointer variable is reused to hold the frame duration so it stays in v0 */
+            sub->data.draw.playback.anim.delay = (u32)(uptr)e;
         }
     }
     if (!(owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask)) {
@@ -296,7 +296,7 @@ typedef struct {
         u32 r; \
         fr >>= 8; \
         r = fr % dv; \
-        (reg3) = (u32)(sub)->data.draw.playback.yodare.packets; \
+        (reg3) = (uptr)(sub)->data.draw.playback.yodare.packets; \
         md = ((OpShapePacket **)(reg3))[r]; \
     } \
     __asm__(""); /* DEBT(ORDER): Select the frame before reloading the draw buffer. */ \
@@ -366,7 +366,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
     ScriptSub *sub;
     OpPointFifo *res;
     register OppTrailDrawState *w __asm__("$19"); /* DEBT(REG): Keep the scale and color state in s3 throughout the loop. */
-    register s32 n0 __asm__("$16"); /* DEBT(REG): Keep the initial sample count and segment matrix in s0. */
+    register sptr n0 __asm__("$16"); /* DEBT(REG): Keep the initial sample count and segment matrix in s0. */
     register u8 *m2C0 __asm__("$18"); /* DEBT(REG): Hold the projection matrix in s2 across calls. */
     register u32 idx __asm__("$21"); /* DEBT(REG): Keep the ring index in s5 across draws. */
     s32 s7;
@@ -375,13 +375,13 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
     float dt;
     ScriptSub *other;
     s32 a2;
-    register s32 a1 __asm__("$5"); /* DEBT(REG): Pass the starting sample through a1 to VU0. */
+    register sptr a1 __asm__("$5"); /* DEBT(REG): Pass the starting sample through a1 to VU0. */
     float f3;
     u32 cnt;
     u8 *rv;
     register u32 r2 __asm__("$2");
-    register u32 r3 __asm__("$3");
-    register u32 a0 __asm__("$4");
+    register uptr r3 __asm__("$3");
+    register uptr a0 __asm__("$4");
     float f0;
     float f2;
 
@@ -404,8 +404,8 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
         k = 0x70000000;
         sp.k = k;
         ACD_MEM();
-        a0 = (u32)sp.b;
-        a1 = (s32)res->points;
+        a0 = (uptr)sp.b;
+        a1 = (sptr)res->points;
         k |= 0x3F00;
         o = ((OpusPool *)a0)->slots.subs;
         sp.base = (OpFifoPoint *)a1;
@@ -451,7 +451,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
         t = dt * f3;
         x = a0 << 4;
         __asm__("lw %0, %1" : "=r"(a0) : "m"(sp.base)); /* DEBT(FAKE): reload of the spilled base pointer */
-        r3 = (u32)TRAIL_POINT_AT((OpFifoPoint *)a0, x);
+        r3 = (uptr)TRAIL_POINT_AT((OpFifoPoint *)a0, x);
         __asm__("" : "+r"(r3)); /* DEBT(ORDER): Compute the point address before loading its distance. */
         f2 = ((OpFifoPoint *)r3)->point.distance.value;
         if (zero < dt) {
@@ -494,7 +494,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
         *(u8 **)&th->result.shape.matrix = m80;
         *(u32 *)&th->result.shape.params.otIndex = r2;
         idx = res->head;
-        a1 = (s32)sp.b;
+        a1 = (sptr)sp.b;
         pkt = ((OpusPool *)a1)->packetCursor;
     }
     if (n0 > 0) {
@@ -526,7 +526,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
             long z;
             r2 = idx % d;
             r2 *= sizeof(OpFifoPoint);
-            r3 = (u32)TRAIL_POINT_AT(base, r2);
+            r3 = (uptr)TRAIL_POINT_AT(base, r2);
             __asm__("" : : "r"(kk)); /* DEBT(FAKE): preserve dead scratchpad address load in a0 */
             /* INLINE_ASM: Interpolate between adjacent trail FIFO points in VU0 and store result to th->mC0[3].
              * Evidence (docs/ASM_POLICY.md §6 rule 2): `.set noreorder` branch `b 2f` shares `vdiv` in its
@@ -564,7 +564,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
                              : "r"(r3), "r"(q), "f"(t), "r"(th)
                              : "memory");
         }
-        n0 = (s32)th->scratch.bytes;
+        n0 = (sptr)th->scratch.bytes;
         m2C0 = (u8 *)th->m2C0;
         op_unit_m_scale((u8 *)n0, w->scale * 0.000244140625f);
         op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
@@ -583,7 +583,7 @@ void opp_anm_sippo(ScriptThread *th_, OpusPool *b_)
                     float f1v;
                     f0 = 0.0625f;
                     __asm__ volatile("" : "+r"(s7), "+r"(a0) : "f"(f0)); /* DEBT(ORDER): Materialize the previous index before masking it. */
-                    a1 = (s32)m2C0;
+                    a1 = (sptr)m2C0;
                     ACD_SEQ();
                     h = sub->data.draw.params.half[1];
                     a2m = (u8 *)a0;
@@ -654,7 +654,7 @@ done:
         sub->data.draw.playback.yodare.phase += 0x200;
     }
     {
-        r3 = (u32)sp.b;
+        r3 = (uptr)sp.b;
         ((OpusPool *)r3)->packetCursor = pkt;
     }
 }
@@ -695,7 +695,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
     OpFifoPoint *base;
     u8 *m100;
     OppTrailDrawState *w;
-    register s32 n0 __asm__("$20"); /* DEBT(REG): Keep the initial segment count and projection matrix in s4. */
+    register sptr n0 __asm__("$20"); /* DEBT(REG): Keep the initial segment count and projection matrix in s4. */
     u32 idx;
     s32 i; /* not pinned: $30 liveness is not tracked for explicit register variables */
     float lim;
@@ -707,8 +707,8 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
     u16 *events;
     u8 *rv;
     float big;
-    register u32 r2 __asm__("$2");
-    register u32 r3 __asm__("$3");
+    register uptr r2 __asm__("$2");
+    register uptr r3 __asm__("$3");
     OpFifoPoint *pp3;
     register u8 *p4 __asm__("$4");
     register u32 r5 __asm__("$5");
@@ -721,7 +721,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
         r3 = sub->characterId;
         __asm__("lui %0, %%hi(owu_chr_drawoff_back)" : "=r"(p4));
         __asm__("addiu %0, %1, %%lo(owu_chr_drawoff_back)" : "=r"(p4) : "r"(p4));
-        if (*(u8 *)(r3 + (u32)p4) & r5) {
+        if (*(u8 *)(r3 + (uptr)p4) & r5) {
             return;
         }
     }
@@ -752,7 +752,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
         float f1;
         float f2;
         float f0;
-        r3 = (u32)th->m40;
+        r3 = (uptr)th->m40;
         sp.m40 = (u8 *)r3;
         YOD_SEQ();
         p4 = (u8 *)r3;
@@ -842,7 +842,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
             __asm__ volatile("addiu %0, %0, -0x10" : "+r"(s3));
         } while (i < (s32)a2);
     } else {
-        r3 = (u32)sp.other;
+        r3 = (uptr)sp.other;
         events = &sub->flags.events;
         a1 = res->capacity;
         f3 = ((ScriptSub *)r3)->params[0].xyz[0];
@@ -862,9 +862,9 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
         if (c1 <= 0) {
             return;
         }
-        p4 = (u8 *)(s32)sp.other->params[1].w;
+        p4 = (u8 *)(sptr)(s32)sp.other->params[1].w;
         {
-            s32 nv = c1 - (s32)p4;
+            s32 nv = c1 - (s32)(sptr)p4;
             sp.n = nv;
             n0 = nv;
             if (nv <= 0) {
@@ -892,9 +892,9 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
             o6 = sp.other;
             w->phase = sub->data.draw.playback.yodare.phase;
             w->scaleStep = (sub->params[0].w - o6->params[0].w) / f3;
-            w->scale = sub->params[0].w - w->scaleStep * (float)(s32)p4;
+            w->scale = sub->params[0].w - w->scaleStep * (float)(s32)(sptr)p4;
             {
-                INIT_TRAIL_COLOR(w, sub, o6, c1, (s32)p4, r3);
+                INIT_TRAIL_COLOR(w, sub, o6, c1, (s32)(sptr)p4, r3);
             }
         }
     }
@@ -927,8 +927,8 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
         c4 -= 1;
         s3 = TRAIL_POINT_AT(base, r2);
         idx = c4 & 0xFFFF;
-        r2 = (u32)sp.b;
-        r2 = (u32)((OpusPool *)r2)->packetCursor;
+        r2 = (uptr)sp.b;
+        r2 = (uptr)((OpusPool *)r2)->packetCursor;
         sp.pkt = (u8 *)r2;
     }
     if (n0 > 0) {
@@ -1009,7 +1009,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
                                  : "$2", "memory");
             }
             m100 = th->scratch.bytes;
-            n0 = (s32)th->m2C0;
+            n0 = (sptr)th->m2C0;
             op_unit_m_scale(m100, w->scale * 0.000244140625f);
             op_apply_m_w1((Vec4 *)th->scratch.matrix[3], sp.l, (Vec4 *)th->mC0[3]);
             {
@@ -1049,7 +1049,7 @@ void opp_anm_yodare(ScriptThread *th_, OpusPool *b_)
                 r2 = sp.n;
                 f0 = w->scale;
                 f1 = w->scaleStep;
-                p4 = (u8 *)(i < (s32)r2);
+                p4 = (u8 *)(sptr)(i < (s32)r2);
                 e = w->phase;
                 r2 = sh << 1;
                 f0 -= f1;
@@ -1288,7 +1288,7 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
     u32 a;
     u32 k;
     float *tb;
-    register u32 ix __asm__("$2"); /* DEBT(REG): Keep the sine and cosine addresses in v0 across the two loads. */
+    register uptr ix __asm__("$2"); /* DEBT(REG): Keep the sine and cosine addresses in v0 across the two loads. */
     register float f0 __asm__("$f0"); /* DEBT(REG): Use f0 for both radius products stored in the scratch vector. */
     float f1;
     union { float angle; u32 bits; } input;
@@ -1302,13 +1302,13 @@ static inline void oppPolarPosition(ScriptThread *th, AnimWork *e)
     a &= 0xFFF;
     ix = a * sizeof(*tb);
     f0 = e->position.parts.xyz[0];
-    ix += (u32)tb;
+    ix += (uptr)tb;
     a += 0x400;
     f1 = *(float *)ix;
     a &= 0xFFF;
     ix = a * sizeof(*tb);
     f0 = f1 * f0;
-    ix += (u32)tb;
+    ix += (uptr)tb;
     th->mC0[0][0] = f0;
     f1 = *(float *)ix;
     AMM_SEQ(); /* DEBT(ORDER): Read cosine before reloading the radius. */
@@ -1341,10 +1341,10 @@ void opp_anmm(ScriptThread *th_, OpusPool *b_)
     s32 n;
     u32 cnt;
     u8 *pc;
-    register u32 h4 __asm__("$2"); /* DEBT(REG): Reuse v0 for draw parameters, pool reload, and packet cursor. */
+    register uptr h4 __asm__("$2"); /* DEBT(REG): Reuse v0 for draw parameters, pool reload, and packet cursor. */
     OpusPool *bb;
-    register u32 a1 __asm__("$5");
-    register u32 r7 __asm__("$7");
+    register uptr a1 __asm__("$5");
+    register uptr r7 __asm__("$7");
     register u32 t0 __asm__("$8");
 
     /* DEBT(ORDER): two empty statements (no instruction): the first "sets" e at function entry and the second lists
@@ -1381,9 +1381,9 @@ void opp_anmm(ScriptThread *th_, OpusPool *b_)
         AMM_SEQ(); /* DEBT(ORDER): Write the secondary matrix pointer first. */
         *(u8 **)&draw->matrix = m80;
         th->result.words[3] = h4;
-        h4 = (u32)sp.b;
+        h4 = (uptr)sp.b;
         cnt = hd->count;
-        h4 = (u32)((OpusPool *)h4)->packetCursor;
+        h4 = (uptr)((OpusPool *)h4)->packetCursor;
         sp.pkt = (u8 *)h4;
     }
     if (cnt == 0) {
@@ -1652,7 +1652,7 @@ dispatch:
             goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
         }
         an = e->animation;
-        a1 = (u32)&th->result.shape;
+        a1 = (uptr)&th->result.shape;
         if (an == 0) {
             goto cont_reload; /* DEBT(GOTO): rotated loop; structured loop likely original */
         }
@@ -1663,7 +1663,7 @@ dispatch:
             offset = (e->control.state.frame + an->frames)->offset;
             __asm__(""); /* DEBT(ORDER): Load the frame offset before reloading the packet cursor. */
             pk = sp.pkt;
-            packet = (OpShapePacket *)(offset + (s32)an);
+            packet = (OpShapePacket *)(offset + (sptr)an);
             th->result.shape.packet = pk;
             sp.pkt = op_shape_draw(packet, (ShapeDrawParams *)a1);
         }
@@ -1684,7 +1684,7 @@ cont:
     }
 out:
     {
-        h4 = (u32)sp.pkt;
+        h4 = (uptr)sp.pkt;
         bb = AMM_V(OpusPool *, sp.b);
         bb->packetCursor = (u8 *)h4;
     }
@@ -1745,7 +1745,7 @@ u8 *opp_anmm_anm(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     ScriptSub *sub = &r->slots.subs[w->subIndex];
     OppAnmBlk *blk = r->resources[sub->resourceIndex].animation;
 
-    w->animation = ((ShapeAnimation **)(blk->tbl_off + (s32)blk))[p->arg];
+    w->animation = DISC_PTR(ShapeAnimation, ((DISC_WORD(ShapeAnimation) *)(blk->tbl_off + (sptr)blk))[p->arg]);
     w->control.word = 0xFF010000;
     w->control.state.flags = sub->flags.drawOffMask;
     w->scale.word = 0x100;

@@ -17,9 +17,9 @@ extern u8 D_01B78720[];
 
 OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
-void func_01B00ED0(int a);
+void opus_ovl_part_reset_all(int a);
 
-#define SHARED_FN func_01B00878
+#define SHARED_FN opus_ovl_init
 #define SHARED_S1 D_01B0A8C0
 #define SHARED_S2 D_01B0A7C0
 #define SHARED_S3 D_01B0A5C0
@@ -31,7 +31,7 @@ void func_01B00ED0(int a);
 #undef SHARED_S3
 #undef SHARED_S4
 
-void func_01B009A0(void)
+void opus_ovl_shutdown(void)
 {
     V6MirrorState *d = &g_OpRuntimeState;
 
@@ -48,7 +48,7 @@ void func_01B009F0(void)
 {
 }
 
-#define SHARED_FN func_01B009F8
+#define SHARED_FN opus_ovl_run_before
 #define SHARED_S1 DebugPrintf
 #define SHARED_S2 D_01B0A578
 #include "shared/func_01B005A8_09044.inc.c"
@@ -56,7 +56,7 @@ void func_01B009F0(void)
 #undef SHARED_S1
 #undef SHARED_S2
 
-#define SHARED_FN func_01B00AA8
+#define SHARED_FN opus_ovl_run_after
 #include "shared/func_01B00AA8_09065.inc.c"
 #undef SHARED_FN
 
@@ -64,7 +64,7 @@ void func_01B00BA8(void)
 {
 }
 
-void func_01B00BB0(void)
+void opus_ovl_run_post(void)
 {
     OvlR6Obj *o = D_0054D5E8[1];
 
@@ -80,7 +80,7 @@ void func_01B00BB0(void)
     }
 }
 
-#define SHARED_FN func_01B00C18
+#define SHARED_FN opus_ovl_part_start
 #define SHARED_S1 D_01B0C8C0
 #define SHARED_S2 D_01B0A7C0
 #define SHARED_S3 DebugPrintf
@@ -94,7 +94,7 @@ void func_01B00BB0(void)
 #undef SHARED_S4
 #undef SHARED_S5
 
-#define SHARED_FN func_01B00DB0
+#define SHARED_FN opus_ovl_part_run
 #define SHARED_S1 D_01B0C8C0
 #define SHARED_S2 D_01B0A7C0
 #include "shared/func_01B00958_09044.inc.c"
@@ -102,17 +102,17 @@ void func_01B00BB0(void)
 #undef SHARED_S1
 #undef SHARED_S2
 
-void func_01B00E50(void)
+void opus_ovl_part_push_cfgs(void)
 {
     int i;
 
     for (i = 0; i < 64; i++) {
         D_01B0A6C0[i] = D_01B0A5C0[i];
     }
-    func_01B00ED0(0);
+    opus_ovl_part_reset_all(0);
 }
 
-void func_01B00E90(void)
+void opus_ovl_part_pop_cfgs(void)
 {
     int i;
 
@@ -121,7 +121,7 @@ void func_01B00E90(void)
     }
 }
 
-void func_01B00ED0(int a)
+void opus_ovl_part_reset_all(int a)
 {
     int i;
     int j;
@@ -139,7 +139,7 @@ void func_01B00ED0(int a)
     }
 }
 
-int func_01B00F90(V6HeapOwner *o)
+int opus_ovl_part_free(V6HeapOwner *o)
 {
     Slot80 *s;
 
@@ -157,7 +157,7 @@ int func_01B00F90(V6HeapOwner *o)
     }
 }
 
-void func_01B01008(Oef2Hdr *res)
+void opus_ovl_part_unload_oef2(Oef2Hdr *res)
 {
     int i;
     int j;
@@ -175,7 +175,7 @@ void func_01B01008(Oef2Hdr *res)
     }
 }
 
-void func_01B010B0(OvlR6Obj *o)
+void opus_ovl_part_init_heap(OvlR6Obj *o)
 {
     HeapMgr *m = &D_01B0C8C0;
 
@@ -187,7 +187,7 @@ void func_01B010B0(OvlR6Obj *o)
     }
 }
 
-void func_01B01118(ScriptWork *work, void *context)
+void opus_ovl_part_bind_data(ScriptWork *work, void *context)
 {
     bindPartData(&D_01B006A0, work, context);
 }
@@ -196,7 +196,7 @@ void func_01B01230(void)
 {
 }
 
-int func_01B01238(void *target)
+int opus_ovl_part_find_cfg(void *target)
 {
     Oef2Hdr *res = g_OpusHandlePool.ovl;
     int i;
@@ -211,19 +211,19 @@ int func_01B01238(void *target)
     return -1;
 }
 
-#define SHARED_FN func_01B012B8
+#define SHARED_FN opus_ovl_boot
 #define SHARED_S1 D_01B78720
 #define SHARED_S2 D_01B0F8D0
-#define SHARED_S3 func_01B00878
+#define SHARED_S3 opus_ovl_init
 #include "shared/func_01B012B8_09065.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
 #undef SHARED_S3
 
-void func_01B01380(V6HeapOwner *o)
+void opus_ovl_part_init_slot(V6HeapOwner *o)
 {
-    INIT_PARTICLE_SLOT(o, D_01B0C8C0, func_01B01238, D_01B0A5C0, D_01B00648);
+    INIT_PARTICLE_SLOT(o, D_01B0C8C0, opus_ovl_part_find_cfg, D_01B0A5C0, D_01B00648);
 }
 
 void func_01B01418(void)

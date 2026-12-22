@@ -42,15 +42,15 @@ extern u8 D_01BB6500[];
 
 void func_01B02160(void);
 void func_01B021A8(void);
-float func_01B02680(int a0);
-void func_01B027A8(int a0, float *a1, int a2);
-void func_01B03840(int a0, int a1);
-extern void func_01B04190(int, P8Motion *, const P8MotCmd *);
-void func_01B045D8(int a0);
-P8Task *func_01B04D68(P8TaskFn);
-void func_01B04F30(P8Task *a0);
-void func_01B04FF0(void *a0, void *a1, void *a2, int a3);
-void *func_01B050C8(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
+float effect_target_get_yaw(int a0);
+void effect_target_get_pos(int a0, float *a1, int a2);
+void effect_target_set_draw_en_effect(int a0, int a1);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+void effect_set_map_color_mod(int a0);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *a0);
+void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
+void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void func_01B06B00(void *a0, int a1);
 void func_01B06F58(void *a0, int a1);
 void func_01B07110(void *a0, int a1, int a2, float a3, float a4);
@@ -72,50 +72,50 @@ int func_01B018A0(void)
 
     mgr = &D_01B08170;
     mgr->cfg = P8ParticleConfig(D_01B0D450, 0);
-    func_01B04FF0(mgr, D_01B00040, D_01B081B0, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B081B0, 0x40000);
 
-    func_01B027A8(-1, v00, 0);
-    dir = func_01B02680(-1);
+    effect_target_get_pos(-1, v00, 0);
+    dir = effect_target_get_yaw(-1);
 
     p = &D_01B07740[0];
-    func_01B050C8(&D_01B08170, p, 3, 10, -1, 0, 0.06f);
+    particle_mgr_start(&D_01B08170, p, 3, 10, -1, 0, 0.06f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &D_01B07740[1];
-    func_01B050C8(&D_01B08170, p, 3, 35, -1, 0, 0.06f);
+    particle_mgr_start(&D_01B08170, p, 3, 35, -1, 0, 0.06f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &D_01B07740[2];
-    func_01B050C8(&D_01B08170, p, 1, 98, 0, D_01B020B8, 0.6f);
+    particle_mgr_start(&D_01B08170, p, 1, 98, 0, D_01B020B8, 0.6f);
     p->offset.v.x += 500.0f;
 
     p = &D_01B07740[3];
-    func_01B050C8(&D_01B08170, p, 4, 118, -1, 0, 0.03f);
+    particle_mgr_start(&D_01B08170, p, 4, 118, -1, 0, 0.03f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 10.0f;
     p->offset.v.z -= 20.0f;
 
     p = &D_01B07740[4];
-    func_01B050C8(&D_01B08170, p, 5, 168, -1, 0, 0.52f);
+    particle_mgr_start(&D_01B08170, p, 5, 168, -1, 0, 0.52f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 20.0f;
     p->offset.v.z -= 5.0f;
 
     p = &D_01B07740[5];
-    func_01B050C8(&D_01B08170, p, 2, 208, 0, D_01B02128, 0.32f);
+    particle_mgr_start(&D_01B08170, p, 2, 208, 0, D_01B02128, 0.32f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 12.0f;
     p->offset.v.z -= 7.0f;
 
     func_01B021A8();
-    func_01B03840(-1, 1);
+    effect_target_set_draw_en_effect(-1, 1);
     func_01B02160();
 
     D_01B08168 = 0;
@@ -142,33 +142,33 @@ int func_01B018A0(void)
     func_01B07110(&D_01B08080[1], 0x5A, 0x15E, 0.45f, 1.0f);
     D_01B08080[1].f04 = 0.5f;
 
-    func_01B045D8(1);
-    func_01B04190(-1, &D_01B074B8, D_01B006F0);
+    effect_set_map_color_mod(1);
+    effect_motion_seq_init(-1, &D_01B074B8, D_01B006F0);
 
-    t = func_01B04D68(D_01B01D98);
+    t = effect_task_alloc(D_01B01D98);
     t->group = 1;
-    func_01B04F30(t);
+    effect_task_enqueue(t);
 
-    t = func_01B04D68(D_01B01E88);
+    t = effect_task_alloc(D_01B01E88);
     t->arg.half[0] = 0;
     t->arg.half[1] = 0x19;
-    func_01B04F30(t);
+    effect_task_enqueue(t);
 
-    t = func_01B04D68(D_01B01E88);
+    t = effect_task_alloc(D_01B01E88);
     t->arg.half[0] = 0x3C;
     t->arg.half[1] = 0x1A;
-    func_01B04F30(t);
+    effect_task_enqueue(t);
 
-    t = func_01B04D68(D_01B01E88);
+    t = effect_task_alloc(D_01B01E88);
     t->arg.half[0] = 0x69;
     t->arg.half[1] = 0x0C;
-    func_01B04F30(t);
+    effect_task_enqueue(t);
 
     func_01B06B00(base + 0x190000, 0x100);
 
-    t = func_01B04D68(D_01B01DC8);
+    t = effect_task_alloc(D_01B01DC8);
     t->group = 2;
-    func_01B04F30(t);
+    effect_task_enqueue(t);
 
     return 0;
 }

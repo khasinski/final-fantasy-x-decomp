@@ -7,13 +7,9 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* <stdarg.h> of the EE toolchain (not shipped with the compiler copy used here) */
+#include "ffx/varargs.h"
 #ifndef va_start
-typedef char *va_list;
-#define va_start(ap, last) \
-    ((ap) = ((va_list)__builtin_next_arg(last) \
-             - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0)))
-#define va_end(ap) ((void)0)
+#define va_start(ap, last) VA_START_SLOTS(ap, last, __builtin_args_info(2) < 8 ? 8 - __builtin_args_info(2) : 0)
 #endif
 
 /* ---- c_165320 ---- */
@@ -147,8 +143,8 @@ void MsCameraSetBtl(int h, int which, int id, int a, int b, int c, float x, floa
 /* ---- c_156900 ---- */
 extern SplineBuffer g_BtlSplineBuf[2];
 extern int g_MovieMemActive;
-extern int g_MovieMemWorkAlloc;
-extern int g_MovieMemDataAlloc;
+extern sptr g_MovieMemWorkAlloc;
+extern sptr g_MovieMemDataAlloc;
 extern int D_0058FE68;
 extern int D_0058FE6C;
 extern u8 g_MovieMemInUse;

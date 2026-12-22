@@ -19,8 +19,8 @@
       "D_01B0A810": "0x01B0A810",
       "D_01B007E0": "0x01B007E0",
       "D_01B00788": "0x01B00788",
-      "func_01B013F8": "0x01B013F8",
-      "func_01B014D0": "0x01B014D0"
+      "opus_ovl_boot_with_bank": "0x01B013F8",
+      "opus_ovl_part_init_slot": "0x01B014D0"
     }
   },
   {
@@ -43,25 +43,25 @@
       "D_01B0A810": "0x01B0A810",
       "D_01B007E0": "0x01B007E0",
       "D_01B00788": "0x01B00788",
-      "func_01B009B8": "0x01B009B8",
-      "func_01B00AE0": "0x01B00AE0",
+      "opus_ovl_init": "0x01B009B8",
+      "opus_ovl_shutdown": "0x01B00AE0",
       "func_01B00B30": "0x01B00B30",
-      "func_01B00B38": "0x01B00B38",
-      "func_01B00BE8": "0x01B00BE8",
+      "opus_ovl_run_before": "0x01B00B38",
+      "opus_ovl_run_after": "0x01B00BE8",
       "func_01B00CE8": "0x01B00CE8",
-      "func_01B00CF0": "0x01B00CF0",
-      "func_01B00D58": "0x01B00D58",
-      "func_01B00EF0": "0x01B00EF0",
-      "func_01B00F90": "0x01B00F90",
-      "func_01B00FD0": "0x01B00FD0",
-      "func_01B01010": "0x01B01010",
-      "func_01B010D0": "0x01B010D0",
-      "func_01B01148": "0x01B01148",
-      "func_01B011F0": "0x01B011F0",
-      "func_01B01258": "0x01B01258",
+      "opus_ovl_run_post": "0x01B00CF0",
+      "opus_ovl_part_start": "0x01B00D58",
+      "opus_ovl_part_run": "0x01B00EF0",
+      "opus_ovl_part_push_cfgs": "0x01B00F90",
+      "opus_ovl_part_pop_cfgs": "0x01B00FD0",
+      "opus_ovl_part_reset_all": "0x01B01010",
+      "opus_ovl_part_free": "0x01B010D0",
+      "opus_ovl_part_unload_oef2": "0x01B01148",
+      "opus_ovl_part_init_heap": "0x01B011F0",
+      "opus_ovl_part_bind_data": "0x01B01258",
       "func_01B01370": "0x01B01370",
-      "func_01B01378": "0x01B01378",
-      "func_01B013F8": "0x01B013F8"
+      "opus_ovl_part_find_cfg": "0x01B01378",
+      "opus_ovl_boot_with_bank": "0x01B013F8"
     }
   },
   {
@@ -77,7 +77,7 @@
       "D_01C177B0": "0x01C177B0",
       "D_01B0D5E0": "0x01B0D5E0",
       "D_01BA8EF0": "0x01BA8EF0",
-      "func_01B009B8": "0x01B009B8"
+      "opus_ovl_init": "0x01B009B8"
     }
   }
 ]

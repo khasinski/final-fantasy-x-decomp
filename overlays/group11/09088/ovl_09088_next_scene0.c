@@ -2,16 +2,16 @@
 
 #include "ovl_resident.h"
 extern struct Oef2Hdr D_01B07A10;
-void func_01B01AB8(int);
-void func_01B01C28(void);
+void effect_set_map_color_mod(int);
+void effect_task_pool_init(void);
 
 int func_01B00730(int id)
 {
     D_01B02C40 = id;
     func_01B00A30(id);
-    func_01B01A68();
-    func_01B01C28();
-    func_01B025D0();
+    effect_save_screen_color_no_bg();
+    effect_task_pool_init();
+    effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(&D_01B07A10);
     op_oef2_tex_clut_cue_multi(&D_01B07A10, 0, 1000, 1);
@@ -22,7 +22,7 @@ int func_01B00730(int id)
 
 int func_01B007B8(int a)
 {
-    func_01B01A90();
-    func_01B01AB8(0);
+    effect_restore_screen_color_no_bg();
+    effect_set_map_color_mod(0);
     return func_01B008D8(a);
 }

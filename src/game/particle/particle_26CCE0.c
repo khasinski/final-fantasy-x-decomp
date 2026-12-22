@@ -38,19 +38,7 @@ void pppMatrixParentLoc(ScriptWork *base, ParentTransformKey *key) {
     if (key->classIndex != SCRIPT_CLASS_NONE) {
         v = &base->position.vector;
         m = base->user->m10;
-        __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                         "lqc2     $vf28, 0(%1)\n"
-                         "lqc2     $vf29, 0x10(%1)\n"
-                         "lqc2     $vf30, 0x20(%1)\n"
-                         "lqc2     $vf31, 0x30(%1)\n"
-                         "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                         "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                         "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                         "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                         "sqc2     $vf26, 0(%0)"
-                         :
-                         : "r"(v), "r"(m)
-                         : "memory");
+        VU0_ABM_APPLY_POINT(v, m, v);
     }
 }
 
@@ -233,7 +221,7 @@ void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     if (mdl->flag & 1) {
         draw.flags = 0x80;
     } else {
@@ -272,7 +260,7 @@ void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ct
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     draw.flags = 0x80;
     if (!(mdl->flag & 2)) {
         draw.flags |= 0x10;
@@ -317,7 +305,7 @@ void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl = PARTICLE_RESOURCE(param->resIdx)->shape;
+    mdl = DISC_PTR(OmdH, PARTICLE_RESOURCE(param->resIdx)->shape);
     if (mdl->flag & 1) {
         draw.flags = 0x80;
     } else {
@@ -361,7 +349,7 @@ void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
     ShapeDrawWork shapeWork;
     u8 *col_src;
     Work26D8B0 *w;
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     ShapeAnimation *data;
     ShapeFrame *frame;
     s32 ofs;
@@ -378,7 +366,7 @@ void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.field18 = 0;
     MMI_MUL_COLOR(shapeWork.draw.color.channel, col_src, (u8 *)ppvMng + 0x70);
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     frame = &data->frames[w->h2];
     ofs = frame->offset;
     shapeWork.draw.packet = g_pppPacketPtr;

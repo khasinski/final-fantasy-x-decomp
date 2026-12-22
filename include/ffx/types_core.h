@@ -122,7 +122,7 @@ typedef struct SaScheduler {
 typedef SaTask *(*SaTaskStart)(void (*entry)(void), int arg, int priority);
 typedef void (*SaTaskHook)(void);
 struct SaTaskGroup;
-typedef union { SaTaskHook fn; s32 address; } SaHookSlot;
+typedef union { SaTaskHook fn; sptr address; } SaHookSlot;
 typedef union {
     s32 address;
     SaTaskStart start;
@@ -133,24 +133,24 @@ typedef union {
 typedef struct SaTaskGroup {
     SaHookSlot enter, leave;
     SaStartSlot call;
-    union { SaTask *ptr; s32 address; } tasks;
-    union { SaScheduler *ptr; s32 address; } scheduler;
-    union { SaTaskLink *ptr; s32 address; } queues;
+    union { SaTask *ptr; sptr address; } tasks;
+    union { SaScheduler *ptr; sptr address; } scheduler;
+    union { SaTaskLink *ptr; sptr address; } queues;
     s32 capacity, count, group, owned;
 } SaTaskGroup;
 
-typedef union { SaTaskGroup *group; s32 address; } SaGroupRef;
+typedef union { SaTaskGroup *group; sptr address; } SaGroupRef;
 
 typedef struct CdModelArgs {
-    s32 is_object;
+    sptr is_object;
     void *data;
-    s32 level, index;
+    sptr level, index;
 } CdModelArgs;
 
-/* Only the four caller words at 0x0C..0x1B are copied into the queue. */
+/* Only the four caller words at 0x0C..0x1B are copied into the queue. A word can hold a pointer. */
 typedef struct CdReadArgs {
     s32 header[3];
-    s32 key, value, kind, index;
+    sptr key, value, kind, index;
     s32 sector;
 } CdReadArgs;
 
@@ -159,18 +159,18 @@ struct CdReadRequest;
 typedef void (*CdCompletion)(struct CdReadRequest *);
 typedef struct CdReadRequest {
     s32 size;
-    union { u8 *dst; s32 address; } buffer;
+    union { u8 *dst; sptr address; } buffer;
     s32 file_id;
     union {
-        s32 words[4];
-        struct { s32 id, mode; } battle;
+        sptr words[4];
+        struct { sptr id, mode; } battle;
         struct { u8 id; } character;
-        struct { s32 key; void *data; s32 kind; } cache;
-        struct { s32 id, address; } event;
+        struct { sptr key; void *data; sptr kind; } cache;
+        struct { sptr id, address; } event;
         CdModelArgs model;
     } user;
     s32 lsn;
-    union { CdCompletion callback; s32 address; } completion;
+    union { CdCompletion callback; sptr address; } completion;
     s32 id;
     s32 file_type;
     s32 stored_size;
@@ -203,16 +203,16 @@ typedef struct SysVt {
     s32 w48, w4C, w50;
     union {
         void (*dvd)(void);
-        s32 (*pc)(const char *, s32 *);
+        void *(*pc)(const char *, s32 *);
     } loadFile;
     union {
         void *(*dvd)(void);
-        int (*pc)(int);
+        char *(*pc)(int);
     } fileName;
     int fd5C;
     union {
         void (*dvd)(void);
-        void (*pc)(int);
+        void (*pc)(const char *);
     } setFileTable;
     void (*resetQueue)(void);
     void (*f68)(void);

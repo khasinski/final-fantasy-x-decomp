@@ -26,15 +26,15 @@ typedef struct Global3008 {
 extern Global3008 *D_01B0BD58;
 extern u8 D_01B0BC30[];
 
-extern void func_01B07368(void);
+extern void effect_task_free(void);
 extern void func_01B02FF0(float *);
 extern void func_01B08C70(void *, float (*)[4], float *);
 extern AnimatedParticleSlot *func_01B0B288(void);
-extern ShapeAnimation **func_01B07BD8(void *, s32);
-extern void func_01B08A10(ShapePlayer *, ShapeAnimation *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void func_01B08BF0(void *, void *, float *);
-extern P8Task *func_01B072E8(P8TaskFn);
-extern void func_01B074B0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void ovl_09209_01b03008(P8Task *task)
 {
@@ -49,7 +49,7 @@ void ovl_09209_01b03008(P8Task *task)
         if (g->sub6040.w228 >= 2) {
             g->sub6040.w228 -= 2;
         } else {
-            func_01B07368();
+            effect_task_free();
             return;
         }
     }
@@ -66,7 +66,7 @@ void ovl_09209_01b03008(P8Task *task)
         g->w62A0--;
         p = func_01B0B288();
         if (p != 0) {
-            func_01B08A10(&p->animation, *func_01B07BD8(D_01B0BC30, 1));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BC30, 1));
             COPY_VEC(p->pos, pos);
             p->pos[0] += op_random(1.0f);
             p->pos[1] += op_random(1.0f);
@@ -93,7 +93,7 @@ void ovl_09209_01b031f8(void)
     Sub6040 *s0 = &g->sub6040;
     ShapeAnimation *tex;
 
-    tex = *func_01B07BD8(D_01B0BC30, 2);
+    tex = *particle_mgr_get_shape_anim(D_01B0BC30, 2);
     func_01B02FF0(pos);
     func_01B08BF0(s0, tex, pos);
     s0->b213 = 64;
@@ -105,5 +105,5 @@ void ovl_09209_01b031f8(void)
     g->w629C = 500;
     g->w62A0 = 544;
     s0->f220 = 0.15f;
-    func_01B074B0(func_01B072E8(ovl_09209_01b03008));
+    effect_task_enqueue(effect_task_alloc(ovl_09209_01b03008));
 }

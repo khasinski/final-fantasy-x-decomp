@@ -5,7 +5,7 @@ extern int D_01B09DB0[64];
 extern Slot80 D_01B09EB0[64];
 extern HeapMgr D_01B0BEB0;
 
-void func_01B00A78(int a)
+void opus_ovl_part_reset_all(int a)
 {
     int i;
     int j;
@@ -23,7 +23,7 @@ void func_01B00A78(int a)
     }
 }
 
-int func_01B00B38(V6HeapOwner *o)
+int opus_ovl_part_free(V6HeapOwner *o)
 {
     Slot80 *s;
 

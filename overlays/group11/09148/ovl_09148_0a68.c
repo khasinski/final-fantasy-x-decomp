@@ -5,7 +5,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_3f48[];
+extern u8 effect_apply_damage_all[];
 extern u8 g_ovl_dat_0590[];
 extern int g_ovl_tbl[];
 extern void *g_ovl_ptr_4920;
@@ -14,16 +14,16 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 extern P8Fade g_ovl_fade[];
 
-extern void fn_ovl_38d0(void *, void *, void *, int);
-extern int fn_ovl_1500(int);
-extern void fn_ovl_39a8(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_1088(int, void *, int);
-extern float fn_ovl_14d8(int);
-extern void fn_ovl_3130(void *, void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern int effect_target_get_model_id(int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_ground_y(int);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_44d8(P8Fade *, int, int, float, float);
-extern void fn_ovl_2eb8(int);
-extern P8Task *fn_ovl_3648(P8TaskFn);
-extern void fn_ovl_3810(P8Task *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0a10(P8Task *);
 
 int ovl_09148_0a68(void)
@@ -40,8 +40,8 @@ int ovl_09148_0a68(void)
     g_ovl_ptr_4924 = p + 0x40000;
     g_ovl_ptr_4920 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_38d0(mgr, g_ovl_dat_0040, g_ovl_ptr_4920, 0x40000);
-    id = fn_ovl_1500(0);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4920, 0x40000);
+    id = effect_target_get_model_id(0);
     for (tbl = g_ovl_tbl; *tbl != -1; tbl++) {
         if (*tbl == id) {
             mode = 5;
@@ -49,21 +49,21 @@ int ovl_09148_0a68(void)
         }
     }
     ctx = g_ovl_ctx;
-    fn_ovl_39a8(mgr, ctx, 0, 0, 0.4f, 30, g_ovl_dat_3f48);
-    fn_ovl_1088(0, &ctx->trans.v.x, mode);
+    particle_mgr_start(mgr, ctx, 0, 0, 0.4f, 30, effect_apply_damage_all);
+    effect_target_get_pos(0, &ctx->trans.v.x, mode);
     if (id == 4215 || id == 4440 || id == 4441 || id == 4442) {
-        ctx->trans.v.y = fn_ovl_14d8(-1);
+        ctx->trans.v.y = effect_target_get_ground_y(-1);
     }
     ctx->trans.v.y -= 0.5f;
     q = p + 0x140000;
-    fn_ovl_3130(q, g_ovl_res, g_ovl_dat_0590);
+    effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0590);
     ctx->attachment = q;
     fade = g_ovl_fade;
     fn_ovl_44d8(&fade[0], 8, 0, 1.0f, 0.33f);
     fade[0].end[0] = 0.45f;
     fn_ovl_44d8(&fade[1], 16, 69, 0.33f, 1.0f);
     fade[1].start[0] = 0.45f;
-    fn_ovl_2eb8(1);
-    fn_ovl_3810(fn_ovl_3648(fn_ovl_0a10));
+    effect_set_map_color_mod(1);
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0a10));
     return 0;
 }

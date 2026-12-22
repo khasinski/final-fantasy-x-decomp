@@ -30,7 +30,7 @@ typedef struct V2Blk40 { u64 d[8]; } V2Blk40; /* 64-byte block copied into a pac
 /* argument of yiTexSwap_copyClut (DEBT(NAME): guess from use) */
 typedef struct V2Cmd {
     u8 pad00[0x10];
-    int addr;   /* 0x10 */
+    sptr addr;  /* 0x10 */
     u8 pad14[2];
     u16 h16;
     u16 kind;   /* 0x18: 0x10 or 0x100 */
@@ -163,7 +163,7 @@ void rcefObjDelete(void *p);
 /* ======== 0x1A2400: GS draw block (DEBT(NAME): guesses) ======== */
 typedef struct V2GsSub {
     int w00;
-    int p04;       /* buffer address (g_SgPacketPtr) */
+    sptr p04;      /* buffer address (g_SgPacketPtr) */
     u8 b08;
     u8 pad09[0xF];
     u8 c18[4];     /* rgba */

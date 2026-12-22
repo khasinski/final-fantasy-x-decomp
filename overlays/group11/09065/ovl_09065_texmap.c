@@ -1,4 +1,4 @@
-/* TU rank 22 (docs/overlay-tus.tsv): func_01B026A8, 1132 B, byte-identical in 129 containers
+/* TU rank 22 (docs/overlay-tus.tsv): opus_cmd_map_tex, 1132 B, byte-identical in 129 containers
  * (file09065..file09756; placements in units.json).
  * Matching facts: yiRectToOMD must be declared as returning int (v0 liveness steers the
  * register of the tw/64 compare); args t0/t1 of yiRectToOMD_maketex are GS BITBLTBUF/SCISSOR-style
@@ -64,7 +64,7 @@ void op_gs_loadImage(s16 *v, void *src);
 void op_gs_store(s16 *values, void *destination);
 void *opus_local_get(P2TexObj_09065_texmap *th, P2Param_09065_texmap *sub);
 
-s16 *func_01B026A8(P2TexObj_09065_texmap *th, s16 *pc)
+s16 *opus_cmd_map_tex(P2TexObj_09065_texmap *th, s16 *pc)
 {
     P2Param_09065_texmap *prm;
     s16 *src;

@@ -5,8 +5,8 @@ extern int D_01B06D30;
 extern int D_01B06D34;
 extern void D_01B01440(P8Task *);
 
-P8Task *func_01B042B8(P8TaskFn);
-void func_01B04480(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 
 P8Task *func_01B01320(ImpactParticle *a0, int a1)
 {
@@ -20,7 +20,7 @@ P8Task *func_01B01320(ImpactParticle *a0, int a1)
     D_01B06D2C = 0;
     D_01B06D30 = a1;
     D_01B06D34 = 0;
-    s0 = func_01B042B8(D_01B01440);
-    func_01B04480(s0);
+    s0 = effect_task_alloc(D_01B01440);
+    effect_task_enqueue(s0);
     return s0;
 }

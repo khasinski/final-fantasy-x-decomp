@@ -1,6 +1,8 @@
 #ifndef FFX_TYPES_CHR_H
 #define FFX_TYPES_CHR_H
 
+#include "ffx/disc_ptr.h"
+
 /* ======== types from the 0x100000-0x127880 chr/entity accessors (w0) ======== */
 
 /* Accessor-only object layouts, one per source chunk. Only the members touched by
@@ -84,9 +86,10 @@ typedef struct {
     u16 h02;
     u16 h04;
     s16 h06;
-    const u16 *records;
+    u32 records; /* u16[] */
 } ChrNormEntry;
 
+/* Header of a model file. Its u32 address words are relocated in place, read them with DISC_PTR. */
 struct ChrHdr {
     u8 pad00[0x4];
     u16 h04;
@@ -94,12 +97,12 @@ struct ChrHdr {
     u16 h08;
     u16 h0A;
     u8 pad0C[0x4];
-    s32 w10;
-    ChrNormEntry *p14;
-    s32 w18;
-    ChrBoneInit *boneInit;
+    u32 w10;      /* ChrSlotData[h06] */
+    u32 p14;      /* ChrNormEntry[h08], positions */
+    u32 w18;      /* addresses of the materials */
+    u32 boneInit; /* ChrBoneInit[h0A] */
     u8 pad20[4];
-    ChrNormEntry *p24;
+    u32 p24;      /* ChrNormEntry[h08], normals */
     u8 pad28[4];
     u16 h2C;
 };
@@ -144,7 +147,7 @@ typedef struct ChrTextureImage {
 
 typedef struct ChrPaletteSource {
     s32 count;
-    u8 *data;
+    u32 data; /* u8[] */
 } ChrPaletteSource;
 
 typedef struct ChrTextureLink {
@@ -165,9 +168,9 @@ typedef struct TexAnimHeader {
     s32 dataOffset;
 } TexAnimHeader;
 
-/* Texture resource after Ch_TexDataMapping relocates its internal pointers. */
+/* Texture file. Ch_TexDataMapping relocates its u32 address words in place, read them with the macros below. */
 typedef struct ChrParamSub {
-    s32 mappedBase;
+    u32 mappedBase; /* the address the file is relocated for */
     u16 linkCount;
     u16 pad06;
     u16 paletteCount;
@@ -176,11 +179,15 @@ typedef struct ChrParamSub {
     u16 pad0E;
     u16 version;
     u16 pad12;
-    ChrTextureLink *links;
-    ChrPaletteSource *palettes;
-    ChrTextureImage *images;
-    union { s32 offset; TexAnimHeader *header; } animation; /* From version 0x1126. */
+    u32 links;     /* ChrTextureLink[linkCount] */
+    u32 palettes;  /* ChrPaletteSource[paletteCount] */
+    u32 images;    /* ChrTextureImage[imageCount] */
+    u32 animation; /* TexAnimHeader, from version 0x1126. */
 } ChrParamSub;
+
+#define CHR_TEX_LINKS(s) DISC_GET(ChrTextureLink, (s)->links)
+#define CHR_TEX_PALETTES(s) DISC_GET(ChrPaletteSource, (s)->palettes)
+#define CHR_TEX_IMAGES(s) DISC_GET(ChrTextureImage, (s)->images)
 
 typedef struct ChrBoneRemap {
     u16 h00, count;
@@ -255,7 +262,7 @@ struct ChrParam {
     MotionTblOld2 *p10C;
     s16 h110;
     u8 pad112[2];
-    ChrBoneRemap **p114;
+    u32 *p114; /* addresses of ChrBoneRemap */
     u8 pad118[4];
     void *work11C;
     u8 *effectSource;
@@ -320,7 +327,7 @@ struct ChrSlot {
     float matrix50[4][4];
     u8 u90[0x30];
     float pos[4];
-    s32 wD0, wD4;
+    void *wD0, *wD4; /* replacement matrices */
     u8 padD8[0x10];
     float fE8;
     u8 padEC[4];
@@ -331,18 +338,21 @@ struct ChrSlot {
     u8 pad138[8];
 };
 
+/* A motion group file holds ChrVmRes objects with their ChrVmHdr and ChrVmRec arrays.
+ * The u32 address words are relocated in place, read them with DISC_PTR. */
+
 /* Animation command stream and the interpreter state at Chr +0x718. */
 typedef struct ChrVmRec { /* 16 bytes */
     u8 pad00[8];
-    s16 *tab;
-    void *arg;
+    u32 tab; /* s16[] */
+    u32 arg;
 } ChrVmRec;
 
 typedef struct ChrVmHdr {
     u16 h0;
     u8 pad02[6];
-    s16 *ofs;
-    s8 *base;
+    u32 ofs;  /* s16[] */
+    u32 base; /* s8[] */
 } ChrVmHdr;
 
 typedef struct ChrVmRes {
@@ -350,9 +360,9 @@ typedef struct ChrVmRes {
     u16 h4;
     u16 h6;
     s16 h8;
-    u16 hA;
-    ChrVmHdr *entries;
-    ChrVmRec *recs;
+    s16 hA;
+    u32 entries; /* ChrVmHdr[h8] */
+    u32 recs;    /* ChrVmRec[hA] */
 } ChrVmRes;
 
 typedef struct ChrVm {
@@ -394,7 +404,7 @@ struct Chr {
     u16 h00;
     s8 active;
     u8 pad03[0x1];
-    s32 w04;
+    char *w04; /* model name */
     Chr *drawNext;
     u8 pad0C[0x4];
     ChrVector position;
@@ -533,7 +543,7 @@ struct Chr {
     s32 w7E8;
     s32 w7EC;
     s32 w7F0;
-    s32 w7F4;
+    sptr w7F4; /* address of the current motion group */
     s8 b7F8;
     s8 b7F9, b7FA;
     u8 pad7FB;
@@ -583,7 +593,7 @@ typedef struct ChrModelPart {
     u8 b3;
     u16 count; /* strip blocks or individual vertices */
     u16 h6;
-    u8 *data;
+    u32 data; /* address of the strip blocks or vertices */
 } ChrModelPart;
 
 typedef struct ChrSlotData {
@@ -592,7 +602,7 @@ typedef struct ChrSlotData {
     u16 vertexCount;
     u16 partCount;
     u8 pad08[8];
-    ChrModelPart *parts;
+    u32 parts; /* ChrModelPart[partCount] */
     u8 pad14[2];
     u16 h16;
     u16 h18;
@@ -613,17 +623,14 @@ typedef struct { s32 w0, w4, w8; } Triple; /* DEBT(NAME) */
 
 typedef struct { u16 key; s16 val; float offset[3]; } ParamEntry;
 
-/* Archive entries start at +0x10. Their payload depends on the slot. */
+/* Archive entries start at +0x10. address is relocated in place, what it points to depends on the slot. */
 typedef struct ParamTblEntry {
-    union {
-        s32 address;
-        void *data;
-    } payload;
+    u32 address;
     u32 count;
 } ParamTblEntry;
 
 struct ParamTbl {
-    s32 base;
+    u32 base;
     u32 count;
     u8 pad08[8];
     ParamTblEntry entries[0];

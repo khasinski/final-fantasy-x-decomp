@@ -10,7 +10,7 @@ extern s32 D_01B0A198;
 extern s32 D_01B0A19C;
 extern ShapeDrawParams D_01B002F0;
 
-void func_01B02600(Mtx44 m1, Mtx44 m2);
+void effect_copy_screen_camera_mtx(Mtx44 m1, Mtx44 m2);
 void *op_shape_draw(void *p, ShapeDrawParams *ctx);
 
 static inline void add_rot(float *r, float d)
@@ -41,7 +41,7 @@ void func_01B04D08(void)
     }
 
     p = D_01B0A190;
-    func_01B02600(mtx1, mtx2);
+    effect_copy_screen_camera_mtx(mtx1, mtx2);
     ctx = &D_01B002F0;
     ctx->matrix = mtx3;
     sceVu0UnitMatrix(mtx0);

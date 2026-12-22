@@ -28,7 +28,7 @@ extern u8 g_ovl_dat_0508[];
 extern u8 g_ovl_dat_0520[];
 extern const P8MotCmd g_ovl_dat_0538[];
 extern OvlCount_09343_0988 g_ovl_dat_0590;
-extern u8 g_ovl_dat_4040[];
+extern u8 particle_apply_damage[];
 extern P8Motion g_ovl_5308;
 extern P8PObj g_ovl_5330[];
 extern BlurTrack g_ovl_5cb0[];
@@ -40,18 +40,18 @@ extern void *g_ovl_ptr_6070;
 extern void *g_ovl_ptr_6074;
 
 extern void fn_ovl_0d20(P8Task *);
-extern int fn_ovl_0f10(int);
-extern float fn_ovl_1038(int);
-extern void fn_ovl_1160(int, void *, int);
-extern void fn_ovl_2b48(int, P8Motion *, const P8MotCmd *);
-extern void fn_ovl_2f90(int);
-extern void fn_ovl_3208(void *, void *, void *);
-extern P8Task *fn_ovl_3720(P8TaskFn);
-extern void fn_ovl_38e8(P8Task *);
-extern void fn_ovl_39a8(void *, void *, void *, int);
-extern int fn_ovl_3a80(void *, void *, float, int, int, int, void *);
-extern void fn_ovl_47b0(void *, void *, void *);
-extern float fn_ovl_4958(void *, void *);
+extern int effect_target_get_chr_id(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern void effect_set_map_color_mod(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern float vec3_distance(void *, void *);
 extern void fn_ovl_4e08(BlurTrack *, int);
 extern void fn_ovl_4f58(void *, float, float, int, int);
 extern void fn_ovl_5190(P8SoundFollower *, void *, void *, int);
@@ -72,14 +72,14 @@ int ovl_09343_0988(void)
     g_ovl_ptr_6074 = p + 0x40000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_39a8(mgr, g_ovl_dat_0040, g_ovl_ptr_6070, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6070, 0x40000);
 
     ctx = &g_ovl_5f40;
-    fn_ovl_3a80(mgr, ctx, 0.75f, 1, 27, 0, 0);
-    fn_ovl_1160(-1, ctx->trans.f, 3);
-    ctx->rot.v.y = fn_ovl_1038(-1);
+    particle_mgr_start(mgr, ctx, 0.75f, 1, 27, 0, 0);
+    effect_target_get_pos(-1, ctx->trans.f, 3);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] -= 8.0f;
-    fn_ovl_3208(p + 0x140000, g_ovl_res, g_ovl_dat_0508);
+    effect_sound_seq_init(p + 0x140000, g_ovl_res, g_ovl_dat_0508);
     ctx->attachment = p + 0x140000;
 
     MMI_COPY_VEC_A3(pos0, ctx->trans.f);
@@ -87,14 +87,14 @@ int ovl_09343_0988(void)
 
     ctx = g_ovl_5330;
     for (i = 0; i < g_ovl_dat_0590.count; i++, ctx++) {
-        fn_ovl_1160(i, pos1, 0);
+        effect_target_get_pos(i, pos1, 0);
         pos1[1] = 0.0f;
-        fn_ovl_47b0(vec, pos1, pos0);
-        fn_ovl_3a80(mgr, ctx, 0.2f, 0, (int)(fn_ovl_4958(pos0, pos1) * 0.8f), 0, g_ovl_dat_4040);
-        fn_ovl_1160(i, ctx->trans.f, 1);
+        vec3_dir_to_pitch_yaw(vec, pos1, pos0);
+        particle_mgr_start(mgr, ctx, 0.2f, 0, (int)(vec3_distance(pos0, pos1) * 0.8f), 0, particle_apply_damage);
+        effect_target_get_pos(i, ctx->trans.f, 1);
         ctx->rot.v.y = vec[1];
-        ctx->param.chr = fn_ovl_0f10(i);
-        fn_ovl_3208(p + ((i << 6) + 0x140040), g_ovl_res, g_ovl_dat_0520);
+        ctx->param.chr = effect_target_get_chr_id(i);
+        effect_sound_seq_init(p + ((i << 6) + 0x140040), g_ovl_res, g_ovl_dat_0520);
         ctx->attachment = p + ((i << 6) + 0x140040);
     }
 
@@ -107,7 +107,7 @@ int ovl_09343_0988(void)
     l->f00 = 0.65f;
     l->f04 = 0.65f;
 
-    fn_ovl_2f90(1);
+    effect_set_map_color_mod(1);
 
     f = g_ovl_5cb0;
     f->end = 80;
@@ -124,7 +124,7 @@ int ovl_09343_0988(void)
 
     fn_ovl_5190(&g_ovl_5d70, g_ovl_res, g_ovl_dat_04f0, 1);
     g_ovl_5d70.target = -1;
-    fn_ovl_2b48(-1, &g_ovl_5308, g_ovl_dat_0538);
-    fn_ovl_38e8(fn_ovl_3720(fn_ovl_0d20));
+    effect_motion_seq_init(-1, &g_ovl_5308, g_ovl_dat_0538);
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0d20));
     return 0;
 }

@@ -91,7 +91,7 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
-    register u32 idx __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): idx in $9 holds the animation channel selector used to index the destination offsets. */
+    register uptr idx __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): idx in $9 holds the animation channel selector used to index the destination offsets. */
     register s16 *tbl __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): tbl in $10 holds the animation channel-to-offset table base. */
     register s32 arg __asm__("$11") = p->arg; /* DEBT(REG): arg in $11 holds the animation command scalar passed to the random vector calculation. */
     s64 r;
@@ -108,7 +108,7 @@ static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork
         s32 off;
         OppCmd16 *p6 = p;
         OppCmd16 *ret;
-        idx += (u32)tbl;
+        idx += (uptr)tbl;
         off = *(s16 *)idx;
         ret = p6 + 1;
         dst = (u16 *)((u8 *)w + off);
@@ -262,7 +262,7 @@ u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     register OppCmdFrameRange *t0 __asm__("$8") = p; /* DEBT(REG): t0 in $8 holds the original command pointer retained for reading operands and returning the next command. */
     register int cnt __asm__("$6"); /* DEBT(REG): cnt in $6 holds the range used to choose the random index offset. */
     register int base __asm__("$9"); /* DEBT(REG): base in $9 holds the first allowed index from the command. */
-    int r2;
+    sptr r2;
     u32 r3;
     ShapeAnimation *animation;
 
@@ -274,7 +274,7 @@ u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
         r2 = (u16)animation->frameCount;
         r2 -= base;
         r2 <<= 16;
-        cnt = r2 >> 16;
+        cnt = (s32)r2 >> 16;
     }
     if (cnt != 0) {
         register s32 res __asm__("$10"); /* DEBT(REG): res in $10 holds the randomized integer index offset returned by the VU. */
@@ -303,7 +303,7 @@ u8 *opp_anmm_seq(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     r2 = 1;
     r3 = base + cnt;
     w->control.state.frameDelay = r2;
-    r2 = (int)(t0 + 1);
+    r2 = (sptr)(t0 + 1);
     __asm__("" :  : "r"(r2)); /* DEBT(ORDER): Keep w, r2 live here before the store to w->control.state.frame. */
     w->control.state.frame = r3;
     return (u8 *)r2;

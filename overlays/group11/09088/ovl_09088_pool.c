@@ -4,11 +4,11 @@ extern PoolNode D_01B049F8[1023];
 extern u16 D_01B079EC;
 extern u16 D_01B079EE;
 
-PoolNode *func_01B029D0(void);
-void func_01B02A60(PoolNode *node);
-PoolNode *func_01B02A78(ParticleList *list, void *val);
+PoolNode *effect_list_node_alloc_fixed_start(void);
+void effect_list_node_free(PoolNode *node);
+PoolNode *effect_list_find(ParticleList *list, void *val);
 
-void func_01B025D0(void)
+void effect_list_pool_init(void)
 {
     int i;
     PoolNode *p = D_01B049F8;
@@ -20,12 +20,12 @@ void func_01B025D0(void)
     D_01B079EC = 1023;
 }
 
-int func_01B02618(void)
+int effect_list_pool_free_count(void)
 {
     return D_01B079EC;
 }
 
-void func_01B02628(ParticleList *list)
+void effect_list_init(ParticleList *list)
 {
     list->links.val = 0;
     list->links.next = 0;
@@ -33,9 +33,9 @@ void func_01B02628(ParticleList *list)
     list->count = 0;
 }
 
-int func_01B02640(ParticleList *list, void *val)
+int effect_list_push_front(ParticleList *list, void *val)
 {
-    PoolNode *node = func_01B029D0();
+    PoolNode *node = effect_list_node_alloc_fixed_start();
 
     if (node == 0) {
         return 0;
@@ -56,9 +56,9 @@ int func_01B02640(ParticleList *list, void *val)
     return 1;
 }
 
-int func_01B026C0(ParticleList *list, void *val)
+int effect_list_push_back(ParticleList *list, void *val)
 {
-    PoolNode *node = func_01B029D0();
+    PoolNode *node = effect_list_node_alloc_fixed_start();
 
     if (node == 0) {
         return 0;
@@ -79,7 +79,7 @@ int func_01B026C0(ParticleList *list, void *val)
     return 1;
 }
 
-int func_01B02740(ParticleList *list)
+int effect_list_pop_front(ParticleList *list)
 {
     PoolNode *node = list->links.prev;
 
@@ -95,12 +95,12 @@ int func_01B02740(ParticleList *list)
     if (list->links.val == node) {
         list->links.val = node->next;
     }
-    func_01B02A60(node);
+    effect_list_node_free(node);
     list->count--;
     return 1;
 }
 
-int func_01B027B0(ParticleList *list)
+int effect_list_pop_back(ParticleList *list)
 {
     PoolNode *node = list->links.next;
 
@@ -116,35 +116,35 @@ int func_01B027B0(ParticleList *list)
     if (list->links.val == node) {
         list->links.val = node->next;
     }
-    func_01B02A60(node);
+    effect_list_node_free(node);
     list->count--;
     return 1;
 }
 
-int func_01B02820(ParticleList *list, void *val)
+int effect_list_remove(ParticleList *list, void *val)
 {
-    PoolNode *node = func_01B02A78(list, val);
+    PoolNode *node = effect_list_find(list, val);
 
     if (node == 0) {
         return 0;
     }
     if (node == list->links.prev) {
-        return func_01B02740(list);
+        return effect_list_pop_front(list);
     }
     if (node == list->links.next) {
-        return func_01B027B0(list);
+        return effect_list_pop_back(list);
     }
     if (list->links.val == node) {
         list->links.val = node->next;
     }
     node->prev->next = node->next;
     node->next->prev = node->prev;
-    func_01B02A60(node);
+    effect_list_node_free(node);
     list->count--;
     return 1;
 }
 
-void func_01B028C0(ParticleList *list)
+void effect_list_clear(ParticleList *list)
 {
     PoolNode *node = list->links.prev;
     PoolNode *next;
@@ -153,26 +153,26 @@ void func_01B028C0(ParticleList *list)
         return;
     }
     for (next = node->next; next != 0; node = next, next = next->next) {
-        func_01B02A60(node);
+        effect_list_node_free(node);
     }
-    func_01B02628(list);
+    effect_list_init(list);
 }
 
-void func_01B02930(ParticleList *list)
+void effect_list_iter_prev(ParticleList *list)
 {
     if (list->links.val != 0) {
         list->links.val = list->links.val->prev;
     }
 }
 
-void func_01B02950(ParticleList *list)
+void effect_list_iter_next(ParticleList *list)
 {
     if (list->links.val != 0) {
         list->links.val = list->links.val->next;
     }
 }
 
-void *func_01B02970(ParticleList *list)
+void *effect_list_front(ParticleList *list)
 {
     PoolNode *node = list->links.prev;
 
@@ -182,7 +182,7 @@ void *func_01B02970(ParticleList *list)
     return node->val;
 }
 
-void *func_01B02990(ParticleList *list)
+void *effect_list_back(ParticleList *list)
 {
     if (list->links.next == 0) {
         return 0;
@@ -190,7 +190,7 @@ void *func_01B02990(ParticleList *list)
     return list->links.next->val;
 }
 
-void *func_01B029B0(ParticleList *list)
+void *effect_list_iter_get(ParticleList *list)
 {
     if (list->links.val == 0) {
         return 0;
@@ -198,7 +198,7 @@ void *func_01B029B0(ParticleList *list)
     return list->links.val->val;
 }
 
-PoolNode *func_01B029D0(void)
+PoolNode *effect_list_node_alloc_fixed_start(void)
 {
     int idx;
     PoolNode *node;
@@ -214,13 +214,13 @@ PoolNode *func_01B029D0(void)
     return node;
 }
 
-void func_01B02A60(PoolNode *node)
+void effect_list_node_free(PoolNode *node)
 {
     node->val = 0;
     D_01B079EC++;
 }
 
-PoolNode *func_01B02A78(ParticleList *list, void *val)
+PoolNode *effect_list_find(ParticleList *list, void *val)
 {
     PoolNode *node = list->links.prev;
 

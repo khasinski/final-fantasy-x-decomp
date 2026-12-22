@@ -39,11 +39,22 @@ typedef unsigned int u_long128 __attribute__((mode(TI)));
 
 /* Single-instruction inline asm (see docs/ASM_POLICY.md for when asm is allowed at all).
  * sync == sync.l (encoding 0x0000000f); sync.p is the pipeline barrier (0x0000040f). */
+#if defined(_R5900) || defined(__R5900__)
 #define SYNC() __asm__ volatile("sync")
 #define SYNC_P() __asm__ volatile("sync.p")
 #define EI() __asm__ volatile("ei")
 #define DI() __asm__ volatile("di")
 #define BREAK() __asm__ volatile("break 0") /* assert-style trap (encoding 0x0000000d); gcc's own div-by-zero checks are `break 0,7` and need no macro */
 #define VU0_STORE_VF0(p) __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(p) : "memory") /* store the constant vector (0,0,0,1); a single cop2 store, no C form */
+#define SYNC_DMA() __asm__ volatile("sync.l; sync.p") /* wait for stores and the pipeline before starting a DMA */
+#else
+#define SYNC() __sync_synchronize()
+#define SYNC_P() __sync_synchronize()
+#define EI() ((void)0)
+#define DI() ((void)0)
+#define BREAK() __builtin_trap()
+#define VU0_STORE_VF0(p) __builtin_memcpy(p, ((const float[4]){ 0.0f, 0.0f, 0.0f, 1.0f }), 16)
+#define SYNC_DMA() __sync_synchronize()
+#endif
 
 #endif /* COMMON_H */

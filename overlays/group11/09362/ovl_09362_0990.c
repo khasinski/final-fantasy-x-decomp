@@ -20,14 +20,14 @@ extern P8PObj g_ovl_ctx[];
 extern void *g_ovl_ptr_50d0;
 extern void *g_ovl_ptr_50d4;
 
-extern void fn_ovl_0c40(int);
-extern void fn_ovl_37d8(void *, void *, void *, int);
-extern void fn_ovl_38b0(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0f90(int, void *, int);
+extern void effect_targets_init_field(int);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void effect_target_get_pos(int, void *, int);
 extern void fn_ovl_4c38(P8SoundFollower *, void *, void *, int);
-extern void fn_ovl_2978(int, P8Motion *, const P8MotCmd *);
-extern P8Task *fn_ovl_3550(P8TaskFn);
-extern void fn_ovl_3718(P8Task *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0b20(P8Task *);
 
 int ovl_09362_0990(void)
@@ -42,22 +42,22 @@ int ovl_09362_0990(void)
     g_ovl_ptr_50d4 = p + 0x40000;
     g_ovl_dat_05a0.w0 = 20;
     g_ovl_dat_05a0.w4 = 0;
-    fn_ovl_0c40(g_ovl_w4da0);
+    effect_targets_init_field(g_ovl_w4da0);
     res = g_ovl_res;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    fn_ovl_37d8(mgr, g_ovl_dat_0040, g_ovl_ptr_50d0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_50d0, 0x40000);
     ctx = g_ovl_ctx;
-    fn_ovl_38b0(mgr, ctx, 0, 152, 1.5f, 0, g_ovl_dat_0ba8);
-    fn_ovl_0f90(-1, &ctx->trans.v.x, 0);
+    particle_mgr_start(mgr, ctx, 0, 152, 1.5f, 0, g_ovl_dat_0ba8);
+    effect_target_get_pos(-1, &ctx->trans.v.x, 0);
     ctx++;
-    fn_ovl_38b0(mgr, ctx, 1, 0, 0.3f, 0, 0);
-    fn_ovl_0f90(-1, &ctx->trans.v.x, 1);
+    particle_mgr_start(mgr, ctx, 1, 0, 0.3f, 0, 0);
+    effect_target_get_pos(-1, &ctx->trans.v.x, 1);
     ctx->trans.v.y -= 5.0f;
     obj = &g_ovl_obj;
     fn_ovl_4c38(obj, res, g_ovl_dat_0540, 1);
     obj->target = -1;
-    fn_ovl_2978(-1, &g_ovl_dat_4da8, g_ovl_dat_0558);
-    fn_ovl_3718(fn_ovl_3550(fn_ovl_0b20));
+    effect_motion_seq_init(-1, &g_ovl_dat_4da8, g_ovl_dat_0558);
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0b20));
     return 0;
 }

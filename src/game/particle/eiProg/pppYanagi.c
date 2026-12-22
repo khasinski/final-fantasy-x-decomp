@@ -26,7 +26,7 @@ void prcPacketDataClose(ParticleGifPacket *packet) {
     packet->cursor->ul64[1] = 0;
     (++packet->cursor)->ul128 = 0x70000000;
     packet->cursor++;
-    diff = (s32)packet->cursor - (s32)packet->base;
+    diff = (sptr)packet->cursor - (sptr)packet->base;
     if (packet->capacityBytes < diff) {
         func_002EF240(g_PrcAssertFailedFmt, g_PrcAssertPacketSizeInRange, g_PrcSrcFileName, 0x34);
     }
@@ -76,34 +76,12 @@ void ScreenProjection(struct W3Whole *arg0) {
 int prcClipVertex(char *m, char *v, int n) {
     int f;
 
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    vu0_clip_begin(m);
     f = 0x3F;
 loop:
-    __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                     "addi     %0, %0, 0x10\n"
-                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                     "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
-                     "vclipw.xyz $vf9, $vf9w\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "cfc2.ni  $3, $vi18\n"
-                     "and      %1, %1, $3"
-                     : "+r"(v), "+r"(f)
-                     :
-                     : "$3", "memory");
+    VU0_CLIP_NEXT(v, f);
     if (f != 0) {
-        __asm__ volatile("addi %0, %0, -1" : "+r"(n));
+        MIPS_ADDI(n, -1);
         if (n > 0) {
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -385,7 +363,7 @@ void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -411,7 +389,7 @@ void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -495,7 +473,7 @@ void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *
 
 void pppDrawShapeFieldStep(PtEmitter *e, PtOwner *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;
@@ -583,7 +561,7 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
     u8 interval;
 
     (void)pad;
-    shape = g_PppCurrentHeapMgr->res[key->model].shape;
+    shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[key->model].shape);
     f0 = 0.0f;
     work->phase.z = f0;
     work->phase.y = f0;
@@ -627,8 +605,8 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
         for (i = 0; i < shape->vc; i++) {
             /* DEBT(CAST): EE GCC needs the byte offset first in both vertex address additions. */
             u32 offset = i * sizeof(*src);
-            s = (T6_LtPt *)(offset + (u32)src);
-            d = (T6_LtPt *)(offset + (u32)work->vertices);
+            s = (T6_LtPt *)(offset + (uptr)src);
+            d = (T6_LtPt *)(offset + (uptr)work->vertices);
             d->x = s->x;
             d->y = s->y;
             d->z = s->z;
@@ -683,7 +661,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (w->key == 0) {
         if (pppDrawMdlSeaDrawSetup(k, w) == 0) {
             return;
@@ -739,7 +717,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl2 = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl2 = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     draw.flags = 4;
     if (k->flag10 != 0) {
         draw.flags |= 0x10;
@@ -836,7 +814,7 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     if (id == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[id].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[id].shape);
     if (mdl == 0) {
         return;
     }
@@ -942,7 +920,7 @@ void pppDrawMdlInfDes(ScriptWork *base, T6_PrEnt *ctx)
 
     if (w->vertices != 0) {
         src = w->vertices;
-        shape = g_PppCurrentHeapMgr->res[w->key->model].shape;
+        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[w->key->model].shape);
         dst = omdVertices(shape);
         for (i = 0; i < shape->vc; i++) {
             dst[i].x = src[i].x;
@@ -964,16 +942,6 @@ void pppDrawMdlInfDes(ScriptWork *base, T6_PrEnt *ctx)
     }
     g_pppDrawMdlInfActive = 0;
 }
-
-/* Tier 1.5: tmp->x = length of src.xyz.
- * DEBT(REG): the block names $2 as clobbered scratch (the original inline helper evidently did); without it the
- * surrounding integer allocation differs. */
-#define YANAGI_VEC_LENGTH(tmp, src) \
-    __asm__ volatile( \
-        "lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\t" \
-        "vaddx.y $vf9, $vf9, $vf9x\n\tvaddy.z $vf9, $vf9, $vf9y\n\tvsqrt Q, $vf9z\n\tvwaitq\n\t" \
-        "vaddq.x $vf10, $vf0, Q\n\tsqc2 $vf10, 0(%0)" \
-        : : "r"(tmp), "r"(src) : "$2", "memory")
 
 extern void op_rt_m_yxz(void *, void *, void *, void *);
 
@@ -1015,7 +983,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (mdl == 0) {
         return;
     }
@@ -1149,12 +1117,12 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
     rot[2] = w->rotation.z * 651.89862060546875f;
     rot[3] = 0.0f;
     VU0_STORE_UNIT_W(trans);
-    YANAGI_VEC_LENGTH(tmp, base->m10);
+    VU0_LENGTH_XYZ_TO_V0(tmp, base->m10);
     len = tmp[0];
     scale[0] = len;
-    YANAGI_VEC_LENGTH(tmp, &base->m10[1]);
+    VU0_LENGTH_XYZ_TO_V0(tmp, &base->m10[1]);
     scale[1] = len;
-    YANAGI_VEC_LENGTH(tmp, &base->m10[2]);
+    VU0_LENGTH_XYZ_TO_V0(tmp, &base->m10[2]);
     scale[2] = len;
     scale[3] = 1.0f;
     stepx = w->width * len;
@@ -1214,7 +1182,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         for (ix = -nx; ix <= nx; ix++) {
             pos[2] = (float)i * stepz;
             pos[0] = (float)ix * stepx;
-            YANAGI_VEC_LENGTH(tmp, pos);
+            VU0_LENGTH_XYZ_TO_V0(tmp, pos);
             if (tmp[0] <= k->radius) {
                 if (i == 0 && ix == 0 && k->includeCenter == 0) {
                     continue;
@@ -1305,7 +1273,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     if (id == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[id].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[id].shape);
     if (mdl == 0) {
         return;
     }
@@ -1313,20 +1281,9 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     w->simulation = sim;
     {
         register void *r0 __asm__("$3") = base->m10; /* DEBT(REG): feed the first basis vector to VU0 through v1 */
-        __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                         "vmul.xyz $vf10, $vf10, $vf10\n"
-                         "vmove.xyz $vf9, $vf10\n"
-                         "vaddx.y  $vf9, $vf9, $vf9x\n"
-                         "vaddy.z  $vf9, $vf9, $vf9y\n"
-                         "vsqrt    Q, $vf9z\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf10, $vf0, Q\n"
-                         "sqc2     $vf10, 0(%1)"
-                         :
-                         : "r"(r0), "r"(v0)
-                         : "memory");
+        VU0_LENGTH_XYZ_TO(v0, r0);
     }
-    rcbgPSimCreateFromOMD(sim, (int)mdl, v0[0]);
+    rcbgPSimCreateFromOMD(sim, (sptr)mdl, v0[0]);
     n = key->anchorCount;
     if (n >= 5) {
         n = 4;
@@ -1356,7 +1313,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
             return 0;
         }
         for (j = 0; j < grp->n; j++) {
-            buf[j] = grp->idx[j];
+            buf[j] = DISC_PTR(u16, grp->idx)[j];
         }
         rcbgPSimAddNail(w->simulation, i, buf, grp->n);
         pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, buf);
@@ -1442,7 +1399,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     YanagiSimulationWork *w;
     OmdH *mdl;
     OpMdDrawReq *draw;
-    u32 packetAddress;
+    uptr packetAddress;
     T6_LtPt *points;
     void *normals;
 
@@ -1450,7 +1407,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (mdl == 0) {
         return;
     }
@@ -1501,7 +1458,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
         draw->viewMatrix = 0;
     }
     draw->specular = 0;
-    packetAddress = *(u32 *)&g_pppPacketPtr; /* DEBT(CAST): read the packet address as an EE word to retain the original load order */
+    packetAddress = *(uptr *)&g_pppPacketPtr; /* DEBT(CAST): read the packet address as an integer to retain the original load order */
     normals = base->normals;
     points = base->pts;
     draw->packet = (u8 *)packetAddress;
@@ -1559,14 +1516,7 @@ void pppDrawRainRespawnDrop(YanagiStreak *m, YanagiFieldKey *key, float *pos, in
     VU0_COPY_VEC_VF31(p2, p1);
     sceVu0Normalize(p2, p2);
     f = -(key->length + op_random(key->lengthVariation));
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     : "=&r"(v)
-                     : "f"(f), "r"(p2)
-                     : "memory");
+    vu0_scale_xyz_vf31(p2, f);
 }
 
 int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w)
@@ -1637,20 +1587,8 @@ void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     maxv[2] = center[2] + r;
     for (i = 0; i < k->count; i++, p++) {
         float *v1 = p->vel;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(p->pos), "r"(v1)
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(p->pos), "r"(p->ofs), "r"(tmp)
-                         : "memory");
+        VU0_KE_ADD_XYZW(p->pos, p->pos, v1);
+        VU0_KE_ADD_XYZW(tmp, p->pos, p->ofs);
         if (p->pos[0] < minv[0] && tmp[0] < minv[0]) {
             pppDrawRainRespawnDrop(p, k, center, 2);
         }
@@ -1712,13 +1650,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
         float *ofs;
         VU0_COPY_VEC_VF31(v0, p->pos);
         ofs = p->ofs;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(p->pos), "r"(ofs), "r"(v1)
-                         : "memory");
+        VU0_KE_ADD_XYZW(v1, p->pos, ofs);
         if (prcClipVertex((char *)&m1, (char *)v0, 2) == 0) {
             sceVu0ApplyMatrix(v0, &m2, v0);
             sceVu0DivVectorXYZ(v0, v0, v0[3]);
@@ -1737,12 +1669,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                 q++;
                 VU0_FTOI4_VF31(p4, v0);
                 p0 = iv0;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "vftoi0.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%1)"
-                                 :
-                                 : "r"(v0), "r"(p0)
-                                 : "memory");
+                vu0_ftoi0_vf31(p0, v0);
                 q->ui32[0] = iv4[0];
                 q->ui32[1] = iv4[1];
                 q->ui32[2] = iv0[2];
@@ -1753,15 +1680,8 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                 q->ui32[2] = (s32)col[2];
                 q->ui32[3] = 0;
                 q++;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "vftoi4.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%1)\n"
-                                 "lqc2     $vf31, 0(%0)\n"
-                                 "vftoi0.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%2)"
-                                 :
-                                 : "r"(v1), "r"(p4), "r"(p0)
-                                 : "memory");
+                VU0_FTOI4_VF31(p4, v1);
+                vu0_ftoi0_vf31(p0, v1);
                 q->ui32[0] = iv4[0];
                 q->ui32[1] = iv4[1];
                 q->ui32[2] = iv0[2];
@@ -1838,7 +1758,7 @@ void pppDrawMdlCameraTex(YanagiMotionKey *k, YanagiMotion *w) {
     u32 delay;
 
     if (k->model != 0xFFFF) {
-        shape = (k->model + g_PppCurrentHeapMgr->res)->shape;
+        shape = DISC_PTR(OmdH, (k->model + g_PppCurrentHeapMgr->res)->shape);
         if (shape == 0) {
             return;
         }
@@ -1883,34 +1803,6 @@ void pppDrawMdlCameraDes(void) {
 }
 
 
-#define MUL_COL_275500(dst_p, src_p, mng_p) \
-    __asm__ volatile("ld       $8, 0(%0)\n\t" \
-                     "ld       $9, 0(%1)\n\t" \
-                     "pextlh   $8, $0, $8\n\t" \
-                     "pextlh   $9, $0, $9\n\t" \
-                     "pmulth   $8, $8, $9\n\t" \
-                     "psrlw    $8, $8, 19\n\t" \
-                     "ppach    $8, $0, $8\n\t" \
-                     "ppacb    $8, $0, $8\n\t" \
-                     "sw       $8, 0(%2)" \
-                     : \
-                     : "r"(src_p), "r"(mng_p), "r"(dst_p) \
-                     : "$8", "$9", "memory")
-
-#define VU0_LEN_275500(src, tmp) \
-    __asm__ volatile("lqc2     $vf10, 0(%0)\n\t" \
-                     "vmul.xyz $vf10, $vf10, $vf10\n\t" \
-                     "vmove.xyz $vf9, $vf10\n\t" \
-                     "vaddx.y  $vf9, $vf9, $vf9x\n\t" \
-                     "vaddy.z  $vf9, $vf9, $vf9y\n\t" \
-                     "vsqrt    Q, $vf9z\n\t" \
-                     "vwaitq\n\t" \
-                     "vaddq.x  $vf10, $vf0, Q\n\t" \
-                     "sqc2     $vf10, 0(%1)" \
-                     : \
-                     : "r"(src), "r"(tmp) \
-                     : "memory")
-
 void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
 {
     register Vec4 *b20 __asm__("$3"); /* DEBT(REG): stage the second and third basis rows in v1 */
@@ -1933,7 +1825,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (mdl == 0) {
         return;
     }
@@ -1978,17 +1870,17 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     VU0_STORE_UNIT_W(trans);
     b10 = base->m10;
     tmp_p = tmp;
-    VU0_LEN_275500(b10, tmp_p);
+    VU0_LENGTH_XYZ_TO(tmp_p, b10);
     len = tmp[0];
     {
         b20 = &base->m10[1];
         scale[0] = len;
-        VU0_LEN_275500(b20, tmp_p);
+        VU0_LENGTH_XYZ_TO(tmp_p, b20);
     }
     scale[1] = len;
     {
         b20 = &base->m10[2];
-        VU0_LEN_275500(b20, tmp_p);
+        VU0_LENGTH_XYZ_TO(tmp_p, b20);
     }
     {
         float one = 1.0f;
@@ -1996,7 +1888,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         scale[3] = one;
     }
     sceVu0UnitMatrix(matA);
-    MUL_COL_275500(draw.color.channel, SLOT_WORK(s16, base, ctx, 0), ppvMng->scale);
+    MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(s16, base, ctx, 0), ppvMng->scale);
     if (draw.color.channel[3] == 0) {
         return;
     }
@@ -2218,7 +2110,7 @@ void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -2244,7 +2136,7 @@ void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -2328,7 +2220,7 @@ void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_
 
 void pppDrawShapeFieldCameraStep(PtEmitterB *e, PtOwnerB *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;

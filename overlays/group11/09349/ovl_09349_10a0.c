@@ -15,11 +15,11 @@ extern int g_ovl_69d8;
 extern u8 g_ovl_mgr[];
 extern void *g_ovl_ptr_7014;
 
-extern void fn_ovl_0b30(P8Task *);
-extern void fn_ovl_1b90(int, int, int, void *);
-extern int fn_ovl_3190(P8Motion *);
-extern void fn_ovl_39a0(void *, int, int);
-extern int fn_ovl_40f0(void *, void *);
+extern void effect_task_terminate_after_delay(P8Task *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_vibrate_stream_play(void *, int, int);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09349_10a0(P8Task *task)
 {
@@ -28,23 +28,23 @@ void ovl_09349_10a0(P8Task *task)
     if (g_ovl_69d4 > 0) {
         g_ovl_69d4--;
         if (g_ovl_69d4 == 0) {
-            fn_ovl_39a0(g_ovl_res, 0, 0);
+            effect_vibrate_stream_play(g_ovl_res, 0, 0);
         }
     }
     if (g_ovl_69d8 > 0) {
         g_ovl_69d8--;
         if (g_ovl_69d8 == 0) {
-            fn_ovl_39a0(g_ovl_res, 0, 1);
+            effect_vibrate_stream_play(g_ovl_res, 0, 1);
         }
     }
-    r = fn_ovl_3190(&g_ovl_6588);
-    if (fn_ovl_40f0(g_ovl_mgr, g_ovl_ptr_7014) == 1 && (g_ovl_694c & 0x8000) && r == 1) {
+    r = effect_motion_seq_update(&g_ovl_6588);
+    if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_7014) == 1 && (g_ovl_694c & 0x8000) && r == 1) {
         task->arg.value = 3;
-        task->top->fn = fn_ovl_0b30;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 
 void ovl_09349_1188(Ovl09349Obj_10a0 *obj)
 {
-    fn_ovl_1b90(-1, 92, 0, obj->sD0);
+    effect_target_get_bone_pos(-1, 92, 0, obj->sD0);
 }

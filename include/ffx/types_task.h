@@ -314,7 +314,7 @@ typedef struct W3Pool {
     int i104;
     float f108;
     int i10C;
-    u32 w110;
+    uptr w110;
     void *pktCur;  /* 0x114 */
     u8 pad118[8];  /* the object is 0x120 bytes (rcbgSceneInit) */
 } W3Pool;

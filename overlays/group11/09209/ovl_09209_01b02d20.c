@@ -12,11 +12,11 @@ extern Mgr2D20 *g_ptr_bd58;
 extern MdcHdr *g_val_bd5c;
 
 struct Chr;
-extern void func_01B066B8(s32 a0, s32 a1, s32 a2);
-extern struct Chr *func_01B04B70(s32 a0);
+extern void effect_target_set_texture_base(s32 a0, s32 a1, s32 a2);
+extern struct Chr *effect_target_get_handle(s32 a0);
 extern void Ch_TextureLoadClut(struct Chr *chr, int v);
 extern void *Sg_PacketGetPtr(void);
-extern void func_01B063F8(float *a0, float *a1);
+extern void effect_copy_screen_camera_mtx(float *a0, float *a1);
 extern void func_01B02FF0(float *out);
 
 static inline s32 lerp_i(s32 a, s32 b, s32 t, s32 max_t)
@@ -41,8 +41,8 @@ void ovl_09209_01b02d20(void)
         mgr->w62A8--;
     }
 
-    func_01B066B8(-1, 15360, 12000);
-    id = func_01B04B70(-1);
+    effect_target_set_texture_base(-1, 15360, 12000);
+    id = effect_target_get_handle(-1);
     Ch_TextureLoadImage(id, -1);
     Ch_TextureLoadClut(id, -1);
 
@@ -73,7 +73,7 @@ void ovl_09209_01b02d20(void)
     draw.baseLevel = lerp_i(128, 64, mgr->w62A8, 20);
     draw.lightLevel = lerp_i(0, 64, mgr->w62A8, 20);
 
-    func_01B063F8(mtxF0, mtx130);
+    effect_copy_screen_camera_mtx(mtxF0, mtx130);
     sceVu0CopyMatrix(mtx70, mgr->mtx980);
     sceVu0MulMatrix(mtxB0, mtx130, mtx70);
     sceVu0MulMatrix(mtxB0, mtxF0, mtxB0);
@@ -119,5 +119,5 @@ void ovl_09209_01b02d20(void)
     draw.lightPositions = mtx1B0;
     draw.localMatrix = mtx70;
     op1_mdc_draw(g_val_bd5c, mdcRequest(&draw), mtx70, mtx130, mtxF0);
-    func_01B066B8(-1, -1, -1);
+    effect_target_set_texture_base(-1, -1, -1);
 }

@@ -1,6 +1,6 @@
 #include "p3_overlay.h"
 
-void func_01B026F8(P3Edge *ed, float *pos)
+void opus_screen_edge_init(P3Edge *ed, float *pos)
 {
     P3EdgePart *p = ed->part;
     float x = pos[0] + 2048.0f;

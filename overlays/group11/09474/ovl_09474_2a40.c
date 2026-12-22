@@ -27,7 +27,7 @@ typedef struct {
 extern u8 D_01B0A2F8[];
 extern State9474 *D_01B0A480;
 extern void func_01B02928(void);
-extern s32 func_01B060D0(void *, void *, int, int, int, int, float);
+extern s32 particle_mgr_start(void *, void *, int, int, int, int, float);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -49,7 +49,7 @@ void func_01B02A40(void)
     int i;
 
     sub = &s->sub1;
-    func_01B060D0(pA2F8, sub, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(pA2F8, sub, 1, 0, 0, 0, 0.01f);
     copy_vec(sub->vD0, vCD0);
     {
         float f0 = sub->vD0[1];
@@ -61,7 +61,7 @@ void func_01B02A40(void)
 
     sub = &s->sub0;
     __asm__("" : "+r"(sub)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    func_01B060D0(pA2F8, sub, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(pA2F8, sub, 0, 0, 0, 0, 0.02f);
     copy_vec(sub->vD0, vCD0);
     {
         float f0 = sub->vD0[1];
@@ -72,7 +72,7 @@ void func_01B02A40(void)
     }
 
     sub = &((State9474 *)sub)->sub2;
-    func_01B060D0(pA2F8, sub, 7, 80, 0, 0, 0.005f);
+    particle_mgr_start(pA2F8, sub, 7, 80, 0, 0, 0.005f);
     copy_vec(sub->vD0, vCD0);
     {
         float f0 = sub->vD0[1];

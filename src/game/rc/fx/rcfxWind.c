@@ -12,22 +12,22 @@ void rcfxNailUpdate(RcfxForce *force, R2Obj1A44 *particles)
 {
     RcfxNail *nail = (RcfxNail *)force;
     s32 i;
-    u32 b18 = (u32)particles->positions;
+    uptr b18 = (uptr)particles->positions;
 
     for (i = 0; i < nail->count; i++) {
-        u32 src = (nail->indices[i] << 4) + b18;
-        u32 dst = (i * 16) + (u32)nail->local;
+        uptr src = (nail->indices[i] << 4) + b18;
+        uptr dst = (i * 16) + (uptr)nail->local;
         VU0_COPY_VEC_VF31(dst, src);
         if (nail->anchor != 0) {
             rcVec3fApplyMatrix(&nail->target[i], &nail->local[i], nail->anchor);
         } else {
-            u32 d2 = (i * 16) + (u32)nail->target;
-            u32 s2 = (i * 16) + (u32)nail->local;
+            uptr d2 = (i * 16) + (uptr)nail->target;
+            uptr s2 = (i * 16) + (uptr)nail->local;
             VU0_COPY_VEC_VF31(d2, s2);
         }
         {
-            u32 d3 = (i * 16) + (u32)nail->current;
-            u32 s3 = (i * 16) + (u32)nail->target;
+            uptr d3 = (i * 16) + (uptr)nail->current;
+            uptr s3 = (i * 16) + (uptr)nail->target;
             VU0_COPY_VEC_VF31(d3, s3);
         }
     }
@@ -39,13 +39,13 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
     RcfxNail *nail = (RcfxNail *)force;
     Vec4 tmp0;
     Vec4 tmp1;
-    u32 p28 = (u32)nail->target;
-    u32 p2C = (u32)nail->current;
-    u32 p24 = (u32)nail->local;
+    uptr p28 = (uptr)nail->target;
+    uptr p2C = (uptr)nail->current;
+    uptr p24 = (uptr)nail->local;
     void *p34 = nail->anchor;
     s32 cnt = nail->count;
-    u32 b24 = (u32)particles->force;
-    u32 b18 = (u32)particles->positions;
+    uptr b24 = (uptr)particles->force;
+    uptr b18 = (uptr)particles->positions;
     s32 i;
     u32 ti;
 
@@ -54,8 +54,8 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
             rcVec3fApplyMatrix((void *)(p28 + (i << 4)), (void *)(p24 + (i << 4)), nail->anchor);
         }
     } else if (cnt > 0) {
-        u32 src = p24;
-        u32 dst = p28;
+        uptr src = p24;
+        uptr dst = p28;
         i = cnt;
         do {
             VU0_COPY_VEC_VF31(dst, src);
@@ -86,9 +86,9 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
     if (cnt > 0) {
         do {
             s32 idx = nail->indices[i];
-            u32 v1 = (i * 16) + p28;
-            u32 v0 = (i * 16) + p2C;
-            u32 dst18;
+            uptr v1 = (i * 16) + p28;
+            uptr v0 = (i * 16) + p2C;
+            uptr dst18;
             Vec4 *dst24;
             float z;
 

@@ -17,17 +17,17 @@ extern EffectScript D_01B07AE8;
 extern P8Motion D_01B07B48;
 
 int func_01B07388(EffectScript *);
-extern int func_01B03608(P8Motion *);
-void func_01B041A8(void *a0);
-int func_01B04568(void *a0, void *a1);
-float func_01B01A40(int a0);
-void func_01B01B68(int a0, void *a1, int a2);
-u8 *func_01B04A08(void *a0, int a1);
+extern int effect_motion_seq_update(P8Motion *);
+void effect_task_free(void *a0);
+int particle_mgr_update(void *a0, void *a1);
+float effect_target_get_yaw(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
+u8 *particle_mgr_get_resource(void *a0, int a1);
 void op_md_tex0_reset(int a0, u64 a1);
-void func_01B04488(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B02008(int a0, int a1, void *a2, void *a3);
+void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void effect_target_get_bone_pos(int a0, int a1, void *a2, void *a3);
 float MsCameraGetScrDpt(void);
-void func_01B03238(void *a0, void *a1);
+void effect_copy_screen_camera_mtx(void *a0, void *a1);
 
 void func_01B00E18(void);
 void func_01B00F20(void *a0, float *a1);
@@ -36,19 +36,19 @@ void func_01B00C58(void *a0)
 {
     u8 *w = D_01B07B68;
     int r0 = func_01B07388(&D_01B07AE8);
-    int r1 = func_01B03608(&D_01B07B48);
+    int r1 = effect_motion_seq_update(&D_01B07B48);
 
     if (r0 == 1 && r1 == 1) {
         *(int *)(w + 0xC00) = 1;
         func_01B00E18();
-        func_01B041A8(a0);
+        effect_task_free(a0);
     }
 }
 
 void func_01B00CE8(void)
 {
     u8 *w = D_01B07B68;
-    int r = func_01B04568(D_01B07AA0, D_01B07AE4);
+    int r = particle_mgr_update(D_01B07AA0, D_01B07AE4);
 
     if (r == 1 && *(int *)(w + 0xC00) == 1) {
         MsEffectTerminate(D_01B07A98);
@@ -60,10 +60,10 @@ void func_01B00D50(void)
     u8 *w = D_01B07B68;
 
     *(float *)(w + 0x980) = 0.0f;
-    *(float *)(w + 0x984) = func_01B01A40(-1);
+    *(float *)(w + 0x984) = effect_target_get_yaw(-1);
     *(float *)(w + 0x988) = 0.0f;
     *(float *)(w + 0x98C) = 0.0f;
-    func_01B01B68(-1, w + 0x990, 3);
+    effect_target_get_pos(-1, w + 0x990, 3);
     *(int *)(w + 0xC00) = 0;
     D_01B07B5C = 1;
 }
@@ -73,7 +73,7 @@ void func_01B00DB0(void)
     int i;
 
     for (i = 3; i < 0x36; i++) {
-        u8 *p = func_01B04A08(D_01B07AA0, i);
+        u8 *p = particle_mgr_get_resource(D_01B07AA0, i);
         op_md_tex0_reset(*(int *)(p + 0x1C), 0x000664A21A00ULL);
     }
 }
@@ -88,13 +88,13 @@ void func_01B00E20(void)
     u8 *s0 = D_01B07AA0;
     u8 *s2 = w + 0x720;
 
-    func_01B04488(s0, s2, 0, 0, 0, 0, 0.35f);
-    func_01B02008(-1, 0x17, 0, w + 0x7F0);
+    particle_mgr_start(s0, s2, 0, 0, 0, 0, 0.35f);
+    effect_target_get_bone_pos(-1, 0x17, 0, w + 0x7F0);
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 
     s2 = w + 0x850;
-    func_01B04488(s0, s2, 0, 0, 0, 0, 0.35f);
-    func_01B02008(-1, 0x1A, 0, w + 0x920);
+    particle_mgr_start(s0, s2, 0, 0, 0, 0, 0.35f);
+    effect_target_get_bone_pos(-1, 0x1A, 0, w + 0x920);
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 }
 
@@ -108,7 +108,7 @@ void func_01B00F20(void *a0, float *a1)
     float m0[16];
     float m1[16];
 
-    func_01B03238(m0, m1);
+    effect_copy_screen_camera_mtx(m0, m1);
     sceVu0InversMatrix(a0, m1);
     a1[0] = 0.0f;
     a1[1] = 0.0f;

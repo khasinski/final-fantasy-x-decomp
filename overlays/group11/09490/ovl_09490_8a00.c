@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B06120(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void func_01B08A00(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos) {
     EffectVec mat0[4];
@@ -24,7 +24,7 @@ void func_01B08A00(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos) {
     ShapeFrame *fr;
     ShapeFrame *cur;
 
-    func_01B06120(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     res = tr->animation.data;
     fr = &res->frames[tr->animation.frame];
     if (Sg_GetCurExecFrames() == 0 && tr->animation.frame <= 0) {

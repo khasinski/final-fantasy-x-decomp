@@ -25,13 +25,13 @@ typedef struct {
     u16 flags;
 } Ctrl6B30;
 
-extern void func_01B069F8(s32, s32, s16, s16);
-extern void func_01B06A40(s32, s32, Ctrl6B30 *, s16);
-extern s32 func_01B06A88(s32, s32, Ctrl6B30 *, s16);
-extern void func_01B07A98(List6B30 *, Cmd6B30 *);
-extern void func_01B07BF8(List6B30 *, Cmd6B30 *);
-extern void func_01B07D28(List6B30 *);
-extern Cmd6B30 *func_01B07D88(List6B30 *);
+extern void effect_se_play(s32, s32, s16, s16);
+extern void effect_se_3d_play(s32, s32, Ctrl6B30 *, s16);
+extern s32 effect_se_3d_move(s32, s32, Ctrl6B30 *, s16);
+extern void effect_list_push_back(List6B30 *, Cmd6B30 *);
+extern void effect_list_remove(List6B30 *, Cmd6B30 *);
+extern void effect_list_iter_next(List6B30 *);
+extern Cmd6B30 *effect_list_iter_get(List6B30 *);
 
 s32 func_01B06B30(Ctrl6B30 *ctrl) {
     List6B30 *list;
@@ -49,12 +49,12 @@ s32 func_01B06B30(Ctrl6B30 *ctrl) {
 
     list = &ctrl->list;
     list->cur = list->head;
-    while ((node = func_01B07D88(list)) != 0) {
-        if (func_01B06A88(ctrl->unk20, node->arg1, ctrl, node->arg3) == 1) {
-            func_01B07BF8(list, node);
+    while ((node = effect_list_iter_get(list)) != 0) {
+        if (effect_se_3d_move(ctrl->unk20, node->arg1, ctrl, node->arg3) == 1) {
+            effect_list_remove(list, node);
         }
-        if (node == func_01B07D88(list)) {
-            func_01B07D28(list);
+        if (node == effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
 
@@ -64,12 +64,12 @@ s32 func_01B06B30(Ctrl6B30 *ctrl) {
             node = &ctrl->cmds[ctrl->idx++];
             switch (node->type) {
             case 0:
-                func_01B069F8(ctrl->unk20, node->arg1, node->arg2, node->arg3);
+                effect_se_play(ctrl->unk20, node->arg1, node->arg2, node->arg3);
                 break;
             case 2:
-                func_01B07A98(list, node);
+                effect_list_push_back(list, node);
             case 1:
-                func_01B06A40(ctrl->unk20, node->arg1, ctrl, node->arg3);
+                effect_se_3d_play(ctrl->unk20, node->arg1, ctrl, node->arg3);
                 break;
             case 3:
                 ctrl->wait = node->arg1;

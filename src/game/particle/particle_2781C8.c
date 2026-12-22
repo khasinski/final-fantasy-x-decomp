@@ -86,7 +86,7 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
-        shape = g_PppCurrentHeapMgr->res[k->id].shape;
+        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->id].shape);
         if (size == 0.0f) {
             size = 2.0f;
         }
@@ -142,7 +142,7 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
-        shape = g_PppCurrentHeapMgr->res[k->id].shape;
+        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->id].shape);
         if (size == 0.0f) {
             size = 2.0f;
         }
@@ -191,7 +191,7 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     if (grp != 0) {
         pts = base->pts;
         if (pts == 0) {
-            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
+            pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         cam = g_pppWorldMatrix;
         sc = (s16)rot->s >> 7;
@@ -206,7 +206,7 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             size = 2.0f;
         }
         for (i = 0; i < grp->n; i++) {
-            pt = &pts[grp->idx[i]];
+            pt = &pts[DISC_PTR(u16, grp->idx)[i]];
             px = pt->x + x;
             py = pt->y + y;
             pz = pt->z + z;
@@ -251,7 +251,7 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     if (grp != 0) {
         pts = base->pts;
         if (pts == 0) {
-            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
+            pts = DISC_PTR(T6_LtPt, g_PppCurrentHeapMgr->res[grp->res].pts);
         }
         cam = g_pppWorldMatrix;
         sc = (s16)rot->s >> 7;
@@ -266,7 +266,7 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             size = 2.0f;
         }
         for (i = 0; i < grp->n; i++) {
-            pt = &pts[grp->idx[i]];
+            pt = &pts[DISC_PTR(u16, grp->idx)[i]];
             px = pt->x * scl[0] + x;
             py = pt->y * scl[1] + y;
             pz = pt->z * scl[2] + z;

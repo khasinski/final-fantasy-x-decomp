@@ -14,12 +14,12 @@ void func_01B03908(EffectScript *arg0) {
     blk->mode = kind;
     id = D_01B00B38[kind];
     sub = &work->objects[id];
-    func_01B09F18(&D_01B0DEB0, sub, id, 0, 0, 0, 0.1f);
+    particle_mgr_start(&D_01B0DEB0, sub, id, 0, 0, 0, 0.1f);
     sub->on_tick = &D_01B071D8;
     *(sub->rot.f + 1) = work->yaw;
     if (blk->mode == 2) {
         sub = &work->objects[10];
-        func_01B09F18(&D_01B0DEB0, sub, 10, 20, 0, 0, 0.06f);
+        particle_mgr_start(&D_01B0DEB0, sub, 10, 20, 0, 0, 0.06f);
         sub->mode = 2;
         sub->on_tick = &D_01B03860;
     }

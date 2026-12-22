@@ -250,11 +250,11 @@ void Ch_MotionRemappingFcurve(Chr *chr, int d)
     ChrUpdateLink *p;
 
     if (chr->p758 != 0) {
-        chr->p758 = (ChrUpdateLink *)((u32)chr->p758 + d);
+        chr->p758 = (ChrUpdateLink *)((uptr)chr->p758 + d);
         p = chr->p754;
         for (i = 0; i < chr->hdr->h0A * 9; i++, p++) {
             if (p->next != 0) {
-                p->next = (ChrUpdateLink *)((u32)p->next + d);
+                p->next = (ChrUpdateLink *)((uptr)p->next + d);
             }
         }
     }

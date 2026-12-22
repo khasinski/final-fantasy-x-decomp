@@ -26,20 +26,20 @@ extern const P8MotCmd g_568[];
 extern Sub58a0 g_58a0;
 extern u8 g_550[];
 
-extern int ovl_1a28(int);
-extern float ovl_1488(int);
-extern void ovl_2f98(int, P8Motion *, const P8MotCmd *);
+extern int effect_target_get_model_id(int);
+extern float effect_target_get_yaw(int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void ovl_5580(void *, void *, void *, int);
-extern OvlTask9099 *ovl_3b70(void (*)(void *));
-extern void ovl_3d38(OvlTask9099 *);
-extern void ovl_2910(int, int);
-extern void ovl_3bf0(void *);
-extern void ovl_2790(int, int, float);
-extern float ovl_4ab0(float, void *, int, int);
-extern float ovl_4fd8(float, void *, int, int);
-extern int ovl_1360(int);
+extern OvlTask9099 *effect_task_alloc(void (*)(void *));
+extern void effect_task_enqueue(OvlTask9099 *);
+extern void effect_apply_damage(int, int);
+extern void effect_task_free(void *);
+extern void effect_target_set_transparent(int, int, float);
+extern float float_table_sample_smooth(float, void *, int, int);
+extern float angle_table_sample_smooth(float, void *, int, int);
+extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
-extern void ovl_16e0(int, void *);
+extern void effect_target_set_pos(int, void *);
 
 void ovl_09099_1060(void *task);
 
@@ -59,7 +59,7 @@ void ovl_09099_0e08(void)
     int i;
     OvlTask9099 *t;
 
-    id = ovl_1a28(0);
+    id = effect_target_get_model_id(0);
     for (p = g_498; *p != -1; p++) {
         if (*p == id) {
             found = 1;
@@ -68,11 +68,11 @@ void ovl_09099_0e08(void)
     }
     g_5910 = found;
 
-    ovl_15b0(-1, v60, 0);
-    ovl_15b0(0, v40, 0);
-    ovl_4c00(v70, v40, v60);
+    effect_target_get_pos(-1, v60, 0);
+    effect_target_get_pos(0, v40, 0);
+    vec3_dir_to_pitch_yaw(v70, v40, v60);
     if (found == 1) {
-        v70[1] = ovl_1488(0);
+        v70[1] = effect_target_get_yaw(0);
     }
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, v70[1]);
@@ -80,27 +80,27 @@ void ovl_09099_0e08(void)
     MMI_COPY_VEC_A3(v50, v40);
     dst = g_5800[0];
     MMI_COPY_VEC_A3(dst, v40);
-    dst[3] = ovl_1488(0);
+    dst[3] = effect_target_get_yaw(0);
 
     src = (found == 0) ? g_4b0[0] : g_500[0];
     for (i = 0; i < 5; i++, src += 4) {
         dst += 4;
         sceVu0ApplyMatrix(v80, mat, src);
         VU0_ADD_XYZ_SRC_FIRST(dst, v40, v80);
-        ovl_4c00(v70, v50, dst);
+        vec3_dir_to_pitch_yaw(v70, v50, dst);
         dst[3] = v70[1];
         MMI_COPY_VEC_A3(v50, dst);
     }
 
     g_5900 = 0.0f;
     g_590c = 60;
-    ovl_2f98(0, &g_5718, g_568);
+    effect_motion_seq_init(0, &g_5718, g_568);
     ovl_5580(&g_58a0, g_res_data, g_550, 1);
     g_58a0.f54 = 0;
 
-    t = ovl_3b70(ovl_09099_1060);
+    t = effect_task_alloc(ovl_09099_1060);
     t->prio = 1;
-    ovl_3d38(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09099_1060(void *task)
@@ -109,31 +109,31 @@ void ovl_09099_1060(void *task)
     float t;
 
     if (--g_590c == 0) {
-        ovl_2910(-5, 0);
+        effect_apply_damage(-5, 0);
         g_5914 = 1;
-        ovl_3bf0(task);
+        effect_task_free(task);
         return;
     }
 
     if (g_590c == 10) {
-        ovl_2790(0, 10, 0.0f);
+        effect_target_set_transparent(0, 10, 0.0f);
     }
 
     t = g_5900 + 0.1f;
     g_5900 = t;
-    pos[0] = ovl_4ab0(t, &g_5800[0][0], 6, 4);
+    pos[0] = float_table_sample_smooth(t, &g_5800[0][0], 6, 4);
     pos[1] = g_5800[0][1];
-    pos[2] = ovl_4ab0(t, &g_5800[0][2], 6, 4);
+    pos[2] = float_table_sample_smooth(t, &g_5800[0][2], 6, 4);
     pos[3] = 1.0f;
 
     if (g_5910 == 0) {
-        float ang = 4.712389f - ovl_4fd8(t, &g_5800[0][3], 6, 4);
+        float ang = 4.712389f - angle_table_sample_smooth(t, &g_5800[0][3], 6, 4);
         if (ang > 3.1415927f) {
             ang -= 6.2831855f;
         } else if (ang < -3.1415927f) {
             ang += 6.2831855f;
         }
-        MsSetChrDirF(ovl_1360(0), ang);
+        MsSetChrDirF(effect_target_get_chr_id(0), ang);
     }
-    ovl_16e0(0, pos);
+    effect_target_set_pos(0, pos);
 }

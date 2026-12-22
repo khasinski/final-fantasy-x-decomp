@@ -6,15 +6,15 @@ typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void D_01B01090(P8Task *);
 extern P8PObj D_01B06490;
-extern void D_01B04BD0(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B004C8[];
 
 void func_01B01298(SeededTrail *, ShapeAnimation *);
-void func_01B01D10(s32, Vec4, s32);
-float func_01B02160(s32);
-void func_01B05360(Vec4, Vec4, Vec4);
+void effect_target_get_pos(s32, Vec4, s32);
+float effect_target_get_ground_y(s32);
+void vec3_dir_to_pitch_yaw(Vec4, Vec4, Vec4);
 void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
-void func_01B03DB8(void *, void *, void *);
+void effect_sound_seq_init(void *, void *, void *);
 
 void ovl_09315_01b00c28(P8Task *arg0) {
     float mat[16];
@@ -43,7 +43,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     }
     func_01B01250(e);
 
-    func_01B01D10(0, e->control[3].f, 1);
+    effect_target_get_pos(0, e->control[3].f, 1);
     e->control[3].f[1] += op_random(5.0f);
 
     sp50[0] = 0.0f;
@@ -64,8 +64,8 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e->control[3].f[0] += sp50[0];
     e->control[3].f[2] += sp50[2];
 
-    lim = func_01B02160(0) + 5.0f;
-    func_01B05360(sp40, e->control[0].f, e->control[3].f);
+    lim = effect_target_get_ground_y(0) + 5.0f;
+    vec3_dir_to_pitch_yaw(sp40, e->control[0].f, e->control[3].f);
 
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, op_random(1.5707964f));
@@ -97,9 +97,9 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e->remaining = 30;
     e->unk3C4 = 0;
     {
-        P8Task *t = func_01B042D0(D_01B01090);
+        P8Task *t = effect_task_alloc(D_01B01090);
         t->arg.value = w->pending;
-        func_01B04498(t);
+        effect_task_enqueue(t);
     }
 
     w->spawnDelay = (func_002EFD78() % 6) + 1;
@@ -107,17 +107,17 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         P8PObj *s0 = &D_01B06490;
         u8 *b1f00;
         float *v;
-        func_01B04630(&D_01B06320, s0, 1, 0x23, 0, D_01B04BD0, 0.18f);
+        particle_mgr_start(&D_01B06320, s0, 1, 0x23, 0, effect_apply_damage_all, 0.18f);
         b1f00 = w->attachment;
         v = w->fades[1].start;
         {
             s32 z = 0;
             /* DEBT(ORDER): Materialize the fade address before the position lookup. */
-            func_01B01D10(z, s0->trans.f, 0);
+            effect_target_get_pos(z, s0->trans.f, 0);
         }
         s0->trans.f[1] -= 3.0f;
         s0->rot.v.y = w->yaw;
-        func_01B03DB8(b1f00, &D_01B0BCC0, D_01B004C8);
+        effect_sound_seq_init(b1f00, &D_01B0BCC0, D_01B004C8);
         {
             float f05 = 0.5f;
             float f10;
@@ -129,6 +129,6 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;
         v[2] = 0.7f;
-        func_01B04350(arg0);
+        effect_task_free(arg0);
     }
 }

@@ -226,7 +226,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     register u8 *q1 __asm__("$8"); /* DEBT(REG): advance the second list in t0. */
     register u8 *q2 __asm__("$7"); /* DEBT(REG): advance the third list in a3. */
     u8 *q3;
-    register u32 half __asm__("$9"); /* DEBT(REG): reuse the list stride register for the first cursor. */
+    register uptr half __asm__("$9"); /* DEBT(REG): reuse the list stride register for the first cursor. */
     u32 sh;
     u32 cnt;
     int i;
@@ -265,7 +265,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
     i = 0;
     if (cnt != 0) {
         long c;
-        half = (u32)q0;
+        half = (uptr)q0;
         do {
             __asm__ volatile("sq       %2, 0(%3)\n"
                              "sq       %2, 0(%4)\n"
@@ -320,7 +320,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         sub->effectIndex = i;
         base = (u8 *)owu_eff_status;
         st = (OpEffectStatus *)(i * sizeof(*st));
-        st = (OpEffectStatus *)((u32)st + (u32)base);
+        st = (OpEffectStatus *)((uptr)st + (uptr)base);
         ff = 0xFF;
         b = st->targets[0];
         st->sub = sub;
@@ -1081,7 +1081,7 @@ int op_et_chr_draw_off(Chr *key) {
 int op_et_draw_flags_switch(Chr *key, int off)
 {
     int i = opus_get_chr_status_index(key, 0, 0);
-    register u32 r2 __asm__("$2"); /* DEBT(REG): form the character status address and backup byte in v0. */
+    register uptr r2 __asm__("$2"); /* DEBT(REG): form the character status address and backup byte in v0. */
     int characterIndex;
     u8 *p;
     u8 old;
@@ -1089,19 +1089,19 @@ int op_et_draw_flags_switch(Chr *key, int off)
     if (i < 0) {
         return 0;
     }
-    r2 = (u32)owu_chr_status;
+    r2 = (uptr)owu_chr_status;
     i *= sizeof(OpCharacterStatus);
     r2 = i + r2;
     characterIndex = ((OpCharacterStatus *)r2)->characterIndex;
     p = &owu_chr_drawoff[characterIndex];
     old = *p;
     if (off == 0) {
-        int clearIndex = characterIndex;
+        sptr clearIndex = characterIndex;
         register u8 *back __asm__("$3") = owu_chr_drawoff_back; /* DEBT(REG): keep the backup table base in v1. */
         u8 *restore;
         __asm__("" : "+r"(clearIndex)); /* DEBT(ORDER): keep the two character indices distinct until address calculation. */
-        restore = (u8 *)(characterIndex + (int)back);
-        clearIndex += (int)back;
+        restore = (u8 *)(characterIndex + (sptr)back);
+        clearIndex += (sptr)back;
         r2 = *restore;
         *(u8 *)clearIndex = 0;
         *p = (u8)r2 | 0x80;
@@ -1268,7 +1268,12 @@ found:
     {
         OpCharacterStatus *e = &owu_chr_status[i];
         owu_chr_hd[j] = chr;
+        /* DEBT(CAST): the pointer-typed store keeps the original store order. The field is 32 bits wide, so a host stores it as is. */
+#if defined(_R5900) || defined(__R5900__)
         *(Chr **)&e->key = (Chr *)key;
+#else
+        e->key = key;
+#endif
         e->flags = 0;
         e->characterIndex = j;
         owu_chr_drawoff_back[j] = 0;
@@ -1474,7 +1479,7 @@ void op_chr_status_reset_exception(Chr *key) {
 void op_chr_status_reset_exception_wrap(Chr *key) {
     ScriptThread *active = D_0054D5E0;
 
-    if (active != 0 && (int)active->pool.slots.subs > 0x1AFFFFF) {
+    if (active != 0 && (sptr)active->pool.slots.subs > 0x1AFFFFF) {
         D_0054D5E0 = 0;
     }
     op_chr_status_reset_exception(key);
@@ -1526,7 +1531,7 @@ void op_et_bindeff(Chr *key)
             }
             h40 = hw->h40;
         }
-        if ((h40 & OP_TEST_MONSTER) && (u32)h <= 0x1FFFFFF) {
+        if ((h40 & OP_TEST_MONSTER) && (uptr)h <= 0x1FFFFFF) {
             h = hw->monster.header;
             goto ok; /* goto: skip the resource validation for monster headers */
         }
@@ -2178,25 +2183,25 @@ int opus_end_all_sub(int a)
 {
     /* DEBT(REG): the fill loop runs on the registers of the original; `i = 0` sits behind an empty asm statement
      * because the original tests `i < n` before the first pass (DEBT(FAKE)) */
-    register u8 *o __asm__("$5") = *(u8 **)((u8 *)D_0054D5E8 + 4);
+    register u8 *o __asm__("$5") = ((u8 **)D_0054D5E8)[1];
     OpEffectStatus *e;
-    u32 key;
+    uptr key;
 
     if (o != 0) {
         long i;
         register u_long128 ones __asm__("$11");
         u32 n;
-        n = *(u16 *)(o + 0x34);
+        n = *(u16 *)(o + offsetof(IdList, count));
         i = 0;
         ones = -1;
         __asm__("" :  : "r"(ones));
         n >>= 3;
         if (i < n) {
-            u8 *p3 = *(u8 **)(o + 0x1C);
-            u8 *p0 = *(u8 **)(o + 0x10);
-            u8 *p1 = *(u8 **)(o + 0x14);
+            u8 *p3 = *(u8 **)(o + offsetof(IdList, draw_list));
+            u8 *p0 = *(u8 **)(o + offsetof(IdList, lists[0]));
+            u8 *p1 = *(u8 **)(o + offsetof(IdList, lists[1]));
             long c;
-            o = *(u8 **)(o + 0x18);
+            o = *(u8 **)(o + offsetof(IdList, lists[2]));
             do {
                 __asm__ volatile("sq       %2, 0(%3)\n"
                                  "sq       %2, 0(%4)\n"
@@ -2219,13 +2224,13 @@ int opus_end_all_sub(int a)
     }
     if (a >= 0) {
         e = &owu_eff_status[a];
-        key = (u32)e->sub;
+        key = (uptr)e->sub;
     } else {
         long j;
         e = owu_eff_status;
         for (j = 0; j < OP_EFFECT_STATUS_COUNT; j++, e++) {
             if (e->key != 0) {
-                key = (u32)e->sub;
+                key = (uptr)e->sub;
                 if (key >= 0x1B00000) {
                     goto found; /* goto: search hit: skip the not-found error report */
                 }
@@ -2243,7 +2248,7 @@ found:
              * (the %lo add in the delay slot).  The empty asm statement emits no instruction: it ties the third
              * argument to a 64-bit copy of `e` and names the format string as a memory operand, which only changes
              * the scheduler's ranking of the argument moves against the %lo add. */
-            long e2 = (s32)e;
+            long e2 = (sptr)e;
             __asm__("" : "+r"(e2) : "m"(_oeas_g_OpuEndAllOvlTerminateFmt[0]));
             DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e2);
         }

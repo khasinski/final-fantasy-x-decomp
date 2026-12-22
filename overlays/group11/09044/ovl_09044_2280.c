@@ -60,7 +60,7 @@ void op_gs_loadImage(s16 *v, void *src);
 void op_gs_store(s16 *values, void *destination);
 void *opus_local_get(P2TexObj_09044_2280 *th, P2Param_09044_2280 *sub);
 
-s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
+s16 *opus_cmd_map_tex_hooked(P2TexObj_09044_2280 *th, s16 *pc)
 {
     P2Param_09044_2280 *prm;
     s16 *src;

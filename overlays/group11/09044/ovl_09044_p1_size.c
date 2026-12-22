@@ -19,7 +19,7 @@ struct P1Model {
     P1ModelRef ref[1];
 };
 
-int func_01B08988(struct P1Model *m)
+int opus_subdiv_mesh_size(struct P1Model *m)
 {
     int size = 0;
     int i;

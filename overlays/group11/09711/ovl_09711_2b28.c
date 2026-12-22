@@ -32,14 +32,14 @@ int func_01B025A8(void);
 void func_01B02528(int);
 SceneCamera *func_01B025B8(int);
 void op_num(const char *, ...);
-void func_01B019F8(float *, float *, float *);
+void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void func_01B026D0(SceneCamera *, int, Vec3 *, int, int);
 void func_01B029A8(SceneCamera *, float *, int, int);
 void func_01B02A28(SceneCamera *, float *, int, int);
 double fptodp(float);
-void func_01B021C8(float *);
+void effect_get_map_center(float *);
 void Cam_GetPos(int, int, float *, float *, float *);
-float func_01B01BA0(float *, float *);
+float vec3_distance(float *, float *);
 
 static inline void wrap_angle(float *p, float d)
 {
@@ -149,7 +149,7 @@ void func_01B02B28(void)
             tgt[0] += delta[0];
             tgt[1] += delta[1];
             tgt[2] += delta[2];
-            func_01B019F8(ang, c->eye, c->ref);
+            vec3_dir_to_pitch_yaw(ang, c->eye, c->ref);
             c->pitch = ang[0];
             c->yaw = ang[1];
         } else {
@@ -212,11 +212,11 @@ void func_01B02B28(void)
     v1[1] = 0.0f;
     v1[2] = 0.0f;
     v1[3] = 1.0f;
-    func_01B021C8(v1);
+    effect_get_map_center(v1);
     Cam_GetPos(D_01B0B41C, 1, &v0[0], &v0[1], &v0[2]);
     v0[3] = 1.0f;
     v0[1] = 0.0f;
-    op_num(D_01B0AE20, (double)func_01B01BA0(v1, v0));
+    op_num(D_01B0AE20, (double)vec3_distance(v1, v0));
     for (i = 0; i <= D_01B0C0E0; i++) {
         Vec3 *p = &D_01B0B8E0[i];
         op_num(D_01B0AF70, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BEE0[i]);

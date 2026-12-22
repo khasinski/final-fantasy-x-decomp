@@ -24,7 +24,7 @@ typedef struct {
 extern State33f0 *D_01B0BD58;
 extern u8 D_01B0BC30[];
 extern void func_01B033E8(void);
-extern void func_01B07648(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B0AE68(BlurTrack *, s32);
 
 void ovl_09209_01b033f0(void)
@@ -34,7 +34,7 @@ void ovl_09209_01b033f0(void)
     Item33f0 *cur;
     BlurTrack *p;
 
-    func_01B07648(D_01B0BC30, obj, 2, 0, 0, 0, 0.11f);
+    particle_mgr_start(D_01B0BC30, obj, 2, 0, 0, 0, 0.11f);
     {
         void (*fn)(void) = func_01B033E8;
         s32 v80 = 0x50;
