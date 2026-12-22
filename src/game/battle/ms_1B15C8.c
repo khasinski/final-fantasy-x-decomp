@@ -433,7 +433,7 @@ int MsAtelChrInit(int ctrl)
     }
     switch (ctrl) {
     case 2:
-        MsSetCameraMatrix(0, 0, 0, 0, 0, 0.0f);
+        MsSetCameraMatrix(0, 0, 0, 0, 0, 0);
         MsAtelBindCamera(0, 2, 1, 0x3E);
         MsAtelBindCamera(0, 2, 0, 0);
         for (i = 0x29, j = 0; i < 0x38; i++, j++) {

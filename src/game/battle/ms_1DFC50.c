@@ -4,6 +4,7 @@
 #include "ffx/battle_tables.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
+#include "vu0.h"
 
 int MsMusicSync(int a)
 {
@@ -365,8 +366,7 @@ void MsSetBallSpline(int id) {
             {
                 double _d;
                 _x = func_002ED038(dt);
-                __asm__(".set noat\nlui $1, %%hi(D_0056F7E8)\n.set at" : "+r"(_x));
-                __asm__(".set noat\nld %0, %%lo(D_0056F7E8)($1)\n.set at" : "=r"(_d), "+r"(_x));
+                MIPS_LD_CONST_AFTER(_d, D_0056F7E8, _x, 0.001);
                 dt = func_002EC440(func_002EBC08(_x, _d));
             }
         }
@@ -399,8 +399,7 @@ void MsSetBallSpline(int id) {
                 {
                     double _d;
                     _x = func_002ED038(dt);
-                    __asm__(".set noat\nlui $1, %%hi(D_0056F7F0)\n.set at" : "+r"(_x));
-                    __asm__(".set noat\nld %0, %%lo(D_0056F7F0)($1)\n.set at" : "=r"(_d), "+r"(_x));
+                    MIPS_LD_CONST_AFTER(_d, D_0056F7F0, _x, 0.001);
                     dt = func_002EC440(func_002EBC08(_x, _d));
                 }
             }

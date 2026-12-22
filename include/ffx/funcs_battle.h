@@ -583,7 +583,7 @@ SphereGridBonuses *MsGetAbilityMap(int a);
 void MsWeaponSetTransparent(int id, int a, int b);
 int MsRegMotionRead(int a); /* callee asm reads no argument register (unused parameter); C callers c_1E6F08.c:93 pass 1 */
 struct Q4Node *MsSEP3DFind(int a);
-int MsSEP3Dregist(int a, int b, int c, int d, int e);
+int MsSEP3Dregist(int mode, int id, int key, int flag, float *pos);
 int MsLimitTypeExpGet(int a, int b, int c);
 int MsLimitUp(int a, BtlChr *c, int b);
 int Clamp0To6(int a);

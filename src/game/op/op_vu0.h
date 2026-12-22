@@ -531,4 +531,63 @@ static inline void vu0m_grow_box(const void *m, const void *v)
 }
 #endif
 
+/* ---- Added with op_2B6B50.c: the light set of a character for the model drawers ---- */
+
+/* dir[k] = (-dir[k].xyz, 1) for the three light directions ($vf28-$vf30) */
+static inline void op_light_flip_directions(void *dir)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf28, 0(%0)\n\tlqc2 $vf29, 0x10(%0)\n\tlqc2 $vf30, 0x20(%0)\n\t"
+                     "vsub.xyzw $vf28, $vf0, $vf28\n\tvsub.xyzw $vf29, $vf0, $vf29\n\tvsub.xyzw $vf30, $vf0, $vf30\n\t"
+                     "vmove.w $vf28, $vf0\n\tvmove.w $vf29, $vf0\n\tvmove.w $vf30, $vf0\n\t"
+                     "sqc2 $vf28, 0(%0)\n\tsqc2 $vf29, 0x10(%0)\n\tsqc2 $vf30, 0x20(%0)" : : "r"(dir) : "memory");
+#else
+    Vu0Vec *row = dir;
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Vu0Vec v = vu0m_load(&row[i]);
+
+        vu0m_store(&row[i], vu0m_vec(0.0f - v.f[0], 0.0f - v.f[1], 0.0f - v.f[2], 1.0f));
+    }
+#endif
+}
+
+/* res = an RGBA word from a light colour: each lane times 256, at most 255. OP_LIGHT_COLOR_RGB sets the alpha byte to 0.
+ * Lanes below 0 are not limited ($vf29-$vf31). Macros, because the original forms the address of the colour late. */
+#if VU0_ASM
+#define OP_LIGHT_COLOR_PACK(res, color, change_w) \
+    { \
+        u32 _t; \
+        u32 _k; \
+        _t = 0xFFFFFFFF; \
+        MMI_OP2Z("pextlb", _t, _t); \
+        MMI_OP2Z("pextlh", _t, _t); \
+        VU0_QMTC2_NI(30, _t); \
+        VU0_OP("vitof0.xyzw $vf30, $vf30"); \
+        _k = 0x43800000; \
+        VU0_QMTC2_NI(29, _k); \
+        VU0_LQC2(31, 0, color); \
+        __asm__ volatile(change_w "vmulx.xyzw $vf31, $vf31, $vf29x\n\tvmini.xyzw $vf31, $vf31, $vf30\n\t" \
+                         "vftoi0.xyzw $vf31, $vf31\n\tqmfc2.ni %0, $vf31" : "=r"(_t)); \
+        MMI_OP2Z("ppach", _t, _t); \
+        MMI_OP2Z("ppacb", res, _t); \
+    }
+#define OP_LIGHT_COLOR_RGBA(res, color) OP_LIGHT_COLOR_PACK(res, color, "")
+#define OP_LIGHT_COLOR_RGB(res, color) OP_LIGHT_COLOR_PACK(res, color, "vsub.w $vf31, $vf0, $vf0\n\t")
+#else
+static inline u32 vu0m_light_color_pack(const void *color, u32 mask)
+{
+    Vu0Vec v = vu0m_scalev(vu0m_load(color), 256.0f, 4);
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        v.f[i] = v.f[i] < 255.0f ? v.f[i] : 255.0f;
+    }
+    return vu0m_pack_u8x4(vu0m_ftoiv(v, 0, 4)) & mask;
+}
+#define OP_LIGHT_COLOR_RGBA(res, color) ((res) = vu0m_light_color_pack(color, 0xFFFFFFFF))
+#define OP_LIGHT_COLOR_RGB(res, color) ((res) = vu0m_light_color_pack(color, 0x00FFFFFF))
+#endif
+
 #endif /* FFX_OP_VU0_H */

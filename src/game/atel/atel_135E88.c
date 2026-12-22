@@ -1,6 +1,6 @@
 /* tu_063 0x135e88-0x1365d0: low; ~Atel (config/tu_map.tsv) */
 #include "common.h"
-#include "vu0.h"
+#include "atel_vu0.h"
 #include "ffx/atel_expansion.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
@@ -66,26 +66,12 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     v0[3] = 1.0f;
     if (flags & ATEL_SOUND_LISTEN_AT_ACTOR) {
         if (g_AtelSndVu0MatrixKind != 1) {
-            float *m = g_AtelSndActorCameraMatrix;
-            __asm__ volatile("lqc2     $vf16, 0(%0)\n"
-                             "lqc2     $vf17, 0x10(%0)\n"
-                             "lqc2     $vf18, 0x20(%0)\n"
-                             "lqc2     $vf19, 0x30(%0)"
-                             :
-                             : "r"(m)
-                             : "memory");
+            atel_snd_load_camera(g_AtelSndActorCameraMatrix);
         }
         g_AtelSndVu0MatrixKind = 1;
     } else {
         if (g_AtelSndVu0MatrixKind != 0) {
-            float *m = g_AtelSndCameraMatrix;
-            __asm__ volatile("lqc2     $vf16, 0(%0)\n"
-                             "lqc2     $vf17, 0x10(%0)\n"
-                             "lqc2     $vf18, 0x20(%0)\n"
-                             "lqc2     $vf19, 0x30(%0)"
-                             :
-                             : "r"(m)
-                             : "memory");
+            atel_snd_load_camera(g_AtelSndCameraMatrix);
         }
         g_AtelSndVu0MatrixKind = 0;
     }
@@ -114,57 +100,25 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
             v1[2] = z2;
         }
     }
-    __asm__ volatile("lqc2     $vf24, 0(%0)\n"
-                     "vmulax.xyzw ACC, $vf16, $vf24x\n"
-                     "vmadday.xyzw ACC, $vf17, $vf24y\n"
-                     "vmaddaz.xyzw ACC, $vf18, $vf24z\n"
-                     "vmaddw.xyzw $vf24, $vf19, $vf24w"
-                     :
-                     : "r"(v0)
-                     : "memory");
+    atel_snd_transform_start(v0);
     if (flags & ATEL_SOUND_SEGMENT) {
         v1[3] = 1.0f;
-        __asm__ volatile("lqc2     $vf25, 0(%0)\n"
-                         "vmulax.xyzw ACC, $vf16, $vf25x\n"
-                         "vmadday.xyzw ACC, $vf17, $vf25y\n"
-                         "vmaddaz.xyzw ACC, $vf18, $vf25z\n"
-                         "vmaddw.xyzw $vf25, $vf19, $vf25w\n"
-                         "sqc2     $vf24, 0(%1)\n"
-                         "sqc2     $vf25, 0(%0)"
-                         :
-                         : "r"(v1), "r"(v0)
-                         : "memory");
+        atel_snd_transform_end(v0, v1);
         t = Math_SegmentNearestT(&g_AtelSndZeroVec, v0, v1);
     } else {
-        __asm__ volatile("vaddx.xyzw $vf25, $vf24, $vf0x");
+        atel_snd_end_is_start();
         t = 0.0f;
     }
-    __asm__ volatile("sqc2 $vf24, 0(%0)" : : "r"(v0) : "memory");
+    VU0_SQC2(24, 0, v0);
     v2[1] = t;
     v2[0] = 1.0f - t;
-    __asm__ volatile("lqc2     $vf26, 0(%0)\n"
-                     "vmulax.xyz ACC, $vf24, $vf26x\n"
-                     "vmaddy.xyz $vf24, $vf25, $vf26y\n"
-                     "sqc2     $vf24, 0(%1)"
-                     :
-                     : "r"(v2), "r"(v0)
-                     : "memory");
+    atel_snd_blend(v2, v0);
     if (flags & ATEL_SOUND_DISTANCE_XZ) {
-        __asm__ volatile("vmul.xyzw $vf26, $vf24, $vf24\n"
-                         "vaddz.x  $vf26, $vf26, $vf26z\n"
-                         "vsqrt    Q, $vf26x");
+        atel_snd_distance_xz();
     } else {
-        __asm__ volatile("vmul.xyzw $vf26, $vf24, $vf24\n"
-                         "vaddy.x  $vf26, $vf26, $vf26y\n"
-                         "vaddz.x  $vf26, $vf26, $vf26z\n"
-                         "vsqrt    Q, $vf26x");
+        atel_snd_distance_xyz();
     }
-    __asm__ volatile("vwaitq\n"
-                     "vaddq.x  $vf26, $vf0, Q\n"
-                     "sqc2     $vf26, 0(%0)"
-                     :
-                     : "r"(v2)
-                     : "memory");
+    atel_snd_store_distance(v2);
     dist = v2[0];
     angle = Math_Atan2XZ(0.0f, 0.0f, v0[2], v0[0]);
     if (angle > 1.5707963705062866f) {

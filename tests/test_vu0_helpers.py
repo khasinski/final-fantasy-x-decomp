@@ -252,6 +252,36 @@ CASES.update({
                 "KE_HAZE_DRAW(a0, T_SEL(a4, &h), a5, a6);"),
 })
 
+# battle, tk, atel and op/opf
+CASES.update({n: call(n, k) for k, names in {
+    "p": "op_light_flip_directions", "pf": "ms_scale_xyzw ms_div_xyzw", "ppp": "ms_project_point ms_cross tk_spline3_point tk_spline3_tangent "
+    "tk_spline4_point tk_spline4_tangent", "pppp": "MS_ROTATE_MATRIX_X MS_ROTATE_MATRIX_Y MS_ROTATE_MATRIX_Z",
+    "pppppp": "ms_look_at", "ppppppp": "ms_screen_matrix",
+}.items() for n in names.split()})
+CASES.update({
+    "MS_TRANSFORM": ("ppp", "ms_load_matrix(a1); VU0_LQC2(8, 0, a2); MS_TRANSFORM(12, 8); VU0_SQC2(12, 0, a0);"),
+    "ms_normalize": ("pp", "VU0_LQC2(4, 0, a1); ms_normalize(); VU0_SQC2(4, 0, a0);"),
+    "ms_load_direction": ("pppf", "ms_load_direction(a1, a2, a3); ms_normalize(); ms_store_scaled(a0);"),
+    "ms_length_xyz": ("Fpp", "MS_LOAD_DELTA_XYZ(a1, a2); a0 = ms_length_xyz();"),
+    "ms_length_xz": ("Fpp", "MS_LOAD_DELTA_XZ(a1, a2); a0 = ms_length_xz();"),
+    "ms_load_translation": ("ppp", "ms_load_matrix(a1); ms_load_translation(a2); MS_TRANSFORM(11, 11); ms_store_translation(a0);"),
+    "ms_polar_to_vector": ("pppfp", "ms_polar_to_vector(a1, a2, a3); VU0_SQC2(7, 16, a0); ms_add_origin(a4); VU0_SQC2(7, 0, a0);"),
+    "ms_store_vector_lengths": ("pppp", "VU0_LQC2(6, 0, a2); ms_sub_origin(a3); ms_store_vector_lengths(a0, a1);"),
+    "ms_scale": ("ppp", "ms_scale_load(a0, a1); ms_scale_sub_center(a2); ms_scale_store(a0);"),
+    "MMI_ASM_SQ_IN2": ("pp", "MMI_ASM_LQ_IN2(8, 0, 1, a0, a1); MMI_ASM_SQ_IN2(8, 0, 0, a0, a1);"),
+    "tk_segment": ("ppppp", "tk_segment_begin(a0, a1, a2, a3); tk_segment_parameter(a4);"),
+    "tk_segment_measure": ("pppp", "VU0_LQC2(4, 0, a0); VU0_LQC2(5, 0, a1); VU0_LQC2(6, 0, a2); tk_segment_measure(); VU0_SQC2(9, 0, a3);"),
+    "atel_snd segment": ("ppppp", "atel_snd_load_camera(a0); atel_snd_transform_start(a1); atel_snd_transform_end(a1, a2); atel_snd_blend(a3, a1); "
+                         "atel_snd_distance_xz(); atel_snd_store_distance(a4);"),
+    "atel_snd point": ("pppp", "atel_snd_load_camera(a0); atel_snd_transform_start(a1); atel_snd_end_is_start(); atel_snd_blend(a2, a1); "
+                       "atel_snd_distance_xyz(); atel_snd_store_distance(a3);"),
+    "OPF_POS_FROM_PARAM": ("p", "T_SEL(int r; OPF_POS_FROM_PARAM(r, a0, a0), ScriptSub s; u8 *r; __builtin_memcpy(&s.params[1], a0 + 0x10, 16); "
+                           "OPF_POS_FROM_PARAM(r, &s, a0); __builtin_memcpy(r + 0x60, s.pos, 16));"),
+    "opf_lerp": ("Xpppp", "u_long128 q; q = opf_lerp(a2, a3, a4); OPF_STORE_XY(a1, 16, q); OPF_GET_Z(a0, q);"),
+    "OPF_GET_Z_APART": ("Xp", "u_long128 q; MMI_LQV(q, 0, a1); OPF_GET_Z_APART(a0, q);"),
+    "OP_LIGHT_COLOR": ("XXp", "OP_LIGHT_COLOR_RGBA(a0, a2); OP_LIGHT_COLOR_RGB(a1, a2);"),
+})
+
 # The C stages of the ribbon on the EE data of the asm: vertices and strip state hold pointers, so their layout differs
 KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *points, u8 *packet, u8 *end_packet, float age) {
     KeThBP bp; KeStrip s; KeThVtx v[8]; int i, first = ((T_U(state, 4) & 0xFFFF) - 0x60) / 0x30 + 2;
@@ -332,6 +362,8 @@ def fixup(name, mem, rng):
         put(mem[1], 0, "4f", rng.uniform(-900, 5000), rng.uniform(-900, 5000), 900, rng.uniform(-2, 90))
     if name == "KE_PERSPECTIVE":
         fix_projection(mem[1])
+    if name == "OP_LIGHT_COLOR":
+        put(mem[0], 0, "4f", *[rng.uniform(-.2, 1.3) for _ in range(4)])
     if name == "OPU_COLOR_WORDS":
         put(mem[0], 0, "4i", *[rng.randint(-100, 500) for _ in range(4)])
     if name.startswith("gradient"):
@@ -709,6 +741,8 @@ class Machine:
             write(args[0], [(v - ((v & 0x8000) << 1)) & U32] * 4)
         elif op in ("vdiv", "vsqrt"):
             self.q = div(src(args[1])[0], src(args[2])[0]) if op == "vdiv" else sqrt(src(args[1])[0])
+        elif op == "vrsqrt":
+            self.q = div(src(args[1])[0], sqrt(src(args[2])[0]))
         elif op == "vmove":
             write(args[0], src(args[1]))
         elif op == "vmr32":
@@ -765,6 +799,8 @@ class Machine:
             else:
                 res = [(add if m[1] == "madd" else sub)(c, mul(x, y)) for c, x, y in zip(self.acc, a, b)]
             assert (args[0] == "ACC") == bool(m[2])
+            if m[1] == "sub" and args[1] == args[2]:
+                res = [0] * 4               # also from an unknown register
             write(args[0], res, m[1] not in ("max", "mini"))
 
 
@@ -834,6 +870,9 @@ class Program:
         m = re.search(r"\(\(KeBmpWork \*\)0\)->(\w+)\[(\d)\]", e)
         if m:
             return [{"pos": 0xB0, "col": 0xE0, "nrm": 0x160}[m[1]] + 16 * int(m[2]), 0, None, None]
+        m = re.fullmatch(r"\(?(\w+)\)?->params\[0\]\.xyz", e)   # OPF_POS_FROM_PARAM: offsets count from there
+        if m:
+            return env[m[1]]
         if re.fullmatch(r"-?\d+\.\d*f", e):
             return [f2b(float(e[:-1])), 0, None, None]
         if re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+(ULL|UL|U)?", e):
@@ -916,7 +955,7 @@ class Program:
                     last = self.run(m[7], vals, machine)
                     out = re.search(r"(\w+) = $", body[:m.start()])
                     if out:
-                        env[out[1]][:] = last
+                        env.setdefault(out[1], [None] * 4)[:] = last
                 i = end + 1
 
     def asm(self, text, env, machine):
@@ -969,6 +1008,7 @@ class Vu0Helpers(unittest.TestCase):
                '#include "ffx/vu0_lib.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
                '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
                '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"',
+               '#include "game/op/opf_vu0.h"', '#include "game/battle/ms_vu0.h"', '#include "game/tk/tk_vu0.h"', '#include "game/atel/atel_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',

@@ -3,7 +3,7 @@
 #include "common.h"
 
 float fabsf(float);
-#include "vu0.h"
+#include "tk_vu0.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
@@ -499,40 +499,13 @@ void TkMtCalcSplineAt(float *out, Vec4 *pts, s32 n, s32 mode, float t)
         w[1] = u * om + 0.5f;
         w[0] = om * om * 0.5f;
         p += idx;
-        __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                         "lqc2     $vf1, 0x0(%1)\n"
-                         "lqc2     $vf2, 0x10(%1)\n"
-                         "lqc2     $vf3, 0x20(%1)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf4x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf4y\n"
-                         "vmaddz.xyzw $vf5, $vf3, $vf4z\n"
-                         "sqc2     $vf5, 0x0(%2)"
-                         :
-                         : "r"(w), "r"(p), "r"(out)
-                         : "memory");
+        tk_spline3_point(out, w, p);
     } else {
         w[2] = u;
         w[0] = u - 1.0f;
         w[1] = 1.0f - (u + u);
         p += idx;
-        __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                         "lqc2     $vf1, 0x0(%1)\n"
-                         "lqc2     $vf2, 0x10(%1)\n"
-                         "lqc2     $vf3, 0x20(%1)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf4x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf4y\n"
-                         "vmaddz.xyzw $vf5, $vf3, $vf4z\n"
-                         "vmul.xyzw $vf6, $vf5, $vf5\n"
-                         "vaddy.x  $vf6, $vf6, $vf6y\n"
-                         "vaddz.x  $vf6, $vf6, $vf6z\n"
-                         "vrsqrt   Q, $vf0w, $vf6x\n"
-                         "vwaitq\n"
-                         "vmulq.xyz $vf6, $vf5, Q\n"
-                         "vaddx.w  $vf6, $vf0, $vf0x\n"
-                         "sqc2     $vf6, 0x0(%2)"
-                         :
-                         : "r"(w), "r"(p), "r"(out)
-                         : "memory");
+        tk_spline3_tangent(out, w, p);
     }
 }
 
@@ -603,45 +576,14 @@ void TkMtCalcSpline3At(float *out, Vec4 *pts, s32 n, s32 mode, float t)
         w[0] = u;
         w[3] = u3h / 3.0f;
         p += idx;
-        __asm__ volatile("lqc2     $vf5, 0x0(%0)\n"
-                         "lqc2     $vf1, 0x0(%1)\n"
-                         "lqc2     $vf2, 0x10(%1)\n"
-                         "lqc2     $vf3, 0x20(%1)\n"
-                         "lqc2     $vf4, 0x30(%1)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf5x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf5y\n"
-                         "vmaddaz.xyzw ACC, $vf3, $vf5z\n"
-                         "vmaddw.xyzw $vf6, $vf4, $vf5w\n"
-                         "sqc2     $vf6, 0x0(%2)"
-                         :
-                         : "r"(w), "r"(p), "r"(out)
-                         : "memory");
+        tk_spline4_point(out, w, p);
     } else {
         w[0] = u * -0.5f * u + u - 0.5f;
         w[1] = u * 1.5f * u - (u + u);
         w[2] = u * -1.5f * u + u + 0.5f;
         w[3] = u * 0.5f * u;
         p += idx;
-        __asm__ volatile("lqc2     $vf5, 0x0(%0)\n"
-                         "lqc2     $vf1, 0x0(%1)\n"
-                         "lqc2     $vf2, 0x10(%1)\n"
-                         "lqc2     $vf3, 0x20(%1)\n"
-                         "lqc2     $vf4, 0x30(%1)\n"
-                         "vmulax.xyzw ACC, $vf1, $vf5x\n"
-                         "vmadday.xyzw ACC, $vf2, $vf5y\n"
-                         "vmaddaz.xyzw ACC, $vf3, $vf5z\n"
-                         "vmaddw.xyzw $vf6, $vf4, $vf5w\n"
-                         "vmul.xyzw $vf7, $vf6, $vf6\n"
-                         "vaddy.x  $vf7, $vf7, $vf7y\n"
-                         "vaddz.x  $vf7, $vf7, $vf7z\n"
-                         "vrsqrt   Q, $vf0w, $vf7x\n"
-                         "vwaitq\n"
-                         "vmulq.xyz $vf7, $vf6, Q\n"
-                         "vaddx.w  $vf7, $vf0, $vf0x\n"
-                         "sqc2     $vf7, 0x0(%2)"
-                         :
-                         : "r"(w), "r"(p), "r"(out)
-                         : "memory");
+        tk_spline4_tangent(out, w, p);
     }
 }
 
@@ -843,29 +785,13 @@ float Math_SegmentNearestTFromCoords(float x0, float y0, float z0, float x1, flo
     v2[0] = x2;
     v2[1] = y2;
     v2[2] = z2;
-    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(v0) : "memory");
-    __asm__ volatile("lqc2 $vf5, 0(%0)" : : "r"(p1) : "memory");
-    __asm__ volatile("lqc2 $vf6, 0(%0)" : : "r"(p2) : "memory");
-    __asm__ volatile("vsub.xyz $vf7, $vf6, $vf5");
-    __asm__ volatile("vsub.xyz $vf8, $vf5, $vf4");
-    __asm__ volatile("vmul.xyz $vf9, $vf7, $vf7");
-    __asm__ volatile("vaddy.x $vf9, $vf9, $vf9y");
-    __asm__ volatile("vaddz.x $vf9, $vf9, $vf9z");
-    __asm__ volatile("sqc2 $vf9, 0(%0)" : : "r"(pr) : "memory");
+    VU0_LQC2(4, 0, v0);
+    VU0_LQC2(5, 0, p1);
+    VU0_LQC2(6, 0, p2);
+    tk_segment_measure();
+    VU0_SQC2(9, 0, pr);
     if (res[0] >= 0.0f) {
-        __asm__ volatile("vdiv     Q, $vf0w, $vf9x\n"
-                         "vmul.xyz $vf9, $vf7, $vf8\n"
-                         "vaddy.x  $vf9, $vf9, $vf9y\n"
-                         "vaddz.x  $vf9, $vf9, $vf9z\n"
-                         "vwaitq\n"
-                         "vmulq.x  $vf9, $vf9, Q\n"
-                         "vsub.x   $vf9, $vf0, $vf9\n"
-                         "vminiw.x $vf9, $vf9, $vf0w\n"
-                         "vmaxx.x  $vf9, $vf9, $vf0x\n"
-                         "sqc2     $vf9, 0(%0)"
-                         :
-                         : "r"(pr)
-                         : "memory");
+        tk_segment_parameter(pr);
         return res[0];
     }
     return 0.0f;
@@ -875,32 +801,9 @@ float Math_SegmentNearestT(float *v0, float *v1, float *v2)
 {
     float res[4];
 
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%1)\n"
-                     "lqc2     $vf6, 0(%2)\n"
-                     "vsub.xyz $vf7, $vf6, $vf5\n"
-                     "vsub.xyz $vf8, $vf5, $vf4\n"
-                     "vmul.xyz $vf9, $vf7, $vf7\n"
-                     "vaddy.x  $vf9, $vf9, $vf9y\n"
-                     "vaddz.x  $vf9, $vf9, $vf9z\n"
-                     "sqc2     $vf9, 0(%3)"
-                     :
-                     : "r"(v0), "r"(v1), "r"(v2), "r"(res)
-                     : "memory");
+    tk_segment_begin(v0, v1, v2, res);
     if (res[0] >= 0.0f) {
-        __asm__ volatile("vdiv     Q, $vf0w, $vf9x\n"
-                         "vmul.xyz $vf9, $vf7, $vf8\n"
-                         "vaddy.x  $vf9, $vf9, $vf9y\n"
-                         "vaddz.x  $vf9, $vf9, $vf9z\n"
-                         "vwaitq\n"
-                         "vmulq.x  $vf9, $vf9, Q\n"
-                         "vsub.x   $vf9, $vf0, $vf9\n"
-                         "vminiw.x $vf9, $vf9, $vf0w\n"
-                         "vmaxx.x  $vf9, $vf9, $vf0x\n"
-                         "sqc2     $vf9, 0(%0)"
-                         :
-                         : "r"(res)
-                         : "memory");
+        tk_segment_parameter(res);
         return res[0];
     }
     return 0.0f;

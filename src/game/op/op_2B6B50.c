@@ -321,8 +321,6 @@ void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
 {
     float col[4] __attribute__((aligned(16)));
     u32 one;
-    u32 t;
-    u32 k;
     u32 res;
 
     Sg_LightGetDir(0, a1);
@@ -330,18 +328,7 @@ void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
     Sg_LightGetDir(2, a1 + 0x20);
     MMI_SQ_ZERO(0x30, a1);
     one = 0x3F800000;
-    VU0_LQC2(28, 0x0, a1);
-    VU0_LQC2(29, 0x10, a1);
-    VU0_LQC2(30, 0x20, a1);
-    VU0_OP("vsub.xyzw $vf28, $vf0, $vf28");
-    VU0_OP("vsub.xyzw $vf29, $vf0, $vf29");
-    VU0_OP("vsub.xyzw $vf30, $vf0, $vf30");
-    VU0_OP("vmove.w $vf28, $vf0");
-    VU0_OP("vmove.w $vf29, $vf0");
-    VU0_OP("vmove.w $vf30, $vf0");
-    VU0_SQC2(28, 0x0, a1);
-    VU0_SQC2(29, 0x10, a1);
-    VU0_SQC2(30, 0x20, a1);
+    op_light_flip_directions(a1);
     *(u32 *)(a1 + 0x0C) = one;
     *(u32 *)(a1 + 0x1C) = one;
     __asm__("");
@@ -352,20 +339,7 @@ void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
     MMI_SQ_ZERO(0x30, a0);
     Sg_LightGetColor(3, col);
     __asm__("" : : "r"(0x70003F00));
-    t = 0xFFFFFFFF;
-    MMI_OP2Z("pextlb", t, t);
-    MMI_OP2Z("pextlh", t, t);
-    VU0_QMTC2_NI(30, t);
-    VU0_OP("vitof0.xyzw $vf30, $vf30");
-    k = 0x43800000;
-    VU0_QMTC2_NI(29, k);
-    VU0_LQC2(31, 0, col);
-    VU0_OP("vmulx.xyzw $vf31, $vf31, $vf29x");
-    VU0_OP("vmini.xyzw $vf31, $vf31, $vf30");
-    VU0_OP("vftoi0.xyzw $vf31, $vf31");
-    VU0_QMFC2_NI(t, 31);
-    MMI_OP2Z("ppach", t, t);
-    MMI_OP2Z("ppacb", res, t);
+    OP_LIGHT_COLOR_RGBA(res, col);
     *a2 = res;
 }
 
@@ -373,27 +347,11 @@ void op_ffxlight_to_omdlight(u8 *a0, u8 *a1, u32 *a2)
 u32 op_ffxambient_to_omdambient(void)
 {
     float col[4] __attribute__((aligned(16)));
-    u32 t;
-    u32 k;
     u32 res;
 
     Sg_LightGetColor(3, col);
     __asm__("" : : "r"(0x70003F00)); /* DEBT(FAKE): the original loads the scratchpad base here and never uses it */
-    t = 0xFFFFFFFF;
-    MMI_OP2Z("pextlb", t, t);
-    MMI_OP2Z("pextlh", t, t);
-    VU0_QMTC2_NI(30, t);
-    VU0_OP("vitof0.xyzw $vf30, $vf30");
-    k = 0x43800000;
-    VU0_QMTC2_NI(29, k);
-    VU0_LQC2(31, 0, col);
-    VU0_OP("vsub.w $vf31, $vf0, $vf0");
-    VU0_OP("vmulx.xyzw $vf31, $vf31, $vf29x");
-    VU0_OP("vmini.xyzw $vf31, $vf31, $vf30");
-    VU0_OP("vftoi0.xyzw $vf31, $vf31");
-    VU0_QMFC2_NI(t, 31);
-    MMI_OP2Z("ppach", t, t);
-    MMI_OP2Z("ppacb", res, t);
+    OP_LIGHT_COLOR_RGB(res, col);
     return res;
 }
 
