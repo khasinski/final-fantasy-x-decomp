@@ -34,7 +34,7 @@ typedef struct {
 extern u64 D_006F2CE0[];
 
 extern void *func_002DB6D8(s32);
-extern void func_002DBA28(void *, u32);
+extern void func_002DBA28(void *, void *);
 extern void *Sg_GetDBuffDC(s32 *p);
 extern void func_01B00BE0(float *, float *, int, float *, float *);
 extern void func_01B03E40(float *, float *);
@@ -260,7 +260,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     p++;
     p->d[0] = 1;
     p->d[1] = 0x45;
-    func_002DBA28(ch, 0xF0000000);
+    func_002DBA28(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     alpha = (u64)fix << 32;
@@ -270,7 +270,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     color[3] = 0x80;
     for (; i < 2; i = next_x) {
         next_x = i + 1;
-        p = (Qword *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
+        p = (i & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
         p->q = 0;
         p->w[0] = 0x7000000C;
         p++;
@@ -417,6 +417,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
         tri = grp->tris;
         if (grp->type == 1) {
             for (i = 0; i < grp->ntris; i++, tri++) {
+                /* DEBT(ORDER): pointer indexing (&proj_buf[tri->vi[k]]) flips addu operand order with sll. */
                 FACE_NORMAL(face, tri->vi[0] * 16 + (u32)proj_buf, tri->vi[1] * 16 + (u32)proj_buf, tri->vi[2] * 16 + (u32)proj_buf);
                 if (face[2] < 0.0f) {
                     continue;
@@ -435,10 +436,10 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
                 p += 3;
                 if (++cnt >= 1) {
                     func_002DA610(0, 0);
-                    func_002DBA28(ch, (u32)pkt | 0x80000000);
+                    func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
                     cnt = 0;
                     info = (info + 1) & 1;
-                    p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                    p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
                     pkt = p;
                     p->q = 0;
                     p->w[0] = 0x7000000C;
@@ -451,9 +452,9 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
             pkt->w[0] = (cnt * 12) | 0x70000000;
             cnt = 0;
             func_002DA610(0, 0);
-            func_002DBA28(ch, (u32)pkt | 0x80000000);
+            func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
             info = (info + 1) & 1;
-            p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+            p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
             pkt = p;
             p->q = 0;
             p->w[0] = 0x7000000C;
@@ -472,6 +473,6 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     p++;
     p->d[0] = 0;
     p->d[1] = 0x45;
-    func_002DBA28(ch, 0xF0000000);
+    func_002DBA28(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }
