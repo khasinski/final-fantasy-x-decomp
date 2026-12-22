@@ -32,7 +32,7 @@ void func_01B02A58(int idx, void *m)
             MsSetChrPos(chr, pos);
         }
     }
-    Ch_SetOrgMatrix(h, (s32)m);
+    Ch_SetOrgMatrix(h, m);
 }
 
 void func_01B02AF8(int idx, int a1, int a2)

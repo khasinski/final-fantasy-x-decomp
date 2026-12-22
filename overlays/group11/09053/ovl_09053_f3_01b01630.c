@@ -14,5 +14,5 @@ void *func_01B01630(int idx)
 
 void *func_01B01668(int idx, int a1)
 {
-    return (void *)MsGetWeaponHandle(func_01B01598(idx), a1);
+    return MsGetWeaponHandle(func_01B01598(idx), a1);
 }
