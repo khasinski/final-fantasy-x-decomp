@@ -1,20 +1,15 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 typedef struct Ctx3088 Ctx3088;
-typedef struct Node3088 Node3088;
+typedef struct EgoSpinAng EgoSpinAng;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*unk1C)(Ctx3088 *);
-} Vtbl3088;
-
-struct Node3088 {
-    Vtbl3088 *vtable;
-    Node3088 *prev;
-    Node3088 *next;
-    Node3088 *first;
-    Node3088 *last;
-    Node3088 *parent;
+struct EgoSpinAng {
+    EgoClass *klass;
+    EgoSpinAng *prev;
+    EgoSpinAng *next;
+    EgoSpinAng *first;
+    EgoSpinAng *last;
+    EgoSpinAng *parent;
     u16 count;
     u8 unk1A;
     u8 unk1B;
@@ -33,22 +28,22 @@ struct Node3088 {
 };
 
 struct Ctx3088 {
-    Node3088 *node;
+    EgoSpinAng *node;
     u8 unk04;
     u8 unk05;
 };
 
 void func_01B03088(Ctx3088 *ctx) {
-    Node3088 *n = ctx->node;
+    EgoSpinAng *n = ctx->node;
 
     if (n->unk1A == ctx->unk05) {
         ctx->unk04 = 0;
     } else {
-        Node3088 *cur = n->last;
+        EgoSpinAng *cur = n->last;
         while (cur != n) {
             ctx->node = cur;
             cur = cur->next;
-            ctx->node->vtable->unk1C(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)ctx);
         }
         ctx->node = n;
         n->unk1A = ctx->unk05;
@@ -56,7 +51,7 @@ void func_01B03088(Ctx3088 *ctx) {
     }
 
     if (ctx->unk04 & 1) {
-        Node3088 *v = ctx->node;
+        EgoSpinAng *v = ctx->node;
         s32 x = (s32)((float)v->unk3C * v->unk48);
         s32 y = (s32)((float)v->unk40 * v->unk48);
         s32 z = (s32)((float)v->unk44 * v->unk48);

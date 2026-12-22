@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ego.h"
 
 typedef struct {
     u8 *p00;
@@ -11,24 +11,24 @@ typedef struct {
     u8 b12;
 } Arg4DC8_09317;
 
-typedef struct Node4E48 {
-    void *vtbl;
-    struct Node4E48 *prev;
-    struct Node4E48 *next;
-    struct Node4E48 *tail;
-    struct Node4E48 *head;
-    struct Node4E48 *parent;
+typedef struct EgdBlur {
+    EgoClass *klass;
+    struct EgdBlur *prev;
+    struct EgdBlur *next;
+    struct EgdBlur *tail;
+    struct EgdBlur *head;
+    struct EgdBlur *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
-} Node4E48;
+} EgdBlur;
 
 typedef struct {
-    Node4E48 *node;
-    Node4E48 *parent;
+    EgdBlur *node;
+    EgdBlur *parent;
 } Arg4E48_09317;
 
-extern u8 D_01B02890[];
+extern EgoClass D_01B02890; /* EgdBlur */
 
 void func_01B04DC8(Arg4DC8_09317 *a0)
 {
@@ -54,10 +54,10 @@ void func_01B04DC8(Arg4DC8_09317 *a0)
 
 void func_01B04E48(Arg4E48_09317 *a0)
 {
-    Node4E48 *n = a0->node;
-    Node4E48 *p = a0->parent;
+    EgdBlur *n = a0->node;
+    EgdBlur *p = a0->parent;
 
-    n->vtbl = D_01B02890;
+    n->klass = &D_01B02890;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

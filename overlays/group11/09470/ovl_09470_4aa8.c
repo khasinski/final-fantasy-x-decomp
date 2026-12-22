@@ -1,13 +1,13 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node_09470_4aa8 Node_09470_4aa8;
-struct Node_09470_4aa8 {
-    void *vtable;
-    Node_09470_4aa8 *prev;
-    Node_09470_4aa8 *next;
-    Node_09470_4aa8 *tail;
-    Node_09470_4aa8 *head;
-    Node_09470_4aa8 *parent;
+typedef struct EgoChrOvr EgoChrOvr;
+struct EgoChrOvr {
+    EgoClass *klass;
+    EgoChrOvr *prev;
+    EgoChrOvr *next;
+    EgoChrOvr *tail;
+    EgoChrOvr *head;
+    EgoChrOvr *parent;
     u16 h18;
     u8 b1A;
     u8 b1B;
@@ -25,8 +25,8 @@ struct Node_09470_4aa8 {
 };
 
 typedef struct {
-    Node_09470_4aa8 *obj;
-    Node_09470_4aa8 *parent;
+    EgoChrOvr *obj;
+    EgoChrOvr *parent;
     void *p08;
     u32 p0C;
 } Arg4AA8;
@@ -36,18 +36,18 @@ typedef struct {
     s32 w04;
 } Call5C58_09470_4aa8;
 
-extern u32 D_01B02E00;
+extern EgoClass D_01B02E00; /* EgoChrOvr */
 extern void func_1B05C58(Call5C58_09470_4aa8 *);
 
 void ovl_09470_4aa8(Arg4AA8 *a)
 {
-    Node_09470_4aa8 *a3 = a->obj;
-    Node_09470_4aa8 *a1 = a->parent;
+    EgoChrOvr *a3 = a->obj;
+    EgoChrOvr *a1 = a->parent;
     void *p08;
     u32 p0C;
     Call5C58_09470_4aa8 c;
 
-    a3->vtable = &D_01B02E00;
+    a3->klass = &D_01B02E00;
     a3->b1A = 0xFF;
     a3->head = a3;
     a3->tail = a3;

@@ -1,14 +1,14 @@
-#include "common.h"
+#include "ego.h"
 
-extern void *D_01B19A00[];
+extern EgoClass D_01B19A00; /* EgoLzr */
 
-typedef struct Node20038 {
-    void *vtable;
-    struct Node20038 *prev;
-    struct Node20038 *next;
-    struct Node20038 *tail;
-    struct Node20038 *head;
-    struct Node20038 *parent;
+typedef struct EgoLzr {
+    EgoClass *klass;
+    struct EgoLzr *prev;
+    struct EgoLzr *next;
+    struct EgoLzr *tail;
+    struct EgoLzr *head;
+    struct EgoLzr *parent;
     u16 child_count;
     u8 flag_1a;
     u8 flag_1b;
@@ -22,19 +22,19 @@ typedef struct Node20038 {
     int f3F4;
     int f3F8;
     int f3FC;
-} Node20038;
+} EgoLzr;
 
 typedef struct {
-    Node20038 *obj;
-    Node20038 *parent;
+    EgoLzr *obj;
+    EgoLzr *parent;
     void *f08;
     void *f0C;
 } Arg20038;
 
 void func_01B20038(Arg20038 *a0)
 {
-    Node20038 *a2 = a0->obj;
-    Node20038 *v1 = a0->parent;
+    EgoLzr *a2 = a0->obj;
+    EgoLzr *v1 = a0->parent;
 
     a2->flag_1a = 0xFF;
     a2->head = a2;
@@ -56,12 +56,16 @@ void func_01B20038(Arg20038 *a0)
 
     {
         void *f08 = a0->f08;
-        Node20038 *v1p;
+        EgoLzr *v1p;
         void *f0C;
         a2->f3EC = 0;
         v1p = a0->obj;
         f0C = a0->f0C;
-        v1p->vtable = D_01B19A00;
+        {
+            EgoClass *klass = &D_01B19A00;
+            /* DEBT(ORDER): Preserve the descriptor store before f3F0. */
+            __builtin_memcpy(&v1p->klass, &klass, sizeof(klass));
+        }
         a2->f3F0 = f0C;
         a2->f3E0 = f08;
     }

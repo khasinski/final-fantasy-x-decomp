@@ -1,13 +1,13 @@
-#include "common.h"
+#include "ego.h"
 
 #include "ovl_resident.h"
-typedef struct Node6338 {
-    void *vtable;           /* 0x00 (0) */
-    struct Node6338 *p04;   /* 0x04 (4) */
-    struct Node6338 *p08;   /* 0x08 (8) */
-    struct Node6338 *p0C;   /* 0x0C (12) */
-    struct Node6338 *p10;   /* 0x10 (16) */
-    struct Node6338 *p14;   /* 0x14 (20) */
+typedef struct EgoMovMat {
+    EgoClass *klass;           /* 0x00 (0) */
+    struct EgoMovMat *p04;   /* 0x04 (4) */
+    struct EgoMovMat *p08;   /* 0x08 (8) */
+    struct EgoMovMat *p0C;   /* 0x0C (12) */
+    struct EgoMovMat *p10;   /* 0x10 (16) */
+    struct EgoMovMat *p14;   /* 0x14 (20) */
     u16 h18;                /* 0x18 (24) */
     u8 b1A;                 /* 0x1A (26) */
     u8 b1B;                 /* 0x1B (27) */
@@ -33,11 +33,11 @@ typedef struct Node6338 {
     float f150;             /* 0x150 (336) */
     s32 w154;               /* 0x154 (340) */
     s32 w158;               /* 0x158 (344) */
-} Node6338;
+} EgoMovMat;
 
 typedef struct {
-    Node6338 *p0;   /* 0x00 */
-    Node6338 *p4;   /* 0x04 */
+    EgoMovMat *p0;   /* 0x00 */
+    EgoMovMat *p4;   /* 0x04 */
     s32 w8;         /* 0x08 */
     s32 wC;         /* 0x0C */
     s32 w10;        /* 0x10 */
@@ -47,12 +47,12 @@ typedef struct {
 extern u8 g_sym_0680[];
 extern u8 g_sym_0690[];
 extern u8 g_sym_06c0[];
-extern u8 g_sym_37c0[];
+extern EgoClass g_sym_37c0; /* EgoMovMat */
 
 void ovl_09556_01b06338(Msg6338 *msg)
 {
-    Node6338 *n = msg->p0;
-    Node6338 *parent = msg->p4;
+    EgoMovMat *n = msg->p0;
+    EgoMovMat *parent = msg->p4;
     void *m60;
 
     n->b1A = 0xFF;
@@ -104,5 +104,5 @@ void ovl_09556_01b06338(Msg6338 *msg)
     func_002DD0C0(n->m20, m60);
     func_002DD0B0(n->v130, g_sym_0680);
 
-    msg->p0->vtable = g_sym_37c0;
+    msg->p0->klass = &g_sym_37c0;
 }

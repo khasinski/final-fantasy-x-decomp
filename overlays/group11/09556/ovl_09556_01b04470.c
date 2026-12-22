@@ -1,4 +1,5 @@
 /* Draw_09556 a fading trail of rotating sprites along the sixteen most recent source positions. */
+#include "p6_short_visit.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 
@@ -18,12 +19,8 @@ typedef struct {
     TrailSource *source;
     u8 flags, mark;
 } Visit_09556;
-typedef struct {
-    void *slots[7];
-    void (*visit)(Visit_09556 *);
-} Methods_09556;
 struct TrailSource {
-    Methods_09556 *methods;
+    EgoClass *klass;
     u8 pad04[0xcc];
     Vector position;
 };
@@ -104,7 +101,7 @@ void func_01B04470(Task_09556 *task)
 
     work.visit.source = trail->source;
     work.visit.mark = D_01B008E4;
-    work.visit.source->methods->visit(&work.visit);
+    work.visit.source->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&work.visit);
 retry:
     switch (trail->state) {
     case 0:

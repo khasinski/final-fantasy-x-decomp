@@ -1,16 +1,16 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09316 (0x01B03200..0x01B03380)
  * Shared across open battle-effect containers (2 functions, 384 bytes)
  */
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node3200 Node3200;
-struct Node3200 {
-    void **vtable;       /* 0x00 */
-    Node3200 *prev;      /* 0x04 */
-    Node3200 *next;      /* 0x08 */
-    Node3200 *child_h;   /* 0x0C */
-    Node3200 *child_t;   /* 0x10 */
-    Node3200 *parent;    /* 0x14 */
+typedef struct EgoChrs EgoChrs;
+struct EgoChrs {
+    EgoClass *klass;       /* 0x00 */
+    EgoChrs *prev;      /* 0x04 */
+    EgoChrs *next;      /* 0x08 */
+    EgoChrs *child_h;   /* 0x0C */
+    EgoChrs *child_t;   /* 0x10 */
+    EgoChrs *parent;    /* 0x14 */
     u16 child_cnt;       /* 0x18 */
     u8 flag1A;           /* 0x1A */
     u8 flag1B;           /* 0x1B */
@@ -22,13 +22,13 @@ struct Node3200 {
 };
 
 typedef struct CtorArg3200 {
-    Node3200 *self;
-    Node3200 *parent;
+    EgoChrs *self;
+    EgoChrs *parent;
     int unk08;
     int chr;
 } CtorArg3200;
 
-extern void *D_01B01DA0[];
+extern EgoClass D_01B01DA0; /* EgoChrs */
 
 u8 *func_001E4F58(int chr, int *out_cnt);
 void func_01B04A38(void *m);
@@ -39,17 +39,17 @@ void func_01B03200(CtorArg3200 *a0)
 {
     struct {
         u8 *item;
-        Node3200 *parent;
+        EgoChrs *parent;
         int idx;
         u8 flag;
     } m;
-    Node3200 *s = a0->self;
-    Node3200 *p = a0->parent;
+    EgoChrs *s = a0->self;
+    EgoChrs *p = a0->parent;
     u8 *list;
     int i;
     u8 *it;
 
-    s->vtable = D_01B01DA0;
+    s->klass = &D_01B01DA0;
     s->flag1A = 0xFF;
     s->child_t = s;
     s->child_h = s;
@@ -79,11 +79,11 @@ void func_01B03200(CtorArg3200 *a0)
     }
 }
 
-void func_01B03308(Node3200 **a0)
+void func_01B03308(EgoChrs **a0)
 {
     u8 *m0;
     u8 *m1;
-    Node3200 *s = *a0;
+    EgoChrs *s = *a0;
     u8 *it = s->items[0];
     int i;
 

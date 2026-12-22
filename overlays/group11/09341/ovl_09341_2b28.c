@@ -1,23 +1,18 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "chr_vu0.h"
 #include "p1_overlay.h"
-
-typedef struct {
-    u8 pad00[0x1C];
-    void (*visit)(void *);
-} VTable;
 
 typedef struct {
     u8 pad[0x58];
     P1Chr *chr;
 } EffectOwner;
 
-typedef struct Node {
-    VTable *vt;
+typedef struct EgoChrOvr {
+    EgoClass *klass;
     u8 pad04[4];
-    struct Node *next;
+    struct EgoChrOvr *next;
     u8 pad0C[4];
-    struct Node *child;
+    struct EgoChrOvr *child;
     u8 pad14[6];
     u8 visit_stamp;
     u8 pad1B[5];
@@ -43,10 +38,10 @@ typedef struct Node {
     u16 ramp_width;
     s16 countdown;
     u8 bBC;
-} Node;
+} EgoChrOvr;
 
 typedef struct {
-    Node *node;
+    EgoChrOvr *node;
     u8 active;
     u8 stamp;
 } Visitor;
@@ -85,10 +80,10 @@ typedef struct {
     float light_dir[3][4];
     Vec v120;
     Vec v130;
-    Node *arg1;
-    Node *arg2;
-    Node *arg3;
-    Node *arg4;
+    EgoChrOvr *arg1;
+    EgoChrOvr *arg2;
+    EgoChrOvr *arg3;
+    EgoChrOvr *arg4;
 } DrawFrame;
 
 extern s8 D_00373080[];
@@ -112,8 +107,8 @@ extern void func_002DCF48(float (*)[4], float (*)[4]);
 extern void func_002DD068(float *, float *, float);
 extern void func_002F8660(s32);
 
-extern void func_01B02AE0(Node **);
-extern void func_01B03920(Node **);
+extern void func_01B02AE0(EgoChrOvr **);
+extern void func_01B03920(EgoChrOvr **);
 
 /* Keep repeated stack addresses local to each vector-library call. */
 static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
@@ -154,8 +149,8 @@ void func_01B02B28(Visitor *visitor)
     register s32 r_7 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
     DrawFrame frame;
-    Node *root = visitor->node;
-    Node *node;
+    EgoChrOvr *root = visitor->node;
+    EgoChrOvr *node;
     float scale;
     float f94;
     float f98;
@@ -163,11 +158,11 @@ void func_01B02B28(Visitor *visitor)
     if (root->visit_stamp == visitor->stamp) {
         visitor->active = 0;
     } else {
-        Node *child = root->child;
+        EgoChrOvr *child = root->child;
         while (child != root) {
             visitor->node = child;
             child = child->next;
-            visitor->node->vt->visit(visitor);
+            visitor->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)visitor);
         }
         visitor->node = root;
         root->visit_stamp = visitor->stamp;

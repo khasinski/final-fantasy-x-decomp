@@ -2,13 +2,13 @@
 #include "ovl_09468_node.h"
 #include "ovl_resident.h"
 
-extern u8 g_ovl_dat_1650[];
+extern EgoClass g_ovl_dat_1650; /* EgoWotPart */
 extern void fn_ovl_2728(void *arg0, void *arg1);
 
 void ovl_09468_2ac8(Msg2AC8 *m) {
     Ovl9468Node *o = m->obj;
     Ovl9468Node *p = m->parent;
-    o->vtbl = g_ovl_dat_1650;
+    o->klass = &g_ovl_dat_1650;
     o->b1A = 0xFF;
     o->head = o;
     o->tail = o;

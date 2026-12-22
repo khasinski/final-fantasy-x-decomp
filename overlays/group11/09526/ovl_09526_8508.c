@@ -1,16 +1,11 @@
 /* EE Battle-Effect Overlay: group 0x11, file 09526 (0x01B08508, -O0, shared across 19 containers)
  * Load base: 0x01B00000, .text: 0x01B08508..0x01B085C8 (1 function)
  */
-#include "common.h"
+#include "p6_short_visit.h"
 
 typedef struct Msg8508 Msg8508;
-typedef struct Vtbl8508 {
-    void *fn[7];
-    void (*update)(Msg8508 *);
-} Vtbl8508;
-
 typedef struct Parent8508 {
-    Vtbl8508 *vtable;
+    EgoClass *klass;
     u8 pad04[0x9C];
     float mtxA0[4][4];
 } Parent8508;
@@ -47,7 +42,7 @@ void func_01B08508(register Msg8508 *m)
 
         sub.obj = p->parent;
         sub.f5 = m->f5;
-        sub.obj->vtable->update((Msg8508 *)&sub);
+        sub.obj->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
         func_002DCE08(p->pos20, p->parent->mtxA0, p->pos30);
     }
 }

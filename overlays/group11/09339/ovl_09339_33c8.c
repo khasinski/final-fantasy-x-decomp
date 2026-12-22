@@ -1,27 +1,27 @@
 /* Shared 09339-family -O0 init helper (136 B, 6 containers). */
-#include "common.h"
+#include "ego.h"
 
 typedef struct {
-    void *vtbl;
+    EgoClass *klass;
     u8 pad04[0x28];
     float f2c;
     u32 w30;
     u32 w34;
-} Ovl09339Obj;
+} EgoOptpos;
 
 typedef struct {
-    Ovl09339Obj *obj;
+    EgoOptpos *obj;
     u32 w04;
     u32 w08;
     u32 w0c;
 } OvlArgs_09339_33c8;
 
-extern u8 g_vtbl_0fb8[];
+extern EgoClass g_vtbl_0fb8; /* EgoOptpos */
 extern void fn_ovl_3580(OvlArgs_09339_33c8 *);
 
 void ovl_09339_33c8(OvlArgs_09339_33c8 *a0)
 {
-    a0->obj->vtbl = g_vtbl_0fb8;
+    a0->obj->klass = &g_vtbl_0fb8;
     fn_ovl_3580(a0);
     a0->obj->f2c = 1.0f;
     a0->obj->w30 = a0->w08;

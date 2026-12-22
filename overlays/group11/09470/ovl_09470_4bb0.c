@@ -1,23 +1,18 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 #include "ovl_resident.h"
 #include "p1_overlay.h"
-typedef struct {
-    u8 pad00[0x1C];
-    void (*visit)(void *);
-} VTable_09470_4bb0;
 
-typedef struct Chr Chr;
 typedef struct {
     u8 pad[0x58];
-    Chr *chr;
+    P1Chr *chr;
 } EffectOwner_09470_4bb0;
-typedef struct Node_09470_4bb0 {
-    VTable_09470_4bb0 *vt;
+typedef struct EgoChrOvr {
+    EgoClass *klass;
     u8 pad04[4];
-    struct Node_09470_4bb0 *next;
+    struct EgoChrOvr *next;
     u8 pad0C[4];
-    struct Node_09470_4bb0 *child;
+    struct EgoChrOvr *child;
     u8 pad14[6];
     u8 visit_stamp;
     u8 pad1B[0x65];
@@ -34,10 +29,10 @@ typedef struct Node_09470_4bb0 {
     u16 flags;
     u8 padB6[4];
     s16 countdown;
-} Node_09470_4bb0;
+} EgoChrOvr;
 
 typedef struct {
-    Node_09470_4bb0 *node;
+    EgoChrOvr *node;
     u8 active;
     u8 stamp;
 } Visitor_09470_4bb0;
@@ -73,11 +68,11 @@ extern Copy16_09470_4bb0 D_01B701D0;
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
-extern float func_00110AF0(Chr *);
+extern float func_00110AF0(P1Chr *);
 
 extern void func_01B03F40(DrawCtx_09470_4bb0 *);
-extern void func_01B04B68(Node_09470_4bb0 **);
-extern void func_01B04EC8(Node_09470_4bb0 **);
+extern void func_01B04B68(EgoChrOvr **);
+extern void func_01B04EC8(EgoChrOvr **);
 
 typedef struct {
     float mtx[4][4];
@@ -87,8 +82,8 @@ typedef struct {
     float light_dir[3][4];
     Vec v120;
     Vec v130;
-    Node_09470_4bb0 *arg1;
-    Node_09470_4bb0 *arg2;
+    EgoChrOvr *arg1;
+    EgoChrOvr *arg2;
 } DrawFrame_09470_4bb0;
 
 /* Keep repeated stack addresses local to each vector-library call. */
@@ -127,8 +122,8 @@ static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
 void func_01B04BB0(Visitor_09470_4bb0 *visitor)
 {
     DrawFrame_09470_4bb0 frame;
-    Node_09470_4bb0 *root = visitor->node;
-    Node_09470_4bb0 *node;
+    EgoChrOvr *root = visitor->node;
+    EgoChrOvr *node;
     float scale;
     float f94;
     float f98;
@@ -136,11 +131,11 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
     if (root->visit_stamp == visitor->stamp) {
         visitor->active = 0;
     } else {
-        Node_09470_4bb0 *child = root->child;
+        EgoChrOvr *child = root->child;
         while (child != root) {
             visitor->node = child;
             child = child->next;
-            visitor->node->vt->visit(visitor);
+            visitor->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)visitor);
         }
         visitor->node = root;
         root->visit_stamp = visitor->stamp;

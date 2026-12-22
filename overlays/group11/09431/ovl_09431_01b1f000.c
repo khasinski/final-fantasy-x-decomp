@@ -1,25 +1,25 @@
-#include "common.h"
+#include "p6_node.h"
 #include "ovl_resident.h"
 
 typedef struct MsgF000 MsgF000;
-typedef struct NodeF000 NodeF000;
+typedef struct EgoLinePos EgoLinePos;
 
-struct NodeF000 {
-    void **vtable;   /* 0x00 */
+struct EgoLinePos {
+    EgoClass *klass;   /* 0x00 */
     u8 pad04[0x04];  /* 0x04 */
-    NodeF000 *next;  /* 0x08 */
+    EgoLinePos *next;  /* 0x08 */
     u8 pad0C[0x04];  /* 0x0C */
-    NodeF000 *first; /* 0x10 */
+    EgoLinePos *first; /* 0x10 */
     u8 pad14[0x06];  /* 0x14 */
     u8 tag;          /* 0x1A */
     u8 pad1B[0x05];  /* 0x1B */
     float v20[3];    /* 0x20 */
     float f2C;       /* 0x2C */
-    NodeF000 *p30;   /* 0x30 */
+    EgoLinePos *p30;   /* 0x30 */
 };
 
 struct MsgF000 {
-    NodeF000 *node;
+    EgoLinePos *node;
     u8 flags;
     u8 tag;
     u8 pad[10];
@@ -38,16 +38,16 @@ extern void g_fn_1f1c0(void *);
 
 void func_01B1F000(MsgF000 *a0)
 {
-    NodeF000 *node = a0->node;
+    EgoLinePos *node = a0->node;
 
     if (node->tag == a0->tag) {
         a0->flags = 0;
     } else {
-        NodeF000 *c = node->first;
+        EgoLinePos *c = node->first;
         while (c != node) {
             a0->node = c;
             c = c->next;
-            ((void (*)(MsgF000 *))a0->node->vtable[7])(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)a0);
         }
         a0->node = node;
         node->tag = a0->tag;
@@ -58,11 +58,11 @@ void func_01B1F000(MsgF000 *a0)
         QueryF000 m0;
         MsgF000 m1;
         void *m2[4];
-        NodeF000 *s0 = a0->node;
+        EgoLinePos *s0 = a0->node;
 
         m1.node = s0->p30;
         m1.tag = a0->tag;
-        ((void (*)(MsgF000 *))m1.node->vtable[7])(&m1);
+        m1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m1);
 
         m0.p0 = s0->p30;
         g_fn_1f758(&m0);

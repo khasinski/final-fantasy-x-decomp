@@ -1,23 +1,18 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 #include "ovl_resident.h"
-typedef struct Node_09341_2610 Node_09341_2610;
+typedef struct EgoChrMat2 EgoChrMat2;
 typedef struct TravArg TravArg;
-
-typedef struct {
-    u8 pad00[0x1C];
-    void (*fn1C)(TravArg *);
-} VTable_09341_2610;
 
 #include "../../types/Vec128.h"
 
-struct Node_09341_2610 {
-    VTable_09341_2610 *vtable;
-    Node_09341_2610 *prev;
-    Node_09341_2610 *next;
-    Node_09341_2610 *tail;
-    Node_09341_2610 *head;
-    Node_09341_2610 *parent;
+struct EgoChrMat2 {
+    EgoClass *klass;
+    EgoChrMat2 *prev;
+    EgoChrMat2 *next;
+    EgoChrMat2 *tail;
+    EgoChrMat2 *head;
+    EgoChrMat2 *parent;
     u16 h18;
     u8 b1A;
     u8 b1B;
@@ -32,11 +27,11 @@ struct Node_09341_2610 {
     u8 pad140[0xC];
     u8 b14C;
     u8 pad14D[3];
-    Node_09341_2610 *p150;
+    EgoChrMat2 *p150;
 };
 
 struct TravArg {
-    Node_09341_2610 *node;
+    EgoChrMat2 *node;
     u8 b04;
     u8 b05;
 };
@@ -56,16 +51,16 @@ extern u8 D_01B00750;
 
 void ovl_09341_2610(TravArg *s1)
 {
-    Node_09341_2610 *s4 = s1->node;
+    EgoChrMat2 *s4 = s1->node;
 
     if (s4->b1A == s1->b05) {
         s1->b04 = 0;
     } else {
-        Node_09341_2610 *s0 = s4->head;
+        EgoChrMat2 *s0 = s4->head;
         while (s0 != s4) {
             s1->node = s0;
             s0 = s0->next;
-            s1->node->vtable->fn1C(s1);
+            s1->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)s1);
         }
         s1->node = s4;
         s4->b1A = s1->b05;
@@ -79,7 +74,7 @@ void ovl_09341_2610(TravArg *s1)
         Call2_09341_2610 c;
         Call2_09341_2610 *cp;
         float (*m60)[4];
-        Node_09341_2610 *a1;
+        EgoChrMat2 *a1;
 
         {
             u8 b05 = s1->b05;
@@ -88,14 +83,14 @@ void ovl_09341_2610(TravArg *s1)
             ta.b05 = b05;
             ta.node = a1;
             {
-                VTable_09341_2610 *vt = a1->vtable;
-                vt->fn1C(&ta);
+                EgoClass *klass = a1->klass;
+                klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&ta);
             }
         }
 
         cp = &c;
         {
-            Node_09341_2610 *v0 = s4->p150;
+            EgoChrMat2 *v0 = s4->p150;
             cp->p00 = v0;
         }
         cp->p04 = vec10.v;
@@ -110,7 +105,7 @@ void ovl_09341_2610(TravArg *s1)
         func_002DD068(s4->mat20[2], s4->mat60[2], 0.001f);
 
         {
-            Node_09341_2610 *v1 = s4->p150;
+            EgoChrMat2 *v1 = s4->p150;
             c.p04 = s4->vec50;
             c.p00 = v1;
         }

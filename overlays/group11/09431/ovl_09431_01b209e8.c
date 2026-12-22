@@ -1,25 +1,25 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
 typedef unsigned long u64;
 
-typedef struct Node209E8 {
-    void **vtbl;              /* 0x00 */
-    struct Node209E8 *prev;   /* 0x04 */
-    struct Node209E8 *next;   /* 0x08 */
-    struct Node209E8 *tail;   /* 0x0C */
-    struct Node209E8 *head;   /* 0x10 */
-    struct Node209E8 *parent; /* 0x14 */
+typedef struct EgoOmd {
+    EgoClass *klass;              /* 0x00 */
+    struct EgoOmd *prev;   /* 0x04 */
+    struct EgoOmd *next;   /* 0x08 */
+    struct EgoOmd *tail;   /* 0x0C */
+    struct EgoOmd *head;   /* 0x10 */
+    struct EgoOmd *parent; /* 0x14 */
     u16 child_count;          /* 0x18 */
     u8 visit_id;              /* 0x1A */
     u8 b1B;                   /* 0x1B */
     u8 *p1C;                  /* 0x1C */
     u8 *p20;                  /* 0x20 */
     u32 rgba24;               /* 0x24 */
-} Node209E8;
+} EgoOmd;
 
 typedef struct Visit209E8 {
-    Node209E8 *node;
+    EgoOmd *node;
     u8 visited;
     u8 visit_id;
 } Visit209E8;
@@ -60,8 +60,8 @@ void ovl_09431_01b209f0(Visit209E8 *it)
 {
     float mtx[4][4];
     DrawCtx209F0 dctx;
-    Node209E8 *root = it->node;
-    Node209E8 *n;
+    EgoOmd *root = it->node;
+    EgoOmd *n;
 
     if (root->visit_id == it->visit_id) {
         it->visited = 0;
@@ -70,7 +70,7 @@ void ovl_09431_01b209f0(Visit209E8 *it)
         while (n != root) {
             it->node = n;
             n = n->next;
-            ((void (*)(Visit209E8 *))it->node->vtbl[7])(it);
+            it->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)it);
         }
         it->node = root;
         root->visit_id = it->visit_id;
@@ -78,7 +78,7 @@ void ovl_09431_01b209f0(Visit209E8 *it)
     }
 
     if (it->visited & 1) {
-        Node209E8 *cur = it->node;
+        EgoOmd *cur = it->node;
         u8 *p20 = cur->p20;
 
         dctx.w00 = 28;
