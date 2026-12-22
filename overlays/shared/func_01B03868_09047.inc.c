@@ -12,7 +12,7 @@ void SHARED_FN(register P6Iter *it)
     while (n != root) {
         it->cur = n;
         n = n->prev;
-        it->cur->vt->fn[7](it);
+        it->cur->vt->descriptor.methods[EGO_NODE_VISIT].visit(it);
     }
     it->cur = root;
     root->mark = it->mark;

@@ -120,38 +120,10 @@ typedef struct {
     int val;
 } P6PartControl;
 
-/* F2 task ring */
-typedef struct P6Link {
-    P6NodeVt *vt;           /* 0x00 */
-    struct P6Link *next;    /* 0x04 */
-    struct P6Link *prev;    /* 0x08 */
-} P6Link;
-
-typedef struct P6Task {
-    P6NodeVt *vt;           /* 0x00 */
-    P6Link ring;            /* 0x04 */
-    u32 flags;              /* 0x10 bit0: ring empty */
-} P6Task;
-
-typedef struct P6TaskArg {
-    P6Task *task;
-    P6Link *link;
-} P6TaskArg;
-
-/* F2 task object: a ring node with a callback */
-typedef struct P6TaskObj {
-    P6NodeVt *vt;           /* 0x00 */
-    struct P6TaskObj *next; /* 0x04 */
-    struct P6TaskObj *prev; /* 0x08 */
-    u32 flags;              /* 0x0C */
-    void (*func)();         /* 0x10 */
-    int arg;                /* 0x14 */
-} P6TaskObj;
-
-typedef struct P6TaskMsg {
-    P6TaskObj *obj;
-    int res;
-} P6TaskMsg;
+/* Older scene declarations call the queue P6Task and its item P6TaskObj. */
+typedef EgoListItm P6Link;
+typedef EgoTaskTag P6Task;
+typedef EgoTask P6TaskObj;
 
 /* F2 positional sound emitter */
 typedef struct P6SeObj {

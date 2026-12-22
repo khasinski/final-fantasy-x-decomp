@@ -79,8 +79,8 @@ typedef struct {
 } P6PosNode50;
 
 /* Each tick advances both clocks and may start the next target. */
-typedef struct {
-    P6TaskObj task;
+typedef struct P6GroupEffect {
+    EgoTask task;
     u32 state;
     float elapsed;
     float elapsed20;

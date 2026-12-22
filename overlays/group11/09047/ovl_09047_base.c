@@ -3,7 +3,7 @@
 /* F2 TU rank 64: base node class methods. Compiled with -O0. */
 
 typedef struct P6Counter {
-    P6NodeVt *vt;           /* 0x00 */
+    EgoNodeClass *vt;       /* 0x00 */
     u16 count;              /* 0x04 */
 } P6Counter;
 
@@ -11,8 +11,8 @@ typedef struct P6CounterArg {
     P6Counter *obj;
 } P6CounterArg;
 
-extern P6NodeVt D_01B025F0;
-extern P6NodeVt D_01B02610;
+extern EgoNodeClass D_01B025F0; /* EgoBs2 */
+extern EgoNodeClass D_01B02610; /* EgoNode */
 
 void func_01B035C8(P6CounterArg *a);
 void func_01B03778(P6AttachArg *arg);

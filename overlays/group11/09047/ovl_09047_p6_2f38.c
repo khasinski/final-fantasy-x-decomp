@@ -1,31 +1,27 @@
-/* Shared P6 -O2 helper (hash 241420, 100B). */
-#include "p6_overlay.h"
+/* 09047 starts a group effect by enqueuing its embedded EgoTask. */
+#include "p6_character_group.h"
+#include "externs.h"
 
-typedef struct {
-    u8 pad00[0x18];
-    int state;          /* 0x18 */
-    float f1C;          /* 0x1C */
-    float f20;          /* 0x20 */
-} P6Eff2F38;
+extern void func_01B02BE8(EgoTaskCall *);
+extern void func_01B0B8A8(EgoTaskInit *);
+extern void func_01B0BCB0(EgoTaskArg *);
 
-extern u8 D_01B008A0[];
-extern void func_01B02BE8(void *);
-extern void func_01B0B8A8(void *);
-extern void func_01B0BCB0(void *);
-
-void func_01B02F38(P6Eff2F38 *eff)
+void func_01B02F38(P6GroupEffect *eff)
 {
-    void *msg[3];
+    union {
+        EgoTaskInit init;
+        EgoTaskArg enqueue;
+    } msg;
 
-    msg[0] = eff;
-    msg[1] = func_01B02BE8;
-    msg[2] = eff;
-    func_01B0B8A8(msg);
+    msg.init.obj = &eff->task;
+    msg.init.func = func_01B02BE8;
+    msg.init.context = eff;
+    func_01B0B8A8(&msg.init);
 
-    msg[0] = D_01B008A0;
-    msg[1] = eff;
-    func_01B0BCB0(msg);
+    msg.enqueue.task = &D_01B008A0;
+    msg.enqueue.link = &eff->task.link;
+    func_01B0BCB0(&msg.enqueue);
 
     eff->state = 0;
-    eff->f1C = eff->f20 = 0.0f;
+    eff->elapsed = eff->elapsed20 = 0.0f;
 }

@@ -1,18 +1,13 @@
-#include "p6_overlay.h"
+#include "ego.h"
 
 /* F2 TU rank 57: task ring maintenance. Compiled with -O0. */
 
-typedef struct P6LinkMsg {
-    P6Link *cur;
-    int w04;
-} P6LinkMsg;
-
 extern int D_01B00040;
 
-void func_01B0BCB0(P6TaskArg *a)
+void func_01B0BCB0(EgoTaskArg *a)
 {
-    P6Link *ring = &a->task->ring;
-    P6Link *link = a->link;
+    EgoListItm *ring = &a->task->ring;
+    EgoListItm *link = a->link;
 
     link->prev = ring->prev;
     link->next = ring;
@@ -21,18 +16,18 @@ void func_01B0BCB0(P6TaskArg *a)
     a->task->flags &= ~1;
 }
 
-void func_01B0BD50(P6TaskArg *a)
+void func_01B0BD50(EgoTaskTag **a)
 {
-    P6Task *task = a->task;
-    P6Link *ring = &task->ring;
-    P6Link *n = ring->prev;
-    P6LinkMsg m;
+    EgoTaskTag *task = *a;
+    EgoListItm *ring = &task->ring;
+    EgoListItm *n = ring->prev;
+    EgoTaskMsg m;
 
     if (D_01B00040 == 0) {
         while (n != ring) {
-            m.cur = n;
+            m.obj = (EgoTask *)n;
             n = n->prev;
-            m.cur->vt->fn[8](&m);
+            m.obj->link.klass->methods[EGO_TASK_RUN].run(&m);
         }
     }
     if (ring->prev == ring) {

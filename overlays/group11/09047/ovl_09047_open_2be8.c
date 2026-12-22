@@ -32,9 +32,9 @@ extern void func_01B08798(P6LinkArg *);
 extern void func_01B0A050(void *);
 extern void func_01B0A088(P6GroupMotion *);
 extern void func_01B0A8F8(P6PartArg *);
-extern void func_01B0B950(void *);
+extern void func_01B0B950(EgoListItm **);
 
-void func_01B02BE8(P6GroupCallback *arg)
+void func_01B02BE8(EgoTaskCall *arg)
 {
     union {
         void *p[6];
@@ -44,7 +44,7 @@ void func_01B02BE8(P6GroupCallback *arg)
         P6PartArg part;
         P6GroupMotion mot;
     } msg;
-    P6GroupEffect *eff = arg->effect;
+    P6GroupEffect *eff = arg->context;
 
     eff->elapsed += 1.0f / 30.0f;
     eff->elapsed20 += 1.0f / 30.0f;
@@ -132,9 +132,8 @@ void func_01B02BE8(P6GroupCallback *arg)
         break;
     case 10000:
         {
-            void *end_msg[1];
-            end_msg[0] = arg->task;
-            func_01B0B950(end_msg);
+            EgoListItm *link = &arg->task->link;
+            func_01B0B950(&link);
         }
         break;
     }

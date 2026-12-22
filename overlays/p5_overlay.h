@@ -10,7 +10,7 @@
 #include "ffx/chr_shade.h"
 
 extern float eff_sin_t[];
-extern u8 D_01B02650[]; /* overlay .data (relocated per container) */
+extern EgoClass D_01B02650; /* overlay .data (relocated per container) */
 
 /* resident: chr */
 int Ch_SetSequence(Chr *chr, int v);

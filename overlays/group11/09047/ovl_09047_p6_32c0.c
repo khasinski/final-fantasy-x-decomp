@@ -2,7 +2,7 @@
 #include "p6_character_group.h"
 #include "ovl_resident.h"
 
-extern P6NodeVt D_01B025B0;
+extern EgoNodeClass D_01B025B0; /* EgoTgts */
 extern void func_01B04870(P6ChrSlotArg *);
 
 void func_01B032C0(P6ChrGroupArg *arg)

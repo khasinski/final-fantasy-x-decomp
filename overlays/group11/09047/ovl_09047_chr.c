@@ -647,7 +647,7 @@ void func_01B067D0(register CharacterNodeInit *a)
 void func_01B068E0(register P5Args *a)
 {
     func_01B03A40(a);
-    a->c->p00 = D_01B02650;
+    a->c->p00 = &D_01B02650;
     a->c->flags = a->a[2].b;
     a->c->chr = a->a[1].chr;
     a->c->flags |= 0x80;
@@ -706,7 +706,7 @@ void func_01B06B40(register P5Args *a)
     if (c->flags & 0x10) {
         m.org = c->org;
         m.b5 = a->a[0].bb[1];
-        m.org->vt->f1C(&m);
+        m.org->klass->methods[EGO_NODE_VISIT].visitOrigin(&m);
     }
     if (c->flags & 0x100) {
         if (!(c->flags & 1)) {
