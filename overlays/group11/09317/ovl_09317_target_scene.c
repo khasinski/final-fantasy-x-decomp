@@ -1,5 +1,5 @@
 /* Target scene callback registered by func_01B04440. */
-#include "common.h"
+#include "ego.h"
 #include "../../vector_ops.h"
 typedef struct {
     u8 bytes[0x54];
@@ -12,7 +12,7 @@ typedef struct {
     s32 count;
 } Collection;
 typedef struct {
-    u8 pad[24];
+    EgoTask task;
     u32 state;
     u8 rest[16];
     u32 frame;
@@ -22,10 +22,6 @@ typedef struct {
     Actor *selected[16];
     u8 follow[1];
 } Scene_09317;
-typedef struct {
-    void *node;
-    Scene_09317 *scene;
-} Task_09317;
 typedef struct {
     u8 hdr[32];
     float v[4];
@@ -315,10 +311,10 @@ static __inline__ void calc_center(float *dst)
     dst[3] = 1.0f;
 }
 
-void func_01B03A58(Task_09317 *task)
+void func_01B03A58(EgoTaskCall *call)
 {
     Collection *c = &D_01B009F0;
-    Scene_09317 *w = task->scene;
+    Scene_09317 *w = call->context;
     int i;
 again:
     switch (w->state) {
@@ -479,7 +475,7 @@ again:
     case 10000:
         call_func_01B06BF0(D_01B010A0);
         call_func_01B06AE8(D_01B010A0);
-        call_func_01B0DB28(task->node);
+        call_func_01B0DB28(&call->task->link);
         break;
     }
     w->frame++;
