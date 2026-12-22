@@ -23,7 +23,8 @@ typedef struct {
     u8 b18;
     u8 b19;
     u8 pad1A[0x2A];
-    s32 arr44[0x20];
+    /* DEBT(TYPE): alias-set-0 union keeps arr44[id] store ordered before w04 = 3. */
+    union { void *p; s32 i; } arr44[0x20];
     void *pC4;
     void *pC8;
     void *pCC;
@@ -143,9 +144,9 @@ s32 ovl_09633_1498(void)
     f98 = &D_01B00F98;
     id = func_01B03098(-1);
     f98->b15 = --id;
-    f98->arr44[id] = func_001B4E58(id);
+    f98->arr44[id].p = func_001B4E58(id);
     f98->b16 = --id;
-    f98->arr44[id] = func_001B4E58(id);
+    f98->arr44[id].p = func_001B4E58(id);
     f98->w04 = 3;
 
     mgr = &D_01B0A0E8;
