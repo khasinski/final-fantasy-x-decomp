@@ -13,7 +13,7 @@ extern int D_01B008F4;
 extern TtRing D_01B008F8;
 extern char D_01B01978[];
 
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 int func_01B01570(char *fmt, ...);
 int func_01B016C8(TtRing *r);
@@ -45,7 +45,7 @@ int func_01B01058(void)
     D_006A3924 = &D_01B005B8;
     func_001AACA0(D_006A3A70);
     func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B005A8;
+    D_006A3BCC = D_01B005A8;
     if (func_0014AA50(0) != 0) {
         func_01B016C8(&D_01B008F8);
     }
