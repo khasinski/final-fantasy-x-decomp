@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad00[0x54];
-    void *p54;
+    s32 p54;
 } Sub28F8;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     Obj28F8 *obj;
 } Arg28F8;
 
-extern void func_001CE2F0(void *, int);
+extern void func_001CE2F0(s32, int);
 extern void func_01B0E408(void **);
 
 void func_01B028F8(Arg28F8 *a)
@@ -31,7 +31,7 @@ void func_01B028F8(Arg28F8 *a)
     }
     if (func_001CE1A8(o->sub->p54) != 0) {
         Sub28F8 *sub;
-        func_001CE050((int)o->sub->p54, 0xB3);
+        func_001CE050(o->sub->p54, 0xB3);
         sub = o->sub;
         func_001CE2F0(sub->p54, 6);
         tmp = a->p00;
@@ -53,6 +53,6 @@ void func_01B02970(Obj28F8 *o, Sub28F8 *sub)
     func_01B0E768(args);
 
     o->sub = sub;
-    func_001CE050((int)sub->p54, 0xB2);
+    func_001CE050(sub->p54, 0xB2);
     o->flag = 0;
 }
