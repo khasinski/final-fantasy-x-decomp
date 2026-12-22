@@ -29,9 +29,9 @@ extern P8PObj g_ovl_ctx[];
 extern void *g_ovl_5d60;
 extern void *g_ovl_5d64;
 
-extern void fn_ovl_0bc8(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void effect_script_particles_poll(P8Task *);
-extern void fn_ovl_0c78(P8Task *);
+extern void thrown_item_arc_spark_task(P8Task *);
 extern int effect_get_caster_chr_id(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, float *, int);
@@ -45,7 +45,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_apply_damage_all(void);
 extern void simple_particle_pool_init(void *, int);
 
-int ovl_09286_0960(void)
+int thrown_item_arc_spark_scene_init(void)
 {
     u128 v;
     u8 *p = g_ovl_buf;
@@ -89,11 +89,11 @@ int ovl_09286_0960(void)
     state->w20 = 0;
     effect_motion_seq_init(-1, &g_ovl_5a58, g_ovl_dat_04e8);
 
-    t = effect_task_alloc(fn_ovl_0bc8);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(fn_ovl_0c78);
+    t = effect_task_alloc(thrown_item_arc_spark_task);
     effect_task_enqueue(t);
 
     simple_particle_pool_init(p + 0x160000, 0x80);

@@ -15,7 +15,7 @@ extern void sceDmaSend(void *, void *);
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B167A0;
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
-extern void func_01B04320(Vec *, Vec *, int);
+extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
 
@@ -253,7 +253,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
                      : "memory");
     __asm__ volatile("lqc2 $vf26, 0(%0)" : : "r"(v) : "memory");
     projected = Sg_PacketGetPtr();
-    func_01B04320(vertices, projected, sub->points);
+    vu0_project_points(vertices, projected, sub->points);
     for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {
         tri = (Triangle *)(grp + 1);
         if (grp->kind == 16) {

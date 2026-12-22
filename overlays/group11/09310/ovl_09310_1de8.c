@@ -8,7 +8,7 @@ extern void effect_target_get_root_mtx(int, float *);
 extern void effect_target_get_root_light_mtx(int, float *);
 extern void effect_get_light_color_mtx(float *);
 extern int effect_target_get_handle(int);
-extern void func_01B00920(void);
+extern void effect_gs_set_overlay_blend_state(void);
 extern void func_01B00AF0(int, void *, float *, float *, unsigned long, float, int, float);
 extern void effect_gs_restore_test_zbuf(void);
 
@@ -63,7 +63,7 @@ void func_01B01DE8(void)
     effect_target_get_root_light_mtx(-1, m1);
     effect_get_light_color_mtx(m2);
     tmp = effect_target_get_handle(-1);
-    func_01B00920();
+    effect_gs_set_overlay_blend_state();
 
     D_01B07158 += 0.02f;
     if (D_01B07158 > 1.0f) {

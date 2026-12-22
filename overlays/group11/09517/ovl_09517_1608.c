@@ -38,13 +38,13 @@ extern void func_01B018A0(void);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B08100(void *);
+extern void effect_light_mgr_init(void *);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void effect_motion_seq_end(P8Motion *, int);
-extern void func_01B082A8(void *);
+extern void effect_light_mgr_restore(void *);
 
 void func_01B01720(P8Task *a0);
 void func_01B017B0(P8Task *a0);
@@ -73,7 +73,7 @@ int func_01B01608(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B08100(D_01B087B0->sub390);
+    effect_light_mgr_init(D_01B087B0->sub390);
 
     task = effect_task_alloc(func_01B017B0);
     task->group = 2;
@@ -125,5 +125,5 @@ void func_01B01868(void)
     Obj9517 *s0 = D_01B087B0;
 
     effect_motion_seq_end(&D_01B08790, 0);
-    func_01B082A8(s0->sub390);
+    effect_light_mgr_restore(s0->sub390);
 }

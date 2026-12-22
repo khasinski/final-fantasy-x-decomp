@@ -59,7 +59,7 @@
       "EgoBgVal_start_fade_with_threshold": "0x01B0CC88",
       "func_01B0D730": "0x01B0D730",
       "func_01B0DC00": "0x01B0DC00",
-      "func_01B0E2A8": "0x01B0E2A8",
+      "EgoOptpos_init": "0x01B0E2A8",
       "func_01B0E838": "0x01B0E838",
       "func_01B0F4F0": "0x01B0F4F0",
       "func_01B10DA8": "0x01B10DA8",

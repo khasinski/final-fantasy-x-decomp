@@ -155,7 +155,7 @@
       "func_001aac18": "0x001AAC18",
       "func_001acea0": "0x001ACEA0",
       "func_001aced8": "0x001ACED8",
-      "func_01B1ED28": "0x01B1ED28",
+      "effect_clear_screen_offset": "0x01B1ED28",
       "EgoNode_detach": "0x01B1EF20"
     }
   },
@@ -660,11 +660,11 @@
       "func_01B1CC08": "0x01B1CC08",
       "func_01B1DC80": "0x01B1DC80",
       "func_01B1ECC0": "0x01B1ECC0",
-      "func_01B1ED28": "0x01B1ED28",
+      "effect_clear_screen_offset": "0x01B1ED28",
       "func_01B1EF20": "0x01B1EF20",
       "EgoTgts_init": "0x01B211E8",
       "func_01B212F8": "0x01B212F8",
-      "func_01B213C8": "0x01B213C8",
+      "EgoRing_detach": "0x01B213C8",
       "func_01B22798": "0x01B22798",
       "func_01B22838": "0x01B22838",
       "func_01B22940": "0x01B22940",

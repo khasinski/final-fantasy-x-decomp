@@ -1007,7 +1007,7 @@
       "effect_task_alloc": "0x01B034F0",
       "effect_task_enqueue": "0x01B036B8",
       "animated_particle_pool_init": "0x01B04BC0",
-      "fn_ovl_5158": "0x01B05158",
+      "effect_target_shade_pulse_start": "0x01B05158",
       "effect_sound_follower_start": "0x01B05280"
     }
   }

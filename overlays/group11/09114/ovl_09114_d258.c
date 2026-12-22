@@ -251,7 +251,7 @@ extern void func_01B14158(void *);
 extern void func_01B16D50(ModelLightInit *);
 extern void EgoBgVal_start_fade(LightFadeSetup *);
 extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
-extern void func_01B17ED8(void *);
+extern void EgoOptpos_init(void *);
 extern void func_01B18468(SceneTranslationInit *);
 extern void func_01B197B8(ComponentTransformInit *);
 extern void func_01B1B070(TransformNodeInit *);
@@ -776,7 +776,7 @@ retry:
                 m->pwp.p4 = r_21_p;
                 m->pwp.wC = 14;
                 m60.pwp.p0 = target;
-                func_01B17ED8(m);
+                EgoOptpos_init(m);
                 m94 = particle;
                 EgoNdPart_free(&m94);
                 m98 = particle;

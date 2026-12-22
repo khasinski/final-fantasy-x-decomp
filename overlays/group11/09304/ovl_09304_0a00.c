@@ -33,7 +33,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
-extern void func_01B056A8(void *, int, float);
+extern void particle_projectile_start(void *, int, float);
 
 int func_01B00A00(void)
 {
@@ -119,7 +119,7 @@ int func_01B00A00(void)
         proj->trail.steps = 0x40;
         proj->trail.startColor.rgba[1] = 0x40;
 
-        func_01B056A8(proj, 1, 8.0f);
+        particle_projectile_start(proj, 1, 8.0f);
     }
 
     effect_motion_seq_init(-1, &g_data_59d8, g_data_0588);

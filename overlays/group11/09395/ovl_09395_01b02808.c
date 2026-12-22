@@ -9,7 +9,7 @@ extern int D_01B01004;
 
 extern void func_01B04890(void *, void *, int);
 extern void func_01B05450(void *, float);
-extern void func_01B057D8(void *);
+extern void effect_sys_motion_seq_update(void *);
 extern void func_01B05458(void *, float);
 
 int func_01B02808(void)
@@ -37,7 +37,7 @@ int func_01B02808(void)
     mat0[2][2] = D_01B00F90[2] * 0.0010000001f;
     sceVu0MulMatrix(D_01B00FA0, D_01B00FA0, mat0);
     Ch_SetOrgMatrix(D_01B00788, D_01B00FA0);
-    func_01B057D8(D_01B01308);
+    effect_sys_motion_seq_update(D_01B01308);
     func_01B05458(D_01B01010, 5.0f);
     return D_01B01004 == 0;
 }

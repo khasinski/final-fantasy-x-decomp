@@ -425,7 +425,7 @@
       "effect_get_light_color_mtx": "0x01B0A620",
       "func_01B05138": "0x01B05138",
       "func_01B05050": "0x01B05050",
-      "func_01B04190": "0x01B04190",
+      "effect_gs_set_overlay_blend_state": "0x01B04190",
       "func_01B04360": "0x01B04360",
       "effect_gs_restore_test_zbuf": "0x01B04270",
       "effect_target_make_scale_rot_mtx": "0x01B0A560",
@@ -864,7 +864,7 @@
     "functions": 1,
     "discovered_code_bytes": 2304,
     "syms": {
-      "func_01B050F8": "0x01B050F8",
+      "vu0_project_points": "0x01B050F8",
       "effect_copy_screen_camera_mtx": "0x01B0A440",
       "effect_get_light_dir_mtx": "0x01B0A5F0"
     },
@@ -874,7 +874,7 @@
         "text_start": "0x01B05138",
         "text_end": "0x01B05A38",
         "syms": {
-          "func_01B050F8": "0x01B050F8",
+          "vu0_project_points": "0x01B050F8",
           "effect_copy_screen_camera_mtx": "0x01B0A440",
           "effect_get_light_dir_mtx": "0x01B0A5F0"
         }
@@ -893,7 +893,7 @@
     "syms": {
       "D_01B167A0": "0x01B167A0",
       "effect_copy_screen_camera_mtx": "0x01B0A440",
-      "func_01B04320": "0x01B04320"
+      "vu0_project_points": "0x01B04320"
     },
     "container_layouts": [
       {
@@ -903,7 +903,7 @@
         "syms": {
           "D_01B167A0": "0x01B167A0",
           "effect_copy_screen_camera_mtx": "0x01B0A440",
-          "func_01B04320": "0x01B04320"
+          "vu0_project_points": "0x01B04320"
         }
       }
     ]

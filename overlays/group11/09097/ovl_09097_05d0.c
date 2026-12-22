@@ -39,7 +39,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void *animated_particle_pool_init(void *, int);
-extern void fn_ovl_5158(OvlParam_09097_05d0 *);
+extern void effect_target_shade_pulse_start(OvlParam_09097_05d0 *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 
 int ovl_09097_05d0(void)
@@ -71,7 +71,7 @@ int ovl_09097_05d0(void)
         q->w20 = 0x10;
         q->w24 = 0x28;
         q->w28 = 0;
-        fn_ovl_5158(q);
+        effect_target_shade_pulse_start(q);
         dat = g_ovl_dat_0060;
     } else {
         dat = g_ovl_dat_0088;

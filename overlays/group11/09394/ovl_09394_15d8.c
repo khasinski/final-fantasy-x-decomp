@@ -36,7 +36,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B090F8(void *);
+extern void effect_light_mgr_init(void *);
 extern void animated_particle_pool_init(void *, int);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
@@ -47,7 +47,7 @@ extern void MsEffectTerminate(int);
 extern void effect_set_party_visible(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B092A0(void *);
+extern void effect_light_mgr_restore(void *);
 
 void func_01B01710(P8Task *a0);
 void func_01B017B0(P8Task *);
@@ -77,7 +77,7 @@ int func_01B015D8(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B090F8(D_01B097A8->subC30);
+    effect_light_mgr_init(D_01B097A8->subC30);
     animated_particle_pool_init(s1 + 0x1D0000, 0x800);
 
     task = effect_task_alloc(func_01B017B0);
@@ -129,6 +129,6 @@ void func_01B01818(void)
 
 void func_01B01880(void)
 {
-    func_01B092A0(D_01B097A8->subC30);
+    effect_light_mgr_restore(D_01B097A8->subC30);
     effect_set_party_visible(1);
 }

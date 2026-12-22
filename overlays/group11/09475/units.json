@@ -434,7 +434,7 @@
     "functions": 1,
     "discovered_code_bytes": 1852,
     "syms": {
-      "func_01B00CA8": "0x01B00CA8",
+      "vu0_project_points": "0x01B00CA8",
       "effect_copy_screen_camera_mtx": "0x01B05078"
     },
     "container_layouts": [
@@ -443,7 +443,7 @@
         "text_start": "0x01B00CE8",
         "text_end": "0x01B01424",
         "syms": {
-          "func_01B00CA8": "0x01B00CA8",
+          "vu0_project_points": "0x01B00CA8",
           "effect_copy_screen_camera_mtx": "0x01B05078"
         }
       }

@@ -24,7 +24,7 @@
       "D_01B09914": "0x01B09914",
       "D_01B0F3B0": "0x01B0F3B0",
       "D_01BCFA80": "0x01BCFA80",
-      "func_01B00C50": "0x01B00C50",
+      "effect_gs_set_overlay_blend_state": "0x01B00C50",
       "func_01B00D30": "0x01B00D30",
       "func_01B00E20": "0x01B00E20",
       "func_01B015A0": "0x01B015A0",
@@ -51,10 +51,10 @@
       "effect_color_flash_start": "0x01B08BD8",
       "effect_screen_shake_start": "0x01B08D48",
       "effect_screen_fade_gray_start": "0x01B09028",
-      "func_01B09260": "0x01B09260",
-      "func_01B09408": "0x01B09408",
-      "func_01B09498": "0x01B09498",
-      "func_01B094C8": "0x01B094C8"
+      "effect_light_mgr_init": "0x01B09260",
+      "effect_light_mgr_restore": "0x01B09408",
+      "effect_light_mgr_set_dir": "0x01B09498",
+      "effect_light_mgr_set_color": "0x01B094C8"
     }
   },
   {
@@ -92,7 +92,7 @@
     "functions": 1,
     "discovered_code_bytes": 1920,
     "syms": {
-      "func_01B00DE0": "0x01B00DE0",
+      "vu0_project_points": "0x01B00DE0",
       "effect_copy_screen_camera_mtx": "0x01B04988"
     },
     "container_layouts": [
@@ -101,7 +101,7 @@
         "text_start": "0x01B00E20",
         "text_end": "0x01B015A0",
         "syms": {
-          "func_01B00DE0": "0x01B00DE0",
+          "vu0_project_points": "0x01B00DE0",
           "effect_copy_screen_camera_mtx": "0x01B04988"
         }
       },
@@ -110,7 +110,7 @@
         "text_start": "0x01B00E58",
         "text_end": "0x01B015D8",
         "syms": {
-          "func_01B00DE0": "0x01B00E18",
+          "vu0_project_points": "0x01B00E18",
           "effect_copy_screen_camera_mtx": "0x01B03D48"
         }
       }

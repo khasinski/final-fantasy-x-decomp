@@ -18,8 +18,8 @@ typedef struct {
 } Light9524_09524_0ba0;
 
 extern Light9524_09524_0ba0 g_75d0;
-extern void ovl_6bc8(Light9524_09524_0ba0 *, int, float *, int);
-extern void ovl_6bf8(Light9524_09524_0ba0 *, int, float *, int);
+extern void effect_light_mgr_set_dir(Light9524_09524_0ba0 *, int, float *, int);
+extern void effect_light_mgr_set_color(Light9524_09524_0ba0 *, int, float *, int);
 
 void ovl_09524_0ba0(void)
 {
@@ -35,12 +35,12 @@ void ovl_09524_0ba0(void)
         Light9524_09524_0ba0 *a0_ = l;
         v0.x = zero;
         v0.y = f;
-        ovl_6bc8(a0_, 1, &v0.x, 1);
+        effect_light_mgr_set_dir(a0_, 1, &v0.x, 1);
     }
 
     v0.x = zero;
     v0.y = 1.7453293f;
-    ovl_6bc8(l, 2, &v0.x, 1);
+    effect_light_mgr_set_dir(l, 2, &v0.x, 1);
 
     two = 2.0f;
     {
@@ -68,12 +68,12 @@ void ovl_09524_0ba0(void)
                         v1.x = zero;
                         v1.y = zero;
                         v1.z = zero;
-                        ovl_6bf8(a0_, a1_, a2_, a3_);
+                        effect_light_mgr_set_color(a0_, a1_, a2_, a3_);
                     }
                 }
             }
         }
-        ovl_6bf8(l, 2, vp, 5);
-        ovl_6bf8(l, 3, vp, 5);
+        effect_light_mgr_set_color(l, 2, vp, 5);
+        effect_light_mgr_set_color(l, 3, vp, 5);
     }
 }

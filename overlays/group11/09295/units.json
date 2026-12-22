@@ -42,7 +42,7 @@
       "vec3_add_rotated_offset": "0x01B05118",
       "shape_player_init": "0x01B056A8",
       "simple_particle_pool_alloc": "0x01B05DB0",
-      "func_01B061F8": "0x01B061F8"
+      "bounce_particle_pool_alloc": "0x01B061F8"
     },
     "cflags": [
       "-O2"
@@ -94,7 +94,7 @@
       "effect_apply_damage_all_no_motion": "0x01B04890",
       "vec3_add_rotated_offset": "0x01B05118",
       "simple_particle_pool_init": "0x01B05D18",
-      "func_01B06170": "0x01B06170",
+      "bounce_particle_pool_init": "0x01B06170",
       "effect_chr_path_start": "0x01B06768",
       "effect_screen_blur_start": "0x01B06A90",
       "effect_sound_follower_start": "0x01B06B98"

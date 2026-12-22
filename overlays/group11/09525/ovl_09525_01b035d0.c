@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 
-void ovl_09525_01b035d0(float (*dst)[4], float *dir)
+void mtx_look_dir(float (*dst)[4], float *dir)
 {
     float v0[4];
     float v1[4];

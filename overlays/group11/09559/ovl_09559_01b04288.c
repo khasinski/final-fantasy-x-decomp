@@ -5,14 +5,14 @@
 extern char D_01B0B4D0[];
 extern char D_01B0B6F0[];
 
-void func_01B01768(int, const char *, int);
+void effect_debug_error_screen(int, const char *, int);
 float curve_blend_5pt(float, float, float, float, float, float);
 float float_table_sample_smooth(float, float *, int, int);
 
-void func_01B04338(CameraDepth *a0, float *a1);
-void func_01B043B8(CameraDepth *a0, float *a1);
+void effect_camera_depth_step_table(CameraDepth *a0, float *a1);
+void effect_camera_depth_step_table_eased(CameraDepth *a0, float *a1);
 
-void func_01B04288(CameraDepth *a0, float *a1) {
+void effect_camera_depth_step_checked(CameraDepth *a0, float *a1) {
     switch (a0->mode) {
         case 0:
             break;
@@ -21,19 +21,19 @@ void func_01B04288(CameraDepth *a0, float *a1) {
             a0->phase += a0->step;
             break;
         case 2:
-            func_01B04338(a0, a1);
+            effect_camera_depth_step_table(a0, a1);
             break;
         case 3:
-            func_01B043B8(a0, a1);
+            effect_camera_depth_step_table_eased(a0, a1);
             break;
         default:
             func_002EF240(D_01B0B6F0, a0->mode);
-            func_01B01768(14, D_01B0B4D0, 0x723);
+            effect_debug_error_screen(14, D_01B0B4D0, 0x723);
             break;
     }
 }
 
-void func_01B04338(CameraDepth *a0, float *a1) {
+void effect_camera_depth_step_table(CameraDepth *a0, float *a1) {
     float *p = a0->values;
     if (--a0->remaining != 0) {
         a0->phase += a0->step;
@@ -45,7 +45,7 @@ void func_01B04338(CameraDepth *a0, float *a1) {
     }
 }
 
-void func_01B043B8(CameraDepth *a0, float *a1) {
+void effect_camera_depth_step_table_eased(CameraDepth *a0, float *a1) {
     float *p = a0->values;
     if (--a0->remaining != 0) {
         float *q;
@@ -64,7 +64,7 @@ void func_01B043B8(CameraDepth *a0, float *a1) {
     }
 }
 
-void func_01B044A0(SceneCamera *a0) {
+void effect_camera_shake_apply(SceneCamera *a0) {
     CameraShake *r = &a0->shake;
     int i;
     int j;

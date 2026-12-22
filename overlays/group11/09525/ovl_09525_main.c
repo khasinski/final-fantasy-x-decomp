@@ -52,7 +52,7 @@ void func_01B033A8(OefPartObj *o, int id, float x, float y, float z, float rx, f
                    float sx, float sy, float sz);
 void func_01B034B8(OefPartObj *o);
 void func_01B03550(OefPartObj *o);
-void func_01B035D0(float (*dst)[4], float *dir);
+void mtx_look_dir(float (*dst)[4], float *dir);
 
 /* Tier 1.5: row.xyz *= s, one straight-line VU0 block (scales one matrix row in place). */
 static inline void scale_row(float *row, float s)
@@ -240,7 +240,7 @@ int func_01B036B8(void)
             op_spline_xyz(a0, t, D_01B00590, D_01B05720, 4);
             op_spline_xyz(a1, t - 0.0199999996f, D_01B00590, D_01B05720, 4);
             sceVu0SubVector(a2, a1, a0);
-            func_01B035D0((float (*)[4])g_pppWorldMatrix, a2);
+            mtx_look_dir((float (*)[4])g_pppWorldMatrix, a2);
             scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->scale[0]);
             scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->scale[1]);
             scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->scale[2]);
@@ -321,7 +321,7 @@ int func_01B036B8(void)
             op_spline_xyz(b0, t, D_01B00620, D_01B057A0, 4);
             op_spline_xyz(b1, t - 0.0076923077f, D_01B00620, D_01B057A0, 4);
             sceVu0SubVector(b2, b1, b0);
-            func_01B035D0((float (*)[4])g_pppWorldMatrix, b2);
+            mtx_look_dir((float (*)[4])g_pppWorldMatrix, b2);
             scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->scale[0]);
             scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->scale[1]);
             scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->scale[2]);

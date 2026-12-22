@@ -217,7 +217,7 @@
     "syms": {
       "D_01B00C10": "0x01B00C10",
       "D_01B015B0": "0x01B015B0",
-      "func_01B0B840": "0x01B0B840",
+      "effect_clear_screen_offset": "0x01B0B840",
       "EgoNode_detach": "0x01B0BA60",
       "func_01B0DE58": "0x01B0DE58",
       "func_01B0DF60": "0x01B0DF60"
@@ -364,7 +364,7 @@
     "discovered_code_bytes": 456,
     "syms": {
       "EgoNode_detach": "0x01B0BA60",
-      "func_01B0B840": "0x01B0B840"
+      "effect_clear_screen_offset": "0x01B0B840"
     }
   },
   {

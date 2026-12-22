@@ -26,7 +26,7 @@ extern int effect_target_is_flying(int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void fn_ovl_45a8(void *);
+extern void effect_target_shade_pulse_start(void *);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -67,7 +67,7 @@ int ovl_09144_08a0(void)
     g_ovl_cfade.t1 = 16;
     g_ovl_cfade.d1 = 58;
     g_ovl_cfade.id = 0;
-    fn_ovl_45a8(&g_ovl_cfade);
+    effect_target_shade_pulse_start(&g_ovl_cfade);
     fade = g_ovl_fade;
     effect_screen_fade_gray_start(&fade[0], 8, 0, 1.0f, 0.5f);
     fade[0].end[1] = 0.7f;

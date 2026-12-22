@@ -26,14 +26,14 @@ extern void Sg_LightGetColor(s32, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void ovl_6c30(P8Task *);
+extern void effect_light_mgr_task(P8Task *);
 
 static __inline__ void copy_vec4_a3(void *dst, void *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09524_6990(LightMgr *m)
+void effect_light_mgr_init(LightMgr *m)
 {
     float v0[4];
     float v10[4];
@@ -78,7 +78,7 @@ void ovl_09524_6990(LightMgr *m)
     col->timer = 0;
     col->duration = 1;
 
-    t = effect_task_alloc(ovl_6c30);
+    t = effect_task_alloc(effect_light_mgr_task);
     t->group = 1;
     t->arg.work = m;
     effect_task_enqueue(t);

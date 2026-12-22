@@ -1,5 +1,5 @@
 /* The transformation matrix is live in vf1 through vf4 on entry. */
-void func_01B02AF0(float *src, float *dst, int n)
+void vu0_project_points(float *src, float *dst, int n)
 {
     __asm__ volatile(
         ".set noreorder\n"

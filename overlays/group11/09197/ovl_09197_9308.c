@@ -147,7 +147,7 @@ extern void EgoBgVal_start_fade(void *);
 extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B0D730(void *);
 extern void func_01B0DC00(void *);
-extern void func_01B0E2A8(void *);
+extern void EgoOptpos_init(void *);
 extern void func_01B0E838(void *);
 extern void func_01B0F4F0(void *);
 extern void func_01B10DA8(void *);
@@ -188,7 +188,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c6.p04 = D_01B00AC8;
         sc.c6.p08 = D_01B08AF0;
         sc.c6.p0C = (void *)2;
-        func_01B0E2A8(&sc.c6);
+        EgoOptpos_init(&sc.c6);
 
         sc.c2.p00 = &D_01B03350;
         sc.c2.p04 = D_01B00AC8;

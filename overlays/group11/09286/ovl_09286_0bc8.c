@@ -4,7 +4,7 @@ extern void shape_draw_work_reset(void);
 extern void *g_ovl_ptr_5ab0;
 extern void *g_ovl_ptr_0744;
 
-void ovl_09286_0bc8(void)
+void shape_draw_work_reset_packet(void)
 {
     shape_draw_work_reset();
     g_ovl_ptr_0744 = g_ovl_ptr_5ab0;

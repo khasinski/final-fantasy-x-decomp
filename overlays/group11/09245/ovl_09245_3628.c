@@ -72,7 +72,7 @@ void func_01B02C90(void *, void *, void *);
 void func_01B03308(void *, void *, void *, void *);
 void func_01B044D0(void *);
 void func_01B04530(void *);
-void func_01B04598(void *);
+void effect_clear_screen_offset(void *);
 void EgoNode_detach(void *);
 void func_01B04930(void *);
 void func_01B05A08(void *);
@@ -96,7 +96,7 @@ void func_01B0BFD0(void *);
 void EgoListItm_unlink(void *);
 
 static __inline__ void call_4778(void *p) { void *m = p; EgoNode_detach(&m); }
-static __inline__ void call_4598(void *p) { void *m = p; func_01B04598(&m); }
+static __inline__ void call_4598(void *p) { void *m = p; effect_clear_screen_offset(&m); }
 static __inline__ void call_60f0(void *p) { void *m = p; func_01B060F0(&m); }
 static __inline__ void call_5fe8(void *p) { void *m = p; func_01B05FE8(&m); }
 static __inline__ void call_d028(void *p) { void *m = p; EgoListItm_unlink(&m); }

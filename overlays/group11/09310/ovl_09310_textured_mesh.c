@@ -1,6 +1,6 @@
 #define DRAW_TEXTURED_MESH func_01B00AF0
 #define GET_PROJECTION_MATRICES effect_copy_screen_camera_mtx
-#define PROJECT_VERTICES func_01B00AB0
+#define PROJECT_VERTICES vu0_project_points
 #define MATERIAL_BLEND 0x0000008000000048ULL
 #define MATERIAL_RED 64
 #define MATERIAL_GREEN 64

@@ -17,7 +17,7 @@ int MsEffectLimitSync(int a0);
 void Sg_SetPause(signed char a0);
 int MsGetDamageLimit(int a0, int a1);
 
-void func_01B01450(void)
+void effect_limit_overlay_init(void)
 {
     D_01B081AC = 10;
     D_01B081B0 = 0;
@@ -25,7 +25,7 @@ void func_01B01450(void)
     D_01B081A8 = op_func_after_ot3d_set(func_01B00FF8, 0, 0, 0);
 }
 
-void func_01B014A0(EffectScript *a0)
+void effect_limit_overlay_step(EffectScript *a0)
 {
     int ch = effect_target_get_chr_id(-1);
 
@@ -51,7 +51,7 @@ void func_01B014A0(EffectScript *a0)
     }
 }
 
-void func_01B01588(void)
+void effect_limit_overlay_free(void)
 {
     Sg_SetPause(0);
     op_func_after_ot3d_free(D_01B081A8);

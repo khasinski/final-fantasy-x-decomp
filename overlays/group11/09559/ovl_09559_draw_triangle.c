@@ -29,7 +29,7 @@ extern int sceVu0ClipScreen3(void *, void *, void *);
                      : "r"(dst), "r"(src)                                                          \
                      : "memory")
 
-void func_01B03800(void) {
+void effect_camera_draw_debug_marker(void) {
     float local[4][4], projection[4][4], view[4][4], screen[3][4];
     Qword *p;
     DmaChannel *channel;

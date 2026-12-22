@@ -6,9 +6,9 @@ extern s32 D_01B0CC68;
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B060A0(P8Task *);
+extern void bounce_particle_pool_update(P8Task *);
 
-P8Task *func_01B05F88(BounceParticle *buf, s32 count) {
+P8Task *bounce_particle_pool_init(BounceParticle *buf, s32 count) {
     s32 i;
     P8Task *task;
 
@@ -18,12 +18,12 @@ P8Task *func_01B05F88(BounceParticle *buf, s32 count) {
     }
     D_01B0CC64 = 0;
     D_01B0CC68 = count;
-    task = effect_task_alloc(func_01B060A0);
+    task = effect_task_alloc(bounce_particle_pool_update);
     effect_task_enqueue(task);
     return task;
 }
 
-BounceParticle *func_01B06010(void) {
+BounceParticle *bounce_particle_pool_alloc(void) {
     s32 i;
     s32 idx;
 

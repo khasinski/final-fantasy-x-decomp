@@ -29,7 +29,7 @@ static inline void wrap_angle(float *ang, float delta)
     *ang = a;
 }
 
-void func_01B060A0(P8Task *task)
+void bounce_particle_pool_update(P8Task *task)
 {
     float m00[4][4];
     float m40[4][4];

@@ -1170,3 +1170,82 @@ overlays/group11/09086/ovl_09086_01b10df8.c	func_01B10DF8	EgoRtPos_visit	EgoRtPo
 overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fca8	EgoFlash_start_fade_and_detach	Identical body to ovl_09114_12b70.c: calls EgoFlash_start_fade and sets auto-detach bit 1 in f5C
 overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fce0	EgoNode_push_front	Prepends a child node at the head of parent's circular child list and increments child_count
 overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fd18	EgoNode_detach	Identical body to EgoNode_detach: unlinks node from parent's circular child list and clears parent pointer
+overlays/group11/09304/ovl_09304_56a8.c	ovl_09304_56a8	particle_projectile_start	Computes velocity from ParticleProjectile trans toward target at speed, optionally sets rot X/Y, and enqueues move task
+overlays/group11/09304/ovl_09304_5778.c	ovl_09304_5778	particle_projectile_move_task	Task advancing ParticleProjectile P8PObj toward target, invoking onMove/onHit, freeing P8PObj, drawing AnimatedTrail, and switching to trail fade
+overlays/group11/09304/ovl_09304_5938.c	ovl_09304_5938	particle_projectile_trail_fade_task	Task halving ParticleProjectile AnimatedTrail steps each frame at target until 0, then marking flags|=0x8000 and freeing task
+overlays/group11/09224/ovl_09224_01b05a10.c	func_01B05A10	shape_projectile_start	Computes velocity from Flight pos toward target at speed and enqueues shape_projectile_move_task
+overlays/group11/09224/ovl_09224_01b05a10.c	func_01B05AB8	shape_projectile_move_task	Task advancing Flight projectile, drawing via shape_draw_object_list and animated_trail_draw, invoking cbMove/cbHit, and switching to trail fade
+overlays/group11/09224/ovl_09224_01b05a10.c	func_01B05C90	shape_projectile_trail_fade_task	Task halving Flight AnimatedTrail steps each frame at target until 0, then marking flags|=0x8000 and freeing task
+overlays/group11/09522/ovl_09522_27c0.c	ovl_09522_27c0	ego_effect_start_task_clear_frame	Same EgoTask init/push as ego_effect_start_task, plus clears frame counter at +0x1C before state at +0x18
+overlays/group11/09206/ovl_09206_project_points.c	func_01B02AF0	vu0_project_points	Transforms n 4D points through live VU0 matrix vf1..vf4 with perspective divide (1/w) into dst
+overlays/group11/09115/ovl_09115_6b18.c	func_01B0A340	EgoTbl_init	Attaches and initializes an EgoTbl node with EgoTbl class vtable via EgoAttachBuffer
+overlays/group11/09115/ovl_09115_6cd0.c	func_01B03D98	EgoRing_init	Attaches and initializes an EgoRing node with EgoRing class vtable via EgoAttachRing
+overlays/group11/09339/ovl_09339_33c8.c	ovl_09339_33c8	EgoOptpos_init	Initializes EgoOptpos node (sets EgoOptpos vtable, attaches via EgoNode_attach, f2c=1, stores chr/index)
+overlays/group11/09339/ovl_09339_36b8.c	ovl_09339_36b8	EgoOptpos_visit	EgoOptpos::visit (6 EgoOptpos containers): queries optional character point via Ch_OptposGet(chr, idx, pos20)
+overlays/group11/09145/ovl_09145_44b8.c	ovl_09145_44b8	effect_target_shade_pulse_start	Clears flags, sets restore target RGB=(1,1,1), and enqueues effect_target_shade_pulse_task
+overlays/group11/09145/ovl_09145_4508.c	ovl_09145_4508	effect_target_shade_pulse_task	Two-phase shade color task: delays d0, sets target shade to (r0,g0,b0) over t0, holds d1, restores to (r1,g1,b1) over t1, then frees task
+overlays/group11/09245/ovl_09245_4598.c	func_01B04598	effect_clear_screen_offset	Resets screen offset to (0.0f, 0.0f) via MsScreenOffset
+overlays/group11/09294/ovl_09294_5f88.c	func_01B05F88	bounce_particle_pool_init	Clears BounceParticle pool slots, resets cursor/max, and enqueues bounce_particle_pool_update task
+overlays/group11/09294/ovl_09294_5f88.c	func_01B06010	bounce_particle_pool_alloc	Allocates next inactive BounceParticle slot with default 0x80808080 colors, friction=1.0f, and active=1
+overlays/group11/09294/ovl_09294_01b060a0.c	func_01B060A0	bounce_particle_pool_update	Steps gravity, floor bounce, friction, spin, color lerp, and ShapePlayerTick for active BounceParticle slots and draws via op_shape_draw
+overlays/group11/09310/ovl_09310_01b00920.c	ovl_09310_01b00920	effect_gs_set_overlay_blend_state	Submits DMA2 GIF packet configuring GS TEST_1(0x47), TEX1_1(0x14), ZBUF_1(0x4E), and CLAMP_1(0x08) for overlay rendering
+overlays/group11/09437/ovl_09437_1918.c	func_01B01918	effect_limit_overlay_init	Initializes overdrive limit overlay countdown/state and registers after-OT3D draw callback via op_func_after_ot3d_set
+overlays/group11/09437/ovl_09437_1918.c	func_01B01968	effect_limit_overlay_step	EffectScript state machine dimming screen, starting MsEffectLimitStart, waiting for MsEffectLimitSync>=0, undimming, and resuming script
+overlays/group11/09437/ovl_09437_1918.c	func_01B01A50	effect_limit_overlay_free	Unpauses scene, frees limit overlay op_func_after_ot3d handle, and queries MsGetDamageLimit
+overlays/group11/09439/ovl_09439_1450.c	func_01B01450	effect_limit_overlay_init	Identical body to 09437_1918.c: initializes overdrive limit overlay state and registers after-OT3D draw callback
+overlays/group11/09439/ovl_09439_1450.c	func_01B014A0	effect_limit_overlay_step	Identical body to 09437_1918.c: EffectScript state machine running MsEffectLimitStart/MsEffectLimitSync
+overlays/group11/09439/ovl_09439_1450.c	func_01B01588	effect_limit_overlay_free	Identical body to 09437_1918.c: unpauses scene, frees after-OT3D handle, and queries MsGetDamageLimit
+overlays/group11/09473/ovl_09473_0a18.c	ovl_09473_0a18	particle_step_pobject_alive	Updates PPP world/view/screen matrices via pppSetMatrix, selects particle heap, and returns _pppRunPart(a0) == 0
+overlays/group11/09142/ovl_09142_01b01a90.c	ovl_09473_0888	effect_apply_stored_damage	Calls MsSetDamage(D_01B0069C, D_01B00764, 0) and returns 1
+overlays/group11/09142/ovl_09142_01b03ac8.c	func_01B03AC8	effect_gif_dma_send_scratchpad	Polls GIF idle (func_002DA610(1,0) & 0x10), syncs DMA_GIF_CHANNEL, and sends DMA_SCRATCHPAD_CHAIN(p)
+overlays/group11/09142/ovl_09142_01b04480.c	func_01B04480	effect_sys_motion_seq_init	Zeroes Ovl09142Ctrl and binds system motion command table and character context
+overlays/group11/09142/ovl_09142_01b04480.c	func_01B044D0	effect_sys_motion_seq_update	Advances Ch_SetSysMotion entries when Ch_MotionGetFrame>>8 reaches trigger/total frame and invokes per-entry callback
+overlays/group11/09285/ovl_09285_0928.c	ovl_09285_0928	thrown_item_arc_scene_init	Initializes thrown battle-item scene: caster/target particles, 3D sound sequences, parabolic arc endpoints, motion sequence, and tasks
+overlays/group11/09285/ovl_09285_0c88.c	ovl_09285_0c88	thrown_item_arc_task	Task animating thrown item along quadratic Bezier arc (peak 30.0f) from src to caster bone dst, freeing particle and task at t>=1
+overlays/group11/09559/ovl_09559_01b01768.c	func_01B01768	effect_debug_error_screen	Debug error display loop rendering op_num diagnostics onto a swapchain until pad release combo
+overlays/group11/09559/ovl_09559_01b01768.c	func_01B01910	effect_debug_pause_step	Debug pause toggle and single-frame step loop polled via controller history
+overlays/group11/09559/ovl_09559_more500_19e0.c	func_01B019E0	effect_sync_h_flush_get	Flushes and reads H-sync counter channel 2 via TkFlushSyncH(2) and TkGetSyncH(2)
+overlays/group11/09559/ovl_09559_01b02478.c	func_01B02478	effect_camera_init_prio8	Initializes 3 SceneCamera slots with MsEffectCameraGet(8, 0, 7) (priority 8 variant of effect_camera_init)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02928	effect_camera_track_set_table	Configures SceneCamera track in mode 3 (point table spline) with step = 1/(frames/count)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B029B0	effect_camera_track_set_table_eased	Configures SceneCamera track in mode 4 (point table with 5-point easing curve)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02A38	effect_camera_track_set_orbit	Configures SceneCamera track in mode 5 (orbit around opposite endpoint)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02AE0	effect_camera_track_set_orbit_eased	Configures SceneCamera track in mode 6 (eased orbit around opposite endpoint)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02B98	effect_camera_roll_set_lerp	Configures SceneCamera rollTrack in mode 1 (shortest-arc linear roll interpolation)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02C00	effect_camera_roll_set_table	Configures SceneCamera rollTrack in mode 2 (table spline)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02C48	effect_camera_depth_set_lerp	Configures SceneCamera depthTrack in mode 1 (linear screen depth ramp)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02C80	effect_camera_depth_set_table	Configures SceneCamera depthTrack in mode 2 (depth value table spline)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02CC8	effect_camera_depth_set_table_eased	Configures SceneCamera depthTrack in mode 3 (depth value table with 5-point easing curve)
+overlays/group11/09559/ovl_09559_01b03aa8.c	func_01B03AA8	effect_camera_get_track	Returns eyeTrack (idx==0) or refTrack (idx!=0) of a SceneCamera
+overlays/group11/09559/ovl_09559_01b03aa8.c	func_01B03AB8	effect_camera_track_step_checked	Dispatches CameraTrack modes 0..6 and traps invalid modes via printf and effect_debug_error_screen
+overlays/group11/09559/ovl_09559_01b03d08.c	func_01B03D08	effect_camera_track_step_table_eased	Steps mode-4 CameraTrack by warping phase through curve_blend_5pt and sampling float_table_sample_smooth
+overlays/group11/09559/ovl_09559_01b040c8.c	func_01B040C8	effect_camera_roll_step_checked	Dispatches CameraRoll modes 0..2 and traps invalid modes via printf and effect_debug_error_screen
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B04288	effect_camera_depth_step_checked	Dispatches CameraDepth modes 0..3 (lerp, table, eased table) and traps invalid modes via effect_debug_error_screen
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B04338	effect_camera_depth_step_table	Steps mode-2 CameraDepth by sampling float_table_sample_smooth along linear phase
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B043B8	effect_camera_depth_step_table_eased	Steps mode-3 CameraDepth by warping phase through curve_blend_5pt and sampling float_table_sample_smooth
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B044A0	effect_camera_shake_apply	Accumulates eyeSamples/refSamples random jitter offsets onto SceneCamera eye and ref positions
+overlays/group11/09559/ovl_09559_draw_triangle.c	func_01B03800	effect_camera_draw_debug_marker	When debug flag D_01B000E0 is non-zero, projects and draws a spinning 3D marker triangle at active camera ref position via DMA2
+overlays/group11/09559/ovl_09559_01b06408.c	func_01B06408	scene_camera_set_yaw_pos	Enables useMatrix on camera slot 0, sets Y-rotation (-yaw - 0x4000) and translation a0, and computes inverse matrix
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B064E8	scene_camera_set_eye_table_until	Sets slot-0 camera eye track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06558	scene_camera_set_eye_table_eased_until	Sets slot-0 camera eased eye track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B065D8	scene_camera_set_ref_table_until	Sets slot-0 camera ref track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06648	scene_camera_set_ref_table_eased_until	Sets slot-0 camera eased ref track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B066C8	scene_camera_set_depth_table_until	Sets slot-0 camera depth table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06730	scene_camera_set_depth_table_eased_until	Sets slot-0 camera eased depth table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B067A8	scene_camera_set_depth_lerp_until	Sets slot-0 camera linear depth ramp using remaining duration (endFrame - cam->frame)
+overlays/group11/09524/ovl_09524_6990.c	ovl_09524_6990	effect_light_mgr_init	Saves current 3 light directions and 4 light colors via Sg_LightGetDir/Color, converts dirs to pitch/yaw, and enqueues group-1 light interpolation task
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6b38	effect_light_mgr_restore	Restores saved 3 light directions and 4 light colors via Sg_LightSetDir/Color and frees the light manager task
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6bc8	effect_light_mgr_set_dir	Starts light direction interpolation on LightMgr slot idx from cur to target over duration frames
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6bf8	effect_light_mgr_set_color	Starts light color interpolation on LightMgr slot idx from cur to target over duration frames
+overlays/group11/09524/ovl_09524_6b38.c	ovl_09524_6c30	effect_light_mgr_task	Task interpolating 3 light directions (pitch/yaw via angle_unwrap_signed) and 4 light colors and applying via Sg_LightSetDir/Color
+overlays/group11/09525/ovl_09525_01b035d0.c	ovl_09525_01b035d0	mtx_look_dir	Builds orthonormal 4x4 basis matrix with normalized forward dir in row 2, horizontal right in row 0, and cross(v2,v0) in row 1
+overlays/group11/09473/ovl_09473_0c58.c	ovl_09473_0c58	effect_wait_ready_gated	Sg_GetCurExecFrames-gated readiness check waiting on op_et_cue_busy_check(0x2000), MsEffectReady(id,0), and MsEffectMotionLevel>0
+overlays/group11/09438/ovl_09438_01b00f28.c	func_01B00F28	effect_limit_overlay_draw	After-OT3D draw callback capturing/restoring framebuffer, pausing scene, and drawing dim + letterbox fade for overdrive limit overlays
+overlays/group11/09086/ovl_09086_01b14148.c	func_01B14148	EgoOmd_init	Initializes EgoOmd node (5 EgoOmd containers): attaches via EgoNode_attach, stores matrix/model ptrs, and sets default color 0x80808080
+overlays/group11/09086/ovl_09086_01b141e8.c	func_01B141E8	EgoOmd_visit	EgoOmd::visit (docs/ego-methods.tsv, 5 containers): multiplies view matrix with node transform and submits OMD via op1_md_draw
+overlays/group11/09114/ovl_09114_01b0fdc8.c	ovl_09114_01b0fdc8	EgoRing_visit_children	Visits EgoRing short children list via EgoVisitShortChildren
+overlays/group11/09114/ovl_09114_01b0fdc8.c	ovl_09114_01b0fe58	EgoRing_append_child	Appends a child node to EgoRing via EgoAppendChild
+overlays/group11/09114/ovl_09114_01b0fdc8.c	ovl_09114_01b0fe90	EgoRing_detach	Detaches an EgoRing child node via EgoDetachChild
+overlays/group11/09127/ovl_09127_19e8.c	func_01B019E8	ego_effect_init_with_stream	Initializes Ego battle effect scene (targets, task tag, root/chr nodes, PPP heap, OEF2 tex/sound/stream cues, and main effect task)
+overlays/group11/09286/ovl_09286_0960.c	ovl_09286_0960	thrown_item_arc_spark_scene_init	Initializes thrown item arc scene with an additional 0x80-slot simple_particle_pool for trailing sparks
+overlays/group11/09286/ovl_09286_0bc8.c	ovl_09286_0bc8	shape_draw_work_reset_packet	Identical body to shape_draw_work_reset_packet: calls shape_draw_work_reset() and resets packet write pointer
+overlays/group11/09286/ovl_09286_0c78.c	ovl_09286_0c78	thrown_item_arc_spark_task	Task animating thrown item along quadratic Bezier arc while spawning 4 spark particles per frame from simple_particle_pool_alloc

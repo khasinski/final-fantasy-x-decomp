@@ -44,7 +44,7 @@
       "effect_task_free": "0x01B03E08",
       "particle_mgr_start": "0x01B040E8",
       "vec3_distance": "0x01B04FC0",
-      "func_01B05B20": "0x01B05B20"
+      "particle_projectile_start": "0x01B05B20"
     },
     "cflags": [
       "-O2"

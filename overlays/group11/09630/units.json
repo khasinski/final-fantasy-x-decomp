@@ -386,7 +386,7 @@
       "D_01B11810": "0x01B11810",
       "effect_copy_screen_camera_mtx": "0x01B06478",
       "effect_get_light_dir_mtx": "0x01B06628",
-      "func_01B028A0": "0x01B028A0"
+      "vu0_project_points": "0x01B028A0"
     },
     "container_layouts": [
       {
@@ -397,7 +397,7 @@
           "D_01B11810": "0x01B11810",
           "effect_copy_screen_camera_mtx": "0x01B06478",
           "effect_get_light_dir_mtx": "0x01B06628",
-          "func_01B028A0": "0x01B028A0"
+          "vu0_project_points": "0x01B028A0"
         }
       }
     ]

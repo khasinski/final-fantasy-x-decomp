@@ -166,8 +166,8 @@
       "D_01B00AA8": "0x01B00AA8",
       "D_01B033D8": "0x01B033D8",
       "func_01B04D30": "0x01B04D30",
-      "func_01B05428": "0x01B05428",
-      "func_01B05478": "0x01B05478",
+      "effect_sys_motion_seq_init": "0x01B05428",
+      "effect_sys_motion_seq_update": "0x01B05478",
       "D_01B05B80": "0x01B05B80"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

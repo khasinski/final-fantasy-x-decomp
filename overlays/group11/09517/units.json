@@ -33,8 +33,8 @@
       "particle_mgr_update": "0x01B04DF0",
       "effect_script_start": "0x01B07BF0",
       "effect_script_run": "0x01B07C10",
-      "func_01B08100": "0x01B08100",
-      "func_01B082A8": "0x01B082A8"
+      "effect_light_mgr_init": "0x01B08100",
+      "effect_light_mgr_restore": "0x01B082A8"
     }
   },
   {
@@ -94,8 +94,8 @@
       "particle_mgr_free_all": "0x01B051E0",
       "effect_color_flash_start": "0x01B07D10",
       "effect_screen_fade_gray_start": "0x01B07EC8",
-      "func_01B08338": "0x01B08338",
-      "func_01B08368": "0x01B08368"
+      "effect_light_mgr_set_dir": "0x01B08338",
+      "effect_light_mgr_set_color": "0x01B08368"
     }
   },
   {

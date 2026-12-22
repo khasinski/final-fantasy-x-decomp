@@ -1,17 +1,17 @@
 #include "ego_children.h"
 #include "p6_short_visit.h"
 
-void ovl_09114_01b0fdc8(EgoShortVisit *visit)
+void EgoRing_visit_children(EgoShortVisit *visit)
 {
     EgoVisitShortChildren(visit);
 }
 
-void ovl_09114_01b0fe58(EgoAppendChildArg *arg)
+void EgoRing_append_child(EgoAppendChildArg *arg)
 {
     EgoAppendChild(arg);
 }
 
-void ovl_09114_01b0fe90(EgoNode **node)
+void EgoRing_detach(EgoNode **node)
 {
     EgoDetachChild(*node);
 }

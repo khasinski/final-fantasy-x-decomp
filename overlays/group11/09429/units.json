@@ -28,7 +28,7 @@
       "effect_screen_blur_start": "0x01B05BA8",
       "effect_screen_shake_start": "0x01B05CB0",
       "particle_obj_pool_init": "0x01B05F48",
-      "fn_6020": "0x01B06020",
+      "effect_target_shade_pulse_start": "0x01B06020",
       "fn_6148": "0x01B06148",
       "fn_61e0": "0x01B061E0",
       "effect_sound_follower_start": "0x01B06738",

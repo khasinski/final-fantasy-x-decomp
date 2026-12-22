@@ -54,18 +54,18 @@ extern SubObj9524 g_objs[];
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void ovl_6990(void *);
+extern void effect_light_mgr_init(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int effect_script_run(EffectScript *);
 extern int particle_mgr_update(void *, void *);
-extern void ovl_6b38(void *);
+extern void effect_light_mgr_restore(void *);
 extern void effect_task_terminate_after_delay(P8Task *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
-extern void ovl_6bc8(void *, int, void *, int);
-extern void ovl_6bf8(void *, int, void *, int);
+extern void effect_light_mgr_set_dir(void *, int, void *, int);
+extern void effect_light_mgr_set_color(void *, int, void *, int);
 
 void ovl_09524_09d8(P8Task *task);
 
@@ -83,7 +83,7 @@ int ovl_09524_0908(void)
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, g_7880, 0x40000);
     effect_script_start(&g_7570, g_3b0);
-    ovl_6990(&g_75d0);
+    effect_light_mgr_init(&g_75d0);
     effect_task_enqueue(effect_task_alloc(ovl_09524_09d8));
     return 0;
 }
@@ -95,7 +95,7 @@ void ovl_09524_09d8(P8Task *task)
 
     if (b == 1 && a == 1) {
         P8Task *sub;
-        ovl_6b38(&g_75d0);
+        effect_light_mgr_restore(&g_75d0);
         sub = task->top;
         task->arg.value = 3;
         sub->fn = effect_task_terminate_after_delay;
@@ -118,11 +118,11 @@ void ovl_09524_0a60(SeqArg9524 *arg)
 
     v0[0] = 1.3962631f;
     v0[1] = zero;
-    ovl_6bc8(&g_75d0, 2, v0, 1);
+    effect_light_mgr_set_dir(&g_75d0, 2, v0, 1);
 
     set_light_col(&g_75d0, 2, 0.8f, 0.7f, 0.7f);
     v1[0] = zero;
     v1[1] = zero;
     v1[2] = zero;
-    ovl_6bf8(&g_75d0, 2, v1, 5);
+    effect_light_mgr_set_color(&g_75d0, 2, v1, 5);
 }

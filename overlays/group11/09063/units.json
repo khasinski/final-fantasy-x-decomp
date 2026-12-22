@@ -122,7 +122,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04F98",
       "vec3_add_rotated_offset": "0x01B050A0",
       "vec3_distance": "0x01B05140",
-      "func_01B05CA0": "0x01B05CA0"
+      "particle_projectile_start": "0x01B05CA0"
     }
   }
 ]

@@ -78,8 +78,8 @@ extern void func_01B01848(int, void *, void *, void *, void *, void *, int);
 extern void effect_task_free(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B09988(void *, int, void *, int);
-extern void func_01B099B8(void *, int, void *, int);
+extern void effect_light_mgr_set_dir(void *, int, void *, int);
+extern void effect_light_mgr_set_color(void *, int, void *, int);
 extern void particle_mgr_free(void *, void *);
 
 void func_01B02D90(Slot9397_D *a0)
@@ -218,13 +218,13 @@ void func_01B031D0(void)
     Obj9397_D *s1 = D_01B09E00;
     Sub1190_9397_D *s0 = &s1->sub1190;
 
-    func_01B09988(s0, 0, s0->sub1C0, 30);
-    func_01B09988(s0, 1, s0->sub1D0, 30);
-    func_01B09988(s0, 2, s0->sub1E0, 30);
-    func_01B099B8(s0, 0, s0->sub220, 30);
-    func_01B099B8(s0, 1, s0->sub230, 30);
-    func_01B099B8(s0, 2, s0->sub240, 30);
-    func_01B099B8(s0, 3, s0->sub250, 30);
+    effect_light_mgr_set_dir(s0, 0, s0->sub1C0, 30);
+    effect_light_mgr_set_dir(s0, 1, s0->sub1D0, 30);
+    effect_light_mgr_set_dir(s0, 2, s0->sub1E0, 30);
+    effect_light_mgr_set_color(s0, 0, s0->sub220, 30);
+    effect_light_mgr_set_color(s0, 1, s0->sub230, 30);
+    effect_light_mgr_set_color(s0, 2, s0->sub240, 30);
+    effect_light_mgr_set_color(s0, 3, s0->sub250, 30);
     effect_screen_fade_gray_start(&s1->sub1150, 30, 0, 0.5f, 1.0f);
     s1->sub1150.f00 = 0.65f;
 }

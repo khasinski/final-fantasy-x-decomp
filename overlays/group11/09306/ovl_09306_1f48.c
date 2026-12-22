@@ -83,7 +83,7 @@ extern void func_01B04410(void *msg);
 extern void func_01B04480(void *msg);
 extern void func_01B044F0(void *msg);
 extern void func_01B07648(void *msg);
-extern void func_01B080C8(void *msg);
+extern void EgoOptpos_init(void *msg);
 extern void func_01B0AA78(void *msg);
 extern void EgoListItm_unlink(void *msg);
 
@@ -294,7 +294,7 @@ void func_01B01F48(Arg1F48 *a0)
             msg0[0] = s4;
             msg0[1] = s6;
             one = 1;
-            func_01B080C8(msg0);
+            EgoOptpos_init(msg0);
 
             sceVu0CopyVector(s0->sub30, s3 + 0x20);
 

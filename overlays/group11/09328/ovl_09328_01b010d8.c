@@ -8,8 +8,8 @@ extern struct Oef2Hdr D_01B0B8E0;
 
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
-BounceParticle *func_01B05B50(void);
-void func_01B060C0(Flight *, float);
+BounceParticle *bounce_particle_pool_alloc(void);
+void shape_projectile_start(Flight *, float);
 
 void func_01B01348(BounceParticle *p);
 
@@ -31,14 +31,14 @@ void func_01B010D8(Flight *s)
     s->trail.steps = 8;
     s->trail.spacing = 3.0f;
     s->trail.endScale = 0.8f;
-    func_01B060C0(s, 10.0f);
+    shape_projectile_start(s, 10.0f);
 }
 
 void func_01B011C0(Flight *s)
 {
     BounceParticle *p;
 
-    p = func_01B05B50();
+    p = bounce_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(&p->animation, op_oef2_a_get(&D_01B0B8E0, 9, 0));
         MMI_COPY_VEC_A3(&p->pos, &s->target);

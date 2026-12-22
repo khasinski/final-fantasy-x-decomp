@@ -17,7 +17,7 @@ extern struct Oef2Hdr D_01B0D2E0;
 
 extern int MsGetChrDir(s32, void *);
 extern ShapeParticle *simple_particle_pool_alloc(void);
-extern BounceParticle *func_01B06010(void);
+extern BounceParticle *bounce_particle_pool_alloc(void);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -85,7 +85,7 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
         __asm__ volatile("" : "+f"(f2));
         six = 6;
         do {
-            BounceParticle *p = func_01B06010();
+            BounceParticle *p = bounce_particle_pool_alloc();
             if (p == 0) {
                 return;
             }

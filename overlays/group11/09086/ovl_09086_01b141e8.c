@@ -51,7 +51,7 @@ extern void EgoNode_visit(Msg141E8 *);
 struct OpMdDrawReq;
 extern void *op1_md_draw(void *a, struct OpMdDrawReq *req);
 
-void func_01B141E8(register Msg141E8 *s0)
+void EgoOmd_visit(register Msg141E8 *s0)
 {
     EgoNode_visit(s0);
     if (!(s0->flags & 1)) {

@@ -40,7 +40,7 @@ extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void simple_particle_pool_init(void *, s32);
-extern P8Task *func_01B05F88(BounceParticle *, s32);
+extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00C78(P8Task *);
 extern void func_01B00DA0(P8CharacterPath *);
@@ -113,7 +113,7 @@ s32 ovl_09294_0900(void)
     effect_task_enqueue(t);
 
     simple_particle_pool_init(p + 0x160000, 0x80);
-    func_01B05F88((BounceParticle *)(p + 0x163000), 0x80);
+    bounce_particle_pool_init((BounceParticle *)(p + 0x163000), 0x80);
 
     t = effect_task_alloc(func_01B00C78);
     t->group = 2;

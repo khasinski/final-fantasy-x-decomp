@@ -14,7 +14,7 @@ extern struct Chr *Ch_Allocate(s32);
 extern void Ch_SetMotionType(struct Chr *, s32);
 extern void Ch_SetFieldMode(struct Chr *, s32);
 extern void Ch_SetGravMode(struct Chr *, s32);
-extern void func_01B039E8(void *, void *, struct Chr *);
+extern void effect_sys_motion_seq_init(void *, void *, struct Chr *);
 
 s32 func_01B01CB0(void)
 {
@@ -34,7 +34,7 @@ s32 func_01B01CB0(void)
     D_01B009E0[1] = 0.0f;
     D_01B009E0[2] = 0.0f;
     D_01B009E0[3] = 0.0f;
-    func_01B039E8(D_01B00BC8, D_01B00758, D_01B006A8);
+    effect_sys_motion_seq_init(D_01B00BC8, D_01B00758, D_01B006A8);
     Ch_OptposGet(D_01B00A4C, 0x10, D_01B00A80);
     return 1;
 }
