@@ -5,7 +5,7 @@
 #include "ovl_9141_types.h"
 #include "ovl_resident.h"
 
-extern void *D_01B004E0;
+extern int D_01B004E0;
 extern Ovl9141ObjC30 D_01B00C30;
 
 extern void func_01B060E8(void *);
@@ -40,7 +40,7 @@ void func_01B01668(Ovl9141Msg1668 *msg)
     case 0:
         if (t >= 0.15f) {
             u16 h;
-            MsSetDamage((int)D_01B004E0, -5, 0);
+            MsSetDamage(D_01B004E0, -5, 0);
             h = eff->h2D4;
             eff->h2D4 = h + 1;
         }
