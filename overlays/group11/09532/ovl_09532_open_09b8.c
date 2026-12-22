@@ -6,7 +6,7 @@
 #include "ovl_globals.h"
 #include "externs.h"
 extern float D_01B004A0[];
-extern int D_01B004F0[];
+extern void *D_01B004F0[];
 extern HeapCfg *D_01B00520;
 extern HeapMgr D_01B00528;
 extern Slot80 D_01B00560[];
