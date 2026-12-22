@@ -132,10 +132,38 @@ CASES.update({
     "VU0_ABM_ON_SCREEN": ("Xpu", "VU0_ABM_ON_SCREEN(a0, a1, T_SEL(a2, *(u64 *)(a1 + 0x40))); a0 &= 0xC0;"),
     "MMI_ABM_SPLAT": ("pun", "T_SEL(, AbmWeight4 q;) MMI_ABM_SPLAT(T_SEL(a2, q), a2, a1); T_STOREQ(T_SEL(a2, q), a0);"),
     "MMI_ABM_COLOR_SCALE_BY": ("Xu", "a0 = 0x5A; MMI_ABM_COLOR_SCALE_BY(a0, a1);"),
+    # op/opu
+    "OPU_POS_DELTA": ("ppp", "T_SEL(OPU_POS_DELTA(a0, a1, a2), vu0m_sub(a0, a2 + 0x90, a1 + 0x90, 4));"),
+    "OPU_LERP_BONES": ("ppfu", "T_SEL(OPU_LERP_BONES(a0, a1, a2, a3), vu0m_lerp_scaled(a0 + 0x40, a1 + 0xC0, a1 + 0xD0, a2, 16.0f));"),
+    "OPU_VELOCITY_FROM_POINT": ("ppf", "T_SEL(OPU_VELOCITY_FROM_POINT(a0, a1, a2), "
+                                "vu0m_store3(a0 + 0x60, vu0m_scalev(vu0m_subv(vu0m_load(a0 + 0x90), vu0m_load(a1), 3), a2, 3)));"),
+    "OPU_LENGTH_XYZ": ("p", "T_SEL(OPU_LENGTH_XYZ(a0), T_F(a0, 0x10) = vu0m_len3v(vu0m_load(a0)));"),
+    "OPU_NORMALIZE_BASIS": call("OPU_NORMALIZE_BASIS", "p"),
+    "OPU_LERP_POS": ("pppfffuu", "T_SEL(OPU_LERP_POS(a0, a1, a2, a3, a4, a5, a6, a7), vu0m_lerp_pos(a0, a1, a2, a3, a4, a5));"),
+    "OPU_COPY_XYZ": ("ppuu", "T_SEL(OPU_COPY_XYZ(a0, a1, a2, a3), vu0m_store3(a0, vu0m_load(a1)));"),
+    "OPU_ADD_PARAM_XYZ": ("ppuu", "T_SEL(OPU_ADD_PARAM_XYZ(a0, a1, a2, a3), "
+                          "vu0m_store3(a0 + 0x40, vu0m_addv(vu0m_load(a1), vu0m_load(a0 + 0x40), 3)));"),
+    "OPU_LOAD_TEX0": ("ph", "T_SEL(, u_long128 q = 0; u64 v;) OPU_LOAD_TEX0(T_SEL(a1, v), a1); T_SEL(, q = v;) T_STOREQ(T_SEL(a1, q), a0);"),
+    "OPU_STORE_TRAIL_PAIR": call("OPU_STORE_TRAIL_PAIR", "ppp"),
+    "MMI_ZERO_3Q": call("MMI_ZERO_3Q", "ppp"),
+    "MIPS_FILL_4W": call("MIPS_FILL_4W", "pu"),
+    "OPU_COLOR_SHADED": ("Xpp", "T_SEL(OPU_COLOR_LOAD_SHADED(a1), vu0m_color_shade(a1 + 0x40)); OPU_COLOR_LOAD_ALPHA(a2); OPU_COLOR_PACK(a0);"),
+    "OPU_COLOR_WORDS": ("Xpp", "OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_PACK(a0); OPU_COLOR_LOAD_WORDS(a1); OPU_COLOR_STORE_UNIT(a2);"),
+    "OPU_COLOR_PACK_IN_PLACE": ("Xp", "OPU_COLOR_LOAD_RESULT(a1); a0 = 0x437F0000; OPU_COLOR_PACK_IN_PLACE(a0);"),
+    "OPU_COLOR_LOAD_PARAM": ("pp", "T_SEL(OPU_COLOR_LOAD_PARAM(a0, 1), vu0_regs.vf[31] = vu0m_load(a0 + 0x40)); OPU_COLOR_STORE_UNIT(a1);"),
+    "OPU_PACK_COLOR": ("Xp", "T_SEL(OPU_PACK_COLOR(a0, a1), a0 = vu0m_pack_color(vu0m_load(a1 + 0x40)));"),
+    "OPU_BREAK_UNPACK_UV": ("puuu", "OPU_BREAK_UNPACK_UV(T_SEL(a0, (MdcBreakPiece *)a0), a1, a2, a3);"),
+    "OPU_BREAK_PLACE_PIECE": ("ppp", "OPU_BREAK_SET_CENTER(a1); OPU_BREAK_SET_MATRIX(a2); OPU_BREAK_PLACE_PIECE(T_SEL(a0, (MdcBreakPiece *)a0));"),
+    "OPU_BREAK_SPIN": ("p", "OPU_BREAK_SPIN(T_SEL(a0, (MdcBreakPiece *)a0));"),
+    "OPU_BREAK_MOVE": ("pp", "T_SEL(OPU_BREAK_MOVE(a0, a1), vu0m_break_move((MdcBreakPiece *)a0, a1 + 0x10));"),
+    "mdc break": ("Ippppp", "T_SEL(OP_MDC_BREAK_INIT_VU0(a4, a2), (vu0m_zero(a2 + 0x200, 16), T_U(a2, 0x230) = T_U(a2, 0x220) = "
+                  "T_U(a2, 0x234) = T_U(a2, 0x224) = T_U(a2, 0x238) = T_U(a2, 0x228) = ~0u, T_U(a2, 0x23C) = T_U(a2, 0x22C) = 0)); "
+                  "T_SEL(OP_MDC_BREAK_DRAW_PIECE(a1, a2, a3), if (vu0m_mdc_break_piece(a5, (MdcBreakPiece *)a1, a2 + 0x40, a4 + 0x30)) "
+                  "{ T_U(a2, 0x204)++; T_U(a2, 0x208)++; T_U(a2, 0x244) += 0xA0; } T_U(a2, 0x200)++); T_GET(a0, a2, 0x204);"),
 })
 
 # (pointer argument, offset) of lanes that the asm fills from left-over registers and nobody reads
-IGNORE = {"tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}}
+IGNORE = {"tail": {(1, 12)}, "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)}, "bump": {(1, 0x110), (1, 0x11C)}}
 
 
 def put(buf, off, fmt, *v):
@@ -146,6 +174,10 @@ def fix_projection(m):
     put(m, 0, "16f", 900, 0, 0, 0, 0, 900, 0, 0, 2048, 2048, 1, 1, 0, 0, 500, 0)
 
 
+def fix_projection_wide(m, off):
+    put(m, off, "16f", 900, 0, 0, 0, 0, 900, 0, 0, 2048, 2048, 1, 1, 2048 * 80, 2048 * 80, 100, 80)
+
+
 def fix_view(m):
     put(m, 0, "16f", .8, .1, .2, 0, -.1, .9, .1, 0, -.2, 0, .9, 0, 5, -7, 300, 1)
 
@@ -153,6 +185,17 @@ def fix_view(m):
 def fixup(name, mem, rng):
     """Data for the helpers that only make sense with integers and matrices in the right places."""
     ints = lambda n, k: [rng.randint(-k, k) for _ in range(n)]
+    if name == "mdc break":
+        packet, bounds = BASE * 5, mem[3]
+        fix_projection_wide(mem[1], 0x40)
+        put(mem[1], 0x244, "I", packet)
+        for i in range(3):
+            put(mem[0], i * 16, "4f", *[rng.uniform(-90, 90) for _ in range(4)])
+        put(mem[0], 0x5C - 4, "I", rng.randrange(1 << 32) if rng.random() < .8 else 0x123456)
+        put(bounds, 0x30, "12f", 2048, 2048, 1, 40, 0, 0, 0, 256, 0, 0, 0, 1000)
+        return
+    if name == "OPU_COLOR_WORDS":
+        put(mem[0], 0, "4i", *[rng.randint(-100, 500) for _ in range(4)])
     if name.startswith("gradient"):
         put(mem[-1], 32, "12i", *ints(12, 500))
     elif name == "bump":
@@ -273,8 +316,8 @@ class Machine:
             if jump is not None:
                 pc, jump = jump, None
             elif target:
-                assert target[-1] == "f"
-                jump = min(p for p in labels[target[:-1]] if p >= pc)
+                at = labels[target[:-1]]
+                jump = min(p for p in at if p >= pc) if target[-1] == "f" else max(p for p in at if p < pc)
 
     def step(self, line, ops):
         op, _, rest = line.partition(" ")
@@ -283,6 +326,8 @@ class Machine:
             return self.vu(op, args)
         if op == ".word":
             word = int(args[0], 16)
+            if word >> 26 == 0x12 and word & 0x7FF == 0x1FF:    # vclipw with less than xyz in its encoding
+                return self.vu("vclipw.xyz", ["$vf%d" % (word >> 11 & 31), "$vf%dw" % (word >> 16 & 31)])
             assert word & ~(31 << 16) == 0x4A0003BD, line   # vsqrt Q, $vfNx
             self.q = sqrt(self.vf[word >> 16 & 31][0])
             return None
@@ -306,7 +351,7 @@ class Machine:
         if op == "lqc2":
             self.vf[int(args[0][3:])] = self.load(addr(args[1]), 4)
         elif op == "sqc2":
-            self.store(addr(args[1]), self.vf[int(args[0][3:])])
+            self.store(addr(args[1]) & ~15, self.vf[int(args[0][3:])])
         elif op == "qmtc2":
             self.vf[int(args[1][3:])] = list(reg(args[0]))
         elif op == "qmfc2":
@@ -335,7 +380,7 @@ class Machine:
             i, off = self.at(addr(args[1]), 2)
             put_reg(args[0], word(struct.unpack_from("<h", self.mem[i], off)[0]))
         elif op in ("sq", "sd", "sw"):
-            self.store(addr(args[1]), reg(args[0])[:{"sq": 4, "sd": 2, "sw": 1}[op]])
+            self.store(addr(args[1]) & (~15 if op == "sq" else ~0), reg(args[0])[:{"sq": 4, "sd": 2, "sw": 1}[op]])
         elif op in ("sh", "sb"):
             self.store_bytes(addr(args[1]), split(reg(args[0]), 8)[:1 + (op == "sh")])
         elif op in ("addi", "addiu", "andi"):
@@ -414,6 +459,16 @@ class Machine:
         elif op == "pexew":
             a = reg(args[1])
             put_reg(args[0], [a[2], a[1], a[0], a[3]])
+        elif op == "dsra":
+            put_reg(args[0], long(val(args[1]) >> int(args[2])))    # of a word loaded by lwu
+        elif op == "daddu":
+            put_reg(args[0], long(val(args[1]) + val(args[2])))
+        elif op == "pcpyld":
+            put_reg(args[0], reg(args[2])[:2] + reg(args[1])[:2])
+        elif op in ("or", "pand"):
+            put_reg(args[0], [lift(lambda x, y: x | y if op == "or" else x & y)(x, y) for x, y in zip(reg(args[1]), reg(args[2]))])
+        elif op == "sltiu":
+            put_reg(args[0], word(val(args[1]) < int(args[2], 0)))
         elif op == "paddb":
             put_reg(args[0], join([lift(lambda x, y: x + y & 255)(x, y) for x, y in zip(split(reg(args[1]), 8), split(reg(args[2]), 8))], 8))
         else:
@@ -570,6 +625,11 @@ class Program:
         if re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+(ULL)?", e):
             n = int(e.replace("ULL", ""), 0)
             return [n & U32, n >> 32 & U32, None, None]
+        m = re.search(r"\(\(MdcBreak\w+ \*\)0\)->(\w+)(?:\[(\d)\])?|\(\(ModelClipData \*\)0\)->(bounds)\[(\d)\]", e)
+        if m:
+            base = {"processed": 0x200, "pieces": 0x204, "batchPieces": 0x208, "packingMasks": 0x220, "cursor": 0x244,
+                    "bufferIndex": 0x248, "pieceTag": 0x1100, "bounds": 0x30}[m[1] or m[3]]
+            return [base + 16 * int(m[2] or m[4] or 0), 0, None, None]
         m = re.fullmatch(r"(\w+)\s*\+\s*(\w+)", e)
         if m:
             return [self.value(m[1], env)[0] + self.value(m[2], env)[0], 0, None, None]
@@ -583,7 +643,8 @@ class Program:
     def block(self, body, env, machine):
         i, last = 0, None
         pat = re.compile(r"__asm__(?: volatile)?\s*\(|STOP_IF\((\w+)\)|return (\w+);|(\w+) = \(?(\w+)\)?;|(\w+) (?:&= |= \w+ & )(\w+);|(\w+)\s*\(|"
-                         r"\br\.(\w+) = (\w+);|(\w+) = \(\{|(_\w+);\s*\}\)|(\w+) = (\w+)->(\w+);|VU0M_COPY")
+                         r"\br\.(\w+) = (\w+);|(\w+) = \(\{|(_\w+);\s*\}\)|(\w+) = (\w+)->(\w+);|VU0M_COPY|"
+                         r"\*\(u(32|64) \*\)&?\((\w+)\)(->params\[1\])?(?:(?:\.xyz)?\[(\d)\])? = (\w+);")
         while True:
             m = pat.search(body, i)
             if not m:
@@ -593,6 +654,9 @@ class Program:
                 end = closing(body, i - 1)
                 self.asm(body[i:end], env, machine)
                 i = end
+            elif m[15]:                     # *(u64 *)p = v; *(u32 *)&p[2] = w;
+                addr = env[m[16]][0] + (0x40 if m[17] else 0) + 4 * int(m[18] or 0)
+                machine.store(addr, env[m[19]][:int(m[15]) // 32])
             elif m[1]:
                 if env[m[1]][0]:
                     raise Stop
@@ -675,13 +739,17 @@ class Vu0Helpers(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
         src = ['#include "common.h"', '#include "vu0.h"', '#include "ffx/particle_prog_ext.h"', '#include "ppp_bmp_vu0.h"',
-               '#include "ppp_refract_vu0.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"', "#if VU0_ASM", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
+               '#include "ppp_refract_vu0.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
+               '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
+               '#include "game/op/opu/opu_mdc_break_vu0.h"', "#if VU0_ASM", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
                '#define T_STORE3(n, p) __asm__ volatile("qmfc2.ni $2, $vf" #n "\\n\\tsd $2, 0(%0)\\n\\tpexew $2, $2\\n\\tsw $2, 8(%0)" : : "r"(p))',
+               '#define T_GET(d, p, o) __asm__ volatile("lw %0, " #o "(%1)" : "=r"(d) : "r"(p))',
                '#define T_STOREQ(q, p) __asm__ volatile("sq %0, 0(%1)" : : "r"(q), "r"(p))', "#else", "Vu0Regs vu0_regs = VU0_REGS_INIT;",
                "#define T_SEL(a, c) c", "#define T_RAW(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define T_F(p, o) (*(float *)((p) + (o)))",
                "#define T_U(p, o) (*(u32 *)((p) + (o)))", "#define T_H(p, o) (*(s16 *)((p) + (o)))",
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",
+               "#define T_GET(d, p, o) ((d) = T_U(p, o))",
                "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)",
                "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", "#endif"]
         for n, (kinds, body) in enumerate(CASES.values()):
@@ -760,13 +828,13 @@ class Vu0Helpers(unittest.TestCase):
         return outs
 
     def test_helpers(self):
-        drawn = dict.fromkeys(("bump", "refract 0", "refract 1", "refract 3", "refract 4"), 0)
+        drawn = dict.fromkeys(("bump", "mdc break", "refract 0", "refract 1", "refract 3", "refract 4"), 0)
         for n, (name, (kinds, _)) in enumerate(CASES.items()):
             with self.subTest(name):
                 for seed in range(12):
                     outs = self.check_case(n, name, kinds, seed)
                     if name in drawn:
-                        drawn[name] += outs[0][0][0] == 0
+                        drawn[name] += outs[0][0][0] == (name == "mdc break")
         self.assertNotIn(0, drawn.values(), "nothing was on screen: %s" % drawn)
 
 
