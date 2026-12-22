@@ -15,12 +15,18 @@ float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 #define RING_UV_SCALE(v) (v)
 #endif
 
+/* DEBT(TYPE): pinned $6 holds angle index in loop 2 and normal column pointer in loop 3; unpinned Vec4 * shrinks ovl_09335_ringmesh .text from 0x7ec to 0x7e4. */
+typedef union {
+    int i;
+    Vec4 *p;
+} RegRing6;
+
 void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *tex, P2Mesh *out, const Vec4 *m0, const Vec4 *m1,
                      const Vec4 *m2)
 {
     register float c_f0_0 __asm__("$f0");
     register float r_f1 __asm__("$f1");
-    register int r6 __asm__("$6");
+    register RegRing6 r6 __asm__("$6");
     Vec4 m[4] __attribute__((aligned(16)));
     union {
         u_long128 packed;
@@ -146,13 +152,13 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
 
         off = i * 16;
         vp = (Vec4 *)((u8 *)mesh + mesh->vertexOffset + off);
-        r6 = (int)(ox - ang) & 0xFFF;
+        r6.i = (int)(ox - ang) & 0xFFF;
         r_f1 = te - t;
-        r_f1 = eff_sin_t[r6] * r_f1;
-        if (r6 < 0x800) {
-            k = r6 / 2;
+        r_f1 = eff_sin_t[r6.i] * r_f1;
+        if (r6.i < 0x800) {
+            k = r6.i / 2;
         } else {
-            k = r6 - 0x800;
+            k = r6.i - 0x800;
             k = k / 2;
         }
         k += 0x200;
@@ -204,15 +210,15 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         {
             register Vec4 *q __asm__("$3"); /* DEBT(REG): the normal block base is formed in $3 */
             q = (Vec4 *)((u8 *)mesh + mesh->normalOffset);
-            r6 = (int)(q + i);
+            r6.p = q + i;
         }
         horizontalExtent = eff_sin_t[n];
         cs = eff_sin_t[(n + 0x400) & 0xFFF];
         for (j = 32; j >= 0; j--) {
-            ((Vec4 *)r6)->z = cs;
-            ((Vec4 *)r6)->x *= horizontalExtent;
-            ((Vec4 *)r6)->y *= horizontalExtent;
-            r6 = (int)((Vec4 *)r6 + 33);
+            r6.p->z = cs;
+            r6.p->x *= horizontalExtent;
+            r6.p->y *= horizontalExtent;
+            r6.p += 33;
         }
     }
 
