@@ -15,7 +15,7 @@ typedef struct {
     Ovl9125Eff1298 *eff; /* 0x04 */
 } Ovl9125Msg1298;
 
-extern void *D_01B00468;
+extern int D_01B00468;
 extern void func_01B09CB8(void *);
 
 static __inline__ void call_9cb8(void *a0)
@@ -35,7 +35,7 @@ void func_01B01298(Ovl9125Msg1298 *msg)
     eff->f2D0 = t;
     if (eff->h2D4 == 0 && t >= 0.5f) {
         void *p0;
-        MsSetDamage((int)D_01B00468, -5, 0);
+        MsSetDamage(D_01B00468, -5, 0);
         p0 = msg->p00;
         call_9cb8(p0);
     }
