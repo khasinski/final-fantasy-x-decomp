@@ -44,7 +44,7 @@ typedef struct {
 } Ovl9120Task;
 
 extern float g_ovl_tbl_0378[];
-extern void *g_ovl_p38c;
+extern int g_ovl_p38c;
 extern u8 g_ovl_dat_0510[];
 extern void *g_ovl_res;
 extern u8 g_ovl_mgr[];
@@ -55,6 +55,7 @@ extern void fn_ovl_a5c0(void *msg);
 
 /* DEBT(CAST): stride-48/256/336 base-offset helpers match ee-gcc addu + offset addressing */
 #define EFF_OFF48(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 48))
+/* DEBT(ORDER): ((idx) << 8) + (int)(eff) keeps addu $2,$2,$19; (u8 *)eff + ((idx) << 8) flips addu operands */
 #define EFF_OFF256(eff, idx) ((Ovl9120Eff *)(((idx) << 8) + (int)(eff)))
 #define EFF_OFF336(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 336))
 
@@ -67,7 +68,7 @@ void ovl_09120_19f8(Ovl9120Task *task) {
     if (eff->fB10 >= g_ovl_tbl_0378[eff->wB14]) {
         u8 *p768;
         if (eff->wB14 >= 2) {
-            func_001C5E90((int)g_ovl_p38c, -5, 0);
+            func_001C5E90(g_ovl_p38c, -5, 0);
         }
 
         p768 = g_ovl_dat_0768;
