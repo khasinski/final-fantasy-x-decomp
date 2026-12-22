@@ -42,7 +42,7 @@ extern u8 D_006A3970[];
 extern u8 D_006A39B0[];
 extern u8 D_006A3A70[];
 extern u8 D_006A3AB0[];
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 int func_01B01338(char *fmt, ...);
 int func_01B01390(char *fmt, ...);
