@@ -7,7 +7,11 @@ extern void yiRenderDisable(int);
  * func_002B37A8 instrumentation hook. A file-scope binding avoids an
  * additional spill slot in the unoptimized EE compiler. */
 /* DEBT(REG): Keep the packed-color destination in $3 across the instrumentation hook to avoid a spill. */
+#if defined(_R5900) || defined(__R5900__)
 register int *packedColorDestination __asm__("$3");
+#else
+static int *packedColorDestination;
+#endif
 
 void func_01B0C3D8(void **command)
 {

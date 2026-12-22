@@ -1,4 +1,5 @@
 #include "particle_runtime.h"
+#include "ovl_resident.h"
 
 extern float D_01B00748;
 extern HeapCfg *D_01B007B0;
@@ -8,5 +9,4 @@ extern u8 D_01B00A00[];
 
 #define SHARED_FN func_01B042D0
 #include "shared/func_01B042D0_09487.inc.c"
-#include "ovl_resident.h"
 #undef SHARED_FN
