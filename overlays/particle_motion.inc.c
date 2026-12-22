@@ -12,7 +12,7 @@ static inline float advance_angle(float spin, float current)
 }
 
 /* The EE compiler keeps the velocity field as an induction pointer. */
-#define PARTICLE_FROM_VELOCITY(v) ((Particle *)((u8 *)(v) - offsetof(Particle, velocity)))
+#define PARTICLE_FROM_VELOCITY(v) ((Particle *)((u8 *)(v) - ((u8 *)&((Particle *)0)->velocity - (u8 *)0)))
 #define ANGLE(v, i) (PARTICLE_FROM_VELOCITY(v)->angles[i])
 #define SPIN(v, i) (PARTICLE_FROM_VELOCITY(v)->spin[i])
 
