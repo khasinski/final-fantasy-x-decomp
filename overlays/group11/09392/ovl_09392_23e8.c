@@ -94,15 +94,15 @@ extern void func_01B04268(int);
 extern float func_01B03190(int);
 extern void func_01B032B8(int, void *, int);
 extern void func_01B09408(void *);
-extern int func_01B03100(int);
 struct Chr;
+extern struct Chr *func_01B03100(int);
 extern void func_01B05BD8(void *, void *, int, int, int, int, float);
 extern void func_01B094C8(void *, int, void *, int);
 extern void func_01B09028(void *, int, int, float, float);
 extern void func_01B08D48(ParticleShake *, int);
 extern void func_01B00C50(void);
 extern void func_01B03808(int, void *);
-extern void func_01B00E20(int, void *, void *, void *, unsigned long, float, int, float);
+extern void func_01B00E20(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
 extern void func_01B00D30(void);
 extern void func_01B01908(void);
 extern int func_01B01AD0(void *, void *, void *, int);
@@ -198,11 +198,11 @@ void func_01B02680(void)
 
 void func_01B026B0(void)
 {
-    int s0 = func_01B03100(-1);
+    struct Chr *s0 = func_01B03100(-1);
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    op_mdc_all_make_delhide(D_01B09914, (struct Chr *)s0, 1, 0);
+    op_mdc_all_make_delhide(D_01B09914, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
 }
@@ -255,7 +255,7 @@ void func_01B028E0(P8Task *a0)
     float mat2[4][4];
     Obj9392 *s3 = D_01B09910;
     int s4;
-    int s2;
+    struct Chr *s2;
     unsigned long s1;
 
     if (s3->wD808 <= 0) {
