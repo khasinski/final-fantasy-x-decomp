@@ -7,7 +7,7 @@ extern void effect_target_get_pos(s32, void *, s32);
 extern s32 effect_targets_get_focus_pos(void *);
 extern float effect_target_get_ground_y(s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void func_01B04A38(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B013D8(void);
@@ -38,7 +38,7 @@ void func_01B012B8(void) {
         COPY_VEC(source, v0);
     }
 
-    func_01B04A38(-1, scene->transform);
+    effect_target_set_org_mtx(-1, scene->transform);
     effect_target_make_scale_rot_mtx(-1, scene->transform, v1);
 
     scene->heading = v1[1];

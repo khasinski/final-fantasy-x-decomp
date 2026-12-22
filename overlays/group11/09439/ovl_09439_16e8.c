@@ -35,7 +35,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void func_01B07E90(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 void effect_targets_pick_weighted_hits(u8 *buf);
-int func_01B02A60(int a0);
+int effect_target_is_flying(int a0);
 int effect_target_get_chr_id(int a0);
 void func_01B07BB0(TargetTrack *a0, int a1);
 
@@ -163,7 +163,7 @@ void func_01B01A70(void)
     for (i = 0; i < D_01B00658.count; i++) {
         u8 id = buf[i];
         u8 *attachment;
-        if (func_01B02A60(id) == 0) {
+        if (effect_target_is_flying(id) == 0) {
             int a2;
             float f0;
             if (D_01B081B4 != 0) {

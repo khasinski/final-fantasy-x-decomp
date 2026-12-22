@@ -170,7 +170,7 @@
     "syms": {
       "effect_target_get_chr_id": "0x01B03E48",
       "effect_target_get_pos": "0x01B04098",
-      "func_01B05458": "0x01B05458",
+      "effect_get_map_center": "0x01B05458",
       "vec3_dir_to_pitch_yaw": "0x01B076E8"
     }
   },
@@ -276,9 +276,9 @@
       "D_01B88370": "0x01B88370",
       "effect_target_get_chr_id": "0x01B03E48",
       "func_01B051B8": "0x01B051B8",
-      "func_01B05308": "0x01B05308",
+      "effect_target_set_org_mtx": "0x01B05308",
       "effect_apply_damage": "0x01B053F8",
-      "func_01B05428": "0x01B05428",
+      "effect_target_set_damage_motion": "0x01B05428",
       "effect_se_3d_play": "0x01B060A8"
     }
   },
@@ -298,8 +298,8 @@
       "func_01B01568": "0x01B01568",
       "effect_target_get_pos": "0x01B04098",
       "effect_target_get_ground_y": "0x01B044E8",
-      "func_01B05308": "0x01B05308",
-      "func_01B05458": "0x01B05458",
+      "effect_target_set_org_mtx": "0x01B05308",
+      "effect_get_map_center": "0x01B05458",
       "effect_target_make_scale_rot_mtx": "0x01B05888",
       "vec3_dir_to_pitch_yaw": "0x01B076E8",
       "vec3_add_rotated_offset": "0x01B077F0"
@@ -375,7 +375,7 @@
       "effect_target_get_pos": "0x01B04098",
       "effect_target_get_ground_y": "0x01B044E8",
       "func_01B051B8": "0x01B051B8",
-      "func_01B05308": "0x01B05308",
+      "effect_target_set_org_mtx": "0x01B05308",
       "effect_task_alloc": "0x01B06658",
       "effect_task_enqueue": "0x01B06820",
       "vec3_dir_to_pitch_yaw": "0x01B076E8",
@@ -417,7 +417,7 @@
       "func_01B034F0": "0x01B034F0",
       "effect_target_get_pos": "0x01B04098",
       "func_01B04EA0": "0x01B04EA0",
-      "func_01B05308": "0x01B05308",
+      "effect_target_set_org_mtx": "0x01B05308",
       "effect_target_make_scale_rot_mtx": "0x01B05888",
       "effect_motion_seq_end": "0x01B05DD8",
       "particle_mgr_start": "0x01B069B8",
@@ -560,7 +560,7 @@
       "func_002DD270": "0x002DD270",
       "func_002DD998": "0x002DD998",
       "func_01B02D70": "0x01B02D70",
-      "func_01B05428": "0x01B05428",
+      "effect_target_set_damage_motion": "0x01B05428",
       "particle_mgr_start": "0x01B069B8",
       "func_01B0A068": "0x01B0A068",
       "func_01B0AC88": "0x01B0AC88"

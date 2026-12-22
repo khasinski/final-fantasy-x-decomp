@@ -36,7 +36,7 @@ void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void func_01B02928(SceneCamera *, int, Vec3 *, int, int);
 void func_01B02C00(SceneCamera *, float *, int, int);
 void func_01B02C80(SceneCamera *, float *, int, int);
-void func_01B02420(float *);
+void effect_get_map_center(float *);
 float func_01B01DF8(float *, float *);
 
 void op_num(const char *, ...);
@@ -83,7 +83,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S26 D_01B0B5F8
 #define SHARED_S27 D_01B0B608
 #define SHARED_S28 D_01B0B618
-#define SHARED_S29 func_01B02420
+#define SHARED_S29 effect_get_map_center
 #define SHARED_S30 D_01B0BAFC
 #define SHARED_S31 D_01B0B4E0
 #define SHARED_S32 func_01B01DF8

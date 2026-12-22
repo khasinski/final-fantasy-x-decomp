@@ -54,7 +54,7 @@ void func_01B02780(void) {
         motion->frames = 30;
         motion->delay = rnd + 20;
 
-        if (func_01B03D00(i) == 1) {
+        if (effect_target_can_jump(i) == 1) {
             u8 *attachment;
             s32 flag;
             object = &base->impacts[i];

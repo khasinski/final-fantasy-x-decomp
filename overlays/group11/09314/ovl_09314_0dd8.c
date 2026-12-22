@@ -120,7 +120,7 @@ s32 ovl_09314_0dd8(void)
     func_01B081B8(s0, 32, 32, 1.0f, 0.5f);
     func_01B081B8(s0 + 0x40, 16, 220, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
-    func_01B02EE8(0, 2, 12);
+    effect_caster_face_target(0, 2, 12);
     effect_motion_seq_init(-1, &D_01B08468, D_01B00878);
     func_01B01140();
     n = effect_task_alloc(D_01B01298);

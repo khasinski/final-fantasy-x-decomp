@@ -9,10 +9,10 @@ extern MeshEffect09630 *D_01B0C0B0;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
-extern void func_01B06018(s32, void *);
-extern void func_01B05B10(s32, s32);
-extern void func_01B05A70(s32, s32);
-extern void func_01B059E8(s32, s32);
+extern void effect_target_set_org_mtx(s32, void *);
+extern void effect_target_set_visible_appear(s32, s32);
+extern void effect_target_set_visible(s32, s32);
+extern void effect_target_set_effect_level(s32, s32);
 extern void func_01B01060(void);
 
 void func_01B036E8(void) {
@@ -29,12 +29,12 @@ void func_01B036E8(void) {
     sp10[3] = 0.0f;
     MMI_COPY_VEC_A3(s0->poses[0].rotation.f, sp10);
     MMI_COPY_VEC_A3(s0->poses[0].position.f, sp0);
-    func_01B06018(-1, s0->transforms[0].r);
+    effect_target_set_org_mtx(-1, s0->transforms[0].r);
     effect_target_make_scale_rot_mtx(-1, s0->transforms[0].r, sp10);
     MMI_COPY_VEC_A3(s0->transforms[0].r[3].f, s0->poses[0].position.f);
-    func_01B05B10(-1, 1);
-    func_01B05A70(-1, 0);
-    func_01B059E8(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
+    effect_target_set_effect_level(-1, 0);
 
     s0->heading = sp10[1];
     MMI_COPY_VEC_A3(s0->emissionPosition.f, sp0);

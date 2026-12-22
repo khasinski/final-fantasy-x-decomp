@@ -37,7 +37,7 @@ void func_01B026D0(SceneCamera *, int, Vec3 *, int, int);
 void func_01B029A8(SceneCamera *, float *, int, int);
 void func_01B02A28(SceneCamera *, float *, int, int);
 double fptodp(float);
-void func_01B021C8(float *);
+void effect_get_map_center(float *);
 void Cam_GetPos(int, int, float *, float *, float *);
 float func_01B01BA0(float *, float *);
 
@@ -212,7 +212,7 @@ void func_01B02B28(void)
     v1[1] = 0.0f;
     v1[2] = 0.0f;
     v1[3] = 1.0f;
-    func_01B021C8(v1);
+    effect_get_map_center(v1);
     Cam_GetPos(D_01B0B41C, 1, &v0[0], &v0[1], &v0[2]);
     v0[3] = 1.0f;
     v0[1] = 0.0f;

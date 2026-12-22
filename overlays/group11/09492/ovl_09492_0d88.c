@@ -7,7 +7,7 @@ extern int D_01B004B0[];
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_model_id(int);
-extern void func_01B00EE0(int);
+extern void effect_targets_apply_int(int);
 
 void func_01B00D88(void)
 {
@@ -49,7 +49,7 @@ void func_01B00D88(void)
 
     s1->limitRadius = 0;
     s1->alternateSide = 0;
-    func_01B00EE0(-1);
+    effect_targets_apply_int(-1);
     s2->character = -1;
     s2->done = 0;
     D_01B09078.done = 1;

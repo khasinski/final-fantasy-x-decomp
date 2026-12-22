@@ -30,7 +30,7 @@
       "effect_target_get_yaw": "0x01B011B0",
       "effect_target_get_pos": "0x01B012D8",
       "effect_target_get_model_id": "0x01B01750",
-      "func_01B01C18": "0x01B01C18",
+      "effect_target_is_flying": "0x01B01C18",
       "effect_set_map_color_mod": "0x01B03108",
       "effect_sound_seq_init": "0x01B03380",
       "effect_vibrate_stream_play": "0x01B03588",

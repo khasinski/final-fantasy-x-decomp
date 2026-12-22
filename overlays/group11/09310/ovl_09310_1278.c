@@ -42,7 +42,7 @@ extern void func_01B01740(P8Task *);
 extern void func_01B01B00(P8Task *);
 extern void func_01B01D88(void);
 extern float effect_target_get_yaw(int);
-extern void func_01B035E8(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -98,7 +98,7 @@ int func_01B01278(void)
     vec3_add_rotated_offset(w->rot.f, v40, w->offset.f);
 
     for (i = 0; i < D_01B00510.count; i++, e++) {
-        func_01B035E8(i, e);
+        effect_target_set_org_mtx(i, e);
         e->rot[0] = 0.0f;
         e->rot[1] = wrap_angle(w->rot.f[1] + 3.1415927f);
         e->rot[2] = 0.0f;

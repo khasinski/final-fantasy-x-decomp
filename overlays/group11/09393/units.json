@@ -94,8 +94,8 @@
           "effect_target_get_handle": "0x01B01AE8",
           "effect_target_get_yaw": "0x01B01B78",
           "func_01B01CA0": "0x01B01CA0",
-          "func_01B029D8": "0x01B029D8",
-          "func_01B02F10": "0x01B02F10",
+          "effect_target_set_hide_effect": "0x01B029D8",
+          "effect_target_set_org_mtx": "0x01B02F10",
           "func_01B032A8": "0x01B032A8",
           "func_01B032E8": "0x01B032E8",
           "particle_mgr_update": "0x01B046A0"
@@ -116,8 +116,8 @@
           "effect_target_get_handle": "0x01B017A0",
           "effect_target_get_yaw": "0x01B01830",
           "func_01B01CA0": "0x01B01958",
-          "func_01B029D8": "0x01B02690",
-          "func_01B02F10": "0x01B02BC8",
+          "effect_target_set_hide_effect": "0x01B02690",
+          "effect_target_set_org_mtx": "0x01B02BC8",
           "func_01B032A8": "0x01B02F60",
           "func_01B032E8": "0x01B02FA0",
           "particle_mgr_update": "0x01B04358"
@@ -144,7 +144,7 @@
         "syms": {
           "D_01B07C10": "0x01B07C10",
           "effect_target_get_bone_pos": "0x01B02140",
-          "func_01B03030": "0x01B03030"
+          "effect_target_set_damage_motion": "0x01B03030"
         }
       },
       {
@@ -154,7 +154,7 @@
         "syms": {
           "D_01B07C10": "0x01B07630",
           "effect_target_get_bone_pos": "0x01B01DF8",
-          "func_01B03030": "0x01B02CE8"
+          "effect_target_set_damage_motion": "0x01B02CE8"
         }
       }
     ]
@@ -307,7 +307,7 @@
           "func_01B01CA0": "0x01B01CA0",
           "effect_motion_seq_init_sys": "0x01B036F8",
           "effect_target_make_scale_rot_mtx": "0x01B03490",
-          "func_01B029D8": "0x01B029D8",
+          "effect_target_set_hide_effect": "0x01B029D8",
           "effect_target_get_chr_id": "0x01B01A50",
           "effect_sound_seq_init": "0x01B03D48",
           "effect_task_free": "0x01B042E0"
@@ -332,7 +332,7 @@
           "func_01B01CA0": "0x01B01958",
           "effect_motion_seq_init_sys": "0x01B033B0",
           "effect_target_make_scale_rot_mtx": "0x01B03148",
-          "func_01B029D8": "0x01B02690",
+          "effect_target_set_hide_effect": "0x01B02690",
           "effect_target_get_chr_id": "0x01B01708",
           "effect_sound_seq_init": "0x01B03A00",
           "effect_task_free": "0x01B03F98"

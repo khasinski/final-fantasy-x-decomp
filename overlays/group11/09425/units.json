@@ -125,8 +125,8 @@
     "functions": 1,
     "discovered_code_bytes": 68,
     "syms": {
-      "fn_ovl_1d08": "0x01B01D08",
-      "fn_ovl_2370": "0x01B02370"
+      "effect_target_bindeff_off": "0x01B01D08",
+      "effect_target_set_transparent": "0x01B02370"
     },
     "cflags": [
       "-O2"
@@ -137,8 +137,8 @@
         "text_start": "0x01B00D88",
         "text_end": "0x01B00DCC",
         "syms": {
-          "fn_ovl_1d08": "0x01B01D08",
-          "fn_ovl_2370": "0x01B02370"
+          "effect_target_bindeff_off": "0x01B01D08",
+          "effect_target_set_transparent": "0x01B02370"
         }
       }
     ]

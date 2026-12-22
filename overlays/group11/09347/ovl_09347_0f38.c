@@ -32,9 +32,9 @@ extern int effect_motion_seq_update(P8Motion *);
 extern s32 func_01B064C8(EffectScript *);
 extern s32 particle_mgr_update(P8PppMgr *, void *);
 extern void func_01B06708(void);
-extern void func_01B02338(s32, s32);
-extern void func_01B02850(s32, s32, float);
-extern void func_01B021E8(s32);
+extern void effect_target_set_visible(s32, s32);
+extern void effect_target_set_transparent(s32, s32, float);
+extern void effect_target_bindeff_off(s32);
 extern void func_01B07A98(BlurTrack *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_set_pos(s32, void *);
@@ -52,7 +52,7 @@ void ovl_09347_0f38(P8Task *s3)
 
     if (d == 1 && a == 1 && b == 1 && c == 1) {
         func_01B06708();
-        func_01B02338(-1, 0);
+        effect_target_set_visible(-1, 0);
         s3->arg.value = 3;
         s3->top->fn = D_01B00CC0;
     }
@@ -60,8 +60,8 @@ void ovl_09347_0f38(P8Task *s3)
 
 void ovl_09347_1008(P8PObj *obj)
 {
-    func_01B02850(-1, 16, 0.0f);
-    func_01B021E8(-1);
+    effect_target_set_transparent(-1, 16, 0.0f);
+    effect_target_bindeff_off(-1);
 }
 
 void ovl_09347_1030(void)

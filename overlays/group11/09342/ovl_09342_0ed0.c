@@ -14,7 +14,7 @@ extern void *MsGetWeaponHandle(u32, int);
 
 extern void effect_target_get_pos(int, MotionVector *, int);
 extern void effect_target_set_pos(int, MotionVector *);
-extern s32 func_01B02098(int, int);
+extern s32 effect_target_set_gravity(int, int);
 extern void effect_apply_damage(s32, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
@@ -74,7 +74,7 @@ void ovl_09342_0fb0(P8Task *a0)
     e->acceleration.y = 0.0f;
     if (e->motion.done == 1) {
         e->done = 1;
-        func_01B02098(e->target, e->savedState);
+        effect_target_set_gravity(e->target, e->savedState);
         effect_task_free(a0);
     }
 }

@@ -48,7 +48,7 @@ extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern int ovl_23b0(int, int);
+extern int effect_target_set_gravity(int, int);
 extern float ovl_50f0(void *, void *);
 extern void ovl_fade(void *, int, int, float, float);
 extern float curve_blend_5pt(float, float, float, float, float, float);
@@ -106,7 +106,7 @@ void ovl_09434_0fb0(void)
         }
     }
 
-    w->fca0 = ovl_23b0(-1, 0);
+    w->fca0 = effect_target_set_gravity(-1, 0);
     effect_target_get_pos(-1, tmp, 3);
     d = ovl_50f0(tmp, w->posac0);
     if (d > 100.0f) {
@@ -180,7 +180,7 @@ void ovl_09434_1360(void)
     p->blend = 0x48;
     p->fix = 0;
     ovl_71d8(p, 20);
-    ovl_23b0(-1, w->fca0);
+    effect_target_set_gravity(-1, w->fca0);
     ovl_fade(w->subbb0, 30, 35, 0.5f, 1.0f);
 }
 

@@ -43,7 +43,7 @@ extern void func_01B00FD0(void);
 extern void *effect_target_get_handle(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B04A58(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern void func_01B04D80(int);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
@@ -86,7 +86,7 @@ void func_01B01D00(void)
         r = 0;
     }
     if (r == 1 && w->w1F2C == 1) {
-        func_01B04A58(-1, 0);
+        effect_target_set_org_mtx(-1, 0);
         MsEffectTerminate(D_01B0A220);
     }
 }

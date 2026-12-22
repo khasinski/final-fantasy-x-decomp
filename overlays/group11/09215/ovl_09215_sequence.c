@@ -38,7 +38,7 @@ extern u8 D_01B09348[];
 extern Effect_09215 D_01B06140[], D_01B06AC0[];
 extern Burst_09215 D_01B07440[];
 extern u8 D_01B09140[][64], D_01B0EBC0[], D_01B00568[];
-extern void func_01B02938(int, int, int);
+extern void effect_caster_face_target(int, int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
 extern void effect_target_get_pos(int, float *, int);
@@ -71,7 +71,7 @@ void ovl_09215_sequence(void)
     switch (state->phase) {
     case 0:
         if (state->index < D_01B005DC) {
-            func_01B02938(state->index, 2, 11);
+            effect_caster_face_target(state->index, 2, 11);
             state->index++;
             state->delay = 15;
             state->phase = 1;

@@ -96,11 +96,11 @@ extern void yiSetBackColor(void *);
 
 extern void *effect_target_get_handle(s32);
 extern void *effect_target_get_weapon_handle(s32, s32);
-extern void func_01B04ED0(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void func_01B051F8(s32);
 extern void *func_01B05268(s32);
 extern void func_01B052A8(s32);
-extern void func_01B05420(s32, float);
+extern void effect_target_set_org_mtx_scale(s32, float);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_get_saved_back_color(s32 *);
 extern void effect_set_map_render(s32);
@@ -161,7 +161,7 @@ void func_01B01D98(void)
 
     d->w04 += 3;
 
-    func_01B04ED0(3, w->m18C0);
+    effect_target_set_org_mtx(3, w->m18C0);
     copy_vec(w->v1A00, w->v19A0);
     {
         float *dst = w->v1A10;
@@ -170,9 +170,9 @@ void func_01B01D98(void)
     w->v1A10[1] -= 1.0f;
     effect_target_make_scale_rot_mtx(3, w->m18C0, w->v1A00);
     mtx_scale_xyz(w->m18C0, 0.0f);
-    func_01B05420(3, 0.0001f);
+    effect_target_set_org_mtx_scale(3, 0.0001f);
 
-    func_01B04ED0(4, w->m1900);
+    effect_target_set_org_mtx(4, w->m1900);
     copy_vec(w->v1A20, w->v19C0);
     {
         float *dst = w->v1A30;
@@ -181,9 +181,9 @@ void func_01B01D98(void)
     w->v1A30[1] -= 1.0f;
     effect_target_make_scale_rot_mtx(4, w->m1900, w->v1A20);
     mtx_scale_xyz(w->m1900, 0.0f);
-    func_01B05420(4, 0.0001f);
+    effect_target_set_org_mtx_scale(4, 0.0001f);
 
-    func_01B04ED0(5, w->m1940);
+    effect_target_set_org_mtx(5, w->m1940);
     copy_vec(w->v1A40, w->v19E0);
     {
         float *dst = w->v1A50;
@@ -192,7 +192,7 @@ void func_01B01D98(void)
     w->v1A50[1] -= 1.0f;
     effect_target_make_scale_rot_mtx(5, w->m1940, w->v1A40);
     mtx_scale_xyz(w->m1940, 0.0f);
-    func_01B05420(5, 0.0001f);
+    effect_target_set_org_mtx_scale(5, 0.0001f);
 }
 
 void func_01B01FA0(void)
@@ -442,15 +442,15 @@ void func_01B02858(TimerTask *task)
     effect_target_make_scale_rot_mtx(3, w->m18C0, w->v1A00);
     u = 1.0f - t;
     mtx_scale_xyz(w->m18C0, u * 2.2f + t * 0.0f);
-    func_01B05420(3, u * 2.2f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(3, u * 2.2f + t * 0.0001f);
 
     effect_target_make_scale_rot_mtx(4, w->m1900, w->v1A20);
     mtx_scale_xyz(w->m1900, u * 2.0f + t * 0.0f);
-    func_01B05420(4, u * 2.0f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(4, u * 2.0f + t * 0.0001f);
 
     effect_target_make_scale_rot_mtx(5, w->m1940, w->v1A40);
     mtx_scale_xyz(w->m1940, u * 2.0f + t * 0.0f);
-    func_01B05420(5, u * 2.0f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
 }
 
 void func_01B029A8(void)

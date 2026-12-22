@@ -12,9 +12,9 @@
     "syms": {
       "D_01B00E48": "0x01B00E48",
       "D_01B0BD58": "0x01B0BD58",
-      "func_01B05750": "0x01B05750",
-      "func_01B05968": "0x01B05968",
-      "func_01B05EA8": "0x01B05EA8",
+      "effect_target_set_motion_speed": "0x01B05750",
+      "effect_target_set_effect_level": "0x01B05968",
+      "effect_target_set_shade_color": "0x01B05EA8",
       "func_01B09080": "0x01B09080",
       "func_01B091C0": "0x01B091C0",
       "func_01B093B0": "0x01B093B0"
@@ -27,9 +27,9 @@
         "syms": {
           "D_01B00E48": "0x01B00E48",
           "D_01B0BD58": "0x01B0BD58",
-          "func_01B05750": "0x01B05750",
-          "func_01B05968": "0x01B05968",
-          "func_01B05EA8": "0x01B05EA8",
+          "effect_target_set_motion_speed": "0x01B05750",
+          "effect_target_set_effect_level": "0x01B05968",
+          "effect_target_set_shade_color": "0x01B05EA8",
           "func_01B09080": "0x01B09080",
           "func_01B091C0": "0x01B091C0",
           "func_01B093B0": "0x01B093B0"
@@ -42,9 +42,9 @@
         "syms": {
           "D_01B00E48": "0x01B00968",
           "D_01B0BD58": "0x01B0A478",
-          "func_01B05750": "0x01B04308",
-          "func_01B05968": "0x01B04520",
-          "func_01B05EA8": "0x01B04A60",
+          "effect_target_set_motion_speed": "0x01B04308",
+          "effect_target_set_effect_level": "0x01B04520",
+          "effect_target_set_shade_color": "0x01B04A60",
           "func_01B09080": "0x01B07C38",
           "func_01B091C0": "0x01B07D78",
           "func_01B093B0": "0x01B07F68"
@@ -79,8 +79,8 @@
     "syms": {
       "D_01B00E48": "0x01B00E48",
       "D_01B0BD58": "0x01B0BD58",
-      "func_01B05750": "0x01B05750",
-      "func_01B05EA8": "0x01B05EA8",
+      "effect_target_set_motion_speed": "0x01B05750",
+      "effect_target_set_shade_color": "0x01B05EA8",
       "func_01B0AFB8": "0x01B0AFB8"
     }
   },
@@ -460,10 +460,10 @@
       "effect_target_get_pos": "0x01B04D28",
       "effect_target_get_ground_y": "0x01B05178",
       "effect_targets_get_focus_pos": "0x01B05458",
-      "func_01B057D8": "0x01B057D8",
-      "func_01B05968": "0x01B05968",
+      "effect_target_get_normal_motion_speed": "0x01B057D8",
+      "effect_target_set_effect_level": "0x01B05968",
       "func_01B05B30": "0x01B05B30",
-      "func_01B05F98": "0x01B05F98",
+      "effect_target_set_org_mtx": "0x01B05F98",
       "effect_target_make_scale_rot_mtx": "0x01B06518"
     }
   },

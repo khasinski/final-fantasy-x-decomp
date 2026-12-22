@@ -67,5 +67,5 @@ void ovl_09314_1788(Arg2C *s2)
 
 void ovl_09314_1800(Arg2C *a0)
 {
-    func_01B02EE8(a0->w2C, a0->w30, a0->w34);
+    effect_caster_face_target(a0->w2C, a0->w30, a0->w34);
 }

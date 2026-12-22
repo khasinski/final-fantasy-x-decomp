@@ -920,7 +920,7 @@
     "syms": {
       "fn_0520": "0x01B00520",
       "fn_0b50": "0x01B00B50",
-      "fn_1958": "0x01B01958",
+      "effect_target_set_motion_speed": "0x01B01958",
       "effect_motion_seq_update": "0x01B029D0",
       "fn_4cf8": "0x01B04CF8",
       "g_53f8": "0x01B053F8",

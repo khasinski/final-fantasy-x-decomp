@@ -16,7 +16,7 @@ extern void *D_01B072E4;
 extern void MsEffectTerminate(int);
 extern int func_01B01858(void);
 extern void func_01B01DE8(void);
-extern void func_01B035E8(int, int);
+extern void effect_target_set_org_mtx(int, int);
 extern int effect_motion_seq_update(P8Motion *);
 extern int effect_sound_seq_update(void *);
 extern void effect_vec_copy(void *, float *);
@@ -39,7 +39,7 @@ void func_01B01740(void)
         int i;
         func_01B03468(-1, 0);
         for (i = 0; i < D_01B00510.count; i++) {
-            func_01B035E8(i, 0);
+            effect_target_set_org_mtx(i, 0);
         }
         MsEffectTerminate(D_01B06C40);
     }

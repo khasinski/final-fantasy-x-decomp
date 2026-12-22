@@ -53,5 +53,5 @@ void func_01B02640(void)
     effect_target_make_scale_rot_mtx(1, s0, s2 + 0x1BF0);
     copy_vec(s2 + 0x1BE0, v0);
     copy_vec(s2 + 0x1C00, v0);
-    func_01B04D38(1, s0);
+    effect_target_set_org_mtx(1, s0);
 }

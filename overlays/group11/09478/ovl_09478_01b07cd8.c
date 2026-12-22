@@ -17,7 +17,7 @@ extern void func_01B03AF0(void *p, float m[4][4], void *a2, int a3);
 extern void func_01B07A08(int idx, int a1, float f);
 extern void *effect_target_get_chr_id(int idx);
 extern void *effect_target_get_handle(int idx);
-extern void func_01B09798(int idx, int a1);
+extern void effect_target_set_motion_speed(int idx, int a1);
 extern void effect_apply_damage(void *p, int a1);
 extern void effect_task_free(P8Task *arg0);
 extern void mtx_rot_zxy(float m[4][4], float *rot);
@@ -61,7 +61,7 @@ void func_01B07CD8(P8Task *arg0) {
             if (item->delay > 0) {
                 item->delay--;
                 if (item->delay == 0) {
-                    func_01B09798(i, -1);
+                    effect_target_set_motion_speed(i, -1);
                     effect_apply_damage(effect_target_get_chr_id(i), 0);
                 }
             }
@@ -85,7 +85,7 @@ void func_01B07CD8(P8Task *arg0) {
                     item->fadeFrames--;
                     if (item->fadeFrames == 0) {
                         for (i = 1; i < D_01B00EE8.w04; i++) {
-                            func_01B09798(i, -1);
+                            effect_target_set_motion_speed(i, -1);
                         }
                         work->scene.reflectionTask = 0;
                         effect_task_free(arg0);

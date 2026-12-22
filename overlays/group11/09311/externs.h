@@ -9,6 +9,6 @@ extern void *D_01B069D4;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0BD20;
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B039E0(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 
 #endif /* OVL_09311_EXTERNS_H */

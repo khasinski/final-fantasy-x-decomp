@@ -104,7 +104,7 @@
       "effect_target_get_yaw": "0x01B01100",
       "effect_target_get_pos": "0x01B01228",
       "effect_target_get_ground_y": "0x01B01678",
-      "fn_ovl_1b68": "0x01B01B68",
+      "effect_target_is_flying": "0x01B01B68",
       "effect_set_map_color_mod": "0x01B03058",
       "effect_sound_seq_init": "0x01B032D0",
       "effect_task_alloc": "0x01B037E8",

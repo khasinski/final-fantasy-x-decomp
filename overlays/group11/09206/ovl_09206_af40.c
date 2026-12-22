@@ -1,11 +1,11 @@
 #include "effect_script.h"
 
-void func_01B066E0(s32 a, float x, float y, float z, u32 b);
-void func_01B06740(s32 a, float x, u32 b);
+void effect_target_set_shade_color(s32 a, float x, float y, float z, u32 b);
+void effect_target_set_transparent(s32 a, float x, u32 b);
 
 EffectScriptWord *func_01B0AF40(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B066E0(
+    effect_target_set_shade_color(
         pc->signedHalf[1],
         (float)(pc[1].fixed) * (1.0f / 4096.0f),
         (float)(pc[2].fixed) * (1.0f / 4096.0f),
@@ -16,7 +16,7 @@ EffectScriptWord *func_01B0AF40(EffectScript *vm, EffectScriptWord *pc)
 
 EffectScriptWord *func_01B0AFA0(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06740(
+    effect_target_set_transparent(
         pc->signedHalf[1],
         (float)(pc[1].fixed) * (1.0f / 4096.0f),
         pc[2].value);

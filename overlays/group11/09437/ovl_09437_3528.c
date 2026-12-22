@@ -43,7 +43,7 @@ void func_01B03528(void)
         effect_target_make_scale_rot_mtx(-1, s0 + 0x1B50, s0 + 0x1B90);
 
         if (*(s32 *)(s0 + 0x1F2C) == 0) {
-            func_01B04D38(-1, 0);
+            effect_target_set_org_mtx(-1, 0);
             effect_motion_seq_init(-1, &D_01B0A5B0, D_01B00A90);
             particle_mgr_start(D_01B0A508, s0, 0, 0, 0, 0, 0.02f);
             copy_vec(s0 + 0xD0, s0 + 0x1C10);

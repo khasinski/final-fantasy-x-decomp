@@ -9,7 +9,7 @@ int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, flo
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01CA8(ModelTrail *trail, TrailRes *resource);
-void func_01B04AC8(int a0, int a1, float f0, float f1, float f2);
+void effect_target_set_shade_color(int a0, int a1, float f0, float f1, float f2);
 void func_01B09A88(BlurTrack *a0, int a1);
 
 void func_01B02888(void)
@@ -51,7 +51,7 @@ void func_01B02888(void)
         trail++;
     }
     s4 = (BlurTrack *)(s3 + 0xBE0);
-    func_01B04AC8(-1, 1, 1.0f, 1.0f, 1.0f);
+    effect_target_set_shade_color(-1, 1, 1.0f, 1.0f, 1.0f);
     s4->onFinish = 0;
     s4->start = 0x50;
     s4->end = 0;

@@ -34,7 +34,7 @@ extern OvlTask9099 *effect_task_alloc(void (*)(void *));
 extern void effect_task_enqueue(OvlTask9099 *);
 extern void effect_apply_damage(int, int);
 extern void effect_task_free(void *);
-extern void ovl_2790(int, int, float);
+extern void effect_target_set_transparent(int, int, float);
 extern float ovl_4ab0(float, void *, int, int);
 extern float angle_table_sample_smooth(float, void *, int, int);
 extern int effect_target_get_chr_id(int);
@@ -116,7 +116,7 @@ void ovl_09099_1060(void *task)
     }
 
     if (g_590c == 10) {
-        ovl_2790(0, 10, 0.0f);
+        effect_target_set_transparent(0, 10, 0.0f);
     }
 
     t = g_5900 + 0.1f;

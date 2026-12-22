@@ -50,8 +50,8 @@ void func_01B02240(void) {
         p->frames = 500;
         p->delay = 0;
 
-        if (func_01B03D00(i) == 1) {
-            func_01B04598(i, p->matrix);
+        if (effect_target_can_jump(i) == 1) {
+            effect_target_set_org_mtx(i, p->matrix);
             func_01B04390(i, 0);
             func_01B04448(i, 0);
         }

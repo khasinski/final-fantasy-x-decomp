@@ -4,7 +4,7 @@
 /* Shared extern declarations for overlay container 09492. */
 extern unsigned char D_01B0EA20[];
 extern float effect_target_get_yaw(int);
-extern void func_01B03DF0(float *);
+extern void effect_get_map_center(float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float func_01B06268(float *, float *);

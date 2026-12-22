@@ -8,7 +8,7 @@ typedef struct {
 
 extern Work1E58 *D_01B0A5F0;
 extern void *effect_target_get_handle(int);
-extern void func_01B04D38(int, int);
+extern void effect_target_set_org_mtx(int, int);
 extern void func_01B05060(int);
 
 void func_01B01E58(void)
@@ -19,7 +19,7 @@ void func_01B01E58(void)
     if (w->w1F1C != -1) {
         Ch_Dispose(effect_target_get_handle(2));
     }
-    func_01B04D38(-1, 0);
+    effect_target_set_org_mtx(-1, 0);
 }
 
 void func_01B01EC0(void)

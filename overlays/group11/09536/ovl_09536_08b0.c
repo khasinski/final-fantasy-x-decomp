@@ -56,7 +56,7 @@ extern int fn_ovl_0be0(void);
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
-extern int fn_ovl_1980(int);
+extern int effect_target_is_flying(int);
 extern int effect_targets_pick_weighted_hits(signed char *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
@@ -99,7 +99,7 @@ int ovl_09536_08b0(void) {
         float scale = (op_random_p(0.2f) + 1.0f) * 0.12f;
         void *slot;
 
-        if (fn_ovl_1980(id) == 0) {
+        if (effect_target_is_flying(id) == 0) {
             particle_mgr_start(mgr, obj, 0, delay, 30, particle_apply_damage, scale);
             effect_target_get_pos(id, &obj->trans, 7);
             obj->trans.v.y -= 0.5f;

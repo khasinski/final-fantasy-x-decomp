@@ -844,7 +844,7 @@
       "func_01B01BA0": "0x01B01BA0",
       "func_01B02180": "0x01B02180",
       "func_01B021B0": "0x01B021B0",
-      "func_01B021C8": "0x01B021C8",
+      "effect_get_map_center": "0x01B021C8",
       "func_01B02528": "0x01B02528",
       "func_01B025A8": "0x01B025A8",
       "func_01B025B8": "0x01B025B8",
@@ -886,7 +886,7 @@
           "func_01B01BA0": "0x01B01BA0",
           "func_01B02180": "0x01B02180",
           "func_01B021B0": "0x01B021B0",
-          "func_01B021C8": "0x01B021C8",
+          "effect_get_map_center": "0x01B021C8",
           "func_01B02528": "0x01B02528",
           "func_01B025A8": "0x01B025A8",
           "func_01B025B8": "0x01B025B8",
@@ -928,7 +928,7 @@
           "func_01B01BA0": "0x01B01BA0",
           "func_01B02180": "0x01B02180",
           "func_01B021B0": "0x01B021B0",
-          "func_01B021C8": "0x01B021C8",
+          "effect_get_map_center": "0x01B021C8",
           "func_01B02528": "0x01B02528",
           "func_01B025A8": "0x01B025A8",
           "func_01B025B8": "0x01B025B8",
@@ -1257,7 +1257,7 @@
       "func_01B04030": "0x01B04030",
       "func_01B04248": "0x01B04248",
       "func_01B01510": "0x01B01510",
-      "func_01B021C8": "0x01B021C8",
+      "effect_get_map_center": "0x01B021C8",
       "func_01B01BA0": "0x01B01BA0"
     },
     "container_layouts": [
@@ -1278,7 +1278,7 @@
           "func_01B04030": "0x01B04030",
           "func_01B04248": "0x01B04248",
           "func_01B01510": "0x01B01510",
-          "func_01B021C8": "0x01B021C8",
+          "effect_get_map_center": "0x01B021C8",
           "func_01B01BA0": "0x01B01BA0"
         }
       },
@@ -1299,7 +1299,7 @@
           "func_01B04030": "0x01B04030",
           "func_01B04248": "0x01B04248",
           "func_01B01510": "0x01B01510",
-          "func_01B021C8": "0x01B021C8",
+          "effect_get_map_center": "0x01B021C8",
           "func_01B01BA0": "0x01B01BA0"
         }
       },
@@ -1316,7 +1316,7 @@
           "D_01B0AE10": "0x01B0B4D0",
           "func_01B01510": "0x01B01768",
           "D_01B0B41C": "0x01B0BAFC",
-          "func_01B021C8": "0x01B02420",
+          "effect_get_map_center": "0x01B02420",
           "D_01B0AE20": "0x01B0B4E0",
           "func_01B01BA0": "0x01B01DF8",
           "D_01B0AE30": "0x01B0B4F0",
@@ -1337,7 +1337,7 @@
           "D_01B0AE10": "0x01B0B3B0",
           "func_01B01510": "0x01B01768",
           "D_01B0B41C": "0x01B0B9DC",
-          "func_01B021C8": "0x01B02420",
+          "effect_get_map_center": "0x01B02420",
           "D_01B0AE20": "0x01B0B3C0",
           "func_01B01BA0": "0x01B01DF8",
           "D_01B0AE30": "0x01B0B3D0",

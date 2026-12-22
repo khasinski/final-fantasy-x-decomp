@@ -24,7 +24,7 @@ extern void particle_apply_damage(P8PObj *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern float effect_target_get_yaw(int);
-extern int fn_ovl_1a50(int);
+extern int effect_target_is_flying(int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
@@ -62,7 +62,7 @@ int ovl_09719_0910(void)
         float scale = op_random_p(0.2f) * 0.2f + 0.2f;
         P8HitSound *hit;
 
-        if (fn_ovl_1a50(slot) == 0) {
+        if (effect_target_is_flying(slot) == 0) {
             particle_mgr_start(mgr, obj, 0, delay, 0x14, particle_apply_damage, scale);
             effect_target_get_pos(slot, obj->trans.f, 7);
             obj->slotCallbacks = g_tbl_428;

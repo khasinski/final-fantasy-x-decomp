@@ -11,7 +11,7 @@ extern int effect_motion_seq_update(P8Motion *);
 extern int fn_4cf8(void);
 extern int fn_0b50(void);
 extern int MsVoiceStatus(void);
-extern void fn_1958(int, int);
+extern void effect_target_set_motion_speed(int, int);
 extern void fn_0520(P8Task *);
 
 void ovl_09097_07d8(P8Task *t)
@@ -43,7 +43,7 @@ void ovl_09097_07d8(P8Task *t)
             }
         }
         if (done2 == 1) {
-            fn_1958(0, -1);
+            effect_target_set_motion_speed(0, -1);
             t->arg.value = 3;
             t->top->fn = fn_0520;
         }

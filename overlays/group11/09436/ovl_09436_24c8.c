@@ -20,8 +20,8 @@ extern Cnt24C8 D_01B008F8;
 extern void func_01B08BF8(void *, s32);
 extern void func_01B08D68(ParticleShake *, s32);
 extern void effect_target_get_root_mtx(s32, void *);
-extern void func_01B03E98(s32, void *);
-extern s32 func_01B03600(s32);
+extern void effect_target_set_org_mtx(s32, void *);
+extern s32 effect_target_can_jump(s32);
 extern float effect_target_get_height(s32);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -115,13 +115,13 @@ void func_01B024C8(void) {
 
         effect_target_get_root_mtx(i, it->mat40);
         copy_vec(it->unkA0, it->vec70);
-        func_01B03E98(i, it->mat40);
+        effect_target_set_org_mtx(i, it->mat40);
 
         dur = func_002EFD78() % 6 + 45;
         it->unkD4 = dur;
         it->unkD0 = dur;
         half_neg = (float)dur * -0.5f;
-        st = func_01B03600(i);
+        st = effect_target_can_jump(i);
         it->unkDC = st;
         if (st == 1) {
             float r1;

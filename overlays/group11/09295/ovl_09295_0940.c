@@ -37,7 +37,7 @@ extern float effect_target_get_yaw(s32);
 extern void func_01B06768(P8CharacterPath *, s32, float *, s32, float, float, float);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_target_get_pos(s32, void *, s32);
-extern void func_01B02C30(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -94,7 +94,7 @@ s32 ovl_09295_0940(void)
         particle_mgr_start(mgr, e, 0, 0x25, 0, (void *)effect_apply_damage_all_no_motion, 0.3f);
         effect_target_get_pos(i, e->trans.f, 1);
         e->rot.v.y = effect_target_get_yaw(i);
-        func_01B02C30(i, s3->transform);
+        effect_target_set_org_mtx(i, s3->transform);
         e++;
         s3->rotation[0] = 0.0f;
         s3->rotation[1] = effect_target_get_yaw(i);

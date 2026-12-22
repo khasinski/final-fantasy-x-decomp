@@ -3,8 +3,8 @@
 
 /* Shared extern declarations for overlay container 09642. */
 extern int effect_target_get_weapon_handle(int, int);
-extern void func_01B02D18(int, int);
-extern void func_01B02DA0(int, int);
+extern void effect_target_set_effect_level(int, int);
+extern void effect_target_set_visible(int, int);
 extern void func_01B031C8(int, int);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);

@@ -27,11 +27,11 @@ extern MotionControl D_01B0C868[];
 
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
-extern void func_01B067D0(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
-extern void func_01B062C8(int, int);
-extern void func_01B06228(int, int);
-extern void func_01B061A0(int, int);
+extern void effect_target_set_visible_appear(int, int);
+extern void effect_target_set_visible(int, int);
+extern void effect_target_set_effect_level(int, int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B012B0(void);
 
@@ -50,17 +50,17 @@ void func_01B03928(void)
     v1.w = 0.0f;
     copy_vec(&s->poses[0].rotation, &v1);
     copy_vec(&s->poses[0].position, &v0);
-    func_01B067D0(0, s->transforms[0].r);
+    effect_target_set_org_mtx(0, s->transforms[0].r);
     effect_target_make_scale_rot_mtx(0, s->transforms[0].r, &v1);
     copy_vec(&s->transforms[0].r[3].f, &s->poses[0].position);
     copy_vec(&s->poses[1].rotation, &v1);
     copy_vec(&s->poses[1].position, &v0);
-    func_01B067D0(-1, s->transforms[1].r);
+    effect_target_set_org_mtx(-1, s->transforms[1].r);
     effect_target_make_scale_rot_mtx(-1, s->transforms[1].r, &v1);
     copy_vec(&s->transforms[1].r[3].f, &s->poses[1].position);
-    func_01B062C8(-1, 1);
-    func_01B06228(-1, 0);
-    func_01B061A0(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
+    effect_target_set_effect_level(-1, 0);
     s->heading = v1.y;
     copy_vec(&s->emissionPosition, &s->poses[0].position);
     v2.x = 0.0f;

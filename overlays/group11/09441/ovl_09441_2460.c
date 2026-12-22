@@ -49,7 +49,7 @@ void func_01B02460(P8Task *task) {
         add_angle(&p->angle, p->angularVelocity);
 
         if (p->frames == 0) {
-            func_01B04598(i, 0);
+            effect_target_set_org_mtx(i, 0);
             func_01B04448(i, 1);
         }
 

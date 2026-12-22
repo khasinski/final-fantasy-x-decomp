@@ -55,10 +55,10 @@ int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
 void effect_target_get_pos(int a0, void *a1, int a2);
 float effect_target_get_yaw(int a0);
-void func_01B04BB8(int a0, void *a1);
+void effect_target_set_org_mtx(int a0, void *a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
-void func_01B046B0(int a0, int a1);
-void func_01B04610(int a0, int a1);
+void effect_target_set_visible_appear(int a0, int a1);
+void effect_target_set_visible(int a0, int a1);
 void func_01B019A8(void *a0, int a1);
 void func_01B07CA0(int a0);
 EffectCamera *func_01B07FD0(int a0);
@@ -66,9 +66,9 @@ void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void func_01B049E0(int a0, int a1);
 void func_01B049B0(int a0, int a1);
-void func_01B04B28(int a0, int a1, float a2);
+void effect_target_set_transparent(int a0, int a1, float a2);
 void func_01B07DE0(void);
-void func_01B044A0(int a0);
+void effect_target_bindeff_on(int a0);
 void effect_set_map_render(int a0);
 
 int func_01B01548(void)
@@ -156,11 +156,11 @@ void func_01B017B8(void)
     }
     copy_vec4(s1 + 0xA50, v0);
     s0 = s1 + 0x980;
-    func_01B04BB8(-1, s0);
+    effect_target_set_org_mtx(-1, s0);
     effect_target_make_scale_rot_mtx(-1, s0, v1);
     copy_vec4(s1 + 0x9B0, s1 + 0xA50);
-    func_01B046B0(-1, 1);
-    func_01B04610(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
     *(float *)(s1 + 0x3148) = v1[1];
     p = s1 + 0xE40;
     *(int *)(s1 + 0xE40) = 0;
@@ -191,11 +191,11 @@ void func_01B01940(void)
 {
     func_01B049E0(-1, 0);
     func_01B049B0(-1, -1);
-    func_01B04B28(-1, 1, 1.0f);
+    effect_target_set_transparent(-1, 1, 1.0f);
     func_01B07DE0();
     op_et_tex_load_triger(1);
     MsPauseChrEffectAll(1);
-    func_01B044A0(-1);
+    effect_target_bindeff_on(-1);
     effect_set_map_render(1);
 }
 

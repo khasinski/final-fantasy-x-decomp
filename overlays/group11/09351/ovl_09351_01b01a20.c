@@ -7,9 +7,9 @@ extern ParticleScene9351 *D_01B0E828;
 extern s32 D_01B0E81C;
 
 extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
-extern void func_01B075B8(float *a0);
+extern void effect_get_map_center(float *a0);
 extern void vec3_dir_to_pitch_yaw(float *dst, float *a, float *b);
-extern void func_01B07468(s32 a0, void *a1);
+extern void effect_target_set_org_mtx(s32 a0, void *a1);
 extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
 extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 extern float effect_target_get_ground_y(s32 a0);
@@ -25,10 +25,10 @@ void ovl_09351_01b01a20(void)
     ParticleScene9351 *g = D_01B0E828;
 
     effect_target_get_pos(-1, v00, 0);
-    func_01B075B8(v10);
+    effect_get_map_center(v10);
     vec3_dir_to_pitch_yaw(v30, v00, v10);
     v30[0] = 0.0f;
-    func_01B07468(-1, g->transform);
+    effect_target_set_org_mtx(-1, g->transform);
     COPY_VEC(g->facing, v30);
     effect_target_make_scale_rot_mtx(-1, g->transform, v30);
 

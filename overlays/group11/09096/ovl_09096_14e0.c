@@ -5,7 +5,7 @@
 extern P8Motion D_01B054A8;
 
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B02780(int, int);
+extern void effect_target_set_motion_speed(int, int);
 extern void func_01B01898(void);
 extern void effect_apply_damage(int, int);
 extern void func_01B01778(void);
@@ -20,7 +20,7 @@ void ovl_09096_14e0(P8Task *t)
     if (D_01B05550 == 1) {
         if (D_01B05548 > 0) {
             if (--D_01B05548 == 0) {
-                func_01B02780(0, 0);
+                effect_target_set_motion_speed(0, 0);
             }
         } else {
             if (++D_01B05544 >= 16) {
@@ -28,7 +28,7 @@ void ovl_09096_14e0(P8Task *t)
             }
             if (D_01B05544 == 70) {
                 effect_apply_damage(-5, 0);
-                func_01B02780(0, -1);
+                effect_target_set_motion_speed(0, -1);
             }
         }
         func_01B01778();

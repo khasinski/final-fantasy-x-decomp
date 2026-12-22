@@ -25,6 +25,6 @@ void func_01B02088(void)
     effect_target_make_scale_rot_mtx(-1, s3, s0 + 0x1B90);
     copy_vec(s0 + 0x1B80, s2);
     copy_vec(s0 + 0x1BA0, s2);
-    func_01B04D38(-1, s3);
+    effect_target_set_org_mtx(-1, s3);
     func_01B09C50(s0 + 0x1DD0, 30, 0, 1.0f, 0.5f);
 }

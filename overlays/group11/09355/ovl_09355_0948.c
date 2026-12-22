@@ -21,7 +21,7 @@ extern u8 D_01B67E00[];
 
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
-extern void func_01B01D10(int, int);
+extern void effect_target_set_visible(int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -106,7 +106,7 @@ void ovl_09355_0bf8(P8Task *a0)
 {
     if (D_01B05600 > 0) {
         if (--D_01B05600 == 0) {
-            func_01B01D10(-1, 0);
+            effect_target_set_visible(-1, 0);
         }
     }
     if (particle_mgr_update(&D_01B05608, D_01B05784) == 1 && (D_01B05420.flags & P8_PATH_COMPLETE)) {

@@ -45,8 +45,8 @@ extern void MsSetChrMoveFlagAll(int);
 
 extern void effect_target_get_pos(int, Vec4_09435 *, int);
 extern void effect_target_set_pos(int, Vec4_09435 *);
-extern void func_01B03700(int, int);
-extern void func_01B03F98(Vec4_09435 *);
+extern void effect_target_set_move_flag(int, int);
+extern void effect_get_map_center(Vec4_09435 *);
 extern int effect_targets_pick_weighted_hits(u8 *);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float func_01B06410(Vec4_09435 *, Vec4_09435 *);
@@ -84,7 +84,7 @@ void func_01B01EF8(void)
         MsSetAllBodyHit(1);
     }
     MsSetChrMoveFlagAll(0);
-    func_01B03700(-1, 1);
+    effect_target_set_move_flag(-1, 1);
 }
 
 void func_01B01F68(Vec4_09435 *pos)
@@ -93,7 +93,7 @@ void func_01B01F68(Vec4_09435 *pos)
 
     if (sub->w978 == 1) {
         Vec4_09435 center;
-        func_01B03F98(&center);
+        effect_get_map_center(&center);
         if (func_01B06410(&center, pos) >= sub->f950 - 2.0f) {
             return;
         }

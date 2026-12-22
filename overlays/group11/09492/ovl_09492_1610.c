@@ -162,7 +162,7 @@ void func_01B01610(TargetMotion_09492 *motion)
         /* DEBT(ORDER): Reset the flag before fetching the center. */
         __asm__("");
         center = vectors.center;
-        func_01B03DF0(center);
+        effect_get_map_center(center);
         {
             int limitRadius = motion->limitRadius;
             int _c1 = 1;

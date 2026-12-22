@@ -53,7 +53,7 @@ extern u8 D_01B0A0E8[];
 extern Ovl09633Work *D_01B0A270;
 
 void func_01B01DE8(int a0, int a1, int a2);
-void func_01B04AA8(int a0, float a1);
+void effect_target_set_org_mtx_scale(int a0, float a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void effect_get_saved_back_color(int *a0);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
@@ -196,13 +196,13 @@ void func_01B023A8(Ovl09633Arg *a0)
     effect_target_make_scale_rot_mtx(3, w->b1880[0], w->b19A0[0]);
     u = 1.0f - t;
     mtx_scale_xyz(w->b1880[0], u * 2.2f + t * 0.0f);
-    func_01B04AA8(3, u * 2.2f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(3, u * 2.2f + t * 0.0001f);
     effect_target_make_scale_rot_mtx(4, w->b1880[1], w->b19A0[1]);
     mtx_scale_xyz(w->b1880[1], u * 2.0f + t * 0.0f);
-    func_01B04AA8(4, u * 2.0f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(4, u * 2.0f + t * 0.0001f);
     effect_target_make_scale_rot_mtx(5, w->b1880[2], w->b19A0[2]);
     mtx_scale_xyz(w->b1880[2], u * 2.0f + t * 0.0f);
-    func_01B04AA8(5, u * 2.0f + t * 0.0001f);
+    effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
 }
 
 void func_01B024F8(void)

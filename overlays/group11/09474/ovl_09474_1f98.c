@@ -14,10 +14,10 @@ extern s32 D_01B0A474;
 
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_yaw(s32);
-extern void func_01B04A20(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void func_01B04518(s32, s32);
-extern void func_01B04478(s32, s32);
+extern void effect_target_set_visible_appear(s32, s32);
+extern void effect_target_set_visible(s32, s32);
 
 void func_01B01F98(void) {
     float v0[4];
@@ -39,19 +39,19 @@ void func_01B01F98(void) {
         copy_vec(pc50, v1_p);
     }
     copy_vec(s + 0xC60, v0);
-    func_01B04A20(0, s + 0xAD0);
+    effect_target_set_org_mtx(0, s + 0xAD0);
     effect_target_make_scale_rot_mtx(0, s + 0xAD0, v1_p);
     copy_vec(s + 0xB00, s + 0xC60);
 
     copy_vec(s + 0xC70, v1_p);
     copy_vec(s + 0xC80, v0);
     ofs = 0xB10;
-    func_01B04A20(-1, s + ofs);
+    effect_target_set_org_mtx(-1, s + ofs);
     effect_target_make_scale_rot_mtx(-1, s + ofs, v1_p);
     copy_vec(s + 0xB40, s + 0xC80);
 
-    func_01B04518(-1, 1);
-    func_01B04478(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
     func_0029A878();
 
     *(s32 *)(s + 0xEDC) = 0;

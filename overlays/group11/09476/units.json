@@ -250,7 +250,7 @@
       "func_01B016C8": "0x01B016C8",
       "func_01B083A0": "0x01B083A0",
       "func_01B05668": "0x01B05668",
-      "func_01B027B0": "0x01B027B0",
+      "effect_target_is_flying": "0x01B027B0",
       "particle_apply_damage": "0x01B04D50",
       "particle_mgr_start": "0x01B04790",
       "func_01B01778": "0x01B01778",

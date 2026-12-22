@@ -35,11 +35,11 @@ extern u8 D_01B0A508[];
 extern u8 D_01B02D88[];
 
 extern void particle_mgr_free(void *, void *);
-extern s32 func_01B04408(s32);
+extern s32 effect_target_is_flying(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void func_01B04D38(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void particle_mgr_start(void *, void *, float, s32, s32, s32, s32);
 extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
 
@@ -57,7 +57,7 @@ void func_01B02DA8(void)
     Sub130 *sub;
 
     particle_mgr_free(D_01B0A508, w->f5F0);
-    if (func_01B04408(0) == 0) {
+    if (effect_target_is_flying(0) == 0) {
         effect_target_get_pos(0, sp0, 6);
         sp0[1] -= 0.5f;
     } else {
@@ -85,7 +85,7 @@ void func_01B02DA8(void)
 
     copy_vec(w->f1BE0, sp0);
     copy_vec(w->f1C00, sp0);
-    func_01B04D38(1, w->f1BB0);
+    effect_target_set_org_mtx(1, w->f1BB0);
 
     sub = &w->f130;
     particle_mgr_start(D_01B0A508, sub, 0.04f, 1, 0, 0, 0);

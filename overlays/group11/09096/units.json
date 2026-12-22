@@ -136,7 +136,7 @@
       "D_01B0554C": "0x01B0554C",
       "D_01B05550": "0x01B05550",
       "effect_motion_seq_update": "0x01B037F8",
-      "func_01B02780": "0x01B02780",
+      "effect_target_set_motion_speed": "0x01B02780",
       "func_01B01898": "0x01B01898",
       "effect_apply_damage": "0x01B030B8",
       "func_01B01778": "0x01B01778",

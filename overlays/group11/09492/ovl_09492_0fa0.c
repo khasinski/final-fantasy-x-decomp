@@ -1,7 +1,7 @@
 #include "common.h"
 #include "target_geometry.h"
 
-extern void func_01B03DF0(float *);
+extern void effect_get_map_center(float *);
 extern double sqrt(double);
 
 int func_01B00FA0(float *out, float *start, float *end)
@@ -19,7 +19,7 @@ int func_01B00FA0(float *out, float *start, float *end)
     float z2;
     double db, da;
 
-    func_01B03DF0(center);
+    effect_get_map_center(center);
     a = end[2] - start[2];
     b = start[0] - end[0];
     c = end[0] * start[2] - start[0] * end[2];

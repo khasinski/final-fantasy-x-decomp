@@ -64,14 +64,14 @@ extern void Ch_SetDirF(int, float);
 
 extern int effect_target_get_handle(int);
 extern void effect_target_set_pos(int, void *);
-extern void func_01B04A58(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 
 void func_01B028B8(SubObj_09437_2918 *o);
 void func_01B02A88(SubObj_09437_2918 *o);
 
 void func_01B02790(void)
 {
-    func_01B04A58(1, 0);
+    effect_target_set_org_mtx(1, 0);
 }
 
 void func_01B027A0(void)

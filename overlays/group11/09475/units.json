@@ -50,8 +50,8 @@
       "effect_target_get_handle": "0x01B037F0",
       "effect_target_get_yaw": "0x01B03880",
       "effect_target_get_root_mtx": "0x01B03EF8",
-      "func_01B046E0": "0x01B046E0",
-      "func_01B04C18": "0x01B04C18",
+      "effect_target_set_hide_effect": "0x01B046E0",
+      "effect_target_set_org_mtx": "0x01B04C18",
       "func_01B04FB0": "0x01B04FB0",
       "effect_task_alloc": "0x01B05F68",
       "effect_task_enqueue": "0x01B06130"
@@ -74,8 +74,8 @@
           "effect_target_get_handle": "0x01B037F0",
           "effect_target_get_yaw": "0x01B03880",
           "effect_target_get_root_mtx": "0x01B03EF8",
-          "func_01B046E0": "0x01B046E0",
-          "func_01B04C18": "0x01B04C18",
+          "effect_target_set_hide_effect": "0x01B046E0",
+          "effect_target_set_org_mtx": "0x01B04C18",
           "func_01B04FB0": "0x01B04FB0",
           "effect_task_alloc": "0x01B05F68",
           "effect_task_enqueue": "0x01B06130"
@@ -286,7 +286,7 @@
       "func_01B02C60": "0x01B02C60",
       "func_01B03110": "0x01B03110",
       "effect_target_get_root_mtx": "0x01B03EF8",
-      "func_01B046E0": "0x01B046E0",
+      "effect_target_set_hide_effect": "0x01B046E0",
       "effect_apply_damage": "0x01B04D08",
       "effect_sound_seq_init": "0x01B05A50",
       "effect_task_alloc": "0x01B05F68",
@@ -464,7 +464,7 @@
       "func_01B02138": "0x01B02138",
       "effect_target_get_pos": "0x01B039A8",
       "effect_target_get_root_mtx": "0x01B03EF8",
-      "func_01B046E0": "0x01B046E0",
+      "effect_target_set_hide_effect": "0x01B046E0",
       "vec3_dir_to_pitch_yaw": "0x01B06FF8",
       "vec3_add_rotated_offset": "0x01B07100"
     },
@@ -479,7 +479,7 @@
           "func_01B02138": "0x01B02138",
           "effect_target_get_pos": "0x01B039A8",
           "effect_target_get_root_mtx": "0x01B03EF8",
-          "func_01B046E0": "0x01B046E0",
+          "effect_target_set_hide_effect": "0x01B046E0",
           "vec3_dir_to_pitch_yaw": "0x01B06FF8",
           "vec3_add_rotated_offset": "0x01B07100"
         }

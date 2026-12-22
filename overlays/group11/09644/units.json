@@ -193,9 +193,9 @@
       "D_01B08948": "0x01B08948",
       "D_01B08A50": "0x01B08A50",
       "effect_target_get_handle": "0x01B01C48",
-      "func_01B02AC8": "0x01B02AC8",
+      "effect_target_set_visible": "0x01B02AC8",
       "func_01B02CC0": "0x01B02CC0",
-      "func_01B03070": "0x01B03070",
+      "effect_target_set_org_mtx": "0x01B03070",
       "func_01B03448": "0x01B03448",
       "effect_motion_seq_end": "0x01B03B40",
       "particle_mgr_free_all": "0x01B04BF0",
@@ -213,7 +213,7 @@
     "discovered_code_bytes": 84,
     "syms": {
       "D_01B00A90": "0x01B00A90",
-      "func_01B02B38": "0x01B02B38",
+      "effect_target_set_hide_effect": "0x01B02B38",
       "func_01B03408": "0x01B03408"
     }
   },
@@ -273,8 +273,8 @@
     "discovered_code_bytes": 132,
     "syms": {
       "D_01B08A90": "0x01B08A90",
-      "func_01B02B38": "0x01B02B38",
-      "func_01B03070": "0x01B03070",
+      "effect_target_set_hide_effect": "0x01B02B38",
+      "effect_target_set_org_mtx": "0x01B03070",
       "effect_target_make_scale_rot_mtx": "0x01B035F0"
     }
   },
@@ -356,10 +356,10 @@
       "D_01B08A84": "0x01B08A84",
       "effect_target_get_pos": "0x01B01E00",
       "effect_target_get_yaw": "0x01B01CD8",
-      "func_01B03070": "0x01B03070",
+      "effect_target_set_org_mtx": "0x01B03070",
       "effect_target_make_scale_rot_mtx": "0x01B035F0",
-      "func_01B02B68": "0x01B02B68",
-      "func_01B02AC8": "0x01B02AC8"
+      "effect_target_set_visible_appear": "0x01B02B68",
+      "effect_target_set_visible": "0x01B02AC8"
     }
   },
   {

@@ -3,8 +3,8 @@
 
 extern void effect_target_make_scale_mtx(s32, float *);
 extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
-extern void func_01B03928(s32, s32, float);
-extern void func_01B034B0(s32, s32);
+extern void effect_target_set_transparent(s32, s32, float);
+extern void effect_target_set_visible_appear(s32, s32);
 
 void ovl_09438_01b01d98(P8Task *a0)
 {
@@ -55,10 +55,10 @@ void ovl_09438_01b01d98(P8Task *a0)
 
     work->flightFrames--;
     if (work->flightFrames == 10) {
-        func_01B03928(0, 10, 0.0f);
+        effect_target_set_transparent(0, 10, 0.0f);
     }
     if (work->flightFrames <= 0) {
-        func_01B034B0(0, 0);
+        effect_target_set_visible_appear(0, 0);
         effect_task_free(a0);
     }
 }

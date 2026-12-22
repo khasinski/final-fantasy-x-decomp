@@ -10,7 +10,7 @@ extern u_long128 D_01B05F00;
 
 void effect_motion_seq_set_speed(P8Motion *m, int speed)
 {
-    func_01B02210(m->id, speed);
+    effect_target_set_motion_speed(m->id, speed);
 }
 
 void effect_motion_seq_end(P8Motion *m, int motion)

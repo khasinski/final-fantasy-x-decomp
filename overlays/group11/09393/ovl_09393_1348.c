@@ -42,7 +42,7 @@ void particle_mgr_start(void *, void *, int, int, float, int, void *);
 void func_01B01CA0(int, void *, int);
 extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
 void effect_target_make_scale_rot_mtx(int, void *, void *);
-void func_01B029D8(int, int);
+void effect_target_set_hide_effect(int, int);
 int effect_target_get_chr_id(int);
 void effect_sound_seq_init(void *, void *, void *);
 void effect_task_free(void *);
@@ -109,7 +109,7 @@ void func_01B01348(Task09393 *t)
             *(float *)((u8 *)w->unk19B0 + slot4 + 4) = b;
         }
         effect_target_make_scale_rot_mtx(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
-        func_01B029D8(chr, 0);
+        effect_target_set_hide_effect(chr, 0);
 
         owner = effect_target_get_chr_id(tgt);
         if (idx < 3) {

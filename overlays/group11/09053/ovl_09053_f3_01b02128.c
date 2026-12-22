@@ -2,7 +2,7 @@
 
 /* F3 TU rank 13 without its first two functions (see ovl_09053_f3_01b01f18.c). */
 
-int func_01B02128(int idx)
+int effect_target_is_flying(int idx)
 {
     int v = effect_target_get_model_id(idx);
     int *p;
@@ -15,22 +15,22 @@ int func_01B02128(int idx)
     return MsGetChrFly(effect_target_get_chr_id(idx));
 }
 
-int func_01B02198(int idx)
+int effect_target_can_move(int idx)
 {
     return MsCheckChrDisableMove(effect_target_get_chr_id(idx)) == 0;
 }
 
-int func_01B021C0(int idx)
+int effect_target_can_jump(int idx)
 {
     return MsCheckChrDisableJump(effect_target_get_chr_id(idx)) == 0;
 }
 
-int func_01B021E8(int idx)
+int effect_target_is_party(int idx)
 {
     return MsGetRamChrMonster(effect_target_get_chr_id(idx)) == 0;
 }
 
-void func_01B02210(int idx, int speed)
+void effect_target_set_motion_speed(int idx, int speed)
 {
     int chr;
 
@@ -46,7 +46,7 @@ void func_01B02210(int idx, int speed)
     Ch_SetMotionSpeed(effect_target_get_handle(idx), speed);
 }
 
-int func_01B02298(int idx)
+int effect_target_get_normal_motion_speed(int idx)
 {
     return MsGetChrMotionSpeedNormal(effect_target_get_chr_id(idx));
 }

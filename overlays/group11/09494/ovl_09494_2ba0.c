@@ -35,7 +35,7 @@ extern u8 D_01B0A228[];
 
 extern void func_01B02B80(void);
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B04A58(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void particle_mgr_free(void *, void *);
@@ -81,7 +81,7 @@ void func_01B02BA0(void)
     effect_target_make_scale_rot_mtx(1, s0->unk1BB0, s0->vec1BF0);
     copy_vec(s0->vec1BE0, v00);
     copy_vec(s0->vec1C00, v00);
-    func_01B04A58(1, s0->unk1BB0);
+    effect_target_set_org_mtx(1, s0->unk1BB0);
     ctx = &s0->ctx130;
     particle_mgr_start(s2, ctx, 0.04f, 1, 0, 0, 0);
     vec3_dir_to_pitch_yaw(v10, s4, s5);

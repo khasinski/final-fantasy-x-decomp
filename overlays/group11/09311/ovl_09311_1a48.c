@@ -92,7 +92,7 @@ int func_01B01A48(void)
     MMI_COPY_VEC_A3(d0, &vec);
 
     w = &D_01B065C0;
-    func_01B039E0(-1, w);
+    effect_target_set_org_mtx(-1, w);
     w->f40[0] = 0.0f;
     w->f40[1] = ctx->rot.v.y;
     w->f40[2] = 0.0f;

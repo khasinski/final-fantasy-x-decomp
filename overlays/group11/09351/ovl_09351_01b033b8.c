@@ -18,7 +18,7 @@ extern float effect_target_get_ground_y(s32 a0);
 extern float func_01B099F0(float *a0, float *a1);
 extern void vec3_dir_to_pitch_yaw(float *dst, float *a1, float *a2);
 extern float effect_target_get_yaw(s32 a0);
-extern void func_01B07468(s32 a0, float (*m)[4]);
+extern void effect_target_set_org_mtx(s32 a0, float (*m)[4]);
 extern void func_01B07318(s32 a0, s32 a1);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -80,7 +80,7 @@ void func_01B033B8(void)
         e->slowRotation = 0;
         e->mode = 1;
         e->finished = 0;
-        func_01B07468(i, (float (*)[4])e->matrix);
+        effect_target_set_org_mtx(i, (float (*)[4])e->matrix);
         func_01B07318(i, 0);
     }
 

@@ -8,7 +8,7 @@ extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
 
 extern void effect_target_set_pos(int, float *);
-extern void func_01B03558(int, int);
+extern void effect_target_set_move_flag(int, int);
 extern int effect_targets_pick_weighted_hits(u8 *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern float curve_blend_5pt(float, float, float, float, float, float);
@@ -47,7 +47,7 @@ void func_01B01D38(void)
         MsSetAllBodyHit(1);
     }
     MsSetChrMoveFlagAll(0);
-    func_01B03558(-1, 1);
+    effect_target_set_move_flag(-1, 1);
 }
 
 void func_01B01DA8(float *pos)
@@ -56,7 +56,7 @@ void func_01B01DA8(float *pos)
 
     if (w->motion.limitRadius == 1) {
         float center[4];
-        func_01B03DF0(center);
+        effect_get_map_center(center);
         if (func_01B06268(center, pos) >= 98.0f) {
             return;
         }

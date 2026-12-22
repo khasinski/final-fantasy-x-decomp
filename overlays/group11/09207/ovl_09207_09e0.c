@@ -26,7 +26,7 @@ extern u8 D_01BC9940[];
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
 extern int effect_target_get_model_id(int);
-extern int func_01B01C18(int);
+extern int effect_target_is_flying(int);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
@@ -94,7 +94,7 @@ int ovl_09207_09e0(void)
         ctx->attachment = buf;
     }
 
-    if (func_01B01C18(0) == 0) {
+    if (effect_target_is_flying(0) == 0) {
         ctx = &D_01B05D10[3];
         particle_mgr_start(mgr, ctx, 0.06f, 3, 16, 0, 0);
         copy_vec(&ctx->trans, &pos0);

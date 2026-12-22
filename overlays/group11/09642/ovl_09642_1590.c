@@ -7,7 +7,7 @@
 extern P8PppMgr D_01B08FE0;
 extern Scene9642 *D_01B09148;
 
-extern void func_01B03348(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B080A8(ColorTrack *, int);
 extern void func_01B08B38(Burst *, int);
@@ -68,7 +68,7 @@ void func_01B01590(void)
     }
 
     copy_vec4_a3(&w->poses[1].position.v, &w->restorePosition.v);
-    func_01B03348(1, w->transforms[2].r);
+    effect_target_set_org_mtx(1, w->transforms[2].r);
     copy_vec4_a3(&w->poses[2].rotation.v, &w->poses[1].rotation.v);
     copy_vec4_a3(&w->poses[2].position.v, &w->poses[1].position.v);
     effect_target_make_scale_rot_mtx(1, w->transforms[2].r, &w->poses[2].rotation.v);

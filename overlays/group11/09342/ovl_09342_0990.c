@@ -39,7 +39,7 @@ extern void fn_ovl_10d0(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_ground_y(int);
-extern int fn_ovl_2098(int, int);
+extern int effect_target_set_gravity(int, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -99,7 +99,7 @@ int ovl_09342_0990(void)
 
     work = g_ovl_5670;
     for (i = 0; i < g_ovl_dat_0588.count; i++, work++) {
-        work->savedState = fn_ovl_2098(i, 0);
+        work->savedState = effect_target_set_gravity(i, 0);
         effect_motion_seq_init(i, &work->motion, g_ovl_dat_0540);
         effect_target_get_pos(i, pos1, 3);
         pos0[1] = pos1[1];

@@ -27,8 +27,8 @@ extern void func_01B017C8(void);
 extern void func_01B022E0(void);
 extern void *effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, void *);
-extern void func_01B046E0(s32, s32);
-extern void func_01B04C18(s32, void *);
+extern void effect_target_set_hide_effect(s32, s32);
+extern void effect_target_set_org_mtx(s32, void *);
 extern s32 func_01B04FB0(s32);
 extern void func_01B05078(float (*)[4], float (*)[4]);
 extern void func_01B05228(float (*)[4]);
@@ -98,11 +98,11 @@ void func_01B029D0(void) {
         tbl->unk04 = five;
     }
     work = D_01B0A068;
-    func_01B04C18(1, work->model);
+    effect_target_set_org_mtx(1, work->model);
     effect_target_get_root_mtx(-1, work->model);
     func_01B017C8();
     func_01B022E0();
-    func_01B046E0(1, 1);
+    effect_target_set_hide_effect(1, 1);
     work->angle = 0.0f;
     work->modelTask = effect_task_alloc(func_01B02850);
     effect_task_enqueue(work->modelTask);

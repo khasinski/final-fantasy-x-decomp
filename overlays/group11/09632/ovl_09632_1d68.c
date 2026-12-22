@@ -12,7 +12,7 @@ typedef struct {
 
 extern ObjB60 D_01B00B60;
 
-extern void func_01B03748(int, int);
+extern void effect_target_set_hide_effect(int, int);
 extern void *func_01B04018(int);
 
 void func_01B01D68(void)
@@ -27,5 +27,5 @@ void func_01B01D68(void)
         int v = 2;
         o->w04 = v;
     }
-    func_01B03748(1, 1);
+    effect_target_set_hide_effect(1, 1);
 }

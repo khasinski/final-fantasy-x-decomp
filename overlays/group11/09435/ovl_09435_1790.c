@@ -42,7 +42,7 @@ extern void func_01B010F8(float *, float *, float *, float);
 extern void func_01B01518(State9435_1790 *);
 extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_width(int);
-extern void func_01B03F98(float *);
+extern void effect_get_map_center(float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float func_01B06410(float *, float *);
 
@@ -156,7 +156,7 @@ void func_01B01790(State9435_1790 *s1)
         flag = 0;
         __asm__(""); /* DEBT(ORDER): orders flag=0 before addiu s5,sp,112 */
         pvec7 = vec7;
-        func_01B03F98(pvec7);
+        effect_get_map_center(pvec7);
         {
             int w974 = s1->w974;
             int _c1 = 1;

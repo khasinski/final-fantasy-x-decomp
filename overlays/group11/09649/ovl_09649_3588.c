@@ -84,7 +84,7 @@ void func_01B03588(void) {
         delay += (func_002EFD78() % 10) + 1;
     }
 
-    func_01B05308(-1, 0);
+    effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(&D_01B0B1D8, 0);
     func_01B04EA0(1);
 }

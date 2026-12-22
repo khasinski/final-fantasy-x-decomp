@@ -7,7 +7,7 @@ extern s32 g_flag_2e4;
 
 extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
-extern void g_fn_9fe0(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void g_fn_9b78(s32);
 
@@ -41,7 +41,7 @@ void ovl_09478_01b05e90(void)
     copy_vec(position, v0);
 
     matrix = base->scene.transforms[0].r;
-    g_fn_9fe0(-1, matrix);
+    effect_target_set_org_mtx(-1, matrix);
     effect_target_make_scale_rot_mtx(-1, matrix, p_v1);
 
     copy_vec(base->scene.transforms[0].r[3].f, position);

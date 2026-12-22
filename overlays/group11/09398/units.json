@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 220,
     "syms": {
-      "func_01B028B8": "0x01B028B8",
+      "effect_caster_face_target": "0x01B028B8",
       "effect_motion_seq_init": "0x01B02F90",
       "effect_motion_seq_update": "0x01B03048",
       "particle_mgr_update": "0x01B03FA8",

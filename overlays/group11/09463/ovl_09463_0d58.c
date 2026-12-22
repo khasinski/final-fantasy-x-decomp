@@ -11,8 +11,8 @@ extern u16 g_flags_6500;
 extern int g_val_661c;
 extern void g_fn_0960(P8Task *);
 
-extern void func_01B020F8(int, int);
-extern void func_01B025B0(int, int, float, float, float);
+extern void effect_target_set_visible(int, int);
+extern void effect_target_set_shade_color(int, int, float, float, float);
 extern void effect_motion_seq_end(void *, int);
 extern int particle_mgr_update(void *, void *);
 
@@ -21,8 +21,8 @@ void ovl_09463_0d58(P8Task *t)
     if (g_timer_6630 > 0) {
         g_timer_6630--;
         if (g_timer_6630 == 0) {
-            func_01B020F8(-1, 0);
-            func_01B025B0(-1, 1, 1.0f, 1.0f, 1.0f);
+            effect_target_set_visible(-1, 0);
+            effect_target_set_shade_color(-1, 1, 1.0f, 1.0f, 1.0f);
             effect_motion_seq_end(g_data_6450, 1);
         }
     }

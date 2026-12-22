@@ -216,7 +216,7 @@
       "effect_task_enqueue": "0x01B03C08",
       "effect_apply_damage": "0x01B027E0",
       "effect_task_free": "0x01B03AC0",
-      "ovl_2660": "0x01B02660",
+      "effect_target_set_transparent": "0x01B02660",
       "ovl_4980": "0x01B04980",
       "angle_table_sample_smooth": "0x01B04EA8",
       "effect_target_get_chr_id": "0x01B01230",

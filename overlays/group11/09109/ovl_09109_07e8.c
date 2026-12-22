@@ -30,7 +30,7 @@ void ovl_09109_07e8(void)
     }
     g_5394++;
     if (g_5394 == g_5398) {
-        fn_1840(0, 0x200);
+        effect_target_set_motion_speed(0, 0x200);
     }
     trigger = 0;
     if (g_5394 == g_5398 + 10) {

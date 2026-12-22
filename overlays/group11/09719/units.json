@@ -15,7 +15,7 @@
       "effect_target_get_chr_id": "0x01B00EC0",
       "effect_target_get_yaw": "0x01B00FE8",
       "effect_target_get_pos": "0x01B01110",
-      "fn_ovl_1a50": "0x01B01A50",
+      "effect_target_is_flying": "0x01B01A50",
       "effect_targets_pick_weighted_hits": "0x01B02500",
       "effect_set_map_color_mod": "0x01B02F40",
       "effect_sound_seq_init": "0x01B031B8",

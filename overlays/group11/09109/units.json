@@ -866,7 +866,7 @@
     "discovered_code_bytes": 176,
     "syms": {
       "fn_0508": "0x01B00508",
-      "fn_1840": "0x01B01840",
+      "effect_target_set_motion_speed": "0x01B01840",
       "effect_motion_seq_update": "0x01B028B8",
       "fn_4be0": "0x01B04BE0",
       "g_52d8": "0x01B052D8",
@@ -889,7 +889,7 @@
     "discovered_code_bytes": 588,
     "syms": {
       "effect_target_get_opt_pos": "0x01B01318",
-      "fn_1840": "0x01B01840",
+      "effect_target_set_motion_speed": "0x01B01840",
       "effect_task_free": "0x01B03458",
       "fn_4438": "0x01B04438",
       "fn_4b40": "0x01B04B40",
@@ -908,7 +908,7 @@
         "text_end": "0x01B00A34",
         "syms": {
           "effect_target_get_opt_pos": "0x01B01318",
-          "fn_1840": "0x01B01840",
+          "effect_target_set_motion_speed": "0x01B01840",
           "effect_task_free": "0x01B03458",
           "fn_4438": "0x01B04438",
           "fn_4b40": "0x01B04B40",
@@ -924,7 +924,7 @@
         "text_end": "0x01B00B4C",
         "syms": {
           "effect_target_get_opt_pos": "0x01B01430",
-          "fn_1840": "0x01B01958",
+          "effect_target_set_motion_speed": "0x01B01958",
           "effect_task_free": "0x01B03570",
           "fn_4438": "0x01B04550",
           "fn_4b40": "0x01B04C58",

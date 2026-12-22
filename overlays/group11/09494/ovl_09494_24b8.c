@@ -26,7 +26,7 @@ typedef struct {
 extern ObjA310_09494 *D_01B0A310;
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_target_make_scale_rot_mtx(int, void *, float *);
-extern void func_01B04A58(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 
 void func_01B024B8(void)
 {
@@ -67,5 +67,5 @@ void func_01B024B8(void)
     effect_target_make_scale_rot_mtx(1, s2->f1BB0, s2->f1BF0);
     copy_vec(s2->f1BE0, v0);
     copy_vec(s2->f1C00, v0);
-    func_01B04A58(1, s2->f1BB0);
+    effect_target_set_org_mtx(1, s2->f1BB0);
 }

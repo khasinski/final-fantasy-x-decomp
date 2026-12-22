@@ -11,6 +11,6 @@
 #define INIT_MODEL particle_mgr_start
 #define MODEL_UPDATE func_01B02710
 #define INIT_COLOR func_01B09798
-#define SET_OBJECT func_01B04B58
+#define SET_OBJECT effect_target_set_damage_motion
 #define INIT_BURST func_01B0A3B8
 #include "../../emit_model_particles.inc.c"

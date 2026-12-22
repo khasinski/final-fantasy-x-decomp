@@ -18,7 +18,7 @@ extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_chr_id(int);
-extern int fn_ovl_1988(int);
+extern int effect_target_is_party(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -45,7 +45,7 @@ int ovl_09616_0968(void)
         ctx->offset.v.z = -6.0f;
         ctx->trans.v.y -= 13.0f;
         ctx->param.chr = effect_target_get_chr_id(i);
-        if (fn_ovl_1988(-1) == 1) {
+        if (effect_target_is_party(-1) == 1) {
             ctx->on_tick = fn_ovl_0b90;
         }
         q = p + ((i << 6) + 0x140000);

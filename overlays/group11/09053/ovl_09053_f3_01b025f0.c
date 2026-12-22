@@ -9,7 +9,7 @@ void func_01B025F0(int visible)
     int i;
     int self;
 
-    if (func_01B021E8(-1) == 1) {
+    if (effect_target_is_party(-1) == 1) {
         MsSetChrVisible(1, visible);
         return;
     }
@@ -28,7 +28,7 @@ void func_01B026A8(int visible)
     int n;
     int i;
 
-    if (func_01B021E8(-1) == 0) {
+    if (effect_target_is_party(-1) == 0) {
         func_01B02798(visible);
         return;
     }

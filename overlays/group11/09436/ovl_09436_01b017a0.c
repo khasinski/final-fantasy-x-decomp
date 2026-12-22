@@ -34,7 +34,7 @@ extern const P8MotCmd D_01B008A0[];
 extern u8 D_01B09290[];
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B03FB8(s32, s32);
+extern void effect_target_set_damage_motion(s32, s32);
 
 void ovl_09436_01b017a0(EffectScript *a0)
 {
@@ -61,7 +61,7 @@ void ovl_09436_01b017a0(EffectScript *a0)
         s0->fC4 = s1->f54A0;
         s0->fE4 = -4.0f;
         s0->fE8 = -6.0f;
-        func_01B03FB8(s1->i54A4, 13);
+        effect_target_set_damage_motion(s1->i54A4, 13);
     }
     if (s1->i54B0 <= 0) {
         MMI_COPY_VEC_A3(s2, s1->vF90);

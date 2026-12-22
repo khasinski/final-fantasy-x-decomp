@@ -2,7 +2,7 @@
 
 #include "effect_script.h"
 
-extern void fn_op_1aa8(int);
+extern void effect_target_bindeff_off(int);
 extern void fn_op_1d38(int);
 extern void *fn_get_obj(int);
 extern void fn_op_5098(void *, int, int, int, int, int);
@@ -14,7 +14,7 @@ extern void fn_op_1e80(void);
 
 EffectScriptWord *ovl_09427_6540(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_1aa8(pc->signedHalf[1]);
+    effect_target_bindeff_off(pc->signedHalf[1]);
     return pc + 1;
 }
 

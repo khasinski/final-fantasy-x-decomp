@@ -67,7 +67,7 @@ extern void Ch_SetDirF(void *, float);
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_pos(int, void *);
 extern void effect_target_get_opt_pos(int, int, void *);
-extern void func_01B04A58(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
@@ -78,7 +78,7 @@ void func_01B02A88(SubObj_09494_2790 *o);
 
 void func_01B02790(void)
 {
-    func_01B04A58(1, 0);
+    effect_target_set_org_mtx(1, 0);
 }
 
 void func_01B027A0(void)

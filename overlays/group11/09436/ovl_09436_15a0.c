@@ -12,7 +12,7 @@ int effect_target_get_handle(int a0);
 int op_et_weapon_afterimage(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
-void func_01B03E98(int a0, void *a1);
+void effect_target_set_org_mtx(int a0, void *a1);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
 void func_01B015A0(void)
@@ -50,7 +50,7 @@ void func_01B015F0(void)
         u8 *dst = s0 + 0xF60;
         MMI_COPY_VEC_A3(dst, s2);
     }
-    func_01B03E98(-1, s3);
+    effect_target_set_org_mtx(-1, s3);
 }
 
 void func_01B016D0(EffectScript *a0)

@@ -101,7 +101,7 @@ void func_01B04F20(void) {
     func_01B0C4E0(second, 60);
 
     for (i = 0; i < D_01B011F0.count; i++) {
-        func_01B07588(i, 6);
+        effect_target_set_damage_motion(i, 6);
     }
     burst = &effect->burst;
     burst->color[0] = 128;

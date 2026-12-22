@@ -28,7 +28,7 @@ void ovl_09109_0738(P8Task *t)
         done = 1;
     }
     if (done == 1) {
-        fn_1840(0, -1);
+        effect_target_set_motion_speed(0, -1);
         t->arg.value = 3;
         t->top->fn = fn_0508;
     }

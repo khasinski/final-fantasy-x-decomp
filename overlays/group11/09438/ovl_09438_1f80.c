@@ -14,8 +14,8 @@ extern void D_01B01D98(P8Task *);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void effect_apply_damage(int a0, int a1);
-void func_01B034B0(int a0, int a1);
-void func_01B039B8(int a0, void *a1);
+void effect_target_set_visible_appear(int a0, int a1);
+void effect_target_set_org_mtx(int a0, void *a1);
 float effect_target_get_yaw(int a0);
 void effect_target_get_pos(int a0, void *a1, int a2);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
@@ -58,8 +58,8 @@ void func_01B01F80(void)
         float ofs[4];
         P8Task *t;
 
-        func_01B034B0(0, 1);
-        func_01B039B8(0, w->matrix);
+        effect_target_set_visible_appear(0, 1);
+        effect_target_set_org_mtx(0, w->matrix);
         w->rot[0] = 0.0f;
         w->rot[1] = effect_target_get_yaw(0);
         w->rot[2] = 0.0f;

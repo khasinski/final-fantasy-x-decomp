@@ -35,8 +35,8 @@ extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Point *, int);
 extern void effect_target_get_btl_pos(int, P8Point *);
 extern float effect_target_get_width(int);
-extern int func_01B01DB8(int, int, int);
-extern int func_01B01E78(int);
+extern int effect_target_is_flying(int, int, int);
+extern int effect_target_is_party(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_motion_seq_end(P8Motion *, int);
@@ -106,7 +106,7 @@ int ovl_09552_0a58(void)
     D_01B059F0[0].delay = 56;
     D_01B059F0[1].flags = 0;
 
-    if (func_01B01DB8(0, 1, 56) == 0) {
+    if (effect_target_is_flying(0, 1, 56) == 0) {
         u8 *buf;
         ctx = &D_01B05CF0[1];
         particle_mgr_start(mgr, ctx, 0.015f, 1, 83, 0, effect_apply_damage_all);
@@ -172,7 +172,7 @@ int ovl_09552_0a58(void)
         D_01B05C40.target = -1;
         D_01B05CA0 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
         D_01B05CA4 = 83;
-        if (func_01B01E78(-1) == 1) {
+        if (effect_target_is_party(-1) == 1) {
             effect_vibrate_stream_play(res2, 0, 0);
         }
     }

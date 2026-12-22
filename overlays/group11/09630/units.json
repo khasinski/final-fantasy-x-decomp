@@ -35,12 +35,12 @@
       "D_01B0C0B0": "0x01B0C0B0",
       "func_01B03688": "0x01B03688",
       "effect_target_get_handle": "0x01B04BF0",
-      "func_01B059E8": "0x01B059E8",
-      "func_01B05A70": "0x01B05A70",
+      "effect_target_set_effect_level": "0x01B059E8",
+      "effect_target_set_visible": "0x01B05A70",
       "func_01B05BB0": "0x01B05BB0",
       "func_01B05C68": "0x01B05C68",
       "func_01B05E98": "0x01B05E98",
-      "func_01B06018": "0x01B06018",
+      "effect_target_set_org_mtx": "0x01B06018",
       "func_01B06340": "0x01B06340",
       "func_01B063B0": "0x01B063B0",
       "func_01B063F0": "0x01B063F0",
@@ -300,7 +300,7 @@
     "syms": {
       "D_01B0BF48": "0x01B0BF48",
       "D_01B0C0B0": "0x01B0C0B0",
-      "func_01B06018": "0x01B06018",
+      "effect_target_set_org_mtx": "0x01B06018",
       "effect_target_make_scale_rot_mtx": "0x01B06598",
       "particle_mgr_start": "0x01B076C8"
     }
@@ -318,7 +318,7 @@
       "D_01B0BF48": "0x01B0BF48",
       "D_01B0C0B0": "0x01B0C0B0",
       "func_01B05E98": "0x01B05E98",
-      "func_01B06018": "0x01B06018",
+      "effect_target_set_org_mtx": "0x01B06018",
       "effect_target_make_scale_rot_mtx": "0x01B06598",
       "particle_mgr_start": "0x01B076C8",
       "func_01B0AD78": "0x01B0AD78",
@@ -342,10 +342,10 @@
       "func_01B01060": "0x01B01060",
       "effect_target_get_yaw": "0x01B04C80",
       "effect_target_get_pos": "0x01B04DA8",
-      "func_01B059E8": "0x01B059E8",
-      "func_01B05A70": "0x01B05A70",
-      "func_01B05B10": "0x01B05B10",
-      "func_01B06018": "0x01B06018",
+      "effect_target_set_effect_level": "0x01B059E8",
+      "effect_target_set_visible": "0x01B05A70",
+      "effect_target_set_visible_appear": "0x01B05B10",
+      "effect_target_set_org_mtx": "0x01B06018",
       "effect_target_make_scale_rot_mtx": "0x01B06598",
       "vec3_add_rotated_offset": "0x01B08500"
     }

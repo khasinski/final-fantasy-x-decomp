@@ -103,10 +103,10 @@ extern void effect_task_free(void *);
 extern s32 particle_mgr_update(void *, void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
-extern void func_01B04558(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void func_01B04050(s32, s32);
-extern void func_01B03FB0(s32, s32);
+extern void effect_target_set_visible_appear(s32, s32);
+extern void effect_target_set_visible(s32, s32);
 extern void func_01B07640(s32);
 extern EffectCamera *func_01B07970(s32);
 extern void *effect_target_get_handle(s32);
@@ -116,7 +116,7 @@ extern void func_01B07780(void);
 extern void func_01B04880(s32);
 extern void *func_01B048F0(s32);
 extern void mtx_scale_xyz(void *, float);
-extern void func_01B04AA8(s32, float);
+extern void effect_target_set_org_mtx_scale(s32, float);
 extern void func_01B09470(void *, s32, s32, float, float);
 extern void func_01B092B8(void *, s32);
 
@@ -226,28 +226,28 @@ void ovl_09633_17c8(void)
         copy_vec(dst, p10);
     }
     copy_vec(w->v1950, v00);
-    func_01B04558(-1, w->m17C0);
+    effect_target_set_org_mtx(-1, w->m17C0);
     effect_target_make_scale_rot_mtx(-1, w->m17C0, p10);
     copy_vec(w->v17F0, w->v1950);
 
     copy_vec(w->v1960, p10);
     copy_vec(w->v1970, v00);
-    func_01B04558(1, w->m1800);
+    effect_target_set_org_mtx(1, w->m1800);
     effect_target_make_scale_rot_mtx(1, w->m1800, p10);
     copy_vec(w->v1830, w->v1970);
 
     copy_vec(w->v1980, p10);
     copy_vec(w->v1990, v00);
-    func_01B04558(2, w->m1840);
+    effect_target_set_org_mtx(2, w->m1840);
     effect_target_make_scale_rot_mtx(2, w->m1840, p10);
     copy_vec(w->v1870, w->v1990);
 
-    func_01B04050(-1, 1);
-    func_01B04050(1, 1);
-    func_01B04050(2, 1);
-    func_01B03FB0(-1, 0);
-    func_01B03FB0(1, 0);
-    func_01B03FB0(2, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible_appear(1, 1);
+    effect_target_set_visible_appear(2, 1);
+    effect_target_set_visible(-1, 0);
+    effect_target_set_visible(1, 0);
+    effect_target_set_visible(2, 0);
 
     w->w228C = 0;
     w->f2270 = v10[1];
@@ -315,29 +315,29 @@ void ovl_09633_1a80(void)
         f98->w04 = tmp + 3;
     }
 
-    func_01B04558(3, w->m1880);
+    effect_target_set_org_mtx(3, w->m1880);
     copy_vec(w->v19A0, w->v1940);
     copy_vec(w->v19B0, w->v1950);
     w->v19B0[1] -= 1.0f;
     effect_target_make_scale_rot_mtx(3, w->m1880, w->v19A0);
     mtx_scale_xyz(w->m1880, 0.0f);
-    func_01B04AA8(3, 0.0001f);
+    effect_target_set_org_mtx_scale(3, 0.0001f);
 
-    func_01B04558(4, w->m18C0);
+    effect_target_set_org_mtx(4, w->m18C0);
     copy_vec(w->v19C0, w->v1960);
     copy_vec(w->v19D0, w->v1970);
     w->v19D0[1] -= 1.0f;
     effect_target_make_scale_rot_mtx(4, w->m18C0, w->v19C0);
     mtx_scale_xyz(w->m18C0, 0.0f);
-    func_01B04AA8(4, 0.0001f);
+    effect_target_set_org_mtx_scale(4, 0.0001f);
 
-    func_01B04558(5, w->m1900);
+    effect_target_set_org_mtx(5, w->m1900);
     copy_vec(w->v19E0, w->v1980);
     copy_vec(w->v19F0, w->v1990);
     w->v19F0[1] -= 1.0f;
     effect_target_make_scale_rot_mtx(5, w->m1900, w->v19E0);
     mtx_scale_xyz(w->m1900, 0.0f);
-    func_01B04AA8(5, 0.0001f);
+    effect_target_set_org_mtx_scale(5, 0.0001f);
 }
 
 void ovl_09633_1c88(void)

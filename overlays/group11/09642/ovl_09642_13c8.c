@@ -7,7 +7,7 @@ extern u8 D_01B09108[];
 
 extern void *effect_target_get_handle(int);
 extern void func_01B02F98(int);
-extern void func_01B03348(int, int);
+extern void effect_target_set_org_mtx(int, int);
 extern void func_01B03720(int);
 extern void effect_motion_seq_end(void *, int);
 extern void func_01B06570(void);
@@ -18,14 +18,14 @@ void func_01B013C8(void)
 
     Ch_Dispose(effect_target_get_handle(1));
     func_01B03720(0x3013);
-    func_01B03348(0, 0);
-    func_01B03348(-1, 0);
+    effect_target_set_org_mtx(0, 0);
+    effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(D_01B090E8, 0);
     effect_motion_seq_end(D_01B09108, 0);
-    func_01B02DA0(0, 1);
-    func_01B02DA0(-1, 1);
+    effect_target_set_visible(0, 1);
+    effect_target_set_visible(-1, 1);
     func_01B031C8(-1, 0);
-    func_01B02D18(-1, 1);
+    effect_target_set_effect_level(-1, 1);
     func_01B02F98(1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);

@@ -43,7 +43,7 @@
       "effect_target_get_handle": "0x01B03630",
       "effect_target_get_yaw": "0x01B036C0",
       "effect_target_get_pos": "0x01B037E8",
-      "func_01B04A58": "0x01B04A58",
+      "effect_target_set_org_mtx": "0x01B04A58",
       "func_01B04D80": "0x01B04D80",
       "effect_motion_seq_update": "0x01B05288",
       "effect_task_free": "0x01B05E28",
@@ -67,7 +67,7 @@
       "effect_target_get_handle": "0x01B03630",
       "effect_target_get_pos": "0x01B037E8",
       "effect_target_get_width": "0x01B03B58",
-      "func_01B04A58": "0x01B04A58",
+      "effect_target_set_org_mtx": "0x01B04A58",
       "effect_target_make_scale_rot_mtx": "0x01B04FD8",
       "particle_mgr_start": "0x01B06108",
       "vec3_add_rotated_offset": "0x01B06F40",
@@ -104,7 +104,7 @@
       "effect_target_get_handle": "0x01B03630",
       "effect_target_set_pos": "0x01B03918",
       "effect_target_get_opt_pos": "0x01B03CE8",
-      "func_01B04A58": "0x01B04A58",
+      "effect_target_set_org_mtx": "0x01B04A58",
       "effect_copy_screen_camera_mtx": "0x01B04EB8",
       "particle_mgr_start": "0x01B06108",
       "particle_mgr_free": "0x01B06578",
@@ -166,7 +166,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A310": "0x01B0A310",
-      "func_01B04A58": "0x01B04A58",
+      "effect_target_set_org_mtx": "0x01B04A58",
       "effect_target_make_scale_rot_mtx": "0x01B04FD8",
       "vec3_add_rotated_offset": "0x01B06F40"
     }
@@ -185,7 +185,7 @@
       "D_01B0A228": "0x01B0A228",
       "D_01B0A310": "0x01B0A310",
       "func_01B02D40": "0x01B02D40",
-      "func_01B044B0": "0x01B044B0",
+      "effect_target_set_visible": "0x01B044B0",
       "particle_mgr_start": "0x01B06108",
       "particle_mgr_free": "0x01B06578",
       "func_01B097B8": "0x01B097B8"
@@ -275,7 +275,7 @@
       "D_01B0A228": "0x01B0A228",
       "func_01B02B80": "0x01B02B80",
       "effect_target_get_pos": "0x01B037E8",
-      "func_01B04A58": "0x01B04A58",
+      "effect_target_set_org_mtx": "0x01B04A58",
       "effect_target_make_scale_rot_mtx": "0x01B04FD8",
       "particle_mgr_start": "0x01B06108",
       "particle_mgr_free": "0x01B06578",

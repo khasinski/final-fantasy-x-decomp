@@ -57,7 +57,7 @@
       "effect_target_get_width": "0x01B01C28",
       "vec3_add_rotated_offset": "0x01B05010",
       "particle_mgr_start": "0x01B041D8",
-      "ovl_23b0": "0x01B023B0",
+      "effect_target_set_gravity": "0x01B023B0",
       "ovl_50f0": "0x01B050F0",
       "ovl_fade": "0x01B07390",
       "curve_blend_5pt": "0x01B04D50",

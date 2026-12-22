@@ -12,7 +12,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern int fn_ovl_1828(int);
+extern int effect_target_is_party(int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
@@ -32,7 +32,7 @@ int ovl_09275_08d0(void)
     g_ovl_ptr_43c0 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_43c0, 0x40000);
-    if (fn_ovl_1828(0) == 1) {
+    if (effect_target_is_party(0) == 1) {
         ctx = &g_ovl_ctx;
         particle_mgr_start(mgr, ctx, 0, 0, 20, effect_apply_damage_all, 0.06f);
         effect_target_get_pos(0, &ctx->trans.v.x, 1);

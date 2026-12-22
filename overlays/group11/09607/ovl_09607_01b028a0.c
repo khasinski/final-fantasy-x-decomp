@@ -5,7 +5,7 @@ extern ParticleObjectConfig D_01B00E98;
 extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
-void func_01B05D60(int a0, int a1);
+void effect_target_set_damage_motion(int a0, int a1);
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 void func_01B0A9A0(ColorTrack *a0, int a1);
 void func_01B0AB10(BlurTrack *a0, int a1);
@@ -76,6 +76,6 @@ void func_01B028A0(void)
     s->position[1] -= 20.0f;
 
     for (i = 0; i < D_01B00E98.count; i++) {
-        func_01B05D60(i, 6);
+        effect_target_set_damage_motion(i, 6);
     }
 }

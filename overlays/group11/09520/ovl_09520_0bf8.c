@@ -44,7 +44,7 @@ extern void effect_targets_init_field(int);
 extern void *effect_target_get_handle(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, Vec4 *, int);
-extern void func_01B01F88(int);
+extern void effect_target_bindeff_off(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
@@ -113,7 +113,7 @@ int ovl_09520_0bf8(void)
     func_01B04860(&D_01B04AD0[0], 1.0f, 0.5f, 60, 0);
     func_01B04860(&D_01B04AD0[1], 0.5f, 1.0f, 30, 450);
     effect_set_map_color_mod(1);
-    func_01B01F88(-1);
+    effect_target_bindeff_off(-1);
     effect_se_play(res, 0, 64, 256);
     effect_motion_seq_init(-1, &D_01B04AA8, D_01B007C0);
     effect_task_enqueue(effect_task_alloc(func_01B00F68));

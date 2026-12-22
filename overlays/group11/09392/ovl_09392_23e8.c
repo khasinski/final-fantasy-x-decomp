@@ -112,7 +112,7 @@ extern void pppFpIDdispOff(int);
 extern void func_01B08BD8(void *, int);
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void func_01B09498(void *, int, void *, int);
-extern void func_01B03EF8(int, int);
+extern void effect_target_set_effect_level(int, int);
 
 void func_01B02508(P8Task *a0);
 void func_01B025A0(P8Task *);
@@ -373,7 +373,7 @@ void func_01B02C00(void)
     v3[1] = 1.4f;
     v3[2] = 1.3f;
     func_01B094C8(s0, 2, v3, 100);
-    func_01B03EF8(-1, 0);
+    effect_target_set_effect_level(-1, 0);
 }
 
 void func_01B02DA0(void)
@@ -398,5 +398,5 @@ void func_01B02DA0(void)
     func_01B094C8(s0, 2, s0->sub240, 80);
     func_01B094C8(s0, 3, s0->sub250, 80);
     func_01B09028(s2->subD550, 80, 0, 0.5f, 1.0f);
-    func_01B03EF8(-1, 2);
+    effect_target_set_effect_level(-1, 2);
 }

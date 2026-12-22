@@ -28,7 +28,7 @@ extern void effect_apply_damage_all(P8PObj *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
-extern int fn_ovl_1b68(int);
+extern int effect_target_is_flying(int);
 extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float effect_target_get_ground_y(int);
@@ -56,7 +56,7 @@ int ovl_09136_0a10(void)
     f20 = effect_target_get_yaw(-1);
     effect_target_get_pos(0, &pos, 5);
 
-    if (fn_ovl_1b68(0) == 0) {
+    if (effect_target_is_flying(0) == 0) {
         u8 *s0;
 
         s1 = &g_obj_5240[1];

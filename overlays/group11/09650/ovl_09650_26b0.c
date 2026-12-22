@@ -28,8 +28,8 @@ extern u8 D_01B0A350[];
 extern OvlState_09650_26b0 *D_01B0A478;
 
 extern void effect_target_get_bone_pos(int, int, int, void *);
-extern void func_01B04308(int, int);
-extern void func_01B04A60(int, float, float, float, int);
+extern void effect_target_set_motion_speed(int, int);
+extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B09B70(void *, int, int, float, float);
 
@@ -52,7 +52,7 @@ void func_01B02720(void)
     int i;
 
     for (i = 0; i < D_01B00968.count; i++) {
-        func_01B04A60(i, 0.7f, 0.7f, 1.4f, 1);
+        effect_target_set_shade_color(i, 0.7f, 0.7f, 1.4f, 1);
     }
 }
 
@@ -62,7 +62,7 @@ void func_01B027A8(void)
     int i;
 
     for (i = 0; i < D_01B00968.count; i++) {
-        func_01B04A60(i, 1.0f, 1.0f, 1.0f, 0x3C);
+        effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 0x3C);
     }
     func_01B09B70(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
 }
@@ -72,7 +72,7 @@ void func_01B02858(void)
     int i;
 
     for (i = 0; i < D_01B00968.count; i++) {
-        func_01B04308(i, 0);
+        effect_target_set_motion_speed(i, 0);
     }
 }
 
@@ -81,7 +81,7 @@ void func_01B028B8(void)
     int i;
 
     for (i = 0; i < D_01B00968.count; i++) {
-        func_01B04308(i, -1);
+        effect_target_set_motion_speed(i, -1);
     }
 }
 

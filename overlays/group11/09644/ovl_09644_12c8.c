@@ -33,10 +33,10 @@ extern s32 D_01B08A84;
 
 extern void effect_target_get_pos(int, QVec *, int);
 extern float effect_target_get_yaw(int);
-extern void func_01B03070(int, u_long128 *);
+extern void effect_target_set_org_mtx(int, u_long128 *);
 extern void effect_target_make_scale_rot_mtx(int, u_long128 *, QVec *);
-extern void func_01B02B68(int, int);
-extern void func_01B02AC8(int, int);
+extern void effect_target_set_visible_appear(int, int);
+extern void effect_target_set_visible(int, int);
 
 static __inline__ void copy_q(void *dst, void *src)
 {
@@ -58,18 +58,18 @@ void func_01B012C8(void)
     v1.f[3] = 0.0f;
     copy_q(&w->vC50, &v1.q);
     copy_q(&w->vC60, &v0.q);
-    func_01B03070(0, w->mAD0);
+    effect_target_set_org_mtx(0, w->mAD0);
     effect_target_make_scale_rot_mtx(0, w->mAD0, &v1);
     copy_q(&w->vB00, &w->vC60);
 
     copy_q(&w->vC70, &v1.q);
     copy_q(&w->vC80, &v0.q);
-    func_01B03070(-1, w->mB10);
+    effect_target_set_org_mtx(-1, w->mB10);
     effect_target_make_scale_rot_mtx(-1, w->mB10, &v1);
     copy_q(&w->vB40, &w->vC80);
 
-    func_01B02B68(-1, 1);
-    func_01B02AC8(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
 
     {
         float fy = v1.f[1];

@@ -25,7 +25,7 @@ extern int effect_target_get_chr_id(int);
 extern void effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_ground_y(int);
-extern int fn_ovl_1c90(int);
+extern int effect_target_is_flying(int);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
@@ -71,7 +71,7 @@ int ovl_09724_09f0(void)
         float scale = op_random_p(0.2f) + 1.0f;
 
         effect_target_get_pos(id, pos, 5);
-        if (fn_ovl_1c90(id) == 0) {
+        if (effect_target_is_flying(id) == 0) {
             P8HitSound *hit;
 
             particle_mgr_start(mgr, ctx, 1, delay, 18, particle_apply_damage, scale * 0.4f);

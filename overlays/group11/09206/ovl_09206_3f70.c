@@ -9,7 +9,7 @@ extern MeshEffect09206 *D_01B0C888;
 extern P8PppMgr D_01B0C700;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B067D0(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 
 void func_01B03F70(void) {
@@ -26,7 +26,7 @@ void func_01B03F70(void) {
     s->poses[1].position.v.y -= 100.0f;
 
     p8d0 = s->transforms[2].r;
-    func_01B067D0(1, p8d0);
+    effect_target_set_org_mtx(1, p8d0);
     copy_vec(s->poses[2].rotation.f, s->poses[1].rotation.f);
     copy_vec(s->poses[2].position.f, s->poses[1].position.f);
     effect_target_make_scale_rot_mtx(1, p8d0, s->poses[2].rotation.f);

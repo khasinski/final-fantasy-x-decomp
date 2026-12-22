@@ -168,3 +168,33 @@ overlays/group11/09053/ovl_09053_f3_01b01da8.c	func_01B01DA8	effect_target_get_b
 overlays/group11/09053/ovl_09053_01b01e30.c	func_01B01E30	effect_targets_get_center_pos	Computes arithmetic mean position of all targets 0..count-1 with out[3]=1.0f.
 overlays/group11/09053/ovl_09053_f3_01b01f18.c	func_01B01F18	effect_targets_get_focus_pos	Returns targets center pos on normal scenes, or anchor-4 position of boss model 4228/target 0 on special battle scenes.
 overlays/group11/09053/ovl_09053_01b02028.c	func_01B02028	effect_get_enemies_center_pos	Averages positions of all cursor-selectable monsters from MsGetBattleList(0x13) via VU0.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02128	effect_target_is_flying	Returns 1 if target model id is in flying table D_01B00578 or MsGetChrFly(chr) is non-zero.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02198	effect_target_can_move	Returns MsCheckChrDisableMove(chr) == 0 for target at idx.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B021C0	effect_target_can_jump	Returns MsCheckChrDisableJump(chr) == 0 for target at idx.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B021E8	effect_target_is_party	Returns MsGetRamChrMonster(chr) == 0 (true for party/allies, false for monsters).
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02210	effect_target_set_motion_speed	Sets target motion speed via MsEffectSetSpeed in battle or Ch_SetMotionSpeed otherwise.
+overlays/group11/09053/ovl_09053_f3_01b02128.c	func_01B02298	effect_target_get_normal_motion_speed	Returns MsGetChrMotionSpeedNormal for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b022c0.c	func_01B022C0	effect_target_cloth_reset	Resets cloth simulation on target character handle via Ch_ClothReset2.
+overlays/group11/09053/ovl_09053_f3_01b022e0.c	func_01B022E0	effect_target_set_gravity	Sets gravity flag for target character via MsSetChrGravity.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02310	effect_target_set_move_flag	Sets move flag for target character via MsSetChrMoveFlag.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02340	effect_target_bindeff_on	Enables bound effect on target handle via op_et_bindeff.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02360	effect_target_bindeff_off	Signals bound effect off on target handle via op_et_bindeff_off_signal.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02380	effect_target_bindeff_draw_on	Enables bound effect drawing on target handle via op_et_bindeff_draw_on.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023A0	effect_target_bindeff_draw_off	Disables bound effect drawing on target handle via op_et_bindeff_draw_off.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023C0	effect_target_draw_flags_save	Saves target character draw flags via op_et_draw_flags_save.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B023E0	effect_target_draw_flags_restore	Restores target character draw flags via op_et_draw_flags_restore.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02400	effect_target_get_effect_level	Returns Ch_EffectGetEffectLevel for target handle at idx.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02428	effect_target_set_effect_level	Sets target character effect level via Ch_EffectSetEffectLevel.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02458	effect_target_get_motion_level	Returns MsGetChrMotionLevel for target character at idx.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02480	effect_target_set_motion_level	Sets target character motion level via MsSetChrMotionLevel.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B024B0	effect_target_set_visible	Sets target visibility via MsSetChrVisible in battle or Ch_SetHideEffect(idx, !visible) otherwise.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02520	effect_target_set_hide_effect	Sets hide-effect flag on target handle via Ch_SetHideEffect.
+overlays/group11/09053/ovl_09053_f3_01b02310.c	func_01B02550	effect_target_set_visible_appear	Sets target appear visibility via MsSetChrVisibleAppear.
+overlays/group11/09053/ovl_09053_f3_01b02580.c	func_01B02580	effect_targets_apply_int	Loops over all targets 0..count-1 invoking a per-target (idx, int) helper (effect_target_set_visible in 223 containers, effect_target_set_weight in 9435/9492).
+overlays/group11/09053/ovl_09053_f3_01b02968.c	func_01B02968	effect_target_set_shade_color	Sets target character shade RGB color via Ch_SetShadeCol.
+overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B029C8	effect_target_set_transparent	Sets target transparency via MsSetChrTransparent in battle or Ch_SetTransparent otherwise.
+overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B02A58	effect_target_set_org_mtx	Copies root global matrix (or refreshes battle pos when m==0) and binds Ch_SetOrgMatrix(h, m).
+overlays/group11/09053/ovl_09053_f3_01b029c8.c	func_01B02AF8	effect_caster_face_target	Rotates effect owner character toward target chr via MsSetChrDirTarget(owner, 2, 0, target, a1, a2).
+overlays/group11/09053/ovl_09053_f3_01b02b78.c	func_01B02B78	effect_target_set_damage_motion	Triggers damage reaction motion on target character via MsDamageSetMotion(chr, a1, 1).
+overlays/group11/09053/ovl_09053_f3_01b02ba8.c	func_01B02BA8	effect_get_map_center	Copies battle map center via MsGetMapCenter(out) and sets out[3]=1.0f.
+overlays/group11/09053/ovl_09053_f3_01b02fa8.c	func_01B02FA8	effect_target_set_org_mtx_scale	Sets target's origin matrix scale via Ch_SetOrgMatrixScale(handle, f).

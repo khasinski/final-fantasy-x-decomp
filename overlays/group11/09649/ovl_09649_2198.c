@@ -69,7 +69,7 @@ void func_01B02198(void) {
             target->slowRotation = 1;
             target->mode = 1;
             target->finished = 0;
-            func_01B05308(i, target->matrix);
+            effect_target_set_org_mtx(i, target->matrix);
         }
 
         target++;

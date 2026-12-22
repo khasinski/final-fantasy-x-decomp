@@ -44,7 +44,7 @@ extern void effect_target_get_pos(int, QVec *, int);
 extern void func_01B016C8(void);
 extern void func_01B083A0(void *, int, float);
 extern float func_01B05668(QVec *, QVec *);
-extern int func_01B027B0(int);
+extern int effect_target_is_flying(int);
 extern void particle_apply_damage(void);
 extern int particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B01778(P8PObj *);
@@ -92,7 +92,7 @@ void func_01B017B0(void)
 
         e2 = &w->arr5F0[i];
         dist = func_01B05668(&v0, &v1) + 10.0f;
-        if (func_01B027B0(i) == 0) {
+        if (effect_target_is_flying(i) == 0) {
             mode = 2;
             v1.f[1] -= 1.0f;
         } else {

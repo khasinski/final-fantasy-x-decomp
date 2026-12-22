@@ -36,8 +36,8 @@ extern s32 MsGetChrStatDeath(s32);
 extern s32 effect_target_get_chr_id(s32);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, int);
-extern s32 func_01B01B50(s32);
-extern void func_01B02330(s32, int, float);
+extern s32 effect_target_is_party(s32);
+extern void effect_target_set_transparent(s32, int, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -61,7 +61,7 @@ int func_01B008D8(void)
 
     obj = &g_obj_04e0;
     idx = effect_target_get_chr_id(-1);
-    if (func_01B01B50(-1) == 1) {
+    if (effect_target_is_party(-1) == 1) {
         idx += 1;
         obj->b14 = idx;
         obj->arr44[idx] = MsGetChrHandle(idx);
@@ -116,7 +116,7 @@ int func_01B008D8(void)
                 break;
             }
         } else {
-            func_01B02330(who, 0x1E, 0.0f);
+            effect_target_set_transparent(who, 0x1E, 0.0f);
             g_arr_4568[i].done = 1;
             g_arr_45c8[i] = 0;
         }

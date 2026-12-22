@@ -16,7 +16,7 @@ extern Ovl09494Work_09437 *D_01B0A310;
 extern void *effect_target_get_handle(int);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_width(int);
-extern void func_01B04A58(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void vec3_add_rotated_offset(void *, void *, void *);
@@ -51,7 +51,7 @@ void func_01B02018(void)
     effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);
     copy_vec(&w->v1B80, &w->v1C10);
     copy_vec(&w->v1BA0, &w->v1C10);
-    func_01B04A58(-1, w->f1B50);
+    effect_target_set_org_mtx(-1, w->f1B50);
     func_01B09970(w->f1DD0, 30, 0, 1.0f, 0.5f);
 }
 

@@ -22,7 +22,7 @@ typedef struct {
 extern u8 D_01B00748[];
 extern Ovl09493Work_1018 *D_01B08E28;
 
-extern void func_01B03968(int, void *);
+extern void effect_target_set_org_mtx(int, void *);
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 
 void ovl_09493_1018(void)
@@ -57,5 +57,5 @@ void ovl_09493_1018(void)
         u_long128 *dst = &s0->vF60;
         MMI_COPY_VEC_A3(dst, src);
     }
-    func_01B03968(-1, s0->fD10);
+    effect_target_set_org_mtx(-1, s0->fD10);
 }

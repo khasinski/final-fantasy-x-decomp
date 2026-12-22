@@ -47,7 +47,7 @@
     "syms": {
       "fn_ovl_0ae8": "0x01B00AE8",
       "effect_target_get_pos": "0x01B00F20",
-      "fn_ovl_1860": "0x01B01860",
+      "effect_target_is_flying": "0x01B01860",
       "effect_set_map_color_mod": "0x01B02D50",
       "effect_sound_seq_init": "0x01B02FC8",
       "effect_task_alloc": "0x01B034E0",
@@ -79,7 +79,7 @@
         "syms": {
           "fn_ovl_0ae8": "0x01B00AE8",
           "effect_target_get_pos": "0x01B00F20",
-          "fn_ovl_1860": "0x01B01860",
+          "effect_target_is_flying": "0x01B01860",
           "effect_set_map_color_mod": "0x01B02D50",
           "effect_sound_seq_init": "0x01B02FC8",
           "effect_task_alloc": "0x01B034E0",

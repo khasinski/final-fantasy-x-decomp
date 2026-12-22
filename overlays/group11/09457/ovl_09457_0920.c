@@ -28,7 +28,7 @@ extern void fn_ovl_0d38(struct ScriptWork *, int);
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern int fn_ovl_1ab0(int);
+extern int effect_target_is_flying(int);
 extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -75,7 +75,7 @@ int ovl_09457_0920(void)
         P8HitSound *hit;
 
         f20 = op_random_p(f20) * f20 + f20;
-        if (fn_ovl_1ab0(id) == 0) {
+        if (effect_target_is_flying(id) == 0) {
             particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, f20);
             effect_target_get_pos(id, &ctx->trans.v.x, 7);
             ctx->slotCallbacks = g_ovl_dat_0428;

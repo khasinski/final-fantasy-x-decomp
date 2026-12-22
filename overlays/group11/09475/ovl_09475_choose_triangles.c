@@ -7,7 +7,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B01938(void *, void *, void *, void *);
-extern void func_01B046E0(int, int);
+extern void effect_target_set_hide_effect(int, int);
 
 /* Tier 1.5: dst = a - b over xyzw. */
 #define VEC_SUB(dst, a, b)                                                                         \
@@ -85,7 +85,7 @@ void ovl_09475_choose_triangles(void)
             item->points[0] = &work->a[i];
             item->points[1] = &work->b[i];
             item->points[2] = &work->c[i];
-            func_01B046E0(part, 1);
+            effect_target_set_hide_effect(part, 1);
         }
         return;
     }
@@ -128,7 +128,7 @@ void ovl_09475_choose_triangles(void)
         func_01B01938(position, a, b, c);
         VEC_SCALE(position, position, scale);
         vec3_dir_to_pitch_yaw(item->direction, origin, position);
-        func_01B046E0(part, 1);
+        effect_target_set_hide_effect(part, 1);
         hit->vertices = 0;
     }
 }

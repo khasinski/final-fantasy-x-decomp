@@ -77,7 +77,7 @@ extern void effect_target_get_pos(int, Vec4 *, int);
 extern float effect_target_get_ground_y(int);
 extern void effect_target_get_bone_pos(int, int, int, Vec4 *);
 extern void effect_target_get_bone_mtx_unscaled(int, int, float (*)[4]);
-extern void func_01B02660(int, float, float, float, int);
+extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -153,7 +153,7 @@ void ovl_09218_0c00(P8Task *a0)
     ovl_09218_0ce8();
     if (effect_motion_seq_update(&D_01B048F8) == 1 && r == 1) {
         for (i = 0; i < D_01B00578.w04; i++) {
-            func_01B02660(i, 1.0f, 1.0f, 1.0f, 1);
+            effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
         }
         a0->arg.value = 3;
         a0->top->fn = D_01B00950;
@@ -178,7 +178,7 @@ int ovl_09218_0ce8(void)
             if (e->w158 == 1) {
                 if (e->w154 > 0) {
                     if (--e->w154 == 0) {
-                        func_01B02660(i, 1.0f, 1.0f, 1.0f, 8);
+                        effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 8);
                     }
                     ret = 0;
                 } else if (e->w154 >= -7) {
@@ -204,7 +204,7 @@ int ovl_09218_0ce8(void)
                     e->w120 = effect_target_get_chr_id(i);
                     e->w154 = 40;
                     e->w158 = 1;
-                    func_01B02660(i, 0.5f, 0.5f, 0.5f, 8);
+                    effect_target_set_shade_color(i, 0.5f, 0.5f, 0.5f, 8);
                 }
             }
         }

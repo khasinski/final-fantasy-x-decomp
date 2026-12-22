@@ -16,8 +16,8 @@ extern Scene9642 *D_01B09148;
 
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
-extern void func_01B02E40(int, int);
-extern void func_01B03348(int, void *);
+extern void effect_target_set_visible_appear(int, int);
+extern void effect_target_set_org_mtx(int, void *);
 
 void func_01B011A8(void)
 {
@@ -34,17 +34,17 @@ void func_01B011A8(void)
     v1.w = 0.0f;
     copy_vec4_a3(&w->poses[0].rotation.v, &v1);
     copy_vec4_a3(&w->poses[0].position.v, &v0);
-    func_01B03348(0, w->transforms[0].r);
+    effect_target_set_org_mtx(0, w->transforms[0].r);
     effect_target_make_scale_rot_mtx(0, w->transforms[0].r, &v1);
     copy_vec4_a3(&w->transforms[0].r[3].f, &w->poses[0].position.v);
     copy_vec4_a3(&w->poses[1].rotation.v, &v1);
     copy_vec4_a3(&w->poses[1].position.v, &v0);
-    func_01B03348(-1, w->transforms[1].r);
+    effect_target_set_org_mtx(-1, w->transforms[1].r);
     effect_target_make_scale_rot_mtx(-1, w->transforms[1].r, &v1);
     copy_vec4_a3(&w->transforms[1].r[3].f, &w->poses[1].position.v);
-    func_01B02E40(-1, 1);
-    func_01B02DA0(-1, 0);
-    func_01B02D18(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
+    effect_target_set_effect_level(-1, 0);
     w->heading = v1.y;
     copy_vec4_a3(&w->emissionPosition.v, &w->poses[0].position.v);
     v2.x = 0.0f;

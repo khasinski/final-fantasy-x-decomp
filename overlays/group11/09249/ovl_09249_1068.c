@@ -32,7 +32,7 @@ extern const P8MotCmd D_01B00560[];
 
 extern void *func_01B02D00(s32);
 extern float effect_target_get_yaw(s32);
-extern void func_01B02968(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
 extern AnimatedParticleSlot *func_01B05D68(void);
@@ -67,7 +67,7 @@ void ovl_09249_1068(void)
     s1->vec3F0.y -= 20.0f;
     MMI_COPY_VEC_A3(&s1->vec3E0, &s1->vec3F0);
     s1->vec3E0.y -= 50.0f;
-    func_01B02968(1, s1->sub390);
+    effect_target_set_org_mtx(1, s1->sub390);
     effect_target_make_scale_rot_mtx(1, s1->sub390, &s1->w3D0);
     effect_motion_seq_init_sys(1, &D_01B06290, D_01B00560);
 }

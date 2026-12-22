@@ -5,7 +5,7 @@
 #include "externs.h"
 extern u8 D_01B004F0[];
 
-extern void func_01B046E0(s32, s32);
+extern void effect_target_set_hide_effect(s32, s32);
 extern void effect_target_get_root_mtx(s32, float (*)[4]);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_apply_damage(s32, s32);
@@ -28,7 +28,7 @@ void func_01B03200(void) {
         effect_task_free(scene->modelTask);
         scene->modelTask = 0;
     }
-    func_01B046E0(1, 1);
+    effect_target_set_hide_effect(1, 1);
     bias = 0.8f;
     effect_target_get_root_mtx(0, world);
     scale = 0.01f;

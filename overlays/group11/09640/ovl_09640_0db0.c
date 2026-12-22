@@ -52,9 +52,9 @@ extern u8 D_01B89D80[];
 extern void func_01B011F0(void);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, Vec4 *, int);
-extern void func_01B02490(int, int);
-extern void func_01B02530(int, int);
-extern void func_01B02A38(int, void *);
+extern void effect_target_set_visible(int, int);
+extern void effect_target_set_visible_appear(int, int);
+extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, Vec4 *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
@@ -166,7 +166,7 @@ void ovl_09640_1008(void)
         u8 *sub1 = s1->sub390;
         /* DEBT(ORDER): Keep sub1 live at this point to preserve instruction scheduling. */
         __asm__("" : "+r"(sub1), "+r"(pv1), "+r"(p420));
-        func_01B02A38(0, sub1);
+        effect_target_set_org_mtx(0, sub1);
         effect_target_make_scale_rot_mtx(0, sub1, pv1);
     }
     VEC_COPY(&s1->v3C0, p420);
@@ -179,12 +179,12 @@ void ovl_09640_1008(void)
         /* DEBT(ORDER): Preserve the boundary between the preceding and following updates. */
         __asm__("" :  : "r"(sub2));
         s1->v440.y = fy + 47.0f;
-        func_01B02A38(-1, sub2);
+        effect_target_set_org_mtx(-1, sub2);
         effect_target_make_scale_rot_mtx(-1, sub2, pv1);
     }
     VEC_COPY(&s1->v400, p440);
-    func_01B02530(-1, 1);
-    func_01B02490(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
     {
         Vec4 *p460 = &s1->v460;
         s1->f740 = v1.y;

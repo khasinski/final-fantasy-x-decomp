@@ -7,7 +7,7 @@ extern int MsEffectCheckMotion(int);
 extern int Ch_GetWaitMotion(void *);
 extern void effect_motion_seq_set_speed(P8Motion *, int);
 extern void Ch_MotionSetNextHokan(void *, int);
-extern void func_01B022C0(int);
+extern void effect_target_cloth_reset(int);
 extern void MsEffectPlayEndMotion(int arg);
 extern int MsEffectSetMotion(int id, int b);
 extern void Ch_ResetMotion(void *);
@@ -53,7 +53,7 @@ int effect_motion_seq_update(P8Motion *m)
             Ch_MotionSetNextHokan(m->handle.chr, 0);
             continue;
         case -4:
-            func_01B022C0(m->id);
+            effect_target_cloth_reset(m->id);
             continue;
         case -5:
             MsEffectPlayEndMotion(D_01B00788);

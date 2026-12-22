@@ -27,8 +27,8 @@ typedef struct {
 extern Ovl65C0_09311_1dd0 D_01B065C0;
 extern int D_01B06720;
 
-extern void func_01B032E8(int);
-extern void func_01B03438(int, void *);
+extern void effect_target_bindeff_off(int);
+extern void effect_target_set_visible(int, void *);
 extern void effect_target_make_scale_mtx(int, void *);
 
 static __inline__ void wrap_angle(float *p, float d)
@@ -50,7 +50,7 @@ void ovl_09311_1dd0(void)
     if (s1->w6C > 0) {
         s1->w6C -= 1;
         if (s1->w6C == 0) {
-            func_01B032E8(-1);
+            effect_target_bindeff_off(-1);
         }
         return;
     }
@@ -67,8 +67,8 @@ void ovl_09311_1dd0(void)
     }
     D_01B06710 -= 0.085f / 90.0f;
     if (s1->f64 == 0.0f) {
-        func_01B039E0(-1, 0);
-        func_01B03438(-1, 0);
+        effect_target_set_org_mtx(-1, 0);
+        effect_target_set_visible(-1, 0);
         D_01B06710 = 0.0f;
         op_func_after_ot3d_free(D_01B06720);
         D_01B06720 = -1;

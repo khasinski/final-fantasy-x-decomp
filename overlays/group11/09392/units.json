@@ -36,7 +36,7 @@
       "effect_target_get_pos": "0x01B032B8",
       "effect_target_get_bone_pos": "0x01B03758",
       "effect_target_get_root_mtx": "0x01B03808",
-      "func_01B03EF8": "0x01B03EF8",
+      "effect_target_set_effect_level": "0x01B03EF8",
       "func_01B04268": "0x01B04268",
       "effect_motion_seq_update": "0x01B04D58",
       "effect_set_map_color_mod": "0x01B050E8",

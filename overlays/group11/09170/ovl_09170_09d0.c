@@ -18,7 +18,7 @@ extern P8Fade g_ovl_fade[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_height_scale(int);
-extern int fn_ovl_1988(int);
+extern int effect_target_is_flying(int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
@@ -50,7 +50,7 @@ int ovl_09170_09d0(void)
         P8PObj *ctx;
         u8 *q;
         float y;
-        if (fn_ovl_1988(i) == 0) {
+        if (effect_target_is_flying(i) == 0) {
             ctx = &g_ovl_ctx[i];
             particle_mgr_start(mgr, ctx, 0, delay, s, 20, particle_apply_damage);
             effect_target_get_pos(i, &ctx->trans.v.x, 5);

@@ -21,10 +21,10 @@ void func_01B01120(void)
     ParticleScene9649 *scene = D_01B0B1F8;
 
     effect_target_get_pos(-1, v0, 0);
-    func_01B05458(v1);
+    effect_get_map_center(v1);
     vec3_dir_to_pitch_yaw(v3, v0, v1);
     v3[0] = 0.0f;
-    func_01B05308(-1, scene->transform);
+    effect_target_set_org_mtx(-1, scene->transform);
     copy_vec(scene->facing, v3);
     effect_target_make_scale_rot_mtx(-1, scene->transform, v3);
 

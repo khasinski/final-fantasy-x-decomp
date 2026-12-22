@@ -4,7 +4,7 @@
 extern ParticleScene9351 *D_01B0E828;
 
 extern void effect_apply_damage(void *, int);
-extern void func_01B07468(int, int);
+extern void effect_target_set_org_mtx(int, int);
 extern void func_01B07318(int, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
@@ -14,8 +14,8 @@ void func_01B05658(ParticleModel *model)
     ParticleTarget *target = &D_01B0E828->targets[index];
 
     effect_apply_damage(effect_target_get_chr_id(index), 2);
-    func_01B07468(index, 0);
-    func_01B07588(index, 6);
+    effect_target_set_org_mtx(index, 0);
+    effect_target_set_damage_motion(index, 6);
     func_01B07318(index, 1);
     effect_se_3d_play(D_01BE9C10, 3, target->position, 0x100);
     target->finished = 1;

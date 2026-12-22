@@ -11,7 +11,7 @@ typedef struct Work09393_09393_12d8 {
 extern Work09393_09393_12d8 *D_01B07C10;
 
 void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
-void func_01B03030(int a0, int a1);
+void effect_target_set_damage_motion(int a0, int a1);
 
 void func_01B012D8(u8 *a0)
 {
@@ -24,5 +24,5 @@ void func_01B012D8(u8 *a0)
 
 void func_01B01338(u8 *a0)
 {
-    func_01B03030(*(int *)(a0 + 0x120), 0xE);
+    effect_target_set_damage_motion(*(int *)(a0 + 0x120), 0xE);
 }

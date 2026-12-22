@@ -32,7 +32,7 @@ void func_01B05968(void)
 
     for (i = 1; i < g_cnt_ee8[1]; i++, it++) {
         int mode;
-        g_fn_9798(i, 0);
+        effect_target_set_motion_speed(i, 0);
         mode = st->mode;
         it->mode = mode;
         if (mode == 1) {
@@ -76,10 +76,10 @@ void func_01B05968(void)
             it->alpha = 0x80;
             it->speed = r;
             it->deceleration = r * 0.02f;
-            g_fn_9ad8(i, 0);
-            g_fn_9948(i);
+            effect_target_set_visible_appear(i, 0);
+            effect_target_draw_flags_save(i);
         } else {
-            g_fn_9a38(i, 1);
+            effect_target_set_visible(i, 1);
         }
         it->delay = 0x37;
     }

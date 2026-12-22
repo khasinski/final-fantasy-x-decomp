@@ -10,7 +10,7 @@ extern P8PppMgr D_01B0C700;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
-void fn_01b067d0(s32, void *);
+void effect_target_set_org_mtx(s32, void *);
 void fn_01b06650(s32, s32);
 void fn_01b0b530(ColorTrack *, s32);
 void fn_01b0c258(Burst *, s32);
@@ -59,7 +59,7 @@ void ovl_09206_49a8(void) {
         copy_vec(s3->poses[1].position.f, s3->restorePosition.f);
     }
 
-    fn_01b067d0(2, s3->transforms[3].r);
+    effect_target_set_org_mtx(2, s3->transforms[3].r);
     copy_vec(s3->poses[3].rotation.f, s3->poses[1].rotation.f);
     copy_vec(s3->poses[3].position.f, s3->poses[1].position.f);
     effect_target_make_scale_rot_mtx(2, s3->transforms[3].r, s3->poses[3].rotation.f);

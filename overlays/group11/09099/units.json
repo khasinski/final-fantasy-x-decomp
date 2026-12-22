@@ -72,7 +72,7 @@
       "effect_task_enqueue": "0x01B03D38",
       "effect_apply_damage": "0x01B02910",
       "effect_task_free": "0x01B03BF0",
-      "ovl_2790": "0x01B02790",
+      "effect_target_set_transparent": "0x01B02790",
       "ovl_4ab0": "0x01B04AB0",
       "angle_table_sample_smooth": "0x01B04FD8",
       "effect_target_get_chr_id": "0x01B01360",

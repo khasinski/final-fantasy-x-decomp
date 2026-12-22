@@ -81,13 +81,13 @@ void func_01B01AF8(void *);
 void func_01B01B90(void);
 float effect_target_get_yaw(s32);
 void effect_target_get_pos(s32, void *, s32);
-void func_01B046F0(s32);
-void func_01B04860(s32, s32);
-void func_01B04900(s32, s32);
+void effect_target_bindeff_on(s32);
+void effect_target_set_visible(s32, s32);
+void effect_target_set_visible_appear(s32, s32);
 void func_01B04C00(s32, s32);
 void func_01B04C30(s32, s32);
-void func_01B04D78(s32, s32, float);
-void func_01B04E08(s32, void *);
+void effect_target_set_transparent(s32, s32, float);
+void effect_target_set_org_mtx(s32, void *);
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_set_map_color_mod(s32);
@@ -189,16 +189,16 @@ void func_01B01888(void)
     rot[3] = 0.0f;
     copy_q2(&w->qA80, rot);
     copy_q(&w->qA90, pos);
-    func_01B04E08(0, w->f980);
+    effect_target_set_org_mtx(0, w->f980);
     effect_target_make_scale_rot_mtx(0, w->f980, rot);
     copy_q(&w->q9B0, &w->qA90);
     copy_q(&w->qAA0, rot);
     copy_q(&w->qAB0, pos);
-    func_01B04E08(-1, w->f9C0);
+    effect_target_set_org_mtx(-1, w->f9C0);
     effect_target_make_scale_rot_mtx(-1, w->f9C0, rot);
     copy_q(&w->q9F0, &w->qAB0);
-    func_01B04900(-1, 1);
-    func_01B04860(-1, 0);
+    effect_target_set_visible_appear(-1, 1);
+    effect_target_set_visible(-1, 0);
     w->f31C8 = rot[1];
     {
         s32 *ec0 = &w->vEC0.s.w0;
@@ -232,12 +232,12 @@ void func_01B01A58(void)
 {
     func_01B04C30(-1, 0);
     func_01B04C00(-1, -1);
-    func_01B04D78(-1, 1, 1.0f);
+    effect_target_set_transparent(-1, 1, 1.0f);
     func_01B08030();
     op_et_tex_load_triger(1);
     MsPauseChrEffectAll(1);
     func_0029A890();
-    func_01B046F0(-1);
+    effect_target_bindeff_on(-1);
     effect_set_map_render(1);
 }
 

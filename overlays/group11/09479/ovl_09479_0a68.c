@@ -46,8 +46,8 @@ extern float effect_target_get_yaw(int);
 extern void effect_target_set_yaw(int, float);
 extern void effect_target_get_pos(int, Vec4 *, int);
 extern void effect_target_set_pos(int, float *);
-extern void func_01B01F98(int, int);
-extern void func_01B024B0(int, int, float);
+extern void effect_target_set_visible(int, int);
+extern void effect_target_set_transparent(int, int, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -108,7 +108,7 @@ void ovl_09479_0be0(P8Task *a0)
 {
     if (D_01B05018 > 0) {
         if (--D_01B05018 <= 0) {
-            func_01B01F98(-1, 0);
+            effect_target_set_visible(-1, 0);
         }
     }
     effect_motion_seq_update(&D_01B04F88);
@@ -177,7 +177,7 @@ void ovl_09479_0e10(P8Task *a0)
         return;
     }
     if (D_01B05014 == 10) {
-        func_01B024B0(0, 10, 0.0f);
+        effect_target_set_transparent(0, 10, 0.0f);
     }
     t = D_01B05010 + 0.1f;
     D_01B05010 = t;

@@ -25,7 +25,7 @@ extern void func_01B01038(P8PObj *);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 extern float effect_target_get_width(s32);
-extern void func_01B025B0(s32, s32, float, float, float);
+extern void effect_target_set_shade_color(s32, s32, float, float, float);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -92,7 +92,7 @@ s32 func_01B00980(void) {
     effect_motion_seq_init(-1, &D_01B06450.motion, D_01B00508);
     D_01B06450.flags = P8_PATH_RUN_SEQUENCE_DURING_DELAY;
     D_01B06450.delay = 9;
-    func_01B025B0(-1, n, 2.0f, 0.3f, 0.3f);
+    effect_target_set_shade_color(-1, n, 2.0f, 0.3f, 0.3f);
 
     {
         ColorTrack *s6510 = &D_01B06510;

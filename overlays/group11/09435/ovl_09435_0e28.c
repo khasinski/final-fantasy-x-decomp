@@ -35,9 +35,9 @@ extern int D_01B004E8[];
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_model_id(int);
-extern void func_01B03F98(void *);
+extern void effect_get_map_center(void *);
 extern float func_01B06410(void *, void *);
-extern void func_01B01038(int);
+extern void effect_targets_apply_int(int);
 
 void func_01B00E28(void)
 {
@@ -104,12 +104,12 @@ void func_01B00E28(void)
     }
 
     s0->f950 = radius;
-    func_01B03F98(tmp);
+    effect_get_map_center(tmp);
     if (func_01B06410(tmp, s1->f260) > s0->f950) {
         s0->f978 = 0;
     }
     s0->f97C = 0;
-    func_01B01038(-1);
+    effect_targets_apply_int(-1);
     s1->fD34 = -1;
     s1->fD38 = 0;
     D_01B09228.f14 = 1;
