@@ -7,17 +7,17 @@ typedef struct {
     u8 pad08[0x0D];
     u8 f15;
     u8 pad16[0xAE];
-    int fC4;
+    void *fC4;
 } Obj9B0;
 
 extern Obj9B0 D_01B009B0;
 
-extern int func_01B036E0(int);
+extern void *func_01B036E0(int);
 
 int func_01B014C0(void)
 {
     Obj9B0 *o = &D_01B009B0;
-    int h;
+    void *h;
     int r;
 
     h = func_01B036E0(0x3013);
