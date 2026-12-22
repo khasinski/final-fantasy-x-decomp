@@ -580,7 +580,7 @@ again:
         }
         release9 = &w->effects[1];
         func_01B15B38(&release9);
-        sceVu0CopyMatrix(w->matrix, func_00107378(w->actor.actor, 0));
+        sceVu0CopyMatrix(w->matrix, Ch_GetRootGlobalMatrix(w->actor.actor, 0));
         sceVu0ScaleVector(w->matrix[0], w->matrix[0], 62500.0f);
         sceVu0ScaleVector(w->matrix[1], w->matrix[1], 62500.0f);
         sceVu0ScaleVector(w->matrix[2], w->matrix[2], 62500.0f);

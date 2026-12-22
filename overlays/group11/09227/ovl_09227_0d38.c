@@ -26,7 +26,6 @@ void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int MsEffectSetMotion(int h, int v);
 int op_oef2_se_on(void *h, int a, int b);
-void *func_00107378(void *chr, void *dst);
 void Ch_SetOrgMatrix(struct Chr *chr, float *m);
 signed char Ch_SetShadowMode(void *chr, int v);
 void pppGetRotMatrixZ(void *m, int angle);

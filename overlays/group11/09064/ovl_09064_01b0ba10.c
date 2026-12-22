@@ -80,7 +80,7 @@ s32 ovl_09064_01b0ba10(void)
         MsGetChrCenterPos(*D_01B00464, D_01B0A780);
         D_01B0A7A0 = Ch_GetThicknessBtlCam(D_01B00470[0]);
         D_01B0A7A4 = Ch_GetFixHeight(D_01B00470[0]);
-        func_00107378(D_01B00470[0], mtx);
+        Ch_GetRootGlobalMatrix(D_01B00470[0], mtx);
         sceVu0CopyVector(D_01B0A790, &mtx[8]);
         sceVu0Normalize(D_01B0A790, D_01B0A790);
         sceVu0ScaleVectorXYZ(D_01B0A790, D_01B0A790, -1.0f);

@@ -73,7 +73,7 @@ int func_01B02030(int a0)
     p = MsGetTargetList(D_01B007F0, &sp40);
     D_01B00A48 = *p;
     D_01B00A4C = func_001B4E58(D_01B00A48);
-    func_00107378(D_01B00A4C, mat);
+    Ch_GetRootGlobalMatrix(D_01B00A4C, mat);
     sceVu0CopyVector(D_01B00A60, mat[2]);
     sceVu0Normalize(D_01B00A60, D_01B00A60);
     sceVu0ScaleVectorXYZ(D_01B00A60, D_01B00A60, -1.0f);

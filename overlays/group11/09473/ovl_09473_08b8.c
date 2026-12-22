@@ -7,7 +7,8 @@ extern void *D_01B00760;
 
 extern int abs(int);
 extern void func_00108910(void *, int, float *);
-extern void *func_00107378(void *, float (*)[4]);
+struct Chr;
+extern void *Ch_GetRootGlobalMatrix(struct Chr *, void *);
 extern void sceVu0CopyVector(float *, float *);
 
 int ovl_09473_08b8(Slot80 *a0) {
@@ -21,7 +22,7 @@ int ovl_09473_08b8(Slot80 *a0) {
         _pppStartPart(a0, 0x1000, cfg->parts[3], 1);
     }
     func_00108910(D_01B00760, 16, &a0->pose.position.x);
-    func_00107378(D_01B00760, mat);
+    Ch_GetRootGlobalMatrix(D_01B00760, mat);
     sceVu0CopyVector(vec, mat[3]);
 
     if ((double)abs((int)(a0->pose.position.y - vec[1])) < 8.996623) {

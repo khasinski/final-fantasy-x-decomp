@@ -25,7 +25,7 @@ int func_01B00FE0(Slot80 *arg)
     sceVu0FVECTOR v0;
     sceVu0FVECTOR v1;
 
-    func_00107378(D_01B008A8, m0);
+    Ch_GetRootGlobalMatrix(D_01B008A8, m0);
     func_01B01760(m1, 1000.0f);
     sceVu0MulMatrix(m0, m0, m1);
     func_01B02A18(m0, 50.0f);

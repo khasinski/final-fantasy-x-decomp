@@ -32,7 +32,8 @@ void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int MsEffectSetMotion(int h, int v);
 int op_oef2_se_on(void *h, int a, int b);
-void *func_00107378(void *chr, void *dst);
+struct Chr;
+void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *dst);
 signed char Ch_SetShadowMode(void *chr, int v);
 void pppGetRotMatrixZ(void *m, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
@@ -57,7 +58,7 @@ int func_01B006D8(int eff_id)
     D_01D01510 = MsGetChrHeight(D_01D01408) * 0.5;
     D_01D0141C = -1;
     D_01D01422 = D_01D01420 = 0;
-    func_00107378(D_01D01410, D_01D014D0);
+    Ch_GetRootGlobalMatrix(D_01D01410, D_01D014D0);
     *(u_long128 *)&D_01D014D0[12] = 0;
     D_01D014D0[15] = 1.0f;
     sceVu0ScaleVector(&D_01D014D0[0], &D_01D014D0[0], 100.0f);

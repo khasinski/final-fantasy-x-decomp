@@ -19,7 +19,7 @@ void func_01B01308(int a0, void *a1)
     struct Chr *s2 = func_01B00C08(a0);
 
     if (a1 != 0) {
-        func_00107378(s2, a1);
+        Ch_GetRootGlobalMatrix(s2, a1);
     } else if (D_01B0062C == 0) {
         int s0 = func_01B00BE0(a0);
         MsGetChrPos(s0, buf);

@@ -29,7 +29,7 @@ int func_01B00DB0(Slot80 *arg)
     arg->pose.scale[1] = D_01B00724;
     arg->pose.scale[2] = D_01B00724;
     arg->pose.scale[3] = 1.0f;
-    func_00107378(D_01B008B0, m0);
+    Ch_GetRootGlobalMatrix(D_01B008B0, m0);
     func_01B01760(m1, 1000.0f);
     sceVu0MulMatrix(m0, m0, m1);
     sceVu0CopyVector(m0[3], D_01B008C0);

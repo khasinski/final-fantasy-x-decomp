@@ -5,7 +5,7 @@ void SHARED_FN(float (*dst)[4], struct Chr *a1)
     float v[4];
     float d;
 
-    func_00107378(a1, mat);
+    Ch_GetRootGlobalMatrix(a1, mat);
     func_01B04BB8(mat);
     d = Ch_GetThicknessBtl(a1);
     sceVu0ScaleVectorXYZ(v, mat[2], -(d + D_01B0074C));

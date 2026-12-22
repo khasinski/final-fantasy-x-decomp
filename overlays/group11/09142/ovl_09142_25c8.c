@@ -76,7 +76,7 @@ int func_01B025C8(int id)
     targets = MsGetTargetList(D_01B0085C, &info.count);
     D_01B00B34 = *targets;
     D_01B00B30 = MsGetChrHandle(D_01B00B34);
-    func_00107378(D_01B00B30, transform);
+    Ch_GetRootGlobalMatrix(D_01B00B30, transform);
     sceVu0CopyVector(D_01B00B50, transform[2]);
     sceVu0Normalize(D_01B00B50, D_01B00B50);
     sceVu0ScaleVectorXYZ(D_01B00B50, D_01B00B50, -1.0f);

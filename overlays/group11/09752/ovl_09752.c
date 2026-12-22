@@ -142,7 +142,8 @@ int func_002944B0(void *res, int a, int b, int c);
 void *func_002B49A0(void *res, int a, int b);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
-void *func_00107378(void *h, void *m);
+struct Chr;
+void *Ch_GetRootGlobalMatrix(struct Chr *h, void *m);
 void sceVu0CopyVector(void *dst, void *src);
 void sceVu0CopyMatrix(void *src, void *dst);
 void sceVu0UnitMatrix(void *m);
@@ -251,7 +252,7 @@ void func_01B00970(P52Ent *e, int chr)
     e->chr = chr;
     if (chr != 255) {
         e->hnd = func_001B4E58(e->chr);
-        func_00107378(e->hnd, e->m20);
+        Ch_GetRootGlobalMatrix(e->hnd, e->m20);
         v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
         e->a16 = v;
         e->a14 = v;

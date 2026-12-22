@@ -11,7 +11,7 @@ void SHARED_FN(float *s3, void *s4) {
     s32 r[2];
     float f20;
 
-    func_00107378(s4, m);
+    Ch_GetRootGlobalMatrix(s4, m);
     sceVu0CopyVector(v40, &m[12]);
     r[0] = SHARED_S1(SHARED_S2);
     r[1] = SHARED_S1(SHARED_S3);

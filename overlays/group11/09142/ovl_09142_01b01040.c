@@ -80,7 +80,7 @@ void func_01B01280(float *a0, void *a1)
     float r;
     int dy;
 
-    func_00107378(a1, mat);
+    Ch_GetRootGlobalMatrix(a1, mat);
     sceVu0CopyVector(v40, mat[3]);
     sceVu0CopyVector(v50, mat[2]);
     sceVu0Normalize(v50, v50);
@@ -111,7 +111,7 @@ void func_01B013F8(float *a0, void *a1)
     float r;
     int dy;
 
-    func_00107378(a1, mat);
+    Ch_GetRootGlobalMatrix(a1, mat);
     sceVu0CopyVector(v40, mat[3]);
     MsGetChrPos(D_01B00B34, v80);
     MsGetChrPos(D_01B00AB8, v90);

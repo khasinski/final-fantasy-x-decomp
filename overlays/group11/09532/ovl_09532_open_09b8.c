@@ -63,7 +63,7 @@ int func_01B00BF8(void)
     AnimatedParticle *item;
 
     for (i = 0; i < 5; i++) {
-        func_00107378(D_01B004F0[i], m);
+        Ch_GetRootGlobalMatrix(D_01B004F0[i], m);
         for (j = 0; j < 10; j++) {
             func_01B009B8(&D_01B00940, D_01B008F0, m[3]);
         }
@@ -117,7 +117,7 @@ int func_01B00E90(Slot80 *p)
     float m0[4][4];
     float m1[4][4];
 
-    func_00107378(D_01B004F0[p - D_01B00560], m0);
+    Ch_GetRootGlobalMatrix(D_01B004F0[p - D_01B00560], m0);
     sceVu0UnitMatrix(m1);
     m1[0][0] = m1[1][1] = m1[2][2] = 100.0f;
     sceVu0MulMatrix(m0, m0, m1);
