@@ -64,7 +64,7 @@ extern void func_01B16068(void *);
 
 void func_01B0AA28(ControllerTask *a0)
 {
-    register int r2_2_1 __asm__("$2"); /* DEBT(REG): keeps temp/scalar loads in v0 across case 410/400/700 */
+    register union { int i; u8 *p; } r2_2_1 __asm__("$2"); /* DEBT(TYPE): unpinned u8* in case 700 changes regalloc on pinned $2 */
     register float r2_f0_1 __asm__("$f0"); /* DEBT(REG): keeps float store temps in $f0 across case 410/700 */
     register u8 *r2_3_1 __asm__("$3"); /* DEBT(REG): keeps pointer temps in v1 across case 410/700 */
     register u8 *r2_6_1 __asm__("$6"); /* DEBT(REG): keeps address temps in a2 across case 410/700 */
@@ -124,11 +124,11 @@ void func_01B0AA28(ControllerTask *a0)
                 __asm__ volatile("" : "+r"(c_r2), "+r"(m)); /* DEBT(ORDER): keeps lui s2,0x1b0 and addiu s0,sp,112 ordered before +0xD20 */
                 c_r2 = c_r2 + 0xD20;
                 __asm__(""); /* DEBT(ORDER): keeps addiu s2,3360 before lw v0,2312(v1) */
-                r2_2_1 = *(int *)(v1 + 0x908);
+                r2_2_1.i = *(int *)(v1 + 0x908);
                 arg0 = m;
                 m->p[1] = c_r2;
                 frame.u.m0.p[0] = actor;
-                frame.u.m0.w[2] = r2_2_1;
+                frame.u.m0.w[2] = r2_2_1.i;
                 frame.u.m0.b[12] = 0;
                 func_01B10DF0(arg0);
             }
@@ -219,12 +219,12 @@ void func_01B0AA28(ControllerTask *a0)
                 {
                     u8 *ta0;
                     r2_4_1 = D_01B05450_b;
-                    r2_2_1 = D_01B00908;
+                    r2_2_1.i = D_01B00908;
                     c_r1 = D_01B00D00;
                     frame.u.m0.p[0] = r2_4_1;
                     m->p[1] = c_r1;
                     ta0 = (u8 *)m;
-                    frame.u.m0.w[2] = r2_2_1;
+                    frame.u.m0.w[2] = r2_2_1.i;
                     frame.u.m0.w[3] = 0;
                     frame.u.m0.b[16] = 0;
                     func_01B0D438(ta0);
@@ -438,9 +438,9 @@ void func_01B0AA28(ControllerTask *a0)
         CallMsg *m;
         int id;
         {
-            r2_2_1 = -0x3000;
+            r2_2_1.i = -0x3000;
             r2_4_1 = &D_01B077A0;
-            ((EgoIVec *)r2_4_1)->v.x = r2_2_1;
+            ((EgoIVec *)r2_4_1)->v.x = r2_2_1.i;
             ((EgoIVec *)r2_4_1)->v.y = 0x1000;
             ((EgoIVec *)r2_4_1)->v.z = 0;
         }
@@ -546,9 +546,9 @@ void func_01B0AA28(ControllerTask *a0)
 
             {
                 float fv = frame.vec[1];
-                r2_2_1 = (int)D_01B08100;
+                r2_2_1.p = D_01B08100;
                 second->translation[1] = fv - 20.0f;
-                sceVu0InversMatrix(frame.mtx, (u8 *)r2_2_1 - 0xB0);
+                sceVu0InversMatrix(frame.mtx, r2_2_1.p - 0xB0);
             }
             {
                 void *arg2 = translation;
