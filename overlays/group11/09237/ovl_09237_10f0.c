@@ -37,7 +37,7 @@ void func_01B01210(W3Task *t)
     t->flags |= 4;
 }
 
-int func_01B01250(int eff_id)
+int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B01440, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00478, (struct HeapMgr *)D_01B00480);
     rcefMainCreateTask(&D_00313CB0, func_01B004B8);

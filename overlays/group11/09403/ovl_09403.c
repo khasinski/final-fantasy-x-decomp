@@ -248,32 +248,32 @@ void func_01B00D50(W3Task *t)
     rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
-int func_01B00DF8(int eff_id)
+int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B00F40, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B004F0, (struct HeapMgr *)D_01B004F8);
     rcefMainCreateTask(&D_00313CB0, func_01B00530);
     return 0;
 }
 
-int func_01B00E68(void)
+int rcef_ovl_fini(void)
 {
     rcefMainFini(&D_00313CB0);
     return 0;
 }
 
-int func_01B00E90(void)
+int rcef_ovl_set_env(void)
 {
     rcefMainSetEnv(&D_00313CB0);
     return 0;
 }
 
-int func_01B00EB8(void)
+int rcef_ovl_set_env2(void)
 {
     rcefMainSetEnv2(&D_00313CB0);
     return 0;
 }
 
-int func_01B00EE0(void)
+int rcef_ovl_run_after(void)
 {
     rcefMainProcRunAfter(&D_00313CB0);
     return 0;
