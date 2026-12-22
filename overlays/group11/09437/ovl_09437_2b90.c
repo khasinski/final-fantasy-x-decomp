@@ -6,13 +6,13 @@
 
 extern int func_00110718(s32, s32);
 extern void func_01B02A60(void);
-extern s32 func_01B03910(s32);
+extern void *func_01B03910(s32);
 extern void func_01B063E8(void *, void *, s32, s32, s32, s32, float);
 
 void func_01B02B90(void)
 {
     u8 *s0 = D_01B0A5F0;
-    s32 s1;
+    void *s1;
 
     copy_vec(s0 + 0x1BA0, s0 + 0x1C10);
     *(float *)(s0 + 0x1BA4) -= 40.0f;
