@@ -50,12 +50,11 @@ extern int func_01B060D0(void *, void *);
 extern float func_01B035A8(int);
 extern void func_01B036D0(int, void *, int);
 extern void func_01B098F8(void *);
-extern int func_01B03518(int);
+struct Chr;
+extern struct Chr *func_01B03518(int);
 extern void func_01B047C0(int, int);
 extern void func_01B04768(int, int);
-struct Chr;
-extern void func_00117A68(int);
-struct Chr;
+extern void func_00117A68(struct Chr *);
 struct T6_PackBuf;
 extern void func_002A3BD8(struct Chr *chr, struct T6_PackBuf *buf);
 
@@ -150,11 +149,11 @@ void func_01B02678(void)
 
 void func_01B026C0(void)
 {
-    int s0 = func_01B03518(-1);
+    struct Chr *s0 = func_01B03518(-1);
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
-    op_mdc_all_make_delhide(D_01B09E04, (struct Chr *)s0, 1, 0);
+    op_mdc_all_make_delhide(D_01B09E04, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
     func_01B047C0(-1, 1);
@@ -162,8 +161,8 @@ void func_01B026C0(void)
 
 void func_01B02748(void)
 {
-    int s0 = func_01B03518(-1);
+    struct Chr *s0 = func_01B03518(-1);
 
     func_00117A68(s0);
-    func_002A3BD8((struct Chr *)s0, (struct T6_PackBuf *)D_01B09E08);
+    func_002A3BD8(s0, (struct T6_PackBuf *)D_01B09E08);
 }
