@@ -40,37 +40,37 @@ extern void effect_sound_stream_cue(int, int, int);
 extern void effect_sound_cue_poll(void);
 extern void effect_target_set_shadow(int, int);
 
-void *ovl_09427_6308(void *ctx, Cmd2_09427_6308 *cmd)
+void *effect_script_op_target_en_effect(void *ctx, Cmd2_09427_6308 *cmd)
 {
     effect_target_set_draw_en_effect(cmd->a, cmd->b);
     return cmd + 1;
 }
 
-void *ovl_09427_6338(void *ctx, Cmd3H *cmd)
+void *effect_script_op_se_on(void *ctx, Cmd3H *cmd)
 {
     effect_se_play(cmd->b, cmd->a, cmd->c, cmd->d);
     return cmd + 1;
 }
 
-void *ovl_09427_6370(void *ctx, Cmd3_09427_6308 *cmd)
+void *effect_script_op_se_stream_cue(void *ctx, Cmd3_09427_6308 *cmd)
 {
     effect_sound_stream_cue(cmd->b, cmd->a, cmd->c);
     return cmd + 1;
 }
 
-void *ovl_09427_63a8(void *ctx, Cmd1 *cmd)
+void *effect_script_op_se_poll(void *ctx, Cmd1 *cmd)
 {
     effect_sound_cue_poll();
     return cmd + 1;
 }
 
-void *ovl_09427_63d0(void *ctx, Cmd1U *cmd)
+void *effect_script_op_screen_blur(void *ctx, Cmd1U *cmd)
 {
     Sg_Blur(cmd->a);
     return cmd + 1;
 }
 
-void *ovl_09427_6400(void *ctx, Cmd2_09427_6308 *cmd)
+void *effect_script_op_target_shadow(void *ctx, Cmd2_09427_6308 *cmd)
 {
     effect_target_set_shadow(cmd->a, cmd->b);
     return cmd + 1;

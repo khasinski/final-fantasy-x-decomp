@@ -24,19 +24,19 @@ extern void effect_camera_track_set_orbit(void *, int, int, int, int);
 extern void effect_camera_roll_set_table(void *, int, int, int);
 extern void effect_camera_depth_set_table(void *, int, int, int);
 
-void *ovl_09427_6198(void *ctx, Cmd5 *cmd)
+void *effect_script_op_camera_track_orbit(void *ctx, Cmd5 *cmd)
 {
     effect_camera_track_set_orbit(effect_camera_get_slot(cmd->id), cmd->a, cmd->b, cmd->c, cmd->d);
     return cmd + 1;
 }
 
-void *ovl_09427_61e0(void *ctx, Cmd4 *cmd)
+void *effect_script_op_camera_roll_table(void *ctx, Cmd4 *cmd)
 {
     effect_camera_roll_set_table(effect_camera_get_slot(cmd->id), cmd->a, cmd->b, cmd->c);
     return cmd + 1;
 }
 
-void *ovl_09427_6220(void *ctx, Cmd4 *cmd)
+void *effect_script_op_camera_depth_table(void *ctx, Cmd4 *cmd)
 {
     effect_camera_depth_set_table(effect_camera_get_slot(cmd->id), cmd->a, cmd->b, cmd->c);
     return cmd + 1;
