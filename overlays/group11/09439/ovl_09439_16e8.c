@@ -27,7 +27,7 @@ int func_01B04B20(void *a0, void *a1);
 void func_01B02120(int a0, void *a1, int a2);
 float func_01B01FF8(int a0);
 void func_01B00B08(void);
-int func_01B01F68(int a0);
+void *func_01B01F68(int a0);
 void func_01B04A40(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void func_01B041C8(void *a0, void *a1, void *a2);
 void func_01B07A40(ColorTrack *a0, int a1);
@@ -38,7 +38,6 @@ void func_01B03510(u8 *buf);
 int func_01B02A60(int a0);
 int func_01B01ED0(int a0);
 void func_01B07BB0(TargetTrack *a0, int a1);
-struct Chr;
 
 void func_01B01848(void);
 
@@ -217,6 +216,6 @@ void func_01B01D28(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    func_00297CE8((struct Chr *)w->characterKey);
+    func_00297CE8(w->characterKey);
     w->characterKey = -1;
 }
