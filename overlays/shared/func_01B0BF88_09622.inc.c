@@ -24,15 +24,24 @@ void SHARED_FN(EgoFadeModel *s0, EgoPairActor *s3, EgoStdMat *s2, void *s4, s32 
     }
 
     {
-        void **p = args;
-        p[0] = s1;
-        p[1] = s4;
-        p[2] = (void *)size;
-        p[3] = (void *)0xF0000;
-        p[4] = (void *)0xBB800;
-        p[5] = (void *)2;
-        p[6] = g_SgPacketPtr;
-        p[7] = (void *)1;
+        struct {
+            void *p0;
+            void *p1;
+            s32 size;
+            s32 w3;
+            s32 w4;
+            s32 w5;
+            void *p6;
+            s32 w7;
+        } *p = (void *)args;
+        p->p0 = s1;
+        p->p1 = s4;
+        p->size = size;
+        p->w3 = 0xF0000;
+        p->w4 = 0xBB800;
+        p->w5 = 2;
+        p->p6 = g_SgPacketPtr;
+        p->w7 = 1;
         SHARED_S5(p);
     }
 
