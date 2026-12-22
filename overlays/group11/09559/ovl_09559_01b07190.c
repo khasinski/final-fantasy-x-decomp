@@ -46,7 +46,7 @@ extern Env7190 *D_006A3924;
 extern float D_01B0D210[3];
 extern s32 D_00303550;
 struct OpMdDrawReq;
-extern int op1_md_draw(int a, struct OpMdDrawReq *req);
+extern int op1_md_draw(void *a, struct OpMdDrawReq *req);
 
 void ovl_09559_01b07190(void)
 {
@@ -82,5 +82,5 @@ void ovl_09559_01b07190(void)
     param.f2C = 0;
     param.f28 = 0;
     param.f24 = 0;
-    op1_md_draw((int)mdl, (struct OpMdDrawReq *)&param);
+    op1_md_draw(mdl, (struct OpMdDrawReq *)&param);
 }
