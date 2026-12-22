@@ -34,7 +34,7 @@ extern u8 D_01B00040[];
 extern P9Word D_01B005B8[];
 extern P9Word D_01B00738[];
 extern void *D_01B00AA4;
-extern void *D_01B087F0;
+extern int D_01B087F0;
 extern P8PppMgr D_01B087F8;
 extern s32 D_01B08838;
 extern u8 *D_01B0883C;
@@ -130,7 +130,7 @@ void ovl_09640_0fa0(P8Task *task)
     Work09640_09640_0db0 *s0 = D_01B08940;
 
     if (func_01B041C8(&D_01B087F8, D_01B0883C) == 1 && s0->w74C == 1) {
-        MsEffectTerminate((int)D_01B087F0);
+        MsEffectTerminate(D_01B087F0);
     }
 }
 
