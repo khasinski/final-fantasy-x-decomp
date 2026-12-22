@@ -6,7 +6,7 @@ SceneCamera *func_01B02810(int);
 void pppGetRotMatrixY(void *, int);
 void sceVu0InversMatrix(void *, void *);
 
-void func_01B06408(u_long128 *a0, int a1) {
+void scene_camera_set_yaw_pos(u_long128 *a0, int a1) {
     SceneCamera *c = func_01B02810(0);
     c->useMatrix = 1;
     pppGetRotMatrixY(c->transform, -a1 - 0x4000);

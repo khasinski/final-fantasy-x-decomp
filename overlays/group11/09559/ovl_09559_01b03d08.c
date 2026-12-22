@@ -4,7 +4,7 @@
 float curve_blend_5pt(float, float, float, float, float, float);
 float float_table_sample_smooth(float, float *, int, int);
 
-void func_01B03D08(CameraTrack *a0, float *a1) {
+void effect_camera_track_step_table_eased(CameraTrack *a0, float *a1) {
     CameraPoint *p = a0->points;
     if (--a0->remaining != 0) {
         float *q;

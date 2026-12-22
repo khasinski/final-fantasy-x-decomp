@@ -33,9 +33,9 @@ void func_01B02528(int);
 SceneCamera *func_01B025B8(int);
 void op_num(const char *, ...);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
-void func_01B026D0(SceneCamera *, int, Vec3 *, int, int);
-void func_01B029A8(SceneCamera *, float *, int, int);
-void func_01B02A28(SceneCamera *, float *, int, int);
+void effect_camera_track_set_table(SceneCamera *, int, Vec3 *, int, int);
+void effect_camera_roll_set_table(SceneCamera *, float *, int, int);
+void effect_camera_depth_set_table(SceneCamera *, float *, int, int);
 double fptodp(float);
 void effect_get_map_center(float *);
 void Cam_GetPos(int, int, float *, float *, float *);
@@ -195,10 +195,10 @@ void func_01B02B28(void)
         }
     } else if (!btn_b && (pad1_t & 0x1)) {
         if (D_01B0C0E0 >= 0) {
-            func_01B026D0(c, 0, D_01B0B8E0, D_01B0C0E0 + 1, 32);
-            func_01B026D0(c, 1, D_01B0BBE0, D_01B0C0E0 + 1, 32);
-            func_01B029A8(c, D_01B0BEE0, D_01B0C0E0 + 1, 32);
-            func_01B02A28(c, D_01B0BFE0, D_01B0C0E0 + 1, 32);
+            effect_camera_track_set_table(c, 0, D_01B0B8E0, D_01B0C0E0 + 1, 32);
+            effect_camera_track_set_table(c, 1, D_01B0BBE0, D_01B0C0E0 + 1, 32);
+            effect_camera_roll_set_table(c, D_01B0BEE0, D_01B0C0E0 + 1, 32);
+            effect_camera_depth_set_table(c, D_01B0BFE0, D_01B0C0E0 + 1, 32);
         }
     }
     sceVu0SubVector(delta, c->ref, c->eye);

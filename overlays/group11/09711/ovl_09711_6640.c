@@ -92,7 +92,7 @@ int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
 void func_01B05010(BattleActorSlot *);
 int func_01B04FD8(BattleActorSlot *, int, int);
 void func_01B04358(void);
-void func_01B02220(int);
+void effect_camera_init_prio8(int);
 void func_01B02528(int);
 void func_01B05EB0(void);
 void func_01B05270(void);
@@ -197,7 +197,7 @@ int func_01B06640(int eff_id)
 
     D_01B0CAD4 = 0;
     D_01B0CB88 = 0;
-    func_01B02220(0);
+    effect_camera_init_prio8(0);
     func_01B02528(0);
     func_01B05EB0();
     func_01B05270();

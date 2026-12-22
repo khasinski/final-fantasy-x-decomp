@@ -8,7 +8,7 @@ extern u8 D_01CAC030[];
 
 extern void func_01B04460(void *);
 extern void func_01B00CB8(void *);
-extern void func_01B01A08(int);
+extern void effect_camera_init_prio8(int);
 extern void func_01B01D10(int);
 
 int func_01B04878(int a0) {
@@ -20,7 +20,7 @@ int func_01B04878(int a0) {
     func_01B00CB8(D_01CAC030);
     D_01B06FC0 = D_01BE4940;
     op_oef2_set2(D_01BE4940);
-    func_01B01A08(0);
+    effect_camera_init_prio8(0);
     func_01B01D10(0);
     MsEffectCameraEnd(0);
     D_01B07CD4 = 0;

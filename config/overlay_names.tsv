@@ -1202,3 +1202,33 @@ overlays/group11/09142/ovl_09142_01b04480.c	func_01B04480	effect_sys_motion_seq_
 overlays/group11/09142/ovl_09142_01b04480.c	func_01B044D0	effect_sys_motion_seq_update	Advances Ch_SetSysMotion entries when Ch_MotionGetFrame>>8 reaches trigger/total frame and invokes per-entry callback
 overlays/group11/09285/ovl_09285_0928.c	ovl_09285_0928	thrown_item_arc_scene_init	Initializes thrown battle-item scene: caster/target particles, 3D sound sequences, parabolic arc endpoints, motion sequence, and tasks
 overlays/group11/09285/ovl_09285_0c88.c	ovl_09285_0c88	thrown_item_arc_task	Task animating thrown item along quadratic Bezier arc (peak 30.0f) from src to caster bone dst, freeing particle and task at t>=1
+overlays/group11/09559/ovl_09559_01b01768.c	func_01B01768	effect_debug_error_screen	Debug error display loop rendering op_num diagnostics onto a swapchain until pad release combo
+overlays/group11/09559/ovl_09559_01b01768.c	func_01B01910	effect_debug_pause_step	Debug pause toggle and single-frame step loop polled via controller history
+overlays/group11/09559/ovl_09559_more500_19e0.c	func_01B019E0	effect_sync_h_flush_get	Flushes and reads H-sync counter channel 2 via TkFlushSyncH(2) and TkGetSyncH(2)
+overlays/group11/09559/ovl_09559_01b02478.c	func_01B02478	effect_camera_init_prio8	Initializes 3 SceneCamera slots with MsEffectCameraGet(8, 0, 7) (priority 8 variant of effect_camera_init)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02928	effect_camera_track_set_table	Configures SceneCamera track in mode 3 (point table spline) with step = 1/(frames/count)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B029B0	effect_camera_track_set_table_eased	Configures SceneCamera track in mode 4 (point table with 5-point easing curve)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02A38	effect_camera_track_set_orbit	Configures SceneCamera track in mode 5 (orbit around opposite endpoint)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02AE0	effect_camera_track_set_orbit_eased	Configures SceneCamera track in mode 6 (eased orbit around opposite endpoint)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02B98	effect_camera_roll_set_lerp	Configures SceneCamera rollTrack in mode 1 (shortest-arc linear roll interpolation)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02C00	effect_camera_roll_set_table	Configures SceneCamera rollTrack in mode 2 (table spline)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02C48	effect_camera_depth_set_lerp	Configures SceneCamera depthTrack in mode 1 (linear screen depth ramp)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02C80	effect_camera_depth_set_table	Configures SceneCamera depthTrack in mode 2 (depth value table spline)
+overlays/group11/09559/ovl_09559_01b02928.c	func_01B02CC8	effect_camera_depth_set_table_eased	Configures SceneCamera depthTrack in mode 3 (depth value table with 5-point easing curve)
+overlays/group11/09559/ovl_09559_01b03aa8.c	func_01B03AA8	effect_camera_get_track	Returns eyeTrack (idx==0) or refTrack (idx!=0) of a SceneCamera
+overlays/group11/09559/ovl_09559_01b03aa8.c	func_01B03AB8	effect_camera_track_step_checked	Dispatches CameraTrack modes 0..6 and traps invalid modes via printf and effect_debug_error_screen
+overlays/group11/09559/ovl_09559_01b03d08.c	func_01B03D08	effect_camera_track_step_table_eased	Steps mode-4 CameraTrack by warping phase through curve_blend_5pt and sampling float_table_sample_smooth
+overlays/group11/09559/ovl_09559_01b040c8.c	func_01B040C8	effect_camera_roll_step_checked	Dispatches CameraRoll modes 0..2 and traps invalid modes via printf and effect_debug_error_screen
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B04288	effect_camera_depth_step_checked	Dispatches CameraDepth modes 0..3 (lerp, table, eased table) and traps invalid modes via effect_debug_error_screen
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B04338	effect_camera_depth_step_table	Steps mode-2 CameraDepth by sampling float_table_sample_smooth along linear phase
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B043B8	effect_camera_depth_step_table_eased	Steps mode-3 CameraDepth by warping phase through curve_blend_5pt and sampling float_table_sample_smooth
+overlays/group11/09559/ovl_09559_01b04288.c	func_01B044A0	effect_camera_shake_apply	Accumulates eyeSamples/refSamples random jitter offsets onto SceneCamera eye and ref positions
+overlays/group11/09559/ovl_09559_draw_triangle.c	func_01B03800	effect_camera_draw_debug_marker	When debug flag D_01B000E0 is non-zero, projects and draws a spinning 3D marker triangle at active camera ref position via DMA2
+overlays/group11/09559/ovl_09559_01b06408.c	func_01B06408	scene_camera_set_yaw_pos	Enables useMatrix on camera slot 0, sets Y-rotation (-yaw - 0x4000) and translation a0, and computes inverse matrix
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B064E8	scene_camera_set_eye_table_until	Sets slot-0 camera eye track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06558	scene_camera_set_eye_table_eased_until	Sets slot-0 camera eased eye track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B065D8	scene_camera_set_ref_table_until	Sets slot-0 camera ref track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06648	scene_camera_set_ref_table_eased_until	Sets slot-0 camera eased ref track table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B066C8	scene_camera_set_depth_table_until	Sets slot-0 camera depth table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B06730	scene_camera_set_depth_table_eased_until	Sets slot-0 camera eased depth table using remaining duration (endFrame - cam->frame)
+overlays/group11/09559/ovl_09559_01b064e8.c	func_01B067A8	scene_camera_set_depth_lerp_until	Sets slot-0 camera linear depth ramp using remaining duration (endFrame - cam->frame)

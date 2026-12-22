@@ -108,7 +108,7 @@ int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
 void func_01B05268(ChrInfo_09559 *);
 int func_01B05230(ChrInfo_09559 *, int, int);
 void func_01B045B0(void);
-void func_01B02478(int);
+void effect_camera_init_prio8(int);
 void func_01B02780(int);
 void func_01B06278(void);
 void func_01B05638(void);
@@ -276,7 +276,7 @@ int func_01B06A08(int eff_id)
 
     D_01B0D1B4 = 0;
     D_01B0D268 = 0;
-    func_01B02478(0);
+    effect_camera_init_prio8(0);
     func_01B02780(0);
     func_01B06278();
     func_01B05638();

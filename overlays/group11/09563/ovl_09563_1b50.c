@@ -8,12 +8,12 @@ extern char D_01B05C68[];
 extern int D_01B07014;
 
 int Sg_GetCurExecFrames(void);
-void func_01B03048(CameraTrack *, float *);
-void func_01B03658(CameraRoll *, float *);
-void func_01B03818(CameraDepth *, float *);
-void func_01B03A30(void *);
+void effect_camera_track_step_checked(CameraTrack *, float *);
+void effect_camera_roll_step_checked(CameraRoll *, float *);
+void effect_camera_depth_step_checked(CameraDepth *, float *);
+void effect_camera_shake_apply(void *);
 int func_002EF240(const char *, ...);
-void func_01B00CF8(int, const char *, int);
+void effect_debug_error_screen(int, const char *, int);
 void sceVu0ApplyMatrix(void *, void *, void *);
 void MsCameraSetRect(int, int, void *);
 void MsCameraSetRoll(int, float);
@@ -24,12 +24,12 @@ float vec3_distance(void *, void *);
 void op_num(const char *, ...);
 
 #define SHARED_FN func_01B01B50
-#define SHARED_S1 func_01B03048
-#define SHARED_S2 func_01B03658
-#define SHARED_S3 func_01B03818
-#define SHARED_S4 func_01B03A30
+#define SHARED_S1 effect_camera_track_step_checked
+#define SHARED_S2 effect_camera_roll_step_checked
+#define SHARED_S3 effect_camera_depth_step_checked
+#define SHARED_S4 effect_camera_shake_apply
 #define SHARED_S5 D_01B05C20
-#define SHARED_S6 func_01B00CF8
+#define SHARED_S6 effect_debug_error_screen
 #define SHARED_S7 D_01B05C40
 #define SHARED_S8 D_01B07014
 #define SHARED_S9 effect_get_map_center

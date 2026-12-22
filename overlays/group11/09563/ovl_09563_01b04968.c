@@ -51,7 +51,7 @@ extern void pppGetRotMatrixY(void *, int);
 
 extern void func_01B00A90(void *, int, float, float, float, float, float, float, float, float, float);
 extern void func_01B01B08(void);
-extern void func_01B03B40(void *, int);
+extern void scene_camera_set_yaw_pos(void *, int);
 extern void func_01B04050(void *);
 extern void func_01B04090(void);
 extern void func_01B040A0(void);
@@ -223,7 +223,7 @@ int func_01B04AC0(void) {
             vec[1] = z;
             vec[0] = z;
             D_01B07014 = MsEffectCameraGet(8, 0, 7);
-            func_01B03B40(vec, 0);
+            scene_camera_set_yaw_pos(vec, 0);
             func_01B04050(&D_01B00A30);
             func_01B049C0(&D_01B060A0[0].objs[0], 5, 0, -1, -1,
                           z, z, z,
