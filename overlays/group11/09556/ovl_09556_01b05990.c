@@ -120,6 +120,7 @@ void ovl_09556_01b05990(Arg5990 *arg)
     float vec[4]; /* sp+0x00 */
     union {
         void *m1[6];   /* sp+0x10 */
+        s32 w1[6];     /* sp+0x10 */
         float f1[6];   /* sp+0x10 */
         Msg7D58 m7d58; /* sp+0x10 */
         struct {
@@ -283,7 +284,7 @@ retry:
             }
         }
 
-        u.m1[2] = (void *)(func_01B03B08(o->wD4) == 0);
+        u.w1[2] = (func_01B03B08(o->wD4) == 0);
         u.m1[0] = sub80;
         u.m1[1] = v6c0;
         func_01B07AB8(p1);
