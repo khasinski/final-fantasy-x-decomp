@@ -129,7 +129,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 p[2] = b20;
                 p[3] = d540;
                 u.m30[4] = d410;
-                p[5] = (void *)one;
+                ((struct { void *p[5]; s32 mode; } *)p)->mode = one;
                 u.m30[0] = e50;
                 func_01B0CB50(p);
 
