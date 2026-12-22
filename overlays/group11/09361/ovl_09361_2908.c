@@ -16,7 +16,7 @@ typedef struct {
 typedef struct {
     u8 pad00[0x20];
     u8 obj[0x54];           /* 0x20 */
-    void *p74;              /* 0x74 */
+    int p74;                /* 0x74 */
     u8 pad78[0x28];
 } Ovl9361Item;
 
@@ -65,7 +65,7 @@ typedef struct {
 typedef struct {
     void *a0;
     void *a1;
-    void *a2;
+    int a2;
     u8 a3;
 } Msg4B_09361_2908;
 
@@ -104,7 +104,7 @@ typedef struct {
 
 extern void *D_01B004D8;
 extern void *D_01B004DC;
-extern void *D_01B004E0;
+extern int D_01B004E0;
 extern u8 D_01B00600[];
 extern u8 D_01B00630[];
 extern u8 D_01B00690[];
@@ -165,7 +165,7 @@ static __inline__ void call_3820(void *a0, void *a1, void *a2, void *a3, u8 a4) 
     func_01B03820(&m);
 }
 
-static __inline__ void call_4dd0(void *a0, void *a1, void *a2, u8 a3) {
+static __inline__ void call_4dd0(void *a0, void *a1, int a2, u8 a3) {
     Msg4B_09361_2908 m;
     m.a1 = a1;
     m.a2 = a2;
@@ -540,7 +540,7 @@ top:
                             call_99b0(&o17b0[i], D_01B008B8, D_01B00690, &p1150[i], &f00[i], &p11e0[i]);
                             o17b0[i].order = 1;
                             call_bb10(p1da0[i], D_01B008D8, &o17b0[i], D_01B0DEDC, D_01B0DEB0, 0);
-                            func_001C5E90((int)D_01B004E0, (int)b00->items[i].p74, 0);
+                            func_001C5E90(D_01B004E0, b00->items[i].p74, 0);
                             ctx->flags[i] = 0;
                         }
                     }
