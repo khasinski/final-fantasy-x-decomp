@@ -27,8 +27,7 @@ void func_001CDDD8(int a0);
 void func_01B03890(int a0, void *a1, int a2);
 float func_01B03768(int a0);
 void func_01B00C58(void);
-int func_01B036D8(int a0);
-struct Chr;
+void *func_01B036D8(int a0);
 void func_01B05B40(void *a0, int a1, int a2);
 void func_01B05858(void *a0, int a1, int a2, int a3);
 void func_01B05938(void *a0, void *a1, void *a2);
@@ -105,7 +104,7 @@ void func_01B01A30(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    func_00297CE8((struct Chr *)w->characterKey);
+    func_00297CE8(w->characterKey);
     w->characterKey = -1;
 }
 
