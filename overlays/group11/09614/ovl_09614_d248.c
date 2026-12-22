@@ -1,5 +1,6 @@
 #include "ffx/oef2.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 #include "../../directional_sprite_emitter.h"
 #include "../../scene_controller_state.h"
 #include "../../model_light_fade.h"
@@ -395,9 +396,9 @@ retry:
             MsgU *c;
 
             /* DEBT(FAKE): Split the rotation address because GCC otherwise uses s3 for both halves. */
-            __asm__("lui %0, %%hi(D_01B051B0)" : "=r"(r_5.p));
+            MIPS_HI(r_5.p, D_01B051B0);
             /* DEBT(FAKE): Complete the address in s3 after the other two high halves load. */
-            __asm__("addiu %0, %1, %%lo(D_01B051B0)" : "=r"(rot) : "r"(r_5.p));
+            MIPS_LO(rot, r_5.p, D_01B051B0);
             x4 = &D_01B05210[4];
             t0 = &D_01B04C80[0];
             c = &m60.h;
@@ -778,11 +779,11 @@ retry:
                     position = &D_01B04C80[0].node;
                     scale = (EgoVec *)p5360->scale;
                     /* DEBT(FAKE): Split the rotation address after preparing the scale and width. */
-                    __asm__("lui %0, %%hi(D_01B05120)" : "=r"(r_4.p) : "r"(scale), "f"(0.126f));
+                    OVL_HI_IN2(r_4.p, D_01B05120, scale, 0.126f);
                     /* DEBT(ORDER): Delay the flag address in a1 until the rotation store. */
                     __asm__("" : "+r"(position) : : "$5");
                     /* DEBT(FAKE): Finish the address in a0 after forming the position pointer. */
-                    __asm__("addiu %0, %1, %%lo(D_01B05120)" : "=r"(r_4.p) : "r"(r_4.p));
+                    MIPS_LO(r_4.p, r_4.p, D_01B05120);
                     ((volatile ComponentTransformNode *)p5360)->rotation = r_4.p;
                     /* DEBT(ORDER): Keep the width store between the rotation and position stores. */
                     __asm__("" : "+m"(scale->v.w));

@@ -8,15 +8,6 @@ extern float vec3_distance(float *, float *);
 extern void func_01B01938(float *, float *, float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
-/* Compute the triangle normal as the cross product of its edges. */
-#define TRIANGLE_NORMAL(out, a, b, c)                                                              \
-    __asm__ volatile("lqc2 $vf1,0(%1)\n\tlqc2 $vf2,0(%2)\n\tlqc2 $vf3,0(%3)\n\tvsub.xyz "          \
-                     "$vf4,$vf2,$vf1\n\tvsub.xyz $vf5,$vf3,$vf1\n\tvopmula.xyz "                   \
-                     "ACC,$vf4,$vf5\n\tvopmsub.xyz $vf6,$vf5,$vf4\n\tsqc2 $vf6,0(%0)"              \
-                     :                                                                             \
-                     : "r"(out), "r"(a), "r"(b), "r"(c)                                            \
-                     : "memory")
-
 /* Add xyz, retaining w from the first vector. */
 #define ADD_XYZ(out, a, b)                                                                         \
     VU0_ADD_XYZ(out, a, b)
@@ -70,7 +61,7 @@ s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *proj
                                   *c = projected[tri->vertex[2]];
                             int visible;
                             if (cull == 1) {
-                                TRIANGLE_NORMAL(normal_ptr, a, b, c);
+                                OVL_FACE_NORMAL_VF6(normal_ptr, a, b, c);
                                 visible = normal[2] < 0.0f;
                             } else
                                 visible = 1;

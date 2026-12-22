@@ -26,19 +26,7 @@ void EgoBgVal_visit(register EgoIter *it)
         obj->progress += obj->rate;
         if (obj->progress >= 1.0f) {
             obj->progress = 1.0f;
-            /* DEBT(FAKE): Preserve the handwritten VU copy that installs both target vectors when the fade completes. */
-            __asm__ volatile (
-                ".set noreorder\n\t"
-                "lqc2 $vf31, 0x0(%1)\n\t"
-                "lqc2 $vf30, 0x0(%3)\n\t"
-                "sqc2 $vf31, 0x0(%0)\n\t"
-                "sqc2 $vf30, 0x0(%2)\n\t"
-                ".set reorder\n\t"
-                :
-                : "r"(obj->currentColor), "r"(obj->color),
-                  "r"(obj->currentAmbient), "r"(obj->factors)
-                : "memory"
-            );
+            OVL_COPY_VEC_2_NR(obj->currentColor, obj->color, obj->currentAmbient, obj->factors);
         } else {
             OVL_STEP_2(obj->currentColor, obj->colorDelta, &obj->rate, obj->currentAmbient, obj->ambientDelta);
         }
@@ -49,16 +37,7 @@ void EgoBgVal_visit(register EgoIter *it)
     col[2] = (int)((float)obj->originalColor[2] * obj->currentColor[2]);
     col[3] = (int)((float)obj->originalColor[3] * obj->currentColor[3]);
     yiSetBackColor(col);
-    __asm__ volatile (
-        "lqc2 $vf31, 0x0(%1)\n\t"
-        "lqc2 $vf30, 0x0(%2)\n\t"
-        "vmul.xyzw $vf31, $vf31, $vf30\n\t"
-        "vftoi0.xyzw $vf31, $vf31\n\t"
-        "sqc2 $vf31, 0x0(%0)\n\t"
-        :
-        : "r"(col), "r"(obj->currentAmbient), "r"(obj->originalAmbient)
-        : "memory"
-    );
+    OVL_MUL_FTOI0(col, obj->currentAmbient, obj->originalAmbient);
     yiSetFogColor(col);
     if ((obj->flags & 2) != 0) {
         if (obj->currentColor[0] < obj->darkThreshold &&

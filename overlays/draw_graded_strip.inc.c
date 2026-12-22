@@ -107,7 +107,7 @@ static inline void build_strip(Strip *s) {
     /* DEBT(ORDER): Finish the outer vector before using v0 for the colour scale. */
     __asm__("" : "+r"(c0p) : "m"(outer) : "$2");
     scale = 0x437f0000;
-    __asm__ volatile("qmtc2 %0, $vf31" : : "r"(scale));
+    VU0_QMTC2(31, scale);
     OVL_SCALE_FTOI0_VF31X_SPLIT(c0p, sv->colors[2]);
     OVL_SCALE_FTOI0_VF31X_SPLIT(c1p, sv->colors[1]);
     OVL_SCALE_FTOI0_VF31X_SPLIT(c2p, sv->colors[0]);

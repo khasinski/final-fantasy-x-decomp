@@ -126,7 +126,7 @@
 #define VU0_QMFC2_TO_FLOAT_A3(f, vf) \
     __asm__ volatile("qmfc2 $7, $vf" #vf "\n\tmtc1 $7, %0" : "=f"(f) : : "$7")
 #else
-#define VU0_QMFC2_TO_FLOAT_A3(f, reg) ((f) = vu0_regs.vf[reg].f[0])
+#define VU0_QMFC2_TO_FLOAT_A3(out, reg) ((out) = vu0_regs.vf[reg].f[0])
 #endif
 
 /* VU0 setup immediates built through $a3 ($7), as the inline asm blocks of the mesh renderers do:

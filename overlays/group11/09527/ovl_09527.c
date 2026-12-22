@@ -4,11 +4,12 @@
  * Load base: 0x01B00000, .text: 0x01B005F8..0x01B011D0 (9 functions)
  */
 #include "oef_overlay.h"
+#include "vu0_overlay.h"
 
 /* DEBT(REG): keep the double constant in a1 for the following conversion.
  * DEBT(FAKE): reproduce the assembler load macro with an explicit $at pair. */
 #define DK(sym) ({ double _k; \
-    __asm__ volatile (".set push\n\t.set noat\n\tlui $1, %%hi(" #sym ")\n\tld $5, %%lo(" #sym ")($1)\n\t.set pop" : "=r"(_k) : : "$1"); _k; })
+    OVL_LD_CONST_A1(_k, sym); _k; })
 
 extern T6_PrOps D_01B00040[];
 extern int D_01B005E0;
@@ -23,6 +24,8 @@ extern Slot80 D_01B01340;
 extern Slot80 D_01B013C0;
 extern Slot80 D_01B01440;
 extern Slot80 D_01B014C0;
+/* 8-byte constants */
+extern double D_01B01200, D_01B01208, D_01B01210, D_01B01218, D_01B01220;
 extern HeapMgr D_01B01540;
 extern int D_01B0156C;
 extern void *D_01B01570;

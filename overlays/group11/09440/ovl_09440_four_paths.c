@@ -13,7 +13,7 @@ extern void effect_task_enqueue(PathTask *);
     register u32 factor __asm__(reg); \
     VECTOR_DELTA(out, start, end); \
     factor = (weight); \
-    SCALE_VECTOR(out, factor, "memory"); \
+    OVL_SCALE_XYZ_INPLACE(out, factor); \
     addStart(out, start); \
 } while (0)
 

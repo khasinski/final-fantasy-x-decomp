@@ -19,12 +19,6 @@ static __inline__ void copyPathPoint(Vec dst, const Vec src)
 #define VECTOR_DELTA(out, start, end) \
     OVL_SUB_XYZ(out, end, start)
 
-/* Scale XYZ by the low lane of the interpolation factor. */
-#define SCALE_VECTOR(out, t, clobbers...) \
-    __asm__ volatile ("lqc2 $vf1, 0(%0)\n\tqmtc2.ni %1, $vf2\n\t" \
-    "vmulx.xyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" \
-    : : "r"(out), "r"(t) : clobbers)
-
 static __inline__ void addStart(float *out, float *start)
 {
     VU0_ADD_XYZ_INPLACE(out, start);

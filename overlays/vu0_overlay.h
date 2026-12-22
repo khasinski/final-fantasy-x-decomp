@@ -1801,4 +1801,72 @@ static inline void ovl_put_env_corner(int corner, void *p, const void *dir)
 #define OVL_PUT_ENV_CORNER(corner, p, dir) ovl_put_env_corner(corner, p, dir)
 #endif
 
+/* ---- single operations ----
+ *   OVL_COPY_VEC_NR(dst, src)              dst = src, .set noreorder
+ *   OVL_COPY_VEC_2_NR(dst, src, dst2, src2)
+ *                                          dst = src, dst2 = src2
+ *   OVL_MUL_FTOI0(dst, a, b)               dst = a * b as integers
+ *   OVL_SCALE_XYZ_INPLACE_V0_A1(v, s)      OVL_SCALE_XYZ_INPLACE; the PS2 compiler keeps $v0 and $a1 free
+ *   OVL_FACE_NORMAL_VF6(dst, a, b, c)      dst.xyz = (b - a) x (c - a)
+ *   OVL_SET_128(a, b, i)                   a = b = (128, 128, 128, 128), i = the same as integers
+ *   OVL_STACK_ADDRESS(d, off, object)      d = object, computed again from $sp, where the object is at the offset off
+ *   OVL_OR(v, x)                           v |= x as an instruction of its own
+ *   OVL_MTC1(f, v)                         MIPS_MTC1 that the PS2 compiler may move
+ *   OVL_LD_CONST_A1(d, sym)                MIPS_LD_CONST through $a1
+ *   OVL_HI_IN2(hi, sym, x, f)              MIPS_HI after the values x and f are ready
+ *   OVL_NO_DELAY_SLOT()                    the PS2 assembler leaves the next branch delay slot empty */
+#if VU0_ASM
+#define OVL_COPY_VEC_NR(dst, src) \
+    __asm__ volatile(".set noreorder\n\tlqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)\n\t.set reorder" : : "r"(dst), "r"(src) : "memory")
+#define OVL_COPY_VEC_2_NR(dst, src, dst2, src2) \
+    __asm__ volatile( \
+        ".set noreorder\n\tlqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%3)\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf30, 0(%2)\n\t.set reorder\n\t" \
+        : : "r"(dst), "r"(src), "r"(dst2), "r"(src2) : "memory")
+#define OVL_MUL_FTOI0(dst, a, b) \
+    __asm__ volatile( \
+        "lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvmul.xyzw $vf31, $vf31, $vf30\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)\n\t" \
+        : : "r"(dst), "r"(a), "r"(b) : "memory")
+#define OVL_SCALE_XYZ_INPLACE_V0_A1(v, s) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tqmtc2 %1, $vf2\n\tvmulx.xyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" \
+                     : : "r"(v), "r"(s) : "memory", "$2", "$5")
+#define OVL_FACE_NORMAL_VF6(dst, a, b, c) \
+    __asm__ volatile( \
+        "lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tlqc2 $vf3, 0(%3)\n\tvsub.xyz $vf4, $vf2, $vf1\n\tvsub.xyz $vf5, $vf3, $vf1\n\t" \
+        "vopmula.xyz ACC, $vf4, $vf5\n\tvopmsub.xyz $vf6, $vf5, $vf4\n\tsqc2 $vf6, 0(%0)" \
+        : : "r"(dst), "r"(a), "r"(b), "r"(c) : "memory")
+#define OVL_SET_128(a, b, i) \
+    __asm__ volatile( \
+        "lui $2, 0x4300\n\tqmtc2 $2, $vf28\n\tvmr32.xyzw $vf28, $vf28\n\tvaddw.xyz $vf28, $vf0, $vf28w\n\tsqc2 $vf28, 0(%0)\n\t" \
+        "sqc2 $vf28, 0(%1)\n\tvftoi0.xyzw $vf28, $vf28\n\tsqc2 $vf28, 0(%2)" : : "r"(a), "r"(b), "r"(i) : "$2", "memory")
+#define OVL_STACK_ADDRESS(d, off, object) __asm__("addiu %0, $sp, " #off : "=r"(d))
+#define OVL_OR(v, x) __asm__("or %0,%0,%1" : "+r"(v) : "r"(x))
+#define OVL_MTC1(f, v) __asm__("mtc1 %1, %0" : "=f"(f) : "r"(v))
+#define OVL_LD_CONST_A1(d, sym) \
+    __asm__ volatile(".set push\n\t.set noat\n\tlui $1, %%hi(" #sym ")\n\tld $5, %%lo(" #sym ")($1)\n\t.set pop" : "=r"(d) : : "$1")
+#define OVL_HI_IN2(d, sym, x, f) __asm__("lui %0, %%hi(" #sym ")" : "=r"(d) : "r"(x), "f"(f))
+#define OVL_NO_DELAY_SLOT() __asm__ volatile(".set noreorder\n\t.set reorder")
+#else
+static inline void ovl_set_128(void *a, void *b, void *i)
+{
+    Vu0Vec v = vu0m_vec(128.0f, 128.0f, 128.0f, 128.0f);
+
+    vu0m_store(a, v);
+    vu0m_store(b, v);
+    vu0m_store(i, vu0m_ftoiv(v, 0, 4));
+}
+#define OVL_COPY_VEC_NR(dst, src) vu0m_copy(dst, src)
+#define OVL_COPY_VEC_2_NR(dst, src, dst2, src2) (vu0m_copy(dst, src), vu0m_copy(dst2, src2))
+#define OVL_MUL_FTOI0(dst, a, b) vu0m_store(dst, vu0m_ftoiv(vu0m_mulv(vu0m_load(a), vu0m_load(b), 4), 0, 4))
+#define OVL_SCALE_XYZ_INPLACE_V0_A1(v, s) OVL_SCALE_XYZ_INPLACE(v, s)
+#define OVL_FACE_NORMAL_VF6(dst, a, b, c) \
+    vu0m_store3(dst, vu0m_crossv(vu0m_subv(vu0m_load(b), vu0m_load(a), 3), vu0m_subv(vu0m_load(c), vu0m_load(a), 3)))
+#define OVL_SET_128(a, b, i) ovl_set_128(a, b, i)
+#define OVL_STACK_ADDRESS(d, off, object) ((d) = (__typeof__(d))(object))
+#define OVL_OR(v, x) ((v) |= (x))
+#define OVL_MTC1(f, v) VU0M_SET_RAW(f, v)
+#define OVL_LD_CONST_A1(d, sym) ((d) = (sym))
+#define OVL_HI_IN2(d, sym, x, f) MIPS_HI(d, sym)
+#define OVL_NO_DELAY_SLOT() ((void)0)
+#endif
+
 #endif /* FFX_VU0_OVERLAY_H */

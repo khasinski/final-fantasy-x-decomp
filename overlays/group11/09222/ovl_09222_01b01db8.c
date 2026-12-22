@@ -23,7 +23,7 @@ s32 ovl_09222_01b01db8(float c, float a, float b, s32 pickMax, float *out)
     {
         u32 q;
         OVL_GET_Q(q);
-        __asm__ volatile("mtc1 %1, %0" : "=f"(sd) : "r"(q));
+        MIPS_MTC1(sd, q);
     }
 
     t2 = -b + sd;

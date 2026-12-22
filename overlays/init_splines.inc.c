@@ -33,14 +33,6 @@ extern void UPDATE_SPLINES(void), QUEUE_UPDATE(u8 *);
 extern u8 *CREATE_UPDATE(void (*)(void));
 extern void INIT_TRACK(void *, int, int, float, float);
 
-/* Add or subtract xyz in VU0 while preserving the first vector's w. */
-#define VEC_OP(op, dst, a, b)                                                                      \
-    __asm__ volatile("lqc2 $vf1,0(%1)\n\tlqc2 $vf2,0(%2)\n\t" op                                   \
-                     ".xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)"                                      \
-                     :                                                                             \
-                     : "r"(dst), "r"(a), "r"(b)                                                    \
-                     : "memory")
-
 /* Scale xyz in place, preserving the homogeneous component. */
 #define SCALE_XYZ(control, factor)                                                                 \
     OVL_SCALE_XYZ_INPLACE(control, factor)
@@ -92,7 +84,7 @@ void INIT_SPLINES(void) {
     offsetPtr = offset;
 #endif
     sceVu0ApplyMatrix(start, temp, OFFSET_VECTOR);
-    VEC_OP("vadd", start, start, effect + 0xF60);
+    VU0_ADD_XYZ(start, start, effect + 0xF60);
     origin = (float *)(effect + 0xFC0);
     track = (float *)(effect + TRACK_OFFSET);
     start[1] -= 10.0f;
@@ -121,14 +113,14 @@ void INIT_SPLINES(void) {
         sceVu0RotMatrixY(temp, identity, op_random(3.1415927f));
         sceVu0MulMatrix(temp, facing, temp);
         sceVu0ApplyMatrix(end, temp, OFFSET_VECTOR);
-        VEC_OP("vadd", end, end, origin);
+        VU0_ADD_XYZ(end, end, origin);
         end[3] = 1.0f;
         copy_vec(s->start, start);
         copy_vec(s->body.points[2], end);
-        VEC_OP("vsub", body, end, start);
+        OVL_SUB_XYZ(body, end, start);
         factor = 0x3DCCCCCD;
         SCALE_XYZ(body, factor);
-        VEC_OP("vadd", body, body, start);
+        VU0_ADD_XYZ(body, body, start);
         GET_ANGLES(anglePtr, start, end);
         sceVu0RotMatrixZ(temp, identity, op_random(3.1415927f));
         sceVu0RotMatrixX(temp, temp, angles[0]);
@@ -139,7 +131,7 @@ void INIT_SPLINES(void) {
         __asm__("" : "+r"(rotatedPtr) : "m"(offset[2]), "r"(color));
 #endif
         sceVu0ApplyMatrix(ROTATED_VECTOR, temp, bendPtr);
-        VEC_OP("vadd", body, body, ROTATED_VECTOR);
+        VU0_ADD_XYZ(body, body, ROTATED_VECTOR);
         body->points[0][3] = 1.0f;
         copy_vec(s->body.points[1], (float *)body);
 

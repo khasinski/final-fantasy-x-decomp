@@ -1,8 +1,6 @@
 #include "rcef_overlay.h"
 #include "externs.h"
-
-#define VEC3_COPY(d, a) \
-    __asm__ volatile(".set noreorder\n\tlqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)\n\t.set reorder" : : "r"(d), "r"(a) : "memory")
+#include "vu0_overlay.h"
 
 
 extern void func_01B00A68(W3Task *);
@@ -47,7 +45,7 @@ void func_01B01630(W3Task *t)
     RcefObj *parent;
 
     parent = (RcefObj *)t->frame[t->sp].count;
-    VEC3_COPY(pos, parent->pos);
+    OVL_COPY_VEC_NR(pos, parent->pos);
     vel[0] = (float)func_002EFD78() * 4.6566128730773926e-10f - 0.5f;
     vel[1] = (float)func_002EFD78() * 4.6566128730773926e-10f - 0.5f;
     vel[2] = (float)func_002EFD78() * 4.6566128730773926e-10f - 0.5f;

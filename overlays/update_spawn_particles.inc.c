@@ -125,7 +125,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
                     /* DEBT(FAKE): retail keeps the matrix address live in a callee-saved
                      * register across the loop but rebuilds it from sp for this call. */
                     void *dst;
-                    __asm__("addiu %0, $sp, 64" : "=r"(dst));
+                    OVL_STACK_ADDRESS(dst, 64, mtx);
                     sceVu0MulMatrix(dst, D_01B00EC0, mat);
                 }
                 __asm__("" :: "r"(mtx));

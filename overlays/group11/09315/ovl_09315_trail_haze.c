@@ -1,5 +1,6 @@
 #include "seeded_trail.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 #include "ffx/types.h"
 
 #include "ovl_resident.h"
@@ -66,8 +67,7 @@ void func_01B01318(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
     sceVu0ApplyMatrix(&haze.size, mat0, &haze.size);
     {
         unsigned long tex = 0x28020000;
-        /* DEBT(FAKE): Handwritten template uses or to control the emitted instructions. */
-        __asm__("or %0,%0,%1" : "+r"(tex) : "r"(texture));
+        OVL_OR(tex, texture);
         haze.tex0 = tex | ((unsigned long)0xA000 << 18);
     }
     haze.scissor = g_GsEnvInitPacket[10];

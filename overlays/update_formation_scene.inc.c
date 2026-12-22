@@ -1140,7 +1140,7 @@ int UPDATE_FORMATION_SCENE(void)
                     if ((s32)d >= 0) {
                         f = (s32)d;
                         /* DEBT(FAKE): Preserve the empty branch delay slot. */
-                        __asm__ volatile(".set noreorder\n\t.set reorder");
+                        OVL_NO_DELAY_SLOT();
                     } else {
                         f = (s32)((d & 1) | (d >> 1));
                         f += f;

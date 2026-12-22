@@ -310,7 +310,7 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
             VU0_ABM_APPLY_POINT(w + 16, w, src);
             sceVu0SubVector(w + 20, w + 16, ref);
             OVL_NORMALIZE_XYZ(w + 24, tmp, w + 20);
-            __asm__("mtc1 %1, %0" : "=f"(len) : "r"(tmp));
+            OVL_MTC1(len, tmp);
             w[28] = len;
             OVL_SCALE_XYZ_BITS_FIRST(w + 24, w + 24, k0);
             sceVu0InterVector(w + 16, w + 24, w + 20, k1);

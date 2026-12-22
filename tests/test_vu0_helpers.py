@@ -221,6 +221,12 @@ CASES.update({
     "OVL_PROJECT_ORIGIN": ("pppp", "OVL_PROJECT_ORIGIN(a1, a2); OVL_LOAD_ROWS4(5, 6, 7, 8, a3); OVL_ENV_DIRECTION(a0, a2);"),
     "OVL_NORMALIZE_VF29": ("p", "OVL_NORMALIZE_VF29(a0);"),
     "OVL_PUT_ENV_CORNER": ("ppppppp", "VU0_SET_I_255(); VU0_LQC2(22, 0, a1); VU0_LQC2(18, 16, a1); OVL_ZERO_VF21_LOAD_3(25, a2, 16, a3, 26, a4); OVL_LOAD_ROWS3_AND(9, 10, 11, a5, 19, a6); OVL_LOAD_ROWS_0122(12, 13, 14, 15, a6); OVL_PUT_ENV_CORNER(22, a0, a3);"),
+    "OVL_COPY_VEC_NR": call("OVL_COPY_VEC_NR", "pp"),
+    "OVL_COPY_VEC_2_NR": call("OVL_COPY_VEC_2_NR", "pppp"),
+    "OVL_MUL_FTOI0": call("OVL_MUL_FTOI0", "ppp"),
+    "OVL_SCALE_XYZ_INPLACE_V0_A1": call("OVL_SCALE_XYZ_INPLACE_V0_A1", "pf"),
+    "OVL_FACE_NORMAL_VF6": call("OVL_FACE_NORMAL_VF6", "pppp"),
+    "OVL_SET_128": call("OVL_SET_128", "ppp"),
 })
 # overlays end
 # helpers of the rc, yi and platform files
