@@ -1,6 +1,7 @@
 #include "vector_ops.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     u8 bytes[0x290];
 } Target_09208;
@@ -76,11 +77,7 @@ void func_01B100E8(CenterCommand *cmd)
             OVL_VEC3_ADD(buffers.sum, buffers.sum, buffers.position);
         }
         inverseCount = 1.0f / group->count;
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(buffers.sum) : "memory");
-        __asm__ volatile("lqc2 $vf29, 0(%0)" : : "r"(buffers.position) : "memory");
-        __asm__ volatile("qmtc2 %0, $vf30" : : "r"(inverseCount));
-        __asm__ volatile("vmulx.xyz $vf29, $vf31, $vf30x");
-        __asm__ volatile("sqc2 $vf29, 0(%0)" : : "r"(buffers.position) : "memory");
+        OVL_VEC3_SCALE_SPLIT(buffers.position, buffers.sum, inverseCount);
         result = command->result;
         OVL_VEC3_ADD(result, buffers.origin, buffers.position);
     }

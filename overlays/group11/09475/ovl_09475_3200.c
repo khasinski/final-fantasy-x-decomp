@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 extern u8 D_01B004F0[];
 
 extern void effect_target_set_hide_effect(s32, s32);
@@ -44,28 +45,17 @@ void func_01B03200(void) {
             /* DEBT(REG): Load vertex zero through a0 before the VU sum. */
             register float *p0 __asm__("$4") = (*selection->points[0]);
             float *p1 = (*selection->points[1]);
-            __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(p0), "r"(p1) : "memory");
-            __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(p1) : "memory");
-            __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-            __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(center) : "memory");
+            OVL_ADD_XYZ_SPLIT_IN2(center, p0, p1);
         }
         {
             /* DEBT(REG): Load vertex two through v1 after the partial sum. */
             register float *p2 __asm__("$3") = (*selection->points[2]);
-            __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(center) : "memory");
-            __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(p2) : "memory");
-            __asm__ volatile("vadd.xyz $vf1, $vf1, $vf2");
-            __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(center) : "memory");
+            OVL_ADD_XYZ_SPLIT(center, center, p2);
         }
         {
             s32 sc = 0x40400000;
             /* DEBT(ORDER): Prepare the divisor before loading the vertex sum. */
-            __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(center), "r"(sc) : "memory");
-            __asm__ volatile("qmtc2 %0, $vf2" : : "r"(sc));
-            __asm__ volatile("vdiv Q, $vf0w, $vf2x");
-            __asm__ volatile("vwaitq");
-            __asm__ volatile("vmulq.xyz $vf1, $vf1, Q");
-            __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(center) : "memory");
+            OVL_DIV_XYZ_SPLIT(center, center, sc);
         }
 
         particle_mgr_start(D_01B09F20, actor, 2, delay, 0, 0, (op_random_p(0.5f) + bias) * scale);

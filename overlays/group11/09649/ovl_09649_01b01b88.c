@@ -8,6 +8,7 @@
 #define MESH_DRAW func_01B01AE0
 #define MESH_FIRST_MODEL 13
 #include "draw_model_particles.h"
+#include "vu0_overlay.h"
 
 void ovl_09649_01b01b88(void)
 {

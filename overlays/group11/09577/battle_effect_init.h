@@ -3,6 +3,7 @@
 
 #include "p6_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern EgoClass D_01B05B00; /* EgoCamMat */
 extern void func_01B128B8(void *);
@@ -137,11 +138,7 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
         register void *p1A0 __asm__("$2");
         p1D0 = s0->x1D0;
         p1A0 = s0->x1A0;
-        __asm__ volatile("vaddw.xyz $vf31xyz, $vf0xyz, $vf0w");
-        __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(p200) : "memory");
-        __asm__ volatile("sqc2 $vf0, 0(%0)" : : "r"(p1A0) : "memory");
-        __asm__ volatile("vmove.w $vf31w, $vf0w");
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(p1D0) : "memory");
+        OVL_STORE_UNIT_W_ONE_SPLIT(p200, p1D0, p1A0);
     }
 
     s0->b17C = 0;

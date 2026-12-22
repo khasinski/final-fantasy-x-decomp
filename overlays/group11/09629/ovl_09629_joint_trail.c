@@ -6,6 +6,7 @@
 #include "sprite_batch.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     SpriteBatch batch;
     void *attached;
@@ -159,19 +160,7 @@ again:
                     sc[0] = sine;
                     sc[1] = cosine;
                 }
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "lqc2     $vf30, 0(%1)\n"
-                                 "lqc2     $vf29, 0x10(%1)\n"
-                                 "vmove.xyzw $vf28, $vf30\n"
-                                 "vmulay.xyzw ACC, $vf30, $vf31y\n"
-                                 "vmaddx.xyzw $vf30, $vf29, $vf31x\n"
-                                 "sqc2     $vf30, 0(%1)\n"
-                                 "vmulay.xyzw ACC, $vf29, $vf31y\n"
-                                 "vmsubx.xyzw $vf29, $vf28, $vf31x\n"
-                                 "sqc2     $vf29, 0x10(%1)"
-                                 :
-                                 : "r"(sc), "r"(mat)
-                                 : "memory");
+                OVL_ROTATE_XY(mat, sc);
                 sceVu0MulMatrix(mtx, D_01B009A0, mat);
                 draw_batch_frame(&st->batch, i * sizeof(SpriteFrameCursor), &spr);
                 {

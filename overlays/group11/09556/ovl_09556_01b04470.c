@@ -2,6 +2,7 @@
 #include "p6_short_visit.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 typedef float Vector[4];
 typedef struct TrailSource TrailSource;
@@ -74,12 +75,7 @@ DEF_CALL1(func_01B10940)
 
 /* Tier 1.5: rotate the first two matrix rows by the sine (x) and cosine (y) in rotation. */
 #define ROTATE_TRAIL_BASIS(matrix, rotation) \
-    __asm__ volatile( \
-        "lqc2 $vf30, 0(%0)\n\tlqc2 $vf29, 16(%0)\n\tlqc2 $vf31, 0(%1)\n\t" \
-        "vmove.xyzw $vf28, $vf30\n\tvmulay.xyzw ACC, $vf30, $vf31y\n\tvmaddx.xyzw $vf30, $vf29, $vf31x\n\t" \
-        "vmulay.xyzw ACC, $vf29, $vf31y\n\tvmsubx.xyzw $vf29, $vf28, $vf31x\n\t" \
-        "sqc2 $vf30, 0(%0)\n\tsqc2 $vf29, 16(%0)" \
-        : : "r"(matrix), "r"(rotation) : "memory")
+    OVL_ROTATE_XY_M_FIRST(matrix, rotation)
 
 void func_01B04470(Task_09556 *task)
 {

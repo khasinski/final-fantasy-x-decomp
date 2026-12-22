@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     u8 pad00[0x20];
@@ -20,27 +21,15 @@ extern void yiSetColorOffset(int *);
 
 /* Interpolate the current color toward the target and pack all four lanes. */
 #define SMOOTH_COLOR(current, target, step, packed) \
-    __asm__ volatile ("lqc2 $vf31, 0(%0)\n\t" \
-        "lqc2 $vf30, 0(%1)\n\tlqc2 $vf29, 0(%2)\n\t" \
-        "vsub.xyzw $vf30, $vf30, $vf31\n\tvmulx.xyzw $vf30, $vf30, $vf29x\n\t" \
-        "vadd.xyzw $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)\n\t" \
-        "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%3)" \
-        : : "r"(current), "r"(target), "r"(step), "r"(packed) : "memory")
+    OVL_APPROACH_FTOI0(current, target, step, packed)
 
 /* Copy the final color and produce its packed integer counterpart. */
 #define FINISH_COLOR(current, target, packed) \
-    __asm__ volatile ("lqc2 $vf31, 0(%1)\n\tsqc2 $vf31, 0(%0)\n\t" \
-        "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%2)" \
-        : : "r"(current), "r"(target), "r"(packed) : "memory")
+    OVL_COPY_FTOI0(current, target, packed)
 
 /* Advance the color and the interpolation fraction by one step. */
 #define ADVANCE_COLOR(current, delta, step, packed) \
-    __asm__ volatile ("lqc2 $vf31, 0(%0)\n\t" \
-        "lqc2 $vf30, 0(%1)\n\tlqc2 $vf29, 0(%2)\n\t" \
-        "vmulx.xyzw $vf30, $vf30, $vf29x\n\tvadd.xyzw $vf31, $vf31, $vf30\n\t" \
-        "vaddx.y $vf29, $vf29, $vf29x\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf29, 0(%2)\n\t" \
-        "vftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%3)" \
-        : : "r"(current), "r"(delta), "r"(step), "r"(packed) : "memory")
+    OVL_STEP_FTOI0(current, delta, step, packed)
 
 void func_01B0C458(ColorCommand *command)
 {

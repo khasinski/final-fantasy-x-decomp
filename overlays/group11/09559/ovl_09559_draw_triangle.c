@@ -3,6 +3,7 @@
 
 #include "ovl_qword.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern int D_01B000E0;
 extern float D_01B000F0[3][4], D_01B00120;
 extern void effect_copy_screen_camera_mtx(void *, void *);
@@ -11,23 +12,11 @@ extern int sceVu0ClipScreen3(void *, void *, void *);
 
 /* Transform a homogeneous point and divide xyz by its projected w. */
 #define PROJECT_POINT(dst, m, src)                                                                 \
-    __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\t"                                    \
-                     "lqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"             \
-                     "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\t"           \
-                     "vmaddaz.xyzw ACC, $vf3, $vf5z\n\tvmaddw.xyzw $vf6, $vf4, $vf5w\n\t"          \
-                     "vdiv Q, $vf0w, $vf6w\n\tvwaitq\n\tvmulq.xyz $vf6, $vf6, Q\n\t"               \
-                     "sqc2 $vf6, 0(%0)"                                                            \
-                     :                                                                             \
-                     : "r"(dst), "r"(m), "r"(src)                                                  \
-                     : "memory")
+    OVL_PROJECT_POINT(dst, m, src)
 
 /* Convert projected coordinates to GS XYZ fixed-point representation. */
 #define PACK_XYZ(dst, src)                                                                         \
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tvftoi4.xy $vf2, $vf1\n\t"                                \
-                     "vftoi0.zw $vf2, $vf1\n\tsqc2 $vf2, 0(%0)"                                    \
-                     :                                                                             \
-                     : "r"(dst), "r"(src)                                                          \
-                     : "memory")
+    OVL_FTOI4XY(dst, src)
 
 void func_01B03800(void) {
     float local[4][4], projection[4][4], view[4][4], screen[3][4];

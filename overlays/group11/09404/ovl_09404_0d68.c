@@ -1,5 +1,6 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 
@@ -49,7 +50,7 @@ void func_01B00D68(W3Task *t)
     VEC3_SUB(a, c, p);
     /* The original keeps this zero in s7 across the effect setup calls. */
     /* DEBT(FAKE): Handwritten template uses move to control the emitted instructions. */
-    __asm__("move %0,$0" : "=r"(clear));
+    OVL_MOVE_ZERO(clear);
     VEC3_SCALE(a, a, 1.0f / (float)n);
     h = 0.1f;
     thirty = 30.0f;

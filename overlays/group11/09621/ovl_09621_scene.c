@@ -546,11 +546,7 @@ again:
 
         sum = a.v[1];
         inverse = 1.0f / count;
-        VU0_LQC2(31, 0, sum);
-        VU0_LQC2(29, 0, p->v[0]);
-        VU0_QMTC2(30, inverse);
-        VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
-        VU0_SQC2(29, 0, p->v[0]);
+        OVL_VEC3_SCALE_SPLIT(p->v[0], sum, inverse);
         dst = center;
         OVL_VEC3_ADD(dst, base, p->v[0]);
         dst[3] = 1.0f;

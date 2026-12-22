@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     u8 pad00[0x20];
@@ -37,18 +38,6 @@ void func_01B0B1A0(TransitionCommand *command)
         float *nextDelta = transition->delta2;
         float *nextEnd = transition->end2;
         transition->flags &= ~1U;
-        __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                         "lqc2     $vf30, 0(%2)\n"
-                         "vsub.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf31, 0(%4)\n"
-                         "lqc2     $vf30, 0(%5)\n"
-                         "vsub.xyzw $vf31, $vf31, $vf30\n"
-                         ".set noreorder\n"
-                         "sqc2     $vf31, 0(%3)\n"
-                         ".set reorder"
-                         :
-                         : "r"(delta), "r"(end), "r"(start), "r"(nextDelta), "r"(nextEnd), "r"(nextStart)
-                         : "memory");
+        OVL_SUB_XYZW_2_NR(delta, end, start, nextDelta, nextEnd, nextStart);
     }
 }

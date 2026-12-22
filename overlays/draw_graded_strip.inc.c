@@ -2,6 +2,7 @@
 #include "p6_overlay.h"
 #include "vu0.h"
 #include "trail_effect.h"
+#include "vu0_overlay.h"
 
 typedef float Matrix[4][4];
 typedef struct {
@@ -107,18 +108,9 @@ static inline void build_strip(Strip *s) {
     __asm__("" : "+r"(c0p) : "m"(outer) : "$2");
     scale = 0x437f0000;
     __asm__ volatile("qmtc2 %0, $vf31" : : "r"(scale));
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(sv->colors[2]) : "memory");
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x");
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c0p) : "memory");
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(sv->colors[1]) : "memory");
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x");
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c1p) : "memory");
-    __asm__ volatile("lqc2 $vf30, 0(%0)" : : "r"(sv->colors[0]) : "memory");
-    __asm__ volatile("vmulx.xyzw $vf30, $vf30, $vf31x");
-    __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
-    __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c2p) : "memory");
+    OVL_SCALE_FTOI0_VF31X_SPLIT(c0p, sv->colors[2]);
+    OVL_SCALE_FTOI0_VF31X_SPLIT(c1p, sv->colors[1]);
+    OVL_SCALE_FTOI0_VF31X_SPLIT(c2p, sv->colors[0]);
     t = 0.0f;
     sceVu0ScaleVector(&center, &delta, t);
     sceVu0AddVector(&center, &center, &start);

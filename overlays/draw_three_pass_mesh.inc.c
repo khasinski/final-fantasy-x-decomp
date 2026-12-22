@@ -52,15 +52,9 @@ extern unsigned long g_GsEnvInitPacket[];
 static inline void transform(Vec out, Matrix m, Vec in, int project)
 {
     if (project) {
-        __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x10(%1)\n\tlqc2 $vf3, 0x20(%1)\n\tlqc2 $vf4, 0x30(%1)\n\t"
-                         "vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf6,$vf4,$vf5w\n\t"
-                         "vdiv Q,$vf0w,$vf6w\n\tvwaitq\n\tvmulq.xyz $vf6,$vf6,Q\n\tsqc2 $vf6, 0(%0)"
-                         : : "r"(out), "r"(m), "r"(in) : "memory");
+        OVL_PROJECT_POINT(out, m, in);
     } else {
-        __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x10(%1)\n\tlqc2 $vf3, 0x20(%1)\n\tlqc2 $vf4, 0x30(%1)\n\t"
-                         "vmulax.xyzw ACC,$vf1,$vf5x\n\tvmadday.xyzw ACC,$vf2,$vf5y\n\tvmaddaz.xyzw ACC,$vf3,$vf5z\n\tvmaddw.xyzw $vf6,$vf4,$vf5w\n\t"
-                         "sqc2 $vf6, 0(%0)"
-                         : : "r"(out), "r"(m), "r"(in) : "memory");
+        OVL_APPLY_MATRIX(out, m, in);
     }
 }
 

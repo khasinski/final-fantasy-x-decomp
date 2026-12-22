@@ -1,5 +1,6 @@
 #include "p6_node.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef float Vector[4];
 typedef struct Node_09230_target_motion Node_09230_target_motion;
@@ -49,22 +50,7 @@ extern void func_01B06180(Query_09230_target_motion *);
 
 /* Project the target direction to the current travel distance. Return its original length in target.x. */
 #define PROJECT_TO_DISTANCE(result, target, origin, distance) \
-    __asm__ volatile ("lqc2 $vf31, 0(%0)\n\t" \
-        "lqc2 $vf30, 0(%1)\n\t" \
-        "vsub.xyz $vf27, $vf31, $vf30\n\t" \
-        "vmul.xyz $vf28, $vf27, $vf27\n\t" \
-        "vaddy.x $vf28, $vf28, $vf28y\n\t" \
-        "vaddz.x $vf28, $vf28, $vf28z\n\t" \
-        "vsqrt Q, $vf28x\n\tvwaitq\n\t" \
-        "vaddq.x $vf28, $vf0, Q\n\t" \
-        "vdiv Q, $vf0w, $vf28x\n\t" \
-        "lqc2 $vf29, 0(%2)\n\t" \
-        "vmove.w $vf27, $vf0\n\t" \
-        "sqc2 $vf28, 0(%0)\n\tvwaitq\n\t" \
-        "vmulq.xyz $vf27, $vf27, Q\n\t" \
-        "vmulw.xyz $vf27, $vf27, $vf29w\n\t" \
-        "vadd.xyz $vf27, $vf30, $vf27\n\t" \
-        "sqc2 $vf27, 0(%3)" : : "r"(target), "r"(origin), "r"(distance), "r"(result) : "memory")
+    OVL_POINT_AT_DISTANCE(result, target, origin, distance)
 
 void func_01B04B98(Update_09230_target_motion *ctx)
 {

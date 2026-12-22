@@ -320,18 +320,7 @@ void func_01B05230(P8Task *task)
             MMI_COPY_VEC_A3(sub->end, v2a0);
             {
                 float len;
-                __asm__ volatile("lqc2     $vf1, 0(%1)\n"
-                                 "vmul.xyz $vf1, $vf1, $vf1\n"
-                                 "vaddy.x  $vf1x, $vf1x, $vf1y\n"
-                                 "vaddz.x  $vf1x, $vf1x, $vf1z\n"
-                                 "vsqrt    Q, $vf1x\n"
-                                 "vwaitq\n"
-                                 "vaddq.x  $vf1x, $vf0x, Q\n"
-                                 "qmfc2    $7, $vf1\n"
-                                 "mtc1     $7, %0"
-                                 : "=f"(len)
-                                 : "r"(v2a0)
-                                 : "$7", "memory");
+                VU0_LENGTH_XYZ_A3(len, v2a0);
                 sub->end[3] = len;
             }
             sub->spin[0] = (op_random(0.1f) + 0.05f) * 3.1415927f;

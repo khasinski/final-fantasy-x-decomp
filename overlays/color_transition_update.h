@@ -4,6 +4,7 @@
 #include "color_transition.h"
 #include "p6_visit.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern void *D_01B00048;
 extern void *op_flash_ot(u8 *, u32, u8, u8);
@@ -25,19 +26,7 @@ static inline void UpdateColorTransition(EgoIter *it)
             EffectColor *color = &o->current;
             EffectColor *delta = &o->delta;
             float *progress = &o->phase;
-            __asm__ volatile("lqc2     $vf30, 0(%0)\n"
-                             "lqc2     $vf31, 0x0(%1)\n"
-                             "lqc2     $vf29, 0x0(%2)\n"
-                             "vmuly.xyzw $vf30, $vf30, $vf29y\n"
-                             "vadd.xyzw $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0x0(%1)\n"
-                             "vftoi0.xyzw $vf31, $vf31\n"
-                             "sqc2     $vf31, 0x0(%3)\n"
-                             "vaddy.x  $vf29, $vf29, $vf29y\n"
-                             "sqc2     $vf29, 0x0(%2)"
-                             :
-                             : "r"(delta), "r"(color), "r"(progress), "r"(col)
-                             : "memory");
+            OVL_STEP_Y_FTOI0(color, delta, progress, col);
             D_01B00048 = op_flash_ot(
                 D_01B00048,
                 (col[0] | (col[2] << 16)) | ((col[3] << 24) | (col[1] << 8)),

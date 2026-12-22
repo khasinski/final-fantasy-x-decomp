@@ -1,5 +1,6 @@
 #include "scene.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern void func_01B071D8(P8PObj *);
 
@@ -31,7 +32,7 @@ void func_01B05D38(void) {
     particle_mgr_start(&D_01B0DEB0, w, 0x10, 0, 0, 0, 0.2f);
     MMI_COPY_LQ_A3(&w->trans, &s->origin);
     /* DEBT(ORDER): Keep the origin address live through the particle store. */
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(&w->trans), "r"(&s->origin) : "memory");
+    OVL_SQ_A3_IN2(&w->trans, &s->origin);
     w->rot.v.y = s->yaw;
     w->offset.v.z = -17.0f;
 }

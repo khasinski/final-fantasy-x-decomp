@@ -1,5 +1,6 @@
 #include "common.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 s32 ovl_09222_01b01db8(float c, float a, float b, s32 pickMax, float *out)
 {
@@ -18,15 +19,10 @@ s32 ovl_09222_01b01db8(float c, float a, float b, s32 pickMax, float *out)
     }
 
     tmp[1] = disc;
-    __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                     "vsqrt    Q, $vf10y\n"
-                     "vwaitq"
-                     :
-                     : "r"(tmp)
-                     : "memory");
+    OVL_SQRT_Y_BEGIN(tmp);
     {
         u32 q;
-        __asm__ volatile("cfc2 %0, $vi22" : "=r"(q));
+        OVL_GET_Q(q);
         __asm__ volatile("mtc1 %1, %0" : "=f"(sd) : "r"(q));
     }
 

@@ -1,4 +1,5 @@
 #include "ego.h"
+#include "vu0.h"
 #include "ovl_resident.h"
 
 extern EgoClass D_01B05170; /* EgoCam */
@@ -44,8 +45,6 @@ typedef struct {
     float f8;
 } ArgC270;
 
-#define ZERO_VF0(p, off) __asm__ volatile("sqc2 $vf0, " #off "(%0)" : : "r"(p) : "memory")
-
 int func_01B0C270(ArgC270 *arg) {
     EgoCam *s0 = arg->obj;
     EgoCam *parent = arg->parent;
@@ -72,14 +71,14 @@ int func_01B0C270(ArgC270 *arg) {
     }
 
     p = s0->vec20;
-    ZERO_VF0(p, 0x0);
-    ZERO_VF0(p, 0x10);
-    ZERO_VF0(p, 0x20);
-    ZERO_VF0(p, 0x30);
-    ZERO_VF0(p, 0x40);
-    ZERO_VF0(p, 0x90);
-    ZERO_VF0(p, 0xA0);
-    ZERO_VF0(p, 0xC0);
+    VU0_SQC2(0, 0x0, p);
+    VU0_SQC2(0, 0x10, p);
+    VU0_SQC2(0, 0x20, p);
+    VU0_SQC2(0, 0x30, p);
+    VU0_SQC2(0, 0x40, p);
+    VU0_SQC2(0, 0x90, p);
+    VU0_SQC2(0, 0xA0, p);
+    VU0_SQC2(0, 0xC0, p);
 
     s0->u12C = 0;
     s0->u128 = 0;

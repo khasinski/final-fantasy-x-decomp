@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct EgdBlur2 {
     EgoClass *klass;              /* 0x00 */
     u32 unk04;                  /* 0x04 */
@@ -126,22 +127,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         p.xyoff = xyoff;
         pproj = proj;
         pxy = xyoff_i;
-        __asm__ volatile("lqc2 $vf31, 0x0(%0)" : : "r"(pos3d) : "memory");
-        __asm__ volatile("lqc2 $vf1, 0x0(%0)" : : "r"(mat) : "memory");
-        __asm__ volatile("lqc2 $vf2, 0x10(%0)" : : "r"(mat) : "memory");
-        __asm__ volatile("lqc2 $vf3, 0x20(%0)" : : "r"(mat) : "memory");
-        __asm__ volatile("lqc2 $vf4, 0x30(%0)" : : "r"(mat) : "memory");
-        __asm__ volatile("vmulax.xyzw ACC, $vf1, $vf31x");
-        __asm__ volatile("vmadday.xyzw ACC, $vf2, $vf31y");
-        __asm__ volatile("vmaddaz.xyzw ACC, $vf3, $vf31z");
-        __asm__ volatile("vmaddw.xyzw $vf31, $vf4, $vf31w");
-        __asm__ volatile("vdiv Q, $vf0w, $vf31w");
-        __asm__ volatile("lqc2 $vf6, 0x0(%0)" : : "r"(pxy) : "memory");
-        __asm__ volatile("vitof4.xyzw $vf6, $vf6");
-        __asm__ volatile("vwaitq");
-        __asm__ volatile("vmulq.xyz $vf31, $vf31, Q");
-        __asm__ volatile("vsub.xy $vf29, $vf31, $vf6");
-        __asm__ volatile("sqc2 $vf29, 0x0(%0)" : : "r"(pproj) : "memory");
+        OVL_SCREEN_OFFSET_SPLIT(pproj, mat, pos3d, pxy);
 
         col[0] = (s32)s2->v20[0];
         col[1] = (s32)v20[1];
@@ -217,16 +203,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         float f60;
         float f64;
         v50 = s2->v50;
-        __asm__ volatile("lqc2     $vf31, 0x0(%0)\n"
-                         "lqc2     $vf30, 0x0(%1)\n"
-                         "lqc2     $vf29, 0x0(%2)\n"
-                         "vsub.xyzw $vf30, $vf30, $vf31\n"
-                         "vmulx.xyzw $vf30, $vf30, $vf29x\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0x0(%0)"
-                         :
-                         : "r"(s2->v20), "r"(v30), "r"(v50)
-                         : "memory");
+        OVL_APPROACH(s2->v20, v30, v50);
         f60 = s2->f60;
         f64 = s2->f64;
         s2->f60 = f60 + (f64 - f60) * s2->f58;
@@ -239,17 +216,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
             float *v40 = s2->v40;
             float *v50;
             v50 = s2->v50;
-            __asm__ volatile("lqc2     $vf31, 0x0(%0)\n"
-                             "lqc2     $vf30, 0x0(%1)\n"
-                             "lqc2     $vf29, 0x0(%2)\n"
-                             "vmulx.xyzw $vf30, $vf30, $vf29x\n"
-                             "vadd.xyzw $vf31, $vf31, $vf30\n"
-                             "vaddx.y  $vf29, $vf29, $vf29x\n"
-                             "sqc2     $vf31, 0x0(%0)\n"
-                             "sqc2     $vf29, 0x0(%2)"
-                             :
-                             : "r"(s2->v20), "r"(v40), "r"(v50)
-                             : "memory");
+            OVL_STEP(s2->v20, v40, v50);
             if (t >= 1.0f) {
                 goto set_v30; /* DEBT(GOTO): preserve ee-gcc CFG */
             }

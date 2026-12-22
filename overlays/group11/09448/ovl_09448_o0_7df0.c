@@ -3,6 +3,7 @@
 #include "model_light_fade.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern void EgoNode_visit(void *);
 extern void func_01B084B8(void *);
 extern void yiSetFogColor(int *);
@@ -20,31 +21,7 @@ void EgoBgVal_visit(register EgoIter *it)
     obj = (ModelLight *)it->cur;
     if ((obj->flags & 1) != 0) {
         /* DEBT(FAKE): Preserve the handwritten VU interpolation block and its retail instruction scheduling. */
-        __asm__ volatile (
-            ".set noreorder\n\t"
-            "lqc2 $vf31, 0x0(%0)\n\t"
-            "lqc2 $vf30, 0x0(%1)\n\t"
-            "lqc2 $vf29, 0x0(%2)\n\t"
-            "vsub.xyzw $vf30, $vf30, $vf31\n\t"
-            "vmulx.xyzw $vf30, $vf30, $vf29\n\t"
-            "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-            "sqc2 $vf31, 0x0(%0)\n\t"
-            "lqc2 $vf31, 0x0(%3)\n\t"
-            "lqc2 $vf30, 0x0(%4)\n\t"
-            "vsub.xyzw $vf30, $vf30, $vf31\n\t"
-            "vmulx.xyzw $vf30, $vf30, $vf29\n\t"
-            "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-            "sqc2 $vf31, 0x0(%3)\n\t"
-            "vsuby.w $vf31, $vf0, $vf29\n\t"
-            "vmulw.x $vf31, $vf29, $vf31\n\t"
-            "vaddx.y $vf29, $vf29, $vf31\n\t"
-            "sqc2 $vf29, 0x0(%2)\n\t"
-            ".set reorder\n\t"
-            :
-            : "r"(obj->currentColor), "r"(obj->color), "r"(&obj->rate),
-              "r"(obj->currentAmbient), "r"(obj->factors)
-            : "memory"
-        );
+        OVL_APPROACH_2_NR(obj->currentColor, obj->color, &obj->rate, obj->currentAmbient, obj->factors);
     } else {
         obj->progress += obj->rate;
         if (obj->progress >= 1.0f) {
@@ -63,23 +40,7 @@ void EgoBgVal_visit(register EgoIter *it)
                 : "memory"
             );
         } else {
-            __asm__ volatile (
-                "lqc2 $vf31, 0x0(%0)\n\t"
-                "lqc2 $vf30, 0x0(%1)\n\t"
-                "lqc2 $vf29, 0x0(%2)\n\t"
-                "vmulx.xyzw $vf30, $vf30, $vf29\n\t"
-                "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-                "sqc2 $vf31, 0x0(%0)\n\t"
-                "lqc2 $vf31, 0x0(%3)\n\t"
-                "lqc2 $vf30, 0x0(%4)\n\t"
-                "vmulx.xyzw $vf30, $vf30, $vf29\n\t"
-                "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-                "sqc2 $vf31, 0x0(%3)\n\t"
-                :
-                : "r"(obj->currentColor), "r"(obj->colorDelta), "r"(&obj->rate),
-                  "r"(obj->currentAmbient), "r"(obj->ambientDelta)
-                : "memory"
-            );
+            OVL_STEP_2(obj->currentColor, obj->colorDelta, &obj->rate, obj->currentAmbient, obj->ambientDelta);
         }
     }
     yiSetColorScale(obj->currentColor);

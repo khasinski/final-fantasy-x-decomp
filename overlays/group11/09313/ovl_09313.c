@@ -9,6 +9,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct Particle9313 {
     float rot[4];     /* 0x00 */
     float rvel[4];    /* 0x10 */
@@ -425,11 +426,7 @@ void func_01B01140(P8Task *task)
         sceVu0RotMatrixX(mat, base, p->rot[0]);
         sceVu0RotMatrixY(mat, mat, p->rot[1]);
         sceVu0RotMatrixZ(mat, mat, p->rot[2]);
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%2)"
-                         :
-                         : "r"(mat), "r"(p->pos), "r"(mat3)
-                         : "$7", "memory");
+        OVL_COPY_VEC_A3_IN3(mat3, p->pos, mat);
         func_01B00DD0(mat, alpha);
     }
 }

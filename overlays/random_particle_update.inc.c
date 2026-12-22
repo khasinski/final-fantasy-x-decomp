@@ -1,4 +1,5 @@
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     float velocity[4];
@@ -27,28 +28,7 @@ extern u32 MsRnd(void);
 /* Normalize the model direction, then vary its speed and vertical component
  * with two successive values from the VU random generator. */
 #define RANDOM_VELOCITY(out, dir, params) \
-    __asm__ volatile ("lqc2 $vf30, 0(%1)\n\t" \
-        "vmul.xyz $vf31, $vf30, $vf30\n\t" \
-        "vaddz.x $vf31, $vf31, $vf31z\n\t" \
-        "vaddy.x $vf31, $vf31, $vf31y\n\t" \
-        "vsqrt Q, $vf31x\n\t" \
-        "lqc2 $vf29, 0(%2)\n\t" \
-        "vrnext.x $vf28, R\n\t" \
-        "vsubw.x $vf28, $vf28, $vf0w\n\t" \
-        "vmulx.z $vf29, $vf29, $vf28x\n\t" \
-        "vaddz.w $vf29, $vf29, $vf29z\n\t" \
-        "vwaitq\n\t" \
-        "vaddq.x $vf31, $vf0, Q\n\t" \
-        "vdiv Q, $vf0w, $vf31x\n\t" \
-        "vrnext.x $vf28, R\n\t" \
-        "vsubw.x $vf28, $vf28, $vf0w\n\t" \
-        "vmulx.x $vf29, $vf29, $vf28x\n\t" \
-        "vaddy.x $vf29, $vf29, $vf29y\n\t" \
-        "vwaitq\n\t" \
-        "vmulq.xyz $vf31, $vf30, Q\n\t" \
-        "vmulx.xyz $vf31, $vf31, $vf29x\n\t" \
-        "vsubw.y $vf31, $vf31, $vf29w\n\t" \
-        "sqc2 $vf31, 0(%0)" : : "r"(out), "r"(dir), "r"(params) : "memory")
+    OVL_RANDOM_VELOCITY(out, dir, params)
 
 void UPDATE_PARTICLE(Model *model)
 {

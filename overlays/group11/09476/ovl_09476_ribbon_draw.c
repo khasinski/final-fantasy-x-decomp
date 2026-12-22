@@ -3,6 +3,7 @@
 
 #include "ribbon.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 #ifndef RIBBON_DRAW
 #define RIBBON_DRAW func_01B00DF0
@@ -29,25 +30,13 @@ static __inline__ void copyQuad(RibbonVector *dst, RibbonVector *src)
 /* Transform a homogeneous point and divide xyz by its projected w. */
 static __inline__ void projectPoint(RibbonVector *dst, RibbonVector *m, RibbonVector *src)
 {
-    __asm__ volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\t"
-                     "lqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"
-                     "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\t"
-                     "vmaddaz.xyzw ACC, $vf3, $vf5z\n\tvmaddw.xyzw $vf6, $vf4, $vf5w\n\t"
-                     "vdiv Q, $vf0w, $vf6w\n\tvwaitq\n\tvmulq.xyz $vf6, $vf6, Q\n\t"
-                     "sqc2 $vf6, 0(%0)"
-                     :
-                     : "r"(dst), "r"(m), "r"(src)
-                     : "memory");
+    OVL_PROJECT_POINT(dst, m, src);
 }
 
 /* Convert projected coordinates to GS XYZ fixed-point representation. */
 static __inline__ void packXyz(RibbonVector *dst, RibbonVector *src)
 {
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tvftoi4.xy $vf2, $vf1\n\t"
-                     "vftoi0.zw $vf2, $vf1\n\tsqc2 $vf2, 0(%0)"
-                     :
-                     : "r"(dst), "r"(src)
-                     : "memory");
+    OVL_FTOI4XY(dst, src);
 }
 
 void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)

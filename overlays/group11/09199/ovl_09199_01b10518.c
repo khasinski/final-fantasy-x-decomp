@@ -1,6 +1,7 @@
 #include "p6_short_visit.h"
 #include "vu0.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 typedef struct EgoFlash {
     EgoClass *klass;              /* 0x00 */
@@ -62,19 +63,7 @@ void EgoFlash_visit_clamp(VisitCtx10518 *ctx)
         EgoFlash *n = ctx->node;
         float *v20 = n->v20;
         if (n->w58 != 0) {
-            __asm__ volatile("lqc2     $vf30, 0(%0)\n"
-                             "lqc2     $vf31, 0(%1)\n"
-                             "lqc2     $vf29, 0(%2)\n"
-                             "vmuly.xyzw $vf30xyzw, $vf30xyzw, $vf29y\n"
-                             "vadd.xyzw $vf31xyzw, $vf31xyzw, $vf30xyzw\n"
-                             "sqc2     $vf31, 0(%1)\n"
-                             "vftoi0.xyzw $vf31xyzw, $vf31xyzw\n"
-                             "sqc2     $vf31, 0(%3)\n"
-                             "vaddy.x  $vf29x, $vf29x, $vf29y\n"
-                             "sqc2     $vf29, 0(%2)"
-                             :
-                             : "r"(n->v40), "r"(v20), "r"(n->v50), "r"(col)
-                             : "memory");
+            OVL_STEP_Y_FTOI0(v20, n->v40, n->v50, col);
 
             if (n->v50[0] >= 0.999f) {
                 sceVu0CopyVector(v20, n->v30);

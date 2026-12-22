@@ -3,6 +3,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 typedef struct {
     u8 pad00[0x2C];
     float f2C;
@@ -106,10 +107,7 @@ static inline float vec_length(float *v)
 {
     float len;
 
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tvmul.xyz $vf31, $vf31, $vf31\n\tvaddy.x $vf31, $vf31, $vf31y\n\t"
-                     "vaddz.x $vf31, $vf31, $vf31z\n\tvsqrt Q, $vf31x\n\tvwaitq\n\tvaddq.x $vf31, $vf0, Q\n\t"
-                     "qmfc2 $2, $vf31\n\tmtc1 $2, %0"
-                     : "=f"(len) : "r"(v) : "$2", "memory");
+    OVL_LENGTH_XYZ_V0(len, v);
     return len;
 }
 

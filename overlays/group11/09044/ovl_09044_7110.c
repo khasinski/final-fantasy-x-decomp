@@ -1,6 +1,7 @@
 #include "p3_overlay.h"
 #include "p3_mesh_geometry.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u_long64;
 
@@ -125,26 +126,7 @@ void opus_tri_fade_pool_collect(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3,
                                 }
                                 a1->nextSlot = (a1->nextSlot + 1) % a1->n;
 
-                                __asm__ volatile("lui      $2, 0x3eaa\n\t"
-                                                 "ori      $2, $2, 0xaaab\n\t"
-                                                 "lqc2     $vf1, 0(%0)\n\t"
-                                                 "lqc2     $vf2, 0(%1)\n\t"
-                                                 "lqc2     $vf3, 0(%2)\n\t"
-                                                 "vadd.xyzw $vf31, $vf1, $vf2\n\t"
-                                                 "qmtc2    $2, $vf4\n\t"
-                                                 "vadd.xyzw $vf31, $vf31, $vf3\n\t"
-                                                 "vmulx.xyz $vf31, $vf31, $vf4x\n\t"
-                                                 "vsub.xyz $vf1, $vf1, $vf31\n\t"
-                                                 "vsub.xyz $vf2, $vf2, $vf31\n\t"
-                                                 "vsub.xyz $vf3, $vf3, $vf31\n\t"
-                                                 "sqc2     $vf31, 0(%3)\n\t"
-                                                 "sqc2     $vf1, 0x20(%3)\n\t"
-                                                 "sqc2     $vf2, 0x30(%3)\n\t"
-                                                 "sqc2     $vf3, 0x40(%3)\n\t"
-                                                 "sq       $0, 0x50(%3)"
-                                                 :
-                                                 : "r"(v0), "r"(v1), "r"(v2), "r"(ent)
-                                                 : "$2", "memory");
+                                OVL_CENTER_TRIANGLE(ent, v0, v1, v2);
                                 {
                                     s32 c4096 = 4096;
                                     ent->h1C = 0;

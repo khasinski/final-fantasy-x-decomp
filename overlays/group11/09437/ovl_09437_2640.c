@@ -3,12 +3,13 @@
 #include "vector_ops.h"
 #include "externs.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
 static inline void copy_vec_m(void *dst, void *src) {
     MMI_COPY_LQ_A3_SRC(src);
-    __asm__ volatile("sq $7, %0" : "=m"(*(u_long128 *)dst) : : "memory");
+    OVL_SQ_A3_M(dst);
 }
 
 void func_01B02640(void)

@@ -6,6 +6,7 @@
  */
 #include "oef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef struct P52Part {
     u8 pad00[8];
@@ -308,30 +309,10 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
         for (n--; n != -1; n--) {
             VU0_ABM_APPLY_POINT(w + 16, w, src);
             sceVu0SubVector(w + 20, w + 16, ref);
-            __asm__ volatile(
-                "lqc2 $vf10, 0x00(%1)\n"
-                "vadd.xyz $vf8, $vf0, $vf10\n"
-                "vmul.xyz $vf10, $vf10, $vf10\n"
-                "vmove.xyz $vf9, $vf10\n"
-                "vaddx.y $vf9, $vf9, $vf9x\n"
-                "vaddy.z $vf9, $vf9, $vf9y\n"
-                ".word 0x4B0903BD\n"
-                "vwaitq\n"
-                "vaddq.x $vf10, $vf0, Q\n"
-                "qmfc2 %0, $vf10\n"
-                ".word 0x4A6A03BC\n"
-                "vwaitq\n"
-                "vmulq.xyz $vf9, $vf8, Q\n"
-                "sqc2 $vf9, 0x00(%2)"
-                : "=&r"(tmp) : "r"(w + 20), "r"(w + 24) : "memory");
+            OVL_NORMALIZE_XYZ(w + 24, tmp, w + 20);
             __asm__("mtc1 %1, %0" : "=f"(len) : "r"(tmp));
             w[28] = len;
-            __asm__ volatile(
-                "qmtc2 %0, $vf9\n"
-                "lqc2 $vf10, 0x00(%1)\n"
-                "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                "sqc2 $vf10, 0x00(%2)"
-                : : "r"(k0), "r"(w + 24), "r"(w + 24) : "memory");
+            OVL_SCALE_XYZ_BITS_FIRST(w + 24, w + 24, k0);
             sceVu0InterVector(w + 16, w + 24, w + 20, k1);
             src += 4;
             sceVu0AddVector(out, w + 16, ref);

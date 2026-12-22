@@ -1,6 +1,7 @@
 #include "p6_node.h"
 #include "p9_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 struct EgoCamMat;
 struct Ovl09086Ctx_09086;
@@ -129,11 +130,7 @@ static inline void update_base(Ovl09086Ctx_09086 *ctx)
             sceVu0MulMatrix(node->mtxE0, parent->mtxE0, node->mtx60);
             sceVu0MulMatrix(node->mtxA0, parent->mtxA0, node->mtx20);
             sceVu0ApplyMatrix(node->mtxA0[3], parent->mtxE0, node->mtx20[3]);
-            __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(node->mtxA0[3]), "r"(parent->mtxA0[3]), "r"(node->mtxA0[3]) : "memory"); /* DEBT(ORDER) */
-            __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(parent->mtxA0[3]) : "memory");
-            __asm__ volatile("lqc2 $vf3, 0(%0)" : : "r"(node->mtxA0[3]) : "memory");
-            __asm__ volatile("vadd.xyz $vf3, $vf1, $vf2");
-            __asm__ volatile("sqc2 $vf3, 0(%0)" : : "r"(node->mtxA0[3]) : "memory");
+            OVL_VEC3_ADD_SPLIT_IN3(node->mtxA0[3], node->mtxA0[3], parent->mtxA0[3]); /* DEBT(ORDER) */
         }
     }
 }

@@ -3,6 +3,7 @@
 #include "common.h"
 #include "ffx/op_timed.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 #define SCENE_RESOURCE_READY D_01B00A1C
 #define SCENE_READY_SENT D_01B00A20
 #define SCENE_MOTION_READY D_01B00A24
@@ -216,10 +217,7 @@ extern s16 SCENE_GATHER_FRAME;
 /* VU0 square root of a float, as in VU0_ABM_SQRT; the float goes through a GPR in both directions.
  * DEBT(ORDER): memory clobber so memory reads keep the retail order around the block. */
 #define SQRT_FLOAT(r, x) \
-    __asm__ volatile("qmtc2.ni %1, $vf2\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2.ni %0, $vf2" \
-                     : "=r"(r) \
-                     : "r"(x) \
-                     : "memory")
+    OVL_SQRT_ORDERED(r, x)
 extern s16 SCENE_GATHER_STARTED;
 extern int SCENE_GATHER_SOUND, SCENE_GATHER_EFFECTS[3];
 extern u8 SCENE_GATHER_SCRIPT[], SCENE_GATHER_SCALE_EFFECT[];

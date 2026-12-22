@@ -1,6 +1,7 @@
 #include "common.h"
 #include "vu0.h"
 #include "blur_node.h"
+#include "vu0_overlay.h"
 
 typedef union {
     unsigned long ul;
@@ -118,24 +119,7 @@ void BLUR_DRAW(EgoIter *arg0) {
         pxy = xyoff_i;
         inv1024 = 1.0f / 1024.0f;
 
-        __asm__ volatile(
-            "lqc2 $vf31, 0x0(%0)\n\t"
-            "lqc2 $vf1, 0x0(%1)\n\t"
-            "lqc2 $vf2, 0x10(%1)\n\t"
-            "lqc2 $vf3, 0x20(%1)\n\t"
-            "lqc2 $vf4, 0x30(%1)\n\t"
-            "vmulax.xyzw ACC, $vf1, $vf31x\n\t"
-            "vmadday.xyzw ACC, $vf2, $vf31y\n\t"
-            "vmaddaz.xyzw ACC, $vf3, $vf31z\n\t"
-            "vmaddw.xyzw $vf31, $vf4, $vf31w\n\t"
-            "vdiv Q, $vf0w, $vf31w\n\t"
-            "lqc2 $vf6, 0x0(%2)\n\t"
-            "vitof4.xyzw $vf6, $vf6\n\t"
-            "vwaitq\n\t"
-            "vmulq.xyz $vf31, $vf31, Q\n\t"
-            "vsub.xy $vf29, $vf31, $vf6\n\t"
-            "sqc2 $vf29, 0x0(%3)"
-            : : "r"(pos3d), "r"(mat), "r"(pxy), "r"(pproj) : "memory");
+        OVL_SCREEN_OFFSET(pproj, mat, pos3d, pxy);
 
         col[0] = (s32)s2->fade.currentColor[0];
         col[1] = (s32)v20[1];
@@ -205,15 +189,7 @@ void BLUR_DRAW(EgoIter *arg0) {
     if (BLUR_INTERPOLATE(s2)) {
         float f60;
         float f64;
-        __asm__ volatile(
-            "lqc2 $vf31, 0x0(%0)\n\t"
-            "lqc2 $vf30, 0x0(%1)\n\t"
-            "lqc2 $vf29, 0x0(%2)\n\t"
-            "vsub.xyzw $vf30, $vf30, $vf31\n\t"
-            "vmulx.xyzw $vf30, $vf30, $vf29x\n\t"
-            "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-            "sqc2 $vf31, 0x0(%0)"
-            : : "r"(s2->fade.currentColor), "r"(s2->fade.targetColor), "r"(&s2->fade.colorRate) : "memory");
+        OVL_APPROACH(s2->fade.currentColor, s2->fade.targetColor, &s2->fade.colorRate);
         f60 = s2->fade.currentScalar;
         f64 = s2->fade.targetScalar;
         s2->fade.currentScalar = f60 + (f64 - f60) * s2->fade.scalarRate;
@@ -223,16 +199,7 @@ void BLUR_DRAW(EgoIter *arg0) {
         set_v30:
             VU0_COPY_VEC_VF31(s2->fade.currentColor, s2->fade.targetColor);
         } else {
-            __asm__ volatile(
-                "lqc2 $vf31, 0x0(%0)\n\t"
-                "lqc2 $vf30, 0x0(%1)\n\t"
-                "lqc2 $vf29, 0x0(%2)\n\t"
-                "vmulx.xyzw $vf30, $vf30, $vf29x\n\t"
-                "vadd.xyzw $vf31, $vf31, $vf30\n\t"
-                "vaddx.y $vf29, $vf29, $vf29x\n\t"
-                "sqc2 $vf31, 0x0(%0)\n\t"
-                "sqc2 $vf29, 0x0(%2)"
-                : : "r"(s2->fade.currentColor), "r"(s2->fade.colorDelta), "r"(&s2->fade.colorRate) : "memory");
+            OVL_STEP(s2->fade.currentColor, s2->fade.colorDelta, &s2->fade.colorRate);
             if (t >= 1.0f) {
                 goto set_v30; /* goto: shared color clamp path with already-finished branch */
             }

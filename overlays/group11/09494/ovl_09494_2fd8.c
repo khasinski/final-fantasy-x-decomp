@@ -1,9 +1,10 @@
 #include "color_track.h"
 #include "common.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 static inline void copy_vec_from_sp(void *dst, void *src) {
-    __asm__ volatile("lq $7, %0" : : "m"(*(u_long128 *)src), "r"(dst) : "$7", "memory");
+    OVL_LQ_A3_M(dst, src);
     MMI_COPY_SQ_A3(dst);
 }
 
@@ -77,7 +78,7 @@ void func_01B02FD8(void)
         {
             /* DEBT(REG): Use v1 for the quadword destination. */
             register float *f460 __asm__("$3") = s2->f390.fD0;
-            __asm__ volatile("lq $7, 0(%0)" : : "r"(s3), "r"(f460) : "$7", "memory");
+            OVL_LQ_A3_IN2(f460, s3);
             MMI_COPY_SQ_A3(f460);
         }
         f390->fC4 = s2->f1F10;

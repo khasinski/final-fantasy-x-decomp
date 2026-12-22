@@ -2,6 +2,7 @@
 #include "vu0.h"
 #include "ffx/yi_image.h"
 #include "trail_effect.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     float x, y, z, w;
@@ -24,29 +25,7 @@ extern void *op1_md_draw(OmdH *, TrailDraw *);
 static inline void section(Vec *delta, Vec *side, const Vec *next, const Vec *prev)
 {
     u32 tmp;
-    __asm__ volatile (
-        "lqc2 $vf31,0(%4)\n\t"
-        "lqc2 $vf30,0(%3)\n\t"
-        "vsub.xyzw $vf29,$vf31,$vf30\n\t"
-        "vmul.xz $vf31,$vf29,$vf29\n\t"
-        "vaddz.x $vf30,$vf31,$vf31z\n\t"
-        "vsqrt Q,$vf30x\n\t"
-        "vwaitq\n\t"
-        "vaddq.y $vf30,$vf0,Q\n\t"
-        "vdiv Q,$vf0w,$vf30y\n\t"
-        "lui %0,0x3f00\n\t"
-        "qmtc2 %0,$vf31\n\t"
-        "vsubw.z $vf31,$vf0,$vf0w\n\t"
-        "vwaitq\n\t"
-        "vmulq.xz $vf30,$vf29,Q\n\t"
-        "sqc2 $vf30,0(%2)\n\t"
-        "lqc2 $vf29,0(%2)\n\t"
-        "vadd.xz $vf30,$vf30,$vf29\n\t"
-        "vmulx.xz $vf30,$vf29,$vf31x\n\t"
-        "vaddz.x $vf31,$vf0,$vf30z\n\t"
-        "vmulx.z $vf31,$vf31,$vf30x\n\t"
-        "sqc2 $vf31,0(%1)"
-        : "=&r"(tmp) : "r"(side), "r"(delta), "r"(prev), "r"(next) : "memory");
+    OVL_TRAIL_SIDE(side, delta, prev, next, tmp);
 }
 
 void DRAW_GAP_TRAIL(TrailEffect *e, int unused)

@@ -3,6 +3,7 @@
 #include "vu0.h"
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 
 extern u8 D_01B17DF0[];
 extern u8 D_01C03DD0[];
@@ -97,13 +98,7 @@ void func_01B060C0(void) {
     obj = sub->items;
     for (i = 0; i < 3; i++, obj++) {
 
-        __asm__ volatile("lq       $7, 0(%1)\n"
-                         "sq       $7, 0(%0)\n"
-                         "lq       $7, 0(%3)\n"
-                         "sq       $7, 0(%2)"
-                         :
-                         : "r"(&obj->position), "r"(&v0), "r"(&obj->motion.destination), "r"(&v1)
-                         : "$7", "memory");
+        OVL_COPY_VEC2_A3(&obj->position, &v0, &obj->motion.destination, &v1);
 
         switch (i) {
         case 0:

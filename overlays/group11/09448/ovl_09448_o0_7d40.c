@@ -3,6 +3,7 @@
 #include "model_light_fade.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     ModelLight *obj;
 } EgoFadeArg;
@@ -16,17 +17,7 @@ void EgoBgVal_restore(register EgoFadeArg *arg)
     int amb[4] __attribute__((aligned(16)));
 
     func_01B08500(arg->obj);
-    __asm__ volatile (
-        "vaddw.xyz $vf31, $vf0, $vf0\n\t"
-        "vmove.w $vf31, $vf0\n\t"
-        "sqc2 $vf31, 0x0(%0)\n\t"
-        "lqc2 $vf31, 0x0(%2)\n\t"
-        "vftoi0.xyzw $vf31, $vf31\n\t"
-        "sqc2 $vf31, 0x0(%1)\n\t"
-        :
-        : "r"(one), "r"(amb), "r"(arg->obj->originalAmbient)
-        : "memory"
-    );
+    OVL_ONE_FTOI0_OUT_SECOND(one, arg->obj->originalAmbient, amb);
     yiSetBackColor(arg->obj->originalColor);
     yiSetColorScale(one);
     yiRenderDisable(4);

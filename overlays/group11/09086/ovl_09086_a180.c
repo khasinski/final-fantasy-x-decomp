@@ -1,6 +1,7 @@
 #include "p6_overlay.h"
 #include "vu0.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 
 extern EgoClass D_01B057B0; /* EgoCamMat */
 extern void EgoNode_append_child(void *);
@@ -119,15 +120,7 @@ void func_01B0A180(ArgA180 *a0)
     m[1] = s4;
     EgoNode_append_child(m);
 
-    __asm__ volatile(
-        "vaddw.xyz $vf31xyz, $vf0xyz, $vf0w\n\t"
-        "sqc2 $vf0, 0(%0)\n\t"
-        "sqc2 $vf0, 0(%2)\n\t"
-        "vmove.w $vf31w, $vf0w\n\t"
-        "sqc2 $vf31, 0(%1)"
-        :
-        : "r"(s0->x200), "r"(s0->x1D0), "r"(s0->x1A0)
-        : "memory");
+    OVL_STORE_UNIT_W_ONE(s0->x200, s0->x1D0, s0->x1A0);
 
     s0->b17C = 0;
     {

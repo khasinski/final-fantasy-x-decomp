@@ -1,42 +1,12 @@
 /* Shared P6 -O0 helper (137 instances): VU0 4x4 matrix multiply with lock/unlock. */
 #include "p6_overlay.h"
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 
 
 void ego_mtx_mul(register void *out, register void *m0, register void *m1)
 {
     DIntr();
-    __asm__ volatile(
-        ".set noreorder\n\t"
-        "lqc2 $vf31, 0(%2)\n\t"
-        "lqc2 $vf27, 0(%1)\n\t"
-        "lqc2 $vf28, 16(%1)\n\t"
-        "lqc2 $vf29, 32(%1)\n\t"
-        "lqc2 $vf30, 48(%1)\n\t"
-        "vmulax.xyzw ACC, $vf27, $vf31x\n\t"
-        "vmadday.xyzw ACC, $vf28, $vf31y\n\t"
-        "vmaddaz.xyzw ACC, $vf29, $vf31z\n\t"
-        "vmaddw.xyzw $vf26, $vf30, $vf31w\n\t"
-        "lqc2 $vf31, 16(%2)\n\t"
-        "sqc2 $vf26, 0(%0)\n\t"
-        "vmulax.xyzw ACC, $vf27, $vf31x\n\t"
-        "vmadday.xyzw ACC, $vf28, $vf31y\n\t"
-        "vmaddaz.xyzw ACC, $vf29, $vf31z\n\t"
-        "vmaddw.xyzw $vf26, $vf30, $vf31w\n\t"
-        "lqc2 $vf31, 32(%2)\n\t"
-        "sqc2 $vf26, 16(%0)\n\t"
-        "vmulax.xyzw ACC, $vf27, $vf31x\n\t"
-        "vmadday.xyzw ACC, $vf28, $vf31y\n\t"
-        "vmaddaz.xyzw ACC, $vf29, $vf31z\n\t"
-        "vmaddw.xyzw $vf26, $vf30, $vf31w\n\t"
-        "lqc2 $vf31, 48(%2)\n\t"
-        "sqc2 $vf26, 32(%0)\n\t"
-        "vmulax.xyzw ACC, $vf27, $vf31x\n\t"
-        "vmadday.xyzw ACC, $vf28, $vf31y\n\t"
-        "vmaddaz.xyzw ACC, $vf29, $vf31z\n\t"
-        "vmaddw.xyzw $vf26, $vf30, $vf31w\n\t"
-        "sqc2 $vf26, 48(%0)\n\t"
-        ".set reorder"
-        : : "r"(out), "r"(m0), "r"(m1) : "memory");
+    OVL_MUL_MATRIX_NR(out, m0, m1);
     EIntr();
 }
