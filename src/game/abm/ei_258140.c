@@ -1,7 +1,7 @@
 /* tu_282 0x258140-0x25aeb0: low; ~ei (config/tu_map.tsv) */
 #include "common.h"
 #include "ffx/oef2_range.h"
-#include "vu0.h"
+#include "abm_vu0.h"
 #include "ffx/particle_vector.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
@@ -367,46 +367,14 @@ void AbmapUpdateMovingChrPos(float *out, float *p0, float *p1, float *center, fl
 
     {
         register u32 r2 __asm__("$2"); /* DEBT(REG): preserve the VU0 normalization result register */
-        __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                         "vadd.xyz $vf8, $vf0, $vf10\n"
-                         "vmul.xyz $vf10, $vf10, $vf10\n"
-                         "vmove.xyz $vf9, $vf10\n"
-                         "vaddx.y  $vf9, $vf9, $vf9x\n"
-                         "vaddy.z  $vf9, $vf9, $vf9y\n"
-                         "vsqrt    Q, $vf9z\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf10, $vf0, Q\n"
-                         "qmfc2.ni %0, $vf10\n"
-                         "vdiv     Q, $vf0w, $vf10x\n"
-                         "vwaitq\n"
-                         "vmulq.xyz $vf9, $vf8, Q\n"
-                         "sqc2     $vf9, 0(%1)"
-                         : "=&r"(r2)
-                         : "r"(v0)
-                         : "memory");
+        VU0_ABM_NORMALIZE_XYZ(r2, v0);
         tmp_l0 = r2;
     }
     l0 = *(float *)&tmp_l0;
     {
         float *p = v1;
         register u32 r3 __asm__("$3"); /* DEBT(REG): preserve the VU0 normalization result register */
-        __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                         "vadd.xyz $vf8, $vf0, $vf10\n"
-                         "vmul.xyz $vf10, $vf10, $vf10\n"
-                         "vmove.xyz $vf9, $vf10\n"
-                         "vaddx.y  $vf9, $vf9, $vf9x\n"
-                         "vaddy.z  $vf9, $vf9, $vf9y\n"
-                         "vsqrt    Q, $vf9z\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf10, $vf0, Q\n"
-                         "qmfc2.ni %0, $vf10\n"
-                         "vdiv     Q, $vf0w, $vf10x\n"
-                         "vwaitq\n"
-                         "vmulq.xyz $vf9, $vf8, Q\n"
-                         "sqc2     $vf9, 0(%1)"
-                         : "=&r"(r3)
-                         : "r"(p)
-                         : "memory");
+        VU0_ABM_NORMALIZE_XYZ(r3, p);
         tmp_l1 = r3;
     }
     l1 = *(float *)&tmp_l1;
@@ -441,23 +409,7 @@ AbmLinkSample *AbmapCalcLinkPointsStraight(AbmLinkSample *sample, float *v0, flo
     diff[1] = v1[1] - v0[1];
     diff[2] = 0.0f;
     diff[3] = 1.0f;
-    __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                     "vadd.xyz $vf8, $vf0, $vf10\n"
-                     "vmul.xyz $vf10, $vf10, $vf10\n"
-                     "vmove.xyz $vf9, $vf10\n"
-                     "vaddx.y  $vf9, $vf9, $vf9x\n"
-                     "vaddy.z  $vf9, $vf9, $vf9y\n"
-                     "vsqrt    Q, $vf9z\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf10, $vf0, Q\n"
-                     "qmfc2.ni %0, $vf10\n"
-                     "vdiv     Q, $vf0w, $vf10x\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf9, $vf8, Q\n"
-                     "sqc2     $vf9, 0(%1)"
-                     : "=&r"(tmp)
-                     : "r"(diff)
-                     : "memory");
+    VU0_ABM_NORMALIZE_XYZ(tmp, diff);
 
     nx = diff[0];
     ny = diff[1];
@@ -483,23 +435,6 @@ AbmLinkSample *AbmapCalcLinkPointsStraight(AbmLinkSample *sample, float *v0, flo
     sample->point.leftY = nx;
     return sample + 1;
 }
-
-/* normalize the xyz of *p in place (VU0), len = its length (raw float bits); one macro per instruction */
-#define NORMALIZE_258FB8(p, len) \
-    VU0_LQC2(10, 0, p); \
-    VU0_OP("vadd.xyz $vf8, $vf0, $vf10"); \
-    VU0_OP("vmul.xyz $vf10, $vf10, $vf10"); \
-    VU0_OP("vmove.xyz $vf9, $vf10"); \
-    VU0_OP("vaddx.y $vf9, $vf9, $vf9x"); \
-    VU0_OP("vaddy.z $vf9, $vf9, $vf9y"); \
-    VU0_OP("vsqrt Q, $vf9z"); \
-    VU0_OP("vwaitq"); \
-    VU0_OP("vaddq.x $vf10, $vf0, Q"); \
-    VU0_QMFC2_NI(len, 10); \
-    VU0_OP("vdiv Q, $vf0w, $vf10x"); \
-    VU0_OP("vwaitq"); \
-    VU0_OP("vmulq.xyz $vf9, $vf8, Q"); \
-    VU0_SQC2(9, 0, p)
 
 AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float *p1, float *center, float r0, float r1, u8 *cnt)
 {
@@ -544,14 +479,14 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
     {
         float *p = v0;
         register u32 r3 __asm__("$3"); /* DEBT(REG): preserve the VU0 normalization result register */
-        NORMALIZE_258FB8(p, r3);
+        VU0_ABM_NORMALIZE_XYZ_SPLIT(r3, p);
         tmp_l0 = r3;
     }
     l0 = *(float *)&tmp_l0;
     {
         float *p = v1;
         register u32 r2 __asm__("$2"); /* DEBT(REG): preserve the VU0 normalization result register */
-        NORMALIZE_258FB8(p, r2);
+        VU0_ABM_NORMALIZE_XYZ_SPLIT(r2, p);
         tmp_l1 = r2;
     }
     l1 = *(float *)&tmp_l1;
@@ -619,17 +554,17 @@ AbmLinkSample *AbmapCalcLinkPointsCurved(AbmLinkSample *sample, float *p0, float
         t0[1] = q[1] - *(q - 1);
         t0[2] = 0;
         t0[3] = 1.0f;
-        NORMALIZE_258FB8(t0, dummy);
+        VU0_ABM_NORMALIZE_XYZ_SPLIT(dummy, t0);
         t1[0] = q[2] - q[0];
         t1[1] = nq[1] - q[1];
         t1[2] = 0;
         t1[3] = 1.0f;
-        NORMALIZE_258FB8(t1, dummy);
+        VU0_ABM_NORMALIZE_XYZ_SPLIT(dummy, t1);
         t0[0] = t0[0] + t1[0];
         t0[1] = t0[1] + t1[1];
         t0[2] = 0;
         t0[3] = 1.0f;
-        NORMALIZE_258FB8(t0, dummy);
+        VU0_ABM_NORMALIZE_XYZ_SPLIT(dummy, t0);
         sample->point.x = q[0];
         i--;
         sample->point.y = q[1];
@@ -847,19 +782,7 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
     {
         u8 *m = lpamng->m113D0;
         float *p = obj->v10;
-        __asm__ volatile("lqc2     $vf27, 0(%0)\n"
-                         "lqc2     $vf28, 0(%1)\n"
-                         "lqc2     $vf29, 0x10(%1)\n"
-                         "lqc2     $vf30, 0x20(%1)\n"
-                         "lqc2     $vf31, 0x30(%1)\n"
-                         "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                         "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                         "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                         "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                         "sqc2     $vf26, 0(%2)"
-                         :
-                         : "r"(p), "r"(m), "r"(v)
-                         : "memory");
+        VU0_ABM_APPLY_POINT_SRC_FIRST(v, m, p);
     }
     if (v[3] <= 0.0f) {
         out[0] = 100000000000.0f;
@@ -867,16 +790,7 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
     }
     {
         u32 w;
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf4, 0(%2)\n"
-                         "qmtc2.ni %0, $vf5\n"
-                         "vdiv     Q, $vf0w, $vf5x\n"
-                         "vwaitq\n"
-                         "vmulq.xyz $vf4, $vf4, Q\n"
-                         "sqc2     $vf4, 0(%2)"
-                         : "=&r"(w)
-                         : "f"(v[3]), "r"(v)
-                         : "memory");
+        VU0_ABM_PERSP_DIV_TMP(v, v[3], w);
     }
     x = v[0] + (float)(obj->labelOffsetX16 >> 4);
     y = v[1] + (float)(obj->labelOffsetY16 >> 4);
