@@ -68,7 +68,7 @@ int func_01B0CEE0(MsgCEE0 *a0)
 {
     NodeCE90 *s2 = a0->node;
     void *s1 = s2->p68->p58;
-    int v1 = func_002A7120((int)s1, a0->f14, 0);
+    int v1 = func_002A7120(s1, a0->f14, 0);
 
     if (a0->f08 < v1) {
         return;
