@@ -105,14 +105,17 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
     s0->transform[0].order = 1;
 
     {
-        void **p = args;
-        p[0] = s0->effect[0];
-        p[1] = D_01B00998;
-        p[2] = firstTransform;
-        p[3] = D_01B18A6C;
-        p[4] = D_01B18A40;
-        p[5] = (void *)D_01B00590[fp];
-        func_01B16528(p);
+        struct {
+            void *p[5];
+            s32 mode;
+        } *part = (void *)args;
+        part->p[0] = s0->effect[0];
+        part->p[1] = D_01B00998;
+        part->p[2] = firstTransform;
+        part->p[3] = D_01B18A6C;
+        part->p[4] = D_01B18A40;
+        part->mode = D_01B00590[fp];
+        func_01B16528(part);
     }
 
     args[0] = secondOrigin;
@@ -160,14 +163,17 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
     s0->transform[1].order = 1;
 
     {
-        void **p = args;
-        p[0] = s0->effect[1];
-        p[1] = D_01B00998;
-        p[2] = secondTransform;
-        p[3] = D_01B18A6C;
-        p[4] = D_01B18A40;
-        p[5] = (void *)D_01B00590[fp];
-        func_01B16528(p);
+        struct {
+            void *p[5];
+            s32 mode;
+        } *part = (void *)args;
+        part->p[0] = s0->effect[1];
+        part->p[1] = D_01B00998;
+        part->p[2] = secondTransform;
+        part->p[3] = D_01B18A6C;
+        part->p[4] = D_01B18A40;
+        part->mode = D_01B00590[fp];
+        func_01B16528(part);
     }
 
     args[0] = sharedOrigin;
