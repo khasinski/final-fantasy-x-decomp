@@ -2,7 +2,7 @@
 #define OVL_09245_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09245. */
-extern void *D_01B00670;
+extern s32 D_01B00670;
 extern unsigned char D_01B00790[];
 extern unsigned char D_01B007C0[];
 extern unsigned char D_01B00820[];

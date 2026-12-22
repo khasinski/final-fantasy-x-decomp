@@ -227,7 +227,7 @@ retry:
             D_01B01260.f54 = ctx->f38;
             func_001CE428(ctx->p1C->id, 0x100);
             func_001CE050(ctx->p1C->id, 0x38);
-            func_001C5E90((int)D_01B00670, ctx->p1C->id, 2);
+            func_001C5E90(D_01B00670, ctx->p1C->id, 2);
             {
                 u32 st = ctx->state;
                 ctx->timer = 0;

@@ -104,10 +104,17 @@ static __inline__ void call_d028(void *p) { void *m = p; func_01B0D028(&m); }
 typedef struct {
     void *a;
     void *b;
-    void *c;
+    s32 c;
     u8 d;
     u8 pad[3];
 } Msg5F48;
+
+typedef struct {
+    void *a;
+    void *b;
+    s32 c;
+    void *d;
+} Msg4930;
 
 typedef struct {
     void *a;
@@ -134,6 +141,7 @@ typedef struct {
 
 typedef union {
     void *p[5];
+    Msg4930 m4930;
     Msg5F48 m5f48;
     Msg5E30 m5e30;
     Msg5A08 m50;
@@ -159,10 +167,16 @@ typedef union {
     } s20;
 } StackFrame3628;
 
+/* DEBT(TYPE): pinned $6 holds BFD0 flag (s32) and pA90 table pointer across case 51 and case 21. */
+typedef union {
+    s32 i;
+    Ovl09245Table *p;
+} Reg3628Flag;
+
 void func_01B03628(Ovl09245Arg3628 *arg)
 {
     register void *r2_7_1 __asm__("$7"); /* DEBT(REG): keep D_01B0E3BC / arg3 in $a3 in case 21 BFD0 and func_01B03308 */
-    register s32 flag __asm__("$6"); /* DEBT(REG): keep BFD0 flag / arg2 in $a2 in case 51 and case 21 */
+    register Reg3628Flag flag __asm__("$6"); /* DEBT(REG): keep BFD0 flag / arg2 in $a2 in case 51 and case 21 */
     register u8 *a68 __asm__("$3"); /* DEBT(REG): keep D_01B00A68 in $v1 in case 51 and case 21 BFD0 */
     register u8 *r_17_1 __asm__("$17"); /* DEBT(REG): keep D_01B00A48 (case 0) and D_01B02078 (case 51) in $s1 */
     StackFrame3628 st;
@@ -178,11 +192,11 @@ retry:
         {
             s32 count;
             {
-                st.p[1] = D_01B00A48;
-                st.p[2] = D_01B00670;
-                st.p[3] = (void *)0x10;
-                st.p[0] = pA90;
-                func_01B04930(st.p);
+                st.m4930.b = D_01B00A48;
+                st.m4930.c = D_01B00670;
+                st.m4930.d = (void *)0x10;
+                st.m4930.a = pA90;
+                func_01B04930(&st.m4930);
             }
             count = pA90->count;
             for (i = 0; i < count; i++) {
@@ -404,14 +418,14 @@ retry:
                 e390 = D_01B0E390;
                 st.s10.u10.p[0] = p1D50;
                 __asm__(""); /* DEBT(ORDER): preserve retail instruction schedule across adjacent setup/stores */
-                flag = 1;
+                flag.i = 1;
                 cmd[1] = a68;
                 a0 = cmd;
                 __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): place move a0,s0 at exact retail slot before msg stores */
                 st.s10.u10.p[2] = p19B0;
                 st.s10.u10.p[3] = e3bc;
                 cmd[4] = e390;
-                cmd[5] = (void *)flag;
+                ((s32 *)cmd)[5] = flag.i;
                 func_01B0BFD0(a0);
             }
 
@@ -521,14 +535,14 @@ retry:
                         e390 = D_01B0E390;
                         st.s10.u10.p[0] = p1C50;
                         __asm__(""); /* DEBT(ORDER): preserve retail instruction schedule across adjacent setup/stores */
-                        flag = 2;
+                        flag.i = 2;
                         cmd[1] = a68;
                         a0 = cmd;
                         __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): place move a0,s0 at exact retail slot before msg stores */
                         st.s10.u10.p[2] = p1860;
                         st.s10.u10.p[3] = r2_7_1;
                         cmd[4] = e390;
-                        cmd[5] = (void *)flag;
+                        ((s32 *)cmd)[5] = flag.i;
                         func_01B0BFD0(a0);
                     }
 
@@ -553,12 +567,12 @@ retry:
                 }
                 {
                     __asm__("" : "=r"(r2_7_1) : "0"(p1120)); /* DEBT(ORDER): keep move a3,s6 before addiu a0,8424 for func_01B03308 */
-                    flag = (s32)pA90;
-                    func_01B03308(D_01B020E8, ctx->p1C, (Ovl09245Table *)flag, r2_7_1);
+                    flag.p = pA90;
+                    func_01B03308(D_01B020E8, ctx->p1C, flag.p, r2_7_1);
                 }
                 func_001B6210(D_01B00680, 0);
             } else {
-                func_001C5E90((int)D_01B00670, -5, 0);
+                func_001C5E90(D_01B00670, -5, 0);
                 call_4778(D_01B00FC0);
                 call_4598(D_01B00FC0);
             }
