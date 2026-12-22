@@ -132,7 +132,7 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     func_002DA610(0, 0);
 
     for (i = 0; i < 2; i++) {
-        p = (StripQword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (i & 1) == 0 ? (StripQword *)0x70000000 : (StripQword *)0x70002000;
         p->q = 0;
         p->w[0] = 0x7000001A;
         p++;
@@ -176,7 +176,7 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
         int halfHeight;
         int upperDisplacement, lowerBase, middleBase;
 
-        p = (StripQword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (i & 1) == 0 ? (StripQword *)0x70000000 : (StripQword *)0x70002000;
         packet = p;
         p += 2;
         row = func_002EFD78() % 417;
