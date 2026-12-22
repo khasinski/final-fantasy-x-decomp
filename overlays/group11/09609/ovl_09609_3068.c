@@ -4,9 +4,9 @@
 #include "ovl_qword.h"
 #include "ovl_resident.h"
 
-extern void func_01B02E18(s32, s32, s32, s32, s32, s32, s32);
+extern void reels_slot_draw_frame_border(s32, s32, s32, s32, s32, s32, s32);
 
-void func_01B03068(s32 x, s32 y) {
+void reels_slot_draw_reel_shade(s32 x, s32 y) {
     DmaChannel *ch;
     Qword *p;
     s32 x0, x1;
@@ -141,5 +141,5 @@ void func_01B03068(s32 x, s32 y) {
 
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
-    func_01B02E18(x, y, 0x37, 0x69, 0xC0, 0x50, 0x80);
+    reels_slot_draw_frame_border(x, y, 0x37, 0x69, 0xC0, 0x50, 0x80);
 }

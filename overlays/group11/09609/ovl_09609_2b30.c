@@ -16,7 +16,7 @@ extern SymTex D_01B00A58[];
 extern Oef2Hdr D_01C03DD0;
 
 
-void func_01B02B30(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 alpha) {
+void reels_slot_draw_symbol(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 alpha) {
     DmaChannel *ch;
     Qword *p;
     SymTex *t;

@@ -33,7 +33,7 @@ typedef struct {
 extern u8 D_01B009F8[];
 extern u8 D_01B00A40[];
 
-void func_01B02168(Unk2168Work *work) {
+void reels_slot_group_init(Unk2168Work *work) {
     s32 idx = work->unk200;
     Unk2168Slot *slot = &work->slots[idx];
     Unk2168Entry *e;

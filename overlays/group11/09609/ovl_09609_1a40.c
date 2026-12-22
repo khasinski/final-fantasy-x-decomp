@@ -12,7 +12,7 @@ extern void effect_framebuffer_capture(void);
 extern void effect_framebuffer_restore(void);
 extern void TOBtlDrawWakkaLimitWindow(void);
 
-void func_01B01A40(void *arg0, void *arg1) {
+void reels_limit_window_draw(void *arg0, void *arg1) {
     s32 y2;
     DmaChannel *ch;
     Qword *p;

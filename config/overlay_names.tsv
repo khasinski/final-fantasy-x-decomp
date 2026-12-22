@@ -1108,3 +1108,31 @@ overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44a8	vu0_env_tri_set_pkt_buf	S
 overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44c0	vu0_env_tri_set_rot	Sets X/Y environment-map rotation angles (Z/W cleared to 0) for the VU0 env-map triangle renderer
 overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44e0	vu0_env_tri_add_rot	Adds dx/dy deltas to the VU0 env-map rotation vector with [-pi, pi] wraparound
 overlays/group11/09128/ovl_09128_45b8.c	ovl_09128_45b8	vu0_env_tri_draw	VU0 two-pass textured/env-mapped triangle renderer transforming vertices/normals, clipping in VU0, and queuing packets via op_packet_add_ot_model
+overlays/group11/09609/ovl_09609_ab30.c	func_01B0AB30	effect_controller_get_hist	Returns accumulated controller held-button history D_01B12E90[i] populated by effect_controller_poll_history
+overlays/group11/09609/ovl_09609_ab30.c	func_01B0AB48	effect_controller_get_rept_hist	Returns accumulated controller repeat history D_01B12E98[i] populated by effect_controller_poll_history
+overlays/group11/09609/ovl_09609_ab30.c	func_01B0AB60	effect_controller_get_trig_hist	Returns accumulated controller trigger history D_01B12EA0[i] populated by effect_controller_poll_history
+overlays/group11/09609/ovl_09609_1350.c	func_01B01350	reels_overdrive_ovl_init	09609-family Wakka Overdrive entrypoint initializing targets, pools, VRAM, extra OEF2 textures, and dual OEF2 sound cues
+overlays/group11/09609/ovl_09609_01b06380.c	func_01B06380	reels_overdrive_cue_extra_tex	Sets secondary Reels OEF2 archive D_01C03DD0 and cues textures 0..0x16
+overlays/group11/09609/ovl_09609_01b06380.c	func_01B063B8	reels_overdrive_scene_init	Initializes 09609 FlightScene buffers, particle manager, weapon MDC, extra OEF2 sound cues 2..0x16, particle pool, and tasks
+overlays/group11/09609/ovl_09609_1a40.c	func_01B01A40	reels_limit_window_draw	After-OT3D callback capturing/restoring framebuffer, pausing scene, drawing dim overlay, and calling TOBtlDrawWakkaLimitWindow
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B01EE8	reels_limit_window_init	Initializes Wakka limit window state, registers reels_limit_window_draw via op_func_after_ot3d_set, and clears Sg_SetFocus
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B01F58	reels_limit_window_step	EffectScript state machine opening Wakka limit window, running slot reels, closing window, and resuming script
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B02078	reels_limit_window_free	Unpauses scene via Sg_SetPause(0) and frees the limit window op_func_after_ot3d handle
+overlays/group11/09609/ovl_09609_20c0.c	func_01B020C0	reels_slot_start	Queries MsGetChrReelKind, initializes SlotMgr reel kind and active flags, and registers reels_slot_draw via op_func_after_ot3d_set
+overlays/group11/09609/ovl_09609_01b02168.c	func_01B02168	reels_slot_group_init	Selects reel symbol table for kind 0..3 and initializes all 3 reels and layout fields in the active SlotMgr group
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02248	reels_slot_group_spin_start	Starts 20-frame spin-up ramp (state=1) on all 3 reels in a ReelGroup
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02280	reels_slot_group_spin_step	Steps spinning reels, stops next reel on confirm button (0x20) or timer expiry, plays stop SE, and animates stop bounce
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B024A8	reels_slot_get_symbol	Returns the currently centered symbol ID from a Reel's cyclic ReelTbl
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B024D0	reels_slot_group_check_match	Checks whether all 3 reels in a ReelGroup stopped on the same symbol and stores result in grp->unk70
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02550	reels_slot_group_step	State machine sliding a ReelGroup in, running timer and spin, playing TOBtlStartWakkaSuccessAnm on 3-match, and sliding out
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02818	reels_slot_update	Top-level SlotMgr state machine stepping through ReelGroups, committing MsSetReelResult, and freeing the draw callback
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02900	reels_slot_commit_result	Collects stopped reel symbols into a 12-byte result array and submits them with remaining time to MsSetReelResult
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02A10	effect_gs_set_test_always	Submits a DMA2 GIF packet setting GS TEST_1 (0x47) to 0x3000D for 2D UI rendering
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02AA0	effect_gs_restore_test	Submits a DMA2 GIF packet restoring GS TEST_1 (0x47) from g_GsEnvInitPacket[12]
+overlays/group11/09609/ovl_09609_2b30.c	func_01B02B30	reels_slot_draw_symbol	Draws a textured quad for reel symbol ID from D_01B00A58[sym] via DMA2 GIF packet
+overlays/group11/09609/ovl_09609_2e18.c	func_01B02E18	reels_slot_draw_frame_border	Draws a 2-color nested rectangular line border via DMA2 GIF packet
+overlays/group11/09609/ovl_09609_3068.c	func_01B03068	reels_slot_draw_reel_shade	Draws top/bottom cylindrical shadow gradients over a reel window and outlines it with reels_slot_draw_frame_border
+overlays/group11/09609/ovl_09609_3318.c	func_01B03318	reels_slot_draw_reel	Sets GS SCISSOR_1 to reel bounds, draws 4 scrolling symbols with pulsing highlight on symbol 10, restores scissor, and draws shade
+overlays/group11/09609/ovl_09609_35f0.c	func_01B035F0	reels_slot_draw_result_strip	Draws a compact 3-symbol result strip with 8-frame fade-in and rectangular border
+overlays/group11/09609/ovl_09609_35f0.c	func_01B036E0	reels_slot_draw	After-OT3D draw callback uploading symbol textures/CLUTs 0xC..0x16 and drawing active reels and completed result strips
+overlays/group11/09609/ovl_09609_4478.c	func_01B04478	reels_elem_hit_start_with_se	Variant of reels_elem_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration

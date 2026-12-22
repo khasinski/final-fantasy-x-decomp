@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 
 
-void func_01B02E18(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 a) {
+void reels_slot_draw_frame_border(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 a) {
     DmaChannel *ch;
     Qword *p;
     s32 bx, by;

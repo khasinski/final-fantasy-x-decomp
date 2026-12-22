@@ -16,22 +16,22 @@ extern void TOBtlOpenWakkaLimitWindow(void);
 extern void TOBtlCloseWakkaLimitWindow(void);
 extern s32 TOBtlGetWakkaLimitWindowStatus(void);
 extern void func_01B01550(void);
-extern void func_01B01A40(void *arg0, void *arg1);
-extern void func_01B020C0(void);
-extern s32 func_01B02818(void);
+extern void reels_limit_window_draw(void *arg0, void *arg1);
+extern void reels_slot_start(void);
+extern s32 reels_slot_update(void);
 extern void effect_target_get_chr_id(s32);
 
-void func_01B01EE8(void) {
+void reels_limit_window_init(void) {
     D_01B0E1A0 = 0;
     D_01B0E1A4 = 0;
     D_01B0E1A8 = 0;
     D_01B0E19C = 10;
-    D_01B0E198 = op_func_after_ot3d_set(func_01B01A40, 0, 0, 0);
+    D_01B0E198 = op_func_after_ot3d_set(reels_limit_window_draw, 0, 0, 0);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
 }
 
-void func_01B01F58(EffectScript *arg0) {
+void reels_limit_window_step(EffectScript *arg0) {
     effect_target_get_chr_id(-1);
     switch (D_01B0E1A0) {
     case 0:
@@ -45,12 +45,12 @@ void func_01B01F58(EffectScript *arg0) {
         break;
     case 1:
         if (TOBtlGetWakkaLimitWindowStatus() == 1) {
-            func_01B020C0();
+            reels_slot_start();
             D_01B0E1A0 = 2;
         }
         break;
     case 2:
-        if (func_01B02818() == 1) {
+        if (reels_slot_update() == 1) {
             TOBtlCloseWakkaLimitWindow();
             D_01B0E1A8 = 0;
             D_01B0E19C = 0;
@@ -69,7 +69,7 @@ void func_01B01F58(EffectScript *arg0) {
     }
 }
 
-void func_01B02078(void) {
+void reels_limit_window_free(void) {
     Sg_SetPause(0);
     op_func_after_ot3d_free(D_01B0E198);
     D_01B0E198 = -1;

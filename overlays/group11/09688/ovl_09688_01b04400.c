@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src)
 }
 #define COPY_VEC(dst, src) copy_vec((dst), (src))
 
-extern void func_01B04308(SceneMotion *a0, float *a1, s32 a2);
+extern void reels_elem_hit_start_with_se(SceneMotion *a0, float *a1, s32 a2);
 extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
 
@@ -37,7 +37,7 @@ void func_01B04400(P8Task *a0)
         COPY_VEC(ent->object.trans.f, v40);
         if (ent->remaining == 0) {
             s32 mode;
-            func_01B04308(ent, ent->rotation, sub->mode);
+            reels_elem_hit_start_with_se(ent, ent->rotation, sub->mode);
             particle_mgr_free(&D_01B0DBE0, &ent->object);
             mode = sub->mode;
             if (mode == 0) {

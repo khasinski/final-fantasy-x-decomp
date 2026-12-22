@@ -19,12 +19,12 @@ extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern void func_01B0D8B0(void *, s32);
 
-void func_01B06380(void) {
+void reels_overdrive_cue_extra_tex(void) {
     op_oef2_set2(&D_01C03DD0);
     effect_tex_clut_cue_range(&D_01C03DD0, 0, 0x16);
 }
 
-s32 func_01B063B8(void) {
+s32 reels_overdrive_scene_init(void) {
     P8Task *task;
     P8PppMgr *st;
     u8 *base = D_01C50C80;

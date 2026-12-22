@@ -18,13 +18,13 @@ typedef struct {
 } Unk20C0Work;
 
 extern s32 D_01B00AE0[];
-extern void D_01B036E0(void *arg0, void *arg1);
+extern void reels_slot_draw(void *arg0, void *arg1);
 extern s32 D_01B0DEA8;
 extern Unk20C0Work D_01B0DF88;
 
 extern int MsGetChrReelKind(int id);
 
-void func_01B020C0(void) {
+void reels_slot_start(void) {
     Unk20C0Work *w = &D_01B0DF88;
     Unk20C0Item *it;
     s32 idx;
@@ -40,5 +40,5 @@ void func_01B020C0(void) {
     for (i = 0; i < w->unk204; i++, it++) {
         it->unk74 = 0;
     }
-    D_01B0E194 = op_func_after_ot3d_set(D_01B036E0, 0, 0, 0);
+    D_01B0E194 = op_func_after_ot3d_set(reels_slot_draw, 0, 0, 0);
 }
