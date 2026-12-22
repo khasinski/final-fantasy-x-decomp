@@ -13,12 +13,19 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `include/common.h` | `SYNC`, `SYNC_P`, `SYNC_DMA`, `EI`, `DI`, `BREAK`, `VU0_STORE_VF0` |
 | `include/ffx/vu0_sg.h` | Loops of the Sg model library over indexed vertices |
 | `src/game/particle/eiProg/ppp_bmp_vu0.h`, `ppp_refract_vu0.h` | Packet builders of two particle drawers |
-| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h`, `opu/opu_mdc_break_vu0.h` | Model drawers, 131 statements, **no C version yet** |
+| `src/game/op/op_vu0.h`, `op_light_vu0.h` | Helpers of the effect runtime: colours, random numbers, GS words, character lighting |
+| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model and shape drawers. The C versions of the model drawers are in `op_md_c.h`, one routine per way of sending the packets |
+| `src/game/op/op_md_scratch.h` | The scratchpad block of the drawers: the EE layout, and the same members with wide pointers |
+| `src/game/op/opu/opu_mdc_break_vu0.h` | Break effect, **no C version yet** |
 
 A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` in one source file. SIMD code belongs in `vu0_math.h`.
 
 `python3 -P tests/test_vu0_helpers.py` checks the C versions: it takes the assembly from the headers, runs it in a small
 interpreter on random data and compares the result with the compiled C. Add a line to `CASES` for each new helper.
+`tests/test_op_draw_vu0.py` does the same for the model and shape drawers, with loops, pointers and the DMA channels. The number
+of random models per drawer is 8, `SEEDS=60` runs more. Both tests ignore lanes that the assembly fills from left-over registers.
+The C drawers differ from the assembly in two cases that the test avoids: a `ONE8` packet of more than 0xF0000 bytes (the original
+continues without a GIF tag), and a shape packet with no shapes (the original draws one).
 
 ## Rules for a helper
 
@@ -87,6 +94,6 @@ Pilot, done: `src/game/chr`, `src/game/main` and `src/game/particle`, except `ch
 3. `op/` without the model drawers (`op_2B4FF8`, `op_2B33F8`, `opf_2B0FC0`, `opp_2AF1D0` already have local inline functions: move them to the header).
 4. `abm/abm_25AEB0.c`, `op/opp_2AC750.c`, `op/opu/`: many single instructions around loops. Join them to whole operations first.
 5. `platform/ffx_2DC*`, `platform_2DC2B0.c`: library matrix functions and COP0. A port replaces whole functions here.
-6. `op_md_vu0.h`, `op_shape_vu0.h`, `opu_mdc_break_vu0.h`, `ke_2803C0.c`: long hand-scheduled blocks with register state and clip flags.
-   Write the C from the comments and test it like `ppp_refract_vu0.h`.
+6. `opu_mdc_break_vu0.h`, `ke_2803C0.c`: long hand-scheduled blocks with register state and clip flags.
+   Write the C from the comments and test it like `ppp_refract_vu0.h` or `op_md_vu0.h`.
 7. `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.
