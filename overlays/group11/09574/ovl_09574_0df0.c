@@ -7,7 +7,7 @@ typedef float sceVu0FVECTOR[4];
 
 extern float D_01B0079C;
 extern HeapMgr D_01B007E0;
-extern int D_01B00920;
+extern void *D_01B00920;
 extern int D_01B00928;
 
 
