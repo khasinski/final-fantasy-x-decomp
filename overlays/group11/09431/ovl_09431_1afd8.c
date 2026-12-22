@@ -13,12 +13,28 @@ extern void func_01B22728(void *);
 extern void func_01B28CC0(void *);
 extern void func_01B2BC98(void *);
 
+/* DEBT(TYPE): pinned $16 carries D_01B00B08 before the loop and i*4 -> &D_01B006B0[i] inside the loop. */
+typedef union {
+    u8 *p;
+    int *ip;
+    s32 i;
+} Reg1AFD8;
+
+typedef struct {
+    void *p0;
+    void *p1;
+    void *p2;
+    void *p3;
+    void *p4;
+    int variant;
+} MsgBC98;
+
 void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
 {
     void *msg[12];
     register u8 *rotation __asm__("$19") = obj + 0x6440; /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *base = obj + 0x64A0;
-    register u32 s0_val __asm__("$16");
+    register Reg1AFD8 s0_val __asm__("$16");
     register u8 *matrix __asm__("$21") = obj + 0x6620;
     u8 *basis = obj + 0x68C0;
     u8 *common;
@@ -37,12 +53,12 @@ void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
     msg[1] = obj;
     func_01B2D050(msg);
     i = 0;
-    s0_val = (u32)D_01B00B08;
+    s0_val.p = D_01B00B08;
 
     msg[0] = base;
-    msg[1] = (void *)s0_val;
+    msg[1] = s0_val.p;
     func_01B27870(msg);
-    common = (u8 *)s0_val;
+    common = s0_val.p;
     msg[0] = source;
     msg[1] = obj + 0x64C0;
     func_01B22728(msg);
@@ -59,14 +75,14 @@ void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
         defaultScale = D_01B00880;
         msg[8] = base;
         q[5] = defaultScale;
-        q[1] = (void *)s0_val;
+        q[1] = s0_val.p;
         scale = obj + 0x64D0;
         func_01B28CC0(q);
     }
     pos = obj + 0x6530;
     angles = D_01B006A8;
     while (i < 2) {
-        s0_val = i * 4;
+        s0_val.i = i * 4;
         i++;
         msg[0] = pos;
         msg[1] = common;
@@ -87,8 +103,8 @@ void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
             angle = -0x700;
             *(int *)(rotation + 0x20) = angle;
             *(int *)(rotation + 0x24) = 0;
-            s0_val = (u32)((u8 *)D_01B006B0 + s0_val);
-            *(int *)(rotation + 0x28) = *(int *)s0_val;
+            s0_val.ip = (int *)((u8 *)D_01B006B0 + s0_val.i);
+            *(int *)(rotation + 0x28) = *s0_val.ip;
 
             msg[0] = scale;
             msg[1] = common;
@@ -109,20 +125,21 @@ void ovl_09431_1afd8(u8 *obj, void *source, void *target, void *parent)
         scale += 0x30;
         func_01B28CC0(msg);
         {
+            MsgBC98 *m = (MsgBC98 *)msg;
             u8 *type;
             u8 *desc;
             int variant;
             desc = D_01B2E0A8;
-            msg[0] = model;
-            msg[2] = matrix;
-            msg[3] = D_01B2E0D4;
+            m->p0 = model;
+            m->p2 = matrix;
+            m->p3 = D_01B2E0D4;
             type = D_01B00B28;
             variant = 4;
             model += 0x100;
-            msg[1] = type;
-            msg[4] = desc;
-            msg[5] = (void *)variant;
-            func_01B2BC98(msg);
+            m->p1 = type;
+            m->p4 = desc;
+            m->variant = variant;
+            func_01B2BC98(m);
             matrix += 0x150;
         }
     }
