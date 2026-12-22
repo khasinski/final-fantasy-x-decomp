@@ -24,12 +24,13 @@ void func_01B04F20(void) {
     Burst *burst;
     int i;
     /* DEBT(REG): Keep accel/tag in $4 across disjoint live ranges. */
-    register u32 a0_tmp __asm__("$4");
+    /* DEBT(TYPE): pinned $4 holds float *acceleration then u32 mode tag. */
+    register union { float *p; u32 u; } a0_tmp __asm__("$4");
 
     {
         float *velocity = effect->emitter.velocity;
-        a0_tmp = (u32)effect->emitter.acceleration;
-        EMITTER_ADD_VECTOR(velocity, (float *)a0_tmp);
+        a0_tmp.p = effect->emitter.acceleration;
+        EMITTER_ADD_VECTOR(velocity, a0_tmp.p);
         EMITTER_ADD_VECTOR(effect->emitter.position, velocity);
     }
     func_002DD128(matrix);
@@ -64,17 +65,19 @@ void func_01B04F20(void) {
     func_01B08B18(D_01B0D6B8, model, 0, 0, 0, 0, 0.2f);
     {
         /* DEBT(REG): Keep callback/phase in $3, position in $2, tag in $4. */
-        register u32 v1_tmp __asm__("$3") = (u32)func_01B04ED8;
+        /* DEBT(TYPE): pinned $3 holds update callback pointer then s32 phase. */
+        register union { ParticleModelUpdate fn; s32 i; } v1_tmp __asm__("$3");
         register float *position __asm__("$2");
-        a0_tmp = 2;
-        model->mode = (u8)a0_tmp;
-        model->update = (ParticleModelUpdate)v1_tmp;
+        v1_tmp.fn = func_01B04ED8;
+        a0_tmp.u = 2;
+        model->mode = (u8)a0_tmp.u;
+        model->update = v1_tmp.fn;
         /* DEBT(ORDER): Keep model->update store before model->position address setup. */
         __asm__("");
         position = model->position;
         MMI_COPY_VEC_A3(position, effect->origin);
-        v1_tmp = 2;
-        emitter->phase = (s32)v1_tmp;
+        v1_tmp.i = 2;
+        emitter->phase = v1_tmp.i;
     }
 
     first = &effect->colors[0];
