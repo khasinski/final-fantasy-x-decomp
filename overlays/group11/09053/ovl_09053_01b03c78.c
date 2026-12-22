@@ -3,7 +3,11 @@
 
 typedef struct P7Node {
     struct P7Node *prev;
-    struct P7Node *next;
+    /* DEBT(TYPE): union keeps alias set 0 so q->next store stays before D_01B07B18. */
+    union {
+        struct P7Node *p;
+        int i;
+    } next;
     int data[5];
 } P7Node;
 
@@ -26,13 +30,12 @@ void func_01B03C78(void)
     for (i = 0; i < 255; i++) {
         q = p + 1;
         q->prev = p;
-        p->next = q;
+        p->next.p = q;
         p = q;
     }
     n = 256;
     D_01B07B20 = n;
-    /* DEBT(CAST): int store preserves store order before D_01B07B18. */
-    *(int *)&q->next = (int)D_01B05F10;
+    q->next.p = D_01B05F10;
     D_01B07B18 = D_01B05F10;
     D_01B07B10 = 0;
     D_01B07B14 = 0;
