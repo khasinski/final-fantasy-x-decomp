@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00B28[], D_01B008E0[], D_01B008B0[];
-extern int D_01B00640;
+extern void *D_01B00640;
 extern void func_01B1D1F0(void *);
 extern void func_01B2CC48(void *);
 extern void func_01B2D050(void *);
@@ -57,7 +57,7 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
         msg.ring.source = source;
         msg.ring.node = node;
         args = (void *)&msg.ring.node;
-        *(void **)(args + 4) = parent;
+        ((void **)args)[1] = parent;
         func_01B1F268(args);
     }
 
@@ -66,7 +66,7 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
     {
         int y = (sign - ((bits >> 1) & 2)) * ((func_001ACEA0() & 0x1000) + 0x1800);
         void *resource;
-        int handle = D_01B00640;
+        void *handle = D_01B00640;
 
         *(int *)(obj + 0x724) = y;
         *(int *)(obj + 0x728) = 0;
