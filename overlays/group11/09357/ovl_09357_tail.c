@@ -3,19 +3,19 @@
  */
 #include "rcef_overlay.h"
 
-int func_01B01068(void)
+int rcef_ovl_set_env(void)
 {
     rcefMainSetEnv(&D_00313CB0);
     return 0;
 }
 
-int func_01B01090(void)
+int rcef_ovl_set_env2(void)
 {
     rcefMainSetEnv2(&D_00313CB0);
     return 0;
 }
 
-int func_01B010B8(void)
+int rcef_ovl_run_after(void)
 {
     rcefMainProcRunAfter(&D_00313CB0);
     return 0;

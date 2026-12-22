@@ -173,32 +173,32 @@ void func_01B00B58(W3Task *t)
     o->task.flags |= 4;
 }
 
-int func_01B00B88(int eff_id)
+int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B00CD0, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, D_01B00540, (struct HeapMgr *)D_01B00548);
     rcefMainCreateTask(&D_00313CB0, func_01B00580);
     return 0;
 }
 
-int func_01B00BF8(void)
+int rcef_ovl_fini(void)
 {
     rcefMainFini((W3ObjBig *)&D_00313CB0);
     return 0;
 }
 
-int func_01B00C20(void)
+int rcef_ovl_set_env(void)
 {
     rcefMainSetEnv(&D_00313CB0);
     return 0;
 }
 
-int func_01B00C48(void)
+int rcef_ovl_set_env2(void)
 {
     rcefMainSetEnv2(&D_00313CB0);
     return 0;
 }
 
-int func_01B00C70(void)
+int rcef_ovl_run_after(void)
 {
     rcefMainProcRunAfter(&D_00313CB0);
     return 0;

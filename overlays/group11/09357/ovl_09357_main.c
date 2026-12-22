@@ -229,7 +229,7 @@ void func_01B00F10(RcefObj *o)
     rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
 }
 
-int func_01B00FD0(int eff_id)
+int rcef_ovl_init(int eff_id)
 {
     rcefMainInit(&D_00313CB0, eff_id, D_01B01130, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00518, (struct HeapMgr *)D_01B00520);
     rcefMainCreateTask(&D_00313CB0, func_01B00558);
