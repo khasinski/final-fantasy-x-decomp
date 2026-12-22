@@ -10,7 +10,7 @@ typedef struct {
 extern void func_01B08500(void *);
 extern void yiSetFogColor(int *);
 
-void func_01B07D40(register EgoFadeArg *arg)
+void EgoBgVal_restore(register EgoFadeArg *arg)
 {
     float one[4] __attribute__((aligned(16)));
     int amb[4] __attribute__((aligned(16)));

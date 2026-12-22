@@ -296,7 +296,7 @@ retry:
 
             u00.s00.p00 = p2d90;
             u00.s00.p04 = D_01B00B88;
-            func_01B05900(&u00);
+            EgoFlash_init(&u00);
 
             st->f2DB0 = st->f2DB4 = st->f2DB8 = 96.0f;
             st->f2DBC = 128.0f;
@@ -306,7 +306,7 @@ retry:
             u00.s00f.p00 = p2d90;
             u00.s00f.f04 = 0.025f;
             u00.s00f.w08 = 1;
-            func_01B05B58(&u00);
+            EgoFlash_start_fade_and_detach(&u00);
 
             Ch_EffectSetEffectLevel(st->w2368, 0);
             st->timer1C = 10;

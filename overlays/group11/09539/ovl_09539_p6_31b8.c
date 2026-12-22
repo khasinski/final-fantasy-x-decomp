@@ -8,7 +8,7 @@ extern int D_01B00044;
 extern int D_01B00568;
 
 extern int op_oef2_tex_clut_cue_check(int);
-int func_01B031B8(void)
+int ego_effect_wait_ready_immediate(void)
 {
     for (;;) {
         switch (D_01B00044) {

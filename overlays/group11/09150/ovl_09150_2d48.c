@@ -5,7 +5,7 @@
 
 void sceVu0SubVector(void *dst, void *a, void *b);
 
-void func_01B02D48(ColorTransitionMessage *message)
+void EgoFlash_start_fade(ColorTransitionMessage *message)
 {
     ColorTransition *transition = message->transition;
 

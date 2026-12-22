@@ -62,7 +62,7 @@ extern void func_01B110A0(void *);
 extern void func_01B111D8(BlurNodeInit *);
 extern void func_01B11830(BlurNode **);
 extern void func_01B11898(ColorAndScalarFade *);
-extern void func_01B11B78(ColorTransitionMessage *);
+extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B12650(void *);
 extern void func_01B12F10(void *);
 extern void func_01B12F48(void *);
@@ -382,7 +382,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 void **msg = work.withVector.command.args;
                 work.withVector.command.p.p0 = p4a90;
                 msg[1] = D_01B00FB0;
-                func_01B11920(msg);
+                EgoFlash_init(msg);
             }
             p4a90->current.b = 255.0f;
             p4a90->current.g = 255.0f;
@@ -397,7 +397,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
                 msg->transition = p4a90;
                 msg->step = 1.0f / 30.0f;
                 msg->repetitions = 1;
-                func_01B11B78(msg);
+                EgoFlash_start_fade_and_detach(msg);
             }
             vec40[0] = -45.0f;
             vec40[1] = -30.0f;

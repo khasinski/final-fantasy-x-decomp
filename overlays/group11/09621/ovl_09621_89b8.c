@@ -172,9 +172,9 @@ extern void func_01B07438(void *, void *, void *);
 extern void func_01B08700(void *, void *, void *, void *);
 extern void func_01B0A090(void *);
 extern void func_01B0A660(void *);
-extern void func_01B0A750(void *);
-extern void func_01B0A958(void *);
-extern void func_01B0A9A8(void *);
+extern void EgoFlash_init(void *);
+extern void EgoFlash_start_fade(void *);
+extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B0AA80(void *);
 extern void func_01B0ABA0(void *);
 extern void func_01B0B1A0(void *);
@@ -331,7 +331,7 @@ again:
             w->rightLink.source = asrc;
             a.init.object = fp;
             p->init.parent = pBF0;
-            func_01B0A750(p);
+            EgoFlash_init(p);
         }
         func_01B07438(&w->follower, w->actor, s4_reg);
         {
@@ -736,7 +736,7 @@ again:
                 a.fade.object = r2_3_1;
                 p->fade.mode = m1;
                 p->fade.rate = rate;
-                func_01B0A958(a0p);
+                EgoFlash_start_fade(a0p);
             }
             w->delay = 4;
             w->stage++;
@@ -754,7 +754,7 @@ again:
             a.fade.object = &w->fade;
             p->fade.rate = 1.0f / 15.0f;
             p->fade.mode = 1;
-            func_01B0A9A8(p);
+            EgoFlash_start_fade_and_detach(p);
             *(volatile float *)&w->blur.color[0] = 0.0f;
             *(volatile float *)&w->blur.scale[3] = 0.0f;
             *(volatile float *)&w->blur.scale[2] = 0.0f;

@@ -56,7 +56,7 @@ extern void func_01B10C68(void *);
 extern void func_01B10D80(void *);
 extern void func_01B10DF0(void *);
 extern void func_01B13B90(void *);
-extern void func_01B13CC0(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_01B14848(void *);
 extern void func_01B14D18(void *);
 extern void func_01B153B0(void *);
@@ -211,7 +211,7 @@ void func_01B0AA28(ControllerTask *a0)
                 light->color[0] = fhalf;
                 frame.u.m0.p[1] = 0;
                 m->f[2] = f20;
-                func_01B13CC0(r2_4_1);
+                EgoBgVal_start_fade(r2_4_1);
             }
 
             {

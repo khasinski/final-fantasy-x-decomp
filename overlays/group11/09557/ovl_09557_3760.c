@@ -20,8 +20,8 @@ extern void func_01B0A5E0(void *);
 extern void func_01B0AE18(void *);
 extern float MsGetChrWidth(void *);
 extern void func_01B089E8(void *);
-extern void func_01B08B18(void *);
-extern void func_01B08BF8(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B0D928(void *);
 extern void func_01B0D8F0(void *);
 extern void func_01B02C48(void *, void *, void *, void *);
@@ -305,7 +305,7 @@ loop:
                     *(float *)(s0 + 0x34) = f5;
                     *(float *)(s0 + 0x6C) = f5;
                     a10.m8b.p04 = 0;
-                    func_01B08B18(p);
+                    EgoBgVal_start_fade(p);
                 }
             }
 
@@ -514,7 +514,7 @@ loop:
             *(float *)(v0 + 0x30) = f1;
             *(float *)(v0 + 0x6C) = f1;
             a10.m8b.p04 = 0;
-            func_01B08BF8(p);
+            EgoBgVal_start_fade_with_threshold(p);
         }
         *(s32 *)(fp + 0x18) = 10000;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */

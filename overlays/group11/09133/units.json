@@ -12,7 +12,7 @@
     "syms": {
       "D_01B004E0": "0x01B003F0",
       "D_01B00C30": "0x01B00B10",
-      "func_01B060E8": "0x01B05F60",
+      "EgoBgVal_start_fade_with_threshold": "0x01B05F60",
       "EgoListItm_unlink": "0x01B0C330"
     },
     "cflags": [
@@ -26,7 +26,7 @@
         "syms": {
           "D_01B004E0": "0x01B00490",
           "D_01B00C30": "0x01B00BB0",
-          "func_01B060E8": "0x01B060A0",
+          "EgoBgVal_start_fade_with_threshold": "0x01B060A0",
           "EgoListItm_unlink": "0x01B0C470"
         }
       },
@@ -37,7 +37,7 @@
         "syms": {
           "D_01B004E0": "0x01B003F0",
           "D_01B00C30": "0x01B00B10",
-          "func_01B060E8": "0x01B05F60",
+          "EgoBgVal_start_fade_with_threshold": "0x01B05F60",
           "EgoListItm_unlink": "0x01B0C330"
         }
       }
@@ -79,7 +79,7 @@
       "func_01B02308": "0x01B02180",
       "func_01B07060": "0x01B06ED8",
       "func_01B07708": "0x01B07580",
-      "func_01B08398": "0x01B08210",
+      "EgoChrAng_init": "0x01B08210",
       "func_01B09300": "0x01B09178",
       "EgoTaskTag_init": "0x01B0C5D8"
     },
@@ -117,7 +117,7 @@
           "func_01B02308": "0x01B022C0",
           "func_01B07060": "0x01B07018",
           "func_01B07708": "0x01B076C0",
-          "func_01B08398": "0x01B08350",
+          "EgoChrAng_init": "0x01B08350",
           "func_01B09300": "0x01B092B8",
           "EgoTaskTag_init": "0x01B0C718"
         }
@@ -152,7 +152,7 @@
           "func_01B02308": "0x01B02180",
           "func_01B07060": "0x01B06ED8",
           "func_01B07708": "0x01B07580",
-          "func_01B08398": "0x01B08210",
+          "EgoChrAng_init": "0x01B08210",
           "func_01B09300": "0x01B09178",
           "EgoTaskTag_init": "0x01B0C5D8"
         }
@@ -173,7 +173,7 @@
       "fn_ovl_2fb8": "0x01B02D10",
       "fn_ovl_3258": "0x01B02FB0",
       "fn_ovl_5ff8": "0x01B05D50",
-      "fn_ovl_6128": "0x01B05E80",
+      "EgoBgVal_start_fade": "0x01B05E80",
       "fn_ovl_6cb0": "0x01B06A08",
       "fn_ovl_9420": "0x01B09178",
       "fn_ovl_acd8": "0x01B0AA30",
@@ -208,7 +208,7 @@
           "fn_ovl_2fb8": "0x01B02D10",
           "fn_ovl_3258": "0x01B02FB0",
           "fn_ovl_5ff8": "0x01B05D50",
-          "fn_ovl_6128": "0x01B05E80",
+          "EgoBgVal_start_fade": "0x01B05E80",
           "fn_ovl_6cb0": "0x01B06A08",
           "fn_ovl_9420": "0x01B09178",
           "fn_ovl_acd8": "0x01B0AA30",

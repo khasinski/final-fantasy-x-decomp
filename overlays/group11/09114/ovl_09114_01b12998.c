@@ -52,7 +52,7 @@ static inline void iter_children(Visit12998 *it)
     it->visited = 1;
 }
 
-void ovl_09114_01b12998(Visit12998 *ctx)
+void EgoFlash_visit(Visit12998 *ctx)
 {
     u32 rgba[4];              /* sp+0x00 */
     void *msg[4];             /* sp+0x10 */

@@ -29,7 +29,7 @@ extern void EgoTaskTag_init(void *);
 extern void func_01B035F0(Arg35F0 *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
-extern void func_01B02788(void *);
+extern void ego_effect_start_task(void *);
 
 int ovl_09150_27e0(void)
 {
@@ -54,7 +54,7 @@ int ovl_09150_27e0(void)
     op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00708, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B00708, 6, 3), 0, 2);
-    func_01B02788(D_01B01760);
+    ego_effect_start_task(D_01B01760);
     func_0029A878();
     return 0;
 }

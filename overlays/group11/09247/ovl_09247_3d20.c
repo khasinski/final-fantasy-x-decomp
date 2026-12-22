@@ -22,7 +22,7 @@ extern u8 D_01C05DC0[];
 extern u8 D_01D05DC0[];
 
 extern void ego_targets_init_battle(void);
-extern void func_01B03CC8(void *);
+extern void ego_effect_start_task(void *);
 extern void func_01B05840(void *);
 extern void EgoTaskTag_init(void **);
 
@@ -55,6 +55,6 @@ int func_01B03D20(void)
     pppInitEnv(&D_01B0F750, D_01B0F77C, D_01C05DC0, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B00848, 0, 0x10, 2);
     op_oef2_sound_cue_multi(D_01B00848, 0, 1000, 2);
-    func_01B03CC8(D_01B01A40);
+    ego_effect_start_task(D_01B01A40);
     return 0;
 }

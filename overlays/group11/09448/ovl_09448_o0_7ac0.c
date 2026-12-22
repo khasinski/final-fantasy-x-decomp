@@ -2,7 +2,7 @@
 #include "p6_overlay.h"
 #include "model_light_fade.h"
 
-void func_01B07AC0(LightFadeSetup *arg)
+void EgoBgVal_start_fade(LightFadeSetup *arg)
 {
     ModelLight *obj = arg->object;
 

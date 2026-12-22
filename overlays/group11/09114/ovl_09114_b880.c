@@ -3,7 +3,7 @@
 
 extern void ego_mtx_mul(void *, void *, void *);
 
-void func_01B1B880(register void *dst, register s32 *rot) {
+void ego_mtx_rot_xyz(register void *dst, register s32 *rot) {
     float m0[4][4];
     float m1[4][4];
     float s;

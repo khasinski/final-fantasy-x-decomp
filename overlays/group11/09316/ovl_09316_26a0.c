@@ -57,7 +57,7 @@ extern void func_01B034C8(void *);
 extern void func_01B04258(void *);
 extern void func_01B07CA8(void *);
 extern void func_01B07D30(void *);
-extern void func_01B08CD0(void *);
+extern void EgoChrAng_init(void *);
 extern void func_01B0B4F0(void *);
 extern void func_01B0B528(void *);
 extern void func_01B0BD98(void *);
@@ -146,7 +146,7 @@ again:
                 r_4_1.p += 0x1420;
                 args.parent = p908_s0;
                 args.node = r_4_1.p;
-                func_01B08CD0(&args);
+                EgoChrAng_init(&args);
             }
             {
                 u32 b530;

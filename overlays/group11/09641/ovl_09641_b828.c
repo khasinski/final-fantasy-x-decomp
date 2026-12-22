@@ -103,7 +103,7 @@ extern void func_01B0F988(void *);
 extern void func_01B0F9C0(void *);
 extern void func_01B0FB08(void *);
 extern void func_01B127D0(void *);
-extern void func_01B12900(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_01B14D30(void *);
 
 #define DEF_P1(fn) static inline void call_##fn(void *a0) { void *m = a0; fn(&m); }
@@ -149,7 +149,7 @@ DEF_PP(func_01B0F9C0)
 DEF_PPI_B(func_01B0FA30)
 DEF_PB1(func_01B0FB08)
 DEF_PP_R(func_01B127D0)
-DEF_PIF(func_01B12900)
+DEF_PIF(EgoBgVal_start_fade)
 DEF_PP(func_01B13FF0)
 DEF_PP_R(func_01B13488)
 DEF_PPP(func_01B13958)
@@ -528,7 +528,7 @@ void func_01B0B828(ArgB828 *arg)
             D_01B04970.f34 = 0.5f;
             D_01B04970.f30 = 0.5f;
 
-            call_pif(func_01B12900, &D_01B04970, 0, 1.0f);
+            call_pif(EgoBgVal_start_fade, &D_01B04970, 0, 1.0f);
         }
 
         w->w38 = 0;

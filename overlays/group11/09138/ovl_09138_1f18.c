@@ -50,7 +50,7 @@ extern ObjF80_09138_1f18 D_01B00F80;
 extern void *D_01B0E3FC;
 
 extern int ego_chr_is_flying(u32);
-extern void func_01B06CB8(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoListItm_unlink(void *);
 
 void ovl_09138_1f18(Task9138 *a0)
@@ -175,7 +175,7 @@ void ovl_09138_1f18(Task9138 *a0)
             p[1] = 0;
             *(float *)&p[2] = 0.05f;
             *(float *)&p[3] = 1.0f;
-            func_01B06CB8(p);
+            EgoBgVal_start_fade_with_threshold(p);
 
             p[12] = a0->w00;
             EgoListItm_unlink(&p[12]);

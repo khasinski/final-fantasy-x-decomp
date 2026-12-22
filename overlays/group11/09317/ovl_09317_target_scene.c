@@ -1,4 +1,4 @@
-/* Target scene callback registered by func_01B04440. */
+/* Target scene callback registered by ego_effect_start_task. */
 #include "ego.h"
 #include "../../vector_ops.h"
 typedef struct {

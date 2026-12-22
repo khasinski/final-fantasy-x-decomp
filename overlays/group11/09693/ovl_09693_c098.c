@@ -41,8 +41,8 @@ extern u8 D_01B006C0[];
 extern u8 D_01B181D0[];
 extern u8 *MsGetBattleList(s32, s32 *);
 extern int func_01B0B430(EgoPair9693 *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
-extern void func_01B0CB98(void *);
-extern void func_01B0CDF0(void *);
+extern void EgoFlash_init(void *);
+extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B0E6D0(void *);
 extern void func_01B0EC10(void *);
 extern void func_01B0EFC8(void *);
@@ -538,7 +538,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
       mp = msg.p;
       mp[1] = D_01B00998;
       msg.p[0] = &obj->color;
-      func_01B0CB98(mp);
+      EgoFlash_init(mp);
       {
         float fz = 0.0f;
         void *a0p;
@@ -568,7 +568,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
         msg.fade.color = &obj->color;
         ((FadeMsgC098 *)mp)->flag = 1;
         ((FadeMsgC098 *)mp)->step = f05;
-        func_01B0CDF0(a0p);
+        EgoFlash_start_fade_and_detach(a0p);
       }
       obj->state = 10;
       goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */

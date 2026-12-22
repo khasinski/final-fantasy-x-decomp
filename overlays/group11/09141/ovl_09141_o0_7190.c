@@ -16,7 +16,7 @@ typedef struct {
 
 extern void EgoNode_attach(Ovl9141Arg7190 *arg);
 
-void func_01B07190(register Ovl9141Arg7190 *arg)
+void EgoChrPos_init(register Ovl9141Arg7190 *arg)
 {
     EgoNode_attach(arg);
     arg->p->f2C = 1.0f;

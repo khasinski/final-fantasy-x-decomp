@@ -52,7 +52,7 @@
     "functions": 2,
     "discovered_code_bytes": 832,
     "syms": {
-      "func_01B03DA8": "0x01B03DA8"
+      "ego_mtx_mul": "0x01B03DA8"
     },
     "cflags": [
       "-O2"
@@ -108,12 +108,12 @@
       "EgoTgts_init": "0x01B03E58",
       "func_01B05408": "0x01B05408",
       "func_01B081A8": "0x01B081A8",
-      "func_01B082D8": "0x01B082D8",
-      "func_01B083B8": "0x01B083B8",
+      "EgoBgVal_start_fade": "0x01B082D8",
+      "EgoBgVal_start_fade_with_threshold": "0x01B083B8",
       "func_01B08E60": "0x01B08E60",
       "func_01B09330": "0x01B09330",
       "func_01B09DA0": "0x01B09DA0",
-      "func_01B0A358": "0x01B0A358",
+      "EgoChrAng_init": "0x01B0A358",
       "func_01B0B2C0": "0x01B0B2C0",
       "func_01B0CB78": "0x01B0CB78",
       "func_01B0D9F0": "0x01B0D9F0",

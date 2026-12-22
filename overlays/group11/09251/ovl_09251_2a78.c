@@ -114,12 +114,12 @@ extern void MsSetMove(int id, int mode, int target, float speed, int frames, int
 extern void EgoTgts_init(void *msg);
 extern void func_01B05408(void *msg);
 extern void func_01B081A8(void *msg);
-extern void func_01B082D8(void *msg);
-extern void func_01B083B8(void *msg);
+extern void EgoBgVal_start_fade(void *msg);
+extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void func_01B08E60(void *msg);
 extern void func_01B09330(void *msg);
 extern void func_01B09DA0(void *msg);
-extern void func_01B0A358(void *msg);
+extern void EgoChrAng_init(void *msg);
 extern void func_01B0B2C0(void *msg);
 extern void func_01B0CB78(void *msg);
 extern void func_01B0D9F0(void *msg);
@@ -516,7 +516,7 @@ retry:
                 msg.w[1] = 0;
                 __asm__(""); /* DEBT(ORDER): keep sw zero,4(sp) ahead of swc1 $f21,8(sp) */
                 msg.f[2] = f21;
-                func_01B082D8(a0p);
+                EgoBgVal_start_fade(a0p);
             }
 
             s3 = &s0[2];
@@ -694,7 +694,7 @@ retry:
 
             msg.w[0] = s2;
             msg.w[1] = s1;
-            func_01B0A358(&msg);
+            EgoChrAng_init(&msg);
 
             {
                 u8 b = *(u8 *)&D_01B00580;
@@ -758,7 +758,7 @@ retry:
             msg.w[1] = 0;
             msg.f[2] = 0.05f;
             msg.f[3] = 1.0f;
-            func_01B083B8(&msg);
+            EgoBgVal_start_fade_with_threshold(&msg);
 
             MsEffectSetMotion(D_01B00580, 0xB5);
             fp->state++;

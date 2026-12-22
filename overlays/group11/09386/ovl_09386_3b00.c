@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern void fn_ovl_1cb0(void);
 extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2ed8(void *);
-extern void fn_ovl_23e0(void *);
+extern void ego_effect_start_task(void *);
 extern void fn_sys_2b4980(void *);
 extern void *fn_sys_2b49a0(void *, int, int);
 extern void fn_sys_2678e0(void *, void *);
@@ -42,6 +42,6 @@ int ovl_09386_3b00(void) {
     fn_sys_267a68(g_ovl_dat_ed50, g_ovl_ptr_ed7c, g_ovl_buf_bb23f0, 0x80000);
     fn_sys_2d02e8(g_ovl_ptr_668, 0, 1000, 2);
     fn_sys_2944b0(g_ovl_ptr_668, 0, 1000, 2);
-    fn_ovl_23e0(g_ovl_dat_1730);
+    ego_effect_start_task(g_ovl_dat_1730);
     return 0;
 }

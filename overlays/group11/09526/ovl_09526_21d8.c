@@ -118,11 +118,11 @@ extern void func_01B08350(void *);
 extern void func_01B02A90(void *);
 extern void func_01B0C678(void *);
 extern void func_01B071C8(void *);
-extern void func_01B072F8(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_01B0BE08(void *);
 extern void func_01B0BDD0(void *);
 extern void func_01B02168(void *, void *);
-extern void func_01B073D8(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B02F88(void *);
 extern void func_01B045D0(void *);
@@ -235,7 +235,7 @@ static inline void call_72f8(void *p0, int w4, float f8)
     a.p0 = p0;
     a.f8 = f8;
     a.w4 = w4;
-    func_01B072F8(&a);
+    EgoBgVal_start_fade(&a);
 }
 
 static inline void call_be08(void *p0, void *p4, void *p8, void *pC, void *p10, int w14)
@@ -265,7 +265,7 @@ static inline void call_73d8(void *p0, int w4, float f8, float fC)
     a.w4 = w4;
     a.f8 = f8;
     a.fC = fC;
-    func_01B073D8(&a);
+    EgoBgVal_start_fade_with_threshold(&a);
 }
 
 static inline void set_ae0(Ovl9526ObjAE0 *o, float z, float p1, float one)

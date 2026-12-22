@@ -987,8 +987,8 @@
       "func_01B0BF88": "0x01B0BF88",
       "func_01B0C420": "0x01B0C420",
       "func_01B0C6C0": "0x01B0C6C0",
-      "func_01B0F7C0": "0x01B0F7C0",
-      "func_01B0F8A0": "0x01B0F8A0",
+      "EgoBgVal_start_fade": "0x01B0F7C0",
+      "EgoBgVal_start_fade_with_threshold": "0x01B0F8A0",
       "func_01B10348": "0x01B10348",
       "EgoListItm_unlink": "0x01B16770"
     }

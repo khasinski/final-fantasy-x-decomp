@@ -22,8 +22,8 @@ extern void *D_01B0DCFC;
 extern void EgoTgts_init(EgoTgtsInit *);
 extern void func_01B04918(void *);
 extern void func_01B07990(void *);
-extern void func_01B07AC0(void *);
-extern void func_01B07BA0(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B08648(void *);
 extern void func_01B097D0(EgoStdMatInit *);
 extern void func_01B0B088(void *);
@@ -70,7 +70,7 @@ void func_01B02ED8(EgoGroupCallback *arg)
         msg.fade.obj = fade;
         msg.fade.mode = 0;
         msg.fade.step = 0.1f;
-        func_01B07AC0(&msg);
+        EgoBgVal_start_fade(&msg);
 
         eff->state = 10;
         /* fallthrough */
@@ -154,7 +154,7 @@ void func_01B02ED8(EgoGroupCallback *arg)
             msg.fade.mode = 0;
             msg.fade.step = 0.025f;
             msg.fade.value = 1.0f;
-            func_01B07BA0(&msg);
+            EgoBgVal_start_fade_with_threshold(&msg);
             eff->state = 10000;
         }
         break;

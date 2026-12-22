@@ -337,7 +337,7 @@
     "functions": 1,
     "discovered_code_bytes": 1404,
     "syms": {
-      "func_01B118E0": "0x01B0C9A0"
+      "ego_mtx_mul": "0x01B0C9A0"
     }
   },
   {
@@ -837,9 +837,9 @@
       "func_01B08700": "0x01B08700",
       "func_01B0A090": "0x01B0A090",
       "func_01B0A660": "0x01B0A660",
-      "func_01B0A750": "0x01B0A750",
-      "func_01B0A958": "0x01B0A958",
-      "func_01B0A9A8": "0x01B0A9A8",
+      "EgoFlash_init": "0x01B0A750",
+      "EgoFlash_start_fade": "0x01B0A958",
+      "EgoFlash_start_fade_and_detach": "0x01B0A9A8",
       "func_01B0AA80": "0x01B0AA80",
       "func_01B0ABA0": "0x01B0ABA0",
       "func_01B0B1A0": "0x01B0B1A0",

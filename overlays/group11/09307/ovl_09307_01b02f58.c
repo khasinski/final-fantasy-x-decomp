@@ -104,7 +104,7 @@ extern void func_01B05010(void *);
 extern void func_01B04F68(void *);
 extern void func_01B055C0(void *);
 extern void func_01B02E58(void *);
-extern void func_01B09A60(void *);
+extern void EgoChrAng_init(void *);
 extern void func_01B0D930(void *);
 extern void func_01B0D968(void *);
 extern void func_01B08ED8(void *);
@@ -231,7 +231,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
 
         packet[0].ptr = p1130;
         packet[1].ptr = pA78;
-        func_01B09A60(&packet[0]);
+        EgoChrAng_init(&packet[0]);
 
         {
             Word *a0d = &packet[0];

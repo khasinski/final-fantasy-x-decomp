@@ -26,7 +26,7 @@ typedef struct {
     u8 pad6[2];
 } EgoMsg8;
 
-int ovl_09539_p6_3278(void) {
+int ego_effect_tick(void) {
     if (g_ovl_state < 4) {
         return 0;
     }

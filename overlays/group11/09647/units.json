@@ -220,7 +220,7 @@
       "EgoTaskTag_push_back": "0x01B163C0",
       "g_fn_072f0": "0x01B072F0",
       "g_fn_0ef80": "0x01B0EF80",
-      "g_fn_0f0b0": "0x01B0F0B0"
+      "EgoBgVal_start_fade": "0x01B0F0B0"
     }
   },
   {
@@ -392,7 +392,7 @@
       "EgoNode_detach": "0x01B07740",
       "func_01B07C80": "0x01B07C80",
       "func_01B07E28": "0x01B07E28",
-      "func_01B0F190": "0x01B0F190",
+      "EgoBgVal_start_fade_with_threshold": "0x01B0F190",
       "func_01B0FC38": "0x01B0FC38",
       "EgoListItm_unlink": "0x01B16060"
     },
@@ -432,7 +432,7 @@
           "EgoNode_detach": "0x01B07740",
           "func_01B07C80": "0x01B07C80",
           "func_01B07E28": "0x01B07E28",
-          "func_01B0F190": "0x01B0F190",
+          "EgoBgVal_start_fade_with_threshold": "0x01B0F190",
           "func_01B0FC38": "0x01B0FC38",
           "EgoListItm_unlink": "0x01B16060"
         }

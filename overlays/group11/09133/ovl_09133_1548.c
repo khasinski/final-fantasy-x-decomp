@@ -32,7 +32,7 @@ typedef struct {
 extern int D_01B004E0;
 extern Ovl9133ObjC30 D_01B00C30;
 
-extern void func_01B060E8(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_60e8(Ovl9133ObjC30 *o, void *p1, float f2, float f3)
@@ -42,7 +42,7 @@ static __inline__ void call_60e8(Ovl9133ObjC30 *o, void *p1, float f2, float f3)
     m.p1 = p1;
     m.f2 = f2;
     m.f3 = f3;
-    func_01B060E8(&m);
+    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 static __inline__ void call_c4b8(void *p0)

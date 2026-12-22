@@ -12,7 +12,7 @@ extern void fn_ovl_b580(void *msg);
 extern void fn_ovl_ad10(void *msg);
 extern void fn_ovl_acd8(void *msg);
 extern void fn_ovl_5ff8(void *msg);
-extern void fn_ovl_6128(void *msg);
+extern void EgoBgVal_start_fade(void *msg);
 
 extern u8 g_ovl_dat_9c0[];
 extern u8 g_ovl_dat_cb0[];
@@ -230,6 +230,6 @@ void OVL_9130_FUNC(Ovl9130Eff *eff) {
     ((Msg6128 *)m0)->a = pd50;
     ((Msg6128 *)m0)->b = 0;
     ((Msg6128 *)m0)->c = 0.1f;
-    fn_ovl_6128(m0);
+    EgoBgVal_start_fade(m0);
 #endif
 }

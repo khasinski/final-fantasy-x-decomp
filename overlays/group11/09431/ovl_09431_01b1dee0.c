@@ -30,7 +30,7 @@ typedef struct {
     SceneController *work;
 } Task_09431_01b1dee0;
 
-/* Fade target driven by func_01B25668 (fade in) and func_01B25748 (fade out). */
+/* Fade target driven by EgoBgVal_start_fade (fade in) and EgoBgVal_start_fade_with_threshold (fade out). */
 typedef struct {
     u8 pad00[0x30];
     float level30;
@@ -52,8 +52,8 @@ extern int D_01B00734;
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
 extern void func_01B22798(void *), EgoTgts_init(void *), func_01B1ECC0(void *), func_01B25538(void *),
-    func_01B25668(void *), func_01B266C0(void *), func_01B2B428(void *), func_01B2B3F0(void *),
-    func_01B25748(void *), func_01B1EF20(void *), func_01B1ED28(void *), func_01B213C8(void *),
+    EgoBgVal_start_fade(void *), func_01B266C0(void *), func_01B2B428(void *), func_01B2B3F0(void *),
+    EgoBgVal_start_fade_with_threshold(void *), func_01B1EF20(void *), func_01B1ED28(void *), func_01B213C8(void *),
     func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), EgoListItm_unlink(void *);
 extern void func_01B1A2D0(void *, void *), func_01B1AFD8(void *, void *, void *, void *),
     func_01B1C758(void *, void *, void *, void *), func_01B1CC08(void *, void *),
@@ -159,7 +159,7 @@ static __inline__ void fade_in(FadeTarget_09431_01b1dee0 *fade, float rate, floa
     m.fade = fade;
     m.rate = rate;
     m.parent = 0;
-    func_01B25668(&m);
+    EgoBgVal_start_fade(&m);
 }
 
 static __inline__ void fade_out(FadeTarget_09431_01b1dee0 *fade, float rate, float value)
@@ -176,7 +176,7 @@ static __inline__ void fade_out(FadeTarget_09431_01b1dee0 *fade, float rate, flo
     m.rate = rate;
     m.end = value;
     m.parent = 0;
-    func_01B25748(&m);
+    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 static __inline__ void calc_center(float *dst)

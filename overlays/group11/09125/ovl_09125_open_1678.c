@@ -24,7 +24,7 @@ extern void EgoTaskTag_run_tasks(EgoTaskTag **);
 
 extern int op_oef2_tex_clut_cue_check(int);
 
-int func_01B01678(void)
+int ego_effect_wait_ready(void)
 {
     while (1) {
         switch (D_01B00044) {
@@ -58,7 +58,7 @@ int func_01B01678(void)
     }
 }
 
-int func_01B01758(void)
+int ego_effect_tick(void)
 {
     EgoIter it;
     EgoTaskTag *root;

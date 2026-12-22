@@ -18,7 +18,7 @@ typedef struct EgoFlash {
     u16 f5e;             /* 94 */
 } EgoFlash;
 extern EgoClass g_ovl_vtbl; /* EgoFlash */
-void ovl_09114_12918(EgoFlash **arg) {
+void EgoFlash_init(EgoFlash **arg) {
     EgoFlash *a0 = arg[0];
     EgoFlash *a1 = arg[1];
     a0->klass = &g_ovl_vtbl;

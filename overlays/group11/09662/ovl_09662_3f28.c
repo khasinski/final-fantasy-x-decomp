@@ -10,8 +10,8 @@ extern void *g_4f0;
 
 extern void EgoTgts_init(void *msg);
 extern void fn_8a78(void *msg);
-extern void fn_8ba8(void *msg);
-extern void fn_8c88(void *msg);
+extern void EgoBgVal_start_fade(void *msg);
+extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
 extern void fn_3cc8(void *a0, void *a1, float farg);
 
@@ -62,7 +62,7 @@ static __inline__ void call_8ba8(void *a, void *b, float c)
     m.a = a;
     m.b = b;
     m.c = c;
-    fn_8ba8(&m);
+    EgoBgVal_start_fade(&m);
 }
 
 static __inline__ void call_8c88(void *a, void *b, float c, float d)
@@ -72,7 +72,7 @@ static __inline__ void call_8c88(void *a, void *b, float c, float d)
     m.b = b;
     m.c = c;
     m.d = d;
-    fn_8c88(&m);
+    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 typedef struct {

@@ -142,7 +142,7 @@ extern void func_01B0F5D0(void *);
 extern void func_01B0F800(void *);
 extern void func_01B0FAD0(void *);
 extern void func_01B0FBD8(void *);
-extern void func_01B129E0(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B16560(void *);
 extern void func_01B173D8(void *);
 extern void func_01B17410(void *);
@@ -178,7 +178,7 @@ DEF_PP(func_01B0F800)
 DEF_PPI_B(func_01B0FA30)
 DEF_P1(func_01B0FAD0)
 DEF_P1(func_01B0FBD8)
-DEF_PIFF(func_01B129E0)
+DEF_PIFF(EgoBgVal_start_fade_with_threshold)
 DEF_PP(func_01B13488)
 DEF_PPP(func_01B13958)
 DEF_PP(func_01B13FF0)
@@ -839,7 +839,7 @@ loop:
             D_01B04970.f38 = 1.0f;
             D_01B04970.f34 = 1.0f;
             D_01B04970.f30 = 1.0f;
-            call_func_01B129E0(&D_01B04970, 0, 0.05f, 1.0f);
+            call_EgoBgVal_start_fade_with_threshold(&D_01B04970, 0, 0.05f, 1.0f);
             w->state++;
         }
         break;

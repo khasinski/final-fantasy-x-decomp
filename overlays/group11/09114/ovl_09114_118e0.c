@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 
-void func_01B118E0(void *dst, void *m1, void *m2) {
+void ego_mtx_mul(void *dst, void *m1, void *m2) {
     void *r_dst = dst;
     void *r_m1 = m1;
     void *r_m2 = m2;

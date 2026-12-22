@@ -773,3 +773,37 @@ overlays/group11/09053/ovl_09053_tu0.c	func_01B00938	effect_run_camera_tasks	Ide
 overlays/group11/09053/ovl_09053_tu0.c	func_01B00988	effect_run_update_tasks	Identical body to ovl_09147_0ac8.c (runs task group 0 then task group 2).
 overlays/group11/09053/ovl_09053_01b00ce8.c	func_01B00CE8	effect_poll_particles_and_terminate	Polls particle_mgr_update; once it returns 1, switches task to effect_task_terminate_after_delay with a 3-frame delay.
 overlays/group11/09062/ovl_09062_0e08.c	ovl_09062_0e08	effect_script_particles_poll	Polls both EffectScript and particle_mgr_update; once both return 1, switches task to effect_task_terminate_after_delay with a 3-frame delay.
+overlays/group11/09448/ovl_09448_o0_7ac0.c	func_01B07AC0	EgoBgVal_start_fade	Starts a background/fog color fade on EgoBgVal (mode!=0 exponential approach, mode==0 linear delta).
+overlays/group11/09086/ovl_09086_mdlflag.c	func_01B0EAF8	EgoBgVal_start_fade_with_threshold	Starts an EgoBgVal fade, sets bit 2 (auto-detach on threshold), and stores endThreshold.
+overlays/group11/09448/ovl_09448_o0_7c08.c	func_01B07C08	EgoBgVal_init	Attaches EgoBgVal node, captures original back/fog colors, resets current scale to 1.0, and enables yiRenderEnable(4).
+overlays/group11/09448/ovl_09448_o0_7d40.c	func_01B07D40	EgoBgVal_restore	Detaches EgoBgVal node and restores original back color, fog color, color scale (1.0), and render flags.
+overlays/group11/09448/ovl_09448_o0_7df0.c	func_01B07DF0	EgoBgVal_visit	Visits EgoBgVal children, steps color/ambient fade via VU0, updates yiSetColorScale/BackColor/FogColor, and toggles map render below darkThreshold.
+overlays/group11/09125/ovl_09125_open_1678.c	func_01B01678	ego_effect_wait_ready	Polls et/tex/sound cues, signals MsEffectReady(handle, 1), and waits for MsEffectMotionLevel>0 before entering state 4.
+overlays/group11/09386/ovl_09386_3c28.c	ovl_09386_3c28	ego_effect_wait_ready	Identical body to ovl_09125_open_1678.c:func_01B01678 (waits for cues, MsEffectReady(h,1), MsEffectMotionLevel>0).
+overlays/group11/09539/ovl_09539_p6_31b8.c	func_01B031B8	ego_effect_wait_ready_immediate	Polls et/tex/sound cues, calls MsEffectReady(handle, 0), and enters state 4 immediately without waiting for MsEffectMotionLevel.
+overlays/group11/09125/ovl_09125_open_1678.c	func_01B01758	ego_effect_tick	Main Ego overlay per-frame tick: syncs camera/pause, runs EgoTaskTag tasks, visits 3 root EgoCtrl trees, and calls MsEffectTerminate when finished.
+overlays/group11/09539/ovl_09539_p6_3278.c	ovl_09539_p6_3278	ego_effect_tick	Identical body to ovl_09125_open_1678.c:func_01B01758 (main Ego overlay per-frame tick).
+overlays/group11/09664/ovl_09664_p6_31d8.c	func_01B031D8	ego_effect_start_task	Initializes an EgoTask with the overlay's main task callback, pushes it to EgoTaskTag, and resets state=0.
+overlays/group11/09047/ovl_09047_p6_2f38.c	func_01B02F38	ego_group_effect_start	Initializes EgoGroupEffect's embedded EgoTask, pushes it to EgoTaskTag, and clears state and elapsed timers.
+overlays/group11/09114/ovl_09114_1b1a0.c	ovl_09114_1b1a0	EgoBoneMat_init	Initializes EgoBoneMat node and binds its position, rotation, and scale child track nodes.
+overlays/group11/09114/ovl_09114_b280.c	func_01B1B280	EgoBoneMat_visit	Visits EgoBoneMat position/rotation/scale tracks, fetches character bone matrix via Ch_ElemGetMatrix, and builds combined world/rotation matrices.
+overlays/group11/09114/ovl_09114_18598.c	ovl_09114_18598	EgoRtPos2_init	Attaches EgoRtPos2 node, sets homogeneous w=1.0, and stores parent matrix node pointer.
+overlays/group11/09114/ovl_09114_8620.c	func_01B18620	EgoRtPos2_visit	Visits EgoRtPos2 parent matrix node and transforms local offset by parent matrix via sceVu0ApplyMatrix.
+overlays/group11/09526/ovl_09526_8508.c	func_01B08508	EgoRtPos2_visit	Identical body to ovl_09114_8620.c (EgoRtPos2_visit).
+overlays/group11/09141/ovl_09141_o0_8398.c	func_01B08398	EgoChrAng_init	Calls EgoIVec_init, assigns EgoChrAng vtable, and clears angle fields.
+overlays/group11/09141/ovl_09141_o0_84e0.c	func_01B084E0	EgoIVec_init	Attaches EgoIVec base node and zeroes its integer vector components (w20, w24, w28, w30).
+overlays/group11/09141/ovl_09141_o0_8580.c	func_01B08580	EgoChrAng_visit	Visits EgoChrAng children and sets yaw component w24 = ego_chr_get_yaw16(chr) + offset.
+overlays/group11/09141/ovl_09141_o0_7190.c	func_01B07190	EgoChrPos_init	Attaches EgoChrPos node, initializes w=1.0, and clears center-pos flag.
+overlays/group11/09141/ovl_09141_o0_7210.c	func_01B07210	EgoChrPos_visit	Visits EgoChrPos and queries character position via MsGetChrCenterPos (if flag bit 0 set) or MsGetChrPos.
+overlays/group11/09141/ovl_09141_o0_7838.c	func_01B07838	EgoChrScl_init	Attaches EgoChrScl node and initializes its 4-component scale multiplier to (1, 1, 1, 1).
+overlays/group11/09141/ovl_09141_o0_78e0.c	func_01B078E0	EgoChrScl_visit	Visits EgoChrScl, reads MsGetChrScale(chr), and scales XYZ by the stored multiplier.
+overlays/group11/09114/ovl_09114_12918.c	ovl_09114_12918	EgoFlash_init	Initializes EgoFlash node (assigns EgoFlash vtable, links into parent, zeroes transition state, sets drawMode=72).
+overlays/group11/09150/ovl_09150_2d48.c	func_01B02D48	EgoFlash_start_fade	Computes delta = target - current via sceVu0SubVector and sets remaining repetitions, step, and phase=0 on EgoFlash.
+overlays/group11/09489/ovl_09489_4120.c	func_01B042A8	EgoFlash_start_fade	Identical body to ovl_09150_2d48.c (starts color fade on EgoFlash).
+overlays/group11/09114/ovl_09114_12b70.c	ovl_09114_12b70	EgoFlash_start_fade_and_detach	Calls EgoFlash_start_fade and sets flags |= 1 so EgoFlash_visit auto-detaches the node upon completion.
+overlays/group11/09114/ovl_09114_01b12998.c	ovl_09114_01b12998	EgoFlash_visit	Visits EgoFlash, steps RGBA via VU0, submits op_flash_ot, resets to start (target-delta) per cycle, and detaches if flags&1.
+overlays/group11/09489/ovl_09489_4120.c	func_01B04120	EgoFlash_visit	Identical EgoFlash_visit body via color_transition_update.h.
+overlays/group11/09693/ovl_09693_cc18.c	func_01B0CC18	EgoFlash_visit	Identical EgoFlash_visit body via color_transition_update.h.
+overlays/group11/09199/ovl_09199_01b10518.c	ovl_09199_01b10518	EgoFlash_visit_clamp	EgoFlash visit variant that clamps color to target via sceVu0CopyVector on phase>=0.999 instead of resetting to target-delta.
+overlays/group11/09114/ovl_09114_118e0.c	func_01B118E0	ego_mtx_mul	Identical VU0 DIntr/EIntr 4x4 matrix multiply to ovl_09047_math.c:ego_mtx_mul.
+overlays/group11/09114/ovl_09114_b880.c	func_01B1B880	ego_mtx_rot_xyz	Identical 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles to ovl_09047_rot.c:ego_mtx_rot_xyz.

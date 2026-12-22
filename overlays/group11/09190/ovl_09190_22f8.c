@@ -91,12 +91,12 @@ extern u8 D_01B0E2B0[];
 extern int MsGetChrModelID(int);
 extern int MsSetChrTransparent(int, int, float);
 extern int MsSetChrShadow(int, int);
-extern void func_01B022A0(void *);
+extern void ego_effect_start_task(void *);
 extern void func_01B02EB0(void *);
 extern void func_01B047E0(void *);
 extern void func_01B07858(void *);
-extern void func_01B07988(void *);
-extern void func_01B07A68(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B089E0(void *);
 extern void func_01B0B620(void *);
 extern void func_01B0B658(void *);
@@ -154,7 +154,7 @@ retry:
             sk.args.p00 = &D_01B01060;
             sk.args.u08.f = 0.05f;
             sk.args.p04 = 0;
-            func_01B07988(&sk.args);
+            EgoBgVal_start_fade(&sk.args);
 
             st->h74 = 0;
             p = MsGetBattleList(16, &sk.count);
@@ -239,7 +239,7 @@ retry:
             sk.args.p00 = &D_01B01060;
             sk.args.p04 = 0;
             sk.args.u08.f = 1.0f;
-            func_01B07988(&sk.args);
+            EgoBgVal_start_fade(&sk.args);
 
             {
                 u8 *p1150 = D_01B01150;
@@ -331,7 +331,7 @@ retry:
                 break;
             }
         }
-        func_01B022A0(D_01B0E2B0 + st->w30 * 0x1020);
+        ego_effect_start_task(D_01B0E2B0 + st->w30 * 0x1020);
         if (++st->w30 >= 8) {
             st->state = 50;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -361,7 +361,7 @@ retry:
             sk.args.u08.f = 0.05f;
             sk.args.u0C.f = 1.0f;
             sk.args.p04 = 0;
-            func_01B07A68(&sk.args);
+            EgoBgVal_start_fade_with_threshold(&sk.args);
 
             st->state = 10000;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */

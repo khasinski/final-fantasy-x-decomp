@@ -27,7 +27,7 @@ extern void EgoTaskTag_init(CallCE18 *);
 extern void func_01B041F0(Call41F0 *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
-extern void func_01B02208(void *);
+extern void ego_group_effect_start(void *);
 
 int func_01B02270(void) {
     Call41F0 c0;
@@ -53,6 +53,6 @@ int func_01B02270(void) {
     pppInitEnv(D_01B0DEC0, D_01B0DEEC, D_01B97FD0, 0x80000);
     op_oef2_tex_clut_cue_multi(D_01B00578, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00578, 0, 1000, 2);
-    func_01B02208(D_01B01460);
+    ego_group_effect_start(D_01B01460);
     return 0;
 }

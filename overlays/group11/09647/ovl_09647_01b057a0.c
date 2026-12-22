@@ -74,7 +74,7 @@ struct Chr;
 extern void Ch_SetOrgMatrix(struct Chr *chr, float *matrix);
 extern void func_01B0FC38(void *msg);
 extern void MsCameraSetRoll(s32 id, float val);
-extern void func_01B0F190(void *msg);
+extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void MsScreenOffset(float a, float b);
 extern void func_01B07E28(void *msg);
 extern void EgoNode_detach(void *msg);
@@ -185,7 +185,7 @@ retry:
                     u0.f190.f8 = 0.02f;
                     u0.f190.fC = 1.0f;
                     u0.f190.i4 = 0;
-                    func_01B0F190(&u0.f190);
+                    EgoBgVal_start_fade_with_threshold(&u0.f190);
                     g_flag_157c = 0;
                 }
                 g_obj_1550.b1C = (u8)(s32)((g_f_15a0 + g_f_159c) * 120.0f);
@@ -325,7 +325,7 @@ retry:
                     g_obj_1220.rgb[0] = 1.0f;
                     g_obj_1220.rgba[3] = 1.0f;
                     u1.f190.i4 = 0;
-                    func_01B0F190(pm);
+                    EgoBgVal_start_fade_with_threshold(pm);
                     g_flag_157c = 0;
                 }
                 g_obj_1550.b1C = (u8)(s32)((g_f_15a0 + g_f_159c) * 120.0f);

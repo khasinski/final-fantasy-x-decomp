@@ -143,8 +143,8 @@ extern void func_01B0C680(void *);
 extern void func_01B0CA78(void *);
 extern void func_01B0CAC8(void *);
 extern void func_01B0CB70(void *);
-extern void func_01B0CBA8(void *);
-extern void func_01B0CC88(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B0D730(void *);
 extern void func_01B0DC00(void *);
 extern void func_01B0E2A8(void *);
@@ -222,7 +222,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c4f.p00 = &D_01B033B0;
         sc.c4f.w04 = 1;
         sc.c4f.f08 = 0.01f;
-        func_01B0CBA8(&sc.c4f);
+        EgoBgVal_start_fade(&sc.c4f);
 
         sc.c6.p00 = &D_01B03470;
         sc.c6.p04 = &D_01B00AE8;
@@ -356,7 +356,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c4f.p00 = &D_01B033B0;
         sc.c4f.w04 = 1;
         sc.c4f.f08 = 0.7f;
-        func_01B0CBA8(&sc.c4f);
+        EgoBgVal_start_fade(&sc.c4f);
 
         D_01B03470.f3C = 0.0f;
         D_01B03470.f64 = 1.0f;
@@ -451,7 +451,7 @@ void func_01B09308(Arg9308 *arg)
             sc.c4f.w04 = 0;
             sc.c4f.f08 = 0.02f;
             sc.c4f.f0C = 0.999f;
-            func_01B0CC88(&sc.c4f);
+            EgoBgVal_start_fade_with_threshold(&sc.c4f);
         }
 
         D_01B03350.f30 = 128.0f;

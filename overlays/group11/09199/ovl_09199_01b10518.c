@@ -51,7 +51,7 @@ static inline void iter_children(VisitCtx10518 *it)
     it->visited = 1;
 }
 
-void ovl_09199_01b10518(VisitCtx10518 *ctx)
+void EgoFlash_visit_clamp(VisitCtx10518 *ctx)
 {
     s32 col[4];
     EgoFlash *msg[4];

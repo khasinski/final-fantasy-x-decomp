@@ -69,8 +69,8 @@ typedef struct {
 extern void func_01B03960(void *);
 extern void func_01B03C00(void *);
 extern void func_01B069A0(void *);
-extern void func_01B06AD0(void *);
-extern void func_01B06BB0(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B07658(void *);
 extern void func_01B09DC8(void *);
 extern void func_01B0B680(void *);
@@ -199,7 +199,7 @@ void ovl_09139_1ec8(Task9139 *a0)
             p[1] = 0;
             *(float *)&p[2] = 0.05f;
             *(float *)&p[3] = 1.0f;
-            func_01B06BB0(p);
+            EgoBgVal_start_fade_with_threshold(p);
 
             p[12] = a0->w00;
             EgoListItm_unlink(&p[12]);
@@ -317,5 +317,5 @@ void ovl_09139_2230(Work9139 *w)
     p[0] = &D_01B00F30;
     p[1] = 0;
     *(float *)&p[2] = 0.1f;
-    func_01B06AD0(p);
+    EgoBgVal_start_fade(p);
 }

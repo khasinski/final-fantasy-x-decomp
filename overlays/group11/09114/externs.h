@@ -7,7 +7,7 @@ extern unsigned char D_01B00964;
 extern unsigned char D_01B00B90;
 extern unsigned char D_01B1EB50[];
 extern void func_01B12828(void *);
-extern void func_01B12918(void *);
+extern void EgoFlash_init(void *);
 extern void func_01B13648(void *);
 extern void func_01B138B0(void *);
 extern void func_01B17A08(void *);

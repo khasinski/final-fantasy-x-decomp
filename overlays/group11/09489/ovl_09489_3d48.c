@@ -6,7 +6,7 @@
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B04B50(void *);
-extern void func_01B03CF0(void *);
+extern void ego_effect_start_task(void *);
 
 extern void *D_01B0004C;
 extern T6_PrOps D_01B00050;
@@ -48,7 +48,7 @@ int func_01B03D48(void)
     pppInitEnv(&D_01B0EA60, D_01B0EA8C, D_01BCBF80, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00708, 0, 1000, 2);
-    func_01B03CF0(D_01B015C0);
+    ego_effect_start_task(D_01B015C0);
     r = MsGetDamageInfo(D_01B00724, D_01B00730, &out, &out, &out);
     MsEffectSetCameraBuf(0, (r - 1) * 85 + 292);
     func_0029A878();

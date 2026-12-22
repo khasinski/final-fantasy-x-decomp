@@ -12,7 +12,7 @@ extern void fn_ovl_8d10(void *msg);
 extern void fn_ovl_84a0(void *msg);
 extern void fn_ovl_8468(void *msg);
 extern void fn_ovl_5e90(void *msg);
-extern void fn_ovl_5fc0(void *msg);
+extern void EgoBgVal_start_fade(void *msg);
 
 extern u8 g_ovl_dat_850[];
 extern u8 g_ovl_dat_868[];
@@ -184,5 +184,5 @@ void ovl_09132_16f0(Ovl9124Eff_09132_16f0 *eff)
     ((Msg5fc0 *)message.words)->a = pd50;
     ((Msg5fc0 *)message.words)->b = 0;
     ((Msg5fc0 *)message.words)->c = 0.1f;
-    fn_ovl_5fc0(message.words);
+    EgoBgVal_start_fade(message.words);
 }

@@ -122,8 +122,8 @@ extern void fn_01b08d70(void *);
 extern void fn_01b09fb0(void *);
 extern void fn_01b0a058(void *);
 extern void fn_01b0d4f8(void *);
-extern void fn_01b0d628(void *);
-extern void fn_01b0d708(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_01b0e1b0(void *);
 extern int fn_01b0fef0(void *);
 extern void fn_01b10ba8(void *);
@@ -222,7 +222,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.mf.f00 = &g_sym_28d0;
             msg.mf.f04 = 0;
             msg.mf.f08 = 1.0f;
-            fn_01b0d628(&msg);
+            EgoBgVal_start_fade(&msg);
 
             msg.p[0] = fp->f30;
             msg.p[1] = g_sym_0b50;
@@ -382,7 +382,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.mf.f04 = 0;
             msg.mf.f08 = 0.01f;
             msg.mf.f0C = 1.0f;
-            fn_01b0d708(&msg);
+            EgoBgVal_start_fade_with_threshold(&msg);
             g_sym_0b2c++;
             break;
 

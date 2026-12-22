@@ -96,7 +96,7 @@ extern void func_01B048A8(void *);
 extern void func_01B07648(void *);
 extern void func_01B07B18(void *);
 extern void func_01B08658(void *);
-extern void func_01B092D8(void *);
+extern void EgoChrAng_init(void *);
 extern void func_01B09B40(void *);
 extern void func_01B0AA78(void *);
 extern void func_01B0C330(void *);
@@ -218,7 +218,7 @@ void func_01B02500(Arg2500 *a0)
 
         st.a.m0.w[0] = s1040;
         st.a.m0.w[1] = D_01B00988;
-        func_01B092D8(st.a.m0.w);
+        EgoChrAng_init(st.a.m0.w);
 
         s1040->b34 = (u8)D_01B005A8;
         st.a.m0.m9b40.b = D_01B00988;

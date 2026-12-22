@@ -67,7 +67,7 @@
       "D_01BC4920": "0x01BC4920",
       "D_01DC4920": "0x01DC4920",
       "ego_targets_init_battle": "0x01B02D60",
-      "func_01B04440": "0x01B04440",
+      "ego_effect_start_task": "0x01B04440",
       "func_01B05C18": "0x01B05C18",
       "EgoTaskTag_init": "0x01B0DDD0"
     }
@@ -202,7 +202,7 @@
       "func_01B02F70": "0x01B02F70",
       "func_01B03268": "0x01B03268",
       "func_01B039E0": "0x01B039E0",
-      "func_01B04440": "0x01B04440",
+      "ego_effect_start_task": "0x01B04440",
       "func_01B047C0": "0x01B047C0",
       "func_01B04B18": "0x01B04B18",
       "func_01B04DC8": "0x01B04DC8",

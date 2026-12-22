@@ -95,9 +95,9 @@ extern void func_01B0FD50(BlurNodeInit *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
 extern void func_01B10410(ColorAndScalarFade *);
-extern void func_01B10498(void *);
-extern void func_01B10690(ColorTransitionMessage *);
-extern void func_01B106E0(ColorTransitionMessage *);
+extern void EgoFlash_init(void *);
+extern void EgoFlash_start_fade(ColorTransitionMessage *);
+extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 typedef struct {
     EgoChr *object;
     s32 bone;
@@ -109,9 +109,9 @@ extern void func_01B11B20(CharacterNodeInit *);
 extern void func_01B11BC0(EgoChr **);
 extern void func_01B11CC8(EgoChr **);
 extern void func_01B148C0(ModelLightInit *);
-extern void func_01B149F0(void *);
+extern void EgoBgVal_start_fade(void *);
 
-extern void func_01B14AD0(LightFadeWithThreshold *);
+extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 extern void func_01B15578(void *);
 extern void func_01B15A48(SceneTranslationInit *);
 
@@ -302,7 +302,7 @@ retry:
         m->d8.f8 = 0.02f;
         m50.d8.p0 = p6d30;
         m50.d8.w4 = 0;
-        func_01B149F0(m);
+        EgoBgVal_start_fade(m);
         m->p.p4 = &D_01B00CF0;
         m50.p.p0 = p6df0;
         m50.p.p8 = p5440;
@@ -583,7 +583,7 @@ retry:
             Msg50 *m = &m50;
             m->p.p0 = p6f30;
             m->p.p4 = &D_01B00D30;
-            func_01B10498(m);
+            EgoFlash_init(m);
             {
                 initWhiteFadeOut(p6f30);
                 orderWhiteFade(&m50.color, p6f30, &p6f30->current.a);
@@ -594,7 +594,7 @@ retry:
                 asm("" : "+m"(m50.color.step) : : "$f20");
                 m->color.repetitions = 1;
             }
-            func_01B10690(&m->color);
+            EgoFlash_start_fade(&m->color);
             m->p.p0 = p72d0;
             m->p.p4 = &D_01B00CF0;
             func_01B15578(m);
@@ -909,7 +909,7 @@ retry:
             m50.color.transition = p6f30;
             m->color.step = step;
             m->color.repetitions = 1;
-            func_01B106E0(&m->color);
+            EgoFlash_start_fade_and_detach(&m->color);
             s7->state++;
         }
         break;
@@ -975,7 +975,7 @@ retry:
             m50.color.transition = p6f30;
             m->color.step = step;
             m->color.repetitions = 1;
-            func_01B106E0(&m->color);
+            EgoFlash_start_fade_and_detach(&m->color);
             s7->state++;
         }
         break;
@@ -1008,7 +1008,7 @@ retry:
         D_01B09DF8.state = 10000;
         D_01B09E40.state = 10000;
         m50.lightFade.fade.mode = 0;
-        func_01B14AD0(&call->lightFade);
+        EgoBgVal_start_fade_with_threshold(&call->lightFade);
         mE8 = p6ff0;
         func_01B11CC8(&mE8);
         mEC = p6ff0;

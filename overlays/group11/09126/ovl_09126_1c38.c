@@ -54,7 +54,7 @@ extern void ovl_09126_1a20(void);
 extern int ego_chr_is_flying(u32);
 extern void func_01B03730(void *);
 extern void func_01B064D0(void *);
-extern void func_01B06600(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_01B0B1B0(void *);
 extern void func_01B0B1E8(void *);
 extern void EgoTask_init(void *);
@@ -224,5 +224,5 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
     a.c6600.a = o;
     a.c6600.b = 0;
     a.c6600.c = 0.1f;
-    func_01B06600(&a.c6600);
+    EgoBgVal_start_fade(&a.c6600);
 }

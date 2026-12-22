@@ -11,7 +11,7 @@ extern unsigned char D_01B00B90[];
 extern unsigned char D_01B0DDF0[];
 extern int D_01B0DE1C;
 extern void func_01B03490(void *);
-extern void func_01B066E0(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B07188(void *);
 extern void func_01B098F8(void *);
 extern void func_01B0BA58(void *);

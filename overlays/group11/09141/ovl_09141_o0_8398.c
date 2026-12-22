@@ -16,11 +16,11 @@ typedef struct {
 } Ovl9141Arg8398;
 
 extern EgoClass D_01B01110; /* EgoChrAng */
-extern void func_01B084E0(Ovl9141Arg8398 *arg);
+extern void EgoIVec_init(Ovl9141Arg8398 *arg);
 
-void func_01B08398(Ovl9141Arg8398 *arg)
+void EgoChrAng_init(Ovl9141Arg8398 *arg)
 {
-    func_01B084E0(arg);
+    EgoIVec_init(arg);
     arg->p->klass = &D_01B01110;
     arg->p->w20 = 0;
     *(unsigned long *)((u8 *)arg->p + 0x28) = 0; /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */

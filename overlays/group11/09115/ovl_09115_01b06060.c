@@ -80,16 +80,16 @@ extern u8 D_01B041F0[];
 extern u8 D_01B04E40[];
 
 extern void func_01B0C2E8(void *);
-extern void func_01B0C418(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_01B0D470(void *);
-extern void func_01B0C4F8(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B09040(void *);
 extern void func_01B09548(void *);
 extern void func_01B10078(void *);
-extern void func_01B07C08(void *);
+extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B095E8(void *);
 extern void func_01B096F0(void *);
-extern void func_01B079B0(void *);
+extern void EgoFlash_init(void *);
 extern s32 MsEffectCheckMotion(s32);
 
 void func_01B06060(SceneTask_09115 *task)
@@ -130,7 +130,7 @@ again:
         func_01B09548(scratch.words);
         scratch.words[1].p = &D_01B00AA8;
         scratch.words[0].p = &D_01B02D90;
-        func_01B079B0(scratch.words);
+        EgoFlash_init(scratch.words);
         scratch.words[1].p = &D_01B00AA8;
         scratch.words[0].p = &D_01B00AD0;
         func_01B0C2E8(scratch.words);
@@ -156,7 +156,7 @@ again:
         scratch.words[0].p = &D_01B00AD0;
         scratch.words[2].f = 0.03f;
         scratch.words[1].i = 0;
-        func_01B0C418(scratch.words);
+        EgoBgVal_start_fade(scratch.words);
         o0 = &D_01B02DF0[0];
         o1 = &D_01B02DF0[1];
         o2 = &D_01B02DF0[2];
@@ -291,7 +291,7 @@ again:
                 D_01B02D90.f30 = 96.0f;
                 p[1].f = f01;
                 p[2].i = one;
-                func_01B07C08(p);
+                EgoFlash_start_fade_and_detach(p);
                 {
                     EgoVec *e0 = &D_01B02E80[0];
                     EgoVec *e1 = &D_01B02E80[1];
@@ -337,7 +337,7 @@ again:
             p[2].f = 0.02f;
             p[3].f = 1.0f;
             scratch.words[5].i = 0;
-            func_01B0C4F8(p);
+            EgoBgVal_start_fade_with_threshold(p);
             work->state++;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
