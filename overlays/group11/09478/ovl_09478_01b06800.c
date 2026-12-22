@@ -5,7 +5,7 @@
 
 extern u8 D_01B00EE8[];
 
-extern int func_01B0A378(int);
+extern void *func_01B0A378(int);
 extern void func_01B09FE0(int, void *);
 extern void func_01B060C8(void);
 extern void func_01B09AA8(int, int);
@@ -15,11 +15,11 @@ void func_01B06800(void)
     u8 *s0 = D_01B102F0;
     u8 *s1 = D_01B00EE8;
     u8 *s2 = s0 + 0xC20;
-    int r;
+    void *r;
 
     r = func_01B0A378(0x3018);
     s1[0x14] = 0x20;
-    *(int *)(s1 + 0xC4) = r;
+    *(void **)(s1 + 0xC4) = r;
     func_00110648(r, 0);
     func_01B09FE0(0, s2);
     {
