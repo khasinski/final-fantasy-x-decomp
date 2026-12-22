@@ -35,7 +35,7 @@ typedef struct {
     u8 b594[0x10];
 } Ovl9727Eff_09727_3bd8;
 
-extern void *g_ovl_ptr_814;
+extern int g_ovl_ptr_814;
 extern u8 g_ovl_dat_0990[];
 extern u8 g_ovl_dat_09c0[];
 extern u8 g_ovl_dat_0be8[];
@@ -126,7 +126,7 @@ void ovl_09727_3bd8(void **arg)
             m0[5] = 0;
             fn_ovl_cc08(m0);
 
-            func_001C5E90((int)g_ovl_ptr_814, eff->p590->w54, 32);
+            func_001C5E90(g_ovl_ptr_814, eff->p590->w54, 32);
             eff->w58C++;
         }
         break;
