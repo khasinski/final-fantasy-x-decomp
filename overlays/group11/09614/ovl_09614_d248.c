@@ -282,11 +282,13 @@ static inline void setGrayscaleTransition(ColorTransition *transition, float cur
 
 void ovl_09614_d248(EffectControllerArg *arg)
 {
-    register u32 r_2 __asm__("$2");
-    register u32 r_3 __asm__("$3");
-    register u32 r_4 __asm__("$4");
-    register u32 r_5 __asm__("$5");
-    register u32 r_6 __asm__("$6");
+    /* DEBT(TYPE): unpinned int locals alter regalloc/order on pinned $2-$6 */
+    typedef union { void *p; u32 u; } RegU;
+    register RegU r_2 __asm__("$2");
+    register RegU r_3 __asm__("$3");
+    register RegU r_4 __asm__("$4");
+    register RegU r_5 __asm__("$5");
+    register void *r_6 __asm__("$6");
     float mat00[4][4];
     float vec40[4];
     u8 pad50[0x10];
@@ -393,9 +395,9 @@ retry:
             MsgU *c;
 
             /* DEBT(FAKE): Split the rotation address because GCC otherwise uses s3 for both halves. */
-            __asm__("lui %0, %%hi(D_01B051B0)" : "=r"(r_5));
+            __asm__("lui %0, %%hi(D_01B051B0)" : "=r"(r_5.p));
             /* DEBT(FAKE): Complete the address in s3 after the other two high halves load. */
-            __asm__("addiu %0, %1, %%lo(D_01B051B0)" : "=r"(rot) : "r"(r_5));
+            __asm__("addiu %0, %1, %%lo(D_01B051B0)" : "=r"(rot) : "r"(r_5.p));
             x4 = &D_01B05210[4];
             t0 = &D_01B04C80[0];
             c = &m60.h;
@@ -481,8 +483,8 @@ retry:
                 /* DEBT(ORDER): Keep the rotation address load ahead of the Z store. */
                 ((volatile TransformLinkMessage *)&d->link)->source = D_01B00D30;
                 m60.h.link.position = p4dc0;
-                r_5 = (u32)D_01B05120;
-                m60.h.link.rotation = (SceneRotationNode *)r_5;
+                r_5.p = D_01B05120;
+                m60.h.link.rotation = r_5.p;
                 m60.h.link.scale = p4df0;
                 func_01B18230(&d->link);
                 D_01B05210[0].state = 1;
@@ -521,13 +523,13 @@ retry:
             /* DEBT(ORDER): Keep the position store ahead of the state update. */
             asm("");
             *(u32 *)&D_01B0ACA8.state = 160;
-            r_4 = (u32)command;
+            r_4.p = command;
             component = &D_01B05210[1];
             (&command->vectorNode)->parent = parent;
             /* DEBT(ORDER): Leave the next position calculation in the call delay slot. */
             asm("");
             p4e50 = p4e20 + 1;
-            func_01B16A10((MsgU *)r_4);
+            func_01B16A10(r_4.p);
             /* DEBT(ORDER): Load the unit scale before the position query. */
             asm("" : : "f"(1.0f));
             m60.h.p.p0 = p4af0;
@@ -548,12 +550,12 @@ retry:
                 register float width asm("$f0");
 
                 m60.h.link.object = component;
-                r_5 = (u32)D_01B05120;
+                r_5.p = D_01B05120;
                 p4e50->vector[0] = 1.0f;
                 width = 0.35f;
                 p4e50->vector[3] = width;
                 (&command->link)->source = D_01B00D30;
-                m60.h.link.rotation = (SceneRotationNode *)r_5;
+                m60.h.link.rotation = r_5.p;
                 m60.h.link.position = p4e20;
                 /* DEBT(ORDER): Store position and rotation before publishing the scale pointer. */
                 asm("" : "+r"(p4e50) : "m"(m60.h.link.position), "m"(m60.h.link.rotation));
@@ -565,16 +567,16 @@ retry:
             func_01B18230(&command->link);
             {
                 void *root = D_01B00FB0;
-                r_6 = (u32)(*(AnimationPrograms *volatile *)&D_01B1D5EC); /* DEBT(FAKE): volatile read steers load order */
-                r_5 = (u32)D_01B1D5C0;
+                r_6 = *(AnimationPrograms *volatile *)&D_01B1D5EC; /* DEBT(FAKE): volatile read steers load order */
+                r_5.p = D_01B1D5C0;
 
                 m60.h.particle.object = slot;
-                r_2 = 1;
+                r_2.u = 1;
                 /* DEBT(ORDER): Activate the component before writing the animation parent. */
-                ((volatile ComponentTransformNode *)component)->state = r_2;
+                ((volatile ComponentTransformNode *)component)->state = r_2.u;
                 command->particle.parent = root;
-                m60.h.particle.resource = (AnimationPrograms *)r_6;
-                command->particle.data = (u8 *)r_5;
+                m60.h.particle.resource = r_6;
+                command->particle.data = r_5.p;
                 m60.h.particle.transform = component;
                 command->particle.index = animationIndex;
             }
@@ -610,11 +612,11 @@ retry:
             SceneVectorNode *pos = &D_01B04DC0[0];
             MsgU *command = &m60.h;
             MsgU *init;
-            r_2 = (u32)D_01B00FB0;
-            r_5 = (u32)D_01B00D30;
+            r_2.p = D_01B00FB0;
+            r_5.p = D_01B00D30;
             m60.h.p.p8 = pos;
-            command->p.p4 = (u8 *)r_2;
-            command->p.pC = (u8 *)r_5;
+            command->p.p4 = r_2.p;
+            command->p.pC = r_5.p;
             /* DEBT(ORDER): Prepare the argument after the r_5_1 store so the object
              * pointer can be written in the call delay slot. */
             init = command;
@@ -675,15 +677,15 @@ retry:
                 /* DEBT(FAKE): Use a local name for the same actor so its address
                  * is formed here independently of the shared p4b90 pointer. */
                 extern Obj4B90 trailActor asm("D_01B04B90");
-                r_2 = (u32)&trailActor;
+                r_2.p = &trailActor;
                 /* DEBT(ORDER): Materialize the actor pointer before accessing the character. */
-                asm("" : "+r"(r_2));
-                character = ((Obj4B90 *)r_2)->chr;
+                asm("" : "+r"(r_2.p));
+                character = ((Obj4B90 *)r_2.p)->chr;
             }
             {
-                r_2 = 0x72;
+                r_2.u = 0x72;
                 /* DEBT(ORDER): Write the joint and character before the translation links. */
-                ((volatile SceneCharacterTransform *)&D_01B04810)->joint = r_2;
+                ((volatile SceneCharacterTransform *)&D_01B04810)->joint = r_2.u;
                 ((volatile SceneCharacterTransform *)&D_01B04810)->character = character;
             }
             ((volatile SceneTranslationInit *)&m60.h.translation)->source = &D_01B04810.node;
@@ -745,22 +747,22 @@ retry:
                     int active = 1;
                     int index = 7;
 
-                    r_5 = (u32)D_01B1D5EC;
+                    r_5.p = D_01B1D5EC;
                     xf->state = active;
                     /* DEBT(ORDER): Keep the activation byte live through the state store. */
                     asm("" : : "r"(active));
-                    m60.h.particle.resource = (AnimationPrograms *)r_5;
+                    m60.h.particle.resource = r_5.p;
                     /* DEBT(ORDER): Form the data pointer before storing the transform. */
                     asm("" : : "r"(D_01B1D5C0));
                     {
                         /* DEBT(FAKE): Name this parent separately so GCC forms its address
                          * here and reloads the next animation table address in a1. */
                         extern u8 trailRoot[] asm("D_01B00FB0");
-                        r_5 = (u32)trailRoot;
+                        r_5.p = trailRoot;
                         m60.h.particle.transform = xf;
                         command->particle.index = index;
                         m60.h.particle.object = trail;
-                        command->particle.parent = (u8 *)r_5;
+                        command->particle.parent = r_5.p;
                     }
                     command->particle.data = D_01B1D5C0;
                 }
@@ -776,19 +778,19 @@ retry:
                     position = &D_01B04C80[0].node;
                     scale = (EgoVec *)p5360->scale;
                     /* DEBT(FAKE): Split the rotation address after preparing the scale and width. */
-                    __asm__("lui %0, %%hi(D_01B05120)" : "=r"(r_4) : "r"(scale), "f"(0.126f));
+                    __asm__("lui %0, %%hi(D_01B05120)" : "=r"(r_4.p) : "r"(scale), "f"(0.126f));
                     /* DEBT(ORDER): Delay the flag address in a1 until the rotation store. */
                     asm("" : "+r"(position) : : "$5");
                     /* DEBT(FAKE): Finish the address in a0 after forming the position pointer. */
-                    __asm__("addiu %0, %1, %%lo(D_01B05120)" : "=r"(r_4) : "r"(r_4));
-                    ((volatile ComponentTransformNode *)p5360)->rotation = (SceneRotationNode *)r_4;
+                    __asm__("addiu %0, %1, %%lo(D_01B05120)" : "=r"(r_4.p) : "r"(r_4.p));
+                    ((volatile ComponentTransformNode *)p5360)->rotation = r_4.p;
                     /* DEBT(ORDER): Keep the width store between the rotation and position stores. */
                     asm("" : "+m"(scale->v.w));
                     *(volatile float *)&scale->v.w = 0.126f;
                     m60.h.b1.p0 = p5360;
                     ((volatile ComponentTransformNode *)p5360)->position = position;
-                    r_3 = *(volatile u8 *)&D_01B00F6C; /* DEBT(FAKE): volatile read steers load order */
-                    m60.h.b1.b5 = (u8)r_3;
+                    r_3.u = *(volatile u8 *)&D_01B00F6C; /* DEBT(FAKE): volatile read steers load order */
+                    m60.h.b1.b5 = (u8)r_3.u;
                 }
                 func_01B182B8(command);
                 {
@@ -829,14 +831,14 @@ retry:
                 /* DEBT(REG): Hold the header in a3 across the parent and source stores. */
                 register struct Oef2Hdr *resource asm("$7") = D_01B00960;
                 u8 *source = D_01B00D30;
-                r_2 = (u32)&D_01B00F70;
-                r_5 = (u32)&D_01B04C80[0];
-                r_6 = 2;
-                command->a9.parent = (EgoNode *)r_2;
+                r_2.p = &D_01B00F70;
+                r_5.p = &D_01B04C80[0];
+                r_6 = (void *)2;
+                command->a9.parent = r_2.p;
                 command->a9.source = source;
-                (&m60.h.a9)->target = (SceneTranslation *)r_5;
+                (&m60.h.a9)->target = r_5.p;
                 (&m60.h.a9)->resource = resource;
-                (&command->a9)->index = r_6;
+                (&command->a9)->index = (u32)r_6;
                 (&m60.h.a9)->object = &D_01B0AB50[2];
                 func_01B1A998(&command->a9);
                 m60.h.countdown.object = &D_01B0AB50[2];
@@ -972,13 +974,13 @@ retry:
             asm("" : : "r"(vec40), "r"(p5600) : "$2");
             vec40[2] = z;
             matrix = p5600->matrix;
-            r_4 = (u32)vec40;
+            r_4.p = vec40;
             /* DEBT(ORDER): Set up the matrix and output arguments before storing W and X.
              * Direct dispatch into state 101 leaves Y untouched. */
-            asm("" :  : "r"(r_4));
+            asm("" :  : "r"(r_4.p));
             vec40[3] = w;
             vec40[0] = 0.0f;
-            sceVu0ApplyMatrix((float *)r_4, matrix, vec40);
+            sceVu0ApplyMatrix(r_4.p, matrix, vec40);
             vec40[1] -= 50.0f;
             m60.h.p.p0 = p4af0;
             m60.h.p.p4 = NULL;
@@ -992,8 +994,8 @@ retry:
             command->w1.p0 = p62d0;
             command->w1.w4 = 1;
             func_01B1B160(command);
-            r_3 = (u32)&D_01B061D0[3];
-            command->w1.p0 = (AnimationNode *)r_3;
+            r_3.p = &D_01B061D0[3];
+            command->w1.p0 = r_3.p;
             command->w1.w4 = 1;
             func_01B1B160(command);
             MsEffectSetMotion(D_01B00B84, 0xB1);
@@ -1013,8 +1015,8 @@ retry:
             asm("" : "=m"(m60.h.emitter.parent) : "r"(emitter));
             /* DEBT(ORDER): Reserve v1 and a1 for the origin and velocity calculations. */
             asm("" : : "r"(matrix), "r"(root) : "$3", "$5");
-            r_3 = (u32)&base->node.v.x;
-            r_5 = (u32)matrix->matrix[2];
+            r_3.p = &base->node.v.x;
+            r_5.p = matrix->matrix[2];
             emitter->parent = root;
             m60.h.emitter.storage = NULL;
             m60.h.emitter.capacity = 0;
@@ -1023,8 +1025,8 @@ retry:
              * The origin store keeps it between the object and velocity stores. */
             asm("" : "=m"(m60.h.emitter.origin) : "r"(&D_01B06AD0));
             m60.h.emitter.object = &D_01B06AD0;
-            ((volatile EgoAncBldDirectionalInit *)&m60.h.emitter)->origin = (float *)r_3;
-            m60.h.emitter.velocity = (float *)r_5;
+            ((volatile EgoAncBldDirectionalInit *)&m60.h.emitter)->origin = r_3.p;
+            m60.h.emitter.velocity = r_5.p;
             func_01B0F720(&m60.h.emitter);
             D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);
             D_01B06AD0.anims[1] = op_oef2_a_get(D_01B00960, 9, 0);
@@ -1043,8 +1045,8 @@ retry:
                 msg->parent = &D_01B00F70;
                 msg->source = D_01B00D30;
                 m60.h.a9.target = base;
-                r_6 = (u32)D_01B00960;
-                m60.h.a9.resource = (struct Oef2Hdr *)r_6;
+                r_6 = D_01B00960;
+                m60.h.a9.resource = r_6;
                 msg->index = 3;
                 m60.h.a9.object = &D_01B0AB50[3];
             }
@@ -1081,21 +1083,21 @@ retry:
         float *vec = p4f70->vector;
         /* DEBT(FAKE): Alias the actor so its address is independent of the earlier matrix reload. */
         extern Obj4B90 localActor asm("D_01B04AF0");
-        r_5 = (u32)&localActor;
+        r_5.p = &localActor;
         m60.h.p.p4 = vec;
-        m60.h.p.p0 = (Obj4B90 *)r_5;
+        m60.h.p.p0 = r_5.p;
         func_01B12E30(msg);
         {
-            r_4 = 0;
-            r_2 = 800;
-            D_01B0ACA8.state = r_2;
-            r_2 = (u32)&D_01B051B0;
+            r_4.u = 0;
+            r_2.u = 800;
+            D_01B0ACA8.state = r_2.u;
+            r_2.p = &D_01B051B0;
             /* DEBT(ORDER): Prepare the timer and load Y and Z before clearing the first rotation angle. */
-            asm("" : : "r"(r_4), "f"(p4f70->vector[1]), "f"(p4f70->vector[2]));
-            ((SceneRotationNode *)r_2)->angles[0] = 0;
+            asm("" : : "r"(r_4.u), "f"(p4f70->vector[1]), "f"(p4f70->vector[2]));
+            ((SceneRotationNode *)r_2.p)->angles[0] = 0;
             p4f70->vector[1] -= 60.0f;
             p4f70->vector[2] += 160.0f;
-            s->timer = r_4;
+            s->timer = r_4.u;
             s->state++;
         }
         break;
@@ -1119,8 +1121,8 @@ retry:
         func_01B1B360(&m98);
         m9C = p62d0;
         func_01B1B258(&m9C);
-        r_3 = (u32)&D_01B061D0[7];
-        mA0 = (AnimationNode *)r_3;
+        r_3.p = &D_01B061D0[7];
+        mA0 = r_3.p;
         func_01B1B360(&mA0);
         /* DEBT(ORDER): Keep both slot addresses live across the message handoff.
          * Exclude v1 so slot 7 is reloaded in a0 before the next call. */
@@ -1154,24 +1156,24 @@ retry:
             /* DEBT(ORDER): Reserve v0 for the position after X so v1 loads the ID. */
             asm("" : "+f"(x) : : "$2");
             z = -60.0f;
-            r_2 = (u32)&D_01B04DC0[9];
+            r_2.p = &D_01B04DC0[9];
             /* DEBT(ORDER): Prepare the position and Z before using the actor ID. */
-            asm("" : "+r"(actor) : "r"(r_2), "f"(z));
+            asm("" : "+r"(actor) : "r"(r_2.p), "f"(z));
             rotation = &D_01B051B0;
             /* DEBT(ORDER): Reuse v1 for the rotation after the ID load and before the vector stores. */
             asm("" : "+r"(actor) : "r"(rotation) : "memory");
-            ((SceneVectorNode *)r_2)->vector[0] = x;
-            ((SceneVectorNode *)r_2)->vector[1] = 0.0f;
-            ((SceneVectorNode *)r_2)->vector[2] = z;
-            ((SceneVectorNode *)r_2)->vector[3] = 1.0f;
+            ((SceneVectorNode *)r_2.p)->vector[0] = x;
+            ((SceneVectorNode *)r_2.p)->vector[1] = 0.0f;
+            ((SceneVectorNode *)r_2.p)->vector[2] = z;
+            ((SceneVectorNode *)r_2.p)->vector[3] = 1.0f;
             rotation->angles[0] = 0;
             MsEffectSetMotion(actor, 0xB3);
         }
         {
-            r_5 = (u32)p4b90;
+            r_5.p = p4b90;
             /* DEBT(ORDER): Materialize the node address before loading its character pointer. */
-            asm("" : "+r"(r_5));
-            Ch_MotionSetHokan(((Obj4B90 *)r_5)->chr, 0);
+            asm("" : "+r"(r_5.p));
+            Ch_MotionSetHokan(((Obj4B90 *)r_5.p)->chr, 0);
         }
         s->timer = 0;
         s->state++;
@@ -1218,8 +1220,8 @@ retry:
                 command->link.rotation = rotation;
                 m60.h.link.scale = scale;
                 func_01B18230(&command->link);
-                r_2 = 1;
-                transform->state = r_2;
+                r_2.u = 1;
+                transform->state = r_2.u;
                 m60.h.particle.resource = D_01B1D5EC;
                 m60.h.particle.object = &D_01B061D0[5 + i];
                 m60.h.particle.transform = transform;
@@ -1247,18 +1249,18 @@ retry:
             asm("" : "+r"(resource));
             /* DEBT(ORDER): Keep the command address live across the header load. */
             asm("" : "+r"(command) : "r"(resource));
-            r_5 = (u32)&D_01B05210[0];
+            r_5.p = &D_01B05210[0];
             target = D_01B00CA0;
             /* DEBT(ORDER): Form the target address across the parent store. */
             asm("" : "+r"(target));
             command->a9.parent = &D_01B00F70;
             /* DEBT(ORDER): Keep the source in a1 through the parent store. */
-            asm("" : "+r"(r_5));
-            r_6 = 5;
-            m60.h.a9.source = (ComponentTransformNode *)r_5;
+            asm("" : "+r"(r_5.p));
+            r_6 = (void *)5;
+            m60.h.a9.source = r_5.p;
             (&command->a9)->target = target;
             (&m60.h.a9)->resource = resource;
-            (&command->a9)->index = r_6;
+            (&command->a9)->index = (u32)r_6;
             (&m60.h.a9)->object = node;
             func_01B1A998(&command->a9);
             m60.h.countdown.object = node;
@@ -1289,14 +1291,14 @@ retry:
             func_01B1B208(&command->particle);
             node = &D_01B0AB50[4];
             {
-                r_5 = 4;
-                r_3 = (u32)D_01B00CA0;
-                r_6 = (u32)D_01B00960;
+                r_5.u = 4;
+                r_3.p = D_01B00CA0;
+                r_6 = D_01B00960;
                 command->a9.parent = &D_01B00F70;
                 m60.h.a9.source = component;
-                (&command->a9)->target = (void *)r_3;
-                (&m60.h.a9)->resource = (struct Oef2Hdr *)r_6;
-                (&command->a9)->index = r_5;
+                (&command->a9)->target = r_3.p;
+                (&m60.h.a9)->resource = r_6;
+                (&command->a9)->index = r_5.u;
                 (&m60.h.a9)->object = node;
             }
             func_01B1A998(&command->a9);
