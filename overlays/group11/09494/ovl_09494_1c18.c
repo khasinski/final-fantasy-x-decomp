@@ -40,7 +40,7 @@ extern Ovl09494Work_09494 *D_01B0A310;
 extern void *D_01B0A318;
 
 extern void func_01B00FD0(void);
-extern int func_01B03630(int);
+extern void *func_01B03630(int);
 extern float func_01B036C0(int);
 extern void func_01B037E8(int, void *, int);
 extern void func_01B04A58(int, void *);
