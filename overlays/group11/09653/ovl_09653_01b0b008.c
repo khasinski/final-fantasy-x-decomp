@@ -311,14 +311,14 @@ void func_01B0B008(ArgB008 *s0)
     u8 *p6e00_b;
     p5450 = &D_01B05450;
     /* DEBT(TYPE): Preserve the group-relative relocation of the character transform. */
-    p6be0 = (SceneCharacterTransform *)((u32)p5450 + 0x1790);
+    p6be0 = (SceneCharacterTransform *)((u8 *)p5450 + 0x1790);
     p7430 = &D_01B07340[5];
     p7430_b = (u8 *)p7430 + 1;
     p71e0 = &D_01B07190[1];
     p80f0 = &D_01B080F0;
     /* DEBT(TYPE): The original derives the adjacent transform address
      * from the relocation for the second object. */
-    p7fa0 = (ComponentTransformNode *)((u32)p80f0 - sizeof(*p80f0));
+    p7fa0 = p80f0 - 1;
     p6e00 = &D_01B06E00;
     p6e00_b = (u8 *)p6e00 + 1;
     p7760 = &D_01B07760[0];
