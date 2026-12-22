@@ -5,7 +5,7 @@ int SHARED_FN(void)
     D_006A3924 = &SHARED_S2;
     func_001AACA0(D_006A3A70);
     func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)SHARED_S3;
+    D_006A3BCC = SHARED_S3;
     if (func_0014AA50(0) != 0) {
         SHARED_S4(&SHARED_S5);
     }

@@ -30,7 +30,7 @@ extern u8 D_006A3970[];
 extern u8 D_006A39B0[];
 extern u8 D_006A3A70[];
 extern u8 D_006A3AB0[];
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 int func_01B01110(char *fmt, ...);
 void func_01B011C8(TtRing *r, TtEnt *tbl, int n);
