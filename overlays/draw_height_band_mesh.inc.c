@@ -222,8 +222,8 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
                      * DEBT(ORDER): projected[face->vertex[k]] flips addu operands due to sll canonicalization */
                     __asm__ volatile("lqc2 $vf22, 0(%0)\n\tlqc2 $vf23, 0(%1)\n\tlqc2 $vf24, 0(%2)"
                                      :
-                                     : "r"(face->vertex[0] * 16 + (u32)projected), "r"(face->vertex[1] * 16 + (u32)projected),
-                                       "r"(face->vertex[2] * 16 + (u32)projected)
+                                     : "r"(face->vertex[0] * 16 + (uptr)projected), "r"(face->vertex[1] * 16 + (uptr)projected),
+                                       "r"(face->vertex[2] * 16 + (uptr)projected)
                                      : "memory");
                     __asm__ volatile("vsub.xyz $vf31,$vf23,$vf22");
                     __asm__ volatile("vsub.xyz $vf30,$vf24,$vf22");

@@ -13,9 +13,9 @@ extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *a, int b);
 
 static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
 {
-    PppPdt **parts = D_01B007D8->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), D_01B007D8->parts);
     *envslot = env;
-    _pppStartPart(p, 0x1000, parts[0], 1);
+    _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
 }
 
 int func_01B00D28(Slot80 *p)

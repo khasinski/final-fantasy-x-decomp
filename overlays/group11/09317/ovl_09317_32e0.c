@@ -260,10 +260,10 @@ loop_1:
             }
             if (state->count > 0) {
                 do {
-                    s32 off;
+                    sptr off;
                     frame[8].p = p0FE0;
                     p8[1].p = D_01B009A8;
-                    off = idx * 4;
+                    off = idx * (int)sizeof(*state->nodes);
                     func_01B09CB8((Args *)p8);
                     idx++;
                     {
@@ -274,7 +274,7 @@ loop_1:
                         frame[9].p = v1;
                         r_5_1 = (u8 *)0x01B00000;
                         /* DEBT(ORDER): pointer indexing swaps s0/s1 and flips addu v0,s0,v0 to addu v0,v0,s1. */
-                        r_2_1 = (u8 *)((u32)off + (u32)r_2_1);
+                        r_2_1 = (u8 *)((uptr)off + (uptr)r_2_1);
                         __asm__("" : "+r"(r_5_1) : "m"(frame[9].p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         a0 = r_5_1 + 0x12C0;
                         nd = *(u8 **)r_2_1;
@@ -294,7 +294,7 @@ loop_1:
                         u8 *nd;
                         frame[9].p = v0;
                         a0 = p8;
-                        off = (s32)((u8 *)off + (u32)v1);
+                        off = (sptr)((u8 *)off + (uptr)v1);
                         nd = *(u8 **)off;
                         frame[8].p = nd;
                         func_01B06738((Args *)a0);

@@ -17,10 +17,10 @@ int func_01B00F80(Slot80 *p)
     Ch_GetRootGlobalMatrix(D_01B00918, mtx);
     {
         HeapMgr **p3924 = &g_PppCurrentHeapMgr;
-        PppPdt **parts = D_01B007D8->parts;
+        DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), D_01B007D8->parts);
         HeapMgr *env = &D_01B007E0;
         *p3924 = env;
-        _pppStartPart(p, 0x1000, parts[1], 1);
+        _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
     }
 
     p->pose.position.x = 0.0f;

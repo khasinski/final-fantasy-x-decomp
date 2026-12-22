@@ -165,7 +165,7 @@ void func_01B02B48(Slot80 *p)
 {
     func_01B03858(D_01B045C8, D_01B01258);
     g_PppCurrentHeapMgr = &D_01B00880;
-    _pppStartPart(p, 0x1000, D_01B00878->parts[5], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 5), 1);
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.03114929982f;
     p->pose.scale[3] = 1.0f;
     p->pose.position.x = -29.0f;

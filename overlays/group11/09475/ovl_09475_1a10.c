@@ -6,7 +6,7 @@ extern void func_01B019C0(float *matrix, float *src, float *dst, int n);
 static __inline__ void extendBounds(float *low, float *high, Vec *projected, u16 index)
 {
     /* DEBT(ORDER): Keep the scaled index on the left of the EE address addition. */
-    float *v = (float *)(index * sizeof(Vec) + (u32)projected);
+    float *v = (float *)(index * sizeof(Vec) + (uptr)projected);
 
     if (low[0] > v[0]) low[0] = v[0];
     if (low[1] > v[1]) low[1] = v[1];

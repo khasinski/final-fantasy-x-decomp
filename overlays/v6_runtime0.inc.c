@@ -179,7 +179,7 @@ alloc:
     g_PppCurrentHeapMgr = &V6_RT0_HEAP;
     V6_RT0_KEYS[i] = key;
     o->slot = &V6_RT0_SLOTS[i];
-    _pppStartPart(&V6_RT0_SLOTS[i], 0x1000, o->u.cfg->parts[o->partIndex], 1);
+    _pppStartPart(&V6_RT0_SLOTS[i], 0x1000, PARTICLE_PART(o->u.cfg->parts, o->partIndex), 1);
 }
 
 int V6_RT0_FN_RUN(V6HeapOwner *o)

@@ -48,11 +48,11 @@ typedef struct {
     int w14;
 } Arg6I_09418_4120;
 
-extern u32 D_01B005D8;
-extern u32 D_01B005DC;
-extern u32 D_01B005E0;
-extern u32 D_01B005E4;
-extern u32 D_01B005E8;
+extern uptr D_01B005D8;
+extern uptr D_01B005DC;
+extern uptr D_01B005E0;
+extern uptr D_01B005E4;
+extern uptr D_01B005E8;
 extern int D_01B005F0[];
 extern u32 D_01B00610[];
 extern u_long128 D_01B00630[];
@@ -132,10 +132,10 @@ void func_01B04120(Arg4120 *a0)
             *(u_long128 *)(s7->w24 * 0x30 + D_01B005D8 + 0x20) = D_01B00630[s7->w24];
             {
                 float y = Sg_GetSuimen();
-                u32 off = s7->w24 * 0x30;
-                u32 b5e0 = D_01B005E0;
-                u32 b5d8 = D_01B005D8;
-                u32 p00;
+                uptr off = s7->w24 * 0x30;
+                uptr b5e0 = D_01B005E0;
+                uptr b5d8 = D_01B005D8;
+                uptr p00;
                 u.s.a0.p04 = D_01B00B58;
                 p00 = off + b5e0;
                 __asm__("" : "+r"(p00)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */

@@ -124,7 +124,7 @@ int func_01B012B8(void)
 {
     func_01B01EB0(D_01B02B08, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00478;
-    _pppStartPart(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
+    _pppStartPart(&D_01B004B0, 0x1000, PARTICLE_PART(D_01B00474->parts, 2), 1);
     D_01B004B0.pose.position.x = 68.4491501f;
     D_01B004B0.pose.position.y = -29.7276402f;
     D_01B004B0.pose.position.z = -169.938049f;
@@ -154,7 +154,7 @@ int func_01B01390(void)
         g_PppCurrentHeapMgr = &D_01B00478;
         _pppAllFreePObject(&D_01B004B0);
         g_PppCurrentHeapMgr = &D_01B00478;
-        _pppStartPart(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
+        _pppStartPart(&D_01B004B0, 0x1000, PARTICLE_PART(D_01B00474->parts, 2), 1);
     }
     return 1;
 }

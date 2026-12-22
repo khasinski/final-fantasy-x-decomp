@@ -57,9 +57,9 @@ extern void fn_01b14ea8(void *);
 extern void fn_01b14e70(void *);
 extern void fn_01b16770(void *);
 
-#define BASE30(s, i)  ((Obj5008 *)((u32)((i) * 0x30) + (u32)(s)))
-#define BASE150(s, i) ((Obj5008 *)((u32)((i) * 0x150) + (u32)(s)))
-#define BASE100(s, i) ((Obj5008 *)((u32)((i) << 8) + (u32)(s)))
+#define BASE30(s, i)  ((Obj5008 *)((uptr)((i) * 0x30) + (uptr)(s)))
+#define BASE150(s, i) ((Obj5008 *)((uptr)((i) * 0x150) + (uptr)(s)))
+#define BASE100(s, i) ((Obj5008 *)((uptr)((i) << 8) + (uptr)(s)))
 
 typedef union {
     u8 b[4];

@@ -10,11 +10,11 @@ extern void *D_01B00A4C;
 int func_01B015B0(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B00800;
-    PppPdt **parts = cfg->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float f;
 
     SelectParticleHeap(&D_01B00808);
-    _pppStartPart(a0, 0x1000, parts[1], 1);
+    _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
     Ch_OptposGet(D_01B00A4C, 0x10, &a0->pose.position.x);
     a0->pose.angles[0] = 0;
     f = D_01B007AC;

@@ -19,10 +19,10 @@ int func_01B02408(Slot80 *p)
     idx = p - D_01B01B30;
     if (idx == 0) {
         g_PppCurrentHeapMgr = &D_01B00AF8;
-        _pppStartPart(p, 0x1000, D_01B00AF4->parts[5], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00AF4->parts, 5), 1);
     } else {
         g_PppCurrentHeapMgr = &D_01B00AF8;
-        _pppStartPart(p, 0x1000, D_01B00AF4->parts[6], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00AF4->parts, 6), 1);
     }
     p->pose.position.x = D_01B006C0[idx][0];
     p->pose.position.y = D_01B006C0[idx][1];

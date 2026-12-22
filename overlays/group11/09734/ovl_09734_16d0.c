@@ -17,9 +17,9 @@ s32 ovl_09734_16d0(Slot80 *s0) {
     float s;
 
     {
-        PppPdt **parts = D_01B007FC->parts;
+        DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), D_01B007FC->parts);
         g_PppCurrentHeapMgr = &D_01B00800;
-        _pppStartPart(s0, 0x1000, parts[0], 1);
+        _pppStartPart(s0, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
     }
     s = D_01B007A0;
     s0->pose.angles[0] = 0;

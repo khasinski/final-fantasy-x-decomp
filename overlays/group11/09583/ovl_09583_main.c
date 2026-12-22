@@ -35,7 +35,7 @@ void func_01B00FB8(Slot80 *o)
 {
     func_01B017B8(D_01B01B28, D_01B00D84);
     g_PppCurrentHeapMgr = &D_01B00BC8;
-    _pppStartPart(o, 0x1000, D_01B00BBC->parts[0], 1);
+    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00BBC->parts, 0), 1);
     o->pose.position.x = 977.0f;
     o->pose.position.y = -31.0f;
     o->pose.position.z = -1463.5f;
@@ -85,7 +85,7 @@ void func_01B01170(void)
     c = D_01B00BC0;
     BindParticleResources(&D_01B00BC8, c);
     g_PppCurrentHeapMgr = &D_01B00BC8;
-    _pppStartPart(&D_01B00D00, 0x1000, c->parts[0], 1);
+    _pppStartPart(&D_01B00D00, 0x1000, PARTICLE_PART(c->parts, 0), 1);
     D_01B00D00.pose.position.x = 1153.0f;
     D_01B00D00.pose.position.y = -30.0f;
     D_01B00D00.pose.position.z = -1444.0f;

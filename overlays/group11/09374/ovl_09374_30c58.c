@@ -79,7 +79,7 @@ void ovl_09374_30c58(void **arg) {
 
             {
                 int st = *(int *)(ctx + 2836);
-                words[0] = (u8 *)(st << 8) + (int)ctx + 32;
+                words[0] = (u8 *)(sptr)(st << 8) + (sptr)ctx + 32;
                 words[1] = g_ovl_dat_788;
                 words[2] = ctx + st * 336 + 1488;
                 words[3] = g_ovl_ptr_3af7c;

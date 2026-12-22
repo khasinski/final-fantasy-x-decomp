@@ -59,7 +59,7 @@ void func_01B00720(Slot80 *p)
 {
     func_01B01020(D_01B01390, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B004B0;
-    _pppStartPart(p, 0x1000, D_01B004A8->parts[0], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 0), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -105,7 +105,7 @@ int func_01B00810(Slot80 *p)
         g_PppCurrentHeapMgr = &D_01B004B0;
         _pppAllFreePObject(p);
         g_PppCurrentHeapMgr = &D_01B004B0;
-        _pppStartPart(p, 0x1000, D_01B004A8->parts[0], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 0), 1);
     }
     return 1;
 }
@@ -123,7 +123,7 @@ int func_01B00A38(Slot80 *p)
 {
     func_01B01020(D_01B013D0, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B004B0;
-    _pppStartPart(p, 0x1000, D_01B004A8->parts[1], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 1), 1);
     sceVu0CopyVector(&p->pose.position.x, D_01B00700);
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;
@@ -145,7 +145,7 @@ int func_01B00AE8(Slot80 *p)
         g_PppCurrentHeapMgr = &D_01B004B0;
         _pppAllFreePObject(p);
         g_PppCurrentHeapMgr = &D_01B004B0;
-        _pppStartPart(p, 0x1000, D_01B004A8->parts[1], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B004A8->parts, 1), 1);
     }
     Sg_FilterAdd(160, 150, 139, D_01B00488);
     D_01B00488 -= 6;

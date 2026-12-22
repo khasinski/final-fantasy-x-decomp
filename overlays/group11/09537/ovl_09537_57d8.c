@@ -1,6 +1,6 @@
+#include "common.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef unsigned char u8;
 
 typedef struct {
     u8 pad00[0x54];
@@ -115,7 +115,7 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
                     p = (u8 *)st + off;
                     __asm__("" : "+r"(off)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                     {
-                        u8 *q = (u8 *)(off + (int)st) + 0x440;
+                        u8 *q = (u8 *)(off + (sptr)st) + 0x440;
                         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         *(float *)(p + 0x448) = f;
                         sceVu0ScaleVector(q, q, st->fB14);
@@ -136,7 +136,7 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
                     *(float *)(p + 0x508) = 1.0f;
                     __asm__("" : "+r"(off)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                     {
-                        u8 *q = (u8 *)(off + (int)st);
+                        u8 *q = (u8 *)(off + (sptr)st);
                         *(float *)(p + 0x500) = 1.0f;
                         q += 0x500;
                         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -157,7 +157,7 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
                     func_01B0B970(a10);
                 }
 
-                args[0] = (u8 *)(st->idx * sizeof(OvlSub20) + (int)st) + 0x20;
+                args[0] = (u8 *)(st->idx * sizeof(OvlSub20) + (sptr)st) + 0x20;
                 args[1] = g_788;
                 args[2] = (u8 *)st + st->idx * stride5d0 + 0x5D0;
                 args[3] = g_fe9c;

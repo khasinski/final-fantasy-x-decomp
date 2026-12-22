@@ -1,11 +1,11 @@
 /* One function shared by containers 09487, 09730: the includer defines SHARED_FN and declares the types and externs. */
 int SHARED_FN(Slot80 *p)
 {
-    PppPdt **arr = D_01B007B0->parts;
+    DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), D_01B007B0->parts);
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    _pppStartPart(p, 0x1000, arr[3], 1);
+    _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, arr[3]), 1);
     D_01B00AB0[0] = 0.0f;
     D_01B00AB0[1] = 4.999995231628418f;
     D_01B00AB0[2] = -8.5999275f;

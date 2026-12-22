@@ -838,7 +838,7 @@ retry:
                 command->a9.source = source;
                 (&m60.h.a9)->target = r_5.p;
                 (&m60.h.a9)->resource = resource;
-                (&command->a9)->index = (u32)r_6;
+                (&command->a9)->index = (uptr)r_6;
                 (&m60.h.a9)->object = &D_01B0AB50[2];
                 func_01B1A998(&command->a9);
                 m60.h.countdown.object = &D_01B0AB50[2];
@@ -1260,7 +1260,7 @@ retry:
             m60.h.a9.source = r_5.p;
             (&command->a9)->target = target;
             (&m60.h.a9)->resource = resource;
-            (&command->a9)->index = (u32)r_6;
+            (&command->a9)->index = (uptr)r_6;
             (&m60.h.a9)->object = node;
             func_01B1A998(&command->a9);
             m60.h.countdown.object = node;

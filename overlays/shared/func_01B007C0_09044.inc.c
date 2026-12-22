@@ -28,5 +28,5 @@ alloc:
     g_PppCurrentHeapMgr = &SHARED_S1;
     SHARED_S2[i] = key;
     o->slot = &SHARED_S5[i];
-    _pppStartPart(&SHARED_S5[i], 0x1000, o->u.cfg->parts[o->partIndex], 1);
+    _pppStartPart(&SHARED_S5[i], 0x1000, PARTICLE_PART(o->u.cfg->parts, o->partIndex), 1);
 }

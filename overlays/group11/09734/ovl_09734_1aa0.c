@@ -10,12 +10,12 @@ extern u8 D_01B009C0[];
 int func_01B01AA0(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B007FC;
-    PppPdt **parts;
+    DISC_WORD(PppPdt) *parts;
     float s;
 
     g_PppCurrentHeapMgr = &D_01B00800;
-    parts = cfg->parts;
-    _pppStartPart(a0, 0x1000, parts[2], 1);
+    parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
+    _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[2]), 1);
     sceVu0CopyVector(&a0->pose.position.x, D_01B009C0);
     {
         float y = a0->pose.position.y + 1.0f;

@@ -90,7 +90,7 @@ again:
 
             __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             /* DEBT(ORDER): (i * 0xA0 + (u8 *)obj->targets) delays lw past barrier and flips addu operands */
-            msg[0] = (u8 *)(i * 0xA0) + (int)obj->targets + 0x20;
+            msg[0] = (u8 *)(sptr)(i * 0xA0) + (sptr)obj->targets + 0x20;
             __asm__("" : "+r"(stride48)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             msg[1] = (i * stride48 + (u8 *)obj) + 0x65B0;
             func_01B224C0(m);

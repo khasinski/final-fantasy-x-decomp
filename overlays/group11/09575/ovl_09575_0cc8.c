@@ -4,7 +4,7 @@ extern const float D_01B00724;
 extern void *D_01B0075C;
 extern HeapCfg *D_01B00760;
 extern HeapMgr D_01B00768;
-extern int D_01B008B0;
+extern sptr D_01B008B0;
 extern int D_01B008BC;
 extern float D_01B008C0[];
 
@@ -15,9 +15,9 @@ extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *pos, int b);
 
 static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
 {
-    PppPdt **args = D_01B00760->parts;
+    DISC_WORD(PppPdt) *args = DISC_PTR(DISC_WORD(PppPdt), D_01B00760->parts);
     *envslot = env;
-    _pppStartPart(p, 0x1000, args[0], 1);
+    _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, args[0]), 1);
 }
 
 int func_01B00CC8(Slot80 *p)
@@ -26,11 +26,11 @@ int func_01B00CC8(Slot80 *p)
     Ch_OptposGet((struct Chr *)D_01B008B0, 0x10, &p->pose.position.x);
     {
         /* DEBT(REG): keep the character handle in a0 during the transform writes. */
-        register int actor __asm__("$4");
+        register sptr actor __asm__("$4");
         float s = D_01B00724;
         p->pose.angles[3] = 1;
         /* DEBT(ORDER): Preserve the original memory access order during initialization. */
-        actor = *(volatile int *)&D_01B008B0;
+        actor = *(volatile sptr *)&D_01B008B0;
         p->pose.scale[3] = 1.0f;
         p->pose.scale[0] = s;
         p->pose.scale[1] = s;

@@ -889,9 +889,9 @@ retry:
                 asm("" : "+r"(r_4));
                 y = *(volatile s32 *)&((EgoIVec *)r_3.p)->v.y;
                 z = ((EgoIVec *)r_4)->v.z;
-                r_4 = *(void *volatile *)&p5120->v.x;
+                r_4 = (void *)(sptr)*(volatile s32 *)&p5120->v.x;
                 m60.component.object = r_20_p;
-                *(volatile s32 *)&rot->v.x = (s32)r_4;
+                *(volatile s32 *)&rot->v.x = (sptr)r_4;
                 *(volatile s32 *)&rot->v.y = (s32)((u32)y + halfTurn);
                 *(volatile s32 *)&rot->v.z = z;
             }
@@ -1577,7 +1577,7 @@ retry:
                 m60.resource.resource = r_7.p;
                 r_17_1 = &D_01B0AB50[5];
                 message->object = r_17_1;
-                message->index = (s32)r_6;
+                message->index = (sptr)r_6;
                 func_01B1BF20(message);
             }
             (&command->countdown)->object = r_17_1;

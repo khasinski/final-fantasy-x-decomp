@@ -75,7 +75,7 @@ void func_01B04128(Arg4128 *arg) {
         ParticleNodeConfig *cfg = arg->cfg;
         s32 idx = arg->idx;
         HeapMgr *mgr = arg->mgr;
-        PppPdt *part = cfg->config.parts[idx];
+        PppPdt *part = PARTICLE_PART(cfg->config.parts, idx);
         node->mgr = mgr;
         node->owner = arg->owner;
         g_PppCurrentHeapMgr = mgr;

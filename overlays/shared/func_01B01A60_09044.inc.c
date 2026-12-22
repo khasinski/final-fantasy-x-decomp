@@ -17,7 +17,7 @@ void SHARED_FN(P4SrcModel *src, P4Shards *dst, P4Param *prm)
     dst->tex0 = src->tex0;
     dst->flags = src->flags;
     dst->alpha = src->alpha;
-    vtx = (s16 *)(src->vtx_ofs + (int)src);
+    vtx = (s16 *)(src->vtx_ofs + (sptr)src);
     for (; n > 0; n--) {
         e->uv[0] = t->uv[0];
         e->uv[1] = t->uv[1];

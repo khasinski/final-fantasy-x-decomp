@@ -6,9 +6,9 @@
 /* Switching a particle set preserves both allocation lists. */
 static inline void BindParticleResources(HeapMgr *heap, HeapCfg *config)
 {
-    heap->res = config->res;
-    heap->tbl = config->tbl;
-    heap->grp = config->grp;
+    heap->res = DISC_PTR(struct T6_LtRes, config->res);
+    heap->tbl = DISC_PTR(DISC_WORD(ShapeAnimation), config->tbl);
+    heap->grp = DISC_PTR(struct T6_LtGrp, config->grp);
 }
 
 extern HeapMgr *g_PppCurrentHeapMgr;

@@ -17,10 +17,10 @@ int func_01B01630(Slot80 *p)
     idx = p - D_01B00A60;
     if (idx != 3) {
         g_PppCurrentHeapMgr = &D_01B00928;
-        _pppStartPart(p, 0x1000, D_01B00920->parts[0], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00920->parts, 0), 1);
     } else {
         g_PppCurrentHeapMgr = &D_01B00928;
-        _pppStartPart(p, 0x1000, D_01B00920->parts[1], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00920->parts, 1), 1);
     }
     switch (idx) {
     case 0:

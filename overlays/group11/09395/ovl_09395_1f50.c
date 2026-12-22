@@ -37,9 +37,9 @@ int func_01B01F50(Slot80 *obj)
     {
         HeapMgr **slot = &g_PppCurrentHeapMgr;
         HeapCfg *cfg = D_01B009D0;
-        PppPdt **args = cfg->parts;
+        DISC_WORD(PppPdt) *args = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
         *slot = &D_01B009D8;
-        _pppStartPart(obj, 0x1000, args[3], 1);
+        _pppStartPart(obj, 0x1000, DISC_PTR(PppPdt, args[3]), 1);
     }
     Ch_OptposGet(actor, 16, &obj->pose.position.x);
 

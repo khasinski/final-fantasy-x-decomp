@@ -327,7 +327,7 @@ again:
             pBF0 = D_01B00BF0;
             asrc = actor->source;
 
-            w->rightLink.mode = (s32)r2_3_1;
+            w->rightLink.mode = (sptr)r2_3_1;
             w->rightLink.source = asrc;
             a.init.object = fp;
             p->init.parent = pBF0;
@@ -411,14 +411,14 @@ again:
                 p->init.parent = s2_reg;
                 leftEffect = &w->leftEffect;
                 {
-                    r2_3_1 = (void *)act->source;
+                    r2_3_1 = (void *)(sptr)act->source;
                     /* DEBT(FAKE): Reserve output registers before the following assignments. */
                     __asm__("" : "+r"(r2_3_1), "=r"(rightTransform));
                     rightTransform = &w->rightTransform;
                     /* DEBT(ORDER): Keep memory accesses on their original side of register setup. */
                     __asm__("" : "+r"(rightTransform), "+r"(r_5_1) : : "memory");
                     w->leftLink.mode = r_5_1.i;
-                    w->leftLink.source = (s32)r2_3_1;
+                    w->leftLink.source = (sptr)r2_3_1;
                 }
                 a.link.a = link;
                 func_01B11028(p);
@@ -493,7 +493,7 @@ again:
             r2_3_1 = (void *)6;
             *(u8**)&p->effect.parent = par;
             *(u8**)&p->effect.data = dat;
-            p->effect.index = (int)r2_3_1;
+            p->effect.index = (sptr)r2_3_1;
             func_01B15AE8(r2_4_1.p);
         }
         a.transform.object = rightTransform;
@@ -522,7 +522,7 @@ again:
             dat = D_01B17E88_g2;
             *(ComponentTransformNode *volatile *)&a.effect.transform = rightTransform;
             r2_3_1 = (AnimationPrograms *)6;
-            p->effect.index = (int)r2_3_1;
+            p->effect.index = (sptr)r2_3_1;
             p->effect.data = dat;
             func_01B15AE8(a0p);
         }
@@ -807,7 +807,7 @@ again:
                 a.effect.resource = res;
                 r2_4_1.p = p;
                 p->effect.data = r_5_1.p;
-                p->effect.index = (int)r2_3_1;
+                p->effect.index = (sptr)r2_3_1;
                 func_01B15AE8(r2_4_1.p);
             }
             func_01B08700(&w->spawner, &w->rightLink, &w->bodyTransform, w->pulseTarget);
@@ -1037,7 +1037,7 @@ again:
                     r2_3_1 = (void *)1;
                     p = &a;
                     a.tint.object = &w->blur;
-                    p->tint.mode = (int)r2_3_1;
+                    p->tint.mode = (sptr)r2_3_1;
                     a.tint.color = v;
                     p->tint.rate = f1;
                     func_01B0AA80(p);

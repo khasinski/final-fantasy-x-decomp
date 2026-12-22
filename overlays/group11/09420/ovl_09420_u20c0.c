@@ -15,7 +15,7 @@ int func_01B020C0(Slot80 *p)
     func_01B03858(D_01B04528, D_01B01258);
     if (idx == 0) {
         g_PppCurrentHeapMgr = &D_01B00880;
-        _pppStartPart(p, 0x1000, D_01B00878->parts[6], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 6), 1);
         p->pose.position.x = -29.72026062f;
         p->pose.position.y = -164.0f;
         p->pose.position.z = 20.19155121f;
@@ -28,7 +28,7 @@ int func_01B020C0(Slot80 *p)
         p->pose.scale[3] = 1.0f;
     } else if (idx == 1) {
         g_PppCurrentHeapMgr = &D_01B00880;
-        _pppStartPart(p, 0x1000, D_01B00878->parts[10], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00878->parts, 10), 1);
         p->pose.position.x = -1.720260978f;
         p->pose.position.y = -122.0f;
         p->pose.position.z = 44.19155121f;

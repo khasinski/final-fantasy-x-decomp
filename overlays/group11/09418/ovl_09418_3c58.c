@@ -176,9 +176,9 @@ void func_01B03C58(TaskArg3C58 *a0)
             func_01B0C098(&tmp34);
             for (i = 0; i < 7; i++) {
                 /* DEBT(ORDER): D_01B005E4[i] flips addu $2,$16,$2 to addu $2,$2,$16. */
-                tmp38 = (void *)((i << 8) + (u32)D_01B005E4);
+                tmp38 = (void *)((i << 8) + (uptr)D_01B005E4);
                 EgoNdPart_free(&tmp38);
-                tmp3C = (void *)((i << 8) + (u32)D_01B005E4);
+                tmp3C = (void *)((i << 8) + (uptr)D_01B005E4);
                 func_01B0C098(&tmp3C);
             }
         }

@@ -45,7 +45,8 @@ void func_01B00F40(W3Task *t);
 void func_01B00490(W3Task *t)
 {
     D_01B01158 = 0;
-    rcefBindEffDrawOff((struct Chr *)g_RcefMainCaster);
+    /* The original passes the character number where the callee expects a Chr pointer. */
+    rcefBindEffDrawOff((struct Chr *)(sptr)g_RcefMainCaster);
     rcefTaskSetSeq(t, func_01B004E0);
     rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
@@ -108,7 +109,7 @@ void func_01B006C8(W3Task *t)
 
 void func_01B00790(W3Task *t)
 {
-    rcefBindEffDrawOn((struct Chr *)g_RcefMainCaster);
+    rcefBindEffDrawOn((struct Chr *)(sptr)g_RcefMainCaster);
     rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B007D0);
 }

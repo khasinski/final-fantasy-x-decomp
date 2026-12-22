@@ -48,7 +48,7 @@ void func_01B00A20(Slot80 *p)
     float s;
     func_01B01570(D_01B018F8, D_01B008F4);
     g_PppCurrentHeapMgr = &D_01B005B8;
-    _pppStartPart(p, 0x1000, D_01B005E4->parts[1], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005E4->parts, 1), 1);
     r = func_002EFD78() % 0xB8;
     Ch_ElemGetPos(D_01B008F0, r, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.angles[0] = 0;
@@ -99,7 +99,7 @@ void func_01B00C70(Slot80 *p)
 {
     func_01B01570(D_01B01928, D_01B008F4);
     g_PppCurrentHeapMgr = &D_01B005B8;
-    _pppStartPart(p, 0x1000, D_01B005E4->parts[0], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005E4->parts, 0), 1);
     p->pose.position.x = -105.355476f;
     p->pose.position.y = -24.529911f;
     p->pose.position.z = 90.249176f;

@@ -146,8 +146,8 @@ int func_01B008A8(void)
             g_PppCurrentHeapMgr = &D_01B01540;
             _pppAllFreePObject(&D_01B01340);
             g_PppCurrentHeapMgr = &D_01B01540;
-            _pppStartPart(&D_01B013C0, 0x1000, D_01B015C0.parts[0], 1);
-            pd = D_01B015C0.parts[4];
+            _pppStartPart(&D_01B013C0, 0x1000, PARTICLE_PART(D_01B015C0.parts, 0), 1);
+            pd = PARTICLE_PART(D_01B015C0.parts, 4);
             D_01B013C0.slotIndex = 1;
             D_01B013C0.pose.angles[2] = 0;
             D_01B013C0.pose.angles[1] = 0;
@@ -162,7 +162,7 @@ int func_01B008A8(void)
             D_01B01440.slotIndex = 1;
             D_01B01440.pose.position.w = 1.0f;
             g_PppCurrentHeapMgr = &D_01B01540;
-            _pppStartPart(&D_01B014C0, 0x1000, D_01B015C0.parts[4], 1);
+            _pppStartPart(&D_01B014C0, 0x1000, PARTICLE_PART(D_01B015C0.parts, 4), 1);
             D_01B014C0.slotIndex = 1;
             D_01B014C0.pose.position.w = 1.0f;
             D_01B01588 = 1;
@@ -200,7 +200,7 @@ int func_01B008A8(void)
             _pppAllFreePObject(&D_01B012C0);
             Ch_ElemGetPos(D_01B01570, 21, 0, (struct Vec4 *)D_01B015A0);
             g_PppCurrentHeapMgr = &D_01B01540;
-            _pppStartPart(&D_01B01340, 0x1000, D_01B015C0.parts[1], 1);
+            _pppStartPart(&D_01B01340, 0x1000, PARTICLE_PART(D_01B015C0.parts, 1), 1);
             D_01B01340.slotIndex = 1;
             D_01B01340.pose.angles[2] = 0;
             D_01B01584++;
@@ -235,9 +235,9 @@ int func_01B008A8(void)
             if (D_01B01574 == 0 && D_01B01580 == 0) {
                 Ch_GetPos(D_01B01570, &D_01B01590[0], &D_01B01590[1], &D_01B01590[2]);
                 g_PppCurrentHeapMgr = &D_01B01540;
-                _pppStartPart(&D_01B01240, 0x1000, D_01B015C0.parts[2], 1);
+                _pppStartPart(&D_01B01240, 0x1000, PARTICLE_PART(D_01B015C0.parts, 2), 1);
                 g_PppCurrentHeapMgr = &D_01B01540;
-                pd = D_01B015C0.parts[3];
+                pd = PARTICLE_PART(D_01B015C0.parts, 3);
                 D_01B01240.pose.position.w = 1.0f;
                 D_01B01240.slotIndex = 1;
                 D_01B01240.pose.angles[2] = 0;

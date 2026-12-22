@@ -176,7 +176,7 @@ again:
                 updateArgs[1] = type;
                 msg.p[3] = resource;
                 /* DEBT(ORDER): (j * 0x100) + effect flips addu operands due to sll canonicalization */
-                node = (u8 *)(j * 0x100) + (int)effect + 0x880;
+                node = (u8 *)(sptr)(j * 0x100) + (sptr)effect + 0x880;
                 msg.p[0] = node;
                 descriptor = D_01B2E0A8;
                 msg.p[2] = joint;

@@ -11,7 +11,7 @@ void func_01B00A90(Slot80 *o, int id,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &D_HEAP;
-    _pppStartPart(o, 0x1000, D_CFG.parts[id], 1);
+    _pppStartPart(o, 0x1000, PARTICLE_PART(D_CFG.parts, id), 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
     o->pose.position.x = x;

@@ -15,7 +15,7 @@ void ovl_09136_0d78(ScriptWork *work, int arg)
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 0);
 
-    vu0_env_tri_draw(resources[2].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
+    vu0_env_tri_draw(DISC_PTR(OmdH, resources[2].shape), matrix, texture->header.tex0, color[3] >> 7, 1);
 }
 
 void ovl_09136_0df0(ScriptWork *work, int arg)
@@ -25,5 +25,5 @@ void ovl_09136_0df0(ScriptWork *work, int arg)
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 0);
 
-    vu0_env_tri_draw(resources[17].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
+    vu0_env_tri_draw(DISC_PTR(OmdH, resources[17].shape), matrix, texture->header.tex0, color[3] >> 7, 1);
 }

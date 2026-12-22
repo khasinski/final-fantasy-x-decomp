@@ -1,5 +1,6 @@
 /* Twin 3D clipped line + axes helpers for 09575 (0x01B02738..0x01B02A18) and 09574 (0x01B02798..0x01B02A78). */
 #include "common.h"
+#include "externs.h"
 
 #include "ovl_resident.h"
 #include "clip_vert.h"
@@ -29,7 +30,6 @@ extern void sceVu0DivVectorXYZ(float *, float *, float);
 #define SHARED_S1 D_01B00B00
 #define SHARED_S2 func_01B02738
 #include "shared/func_01B04028_09142.inc.c"
-#include "externs.h"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2

@@ -29,13 +29,13 @@ int func_01B02488(Slot80 *p)
     actor = MsGetChrHandle(D_01B00F54[index]);
     {
         HeapCfg *cfg;
-        PppPdt **args;
+        DISC_WORD(PppPdt) *args;
         HeapMgr **slot;
         slot = &g_PppCurrentHeapMgr;
         cfg = D_01B009D0;
-        args = cfg->parts;
+        args = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
         *slot = &D_01B009D8;
-        _pppStartPart(p, 0x1000, args[2], 1);
+        _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, args[2]), 1);
     }
     Ch_OptposGet(actor, 16, &p->pose.position.x);
     {

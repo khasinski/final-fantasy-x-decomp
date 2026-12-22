@@ -115,7 +115,7 @@ void func_01B00850(P51Part *o, int id,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &D_01B00F48;
-    _pppStartPart((struct PppMngFull *)o, 0x1000, D_01D017B0.parts[id], 1);
+    _pppStartPart((struct PppMngFull *)o, 0x1000, PARTICLE_PART(D_01D017B0.parts, id), 1);
     o->rotation[0] = (int)rx;
     o->rotation[1] = (int)ry;
     o->position_09751.f[0] = x;

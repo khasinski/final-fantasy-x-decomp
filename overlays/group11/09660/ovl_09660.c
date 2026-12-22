@@ -57,7 +57,7 @@ int func_01B00700(Slot80 *p)
 {
     func_01B00FE8(D_01B01370, D_01B005E4);
     g_PppCurrentHeapMgr = &D_01B00528;
-    _pppStartPart(p, 0x1000, *D_01B00524->parts, 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00524->parts, 0), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 9.999999974752427e-07f;
     p->pose.position.z = 9.799854278564453f;

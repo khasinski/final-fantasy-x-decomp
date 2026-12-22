@@ -11,12 +11,12 @@ void effect_targets_init_field(int arg)
     t->mode = 1;
     t->handle = effect_chr_get_handle(t->chr);
     for (i = 0; i < t->count; i++) {
-        int *handles;
+        sptr *handles;
 
         chr = t->ids[i];
-        handles = (int *)t->handles;
-        /* DEBT(CAST): int store aliases t->count and u32 add matches addu s0,s3,s0. */
-        *(int *)((u32)handles + (u32)(chr << 2)) = (int)effect_chr_get_handle(chr);
+        handles = (sptr *)t->handles;
+        /* DEBT(CAST): integer store aliases t->count and the unsigned add matches addu s0,s3,s0. */
+        *(sptr *)((uptr)handles + (uptr)(chr << (sizeof(*handles) == 8 ? 3 : 2))) = (sptr)effect_chr_get_handle(chr);
     }
     t->list = t->ids;
 }

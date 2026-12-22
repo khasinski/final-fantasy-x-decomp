@@ -61,7 +61,7 @@ int func_01B007D8(void)
     func_01B00DF0(D_01B01160, D_01B005E0);
     g_PppCurrentHeapMgr = &D_01B005F8;
     p = &D_01B00630;
-    _pppStartPart(p, 0x1000, *D_01B005F0->parts, 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B005F0->parts, 0), 1);
     p->pose.position.x = 0; p->pose.position.y = 0; p->pose.position.z = 0; p->pose.position.w = one;
     p->pose.angles[0] = 0; p->pose.angles[1] = 0; p->pose.angles[2] = 0; p->pose.angles[3] = flag;
     p->pose.scale[0] = 0.25f; p->pose.scale[1] = 0.25f; p->pose.scale[2] = 0.25f; p->pose.scale[3] = one;
@@ -85,7 +85,7 @@ int func_01B00940(void)
         g_PppCurrentHeapMgr = &D_01B005F8;
         _pppAllFreePObject(&D_01B00630);
         g_PppCurrentHeapMgr = &D_01B005F8;
-        _pppStartPart(&D_01B00630, 0x1000, *D_01B005F0->parts, 1);
+        _pppStartPart(&D_01B00630, 0x1000, PARTICLE_PART(D_01B005F0->parts, 0), 1);
     }
     return 1;
 }

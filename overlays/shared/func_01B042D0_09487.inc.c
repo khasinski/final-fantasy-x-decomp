@@ -2,11 +2,11 @@
 int SHARED_FN(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B007B0;
-    PppPdt **parts = cfg->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    _pppStartPart(a0, 0x1000, parts[0], 1);
+    _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
     sceVu0CopyVector(&a0->pose.position.x, D_01B00A00);
     {
         float y = a0->pose.position.y + 1.0f;

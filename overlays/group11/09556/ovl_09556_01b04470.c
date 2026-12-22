@@ -215,7 +215,7 @@ retry:
                     if (index == stop)
                         goto endTrail; /* DEBT(GOTO): preserve ee-gcc CFG */
                     VU0_KE_COPY_XYZW(work.previous, work.next);
-                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (u32)history));
+                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (uptr)history));
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
                     remaining -= length;
                     length = VU0_KE_LENGTH_XYZ(work.difference);

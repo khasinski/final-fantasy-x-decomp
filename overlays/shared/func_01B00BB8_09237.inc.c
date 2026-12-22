@@ -9,7 +9,7 @@ void SHARED_FN(W3Task *t)
 
     t->frame[t->sp].count = 0;
     t->frame[t->sp].arg1 = func_002EFD78() % 256;
-    *(int *)((t->sp << 4) + (int)t + 0x34) = 0;
+    *(int *)((t->sp << 4) + (sptr)t + 0x34) = 0;
     ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
     sc = (float)func_002EFD78() * 4.656612873077393e-10f * 0.2f + 0.1f;
     spd = 0.2f / (float)SHARED_S1;
