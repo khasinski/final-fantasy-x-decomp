@@ -6,7 +6,7 @@ extern int D_01B0A780[64];
 extern Slot80 D_01B0A880[64];
 extern HeapMgr D_01B0C880;
 
-void ovl_09754_0848(OvlR6Obj *o)
+void opus_ovl_init_no_vram_clear(OvlR6Obj *o)
 {
     Slot80 *s;
     int i;

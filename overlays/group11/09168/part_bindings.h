@@ -4,6 +4,6 @@
 #include "particle_bindings.h"
 
 extern PartPointers D_01B00520;
-void func_01B00F98(struct ScriptWork *work, void *context);
+void opus_ovl_part_bind_data(struct ScriptWork *work, void *context);
 
 #endif

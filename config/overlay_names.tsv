@@ -226,3 +226,248 @@ overlays/group11/09062/ovl_09062_06f8.c	ovl_09062_06f8	effect_wait_ready_and_sta
 overlays/group11/09193/ovl_09193_4730.c	ovl_09193_4730	float_table_sample_smooth	Samples a strided float table at fractional index t with smooth neighbor blending (non-wrapping sibling of angle_table_sample_smooth).
 overlays/group11/09193/ovl_09193_4a28.c	ovl_09193_4a28	vec3_distance	Computes 3D Euclidean distance between two aligned vectors via VU0 pointDistance(a, b, 1).
 overlays/group11/09193/ovl_09193_4a68.c	ovl_09193_4a68	vec3_distance_xz	Computes planar XZ distance between two aligned vectors via VU0 pointDistance(a, b, 0).
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00878	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B009A0	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B009F8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00AA8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00BB0	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00C18	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00DB0	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00E50	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00E90	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00ED0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B00F90	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01008	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B010B0	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01118	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01238	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B012B8	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09065/ovl_09065_tu0.c	func_01B01380	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B006F8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00820	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00878	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00928	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00A30	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00A98	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00C30	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00CD0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00D10	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00D50	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00E10	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00E88	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00F30	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B00F98	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B010B8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B01138	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09168/ovl_09168_next500_runtime.c	func_01B01200	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B006F8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00820	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00878	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00928	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00A30	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00A98	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00C30	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00CD0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00D10	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00D50	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00E10	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00E88	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00F30	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B00F98	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B010B8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B01138	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09169/ovl_09169_next500_runtime.c	func_01B01200	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00918	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00A48	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00AF8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00C00	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00C68	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00E00	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00EA0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00EE0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00F20	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B00FE0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01058	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01100	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01168	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01288	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B01308	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09192/ovl_09192_next500_runtime0.c	func_01B013D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00918	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00A48	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00AF8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00C00	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00C68	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00E00	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00EA0	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00EE0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00F20	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B00FE0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01058	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01100	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01168	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01288	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B01308	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09613/ovl_09613_more500_runtime0.c	func_01B013D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00960	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B009B8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00A68	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00B70	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00BD8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00D70	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00E10	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00E50	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00E90	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00F50	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B00FC8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B01070	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B010D8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B011F8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B01278	opus_ovl_boot	Selects overlay or debug OEF2 header, runs op_oef2_set2, calls opu_init, and invokes opus_ovl_init.
+overlays/group11/09754/ovl_09754_more500_runtime0.c	func_01B01340	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00A58	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00B80	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00BD8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00C88	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00D90	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00DF8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B00F90	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01030	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01070	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B010B0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01170	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B011E8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01290	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B012F8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09198/ovl_09198_next500_runtime0.c	func_01B01418	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00B48	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00C70	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00CC8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00D78	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00E80	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B00EE8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01080	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01120	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01160	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B011A0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01260	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B012D8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01380	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B013E8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09214/ovl_09214_next500_runtime0.c	func_01B01508	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B009B8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00AE0	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00B38	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00BE8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00CF0	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00D58	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00EF0	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00F90	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B00FD0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01010	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B010D0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01148	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B011F0	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01258	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09327/ovl_09327_more500_runtime0.c	func_01B01378	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B009B8	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00AE0	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00B38	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00BE8	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00CF0	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00D58	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00EF0	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00F90	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B00FD0	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01010	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B010D0	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01148	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B011F0	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01258	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09466/ovl_09466_more500_runtime0.c	func_01B01378	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00B48	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00C70	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00CC8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00D78	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00E80	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B00EE8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01080	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01120	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01160	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B011A0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01260	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B012D8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01380	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B013E8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09651/ovl_09651_more500_runtime0.c	func_01B01508	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00A58	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00B80	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00BD8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00C88	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00D90	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00DF8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B00F90	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01030	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01070	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B010B0	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01170	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B011E8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01290	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B012F8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09652/ovl_09652_more500_runtime0.c	func_01B01418	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00828	opus_ovl_init	Clears VRAM 0x3400..0x3C00, optionally reloads debug test data, resets 64 particle slots/cfgs/HeapMgr, and initializes OvlR6Obj.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00950	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B009A8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00A58	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00B60	opus_ovl_run_post	Null-guards overlay slot 1 pointer and runs opu_main_host(1, 2) with shared packet cursor sync.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00BC8	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00D60	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00E00	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00E40	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00E80	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00F40	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B00FB8	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B01060	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B010C8	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09750/ovl_09750_more500_runtime0.c	func_01B011E8	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09198/ovl_09198_next500_loader.c	func_01B01498	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09214/ovl_09214_next500_loader.c	func_01B01588	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09327/ovl_09327_more500_loader.c	func_01B013F8	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09466/ovl_09466_more500_loader.c	func_01B013F8	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09651/ovl_09651_more500_loader.c	func_01B01588	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09750/ovl_09750_more500_loader.c	func_01B01268	opus_ovl_boot_with_bank	Selects overlay or debug OEF2 header, runs op_oef2_set2 and op_oef2_set to merge embedded bank before op_oef2_a_get, calls opu_init and opus_ovl_init.
+overlays/group11/09652/ovl_09652_1498.c	func_01B01498	opus_ovl_boot_with_bank_late	Like opus_ovl_boot_with_bank but fetches op_oef2_a_get(h, 1, 0) before calling op_oef2_set(h, bank).
+overlays/group11/09198/ovl_09198_next500_runtime1.c	func_01B01570	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09214/ovl_09214_next500_runtime1.c	func_01B01660	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09327/ovl_09327_more500_runtime1.c	func_01B014D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09466/ovl_09466_more500_runtime1.c	func_01B014D0	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09651/ovl_09651_more500_runtime1.c	func_01B01660	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09652/ovl_09652_more500_runtime1.c	func_01B01578	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09750/ovl_09750_more500_runtime1.c	func_01B01340	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09192/ovl_09192_1470.c	ovl_09192_1470	opus_ovl_shutdown_restore_chr_dir	Restores the effect caster battle facing via MsGetEff2Chr/MsGetChrBtlDir/MsSetChrDirF before performing opus_ovl_shutdown.
+overlays/group11/09754/ovl_09754_0848.c	ovl_09754_0848	opus_ovl_init_no_vram_clear	Same overlay/slot/HeapMgr initialization as opus_ovl_init except it omits op_vram_clear(0x3400, 0x800).
+overlays/group11/09044/ovl_09044_init_a.c	func_01B00438	opus_ovl_init_debug_direct	Same overlay/slot/HeapMgr initialization as opus_ovl_init except debug test data reload triggers whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
+overlays/group11/09044/ovl_09044_init_a.c	func_01B00550	opus_ovl_shutdown	Clears active overlay slot 1 pointer and runtime flag, and releases debug heap bars 1, 2, and 0x8003 if mirrored.
+overlays/group11/09044/ovl_09044_05a8.c	func_01B005A8	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09044/ovl_09044_init_b.c	func_01B00658	opus_ovl_run_after	Copies camera/screen matrices, runs opu_main_host(1, 1) and opp_main(1), and updates debug timing/heap displays.
+overlays/group11/09044/ovl_09044_0760.c	func_01B00760	opus_ovl_run_post_unchecked	Same as opus_ovl_run_post (runs opu_main_host(1, 2) with packet cursor sync) without the o != 0 null check.
+overlays/group11/09044/ovl_09044_0760.c	func_01B007C0	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09044/ovl_09044_0760.c	func_01B00958	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09044/ovl_09044_init_c.c	func_01B009F8	opus_ovl_part_push_cfgs	Saves the 64-entry HeapCfg table to backup and resets all active particle slots via opus_ovl_part_reset_all(0).
+overlays/group11/09044/ovl_09044_init_c.c	func_01B00A38	opus_ovl_part_pop_cfgs	Restores the 64-entry HeapCfg table from its saved backup.
+overlays/group11/09044/ovl_09044_0a78.c	func_01B00A78	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09044/ovl_09044_0a78.c	func_01B00B38	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09044/ovl_09044_init_d.c	func_01B00BB0	opus_ovl_part_unload_oef2	Clears every entry in the 64-slot HeapCfg table belonging to chunk 8 of the given OEF2 header.
+overlays/group11/09044/ovl_09044_0c58.c	func_01B00C58	opus_ovl_part_init_heap	Initializes the overlay particle HeapMgr via pppInitEnv if uninitialized and registers debug heap display 0x8003.
+overlays/group11/09044/ovl_09044_0c58.c	func_01B00CC0	opus_ovl_part_bind_data	Binds script work particle data pointers via bindPartData.
+overlays/group11/09044/ovl_09044_init_e.c	func_01B00DE0	opus_ovl_part_find_cfg	Searches g_OpusHandlePool.ovl chunk 8 for the target particle config and returns its index or -1.
+overlays/group11/09044/ovl_09044_0e60.c	func_01B00E60	opus_ovl_boot_debug_direct	Like opus_ovl_boot but selects hw->wA8 whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
+overlays/group11/09044/ovl_09044_0e60.c	func_01B00F18	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.
+overlays/group11/09335/ovl_09335_0988.c	func_01B00988	opus_ovl_run_before	Runs opu_main_host(1, 0) with packet cursor management and records elapsed EE T0 ticks in g_OpEffectRunBeforeTime.
+overlays/group11/09335/ovl_09335_0b40.c	func_01B00B40	opus_ovl_run_post_unchecked	Same as opus_ovl_run_post (runs opu_main_host(1, 2) with packet cursor sync) without the o != 0 null check.
+overlays/group11/09335/ovl_09335_0b40.c	func_01B00BA0	opus_ovl_part_start	Allocates or reuses a keyed slot among 64 particle slots, binds resources, and starts a particle via _pppStartPart.
+overlays/group11/09335/ovl_09335_0b40.c	func_01B00D38	opus_ovl_part_run	Binds particle resources and steps the slot via _pppRunPart, freeing the slot and key upon completion.
+overlays/group11/09335/ovl_09335_0e58.c	func_01B00E58	opus_ovl_part_reset_all	Clears the 64-entry HeapCfg table and frees every occupied particle slot via _pppAllFreePObject.
+overlays/group11/09335/ovl_09335_0e58.c	func_01B00F18	opus_ovl_part_free	Frees an owner particle slot via _pppAllFreePObject and clears its key/slot/state when state == 3.
+overlays/group11/09335/ovl_09335_1240.c	func_01B01240	opus_ovl_boot_debug_direct	Like opus_ovl_boot but selects hw->wA8 whenever g_OpDebugMode != 0 without checking hw->h40 & 0x10.
+overlays/group11/09335/ovl_09335_1240.c	func_01B012F8	opus_ovl_part_init_slot	Binds particle resources via INIT_PARTICLE_SLOT, registers config in the 64-entry table, and initializes _pppInitData once.

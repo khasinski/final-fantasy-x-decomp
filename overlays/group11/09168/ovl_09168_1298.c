@@ -22,7 +22,7 @@ void func_01B01298(Obj09168 *obj, struct PppMngFull *owner, int key, int callbac
         do {
             if (p->callbackIndex == callbackIndex) {
                 if (p->key == key) {
-                    D_01B003F8[callbackIndex] = func_01B00F98;
+                    D_01B003F8[callbackIndex] = opus_ovl_part_bind_data;
                     break;
                 }
             }

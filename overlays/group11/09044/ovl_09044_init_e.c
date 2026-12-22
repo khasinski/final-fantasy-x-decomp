@@ -8,7 +8,7 @@ void func_01B00DD8(void)
 }
 
 /* 0x01B00DE0: find the ppp env for sub a0 (-1 = none) */
-int func_01B00DE0(void *sub)
+int opus_ovl_part_find_cfg(void *sub)
 {
     Oef2Hdr *env = D_00703E24;
     int i;

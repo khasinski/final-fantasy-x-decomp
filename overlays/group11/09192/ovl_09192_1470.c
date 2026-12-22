@@ -15,7 +15,7 @@ extern float MsGetChrBtlDir(int);
 extern int MsSetChrDirF(int, float);
 extern void func_0206C3B8(int);
 
-void ovl_09192_1470(void)
+void opus_ovl_shutdown_restore_chr_dir(void)
 {
     volatile int unused; /* DEBT(FAKE): volatile keeps unused stack slot */
     int chr;

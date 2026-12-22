@@ -3,7 +3,7 @@
 extern HeapCfg *D_01B09BB0[64];
 
 /* 0x01B00BB0: free every ppp resource of sub a0 */
-void func_01B00BB0(Oef2Hdr *sub)
+void opus_ovl_part_unload_oef2(Oef2Hdr *sub)
 {
     int i = 0;
 
