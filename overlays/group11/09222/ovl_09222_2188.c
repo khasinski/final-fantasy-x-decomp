@@ -27,9 +27,9 @@ extern void func_01B0E6E8(void *);
 void func_01B02188(u8 *s1)
 {
     register void *r2_4_1 __asm__("$4");
-    register u32 r_2_1 __asm__("$2");
-    register u32 r_5_1 __asm__("$5");
-    register u32 r_3_1 __asm__("$3");
+    register u8 *r_2_1 __asm__("$2");
+    register u8 *r_5_1 __asm__("$5");
+    register u8 *r_3_1 __asm__("$3");
     union {
         float v0[4];
         struct {
@@ -74,19 +74,19 @@ void func_01B02188(u8 *s1)
 
     {
         float f0;
-        u32 ha1;
+        u8 *ha1;
         float f1;
         void *a0p;
         void *a1p;
         float *a2p;
         f20 = 1.0f;
         f0 = -7.5f;
-        ha1 = 0x01B00000;
+        ha1 = (u8 *)0x01B00000;
         f1 = -10.0f;
         a0p = s1 + 0x120;
         u.v0[3] = f20;
         __asm__("" : "+r"(ha1) : "f"(f0), "f"(f1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        a1p = (void *)(ha1 + 0x09B0);
+        a1p = ha1 + 0x09B0;
         __asm__("" :  : "f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         u.v0[1] = f0;
         a2p = u.v0;
@@ -96,9 +96,9 @@ void func_01B02188(u8 *s1)
     }
 
     {
-        r_3_1 = (u32)D_01B007F8_b;
+        r_3_1 = D_01B007F8_b;
         u.s10.u10.p[0] = p130;
-        p->p[1] = (void *)r_3_1;
+        p->p[1] = r_3_1;
         func_01B06D88(p);
     }
 
@@ -106,37 +106,37 @@ void func_01B02188(u8 *s1)
         void *v1;
         Param *v0;
         float f0;
-        u32 hs2;
+        u8 *hs2;
         u.s20.u20.p[0] = p160;
-        r_5_1 = (u32)(s1 + 0x3B0);
+        r_5_1 = s1 + 0x3B0;
         *(float *)(s1 + 0x150) = f20;
-        r_3_1 = 0x01B00000;
+        r_3_1 = (u8 *)0x01B00000;
         __asm__("");
-        effect = (u8 *)r_5_1;
+        effect = r_5_1;
         v0 = &u.s20.u20;
         *(float *)(s1 + 0x154) = f20;
-        r_5_1 = (u32)(s1 + 0x550);
+        r_5_1 = s1 + 0x550;
         f0 = 0.6f;
         __asm__("" : "+r"(r_3_1) :  : "memory");
-        v1 = (void *)(r_3_1 + 0x0880);
+        v1 = r_3_1 + 0x0880;
         __asm__("");
-        p550 = (u8 *)r_5_1;
-        hs2 = 0x01B00000;
+        p550 = r_5_1;
+        hs2 = (u8 *)0x01B00000;
         *(float *)(s1 + 0x158) = f20;
-        r_5_1 = (u32)(s1 + 0x2B0);
+        r_5_1 = s1 + 0x2B0;
         __asm__("" : "+r"(hs2), "+r"(v0) :  : "memory");
         *(float *)(s1 + 0x15C) = f0;
-        d5d0 = (u8 *)(hs2 + 0x05D0);
+        d5d0 = hs2 + 0x05D0;
         u.s20.u20.p[3] = part_ptr;
         {
             Param *a0m = v0;
-            p2b0 = (u8 *)r_5_1;
+            p2b0 = r_5_1;
             v0->p[4] = v1;
             __asm__ volatile("" : "+r"(v0));
-            r_3_1 = (u32)(D_01B009B0 - 0x1B8);
+            r_3_1 = D_01B009B0 - 0x1B8;
             u.s20.u20.p[5] = p130;
             v0->p[2] = d5d0;
-            v0->p[1] = (void *)r_3_1;
+            v0->p[1] = r_3_1;
             func_01B0AAA8(a0m);
         }
     }
@@ -151,9 +151,9 @@ void func_01B02188(u8 *s1)
     func_01B0D330(p);
 
     {
-        r_5_1 = (u32)D_01B007F8_d;
+        r_5_1 = D_01B007F8_d;
         u.s10.u10.p[0] = p2f0;
-        p->p[1] = (void *)r_5_1;
+        p->p[1] = r_5_1;
         func_01B06D88(p);
     }
 
@@ -170,9 +170,9 @@ void func_01B02188(u8 *s1)
 
     {
         float f0 = 0.002f;
-        u32 hv1;
+        u8 *hv1;
         Param *a0m;
-        hv1 = 0x01B00000;
+        hv1 = (u8 *)0x01B00000;
         *(float *)(s1 + 0x348) = f20;
         __asm__ volatile("" : "+r"(hv1));
         r_3_1 = hv1 + 0x07F8;
@@ -183,7 +183,7 @@ void func_01B02188(u8 *s1)
         *(float *)(s1 + 0x34C) = f0;
         u.s10.u10.p[0] = p350;
         __asm__("" : "+r"(r_3_1) :  : "memory");
-        p->p[1] = (void *)r_3_1;
+        p->p[1] = r_3_1;
         func_01B08DF0(a0m);
     }
 
@@ -192,8 +192,8 @@ void func_01B02188(u8 *s1)
 
     {
         u.s10.u10.p[1] = p350;
-        r_2_1 = (u32)(s1 + 0x380);
-        u.s10.u10.p[0] = (void *)r_2_1;
+        r_2_1 = s1 + 0x380;
+        u.s10.u10.p[0] = r_2_1;
         func_01B09C10(p);
     }
 
@@ -205,10 +205,10 @@ void func_01B02188(u8 *s1)
         Param *a0m;
         v0c = 0x2000;
         v1c = 0x1000;
-        r_5_1 = 0x01B00000;
+        r_5_1 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(v0c), "+r"(r_5_1) : "r"(v1c));
         u.s10.u10.p[0] = a0e;
-        a1d = (void *)(r_5_1 + 0x07F8);
+        a1d = r_5_1 + 0x07F8;
         p->p[2] = d5d0;
         a0m = p;
         *(unsigned long *)(s1 + 0x3A8) = 0;
@@ -234,7 +234,7 @@ void func_01B02188(u8 *s1)
         float f1;
         __asm__("" :  : "f"(f2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         u.s10.u10.p[0] = v0p;
-        r_3_1 = (u32)(s1 + 0x824);
+        r_3_1 = s1 + 0x824;
         v0p = p550;
         a0m = p;
         f1 = 3.0f;
@@ -243,7 +243,7 @@ void func_01B02188(u8 *s1)
         u.s10.u10.p[2] = v0p;
         p->f[4] = f2;
         p->f[6] = f1;
-        u.s10.u10.p[7] = (void *)r_3_1;
+        u.s10.u10.p[7] = r_3_1;
         u.s10.u10.w[5] = 0;
         func_01B082E0(a0m);
     }
@@ -253,7 +253,7 @@ void func_01B02188(u8 *s1)
         void *a0p;
         s32 a1v;
         s32 a2v;
-        r_3_1 = 0x01B00000;
+        r_3_1 = (u8 *)0x01B00000;
         __asm__("" :  : "r"(r_3_1));
         a0p = *(void **)(r_3_1 + 0x0410);
         *(float *)(s1 + 0x530) = f0;
@@ -266,9 +266,9 @@ void func_01B02188(u8 *s1)
     {
         u8 *a1e;
         p->p[1] = d818;
-        r_3_1 = (u32)(s1 + 0x2C8);
+        r_3_1 = s1 + 0x2C8;
         r2_4_1 = p;
-        u.s10.u10.p[0] = (void *)r_3_1;
+        u.s10.u10.p[0] = r_3_1;
         __asm__("" : "+r"(r2_4_1), "+r"(r_3_1));
         a1e = effect;
         u.s10.u10.p[3] = res;
@@ -277,21 +277,21 @@ void func_01B02188(u8 *s1)
     }
 
     {
-        r_3_1 = (u32)p2b0;
-        r_2_1 = 0x01B00000;
+        r_3_1 = p2b0;
+        r_2_1 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(r_2_1));
         u.s10.u10.p[2] = s1;
         r_2_1 = r_2_1 + 0x1F00;
-        u.s10.u10.p[0] = (void *)r_3_1;
-        p->p[1] = (void *)r_2_1;
+        u.s10.u10.p[0] = r_3_1;
+        p->p[1] = r_2_1;
         func_01B0E2E0(p);
     }
 
     {
         r2_4_1 = p2b0;
-        r_2_1 = (u32)D_01B007E0;
+        r_2_1 = D_01B007E0;
         u.s10.u10.p[1] = r2_4_1;
-        u.s10.u10.p[0] = (void *)r_2_1;
+        u.s10.u10.p[0] = r_2_1;
         func_01B0E6E8(p);
     }
 
@@ -300,22 +300,22 @@ void func_01B02188(u8 *s1)
         void *v0p;
         Param *a0m;
         register u8 *dde0_r __asm__("$21");
-        r_5_1 = 0x01B00000;
-        r_2_1 = 0x01B00000;
+        r_5_1 = (u8 *)0x01B00000;
+        r_2_1 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(r_2_1));
         v1p = *(void **)(r_5_1 + 0x0410);
-        v0p = (void *)(r_2_1 + 0x0B20);
+        v0p = r_2_1 + 0x0B20;
         p->p[2] = v0p;
         de18 = D_01B00E18;
         *(s16 *)(s1 + 0x560) = 0;
         __asm__("");
         d540 = D_01B00540;
-        r_2_1 = (u32)(D_01B00B20 - 0x328);
+        r_2_1 = D_01B00B20 - 0x328;
         u.s10.u10.p[0] = de18;
         u.s10.u10.p[4] = v1p;
         p->p[3] = d540;
         a0m = p;
-        p->p[1] = (void *)r_2_1;
+        p->p[1] = r_2_1;
         dde0_r = de18 - 0x38;
         u.s10.u10.w[5] = 0;
         func_01B0CAC0(a0m);
@@ -325,12 +325,12 @@ void func_01B02188(u8 *s1)
         func_01B0CA88(p);
 
         {
-            r_2_1 = (u32)D_01B00410_c;
+            r_2_1 = (u8 *)D_01B00410_c;
             r2_4_1 = D_01B007F8_i;
             p->p[1] = r2_4_1;
             u.s10.u10.p[2] = p160;
             p->p[3] = d540;
-            u.s10.u10.p[4] = (void *)r_2_1;
+            u.s10.u10.p[4] = r_2_1;
             p->w[5] = 2;
             u.s10.u10.p[0] = dde0_r;
             func_01B0CAC0(p);
