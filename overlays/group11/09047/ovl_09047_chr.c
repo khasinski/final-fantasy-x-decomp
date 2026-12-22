@@ -35,11 +35,11 @@ void func_01B04AE8(register P5Args *a)
     c = a->c;
     Ch_CalcElement(c->chr);
     if (!(c->flags & 1)) {
-        w = (void *)MsGetWeaponHandle(c->id, 0);
+        w = MsGetWeaponHandle(c->id, 0);
         if (w) {
             Ch_CalcElement(w);
         }
-        w = (void *)MsGetWeaponHandle(c->id, 1);
+        w = MsGetWeaponHandle(c->id, 1);
         if (w) {
             Ch_CalcElement(w);
         }
@@ -118,11 +118,11 @@ void func_01B04EC8(register P5Args *a)
     c = a->c;
     Ch_DrawSetSituation(c->chr, a->a[0].b);
     if (!(c->flags & 1)) {
-        w = (void *)MsGetWeaponHandle(c->id, 0);
+        w = MsGetWeaponHandle(c->id, 0);
         if (w) {
             Ch_DrawSetSituation(w, a->a[0].b);
         }
-        w = (void *)MsGetWeaponHandle(c->id, 1);
+        w = MsGetWeaponHandle(c->id, 1);
         if (w) {
             Ch_DrawSetSituation(w, a->a[0].b);
         }
@@ -153,7 +153,7 @@ void func_01B05058(register P5Args *a)
 
     c = a->c;
     if (c->flags & 1) {
-        func_00110718((s32)c->chr, a->a[0].i);
+        func_00110718(c->chr, a->a[0].i);
     } else {
         MsSetChrVisible(c->id, a->a[0].i == 0);
     }
@@ -209,7 +209,7 @@ void func_01B052C8(register P5Args *a)
     P5Chr *c;
 
     c = a->c;
-    Ch_SetOrgMatrix(c->chr, (s32)a->a[0].org->mtxA0);
+    Ch_SetOrgMatrix(c->chr, a->a[0].org->mtxA0);
     c->org = a->a[0].org;
     c->flags |= 0x10;
 }
@@ -441,7 +441,7 @@ void func_01B05DC8(register P5Args *a)
 void func_01B05F78(register P5Args *a)
 {
     if (a->c->flags & 1) {
-        func_00110718((s32)a->c->chr, 0);
+        func_00110718(a->c->chr, 0);
         Ch_SetTransparent(a->c->chr, a->a[0].f, a->a[1].i);
     } else {
         MsSetChrVisible(a->c->id, 1);
@@ -676,11 +676,11 @@ void func_01B06970(register P5Args *a)
         func_002985E0(c->chr);
         Ch_DrawSetSituation(c->chr, 0);
         if (!(c->flags & 1)) {
-            w = (void *)MsGetWeaponHandle(c->id, 0);
+            w = MsGetWeaponHandle(c->id, 0);
             if (w) {
                 Ch_DrawSetSituation(w, 0);
             }
-            w = (void *)MsGetWeaponHandle(c->id, 1);
+            w = MsGetWeaponHandle(c->id, 1);
             if (w) {
                 Ch_DrawSetSituation(w, 0);
             }
@@ -736,7 +736,7 @@ motion_done: /* DEBT(GOTO): unreferenced label; at -O0 it emits the nop at +0x1B
         if (!(c->flags & 1)) {
             MsSetChrVisible(c->id, 0);
         } else {
-            func_00110718((s32)c->chr, 1);
+            func_00110718(c->chr, 1);
         }
     }
     c->i5C--;

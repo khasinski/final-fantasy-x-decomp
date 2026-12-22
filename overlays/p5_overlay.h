@@ -29,14 +29,14 @@ float func_00110288(Chr *chr);
 void func_00110300(Chr *chr, float v);
 void Ch_ResetMotion(Chr *chr);
 s32 Ch_EnClip(Chr *chr, s32 v);
-s32 func_00110718(s32 a, s32 b);
+s32 func_00110718(Chr *a, s32 b);
 void Ch_SetScale(Chr *chr, s32 mask, float x, float y, float z);
 float Ch_GetScaleX(Chr *chr);
 float Ch_GetScaleY(Chr *chr);
 float Ch_GetScaleZ(Chr *chr);
 void func_001107D8(Chr *chr, float *x, float *y, float *z);
 struct Chr;
-void Ch_SetOrgMatrix(struct Chr *chr, s32 v);
+void Ch_SetOrgMatrix(struct Chr *chr, void *v);
 
 float func_00110AF0(Chr *chr);
 s8 Ch_GetWaitMotion(Chr *chr);
@@ -45,7 +45,7 @@ Chr *func_0013B0F8(int a);
 
 /* resident: battle (Ms*) */
 Chr *MsGetChrHandle(int id);
-int MsGetWeaponHandle(int id, int n);
+Chr *MsGetWeaponHandle(int id, int n);
 int MsGetChrFly(int id);
 float MsGetChrGround(int id);
 int MsSetChrVisible(int id, int b);
