@@ -3,6 +3,8 @@
 584 overlays from disc group `0x11`, loaded at `0x01B00000`.
 The [generated progress report](../docs/overlay-progress.json) tracks matching C, handwritten policy assembly and open code per container. The [project overview](../README.md) gives the current totals.
 
+See [overlay architecture](../docs/OVERLAY_ARCHITECTURE.md) for the frame callbacks, Ego class descriptors, Opus programs and a per-container index.
+
 ## Files
 
 - `group11/<reference>/`: matching C sources and a `units.json` manifest.
