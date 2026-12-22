@@ -20,9 +20,23 @@ typedef struct {
 } State3150;
 
 typedef struct {
-    u32 w00;
+    void *w00;
     State3150 *st;
 } Ctx3150;
+
+typedef struct {
+    void *p0;
+    void *p1;
+    void *p2;
+    void *p3;
+    int w4;
+    int w5;
+} MsgC260;
+
+typedef struct {
+    void *p0;
+    int w1;
+} MsgC228;
 
 extern int D_01B005C8;
 extern u8 D_01B00780[];
@@ -38,45 +52,46 @@ void func_01B03150(Ctx3150 *a0)
 {
     State3150 *st = a0->st;
     union {
-        u32 w[6];
+        void *w[2];
+        MsgC228 c228;
         struct {
-            u32 pad[4];
-            u32 w1[6];
+            void *pad[4];
+            MsgC260 c260;
         } s;
     } u;
-    u32 arg30;
+    void *arg30;
 
     if (st->state == 0) {
         if (st->p34->h94 & 0x400) {
-            u.w[0] = (u32)st->sub70;
-            u.w[1] = (u32)D_01B009A8;
+            u.w[0] = st->sub70;
+            u.w[1] = D_01B009A8;
             func_01B097E8(u.w);
 
-            u.w[0] = (u32)st->p34;
-            u.w[1] = (u32)st->sub90;
+            u.w[0] = st->p34;
+            u.w[1] = st->sub90;
             func_01B068C0(u.w);
 
             {
                 int c5c8 = D_01B005C8;
                 u8 *d780 = D_01B00780;
-                u32 *p = u.s.w1;
+                MsgC260 *p = &u.s.c260;
                 int one = 1;
-                p[1] = (u32)D_01B009A8;
-                p[2] = (u32)d780;
-                u.s.w1[3] = (u32)st->sub70;
-                u.s.w1[4] = (u32)c5c8;
-                p[5] = one;
-                u.s.w1[0] = (u32)st->sub38;
+                p->p1 = D_01B009A8;
+                p->p2 = d780;
+                u.s.c260.p3 = st->sub70;
+                u.s.c260.w4 = c5c8;
+                p->w5 = one;
+                u.s.c260.p0 = st->sub38;
                 func_01B0C260(p);
             }
 
             {
                 int q = st->w60 / st->w30;
-                u.w[0] = (u32)st->sub38;
+                u.c228.p0 = st->sub38;
                 st->w60 = q;
             }
-            u.w[1] = 0;
-            func_01B0C228(u.w);
+            u.c228.w1 = 0;
+            func_01B0C228(&u.c228);
 
             arg30 = a0->w00;
             func_01B0DB28(&arg30);
