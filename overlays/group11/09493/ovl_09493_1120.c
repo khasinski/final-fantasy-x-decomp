@@ -19,7 +19,7 @@ typedef struct {
 
 extern Ovl09493Work_1120 *D_01B08E28;
 
-extern int func_01B02540(int);
+extern void *func_01B02540(int);
 extern void func_01B02D40(void *);
 extern void func_01B05D48(void *, void *, void *);
 extern void func_01B05E50(void *, void *, void *);
