@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern void func_01B0D920(void *);
-extern void func_001CE2F0(void *, s32);
+extern void func_001CE2F0(s32, s32);
 
 typedef struct {
     void *p00;
@@ -31,7 +31,7 @@ retry:
             /* fallthrough */
         case 1:
             if (*(s32 *)(s + 0x2C) <= 0) {
-                func_001CE050((int)(*(void **)(*(u8 **)(s + 0x48) + 0x54)), 0xE2);
+                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE2);
                 {
                     u32 st = *(u32 *)(s + 0x28);
                     *(u32 *)(s + 0x28) = st + 1;
@@ -39,19 +39,19 @@ retry:
             }
             break;
         case 2:
-            if (func_001CE1A8(*(void **)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 *(u32 *)(s + 0x28) = 30;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             break;
         case 30:
-            func_001CE050((int)(*(void **)(*(u8 **)(s + 0x48) + 0x54)), 0xE3);
+            func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE3);
             *(s32 *)(s + 0x2C) = 130;
             (*(u32 *)(s + 0x28))++;
             break;
         case 31:
             if (*(s32 *)(s + 0x2C) <= 0) {
-                func_001CE050((int)(*(void **)(*(u8 **)(s + 0x48) + 0x54)), 0xE4);
+                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE4);
                 {
                     u32 st = *(u32 *)(s + 0x28);
                     *(u32 *)(s + 0x28) = st + 1;
@@ -59,7 +59,7 @@ retry:
             }
             break;
         case 32:
-            if (func_001CE1A8(*(void **)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 Args2_09621_6fb8 *p = &arg;
                 arg.a = *(void **)(s + 0x48);
                 p->b = (void *)1;
@@ -78,7 +78,7 @@ retry:
                 arg.a = *(void **)(s + 0x48);
                 arg.b = 0;
                 func_01B0D610(&arg);
-                func_001CE050((int)(*(void **)(*(u8 **)(s + 0x48) + 0x54)), 0xE5);
+                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE5);
                 {
                     s32 b = 0x10000;
                     s32 a = -0xE00;
@@ -121,7 +121,7 @@ retry:
             }
             break;
         case 14:
-            if (func_001CE1A8(*(void **)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 Args2_09621_6fb8 *p = &arg;
                 arg.a = *(void **)(s + 0x48);
                 p->b = (void *)1;
@@ -137,7 +137,7 @@ retry:
             break;
         case 10001:
             if (*(s32 *)(s + 0x2C) <= 0) {
-                func_001CE050((int)(*(void **)(*(u8 **)(s + 0x48) + 0x54)), 0xE6);
+                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE6);
                 {
                     u32 st = *(u32 *)(s + 0x28);
                     *(u32 *)(s + 0x28) = st + 1;
@@ -145,10 +145,10 @@ retry:
             }
             break;
         case 10002:
-            if (func_001CE1A8(*(void **)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 tmp0 = *(void **)(s + 0x48);
                 func_01B0D920(&tmp0);
-                func_001CE2F0(*(void **)(*(u8 **)(s + 0x48) + 0x54), 0);
+                func_001CE2F0(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0);
                 tmp1 = a0->p00;
                 func_01B16B40(&tmp1);
                 *(u32 *)(s + 0x28) = 20000;
