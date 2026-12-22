@@ -447,7 +447,7 @@ last:
         {
             u32 fl = 0x404;
             register u8 mat asm("$6") = 0x44;
-            u32 ctx;
+            void *ctx;
             u32 col;
             u32 proj;
             asm("");

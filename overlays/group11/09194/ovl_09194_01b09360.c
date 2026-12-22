@@ -1,7 +1,7 @@
 #include "../../trail_effect.h"
 
 #include "ovl_resident.h"
-extern u32 D_00303550;
+extern void *D_00303550;
 extern void *D_01B00048;
 extern u8 D_01B00980[];
 extern u8 D_01B00A00[];
@@ -301,7 +301,7 @@ void func_01B09360(void *node, void *unused)
   finish:
   {
     u32 v1_c = 0x80808080U;
-    u32 t0_3550;
+    void *t0_3550;
     void *packet;
     u32 a3_48;
     ((TrailPrim *)strip)->ptype = -1;

@@ -93,7 +93,8 @@ typedef struct {
     u16 indices[4];
 } TrailQuad;
 typedef struct {
-    u32 flags, context;
+    u32 flags;
+    void *context;
     u8 material;
     u8 reserved9[3];
     u32 zeroC;
