@@ -254,7 +254,7 @@ void func_01B00CC8(OefParticleSlot *o, int id,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &D_01B02AD0;
-    _pppStartPart(&o->runtime, 0x1000, D_01D02C10.parts[id], 1);
+    _pppStartPart(&o->runtime, 0x1000, PARTICLE_PART(D_01D02C10.parts, id), 1);
     o->effect.rotation[0] = (int)rx;
     o->effect.rotation[1] = (int)ry;
     o->effect.position[0] = x;

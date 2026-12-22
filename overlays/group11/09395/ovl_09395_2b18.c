@@ -10,10 +10,10 @@ extern int op_oef2_se_on(void *, s32, s32);
 
 s32 func_01B02B18(Slot80 *s0) {
     float f;
-    PppPdt **parts = D_01B009D0->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), D_01B009D0->parts);
 
     SelectParticleHeap(&D_01B009D8);
-    _pppStartPart(s0, 0x1000, parts[0], 1);
+    _pppStartPart(s0, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
     s0->pose.angles[0] = 0;
     f = D_01B00968;
     s0->pose.angles[1] = 0;

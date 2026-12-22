@@ -11,12 +11,12 @@ extern float D_01B00A00[4];
 
 int func_01B03B90(Slot80 *p)
 {
-    PppPdt **arr = D_01B007B0->parts;
+    DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), D_01B007B0->parts);
     float s;
     float y;
 
     SelectParticleHeap(&D_01B007B8);
-    _pppStartPart(p, 0x1000, arr[2], 1);
+    _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, arr[2]), 1);
     sceVu0CopyVector(&p->pose.position.x, D_01B00A00);
     y = D_01B0075C;
     s = D_01B00748 * D_01B00758;

@@ -22,7 +22,7 @@ int func_01B01C78(Slot80 *p)
 {
     func_01B02BC0(D_01B037E8, D_01B00E60);
     g_PppCurrentHeapMgr = &D_01B006D0;
-    _pppStartPart(p, 0x1000, D_01B006C8->parts[3], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B006C8->parts, 3), 1);
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;

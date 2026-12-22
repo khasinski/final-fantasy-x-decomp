@@ -17,7 +17,7 @@ int func_01B014E8(void)
 {
     func_01B01EB0(D_01B02B38, D_01B00458);
     g_PppCurrentHeapMgr = &D_01B00478;
-    _pppStartPart(&D_01B00530, 0x1000, D_01B00474->parts[0], 1);
+    _pppStartPart(&D_01B00530, 0x1000, PARTICLE_PART(D_01B00474->parts, 0), 1);
     {
         float f1;
         float f0;

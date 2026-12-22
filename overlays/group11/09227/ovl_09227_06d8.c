@@ -65,9 +65,9 @@ int func_01B006D8(int eff_id)
     _pppInitData(&D_01D01550, D_01B00040);
     pppInitEnv(&D_01B013D0, &D_01D01550, D_01B01400, 0x100000);
     g_PppCurrentHeapMgr = &D_01B013D0;
-    _pppStartPart(&D_01B012D0, 0x1000, D_01D01550.parts[0], 1);
+    _pppStartPart(&D_01B012D0, 0x1000, PARTICLE_PART(D_01D01550.parts, 0), 1);
     g_PppCurrentHeapMgr = &D_01B013D0;
-    _pppStartPart(&D_01B01350, 0x1000, D_01D01550.parts[1], 1);
+    _pppStartPart(&D_01B01350, 0x1000, PARTICLE_PART(D_01D01550.parts, 1), 1);
     D_01B01350.slotIndex = 1;
     D_01B012D0.slotIndex = 1;
     return 0;

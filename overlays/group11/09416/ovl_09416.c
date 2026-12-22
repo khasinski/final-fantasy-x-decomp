@@ -63,7 +63,7 @@ int func_01B006F8(void)
 int func_01B00700(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B004A0;
-    _pppStartPart(p, 0x1000, D_01B0049C->parts[1], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0049C->parts, 1), 1);
     Ch_OptposGetBase(D_01B005D4, &p->pose.position.x);
     p->pose.position.y -= 0.1f;
     p->pose.angles[0] = 0;
@@ -96,7 +96,7 @@ int func_01B00838(Slot80 *p)
 int func_01B00888(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B004A0;
-    _pppStartPart(p, 0x1000, *D_01B0049C->parts, 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B0049C->parts, 0), 1);
     p->pose.position.x = -398.3934631347656f;
     p->pose.position.y = 54.521873474121094f;
     p->pose.position.z = -412.9638671875f;

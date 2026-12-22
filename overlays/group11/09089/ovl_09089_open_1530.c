@@ -28,7 +28,7 @@ int func_01B01530(Slot80 *o)
 
     func_01B020A0(D_01B02BF0, D_01B008B0);
     g_PppCurrentHeapMgr = &D_01B005F8;
-    _pppStartPart(o, 0x1000, D_01B005F4->parts[1], 1);
+    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B005F4->parts, 1), 1);
     o->pose.position.x = -33.2944336f;
     o->pose.position.y = -1.60089302f;
     o->pose.position.z = -17.7085419f;
@@ -74,7 +74,7 @@ int func_01B01650(Slot80 *o)
         g_PppCurrentHeapMgr = &D_01B005F8;
         _pppAllFreePObject(o);
         g_PppCurrentHeapMgr = &D_01B005F8;
-        _pppStartPart(o, 0x1000, D_01B005F4->parts[1], 1);
+        _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B005F4->parts, 1), 1);
     }
     return 1;
 }

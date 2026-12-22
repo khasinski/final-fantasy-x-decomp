@@ -380,7 +380,7 @@ void func_01B00E78(P52Part *o, int id,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &D_01B01B10;
-    _pppStartPart((struct PppMngFull *)o, 0x1000, D_01E024A0.parts[id], 1);
+    _pppStartPart((struct PppMngFull *)o, 0x1000, PARTICLE_PART(D_01E024A0.parts, id), 1);
     o->rotation[0] = (int)rx;
     o->rotation[1] = (int)ry;
     o->position_09752.f[0] = x;

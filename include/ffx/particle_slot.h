@@ -82,4 +82,7 @@ typedef struct HeapCfg {
     DISC_WORD(struct T6_LtGrp) grp;
 } HeapCfg;
 
+/* Entry of the particle program table; parts is the HeapCfg field of the same name. */
+#define PARTICLE_PART(parts, index) DISC_PTR(struct PppPdt, DISC_PTR(DISC_WORD(struct PppPdt), parts)[index])
+
 #endif

@@ -3,7 +3,7 @@ int SHARED_FN(Slot80 *p)
 {
     SHARED_S1(SHARED_S2, SHARED_S3);
     g_PppCurrentHeapMgr = &SHARED_S4;
-    _pppStartPart(p, 0x1000, SHARED_S5->parts[5], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(SHARED_S5->parts, 5), 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;

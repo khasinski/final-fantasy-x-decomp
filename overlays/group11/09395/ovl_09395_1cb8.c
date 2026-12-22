@@ -11,11 +11,11 @@ extern int D_01B011F0;
 int func_01B01CB8(Slot80 *a0)
 {
     HeapCfg *cfg = D_01B009D0;
-    PppPdt **parts = cfg->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float f;
 
     SelectParticleHeap(&D_01B009D8);
-    _pppStartPart(a0, 0x1000, parts[4], 1);
+    _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[4]), 1);
     sceVu0CopyVector(&a0->pose.position.x, D_01B01010);
     a0->pose.angles[0] = 0;
     f = D_01B00970;

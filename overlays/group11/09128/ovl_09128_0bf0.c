@@ -15,7 +15,7 @@ void ovl_09128_0bf0(ScriptWork *work, int arg)
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 3);
 
-    fn_ovl_45b8(resources[1].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
+    fn_ovl_45b8(DISC_PTR(OmdH, resources[1].shape), matrix, texture->header.tex0, color[3] >> 7, 1);
 }
 
 void ovl_09128_0c68(ScriptWork *work, int arg)
@@ -25,5 +25,5 @@ void ovl_09128_0c68(ScriptWork *work, int arg)
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 3);
 
-    fn_ovl_45b8(resources[8].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
+    fn_ovl_45b8(DISC_PTR(OmdH, resources[8].shape), matrix, texture->header.tex0, color[3] >> 7, 1);
 }

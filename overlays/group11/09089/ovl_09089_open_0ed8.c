@@ -33,7 +33,7 @@ int func_01B00ED8(Slot80 *o)
         g_PppCurrentHeapMgr = &D_01B005F8;
         _pppAllFreePObject(o);
         g_PppCurrentHeapMgr = &D_01B005F8;
-        _pppStartPart(o, 0x1000, D_01B005F4->parts[13], 1);
+        _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B005F4->parts, 13), 1);
     }
     return 1;
 }

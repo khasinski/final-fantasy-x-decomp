@@ -20,7 +20,7 @@ void EgoNdPart_init(register EgoPartArg *a)
     obj->flags = 0;
     obj->delay = 0;
     g_PppCurrentHeapMgr = obj->heap;
-    _pppStartPart(&obj->particle, 0x1000, a->res->config.parts[a->idx], 1);
+    _pppStartPart(&obj->particle, 0x1000, PARTICLE_PART(a->res->config.parts, a->idx), 1);
     scale = &a->res->scale[a->idx];
     sceVu0CopyVector(&a->obj->scale, scale);
     obj->context = 0;

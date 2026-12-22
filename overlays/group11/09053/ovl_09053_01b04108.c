@@ -12,7 +12,7 @@ P8PObj *particle_mgr_start(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int tri
     o->rotation[0] = o->rotation[1] = o->rotation[2] = o->rotation[3] = 0;
     *o->scale.f = *(o->scale.f + 1) = *(o->scale.f + 2) = *(o->scale.f + 3) = scale;
     g_PppCurrentHeapMgr = mgr;
-    _pppStartPart(o, 0x1000, mgr->cfg->parts[idx], 1);
+    _pppStartPart(o, 0x1000, PARTICLE_PART(mgr->cfg->parts, idx), 1);
     particle_obj_init(o, delay, trigger, on_frame);
     effect_list_push_back(&mgr->list, o);
     return o;

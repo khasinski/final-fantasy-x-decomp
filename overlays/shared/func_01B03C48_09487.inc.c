@@ -28,7 +28,7 @@ int SHARED_FN(Slot80 *p)
             HeapMgr *h = &D_01B007B8;
             g_PppCurrentHeapMgr = h;
         }
-        _pppStartPart(p, 0x1000, D_01B007B0->parts[2], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B007B0->parts, 2), 1);
     }
     if (D_01B00AA4 != 0) {
         if (FadeParticleAlpha(p, 0x88) <= 0) {

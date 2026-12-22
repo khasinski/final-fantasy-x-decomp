@@ -7,7 +7,7 @@ extern Slot80 D_01B005B0[];
 void func_01B00BF8(Slot80 *p)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
-    _pppStartPart(p, 0x1000, D_01B00474->parts[3], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00474->parts, 3), 1);
     if (p - D_01B005B0 == 0) {
         p->pose.position.x = 20.4126263f;
         p->pose.position.y = -35.9432526f;

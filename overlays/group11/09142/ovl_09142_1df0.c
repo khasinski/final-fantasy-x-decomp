@@ -27,10 +27,10 @@ s32 func_01B01DF0(Slot80 *a0)
     float v80[4];
     float v90[4];
     HeapCfg *cfg = D_01B00874;
-    PppPdt **parts = cfg->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
 
     SelectParticleHeap(&D_01B00878);
-    _pppStartPart(a0, 0x1000, parts[1], 1);
+    _pppStartPart(a0, 0x1000, DISC_PTR(PppPdt, parts[1]), 1);
     a0->pose.position.x = 0.0f;
     /* DEBT(ORDER): Preserve the original memory access order during initialization. */
     *(volatile float *)&a0->pose.scale[3] = 1.0f;

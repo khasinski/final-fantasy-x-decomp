@@ -86,7 +86,7 @@ void func_01B01778(int flag)
 void func_01B019A8(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
-    _pppStartPart(o, 0x1000, D_01B00474->parts[0], 1);
+    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00474->parts, 0), 1);
     o->pose.position.x = 0.0f;
     o->pose.position.y = 0.0f;
     o->pose.position.z = 0.0f;
@@ -168,7 +168,7 @@ int func_01B01C90(Slot80 *o)
 void func_01B01D10(Slot80 *o)
 {
     g_PppCurrentHeapMgr = &D_01B00478;
-    _pppStartPart(o, 0x1000, D_01B00474->parts[1], 1);
+    _pppStartPart(o, 0x1000, PARTICLE_PART(D_01B00474->parts, 1), 1);
     o->pose.position.x = 0.0f;
     o->pose.position.y = 0.0f;
     o->pose.position.z = 0.0f;

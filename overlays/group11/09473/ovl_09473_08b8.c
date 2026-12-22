@@ -19,7 +19,7 @@ int ovl_09473_08b8(Slot80 *a0) {
     {
         HeapCfg *cfg = D_01B006AC;
         SelectParticleHeap(&D_01B006B0);
-        _pppStartPart(a0, 0x1000, cfg->parts[3], 1);
+        _pppStartPart(a0, 0x1000, PARTICLE_PART(cfg->parts, 3), 1);
     }
     Ch_OptposGet(D_01B00760, 16, &a0->pose.position.x);
     Ch_GetRootGlobalMatrix(D_01B00760, mat);

@@ -16,7 +16,7 @@ int SHARED_FN(Slot80 *p)
         g_PppCurrentHeapMgr = &D_01B00808;
         _pppAllFreePObject(p);
         g_PppCurrentHeapMgr = &D_01B00808;
-        _pppStartPart(p, 0x1000, D_01B00800->parts[13], 1);
+        _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B00800->parts, 13), 1);
     }
     return 1;
 }

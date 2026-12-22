@@ -9,11 +9,11 @@ extern HeapMgr D_01B007B8;
 
 int func_01B03778(Slot80 *p, void *pos)
 {
-    PppPdt **arr = D_01B007B0->parts;
+    DISC_WORD(PppPdt) *arr = DISC_PTR(DISC_WORD(PppPdt), D_01B007B0->parts);
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    _pppStartPart(p, 0x1000, arr[1], 1);
+    _pppStartPart(p, 0x1000, DISC_PTR(PppPdt, arr[1]), 1);
     sceVu0CopyVector(&p->pose.position.x, pos);
     p->pose.angles[0] = 0;
     s = D_01B00748 * D_01B00764;

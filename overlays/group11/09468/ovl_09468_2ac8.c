@@ -27,7 +27,7 @@ void ovl_09468_2ac8(Msg2AC8 *m) {
         ParticleNodeConfig *cfg = m->cfg;
         int idx = m->idx;
         HeapMgr *mgr = m->mgr;
-        PppPdt *part = cfg->config.parts[idx];
+        PppPdt *part = PARTICLE_PART(cfg->config.parts, idx);
         o->mgr = mgr;
         o->owner = m->owner;
         g_PppCurrentHeapMgr = mgr;

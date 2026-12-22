@@ -28,7 +28,7 @@ SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 
     obj->scaleX = obj->scaleY = obj->scaleZ = obj->scaleW = scale;
     g_PppCurrentHeapMgr = mgr;
     obj->angles[0] = obj->angles[1] = obj->angles[2] = obj->angles[3] = 0;
-    _pppStartPart((Slot80 *)obj, 0x1000, mgr->cfg->parts[idx], 1);
+    _pppStartPart((Slot80 *)obj, 0x1000, PARTICLE_PART(mgr->cfg->parts, idx), 1);
     particle_obj_init(obj, a3, t0, t1);
     effect_list_push_back(&mgr->list, obj);
     return obj;

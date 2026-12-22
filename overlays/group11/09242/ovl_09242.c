@@ -67,7 +67,7 @@ int func_01B005F0(int eff_id)
     _pppInitData(&D_01D00DD0, D_01B00040);
     pppInitEnv(&D_01B00D50, &D_01D00DD0, D_01B00D80, 0x100000);
     g_PppCurrentHeapMgr = &D_01B00D50;
-    _pppStartPart(&D_01B00CD0, 0x1000, D_01D00DD0.parts[0], 1);
+    _pppStartPart(&D_01B00CD0, 0x1000, PARTICLE_PART(D_01D00DD0.parts, 0), 1);
     D_01B00CD0.pose.angles[0] = 0;
     D_01B00CD0.pose.angles[1] = 0;
     D_01B00CD0.pose.angles[2] = 0;

@@ -99,7 +99,7 @@ int func_01B02470(Slot80 *p)
         func_01B03778(D_01B03B28);
     }
     g_PppCurrentHeapMgr = &D_01B01068;
-    _pppStartPart(p, 0x1000, D_01B01064->parts[5], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B01064->parts, 5), 1);
     if (idx == 0) {
         sceVu0CopyVector(&p->pose.position.x, D_01B008B0[slot]);
     } else {

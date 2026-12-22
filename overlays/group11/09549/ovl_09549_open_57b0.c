@@ -20,7 +20,7 @@ void func_01B057B0(void)
 {
     func_01B063F0(D_01B07038);
     g_PppCurrentHeapMgr = &D_01B004C0;
-    _pppStartPart(&D_01B00570, 0x1000, D_01B004BC->parts[1], 1);
+    _pppStartPart(&D_01B00570, 0x1000, PARTICLE_PART(D_01B004BC->parts, 1), 1);
     D_01B00570.pose.position.x = 0.0f;
     D_01B00570.pose.position.y = 0.0f;
     D_01B00570.pose.position.z = 0.0f;

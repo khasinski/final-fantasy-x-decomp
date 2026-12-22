@@ -15,11 +15,11 @@ s32 func_01B01730(Slot80 *s0) {
     float pos[4];
     /* DEBT(REG): retain the configuration in a2 until the part table load. */
     register HeapCfg *cfg __asm__("$6") = D_01B00800;
-    PppPdt **parts = cfg->parts;
+    DISC_WORD(PppPdt) *parts = DISC_PTR(DISC_WORD(PppPdt), cfg->parts);
     float f;
 
     SelectParticleHeap(&D_01B00808);
-    _pppStartPart(s0, 0x1000, parts[0], 1);
+    _pppStartPart(s0, 0x1000, DISC_PTR(PppPdt, parts[0]), 1);
     s0->pose.angles[0] = 0;
     f = D_01B007A0;
     s0->pose.scale[3] = 1.0f;

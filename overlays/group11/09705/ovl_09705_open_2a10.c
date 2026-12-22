@@ -22,7 +22,7 @@ int func_01B02A10(Slot80 *p)
     func_01B03748(D_01B03BB0, D_01B012A0);
     idx = p - D_01B011A0;
     g_PppCurrentHeapMgr = &D_01B01068;
-    _pppStartPart(p, 0x1000, D_01B01064->parts[2], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B01064->parts, 2), 1);
     slot = func_01B02240();
     if (slot == -1) {
         func_01B03778(D_01B03B28);

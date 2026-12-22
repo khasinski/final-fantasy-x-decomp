@@ -100,7 +100,7 @@ int func_01B00DD8(void)
 {
     func_01B016A0(D_01B01A38, D_01B00954);
     g_PppCurrentHeapMgr = &D_01B00498;
-    _pppStartPart(&D_01B00550, 0x1000, D_01B00494->parts[1], 1);
+    _pppStartPart(&D_01B00550, 0x1000, PARTICLE_PART(D_01B00494->parts, 1), 1);
     D_01B00550.pose.position.x = 0.0f;
     D_01B00550.pose.position.y = 0.0f;
     D_01B00550.pose.position.z = 0.0f;
@@ -143,7 +143,7 @@ int func_01B00FF0(void)
 {
     func_01B016A0(D_01B01A68);
     g_PppCurrentHeapMgr = &D_01B00498;
-    _pppStartPart(&D_01B005D0, 0x1000, D_01B00494->parts[2], 1);
+    _pppStartPart(&D_01B005D0, 0x1000, PARTICLE_PART(D_01B00494->parts, 2), 1);
     D_01B005D0.pose.position.x = 0.0f;
     D_01B005D0.pose.position.y = 0.0f;
     D_01B005D0.pose.position.z = 0.0f;

@@ -64,11 +64,11 @@ s32 ovl_09229_01b00740(s32 arg0) {
     _pppInitData(&D_01D02EF0, D_01B00040);
     pppInitEnv(&D_01B01BC0, &D_01D02EF0, D_01B01BF0, 0x100000);
     SelectParticleHeap(&D_01B01BC0);
-    _pppStartPart(&D_01B01A40, 0x1000, D_01D02EF0.parts[0], 1);
+    _pppStartPart(&D_01B01A40, 0x1000, PARTICLE_PART(D_01D02EF0.parts, 0), 1);
     SelectParticleHeap(&D_01B01BC0);
-    _pppStartPart(&D_01B01AC0, 0x1000, D_01D02EF0.parts[1], 1);
+    _pppStartPart(&D_01B01AC0, 0x1000, PARTICLE_PART(D_01D02EF0.parts, 1), 1);
     SelectParticleHeap(&D_01B01BC0);
-    _pppStartPart(&D_01B01B40, 0x1000, D_01D02EF0.parts[2], 1);
+    _pppStartPart(&D_01B01B40, 0x1000, PARTICLE_PART(D_01D02EF0.parts, 2), 1);
     D_01B01B40.slotIndex = 1;
     D_01B01AC0.slotIndex = 1;
     D_01B01A40.slotIndex = 1;

@@ -154,7 +154,7 @@ int func_01B18DF8(void)
 {
     func_01B1A348(D_01B1AF70, D_01B181E8);
     g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B005C0, 0x1000, D_01B0050C->parts[6], 1);
+    _pppStartPart(&D_01B005C0, 0x1000, PARTICLE_PART(D_01B0050C->parts, 6), 1);
     D_01B005C0.pose.position.x = 0.0f;
     D_01B005C0.pose.position.y = 0.0f;
     D_01B005C0.pose.position.z = 0.0f;
@@ -194,7 +194,7 @@ int func_01B18FF0(void)
 {
     func_01B1A348(D_01B1AFA0);
     g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B00640, 0x1000, D_01B0050C->parts[4], 1);
+    _pppStartPart(&D_01B00640, 0x1000, PARTICLE_PART(D_01B0050C->parts, 4), 1);
     D_01B00640.pose.position.x = 0.0f;
     D_01B00640.pose.position.y = 0.0f;
     D_01B00640.pose.position.z = 0.0f;
@@ -238,7 +238,7 @@ int func_01B191E8(void)
 
     func_01B1A348(D_01B1AFD0);
     g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B00740, 0x1000, D_01B0050C->parts[7], 1);
+    _pppStartPart(&D_01B00740, 0x1000, PARTICLE_PART(D_01B0050C->parts, 7), 1);
     D_01B00740.pose.position.x = 0.0f;
     D_01B00740.pose.position.y = 0.0f;
     D_01B00740.pose.position.z = 0.0f;
@@ -282,7 +282,7 @@ int func_01B19420(void)
 {
     func_01B1A348(D_01B1B000);
     g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B006C0, 0x1000, D_01B0050C->parts[1], 1);
+    _pppStartPart(&D_01B006C0, 0x1000, PARTICLE_PART(D_01B0050C->parts, 1), 1);
     D_01B006C0.pose.position.x = 0.0f;
     D_01B006C0.pose.position.y = 0.0f;
     D_01B006C0.pose.position.z = 0.0f;
@@ -323,7 +323,7 @@ int func_01B19608(void)
 {
     func_01B1A348(D_01B1B030);
     g_PppCurrentHeapMgr = &D_01B00510;
-    _pppStartPart(&D_01B007C0, 0x1000, D_01B0050C->parts[2], 1);
+    _pppStartPart(&D_01B007C0, 0x1000, PARTICLE_PART(D_01B0050C->parts, 2), 1);
     D_01B007C0.pose.position.x = 0.0f;
     D_01B007C0.pose.position.y = 0.0f;
     D_01B007C0.pose.position.z = 0.0f;

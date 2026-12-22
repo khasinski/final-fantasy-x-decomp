@@ -12,7 +12,7 @@ void func_01B02708(Slot80 *p)
 {
     func_01B03408(D_01B04168, D_01B01058);
     g_PppCurrentHeapMgr = &D_01B007E8;
-    _pppStartPart(p, 0x1000, D_01B007E0->parts[1], 1);
+    _pppStartPart(p, 0x1000, PARTICLE_PART(D_01B007E0->parts, 1), 1);
     if (p - D_01B00AA0 == 0) {
         p->pose.position.x = 10.0f;
         p->pose.position.y = -14.99999142f;
