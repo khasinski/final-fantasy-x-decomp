@@ -102,6 +102,7 @@ extern void *D_01B0E49C;
 extern u8 D_01B0E4A0[];
 
 struct Chr;
+extern struct Chr *MsGetChrHandle(s32 id);
 extern s32 Ch_SetCalcNorm(struct Chr *chr, s32 v);
 extern s32 MsSetChrVisible(s32 a0, s32 a1);
 extern u8 *MsGetBattleList(s32 a0, s32 *a1);
