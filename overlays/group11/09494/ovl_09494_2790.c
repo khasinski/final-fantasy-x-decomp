@@ -62,9 +62,9 @@ extern u8 D_01B0A228[];
 extern Ovl09494Work_09494_2790 *D_01B0A310;
 extern int D_01B0A328;
 
-extern void func_00110310(int, float);
+extern void func_00110310(void *, float);
 
-extern int func_01B03630(int);
+extern void *func_01B03630(int);
 extern void func_01B03918(int, void *);
 extern void func_01B03CE8(int, int, void *);
 extern void func_01B04A58(int, void *);
@@ -86,7 +86,7 @@ void func_01B027A0(void)
     Ovl09494Work_09494_2790 *w = D_01B0A310;
     float a;
     float b;
-    int h;
+    void *h;
 
     func_01B03918(2, &w->v1C10);
     a = w->f1F10 + 2.3561945f;
@@ -142,7 +142,7 @@ void func_01B029B0(void)
 {
     Ovl09494Work_09494_2790 *w = D_01B0A310;
     SubObj_09494_2790 *s;
-    int h;
+    void *h;
 
     copy_vec(&w->v1BA0, &w->v1C10);
     h = func_01B03630(1);
