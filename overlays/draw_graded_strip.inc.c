@@ -21,7 +21,7 @@ typedef struct {
     void *slots[2];
     Matrix *projection;
     void *unused10;
-    P6Vec *colors[3];
+    EgoFloat4 *colors[3];
     float width, tip[3], last[3];
 } Strip;
 
@@ -37,10 +37,10 @@ extern void func_002DD020(void *, void *, void *), func_002DD038(void *, void *,
 extern void *op1_md_draw(TrailHeader *, Draw *);
 
 static inline void build_strip(Strip *s) {
-    P6Vec start, delta, inner, outer, center, source, spare2;
+    EgoFloat4 start, delta, inner, outer, center, source, spare2;
     Matrix view;
     u32 channels[3][4];
-    P6Vec previous[5], next[5];
+    EgoFloat4 previous[5], next[5];
     u32 rowA[5], rowB[5];
     Strip *sv = s;
     u8 *p;
@@ -50,7 +50,7 @@ static inline void build_strip(Strip *s) {
     /* DEBT(REG): Hold the final colour destination in v1 across the VU conversions. */
     register u32 *c2p asm("$3");
     TrailHeader *header;
-    P6Vec *vertices;
+    EgoFloat4 *vertices;
     TrailPrim *primitive;
     TrailQuad *quad;
     float t, step = 1.0f;
@@ -62,8 +62,8 @@ static inline void build_strip(Strip *s) {
     p = s->backing;
     header = (TrailHeader *)p;
     p = (u8 *)(((u32)p + sizeof(TrailHeader) + 15) & ~15);
-    vertices = (P6Vec *)p;
-    p += 10 * sizeof(P6Vec);
+    vertices = (EgoFloat4 *)p;
+    p += 10 * sizeof(EgoFloat4);
     primitive = (TrailPrim *)p;
     quad = (TrailQuad *)(primitive + 1);
     /* DEBT(ORDER): Keep the strip pointer and quad cursor live before writing blend alpha. */
@@ -229,7 +229,7 @@ static inline void build_strip(Strip *s) {
 
 void DRAW_GRADED_STRIP(void *node, void *unused) {
     TrailEffect *e = node;
-    P6Vec colors[3], last, tip;
+    EgoFloat4 colors[3], last, tip;
     Matrix world;
     Strip strip;
     TrailQuery q;
@@ -244,7 +244,7 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     }
     q.ring = &e->trail->ring;
     QUERY_TRAIL(&q);
-    func_002DD0B0(&last, (P6Vec *)q.points[1] + q.count[1] - 1);
+    func_002DD0B0(&last, (EgoFloat4 *)q.points[1] + q.count[1] - 1);
     last.w = 1.0f;
     func_002DD0B0(&tip, e->tip->world[3]);
     func_002DCE38(world, D_01B00A00, trailWorldMatrix(e));

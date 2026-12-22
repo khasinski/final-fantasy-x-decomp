@@ -7,16 +7,16 @@
 #include "externs.h"
 extern void *D_01B0004C;
 extern T6_PrOps D_01B00050;
-extern P6Node D_01B008B8;
-extern P6Node D_01B008D8;
-extern struct P6GroupEffect D_01B02580;
+extern EgoNode D_01B008B8;
+extern EgoNode D_01B008D8;
+extern struct EgoGroupEffect D_01B02580;
 extern HeapMgr D_01B0CC90;
 extern HeapCfg *D_01B0CCBC;
 extern u8 D_01B4DB70[];
 extern u8 D_01C4DB70[];
 
 extern void func_01B02A60(void);
-extern void func_01B02F38(struct P6GroupEffect *);
+extern void func_01B02F38(struct EgoGroupEffect *);
 extern void func_01B03A40(void *);
 extern void func_01B0BBF8(EgoTaskTag **);
 

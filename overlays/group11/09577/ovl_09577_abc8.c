@@ -1,19 +1,19 @@
 #include "p6_ring.h"
 
-extern P6NodeVt D_01B05AC0;
+extern EgoClass D_01B05AC0; /* EgoVecStk */
 
 typedef struct {
-    P6SourceRing *obj;      /* 0x00 */
-    P6Node *parent;     /* 0x04 */
+    EgoSourceRing *obj;      /* 0x00 */
+    EgoNode *parent;     /* 0x04 */
     u8 *buf;            /* 0x08 */
     u16 cap;            /* 0x0C */
     u16 stride;         /* 0x0E */
-    P6Node *src;        /* 0x10 */
+    EgoNode *src;        /* 0x10 */
 } ArgABC8;
 
 void func_01B0ABC8(ArgABC8 *a)
 {
-    P6AttachNode(&a->obj->ring.node, a->parent, &D_01B05AC0);
+    EgoAttachNode(&a->obj->ring.node, a->parent, &D_01B05AC0);
     a->obj->ring.capacity = a->cap;
     a->obj->source = a->src;
     a->obj->ring.storage = a->buf;

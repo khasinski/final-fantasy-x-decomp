@@ -7,40 +7,40 @@
 extern void *D_01B004D8;
 extern int D_01B004DC;
 extern u8 D_01B00600[];
-extern P6RotNode30 D_01B00660;
-extern P6Obj150 D_01B00690;
-extern P6Node D_01B008B8;
-extern P6Node D_01B008D8;
-extern P6ChrGroup D_01B00900;
-extern P6Node30 D_01B00E40[8];
-extern P6PosNode50 D_01B00FC0[8];
-extern P6Obj150 D_01B01240[8];
-extern P6PartObj D_01B01CC0[8];
-extern P6MotionSlot D_01B024C0[8];
+extern EgoIVec D_01B00660;
+extern EgoStdMat D_01B00690;
+extern EgoNode D_01B008B8;
+extern EgoNode D_01B008D8;
+extern EgoTgts D_01B00900;
+extern EgoVec D_01B00E40[8];
+extern EgoPosNode50 D_01B00FC0[8];
+extern EgoStdMat D_01B01240[8];
+extern EgoNdPart D_01B01CC0[8];
+extern EgoMotionSlot D_01B024C0[8];
 extern struct HeapMgr D_01B0D820;
 extern void *D_01B0D84C;
 
-extern void func_01B033E0(P6ChrGroupArg *);
+extern void func_01B033E0(EgoTgtsInit *);
 extern void func_01B040D0(void *);
 extern void func_01B07730(void *);
 extern void func_01B07C00(void *);
-extern void func_01B09328(P6LinkArg *);
+extern void func_01B09328(EgoStdMatInit *);
 extern void func_01B0ABE0(void *);
-extern void func_01B0AC18(P6GroupMotion *);
-extern void func_01B0B488(P6PartArg *);
+extern void func_01B0AC18(EgoGroupMotion *);
+extern void func_01B0B488(EgoPartArg *);
 extern void func_01B0C4E0(void *);
 
-void func_01B02D08(P6GroupCallback *arg)
+void func_01B02D08(EgoGroupCallback *arg)
 {
     union {
         void *p[6];
-        P6ChrGroupArg grp;
+        EgoTgtsInit grp;
         ArgRotF rot;
-        P6LinkArg link;
-        P6PartArg part;
-        P6GroupMotion mot;
+        EgoStdMatInit link;
+        EgoPartArg part;
+        EgoGroupMotion mot;
     } msg;
-    P6GroupEffect *eff = arg->effect;
+    EgoGroupEffect *eff = arg->effect;
 
     eff->elapsed += 1.0f / 30.0f;
     eff->elapsed20 += 1.0f / 30.0f;
@@ -64,11 +64,11 @@ void func_01B02D08(P6GroupCallback *arg)
     case 11:
         if (eff->frame > 15) {
             int i = eff->index;
-            P6ChrGroup *grp = &D_01B00900;
-            P6PosNode50 *pos = &D_01B00FC0[i];
-            P6Obj150 *xf = &D_01B01240[i];
-            P6Node30 *scl = &D_01B00E40[i];
-            P6PartObj *ppp = &D_01B01CC0[i];
+            EgoTgts *grp = &D_01B00900;
+            EgoPosNode50 *pos = &D_01B00FC0[i];
+            EgoStdMat *xf = &D_01B01240[i];
+            EgoVec *scl = &D_01B00E40[i];
+            EgoNdPart *ppp = &D_01B01CC0[i];
 
             msg.p[0] = pos;
             msg.p[1] = &D_01B008B8;

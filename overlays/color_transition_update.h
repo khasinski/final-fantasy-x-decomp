@@ -11,13 +11,13 @@ extern void func_002DD038(EffectColor *, EffectColor *, EffectColor *);
 
 extern void CLEAR_COLOR(ColorTransition **);
 
-static inline void UpdateColorTransition(P6Iter *it)
+static inline void UpdateColorTransition(EgoIter *it)
 {
     ColorTransition *o;
     u32 col[4];
     ColorTransition *msg;
 
-    P6VisitChildren(it);
+    EgoVisitChildren(it);
 
     if (it->done & 1) {
         o = (ColorTransition *)it->cur;

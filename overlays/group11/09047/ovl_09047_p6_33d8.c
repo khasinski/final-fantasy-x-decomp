@@ -1,7 +1,7 @@
 /* Shared P6 -O2 helper: EgoTgts visit (hash 1313a3, 140B). */
 #include "p6_overlay.h"
 
-void func_01B033D8(P6Iter *it)
+void func_01B033D8(EgoIter *it)
 {
     EgoNode *root = it->cur;
     EgoNode *n;
@@ -14,7 +14,7 @@ void func_01B033D8(P6Iter *it)
     while (n != root) {
         it->cur = n;
         n = n->prev;
-        it->cur->vt->descriptor.methods[EGO_NODE_VISIT].visit(it);
+        it->cur->klass->methods[EGO_NODE_VISIT].visit(it);
     }
     it->cur = root;
     root->mark = it->mark;

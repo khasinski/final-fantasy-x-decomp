@@ -5,123 +5,123 @@
 #include "effect_character.h"
 
 typedef struct {
-    P5Chr character;
+    EgoChr character;
     u8 pad9C[4];
-} P6ChrSlot;
+} EgoChrSlot;
 
 typedef struct {
-    P6ChrSlot *slot;
-    P6Node *parent;
+    EgoChrSlot *slot;
+    EgoNode *parent;
     int id;
     u8 flags;
-} P6ChrSlotArg;
+} EgoChrSlotArg;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
-    P6ChrSlot slots[8];
+    EgoChrSlot slots[8];
     int count;
     u8 *ids;
     void *context;
     int sourceId;
     u8 flags;
-} P6ChrGroup;
+} EgoTgts;
 
 typedef struct {
-    P6ChrGroup *group;
-    P6Node *parent;
+    EgoTgts *group;
+    EgoNode *parent;
     int sourceId;
     void *context;
     u8 flags;
-} P6ChrGroupArg;
+} EgoTgtsInit;
 
 typedef struct {
-    P6Node30 scl[8];
-    P6Node30 pos[8];
-} P6GroupNodes;
+    EgoVec scl[8];
+    EgoVec pos[8];
+} EgoGroupNodes;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
-    P6ChrSlot slots[64];
+    EgoChrSlot slots[64];
     int count;
     u8 *ids;
     void *context;
     int sourceId;
     u8 flags;
-} P6ChrGroup64;
+} EgoTgts64;
 
 typedef struct {
-    P6ChrGroup64 *group;
-    P6Node *parent;
+    EgoTgts64 *group;
+    EgoNode *parent;
     int sourceId;
     void *context;
     u8 flags;
-} P6ChrGroupArg64;
+} EgoTgtsInit64;
 
 typedef struct {
-    P6Node30 scl[64];
-    P6Node30 pos[64];
-} P6GroupNodes64;
+    EgoVec scl[64];
+    EgoVec pos[64];
+} EgoGroupNodes64;
 
 /* DEBT(ORDER): Add the variable stride before the fixed node prefix so
  * EE GCC can fold the latter into a load or a call delay slot. */
 #define P6_GROUP_SLOT(group, index) \
-    ((P6ChrSlot *)((u8 *)(group) + (index) * sizeof(P6ChrSlot) + (int)&((P6ChrGroup *)0)->slots))
+    ((EgoChrSlot *)((u8 *)(group) + (index) * sizeof(EgoChrSlot) + offsetof(EgoTgts, slots)))
 
 typedef struct {
-    P6Node30 position;
+    EgoVec position;
     u8 pad30[4];
     float off_y;
     u8 pad38[0x0C];
     u8 mode;
     u8 pad45[0x0B];
-} P6PosNode50;
+} EgoPosNode50;
 
 /* Each tick advances both clocks and may start the next target. */
-typedef struct P6GroupEffect {
+typedef struct EgoGroupEffect {
     EgoTask task;
     u32 state;
     float elapsed;
     float elapsed20;
     int index;
     int frame;
-} P6GroupEffect;
+} EgoGroupEffect;
 
 typedef struct {
-    P6TaskObj *task;
-    P6GroupEffect *effect;
-} P6GroupCallback;
+    EgoTask *task;
+    EgoGroupEffect *effect;
+} EgoGroupCallback;
 
 typedef struct {
     u8 pad00[0x38];
-} P6MotionSlot;
+} EgoMotionSlot;
 
 typedef struct {
-    P6MotionSlot *obj;
-    P6Node *parent;
-    P6Obj150 *transform;
+    EgoMotionSlot *obj;
+    EgoNode *parent;
+    EgoStdMat *transform;
     void *data;
     void *resource;
     int mode;
-} P6GroupMotion;
+} EgoGroupMotion;
 
 /* The 64-target controller passes the data before the transform. */
 typedef struct {
-    P6MotionSlot *obj;
-    P6Node *parent;
+    EgoMotionSlot *obj;
+    EgoNode *parent;
     void *data;
-    P6Obj150 *transform;
+    EgoStdMat *transform;
     void *resource;
     int mode;
-} P6GroupMotion64;
+} EgoGroupMotion64;
 
 typedef struct {
     void *obj;
     int mode;
     float step;
     float value;
-} P6GroupFade;
+} EgoGroupFade;
 
 typedef struct {
     u8 pad00[0x30];
@@ -133,6 +133,6 @@ typedef struct {
     float f64;              /* 0x64 */
     float f68;              /* 0x68 */
     float f6C;              /* 0x6C */
-} P6FadeObj;
+} EgoFadeObj;
 
 #endif

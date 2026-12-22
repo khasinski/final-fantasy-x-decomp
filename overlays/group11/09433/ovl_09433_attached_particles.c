@@ -10,10 +10,10 @@
 
 #include "ovl_resident.h"
 typedef struct {
-    P6RingNode ring;
+    EgoRing ring;
     u8 pad38[8];
     float v40[4];
-    P5Chr *attached;
+    EgoChr *attached;
     ShapeAnimation *anims[2];
     s32 live;
     u32 cooldown, finished;
@@ -24,12 +24,12 @@ extern float D_01B00810[16];
 extern float D_01B00850[16];
 extern float eff_sin_t[4096];
 
-extern void func_01B041C8(P6Reservation *arg);
-extern void func_01B04B40(P6Node **arg);
+extern void func_01B041C8(EgoReservation *arg);
+extern void func_01B04B40(EgoNode **arg);
 
 /* 05AB8 forwards this record to 07D88, which requests the joint origin from character->chr. */
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     int joint;
     P5Vec *out;
 } JointPosition;
@@ -110,13 +110,13 @@ static inline int to_screen(float out[4][4], float m[4][4])
     return 0;
 }
 
-void func_01B04380(P6Iter *arg)
+void func_01B04380(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    P6Reservation spawn;
+    EgoReservation spawn;
     SpriteDraw spr;
-    P6Iter child;
+    EgoIter child;
     P5Vec origin;
     float offset[4];
     u32 angles[4];
@@ -124,11 +124,11 @@ void func_01B04380(P6Iter *arg)
         JointPosition query;
         float sc[4];
     } work;
-    P6Node *kill_arg;
+    EgoNode *kill_arg;
     s32 k;
     s32 i;
 
-    P6VisitChildren(arg);
+    EgoVisitChildren(arg);
 
     if (!(arg->done & 1)) {
         return;
@@ -137,10 +137,10 @@ void func_01B04380(P6Iter *arg)
     {
         State_09433 *st = (State_09433 *)arg->cur;
         {
-            P5Chr *attached = st->attached;
+            EgoChr *attached = st->attached;
             child.mark = arg->mark;
-            child.cur = (P6Node *)attached;
-            ((P6NodeVt *)attached->p00)->fn[7](&child);
+            child.cur = (EgoNode *)attached;
+            attached->klass->methods[EGO_NODE_VISIT].visit(&child);
         }
 
         if (!st->finished) {

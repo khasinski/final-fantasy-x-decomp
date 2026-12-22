@@ -9,34 +9,34 @@ extern float eff_sin_t[4096];
 
 extern int func_001ACEA0(void);
 extern float func_001ACED8(void);
-extern void SPAWN_BATCH(P6Reservation *arg);
-extern void RELEASE_PARTICLES(DirectionalSpriteEmitter **arg);
+extern void SPAWN_BATCH(EgoReservation *arg);
+extern void RELEASE_PARTICLES(EgoAncBldDirectional **arg);
 extern void func_002DCE08(void *dst, void *m, void *v);
 extern void func_002DCE38(void *dst, void *a, void *b);
 extern void func_002DD0B0(void *dst, void *src);
 
-void UPDATE_PARTICLES(P6Iter *arg)
+void UPDATE_PARTICLES(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    P6Reservation spawn;
+    EgoReservation spawn;
     SpriteDraw spr;
     u8 **spawned;
     u16 *counts;
     float sc[4];
     u8 padE0[32];
-    DirectionalSpriteEmitter *kill_arg;
-    DirectionalSpriteEmitter *st;
+    EgoAncBldDirectional *kill_arg;
+    EgoAncBldDirectional *st;
     s32 k;
     s32 i;
 
-    P6VisitChildren(arg);
+    EgoVisitChildren(arg);
 
     if (!(arg->done & 1)) {
         return;
     }
 
-    st = (DirectionalSpriteEmitter *)arg->cur;
+    st = (EgoAncBldDirectional *)arg->cur;
     if (st->age < 0.5f) {
         spawn.count = (func_001ACEA0() & 31) + 16;
         spawn.ring = &st->ring;

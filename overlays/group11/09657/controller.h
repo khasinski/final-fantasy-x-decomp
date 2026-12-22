@@ -22,7 +22,7 @@ typedef struct {
 typedef struct {
     u8 pad00[0x18];
     u32 state;
-    P5Chr *actor;
+    EgoChr *actor;
     u8 pad20[0x0C];
     int stateFrames;
 } ActorController;
@@ -33,11 +33,11 @@ typedef struct {
 } ActorTask;
 
 extern ActorController D_01B09BE8;
-void func_01B0A6C0(ActorController *, P5Chr *);
+void func_01B0A6C0(ActorController *, EgoChr *);
 extern SceneController D_01B09C68;
 extern TargetGroup D_01B05450;
 extern ModelLight D_01B06D50;
-extern P5Chr D_01B070B0;
+extern EgoChr D_01B070B0;
 void func_01B0AA28(ControllerTask *);
 
 #endif

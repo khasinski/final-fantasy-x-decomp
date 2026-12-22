@@ -5,10 +5,10 @@
 #include "color_and_scalar_fade.h"
 #include "transform_node_init.h"
 
-typedef P6Node30 BlurPositionNode;
+typedef EgoVec BlurPositionNode;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     ColorAndScalarChannels fade;
     BlurPositionNode *position;

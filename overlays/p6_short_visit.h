@@ -3,35 +3,35 @@
 
 #include "p6_node.h"
 
-/* Compact slot 7 packet. Unlike P6Iter, this occupies only eight bytes on EE. */
-typedef struct {
-    P6Node *cur;
+/* Compact node visit packet. Unlike EgoIter, this occupies only eight bytes on EE. */
+typedef struct EgoShortVisit {
+    EgoNode *cur;
     u8 done;
     u8 mark;
-} P6ShortVisit;
+} EgoShortVisit;
 
-typedef void (*P6ShortCallback)(P6ShortVisit *);
+typedef void (*EgoShortCallback)(EgoShortVisit *);
 
-static inline void P6VisitShortNode(P6Node *node, P6ShortVisit *visit)
+static inline void EgoVisitShortNode(EgoNode *node, EgoShortVisit *visit)
 {
-    P6ShortCallback callback = node->vt->fn[7];
+    EgoShortCallback callback = node->klass->methods[EGO_NODE_VISIT].visitShort;
     callback(visit);
 }
 
-/* Slot 7 traverses the children from last to first. Save the previous
+/* The visit method traverses the children from last to first. Save the previous
  * sibling before invoking a callback that may detach the current node. */
-static inline void P6VisitShortChildren(P6ShortVisit *m)
+static inline void EgoVisitShortChildren(EgoShortVisit *m)
 {
-    P6Node *root = m->cur;
+    EgoNode *root = m->cur;
 
     if (root->mark == m->mark) {
         m->done = 0;
     } else {
-        P6Node *cur = root->last;
+        EgoNode *cur = root->last;
         while (cur != root) {
             m->cur = cur;
             cur = cur->prev;
-            P6VisitShortNode(m->cur, m);
+            EgoVisitShortNode(m->cur, m);
         }
         m->cur = root;
         root->mark = m->mark;

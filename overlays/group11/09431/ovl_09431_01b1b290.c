@@ -43,7 +43,7 @@ void func_01B1B290(PositionTrailTask *task)
         u8 pad00[0x80];
         Vector basis[4], matrix[4], current, previous, difference, next, color, colorStep;
         Draw_09431 draw;
-        P6Iter visit;
+        EgoIter visit;
     } work;
     PositionTrail *trail = task->trail;
     Vector *history;
@@ -51,11 +51,11 @@ void func_01B1B290(PositionTrailTask *task)
     float scale, spacing, remaining, distance, length;
     u8 *image;
     int firstSample;
-    P6VisitCallback update;
+    EgoVisitCallback update;
 
     work.visit.cur = &trail->source->node;
     work.visit.mark = D_01B00B04;
-    update = work.visit.cur->vt->fn[7];
+    update = work.visit.cur->klass->methods[EGO_NODE_VISIT].visit;
     update(&work.visit);
     switch (trail->state) {
     case 0:

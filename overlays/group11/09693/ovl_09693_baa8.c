@@ -12,12 +12,12 @@ extern void func_01B127C8(void *);
 extern void func_01B0D430(void *);
 extern void func_01B0D730(void *);
 
-void func_01B0BAA8(SideEffect *effect, P6PairActor *lead, P6PairActor *actor, s32 side, P6Node30 *anchor, P6Obj150 *parent) {
-    P6Messages6 args;
+void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, s32 side, EgoVec *anchor, EgoStdMat *parent) {
+    EgoMessages6 args;
     u8 *origin = effect->origin;
-    P6Obj150 *transform = &effect->transform;
-    P6RotNode30 *rotation = &effect->rotation;
-    P6Node30 *scale = &effect->scale;
+    EgoStdMat *transform = &effect->transform;
+    EgoIVec *rotation = &effect->rotation;
+    EgoVec *scale = &effect->scale;
     u8 *ring;
 
     args[0] = effect;

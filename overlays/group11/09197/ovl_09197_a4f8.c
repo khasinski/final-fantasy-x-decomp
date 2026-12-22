@@ -1,13 +1,13 @@
 #include "p6_reserve.inc"
 
-extern P6NodeVt D_01B08C10;
+extern EgoClass D_01B08C10; /* EgoRing */
 
-void func_01B0A4F8(P6RingInit *a)
+void func_01B0A4F8(EgoRingInit *a)
 {
-    P6AttachRing(a, &D_01B08C10);
+    EgoAttachRing(a, &D_01B08C10);
 }
 
-void func_01B0A588(P6Reservation *a)
+void func_01B0A588(EgoReservation *a)
 {
     ReserveRing(a);
 }

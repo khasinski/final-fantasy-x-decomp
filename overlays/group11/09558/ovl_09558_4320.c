@@ -3,10 +3,10 @@
 
 
 
-void func_01B04320(AttachedEffect *s0, P6Obj150 *s5) {
-    P6Obj150 *s4 = &s0->transform;
-    P6Node30 *s2 = &s0->origin;
-    P6Node30 *s3 = &s0->scale;
+void func_01B04320(AttachedEffect *s0, EgoStdMat *s5) {
+    EgoStdMat *s4 = &s0->transform;
+    EgoVec *s2 = &s0->origin;
+    EgoVec *s3 = &s0->scale;
     EffectArgs args;
 
     args[0] = s0;

@@ -46,7 +46,7 @@ extern s32 D_01B00904;
 extern BlurPositionNode D_01B00A20;
 extern u8 D_01B00A50[];
 extern ComponentTransformNode D_01B00AB0;
-extern P6Node D_01B00CF0;
+extern EgoNode D_01B00CF0;
 extern u8 D_01B00D10[];
 extern u8 D_01B00D30[];
 extern ParticleTracker D_01B052C0;
@@ -306,7 +306,7 @@ next_chr:
             m70.p.p8 = p7f90;
             func_01B16D98(&m->p);
         }
-        m->translation.parent = (P6Node *)d10;
+        m->translation.parent = (EgoNode *)d10;
         m70.translation.source = p7f90;
         m70.translation.object = p7220;
         func_01B15A48(&m->translation);
@@ -314,7 +314,7 @@ next_chr:
             float x = p7420->coord[0];
             float y = p7420->coord[1];
             float z = p7420->coord[2];
-            m->translation.parent = (P6Node *)d10;
+            m->translation.parent = (EgoNode *)d10;
             p7220->translation[0] = x;
             p7220->translation[1] = y;
             p7220->translation[2] = z;

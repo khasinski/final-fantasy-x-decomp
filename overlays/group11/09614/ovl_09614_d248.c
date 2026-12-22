@@ -87,7 +87,7 @@ extern int func_002D0570(s32);
 extern void func_01B0F038(EffectInitMessage_09614 *);
 extern void func_01B0F0A0(void *);
 extern void func_01B0F188(void *);
-extern void func_01B0F720(DirectionalSpriteEmitterInit *);
+extern void func_01B0F720(EgoAncBldDirectionalInit *);
 extern void func_01B111B8(void *);
 extern void func_01B111D8(void *);
 extern void func_01B11260(void *);
@@ -131,7 +131,7 @@ extern u8 D_01B00CC0[];
 extern u8 D_01B00CD0[];
 extern SceneRotationNode D_01B00D00[];
 extern u8 D_01B00D30[];
-extern P6Node D_01B00F70;
+extern EgoNode D_01B00F70;
 extern Obj42B0 D_01B042B0;
 extern u8 D_01B044F0[];
 extern SceneCharacterTransform D_01B04810;
@@ -151,7 +151,7 @@ extern ComponentTransformNode D_01B05210[];
 /* DEBT(ORDER): Keep a separate relocation for node 3 in the first state 12 transform. */
 extern ComponentTransformNode D_01B05600[];
 extern AnimationNode D_01B061D0[9];
-extern DirectionalSpriteEmitter D_01B06AD0;
+extern EgoAncBldDirectional D_01B06AD0;
 extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B6F8. */
 extern u8 D_01B1D5C0[];
 extern AnimationPrograms *D_01B1D5EC;
@@ -231,7 +231,7 @@ typedef union {
     } b1;
     Msg_f1 f1;
     ColorTransitionMessage color;
-    DirectionalSpriteEmitterInit emitter;
+    EgoAncBldDirectionalInit emitter;
 } MsgU;
 
 /* The shared message area: records start at its head or 0x10 bytes in. */
@@ -350,7 +350,7 @@ retry:
         {
             ModelLightInit *message = &m60.h.lightInit;
             (&m60.h.lightInit)->object = &D_01B04970;
-            message->parent = (struct P6Node *)D_01B00FB0;
+            message->parent = (struct EgoNode *)D_01B00FB0;
             func_01B15D58(message);
         }
         s->state = 10;
@@ -510,7 +510,7 @@ retry:
             AnimationNode *slot;
             int animationIndex;
 
-            P6Node *parent;
+            EgoNode *parent;
 
             parent = &D_01B00F70;
             command = &m60.h;
@@ -770,11 +770,11 @@ retry:
                 command->w1.p0 = trail;
                 func_01B1B128(command);
                 {
-                    P6Node30 *scale;
+                    EgoVec *scale;
                     void *position;
 
                     position = &D_01B04C80[0].node;
-                    scale = (P6Node30 *)p5360->scale;
+                    scale = (EgoVec *)p5360->scale;
                     /* DEBT(FAKE): Split the rotation address after preparing the scale and width. */
                     __asm__("lui %0, %%hi(D_01B05120)" : "=r"(r_4) : "r"(scale), "f"(0.126f));
                     /* DEBT(ORDER): Delay the flag address in a1 until the rotation store. */
@@ -832,7 +832,7 @@ retry:
                 r_2 = (u32)&D_01B00F70;
                 r_5 = (u32)&D_01B04C80[0];
                 r_6 = 2;
-                command->a9.parent = (P6Node *)r_2;
+                command->a9.parent = (EgoNode *)r_2;
                 command->a9.source = source;
                 (&m60.h.a9)->target = (SceneTranslation *)r_5;
                 (&m60.h.a9)->resource = resource;
@@ -1006,9 +1006,9 @@ retry:
             SceneTranslation *base = &D_01B04C80[0];
             /* DEBT(FAKE): Alias the matrix table so GCC builds its address here instead of reloading p5600. */
             extern ComponentTransformNode rows[] asm("D_01B05210");
-            P6Node *root = (P6Node *)D_01B00FB0;
+            EgoNode *root = (EgoNode *)D_01B00FB0;
             ComponentTransformNode *matrix = &rows[3];
-            DirectionalSpriteEmitterInit *emitter = &m60.h.emitter;
+            EgoAncBldDirectionalInit *emitter = &m60.h.emitter;
             /* DEBT(ORDER): Form the stack address before completing the matrix and parent addresses. */
             asm("" : "=m"(m60.h.emitter.parent) : "r"(emitter));
             /* DEBT(ORDER): Reserve v1 and a1 for the origin and velocity calculations. */
@@ -1023,7 +1023,7 @@ retry:
              * The origin store keeps it between the object and velocity stores. */
             asm("" : "=m"(m60.h.emitter.origin) : "r"(&D_01B06AD0));
             m60.h.emitter.object = &D_01B06AD0;
-            ((volatile DirectionalSpriteEmitterInit *)&m60.h.emitter)->origin = (float *)r_3;
+            ((volatile EgoAncBldDirectionalInit *)&m60.h.emitter)->origin = (float *)r_3;
             m60.h.emitter.velocity = (float *)r_5;
             func_01B0F720(&m60.h.emitter);
             D_01B06AD0.anims[0] = op_oef2_a_get(D_01B00960, 9, 0);

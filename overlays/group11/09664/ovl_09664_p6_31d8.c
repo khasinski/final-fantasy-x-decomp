@@ -6,14 +6,14 @@
 typedef struct {
     u8 pad00[0x18];
     int state;              /* 0x18 */
-} P6EffInit;
+} EgoEffInit;
 
-extern P6Node D_01B009F0;
+extern EgoNode D_01B009F0;
 extern void func_01B02D50(void *);
 extern void func_01B0C7F0(void *);
 extern void func_01B0CBF8(void *);
 
-void func_01B031D8(P6EffInit *eff)
+void func_01B031D8(EgoEffInit *eff)
 {
     void *msg[3];
 

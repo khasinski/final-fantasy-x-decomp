@@ -3,22 +3,22 @@
 #include "p6_attach.h"
 #include "group_position.h"
 
-extern P6NodeVt g_vtbl_d238;
+extern EgoClass g_vtbl_d238; /* EgoGrpPos */
 
-void ovl_09653_01b0d238(P6Iter *visit)
+void ovl_09653_01b0d238(EgoIter *visit)
 {
     UpdateParticleTracker(visit);
 }
 
 typedef struct {
-    P6Node *parent;
-    P6Node *child;
+    EgoNode *parent;
+    EgoNode *child;
 } AppendChild;
 
 void ovl_09653_01b0d320(AppendChild *message)
 {
-    P6Node *parent = message->parent;
-    P6Node *child = message->child;
+    EgoNode *parent = message->parent;
+    EgoNode *child = message->child;
     child->next = parent;
     parent->count++;
     child->prev = parent->last;
@@ -29,8 +29,8 @@ void ovl_09653_01b0d320(AppendChild *message)
 
 void ovl_09653_01b0d358(ParticleTracker **tracker)
 {
-    P6Node *n = &(*tracker)->node;
-    P6Node *p = n->parent;
+    EgoNode *n = &(*tracker)->node;
+    EgoNode *p = n->parent;
     if (p != 0) {
         p->count--;
         if (n->next == p) {
@@ -51,9 +51,9 @@ void ovl_09653_01b0d358(ParticleTracker **tracker)
 
 void ovl_09653_01b0d3c0(GroupPositionInit *init)
 {
-    P6LinkChild(&init->object->node, init->parent);
+    EgoLinkChild(&init->object->node, init->parent);
     init->object->group = init->group;
-    init->object->node.vt = &g_vtbl_d238;
+    init->object->node.klass = &g_vtbl_d238;
 }
 
 void ovl_09653_01b0d430(void)

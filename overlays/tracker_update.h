@@ -6,9 +6,9 @@
 
 extern void SAMPLE_PARTICLE_POSITION(ParticlePositionQuery *);
 
-static inline void UpdateParticleTracker(P6Iter *visit)
+static inline void UpdateParticleTracker(EgoIter *visit)
 {
-    P6VisitChildren(visit);
+    EgoVisitChildren(visit);
 
     if (visit->done & 1) {
         ParticleTracker *tracker = (ParticleTracker *)visit->cur;

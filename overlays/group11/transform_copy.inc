@@ -1,8 +1,8 @@
-    P6Obj150 *target = args->target;
-    P6Node *n = &target->node;
-    P6Node *p = args->parent;
+    EgoStdMat *target = args->target;
+    EgoNode *n = &target->node;
+    EgoNode *p = args->parent;
 
-    n->vt = &D_01B023A0;
+    n->klass = &D_01B023A0;
     n->mark = 0xFF;
     n->last = n;
     n->first = n;

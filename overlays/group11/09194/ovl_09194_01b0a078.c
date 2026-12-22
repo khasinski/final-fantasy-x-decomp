@@ -2,7 +2,7 @@
 
 typedef struct {
     TrailEffect *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *root;
     TrailAttachment *trail;
     void *tip;
@@ -11,14 +11,14 @@ typedef struct {
     u32 projected;
 } ArgA078;
 
-extern P6NodeVt g_vtbl_a078;
+extern EgoClass g_vtbl_a078; /* EgoLzr */
 extern void fn_01b09900(void *arg0, void *arg1);
 extern void fn_01b09360(void *arg0, void *arg1);
 
 void ovl_09194_01b0a078(ArgA078 *a0) {
     TrailEffect *n = a0->obj;
-    P6Node *p = a0->parent;
-    P6Node *node = &n->node;
+    EgoNode *p = a0->parent;
+    EgoNode *node = &n->node;
 
     node->mark = 0xFF;
     node->last = node;
@@ -75,5 +75,5 @@ void ovl_09194_01b0a078(ArgA078 *a0) {
         n->center = 0x28;
         n->edge = 0x32;
     }
-    a0->obj->node.vt = &g_vtbl_a078;
+    a0->obj->node.klass = &g_vtbl_a078;
 }

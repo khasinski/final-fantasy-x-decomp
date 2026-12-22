@@ -8,7 +8,7 @@ typedef struct {
     s32 cnt20;
     s32 idx24;
     float f28;
-    P5Chr *chr2C;
+    EgoChr *chr2C;
     u8 f30[0x150];
     u8 f180[0x20];
     float f1A0;
@@ -44,7 +44,7 @@ extern void func_01B02EE0(void);
 extern void func_01B05B50(void *);
 extern int func_001D3A70(s32);
 
-void func_01B03168(Ovl09617Work *a0, P5Chr *a1) {
+void func_01B03168(Ovl09617Work *a0, EgoChr *a1) {
     u8 pad00[0x10];
     Args10 a10;
     Args20_09617_3168 a20;

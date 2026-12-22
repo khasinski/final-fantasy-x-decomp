@@ -13,26 +13,26 @@ typedef struct {
     float positions[20];
 } DrawFrame_09558;
 
-void func_01B05FA0(P6Iter *visit) {
+void func_01B05FA0(EgoIter *visit) {
     DrawFrame_09558 frame;
     NodeDrawRequest pkt;
-    P6Iter transformVisit;
-    P6Iter lightVisit;
+    EgoIter transformVisit;
+    EgoIter lightVisit;
     CharacterDraw *detach[1];
     CharacterDraw *restore[1];
     CharacterDraw *draw;
-    P6VisitChildren(visit);
+    EgoVisitChildren(visit);
     if (visit->done & 1) {
         draw = (CharacterDraw *)visit->cur;
         if (draw->delay-- <= 0) {
             if (((u8 *)&draw->color)[3] != 0) {
                 transformVisit.cur = &draw->transform->node;
                 transformVisit.mark = visit->mark;
-                P6VisitNode(&transformVisit);
+                EgoVisitNode(&transformVisit);
 
                 lightVisit.cur = &draw->light->node;
                 lightVisit.mark = visit->mark;
-                P6VisitNode(&lightVisit);
+                EgoVisitNode(&lightVisit);
 
                 func_0010D4A0(draw->source->character, -1);
                 {

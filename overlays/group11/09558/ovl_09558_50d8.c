@@ -89,9 +89,9 @@ loop:
         {
             void **p = a10.p;
             CharacterNode *character = &fp->character;
-            P6Node30 *origin = &fp->origin;
-            P6Node30 *scale = &fp->scale;
-            P6Node30 *rotation = &fp->rotation;
+            EgoVec *origin = &fp->origin;
+            EgoVec *scale = &fp->scale;
+            EgoVec *rotation = &fp->rotation;
             u8 *context = fp->context;
             u8 *parent = D_01B00B98;
             u8 *root;

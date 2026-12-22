@@ -4,22 +4,22 @@
 #include "p6_node.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u16 capacity;
     u16 stride;
     u8 *storage;
-} P6BufferNode;
+} EgoTbl;
 
 typedef struct {
-    P6BufferNode *obj;
-    P6Node *parent;
+    EgoTbl *obj;
+    EgoNode *parent;
     u8 *storage;
     u16 capacity;
     u16 stride;
-} P6BufferInit;
+} EgoTblInit;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u16 capacity;
     u16 stride;
     u8 *storage;
@@ -28,17 +28,25 @@ typedef struct {
     u16 writeIndex;
     u16 usedCount;
     u16 readIndex;
-} P6RingNode;
+} EgoRing;
 
 typedef struct {
-    P6RingNode *obj;
-    P6Node *parent;
+    EgoRing *obj;
+    EgoNode *parent;
     u8 *storage;
     u16 capacity;
     u16 stride;
-} P6RingInit;
+} EgoRingInit;
 
-static inline void P6LinkChild(P6Node *n, P6Node *p)
+#if defined(__R5900__)
+typedef char EgoRingLayout[
+    sizeof(EgoTbl) == 0x24 &&
+    offsetof(EgoRing, segments) == sizeof(EgoTbl) &&
+    offsetof(EgoRing, readIndex) == 0x34 &&
+    sizeof(EgoRing) == 0x38 ? 1 : -1];
+#endif
+
+static inline void EgoLinkChild(EgoNode *n, EgoNode *p)
 {
     n->mark = 0xFF;
     n->last = n;
@@ -58,23 +66,23 @@ static inline void P6LinkChild(P6Node *n, P6Node *p)
     }
 }
 
-static inline void P6AttachNode(P6Node *n, P6Node *p, P6NodeVt *vt)
+static inline void EgoAttachNode(EgoNode *n, EgoNode *p, EgoClass *klass)
 {
-    n->vt = vt;
-    P6LinkChild(n, p);
+    n->klass = klass;
+    EgoLinkChild(n, p);
 }
 
-static inline void P6AttachBuffer(P6BufferInit *a, P6NodeVt *vt)
+static inline void EgoAttachBuffer(EgoTblInit *a, EgoClass *klass)
 {
-    P6AttachNode(&a->obj->node, a->parent, vt);
+    EgoAttachNode(&a->obj->node, a->parent, klass);
     a->obj->capacity = a->capacity;
     a->obj->storage = a->storage;
     a->obj->stride = a->stride;
 }
 
-static inline void P6AttachRing(P6RingInit *a, P6NodeVt *vt)
+static inline void EgoAttachRing(EgoRingInit *a, EgoClass *klass)
 {
-    P6AttachNode(&a->obj->node, a->parent, vt);
+    EgoAttachNode(&a->obj->node, a->parent, klass);
     a->obj->capacity = a->capacity;
     a->obj->storage = a->storage;
     a->obj->stride = a->stride;

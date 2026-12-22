@@ -6,20 +6,20 @@ typedef struct {
   u32 state;
   int frame, timer;
   u8 pad24[12];
-  P6PairActor lead, actors[2];
-  P6Node30 origins[2];
-  P6Node30 leadPosition, leadScale;
-  P6Node30 positions[2], scales[2];
-  P6RotNode30 leadRotation, rotations[2];
-  P6Obj150 root, transforms[2];
+  EgoPairActor lead, actors[2];
+  EgoVec origins[2];
+  EgoVec leadPosition, leadScale;
+  EgoVec positions[2], scales[2];
+  EgoIVec leadRotation, rotations[2];
+  EgoStdMat root, transforms[2];
   struct {
     u8 pad00[0x20];
     float rgba[4], secondary[4];
     u8 pad40[0x20];
   } color;
-  P6Pair9693 sequences[2];
+  EgoPair9693 sequences[2];
   SideEffect effects[2];
-  P6FadeModel fade;
+  EgoFadeModel fade;
   u8 pad9E20[0x54];
   u8 attachment[0x10];
 } OvlObjC098;
@@ -40,7 +40,7 @@ extern u8 D_01B005A8;
 extern u8 D_01B006C0[];
 extern u8 D_01B181D0[];
 extern u8 *MsGetBattleList(s32, s32 *);
-extern int func_01B0B430(P6Pair9693 *, P6PairActor *, s32, P6Node30 *, P6Obj150 *);
+extern int func_01B0B430(EgoPair9693 *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
 extern void func_01B0CB98(void *);
 extern void func_01B0CDF0(void *);
 extern void func_01B0E6D0(void *);
@@ -131,7 +131,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
       s32 i;
       void **mp;
       void **mp2;
-      P6Node30 *leadScale;
+      EgoVec *leadScale;
       {
         s32 r_10ad = func_001B4E18(D_01B0059C);
         /* DEBT(REG): Reserve a1 during actor selection. */
@@ -476,11 +476,11 @@ void func_01B0C098(OvlCtxC098 *ctx)
           func_01B11D68(a0p);
         }
         {
-          P6Pair9693 *sequence = st.slots[FIRST_SEQUENCE];
-          P6PairActor *actor = &obj->actors[0];
+          EgoPair9693 *sequence = st.slots[FIRST_SEQUENCE];
+          EgoPairActor *actor = &obj->actors[0];
           s32 side;
-          P6Node30 *origin;
-          P6Obj150 *transform;
+          EgoVec *origin;
+          EgoStdMat *transform;
           float fm12;
           /* DEBT(ORDER): Keep the first sequence and actor live while setting the second origin. */
           asm volatile("" : "+r"(sequence), "+r"(actor));

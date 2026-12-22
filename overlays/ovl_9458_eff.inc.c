@@ -36,7 +36,7 @@ typedef struct {
     u8 b2E4[0x40];      /* 0x2E4 = 740 */
 } Ovl9458Eff;
 
-void OVL_9458_FUNC(Ovl9458Eff *eff, P5Chr *tgt, float scale)
+void OVL_9458_FUNC(Ovl9458Eff *eff, EgoChr *tgt, float scale)
 {
     ComponentCommandBuffer message;
     ComponentTransformInit *command;

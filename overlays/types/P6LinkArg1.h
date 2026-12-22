@@ -3,8 +3,8 @@
 
 /* Uses the fixed-width types from common.h; included where the type was defined. */
 
-typedef struct P6LinkArg1 {
-    P6Link *link;
-} P6LinkArg1;
+typedef struct EgoListItmArg {
+    EgoListItm *link;
+} EgoListItmArg;
 
 #endif

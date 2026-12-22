@@ -56,11 +56,11 @@ typedef struct Sub1040_09306_1f48 {
 
 extern u8 D_01B005B8;
 extern u8 D_01B00760[];
-extern P5Chr D_01B009F0;
-extern P5Chr D_01B009F0_b;
-extern P5Chr D_01B009F0_c;
-extern P5Chr D_01B009F0_d;
-extern P5Chr D_01B009F0_e;
+extern EgoChr D_01B009F0;
+extern EgoChr D_01B009F0_b;
+extern EgoChr D_01B009F0_c;
+extern EgoChr D_01B009F0_d;
+extern EgoChr D_01B009F0_e;
 extern void *D_01B00F68;
 extern u8 D_01B00FB0[];
 extern Sub0FF0 D_01B00FF0;
@@ -231,13 +231,13 @@ void func_01B01F48(Arg1F48 *a0)
             }
 
             {
-                P5Chr *p = &D_01B009F0_d;
+                EgoChr *p = &D_01B009F0_d;
                 /* DEBT(ORDER): Keep p live at this point to preserve instruction scheduling. */
                 __asm__("" : "+r"(p));
                 func_001CE050(p->id, 0x51);
             }
             {
-                P5Chr *p = &D_01B009F0_e;
+                EgoChr *p = &D_01B009F0_e;
                 /* DEBT(ORDER): Keep p live at this point to preserve instruction scheduling. */
                 __asm__("" : "+r"(p));
                 MsEffectSetSpeed(p->id, 0x200);
@@ -250,7 +250,7 @@ void func_01B01F48(Arg1F48 *a0)
 
     case_12:
         if (fp->timer >= 90) {
-            P5Chr *p = &D_01B009F0;
+            EgoChr *p = &D_01B009F0;
             /* DEBT(ORDER): Keep p live at this point to preserve instruction scheduling. */
             __asm__("" : "+r"(p));
             MsEffectSetSpeed(p->id, 0x300);

@@ -30,7 +30,7 @@ static __inline__ OpMdDrawReq *nodeRequest(NodeDrawRequest *pkt)
 }
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x38];
     s32 animation;
     struct Chr *character;
@@ -42,13 +42,13 @@ typedef struct {
 } CharacterMessage;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     float matrix[4][4];
     s32 pair[2];
     CharacterNode *source;
-    P6Obj150 *transform;
-    P6Node30 *light;
+    EgoStdMat *transform;
+    EgoVec *light;
     void *resource;
     MdcHdr *model;
     u32 color;
@@ -68,10 +68,10 @@ enum { RESTORE_CHARACTER = 0x10 };
 
 typedef struct {
     CharacterDraw *draw;
-    P6Node *parent;
+    EgoNode *parent;
     CharacterNode *source;
-    P6Obj150 *transform;
-    P6Node30 *light;
+    EgoStdMat *transform;
+    EgoVec *light;
     void *resource;
 } CharacterInit;
 
@@ -92,7 +92,7 @@ typedef struct {
     CharacterNode *source;
     u8 pad28[8];
     CharacterDraw draw;
-    P6Node30 light;
+    EgoVec light;
     float f110, f114, f118;
 } CharacterEffect;
 
@@ -109,16 +109,16 @@ typedef struct {
 } MeshData;
 
 typedef struct {
-    P6Node node;
-    P6Obj150 *transform;
+    EgoNode node;
+    EgoStdMat *transform;
     MeshData *mesh;
     u32 color;
 } MeshDraw;
 
 typedef struct {
     MeshDraw *draw;
-    P6Node *parent;
-    P6Obj150 *transform;
+    EgoNode *parent;
+    EgoStdMat *transform;
     MeshData *mesh;
 } MeshInit;
 
@@ -126,9 +126,9 @@ typedef struct {
     u8 pad00[0x18];
     u32 state;
     s32 timer;
-    P6Obj150 transform;
-    P6Node30 position;
-    P6Node30 scale;
+    EgoStdMat transform;
+    EgoVec position;
+    EgoVec scale;
     MeshDraw draw;
 } MeshEffect;
 
@@ -138,7 +138,7 @@ typedef struct {
 } MeshTask;
 
 void func_01B04870(MeshTask *);
-void func_01B04998(MeshEffect *, P6Obj150 *, P6Node30 *);
+void func_01B04998(MeshEffect *, EgoStdMat *, EgoVec *);
 void func_01B05998(MeshInit *);
 void func_01B06FE0(CharacterMessage *);
 void func_01B03E98(CharacterTask *);

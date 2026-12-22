@@ -24,14 +24,14 @@ typedef struct {
     u8 pad4;
     u8 cnt;
     u8 pad6[2];
-} P6Msg8;
+} EgoMsg8;
 
 int ovl_09539_p6_3278(void) {
     if (g_ovl_state < 4) {
         return 0;
     }
     {
-        P6Msg8 m0;
+        EgoMsg8 m0;
         void *m1[4];
         g_sys_table_ptr = &g_ovl_table;
         g_ovl_arg0 = g_ovl_arg1;

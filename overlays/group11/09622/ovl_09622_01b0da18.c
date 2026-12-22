@@ -20,7 +20,7 @@ typedef struct {
     ParticleNode *particle;
 } InitArgsDA18;
 
-extern u8 g_vtable_da18[];
+extern EgoClass g_vtable_da18; /* EgoThLine */
 
 void ovl_09622_da18(InitArgsDA18 *args)
 {
@@ -53,7 +53,7 @@ void ovl_09622_da18(InitArgsDA18 *args)
     {
         ParticleTracker *n2 = (ParticleTracker *)a->node;
         ParticleNode *particle = a->particle;
-        n2->node.vt = (P6NodeVt *)g_vtable_da18;
+        n2->node.klass = &g_vtable_da18;
         n2->particle = particle;
         n2->position[3] = 1.0f;
         n2->flags = 0;

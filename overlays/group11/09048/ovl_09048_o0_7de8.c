@@ -12,16 +12,16 @@ extern void func_01B08390(void *, void *);
 extern void func_01B083E8(void *, void *);
 extern void func_01B08440(void *, void *);
 
-void func_01B07DE8(register P6Iter *it)
+void func_01B07DE8(register EgoIter *it)
 {
-    P6PosNode *obj;
+    EgoPosNode *obj;
     int zero;
 
     func_01B081E0(it);
     if ((it->done & 1) == 0) {
         return;
     }
-    obj = (P6PosNode *)it->cur;
+    obj = (EgoPosNode *)it->cur;
     switch (obj->mode) {
     case 0:
         func_01B08220(obj->chr, &obj->v);

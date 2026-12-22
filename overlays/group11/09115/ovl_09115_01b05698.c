@@ -10,21 +10,21 @@ typedef union {
     s32 i;
     float f;
     u8 b;
-} P6Slot;
+} EgoSlot;
 
 extern s32 D_01B00698[3];
 extern u8 D_01B00AA8[];
 extern u8 D_01B02C00[];
 extern u8 D_01B02CA0[];
-extern P6Node30 D_01B02EE0[2];
-extern P6Node30 D_01B02F40[2][4];
-extern P6RotNode30 D_01B03220[2];
-extern P6RotNode30 D_01B03250;
-extern P6Obj150 D_01B03520[2][4];
-extern P6Obj150 D_01B03FA0;
-extern P6PartObj D_01B042F0[2][4];
-extern P6PartObj D_01B046F0[4];
-extern P6PartObj D_01B04AF0;
+extern EgoVec D_01B02EE0[2];
+extern EgoVec D_01B02F40[2][4];
+extern EgoIVec D_01B03220[2];
+extern EgoIVec D_01B03250;
+extern EgoStdMat D_01B03520[2][4];
+extern EgoStdMat D_01B03FA0;
+extern EgoNdPart D_01B042F0[2][4];
+extern EgoNdPart D_01B046F0[4];
+extern EgoNdPart D_01B04AF0;
 extern OrbitFollower D_01B04C40[2][4];
 extern u8 D_01B04E78[];
 
@@ -79,7 +79,7 @@ static __inline__ void p6_94d8(void *a0, void *a1)
     func_01B094D8(&msg);
 }
 
-static __inline__ void p6_7fb0_c0(OrbitFollower *a0, void *a1, OrbitNode *a2, P6RotNode30 *rot, s32 zval)
+static __inline__ void p6_7fb0_c0(OrbitFollower *a0, void *a1, OrbitNode *a2, EgoIVec *rot, s32 zval)
 {
     AttachFollower msg;
     msg.node = a0;
@@ -276,10 +276,10 @@ again:
     case 0: /* Initialize the two lead orbit streams and fall through to state 10. */
     {
         {
-            P6Node30 *node = &D_01B02F40[0][0];
+            EgoVec *node = &D_01B02F40[0][0];
             OrbitFollower *fol = &D_01B04C40[0][0];
-            P6Obj150 *obj = &D_01B03520[0][0];
-            P6RotNode30 *rot = &D_01B03220[0];
+            EgoStdMat *obj = &D_01B03520[0][0];
+            EgoIVec *rot = &D_01B03220[0];
 
             p6_cfa0(node, D_01B00A88);
             node->v.x = 1.0f;
@@ -302,10 +302,10 @@ again:
             p6_11798_c0a(D_01B00AA8, obj, D_01B13B5C, D_01B13B30, 1);
         }
         {
-            P6Node30 *node = &D_01B02F40[1][0];
-            P6RotNode30 *rot = &D_01B03220[1];
+            EgoVec *node = &D_01B02F40[1][0];
+            EgoIVec *rot = &D_01B03220[1];
             OrbitFollower *fol = &D_01B04C40[1][0];
-            P6Obj150 *obj = &D_01B03520[1][0];
+            EgoStdMat *obj = &D_01B03520[1][0];
 
             p6_cfa0(node, D_01B00A88);
             node->v.w = 0.12f;
@@ -340,11 +340,11 @@ again:
                 s32 idx = work->pairIndex;
                 OrbitFollower *f0 = &D_01B04C40[0][0];
                 OrbitFollower *o40 = &D_01B04C40[0][1] + idx;
-                P6Node30 *o30 = &D_01B02F40[0][1] + idx;
+                EgoVec *o30 = &D_01B02F40[0][1] + idx;
                 void *a88 = D_01B00A88;
-                P6Obj150 *oE7 = &D_01B03520[0][1] + idx;
-                P6PartObj *o100;
-                P6RotNode30 *rot;
+                EgoStdMat *oE7 = &D_01B03520[0][1] + idx;
+                EgoNdPart *o100;
+                EgoIVec *rot;
 
                 {
                     float prog = f0->progress;
@@ -378,9 +378,9 @@ again:
                 s32 idx = work->pairIndex;
                 OrbitFollower *f1 = &D_01B04C40[1][0];
                 OrbitFollower *o40 = &D_01B04C40[1][idx + 1];
-                P6PartObj *o100 = &D_01B042F0[1][idx + 1];
-                P6Node30 *o30 = &D_01B02F40[1][idx + 1];
-                P6Obj150 *oE7 = &D_01B03520[1][idx + 1];
+                EgoNdPart *o100 = &D_01B042F0[1][idx + 1];
+                EgoVec *o30 = &D_01B02F40[1][idx + 1];
+                EgoStdMat *oE7 = &D_01B03520[1][idx + 1];
 
                 p6_cfa0(o30, D_01B00A88);
                 o30->v.x = -1.0f;
@@ -418,13 +418,13 @@ again:
     case 50: /* Final flash/impact burst and tear-down of all eight orbit part objects. */
         if (1.0f <= D_01B04C40[0][0].progress) {
             float vec[4];
-            P6Node30 *e0;
-            P6Node30 *e1;
+            EgoVec *e0;
+            EgoVec *e1;
             OrbitNode *orbit;
             void *p2ca0;
-            P6Obj150 *p3fa0;
-            P6PartObj *p4af0;
-            P6PartObj *p42f0;
+            EgoStdMat *p3fa0;
+            EgoNdPart *p4af0;
+            EgoNdPart *p42f0;
             s32 i;
 
             func_001C5E90(D_01B006A8, -5, 0);
@@ -445,7 +445,7 @@ again:
             p6_cfa0_after(e1, D_01B00A88, &e0->v.w);
             {
                 void *msg[6];
-                P6Slot *p = (P6Slot *)msg;
+                EgoSlot *p = (EgoSlot *)msg;
                 {
                     float f01 = 0.1f;
                     void *v0;

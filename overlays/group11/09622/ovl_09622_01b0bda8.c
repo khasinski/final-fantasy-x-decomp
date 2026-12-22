@@ -1,14 +1,14 @@
 #include "p6_fade_model.h"
 
-extern void func_01B0E820(P6FadeScale *msg);
+extern void func_01B0E820(EgoFadeScale *msg);
 extern void func_01B0CE90(void *msg);
 extern void func_01B17580(void *msg);
 
-void ovl_09622_01b0bda8(P6FadeTask *a0)
+void ovl_09622_01b0bda8(EgoFadeTask *a0)
 {
-    P6FadeScale m0;      /* sp+0x00 */
+    EgoFadeScale m0;      /* sp+0x00 */
     void *msg[2];    /* sp+0x20, sp+0x24 */
-    P6FadeModel *s0 = a0->work;
+    EgoFadeModel *s0 = a0->work;
 
 retry:
     switch (s0->state) {

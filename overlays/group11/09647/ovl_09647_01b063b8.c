@@ -28,7 +28,7 @@ extern void func_01B14798(void *);
 extern void func_01B16060(void *);
 
 void func_01B063B8(TaskArg63B8 *s2) {
-    P6Messages6 args;
+    EgoMessages6 args;
     void *m30[1];
     void *m34[1];
     void *m38[1];

@@ -1,8 +1,8 @@
 #include "p6_attach.h"
 
-extern P6NodeVt g_vt_fb80;
+extern EgoClass g_vt_fb80; /* EgoRing */
 
-void func_01B0FB80(P6RingInit *a)
+void func_01B0FB80(EgoRingInit *a)
 {
-    P6AttachRing(a, &g_vt_fb80);
+    EgoAttachRing(a, &g_vt_fb80);
 }

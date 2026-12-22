@@ -6,17 +6,17 @@
 #include "transform_node_init.h"
 
 typedef union {
-    P6Obj150 transform;
+    EgoStdMat transform;
     ComponentTransformNode components;
 } TargetDrawable;
 
 typedef struct {
-    P5Chr character;
+    EgoChr character;
     u8 pad9C[4];
     TargetDrawable drawable;
-    P6RotNode30 rotation;
-    P6Node30 position;
-    P6Node30 scale;
+    EgoIVec rotation;
+    EgoVec position;
+    EgoVec scale;
     float f280;
     s16 h284;
     u16 age;
@@ -25,17 +25,17 @@ typedef struct {
 } Target;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x14];
-    P6Vec positions[8];
+    EgoFloat4 positions[8];
 #ifdef TARGET_GROUP_SPECIAL_CENTER
-    P6Vec special_position;
+    EgoFloat4 special_position;
 #endif
     Target targets[8];
     TargetDrawable drawable;
-    P6Node30 center;
-    P6Node30 scale;
-    P6RotNode30 rotation;
+    EgoVec center;
+    EgoVec scale;
+    EgoIVec rotation;
     int count;
     float f1714;
     u8 *ids;
@@ -46,7 +46,7 @@ typedef struct {
 
 typedef struct {
     TargetGroup *group;
-    P6Node *parent;
+    EgoNode *parent;
     int sourceId;
     int w0C;
     u8 flags;

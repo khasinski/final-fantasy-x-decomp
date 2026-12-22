@@ -4,7 +4,7 @@
 #include "sprite_ring.h"
 
 typedef struct {
-    P6RingNode ring;
+    EgoRing ring;
     u8 pad38[8];
     float origin[4];
     float velocity[4];
@@ -14,16 +14,16 @@ typedef struct {
     u32 field70;
     u8 pad74[0x0C];
     SpriteParticle particles[256];
-} DirectionalSpriteEmitter;
+} EgoAncBldDirectional;
 
 typedef struct {
-    DirectionalSpriteEmitter *object;
-    P6Node *parent;
+    EgoAncBldDirectional *object;
+    EgoNode *parent;
     SpriteParticle *storage;
     u16 capacity;
     u16 stride;
     void *origin;
     void *velocity;
-} DirectionalSpriteEmitterInit;
+} EgoAncBldDirectionalInit;
 
 #endif

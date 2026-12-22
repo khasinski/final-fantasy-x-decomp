@@ -3,16 +3,18 @@
 
 #include "common.h"
 
-struct P6Iter;
+struct EgoIter;
+struct EgoShortVisit;
 struct P5Msg;
 struct EgoTaskMsg;
 struct EgoListItm;
 struct EgoTaskTag;
 
-/* 09047 has both short and full node visit packets. A task instead receives
+/* Ego scenes use both short and full node visit packets. A task instead receives
  * the address of a link for removal and a two-word message for execution. */
 typedef union EgoMethod {
-    void (*visit)(struct P6Iter *);
+    void (*visit)(struct EgoIter *);
+    void (*visitShort)(struct EgoShortVisit *);
     void (*visitOrigin)(struct P5Msg *);
     void (*unlink)(struct EgoListItm **);
     void (*run)(struct EgoTaskMsg *);

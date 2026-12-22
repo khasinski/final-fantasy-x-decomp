@@ -12,7 +12,7 @@ typedef struct {
     float f580;
     u8 pad584[0x08];
     int state;
-    P5Chr *p590;
+    EgoChr *p590;
     u8 b594[4];
 } Ovl09662Obj;
 

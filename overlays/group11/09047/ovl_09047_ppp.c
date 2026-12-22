@@ -5,13 +5,13 @@
  * The TU's third function (func_01B0AE50) uses VU0 macro instructions (lqc2/vitof0/vdiv/
  * vmulq/vftoi12/sqc2, inline asm in the original) and is not part of this unit. */
 
-void func_01B0B230(P6Obj150 *a);
-void func_01B0B258(P6PartArg *a);
+void func_01B0B230(EgoStdMat *a);
+void func_01B0B258(EgoPartArg *a);
 
-void func_01B0ACD8(register P6PartArg *a)
+void func_01B0ACD8(register EgoPartArg *a)
 {
-    P6PartObj *obj = a->obj;
-    P6Vec *scale;
+    EgoNdPart *obj = a->obj;
+    EgoFloat4 *scale;
 
     func_01B0B258(a);
     func_01B0B230(a->transform);
@@ -27,7 +27,7 @@ void func_01B0ACD8(register P6PartArg *a)
     obj->partCallbacks = 0;
 }
 
-void func_01B0ADE0(register P6PartArg *a)
+void func_01B0ADE0(register EgoPartArg *a)
 {
     int ret;
 

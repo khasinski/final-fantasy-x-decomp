@@ -14,7 +14,7 @@ typedef struct Ovl09245Table_09245_01b03308 {
 typedef struct Ovl09245Task {
     u8 pad00[0x18];
     s32 w18;
-    P5Chr *p1C;
+    EgoChr *p1C;
     s32 w20;
     Ovl09245Table_09245_01b03308 *p24;
     float f28;
@@ -108,7 +108,7 @@ static __inline__ void call_func_01B05768(void *a, u8 b)
     func_01B05768(&m);
 }
 
-void func_01B03308(Ovl09245Task *a0, P5Chr *a1, Ovl09245Table_09245_01b03308 *a2, s32 a3)
+void func_01B03308(Ovl09245Task *a0, EgoChr *a1, Ovl09245Table_09245_01b03308 *a2, s32 a3)
 {
     s32 i;
 

@@ -7,7 +7,7 @@ extern void g_fn_19ff0(void *);
 extern void g_fn_1a3f8(void *);
 extern void g_fn_10990(void *);
 
-void func_01B0A6C0(ActorController *controller, P5Chr *actor)
+void func_01B0A6C0(ActorController *controller, EgoChr *actor)
 {
     union {
         struct {
@@ -20,7 +20,7 @@ void func_01B0A6C0(ActorController *controller, P5Chr *actor)
             ActorController *child;
         } attach;
         struct {
-            P5Chr *actor;
+            EgoChr *actor;
             int id;
         } animation;
     } msg;

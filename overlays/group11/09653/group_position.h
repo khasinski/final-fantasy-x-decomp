@@ -8,7 +8,7 @@
 #include "target_group.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     float position[4];
     TargetGroup *group;
@@ -17,12 +17,12 @@ typedef struct {
 
 typedef struct {
     GroupPosition *object;
-    P6Node *parent;
+    EgoNode *parent;
     TargetGroup *group;
 } GroupPositionInit;
 
 extern GroupPosition D_01B06E00;
-extern P6Node D_01B00D20;
+extern EgoNode D_01B00D20;
 extern SceneVectorNode D_01B00A60;
 extern SceneRotationNode D_01B07760[2];
 

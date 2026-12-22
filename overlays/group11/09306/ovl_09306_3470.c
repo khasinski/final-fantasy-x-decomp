@@ -1,7 +1,7 @@
 #include "p6_overlay.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     u8 items[8][0xA0];
     int count;
@@ -18,8 +18,8 @@ void func_01B03470(Arg3470 *a)
     Obj3470 *o = a->obj;
     int i;
     void *ptr;
-    P6Node *n;
-    P6Node *p;
+    EgoNode *n;
+    EgoNode *p;
 
     for (i = 0; i < o->count; i++) {
         ptr = o->items[i];

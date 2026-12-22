@@ -47,7 +47,7 @@ void func_01B04F20(Ovl09558Task *task)
     s->timer--;
 }
 
-void func_01B05018(Emitter *s, P6Obj150 *a1, P6Obj150 *a2, void *a3, P6Node30 *a4)
+void func_01B05018(Emitter *s, EgoStdMat *a1, EgoStdMat *a2, void *a3, EgoVec *a4)
 {
     void *args[3];
     int i;

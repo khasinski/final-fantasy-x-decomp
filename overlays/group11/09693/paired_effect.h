@@ -10,14 +10,14 @@ typedef struct {
     u32 state;
     float fade;
     int timer, count, side;
-    P6PairActor *actor, *lead;
+    EgoPairActor *actor, *lead;
     u8 pad34[12];
     u8 origin[0x80];
-    P6Node30 scale;
+    EgoVec scale;
     u8 padF0[0x60];
-    P6RotNode30 rotation;
+    EgoIVec rotation;
     u8 attachment[0x40];
-    P6Obj150 transform;
+    EgoStdMat transform;
     u8 pad310[0x150];
     u8 effect[0x100];
     u8 pad560[0x100];
@@ -34,7 +34,7 @@ typedef struct {
 
 extern PairPalette D_01B004F0[];
 void func_01B0B768(SideTask *);
-void func_01B0BAA8(SideEffect *, P6PairActor *, P6PairActor *, s32, P6Node30 *, P6Obj150 *);
-void func_01B0BF68(P6FadeModel *, P6PairActor *, P6Obj150 *, void *, s32);
+void func_01B0BAA8(SideEffect *, EgoPairActor *, EgoPairActor *, s32, EgoVec *, EgoStdMat *);
+void func_01B0BF68(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 
 #endif

@@ -24,20 +24,20 @@ typedef union {
 
 typedef struct {
     u8 pad[36];
-    P6Vec *points[2];
+    EgoFloat4 *points[2];
     u16 count[2];
 } PointLists;
 typedef struct {
-    P6Node node;
+    EgoNode node;
     PointLists *lists;
     u16 radius;
 } FanNode;
 typedef struct {
-    P6Vec position, color;
+    EgoFloat4 position, color;
     u8 pad20[8];
     float (*projection)[4];
     int depth;
-    P6Vec offset;
+    EgoFloat4 offset;
     unsigned long texture;
     float dimensions[2];
     float center[4];
@@ -208,13 +208,13 @@ typedef struct {
         "sqc2 $vf12, 0(%2)\n\t" \
         : : "r"(p), "r"(fan), "r"(depth) : "memory")
 
-void DRAW_FAN(P6Iter *it)
+void DRAW_FAN(EgoIter *it)
 {
     float local[4][4] __attribute__((aligned(16)));
     float projection[4][4] __attribute__((aligned(16)));
     FanParams p;
     int depth[4] __attribute__((aligned(16)));
-    P6Node *parent = it->cur, *child;
+    EgoNode *parent = it->cur, *child;
     FanNode *node;
     int group, i, db;
     DoubleBuffer *env;
@@ -225,7 +225,7 @@ void DRAW_FAN(P6Iter *it)
         for (child = parent->last; child != parent;) {
             it->cur = child;
             child = child->prev;
-            it->cur->vt->fn[7](it);
+            it->cur->klass->methods[EGO_NODE_VISIT].visit(it);
         }
         it->cur = parent;
         parent->mark = it->mark;
@@ -260,7 +260,7 @@ void DRAW_FAN(P6Iter *it)
         (9UL << 26) | (8UL << 30);
     p.clipped = 0;
     for (group = 0; group < 2; group++) {
-        P6Vec *point = node->lists->points[group];
+        EgoFloat4 *point = node->lists->points[group];
         for (i = 0; i < node->lists->count[group]; i++, point++) {
             u8 *base, *fan;
             int flags;

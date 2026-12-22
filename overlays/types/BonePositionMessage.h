@@ -4,7 +4,7 @@
 /* Uses the fixed-width types from common.h; included where the type was defined. */
 
 typedef struct {
-    P5Chr *object;
+    EgoChr *object;
     s32 bone;
     float *position;
 } BonePositionMessage;

@@ -83,9 +83,9 @@ extern void func_01B128F8(ColorTransitionMessage *);
 /* 13830 forwards to 15B00, which passes character->chr and the bone
  * to func_00107428 with a null input and the supplied output vector. */
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     int bone;
-    P6Vec *out;
+    EgoFloat4 *out;
 } SceneBonePosition;
 
 extern void func_01B13830(SceneBonePosition *);
@@ -100,14 +100,14 @@ extern void func_01B16C08(LightFadeSetup *);
 extern void func_01B16CE8(LightFadeWithThreshold *);
 extern void func_01B17790(void *);
 
-extern void func_01B18FB0(P6LinkArg *);
+extern void func_01B18FB0(EgoStdMatInit *);
 extern void func_01B19000(void *);
 extern void func_01B190A8(void *);
 extern void func_01B1A868(TransformNodeInit *);
 
 extern void func_01B1B6E0(ResourceCountdown *);
 extern void func_01B1B718(ResourceNodeInit *);
-extern void func_01B1BF88(P6PartArg *);
+extern void func_01B1BF88(EgoPartArg *);
 extern void func_01B1BFD8(void *);
 extern void func_01B1C0E0(void *);
 extern void func_01B1CFE0(void *);
@@ -115,20 +115,20 @@ extern void func_01B1CFE0(void *);
 /* CE38's three 09140 symbols resolve to the same address. DFA0 forms
  * 091D0 as 09140 + 0x90 and uses 09200 for another scale node. The
  * 0x30 stride is observable; the original array boundaries are inferred. */
-extern P6Node30 D_01B09080[4];
-extern P6Node30 D_01B09140[5];
+extern EgoVec D_01B09080[4];
+extern EgoVec D_01B09140[5];
 /* DEBT(ORDER): The linker aliases nodes 1 and 2 at their array addresses.
  * Separate references preserve the two address loads in each bone setup. */
-extern P6Node30 D_01B09170;
-extern P6Node30 D_01B091A0;
+extern EgoVec D_01B09170;
+extern EgoVec D_01B091A0;
 
 extern ModelLight D_01B08B40;
 
 extern ColorTransition D_01B08D40;
 extern int D_01B00904;
-extern P6Node D_01B00CF0;
-extern P5Chr D_01B08E00;
-extern P6Node D_01B00D30;
+extern EgoNode D_01B00CF0;
+extern EgoChr D_01B08E00;
+extern EgoNode D_01B00D30;
 typedef struct {
     u8 pad00[0x16B0];
     float position[4];
@@ -136,14 +136,14 @@ typedef struct {
 
 extern ScenePositionSource D_01B07240;
 extern unsigned char D_01B00910;
-extern P6Node30 D_01B08C00;
+extern EgoVec D_01B08C00;
 extern unsigned char D_01B00A50[];
 extern unsigned char D_01B00A20[];
 
 extern SceneCharacterTransform D_01B089E0;
-extern P6RotNode30 D_01B09560;
+extern EgoIVec D_01B09560;
 
-extern P5Chr D_01B08EA0;
+extern EgoChr D_01B08EA0;
 extern void func_01B17C60(SceneTranslationInit *);
 extern SceneTranslation D_01B08F40[2];
 extern LinkedEffectNode D_01B06FE0;
@@ -155,25 +155,25 @@ extern unsigned char D_01B00860[];
 extern ParticleNode D_01B06F80;
 extern unsigned char D_01B008B0[];
 typedef union {
-    P6Node30 position;
+    EgoVec position;
     ParticleTracker tracker;
 } ScenePositionEffect;
 
 extern ScenePositionEffect D_01B07080[2];
 extern SceneEffectGroup D_01B0BC08;
 extern struct Oef2Hdr *D_01B00848;
-extern P6Obj150 D_01B00AB0;
+extern EgoStdMat D_01B00AB0;
 extern ResourceNode D_01B0B8C0[5];
 /* Registered by 01B0C710. Its callback dispatches on the state at +0x18. */
 typedef struct {
     u8 pad00[0x18];
     int state;
-    P5Chr *character;
+    EgoChr *character;
 } CharacterController;
 extern CharacterController D_01B0B9D8;
-extern P6Obj150 D_01B095C0[6];
-extern P6PartObj D_01B0AAC0[6];
-extern P6PartRes *D_01B1E36C;
+extern EgoStdMat D_01B095C0[6];
+extern EgoNdPart D_01B0AAC0[6];
+extern EgoPartRes *D_01B1E36C;
 extern struct HeapMgr D_01B1E340;
 extern int D_01B00854;
 extern int D_01B00850;
@@ -191,14 +191,14 @@ extern BlurNode D_01B08C40;
 
 /* DEBT(ORDER): The restart uses the same command through both pointers.
  * Keep the object, transform and resource stores relative to the frame. */
-static inline void prepareParticleRestart(P6PartArg *command, P6PartArg *message,
-                                          P6PartObj *object, P6Obj150 *transform,
-                                          P6PartRes *programs, struct HeapMgr *table, P6Node *owner, int index)
+static inline void prepareParticleRestart(EgoPartArg *command, EgoPartArg *message,
+                                          EgoNdPart *object, EgoStdMat *transform,
+                                          EgoPartRes *programs, struct HeapMgr *table, EgoNode *owner, int index)
 {
-    P6PartRes *resource = programs;
+    EgoPartRes *resource = programs;
     struct HeapMgr *data = table;
     /* DEBT(REG): Use v1 for the parent while a0 holds the particle node. */
-    register P6Node *parent asm("$3") = owner;
+    register EgoNode *parent asm("$3") = owner;
     command->obj = object;
     message->parent = parent;
     command->transform = transform;
@@ -209,8 +209,8 @@ static inline void prepareParticleRestart(P6PartArg *command, P6PartArg *message
 
 /* DEBT(ORDER): Both pointers refer to the same command. Keep the stack-relative
  * object, transform and resource stores separate from the message pointer stores. */
-static inline void prepareParticleProgram(P6PartArg *particle, P6PartArg *message,
-                                        P6PartObj *object, P6Obj150 *transform, int index)
+static inline void prepareParticleProgram(EgoPartArg *particle, EgoPartArg *message,
+                                        EgoNdPart *object, EgoStdMat *transform, int index)
 {
     particle->obj = object;
     message->parent = &D_01B00D30;
@@ -225,8 +225,8 @@ static inline void prepareParticleProgram(P6PartArg *particle, P6PartArg *messag
 }
 
 typedef struct {
-    P6Node30 *node;
-    P6Node *parent;
+    EgoVec *node;
+    EgoNode *parent;
 } SceneNodeInit;
 
 typedef union {
@@ -247,13 +247,13 @@ typedef union {
     LightFadeWithThreshold lightThreshold;
     SceneTranslationInit translation;
     TransformNodeInit transform;
-    P6LinkArg component;
+    EgoStdMatInit component;
     /* State 0 reuses the callback argument as two adjacent vectors. */
     struct {
         float adjusted[4];
         float offset[4];
     } position;
-    P6PartArg particle;
+    EgoPartArg particle;
     ResourceCountdown countdown;
     ResourceNodeInit resource;
     CharacterNodeInit character;
@@ -303,23 +303,23 @@ void ovl_09208_dfa0(EffectUpdate_09208 *update)
     s32 frame;
     u32 state;
     SceneController_09208 *object;
-    P6Node30 *center = &D_01B09140[0];
-    P6Node30 *particleScale = center + 3;
+    EgoVec *center = &D_01B09140[0];
+    EgoVec *particleScale = center + 3;
     ModelLight *lighting = &D_01B08B40;
-    P5Chr *sceneCharacter = &D_01B08E00;
+    EgoChr *sceneCharacter = &D_01B08E00;
     ColorTransition *color = &D_01B08D40;
-    P6Obj150 *particleTransform2 = &D_01B095C0[2];
-    P6Obj150 *particleTransform3 = &D_01B095C0[3];
-    P6Obj150 *particleTransform4 = &D_01B095C0[4];
-    P6PartObj *particleObject0 = &D_01B0AAC0[0];
-    P6PartObj *particleObject4 = &D_01B0AAC0[4];
-    P6Node30 *scaleNode0 = &D_01B09080[0];
-    P6Node30 *copiedPosition = &D_01B09080[2];
-    P6Node30 *scaleNode3 = &D_01B09080[3];
-    P6Node30 *vectorNode1 = center + 1;
+    EgoStdMat *particleTransform2 = &D_01B095C0[2];
+    EgoStdMat *particleTransform3 = &D_01B095C0[3];
+    EgoStdMat *particleTransform4 = &D_01B095C0[4];
+    EgoNdPart *particleObject0 = &D_01B0AAC0[0];
+    EgoNdPart *particleObject4 = &D_01B0AAC0[4];
+    EgoVec *scaleNode0 = &D_01B09080[0];
+    EgoVec *copiedPosition = &D_01B09080[2];
+    EgoVec *scaleNode3 = &D_01B09080[3];
+    EgoVec *vectorNode1 = center + 1;
     SceneTranslation *translation0 = &D_01B08F40[0];
     ScenePositionEffect *positionEffect1 = &D_01B07080[1];
-    P6Node30 *node8c00 = &D_01B08C00;
+    EgoVec *node8c00 = &D_01B08C00;
     SceneCharacterTransform *characterTransform = &D_01B089E0;
     SceneTranslation *translation1 = &D_01B08F40[1];
     LinkedEffectNode *linked0 = &D_01B06FE0;
@@ -328,18 +328,18 @@ void ovl_09208_dfa0(EffectUpdate_09208 *update)
     ParticleNode *particle1 = &D_01B06F80;
     struct Pool *pool0 = &D_01B00D70;
     struct Pool *pool1 = &D_01B025D0;
-    P6Node30 *node91a0 = center + 2;
-    P6Node30 *node9200 = center + 4;
-    P6PartObj *particleObject3 = &D_01B0AAC0[3];
+    EgoVec *node91a0 = center + 2;
+    EgoVec *node9200 = center + 4;
+    EgoNdPart *particleObject3 = &D_01B0AAC0[3];
     ScenePositionEffect *positionEffect0 = &D_01B07080[0];
-    P6PartObj *particleObject5 = &D_01B0AAC0[5];
-    P6Obj150 *particleTransform0 = &D_01B095C0[0];
-    P6Obj150 *particleTransform1 = &D_01B095C0[1];
-    P6Obj150 *particleTransform5 = &D_01B095C0[5];
-    P6Node30 *scaleNode1 = &D_01B09080[1];
-    P5Chr *chr8ea0 = &D_01B08EA0;
+    EgoNdPart *particleObject5 = &D_01B0AAC0[5];
+    EgoStdMat *particleTransform0 = &D_01B095C0[0];
+    EgoStdMat *particleTransform1 = &D_01B095C0[1];
+    EgoStdMat *particleTransform5 = &D_01B095C0[5];
+    EgoVec *scaleNode1 = &D_01B09080[1];
+    EgoChr *chr8ea0 = &D_01B08EA0;
     BlurNode *blur = &D_01B08C40;
-    P6RotNode30 *rotation = &D_01B09560;
+    EgoIVec *rotation = &D_01B09560;
     ScenePositionSource *source7240 = &D_01B07240;
     unsigned char *path0 = D_01B00860;
     unsigned char *path1 = D_01B008B0;
@@ -518,10 +518,10 @@ dispatch:
             {
                 /* DEBT(ORDER): Local aliases make GCC reload both array bases
                    after node initialization instead of sharing the earlier high half. */
-                extern P6Node30 scales[4] asm("D_01B09080");
+                extern EgoVec scales[4] asm("D_01B09080");
                 extern SceneTranslation translations[2] asm("D_01B08F40");
-                P6Node30 *scale = &scales[0];
-                P6LinkArg *link = &command.component;
+                EgoVec *scale = &scales[0];
+                EgoStdMatInit *link = &command.component;
                 r2 = &D_01B00AB0;
                 command.component.obj = particleTransform0;
                 message->component.parent = r2;
@@ -529,10 +529,10 @@ dispatch:
                 scale->v.y = 1.0f;
                 scale->v.w = 0.080000006f;
                 scale->v.z = 1.0f;
-                ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
-                ((P6LinkArg *)&command)->n0 = &translations[0].node;
-                ((P6LinkArg *)&command)->n1 = rotation;
-                ((P6LinkArg *)&command)->n2 = scale;
+                ((EgoStdMatInit *)message)->ringParent = &D_01B00CF0;
+                ((EgoStdMatInit *)&command)->n0 = &translations[0].node;
+                ((EgoStdMatInit *)&command)->n1 = rotation;
+                ((EgoStdMatInit *)&command)->n2 = scale;
                 func_01B18FB0(link);
             }
             prepareParticleProgram(&command.particle, &message->particle, particleObject0, particleTransform0, 5);
@@ -548,7 +548,7 @@ dispatch:
         frame = object->stateFrames;
         if (frame >= 0x35) {
             SceneCommand_09208 *message = &command;
-            P6PartObj *particle = particleObject4;
+            EgoNdPart *particle = particleObject4;
             command.slots[0].pointer = particleScale;
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
@@ -561,23 +561,23 @@ dispatch:
             func_01B17790(message);
             {
                 int bone = D_01B00854;
-                P5Chr *chr = chr8ea0;
-                P6Node30 *node = node91a0;
-                P6Vec *out;
+                EgoChr *chr = chr8ea0;
+                EgoVec *node = node91a0;
+                EgoFloat4 *out;
                 out = &node->v;
-                *(P5Chr**)&command.bone.character = chr;
+                *(EgoChr**)&command.bone.character = chr;
                 *(int *)&command.bone.bone = bone;
                 command.bone.out = out;
             }
             func_01B13830(&message->bone);
             {
-                P6Node30 *pos = node91a0;
+                EgoVec *pos = node91a0;
                 r4 = &D_01B091A0;
                 command.component.obj = particleTransform4;
                 message->component.parent = &D_01B00AB0;
                 /* DEBT(ORDER): Keep the W store separate from the position pointer store. */
-                *(volatile float *)&((P6Node30 *)r4)->v.w = 1.0f;
-                ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
+                *(volatile float *)&((EgoVec *)r4)->v.w = 1.0f;
+                ((EgoStdMatInit *)message)->ringParent = &D_01B00CF0;
                 command.component.n0 = pos;
                 command.component.n1 = rotation;
                 command.component.n2 = particleScale;
@@ -586,7 +586,7 @@ dispatch:
             {
                 /* DEBT(ORDER): Load the program table before storing the particle object. */
                 void *heap = &D_01B1E340;
-                r6 = *(P6PartRes **)&D_01B1E36C;
+                r6 = *(EgoPartRes **)&D_01B1E36C;
                 r3 = 8;
                 command.particle.obj = particle;
                 message->particle.parent = &D_01B00D30;
@@ -610,9 +610,9 @@ dispatch:
             {
                 /* DEBT(REG): Keep the joint index in a1 until the character pointer reuses it. */
                 int bone = D_01B00850;
-                P6Node30 *node = vectorNode1;
+                EgoVec *node = vectorNode1;
                 /* DEBT(REG): Store the output pointer from v1 before loading the character address. */
-                P6Vec *out;
+                EgoFloat4 *out;
                 /* DEBT(ORDER): Materialize the node base separately from its vector offset. */
                 out = &node->v;
                 /* DEBT(ORDER): Keep the joint load ahead of the vector pointer store. */
@@ -622,20 +622,20 @@ dispatch:
             }
             func_01B13830(&message->bone);
             {
-                P6Node30 *pos = vectorNode1;
+                EgoVec *pos = vectorNode1;
                 r4 = &D_01B09170;
                 command.component.obj = particleTransform3;
                 message->component.parent = &D_01B00AB0;
                 /* DEBT(ORDER): Keep the W store separate from the position pointer store. */
-                *(volatile float *)&((P6Node30 *)r4)->v.w = 1.0f;
-                ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
+                *(volatile float *)&((EgoVec *)r4)->v.w = 1.0f;
+                ((EgoStdMatInit *)message)->ringParent = &D_01B00CF0;
                 command.component.n0 = pos;
                 command.component.n1 = rotation;
                 command.component.n2 = particleScale;
             }
             func_01B18FB0(&message->component);
             {
-                P6Node *parent;
+                EgoNode *parent;
                 void *heap;
                 /* DEBT(FAKE): Artificial v1 clobber makes GCC use a0 for the table address. */
                 asm("" : : : "$3");
@@ -680,18 +680,18 @@ dispatch:
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
             {
-                P6Obj150 *parent = &D_01B00AB0;
-                P6LinkArg *link = &command.component;
+                EgoStdMat *parent = &D_01B00AB0;
+                EgoStdMatInit *link = &command.component;
                 command.component.obj = particleTransform1;
                 link->parent = parent;
                 scaleNode1->v.x = 1.0f;
                 scaleNode1->v.y = 1.0f;
                 scaleNode1->v.w = 0.03f;
                 scaleNode1->v.z = 1.0f;
-                ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
-                ((P6LinkArg *)&command)->n0 = &translation0->node;
-                ((P6LinkArg *)&command)->n1 = rotation;
-                ((P6LinkArg *)&command)->n2 = scaleNode1;
+                ((EgoStdMatInit *)message)->ringParent = &D_01B00CF0;
+                ((EgoStdMatInit *)&command)->n0 = &translation0->node;
+                ((EgoStdMatInit *)&command)->n1 = rotation;
+                ((EgoStdMatInit *)&command)->n2 = scaleNode1;
                 func_01B18FB0(link);
             }
             r3 = 7;
@@ -757,26 +757,26 @@ dispatch:
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
             {
-                P6Obj150 *parent;
+                EgoStdMat *parent;
                 command.component.obj = particleTransform2;
                 parent = &D_01B00AB0;
                 scaleNode3->v.x = 1.0f;
                 scaleNode3->v.y = 1.0f;
                 scaleNode3->v.z = 1.0f;
                 scaleNode3->v.w = 0.048f;
-                ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
-                ((P6LinkArg *)message)->parent = parent;
-                ((P6LinkArg *)&command)->n0 = &translation0->node;
-                ((P6LinkArg *)&command)->n1 = rotation;
-                ((P6LinkArg *)&command)->n2 = scaleNode3;
+                ((EgoStdMatInit *)message)->ringParent = &D_01B00CF0;
+                ((EgoStdMatInit *)message)->parent = parent;
+                ((EgoStdMatInit *)&command)->n0 = &translation0->node;
+                ((EgoStdMatInit *)&command)->n1 = rotation;
+                ((EgoStdMatInit *)&command)->n2 = scaleNode3;
             }
             func_01B18FB0(&message->component);
             {
-                P6PartObj *obj = &D_01B0AAC0[2];
+                EgoNdPart *obj = &D_01B0AAC0[2];
                 r3 = (int)D_01B1E36C;
                 r2 = (void *)2;
                 command.particle.transform = particleTransform2;
-                command.particle.res = (P6PartRes *)r3;
+                command.particle.res = (EgoPartRes *)r3;
                 command.particle.obj = obj;
                 message->particle.heap = &D_01B1E340;
                 message->particle.idx = (int)r2;
@@ -824,17 +824,17 @@ dispatch:
         message->slots[1].pointer = &D_01B00CF0;
         func_01B17790(message);
         {
-            P6Obj150 *parent = &D_01B00AB0;
+            EgoStdMat *parent = &D_01B00AB0;
             command.component.obj = particleTransform5;
             message->component.parent = parent;
             node9200->v.x = 1.0f;
             node9200->v.y = 1.0f;
             node9200->v.w = 0.12f;
             node9200->v.z = 1.0f;
-            ((P6LinkArg *)message)->ringParent = &D_01B00CF0;
-            ((P6LinkArg *)&command)->n0 = node8c00;
-            ((P6LinkArg *)&command)->n1 = rotation;
-            ((P6LinkArg *)&command)->n2 = node9200;
+            ((EgoStdMatInit *)message)->ringParent = &D_01B00CF0;
+            ((EgoStdMatInit *)&command)->n0 = node8c00;
+            ((EgoStdMatInit *)&command)->n1 = rotation;
+            ((EgoStdMatInit *)&command)->n2 = node9200;
         }
         func_01B18FB0(&message->component);
         prepareParticleProgram(&command.particle, &message->particle, particleObject5, particleTransform5, 3);
@@ -953,7 +953,7 @@ dispatch:
             m78 = particleObject4;
             func_01B1BFD8(&m78);
             {
-                P6PartArg *message = &command.particle;
+                EgoPartArg *message = &command.particle;
                 prepareParticleRestart(&command.particle, message, particleObject4, particleTransform4,
                                        D_01B1E36C, &D_01B1E340, &D_01B00D30, 6);
                 func_01B1BF88(message);

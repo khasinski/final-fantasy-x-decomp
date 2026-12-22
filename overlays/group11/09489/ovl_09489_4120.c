@@ -1,7 +1,7 @@
 #define CLEAR_COLOR func_01B04368
 #include "color_transition_update.h"
 
-void func_01B04120(P6Iter *it)
+void func_01B04120(EgoIter *it)
 {
     UpdateColorTransition(it);
 }

@@ -91,7 +91,7 @@ typedef union {
     Cmd2_09197_9308 c2;
     Cmd4F c4f;
     Cmd6_09197_9308 c6;
-    AnchorEmitterInit emitter;
+    EgoAncBldAnchorInit emitter;
     struct {
         u8 pad00[0x10];
         Cmd6_09197_9308 c6_10;
@@ -107,7 +107,7 @@ extern u8 D_01B00840[];
 extern u8 D_01B00870[];
 extern u8 D_01B008A0[];
 extern u8 D_01B00AC8[];
-extern P6Node D_01B00AE8;
+extern EgoNode D_01B00AE8;
 extern Elem30 D_01B00B10[];
 extern Elem30 D_01B00B70[];
 extern Obj150 D_01B00C00;
@@ -118,7 +118,7 @@ extern ObjF20 D_01B00F20;
 extern u8 D_01B00F80[];
 extern u8 D_01B01080[];
 extern Obj1180 D_01B01180;
-extern AnchorEmitter D_01B012E0;
+extern EgoAncBldAnchor D_01B012E0;
 extern ObjFade D_01B03350;
 extern ObjFade D_01B033B0;
 extern ObjFade D_01B03470;

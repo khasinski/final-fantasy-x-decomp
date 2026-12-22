@@ -18,7 +18,7 @@ typedef struct ParticlePathTiming {
 } ParticlePathTiming;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     float position[4];
     ParticleNode *particle;

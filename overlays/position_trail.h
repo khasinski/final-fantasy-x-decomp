@@ -9,12 +9,12 @@ typedef struct {
     u32 state;
     int pad1C, frame;
     u8 *animation;
-    P6Obj150 *source;
+    EgoStdMat *source;
     u8 pad2C[4];
     float history[4][4];
-    P6Node30 position, scale;
-    P6RotNode30 rotation;
-    P6Obj150 transform;
+    EgoVec position, scale;
+    EgoIVec rotation;
+    EgoStdMat transform;
     u8 drawable[0xE8];
     int flags;
 } PositionTrail;

@@ -6,7 +6,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 typedef struct {
-    P6TaskObj task;
+    EgoTask task;
     u32 state;
     u8 pad1c[0xc];
     s32 frames;
@@ -14,7 +14,7 @@ typedef struct {
 } SceneWork_09115;
 
 typedef struct {
-    P6TaskObj *self;
+    EgoTask *self;
     SceneWork_09115 *work;
 } SceneTask_09115;
 
@@ -65,16 +65,16 @@ typedef struct {
 } Obj158;
 
 extern u8 D_01B006B8;
-extern P6Node D_01B00AA8;
+extern EgoNode D_01B00AA8;
 extern Fade_09115 D_01B00AD0;
-extern SpriteEmitter D_01B00B90;
+extern EgoAncBld D_01B00B90;
 extern ObjA0 D_01B02C00[2];
 extern Obj50 D_01B02D40;
 extern Obj60 D_01B02D90;
-extern P6Node30 D_01B02DF0[3];
-extern P6Node30 D_01B02E80[2];
+extern EgoVec D_01B02DF0[3];
+extern EgoVec D_01B02E80[2];
 extern Obj158 D_01B030C0;
-extern P6Obj150 D_01B03280[2];
+extern EgoStdMat D_01B03280[2];
 extern u8 D_01B040F0[];
 extern u8 D_01B041F0[];
 extern u8 D_01B04E40[];
@@ -99,7 +99,7 @@ void func_01B06060(SceneTask_09115 *task)
         Word words[20];
         struct {
             Word prefix[12];
-            SpriteEmitterInit init;
+            EgoAncBldInit init;
         } emitter;
         float start[4];
     } scratch;
@@ -107,9 +107,9 @@ void func_01B06060(SceneTask_09115 *task)
     void *t1;
     void *t2;
     SceneWork_09115 *work;
-    P6Node30 *o0;
-    P6Node30 *o1;
-    P6Node30 *o2;
+    EgoVec *o0;
+    EgoVec *o1;
+    EgoVec *o2;
     Word *p;
 
     work = task->work;
@@ -141,7 +141,7 @@ again:
         Obj158 *p30c0 = &D_01B030C0;
         ObjA0 *p2c00 = &D_01B02C00[0];
         Obj50 *p2d40;
-        P6Obj150 *p3280;
+        EgoStdMat *p3280;
         void *p40f0;
         /* DEBT(REG): Keep p830 in $22 across argument setup for pair creation. */
         register u8 *p830 __asm__("$22");
@@ -293,9 +293,9 @@ again:
                 p[2].i = one;
                 func_01B07C08(p);
                 {
-                    P6Node30 *e0 = &D_01B02E80[0];
-                    P6Node30 *e1 = &D_01B02E80[1];
-                    P6Obj150 *p33d0 = &D_01B03280[1];
+                    EgoVec *e0 = &D_01B02E80[0];
+                    EgoVec *e1 = &D_01B02E80[1];
+                    EgoStdMat *p33d0 = &D_01B03280[1];
                     void *p41f0 = D_01B041F0;
                     scratch.words[4].p = e0;
                     p[1].p = D_01B00A88;
@@ -344,7 +344,7 @@ again:
         break;
     case 21:
         if (MsEffectCheckMotion(D_01B006A8) != 0) {
-            SpriteEmitter *pB90;
+            EgoAncBld *pB90;
             func_001CE050(D_01B006A8, 0x59);
             pB90 = &D_01B00B90;
             {
@@ -358,7 +358,7 @@ again:
                 func_01B09040(q);
             }
             {
-                SpriteEmitterInit *init = &scratch.emitter.init;
+                EgoAncBldInit *init = &scratch.emitter.init;
                 init->direction = &scratch.words[4];
                 init->parent = &D_01B00AA8;
                 init->node = pB90;

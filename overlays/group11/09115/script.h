@@ -4,7 +4,7 @@
 #include "p6_overlay.h"
 
 typedef struct OrbitNode {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     float origin[4];
     float axisX[4];
@@ -19,13 +19,13 @@ typedef struct {
 
 typedef struct OrbitInitCommand {
     OrbitNode *node;
-    P6Node *parent;
+    EgoNode *parent;
     const float *end;
     const float *start;
 } OrbitInitCommand;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     float point[4];
     OrbitNode *basis;
@@ -34,12 +34,12 @@ typedef struct {
 
 typedef struct {
     OrbitFollower *node;
-    P6Node *parent;
+    EgoNode *parent;
     OrbitNode *basis;
 } AttachFollower;
 
 typedef struct {
-    P6TaskObj task;
+    EgoTask task;
     u32 state;
     u8 pad1C[12];
     float previousProgress, scale;
@@ -47,7 +47,7 @@ typedef struct {
 } OrbitWork;
 
 typedef struct {
-    P6TaskObj *self;
+    EgoTask *self;
     OrbitWork *work;
 } OrbitTask;
 

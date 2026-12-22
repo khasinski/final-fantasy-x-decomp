@@ -26,8 +26,8 @@ struct P5Org {
     P5Vec posD0;         /* 0xD0: passed to MsSetChrPos */
 };
 
-typedef struct P5Chr {
-    EgoClass *p00;       /* EgoChr (09047 D_01B02650) */
+typedef struct EgoChr {
+    EgoClass *klass;     /* EgoChr (09047 D_01B02650) */
     u8 pad04[0x1C];
     P5Vec pos20;         /* 0x20 */
     P5Vec pos30;         /* 0x30 */
@@ -53,7 +53,7 @@ typedef struct P5Chr {
     u16 flags;           /* 0x94: bit0 = attached to a Chr model instead of the Ms character */
     u16 h96;             /* 0x96 */
     u16 h98;             /* 0x98 */
-} P5Chr;
+} EgoChr;
 
 /* one script argument word */
 typedef union P5Val {
@@ -72,7 +72,7 @@ typedef union P5Val {
 
 /* DEBT(NAME): argument block of a character command */
 typedef struct P5Args {
-    P5Chr *c;
+    EgoChr *c;
     P5Val a[7];
 } P5Args;
 

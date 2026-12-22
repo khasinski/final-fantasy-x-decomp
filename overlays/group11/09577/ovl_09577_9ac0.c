@@ -1,23 +1,23 @@
 #include "p6_overlay.h"
 
-extern P6NodeVt D_01B05A40;
+extern EgoClass D_01B05A40; /* EgdBlur */
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x08];
     int w24;
 } Obj9AC0;
 
 typedef struct {
     Obj9AC0 *obj;
-    P6Node *parent;
+    EgoNode *parent;
 } Arg9AC0;
 
 void func_01B09AC0(Arg9AC0 *a)
 {
-    P6Node *n = &a->obj->node;
-    P6Node *p = a->parent;
-    n->vt = &D_01B05A40;
+    EgoNode *n = &a->obj->node;
+    EgoNode *p = a->parent;
+    n->klass = &D_01B05A40;
     n->mark = 0xFF;
     n->last = n;
     n->first = n;

@@ -1,8 +1,8 @@
 #include "p6_ring.h"
 
-static inline void ReserveRing(P6Reservation *a)
+static inline void ReserveRing(EgoReservation *a)
 {
-    P6RingNode *o = a->ring;
+    EgoRing *o = a->ring;
     u16 n = a->count;
     u16 widx;
     u16 end;

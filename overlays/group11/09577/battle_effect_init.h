@@ -4,7 +4,7 @@
 #include "p6_overlay.h"
 #include "vu0.h"
 
-extern P6NodeVt D_01B05B00;
+extern EgoClass D_01B05B00; /* EgoCamMat */
 extern void func_01B128B8(void *);
 extern void func_01B10B48(void *);
 extern void func_01B0BCE8(void *);
@@ -13,7 +13,7 @@ extern int func_001CEA70(int, int, int);
 extern void func_001A9DB8(int, int);
 
 typedef struct {
-    P6Node node;        /* 0x000 */
+    EgoNode node;        /* 0x000 */
     u8 pad01C[0x110];
     void *p12C;         /* 0x12C */
     u8 pad130[0x10];
@@ -41,7 +41,7 @@ typedef struct {
 
 typedef struct {
     ObjB708 *obj;       /* 0x00 */
-    P6Node *parent;     /* 0x04 */
+    EgoNode *parent;     /* 0x04 */
     void *p08;          /* 0x08 */
     void *p0C;          /* 0x0C */
     void *p10;          /* 0x10 */
@@ -59,7 +59,7 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
     void *s2 = s0->x1E0;
     void *s3 = s0->x1B0;
     void *s4 = s0->x180;
-    P6Node *p;
+    EgoNode *p;
 
     m[0] = s2;
     m[1] = 0;
@@ -164,7 +164,7 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
     func_001A9DB8(s0->w174, 0);
     func_001A9DB8(s0->w174, 1);
 
-    a0->obj->node.vt = &D_01B05B00;
+    a0->obj->node.klass = &D_01B05B00;
 }
 
 #endif

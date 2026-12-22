@@ -6,12 +6,12 @@
 
 typedef struct {
     SceneVectorNode *object;
-    P6Node *parent;
+    EgoNode *parent;
 } VectorNodeInit;
 
 typedef struct {
     ComponentTransformNode *object;
-    P6Node *parent;
+    EgoNode *parent;
     ComponentTransformNode *componentData;
     SceneVectorNode *position;
     SceneRotationNode *rotation;

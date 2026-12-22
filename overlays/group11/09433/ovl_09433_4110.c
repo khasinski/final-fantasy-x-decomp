@@ -1,11 +1,11 @@
 #include "p6_attach.h"
 
-extern P6NodeVt D_01B02E20;
+extern EgoClass D_01B02E20; /* EgoAncBld */
 
 typedef struct {
-    P6RingNode ring;
+    EgoRing ring;
     u8 pad38[0x18];
-    P6Node *source; /* 0x50 */
+    EgoNode *source; /* 0x50 */
     u8 pad54[0x0C];
     u32 w60; /* 0x60 */
     u32 w64; /* 0x64 */
@@ -15,24 +15,24 @@ typedef struct {
 
 typedef struct {
     Obj4110 *obj; /* 0x00 */
-    P6Node *parent; /* 0x04 */
+    EgoNode *parent; /* 0x04 */
     u8 *storage; /* 0x08 */
     u16 capacity; /* 0x0C */
     u16 stride; /* 0x0E */
-    P6Node *source; /* 0x10 */
+    EgoNode *source; /* 0x10 */
 } Arg4110;
 
 void func_01B04110(Arg4110 *a)
 {
     Obj4110 *o = a->obj;
-    P6Node *p = a->parent;
+    EgoNode *p = a->parent;
 
-    o->ring.node.vt = &D_01B02E20;
+    o->ring.node.klass = &D_01B02E20;
     a->capacity = 0x80;
     a->storage = o->storage;
     a->stride = 0x40;
 
-    P6LinkChild(&o->ring.node, p);
+    EgoLinkChild(&o->ring.node, p);
     a->obj->ring.capacity = a->capacity;
     a->obj->ring.storage = a->storage;
     a->obj->ring.stride = a->stride;

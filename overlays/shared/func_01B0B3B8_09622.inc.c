@@ -1,9 +1,9 @@
 /* One function shared by containers 09622, 09693: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(P6DecayEffect *s0, void *s2) {
-    P6Messages6 args;
-    P6Node30 *s3 = &s0->origin;
-    P6Node30 *s4 = &s0->scale;
-    P6Obj150 *s5 = &s0->transform;
+void SHARED_FN(EgoDecayEffect *s0, void *s2) {
+    EgoMessages6 args;
+    EgoVec *s3 = &s0->origin;
+    EgoVec *s4 = &s0->scale;
+    EgoStdMat *s5 = &s0->transform;
 
     args[0] = s0;
     args[1] = (void *)SHARED_S1;

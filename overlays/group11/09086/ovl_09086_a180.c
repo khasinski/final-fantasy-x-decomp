@@ -2,13 +2,13 @@
 #include "vu0.h"
 #include "externs.h"
 
-extern P6NodeVt D_01B057B0;
+extern EgoClass D_01B057B0; /* EgoCamMat */
 extern void func_01B0A740(void *);
 extern void func_001D9F08(int);
 extern int func_001A6738(int);
 
 typedef struct {
-    P6Node node;        /* 0x000 */
+    EgoNode node;        /* 0x000 */
     u8 pad01C[0x110];
     void *p12C;         /* 0x12C */
     u8 pad130[0x10];
@@ -36,7 +36,7 @@ typedef struct {
 
 typedef struct {
     ObjA180 *obj;       /* 0x00 */
-    P6Node *parent;     /* 0x04 */
+    EgoNode *parent;     /* 0x04 */
     void *p08;          /* 0x08 */
     void *p0C;          /* 0x0C */
     void *p10;          /* 0x10 */
@@ -54,7 +54,7 @@ void func_01B0A180(ArgA180 *a0)
     void *s2 = s0->x1E0;
     void *s3 = s0->x1B0;
     void *s4 = s0->x180;
-    P6Node *p;
+    EgoNode *p;
 
     m[0] = s2;
     m[1] = 0;
@@ -145,5 +145,5 @@ void func_01B0A180(ArgA180 *a0)
     func_001D9F08(1);
     s0->w174 = func_001A6738(0);
 
-    a0->obj->node.vt = &D_01B057B0;
+    a0->obj->node.klass = &D_01B057B0;
 }

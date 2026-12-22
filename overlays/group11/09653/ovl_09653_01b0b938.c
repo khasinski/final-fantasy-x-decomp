@@ -50,7 +50,7 @@ extern ModelLight D_01B06D40;
 extern BlurNode D_01B06E40;
 extern ColorTransition D_01B06F40;
 extern u8 D_01B07000[];
-extern P5Chr D_01B070A0;
+extern EgoChr D_01B070A0;
 extern SceneTranslation D_01B07140;
 extern u8 D_01B07190[];
 extern Node30 D_01B07280[9];
@@ -81,7 +81,7 @@ extern void func_01B0F9D8(ColorAndScalarFade *);
 extern void func_01B0FA60(ColorTransitionInit *);
 extern void func_01B0FCA8(ColorTransitionMessage *);
 typedef struct {
-    P5Chr *object;
+    EgoChr *object;
     s32 bone;
     float *position;
 } BonePositionMessage_09653_01b0b938;
@@ -91,11 +91,11 @@ extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B11188(void *);
 extern void func_01B11290(void *);
 extern void func_01B14098(LightFadeWithThreshold *);
-extern void func_01B14B40(P6AttachArg *);
+extern void func_01B14B40(EgoAttachArg *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
 extern void func_01B163B0(ComponentTransformNode **);
-extern void func_01B163E8(P6Iter *);
+extern void func_01B163E8(EgoIter *);
 extern void func_01B16458(ComponentTransformNode **);
 extern void func_01B17C18(TransformNodeInit *);
 
@@ -107,7 +107,7 @@ extern void func_01B19490(AnimationNode **);
 
 typedef struct {
     ComponentTransformNode *object;
-    P6Node *parent;
+    EgoNode *parent;
     ComponentTransformNode *componentData;
     void *position;
     void *rotation;
@@ -116,7 +116,7 @@ typedef struct {
 
 typedef struct {
     ResourceNode *object;
-    P6Node *parent;
+    EgoNode *parent;
     ComponentTransformNode *source;
     void *target;
     struct Oef2Hdr *resource;
@@ -134,13 +134,13 @@ typedef struct {
 
 typedef union {
     ColorTransitionInit colorInit;
-    P6AttachArg scaleInit;
+    EgoAttachArg scaleInit;
     CharacterNodeInit character;
     ParticleTrackerInit tracker;
     BlurNodeInit blur;
     SceneTranslationInit translation;
     BonePositionMessage_09653_01b0b938 bonePosition;
-    P6Iter visit;
+    EgoIter visit;
     ColorTransitionMessage color;
     ColorAndScalarFade colorFade;
     LightFadeWithThreshold lightFade;
@@ -197,7 +197,7 @@ void func_01B0B938(ArgB938 *arg)
     SceneTranslation *p7140 = &D_01B07140;
     ParticleTracker *p5290 = &D_01B05290;
     ColorTransition *p6f40 = &D_01B06F40;
-    P5Chr *p70a0 = &D_01B070A0;
+    EgoChr *p70a0 = &D_01B070A0;
     Node30 *p73d0 = &D_01B07280[7];
     SceneCharacterTransform *p6be0 = &D_01B06BE0;
     Node30 *p7310 = &D_01B07280[3];
@@ -332,7 +332,7 @@ retry:
         }
         case 11: {
             Msg50 *m = &m50;
-            P6Node *par = (P6Node *)D_01B00D00;
+            EgoNode *par = (EgoNode *)D_01B00D00;
             m50.scaleInit.node = &p7280->node;
             m->scaleInit.parent = par;
             func_01B14B40(&m->scaleInit);
@@ -353,9 +353,9 @@ retry:
         case 12: {
             Msg50 *m = &m50;
             m50.scaleInit.node = &p73d0->node;
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             p73d0->v.w = 0.05f;
             p73d0->v.x = 1.0f;
             p73d0->v.y = 1.0f;
@@ -371,7 +371,7 @@ retry:
             }
             {
                 TypedTransformInit *xf = (TypedTransformInit *)m;
-                xf->parent = (P6Node *)D_01B00D00;
+                xf->parent = (EgoNode *)D_01B00D00;
                 ((TypedTransformInit *)&m50)->object = p7d00;
                 p73a0->v.w = 1.0f;
                 xf->componentData = &D_01B00AC0;
@@ -386,7 +386,7 @@ retry:
         case 13: {
             Msg50 *m = &m50;
             m50.scaleInit.node = &p7370->node;
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
             m50.bonePosition.bone = D_01B00850[0];
             m->bonePosition.object = p70a0;
@@ -394,7 +394,7 @@ retry:
             func_01B10BE0(&m->bonePosition);
             {
                 TypedTransformInit *xf = (TypedTransformInit *)m;
-                xf->parent = (P6Node *)D_01B00D00;
+                xf->parent = (EgoNode *)D_01B00D00;
                 ((TypedTransformInit *)&m50)->object = p7bb0;
                 p7370->v.w = 1.0f;
                 xf->componentData = &D_01B00AC0;
@@ -416,7 +416,7 @@ retry:
         case 22: {
             Msg50 *m = &m50;
             m->scaleInit.node = &p72b0->node;
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
             {
                 ComponentTransformNode *component = &D_01B00AC0;
@@ -453,9 +453,9 @@ retry:
         case 32: {
             Msg50 *m = &m50;
             m->colorInit.transition = p6f40;
-            m->colorInit.parent = (P6Node *)&D_01B00D40;
+            m->colorInit.parent = (EgoNode *)&D_01B00D40;
             func_01B0FA60(&m->colorInit);
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             p6f40->current.a = 128.0f;
             p6f40->current.r = p6f40->current.g = p6f40->current.b = 255.0f;
             p6f40->target.r = p6f40->target.g = p6f40->target.b = 255.0f;
@@ -463,7 +463,7 @@ retry:
             m->scaleInit.node = &p72e0->node;
             func_01B14B40(&m->scaleInit);
             func_002DD0B0(&p72e0->v.x, &p7140->node.v);
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             m50.scaleInit.node = &p7310->node;
             func_01B14B40(&m->scaleInit);
             m->transform.parent = D_01B00D00;
@@ -504,8 +504,8 @@ retry:
             goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         case 40: {
             Msg50 *m = &m50;
-            m50.scaleInit.node = (P6Node *)p7400;
-            m->scaleInit.parent = (P6Node *)D_01B00D00;
+            m50.scaleInit.node = (EgoNode *)p7400;
+            m->scaleInit.parent = (EgoNode *)D_01B00D00;
             func_01B14B40(&m->scaleInit);
             {
                 TypedTransformInit *xf = (TypedTransformInit *)m;
@@ -515,7 +515,7 @@ retry:
                 p7400->v.y = 1.0f;
                 p7400->v.z = 1.0f;
                 p7400->v.w = 0.12f;
-                xf->parent = (P6Node *)D_01B00D00;
+                xf->parent = (EgoNode *)D_01B00D00;
                 ((TypedTransformInit *)&m50)->position = firstLinkedSource;
                 ((TypedTransformInit *)&m50)->rotation = p7760;
                 ((TypedTransformInit *)&m50)->scale = p7400;
@@ -576,7 +576,7 @@ retry:
                     TypedResourceInit *res = (TypedResourceInit *)m;
                     struct Oef2Hdr *header = D_01B00848;
                     restartNode = &D_01B09B30[0];
-                    res->parent = (P6Node *)D_01B00D00;
+                    res->parent = (EgoNode *)D_01B00D00;
                     res->source = &D_01B00AC0;
                     ((TypedResourceInit *)&m50)->target = p7140;
                     ((TypedResourceInit *)&m50)->resource = header;
@@ -617,7 +617,7 @@ retry:
                     Msg50 *m = &m50;
                     TypedResourceInit *res = (TypedResourceInit *)m;
                     ResourceNode *node = &D_01B09B30[2];
-                    res->parent = (P6Node *)D_01B00D00;
+                    res->parent = (EgoNode *)D_01B00D00;
                     res->source = &D_01B00AC0;
                     ((TypedResourceInit *)&m50)->target = p5290;
                     ((TypedResourceInit *)&m50)->resource = D_01B00848;
@@ -672,7 +672,7 @@ retry:
                 {
                     TypedResourceInit *res = (TypedResourceInit *)m;
                     ResourceNode *node = &D_01B09B30[1];
-                    res->parent = (P6Node *)D_01B00D00;
+                    res->parent = (EgoNode *)D_01B00D00;
                     ((TypedResourceInit *)&m50)->source = p7bb0;
                     res->target = D_01B00A30;
                     ((TypedResourceInit *)&m50)->resource = D_01B00848;

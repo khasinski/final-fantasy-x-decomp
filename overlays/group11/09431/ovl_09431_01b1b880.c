@@ -12,10 +12,10 @@ extern void func_01B2BC98(void *a0);
 extern u8 D_01B008E0[];
 extern void *D_01B00640;
 
-void func_01B1B880(PositionTrail *trail, P6Obj150 *source)
+void func_01B1B880(PositionTrail *trail, EgoStdMat *source)
 {
     void *m[10];
-    P6RotNode30 *rotation;
+    EgoIVec *rotation;
 
     m[0] = trail;
     m[1] = func_01B1B290;

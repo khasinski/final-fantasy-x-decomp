@@ -1,21 +1,21 @@
 #include "p6_overlay.h"
 
-/* F2 TU rank 31: P6Obj150 transform update (node visit). Compiled with -O0. */
+/* F2 TU rank 31: EgoStdMat transform update (node visit). Compiled with -O0. */
 
-extern void (*D_01B026F0[])(P6Vec *m, P6IVec *ang);   /* euler-to-matrix, by P6Obj150.order */
+extern void (*D_01B026F0[])(EgoFloat4 *m, EgoInt4 *ang);   /* euler-to-matrix, by EgoStdMat.order */
 
-void func_01B09B18(P6Iter *it);
-void func_01B09D00(P6Vec *dst, P6Vec *a, P6Vec *b);
+void func_01B09B18(EgoIter *it);
+void func_01B09D00(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b);
 
-void func_01B09630(register P6Iter *it)
+void func_01B09630(register EgoIter *it)
 {
-    P6Obj150 *obj = (P6Obj150 *)it->cur;
-    P6Obj150 *parent = obj->u120.p.parent;
-    P6Vec scale;
-    P6Iter m0;
-    P6Iter m1;
-    P6Iter m2;
-    P6Iter m3;
+    EgoStdMat *obj = (EgoStdMat *)it->cur;
+    EgoStdMat *parent = obj->u120.p.parent;
+    EgoFloat4 scale;
+    EgoIter m0;
+    EgoIter m1;
+    EgoIter m2;
+    EgoIter m3;
 
     func_01B09B18(it);
     if (!(it->done & 1)) {
@@ -23,17 +23,17 @@ void func_01B09630(register P6Iter *it)
     }
     m0.cur = &obj->n0->node;
     m0.mark = it->mark;
-    m0.cur->vt->descriptor.methods[EGO_NODE_VISIT].visit(&m0);
+    m0.cur->klass->methods[EGO_NODE_VISIT].visit(&m0);
     m1.cur = &obj->n1->node;
     m1.mark = it->mark;
-    m1.cur->vt->descriptor.methods[EGO_NODE_VISIT].visit(&m1);
+    m1.cur->klass->methods[EGO_NODE_VISIT].visit(&m1);
     m2.cur = &obj->n2->node;
     m2.mark = it->mark;
-    m2.cur->vt->descriptor.methods[EGO_NODE_VISIT].visit(&m2);
+    m2.cur->klass->methods[EGO_NODE_VISIT].visit(&m2);
     if (obj->u120.p.parent != 0) {
         m3.cur = &obj->u120.p.parent->node;
         m3.mark = it->mark;
-        m3.cur->vt->descriptor.methods[EGO_NODE_VISIT].visit(&m3);
+        m3.cur->klass->methods[EGO_NODE_VISIT].visit(&m3);
     }
     D_01B026F0[obj->order](obj->m60, &obj->n1->v);
     func_002DD068(&scale, &obj->n2->v, obj->n2->v.w);

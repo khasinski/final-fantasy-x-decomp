@@ -8,7 +8,7 @@ typedef struct {
     int w20;
     float f24;
     float f28;
-    P6Obj150 *p2C;
+    EgoStdMat *p2C;
 } State3FF8;
 
 typedef struct {

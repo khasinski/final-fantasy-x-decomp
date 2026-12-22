@@ -3,30 +3,30 @@
 #include "vector_ops.h"
 
 typedef struct {
-    P5Chr *character;
-    P6Vec *out;
+    EgoChr *character;
+    EgoFloat4 *out;
 } TargetPositionCommand;
 
 typedef struct {
-    P5Chr *character;
-    P6IVec *out;
+    EgoChr *character;
+    EgoInt4 *out;
 } TargetRotationCommand;
 
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     TargetDrawable *drawable;
 } TargetDrawableCommand;
 
-extern P6NodeVt D_01B09EF0;
+extern EgoClass D_01B09EF0; /* EgoTgts */
 extern u8 D_01B00AB0[];
 extern void func_01B11B20(CharacterNodeInit *);
 extern void func_01B11768(TargetPositionCommand *);
 extern void func_01B11998(TargetPositionCommand *);
 extern void func_01B11810(TargetPositionCommand *);
-extern void func_01B15578(P6AttachArg *);
-extern void func_01B160E0(P6AttachArg *);
+extern void func_01B15578(EgoAttachArg *);
+extern void func_01B160E0(EgoAttachArg *);
 extern void func_01B16D98(ComponentTransformInit *);
-extern void func_01B16E20(P6Iter *);
+extern void func_01B16E20(EgoIter *);
 extern void func_01B11AB0(TargetRotationCommand *);
 extern void func_01B11420(TargetDrawableCommand *);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
@@ -48,23 +48,23 @@ static __inline__ void attach_character(void *object, void *parent, int id)
     func_01B11B20(&m);
 }
 
-static __inline__ void attach_vector(P6Node *node, P6Node *parent)
+static __inline__ void attach_vector(EgoNode *node, EgoNode *parent)
 {
-    P6AttachArg m;
+    EgoAttachArg m;
     m.node = node;
     m.parent = parent;
     func_01B15578(&m);
 }
 
-static __inline__ void attach_rotation(P6Node *node, P6Node *parent)
+static __inline__ void attach_rotation(EgoNode *node, EgoNode *parent)
 {
-    P6AttachArg m;
+    EgoAttachArg m;
     m.node = node;
     m.parent = parent;
     func_01B160E0(&m);
 }
 
-static __inline__ void get_position(P5Chr *character, P6Vec *out)
+static __inline__ void get_position(EgoChr *character, EgoFloat4 *out)
 {
     TargetPositionCommand m;
     m.character = character;
@@ -72,7 +72,7 @@ static __inline__ void get_position(P5Chr *character, P6Vec *out)
     func_01B11768(&m);
 }
 
-static __inline__ void get_position_r(P5Chr *character, P6Vec *out)
+static __inline__ void get_position_r(EgoChr *character, EgoFloat4 *out)
 {
     TargetPositionCommand m;
     m.out = out;
@@ -80,7 +80,7 @@ static __inline__ void get_position_r(P5Chr *character, P6Vec *out)
     func_01B11768(&m);
 }
 
-static __inline__ void get_ground2(P5Chr *character, P6Vec *out)
+static __inline__ void get_ground2(EgoChr *character, EgoFloat4 *out)
 {
     TargetPositionCommand m;
     m.out = out;
@@ -88,7 +88,7 @@ static __inline__ void get_ground2(P5Chr *character, P6Vec *out)
     func_01B11998(&m);
 }
 
-static __inline__ void get_center(P5Chr *character, P6Vec *out)
+static __inline__ void get_center(EgoChr *character, EgoFloat4 *out)
 {
     TargetPositionCommand m;
     m.out = out;
@@ -96,7 +96,7 @@ static __inline__ void get_center(P5Chr *character, P6Vec *out)
     func_01B11810(&m);
 }
 
-static __inline__ void get_rotation(P5Chr *character, P6IVec *out)
+static __inline__ void get_rotation(EgoChr *character, EgoInt4 *out)
 {
     TargetRotationCommand m;
     m.character = character;
@@ -104,7 +104,7 @@ static __inline__ void get_rotation(P5Chr *character, P6IVec *out)
     func_01B11AB0(&m);
 }
 
-static __inline__ void link_transform(void *object, P6Node *parent, void *data, void *position, void *rotation, void *scale)
+static __inline__ void link_transform(void *object, EgoNode *parent, void *data, void *position, void *rotation, void *scale)
 {
     ComponentTransformInit m;
     m.object = object;
@@ -116,7 +116,7 @@ static __inline__ void link_transform(void *object, P6Node *parent, void *data, 
     func_01B16D98(&m);
 }
 
-static __inline__ void link_group_transform(void *object, P6Node *parent, void *position, void *rotation, void *scale)
+static __inline__ void link_group_transform(void *object, EgoNode *parent, void *position, void *rotation, void *scale)
 {
     ComponentTransformInit m;
     m.object = object;
@@ -128,15 +128,15 @@ static __inline__ void link_group_transform(void *object, P6Node *parent, void *
     func_01B16D98(&m);
 }
 
-static __inline__ void visit_nodes(P6Node *node, int mark)
+static __inline__ void visit_nodes(EgoNode *node, int mark)
 {
-    P6Iter m;
+    EgoIter m;
     m.cur = node;
     m.mark = mark;
     func_01B16E20(&m);
 }
 
-static __inline__ void attach_drawable(P5Chr *character, TargetDrawable *drawable)
+static __inline__ void attach_drawable(EgoChr *character, TargetDrawable *drawable)
 {
     TargetDrawableCommand m;
     m.character = character;
@@ -146,14 +146,14 @@ static __inline__ void attach_drawable(P5Chr *character, TargetDrawable *drawabl
 
 void func_01B0E198(TargetGroupInit *args)
 {
-    P6Vec matrix[4], position, sum;
-    P6Node *node = &args->group->node;
+    EgoFloat4 matrix[4], position, sum;
+    EgoNode *node = &args->group->node;
     TargetGroup *group;
     Target *target;
-    P6Node *parent = args->parent;
+    EgoNode *parent = args->parent;
     int i;
 
-    node->vt = &D_01B09EF0;
+    node->klass = &D_01B09EF0;
     node->mark = 0xff;
     node->last = node;
     node->first = node;

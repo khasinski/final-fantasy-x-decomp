@@ -9,66 +9,66 @@ typedef struct {
     s32 animation;
     s32 word58;
     u8 pad5C[0x44];
-} P6PairActor;
+} EgoPairActor;
 
 typedef struct {
     s32 first, second;
-} P6PairModes;
+} EgoPairModes;
 
 typedef struct {
     u8 pad00[0x18];
     u32 state;
     s32 timer, side;
-    P6PairActor *actor;
+    EgoPairActor *actor;
     u8 pad28[8];
-    P6Node30 origin, scale;
-    P6Node30 *secondOrigin;
+    EgoVec origin, scale;
+    EgoVec *secondOrigin;
     u8 pad94[12];
-    P6Node30 secondScale;
-} P6PairState;
+    EgoVec secondScale;
+} EgoPairState;
 
 typedef struct {
-    P6PairState common;
-    P6Obj150 first, second;
+    EgoPairState common;
+    EgoStdMat first, second;
     u8 firstEffect[0x100], secondEffect[0x100];
-} P6Pair9622;
+} EgoPair9622;
 
 typedef struct {
-    P6PairState common;
+    EgoPairState common;
     u8 padD0[0x90];
-    P6Obj150 first, second;
-    P6Obj150 *parent;
+    EgoStdMat first, second;
+    EgoStdMat *parent;
     u8 pad404[12];
     u8 firstEffect[0x100], secondEffect[0x100];
-} P6Pair9693;
+} EgoPair9693;
 
 typedef struct {
     void *task;
-    P6Pair9622 *work;
-} P6PairTask9622;
+    EgoPair9622 *work;
+} EgoPairTask9622;
 
 typedef struct {
     void *task;
-    P6Pair9693 *work;
-} P6PairTask9693;
+    EgoPair9693 *work;
+} EgoPairTask9693;
 
 typedef struct {
     u8 pad00[0x18];
     u32 state;
     s32 timer;
-    P6Node30 origin;
+    EgoVec origin;
     u8 pad50[4];
     float remaining;
     u8 pad58[8];
-    P6Node30 scale;
-    P6Obj150 transform;
+    EgoVec scale;
+    EgoStdMat transform;
     u8 effect[0x100];
-} P6DecayEffect;
+} EgoDecayEffect;
 
 typedef struct {
     void *task;
-    P6DecayEffect *work;
-} P6DecayTask;
+    EgoDecayEffect *work;
+} EgoDecayTask;
 
 typedef struct {
     u8 col[8];
@@ -78,8 +78,8 @@ typedef struct {
 } PairPalette;
 
 typedef struct {
-    P6Node30 position;
-    P6Vec offset;
+    EgoVec position;
+    EgoFloat4 offset;
     u8 pad40[0x10];
 } PairOrigin;
 

@@ -1,15 +1,15 @@
 #include "p6_short_visit.h"
 #include "script.h"
 
-extern void func_01B07E80(P6ShortVisit *);
+extern void func_01B07E80(EgoShortVisit *);
 
-void func_01B08030(P6ShortVisit *arg)
+void func_01B08030(EgoShortVisit *arg)
 {
-    P6VisitShortChildren(arg);
+    EgoVisitShortChildren(arg);
     if (arg->done & 1) {
         OrbitFollower *o = (OrbitFollower *)arg->cur;
         union {
-            P6ShortVisit w;
+            EgoShortVisit w;
             OrbitCommand s;
         } tmp;
         tmp.w.cur = &o->basis->node;

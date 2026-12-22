@@ -3,7 +3,7 @@
 
 
 
-void func_01B04D48(EffectBatch *s4, P6Obj150 *s5, P6Obj150 *s8, void *s7, P6Node30 *s6) {
+void func_01B04D48(EffectBatch *s4, EgoStdMat *s5, EgoStdMat *s8, void *s7, EgoVec *s6) {
     s32 i;
 
     EffectArgs args;

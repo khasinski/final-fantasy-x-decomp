@@ -34,22 +34,22 @@ typedef struct {
 } Obj4280_09114_b778;
 
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     const float *position;
 } CharacterPositionInput;
 
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     float *vector;
 } CharacterVectorOutput;
 
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     s32 *angles;
 } CharacterAnglesOutput;
 
 typedef struct {
-    P5Chr *character;
+    EgoChr *character;
     float value;
 } CharacterScalar;
 
@@ -119,10 +119,10 @@ typedef union {
 } SceneCommand;
 
 extern s32 D_01B00B84;
-extern P6Node30 D_01B00CA0;
+extern EgoVec D_01B00CA0;
 extern SceneVectorNode D_01B00CD0;
 extern ComponentTransformNode D_01B00D30;
-extern P6Node D_01B00F90;
+extern EgoNode D_01B00F90;
 extern u8 D_01B00FB0[];
 extern SceneVectorNode D_01B00FF0;
 extern SceneVectorNode D_01B01020;
@@ -132,7 +132,7 @@ extern Obj4280_09114_b778 D_01B04280;
 extern BlurNode D_01B04330;
 extern CameraTargetState D_01B043B0;
 extern ColorTransition D_01B04A90;
-extern P5Chr D_01B04AF0;
+extern EgoChr D_01B04AF0;
 extern SceneTranslation D_01B04C80[4];
 extern SceneVectorNode D_01B04EB0[10];
 extern SceneRotationNode D_01B05120[5];
@@ -214,7 +214,7 @@ void ovl_09114_b778(ArgB778 *update)
         break;
 
     case 150: {
-        P5Chr *p4af0 = &D_01B04AF0;
+        EgoChr *p4af0 = &D_01B04AF0;
         /* DEBT(REG): Retain the position buffer in s4 across the scene lookup. */
         register float *characterPosition asm("$20");
         SceneCommand *first = &work.first;

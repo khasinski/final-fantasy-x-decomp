@@ -4,20 +4,20 @@
 #include "sprite_ring.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     float position[4];
 } SpriteOrigin;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x84];
     float basis[12];
     float translation[4];
 } SpriteAnchor;
 
 typedef struct {
-    P6RingNode ring;
+    EgoRing ring;
     u8 pad38[8];
     float direction[4];
     SpriteOrigin *origin;
@@ -27,18 +27,18 @@ typedef struct {
     int live;
     u8 pad68[8];
     SpriteParticle particles[128];
-} AnchorEmitter;
+} EgoAncBldAnchor;
 
 typedef struct {
-    AnchorEmitter *object;
-    P6Node *parent;
+    EgoAncBldAnchor *object;
+    EgoNode *parent;
     SpriteParticle *storage;
     u16 capacity;
     u16 stride;
     SpriteOrigin *origin;
     SpriteAnchor *transform;
-} AnchorEmitterInit;
+} EgoAncBldAnchorInit;
 
-void func_01B0A870(AnchorEmitterInit *init);
+void func_01B0A870(EgoAncBldAnchorInit *init);
 
 #endif

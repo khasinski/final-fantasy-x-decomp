@@ -1,10 +1,10 @@
 #include "p6_overlay.h"
 #include "p6_attach.h"
 
-extern P6NodeVt g_vt_dc20;
+extern EgoClass g_vt_dc20; /* EgoThLine */
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x10];
     float f2C;
     void *p30;
@@ -14,14 +14,14 @@ typedef struct {
 
 typedef struct {
     ObjDC20 *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *p08;
 } ArgDC20;
 
 void func_01B0DC20(ArgDC20 *a)
 {
-    P6LinkChild(&a->obj->node, a->parent);
-    a->obj->node.vt = &g_vt_dc20;
+    EgoLinkChild(&a->obj->node, a->parent);
+    a->obj->node.klass = &g_vt_dc20;
     a->obj->p30 = a->p08;
     a->obj->f2C = 1.0f;
     a->obj->w38 = 0;

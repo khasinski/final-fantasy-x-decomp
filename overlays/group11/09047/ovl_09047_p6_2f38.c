@@ -6,7 +6,7 @@ extern void func_01B02BE8(EgoTaskCall *);
 extern void func_01B0B8A8(EgoTaskInit *);
 extern void func_01B0BCB0(EgoTaskArg *);
 
-void func_01B02F38(P6GroupEffect *eff)
+void func_01B02F38(EgoGroupEffect *eff)
 {
     union {
         EgoTaskInit init;

@@ -17,7 +17,7 @@ int func_01B072D8(int id);
 
 void func_01B04A98(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     Chr *w; /* DEBT(PADDING): unused, keeps r at 8(s8) like func_01B04AE8 */
     int r;
 
@@ -28,7 +28,7 @@ void func_01B04A98(register P5Args *a)
 
 void func_01B04AE8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     Chr *w;
     int r;
 
@@ -49,7 +49,7 @@ void func_01B04AE8(register P5Args *a)
 
 void func_01B04BB0(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     if (c->flags & 1) {
@@ -64,7 +64,7 @@ void func_01B04BB0(register P5Args *a)
 
 void func_01B04CA0(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     if (c->flags & 1) {
@@ -87,7 +87,7 @@ void func_01B04CA0(register P5Args *a)
 
 void func_01B04DE0(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -101,7 +101,7 @@ void func_01B04DE0(register P5Args *a)
 
 void func_01B04E70(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -111,7 +111,7 @@ void func_01B04E70(register P5Args *a)
 
 void func_01B04EC8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     Chr *w;
     int r;
 
@@ -138,7 +138,7 @@ void func_01B04EC8(register P5Args *a)
 
 void func_01B04FF8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -148,7 +148,7 @@ void func_01B04FF8(register P5Args *a)
 
 void func_01B05058(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -162,7 +162,7 @@ void func_01B05058(register P5Args *a)
 
 void func_01B050F0(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -172,7 +172,7 @@ void func_01B050F0(register P5Args *a)
 
 void func_01B05150(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec pos;
 
     c = a->c;
@@ -193,7 +193,7 @@ void func_01B05150(register P5Args *a)
 
 void func_01B05250(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -206,7 +206,7 @@ void func_01B05250(register P5Args *a)
 
 void func_01B052C8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     Ch_SetOrgMatrix(c->chr, (s32)a->a[0].org->mtxA0);
@@ -216,7 +216,7 @@ void func_01B052C8(register P5Args *a)
 
 void func_01B05340(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -231,7 +231,7 @@ void func_01B05340(register P5Args *a)
 
 void func_01B053E8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     if (c->flags & 1) {
@@ -244,7 +244,7 @@ void func_01B053E8(register P5Args *a)
 
 void func_01B05488(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     if (c->flags & 1) {
@@ -258,7 +258,7 @@ void func_01B05488(register P5Args *a)
 
 void func_01B05538(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     if (c->flags & 1) {
@@ -273,7 +273,7 @@ void func_01B05538(register P5Args *a)
 
 void func_01B05600(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec p;
     P5Vec q;
 
@@ -289,7 +289,7 @@ void func_01B05600(register P5Args *a)
 
 void func_01B056B8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec p;
     P5Vec q;
     float cs;
@@ -314,7 +314,7 @@ void func_01B056B8(register P5Args *a)
 
 void func_01B05818(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec p;
     P5Vec q;
     float cs;
@@ -338,7 +338,7 @@ void func_01B05818(register P5Args *a)
 
 void func_01B05960(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec p;
 
     c = a->c;
@@ -353,7 +353,7 @@ void func_01B05960(register P5Args *a)
 
 void func_01B05A38(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
 
     c = a->c;
     a->a[0].ip[0] = a->a[0].ip[2] = 0;
@@ -366,7 +366,7 @@ void func_01B05A38(register P5Args *a)
 
 void func_01B05AF8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec p;
     int r;
 
@@ -382,7 +382,7 @@ void func_01B05AF8(register P5Args *a)
 
 void func_01B05BB8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -395,7 +395,7 @@ void func_01B05BB8(register P5Args *a)
 
 void func_01B05C30(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec d;
     float f;
 
@@ -417,7 +417,7 @@ void func_01B05C30(register P5Args *a)
 
 void func_01B05DC8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     P5Vec d;
     float f;
 
@@ -464,7 +464,7 @@ void func_01B06058(register P5Args *a)
 
 void func_01B060D8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -482,7 +482,7 @@ void func_01B060D8(register P5Args *a)
 
 void func_01B061A8(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -499,7 +499,7 @@ void func_01B061A8(register P5Args *a)
 
 void func_01B06268(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->c;
@@ -624,7 +624,7 @@ void func_01B06780(register P5Args *a)
 
 void func_01B067D0(register CharacterNodeInit *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     int r;
 
     c = a->object;
@@ -647,7 +647,7 @@ void func_01B067D0(register CharacterNodeInit *a)
 void func_01B068E0(register P5Args *a)
 {
     func_01B03A40(a);
-    a->c->p00 = &D_01B02650;
+    a->c->klass = &D_01B02650;
     a->c->flags = a->a[2].b;
     a->c->chr = a->a[1].chr;
     a->c->flags |= 0x80;
@@ -656,7 +656,7 @@ void func_01B068E0(register P5Args *a)
 
 void func_01B06970(register P5Args *a)
 {
-    P5Chr *c;
+    EgoChr *c;
     Chr *w;
     int r;
 
@@ -693,7 +693,7 @@ void func_01B06B40(register P5Args *a)
 {
     P5Vec p;
     P5Vec q;
-    P5Chr *c;
+    EgoChr *c;
     float g;
     P5Msg m;
     int w;

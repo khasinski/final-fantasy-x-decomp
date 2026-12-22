@@ -6,7 +6,7 @@ typedef struct {
 } MotionVector_09230_3610;
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     MotionVector_09230_3610 position;
     u8 pad2C[4];
@@ -14,9 +14,9 @@ typedef struct {
     MotionVector_09230_3610 acceleration;
 } MotionNode_09230_3610;
 
-void func_01B03610(P6ShortVisit *arg)
+void func_01B03610(EgoShortVisit *arg)
 {
-    P6VisitShortChildren(arg);
+    EgoVisitShortChildren(arg);
     if (arg->done & 1) {
         MotionNode_09230_3610 *o = (MotionNode_09230_3610 *)arg->cur;
         o->velocity.x += o->acceleration.x;
