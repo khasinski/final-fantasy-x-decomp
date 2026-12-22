@@ -216,12 +216,12 @@ void MsCameraProcess(void)
             rec = (MsCameraTrack *)((u8 *)cam->rec + j * sz);
             area = &rec->area[k];
             if (g_MsCameraMatrixOverride != 0) {
-                __asm__ volatile("lq $8, 0(%1)" : : "r"(rec->v50), "r"(&g_MsCameraOverridePoints[j]) : "$8", "memory"); /* DEBT(ORDER) */
-                __asm__ volatile("sq $8, 0(%0)" : : "r"(rec->v50), "r"(&g_MsCameraOverridePoints[j]) : "memory");
-                __asm__ volatile("lq $8, 0(%1)" : : "r"(rec->v20), "r"(rec->v50) : "$8", "memory"); /* DEBT(ORDER) */
-                __asm__ volatile("sq $8, 0(%0)" : : "r"(rec->v20), "r"(rec->v50) : "memory");
-                __asm__ volatile("lq $8, 0(%1)" : : "r"(rec->v10), "r"(rec->v20) : "$8", "memory"); /* DEBT(ORDER) */
-                __asm__ volatile("sq $8, 0(%0)" : : "r"(rec->v10), "r"(rec->v20) : "memory");
+                MMI_ASM_LQ_IN2(8, 0, 1, rec->v50, &g_MsCameraOverridePoints[j]); /* DEBT(ORDER) */
+                MMI_ASM_SQ_IN2(8, 0, 0, rec->v50, &g_MsCameraOverridePoints[j]);
+                MMI_ASM_LQ_IN2(8, 0, 1, rec->v20, rec->v50); /* DEBT(ORDER) */
+                MMI_ASM_SQ_IN2(8, 0, 0, rec->v20, rec->v50);
+                MMI_ASM_LQ_IN2(8, 0, 1, rec->v10, rec->v20); /* DEBT(ORDER) */
+                MMI_ASM_SQ_IN2(8, 0, 0, rec->v10, rec->v20);
                 continue;
             }
             if (area->b02 == 0) {
@@ -264,10 +264,10 @@ void MsCameraProcess(void)
                     }
                 }
             }
-            __asm__ volatile("lq $8, 0(%0)" : : "r"(rec->v50) : "$8", "memory"); /* DEBT(ORDER) */
-            __asm__ volatile("sq $8, 0(%0)" : : "r"(rec->v20) : "memory");
-            __asm__ volatile("lq $8, 0(%0)" : : "r"(rec->v50) : "$8", "memory"); /* DEBT(ORDER) */
-            __asm__ volatile("sq $8, 0(%0)" : : "r"(area->v80) : "memory");
+            MMI_ASM_LQ(8, 0, rec->v50); /* DEBT(ORDER) */
+            MMI_ASM_SQ(8, 0, rec->v20);
+            MMI_ASM_LQ(8, 0, rec->v50); /* DEBT(ORDER) */
+            MMI_ASM_SQ(8, 0, area->v80);
             for (m = 0; m < 3; m++) {
                 if (rec->e5B0[m].mode != 0) {
                     float *p;
@@ -1833,15 +1833,14 @@ ScriptSpline *MsCameraGetSplineAddress(int side)
     return ((MsCameraArea *)(area + offsetof(MsCameraTrack, area)))->obj;
 }
 
-/* DEBT(CAST) */
-void MsSetCameraMatrix(float f, s32 a, sptr b, sptr c, sptr d, sptr e) {
+void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e) {
     s32 temp_4;
 
     temp_4 = a & 1;
     g_MsCameraMatrixOverride = temp_4;
     if (temp_4 != 0) {
-        sceVu0CopyMatrix(g_ScreenMatrix, (void *) b);
-        sceVu0CopyMatrix(D_003142A0, (void *) c);
+        sceVu0CopyMatrix(g_ScreenMatrix, b);
+        sceVu0CopyMatrix(D_003142A0, c);
         MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[0], d);
         MMI_COPY_VEC_T0(&g_MsCameraOverridePoints[1], e);
         g_MsCameraOverrideDepth = f;

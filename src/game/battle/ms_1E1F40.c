@@ -46,7 +46,7 @@ Q4Node *MsSEP3DFind(int key) {
 
 extern s8 g_BtlSep3dOff;
 
-int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
+int MsSEP3Dregist(int mode, int id, int key, int flag, float *pos)
 {
     Q4Node *node;
     Q4Node *found;

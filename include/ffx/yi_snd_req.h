@@ -121,7 +121,7 @@ void rcbgSceneDrawLayerChadist(W3Pool *p);
 
 void rcbgSceneFini(W3Pool *p);
 #ifndef FFX_V1_H
-void MsSetCameraMatrix(float f, int a, sptr b, sptr c, sptr d, sptr e);
+void MsSetCameraMatrix(float f, int a, void *b, void *c, void *d, void *e);
 #endif
 
 void rcbgSceneAddObject(W3Pool *p, W3Item *o);

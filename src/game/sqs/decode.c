@@ -169,7 +169,7 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
 
 extern float g_MovieCameraScreenDepth;
 void MsCameraMatrix(void *a, void *b, void *c, void *d, float f);
-void MsSetCameraMatrix(float f, s32 a, sptr b, sptr c, sptr d, sptr e);
+void MsSetCameraMatrix(float f, s32 a, void *b, void *c, void *d, void *e);
 void yiRenderEnable(int a);
 void yiSetOverrideMatrix(void *a, void *b);
 
@@ -179,7 +179,7 @@ void set_movie_matrix_sub(S58FE54 *a)
 
     g_MovieCameraScreenDepth = a->f50510;
     MsCameraMatrix(a->m0, a->v0, a->v1, a->v2, 0.0f);
-    MsSetCameraMatrix(a->f50510, 1, (sptr)a->m1, (sptr)a->m0, (sptr)a->v1, (sptr)a->v0);
+    MsSetCameraMatrix(a->f50510, 1, a->m1, a->m0, a->v1, a->v0);
     switch (a->b50773) {
     case 1:
         if (a->w50528 >= 0x406) {

@@ -5,7 +5,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/battle_party_stats.h"
 #include "ffx/yi_snd_req.h"
-#include "vu0.h"
+#include "ms_vu0.h"
 
 int MsCameraCheckShake(int id, int which) {
     int r = 0;
@@ -41,92 +41,43 @@ int MsScreenCheckShake(u32 i) {
     return r;
 }
 
-static inline void msLoadBasis(const Vec4 *matrix)
-{
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)"
-                     :
-                     : "r"(matrix)
-                     : "memory");
-}
-
-#define MS_TRANSFORM_COLUMN(out, in) do { \
-    VU0_OP("vmulax.xyzw ACC, $vf4, $vf" #in "x"); \
-    VU0_OP("vmadday.xyzw ACC, $vf5, $vf" #in "y"); \
-    VU0_OP("vmaddaz.xyzw ACC, $vf6, $vf" #in "z"); \
-    VU0_OP("vmaddw.xyzw $vf" #out ", $vf7, $vf" #in "w"); \
-} while (0)
-
-static inline void msNormalizeVector(void)
-{
-    __asm__ volatile("vmul.xyz $vf5, $vf4, $vf4\n"
-                     "vaddy.x  $vf5, $vf5, $vf5y\n"
-                     "vaddz.x  $vf5, $vf5, $vf5z\n"
-                     "vrsqrt   Q, $vf0w, $vf5x\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf4, $vf4, Q");
-}
-
 void MsMulMatrix(Vec4 *dst, const Vec4 *matrix, const Vec4 *rhs)
 {
-    msLoadBasis(matrix);
-    __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                     "lqc2     $vf9, 0x10(%0)"
-                     :
-                     : "r"(rhs)
-                     : "memory");
-    MS_TRANSFORM_COLUMN(12, 8);
-    __asm__ volatile("lqc2 $vf10, 0x20(%0)" : : "r"(rhs) : "memory");
-    MS_TRANSFORM_COLUMN(13, 9);
-    __asm__ volatile("sqc2     $vf12, 0(%0)\n"
-                     "lqc2     $vf11, 0x30(%1)"
-                     :
-                     : "r"(dst), "r"(rhs)
-                     : "memory");
-    MS_TRANSFORM_COLUMN(14, 10);
-    __asm__ volatile("sqc2 $vf13, 0x10(%0)" : : "r"(dst) : "memory");
-    MS_TRANSFORM_COLUMN(15, 11);
-    __asm__ volatile("sqc2     $vf14, 0x20(%0)\n"
-                     "sqc2     $vf15, 0x30(%0)"
-                     :
-                     : "r"(dst)
-                     : "memory");
+    ms_load_matrix(matrix);
+    VU0_LQC2(8, 0, rhs);
+    VU0_LQC2(9, 0x10, rhs);
+    MS_TRANSFORM(12, 8);
+    VU0_LQC2(10, 0x20, rhs);
+    MS_TRANSFORM(13, 9);
+    VU0_SQC2(12, 0, dst);
+    VU0_LQC2(11, 0x30, rhs);
+    MS_TRANSFORM(14, 10);
+    VU0_SQC2(13, 0x10, dst);
+    MS_TRANSFORM(15, 11);
+    VU0_SQC2(14, 0x20, dst);
+    VU0_SQC2(15, 0x30, dst);
 }
 
 void MsApplyMatrix(Vec4 *dst, const Vec4 *matrix, const Vec4 *src)
 {
-    msLoadBasis(matrix);
-    __asm__ volatile("lqc2 $vf8, 0(%0)" : : "r"(src) : "memory");
-    MS_TRANSFORM_COLUMN(12, 8);
-    __asm__ volatile("sqc2 $vf12, 0(%0)" : : "r"(dst) : "memory");
+    ms_load_matrix(matrix);
+    VU0_LQC2(8, 0, src);
+    MS_TRANSFORM(12, 8);
+    VU0_SQC2(12, 0, dst);
 }
 
 void MsVectorNormal(float *dst, const float *src)
 {
-    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(src) : "memory");
-    msNormalizeVector();
-    __asm__ volatile("sqc2 $vf4, 0(%0)" : : "r"(dst) : "memory");
+    VU0_LQC2(4, 0, src);
+    ms_normalize();
+    VU0_SQC2(4, 0, dst);
 }
 
 void MsVectorNormal2(float *dst, float *src, float *origin, float scale)
 {
-    u32 scaleBits;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf4, 0(%2)\n"
-                     "lqc2     $vf6, 0(%3)\n"
-                     "vsub.xyz $vf4, $vf4, $vf6\n"
-                     "qmtc2.ni %0, $vf6"
-                     : "=&r"(scaleBits)
-                     : "f"(scale), "r"(src), "r"(origin)
-                     : "memory");
-    msNormalizeVector();
-    __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf6x\n"
-                     "sqc2     $vf4, 0(%0)"
-                     :
-                     : "r"(dst)
-                     : "memory");
+    ms_load_direction(src, origin, scale);
+    ms_normalize();
+    ms_store_scaled(dst);
 }
 
 void MsMiddlePoint(float *dst, float *a, float *b, float weightA, float weightB)
@@ -141,16 +92,10 @@ static __inline__ float vectorLength(int includeY)
     volatile float saved; /* DEBT(FAKE): Both reads of the stacked VU result occur in the original. */
 
     if (includeY) {
-        VU0_OP("vmul.xyz $vf5, $vf4, $vf4");
-        VU0_OP("vaddy.x $vf5, $vf5, $vf5y");
+        result = ms_length_xyz();
     } else {
-        VU0_OP("vmul.xz $vf5, $vf4, $vf4");
+        result = ms_length_xz();
     }
-    VU0_OP("vaddz.x $vf5, $vf5, $vf5z");
-    VU0_OP("vsqrt Q, $vf5x");
-    VU0_OP("vwaitq");
-    VU0_OP("vaddq.xyzw $vf5, $vf0, Q");
-    VU0_QMFC2_NI(result, 5);
     saved = result;
     saved;
     return saved;
@@ -170,64 +115,32 @@ float MsVectorLen2D(float *v)
 
 float MsPointLen2D(float *a, float *b)
 {
-    VU0_LQC2(4, 0, a);
-    VU0_LQC2(6, 0, b);
-    VU0_OP("vsub.xz $vf4, $vf4, $vf6");
+    MS_LOAD_DELTA_XZ(a, b);
     return vectorLength(0);
 }
 
 float MsPointLen(float *a, float *b)
 {
-    VU0_LQC2(4, 0, a);
-    VU0_LQC2(6, 0, b);
-    VU0_OP("vsub.xyz $vf4, $vf4, $vf6");
+    MS_LOAD_DELTA_XYZ(a, b);
     return vectorLength(1);
 }
 
 void MsAddPoint(float *dst, float *a, float *b)
 {
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%1)\n"
-                     "vadd.xyz $vf6, $vf4, $vf5\n"
-                     "sqc2     $vf6, 0(%2)"
-                     :
-                     : "r"(a), "r"(b), "r"(dst)
-                     : "memory");
+    vu0_add_xyz_vf4(dst, a, b);
 }
 
 void MsSubPoint(float *dst, float *a, float *b)
 {
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%1)\n"
-                     "vsub.xyz $vf6, $vf4, $vf5\n"
-                     "sqc2     $vf6, 0(%2)"
-                     :
-                     : "r"(a), "r"(b), "r"(dst)
-                     : "memory");
+    vu0_sub_xyz_vf4(dst, a, b);
 }
 
 void MsApplyMatrixTrans(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
 {
-    msLoadBasis(matrix);
-    __asm__ volatile("lqc2     $vf12, 0(%0)\n"
-                     "vsub.xyzw $vf8, $vf8, $vf8\n"
-                     "vaddw.x  $vf8, $vf0, $vf0w\n"
-                     "vsub.xyzw $vf9, $vf9, $vf9\n"
-                     "vaddw.y  $vf9, $vf0, $vf0w\n"
-                     "vsub.xyzw $vf10, $vf10, $vf10\n"
-                     "vaddw.z  $vf10, $vf0, $vf0w\n"
-                     "vadd.xyzw $vf11, $vf0, $vf12"
-                     :
-                     : "r"(translation)
-                     : "memory");
-    MS_TRANSFORM_COLUMN(11, 11);
-    __asm__ volatile("sqc2     $vf8, 0(%0)\n"
-                     "sqc2     $vf9, 0x10(%0)\n"
-                     "sqc2     $vf10, 0x20(%0)\n"
-                     "sqc2     $vf11, 0x30(%0)"
-                     :
-                     : "r"(dst)
-                     : "memory");
+    ms_load_matrix(matrix);
+    ms_load_translation(translation);
+    MS_TRANSFORM(11, 11);
+    ms_store_translation(dst);
 }
 
 float func_002E8648(float);
@@ -237,22 +150,7 @@ float MsRotTransPers(s32 *dst, float *m, float *v, int unusedMode)
 {
     float out[4];
 
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)\n"
-                     "lqc2     $vf8, 0x0(%1)\n"
-                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                     "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
-                     "vdiv     Q, $vf0w, $vf12w\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf12, $vf12, Q\n"
-                     "sqc2     $vf12, 0x0(%2)"
-                     :
-                     : "r"(m), "r"(v), "r"(out)
-                     : "memory");
+    ms_project_point(out, m, v);
     dst[0] = (s32)(out[0] * 16.0);
     dst[1] = (s32)(out[1] * 16.0);
     dst[3] = (s32)out[3];
@@ -275,31 +173,7 @@ void MsRotMatrixX(float *dst, float *src, float a)
     v1[2] = c;
     p1 = v1;
     v1[1] = ns;
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)\n"
-                     "lqc2     $vf8, 0x0(%1)\n"
-                     "lqc2     $vf9, 0x0(%2)\n"
-                     "vmulay.yz ACC, $vf8, $vf4y\n"
-                     "vmaddz.yz $vf10, $vf9, $vf4z\n"
-                     "vmove.xw $vf10, $vf4\n"
-                     "sqc2     $vf10, 0x0(%3)\n"
-                     "vmulay.yz ACC, $vf8, $vf5y\n"
-                     "vmaddz.yz $vf11, $vf9, $vf5z\n"
-                     "vmove.xw $vf11, $vf5\n"
-                     "sqc2     $vf11, 0x10(%3)\n"
-                     "vmulay.yz ACC, $vf8, $vf6y\n"
-                     "vmaddz.yz $vf12, $vf9, $vf6z\n"
-                     "vmove.xw $vf12, $vf6\n"
-                     "sqc2     $vf12, 0x20(%3)\n"
-                     "vmulay.yz ACC, $vf8, $vf7y\n"
-                     "vmaddz.yz $vf13, $vf9, $vf7z\n"
-                     "vmove.xw $vf13, $vf7\n"
-                     "sqc2     $vf13, 0x30(%3)"
-                     :
-                     : "r"(src), "r"(v0), "r"(p1), "r"(dst)
-                     : "memory");
+    MS_ROTATE_MATRIX_X(dst, src, v0, p1);
 }
 
 void MsRotMatrixY(float *dst, float *src, float a)
@@ -317,31 +191,7 @@ void MsRotMatrixY(float *dst, float *src, float a)
     v1[2] = c;
     p1 = v1;
     v1[0] = ns;
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)\n"
-                     "lqc2     $vf8, 0x0(%1)\n"
-                     "lqc2     $vf9, 0x0(%2)\n"
-                     "vmulax.xz ACC, $vf8, $vf4x\n"
-                     "vmaddz.xz $vf10, $vf9, $vf4z\n"
-                     "vmove.yw $vf10, $vf4\n"
-                     "sqc2     $vf10, 0x0(%3)\n"
-                     "vmulax.xz ACC, $vf8, $vf5x\n"
-                     "vmaddz.xz $vf11, $vf9, $vf5z\n"
-                     "vmove.yw $vf11, $vf5\n"
-                     "sqc2     $vf11, 0x10(%3)\n"
-                     "vmulax.xz ACC, $vf8, $vf6x\n"
-                     "vmaddz.xz $vf12, $vf9, $vf6z\n"
-                     "vmove.yw $vf12, $vf6\n"
-                     "sqc2     $vf12, 0x20(%3)\n"
-                     "vmulax.xz ACC, $vf8, $vf7x\n"
-                     "vmaddz.xz $vf13, $vf9, $vf7z\n"
-                     "vmove.yw $vf13, $vf7\n"
-                     "sqc2     $vf13, 0x30(%3)"
-                     :
-                     : "r"(src), "r"(v0), "r"(p1), "r"(dst)
-                     : "memory");
+    MS_ROTATE_MATRIX_Y(dst, src, v0, p1);
 }
 
 void MsRotMatrixZ(float *dst, float *src, float a)
@@ -359,31 +209,7 @@ void MsRotMatrixZ(float *dst, float *src, float a)
     v1[1] = c;
     p1 = v1;
     v1[0] = ns;
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)\n"
-                     "lqc2     $vf8, 0x0(%1)\n"
-                     "lqc2     $vf9, 0x0(%2)\n"
-                     "vmulax.xy ACC, $vf8, $vf4x\n"
-                     "vmaddy.xy $vf10, $vf9, $vf4y\n"
-                     "vmove.zw $vf10, $vf4\n"
-                     "sqc2     $vf10, 0x0(%3)\n"
-                     "vmulax.xy ACC, $vf8, $vf5x\n"
-                     "vmaddy.xy $vf11, $vf9, $vf5y\n"
-                     "vmove.zw $vf11, $vf5\n"
-                     "sqc2     $vf11, 0x10(%3)\n"
-                     "vmulax.xy ACC, $vf8, $vf6x\n"
-                     "vmaddy.xy $vf12, $vf9, $vf6y\n"
-                     "vmove.zw $vf12, $vf6\n"
-                     "sqc2     $vf12, 0x20(%3)\n"
-                     "vmulax.xy ACC, $vf8, $vf7x\n"
-                     "vmaddy.xy $vf13, $vf9, $vf7y\n"
-                     "vmove.zw $vf13, $vf7\n"
-                     "sqc2     $vf13, 0x30(%3)"
-                     :
-                     : "r"(src), "r"(v0), "r"(p1), "r"(dst)
-                     : "memory");
+    MS_ROTATE_MATRIX_Z(dst, src, v0, p1);
 }
 
 void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
@@ -391,32 +217,17 @@ void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
     float v0[4];
     float v1[4];
     float *p1;
-    int ri;
 
     v0[0] = func_002E8648(b);
     v0[1] = func_002E89C0(b);
     v1[0] = func_002E8648(a);
     v1[2] = func_002E89C0(a);
     p1 = v1;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf4, 0(%2)\n"
-                     "vsub.zw  $vf4, $vf4, $vf4\n"
-                     "lqc2     $vf5, 0(%3)\n"
-                     "vmulx.xz $vf6, $vf5, $vf4x\n"
-                     "vmove.yw $vf6, $vf4\n"
-                     "qmtc2.ni %0, $vf8\n"
-                     "vmulx.xyzw $vf7, $vf6, $vf8x"
-                     : "=&r"(ri)
-                     : "f"(r), "r"(v0), "r"(p1)
-                     : "memory");
+    ms_polar_to_vector(v0, p1, r);
     if (org != 0) {
-        __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                         "vadd.xyz $vf7, $vf7, $vf8"
-                         :
-                         : "r"(org)
-                         : "memory");
+        ms_add_origin(org);
     }
-    __asm__ volatile("sqc2 $vf7, 0(%0)" : : "r"(dst) : "memory");
+    VU0_SQC2(7, 0, dst);
 }
 
 extern char g_MsPolarErrorFmt[];
@@ -431,30 +242,11 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
     float *plen = len;
     u32 exp;
 
-    __asm__ volatile("lqc2 $vf6, 0(%0)" : : "r"(src) : "memory");
+    VU0_LQC2(6, 0, src);
     if (org != 0) {
-        __asm__ volatile("lqc2     $vf5, 0(%0)\n"
-                         "vsub.xyzw $vf6, $vf6, $vf5"
-                         :
-                         : "r"(org)
-                         : "memory");
+        ms_sub_origin(org);
     }
-    __asm__ volatile("sqc2     $vf6, 0(%0)\n"
-                     "vmul.xyz $vf7, $vf6, $vf6\n"
-                     "vmove.xz $vf8, $vf7\n"
-                     "vaddy.x  $vf7, $vf7, $vf7y\n"
-                     "vaddz.x  $vf7, $vf7, $vf7z\n"
-                     "vsqrt    Q, $vf7x\n"
-                     "vaddz.x  $vf8, $vf8, $vf8z\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf9, $vf0, Q\n"
-                     "vsqrt    Q, $vf8x\n"
-                     "vwaitq\n"
-                     "vaddq.y  $vf9, $vf0, Q\n"
-                     "sqc2     $vf9, 0(%1)"
-                     :
-                     : "r"(v), "r"(plen)
-                     : "memory");
+    ms_store_vector_lengths(v, plen);
 
     if (yaw != 0) {
         register float ratio __asm__("$f20") = v[2] / v[0];
@@ -525,53 +317,21 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
 
 void MsScaleAboutPoint(float *a, float *b, float *c)
 {
-    __asm__ volatile("lqc2     $vf1, 0(%0)\n"
-                     "vmove.xyzw $vf0, $vf2\n"
-                     "lqc2     $vf3, 0(%1)"
-                     :
-                     : "r"(a), "r"(c)
-                     : "memory");
+    ms_scale_load(a, c);
     if (b != 0) {
-        __asm__ volatile("lqc2     $vf2, 0(%0)\n"
-                         "vsub.xyzw $vf1, $vf1, $vf2"
-                         :
-                         : "r"(b)
-                         : "memory");
+        ms_scale_sub_center(b);
     }
-    __asm__ volatile("vmul.xyzw $vf1, $vf1, $vf3\n"
-                     "vadd.xyzw $vf1, $vf1, $vf2\n"
-                     "sqc2     $vf1, 0(%0)"
-                     :
-                     : "r"(a)
-                     : "memory");
+    ms_scale_store(a);
 }
 
 void MsMulVector(float *v, float scale)
 {
-    u32 scaleBits;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf1, 0(%2)\n"
-                     "qmtc2.ni %0, $vf2\n"
-                     "vmulx.xyzw $vf1, $vf1, $vf2x\n"
-                     "sqc2     $vf1, 0(%2)"
-                     : "=&r"(scaleBits)
-                     : "f"(scale), "r"(v)
-                     : "memory");
+    ms_scale_xyzw(v, scale);
 }
 
 void MsDivVector(float *v, float scale)
 {
-    u32 scaleBits;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf1, 0(%2)\n"
-                     "qmtc2.ni %0, $vf2\n"
-                     "vdiv     Q, $vf0w, $vf2x\n"
-                     "vwaitq\n"
-                     "vmulq.xyzw $vf1, $vf1, Q\n"
-                     "sqc2     $vf1, 0(%2)"
-                     : "=&r"(scaleBits)
-                     : "f"(scale), "r"(v)
-                     : "memory");
+    ms_div_xyzw(v, scale);
 }
 
 void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll)
@@ -593,69 +353,7 @@ void MsCameraMatrix(float *dst, float *eye, float *at, float *up, float roll)
     v1[1] = c;
     p1 = v1;
     v1[0] = ns;
-    __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                     "lqc2     $vf5, 0x0(%1)\n"
-                     "lqc2     $vf8, 0x0(%2)\n"
-                     "vsub.xyz $vf6, $vf5, $vf4\n"
-                     "vmul.xyz $vf7, $vf6, $vf6\n"
-                     "vaddy.x  $vf7, $vf7, $vf7y\n"
-                     "vaddz.x  $vf7, $vf7, $vf7z\n"
-                     "vrsqrt   Q, $vf0w, $vf7x\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf6, $vf6, Q\n"
-                     "vopmula.xyz ACC, $vf6, $vf8\n"
-                     "vopmsub.xyz $vf9, $vf8, $vf6\n"
-                     "vmul.xyz $vf7, $vf9, $vf9\n"
-                     "vaddy.x  $vf7, $vf7, $vf7y\n"
-                     "vaddz.x  $vf7, $vf7, $vf7z\n"
-                     "vrsqrt   Q, $vf0w, $vf7x\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf9, $vf9, Q\n"
-                     "vopmula.xyz ACC, $vf6, $vf9\n"
-                     "vopmsub.xyz $vf10, $vf9, $vf6\n"
-                     "vmul.xyz $vf7, $vf10, $vf10\n"
-                     "vaddy.x  $vf7, $vf7, $vf7y\n"
-                     "vaddz.x  $vf7, $vf7, $vf7z\n"
-                     "vrsqrt   Q, $vf0w, $vf7x\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf10, $vf10, Q\n"
-                     "vsub.w   $vf6, $vf6, $vf6\n"
-                     "vsub.w   $vf9, $vf9, $vf9\n"
-                     "vsub.w   $vf10, $vf10, $vf10\n"
-                     "vmove.xyzw $vf7, $vf9\n"
-                     "vmove.xyzw $vf8, $vf10\n"
-                     "vaddx.y  $vf9, $vf0, $vf10x\n"
-                     "vaddx.z  $vf9, $vf0, $vf6x\n"
-                     "vaddy.x  $vf10, $vf0, $vf7y\n"
-                     "vaddy.z  $vf10, $vf0, $vf6y\n"
-                     "vaddz.x  $vf6, $vf0, $vf7z\n"
-                     "vaddz.y  $vf6, $vf0, $vf8z\n"
-                     "vmulax.xyzw ACC, $vf9, $vf4x\n"
-                     "vmadday.xyzw ACC, $vf10, $vf4y\n"
-                     "vmaddz.xyzw $vf11, $vf6, $vf4z\n"
-                     "vsub.xyz $vf12, $vf0, $vf11\n"
-                     "vmove.w  $vf12, $vf0\n"
-                     "lqc2     $vf4, 0x0(%3)\n"
-                     "lqc2     $vf5, 0x0(%4)\n"
-                     "vmulax.xy ACC, $vf4, $vf9x\n"
-                     "vmaddy.xy $vf8, $vf5, $vf9y\n"
-                     "vmove.zw $vf8, $vf9\n"
-                     "sqc2     $vf8, 0x0(%5)\n"
-                     "vmulax.xy ACC, $vf4, $vf10x\n"
-                     "vmaddy.xy $vf9, $vf5, $vf10y\n"
-                     "vmove.zw $vf9, $vf10\n"
-                     "sqc2     $vf9, 0x10(%5)\n"
-                     "vmulax.xy ACC, $vf4, $vf6x\n"
-                     "vmaddy.xy $vf10, $vf5, $vf6y\n"
-                     "vmove.zw $vf10, $vf6\n"
-                     "sqc2     $vf10, 0x20(%5)\n"
-                     "vmulax.xy ACC, $vf4, $vf12x\n"
-                     "vmaddy.xy $vf11, $vf5, $vf12y\n"
-                     "vmove.zw $vf11, $vf12\n"
-                     "sqc2     $vf11, 0x30(%5)"
-                     :
-                     : "r"(p_eye), "r"(p_at), "r"(p_up), "r"(v0), "r"(p1), "r"(p_dst)
-                     : "memory");
+    ms_look_at(p_dst, p_eye, p_at, p_up, v0, p1);
 }
 
 void MsScreenMatrix(Vec4 *dst, const Vec4 *screen)
@@ -667,39 +365,7 @@ void MsScreenMatrix(Vec4 *dst, const Vec4 *screen)
     const Vec4 *viewport = screen + 5;
 
     screen += 4;
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%1)\n"
-                     "lqc2     $vf6, 0(%2)\n"
-                     "lqc2     $vf7, 0(%3)\n"
-                     "lqc2     $vf8, 0(%4)\n"
-                     "lqc2     $vf9, 0(%5)\n"
-                     "vadd.xy  $vf5, $vf5, $vf6\n"
-                     "vadd.xy  $vf5, $vf5, $vf9\n"
-                     "vsub.xy  $vf5, $vf5, $vf7\n"
-                     "vmulw.xy $vf4, $vf4, $vf4w\n"
-                     "vmulz.x  $vf4, $vf4, $vf8z\n"
-                     "vmulw.y  $vf4, $vf4, $vf8w\n"
-                     "vdiv     Q, $vf4x, $vf7z\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf4, $vf0, Q\n"
-                     "vdiv     Q, $vf4y, $vf7w\n"
-                     "vwaitq\n"
-                     "vaddq.y  $vf4, $vf0, Q\n"
-                     "vmove.xyz $vf1, $vf0\n"
-                     "vsub.w   $vf1, $vf1, $vf1\n"
-                     "vmove.yzw $vf2, $vf1\n"
-                     "vmove.x  $vf2, $vf4\n"
-                     "sqc2     $vf2, 0(%6)\n"
-                     "vmove.xzw $vf3, $vf1\n"
-                     "vmove.y  $vf3, $vf4\n"
-                     "sqc2     $vf3, 0x10(%6)\n"
-                     "vmove.w  $vf5, $vf0\n"
-                     "sqc2     $vf5, 0x20(%6)\n"
-                     "vmove.xyw $vf4, $vf1\n"
-                     "sqc2     $vf4, 0x30(%6)"
-                     :
-                     : "r"(scale), "r"(origin), "r"(center), "r"(viewport), "r"(screen), "r"(offset), "r"(dst)
-                     : "memory");
+    ms_screen_matrix(dst, scale, origin, center, viewport, screen, offset);
 }
 
 int MsVectorGetSide(float x, float z, float x2, float z2)
@@ -712,14 +378,7 @@ int MsVectorGetSide(float x, float z, float x2, float z2)
     v.b[2] = z2;
     v.a[1] = 0;
     v.b[1] = 0;
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%2)\n"
-                     "vopmula.xyz ACC, $vf4, $vf5\n"
-                     "vopmsub.xyz $vf6, $vf5, $vf4\n"
-                     "sqc2     $vf6, 0(%1)"
-                     :
-                     : "r"(v.a), "r"(v.c), "r"(v.b)
-                     : "memory");
+    ms_cross(v.c, v.a, v.b);
     if (v.c[1] < 0.0) {
         return -1;
     }

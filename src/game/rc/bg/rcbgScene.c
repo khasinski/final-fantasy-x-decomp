@@ -488,6 +488,6 @@ void rcbgSceneSetMatrix(W3Pool *pool)
         rcbgSetClipMatrix(512.0f / p->fB8, 416.0f / p->fBC, scr->f1C, scr->f08, scr->f0C);
         rcbgSetViewMatrix(m1, p->v70, p->v80, p->v90, p->fB4);
         fov += 256.0f;
-        MsSetCameraMatrix(fov, 1, (sptr)m0, (sptr)m1, (sptr)p->v80, (sptr)p->v70);
+        MsSetCameraMatrix(fov, 1, m0, m1, p->v80, p->v70);
     }
 }

@@ -9,6 +9,7 @@
 #include "ffx/battle_party_stats.h"
 #include "ffx/battle_number_event.h"
 #include "ffx/battle_ui_ext.h"
+#include "vu0.h"
 #undef msResetHeadTarget
 #undef MsLimitTidusLearn
 #undef MsLimitUp
@@ -151,7 +152,7 @@ int MsLimitUp(int a, BtlChr *c, int b) {
             MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
             b = 0;
             v = c->params.apMultiplier;
-            __asm__(".set noat\n\tlui $1, %%hi(D_0056F8D8)\n\tld %0, %%lo(D_0056F8D8)($1)\n\t.set at" : "=r"(k) : : "$1");
+            MIPS_LD_CONST_VALUE(k, D_0056F8D8, 0.9);
             c->params.apMultiplier = v * k;
         }
         old = c->params.overdrive;
