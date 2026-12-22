@@ -1,0 +1,86 @@
+# Battle effects that no command uses: descriptions from noclip.website
+# (src/FinalFantasyX/magic.ts, MIT licence, Copyright (c) the noclip.website authors).
+# They come from watching the effect, not from game data; "?" marks a guess by its author.
+container	description
+9086	Anima Summon?, Multiple Headers
+9089	Water Ripples?
+9092	Move Distiller (Unused)
+9114	Ixion Summon
+9192	Valefor Summon?   Texture Issues
+9196	Anima Summon?
+9206	Shiva Summon
+9299	[Death]
+9336	Cage
+9337	Landing
+9341	[Death]?
+9347	[Death]?
+9348	Summon
+9350	Energy Blast
+9360	Something Dying
+9367	Small Smoke Puff
+9384	[Death]
+9385	Gagazet Prominence Seymour Effect
+9411	Event Klikk Appearance Effects
+9412	Event Extractor Fight Intro Bubble Stream
+9414	Event Sahagin Being Eaten
+9415	Event Sahagin Dive Splashes
+9416	Event Besaid Splash
+9418	Event Geosgano Platform Collapse
+9419	Geosgano Escape Corridor Entrance
+9420	Geosgano
+9425	[Death Anim]
+9427	Lake Macalania Ice Cracking
+9433	Macalania Spring, Spherimorph Spawn
+9474	Yojimbo Summon?
+9520	Event Fighting Sin [Death]
+9521	Event Besaid Splashes?
+9523	Event Baaj Door Explosion
+9524	Event Baaj Spark
+9525	event salvage deck sin attack
+9527	event oblitzerator appearance dust?
+9528	Event Salvage Ship (Bright Light?)
+9530	Event Oasis Splash
+9531	Event Besaid Swimming Trail?
+9532	Event Luca Water Lines
+9533	Event Ss Liki Battle Start
+9534	Event Ss Liki Splash
+9540	Event Kilika Port Smoke
+9541	Event Bevelle Tower Of Light Yuna Transform
+9542	Event Bevelle Fayth Light
+9543	event Luca dock 2 machina activate
+9549	Event Blitzball blitzoff spinning
+9555	Magus Sister Summoning (Textures Need Separate Loading)
+9567	Event Home Outside
+9571	Event Maca Woods Central Celestial Sphere Interaction?
+9580	Event Home Env Controls Pyreflies
+9581	Al Bhed Home Pyreflies?
+9583	Event Via Purifico Evrae Pyrefly Stream
+9584	Event Stbv0100 Huge Pyrefly Swarm
+9597	Event Zanarkand Boss Appearance
+9605	Event Lchb0800 Sparkle
+9625	Event Sins0700 (Yu Yevon Battle?)
+9639	Unused Valefor Summon
+9640	??? Ring Of Black Rocks With Swirl Above Them
+9642	Unused Shiva Summon
+9643	Unused Bahamut Summon
+9644	Unused Yojimbo Summon
+9645	Unused Anima Summon
+9646	Unused Magus Summon
+9660	Event Dome0600 Black Column
+9661	Event Dome0600 Death
+9665	Watera????
+9682	Event Znkd0801 Explosion/Shatter
+9685	Event Swin0000 Blue Wibbly Aura
+9702	Event Sins0300 Pyreflies (Bfa Death?)
+9705	Event Mcfr0100 Sparkles
+9706	Title Screen
+9708	Event Mcfr1200 Splash
+9709	Event Mcfr1200 Splash
+9710	Event Mcfr1200 Splash
+9713	Event Sins0600 Yu Yevon?
+9714	Game Over
+9715	Game Over 2
+9716	[ Death Anim ]
+9717	Tanker Explosion
+9732	Event Zanarkand Overpass Explosion
+9733	Event Zanarkand Overpass Explosion
