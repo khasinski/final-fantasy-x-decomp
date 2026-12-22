@@ -2044,8 +2044,8 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
     }
 }
 
-int texanim_malloc_memory_get(int i) {
-    return (s32)D_0078D898[i].work;
+void *texanim_malloc_memory_get(int i) {
+    return D_0078D898[i].work;
 }
 
 void texanim_malloc_memory_set(int i, int v) {
@@ -2078,8 +2078,8 @@ int chr_texanim_set(ChrParamSub *sub, Chr *owner)
         if (p->header == 0) {
             TexAnimHeader *hdr;
 
-            p->header = sub->animation.header;
-            hdr = sub->animation.header;
+            p->header = DISC_GET(TexAnimHeader, sub->animation);
+            hdr = DISC_GET(TexAnimHeader, sub->animation);
             p->version = hdr->version;
             p->kind = hdr->kind;
             switch (hdr->kind) {

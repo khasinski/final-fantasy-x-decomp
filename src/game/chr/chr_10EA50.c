@@ -82,7 +82,7 @@ s32 Ch_IsShadowDrawDeferred(void)
     return (yiGetRenderStatus() >> 14) & 1;
 }
 
-void Ch_PacketSetName(s32 v)
+void Ch_PacketSetName(u32 v)
 {
     g_ChrPacketMaterialTable = v;
 }
@@ -337,7 +337,7 @@ void *Ch_PacketAppendFlush(void *arg0) {
 
 void *Ch_PacketSetMaterialColor(QwPkt *pkt, s32 idx)
 {
-    u8 *p = ((u8 **)g_ChrPacketMaterialTable)[idx];
+    u8 *p = DISC_PTR(u8, DISC_PTR(u32, g_ChrPacketMaterialTable)[idx]);
     QwPkt unused;
 
     pkt->d[0] = 0x10000002;
@@ -794,7 +794,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     mode = 0;
     g_ChrPacketTexEntry = 0;
     first = 1;
-    part = hdr->parts;
+    part = DISC_PTR(ChrModelPart, hdr->parts);
     cur[1] = 0xFF;
     cur[2] = 0xFF;
     cur[0] = 0xFF;
@@ -866,11 +866,11 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             pkt++;
         }
         if (part->flags & 1) {
-            sub = (ChrStripBlock *)part->data;
+            sub = DISC_PTR(ChrStripBlock, part->data);
             for (j = 0; j < part->count; j++) {
                 spad = (u8 *)Sg_GetSpadPtr() + 0x1C00;
-                *(volatile s32 *)0x1000D480 = (s32)spad & 0x3FF0; /* volatile: DMA D9_SADR (toSPR) (HW MMIO) */
-                *(volatile s32 *)0x1000D410 = (s32)sub; /* volatile: DMA D9_MADR (toSPR) (HW MMIO) */
+                *(volatile s32 *)0x1000D480 = (s32)(uptr)spad & 0x3FF0; /* volatile: DMA D9_SADR (toSPR) (HW MMIO) */
+                *(volatile s32 *)0x1000D410 = (s32)(uptr)sub; /* volatile: DMA D9_MADR (toSPR) (HW MMIO) */
                 *(volatile s32 *)0x1000D420 = sub->quadwords; /* volatile: DMA D9_QWC (toSPR) (HW MMIO) */
                 *(volatile s32 *)0x1000D400 = 0x100; /* volatile: DMA D9_CHCR (toSPR) (HW MMIO) */
                 m = sub->vertexCount * 3;
@@ -889,7 +889,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
                 pkt = SendSpadToMFIFO(cv_Sg_ExpandVtexNormStrips(pkt, spad));
             }
         } else {
-            u8 *p = part->data;
+            u8 *p = DISC_PTR(u8, part->data);
             m = part->count * 3;
             pkt->w[0] = (m + 2) | 0x10000000;
             pkt->w[2] = first ? 0x11000000 : 0;

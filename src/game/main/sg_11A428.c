@@ -13,7 +13,7 @@ s8 func_0011A428(void)
 
 void Sg_SetUserName(const char *s)
 {
-    D_00307F08 = (s32)Sg_StrDupD(s); /* DEBT(TYPE): D_00307F08 holds a char * */
+    D_00307F08 = (sptr)Sg_StrDupD(s);
 }
 
 s8 Sg_GetViewerMode(void)
@@ -21,14 +21,14 @@ s8 Sg_GetViewerMode(void)
     return g_SgViewerMode;
 }
 
-s32 Sg_GetUserName(void)
+char *Sg_GetUserName(void)
 {
-    return D_00307F08;
+    return (char *)D_00307F08;
 }
 
 char *Sg_GetUserName2(void)
 {
-    return Sg_GetViewerMode() ? g_SgViewerUserName : (char *)D_00307F08; /* DEBT(TYPE): D_00307F08 is declared s32 but holds a string pointer */
+    return Sg_GetViewerMode() ? g_SgViewerUserName : (char *)D_00307F08;
 }
 
 void Sg_InitViewerArgs(int argc, char **argv)

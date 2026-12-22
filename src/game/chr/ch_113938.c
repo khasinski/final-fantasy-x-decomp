@@ -31,19 +31,19 @@ typedef struct G0Slot16 {
     s8 b1;
     s16 h2;
     s32 w4;
-    void *p8;
+    s32 w8;
     s32 wC;
 } G0Slot16; /* DEBT(NAME) */
 
 void Ch_EffectPacketStoreEND(void)
 {
-    G0Slot16 *s = (G0Slot16 *)g_EffectPacketWritePtr; /* DEBT(CAST) */
+    G0Slot16 *s = (G0Slot16 *)g_EffectPacketWritePtr;
 
     if (s != 0) {
         s->b0 = 0;
         s->b1 = -1;
         s->wC = 0;
-        s->p8 = 0;
+        DISC_SET(void, s->w8, 0);
         s->h2 = 0;
         g_EffectPacketWritePtr += 0x10;
     } else {
@@ -160,14 +160,15 @@ void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int u
     }
 }
 
-s32 Ch_EffectPacketGetCurPtr(void)
+sptr Ch_EffectPacketGetCurPtr(void)
 {
     return g_EffectPacketWritePtr;
 }
 
+/* The words hold offsets from the start of the packet. */
 typedef struct EffectPacketHdr {
-    struct EffectPacketHdr *w00;
-    struct EffectPacketHdr *w04;
+    s32 w00;
+    s32 w04;
     s32 w08;
     s32 w0C;
     u16 h10;
@@ -178,10 +179,10 @@ typedef struct EffectPacketHdr {
 } EffectPacketHdr;
 
 extern EffectPacketHdr *g_EffectPacketHdr;
-s32 sg_getvtex(void);
-s32 sg_getnorm(void);
+sptr sg_getvtex(void);
+sptr sg_getnorm(void);
 
-void Ch_EffectPacketSetPtr(int v)
+void Ch_EffectPacketSetPtr(sptr v)
 {
     g_EffectPacketWritePtr = v;
     g_EffectPacketPrevTexIdx = -1;
@@ -189,14 +190,14 @@ void Ch_EffectPacketSetPtr(int v)
     g_EffectPacketPrevPrg = -1;
     Ch_EffectPrevTexAttr = -1;
     if (v != 0) {
-        s32 next = g_EffectPacketWritePtr + 0x20;
+        sptr next = g_EffectPacketWritePtr + 0x20;
 
-        ((EffectPacketHdr *)v)->w04 = (EffectPacketHdr *)(next - v);
+        DISC_SET(EffectPacketHdr, ((EffectPacketHdr *)v)->w04, next - v);
         g_EffectPacketWritePtr = next;
         ((EffectPacketHdr *)v)->w00 = 0;
         g_EffectPacketHdr = (EffectPacketHdr *)v;
-        g_EffectPacketHdr->w08 = sg_getvtex() - (s32)g_EffectPacketHdr;
-        g_EffectPacketHdr->w0C = sg_getnorm() - (s32)g_EffectPacketHdr;
+        g_EffectPacketHdr->w08 = sg_getvtex() - (sptr)g_EffectPacketHdr;
+        g_EffectPacketHdr->w0C = sg_getnorm() - (sptr)g_EffectPacketHdr;
         g_EffectPacketHdr->h10 = g_EffectPacketPolyCount;
         g_EffectPacketHdr->h12 = g_EffectPacketMaxVtx + 1;
         g_EffectPacketHdr->h14 = g_EffectPacketMaxNorm + 1;

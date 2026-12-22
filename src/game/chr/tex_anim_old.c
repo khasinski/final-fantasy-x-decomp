@@ -108,9 +108,9 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
     }
     w->count.w = cnt;
     for (j = 0; j < sub->imageCount; j++) {
-        w->images[j].w = sub->images[j].data;
-        w->widths[j].h = sub->images[j].w;
-        w->heights[j].h = sub->images[j].h;
+        w->images[j].w = CHR_TEX_IMAGES(sub)[j].data;
+        w->widths[j].h = CHR_TEX_IMAGES(sub)[j].w;
+        w->heights[j].h = CHR_TEX_IMAGES(sub)[j].h;
     }
 }
 
@@ -270,7 +270,7 @@ void chr_texanim_main_sub_old(int idx)
                     ent->image = img;
                     if (ent->mode == 3) {
                         u8 *src = img + 0x20;
-                        u8 *dst = (u8 *)w->images[dat->textureIndex].w;
+                        u8 *dst = DISC_PTR(u8, w->images[dat->textureIndex].w);
                         int pitch = (s16)w->widths[dat->textureIndex].h;
                         int y0 = (int)ent->offsetY;
                         int y;
@@ -293,7 +293,7 @@ void chr_texanim_main_sub_old(int idx)
 u16 Ch_TextureGetImageBase(Chr *o, s32 i);
 u32 *setLoadImageTagsTexAnim(u32 *tag, u32 *data, u32 x, u32 y, int w, int h, int tbw, u32 tbp);
 
-int chr_texanim_draw_sub_old(int index, int value)
+sptr chr_texanim_draw_sub_old(int index, sptr value)
 {
     TexAnimSlot *r = &D_0078D898[index];
     TexAnimWorkOld *w;
@@ -312,7 +312,7 @@ int chr_texanim_draw_sub_old(int index, int value)
                     if (ent->hidden == 0 && ent->mode != 3) {
                         s32 base = Ch_TextureGetImageBase(w->owner, ent->textureIndex);
 
-                        value = (int)setLoadImageTagsTexAnim(
+                        value = (sptr)setLoadImageTagsTexAnim(
                             (u32 *)value,
                             (u32 *)ent->image,
                             ent->x,
@@ -336,11 +336,11 @@ void chr_texanim_memory_move_old(ChrParamSub *sub, int idx)
     TexAnimWorkOld *w;
     int i = 0;
 
-    *(TaWord0 *)&D_0078D898[idx].header = *(TaWord0 *)&sub->animation;
+    D_0078D898[idx].header = DISC_PTR(TexAnimHeader, sub->animation);
     w = D_0078D898[idx].work;
     if (sub->imageCount != 0) {
         do {
-            w->images[i] = *(TaWord0 *)&sub->images[i].data;
+            w->images[i].w = CHR_TEX_IMAGES(sub)[i].data;
             i++;
         } while (i < sub->imageCount);
     }

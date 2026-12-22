@@ -378,7 +378,7 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
     if (src != 0) {
         total = 0;
         for (i = 0; i < src->ngrp; i++) {
-            total += src->grp[i].ntri;
+            total += DISC_PTR(GuideGrp, src->grp)[i].ntri;
         }
         if (total >= 512) {
             rcPrint(g_RcbgGuideTooManyPolygonsFmt, total, 512);
@@ -390,9 +390,9 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
         v = _rcAlloc(nv * sizeof(Vec4), g_RcbgGuideSrcFileName, 229);
         inv = 1.0f / src->scale;
         for (i = 0; i < nv; i++) {
-            v[i].x = src->vtx[i].x * inv;
+            v[i].x = DISC_PTR(GuideVtx, src->vtx)[i].x * inv;
             v[i].y = 0.0f;
-            v[i].z = src->vtx[i].z * inv;
+            v[i].z = DISC_PTR(GuideVtx, src->vtx)[i].z * inv;
         }
         rcBBoxSet(&m->v90, v, nv);
         data = (u8 *)m->data + m->data->verticesOffset;
@@ -401,8 +401,8 @@ void rcbgGuideMakeModelFromId(GuideMap *g) {
         rcbgModelSetScale(m, f);
         q = (GuidePoly *)rcbgModelGetPrim(m, 0);
         for (i = 0; i < src->ngrp; i++) {
-            tri = src->grp[i].tri;
-            for (j = 0; j < src->grp[i].ntri; j++) {
+            tri = DISC_PTR(GuideTri, DISC_PTR(GuideGrp, src->grp)[i].tri);
+            for (j = 0; j < DISC_PTR(GuideGrp, src->grp)[i].ntri; j++) {
                 q->col[0][0] = q->col[0][1] = q->col[0][2] = 0xFF;
                 q->col[0][3] = 0x80;
                 q->col[1][0] = q->col[1][1] = q->col[1][2] = 0xFF;

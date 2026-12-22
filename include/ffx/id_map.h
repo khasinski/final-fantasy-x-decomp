@@ -17,20 +17,20 @@ typedef struct GuideGrp {
     u8 pad0[8];
     s16 ntri;
     u8 padA[2];
-    GuideTri *tri;
+    u32 tri; /* GuideTri[ntri] */
 } GuideGrp;
 
-/* The loader relocates the vertex, group and triangle arrays in place. */
+/* The loader relocates the addresses of the vertex, group and triangle arrays in place, read them with DISC_PTR. */
 typedef struct GuideSrc {
-    s32 base;
+    u32 base;
     s16 version;
     s16 ngrp;
     u8 pad8[2];
     s16 nvtx;
     float scale;
     u8 pad10[8];
-    GuideVtx *vtx;
-    GuideGrp *grp;
+    u32 vtx; /* GuideVtx[nvtx] */
+    u32 grp; /* GuideGrp[ngrp] */
 } GuideSrc;
 
 #endif

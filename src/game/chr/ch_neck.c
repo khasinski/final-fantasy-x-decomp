@@ -29,7 +29,7 @@ typedef struct {
             float f0;
             float f4;
         } f;
-        s32 w0;
+        Chr *target;
         Cmd16 cmd;
     } uC0;
 } ChrNeck;
@@ -168,11 +168,11 @@ void Ch_Neck(Chr *chr)
     is_angle_mode = 0;
     switch (neck->b01) {
     case 2:
-        if (Ch_CheckHandle((Chr *)neck->uC0.w0) != 0) {
+        if (Ch_CheckHandle(neck->uC0.target) != 0) {
             Ch_ElemSetQuatMatrix(chr, elem, 0.0f, 0);
             return;
         }
-        Ch_OptposGet((void *)neck->uC0.w0, 9, target);
+        Ch_OptposGet(neck->uC0.target, 9, target);
         break;
     case 3:
         *(Cmd16 *)target = neck->uC0.cmd;
@@ -293,7 +293,7 @@ void Ch_Neck(Chr *chr)
         Sg_QuaternionToMatrix(quat, neck->m60);
         neck->fB0 -= 0.25f;
     }
-    Ch_ElemSetQuatMatrix(chr, elem, chr->f41C, (s32)neck->m60);
+    Ch_ElemSetQuatMatrix(chr, elem, chr->f41C, neck->m60);
 }
 
 Chr *Ch_TextureAnimGetHandle(s32 v)

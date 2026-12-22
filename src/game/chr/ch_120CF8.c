@@ -22,10 +22,10 @@ void Sg_IdSetPtr(GuideSrc *map) {
 
     g_SgIdMapPtr = map;
     if (map != 0) {
-        GuideGrp *group = map->grp;
+        GuideGrp *group = DISC_PTR(GuideGrp, map->grp);
         g_SgIdTriangleCount = group->ntri;
-        g_SgIdTriangles = group->tri;
-        g_SgIdVertices = map->vtx;
+        g_SgIdTriangles = DISC_PTR(GuideTri, group->tri);
+        g_SgIdVertices = DISC_PTR(GuideVtx, map->vtx);
         g_SgIdScale = map->scale / 10.0f;
     } else {
         g_SgIdTriangleCount = 0;
@@ -91,7 +91,7 @@ float Sg_IdGetHeight(float *a, int i)
     }
     e = &t[i];
     Sg_CalcTriangleNormal(&g_SgIdVertices[e->v[0]], &g_SgIdVertices[e->v[1]], &g_SgIdVertices[e->v[2]], n);
-    p = (GuideVtx *)(e->v[0] * sizeof(*p) + (u32)g_SgIdVertices);
+    p = (GuideVtx *)(e->v[0] * sizeof(*p) + (uptr)g_SgIdVertices);
     v[0] = p->x;
     v[1] = p->y;
     v[2] = p->z;

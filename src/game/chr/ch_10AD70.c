@@ -38,13 +38,13 @@ s32 Sg_GsloadSetBase(ChrTextureUpload *t);
 
 extern char g_ChrCheckLineFmt[];
 
-void Ch_Check(s32 a, s32 b)
+void Ch_Check(const char *file, s32 line)
 {
     Chr *p;
 
     for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->hdr->h06 == 0) {
-            func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->w04, a, b);
+            func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->w04, file, line);
         }
     }
 }
@@ -425,7 +425,7 @@ s32 Ch_ModelCalcSizeEffectPacket(Chr *chr, int i)
     return Ch_EffectPacketGetSize();
 }
 
-void Ch_ModelCreateEffectPacket(Chr *chr, s32 index, s32 value)
+void Ch_ModelCreateEffectPacket(Chr *chr, s32 index, sptr value)
 {
     ChrEnt *entry;
 
@@ -463,10 +463,10 @@ void func_0010B968(s32 v)
     D_003036A0 = v;
 }
 
-R0Pkt *Ch_EffectPacketAddRefTag(int unused, R0Pkt *p)
+R0Pkt *Ch_EffectPacketAddRefTag(Chr *unused, R0Pkt *p)
 {
     p->w0 = 0x30000008;
-    p->w4 = (u32)Ch_EffectPacketGetBuffer(); /* DEBT(TYPE): getter returns s32 * */
+    p->w4 = (u32)(uptr)Ch_EffectPacketGetBuffer();
     p->q8 = 0;
     return p + 1;
 }
@@ -590,7 +590,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                 }
                 pkt = Ch_TextureUploadPktWrite(pkt, t);
                 {
-                    TexDataHdr *h = (TexDataHdr *)(t->data - 0x8000);
+                    TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
                     h->vif1 = (u16)h->vif1 | 0x51000000;
                     pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
                     pkt->s.w4 = t->data - 0x20;
@@ -651,7 +651,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                 if (t->data != 0) {
                     pkt = Ch_TextureUploadPktWrite(pkt, t);
                     {
-                        TexDataHdr *h = (TexDataHdr *)(t->data - 0x8000);
+                        TexDataHdr *h = DISC_PTR(TexDataHdr, t->data - 0x8000);
                         h->vif1 = (u16)h->vif1 | 0x51000000;
                         pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
                         pkt->s.w4 = t->data - 0x20;
@@ -698,10 +698,10 @@ Pkt16 *Ch_TextureUploadFixed(Chr *chr, Pkt16 *pkt)
                     TexDataHdr *h;
 
                     pkt->s.w0 = 0x30000006;
-                    pkt->s.w4 = (u32)t;
+                    pkt->s.w4 = (u32)(uptr)t;
                     pkt->s.q8 = 0;
                     pkt++;
-                    h = (TexDataHdr *)(t->data - 0x8000);
+                    h = DISC_PTR(TexDataHdr, t->data - 0x8000);
                     h->vif1 = (u16)h->vif1 | 0x51000000;
                     pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
                     pkt->s.w4 = t->data - 0x20;
@@ -886,7 +886,7 @@ void Ch_PacketSetSpecular(s8);
 void Ch_PacketSetSpecSize(float);
 void Ch_PacketSetSpecCoefficient(float);
 void Ch_PacketSetSpecColor(s32, s32, s32, s32);
-void Ch_PacketSetName(s32);
+void Ch_PacketSetName(u32);
 void Ch_EffectSetAlpha(float);
 void Ch_EffectSetColor(float, float, float);
 void Sg_LightSetChr(Chr *);
@@ -1297,7 +1297,7 @@ void Ch_DrawMain(void)
     }
 
     for (; p != 0; p = p->drawNext) {
-        pkt = Ch_EffectPacketAddRefTag((s32)p, Sg_GetSpadPtr());
+        pkt = Ch_EffectPacketAddRefTag(p, Sg_GetSpadPtr());
         pkt = Ch_TextureUploadDynamic(p, (Pkt16 *)pkt);
         if ((s32)((u64)p->flags.raw >> 39) & 1) {
             pkt = Ch_TextureUploadFixed(p, (Pkt16 *)pkt);

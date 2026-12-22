@@ -235,9 +235,9 @@ int Native_4027_PLightGetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float *y;
     float *x;
 
-    z = (float *)AtelPopStackInteger(a, ctx);
-    y = (float *)AtelPopStackInteger(a, ctx);
-    x = (float *)AtelPopStackInteger(a, ctx);
+    z = DISC_PTR(float, AtelPopStackInteger(a, ctx));
+    y = DISC_PTR(float, AtelPopStackInteger(a, ctx));
+    x = DISC_PTR(float, AtelPopStackInteger(a, ctx));
     Sg_PLightGetPos(AtelPopStackInteger(a, ctx), x, y, z);
     return 0;
 }
@@ -261,9 +261,9 @@ int Native_4029_PLightGetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     s32 *green;
     s32 *red;
 
-    blue = (s32 *)AtelPopStackInteger(a, ctx);
-    green = (s32 *)AtelPopStackInteger(a, ctx);
-    red = (s32 *)AtelPopStackInteger(a, ctx);
+    blue = DISC_PTR(s32, AtelPopStackInteger(a, ctx));
+    green = DISC_PTR(s32, AtelPopStackInteger(a, ctx));
+    red = DISC_PTR(s32, AtelPopStackInteger(a, ctx));
     Sg_PLightGetColor(AtelPopStackInteger(a, ctx), red, green, blue);
     return 0;
 }

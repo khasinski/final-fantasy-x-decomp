@@ -6,42 +6,25 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-typedef struct RelEntView {
-    u8 pad00[8];
-    void *w8;
-    void *wC;
-} RelEntView;
-
-typedef struct RelObjView {
-    s32 w0;
-    u16 h4;
-    u16 h6;
-    u16 h8;
-    u16 hA;
-    RelEntView *wC;
-    RelEntView *w10;
-} RelObjView;
-
-void Ch_RelObjRelocate(RelObj *obj, s32 d)
+void Ch_RelObjRelocate(ChrVmRes *o, s32 d)
 {
-    RelObjView *o = (RelObjView *)obj;
     s32 i;
     char buf[0x100];
 
     if (o != 0) {
-        o->wC = (RelEntView *)((s32)o->wC + d);
-        o->w10 = (RelEntView *)((s32)o->w10 + d);
-        for (i = 0; i < (s16)o->h8; i++) {
-            RelEntView *ent = o->wC + i;
+        DISC_MOVE(ChrVmHdr, o->entries, d);
+        DISC_MOVE(ChrVmRec, o->recs, d);
+        for (i = 0; i < o->h8; i++) {
+            ChrVmHdr *ent = DISC_GET(ChrVmHdr, o->entries) + i;
 
-            ent->w8 = (void *)((s32)ent->w8 + d);
-            ent->wC = (void *)((s32)ent->wC + d);
+            DISC_MOVE(s16, ent->ofs, d);
+            DISC_MOVE(s8, ent->base, d);
         }
-        for (i = 0; i < (s16)o->hA; i++) {
-            RelEntView *ent = o->w10 + i;
+        for (i = 0; i < o->hA; i++) {
+            ChrVmRec *ent = DISC_GET(ChrVmRec, o->recs) + i;
 
-            ent->w8 = (void *)((s32)ent->w8 + d);
-            ent->wC = (void *)((s32)ent->wC + d);
+            DISC_MOVE(s16, ent->tab, d);
+            DISC_MOVE(void, ent->arg, d);
         }
     }
 }
@@ -49,13 +32,13 @@ void Ch_RelObjRelocate(RelObj *obj, s32 d)
 extern char g_ChrChrNameBuf[];
 extern char g_ChrFmtNameTypeId[];
 
-int ch_create_chrname(int v)
+char *ch_create_chrname(int v)
 {
     int k = (v >> 12) & 0xF;
     char *buf = g_ChrChrNameBuf;
 
     func_002F0008(buf, g_ChrFmtNameTypeId, sg_getdbname(k), sg_getdbtype(k), v & 0xFFF);
-    return (int)buf;
+    return buf;
 }
 
 char *ch_create_name(int v)

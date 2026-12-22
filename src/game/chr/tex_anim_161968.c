@@ -3,7 +3,8 @@
 #include "ffx/tex_anim.h"
 
 typedef struct {
-    s32 header[2];
+    s32 count;
+    Chr *owner;
     TexAnimChannel ent[64];
     s8 flags[64];
 } TexAnimChannels;
@@ -47,7 +48,7 @@ void TexAnim_ResetPos(int slot, int channel, int value)
                     set_channel_value(entry, value);
                 }
                 current++;
-            } while ((s32)flag < (s32)end);
+            } while ((sptr)flag < (sptr)end);
         } else {
             entry = &work->ent[channel];
             set_channel_value(entry, value);

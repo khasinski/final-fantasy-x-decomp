@@ -50,22 +50,16 @@ typedef struct TexAnimWorkOld {
     Chr *owner;
     TexAnimChannel ent[8];
     TaBytes16 map;
-    TaWord0 images[4];
+    TaWord0 images[4]; /* addresses, read them with DISC_PTR */
     TaOldHalf widths[4], heights[4];
 } TexAnimWorkOld;
-
-/* The rebinding path copies packed image addresses as words. */
-typedef struct TexAnimBindings {
-    u8 prefix[0xD28];
-    TaWord0 images[4];
-} TexAnimBindings;
 
 typedef struct TexAnimWorkNew {
     s32 count;
     Chr *owner;
     TexAnimChannel ent[64];
     TaBytes32 map;
-    s32 images[4];
+    u32 images[4]; /* addresses, read them with DISC_PTR */
     u16 widths[4], heights[4];
     s32 status;
 } TexAnimWorkNew;

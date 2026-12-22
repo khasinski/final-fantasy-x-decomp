@@ -77,7 +77,7 @@ int Native_4037_GlobalGetWind(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     v1 = AtelPopStackInteger(a, ctx);
     v2 = AtelPopStackInteger(a, ctx);
-    Sg_GlobalGetWind((float *)AtelPopStackInteger(a, ctx), (float *)v2, (float *)v1);
+    Sg_GlobalGetWind(DISC_PTR(float, AtelPopStackInteger(a, ctx)), DISC_PTR(float, v2), DISC_PTR(float, v1));
     return 0;
 }
 

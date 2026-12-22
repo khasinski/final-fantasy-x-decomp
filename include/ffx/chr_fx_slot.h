@@ -2,6 +2,7 @@
 #define FFX_S0_H
 
 #include "common.h"
+#include "ffx/disc_ptr.h"
 
 /* c_1008D8: 8-byte rodata strings (resource-name suffixes: "skl", ...) */
 extern char g_ChrDbNameSkl[];
@@ -69,25 +70,24 @@ void Sg_DrawFilter(void);
 
 /* c_103C28: 100 records of 0x14 bytes; Ch_SeqLink chains records with equal h4 into lists. DEBT(NAME) */
 typedef struct HdlRec {
-    struct RelObj *w0;
+    ChrVmRes *w0;
     s16 h4;
     s16 h6;
     struct HdlRec *next;
     struct HdlRec *link;
-    s32 w10;
+    sptr w10; /* address of the owning RelTop */
 } HdlRec;
-/* c_103C28: relocatable record sets; wC/w10 are addresses of 16-byte entries (stored as ints, rebased by Ch_RelObjRelocate) */
-typedef struct RelEnt { u8 pad00[8]; s32 w8; s32 wC; } RelEnt;
-typedef struct RelObj { s32 w0; u16 h4; u16 h6; u16 h8; u16 hA; s32 wC; s32 w10; } RelObj;
-typedef struct RelTop { struct RelTop *self; s32 count; s32 w8; RelObj *objs; } RelTop;
+/* Header of a motion group file. self is the address the file is relocated for, objs the address of ChrVmRes[count]. */
+typedef struct RelTop { u32 self; s32 count; s32 w8; u32 objs; } RelTop;
 extern HdlRec g_ChrSequences[100];
 extern char g_ChrAssertAddMseqFunc[], g_ChrAssertMseqErrMsg[], g_ChrAssertAddMgrpFunc[], g_ChrAssertMgrpErrMsg[];
-void SG_AddSequence(RelObj *src, s32 arg);
-void Ch_RelObjRelocate(RelObj *o, s32 d);
-void SG_RelocateGroup(int top);
-void SG_RemoveSequence(RelObj *src);
-s32 SG_FindMotionGroup(int a, int b, int c);
-void SG_RemoveMotionGroup(s32 w);
+void SG_AddSequence(ChrVmRes *src, sptr arg);
+void Ch_RelObjRelocate(ChrVmRes *o, s32 d);
+void SG_RelocateGroup(sptr top);
+void SG_RemoveSequence(ChrVmRes *src);
+sptr SG_FindMotionGroup(int a, int b, int c);
+void SG_RemoveMotionGroup(sptr w);
+void Ch_MgrpMove(sptr a, sptr b);
 extern HdlRec *g_ChrSequenceHead;
 void Ch_SeqLink(void);
 
@@ -152,7 +152,7 @@ extern u8 g_ChrWorkLabel[];
 void Ch_Allocate_InitAll(int n);
 void ChN_DisposeSystemMGRP(int, int);
 int Sg_CacheDisposeChr(int);
-int ch_create_chrname(int id);
+char *ch_create_chrname(int id);
 extern char g_ChrAssertDisposeFunc[], g_ChrAssertDisposeMsg[];
 int ChN_DataDispose(int id, int quiet);
 

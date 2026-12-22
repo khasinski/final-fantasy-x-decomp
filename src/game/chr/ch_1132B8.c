@@ -86,7 +86,7 @@ extern char g_ChrDataMemLabelFmt[];
 extern char g_ChrMgrpMemLabelFmt[];
 void *user_mallocTail(int size, int kind, const char *file, int line);
 char *ch_create_name(int id);
-int ch_create_chrname(int id);
+char *ch_create_chrname(int id);
 
 s32 Ch_DataRead(s32 id)
 {
@@ -109,7 +109,7 @@ s32 Ch_DataRead(s32 id)
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     req.kind = 1;
     req.key = id;
-    req.value = (int)mem;
+    req.value = (sptr)mem;
     D_0078E498.readFile(idx, mem, Ch_RomReadChrCB, &req);
     Cache_Entry(1, id, mem);
     Cache_Entry_NotYet(1, id, 1);
@@ -158,7 +158,7 @@ s32 Ch_MgrpRead(int id, int grp)
     Sg_MemSetType(mem, 3);
     req.kind = 2;
     req.key = key;
-    req.value = (int)mem;
+    req.value = (sptr)mem;
     D_0078E498.readFile(idx, mem, Ch_RomReadChrCB, &req);
     Cache_Entry(2, key, mem);
     Cache_Entry_NotYet(2, key, 1);
@@ -175,7 +175,7 @@ s32 Ch_RomReadEventMGRPsync(s32 a)
     return g_CdChannelStateFunc(0xC, a);
 }
 
-int Ch_RomReadEventMGRP(int file, int x)
+void *Ch_RomReadEventMGRP(int file, int x)
 {
     char buf[0x40];
     CdReadArgs req;
@@ -196,7 +196,7 @@ int Ch_RomReadEventMGRP(int file, int x)
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);
     req.key = x;
-    req.value = (int)mem;
+    req.value = (sptr)mem;
     D_0078E498.readFile(file, mem, Ch_RomReadEventMGRPcb, &req);
-    return (int)mem;
+    return mem;
 }

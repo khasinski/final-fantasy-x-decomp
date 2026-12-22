@@ -17,31 +17,31 @@ void Ch_TexDataMapping(ChrParamSub *s)
     if (s == 0 || s->version < 0x1029) {
         return;
     }
-    diff = (s32)s - s->mappedBase;
+    diff = DISC_ADDR(s) - s->mappedBase;
     if (diff == 0) {
         return;
     }
-    s->links = (ChrTextureLink *)((u8 *)s->links + diff);
-    s->palettes = (ChrPaletteSource *)((s32)s->palettes + diff);
-    s->images = (ChrTextureImage *)((s32)s->images + diff);
-    s->mappedBase = (s32)s;
-    if (s->version >= 0x1126 && s->animation.offset != 0) {
-        s->animation.offset += diff;
+    DISC_MOVE(ChrTextureLink, s->links, diff);
+    DISC_MOVE(ChrPaletteSource, s->palettes, diff);
+    DISC_MOVE(ChrTextureImage, s->images, diff);
+    s->mappedBase = DISC_ADDR(s);
+    if (s->version >= 0x1126 && s->animation != 0) {
+        s->animation += diff;
     }
     for (i = 0; i < s->paletteCount; i++) {
-        s->palettes[i].data += diff;
-        if (s->palettes[i].data[0] == 0 && s->palettes[i].data[1] == 0xFF && s->palettes[i].data[2] == 0) {
-            u8 *p = s->palettes[i].data;
+        DISC_MOVE(u8, CHR_TEX_PALETTES(s)[i].data, diff);
+        if (DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data)[0] == 0 && DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data)[1] == 0xFF && DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data)[2] == 0) {
+            u8 *p = DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data);
             p[0] = p[1] = p[2] = p[3] = 0;
         }
-        if (s->palettes[i].data[0] == 0xFF && s->palettes[i].data[1] == 0 && s->palettes[i].data[2] == 0) {
-            u8 *p = s->palettes[i].data;
+        if (DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data)[0] == 0xFF && DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data)[1] == 0 && DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data)[2] == 0) {
+            u8 *p = DISC_GET(u8, CHR_TEX_PALETTES(s)[i].data);
             p[0] = p[1] = p[2] = p[3] = 0;
         }
     }
     for (i = 0; i < s->imageCount; i++) {
-        if (s->images[i].data != 0) {
-            s->images[i].data += diff;
+        if (CHR_TEX_IMAGES(s)[i].data != 0) {
+            CHR_TEX_IMAGES(s)[i].data += diff;
         }
     }
 }
@@ -104,7 +104,7 @@ void Ch_TextureSetClut(ChrPaletteSource *in, ChrTextureUpload *t)
         t->n.i = 4;
         rrh = 16;
     }
-    t->data = (u32)in->data;
+    t->data = in->data;
     t->blocks = t->n.h;
     Sg_GsloadInitPacket(&t->pk, 1, 0, 0, 0, 16, rrh);
 }
@@ -195,24 +195,24 @@ void Ch_TextureReMapping(Chr *chr)
     chr->textureLinkCount = ntex;
     n = 0;
     for (i = 0; i < s->paletteCount; i++) {
-        Ch_TextureSetClut(&s->palettes[i], g_ChrTexClutUploads + i);
+        Ch_TextureSetClut(&CHR_TEX_PALETTES(s)[i], g_ChrTexClutUploads + i);
         n += g_ChrTexClutUploads[i].blocks;
     }
     chr->clutBlocks = n;
     n = 0;
     for (i = 0; i < s->imageCount; i++) {
-        Ch_TextureSetImage(&s->images[i], (ChrTextureUpload *)g_ChrTexImageUploads + i);
+        Ch_TextureSetImage(&CHR_TEX_IMAGES(s)[i], (ChrTextureUpload *)g_ChrTexImageUploads + i);
         n += ((ChrTextureUpload *)g_ChrTexImageUploads)[i].blocks;
     }
     chr->imageBlocks = n;
     for (i = 0; i < s->linkCount; i++) {
-        Ch_TextureSetRegs(&s->links[i], (ChrTextureInfo *)work + i);
+        Ch_TextureSetRegs(&CHR_TEX_LINKS(s)[i], (ChrTextureInfo *)work + i);
     }
     if (chr->clutEnabled) {
         Ch_ClutEnable(chr, 1);
     }
     if (s->version >= 0x1126) {
-        chr->textureAnim = s->animation.header;
+        chr->textureAnim = DISC_PTR(TexAnimHeader, s->animation);
     }
 }
 
@@ -244,10 +244,10 @@ void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height)
     if (s == 0) {
         return 0;
     }
-    e = &s->images[i];
+    e = &CHR_TEX_IMAGES(s)[i];
     *width = e->w;
     *height = e->h;
-    return (void *)e->data;
+    return DISC_PTR(void, e->data);
 }
 
 void *Ch_TextureGetClutPtr(Chr *chr, int i, s32 *out)
@@ -259,8 +259,8 @@ void *Ch_TextureGetClutPtr(Chr *chr, int i, s32 *out)
     if (sub == 0) {
         return 0;
     }
-    p = &sub->palettes[i];
-    data = p->data;
+    p = &CHR_TEX_PALETTES(sub)[i];
+    data = DISC_PTR(void, p->data);
     *out = p->count;
     return data;
 }
@@ -274,9 +274,9 @@ void Ch_TextureSpecInitAll(void)
     ChrParamSub *s = g_ChrSpecularTexData;
 
     Ch_TexDataMapping(s);
-    Ch_TextureSetClut(s->palettes, &g_ChrSpecularClutUpload);
-    Ch_TextureSetImage(s->images, &g_ChrSpecularImageUpload);
-    Ch_TextureSetRegs(s->links, &g_ChrSpecularInfo);
+    Ch_TextureSetClut(CHR_TEX_PALETTES(s), &g_ChrSpecularClutUpload);
+    Ch_TextureSetImage(CHR_TEX_IMAGES(s), &g_ChrSpecularImageUpload);
+    Ch_TextureSetRegs(CHR_TEX_LINKS(s), &g_ChrSpecularInfo);
     g_ChrSpecularImageUpload.tbp = 0x2EA0;
     g_ChrSpecularClutUpload.tbp = 0x2EF8;
     Sg_GsloadSetBase(&g_ChrSpecularImageUpload);
@@ -312,13 +312,13 @@ Pkt16 *Ch_TextureSendSpecular(Pkt16 *pkt)
 
     t = &g_ChrSpecularImageUpload;
     pkt->s.w0 = 0x30000006;
-    pkt->s.w4 = (u32)t;
+    pkt->s.w4 = (u32)(uptr)t;
     pkt->s.q8 = 0;
     pkt++;
     {
         TexDataHdr *h;
         d = t->data;
-        h = (TexDataHdr *)(d - 0x8000);
+        h = DISC_PTR(TexDataHdr, d - 0x8000);
         h->vif1 = (u16)h->vif1 | 0x51000000;
         pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
     }
@@ -327,13 +327,13 @@ Pkt16 *Ch_TextureSendSpecular(Pkt16 *pkt)
     pkt++;
     t = &g_ChrSpecularClutUpload;
     pkt->s.w0 = 0x30000006;
-    pkt->s.w4 = (u32)t;
+    pkt->s.w4 = (u32)(uptr)t;
     pkt->s.q8 = 0;
     pkt++;
     {
         TexDataHdr *h;
         d = t->data;
-        h = (TexDataHdr *)(d - 0x8000);
+        h = DISC_PTR(TexDataHdr, d - 0x8000);
         h->vif1 = (u16)h->vif1 | 0x51000000;
         pkt->s.w0 = ((h->gif & 0x7FFF) + 2) | 0x30000000;
     }
@@ -371,7 +371,7 @@ void Ch_ClutEnable(Chr *chr, int v)
 
     if (p) {
         for (i = 0, chr->clutEnabled = v; i < chr->clutCount; i++) {
-            d[i].data = (u32)(v ? p[i].copy : p[i].source);
+            d[i].data = DISC_ADDR(v ? p[i].copy : p[i].source);
         }
     }
 }
@@ -408,11 +408,11 @@ void Ch_ClutMapping(Chr *chr, s32 copy)
                 off++;
             }
             dataOff = off + 0x20;
-            src = sub->palettes[i].data;
+            src = DISC_GET(u8, CHR_TEX_PALETTES(sub)[i].data);
             tbl[i].copy = (u8 *)tbl + dataOff;
             tbl[i].size = clutCopySize(src);
             tbl[i].source = src;
-            tbl[i].count = sub->palettes[i].count;
+            tbl[i].count = CHR_TEX_PALETTES(sub)[i].count;
             if (copy != 0) {
                 func_002EEF1C(tbl[i].copy - 0x20, src - 0x20, tbl[i].size);
             }
@@ -439,12 +439,12 @@ void Ch_ClutCreate(Chr *chr)
                 off++;
             }
             dataOff = off + 0x20;
-            src = sub->palettes[i].data;
+            src = DISC_GET(u8, CHR_TEX_PALETTES(sub)[i].data);
             off = dataOff + clutCopySize(src);
         }
         Sg_MemSetAlign(0x40);
         chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA);
-        func_002F0008(name, g_ChrClutMemLabelFmt, (char *)chr->w04);
+        func_002F0008(name, g_ChrClutMemLabelFmt, chr->w04);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);
         Ch_ClutEnable(chr, 1);

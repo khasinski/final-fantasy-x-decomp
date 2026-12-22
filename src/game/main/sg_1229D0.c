@@ -40,17 +40,17 @@ void Sg_IdFixupAndSet(GuideSrc *m)
         return;
     }
     g_SgIdShadeFlag = (m->version >= 0x1203);
-    diff = (s32)m - m->base;
+    diff = DISC_ADDR(m) - m->base;
     if (diff != 0) {
-        GuideGrp *p;
+        u32 grp;
 
         i = 0;
-        p = (GuideGrp *)((u8 *)m->grp + diff);
+        grp = m->grp + diff;
         m->base = diff;
-        m->vtx = (GuideVtx *)((u8 *)m->vtx + diff);
-        m->grp = p;
+        DISC_MOVE(GuideVtx, m->vtx, diff);
+        m->grp = grp;
         for (; i < m->ngrp; i++) {
-            m->grp[i].tri = (GuideTri *)((u8 *)m->grp[i].tri + diff);
+            DISC_MOVE(GuideTri, DISC_GET(GuideGrp, m->grp)[i].tri, diff);
         }
     }
     Sg_IdSetPtr(m);
@@ -307,7 +307,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
     g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x6005C00000008000ULL;
     giftag->id.d = 0x0000000000414141ULL;
     g_SgIdPacketIndex++;
-    tri = a1->tri;
+    tri = DISC_PTR(GuideTri, a1->tri);
     rgba[3] = 0x80;
     v[2][3] = 1.0f;
     v[1][3] = 1.0f;
@@ -315,7 +315,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
     count = 0;
     for (i = 0; i < a1->ntri; i++, tri++) {
         {
-            GuideVtx *p = (GuideVtx *)(tri->v[0] * sizeof(*p) + (u32)vertices);
+            GuideVtx *p = (GuideVtx *)(tri->v[0] * sizeof(*p) + (uptr)vertices);
             float x = p->x;
             float y = p->y;
             float z = p->z;
@@ -327,7 +327,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             continue;
         }
         {
-            GuideVtx *p = (GuideVtx *)(tri->v[1] * sizeof(*p) + (u32)vertices);
+            GuideVtx *p = (GuideVtx *)(tri->v[1] * sizeof(*p) + (uptr)vertices);
             float x = p->x;
             float y = p->y;
             float z = p->z;
@@ -339,7 +339,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             continue;
         }
         {
-            GuideVtx *p = (GuideVtx *)(tri->v[2] * sizeof(*p) + (u32)vertices);
+            GuideVtx *p = (GuideVtx *)(tri->v[2] * sizeof(*p) + (uptr)vertices);
             float x = p->x;
             float y = p->y;
             float z = p->z;
@@ -353,7 +353,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
         {
             s32 col = Sg_IdGetShade(tri->surface);
             s32 idx = g_SgIdPacketIndex;
-            IdRgba *q = (IdRgba *)((idx << 4) + (u32)g_SgIdPacket);
+            IdRgba *q = (IdRgba *)((idx << 4) + (uptr)g_SgIdPacket);
             IdRgba *q2 = q + 2;
             IdRgba *q4 = q + 4;
             count++;
@@ -409,7 +409,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
     g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x4001C00000008000ULL;
     giftag->id.d = 0x0000000000004441ULL;
     g_SgIdPacketIndex++;
-    tri = a1->tri;
+    tri = DISC_PTR(GuideTri, a1->tri);
     rgba[3] = 0x80;
     v[2][3] = 1.0f;
     v[1][3] = 1.0f;
@@ -417,7 +417,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
     count = 0;
     for (i = 0; i < a1->ntri; i++, tri++) {
         {
-            GuideVtx *p = (GuideVtx *)(tri->v[0] * sizeof(*p) + (u32)vertices);
+            GuideVtx *p = (GuideVtx *)(tri->v[0] * sizeof(*p) + (uptr)vertices);
             float x = p->x;
             float y = p->y;
             float z = p->z;
@@ -429,7 +429,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             continue;
         }
         {
-            GuideVtx *p = (GuideVtx *)(tri->v[1] * sizeof(*p) + (u32)vertices);
+            GuideVtx *p = (GuideVtx *)(tri->v[1] * sizeof(*p) + (uptr)vertices);
             float x = p->x;
             float y = p->y;
             float z = p->z;
@@ -441,7 +441,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             continue;
         }
         {
-            GuideVtx *p = (GuideVtx *)(tri->v[2] * sizeof(*p) + (u32)vertices);
+            GuideVtx *p = (GuideVtx *)(tri->v[2] * sizeof(*p) + (uptr)vertices);
             float x = p->x;
             float y = p->y;
             float z = p->z;
@@ -454,7 +454,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
         }
         {
             u32 c = (g_SgIdColorBySurface != 0) ? (tri->surface & 0x3F) : (i & 0x3F);
-            PktQ *q = (PktQ *)((g_SgIdPacketIndex << 4) + (u32)g_SgIdPacket);
+            PktQ *q = (PktQ *)((g_SgIdPacketIndex << 4) + (uptr)g_SgIdPacket);
             q[0].s[0] = (c & 3) << 6;
             q[0].s[1] = (c << 4) & 0xC0;
             q[0].s[2] = (c >> 4) << 6;
@@ -490,7 +490,7 @@ void Sg_IdDrawMain(void)
         sceVu0MulMatrix(m1, b1, b2);
         sceVu0MulMatrix(m1, m1, m2);
         for (; i < m->ngrp; i++) {
-            Sg_IdDrawLines(m->vtx, &m->grp[i], m1, pkt, dmaGif);
+            Sg_IdDrawLines(DISC_PTR(GuideVtx, m->vtx), &DISC_PTR(GuideGrp, m->grp)[i], m1, pkt, dmaGif);
             FlushCache(0);
             sceDmaSend(dmaGif, pkt);
             func_002DA610(0, 0);

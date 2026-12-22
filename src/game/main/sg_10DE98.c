@@ -7,6 +7,7 @@
 
 /* DEBT(FAKE): ee-gcc 2.9 schedules g_SgMfifoBase=a before g_SgMfifoBusyWaits=0 and lui v0,0x7000 before g_SgMfifoSide=0 when g_SgMfifoSide is non-volatile. */
 s32 Sg_MFIFOInitState(s32 a) {
+#if defined(_R5900) || defined(__R5900__)
     /* DEBT(REG): retain the g_SgMfifoSide base in a2 across the g_SgMfifoBase store. */
     register s32 hi2 __asm__("$6") = 0x580000;
     /* DEBT(REG): g_SgMfifoFullWaits clear uses a separate base in a1. */
@@ -18,19 +19,25 @@ s32 Sg_MFIFOInitState(s32 a) {
     hi5 = 0x580000;
     /* DEBT(FAKE): prevent folding hi5 into hi2. */
     __asm__("" : : "r"(hi5));
-    *(s32 *)(hi2 - 0x14d0) = 0;
-    *(s32 *)(hi5 - 0x14c4) = 0;
+    *(s32 *)(uptr)(hi2 - 0x14d0) = 0; /* g_SgMfifoSide */
+    *(s32 *)(uptr)(hi5 - 0x14c4) = 0; /* g_SgMfifoFullWaits */
+#else
+    g_SgMfifoBusyWaits = 0;
+    g_SgMfifoBase = a;
+    g_SgMfifoSide = 0;
+    g_SgMfifoFullWaits = 0;
+#endif
     return 0x70000000;
 }
 
 void *Sg_GetSpadPtr(void)
 {
-    return (void *)(g_SgMfifoSide ? 0x70002000 : 0x70000000);
+    return (void *)(uptr)(g_SgMfifoSide ? 0x70002000 : 0x70000000);
 }
 
 void *Sg_GetSpadPtrOther(void)
 {
-    return (void *)(g_SgMfifoSide ? 0x70000000 : 0x70002000);
+    return (void *)(uptr)(g_SgMfifoSide ? 0x70000000 : 0x70002000);
 }
 
 void *Sg_GetSpadPtr_thunk(void)
@@ -67,7 +74,7 @@ void *SendSpadToMFIFO(void *addr)
     u32 free_bytes;
 
     if (g_SgMfifoSide != 0) {
-        qwc = ((s32)addr - 0x70002000) >> 4;
+        qwc = ((sptr)addr - 0x70002000) >> 4;
         if (qwc == 0) {
             return addr;
         }
@@ -94,7 +101,7 @@ void *SendSpadToMFIFO(void *addr)
         g_SgMfifoSide = 0;
         return (void *)0x70000000;
     } else {
-        qwc = ((s32)addr - 0x70000000) >> 4;
+        qwc = ((sptr)addr - 0x70000000) >> 4;
         if (qwc == 0) {
             return addr;
         }
@@ -224,7 +231,7 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
     hdr = arg->data;
     prev_mode = -1;
     cur_mode = 0;
-    sub = hdr->parts;
+    sub = DISC_PTR(ChrModelPart, hdr->parts);
     prev[1] = 0xFF;
     prev[2] = 0xFF;
     prev[0] = 0xFF;
@@ -251,7 +258,7 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
         }
         j = 0;
         if (sub->flags & 1) {
-            ChrStripBlock *s = (ChrStripBlock *)sub->data;
+            ChrStripBlock *s = DISC_PTR(ChrStripBlock, sub->data);
 
             for (; j < sub->count; j++) {
                 u8 *cnts = s->lengths;
@@ -270,7 +277,7 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
                 s = (ChrStripBlock *)((u8 *)s + s->quadwords * 16);
             }
         } else {
-            p = (u16 *)sub->data;
+            p = DISC_PTR(u16, sub->data);
             for (; j < (s32)((u32)sub->count / 3); j++) {
                 tri[0].v = (p[0] & 0x8000) ? p[-((p[0] & 0x7FFF) * 4) / 3] : p[0];
                 tri[0].n = (p[1] & 0x8000) ? p[-((p[1] & 0x7FFF) * 4) / 3 - 1] : p[1];

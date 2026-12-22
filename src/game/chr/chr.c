@@ -17,7 +17,7 @@ extern char g_ChrFmtFcv[];
 extern char g_ChrFmtMdl[];
 extern char g_ChrFmtCollision[];
 void func_00100108(void *);
-s32 SgRealloc(s32 a, s32 b);
+void *SgRealloc(void *a, s32 b);
 
 void SG_InitBones(Chr *chr)
 {
@@ -58,7 +58,7 @@ void SG_InitBones(Chr *chr)
     chr->rootBone.index = -1;
 
     for (i = 0; i < hdr->h0A; i++) {
-        ChrBoneInit *bi = &hdr->boneInit[i];
+        ChrBoneInit *bi = &DISC_GET(ChrBoneInit, hdr->boneInit)[i];
         ChrSlot *b = &chr->slots[i];
         float rx, ry, rz;
 
@@ -125,23 +125,23 @@ void Ch_RelElemMapping(ParamTblEntry *, u32);
 
 void Ch_ArcMapping(ParamTbl *arc)
 {
-    s32 diff = (s32)arc - arc->base;
+    s32 diff = DISC_ADDR(arc) - arc->base;
     s32 i;
 
     if (diff != 0) {
-        arc->base = (s32)arc;
+        arc->base = DISC_ADDR(arc);
         for (i = 0; (u32)i < arc->count; i++) {
-            if (arc->entries[i].payload.address != 0) {
-                arc->entries[i].payload.address += diff;
+            if (arc->entries[i].address != 0) {
+                arc->entries[i].address += diff;
                 switch (i) {
                 case 0:
-                    func_001001B8(arc->entries[0].payload.data);
+                    func_001001B8(DISC_PTR(ChrHdr, arc->entries[0].address));
                     break;
                 case 4:
                     Ch_RelElemMapping(&arc->entries[4], diff);
                     break;
                 case 1:
-                    Ch_TexDataMapping(arc->entries[1].payload.data);
+                    Ch_TexDataMapping(DISC_PTR(ChrParamSub, arc->entries[1].address));
                     break;
                 }
             }
@@ -177,82 +177,40 @@ typedef struct {
     u8 b45;
 } CbParamData;
 
+/* The archive header with named entries, all addresses are relocated words. */
 typedef struct {
-    s32 base;
+    u32 base;
     u32 count;
     s32 pad08;
     s32 pad0C;
-    void *p10;
+    u32 p10;
     s32 pad14;
     u32 p18;
-    u32 w1C;
+    union { u32 w; } w1C; /* a union member, so the EE compiler reads it after earlier stores through pointers */
     u8 pad20[0x10];
     u32 p30;
     u32 w34;
     u8 pad38[0x20];
-    CbParamData *p58;
+    u32 p58; /* CbParamData */
     s32 pad5C;
-    void *p60;
+    u32 p60;
 } CbArcHdr;
 
-typedef struct {
-    s32 w00;
-    void *p04;
-    u8 pad08[0xC];
-    u32 p14;
-    u32 w18;
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    float f2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    u8 b40;
-    u8 b41;
-    u8 b42;
-    u8 b43;
-    float f44;
-    float f48;
-    float f4C;
-    float f50;
-    s32 w54;
-    float f58;
-    float f5C;
-    u8 b60;
-    u8 b61;
-    u8 b62;
-    u8 b63;
-    u8 b64;
-    u8 b65;
-    u8 pad66[0x6];
-    u32 p6C;
-    u8 pad70[0xA0];
-    u16 h110;
-    u16 pad112;
-    void *p114;
-    u8 pad118[0x8];
-    void *p120;
-} CbRecView;
-
-void Ch_CbArcMapping(ChrParam *r_in, ParamTbl *arc_in)
+void Ch_CbArcMapping(ChrParam *r, ParamTbl *arc_in)
 {
-    CbRecView *r = (CbRecView *)r_in;
     CbArcHdr *arc = (CbArcHdr *)arc_in;
 
     Ch_ArcMapping(arc_in);
-    r->p14 = arc->p18;
-    r->p04 = arc->p10;
-    r->w18 = arc->w1C;
-    r->p6C = (u32)arc;
+    r->sub14 = DISC_PTR(ChrParamSub, arc->p18);
+    r->hdr = DISC_PTR(ChrHdr, arc->p10);
+    r->w18 = arc->w1C.w;
+    r->tbl6C = arc_in;
     r->h110 = arc->w34;
-    r->p114 = (void *)arc->p30;
+    r->p114 = DISC_PTR(u32, arc->p30);
     if (arc->count < 11) {
-        r->p120 = 0;
+        r->effectSource = 0;
     } else {
-        r->p120 = arc->p60;
+        r->effectSource = DISC_PTR(u8, arc->p60);
     }
     r->f1C = 1.0f;
     r->f20 = 1.0f;
@@ -274,14 +232,14 @@ void Ch_CbArcMapping(ChrParam *r_in, ParamTbl *arc_in)
     r->b63 = 0x7F;
     r->b64 = 0;
     r->b65 = 0;
-    if (((r->w00 & 0xF000) >> 12) == 2) {
+    if (((r->w0 & 0xF000) >> 12) == 2) {
         r->b40 = 1;
         r->b43 = 0;
     }
     r->w54 = 0;
     r->f3C = 1000.0f;
     if (arc->count >= 10) {
-        CbParamData *pa = arc->p58;
+        CbParamData *pa = DISC_PTR(CbParamData, arc->p58);
 
         r->f30 = pa->f0C;
         r->w54 = pa->w00;
@@ -730,7 +688,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
     u16 *p;
     s32 id;
     s32 i;
-    ChrBoneRemap **tbl;
+    u32 *tbl;
     char *a2_r = a2;
     register char *a3_r __asm__("$19") = a3; /* DEBT(REG): Preserve the final path argument in s3 across file setup. */
 
@@ -771,8 +729,8 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
     tbl = blk->p114;
     if (tbl != 0) {
         for (i = 0; i < blk->h110; i++) {
-            if ((s16)tbl[i]->h00 == id) {
-                chr->boneRemap = tbl[i];
+            if ((s16)DISC_PTR(ChrBoneRemap, tbl[i])->h00 == id) {
+                chr->boneRemap = DISC_PTR(ChrBoneRemap, tbl[i]);
                 break;
             }
         }
@@ -790,7 +748,7 @@ void Ch_ChrMemHeapSet(void)
 {
     void *h = user_malloc(0x1000, 6, g_ChrEmptyString, 0x31A);
 
-    SgRealloc((s32)h, 0);
+    SgRealloc(h, 0);
     Sg_MemSetStr(h, g_ChrHeapMarkerLabel, -1);
     Sg_MemSetMoveHeapStartAddr(h);
 }
@@ -1001,7 +959,7 @@ s32 Ch_SysGetNbUse(void)
     return n;
 }
 
-s32 Ch_GetName(Chr *chr)
+char *Ch_GetName(Chr *chr)
 {
     return chr->w04;
 }
@@ -1047,7 +1005,7 @@ void Ch_CbMapping(Chr *chr, ChrParam *blk)
 {
     s32 i;
     ChrHdr *hdr;
-    s32 name = (s32)blk->identity.text.name;
+    char *name = blk->identity.text.name;
 
     hdr = blk->hdr;
     chr->h00 = (u16)blk->w0;
@@ -1298,10 +1256,9 @@ void Ch_ElemRemapping(Chr *chr, int d)
 }
 
 extern char g_ChrSourceFileName[];
-extern void Ch_Check(s32 a, s32 b);
 extern int Sg_MemMoveWork(void *, int *);
 extern void Ch_MotionRemappingFcurve(Chr *, int);
-extern int texanim_malloc_memory_get(int i);
+extern void *texanim_malloc_memory_get(int i);
 extern void texanim_malloc_memory_set(int i, int v);
 extern int Ch_MemMoveEventMgrp(void);
 extern void op_mdc_mem_transfer(void);
@@ -1314,7 +1271,7 @@ s32 Ch_MemMove(void)
     if (g_ChrMemMoveTrigger == 0) {
         return 0;
     }
-    Ch_Check((s32)g_ChrSourceFileName, 0x4ED);
+    Ch_Check(g_ChrSourceFileName, 0x4ED);
     moved = 0;
     for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active == 0) {
@@ -1353,7 +1310,7 @@ s32 Ch_MemMove(void)
             Ch_TextureReMapping(c);
         }
         if (c->textureAnim != 0) {
-            void *p = (void *)texanim_malloc_memory_get(c->textureAnimSlot);
+            void *p = texanim_malloc_memory_get(c->textureAnimSlot);
             int d = Sg_MemMoveWork(&p, &moved);
             if (d != 0) {
                 texanim_malloc_memory_set(c->textureAnimSlot, d);
@@ -1370,7 +1327,7 @@ s32 Ch_MemMove(void)
             return 1;
         }
     }
-    Ch_Check((s32)g_ChrSourceFileName, 0x520);
+    Ch_Check(g_ChrSourceFileName, 0x520);
     if (Ch_MemMoveEventMgrp() != 0) {
         return 1;
     }
@@ -1473,7 +1430,7 @@ void Ch_FunctionHistoryPush(s32 *a0)
         t7 = &ra_save;
         __asm__ volatile("sw $31, 0(%0)" : : "r"(t7) : "memory");
     }
-    func_002F0C10((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], (void *)a0[1], 7);
+    func_002F0C10((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].ra = ra_save;
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].arg = D_00307F2C;
     g_ChrFunctionHistoryIdx = (g_ChrFunctionHistoryIdx + 1) & 0x7F;

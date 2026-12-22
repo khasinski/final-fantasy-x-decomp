@@ -177,14 +177,14 @@ s8 Ch_ModelGetHide(Chr *chr, s32 i)
     return chr->ents[i].b18;
 }
 
-s32 Ch_ModelGetNromPtr(Chr *chr, s32 i)
+sptr Ch_ModelGetNromPtr(Chr *chr, s32 i)
 {
-    return (s32)chr->ents[i].normals;
+    return (sptr)chr->ents[i].normals;
 }
 
-s32 Ch_ModelGetVtexPtr(Chr *chr, s32 i)
+sptr Ch_ModelGetVtexPtr(Chr *chr, s32 i)
 {
-    return (s32)chr->ents[i].positions;
+    return (sptr)chr->ents[i].positions;
 }
 
 void Ch_ModelSetAlpha(Chr *chr, s32 i, float v)

@@ -89,7 +89,7 @@ void rcbgDebugInitStub_Inner(void);
 
 void yiRender_term(void *p);
 
-s32 Sg_MemReallocTmp(s32 a, s32 b);
+sptr Sg_MemReallocTmp(sptr a, s32 b);
 
 /* allocator taking (size, kind, source-file string, line) */
 void *TkMalloc(s32 size);

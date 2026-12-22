@@ -150,7 +150,9 @@ typedef struct CdModelArgs {
 /* Only the four caller words at 0x0C..0x1B are copied into the queue. */
 typedef struct CdReadArgs {
     s32 header[3];
-    s32 key, value, kind, index;
+    s32 key;
+    sptr value; /* number or address */
+    s32 kind, index;
     s32 sector;
 } CdReadArgs;
 
@@ -166,7 +168,7 @@ typedef struct CdReadRequest {
         struct { s32 id, mode; } battle;
         struct { u8 id; } character;
         struct { s32 key; void *data; s32 kind; } cache;
-        struct { s32 id, address; } event;
+        struct { s32 id; sptr address; } event;
         CdModelArgs model;
     } user;
     s32 lsn;

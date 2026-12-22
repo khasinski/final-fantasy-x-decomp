@@ -71,6 +71,7 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
     for (i = 0; i < cnt; i++, tbl++) {
         if (tbl->fixedBase != -1) {
             s32 p;
+            s32 qwc;
 
             tbl->tbp = tbl->fixedBase;
             Sg_GsloadSetBase(tbl);
@@ -78,12 +79,13 @@ void ch_TextureLoad(ChrTextureUpload *arg0, int cnt, int c)
             if (p != 0) {
                 sceDmaSync(dmaGif, 0, 0);
                 loaded = 1;
-                ((s32 *)pkt)[1] = (s32)tbl + 0x10;
+                ((s32 *)pkt)[1] = (s32)(uptr)tbl + 0x10;
                 ((s32 *)pkt)[0] = 0x30000005;
                 pkt[1] = 0;
                 pkt[3] = 0;
-                ((void **)pkt)[5] = (void *)(tbl->data - 0x10);
-                ((s32 *)pkt)[4] = (*(s32 *)(p - 0x10) & 0x7FFF) + 1;
+                qwc = *DISC_PTR(s32, p - 0x10) & 0x7FFF;
+                ((s32 *)pkt)[5] = tbl->data - 0x10;
+                ((s32 *)pkt)[4] = qwc + 1;
                 FlushCache(0);
                 sceDmaSend(dmaGif, pkt);
             }

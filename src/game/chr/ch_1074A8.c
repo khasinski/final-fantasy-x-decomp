@@ -300,21 +300,21 @@ void Ch_DrawReserveCalcNorm(void)
     }
     n /= 40;
     if (g_ChrCalcNormCursor == 0) {
-        g_ChrCalcNormCursor = (s32)g_ChrPool;
+        g_ChrCalcNormCursor = g_ChrPool;
     }
-    p = (Chr *)g_ChrCalcNormCursor;
+    p = g_ChrCalcNormCursor;
     while (n != 0) {
         p++;
         if (p >= g_ChrPool + g_ChrPoolCount) {
             p = g_ChrPool;
         }
-        if (p == (Chr *)g_ChrCalcNormCursor) {
+        if (p == g_ChrCalcNormCursor) {
             break;
         }
         if (p->active && (p->flags.raw & 6) && ((s32)((u64)p->flags.raw >> 38) & 1)) {
             Ch_ReserveCalcNorm2(p);
             n--;
-            g_ChrCalcNormCursor = (s32)p;
+            g_ChrCalcNormCursor = p;
         }
     }
     if (n != 0) {
@@ -353,7 +353,7 @@ void Apply_Envelope(Chr *chr)
     }
     prev = -1;
     for (i = 0; i < chr->hdr->h08; i++) {
-        ChrNormEntry *e = &chr->hdr->p14[i];
+        ChrNormEntry *e = &DISC_PTR(ChrNormEntry, chr->hdr->p14)[i];
 
         if (prev != e->h04) {
             prev = e->h04;
@@ -361,17 +361,17 @@ void Apply_Envelope(Chr *chr)
         }
         sceVu0MulMatrix(m0, m1, chr->slots[e->h00].u90);
         if (e->h06 != 0) {
-            Sg_EnvelopeVtexWeight16(e->records, chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight16(DISC_PTR(u16, e->records), chr->ents[e->h02].positions, m0);
         } else {
-            Sg_EnvelopeVtexWeight8(e->records, chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight8(DISC_PTR(u16, e->records), chr->ents[e->h02].positions, m0);
         }
         if (do_norm != 0) {
-            e = &chr->hdr->p24[i];
+            e = &DISC_PTR(ChrNormEntry, chr->hdr->p24)[i];
             if (e->records != 0) {
                 if (e->h06 != 0) {
-                    Sg_EnvelopeNormWeight16(e->records, chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight16(DISC_PTR(u16, e->records), chr->ents[e->h02].normals, m0);
                 } else {
-                    Sg_EnvelopeNormWeight8(e->records, chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight8(DISC_PTR(u16, e->records), chr->ents[e->h02].normals, m0);
                 }
             }
         }
@@ -540,7 +540,7 @@ void Ch_CalcElement(Chr *chr)
     slot = chr->slots;
     for (i = 0; i < chr->hdr->h0A; i++, slot++) {
         if (slot->wD0 != 0) {
-            sceVu0CopyMatrix(slot->u90, (void *)slot->wD0);
+            sceVu0CopyMatrix(slot->u90, slot->wD0);
             slot->wD0 = 0;
         } else {
             sceVu0UnitMatrix(SPAD_MAT);
@@ -568,7 +568,7 @@ s32 Ch_ElemGetDirect(Chr *chr, s32 key)
     s32 n = t->entries[2].count;
 
     n--;
-    e = t->entries[2].payload.data;
+    e = DISC_PTR(ParamEntry, t->entries[2].address);
     while (n != -1) {
         if ((e->key & 0x3FFF) == key) {
             return e->val;
@@ -599,7 +599,7 @@ s32 Ch_ElemGetAttr(Chr *chr, s32 key, s32 *out, void *vec)
     }
     n = t->entries[2].count;
     n--;
-    e = t->entries[2].payload.data;
+    e = DISC_PTR(ParamEntry, t->entries[2].address);
     while (n != -1) {
         if ((e->key & 0x3FFF) == key) {
             *out = e->val;
@@ -676,7 +676,7 @@ s32 Ch_OptposGetElement(Chr *a, s32 b, Vec4 *offset)
     return out;
 }
 
-void Ch_OptposGetMatrix(Chr *a, s32 b, s32 c, void *d)
+void Ch_OptposGetMatrix(Chr *a, s32 b, sptr c, void *d)
 {
     s32 out;
 
@@ -721,7 +721,7 @@ void Ch_OptposCalc(Chr *chr)
     }
     s = *(float *)(gp - 0x7EA4) / p->f30 / p->f30 * p->f38;
     n = t->entries[2].count;
-    e = t->entries[2].payload.data;
+    e = DISC_PTR(ParamEntry, t->entries[2].address);
     for (i = 0; i < n; i++, e++) {
         s32 idx = e->key & 0x3FFF;
 
@@ -771,12 +771,12 @@ void Ch_OptposCalc(Chr *chr)
     chr->v6D0 = v2;
 }
 
-void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, s32 v)
+void Ch_ElemSetReplaceMatrix(Chr *chr, s32 i, void *v)
 {
     chr->slots[i].wD0 = v;
 }
 
-void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, s32 v)
+void Ch_ElemSetQuatMatrix(Chr *chr, s32 i, float f, void *v)
 {
     /* DEBT(ORDER): sw before swc1 in source, scheduler swaps them */
     chr->slots[i].wD4 = v;
@@ -923,7 +923,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
     ChrParam *blk = 0;
     s32 i;
     Chr *chr;
-    s32 diff;
+    sptr diff;
 
     for (i = 0; i < 40; i++) {
         if (chrblk[i].w0 != -1 && chrblk[i].tbl6C == b) {
@@ -932,7 +932,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
     }
     if (blk != 0) {
         Ch_CbArcMapping(blk, a);
-        diff = (u32)a - (u32)b;
+        diff = (uptr)a - (uptr)b;
         for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active && chr->param == blk) {
                 Ch_CbMapping(chr, blk);
@@ -1410,7 +1410,7 @@ void Ch_ElemCalcQuaternion(ChrSlot *slot) {
         y = slot->pos[1];
         z = slot->pos[2];
         if (t == 1.0f) {
-            sceVu0CopyMatrix(slot->u90, (void *)slot->wD4);
+            sceVu0CopyMatrix(slot->u90, slot->wD4);
         } else if (t != 0.0f) {
             Sg_MatrixToQuaternion((float (*)[4])slot->u90, q0);
             Sg_MatrixToQuaternion((float (*)[4])slot->wD4, q1);

@@ -597,7 +597,7 @@ extern void *g_SaMenuTexts;
 extern void *g_SaMenuValuePairs;
 extern s16 g_SaMenuPad;
 
-int chr_texanim_draw_sub_old(int index, int value);
-int chr_texanim_draw_sub_new(int index, int value);
+sptr chr_texanim_draw_sub_old(int index, sptr value);
+sptr chr_texanim_draw_sub_new(int index, sptr value);
 
 #endif
